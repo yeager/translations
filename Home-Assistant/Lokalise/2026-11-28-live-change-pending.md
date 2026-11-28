@@ -1,78 +1,34 @@
 # Home Assistant Core – liveändringar som väntar på granskning
 
-Lokalise-liveexporten innehåller **77 619** Core-nycklar med svensk/engelsk text (77 621 segment). Av **3 310** poster som skiljer sig från föregående snapshot matchar **2 544** en tidigare granskning utan efterföljande ändring. **370** poster har följdgranskats; **395** aktiva liveändringar återstår. Därutöver finns **1** källfrånvarande uppföljning som inte får tas in i aktiv Core-TMX. Senaste batchen verifierade 24 liveposter mot tidigare QA/API och TMX; inga dubblettändringar behövdes. Nästa aktiva nyckel-ID: **937286366**. Se [senaste batchrapport](2026-11-28-reconciled-live-delta-934410989-936526341.md) och [fullständig kö](2026-11-28-live-change-pending.md).
-
+Lokalise-liveexporten innehåller **77 619** Core-nycklar med svensk/engelsk text (77 621 segment). Av **3 310** poster som skiljer sig från föregående snapshot matchar **2 783** en tidigare granskning utan efterföljande ändring. **395** poster har följdgranskats; **131** aktiva liveändringar återstår. Därutöver finns **1** källfrånvarande uppföljning som inte får tas in i aktiv Core-TMX. Senaste batchen API-verifierade 24 tidigare granskade poster mot rapport, API och TMX; inga dubblettändringar behövdes. Nästa aktiva nyckel-ID: **954243983**. Se [batchrapport](2026-11-28-reconciled-live-delta-953559256-954236504.md).
 
 ## Första posterna som återstår
 
 | Key ID | Fullständig nyckel | Engelska | Svenska nu | Tidigare export |
 |---:|---|---|---|---|
-| 953559256 | `component::shelly::entity::sensor::last_command_source::name` | Last command source | Källa till senaste kommandot | Senaste kommandokälla |
-| 953559257 | `component::shelly::entity::sensor::last_command_source::state::activate` | Input activation | Aktivering via ingång | Ingångsaktivering |
-| 953559263 | `component::shelly::entity::sensor::last_command_source::state::dim` | Dimming started | Dimning startad | Dämpning startad |
-| 953559264 | `component::shelly::entity::sensor::last_command_source::state::dimstop` | Dimming stopped | Dimning stoppad | Dämpning stoppad |
-| 953559266 | `component::shelly::entity::sensor::last_command_source::state::dual_dim` | Dual dimming started | Dubbel dimning startad | Dubbel dämpning startad |
-| 953559280 | `component::shelly::entity::sensor::last_command_source::state::overpower` | Overpower | För hög effekt | Övereffekt |
-| 953559293 | `component::shelly::entity::sensor::last_command_source::state::timeout` | Timeout | Tidsgränsen överskreds | Tidsgräns |
-| 953559302 | `component::shelly::entity::sensor::last_command_source_with_channel_name::name` | {channel_name} last command source | Källa till senaste kommandot för {channel_name} | Senaste kommandokälla för {channel_name} |
-| 953559303 | `component::shelly::entity::sensor::last_command_source_with_channel_name::state::activate` | Input activation | Aktivering via ingång | Ingångsaktivering |
-| 953559309 | `component::shelly::entity::sensor::last_command_source_with_channel_name::state::dim` | Dimming started | Dimning startad | Dämpning startad |
-| 953559310 | `component::shelly::entity::sensor::last_command_source_with_channel_name::state::dimstop` | Dimming stopped | Dimning stoppad | Dämpning stoppad |
-| 953559312 | `component::shelly::entity::sensor::last_command_source_with_channel_name::state::dual_dim` | Dual dimming started | Dubbel dimning startad | Dubbel dämpning startad |
-| 953559326 | `component::shelly::entity::sensor::last_command_source_with_channel_name::state::overpower` | Overpower | För hög effekt | Övereffekt |
-| 953559339 | `component::shelly::entity::sensor::last_command_source_with_channel_name::state::timeout` | Timeout | Tidsgränsen överskreds | Tidsgräns |
-| 953951656 | `component::xiaomi_weather::config::error::city_not_found` | No supported mainland China city found at these coordinates. | Ingen stad i Fastlandskina som stöds hittades vid dessa koordinater. | Ingen stadsort i Fastlandskina som stöds hittades vid de här koordinaterna. |
-| 953952639 | `component::smartyplants::config::error::forbidden` | SmartyPlants refused the request. If this API key is restricted to particular IP addresses, check that it allows the address this Home Assistant connects from. | SmartyPlants avvisade begäran. Om API-nyckeln är begränsad till vissa IP-adresser kontrollerar du att den tillåter IP-adressen som Home Assistant ansluter från. | SmartyPlants avvisade begäran. Om API-nyckeln är begränsad till vissa IP-adresser kontrollerar du att den tillåter adressen som Home Assistant ansluter från. |
-| 953952647 | `component::smartyplants::config::step::webhook::description` | Optional: for instant updates in addition to polling every minute, add this webhook URL in the SmartyPlants app, then paste the signing secret it gives you below.
+| 954243983 | `component::nyt_games::config::step::reauth_confirm::description` | The token for your NYT Games account has expired or is invalid. Please enter a new token. | Tokenen för ditt NYT Games-konto har upphört att gälla eller är ogiltig. Ange en ny token. | Token för NYT Games-kontot har upphört eller är ogiltig. Ange en ny token. |
+| 954243993 | `component::xthings_cloud::config::step::reauth_confirm::description` | The password for {email} is no longer valid. Please enter your Xthings Cloud account password to reauthenticate. | Lösenordet för {email} är inte längre giltigt. Ange lösenordet till ditt Xthings Cloud-konto för att autentisera dig på nytt. | Lösenordet för {email} är inte längre giltigt. Ange lösenordet för ditt Xthings Cloud-konto för att autentisera igen. |
+| 954244035 | `component::nexblue::config::step::reauth_confirm::description` | The password for {username} is no longer valid. Please enter the current password for your NexBlue account. | Lösenordet för {username} är inte längre giltigt. Ange det aktuella lösenordet till ditt NexBlue-konto. | Lösenordet för {username} är inte längre giltigt. Ange aktuellt lösenord för NexBlue-kontot. |
+| 954244079 | `component::sunsynk::config::step::reauth_confirm::description` | The password for {username} is no longer valid. Enter the current password of your Sunsynk Connect account. | Lösenordet för {username} är inte längre giltigt. Ange det aktuella lösenordet till ditt Sunsynk Connect-konto. | Lösenordet för {username} är inte längre giltigt. Ange aktuellt lösenord för Sunsynk Connect-kontot. |
+| 954244083 | `component::touchline_sl::config::step::reauth_confirm::description` | The password for {username} is no longer valid. Please enter the current password for your Roth Touchline SL account. | Lösenordet för {username} är inte längre giltigt. Ange det aktuella lösenordet till ditt Roth Touchline SL-konto. | Lösenordet för {username} är inte längre giltigt. Ange aktuellt lösenord för Roth Touchline SL-kontot. |
+| 954251859 | `component::ai_task::services::evaluate::fields::questions::description` | Named questions with a type (noul, choice, or score), instructions, and criteria for choice and score questions. | Namngivna frågor med typen noul, choice eller score, instruktioner samt kriterier för frågor av typen choice och score. | Namngivna frågor med en typ (noul, choice eller score), instruktioner samt kriterier för frågor av typen choice och score. |
+| 954252162 | `component::marantz_rs232::config::step::user::data_description::device` | Serial port path to connect to | Sökvägen till serieporten som ska användas för anslutningen. | Sökväg till serieporten som ska anslutas till |
+| 954252163 | `component::marantz_rs232::entity::media_player::multi_room::name` | Multi-room | Multirum | Flera rum |
+| 954252179 | `component::marantz_rs232::entity::media_player::multi_room::state_attributes::source::state::tape` | Tape | Kassettband | Band |
+| 954252201 | `component::marantz_rs232::entity::media_player::receiver::state_attributes::source::state::tape` | Tape | Kassettband | Band |
+| 954260514 | `component::theben_conexa::config::abort::unique_id_mismatch` | The credentials belong to a different smartmeter gateway than the one configured. | Autentiseringsuppgifterna hör till en annan smartmätargateway än den som integreringen konfigurerades med. | Autentiseringsuppgifterna hör till en annan smartmätargateway än den konfigurerade. |
+| 954260517 | `component::theben_conexa::config::step::reauth_confirm::description` | The password for user {username} on the smartmeter gateway at {host} is no longer valid. Please enter the current password. | Lösenordet för användaren {username} till smartmätargatewayen på {host} är inte längre giltigt. Ange det aktuella lösenordet. | Lösenordet för användaren {username} på smartmätargatewayen på {host} är inte längre giltigt. Ange aktuellt lösenord. |
+| 954260589 | `component::flow_it::config::abort::unique_id_mismatch` | The device you are trying to reauthenticate is not the same as the one configured. | Enheten du försöker autentisera på nytt är inte samma enhet som integreringen konfigurerades med. | Enheten som du försöker autentisera på nytt är inte samma som den konfigurerade. |
+| 954260591 | `component::flow_it::config::step::reauth_confirm::data_description::password` | The password is available on the physical device LCD display, by interacting with the menu, clicking on the 'settings' icon and then on the 'wifi icon'. | Lösenordet visas på enhetens LCD-skärm. Öppna menyn, tryck på ikonen ”Inställningar” och sedan på Wi-Fi-ikonen. | Lösenordet visas på enhetens LCD-skärm. Öppna menyn, välj ikonen ”Inställningar” och sedan Wi-Fi-ikonen. |
+| 954260600 | `component::saj::config::step::reauth_confirm::data_description::password` | The password used to log in to the Wi-Fi module of the inverter. | Lösenordet som används för att logga in på växelriktarens Wi-Fi-modul. | Lösenordet som används för att logga in på växelriktarens WiFi-modul. |
+| 954261134 | `component::sofar::config::step::reconfigure::description` | Update where this inverter is reached, for example after it moved to another address or its RS485 bus was rewired. Moving it between a network and a serial connection keeps this entry and its history.<br><br>It has to stay the same inverter: the serial number that answers is checked against the one this entry was set up with. | Uppdatera adressen som används för att nå växelriktaren, till exempel om den får en ny adress eller om RS-485-bussen kopplas om. Om du byter mellan nätverks- och serieanslutning behålls konfigurationsposten och dess historik.<br><br>Det måste vara samma växelriktare: serienumret från växelriktaren kontrolleras mot serienumret för enheten som posten konfigurerades med. | Uppdatera var växelriktaren nås, till exempel om den har flyttats till en annan adress eller om dess RS485-buss har kopplats om. Att flytta den mellan en nätverksanslutning och en seriell anslutning behåller den här posten och dess historik.<br><br>Det måste vara samma växelriktare: serienumret som svarar kontrolleras mot det som posten ursprungligen konfigurerades med. |
+| 954270858 | `component::chess_com::exceptions::update_error::message` | An error occurred while communicating with Chess.com: {error} | Ett fel uppstod i kommunikationen med Chess.com: {error} | Ett fel uppstod vid kommunikation med Chess.com: {error} |
+| 954270859 | `component::analytics_insights::exceptions::connection_error::message` | Could not reach Home Assistant Analytics while fetching {endpoint}: {error} | Det gick inte att nå Home Assistant Analytics när {endpoint} hämtades: {error} | Det gick inte att nå Home Assistant Analytics vid hämtning av {endpoint}: {error} |
+| 954270863 | `component::knocki::exceptions::update_error::message` | An error occurred while communicating with Knocki | Det gick inte att kommunicera med Knocki. | Ett fel uppstod vid kommunikation med Knocki. |
+| 954270929 | `component::youtube::exceptions::update_error::message` | An error occurred while communicating with YouTube. | Ett fel uppstod i kommunikationen med YouTube. | Ett fel uppstod vid kommunikation med YouTube. |
+| 954271015 | `component::open_router::exceptions::api_error::message` | Error communicating with the OpenRouter API: {error} | Fel i kommunikationen med OpenRouter-API:t: {error} | Fel vid kommunikation med OpenRouter-API:t: {error} |
+| 954271027 | `component::smartthings::exceptions::cannot_connect::message` | An error occurred while communicating with SmartThings: {error} | Ett fel uppstod i kommunikationen med SmartThings: {error} | Ett fel uppstod vid kommunikation med SmartThings: {error} |
+| 954271030 | `component::smartthings::exceptions::dishwasher_machine_state::message` | Can only be changed when the dishwasher machine state is {machine_state} | Kan bara ändras när diskmaskinen är i läget {machine_state} | Kan bara ändras när diskmaskinens maskintillstånd är {machine_state} |
+| 954271033 | `component::spotify::exceptions::invalid_account::message` | Invalid Spotify account specified | Det angivna Spotify-kontot är ogiltigt. | Ogiltigt Spotify-konto har angetts. |
 
-`{webhook_url}`
-
-Leave the secret empty to use polling only. | Valfritt: Lägg till webhook-URL:en i SmartyPlants-appen för omedelbara uppdateringar utöver pollning varje minut. Klistra sedan in signeringshemligheten som visas.
-
-`{webhook_url}`
-
-Lämna hemligheten tom om du bara vill använda pollning. | Valfritt: för omedelbara uppdateringar utöver avläsning varje minut lägger du till webhook-URL:en i SmartyPlants-appen och klistrar sedan in signeringshemligheten nedan.
-
-`{webhook_url}`
-
-Lämna hemligheten tom för att bara använda avläsning. |
-| 953952648 | `component::smartyplants::config::step::webhook::title` | Enable live updates | Aktivera omedelbara uppdateringar | Aktivera direkta uppdateringar |
-| 953952649 | `component::smartyplants::entity::sensor::fertilize::name` | Fertilize in | Tid till nästa gödsling | Gödsla om |
-| 954204460 | `component::wiz::exceptions::timeout::message` | Timed out waiting for the WiZ device to respond | Tidsgränsen överskreds i väntan på svar från WiZ-enheten. | Tidsgränsen överskreds medan systemet väntade på svar från WiZ-enheten. |
-| 954204581 | `component::midea::entity::sensor::energy_consumption_24h::name` | 24h window energy consumption | Energiförbrukning de senaste 24 timmarna | Energiförbrukning under 24 timmar |
-| 954236383 | `component::rejseplanen::config::step::reauth_confirm::data_description::api_key` | API key provided by Rejseplanen.dk | API-nyckel från Rejseplanen.dk | API-nyckel tillhandahållen av Rejseplanen.dk |
-| 954236400 | `component::energyid::exceptions::unload_failed::message` | Error while unloading the EnergyID entry. | Ett fel uppstod när EnergyID-integreringen skulle stängas av. | Fel när EnergyID-posten kopplades från. |
-| 954236504 | `component::acmeda::exceptions::hub_reset_failed::message` | Could not reset the Acmeda hub while unloading | Det gick inte att återställa Acmeda-hubben när integreringen stängdes av. | Det gick inte att återställa Acmeda-hubben när den kopplades från. |
-
-Nästa aktiva nyckel-ID: **953559256**. Aktiv granskning återstår för **155** delta-poster; **2783** matchar tidigare granskningar och **371** har följdgranskats.
-
-## Example automation using `{new_action_1}` action:
-
-{example_yaml_1}
-
-## Example automation using `{new_action_2}` action:
-
-{example_yaml_2} | Åtgärden `{action}` är föråldrad och tas bort i en framtida version.
-
-Uppdatera dina automationer och skript så att de i stället använder aviseringsentiteterna med åtgärden `{new_action_1}` eller `{new_action_2}`.
-
-## Exempel på automation med åtgärden `{new_action_1}`:
-
-{example_yaml_1}
-
-## Exempel på automation med åtgärden `{new_action_2}`:
-
-{example_yaml_2} | Åtgärden `{action}` är föråldrad och tas bort i en framtida version.
-
-Uppdatera dina automationer och skript så att de använder aviseringsentiteterna med åtgärderna `{new_action_1}` eller `{new_action_2}` i stället.
-
-## Exempel på automation som använder åtgärden `{new_action_1}`:
-
-{example_yaml_1}
-
-## Exempel på automation som använder åtgärden `{new_action_2}`:
-
-{example_yaml_2} |
-| 950449332 | `component::nfandroidtv::services::send_message::fields::interactive::description` | Interactive mode that enables manual dismissal or expansion for additional details via the remote control. | Interaktivt läge där du kan avvisa aviseringen eller visa fler uppgifter med fjärrkontrollen. | Interaktivt läge som gör det möjligt att avvisa manuellt eller visa mer information med fjärrkontrollen. |
-
-Nästa aktiva nyckel-ID: **952061500**. Aktiv granskning återstår för **275** delta-poster; **2663** matchar tidigare granskningar och **371** har följdgranskats.
+Nästa aktiva nyckel-ID: **954243983**. Aktiv granskning återstår för **131** delta-poster; **2783** matchar tidigare granskningar och **395** har följdgranskats.
