@@ -73004,12 +73004,13 @@
         "review_status": "linguistically-reviewed-current-lokalise",
         "snapshot_date": "2026-11-24"
       },
-      "fresh_review_status": "source-absent-follow-up",
-      "review_note": "Lokalise-only Willow key is absent from willow/strings.json. The shared OAuth2 source text exists under homeassistant/strings.json and points to the common translation.",
+      "fresh_review_status": "resolved-shared-source-duplicate",
+      "review_note": "Resolved as an obsolete component-specific duplicate. The OAuth2 base flow uses the shared Home Assistant translation.",
       "final_sv": "Inga OAuth2-implementationer är tillgängliga just nu.",
       "current_sv_reviewed_at": "2026-11-28",
-      "evidence": "No Willow-specific abort entry exists in the pinned willow/strings.json. Willow inherits the OAuth2 flow; the shared homeassistant::config::abort::oauth_implementation_unavailable source entry aliases common::config_flow::abort::oauth2_implementation_unavailable and has a verified Swedish translation. The Lokalise Willow key is therefore a source-absent duplicate and remains excluded from active Core TMX.",
-      "followup_required": "Confirm the runtime common-string fallback and whether the orphaned Willow-specific Lokalise key should be archived; do not restore it to active Core TMX without a source entry."
+      "evidence": "Pinned Core source and test confirm OAuth2 abort reasons are shared by the Home Assistant integration: config_entry_oauth2_flow.py defines oauth_implementation_unavailable as shared and the test asserts translation_domain == HOMEASSISTANT_DOMAIN. homeassistant/strings.json aliases it to common::config_flow::abort::oauth2_implementation_unavailable. The shared Lokalise key 921252341 / translation 9561554837 is API-verified and present in canonical TMX. The Willow-only key 931975928 has no source entry and was removed from active TMX.",
+      "followup_required": null,
+      "source_resolution": "shared-homeassistant-oauth-abort"
     },
     {
       "key_id": "933990717",
@@ -84158,7 +84159,7 @@
     "986788155",
     "986810238"
   ],
-  "latest_batch_summary": "All 15 remaining active deltas exactly matched saved review/readback records; each was API- and TMX-verified. No active delta review remains; one source-absent Willow follow-up is still open.",
+  "latest_batch_summary": "No active delta review remains. Fifteen final rows were API/TMX verified; the source-absent Willow duplicate was resolved through the shared Home Assistant OAuth2 translation and removed from active TMX.",
   "next_pending_key_id": null,
   "retroactive_reconciled_rows_corrected_this_pass": 3,
   "last_batch": {
@@ -84168,7 +84169,10 @@
     "api_verified_rows": 15,
     "canonical_tmx_matches": 15,
     "prior_classification_restorations": 3,
-    "source_absent_followups": 1
+    "source_absent_followups": 1,
+    "source_absent_duplicate_resolved": "931975928",
+    "active_tmx_orphan_removed": 1
   },
-  "source_absent_followups": 1
+  "source_absent_followups": 0,
+  "source_absent_resolved": 1
 }
