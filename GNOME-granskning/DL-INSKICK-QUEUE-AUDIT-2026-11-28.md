@@ -144,3 +144,12 @@ Efter den första kontrollen skickades `networkmanager-vpnc/main/po` in kl. 17:5
 
 
 Efter första kontrollen har även `postr/master/po` skickats in kl. 18:08 UTC. 61/0/0, POT-hash verifierad och aktuell uppladdningsåtgärd bekräftad före uppladdning.
+
+
+Efter första kontrollen skickades även `libgedit-gtksourceview/main/po` in kl. 18:18 UTC. 69/0/0, aktuell POT matchad och kommentaren verifierad.
+
+
+`five-or-more/main/po` skickades in kl. 18:28 UTC efter ny kontroll; 72/0/0 och sammanslagna poster matchar.
+
+
+`krb5-auth-dialog/main/help` skickades in 18:38 UTC. Alla 61 aktiva poster matchar senaste POT; API och sammanslagna poster är verifierade.

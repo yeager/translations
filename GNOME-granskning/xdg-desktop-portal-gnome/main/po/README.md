@@ -1,7 +1,7 @@
 # xdg-desktop-portal-gnome — main/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/xdg-desktop-portal-gnome/main/po/sv/>
-- Käll-POT: `xdg-desktop-portal-gnome.main.pot`, hämtad 2026-11-24
+- Käll-POT: `xdg-desktop-portal-gnome.main.pot`, hämtad på nytt 2026-11-28; SHA-256 `7393c2c749d0ce9c8aa1afc1522d2c4e79eb38c3e4aa5b6cbe2e60e78e26880b`
 - Utgångsstatistik: 74 översatta, 0 oöversatta, 0 fuzzy
 - Slutstatistik: 74 översatta, 0 oöversatta, 0 fuzzy
 - Ändrade befintliga strängar: 2
@@ -19,7 +19,6 @@ Nylander `<gnome@danielnylander.se>`.
 - `msgfmt --check`: godkänd
 - `msgcmp --use-fuzzy`: godkänd mot senaste POT
 - `l10n-lint --language sv --format json`: 0 fel, 0 varningar
-- `hunspell-sv`: kunde inte köras eftersom den svenska Hunspell-ordlistan
-  saknas lokalt.
+- Hunspell-SV kördes. Okända ord är acceleratorfragmentet `ppna` och kodtermen `fil.ändelse`; rålista finns i `hunspell-unknown-2026-11-28.txt`.
 
-Ingen GNOME-inskickning har gjorts enligt arbetsmålet.
+Färsk API-kontroll: 74/0/0, `UploadTranslation` tillgänglig, `main` olåst och ingen kommentar idag. Väntar på senare rate-limitfönster.

@@ -10,4 +10,6 @@
 
 `msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` har körts utan fel eller varningar.
 
-Ingen GNOME-inskickning har gjorts.
+Hunspell-SV kördes; kvarvarande ord är produktnamn, namn och sammansättningar kring Wallabag (`hunspell-unknown-2026-11-28.txt`). Inga uppenbara stavfel hittades.
+
+Färsk API-kontroll: 70/0/0, uppladdningsåtgärd finns, `master` är olåst och ingen kommentar är registrerad idag. Väntar på nästa tiominutersslot.

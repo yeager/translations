@@ -2,7 +2,7 @@
 
 - GNOME-aktivitet: <https://l10n.gnome.org/vertimus/gnome-mines/main/po/sv/>
 - Granskad: 2026-11-23
-- Aktuell POT: 75 aktiva strängar
+- Aktuell POT: 75 aktiva strängar, hämtad på nytt 2026-11-28; SHA-256 `85f7e3e1318cd0e573602d0f008dd104e85d39580b9b95c3c87ca305c2b8cc66`
 - Nya översättningar: 0
 - Korrigerade befintliga översättningar: 4
 

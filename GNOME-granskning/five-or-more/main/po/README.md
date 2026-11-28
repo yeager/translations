@@ -19,7 +19,6 @@ svensk formulering. Platshållare, markup och acceleratorer är oförändrade.
 - `msgfmt --check`: godkänd
 - `msgcmp --use-fuzzy`: godkänd mot senaste POT
 - `l10n-lint --language sv --format json`: 0 fel, 0 varningar
-- `hunspell-sv`: kunde inte köras eftersom den svenska Hunspell-ordlistan
-  saknas lokalt (Hunspell rapporterar att ordlistan `sv` inte kan öppnas).
+- Hunspell-SV kördes. Okända ord är egennamn, copyrightnamn, acceleratorfragment och app-id; de finns i `hunspell-unknown-2026-11-28.txt`. Inga vanliga svenska stavfel hittades.
 
-Ingen GNOME-inskickning har gjorts enligt arbetsmålet.
+Färsk API-kontroll: 72/0/0 och uppladdningsåtgärd tillgänglig; `main` är olåst och ingen kommentar är registrerad idag. Inskickad 2026-11-28 kl. 18:28 UTC med ”Granskad och klar”; API, aktivitet och sammanslagna aktiva poster bekräftar 72/0/0.

@@ -2,7 +2,7 @@
 
 - GNOME-aktivitet: <https://l10n.gnome.org/vertimus/network-manager-sstp/master/po/sv/>
 - Granskad: 2026-11-24
-- Aktuell POT: 73 aktiva strängar; 73 översatta, 0 fuzzy och 0 oöversatta efter granskning.
+- Aktuell POT: 73 aktiva strängar, hämtad på nytt 2026-11-28; SHA-256 `e9c59355a71913602b266dab2657bbd934cd05ad65374683f7b71d5b5e8bd8fa`; 73 översatta, 0 fuzzy och 0 oöversatta efter granskning.
 - Nya översättningar: 0
 - Rättade befintliga översättningar: 16
 
@@ -14,4 +14,6 @@ Språkgranskningen rättar betydelse och idiomatik i bland annat certifikatinst�
 
 `msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` har körts utan fel eller varningar. Platshållarkontrollen hittar inga avvikelser. Hunspell-utdata består av tekniska produkt- och protokollnamn.
 
-Ingen GNOME-inskickning har gjorts.
+Hunspell-SV kördes; okända ord är namn på protokoll, produkter och standarder samt tekniska sammansättningar. Rålistan finns i `hunspell-unknown-2026-11-28.txt`; inga vanliga svenska stavfel hittades.
+
+Färsk API-kontroll visar 73/0/0, `UploadTranslation` tillgänglig, `master` olåst och ingen aktivitet i dag. Inskickning väntar på rate-limitintervallet.
