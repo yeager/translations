@@ -1,12 +1,12 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Hämtad 2026-11-28 17:18 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Hämtad 2026-11-28 17:23 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer (HTML)](TERMINOLOGI.html) · [Markdown](TERMINOLOGI.md).
 
 - Kataloger: 575
 - Kataloger med öppna poster enligt GNOME-statistiken: 118
-- Kataloger som behöver arbete lokalt: 301
+- Kataloger som behöver arbete lokalt: 300
 - Oöversatta strängar: 20,007
 - Fuzzy-strängar: 3,632
 
@@ -166,7 +166,7 @@ Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik. Om den arkiv
 | Gränssnitt | Default (99% translated) | [xdg-desktop-portal-gtk](https://l10n.gnome.org/vertimus/xdg-desktop-portal-gtk/main/po/sv/) | main | 34 | 0 | 0 | Klar | X | 6 | Klar och inskickad (2026-11-23): 34 strängar granskade; sex befintliga översättningar rättade. Uppladdad 2026-11-23 med kommentaren ”Granskad och klar”; aktivitetssidan bekräftar sammanslagning och 34/0/0. [original](xdg-desktop-portal-gtk/main/po/xdg-desktop-portal-gtk.main.sv.original.po), [granskad](xdg-desktop-portal-gtk/main/po/xdg-desktop-portal-gtk.main.sv.reviewed.po), [diff](xdg-desktop-portal-gtk/main/po/xdg-desktop-portal-gtk.main.sv.review.diff), [notering](xdg-desktop-portal-gtk/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [yelp](https://l10n.gnome.org/vertimus/yelp/master/po/sv/) | master | 83 | 0 | 0 | Klar | X | 4 | Klar och inskickad (2026-11-23): Hela 83-posterskatalogen är radgranskad: 4 befintliga översättningar har korrigerats och 0 oöversatta eller fuzzy återstår. msgfmt, msgcmp, l10n-lint samt platshållar- och acceleratorgranskning saknar fel. Skickad till Damned Lies 2026-11-23 med kommentaren ”Granskad och klar”. [original](yelp/master/po/yelp.master.sv.original.po), [granskad](yelp/master/po/yelp.master.sv.reviewed.po), [diff](yelp/master/po/yelp.master.sv.review.diff), [notering](yelp/master/po/README.md) |
 
-## Helt klara men utan ändringar (18)
+## Helt klara men utan ändringar (19)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | Status / GNOME-statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -186,6 +186,7 @@ Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik. Om den arkiv
 | Gränssnitt | Default (99% translated) | [lorem](https://l10n.gnome.org/vertimus/lorem/master/po/sv/) | master | 25 | 0 | 0 | Klar | X | 0 | Klar utan ändringar (2026-11-23): Aktuell 25-strängarskatalog är radgranskad mot senaste POT; 0 oöversatta och 0 fuzzy återstår. Inga översättningsändringar behövdes. msgfmt, msgcmp och l10n-lint saknar fel. Ingen GNOME-inskickning har gjorts. [original](lorem/master/po/lorem.master.sv.original.po), [granskad](lorem/master/po/lorem.master.sv.reviewed.po), [diff](lorem/master/po/lorem.master.sv.review.diff), [notering](lorem/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [msitools](https://l10n.gnome.org/vertimus/msitools/master/po/sv/) | master | 32 | 0 | 0 | Klar | X | 0 | Klar och inskickad (2026-11-23): 32 strängar, 0 fuzzy och 0 oöversatta. Uppladdad 2026-11-23 med kommentaren ”Granskad och klar”; aktivitetssidan visar 32/0/0. Kommentarerna 2026-11-24 behandlade översättningsbara metavariabler; en aktuell API-filjämförelse visar att den publicerade svenska katalogen redan matchar den granskade filen exakt. Inga ytterligare ändringar behöver skickas. [original](msitools/master/po/msitools.master.sv.original.po), [granskad](msitools/master/po/msitools.master.sv.reviewed.po), [diff](msitools/master/po/msitools.master.sv.review.diff), [notering](msitools/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [nostalgia — Set historic GNOME wallpapers](https://l10n.gnome.org/vertimus/nostalgia/main/po/sv/) | main | 7 | 0 | 0 | Klar | X | 0 | Klar utan ändringar (2026-11-24): Hela 7-strängarskatalogen är radgranskad mot senaste POT utan ändringsbehov; 0 oöversatta och 0 fuzzy återstår. msgfmt, msgcmp och l10n-lint saknar fel eller varningar. Ingen GNOME-inskickning har gjorts. [original](nostalgia/main/po/nostalgia.main.po.sv.original.po), [granskad](nostalgia/main/po/nostalgia.main.po.sv.reviewed.po), [diff](nostalgia/main/po/nostalgia.main.po.sv.review.diff), [notering](nostalgia/main/po/README.md) |
+| Gränssnitt | Default (99% translated) | [orca](https://l10n.gnome.org/vertimus/orca/gnome-51/po/sv/) | gnome-51 | 1878 | 0 | 0 | Klar | X | 0 | Klar utan ändringar (2026-11-28): Alla 1 878 aktiva strängar är kompletta mot senaste POT (1 878/0/0) och exakt matchar den radgranskade/inskickade main/po-filen. Ingen översättningsskillnad att skicka. msgcmp och msgfmt godkända; ingen dublettuppladdning. Ingen GNOME-inskickning har gjorts. [original](orca/gnome-51/po/orca.gnome-51.sv.original.po), [granskad](orca/gnome-51/po/orca.gnome-51.sv.reviewed.po), [diff](orca/gnome-51/po/orca.gnome-51.sv.review.diff), [notering](orca/gnome-51/po/README.md) |
 | Gränssnitt | Default (99% translated) | [xdg-user-dirs](https://l10n.gnome.org/vertimus/xdg-user-dirs/master/po/sv/) | master | 28 | 0 | 0 | Klar | X | 0 | Klar utan ändringar (2026-11-23): Hela 28-posterskatalogen är radgranskad mot aktuell POT: 0 oöversatta, 0 fuzzy och ingen textändring var motiverad. msgfmt, msgcmp och l10n-lint saknar fel. Ingen GNOME-inskickning har gjorts. [original](xdg-user-dirs/master/po/xdg-user-dirs.master.sv.original.po), [granskad](xdg-user-dirs/master/po/xdg-user-dirs.master.sv.reviewed.po), [diff](xdg-user-dirs/master/po/xdg-user-dirs.master.sv.review.diff), [notering](xdg-user-dirs/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [yelp-xsl](https://l10n.gnome.org/vertimus/yelp-xsl/master/po/sv/) | master | 64 | 0 | 0 | Klar | X | 0 | Klar utan ändringar (2026-11-23): Hela 64-posterskatalogen är radgranskad mot aktuell POT: 0 oöversatta, 0 fuzzy och ingen textändring var motiverad. msgfmt, msgcmp, l10n-lint och XML-platshållarjämförelse saknar fel. Ingen GNOME-inskickning har gjorts. [original](yelp-xsl/master/po/yelp-xsl.master.sv.original.po), [granskad](yelp-xsl/master/po/yelp-xsl.master.sv.reviewed.po), [diff](yelp-xsl/master/po/yelp-xsl.master.sv.review.diff), [notering](yelp-xsl/master/po/README.md) |
 
@@ -306,7 +307,7 @@ Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik. Om den arkiv
 | Gränssnitt | Default (99% translated) | [squeekboard](https://l10n.gnome.org/vertimus/squeekboard/main/po/sv/) | main | 6 | 0 | 0 | Klar | X | 0 | Externt blockerad (2026-11-23): Hela sexsträngarskatalogen är lokalt komplett: 0 oöversatta, 0 fuzzy och ingen textändring var motiverad. msgfmt, msgcmp och l10n-lint saknar fel. Damned Lies API svarar state None och reservation nekas med HTTP 403, så inskickning är externt blockerad. [original](squeekboard/main/po/squeekboard.main.sv.original.po), [granskad](squeekboard/main/po/squeekboard.main.sv.reviewed.po), [diff](squeekboard/main/po/squeekboard.main.sv.review.diff), [notering](squeekboard/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [xdg-user-dirs-gtk](https://l10n.gnome.org/vertimus/xdg-user-dirs-gtk/master/po/sv/) | master | 11 | 0 | 0 | Klar | X | 3 | Externt blockerad (2026-11-23): Aktuell 11-strängarskatalog: tre befintliga kvalitetsbrister är rättade. msgfmt, msgcmp och l10n-lint är felfria. Inskickad till DL 2026-11-23 med kommentaren ”Granskad och klar”. Inskickning blockerad: Damned Lies API saknar UploadTranslation (tillgängliga åtgärder: ReserveForTranslation, WriteAComment). Senaste Damned Lies-API-kontroll: tillgänglig åtgärd endast WriteAComment; UploadTranslation och ReserveForTranslation saknas. [original](xdg-user-dirs-gtk/master/po/xdg-user-dirs-gtk.master.sv.original.po), [granskad](xdg-user-dirs-gtk/master/po/xdg-user-dirs-gtk.master.sv.reviewed.po), [diff](xdg-user-dirs-gtk/master/po/xdg-user-dirs-gtk.master.sv.review.diff), [notering](xdg-user-dirs-gtk/master/po/README.md) |
 
-## Behöver arbete (301)
+## Behöver arbete (300)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | Status / GNOME-statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -576,7 +577,6 @@ Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik. Om den arkiv
 | Gränssnitt | Default (99% translated) | [NetworkManager-openconnect](https://l10n.gnome.org/vertimus/networkmanager-openconnect/main/po/sv/) | main | 1665 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [ocrfeeder](https://l10n.gnome.org/vertimus/ocrfeeder/master/po/sv/) | master | 321 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [ocrfeeder](https://l10n.gnome.org/vertimus/ocrfeeder/master/help/sv/) | master | 135 | 0 | 0 | Klar |  | — | Ej granskad |
-| Gränssnitt | Default (99% translated) | [orca](https://l10n.gnome.org/vertimus/orca/gnome-51/po/sv/) | gnome-51 | 1878 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [orca](https://l10n.gnome.org/vertimus/orca/gnome-51/help/sv/) | gnome-51 | 1031 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [pan](https://l10n.gnome.org/vertimus/pan/master/help/sv/) | master | 442 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [papers](https://l10n.gnome.org/vertimus/papers/gnome-51/po/sv/) | gnome-51 | 472 | 0 | 0 | Klar |  | — | Ej granskad |
