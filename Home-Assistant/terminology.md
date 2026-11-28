@@ -178,3 +178,10 @@ påfyllningsräknare.
 | Chess960 | Chess960 | Etablerat egennamn på schackvarianten; behålls oförändrat i sensorbenämningar. |
 | Bullet chess | bulletschack | Chess.com-mätarna avser partier i bulletvarianten; bulletschack är en tydlig svensk sammansättning. |
 | Notification tag (HTML5 push) | aviseringens tagg | Identifierar en pushavisering; en ny avisering med samma tagg ersätter den befintliga. |
+| Plane (Forecast.Solar) | solpanelsgrupp | Varje plan av solpaneler har egna riktningar och Wp-effekt; den aktuella UI-kontexten behandlar det som en grupp. |
+| Declination (solar plane) | lutning | HA-formuläret anger 0° som vågrät och 90° som lodrät. |
+| Watt peak (Wp) | toppeffekt (Wp) | Sammanlagd nominell toppeffekt för solcellsmoduler. |
+| AES-128 encryption key | AES-128-krypteringsnyckel | OpenDisplay kräver exakt 32 hexadecimala tecken för AES-128-nyckeln. |
+| Minor (NINA severity) | lindrig | Allvarlighetsgrad för NINA-varning. |
+| Attribution domains (Mastodon) | domäner för källangivelser | Domäner tillåtna att ange Mastodon-kontot som källa. |
+| Old Glory (LIFX theme) | Old Glory | LIFX visar detta som ett namngivet tema. Betydelsen eller en svensk officiell benämning är inte verifierad; behåll originalnamnet. |

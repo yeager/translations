@@ -10,12 +10,12 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ## Live-delta · 2026-11-28
 
-Den färska Lokalise-exporten omfattar 77 619 Core-nycklar och 77 621 segment; 107 nycklar saknar användbart engelsk/svenskt par. 3 310 liveposter skiljer sig från äldre snapshot. 2 493 har avstämts mot exakt tidigare granskning; 99 har förnyats i eftergranskning, inklusive åtta rättelser som sparats i Lokalise. **718 återstår.** Nästa key ID 826465723. Full kö och status finns i [live-delta-rapporten](2026-11-28-live-change-pending.md).
+Den färska Lokalise-exporten omfattar 77 619 Core-nycklar och 77 621 segment; 107 nycklar saknar användbart engelsk/svenskt par. 3 310 liveposter skiljer sig från äldre snapshot. 2 493 har avstämts mot exakt tidigare granskning; 147 har förnyats i eftergranskning, inklusive åtta rättelser som sparats i Lokalise. **670 återstår.** Nästa key ID 828643076. Full kö och status finns i [live-delta-rapporten](2026-11-28-live-change-pending.md).
 
 
 ## Senaste batch · 2026-11-28
 
-Block **77 537–77 656**: 120/120 granskade (91 direkta och 29 referenser till 24 mål); ingen tidigare rapportträff i intervallet. 84 tomma mål kompletterades; totalt 95 radvärden och fem delade mål uppdaterades och API-lästes tillbaka. Referenser 29/29, platshållare 120/120, inga pluralnycklar eller tomma värden. TMX validerar med 42 340 enheter. HTML-terminologirapporten har 253 datarader med kommentar per term. Se `2026-11-28-reviewed-core-77537-77656.md` och JSON-underlagen.
+Block **77 537–77 656**: 120/120 granskade (91 direkta och 29 referenser till 24 mål); ingen tidigare rapportträff i intervallet. 84 tomma mål kompletterades; totalt 95 radvärden och fem delade mål uppdaterades och API-lästes tillbaka. Referenser 29/29, platshållare 120/120, inga pluralnycklar eller tomma värden. TMX validerar med 42 340 enheter. HTML-terminologirapporten har 260 datarader med kommentar per term. Se `2026-11-28-reviewed-core-77537-77656.md` och JSON-underlagen.
 
 ### Nuvarande status · 2026-11-28
 
