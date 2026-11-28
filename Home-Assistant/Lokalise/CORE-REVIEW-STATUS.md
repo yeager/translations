@@ -1,12 +1,41 @@
 # Home Assistant Core – aktuell granskningsstatus
 
-Senast uppdaterad: 2026-11-27
+Senast uppdaterad: 2026-11-28
 
 Aktuell Home Assistant Core-källrevision: 1d07105b760c73093145526a51758938e87cc658
 
 Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ## Aktuellt läge
+
+## Senaste batch · 2026-11-28
+
+Block **77 537–77 656**: 120/120 granskade (91 direkta och 29 referenser till 24 mål); ingen tidigare rapportträff i intervallet. 84 tomma mål kompletterades; totalt 95 radvärden och fem delade mål uppdaterades och API-lästes tillbaka. Referenser 29/29, platshållare 120/120, inga pluralnycklar eller tomma värden. TMX validerar med 42 340 enheter. HTML-terminologirapporten har 245 datarader med kommentar per term. Se `2026-11-28-reviewed-core-77537-77656.md` och JSON-underlagen.
+
+### Nuvarande status · 2026-11-28
+
+Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den nya live-exporten har 77 619 aktiva nycklar med svensk/engelsk text (77 621 segment) och 107 nycklar i exkluderingsinventeringen. Av 3 310 liveposter ändrade sedan snapshoten matchar 2 473 en tidigare granskning utan senare ändring; 271 har följdgranskats och 566 återstår. Senaste batchen granskade 24 köposter och en relaterad beskrivning: 21 oförändrade, fem sparade/lästa via API och två historiska korrigeringar. **566 ändringar återstår för granskning.** Nästa nyckel-ID: **886190078**. Se `2026-11-28-live-change-pending.md` och JSON-underlaget.
+
+Kanonisk HA-TMX validerar med 42 340 enheter; dess speglar ska vara byteidentiska. HTML-terminologirapporten HA/MA innehåller 259 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
+
+### Senaste batch · 2026-11-28
+
+Block **76 937–77 056**: 120/120 granskade (63 direkta och 57 referenser till 14 mål); inga tidigare rapportspår. 24 ändringar sparades och lästes tillbaka; sju saknade sensorvärden kompletterades. Referenser 57/57, platshållare 120/120, pluralnycklar 0. `svlang` gav noll skrivregel- och anglicismträffar. Hunspell flaggade inga måltexter. TMX validerar med 41 725 enheter. Se `2026-11-28-reviewed-core-76937-77056.md` och JSON-underlagen.
+
+### Senaste batch · 2026-11-28
+
+Block **76 817–76 936**: 120/120 granskade (23 direkta och 97 referenser till 89 mål); 24 nycklar hade tidigare granskningsdata. Sjutton ändringar sparades och lästes tillbaka. Referenser 97/97, platshållare 120/120, pluralnycklar 0. `svlang` gav noll skrivregel- och anglicismträffar. Hunspell flaggade först `Programfas`; termen verifierades mot tidigare HA-användning, lades till båda ordböckerna och regressionstestet. Hunspell-testsvit 19/19. TMX validerar med 41 604 enheter. Se `2026-11-28-reviewed-core-76817-76936.md` och JSON-underlagen.
+
+### Senaste batch · 2026-11-28
+
+Block **76 697–76 816**: 120/120 granskade (109 direkta, 11 referenser), varav 81 hade tidigare dataregistreringar; 16 nycklar förekom i tidigare löpande rapporttext. Fyra ändringar sparades och lästes tillbaka. Referenser 11/11, platshållare 120/120, pluralnycklar 0. Termkontroll med svlang gav noll skrivregel- och anglicismträffar; Hunspell-SV och utökad ordlista flaggade inga måltermer. TMX validerar med 41 508 enheter. Se `2026-11-28-reviewed-core-76697-76816.md` och JSON-underlagen.
+
+
+- Batch 64 097–64 216: 120 positioner granskades (67 direkta, 46 referenser, 7 äldre källfrånvarande poster); 118 hade tidigare rapporter. 27 ändringar i intervallet och sex delade Husqvarna-mål utanför intervallet sparades/lästes tillbaka (33 poster totalt). Referenser 46/46, platshållare 113/113, inga pluralnycklar; `svlang` utan skrivregel- eller anglicismträffar. TMX validerar med 35 771 enheter (35 540 Lokalise-ID, 231 historiska). Nästa position 64 217; 13 440 indexpositioner återstår. Se `2026-11-27-reviewed-core-64097-64216.md` och JSON-underlagen.
+
+- Batch 63 977–64 096: 120 positioner granskades (97 direkta, 15 referenser, 8 äldre källfrånvarande poster); 36 hade tidigare rapporter. Tretton ändringar sparades/lästes tillbaka. Referenser 15/15, platshållare 112/112, inga pluralnycklar; `svlang` utan skrivregel- eller anglicismträffar. En SolarEdge-etikett för negativ anläggningsgräns behöver dokumentationskontroll. TMX validerar med 35 768 enheter (35 537 Lokalise-ID, 231 historiska). Nästa position 64 097; 13 560 indexpositioner återstår. Se `2026-11-27-reviewed-core-63977-64096.md` och JSON-underlagen.
+
+- Batch 63 857–63 976: samtliga 120 positioner granskades (85 direkta, 31 referenser, 4 äldre källfrånvarande poster); 23 hade tidigare rapporter. 23 ändringar sparades/lästes tillbaka i intervallet och sex delade referensmål synkades retroaktivt. Referenser 31/31, platshållare 116/116, pluralnycklar 0; `svlang` utan skrivregel- eller anglicismträffar. TMX validerar med 35 757 enheter (35 526 Lokalise-ID, 231 historiska). Nästa position 63 977; 13 680 indexpositioner återstår. Se `2026-11-27-reviewed-core-63857-63976.md` och JSON-underlagen.
 
 - Batch 63 737–63 856: 120 positioner granskades (96 direkta, 20 referenser, 4 källfrånvarande äldre nycklar); 31 tidigare rapporterade kontrollerades om. Elva ändringar sparades/lästes tillbaka. Referenser 20/20, platshållare 116/116, pluralnycklar 0; `svlang` utan skrivregelfel. Tre semantiska uppföljningar är markerade för Lyric, SOFAR Time of Use och Lunatone DALI-status. TMX validerar med 35 757 enheter (35 526 Lokalise-ID, 231 historiska). Nästa position 63 857; 13 800 positioner återstår. Se `2026-11-27-reviewed-core-63737-63856.md` och JSON-underlagen.
 - Batch 63 617–63 736: samtliga 120 positioner granskades (95 direkta, 16 referenser, 9 äldre källfrånvarande poster); 34 hade tidigare rapporter. 37 nettorättelser inom intervallet sparades/lästes tillbaka; två förslag var redan identiska. Fyra ytterligare delade SolarEdge-poster synkroniserades retroaktivt. Referenser 17/17, platshållare 111/111, pluralnycklar 0; `svlang` utan skrivregelfel. TMX validerar med 35 757 enheter (35 526 Lokalise-ID, 231 historiska). Nästa position 63 737; 13 920 positioner återstår. Se `2026-11-27-reviewed-core-63617-63736.md` och JSON-underlagen.
@@ -941,3 +970,19 @@ Terminologiverifiering av Husqvarna GeoFence ledde till en separat retroaktiv ko
 ### Senaste batch: 48 617–48 736
 
 120 positioner granskades: 84 direkta strängar, 25 referenser och 11 historiska poster som redan fanns dokumenterade. Sex MTA-strängar korrigerades; två Mastodon-mål uppdaterades retroaktivt så att samtliga referenser matchar. Platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med Advantage Air, Daikin, Hypontech, Indevolt, MTA och Mealie-termer; 19/19 tester passerade utan release. TMX validerar med 33 308 poster (33 077 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 737**; **28 804 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48617-48736.md` och JSON-underlagen.
+
+### Fortsättning 2026-11-28 · batch 76 577–76 696
+
+Samtliga 120 poster radgranskades mot Core-revision `1d07105b760c73093145526a51758938e87cc658`: 97 direkta källmatchningar och 23 referenser till 23 mål. Inga tidigare rapportspår hittades för intervallets nycklar. 33 direkta översättningar sparades och lästes tillbaka via Lokalise API; en Turbo Grill-ägare följde sin källreferens automatiskt efter måländringen. Nio tomma översättningar kompletterades. Tio kanoniska ugnsmål uppdaterades och tio övre ugnsalias verifierades. Alla referenser matchar upplöst svensk måltext, platshållare 120/120 och pluralnycklar 0.
+
+Hunspell-sv:s båda ordböcker accepterar texterna efter att Electrolux-programnamn, `sous` i `sous vide` och `XL` lagts till med källstöd; regressioner 19/19. `svlang skrivregler --enable-interpunktion` och `svlang svengelska` gav inga träffar. `swedish-foss-terminology` fick tio spårbara Electrolux-poster; exporten validerar 105 807 termer.
+
+HA-TM-manifest: 153 unika poster; två tidigare felaktiga `Turbogrillning`-poster ersattes av `Turbo Grill`. Kanonisk TMX validerad: **41 469 TU**, samtliga 153 manifestpar matchar.
+
+Kvarstår: tvättprogrammen `Heavy`/`Heavy/Jeans` kräver modellmanual; Forecas `icing` är fortsatt brett översatt eftersom API:t inte definierar undergruppen. `CHIPS_AIRFRY`-källavvikelsen är dokumenterad och målet korrigerat retroaktivt. Senaste granskade position **76 696**; nästa **76 697**; **960 återstår**. Se `2026-11-28-reviewed-core-76577-76696.md` och JSON-underlagen.
+
+
+
+## Live-delta, 2026-11-28
+
+Senaste batchrapport: `2026-11-28-reviewed-live-delta-849768457-882619133.md`. Lokalise-kön visar 2 473 exakt avstämda historiska granskningar, 566 väntande, 225 förnyat granskade utan ändring, 20 sparade/lästa och 26 retroaktiva korrigeringar sparade/lästa. Nästa live-nyckel-ID: `886190078`. HA TMX validerar med 42 340 enheter; batchens 27 Lokalise-mål verifierades med live API.
