@@ -153,3 +153,12 @@ Efter första kontrollen skickades även `libgedit-gtksourceview/main/po` in kl.
 
 
 `krb5-auth-dialog/main/help` skickades in 18:38 UTC. Alla 61 aktiva poster matchar senaste POT; API och sammanslagna poster är verifierade.
+
+## Lägesräkning
+
+Av de 89 kandidater som hade `UploadTranslation` vid första kontrollen har fem skickats in och verifierats (NetworkManager-vpnc, Postr, libgedit-gtksourceview, Five or More och krb5-auth-dialog). **84 återstår från den ursprungliga listan.** Åtgärder och aktuell POT kontrolleras på nytt precis före varje uppladdning, så detta är en köuppskattning, inte en garanti om oförändrad serverstatus.
+
+
+`network-manager-sstp/master/po` skickades in kl. 18:48 UTC efter aktuell kontroll; 73/0/0, kommentaren och sammanslagna aktiva poster verifierades.
+
+Efter `network-manager-sstp/master/po` skickades in kl. 18:48 UTC återstår **83 kandidater** från den ursprungliga listan med uppladdningsåtgärd, före ny statuskontroll.

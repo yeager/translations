@@ -24,6 +24,7 @@ Endast kataloger med fullständig granskning och 0 fuzzy/oöversatta har laddats
 | libgedit-gtksourceview | main | po | 3 | 18:18 UTC; API, aktivitet och sammanslagna aktiva poster bekräftar 69/0/0. |
 | five-or-more | main | po | 2 | 18:28 UTC; API, aktivitet och sammanslagna aktiva poster bekräftar 72/0/0. |
 | krb5-auth-dialog | main | help | 33 | 18:38 UTC; API, aktivitet och sammanslagna aktiva poster bekräftar 61/0/0. |
+| network-manager-sstp | master | po | 16 | 18:48 UTC; API, aktivitet och sammanslagna aktiva poster bekräftar 73/0/0. |
 
 En tidigare uppladdning av `gimp-help/master/filters~light-and-shadow` visar fortfarande 20/50/486 efter inskickning och räknas därför inte som en komplett katalog. Den ska kompletteras och skickas om först efter fullständig granskning.
 
@@ -32,5 +33,5 @@ En tidigare uppladdning av `gimp-help/master/filters~light-and-shadow` visar for
 API-kontroll av den lokala kompletta kön: 119 aktivitetssidor kontrollerade; 89 hade uppladdningsåtgärd, 22 var redan i status Translated utan uppladdningsåtgärd, 2 var Translating/reserverade, 5 saknade användbar åtgärd och 1 gav API-fel. Två ytterligare rapportposter saknade vanlig Vertimus-aktivitetssida. Se [köaudit](DL-INSKICK-QUEUE-AUDIT-2026-11-28.md); aktuell POT och åtgärd verifieras på nytt före varje inskickning.
 
 
-- Nya uppladdningar i den här fortsättningen: **12**.
+- Nya uppladdningar i den här fortsättningen: **13**.
 - Befintliga inskickningar som hittades och verifierades utan dublett: **2**.

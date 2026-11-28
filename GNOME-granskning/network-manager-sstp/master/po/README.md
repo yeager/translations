@@ -16,4 +16,4 @@ Språkgranskningen rättar betydelse och idiomatik i bland annat certifikatinst�
 
 Hunspell-SV kördes; okända ord är namn på protokoll, produkter och standarder samt tekniska sammansättningar. Rålistan finns i `hunspell-unknown-2026-11-28.txt`; inga vanliga svenska stavfel hittades.
 
-Färsk API-kontroll visar 73/0/0, `UploadTranslation` tillgänglig, `master` olåst och ingen aktivitet i dag. Inskickning väntar på rate-limitintervallet.
+Färsk API-kontroll visar 73/0/0, `UploadTranslation` tillgänglig, `master` olåst och ingen aktivitet i dag. Inskickad 2026-11-28 kl. 18:48 UTC med ”Granskad och klar”; API, aktivitet och sammanslagna aktiva poster bekräftar 73/0/0.
