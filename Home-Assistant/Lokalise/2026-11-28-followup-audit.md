@@ -4,6 +4,11 @@ Datum: 2026-11-28 · Core-revision `1d07105b760c73093145526a51758938e87cc658`
 
 ## Verifierat och korrigerat
 
+- UniFi Protect `Tampered`/`Hub tampered` var felaktigt återgivna som ”Manipulerad/Hubben har manipulerats”. De tre alarmhändelsenycklarna korrigerades till **Sabotage upptäckt** (och **Sabotage upptäckt på hubben**) och lästes tillbaka via API. Se [radrapporten](2026-11-28-retroactive-unifiprotect-tamper.md). `Entry opened/closed` behålls som generiska ingångshändelser i väntan på officiell zon-/sensorbeskrivning.
+- Shelly `do_not_unplug` saknas i den pinnade revisionens nuvarande `strings.json`, men historisk upstream-commit `69d5ed2c84b` innehåller originalet `Do not unplug or power off the device during the update.` Befintlig svenska är korrekt: **Koppla inte ur eller stäng av enheten under uppdateringen.** Uppföljningen verifierad; ingen ändring behövdes.
+- SOFAR har två separata felkoder med identisk engelsk källa `Inverter soft start failure` och samma innebörd; identisk svensk text är avsiktlig, ingen ändring behövs.
+- Govee `Marquee` förekommer som namn på en ljuseffekt i H7002-manualen; källsträngen behålls som produktens effektetikett. Tillgänglig källa är en användarmanualspegling, så en officiell Govee-källa vore bättre om betydelsen senare behöver ändras.
+
 - Electrolux AirFry `CHIPS_AIRFRY` mappas till `chips`, medan engelsk UI-sträng säger `Hamburgers`. Svensk Electrolux-manual anger pommes frites för AirFry. Kanoniskt mål och två referensägare sparades som **Pommes frites**. Se [korrigeringsrapporten](2026-11-28-retroactive-electrolux-airfry-chips.md).
 - Electrolux fläktläget `Breeze` är enligt tillverkarens manual extra låg fläkthastighet efter matlagning för att avlägsna kvarvarande lukt. Målet korrigerades från **Vädring** till **Eftervädring** och uppdaterades i TM.
 - LIFX `Independence` ligger under kategorin `Holidays`. Översättningen preciserades från **Självständighet** till **Självständighetsdagen** i entity- och selector-nyckeln.

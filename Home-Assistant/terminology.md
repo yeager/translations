@@ -171,3 +171,4 @@ påfyllningsräknare.
 | AirFry chips / CHIPS_AIRFRY | pommes frites | Electrolux: Home Assistant-källan mappar CHIPS_AIRFRY till chips; svensk AirFry-manual bekräftar pommes frites. Den engelska UI-strängen Hamburgers är en källavvikelse. |
 | AirFry chips / CHIPS_AIRFRY | pommes frites | Electrolux: HA mappar CHIPS_AIRFRY till chips; svensk AirFry-manual anger pommes frites. Den engelska HA-källtexten Hamburgers är felaktig. |
 | Holidays > Independence (LIFX) | Högtider > Självständighetsdagen | LIFX-temat står under högtidskategorin; avser självständighetsdagen. |
+| Tampered (UniFi alarm hub) | sabotage upptäckt | UniFi Protects alarmhändelse om tamper-detektering; undvik den falska vännen ”manipulerad”. |

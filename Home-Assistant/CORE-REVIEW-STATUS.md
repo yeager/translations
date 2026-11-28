@@ -8,7 +8,7 @@ Lokalise-projekt: `130246255a974bd3b5e8a1.51616605`
 
 Core-indexet 1–77 656 är genomgånget mot den pinnade källrevisionen. Slutblocket 77 537–77 656: 120/120 poster granskade, 84 tomma svenska värden kompletterade, 95 rader och fem delade mål ändrade; referenser 29/29, platshållare 120/120. Se [slutrapporten](Lokalise/2026-11-28-reviewed-core-77537-77656.md).
 
-Efterkontrollen sparade retroaktivt Electrolux AirFry `CHIPS_AIRFRY` → **Pommes frites** (kanoniskt mål och två referensägare), LIFX `Holidays > Independence` → **Högtider > Självständighetsdagen** (två nycklar) samt tidigare Electrolux `Breeze` → **Eftervädring**. ABRP:s befintliga ”Kalibrerad referensförbrukning” och Tuya-mätarlarmen är verifierade. TMX validerar med 42 340 segment; [uppföljningsgranskningen](Lokalise/2026-11-28-followup-audit.md) dokumenterar belägg och öppna osäkerheter. HTML-terminologirapporten innehåller 246 kommenterade termposter.
+Efterkontrollen sparade retroaktivt Electrolux AirFry `CHIPS_AIRFRY` → **Pommes frites** (kanoniskt mål och två referensägare), LIFX `Holidays > Independence` → **Högtider > Självständighetsdagen** (två nycklar) samt tidigare Electrolux `Breeze` → **Eftervädring**. ABRP:s befintliga ”Kalibrerad referensförbrukning” och Tuya-mätarlarmen är verifierade. TMX validerar med 42 340 segment; [uppföljningsgranskningen](Lokalise/2026-11-28-followup-audit.md) dokumenterar belägg och öppna osäkerheter. HTML-terminologirapporten innehåller 247 kommenterade termposter. UniFi Protects tre tamper-händelser korrigerades retroaktivt efter API-readback.
 
 ## Öppna uppföljningar
 
@@ -18,11 +18,10 @@ Efterkontrollen sparade retroaktivt Electrolux AirFry `CHIPS_AIRFRY` → **Pomme
 - Foreca `icing`: API listar nederbördstypen men definierar inte undergruppen; nuvarande svenska är bred.
 - LIFX `Archives > Old Glory`: namnet verkar vara ett produktnamn, men palettinnehållet går inte att verifiera från tillgänglig källa.
 - Lokalise `Reviewed`-flaggan kunde inte sättas på vissa block med API-tokenens behörighet; textinnehåll och readback är klara.
-- UniFi Protect: `entry_opened`, `entry_closed` och `tamper` behöver fortfarande enhets-/API-kontext innan etiketterna kan preciseras.
-- Shelly: `component::shelly::entity::update::release_notes_messages::do_not_unplug` saknas i den pinnade snapshoten; kräver kontroll mot aktuell upstream-källa.
+- UniFi Protect `Entry opened/closed`: behålls som generiska ingångshändelser; officiell dokumentation behövs för att avgöra om alla installationer avser dörrsensorer.
 - Broadlink `Heating`: tidigare referenskontext behöver kontrolleras.
 - Victron `start`-status saknar aktiv källtext; Alexa-nyckeln kräver historikkontroll.
-- Govee `Marquee`, SOFAR:s dubbla mjukstartsetiketter och Teslemetry-posten saknar tillräcklig leverantörs-/källkontext.
+- Govee `Marquee`-effekt kan vara ett produktnamn; kontrollera mot primär leverantörskälla. Teslemetry-posten behöver källkontext. SOFAR:s dubbla mjukstartsetiketter är verifierat identiska i källa och svensk innebörd.
 
 ## Tidigare batchhistorik
 
