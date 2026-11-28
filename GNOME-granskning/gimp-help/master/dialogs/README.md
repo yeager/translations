@@ -21,4 +21,4 @@ Batch 1 omfattade välkomstdialogen, symmetrimålning, sparadialogen och `%x`-va
  Batch 44 fyllde 14 strängar om palettkolumner, paletthantering, export och förskjutning. l10n-lint gav 0 fel och 0 varningar.
  Batch 45 fyllde åtta strängar om palettgradienter och sortering. l10n-lint gav 0 fel och 0 varningar.
  Batch 46 fyllde 16 strängar om palettsortering och dess syntax. l10n-lint gav 0 fel och 0 varningar; skivuttryckens exempel jämfördes tecken för tecken.
- Batch 47 fyllde sju strängar om palettredigeraren. l10n-lint gav 0 fel och 0 varningar; Hunspell-undantag är dokumenterade.
+ Batch 47 fyllde sju strängar om palettredigeraren och rättade en oidiomatisk fras i TM. l10n-lint gav 0 fel och 0 varningar; Hunspell-undantag är dokumenterade.
