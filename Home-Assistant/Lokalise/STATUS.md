@@ -8,13 +8,15 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ## Aktuellt läge
 
+## Senaste batch · 2026-11-28
+
+Block **77 537–77 656**: 120/120 granskade (91 direkta och 29 referenser till 24 mål); ingen tidigare rapportträff i intervallet. 84 tomma mål kompletterades; totalt 95 radvärden och fem delade mål uppdaterades och API-lästes tillbaka. Referenser 29/29, platshållare 120/120, inga pluralnycklar eller tomma värden. TMX validerar med 42 340 enheter. HTML-terminologirapporten har 245 datarader med kommentar per term. Se `2026-11-28-reviewed-core-77537-77656.md` och JSON-underlagen.
+
 ### Nuvarande status · 2026-11-28
 
-Home Assistant Core har radgranskats sekventiellt till position **77 536** av **77 656**. Nästa position är **77 537**; **120** positioner återstår. Den pinnade Core-revisionen är `1d07105b760c73093145526a51758938e87cc658`.
+Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i Lokalises aktuella köindex. Alla indexpositioner 1–77 656 är genomgångna mot den pinnade Core-revisionen `1d07105b760c73093145526a51758938e87cc658`; inga fler indexpositioner återstår. Detta verifierar täckningen av den aktuella köinventeringen, medan produkt- och API-frågor nedan är externa uppföljningar.
 
-Senaste blocket **77 417–77 536** omfattade 74 direkta källmatchningar och 46 referensägare till 24 mål. 16 tomma strängar fylldes och 38 rader förbättrades eller kompletterades. Fem delade mål rättades retroaktivt. Referenser 46/46, platshållare 120/120; inga pluralnycklar. TM-manifest 136 poster; HA-TM validerar med 42 218 enheter. HTML-terminologirapporten HA/MA har 237 kommenterade termrader.
-
-Kvarstående uppföljningar: ZHA `Aux` kräver modellkontext; Electrolux `Breeze` behöver modell-/API-kontroll; robotdammsugarens `Power`/`Powerful` behöver egen UI-kontroll; `Heavy` och `Heavy/Jeans` kräver rätt manual; `CHIPS_AIRFRY` ger avvikande källtext `Hamburgers`; Foreca `icing` behöver API-definition. Granskningen är inte färdig.
+Senaste blocket **77 537–77 656** omfattade 91 direkta källmatchningar och 29 referensägare till 24 mål. 84 tomma svenska värden kompletterades; 95 radvärden och fem delade mål ändrades. Referenser 29/29, platshållare 120/120, inga pluralnycklar eller tomma slutvärden. TM-manifest 136 poster; kanonisk HA-TMX validerar med 42 340 enheter. HTML-terminologirapporten HA/MA innehåller 245 kommenterade termposter.
 
 ### Senaste batch · 2026-11-28
 
