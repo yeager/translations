@@ -1072,8 +1072,10 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 
 | Engelska | Rekommenderad svenska | Anmärkning |
 |---|---|---|
-| accessibility (a11y) | hjälpmedel | Använd denna term när källan avser stöd för personer som använder hjälpmedel. Skriv inte *tillgänglighet* i den här betydelsen; behåll *tillgänglig* när det betyder att något kan nås eller användas. |
+| accessibility (a11y) | hjälpmedel | Använd denna term när källan avser stöd för personer som använder hjälpmedel. Skriv inte *tillgänglighet* i den här betydelsen. För fysisk åtkomst, välj *tillgänglighet*, *åtkomst* eller en mer specifik term efter sammanhang. |
 | accessible (a11y) | hjälpmedels- | Använd som förled i tekniska termer, till exempel *hjälpmedelsroll* och *hjälpmedelsnamn*. I löptext kan *hjälpmedelsobjekt* vara tydligare. |
+| accessible (can be reached or used) | tillgänglig / åtkomlig | Inte a11y-betydelsen; välj efter sammanhang, exempelvis en nåbar sida eller filåtkomst. |
+| accessibility (physical access) | tillgänglighet / åtkomst | För fysisk miljö och åtkomst. Skriv exempelvis *rullstolsanpassning* om det är den konkreta betydelsen. |
 | accessible role | hjälpmedelsroll | AT-SPI-egenskap; använd samma term i UI, dokumentation och API-beskrivningar. |
 | accessible object | hjälpmedelsobjekt | Objekt som representeras i hjälpmedelsträdet; använd detta i stället för *tillgänglighetsobjekt* eller *åtkomlig komponent*. |
 | accessible name | hjälpmedelsnamn | Namn som exponeras för hjälpmedel via AT-SPI. |

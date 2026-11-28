@@ -13,3 +13,8 @@
 ## A11y-terminologi, 2026-11-28
 
 I sökordslistan ändrades `Accessibility;Hjälpmedel;Tillgänglighet;` till `Hjälpmedel;`, så a11y-synonymerna följer termen *hjälpmedel*. POT har 2 172 poster. Den nedladdade aktuella PO-filen visar 2 115 översatta, 27 fuzzy och 31 tomma; aktivitetssidan visar 2 140/27/5. l10n-lint: 0 fel/varningar. Hunspell-undantag: `AccessX`, `a11y` och den etablerade gränssnittstermen `Mustangenter`. Katalogen är ofullständig mot senaste POT, därför kördes inte `msgfmt`. Ändringen skickades inte till GNOME. Se `gnome-control-center-main-a11y-terminology-2026-11-28.diff`.
+
+
+## Aktuell termuppdatering (2026-11-28)
+
+Senaste PO/POT har hämtats på nytt. En aktiv sökordslista rättades så att dess 43 svenska värden motsvarar de 43 engelska värdena i rätt ordning; a11y-termen `Accessibility` återges som `Hjälpmedel`. Den aktuella GNOME-statusen är 2 140 översatta, 27 fuzzy och 5 oöversatta. `msgfmt --check --check-format` och fokuserad `l10n-lint` godkändes för ändringen. Hela katalogen är ofullständig, så inget skickades. Se [den riktade rapporten](a11y-terminology-followup-2026-11-28/README.md), [originalfilen](a11y-terminology-followup-2026-11-28/gnome-control-center.main.sv.original.po), [granskad fil](a11y-terminology-followup-2026-11-28/gnome-control-center.main.sv.reviewed.po) och [diff](a11y-terminology-followup-2026-11-28/gnome-control-center.main.sv.diff).
