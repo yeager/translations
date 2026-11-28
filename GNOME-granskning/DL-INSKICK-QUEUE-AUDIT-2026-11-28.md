@@ -174,3 +174,6 @@ Efter `network-manager-sstp/master/po` skickades in kl. 18:48 UTC återstår **8
 
 
 `read-it-later/master/po` skickades in kl. 19:28 UTC; 70/0/0 och sammanslagna aktiva poster verifierade. **79 kandidater** återstår från ursprungslistan med uppladdningsåtgärd, före ny kontroll.
+
+
+`loupe/main/help` skickades in kl. 19:38 UTC; API, kommentaren och sammanslagna poster bekräftar 78/0/0. **78 kandidater** återstår från ursprungslistan med uppladdningsåtgärd, före ny kontroll.
