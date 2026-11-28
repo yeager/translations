@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
-- **Lokal arbetskopia efter batch 42:** 1 097 översatta  750 fuzzy och 1 560 tomma poster; 1 498 synliga strängar och 62 källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 852 poster i 42 batcher: 766 nya översättningar, 83 fuzzy-poster granskade (63 rättade och 20 lämnade oförändrade) samt fyra formatvariabler bevarade oförändrade.
+- **Lokal arbetskopia efter batch 43:** 1 115 översatta  750 fuzzy och 1 542 tomma poster; 1 480 synliga strängar och 62 källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 870 poster i 43 batcher: 784 nya översättningar, 83 fuzzy-poster granskade (63 rättade och 20 lämnade oförändrade) samt fyra formatvariabler bevarade oförändrade.
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -17,3 +17,4 @@ Batch 1 omfattade välkomstdialogen, symmetrimålning, sparadialogen och `%x`-va
 - Kör `msgfmt --check` först när hela katalogen är klar.
 - Inget har skickats till GNOME.
  Batch 42 fyllde 15 strängar om palettvyn, palettredigeraren och paletthantering. Batchens l10n-lint gav 0 fel och 0 varningar. Hunspell-undantagen `förgrunds-` och `palettes` är dokumenterade.
+ Batch 43 fyllde 18 strängar om palettimport, provtagning och palettformat. Batchens l10n-lint gav 0 fel och 0 varningar. Undantag för officiella formatnamn dokumenteras.
