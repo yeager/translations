@@ -4,11 +4,11 @@ Senast uppdaterad: 2026-11-28
 Källrevision: `1d07105b760c73093145526a51758938e87cc658`
 Lokalise-projekt: `130246255a974bd3b5e8a1.51616605`
 
-## Senaste batch: 76 097–76 216
+## Senaste batch: 77 057–77 176
 
-120 strängar radgranskade: 65 direkta källmatchningar och 55 referensnycklar till 21 mål. Tidigare granskningsspår fanns för 120/120. Tre Lokalise-ID ändrades och lästes tillbaka; 55/55 referenser stämmer. Se [2026-11-28-reviewed-core-76097-76216.md](2026-11-28-reviewed-core-76097-76216.md). TM-manifestet innehåller 124 ägar-/referensmålposter och uppdaterar tre avvikande TM-värden. Canonical TMX valideras efter uppdateringen.
+120 strängar radgranskade: 100 direkta källmatchningar och 20 referensnycklar till 20 mål. Tidigare granskningsspår saknades för 120/120. 33 tomma mål kompletterades. 50 Lokalise-ID:n sparades eller korrigerades via API och fem ytterligare ägarvärden ändrades via referensmål; slutkontroll verifierade samtliga 120 strängar. Platshållare 120/120, inga pluralnycklar, referenser 20/20. TMX-manifestet innehåller 135 poster; kanonisk TMX validerar med 41 849 enheter. Se [batchrapporten](Lokalise/2026-11-28-reviewed-core-77057-77176.md).
 
-Nästa position: **76 217**. **1 440** positioner återstår av aktuell nyckelinventering; granskningen pågår.
+Nästa position: **77 177**. **480** positioner återstår av aktuell nyckelinventering; granskningen pågår.
 
 ## Öppna uppföljningar
 

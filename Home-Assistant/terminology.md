@@ -124,3 +124,10 @@ magenta, trefärg och gul patron. Påfyllningsräknare är medvetet utelämnade
 i väntan på en tydligare betydelsekontroll. Den kontrollen är nu genomförd:
 batch 50 omfattar tio sparade och återlästa diagnostiska
 påfyllningsräknare.
+
+| blueprint | blueprint | Home Assistant: återanvändbar konfigurationsmall; skriv blueprinten i löptext. |
+| cover entity | cover-entitet | Home Assistant template-varningar; behåll domännamnet `cover` för att identifiera rätt entitetstyp. |
+| Apnea-hypopnea index | apné-hypopné-index | Withings AHI-sensor; etablerad medicinsk form enligt [1177](https://www.1177.se/sjukdomar--besvar/lungor-och-luftvagar/andningssvarigheter-och-andningsuppehall/obstruktiv-somnapne/). |
+| Out of bed count | antal uppstigningar ur sängen | Withings sömnsensor som räknar hur många gånger personen stigit upp. |
+| Awake after sleep onset | vaken tid efter insomnandet | Withings sömnmått; avser vaken tid efter att personen somnat. |
+| set level action | åtgärd för att ställa in ljusstyrkan | Home Assistant template-konfiguration: `set level` syftar på att ställa in brightness. |

@@ -10,15 +10,15 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ### Nuvarande status · 2026-11-28
 
-Home Assistant Core har radgranskats sekventiellt till position **77 056** av **77 656**. Nästa position är **77 057**; **600** positioner återstår. Den pinnade Core-revisionen är `1d07105b760c73093145526a51758938e87cc658`.
+Home Assistant Core har radgranskats sekventiellt till position **77 176** av **77 656**. Nästa position är **77 177**; **480** positioner återstår. Den pinnade Core-revisionen är `1d07105b760c73093145526a51758938e87cc658`.
 
-Senaste blocket **76 937–77 056** omfattade 63 direkta källmatchningar och 57 referensägare till 14 mål. 24 ändringar sparades och lästes tillbaka; sju tomma fält kompletterades. Samtliga 57 referenser matchar källan och svenska målet. Platshållare 120/120, pluralnycklar 0. TM-manifestet har 133 poster; HA-TM validerar med 41 725 TU. HTML-terminologirapporten HA/MA har 213 kommenterade rader.
+Senaste blocket **77 057–77 176** omfattade 100 direkta källmatchningar och 20 referensägare till 20 mål. 33 tomma mål kompletterades. 50 Lokalise-ID:n sparades eller korrigerades med API; fem aliasvärden följde uppdaterade mål. Alla 20 referenser matchar, platshållare 120/120 och pluralnycklar 0. TM-manifestet har 135 poster; HA-TM validerar med 41 849 enheter. HTML-terminologirapporten HA/MA har 219 kommenterade rader.
 
-Kvarstående uppföljningar: Electrolux `Breeze` behöver modell-/API-kontroll; robotdammsugarens `Power`/`Powerful` behöver egen UI-kontroll; `Heavy` och `Heavy/Jeans` kräver rätt manual; `CHIPS_AIRFRY` ger avvikande källtext `Hamburgers`; Foreca `icing` behöver API-definition. Granskningen är inte färdig.
+Kvarstående uppföljningar: ZHA `Aux` kräver modellkontext; Electrolux `Breeze` behöver modell-/API-kontroll; robotdammsugarens `Power`/`Powerful` behöver egen UI-kontroll; `Heavy` och `Heavy/Jeans` kräver rätt manual; `CHIPS_AIRFRY` ger avvikande källtext `Hamburgers`; Foreca `icing` behöver API-definition. Granskningen är inte färdig.
 
 ### Senaste batch · 2026-11-28
 
-Block **76 937–77 056**: 120/120 granskade (63 direkta och 57 referenser till 14 mål); inga tidigare rapportspår. 24 ändringar sparades och lästes tillbaka; sju saknade sensorvärden kompletterades. Referenser 57/57, platshållare 120/120, pluralnycklar 0. `svlang` gav noll skrivregel- och anglicismträffar. Hunspell flaggade inga måltexter. TMX validerar med 41 725 enheter. Se `2026-11-28-reviewed-core-76937-77056.md` och JSON-underlagen.
+Block **77 057–77 176**: 120/120 granskade (100 direkta och 20 referenser till 20 mål); inga tidigare granskningsspår. 33 tomma texter kompletterades; 50 Lokalise-ID:n sparades eller rättades, med fem ytterligare aliasvärden som ändrades via referensmål. Platshållare 120/120, inga pluralnycklar. `svlang`: inga skrivregel- eller anglicismträffar. Hunspell: tekniska identifierare/egennamn granskades och `apné-hypopné-index` lades till i ordböckerna; tester 19/19. TMX validerar med 41 849 enheter. Se `2026-11-28-reviewed-core-77057-77176.md` och JSON-underlagen.
 
 ### Senaste batch · 2026-11-28
 
