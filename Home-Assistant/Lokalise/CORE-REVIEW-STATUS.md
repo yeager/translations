@@ -10,7 +10,7 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ## Senaste batch · 2026-11-28
 
-Liveändringsbatch **943573127–947119393**: 24/24 poster API-verifierade. 23 matchar tidigare QA/readback och TMX; en ändrad, saknad gemensam infraröd-referenspost följdgranskades, behölls och lades till i TMX. Aktiv kö: 299 poster. Se `2026-11-28-reconciled-live-delta-943573127-947119393.md` och API-manifestet.
+Liveändringsbatch **947119394–949464898**: 24/24 poster API-verifierade mot tidigare readback-rapporter i `translations/Home-Assistant`; samtliga 24 segment matchar kanonisk TMX. Inga nya översättningstexter eller TM-poster behövdes. Aktiv kö: 275 poster. Se `2026-11-28-reconciled-live-delta-947119394-949464898.md` och API-manifestet.
 
 ### Nuvarande status · 2026-11-28
 

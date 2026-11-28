@@ -7,29 +7,59 @@ Lokalise-liveexporten innehåller **77 619** Core-nycklar med svensk/engelsk tex
 
 | Key ID | Fullständig nyckel | Engelska | Svenska nu | Tidigare export |
 |---:|---|---|---|---|
-| 947119394 | `component::wattwaechter::entity::sensor::reactive_energy_quadrant_2::name` | Reactive energy quadrant II | Reaktiv energi, kvadrant II | Kvadrant II för reaktiv energi |
-| 947119395 | `component::wattwaechter::entity::sensor::reactive_energy_quadrant_3::name` | Reactive energy quadrant III | Reaktiv energi, kvadrant III | Kvadrant III för reaktiv energi |
-| 947171649 | `component::knx::config_panel::common::filter::pin_selected` | Pin selected items | Fäst markerade objekt | Fäst valda objekt |
-| 947171651 | `component::knx::config_panel::common::filter::scroll_to_selection` | Scroll to selection | Rulla till markeringen | Bläddra till markeringen |
-| 947171665 | `component::knx::config_panel::common::sort::title` | Sort | Sortering | Sortera |
-| 947274368 | `component::portainer::services::prune_build_cache::fields::all::description` | If true (default), prune all unused build cache. If false, only prune dangling build cache. | Om värdet är sant, vilket är standardvärdet, rensas all oanvänd byggcache. Om värdet är falskt rensas endast fristående byggcache. | Om värdet är sant, vilket är standardvärdet, rensas all oanvänd byggcache. Om värdet är falskt rensas bara hängande byggcache. |
-| 947274373 | `component::portainer::services::prune_build_cache::fields::until::name` | Until | Äldre än | Fram till |
-| 947770508 | `component::mealie::selector::parser::options::brute` | Brute force | Uttömmande metod | Bruteforce |
-| 947803219 | `component::litellm::config_subentries::stt::initiate_flow::reconfigure` | Reconfigure speech-to-text service | Konfigurera om tjänsten för tal-till-text | Konfigurera om tjänsten för tal till text |
-| 947803220 | `component::litellm::config_subentries::stt::initiate_flow::user` | Add speech-to-text service | Lägg till en tjänst för tal-till-text | Lägg till tjänst för tal-till-text |
-| 947803229 | `component::litellm::config_subentries::stt::step::init::description` | Select the speech-to-text model. The transcription language is selected in the Assist pipeline. LiteLLM does not report language capabilities for individual backend models. | Välj en tal-till-text-modell. Språket för transkriberingen väljs i Assist-pipelinen. LiteLLM rapporterar inte vilka språk de enskilda modellerna i tjänsten stöder. | Välj modellen för tal till text. Språket för transkribering väljs i Assist-pipelinen. LiteLLM rapporterar inte språkfunktioner för enskilda modeller från tjänsten. |
-| 947806946 | `component::teslemetry::config_subentries::vehicle::error::confirm_timeout` | The key was not confirmed on the vehicle's touchscreen in time. Select Submit, tap a key card, then confirm the prompt on the vehicle's touchscreen. | Nyckeln bekräftades inte i tid på fordonets pekskärm. Välj Skicka, blippa ett nyckelkort och bekräfta sedan uppmaningen på fordonets pekskärm. | Nyckeln bekräftades inte i tid på fordonets pekskärm. Välj Skicka, håll fram ett nyckelkort och bekräfta sedan uppmaningen på fordonets pekskärm. |
-| 947806948 | `component::teslemetry::config_subentries::vehicle::error::pair_denied` | The key was declined on the vehicle's touchscreen. Select Submit and tap a key card to try again. | Nyckeln avvisades på fordonets pekskärm. Välj Skicka och blippa ett nyckelkort för att försöka igen. | Nyckeln avvisades på fordonets pekskärm. Välj Skicka och håll fram ett nyckelkort för att försöka igen. |
-| 947806949 | `component::teslemetry::config_subentries::vehicle::error::tap_timeout` | The key card was not tapped in time. Select Submit and tap a key card within 30 seconds. | Nyckelkortet blippades inte i tid. Välj Skicka och blippa ett nyckelkort inom 30 sekunder. | Nyckelkortet hölls inte fram i tid. Välj Skicka och håll fram ett nyckelkort inom 30 sekunder. |
-| 947822049 | `component::sofar::config::step::reconfigure_serial::description` | Reach this inverter over a serial port wired to its RS485 terminals. | Anslut till växelriktaren via en seriell port som är ansluten till dess RS485-plintar. | Anslut till växelriktaren via en serieport som är ansluten till dess RS485-anslutningar. |
-| 948436514 | `component::music_assistant::exceptions::dashboard_invalid_media_type::message` | Dashboard displays only accept the media content type {expected}, got {media_type}. | Instrumentpanelsskärmar accepterar bara medietypen {expected}, men fick {media_type}. | Instrumentpanelsskärmar accepterar bara medieinnehållstypen {expected}, men fick {media_type}. |
-| 948436606 | `component::hydroquebec_peak::entity::sensor::event_begin::name` | Peak event begins | Effekttoppsperiodens starttid | Effekttopphändelsen börjar |
-| 948436607 | `component::hydroquebec_peak::entity::sensor::event_end::name` | Peak event ends | Effekttoppsperiodens sluttid | Effekttopphändelsen slutar |
-| 948513094 | `component::scorpiontrack::config::step::reconfigure::data::share_token` | Share URL or token | URL eller token för delad plats | Dela URL eller token |
-| 948513095 | `component::scorpiontrack::config::step::reconfigure::data_description::share_token` | Paste the full ScorpionTrack shared-location URL or just the token itself. | Klistra in hela URL:en för den delade ScorpionTrack-platsen eller bara dess token. | Klistra in hela ScorpionTrack-URL:en för den delade platsen eller bara själva token. |
-| 948856256 | `component::unifiprotect::issues::hdr_switch_removed::title` | HDR mode switch removed | HDR-lägesomkopplaren har tagits bort | HDR-lägesomkopplare borttagen |
-| 949147523 | `component::bosch_shc::entity::button::reset_tamper::name` | Reset tamper | Återställ manipuleringsstatus | Återställ manipulationsskydd |
-| 949450428 | `component::homekit_controller::entity::button::clear_hold::name` | Clear hold | Återuppta schema | Rensa fasthållning |
-| 949464898 | `component::monarch_money::entity::sensor::budget_actual::name` | Budget actual | Faktiskt utfall för budget | Faktiskt budgetbelopp |
+| 949465089 | `component::lifx::entity::light::back::name` | Back | Bakåtriktat ljus | Bak |
+| 949465091 | `component::lifx::entity::light::front::name` | Front | Framåtriktat ljus | Fram |
+| 949589457 | `component::keyboard_remote::config::error::cannot_connect` | Could not open the selected input device. Check permissions and that the device is connected. | Det gick inte att öppna den valda inmatningsenheten. Kontrollera behörigheterna och att enheten är ansluten. | Kunde inte öppna den valda inmatningsenheten. Kontrollera behörigheterna och att enheten är ansluten. |
+| 949589461 | `component::keyboard_remote::config::step::user::description` | Choose an input device to use as a keyboard remote. Devices without a stable ID, such as Bluetooth devices, are identified by their address and name. | Välj en inmatningsenhet att använda som tangentbordsfjärrkontroll. Enheter utan stabilt ID, till exempel Bluetooth-enheter, identifieras med adress och namn. | Välj en inmatningsenhet att använda som tangentbordsfjärrkontroll. Enheter utan ett stabilt ID, till exempel Bluetooth-enheter, identifieras med sin adress och sitt namn. |
+| 949589465 | `component::keyboard_remote::options::step::init::data::emulate_key_hold` | Emulate key hold | Simulera tangentnedhållning | Emulera nedtryckt tangent |
+| 949589466 | `component::keyboard_remote::options::step::init::data::emulate_key_hold_delay` | Key hold delay | Fördröjning innan tangentnedhållning | Fördröjning för nedtryckt tangent |
+| 949589467 | `component::keyboard_remote::options::step::init::data::emulate_key_hold_repeat` | Key hold repeat interval | Upprepningsintervall vid tangentnedhållning | Upprepningsintervall för nedtryckt tangent |
+| 949589469 | `component::keyboard_remote::options::step::init::data_description::emulate_key_hold` | Enable software emulation of key hold events. | Aktivera mjukvaruemulering av tangentnedhållningshändelser. | Aktivera mjukvaruemulering av händelser för nedtryckt tangent. |
+| 949589470 | `component::keyboard_remote::options::step::init::data_description::emulate_key_hold_delay` | Delay before key hold emulation starts. | Fördröjning innan emuleringen av tangentnedhållning startar. | Fördröjning innan emulering av nedtryckt tangent startar. |
+| 949589471 | `component::keyboard_remote::options::step::init::data_description::emulate_key_hold_repeat` | Repeat interval for emulated key hold events. | Upprepningsintervall för emulerade tangentnedhållningshändelser. | Upprepningsintervall för emulerade händelser för nedtryckt tangent. |
+| 949589475 | `component::keyboard_remote::selector::key_types::options::key_down` | Key down | Nedtryckt tangent | Tangent nedtryckt |
+| 949589476 | `component::keyboard_remote::selector::key_types::options::key_hold` | Key hold | Hållen tangent | Tangent hålls nedtryckt |
+| 949589477 | `component::keyboard_remote::selector::key_types::options::key_up` | Key up | Uppsläppt tangent | Tangent släppt |
+| 949868102 | `component::homematicip_cloud::exceptions::pull_latch_failed::message` | {device_name} did not pull the latch, the access point returned {error_code} | {device_name} kunde inte dra in fallkolven. Åtkomstpunkten returnerade {error_code}. | {device_name} drog inte in fallkolven. Åtkomstpunkten returnerade {error_code} |
+| 949868103 | `component::homematicip_cloud::exceptions::pull_latch_not_supported::message` | {device_name} is not a door opener and cannot pull a latch | {device_name} är ingen dörröppnare och kan inte dra in någon fallkolv. | {device_name} är inte en dörröppnare och kan inte dra in en fallkolv |
+| 949868104 | `component::homematicip_cloud::services::pull_latch::description` | Pulls the latch of a door opener, optionally using the PIN of its access authorization. | Drar in fallkolven i en dörröppnare. Vid behov används PIN-koden för åtkomstbehörigheten. | Drar in fallkolven i en dörröppnare och använder vid behov PIN-koden för dess åtkomstbehörighet. |
+| 949868105 | `component::homematicip_cloud::services::pull_latch::fields::device_id::description` | The door opener devices whose latch is pulled. | Dörröppnarenheter vars fallkolv ska dras in. | Dörröppnarenheterna vars fallkolv dras in. |
+| 949868109 | `component::homematicip_cloud::services::pull_latch::name` | Pull latch | Dra in fallkolv | Dra in fallkolven |
+| 949938600 | `component::music_assistant::services::play_media::fields::start_item::description` | Item to start playback from, instead of the first one. Use `latest` to play a podcast from its newest episode, or give the URI, ID or part of the name (at least 3 characters) of the track or episode to start from. | Innehåll som uppspelningen ska börja med i stället för det första. Använd `latest` för att spela upp en podd från det senaste avsnittet, eller ange URI, ID eller en del av namnet (minst tre tecken) på låten eller avsnittet. | Objekt att starta uppspelningen från i stället för det första. Använd `latest` för att spela upp en podcast från dess senaste avsnitt eller ange URI:n, ID:t eller en del av namnet med minst tre tecken för den låt eller det avsnitt som uppspelningen ska starta från. |
+| 949938601 | `component::music_assistant::services::play_media::fields::start_item::name` | Start item | Startinnehåll | Startobjekt |
+| 950189559 | `component::energy::issues::entity_gas_price_unit_mismatch::description` | Use a price per energy unit (such as kWh) for a gas sensor that measures energy, or a price per volume unit (such as m³) for a gas sensor that measures volume. Until then, the gas cost is not calculated. The following price entities do not match the unit of their gas sensor: | Ange ett pris per energienhet (till exempel kWh) för en gassensor som mäter energi, eller ett pris per volymenhet (till exempel m³) för en gassensor som mäter volym. Gaskostnaden beräknas inte förrän enheten stämmer. Följande prisentiteter har en annan enhet än sina gassensorer: | Använd ett pris per energienhet, till exempel kWh, för en gassensor som mäter energi eller ett pris per volymenhet, till exempel m³, för en gassensor som mäter volym. Fram till dess beräknas inte gaskostnaden. Följande prisentiteter matchar inte enheten för sina gassensorer: |
+| 950272834 | `component::loqed::config::step::reauth_confirm::description` | The LOQED credentials for {name} were rejected. Log in at LOQED's [personal access tokens portal]({config_url}), create a new access token and enter it here. | LOQED avvisade autentiseringsuppgifterna för {name}. Logga in på LOQEDs [portal för personliga åtkomsttoken]({config_url}), skapa en ny åtkomsttoken och ange den här. | LOQED-autentiseringsuppgifterna för {name} avvisades. Logga in på LOQEDs [portal för personliga åtkomsttoken]({config_url}), skapa en ny åtkomsttoken och ange den här. |
+| 950449301 | `component::nfandroidtv::issues::deprecated_notify_action::description` | The action `{action}` is deprecated and will be removed in a future release.
 
-Nästa aktiva nyckel-ID: **947119394**. Aktiv granskning återstår för **299** delta-poster; **2639** matchar tidigare granskningar och **371** har följdgranskats.
+Please update your automations and scripts to use the notify entities with the `{new_action_1}` or `{new_action_2}` actions instead.
+
+## Example automation using `{new_action_1}` action:
+
+{example_yaml_1}
+
+## Example automation using `{new_action_2}` action:
+
+{example_yaml_2} | Åtgärden `{action}` är föråldrad och tas bort i en framtida version.
+
+Uppdatera dina automationer och skript så att de i stället använder aviseringsentiteterna med åtgärden `{new_action_1}` eller `{new_action_2}`.
+
+## Exempel på automation med åtgärden `{new_action_1}`:
+
+{example_yaml_1}
+
+## Exempel på automation med åtgärden `{new_action_2}`:
+
+{example_yaml_2} | Åtgärden `{action}` är föråldrad och tas bort i en framtida version.
+
+Uppdatera dina automationer och skript så att de använder aviseringsentiteterna med åtgärderna `{new_action_1}` eller `{new_action_2}` i stället.
+
+## Exempel på automation som använder åtgärden `{new_action_1}`:
+
+{example_yaml_1}
+
+## Exempel på automation som använder åtgärden `{new_action_2}`:
+
+{example_yaml_2} |
+| 950449332 | `component::nfandroidtv::services::send_message::fields::interactive::description` | Interactive mode that enables manual dismissal or expansion for additional details via the remote control. | Interaktivt läge där du kan avvisa aviseringen eller visa fler uppgifter med fjärrkontrollen. | Interaktivt läge som gör det möjligt att avvisa manuellt eller visa mer information med fjärrkontrollen. |
+
+Nästa aktiva nyckel-ID: **949465089**. Aktiv granskning återstår för **275** delta-poster; **2663** matchar tidigare granskningar och **371** har följdgranskats.
