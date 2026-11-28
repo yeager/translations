@@ -168,3 +168,6 @@ Efter `network-manager-sstp/master/po` skickades in kl. 18:48 UTC återstår **8
 
 
 `gnome-mines/main/po` skickades in kl. 19:08 UTC; 75/0/0 och sammanslagna aktiva poster verifierade. **81 kandidater** återstår från ursprungslistan med uppladdningsåtgärd, före ny kontroll.
+
+
+`polari/main/help` skickades in kl. 19:18 UTC; 68/0/0 och sammanslagna aktiva poster verifierade. **80 kandidater** återstår från ursprungslistan med uppladdningsåtgärd, före ny kontroll.
