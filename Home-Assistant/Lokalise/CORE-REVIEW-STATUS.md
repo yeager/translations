@@ -9,19 +9,21 @@ Lokalise-projekt: `130246255a974bd3b5e8a1.51616605`.
 ## Aktuellt verifierat läge · 2026-11-29
 
 - Aktuell Core-källa har **68 569** strängnycklar. Färskt Lokalise-index: **77 746** poster, varav **77 726 aktiva**.
-- **68 366** aktuella Core-nycklar finns i Lokalise med engelsk källa och svensk måltext. **203** aktuella källnycklar saknas helt. Import/skapa nycklar har tidigare nekats med HTTP 403; detta är fortfarande ett täckningshinder.
-- Tre engelska Lokalise-källtexter skiljer sig från upstream: Lyric och två Telegram-beskrivningar. Fullständiga värden finns i `2026-11-29-current-core-source-key-coverage.md`.
-- Aktuell källreferenskontroll: **0 olösta referenser**. De 32 återstående ofullständiga Lokalise-posterna har tom engelsk källa eller motsvarar inte längre en strängbladnyckel; de är dokumenterade för metadataåtgärd och har inte fått gissad svenska.
-- **9 360** aktiva Lokalise-nycklar har ingen motsvarande nyckel i aktuell Core-källa; de behöver separat arkiv-/livscykelkontroll.
-- De **75** tomma svenska mål som kunde mappas till aktuella källsträngar har radgranskats, sparats och lästs tillbaka via API. Deras 16 delade källreferenser använder befintliga sparade svenska mål. Se `2026-11-28-empty-targets-75-reviewed.md` och `2026-11-28-empty-targets-75-api-readback.json`.
-- Snapshot efter dessa skrivningar: **77 694** kompletta engelska/svenska par och 32 källtomma poster. Alla 68 366 aktuella Core-nycklar som finns i Lokalise har en svensk måltext.
-- Kanonisk Home Assistant-TMX validerar med **42 421 poster** (42 190 Lokalise-ID:n, 231 äldre källnycklar). Platshållare kontrollerades för samtliga 75 nya rader.
-- HTML-terminologirapporten innehåller **282 termposter**, med kommentar på varje rad.
-- En separat live-delta på 3 310 ändringar är avstämd: 2 797 exakta tidigare granskningar, 512 följdgranskningar, 0 aktiva delta. Detta är inte samma sak som täckningsgapet på 203 saknade Core-nycklar.
+- **68 366** har exakt nyckelnamn och både engelsk och svensk text. Ytterligare **198** har redan sparade EN/SV-par men nyckelnamnet har ett extra kolon (`:::`) före enumvärdet. De är alltså inte saknade översättningar; Lokalise-nycklarna behöver namnändras för att matcha källan.
+- **5** aktuella källnycklar saknas faktiskt i Lokalise. Svenska förslag finns lokalt men är inte sparade. Fullständig uppdelning och nyckellista finns i `2026-11-29-current-core-source-key-coverage.md` och `2026-11-29-current-core-key-reconciliation.json`.
+- Om de 198 nyckelnamnen rättas blir täckningen **68 564/68 569**, med fem genuint saknade nycklar kvar. Nyckelhantering blockerad: API-användaren är `Member` utan `Manage keys`; Lokalise kräver den adminrätten för både namnändring och skapande. Se [Update a key](https://developers.lokalise.com/reference/update-a-key) och [Create keys](https://developers.lokalise.com/reference/create-keys).
+- Tre engelska Lokalise-källtexter skiljer sig från upstream: Lyric och två Telegram-beskrivningar. De 32 ofullständiga posterna med tom engelsk källa eller inaktuell nyckel är metadataåtgärder, inte gissade översättningar. **9 360** aktiva nycklar saknar motsvarighet i aktuell Core-källa och kräver separat arkivkontroll.
+- De 75 tomma svenska mål som kunde mappas till aktuella källsträngar har radgranskats, sparats och lästs tillbaka via API. De 16 delade källreferenserna använder befintliga sparade svenska mål. Se `2026-11-28-empty-targets-75-reviewed.md` och `2026-11-28-empty-targets-75-api-readback.json`.
+- Snapshot efter dessa skrivningar: **77 694** kompletta engelska/svenska par och 32 källtomma poster. Alla 68 366 aktuella Core-nycklar med exakt namn i Lokalise har svensk måltext.
+- Kanonisk Home Assistant-TMX validerar med **42 421 poster** (42 190 Lokalise-ID:n, 231 äldre källnycklar). Den innehåller nu även de två HDFury-rättelserna nedan, sparade och API-återlästa 2026-11-29.
+- De två HDFury-måltexterna uppdaterades i Lokalise och lästes tillbaka: `Mode 1 - Splitter TX0/TX1 UPSCALE FRL5` → `Läge 1 – Splitter med uppskalning på TX0/TX1 (FRL5)` samt `Mode 4 - Matrix DOWNSCALE` → `Läge 4 – Matris med nedskalning`. Deras översättning-ID:n är `7455635678` och `7455635870`.
+- HTML-terminologirapporten innehåller **288 termposter**, var och en med kommentar. De sex senast tillagda termerna omfattar SELV-relä, AUX-relä, åtkomstpunkt, Z-Wave Basic Node, LaMetric Win 2 och WLAN.
+- Alla 198 felaktigt namngivna poster har färsk API-återläsning; engelsk källa matchar aktuell upstream, svensk text är ifylld. De 48 utan historisk språkgranskning har radgranskats; HDFury-felen ovan korrigerades. `svlang` och platshållarkontroller gav inga blockerande problem i granskade förslag. AUX-relä har lagts till i hunspell-sv arbetskopia och godkänns av båda ordböckerna.
+- En separat live-delta på 3 310 ändringar är avstämd: 2 797 exakta tidigare granskningar, 512 följdgranskningar, 0 aktiva delta. Det är separat från de 203 nyckelnamns-/täckningsavvikelserna.
 
 ## Kvarstående arbete
 
-1. Få behörighet att skapa/importera de 203 saknade Lokalise-nycklarna; granska och översätt dem rad för rad när de finns i projektet.
+1. Be en Lokalise-administratör rätta de 198 terminala extra kolon-nyckelnamnen och skapa de fem faktiskt saknade nycklarna. Därefter läggs de fem lokala måltexterna in. Nuvarande API-roll saknar `Manage keys`.
 2. Rätta eller avföra 32 källtomma/inaktuella Lokalise-poster efter att deras status kontrollerats.
 3. Kontrollera de tre källdrifterna med upstream och rätta källtext eller dokumentera avsiktligt avsteg.
 4. Granska de 9 360 aktiva nycklar som saknar motsvarande aktuell Core-nyckel.

@@ -1141,7 +1141,7 @@ aktuella synkkopian `work/translations-status-push/`.
 | OpenCloud iOS-ramverk | Transifex | 🟢 Klar – översättning | 29/29, 100 % | Kontot saknar granskarroll; publicerade strängar är ogranskade. |
 | OpenCloud iOS-intents | Transifex | 🟢 Klar – översättning | 46/46, 100 % | Kontot saknar granskarroll; publicerade strängar är ogranskade. |
 | OpenCloud iOS-huvudapp | Transifex | 🟢 Klar – översättning | 691/691, 100 % | Kontot saknar granskarroll; publicerade strängar är ogranskade. |
-| Home Assistant Core | Lokalise | 🟢 Klar – aktiva strängar | 0 aktiva oöversatta svenska poster; 9 föråldrade poster utan källnyckel | Tokenen får skriva översättningar men returnerar 403 vid ändring av granskningsstatus; publicerade strängar är därför ogranskade/fuzzy i Lokalise. |
+**Home Assistant Core (2026-11-29):** 68 366/68 569 exakta nyckelnamn har EN/SV; ytterligare 198 översättningar finns under felaktiga terminala `:::`-nycklar och fem nycklar saknas faktiskt. Nyckeländring blockerad av Lokalise `Manage keys`. Se `Home-Assistant/Lokalise/CORE-REVIEW-STATUS.md`.
 | Home Assistant frontend | Lokalise | 🟢 Bevakning | 0 oöversatta svenska poster enligt API-inventering | Granska befintliga, ogranskade poster när skriv-/granskningsbehörighet finns. |
 | Home Assistant Companion Android | Lokalise | 🟢 Klar – översättning | 0 oöversatta svenska poster enligt API-slutkontroll | Tokenen saknar granskningsbehörighet; den nya översättningen är ogranskad/fuzzy. |
 | Home Assistant Companion iOS | Lokalise | 🟢 Klar – aktiva strängar | 0 aktiva oöversatta svenska poster; 2 föråldrade poster utan källnyckel | Tokenen saknar granskningsbehörighet; publicerade strängar är ogranskade/fuzzy. |
