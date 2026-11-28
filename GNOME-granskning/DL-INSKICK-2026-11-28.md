@@ -13,11 +13,13 @@ Endast kataloger med fullständig granskning och 0 fuzzy/oöversatta har laddats
 | gnome-applets | master | accessx-status | 14 | 16:23 UTC; åtgärd 1582231; inskickad och sammanslagen PO verifierade; 62/0/0. |
 | gnome-applets | master | netspeed | 25 | 16:33 UTC; aktivitetssida, API och båda PO-filerna verifierade; 73/0/0. |
 | gnome-extensions-app | main | po | 2 | Redan inskickad av Daniel Nylander 00:57 UTC med ”Granskad och klar”; sammanslagen PO matchar lokalt granskad fil, 49/0/0. Ingen dublett skickad. |
+| orca | main | po | 17 | Redan inskickad 2026-11-23 (åtgärd 1581372); inskickad och sammanslagen PO matchar granskad fil, 1 895/0/0. Ingen dublett skickad. |
 | swell-foop | main | po | 3 | 16:45 UTC; aktivitetssida och API bekräftar ”Granskad och klar”, 76/0/0; inskickad/sammanslagen PO matchar granskad fil. |
+| upscaler | main | po | 4 | 17:16 UTC; ”Granskad och klar”; aktivitetssida, API och båda PO-filerna bekräftar 76/0/0. |
 
 En tidigare uppladdning av `gimp-help/master/filters~light-and-shadow` visar fortfarande 20/50/486 efter inskickning och räknas därför inte som en komplett katalog. Den ska kompletteras och skickas om först efter fullständig granskning.
 
 ## Status
 
-- Nya uppladdningar i den här fortsättningen: **3**.
-- Befintlig inskickning som hittades och verifierades utan dublett: **1**.
+- Nya uppladdningar i den här fortsättningen: **4**.
+- Befintliga inskickningar som hittades och verifierades utan dublett: **2**.
