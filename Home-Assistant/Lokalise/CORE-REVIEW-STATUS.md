@@ -10,23 +10,11 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ## Senaste batch · 2026-11-28
 
-Liveändringsbatch **953559256–954236504**: 24/24 tidigare granskade rättelser verifierades mot historisk QA/readback, aktuell Lokalise API och kanonisk TMX; inga dubblettändringar behövdes. Aktiv färskgranskningskö: 11 poster. Se `2026-11-28-reconciled-live-delta-984916090-985818029.md` och API-manifestet.
-
-Föregående livebatch `984730395–984916050` verifierade tidigare QA/readback mot API och TMX.
-
-Föregående livebatch `984458733–984730391` verifierade tidigare QA/readbacks mot API och TMX.
-
-Föregående livebatch `954271034–984458731` verifierade tidigare QA-sluttexter mot API och TMX.
-
-Föregående livebatch `954243983–954271033` verifierade 24 tidigare QA-sluttexter mot API och TMX.
-
-Föregående livebatch `953559256–954236504` verifierade 24 tidigare granskade poster utan dubblettändringar.
-
-Föregående livebatch **952305334–953386610** lade till två saknade Gemini-referensalias i TMX; se batchrapporten.
+Slutavstämningen API-verifierade de 15 sista posterna mot sparade QA/readbacks och kanonisk TMX; samtliga matchade. Färskgranskningskön är tom. Tre UniFi Protect-poster återställdes till tidigare exakt granskning. En Willow-källuppföljning återstår. Se `2026-11-28-reconciled-live-delta-final-15.md` och API-manifestet.
 
 ### Nuvarande status · 2026-11-28
 
-Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den aktuella exporten har 77 619 nycklar med svensk/engelsk text (77 621 segment) och 107 exkluderade tomma/inkompletta poster. Av 3 310 liveändringar matchar 2 783 en tidigare granskning; 515 har följdgranskats och 11 aktiva delta återstår. En separat källfrånvarande Willow-nyckel väntar på upstream-åtgärd. Nästa nyckel-ID: **954243983**. Se den uppdaterade livekön och senaste rapporten.
+Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den aktuella exporten har 77 619 nycklar med svensk/engelsk text (77 621 segment) och 107 exkluderade tomma/inkompletta poster. Av 3 310 liveändringar matchar 2 797 en tidigare granskning; 512 har följdgranskats och **0 aktiva delta återstår**. En separat källfrånvarande Willow-nyckel väntar på upstream-åtgärd. Se den uppdaterade livekön och slutavstämningen.
 
 Kanonisk HA-TMX validerar med 42 349 enheter; samtliga fem speglar är byteidentiska. HTML-terminologirapporten HA/MA innehåller 277 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
 
