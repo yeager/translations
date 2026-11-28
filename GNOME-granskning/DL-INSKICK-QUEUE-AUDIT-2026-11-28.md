@@ -171,3 +171,6 @@ Efter `network-manager-sstp/master/po` skickades in kl. 18:48 UTC återstår **8
 
 
 `polari/main/help` skickades in kl. 19:18 UTC; 68/0/0 och sammanslagna aktiva poster verifierade. **80 kandidater** återstår från ursprungslistan med uppladdningsåtgärd, före ny kontroll.
+
+
+`read-it-later/master/po` skickades in kl. 19:28 UTC; 70/0/0 och sammanslagna aktiva poster verifierade. **79 kandidater** återstår från ursprungslistan med uppladdningsåtgärd, före ny kontroll.

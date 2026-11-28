@@ -28,6 +28,7 @@ Endast kataloger med fullständig granskning och 0 fuzzy/oöversatta har laddats
 | xdg-desktop-portal-gnome | main | po | 2 | 18:58 UTC; API, aktivitet och sammanslagna aktiva poster bekräftar 74/0/0. |
 | gnome-mines | main | po | 4 | 19:08 UTC; API, aktivitet och sammanslagna aktiva poster bekräftar 75/0/0. |
 | polari | main | help | 38 | 19:18 UTC; API, aktivitet och sammanslagna aktiva poster bekräftar 68/0/0. |
+| read-it-later | master | po | 3 | 19:28 UTC; API, aktivitet och sammanslagna aktiva poster bekräftar 70/0/0. |
 
 En tidigare uppladdning av `gimp-help/master/filters~light-and-shadow` visar fortfarande 20/50/486 efter inskickning och räknas därför inte som en komplett katalog. Den ska kompletteras och skickas om först efter fullständig granskning.
 
@@ -36,5 +37,5 @@ En tidigare uppladdning av `gimp-help/master/filters~light-and-shadow` visar for
 API-kontroll av den lokala kompletta kön: 119 aktivitetssidor kontrollerade; 89 hade uppladdningsåtgärd, 22 var redan i status Translated utan uppladdningsåtgärd, 2 var Translating/reserverade, 5 saknade användbar åtgärd och 1 gav API-fel. Två ytterligare rapportposter saknade vanlig Vertimus-aktivitetssida. Se [köaudit](DL-INSKICK-QUEUE-AUDIT-2026-11-28.md); aktuell POT och åtgärd verifieras på nytt före varje inskickning.
 
 
-- Nya uppladdningar i den här fortsättningen: **16**.
+- Nya uppladdningar i den här fortsättningen: **17**.
 - Befintliga inskickningar som hittades och verifierades utan dublett: **2**.
