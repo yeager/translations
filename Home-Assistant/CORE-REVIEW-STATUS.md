@@ -18,6 +18,11 @@ Efterkontrollen sparade retroaktivt Electrolux AirFry `CHIPS_AIRFRY` → **Pomme
 - Foreca `icing`: API listar nederbördstypen men definierar inte undergruppen; nuvarande svenska är bred.
 - LIFX `Archives > Old Glory`: namnet verkar vara ett produktnamn, men palettinnehållet går inte att verifiera från tillgänglig källa.
 - Lokalise `Reviewed`-flaggan kunde inte sättas på vissa block med API-tokenens behörighet; textinnehåll och readback är klara.
+- UniFi Protect: `entry_opened`, `entry_closed` och `tamper` behöver fortfarande enhets-/API-kontext innan etiketterna kan preciseras.
+- Shelly: `component::shelly::entity::update::release_notes_messages::do_not_unplug` saknas i den pinnade snapshoten; kräver kontroll mot aktuell upstream-källa.
+- Broadlink `Heating`: tidigare referenskontext behöver kontrolleras.
+- Victron `start`-status saknar aktiv källtext; Alexa-nyckeln kräver historikkontroll.
+- Govee `Marquee`, SOFAR:s dubbla mjukstartsetiketter och Teslemetry-posten saknar tillräcklig leverantörs-/källkontext.
 
 ## Tidigare batchhistorik
 
