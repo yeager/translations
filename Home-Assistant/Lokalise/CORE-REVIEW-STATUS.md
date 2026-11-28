@@ -10,11 +10,15 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ### Nuvarande status · 2026-11-28
 
-Home Assistant Core har radgranskats sekventiellt till position **76 696** av **77 656**. Nästa position är **76 697**; **960** positioner återstår. Den pinnade Core-revisionen är `1d07105b760c73093145526a51758938e87cc658`.
+Home Assistant Core har radgranskats sekventiellt till position **76 816** av **77 656**. Nästa position är **76 817**; **840** positioner återstår. Den pinnade Core-revisionen är `1d07105b760c73093145526a51758938e87cc658`.
 
-Senaste blocket **76 577–76 696** omfattade 97 direkta källmatchningar och 23 referenser. 33 direkta översättningar sparades i Lokalise, och en Turbo Grill-ägare synkades via källreferens efter uppdaterat kanoniskt mål. Nio tidigare tomma översättningar kompletterades. Samtliga 23 referenser upplöstes korrekt; platshållare 120/120 och noll pluralnycklar. HA-TM uppdaterades med 153 unika poster och validerar med 41 469 TU.
+Senaste blocket **76 697–76 816** omfattade 109 direkta källmatchningar och 11 referenser till sex gemensamma mål. 4 måltexter ändrades och API-verifierades, inklusive Electrolux-etiketterna `Återimpregnering`, `Tvätt och tork 60 min`, `Klick` och `Inget ljud`. Alla 11 referenser följer live-lästa källmål; platshållare 120/120 och noll pluralnycklar. TM-manifestet har 126 poster och kanonisk HA-TM validerar med 41 508 TU. Termrapporten HA/MA har 172 poster med kommentar på varje rad.
 
-Kvarstående uppföljningar: `Heavy` och `Heavy/Jeans` behöver kontrolleras mot rätt Electrolux-manual; källmappningen `CHIPS_AIRFRY` visar den avvikande etiketten `Hamburgers`; Forecas `icing` saknar ännu tillräcklig API-definition. Granskningen fortsätter utan att markera Core som färdig.
+Kvarstående uppföljningar: Electrolux `Breeze` behöver verifieras mot exakt modell/API; `Heavy` och `Heavy/Jeans` behöver kontrolleras mot rätt manual; `CHIPS_AIRFRY` mappas till den avvikande källtexten `Hamburgers`; Foreca `icing` saknar tillräcklig API-definition. Granskningen fortsätter utan att markera Core som färdig.
+
+### Senaste batch · 2026-11-28
+
+Block **76 697–76 816**: 120/120 granskade (109 direkta, 11 referenser), varav 81 hade tidigare dataregistreringar; 16 nycklar förekom i tidigare löpande rapporttext. Fyra ändringar sparades och lästes tillbaka. Referenser 11/11, platshållare 120/120, pluralnycklar 0. Termkontroll med svlang gav noll skrivregel- och anglicismträffar; Hunspell-SV och utökad ordlista flaggade inga måltermer. TMX validerar med 41 508 enheter. Se `2026-11-28-reviewed-core-76697-76816.md` och JSON-underlagen.
 
 
 - Batch 64 097–64 216: 120 positioner granskades (67 direkta, 46 referenser, 7 äldre källfrånvarande poster); 118 hade tidigare rapporter. 27 ändringar i intervallet och sex delade Husqvarna-mål utanför intervallet sparades/lästes tillbaka (33 poster totalt). Referenser 46/46, platshållare 113/113, inga pluralnycklar; `svlang` utan skrivregel- eller anglicismträffar. TMX validerar med 35 771 enheter (35 540 Lokalise-ID, 231 historiska). Nästa position 64 217; 13 440 indexpositioner återstår. Se `2026-11-27-reviewed-core-64097-64216.md` och JSON-underlagen.
