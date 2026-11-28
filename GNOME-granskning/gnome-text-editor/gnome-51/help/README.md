@@ -17,4 +17,4 @@
 
 ## Inskickning
 
-Inskickning och kommentar är blockerade: Damned Lies visar `No current actions` och anger att inloggning samt medlemskap i svenska teamet krävs. Filen är komplett lokalt men har inte skickats in.
+Inte inskickad: Damned Lies blockerar uppladdning av `gnome-51` eftersom modulen har pågående aktivitet i grenen `main`. API visar annars uppladdningsåtgärd. Filen är komplett lokalt; skicka inte in förrän grenlåset är borta och aktuell POT har verifierats igen.
