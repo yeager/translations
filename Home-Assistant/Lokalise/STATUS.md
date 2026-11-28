@@ -1,12 +1,21 @@
 # Home Assistant Core – aktuell granskningsstatus
 
-Senast uppdaterad: 2026-11-27
+Senast uppdaterad: 2026-11-28
 
 Aktuell Home Assistant Core-källrevision: 1d07105b760c73093145526a51758938e87cc658
 
 Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ## Aktuellt läge
+
+### Nuvarande status · 2026-11-28
+
+Home Assistant Core har radgranskats sekventiellt till position **76 696** av **77 656**. Nästa position är **76 697**; **960** positioner återstår. Den pinnade Core-revisionen är `1d07105b760c73093145526a51758938e87cc658`.
+
+Senaste blocket **76 577–76 696** omfattade 97 direkta källmatchningar och 23 referenser. 33 direkta översättningar sparades i Lokalise, och en Turbo Grill-ägare synkades via källreferens efter uppdaterat kanoniskt mål. Nio tidigare tomma översättningar kompletterades. Samtliga 23 referenser upplöstes korrekt; platshållare 120/120 och noll pluralnycklar. HA-TM uppdaterades med 153 unika poster och validerar med 41 469 TU.
+
+Kvarstående uppföljningar: `Heavy` och `Heavy/Jeans` behöver kontrolleras mot rätt Electrolux-manual; källmappningen `CHIPS_AIRFRY` visar den avvikande etiketten `Hamburgers`; Forecas `icing` saknar ännu tillräcklig API-definition. Granskningen fortsätter utan att markera Core som färdig.
+
 - Batch 55,577–55,696: 97 direkta strängar, 17 referenser och sex tidigare dokumenterade källvägar utan aktuell skalär text radgranskades. 35 rättelser sparades/lästes tillbaka, inklusive GitHub-referenssynkning och borttagning av sex obefogade UniFi-platshållare. Referenser 17/17 och platshållare 120/120. Manifest 114 poster. Nästa position 55 697; 21 960 återstår. Se `2026-11-27-reviewed-core-55577-55696.md` och JSON-underlagen.
 
 - Batch 55,457–55,576: 76 direkta källsträngar, 43 referenser och en tidigare dokumenterad källväg utan aktuell skalär text radgranskades. Fem rättelser och en retroaktiv Fumis-rättning sparades/lästes tillbaka. Referenser 43/43; platshållare 120/120. TM-manifest 120 poster live-verifieras. Nästa position 55 577; 22 080 återstår. Se `2026-11-27-reviewed-core-55457-55576.md` och JSON-underlagen.
@@ -2683,3 +2692,14 @@ Senaste granskade position: **76 456**. Nästa: **76 457**; **1 200 återstår**
 Öppen källuppföljning: Electrolux `CHIPS_AIRFRY` mappas till nyckeln `chips`, men engelska `strings.json`-texten är ”Hamburgers”. Den aktuella översättningen följer källtexten; källmappningen bör korrigeras. Forecas `icing`-term från tidigare batch är också fortsatt osäker eftersom API:t inte definierar undergruppen.
 
 Senaste granskade position: **76 576**. Nästa: **76 577**; **1 080 återstår** i aktuell inventering. Granskningen fortsätter.
+
+### Fortsättning 2026-11-28 · batch 76 577–76 696
+
+Samtliga 120 poster radgranskades mot Core-revision `1d07105b760c73093145526a51758938e87cc658`: 97 direkta källmatchningar och 23 referenser till 23 mål. Inga tidigare rapportspår hittades för intervallets nycklar. 33 direkta översättningar sparades och lästes tillbaka via Lokalise API; en Turbo Grill-ägare följde sin källreferens automatiskt efter måländringen. Nio tomma översättningar kompletterades. Tio kanoniska ugnsmål uppdaterades och tio övre ugnsalias verifierades. Alla referenser matchar upplöst svensk måltext, platshållare 120/120 och pluralnycklar 0.
+
+Hunspell-sv:s båda ordböcker accepterar texterna efter att Electrolux-programnamn, `sous` i `sous vide` och `XL` lagts till med källstöd; regressioner 19/19. `svlang skrivregler --enable-interpunktion` och `svlang svengelska` gav inga träffar. `swedish-foss-terminology` fick tio spårbara Electrolux-poster; exporten validerar 105 807 termer.
+
+HA-TM-manifest: 153 unika poster; två tidigare felaktiga `Turbogrillning`-poster ersattes av `Turbo Grill`. Kanonisk TMX validerad: **41 469 TU**, samtliga 153 manifestpar matchar.
+
+Kvarstår: tvättprogrammen `Heavy`/`Heavy/Jeans` kräver modellmanual; `CHIPS_AIRFRY` källmappas till ”Hamburgers”; Forecas `icing` är fortsatt osäker. Senaste granskade position **76 696**; nästa **76 697**; **960 återstår**. Se `2026-11-28-reviewed-core-76577-76696.md` och JSON-underlagen.
+
