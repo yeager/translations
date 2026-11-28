@@ -9501,6 +9501,8 @@ msgid ""
 "the way the palette is displayed, and has no effect on the way the palette "
 "is used."
 msgstr ""
+"Här anger du antalet kolumner i paletten. Det påverkar bara hur paletten "
+"visas, inte hur den används."
 
 #: src/dialogs/palettes-dialog.xml:488(term)
 msgid "Interval"
@@ -9515,6 +9517,13 @@ msgid ""
 "colors indexed images: Interval to 1 allows picking 256 colors (this option "
 "is disabled with more than 256 colors indexed palettes too)."
 msgstr ""
+"Även om du ställer in <quote>Antal färger</quote> på max kan paletten "
+"innehålla högst 10 000 färger. RGB-bilder har många fler färger. "
+"<guilabel>Intervall</guilabel> gör det möjligt att gruppera liknande färger "
+"kring ett medelvärde och på så sätt skapa en bättre palett. Problemet finns "
+"inte för indexerade bilder med 256 färger: med intervallet 1 kan 256 färger "
+"hämtas (alternativet är även inaktiverat för indexerade paletter med fler än"
+" 256 färger)."
 
 #: src/dialogs/palettes-dialog.xml:503(para)
 msgid ""
@@ -9523,6 +9532,11 @@ msgid ""
 "folder when you quit <acronym>GIMP</acronym>, so it will be available in "
 "future sessions."
 msgstr ""
+"Den importerade paletten läggs till i dialogrutan Paletter och sparas "
+"automatiskt i din personliga mapp <filename "
+"class=\"directory\">palettes</filename> när du avslutar "
+"<acronym>GIMP</acronym>, så att den är tillgänglig även i kommande "
+"sessioner."
 
 #: src/dialogs/palettes-dialog.xml:513(term)
 msgid "Duplicate Palette"
@@ -9536,6 +9550,11 @@ msgid ""
 "<filename>palettes</filename> folder when you quit GIMP, so it will be "
 "available from the Palettes dialog in future sessions."
 msgstr ""
+"Duplicera palett skapar en ny palett genom att kopiera den markerade "
+"paletten och öppnar palettredigeraren så att du kan ändra den. När du "
+"avslutar GIMP sparas den nya paletten automatiskt i din personliga mapp "
+"<filename>palettes</filename>, så att den är tillgänglig i dialogrutan "
+"Paletter nästa gång du startar programmet."
 
 #: src/dialogs/palettes-dialog.xml:526(term)
 #, fuzzy
@@ -9547,22 +9566,28 @@ msgid ""
 "Currently this operation is not implemented, and the menu entry will always "
 "be disabled."
 msgstr ""
+"Den här funktionen är inte implementerad än, så menyalternativet är alltid "
+"inaktiverat."
 
 #: src/dialogs/palettes-dialog.xml:535(term)
 msgid "Copy Palette Location"
-msgstr ""
+msgstr "Kopiera palettens plats"
 
 #: src/dialogs/palettes-dialog.xml:537(para)
 msgid ""
 "This command allows you to copy the palette file location to the clipboard. "
 "You can then paste it in a text editor."
 msgstr ""
+"Med det här kommandot kan du kopiera sökvägen till palettfilen till "
+"urklippet. Du kan sedan klistra in den i en textredigerare."
 
 #: src/dialogs/palettes-dialog.xml:547(para)
 msgid ""
 "<guilabel>Show in File Manager</guilabel> opens the location of the palette "
 "file in the default File Manager on your system."
 msgstr ""
+"<guilabel>Visa i filhanteraren</guilabel> öppnar mappen där palettfilen "
+"finns i systemets standardfilhanterare."
 
 #: src/dialogs/palettes-dialog.xml:555(term)
 msgid "Delete Palette"
@@ -9576,6 +9601,10 @@ msgid ""
 "remove any of the palettes that are supplied with GIMP, only palettes you "
 "have added yourself."
 msgstr ""
+"Ta bort palett tar bort paletten från dialogrutan <quote>Paletter</quote> "
+"och raderar filen från disken. Innan kommandot utförs måste du bekräfta att "
+"du verkligen vill göra detta. Observera att du inte kan ta bort paletter som"
+" följer med GIMP, bara sådana som du själv har lagt till."
 
 #: src/dialogs/palettes-dialog.xml:568(term)
 msgid "Refresh Palettes"
@@ -9589,6 +9618,10 @@ msgid ""
 "them into one of your palettes folders, and want to make them available "
 "during the current session."
 msgstr ""
+"Uppdatera paletter söker igenom alla mappar i paletternas sökväg och lägger "
+"till nyupptäckta paletter i dialogrutan Paletter. Det är användbart om du "
+"hämtar palettfiler från en extern källa, kopierar dem till någon av dina "
+"palettmappar och vill använda dem under den pågående sessionen."
 
 #: src/dialogs/palettes-dialog.xml:581(term)
 #, fuzzy
@@ -9607,6 +9640,15 @@ msgid ""
 " you can enter a filename and choose a folder where the exported file will "
 "be stored."
 msgstr ""
+"Undermenyn <guisubmenu>Exportera som</guisubmenu> innehåller flera "
+"alternativ för att exportera den aktuella paletten i externa format. "
+"Följande format stöds: <guimenuitem>CSS-formatmall</guimenuitem>, "
+"<guimenuitem>Java-mappning</guimenuitem>, <guimenuitem>PHP-"
+"ordbok</guimenuitem>, <guimenuitem>Python-ordbok</guimenuitem>, "
+"<guimenuitem>Krita .kpl</guimenuitem> och "
+"<guimenuitem>Textfil</guimenuitem>. Varje alternativ öppnar en dialogruta "
+"där du kan ange filnamn och välja mappen där den exporterade filen ska "
+"sparas."
 
 #: src/dialogs/palettes-dialog.xml:599(term)
 #, fuzzy
@@ -9625,12 +9667,17 @@ msgid ""
 " dialog window, the <guilabel>Offset</guilabel> parameter defines how many "
 "times this action will be performed."
 msgstr ""
+"Kommandot flyttar palettens sista färg till början. Parametern "
+"<guilabel>Förskjutning</guilabel> i dialogrutan anger hur många gånger "
+"åtgärden ska utföras."
 
 #: src/dialogs/palettes-dialog.xml:607(para)
 msgid ""
 "If you set a negative <guilabel>Offset</guilabel>, colors are moved from the"
 " first position to the end of the colors list."
 msgstr ""
+"Om du anger ett negativt värde för <guilabel>Förskjutning</guilabel> flyttas"
+" färger från den första positionen till slutet av färglistan."
 
 #: src/dialogs/palettes-dialog.xml:612(title)
 #, fuzzy
@@ -9640,6 +9687,7 @@ msgstr "Dialogrutan Enhetsstatus"
 #: src/dialogs/palettes-dialog.xml:619(para)
 msgid "From top to bottom: original palette, Offset = 1, Offset = 2."
 msgstr ""
+"Uppifrån och ned: ursprunglig palett, förskjutning = 1, förskjutning = 2."
 
 #: src/dialogs/palettes-dialog.xml:629(term)
 #, fuzzy
