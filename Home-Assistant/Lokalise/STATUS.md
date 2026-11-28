@@ -2654,3 +2654,10 @@ Senaste fullständigt granskade position: **63 136** av 77 656. Nästa: **63 137
 120 positioner granskades: 63 aktuella strängar  39 referenser och 18 äldre nycklar utan källväg. 18 ändringar sparades och lästes tillbaka. Alla 39 referenser matchar. Platshållare 120/120; inga pluralnycklar.
 
 Senaste position: **63 256** av 77 656. Nästa: **63 257**; **14 400 återstår**. Granskningen fortsätter.
+
+
+### Fortsättning 2026-11-28 · batch 76 217–76 336
+
+120 poster granskades mot den pinnade Core-källan (`1d07105b760c73093145526a51758938e87cc658`) och tidigare rapporter; granskningsspår hittades för 120/120. Källan matchade direkt för 104 poster; 16 referenser till 12 unika mål kontrollerades och matchar efter ändring. Fyra Lokalise-översättningar sparades och lästes tillbaka: UniFi `Schemaläge` (obefogad `{policy_name}` borttagen), BenQ:s infraröda entitetsbeskrivning synkroniserad med målet, Vicare-pumpens målvärde förtydligat och Forecas API-kvottext förbättrad. Platshållare kontrollerade; inga pluralformer i intervallet. svlang-skrivregler/interpunktion och svengelska: inga fynd. Hunspell-flaggor granskades manuellt och är namn/kod/platshållare. TM-manifestet omfattar 120 ägare och 8 extra referensmål; 5 tidigare TM-värden ersattes. TMX validerad: 41 007 poster.
+
+Senaste granskade position: **76 336**. Nästa: **76 337**; **1 320 återstår** enligt aktuell Core-inventering. Foreca-värdet `icing` från föregående batch är fortfarande en öppen uppföljning eftersom API:t inte definierar den exakta undergruppen. Granskningen fortsätter.
