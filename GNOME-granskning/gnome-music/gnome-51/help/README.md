@@ -22,7 +22,7 @@ Alla poster har jämförts med aktuell engelska källa och svensk UI-kontext. R�
 - Egen kontroll: 72 poster matchar POT; 0 tomma, 0 fuzzy; markup, platshållare och logiska radbrytningar bevarade; inga acceleratorer förekommer i källan eller översättningen.
 - `hunspell -d sv_SE`: endast rimliga undantag: `Shobha` och `Tyagi` (författarnamn), `Erkännande-DelaLika` (svensk licensterm) och `Unported` (officiell licensbeteckning).
 
-Ingen fil har skickats till Damned Lies. Aktivitetssidan hämtades efter granskningen (HTTP 200); ingen ny aktivitet eller kommentar skapades.
+Inskickad 2026-11-28 kl. 19:48 UTC med ”Granskad och klar”; API, aktivitet och sammanslagna aktiva poster bekräftar 72/0/0.
 
 ## Arkiverade filer
 

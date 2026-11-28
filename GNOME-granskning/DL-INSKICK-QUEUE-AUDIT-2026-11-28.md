@@ -177,3 +177,6 @@ Efter `network-manager-sstp/master/po` skickades in kl. 18:48 UTC återstår **8
 
 
 `loupe/main/help` skickades in kl. 19:38 UTC; API, kommentaren och sammanslagna poster bekräftar 78/0/0. **78 kandidater** återstår från ursprungslistan med uppladdningsåtgärd, före ny kontroll.
+
+
+`gnome-music/gnome-51/help` skickades in kl. 19:48 UTC; 72/0/0 och sammanslagna aktiva poster verifierade. **78 kandidater** återstår från ursprungslistan med uppladdningsåtgärd, före ny kontroll.
