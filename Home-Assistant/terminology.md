@@ -152,3 +152,10 @@ påfyllningsräknare.
 | slicing | skikta | Bambu Lab-utskriftsstatus: omvandlar modellen till utskriftslager; statusetiketten är verbet ”Skiktar”. |
 | Print finish | beräknad sluttid | Bambu Lab: tidsstämpelsensor för när utskriften beräknas bli klar. |
 | Effect background | bakgrundsfärg för effekt | Shelly LED-remsa: bakgrundsfärgen som används av den valda ljuseffekten. |
+
+| holiday categories | helgdagskategorier | Home Assistant Holiday: dessa är högtids-/helgdagskategorier, inte semesterkategorier. |
+| province / subdivision | provins eller delstat | Holiday-integrationen omfattar olika länders geografiska indelningar; välj inte en term som bara passar Sverige. |
+| link button | länkningsknapp | Hue-brygga: knapp som startar länkning till Home Assistant. |
+| Midnight mode | midnattsläge | Islamic Prayer Times: läget bestämmer hur nattens gräns beräknas. |
+| Isha calendar end | sluttid för Isha i kalendern | Inställningen anger sluttiden för Isha som används i kalendern och aktuell böns sensorer. |
+| Islamic prayer names | Asr, Dhuhr, Fajr, Isha, Maghrib | Bönetiderna visas med etablerade translittererade namn; de lämnas oförändrade. |
