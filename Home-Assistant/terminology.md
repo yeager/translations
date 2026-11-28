@@ -172,3 +172,9 @@ påfyllningsräknare.
 | AirFry chips / CHIPS_AIRFRY | pommes frites | Electrolux: HA mappar CHIPS_AIRFRY till chips; svensk AirFry-manual anger pommes frites. Den engelska HA-källtexten Hamburgers är felaktig. |
 | Holidays > Independence (LIFX) | Högtider > Självständighetsdagen | LIFX-temat står under högtidskategorin; avser självständighetsdagen. |
 | Tampered (UniFi alarm hub) | sabotage upptäckt | UniFi Protects alarmhändelse om tamper-detektering; undvik den falska vännen ”manipulerad”. |
+| Heating periods (BSBLAN schedule) | uppvärmningsperioder | Veckoschemat avser olika perioder för varmvattenuppvärmning; ordet återställdes i sju Lokalise-beskrivningar som hade tappat betydelsen. |
+| Active energy (Solarman) | aktiv energi | Sensorernas `act_energy` är elektrisk aktiv energi mätt i kWh; `act` betyder inte faktisk. |
+| Total volatile organic compounds (TVOC) | total halt av flyktiga organiska föreningar (TVOC) | ZHA:s tekniska förkortning TVOC står för total halt flyktiga organiska föreningar. |
+| Chess960 | Chess960 | Etablerat egennamn på schackvarianten; behålls oförändrat i sensorbenämningar. |
+| Bullet chess | bulletschack | Chess.com-mätarna avser partier i bulletvarianten; bulletschack är en tydlig svensk sammansättning. |
+| Notification tag (HTML5 push) | aviseringens tagg | Identifierar en pushavisering; en ny avisering med samma tagg ersätter den befintliga. |

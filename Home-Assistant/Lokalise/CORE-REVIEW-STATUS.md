@@ -14,9 +14,9 @@ Block **77 537–77 656**: 120/120 granskade (91 direkta och 29 referenser till 
 
 ### Nuvarande status · 2026-11-28
 
-Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i Lokalises aktuella köindex. Alla indexpositioner 1–77 656 är genomgångna mot den pinnade Core-revisionen `1d07105b760c73093145526a51758938e87cc658`; inga fler indexpositioner återstår. Detta verifierar täckningen av den aktuella köinventeringen, medan produkt- och API-frågor nedan är externa uppföljningar.
+Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den nya live-exporten har 77 619 aktiva nycklar med svensk/engelsk text (77 621 segment) och 107 nycklar i exkluderingsinventeringen. 3 310 liveposter ändrades sedan snapshoten; 2 493 har avstämts mot exakt tidigare granskning. Ytterligare 99 har granskats på nytt, varav åtta rättats och sparats i Lokalise. **718 ändringar återstår för granskning.** Nästa nyckel-ID: **826465723**. Se `2026-11-28-live-change-pending.md` och JSON-underlaget.
 
-Senaste blocket **77 537–77 656** omfattade 91 direkta källmatchningar och 29 referensägare till 24 mål. 84 tomma svenska värden kompletterades; 95 radvärden och fem delade mål ändrades. Referenser 29/29, platshållare 120/120, inga pluralnycklar eller tomma slutvärden. TM-manifest 136 poster; kanonisk HA-TMX validerar med 42 340 enheter. HTML-terminologirapporten HA/MA innehåller 247 kommenterade termposter. UniFi Protect tamper-översättningar rättades retroaktivt. Retroaktiv Electrolux-korrigering: `CHIPS_AIRFRY` följer avsedd funktion **Pommes frites** trots felaktig engelsk källsträng `Hamburgers`; TMX och båda referensägarna är synkade. LIFX `Holidays > Independence` preciserades till **Högtider > Självständighetsdagen** i två Lokalise-nycklar och TMX.
+Kanonisk HA-TMX validerar med 42 340 enheter; dess speglar ska vara byteidentiska. HTML-terminologirapporten HA/MA innehåller 253 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
 
 ### Senaste batch · 2026-11-28
 
