@@ -14,7 +14,7 @@ Block **77 537–77 656**: 120/120 granskade (91 direkta och 29 referenser till 
 
 ### Nuvarande status · 2026-11-28
 
-Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den nya live-exporten har 77 619 aktiva nycklar med svensk/engelsk text (77 621 segment) och 107 nycklar i exkluderingsinventeringen. Av 3 310 liveposter ändrade sedan snapshoten matchar 2 473 en tidigare granskning utan senare ändring; 271 har följdgranskats och 566 återstår. Senaste batchen granskade 24 köposter och en relaterad beskrivning: 21 oförändrade, fem sparade/lästa via API och två historiska korrigeringar. **566 ändringar återstår för granskning.** Nästa nyckel-ID: **886190078**. Se `2026-11-28-live-change-pending.md` och JSON-underlaget.
+Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den nya live-exporten har 77 619 aktiva nycklar med svensk/engelsk text (77 621 segment) och 107 nycklar i exkluderingsinventeringen. Av 3 310 liveposter ändrade sedan snapshoten matchar 2 473 en tidigare granskning utan senare ändring; 295 har följdgranskats och 542 återstår. Senaste batchen granskade 24 köposter: 21 oförändrade och tre korrigeringar sparade/lästa via API; sju gemensamma referensmål verifierades. En modellberoende Home Connect-programetikett är markerad för uppföljning. **542 ändringar återstår för granskning.** Nästa nyckel-ID: **908724315**. Se `2026-11-28-live-change-pending.md` och JSON-underlaget.
 
 Kanonisk HA-TMX validerar med 42 340 enheter; dess speglar ska vara byteidentiska. HTML-terminologirapporten HA/MA innehåller 259 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
 
@@ -986,3 +986,6 @@ Kvarstår: tvättprogrammen `Heavy`/`Heavy/Jeans` kräver modellmanual; Forecas 
 ## Live-delta, 2026-11-28
 
 Senaste batchrapport: `2026-11-28-reviewed-live-delta-849768457-882619133.md`. Lokalise-kön visar 2 473 exakt avstämda historiska granskningar, 566 väntande, 225 förnyat granskade utan ändring, 20 sparade/lästa och 26 retroaktiva korrigeringar sparade/lästa. Nästa live-nyckel-ID: `886190078`. HA TMX validerar med 42 340 enheter; batchens 27 Lokalise-mål verifierades med live API.
+
+
+Senaste batchrapport: `2026-11-28-reviewed-live-delta-886190078-908724248.md`; TMX-manifest: `2026-11-28-reviewed-live-delta-886190078-908724248-tmx.json`.
