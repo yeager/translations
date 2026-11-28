@@ -6,6 +6,9 @@ Lokalise-projekt: `130246255a974bd3b5e8a1.51616605`
 
 ## Sammanfattning
 
+> Historisk inventering från 2026-11-25. Den aktuella kontrollen mot upstream-revision `d196f8e1c81f381e13aff5c16173a065e4d63d8a` och färskt Lokalise-index finns i `2026-11-29-current-core-source-key-coverage.md`; använd den rapporten för nuvarande antal och saknade nycklar.
+
+
 - Aktuell HA Core-källa innehåller **67,213** strängnycklar. Lokalise-listningen omfattade **76,341** poster över 153 API-sidor.
 - **203 aktuella källnycklar saknas helt i Lokalise.** Den 2026-11-25 gav både `POST /keys` och `POST /files/upload` HTTP 403. Ingen import startade och inga nycklar skapades. Ett nyckelunderlag finns sparat lokalt; API-importen kräver behörighet för att skapa nycklar eller ladda upp filer.
 - **0 aktuella tomma svenska mål återstår** av den ursprungliga kön på 641 strängar; alla har granskats och sparats/lästs tillbaka. Tabellen nedan är den ursprungliga könslistan före granskningen och behålls som spårbar historik. Livekontrollen 2026-11-25 fann 0 tomma mål bland dessa. 203 aktuella källnycklar saknas fortsatt i Lokalise.

@@ -1,24 +1,35 @@
 # Home Assistant Core – aktuell granskningsstatus
 
-Senast uppdaterad: 2026-11-28
+Senast uppdaterad: 2026-11-29
 
-Aktuell Home Assistant Core-källrevision: 1d07105b760c73093145526a51758938e87cc658
+Aktuell upstream-källrevision: `d196f8e1c81f381e13aff5c16173a065e4d63d8a` (`home-assistant/core`, `dev`).
 
-Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
+Lokalise-projekt: `130246255a974bd3b5e8a1.51616605`.
 
-## Aktuellt läge
+## Aktuellt verifierat läge · 2026-11-29
 
-## Senaste batch · 2026-11-28
+- Aktuell Core-källa har **68 569** strängnycklar. Färskt Lokalise-index: **77 746** poster, varav **77 726 aktiva**.
+- **68 366** aktuella Core-nycklar finns i Lokalise med engelsk källa och svensk måltext. **203** aktuella källnycklar saknas helt. Import/skapa nycklar har tidigare nekats med HTTP 403; detta är fortfarande ett täckningshinder.
+- Tre engelska Lokalise-källtexter skiljer sig från upstream: Lyric och två Telegram-beskrivningar. Fullständiga värden finns i `2026-11-29-current-core-source-key-coverage.md`.
+- Aktuell källreferenskontroll: **0 olösta referenser**. De 32 återstående ofullständiga Lokalise-posterna har tom engelsk källa eller motsvarar inte längre en strängbladnyckel; de är dokumenterade för metadataåtgärd och har inte fått gissad svenska.
+- **9 360** aktiva Lokalise-nycklar har ingen motsvarande nyckel i aktuell Core-källa; de behöver separat arkiv-/livscykelkontroll.
+- De **75** tomma svenska mål som kunde mappas till aktuella källsträngar har radgranskats, sparats och lästs tillbaka via API. Deras 16 delade källreferenser använder befintliga sparade svenska mål. Se `2026-11-28-empty-targets-75-reviewed.md` och `2026-11-28-empty-targets-75-api-readback.json`.
+- Snapshot efter dessa skrivningar: **77 694** kompletta engelska/svenska par och 32 källtomma poster. Alla 68 366 aktuella Core-nycklar som finns i Lokalise har en svensk måltext.
+- Kanonisk Home Assistant-TMX validerar med **42 421 poster** (42 190 Lokalise-ID:n, 231 äldre källnycklar). Platshållare kontrollerades för samtliga 75 nya rader.
+- HTML-terminologirapporten innehåller **282 termposter**, med kommentar på varje rad.
+- En separat live-delta på 3 310 ändringar är avstämd: 2 797 exakta tidigare granskningar, 512 följdgranskningar, 0 aktiva delta. Detta är inte samma sak som täckningsgapet på 203 saknade Core-nycklar.
 
-Slutavstämningen API-verifierade de 15 sista posterna mot sparade QA/readbacks och kanonisk TMX; samtliga matchade. Färskgranskningskön är tom. Tre UniFi Protect-poster återställdes till tidigare exakt granskning. Willow-dubbletten är avförd från aktiv TMX: Core-kod/test bekräftar delad Home Assistant OAuth2-översättning, verifierad via API och TMX. Se `2026-11-28-willow-shared-oauth-resolution.md`.
+## Kvarstående arbete
 
-Avstämningsverktyget uppdaterades så både `swedish-tm/Home-Assistant` och `translations/Home-Assistant` genomsöks. TMX-validatorn accepterar dokumenterade granskningsstatusar och kontrollerar platshållare. Båda ändringarna verifierades; ingen release skapades.
+1. Få behörighet att skapa/importera de 203 saknade Lokalise-nycklarna; granska och översätt dem rad för rad när de finns i projektet.
+2. Rätta eller avföra 32 källtomma/inaktuella Lokalise-poster efter att deras status kontrollerats.
+3. Kontrollera de tre källdrifterna med upstream och rätta källtext eller dokumentera avsiktligt avsteg.
+4. Granska de 9 360 aktiva nycklar som saknar motsvarande aktuell Core-nyckel.
+5. Följ upp E3/DC-värdena `Control bypass`, `External farm`, `Farm` samt Lunatones `system extension`; deras fullständiga kommentarer finns i 75-radersrapporten.
 
-### Nuvarande status · 2026-11-28
+Färsk nyckeltäckning och fullständig lista över saknade poster: `2026-11-29-current-core-source-key-coverage.md` och `.json`. Den tidigare Lokalise-indexgenomgången till position 77 656 och de daterade radbatcherna nedan är historik, inte bevis för att den nya upstream-revisionens saknade nycklar har importerats.
 
-Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den aktuella exporten har 77 619 nycklar med svensk/engelsk text (77 621 segment) och 107 exkluderade tomma/inkompletta poster. Av 3 310 liveändringar matchar 2 797 en tidigare granskning; 512 har följdgranskats och **0 aktiva delta återstår**. Ingen aktiv delta eller källuppföljning återstår. Willow-nyckel utan egen källrad har verifierats som dubblett av den delade Home Assistant OAuth2-översättningen och tagits bort ur aktiv TMX.
-
-Kanonisk HA-TMX validerar med 42 348 enheter; samtliga speglar är byteidentiska. HTML-terminologirapporten HA/MA innehåller 277 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
+## Historik från tidigare källrevision
 
 ### Senaste batch · 2026-11-28
 
