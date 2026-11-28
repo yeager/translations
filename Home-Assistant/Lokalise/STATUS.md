@@ -10,18 +10,18 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ## Live-delta · 2026-11-28
 
-Den färska Lokalise-exporten omfattar 77 619 Core-nycklar och 77 621 segment; 107 nycklar saknar användbart engelsk/svenskt par. 3 310 liveposter skiljer sig från äldre snapshot. 2 493 har avstämts mot exakt tidigare granskning; 147 har förnyats i eftergranskning, inklusive åtta rättelser som sparats i Lokalise. **670 återstår.** Nästa key ID 828643076. Full kö och status finns i [live-delta-rapporten](2026-11-28-live-change-pending.md).
+Den färska Lokalise-exporten omfattar 77 619 Core-nycklar och 77 621 segment; 107 nycklar saknar användbart engelsk/svenskt par. 3 310 liveposter skiljer sig från äldre snapshot. 2 483 matchar fortfarande exakt en tidigare granskning; 187 har förnyats i eftergranskning; denna omgång omfattade 20 sparade och API-lästa korrigeringar. **640 återstår.** Nästa key ID 828725895. Full kö och status finns i [live-delta-rapporten](2026-11-28-live-change-pending.md).
 
 
 ## Senaste batch · 2026-11-28
 
-Block **77 537–77 656**: 120/120 granskade (91 direkta och 29 referenser till 24 mål); ingen tidigare rapportträff i intervallet. 84 tomma mål kompletterades; totalt 95 radvärden och fem delade mål uppdaterades och API-lästes tillbaka. Referenser 29/29, platshållare 120/120, inga pluralnycklar eller tomma värden. TMX validerar med 42 340 enheter. HTML-terminologirapporten har 260 datarader med kommentar per term. Se `2026-11-28-reviewed-core-77537-77656.md` och JSON-underlagen.
+Block **77 537–77 656**: 120/120 granskade (91 direkta och 29 referenser till 24 mål); ingen tidigare rapportträff i intervallet. 84 tomma mål kompletterades; totalt 95 radvärden och fem delade mål uppdaterades och API-lästes tillbaka. Referenser 29/29, platshållare 120/120, inga pluralnycklar eller tomma värden. TMX validerar med 42 340 enheter. HTML-terminologirapporten har 263 datarader med kommentar per term. Se `2026-11-28-reviewed-core-77537-77656.md` och JSON-underlagen.
 
 ### Nuvarande status · 2026-11-28
 
 Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i Lokalises aktuella köindex. Alla indexpositioner 1–77 656 är genomgångna mot den pinnade Core-revisionen `1d07105b760c73093145526a51758938e87cc658`; inga fler indexpositioner återstår. Detta verifierar täckningen av den aktuella köinventeringen, medan produkt- och API-frågor nedan är externa uppföljningar.
 
-Senaste blocket **77 537–77 656** omfattade 91 direkta källmatchningar och 29 referensägare till 24 mål. 84 tomma svenska värden kompletterades; 95 radvärden och fem delade mål ändrades. Referenser 29/29, platshållare 120/120, inga pluralnycklar eller tomma slutvärden. TM-manifest 136 poster; kanonisk HA-TMX validerar med 42 340 enheter. HTML-terminologirapporten HA/MA innehåller 247 kommenterade termposter. UniFi Protect tamper-översättningar rättades retroaktivt. Retroaktiv Electrolux-korrigering: `CHIPS_AIRFRY` följer avsedd funktion **Pommes frites** trots felaktig engelsk källsträng `Hamburgers`; TMX och båda referensägarna är synkade. LIFX `Holidays > Independence` preciserades till **Högtider > Självständighetsdagen** i två Lokalise-nycklar och TMX.
+Senaste blocket **77 537–77 656** omfattade 91 direkta källmatchningar och 29 referensägare till 24 mål. 84 tomma svenska värden kompletterades; 95 radvärden och fem delade mål ändrades. Referenser 29/29, platshållare 120/120, inga pluralnycklar eller tomma slutvärden. TM-manifest 136 poster; kanonisk HA-TMX validerar med 42 340 enheter. HTML-terminologirapporten HA/MA innehåller 263 kommenterade termposter. UniFi Protect tamper-översättningar rättades retroaktivt. Retroaktiv Electrolux-korrigering: `CHIPS_AIRFRY` följer avsedd funktion **Pommes frites** trots felaktig engelsk källsträng `Hamburgers`; TMX och båda referensägarna är synkade. LIFX `Holidays > Independence` preciserades till **Högtider > Självständighetsdagen** i två Lokalise-nycklar och TMX.
 
 ### Senaste batch · 2026-11-28
 

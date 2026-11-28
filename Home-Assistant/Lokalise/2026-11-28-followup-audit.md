@@ -11,6 +11,7 @@ Datum: 2026-11-28 · Core-revision `1d07105b760c73093145526a51758938e87cc658`
 
 - Electrolux AirFry `CHIPS_AIRFRY` mappas till `chips`, medan engelsk UI-sträng säger `Hamburgers`. Svensk Electrolux-manual anger pommes frites för AirFry. Kanoniskt mål och två referensägare sparades som **Pommes frites**. Se [korrigeringsrapporten](2026-11-28-retroactive-electrolux-airfry-chips.md).
 - Electrolux fläktläget `Breeze` är enligt tillverkarens manual extra låg fläkthastighet efter matlagning för att avlägsna kvarvarande lukt. Målet korrigerades från **Vädring** till **Eftervädring** och uppdaterades i TM.
+- Victron: svenska manualer bekräftar **BatterySafe-läge**, **bulkladdning/bulkläge** och **djupaste urladdning**. Två gemensamma nycklar och samtliga åtta tillståndsägare per gemensam term (18 mål) uppdaterades, plus batterisensorns historiketikett. Mastodons beskrivning av profilens omslagsbild kortades för att ta bort en upprepning. Totalt 20 mål sparades och API-lästes tillbaka; se [Victron-synkningen](2026-11-28-retroactive-victron-shared-states.md) och [live-batchen](2026-11-28-live-change-reviewed-keys-828643076-828725894.md).
 - LIFX `Independence` ligger under kategorin `Holidays`. Översättningen preciserades från **Självständighet** till **Självständighetsdagen** i entity- och selector-nyckeln.
 - ABRP:s officiella Home Assistant-dokumentation definierar `Calibrated ref cons` som fordonets kalibrerade referensförbrukning. Befintlig **Kalibrerad referensförbrukning** är korrekt.
 - Tuya standardstatuskatalogen identifierar `cover_alarm` och `terminal_alarm` som separata mätarlarm. Energimätardokumentation beskriver mätarlock respektive plintlock som öppningsdetekterade delar. Befintliga **Larm för mätarlocket** och **Larm från anslutningsplinten** skiljer dem åt; ingen ändring gjordes.
@@ -30,4 +31,7 @@ Datum: 2026-11-28 · Core-revision `1d07105b760c73093145526a51758938e87cc658`
 - [Home Assistant ABRP-dokumentation](https://www.home-assistant.io/integrations/abrp)
 - [Tuya standardstatus för smarta elmätare](https://developer.tuya.com/en/docs/iot/1?id=Ka8mx9cl5zolg)
 - [Home Assistant LIFX-katalog](https://www.home-assistant.io/integrations/lifx)
+- [Victron Quattro-II, svensk konfigurationsmanual](https://www.victronenergy.com/media/pg/Quattro-II_2x_120V/sv/configuration.html)
+- [Victron Quattro-II, svensk driftmanual](https://www.victronenergy.com/media/pg/Quattro-II_230V/sv/operation.html)
+- [Victron BMV-manual med svenska termer för historikdata](https://www.victronenergy.com/upload/documents/Manual-VBC-12-24-48-EN-NL-FR-DE-ES-SE.pdf)
 - [Foreca point-forecast API](https://developer.foreca.com/docs/point-forecasts)

@@ -185,3 +185,6 @@ påfyllningsräknare.
 | Minor (NINA severity) | lindrig | Allvarlighetsgrad för NINA-varning. |
 | Attribution domains (Mastodon) | domäner för källangivelser | Domäner tillåtna att ange Mastodon-kontot som källa. |
 | Old Glory (LIFX theme) | Old Glory | LIFX visar detta som ett namngivet tema. Betydelsen eller en svensk officiell benämning är inte verifierad; behåll originalnamnet. |
+| Battery Safe (Victron) | BatterySafe-läge | Victrons svenska Quattro-II-manual använder BatterySafe-läge för laddningsfunktionen. Bevara funktionsnamnet; undvik den bokstavliga och missvisande formen ”Batteri säkert”. |
+| Bulk (Victron charging state) | Bulkladdning | Victrons svenska dokumentation använder bulkladdning och bulkläge. Ersätter den svengelska blandformen ”Bulkfas”. |
+| Deepest discharge (Victron battery monitor) | Djupaste urladdning | Victrons svenska batteriövervakningsmanual använder ”djupaste urladdning” för det historiska Ah-värdet. |
