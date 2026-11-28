@@ -78,3 +78,67 @@ Batch 6 fyllde 30 synliga strängar i avsnittet Liten planet. Arbetsfilen har nu
 - [Lintresultat](l10n-lint-batch-06.json)
 - [Markup- och platshållarkontroll](structure-check-batch-06.json)
 - [Hunspell-undantag](hunspell-exceptions-batch-06.md)
+
+
+## Fortsatt arbete mot aktuell POT — batch 7 (2026-11-28)
+
+Batch 7 fyllde 30 synliga strängar i avsnittet Förskjut. Arbetsfilen har nu 326 översatta, 0 fuzzy och 236 tomma poster; 151 synliga strängar samt 85 bildmetadatafält återstår. `l10n-lint` rapporterade 0 fel och 0 varningar; två informationsnotiser gäller svensk ordföljd kring `<quote>`-markup. Strukturkontrollen hittade inga fel. Hunspell-undantag dokumenteras i `hunspell-exceptions-batch-07.md`. `msgfmt --check` körs först när katalogen är komplett. Ingen fil har skickats till Damned Lies.
+
+- [Batch 7 PO](gimp-help-master-filters-map-2026-11-28-batch-07.po)
+- [Batch 7 JSON-rapport](gimp-help-master-filters-map-2026-11-28-batch-07.json)
+- [Lintresultat](l10n-lint-batch-07.json)
+- [Markup- och platshållarkontroll](structure-check-batch-07.json)
+- [Hunspell-undantag](hunspell-exceptions-batch-07.md)
+
+
+## Fortsatt arbete mot aktuell POT — batch 8 (2026-11-28)
+
+Batch 8 fyllde 30 synliga strängar i avsnittet Rekursiv transformering. Arbetsfilen har nu 356 översatta, 0 fuzzy och 206 tomma poster; 121 synliga strängar samt 85 bildmetadatafält återstår. `l10n-lint` rapporterade 0 fel och 0 varningar; två informationsnotiser gäller svensk ordföljd runt `<quote>`-markup. Strukturkontrollen hittade inga fel. Hunspell-undantaget dokumenteras i `hunspell-exceptions-batch-08.md`. `msgfmt --check` körs först när katalogen är komplett. Ingen fil har skickats till Damned Lies.
+
+- [Batch 8 PO](gimp-help-master-filters-map-2026-11-28-batch-08.po)
+- [Batch 8 JSON-rapport](gimp-help-master-filters-map-2026-11-28-batch-08.json)
+- [Lintresultat](l10n-lint-batch-08.json)
+- [Markup- och platshållarkontroll](structure-check-batch-08.json)
+- [Hunspell-undantag](hunspell-exceptions-batch-08.md)
+
+
+## Fortsatt arbete mot aktuell POT — batch 9 (2026-11-28)
+
+Batch 9 fyllde 30 synliga strängar i Panoramaprojektion och Map Object. Arbetsfilen har nu 386 översatta, 0 fuzzy och 176 tomma poster; 91 synliga strängar samt 85 bildmetadatafält återstår. `l10n-lint` rapporterade 0 fel och 0 varningar; tre informationsnotiser gäller svensk ordföljd runt `<quote>`-markup. Strukturkontrollen hittade inga fel. Hunspell-undantaget dokumenteras i `hunspell-exceptions-batch-09.md`. `msgfmt --check` körs först när katalogen är komplett. Ingen fil har skickats till Damned Lies.
+
+- [Batch 9 PO](gimp-help-master-filters-map-2026-11-28-batch-09.po)
+- [Batch 9 JSON-rapport](gimp-help-master-filters-map-2026-11-28-batch-09.json)
+- [Lintresultat](l10n-lint-batch-09.json)
+- [Markup- och platshållarkontroll](structure-check-batch-09.json)
+- [Hunspell-undantag](hunspell-exceptions-batch-09.md)
+
+
+## Fortsatt arbete mot aktuell POT — batch 10 (2026-11-28)
+
+Batch 10 fyllde 30 synliga strängar i Avbilda objekt och Liten planet. Arbetsfilen har nu 416 översatta, 0 fuzzy och 146 tomma poster; 61 synliga strängar samt 85 bildmetadatafält återstår. `l10n-lint` rapporterade 0 fel och 0 varningar; sex informationsnotiser gäller svensk ordföljd kring `<quote>`-markup och korta UI-etiketter. Strukturkontrollen hittade inga fel. Hunspell flaggade inga ord. `msgfmt --check` körs först när katalogen är komplett. Ingen fil har skickats till Damned Lies.
+
+- [Batch 10 PO](gimp-help-master-filters-map-2026-11-28-batch-10.po)
+- [Batch 10 JSON-rapport](gimp-help-master-filters-map-2026-11-28-batch-10.json)
+- [Lintresultat](l10n-lint-batch-10.json)
+- [Markup- och platshållarkontroll](structure-check-batch-10.json)
+
+
+## Fortsatt arbete mot aktuell POT — batch 11 (2026-11-28)
+
+Batch 11 fyllde 30 synliga strängar i Illusion, Fraktalspår och Förskjut. Arbetsfilen hade då 446 översatta, 0 fuzzy och 116 tomma poster; 31 synliga strängar samt 85 bildmetadatafält återstod. `l10n-lint` rapporterade 0 fel och 0 varningar; informationsnotiserna gäller svensk ordföljd kring `<quote>`-markup. Strukturkontrollen hittade inga fel. Hunspell-undantag dokumenteras i `hunspell-exceptions-batch-11.md`. Ingen fil skickades till Damned Lies.
+
+- [Batch 11 PO](gimp-help-master-filters-map-2026-11-28-batch-11.po)
+- [Batch 11 JSON-rapport](gimp-help-master-filters-map-2026-11-28-batch-11.json)
+- [Lintresultat](l10n-lint-batch-11.json)
+- [Markup- och platshållarkontroll](structure-check-batch-11.json)
+- [Hunspell-undantag](hunspell-exceptions-batch-11.md)
+
+## Slutbatch — 12 (2026-11-28)
+
+Batch 12 fyllde de sista 31 synliga strängarna i Bumpmappning. Katalogen har nu 477/477 översättningsbara strängar, 0 fuzzy och 0 tomma användartexter. De 85 tomma `@@image:`-posterna är källmarkerad bildmetadata och lämnas oöversatta. Batchens `l10n-lint` gav 0 fel/varningar; två informationsnotiser gäller svensk ordföljd vid `<quote>`-markup. Strukturkontrollen hittade inga oväntade skillnader; en dokumenterad NBSP-justering använder en fast blank mellan två svenska ord i stället för två mellan engelska ord. Hunspell-undantaget dokumenteras i `hunspell-exceptions-batch-12.md`. `msgfmt --check --statistics` godkändes: 477 översatta och 85 bildmetadata ej översatta. Ingen fil har skickats till Damned Lies.
+
+- [Batch 12 PO](gimp-help-master-filters-map-2026-11-28-batch-12.po)
+- [Batch 12 JSON-rapport](gimp-help-master-filters-map-2026-11-28-batch-12.json)
+- [Lintresultat](l10n-lint-batch-12.json)
+- [Markup- och platshållarkontroll](structure-check-batch-12.json)
+- [Hunspell-undantag](hunspell-exceptions-batch-12.md)

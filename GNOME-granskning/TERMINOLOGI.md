@@ -280,6 +280,7 @@ GIMP har etablerade verktygs- och filtertermer; kontrollera sammanhanget och
 | Point light | Punktljus | Typ av ljuskälla. |
 | Directional light | Riktat ljus | Typ av ljuskälla. |
 | Diffuse (material lighting) | Diffus | Materialets diffusa ljuskomponent; inte det allmänna verbet *sprida*. |
+| Specular (Map Object material) | Spegelreflex | Materialinställning för styrkan hos spegelreflexer/högdagrar. |
 
 ### GIMP Help — Liten planet
 
@@ -287,7 +288,27 @@ GIMP har etablerade verktygs- och filtertermer; kontrollera sammanhanget och
 |---|---|---|
 | Little Planet (filter) | Liten planet | GIMP-filter. |
 | equirectangular | ekvirektangulär | Projektionstyp för panoramabilder. |
+| Key Modifiers | Tangentmodifierare | Rubrik för tangenter som ändrar pekarens funktion. |
+| Pan (panorama control) | panorering | Förflyttning av utsnittet i panoramat. |
 | Align tool | justeringsverktyget | GIMP-verktygets etablerade svenska namn. |
+
+### GIMP Help — Förskjut
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| Sampler | Samplare | Etikett för metod som används vid sampling/interpolering. |
+| Bump Map (filter) | Bumpmappning | GIMP:s svenska filterterm. |
+| bump-map | reliefkarta | Gråskalebild som styr reliefens riktning och höjd. |
+| displacement map | förskjutningskarta | Gråskalebild som styr bildpunkternas förskjutning. |
+
+### GIMP Help — Rekursiv transformering
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| Recursive Transform | Rekursiv transformering | GIMP-filter. |
+| Unified Transform | Enhetlig transform | GIMP-verktygets namn. |
+| Fade (iterated images) | tona ut / uttoning | Effekten minskar opaciteten mellan iterationer. |
+| Resampling method | Omsamplingsmetod | Metod för att beräkna nya bildpunktsvärden. |
 
 
 ## GNOME Applets — Diskmonteraren
