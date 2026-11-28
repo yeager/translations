@@ -10,13 +10,13 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ## Senaste batch · 2026-11-28
 
-Liveändringsbatch **929930015–930876629**: 24/24 köposter granskade (23 direkta och 1 referens). Värdena bedömdes korrekta; det delade KNX-referensmålet 492560796 var inaktuellt, uppdaterades och lästes tillbaka via API. Platshållare oförändrade, inga pluralnycklar. Kanonisk TMX validerar med 42 340 enheter. HTML-terminologirapporten har 275 kommenterade termposter. Hunspell-SV kompletterades med `jonisator` och dess böjningar efter en verifierad falsk flagga; båda ordböckerna kontrollerades. Se `2026-11-28-reviewed-live-delta-929930015-930876629.md` och JSON-underlagen.
+Liveändringsbatch **931719211–934015028**: 24/24 liveposter API-verifierade; 23 matchar tidigare godkänd granskning. En källfrånvarande Willow-nyckel har markerats för uppföljning och hålls utanför aktiv Core-TMX. Hikvisions referensmål verifierades live; en äldre TMX-text `Linjepassering` rättades retroaktivt till `Linjeöverskridning`. TMX validerar med 42 340 enheter. Se `2026-11-28-reconciled-live-delta-931719211-934015028.md` och manifesten.
 
 ### Nuvarande status · 2026-11-28
 
-Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den nya live-exporten har 77 619 aktiva nycklar med svensk/engelsk text (77 621 segment) och 107 nycklar i exkluderingsinventeringen. Av 3 310 liveposter ändrade sedan snapshoten matchar 2 472 en tidigare granskning utan senare ändring; 346 har följdgranskats och 492 återstår. Senaste batchen granskade 24 köposter utan ändring, verifierade tre referensmål och behöll en modellberoende Home Connect-programetikett som uttrycklig uppföljning. **492 ändringar återstår för granskning.** Nästa nyckel-ID: **929930015**. Se `2026-11-28-live-change-pending.md` och JSON-underlaget.
+Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den aktuella exporten har 77 619 nycklar med svensk/engelsk text (77 621 segment) och 107 exkluderade tomma/inkompletta poster. Av 3 310 liveändringar matchar 2 519 en tidigare granskning; 370 har följdgranskats och 420 aktiva delta återstår. En separat källfrånvarande Willow-nyckel väntar på upstream-åtgärd. Nästa nyckel-ID: **934410989**. Se den uppdaterade livekön och senaste rapporten.
 
-Kanonisk HA-TMX validerar med 42 340 enheter; speglarna ska synkas med senaste batchen. HTML-terminologirapporten HA/MA innehåller 275 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
+Kanonisk HA-TMX validerar med 42 340 enheter; samtliga fem speglar är byteidentiska. HTML-terminologirapporten HA/MA innehåller 275 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
 
 ### Senaste batch · 2026-11-28
 
