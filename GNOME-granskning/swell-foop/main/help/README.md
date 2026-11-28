@@ -22,7 +22,7 @@ Rättade grammatik och idiomatik i spelregler och instruktioner, bland annat bes
 - Egen kontroll: 72 källposter matchar POT; 0 tomma och 0 fuzzy. Markup och platshållare bevarade. Ändrade poster saknar radbrytningar.
 - `hunspell -d sv_SE` på ändrade texter: endast `namnlist` flaggades; ordet är etablerad GNOME-terminologi och finns i Swedish TM.
 
-Damned Lies API efter granskning: HTTP 200, 72/0/0. Aktivitetssidan hämtades (HTTP 200). Ingen fil har skickats in och ingen kommentar har publicerats.
+Damned Lies API efter granskning: HTTP 200, 72/0/0. En ny skrivskyddad kontroll 2026-11-28 bekräftade 72/0/0 och att aktiviteten erbjuder uppladdning. Ingen fil har skickats in och ingen kommentar har publicerats.
 
 ## Arkiverade filer
 
@@ -30,6 +30,6 @@ Damned Lies API efter granskning: HTTP 200, 72/0/0. Aktivitetssidan hämtades (H
 - [Senaste POT](swell-foop.main.help.latest.pot)
 - [Granskad PO](swell-foop.main.help.reviewed.po)
 - [Unified diff](swell-foop.main.help.review.diff)
-- [API före](api-before.json) · [API efter](api-after.json)
+- [API före](api-before.json) · [API efter](api-after.json) · [Aktuell API-kontroll](api-recheck-2026-11-28.json)
 - [Aktivitetssida](activity-after.html)
 - [l10n-lint-resultat](l10n-lint.json)

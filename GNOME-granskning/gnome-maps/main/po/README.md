@@ -1,15 +1,31 @@
 # GNOME Maps — main — svenska UI
 
-- **GNOME-aktivitet:** <https://l10n.gnome.org/vertimus/gnome-maps/main/po/sv/>
-- **Källunderlag:** senaste POT från Damned Lies, skapad 2026-11-24 08:49+0000; sha256 `3c32757ef658f156b0cbf089a9ba3802dd692d0dd4ea79b494d3602cf1b3ef31`.
-- **Statistik före granskning:** 535 översatta, 7 fuzzy, 16 oöversatta av 558.
-- **Slutlig lokal status:** 558/558 översatta, 0 fuzzy och 0 oöversatta.
-- **Ändringar:** 16 nya översättningar, 7 fuzzy-strängar omarbetade och 89 befintliga översättningar rättade; 112 aktiva PO-poster ändrade totalt.
-- **Validering:** `msgcmp` mot senaste POT och `msgfmt --check --check-format` godkända. Platshållare och acceleratorantal matchar; inga nordiska acceleratorer används. En radbrytningsskillnad i `translator-credits` är avsiktlig eftersom källan är specialmarkören och målet innehåller översättarlistan. `l10n-lint`: 0 fel och 2 varningar för korrekt svensk gemenform `fm`/`em`. Hunspell med `sv_SE` kördes på alla mål; okända egennamn, tekniska termer och acceleratorfragment dokumenteras i `hunspell-exceptions.md`.
-- **TM-stöd:** GNOME TM användes för att kontrollera bland annat `Timezone` → `Tidszon`, `Current timezone` → `Aktuell tidszon`, `Map color scheme` → `Kartans färgschema` och `Plus Code` → `Plus Code`. Tidigare dåliga träffar rättades där sammanhanget visade att de var fel, exempelvis `Light` → `Ljust` (inte `Flyg`) och `Imperial` → `Brittiskt`.
-- **Inskickning:** ingen. Den här granskningen är lokal; inget har skickats till Damned Lies.
-- **Översättarmetadata:** Daniel Nylander <gnome@danielnylander.se>, 2026-11-27 12:00+0100.
+- **Damned Lies:** <https://l10n.gnome.org/vertimus/gnome-maps/main/po/sv/>
+- **Senaste POT:** skapad 2026-11-27 21:31 UTC, hämtad 2026-11-28; SHA-256 `65105a2be7e7ebacc6e52975c15c86ab5c422eecf0af68f068f48a079aea64b4`.
+- **Statistik före granskningen:** 535 översatta, 8 fuzzy, 18 oöversatta av 561 aktiva strängar.
+- **Slutlig lokal status:** 561 översatta, 0 fuzzy, 0 oöversatta.
+- **Ändringar mot aktuell svensk PO:** 18 nya översättningar, 8 fuzzy-poster omarbetade och 90 befintliga översättningar rättade; 116 poster ändrade.
+- **Återanvänd granskning:** den tidigare radgranskade katalogen hade 558 aktiva poster. Den slogs samman med den senaste POT-filen utan fuzzy-matchning; 548 källsträngar hade en exakt träff och behölles. De 13 återstående luckorna granskades med källkodskontext och Swedish GNOME TM. TM gav exakta träffar för `%s (%s)` och `%s min`; övriga formuleringar översattes från sammanhanget.
+- **Terminologi:** `Monorail station` ändrades till `Station för enskensbana`. NE använder *enskensbana* som svensk benämning på monorail: [NE, monorail](https://www.ne.se/uppslagsverk/encyklopedi/l%C3%A5ng/monorail).
+- **Översättarmetadata:** Daniel Nylander <gnome@danielnylander.se>, 2026-11-28.
+- **Inskickning:** ingen. Filen är färdiggranskad lokalt; inget har skickats till Damned Lies.
 
-## A11y-terminologi, 2026-11-28
+## Validering
 
-`Accessibility` ändrades från *Åtkomlighet* till *Hjälpmedel*. Den aktuella POT-filen har 561 poster. Aktuell nedladdad PO: 527 översatta, 8 fuzzy och 26 tomma; aktivitetsidan visar 535/8/18. l10n-lint: 0 fel/varningar; Hunspell: inga anmärkningar. Katalogen är ofullständig mot senaste POT, därför kördes inte `msgfmt`. Ändringen skickades inte till GNOME. Se `gnome-maps-main-a11y-terminology-2026-11-28.diff`.
+- `msgcmp` mot senaste POT: godkänd.
+- `msgfmt --check --check-format`: godkänd.
+- `l10n-lint --language sv`: 0 fel, 2 dokumenterade varningar om gemenformen `fm`/`em`; det är svensk tidsnotation. Övriga noteringar gäller avsiktliga acceleratorer, citattecken och produktnamnet Bed & Breakfast.
+- Egen kontroll: 561 aktiva poster, 0 tomma, 0 fuzzy; alla platshållare, markup och acceleratorantal matchar. Inga acceleratorer använder `ä`, `å` eller `ö`. Den enda radbrytningsskillnaden gäller den avsedda översättarlistan i `translator-credits`.
+- `hunspell -d sv_SE -l` kördes på ändrade måltexter. Okända ord granskades i kontext och dokumenteras i `hunspell-exceptions.md`; inga stavfel återstår.
+
+## Filer
+
+- [Original PO från Damned Lies](gnome-maps.main.sv.original.po)
+- [Senaste POT](gnome-maps.main.latest.pot)
+- [Tidigare granskningsunderlag](gnome-maps.main.sv.pre-review-2026-11-27.po)
+- [Granskad PO](gnome-maps.main.sv.reviewed.po)
+- [Unified diff](gnome-maps.main.sv.review.diff)
+- [Aktuell aktivitetssida](activity-current.html)
+- [L10n-lint-resultat](l10n-lint.json)
+- [Strukturkontroll](structure-check.json)
+- [Hunspell-ord att dokumentera](hunspell-reviewed-unknown.txt)
