@@ -10,13 +10,15 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ## Senaste batch · 2026-11-28
 
-Liveändringsbatch **953559256–954236504**: 24/24 tidigare granskade rättelser verifierades mot historisk QA/readback, aktuell Lokalise API och kanonisk TMX; inga dubblettändringar behövdes. Aktiv färskgranskningskö: 131 poster. Se `2026-11-28-reconciled-live-delta-953559256-954236504.md` och API-manifestet.
+Liveändringsbatch **953559256–954236504**: 24/24 tidigare granskade rättelser verifierades mot historisk QA/readback, aktuell Lokalise API och kanonisk TMX; inga dubblettändringar behövdes. Aktiv färskgranskningskö: 107 poster. Se `2026-11-28-reconciled-live-delta-954243983-954271033.md` och API-manifestet.
+
+Föregående livebatch `953559256–954236504` verifierade 24 tidigare granskade poster utan dubblettändringar.
 
 Föregående livebatch **952305334–953386610** lade till två saknade Gemini-referensalias i TMX; se batchrapporten.
 
 ### Nuvarande status · 2026-11-28
 
-Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den aktuella exporten har 77 619 nycklar med svensk/engelsk text (77 621 segment) och 107 exkluderade tomma/inkompletta poster. Av 3 310 liveändringar matchar 2 783 en tidigare granskning; 395 har följdgranskats och 131 aktiva delta återstår. En separat källfrånvarande Willow-nyckel väntar på upstream-åtgärd. Nästa nyckel-ID: **954243983**. Se den uppdaterade livekön och senaste rapporten.
+Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den aktuella exporten har 77 619 nycklar med svensk/engelsk text (77 621 segment) och 107 exkluderade tomma/inkompletta poster. Av 3 310 liveändringar matchar 2 783 en tidigare granskning; 419 har följdgranskats och 107 aktiva delta återstår. En separat källfrånvarande Willow-nyckel väntar på upstream-åtgärd. Nästa nyckel-ID: **954243983**. Se den uppdaterade livekön och senaste rapporten.
 
 Kanonisk HA-TMX validerar med 42 349 enheter; samtliga fem speglar är byteidentiska. HTML-terminologirapporten HA/MA innehåller 277 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
 
