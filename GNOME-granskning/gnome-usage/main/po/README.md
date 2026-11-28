@@ -18,4 +18,7 @@
 
 ## Inskickning
 
-Inskickning är blockerad av Damned Lies: aktuell aktivitetssida visar `No current actions` och säger att inloggning samt medlemskap i svenska teamet krävs. Den tillgängliga API-statistiken är läsbar men inga uppladdningsåtgärder exponeras. Ingen uppladdning har gjorts. Senaste POT, aktuell PO, API-statistik och aktivitetssida sparas som kontrollunderlag.
+- Uppladdad via Damned Lies API 2026-11-28 med kommentaren `Granskad och klar`.
+- API-aktivitetssidan visar uppladdningen och en sammanslagen katalog med 70 översatta, 0 fuzzy och 0 oöversatta poster.
+- Uppladdad fil avläst från Damned Lies: alla 70 PO-poster matchar den granskade filen.
+- Bevis: `submission.json`, `readback.json`, `submitted.po`, `submitted.merged.po` och `activity-after-upload-2026-11-28.html`.
