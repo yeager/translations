@@ -12,6 +12,7 @@ Nästa position: **77 177**. **480** positioner återstår av aktuell nyckelinve
 
 ## Öppna uppföljningar
 
+- ZHA-knapparna `Aux config/down/up`: källtexten utvecklar inte `Aux`; kontrollera enhetsmodell innan förkortningen expanderas.
 - Foreca `icing`: API-dokumentationen anger nederbördstypen men definierar inte undergruppen; översatt brett som ”underkyld nederbörd”. Bekräfta exakt leverantörsbetydelse om dokumentationen kompletteras.
 
 - Batch 75 137–75 256, 75 257–75 376, 75 377–75 496, 75 497–75 616, 75 617–75 736, 75 737–75 856, 75 857–75 976, 75 977–76 096 och 76 097–76 216: Lokalise-flaggan `Reviewed` kunde inte sättas med tillgänglig API-token (HTTP 403: `No permission to update translation status`); editorns massåtgärd visar bara `Unverified`. Innehållsgranskning och text-readback är genomförda; flaggan kräver en behörig reviewer.
@@ -26,4 +27,4 @@ Nästa position: **77 177**. **480** positioner återstår av aktuell nyckelinve
 - LIFX `Archives > Old Glory`: kontrollera om namnet avser amerikanska flaggan eller en namngiven färgscen.
 - Tuya `component::tuya::entity::binary_sensor::cover_alarm::name` och `...::terminal_alarm::name`: kontrollera elmätarens protokolldefinition innan etiketten preciseras.
 
-Senaste rapport: [2026-11-28-reviewed-core-75857-75976.md](2026-11-28-reviewed-core-75857-75976.md).
+Senaste rapport: [2026-11-28-reviewed-core-77057-77176.md](Lokalise/2026-11-28-reviewed-core-77057-77176.md).
