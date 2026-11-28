@@ -10,4 +10,4 @@ De sista 15 aktiva posterna matchade sparad QA/readback, aktuell Lokalise API oc
 
 | Key ID | Fullständig nyckel | Status |
 |---:|---|---|
-| 931975928 | `component::willow::config::abort::oauth_implementation_unavailable` | Källtexten saknas i aktuell Core-revision; behålls utanför aktiv TMX tills upstream bekräftats. |
+| 931975928 | `component::willow::config::abort::oauth_implementation_unavailable` | Willow saknar en egen abortpost; den gemensamma OAuth2-texten finns under `homeassistant/strings.json` och pekar på `common`. Kontrollera runtime-fallback och om den överflödiga Lokalise-nyckeln ska arkiveras. Behåll utanför aktiv TMX. |

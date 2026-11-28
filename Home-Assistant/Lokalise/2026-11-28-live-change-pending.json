@@ -73005,11 +73005,11 @@
         "snapshot_date": "2026-11-24"
       },
       "fresh_review_status": "source-absent-follow-up",
-      "review_note": "No exact source+target match with a qualifying reviewed/read-back status was found in the documented review artifacts.",
+      "review_note": "Lokalise-only Willow key is absent from willow/strings.json. The shared OAuth2 source text exists under homeassistant/strings.json and points to the common translation.",
       "final_sv": "Inga OAuth2-implementationer är tillgängliga just nu.",
       "current_sv_reviewed_at": "2026-11-28",
-      "evidence": "Prior QA 2026-11-27 marked this Lokalise key source-absent. Key component::willow::config::abort::oauth_implementation_unavailable is not present in pinned Core revision 1d07105b760c73093145526a51758938e87cc658; not added to active Core TMX.",
-      "followup_required": "Confirm whether the orphaned Lokalise key should be archived or restored upstream."
+      "evidence": "No Willow-specific abort entry exists in the pinned willow/strings.json. Willow inherits the OAuth2 flow; the shared homeassistant::config::abort::oauth_implementation_unavailable source entry aliases common::config_flow::abort::oauth2_implementation_unavailable and has a verified Swedish translation. The Lokalise Willow key is therefore a source-absent duplicate and remains excluded from active Core TMX.",
+      "followup_required": "Confirm the runtime common-string fallback and whether the orphaned Willow-specific Lokalise key should be archived; do not restore it to active Core TMX without a source entry."
     },
     {
       "key_id": "933990717",
