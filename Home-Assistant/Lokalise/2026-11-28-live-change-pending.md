@@ -7,29 +7,63 @@ Lokalise-liveexporten innehåller **77 619** Core-nycklar med svensk/engelsk tex
 
 | Key ID | Fullständig nyckel | Engelska | Svenska nu | Tidigare export |
 |---:|---|---|---|---|
-| 939543122 | `component::xbox::entity::image::titled_hero_art::name` | Titled hero art | Spelbild med speltitel | Hjältebild med titel |
-| 940145620 | `component::indi_allsky::entity::sensor::binmode::name` | Binning mode | Binningläge | Bin-läge |
-| 940150476 | `component::teslemetry::config_subentries::energy_site::error::key_expired` | The approval window on your Powerwall closed before the key was approved. Submit to open a new window, flick the On/Off switch on your primary Powerwall off and back on to approve it, then submit again. | Godkännandefönstret på din Powerwall stängdes innan nyckeln godkändes. Välj Skicka för att öppna ett nytt fönster, slå av och på strömbrytaren på din primära Powerwall för att godkänna nyckeln och välj sedan Skicka igen. | Godkännandefönstret på din Powerwall stängdes innan nyckeln godkändes. Välj Skicka för att öppna ett nytt fönster, växla strömbrytaren på din primära Powerwall från Av till På för att godkänna nyckeln och välj sedan Skicka igen. |
-| 940156933 | `component::bosch_shc::entity::switch::bypass::name` | Break function | Förbikoppling | Brytfunktion |
-| 940156934 | `component::bosch_shc::entity::switch::bypass_infinite::name` | Break function never expires | Förbikopplingen upphör aldrig | Brytfunktionen upphör aldrig |
-| 942276563 | `component::tuya::config::step::reauth_confirm::title` | Authentication expired for {name} | Autentiseringen har upphört att gälla för {name} | Autentiseringen för {name} har upphört att gälla |
-| 942881069 | `component::openai_conversation::config::step::reconfigure::data_description::api_key` | Your OpenAI API key. | Din API-nyckel från OpenAI. | Din OpenAI API-nyckel. |
-| 942882746 | `component::nextdns::entity::switch::block_data_drop_services::name` | Block data-drop services | Blockera tjänster för datautbyte | Blockera tjänster för dataöverföring |
-| 942882748 | `component::nextdns::entity::switch::block_free_hosting_domains::name` | Block free hosting domains | Blockera domäner på kostnadsfria webbhotell | Blockera domäner för kostnadsfri webbhosting |
-| 942882749 | `component::nextdns::entity::switch::block_residential_hosting::name` | Block residential hosting | Blockera webbhotell via bostadsanslutningar | Blockera webbhosting via bostadsanslutningar |
-| 942883436 | `component::brother::entity::sensor::device_status::name` | Health | Hälsostatus | Hälsa |
-| 942883437 | `component::brother::entity::sensor::device_status::state::down` | Down | Ej i drift | Nere |
-| 943419472 | `component::fronius::config::step::reconfigure::data::auto_revert_power_limit` | Revert the power and battery limits if Home Assistant stops | Återställ effektgränserna och batterigränserna om Home Assistant stannar | Återställ gränsen för AC-effekt om Home Assistant stoppas |
-| 943419473 | `component::fronius::config::step::reconfigure::data_description::auto_revert_power_limit` | The inverter drops the AC power limit and the battery charge and discharge limits an hour after it last received them, and returns to its own settings. Home Assistant sends active limits again every 15 minutes, so this only takes effect once it stops sending - because Home Assistant is down, or because the integration was removed. The battery minimum reserve and grid charging are not affected. | Växelriktaren tar bort gränsen för växelströmseffekt och gränserna för batteriets laddning och urladdning en timme efter att den senast tog emot dem och återgår till sina egna inställningar. Home Assistant skickar aktiva gränser igen var femtonde minut, så detta sker först när Home Assistant slutar skicka dem, till exempel när Home Assistant är nere eller integrationen har tagits bort. Batteriets lägsta reservnivå och laddning från elnätet påverkas inte. | Växelriktaren tar bort AC-effektgränsen en timme efter att den senast tog emot den och återgår till sina egna inställningar. Home Assistant skickar gränsen igen var femtonde minut, så detta får bara effekt när systemet slutar skicka den eftersom Home Assistant är nere eller integrationen tagits bort. Batteriernas börvärden påverkas inte. Växelriktaren har ingen tidsgräns för dem. |
-| 943419474 | `component::fronius::config::step::user::data::auto_revert_power_limit` | Revert the power and battery limits if Home Assistant stops | Återställ effektgränserna och batterigränserna om Home Assistant stannar | Återställ effekt- och batterigränserna om Home Assistant stannar |
-| 943450102 | `component::tuya::entity::sensor::water_once::name` | Session water usage | Vattenförbrukning under sessionen | Vattenförbrukning för sessionen |
-| 943456373 | `component::duco::exceptions::failed_to_set_identify::message` | Failed to set node identification. | Det gick inte att ställa in nodidentifieringen. | Det gick inte att ange nodidentifieringen. |
-| 943456610 | `component::neopool::exceptions::device_not_found::message` | No loaded NeoPool device found for device_id {device_id} | Ingen aktiv NeoPool-enhet hittades med enhets-ID {device_id} | Ingen inläst NeoPool-enhet hittades för device_id {device_id} |
-| 943456614 | `component::neopool::exceptions::no_coordinator::message` | No NeoPool coordinator found for entry_id {entry_id} | Ingen NeoPool-samordnare hittades för konfigurationspostens ID {entry_id} | Ingen NeoPool-samordnare hittades för entry_id {entry_id} |
-| 943456615 | `component::neopool::exceptions::no_loaded_entry::message` | No loaded NeoPool config entry available | Ingen aktiv NeoPool-konfiguration är tillgänglig | Ingen inläst NeoPool-konfigurationspost är tillgänglig |
-| 943456616 | `component::neopool::services::get_device_time::description` | Read the current wall-clock time from the device RTC and report its drift from Home Assistant. | Läs av enhetens aktuella tid från realtidsklockan (RTC) och rapportera tidsavvikelsen jämfört med Home Assistant. | Läs den aktuella tiden från enhetens RTC och rapportera dess avvikelse från Home Assistant. |
-| 943456623 | `component::neopool::services::set_device_time::name` | Set device time | Ställ in enhetens tid | Ange enhetens tid |
-| 943471012 | `component::besen::config::step::reauth_confirm::data_description::pin` | The 6-digit Bluetooth PIN configured on the charger. | Den sexsiffriga Bluetooth-PIN-koden som har ställts in på laddaren. | Den 6-siffriga Bluetooth-PIN-koden som har ställts in på laddaren. |
-| 943569054 | `component::brother::entity::binary_sensor::no_ink::name` | No ink | Bläcket är slut | Inget bläck |
+| 943573127 | `component::teslemetry::issues::gateway_not_found::fix_flow::abort::entry_not_loaded` | The Teslemetry account must be loaded before setting up local control. Try again once it has finished loading. | Teslemetry-kontot måste ha lästs in innan lokal styrning kan konfigureras. Försök igen när inläsningen är klar. | Teslemetry-kontot måste läsas in innan lokal styrning konfigureras. Försök igen när inläsningen är klar. |
+| 943573130 | `component::teslemetry::issues::gateway_not_found::fix_flow::error::key_not_approved` | Your Powerwall system rejected Home Assistant's key because it has not been approved. Flick the On/Off switch on your primary Powerwall off and back on to approve it, then submit again. | Powerwall-systemet avvisade åtkomstnyckeln från Home Assistant eftersom den inte har godkänts. Slå av strömbrytaren på din primära Powerwall och slå sedan på den igen för att godkänna nyckeln. Skicka sedan in formuläret igen. | Ditt Powerwall-system avvisade Home Assistants nyckel eftersom den inte har godkänts. Stäng av strömbrytaren på din primära Powerwall och slå på den igen för att godkänna nyckeln. Välj sedan Skicka igen. |
+| 944150226 | `component::osram_infrared::config::step::user::data_description::infrared_emitter_entity_id` | The infrared emitter entity to use for sending commands. | Entiteten för den infraröda sändaren som ska användas för att skicka kommandon. | Sändarentiteten som ska användas för att skicka infraröda kommandon. |
+| 945050544 | `component::peblar::entity::select::smart_charging::state::custom_solar` | Custom solar | Anpassat solnätsmål | Anpassad solenergi |
+| 945294534 | `component::portainer::entity::sensor::container_started_at::name` | Started | Starttid | Startad |
+| 945295333 | `component::portainer::entity::binary_sensor::container_out_of_memory::name` | Out of memory | Minnesbrist | Slut på minne |
+| 945366294 | `component::zha::entity::switch::extra_button_commands::name` | Extra button commands | Ytterligare knappkommandon | Extra knappkommandon |
+| 945463168 | `component::collection_image::exceptions::invalid_media_type::message` | Selected media {id} has type {mime_type}, which is not an image, and cannot be shown by {entity}. | Det valda mediet {id} är av typen {mime_type}, som inte är ett bildformat och därför inte kan visas av {entity}. | Det valda mediet {id} har typen {mime_type}, som inte är en bild och inte kan visas av {entity}. |
+| 945474635 | `component::bosch_shc::entity::number::bypass_timeout::name` | Break function timeout | Tidsgräns för förbikoppling | Tidsgräns för brytfunktion |
+| 945723406 | `component::indi_allsky::entity::image::latest_keogram::name` | Latest keogram | Senaste keogram-bilden | Senaste keogram |
+| 945725550 | `component::bosch_shc::entity::select::siren_sound_level::state::low` | Reduced | Sänkt | Reducerad |
+| 945725552 | `component::bosch_shc::entity::switch::camera_ambientlight::name` | Ambient light | Omgivningsbelysning | Omgivningsljus |
+| 945805662 | `component::bosch_shc::entity::switch::camera_frontlight::name` | Front light | Frontbelysning | Främre ljus |
+| 945813902 | `component::peblar::entity::event::session_authorization::name` | Session authorization | Auktorisering av session | Sessionsauktorisering |
+| 945813903 | `component::peblar::entity::event::session_authorization::state_attributes::event_type::state::session_authorized` | Session authorized | Sessionen auktoriserad | Session auktoriserad |
+| 946087029 | `component::command_line::issues::shell_command_template_deprecation::description` | The `command_line` `{platform}` `{name}` runs a command (`{program}`) that uses a template. For security, commands that use a template will run without a shell in Home Assistant 2027.4, so shell features (pipes, redirects, globbing, etc.) anywhere in the command will no longer work.
 
-Nästa aktiva nyckel-ID: **939543122**. Aktiv granskning återstår för **347** delta-poster; **2592** matchar tidigare granskningar och **370** har följdgranskats.
+Update the command to avoid shell features, or move the logic into a script the command calls. | `command_line` `{platform}` `{name}` kör ett kommando (`{program}`) som använder en mall. Av säkerhetsskäl körs kommandon som använder en mall utan skal i Home Assistant 2027.4. Därför fungerar funktioner i skalet, som rör, omdirigeringar, mönsterexpansion med jokertecken och liknande, inte längre någonstans i kommandot. | `command_line` `{platform}` `{name}` kör ett kommando (`{program}`) som använder en mall. Av säkerhetsskäl körs kommandon som använder en mall utan skal i Home Assistant 2027.4. Därför fungerar skalfunktioner som rör, omdirigeringar, globbning och liknande inte längre någonstans i kommandot.
+
+Uppdatera kommandot så att det inte använder skalfunktioner eller flytta logiken till ett skript som kommandot anropar. |
+| 946921673 | `component::marketplace::exceptions::repository_in_use::message` | {repository} is still set up, and without its files that setup would fail to load. Delete it under Settings > Devices & services before uninstalling it. | {repository} används fortfarande, och konfigurationen kan inte läsas in utan filerna. Ta bort konfigurationen under Inställningar > Enheter och tjänster innan du avinstallerar arkivet. | {repository} är fortfarande konfigurerat och konfigurationen kan inte läsas in utan dess filer. Ta bort det under Inställningar > Enheter och tjänster innan du avinstallerar det. |
+| 946921698 | `component::marketplace::exceptions::warning_not_accepted::message` | Open the Marketplace and read the warning first, installing and updating work once it is accepted. | Öppna Marketplace och läs varningen först. Därefter kan du installera och uppdatera. | Öppna Marketplace och läs varningen först. Installation och uppdatering fungerar när du har godkänt den. |
+| 946921701 | `component::marketplace::issues::critical_repository::fix_flow::step::confirm::description` | The Marketplace uninstalled {repository} and restarted Home Assistant, because the Marketplace catalog marks it as critical.
+
+The reason given: {reason}
+
+Check whether anything that depended on {repository} needs your attention. Select **Submit** once you have read this. | Marketplace avinstallerade {repository} och startade om Home Assistant eftersom katalogen markerar arkivet som kritiskt.
+
+Angiven orsak: {reason}
+
+Kontrollera om något som var beroende av {repository} behöver åtgärdas. Välj **Skicka** när du har läst detta. | Marketplace avinstallerade {repository} och startade om Home Assistant eftersom Marketplace-katalogen markerar det som kritiskt.
+
+Angiven orsak: {reason}
+
+Kontrollera om något som var beroende av {repository} behöver din uppmärksamhet. Välj **Skicka** när du har läst detta. |
+| 946921708 | `component::marketplace::issues::removed::description` | `{name}` was removed from the catalog. It stays installed, but no longer gets updates.
+
+The reason given: {reason}
+
+Uninstall it from its [page in the Marketplace](/marketplace/repository/{repository_id}). | `{name}` har tagits bort från katalogen. Det är fortfarande installerat men får inte längre några uppdateringar.
+
+Angiven orsak: {reason}
+
+Avinstallera det från [dess sida i Marketplace](/marketplace/repository/{repository_id}). | `{name}` har tagits bort från katalogen. Det förblir installerat men får inte längre uppdateringar.
+
+Angiven orsak: {reason}
+
+Avinstallera det från dess [sida i Marketplace](/marketplace/repository/{repository_id}). |
+| 946921710 | `component::marketplace::issues::removed_without_reason::description` | `{name}` was removed from the catalog. It stays installed, but no longer gets updates.
+
+Uninstall it from its [page in the Marketplace](/marketplace/repository/{repository_id}). | `{name}` har tagits bort från katalogen. Det är fortfarande installerat men får inte längre några uppdateringar.
+
+Avinstallera det från [dess sida i Marketplace](/marketplace/repository/{repository_id}). | `{name}` har tagits bort från katalogen. Det förblir installerat men får inte längre uppdateringar.
+
+Avinstallera det från dess [sida i Marketplace](/marketplace/repository/{repository_id}). |
+| 946921722 | `component::marketplace::system_health::info::github_api_calls_remaining` | GitHub API calls remaining | Återstående antal GitHub-API-anrop | Återstående GitHub-API-anrop |
+| 947119389 | `component::wattwaechter::entity::sensor::apparent_power_import::name` | Apparent power consumption | Förbrukad skenbar effekt | Förbrukning av skenbar effekt |
+| 947119393 | `component::wattwaechter::entity::sensor::reactive_energy_quadrant_1::name` | Reactive energy quadrant I | Reaktiv energi, kvadrant I | Kvadrant I för reaktiv energi |
+
+Nästa aktiva nyckel-ID: **943573127**. Aktiv granskning återstår för **323** delta-poster; **2616** matchar tidigare granskningar och **370** har följdgranskats.
