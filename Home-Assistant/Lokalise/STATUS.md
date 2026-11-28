@@ -10,11 +10,15 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ### Nuvarande status · 2026-11-28
 
-Home Assistant Core har radgranskats sekventiellt till position **76 816** av **77 656**. Nästa position är **76 817**; **840** positioner återstår. Den pinnade Core-revisionen är `1d07105b760c73093145526a51758938e87cc658`.
+Home Assistant Core har radgranskats sekventiellt till position **76 936** av **77 656**. Nästa position är **76 937**; **720** positioner återstår. Den pinnade Core-revisionen är `1d07105b760c73093145526a51758938e87cc658`.
 
-Senaste blocket **76 697–76 816** omfattade 109 direkta källmatchningar och 11 referenser till sex gemensamma mål. 4 måltexter ändrades och API-verifierades, inklusive Electrolux-etiketterna `Återimpregnering`, `Tvätt och tork 60 min`, `Klick` och `Inget ljud`. Alla 11 referenser följer live-lästa källmål; platshållare 120/120 och noll pluralnycklar. TM-manifestet har 126 poster och kanonisk HA-TM validerar med 41 508 TU. Termrapporten HA/MA har 172 poster med kommentar på varje rad.
+Senaste blocket **76 817–76 936** omfattade 23 direkta källmatchningar och 97 referensägare till 89 kanoniska mål. Sjutton texter korrigerades och lästes tillbaka från API:t. Samtliga 97 alias matchar både källans engelska och det svenska referensmålet. Platshållare 120/120, pluralnycklar 0. TM-manifestet innehåller 209 poster; HA-TM validerar med 41 604 TU. HTML-terminologirapporten HA/MA har 187 kommenterade rader.
 
-Kvarstående uppföljningar: Electrolux `Breeze` behöver verifieras mot exakt modell/API; `Heavy` och `Heavy/Jeans` behöver kontrolleras mot rätt manual; `CHIPS_AIRFRY` mappas till den avvikande källtexten `Hamburgers`; Foreca `icing` saknar tillräcklig API-definition. Granskningen fortsätter utan att markera Core som färdig.
+Kvarstående uppföljningar: Electrolux `Breeze` behöver kontrolleras mot modell/API; `Heavy` och `Heavy/Jeans` kräver rätt manual; källmappningen `CHIPS_AIRFRY` ger avvikande `Hamburgers`; Foreca `icing` saknar tillräcklig API-definition. Granskningen fortsätter och är inte färdig.
+
+### Senaste batch · 2026-11-28
+
+Block **76 817–76 936**: 120/120 granskade (23 direkta och 97 referenser till 89 mål); 24 nycklar hade tidigare granskningsdata. Sjutton ändringar sparades och lästes tillbaka. Referenser 97/97, platshållare 120/120, pluralnycklar 0. `svlang` gav noll skrivregel- och anglicismträffar. Hunspell flaggade först `Programfas`; termen verifierades mot tidigare HA-användning, lades till båda ordböckerna och regressionstestet. Hunspell-testsvit 19/19. TMX validerar med 41 604 enheter. Se `2026-11-28-reviewed-core-76817-76936.md` och JSON-underlagen.
 
 ### Senaste batch · 2026-11-28
 
