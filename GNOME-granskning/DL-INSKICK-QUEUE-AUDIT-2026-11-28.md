@@ -141,3 +141,6 @@ Två kataloger hade inte vanliga `/vertimus/…`-aktivitetssidor och ingår inte
 
 
 Efter den första kontrollen skickades `networkmanager-vpnc/main/po` in kl. 17:58 UTC. Den hade 60/0/0 mot senaste POT, en tillgänglig uppladdningsåtgärd och ingen reservation. Aktivitetskommentaren och sammanslagna aktiva PO-poster verifierades.
+
+
+Efter första kontrollen har även `postr/master/po` skickats in kl. 18:08 UTC. 61/0/0, POT-hash verifierad och aktuell uppladdningsåtgärd bekräftad före uppladdning.
