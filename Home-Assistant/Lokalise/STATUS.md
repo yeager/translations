@@ -10,11 +10,15 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ### Nuvarande status · 2026-11-28
 
-Home Assistant Core har radgranskats sekventiellt till position **76 936** av **77 656**. Nästa position är **76 937**; **720** positioner återstår. Den pinnade Core-revisionen är `1d07105b760c73093145526a51758938e87cc658`.
+Home Assistant Core har radgranskats sekventiellt till position **77 056** av **77 656**. Nästa position är **77 057**; **600** positioner återstår. Den pinnade Core-revisionen är `1d07105b760c73093145526a51758938e87cc658`.
 
-Senaste blocket **76 817–76 936** omfattade 23 direkta källmatchningar och 97 referensägare till 89 kanoniska mål. Sjutton texter korrigerades och lästes tillbaka från API:t. Samtliga 97 alias matchar både källans engelska och det svenska referensmålet. Platshållare 120/120, pluralnycklar 0. TM-manifestet innehåller 209 poster; HA-TM validerar med 41 604 TU. HTML-terminologirapporten HA/MA har 187 kommenterade rader.
+Senaste blocket **76 937–77 056** omfattade 63 direkta källmatchningar och 57 referensägare till 14 mål. 24 ändringar sparades och lästes tillbaka; sju tomma fält kompletterades. Samtliga 57 referenser matchar källan och svenska målet. Platshållare 120/120, pluralnycklar 0. TM-manifestet har 133 poster; HA-TM validerar med 41 725 TU. HTML-terminologirapporten HA/MA har 213 kommenterade rader.
 
-Kvarstående uppföljningar: Electrolux `Breeze` behöver kontrolleras mot modell/API; `Heavy` och `Heavy/Jeans` kräver rätt manual; källmappningen `CHIPS_AIRFRY` ger avvikande `Hamburgers`; Foreca `icing` saknar tillräcklig API-definition. Granskningen fortsätter och är inte färdig.
+Kvarstående uppföljningar: Electrolux `Breeze` behöver modell-/API-kontroll; robotdammsugarens `Power`/`Powerful` behöver egen UI-kontroll; `Heavy` och `Heavy/Jeans` kräver rätt manual; `CHIPS_AIRFRY` ger avvikande källtext `Hamburgers`; Foreca `icing` behöver API-definition. Granskningen är inte färdig.
+
+### Senaste batch · 2026-11-28
+
+Block **76 937–77 056**: 120/120 granskade (63 direkta och 57 referenser till 14 mål); inga tidigare rapportspår. 24 ändringar sparades och lästes tillbaka; sju saknade sensorvärden kompletterades. Referenser 57/57, platshållare 120/120, pluralnycklar 0. `svlang` gav noll skrivregel- och anglicismträffar. Hunspell flaggade inga måltexter. TMX validerar med 41 725 enheter. Se `2026-11-28-reviewed-core-76937-77056.md` och JSON-underlagen.
 
 ### Senaste batch · 2026-11-28
 
