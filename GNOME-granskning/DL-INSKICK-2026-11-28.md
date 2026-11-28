@@ -19,10 +19,14 @@ Endast kataloger med fullständig granskning och 0 fuzzy/oöversatta har laddats
 | baobab | main | help | 41 | 17:27 UTC; ”Granskad och klar”; aktivitetssida, API och båda PO-filerna bekräftar 70/0/0. |
 | baobab | main | po | 1 | 17:38 UTC; korrigerad inskickning; API 78/0/0 och aktiva poster i sammanslagen PO matchar. |
 | udisks | master | po | 4 | 17:48 UTC; aktivitet, API och sammanslagen PO bekräftar 94/0/0. |
+| NetworkManager-vpnc | main | po | 8 | 17:58 UTC; API, aktivitet och sammanslagna aktiva poster bekräftar 60/0/0. |
 
 En tidigare uppladdning av `gimp-help/master/filters~light-and-shadow` visar fortfarande 20/50/486 efter inskickning och räknas därför inte som en komplett katalog. Den ska kompletteras och skickas om först efter fullständig granskning.
 
 ## Status
 
-- Nya uppladdningar i den här fortsättningen: **7**.
+API-kontroll av den lokala kompletta kön: 119 aktivitetssidor kontrollerade; 89 hade uppladdningsåtgärd, 22 var redan i status Translated utan uppladdningsåtgärd, 2 var Translating/reserverade, 5 saknade användbar åtgärd och 1 gav API-fel. Två ytterligare rapportposter saknade vanlig Vertimus-aktivitetssida. Se [köaudit](DL-INSKICK-QUEUE-AUDIT-2026-11-28.md); aktuell POT och åtgärd verifieras på nytt före varje inskickning.
+
+
+- Nya uppladdningar i den här fortsättningen: **8**.
 - Befintliga inskickningar som hittades och verifierades utan dublett: **2**.
