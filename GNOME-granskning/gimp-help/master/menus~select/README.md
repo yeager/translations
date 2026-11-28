@@ -19,4 +19,4 @@
 
 ## GNOME-inskick
 
-Ingen uppladdning eller kommentar gjordes. Den färska aktivitetssidan visar **Reserved for translation** och anger att uppladdning kräver inloggning samt medlemskap i svenska GNOME-gruppen. Detta är den aktuella externa blockeraren.
+Aktivitetssidan visar att katalogen redan har skickats in och sammanfogats: 289/0/0 den 2026-11-14. En ny uppladdning gjordes inte. Den aktuella API-statistiken visar fortfarande 12/22/255 och verkar ligga efter aktivitetshistoriken; uppladdningen dupliceras inte.
