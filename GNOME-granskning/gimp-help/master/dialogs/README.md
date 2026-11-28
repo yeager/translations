@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
-- **Lokal arbetskopia efter batch 47:** 1 160 översatta  750 fuzzy och 1 497 tomma poster; 1 435 synliga strängar och 62 källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 915 poster i 47 batcher: 829 nya översättningar, 83 fuzzy-poster granskade (63 rättade och 20 lämnade oförändrade) samt fyra formatvariabler bevarade oförändrade.
+- **Lokal arbetskopia efter batch 48:** 1 175 översatta  750 fuzzy och 1 482 tomma poster; 1 420 synliga strängar och 62 källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 930 poster i 48 batcher: 844 nya översättningar, 83 fuzzy-poster granskade (63 rättade och 20 lämnade oförändrade) samt fyra formatvariabler bevarade oförändrade.
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -22,3 +22,4 @@ Batch 1 omfattade välkomstdialogen, symmetrimålning, sparadialogen och `%x`-va
  Batch 45 fyllde åtta strängar om palettgradienter och sortering. l10n-lint gav 0 fel och 0 varningar.
  Batch 46 fyllde 16 strängar om palettsortering och dess syntax. l10n-lint gav 0 fel och 0 varningar; skivuttryckens exempel jämfördes tecken för tecken.
  Batch 47 fyllde sju strängar om palettredigeraren och rättade en oidiomatisk fras i TM. l10n-lint gav 0 fel och 0 varningar; Hunspell-undantag är dokumenterade.
+ Batch 48 fyllde 15 strängar om palettredigerarens meny och knappar. Tre oidiomatiska eller felaktiga termer i TM rättades. l10n-lint gav 0 fel och 0 varningar; Hunspell gav inga anmärkningar.
