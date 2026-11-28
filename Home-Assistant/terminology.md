@@ -131,3 +131,24 @@ påfyllningsräknare.
 | Out of bed count | antal uppstigningar ur sängen | Withings sömnsensor som räknar hur många gånger personen stigit upp. |
 | Awake after sleep onset | vaken tid efter insomnandet | Withings sömnmått; avser vaken tid efter att personen somnat. |
 | set level action | åtgärd för att ställa in ljusstyrkan | Home Assistant template-konfiguration: `set level` syftar på att ställa in brightness. |
+
+| stationboard | avgångstavla | Swiss Public Transport: visar eller hämtar avgångar vid en station; stationskort är inte en naturlig svensk produktterm. |
+
+| Return path temperature | returluftstemperatur | Intesis Modbus: givaren rapporterar temperaturen i inomhusenhetens returluft enligt HMS Networks manual. |
+
+| Outdoor intake temperature | uteluftens inloppstemperatur | Intesis Modbus: separat temperaturmätare för luftintaget utomhus; håll isär den från returluftstemperaturen. |
+
+| via stations | mellanstationer | Swiss Public Transport: stationer som rutten passerar på vägen till slutstationen. |
+
+| indicator luminance level | indikatorns luminansnivå | ZHA-diagnostik: nivå för indikatorns luminans, inte indikatorns driftsläge. |
+
+| Wi-Fi signal | Wi-Fi-signalstyrka | BUSY Bar-sensor visar styrkan hos den trådlösa anslutningen. |
+
+| access token | åtkomsttoken | BUSY Bar-felmeddelandet avser token som används för att få åtkomst; termen hålls skild från API-nyckelns konfigurationsfält. |
+
+| station where the connection starts | stationen där resan börjar | Swiss Public Transport: startstationen för en kollektivtrafikresa; anslutning är för vagt i den här reskontexten. |
+
+| build plate | byggplatta | Bambu Lab: uppvärmd platta som föremålet skrivs ut på; term för den aktuella skrivarplattformen. |
+| slicing | skikta | Bambu Lab-utskriftsstatus: omvandlar modellen till utskriftslager; statusetiketten är verbet ”Skiktar”. |
+| Print finish | beräknad sluttid | Bambu Lab: tidsstämpelsensor för när utskriften beräknas bli klar. |
+| Effect background | bakgrundsfärg för effekt | Shelly LED-remsa: bakgrundsfärgen som används av den valda ljuseffekten. |

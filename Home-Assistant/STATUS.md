@@ -1,12 +1,33 @@
 # Home Assistant Core – aktuell granskningsstatus
 
-Senast uppdaterad: 2026-11-27
+Senast uppdaterad: 2026-11-28
 
 Aktuell Home Assistant Core-källrevision: 1d07105b760c73093145526a51758938e87cc658
 
 Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ## Aktuellt läge
+
+### Nuvarande status · 2026-11-28
+
+Home Assistant Core har radgranskats sekventiellt till position **77 416** av **77 656**. Nästa position är **77 417**; **240** positioner återstår. Den pinnade Core-revisionen är `1d07105b760c73093145526a51758938e87cc658`.
+
+Senaste blocket **77 177–77 296** omfattade 100 direkta källmatchningar och 20 referensägare till 17 mål. 46 tomma mål kompletterades; 59 Lokalise-strängar sparades och API-readback verifierades. TM-manifestet har 137 poster; HA-TM validerar med 41 971 enheter. HTML-terminologirapporten HA/MA har 227 kommenterade termrader.
+
+Kvarstående uppföljningar: ZHA `Aux` kräver modellkontext; Electrolux `Breeze` behöver modell-/API-kontroll; robotdammsugarens `Power`/`Powerful` behöver egen UI-kontroll; `Heavy` och `Heavy/Jeans` kräver rätt manual; `CHIPS_AIRFRY` ger avvikande källtext `Hamburgers`; Foreca `icing` behöver API-definition. Granskningen är inte färdig.
+
+### Senaste batch · 2026-11-28
+
+Block **77 057–77 176**: 120/120 granskade (100 direkta och 20 referenser till 20 mål); inga tidigare granskningsspår. 33 tomma texter kompletterades; 50 Lokalise-ID:n sparades eller rättades, med fem ytterligare aliasvärden som ändrades via referensmål. Platshållare 120/120, inga pluralnycklar. `svlang`: inga skrivregel- eller anglicismträffar. Hunspell: tekniska identifierare/egennamn granskades och `apné-hypopné-index` lades till i ordböckerna; tester 19/19. TMX validerar med 41 849 enheter. Se `2026-11-28-reviewed-core-77057-77176.md` och JSON-underlagen.
+
+### Senaste batch · 2026-11-28
+
+Block **76 817–76 936**: 120/120 granskade (23 direkta och 97 referenser till 89 mål); 24 nycklar hade tidigare granskningsdata. Sjutton ändringar sparades och lästes tillbaka. Referenser 97/97, platshållare 120/120, pluralnycklar 0. `svlang` gav noll skrivregel- och anglicismträffar. Hunspell flaggade först `Programfas`; termen verifierades mot tidigare HA-användning, lades till båda ordböckerna och regressionstestet. Hunspell-testsvit 19/19. TMX validerar med 41 604 enheter. Se `2026-11-28-reviewed-core-76817-76936.md` och JSON-underlagen.
+
+### Senaste batch · 2026-11-28
+
+Block **76 697–76 816**: 120/120 granskade (109 direkta, 11 referenser), varav 81 hade tidigare dataregistreringar; 16 nycklar förekom i tidigare löpande rapporttext. Fyra ändringar sparades och lästes tillbaka. Referenser 11/11, platshållare 120/120, pluralnycklar 0. Termkontroll med svlang gav noll skrivregel- och anglicismträffar; Hunspell-SV och utökad ordlista flaggade inga måltermer. TMX validerar med 41 508 enheter. Se `2026-11-28-reviewed-core-76697-76816.md` och JSON-underlagen.
+
 - Batch 55,577–55,696: 97 direkta strängar, 17 referenser och sex tidigare dokumenterade källvägar utan aktuell skalär text radgranskades. 35 rättelser sparades/lästes tillbaka, inklusive GitHub-referenssynkning och borttagning av sex obefogade UniFi-platshållare. Referenser 17/17 och platshållare 120/120. Manifest 114 poster. Nästa position 55 697; 21 960 återstår. Se `2026-11-27-reviewed-core-55577-55696.md` och JSON-underlagen.
 
 - Batch 55,457–55,576: 76 direkta källsträngar, 43 referenser och en tidigare dokumenterad källväg utan aktuell skalär text radgranskades. Fem rättelser och en retroaktiv Fumis-rättning sparades/lästes tillbaka. Referenser 43/43; platshållare 120/120. TM-manifest 120 poster live-verifieras. Nästa position 55 577; 22 080 återstår. Se `2026-11-27-reviewed-core-55457-55576.md` och JSON-underlagen.
@@ -2654,3 +2675,43 @@ Senaste fullständigt granskade position: **63 136** av 77 656. Nästa: **63 137
 120 positioner granskades: 63 aktuella strängar  39 referenser och 18 äldre nycklar utan källväg. 18 ändringar sparades och lästes tillbaka. Alla 39 referenser matchar. Platshållare 120/120; inga pluralnycklar.
 
 Senaste position: **63 256** av 77 656. Nästa: **63 257**; **14 400 återstår**. Granskningen fortsätter.
+
+
+### Fortsättning 2026-11-28 · batch 76 217–76 336
+
+120 poster granskades mot den pinnade Core-källan (`1d07105b760c73093145526a51758938e87cc658`) och tidigare rapporter; granskningsspår hittades för 120/120. Källan matchade direkt för 104 poster; 16 referenser till 12 unika mål kontrollerades och matchar efter ändring. Fyra Lokalise-översättningar sparades och lästes tillbaka: UniFi `Schemaläge` (obefogad `{policy_name}` borttagen), BenQ:s infraröda entitetsbeskrivning synkroniserad med målet, Vicare-pumpens målvärde förtydligat och Forecas API-kvottext förbättrad. Platshållare kontrollerade; inga pluralformer i intervallet. svlang-skrivregler/interpunktion och svengelska: inga fynd. Hunspell-flaggor granskades manuellt och är namn/kod/platshållare. TM-manifestet omfattar 120 ägare och 8 extra referensmål; 5 tidigare TM-värden ersattes. TMX validerad: 41 007 poster.
+
+Senaste granskade position: **76 336**. Nästa: **76 337**; **1 320 återstår** enligt aktuell Core-inventering. Foreca-värdet `icing` från föregående batch är fortfarande en öppen uppföljning eftersom API:t inte definierar den exakta undergruppen. Granskningen fortsätter.
+
+
+### Fortsättning 2026-11-28 · batch 76 337–76 456
+
+120 poster radgranskades mot Core-källrevision `1d07105b760c73093145526a51758938e87cc658` och tidigare rapporter. 100 matchade källtext direkt och 20 var referenser till 16 unika mål; alla referenser matchar efter kontroll. Tidigare rapportspår fanns för 5/120 poster; samtliga övriga kontrollerades som nya källposter. 41 ändringar sparades och lästes tillbaka i Lokalise, varav 19 kompletterar tidigare tomma strängar. Noll tomma översättningar, platshållarfel eller pluralnycklar återstår i intervallet. Korrigeringarna omfattar Shellys ”Unexpected identifier”, Stookwijzers färgkoder, Forecas nederbördssensorer, Teslemetry, tre LiteLLM-referenser, sex Bosch-knappnamn, luftkvalitetsklassen Poor, zonernas närvarodetektering, ElectraSmart och Electrolux-tokenfält.
+
+`svlang skrivregler --enable-interpunktion` och `svlang svengelska`: inga fynd. Hunspell-träffar granskades manuellt och gäller platshållare, produktnamn eller tekniska/kodade värden. TM-manifest: 135 ägar- och referensposter; en äldre Shelly-översättning ersattes. TMX verifierad: **41 122 poster**, och manifestets alla 135 EN/SV-par stämmer mot filen.
+
+Senaste granskade position: **76 456**. Nästa: **76 457**; **1 200 återstår** enligt aktuell Core-inventering. Den tidigare uppföljningen av Forecas `icing`-term kvarstår. Granskningen fortsätter.
+
+
+### Fortsättning 2026-11-28 · batch 76 457–76 576
+
+120 poster radgranskades mot Core-källrevision `1d07105b760c73093145526a51758938e87cc658`: 54 direkta källmatchningar och 66 referensägare mot 64 unika mål. Alla 66 referenser matchar; inga tomma strängar, platshållarmissar eller pluralnycklar återstår. Tidigare rapportspår hittades inte för detta nya intervall.
+
+52 strängar i intervallet ändrades och verifierades i Lokalise, inklusive komplettering av samtliga 18 ursprungligen tomma strängar. 14 kanoniska Electrolux-ugnsprogram uppdaterades; deras alias i övre ugnen följde referensändringen och kontrollerades genom API-läsning. Två redan granskade Electrolux-strängar uppdaterades retroaktivt för att bevara officiella produktnamnet Electrolux Group for Developers. Av totalt 82 verifierade poster skrevs 58 direkt och 24 alias matchade efter måländring.
+
+`svlang skrivregler --enable-interpunktion` och `svlang svengelska`: inga fynd. Hunspell-sv flaggade endast produktnamn, platshållare och kod-/API-termer. TM-manifestet innehåller 198 ägar-/målposter; två tidigare TM-värden uppdaterades. TMX validerad: **41 316 poster**, inklusive 231 legacy-nycklar; alla 198 manifestpar matchar filen.
+
+Öppen källuppföljning: Electrolux `CHIPS_AIRFRY` mappas till nyckeln `chips`, men engelska `strings.json`-texten är ”Hamburgers”. Den aktuella översättningen följer källtexten; källmappningen bör korrigeras. Forecas `icing`-term från tidigare batch är också fortsatt osäker eftersom API:t inte definierar undergruppen.
+
+Senaste granskade position: **76 576**. Nästa: **76 577**; **1 080 återstår** i aktuell inventering. Granskningen fortsätter.
+
+### Fortsättning 2026-11-28 · batch 76 577–76 696
+
+Samtliga 120 poster radgranskades mot Core-revision `1d07105b760c73093145526a51758938e87cc658`: 97 direkta källmatchningar och 23 referenser till 23 mål. Inga tidigare rapportspår hittades för intervallets nycklar. 33 direkta översättningar sparades och lästes tillbaka via Lokalise API; en Turbo Grill-ägare följde sin källreferens automatiskt efter måländringen. Nio tomma översättningar kompletterades. Tio kanoniska ugnsmål uppdaterades och tio övre ugnsalias verifierades. Alla referenser matchar upplöst svensk måltext, platshållare 120/120 och pluralnycklar 0.
+
+Hunspell-sv:s båda ordböcker accepterar texterna efter att Electrolux-programnamn, `sous` i `sous vide` och `XL` lagts till med källstöd; regressioner 19/19. `svlang skrivregler --enable-interpunktion` och `svlang svengelska` gav inga träffar. `swedish-foss-terminology` fick tio spårbara Electrolux-poster; exporten validerar 105 807 termer.
+
+HA-TM-manifest: 153 unika poster; två tidigare felaktiga `Turbogrillning`-poster ersattes av `Turbo Grill`. Kanonisk TMX validerad: **41 469 TU**, samtliga 153 manifestpar matchar.
+
+Kvarstår: tvättprogrammen `Heavy`/`Heavy/Jeans` kräver modellmanual; `CHIPS_AIRFRY` källmappas till ”Hamburgers”; Forecas `icing` är fortsatt osäker. Senaste granskade position **76 696**; nästa **76 697**; **960 återstår**. Se `2026-11-28-reviewed-core-76577-76696.md` och JSON-underlagen.
+

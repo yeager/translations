@@ -10,9 +10,9 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ### Nuvarande status · 2026-11-28
 
-Home Assistant Core har radgranskats sekventiellt till position **77 056** av **77 656**. Nästa position är **77 057**; **600** positioner återstår. Den pinnade Core-revisionen är `1d07105b760c73093145526a51758938e87cc658`.
+Home Assistant Core har radgranskats sekventiellt till position **77 416** av **77 656**. Nästa position är **77 417**; **240** positioner återstår. Den pinnade Core-revisionen är `1d07105b760c73093145526a51758938e87cc658`.
 
-Senaste blocket **76 937–77 056** omfattade 63 direkta källmatchningar och 57 referensägare till 14 mål. 24 ändringar sparades och lästes tillbaka; sju tomma fält kompletterades. Samtliga 57 referenser matchar källan och svenska målet. Platshållare 120/120, pluralnycklar 0. TM-manifestet har 133 poster; HA-TM validerar med 41 725 TU. HTML-terminologirapporten HA/MA har 213 kommenterade rader.
+Senaste blocket **77 177–77 296** omfattade 100 direkta källmatchningar och 20 referensägare till 17 mål. 46 tomma mål kompletterades; 59 Lokalise-strängar sparades och API-readback verifierades. Referenserna och platshållarna kontrollerades. TM-manifestet har 137 poster; HA-TM validerar med 41 971 TU. HTML-terminologirapporten HA/MA har 227 kommenterade termrader.
 
 Kvarstående uppföljningar: Electrolux `Breeze` behöver modell-/API-kontroll; robotdammsugarens `Power`/`Powerful` behöver egen UI-kontroll; `Heavy` och `Heavy/Jeans` kräver rätt manual; `CHIPS_AIRFRY` ger avvikande källtext `Hamburgers`; Foreca `icing` behöver API-definition. Granskningen är inte färdig.
 
