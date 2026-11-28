@@ -10,13 +10,13 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ## Senaste batch · 2026-11-28
 
-Liveändringsbatch **939543122–943569054**: 24/24 poster API-verifierade, tidigare sparad readback verifierad och 24/24 TM-segment redan matchande. Inga Lokalise-textändringar eller TMX-dubbletter behövdes. Aktiv kö: 323 poster. Se `2026-11-28-reconciled-live-delta-939543122-943569054.md` och API-manifestet.
+Liveändringsbatch **943573127–947119393**: 24/24 poster API-verifierade. 23 matchar tidigare QA/readback och TMX; en ändrad, saknad gemensam infraröd-referenspost följdgranskades, behölls och lades till i TMX. Aktiv kö: 299 poster. Se `2026-11-28-reconciled-live-delta-943573127-947119393.md` och API-manifestet.
 
 ### Nuvarande status · 2026-11-28
 
 Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den aktuella exporten har 77 619 nycklar med svensk/engelsk text (77 621 segment) och 107 exkluderade tomma/inkompletta poster. Av 3 310 liveändringar matchar 2 544 en tidigare granskning; 370 har följdgranskats och 395 aktiva delta återstår. En separat källfrånvarande Willow-nyckel väntar på upstream-åtgärd. Nästa nyckel-ID: **937286366**. Se den uppdaterade livekön och senaste rapporten.
 
-Kanonisk HA-TMX validerar med 42 344 enheter; samtliga fem speglar är byteidentiska. HTML-terminologirapporten HA/MA innehåller 277 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
+Kanonisk HA-TMX validerar med 42 345 enheter; samtliga fem speglar är byteidentiska. HTML-terminologirapporten HA/MA innehåller 277 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
 
 ### Senaste batch · 2026-11-28
 
