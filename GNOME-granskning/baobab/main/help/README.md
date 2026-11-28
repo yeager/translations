@@ -9,4 +9,4 @@
 - Validering: `msgfmt --check --check-format` godkänd (70 översatta); `msgcmp --use-fuzzy` godkänd; `l10n-lint` 0 fel / 0 varningar; format-, DocBook-, länkmåls- och radbrytningskontroller utan avvikelser.
 - Hunspell-SV: inga vanliga svenska stavfel. 32 rapporterade token (namn, markup, länkmål, licensnamn och markupavbrutna sammansättningar) dokumenteras i `hunspell-undantag.md`; råutdata finns i `hunspell-raw.txt`.
 - Översättarmetadata: Daniel Nylander <gnome@danielnylander.se>, 2026-11-26.
-- GNOME-inskick: inte inskickad.
+- GNOME-inskick: uppladdad 2026-11-28 kl. 17:27 UTC med ”Granskad och klar”. Aktivitetssida, API och sammanslagen PO bekräftar 70/0/0; båda inskickade filerna matchar den granskade versionen.

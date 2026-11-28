@@ -16,10 +16,11 @@ Endast kataloger med fullständig granskning och 0 fuzzy/oöversatta har laddats
 | orca | main | po | 17 | Redan inskickad 2026-11-23 (åtgärd 1581372); inskickad och sammanslagen PO matchar granskad fil, 1 895/0/0. Ingen dublett skickad. |
 | swell-foop | main | po | 3 | 16:45 UTC; aktivitetssida och API bekräftar ”Granskad och klar”, 76/0/0; inskickad/sammanslagen PO matchar granskad fil. |
 | upscaler | main | po | 4 | 17:16 UTC; ”Granskad och klar”; aktivitetssida, API och båda PO-filerna bekräftar 76/0/0. |
+| baobab | main | help | 41 | 17:27 UTC; ”Granskad och klar”; aktivitetssida, API och båda PO-filerna bekräftar 70/0/0. |
 
 En tidigare uppladdning av `gimp-help/master/filters~light-and-shadow` visar fortfarande 20/50/486 efter inskickning och räknas därför inte som en komplett katalog. Den ska kompletteras och skickas om först efter fullständig granskning.
 
 ## Status
 
-- Nya uppladdningar i den här fortsättningen: **4**.
+- Nya uppladdningar i den här fortsättningen: **5**.
 - Befintliga inskickningar som hittades och verifierades utan dublett: **2**.
