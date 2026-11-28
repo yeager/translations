@@ -159,3 +159,15 @@ påfyllningsräknare.
 | Midnight mode | midnattsläge | Islamic Prayer Times: läget bestämmer hur nattens gräns beräknas. |
 | Isha calendar end | sluttid för Isha i kalendern | Inställningen anger sluttiden för Isha som används i kalendern och aktuell böns sensorer. |
 | Islamic prayer names | Asr, Dhuhr, Fajr, Isha, Maghrib | Bönetiderna visas med etablerade translittererade namn; de lämnas oförändrade. |
+
+| Queue item | köobjekt | Music Assistant: en post i en aktiv spellista; generisk term som inte begränsar objektet till musikspår. |
+| Control lock | reglagelås | Intesis Modbus-diagnostik för låsta reglage på klimatanläggningen. |
+| All-in price | totalpris | EnergyZero-gaspris inklusive samtliga kostnadskomponenter. |
+| Backup working mode | reservdrift | BLUETTI: driftläge för reservkraftsfunktionen, inte en säkerhetskopia av data. |
+| Backup Gateway 1 | Backup Gateway 1 | Teslas officiella produktnamn bevaras i lösenordsinstruktionen. |
+| On/off offset | förskjutning för påslag / avstängning | Time of Day: förskjutning från vald solposition för respektive till- eller frånslag. |
+| Open window timeout | tidsgräns för öppet fönster | Intesis Modbus: konfigurerbart antal minuter innan fönsterdetektering löper ut. |
+| Applied setpoint | tillämpat börvärde | Intesis Modbus-sensorn visar det börvärde som faktiskt tillämpats. |
+| AirFry chips / CHIPS_AIRFRY | pommes frites | Electrolux: Home Assistant-källan mappar CHIPS_AIRFRY till chips; svensk AirFry-manual bekräftar pommes frites. Den engelska UI-strängen Hamburgers är en källavvikelse. |
+| AirFry chips / CHIPS_AIRFRY | pommes frites | Electrolux: HA mappar CHIPS_AIRFRY till chips; svensk AirFry-manual anger pommes frites. Den engelska HA-källtexten Hamburgers är felaktig. |
+| Holidays > Independence (LIFX) | Högtider > Självständighetsdagen | LIFX-temat står under högtidskategorin; avser självständighetsdagen. |

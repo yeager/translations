@@ -16,7 +16,7 @@ Block **77 537–77 656**: 120/120 granskade (91 direkta och 29 referenser till 
 
 Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i Lokalises aktuella köindex. Alla indexpositioner 1–77 656 är genomgångna mot den pinnade Core-revisionen `1d07105b760c73093145526a51758938e87cc658`; inga fler indexpositioner återstår. Detta verifierar täckningen av den aktuella köinventeringen, medan produkt- och API-frågor nedan är externa uppföljningar.
 
-Senaste blocket **77 537–77 656** omfattade 91 direkta källmatchningar och 29 referensägare till 24 mål. 84 tomma svenska värden kompletterades; 95 radvärden och fem delade mål ändrades. Referenser 29/29, platshållare 120/120, inga pluralnycklar eller tomma slutvärden. TM-manifest 136 poster; kanonisk HA-TMX validerar med 42 340 enheter. HTML-terminologirapporten HA/MA innehåller 245 kommenterade termposter.
+Senaste blocket **77 537–77 656** omfattade 91 direkta källmatchningar och 29 referensägare till 24 mål. 84 tomma svenska värden kompletterades; 95 radvärden och fem delade mål ändrades. Referenser 29/29, platshållare 120/120, inga pluralnycklar eller tomma slutvärden. TM-manifest 136 poster; kanonisk HA-TMX validerar med 42 340 enheter. HTML-terminologirapporten HA/MA innehåller 246 kommenterade termposter. Retroaktiv Electrolux-korrigering: `CHIPS_AIRFRY` följer avsedd funktion **Pommes frites** trots felaktig engelsk källsträng `Hamburgers`; TMX och båda referensägarna är synkade. LIFX `Holidays > Independence` preciserades till **Högtider > Självständighetsdagen** i två Lokalise-nycklar och TMX.
 
 ### Senaste batch · 2026-11-28
 
@@ -2703,7 +2703,7 @@ Senaste granskade position: **76 456**. Nästa: **76 457**; **1 200 återstår**
 
 `svlang skrivregler --enable-interpunktion` och `svlang svengelska`: inga fynd. Hunspell-sv flaggade endast produktnamn, platshållare och kod-/API-termer. TM-manifestet innehåller 198 ägar-/målposter; två tidigare TM-värden uppdaterades. TMX validerad: **41 316 poster**, inklusive 231 legacy-nycklar; alla 198 manifestpar matchar filen.
 
-Öppen källuppföljning: Electrolux `CHIPS_AIRFRY` mappas till nyckeln `chips`, men engelska `strings.json`-texten är ”Hamburgers”. Den aktuella översättningen följer källtexten; källmappningen bör korrigeras. Forecas `icing`-term från tidigare batch är också fortsatt osäker eftersom API:t inte definierar undergruppen.
+Källavvikelse dokumenterad och lokaliseringsmålet korrigerat: `CHIPS_AIRFRY` mappas till `chips`, men engelska `strings.json`-texten är `Hamburgers`. Svenska följer nu funktionen **Pommes frites**, belagd med Electrolux svensk AirFry-manual; den engelska källtexten behöver separat upstream-rättning. Foreca `icing` saknar fortfarande API-definition av undergruppen.
 
 Senaste granskade position: **76 576**. Nästa: **76 577**; **1 080 återstår** i aktuell inventering. Granskningen fortsätter.
 
@@ -2715,5 +2715,5 @@ Hunspell-sv:s båda ordböcker accepterar texterna efter att Electrolux-programn
 
 HA-TM-manifest: 153 unika poster; två tidigare felaktiga `Turbogrillning`-poster ersattes av `Turbo Grill`. Kanonisk TMX validerad: **41 469 TU**, samtliga 153 manifestpar matchar.
 
-Kvarstår: tvättprogrammen `Heavy`/`Heavy/Jeans` kräver modellmanual; `CHIPS_AIRFRY` källmappas till ”Hamburgers”; Forecas `icing` är fortsatt osäker. Senaste granskade position **76 696**; nästa **76 697**; **960 återstår**. Se `2026-11-28-reviewed-core-76577-76696.md` och JSON-underlagen.
+Kvarstår: tvättprogrammen `Heavy`/`Heavy/Jeans` kräver modellmanual; Forecas `icing` är fortsatt brett översatt eftersom API:t inte definierar undergruppen. `CHIPS_AIRFRY`-källavvikelsen är dokumenterad och målet korrigerat retroaktivt. Senaste granskade position **76 696**; nästa **76 697**; **960 återstår**. Se `2026-11-28-reviewed-core-76577-76696.md` och JSON-underlagen.
 
