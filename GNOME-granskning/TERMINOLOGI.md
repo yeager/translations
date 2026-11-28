@@ -245,6 +245,51 @@ GIMP har etablerade verktygs- och filtertermer; kontrollera sammanhanget och
 | Shoot area (GIMP screenshot dialog) | Välj område | Dialogens val för vilket område som ska fångas. |
 
 
+### GIMP Help — Warp-filtret
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| Warp (GIMP filter) | Förvrid | GIMP:s aktuella svenska namn på filtret. |
+| Map (Filters menu category) | Karta | Kategorin Filter → Karta; skilj från verbet *mappa* och färgmenyn *Avbilda*. |
+| Displacement map | förskjutningskarta | GIMP Warp-filtret och dess hjälptext. |
+| Step size | Stegstorlek | GIMP:s svenska UI-etikett. |
+| On edges | På kanter | GIMP:s svenska UI-etikett. |
+| Wrap (Warp edge behavior) | Slå runt | Kanten som lämnar ena sidan visas på motsatt sida. |
+| Smear (Warp edge behavior) | Smeta ut | Tomrum fylls genom att närliggande bildrader dras ut. |
+| Solid Noise (filter) | Fast brus | GIMP:s svenska namn på filtret. |
+| Gradient map (Warp UI label) | Gradientkarta | Matchar Warp-filtret; i löptext används *toningskarta* när en färgtoning avses. |
+| Gradient scale | Gradientskala | GIMP:s svenska UI-etikett. |
+| Magnitude map | Magnitudkarta | GIMP:s svenska UI-etikett; skilj från beskrivande *styrkekarta*. |
+| Dither size (Warp filter) | Gitterstorlek | Warp-filteretikett; allmän GIMP-term *Dithering* har annan kontext och översätts med *färgutjämning* i UI och *rastrering* i löptext. |
+| Substeps | Substeg | GIMP:s svenska UI-etikett. |
+| Vector magnitude | Vektormagnitud | GIMP:s svenska UI-etikett. |
+| Tile (GIMP filter) | Plattlägg | Imperativt filter-namn i GIMP Help; håll isär från *platta* som substantiv. |
+| Tile Seamless | Plattlägg sömlöst | GIMP:s filter-namn; används även i löptext när filtret avses. |
+| Small Tiles | Små plattor | GIMP:s filter-namn. |
+| New width / New height | Ny bredd / Ny höjd | Etiketter för dimensionerna i Tile-filtret. |
+| Paper Tile | Pappersplattor | GIMP-filter; håll namnet åtskilt från papper som material. |
+| Droste effect | Drosteeffekt | Rekursiv bildillusion. |
+
+### GIMP Help — Avbilda objekt
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| Map Object | Avbilda objekt | GIMP:s filter och åtgärd; verbet beskriver hur bilden projiceras på ett objekt. |
+| Antialiasing | Kantutjämning | GIMP:s UI-term. |
+| Viewpoint | Utsiktspunkt | Positionen från vilken det avbildade objektet betraktas. |
+| Point light | Punktljus | Typ av ljuskälla. |
+| Directional light | Riktat ljus | Typ av ljuskälla. |
+| Diffuse (material lighting) | Diffus | Materialets diffusa ljuskomponent; inte det allmänna verbet *sprida*. |
+
+### GIMP Help — Liten planet
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| Little Planet (filter) | Liten planet | GIMP-filter. |
+| equirectangular | ekvirektangulär | Projektionstyp för panoramabilder. |
+| Align tool | justeringsverktyget | GIMP-verktygets etablerade svenska namn. |
+
+
 ## GNOME Applets — Diskmonteraren
 
 | Engelska | Rekommenderad svenska | Anmärkning |
