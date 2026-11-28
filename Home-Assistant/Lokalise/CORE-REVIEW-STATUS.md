@@ -10,7 +10,7 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ## Senaste batch · 2026-11-28
 
-Liveändringsbatch **934410989–936526341**: 24/24 liveposter API-verifierade och avstämda mot tidigare QA; 24/24 mål matchar redan kanonisk TMX. Inga nya översättningstexter eller TMX-poster behövdes. Aktiv kö: 395 poster. Se `2026-11-28-reconciled-live-delta-934410989-936526341.md` och API-manifestet.
+Liveändringsbatch **939333838–939543121**: 24/24 poster API-verifierade och avstämda mot tidigare QA/readback; 24/24 segment matchar kanonisk TMX. Inga Lokalise-textändringar eller dubblettposter behövdes. Aktiv kö: 347 poster. Se `2026-11-28-reconciled-live-delta-939333838-939543121.md` och API-manifestet.
 
 ### Nuvarande status · 2026-11-28
 
