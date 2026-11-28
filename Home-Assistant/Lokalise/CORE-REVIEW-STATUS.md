@@ -14,9 +14,9 @@ Block **77 537–77 656**: 120/120 granskade (91 direkta och 29 referenser till 
 
 ### Nuvarande status · 2026-11-28
 
-Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den nya live-exporten har 77 619 aktiva nycklar med svensk/engelsk text (77 621 segment) och 107 nycklar i exkluderingsinventeringen. Av 3 310 liveposter ändrade sedan snapshoten matchar 2 473 en tidigare granskning utan senare ändring; 298 har följdgranskats och 540 återstår. Senaste batchen granskade 24 köposter: 21 oförändrade och tre korrigeringar sparade/lästa via API; sju gemensamma referensmål verifierades. En modellberoende Home Connect-programetikett är markerad för uppföljning. **540 ändringar återstår för granskning.** Nästa nyckel-ID: **908724391**. Se `2026-11-28-live-change-pending.md` och JSON-underlaget.
+Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den nya live-exporten har 77 619 aktiva nycklar med svensk/engelsk text (77 621 segment) och 107 nycklar i exkluderingsinventeringen. Av 3 310 liveposter ändrade sedan snapshoten matchar 2 472 en tidigare granskning utan senare ändring; 322 har följdgranskats och 516 återstår. Senaste batchen granskade 24 köposter utan ändring, verifierade tre referensmål och behöll en modellberoende Home Connect-programetikett som uttrycklig uppföljning. **516 ändringar återstår för granskning.** Nästa nyckel-ID: **927700837**. Se `2026-11-28-live-change-pending.md` och JSON-underlaget.
 
-Kanonisk HA-TMX validerar med 42 340 enheter; dess speglar ska vara byteidentiska. HTML-terminologirapporten HA/MA innehåller 259 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
+Kanonisk HA-TMX validerar med 42 340 enheter; dess speglar är byteidentiska. HTML-terminologirapporten HA/MA innehåller 274 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
 
 ### Senaste batch · 2026-11-28
 
@@ -992,3 +992,9 @@ Senaste batchrapport: `2026-11-28-reviewed-live-delta-886190078-908724248.md`; T
 
 
 Retroaktiv termkorrigering: `2026-11-28-wool-finish-retroactive-update.md`; två Home Connect-alias och det gemensamma målet ändrade till **Ullfinish**.
+
+
+Senaste batchrapport: `2026-11-28-reviewed-live-delta-908724391-927700835.md`; 24 nycklar granskade utan ändring, tre referensmål verifierade och ett modellberoende programnamn kvar som uttrycklig uppföljning.
+
+
+Senaste live-deltabatch: `2026-11-28-reviewed-live-delta-908724391-927700835.md`; 24 rader utan ändring, tre referenser verifierade via API. Kvarstående explicit uppföljning: översatt namn för Home Connect-programmet “Connected dry”.
