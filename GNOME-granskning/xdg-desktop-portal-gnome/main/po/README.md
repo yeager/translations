@@ -21,4 +21,4 @@ Nylander `<gnome@danielnylander.se>`.
 - `l10n-lint --language sv --format json`: 0 fel, 0 varningar
 - Hunspell-SV kördes. Okända ord är acceleratorfragmentet `ppna` och kodtermen `fil.ändelse`; rålista finns i `hunspell-unknown-2026-11-28.txt`.
 
-Färsk API-kontroll: 74/0/0, `UploadTranslation` tillgänglig, `main` olåst och ingen kommentar idag. Väntar på senare rate-limitfönster.
+Inskickad 2026-11-28 kl. 18:58 UTC med ”Granskad och klar”; API, aktivitet och sammanslagna aktiva poster bekräftar 74/0/0.

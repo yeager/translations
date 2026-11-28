@@ -162,3 +162,6 @@ Av de 89 kandidater som hade `UploadTranslation` vid första kontrollen har fem 
 `network-manager-sstp/master/po` skickades in kl. 18:48 UTC efter aktuell kontroll; 73/0/0, kommentaren och sammanslagna aktiva poster verifierades.
 
 Efter `network-manager-sstp/master/po` skickades in kl. 18:48 UTC återstår **83 kandidater** från den ursprungliga listan med uppladdningsåtgärd, före ny statuskontroll.
+
+
+`xdg-desktop-portal-gnome/main/po` skickades in kl. 18:58 UTC; 74/0/0 och sammanslagna aktiva poster verifierade. **82 kandidater** återstår från den ursprungliga gruppen med uppladdningsåtgärd, före ny kontroll.
