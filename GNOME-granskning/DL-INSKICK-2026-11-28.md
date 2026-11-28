@@ -12,7 +12,8 @@ Färdiggranskade kataloger som verifierats på Damned Lies. Uppladdningar kontro
 | snapshot | gnome-51 | po | 7 | Uppladdad och verifierad, 97/0/0; ”Granskad och klar” synlig. |
 | gnome-taquin | master | help | 42 | Uppladdad 2026-11-28 med ”Granskad och klar”; API, aktivitetssida och statistik bekräftar 66/0/0. |
 | gnome-nibbles | master | help | 36 | Uppladdad 2026-11-28 med ”Granskad och klar”; API, aktivitetssida och statistik bekräftar 71/0/0. |
+| gnome-applets | master | accessx-status | 14 | Uppladdad 16:23 UTC med ”Granskad och klar” (åtgärd 1582231). Inskickad och sammanslagen PO verifierade; 62/0/0. |
 
 ## Status
 
-- Uppladdat och verifierat i denna logg: **7**.
+- Uppladdat och verifierat i denna logg: **8**.
