@@ -10,13 +10,13 @@ Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
 ## Senaste batch · 2026-11-28
 
-Block **77 537–77 656**: 120/120 granskade (91 direkta och 29 referenser till 24 mål); ingen tidigare rapportträff i intervallet. 84 tomma mål kompletterades; totalt 95 radvärden och fem delade mål uppdaterades och API-lästes tillbaka. Referenser 29/29, platshållare 120/120, inga pluralnycklar eller tomma värden. TMX validerar med 42 340 enheter. HTML-terminologirapporten har 245 datarader med kommentar per term. Se `2026-11-28-reviewed-core-77537-77656.md` och JSON-underlagen.
+Liveändringsbatch **929930015–930876629**: 24/24 köposter granskade (23 direkta och 1 referens). Värdena bedömdes korrekta; det delade KNX-referensmålet 492560796 var inaktuellt, uppdaterades och lästes tillbaka via API. Platshållare oförändrade, inga pluralnycklar. Kanonisk TMX validerar med 42 340 enheter. HTML-terminologirapporten har 275 kommenterade termposter. Hunspell-SV kompletterades med `jonisator` och dess böjningar efter en verifierad falsk flagga; båda ordböckerna kontrollerades. Se `2026-11-28-reviewed-live-delta-929930015-930876629.md` och JSON-underlagen.
 
 ### Nuvarande status · 2026-11-28
 
-Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den nya live-exporten har 77 619 aktiva nycklar med svensk/engelsk text (77 621 segment) och 107 nycklar i exkluderingsinventeringen. Av 3 310 liveposter ändrade sedan snapshoten matchar 2 472 en tidigare granskning utan senare ändring; 322 har följdgranskats och 516 återstår. Senaste batchen granskade 24 köposter utan ändring, verifierade tre referensmål och behöll en modellberoende Home Connect-programetikett som uttrycklig uppföljning. **516 ändringar återstår för granskning.** Nästa nyckel-ID: **927700837**. Se `2026-11-28-live-change-pending.md` och JSON-underlaget.
+Home Assistant Core har radgranskats sekventiellt till position **77 656** av **77 656** i den tidigare Lokalise-köinventeringen. Den nya live-exporten har 77 619 aktiva nycklar med svensk/engelsk text (77 621 segment) och 107 nycklar i exkluderingsinventeringen. Av 3 310 liveposter ändrade sedan snapshoten matchar 2 472 en tidigare granskning utan senare ändring; 346 har följdgranskats och 492 återstår. Senaste batchen granskade 24 köposter utan ändring, verifierade tre referensmål och behöll en modellberoende Home Connect-programetikett som uttrycklig uppföljning. **492 ändringar återstår för granskning.** Nästa nyckel-ID: **929930015**. Se `2026-11-28-live-change-pending.md` och JSON-underlaget.
 
-Kanonisk HA-TMX validerar med 42 340 enheter; dess speglar är byteidentiska. HTML-terminologirapporten HA/MA innehåller 274 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
+Kanonisk HA-TMX validerar med 42 340 enheter; speglarna ska synkas med senaste batchen. HTML-terminologirapporten HA/MA innehåller 275 kommenterade termposter. Tidigare indexbatchhistorik följer nedan.
 
 ### Senaste batch · 2026-11-28
 
@@ -998,3 +998,6 @@ Senaste batchrapport: `2026-11-28-reviewed-live-delta-908724391-927700835.md`; 2
 
 
 Senaste live-deltabatch: `2026-11-28-reviewed-live-delta-908724391-927700835.md`; 24 rader utan ändring, tre referenser verifierade via API. Kvarstående explicit uppföljning: översatt namn för Home Connect-programmet “Connected dry”.
+
+
+Senaste live-deltabatch: `2026-11-28-reviewed-live-delta-927700837-929913502.md`; 24 nycklar granskade utan ändring och tre referensmål verifierade via API.
