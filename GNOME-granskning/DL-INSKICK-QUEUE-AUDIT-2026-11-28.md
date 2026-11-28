@@ -165,3 +165,6 @@ Efter `network-manager-sstp/master/po` skickades in kl. 18:48 UTC återstår **8
 
 
 `xdg-desktop-portal-gnome/main/po` skickades in kl. 18:58 UTC; 74/0/0 och sammanslagna aktiva poster verifierade. **82 kandidater** återstår från den ursprungliga gruppen med uppladdningsåtgärd, före ny kontroll.
+
+
+`gnome-mines/main/po` skickades in kl. 19:08 UTC; 75/0/0 och sammanslagna aktiva poster verifierade. **81 kandidater** återstår från ursprungslistan med uppladdningsåtgärd, före ny kontroll.
