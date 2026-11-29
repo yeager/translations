@@ -134,3 +134,6 @@ Batch 96 granskade 31 poster om GIF-bildrutehantering, penslar, FLI, FITS, farbf
 
 
 Batch 97 granskade 31 poster om DDS-texturer och komprimeringslägen. 22 nya svenska översättningar. Strukturkontroll: 0 avvikelser. `l10n-lint`: 0 fel, 0 varningar; en informationsnotis om den oförändrade standardbeteckningen `BC3nm / DXT5nm`. Hunspell-undantag för komprimeringsformat och tekniska termer dokumenteras i `hunspell-undantag-batch-97.md`. 523 synliga oöversatta strängar återstår; 62 `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
+
+
+Batch 98 granskade 31 poster om okomprimerade DDS-färgformat. 17 nya svenska översättningar; formatkoderna behölls. Strukturkontroll och `l10n-lint` godkända (0 avvikelser, 0 fel, 0 varningar). Hunspell-undantag för pixel-/kanalformat dokumenteras i `hunspell-undantag-batch-98.md`. 492 synliga oöversatta strängar återstår; 62 `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
