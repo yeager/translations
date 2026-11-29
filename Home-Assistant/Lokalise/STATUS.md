@@ -10,9 +10,15 @@ Lokalise-projekt: `130246255a974bd3b5e8a1.51616605`.
 
 Aktuell Core-källa har 68 569 strängnycklar. Ett färskt Lokalise-index innehåller 77 746 poster, varav 77 726 aktiva. 68 366 aktuella Core-nycklar har engelsk källa och svensk måltext; 203 nycklar saknas helt i Lokalise. Tidigare försök att skapa/importera nycklar nekades med HTTP 403. De 75 tidigare tomma svenska målen med aktuell källsträng har nu granskats, sparats och lästs tillbaka via API. 32 andra poster saknar användbar källa och är markerade för metadataåtgärd. Tre engelska källtexter skiljer sig från upstream; 9 360 aktiva Lokalise-nycklar saknar motsvarande aktuell Core-nyckel. Referensinventeringen gav noll olösta referenser.
 
-Kanonisk Home Assistant-TMX validerar med 42 421 poster. - HTML-terminologirapporten innehåller **282 termposter**, med kommentar på varje rad. Aktuell fullständig lista och källdrift finns i `2026-11-29-current-core-source-key-coverage.md`; radgranskning av de 75 tomma målen finns i `2026-11-28-empty-targets-75-reviewed.md` med API-readback och TM-manifest.
+Kanonisk Home Assistant-TMX validerar med 47 881 poster. HTML-terminologirapporten innehåller **282 termposter**, med kommentar på varje rad. Aktuell fullständig lista och källdrift finns i `2026-11-29-current-core-source-key-coverage.md`; radgranskning av de 75 tomma målen finns i `2026-11-28-empty-targets-75-reviewed.md` med API-readback och TM-manifest.
 
 Den tidigare delta-kön med 3 310 poster är avstämd (2 797 exakta historiska granskningar, 512 följdgranskningar, inga aktiva delta). Det betyder inte att de 203 saknade källnycklarna har importerats. HA Core-arbetet är inte klart.
+
+## Senaste fortsättning · 2026-11-29
+
+### Granskningslucka 46 · 2026-11-29
+
+120 positioner (6158–6277): 48 direkta källmatchningar, 47 live-referenser och 25 historiska nycklar utan direkt källväg. Arton historiska nycklar mappades till elva aktiva nycklar; sju följs upp som historiska. Tjugotvå översättningsvärden sparades och API-återlästes. Referenser 47/47, platshållare 120/120, tomma mål 0, pluraler 0. Tidigare språkrapporter återanvändes för 21 nycklar. `svlang` gav inga skrivregelfel eller anglicismer; Hunspell-termerna uppdaterades och pushades till `codex/ha-core-terms-20261129` (`0ae3ebd`). TMX validerar med **47 881 poster**. Nästa indexposition: **6278**. Core-granskningen är inte klar. Se `2026-11-29-reviewed-core-gap-0046-position-06158-06277.md`, QA, manifest, referens- och aliasunderlag.
 
 ## Historisk batchlogg från äldre käll- och API-snapshot
 
