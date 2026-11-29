@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
-- **Lokal arbetskopia efter batch 81:** 1 681 översatta, 702 fuzzy och 1 024 tomma poster; 962 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 410 poster i 81 batcher; 1 276 nya översättningar. 131 fuzzy-poster har granskats (111 rättades och 20 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 82:** 1 693 översatta, 702 fuzzy och 1 012 tomma poster; 950 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 1 422 poster i 82 batcher; 1 288 nya översättningar. 131 fuzzy-poster har granskats (111 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -87,3 +87,5 @@ Batch 79 fyllde 18 strängar om gradientens blandnings- och färgsättningsfunkt
 Batch 80 fyllde 17 strängar om segmentåtgärder och färgblandning i gradientredigeraren. Den aktuella POT-filen och källkatalogen hämtades på nytt; källkatalogen är identisk med föregående version (3 407 poster; 271 översatta, 834 fuzzy och 2 302 oöversatta på Damned Lies). Platshållar- och markupkontrollen gav 0 avvikelser, `l10n-lint` gav 0 fel och 0 varningar, och Hunspell flaggade inga ord. 968 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
 
 Batch 81 fyllde sex strängar om blandning av ändpunktsfärger, opacitet och gradientredigerarens beteende. POT och aktuell svenska PO hämtades på nytt; källkatalogen är oförändrad (3 407 poster; 271 översatta, 834 fuzzy och 2 302 oöversatta). DocBook-taggen bevarades, strukturkontrollen gav 0 avvikelser och `l10n-lint` gav 0 fel och 0 varningar. Hunspell flaggade endast den korrekta GIMP-sammansättningen `gradientredigeraren`, dokumenterad i `hunspell-undantag-batch-81.md`. 962 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
+
+Batch 82 fyllde tolv texter om ett exempel på gradientredigering. POT, aktuell svenska PO och aktivitetsstatus hämtades på nytt; POT och källkatalog är oförändrade, och Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta. DocBook-taggar, menyetiketter och Skift-tangenten bevarades; strukturkontrollen gav 0 avvikelser och `l10n-lint` gav 0 fel och 0 varningar. Hunspell flaggade versal och gemen form av den etablerade sammansättningen `Gradientredigeraren`, dokumenterad i `hunspell-undantag-batch-82.md`. 950 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
