@@ -963,3 +963,8 @@ Terminologiverifiering av Husqvarna GeoFence ledde till en separat retroaktiv ko
 ### Senaste återgranskning · 2026-11-29
 
 Block **72 617–72 736:** 120/120 aktiva nycklar återgranskade. 103 direkta källtexter och 17 referenser till 16 live-kontrollerade ägare; platshållare matchar 120/120. En iZone-beskrivning rättades till `Minimalt luftflöde`/`Maximalt luftflöde`, sparades och API-återlästes. Se `2026-11-29-reviewed-core-72617-72736.md` och QA/manifest.
+
+
+### Senaste återgranskning · 2026-11-29
+
+Block **72 737–72 856:** 120/120 nycklar revaliderade; 87 direkta källor och 33 referenser till 22 live-kontrollerade ägare. En Velbus-etikett ändrades till `Räknare för {channel_name}`, sparades och API-återlästes. Se `2026-11-29-reviewed-core-72737-72856.md` och QA/manifest.
