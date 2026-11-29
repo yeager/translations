@@ -1088,3 +1088,8 @@ Block **77 177–77 296:** 120/120 kontrollerade mot aktuell Core-källa och TM;
 ### Fortsatt radgranskning · 2026-11-29
 
 Block **77 297–77 416:** 120/120 kontrollerade mot källkod, tidigare rapport, TM och Lokalise. 103 direkta källtexter, 17 referenser (alla live-matchade); 17 ändringar sparade och återlästa samt ett delat referensmål utanför intervallet korrigerat och verifierat. En ägarreferens uppdaterades automatiskt. Tre retroaktiva MQTT-korrigeringar synkades till Lokalise och TMX; två saknar aktuell Core-källväg. Terminologirapporten har 326 kommenterade poster. Nästa ordningslucka: **77 417–77 536**. Se `2026-11-29-reviewed-core-77297-77416.md` och QA/manifest.
+
+
+### Fortsatt radgranskning · 2026-11-29
+
+Block **77 537–77 656:** 120/120 kontrollerade mot Core, Lokalise, tidigare rapporter och TM; 91 källtexter, 29 referenser, 120/120 platshållaruppsättningar. Sju ändringar sparade och återlästa; position 77 539 verifierades på nytt efter retroaktiv MQTT-rättelse. Termrapporten innehåller 333 kommenterade poster. Nästa åtgärd är helindexets dokumentationstäckning. Se `2026-11-29-reviewed-core-77537-77656.md` och QA/manifest.
