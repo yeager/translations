@@ -339,3 +339,19 @@ påfyllningsräknare.
 | doorbell ding event | pling | Ring doorbell event; keep consistent across the current event entity and reviewed archived key. |
 
 
+| cornflower blue | kornblå | Swedish FOSS reviewed color terminology. |
+| crimson | karmosinröd | Swedish FOSS reviewed color terminology. |
+| cyan / aqua (CSS colors) | turkos | The two CSS color names share the same RGB value; FOSS terminology uses Turkos for Cyan. |
+| dark cyan | mörkcyan | Swedish FOSS reviewed color terminology. |
+| khaki | kaki | Swedish FOSS reviewed spelling. |
+| fuchsia | magenta | Fuchsia and magenta are equivalent CSS colors; Swedish FOSS terminology uses Magenta. |
+| lavender blush | lavendelrodnad | Swedish FOSS terminology. |
+| light cyan | ljusturkos | Localized compound consistent with the CSS cyan palette. |
+| lime | limegrön | CSS lime is the bright green (#00FF00), not the fruit. |
+| medium color names | mellan- | Swedish FOSS uses the Swedish prefix mellan- in CSS color labels. |
+| papaya whip | papayavisp | Swedish FOSS color terminology. |
+| rosy brown | rosenbrun | Swedish FOSS color terminology. |
+| floral white | blomvit | Reviewed Inkscape palette. |
+| misty rose | dimrosa | Swedish FOSS color terminology. |
+| pale violet red | blek violettröd | Preserve the violet hue family in the Swedish compound. |
+| powder blue | pulverblå | Swedish FOSS color terminology. |
