@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
-- **Lokal arbetskopia efter batch 56:** 1 294 översatta, 731 fuzzy och 1 382 tomma poster; 1 320 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 023 poster i 56 batcher; 918 nya översättningar. 102 fuzzy-poster granskades (82 rättades och 20 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 57:** 1 310 översatta, 726 fuzzy och 1 371 tomma poster; 1 309 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 1 039 poster i 57 batcher; 929 nya översättningar. 107 fuzzy-poster granskades (87 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -35,3 +35,5 @@ Batch 54 fyllde två strängar och rättade 13 felaktiga fuzzy-översättningar 
 Batch 55 fyllde 16 strängar och rättade fyra fuzzy-översättningar om MyPaint-penslarnas vyer och snabbmeny. TM-raden för penselval beroende på inställningarna rättades. `l10n-lint` gav 0 fel och 0 varningar; markup och platshållare stämmer. Hunspell-undantag för produktnamn och sammansättningar dokumenteras. Ingen GNOME-inskickning.
 
 Batch 56 fyllde 13 strängar och rättade två felaktiga fuzzy-översättningar om lagermasker. `l10n-lint` gav 0 fel och 0 varningar; format, markup och kortkommandon stämmer. Hunspell-undantag för GIMP-termer dokumenteras. Ingen GNOME-inskickning.
+
+Batch 57 fyllde 11 strängar och rättade fem felaktiga fuzzy-översättningar om lagermasksexemplet och lagerdialogen. `l10n-lint` gav 0 fel och 0 varningar; format och markup stämmer. Hunspell-undantag dokumenteras. Ingen GNOME-inskickning.
