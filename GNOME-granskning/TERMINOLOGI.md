@@ -1017,3 +1017,13 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | select all | markera alla | Menyobjekt under menyn *Markera*. |
 | backreference (regular expression) | bakåtreferens (reguljärt uttryck) | Exempelsträngen `\number` är kodsyntax och ska stå kvar exakt. |
 | tilde | tilde (~) | Filnamnssuffix som markerar en säkerhetskopia. |
+
+## GNOME Sudoku — Sudoku
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| earmark (Sudoku) | kandidatanteckning | En liten möjlig siffra antecknad i en ruta; använd pluralen *kandidatanteckningar*. |
+| Earmark Mode | anteckningsläge | Läget där spelaren matar in kandidatanteckningar. |
+| Earmark Picker | kandidatväljare | Väljaren för möjliga kandidatvärden i en ruta. |
+| Highlighter (Sudoku) | markering / markeringar | Funktionen markerar rad, block och likadana siffror; det är inte en penna. |
+| X-Wing | X-Wing | Namn på en Sudoku-teknik; behåll egennamnet. |
