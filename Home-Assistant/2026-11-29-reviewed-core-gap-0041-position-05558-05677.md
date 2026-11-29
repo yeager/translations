@@ -8,7 +8,7 @@ Samtliga 120 poster radgranskades. 45 matchar direkt aktuell Core-källa och 54 
 
 ## Sparade ändringar
 
-21 ändrade textvärden sparades i Lokalise och lästes tillbaka via API. Dessutom rättades den aktiva Overkiz-statusen `Tilt` från `Lutning` till `Vinklad`; statusalternativen blir `Stängd`, `Öppen` och `Vinklad`. De fem gamla aliasen finns inte som dubbla TMX-rader; aktuell nyckel används. Fyra aliasvärden matchade redan aktiva mål.
+21 ändrade textvärden sparades i Lokalise och lästes tillbaka via API. Dessutom uppdaterades det aktiva Overkiz-värdet och två delade Generic-referenser efter ägarändringarna; totalt 24 Lokalise-värden synkades i batchen. Dessutom rättades den aktiva Overkiz-statusen `Tilt` från `Lutning` till `Vinklad`; statusalternativen blir `Stängd`, `Öppen` och `Vinklad`. De fem gamla aliasen finns inte som dubbla TMX-rader; aktuell nyckel används. Fyra aliasvärden matchade redan aktiva mål.
 
 Ändringar i Lokalise:
 
@@ -94,3 +94,6 @@ svlang rapporterade inga skrivregel- eller anglicismträffar för förslagen. Hu
 - Radvis manifest: `2026-11-29-reviewed-core-gap-0041-position-05558-05677-manifest.json`
 - TMX-uppdateringar: `2026-11-29-reviewed-core-gap-0041-position-05558-05677-tmx.json`
 - TMX kanonisk, validerad: 47 384 poster (47 151 med Lokalise-ID).
+
+
+Lokalises API tillät inte ändring av `is_reviewed` (HTTP 403); granskningsflaggan är separat från skrivbehörigheten för text.
