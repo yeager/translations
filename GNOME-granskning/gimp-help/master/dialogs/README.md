@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
-- **Lokal arbetskopia efter batch 119:** 2 465 översatta, 636 fuzzy och 306 tomma poster; 244 synliga strängar och 62 tomma `@@image`-metadata återstår.
-- **Radgranskat hittills:** 2 196 poster i 119 batcher; 1 936 nya översättningar och 71 befintliga översättningar rättade. 198 fuzzy-poster har granskats (193 rättades och 5 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 120:** 2 487 översatta, 614 fuzzy och 306 tomma poster; 244 synliga strängar och 62 tomma `@@image`-metadata återstår.
+- **Radgranskat hittills:** 2 218 poster i 120 batcher; 1 936 nya översättningar och 93 befintliga översättningar rättade. 220 fuzzy-poster har granskats (215 rättades och 5 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-29.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -190,3 +190,6 @@ Batch 118 rättade nio fuzzy-strängar i dialogrute-, bild- och rutnätsinställ
 
 
 Batch 119 löste den tidigare osäkra fuzzy-strängen `Check size` efter kontroll av GIMP-källkoden i `src/dialogs/prefs-display.xml`: inställningen gäller storleken på rutorna i transparensmönstret. Översättningen `Rutstorlek` stöds av GNOME-TM. Källutdraget sparas i `source/prefs-display.xml`. `l10n-lint`: 0 fel/varningar; Hunspell-undantaget för den korrekta sammansättningen dokumenteras i `hunspell-undantag-batch-119.md`. 244 synliga oöversatta strängar återstår; 62 `@@image`-metadata är icke-översättbara. Ingen inskickning.
+
+
+Batch 120 rättade 22 fuzzy-strängar efter kontroll av XML-källkoden för gränssnitts-, rutnäts-, färghanterings- och rityteinställningar. `l10n-lint`: 0 fel och en dokumenterad varning eftersom den korrekta menystigen är Visa > Visa rutnät. Hunspell flaggade endast fyra giltiga termer eller böjningar; de dokumenteras i `hunspell-undantag-batch-120.md`. 244 synliga oöversatta strängar återstår; 62 `@@image`-metadata är icke-översättbara. Ingen inskickning.
