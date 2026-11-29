@@ -211,3 +211,4 @@ Batch 125 rättade sju fuzzy-strängar i Palettredigerarens knapphjälp och snab
 
 
 Batch 126 rättade 15 fuzzy-strängar i dialogerna Öppna bild och Navigering efter kontroll av XML-källkoden. L10n-lint: 0 fel/varningar. Hunspell flaggade bara `dockningsbar`, dokumenterat i batch 121. 244 synliga oöversatta strängar återstår; 62 `@@image`-metadata är icke-översättbara. Ingen inskickning.
+Batch 127 rättade 21 fuzzy-strängar i lagerdialogen. Alla strängar kontrollerades mot `layer-dialog.xml` och `new-layer.xml`; länktexterna följer GIMP:s UI-etiketter och inga källord utelämnades. `l10n-lint`: 0 fel/varningar; markup och platshållare: 0 avvikelser. Hunspell flaggade endast den etablerade GIMP-termen `Toningsrymd`, dokumenterad i `hunspell-undantag-batch-127.md`. 244 synliga oöversatta strängar återstår och 62 icke-översättbara `@@image`-poster lämnas tomma. Ingen GNOME-inskickning.
