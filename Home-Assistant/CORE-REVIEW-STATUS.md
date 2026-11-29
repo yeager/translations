@@ -1218,3 +1218,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 59 · 2026-11-29
 
 120 positioner (7718–7837): 56 direkta källmatchningar, 48 vanliga live-referenser, fyra nycklar med extra kolon som verifierats mot kanoniska källvägar samt åtta äldre Shelly-alias som synkats mot aktiva källägare. Fyra historiska rader saknar aktiv motsvarighet. 11 ändringar sparades och API-återlästes; referenser 51/51, platshållare 120/120, tomma mål 0. Fyra alarmtermer återanvände tidigare fullgranskning. TMX validerar med 48 773 poster. Nästa position 7838. Se `2026-11-29-reviewed-core-gap-0059-position-07718-07837.md`.
+
+### Granskningslucka 60 · 2026-11-29
+
+120 positioner (7838–7957): 56 direkta källmatchningar, 63 live-referenser och en äldre standby-nyckel som matchar gemensam aktiv ägare. 7 ändringar sparades och API-återlästes; referenser 63/63, platshållare 120/120, tomma mål 0. En tidigare fullgranskad rad återanvändes. TMX validerar med 48 828 poster. Nästa position 7958. Se `2026-11-29-reviewed-core-gap-0060-position-07838-07957.md`.
