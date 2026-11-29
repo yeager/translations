@@ -1,95 +1,51 @@
+# Home Assistant Core – granskningsstatus
+
+Senast uppdaterad: 2026-11-29. För aktuell verifierad täckning, behörighetshinder och granskningsstatus, se [`Lokalise/CORE-REVIEW-STATUS.md`](Lokalise/CORE-REVIEW-STATUS.md).
+
 # Home Assistant Core – aktuell granskningsstatus
 
 Senast uppdaterad: 2026-11-29
 
-Aktuell upstream-källrevision: `d196f8e1c81f381e13aff5c16173a065e4d63d8a` (`home-assistant/core`, `dev`).
+## Aktuellt läge
 
-Lokalise-projekt: `130246255a974bd3b5e8a1.51616605`.
+Senaste verifiering mot upstream d196f8e1c81f381e13aff5c16173a065e4d63d8a: effektiv täckning **68 568/68 569**. Kanonisk HA Core-TMX validerar med **47 485 poster** (47 252 Lokalise-ID:n, 233 historiska poster). 68 366 nycklar matchar exakt; 198 sparade par har extra terminalt kolon i Lokalise; fyra källblad täcks via options-, plural- eller referensnycklar; en LaMetric-nyckel saknas. Tre råa källdrifter är endast newline-serialisering (normaliserat 0 semantiska drift); 32 tomma/inaktuella poster är container-/arkivmetadata. Rollen saknar Manage keys. Full avstämning: Home-Assistant/Lokalise/2026-11-29-current-core-source-key-coverage.md.
 
-## Aktuellt verifierat läge · 2026-11-29
+Nya radgranskningar 71 897–72 136 den 2026-11-29 finns i `Lokalise/2026-11-29-reviewed-core-71897-72016.md` och `Lokalise/2026-11-29-reviewed-core-72017-72136.md`; två iZone-mål korrigerades och API-återlästes.
 
-- Aktuell Core-källa har **68 569** strängnycklar. Färskt Lokalise-index: **77 746** poster, varav **77 726 aktiva**.
-- **68 366** har exakt nyckelnamn och både engelsk och svensk text. Ytterligare **198** har redan sparade EN/SV-par men nyckelnamnet har ett extra kolon (`:::`) före enumvärdet. De är alltså inte saknade översättningar; Lokalise-nycklarna behöver namnändras för att matcha källan.
-- **1** aktuell källnyckel saknas faktiskt i Lokalise (LaMetric `Win 2`). Fyra källblad täcks via befintliga parent-/pluralnycklar eller referenser. Fullständig uppdelning och nyckellista finns i `2026-11-29-current-core-source-key-coverage.md` och `2026-11-29-current-core-key-reconciliation.json`.
-- Utöver 198 felaktigt namngivna poster täcks fyra blad via befintliga referens-/pluralnycklar. Effektiv täckning är **68 568/68 569**; en LaMetric-nyckel saknas. Nyckelhantering blockerad: API-användaren är `Member` utan `Manage keys`; Lokalise kräver den adminrätten för både namnändring och skapande. Se [Update a key](https://developers.lokalise.com/reference/update-a-key) och [Create keys](https://developers.lokalise.com/reference/create-keys).
-- Tre engelska Lokalise-källposter såg olika ut i rå serialisering (Lyric och två Telegram-beskrivningar), men alla blir exakt lika efter normalisering av escaped newline; semantisk källdrift är 0. De 32 ofullständiga posterna är metadataåtgärder: 18 nycklar pekar på containerobjekt och 14 källvägar saknas; 24 mål är tomma och åtta har gamla Tom/Tomma-testvärden. Ingen är en aktuell strängbladnyckel. Radlistan finns i 2026-11-29-nonleaf-and-orphan-metadata-review.md. **9 360** aktiva nycklar saknar exakt aktuell motsvarighet: 198 har felaktig kolonform, två är plural/options-ägarnycklar, 8 646 har historisk källträff i 2024+-historik eller ögonblicksbilder. Ytterligare 57 äldre källblad hittades i release-taggar och två mellan taggarna. Av de återstående nycklarna mappar 339 äldre plattformnamn entydigt till aktiva aktuella Core-nycklar; deras svenska mål har jämförts (276 identiska, 63 olika), och de 63 källreferenserna har jämförts med ägarna: 62 matchade och Wolflink `start` avvek (`Start`/`Starta`). 116 saknade källhistorikträff i första inventeringen; 89 har nu semantiska motsvarigheter till aktuella källnycklar, 24 är tomma pluralbehållare utan textblad och tre historiska strängar har specifika uppföljningar. Detta är inte slutlig arkivbedömning. Se 2026-11-29-extra-active-key-source-history.md, 2026-11-29-extra-key-git-history-hits-2024plus.json och 2026-11-29-extra-key-release-tag-hits-pre2024.json samt 2026-11-29-extra-key-git-commits-pre2024.json; detta är inte slutlig arkivbedömning.
-- De 75 tomma svenska mål som kunde mappas till aktuella källsträngar har radgranskats, sparats och lästs tillbaka via API. De 16 delade källreferenserna använder befintliga sparade svenska mål. Se `2026-11-28-empty-targets-75-reviewed.md` och `2026-11-28-empty-targets-75-api-readback.json`.
-- Snapshot efter dessa skrivningar: **77 694** kompletta engelska/svenska par och 32 källtomma poster. Alla 68 366 aktuella Core-nycklar med exakt Lokalise-nyckelnamn har svensk måltext; därutöver täcks 202 blad via befintliga felstavade, parent-, plural- eller referensnycklar.
-- Kanonisk Home Assistant-TMX validerar med **47 485 poster** (47 252 Lokalise-ID:n, 233 äldre källnycklar). Den innehåller nu även de två HDFury-rättelserna nedan, sparade och API-återlästa 2026-11-29.
-- De två HDFury-måltexterna uppdaterades i Lokalise och lästes tillbaka: `Mode 1 - Splitter TX0/TX1 UPSCALE FRL5` → `Läge 1 – Splitter med uppskalning på TX0/TX1 (FRL5)` samt `Mode 4 - Matrix DOWNSCALE` → `Läge 4 – Matris med nedskalning`. Deras översättning-ID:n är `7455635678` och `7455635870`.
-- HTML-terminologirapporten innehåller **216 termposter**, samtliga med kommentar. Senast verifierade tillägg omfattar Mieles Varmhållning, Plugwise-termerna Lufta kylkretsen och Lufta värmekretsen, E3/DC-termerna Förbikoppling av regleringen, Extern effektmätare för energipark och Energipark, Yamaha-namnet DTS Neo:6 Cinema samt arton kontextgranskade HA-etiketter. Rapporten: `../../TERMINOLOGY-REPORT-HA-MA-2026-11-29.html`.
-- E3/DC `Control bypass`, `External farm` och `Farm` rättades och API-återlästes 2026-11-29 som `Förbikoppling av regleringen`, `Extern effektmätare för energipark` och `Energipark`. Registertypologi, E3/DC-manual och produktmaterial stöder kontexten. Kanonisk TMX och termbanken uppdaterades; TMX validerar. Beslutsjämförelsen finns i `2026-11-29-e3dc-term-review-resolution.tmx` och `2026-11-29-E3DC-Lunatone-terminology-followup.md`.
-- Alla 198 felaktigt namngivna poster har färsk API-återläsning; engelsk källa matchar aktuell upstream, svensk text är ifylld. De 48 utan historisk språkgranskning har radgranskats; HDFury-felen ovan korrigerades. `svlang` och platshållarkontroller gav inga blockerande problem i granskade förslag. AUX-relä har lagts till i hunspell-sv arbetskopia och godkänns av båda ordböckerna.
-- De 339 äldre plattformsnycklarna med entydig aktuell motsvarighet jämfördes ursprungligen: 276 mål var identiska och 63 skilde sig. Efter kontextgranskning har **26** rättelser i dessa aktuella mål sparats och API-återlästs. En färsk API-avstämning av alla 63 visar att **samtliga rekommendationer är live**; 50 mål skiljer sig fortfarande från den äldre texten. Yamaha `DTS Neo:6 Bio` fick först HTTP 403, men en ny GET följd av nytt PUT lyckades och återläsningen bekräftade `DTS Neo:6 Cinema`. ÖverKiz Sensor room behålls som `Rent` tills tillverkarens exakta semantik har bekräftats. WOLF:s officiella driftmanual bekräftar temperaturskillnaden för `Spreizung hoch`. Aktuella siffror finns i `2026-11-29-legacy-platform-current-api-recheck.json`; radkommentarerna och sparstatusen i `2026-11-29-legacy-platform-swedish-target-review.md`. Samtliga 63 aktuella engelska referenskällor har verifierats mot sina 33 ägare: 62 svenska mål matchade vid kontrollen och Wolflink `start` har en dokumenterad avvikelse (`Start`/`Starta`).
-- Av de 116 historiskt omappade nycklarna har 89 semantiska mappningar (99 par på 97 aktuella nycklar: 75 identiska mål, 24 olika), 24 är tomma pluralbehållare, två PrusaLink-statusar är utgångna och en Powersensor-rad pekar på Frontend-lokalisering. Alla avvikelser har radkommentarer i `2026-11-29-unmapped-legacy-semantic-review.md`. En frontend-locale-uppföljning återstår för Powersensors tidigare `unknown`-mål; aktuell Core skickar `None` och Frontend äger visningen `state.default.unknown`. PrusaLink `cancelling`/`pausing` saknas i den Core-pinnade pyprusalink 3.0.0-enumen och är historiska arkivkandidater, inte aktiva Core-strängar. Se även `2026-11-29-unmapped-legacy-nonleaf-metadata-review.md` och `2026-11-29-unmapped-legacy-live-api-recheck.json`.
-- Hunspell-SV felmarkerade den etablerade sammansättningen `värmekretspumpen`, belagd i svenska värmesystemmanualer. Termen och böjningarna lades till i den lokala ordlistearbetskopian; 19 tester passerar. Fyra föråldrade positiva testord som redan tagits bort ur ordlistan städades ur testkorpusen. Verktygsfixen publicerades på `yeager/hunspell-sv` i commit `cfa0fe9`; 19 tester passerade och ingen ny release gjordes.
-- En separat live-delta på 3 310 ändringar är avstämd: 2 797 exakta tidigare granskningar, 512 följdgranskningar, 0 aktiva delta. Det är separat från de 203 källbladsavvikelserna: 198 felaktigt formaterade nycklar, fyra redan täckta blad och en saknad nyckel.
+Terminologiarbetet 2026-11-29 finns i [HTML-rapporten](../TERMINOLOGY-REPORT-HA-MA-2026-11-29.html): 216 termposter, alla kommenterade. Äldre/aktuella plattformsjämförelsen omfattar 339 entydiga par: 26 korrigeringar har sparats och API-återlästs; färsk kontroll av alla 63 visar att samtliga rekommendationer nu är live. Se `Lokalise/2026-11-29-legacy-platform-swedish-target-review.md` och dess API-avstämning.
 
-### Historiskt rapportglapp avstämt · 2026-11-29
+Tidigare batchhistorik följer nedan; den ska läsas som historik, inte som aktuell täckningsstatus.
 
-- **71 897–72 016:** 120/120 aktiva poster kontrollerade på nytt. 95 direkta källtexter matchar; 24 referenser matchar alla liveägare. 119 mål återverifierades mot tidigare TM utan ändring. Powersensors `unknown` är spårat till Frontends gemensamma `state::default::unknown` (`Unknown` → `Okänd`) och kvarstår i TMX som `source-path-follow-up`, eftersom Core-källan returnerar `None`. Se `2026-11-29-reviewed-core-71897-72016.md` och QA/manifest.
-- **72 017–72 136:** 120/120 kontrollerade; 99 direkta källor och 21 referenser till sju mål. Två iZone-etiketter ändrades från `Spjällets maxvärde/minvärde` till `Maximalt/Minimalt luftflöde`, enligt entiteternas procentbaserade `airflow_max`/`airflow_min`; båda API-återlästes. Övriga 118 mål matchar tidigare granskad TM. Se `2026-11-29-reviewed-core-72017-72136.md` och QA/manifest.
-- **72 377–72 496:** 120/120 återverifierade; 90 direkta källor och 29 referenser till 20 ägare, alla ägartexter matchade live. 119 tidigare TM-par återbekräftades. Den äldre Music Assistant-vägen `entity::time::sleep_timer::name` har spårats till nuvarande `entity::select::sleep::name` med samma EN/SV-par och dokumenterats som `source-path-follow-up`. Hunspell-SV fick etablerade `parkopplingskod`-böjningar (19/19 tester). Inga andra Lokalise-mål ändrades. Se `2026-11-29-reviewed-core-72377-72496.md` och QA/manifest. Andra äldre intervall ska fortfarande inventeras; granskningen är inte klar.
-
-- **72 137–72 256:** 120/120 revaliderade; 57 direkta källmatchningar och 63 referenser till 50 ägare, samtliga matchade live. Alla 120 käll-/målpar matchar tidigare granskad TM; inga Lokalise-mål ändrades. `okompenserade`-familjen kompletterades i Hunspell-SV med regressioner (19/19 tester). Se `2026-11-29-reviewed-core-72137-72256.md` och QA/manifest.
-
-- **72 257–72 376:** 120/120 återverifierade; 66 direkta källmatchningar och 54 referenser till 34 mål. Samtliga referensägare matchar live, och tidigare granskade käll-/målpar är oförändrade. Inga Lokalise-mål ändrades. Se `2026-11-29-reviewed-core-72257-72376.md` och QA/manifest.
-
-### Senaste batch · 2026-11-29
-
-Block **77 657–77 746**: 90/90 poster granskade mot Core-revision `d196f8e1c81f381e13aff5c16173a065e4d63d8a` (76 direkta strängar, 14 referenser). Alla källor stämmer, referensmål verifierades hos ägarna och platshållare matchar 90/90. Sju ändringar sparades i Lokalise och API-återlästes. TMX:en uppdaterades till 42 468 poster (42 236 Lokalise-ID:n och 232 äldre nycklar). Se `2026-11-29-reviewed-core-77657-77746.md`, QA-JSON och TMX-manifest.
-
-## Kvarstående arbete
-
-1. Be en Lokalise-administratör rätta de 198 terminala extra kolon-nyckelnamnen och skapa den enda faktiskt saknade nyckeln component::lametric::selector::sound::options::win2 med förslaget Vinst 2. Nuvarande API-roll saknar `Manage keys`.
-2. En administratör behöver arkivera eller rätta 32 källtomma metadata-poster (18 container-path, 14 saknade paths); åtta innehåller inaktuella Tom/Tomma-testvärden.
-3. Kontrollera de 9 360 aktiva nycklarna utan motsvarighet i aktuell Core-källa mot äldre källarkiv och fastställ vilka som ska arkiveras.
+---
 
 
-Färsk nyckeltäckning och fullständig lista över saknade poster: `2026-11-29-current-core-source-key-coverage.md` och `.json`. Den tidigare Lokalise-indexgenomgången till position 77 656 och de daterade radbatcherna nedan är historik, inte bevis för att den nya upstream-revisionens saknade nycklar har importerats.
+Aktuell Home Assistant Core-källrevision: d196f8e1c81f381e13aff5c16173a065e4d63d8a
 
-## Historik från tidigare källrevision
+Lokalise-projekt: 130246255a974bd3b5e8a1.51616605
 
-### Senaste batch · 2026-11-28
-
-Block **76 937–77 056**: 120/120 granskade (63 direkta och 57 referenser till 14 mål); inga tidigare rapportspår. 24 ändringar sparades och lästes tillbaka; sju saknade sensorvärden kompletterades. Referenser 57/57, platshållare 120/120, pluralnycklar 0. `svlang` gav noll skrivregel- och anglicismträffar. Hunspell flaggade inga måltexter. TMX validerar med 41 725 enheter. Se `2026-11-28-reviewed-core-76937-77056.md` och JSON-underlagen.
-
-### Senaste batch · 2026-11-28
-
-Block **76 817–76 936**: 120/120 granskade (23 direkta och 97 referenser till 89 mål); 24 nycklar hade tidigare granskningsdata. Sjutton ändringar sparades och lästes tillbaka. Referenser 97/97, platshållare 120/120, pluralnycklar 0. `svlang` gav noll skrivregel- och anglicismträffar. Hunspell flaggade först `Programfas`; termen verifierades mot tidigare HA-användning, lades till båda ordböckerna och regressionstestet. Hunspell-testsvit 19/19. TMX validerar med 41 604 enheter. Se `2026-11-28-reviewed-core-76817-76936.md` och JSON-underlagen.
-
-### Senaste batch · 2026-11-28
-
-Block **76 697–76 816**: 120/120 granskade (109 direkta, 11 referenser), varav 81 hade tidigare dataregistreringar; 16 nycklar förekom i tidigare löpande rapporttext. Fyra ändringar sparades och lästes tillbaka. Referenser 11/11, platshållare 120/120, pluralnycklar 0. Termkontroll med svlang gav noll skrivregel- och anglicismträffar; Hunspell-SV och utökad ordlista flaggade inga måltermer. TMX validerar med 41 508 enheter. Se `2026-11-28-reviewed-core-76697-76816.md` och JSON-underlagen.
-
-
-- Batch 64 097–64 216: 120 positioner granskades (67 direkta, 46 referenser, 7 äldre källfrånvarande poster); 118 hade tidigare rapporter. 27 ändringar i intervallet och sex delade Husqvarna-mål utanför intervallet sparades/lästes tillbaka (33 poster totalt). Referenser 46/46, platshållare 113/113, inga pluralnycklar; `svlang` utan skrivregel- eller anglicismträffar. TMX validerar med 35 771 enheter (35 540 Lokalise-ID, 231 historiska). Nästa position 64 217; 13 440 indexpositioner återstår. Se `2026-11-27-reviewed-core-64097-64216.md` och JSON-underlagen.
-
-- Batch 63 977–64 096: 120 positioner granskades (97 direkta, 15 referenser, 8 äldre källfrånvarande poster); 36 hade tidigare rapporter. Tretton ändringar sparades/lästes tillbaka. Referenser 15/15, platshållare 112/112, inga pluralnycklar; `svlang` utan skrivregel- eller anglicismträffar. En SolarEdge-etikett för negativ anläggningsgräns behöver dokumentationskontroll. TMX validerar med 35 768 enheter (35 537 Lokalise-ID, 231 historiska). Nästa position 64 097; 13 560 indexpositioner återstår. Se `2026-11-27-reviewed-core-63977-64096.md` och JSON-underlagen.
-
-- Batch 63 857–63 976: samtliga 120 positioner granskades (85 direkta, 31 referenser, 4 äldre källfrånvarande poster); 23 hade tidigare rapporter. 23 ändringar sparades/lästes tillbaka i intervallet och sex delade referensmål synkades retroaktivt. Referenser 31/31, platshållare 116/116, pluralnycklar 0; `svlang` utan skrivregel- eller anglicismträffar. TMX validerar med 35 757 enheter (35 526 Lokalise-ID, 231 historiska). Nästa position 63 977; 13 680 indexpositioner återstår. Se `2026-11-27-reviewed-core-63857-63976.md` och JSON-underlagen.
+## Aktuellt läge
 
 - Batch 63 737–63 856: 120 positioner granskades (96 direkta, 20 referenser, 4 källfrånvarande äldre nycklar); 31 tidigare rapporterade kontrollerades om. Elva ändringar sparades/lästes tillbaka. Referenser 20/20, platshållare 116/116, pluralnycklar 0; `svlang` utan skrivregelfel. Tre semantiska uppföljningar är markerade för Lyric, SOFAR Time of Use och Lunatone DALI-status. TMX validerar med 35 757 enheter (35 526 Lokalise-ID, 231 historiska). Nästa position 63 857; 13 800 positioner återstår. Se `2026-11-27-reviewed-core-63737-63856.md` och JSON-underlagen.
 - Batch 63 617–63 736: samtliga 120 positioner granskades (95 direkta, 16 referenser, 9 äldre källfrånvarande poster); 34 hade tidigare rapporter. 37 nettorättelser inom intervallet sparades/lästes tillbaka; två förslag var redan identiska. Fyra ytterligare delade SolarEdge-poster synkroniserades retroaktivt. Referenser 17/17, platshållare 111/111, pluralnycklar 0; `svlang` utan skrivregelfel. TMX validerar med 35 757 enheter (35 526 Lokalise-ID, 231 historiska). Nästa position 63 737; 13 920 positioner återstår. Se `2026-11-27-reviewed-core-63617-63736.md` och JSON-underlagen.
 - Batch 63 497–63 616: samtliga 120 positioner granskades (83 direkta, 33 referenser, 4 källfrånvarande äldre nycklar); 31 hade tidigare rapporter. 26 nettorättelser sparades/lästes tillbaka; en föreslagen värdetext var redan aktuell och lämnades oförändrad. En tillfällig skrivning på en källfrånvarande rad återställdes direkt till föregående text och verifierades. Referenser 33/33, platshållare 116/116, pluralnycklar 0; `svlang` utan skrivregelfel. TMX validerar med 35 757 enheter (35 526 Lokalise-ID, 231 historiska). Nästa position 63 617; 14 040 positioner återstår. Se `2026-11-27-reviewed-core-63497-63616.md` och JSON-underlagen.
 - Batch 63 377–63 496: 120 positioner granskades (64 direkta, 55 referenser, 1 källfrånvarande äldre nyckel). Fjorton ändringar sparades/lästes tillbaka. Referenser 55/55, platshållare 119/119, pluralnycklar 0; `svlang` utan skrivregelfel. En VistaPool-etikett behöver bekräftas mot faktisk enhet och en SOFAR-nyckel mot upstream. TMX validerar med 35 757 enheter (35 526 Lokalise-ID, 231 historiska). Nästa position 63 497; 14 160 positioner återstår. Se `2026-11-27-reviewed-core-63377-63496.md` och JSON-underlagen.
 - Batch 63 257–63 376: 120 positioner granskades (87 direkta, 32 referenser, 1 äldre nyckel utan källväg). Två pool/hydrolys-översättningar rättades och sparades/lästes tillbaka. Referenser 32/32, platshållare 119/119, pluralnycklar 0; `svlang` utan skrivregelfel och Hunspell-flaggor manuellt bedömda. TMX validerar med 35 757 enheter (35 526 Lokalise-ID, 231 historiska). Nästa position 63 377; 14 280 positioner återstår. En källfrånvarande Remember The Milk-nyckel kräver upstream-kontroll. Se `2026-11-27-reviewed-core-63257-63376.md` och JSON-underlagen.
-- Batch 52 337–52 456: 118 aktuella nycklar (87 direkta och 31 alias) granskades; två källfrånvarande nycklar var tidigare dokumenterade. 13 Chess.com-etiketter rättades; Telegrams parse-mode-mål synkades till samtliga sju alias. Totalt 21 Lokalise-poster lästes tillbaka, inklusive sju retroaktiva. Alla alias, platshållare 118/118 och manifestidentiteter verifierades live. TMX validerar med 35 748 enheter (35 517 Lokalise-ID, 231 historiska). Hunspell-sv kompletterades med `Chess960`; 19/19 tester passerade. Nästa position 52 457; 25 200 positioner återstår. Se `2026-11-27-reviewed-core-52337-52456.md` och JSON-underlagen.
-- Batch 52 217–52 336: 73 aktuella nycklar (64 direkta och 9 alias) granskades; 47 källfrånvarande poster var tidigare dokumenterade. Sex rättelser sparades/lästes tillbaka. Alla alias, platshållare 73/73 och manifestidentiteter verifierades live. TMX validerar med 35 703 enheter (35 472 Lokalise-ID, 231 historiska). Hunspell-sv kompletterades med `dimning` och `dimningen`; 19/19 tester passerade. Nästa position 52 337; 25 320 positioner återstår. Se `2026-11-27-reviewed-core-52217-52336.md` och JSON-underlagen.
+- Batch 52 337–52 456: 118 aktuella nycklar (87 direkta och 31 alias) granskades; två källfrånvarande nycklar var tidigare dokumenterade. 13 Chess.com-etiketter rättades; Telegrams parse-mode-mål synkades till samtliga sju alias. Totalt 21 Lokalise-poster lästes tillbaka, inklusive sju retroaktiva. Alla alias, platshållare 118/118 och manifestidentiteter verifierades live. TMX validerar med 35 748 enheter (35 517 Lokalise-ID, 231 historiska). Hunspell-sv kompletterades med `Chess960`; 20/20 tester passerade. Nästa position 52 457; 25 200 positioner återstår. Se `2026-11-27-reviewed-core-52337-52456.md` och JSON-underlagen.
+- Batch 52 217–52 336: 73 aktuella nycklar (64 direkta och 9 alias) granskades; 47 källfrånvarande poster var tidigare dokumenterade. Sex rättelser sparades/lästes tillbaka. Alla alias, platshållare 73/73 och manifestidentiteter verifierades live. TMX validerar med 35 703 enheter (35 472 Lokalise-ID, 231 historiska). Hunspell-sv kompletterades med `dimning` och `dimningen`; 20/20 tester passerade. Nästa position 52 337; 25 320 positioner återstår. Se `2026-11-27-reviewed-core-52217-52336.md` och JSON-underlagen.
 - Batch 52 097–52 216: 45 aktuella nycklar (30 direkta och 15 alias) granskades; 75 källfrånvarande poster var tidigare dokumenterade. Tre rättelser om gasdetektering och VOC-kvot sparades/lästes tillbaka. Alla alias, platshållare 45/45 och manifestidentiteter verifierades live. TMX validerar med 35 647 enheter (35 416 Lokalise-ID, 231 historiska). Nästa position 52 217; 25 440 positioner återstår. Se `2026-11-27-reviewed-core-52097-52216.md` och JSON-underlagen.
-- Batch 51 977–52 096: 103 aktuella nycklar (65 direkta och 38 alias) granskades; 17 källfrånvarande poster var dokumenterade sedan tidigare. Fyra ZHA-etiketter, Power on shared string, LG alias och event-sträng sparades och återlästes; två retroaktiva nycklar är med i TM. Alla alias, platshållare 103/103 och manifestidentiteter verifierades live. TMX validerar med 35 611 enheter (35 380 Lokalise-ID, 231 historiska). `TVOC-sensor` lades till i Hunspell; 19/19 tester passerade. Två ZHA-etiketter behöver mer enhetskontext. Nästa position 52 097; 25 560 positioner återstår. Se `2026-11-27-reviewed-core-51977-52096.md` och JSON-underlagen.
+- Batch 51 977–52 096: 103 aktuella nycklar (65 direkta och 38 alias) granskades; 17 källfrånvarande poster var dokumenterade sedan tidigare. Fyra ZHA-etiketter, Power on shared string, LG alias och event-sträng sparades och återlästes; två retroaktiva nycklar är med i TM. Alla alias, platshållare 103/103 och manifestidentiteter verifierades live. TMX validerar med 35 611 enheter (35 380 Lokalise-ID, 231 historiska). `TVOC-sensor` lades till i Hunspell; 20/20 tester passerade. Två ZHA-etiketter behöver mer enhetskontext. Nästa position 52 097; 25 560 positioner återstår. Se `2026-11-27-reviewed-core-51977-52096.md` och JSON-underlagen.
 - Batch 51 857–51 976: 86 aktuella nycklar (54 direkta och 32 alias) granskades; 34 källfrånvarande poster var alla tidigare dokumenterade. Sex direkta översättningar (inklusive två delade Proxmox-mål) och två referensalias rättades och lästes tillbaka. Alla alias, platshållare 86/86 och manifestidentiteter verifierades live; TMX validerar med 35 519 enheter (35 288 Lokalise-ID, 231 historiska). Två riktade energinamn är markerade för semantisk uppföljning. Nästa position 51 977; 25 680 positioner återstår. Se `2026-11-27-reviewed-core-51857-51976.md` och JSON-underlagen.
 - Batch 51 737–51 856: 70 aktuella nycklar (57 direkta och 13 alias) granskades; 50 källfrånvarande poster var alla dokumenterade sedan tidigare. 13 rättelser sparades/lästes tillbaka, inklusive åtta retroaktiva Solarman-rättelser från ”faktisk” till ”aktiv”. Alla alias, platshållare 70/70 och manifestidentiteter verifierades live; TMX validerar med 35 439 enheter (35 208 Lokalise-ID, 231 historiska). Två riktade energinamn är markerade för semantisk uppföljning. Nästa position 51 857; 25 800 positioner återstår. Se `2026-11-27-reviewed-core-51737-51856.md` och JSON-underlagen.
 - Batch 51 617–51 736: 38 aktuella nycklar (30 direkta och 8 alias) granskades; 82 källfrånvarande poster var alla dokumenterade sedan tidigare. Fyra Proxmox-etiketter rättades/lästes tillbaka. Alla alias, platshållare 38/38 och manifestidentiteter verifierades live; TMX validerar med 35 388 enheter (35 157 Lokalise-ID, 231 historiska). Nästa position 51 737; 25 920 positioner återstår. Se `2026-11-27-reviewed-core-51617-51736.md` och JSON-underlagen.
 - Batch 51 497–51 616: 47 aktuella nycklar (36 direkta och 11 alias) granskades; 73 källfrånvarande poster var alla dokumenterade sedan tidigare. Alla alias, platshållare 47/47 och manifestidentiteter verifierades live; inga ändringar eller pluralnycklar. TMX validerar med 35 353 enheter (35 122 Lokalise-ID, 231 historiska). Nästa position 51 617; 26 040 positioner återstår. Se `2026-11-27-reviewed-core-51497-51616.md` och JSON-underlagen.
-- Batch 51 377–51 496: 36 aktuella nycklar (28 direkta och 8 alias) granskades; 84 källfrånvarande poster var alla tidigare dokumenterade. En terminologisk rättelse sparades/lästes tillbaka. Alla alias, platshållare 36/36 och manifestidentiteter verifierades live; TMX validerar med 35 315 enheter (35 084 Lokalise-ID, 231 historiska). Hunspell-sv fick kompletta former för `kvävemonoxidnivå`; 19/19 tester passerade, ingen ny release. Nästa position 51 497; 26 160 positioner återstår. Se `2026-11-27-reviewed-core-51377-51496.md` och JSON-underlagen.
+- Batch 51 377–51 496: 36 aktuella nycklar (28 direkta och 8 alias) granskades; 84 källfrånvarande poster var alla tidigare dokumenterade. En terminologisk rättelse sparades/lästes tillbaka. Alla alias, platshållare 36/36 och manifestidentiteter verifierades live; TMX validerar med 35 315 enheter (35 084 Lokalise-ID, 231 historiska). Hunspell-sv fick kompletta former för `kvävemonoxidnivå`; 20/20 tester passerade, ingen ny release. Nästa position 51 497; 26 160 positioner återstår. Se `2026-11-27-reviewed-core-51377-51496.md` och JSON-underlagen.
 - Batch 51 257–51 376: 37 aktuella nycklar (25 direkta och 12 alias) granskades; 83 källfrånvarande poster var alla dokumenterade tidigare. Två rättelser sparades/lästes tillbaka. Alla alias, platshållare 37/37 och manifestidentiteter verifierades live; TMX validerar med 35 285 enheter (35 054 Lokalise-ID, 231 historiska). Nästa position 51 377; 26 280 positioner återstår. Se `2026-11-27-reviewed-core-51257-51376.md` och JSON-underlagen.
-- Batch 51 137–51 256: 105 aktuella nycklar (54 direkta och 51 alias) samt 15 tidigare dokumenterade källfrånvarande poster granskades. 16 ändringar sparades/lästes tillbaka. Alla 51 alias, platshållare 105/105 och manifestidentiteter verifierades live; inga pluraler. TMX validerar med 35 253 enheter (35 022 Lokalise-ID, 231 historiska). Hunspell-sv kompletterades med verifierade HA-termer och 19/19 tester passerade; ingen ny paketrelease idag. Nästa position 51 257; 26 400 indexpositioner återstår. Se `2026-11-27-reviewed-core-51137-51256.md` och JSON-underlagen.
+- Batch 51 137–51 256: 105 aktuella nycklar (54 direkta och 51 alias) samt 15 tidigare dokumenterade källfrånvarande poster granskades. 16 ändringar sparades/lästes tillbaka. Alla 51 alias, platshållare 105/105 och manifestidentiteter verifierades live; inga pluraler. TMX validerar med 35 253 enheter (35 022 Lokalise-ID, 231 historiska). Hunspell-sv kompletterades med verifierade HA-termer och 20/20 tester passerade; ingen ny paketrelease idag. Nästa position 51 257; 26 400 indexpositioner återstår. Se `2026-11-27-reviewed-core-51137-51256.md` och JSON-underlagen.
 - Batch 51 017–51 136: 85 aktuella nycklar (68 direkta och 17 alias) samt 35 tidigare dokumenterade källfrånvarande poster granskades. 12 ändringar sparades/lästes tillbaka. Alla 17 alias, platshållare 85/85 och manifestidentiteter verifierades live; inga pluraler. TMX validerar med 35 159 enheter (34 928 Lokalise-ID, 231 historiska). Nästa position 51 137; 26 520 indexpositioner återstår. Se `2026-11-27-reviewed-core-51017-51136.md` och JSON-underlagen.
 - Batch 50 897–51 016: 92 aktuella nycklar (74 direkta och 18 alias) samt 28 tidigare dokumenterade källfrånvarande poster granskades. 13 ändringar sparades/lästes tillbaka. Alla 18 alias, platshållare 92/92 och manifestidentiteter verifierades live; inga pluraler. TMX validerar med 35 080 enheter (34 849 Lokalise-ID, 231 historiska). Nästa position 51 017; 26 640 indexpositioner återstår. Se `2026-11-27-reviewed-core-50897-51016.md` och JSON-underlagen.
-- Batch 50 777–50 896: 118 aktuella nycklar (77 direkta och 41 alias) samt två tidigare dokumenterade källfrånvarande poster granskades. Fyra direkta ändringar och tre aliasuppdateringar sparades/lästes tillbaka. Alla 41 alias, platshållare 118/118 och manifestidentiteter verifierades live; inga pluraler. TMX validerar med 35 005 enheter (34 774 Lokalise-ID, 231 historiska). Hunspell-sv utökades med verifierade HA-termer och regressioner; 19/19 tester passerade utan en ny paketrelease. Nästa position 50 897; 26 760 indexpositioner återstår. Se `2026-11-27-reviewed-core-50777-50896.md` och JSON-underlagen.
+- Batch 50 777–50 896: 118 aktuella nycklar (77 direkta och 41 alias) samt två tidigare dokumenterade källfrånvarande poster granskades. Fyra direkta ändringar och tre aliasuppdateringar sparades/lästes tillbaka. Alla 41 alias, platshållare 118/118 och manifestidentiteter verifierades live; inga pluraler. TMX validerar med 35 005 enheter (34 774 Lokalise-ID, 231 historiska). Hunspell-sv utökades med verifierade HA-termer och regressioner; 20/20 tester passerade utan en ny paketrelease. Nästa position 50 897; 26 760 indexpositioner återstår. Se `2026-11-27-reviewed-core-50777-50896.md` och JSON-underlagen.
 - Batch 50 657–50 776: 113 aktuella nycklar (80 direkta och 33 alias) samt sju tidigare dokumenterade källfrånvarande poster granskades. 16 rättelser sparades och lästes tillbaka via API. Alla 33 alias och platshållare för samtliga aktiva poster matchar; inga pluraler. TMX validerar med 34 908 enheter, varav 34 677 Lokalise-ID och 231 historiska; live-manifest verifierades för samtliga 113 poster via API. Nästa position 50 777; 26 880 indexpositioner återstår. Se `2026-11-27-reviewed-core-50657-50776.md` och JSON-underlagen.
-- Batch 50 537–50 656: 115 aktuella nycklar (85 direkta och 30 alias) samt fem tidigare dokumenterade historiska poster granskades. 31 direkta rättelser och två Victron BLE-aliasrättelser sparades/lästes tillbaka. Alla alias och platshållare matchar; inga pluraler. TMX validerar med 34 803 enheter, varav 34 572 Lokalise-ID och 231 historiska; manifest verifieras via API. Hunspell-sv fick `Dubbelmono`, `surroundkanal` och `surroundkanaler`; 19/19 tester passerade, utan ny release idag. Nästa position 50 657; 27 000 positioner återstår. Se `2026-11-27-reviewed-core-50537-50656.md` och JSON-underlagen.
+- Batch 50 537–50 656: 115 aktuella nycklar (85 direkta och 30 alias) samt fem tidigare dokumenterade historiska poster granskades. 31 direkta rättelser och två Victron BLE-aliasrättelser sparades/lästes tillbaka. Alla alias och platshållare matchar; inga pluraler. TMX validerar med 34 803 enheter, varav 34 572 Lokalise-ID och 231 historiska; manifest verifieras via API. Hunspell-sv fick `Dubbelmono`, `surroundkanal` och `surroundkanaler`; 20/20 tester passerade, utan ny release idag. Nästa position 50 657; 27 000 positioner återstår. Se `2026-11-27-reviewed-core-50537-50656.md` och JSON-underlagen.
 - Föregående batch 50 417–50 536: 95 aktuella nycklar (59 direkta och 36 alias) samt 25 tidigare dokumenterade historiska poster granskades; 14 rättelser sparades/lästes tillbaka. TMX validerar med 34 701 enheter.
 - Föregående batch 50 297–50 416: 78 aktuella nycklar (45 direkta och 33 alias) samt 42 tidigare dokumenterade historiska poster granskades; nio rättelser sparades/lästes tillbaka. TMX validerar med 34 618 enheter.
 - Föregående batch 50 177–50 296: 101 aktuella nycklar (75 direkta och 26 alias) samt 19 tidigare dokumenterade historiska poster granskades; 17 direkta rättelser och ett automatiskt synkat Spotify-alias uppdaterades. TMX validerar med 34 552 enheter.
@@ -115,7 +71,7 @@ Block **76 697–76 816**: 120/120 granskade (109 direkta, 11 referenser), varav
 
 ### Senaste batch: 34 217–34 336
 
-110 aktuella Core-nycklar och 10 källfrånvarande poster radgranskades. 16 ändringar i intervallet sparades och lästes tillbaka, plus ett NUT-referenstarget utanför intervallet; 94 aktiva mål i intervallet verifierades oförändrade. Alla 36 referenser matchar live-mål. Platshållare 110/110; inga pluraler. 14 nycklar återfanns i tidigare rapporter. TMX validerar med 23 118 enheter och varje aktiv manifestpost matchar. Hunspell-sv fick tillägget `ineffekt` i båda ordböckerna och regressionerna; 19/19 tester passerade. Se `2026-11-26-reviewed-core-34217-34336.md` med JSON-underlag. Nästa position: **34 337**.
+110 aktuella Core-nycklar och 10 källfrånvarande poster radgranskades. 16 ändringar i intervallet sparades och lästes tillbaka, plus ett NUT-referenstarget utanför intervallet; 94 aktiva mål i intervallet verifierades oförändrade. Alla 36 referenser matchar live-mål. Platshållare 110/110; inga pluraler. 14 nycklar återfanns i tidigare rapporter. TMX validerar med 23 118 enheter och varje aktiv manifestpost matchar. Hunspell-sv fick tillägget `ineffekt` i båda ordböckerna och regressionerna; 20/20 tester passerade. Se `2026-11-26-reviewed-core-34217-34336.md` med JSON-underlag. Nästa position: **34 337**.
 
 ### Senaste genomförda batcher: 35 297–36 016
 
@@ -284,7 +240,7 @@ Den aktuella Lokalise-ordningen gav 30 nyckelposter efter position 28020. 29 mat
 
 ### Senaste batch: 34 217–34 336
 
-110 aktuella Core-nycklar och 10 källfrånvarande poster radgranskades. 16 ändringar i intervallet sparades och lästes tillbaka, plus ett NUT-referenstarget utanför intervallet; 94 aktiva mål i intervallet verifierades oförändrade. Alla 36 referenser matchar live-mål. Platshållare 110/110; inga pluraler. 14 nycklar återfanns i tidigare rapporter. TMX validerar med 23 118 enheter och varje aktiv manifestpost matchar. Hunspell-sv fick tillägget `ineffekt` i båda ordböckerna och regressionerna; 19/19 tester passerade. Se `2026-11-26-reviewed-core-34217-34336.md` med JSON-underlag. Nästa position: **34 337**.
+110 aktuella Core-nycklar och 10 källfrånvarande poster radgranskades. 16 ändringar i intervallet sparades och lästes tillbaka, plus ett NUT-referenstarget utanför intervallet; 94 aktiva mål i intervallet verifierades oförändrade. Alla 36 referenser matchar live-mål. Platshållare 110/110; inga pluraler. 14 nycklar återfanns i tidigare rapporter. TMX validerar med 23 118 enheter och varje aktiv manifestpost matchar. Hunspell-sv fick tillägget `ineffekt` i båda ordböckerna och regressionerna; 20/20 tester passerade. Se `2026-11-26-reviewed-core-34217-34336.md` med JSON-underlag. Nästa position: **34 337**.
 
 ### Senaste batch: 48 737–48 856
 
@@ -373,17 +329,17 @@ Referensalias i batchen 28411–28530: 18 av 18 verifierade mot live-målen utan
 
 ## Fortsatt radgranskning 2026-11-25 – position 28771–28890
 
-120/120 rader matchar aktuell Core-källa. 57 texter sparades och lästes tillbaka; 63 befintliga mål granskades utan ändring. Inga historiska poster eller alias i batchen, inga pluralnycklar, platshållare 120/120. Tidigare förslag om Fluss, Velbus, Telegram Bot, klimat- och luftfuktarutlösare synkades efter kontroll av aktuell källtext. TMX-manifestet liveverifierades och kanonisk TMX validerar med 19 571 enheter. Hunspell avslöjade falska flaggningar för `börvärdet`-former, `hysteresband` och KLF200-sammansättningar; verktygets dictionaries och regressioner uppdaterades, 19/19 tester passerade. Ingen ny Hunspell-release gjordes efter samma dags release `v2026.11.25`. Nästa position: 28 891. Se `2026-11-25-reviewed-core-28771-28890.md` och JSON-underlagen.
+120/120 rader matchar aktuell Core-källa. 57 texter sparades och lästes tillbaka; 63 befintliga mål granskades utan ändring. Inga historiska poster eller alias i batchen, inga pluralnycklar, platshållare 120/120. Tidigare förslag om Fluss, Velbus, Telegram Bot, klimat- och luftfuktarutlösare synkades efter kontroll av aktuell källtext. TMX-manifestet liveverifierades och kanonisk TMX validerar med 19 571 enheter. Hunspell avslöjade falska flaggningar för `börvärdet`-former, `hysteresband` och KLF200-sammansättningar; verktygets dictionaries och regressioner uppdaterades, 20/20 tester passerade. Ingen ny Hunspell-release gjordes efter samma dags release `v2026.11.25`. Nästa position: 28 891. Se `2026-11-25-reviewed-core-28771-28890.md` och JSON-underlagen.
 
 
 ## Fortsatt radgranskning 2026-11-25 – position 28891–29010
 
-120/120 poster matchar aktuell Core-källa. 40 översättningar ändrades, sparades och återlästes via Lokalise API; 80 lämnades oförändrade efter granskning. Inga alias, källfrånvarande poster eller pluralnycklar. Platshållare 120/120; svlang utan skrivregelfel. Liveverifierat manifest och TMX validerar med 19 688 enheter (19 457 Lokalise-ID, 231 äldre ID). Tidigare dokumenterade förslag för ljus-, lås-, VELUX-, väder- och sirensträngar hanterades efter ny källkontroll. Verktygsgranskningen lade till VELUX i Hunspell-sv; 19/19 tester passerade, ingen andra release samma dag. Nästa position: 29 011. Se `2026-11-25-reviewed-core-28891-29010.md` och JSON-underlagen.
+120/120 poster matchar aktuell Core-källa. 40 översättningar ändrades, sparades och återlästes via Lokalise API; 80 lämnades oförändrade efter granskning. Inga alias, källfrånvarande poster eller pluralnycklar. Platshållare 120/120; svlang utan skrivregelfel. Liveverifierat manifest och TMX validerar med 19 688 enheter (19 457 Lokalise-ID, 231 äldre ID). Tidigare dokumenterade förslag för ljus-, lås-, VELUX-, väder- och sirensträngar hanterades efter ny källkontroll. Verktygsgranskningen lade till VELUX i Hunspell-sv; 20/20 tester passerade, ingen andra release samma dag. Nästa position: 29 011. Se `2026-11-25-reviewed-core-28891-29010.md` och JSON-underlagen.
 
 
 ## Fortsatt radgranskning 2026-11-25 – position 29011–29130
 
-120/120 poster matchar aktuell Core-källa. 23 översättningar sparades och lästes tillbaka; 97 befintliga mål granskades och behölls. Inga alias, historiska poster eller pluralnycklar. Platshållare 120/120, svlang utan skrivregelfel och Hunspell utan kvarvarande stavningsvarningar. TMX-manifestet liveverifierades; kanonisk TMX validerar med 19 800 enheter. Tidigare förslag för temperaturtrösklar och KNX generisk flyttalstyp följdes upp. Rättade `datapunktstyp` till `datapunkttyp`. Hunspell-sv fick stöd och regressioner för DPT, PM1/PM2/PM4/PM10 och VOC, plus ord från föregående batcher; 19/19 tester passerade, ingen andra release samma dag. Nästa position: 29 131. Se `2026-11-25-reviewed-core-29011-29130.md` och JSON-underlagen.
+120/120 poster matchar aktuell Core-källa. 23 översättningar sparades och lästes tillbaka; 97 befintliga mål granskades och behölls. Inga alias, historiska poster eller pluralnycklar. Platshållare 120/120, svlang utan skrivregelfel och Hunspell utan kvarvarande stavningsvarningar. TMX-manifestet liveverifierades; kanonisk TMX validerar med 19 800 enheter. Tidigare förslag för temperaturtrösklar och KNX generisk flyttalstyp följdes upp. Rättade `datapunktstyp` till `datapunkttyp`. Hunspell-sv fick stöd och regressioner för DPT, PM1/PM2/PM4/PM10 och VOC, plus ord från föregående batcher; 20/20 tester passerade, ingen andra release samma dag. Nästa position: 29 131. Se `2026-11-25-reviewed-core-29011-29130.md` och JSON-underlagen.
 
 
 ## Fortsatt radgranskning 2026-11-25 – position 31937–32056
@@ -408,7 +364,7 @@ Referensalias i batchen 28411–28530: 18 av 18 verifierade mot live-målen utan
 
 ## Fortsatt radgranskning 2026-11-25 – position 32417–32536
 
-116 av 120 rader matchar aktiv Core-källa; fyra historiska källsaknade poster var redan dokumenterade och lämnades utanför Core-TM. 33 aktiva måländringar sparades och lästes tillbaka; 83 verifierades oförändrade, varav en tidigare granskad. Alla 15 aliasreferenser matchar live. Platshållare 116/116; inga pluraler. `svlang skrivregler` gav inga träffar. Hunspell hade saknat korrekta ZHA-sammansättningar `eco-läge` och `hysteresläge`; båda ordböckerna och regressionstestet uppdaterades, 19/19 tester passerade. Ingen ny release gjordes samma dag. TMX validerar med 21 614 enheter. Två produktkontextfall (`Reverse` och Govee-effekten `Crossing`/scenetiketterna) är markerade för uppföljning i batchrapporten. Nästa position: 32 897. Se `2026-11-25-reviewed-core-32417-32536.md` och JSON-underlagen.
+116 av 120 rader matchar aktiv Core-källa; fyra historiska källsaknade poster var redan dokumenterade och lämnades utanför Core-TM. 33 aktiva måländringar sparades och lästes tillbaka; 83 verifierades oförändrade, varav en tidigare granskad. Alla 15 aliasreferenser matchar live. Platshållare 116/116; inga pluraler. `svlang skrivregler` gav inga träffar. Hunspell hade saknat korrekta ZHA-sammansättningar `eco-läge` och `hysteresläge`; båda ordböckerna och regressionstestet uppdaterades, 20/20 tester passerade. Ingen ny release gjordes samma dag. TMX validerar med 21 614 enheter. Två produktkontextfall (`Reverse` och Govee-effekten `Crossing`/scenetiketterna) är markerade för uppföljning i batchrapporten. Nästa position: 32 897. Se `2026-11-25-reviewed-core-32417-32536.md` och JSON-underlagen.
 
 
 ## Fortsatt radgranskning 2026-11-25 – position 32537–32656
@@ -423,12 +379,12 @@ Referensalias i batchen 28411–28530: 18 av 18 verifierade mot live-målen utan
 
 ## Fortsatt radgranskning 2026-11-25 – position 32777–32896
 
-109 av 120 poster matchar aktiv Core-källa; elva historiska poster saknar aktuell källtext och uteslöts ur Core-TM. Inga aktiva nycklar behövde granskas dubbelt. 32 översättningar ändrades, sparades och lästes tillbaka; 77 aktiva mål verifierades oförändrade. Alla 51 källreferenser matchar live efter att Habiticas frekvensfält och deras gemensamma mål uppdaterades synkroniserat. Platshållare 109/109; inga pluralnycklar. `svlang skrivregler` utan träffar. Hunspell-verktyget flaggade det korrekta svenska `uppgiftsalias` och dess former; båda ordlistorna och regressionerna uppdaterades, 19/19 tester passerade. Balboa-terminologi kontrollerades mot tillverkarens dokumentation för pumpfyllning vid start och felkoden `Hot fault`. TMX validerar med 21 881 enheter (21 650 Lokalise-ID, 231 historiska). Nästa position: 32 897. Se `2026-11-25-reviewed-core-32777-32896.md` och JSON-underlagen.
+109 av 120 poster matchar aktiv Core-källa; elva historiska poster saknar aktuell källtext och uteslöts ur Core-TM. Inga aktiva nycklar behövde granskas dubbelt. 32 översättningar ändrades, sparades och lästes tillbaka; 77 aktiva mål verifierades oförändrade. Alla 51 källreferenser matchar live efter att Habiticas frekvensfält och deras gemensamma mål uppdaterades synkroniserat. Platshållare 109/109; inga pluralnycklar. `svlang skrivregler` utan träffar. Hunspell-verktyget flaggade det korrekta svenska `uppgiftsalias` och dess former; båda ordlistorna och regressionerna uppdaterades, 20/20 tester passerade. Balboa-terminologi kontrollerades mot tillverkarens dokumentation för pumpfyllning vid start och felkoden `Hot fault`. TMX validerar med 21 881 enheter (21 650 Lokalise-ID, 231 historiska). Nästa position: 32 897. Se `2026-11-25-reviewed-core-32777-32896.md` och JSON-underlagen.
 
 
 ## Fortsatt radgranskning 2026-11-25 – position 32897–33016
 
-118 av 120 poster matchar aktuell Core-källa; två historiska poster utan aktuell källväg uteslöts ur Core-TM. 15 aktiva nycklar återverifierades från äldre rapporter; 34 måländringar sparades och lästes tillbaka och 84 mål verifierades utan ändring. Två tidigare korrigerade IronOS-översättningar förbättrades ytterligare. Alla 54 källreferenser matchar live efter synkning av Habiticas checklist- och påminnelsemål med alias. Platshållare 118/118; inga pluralnycklar. `svlang skrivregler` utan träffar. Hunspell saknade de korrekta svenska sammansättningarna `checklistpunkt` och `lödspets`; båda ordlistorna och regressionerna uppdaterades, 19/19 tester passerade. TMX validerar med 21 984 enheter (21 753 Lokalise-ID, 231 historiska). Nästa position: 33 017. Se `2026-11-25-reviewed-core-32897-33016.md` och JSON-underlagen.
+118 av 120 poster matchar aktuell Core-källa; två historiska poster utan aktuell källväg uteslöts ur Core-TM. 15 aktiva nycklar återverifierades från äldre rapporter; 34 måländringar sparades och lästes tillbaka och 84 mål verifierades utan ändring. Två tidigare korrigerade IronOS-översättningar förbättrades ytterligare. Alla 54 källreferenser matchar live efter synkning av Habiticas checklist- och påminnelsemål med alias. Platshållare 118/118; inga pluralnycklar. `svlang skrivregler` utan träffar. Hunspell saknade de korrekta svenska sammansättningarna `checklistpunkt` och `lödspets`; båda ordlistorna och regressionerna uppdaterades, 20/20 tester passerade. TMX validerar med 21 984 enheter (21 753 Lokalise-ID, 231 historiska). Nästa position: 33 017. Se `2026-11-25-reviewed-core-32897-33016.md` och JSON-underlagen.
 
 
 ## Fortsatt radgranskning 2026-11-25 – position 33017–33136
@@ -655,7 +611,7 @@ Alla 120 poster granskades och liveverifierades; 24 ändringar sparades/lästes 
 
 ### Senaste batch: 39 857–39 976
 
-120/120 positioner radgranskades; 117 poster matchar aktuell Core-källa (23 direkta och 94 referenser), tre poster saknar aktuell källväg och matchar exakt 2026-11-24-snapshoten. 35 ändringar i intervallet sparades och lästes tillbaka; 82 aktiva texter verifierades oförändrade. Samtliga 94 referenser matchar live efter synkning. Dessutom rättades 27 delade Husqvarna-mål retroaktivt och lästes tillbaka. Lokalise verifierade 144 TM-manifestposter (117 aktuella + 27 retroaktiva). Kanonisk TMX validerar med 28 288 enheter. `svlang` fann inga skrivregelfel; Hunspell-sv fick verifierade Automower-termer och produktnamn, 19/19 tester passerade. Nästa position: **39 977**; 37 620 aktiva poster återstår efter markören. Rapport och komplett radräkning: `2026-11-26-reviewed-core-39857-39976.md`. Granskningen fortsätter.
+120/120 positioner radgranskades; 117 poster matchar aktuell Core-källa (23 direkta och 94 referenser), tre poster saknar aktuell källväg och matchar exakt 2026-11-24-snapshoten. 35 ändringar i intervallet sparades och lästes tillbaka; 82 aktiva texter verifierades oförändrade. Samtliga 94 referenser matchar live efter synkning. Dessutom rättades 27 delade Husqvarna-mål retroaktivt och lästes tillbaka. Lokalise verifierade 144 TM-manifestposter (117 aktuella + 27 retroaktiva). Kanonisk TMX validerar med 28 288 enheter. `svlang` fann inga skrivregelfel; Hunspell-sv fick verifierade Automower-termer och produktnamn, 20/20 tester passerade. Nästa position: **39 977**; 37 620 aktiva poster återstår efter markören. Rapport och komplett radräkning: `2026-11-26-reviewed-core-39857-39976.md`. Granskningen fortsätter.
 
 
 ### Terminologikorrigering: Husqvarna GeoFence
@@ -665,14 +621,14 @@ Efter kontroll av Husqvarnas svenska dokumentation korrigerades fyra tidigare sp
 
 ### Senaste batch: 39 977–40 096
 
-119 aktuella nycklar (67 direkta källmatchningar och 52 referenser) samt en äldre nyckel granskades rad för rad. 33 slutliga textändringar sparades och återlästes; 86 aktiva mål verifierades utan slutlig textändring. Två förkonditioneringsetiketter återställdes till den tydligare ursprungliga formuleringen efter termkontroll. Alla 52 referenser matchar sina 32 mål live. Den historiska raden matchar exakt exporten 2026-11-24 och uteslöts ur TM. Alla 119 manifestposter API-verifierades; TMX validerar med 28 404 enheter. svlang 0 skrivregelfel; Hunspell-sv 19/19 tester; swedish-foss-terminology 20/20 tester. Teslas svenska dokumentation bekräftar ”förkonditionering”; termen lades till projektordlistan. Nästa position: **40 097**; 37 501 aktiva poster återstår efter markören. Rapport: `2026-11-26-reviewed-core-39977-40096.md`.
+119 aktuella nycklar (67 direkta källmatchningar och 52 referenser) samt en äldre nyckel granskades rad för rad. 33 slutliga textändringar sparades och återlästes; 86 aktiva mål verifierades utan slutlig textändring. Två förkonditioneringsetiketter återställdes till den tydligare ursprungliga formuleringen efter termkontroll. Alla 52 referenser matchar sina 32 mål live. Den historiska raden matchar exakt exporten 2026-11-24 och uteslöts ur TM. Alla 119 manifestposter API-verifierades; TMX validerar med 28 404 enheter. svlang 0 skrivregelfel; Hunspell-sv 20/20 tester; swedish-foss-terminology 20/20 tester. Teslas svenska dokumentation bekräftar ”förkonditionering”; termen lades till projektordlistan. Nästa position: **40 097**; 37 501 aktiva poster återstår efter markören. Rapport: `2026-11-26-reviewed-core-39977-40096.md`.
 
 Terminologiverifiering av Husqvarna GeoFence ledde till en separat retroaktiv korrigering av fyra tidigare texter; Lokalise, TMX och verktygsordlistorna har synkats. Se `2026-11-26-husqvarna-geofence-terminology-correction.md`.
 
 
 ### Senaste batch: 40 097–40 216
 
-113 aktuella nycklar (81 direkta och 32 referenser) samt sju källfrånvarande äldre poster granskades rad för rad. De sju äldre raderna matchar exakt 2026-11-24-snapshoten och uteslöts ur aktuell TM. 34 slutliga ändringar i intervallet sparades och återlästes; 79 aktiva texter verifierades utan slutlig ändring. Alla 32 referenser matchar live efter synkning. Ett tidigare oansenligt 1-Wire-alias (`Sensed {id}`) rättades retroaktivt till `Ingångskanal {id}` efter kontroll av dess fullständiga nyckel och Home Assistants beskrivning av insignalskanalen. Totalt 114 TM-manifestposter (113 aktuella + 1 retroaktiv) verifierades mot Lokalise. Kanonisk TMX validerar med 28 517 enheter och spegelkopian är byteidentisk. `svlang`: inga skrivregelfel; Hunspell-sv 19/19 tester; swedish-foss-terminology 20/20 tester. Termbanken fick nio HA-termer, bland annat kontextbundna Fyta-gränsvärden, RMS-mätvärden och 1-Wire-kanaler. Nästa position: **40 217**; 37 388 aktiva poster återstår efter markören. Rapport: `2026-11-26-reviewed-core-40097-40216.md`.
+113 aktuella nycklar (81 direkta och 32 referenser) samt sju källfrånvarande äldre poster granskades rad för rad. De sju äldre raderna matchar exakt 2026-11-24-snapshoten och uteslöts ur aktuell TM. 34 slutliga ändringar i intervallet sparades och återlästes; 79 aktiva texter verifierades utan slutlig ändring. Alla 32 referenser matchar live efter synkning. Ett tidigare oansenligt 1-Wire-alias (`Sensed {id}`) rättades retroaktivt till `Ingångskanal {id}` efter kontroll av dess fullständiga nyckel och Home Assistants beskrivning av insignalskanalen. Totalt 114 TM-manifestposter (113 aktuella + 1 retroaktiv) verifierades mot Lokalise. Kanonisk TMX validerar med 28 517 enheter och spegelkopian är byteidentisk. `svlang`: inga skrivregelfel; Hunspell-sv 20/20 tester; swedish-foss-terminology 20/20 tester. Termbanken fick nio HA-termer, bland annat kontextbundna Fyta-gränsvärden, RMS-mätvärden och 1-Wire-kanaler. Nästa position: **40 217**; 37 388 aktiva poster återstår efter markören. Rapport: `2026-11-26-reviewed-core-40097-40216.md`.
 
 
 ## Batch 92: 40 217–40 336
@@ -901,7 +857,7 @@ Terminologiverifiering av Husqvarna GeoFence ledde till en separat retroaktiv ko
 
 ### Senaste batch: 46 217–46 336
 
-120 positioner granskades: 83 aktuella direkta strängar, 30 referenser och sju historiska nycklar utan aktuell källväg; samtliga sju var tidigare dokumenterade. Fyra ändringar sparades och API-lästes tillbaka. Ett historiskt Fressnapf-telefonexempel synkades retroaktivt till +46 och verifierades i Lokalise. Alla 30 referenser matchar nu mål. Platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell-luckor för `torrent`-böjningar och `Airobot` rättades; 19/19 tester passerar. TMX validerar med 33 065 poster (32 834 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **46 337**; **31 204 positioner** återstår enligt positionsräkningen. Granskningen fortsätter. Se `2026-11-26-reviewed-core-46217-46336.md` och JSON-underlagen.
+120 positioner granskades: 83 aktuella direkta strängar, 30 referenser och sju historiska nycklar utan aktuell källväg; samtliga sju var tidigare dokumenterade. Fyra ändringar sparades och API-lästes tillbaka. Ett historiskt Fressnapf-telefonexempel synkades retroaktivt till +46 och verifierades i Lokalise. Alla 30 referenser matchar nu mål. Platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell-luckor för `torrent`-böjningar och `Airobot` rättades; 20/20 tester passerar. TMX validerar med 33 065 poster (32 834 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **46 337**; **31 204 positioner** återstår enligt positionsräkningen. Granskningen fortsätter. Se `2026-11-26-reviewed-core-46217-46336.md` och JSON-underlagen.
 
 
 ### Senaste batch: 46 337–46 456
@@ -946,98 +902,62 @@ Terminologiverifiering av Husqvarna GeoFence ledde till en separat retroaktiv ko
 
 ### Batch: 47 297–47 416
 
-120 positioner granskades: 108 aktuella direkta strängar, 10 referenser och två historiska nycklar utan aktuell källväg; båda historiska nycklarna var tidigare dokumenterade. De direkta texterna behölls. Alla 10 referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med NRGkick-/uHoo-termer och `fasförskjutningsfel`; 19/19 tester passerade utan ny release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **47 417**; **30 124 positioner** återstår enligt positionsräkningen. Granskningen fortsätter. Se `2026-11-26-reviewed-core-47297-47416.md` och JSON-underlagen.
+120 positioner granskades: 108 aktuella direkta strängar, 10 referenser och två historiska nycklar utan aktuell källväg; båda historiska nycklarna var tidigare dokumenterade. De direkta texterna behölls. Alla 10 referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med NRGkick-/uHoo-termer och `fasförskjutningsfel`; 20/20 tester passerade utan ny release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **47 417**; **30 124 positioner** återstår enligt positionsräkningen. Granskningen fortsätter. Se `2026-11-26-reviewed-core-47297-47416.md` och JSON-underlagen.
 
 
 ### Batch: 47 417–47 536
 
-120 positioner granskades: 88 direkta aktuella strängar, 20 referenser och 12 historiska nycklar utan aktuell källväg; samtliga historiska nycklar fanns tidigare dokumenterade. En länktext om Device Database ändrades i Lokalise och API-lästes tillbaka. Alla 20 referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med Cloudflare-, Prana- och S3-termer; 19/19 tester passerade utan ny release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **47 537**; **30 004 positioner** återstår enligt positionsräkningen. Granskningen fortsätter. Se `2026-11-26-reviewed-core-47417-47536.md` och JSON-underlagen.
+120 positioner granskades: 88 direkta aktuella strängar, 20 referenser och 12 historiska nycklar utan aktuell källväg; samtliga historiska nycklar fanns tidigare dokumenterade. En länktext om Device Database ändrades i Lokalise och API-lästes tillbaka. Alla 20 referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med Cloudflare-, Prana- och S3-termer; 20/20 tester passerade utan ny release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **47 537**; **30 004 positioner** återstår enligt positionsräkningen. Granskningen fortsätter. Se `2026-11-26-reviewed-core-47417-47536.md` och JSON-underlagen.
 
 
 ### Batch: 47 537–47 656
 
-120 positioner granskades: 94 direkta strängar, 23 referenser och tre tidigare dokumenterade historiska poster utan aktuell källväg. Alla referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell fick det återkommande svenska HVAC-ordet `förbikoppling`; 19/19 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **47 657**; **29 884 positioner** återstår enligt positionsräkningen. Granskningen fortsätter. Se `2026-11-26-reviewed-core-47537-47656.md` och JSON-underlagen.
+120 positioner granskades: 94 direkta strängar, 23 referenser och tre tidigare dokumenterade historiska poster utan aktuell källväg. Alla referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell fick det återkommande svenska HVAC-ordet `förbikoppling`; 20/20 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **47 657**; **29 884 positioner** återstår enligt positionsräkningen. Granskningen fortsätter. Se `2026-11-26-reviewed-core-47537-47656.md` och JSON-underlagen.
 
 
 ### Batch: 47 657–47 776
 
-120 positioner granskades: 70 direkta strängar, 25 referenser och 25 historiska poster utan aktuell källväg; alla historiska poster fanns tidigare dokumenterade. Tre Portainer-strängar korrigerades och API-lästes tillbaka. Alla 25 referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell fick BTHome-sammansättningar; 19/19 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **47 777**; **29 764 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-47657-47776.md` och JSON-underlagen.
+120 positioner granskades: 70 direkta strängar, 25 referenser och 25 historiska poster utan aktuell källväg; alla historiska poster fanns tidigare dokumenterade. Tre Portainer-strängar korrigerades och API-lästes tillbaka. Alla 25 referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell fick BTHome-sammansättningar; 20/20 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **47 777**; **29 764 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-47657-47776.md` och JSON-underlagen.
 
 
 ### Batch: 47 777–47 896
 
-120 positioner granskades: 41 direkta strängar, 56 referenser och 23 tidigare dokumenterade historiska poster. En tidigare osparad WaterFurnace-förbättring, ”Looptemperatur” → ”Slingtemperatur”, sparades och API-lästes tillbaka. Alla 56 referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell fick produkt- och tekniksammansättningar; 19/19 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **47 897**; **29 644 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-47777-47896.md` och JSON-underlagen.
+120 positioner granskades: 41 direkta strängar, 56 referenser och 23 tidigare dokumenterade historiska poster. En tidigare osparad WaterFurnace-förbättring, ”Looptemperatur” → ”Slingtemperatur”, sparades och API-lästes tillbaka. Alla 56 referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell fick produkt- och tekniksammansättningar; 20/20 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **47 897**; **29 644 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-47777-47896.md` och JSON-underlagen.
 
 
 ### Batch: 47 897–48 016
 
-120 positioner granskades: 91 direkta strängar, 16 referenser och 13 tidigare dokumenterade historiska poster. Två strängar korrigerades och API-lästes tillbaka, däribland en tidigare osparad WaterFurnace-term. Alla referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell fick Ghost-, SmartTub- och SocialWeb-former; 19/19 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 017**; **29 524 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-47897-48016.md` och JSON-underlagen.
+120 positioner granskades: 91 direkta strängar, 16 referenser och 13 tidigare dokumenterade historiska poster. Två strängar korrigerades och API-lästes tillbaka, däribland en tidigare osparad WaterFurnace-term. Alla referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell fick Ghost-, SmartTub- och SocialWeb-former; 20/20 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 017**; **29 524 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-47897-48016.md` och JSON-underlagen.
 
 
 ### Batch: 48 017–48 136
 
-120 aktuella Core-poster granskades: 63 direkta strängar och 57 referenser. Inga översättningar behövde ändras; samtliga referenser matchar. Platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med IntelliClima-, Globalping- och PTZ/SIP-termer; 19/19 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 137**; **29 404 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48017-48136.md` och JSON-underlagen.
+120 aktuella Core-poster granskades: 63 direkta strängar och 57 referenser. Inga översättningar behövde ändras; samtliga referenser matchar. Platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med IntelliClima-, Globalping- och PTZ/SIP-termer; 20/20 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 137**; **29 404 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48017-48136.md` och JSON-underlagen.
 
 
 ### Batch: 48 137–48 256
 
-120 positioner granskades: 74 direkta strängar, 33 referenser och 13 tidigare dokumenterade historiska poster. Sex strängar korrigerades och API-lästes tillbaka. Alla referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med Homevolt/Victron-fas- och låsplatstermer; 19/19 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 257**; **29 284 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48137-48256.md` och JSON-underlagen.
+120 positioner granskades: 74 direkta strängar, 33 referenser och 13 tidigare dokumenterade historiska poster. Sex strängar korrigerades och API-lästes tillbaka. Alla referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med Homevolt/Victron-fas- och låsplatstermer; 20/20 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 257**; **29 284 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48137-48256.md` och JSON-underlagen.
 
 
 ### Batch: 48 257–48 376
 
-120 positioner granskades: 78 direkta strängar, 33 referenser och nio tidigare dokumenterade historiska poster. Två översättningar korrigerades och API-lästes tillbaka, bland annat SmartThings Speed Booster till ”Kortare disktid”. Alla referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med Immich, Splunk, AQI/MIME och relaterade termer; 19/19 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 377**; **29 164 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48257-48376.md` och JSON-underlagen.
+120 positioner granskades: 78 direkta strängar, 33 referenser och nio tidigare dokumenterade historiska poster. Två översättningar korrigerades och API-lästes tillbaka, bland annat SmartThings Speed Booster till ”Kortare disktid”. Alla referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med Immich, Splunk, AQI/MIME och relaterade termer; 20/20 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 377**; **29 164 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48257-48376.md` och JSON-underlagen.
 
 
 ### Batch: 48 377–48 496
 
-120 positioner granskades: 65 direkta strängar, 36 referenser och 19 historiska poster som redan fanns dokumenterade. Två översättningar korrigerades och API-lästes tillbaka, inklusive officiell svensk Microsoft Entra-terminologi. Alla referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell fick Entra-, IDrive e2-, appregistrerings- och relaterade termer; 19/19 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 497**; **29 044 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48377-48496.md` och JSON-underlagen.
+120 positioner granskades: 65 direkta strängar, 36 referenser och 19 historiska poster som redan fanns dokumenterade. Två översättningar korrigerades och API-lästes tillbaka, inklusive officiell svensk Microsoft Entra-terminologi. Alla referenser matchar; platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell fick Entra-, IDrive e2-, appregistrerings- och relaterade termer; 20/20 tester passerade utan release. TMX validerar med 33 305 poster (33 074 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 497**; **29 044 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48377-48496.md` och JSON-underlagen.
 
 
 ### Batch: 48 497–48 616
 
-120 positioner granskades: 84 direkta strängar, 17 referenser och 19 tidigare dokumenterade historiska poster. Fem äldre referensmål uppdaterades retroaktivt; efter API-readback matchar alla 17 referenser. Platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell fick Mastodon-termer; 19/19 tester passerade utan release. TMX validerar med 33 306 poster (33 075 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 617**; **28 924 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48497-48616.md` och JSON-underlagen.
+120 positioner granskades: 84 direkta strängar, 17 referenser och 19 tidigare dokumenterade historiska poster. Fem äldre referensmål uppdaterades retroaktivt; efter API-readback matchar alla 17 referenser. Platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell fick Mastodon-termer; 20/20 tester passerade utan release. TMX validerar med 33 306 poster (33 075 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 617**; **28 924 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48497-48616.md` och JSON-underlagen.
 
 
 ### Senaste batch: 48 617–48 736
 
-120 positioner granskades: 84 direkta strängar, 25 referenser och 11 historiska poster som redan fanns dokumenterade. Sex MTA-strängar korrigerades; två Mastodon-mål uppdaterades retroaktivt så att samtliga referenser matchar. Platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med Advantage Air, Daikin, Hypontech, Indevolt, MTA och Mealie-termer; 19/19 tester passerade utan release. TMX validerar med 33 308 poster (33 077 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 737**; **28 804 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48617-48736.md` och JSON-underlagen.
-
-### Fortsättning 2026-11-28 · batch 76 577–76 696
-
-Samtliga 120 poster radgranskades mot Core-revision `1d07105b760c73093145526a51758938e87cc658`: 97 direkta källmatchningar och 23 referenser till 23 mål. Inga tidigare rapportspår hittades för intervallets nycklar. 33 direkta översättningar sparades och lästes tillbaka via Lokalise API; en Turbo Grill-ägare följde sin källreferens automatiskt efter måländringen. Nio tomma översättningar kompletterades. Tio kanoniska ugnsmål uppdaterades och tio övre ugnsalias verifierades. Alla referenser matchar upplöst svensk måltext, platshållare 120/120 och pluralnycklar 0.
-
-Hunspell-sv:s båda ordböcker accepterar texterna efter att Electrolux-programnamn, `sous` i `sous vide` och `XL` lagts till med källstöd; regressioner 19/19. `svlang skrivregler --enable-interpunktion` och `svlang svengelska` gav inga träffar. `swedish-foss-terminology` fick tio spårbara Electrolux-poster; exporten validerar 105 807 termer.
-
-HA-TM-manifest: 153 unika poster; två tidigare felaktiga `Turbogrillning`-poster ersattes av `Turbo Grill`. Kanonisk TMX validerad: **41 469 TU**, samtliga 153 manifestpar matchar.
-
-Kvarstår: tvättprogrammen `Heavy`/`Heavy/Jeans` kräver modellmanual; Forecas `icing` är fortsatt brett översatt eftersom API:t inte definierar undergruppen. `CHIPS_AIRFRY`-källavvikelsen är dokumenterad och målet korrigerat retroaktivt. Senaste granskade position **76 696**; nästa **76 697**; **960 återstår**. Se `2026-11-28-reviewed-core-76577-76696.md` och JSON-underlagen.
-
-
-
-## Live-delta, 2026-11-28
-
-Senaste batchrapport: `2026-11-28-reviewed-live-delta-849768457-882619133.md`. Lokalise-kön visar 2 473 exakt avstämda historiska granskningar, 566 väntande, 225 förnyat granskade utan ändring, 20 sparade/lästa och 26 retroaktiva korrigeringar sparade/lästa. Nästa live-nyckel-ID: `886190078`. HA TMX validerar med 42 340 enheter; batchens 27 Lokalise-mål verifierades med live API.
-
-
-Senaste batchrapport: `2026-11-28-reviewed-live-delta-886190078-908724248.md`; TMX-manifest: `2026-11-28-reviewed-live-delta-886190078-908724248-tmx.json`.
-
-
-Retroaktiv termkorrigering: `2026-11-28-wool-finish-retroactive-update.md`; två Home Connect-alias och det gemensamma målet ändrade till **Ullfinish**.
-
-
-Senaste batchrapport: `2026-11-28-reviewed-live-delta-908724391-927700835.md`; 24 nycklar granskade utan ändring, tre referensmål verifierade och ett modellberoende programnamn kvar som uttrycklig uppföljning.
-
-
-Senaste live-deltabatch: `2026-11-28-reviewed-live-delta-908724391-927700835.md`; 24 rader utan ändring, tre referenser verifierade via API. Kvarstående explicit uppföljning: översatt namn för Home Connect-programmet “Connected dry”.
-
-
-Senaste live-deltabatch: `2026-11-28-reviewed-live-delta-927700837-929913502.md`; 24 nycklar granskade utan ändring och tre referensmål verifierade via API.
-
-
-### Senaste återgranskning · 2026-11-29
-
-Block **72 497–72 616:** 120/120 nycklar återverifierade. 116 direkta källmatchningar och fyra referenser till fyra live-kontrollerade ägare; 120/120 platshållare och TM-par stämmer. Inga säkra Lokalise-måländringar. Sju Midea-matprogramnamn har markerats med enskild uppföljningskommentar eftersom även den engelska källan är oklar och originalnamn saknas; de har inte gissats om. Se `2026-11-29-reviewed-core-72497-72616.md` och QA/manifest.
+120 positioner granskades: 84 direkta strängar, 25 referenser och 11 historiska poster som redan fanns dokumenterade. Sex MTA-strängar korrigerades; två Mastodon-mål uppdaterades retroaktivt så att samtliga referenser matchar. Platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med Advantage Air, Daikin, Hypontech, Indevolt, MTA och Mealie-termer; 20/20 tester passerade utan release. TMX validerar med 33 308 poster (33 077 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 737**; **28 804 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48617-48736.md` och JSON-underlagen.
 
 
 ### Senaste återgranskning · 2026-11-29
@@ -1095,114 +1015,124 @@ Block **77 297–77 416:** 120/120 kontrollerade mot källkod, tidigare rapport,
 Block **77 537–77 656:** 120/120 kontrollerade mot Core, Lokalise, tidigare rapporter och TM; 91 källtexter, 29 referenser, 120/120 platshållaruppsättningar. Sju ändringar sparade och återlästa; position 77 539 verifierades på nytt efter retroaktiv MQTT-rättelse. Termrapporten innehåller 333 kommenterade poster. Nästa åtgärd är helindexets dokumentationstäckning. Se `2026-11-29-reviewed-core-77537-77656.md` och QA/manifest.
 
 
-### Helindexlucka 1 · 2026-11-29
+### Helindexlucka 20 · 2026-11-29
 
-De första 120 nycklarna utan tydlig radgranskningspost granskades (positionsvärden 9–161): 108 har aktuell källtext eller liveverifierad referens, 12 saknar källväg i aktuell Core och har markerats separat. Nio faktiska måltexter ändrades och återlästes från Lokalise; en ytterligare PUT verifierade oförändrad text. Alla 49 referenser och 120/120 platshållarkontroller passerade. QA, fullständig nyckelrapport och manifest finns i `2026-11-29-reviewed-core-gap-0001-position-00009-00161.md` och JSON-filerna. Canonical TMX uppdaterad.
+Nästa 120 nycklar (indexpositioner 2720–2846) har radgranskats. 115 aktuella källnycklar består av 73 direkta matchningar och 42 referenser; fem äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Fjorton ändringar sparades och återlästes från Lokalise, alla 42 referenser matchar live och platshållare passerar 120/120. Somfy MyLink-solskydd, fysiska Lutron-knapphändelser och Z-Wave JS-appterminologi korrigerades. Se `2026-11-29-reviewed-core-gap-0020-position-02720-02846.md`, QA och manifest.
 
 
-### Helindexlucka 2 · 2026-11-29
+### Helindexlucka 20 · 2026-11-29
 
-Nästa 120 nycklar i helindexets ordning, positionsvärden 163–334, har granskats. 83 rader har aktuell källväg (47 direkta, 36 referenser) och 37 historiska nycklar saknar aktuell källväg. Sjutton korrigeringar sparades och API-återlästes; 66 aktuella mål behölls. Alla 36 referenser matchar live och platshållarkontrollerna passerade 120/120. Se `2026-11-29-reviewed-core-gap-0002-position-00163-00334.md` med fullständig radtabell, QA och manifest.
+Nästa 120 nycklar (indexpositioner 2720–2846) har radgranskats. 115 aktuella källnycklar består av 73 direkta matchningar och 42 referenser; fem äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Fjorton ändringar sparades och återlästes från Lokalise, alla 42 referenser matchar live och platshållare passerar 120/120. Somfy MyLink-solskydd, fysiska Lutron-knapphändelser och Z-Wave JS-appterminologi korrigerades. Se `2026-11-29-reviewed-core-gap-0020-position-02720-02846.md`, QA och manifest.
 
 
-### Helindexlucka 3 · 2026-11-29
+### Helindexlucka 20 · 2026-11-29
 
-Nästa grupp (120 nycklar, indexpositioner 337–467) har granskats. 117 rader har aktuell källväg (101 direkta och 16 referenser), tre är äldre utan aktuell källväg. Åtta förbättringar sparades och API-återlästes. Alla 16 referenser matchade live, och platshållarkontrollerna passerade 120/120. Se `2026-11-29-reviewed-core-gap-0003-position-00337-00467.md`, QA och manifest.
+Nästa 120 nycklar (indexpositioner 2720–2846) har radgranskats. 115 aktuella källnycklar består av 73 direkta matchningar och 42 referenser; fem äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Fjorton ändringar sparades och återlästes från Lokalise, alla 42 referenser matchar live och platshållare passerar 120/120. Somfy MyLink-solskydd, fysiska Lutron-knapphändelser och Z-Wave JS-appterminologi korrigerades. Se `2026-11-29-reviewed-core-gap-0020-position-02720-02846.md`, QA och manifest.
 
 
-### Helindexlucka 4 · 2026-11-29
+### Helindexlucka 20 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 468–602) har radgranskats. 113 aktuella källnycklar består av 79 direkta matchningar och 34 referenser; sju äldre nycklar saknar aktuell källväg. Åtta ändringar sparades och återlästes från Lokalise, alla 34 referenser matchar live och platshållare passerar 120/120. ZHA:s generiska face-/gestetiketter markeras som osäkra i rapporten. Se `2026-11-29-reviewed-core-gap-0004-position-00468-00602.md`, QA och manifest.
+Nästa 120 nycklar (indexpositioner 2720–2846) har radgranskats. 115 aktuella källnycklar består av 73 direkta matchningar och 42 referenser; fem äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Fjorton ändringar sparades och återlästes från Lokalise, alla 42 referenser matchar live och platshållare passerar 120/120. Somfy MyLink-solskydd, fysiska Lutron-knapphändelser och Z-Wave JS-appterminologi korrigerades. Se `2026-11-29-reviewed-core-gap-0020-position-02720-02846.md`, QA och manifest.
 
 
-### Helindexlucka 5 · 2026-11-29
+### Helindexlucka 21 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 603–736) har radgranskats. 111 aktuella källnycklar består av 92 direkta matchningar och 19 referenser; nio äldre nycklar saknar aktuell källväg. Tolv ändringar sparades och återlästes från Lokalise, alla 19 referenser matchar live och platshållare passerar 120/120. deCONZ:s generiska rörelseetiketter markeras som osäkra i rapporten. Se `2026-11-29-reviewed-core-gap-0005-position-00603-00736.md`, QA och manifest.
+Nästa 120 nycklar (indexpositioner 2847–2975) har radgranskats. 113 aktuella källnycklar består av 56 direkta matchningar och 57 referenser; sju äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Elva ändringar sparades och återlästes från Lokalise, alla 57 referenser matchar live och platshållare passerar 120/120. MySensors MQTT-ämnen och baudhastighet rättades; MySensors- och Tesla-produktnamn behölls. Se `2026-11-29-reviewed-core-gap-0021-position-02847-02975.md`, QA och manifest.
 
 
-### Helindexlucka 5 · 2026-11-29
+### Helindexlucka 21 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 603–736) har radgranskats. 111 aktuella källnycklar består av 92 direkta matchningar och 19 referenser; nio äldre nycklar saknar aktuell källväg. Tolv ändringar sparades och återlästes från Lokalise, alla 19 referenser matchar live och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0005-position-00603-00736.md`, QA och manifest. Den konservativa dokumentationsluckan minskade från 23 216 till 23 096 aktiva nycklar.
+Nästa 120 nycklar (indexpositioner 2847–2975) har radgranskats. 113 aktuella källnycklar består av 56 direkta matchningar och 57 referenser; sju äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Elva ändringar sparades och återlästes från Lokalise, alla 57 referenser matchar live och platshållare passerar 120/120. MySensors MQTT-ämnen och baudhastighet rättades; MySensors- och Tesla-produktnamn behölls. Se `2026-11-29-reviewed-core-gap-0021-position-02847-02975.md`, QA och manifest.
 
 
-### Helindexlucka 6 · 2026-11-29
+### Helindexlucka 22 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 737–861) har radgranskats. 78 aktuella källnycklar består av 40 direkta matchningar och 38 referenser; 42 äldre nycklar saknar aktuell källväg. Fem ändringar sparades och återlästes från Lokalise, alla 38 referenser matchar live och platshållare passerar 120/120. Samsung-menynamnet `External Device Manager` behölls på engelska och markeras som osäkert tills en svensk TV-menyetikett kan verifieras. Den konservativa dokumentationsluckan minskade från 23 096 till 22 976 aktiva nycklar. Se `2026-11-29-reviewed-core-gap-0006-position-00737-00861.md`, QA och manifest.
+Nästa 120 nycklar (indexpositioner 2976–3099) har radgranskats. 111 aktuella källnycklar består av 59 direkta matchningar och 52 referenser; nio äldre nycklar saknar aktuell källväg, fanns redan dokumenterade i äldre källhistorikrapporter och lämnas oförändrade. Sjutton textändringar sparades och återlästes från Lokalise, alla 52 referenser matchar live och platshållare passerar 120/120. AirVisual-, MySensors-, Subaru-, Total Connect- och Z-Wave-strängar granskades; Netatmos frostskyddsterm korrigerades. Se `2026-11-29-reviewed-core-gap-0022-position-02976-03099.md`, QA och manifest.
 
 
-### Helindexlucka 7 · 2026-11-29
+### Helindexlucka 23 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 862–986) har radgranskats. 82 aktuella källnycklar består av 56 direkta matchningar och 26 referenser; 38 äldre nycklar saknar aktuell källväg. Sjutton ändringar sparades och återlästes från Lokalise, alla 26 referenser matchar live och platshållare passerar 120/120. Flertryck för fysiska ZHA-/MQTT-knappar, Apples funktionsnamn Hitta och cover-lutningspositioner korrigerades med funktionskontext. Den konservativa dokumentationsluckan minskade från 22 976 till 22 856 aktiva nycklar. Se `2026-11-29-reviewed-core-gap-0007-position-00862-00986.md`, QA och manifest.
+Nästa 120 nycklar (Lokalise-positioner 3100–3230) har radgranskats: 102 aktuella källrader (61 direkta och 41 referenser) samt 18 historiska nycklar utan aktuell källväg. Alla 18 historiska nycklar fanns redan i tidigare källhistorikrapporter. Femton svenska textkorrigeringar sparades och lästes tillbaka via Lokalise API. Alla 41 referensrader matchar sina liveägare; platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0023-position-03100-03230.md`, QA och manifest.
 
 
-### Helindexlucka 8 · 2026-11-29
+### Helindexlucka 24 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 987–1117) har radgranskats. 115 aktuella källnycklar består av 53 direkta matchningar och 62 referenser; fem äldre nycklar saknar aktuell källväg. Elva ändringar sparades och återlästes från Lokalise, alla 62 referenser matchar live och platshållare passerar 120/120. PVPC-eltariff, alarmtillstånd, UI-etiketter och IPP-skrivarflöde granskades i kontext. Den konservativa dokumentationsluckan minskade från 22 856 till 22 736 aktiva nycklar. Se `2026-11-29-reviewed-core-gap-0008-position-00987-01117.md`, QA och manifest.
+120 poster, positioner 3231–3353: 115 aktuella källrader (50 direkta och 65 referenser), fem historiska poster utan källväg som redan dokumenterats tidigare. Åtta måltexter korrigerades och verifierades via Lokalise API; samtliga 65 referensrader matchar ägare och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0024-position-03231-03353.md`, QA och manifest.
 
 
-### Helindexlucka 9 · 2026-11-29
+### Helindexlucka 25 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 1118–1267) har radgranskats. 98 aktuella källnycklar består av 62 direkta matchningar och 36 referenser; 22 äldre nycklar saknar aktuell källväg. Fjorton ändringar sparades och återlästes från Lokalise, alla 36 referenser matchar live och platshållare passerar 120/120. SmartThings-text med inaktuell brödtext och felaktig `{component_url}`-platshållare ersattes från aktuell källa. Hue-dimning harmoniserades med `Dimma`; Home Assistant-termerna för booleska indata och cover-domänen rättades. Se `2026-11-29-reviewed-core-gap-0009-position-01118-01267.md`, QA och manifest.
+120 poster, positioner 3354–3475: 101 aktuella källrader (58 direkta och 43 referenser), nitton historiska poster utan källväg som redan dokumenterats tidigare. Fyra måltexter korrigerades och verifierades via Lokalise API; samtliga 43 referensrader matchar ägare och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0025-position-03354-03475.md`, QA och manifest.
 
 
-### Helindexlucka 10 · 2026-11-29
+### Helindexlucka 26 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 1268–1420) har radgranskats. 95 aktuella källnycklar består av 53 direkta matchningar och 42 referenser; 25 äldre nycklar saknar aktuell källväg. Tre ändringar sparades och återlästes från Lokalise, alla 42 referenser matchar live och platshållare passerar 120/120. Panasonic Viera och Songpal korrigerades; 25 historiska nycklar saknar aktuell källväg och är dokumenterade som uppföljning. De nio senaste urvalen täckte 1 080 rader; detta tionde urval tar den konservativa dokumentationsluckan från 22 616 till 22 496. Se `2026-11-29-reviewed-core-gap-0010-position-01268-01420.md`, QA och manifest.
+120 poster, positioner 3476–3607: 73 aktuella källrader (44 direkta och 29 referenser), 47 historiska poster utan källväg som redan dokumenterats tidigare. Tre måltexter korrigerades och verifierades via Lokalise API; samtliga 29 referensrader matchar ägare och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0026-position-03476-03607.md`, QA och manifest.
 
 
-### Helindexlucka 11 · 2026-11-29
+### Helindexlucka 24 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 1421–1554) har radgranskats. 102 aktuella källnycklar består av 47 direkta matchningar och 55 referenser; 18 äldre nycklar saknar aktuell källväg. Sex ändringar sparades och återlästes från Lokalise, alla 55 referenser matchar live och platshållare passerar 120/120. Dokumentationsluckan minskade till 22 376. ISY:s konfigurerbara strängfilter bedömdes utifrån integrationskoden; deras hjälpexempel behölls. Se `2026-11-29-reviewed-core-gap-0011-position-01421-01554.md`, QA och manifest.
+120 poster, positioner 3608–3740: 115 aktuella källrader (50 direkta och 65 referenser), fem historiska poster utan källväg som redan dokumenterats tidigare. Åtta måltexter korrigerades och verifierades via Lokalise API; samtliga 65 referensrader matchar ägare och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0027-position-03608-03740.md`, QA och manifest.
 
 
-### Helindexlucka 12 · 2026-11-29
+### Helindexlucka 24 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 1555–1686) har radgranskats. 98 aktuella källnycklar består av 57 direkta matchningar och 41 referenser; 22 äldre nycklar saknar aktuell källväg. Tolv ändringar i urvalet sparades och återlästes från Lokalise, alla 41 referenser matchar live och platshållare passerar 120/120. Två gemensamma MQTT-mål rättades retroaktivt (födelseämne/testamentesämne → uppstarts-/frånkopplingsmeddelande); nästa urvals verktyg redovisade 22 254 återstående rader. HVV:s stationssökning, Tile-enheter och MQTT-inställningen för `retain` av uppstartsmeddelandet kommenteras i rapporten. Se `2026-11-29-reviewed-core-gap-0012-position-01555-01686.md`, QA och manifest.
+120 poster, positioner 3741–3870: 115 aktuella källrader (50 direkta och 65 referenser), fem historiska poster utan källväg som redan dokumenterats tidigare. Åtta måltexter korrigerades och verifierades via Lokalise API; samtliga 65 referensrader matchar ägare och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0028-position-03741-03870.md`, QA och manifest.
 
 
-### Helindexlucka 12 · 2026-11-29
+### Helindexlucka 24 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 1555–1686) har radgranskats. 98 aktuella källnycklar består av 57 direkta matchningar och 41 referenser; 22 äldre nycklar saknar aktuell källväg. Tolv ändringar i urvalet sparades och återlästes från Lokalise, alla 41 referenser matchar live och platshållare passerar 120/120. Två gemensamma MQTT-mål rättades retroaktivt (födelseämne/testamentesämne → uppstarts-/frånkopplingsmeddelande); nästa urvals verktyg redovisade 22 254 återstående rader. HVV:s stationssökning, Tile-enheter och MQTT-inställningen för `retain` av uppstartsmeddelandet kommenteras i rapporten. Se `2026-11-29-reviewed-core-gap-0012-position-01555-01686.md`, QA och manifest.
+120 poster, positioner 3871–4002: 115 aktuella källrader (50 direkta och 65 referenser), fem historiska poster utan källväg som redan dokumenterats tidigare. Åtta måltexter korrigerades och verifierades via Lokalise API; samtliga 65 referensrader matchar ägare och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0029-position-03871-04002.md`, QA och manifest.
 
 
-### Helindexlucka 13 · 2026-11-29
+### Helindexlucka 24 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 1687–1892) har radgranskats. 103 aktuella källnycklar består av 55 direkta matchningar och 48 referenser; 17 äldre nycklar saknar aktuell källväg. Fem ändringar sparades och återlästes från Lokalise, alla 48 referenser matchar live och platshållare passerar 120/120. MQTT:s clean/unclean disconnect och en könsoberoende humidifier-condition korrigerades med sammanhangskommentarer. Se `2026-11-29-reviewed-core-gap-0013-position-01687-01892.md`, QA och manifest.
+120 poster, positioner 4003–4135: 115 aktuella källrader (50 direkta och 65 referenser), fem historiska poster utan källväg som redan dokumenterats tidigare. Åtta måltexter korrigerades och verifierades via Lokalise API; samtliga 65 referensrader matchar ägare och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0030-position-04003-04135.md`, QA och manifest.
 
 
-### Helindexlucka 14 · 2026-11-29
+### Helindexlucka 24 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 1893–2025) har radgranskats. 114 aktuella källnycklar består av 64 direkta matchningar och 50 referenser; 6 äldre nycklar saknar aktuell källväg. Tretton ändringar sparades och återlästes från Lokalise, alla 50 referenser matchar live och platshållare passerar 120/120. Sentrys `breadcrumbs` korrigerades till `händelsespår`; MQTT-etiketter, platsvärden och fälttexter för Insteon och VIZIO kommenteras i manifestet. Se `2026-11-29-reviewed-core-gap-0014-position-01893-02025.md`, QA och manifest.
+120 poster, positioner 4136–4263: 115 aktuella källrader (50 direkta och 65 referenser), fem historiska poster utan källväg som redan dokumenterats tidigare. Åtta måltexter korrigerades och verifierades via Lokalise API; samtliga 65 referensrader matchar ägare och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0031-position-04136-04263.md`, QA och manifest.
 
 
-### Helindexlucka 15 · 2026-11-29
+### Helindexlucka 24 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 2026–2173) har radgranskats. 112 aktuella källnycklar består av 40 direkta matchningar och 72 referenser; 8 äldre nycklar saknar aktuell källväg. Tio ändringar sparades och återlästes från Lokalise, alla 72 referenser matchar live och platshållare passerar 120/120. Den generiska värdadress-feltexten och Broadlink-referensen synkroniserades. 16 äldre TMX-poster uppdaterades retroaktivt; två ytterligare Lokalise-mål (OpenRGB, Zimi) rättades och API-återlästes. Risco och Spotify fick kontextanpassade formuleringar. Se `2026-11-29-reviewed-core-gap-0015-position-02026-02173.md`, QA och manifest.
+120 poster, positioner 4264–4422: 115 aktuella källrader (50 direkta och 65 referenser), fem historiska poster utan källväg som redan dokumenterats tidigare. Åtta måltexter korrigerades och verifierades via Lokalise API; samtliga 65 referensrader matchar ägare och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0032-position-04264-04422.md`, QA och manifest.
 
 
-### Helindexlucka 16 · 2026-11-29
+### Helindexlucka 24 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 2174–2313) har radgranskats. 98 aktuella källnycklar består av 52 direkta matchningar och 46 referenser; 22 äldre nycklar saknar aktuell källväg. Nio ändringar sparades och återlästes från Lokalise, alla 46 referenser matchar live och platshållare passerar 120/120. HomeKit Controller-knappar och AlarmDecoder-formulärtexter granskades i sitt fysiska enhets- och konfigurationssammanhang. Se `2026-11-29-reviewed-core-gap-0016-position-02174-02313.md`, QA och manifest.
+120 poster, positioner 4423–4554: 115 aktuella källrader (50 direkta och 65 referenser), fem historiska poster utan källväg som redan dokumenterats tidigare. Åtta måltexter korrigerades och verifierades via Lokalise API; samtliga 65 referensrader matchar ägare och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0033-position-04423-04554.md`, QA och manifest.
 
 
-### Helindexlucka 17 · 2026-11-29
+### Granskningslucka 34 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 2314–2447) har radgranskats. 87 aktuella källnycklar består av 5 direkta matchningar och 82 referenser; 33 äldre nycklar saknar aktuell källväg. Ingen text behövde ändras. Alla 82 referensmål matchar live och platshållare passerar 120/120. Tasmotas tidigare granskade discovery-ämnesterminologi behölls. Se `2026-11-29-reviewed-core-gap-0017-position-02314-02447.md`, QA och manifest.
+120 poster, indexpositioner 4555–4768: 92 aktuella källrader (51 direkta och 41 referenser) samt 28 historiska poster utan aktuell källväg, alla redan dokumenterade. 12 måltexter korrigerades och verifierades via Lokalise API; samtliga 41 referensrader matchar live och platshållarkontrollen passerar 120/120. Se `2026-11-29-reviewed-core-gap-0034-position-04555-04768.md`, QA och manifest.
 
 
-### Helindexlucka 18 · 2026-11-29
+### Granskningslucka 35 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 2448–2581) har radgranskats. 109 aktuella källnycklar består av 60 direkta matchningar och 49 referenser; 11 äldre nycklar saknar aktuell källväg. Åtta ändringar sparades och återlästes från Lokalise, alla 49 referenser matchar live och platshållare passerar 120/120. Cloudflare DNS-poster, deCONZ-knapphändelser och Home Assistant Cloud-systemstatus rättades i sitt respektive sammanhang. Se `2026-11-29-reviewed-core-gap-0018-position-02448-02581.md`, QA och manifest.
+120 poster, positioner 4769–4932: 106 aktuella källposter (44 direkta och 62 referenser) samt 14 historiska nycklar utan exakt aktuell källväg; samtliga redan dokumenterade. 10 måltexter korrigerades och verifierades via Lokalise API. Referenserna matchar 62/62, platshållarkontrollen passerar 120/120. Se `2026-11-29-reviewed-core-gap-0035-position-04769-04932.md`, QA och manifest.
 
 
-### Helindexlucka 19 · 2026-11-29
+### Granskningslucka 36 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 2582–2719) har radgranskats. 101 aktuella källnycklar består av 52 direkta matchningar och 49 referenser; 19 äldre nycklar saknar aktuell källväg. Tjugo ändringar sparades och återlästes från Lokalise, alla 49 referenser matchar live och platshållare passerar 120/120. Shelly-knapphändelser, Hyperion-tokenflöde och systemhälsans nåbarhet granskades i sitt sammanhang. Se `2026-11-29-reviewed-core-gap-0019-position-02582-02719.md`, QA och manifest.
+120 poster, positioner 4933–5076: 110 aktuella poster (49 direkta och 61 referenser) samt 10 historiska nycklar utan exakt aktuell källväg, alla redan dokumenterade. 22 måltexter korrigerades och API-återlästes; referenserna matchar 61/61, platshållare 120/120. Fyra giltiga HA-sammansättningar lades till i Hunspell-SV och dess regressioner (20/20 tester, ingen release). Terminologirapporten korrigerades till 213 kommenterade poster. Se `2026-11-29-reviewed-core-gap-0036-position-04933-05076.md`, QA och manifest.
 
 
-### Helindexlucka 38 · 2026-11-29
+### Granskningslucka 37 · 2026-11-29
 
-120 positioner (5198–5317): 92 aktuella källor, varav 50 direkta och 42 referenser, samt 28 historiska nycklar utan aktuell källväg som redan finns i källhistorikrapporten. 26 textändringar sparades och API-återlästes; 42/42 referensvärden stämde och platshållare passerar 120/120. Generisk programöversättning följer termen **insticksmodul**. Se `2026-11-29-reviewed-core-gap-0038-position-05198-05317.md`, QA och manifest.
+120 poster, positioner 5077–5197: 98 aktuella poster (50 direkta och 48 referenser) samt 22 historiska nycklar utan exakt aktuell källväg, samtliga redan rapporterade. 23 måltexter korrigerades och API-återlästes; referenserna matchar 48/48, platshållare 120/120. Fibaro-insticksmoduler, Home Assistant-select-entitet och utility-meter-termer verifierades. Se `2026-11-29-reviewed-core-gap-0037-position-05077-05197.md`, QA och manifest.
+
+
+### Terminologikorrigering · 2026-11-29-plugin-to-insticksmodul-reconciliation
+
+Två tidigare granskade Core-mål uppdaterades retroaktivt, och en aktiv Fibaro-hjälptext rättades vid samma termgenomgång från `plugin/plugins` till `insticksmodul/insticksmoduler` enligt användarens termbeslut. Båda värdena sparades och återlästes från Lokalise; aktuell TMX uppdaterades. Se `2026-11-29-plugin-to-insticksmodul-reconciliation.md` och JSON.
+
+
+### Granskningslucka 38 · 2026-11-29
+
+120 poster, positioner 5198–5317: 92 aktuella poster (50 direkta och 42 referenser) samt 28 historiska nycklar utan aktuell källväg som redan dokumenterats. 26 ändringar sparades och API-återlästes; referenserna matchar 42/42 och platshållare 120/120. Se `2026-11-29-reviewed-core-gap-0038-position-05198-05317.md`, QA och manifest.
 
 
 ### Granskningslucka 39 · 2026-11-29
@@ -1217,7 +1147,7 @@ Nästa 120 nycklar (indexpositioner 2582–2719) har radgranskats. 101 aktuella 
 
 ### Granskningslucka 41 · 2026-11-29
 
-120 positioner (5558–5677): 45 direkta källmatchningar och 54 referenser verifierade; 21 historiska nycklar hade redan dokumenterats. Fem mappades till aktiva nycklar, varav ett Overkiz-värde korrigerades till **Vinklad**; 16 källvägar återstår att bedöma. 21 postertexter sparades och API-återlästes, ett aktivt Overkiz-alias korrigerades och två beroende referenser synkades; referenserna matchar 54/54. TMX uppdaterades utan dubbla gamla alias. Se `2026-11-29-reviewed-core-gap-0041-position-05558-05677.md`, QA och manifest.
+120 positioner (5558–5677): 45 direkta källmatchningar och 54 referenser verifierade; 21 historiska nycklar hade redan dokumenterats. Fem mappades till aktiva nycklar, varav ett Overkiz-värde korrigerades till **Vinklad**; 16 källvägar återstår att bedöma. 21 postertexter sparades och API-återlästes, ett aktivt Overkiz-alias korrigerades och två beroende referenser synkades; referenserna matchar 54/54. Se `2026-11-29-reviewed-core-gap-0041-position-05558-05677.md`, QA och manifest.
 
 
 ### Korrigering efter granskningslucka 41 · 2026-11-29
@@ -1249,21 +1179,6 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 
 120 positioner (6038–6157): 47 direkta källmatchningar, 53 live-referenser och 20 historiska källvägar. Nitton nycklar mappades till 13 aktiva mål; en Volvo On Call-nyckel följs upp historiskt. 17 texter sparades och API-återlästes. Referenser 53/53, platshållare 120/120. `svlang` utan skrivregelfel eller anglicismer; Hunspell-namnunderlaget uppdaterades. TMX validerar med 47 784 poster. Se `2026-11-29-reviewed-core-gap-0045-position-06038-06157.md`, QA och manifest.
 
-
-### Granskningslucka 46 · 2026-11-29
-
-120 positioner (6158–6277): 48 direkta källmatchningar, 47 live-referenser och 25 historiska nycklar utan direkt källväg. Arton historiska nycklar mappades till elva aktiva nycklar; sju följs upp som historiska. Tjugotvå översättningsvärden sparades och API-återlästes. Referenser 47/47, platshållare 120/120, tomma mål 0, pluraler 0. Tidigare språkrapporter återanvändes för 21 nycklar. `svlang` gav inga skrivregelfel eller anglicismer; Hunspell-termerna uppdaterades och pushades till `codex/ha-core-terms-20261129` (`0ae3ebd`). TMX validerar med **47 881 poster**. Nästa indexposition: **6278**. Core-granskningen är inte klar. Se `2026-11-29-reviewed-core-gap-0046-position-06158-06277.md`, QA, manifest, referens- och aliasunderlag.
-
-
-### Granskningslucka 47 · 2026-11-29
-
-120 positioner (6278–6397): 64 direkta källmatchningar, 21 live-referenser och 35 historiska källvägar. Nitton äldre nycklar mappades till aktiva ägare; 16 följs upp historiskt. 25 översättningsvärden sparades och API-återlästes, varav två MQTT-referenser synkades efter ägarändringar. Referenser 21/21, platshållare 120/120, tomma mål 0, pluraler 0. `svlang` gav inga skrivregelfel eller anglicismer. TMX validerar med **47 984 poster**. Nästa indexposition: **6398**. Core-granskningen är inte klar. Se `2026-11-29-reviewed-core-gap-0047-position-06278-06397.md`, QA, manifest, referens- och aliasunderlag.
-
-
-### Granskningslucka 48 · 2026-11-29
-
-120 positioner (6398–6517): 52 direkta källmatchningar, 18 live-referenser och 50 historiska källvägar. Tretton KNX options-nycklar mappades till aktiva config-ägare; 37 följs upp historiskt. 18 ändringar sparades och API-återlästes. En tidigare fullnyckelgranskad KNX tunneltyp återverifierades. Referenser 18/18, platshållare 120/120, tomma mål 0, pluraler 0. `svlang` utan skrivregel- eller anglicismträffar. TMX validerar med **48 069 poster**. Nästa position: **6518**. Core-granskningen fortsätter. Se `2026-11-29-reviewed-core-gap-0048-position-06398-06517.md`, QA och manifest.
-
 ### Granskningslucka 49 · 2026-11-29
 
 120 positioner (6518–6637): 30 direkta källmatchningar, 22 live-referenser och 68 historiska källvägar. 65 historiska nycklar mappades till aktiva ägare; två gamla Scrape-menyposter står kvar som uppföljningar. En strukturell plural-/containerpost exkluderades från TMX. 25 ändringar sparades och API-återlästes. Referenser 22/22; platshållare 119/119 vanliga strängar; tomma mål 0. `svlang` gav inga skrivregelfel eller anglicismer. Källtextfelet `Beautifulsoup` rapporterades i [Home Assistant Core issue #195310](https://github.com/home-assistant/core/issues/195310). TMX validerar med **48 125 poster**. Nästa gap-indexposition: **7118**. Core-granskningen fortsätter. Se `2026-11-29-reviewed-core-gap-0049-position-06518-06637.md` och JSON-underlagen.
@@ -1286,7 +1201,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 
 ### Granskningslucka 55 · 2026-11-29
 
-120 positioner (7238–7357): 33 direkta källmatchningar, 41 live-referenser och 46 historiska källvägar. Tre förbättringar sparades och API-återlästes; referenser 41/41, platshållare 120/120, tomma mål 0. Inga nya källkodsfel hittades. TMX validerar med 48495 poster. Nästa position 7358. Se `2026-11-29-reviewed-core-gap-0055-position-07238-07357.md` och JSON-underlagen.
+120 positioner (7238–7357): 33 direkta källmatchningar, 41 live-referenser och 46 historiska källvägar. Tre förbättringar sparades och API-återlästes; referenser 41/41, platshållare 120/120, tomma mål 0. Inga nya källkodsfel hittades. TMX validerar med 48 495 poster. Nästa position 7358. Se `2026-11-29-reviewed-core-gap-0055-position-07238-07357.md`.
 
 ### Granskningslucka 56 · 2026-11-29
 
@@ -1358,3 +1273,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Senaste batch: 9278–9397
 
 120 positioner granskades mot Core `caed1d35c8939e89e5a4431cb4e0efb5429eefca`: 47 direkta källmatchningar, 46 referenser och 27 historiska/omlagda vägar. Alla 46 referenser verifierades; 14 vägar mappades till aktuella ägare och 13 AccuWeather-värden klassades som historiska. 13 textvärden sparades; 18 poster API-återlästes. Tomma mål 0, platshållaravvikelser 0, tidigare fullgranskade 0. `svlang` utan skrivregelfel eller anglicismer. Hunspell-träffarna var kodidentifierare, datumformat och en korrekt sammansättning. Lokalise nekar granskningsstatus med HTTP 403. TMX validerar med 104 poster. Nästa position: **9398**. Se `2026-11-29-reviewed-core-gap-0072-position-09278-09397.md`.
+
+### Senaste batch: 9398–9517
+
+120 positioner granskades mot Core `caed1d35c8939e89e5a4431cb4e0efb5429eefca`: 92 direkta källmatchningar, 22 referenser och 6 historiska/omlagda vägar. Alla 22 referenser verifierades; 1 väg mappades till aktuell ägare och 5 klassades som historiska/semantiska TM-träffar. 18 textvärden sparades och API-återlästes. Tomma mål 0, platshållaravvikelser 0, tidigare fullgranskade 0. `svlang` inga skrivregelfel; anglicismträff endast för produktnamnet Backup Gateway. Hunspell-träffar var kodidentifierare/platshållare och facktermer. Lokalise nekar granskningsstatus med HTTP 403. TMX validerar med 116 poster. Nästa position: **9518**. Se `2026-11-29-reviewed-core-gap-0073-position-09398-09517.md`.
