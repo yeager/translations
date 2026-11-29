@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
-- **Lokal arbetskopia efter batch 52:** 1 229 översatta  750 fuzzy och 1 428 tomma poster; 1 366 synliga strängar och 62 källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 958 poster i 52 batcher; 872 nya översättningar. 83 fuzzy-poster granskades (63 rättades och 20 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 53:** 1 244 översatta, 750 fuzzy och 1 413 tomma poster; 1 351 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 973 poster i 53 batcher; 887 nya översättningar. 83 fuzzy-poster granskades (63 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -27,3 +27,5 @@ Batch 1 omfattade välkomstdialogen, symmetrimålning, sparadialogen och `%x`-va
  Batch 50 fyllde 16 strängar om filväljarens navigering, sortering och snabbmeny. l10n-lint gav 0 fel och 0 varningar; Hunspell gav inga anmärkningar.
  Batch 51 fyllde 18 strängar om filtypsfilter, förhandsvisning, bokmärken och sökning. l10n-lint gav 0 fel och 0 varningar; Hunspell-undantaget PSD-fil är dokumenterat.
  Batch 52 fyllde sex strängar om filsökning och inbäddade arbetsfärgrymder. l10n-lint gav 0 fel och 0 varningar; tekniska Hunspell-undantag är dokumenterade.
+
+Batch 53 fyllde 15 strängar om navigeringsdialogen, zoomreglage och bildfönstrets storlek. `l10n-lint` gav 0 fel och 0 varningar; markup, platshållare och kortkommandon stämmer. Hunspell gav inga anmärkningar. Ingen GNOME-inskickning.
