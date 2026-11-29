@@ -2,13 +2,13 @@
 
 ## Status 2026-11-29: radgranskning pågår
 
-- Senaste POT: 3 407 poster, SHA-256 `b0815a6c…`; arbetsfilen matchar POT och har 3 407 översatta, 0 fuzzy och 0 oöversatta poster.
+- Senaste POT: 3 407 poster, SHA-256 `b0815a6c…`; granskad arbetsfil matchar POT och har 3 407 översatta, 0 fuzzy och 0 oöversatta poster. Originalfilen är aktuell svensk upstream-katalog, hämtad 2026-11-29 (271 översatta, 834 fuzzy, 2 302 oöversatta).
 - Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta; statistiken är oförändrad sedan kontrollen.
-- 380 poster har radgranskats i batch 147–149 och 151–167; 50 befintliga svenska texter har rättats och inga nya översättningar har lagts till. 908 poster återstår att radgranska.
-- Batch 160 rättade “Glossary entry” till “ordlisteposten”; batch 161 rättade “Paths Dialog” till “Dialogrutan Banor”. Batch 164–167 harmoniserade färgscheman, dialognamn, ikoninställningar, namnlist, uppdateringssökning, ångringshistorik och verktygsförinställningar.
-- l10n-lint: batch 164 har en dokumenterad DocBook-informationsnotis; batch 166 har en varning för bokstavlig Ctrl+1-9-notation inne i `<keycap>`; batch 167 har 0 fel och 0 varningar. Alla batchers markup och platshållare matchar.
+- 400 poster har radgranskats i batch 147–149 och 151–168; 52 befintliga svenska texter har rättats och inga nya översättningar har lagts till. 888 poster återstår att radgranska.
+- Batch 160 rättade “Glossary entry” till “ordlisteposten”; batch 161 rättade “Paths Dialog” till “Dialogrutan Banor”. Batch 164–168 harmoniserade färgscheman, dialognamn, ikoninställningar, namnlist, uppdateringssökning, ångringshistorik och verktygsförinställningar.
+- l10n-lint: batch 164 har en dokumenterad DocBook-informationsnotis; batch 166 har en varning för bokstavlig Ctrl+1-9-notation inne i `<keycap>`; batch 167 har 0 fel och 0 varningar. Batch 168 har 0 l10n-lint-fel/varningar; en gränsteckeninfo och Hunspell-flaggan Mappinställningar dokumenteras. Batchens markup och platshållare matchar.
 - `ikontema` har lagts till i hunspell-sv och testas i båda ordlistorna. Övriga godtagna Hunspell-flaggor dokumenteras i respektive batch.
-- Ingen inskickning till GNOME har gjorts. Batchbevis finns i `batch-164/` till `batch-167/`.
+- Ingen inskickning till GNOME har gjorts. Batchbevis finns i `batch-164/` till `batch-168/`.
 
 ## Tidigare kataloggranskning
 
@@ -22,3 +22,14 @@
 
 Två befintliga poster använder nu **Fyll** som verktygsnamn och **fyllnadsverktyg** i löptext. Katalogens tidigare radgranskning och statistik ändras inte; ingen GNOME-inskickning har gjorts.
 - Validering av termrättningen: `msgfmt --check --check-format` godkändes; l10n-lint rapporterade 0 fel och inga varningar i de ändrade posterna. Markup, platshållare, pluralformer och radbrytningar är oförändrade. Hunspell-SV markerade bara Wilber, GIMP-maskotens namn.
+
+## Batch 168 — 2026-11-29
+
+20 strängar i dialogerna för verktygsförinställningar radgranskades mot aktuell POT och upstream-källfilerna `tool-presets-dialog.xml` samt `tool-preset-editor.xml`. Två översättningar rättades: taggmeningen gjordes idiomatisk, och verktygsnamnet Läkningsverktyg skrevs som etablerat UI-namn utan felaktig bestämd form. 0 nya översättningar. l10n-lint: 0 fel/0 varningar; en informationsnotis om att svensk meningsordföljd börjar med `Med` efter en källfras som börjar med `<guilabel>`. Markup/platshållare stämmer, `msgcmp` mot POT passerar. Hunspell-SV markerade `Mappinställningar`, korrekt sammansättning i länktext. Ingen GNOME-inskickning.
+
+## Källfiler för aktuell granskning
+
+- `gimp-help.master.dialogs.sv.original.po`: svensk fil hämtad från Damned Lies 2026-11-29 före lokala ändringar (271/834/2302).
+- `gimp-help.master.dialogs.current.pot`: aktuell POT 2026-11-29.
+- `gimp-help.master.dialogs.sv.reviewed.po`: lokal arbetskatalog mot aktuell POT (3407/0/0); radgranskning pågår.
+- `gimp-help.master.dialogs.sv.review.diff`: unified diff mellan aktuell upstream-fil och lokal arbetskatalog.
