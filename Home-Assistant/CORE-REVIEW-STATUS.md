@@ -1013,3 +1013,8 @@ Block **77 297–77 416:** 120/120 kontrollerade mot källkod, tidigare rapport,
 ### Fortsatt radgranskning · 2026-11-29
 
 Block **77 537–77 656:** 120/120 kontrollerade mot Core, Lokalise, tidigare rapporter och TM; 91 källtexter, 29 referenser, 120/120 platshållaruppsättningar. Sju ändringar sparade och återlästa; position 77 539 verifierades på nytt efter retroaktiv MQTT-rättelse. Termrapporten innehåller 333 kommenterade poster. Nästa åtgärd är helindexets dokumentationstäckning. Se `2026-11-29-reviewed-core-77537-77656.md` och QA/manifest.
+
+
+### Helindexlucka 20 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 2720–2846) har radgranskats. 115 aktuella källnycklar består av 73 direkta matchningar och 42 referenser; fem äldre nycklar saknar aktuell källväg och har lämnats för uppföljning. Fjorton ändringar sparades och återlästes från Lokalise, alla 42 referenser matchar live och platshållare passerar 120/120. Somfy MyLink-solskydd, fysiska Lutron-knapphändelser och Z-Wave JS-appterminologi korrigerades. Se `2026-11-29-reviewed-core-gap-0020-position-02720-02846.md`, QA och manifest.
