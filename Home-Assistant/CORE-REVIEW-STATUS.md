@@ -1210,3 +1210,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 57 · 2026-11-29
 
 120 positioner (7478–7597): 59 direkta källmatchningar, 52 live-referenser och 9 historiska källvägar. 14 ändringar sparades och API-återlästes; referenser 52/52, platshållare 120/120, tomma mål 0. MariaDB Core-appterminologin uppdaterades. Källfelet i MariaDB-titeln rapporterades i [issue #195324](https://github.com/home-assistant/core/issues/195324). TMX validerar med 48 616 poster. Nästa position 7598. Se `2026-11-29-reviewed-core-gap-0057-position-07478-07597.md`.
+
+### Granskningslucka 58 · 2026-11-29
+
+120 positioner (7598–7717): 69 direkta källmatchningar och 33 vanliga live-referenser. Tolv Tuya-nycklar med ett extra kolon verifierades mot aktuella källvägar (7 direkt, 5 referenser). Fyra historiska KNX-/MET-poster matchar aktiva ägare; sex vägar behålls som historik. 34 ändringar sparades och API-återlästes. Platshållare 120/120, tomma mål 0. Källfelen i dKey och OTBR rapporterades i [#195325](https://github.com/home-assistant/core/issues/195325) och [#195326](https://github.com/home-assistant/core/issues/195326). TMX validerar med 48 702 poster. Nästa position 7718. Se `2026-11-29-reviewed-core-gap-0058-position-07598-07717.md`.
