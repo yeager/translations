@@ -1214,3 +1214,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 58 · 2026-11-29
 
 120 positioner (7598–7717): 69 direkta källmatchningar och 33 vanliga live-referenser. Tolv Tuya-nycklar med ett extra kolon verifierades mot aktuella källvägar (7 direkt, 5 referenser). Fyra historiska KNX-/MET-poster matchar aktiva ägare; sex vägar behålls som historik. 34 ändringar sparades och API-återlästes. Platshållare 120/120, tomma mål 0. Källfelen i dKey och OTBR rapporterades i [#195325](https://github.com/home-assistant/core/issues/195325) och [#195326](https://github.com/home-assistant/core/issues/195326). TMX validerar med 48 702 poster. Nästa position 7718. Se `2026-11-29-reviewed-core-gap-0058-position-07598-07717.md`.
+
+### Granskningslucka 59 · 2026-11-29
+
+120 positioner (7718–7837): 56 direkta källmatchningar, 48 vanliga live-referenser, fyra nycklar med extra kolon som verifierats mot kanoniska källvägar samt åtta äldre Shelly-alias som synkats mot aktiva källägare. Fyra historiska rader saknar aktiv motsvarighet. 11 ändringar sparades och API-återlästes; referenser 51/51, platshållare 120/120, tomma mål 0. Fyra alarmtermer återanvände tidigare fullgranskning. TMX validerar med 48 773 poster. Nästa position 7838. Se `2026-11-29-reviewed-core-gap-0059-position-07718-07837.md`.
