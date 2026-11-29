@@ -1033,3 +1033,8 @@ Senaste live-deltabatch: `2026-11-28-reviewed-live-delta-908724391-927700835.md`
 
 
 Senaste live-deltabatch: `2026-11-28-reviewed-live-delta-927700837-929913502.md`; 24 nycklar granskade utan ändring och tre referensmål verifierade via API.
+
+
+### Senaste återgranskning · 2026-11-29
+
+Block **72 497–72 616:** 120/120 nycklar återverifierade. 116 direkta källmatchningar och fyra referenser till fyra live-kontrollerade ägare; 120/120 platshållare och TM-par stämmer. Inga säkra Lokalise-måländringar. Sju Midea-matprogramnamn har markerats med enskild uppföljningskommentar eftersom även den engelska källan är oklar och originalnamn saknas; de har inte gissats om. Se `2026-11-29-reviewed-core-72497-72616.md` och QA/manifest.
