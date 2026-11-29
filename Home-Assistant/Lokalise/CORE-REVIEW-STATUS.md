@@ -1350,3 +1350,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Senaste batch: 9038–9157
 
 120 positioner granskades: 107 aktuella källmatchningar, tre live-referenser och tio historiska Tractive/SMS-nycklar. 28 texter sparades och API-återlästes; 3/3 referenser verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 49 751 poster. Nästa position: **9158**. Se `2026-11-29-reviewed-core-gap-0070-position-09038-09157.md`.
+
+### Senaste batch: 9158–9277
+
+120 positioner granskades: 103 aktuella källmatchningar, 12 live-referenser och fem historiska nycklar utan exakt aktuell källväg. 44 texter sparades och API-återlästes; 12/12 referenser verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 49 818 poster. Nästa position: **9278**. Se `2026-11-29-reviewed-core-gap-0071-position-09158-09277.md`.
