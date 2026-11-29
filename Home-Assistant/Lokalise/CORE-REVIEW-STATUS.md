@@ -1312,3 +1312,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 61 · 2026-11-29
 
 120 positioner (7958–8077): 69 direkta källmatchningar och 51 live-referenser. Tre termförbättringar sparades och API-återlästes; referenser 51/51, platshållare 120/120, tomma mål 0. `svlang` hittade inga skrivregelfel eller anglicismer. Hunspell kontrollerades; kvarvarande flaggningar är HA-termer/produktnamn. Inga källkodsfel hittades. TMX validerar med 48 928 poster. Nästa position 8078. Se `2026-11-29-reviewed-core-gap-0061-position-07958-08077.md`.
+
+
+### Granskningslucka 62 · 2026-11-29
+
+120 positioner (8078–8197): 90 direkta källmatchningar och 30 live-referenser. 34 direktmatchade rader hade redan fullgranskats. En terminologisk förbättring (`Firmware` → `Fast programvara`) sparades och API-återlästes. Referenser 30/30, platshållare 120/120, tomma mål 0. `svlang` utan skrivregelfel eller anglicismer. Inga källkodsfel hittades i dessa strängar. TMX validerar med 48 989 poster. Nästa position 8198. Se `2026-11-29-reviewed-core-gap-0062-position-08078-08197.md` och `-changes.json`.
