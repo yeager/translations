@@ -1128,3 +1128,8 @@ Nästa 120 nycklar (indexpositioner 603–736) har radgranskats. 111 aktuella k�
 ### Helindexlucka 6 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 737–861) har radgranskats. 78 aktuella källnycklar består av 40 direkta matchningar och 38 referenser; 42 äldre nycklar saknar aktuell källväg. Fem ändringar sparades och återlästes från Lokalise, alla 38 referenser matchar live och platshållare passerar 120/120. Samsung-menynamnet `External Device Manager` behölls på engelska och markeras som osäkert tills en svensk TV-menyetikett kan verifieras. Den konservativa dokumentationsluckan minskade från 23 096 till 22 976 aktiva nycklar. Se `2026-11-29-reviewed-core-gap-0006-position-00737-00861.md`, QA och manifest.
+
+
+### Helindexlucka 7 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 862–986) har radgranskats. 82 aktuella källnycklar består av 56 direkta matchningar och 26 referenser; 38 äldre nycklar saknar aktuell källväg. Sjutton ändringar sparades och återlästes från Lokalise, alla 26 referenser matchar live och platshållare passerar 120/120. Flertryck för fysiska ZHA-/MQTT-knappar, Apples funktionsnamn Hitta och cover-lutningspositioner korrigerades med funktionskontext. Den konservativa dokumentationsluckan minskade från 22 976 till 22 856 aktiva nycklar. Se `2026-11-29-reviewed-core-gap-0007-position-00862-00986.md`, QA och manifest.
