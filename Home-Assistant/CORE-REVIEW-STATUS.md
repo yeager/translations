@@ -1206,3 +1206,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 56 · 2026-11-29
 
 120 positioner (7358–7477): 54 direkta källmatchningar, 56 live-referenser och 10 historiska källvägar. En rad hade tidigare fullständig granskning. 12 Lokalise-ändringar sparades och API-återlästes, varav fyra retroaktiva poster för samma Bluetooth-källtexter. Referenser 56/56, platshållare 120/120, tomma mål 0. Energi-källtextfelet rapporterades i [issue #195323](https://github.com/home-assistant/core/issues/195323). TMX validerar med 48 549 poster. Nästa position 7478. Se `2026-11-29-reviewed-core-gap-0056-position-07358-07477.md`.
+
+### Granskningslucka 57 · 2026-11-29
+
+120 positioner (7478–7597): 59 direkta källmatchningar, 52 live-referenser och 9 historiska källvägar. 14 ändringar sparades och API-återlästes; referenser 52/52, platshållare 120/120, tomma mål 0. MariaDB Core-appterminologin uppdaterades. Källfelet i MariaDB-titeln rapporterades i [issue #195324](https://github.com/home-assistant/core/issues/195324). TMX validerar med 48 616 poster. Nästa position 7598. Se `2026-11-29-reviewed-core-gap-0057-position-07478-07597.md`.
