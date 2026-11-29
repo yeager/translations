@@ -206,3 +206,6 @@ påfyllningsräknare.
 | Cover (Somfy MyLink shade) | solskydd | MyLink-implementeringen exponerar Somfy-skärmar/solskydd via Home Assistants cover-plattform. |
 | Pressed (Lutron physical button) | trycktes ned | Händelse för fysisk knapp på Lutron-fjärrkontroll. |
 | Released (Lutron physical button) | släpptes upp | Händelse när den fysiska Lutron-knappen släpps. |
+
+| MQTT topic | MQTT-ämne | MySensors: ämnen som MQTT-meddelanden publiceras till och prenumereras på. |
+| Baud rate | baudhastighet | Etablerad svensk fackterm för seriell överförings inställning; baudfrekvens är missvisande. |

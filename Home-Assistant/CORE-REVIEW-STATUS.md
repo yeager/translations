@@ -1033,3 +1033,13 @@ Nästa 120 nycklar (indexpositioner 2720–2846) har radgranskats. 115 aktuella 
 ### Helindexlucka 20 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 2720–2846) har radgranskats. 115 aktuella källnycklar består av 73 direkta matchningar och 42 referenser; fem äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Fjorton ändringar sparades och återlästes från Lokalise, alla 42 referenser matchar live och platshållare passerar 120/120. Somfy MyLink-solskydd, fysiska Lutron-knapphändelser och Z-Wave JS-appterminologi korrigerades. Se `2026-11-29-reviewed-core-gap-0020-position-02720-02846.md`, QA och manifest.
+
+
+### Helindexlucka 21 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 2847–2975) har radgranskats. 113 aktuella källnycklar består av 56 direkta matchningar och 57 referenser; sju äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Elva ändringar sparades och återlästes från Lokalise, alla 57 referenser matchar live och platshållare passerar 120/120. MySensors MQTT-ämnen och baudhastighet rättades; MySensors- och Tesla-produktnamn behölls. Se `2026-11-29-reviewed-core-gap-0021-position-02847-02975.md`, QA och manifest.
+
+
+### Helindexlucka 21 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 2847–2975) har radgranskats. 113 aktuella källnycklar består av 56 direkta matchningar och 57 referenser; sju äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Elva ändringar sparades och återlästes från Lokalise, alla 57 referenser matchar live och platshållare passerar 120/120. MySensors MQTT-ämnen och baudhastighet rättades; MySensors- och Tesla-produktnamn behölls. Se `2026-11-29-reviewed-core-gap-0021-position-02847-02975.md`, QA och manifest.
