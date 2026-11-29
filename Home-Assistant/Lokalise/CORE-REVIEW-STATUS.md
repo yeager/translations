@@ -1188,3 +1188,8 @@ Nästa 120 nycklar (indexpositioner 2174–2313) har radgranskats. 98 aktuella k
 ### Helindexlucka 17 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 2314–2447) har radgranskats. 87 aktuella källnycklar består av 5 direkta matchningar och 82 referenser; 33 äldre nycklar saknar aktuell källväg. Ingen text behövde ändras. Alla 82 referensmål matchar live och platshållare passerar 120/120. Tasmotas tidigare granskade discovery-ämnesterminologi behölls. Se `2026-11-29-reviewed-core-gap-0017-position-02314-02447.md`, QA och manifest.
+
+
+### Helindexlucka 18 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 2448–2581) har radgranskats. 109 aktuella källnycklar består av 60 direkta matchningar och 49 referenser; 11 äldre nycklar saknar aktuell källväg. Åtta ändringar sparades och återlästes från Lokalise, alla 49 referenser matchar live och platshållare passerar 120/120. Cloudflare DNS-poster, deCONZ-knapphändelser och Home Assistant Cloud-systemstatus rättades i sitt respektive sammanhang. Se `2026-11-29-reviewed-core-gap-0018-position-02448-02581.md`, QA och manifest.

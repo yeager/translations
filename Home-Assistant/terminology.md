@@ -70,3 +70,6 @@ E3/DC-förslagen är medvetet separerade från kanonisk Home Assistant-TMX tills
 | Physical button double press (HomeKit Controller) | trycktes ned två gånger | Avser två fysiska knapptryckningar och följer samma formulering som andra HA-knapphändelser. |
 | Physical button long press (HomeKit Controller) | trycktes ned och hölls intryckt | Avser en knapp som hålls fysiskt nedtryckt. |
 | Discovery topic prefix (Tasmota) | upptäcktsämnesprefix | Home Assistant/Tasmota använder MQTT-ämnen för discovery; tidigare granskning har sparat samma term i fältetikett och valideringsfel. |
+
+| DNS record (Cloudflare) | DNS-post | Cloudflare-integrationen listar DNS A-poster som kan uppdateras; den kortare ”Poster” döljer typen av post. |
+| Relayer (Home Assistant Cloud) | reläserver | Systemhälsan visar om instansen är ansluten till Home Assistant Clouds reläserver. |
