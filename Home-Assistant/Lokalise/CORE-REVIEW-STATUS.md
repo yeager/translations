@@ -1307,3 +1307,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 60 · 2026-11-29
 
 120 positioner (7838–7957): 56 direkta källmatchningar, 63 live-referenser och en äldre standby-nyckel som matchar gemensam aktiv ägare. 7 ändringar sparades och API-återlästes; referenser 63/63, platshållare 120/120, tomma mål 0. En tidigare fullgranskad rad återanvändes. TMX validerar med 48 828 poster. Nästa position 7958. Se `2026-11-29-reviewed-core-gap-0060-position-07838-07957.md`.
+
+
+### Granskningslucka 61 · 2026-11-29
+
+120 positioner (7958–8077): 69 direkta källmatchningar och 51 live-referenser. Tre termförbättringar sparades och API-återlästes; referenser 51/51, platshållare 120/120, tomma mål 0. `svlang` hittade inga skrivregelfel eller anglicismer. Hunspell kontrollerades; kvarvarande flaggningar är HA-termer/produktnamn. Inga källkodsfel hittades. TMX validerar med 48 928 poster. Nästa position 8078. Se `2026-11-29-reviewed-core-gap-0061-position-07958-08077.md`.
