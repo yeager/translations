@@ -173,6 +173,12 @@ GIMP har etablerade verktygs- och filtertermer; kontrollera sammanhanget och
 | Semi-Flatten (filter) | Halvutplattning | Filter som lägger färg i halvgenomskinliga områden. |
 | Image Map | bildkarta | GIMP-filter för klickbara områden i en bild. |
 | hot spot (image map) | aktivt område | Klickbart område i en bildkarta. |
+| Windows Cursor (GIMP-export) | Microsoft Windows-muspekare | Filformat för icke-animerade muspekare; används också i exportdialogens namn. |
+| hot spot (Windows cursor) | aktiv punkt | Positionen på muspekaren som fungerar som klickpunkt; skilj från *aktivt område* i en bildkarta. |
+| C-Source (GIMP-export) | C-källkod | Etikett för export som C-källkod. |
+| Run-Length-Encoding | skurlängdskodning | Komprimeringsmetod; skriv *1-bitars skurlängdskodning* när bitdjupet anges. |
+| pixel | bildpunkt | Använd *bildpunkt* i användartext. |
+| Colored HTML text | Färgkodad HTML-text | GIMP-exportformat som återger bildpunkter som tecken med färgad bakgrund. |
 | semi-transparency | halvgenomskinlighet | När ett bildformat simulerar genomskinlighet utan alfakanal. |
 | transparency / transparent | genomskinlighet / genomskinlig | Beskriv pixelers eller bildområdens alfavärde; undvik *transparans* och *transparant*. |
 | opaque | ogenomskinlig | Pixel eller bildområde med full täckande färg; motsats till genomskinlig. |

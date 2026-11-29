@@ -143,3 +143,6 @@ Batch 99 granskade 31 poster om DDS-lager, kub-/volymmappningar, texturarrayer o
 
 
 Batch 100 granskade 31 poster om mipmap-filter, kantövergång och gammakorrigering i DDS-exporten. 26 nya svenska översättningar; namnen på fem filter behölls. Strukturkontroll och `l10n-lint` godkända (0 avvikelser, 0 fel, 0 varningar). Hunspell-undantag för filter-, färg- och texturtermer dokumenteras i `hunspell-undantag-batch-100.md`. 430 synliga oöversatta strängar återstår; 62 `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
+
+
+Batch 101 granskade 31 poster om Microsoft Windows-muspekare, C-källkod och färgad HTML-export. 29 nya svenska texter; `cur` och `GIMP_IMAGE_RUN_LENGTH_DECODE` behölls som identifierare. Strukturkontroll: 0 avvikelser. `l10n-lint`: 0 fel och 0 varningar. Hunspell-flaggar för filformat, kod och tekniska sammansättningar dokumenteras i `hunspell-undantag-batch-101.md`. 399 synliga oöversatta strängar återstår; 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
