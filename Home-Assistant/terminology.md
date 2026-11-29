@@ -1,6 +1,6 @@
 # Home Assistant: svenska termer
 
-Senast uppdaterad: 2026-11-28
+Senast uppdaterad: 2026-11-29
 
 Listan innehåller beslut som är kontrollerade i Home Assistants konkreta
 entitets- och UI-kontext. Den är inte en generell ordlista och ersätter inte
@@ -211,3 +211,25 @@ påfyllningsräknare.
 | Baud rate | baudhastighet | Etablerad svensk fackterm för seriell överförings inställning; baudfrekvens är missvisande. |
 
 | Frost guard (Netatmo thermostat) | frostskydd | Termostatens frysskyddsläge; skilj från en fristående frostvakt. |
+
+| Read Precision (OpenTherm Gateway) | avläsningsprecision | Inställningsetikett för precision när värden läses från gatewayen; håll parallell med inställningsprecision. |
+| Set Precision (OpenTherm Gateway) | inställningsprecision | Inställningsetikett för precision när värden skrivs till gatewayen; skilj från avläsningsprecision. |
+| Temporary Setpoint Override Mode | läge för tillfällig åsidosättning av börvärdet | OpenTherm Gateway-termostat; tillfällig åsidosättning av det inställda börvärdet. |
+| Time type | typ av tid | Google Maps Travel Time; väljer vilken typ av angiven avgångs- eller ankomsttid som används. |
+| BLID was truncated | BLID-värdet har kapats | Roomba-fel: värdet har trunkerats tekniskt, inte bara kortats redaktionellt. |
+| ScreenLogic gateway | ScreenLogic-gateway | Skilj upptäckta gateways från manuell inmatning; svensk pluralform är gatewayer. |
+| My Pages (Verisure) | My Pages | Verisures kontoportalnamn behålls på engelska som produktnamn. |
+| invalid token data (OAuth2) | ogiltiga data för åtkomsttoken | Gemensamt OAuth2-fel; undvik den svårlästa sammansättningen tokendata. |
+| Origin (Waze Travel Time) | startpunkt | Ruttens startläge; håll parallell med slutpunkt. |
+| Destination (Waze Travel Time) | slutpunkt | Ruttens mål; parallell term till startpunkt. |
+| vignette (road pricing) | vägmärke | Betalvägsmärke/-märke som krävs för färd på vissa vägar; undvik falska vännen vinjett. |
+| Discovered device (setup result) | hittades | Naturlig statusform i konfigurationsflöden i stället för imperfektformen upptäckte. |
+| Non-OK result (API response) | status som inte är OK | Bosch SHC API-fel: Non-OK avser API-svarets status, inte ett abstrakt resultat. |
+| trivial setup code (HomeKit) | alltför enkel installationskod | Osäker kod som är lätt att gissa; ”trivial” blir missvisande på svenska. |
+| Precision (integration/derivative sensor) | antal decimaler | Fältet styr hur många decimaler sensorvärdet avrundas till enligt Core-källans hjälpttext. |
+| Riemann sum | Riemannsumma | Home Assistant-integrationssensorn uppskattar integralen av sensorvärdet med en Riemannsumma. |
+| Derivative sensor | derivatasensor | Home Assistants derivatahjälpare beräknar förändringen i en källsensors värden. |
+| Inverter size (Forecast.Solar) | växelriktarens effekt (watt) | Avser växelriktarens kapacitet i watt, inte dess fysiska mått. |
+| Cover group (Home Assistant) | jalusigrupp | UI-etikett för en grupp av cover-entiteter; följer HA:s tidigare termval för cover-domänen. |
+| Binary sensor group (Home Assistant) | binärsensorgrupp | UI-etikett för en grupp av binärsensorer; skrivs som svensk sammansättning. |
+| Offline (WiZ bulb status) | frånkopplad | Beskriver att lampan inte kan nås; undviker anglicismen ”offline” i statusmeddelandet. |
