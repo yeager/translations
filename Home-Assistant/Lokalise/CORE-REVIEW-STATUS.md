@@ -25,6 +25,12 @@ Lokalise-projekt: `130246255a974bd3b5e8a1.51616605`.
 - Hunspell-SV felmarkerade den etablerade sammansättningen `värmekretspumpen`, belagd i svenska värmesystemmanualer. Termen och böjningarna lades till i den lokala ordlistearbetskopian; 19 tester passerar. Fyra föråldrade positiva testord som redan tagits bort ur ordlistan städades ur testkorpusen. Verktygsfixen publicerades på `yeager/hunspell-sv` i commit `cfa0fe9`; 19 tester passerade och ingen ny release gjordes.
 - En separat live-delta på 3 310 ändringar är avstämd: 2 797 exakta tidigare granskningar, 512 följdgranskningar, 0 aktiva delta. Det är separat från de 203 källbladsavvikelserna: 198 felaktigt formaterade nycklar, fyra redan täckta blad och en saknad nyckel.
 
+### Historiskt rapportglapp avstämt · 2026-11-29
+
+- **71 897–72 016:** 120/120 aktiva poster kontrollerade på nytt. 95 direkta källtexter matchar; 24 referenser matchar alla liveägare. 119 mål återverifierades mot tidigare TM utan ändring. Powersensors `unknown` är spårat till Frontends gemensamma `state::default::unknown` (`Unknown` → `Okänd`) och kvarstår i TMX som `source-path-follow-up`, eftersom Core-källan returnerar `None`. Se `2026-11-29-reviewed-core-71897-72016.md` och QA/manifest.
+- **72 017–72 136:** 120/120 kontrollerade; 99 direkta källor och 21 referenser till sju mål. Två iZone-etiketter ändrades från `Spjällets maxvärde/minvärde` till `Maximalt/Minimalt luftflöde`, enligt entiteternas procentbaserade `airflow_max`/`airflow_min`; båda API-återlästes. Övriga 118 mål matchar tidigare granskad TM. Se `2026-11-29-reviewed-core-72017-72136.md` och QA/manifest.
+- Kvar i det här indexglappet: **72 137–72 496** (360 aktiva positioner). Andra äldre intervall ska fortfarande inventeras; granskningen är inte klar.
+
 ### Senaste batch · 2026-11-29
 
 Block **77 657–77 746**: 90/90 poster granskade mot Core-revision `d196f8e1c81f381e13aff5c16173a065e4d63d8a` (76 direkta strängar, 14 referenser). Alla källor stämmer, referensmål verifierades hos ägarna och platshållare matchar 90/90. Sju ändringar sparades i Lokalise och API-återlästes. TMX:en uppdaterades till 42 468 poster (42 236 Lokalise-ID:n och 232 äldre nycklar). Se `2026-11-29-reviewed-core-77657-77746.md`, QA-JSON och TMX-manifest.
