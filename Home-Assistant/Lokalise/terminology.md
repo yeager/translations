@@ -281,3 +281,8 @@ påfyllningsräknare.
 | Pull/Retract (SwitchBot Bot mode) | läge för tryck och drag | SwitchBot-läge för att hantera vippbrytare genom att trycka och dra. |
 | meal insert size (Litter-Robot) | portionsstorlek | Mängd foder per portion; källvärdet anges i cups. |
 | cycle delay (Litter-Robot) | väntetid före rengöringscykeln | Fördröjning innan rengöringscykeln börjar. |
+
+| battery discharging power | batteriets urladdningseffekt | Growatt power sensors; explicitly distinguish W/kW power from accumulated energy. |
+| battery charging power | laddningseffekt för batteri | Growatt TLX sensor values measured in W. |
+| battery power flow | batteriets effektflöde (negativt vid urladdning) | Growatt source explicitly marks discharge values negative. |
+| load percentage | belastning i procent | Provisional Growatt label; the source has `loadPercent`, while Core classifies the sensor as battery. |
