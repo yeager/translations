@@ -1027,3 +1027,17 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Earmark Picker | kandidatväljare | Väljaren för möjliga kandidatvärden i en ruta. |
 | Highlighter (Sudoku) | markering / markeringar | Funktionen markerar rad, block och likadana siffror; det är inte en penna. |
 | X-Wing | X-Wing | Namn på en Sudoku-teknik; behåll egennamnet. |
+
+
+## Kortspel och patienser
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| FreeCell | Kungen | Svenskt namn på patiensspelet i Solitaire; förväxla inte med Napoleon på S:t Helena. |
+| Spider | Spindelharpan | Etablerat svenskt namn på patiensspelet. |
+| stock (card stack) | talong | Kort som ännu inte delats ut. |
+| waste (card stack) | kasthög | Hög med kort som dragits från talongen. |
+| tableau | spelplan | Spelområdets ordnade korthögar. |
+| foundation | grundhög | Hög där korten byggs upp efter färg och valör. |
+| seed (random seed) | slumptalsfrö | Tal som styr kortens ordning. |
+| plugin | insticksmodul | Använd denna svenska term i GNOME-texter. |
