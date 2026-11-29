@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
-- **Lokal arbetskopia efter batch 49:** 1 189 översatta  750 fuzzy och 1 468 tomma poster; 1 406 synliga strängar och 62 källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 959 poster i 49 batcher: 873 nya översättningar, 83 fuzzy-poster granskade (63 rättade och 20 lämnade oförändrade) samt fyra formatvariabler bevarade oförändrade.
+- **Lokal arbetskopia efter batch 49:** 1 189 översatta, 750 fuzzy och 1 468 tomma poster; 1 406 synliga strängar och 62 källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 918 poster i 49 batcher; 832 nya översättningar. 83 fuzzy-poster granskades (63 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
