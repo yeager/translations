@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
-- **Lokal arbetskopia efter batch 110:** 2 418 översatta, 683 fuzzy och 306 tomma poster; 244 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 2 149 poster i 110 batcher; 1 936 nya översättningar och 21 befintliga översättningar rättade. 151 fuzzy-poster har granskats (147 rättades och 4 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 111:** 2 422 översatta, 679 fuzzy och 306 tomma poster; 244 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 2 153 poster i 111 batcher; 1 936 nya översättningar och 29 befintliga översättningar rättade. 155 fuzzy-poster har granskats (151 rättades och 4 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-29.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -171,3 +171,5 @@ Batch 108 rättade två fuzzy-etiketter: `Theme Preferences` → `Temainställni
 Batch 109 rättade fem fuzzy-etiketter i gränssnittsinställningarna: `Interface` → `Gränssnitt`, `Preview` → `Förhandsgranskning`, `Navigation preview size` → `Storlek på navigeringsförhandsvisning`, `User Interface Preferences` → `Inställningar för användargränssnittet` och `Previews` → `Förhandsvisningar`. `l10n-lint`: 0 fel/varningar; Hunspell-sv utan flaggningar. API:t svarade HTTP 429; sparad POT-snapshot användes.
 
 Batch 110 rättade fyra fuzzy-etiketter: `Input Devices Preferences` → `Inställningar för inmatningsenheter`, `Pointers and Paint Tools` → `Pekare och målarverktyg`, `Pointer mode` → `Pekarläge` och `Input Controllers Preferences` → `Inställningar för inmatningsenheter`. `l10n-lint`: 0 fel/varningar; Hunspell-sv utan flaggningar. Damned Lies fortsätter svara HTTP 429; senast sparade POT-snapshot användes.
+
+Batch 111 rättade fyra fuzzy-poster: `Import Policies` → `Importpolicyer`, `Color profile policy` → `Importpolicy för färgprofiler`, `Export Policies` → `Exportpolicyer` och `Export File Type` → `Filtyp för export`. `l10n-lint`: 0 fel/varningar; Hunspell-sv utan flaggningar. HTTP 429 hindrade ny statuskontroll; sparad POT-snapshot användes.
