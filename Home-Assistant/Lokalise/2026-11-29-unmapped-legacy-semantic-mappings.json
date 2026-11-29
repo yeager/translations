@@ -1779,9 +1779,7 @@
     }
   ],
   "remaining_unmapped_keys": [
-    "component::powersensor_au::entity::sensor::device_role::state::unknown",
-    "component::prusalink::platform::sensor::state::prusalink__printer_state::cancelling",
-    "component::prusalink::platform::sensor::state::prusalink__printer_state::pausing"
+    "component::powersensor_au::entity::sensor::device_role::state::unknown"
   ],
   "nonleaf_metadata_keys": [
     {
@@ -1982,19 +1980,33 @@
       "key": "component::powersensor_au::entity::sensor::device_role::state::unknown",
       "english": "Unknown",
       "swedish": "Okänd",
-      "finding": "Current integration sends None for an unassigned role and says HA displays unknown; current option Not yet assigned is not the same enum value. Confirm localized UI rendering before claiming runtime coverage."
-    },
+      "finding": "The current Powersensor integration assigns None when the role is missing. Its code comments say HA displays this as unknown. Current frontend computes unknown/unavailable with localize(\"state.default.unknown\"); this is frontend-owned runtime text, not a current Core integration translation key. The Swedish UI resource value was not independently verified from the current frontend locale bundle; keep a UI-locale follow-up, not a Core string gap.",
+      "source_evidence": {
+        "core_revision": "d196f8e1c81f381e13aff5c16173a065e4d63d8a",
+        "core_path": "homeassistant/components/powersensor_au/sensor.py",
+        "frontend_revision": "12008d3a06e4197a6b5059ab11a451a035c34dfc",
+        "frontend_path": "src/common/entity/compute_state_display.ts",
+        "frontend_english_translation_path": "src/translations/en.json state.default.unknown"
+      }
+    }
+  ],
+  "retired_historical_keys": [
     {
       "key": "component::prusalink::platform::sensor::state::prusalink__printer_state::cancelling",
-      "english": "Cancelling",
-      "swedish": "Avbryter",
-      "finding": "Current PrusaLink PrinterState source omits cancelling; historical state is no longer an active translation key."
+      "legacy_english": "Cancelling",
+      "legacy_swedish": "Avbryter",
+      "finding": "Not present in the current PrusaLink PrinterState enum in pyprusalink 3.0.0, the version pinned by HA Core. Current enum states are IDLE, BUSY, PRINTING, PAUSED, FINISHED, STOPPED, ERROR, ATTENTION, READY. Historical key is not an active Core translation gap; it remains an archive candidate."
     },
     {
       "key": "component::prusalink::platform::sensor::state::prusalink__printer_state::pausing",
-      "english": "Pausing",
-      "swedish": "Pausar",
-      "finding": "Current PrusaLink PrinterState source omits pausing; historical state is no longer an active translation key."
+      "legacy_english": "Pausing",
+      "legacy_swedish": "Pausar",
+      "finding": "Not present in the current PrusaLink PrinterState enum in pyprusalink 3.0.0, the version pinned by HA Core. Historical key is not an active Core translation gap; it remains an archive candidate."
     }
-  ]
+  ],
+  "retired_source_evidence": {
+    "home_assistant_core_revision": "d196f8e1c81f381e13aff5c16173a065e4d63d8a",
+    "home_assistant_core_manifest": "homeassistant/components/prusalink/manifest.json (pyprusalink==3.0.0)",
+    "pyprusalink_enum": "https://github.com/home-assistant-libs/pyprusalink/blob/3.0.0/pyprusalink/types.py#L99-L110"
+  }
 }
