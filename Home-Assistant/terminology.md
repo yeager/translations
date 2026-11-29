@@ -241,3 +241,22 @@ påfyllningsräknare.
 | From Harbour (ferry route) | avgångshamn | Startpunkt för en färjerutt. |
 | To Harbour (ferry route) | ankomsthamn | Slutpunkt för en färjerutt. |
 | Application credentials (Home Assistant) | autentiseringsuppgifter för program | Home Assistants uppgifter för att ett program ska kunna autentisera sig mot en tjänst. |
+
+| Power production phase Lx | producerad effekt i fas Lx | DSMR momentaneffekt; använd samma fras för L1, L2 och L3. |
+| Power consumption phase Lx | förbrukad effekt i fas Lx | DSMR momentaneffekt; använd samma fras för L1, L2 och L3. |
+| Voltage sag count | antal spänningsdippar i fas Lx | DSMR-räknare för kortvariga spänningssänkningar; Svenska kraftnät använder termen spänningsdipp. |
+| Voltage swell count | antal spänningshöjningar i fas Lx | DSMR-räknare för kortvariga spänningshöjningar. |
+| Room size (square meters) | rumsstorlek | Rituals Perfume Genie-inställning som väljer rumsytan i kvadratmeter. |
+| Device override (Insteon) | åsidosättning för enheten | Menyåtgärd för att lägga till eller ta bort särskilda enhetsinställningar. |
+| Light rain | lätt regn | Buienradar-väderprognos; undvik jämförande lättare när källan bara anger light. |
+| Light snow | lätt snöfall | Buienradar-väderprognos; skriv lätt snöfall, inte lättare snöfall. |
+| Weather code | väderkod | Svensk sammansättning för Buienradars prognoskod. |
+| Rain amount (Buienradar) | regnmängd | Nederbördsgivare vars värde anges i millimeter; använd för daily, hourly, minimum och maximum amount. |
+| Minimum/maximum rain (Buienradar) | minsta/största regnmängd | Prognosspann i millimeter; undvik substantivet ”regn” ensamt efter minsta/största. |
+| Precipitation forecast average | genomsnittlig nederbördsintensitet | Buienradar anger enheten mm/h, alltså intensitet. |
+| Precipitation forecast total | total nederbörd enligt prognosen | Total mängd enligt prognosen, mätt i millimeter. |
+| spot cleaning (Roborock) | punktstädning | Status för riktad rengöring av en liten yta. |
+| radio signal jamming (Yale alarm) | radiosignalstörning | Yale-sensor för störning som hindrar hubbens radiokommunikation. |
+| Maximum (group sensor option) | maximum | Substantiv och parallellt alternativ till `Minimum`. |
+| Statistical range (group sensor) | variationsbredd | Group-källkoden beräknar maximum minus minimum. |
+| re-authenticate (YouTube) | autentisera på nytt | Idiomatisk verbfras i integrationsflödet. |

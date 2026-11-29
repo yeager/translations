@@ -14,3 +14,11 @@ Granskade nycklar omfattar Discovergy, Renson, Roborock, YouTube, Climate och Ap
 | `component::discovergy::entity::sensor::total_power::name` | `Total ström` | `Total effekt` | `Power` är effekt, inte elektrisk ström. |
 | `component::roborock::entity::sensor::cleaning_area::name` | `Städad area` | `Städad yta` | Naturlig svensk term för rengjord golvyta. |
 | `component::roborock::entity::sensor::total_cleaning_area::name` | `Totalt städad area` | `Total städad yta` | Naturlig svensk term för ackumulerad rengjord golvyta. |
+
+## Komplettering 2026-11-29 — batch 78
+
+YouTubes återautentiseringstext putsades språkligt.
+
+| Fullständig nyckel | Tidigare svenska | Aktuell svenska | Motivering |
+|---|---|---|---|
+| `component::youtube::config::step::reauth_confirm::description` | `YouTube-integrationen behöver återautentisiera ditt konto` | `YouTube-integrationen behöver autentisera ditt konto på nytt` | `Autentisera på nytt` är idiomatiskt och tydligare än den direkta kalken `återautentisera`. |

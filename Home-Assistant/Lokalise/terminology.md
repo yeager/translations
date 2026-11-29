@@ -255,3 +255,8 @@ påfyllningsräknare.
 | Minimum/maximum rain (Buienradar) | minsta/största regnmängd | Prognosspann i millimeter; undvik substantivet ”regn” ensamt efter minsta/största. |
 | Precipitation forecast average | genomsnittlig nederbördsintensitet | Buienradar anger enheten mm/h, alltså intensitet. |
 | Precipitation forecast total | total nederbörd enligt prognosen | Total mängd enligt prognosen, mätt i millimeter. |
+| spot cleaning (Roborock) | punktstädning | Status för riktad rengöring av en liten yta. |
+| radio signal jamming (Yale alarm) | radiosignalstörning | Yale-sensor för störning som hindrar hubbens radiokommunikation. |
+| Maximum (group sensor option) | maximum | Substantiv och parallellt alternativ till `Minimum`. |
+| Statistical range (group sensor) | variationsbredd | Group-källkoden beräknar maximum minus minimum. |
+| re-authenticate (YouTube) | autentisera på nytt | Idiomatisk verbfras i integrationsflödet. |
