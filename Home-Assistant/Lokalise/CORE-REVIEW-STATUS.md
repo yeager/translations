@@ -27,7 +27,7 @@ Lokalise-projekt: `130246255a974bd3b5e8a1.51616605`.
 2. En administratör behöver arkivera eller rätta 32 källtomma metadata-poster (18 container-path, 14 saknade paths); åtta innehåller inaktuella Tom/Tomma-testvärden.
 3. Kontrollera de 9 360 aktiva nycklarna utan motsvarighet i aktuell Core-källa mot äldre källarkiv och fastställ vilka som ska arkiveras.
 
-4. Följ upp E3/DC-värdena `Control bypass`, `External farm`, `Farm` samt Lunatones `system extension`; deras fullständiga kommentarer finns i 75-radersrapporten.
+4. E3/DC-värdena `Control bypass`, `External farm` och `Farm` har nu källgranskats. Tre alternativa termer ligger enbart som osparade lokala förslag i `2026-11-29-e3dc-lunatone-local-proposals.tmx`; exakt svensk E3/DC-produktterminologi är ännu osäker. Lunatones `system extension` har verifierats mot tillverkarens manual och den sparade översättningen behålls. Se `2026-11-29-E3DC-Lunatone-terminology-followup.md`.
 
 Färsk nyckeltäckning och fullständig lista över saknade poster: `2026-11-29-current-core-source-key-coverage.md` och `.json`. Den tidigare Lokalise-indexgenomgången till position 77 656 och de daterade radbatcherna nedan är historik, inte bevis för att den nya upstream-revisionens saknade nycklar har importerats.
 

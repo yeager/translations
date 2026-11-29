@@ -53,3 +53,15 @@ magenta, trefärg och gul patron. Påfyllningsräknare är medvetet utelämnade
 i väntan på en tydligare betydelsekontroll. Den kontrollen är nu genomförd:
 batch 50 omfattar tio sparade och återlästa diagnostiska
 påfyllningsräknare.
+
+
+## E3/DC och Lunatone · 2026-11-29
+
+| Term | Befintlig sparad översättning | Lokal rekommendation | Status och kommentar |
+| --- | --- | --- | --- |
+| Control bypass | Förbikoppling av styrning | Förbikoppling av regleringen | Osparat förslag; E3/DC:s registerterm är regleringsbypass. Svensk produktterm behöver verifieras. |
+| External farm | Extern anläggning | Extern mätare för energipark | Osparat och osäkert förslag; E3/DC:s produktmaterial beskriver mätare för energiparker och externa producenter/förbrukare. |
+| Farm (E3/DC meter type) | Anläggning | Energipark | Osparat och osäkert förslag; källan använder ”energy farm”, men ingen svensk officiell produktterm har hittats. |
+| system extension (Lunatone DALI) | systemutbyggnad | systemutbyggnad | Befintlig sparad text behålls. Tillverkarens manual bekräftar att funktionen utökar ett befintligt DALI-system och bevarar redan adresserade enheter. |
+
+E3/DC-förslagen är medvetet separerade från kanonisk Home Assistant-TMX tills de är sparade och återlästa i Lokalise. Fullständiga nycklar, källor och status finns i `Lokalise/2026-11-29-E3DC-Lunatone-terminology-followup.md` och `Lokalise/2026-11-29-e3dc-lunatone-local-proposals.tmx`.
