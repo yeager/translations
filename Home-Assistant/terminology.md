@@ -233,3 +233,6 @@ påfyllningsräknare.
 | Cover group (Home Assistant) | jalusigrupp | UI-etikett för en grupp av cover-entiteter; följer HA:s tidigare termval för cover-domänen. |
 | Binary sensor group (Home Assistant) | binärsensorgrupp | UI-etikett för en grupp av binärsensorer; skrivs som svensk sammansättning. |
 | Offline (WiZ bulb status) | frånkopplad | Beskriver att lampan inte kan nås; undviker anglicismen ”offline” i statusmeddelandet. |
+| plugin (Home Assistant software) | insticksmodul | Översätt generiska programmoduler så här; behåll endast produktnamn, kod och identifierare som källan kräver. |
+| select entity (Home Assistant domain) | select-entitet | Teknisk entitetstyp i Home Assistant; behåll domännamnet för att skilja den från en generell väljare. |
+| RTSP transport protocol (Home Assistant camera) | RTSP-transportprotokoll | Teknisk etikett för kamerans strömanslutning; behåll protokollförkortningen RTSP. |

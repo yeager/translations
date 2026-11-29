@@ -12,7 +12,7 @@ Senaste verifiering mot upstream d196f8e1c81f381e13aff5c16173a065e4d63d8a: effek
 
 Nya radgranskningar 71 897–72 136 den 2026-11-29 finns i `Lokalise/2026-11-29-reviewed-core-71897-72016.md` och `Lokalise/2026-11-29-reviewed-core-72017-72136.md`; två iZone-mål korrigerades och API-återlästes.
 
-Terminologiarbetet 2026-11-29 finns i [HTML-rapporten](../TERMINOLOGY-REPORT-HA-MA-2026-11-29.html): 213 termposter, alla kommenterade. Äldre/aktuella plattformsjämförelsen omfattar 339 entydiga par: 26 korrigeringar har sparats och API-återlästs; färsk kontroll av alla 63 visar att samtliga rekommendationer nu är live. Se `Lokalise/2026-11-29-legacy-platform-swedish-target-review.md` och dess API-avstämning.
+Terminologiarbetet 2026-11-29 finns i [HTML-rapporten](../TERMINOLOGY-REPORT-HA-MA-2026-11-29.html): 216 termposter, alla kommenterade. Äldre/aktuella plattformsjämförelsen omfattar 339 entydiga par: 26 korrigeringar har sparats och API-återlästs; färsk kontroll av alla 63 visar att samtliga rekommendationer nu är live. Se `Lokalise/2026-11-29-legacy-platform-swedish-target-review.md` och dess API-avstämning.
 
 Tidigare batchhistorik följer nedan; den ska läsas som historik, inte som aktuell täckningsstatus.
 
@@ -1118,3 +1118,13 @@ Nästa 120 nycklar (Lokalise-positioner 3100–3230) har radgranskats: 102 aktue
 ### Granskningslucka 36 · 2026-11-29
 
 120 poster, positioner 4933–5076: 110 aktuella poster (49 direkta och 61 referenser) samt 10 historiska nycklar utan exakt aktuell källväg, alla redan dokumenterade. 22 måltexter korrigerades och API-återlästes; referenserna matchar 61/61, platshållare 120/120. Fyra giltiga HA-sammansättningar lades till i Hunspell-SV och dess regressioner (20/20 tester, ingen release). Terminologirapporten korrigerades till 213 kommenterade poster. Se `2026-11-29-reviewed-core-gap-0036-position-04933-05076.md`, QA och manifest.
+
+
+### Granskningslucka 37 · 2026-11-29
+
+120 poster, positioner 5077–5197: 98 aktuella poster (50 direkta och 48 referenser) samt 22 historiska nycklar utan exakt aktuell källväg, samtliga redan rapporterade. 23 måltexter korrigerades och API-återlästes; referenserna matchar 48/48, platshållare 120/120. Fibaro-insticksmoduler, Home Assistant-select-entitet och utility-meter-termer verifierades. Se `2026-11-29-reviewed-core-gap-0037-position-05077-05197.md`, QA och manifest.
+
+
+### Terminologikorrigering · 2026-11-29-plugin-to-insticksmodul-reconciliation
+
+Två tidigare granskade Core-mål uppdaterades retroaktivt från `plugin/plugins` till `insticksmodul/insticksmoduler` enligt användarens termbeslut. Båda värdena sparades och återlästes från Lokalise; aktuell TMX uppdaterades. Se `2026-11-29-plugin-to-insticksmodul-reconciliation.md` och JSON.
