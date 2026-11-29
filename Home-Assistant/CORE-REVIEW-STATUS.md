@@ -1222,3 +1222,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 60 · 2026-11-29
 
 120 positioner (7838–7957): 56 direkta källmatchningar, 63 live-referenser och en äldre standby-nyckel som matchar gemensam aktiv ägare. 7 ändringar sparades och API-återlästes; referenser 63/63, platshållare 120/120, tomma mål 0. En tidigare fullgranskad rad återanvändes. TMX validerar med 48 828 poster. Nästa position 7958. Se `2026-11-29-reviewed-core-gap-0060-position-07838-07957.md`.
+
+### Batch 76: 9758–9877
+
+120 positioner granskade mot Core `caed1d35c8939e89e5a4431cb4e0efb5429eefca`: 25 direkta källmatchningar, 95 referensrader och 17 live-ägare; alla referenser verifierade. Tomma mål 0, platshållaravvikelser 0, pluralrader 0. 15 ändringar i intervallet samt 3 retroaktiva rättningar på dag 5 sparades/lästes tillbaka. Tolv äldre nycklar hittades; 11 tidigare förslag var redan sparade, en felaktig rekommendation om lättare regn ersattes. Hunspell kompletterades med väderkod och böjningar, utan ny release. Lokalise `is_reviewed`-flagga kan inte ändras (HTTP 403); textvärden sparade och återlästa. TMX validerad med 50267 poster. Nästa position **9878**. Se `2026-11-29-reviewed-core-gap-0076-position-09758-09877.md`.

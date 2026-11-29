@@ -15,6 +15,6 @@ Följande 69 svenska ändringar från granskningssidorna 473–499 har sparats i
 | 498–499 | Buienradar: vindazimut för dag 1–5 | 6 |
 | **Totalt** |  | **69** |
 
-Särskild kontroll: `component::buienradar::entity::sensor::conditiondetailed::state::partlycloudy-light-rain` normaliserades av Lokalise från referensnotation till den upplösta svenska måltexten `Växlande molnighet, lättare regn`. Betydelse och sluttext är korrekta.
+Efterhandskontroll 2026-11-29: `component::buienradar::entity::sensor::conditiondetailed::state::partlycloudy-light-rain` är korrigerad till `Växlande molnighet, lätt regn`; det tidigare ”lättare regn” var jämförande och fel i betydelsen. Alla sex prognosdagar är API-verifierade i batch 76.
 
 Källor och motiv per enskild nyckel finns i granskningsrapporterna `granskning-sida-473-*.md` till `granskning-sida-499-*.md` i samma katalog. Den här loggen är den auktoritativa sparstatusen för batchen.
