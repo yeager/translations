@@ -3,9 +3,9 @@
 - **Aktivitet:** https://l10n.gnome.org/vertimus/gimp-help/master/dialogs/sv/
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
-- **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
-- **Lokal arbetskopia efter batch 79:** 1 658 översatta, 702 fuzzy och 1 047 tomma poster; 985 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 387 poster i 79 batcher; 1 253 nya översättningar. 131 fuzzy-poster har granskats (111 rättades och 20 bedömdes korrekta).
+- **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
+- **Lokal arbetskopia efter batch 80:** 1 675 översatta, 702 fuzzy och 1 030 tomma poster; 968 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 1 404 poster i 80 batcher; 1 270 nya översättningar. 131 fuzzy-poster har granskats (111 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -83,3 +83,5 @@ Batch 77 fyllde tolv strängar om snabbmenyn och färger för gradientändpunkte
 Batch 78 fyllde 16 strängar om att hämta och spara gradientändpunkters färger. `l10n-lint` gav 0 fel och 0 varningar; markup, palettreferens och hakparenteser stämmer. Hunspell flaggade `FG/BG-färg`, `FG` och `RGBA-platser`, korrekta UI- och färgformatbeteckningar. 1 003 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
 
 Batch 79 fyllde 18 strängar om gradientens blandnings- och färgsättningsfunktioner. `l10n-lint` gav 0 fel och 0 varningar; formatkontrollen godkändes. Rättade två felaktiga TM-poster från `NMI` till `HSV`. Hunspell-undantag för funktionstyperna `Kurvad`, `kurvade`, `HSV-rymden` och samordningsformen `Blandnings-` dokumenteras. 985 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
+
+Batch 80 fyllde 17 strängar om segmentåtgärder och färgblandning i gradientredigeraren. Den aktuella POT-filen och källkatalogen hämtades på nytt; källkatalogen är identisk med föregående version (3 407 poster; 271 översatta, 834 fuzzy och 2 302 oöversatta på Damned Lies). Platshållar- och markupkontrollen gav 0 avvikelser, `l10n-lint` gav 0 fel och 0 varningar, och Hunspell flaggade inga ord. 968 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
