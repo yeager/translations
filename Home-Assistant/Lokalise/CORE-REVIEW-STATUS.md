@@ -1263,3 +1263,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 48 · 2026-11-29
 
 120 positioner (6398–6517): 52 direkta källmatchningar, 18 live-referenser och 50 historiska källvägar. Tretton KNX options-nycklar mappades till aktiva config-ägare; 37 följs upp historiskt. 18 ändringar sparades och API-återlästes. En tidigare fullnyckelgranskad KNX tunneltyp återverifierades. Referenser 18/18, platshållare 120/120, tomma mål 0, pluraler 0. `svlang` utan skrivregel- eller anglicismträffar. TMX validerar med **48 069 poster**. Nästa position: **6518**. Core-granskningen fortsätter. Se `2026-11-29-reviewed-core-gap-0048-position-06398-06517.md`, QA och manifest.
+
+### Granskningslucka 49 · 2026-11-29
+
+120 positioner (6518–6637): 30 direkta källmatchningar, 22 live-referenser och 68 historiska källvägar. 65 historiska nycklar mappades till aktiva ägare; två gamla Scrape-menyposter står kvar som uppföljningar. En strukturell plural-/containerpost exkluderades från TMX. 25 ändringar sparades och API-återlästes. Referenser 22/22; platshållare 119/119 vanliga strängar; tomma mål 0. `svlang` gav inga skrivregelfel eller anglicismer. Källtextfelet `Beautifulsoup` rapporterades i [Home Assistant Core issue #195310](https://github.com/home-assistant/core/issues/195310). TMX validerar med **48 125 poster**. Nästa gap-indexposition: **6638**. Core-granskningen fortsätter. Se `2026-11-29-reviewed-core-gap-0049-position-06518-06637.md` och JSON-underlagen.
