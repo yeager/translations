@@ -1168,3 +1168,8 @@ Nästa 120 nycklar (indexpositioner 1555–1686) har radgranskats. 98 aktuella k
 ### Helindexlucka 13 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 1687–1892) har radgranskats. 103 aktuella källnycklar består av 55 direkta matchningar och 48 referenser; 17 äldre nycklar saknar aktuell källväg. Fem ändringar sparades och återlästes från Lokalise, alla 48 referenser matchar live och platshållare passerar 120/120. MQTT:s clean/unclean disconnect och en könsoberoende humidifier-condition korrigerades med sammanhangskommentarer. Se `2026-11-29-reviewed-core-gap-0013-position-01687-01892.md`, QA och manifest.
+
+
+### Helindexlucka 14 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 1893–2025) har radgranskats. 114 aktuella källnycklar består av 64 direkta matchningar och 50 referenser; 6 äldre nycklar saknar aktuell källväg. Tretton ändringar sparades och återlästes från Lokalise, alla 50 referenser matchar live och platshållare passerar 120/120. Sentrys `breadcrumbs` korrigerades till `händelsespår`; MQTT-etiketter, platsvärden och fälttexter för Insteon och VIZIO kommenteras i manifestet. Se `2026-11-29-reviewed-core-gap-0014-position-01893-02025.md`, QA och manifest.
