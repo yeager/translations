@@ -1238,3 +1238,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 43 · 2026-11-29
 
 120 positioner (5798–5917): 42 direkta källmatchningar, 55 live-referenser och 23 historiska nycklar utan direkt källväg. Arton historiska nycklar mappades till aktiva källnycklar; flera mappar till samma delade aktiva post och dupliceras därför inte i TMX. Fem äldre källvägar behålls som historiska uppföljningar. Fem textändringar sparades och API-återlästes. Referenser 55/55 och platshållare 120/120; `svlang` utan skrivregelfel eller anglicismer. TMX uppdaterades och alias deduplicerades. Se `2026-11-29-reviewed-core-gap-0043-position-05798-05917.md`, QA, manifest och TMX-underlag.
+
+
+### Granskningslucka 44 · 2026-11-29
+
+120 positioner (5918–6037): 45 direkta källmatchningar, 53 live-referenser och 22 äldre nycklar utan direkt källväg. Nitton äldre nycklar mappades till 15 aktiva nycklar; tre följs upp historiskt. Femton aktiva texter sparades/lästes tillbaka och sex referensmål synkades automatiskt och verifierades. Referenser 53/53, platshållare 120/120. `svlang` utan skrivregelfel eller anglicismer. TMX validerar med 47 688 poster. Se `2026-11-29-reviewed-core-gap-0044-position-05918-06037.md`, QA och manifest.
