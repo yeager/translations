@@ -119,3 +119,6 @@ Batch 91 granskade 31 poster om PNG-, PDF-, PCX-, PAT- och OpenRaster-export; 28
 
 
 Batch 92 granskade 31 poster om MNG-, JPEG XL- och JPEG-export; 30 nya svenska översättningar. Filändelsen `.jxl` behölls. Strukturkontroll och `l10n-lint` godkända (0 avvikelser, 0 fel, 0 varningar). Hunspell flaggade endast formatnamn, parametern `Compression/maxError`, kodarvärdet `squirrel` och filändelser; undantagen är manuellt kontrollerade och dokumenterade i `hunspell-undantag-batch-92.md`. Nu återstår 678 synliga oöversatta strängar; 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
+
+
+Batch 93 granskade 31 poster om JPEG-omstartsmarkörer, underprovtagning, DCT och JPEG 2000. 30 nya svenska översättningar; beteckningen `J2K` behölls oförändrad. Strukturkontroll och `l10n-lint` godkända (0 avvikelser, 0 fel, 0 varningar). Hunspell-undantag för formatnamn, MCU, DCT och färgtekniska sammansättningar dokumenteras i `hunspell-undantag-batch-93.md`. Nu återstår 647 synliga oöversatta strängar; 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
