@@ -298,3 +298,18 @@ påfyllningsräknare.
 | manual watering duration | manuell bevattningstid | Melnor manual watering time setting. |
 | UV protection window | solskyddsperiod | OpenUV sensor indicates when sun protection is needed. |
 | high/low tariff price | pris vid hög/låg tariff | P1 Monitor energy consumption/production tariff sensors. |
+
+| current water flow | aktuellt flöde | Flume sensor is a live water volume flow rate, not a generic “current” state. |
+| current month (month to date) | denna månad | Flume month-to-date consumption. |
+| pull request | pull-begäran | GitHub sensor label; compound and plural forms are covered in hunspell-sv. |
+| LOQED personal access tokens portal | portal för personliga åtkomsttoken | Localized instruction while preserving the link placeholder and exact external button label. |
+
+| current water flow | aktuellt flöde | Flume sensor is a live water volume flow rate, not a generic “current” state. |
+| current month (month to date) | denna månad | Flume month-to-date consumption. |
+| pull request | pull-begäran | GitHub sensor label; compound and plural forms are covered in hunspell-sv. |
+| LOQED personal access tokens portal | portal för personliga åtkomsttoken | Localized instruction while preserving the link placeholder and exact external button label. |
+
+| current water flow | aktuellt flöde | Flume sensor is a live water volume flow rate, not a generic “current” state. |
+| current month (month to date) | denna månad | Flume month-to-date consumption. |
+| pull request | pull-begäran | GitHub sensor label; compound and plural forms are covered in hunspell-sv. |
+| LOQED personal access tokens portal | portal för personliga åtkomsttoken | Localized instruction while preserving the link placeholder and exact external button label. |

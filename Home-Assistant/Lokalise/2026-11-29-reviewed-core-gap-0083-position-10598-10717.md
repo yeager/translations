@@ -1,7 +1,7 @@
 # Home Assistant Core: granskningslucka 83
 
 Datum: 2026-11-29
-Lokalise-positioner: **10478–10597** (120 rader)
+Lokalise-positioner: **10598–10717** (120 rader)
 Core-källrevision: `7c74666feee00510df9b690fd6bcbdc5cc40e700`
 
 ## Omfattning och tidigare arbete
