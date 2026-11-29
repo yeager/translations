@@ -11,6 +11,7 @@ Alla **9 360** aktiva nycklar utan exakt aktuell källmotsvarighet har jämfört
 | Träff i `strings.json`-historik från 2024 och framåt | 8 529 | Historisk källa verifierad; kontrollera borttagning/ersättning före arkivering. |
 | Träff som textblad i release-taggar till och med 2023 | 57 | Exakt textvärde hittat i `strings.json` eller `translations/en.json`. |
 | Träff som textblad i pre-2024 Git-commits | 2 | Exakt textvärde hittat mellan release-taggar. |
-| Ingen träff i kontrollerade källor efter samtliga kontroller | 455 | Inte bevis på att nyckeln aldrig funnits. Kodgenererade tillståndstexter, källflyttar och äldre format kvarstår. |
+| Legacy-plattformnyckel mappad till aktuell aktiv Core-källa | 339 | Entydig nyckelomvandling; gammal svensk text är inte jämförd och ska inte överföras automatiskt. |
+| Ingen träff i kontrollerade källor eller legacy-mappning | 116 | Inte bevis på att nyckeln aldrig funnits. Kodgenererade tillståndstexter, källflyttar och äldre format kvarstår. |
 
-Leaf-valideringen av samtliga 8 529 nyare Git-historikträffar finns i `2026-11-29-2024plus-history-leaf-validation.json`. Detaljer per nyckel, källfil, blob och commit finns i `2026-11-29-extra-key-git-history-hits-2024plus.json`, `2026-11-29-extra-key-release-tag-hits-pre2024.json` och `2026-11-29-extra-key-git-commits-pre2024.json`. Alla 9 360 nyckel-ID:n och klassningar finns i `2026-11-29-extra-active-key-source-history.json`.
+Leaf-valideringen av samtliga 8 529 nyare Git-historikträffar finns i `2026-11-29-2024plus-history-leaf-validation.json`. Detaljer per nyckel om källhistorik finns i `2026-11-29-extra-key-git-history-hits-2024plus.json`, `2026-11-29-extra-key-release-tag-hits-pre2024.json` och `2026-11-29-extra-key-git-commits-pre2024.json`. De 339 legacy-mappningarna listas i `2026-11-29-extra-key-legacy-platform-to-current-map.md`/`.json`. Alla 9 360 nyckel-ID:n och klassningar finns i `2026-11-29-extra-active-key-source-history.json`.
