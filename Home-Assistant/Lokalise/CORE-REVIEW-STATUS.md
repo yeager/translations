@@ -1279,3 +1279,11 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 53 · 2026-11-29
 
 120 positioner (6998–7117): 78 direkta källmatchningar, 29 live-referenser och 13 historiska källvägar. 33 tidigare fullgranskade rader återanvändes. Åtta ändringar sparades och återlästes; referenser 29/29, platshållare 120/120, tomma mål 0. Google Assistant SDK och PurpleAir-historik behölls utan att räknas som aktuella luckor. Inga nya källkodsfel hittades. TMX validerar med **48 406 poster**. Nästa position: **7118**. Core-granskningen fortsätter. Se `2026-11-29-reviewed-core-gap-0053-position-06998-07117.md` och JSON-underlagen.
+
+### Granskningslucka 54 · 2026-11-29
+
+120 positioner (7118–7237): 45 direkta källmatchningar, 37 live-referenser och 38 historiska källvägar. 19 ändringar sparades och API-återlästes; referenser 37/37, platshållare 120/120, tomma mål 0. KNX- och SwitchBot-alias synkades retroaktivt. AirVisual #195319 och SwitchBot #195320 rapporterades som källtextfel. TMX validerar med 48 462 poster. Nästa position 7238. Se `2026-11-29-reviewed-core-gap-0054-position-07118-07237.md`.
+
+### Granskningslucka 55 · 2026-11-29
+
+120 positioner (7238–7357): 33 direkta källmatchningar, 41 live-referenser och 46 historiska källvägar. Tre förbättringar sparades och API-återlästes; referenser 41/41, platshållare 120/120, tomma mål 0. Inga nya källkodsfel hittades. TMX validerar med 48495 poster. Nästa position 7358. Se `2026-11-29-reviewed-core-gap-0055-position-07238-07357.md` och JSON-underlagen.
