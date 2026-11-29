@@ -117,3 +117,7 @@ Två befintliga poster använder nu **Fyll** som verktygsnamn och **fyllnadsverk
 ## Batch 189 — 2026-11-30
 
 20 befintliga strängar om lagergränssnittet radgranskades. Inga ändringar behövdes; UI-termerna stämmer med GIMP master. l10n-lint: 0 fel/0 varningar/0 info, markup och platshållare kontrollerade. `msgcmp` och `msgfmt --check --check-format` passerar. Hunspell-undantag dokumenterade. Ingen GNOME-inskickning.
+
+## Batch 190 — 2026-11-30
+
+20 befintliga lager- och tangentbordssträngar radgranskades. Inga ändringar behövdes; terminologin stämmer med GIMP master. l10n-lint: 0 fel/0 varningar/0 info, formatjämförelser godkända, `msgcmp` och `msgfmt --check --check-format` passerar. Hunspell-undantag dokumenterade. Ingen GNOME-inskickning.
