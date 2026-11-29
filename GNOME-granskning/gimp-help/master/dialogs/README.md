@@ -5,7 +5,7 @@
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
 - **Lokal arbetskopia efter batch 61:** 1 393 översatta, 702 fuzzy och 1 312 tomma poster; 1 250 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 145 poster i 62 batcher; 1 011 nya översättningar. 129 fuzzy-poster granskades (111 rättades och 20 bedömdes korrekta).
+- **Radgranskat hittills:** 1 152 poster i 63 batcher; 1 018 nya översättningar. 129 fuzzy-poster granskades (111 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -47,3 +47,5 @@ Batch 60 fyllde 15 strängar och rättade fem fuzzy-översättningar om lagerlis
 Batch 61 fyllde 16 strängar och rättade sex felaktiga fuzzy-översättningar om lageråtgärder, dra och släpp samt snabbmenyn. `l10n-lint` gav 0 fel och 0 varningar; format, markup och kortkommandon stämmer. Hunspell gav inga anmärkningar. Ingen GNOME-inskickning.
 
 Batch 62 fyllde 23 strängar om lagerdialogens menyer, länkade bilder och lageregenskaper. `l10n-lint` gav 0 fel och 0 varningar; taggar och länkar matchar källan. Hunspell flaggade `ritytan`, `text-`, `.XCF-bilden` och `Toningsrymd`. `ritytan` och `Toningsrymd` är etablerade GIMP-termer; `text-` är en korrekt samordnad sammansättning i ”text- eller vektoregenskaper” och `.XCF-bilden` bevarar filändelsen. Batch 62 är inte inskickad till GNOME.
+
+Batch 63 fyllde sju strängar om dialogrutan för kortkommandon. `l10n-lint` gav 0 fel och 0 varningar; markup, platshållare och `<keycap>` kontrollerades. Hunspell gav inga anmärkningar. Ingen GNOME-inskickning.
