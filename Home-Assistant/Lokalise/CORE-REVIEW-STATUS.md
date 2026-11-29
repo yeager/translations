@@ -1183,3 +1183,8 @@ Nästa 120 nycklar (indexpositioner 2026–2173) har radgranskats. 112 aktuella 
 ### Helindexlucka 16 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 2174–2313) har radgranskats. 98 aktuella källnycklar består av 52 direkta matchningar och 46 referenser; 22 äldre nycklar saknar aktuell källväg. Nio ändringar sparades och återlästes från Lokalise, alla 46 referenser matchar live och platshållare passerar 120/120. HomeKit Controller-knappar och AlarmDecoder-formulärtexter granskades i sitt fysiska enhets- och konfigurationssammanhang. Se `2026-11-29-reviewed-core-gap-0016-position-02174-02313.md`, QA och manifest.
+
+
+### Helindexlucka 17 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 2314–2447) har radgranskats. 87 aktuella källnycklar består av 5 direkta matchningar och 82 referenser; 33 äldre nycklar saknar aktuell källväg. Ingen text behövde ändras. Alla 82 referensmål matchar live och platshållare passerar 120/120. Tasmotas tidigare granskade discovery-ämnesterminologi behölls. Se `2026-11-29-reviewed-core-gap-0017-position-02314-02447.md`, QA och manifest.

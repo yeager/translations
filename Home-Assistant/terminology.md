@@ -65,3 +65,8 @@ påfyllningsräknare.
 | system extension (Lunatone DALI) | systemutbyggnad | systemutbyggnad | Befintlig sparad text behålls. Tillverkarens manual bekräftar att funktionen utökar ett befintligt DALI-system och bevarar redan adresserade enheter. |
 
 E3/DC-förslagen är medvetet separerade från kanonisk Home Assistant-TMX tills de är sparade och återlästa i Lokalise. Fullständiga nycklar, källor och status finns i `Lokalise/2026-11-29-E3DC-Lunatone-terminology-followup.md` och `Lokalise/2026-11-29-e3dc-lunatone-local-proposals.tmx`.
+
+| Physical button press (HomeKit Controller) | trycktes ned | HomeKit Controller-händelsen gäller en fysisk knapp, inte ett musklick. Behåll knappens subtype i översättningen. |
+| Physical button double press (HomeKit Controller) | trycktes ned två gånger | Avser två fysiska knapptryckningar och följer samma formulering som andra HA-knapphändelser. |
+| Physical button long press (HomeKit Controller) | trycktes ned och hölls intryckt | Avser en knapp som hålls fysiskt nedtryckt. |
+| Discovery topic prefix (Tasmota) | upptäcktsämnesprefix | Home Assistant/Tasmota använder MQTT-ämnen för discovery; tidigare granskning har sparat samma term i fältetikett och valideringsfel. |
