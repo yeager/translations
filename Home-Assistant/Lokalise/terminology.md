@@ -272,3 +272,7 @@ påfyllningsräknare.
 | methanethiol | metantiol | Svensk kemisk term enligt Tullverkets nomenklatur. |
 | Dim to Warm (BAF light) | varmare ljus vid dimring | Beskriver att ljuset blir varmare när det dimras. |
 | Auto Comfort Heat Assist | värmeassistans i autokomfortläget | Tydliggör funktionen utan tung sammansättning. |
+
+| deadbolt (dormakaba dKey) | hakregel | dormakaba benämner säkerhetsregelns låsdel hakregel. |
+| Humidex | upplevd temperatur (humidex) | Environment Canada definierar värdet som upplevd temperatur utifrån lufttemperatur och relativ luftfuktighet. |
+| firmware version | version av fast programvara | Etablerad svensk term i Home Assistant-minnet. |
