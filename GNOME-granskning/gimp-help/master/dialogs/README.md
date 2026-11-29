@@ -5,7 +5,7 @@
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
 - **Lokal arbetskopia efter batch 121:** 2 498 översatta  603 fuzzy och 306 tomma poster; 244 synliga strängar och 62 tomma `@@image`-metadata återstår.
-- **Radgranskat hittills:** 2 251 poster i 122 batcher; 1 936 nya översättningar och 126 befintliga översättningar rättade. 253 fuzzy-poster har granskats (248 rättades och 5 bedömdes korrekta).
+- **Radgranskat hittills:** 2 259 poster i 123 batcher; 1 936 nya översättningar och 134 befintliga översättningar rättade. 261 fuzzy-poster har granskats (256 rättades och 5 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-29.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -199,3 +199,6 @@ Batch 121 rättade 11 fuzzy-strängar i dialogerna Pekare och Mönster efter kon
 
 
 Batch 122 rättade 22 fuzzy-strängar i dialogen Banor efter kontroll av XML-källkod och GNOME-TM. `l10n-lint`: 0 fel/varningar; två informationsnotiser om quote-markupens placering. Hunspell flaggade två giltiga sammansättningar/böjningsformer, dokumenterade i `hunspell-undantag-batch-122.md`. 244 synliga oöversatta strängar återstår; 62 `@@image`-metadata är icke-översättbara. Ingen inskickning.
+
+
+Batch 123 rättade åtta fuzzy-strängar om kommandon för banor efter kontroll av XML-källkod och GNOME-TM. L10n-lint: 0 fel och 0 varningar; Hunspell-sv flaggade inga ord. 244 synliga oöversatta strängar återstår; 62 `@@image`-metadata är icke-översättbara. Ingen inskickning.
