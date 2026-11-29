@@ -1,13 +1,14 @@
-# HA Core: extra aktiva Lokalise-nycklar – källhistorik, 2026-11-29
+# HA Core: extra aktiva Lokalise-nycklar – Git-källhistorik, 2026-11-29
 
-Samtliga **9 360** aktiva nyckelnamn som saknar exakt motsvarighet i aktuell Core-källa har jämförts med två lokala äldre källträd. Detta är en första historikmatchning, inte en fullständig arkivkontroll. Ingen nyckel har ändrats.
+Alla **9 360** aktiva nycklar utan exakt aktuell källmotsvarighet har jämförts med aktiva källblad, två äldre ögonblicksbilder och Git-historiska strings.json-blobbar. Historikträffar är belägg för att nyckeln funnits, inte beslut om arkivering. Inga Lokalise-nycklar har ändrats.
 
 | Klass | Antal | Bedömning |
 |---|---:|---|
-| Felaktigt terminalt kolon; motsvarar aktuell källnyckel | 198 | Översättningen finns; administratör behöver rätta nyckelnamnet. |
-| Ägarnyckel för aktuella plural/optionsblad | 2 | Behåll; dessa täcker Denon- och Roborock-formerna som avstämts separat. |
-| Exakt källträff 2026-11-26, saknas 2026-11-28 | 5 | Kandidat för arkivering efter historikkontroll. |
-| Exakt källträff 2026-11-18, saknas 2026-11-26 och 2026-11-28 | 112 | Kandidat för arkivering efter historikkontroll. |
-| Ingen träff i de två provade äldre källträden | 9 043 | Kräver djupare Git-historik; frånvaro i dessa ögonblicksbilder bevisar inte att nyckeln aldrig varit giltig. |
+| Felaktigt terminalt kolon; motsvarar aktuell källnyckel | 198 | Befintlig svensk text; rätta Lokalise-nyckelnamnet. |
+| Ägarnyckel för aktuella plural/optionsblad | 2 | Behåll; täcker Denon- och Roborock-formerna. |
+| Exakt källträff i 2026-11-26-ögonblicksbild | 5 | Källan saknas 2026-11-28; historikträff. |
+| Exakt källträff i 2026-11-18-ögonblicksbild | 112 | Saknas i senare ögonblicksbilder; historikträff. |
+| Träff i strings.json-historik från 2024 och framåt | 8 529 | Historisk källa verifierad; kontrollera borttagning/ersättning före arkivering. |
+| Ingen träff i kontrollerad historik från 2024 och framåt | 514 | Kan vara äldre än 2024 eller ha flyttats/omdöpts; kräver djupare historik. |
 
-Full lista med key ID, nyckelnamn, klass, källrevision och kommentar finns i filen 2026-11-29-extra-active-key-source-history.json.
+Detaljer per nyckel och blob, filväg, commit och datum: 2026-11-29-extra-key-git-history-hits-2024plus.json. Nyckellistan med alla 9 360 IDs finns i 2026-11-29-extra-active-key-source-history.json.
