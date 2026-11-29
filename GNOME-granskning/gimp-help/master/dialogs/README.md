@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
-- **Lokal arbetskopia efter batch 86:** 1 776 översatta, 702 fuzzy och 929 tomma poster; 867 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 505 poster i 86 batcher; 1 368 nya översättningar. 132 fuzzy-poster har granskats (128 rättades och 4 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 87:** 1 807 översatta, 702 fuzzy och 898 tomma poster; 836 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 1 536 poster i 87 batcher; 1 393 nya översättningar. 132 fuzzy-poster har granskats (128 rättades och 4 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-29.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -101,3 +101,6 @@ Batch 85 granskade 22 poster om gradientvisning, typsnittsval och XWD/XPM/XMC-ex
 
 
 Batch 86 radgranskade 31 poster om XMC- och XBM-export; 30 nya svenska översättningar och formatidentifieraren `xbm` behölls oförändrad. Strukturkontrollen och `l10n-lint` godkändes utan avvikelser. Hunspell-undantag för korrekta bildformat- och C-källkodstermer dokumenteras i `hunspell-undantag-batch-86.md`. 867 synliga oöversatta strängar återstår; 62 `@@image`-metadata saknar översättning enligt källan. Ingen GNOME-inskickning.
+
+
+Batch 87 granskade 31 poster om XBM-masker, WebP-export, PlayStation TIM och TIFF-komprimering; 25 nya svenska översättningar. Format- och algoritmnamn bevarades. Strukturkontrollen och `l10n-lint` godkändes utan avvikelser. Hunspell-undantag för sammansättningar och tekniska etiketter dokumenteras i `hunspell-undantag-batch-87.md`. 836 synliga oöversatta strängar återstår; 62 `@@image`-metadata saknar översättning enligt källan. Ingen GNOME-inskickning.
