@@ -1078,3 +1078,8 @@ Nästa 120 nycklar (Lokalise-positioner 3100–3230) har radgranskats: 102 aktue
 ### Helindexlucka 24 · 2026-11-29
 
 120 poster, positioner 3741–3870: 115 aktuella källrader (50 direkta och 65 referenser), fem historiska poster utan källväg som redan dokumenterats tidigare. Åtta måltexter korrigerades och verifierades via Lokalise API; samtliga 65 referensrader matchar ägare och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0028-position-03741-03870.md`, QA och manifest.
+
+
+### Helindexlucka 24 · 2026-11-29
+
+120 poster, positioner 3871–4002: 115 aktuella källrader (50 direkta och 65 referenser), fem historiska poster utan källväg som redan dokumenterats tidigare. Åtta måltexter korrigerades och verifierades via Lokalise API; samtliga 65 referensrader matchar ägare och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0029-position-03871-04002.md`, QA och manifest.
