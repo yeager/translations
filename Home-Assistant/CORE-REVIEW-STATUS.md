@@ -1127,4 +1127,4 @@ Nästa 120 nycklar (Lokalise-positioner 3100–3230) har radgranskats: 102 aktue
 
 ### Terminologikorrigering · 2026-11-29-plugin-to-insticksmodul-reconciliation
 
-Två tidigare granskade Core-mål uppdaterades retroaktivt från `plugin/plugins` till `insticksmodul/insticksmoduler` enligt användarens termbeslut. Båda värdena sparades och återlästes från Lokalise; aktuell TMX uppdaterades. Se `2026-11-29-plugin-to-insticksmodul-reconciliation.md` och JSON.
+Två tidigare granskade Core-mål uppdaterades retroaktivt, och en aktiv Fibaro-hjälptext rättades vid samma termgenomgång från `plugin/plugins` till `insticksmodul/insticksmoduler` enligt användarens termbeslut. Båda värdena sparades och återlästes från Lokalise; aktuell TMX uppdaterades. Se `2026-11-29-plugin-to-insticksmodul-reconciliation.md` och JSON.
