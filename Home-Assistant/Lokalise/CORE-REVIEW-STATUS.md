@@ -1093,3 +1093,8 @@ Block **77 297–77 416:** 120/120 kontrollerade mot källkod, tidigare rapport,
 ### Fortsatt radgranskning · 2026-11-29
 
 Block **77 537–77 656:** 120/120 kontrollerade mot Core, Lokalise, tidigare rapporter och TM; 91 källtexter, 29 referenser, 120/120 platshållaruppsättningar. Sju ändringar sparade och återlästa; position 77 539 verifierades på nytt efter retroaktiv MQTT-rättelse. Termrapporten innehåller 333 kommenterade poster. Nästa åtgärd är helindexets dokumentationstäckning. Se `2026-11-29-reviewed-core-77537-77656.md` och QA/manifest.
+
+
+### Helindexlucka 1 · 2026-11-29
+
+De första 120 nycklarna utan tydlig radgranskningspost granskades (positionsvärden 9–161): 108 har aktuell källtext eller liveverifierad referens, 12 saknar källväg i aktuell Core och har markerats separat. Nio faktiska måltexter ändrades och återlästes från Lokalise; en ytterligare PUT verifierade oförändrad text. Alla 49 referenser och 120/120 platshållarkontroller passerade. QA, fullständig nyckelrapport och manifest finns i `2026-11-29-reviewed-core-gap-0001-position-00009-00161.md` och JSON-filerna. Canonical TMX uppdaterad.
