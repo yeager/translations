@@ -149,3 +149,6 @@ Batch 101 granskade 31 poster om Microsoft Windows-muspekare, C-källkod och fä
 
 
 Batch 102 granskade 31 poster om HTML/CSS-export, CEL/BMP och animerade Windows-muspekare. 29 nya svenska texter; `CEL` och `bmp` behölls som formatidentifierare. Strukturkontroll: 0 avvikelser. `l10n-lint`: 0 fel och 0 varningar. Hunspell-undantag för filformat, färgkanaler och tekniska enheter dokumenteras i `hunspell-undantag-batch-102.md`. 368 synliga oöversatta strängar återstår; 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
+
+
+Batch 103 granskade 31 poster om animerade pekare och ASCII-konst samt exportformat för HTML, skrivare, IRC och manualsidor. 30 nya svenska texter; HTML-kodetiketten behölls. Strukturkontroll: 0 avvikelser. `l10n-lint`: 0 fel och 0 varningar; en informationsnotis gäller den avsiktligt oförändrade HTML-kodetiketten. Hunspell-undantag för teknik- och produktnamn finns i `hunspell-undantag-batch-103.md`. 337 synliga oöversatta strängar återstår; 62 `@@image`-metadata lämnas tomma enligt källan. Ingen GNOME-inskickning.
