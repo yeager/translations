@@ -1243,3 +1243,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 44 · 2026-11-29
 
 120 positioner (5918–6037): 45 direkta källmatchningar, 53 live-referenser och 22 äldre nycklar utan direkt källväg. Nitton äldre nycklar mappades till 15 aktiva nycklar; tre följs upp historiskt. Femton aktiva texter sparades/lästes tillbaka och sex referensmål synkades automatiskt och verifierades. Referenser 53/53, platshållare 120/120. `svlang` utan skrivregelfel eller anglicismer. TMX validerar med 47 688 poster. Se `2026-11-29-reviewed-core-gap-0044-position-05918-06037.md`, QA och manifest.
+
+
+### Granskningslucka 45 · 2026-11-29
+
+120 positioner (6038–6157): 47 direkta källmatchningar, 53 live-referenser och 20 historiska källvägar. Nitton nycklar mappades till 13 aktiva mål; en Volvo On Call-nyckel följs upp historiskt. 17 texter sparades och API-återlästes. Referenser 53/53, platshållare 120/120. `svlang` utan skrivregelfel eller anglicismer; Hunspell-namnunderlaget uppdaterades. TMX validerar med 47 784 poster. Se `2026-11-29-reviewed-core-gap-0045-position-06038-06157.md`, QA och manifest.
