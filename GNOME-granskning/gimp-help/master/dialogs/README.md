@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
-- **Lokal arbetskopia efter batch 59:** 1 351 översatta, 713 fuzzy och 1 343 tomma poster; 1 281 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 080 poster i 59 batcher; 957 nya översättningar. 120 fuzzy-poster granskades (100 rättades och 20 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 60:** 1 371 översatta, 708 fuzzy och 1 328 tomma poster; 1 266 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 1 100 poster i 60 batcher; 972 nya översättningar. 123 fuzzy-poster granskades (105 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -41,3 +41,5 @@ Batch 57 fyllde 11 strängar och rättade fem felaktiga fuzzy-översättningar o
 Batch 58 fyllde 14 strängar och rättade fyra fuzzy-översättningar om lagerlistans sökning, synlighet och låsinställningar. `l10n-lint` gav 0 fel och 0 varningar; format, markup och kortkommandon stämmer. Hunspell-undantag dokumenteras. Ingen GNOME-inskickning.
 
 Batch 59 fyllde 14 strängar och rättade nio felaktiga fuzzy-översättningar om låsta alfakanaler och lagereffekter. `l10n-lint` gav 0 fel och 0 varningar; markup och länkar stämmer. Hunspell-undantag för GEGL dokumenteras. Ingen GNOME-inskickning.
+
+Batch 60 fyllde 15 strängar och rättade fem fuzzy-översättningar om lagerlistan, miniatyrbilder och lageregenskaper. `l10n-lint` gav 0 fel och 0 varningar; format, länkar och kortkommandon stämmer. Hunspell gav inga anmärkningar. Ingen GNOME-inskickning.
