@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
-- **Lokal arbetskopia efter batch 76:** 1 612 översatta, 702 fuzzy och 1 093 tomma poster; 1 031 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 341 poster i 76 batcher; 1 207 nya översättningar. 131 fuzzy-poster har granskats (111 rättades och 20 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 77:** 1 624 översatta, 702 fuzzy och 1 081 tomma poster; 1 019 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 1 353 poster i 77 batcher; 1 219 nya översättningar. 131 fuzzy-poster har granskats (111 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -77,3 +77,5 @@ Batch 74 fyllde 17 strängar om HEIF-, AVIF-, WebP- och JPEG XL-export. `l10n-li
 Batch 75 fyllde tolv strängar om Gradientredigeraren, dess aktivering och förhandsvisning. `l10n-lint` gav 0 fel och 0 varningar; DocBook-taggar och tangenttaggen `<keycap>Ctrl</keycap>` stämmer. Hunspell-undantag för GIMP-termer och färgmodellen HSV dokumenteras. 1 040 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
 
 Batch 76 fyllde nio strängar om gradientreglage, segmentmarkering och förhandsvisning. `l10n-lint` gav 0 fel och 0 varningar; DocBook-taggar och båda Skift-tangenttaggarna stämmer. Hunspell flaggade endast ändelserna `-klicka` och `-klickar` efter tangenttaggen; de bildar de korrekta uttrycken Skift-klicka och Skift-klickar. 1 031 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
+
+Batch 77 fyllde tolv strängar om snabbmenyn och färger för gradientändpunkter. `l10n-lint` gav 0 fel och 0 varningar; markup, menyetiketter och hakparenteser bevarades. Hunspell flaggade endast sammansättningarna `Gradientredigeraren` och `Gradientredigerarens`, som är etablerade GIMP-termer. 1 019 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
