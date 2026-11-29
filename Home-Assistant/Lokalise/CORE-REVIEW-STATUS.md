@@ -1133,3 +1133,8 @@ Nästa 120 nycklar (indexpositioner 737–861) har radgranskats. 78 aktuella kä
 ### Helindexlucka 7 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 862–986) har radgranskats. 82 aktuella källnycklar består av 56 direkta matchningar och 26 referenser; 38 äldre nycklar saknar aktuell källväg. Sjutton ändringar sparades och återlästes från Lokalise, alla 26 referenser matchar live och platshållare passerar 120/120. Flertryck för fysiska ZHA-/MQTT-knappar, Apples funktionsnamn Hitta och cover-lutningspositioner korrigerades med funktionskontext. Den konservativa dokumentationsluckan minskade från 22 976 till 22 856 aktiva nycklar. Se `2026-11-29-reviewed-core-gap-0007-position-00862-00986.md`, QA och manifest.
+
+
+### Helindexlucka 8 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 987–1117) har radgranskats. 115 aktuella källnycklar består av 53 direkta matchningar och 62 referenser; fem äldre nycklar saknar aktuell källväg. Elva ändringar sparades och återlästes från Lokalise, alla 62 referenser matchar live och platshållare passerar 120/120. PVPC-eltariff, alarmtillstånd, UI-etiketter och IPP-skrivarflöde granskades i kontext. Den konservativa dokumentationsluckan minskade från 22 856 till 22 736 aktiva nycklar. Se `2026-11-29-reviewed-core-gap-0008-position-00987-01117.md`, QA och manifest.
