@@ -109,3 +109,7 @@ Två befintliga poster använder nu **Fyll** som verktygsnamn och **fyllnadsverk
 ## Batch 187 — 2026-11-30
 
 20 befintliga strängar om palettredigeraren och öppna bild radgranskades. Inga ändringar behövdes. l10n-lint: 0 fel/0 varningar/0 info; markup och platshållare kontrollerade. `msgcmp` och `msgfmt --check --check-format` passerar. Hunspell-rapporterade markeringar är DocBook-element och GIMP-länk-ID:n. Ingen GNOME-inskickning.
+
+## Batch 188 — 2026-11-30
+
+20 befintliga strängar om filväljaren, navigering, MyPaint-penslar och lagermasker radgranskades. Fem texter rättades för tydligare filväg, korrekt GIMP-term för skjutreglage, maskpluraler och grammatik. 0 nya översättningar. l10n-lint: 0 fel/0 varningar/0 info; formatjämförelser, `msgcmp` och `msgfmt --check --check-format` passerar. Hunspell-undantag dokumenterade. Ingen GNOME-inskickning.
