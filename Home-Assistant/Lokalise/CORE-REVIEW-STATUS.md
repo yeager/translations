@@ -1332,7 +1332,4 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 
 ### Batch 87: 11078–11197
 
-
-### Batch 87: 11078–11197
-
-120 rader återhämtades på nytt från Lokalise och granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700` och historik. 99 direkta källmatchningar, 3 liveverifierade referenser; 14 föråldrade sökvägar mappade till aktiva ägare, fyra saknar exakt aktiv motsvarighet och är dokumenterade. 21 ändringar i intervallet samt en relaterad aktiv Ring-ägare sparades och återlästes. Rättelser omfattar Roborock-feltexter, Starlink-alarmer och omstart, historiska Ring-etiketter samt CSS-färgnamn. `svlang` utan fynd; Hunspell 20/20 tester, inga oerkända målord. Ny Hunspell-vokabulär pushad (`d94ae5a`), ingen release. TMX 51559 poster; 0 nya och 121 uppdaterade/återverifierade. Nästa position **11198**. Se `2026-11-29-reviewed-core-gap-0087-position-11078-11197.md` och dess JSON-audit.
+120 rader hämtades på nytt från Lokalise och granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700` och historik. 99 direkta källmatchningar, 3 liveverifierade referenser; 14 föråldrade sökvägar mappade till aktiva ägare, fyra saknar exakt aktiv motsvarighet och är dokumenterade. 21 ändringar i intervallet samt en relaterad aktiv Ring-ägare sparades och återlästes. Rättelser omfattar Roborock-feltexter, Starlink-alarmer och mätetiketter, historiska Ring-etiketter samt CSS-färgnamn. `svlang` utan fynd; Hunspell 20/20 tester, inga oerkända målord. Ny Hunspell-vokabulär pushad (`d94ae5a`), ingen release. TMX 51559 poster; 0 nya och 121 uppdaterade/återverifierade. Nästa position **11198**. Se `2026-11-29-reviewed-core-gap-0087-position-11078-11197.md` och dess JSON-audit.
