@@ -1198,3 +1198,8 @@ Nästa 120 nycklar (indexpositioner 2448–2581) har radgranskats. 109 aktuella 
 ### Helindexlucka 19 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 2582–2719) har radgranskats. 101 aktuella källnycklar består av 52 direkta matchningar och 49 referenser; 19 äldre nycklar saknar aktuell källväg. Tjugo ändringar sparades och återlästes från Lokalise, alla 49 referenser matchar live och platshållare passerar 120/120. Shelly-knapphändelser, Hyperion-tokenflöde och systemhälsans nåbarhet granskades i sitt sammanhang. Se `2026-11-29-reviewed-core-gap-0019-position-02582-02719.md`, QA och manifest.
+
+
+### Helindexlucka 38 · 2026-11-29
+
+120 positioner (5198–5317): 92 aktuella källor, varav 50 direkta och 42 referenser, samt 28 historiska nycklar utan aktuell källväg som redan finns i källhistorikrapporten. 26 textändringar sparades och API-återlästes; 42/42 referensvärden stämde och platshållare passerar 120/120. Generisk programöversättning följer termen **insticksmodul**. Se `2026-11-29-reviewed-core-gap-0038-position-05198-05317.md`, QA och manifest.
