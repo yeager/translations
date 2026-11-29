@@ -1321,3 +1321,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 84: 10718–10837
 
 120 rader livegranskade mot aktuell Core; manifestets fullständiga nycklar motsvarar positionerna 10718–10837. 29 ändringar och en LIFX-referensägare sparades och återlästes. TMX validerad med 51091 poster. Se `2026-11-29-reviewed-core-gap-0084-position-10718-10837.md`. Nästa position **10838**.
+
+### Batch 85: 10838–10957
+
+120 rader återgranskade mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700` och tidigare rapporter: 109 direkta källnycklar, 8/8 liveverifierade referenser och tre historiska källpaths mappade till aktiva ägare. 28 strängar rättades, sparades och API-återlästes: RDW-fordonstermer, vindkyla, RainMachine-begränsningar och pulser, PVOutput specifik produktion samt Plugwise tariffperioder och wattmätningar. Platshållare 120/120, tomma 0, pluraler 0. `svlang` utan fynd; Hunspell 20/20 tester och inga oerkända svenska ord efter att `aviseringstagg`, `PM5`, `Transmogrifier` och läckagepulsböjningar lagts till (gren `codex/ha-core-terms-20261129`, commit `c5ecc92`). TMX 51331 poster, 120 nya, 0 uppdaterade/återverifierade. Nästa position **10958**. Se `2026-11-29-reviewed-core-gap-0085-position-10838-10957.md` och JSON-underlagen.

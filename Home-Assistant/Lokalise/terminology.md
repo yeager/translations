@@ -313,3 +313,12 @@ påfyllningsräknare.
 | current month (month to date) | denna månad | Flume month-to-date consumption. |
 | pull request | pull-begäran | GitHub sensor label; compound and plural forms are covered in hunspell-sv. |
 | LOQED personal access tokens portal | portal för personliga åtkomsttoken | Localized instruction while preserving the link placeholder and exact external button label. |
+
+| wind chill | vindkyla | RFXtrx `Chill` temperature field on wind sensors. |
+| liability insurance (vehicle) | trafikförsäkring | RDW liability coverage flag for a registered vehicle. |
+| APK expiration | besiktningens sista giltighetsdag | RDW Dutch vehicle inspection expiration date. |
+| last ascription date | datum för senaste ägarregistrering | RDW date vehicle was last registered to an owner. |
+| off-peak/peak electricity tariff | lågpristid/högpristid | Plugwise time-of-use meter segments. |
+| point electricity consumption/production (W) | effektförbrukning/effektproduktion | Plugwise instantaneous power reading in watts. |
+| flow meter clicks | pulser från flödesmätaren | RainMachine flow meter count is reported as pulses. |
+| normalized PV output (kWh/kW) | specifik produktion | PVOutput normalized output measurement. |
