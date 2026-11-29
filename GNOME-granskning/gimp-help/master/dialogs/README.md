@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
-- **Lokal arbetskopia efter batch 74:** 1 591 översatta, 702 fuzzy och 1 114 tomma poster; 1 052 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 320 poster i 74 batcher; 1 186 nya översättningar. 131 fuzzy-poster har granskats (111 rättades och 20 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 75:** 1 603 översatta, 702 fuzzy och 1 102 tomma poster; 1 040 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 1 332 poster i 75 batcher; 1 198 nya översättningar. 131 fuzzy-poster har granskats (111 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -73,3 +73,5 @@ Batch 72 fyllde 19 strängar om histogram och färgkanaler. `l10n-lint` samt kon
 Batch 73 fyllde 16 strängar om histogrammets intervall och statistik. `l10n-lint` gav 0 fel och 0 varningar; DocBook-taggar och etiketter kontrollerades. Hunspell flaggade endast den korrekt sammansatta termen `Histogramdialogrutan`, dokumenterad i batch 72. 1 069 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
 
 Batch 74 fyllde 17 strängar om HEIF-, AVIF-, WebP- och JPEG XL-export. `l10n-lint` gav 0 fel och 0 varningar; DocBook-taggar och formatnamn bevarades. Hunspell-undantag för codec-format, metadata och färgunderprovtagning dokumenteras. 1 052 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
+
+Batch 75 fyllde tolv strängar om Gradientredigeraren, dess aktivering och förhandsvisning. `l10n-lint` gav 0 fel och 0 varningar; DocBook-taggar och tangenttaggen `<keycap>Ctrl</keycap>` stämmer. Hunspell-undantag för GIMP-termer och färgmodellen HSV dokumenteras. 1 040 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
