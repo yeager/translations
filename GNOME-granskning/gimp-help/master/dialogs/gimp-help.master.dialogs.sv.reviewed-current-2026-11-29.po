@@ -20146,6 +20146,10 @@ msgid ""
 "format is often used in games for storing textures and environment maps. It "
 "supports both compressed and uncompressed textures."
 msgstr ""
+"Filformatet <ulink "
+"url=\"https://en.wikipedia.org/wiki/DirectDraw_Surface\">DDS</ulink> används"
+" ofta i spel för att lagra texturer och miljökartor. Det stöder både "
+"komprimerade och okomprimerade texturer."
 
 #: src/dialogs/file-dds-export.xml:33(para)
 msgid ""
@@ -20153,28 +20157,37 @@ msgid ""
 "two, but width and height do not need to be the same. Common values are 64, "
 "128, 256, 512, etc."
 msgstr ""
+"Spelmotorer kräver oftast att texturernas mått är potenser av två, men "
+"bredden och höjden behöver inte vara lika. Vanliga värden är 64, 128, 256, "
+"512 och så vidare."
 
 #: src/dialogs/file-dds-export.xml:47(para)
 msgid ""
 "The type of compression to use. When set to <guilabel>None</guilabel>, the "
 "non-compressed format can be selected from <guilabel>Format</guilabel>."
 msgstr ""
+"Typ av komprimering. Om du väljer <guilabel>Ingen</guilabel> kan du välja "
+"ett okomprimerat format under <guilabel>Format</guilabel>."
 
 #: src/dialogs/file-dds-export.xml:52(para)
 msgid ""
 "Usually games only support some of the compressed and non-compressed "
 "formats. Check the game documentation which modes they support."
 msgstr ""
+"Spel stöder vanligtvis bara vissa komprimerade och okomprimerade format. Läs"
+" spelets dokumentation för att se vilka lägen det stöder."
 
 #: src/dialogs/file-dds-export.xml:60(para)
 msgid ""
 "The image data is stored uncompressed. The actual format is determined from "
 "the <guilabel>Format</guilabel> setting."
 msgstr ""
+"Bilddata lagras okomprimerade. Det faktiska formatet avgörs av inställningen"
+" <guilabel>Format</guilabel>."
 
 #: src/dialogs/file-dds-export.xml:67(term)
 msgid "BC1 / DXT1"
-msgstr ""
+msgstr "BC1 / DXT1"
 
 #: src/dialogs/file-dds-export.xml:69(para)
 msgid ""
@@ -20182,6 +20195,9 @@ msgid ""
 " is an alpha channel, only 1 bit of alpha (either full transparent or full "
 "opaque) is stored, taking away 1 bit of green."
 msgstr ""
+"Lagrar 5 bitar rött, 6 bitar grönt och 5 bitar blått per färg. Om det finns "
+"en alfakanal lagras bara 1 alfabit (helt genomskinlig eller helt "
+"ogenomskinlig), vilket tar 1 bit från den gröna kanalen."
 
 #: src/dialogs/file-dds-export.xml:75(para)
 msgid ""
@@ -20189,44 +20205,53 @@ msgid ""
 "that have sudden changes in color, like pixel art. In general not "
 "recommended when you have an alpha channel."
 msgstr ""
+"Det här formatet ger de minsta filerna. Det fungerar dåligt för bilder med "
+"plötsliga färgskiftningar, till exempel pixelgrafik. Det rekommenderas i "
+"allmänhet inte för bilder med alfakanal."
 
 #: src/dialogs/file-dds-export.xml:84(term)
 msgid "BC2 / DXT3"
-msgstr ""
+msgstr "BC2 / DXT3"
 
 #: src/dialogs/file-dds-export.xml:86(para)
 msgid ""
 "Stores colors the same as DXT1, except it also stores full alpha channels. "
 "This format is rarely used."
 msgstr ""
+"Lagrar färger på samma sätt som DXT1, men lagrar även fullständiga "
+"alfakanaler. Formatet används sällan."
 
 #: src/dialogs/file-dds-export.xml:93(term)
 msgid "BC3 / DXT5"
-msgstr ""
+msgstr "BC3 / DXT5"
 
 #: src/dialogs/file-dds-export.xml:95(para)
 msgid ""
 "Stores colors the same as DXT1, but supports full alpha channels, which it "
 "stores pre-multiplied."
 msgstr ""
+"Lagrar färger på samma sätt som DXT1, men stöder fullständiga alfakanaler "
+"och lagrar dem förmultiplicerade."
 
 #: src/dialogs/file-dds-export.xml:99(para)
 msgid ""
 "In general preferrable over DXT3 and commonly used where alpha channels are "
 "important."
 msgstr ""
+"Det föredras i allmänhet framför DXT3 och används ofta när alfakanaler är "
+"viktiga."
 
 #: src/dialogs/file-dds-export.xml:106(term)
 msgid "BC3nm / DXT5nm"
-msgstr ""
+msgstr "BC3nm / DXT5nm"
 
 #: src/dialogs/file-dds-export.xml:108(para)
 msgid "A variant of DXT5 used for storing normal maps."
-msgstr ""
+msgstr "En variant av DXT5 för lagring av normalkartor."
 
 #: src/dialogs/file-dds-export.xml:114(term)
 msgid "BC4 / ATI1 (3Dc+)"
-msgstr ""
+msgstr "BC4 / ATI1 (3Dc+)"
 
 #: src/dialogs/file-dds-export.xml:116(para)
 msgid ""
@@ -20234,10 +20259,12 @@ msgid ""
 "color image will be stored. The other channels will be ignored as well as "
 "the alpha channel."
 msgstr ""
+"Det här används för att lagra en enda färgkanal. Bara den röda kanalen i en "
+"färgbild lagras; övriga kanaler och alfakanalen ignoreras."
 
 #: src/dialogs/file-dds-export.xml:124(term)
 msgid "BC5 / ATI2 (3Dc)"
-msgstr ""
+msgstr "BC5 / ATI2 (3Dc)"
 
 #: src/dialogs/file-dds-export.xml:126(para)
 msgid ""
@@ -20245,10 +20272,12 @@ msgid ""
 " in a color image will be stored. The blue channel will be ignored as well "
 "as the alpha channel."
 msgstr ""
+"Det här används för att lagra två färgkanaler. Bara de röda och gröna "
+"kanalerna i en färgbild lagras; den blå kanalen och alfakanalen ignoreras."
 
 #: src/dialogs/file-dds-export.xml:134(term)
 msgid "BC7"
-msgstr ""
+msgstr "BC7"
 
 #: src/dialogs/file-dds-export.xml:136(para)
 msgid ""
@@ -20256,28 +20285,31 @@ msgid ""
 " of compression as BC3, while retaining higher quality from the original "
 "uncompressed source."
 msgstr ""
+"Formatet stöder 8-bitars RGB- och RGBA-texturer. Det komprimerar lika mycket"
+" som BC3, men bevarar högre kvalitet från den okomprimerade originalbilden."
 
 #: src/dialogs/file-dds-export.xml:144(term)
 msgid "RXGB (DXT5)"
-msgstr ""
+msgstr "RXGB (DXT5)"
 
 #: src/dialogs/file-dds-export.xml:146(para)
 msgid ""
 "A variant of DXT5. It is rarely used and requires explicit support by the "
 "game that uses it."
 msgstr ""
+"En variant av DXT5. Den används sällan och kräver uttryckligt stöd i spelet."
 
 #: src/dialogs/file-dds-export.xml:153(term)
 msgid "Alpha Exponent (DXT5)"
-msgstr ""
+msgstr "Alfaexponent (DXT5)"
 
 #: src/dialogs/file-dds-export.xml:155(para)
 msgid "A variant of DXT5 that has a highly compressed alpha channel."
-msgstr ""
+msgstr "En variant av DXT5 med en kraftigt komprimerad alfakanal."
 
 #: src/dialogs/file-dds-export.xml:161(term)
 msgid "YCoCg (DXT5)"
-msgstr ""
+msgstr "YCoCg (DXT5)"
 
 #: src/dialogs/file-dds-export.xml:163(para)
 msgid ""
@@ -20285,20 +20317,25 @@ msgid ""
 "which allows high-quality compression of images. This requires explicit "
 "support by the game that uses it."
 msgstr ""
+"En särskild variant av DXT5 som omvandlar RGB-färgkanalerna till YCoCg och "
+"därmed möjliggör bildkomprimering med hög kvalitet. Spelet måste "
+"uttryckligen ha stöd för formatet."
 
 #: src/dialogs/file-dds-export.xml:172(term)
 msgid "YCoCg scaled (DXT5)"
-msgstr ""
+msgstr "YCoCg skalad (DXT5)"
 
 #: src/dialogs/file-dds-export.xml:174(para)
 msgid ""
 "Same as above, but improves pixel quality at the cost of longer processing "
 "time. This requires explicit support by the game that uses it."
 msgstr ""
+"Fungerar som ovan, men ger bättre bildpunktskvalitet till priset av längre "
+"behandlingstid. Spelet måste uttryckligen ha stöd för formatet."
 
 #: src/dialogs/file-dds-export.xml:185(term)
 msgid "Use perceptual error metric"
-msgstr ""
+msgstr "Använd perceptuell felmetrik"
 
 #: src/dialogs/file-dds-export.xml:187(para)
 msgid ""
@@ -20306,6 +20343,8 @@ msgid ""
 "<guilabel>None</guilabel>. Enabling this setting may enhance visual quality "
 "in certain cases."
 msgstr ""
+"Inställningen är bara tillgänglig när komprimeringen inte är "
+"<guilabel>Ingen</guilabel>. I vissa fall kan den förbättra bildkvaliteten."
 
 #: src/dialogs/file-dds-export.xml:195(term)
 #: src/dialogs/file-aa-export.xml:47(term)
