@@ -1277,3 +1277,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Senaste batch: 9398–9517
 
 120 positioner granskades mot Core `caed1d35c8939e89e5a4431cb4e0efb5429eefca`: 92 direkta källmatchningar, 22 referenser och 6 historiska/omlagda vägar. Alla 22 referenser verifierades; 1 väg mappades till aktuell ägare och 5 klassades som historiska/semantiska TM-träffar. 18 textvärden sparades och API-återlästes. Tomma mål 0, platshållaravvikelser 0, tidigare fullgranskade 0. `svlang` inga skrivregelfel; anglicismträff endast för produktnamnet Backup Gateway. Hunspell-träffar var kodidentifierare/platshållare och facktermer. Lokalise nekar granskningsstatus med HTTP 403. TMX validerar med 116 poster. Nästa position: **9518**. Se `2026-11-29-reviewed-core-gap-0073-position-09398-09517.md`.
+
+### Batch 74: 9518–9637
+
+120 positioner granskade mot Core `caed1d35c8939e89e5a4431cb4e0efb5429eefca`: 72 direkta källmatchningar, 40 referenser (26 unika ägare), 8 historiska källvägar redan noterade i full-core audit. Alla referenser och ägartexter verifierade. Två aktivt delade ägare och två referensrader rättades; API-återläsning bekräftade samtliga. Tomma mål 0, platshållaravvikelser 0. svlang utan fel/anglicismer; Hunspell-träffarna var `entity`/`name`. Lokalise is_reviewed nekad med HTTP 403. TMX validerad med 92 poster. Nästa position: **9638**. Se `2026-11-29-reviewed-core-gap-0074-position-09518-09637.md`.
