@@ -73,3 +73,7 @@ E3/DC-förslagen är medvetet separerade från kanonisk Home Assistant-TMX tills
 
 | DNS record (Cloudflare) | DNS-post | Cloudflare-integrationen listar DNS A-poster som kan uppdateras; den kortare ”Poster” döljer typen av post. |
 | Relayer (Home Assistant Cloud) | reläserver | Systemhälsan visar om instansen är ansluten till Home Assistant Clouds reläserver. |
+
+| Single clicked (Shelly physical button) | trycktes ned en gång | Fysisk Shelly-knapphändelse, inte musklick. |
+| Double clicked (Shelly physical button) | trycktes ned två gånger | Beskriver två fysiska knapptryckningar; använd inte musverb. |
+| Long clicked (Shelly physical button) | trycktes ned och hölls intryckt | Beskriver att en fysisk knapp hålls nedtryckt. |
