@@ -1152,4 +1152,14 @@ Nästa 120 nycklar (indexpositioner 1268–1420) har radgranskats. 95 aktuella k
 
 ### Helindexlucka 11 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 1421–1554) har radgranskats. 102 aktuella källnycklar består av 47 direkta matchningar och 55 referenser; 18 äldre nycklar saknar aktuell källväg. Sex ändringar sparades och återlästes från Lokalise, alla 55 referenser matchar live och platshållare passerar 120/120. ISY:s konfigurerbara strängfilter bedömdes utifrån integrationskoden; deras hjälpexempel behölls. Se `2026-11-29-reviewed-core-gap-0011-position-01421-01554.md`, QA och manifest.
+Nästa 120 nycklar (indexpositioner 1421–1554) har radgranskats. 102 aktuella källnycklar består av 47 direkta matchningar och 55 referenser; 18 äldre nycklar saknar aktuell källväg. Sex ändringar sparades och återlästes från Lokalise, alla 55 referenser matchar live och platshållare passerar 120/120. Dokumentationsluckan minskade till 22 376. ISY:s konfigurerbara strängfilter bedömdes utifrån integrationskoden; deras hjälpexempel behölls. Se `2026-11-29-reviewed-core-gap-0011-position-01421-01554.md`, QA och manifest.
+
+
+### Helindexlucka 12 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 1555–1686) har radgranskats. 98 aktuella källnycklar består av 57 direkta matchningar och 41 referenser; 22 äldre nycklar saknar aktuell källväg. Tolv ändringar i urvalet sparades och återlästes från Lokalise, alla 41 referenser matchar live och platshållare passerar 120/120. Två gemensamma MQTT-mål rättades retroaktivt (födelseämne/testamentesämne → uppstarts-/frånkopplingsmeddelande); dokumentationsluckan minskade till 22 256. HVV:s stationssökning, Tile-enheter och MQTT-inställningen för `retain` av uppstartsmeddelandet kommenteras i rapporten. Se `2026-11-29-reviewed-core-gap-0012-position-01555-01686.md`, QA och manifest.
+
+
+### Helindexlucka 12 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 1555–1686) har radgranskats. 98 aktuella källnycklar består av 57 direkta matchningar och 41 referenser; 22 äldre nycklar saknar aktuell källväg. Tolv ändringar i urvalet sparades och återlästes från Lokalise, alla 41 referenser matchar live och platshållare passerar 120/120. Två gemensamma MQTT-mål rättades retroaktivt (födelseämne/testamentesämne → uppstarts-/frånkopplingsmeddelande); dokumentationsluckan minskade till 22 256. HVV:s stationssökning, Tile-enheter och MQTT-inställningen för `retain` av uppstartsmeddelandet kommenteras i rapporten. Se `2026-11-29-reviewed-core-gap-0012-position-01555-01686.md`, QA och manifest.
