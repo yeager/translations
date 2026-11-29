@@ -1017,4 +1017,19 @@ Block **77 537–77 656:** 120/120 kontrollerade mot Core, Lokalise, tidigare ra
 
 ### Helindexlucka 20 · 2026-11-29
 
-Nästa 120 nycklar (indexpositioner 2720–2846) har radgranskats. 115 aktuella källnycklar består av 73 direkta matchningar och 42 referenser; fem äldre nycklar saknar aktuell källväg och har lämnats för uppföljning. Fjorton ändringar sparades och återlästes från Lokalise, alla 42 referenser matchar live och platshållare passerar 120/120. Somfy MyLink-solskydd, fysiska Lutron-knapphändelser och Z-Wave JS-appterminologi korrigerades. Se `2026-11-29-reviewed-core-gap-0020-position-02720-02846.md`, QA och manifest.
+Nästa 120 nycklar (indexpositioner 2720–2846) har radgranskats. 115 aktuella källnycklar består av 73 direkta matchningar och 42 referenser; fem äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Fjorton ändringar sparades och återlästes från Lokalise, alla 42 referenser matchar live och platshållare passerar 120/120. Somfy MyLink-solskydd, fysiska Lutron-knapphändelser och Z-Wave JS-appterminologi korrigerades. Se `2026-11-29-reviewed-core-gap-0020-position-02720-02846.md`, QA och manifest.
+
+
+### Helindexlucka 20 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 2720–2846) har radgranskats. 115 aktuella källnycklar består av 73 direkta matchningar och 42 referenser; fem äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Fjorton ändringar sparades och återlästes från Lokalise, alla 42 referenser matchar live och platshållare passerar 120/120. Somfy MyLink-solskydd, fysiska Lutron-knapphändelser och Z-Wave JS-appterminologi korrigerades. Se `2026-11-29-reviewed-core-gap-0020-position-02720-02846.md`, QA och manifest.
+
+
+### Helindexlucka 20 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 2720–2846) har radgranskats. 115 aktuella källnycklar består av 73 direkta matchningar och 42 referenser; fem äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Fjorton ändringar sparades och återlästes från Lokalise, alla 42 referenser matchar live och platshållare passerar 120/120. Somfy MyLink-solskydd, fysiska Lutron-knapphändelser och Z-Wave JS-appterminologi korrigerades. Se `2026-11-29-reviewed-core-gap-0020-position-02720-02846.md`, QA och manifest.
+
+
+### Helindexlucka 20 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 2720–2846) har radgranskats. 115 aktuella källnycklar består av 73 direkta matchningar och 42 referenser; fem äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Fjorton ändringar sparades och återlästes från Lokalise, alla 42 referenser matchar live och platshållare passerar 120/120. Somfy MyLink-solskydd, fysiska Lutron-knapphändelser och Z-Wave JS-appterminologi korrigerades. Se `2026-11-29-reviewed-core-gap-0020-position-02720-02846.md`, QA och manifest.
