@@ -1048,3 +1048,8 @@ Nästa 120 nycklar (indexpositioner 2847–2975) har radgranskats. 113 aktuella 
 ### Helindexlucka 22 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 2976–3099) har radgranskats. 111 aktuella källnycklar består av 59 direkta matchningar och 52 referenser; nio äldre nycklar saknar aktuell källväg, fanns redan dokumenterade i äldre källhistorikrapporter och lämnas oförändrade. Sjutton textändringar sparades och återlästes från Lokalise, alla 52 referenser matchar live och platshållare passerar 120/120. AirVisual-, MySensors-, Subaru-, Total Connect- och Z-Wave-strängar granskades; Netatmos frostskyddsterm korrigerades. Se `2026-11-29-reviewed-core-gap-0022-position-02976-03099.md`, QA och manifest.
+
+
+### Helindexlucka 23 · 2026-11-29
+
+Nästa 120 nycklar (Lokalise-positioner 3100–3230) har radgranskats: 102 aktuella källrader (61 direkta och 41 referenser) samt 18 historiska nycklar utan aktuell källväg. Alla 18 historiska nycklar fanns redan i tidigare källhistorikrapporter. Femton svenska textkorrigeringar sparades och lästes tillbaka via Lokalise API. Alla 41 referensrader matchar sina liveägare; platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0023-position-03100-03230.md`, QA och manifest.
