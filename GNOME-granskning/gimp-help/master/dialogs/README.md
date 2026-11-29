@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
-- **Lokal arbetskopia efter batch 114:** 2 437 översatta, 664 fuzzy och 306 tomma poster; 244 synliga strängar och 62 tomma `@@image`-metadata återstår.
-- **Radgranskat hittills:** 2 168 poster i 114 batcher; 1 936 nya översättningar och 43 befintliga översättningar rättade. 170 fuzzy-poster har granskats (165 rättades och 5 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 115:** 2 443 översatta, 658 fuzzy och 306 tomma poster; 244 synliga strängar och 62 tomma `@@image`-metadata återstår.
+- **Radgranskat hittills:** 2 174 poster i 115 batcher; 1 936 nya översättningar och 49 befintliga översättningar rättade. 176 fuzzy-poster har granskats (171 rättades och 5 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-29.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -179,3 +179,5 @@ Batch 112 rättade fem fuzzy-strängar om tangentbordsgenvägar. Källans platsh
 Batch 113 granskade sex fuzzy-poster om bildfönster och zoom: `Image Windows Preferences` → `Inställningar för bildfönster`, `Dot for dot` behölls som `Punkt för punkt`, `Zoom` → `Zoom`, och tre felaktiga inställningsbeskrivningar rättades. `l10n-lint`: 0 fel/varningar; Hunspell-sv utan flaggningar efter att DocBook-taggar tagits bort. Inga markup-/platshållarmissar. HTTP 429 hindrade ny upstream-kontroll.
 
 Batch 114 rättade fyra fuzzy-strängar: `Image Title and Statusbar Format`, `Image Title and Statusbar Format Preferences`, `The number of layers` och `Name of the color profile`. En fuzzy bildmetadatareferens lämnades orörd. `l10n-lint`: 0 fel/varningar; Hunspell-sv utan flaggningar. HTTP 429 hindrade ny aktuell statushämtning.
+
+Batch 115 rättade sex fuzzy-etiketter om ikon- och hjälpsysteminställningar. `l10n-lint`: 0 fel/varningar. Hunspell-sv flaggade `ikontema`, en korrekt sammansättning som dokumenteras i `hunspell-undantag-batch-115.md`. HTTP 429 hindrade ny upstream-statuskontroll.
