@@ -1208,3 +1208,8 @@ Nästa 120 nycklar (indexpositioner 2582–2719) har radgranskats. 101 aktuella 
 ### Granskningslucka 39 · 2026-11-29
 
 120 positioner (5318–5437): 90 aktuella källsträngar (44 direkta och 46 referenser), 28 äldre strängar utan aktuell källväg som redan dokumenterats och två tidigare rapporterade tomma containrar. 21 textvärden ändrades och API-återlästes; referenserna matchar 46/46. De två testvärdena Tom/Tomma exkluderades från TMX eftersom källan saknar text och Lokalise kräver pluralvärden. Se `2026-11-29-reviewed-core-gap-0039-position-05318-05437.md`, QA och manifest.
+
+
+### Granskningslucka 40 · 2026-11-29
+
+120 positioner (5438–5557): 39 direkta källsträngar och 39 referenser verifierade. 42 historiska nycklar har tidigare dokumentation; 22 har mappats till aktiva LitterRobot-källnycklar och matchar live, medan 20 är fortsatt källvägsuppföljning. 18 måltexter ändrades och API-återlästes; referenserna matchar 39/39. TMX använder aktiva nycklar för de 22 aliasen och innehåller inga dubbla äldre poster. Se `2026-11-29-reviewed-core-gap-0040-position-05438-05557.md`, QA och manifest.
