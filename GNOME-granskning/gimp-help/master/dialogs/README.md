@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
-- **Lokal arbetskopia efter batch 112:** 2 427 översatta, 674 fuzzy och 306 tomma poster; 244 synliga strängar och 62 tomma `@@image`-metadata återstår.
-- **Radgranskat hittills:** 2 158 poster i 112 batcher; 1 936 nya översättningar och 34 befintliga översättningar rättade. 160 fuzzy-poster har granskats (156 rättades och 4 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 113:** 2 433 översatta, 668 fuzzy och 306 tomma poster; 244 synliga strängar och 62 tomma `@@image`-metadata återstår.
+- **Radgranskat hittills:** 2 164 poster i 113 batcher; 1 936 nya översättningar och 39 befintliga översättningar rättade. 166 fuzzy-poster har granskats (161 rättades och 5 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-29.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -175,3 +175,5 @@ Batch 110 rättade fyra fuzzy-etiketter: `Input Devices Preferences` → `Instä
 Batch 111 rättade fyra fuzzy-poster: `Import Policies` → `Importpolicyer`, `Color profile policy` → `Importpolicy för färgprofiler`, `Export Policies` → `Exportpolicyer` och `Export File Type` → `Filtyp för export`. `l10n-lint`: 0 fel/varningar; Hunspell-sv utan flaggningar. HTTP 429 hindrade ny statuskontroll; sparad POT-snapshot användes.
 
 Batch 112 rättade fem fuzzy-strängar om tangentbordsgenvägar. Källans platshållare jämfördes: den gamla felaktiga översättningen innehöll en extra `<placeholder-1/>`; den granskade översättningen tar bort den. `l10n-lint`: 0 fel/varningar; Hunspell-sv utan flaggningar. Ingen aktuell API-status på grund av HTTP 429.
+
+Batch 113 granskade sex fuzzy-poster om bildfönster och zoom: `Image Windows Preferences` → `Inställningar för bildfönster`, `Dot for dot` behölls som `Punkt för punkt`, `Zoom` → `Zoom`, och tre felaktiga inställningsbeskrivningar rättades. `l10n-lint`: 0 fel/varningar; Hunspell-sv utan flaggningar efter att DocBook-taggar tagits bort. Inga markup-/platshållarmissar. HTTP 429 hindrade ny upstream-kontroll.
