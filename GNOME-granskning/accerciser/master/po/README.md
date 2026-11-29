@@ -14,3 +14,6 @@
 ## A11y-terminologi, 2026-11-28
 
 Efter den fullständiga granskningen rättades 14 strängar mot aktuell svensk terminologi: *accessibility* återges med *hjälpmedel*, och *accessible object* med *hjälpmedelsobjekt*. `Accessible Role` i relaterade AT-SPI-kataloger är *hjälpmedelsroll*. l10n-lint rapporterade 0 fel/varningar; Hunspell flaggade endast produktnamnet `Accerciser` och protokollnamnet `AT-SPI`. `msgfmt --check --check-format` och `msgcmp --use-fuzzy` godkändes mot aktuell POT. Inget skickades till GNOME. Korrigeringsdiff: `accerciser-master-a11y-terminology-2026-11-28.diff`; den tidigare granskade PO-versionen finns i Git-historiken (dd0a70a52205).
+
+
+- **GNOME-inskick:** 2026-11-29 via Damned Lies API efter aktuell POT/PO-kontroll och reservation. Uppladdad fil har 255/0/0, 62 ändrade målsträngar och kommentaren `Granskad och klar`. Aktivitetssidan visar åtgärden; den sammanslagna inskickade PO:n matchar den granskade filen. Current translated PO är ännu inte uppdaterad; se separat snapshot.

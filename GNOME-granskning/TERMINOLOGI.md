@@ -1206,3 +1206,8 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | offset | förskjutning | X- eller Y-avstånd från bildens referenspunkt. |
 | inch | tum | Svensk måttenhet; används även som UI-etikett. |
 | PostScript Level 2 | PostScript-nivå 2 | PostScript-formatets nivå ska stå kvar; nivå översätts i löptext/etikett. |
+| floating point (precision) | flyttalsprecision | GIMP:s beteckning för flyttalsbaserad precision. |
+| soft-proofing | korrekturgranskning | Simulering av hur färger återges i tryck. |
+| rendering intent | återgivningsmetod | Färgkonverteringens metod; håll skild från återgivningsmålet. |
+| black point compensation | svartpunktskompensering | BPC-korrigering av mörka bildområden vid korrekturgranskning. |
+| middle gray (CIELAB) | mellangrå (CIELAB) | UI-fyllning med 50 % perceptuell ljushet. |

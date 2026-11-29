@@ -22473,6 +22473,8 @@ msgid ""
 "The image is created in the Red, Green, Blue color system, which is the one "
 "used by your monitor or your television screen."
 msgstr ""
+"Bilden skapas i det additiva färgsystemet rött, grönt och blått, som används"
+" av bildskärmar och tv-apparater."
 
 #: src/dialogs/edit-template-dialog.xml:151(term)
 #, fuzzy
@@ -22487,6 +22489,10 @@ msgid ""
 "linkend=\"gimp-image-convert-grayscale\">change an RGB image into "
 "grayscale</link>, if you would like."
 msgstr ""
+"Bilden skapas i svartvitt med olika grå nyanser. Utöver konstnärliga ändamål"
+" kan den här bildtypen behövas av vissa insticksmoduler. Med "
+"<acronym>GIMP</acronym> kan du dock <link linkend=\"gimp-image-convert-"
+"grayscale\">ändra en RGB-bild till gråskala</link>."
 
 #: src/dialogs/edit-template-dialog.xml:164(para)
 msgid ""
@@ -22496,10 +22502,13 @@ msgid ""
 "<menuchoice><guimenu>Image</guimenu><guisubmenu>Mode</guisubmenu><guimenuitem>Indexed</guimenuitem></menuchoice>"
 " command."
 msgstr ""
+"Du kan inte skapa en indexerad bild direkt från den här menyn, men du kan "
+"alltid konvertera bilden till indexerat läge efteråt. Gör det med kommandot "
+"<menuchoice><guimenu>Bild</guimenu><guisubmenu>Läge</guisubmenu><guimenuitem>Indexerad</guimenuitem></menuchoice>."
 
 #: src/dialogs/edit-template-dialog.xml:177(term)
 msgid "Precision"
-msgstr ""
+msgstr "Precision"
 
 #: src/dialogs/edit-template-dialog.xml:179(para)
 msgid ""
@@ -22507,26 +22516,29 @@ msgid ""
 "For more details, please see the <link linkend=\"gimp-image-choosing-"
 "precision-encoding\"> Image Encoding</link> section."
 msgstr ""
+"Den här inställningen anger kodningen som används för att lagra "
+"bildpunktsinformation. Mer information finns i avsnittet <link "
+"linkend=\"gimp-image-choosing-precision-encoding\">Bildkodning</link>."
 
 #: src/dialogs/edit-template-dialog.xml:189(para)
 msgid "8-bit integer"
-msgstr ""
+msgstr "8-bitars heltal"
 
 #: src/dialogs/edit-template-dialog.xml:194(para)
 msgid "16-bit integer"
-msgstr ""
+msgstr "16-bitars heltal"
 
 #: src/dialogs/edit-template-dialog.xml:199(para)
 msgid "32-bit integer"
-msgstr ""
+msgstr "32-bitars heltal"
 
 #: src/dialogs/edit-template-dialog.xml:204(para)
 msgid "16-bit floating point"
-msgstr ""
+msgstr "16-bitars flyttal"
 
 #: src/dialogs/edit-template-dialog.xml:209(para)
 msgid "32-bit floating point"
-msgstr ""
+msgstr "32-bitars flyttal"
 
 #: src/dialogs/edit-template-dialog.xml:185(para)
 #, fuzzy
@@ -22546,16 +22558,25 @@ msgid ""
 "decrease the importance of the brighter color tones and get most color "
 "detail out of only the darker reds."
 msgstr ""
+"Om du undrar vad skillnaden är mellan heltal och flyttal i grafiksammanhang:"
+" En bild med 16-bitars heltalsprecision per kanal har 65 536 nyanser av "
+"rött, grönt och blått, alla med lika stora steg (lika färgavstånd). Vid "
+"flyttal är stegen inte lika stora, så färgvärdena kan fördelas över valda "
+"intervall. Om bilden till exempel är mycket mörk och innehåller många "
+"mörkröda nyanser kan flyttal vara en fördel: de ljusare färgtonerna kan ges "
+"mindre vikt så att fler detaljer framträder i de mörka partierna."
 
 #: src/dialogs/edit-template-dialog.xml:229(title)
 msgid "Precision example"
-msgstr ""
+msgstr "Precisionsexempel"
 
 #: src/dialogs/edit-template-dialog.xml:236(para)
 msgid ""
 "Left image is 8-bit, right is 32-bit. You can see that there are much more "
 "available colors between color transitions on the right image."
 msgstr ""
+"Den vänstra bilden är 8-bitars och den högra 32-bitars. I den högra bilden "
+"finns betydligt fler tillgängliga färger mellan färgövergångarna."
 
 #: src/dialogs/edit-template-dialog.xml:249(para)
 msgid ""
@@ -22566,6 +22587,13 @@ msgid ""
 "light. For more information see <link linkend=\"gimp-image-choosing-"
 "precision-encoding\">which precision options should you choose</link>."
 msgstr ""
+"Här väljer du <link linkend=\"glossary-channel-"
+"encoding\">kanalkodning</link> för bilden. Alternativen är <guilabel>Icke-"
+"linjär</guilabel> och <guilabel>Linjärt ljus</guilabel>. Standardvärdet för "
+"8-bitars heltalsprecision är Icke-linjär, medan 32-bitars flyttalsprecision "
+"använder Linjärt ljus. Mer information finns i <link linkend=\"gimp-image-"
+"choosing-precision-encoding\">vilka precisionsalternativ du bör "
+"välja</link>."
 
 #: src/dialogs/edit-template-dialog.xml:263(term)
 #, fuzzy
@@ -22581,6 +22609,11 @@ msgid ""
 "file from a location on your computer by choosing <guilabel>Select color "
 "profile from disk…</guilabel>."
 msgstr ""
+"Här kan du välja en färgprofil för bilden. GIMP:s standardprofil baseras på "
+"<guilabel>Färgrymd</guilabel>, <guilabel>Precision</guilabel> och "
+"<guilabel>Gamma</guilabel>. Om du vill använda en annan färgprofil kan du "
+"välja en ICC-färgprofilfil från datorn med <guilabel>Välj färgprofil från "
+"disk…</guilabel>."
 
 #: src/dialogs/edit-template-dialog.xml:277(term)
 #, fuzzy
@@ -22597,10 +22630,16 @@ msgid ""
 "select an ICC color profile file from a location on your computer by "
 "choosing <guilabel>Select color profile from disk…</guilabel>."
 msgstr ""
+"Med det här alternativet kan du koppla en CMYK-färgprofil till bilden. "
+"Profilen används för att korrektursimulera bilden när "
+"<guilabel>Korrekturgranska färger</guilabel> är aktiverat i menyn "
+"<guilabel>Visa</guilabel>. Precis som för <guilabel>Färgprofil</guilabel> "
+"kan du välja en annan ICC-färgprofilfil från datorn med <guilabel>Välj "
+"färgprofil från disk…</guilabel>."
 
 #: src/dialogs/edit-template-dialog.xml:292(term)
 msgid "Soft-proofing rendering intent"
-msgstr ""
+msgstr "Återgivningsmetod för korrekturgranskning"
 
 #: src/dialogs/edit-template-dialog.xml:294(para)
 msgid ""
@@ -22613,10 +22652,18 @@ msgid ""
 "colorimetric</quote>. See <xref linkend=\"gimp-prefs-color-management\"/> "
 "and <xref linkend=\"gimp-image-color-management\"/> for more information."
 msgstr ""
+"Med det här alternativet väljer du återgivningsmetod för att konvertera "
+"färgerna från korrekturgranskningen till visningsenheten när "
+"<menuchoice><guimenu>Visa</guimenu><guisubmenu>Färghantering</guisubmenu><guimenuitem>Korrekturgranska"
+" färger</guimenuitem></menuchoice> är aktiverat. De fyra metoderna är "
+"<quote>Perceptuell</quote>, <quote>Relativ kolorimetrisk</quote>, "
+"<quote>Mättnad</quote> och <quote>Absolut kolorimetrisk</quote>. Mer "
+"information finns i <xref linkend=\"gimp-prefs-color-management\"/> och "
+"<xref linkend=\"gimp-image-color-management\"/>."
 
 #: src/dialogs/edit-template-dialog.xml:312(term)
 msgid "Use Black Point Compensation"
-msgstr ""
+msgstr "Använd svartpunktskompensering"
 
 #: src/dialogs/edit-template-dialog.xml:314(para)
 msgid ""
@@ -22624,6 +22671,9 @@ msgid ""
 "areas in the image when the <guilabel>Proof Colors</guilabel> option is "
 "enabled in the <guilabel>View</guilabel> menu."
 msgstr ""
+"När alternativet är aktiverat försöker BPC-algoritmen justera återgivningen "
+"av bildens mörkare partier när <guilabel>Korrekturgranska färger</guilabel> "
+"är aktiverat i menyn <guilabel>Visa</guilabel>."
 
 #: src/dialogs/edit-template-dialog.xml:322(term)
 #, fuzzy
@@ -22637,22 +22687,29 @@ msgid ""
 "can find more information about doing that in the <link linkend=\"gimp-"
 "layer-dialog\">Layers Dialog</link>."
 msgstr ""
+"Här anger du bakgrundsfärgen för den nya bilden. Du kan också ändra bildens "
+"bakgrund senare. Mer information om hur du gör det finns i <link "
+"linkend=\"gimp-layer-dialog\">lagerdialogrutan</link>."
 
 #: src/dialogs/edit-template-dialog.xml:331(para)
 msgid "There are several choices:"
-msgstr ""
+msgstr "Du kan välja mellan följande:"
 
 #: src/dialogs/edit-template-dialog.xml:333(para)
 msgid ""
 "Fill the image with the current <guilabel>Foreground color</guilabel>, shown"
 " in the Toolbox."
 msgstr ""
+"Fyll bilden med den aktuella <guilabel>Förgrundsfärgen</guilabel> som visas "
+"i verktygslådan."
 
 #: src/dialogs/edit-template-dialog.xml:337(para)
 msgid ""
 "Note that you can change the foreground color while the <quote>New "
 "Image</quote> dialog window is open."
 msgstr ""
+"Tänk på att du kan ändra förgrundsfärgen medan dialogrutan <quote>Ny "
+"bild</quote> är öppen."
 
 #: src/dialogs/edit-template-dialog.xml:343(para)
 msgid ""
@@ -22660,6 +22717,9 @@ msgid ""
 " in the Toolbox. (You can change the background color too, while the dialog "
 "window is open.)"
 msgstr ""
+"Fyll bilden med den aktuella <guilabel>Bakgrundsfärgen</guilabel> som visas "
+"i verktygslådan. (Du kan också ändra bakgrundsfärgen medan dialogrutan är "
+"öppen.)"
 
 #: src/dialogs/edit-template-dialog.xml:350(para)
 msgid ""
@@ -22667,10 +22727,13 @@ msgid ""
 "create a layer with a gray color that is 50% of perceptual lightness in the "
 "selected <link linkend=\"gimp-image-mode\">color mode</link>."
 msgstr ""
+"Fyll bilden med <guilabel>Mellangrå (CIELAB)</guilabel>. Då skapas ett lager"
+" med en grå färg vars perceptuella ljushet är 50 % i det valda <link "
+"linkend=\"gimp-image-mode\">färgläget</link>."
 
 #: src/dialogs/edit-template-dialog.xml:357(para)
 msgid "Fill the image with <guilabel>White</guilabel>."
-msgstr ""
+msgstr "Fyll bilden med <guilabel>Vitt</guilabel>."
 
 #: src/dialogs/edit-template-dialog.xml:362(para)
 msgid ""
@@ -22680,6 +22743,10 @@ msgid ""
 "transparent parts of the image are then displayed with a checkered pattern, "
 "to indicate the transparency."
 msgstr ""
+"Fyll bilden med <guilabel>Genomskinlighet</guilabel>. Då skapas bilden med "
+"en <link linkend=\"glossary-alpha-channel\">alfakanal</link> och en "
+"genomskinlig bakgrund. Genomskinliga delar visas med ett rutmönster som "
+"markerar genomskinligheten."
 
 #: src/dialogs/edit-template-dialog.xml:372(para)
 msgid ""
@@ -22687,6 +22754,8 @@ msgid ""
 "option, the image is filled with the currently active pattern (which you can"
 " change while this dialog is open)."
 msgstr ""
+"Fyll bilden med ett <guilabel>Mönster</guilabel>. Då fylls bilden med det "
+"aktuella mönstret, som du kan ändra medan dialogrutan är öppen."
 
 #: src/dialogs/edit-template-dialog.xml:384(para)
 msgid ""
@@ -22694,6 +22763,9 @@ msgid ""
 "as a <link linkend=\"glossary-parasite\">parasite</link>, and is saved with "
 "the image by some file formats (PNG, JPEG, GIF)."
 msgstr ""
+"Här kan du skriva en beskrivande kommentar. Texten kopplas till bilden som "
+"en <link linkend=\"glossary-parasite\">parasit</link> och sparas tillsammans"
+" med bilden av vissa filformat (PNG, JPEG, GIF)."
 
 #: src/dialogs/edit-template-dialog.xml:391(para)
 #, fuzzy
@@ -22746,6 +22818,9 @@ msgid ""
 "previous sessions. It is more complete than the list you get with the "
 "<quote>Open Recent</quote> command."
 msgstr ""
+"Historikdialogrutan visar en lista över dokument som du har öppnat under "
+"tidigare sessioner. Den är mer fullständig än listan i kommandot "
+"<quote>Öppna senaste</quote>."
 
 #: src/dialogs/document-dialog.xml:47(para)
 #, fuzzy

@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
-- **Lokal arbetskopia efter batch 105:** 2 373 översatta, 697 fuzzy och 337 tomma poster; 275 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 2 104 poster i 105 batcher; 1 906 nya översättningar och sju befintliga översättningar rättade i batch 104. 137 fuzzy-poster har granskats (133 rättades och 4 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 106:** 2 404 översatta, 697 fuzzy och 306 tomma poster; 244 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 2 135 poster i 106 batcher; 1 936 nya översättningar och sju befintliga översättningar rättade i batch 104. 137 fuzzy-poster har granskats (133 rättades och 4 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-29.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -160,3 +160,6 @@ Batch 104 granskade 31 nya strängar om animeringsexport, exportdialogen och fel
 
 
 Batch 105 granskade 31 strängar om PostScript-export, mått och nya bilder/mallar; 29 nya svenska TM-par tillkom, medan de officiella namnen Millimeter och Encapsulated PostScript behölls. TM-förslag granskades och anpassades till GNOME-terminologi. DocBook-taggar, formatnamn och tal bevarades; strukturkontroll 0 avvikelser. `l10n-lint`: 0 fel och 0 varningar. Hunspell-undantag för formatnamn och markup-splittrade sammansättningar finns i `hunspell-undantag-batch-105.md`. 275 synliga oöversatta strängar återstår; 62 källmarkerade oanvända `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
+
+
+Batch 106 granskade 31 strängar om precision, färghantering och bakgrundsval för nya bilder. 30 nya svenska TM-par tillkom; den oförändrade UI-etiketten Precision behölls. En äldre TM-formulering för återgivningsmetod vid korrekturgranskning rättades. DocBook, namn och tal bevarades; strukturkontroll: 0 avvikelser. `l10n-lint`: 0 fel och 0 varningar. Hunspell-undantag dokumenterade i `hunspell-undantag-batch-106.md`. 244 synliga oöversatta strängar återstår; 62 tomma `@@image`-metadata lämnas enligt källan. Ingen GNOME-inskickning.
