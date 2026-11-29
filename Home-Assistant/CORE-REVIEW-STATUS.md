@@ -973,3 +973,8 @@ Block **72 737–72 856:** 120/120 nycklar revaliderade; 87 direkta källor och 
 ### Källåtervalidering · 2026-11-29
 
 Block **72 857–72 976:** föregående radgranskning med 19 sparade rättelser bekräftades mot aktuell Core-revision. 120/120 Lokalise-par, källor och platshållare stämmer; 34 referenser till 25 ägare verifierades live. Inga nya måländringar. Se `2026-11-29-revalidated-core-72857-72976.md` och QA/manifest.
+
+
+### Senaste batch · 2026-11-29
+
+Block **76 577–76 696:** 120/120 rader granskade; 97 direkta källor och 23 live-verifierade referenser. En Electrolux-etikett rättades till `Auto` och API-återlästes. Två modellberoende programnamn markeras för manualkontroll. Se `2026-11-29-reviewed-core-76577-76696.md` och QA/manifest.
