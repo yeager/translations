@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
-- **Lokal arbetskopia efter batch 84:** 1 723 översatta, 702 fuzzy och 982 tomma poster; 920 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 452 poster i 84 batcher; 1 320 nya översättningar. 132 fuzzy-poster har granskats (128 rättades och 4 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 85:** 1 745 översatta, 702 fuzzy och 960 tomma poster; 898 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 1 474 poster i 85 batcher; 1 338 nya översättningar. 132 fuzzy-poster har granskats (128 rättades och 4 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-29.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -95,3 +95,6 @@ Batch 83 fyllde 15 strängar om gradientdialogen. POT, svensk PO och aktivitetss
 
 
 Batch 84 fyllde 15 strängar om gradienthantering och CSS-export. POT, svensk PO och aktivitetssida hämtades på nytt 2026-11-29; POT-hashen är oförändrad (`c5aec982…`). Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta. Lokalt: 1 723 översatta, 702 fuzzy och 982 tomma poster; 920 synliga strängar och 62 `@@image`-metadata återstår. Strukturkontroll: 0 avvikelser; `l10n-lint`: 0 fel och 0 varningar. Hunspell-undantag för gradienttermer, CSS- och filformatnamn finns i `hunspell-undantag-batch-84.md`. Ingen GNOME-inskickning.
+
+
+Batch 85 granskade 22 poster om gradientvisning, typsnittsval och XWD/XPM/XMC-export. 18 nya svenska översättningar; CSS-exemplet och tre formatetiketter behölls oförändrade. Strukturkontrollen gav 0 avvikelser; `l10n-lint` gav 0 fel och 0 varningar efter att CSS-kodexemplet undantagits från språkreglerna. Hunspell-undantag för kod-/formatprefix och typsnittsglyfen `Aa` dokumenteras i `hunspell-undantag-batch-85.md`. 898 synliga oöversatta strängar återstår; 62 `@@image`-metadata saknar översättning enligt källan. Ingen GNOME-inskickning.
