@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
-- **Lokal arbetskopia efter batch 91:** 1 934 översatta, 702 fuzzy och 771 tomma poster; 709 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 663 poster i 91 batcher; 1 495 nya översättningar. 132 fuzzy-poster har granskats (128 rättades och 4 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 104:** 2 337 översatta, 702 fuzzy och 368 tomma poster; 306 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 2 068 poster i 104 batcher; 1 877 nya översättningar och två befintliga översättningar rättade i batch 104. 132 fuzzy-poster har granskats (128 rättades och 4 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-29.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -152,3 +152,8 @@ Batch 102 granskade 31 poster om HTML/CSS-export, CEL/BMP och animerade Windows-
 
 
 Batch 103 granskade 31 poster om animerade pekare och ASCII-konst samt exportformat för HTML, skrivare, IRC och manualsidor. 30 nya svenska texter; HTML-kodetiketten behölls. Strukturkontroll: 0 avvikelser. `l10n-lint`: 0 fel och 0 varningar; en informationsnotis gäller den avsiktligt oförändrade HTML-kodetiketten. Hunspell-undantag för teknik- och produktnamn finns i `hunspell-undantag-batch-103.md`. 337 synliga oöversatta strängar återstår; 62 `@@image`-metadata lämnas tomma enligt källan. Ingen GNOME-inskickning.
+
+
+
+
+Batch 104 granskade 31 nya strängar om animeringsexport, exportdialogen och felkonsolen; 30 översattes, medan kommandonamnet `combine` behölls. Sju befintliga översättningar rättades: två tydliga term-/stavningsfel och fem fuzzy-rader om felkonsolens menyvägar och dialogtitlar. Fem fuzzy-markeringar togs bort efter kontroll mot aktuell POT. Strukturkontroll: 0 avvikelser. `l10n-lint`: 0 fel och 0 varningar (sex informativa gränsnotiser). Hunspell-undantag dokumenteras i `hunspell-undantag-batch-104.md`. 306 synliga oöversatta strängar återstår; 62 oanvända `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.

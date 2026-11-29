@@ -1199,3 +1199,6 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | control port | styrport | Port som används för styrning. |
 | latency | fördröjning | Använd *latens* endast när den tekniska mätstorheten uttryckligen avses. |
 | Loopback | Loopback | Etablerat namn på modul/profil; behåll som teknisk identifierare. |
+| file browser (GIMP file-selection dialog) | filväljare | När användaren väljer eller sparar en fil i GIMP; skilj från filhanterare som öppnar mappar. |
+| error console | felkonsol | GIMP:s dockningsbara dialog som visar programfel; bestämd form felkonsolen. |
+| animation command (editable example parameter) | animeringskommando | Översätt den förklarande metavariabeln i dokumentationens exempel; behåll faktiska kommandon som (replace) och (combine) exakt. |
