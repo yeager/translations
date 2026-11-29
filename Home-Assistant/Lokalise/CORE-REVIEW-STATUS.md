@@ -1322,3 +1322,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 63 · 2026-11-29
 
 120 positioner (8198–8317): 96 direkta källmatchningar, 21 live-referenser och tre historiska mired-nycklar som har ersatts med aktiva Kelvin-nycklar. 21/21 referenser verifierade; fyra tidigare fullgranskade poster återanvändes. Inga Lokalise-värden ändrades. Tomma mål 0, platshållare 120/120. `svlang` utan skrivregelfel eller anglicismer. Inga källkodsfel i dessa strängar. TMX validerar med 49 081 poster. Nästa position 8318. Se `2026-11-29-reviewed-core-gap-0063-position-08198-08317.md` och `-source-absent.json`.
+
+### Granskningslucka 64 · 2026-11-29
+
+120 positioner (8318–8437): 46 direkta källmatchningar, 68 live-referenser och sex äldre källvägar. De 68 referenserna verifierades mot aktiva ägare; fem historiska nycklar mappades till aktuella ägare, medan BMW Connected Drive är borttagen ur Core. Fyra Lokalise-ändringar sparades och API-återlästes. Tomma mål 0, platshållare 120/120. `svlang` utan skrivregelfel eller anglicismer. Inga källkodsfel hittades i dessa rader. TMX validerar med 49 133 poster. Nästa position 8438. Se `2026-11-29-reviewed-core-gap-0064-position-08318-08437.md` och `-changes.json`.
