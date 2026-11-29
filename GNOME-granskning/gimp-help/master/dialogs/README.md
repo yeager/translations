@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
-- **Lokal arbetskopia efter batch 117:** 2 455 översatta, 646 fuzzy och 306 tomma poster; 244 synliga strängar och 62 tomma `@@image`-metadata återstår.
-- **Radgranskat hittills:** 2 186 poster i 117 batcher; 1 936 nya översättningar och 61 befintliga översättningar rättade. 188 fuzzy-poster har granskats (183 rättades och 5 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 119:** 2 465 översatta, 636 fuzzy och 306 tomma poster; 244 synliga strängar och 62 tomma `@@image`-metadata återstår.
+- **Radgranskat hittills:** 2 196 poster i 119 batcher; 1 936 nya översättningar och 71 befintliga översättningar rättade. 198 fuzzy-poster har granskats (193 rättades och 5 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-29.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -185,3 +185,8 @@ Batch 115 rättade sex fuzzy-etiketter om ikon- och hjälpsysteminställningar. 
 Batch 116 rättade sju fuzzy-poster om mappar: `Folders Preferences` → `Inställningar för mappar`, `Temporary folder` → `Temporär mapp`, `Brush Folders Preferences` → `Inställningar för penselmappar`, `System Folder` → `Systemmapp`, `Personal Folder` → `Personlig mapp`, `Select a Folder` → `Välj en mapp`, `Delete Folder` → `Ta bort mapp`. L10n-lint: 0 fel/varningar. Hunspell-sv utan flaggningar. API HTTP 429; sparad POT-snapshot användes.
 
 Batch 117 rättade fem fuzzy-termer om kalibrering och zoom: `Zoom Quality` → `Zoomkvalitet`, `Calibration` → `Kalibrering`, `Monitor Resolution` → `Bildskärmsupplösning`, `Calibrate…` → `Kalibrera…` och `The Calibrate Dialog` → `Kalibreringsdialogrutan`. `Check size` lämnades fuzzy i väntan på tydligare kontext. L10n-lint: 0 fel/varningar; Hunspell-sv utan flaggningar. API HTTP 429; sparad POT-snapshot användes.
+
+Batch 118 rättade nio fuzzy-strängar i dialogrute-, bild- och rutnätsinställningar. `l10n-lint`: 0 fel/varningar. Hunspell-sv flaggade `Snabbmaskens`, regelbunden genitivform av GIMP-termen `snabbmask`; undantaget är dokumenterat i `hunspell-undantag-batch-118.md`. API HTTP 429; sparad POT-snapshot användes.
+
+
+Batch 119 löste den tidigare osäkra fuzzy-strängen `Check size` efter kontroll av GIMP-källkoden i `src/dialogs/prefs-display.xml`: inställningen gäller storleken på rutorna i transparensmönstret. Översättningen `Rutstorlek` stöds av GNOME-TM. Källutdraget sparas i `source/prefs-display.xml`. `l10n-lint`: 0 fel/varningar; Hunspell-undantaget för den korrekta sammansättningen dokumenteras i `hunspell-undantag-batch-119.md`. 244 synliga oöversatta strängar återstår; 62 `@@image`-metadata är icke-översättbara. Ingen inskickning.
