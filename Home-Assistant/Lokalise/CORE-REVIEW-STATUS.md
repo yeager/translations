@@ -1253,3 +1253,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 46 · 2026-11-29
 
 120 positioner (6158–6277): 48 direkta källmatchningar, 47 live-referenser och 25 historiska nycklar utan direkt källväg. Arton historiska nycklar mappades till elva aktiva nycklar; sju följs upp som historiska. Tjugotvå översättningsvärden sparades och API-återlästes. Referenser 47/47, platshållare 120/120, tomma mål 0, pluraler 0. Tidigare språkrapporter återanvändes för 21 nycklar. `svlang` gav inga skrivregelfel eller anglicismer; Hunspell-termerna uppdaterades och pushades till `codex/ha-core-terms-20261129` (`0ae3ebd`). TMX validerar med **47 881 poster**. Nästa indexposition: **6278**. Core-granskningen är inte klar. Se `2026-11-29-reviewed-core-gap-0046-position-06158-06277.md`, QA, manifest, referens- och aliasunderlag.
+
+
+### Granskningslucka 47 · 2026-11-29
+
+120 positioner (6278–6397): 64 direkta källmatchningar, 21 live-referenser och 35 historiska källvägar. Nitton äldre nycklar mappades till aktiva ägare; 16 följs upp historiskt. 25 översättningsvärden sparades och API-återlästes, varav två MQTT-referenser synkades efter ägarändringar. Referenser 21/21, platshållare 120/120, tomma mål 0, pluraler 0. `svlang` gav inga skrivregelfel eller anglicismer. TMX validerar med **47 984 poster**. Nästa indexposition: **6398**. Core-granskningen är inte klar. Se `2026-11-29-reviewed-core-gap-0047-position-06278-06397.md`, QA, manifest, referens- och aliasunderlag.
