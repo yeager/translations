@@ -10,7 +10,7 @@ Senast uppdaterad: 2026-11-29
 
 Senaste verifiering mot upstream d196f8e1c81f381e13aff5c16173a065e4d63d8a: effektiv täckning **68 568/68 569**. 68 366 nycklar matchar exakt; 198 sparade par har extra terminalt kolon i Lokalise; fyra källblad täcks via options-, plural- eller referensnycklar; en LaMetric-nyckel saknas. Tre råa källdrifter är endast newline-serialisering (normaliserat 0 semantiska drift); 32 tomma/inaktuella poster är container-/arkivmetadata. Rollen saknar Manage keys. Full avstämning: Home-Assistant/Lokalise/2026-11-29-current-core-source-key-coverage.md.
 
-Terminologiarbetet 2026-11-29 finns i [HTML-rapporten](../TERMINOLOGY-REPORT-HA-MA-2026-11-29.html): 312 termposter, alla kommenterade. Äldre/aktuella plattformsjämförelsen omfattar 339 entydiga par: 26 korrigeringar har sparats och API-återlästs; färsk kontroll av alla 63 visar att samtliga rekommendationer nu är live. Se `Lokalise/2026-11-29-legacy-platform-swedish-target-review.md` och dess API-avstämning.
+Terminologiarbetet 2026-11-29 finns i [HTML-rapporten](../TERMINOLOGY-REPORT-HA-MA-2026-11-29.html): 315 termposter, alla kommenterade. Äldre/aktuella plattformsjämförelsen omfattar 339 entydiga par: 26 korrigeringar har sparats och API-återlästs; färsk kontroll av alla 63 visar att samtliga rekommendationer nu är live. Se `Lokalise/2026-11-29-legacy-platform-swedish-target-review.md` och dess API-avstämning.
 
 Tidigare batchhistorik följer nedan; den ska läsas som historik, inte som aktuell täckningsstatus.
 
