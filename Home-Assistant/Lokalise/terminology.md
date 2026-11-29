@@ -328,3 +328,21 @@ påfyllningsräknare.
 | gas volume flow | gasflöde | Plugwise interval unit is m³/h. |
 | Climate React temperature threshold | temperaturtröskel i Climate React | Sensibo feature name followed by high/low temperature threshold. |
 | do not disturb until (timestamp) | stör ej till | Slack sensor state is an end time. |
+
+| NAT hairpinning / NAT loopback | NAT-loopback | Tailscale API's networking capability for routing between LAN endpoints through their public mappings. |
+| LiDAR sensor | LiDAR-sensor | Preserve the acronym's standard capitalization in Home Assistant entity labels. |
+| Alice blue | Alice-blå | CSS color display label derived from proper name Alice; use a hyphen in Swedish compounds with proper names. |
+| aqua (CSS color) | cyan | CSS aqua and cyan name the same color value (#00FFFF). |
+| bisque (CSS color) | ljus persika | The CSS label identifies a pale peach shade; avoid the Swedish food false friend “biskvi”. |
+| blanched almond (CSS color) | ljus mandel | Natural Swedish descriptive label for the pale CSS shade. |
+| burlywood (CSS color) | sandbrun | Natural Swedish descriptive label for the CSS color shade. |
+| doorbell ding event | pling | Ring doorbell event; keep consistent across the current event entity and reviewed archived key. |
+
+| NAT hairpinning / NAT loopback | NAT-loopback | Tailscale API's networking capability for routing between LAN endpoints through their public mappings. |
+| LiDAR sensor | LiDAR-sensor | Preserve the acronym's standard capitalization in Home Assistant entity labels. |
+| Alice blue | Alice-blå | CSS color display label derived from proper name Alice; use a hyphen in Swedish compounds with proper names. |
+| aqua (CSS color) | cyan | CSS aqua and cyan name the same color value (#00FFFF). |
+| bisque (CSS color) | ljus persika | The CSS label identifies a pale peach shade; avoid the Swedish food false friend “biskvi”. |
+| blanched almond (CSS color) | ljus mandel | Natural Swedish descriptive label for the pale CSS shade. |
+| burlywood (CSS color) | sandbrun | Natural Swedish descriptive label for the CSS color shade. |
+| doorbell ding event | pling | Ring doorbell event; keep consistent across the current event entity and reviewed archived key. |

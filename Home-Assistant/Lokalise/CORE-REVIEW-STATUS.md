@@ -1329,3 +1329,10 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 86: 10958–11077
 
 120 rader återgranskade mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 67 direkta källnycklar, 2/2 liveverifierade referenser och 51 äldre källpaths mappade till aktiva sensor-/SQL-/Sensibo-ägare. 14 ändringar sparades och API-återlästes: Plugwise låg-/högpristid, effekt-/gas-/nettomätvärden, Sensibo Climate React och AirQ samt Slack sluttid för Stör ej. Två gamla SQL-beskrivningar skiljer sig från aktiva ägare och dokumenteras som historiska alias. Platshållare 120/120, tomma 0, pluraler 0. `svlang` utan fynd; Hunspell 20/20 och inga okända svenska ord (gren `codex/ha-core-terms-20261129`, commit `7530500`). TMX 51440 poster, 109 nya, 11 uppdaterade. Nästa position **11078**. Se `2026-11-29-reviewed-core-gap-0086-position-10958-11077.md` och JSON-underlagen.
+
+### Batch 87: 11078–11197
+
+
+### Batch 87: 11078–11197
+
+120 rader återhämtades på nytt från Lokalise och granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700` och historik. 99 direkta källmatchningar, 3 liveverifierade referenser; 14 föråldrade sökvägar mappade till aktiva ägare, fyra saknar exakt aktiv motsvarighet och är dokumenterade. 21 ändringar i intervallet samt en relaterad aktiv Ring-ägare sparades och återlästes. Rättelser omfattar Roborock-feltexter, Starlink-alarmer och omstart, historiska Ring-etiketter samt CSS-färgnamn. `svlang` utan fynd; Hunspell 20/20 tester, inga oerkända målord. Ny Hunspell-vokabulär pushad (`d94ae5a`), ingen release. TMX 51559 poster; 0 nya och 121 uppdaterade/återverifierade. Nästa position **11198**. Se `2026-11-29-reviewed-core-gap-0087-position-11078-11197.md` och dess JSON-audit.
