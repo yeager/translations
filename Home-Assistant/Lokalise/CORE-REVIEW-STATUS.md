@@ -1173,3 +1173,8 @@ Nästa 120 nycklar (indexpositioner 1687–1892) har radgranskats. 103 aktuella 
 ### Helindexlucka 14 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 1893–2025) har radgranskats. 114 aktuella källnycklar består av 64 direkta matchningar och 50 referenser; 6 äldre nycklar saknar aktuell källväg. Tretton ändringar sparades och återlästes från Lokalise, alla 50 referenser matchar live och platshållare passerar 120/120. Sentrys `breadcrumbs` korrigerades till `händelsespår`; MQTT-etiketter, platsvärden och fälttexter för Insteon och VIZIO kommenteras i manifestet. Se `2026-11-29-reviewed-core-gap-0014-position-01893-02025.md`, QA och manifest.
+
+
+### Helindexlucka 15 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 2026–2173) har radgranskats. 112 aktuella källnycklar består av 40 direkta matchningar och 72 referenser; 8 äldre nycklar saknar aktuell källväg. Tio ändringar sparades och återlästes från Lokalise, alla 72 referenser matchar live och platshållare passerar 120/120. Den generiska värdadress-feltexten och Broadlink-referensen synkroniserades. 16 äldre TMX-poster uppdaterades retroaktivt; två ytterligare Lokalise-mål (OpenRGB, Zimi) rättades och API-återlästes. Risco och Spotify fick kontextanpassade formuleringar. Se `2026-11-29-reviewed-core-gap-0015-position-02026-02173.md`, QA och manifest.
