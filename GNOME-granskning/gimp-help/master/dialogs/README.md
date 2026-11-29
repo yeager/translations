@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
-- **Lokal arbetskopia efter batch 50:** 1 205 översatta  750 fuzzy och 1 452 tomma poster; 1 390 synliga strängar och 62 källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 934 poster i 50 batcher; 848 nya översättningar. 83 fuzzy-poster granskades (63 rättades och 20 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 51:** 1 223 översatta  750 fuzzy och 1 434 tomma poster; 1 372 synliga strängar och 62 källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 952 poster i 51 batcher; 866 nya översättningar. 83 fuzzy-poster granskades (63 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -25,3 +25,4 @@ Batch 1 omfattade välkomstdialogen, symmetrimålning, sparadialogen och `%x`-va
  Batch 48 fyllde 15 strängar om palettredigerarens meny och knappar. Tre oidiomatiska eller felaktiga termer i TM rättades. l10n-lint gav 0 fel och 0 varningar; Hunspell gav inga anmärkningar.
  Batch 49 fyllde 14 strängar om filväljaren, mappar och bokmärken. l10n-lint gav 0 fel och 0 varningar; Hunspell gav inga anmärkningar.
  Batch 50 fyllde 16 strängar om filväljarens navigering, sortering och snabbmeny. l10n-lint gav 0 fel och 0 varningar; Hunspell gav inga anmärkningar.
+ Batch 51 fyllde 18 strängar om filtypsfilter, förhandsvisning, bokmärken och sökning. l10n-lint gav 0 fel och 0 varningar; Hunspell-undantaget PSD-fil är dokumenterat.
