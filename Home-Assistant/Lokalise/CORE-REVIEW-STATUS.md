@@ -1138,3 +1138,8 @@ Nästa 120 nycklar (indexpositioner 862–986) har radgranskats. 82 aktuella kä
 ### Helindexlucka 8 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 987–1117) har radgranskats. 115 aktuella källnycklar består av 53 direkta matchningar och 62 referenser; fem äldre nycklar saknar aktuell källväg. Elva ändringar sparades och återlästes från Lokalise, alla 62 referenser matchar live och platshållare passerar 120/120. PVPC-eltariff, alarmtillstånd, UI-etiketter och IPP-skrivarflöde granskades i kontext. Den konservativa dokumentationsluckan minskade från 22 856 till 22 736 aktiva nycklar. Se `2026-11-29-reviewed-core-gap-0008-position-00987-01117.md`, QA och manifest.
+
+
+### Helindexlucka 9 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 1118–1267) har radgranskats. 98 aktuella källnycklar består av 62 direkta matchningar och 36 referenser; 22 äldre nycklar saknar aktuell källväg. Fjorton ändringar sparades och återlästes från Lokalise, alla 36 referenser matchar live och platshållare passerar 120/120. SmartThings-text med inaktuell brödtext och felaktig `{component_url}`-platshållare ersattes från aktuell källa. Hue-dimning harmoniserades med `Dimma`; Home Assistant-termerna för booleska indata och cover-domänen rättades. Alla platshållare passerar 120/120. Den konservativa dokumentationsluckan minskade från 22 736 till 22 616 aktiva nycklar. Se `2026-11-29-reviewed-core-gap-0009-position-01118-01267.md`, QA och manifest.
