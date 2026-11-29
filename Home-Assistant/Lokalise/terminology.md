@@ -276,3 +276,8 @@ påfyllningsräknare.
 | deadbolt (dormakaba dKey) | hakregel | dormakaba benämner säkerhetsregelns låsdel hakregel. |
 | Humidex | upplevd temperatur (humidex) | Environment Canada definierar värdet som upplevd temperatur utifrån lufttemperatur och relativ luftfuktighet. |
 | firmware version | version av fast programvara | Etablerad svensk term i Home Assistant-minnet. |
+
+| momentary switch mode (SwitchBot) | tryckläge | Läge för momentan tryckning av en knapp. |
+| Pull/Retract (SwitchBot Bot mode) | läge för tryck och drag | SwitchBot-läge för att hantera vippbrytare genom att trycka och dra. |
+| meal insert size (Litter-Robot) | portionsstorlek | Mängd foder per portion; källvärdet anges i cups. |
+| cycle delay (Litter-Robot) | väntetid före rengöringscykeln | Fördröjning innan rengöringscykeln börjar. |
