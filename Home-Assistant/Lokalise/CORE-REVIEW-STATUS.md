@@ -1238,3 +1238,35 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 43 · 2026-11-29
 
 120 positioner (5798–5917): 42 direkta källmatchningar, 55 live-referenser och 23 historiska nycklar utan direkt källväg. Arton historiska nycklar mappades till aktiva källnycklar; flera mappar till samma delade aktiva post och dupliceras därför inte i TMX. Fem äldre källvägar behålls som historiska uppföljningar. Fem textändringar sparades och API-återlästes. Referenser 55/55 och platshållare 120/120; `svlang` utan skrivregelfel eller anglicismer. TMX uppdaterades och alias deduplicerades. Se `2026-11-29-reviewed-core-gap-0043-position-05798-05917.md`, QA, manifest och TMX-underlag.
+
+
+### Granskningslucka 44 · 2026-11-29
+
+120 positioner (5918–6037): 45 direkta källmatchningar, 53 live-referenser och 22 äldre nycklar utan direkt källväg. Nitton äldre nycklar mappades till 15 aktiva nycklar; tre följs upp historiskt. Femton aktiva texter sparades/lästes tillbaka och sex referensmål synkades automatiskt och verifierades. Referenser 53/53, platshållare 120/120. `svlang` utan skrivregelfel eller anglicismer. TMX validerar med 47 688 poster. Se `2026-11-29-reviewed-core-gap-0044-position-05918-06037.md`, QA och manifest.
+
+
+### Granskningslucka 45 · 2026-11-29
+
+120 positioner (6038–6157): 47 direkta källmatchningar, 53 live-referenser och 20 historiska källvägar. Nitton nycklar mappades till 13 aktiva mål; en Volvo On Call-nyckel följs upp historiskt. 17 texter sparades och API-återlästes. Referenser 53/53, platshållare 120/120. `svlang` utan skrivregelfel eller anglicismer; Hunspell-namnunderlaget uppdaterades. TMX validerar med 47 784 poster. Se `2026-11-29-reviewed-core-gap-0045-position-06038-06157.md`, QA och manifest.
+
+
+### Granskningslucka 46 · 2026-11-29
+
+120 positioner (6158–6277): 48 direkta källmatchningar, 47 live-referenser och 25 historiska nycklar utan direkt källväg. Arton historiska nycklar mappades till elva aktiva nycklar; sju följs upp som historiska. Tjugotvå översättningsvärden sparades och API-återlästes. Referenser 47/47, platshållare 120/120, tomma mål 0, pluraler 0. Tidigare språkrapporter återanvändes för 21 nycklar. `svlang` gav inga skrivregelfel eller anglicismer; Hunspell-termerna uppdaterades och pushades till `codex/ha-core-terms-20261129` (`0ae3ebd`). TMX validerar med **47 881 poster**. Nästa indexposition: **6278**. Core-granskningen är inte klar. Se `2026-11-29-reviewed-core-gap-0046-position-06158-06277.md`, QA, manifest, referens- och aliasunderlag.
+
+
+### Granskningslucka 47 · 2026-11-29
+
+120 positioner (6278–6397): 64 direkta källmatchningar, 21 live-referenser och 35 historiska källvägar. Nitton äldre nycklar mappades till aktiva ägare; 16 följs upp historiskt. 25 översättningsvärden sparades och API-återlästes, varav två MQTT-referenser synkades efter ägarändringar. Referenser 21/21, platshållare 120/120, tomma mål 0, pluraler 0. `svlang` gav inga skrivregelfel eller anglicismer. TMX validerar med **47 984 poster**. Nästa indexposition: **6398**. Core-granskningen är inte klar. Se `2026-11-29-reviewed-core-gap-0047-position-06278-06397.md`, QA, manifest, referens- och aliasunderlag.
+
+
+### Granskningslucka 48 · 2026-11-29
+
+120 positioner (6398–6517): 52 direkta källmatchningar, 18 live-referenser och 50 historiska källvägar. Tretton KNX options-nycklar mappades till aktiva config-ägare; 37 följs upp historiskt. 18 ändringar sparades och API-återlästes. En tidigare fullnyckelgranskad KNX tunneltyp återverifierades. Referenser 18/18, platshållare 120/120, tomma mål 0, pluraler 0. `svlang` utan skrivregel- eller anglicismträffar. TMX validerar med **48 069 poster**. Nästa position: **6518**. Core-granskningen fortsätter. Se `2026-11-29-reviewed-core-gap-0048-position-06398-06517.md`, QA och manifest.
+
+### Granskningslucka 49 · 2026-11-29
+
+120 positioner (6518–6637): 30 direkta källmatchningar, 22 live-referenser och 68 historiska källvägar. 65 historiska nycklar mappades till aktiva ägare; två gamla Scrape-menyposter står kvar som uppföljningar. En strukturell plural-/containerpost exkluderades från TMX. 25 ändringar sparades och API-återlästes. Referenser 22/22; platshållare 119/119 vanliga strängar; tomma mål 0. `svlang` gav inga skrivregelfel eller anglicismer. Källtextfelet `Beautifulsoup` rapporterades i [Home Assistant Core issue #195310](https://github.com/home-assistant/core/issues/195310). TMX validerar med **48 125 poster**. Nästa gap-indexposition: **6758**. Core-granskningen fortsätter. Se `2026-11-29-reviewed-core-gap-0049-position-06518-06637.md` och JSON-underlagen.
+### Granskningslucka 50 · 2026-11-29
+
+120 positioner (6638–6757): 72 direkta källmatchningar, 24 live-referenser och 24 historiska källvägar. Historiska Scrape-texter stämdes av mot aktiva ägare; ändrade beskrivningar synkades. 25 Lokalise-ändringar sparades och API-återlästes. Referenser 24/24, platshållare 120/120, tomma mål 0. Matter Server benämns nu app i stället för det äldre tillägg. Tuya ”Previous state” och tre dammsugarlägen rättades. `LG Soundbar`-källtextfelet rapporterades i [issue #195313](https://github.com/home-assistant/core/issues/195313). Scrape issue #195310 om Beautiful Soup är fortsatt öppen. TMX validerar med **48 207 poster**. Nästa indexposition: **6758**. Core-granskningen fortsätter. Se `2026-11-29-reviewed-core-gap-0050-position-06638-06757.md`, QA, manifest, read-back, referens- och aliasunderlag.
