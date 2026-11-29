@@ -125,3 +125,6 @@ Batch 93 granskade 31 poster om JPEG-omstartsmarkörer, underprovtagning, DCT oc
 
 
 Batch 94 granskade 31 poster om ICO-/ICNS-format och HTML-tabeller. 28 nya svenska översättningar; `ico`, `icns` och `C` behölls oförändrade som format-/språkidentifierare. Strukturkontroll och `l10n-lint` godkända (0 avvikelser, 0 fel, 0 varningar). Hunspell-undantag för formatnamn, HTML-tagnamn och svenska sammansättningar finns i `hunspell-undantag-batch-94.md`. Nu återstår 616 synliga oöversatta strängar; 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
+
+
+Batch 95 granskade 31 poster om HTML-tabeller, HEIF/AVIF, C-header, GIMP-penselrör och GIF-export. 29 nya översättningar; `HEJ2` och `AVIF` behölls som formatnamn. Strukturkontroll och `l10n-lint` godkända (0 avvikelser, 0 fel, 0 varningar). Hunspell-undantag för formatnamn, C-termer och bildformat dokumenteras i `hunspell-undantag-batch-95.md`. Nu återstår 585 synliga oöversatta strängar; 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
