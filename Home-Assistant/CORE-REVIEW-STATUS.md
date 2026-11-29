@@ -12,7 +12,7 @@ Senaste verifiering mot upstream d196f8e1c81f381e13aff5c16173a065e4d63d8a: effek
 
 Nya radgranskningar 71 897–72 136 den 2026-11-29 finns i `Lokalise/2026-11-29-reviewed-core-71897-72016.md` och `Lokalise/2026-11-29-reviewed-core-72017-72136.md`; två iZone-mål korrigerades och API-återlästes.
 
-Terminologiarbetet 2026-11-29 finns i [HTML-rapporten](../TERMINOLOGY-REPORT-HA-MA-2026-11-29.html): 323 termposter, alla kommenterade. Äldre/aktuella plattformsjämförelsen omfattar 339 entydiga par: 26 korrigeringar har sparats och API-återlästs; färsk kontroll av alla 63 visar att samtliga rekommendationer nu är live. Se `Lokalise/2026-11-29-legacy-platform-swedish-target-review.md` och dess API-avstämning.
+Terminologiarbetet 2026-11-29 finns i [HTML-rapporten](../TERMINOLOGY-REPORT-HA-MA-2026-11-29.html): 326 termposter, alla kommenterade. Äldre/aktuella plattformsjämförelsen omfattar 339 entydiga par: 26 korrigeringar har sparats och API-återlästs; färsk kontroll av alla 63 visar att samtliga rekommendationer nu är live. Se `Lokalise/2026-11-29-legacy-platform-swedish-target-review.md` och dess API-avstämning.
 
 Tidigare batchhistorik följer nedan; den ska läsas som historik, inte som aktuell täckningsstatus.
 
@@ -1003,3 +1003,8 @@ Block **77 057–77 176:** 120/120 rader jämfördes med aktuell Core-källa, re
 ### Fresh granskning av tidigare rapporterade rader · 2026-11-29
 
 Block **77 177–77 296:** 120/120 kontrollerade mot aktuell Core-källa och TM; 100 direkta källtexter och 20 liveverifierade referenser till 17 ägare. Elva rättelser sparades och API-återlästes. Termbanken, HTML-rapporten och canonical TMX uppdaterades. Lokalises Reviewed-flagga nekas med 403 på grund av saknad statusbehörighet. Se `2026-11-29-reviewed-core-77177-77296.md` och QA/manifest.
+
+
+### Fortsatt radgranskning · 2026-11-29
+
+Block **77 297–77 416:** 120/120 kontrollerade mot källkod, tidigare rapport, TM och Lokalise. 103 direkta källtexter, 17 referenser (alla live-matchade); 17 ändringar sparade och återlästa samt ett delat referensmål utanför intervallet korrigerat och verifierat. En ägarreferens uppdaterades automatiskt. Tre retroaktiva MQTT-korrigeringar synkades till Lokalise och TMX; två saknar aktuell Core-källväg. Terminologirapporten har 326 kommenterade poster. Nästa ordningslucka: **77 417–77 536**. Se `2026-11-29-reviewed-core-77297-77416.md` och QA/manifest.
