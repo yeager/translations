@@ -173,6 +173,13 @@ GIMP har etablerade verktygs- och filtertermer; kontrollera sammanhanget och
 | Semi-Flatten (filter) | Halvutplattning | Filter som lägger färg i halvgenomskinliga områden. |
 | Image Map | bildkarta | GIMP-filter för klickbara områden i en bild. |
 | hot spot (image map) | aktivt område | Klickbart område i en bildkarta. |
+| Font size in pixels | Typsnittsstorlek i bildpunkter | Etablerad GIMP- och GNOME-term. |
+| Run-Length Encoding | skurlängdskodning | Komprimering där upprepade värden kodas som antal och värde. |
+| Run-Length Encoded | skurlängdskodad | Adjektiv för bilddata som komprimerats med skurlängdskodning. |
+| color space information | färgrymdsinformation | Metadata som beskriver bildens färgrymd. |
+| ASCII Art | ASCII-konst | Bild som återges med utskrivbara tecken ur ASCII-tabellen. |
+| Microsoft Windows Animated Cursor | animerad Microsoft Windows-muspekare | ANI-formatet för animerade pekare i Windows. |
+| jiffy (graphics timing unit) | jiffy / jiffies | Behåll den etablerade tekniska tidsenheten oförändrad. |
 | Windows Cursor (GIMP-export) | Microsoft Windows-muspekare | Filformat för icke-animerade muspekare; används också i exportdialogens namn. |
 | hot spot (Windows cursor) | aktiv punkt | Positionen på muspekaren som fungerar som klickpunkt; skilj från *aktivt område* i en bildkarta. |
 | C-Source (GIMP-export) | C-källkod | Etikett för export som C-källkod. |

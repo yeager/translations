@@ -146,3 +146,6 @@ Batch 100 granskade 31 poster om mipmap-filter, kantövergång och gammakorriger
 
 
 Batch 101 granskade 31 poster om Microsoft Windows-muspekare, C-källkod och färgad HTML-export. 29 nya svenska texter; `cur` och `GIMP_IMAGE_RUN_LENGTH_DECODE` behölls som identifierare. Strukturkontroll: 0 avvikelser. `l10n-lint`: 0 fel och 0 varningar. Hunspell-flaggar för filformat, kod och tekniska sammansättningar dokumenteras i `hunspell-undantag-batch-101.md`. 399 synliga oöversatta strängar återstår; 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
+
+
+Batch 102 granskade 31 poster om HTML/CSS-export, CEL/BMP och animerade Windows-muspekare. 29 nya svenska texter; `CEL` och `bmp` behölls som formatidentifierare. Strukturkontroll: 0 avvikelser. `l10n-lint`: 0 fel och 0 varningar. Hunspell-undantag för filformat, färgkanaler och tekniska enheter dokumenteras i `hunspell-undantag-batch-102.md`. 368 synliga oöversatta strängar återstår; 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
