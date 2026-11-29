@@ -322,3 +322,9 @@ påfyllningsräknare.
 | point electricity consumption/production (W) | effektförbrukning/effektproduktion | Plugwise instantaneous power reading in watts. |
 | flow meter clicks | pulser från flödesmätaren | RainMachine flow meter count is reported as pulses. |
 | normalized PV output (kWh/kW) | specifik produktion | PVOutput normalized output measurement. |
+
+| net electricity use, signed | nettoelförbrukning | Plugwise net use can be negative when electricity is exported. |
+| instantaneous net electric power | momentan nettoeffekt | Plugwise P1 net point sensor uses watts and can be negative. |
+| gas volume flow | gasflöde | Plugwise interval unit is m³/h. |
+| Climate React temperature threshold | temperaturtröskel i Climate React | Sensibo feature name followed by high/low temperature threshold. |
+| do not disturb until (timestamp) | stör ej till | Slack sensor state is an end time. |
