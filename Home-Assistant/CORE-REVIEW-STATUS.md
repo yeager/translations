@@ -8,7 +8,7 @@ Senast uppdaterad: 2026-11-29
 
 ## Aktuellt läge
 
-Senaste verifiering mot upstream d196f8e1c81f381e13aff5c16173a065e4d63d8a: effektiv täckning **68 568/68 569**. 68 366 nycklar matchar exakt; 198 sparade par har extra terminalt kolon i Lokalise; fyra källblad täcks via options-, plural- eller referensnycklar; en LaMetric-nyckel saknas. Rollen saknar Manage keys. Full avstämning: Home-Assistant/Lokalise/2026-11-29-current-core-source-key-coverage.md.
+Senaste verifiering mot upstream d196f8e1c81f381e13aff5c16173a065e4d63d8a: effektiv täckning **68 568/68 569**. 68 366 nycklar matchar exakt; 198 sparade par har extra terminalt kolon i Lokalise; fyra källblad täcks via options-, plural- eller referensnycklar; en LaMetric-nyckel saknas. Tre råa källdrifter är endast newline-serialisering (normaliserat 0 semantiska drift); 32 tomma/inaktuella poster är container-/arkivmetadata. Rollen saknar Manage keys. Full avstämning: Home-Assistant/Lokalise/2026-11-29-current-core-source-key-coverage.md.
 
 Tidigare batchhistorik följer nedan; den ska läsas som historik, inte som aktuell täckningsstatus.
 
