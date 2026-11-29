@@ -1098,3 +1098,8 @@ Block **77 537–77 656:** 120/120 kontrollerade mot Core, Lokalise, tidigare ra
 ### Helindexlucka 1 · 2026-11-29
 
 De första 120 nycklarna utan tydlig radgranskningspost granskades (positionsvärden 9–161): 108 har aktuell källtext eller liveverifierad referens, 12 saknar källväg i aktuell Core och har markerats separat. Nio faktiska måltexter ändrades och återlästes från Lokalise; en ytterligare PUT verifierade oförändrad text. Alla 49 referenser och 120/120 platshållarkontroller passerade. QA, fullständig nyckelrapport och manifest finns i `2026-11-29-reviewed-core-gap-0001-position-00009-00161.md` och JSON-filerna. Canonical TMX uppdaterad.
+
+
+### Helindexlucka 2 · 2026-11-29
+
+Nästa 120 nycklar i helindexets ordning, positionsvärden 163–334, har granskats. 83 rader har aktuell källväg (47 direkta, 36 referenser) och 37 historiska nycklar saknar aktuell källväg. Sjutton korrigeringar sparades och API-återlästes; 66 aktuella mål behölls. Alla 36 referenser matchar live och platshållarkontrollerna passerade 120/120. Se `2026-11-29-reviewed-core-gap-0002-position-00163-00334.md` med fullständig radtabell, QA och manifest.
