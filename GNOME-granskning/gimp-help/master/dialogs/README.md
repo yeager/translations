@@ -4,8 +4,8 @@
 
 - Senaste POT: 3 407 poster, SHA-256 `b0815a6c…`; granskad arbetsfil matchar POT och har 3 407 översatta, 0 fuzzy och 0 oöversatta poster. Originalfilen är aktuell svensk upstream-katalog, hämtad 2026-11-29 (271 översatta, 834 fuzzy, 2 302 oöversatta).
 - Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta; statistiken är oförändrad sedan kontrollen.
-- 2 364 av 3 172 översättningsbara poster har radgranskningsunderlag. Batch 147–149 och 151–169 har granskat 480 poster; 63 befintliga svenska texter har rättats och inga nya översättningar har lagts till. 808 poster återstår att radgranska.
-- Batch 160 rättade “Glossary entry” till “ordlisteposten”; batch 161 rättade “Paths Dialog” till “Dialogrutan Banor”. Batch 164–172 harmoniserade färgscheman, dialognamn, ikoninställningar, namnlist, uppdateringssökning, ångringshistorik och verktygsförinställningar.
+- 2 384 av 3 172 översättningsbara poster har radgranskningsunderlag. Batch 147–149 och 151–169 har granskat 500 poster; 65 befintliga svenska texter har rättats och inga nya översättningar har lagts till. 788 poster återstår att radgranska.
+- Batch 160 rättade “Glossary entry” till “ordlisteposten”; batch 161 rättade “Paths Dialog” till “Dialogrutan Banor”. Batch 164–173 harmoniserade färgscheman, dialognamn, ikoninställningar, namnlist, uppdateringssökning, ångringshistorik och verktygsförinställningar.
 - l10n-lint: batch 164 har en dokumenterad DocBook-informationsnotis; batch 166 har en varning för bokstavlig Ctrl+1-9-notation inne i `<keycap>`; batch 167 har 0 fel och 0 varningar. Batch 168 har 0 l10n-lint-fel/varningar; en gränsteckeninfo och Hunspell-flaggan Mappinställningar dokumenteras. Batchens markup och platshållare matchar.
 - `ikontema` har lagts till i hunspell-sv och testas i båda ordlistorna. Övriga godtagna Hunspell-flaggor dokumenteras i respektive batch.
 - Ingen inskickning till GNOME har gjorts. Batchbevis finns i `batch-164/` till `batch-169/`.
@@ -49,3 +49,7 @@ Två befintliga poster använder nu **Fyll** som verktygsnamn och **fyllnadsverk
 ## Batch 172 — 2026-11-29
 
 20 strängar om XCF-sparning och samplingspunkter radgranskades mot senaste POT och aktuella källfiler. Fyra befintliga formuleringar rättades: en felaktig mening, rubrik, kodblandning och `reticle`-översättning. 0 nya översättningar. l10n-lint: 0 fel/1 varning för exakt menystig `Visa > Visa samplingspunkter`; markup/platshållare och `msgcmp` godkända. Hunspell-undantagen dokumenteras. Ingen GNOME-inskickning.
+
+## Batch 173 — 2026-11-29
+
+20 strängar om snabbmask och fönsterhantering radgranskades mot aktuell POT och källfilerna. Två befintliga översättningar rättades för att beskriva markeringens aktiva läge och innehållet i snabbmaskkanalen korrekt. 0 nya översättningar. l10n-lint: 0 fel/0 varningar; markup/platshållare och `msgcmp` godkända. Hunspell-undantag dokumenterade. Ingen GNOME-inskickning.
