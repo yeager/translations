@@ -1258,3 +1258,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 47 · 2026-11-29
 
 120 positioner (6278–6397): 64 direkta källmatchningar, 21 live-referenser och 35 historiska källvägar. Nitton äldre nycklar mappades till aktiva ägare; 16 följs upp historiskt. 25 översättningsvärden sparades och API-återlästes, varav två MQTT-referenser synkades efter ägarändringar. Referenser 21/21, platshållare 120/120, tomma mål 0, pluraler 0. `svlang` gav inga skrivregelfel eller anglicismer. TMX validerar med **47 984 poster**. Nästa indexposition: **6398**. Core-granskningen är inte klar. Se `2026-11-29-reviewed-core-gap-0047-position-06278-06397.md`, QA, manifest, referens- och aliasunderlag.
+
+
+### Granskningslucka 48 · 2026-11-29
+
+120 positioner (6398–6517): 52 direkta källmatchningar, 18 live-referenser och 50 historiska källvägar. Tretton KNX options-nycklar mappades till aktiva config-ägare; 37 följs upp historiskt. 18 ändringar sparades och API-återlästes. En tidigare fullnyckelgranskad KNX tunneltyp återverifierades. Referenser 18/18, platshållare 120/120, tomma mål 0, pluraler 0. `svlang` utan skrivregel- eller anglicismträffar. TMX validerar med **48 069 poster**. Nästa position: **6518**. Core-granskningen fortsätter. Se `2026-11-29-reviewed-core-gap-0048-position-06398-06517.md`, QA och manifest.

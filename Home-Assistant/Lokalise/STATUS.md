@@ -10,7 +10,7 @@ Lokalise-projekt: `130246255a974bd3b5e8a1.51616605`.
 
 Aktuell Core-källa har 68 569 strängnycklar. Ett färskt Lokalise-index innehåller 77 746 poster, varav 77 726 aktiva. 68 366 aktuella Core-nycklar har engelsk källa och svensk måltext; 203 nycklar saknas helt i Lokalise. Tidigare försök att skapa/importera nycklar nekades med HTTP 403. De 75 tidigare tomma svenska målen med aktuell källsträng har nu granskats, sparats och lästs tillbaka via API. 32 andra poster saknar användbar källa och är markerade för metadataåtgärd. Tre engelska källtexter skiljer sig från upstream; 9 360 aktiva Lokalise-nycklar saknar motsvarande aktuell Core-nyckel. Referensinventeringen gav noll olösta referenser.
 
-Kanonisk Home Assistant-TMX validerar med 47 984 poster. HTML-terminologirapporten innehåller **282 termposter**, med kommentar på varje rad. Aktuell fullständig lista och källdrift finns i `2026-11-29-current-core-source-key-coverage.md`; radgranskning av de 75 tomma målen finns i `2026-11-28-empty-targets-75-reviewed.md` med API-readback och TM-manifest.
+Kanonisk Home Assistant-TMX validerar med 48 069 poster. HTML-terminologirapporten innehåller **282 termposter**, med kommentar på varje rad. Aktuell fullständig lista och källdrift finns i `2026-11-29-current-core-source-key-coverage.md`; radgranskning av de 75 tomma målen finns i `2026-11-28-empty-targets-75-reviewed.md` med API-readback och TM-manifest.
 
 Den tidigare delta-kön med 3 310 poster är avstämd (2 797 exakta historiska granskningar, 512 följdgranskningar, inga aktiva delta). Det betyder inte att de 203 saknade källnycklarna har importerats. HA Core-arbetet är inte klart.
 
@@ -2723,3 +2723,6 @@ HA-TM-manifest: 153 unika poster; två tidigare felaktiga `Turbogrillning`-poste
 
 Kvarstår: tvättprogrammen `Heavy`/`Heavy/Jeans` kräver modellmanual; Forecas `icing` är fortsatt brett översatt eftersom API:t inte definierar undergruppen. `CHIPS_AIRFRY`-källavvikelsen är dokumenterad och målet korrigerat retroaktivt. Senaste granskade position **76 696**; nästa **76 697**; **960 återstår**. Se `2026-11-28-reviewed-core-76577-76696.md` och JSON-underlagen.
 
+
+
+120 positioner (6398–6517): 52 direkta källmatchningar, 18 live-referenser och 50 historiska källvägar. Tretton KNX options-nycklar mappades till aktiva config-ägare; 37 nycklar behålls som historisk uppföljning. 18 översättningar sparades och API-återlästes. En tidigare granskad KNX tunneltyp återverifierades och TMX-registrerades utan textändring. Referenser 18/18, platshållare 120/120, tomma mål 0, pluraler 0. `svlang` gav inga skrivregel- eller anglicismträffar. TMX validerar med **48 069 poster**. Nästa position: **6518**. Core-granskningen är inte klar. Se `2026-11-29-reviewed-core-gap-0048-position-06398-06517.md` och JSON-underlagen.
