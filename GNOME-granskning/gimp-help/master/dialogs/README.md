@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
-- **Lokal arbetskopia efter batch 61:** 1 393 översatta, 702 fuzzy och 1 312 tomma poster; 1 250 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 268 poster i 71 batcher; 1 134 nya översättningar. 129 fuzzy-poster granskades (111 rättades och 20 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 72:** 1 558 översatta, 702 fuzzy och 1 147 tomma poster; 1 085 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 1 287 poster i 72 batcher; 1 153 nya översättningar. 131 fuzzy-poster har granskats (111 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -67,3 +67,5 @@ Batch 69 fyllde 14 strängar om PDF-import. `l10n-lint` rapporterade 0 fel och e
 Batch 70 fyllde nio strängar om PostScript-import. `l10n-lint` gav 0 fel och 0 varningar; DocBook-taggar och formatnamn stämmer. Hunspell-undantag för PostScript-termer, filändelser och tekniska sammansättningar dokumenteras. Ingen GNOME-inskickning.
 
 Batch 71 fyllde elva strängar om bildlistan och dess vyer. `l10n-lint` gav 0 fel och 0 varningar; taggar och markup stämmer. TM-termen `displayer` rättades till `vyer`. Hunspell-undantag för GIMP-funktionsnamn och facktermer dokumenteras. Ingen GNOME-inskickning.
+
+Batch 72 fyllde 19 strängar om histogram och färgkanaler. `l10n-lint`, `msgfmt --check --check-format` och kontroller av DocBook-taggar, kod och platshållare godkändes utan avvikelser. Hunspell-undantag för `Histogramdialogrutan`, `histogrambaserad` och `TRC` dokumenteras. Den aktuella POT-filen är oförändrad; 1 085 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.

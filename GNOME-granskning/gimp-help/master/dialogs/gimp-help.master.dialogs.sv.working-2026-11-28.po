@@ -14406,6 +14406,12 @@ msgid ""
 " you want to perform a histogram-based color correction, use the <link "
 "linkend=\"gimp-tool-levels\">Levels</link> tool."
 msgstr ""
+"Dialogrutan Histogram visar information om den statistiska fördelningen av "
+"färgvärden i det aktiva lagret eller markeringen. Informationen är ofta "
+"användbar när du försöker <emphasis>färgbalansera</emphasis> en bild. "
+"Histogramdialogrutan är dock enbart informativ: inget du gör där ändrar "
+"bilden. Använd verktyget <link linkend=\"gimp-tool-levels\">Nivåer</link> "
+"för histogrambaserad färgkorrigering."
 
 #: src/dialogs/histogram-dialog.xml:51(para)
 #, fuzzy
@@ -14446,6 +14452,11 @@ msgid ""
 "<quote>Histogram</quote> dialog from the main menu: "
 "<menuchoice><guimenu>Windows</guimenu><guimenuitem>Histogram</guimenuitem></menuchoice>."
 msgstr ""
+"I menyn <guimenu>Fönster</guimenu> finns en lista över <link linkend=\"gimp-"
+"dockable-menu\">frikopplade fönster</link>, men bara om minst en dialogruta "
+"fortfarande är öppen. Då kan du ta fram dialogrutan <quote>Histogram</quote>"
+" från huvudmenyn: "
+"<menuchoice><guimenu>Fönster</guimenu><guimenuitem>Histogram</guimenuitem></menuchoice>."
 
 #: src/dialogs/histogram-dialog.xml:102(title)
 msgid "About Histograms"
@@ -14462,6 +14473,13 @@ msgid ""
 "channels. A transparent pixel is encoded by 0 on the alpha channel; an "
 "opaque pixel by 255."
 msgstr ""
+"I GIMP kan varje lager i en bild delas upp i en eller flera färgkanaler: en "
+"RGB-bild i kanalerna R, G och B, och en gråskalebild i en enda värdekanal. "
+"Lager som stöder genomskinlighet har dessutom en alfakanal. Varje kanal "
+"innehåller heltalsvärden från 0 till 255 för intensitetsnivån. En svart "
+"bildpunkt kodas därför med 0 i alla färgkanaler och en vit bildpunkt med "
+"255. En genomskinlig bildpunkt kodas med 0 i alfakanalen och en opak "
+"bildpunkt med 255."
 
 #: src/dialogs/histogram-dialog.xml:113(para)
 msgid ""
@@ -14472,20 +14490,27 @@ msgid ""
 " what you would get at that pixel if you converted the image to Grayscale "
 "mode."
 msgstr ""
+"För RGB-bilder är det praktiskt att definiera en <quote>pseudokanal</quote> "
+"för Värde: den är ingen verklig färgkanal och motsvarar inte information som"
+" lagras direkt i bilden. I stället beräknas värdet för en bildpunkt enligt "
+"ekvationen <code>V = max(R,G,B)</code>. I huvudsak motsvarar det den "
+"intensitet bildpunkten skulle få om bilden konverterades till gråskaleläge."
 
 #: src/dialogs/histogram-dialog.xml:121(para)
 msgid ""
 "For more information on channels, please consult the <xref linkend=\"gimp-"
 "concepts-image-types\"/>."
 msgstr ""
+"Mer information om kanaler finns i <xref linkend=\"gimp-concepts-image-"
+"types\"/>."
 
 #: src/dialogs/histogram-dialog.xml:128(title)
 msgid "Using the Histogram dialog"
-msgstr ""
+msgstr "Använda dialogrutan Histogram"
 
 #: src/dialogs/histogram-dialog.xml:129(para)
 msgid "The active layer name is shown at the top of the dialog."
-msgstr ""
+msgstr "Namnet på det aktiva lagret visas högst upp i dialogrutan."
 
 #: src/dialogs/histogram-dialog.xml:134(term)
 #: src/dialogs/channel-selection-mask.xml:26(primary)
@@ -14505,6 +14530,9 @@ msgid ""
 " to use. The available options depend on the layer type of the active layer."
 " Possible options are:"
 msgstr ""
+"Med rullgardinslistan under namnet på det aktiva lagret väljer du vilken "
+"kanal som ska användas. Vilka alternativ som är tillgängliga beror på det "
+"aktiva lagrets typ. Alternativen är:"
 
 #: src/dialogs/histogram-dialog.xml:143(term)
 msgid "Value"
@@ -14517,6 +14545,9 @@ msgid ""
 " the image data. For an RGB image, they are taken from the Value "
 "pseudochannel."
 msgstr ""
+"För RGB- och gråskalebilder visar detta fördelningen av ljushetsvärden i "
+"lagret. För en gråskalebild läses värdena direkt från bilddata. För en RGB-"
+"bild hämtas de från pseudokanalen Värde."
 
 #: src/dialogs/histogram-dialog.xml:151(para)
 msgid ""
@@ -14524,6 +14555,10 @@ msgid ""
 "distribution of frequencies for each colormap index: thus, it is a "
 "<quote>pseudocolor</quote> histogram rather than a true color histogram."
 msgstr ""
+"För en indexerad bild visar kanalen <quote>Värde</quote> "
+"frekvensfördelningen för varje index i färgkartan: det är alltså ett "
+"histogram över <quote>pseudofärg</quote> snarare än ett verkligt "
+"färghistogram."
 
 #: src/dialogs/histogram-dialog.xml:160(term)
 #, fuzzy
@@ -14533,17 +14568,19 @@ msgstr "Gör om"
 
 #: src/dialogs/histogram-dialog.xml:161(term)
 msgid "Green"
-msgstr ""
+msgstr "Grön"
 
 #: src/dialogs/histogram-dialog.xml:162(term)
 msgid "Blue"
-msgstr ""
+msgstr "Blå"
 
 #: src/dialogs/histogram-dialog.xml:164(para)
 msgid ""
 "These only appear for layers from RGB images. They show the distribution of "
 "intensity levels for the Red, Green, or Blue channels respectively."
 msgstr ""
+"De här histogrammen visas bara för lager i RGB-bilder. De visar "
+"intensitetsnivåernas fördelning i de röda, gröna respektive blå kanalerna."
 
 #: src/dialogs/histogram-dialog.xml:172(term)
 msgid "Alpha"
@@ -14556,18 +14593,21 @@ msgid ""
 "(alpha&nbsp;=&nbsp;255), the histogram will consist of a single bar on the "
 "left or right edge."
 msgstr ""
+"Detta visar fördelningen av opacitetsnivåer. Om lagret är helt genomskinligt"
+" (alfa&nbsp;=&nbsp;0) eller helt opakt (alfa&nbsp;=&nbsp;255) består "
+"histogrammet av en enda stapel vid vänster eller höger kant."
 
 #: src/dialogs/histogram-dialog.xml:183(term)
 msgid "Luminance"
-msgstr ""
+msgstr "Luminans"
 
 #: src/dialogs/histogram-dialog.xml:185(para)
 msgid "This shows the distribution of lightness intensity."
-msgstr ""
+msgstr "Detta visar fördelningen av luminansvärden."
 
 #: src/dialogs/histogram-dialog.xml:194(title)
 msgid "Combined histograms of R, G, and B channels."
-msgstr ""
+msgstr "Kombinerade histogram för R-, G- och B-kanaler."
 
 #: src/dialogs/histogram-dialog.xml:204(para)
 msgid ""
@@ -14575,6 +14615,9 @@ msgid ""
 "superimposed, so that you can see all of the color distribution information "
 "in a single view."
 msgstr ""
+"Den här posten, som bara är tillgänglig för RGB-lager, visar histogrammen "
+"för R, G och B överlagrade så att du kan se all information om "
+"färgfördelningen i en och samma vy."
 
 #: src/dialogs/histogram-dialog.xml:215(term)
 #, fuzzy
@@ -14599,6 +14642,8 @@ msgid ""
 "These three buttons determine whether the tone reproduction (TRC) will be "
 "displayed using a linear, non-linear, or perceptual X axis."
 msgstr ""
+"De här tre knapparna anger om tonåtergivningen (TRC) visas med en linjär, "
+"icke-linjär eller perceptuell X-axel."
 
 #: src/dialogs/histogram-dialog.xml:256(term)
 #, fuzzy
