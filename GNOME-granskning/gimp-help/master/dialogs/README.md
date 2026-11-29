@@ -4,8 +4,8 @@
 
 - Senaste POT: 3 407 poster, SHA-256 `b0815a6c…`; granskad arbetsfil matchar POT och har 3 407 översatta, 0 fuzzy och 0 oöversatta poster. Originalfilen är aktuell svensk upstream-katalog, hämtad 2026-11-29 (271 översatta, 834 fuzzy, 2 302 oöversatta).
 - Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta; statistiken är oförändrad sedan kontrollen.
-- 2 304 av 3 172 översättningsbara poster har radgranskningsunderlag. Batch 147–149 och 151–169 har granskat 420 poster; 53 befintliga svenska texter har rättats och inga nya översättningar har lagts till. 868 poster återstår att radgranska.
-- Batch 160 rättade “Glossary entry” till “ordlisteposten”; batch 161 rättade “Paths Dialog” till “Dialogrutan Banor”. Batch 164–169 harmoniserade färgscheman, dialognamn, ikoninställningar, namnlist, uppdateringssökning, ångringshistorik och verktygsförinställningar.
+- 2 324 av 3 172 översättningsbara poster har radgranskningsunderlag. Batch 147–149 och 151–169 har granskat 440 poster; 54 befintliga svenska texter har rättats och inga nya översättningar har lagts till. 848 poster återstår att radgranska.
+- Batch 160 rättade “Glossary entry” till “ordlisteposten”; batch 161 rättade “Paths Dialog” till “Dialogrutan Banor”. Batch 164–170 harmoniserade färgscheman, dialognamn, ikoninställningar, namnlist, uppdateringssökning, ångringshistorik och verktygsförinställningar.
 - l10n-lint: batch 164 har en dokumenterad DocBook-informationsnotis; batch 166 har en varning för bokstavlig Ctrl+1-9-notation inne i `<keycap>`; batch 167 har 0 fel och 0 varningar. Batch 168 har 0 l10n-lint-fel/varningar; en gränsteckeninfo och Hunspell-flaggan Mappinställningar dokumenteras. Batchens markup och platshållare matchar.
 - `ikontema` har lagts till i hunspell-sv och testas i båda ordlistorna. Övriga godtagna Hunspell-flaggor dokumenteras i respektive batch.
 - Ingen inskickning till GNOME har gjorts. Batchbevis finns i `batch-164/` till `batch-169/`.
@@ -37,3 +37,7 @@ Två befintliga poster använder nu **Fyll** som verktygsnamn och **fyllnadsverk
 ## Batch 169 — 2026-11-29
 
 20 strängar i verktygsförinställningsredigeraren och mall-dialogen radgranskades mot aktuell POT och upstream-källfiler. En befintlig etikett rättades till GIMP UI-termen `Verktygsförinställningsredigeringsmeny`. 0 nya översättningar. l10n-lint: 0 fel/0 varningar; markup/platshållare och `msgcmp` godkända. Hunspell-flaggan `Mappinställningar` och `flikmenyknappen` är dokumenterade giltiga sammansättningar. Ingen GNOME-inskickning.
+
+## Batch 170 — 2026-11-29
+
+20 strängar om taggning och symmetrimålning radgranskades mot aktuell POT, källfilerna `tagging.xml` och `symmetry-painting.xml`, samt aktuell GIMP UI-katalog. En befintlig översättning rättades så att verktygsnamnen `Färgspruta`, `Smeta` och `Skugga` följer gränssnittet. 0 nya översättningar. l10n-lint: 0 fel/0 varningar; markup/platshållare och `msgcmp` godkända. Hunspell-undantagen är dokumenterade. Ingen GNOME-inskickning.
