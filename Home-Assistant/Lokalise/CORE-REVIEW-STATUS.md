@@ -1281,3 +1281,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 74: 9518–9637
 
 120 positioner granskade mot Core `caed1d35c8939e89e5a4431cb4e0efb5429eefca`: 72 direkta källmatchningar, 40 referenser (26 unika ägare), 8 historiska källvägar redan noterade i full-core audit. Alla referenser och ägartexter verifierade. Två aktivt delade ägare och två referensrader rättades; API-återläsning bekräftade samtliga. Tomma mål 0, platshållaravvikelser 0. svlang utan fel/anglicismer; Hunspell-träffarna var `entity`/`name`. Lokalise is_reviewed nekad med HTTP 403. TMX validerad med 92 poster. Nästa position: **9638**. Se `2026-11-29-reviewed-core-gap-0074-position-09518-09637.md`.
+
+### Batch 75: 9638–9757
+
+120 positioner granskades mot Core `caed1d35c8939e89e5a4431cb4e0efb5429eefca`: 79 direkta källmatchningar, 30 referenser (21 unika live-ägare), 11 källvägar utan aktuellt blad. Samtliga 30 referenser verifierade. Alla 11 gamla vägar fanns i full-core saknadsrapporten 2026-11-25; 3 mappades till aktiva YouTube/gemensamma ägare, 8 historiska TM-poster. 21 textvärden sparades och API-återlästes; 4 var retroaktiva DSMR-fasrättningar. Tomma mål 0, platshållaravvikelser 0, tidigare radgranskade 0. svlang utan fel. Hunspellregressioner för spänningsdipp och rumsstorlek passerar; verktygsgrenen pushad utan extra release. Lokalise nekar `is_reviewed` med HTTP 403. TMX validerar med 111 poster. Nästa position: **9758**. Se `2026-11-29-reviewed-core-gap-0075-position-09638-09757.md`.
