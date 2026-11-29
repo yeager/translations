@@ -101,3 +101,7 @@ Två befintliga poster använder nu **Fyll** som verktygsnamn och **fyllnadsverk
 ## Batch 185 — 2026-11-29
 
 20 befintliga strängar om inmatningsenheter radgranskades. Tre befintliga texter rättades för termkonsistens och idiomatisk svenska. 0 nya översättningar. l10n-lint: 0 fel/0 varningar; markup, platshållare, entiteter och radbrytningar stämmer. `msgcmp` och `msgfmt --check --check-format` passerar; Hunspell-undantaget `Wintab` dokumenterat. Ingen GNOME-inskickning.
+
+## Batch 186 — 2026-11-29
+
+20 befintliga palettsträngar radgranskades. Två texter rättades: `Import` i ett index och `dialogfönster` till `dialogruta`. 0 nya översättningar. l10n-lint: 0 fel/0 varningar/5 info om `<quote>`-markeringar; markup, entiteter och formatering godkända. `msgcmp` och `msgfmt --check --check-format` passerar. Hunspell-undantaget `quote` dokumenterat. Ingen GNOME-inskickning.
