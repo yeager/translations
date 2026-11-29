@@ -1113,3 +1113,18 @@ Nästa grupp (120 nycklar, indexpositioner 337–467) har granskats. 117 rader h
 ### Helindexlucka 4 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 468–602) har radgranskats. 113 aktuella källnycklar består av 79 direkta matchningar och 34 referenser; sju äldre nycklar saknar aktuell källväg. Åtta ändringar sparades och återlästes från Lokalise, alla 34 referenser matchar live och platshållare passerar 120/120. ZHA:s generiska face-/gestetiketter markeras som osäkra i rapporten. Se `2026-11-29-reviewed-core-gap-0004-position-00468-00602.md`, QA och manifest.
+
+
+### Helindexlucka 5 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 603–736) har radgranskats. 111 aktuella källnycklar består av 92 direkta matchningar och 19 referenser; nio äldre nycklar saknar aktuell källväg. Tolv ändringar sparades och återlästes från Lokalise, alla 19 referenser matchar live och platshållare passerar 120/120. deCONZ:s generiska rörelseetiketter markeras som osäkra i rapporten. Se `2026-11-29-reviewed-core-gap-0005-position-00603-00736.md`, QA och manifest.
+
+
+### Helindexlucka 5 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 603–736) har radgranskats. 111 aktuella källnycklar består av 92 direkta matchningar och 19 referenser; nio äldre nycklar saknar aktuell källväg. Tolv ändringar sparades och återlästes från Lokalise, alla 19 referenser matchar live och platshållare passerar 120/120. Se `2026-11-29-reviewed-core-gap-0005-position-00603-00736.md`, QA och manifest. Den konservativa dokumentationsluckan minskade från 23 216 till 23 096 aktiva nycklar.
+
+
+### Helindexlucka 6 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 737–861) har radgranskats. 78 aktuella källnycklar består av 40 direkta matchningar och 38 referenser; 42 äldre nycklar saknar aktuell källväg. Fem ändringar sparades och återlästes från Lokalise, alla 38 referenser matchar live och platshållare passerar 120/120. Samsung-menynamnet `External Device Manager` behölls på engelska och markeras som osäkert tills en svensk TV-menyetikett kan verifieras. Den konservativa dokumentationsluckan minskade från 23 096 till 22 976 aktiva nycklar. Se `2026-11-29-reviewed-core-gap-0006-position-00737-00861.md`, QA och manifest.
