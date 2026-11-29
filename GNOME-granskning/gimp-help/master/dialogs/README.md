@@ -140,3 +140,6 @@ Batch 98 granskade 31 poster om okomprimerade DDS-färgformat. 17 nya svenska ö
 
 
 Batch 99 granskade 31 poster om DDS-lager, kub-/volymmappningar, texturarrayer och mipmap-bilder. 31 nya översättningar. Lageridentifierarna i kubmappningsexemplen behölls exakt på engelska, så exportören kan känna igen dem. Strukturkontroll och `l10n-lint` godkända (0 avvikelser, 0 fel, 0 varningar). Hunspell-undantag dokumenteras i `hunspell-undantag-batch-99.md`. 461 synliga oöversatta strängar återstår; 62 `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
+
+
+Batch 100 granskade 31 poster om mipmap-filter, kantövergång och gammakorrigering i DDS-exporten. 26 nya svenska översättningar; namnen på fem filter behölls. Strukturkontroll och `l10n-lint` godkända (0 avvikelser, 0 fel, 0 varningar). Hunspell-undantag för filter-, färg- och texturtermer dokumenteras i `hunspell-undantag-batch-100.md`. 430 synliga oöversatta strängar återstår; 62 `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
