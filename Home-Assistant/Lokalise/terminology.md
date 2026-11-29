@@ -260,3 +260,15 @@ påfyllningsräknare.
 | Maximum (group sensor option) | maximum | Substantiv och parallellt alternativ till `Minimum`. |
 | Statistical range (group sensor) | variationsbredd | Group-källkoden beräknar maximum minus minimum. |
 | re-authenticate (YouTube) | autentisera på nytt | Idiomatisk verbfras i integrationsflödet. |
+| phosphine / hydrogen phosphide (AirQ) | fosfin | Etablerat svenskt kemiskt namn för PH₃; ILO:s svenska kemikaliekort. |
+| silane / silicon hydride (AirQ) | silan | Etablerat svenskt kemiskt namn för SiH₄; ILO:s svenska kemikalielista. |
+| processing speed (duration metric) | bearbetningstid | Följ Home Assistant-fältets `avg_processing_time` och millisekundenhet. |
+| radon 1-day average | radon, dygnsmedelvärde | Avser koncentrationens medelvärde under ett dygn. |
+| radon level (good/fair/poor) | radonstatus | Enum för kvalitetsnivå, inte mätvärde för koncentration. |
+| motion sense | rörelsedetektering | Används för funktion som detekterar rörelse, inte sensorkomponenten. |
+| current hour price | pris för aktuell timme | EasyEnergy visar pris, med varierande energi-/volymenhet. |
+
+
+| methanethiol | metantiol | Svensk kemisk term enligt Tullverkets nomenklatur. |
+| Dim to Warm (BAF light) | varmare ljus vid dimring | Beskriver att ljuset blir varmare när det dimras. |
+| Auto Comfort Heat Assist | värmeassistans i autokomfortläget | Tydliggör funktionen utan tung sammansättning. |
