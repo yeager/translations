@@ -5,7 +5,7 @@
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
 - **Lokal arbetskopia efter batch 61:** 1 393 översatta, 702 fuzzy och 1 312 tomma poster; 1 250 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 257 poster i 70 batcher; 1 123 nya översättningar. 129 fuzzy-poster granskades (111 rättades och 20 bedömdes korrekta).
+- **Radgranskat hittills:** 1 268 poster i 71 batcher; 1 134 nya översättningar. 129 fuzzy-poster granskades (111 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -65,3 +65,5 @@ Batch 68 fyllde 17 strängar om färgkartans knappar, snabbmeny och markering. R
 Batch 69 fyllde 14 strängar om PDF-import. `l10n-lint` rapporterade 0 fel och en varning för bindestrecket i det bokstavliga exemplet `<userinput>4-7,9</userinput>`; exemplet måste bevaras exakt. Övriga formatkontroller godkändes. Hunspell-undantag för `.pdf` och XCF dokumenteras. Ingen GNOME-inskickning.
 
 Batch 70 fyllde nio strängar om PostScript-import. `l10n-lint` gav 0 fel och 0 varningar; DocBook-taggar och formatnamn stämmer. Hunspell-undantag för PostScript-termer, filändelser och tekniska sammansättningar dokumenteras. Ingen GNOME-inskickning.
+
+Batch 71 fyllde elva strängar om bildlistan och dess vyer. `l10n-lint` gav 0 fel och 0 varningar; taggar och markup stämmer. TM-termen `displayer` rättades till `vyer`. Hunspell-undantag för GIMP-funktionsnamn och facktermer dokumenteras. Ingen GNOME-inskickning.
