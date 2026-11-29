@@ -1385,3 +1385,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 99: 12518–12637
 
 120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 99 direkta källmatchningar, 17 referenser och fyra historiska Modbus-nycklar utan aktiv källväg. Alla fyra var tidigare rapporterade. 34 strängar ändrades och API-lästes tillbaka; 82 aktiva värden behölls. Alla 17 alias matchar sina 14 ägare. Platshållare 120/120, tomma 0, pluraler 0. `svlang` utan fynd. Hunspell-sv-termer uppdaterade, 20/20 tester. Ingen release. TMX 52899 poster; 91 nya och 29 uppdaterade/återverifierade. Fyra speglar SHA-256 `d2fb690c36bbdd509577ed3266a03e90c43b125413d9632c74394befece8f825`. Nästa position **12638**. Se `2026-11-29-reviewed-core-gap-0099-position-12518-12637.md` och underlagen.
+
+
+### Batch 100: 12638–12757
+
+120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 104 direkta källmatchningar, 16 referenser och inga historiska saknade källvägar. 21 strängar ändrades och API-lästes tillbaka; 99 aktiva värden behölls. Alla 16 alias matchar sina 10 ägare. Platshållare 120/120, tomma 0, pluraler 0. Hunspell-SV kompletterades med saknade svenska former och produktnamn, 20/20 tester. Commit `418f2a0`; ingen release. svlang utan fynd. TMX 52991 poster; 92 nya och 28 uppdaterade/återverifierade. Fyra speglar SHA-256 `9f54ffd337c2d5decf5bcc8adf7fdf6bec020915b358e99b33ddec7394408a7b`. Nästa position **12758**. Se `2026-11-29-reviewed-core-gap-0100-position-12638-12757.md` och underlagen.
