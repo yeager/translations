@@ -1063,3 +1063,8 @@ Block **76 577–76 696:** 120/120 rader granskade; 97 direkta källor och 23 li
 ### Senaste batch · 2026-11-29
 
 Block **76 697–76 816:** 120/120 rader kontrollerade, 109 direkta källor och 11 live-verifierade referenser. Ingen svensk måltext ändrades. Electrolux-nyckeln `chips` är mappad till `CHIPS_AIRFRY` i koden, men den engelska UI-källan säger `Hamburgers`; svenska `Pommes frites` behålls och källmotsägelsen är dokumenterad. Se `2026-11-29-reviewed-core-76697-76816.md` och QA/manifest.
+
+
+### Senaste batch · 2026-11-29
+
+Block **76 817–76 936:** 120/120 aktiva nycklar kontrollerade; 23 direkta källor och 97 live-verifierade referenser. En Electrolux-sensoretikett rättades och sparades. Två apparatnamn behöver modellmanual; en Electrolux-engelska källa säger `Hamburgers` trots `CHIPS_AIRFRY`-mappningen, så `Pommes frites` behålls och källkonflikten är rapporterad. Se `2026-11-29-reviewed-core-76817-76936.md` och QA/manifest.
