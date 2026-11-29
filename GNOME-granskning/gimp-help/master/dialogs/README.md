@@ -116,3 +116,6 @@ Batch 90 granskade 31 poster om PSD, PostScript, Portable Anymap och PNG-export;
 
 
 Batch 91 granskade 31 poster om PNG-, PDF-, PCX-, PAT- och OpenRaster-export; 28 nya svenska översättningar. Formatidentifierare bevarades. Strukturkontrollen och `l10n-lint` godkändes utan avvikelser. Hunspell-undantag för filformat, bitmappar och korrekta sammansättningar dokumenteras i `hunspell-undantag-batch-91.md`. 709 synliga oöversatta strängar återstår; 62 `@@image`-metadata saknar översättning enligt källan. Ingen GNOME-inskickning.
+
+
+Batch 92 granskade 31 poster om MNG-, JPEG XL- och JPEG-export; 30 nya svenska översättningar. Filändelsen `.jxl` behölls. Strukturkontroll och `l10n-lint` godkända (0 avvikelser, 0 fel, 0 varningar). Hunspell flaggade endast formatnamn, parametern `Compression/maxError`, kodarvärdet `squirrel` och filändelser; undantagen är manuellt kontrollerade och dokumenterade i `hunspell-undantag-batch-92.md`. Nu återstår 678 synliga oöversatta strängar; 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
