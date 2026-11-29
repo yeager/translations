@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
-- **Lokal arbetskopia efter batch 107:** 2 407 översatta, 694 fuzzy och 306 tomma poster; 244 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 2 138 poster i 107 batcher; 1 936 nya översättningar och 10 befintliga översättningar rättade. 140 fuzzy-poster har granskats (136 rättades och 4 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 108:** 2 409 översatta, 692 fuzzy och 306 tomma poster; 244 synliga strängar och 62 källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 2 140 poster i 108 batcher; 1 936 nya översättningar och 12 befintliga översättningar rättade. 142 fuzzy-poster har granskats (138 rättades och 4 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-29.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -165,3 +165,5 @@ Batch 105 granskade 31 strängar om PostScript-export, mått och nya bilder/mall
 Batch 106 granskade 31 strängar om precision, färghantering och bakgrundsval för nya bilder. 30 nya svenska TM-par tillkom; den oförändrade UI-etiketten Precision behölls. En äldre TM-formulering för återgivningsmetod vid korrekturgranskning rättades. DocBook, namn och tal bevarades; strukturkontroll: 0 avvikelser. `l10n-lint`: 0 fel och 0 varningar. Hunspell-undantag dokumenterade i `hunspell-undantag-batch-106.md`. 244 synliga oöversatta strängar återstår; 62 tomma `@@image`-metadata lämnas enligt källan. Ingen GNOME-inskickning.
 
 Batch 107 rättade tre fuzzy-poster i inställningshjälpen: `Image Thumbnails` → `Miniatyrbilder`, `Size of thumbnails` → `Storlek på miniatyrbilder` och en felaktig text om dokumenthistoriken. `l10n-lint`: 0 fel och 0 varningar. Hunspell-sv flaggade inga ord. DocBook-taggar och `linkend`-attribut bevarades exakt. Ny kontroll av Damned Lies stoppades av HTTP 429; senaste sparade POT-snapshot från 2026-11-29 användes. Ingen GNOME-inskickning.
+
+Batch 108 rättade två fuzzy-etiketter: `Theme Preferences` → `Temainställningar` och `Select Theme` → `Välj tema`. `l10n-lint`: 0 fel och 0 varningar. Hunspell-sv flaggade inga ord. Inga platshållare eller markup i strängarna. Damned Lies svarade HTTP 429 på ny statuskontroll; sparad POT-snapshot användes.
