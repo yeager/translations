@@ -968,3 +968,8 @@ Block **72 617–72 736:** 120/120 aktiva nycklar återgranskade. 103 direkta k�
 ### Senaste återgranskning · 2026-11-29
 
 Block **72 737–72 856:** 120/120 nycklar revaliderade; 87 direkta källor och 33 referenser till 22 live-kontrollerade ägare. En Velbus-etikett ändrades till `Räknare för {channel_name}`, sparades och API-återlästes. Se `2026-11-29-reviewed-core-72737-72856.md` och QA/manifest.
+
+
+### Källåtervalidering · 2026-11-29
+
+Block **72 857–72 976:** föregående radgranskning med 19 sparade rättelser bekräftades mot aktuell Core-revision. 120/120 Lokalise-par, källor och platshållare stämmer; 34 referenser till 25 ägare verifierades live. Inga nya måländringar. Se `2026-11-29-revalidated-core-72857-72976.md` och QA/manifest.
