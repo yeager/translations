@@ -236,3 +236,8 @@ påfyllningsräknare.
 | plugin (Home Assistant software) | insticksmodul | Översätt generiska programmoduler så här; behåll endast produktnamn, kod och identifierare som källan kräver. |
 | select entity (Home Assistant domain) | select-entitet | Teknisk entitetstyp i Home Assistant; behåll domännamnet för att skilja den från en generell väljare. |
 | RTSP transport protocol (Home Assistant camera) | RTSP-transportprotokoll | Teknisk etikett för kamerans strömanslutning; behåll protokollförkortningen RTSP. |
+| State (Ukraine Alarm) | region | Ukraine Alarm använder `regionId` och `regionName` för Ukrainas administrativa regioner; de är inte delstater. |
+| Community (Ukraine Alarm) | kommun | Avser en lokal territoriell gemenskap inom ett ukrainskt distrikt. |
+| From Harbour (ferry route) | avgångshamn | Startpunkt för en färjerutt. |
+| To Harbour (ferry route) | ankomsthamn | Slutpunkt för en färjerutt. |
+| Application credentials (Home Assistant) | autentiseringsuppgifter för program | Home Assistants uppgifter för att ett program ska kunna autentisera sig mot en tjänst. |
