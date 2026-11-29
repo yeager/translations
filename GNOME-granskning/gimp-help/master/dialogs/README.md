@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta (verifierat 2026-11-29)
-- **Lokal arbetskopia efter batch 134:** 2 678 översatta, 423 fuzzy och 306 tomma poster; 244 synliga strängar och 62 källmarkerade `@@image`-metadata återstår.
-- **Radgranskat hittills:** 2 408 poster i 134 batcher; 1 996 nya översättningar och 390 rättade befintliga översättningar. 411 fuzzy-poster har fått sin fuzzy-markering borttagen efter granskning.
+- **Lokal arbetskopia efter batch 135:** 2 721 översatta, 411 fuzzy och 275 tomma poster; 213 synliga strängar och 62 källmarkerade `@@image`-metadata återstår.
+- **Radgranskat hittills:** 2 451 ändrade poster i 135 batcher; 2 027 nya översättningar och 402 rättade befintliga översättningar. 423 fuzzy-poster har fått sin fuzzy-markering borttagen efter granskning.
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-29.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -221,3 +221,6 @@ Batch 133 rättade 12 fuzzy-strängar i DDS-exportdialogen mot hjälpkällan och
 
 
 Batch 134 granskade och rättade tio fuzzy-strängar i histogramdialogen. Menyvägarna jämfördes ord för ord med aktuell DocBook-källa. GIMP-koden för kanal-, TRC- och skalemenyer bekräftar etiketterna. Översättningen behåller klicksteget, Histogram-menyalternativet och alla fem ikonplatshållare. Strukturkontroll och `l10n-lint`: noll avvikelser, fel eller varningar. Hunspell flaggade `dockningsbar` och `flikmenyknappen`; båda är korrekta sammansättningar och dokumenteras i `hunspell-undantag-batch-134.md`. Katalogen har 2 678 översatta strängar, 423 fuzzy och 244 synligt oöversatta. Totalt återstår 667 användarsträngar; 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
+
+
+Batch 135 radgranskade alla 43 fuzzy eller tomma användarsträngar i Buffertar-dialogen: tolv felaktiga fuzzy-texter rättades och 31 tomma strängar fylldes. Varje ord och menyväg jämfördes med hjälpkällan; åtgärdsetiketterna kontrollerades mot `buffers-actions.c` och `po/sv.po`. Källkoden bekräftar knappnamn och funktioner; alla markup-taggar och platshållare är bevarade. `l10n-lint` och strukturkontrollen gav noll avvikelser, fel eller varningar. Hunspell flaggade `dockningsbar`, `flikmenyknappen` samt böjningar av `rityta`; korrekta GIMP-termer dokumenterade i `hunspell-undantag-batch-135.md`. Katalogen har 2 721 översatta, 411 fuzzy och 213 synligt oöversatta strängar; 624 användarsträngar återstår. 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
