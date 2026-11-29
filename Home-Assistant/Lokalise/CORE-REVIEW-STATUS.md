@@ -1289,3 +1289,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 76: 9758–9877
 
 120 positioner granskade mot Core `caed1d35c8939e89e5a4431cb4e0efb5429eefca`: 25 direkta källmatchningar, 95 referensrader och 17 live-ägare; alla referenser verifierade. Tomma mål 0, platshållaravvikelser 0, pluralrader 0. 15 ändringar i intervallet samt 3 retroaktiva rättningar på dag 5 sparades/lästes tillbaka. Tolv äldre nycklar hittades; 11 tidigare förslag var redan sparade, en felaktig rekommendation om lättare regn ersattes. Hunspell kompletterades med väderkod och böjningar, utan ny release. Lokalise `is_reviewed`-flagga kan inte ändras (HTTP 403); textvärden sparade och återlästa. TMX validerad med 50267 poster. Nästa position **9878**. Se `2026-11-29-reviewed-core-gap-0076-position-09758-09877.md`.
+
+### Batch 77: 9878–9997
+
+120 rader granskade mot Core `caed1d35c8939e89e5a4431cb4e0efb5429eefca`: 92 direkta källmatchningar, 28 referenser och 21 ägare; alla referenser verifierade. Alla 120 täcktes av historiska sidor 494–500, och gamla granskningsnoteringar stämdes av mot stabil nyckelordning. Skillnader mot 2026-11-28-snapshoten: 22, varav 3 rättades i batch 76 och 19 sparades/lästes tillbaka i denna batch. Nederbördssensorernas namn preciserades utifrån enheterna mm respektive mm/h. Tomma mål, platshållaravvikelser, pluraler och svlang/Hunspell-fel: 0. TMX validerad med 50384 poster; 117 nya ID och 3 uppdaterade från batch 76. Nästa position **9998**. Se `2026-11-29-reviewed-core-gap-0077-position-09878-09997.md`.

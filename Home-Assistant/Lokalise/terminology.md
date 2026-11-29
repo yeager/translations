@@ -248,3 +248,10 @@ påfyllningsräknare.
 | Voltage swell count | antal spänningshöjningar i fas Lx | DSMR-räknare för kortvariga spänningshöjningar. |
 | Room size (square meters) | rumsstorlek | Rituals Perfume Genie-inställning som väljer rumsytan i kvadratmeter. |
 | Device override (Insteon) | åsidosättning för enheten | Menyåtgärd för att lägga till eller ta bort särskilda enhetsinställningar. |
+| Light rain | lätt regn | Buienradar-väderprognos; undvik jämförande lättare när källan bara anger light. |
+| Light snow | lätt snöfall | Buienradar-väderprognos; skriv lätt snöfall, inte lättare snöfall. |
+| Weather code | väderkod | Svensk sammansättning för Buienradars prognoskod. |
+| Rain amount (Buienradar) | regnmängd | Nederbördsgivare vars värde anges i millimeter; använd för daily, hourly, minimum och maximum amount. |
+| Minimum/maximum rain (Buienradar) | minsta/största regnmängd | Prognosspann i millimeter; undvik substantivet ”regn” ensamt efter minsta/största. |
+| Precipitation forecast average | genomsnittlig nederbördsintensitet | Buienradar anger enheten mm/h, alltså intensitet. |
+| Precipitation forecast total | total nederbörd enligt prognosen | Total mängd enligt prognosen, mätt i millimeter. |

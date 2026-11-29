@@ -13,3 +13,8 @@ Status: dokumenterade förslag; **inte sparade i Lokalise**
 | `component::buienradar::entity::sensor::conditionexact_5d::name` | `Väderförhållande fullständigt dag 5` | `Fullständigt väderförhållande dag 5` | Svensk adjektivordföljd och konsekvens med grundsensorn. |
 
 Övriga 14 nycklar på sidan granskades utan dokumenterat ändringsförslag. Upplevd temperatur, marktemperatur samt minimi- och maximiregn för prognosdagarna är sakligt korrekta.
+
+
+## Efterhandskontroll 2026-11-29
+
+Full-condition-namnen sparades enligt tidigare förslag. Min/max-regn-namnen har preciserats i batch 77 till minsta/största regnmängd eftersom sensorerna mäter millimeter; den äldre bedömningen att ”minsta/maximalt regn” var tillräckligt tydligt ersätts. Se 2026-11-29-reviewed-core-gap-0077-position-09878-09997.md för API-återläsning och TMX.
