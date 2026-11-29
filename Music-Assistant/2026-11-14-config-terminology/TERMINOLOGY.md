@@ -24,6 +24,12 @@ Datum: 2026-11-14
 | relative volume increase | relativ volymökning | Ökar spelarens aktuella volym med ett absolut belopp. |
 | volume increase by fixed percentage | volymökning med fast procentsats | Ökar spelarens aktuella volym proportionellt. |
 | plugin | insticksmodul | Används för utbyggnadskomponenter i gränssnitt och dokumentation. |
+| LIFX | LIFX | Varumärkesnamnet behålls oförändrat i MA-integrationen. |
+| LIFX light | LIFX-lampa | Avser en fysisk LIFX-lampa som upptäcks i nätverket. |
+| LIFX group | LIFX-grupp | Grupp som skapats i LIFX-appen. |
+| Light player | Ljusspelare | MA-spelarenhet som representerar en eller flera LIFX-lampor. |
+| Broadcast address | sändningsadress | IP-adress för nätverkssändningen som används vid upptäckt av lampor. |
+| Done | Klar | Används för exakt källsträngen `Done` som avslutad åtgärd i MA-gränssnittet; gäller inte automatiskt alla grammatiska former eller andra kontexter. |
 | offset | förskjutning | Sendspin: justering för synkronisering i millisekunder. |
 | static playback delay | fast uppspelningsfördröjning | Sendspin: bestående, manuellt angiven fördröjning. |
 | scan genre mappings | sök igenom genremappningar | Bakgrundsåtgärd; undviker det onödiga lånet *skanna*. |
