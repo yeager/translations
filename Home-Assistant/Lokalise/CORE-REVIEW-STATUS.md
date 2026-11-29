@@ -29,7 +29,9 @@ Lokalise-projekt: `130246255a974bd3b5e8a1.51616605`.
 
 - **71 897–72 016:** 120/120 aktiva poster kontrollerade på nytt. 95 direkta källtexter matchar; 24 referenser matchar alla liveägare. 119 mål återverifierades mot tidigare TM utan ändring. Powersensors `unknown` är spårat till Frontends gemensamma `state::default::unknown` (`Unknown` → `Okänd`) och kvarstår i TMX som `source-path-follow-up`, eftersom Core-källan returnerar `None`. Se `2026-11-29-reviewed-core-71897-72016.md` och QA/manifest.
 - **72 017–72 136:** 120/120 kontrollerade; 99 direkta källor och 21 referenser till sju mål. Två iZone-etiketter ändrades från `Spjällets maxvärde/minvärde` till `Maximalt/Minimalt luftflöde`, enligt entiteternas procentbaserade `airflow_max`/`airflow_min`; båda API-återlästes. Övriga 118 mål matchar tidigare granskad TM. Se `2026-11-29-reviewed-core-72017-72136.md` och QA/manifest.
-- Kvar i det här indexglappet: **72 137–72 496** (360 aktiva positioner). Andra äldre intervall ska fortfarande inventeras; granskningen är inte klar.
+- Kvar i det här indexglappet: **72 257–72 496** (240 aktiva positioner). Andra äldre intervall ska fortfarande inventeras; granskningen är inte klar.
+
+- **72 137–72 256:** 120/120 revaliderade; 57 direkta källmatchningar och 63 referenser till 50 ägare, samtliga matchade live. Alla 120 käll-/målpar matchar tidigare granskad TM; inga Lokalise-mål ändrades. `okompenserade`-familjen kompletterades i Hunspell-SV med regressioner (19/19 tester). Se `2026-11-29-reviewed-core-72137-72256.md` och QA/manifest.
 
 ### Senaste batch · 2026-11-29
 
