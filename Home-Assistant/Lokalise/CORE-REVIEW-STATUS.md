@@ -1178,3 +1178,8 @@ Nästa 120 nycklar (indexpositioner 1893–2025) har radgranskats. 114 aktuella 
 ### Helindexlucka 15 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 2026–2173) har radgranskats. 112 aktuella källnycklar består av 40 direkta matchningar och 72 referenser; 8 äldre nycklar saknar aktuell källväg. Tio ändringar sparades och återlästes från Lokalise, alla 72 referenser matchar live och platshållare passerar 120/120. Den generiska värdadress-feltexten och Broadlink-referensen synkroniserades. 16 äldre TMX-poster uppdaterades retroaktivt; två ytterligare Lokalise-mål (OpenRGB, Zimi) rättades och API-återlästes. Risco och Spotify fick kontextanpassade formuleringar. Se `2026-11-29-reviewed-core-gap-0015-position-02026-02173.md`, QA och manifest.
+
+
+### Helindexlucka 16 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 2174–2313) har radgranskats. 98 aktuella källnycklar består av 52 direkta matchningar och 46 referenser; 22 äldre nycklar saknar aktuell källväg. Nio ändringar sparades och återlästes från Lokalise, alla 46 referenser matchar live och platshållare passerar 120/120. HomeKit Controller-knappar och AlarmDecoder-formulärtexter granskades i sitt fysiska enhets- och konfigurationssammanhang. Se `2026-11-29-reviewed-core-gap-0016-position-02174-02313.md`, QA och manifest.
