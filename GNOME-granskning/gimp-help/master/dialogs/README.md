@@ -128,3 +128,6 @@ Batch 94 granskade 31 poster om ICO-/ICNS-format och HTML-tabeller. 28 nya svens
 
 
 Batch 95 granskade 31 poster om HTML-tabeller, HEIF/AVIF, C-header, GIMP-penselrör och GIF-export. 29 nya översättningar; `HEJ2` och `AVIF` behölls som formatnamn. Strukturkontroll och `l10n-lint` godkända (0 avvikelser, 0 fel, 0 varningar). Hunspell-undantag för formatnamn, C-termer och bildformat dokumenteras i `hunspell-undantag-batch-95.md`. Nu återstår 585 synliga oöversatta strängar; 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
+
+
+Batch 96 granskade 31 poster om GIF-bildrutehantering, penslar, FLI, FITS, farbfeld, OpenEXR, EPS och DICOM. 22 nya svenska översättningar; filformatidentifierare behölls oförändrade. Strukturkontroll och `l10n-lint` godkända (0 avvikelser, 0 fel, 0 varningar). Hunspell-undantag för filformat, produktnamn och tekniska sammansättningar finns i `hunspell-undantag-batch-96.md`. Nu återstår 554 synliga oöversatta strängar; 62 `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
