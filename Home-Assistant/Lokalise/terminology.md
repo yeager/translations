@@ -286,3 +286,15 @@ påfyllningsräknare.
 | battery charging power | laddningseffekt för batteri | Growatt TLX sensor values measured in W. |
 | battery power flow | batteriets effektflöde (negativt vid urladdning) | Growatt source explicitly marks discharge values negative. |
 | load percentage | belastning i procent | Provisional Growatt label; the source has `loadPercent`, while Core classifies the sensor as battery. |
+
+| iBeacon measured power | referenssignalstyrka vid 1 m | Reference RSSI used for iBeacon distance estimates. |
+| image aspect ratio | bildförhållande | Reviewed in Kaleidescape screen-mask sensor context. |
+| screen mask absolute position | dukmaskens absoluta position | Kaleidescape top/bottom mask position on the screen. |
+| screen mask relative trim | relativ justering av dukmasken | Kaleidescape relative adjustment of top/bottom mask edge. |
+| conservative image aspect ratio | försiktigt uppskattat bildförhållande | Kaleidescape’s conservative estimate used by screen masking. |
+| video chroma sampling | färgundersampling för video | Kaleidescape video color sampling states. |
+| watering schedule duration | bevattningstid enligt schema | Melnor Bluetooth watering timer duration setting. |
+| watering interval | bevattningsintervall | Melnor schedule frequency in hours. |
+| manual watering duration | manuell bevattningstid | Melnor manual watering time setting. |
+| UV protection window | solskyddsperiod | OpenUV sensor indicates when sun protection is needed. |
+| high/low tariff price | pris vid hög/låg tariff | P1 Monitor energy consumption/production tariff sensors. |
