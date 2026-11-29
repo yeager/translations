@@ -4,8 +4,8 @@
 - **Gren:** `master`
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
-- **Lokal arbetskopia efter batch 73:** 1 574 översatta, 702 fuzzy och 1 131 tomma poster; 1 069 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 303 poster i 73 batcher; 1 169 nya översättningar. 131 fuzzy-poster har granskats (111 rättades och 20 bedömdes korrekta).
+- **Lokal arbetskopia efter batch 74:** 1 591 översatta, 702 fuzzy och 1 114 tomma poster; 1 052 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
+- **Radgranskat hittills:** 1 320 poster i 74 batcher; 1 186 nya översättningar. 131 fuzzy-poster har granskats (111 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -71,3 +71,5 @@ Batch 71 fyllde elva strängar om bildlistan och dess vyer. `l10n-lint` gav 0 fe
 Batch 72 fyllde 19 strängar om histogram och färgkanaler. `l10n-lint` samt kontroller av DocBook-taggar, kod och platshållare godkändes utan avvikelser. Hunspell-undantag för `Histogramdialogrutan`, `histogrambaserad` och `TRC` dokumenteras. Den aktuella POT-filen är oförändrad; vid arbete efter batch 72 återstod 1 085 synliga oöversatta strängar. Ingen GNOME-inskickning. Fullständig `msgfmt --check` körs när hela komponentfilen är klar.
 
 Batch 73 fyllde 16 strängar om histogrammets intervall och statistik. `l10n-lint` gav 0 fel och 0 varningar; DocBook-taggar och etiketter kontrollerades. Hunspell flaggade endast den korrekt sammansatta termen `Histogramdialogrutan`, dokumenterad i batch 72. 1 069 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
+
+Batch 74 fyllde 17 strängar om HEIF-, AVIF-, WebP- och JPEG XL-export. `l10n-lint` gav 0 fel och 0 varningar; DocBook-taggar och formatnamn bevarades. Hunspell-undantag för codec-format, metadata och färgunderprovtagning dokumenteras. 1 052 synliga oöversatta strängar återstår. Ingen GNOME-inskickning.
