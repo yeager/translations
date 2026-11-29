@@ -1103,3 +1103,8 @@ De första 120 nycklarna utan tydlig radgranskningspost granskades (positionsvä
 ### Helindexlucka 2 · 2026-11-29
 
 Nästa 120 nycklar i helindexets ordning, positionsvärden 163–334, har granskats. 83 rader har aktuell källväg (47 direkta, 36 referenser) och 37 historiska nycklar saknar aktuell källväg. Sjutton korrigeringar sparades och API-återlästes; 66 aktuella mål behölls. Alla 36 referenser matchar live och platshållarkontrollerna passerade 120/120. Se `2026-11-29-reviewed-core-gap-0002-position-00163-00334.md` med fullständig radtabell, QA och manifest.
+
+
+### Helindexlucka 3 · 2026-11-29
+
+Nästa grupp (120 nycklar, indexpositioner 337–467) har granskats. 117 rader har aktuell källväg (101 direkta och 16 referenser), tre är äldre utan aktuell källväg. Åtta förbättringar sparades och API-återlästes. Alla 16 referenser matchade live, och platshållarkontrollerna passerade 120/120. Se `2026-11-29-reviewed-core-gap-0003-position-00337-00467.md`, QA och manifest.
