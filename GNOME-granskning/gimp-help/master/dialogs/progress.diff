@@ -13105,15 +13105,26 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/indexed-palette-dialog.xml:242(None)
  msgid ""
-@@ -11146,28 +13340,28 @@
+@@ -11141,33 +13335,37 @@
+ 
+ #: src/dialogs/indexed-palette-dialog.xml:22(title)
+ msgid "An indexed image with 6 colors and its Colormap dialog"
+-msgstr ""
++msgstr "En indexerad bild med sex färger och dialogrutan Färgkarta"
+ 
  #: src/dialogs/indexed-palette-dialog.xml:36(para)
  msgid ""
  "The Colormap (Indexed Palette is a better name) dialog allows you to edit "
 -"the colormap of an indexed image. (If the mode of the active image is RGB or "
 -"Grayscale instead of Indexed, the dialog is empty and unusable.)"
+-msgstr ""
 +"the colormap of an indexed image. (If the mode of the active image is RGB or"
 +" Grayscale instead of Indexed, the dialog is empty and unusable.)"
- msgstr ""
++msgstr ""
++"Dialogrutan Färgkarta (”Indexpalett” vore ett bättre namn) låter dig "
++"redigera färgkartan i en indexerad bild (om den aktiva bilden har läget RGB "
++"eller Gråskala i stället för Indexerad är dialogrutan tom och kan inte "
++"användas.)"
  
  #: src/dialogs/indexed-palette-dialog.xml:54(para)
  #, fuzzy
@@ -13147,17 +13158,37 @@
  msgstr ""
  "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  "flik</guimenu><guimenuitem>Verktyg</guimenuitem></menuchoice>."
-@@ -11178,8 +13372,7 @@
+@@ -11178,13 +13376,17 @@
  "linkend=\"gimp-dockable-menu\">detached windows</link> which exists only if "
  "at least one dialog remains open. In this case, you can raise the "
  "<quote>Colormap</quote> dialog from the main menu: "
 -"<menuchoice><guimenu>Windows</guimenu><guimenuitem>Colormap</guimenuitem></"
 -"menuchoice>."
+-msgstr ""
 +"<menuchoice><guimenu>Windows</guimenu><guimenuitem>Colormap</guimenuitem></menuchoice>."
- msgstr ""
++msgstr ""
++"I menyn <guimenu>Fönster</guimenu> finns en lista över <link linkend=\"gimp-"
++"dockable-menu\">frikopplade fönster</link>, men bara om minst en dialogruta "
++"fortfarande är öppen. Då kan du visa dialogrutan <quote>Färgkarta</quote> "
++"från huvudmenyn: "
++"<menuchoice><guimenu>Fönster</guimenu><guimenuitem>Färgkarta</guimenuitem></menuchoice>."
  
  #: src/dialogs/indexed-palette-dialog.xml:95(title)
-@@ -11197,10 +13390,10 @@
+ msgid "Colormaps and Indexed Images"
+-msgstr ""
++msgstr "Färgkartor och indexerade bilder"
+ 
+ #: src/dialogs/indexed-palette-dialog.xml:96(para)
+ msgid ""
+@@ -11192,16 +13394,25 @@
+ "in RGB and Grayscale images), colors are assigned to pixels by an indirect "
+ "method, using a look-up table called a <emphasis>colormap</emphasis>."
+ msgstr ""
++"I en indexerad bild tilldelas färger bildpunkterna indirekt genom en "
++"uppslagstabell som kallas <emphasis>färgkarta</emphasis>, i stället för "
++"direkt som i RGB- och gråskalebilder."
+ 
+ #: src/dialogs/indexed-palette-dialog.xml:102(para)
  msgid ""
  "To determine the color that should be shown for that pixel, GIMP looks up "
  "the index in the image's colormap. Each indexed image has its own private "
@@ -13165,14 +13196,33 @@
 -"maximum-sized colormap, each index from 0 to 255 is assigned an arbitrary "
 -"RGB color. There are no rules restricting the colors that can be assigned to "
 -"an index or the order they appear in: any index can be assigned any color."
+-msgstr ""
 +"colormap. In GIMP, the maximum number of entries in a colormap is 256. For a"
 +" maximum-sized colormap, each index from 0 to 255 is assigned an arbitrary "
 +"RGB color. There are no rules restricting the colors that can be assigned to"
 +" an index or the order they appear in: any index can be assigned any color."
- msgstr ""
++msgstr ""
++"För att avgöra vilken färg som ska visas för en bildpunkt slår GIMP upp dess"
++" index i bildens färgkarta. Varje indexerad bild har en egen färgkarta. I "
++"GIMP kan en färgkarta innehålla högst 256 poster. I en fullstor färgkarta "
++"tilldelas varje index från 0 till 255 en godtycklig RGB-färg. Det finns inga"
++" regler för vilka färger som kan tilldelas ett index eller i vilken ordning "
++"de visas: varje index kan tilldelas vilken färg som helst."
  
  #: src/dialogs/indexed-palette-dialog.xml:111(para)
-@@ -11218,11 +13411,11 @@
+ msgid ""
+@@ -11215,56 +13426,75 @@
+ "If the colormap is too limited or poorly chosen, this can easily produce "
+ "very poor image quality."
+ msgstr ""
++"Det är viktigt att förstå att färgerna i färgkartan är de <emphasis>enda "
++"tillgängliga färgerna</emphasis> för en indexerad bild, såvida du inte "
++"lägger till nya färger i färgkartan. Det påverkar många GIMP-åtgärder: vid "
++"en mönsterfyllning kan GIMP vanligen inte hitta exakt rätt färger i "
++"färgkartan, utan approximerar dem med den närmaste tillgängliga färgen. "
++"Detta kallas ibland <link linkend=\"glossary-"
++"quantization\">kvantisering</link>. Om färgkartan är alltför begränsad eller"
++" illa vald kan bildkvaliteten bli mycket dålig."
  
  #: src/dialogs/indexed-palette-dialog.xml:123(para)
  msgid ""
@@ -13188,8 +13238,26 @@
 +" are assigned that index. The entries are numbered with 0 in the upper left "
  "corner, 1 to its right, etc."
  msgstr ""
++"I dialogrutan Färgkarta kan du ändra en bilds färgkarta genom att skapa nya "
++"poster eller ändra färgerna i befintliga poster. Om du ändrar färgen som hör"
++" till ett visst index återspeglas ändringen i hela bilden som ett färgskifte"
++" för alla bildpunkter med det indexet. Posterna numreras med 0 i det övre "
++"vänstra hörnet, 1 till höger om den och så vidare."
  
-@@ -11240,8 +13433,8 @@
+ #: src/dialogs/indexed-palette-dialog.xml:134(title)
+ msgid "Using the Colormap dialog"
+-msgstr ""
++msgstr "Använda dialogrutan Färgkarta"
+ 
+ #: src/dialogs/indexed-palette-dialog.xml:135(para)
+ msgid "Here are the operations you can perform using this dialog:"
+-msgstr ""
++msgstr "Med dialogrutan kan du utföra följande åtgärder:"
+ 
+ #: src/dialogs/indexed-palette-dialog.xml:140(term)
+ msgid "Click on a color entry"
+-msgstr ""
++msgstr "Klicka på en färgpost"
  
  #: src/dialogs/indexed-palette-dialog.xml:142(para)
  msgid ""
@@ -13199,8 +13267,26 @@
 +" Toolbox color area. As a result, this color will be used for the next "
  "painting operation you do."
  msgstr ""
++"Detta anger GIMP:s förgrundsfärg till den färg du klickar på, vilket visas i"
++" verktygslådans färgområde. Färgen används sedan vid nästa målningsåtgärd."
  
-@@ -11261,8 +13454,8 @@
+ #: src/dialogs/indexed-palette-dialog.xml:150(term)
+ msgid "<keycap>Ctrl</keycap>-click on a color entry"
+-msgstr ""
++msgstr "<keycap>Ctrl</keycap>-klicka på en färgpost"
+ 
+ #: src/dialogs/indexed-palette-dialog.xml:152(para)
+ msgid ""
+ "This sets <acronym>GIMP</acronym>'s background color to the color you "
+ "<keycap>Ctrl</keycap>-click on, as shown in the Toolbox color area."
+ msgstr ""
++"Detta anger <acronym>GIMP</acronym>:s bakgrundsfärg till den färg du "
++"<keycap>Ctrl</keycap>-klickar på, vilket visas i verktygslådans färgområde."
+ 
+ #: src/dialogs/indexed-palette-dialog.xml:160(term)
+ msgid "Double-click on a color entry"
+-msgstr ""
++msgstr "Dubbelklicka på en färgpost"
  
  #: src/dialogs/indexed-palette-dialog.xml:162(para)
  msgid ""
@@ -13210,8 +13296,56 @@
 +" up a Color Editor that allows you to change that colormap entry to a new "
  "color."
  msgstr ""
++"Detta anger GIMP:s förgrundsfärg till den färg du klickar på och öppnar "
++"också en färgredigerare där du kan ändra färgen i färgkartsposten."
  
-@@ -11322,8 +13515,8 @@
+ #: src/dialogs/indexed-palette-dialog.xml:170(term)
+ msgid "Color index"
+@@ -11275,10 +13505,12 @@
+ "You can select a different colormap entry by typing its index here, or "
+ "clicking the spinbutton to the right."
+ msgstr ""
++"Du kan välja en annan färgkartspost genom att skriva dess index här eller "
++"klicka på snurrknappen till höger."
+ 
+ #: src/dialogs/indexed-palette-dialog.xml:179(term)
+ msgid "HTML notation"
+-msgstr ""
++msgstr "HTML-notation"
+ 
+ #: src/dialogs/indexed-palette-dialog.xml:181(para)
+ msgid ""
+@@ -11287,6 +13519,10 @@
+ "color here, instead of using a Color Editor, if you want to. See <link "
+ "linkend=\"glossary-html-notation\">HTML notation</link>"
+ msgstr ""
++"Området visar en hexadecimal kod för färgen som tilldelats den valda "
++"färgkartsposten, av samma typ som används i HTML. Du kan ändra färgen här i "
++"stället för i en färgredigerare. Se <link linkend=\"glossary-html-"
++"notation\">HTML-notation</link>"
+ 
+ #: src/dialogs/indexed-palette-dialog.xml:206(phrase)
+ #: src/dialogs/indexed-palette-dialog.xml:320(term)
+@@ -11300,6 +13536,9 @@
+ "colormap entry. The effect is similar to double-clicking on the entry, "
+ "except that it does not set GIMP's foreground color."
+ msgstr ""
++"Knappen längst ned till vänster i dialogrutan öppnar en färgredigerare där "
++"du kan ändra färgen för den valda färgkartsposten. Effekten liknar ett "
++"dubbelklick på posten, förutom att GIMP:s förgrundsfärg inte ändras."
+ 
+ #: src/dialogs/indexed-palette-dialog.xml:227(phrase)
+ #, fuzzy
+@@ -11312,6 +13551,8 @@
+ "This button (in the lower left corner of the dialog) allows you to delete a "
+ "color which is not used in the image from the colormap."
+ msgstr ""
++"Knappen längst ned till vänster i dialogrutan tar bort en färg som inte "
++"används i bilden från färgkartan."
+ 
+ #: src/dialogs/indexed-palette-dialog.xml:246(phrase)
+ msgid "Add color"
+@@ -11322,8 +13563,8 @@
  "This button (at the bottom of the dialog) allows you to add new colors to "
  "the colormap. If you click on the button, the current foreground color, as "
  "shown in the Toolbox, will be added to the end of the colormap. If instead "
@@ -13222,7 +13356,7 @@
  msgstr ""
  
  #: src/dialogs/indexed-palette-dialog.xml:258(para)
-@@ -11341,16 +13534,18 @@
+@@ -11341,16 +13582,18 @@
  "This button allows you to select all pixels with this color. To add to the "
  "selection, use <keycap>Shift</keycap> buttonclick, to subtract use "
  "<keycap>Ctrl</keycap> buttonclick, and to intersect with the current "
@@ -13246,7 +13380,7 @@
  msgstr ""
  
  #: src/dialogs/indexed-palette-dialog.xml:305(para)
-@@ -11452,7 +13647,8 @@
+@@ -11452,7 +13695,8 @@
  "colormap-remap\"/>."
  msgstr ""
  
@@ -13256,7 +13390,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/import-file-formats.xml:41(None)
  #, fuzzy
-@@ -11462,7 +13658,8 @@
+@@ -11462,7 +13706,8 @@
  msgstr ""
  "@@image: 'images/dialogs/pointer-dialog.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -13266,7 +13400,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/import-file-formats.xml:159(None)
  #, fuzzy
-@@ -11480,8 +13677,8 @@
+@@ -11480,8 +13725,8 @@
  
  #: src/dialogs/import-file-formats.xml:12(para)
  msgid ""
@@ -13277,7 +13411,7 @@
  "then a new dialog will open. This section will document the dialogs for all "
  "file formats that have such an import options dialog."
  msgstr ""
-@@ -11595,9 +13792,9 @@
+@@ -11595,9 +13840,9 @@
  #: src/dialogs/import-file-formats.xml:173(para)
  msgid ""
  "If this is set to <guilabel>Images</guilabel>, then GIMP will open each of "
@@ -13290,7 +13424,7 @@
  msgstr ""
  
  #: src/dialogs/import-file-formats.xml:63(term)
-@@ -11609,9 +13806,9 @@
+@@ -11609,9 +13854,9 @@
  #: src/dialogs/import-file-formats.xml:65(para)
  #: src/dialogs/import-file-formats.xml:184(para)
  msgid ""
@@ -13303,7 +13437,7 @@
  "document."
  msgstr ""
  
-@@ -11652,13 +13849,13 @@
+@@ -11652,13 +13897,13 @@
  #: src/dialogs/import-file-formats.xml:86(para)
  #: src/dialogs/import-file-formats.xml:205(para)
  msgid ""
@@ -13324,7 +13458,7 @@
  msgstr ""
  
  #: src/dialogs/import-file-formats.xml:99(term)
-@@ -11667,8 +13864,8 @@
+@@ -11667,8 +13912,8 @@
  
  #: src/dialogs/import-file-formats.xml:101(para)
  msgid ""
@@ -13335,7 +13469,7 @@
  "become the top-most layer."
  msgstr ""
  
-@@ -11780,12 +13977,14 @@
+@@ -11780,12 +14025,14 @@
  msgid ""
  "You can choose to have GIMP apply <link linkend=\"glossary-"
  "antialiasing\">anti-aliasing</link> separately for text and for graphics in "
@@ -13356,7 +13490,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/images-dialog.xml:27(None)
  #, fuzzy
-@@ -11795,7 +13994,8 @@
+@@ -11795,7 +14042,8 @@
  msgstr ""
  "@@image: 'images/dialogs/images-dialog.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -13366,7 +13500,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/images-dialog.xml:146(None)
  msgid ""
-@@ -11826,21 +14026,21 @@
+@@ -11826,21 +14074,21 @@
  #: src/dialogs/images-dialog.xml:50(para)
  #, fuzzy
  msgid ""
@@ -13399,7 +13533,7 @@
  msgstr ""
  "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  "flik</guimenu><guimenuitem>Bilder</guimenuitem></menuchoice>."
-@@ -11851,8 +14051,7 @@
+@@ -11851,8 +14099,7 @@
  "linkend=\"gimp-dockable-menu\">detached windows</link> which exists only if "
  "at least one dialog remains open. In this case, you can raise the "
  "<quote>Images</quote> dialog from the main menu: "
@@ -13409,7 +13543,7 @@
  msgstr ""
  
  #: src/dialogs/images-dialog.xml:91(title)
-@@ -11870,9 +14069,9 @@
+@@ -11870,9 +14117,9 @@
  msgid ""
  "At center, open images appear, as a list or a grid, according to the "
  "selected mode. The current image is highlighted in list mode, outlined in "
@@ -13422,7 +13556,7 @@
  msgstr ""
  
  #: src/dialogs/images-dialog.xml:106(term)
-@@ -11894,11 +14093,12 @@
+@@ -11894,11 +14141,12 @@
  
  #: src/dialogs/images-dialog.xml:110(para)
  msgid ""
@@ -13440,7 +13574,7 @@
  msgstr ""
  
  #: src/dialogs/images-dialog.xml:126(para)
-@@ -11930,14 +14130,15 @@
+@@ -11930,14 +14178,15 @@
  #: src/dialogs/images-dialog.xml:190(para)
  msgid ""
  "This command works only on an image which is loaded without any window. "
@@ -13459,7 +13593,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/histogram-dialog.xml:25(None)
  #, fuzzy
-@@ -11948,7 +14149,8 @@
+@@ -11948,7 +14197,8 @@
  "@@image: 'images/dialogs/histogram-basic-dialog.png'; md5=THIS FILE DOESN'T "
  "EXIST"
  
@@ -13469,7 +13603,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/histogram-dialog.xml:200(None)
  #, fuzzy
-@@ -11958,7 +14160,8 @@
+@@ -11958,7 +14208,8 @@
  msgstr ""
  "@@image: 'images/dialogs/histogram-log.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -13479,7 +13613,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/histogram-dialog.xml:220(None)
  msgid ""
-@@ -11966,7 +14169,8 @@
+@@ -11966,7 +14217,8 @@
  "md5=a04790ad39814aee1a2300a094d87855"
  msgstr ""
  
@@ -13489,7 +13623,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/histogram-dialog.xml:231(None)
  msgid ""
-@@ -11974,7 +14178,8 @@
+@@ -11974,7 +14226,8 @@
  "md5=78323d0f1819a802fbac35f7330c9ad6"
  msgstr ""
  
@@ -13499,7 +13633,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/histogram-dialog.xml:242(None)
  msgid ""
-@@ -11982,7 +14187,8 @@
+@@ -11982,7 +14235,8 @@
  "md5=443c4bae3fe223d262c5b03c9d74a684"
  msgstr ""
  
@@ -13509,7 +13643,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/histogram-dialog.xml:261(None)
  #, fuzzy
-@@ -11992,7 +14198,8 @@
+@@ -11992,7 +14246,8 @@
  msgstr ""
  "@@image: 'images/dialogs/histogram-log.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -13519,7 +13653,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/histogram-dialog.xml:272(None)
  #, fuzzy
-@@ -12002,7 +14209,8 @@
+@@ -12002,7 +14257,8 @@
  msgstr ""
  "@@image: 'images/dialogs/histogram-log.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -13529,7 +13663,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/histogram-dialog.xml:297(None)
  #, fuzzy
-@@ -12031,31 +14239,31 @@
+@@ -12031,31 +14287,31 @@
  msgid ""
  "The Histogram dialog shows you information about the statistical "
  "distribution of color values in the active layer or selection. This "
@@ -13577,7 +13711,7 @@
  msgstr ""
  "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  "flik</guimenu><guimenuitem>Verktyg</guimenuitem></menuchoice>."
-@@ -12063,11 +14271,11 @@
+@@ -12063,11 +14319,11 @@
  #: src/dialogs/histogram-dialog.xml:79(para)
  #, fuzzy
  msgid ""
@@ -13594,7 +13728,7 @@
  
  #: src/dialogs/histogram-dialog.xml:89(para)
  msgid ""
-@@ -12075,8 +14283,7 @@
+@@ -12075,8 +14331,7 @@
  "linkend=\"gimp-dockable-menu\">detached windows</link> which exists only if "
  "at least one dialog remains open. In this case, you can raise the "
  "<quote>Histogram</quote> dialog from the main menu: "
@@ -13604,7 +13738,7 @@
  msgstr ""
  
  #: src/dialogs/histogram-dialog.xml:102(title)
-@@ -12087,8 +14294,8 @@
+@@ -12087,8 +14342,8 @@
  msgid ""
  "In GIMP, each layer of an image can be decomposed into one or more color "
  "channels: for an RGB image, into R, G, and B channels; for a grayscale "
@@ -13615,7 +13749,7 @@
  "intensity levels from 0 to 255 (integer valued). Thus, a black pixel is "
  "encoded by 0 on all color channels; a white pixel by 255 on all color "
  "channels. A transparent pixel is encoded by 0 on the alpha channel; an "
-@@ -12097,11 +14304,11 @@
+@@ -12097,11 +14352,11 @@
  
  #: src/dialogs/histogram-dialog.xml:113(para)
  msgid ""
@@ -13631,7 +13765,7 @@
  "mode."
  msgstr ""
  
-@@ -12133,9 +14340,9 @@
+@@ -12133,9 +14388,9 @@
  
  #: src/dialogs/histogram-dialog.xml:136(para)
  msgid ""
@@ -13644,7 +13778,7 @@
  msgstr ""
  
  #: src/dialogs/histogram-dialog.xml:143(term)
-@@ -12145,8 +14352,8 @@
+@@ -12145,8 +14400,8 @@
  #: src/dialogs/histogram-dialog.xml:145(para)
  msgid ""
  "For RGB and Grayscale images, this shows the distribution of brightness "
@@ -13655,7 +13789,7 @@
  "pseudochannel."
  msgstr ""
  
-@@ -12263,8 +14470,8 @@
+@@ -12263,8 +14518,8 @@
  
  #: src/dialogs/histogram-dialog.xml:301(para)
  msgid ""
@@ -13666,7 +13800,7 @@
  "one of three ways:"
  msgstr ""
  
-@@ -12307,6 +14514,8 @@
+@@ -12307,6 +14562,8 @@
  "<guilabel>Std Dev</guilabel>: Standard deviation. Gives an idea about how "
  "homogeneous the distribution of values in the interval is."
  msgstr ""
@@ -13675,7 +13809,7 @@
  
  #: src/dialogs/histogram-dialog.xml:350(para)
  msgid ""
-@@ -12329,7 +14538,8 @@
+@@ -12329,7 +14586,8 @@
  #: src/dialogs/histogram-dialog.xml:365(para)
  msgid ""
  "<guilabel>Percentile</guilabel>: The ratio between the number of pixels in "
@@ -13685,7 +13819,7 @@
  msgstr ""
  
  #: src/dialogs/histogram-dialog.xml:374(term)
-@@ -12469,7 +14679,8 @@
+@@ -12469,7 +14727,8 @@
  msgid "If checked, the XMP metadata is embedded in the exported image."
  msgstr ""
  
@@ -13695,7 +13829,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/gradient-editor-dialog.xml:23(None)
  #, fuzzy
-@@ -12480,7 +14691,8 @@
+@@ -12480,7 +14739,8 @@
  "@@image: 'images/dialogs/palette-editor-dialog.png'; md5=THIS FILE DOESN'T "
  "EXIST"
  
@@ -13705,7 +13839,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/gradient-editor-dialog.xml:700(None)
  #, fuzzy
-@@ -12488,10 +14700,11 @@
+@@ -12488,10 +14748,11 @@
  "@@image: 'images/dialogs/examples/new-gradient-1.png'; "
  "md5=017dcf3e6bf2f9852aa55df2a69fd7a6"
  msgstr ""
@@ -13721,7 +13855,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/gradient-editor-dialog.xml:716(None)
  #, fuzzy
-@@ -12499,10 +14712,11 @@
+@@ -12499,10 +14760,11 @@
  "@@image: 'images/dialogs/examples/new-gradient-2.png'; "
  "md5=4a7e9a97b91f0a7ae1b3648140d35f69"
  msgstr ""
@@ -13737,7 +13871,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/gradient-editor-dialog.xml:741(None)
  #, fuzzy
-@@ -12510,8 +14724,8 @@
+@@ -12510,8 +14772,8 @@
  "@@image: 'images/dialogs/examples/new-gradient-3.png'; "
  "md5=19c2c7362744a520dc6f6532a610a462"
  msgstr ""
@@ -13748,7 +13882,7 @@
  
  #: src/dialogs/gradient-editor-dialog.xml:10(title)
  msgid "The Gradient Editor"
-@@ -12523,8 +14737,8 @@
+@@ -12523,8 +14785,8 @@
  
  #: src/dialogs/gradient-editor-dialog.xml:27(para)
  msgid ""
@@ -13759,7 +13893,7 @@
  "gradient), not on system gradients that come pre-installed with GIMP. This "
  "is a sophisticated tool that may take a bit of effort to understand. The "
  "concept behind it is that a gradient can be decomposed into a series of "
-@@ -12594,16 +14808,17 @@
+@@ -12594,16 +14856,17 @@
  "<emphasis>Position</emphasis> is a number between 0.000 on the left and "
  "1.000 on the right side of the gradient. Below that the color values in "
  "<emphasis>RGB</emphasis> and <emphasis>HSV</emphasis> mode are shown, "
@@ -13782,7 +13916,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-editor-dialog.xml:125(term)
-@@ -12612,17 +14827,17 @@
+@@ -12612,17 +14875,17 @@
  
  #: src/dialogs/gradient-editor-dialog.xml:127(para)
  msgid ""
@@ -13811,7 +13945,7 @@
  "included automatically. If <quote>Instant update</quote> is checked, the "
  "display is updated immediately after any slider movement; if it is "
  "unchecked, updates only occur when you release the mouse button."
-@@ -12630,12 +14845,12 @@
+@@ -12630,12 +14893,12 @@
  
  #: src/dialogs/gradient-editor-dialog.xml:147(para)
  msgid ""
@@ -13830,7 +13964,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-editor-dialog.xml:160(term)
-@@ -12665,8 +14880,8 @@
+@@ -12665,8 +14928,8 @@
  
  #: src/dialogs/gradient-editor-dialog.xml:217(para)
  msgid ""
@@ -13841,7 +13975,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-editor-dialog.xml:238(para)
-@@ -12683,8 +14898,8 @@
+@@ -12683,8 +14946,8 @@
  msgid ""
  "You can access the Gradient Editor menu either by right-clicking on the "
  "gradient display, or by choosing the top item in the dialog's tab menu. The "
@@ -13852,7 +13986,7 @@
  "This editor works only with custom gradients or a copy of a system gradient."
  msgstr ""
  
-@@ -12751,8 +14966,8 @@
+@@ -12751,8 +15014,8 @@
  
  #: src/dialogs/gradient-editor-dialog.xml:330(para)
  msgid ""
@@ -13863,7 +13997,7 @@
  "corresponding Left [Right] Color Type."
  msgstr ""
  
-@@ -12784,8 +14999,8 @@
+@@ -12784,8 +15047,8 @@
  
  #: src/dialogs/gradient-editor-dialog.xml:363(para)
  msgid ""
@@ -13874,7 +14008,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-editor-dialog.xml:370(term)
-@@ -12805,9 +15020,9 @@
+@@ -12805,9 +15068,9 @@
  
  #: src/dialogs/gradient-editor-dialog.xml:383(para)
  msgid ""
@@ -13887,7 +14021,7 @@
  "endpoint."
  msgstr ""
  
-@@ -12852,9 +15067,9 @@
+@@ -12852,9 +15115,9 @@
  
  #: src/dialogs/gradient-editor-dialog.xml:436(para)
  msgid ""
@@ -13900,7 +14034,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-editor-dialog.xml:444(term)
-@@ -12952,8 +15167,8 @@
+@@ -12952,8 +15215,8 @@
  
  #: src/dialogs/gradient-editor-dialog.xml:557(para)
  msgid ""
@@ -13911,7 +14045,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-editor-dialog.xml:565(term)
-@@ -13003,8 +15218,8 @@
+@@ -13003,8 +15266,8 @@
  
  #: src/dialogs/gradient-editor-dialog.xml:611(para)
  msgid ""
@@ -13922,7 +14056,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-editor-dialog.xml:620(title)
-@@ -13012,7 +15227,8 @@
+@@ -13012,7 +15275,8 @@
  msgstr ""
  
  #: src/dialogs/gradient-editor-dialog.xml:621(para)
@@ -13932,7 +14066,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-editor-dialog.xml:626(term)
-@@ -13043,8 +15259,8 @@
+@@ -13043,8 +15307,8 @@
  #: src/dialogs/gradient-editor-dialog.xml:650(para)
  msgid ""
  "When enabled, the gradient editor will automatically load the currently "
@@ -13943,7 +14077,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-editor-dialog.xml:659(para)
-@@ -13075,9 +15291,9 @@
+@@ -13075,9 +15339,9 @@
  
  #: src/dialogs/gradient-editor-dialog.xml:682(para)
  msgid ""
@@ -13956,7 +14090,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-editor-dialog.xml:706(para)
-@@ -13100,8 +15316,8 @@
+@@ -13100,8 +15364,8 @@
  #: src/dialogs/gradient-editor-dialog.xml:730(para)
  msgid ""
  "In the context menu you get by right-clicking in the gradient, set "
@@ -13967,7 +14101,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-editor-dialog.xml:737(title)
-@@ -13119,7 +15335,8 @@
+@@ -13119,7 +15383,8 @@
  "functions for segment</guilabel> to achieve various effects."
  msgstr ""
  
@@ -13977,7 +14111,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/gradient-dialog.xml:29(None)
  #, fuzzy
-@@ -13145,21 +15362,21 @@
+@@ -13145,21 +15410,21 @@
  msgid ""
  "The <quote>Gradients</quote> dialog offers a gradient palette which is used "
  "to select a gradient &mdash; a set of colors arranged in a linear scale "
@@ -14010,7 +14144,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-dialog.xml:54(para)
-@@ -13184,28 +15401,28 @@
+@@ -13184,28 +15449,28 @@
  #: src/dialogs/gradient-dialog.xml:72(para)
  msgid ""
  "<guilabel>FG to Transparent</guilabel>: only uses one color (the Foreground "
@@ -14052,7 +14186,7 @@
  msgstr ""
  "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  "flik</guimenu><guimenuitem>Gradienter</guimenuitem></menuchoice>."
-@@ -13214,15 +15431,15 @@
+@@ -13214,15 +15479,15 @@
  msgid ""
  "from the Toolbox, by clicking on the current gradient in the <link "
  "linkend=\"gimp-toolbox-indicator-area\">Brush/Pattern/Gradient area</link> "
@@ -14072,7 +14206,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-dialog.xml:135(para)
-@@ -13231,8 +15448,7 @@
+@@ -13231,8 +15496,7 @@
  "linkend=\"gimp-dockable-menu\">detached windows</link> which exists only if "
  "at least one dialog remains open. In this case, you can raise the "
  "<quote>Gradients</quote> dialog from the main menu: "
@@ -14082,7 +14216,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-dialog.xml:148(title)
-@@ -13243,33 +15459,33 @@
+@@ -13243,33 +15507,33 @@
  #: src/dialogs/gradient-dialog.xml:149(para)
  msgid ""
  "The most basic, and most commonly used, operation with the dialog is simply "
@@ -14130,7 +14264,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-dialog.xml:181(para)
-@@ -13301,13 +15517,13 @@
+@@ -13301,13 +15565,13 @@
  #: src/dialogs/gradient-dialog.xml:228(para)
  msgid ""
  "Gradients that you create are automatically saved in the "
@@ -14151,7 +14285,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-dialog.xml:250(phrase)
-@@ -13326,8 +15542,8 @@
+@@ -13326,8 +15590,8 @@
  
  #: src/dialogs/gradient-dialog.xml:273(para)
  msgid ""
@@ -14162,7 +14296,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-dialog.xml:288(phrase)
-@@ -13369,14 +15585,14 @@
+@@ -13369,14 +15633,14 @@
  
  #: src/dialogs/gradient-dialog.xml:325(para)
  msgid ""
@@ -14181,7 +14315,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-dialog.xml:341(term)
-@@ -13403,18 +15619,18 @@
+@@ -13403,18 +15667,18 @@
  msgid ""
  "The CSS (Cascading Style Sheets) language is used to format the display of "
  "HTML and XML files, for instance background color, background gradient, or "
@@ -14208,7 +14342,7 @@
  msgstr ""
  
  #: src/dialogs/gradient-dialog.xml:374(title)
-@@ -13436,9 +15652,11 @@
+@@ -13436,9 +15700,11 @@
  "linkend=\"gimp-tagging\"/>."
  msgstr ""
  
@@ -14222,7 +14356,7 @@
  #, fuzzy
  msgid ""
  "@@image: 'images/dialogs/fonts-dialog.png'; "
-@@ -13446,7 +15664,8 @@
+@@ -13446,7 +15712,8 @@
  msgstr ""
  "@@image: 'images/dialogs/fonts-dialog.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -14232,7 +14366,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/fonts-dialog.xml:116(None)
  #, fuzzy
-@@ -13481,30 +15700,31 @@
+@@ -13481,30 +15748,31 @@
  #: src/dialogs/fonts-dialog.xml:49(para)
  #, fuzzy
  msgid ""
@@ -14278,7 +14412,7 @@
  msgstr ""
  
  #: src/dialogs/fonts-dialog.xml:85(para)
-@@ -13513,8 +15733,7 @@
+@@ -13513,8 +15781,7 @@
  "linkend=\"gimp-dockable-menu\">detached windows</link> which exists only if "
  "at least one dialog remains open. In this case, you can raise the "
  "<quote>Fonts</quote> dialog from the main menu: "
@@ -14288,7 +14422,7 @@
  msgstr ""
  
  #: src/dialogs/fonts-dialog.xml:98(title)
-@@ -13527,7 +15746,8 @@
+@@ -13527,7 +15794,8 @@
  "font will then be used by the Text tool. If instead of clicking and "
  "releasing, you hold down the left mouse button with the pointer positioned "
  "over the font example (<quote>Aa</quote>), a window showing a larger text "
@@ -14298,7 +14432,7 @@
  msgstr ""
  
  #: src/dialogs/fonts-dialog.xml:119(para)
-@@ -13541,11 +15761,11 @@
+@@ -13541,11 +15809,11 @@
  #: src/dialogs/fonts-dialog.xml:139(para)
  msgid ""
  "In the Tab menu for the Fonts dialog, you can choose between "
@@ -14315,7 +14449,7 @@
  msgstr ""
  
  #: src/dialogs/fonts-dialog.xml:166(phrase)
-@@ -13554,12 +15774,12 @@
+@@ -13554,12 +15822,12 @@
  
  #: src/dialogs/fonts-dialog.xml:169(para)
  msgid ""
@@ -14332,7 +14466,7 @@
  msgstr ""
  
  #: src/dialogs/fonts-dialog.xml:179(para)
-@@ -13627,17 +15847,17 @@
+@@ -13627,17 +15895,17 @@
  
  #: src/dialogs/file-xpm-export.xml:21(para)
  msgid ""
@@ -14356,7 +14490,7 @@
  msgstr ""
  
  #: src/dialogs/file-xmc-export.xml:5(title)
-@@ -13678,8 +15898,8 @@
+@@ -13678,8 +15946,8 @@
  #: src/dialogs/file-xmc-export.xml:49(para)
  #: src/dialogs/file-xbm-export.xml:88(para)
  msgid ""
@@ -14367,7 +14501,7 @@
  msgstr ""
  
  #: src/dialogs/file-xmc-export.xml:56(term)
-@@ -13726,8 +15946,8 @@
+@@ -13726,8 +15994,8 @@
  
  #: src/dialogs/file-xmc-export.xml:85(para)
  msgid ""
@@ -14378,7 +14512,7 @@
  msgstr ""
  
  #: src/dialogs/file-xmc-export.xml:92(term)
-@@ -13777,7 +15997,8 @@
+@@ -13777,7 +16045,8 @@
  msgid "Enter an optional comment here."
  msgstr ""
  
@@ -14388,7 +14522,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-xbm-export.xml:23(None)
  #, fuzzy
-@@ -13879,7 +16100,8 @@
+@@ -13879,7 +16148,8 @@
  "image. The name with suffix will be used to write the mask file."
  msgstr ""
  
@@ -14398,7 +14532,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-webp-export.xml:25(None)
  #, fuzzy
-@@ -13918,11 +16140,11 @@
+@@ -13918,11 +16188,11 @@
  #: src/dialogs/file-webp-export.xml:42(para)
  msgid ""
  "Choices are: <guilabel>Default</guilabel>, <guilabel>Picture</guilabel> for "
@@ -14415,7 +14549,7 @@
  msgstr ""
  
  #: src/dialogs/file-webp-export.xml:56(para)
-@@ -13961,8 +16183,8 @@
+@@ -13961,8 +16231,8 @@
  "When checked, a sharper and more accurate RGB to YUV conversion method is "
  "used to export the image. This can better preserve fine details like thin "
  "lines in the final image. Setting this option can increase the export time "
@@ -14426,7 +14560,7 @@
  msgstr ""
  
  #: src/dialogs/file-webp-export.xml:92(term)
-@@ -14002,9 +16224,9 @@
+@@ -14002,9 +16272,9 @@
  #.     </figure>
  #: src/dialogs/file-tim-export.xml:30(para)
  msgid ""
@@ -14439,7 +14573,7 @@
  msgstr ""
  
  #: src/dialogs/file-tim-export.xml:43(term)
-@@ -14081,7 +16303,8 @@
+@@ -14081,7 +16351,8 @@
  "is chosen."
  msgstr ""
  
@@ -14449,7 +14583,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-tiff-export.xml:25(None)
  #, fuzzy
-@@ -14130,8 +16353,8 @@
+@@ -14130,8 +16401,8 @@
  
  #: src/dialogs/file-tiff-export.xml:55(para)
  msgid ""
@@ -14460,7 +14594,7 @@
  "information at <xref linkend=\"bibliography-online-wkpd-lzw\"/>."
  msgstr ""
  
-@@ -14148,8 +16371,8 @@
+@@ -14148,8 +16419,8 @@
  
  #: src/dialogs/file-tiff-export.xml:72(para)
  msgid ""
@@ -14471,7 +14605,7 @@
  msgstr ""
  
  #: src/dialogs/file-tiff-export.xml:80(term)
-@@ -14160,9 +16383,10 @@
+@@ -14160,9 +16431,10 @@
  
  #: src/dialogs/file-tiff-export.xml:82(para)
  msgid ""
@@ -14485,7 +14619,7 @@
  msgstr ""
  
  #: src/dialogs/file-tiff-export.xml:91(term)
-@@ -14194,11 +16418,11 @@
+@@ -14194,11 +16466,11 @@
  
  #: src/dialogs/file-tiff-export.xml:111(para)
  msgid ""
@@ -14502,7 +14636,7 @@
  msgstr ""
  
  #: src/dialogs/file-tiff-export.xml:131(term)
-@@ -14270,7 +16494,8 @@
+@@ -14270,7 +16542,8 @@
  "comment can be entered in the text box below this option."
  msgstr ""
  
@@ -14512,7 +14646,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-tga-export.xml:23(None)
  #, fuzzy
-@@ -14297,9 +16522,9 @@
+@@ -14297,9 +16570,9 @@
  
  #: src/dialogs/file-tga-export.xml:28(para)
  msgid ""
@@ -14525,7 +14659,7 @@
  msgstr ""
  
  #: src/dialogs/file-tga-export.xml:40(term)
-@@ -14310,9 +16535,9 @@
+@@ -14310,9 +16583,9 @@
  
  #: src/dialogs/file-tga-export.xml:42(para)
  msgid ""
@@ -14538,7 +14672,7 @@
  msgstr ""
  
  #: src/dialogs/file-tga-export.xml:50(term)
-@@ -14322,8 +16547,8 @@
+@@ -14322,8 +16595,8 @@
  #: src/dialogs/file-tga-export.xml:52(para)
  msgid ""
  "This setting allows you to choose what to use as origin of the image. This "
@@ -14549,7 +14683,7 @@
  msgstr ""
  
  #: src/dialogs/file-tga-export.xml:59(term)
-@@ -14332,8 +16557,8 @@
+@@ -14332,8 +16605,8 @@
  
  #: src/dialogs/file-tga-export.xml:61(para)
  msgid ""
@@ -14560,7 +14694,7 @@
  msgstr ""
  
  #: src/dialogs/file-tga-export.xml:68(term)
-@@ -14346,7 +16571,8 @@
+@@ -14346,7 +16619,8 @@
  "going down."
  msgstr ""
  
@@ -14570,7 +14704,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-svg-export.xml:23(None)
  #, fuzzy
-@@ -14415,7 +16641,8 @@
+@@ -14415,7 +16689,8 @@
  msgid "All raster layers will be ignored when exporting."
  msgstr ""
  
@@ -14580,7 +14714,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-sunras-export.xml:43(None)
  #, fuzzy
-@@ -14482,7 +16709,8 @@
+@@ -14482,7 +16757,8 @@
  "produce smaller files."
  msgstr ""
  
@@ -14590,7 +14724,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-sgi-export.xml:23(None)
  #, fuzzy
-@@ -14568,13 +16796,14 @@
+@@ -14568,13 +16844,14 @@
  msgid ""
  "The <ulink url=\"https://en.wikipedia.org/wiki/RGBE_image_format\">RGBE or "
  "Radiance HDR</ulink> image format allows you to export as a <ulink "
@@ -14612,7 +14746,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-raw-export.xml:25(None)
  #, fuzzy
-@@ -14624,7 +16853,8 @@
+@@ -14624,7 +16901,8 @@
  msgstr "Navigering"
  
  #: src/dialogs/file-raw-export.xml:47(para)
@@ -14622,7 +14756,7 @@
  msgstr ""
  
  #: src/dialogs/file-raw-export.xml:53(term)
-@@ -14700,7 +16930,8 @@
+@@ -14700,7 +16978,8 @@
  "dialog."
  msgstr ""
  
@@ -14632,7 +14766,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-psd-export.xml:48(None)
  #, fuzzy
-@@ -14736,9 +16967,9 @@
+@@ -14736,9 +17015,9 @@
  
  #: src/dialogs/file-psd-export.xml:24(para)
  msgid ""
@@ -14645,7 +14779,7 @@
  msgstr ""
  
  #: src/dialogs/file-psd-export.xml:29(para)
-@@ -14748,8 +16979,8 @@
+@@ -14748,8 +17027,8 @@
  "Photoshop. For many blending modes, the <link linkend=\"gimp-concepts-layer-"
  "modes-legacy\">legacy layer modes</link> are closer to Photoshop's "
  "equivalents. However, legacy layer modes do not support setting the <link "
@@ -14656,7 +14790,7 @@
  "mode. There it is called <quote>Blend Clipped Layers as Group</quote>. If "
  "you want to support that, you should not use legacy layer modes."
  msgstr ""
-@@ -14759,7 +16990,8 @@
+@@ -14759,7 +17038,8 @@
  msgid "The Photoshop image Export dialog"
  msgstr "Dialogrutan Bilder"
  
@@ -14666,7 +14800,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-ps-export.xml:32(None)
  #, fuzzy
-@@ -14783,8 +17015,8 @@
+@@ -14783,8 +17063,8 @@
  msgid ""
  "<quote>PostScript</quote>, is a page description language, most commonly "
  "used in electronic publishing and desktop publishing. For more information "
@@ -14677,7 +14811,7 @@
  msgstr ""
  
  #: src/dialogs/file-ps-export.xml:23(para)
-@@ -14798,7 +17030,8 @@
+@@ -14798,7 +17078,8 @@
  msgid "The PS Export dialog"
  msgstr "Dialogrutan Bilder"
  
@@ -14687,7 +14821,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-pnm-export.xml:55(None)
  #, fuzzy
-@@ -14866,9 +17099,9 @@
+@@ -14866,9 +17147,9 @@
  #: src/dialogs/file-pnm-export.xml:60(para)
  msgid ""
  "This export dialog allows you to export your image as one of the so-called "
@@ -14700,7 +14834,7 @@
  msgstr ""
  
  #: src/dialogs/file-pnm-export.xml:67(para)
-@@ -14916,7 +17149,8 @@
+@@ -14916,7 +17197,8 @@
  msgstr ""
  
  #: src/dialogs/file-pnm-export.xml:104(para)
@@ -14710,7 +14844,7 @@
  msgstr ""
  
  #: src/dialogs/file-pnm-export.xml:111(term)
-@@ -14935,11 +17169,12 @@
+@@ -14935,11 +17217,12 @@
  msgid ""
  "This setting allows you to choose whether the image should be stored as "
  "<guilabel>ASCII</guilabel> or as <guilabel>RAW</guilabel> data. The former "
@@ -14728,7 +14862,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-png-export.xml:27(None)
  #, fuzzy
-@@ -14976,19 +17211,19 @@
+@@ -14976,19 +17259,19 @@
  
  #: src/dialogs/file-png-export.xml:39(para)
  msgid ""
@@ -14755,7 +14889,7 @@
  msgstr ""
  
  #: src/dialogs/file-png-export.xml:66(term)
-@@ -15012,8 +17247,8 @@
+@@ -15012,8 +17295,8 @@
  #: src/dialogs/file-gif-export.xml:60(para)
  msgid ""
  "Checking interlace allows an image on a web page to be progressively "
@@ -14766,7 +14900,7 @@
  "interlace is of less use today with our faster connection speeds."
  msgstr ""
  
-@@ -15045,10 +17280,11 @@
+@@ -15045,10 +17328,11 @@
  #: src/dialogs/file-png-export.xml:120(para)
  msgid ""
  "PNG supports an offset value called the <quote>oFFs chunk</quote>, which "
@@ -14782,7 +14916,7 @@
  msgstr ""
  
  #: src/dialogs/file-png-export.xml:133(term)
-@@ -15085,8 +17321,8 @@
+@@ -15085,8 +17369,8 @@
  
  #: src/dialogs/file-png-export.xml:158(para)
  msgid ""
@@ -14793,7 +14927,7 @@
  msgstr ""
  
  #: src/dialogs/file-pix-export.xml:5(title)
-@@ -15102,8 +17338,8 @@
+@@ -15102,8 +17386,8 @@
  #: src/dialogs/file-pix-export.xml:18(para)
  msgid ""
  "You can export your image in Alias pix format when you choose the "
@@ -14804,7 +14938,7 @@
  msgstr ""
  
  #: src/dialogs/file-pfm-export.xml:5(title)
-@@ -15118,9 +17354,9 @@
+@@ -15118,9 +17402,9 @@
  
  #: src/dialogs/file-pfm-export.xml:18(para)
  msgid ""
@@ -14817,7 +14951,7 @@
  msgstr ""
  
  #: src/dialogs/file-pfm-export.xml:23(para)
-@@ -15130,7 +17366,8 @@
+@@ -15130,7 +17414,8 @@
  "values for each pixel."
  msgstr ""
  
@@ -14827,7 +14961,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-pdf-export.xml:22(None)
  #, fuzzy
-@@ -15153,9 +17390,9 @@
+@@ -15153,9 +17438,9 @@
  
  #: src/dialogs/file-pdf-export.xml:27(para)
  msgid ""
@@ -14840,7 +14974,7 @@
  msgstr ""
  
  #: src/dialogs/file-pdf-export.xml:39(term)
-@@ -15166,8 +17403,8 @@
+@@ -15166,8 +17451,8 @@
  
  #: src/dialogs/file-pdf-export.xml:41(para)
  msgid ""
@@ -14851,7 +14985,7 @@
  msgstr ""
  
  #: src/dialogs/file-pdf-export.xml:49(term)
-@@ -15198,8 +17435,8 @@
+@@ -15198,8 +17483,8 @@
  
  #: src/dialogs/file-pdf-export.xml:70(para)
  msgid ""
@@ -14862,7 +14996,7 @@
  msgstr ""
  
  #: src/dialogs/file-pdf-export.xml:77(term)
-@@ -15219,7 +17456,8 @@
+@@ -15219,7 +17504,8 @@
  #: src/dialogs/file-pdf-export.xml:88(para)
  msgid ""
  "When checked, layers that have visibility turned off, or where the opacity "
@@ -14872,7 +15006,7 @@
  msgstr ""
  
  #: src/dialogs/file-pdf-export.xml:96(term)
-@@ -15228,8 +17466,8 @@
+@@ -15228,8 +17514,8 @@
  
  #: src/dialogs/file-pdf-export.xml:98(para)
  msgid ""
@@ -14883,7 +15017,7 @@
  msgstr ""
  
  #: src/dialogs/file-pdf-export.xml:105(term)
-@@ -15241,8 +17479,8 @@
+@@ -15241,8 +17527,8 @@
  "When checked, text layers will be converted to raster graphics instead of "
  "including it as actual text. This can be useful if the font used for the "
  "text cannot be found by the PDF exporter and thus not included in the PDF. "
@@ -14894,7 +15028,7 @@
  msgstr ""
  
  #: src/dialogs/file-pcx-export.xml:5(title)
-@@ -15257,12 +17495,13 @@
+@@ -15257,12 +17543,13 @@
  
  #: src/dialogs/file-pcx-export.xml:18(para)
  msgid ""
@@ -14914,7 +15048,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-pat-export.xml:23(None)
  #, fuzzy
-@@ -15291,9 +17530,9 @@
+@@ -15291,9 +17578,9 @@
  
  #: src/dialogs/file-pat-export.xml:28(para)
  msgid ""
@@ -14927,7 +15061,7 @@
  msgstr ""
  
  #: src/dialogs/file-pat-export.xml:40(term)
-@@ -15327,13 +17566,14 @@
+@@ -15327,13 +17614,14 @@
  
  #: src/dialogs/file-ora-export.xml:21(para)
  msgid ""
@@ -14949,7 +15083,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-mng-export.xml:25(None)
  #, fuzzy
-@@ -15370,7 +17610,8 @@
+@@ -15370,7 +17658,8 @@
  "url=\"https://en.wikipedia.org/wiki/Multiple-image_Network_Graphics\"/>."
  msgstr ""
  
@@ -14959,7 +15093,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-jpegxl-export.xml:42(None)
  #, fuzzy
-@@ -15408,9 +17649,9 @@
+@@ -15408,9 +17697,9 @@
  
  #: src/dialogs/file-jpegxl-export.xml:31(para)
  msgid ""
@@ -14972,7 +15106,7 @@
  msgstr ""
  
  #: src/dialogs/file-jpegxl-export.xml:38(title)
-@@ -15432,8 +17673,8 @@
+@@ -15432,8 +17721,8 @@
  
  #: src/dialogs/file-jpegxl-export.xml:68(para)
  msgid ""
@@ -14983,7 +15117,7 @@
  "value of 1.0 it is visually almost the same as lossless."
  msgstr ""
  
-@@ -15444,8 +17685,8 @@
+@@ -15444,8 +17733,8 @@
  #: src/dialogs/file-jpegxl-export.xml:79(para)
  msgid ""
  "This setting determines how much effort the encoder will put into reaching "
@@ -14994,7 +15128,7 @@
  msgstr ""
  
  #: src/dialogs/file-jpegxl-export.xml:84(para)
-@@ -15462,7 +17703,8 @@
+@@ -15462,7 +17751,8 @@
  "color channel."
  msgstr ""
  
@@ -15004,7 +15138,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-jpeg-export.xml:47(None)
  #, fuzzy
-@@ -15489,8 +17731,8 @@
+@@ -15489,8 +17779,8 @@
  #: src/dialogs/file-jpeg-export.xml:27(para)
  msgid ""
  "JPEG files usually have the extension .jpg or .jpeg. It is a very widely "
@@ -15015,7 +15149,7 @@
  "animation or multiple layers."
  msgstr ""
  
-@@ -15498,8 +17740,8 @@
+@@ -15498,8 +17788,8 @@
  msgid ""
  "In the past, the jpeg format was considered the best choice when the file "
  "size was a concern due to its good compression. However, nowadays there are "
@@ -15026,7 +15160,7 @@
  "export\">HEIF</link>, <link linkend=\"file-jpegxl-export\">JPEG xl</link> "
  "and <link linkend=\"file-webp-export\">WebP</link>."
  msgstr ""
-@@ -15511,15 +17753,15 @@
+@@ -15511,15 +17801,15 @@
  
  #: src/dialogs/file-jpeg-export.xml:51(para)
  msgid ""
@@ -15046,7 +15180,7 @@
  "certain amount of loss of quality. For this reason, it is generally not a "
  "good idea to save jpeg images after altering them again and again, because "
  "each time you will loose a little more detail."
-@@ -15527,8 +17769,8 @@
+@@ -15527,8 +17817,8 @@
  
  #: src/dialogs/file-jpeg-export.xml:72(para)
  msgid ""
@@ -15057,7 +15191,7 @@
  "produces excellent results, but in many cases it is possible to set the "
  "quality substantially lower without noticeably degrading the image. You can "
  "test the effect of different quality settings by checking <guilabel>Show "
-@@ -15538,8 +17780,8 @@
+@@ -15538,8 +17828,8 @@
  #: src/dialogs/file-jpeg-export.xml:83(para)
  msgid ""
  "Please note, that the numbers for the JPEG quality level have a different "
@@ -15068,7 +15202,7 @@
  "different application."
  msgstr ""
  
-@@ -15550,8 +17792,8 @@
+@@ -15550,8 +17840,8 @@
  #: src/dialogs/file-jpeg-export.xml:98(para)
  msgid ""
  "If a particular quality setting (or <quote>quantization table</quote>) was "
@@ -15079,7 +15213,7 @@
  msgstr ""
  
  #: src/dialogs/file-jpeg-export.xml:104(para)
-@@ -15569,7 +17811,8 @@
+@@ -15569,7 +17859,8 @@
  "original image</quote> will be available but not enabled. This ensures that "
  "you always get at least the minimum quality specified in your defaults. If "
  "you did not make major changes to the image and you want to save it using "
@@ -15089,7 +15223,7 @@
  msgstr ""
  
  #: src/dialogs/file-jpeg-export.xml:125(term)
-@@ -15579,15 +17822,16 @@
+@@ -15579,15 +17870,16 @@
  #: src/dialogs/file-jpeg-export.xml:127(para)
  msgid ""
  "Checking this option causes each change in quality (or any other JPEG "
@@ -15110,7 +15244,7 @@
  "depending on the amount of metadata that was added to your image."
  msgstr ""
  
-@@ -15620,9 +17864,9 @@
+@@ -15620,9 +17912,9 @@
  
  #: src/dialogs/file-jpeg-export.xml:172(para)
  msgid ""
@@ -15123,7 +15257,7 @@
  msgstr ""
  
  #: src/dialogs/file-jpeg-export.xml:185(term)
-@@ -15633,8 +17877,8 @@
+@@ -15633,8 +17925,8 @@
  msgid ""
  "<emphasis>Arithmetic encoding</emphasis> is a form of entropy encoding (a "
  "lossless data compression scheme) that can be used in exporting as JPEG. "
@@ -15134,7 +15268,7 @@
  msgstr ""
  
  #: src/dialogs/file-jpeg-export.xml:197(term)
-@@ -15644,8 +17888,8 @@
+@@ -15644,8 +17936,8 @@
  #: src/dialogs/file-jpeg-export.xml:199(para)
  msgid ""
  "If you enable this option, the optimization of entropy encoding parameters "
@@ -15145,7 +15279,7 @@
  msgstr ""
  
  #: src/dialogs/file-jpeg-export.xml:207(term)
-@@ -15698,10 +17942,10 @@
+@@ -15698,10 +17990,10 @@
  #: src/dialogs/file-jpeg-export.xml:251(para)
  msgid ""
  "This is the standard subsampling, which usually provides a good ratio "
@@ -15160,7 +15294,7 @@
  msgstr ""
  
  #: src/dialogs/file-jpeg-export.xml:263(term)
-@@ -15729,8 +17973,8 @@
+@@ -15729,8 +18021,8 @@
  
  #: src/dialogs/file-jpeg-export.xml:286(para)
  msgid ""
@@ -15171,7 +15305,7 @@
  "choices are:"
  msgstr ""
  
-@@ -15766,7 +18010,8 @@
+@@ -15766,7 +18058,8 @@
  "while the integer methods should give the same results everywhere."
  msgstr ""
  
@@ -15181,7 +15315,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-jp2-export.xml:39(None)
  #, fuzzy
-@@ -15794,12 +18039,12 @@
+@@ -15794,12 +18087,12 @@
  
  #: src/dialogs/file-jp2-export.xml:20(para)
  msgid ""
@@ -15200,7 +15334,7 @@
  msgstr ""
  
  #: src/dialogs/file-jp2-export.xml:29(para)
-@@ -15836,7 +18081,8 @@
+@@ -15836,7 +18129,8 @@
  "Preferences</link>."
  msgstr ""
  
@@ -15210,7 +15344,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-j2k-export.xml:33(None)
  #, fuzzy
-@@ -15862,10 +18108,10 @@
+@@ -15862,10 +18156,10 @@
  
  #: src/dialogs/file-j2k-export.xml:20(para)
  msgid ""
@@ -15225,7 +15359,7 @@
  "JPEG 2000 image inside a HEIF container."
  msgstr ""
  
-@@ -15874,7 +18120,8 @@
+@@ -15874,7 +18168,8 @@
  msgid "The JPEG 2000 codestream Export dialog"
  msgstr "Dialogrutan Bilder"
  
@@ -15235,7 +15369,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-ico-export.xml:22(None)
  #, fuzzy
-@@ -15900,8 +18147,8 @@
+@@ -15900,8 +18195,8 @@
  
  #: src/dialogs/file-ico-export.xml:27(para)
  msgid ""
@@ -15246,7 +15380,7 @@
  "supports multiple icon sizes and color depths."
  msgstr ""
  
-@@ -16001,7 +18248,8 @@
+@@ -16001,7 +18296,8 @@
  "all programs support reading this type of icon."
  msgstr ""
  
@@ -15256,7 +15390,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-icns-export.xml:22(None)
  #, fuzzy
-@@ -16033,27 +18281,29 @@
+@@ -16033,27 +18329,29 @@
  
  #: src/dialogs/file-icns-export.xml:27(para)
  msgid ""
@@ -15296,7 +15430,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-html-table-export.xml:25(None)
  #, fuzzy
-@@ -16086,17 +18336,17 @@
+@@ -16086,17 +18384,17 @@
  
  #: src/dialogs/file-html-table-export.xml:30(para)
  msgid ""
@@ -15321,7 +15455,7 @@
  msgstr ""
  
  #: src/dialogs/file-html-table-export.xml:42(para)
-@@ -16142,9 +18392,9 @@
+@@ -16142,9 +18440,9 @@
  
  #: src/dialogs/file-html-table-export.xml:88(para)
  msgid ""
@@ -15334,7 +15468,7 @@
  msgstr ""
  
  #: src/dialogs/file-html-table-export.xml:96(term)
-@@ -16213,7 +18463,8 @@
+@@ -16213,7 +18511,8 @@
  msgid "The amount of cell spacing."
  msgstr ""
  
@@ -15344,7 +15478,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-heif-hej2-export.xml:34(None)
  #, fuzzy
-@@ -16240,11 +18491,12 @@
+@@ -16240,11 +18539,12 @@
  
  #: src/dialogs/file-heif-hej2-export.xml:20(para)
  msgid ""
@@ -15362,7 +15496,7 @@
  msgstr ""
  
  #: src/dialogs/file-heif-hej2-export.xml:30(title)
-@@ -16252,7 +18504,8 @@
+@@ -16252,7 +18552,8 @@
  msgid "The HEJ2 Export dialog"
  msgstr "Dialogrutan Bilder"
  
@@ -15372,7 +15506,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-heif-export.xml:31(None)
  #, fuzzy
-@@ -16287,18 +18540,19 @@
+@@ -16287,18 +18588,19 @@
  #: src/dialogs/file-heif-export.xml:22(para)
  #, fuzzy
  msgid ""
@@ -15398,7 +15532,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-heif-av1-export.xml:34(None)
  #, fuzzy
-@@ -16335,11 +18589,11 @@
+@@ -16335,11 +18637,11 @@
  #: src/dialogs/file-heif-av1-export.xml:25(para)
  #, fuzzy
  msgid ""
@@ -15415,7 +15549,7 @@
  
  #: src/dialogs/file-heif-av1-export.xml:30(title)
  #, fuzzy
-@@ -16383,12 +18637,13 @@
+@@ -16383,12 +18685,13 @@
  
  #: src/dialogs/file-gih-export.xml:18(para)
  msgid ""
@@ -15435,7 +15569,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-gif-export.xml:29(None)
  #, fuzzy
-@@ -16422,8 +18677,8 @@
+@@ -16422,8 +18725,8 @@
  #: src/dialogs/file-gif-export.xml:34(para)
  msgid ""
  "The GIF file format does not support some basic image properties such as "
@@ -15446,7 +15580,7 @@
  msgstr ""
  
  #: src/dialogs/file-gif-export.xml:39(para)
-@@ -16549,8 +18804,8 @@
+@@ -16549,8 +18852,8 @@
  
  #: src/dialogs/file-gif-export.xml:180(para)
  msgid ""
@@ -15457,7 +15591,7 @@
  msgstr ""
  
  #: src/dialogs/file-gif-export.xml:187(term)
-@@ -16577,12 +18832,13 @@
+@@ -16577,12 +18880,13 @@
  
  #: src/dialogs/file-gbr-export.xml:18(para)
  msgid ""
@@ -15477,7 +15611,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-fli-export.xml:23(None)
  #, fuzzy
-@@ -16647,11 +18903,11 @@
+@@ -16647,11 +18951,11 @@
  
  #: src/dialogs/file-fits-export.xml:21(para)
  msgid ""
@@ -15494,7 +15628,7 @@
  msgstr ""
  
  #: src/dialogs/file-farbfeld-export.xml:5(title)
-@@ -16693,14 +18949,15 @@
+@@ -16693,14 +18997,15 @@
  #: src/dialogs/file-exr-export.xml:21(para)
  msgid ""
  "The <ulink url=\"https://en.wikipedia.org/wiki/OpenEXR\">OpenEXR</ulink> "
@@ -15518,7 +15652,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-eps-export.xml:35(None)
  #, fuzzy
-@@ -16723,16 +18980,18 @@
+@@ -16723,16 +19028,18 @@
  #: src/dialogs/file-eps-export.xml:17(para)
  msgid ""
  "EPS, or <quote>Encapsulated PostScript</quote>, is, as the name suggests, a "
@@ -15543,7 +15677,7 @@
  msgstr ""
  
  #: src/dialogs/file-eps-export.xml:31(title)
-@@ -16760,14 +19019,15 @@
+@@ -16760,14 +19067,15 @@
  
  #: src/dialogs/file-dicom-export.xml:25(para)
  msgid ""
@@ -15562,7 +15696,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-dds-export.xml:23(None)
  #, fuzzy
-@@ -16794,9 +19054,10 @@
+@@ -16794,9 +19102,10 @@
  
  #: src/dialogs/file-dds-export.xml:28(para)
  msgid ""
@@ -15576,7 +15710,7 @@
  msgstr ""
  
  #: src/dialogs/file-dds-export.xml:33(para)
-@@ -16830,8 +19091,8 @@
+@@ -16830,8 +19139,8 @@
  
  #: src/dialogs/file-dds-export.xml:69(para)
  msgid ""
@@ -15587,7 +15721,7 @@
  "opaque) is stored, taking away 1 bit of green."
  msgstr ""
  
-@@ -16893,9 +19154,9 @@
+@@ -16893,9 +19202,9 @@
  
  #: src/dialogs/file-dds-export.xml:126(para)
  msgid ""
@@ -15600,7 +15734,7 @@
  msgstr ""
  
  #: src/dialogs/file-dds-export.xml:134(term)
-@@ -16904,8 +19165,8 @@
+@@ -16904,8 +19213,8 @@
  
  #: src/dialogs/file-dds-export.xml:136(para)
  msgid ""
@@ -15611,7 +15745,7 @@
  "uncompressed source."
  msgstr ""
  
-@@ -16954,8 +19215,9 @@
+@@ -16954,8 +19263,9 @@
  
  #: src/dialogs/file-dds-export.xml:187(para)
  msgid ""
@@ -15623,7 +15757,7 @@
  msgstr ""
  
  #: src/dialogs/file-dds-export.xml:195(term)
-@@ -17097,8 +19359,8 @@
+@@ -17097,8 +19407,8 @@
  
  #: src/dialogs/file-dds-export.xml:324(para)
  msgid ""
@@ -15634,7 +15768,7 @@
  msgstr ""
  
  #: src/dialogs/file-dds-export.xml:329(para)
-@@ -17154,8 +19416,8 @@
+@@ -17154,8 +19464,8 @@
  #: src/dialogs/file-dds-export.xml:382(para)
  msgid ""
  "A Cube Map requires six layers that are all the same size, with or without "
@@ -15645,7 +15779,7 @@
  msgstr ""
  
  #: src/dialogs/file-dds-export.xml:387(para)
-@@ -17221,8 +19483,8 @@
+@@ -17221,8 +19531,8 @@
  #: src/dialogs/file-dds-export.xml:450(para)
  msgid ""
  "Mipmaps are reduced size versions of the same image where each mipmap is "
@@ -15656,7 +15790,7 @@
  msgstr ""
  
  #: src/dialogs/file-dds-export.xml:458(term)
-@@ -17311,7 +19573,8 @@
+@@ -17311,7 +19621,8 @@
  msgstr ""
  
  #: src/dialogs/file-dds-export.xml:536(para)
@@ -15666,7 +15800,7 @@
  msgstr ""
  
  #: src/dialogs/file-dds-export.xml:543(term)
-@@ -17331,8 +19594,8 @@
+@@ -17331,8 +19642,8 @@
  
  #: src/dialogs/file-dds-export.xml:556(para)
  msgid ""
@@ -15677,7 +15811,7 @@
  msgstr ""
  
  #: src/dialogs/file-dds-export.xml:564(term)
-@@ -17382,10 +19645,11 @@
+@@ -17382,10 +19693,11 @@
  
  #: src/dialogs/file-dds-export.xml:611(para)
  msgid ""
@@ -15693,7 +15827,7 @@
  msgstr ""
  
  #: src/dialogs/file-dds-export.xml:625(term)
-@@ -17481,7 +19745,8 @@
+@@ -17481,7 +19793,8 @@
  "channels."
  msgstr ""
  
@@ -15703,7 +15837,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-cur-export.xml:22(None)
  #, fuzzy
-@@ -17506,9 +19771,9 @@
+@@ -17506,9 +19819,9 @@
  
  #: src/dialogs/file-cur-export.xml:27(para)
  msgid ""
@@ -15716,7 +15850,7 @@
  msgstr ""
  
  #: src/dialogs/file-cur-export.xml:33(para)
-@@ -17530,7 +19795,8 @@
+@@ -17530,7 +19843,8 @@
  msgid "These values set the location of the hot spot for this cursor."
  msgstr ""
  
@@ -15726,7 +15860,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-csource-export.xml:25(None)
  #, fuzzy
-@@ -17645,7 +19911,8 @@
+@@ -17645,7 +19959,8 @@
  msgid "This slider allows you to set the opacity of the image data."
  msgstr "Denna knapp låter dig ta bort alla fel i loggen."
  
@@ -15736,7 +15870,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-colorxhtml-export.xml:25(None)
  #, fuzzy
-@@ -17680,9 +19947,9 @@
+@@ -17680,9 +19995,9 @@
  
  #: src/dialogs/file-colorxhtml-export.xml:37(para)
  msgid ""
@@ -15749,7 +15883,7 @@
  msgstr ""
  
  #: src/dialogs/file-colorxhtml-export.xml:55(term)
-@@ -17728,7 +19995,8 @@
+@@ -17728,7 +20043,8 @@
  #: src/dialogs/file-colorxhtml-export.xml:92(para)
  msgid ""
  "If checked, a separate css file will be written containing the styles used "
@@ -15759,7 +15893,7 @@
  msgstr ""
  
  #: src/dialogs/file-cel-export.xml:5(title)
-@@ -17743,13 +20011,15 @@
+@@ -17743,13 +20059,15 @@
  
  #: src/dialogs/file-cel-export.xml:18(para)
  msgid ""
@@ -15782,7 +15916,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-bmp-export.xml:23(None)
  #, fuzzy
-@@ -17776,8 +20046,8 @@
+@@ -17776,8 +20094,8 @@
  
  #: src/dialogs/file-bmp-export.xml:28(para)
  msgid ""
@@ -15793,7 +15927,7 @@
  msgstr ""
  
  #: src/dialogs/file-bmp-export.xml:39(term)
-@@ -17809,8 +20079,8 @@
+@@ -17809,8 +20127,8 @@
  
  #: src/dialogs/file-bmp-export.xml:62(para)
  msgid ""
@@ -15804,7 +15938,7 @@
  msgstr ""
  
  #: src/dialogs/file-bmp-export.xml:69(term)
-@@ -17857,8 +20127,8 @@
+@@ -17857,8 +20175,8 @@
  
  #: src/dialogs/file-bmp-export.xml:117(para)
  msgid ""
@@ -15815,7 +15949,7 @@
  msgstr ""
  
  #: src/dialogs/file-bmp-export.xml:124(term)
-@@ -17867,11 +20137,12 @@
+@@ -17867,11 +20185,12 @@
  
  #: src/dialogs/file-bmp-export.xml:128(para)
  msgid ""
@@ -15833,7 +15967,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-ani-export.xml:22(None)
  #, fuzzy
-@@ -17898,8 +20169,8 @@
+@@ -17898,8 +20217,8 @@
  
  #: src/dialogs/file-ani-export.xml:27(para)
  msgid ""
@@ -15844,7 +15978,7 @@
  "displaying animated cursors."
  msgstr ""
  
-@@ -17907,9 +20178,9 @@
+@@ -17907,9 +20226,9 @@
  msgid ""
  "It is closely related to the non-animated <link linkend=\"file-cur-"
  "export\">Microsoft Windows Cursor</link>. The export dialog shows all the "
@@ -15857,7 +15991,7 @@
  msgstr ""
  
  #: src/dialogs/file-ani-export.xml:47(term)
-@@ -17931,8 +20202,8 @@
+@@ -17931,8 +20250,8 @@
  
  #: src/dialogs/file-ani-export.xml:62(para)
  msgid ""
@@ -15868,7 +16002,7 @@
  msgstr ""
  
  #: src/dialogs/file-ani-export.xml:69(term)
-@@ -17947,7 +20218,8 @@
+@@ -17947,7 +20266,8 @@
  "133 ms."
  msgstr ""
  
@@ -15878,7 +16012,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/file-aa-export.xml:25(None)
  #, fuzzy
-@@ -18016,7 +20288,8 @@
+@@ -18016,7 +20336,8 @@
  msgid ""
  "This exports it as an html file in Netscape (a predecessor of Mozilla "
  "Firefox) format. This can be opened in your browser. Compared to "
@@ -15888,7 +16022,7 @@
  msgstr ""
  
  #: src/dialogs/file-aa-export.xml:83(term)
-@@ -18037,8 +20310,8 @@
+@@ -18037,8 +20358,8 @@
  msgid ""
  "This exports it in a format that can be used to show documentation on your "
  "screen from the command line, as supported by the Linux programs <ulink "
@@ -15899,7 +16033,7 @@
  msgstr ""
  
  #: src/dialogs/file-aa-export.xml:106(term)
-@@ -18117,8 +20390,8 @@
+@@ -18117,8 +20438,8 @@
  #: src/dialogs/export-file-formats.xml:18(para)
  msgid ""
  "Be aware that not all formats support all kinds of images. In particular "
@@ -15910,7 +16044,7 @@
  msgstr ""
  
  #: src/dialogs/export-file-formats.xml:25(title)
-@@ -18137,20 +20410,21 @@
+@@ -18137,20 +20458,21 @@
  
  #: src/dialogs/export-file-formats.xml:35(para)
  msgid ""
@@ -15939,7 +16073,7 @@
  msgstr ""
  
  #: src/dialogs/export-file-formats.xml:49(para)
-@@ -18162,8 +20436,8 @@
+@@ -18162,8 +20484,8 @@
  #: src/dialogs/export-file-formats.xml:53(para)
  msgid ""
  "The animation command specifies how the frame is combined with the previous "
@@ -15950,7 +16084,7 @@
  msgstr ""
  
  #: src/dialogs/export-file-formats.xml:60(term)
-@@ -18184,8 +20458,8 @@
+@@ -18184,8 +20506,8 @@
  #: src/dialogs/export-file-formats.xml:71(para)
  msgid ""
  "The <literal>(combine)</literal> command means that this layer (frame) will "
@@ -15961,7 +16095,7 @@
  "reduce the size of the animation and may improve playback speed for large "
  "size animations."
  msgstr ""
-@@ -18194,19 +20468,19 @@
+@@ -18194,19 +20516,19 @@
  msgid ""
  "You can use the <link linkend=\"plug-in-animationoptimize\">optimize (for "
  "GIF)</link> command to change your <literal>(replace)</literal> layers to "
@@ -15989,7 +16123,7 @@
  msgstr ""
  
  #: src/dialogs/export-file-formats.xml:98(para)
-@@ -18216,7 +20490,8 @@
+@@ -18216,7 +20538,8 @@
  "preview your animation."
  msgstr ""
  
@@ -15999,7 +16133,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/export-file-dialog.xml:23(None)
  #, fuzzy
-@@ -18247,16 +20522,16 @@
+@@ -18247,16 +20570,16 @@
  #, fuzzy
  msgid ""
  "You can access this command in the main menu through "
@@ -16023,7 +16157,7 @@
  msgstr ""
  
  #: src/dialogs/export-file-dialog.xml:52(title)
-@@ -18268,8 +20543,8 @@
+@@ -18268,8 +20591,8 @@
  msgid ""
  "In the file browser, you can edit filename and extension directly in the "
  "<guilabel>Name</guilabel> field (default is <quote>Untitled.png</quote>) or "
@@ -16034,7 +16168,7 @@
  "folder if necessary."
  msgstr ""
  
-@@ -18292,8 +20567,9 @@
+@@ -18292,8 +20615,9 @@
  
  #: src/dialogs/export-file-dialog.xml:75(para)
  msgid ""
@@ -16046,7 +16180,7 @@
  msgstr ""
  
  #: src/dialogs/export-file-dialog.xml:82(para)
-@@ -18306,21 +20582,22 @@
+@@ -18306,21 +20630,22 @@
  
  #: src/dialogs/export-file-dialog.xml:89(para)
  msgid ""
@@ -16079,7 +16213,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/error-console.xml:71(None)
  #, fuzzy
-@@ -18330,7 +20607,8 @@
+@@ -18330,7 +20655,8 @@
  msgstr ""
  "@@image: 'images/dialogs/error-console.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -16089,7 +16223,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/error-console.xml:81(None)
  msgid ""
-@@ -18338,7 +20616,8 @@
+@@ -18338,7 +20664,8 @@
  "md5=add7f95b57385788d43d3125ac2d61b1"
  msgstr ""
  
@@ -16099,7 +16233,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/error-console.xml:104(None)
  #: src/dialogs/device-status-dialog.xml:58(None)
-@@ -18367,21 +20646,21 @@
+@@ -18367,21 +20694,21 @@
  #: src/dialogs/error-console.xml:35(para)
  #, fuzzy
  msgid ""
@@ -16132,7 +16266,7 @@
  msgstr ""
  "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  "flik</guimenu><guimenuitem>Verktyg</guimenuitem></menuchoice>."
-@@ -18422,9 +20701,9 @@
+@@ -18422,9 +20749,9 @@
  #: src/dialogs/error-console.xml:118(para)
  msgid ""
  "You can also select a part of the log (by click-and-dragging the mouse "
@@ -16145,7 +16279,7 @@
  msgstr ""
  
  #: src/dialogs/error-console.xml:130(para)
-@@ -18497,8 +20776,8 @@
+@@ -18497,8 +20824,8 @@
  
  #: src/dialogs/eps-ps-common-options.xml:44(para)
  msgid ""
@@ -16156,7 +16290,7 @@
  msgstr ""
  
  #: src/dialogs/eps-ps-common-options.xml:54(term)
-@@ -18577,7 +20856,8 @@
+@@ -18577,7 +20904,8 @@
  "the preview image here."
  msgstr ""
  
@@ -16166,7 +16300,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/edit-template-dialog.xml:28(None)
  #, fuzzy
-@@ -18585,10 +20865,11 @@
+@@ -18585,10 +20913,11 @@
  "@@image: 'images/dialogs/dialogs-templates-edit-advanced.png'; "
  "md5=0d0fd0cc39d3e317dbad8115b2fd86ee"
  msgstr ""
@@ -16182,7 +16316,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/edit-template-dialog.xml:233(None)
  #, fuzzy
-@@ -18613,14 +20894,15 @@
+@@ -18613,14 +20942,15 @@
  msgstr "Dialogrutan Redigera mall"
  
  #: src/dialogs/edit-template-dialog.xml:33(para)
@@ -16202,7 +16336,7 @@
  msgstr ""
  
  #: src/dialogs/edit-template-dialog.xml:47(para)
-@@ -18633,9 +20915,9 @@
+@@ -18633,9 +20963,9 @@
  
  #: src/dialogs/edit-template-dialog.xml:55(para)
  msgid ""
@@ -16215,7 +16349,7 @@
  "clipboard."
  msgstr ""
  
-@@ -18643,9 +20925,9 @@
+@@ -18643,9 +20973,9 @@
  msgid ""
  "Here you set the <guilabel>Width</guilabel> and <guilabel>Height</guilabel> "
  "of the new image. The default units are pixels, but you can choose a "
@@ -16228,7 +16362,7 @@
  "<quote>Dot for Dot</quote> in the <guimenu>View</guimenu> menu."
  msgstr ""
  
-@@ -18655,11 +20937,11 @@
+@@ -18655,11 +20985,11 @@
  
  #: src/dialogs/edit-template-dialog.xml:82(para)
  msgid ""
@@ -16245,7 +16379,7 @@
  msgstr ""
  
  #: src/dialogs/edit-template-dialog.xml:96(para)
-@@ -18682,12 +20964,12 @@
+@@ -18682,12 +21012,12 @@
  #: src/dialogs/edit-template-dialog.xml:112(para)
  msgid ""
  "If you want to display the image on the screen at the correct dimensions, "
@@ -16264,7 +16398,7 @@
  "display\">Preferences</link> dialog."
  msgstr ""
  
-@@ -18699,8 +20981,8 @@
+@@ -18699,8 +21029,8 @@
  #: src/dialogs/edit-template-dialog.xml:134(para)
  msgid ""
  "You can create the new image in different <link linkend=\"gimp-image-"
@@ -16275,7 +16409,7 @@
  msgstr ""
  
  #: src/dialogs/edit-template-dialog.xml:141(term)
-@@ -18725,16 +21007,17 @@
+@@ -18725,16 +21055,17 @@
  "The image is created in black and white, with various shades of gray. Aside "
  "from your artistic interests, this type of image may be necessary for some "
  "plug-ins. Nevertheless, <acronym>GIMP</acronym> allows you to <link "
@@ -16297,7 +16431,7 @@
  msgstr ""
  
  #: src/dialogs/edit-template-dialog.xml:177(term)
-@@ -18778,8 +21061,8 @@
+@@ -18778,8 +21109,8 @@
  "If you wonder what the difference is between integer and floating point (in "
  "the graphics area): If you have an image with 16-bit integer precision per "
  "channel, then you have 65,536 shades of different red, green and blue color "
@@ -16308,7 +16442,7 @@
  "can distribute the possible color values over selected ranges. For example: "
  "if you know that you have a very dark image with many shades of dark red "
  "color tones then you would benefit from floating point because you can "
-@@ -18831,11 +21114,11 @@
+@@ -18831,11 +21162,11 @@
  msgid ""
  "You can attach a CMYK color profile to the image with this option. This "
  "profile will be used to create a soft-proofed display of the image when the "
@@ -16325,7 +16459,7 @@
  msgstr ""
  
  #: src/dialogs/edit-template-dialog.xml:292(term)
-@@ -18846,9 +21129,9 @@
+@@ -18846,9 +21177,9 @@
  msgid ""
  "This option lets you select the rendering intent that will be used to "
  "convert the colors from the soft-proofed image to your display device when "
@@ -16338,7 +16472,7 @@
  "colorimetric</quote>, <quote>Saturation</quote> and <quote>Absolute "
  "colorimetric</quote>. See <xref linkend=\"gimp-prefs-color-management\"/> "
  "and <xref linkend=\"gimp-image-color-management\"/> for more information."
-@@ -18874,8 +21157,8 @@
+@@ -18874,8 +21205,8 @@
  msgid ""
  "Here, you specify the background color that is used for your new image. It "
  "is certainly possible to change the background of an image later, too. You "
@@ -16349,7 +16483,7 @@
  msgstr ""
  
  #: src/dialogs/edit-template-dialog.xml:331(para)
-@@ -18884,20 +21167,20 @@
+@@ -18884,20 +21215,20 @@
  
  #: src/dialogs/edit-template-dialog.xml:333(para)
  msgid ""
@@ -16376,7 +16510,7 @@
  "window is open.)"
  msgstr ""
  
-@@ -18924,8 +21207,8 @@
+@@ -18924,8 +21255,8 @@
  #: src/dialogs/edit-template-dialog.xml:372(para)
  msgid ""
  "Fill the image with a <guilabel>Pattern</guilabel>. If you choose this "
@@ -16387,7 +16521,7 @@
  msgstr ""
  
  #: src/dialogs/edit-template-dialog.xml:384(para)
-@@ -18942,7 +21225,8 @@
+@@ -18942,7 +21273,8 @@
  "properties\">Image Properties</link> dialog."
  msgstr "Se <link linkend=\"gimp-palette-refresh\">Uppdatera paletter</link>."
  
@@ -16397,7 +16531,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/document-dialog.xml:25(None)
  #, fuzzy
-@@ -18950,7 +21234,8 @@
+@@ -18950,7 +21282,8 @@
  "@@image: 'images/dialogs/history.png'; md5=1c75791f5cdc2423c7204fb4e448ca70"
  msgstr "@@image: 'images/dialogs/history.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -16407,7 +16541,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/document-dialog.xml:130(None)
  msgid ""
-@@ -18958,7 +21243,8 @@
+@@ -18958,7 +21291,8 @@
  "md5=261f60f13410f4114a5d9b26fcdf4471"
  msgstr ""
  
@@ -16417,7 +16551,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/document-dialog.xml:184(None)
  #, fuzzy
-@@ -18987,19 +21273,20 @@
+@@ -18987,19 +21321,20 @@
  #: src/dialogs/document-dialog.xml:47(para)
  #, fuzzy
  msgid ""
@@ -16445,7 +16579,7 @@
  "History</guimenuitem></menuchoice>."
  msgstr ""
  "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
-@@ -19011,8 +21298,8 @@
+@@ -19011,8 +21346,8 @@
  "From the main menu: <menuchoice><guimenu>File</guimenu><guisubmenu>Open "
  "Recent</guisubmenu><guimenuitem>Document History</guimenuitem></menuchoice>."
  msgstr ""
@@ -16456,7 +16590,7 @@
  
  #: src/dialogs/document-dialog.xml:87(title)
  #, fuzzy
-@@ -19026,10 +21313,10 @@
+@@ -19026,10 +21361,10 @@
  #: src/dialogs/document-dialog.xml:91(para)
  msgid ""
  "In the Tab menu for the <quote>Document History</quote> dialog, you can "
@@ -16471,7 +16605,7 @@
  "dimensions."
  msgstr ""
  
-@@ -19038,8 +21325,8 @@
+@@ -19038,8 +21373,8 @@
  "Use the <emphasis>Open the selected entry</emphasis><placeholder-1/> button "
  "or <guimenuitem>Open Image</guimenuitem> command of the dialog's context "
  "menu, to open the image you have selected. With the <keycap>Shift</keycap> "
@@ -16482,7 +16616,7 @@
  msgstr ""
  
  #: src/dialogs/document-dialog.xml:124(para)
-@@ -19047,8 +21334,8 @@
+@@ -19047,8 +21382,8 @@
  "Use the <emphasis>Remove the selected entry</emphasis><placeholder-1/> "
  "button or <guimenuitem>Remove Entry</guimenuitem> command of the dialog's "
  "context menu, to remove an image from the History dialog. The image is "
@@ -16493,7 +16627,7 @@
  msgstr ""
  
  #: src/dialogs/document-dialog.xml:140(para)
-@@ -19075,8 +21362,8 @@
+@@ -19075,8 +21410,8 @@
  
  #: src/dialogs/document-dialog.xml:192(para)
  msgid ""
@@ -16504,7 +16638,7 @@
  "menus\">tab menu button</link><placeholder-1/> and opening the "
  "<guisubmenu>Documents Menu</guisubmenu> submenu. Several of the operations "
  "are also available through buttons at the bottom of the dialog. Those "
-@@ -19096,8 +21383,8 @@
+@@ -19096,8 +21431,8 @@
  
  #: src/dialogs/document-dialog.xml:224(para)
  msgid ""
@@ -16515,7 +16649,7 @@
  msgstr ""
  
  #: src/dialogs/dialogs_introduction.xml:8(title)
-@@ -19127,15 +21414,16 @@
+@@ -19127,15 +21462,16 @@
  msgid ""
  "The following dialogs let you control and manipulate image structures, such "
  "as <link linkend=\"gimp-concepts-layers\">layers</link>, <link "
@@ -16535,7 +16669,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/dialogs-preferences.xml:22(None)
  #, fuzzy
-@@ -19157,22 +21445,21 @@
+@@ -19157,22 +21493,21 @@
  #: src/dialogs/dialogs-preferences.xml:26(para)
  msgid ""
  "The preferences dialog can be accessed from the main menu, through "
@@ -16567,7 +16701,7 @@
  msgstr ""
  
  #: src/dialogs/dialogs-misc.xml:8(title)
-@@ -19199,7 +21486,8 @@
+@@ -19199,7 +21534,8 @@
  msgid "Image-content Related Dialogs"
  msgstr "Dialogrutor relaterade till bildinnehåll"
  
@@ -16577,7 +16711,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/device-status-dialog.xml:22(None)
  #, fuzzy
-@@ -19233,18 +21521,18 @@
+@@ -19233,18 +21569,18 @@
  
  #: src/dialogs/device-status-dialog.xml:32(para)
  msgid ""
@@ -16603,7 +16737,7 @@
  "devices\">Input devices</link> tab of the Preferences dialog."
  msgstr ""
  
-@@ -19257,8 +21545,8 @@
+@@ -19257,8 +21593,8 @@
  
  #: src/dialogs/device-status-dialog.xml:53(para)
  msgid ""
@@ -16614,7 +16748,7 @@
  "Device Settings Now</guibutton> button in the <link linkend=\"gimp-prefs-"
  "input-devices\">Input Devices</link> section of the preferences."
  msgstr ""
-@@ -19266,24 +21554,25 @@
+@@ -19266,24 +21602,25 @@
  #: src/dialogs/device-status-dialog.xml:77(para)
  #, fuzzy
  msgid ""
@@ -16654,7 +16788,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/dashboard.xml:27(None)
  msgid ""
-@@ -19291,7 +21580,8 @@
+@@ -19291,7 +21628,8 @@
  "md5=2aafb674a8c62ce316efde4571adc658"
  msgstr ""
  
@@ -16664,7 +16798,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/dashboard.xml:105(None)
  #, fuzzy
-@@ -19322,21 +21612,21 @@
+@@ -19322,21 +21660,21 @@
  #: src/dialogs/dashboard.xml:44(para)
  #, fuzzy
  msgid ""
@@ -16697,7 +16831,7 @@
  msgstr ""
  "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  "flik</guimenu><guimenuitem>Verktyg</guimenuitem></menuchoice>."
-@@ -19348,11 +21638,11 @@
+@@ -19348,11 +21686,11 @@
  
  #: src/dialogs/dashboard.xml:76(para)
  msgid ""
@@ -16714,7 +16848,7 @@
  msgstr ""
  
  #: src/dialogs/dashboard.xml:83(para)
-@@ -19415,8 +21705,8 @@
+@@ -19415,8 +21753,8 @@
  #: src/dialogs/dashboard.xml:137(para)
  msgid ""
  "The History Duration submenu allows you to change for what period of time "
@@ -16725,7 +16859,7 @@
  msgstr ""
  
  #: src/dialogs/dashboard.xml:146(term)
-@@ -19455,8 +21745,8 @@
+@@ -19455,8 +21793,8 @@
  "If you are recording a performance log, this enables you to mark a certain "
  "point in the log. An empty marker will be added, meaning you won't be asked "
  "to give it a name. This can make it easier for developers to find the "
@@ -16736,7 +16870,7 @@
  "pressing the <keycap>Shift</keycap> key to add an empty marker."
  msgstr ""
  
-@@ -19503,9 +21793,9 @@
+@@ -19503,9 +21841,9 @@
  "maximum cache size as set in preferences. What is shown can be changed in "
  "the Cache tab menu by clicking on <placeholder-1/>. You can choose to show "
  "or hide <guilabel>Occupied</guilabel> size, <guilabel>Maximum</guilabel> "
@@ -16749,7 +16883,7 @@
  msgstr ""
  
  #: src/dialogs/dashboard.xml:247(term)
-@@ -19525,13 +21815,13 @@
+@@ -19525,13 +21863,13 @@
  "By default this shows the current Swap size and what part is occupied, as "
  "well as the Swap size limit. What is shown can be changed in the Swap tab "
  "menu by clicking on <placeholder-1/>. You can choose to show or hide the "
@@ -16770,7 +16904,7 @@
  msgstr ""
  
  #: src/dialogs/dashboard.xml:280(term)
-@@ -19544,9 +21834,9 @@
+@@ -19544,9 +21882,9 @@
  
  #: src/dialogs/dashboard.xml:285(para)
  msgid ""
@@ -16783,7 +16917,7 @@
  "has been <guilabel>Active</guilabel>."
  msgstr ""
  
-@@ -19557,7 +21847,8 @@
+@@ -19557,7 +21895,8 @@
  #: src/dialogs/dashboard.xml:305(para)
  msgid ""
  "Memory shows the current amount of memory used by GIMP, the amount of "
@@ -16793,7 +16927,7 @@
  msgstr ""
  
  #: src/dialogs/dashboard.xml:310(para)
-@@ -19585,12 +21876,13 @@
+@@ -19585,12 +21924,13 @@
  msgid ""
  "By default all settings are shown, but what is shown can be changed in the "
  "Misc tab menu by clicking on <placeholder-1/>. You can choose to show or "
@@ -16813,7 +16947,7 @@
  msgstr ""
  
  #: src/dialogs/common-metadata-settings.xml:34(term)
-@@ -19625,8 +21917,8 @@
+@@ -19625,8 +21965,8 @@
  
  #: src/dialogs/common-metadata-settings.xml:63(para)
  msgid ""
@@ -16824,7 +16958,7 @@
  msgstr ""
  
  #: src/dialogs/common-metadata-settings.xml:70(term)
-@@ -19650,9 +21942,9 @@
+@@ -19650,9 +21990,9 @@
  msgid ""
  "If you have a <link linkend=\"glossary-cmyk\">CMYK</link> profile assigned "
  "to your image as soft-proofing profile, this setting can be checked to have "
@@ -16837,7 +16971,7 @@
  msgstr ""
  
  #: src/dialogs/common-export-as-cmyk-setting.xml:19(para)
-@@ -19668,7 +21960,8 @@
+@@ -19668,7 +22008,8 @@
  "below this setting."
  msgstr ""
  
@@ -16847,7 +16981,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/color-dialog.xml:104(None)
  #, fuzzy
-@@ -19678,7 +21971,8 @@
+@@ -19678,7 +22019,8 @@
  msgstr ""
  "@@image: 'images/dialogs/color-dialog.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -16857,7 +16991,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/color-dialog.xml:126(None)
  #, fuzzy
-@@ -19687,7 +21981,8 @@
+@@ -19687,7 +22029,8 @@
  "md5=f61e10e91fdb5778c3f55e9164caab79"
  msgstr "@@image: 'images/dialogs/color-CMYK.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -16867,7 +17001,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/color-dialog.xml:165(None)
  #, fuzzy
-@@ -19697,7 +21992,8 @@
+@@ -19697,7 +22040,8 @@
  msgstr ""
  "@@image: 'images/dialogs/color-watercolor.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -16877,7 +17011,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/color-dialog.xml:193(None)
  #, fuzzy
-@@ -19707,7 +22003,8 @@
+@@ -19707,7 +22051,8 @@
  msgstr ""
  "@@image: 'images/dialogs/color-triangle.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -16887,7 +17021,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/color-dialog.xml:217(None)
  #, fuzzy
-@@ -19717,16 +22014,19 @@
+@@ -19717,16 +22062,19 @@
  msgstr ""
  "@@image: 'images/dialogs/color-palette.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -16911,7 +17045,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/color-dialog.xml:323(None)
  #, fuzzy
-@@ -19760,21 +22060,21 @@
+@@ -19760,21 +22108,21 @@
  #: src/dialogs/color-dialog.xml:45(para)
  #, fuzzy
  msgid ""
@@ -16944,7 +17078,7 @@
  msgstr ""
  "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  "flik</guimenu><guimenuitem>Verktyg</guimenuitem></menuchoice>."
-@@ -19789,9 +22089,9 @@
+@@ -19789,9 +22137,9 @@
  msgid ""
  "In the <guimenu>Windows</guimenu> menu, there is a list of <link "
  "linkend=\"gimp-dockable-menu\">detached windows</link> which exists only if "
@@ -16957,7 +17091,7 @@
  msgstr ""
  
  #: src/dialogs/color-dialog.xml:92(title)
-@@ -19846,9 +22146,9 @@
+@@ -19846,9 +22194,9 @@
  #: src/dialogs/color-dialog.xml:140(para)
  msgid ""
  "If a CMYK profile is attached to the image, the profile will be used to "
@@ -16970,7 +17104,7 @@
  msgstr ""
  
  #: src/dialogs/color-dialog.xml:147(para)
-@@ -19873,8 +22173,8 @@
+@@ -19873,8 +22221,8 @@
  "consists in changing the current foreground color by clicking in the "
  "rectangular palette. If the current foreground color is for example white, "
  "then it turns reddish by clicking in the red color area. Repeated clicking "
@@ -16981,7 +17115,7 @@
  "control is, the more color is taken up per click."
  msgstr ""
  
-@@ -19905,10 +22205,10 @@
+@@ -19905,10 +22253,10 @@
  #: src/dialogs/color-dialog.xml:221(para)
  msgid ""
  "This color selector brings up a list of the colors from the current palette "
@@ -16996,7 +17130,7 @@
  msgstr ""
  
  #: src/dialogs/color-dialog.xml:232(term)
-@@ -19924,16 +22224,16 @@
+@@ -19924,16 +22272,16 @@
  #: src/dialogs/color-dialog.xml:243(para)
  msgid ""
  "This selector displays a global view of the R, G, B channels and either the "
@@ -17017,7 +17151,7 @@
  "that is out of gamut, the color remains set to the last in-gamut color that "
  "you selected."
  msgstr ""
-@@ -19959,8 +22259,8 @@
+@@ -19959,8 +22307,8 @@
  "The symbol consisting of two arrows allows you to exchange the foreground "
  "and background color. At the bottom left of this icon, below the foreground "
  "color block, you find a switching surface with two small, one black and the "
@@ -17028,7 +17162,7 @@
  msgstr ""
  
  #: src/dialogs/color-dialog.xml:286(term)
-@@ -19971,8 +22271,8 @@
+@@ -19971,8 +22319,8 @@
  msgid ""
  "The Color Dialog color picker has a completely different behavior than the "
  "<link linkend=\"gimp-tool-color-picker\">color picker tool</link>. Instead "
@@ -17039,7 +17173,7 @@
  msgstr ""
  
  #: src/dialogs/color-dialog.xml:295(para)
-@@ -20022,7 +22322,8 @@
+@@ -20022,7 +22370,8 @@
  "background color to this history list."
  msgstr ""
  
@@ -17049,7 +17183,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/channel-selection-mask.xml:39(None)
  #, fuzzy
-@@ -20033,7 +22334,8 @@
+@@ -20033,7 +22382,8 @@
  "@@image: 'images/dialogs/channel-masks-example.png'; md5=THIS FILE DOESN'T "
  "EXIST"
  
@@ -17059,7 +17193,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/channel-selection-mask.xml:45(None)
  #, fuzzy
-@@ -20090,11 +22392,11 @@
+@@ -20090,11 +22440,11 @@
  #: src/dialogs/channel-selection-mask.xml:69(para)
  #, fuzzy
  msgid ""
@@ -17076,7 +17210,7 @@
  
  #: src/dialogs/channel-selection-mask.xml:79(para)
  msgid ""
-@@ -20105,15 +22407,16 @@
+@@ -20105,15 +22455,16 @@
  
  #: src/dialogs/channel-selection-mask.xml:94(para)
  msgid ""
@@ -17099,7 +17233,7 @@
  msgstr ""
  
  #: src/dialogs/channel-selection-mask.xml:110(title)
-@@ -20124,8 +22427,8 @@
+@@ -20124,8 +22475,8 @@
  msgid ""
  "Once the channel is initialized, selected (highlighted in blue), visible "
  "(eye-icon in the dialog), and displayed as you want (color and opacity "
@@ -17110,7 +17244,7 @@
  "black, the color Value (luminosity) will be used to define a gray (medium, "
  "light, or dark). When your mask is painted, you can transform it to a "
  "selection by clicking on the <placeholder-1/> button (<link linkend=\"gimp-"
-@@ -20137,15 +22440,15 @@
+@@ -20137,15 +22488,15 @@
  msgid ""
  "You can work in selection masks not only with the paint tool but also with "
  "other tools. For instance, you can use the selection tools to fill areas "
@@ -17130,7 +17264,7 @@
  "masks. Don't forget also to stop displaying masks in the image by removing "
  "the eye icon. Check also that all RGB and Alpha channels are activated and "
  "displayed in the image."
-@@ -20192,10 +22495,10 @@
+@@ -20192,10 +22543,10 @@
  
  #: src/dialogs/channel-menu.xml:51(para)
  msgid ""
@@ -17145,7 +17279,7 @@
  msgstr ""
  
  #: src/dialogs/channel-menu.xml:61(term)
-@@ -20279,7 +22582,8 @@
+@@ -20279,7 +22630,8 @@
  "both are kept."
  msgstr ""
  
@@ -17155,7 +17289,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/channel-dialog.xml:26(None)
  #, fuzzy
-@@ -20289,7 +22593,8 @@
+@@ -20289,7 +22641,8 @@
  msgstr ""
  "@@image: 'images/dialogs/channels-dialog.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -17165,7 +17299,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/channel-dialog.xml:75(None)
  #, fuzzy
-@@ -20300,7 +22605,8 @@
+@@ -20300,7 +22653,8 @@
  "@@image: 'images/dialogs/wilber-channels-red.png'; md5=THIS FILE DOESN'T "
  "EXIST"
  
@@ -17175,7 +17309,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/channel-dialog.xml:84(None)
  #, fuzzy
-@@ -20311,7 +22617,8 @@
+@@ -20311,7 +22665,8 @@
  "@@image: 'images/dialogs/wilber-channels-green.png'; md5=THIS FILE DOESN'T "
  "EXIST"
  
@@ -17185,7 +17319,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/channel-dialog.xml:93(None)
  #, fuzzy
-@@ -20322,7 +22629,8 @@
+@@ -20322,7 +22677,8 @@
  "@@image: 'images/dialogs/wilber-channels-blue.png'; md5=THIS FILE DOESN'T "
  "EXIST"
  
@@ -17195,7 +17329,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/channel-dialog.xml:102(None)
  #, fuzzy
-@@ -20333,7 +22641,8 @@
+@@ -20333,7 +22689,8 @@
  "@@image: 'images/dialogs/wilber-channels-alpha.png'; md5=THIS FILE DOESN'T "
  "EXIST"
  
@@ -17205,7 +17339,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/channel-dialog.xml:111(None)
  #, fuzzy
-@@ -20363,11 +22672,11 @@
+@@ -20363,11 +22720,11 @@
  
  #: src/dialogs/channel-dialog.xml:36(para)
  msgid ""
@@ -17222,7 +17356,7 @@
  "<guilabel>Blue</guilabel> values of each pixel in your image."
  msgstr ""
  
-@@ -20375,8 +22684,8 @@
+@@ -20375,8 +22732,8 @@
  msgid ""
  "Next to the channel name is a thumbnail displaying a grayscale "
  "representation of each channel, where white is 100% and black is 0% of the "
@@ -17233,7 +17367,7 @@
  "For an Indexed image with a fixed number of known colors there is also only "
  "one primary channel called <guilabel>Indexed</guilabel>."
  msgstr ""
-@@ -20426,9 +22735,9 @@
+@@ -20426,9 +22783,9 @@
  
  #: src/dialogs/channel-dialog.xml:118(para)
  msgid ""
@@ -17246,7 +17380,7 @@
  "white because all the colors are present and black is black. The red hat is "
  "visible in the red channel but quite invisible in the other channels. This "
  "is the same for plain green and blue which are visible only in their own "
-@@ -20438,20 +22747,20 @@
+@@ -20438,20 +22795,20 @@
  #: src/dialogs/channel-dialog.xml:140(para)
  #, fuzzy
  msgid ""
@@ -17277,7 +17411,7 @@
  msgstr ""
  "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  "flik</guimenu><guimenuitem>Verktyg</guimenuitem></menuchoice>."
-@@ -20462,8 +22771,7 @@
+@@ -20462,8 +22819,7 @@
  "linkend=\"gimp-dockable-menu\">detached windows</link> which exists only if "
  "at least one dialog remains open. In this case, you can raise the "
  "<quote>Channels</quote> dialog from the main menu: "
@@ -17287,7 +17421,7 @@
  msgstr ""
  
  #: src/dialogs/channel-dialog.xml:180(title)
-@@ -20490,7 +22798,8 @@
+@@ -20490,7 +22846,8 @@
  msgid ""
  "To select a channel, click on a color channel in the list. This toggles the "
  "selection of the channel, meaning a selected channel will become unselected "
@@ -17297,7 +17431,7 @@
  msgstr ""
  
  #: src/dialogs/channel-dialog.xml:207(para)
-@@ -20503,10 +22812,10 @@
+@@ -20503,10 +22860,10 @@
  
  #: src/dialogs/channel-dialog.xml:214(para)
  msgid ""
@@ -17312,7 +17446,7 @@
  msgstr ""
  
  #: src/dialogs/channel-dialog.xml:221(para)
-@@ -20519,8 +22828,8 @@
+@@ -20519,8 +22876,8 @@
  #: src/dialogs/channel-dialog.xml:228(para)
  msgid ""
  "The duplicate and selection commands documented below can also be used on "
@@ -17323,7 +17457,7 @@
  msgstr ""
  
  #: src/dialogs/channel-dialog.xml:239(term)
-@@ -20532,9 +22841,9 @@
+@@ -20532,9 +22889,9 @@
  "<acronym>GIMP</acronym> allows you to select multiple selection mask "
  "channels and perform actions on them. You can e.g. move them to a different "
  "location in the channels stack, and convert them to selections. Selecting "
@@ -17336,7 +17470,7 @@
  msgstr ""
  
  #: src/dialogs/channel-dialog.xml:255(term)
-@@ -20558,8 +22867,8 @@
+@@ -20558,8 +22915,8 @@
  #: src/dialogs/channel-dialog.xml:285(para)
  msgid ""
  "Every channel is shown in the list with its own attributes, which are very "
@@ -17347,7 +17481,7 @@
  msgstr ""
  
  #: src/dialogs/channel-dialog.xml:301(phrase)
-@@ -20570,9 +22879,9 @@
+@@ -20570,9 +22927,9 @@
  msgid ""
  "By default, all color channels are visible, and color mask channels are "
  "invisible. Clicking on the eye-symbol, or the empty space if the channel is "
@@ -17360,7 +17494,7 @@
  msgstr ""
  
  #: src/dialogs/channel-dialog.xml:324(phrase)
-@@ -20582,8 +22891,8 @@
+@@ -20582,8 +22939,8 @@
  
  #: src/dialogs/channel-dialog.xml:327(para)
  msgid ""
@@ -17371,7 +17505,7 @@
  msgstr ""
  
  #: src/dialogs/channel-dialog.xml:351(para)
-@@ -20603,8 +22912,8 @@
+@@ -20603,8 +22960,8 @@
  #: src/dialogs/channel-dialog.xml:394(para)
  msgid ""
  "This toggle button controls the <quote>Lock</quote> setting for the "
@@ -17382,7 +17516,7 @@
  msgstr ""
  
  #: src/dialogs/channel-dialog.xml:410(para)
-@@ -20678,22 +22987,24 @@
+@@ -20678,22 +23035,24 @@
  msgid ""
  "If you press the <keycap>Shift</keycap> key while clicking the "
  "<guibutton>New Channel</guibutton> button, the New Channel dialog will not "
@@ -17413,7 +17547,7 @@
  msgstr ""
  
  #: src/dialogs/channel-dialog.xml:554(para)
-@@ -20704,10 +23015,10 @@
+@@ -20704,10 +23063,10 @@
  
  #: src/dialogs/channel-dialog.xml:559(para)
  msgid ""
@@ -17428,7 +17562,7 @@
  msgstr ""
  
  #: src/dialogs/channel-dialog.xml:578(phrase)
-@@ -20723,8 +23034,8 @@
+@@ -20723,8 +23082,8 @@
  
  #: src/dialogs/channel-dialog.xml:589(para)
  msgid ""
@@ -17439,7 +17573,7 @@
  msgstr ""
  
  #: src/dialogs/channel-dialog.xml:597(para)
-@@ -20746,7 +23057,8 @@
+@@ -20746,7 +23105,8 @@
  msgid "This deletes the selected channels."
  msgstr "Ta bort markerad mall"
  
@@ -17449,7 +17583,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/buffers-dialog.xml:50(None)
  #, fuzzy
-@@ -20756,7 +23068,8 @@
+@@ -20756,7 +23116,8 @@
  msgstr ""
  "@@image: 'images/dialogs/buffers-dialog.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -17459,7 +17593,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/buffers-dialog.xml:225(None)
  #, fuzzy
-@@ -20767,7 +23080,8 @@
+@@ -20767,7 +23128,8 @@
  "@@image: 'images/dialogs/buffers-dialog-grid.png'; md5=THIS FILE DOESN'T "
  "EXIST"
  
@@ -17469,7 +17603,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/buffers-dialog.xml:261(None)
  msgid ""
-@@ -20775,7 +23089,8 @@
+@@ -20775,7 +23137,8 @@
  "md5=adb0f58685fb73c4dab942f1613afe6d"
  msgstr ""
  
@@ -17479,7 +17613,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/buffers-dialog.xml:292(None)
  msgid ""
-@@ -20783,7 +23098,8 @@
+@@ -20783,7 +23146,8 @@
  "md5=c185e24ff80bca4d9f1feed2f90d89f7"
  msgstr ""
  
@@ -17489,7 +17623,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/buffers-dialog.xml:323(None)
  #: src/dialogs/buffers-dialog.xml:355(None)
-@@ -20839,12 +23155,12 @@
+@@ -20839,12 +23203,12 @@
  
  #: src/dialogs/buffers-dialog.xml:63(para)
  msgid ""
@@ -17508,7 +17642,7 @@
  msgstr ""
  
  #: src/dialogs/buffers-dialog.xml:78(term)
-@@ -20853,11 +23169,11 @@
+@@ -20853,11 +23217,11 @@
  
  #: src/dialogs/buffers-dialog.xml:80(para)
  msgid ""
@@ -17525,7 +17659,7 @@
  msgstr ""
  
  #: src/dialogs/buffers-dialog.xml:94(term)
-@@ -20866,11 +23182,11 @@
+@@ -20866,11 +23230,11 @@
  
  #: src/dialogs/buffers-dialog.xml:96(para)
  msgid ""
@@ -17542,7 +17676,7 @@
  msgstr ""
  
  #: src/dialogs/buffers-dialog.xml:110(term)
-@@ -20879,17 +23195,17 @@
+@@ -20879,17 +23243,17 @@
  
  #: src/dialogs/buffers-dialog.xml:112(para)
  msgid ""
@@ -17567,7 +17701,7 @@
  "commands are available from the <guimenu>Edit</guimenu> menu to save an "
  "image to a buffer: <placeholder-1/>"
  msgstr ""
-@@ -20908,36 +23224,38 @@
+@@ -20908,36 +23272,38 @@
  #: src/dialogs/buffers-dialog.xml:136(para)
  msgid ""
  "Named buffers are not saved across sessions: they will be gone when you "
@@ -17623,7 +17757,7 @@
  msgstr ""
  "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  "flik</guimenu><guimenuitem>Paletter</guimenuitem></menuchoice>."
-@@ -20948,8 +23266,7 @@
+@@ -20948,8 +23314,7 @@
  "linkend=\"gimp-dockable-menu\">detached windows</link> which exists only if "
  "at least one dialog remains open. In this case, you can raise the "
  "<quote>Buffers</quote> dialog from the main menu: "
@@ -17633,7 +17767,7 @@
  msgstr ""
  
  #: src/dialogs/buffers-dialog.xml:206(title)
-@@ -20961,17 +23278,22 @@
+@@ -20961,17 +23326,22 @@
  msgid ""
  "Clicking on a buffer in the display area makes it the active buffer, i.e., "
  "the one that will be used for paste commands executed from the Buffers "
@@ -17663,7 +17797,7 @@
  msgstr ""
  
  #: src/dialogs/buffers-dialog.xml:221(title)
-@@ -21029,10 +23351,10 @@
+@@ -21029,10 +23399,10 @@
  #: src/dialogs/buffers-dialog.xml:303(para)
  msgid ""
  "This command pastes the contents of the selected buffer into the active "
@@ -17678,7 +17812,7 @@
  msgstr ""
  
  #: src/dialogs/buffers-dialog.xml:312(para)
-@@ -21055,8 +23377,8 @@
+@@ -21055,8 +23425,8 @@
  #: src/dialogs/buffers-dialog.xml:335(para)
  msgid ""
  "This command creates a new layer in the active image out of the contents of "
@@ -17689,7 +17823,7 @@
  "is that it uses the selected buffer rather than the content of the global "
  "clipboard buffer."
  msgstr ""
-@@ -21102,7 +23424,8 @@
+@@ -21102,7 +23472,8 @@
  "of the dialog and are explained there."
  msgstr ""
  
@@ -17699,7 +17833,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/brushes-dialog.xml:26(None)
  #: src/dialogs/brushes-dialog.xml:215(None)
-@@ -21114,7 +23437,8 @@
+@@ -21114,7 +23485,8 @@
  msgstr ""
  "@@image: 'images/dialogs/brushes-grid-view.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -17709,7 +17843,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/brushes-dialog.xml:110(None)
  #, fuzzy
-@@ -21125,7 +23449,8 @@
+@@ -21125,7 +23497,8 @@
  "@@image: 'images/dialogs/brushes-dialog-simple.png'; md5=THIS FILE DOESN'T "
  "EXIST"
  
@@ -17719,7 +17853,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/brushes-dialog.xml:173(None)
  msgid ""
-@@ -21133,7 +23458,8 @@
+@@ -21133,7 +23506,8 @@
  "md5=af081afc7b96a6c39ac1abfa64851549"
  msgstr ""
  
@@ -17729,7 +17863,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/brushes-dialog.xml:224(None)
  #, fuzzy
-@@ -21143,7 +23469,8 @@
+@@ -21143,7 +23517,8 @@
  msgstr ""
  "@@image: 'images/dialogs/brushes-list-view.png'; md5=THIS FILE DOESN'T EXIST"
  
@@ -17739,7 +17873,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/brushes-dialog.xml:323(None)
  msgid ""
-@@ -21151,7 +23478,8 @@
+@@ -21151,7 +23526,8 @@
  "md5=9d8abdfe5ac9f04cf13253b6c44f8500"
  msgstr ""
  
@@ -17749,7 +17883,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/brushes-dialog.xml:573(None)
  #, fuzzy
-@@ -21162,7 +23490,8 @@
+@@ -21162,7 +23538,8 @@
  "@@image: 'images/dialogs/brushes-editor-dialog.png'; md5=THIS FILE DOESN'T "
  "EXIST"
  
@@ -17759,7 +17893,7 @@
  #. It doesn't matter what you translate it to: it's not used at all.
  #: src/dialogs/brushes-dialog.xml:732(None)
  #, fuzzy
-@@ -21220,21 +23549,21 @@
+@@ -21220,21 +23597,21 @@
  #: src/dialogs/brushes-dialog.xml:64(para)
  #, fuzzy
  msgid ""
@@ -17790,7 +17924,7 @@
  msgstr ""
  "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  "flik</guimenu><guimenuitem>Verktyg</guimenuitem></menuchoice>."
-@@ -21242,9 +23571,9 @@
+@@ -21242,9 +23619,9 @@
  #: src/dialogs/brushes-dialog.xml:92(para)
  msgid ""
  "If you enabled the <quote>Show active brush, pattern &amp; gradient</quote> "
@@ -17803,7 +17937,7 @@
  msgstr ""
  
  #: src/dialogs/brushes-dialog.xml:101(para)
-@@ -21278,11 +23607,11 @@
+@@ -21278,11 +23655,11 @@
  #: src/dialogs/brushes-dialog.xml:197(para)
  msgid ""
  "In the <link linkend=\"tab-menus\">Tab menu</link>, you can choose between "
@@ -17820,7 +17954,7 @@
  msgstr ""
  
  #: src/dialogs/brushes-dialog.xml:206(para)
-@@ -21315,8 +23644,8 @@
+@@ -21315,8 +23692,8 @@
  
  #: src/dialogs/brushes-dialog.xml:252(para)
  msgid ""
@@ -17831,7 +17965,7 @@
  "names of brushes that you have created or installed yourself, not the ones "
  "that come pre-installed with GIMP. If you try to rename a pre-installed "
  "brush, you will be able to edit the name, but as soon as you hit return or "
-@@ -21379,15 +23708,15 @@
+@@ -21379,15 +23756,15 @@
  
  #: src/dialogs/brushes-dialog.xml:318(para)
  msgid ""
@@ -17851,7 +17985,7 @@
  "background color as set by your theme."
  msgstr ""
  
-@@ -21398,10 +23727,10 @@
+@@ -21398,10 +23775,10 @@
  
  #: src/dialogs/brushes-dialog.xml:340(para)
  msgid ""
@@ -17866,7 +18000,7 @@
  msgstr ""
  
  #: src/dialogs/brushes-dialog.xml:349(title)
-@@ -21422,11 +23751,11 @@
+@@ -21422,11 +23799,11 @@
  
  #: src/dialogs/brushes-dialog.xml:376(para)
  msgid ""
@@ -17883,7 +18017,7 @@
  msgstr ""
  
  #: src/dialogs/brushes-dialog.xml:397(phrase)
-@@ -21435,8 +23764,8 @@
+@@ -21435,8 +23812,8 @@
  
  #: src/dialogs/brushes-dialog.xml:401(para)
  msgid ""
@@ -17894,7 +18028,7 @@
  "is automatically saved in your personal <link linkend=\"gimp-prefs-folders-"
  "data\">Brushes Folder</link>."
  msgstr ""
-@@ -21462,8 +23791,8 @@
+@@ -21462,8 +23839,8 @@
  msgid ""
  "If you add brushes to your personal <link linkend=\"gimp-prefs-folders-"
  "data\">Brushes Folder</link> or any other folder in your brush search path, "
@@ -17905,7 +18039,7 @@
  msgstr ""
  
  #: src/dialogs/brushes-dialog.xml:486(phrase)
-@@ -21475,19 +23804,19 @@
+@@ -21475,19 +23852,19 @@
  msgid ""
  "Clicking this, opens the selected brush as a regular image that you can "
  "edit. It can be turned back into a brush by copying it and selecting "
@@ -17932,7 +18066,7 @@
  msgstr ""
  
  #: src/dialogs/brushes-dialog.xml:518(title)
-@@ -21502,15 +23831,16 @@
+@@ -21502,15 +23879,16 @@
  #: src/dialogs/brushes-dialog.xml:529(para)
  msgid ""
  "<guilabel>Copy Brush Location</guilabel> allows you to copy the brush path "
@@ -17954,7 +18088,7 @@
  msgstr ""
  
  #: src/dialogs/brushes-dialog.xml:551(term)
-@@ -21550,11 +23880,11 @@
+@@ -21550,11 +23928,11 @@
  
  #: src/dialogs/brushes-dialog.xml:582(para)
  msgid ""
@@ -17971,7 +18105,7 @@
  msgstr ""
  
  #: src/dialogs/brushes-dialog.xml:590(para)
-@@ -21636,8 +23966,8 @@
+@@ -21636,8 +24014,8 @@
  
  #: src/dialogs/brushes-dialog.xml:661(para)
  msgid ""
@@ -17982,7 +18116,7 @@
  "increases, the brush width turns clock-wise (0° to 180°)."
  msgstr ""
  
-@@ -21687,9 +24017,9 @@
+@@ -21687,9 +24065,9 @@
  #: src/dialogs/brushes-dialog.xml:721(para)
  msgid ""
  "When you use the Copy or Cut command on an image or a selection of it, a "
@@ -17995,7 +18129,7 @@
  msgstr ""
  
  #: src/dialogs/brushes-dialog.xml:728(title)
-@@ -21700,21 +24030,22 @@
+@@ -21700,21 +24078,22 @@
  #: src/dialogs/brushes-dialog.xml:737(para)
  #, fuzzy
  msgid ""
@@ -18029,7 +18163,7 @@
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  #~ "flik</guimenu><guimenuitem>Gradienter</guimenuitem></menuchoice>."
-@@ -21722,8 +24053,8 @@
+@@ -21722,8 +24101,8 @@
  #, fuzzy
  #~ msgid ""
  #~ "from the Tab menu in any dockable dialog by clicking on "
@@ -18040,7 +18174,7 @@
  #~ "Tab</guimenu><guimenuitem>Tool Presets</guimenuitem></menuchoice>."
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
-@@ -21732,9 +24063,9 @@
+@@ -21732,9 +24111,9 @@
  #, fuzzy
  #~ msgid ""
  #~ "from the Tab menu in any dockable dialog by clicking on "
@@ -18053,7 +18187,7 @@
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  #~ "flik</guimenu><guimenuitem>Paletter</guimenuitem></menuchoice>."
-@@ -21758,8 +24089,7 @@
+@@ -21758,8 +24137,7 @@
  #~ msgid ""
  #~ "Please refer to <xref linkend=\"gimp-view-show-all\"/> to understand this "
  #~ "option."
@@ -18063,7 +18197,7 @@
  
  #, fuzzy
  #~ msgid "Cursor mode"
-@@ -21791,9 +24121,9 @@
+@@ -21791,9 +24169,9 @@
  #, fuzzy
  #~ msgid ""
  #~ "from the Tab menu in any dockable dialog by clicking on "
@@ -18076,7 +18210,7 @@
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  #~ "flik</guimenu><guimenuitem>Paletter</guimenuitem></menuchoice>."
-@@ -21809,20 +24139,18 @@
+@@ -21809,20 +24187,18 @@
  #~ msgid ""
  #~ "@@image: 'images/dialogs/paths-menu.png'; "
  #~ "md5=a7cebd187365371db8a513c672b76ffd"
@@ -18101,7 +18235,7 @@
  #~ "Tab</guimenu><guimenuitem>Paths</guimenuitem></menuchoice>."
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
-@@ -21836,8 +24164,8 @@
+@@ -21836,8 +24212,8 @@
  #~ "@@image: 'images/dialogs/palettes-offset-options.png'; "
  #~ "md5=3e84ea676a409a88baad273886cb1845"
  #~ msgstr ""
@@ -18112,7 +18246,7 @@
  
  #, fuzzy
  #~ msgid ""
-@@ -21850,9 +24178,9 @@
+@@ -21850,9 +24226,9 @@
  #, fuzzy
  #~ msgid ""
  #~ "from the Tab menu in any dockable dialog by clicking on "
@@ -18125,7 +18259,7 @@
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  #~ "flik</guimenu><guimenuitem>Paletter</guimenuitem></menuchoice>."
-@@ -21880,8 +24208,7 @@
+@@ -21880,8 +24256,7 @@
  #~ msgid ""
  #~ "@@image: 'images/dialogs/navigation.png'; "
  #~ "md5=443697fd981aba0017fa5242ec4dc7f6"
@@ -18135,7 +18269,7 @@
  
  #~ msgid "The buttons"
  #~ msgstr "Knapparna"
-@@ -21897,8 +24224,8 @@
+@@ -21897,8 +24272,8 @@
  #, fuzzy
  #~ msgid ""
  #~ "From the Tab menu in any dockable dialog by clicking on "
@@ -18146,7 +18280,7 @@
  #~ "Tab</guimenu><guimenuitem>MyPaint Brushes</guimenuitem></menuchoice>."
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
-@@ -21912,8 +24239,7 @@
+@@ -21912,8 +24287,7 @@
  #~ "@@image: 'images/dialogs/layer-list-entry.png'; "
  #~ "md5=eab6486f11c5bf59dfd8b26273a3508b"
  #~ msgstr ""
@@ -18156,7 +18290,7 @@
  
  #, fuzzy
  #~ msgid ""
-@@ -21934,16 +24260,14 @@
+@@ -21934,16 +24308,14 @@
  #~ "@@image: 'images/dialogs/dialogs-icon-new.png'; "
  #~ "md5=e543a170fd2b66ece1920966e83823b0"
  #~ msgstr ""
@@ -18175,7 +18309,7 @@
  
  #, fuzzy
  #~ msgid ""
-@@ -21972,8 +24296,8 @@
+@@ -21972,8 +24344,8 @@
  #, fuzzy
  #~ msgid ""
  #~ "from the Tab menu in any dockable dialog by clicking on "
@@ -18186,7 +18320,7 @@
  #~ "Tab</guimenu><guimenuitem>Layers</guimenuitem></menuchoice>,"
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
-@@ -22001,8 +24325,8 @@
+@@ -22001,8 +24373,8 @@
  #, fuzzy
  #~ msgid ""
  #~ "from the Tab menu in any dockable dialog by clicking on "
@@ -18197,7 +18331,7 @@
  #~ "Tab</guimenu><guimenuitem>Colormap</guimenuitem></menuchoice>."
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
-@@ -22014,9 +24338,9 @@
+@@ -22014,9 +24386,9 @@
  #, fuzzy
  #~ msgid ""
  #~ "from the Tab menu in any dockable dialog by clicking on "
@@ -18210,7 +18344,7 @@
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  #~ "flik</guimenu><guimenuitem>Bilder</guimenuitem></menuchoice>."
-@@ -22039,8 +24363,8 @@
+@@ -22039,8 +24411,8 @@
  #, fuzzy
  #~ msgid ""
  #~ "from the Tab menu in any dockable dialog by clicking on "
@@ -18221,7 +18355,7 @@
  #~ "Tab</guimenu><guimenuitem>Histogram</guimenuitem></menuchoice>,"
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
-@@ -22054,8 +24378,8 @@
+@@ -22054,8 +24426,8 @@
  #~ "@@image: 'images/dialogs/gradient-editor-dialog.png'; "
  #~ "md5=24917bba5d6cce3a3866624a16aea813"
  #~ msgstr ""
@@ -18232,7 +18366,7 @@
  
  #, fuzzy
  #~ msgid ""
-@@ -22086,24 +24410,24 @@
+@@ -22086,24 +24458,24 @@
  #~ "@@image: 'images/dialogs/gradient-editor-blend.png'; "
  #~ "md5=41bc455a12f4d7fb615b213c2dc543e5"
  #~ msgstr ""
@@ -18263,7 +18397,7 @@
  
  #, fuzzy
  #~ msgid "The <quote>Load Color From</quote> submenu"
-@@ -22112,9 +24436,9 @@
+@@ -22112,9 +24484,9 @@
  #, fuzzy
  #~ msgid ""
  #~ "from the Tab menu in any dockable dialog by clicking on "
@@ -18276,7 +18410,7 @@
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  #~ "flik</guimenu><guimenuitem>Paletter</guimenuitem></menuchoice>."
-@@ -22124,20 +24448,20 @@
+@@ -22124,20 +24496,20 @@
  
  #, fuzzy
  #~ msgid ""
@@ -18306,7 +18440,7 @@
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
  #~ "flik</guimenu><guimenuitem>Paletter</guimenuitem></menuchoice>."
-@@ -22211,8 +24535,8 @@
+@@ -22211,8 +24583,8 @@
  #~ "@@image: 'images/dialogs/dialogs-templates-edit.png'; "
  #~ "md5=b8c20dbd695ad0fe193b2f32add89345"
  #~ msgstr ""
@@ -18317,7 +18451,7 @@
  
  #, fuzzy
  #~ msgid "The <quote>Advanced Options</quote> dialog"
-@@ -22221,8 +24545,8 @@
+@@ -22221,8 +24593,8 @@
  #, fuzzy
  #~ msgid ""
  #~ "From the Tab menu in any dockable dialog by clicking on "
@@ -18328,7 +18462,7 @@
  #~ "Tab</guimenu><guimenuitem>Document History</guimenuitem></menuchoice>."
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
-@@ -22258,19 +24582,19 @@
+@@ -22258,19 +24630,19 @@
  
  #, fuzzy
  #~ msgid ""
@@ -18356,7 +18490,7 @@
  #~ "Tab</guimenu><guimenuitem>Colors</guimenuitem></menuchoice>,"
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
-@@ -22289,8 +24613,8 @@
+@@ -22289,8 +24661,8 @@
  #~ "@@image: 'images/dialogs/channels-context-menu.png'; "
  #~ "md5=ad94930241cf9995ee9478723bf1ad68"
  #~ msgstr ""
@@ -18367,7 +18501,7 @@
  
  #~ msgid "Channel Context Menu"
  #~ msgstr "Menyn Kanalsammanhang"
-@@ -22310,8 +24634,8 @@
+@@ -22310,8 +24682,8 @@
  #, fuzzy
  #~ msgid ""
  #~ "from the Tab menu in any dockable dialog by clicking on "
@@ -18378,7 +18512,7 @@
  #~ "Tab</guimenu><guimenuitem>Channels</guimenuitem></menuchoice>."
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
-@@ -22320,8 +24644,8 @@
+@@ -22320,8 +24692,8 @@
  #, fuzzy
  #~ msgid ""
  #~ "from the Tab menu in any dockable dialog by clicking on "
@@ -18389,7 +18523,7 @@
  #~ "Tab</guimenu><guimenuitem>Buffers</guimenuitem></menuchoice>."
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
-@@ -22355,19 +24679,19 @@
+@@ -22355,19 +24727,19 @@
  
  #, fuzzy
  #~ msgid ""
@@ -18417,7 +18551,7 @@
  #~ "Tab</guimenu><guimenuitem>Brushes</guimenuitem></menuchoice>."
  #~ msgstr ""
  #~ "Från flikmenyn i en dockningsbar dialog: <menuchoice><guimenu>Lägg till "
-@@ -22377,11 +24701,11 @@
+@@ -22377,11 +24749,11 @@
  #~ msgstr "Daniel Nylander <po@danielnylander.se>, 2009"
  
  #~ msgid ""
@@ -18433,7 +18567,7 @@
  
  #~ msgid "."
  #~ msgstr "."
-@@ -22402,11 +24726,9 @@
+@@ -22402,11 +24774,9 @@
  #~ msgstr "Slingverktyg"
  
  #~ msgid ""
@@ -18447,7 +18581,7 @@
  
  #~ msgid "The <placeholder-1/> pop-menu"
  #~ msgstr "Popupmenyn <placeholder-1/>"
-@@ -22502,31 +24824,29 @@
+@@ -22502,31 +24872,29 @@
  #~ msgstr "Anropa dialogrutan"
  
  #~ msgid ""
@@ -18495,7 +18629,7 @@
  
  #~ msgid "$Revision: 2687 $"
  #~ msgstr "$Revision: 2687 $"
-@@ -22560,8 +24880,8 @@
+@@ -22560,8 +24928,8 @@
  
  #, fuzzy
  #~ msgid ""
@@ -18506,7 +18640,7 @@
  #~ msgstr ""
  #~ "@@image: '../images/dialogs/dialogs-brushes-editor.png'; md5=THIS FILE "
  #~ "DOESN'T EXIST"
-@@ -22590,11 +24910,9 @@
+@@ -22590,11 +24958,9 @@
  
  #, fuzzy
  #~ msgid ""
@@ -18520,7 +18654,7 @@
  
  #~ msgid "2007-09-27"
  #~ msgstr "2007-09-27"
-@@ -22610,16 +24928,15 @@
+@@ -22610,16 +24976,15 @@
  
  #, fuzzy
  #~ msgid ""
@@ -18540,7 +18674,7 @@
  #~ msgstr ""
  #~ "@@image: '../images/dialogs/dialogs-palettes.png'; md5=THIS FILE DOESN'T "
  #~ "EXIST"
-@@ -22635,5 +24952,5 @@
+@@ -22635,5 +25000,5 @@
  #~ "@@image: 'images/dialogs/dialogs-undo-history.png'; md5=THIS FILE DOESN'T "
  #~ "EXIST"
  #~ msgstr ""

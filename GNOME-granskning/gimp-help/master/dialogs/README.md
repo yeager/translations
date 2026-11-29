@@ -5,7 +5,7 @@
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
 - **Lokal arbetskopia efter batch 61:** 1 393 översatta, 702 fuzzy och 1 312 tomma poster; 1 250 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 196 poster i 66 batcher; 1 062 nya översättningar. 129 fuzzy-poster granskades (111 rättades och 20 bedömdes korrekta).
+- **Radgranskat hittills:** 1 217 poster i 67 batcher; 1 083 nya översättningar. 129 fuzzy-poster granskades (111 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -57,3 +57,5 @@ Batch 65 fyllde tolv strängar om dialogrutan för kortkommandon. `l10n-lint` ga
 Batch 66 fyllde 21 strängar om JPEG 2000-komprimering och profiler. `l10n-lint` gav 0 fel och 0 varningar; formatkontrollen godkändes. Hunspell-undantag för kodström, JPEG 2000-koder och profilnamn dokumenteras. Ingen GNOME-inskickning.
 
 Batch 66 fyllde 21 strängar om JPEG 2000-komprimering och profiler. `l10n-lint` gav 0 fel och 0 varningar; formatkontrollen godkändes. Hunspell-undantag för kodström, JPEG 2000-koder och profilnamn dokumenteras. Ingen GNOME-inskickning.
+
+Batch 67 fyllde 21 strängar om färgkartor och indexerade bilder. `l10n-lint` gav 0 fel och 0 varningar; DocBook-markup och tangentkombinationer bevarades. Hunspell-undantag för Ctrl-klick, GIMP-genitiv och färgkartspost dokumenteras. Ingen GNOME-inskickning.
