@@ -1202,3 +1202,7 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | file browser (GIMP file-selection dialog) | filväljare | När användaren väljer eller sparar en fil i GIMP; skilj från filhanterare som öppnar mappar. |
 | error console | felkonsol | GIMP:s dockningsbara dialog som visar programfel; bestämd form felkonsolen. |
 | animation command (editable example parameter) | animeringskommando | Översätt den förklarande metavariabeln i dokumentationens exempel; behåll faktiska kommandon som (replace) och (combine) exakt. |
+| aspect ratio | bildförhållande | Förhållandet mellan bildens bredd och höjd. |
+| offset | förskjutning | X- eller Y-avstånd från bildens referenspunkt. |
+| inch | tum | Svensk måttenhet; används även som UI-etikett. |
+| PostScript Level 2 | PostScript-nivå 2 | PostScript-formatets nivå ska stå kvar; nivå översätts i löptext/etikett. |
