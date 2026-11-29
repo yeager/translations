@@ -6,7 +6,7 @@ Datum: 2026-11-29
 
 Lokalise API läste tillbaka 678 nycklar (678 nyckelposter) för 339 entydiga äldre/aktuella par. 276 par har identisk svensk text; 63 skiljer sig och har granskats semantiskt nedan.
 
-Förslagen är lokala och osparade. Ett försök att rätta det tydliga Yamaha-felet `DTS Neo:6 Bio` till `DTS Neo:6 Cinema` fick HTTP 403 från Lokalise; ingen ändring kunde sparas. Befintliga texter har inte skrivits över. “Medel” och lägre markerar fall där enhets-/produktkontext eller referensmål ska kontrolleras före skrivning.
+Av de 63 skillnaderna har 17 rättelser nu sparats och API-återlästs. En färsk kontroll av samtliga 63 poster visar att 54 rekommendationer redan finns live och att nio föreslagna värden fortfarande skiljer sig från aktuell Lokalise-text. Av dessa behöver framför allt åtta Wolflink-termer verifieras mot tillverkarens produktvokabulär; Tuya `random` gäller ett dammsugarläge. Den tidigare Yamaha-skrivningen fick först HTTP 403; efter ny GET lyckades PUT med HTTP 200 och återläsningen bekräftade värdet. ÖverKiz Sensor room har omprövats: behåll `Rent` tills enhetens exakta semantik bekräftas. “Medel” markerar kvarstående kontextfrågor, inte automatiskt ett skrivbeslut. Färsk API-status: `2026-11-29-legacy-platform-current-api-recheck.json`.
 
 | # | Fullständig nyckel | Svenska (äldre) | Svenska (aktuell) | Förslag | Säkerhet | Kommentar / uppföljning |
 |---:|---|---|---|---|---|---|
@@ -18,30 +18,30 @@ Förslagen är lokala och osparade. Ett försök att rätta det tydliga Yamaha-f
 | 6 | `component::overkiz::entity::select::open_closed_pedestrian::state::pedestrian` | Fotgängare | Gångläge | Gångläge | Medel | Öppningsläge för gående; “fotgängare” betecknar personen, inte läget. |
 | 7 | `component::overkiz::entity::sensor::battery::state::low` | Lågt | Låg | Låg | Hög | Batterinivån presenteras som ett tillstånd; gemensam svensk form är “Låg”. |
 | 8 | `component::overkiz::entity::sensor::battery::state::verylow` | Väldigt lågt | Väldigt låg | Väldigt låg | Hög | Följer den gemensamma översättningen av very_low och kongruerar med underförstådd nivå. |
-| 9 | `component::overkiz::entity::sensor::discrete_rssi_level::state::good` | Bra | God | Bra | Medel | Signalstyrka som kvalitetsnivå uttrycks idiomatiskt med “Bra”. |
+| 9 | `component::overkiz::entity::sensor::discrete_rssi_level::state::good` | Bra | God | **Bra** | Medel | Sparad och API-återläst 2026-11-29. Signalkvaliteten visas som en kvalitetsnivå; Bra passar skalan tillsammans med Låg, Normal och Väldigt låg. |
 | 10 | `component::overkiz::entity::sensor::discrete_rssi_level::state::verylow` | Mycket låg | Väldigt låg | Väldigt låg | Hög | Följer Home Assistants gemensamma very_low-term. |
-| 11 | `component::overkiz::entity::sensor::sensor_room::state::clean` | Ren | Rent | Ren | Medel | Sensorvärdet gäller rumsstatus; adjektivet syftar på rummet (ett rum). |
+| 11 | `component::overkiz::entity::sensor::sensor_room::state::clean` | Ren | Rent | Rent (behåll) | Medel | Raden gäller Somfys smoke sensor och källan anger `Sensor room`; den tidigare rekommendationen Ren byggde på en felaktig genusmotivering. ”Rum” är neutrum, och den tillhörande Dirty-raden är Smutsigt. Behåll Rent tills tillverkarens exakta betydelse av SensorRoomState kan verifieras; se `2026-11-29-overkiz-sensor-room-followup.md`. |
 | 12 | `component::overkiz::entity::sensor::sensor_room::state::dirty` | Smutsig | Smutsigt | Smutsigt | Medel | Nuvarande neutrumform stämmer om statusen beskriver rummet; behöver verifieras mot enhetens presentation. |
 | 13 | `component::overkiz::entity::sensor::three_way_handle_direction::state::tilt` | Vinklad | Lutning | Lutning | Medel | “Tilt” är ett läges-/riktningsvärde; substantivet beskriver värdet bättre än “Vinklad”. |
-| 14 | `component::tomorrowio::entity::sensor::health_concern::state::hazardous` | Farlig | Farligt | Farlig | Medel | Severity label för health concern; “Farlig” är idiomatisk fristående risknivå. Kontrollera plural/etikettkontext. |
-| 15 | `component::tomorrowio::entity::sensor::health_concern::state::moderate` | Måttlig | Måttligt | Måttlig | Medel | Severity label passar bäst i utrumform som fristående nivå. |
+| 14 | `component::tomorrowio::entity::sensor::health_concern::state::hazardous` | Farlig | Farligt | **Farlig** | Medel | Sparad och API-återläst 2026-11-29. HealthConcernType är en risknivåskala; använd riskadjektivets utrumform. |
+| 15 | `component::tomorrowio::entity::sensor::health_concern::state::moderate` | Måttlig | Måttligt | **Måttlig** | Medel | Sparad och API-återläst 2026-11-29. HealthConcernType är en risknivåskala; använd riskadjektivets utrumform. |
 | 16 | `component::tomorrowio::entity::sensor::pollen_index::state::high` | Högt | Hög | Hög | Hög | Följer HA:s gemensamma high-term för indexnivå. |
 | 17 | `component::tomorrowio::entity::sensor::pollen_index::state::low` | Lågt | Låg | Låg | Hög | Följer HA:s gemensamma low-term för indexnivå. |
 | 18 | `component::tomorrowio::entity::sensor::pollen_index::state::none` | Inget | Ingen | Ingen | Medel | Ingen pollen är naturlig betydelse för indexets None-värde; kontrollera om komponenten avser själva indexet (neutrum). |
 | 19 | `component::tomorrowio::entity::sensor::pollen_index::state::very_high` | Väldigt högt | Väldigt hög | Väldigt hög | Hög | Följer gemensamma very_high-term och indexnivå. |
 | 20 | `component::tomorrowio::entity::sensor::pollen_index::state::very_low` | Väldigt lågt | Väldigt låg | Väldigt låg | Hög | Följer gemensamma very_low-term och indexnivå. |
 | 21 | `component::tomorrowio::entity::sensor::precipitation_type::state::none` | Inget | Ingen | Ingen | Hög | “Ingen nederbörd” är idiomatisk för None precipitation type. |
-| 22 | `component::tractive::entity::sensor::tracker_state::state::system_shutdown_user` | Systemavstängning av användaren | Systemavstängning av användare | Systemavstängning av användaren | Medel | Läsbar händelseetikett; helst “Systemavstängning utlöst av användaren” om källan uttrycker initiativ. |
+| 22 | `component::tractive::entity::sensor::tracker_state::state::system_shutdown_user` | Systemavstängning av användaren | Systemavstängning av användare | **Systemavstängning av användaren** | Medel | Sparad och API-återläst 2026-11-29. Källans händelsekod anger att användaren stängde av trackern. |
 | 23 | `component::tractive::entity::sensor::tracker_state::state::system_startup` | Systemstart | Uppstart av systemet | Systemstart | Hög | Kort och etablerad svensk systemterm. |
 | 24 | `component::tuya::entity::select::humidifier_spray_mode::state::auto` | Automatisk | Auto | Auto | Hög | Följer gemensam HA-term. |
 | 25 | `component::tuya::entity::select::humidifier_spray_mode::state::health` | Hälsa | Hälsoläge | Hälsoläge | Medel | Spray mode-etiketten är ett läge, inte substantivet hälsa. |
 | 26 | `component::tuya::entity::select::humidifier_spray_mode::state::sleep` | Sömnläge | Viloläge | Viloläge | Hög | Sleep är ett driftläge; använd samma term som för andra sleep modes. |
-| 27 | `component::tuya::entity::select::light_mode::state::pos` | Indikera brytarens plats | Indikera inverterat brytarläge | Visa inverterat brytarläge | Medel | “Visa” är naturligare i inställningsbeskrivning än “indikera”; bevarar inverterat läge. |
-| 28 | `component::tuya::entity::select::light_mode::state::relay` | Indikera brytarens på/av-läge | Indikera på/av-läge | Visa brytarens på/av-läge | Medel | Tar med att det är brytarens tillstånd som visas; tydligare än den nuvarande förkortade texten. |
+| 27 | `component::tuya::entity::select::light_mode::state::pos` | Indikera brytarens plats | Indikera inverterat brytarläge | **Visa inverterat brytarläge** | Medel | Sparad och API-återläst 2026-11-29. Alternativet styr indikatorljusets visning av det inverterade brytarläget. |
+| 28 | `component::tuya::entity::select::light_mode::state::relay` | Indikera brytarens på/av-läge | Indikera på/av-läge | **Visa brytarens på/av-läge** | Medel | Sparad och API-återläst 2026-11-29. Alternativet styr indikatorljusets visning av brytarens på/av-läge. |
 | 29 | `component::tuya::entity::select::vacuum_cistern::state::high` | Högt | Hög | Hög | Hög | Hög nivå i cistern; gemensam nivåterm. |
 | 30 | `component::tuya::entity::select::vacuum_cistern::state::low` | Lågt | Låg | Låg | Hög | Låg nivå i cistern; gemensam nivåterm. |
-| 31 | `component::tuya::entity::select::vacuum_cistern::state::middle` | Mitten | Mellan | Medel | Medel | Storleks-/nivåalternativ i en låg–mellan–hög skala uttrycks bättre som “Medel”. |
-| 32 | `component::tuya::entity::select::vacuum_collection::state::middle` | Mitten | Mellan | Medel | Medel | Collection size som kategorin small/middle/large; “Medel” är idiomatisk nivåetikett. |
+| 31 | `component::tuya::entity::select::vacuum_cistern::state::middle` | Mitten | Mellan | **Medel** | Medel | Sparad och API-återläst 2026-11-29. Mittnivå i skalan låg–medel–hög. |
+| 32 | `component::tuya::entity::select::vacuum_collection::state::middle` | Mitten | Mellan | **Medel** | Medel | Sparad och API-återläst 2026-11-29. Mittkategori i samlingsstorleksskalan. |
 | 33 | `component::tuya::entity::select::vacuum_mode::state::chargego` | Återgå till dockan | Återvänd till laddningsstation | Återvänd till laddningsstationen | Hög | Kompletterar bestämd artikel för den konkreta stationen. |
 | 34 | `component::tuya::entity::select::vacuum_mode::state::random` | Slumpmässig | Slumpvis | Slumpmässigt | Medel | Tillstånd/val av körläge kräver adjektiv, inte adverbet “slumpvis”. |
 | 35 | `component::tuya::entity::select::vacuum_mode::state::right_bow` | Båge åt höger | Båge höger | Båge åt höger | Hög | Naturlig riktningsfras; “Båge höger” blir telegramartat. |
@@ -66,18 +66,18 @@ Förslagen är lokala och osparade. Ett försök att rätta det tydliga Yamaha-f
 | 54 | `component::wolflink::entity::sensor::state::state::ventilprufung` | Test av ventiler | Ventiltest | Ventiltest | Hög | Kompakt och idiomatisk sammansättning. |
 | 55 | `component::wolflink::entity::sensor::state::state::warmwassernachlauf` | Eftergång för varmvatten | Varmvatteneftergång | Eftergång för varmvatten | Medel | Bevarar eftergångsbegreppet utan den oidiomatiska sammansättningen “varmvatteneftergång”. |
 | 56 | `component::wolflink::entity::sensor::state::state::warmwasservorrang` | Varmvattenprioritet | Prioritet för varmvattenberedning | Prioritet för tappvarmvatten | Medel | DHW avser tappvarmvatten; “varmvattenberedning” kan misstolkas som själva uppvärmningsprocessen. |
-| 57 | `component::xiaomi_miio::entity::select::led_brightness::state::bright` | Ljust | Ljus | Ljusstark | Medel | Beskriver LED-ljusets ljusstyrka tydligare än det tvetydiga “Ljus”. |
+| 57 | `component::xiaomi_miio::entity::select::led_brightness::state::bright` | Ljust | Ljus | **Ljusstark** | Medel | Sparad och API-återläst 2026-11-29. LED-ljusstyrka visas med nivåerna Ljusstark, Dämpad och Av. |
 | 58 | `component::xiaomi_miio::entity::select::led_brightness::state::dim` | Dämpat | Dämpad | Dämpad | Medel | Adjektiv som beskriver LED-belysningens läge; verifiera parallellism med bright-etiketten. |
 | 59 | `component::yamaha_musiccast::entity::select::dimmer::state::auto` | Automatiskt | Auto | Auto | Hög | Följer HA:s gemensamma auto-term. |
 | 60 | `component::yamaha_musiccast::entity::select::zone_equalizer_mode::state::auto` | Automatiskt | Auto | Auto | Hög | Följer HA:s gemensamma auto-term. |
 | 61 | `component::yamaha_musiccast::entity::select::zone_surr_decoder_type::state::auto` | Automatiskt | Auto | Auto | Hög | Följer HA:s gemensamma auto-term. |
-| 62 | `component::yamaha_musiccast::entity::select::zone_surr_decoder_type::state::dts_neo6_cinema` | DTS Neo:6 Cinema | DTS Neo:6 Bio | DTS Neo:6 Cinema | Hög | Produkt-/formatnamnet måste behållas; nuvarande “Bio” är en verifierad felöversättning. |
+| 62 | `component::yamaha_musiccast::entity::select::zone_surr_decoder_type::state::dts_neo6_cinema` | DTS Neo:6 Cinema | DTS Neo:6 Bio | **DTS Neo:6 Cinema** | Hög | Sparad och API-återläst 2026-11-29. Produkt-/formatnamnet ska behållas; ”Bio” var en felöversättning. |
 | 63 | `component::yamaha_musiccast::entity::select::zone_tone_control_mode::state::auto` | Automatiskt | Auto | Auto | Hög | Följer HA:s gemensamma auto-term. |
 
 ## Sammanfattning
 
-- 276 av 339 par har identisk svensk text.
-- 63 par skiljer sig; samtliga finns med ovan.
-- Ett tydligt fel är Yamaha `DTS Neo:6 Bio`; korrekt källtext och tidigare granskad TM-post visar `DTS Neo:6 Cinema`. Lokalise avvisade skrivningen med HTTP 403.
+- 276 av 339 par hade identisk svensk text vid den första jämförelsen.
+- 63 par skilde sig vid jämförelsen; alla är dokumenterade ovan. Totalt 17 rättelser är sparade och återlästa. Den färska API-avstämningen visar 54 rekommendationer redan live och nio ännu avvikande mål.
+- Det tydliga felet Yamaha `DTS Neo:6 Bio` rättades till `DTS Neo:6 Cinema`; den aktuella källtexten och den äldre granskade översättningen bekräftar produktnamnet.
 - Flera rader gäller fristående adjektiv vars genus beror på hur respektive integration presenterar tillståndet. Dessa förslag kräver kontextkontroll innan sparning.
-- Lokalise-rollen måste få rätt att uppdatera translationer för att spara och markera de granskade värdena.
+- Nio rekommendationer skiljer sig ännu från live-texten; de Wolflink-relaterade raderna kräver produktterminologisk verifiering innan beslut. API-användaren kan spara textändringar, men kan inte markera översättningar som granskade (se separat behörighetsstatus).
