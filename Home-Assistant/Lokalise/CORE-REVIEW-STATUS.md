@@ -1333,24 +1333,28 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 
 ### Senaste batch: 8558–8677
 
-120 positioner granskades rad för rad: 65 aktuella källmatchningar, 16 live-referenser och 39 historiska källvägar. 37 texter sparades och API-återlästes; 16/16 referenser och 29/29 mappade ägare verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 49 296 poster. Nästa position: **8678**. Se `2026-11-29-reviewed-core-gap-0066-position-08558-08677.md`.
+120 positioner granskades rad för rad: 65 aktuella källmatchningar, 16 live-referenser och 39 historiska källvägar. 37 texter sparades och API-återlästes; 16/16 referenser och 29/29 mappade ägare verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 137 poster. Nästa position: **8678**. Se `2026-11-29-reviewed-core-gap-0066-position-08558-08677.md`.
 
 ### Senaste batch: 8678–8797
 
-120 positioner granskades rad för rad: 105 aktuella källmatchningar, fem live-referenser och tio historiska/omdöpta källvägar. Sex texter sparades och API-återlästes; 5/5 referenser verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 49 411 poster. Nästa position: **8798**. Se `2026-11-29-reviewed-core-gap-0067-position-08678-08797.md`.
+120 positioner granskades rad för rad: 105 aktuella källmatchningar, fem live-referenser och tio historiska/omdöpta källvägar. Sex texter sparades och API-återlästes; 5/5 referenser verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 122 poster. Nästa position: **8798**. Se `2026-11-29-reviewed-core-gap-0067-position-08678-08797.md`.
 
 ### Senaste batch: 8798–8917
 
-120 positioner granskades rad för rad: 116 aktuella källmatchningar, två live-referenser och två historiska NUT-nycklar. 20 texter sparades och API-återlästes; 2/2 referenser verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 49 529 poster. Nästa position: **8918**. Se `2026-11-29-reviewed-core-gap-0068-position-08798-08917.md`.
+120 positioner granskades rad för rad: 116 aktuella källmatchningar, två live-referenser och två historiska NUT-nycklar. 20 texter sparades och API-återlästes; 2/2 referenser verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 121 poster. Nästa position: **8918**. Se `2026-11-29-reviewed-core-gap-0068-position-08798-08917.md`.
 
 ### Senaste batch: 8918–9037
 
-120 positioner granskades rad för rad: 105 aktuella källmatchningar, fem live-referenser och tio historiska/omlagda källvägar. 25 texter sparades och API-återlästes; 5/5 referenser verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 49 644 poster. Nästa position: **9038**. Se `2026-11-29-reviewed-core-gap-0069-position-08918-09037.md`.
+120 positioner granskades rad för rad: 105 aktuella källmatchningar, fem live-referenser och tio historiska/omlagda källvägar. 25 texter sparades och API-återlästes; 5/5 referenser verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 121 poster. Nästa position: **9038**. Se `2026-11-29-reviewed-core-gap-0069-position-08918-09037.md`.
 
 ### Senaste batch: 9038–9157
 
-120 positioner granskades: 107 aktuella källmatchningar, tre live-referenser och tio historiska Tractive/SMS-nycklar. 28 texter sparades och API-återlästes; 3/3 referenser verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 49 751 poster. Nästa position: **9158**. Se `2026-11-29-reviewed-core-gap-0070-position-09038-09157.md`.
+120 positioner granskades: 107 aktuella källmatchningar, tre live-referenser och tio historiska Tractive/SMS-nycklar. 28 texter sparades och API-återlästes; 3/3 referenser verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 120 poster. Nästa position: **9158**. Se `2026-11-29-reviewed-core-gap-0070-position-09038-09157.md`.
 
 ### Senaste batch: 9158–9277
 
-120 positioner granskades: 103 aktuella källmatchningar, 12 live-referenser och fem historiska nycklar utan exakt aktuell källväg. 44 texter sparades och API-återlästes; 12/12 referenser verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 49 818 poster. Nästa position: **9278**. Se `2026-11-29-reviewed-core-gap-0071-position-09158-09277.md`.
+120 positioner granskades: 103 aktuella källmatchningar, 12 live-referenser och fem historiska nycklar utan exakt aktuell källväg. 44 texter sparades och API-återlästes; 12/12 referenser verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 119 poster. Nästa position: **9278**. Se `2026-11-29-reviewed-core-gap-0071-position-09158-09277.md`.
+
+### Senaste batch: 9278–9397
+
+120 positioner granskades mot Core `caed1d35c8939e89e5a4431cb4e0efb5429eefca`: 47 direkta källmatchningar, 46 referenser och 27 historiska/omlagda vägar. Alla 46 referenser verifierades; 14 vägar mappades till aktuella ägare och 13 AccuWeather-värden klassades som historiska. 13 textvärden sparades; 18 poster API-återlästes. Tomma mål 0, platshållaravvikelser 0, tidigare fullgranskade 0. `svlang` utan skrivregelfel eller anglicismer. Hunspell-träffarna var kodidentifierare, datumformat och en korrekt sammansättning. Lokalise nekar granskningsstatus med HTTP 403. TMX validerar med 104 poster. Nästa position: **9398**. Se `2026-11-29-reviewed-core-gap-0072-position-09278-09397.md`.
