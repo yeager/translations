@@ -1330,3 +1330,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Granskningslucka 65 · 2026-11-29
 
 120 positioner (8438–8557): 31 direkta källmatchningar, 55 live-referenser och 34 äldre källvägar mappade till 29 aktuella ägare. Alla referenser och mappningar verifierades; tomma mål 0, platshållare 120/120. 11 texter sparades och API-återlästes. `svlang` utan skrivregelfel eller anglicismer. Reolinks engelska källfel lades till i PR #195329. Lokalise avvisade `is_reviewed` med 403 behörighetsfel. TMX validerar med 49 198 poster. Nästa position 8558. Se `2026-11-29-reviewed-core-gap-0065-position-08438-08557.md`.
+
+### Senaste batch: 8558–8677
+
+120 positioner granskades rad för rad: 65 aktuella källmatchningar, 16 live-referenser och 39 historiska källvägar. 37 texter sparades och API-återlästes; 16/16 referenser och 29/29 mappade ägare verifierades. Tomma mål 0, platshållare 120/120, tidigare granskade 0. `svlang` utan skrivregelfel eller anglicismer. Lokalise nekar statusändring med 403. TMX validerar med 49 296 poster. Nästa position: **8678**. Se `2026-11-29-reviewed-core-gap-0066-position-08558-08677.md`.
