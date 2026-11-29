@@ -122,3 +122,6 @@ Batch 92 granskade 31 poster om MNG-, JPEG XL- och JPEG-export; 30 nya svenska �
 
 
 Batch 93 granskade 31 poster om JPEG-omstartsmarkörer, underprovtagning, DCT och JPEG 2000. 30 nya svenska översättningar; beteckningen `J2K` behölls oförändrad. Strukturkontroll och `l10n-lint` godkända (0 avvikelser, 0 fel, 0 varningar). Hunspell-undantag för formatnamn, MCU, DCT och färgtekniska sammansättningar dokumenteras i `hunspell-undantag-batch-93.md`. Nu återstår 647 synliga oöversatta strängar; 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
+
+
+Batch 94 granskade 31 poster om ICO-/ICNS-format och HTML-tabeller. 28 nya svenska översättningar; `ico`, `icns` och `C` behölls oförändrade som format-/språkidentifierare. Strukturkontroll och `l10n-lint` godkända (0 avvikelser, 0 fel, 0 varningar). Hunspell-undantag för formatnamn, HTML-tagnamn och svenska sammansättningar finns i `hunspell-undantag-batch-94.md`. Nu återstår 616 synliga oöversatta strängar; 62 källmarkerade `@@image`-metadata lämnas tomma. Ingen GNOME-inskickning.
