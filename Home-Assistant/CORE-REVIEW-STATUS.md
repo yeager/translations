@@ -8,7 +8,7 @@ Senast uppdaterad: 2026-11-29
 
 ## Aktuellt läge
 
-Core-täckningen och pågående API-behörighet dokumenteras i den detaljerade rapporten [Lokalise/CORE-REVIEW-STATUS.md](Lokalise/CORE-REVIEW-STATUS.md). Senaste verifiering mot upstream `d196f8e1c81f381e13aff5c16173a065e4d63d8a`: 68 366 av 68 569 aktuella Core-strängnycklar har svensk måltext; 203 nycklar saknas helt. Fullständiga nycklar och förslag finns i `Home-Assistant/Lokalise/2026-11-29-missing-203-key-review.md`. Inget av dessa förslag är sparat i Lokalise eftersom API-token/rollen saknar adminrätten `Manage keys`.
+Senaste verifiering mot upstream d196f8e1c81f381e13aff5c16173a065e4d63d8a: effektiv täckning **68 568/68 569**. 68 366 nycklar matchar exakt; 198 sparade par har extra terminalt kolon i Lokalise; fyra källblad täcks via options-, plural- eller referensnycklar; en LaMetric-nyckel saknas. Rollen saknar Manage keys. Full avstämning: Home-Assistant/Lokalise/2026-11-29-current-core-source-key-coverage.md.
 
 Tidigare batchhistorik följer nedan; den ska läsas som historik, inte som aktuell täckningsstatus.
 

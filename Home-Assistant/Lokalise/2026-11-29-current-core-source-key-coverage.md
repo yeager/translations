@@ -1,29 +1,21 @@
-# Avstämning av aktuella HA Core-nycklar – 2026-11-29
+# HA Core: aktuell nyckeltäckning – 2026-11-29
 
-Källrevision: `d196f8e1c81f381e13aff5c16173a065e4d63d8a`. Lokalise-projekt `130246255a974bd3b5e8a1.51616605`.
+Upstream home-assistant/core revision: d196f8e1c81f381e13aff5c16173a065e4d63d8a. Lokalise project 130246255a974bd3b5e8a1.51616605.
 
-## Resultat
+## Avstämning
 
-- Aktuella källnycklar: **68 569**.
-- Exakt nyckelnamn med engelsk och svensk text: **68 366**.
-- **198** poster har redan sparade EN/SV-texter men nyckelnamnet innehåller ett extra kolon (`:::`) i terminalvärdet. Dessa är inte tomma översättningar.
-- **5** nycklar saknas faktiskt i Lokalise; svenska mål finns bara som lokala förslag.
-- Om administratör rättar de 198 nyckelnamnen blir den matchande täckningen **68 564/68 569**; fem nycklar återstår att skapa.
+- **68 569** källblad i aktuell Core-källa.
+- **68 366** blad har en exakt motsvarande Lokalise-nyckel med engelsk och svensk text.
+- **198** blad har befintliga EN/SV-översättningar under Lokalise-nycklar med ett extra terminalt kolon (:::). De behöver namnändras; översättningstexten är redan sparad.
+- **4** blad täcks genom befintliga ägarnycklar: Denons plural-optionsnyckel, två Roborock-former på en pluralnyckel och RGBW-beskrivningens delade referensmål.
+- **1** blad saknar svensk måltext helt: LaMetric Win 2. Förslag Vinst 2, enligt syskonöversättningen Win 1 → Vinst 1; förslaget är ännu inte sparat.
+- Effektiv täckning: **68 568/68 569**.
 
-## Behörighet
+Lokalise-kontot är Member och saknar Manage keys. Därför kan de 198 nyckelnamnen inte rättas och LaMetric-nyckeln inte skapas med nuvarande behörighet. Lokalise API:t kräver den behörigheten för nyckeländringar: [Update a key](https://developers.lokalise.com/reference/update-a-key), [Create keys](https://developers.lokalise.com/reference/create-keys).
 
-API-kontot är medlem utan `Manage keys`. Lokalises API kräver administratörsrättigheten för att byta namn på eller skapa nycklar. Därför går det inte att registrera rätt nyckelnamn eller lägga in de fem luckorna med nuvarande behörighet. Översättningstexten för 198 existerande rader är redan sparad; de fem förslagen är inte sparade.
+## Underlag
 
-## Fem verkligt saknade nycklar
-
-| Fullständig nyckel | Engelska | Lokalt svenskt förslag | Status |
-|---|---|---|---|
-| `component::denon_rs232::selector::model::options::other` | Other | Övrigt | Ej sparat; contextual-tm-selection |
-| `component::lametric::selector::sound::options::win2` | Win 2 | Vinstljud 2 | Ej sparat; local-proposal |
-| `component::light::services::turn_on::fields::rgbw_color::description` | The color in RGBW format. A list of four integers between 0 and 255 representing the values of red, green, blue, and white. | Färgen i RGBW-format, angiven som en lista med fyra heltal mellan 0 och 255 för värdena rött, grönt, blått och vitt. | Ej sparat; local-proposal |
-| `component::roborock::entity::select::cleaning_cycles::state::one` | 1x | 1 gång | Ej sparat; local-proposal |
-| `component::roborock::entity::select::cleaning_cycles::state::two` | 2x | 2 gånger | Ej sparat; local-proposal |
-
-## 198 poster med felaktigt nyckelnamn
-
-Fullständig nyckel, faktisk Lokalise-nyckel, IDs och aktuell EN/SV-text finns rad för rad i `2026-11-29-current-core-key-reconciliation.json`. Nyckel-ID och text återlästes från Lokalise API.
+- 2026-11-29-current-core-key-reconciliation.json: alla 203 avvikande källblad med faktiskt nyckelnamn, måltext, status och kopplingsgrund.
+- 2026-11-29-malformed-key-name-api-readback.json: färsk API-återläsning för 198 befintliga felaktigt namngivna nycklar.
+- 2026-11-29-missing-203-key-review.md: kort språkgranskningssammanfattning.
+- 2026-11-29-current-core-source-key-coverage.json: maskinläsbara täckningstal.

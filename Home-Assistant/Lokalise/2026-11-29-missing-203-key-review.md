@@ -1,24 +1,30 @@
-# HA Core: granskning av 203 nyckelavvikelser
+# HA Core: avstämning av 203 källnycklar – 2026-11-29
 
-Källrevision `d196f8e1c81f381e13aff5c16173a065e4d63d8a`. Alla 203 aktuella källnycklar är radvis avstämda mot färsk Lokalise-API-data och aktuell källtext.
+Källrevision `d196f8e1c81f381e13aff5c16173a065e4d63d8a`; aktuellt Lokalise-index den 2026-11-29. Alla källnycklar i avvikelselistan är kontrollerade mot `strings.json`, nyckelindex och tidigare granskningsdata.
 
-## Status
+## Resultat
 
-- 198: översättning finns redan i Lokalise under nyckelnamn med extra `:` (sista `:::`). Källtexten matchar aktuell upstream och svensk måltext är ifylld. Ingen ny översättning ska skapas; administratör behöver rätta nyckelnamnet.
-- 5: nyckeln saknas faktiskt. Svenska mål nedan är förslag och är inte sparade.
-- Konto saknar Lokalise `Manage keys`, vilket krävs för namnändring och nyckelskapande.
-- API-färsk återläsning per faktisk Lokalise-key ID, engelsk translation ID och svensk translation ID finns i `2026-11-29-current-core-key-reconciliation.json`.
+- **68 366** nycklar matchar exakt och har engelsk och svensk text.
+- **198** översättningspar finns under nycklar med extra terminalt kolon (`:::`); texten finns redan, nyckelnamnen behöver rättas.
+- **4** källblad täcks av befintlig options-/pluralnyckel eller referensmål.
+- **1** nyckel saknas faktiskt: LaMetric `Win 2`. Förslag: **Vinst 2**, parallellt med befintliga `Win 1` → `Vinst 1`.
+- Effektiv täckning är **68 568/68 569**. Konto saknar `Manage keys`, så administratör krävs för 198 namnändringar och att skapa en nyckel.
 
-## De fem saknade nycklarna
+## Den enda verkliga luckan
 
 | Fullständig nyckel | EN | Svenskt förslag | Kommentar |
 |---|---|---|---|
-| `component::denon_rs232::selector::model::options::other` | Other | Övrigt | Befintlig TM har både ”Annat” och ”Övrigt”; välj ”Övrigt” som fristående alternativ för annan modell. |
-| `component::lametric::selector::sound::options::win2` | Win 2 | Vinstljud 2 | LaMetric-ljudalternativ; syskonvärdet ”Win 1” talar för ett namngivet vinstljud. Förslaget kräver kontroll i enhetens ljudlista. |
-| `component::light::services::turn_on::fields::rgbw_color::description` | The color in RGBW format. A list of four integers between 0 and 255 representing the values of red, green, blue, and white. | Färgen i RGBW-format, angiven som en lista med fyra heltal mellan 0 och 255 för värdena rött, grönt, blått och vitt. | Översatt efter integrationskontext. Detta är ett lokalt förslag, inte en måltext sparad i Lokalise. |
-| `component::roborock::entity::select::cleaning_cycles::state::one` | 1x | 1 gång | Roborock: rengöringscykelns antal; ”gång/gånger” gör multiplikatorn idiomatisk på svenska. |
-| `component::roborock::entity::select::cleaning_cycles::state::two` | 2x | 2 gånger | Roborock: rengöringscykelns antal; ”gång/gånger” gör multiplikatorn idiomatisk på svenska. |
+| `component::lametric::selector::sound::options::win2` | Win 2 | Vinst 2 | LaMetric-alternativet ”Win 2” är parallellt med den befintliga översättningen ”Win 1” → ”Vinst 1”. Lämna 2 oförändrat. |
 
-## Övriga poster
+## Fyra källblad som redan täcks
 
-De 198 raderna är samtliga listade i JSON-underlaget med fullständig förväntad nyckel, faktiskt Lokalise-nyckelnamn, key ID, engelsk/svensk text och translation-ID:n. 48 poster saknade tidigare radgranskningsnotering; de har granskats mot kontext. Två HDFury-fel har sparats och API-återlästs; deras nya måltexter finns i TMX.
+| Källblad | Befintlig Lokalise-nyckel | Svensk täckning |
+|---|---|---|
+| `component::denon_rs232::selector::model::options::other` | `component::denon_rs232::selector::model::options` | Annat |
+| `component::light::services::turn_on::fields::rgbw_color::description` | `component::light::common::field_rgbw_color_description` | Färgen i RGBW-format. En lista med fyra heltal mellan 0 och 255 som representerar värdena för rött, grönt, blått och vitt. |
+| `component::roborock::entity::select::cleaning_cycles::state::one` | `component::roborock::entity::select::cleaning_cycles::state` | one: 1×; other (source two): 2× |
+| `component::roborock::entity::select::cleaning_cycles::state::two` | `component::roborock::entity::select::cleaning_cycles::state` | one: 1×; other (source two): 2× |
+
+## Nycklar med extra kolon
+
+Alla 198 poster med faktisk nyckel, key-ID, engelska/svenska texter och translation-ID:n finns i `2026-11-29-current-core-key-reconciliation.json` och API-återläsningen `2026-11-29-malformed-key-name-api-readback.json`.
