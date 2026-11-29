@@ -5,7 +5,7 @@
 - **Senaste POT:** hämtad och kontrollerad 2026-11-29; 3 407 aktiva poster; SHA-256 `c5aec982c9e18537036ffab48274bd10e8991e844cda46c00e298bf506665d71`
 - **Damned Lies före arbetet:** 271 översatta, 834 fuzzy, 2 302 oöversatta
 - **Lokal arbetskopia efter batch 61:** 1 393 översatta, 702 fuzzy och 1 312 tomma poster; 1 250 synliga strängar och 62 tomma, källmarkerade oöversättningsbara `@@image`-metadata återstår.
-- **Radgranskat hittills:** 1 234 poster i 68 batcher; 1 100 nya översättningar. 129 fuzzy-poster granskades (111 rättades och 20 bedömdes korrekta).
+- **Radgranskat hittills:** 1 248 poster i 69 batcher; 1 114 nya översättningar. 129 fuzzy-poster granskades (111 rättades och 20 bedömdes korrekta).
 
 Original aktuell PO, POT, aktivitetssida, granskad PO och unified diff finns i denna katalog. Arbetsfilen är `gimp-help.master.dialogs.sv.working-2026-11-28.po`; detaljer per batch finns i arkivet `reviews/gnome-progress/`.
 
@@ -61,3 +61,5 @@ Batch 66 fyllde 21 strängar om JPEG 2000-komprimering och profiler. `l10n-lint`
 Batch 67 fyllde 21 strängar om färgkartor och indexerade bilder. `l10n-lint` gav 0 fel och 0 varningar; DocBook-markup och tangentkombinationer bevarades. Hunspell-undantag för Ctrl-klick, GIMP-genitiv och färgkartspost dokumenteras. Ingen GNOME-inskickning.
 
 Batch 68 fyllde 17 strängar om färgkartans knappar, snabbmeny och markering. Rättade en felaktig TM-träff som angav förgrundsfärg i stället för bakgrundsfärg. `l10n-lint` gav 0 fel och 0 varningar; keycap-taggar bevarades. Hunspell-undantag för Ctrl/Skift-klick dokumenteras. Ingen GNOME-inskickning.
+
+Batch 69 fyllde 14 strängar om PDF-import. `l10n-lint` rapporterade 0 fel och en varning för bindestrecket i det bokstavliga exemplet `<userinput>4-7,9</userinput>`; exemplet måste bevaras exakt. Övriga formatkontroller godkändes. Hunspell-undantag för `.pdf` och XCF dokumenteras. Ingen GNOME-inskickning.
