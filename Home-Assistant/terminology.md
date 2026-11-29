@@ -209,3 +209,5 @@ påfyllningsräknare.
 
 | MQTT topic | MQTT-ämne | MySensors: ämnen som MQTT-meddelanden publiceras till och prenumereras på. |
 | Baud rate | baudhastighet | Etablerad svensk fackterm för seriell överförings inställning; baudfrekvens är missvisande. |
+
+| Frost guard (Netatmo thermostat) | frostskydd | Termostatens frysskyddsläge; skilj från en fristående frostvakt. |

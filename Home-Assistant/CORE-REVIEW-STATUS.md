@@ -1043,3 +1043,8 @@ Nästa 120 nycklar (indexpositioner 2847–2975) har radgranskats. 113 aktuella 
 ### Helindexlucka 21 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 2847–2975) har radgranskats. 113 aktuella källnycklar består av 56 direkta matchningar och 57 referenser; sju äldre nycklar saknar aktuell källväg, var redan identifierade i Git-historikrapporten och lämnas oförändrade. Elva ändringar sparades och återlästes från Lokalise, alla 57 referenser matchar live och platshållare passerar 120/120. MySensors MQTT-ämnen och baudhastighet rättades; MySensors- och Tesla-produktnamn behölls. Se `2026-11-29-reviewed-core-gap-0021-position-02847-02975.md`, QA och manifest.
+
+
+### Helindexlucka 22 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 2976–3099) har radgranskats. 111 aktuella källnycklar består av 59 direkta matchningar och 52 referenser; nio äldre nycklar saknar aktuell källväg, fanns redan dokumenterade i äldre källhistorikrapporter och lämnas oförändrade. Sjutton textändringar sparades och återlästes från Lokalise, alla 52 referenser matchar live och platshållare passerar 120/120. AirVisual-, MySensors-, Subaru-, Total Connect- och Z-Wave-strängar granskades; Netatmos frostskyddsterm korrigerades. Se `2026-11-29-reviewed-core-gap-0022-position-02976-03099.md`, QA och manifest.
