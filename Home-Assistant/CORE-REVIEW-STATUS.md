@@ -958,3 +958,8 @@ Terminologiverifiering av Husqvarna GeoFence ledde till en separat retroaktiv ko
 ### Senaste batch: 48 617–48 736
 
 120 positioner granskades: 84 direkta strängar, 25 referenser och 11 historiska poster som redan fanns dokumenterade. Sex MTA-strängar korrigerades; två Mastodon-mål uppdaterades retroaktivt så att samtliga referenser matchar. Platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med Advantage Air, Daikin, Hypontech, Indevolt, MTA och Mealie-termer; 19/19 tester passerade utan release. TMX validerar med 33 308 poster (33 077 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 737**; **28 804 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48617-48736.md` och JSON-underlagen.
+
+
+### Senaste återgranskning · 2026-11-29
+
+Block **72 617–72 736:** 120/120 aktiva nycklar återgranskade. 103 direkta källtexter och 17 referenser till 16 live-kontrollerade ägare; platshållare matchar 120/120. En iZone-beskrivning rättades till `Minimalt luftflöde`/`Maximalt luftflöde`, sparades och API-återlästes. Se `2026-11-29-reviewed-core-72617-72736.md` och QA/manifest.

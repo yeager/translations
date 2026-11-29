@@ -1038,3 +1038,8 @@ Senaste live-deltabatch: `2026-11-28-reviewed-live-delta-927700837-929913502.md`
 ### Senaste återgranskning · 2026-11-29
 
 Block **72 497–72 616:** 120/120 nycklar återverifierade. 116 direkta källmatchningar och fyra referenser till fyra live-kontrollerade ägare; 120/120 platshållare och TM-par stämmer. Inga säkra Lokalise-måländringar. Sju Midea-matprogramnamn har markerats med enskild uppföljningskommentar eftersom även den engelska källan är oklar och originalnamn saknas; de har inte gissats om. Se `2026-11-29-reviewed-core-72497-72616.md` och QA/manifest.
+
+
+### Senaste återgranskning · 2026-11-29
+
+Block **72 617–72 736:** 120/120 aktiva nycklar återgranskade. 103 direkta källtexter och 17 referenser till 16 live-kontrollerade ägare; platshållare matchar 120/120. En iZone-beskrivning rättades till `Minimalt luftflöde`/`Maximalt luftflöde`, sparades och API-återlästes. Se `2026-11-29-reviewed-core-72617-72736.md` och QA/manifest.
