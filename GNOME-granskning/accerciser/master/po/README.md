@@ -10,3 +10,8 @@
 - Hunspell-svenska: inga uppenbara stavfel i ändringarna. Ordboken markerar produktnamnet `Accerciser`, projektets fackterm `insticksmodul` med böjningar, `nederpanelen` och acceleratorordet `vervaka`; dessa är rimliga undantag.
 - Översättarmetadata: `Daniel Nylander <gnome@danielnylander.se>`, 2026-11-26.
 - GNOME-inskick: inget — enligt arbetsinstruktionen.
+
+## Terminologirättelse 2026-11-29 — sv
+
+- 1 befintlig översättning ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
+- Sammanlagt 60 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.

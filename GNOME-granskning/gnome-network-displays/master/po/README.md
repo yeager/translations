@@ -16,3 +16,8 @@ anger Daniel Nylander som senaste översättare.
 eller varningar. Den granskade filen är komplett och fuzzy-fri.
 
 - GNOME-inskick: 2026-11-26 via Damned Lies API; kommentaren `Granskad och klar` och aktivitetssidan verifierade; statistik 35/0/0.
+
+## Terminologirättelse 2026-11-29 — sv
+
+- 2 befintliga översättningar ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
+- Sammanlagt 4 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.

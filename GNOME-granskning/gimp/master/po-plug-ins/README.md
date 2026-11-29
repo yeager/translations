@@ -12,3 +12,8 @@
 
 Filerna `*.original.po`, `*.master.pot`, `*.reviewed.po` och `*.review.diff` innehåller aktuell upstream-baslinje, POT, granskad katalog och unified diff.
 - GNOME-inskick: uppladdad till Damned Lies API 2026-11-26 med kommentaren `Granskad och klar`; aktivitetssidan verifierar 3 723/0/0.
+
+## Terminologirättelse 2026-11-29 — sv
+
+- 5 befintliga översättningar ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
+- Sammanlagt 155 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.

@@ -8,3 +8,8 @@
 - Översättarmetadata: `Daniel Nylander <gnome@danielnylander.se>`, 2026-11-23 13:30+0100.
 - GNOME-inskick: inget — enligt arbetsinstruktionen.
 - Slutlig lokal status: 557 översatta, 0 fuzzy, 0 oöversatta.
+
+## Terminologirättelse 2026-11-29 — sv
+
+- 4 befintliga översättningar ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
+- Sammanlagt 6 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.

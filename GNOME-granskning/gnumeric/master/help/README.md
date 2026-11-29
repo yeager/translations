@@ -35,3 +35,9 @@ Samtliga 399 kvarvarande tomma poster är externa bildreferenser (`external ref=
 Damned Lies-inskick: 2026-11-25 via API. Kommentaren var `Granskad och klar. Argumentnamnen i hjälptexterna är översatta; funktionsidentifierarna är bevarade.` Aktivitetssidan visar den inskickade filen och 8 556/0/399. De 399 tomma posterna är källmarkerade externa bildreferenser.
 
 För att klara Damned Lies gräns på 3 MiB skickades en separat uppladdningskopia med endast aktuella POT-poster och utan källradreferenser. Den har exakt samma nycklar, pluralformer och översättningar som den arkiverade granskade filen (`msgfmt --check` godkänd).
+
+
+## Terminologirättelse 2026-11-29 — sv
+
+- 2 befintliga översättningar ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
+- Sammanlagt 4747 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.

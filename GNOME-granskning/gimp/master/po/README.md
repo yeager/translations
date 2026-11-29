@@ -8,3 +8,8 @@ Den granskade ändringen rättar den saknade tomraden i formatsträngen `Saving 
 Validering: `msgfmt --check` godkänd. `l10n-lint` har ett dokumenterat undantag: den svenska licensupplysningen innehåller två extra styckebrytningar jämfört med engelskan för att tydligt skilja den informella översättningen från den juridiskt styrande originaltexten. Övriga återstående lintvarningar gäller etablerade GIMP-acceleratorer och tekniska strängar.
 
 GNOME-inskickningen verifierades 2026-11-26 på aktivitetssidan.
+
+## Terminologirättelse 2026-11-29 — sv
+
+- 1 befintlig översättning ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
+- Sammanlagt 2 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.

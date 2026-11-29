@@ -8,3 +8,8 @@
 - Validering: `msgfmt --check --statistics` och `msgcmp` godkända; markup, formatplatshållare, tangenter och knappar kontrollerade. `l10n-lint` rapporterar 0 fel och 36 dokumenterade varningar; de granskade avser naturlig svensk interpunktion, established GIMP-terminologi, skyddad DocBook-text och en falsk-vän-träff. `hunspell-sv` är körd; tekniska namn och sammansättningar finns i `hunspell-sv-okända-ord.txt`.
 - Inskickad via Damned Lies API 2026-11-26 23:20 UTC med kommentaren `Granskad och klar`. Aktivitetssidan bekräftar sammanslagning; statistik 1 105/0/0.
 - Översättarmetadata: Daniel Nylander <gnome@danielnylander.se>.
+
+## Terminologirättelse 2026-11-29 — sv
+
+- 1 befintlig översättning ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
+- Sammanlagt 630 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.

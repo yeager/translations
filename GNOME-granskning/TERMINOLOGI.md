@@ -90,7 +90,7 @@ listan är stöd, inte en ursäkt för mekanisk ersättning.
 |---|---|---|
 | application / app | program | *App* kan användas i produktnamn eller etablerad mobilkontext. |
 | extension | tillägg | |
-| plugin | insticksmodul | Använd *tillägg* när GNOME-modulen använder termen extension. |
+| plugin | insticksmodul | Använd *tillägg* när GNOME-modulen använder termen extension. Hunspell-undantag: *insticksmoduler*, *insticksmodulens*, *anteckningsinsticksmodulen* och tekniska sammansättningar med *insticksmodul* är etablerade böjningar/sammansättningar. |
 | update | uppdatering | Verb: *uppdatera*. |
 | notification | avisering | |
 | permission | behörighet | |

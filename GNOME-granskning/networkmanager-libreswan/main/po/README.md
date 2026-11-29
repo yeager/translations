@@ -16,3 +16,9 @@ eller varningar. Informationsnotiserna från l10n-lint gäller avsiktliga
 acceleratortangenter och skiljeteckensskillnader. Den svenska
 Hunspell-ordlistan saknas lokalt. Ingen GNOME-inskickning har gjorts enligt
 arbetsmålet.
+
+
+## Terminologirättelse 2026-11-29 — sv
+
+- 2 befintliga översättningar ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
+- Sammanlagt 12 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.

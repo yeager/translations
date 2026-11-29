@@ -14,3 +14,8 @@ anslutet, och felmeddelanden för ModemManager och DBus är rättade.
 `msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
 eller varningar. Den svenska Hunspell-ordlistan saknas lokalt. Ingen
 GNOME-inskickning har gjorts enligt arbetsmålet.
+
+## Terminologirättelse 2026-11-29 — sv
+
+- 2 befintliga översättningar ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
+- Sammanlagt 5 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.

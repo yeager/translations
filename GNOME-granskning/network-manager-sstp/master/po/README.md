@@ -15,3 +15,9 @@ Språkgranskningen rättar betydelse och idiomatik i bland annat certifikatinst�
 `msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` har körts utan fel eller varningar. Platshållarkontrollen hittar inga avvikelser. Hunspell-utdata består av tekniska produkt- och protokollnamn.
 
 Ingen GNOME-inskickning har gjorts.
+
+
+## Terminologirättelse 2026-11-29 — sv
+
+- 1 befintlig översättning ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
+- Sammanlagt 17 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.
