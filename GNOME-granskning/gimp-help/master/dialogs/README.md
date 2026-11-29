@@ -97,3 +97,7 @@ Två befintliga poster använder nu **Fyll** som verktygsnamn och **fyllnadsverk
 ## Batch 184 — 2026-11-29
 
 20 befintliga strängar om gränssnitt och inmatningsenheter radgranskades mot senaste POT, upstream-källfilerna och GIMP:s svenska UI. Tre befintliga översättningar justerades för UI-konsistens och tydligare svenska. l10n-lint: 0 fel/0 varningar/0 info; markup, platshållare och tangentsekvenser stämmer. `msgcmp` och `msgfmt --check --check-format` passerar; Hunspell-undantag dokumenterat. Ingen GNOME-inskickning.
+
+## Batch 185 — 2026-11-29
+
+20 befintliga strängar om inmatningsenheter radgranskades. Tre befintliga texter rättades för termkonsistens och idiomatisk svenska. 0 nya översättningar. l10n-lint: 0 fel/0 varningar; markup, platshållare, entiteter och radbrytningar stämmer. `msgcmp` och `msgfmt --check --check-format` passerar; Hunspell-undantaget `Wintab` dokumenterat. Ingen GNOME-inskickning.
