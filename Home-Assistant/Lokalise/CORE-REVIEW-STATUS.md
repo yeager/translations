@@ -1148,3 +1148,8 @@ Nästa 120 nycklar (indexpositioner 1118–1267) har radgranskats. 98 aktuella k
 ### Helindexlucka 10 · 2026-11-29
 
 Nästa 120 nycklar (indexpositioner 1268–1420) har radgranskats. 95 aktuella källnycklar består av 53 direkta matchningar och 42 referenser; 25 äldre nycklar saknar aktuell källväg. Tre ändringar sparades och återlästes från Lokalise, alla 42 referenser matchar live och platshållare passerar 120/120. Panasonic Viera och Songpal korrigerades; 25 historiska nycklar saknar aktuell källväg och är dokumenterade som uppföljning. De nio senaste urvalen täckte 1 080 rader; detta tionde urval tar den konservativa dokumentationsluckan från 22 616 till 22 496. Se `2026-11-29-reviewed-core-gap-0010-position-01268-01420.md`, QA och manifest.
+
+
+### Helindexlucka 11 · 2026-11-29
+
+Nästa 120 nycklar (indexpositioner 1421–1554) har radgranskats. 102 aktuella källnycklar består av 47 direkta matchningar och 55 referenser; 18 äldre nycklar saknar aktuell källväg. Sex ändringar sparades och återlästes från Lokalise, alla 55 referenser matchar live och platshållare passerar 120/120. ISY:s konfigurerbara strängfilter bedömdes utifrån integrationskoden; deras hjälpexempel behölls. Se `2026-11-29-reviewed-core-gap-0011-position-01421-01554.md`, QA och manifest.
