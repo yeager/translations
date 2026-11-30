@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 0247 (position 30 158–30 277)
+
+120 poster granskade: 69 aktuella direkta strängar, 22 referenser live-verifierade mot 22 ägare och 29 nycklar vars gamla sökväg inte är en textnod i aktuell Core. Tio direkta korrigeringar sparades och API-lästes tillbaka. Två gamla Roborock-beskrivningar är tomma i både EN och SV; Swiss Public Transport/KNX har omstrukturerade källvägar som kräver aliasavstämning. Placeholder-avvikelser och olösta referenser: 0. TMX validerar med 63 740 enheter; SHA-256 `214d7b0354dfab0d48886a322367dcadbfeed1ac105f9089968de57eb96446e0`. Nästa råindexposition: 30 278; ingen kvar-räkning anges. Se batchens rapport och JSON-underlag.
+
 ## 2026-11-30 – batch 0246 (position 30 038–30 157)
 
 120 poster granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 111 direkta strängar, 7 referenser live-verifierade mot 7 ägare och 2 äldre nycklar utan aktuell källväg. 25 rättelser sparades och API-lästes tillbaka, flera i Music Assistant och Fronius. Alla referensmål matchade; tomma mål, pluralformer och placeholder-avvikelser: 0. Två Fronius-termer är fortsatt osäkra. TMX validerar med 63 662 enheter; SHA-256 `7d81682585536850af91f2cb493ea958448e253d7e279118967367ed65608677`. Nästa råindexposition: 30 158; ingen kvar-räkning anges. Se batchens rapport och JSON-underlag.
