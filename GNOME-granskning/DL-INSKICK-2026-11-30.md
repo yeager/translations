@@ -5,10 +5,11 @@
 
 
 
-Uppladdade och verifierade kataloger i denna logg: **51**.
+Uppladdade och verifierade kataloger i denna logg: **52**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
+| orca | main | po | 17 | POT 2026-11-30 (1894 poster); 3 nya översättningar och 14 rättade. Aktivitet 1582820 visar ”Granskad och klar”; sammanslagen PO matchar exakt och är 1894/0/0. Statistik-API:t ligger efter på 1877/14/3. |
 | libgsf | master | po | 29 | Aktuell POT verifierad (152 poster); API-uppladdning med ”Granskad och klar”. Aktivitet 977693 och sammanslagen PO bekräftar 152/0/0 och exakt matchning. |
 | gnome-shell-extensions | main | po | 4 | Aktuell POT verifierad (82 poster); API-uppladdning med ”Granskad och klar”. Aktivitet 977299 och sammanslagen PO bekräftar 82/0/0 och exakt matchning. |
 | eog-plugins | master | po | 30 | Aktuell POT verifierad (100 poster); API-uppladdning med ”Granskad och klar”. Aktivitet 852421 och sammanslagen PO bekräftar 100/0/0 och exakt matchning. |
