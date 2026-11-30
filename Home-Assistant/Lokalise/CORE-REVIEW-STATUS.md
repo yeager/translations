@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 0242 (position 29 558–29 677)
+
+120 poster granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 56 direkta källsträngar, 45 referenser live-verifierade mot 21 unika ägare och 19 historiska poster utan aktuell källväg. Två Russound-referensvärden korrigerades i Lokalise och API-lästes tillbaka. Alla 45 referensmål matchar nu; tomma mål, pluralformer och placeholder-avvikelser: 0. TMX validerar med 63 269 enheter, SHA-256 `3700626d05c5f7ba9b9ca8cbe86c3075d366535c3421679ed432109e08ac0f16`. Nästa råindexposition: 29 678; detta är inte en kvar-räkning. Se rapporten och JSON-underlagen för batch 0242.
+
 ## 2026-11-30 – batch 0218, aktiv nyckelkö
 
 120 poster granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 76 direkta källsträngar, 39 referenser (39/39 live-matchade mot 28 ägare) och fem tidigare dokumenterade nycklar utan aktuell källväg. 33 rättelser sparades och API-lästes tillbaka. Tre aktiva poster återkontrollerades från äldre rapporter. Inga tomma mål, pluralrader eller platshållarmissar. `svlang` rent; Hunspell flaggade endast `size` i platshållaren `{size}`. TMX validerar med 60 860 enheter; SHA-256 `808653abc71fb729234b561a564c051c688124e144d29535385adeb3a1b9f97e`. Nästa råindexposition: 26 798. Kvar-räkningen är fortsatt indragen tills fullständig nyckelavstämning är klar. Se `2026-11-30-reviewed-core-gap-0218-position-26678-26797-report.md` och JSON-underlagen.
