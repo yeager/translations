@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 187 (position 22 958–23 077)
+
+120 positioner granskade: 78 källmatchningar, 32 live-verifierade referenser och 10 historiskt rapporterade saknade källvägar. 31 ändringar sparades/återlästes, 47 direkta strängar verifierades oförändrade. Tomma mål, pluraler och platshållaravvikelser: 0. Hunspell-sv uppdaterades med *inod* och böjningar. TMX: 61 853 enheter; SHA-256 `417760431f7d886530d1cb2bfb4b8decaae234610b018ea19cd6ee5a596e9e5f`. Nästa position 23 078; 54 773 återstår. Se `2026-11-30-reviewed-core-gap-0187-position-22958-23077.md`.
+
 ## 2026-11-30 – batch 186 (position 22 838–22 957)
 
 120 positioner granskade: 35 källmatchningar, 11 live-verifierade referenser och 74 historiskt rapporterade saknade källvägar. 12 ändringar sparades/återlästes; 23 direkta strängar verifierades oförändrade. Inga tomma mål, pluraler eller platshållaravvikelser. TMX: 61 756 enheter; SHA-256 `300ce59d803ee8d49cd1f6b4398013f852e792455a24612ebff6b67e49f0c405`. Nästa position 22 958; 54 893 återstår. Se `2026-11-30-reviewed-core-gap-0186-position-22838-22957.md`.
