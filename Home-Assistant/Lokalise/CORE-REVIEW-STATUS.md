@@ -2036,3 +2036,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ## 2026-12-01 – batch 0258 (position 31 478–31 597)
 
 120/120 poster live-jämförda; alla hade tidigare granskats. Källor oförändrade; 13 ändrade svenska mål regranskades och godkändes utan ytterligare rättelse. 94 direkta, 16 referenser utan mismatch och 10 tidigare dokumenterade nycklar utan aktiv källnod. Inga Lokalise-ändringar behövdes. 110 aktiva mål API-verifierade; tomma/plural/platshållarmismatchar: 0. svlang 10/10 i 12 stickprov; Hunspell flaggade endast Q1–Q4-protokollbeteckningar. TMX 64256 poster, SHA-256 `ac1f2ec632fe9093966f50ecefcb81c034968abee3d609fe8a81c34e36fb04f7`. Nästa råindexposition: **31598**. Se rapport och spår i `Home-Assistant/Lokalise`; ingen kvar-räkning anges.
+
+
+## 2026-12-01 – batch 0259 (position 31 598–31 717)
+
+120/120 poster live-jämförda; alla hade tidigare granskats. Källor oförändrade, 41 ändrade svenska mål regranskade. Tre rättelser för Home Connect-köksfläktens intensivlägen sparade och API-lästes tillbaka. 110 direkta, 2 referenser utan mismatch och 8 historiska nycklar utan aktiv källnod. Tomma/plural/platshållarmismatchar: 0. `svlang` 10/10 i 7 stickprov; Hunspell inga nya mål flaggade. En Home Connect-kartetikett dokumenterad som osäker. TMX 64256 poster, SHA-256 `1c2628a00ce07046e3ab8e9e9a698adcac62d66a2b8fbef881b12599c0faf59c`. Nästa råindexposition: **31718**. Se rapport och spår i `Home-Assistant/Lokalise`; ingen kvar-räkning anges.
