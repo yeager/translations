@@ -1,5 +1,12 @@
 # Home Assistant Core – granskningsstatus
 
+Senast uppdaterad: 2026-11-30. Senaste radgranskning: batch 179 (Lokalise-positioner 21 998–22 117); nästa position 22 118. Aktuell batchrapport: [`2026-11-30-reviewed-core-gap-0179-position-21998-22117.md`](2026-11-30-reviewed-core-gap-0179-position-21998-22117.md).
+
+## Senaste batch 179
+
+120 positioner granskades mot Core `e43044911650f7fb5e25d9b1a54a701264b8f14f`: 85 direkta källmatchningar, 16 referenser (16/16 verifierade efter ändringar) och 19 tidigare rapporterade nycklar utan aktuell källväg. 18 värden uppdaterades: 16 i batchen sparades och API-lästes tillbaka; två Husqvarna-eventalias utanför intervallet synkades automatiskt och verifierades live. 85 aktuella mål behölls. Aktiva tomma mål 0, platshållarmismatchar 0, pluralposter 0. `svlang skrivregler` utan fynd; inga Hunspell-ord lades till. Kanonisk TMX validerar med 61 129 enheter (59 946 Lokalise-ID:n, 1 183 äldre). Nästa position: 22 118. Alla 19 saknade källvägar är tidigare rapporterade och ingår inte i aktiv TMX. Husqvarna `curr`/`dir`/`drive` är kvar som termuppföljning.
+
+
 Senast uppdaterad: 2026-11-30. Senaste radgranskning: batch 178 (Lokalise-positioner 21 878–21 997); nästa position 21 998. Aktuell batchrapport: [`2026-11-30-reviewed-core-gap-0178-position-21878-21997.md`](2026-11-30-reviewed-core-gap-0178-position-21878-21997.md).
 
 ## Senaste batch 178

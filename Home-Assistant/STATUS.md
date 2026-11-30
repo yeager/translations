@@ -1,6 +1,6 @@
 # Home Assistant Core – aktuell granskningsstatus
 
-Senast uppdaterad: 2026-11-30. Senaste radgranskning: batch 178 (positioner 21 878–21 997); nästa position 21 998. 55 853 positioner återstår i det aktuella Lokalise-indexet. Se [`Lokalise/CORE-REVIEW-STATUS.md`](Lokalise/CORE-REVIEW-STATUS.md) för aktuell progress; äldre mätvärden nedan är historiska.
+Senast uppdaterad: 2026-11-30. Senaste radgranskning: batch 179 (positioner 21 998–22 117); nästa position 22 118. 55 733 positioner återstår i det aktuella Lokalise-indexet. Se [`Lokalise/CORE-REVIEW-STATUS.md`](Lokalise/CORE-REVIEW-STATUS.md) för aktuell progress; äldre mätvärden nedan är historiska.
 
 Senast uppdaterad: 2026-11-27
 
