@@ -6,6 +6,9 @@ Senast uppdaterad: 2026-11-30. För aktuell verifierad täckning, behörighetshi
 
 ## Pågående radgranskning i Lokalise
 
+Batch 164: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 86 aktuella källmatchningar, 22 referenser (alla matchar) och 12 tidigare rapporterade poster utan direkt källväg. 33 ändringar sparade i Lokalise och API-lästa tillbaka. Aktiva platshållarmismatchar 0, tomma mål 0 och pluralformer 0. `svlang` utan skrivregelfynd; Hunspell kompletterad med Withings- och Tedee-termer, 20/20 tester passerade. TMX validerad: 59 595 poster (58 412 Lokalise-ID). Nästa position 20318. En Netgear-term kräver källkontext; se rapporten. `is_reviewed` är fortsatt blockerat av API-behörighet (HTTP 403). Rapport: `2026-11-30-reviewed-core-gap-0164-position-20198-20317.md`.
+
+
 Batch 163: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 82 aktuella källmatchningar, 33 referenser (samtliga 33 kanter matchar) och 5 tidigare rapporterade nycklar utan direkt källväg. 43 ändringar sparade i Lokalise och API-lästa tillbaka. Aktiva platshållarmismatchar 0, tomma mål 0 och pluralformer 0. `svlang` utan skrivregelfynd; Hunspell uppdaterad med `EVSE` och `Laddpunktstimer`, 20/20 tester passerade. TMX validerad: 59 502 poster (58 319 Lokalise-ID). Nästa position 20198. `is_reviewed` kvarstår som API-behörighetshinder (HTTP 403). Rapport: `2026-11-30-reviewed-core-gap-0163-position-20078-20197.md`. Alla fem källvägsärenden fanns redan rapporterade.
 
 
