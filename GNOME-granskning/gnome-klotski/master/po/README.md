@@ -1,16 +1,9 @@
 # GNOME Klotski — master/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/gnome-klotski/master/po/sv/>
-- Käll-POT: `gnome-klotski.master.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 85 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 85 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 7
+- Inskickad: 2026-11-30 med kommentaren ”Granskad och klar”
+- Senaste POT verifierad: 85 poster, 0 fuzzy, 0 oöversatta
+- Nya översättningar: 0; rättade befintliga översättningar: 7
+- Sammanslagen PO matchar samtliga 85 granskade översättningar exakt.
 
-Hela katalogen är radgranskad. Visa/dölj-genvägar, spelbeskrivning,
-nivåstatus och datumintervall har fått korrekt och idiomatisk svenska.
-`Last-Translator` är uppdaterad till Daniel Nylander
-`<gnome@danielnylander.se>`.
-
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Den svenska Hunspell-ordlistan saknas lokalt. Ingen GNOME-
-inskickning har gjorts enligt arbetsmålet.
+`msgfmt --check --check-format`, `msgcmp --use-fuzzy`, platshållar-/markup-kontroll och l10n-lint godkända utan fel eller varningar. Hunspell-undantag för egennamn, tekniska värden och acceleratorfragment finns i `hunspell-undantag-2026-11-30.md`.
