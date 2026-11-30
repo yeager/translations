@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 188 (position 23 078–23 197)
+
+120 positioner granskade: 85 källmatchningar, 23 live-verifierade referenser och 12 tidigare rapporterade saknade källvägar. 30 ändringar sparades/återlästes; 55 direkta värden verifierades oförändrade. Två Ecovacs-termer står som osäkra uppföljningar. Tomma mål, pluralposter och platshållaravvikelser: 0. TMX: 61 958 enheter; SHA-256 `9f9a47217159215f51dc99e0b4b2e92ea17a8e7b74323ffa797c96c4430ab49f`. Nästa position 23 198; 54 653 återstår. Se `2026-11-30-reviewed-core-gap-0188-position-23078-23197.md`.
+
 ## 2026-11-30 – batch 187 (position 22 958–23 077)
 
 120 positioner granskade: 78 källmatchningar, 32 live-verifierade referenser och 10 historiskt rapporterade saknade källvägar. 31 ändringar sparades/återlästes, 47 direkta strängar verifierades oförändrade. Tomma mål, pluraler och platshållaravvikelser: 0. Hunspell-sv uppdaterades med *inod* och böjningar. TMX: 61 853 enheter; SHA-256 `417760431f7d886530d1cb2bfb4b8decaae234610b018ea19cd6ee5a596e9e5f`. Nästa position 23 078; 54 773 återstår. Se `2026-11-30-reviewed-core-gap-0187-position-22958-23077.md`.
