@@ -1494,7 +1494,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 
 ### Batch 122: 15278–15397
 
-120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 92 direkta källmatchningar, 14 referenser och 14 historiska rader utan aktiv källväg (samtliga redan rapporterade). Av 106 aktiva rader var 92 nygranskade och 14 återgranskade. Alla 14 referenser matchar sina 6 ägare. 44 ändringar sparades och API-lästes tillbaka. Platshållare 120/120, tomma 0, pluraler 0. `svlang`: skrivregler utan fynd, naturlighet 10,0/10. Hunspell-SV uppdaterades med Kodi/Kodis, händelsedataobjekt, bytelängd, DSP och DSP-inställningar; regressionsordlistan är ren i båda lexikonen; commit `9fef12b`. TMX: 55 103 poster, 103 nya och 17 ersatta/återverifierade; SHA-256 `0166ed1bb1818d5c3a3487eb018e0cb457501693afa0bc15847427d2aca77217`. Se `2026-11-30-reviewed-core-gap-0122-position-15278-15397.md` och underlagen.
+120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 92 direkta källmatchningar, 14 referenser och 14 historiska rader utan aktiv källväg (samtliga redan rapporterade). Av 106 aktiva rader var 92 nygranskade och 14 återgranskade. Alla 14 referenser matchar sina 6 ägare. 30 ändringar sparades och API-lästes tillbaka (44 granskade förslag, varav 14 oförändrade). Platshållare 120/120, tomma 0, pluraler 0. `svlang`: skrivregler utan fynd, naturlighet 10,0/10. Hunspell-SV uppdaterades med Kodi/Kodis, händelsedataobjekt, bytelängd, DSP och DSP-inställningar; regressionsordlistan är ren i båda lexikonen; commit `9fef12b`. TMX: 55 103 poster, 103 nya och 17 ersatta/återverifierade; SHA-256 `0166ed1bb1818d5c3a3487eb018e0cb457501693afa0bc15847427d2aca77217`. Se `2026-11-30-reviewed-core-gap-0122-position-15278-15397.md` och underlagen.
 
 ### Batch 123: 15398–15517
 
@@ -1531,3 +1531,11 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 127: 15878–15997
 
 120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 106 direkta källmatchningar, 11 referenser och 3 historiska rader utan aktiv källväg (samtliga redan rapporterade). 117 aktiva rader: 101 nygranskade och 16 tidigare rapporterade. 26 ändringar sparades och API-lästes tillbaka. Alla 11 referenser matchar sina 11 ägare. Platshållare 120/120, tomma 0, pluraler 0. `svlang` utan skrivregelfynd; naturlighet 10,0/10. Hunspell fick `Loudness-korrigering` och `Pekkontroller`; 20 tester passerar, båda regressionlistorna är rena. TMX validerad: 55 682 poster (+118). Nästa position: 15998.
+
+### Batch 128: 15998–16117
+
+120 Core-strängar granskades; 47 ändringar sparades och API-lästes tillbaka. Källmatchning 120/120, aliasreferenser 0, tomma mål 0, platshållare 120/120. `svlang` utan skrivregelfynd; naturlighet 10,0/10. Hunspell-SV fick `avluft`/`avluften` och `Memcache`; 20 tester passerar. Källfel flaggat: Nextcloud `Amount of user` bör sannolikt vara `Amount of users`. Vallox `optional_air` lämnas markerad för kontextkontroll. TMX validerad: 55 794 poster (+112). Nästa position 16118. Se `2026-11-30-reviewed-core-gap-0128-position-15998-16117.md` och underlagen.
+
+### Batch 130: 16118–16237
+
+120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 90 aktiva källmatchningar, 10 aliasreferenser och 20 tidigare rapporterade nycklar utan aktiv källväg. Alla 10 referenser matchar sina ägare. 30 ändringar sparades och API-lästes tillbaka (44 granskade förslag, varav 14 oförändrade). Tomma mål 0, pluraler 0, platshållarmismatch 0. `svlang skrivregler` utan fynd; Hunspell 20/20 tester passerar. Hunspell kompletterades med `Domäninnehavare`, `Domänombud`, `Molnrecept`, `Närdetektering` och böjningsformer för domäntermer. HA-TMX validerad: 55 910 poster (116 nya translation-ID:n, 4 ersättningar). Osäker Tuya-källbetydelse dokumenterad för uppföljning. Hunspell commit `eed0e76`. Nästa position: 16238. Se `2026-11-30-reviewed-core-gap-0130-position-16118-16237.md` och underlagen.
