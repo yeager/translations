@@ -1077,3 +1077,23 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | maybe type | maybe-typ | Teknisk GVariant-typ; behåll den särskilda termen och förklara vid behov. |
 | array | vektor | Svensk teknisk term i typbeskrivningar. |
 | backend | bakände | Använd etablerad GNOME-term; skriv om meningen om det blir onaturligt. |
+
+## Chatty
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| chat | chatt | Använd konsekvent om en konversation i appen. |
+| group chat | gruppchatt | Inte *gruppsamtal*. |
+| messaging app | meddelandeprogram | Om själva appen. |
+| instant messaging | snabbmeddelanden | Vid generell beskrivning av snabbmeddelandetjänster. |
+| read receipt | läskvitto | Skilj från leveransrapport. |
+| typing notification / indicator | skrivavisering / skrivindikator | Skilj från leverans- och läskvitton. |
+| tracking ID | spårnings-ID | ID som tas bort från inklistrade URL:er. |
+| homeserver | hemserver | Matrix-server som tillhör användaren. |
+| fingerprint | fingeravtryck | Kryptografiskt fingeravtryck; skriv *nyckelfingeravtryck* när sammanhanget behöver förtydligas. |
+| attachment | bilaga | Filer som skickas i en chatt. |
+| carrier | operatör | Mobilnätsoperatör; *operatörsavgifter* för carrier rates. |
+| access token | åtkomsttoken | Teknisk autentiseringstoken. |
+| enter key | Retur / returtangenten | I inställningsbeskrivningar: ”Anger om Retur skickar meddelandet”. |
+| unarchive | avarkivera | Åtgärd för att återföra en chatt från arkivet. |
+| emoji | emoji; plural emojier | Behåll formen *emoji* som singular. |
