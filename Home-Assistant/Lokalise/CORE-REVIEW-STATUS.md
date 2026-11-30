@@ -1,10 +1,12 @@
 # Home Assistant Core – granskningsstatus
 
-Senast uppdaterad: 2026-11-29. För aktuell verifierad täckning, behörighetshinder och granskningsstatus, se [`Lokalise/CORE-REVIEW-STATUS.md`](Lokalise/CORE-REVIEW-STATUS.md).
+Senast uppdaterad: 2026-11-30. För aktuell verifierad täckning, behörighetshinder och granskningsstatus, se [`Lokalise/CORE-REVIEW-STATUS.md`](Lokalise/CORE-REVIEW-STATUS.md).
 
 # Home Assistant Core – aktuell granskningsstatus
 
 ## Pågående radgranskning i Lokalise
+
+Batch 159: 120 poster i Lokalise granskas mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 102 aktuella källmatchningar, 37 referenser (alla matchar) och 18 tidigare rapporterade nycklar utan aktuell källväg. 15 ändringar sparade och återlästa. Platshållarmismatch 0, tomma mål 0, pluraler 0. `svlang` utan skrivregelfynd; Hunspell uppdaterad med Mätar-ID, Reolink-molnkontot och Xtra-former, 20/20 tester passerade. TMX validerad: 59 111 poster (57 928 Lokalise-ID). Nästa position 19718. Rapport: `2026-11-30-reviewed-core-gap-0159-position-19598-19717.md`. `is_reviewed`-flaggan har API-behörighetshinder (HTTP 403).
 
 Batch 158: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 85 aktiva källmatchningar, 26 referenser (alla matchar) och 9 tidigare rapporterade nycklar utan aktuell källväg. 6 ändringar sparade/API-lästa tillbaka. Platshållarmismatch 0, tomma mål 0, pluraler 0. `svlang` utan fynd; Hunspell kompletterad med SFR-former, 19/19 tester passerade. TMX validerad: 59 013 poster (57 830 Lokalise-ID). Nästa position 19598. `is_reviewed` blockeras fortsatt av API-behörighet (HTTP 403). Rapport: `2026-11-30-reviewed-core-gap-0158-position-19478-19597.md`.
 
@@ -48,12 +50,16 @@ Batch 142: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 22
 
 ## Pågående radgranskning i Lokalise
 
+Batch 159: 120 poster i Lokalise granskas mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 102 aktuella källmatchningar, 37 referenser (alla matchar) och 18 tidigare rapporterade nycklar utan aktuell källväg. 15 ändringar sparade och återlästa. Platshållarmismatch 0, tomma mål 0, pluraler 0. `svlang` utan skrivregelfynd; Hunspell uppdaterad med Mätar-ID, Reolink-molnkontot och Xtra-former, 20/20 tester passerade. TMX validerad: 59 111 poster (57 928 Lokalise-ID). Nästa position 19718. Rapport: `2026-11-30-reviewed-core-gap-0159-position-19598-19717.md`. `is_reviewed`-flaggan har API-behörighetshinder (HTTP 403).
+
 Senast uppdaterad: 2026-11-30. Granskningen är fortfarande aktiv och inte färdig. Senast kontrollerade intervallet är **17438–17557** (batch 141). Nästa position i Lokalise-sekvensen: **17558**.
 
 Batch 141: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 81 direkta källmatchningar, 20 referenser och 19 poster utan aktiv källväg (alla 19 tidigare rapporterade). 70 direkta poster granskades för första gången och 11 tidigare granskade verifierades på nytt. Två inaktuella SkyConnect/Yellow-referenser synkroniserades till ägartexten; därefter matchar alla 20 referenser. 34 rättelser sparades och API-lästes tillbaka. Platshållare 120/120, tomma 0, pluraler 0. `svlang` utan skrivregelfynd/anglicismer; Hunspell 20 tester passerade och inga ord saknas i de ändrade texterna. Kanonisk TMX validerad: 57 082 poster (+120 poster ändrade eller tillagda). Hunspell fick `brisdrift`, `brisdriften` och `radion`; commit `66fba3c`. SMA-förkortningen är markerad för källkontroll. Rapport och fullständigt manifest: `2026-11-30-reviewed-core-gap-0141-position-17438-17557.md` och JSON-underlagen.
 
 
 ## Pågående radgranskning i Lokalise
+
+Batch 159: 120 poster i Lokalise granskas mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 102 aktuella källmatchningar, 37 referenser (alla matchar) och 18 tidigare rapporterade nycklar utan aktuell källväg. 15 ändringar sparade och återlästa. Platshållarmismatch 0, tomma mål 0, pluraler 0. `svlang` utan skrivregelfynd; Hunspell uppdaterad med Mätar-ID, Reolink-molnkontot och Xtra-former, 20/20 tester passerade. TMX validerad: 59 111 poster (57 928 Lokalise-ID). Nästa position 19718. Rapport: `2026-11-30-reviewed-core-gap-0159-position-19598-19717.md`. `is_reviewed`-flaggan har API-behörighetshinder (HTTP 403).
 
 Senast uppdaterad: 2026-11-30. Granskningen är fortfarande aktiv och inte färdig. Senast kontrollerade intervallet är **17318–17437** (batch 140). Nästa position i Lokalise-sekvensen: **17438**.
 
