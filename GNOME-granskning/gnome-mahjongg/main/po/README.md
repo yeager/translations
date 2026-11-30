@@ -1,16 +1,9 @@
 # GNOME Mahjongg — main/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/gnome-mahjongg/main/po/sv/>
-- Käll-POT: `gnome-mahjongg.main.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 100 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 100 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 10
+- Inskickad: 2026-11-30 med kommentaren ”Granskad och klar”
+- Senaste POT verifierad: 100 poster, 0 fuzzy, 0 oöversatta
+- Nya översättningar: 0; rättade befintliga översättningar: 10
+- Sammanslagen PO matchar samtliga 100 granskade översättningar exakt.
 
-Hela katalogen är radgranskad. Spelåtgärder, beskrivningar och
-inställningsetiketter har fått konsekvent och idiomatisk svenska.
-`Last-Translator` är uppdaterad till Daniel Nylander
-`<gnome@danielnylander.se>`.
-
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Den svenska Hunspell-ordlistan saknas lokalt. Ingen GNOME-
-inskickning har gjorts enligt arbetsmålet.
+`msgfmt --check --check-format`, `msgcmp --use-fuzzy`, platshållar-/markup-kontroll och l10n-lint godkända utan fel eller varningar. l10n-lint visar tre informationsnotiser om acceleratorer. Hunspell-undantag för egennamn och acceleratorfragment finns i `hunspell-undantag-2026-11-30.md`.
