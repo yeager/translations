@@ -1,7 +1,7 @@
 # Upscaler — main/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/upscaler/main/po/sv/>
-- Käll-POT: `upscaler.main.pot`, hämtad 2026-11-24
+- Senaste POT hämtad 2026-11-30: SHA-256 `0c7bd55a2424ee62322472380db2520a9d3cd56465abbc9f2e76e11c4e13db4f`; aktuell POT matchar samtliga 76 poster.
 - Utgångsstatistik: 76 översatta, 0 oöversatta, 0 fuzzy
 - Slutstatistik: 76 översatta, 0 oöversatta, 0 fuzzy
 - Ändrade befintliga strängar: 4
