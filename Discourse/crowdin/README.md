@@ -516,7 +516,7 @@ Crowdin verifierade alla 59 inskickade singular- och pluralformer. 27 befintliga
 |---|---:|---:|---:|---:|---|---:|
 | Salesforce `main` (`client.yml`, `server.yml`) | 454/491 översatta (92 %); 18 godkända; QA 348/454 passerade | 36 | 36 | 0 | `msgfmt`, `l10n-lint`, `svlang`, Hunspell sv_SE, TM, placeholder-/formatkontroller; Crowdin QA 10 flaggor enbart för produktnamn och etablerade Discourse-sammansättningar | 490/491 översatta (99 %), 18 godkända; QA 374/490 passerade, 116 manuellt bedömda stavningsflaggor; en produktkategori är avsiktligt oöversatt enligt källkommentaren. Alla 36 former verifierade; inga godkännanden ändrades.
 
-Tretton batcher skickades upp. Crowdin återläste alla 442 nya strängar och de fyra extra pluralformerna; inga godkännanden ändrades. Se `reviews/salesforce-main/2026-11-29/qa-notes.md`, `review-report.json` och `reviews/salesforce-main/2026-11-30/batch-013-report.json`.
+Tretton batcher skickades upp. Crowdin återläste alla 442 nya strängar och de fyra extra pluralformerna; inga godkännanden ändrades. Live-API-status och källkontext kontrollerades igen 2026-11-30: 490/491 översatta, 18 godkända, QA 374/490 passerade. Den kvarvarande tomma strängen är produktnamnet `Discourse Salesforce`, uttryckligen angivet som oöversatt i källkommentaren. Se `reviews/salesforce-main/2026-11-30/live-status-salesforce.json`, `reviews/salesforce-main/2026-11-29/qa-notes.md`, `review-report.json` och `reviews/salesforce-main/2026-11-30/batch-013-report.json`.
 
 ## Senaste granskningen: Zoom
 
@@ -548,7 +548,7 @@ Crowdin återläste alla 146 nya formulär och de fyra korrigeringsformulären; 
 |---|---:|---:|---:|---|
 | Follow `main` (`client.yml`, `server.yml`) | 57/58 (99 %); 54 godkända | 57/57 passerade | 1 produktnamn | ”Discourse Follow” lämnas oöversatt enligt källkommentaren. |
 
-Statusen hämtades och verifierades på nytt 2026-11-30; inga översättningar eller godkännanden ändrades. Se `reviews/follow-main/2026-11-29/qa-notes.md`, `blocker.json` och `reviews/follow-main/2026-11-30/progress-after-review.json`.
+Live-API-status och källkontext kontrollerades 2026-11-30: 57/58 översatta, 54 godkända, QA 57/57 godkända. Den enda tomma strängen är `Discourse Follow`, uttryckligen produktnamn enligt källkommentaren; den står kvar som dokumenterad blockerare. Se `reviews/follow-main/2026-11-30/live-status-follow.json`, `reviews/follow-main/2026-11-29/qa-notes.md` och `blocker.json`.
 
 
 ## Discourse `latest`
