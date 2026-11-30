@@ -6,6 +6,8 @@ Senast uppdaterad: 2026-11-29. För aktuell verifierad täckning, behörighetshi
 
 ## Pågående radgranskning i Lokalise
 
+Batch 157: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 100 aktiva källmatchningar, 16 referenser (alla matchar) och 4 tidigare rapporterade nycklar utan aktuell källväg. 12 rättelser sparade/API-lästa tillbaka. Platshållarmismatch 0, tomma mål 0, pluraler 0. `svlang` utan fynd; Hunspell kompletterad med PECO-termer, 19/19 tester passerade. TMX validerad: 58 912 poster (57 729 Lokalise-ID). Nästa position 19478. `is_reviewed` blockeras fortsatt av API-behörighet (HTTP 403). Rapport: `2026-11-30-reviewed-core-gap-0157-position-19358-19477.md`.
+
 Batch 156: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 100 aktiva källmatchningar, 17 referenser (alla matchar) och 3 tidigare rapporterade nycklar utan aktuell källväg. 41 rättelser sparade/API-lästa tillbaka, främst ViCare-energi och Fronius-platser. Platshållarmismatch 0, tomma mål 0, pluraler 0. `svlang` och Hunspell utan fynd; 19/19 tester passerade. TMX validerad: 58 805 poster (57 622 Lokalise-ID). Nästa position 19358. `is_reviewed` blockeras av API-behörighet (HTTP 403). Rapport: `2026-11-30-reviewed-core-gap-0156-position-19238-19357.md`.
 
 Retroaktiv TMX-avstämning 2026-11-30: 70 sparade ändringshistoriker från batch 151–155 hade felaktigt kvar gammalt sv-segment. Alla 70 mål har nu synkats från återlästa förslag och verifierats (0 avvikelser); manifests och TMX-verktyg korrigerade. Se `2026-11-30-home-assistant-tmx-retroactive-reconciliation.md`.
@@ -21,7 +23,7 @@ Batch 152: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 59
 Batch 151: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 61 aktiva källmatchningar, 51 referenser (alla matchar sina ägare) och 8 tidigare rapporterade nycklar utan aktuell källväg. 22 ändringar sparade och API-lästa tillbaka. Tomma 0, pluraler 0, platshållarmismatch 0. `svlang` skrivregler utan fynd; anglicismverktyget flaggade endast produktnamnet Google Tasks. Hunspell 20/20 tester; ordlistan kompletterad med verifierade Tomorrow.io-/Flume-termer och böjningar. HA-terminologiglossariets CSV/TBX och metadata validerade efter regenerering. TMX- och rapportunderlag sparas för batchen; nästa position 18758. `is_reviewed` kan inte aktiveras med denna API-roll (tidigare HTTP 403).
 
 
-Senast uppdaterad: 2026-11-30. Granskningen är fortfarande aktiv och inte färdig. Senast kontrollerade intervallet är **19238–19357** (batch 156). Nästa position i Lokalise-sekvensen: **19358**.
+Senast uppdaterad: 2026-11-30. Granskningen är fortfarande aktiv och inte färdig. Senast kontrollerade intervallet är **19358–19477** (batch 157). Nästa position i Lokalise-sekvensen: **19478**.
 
 Batch 150: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 107 aktiva källmatchningar, 10 referenser (alla matchar sina ägare) och 3 tidigare rapporterade UniFi-nycklar utan aktuell källväg. 30 ändringar sparade/API-lästa tillbaka. Tomma 0, pluraler 0, platshållarmismatch 0. `svlang` utan skrivregel- eller anglicismfynd; Hunspell utan okända ord i ändringarna och inga ordboksändringar behövdes. TMX validerad: 58 116 poster (56 933 Lokalise-ID; 120 hanterade). `is_reviewed`-flaggan är fortsatt falsk eftersom API-rollen tidigare nekats HTTP 403. Nästa position 18638. Rapport: `2026-11-30-reviewed-core-gap-0150-position-18518-18637.md`.
 
