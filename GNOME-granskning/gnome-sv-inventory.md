@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Hämtad 2026-11-30 22:01 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Hämtad 2026-11-30 22:21 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md).
 
@@ -14,14 +14,14 @@ Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md).
 
 ## Granskningsstatistik
 
-- Granskade kataloger: 408
+- Granskade kataloger: 409
 - Helt klara och inskickade: 194
 - Helt klara utan ändringar: 17
-- Granskade och klara i inskickningskö: 62
+- Granskade och klara i inskickningskö: 63
 - Kompletta men blockerade för inskickning: 7
-- Granskade kataloger med ändringar: 366
-- Ändrade strängar i aktuella kataloggranskningar: 22,740
-- Kataloger som behöver arbete lokalt: 297
+- Granskade kataloger med ändringar: 367
+- Ändrade strängar i aktuella kataloggranskningar: 22,859
+- Kataloger som behöver arbete lokalt: 296
 - Strängar totalt: 229,503
 
 Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik; vid en nylig inskickning används den senaste POT-matchade sammanslagna filens siffror om statistik-API:t är cachat. Då dokumenteras den inaktuella API-statistiken i noteringen. Äldre inskickningar som inte täcker aktuell POT märks **Tidigare inskickad · aktuell katalog behöver arbete**. Kompletta filer som inte kan skickas in på grund av en extern spärr listas separat. **Klar lokalt** visar `X` endast när filen är komplett och fuzzy-fri mot aktuell katalog. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen; nolländringsinskickningar utan filändringar arkiveras inte.
@@ -247,7 +247,7 @@ Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik; vid en nylig
 | Gränssnitt | Default (99% translated) | [xdg-user-dirs](https://l10n.gnome.org/vertimus/xdg-user-dirs/master/po/sv/) | master | 28 | 0 | 0 | Klar | X | 0 | Klar utan ändringar (2026-11-23): Hela 28-posterskatalogen är radgranskad mot aktuell POT: 0 oöversatta, 0 fuzzy och ingen textändring var motiverad. msgfmt, msgcmp och l10n-lint saknar fel. Ingen GNOME-inskickning har gjorts. [original](xdg-user-dirs/master/po/xdg-user-dirs.master.sv.original.po), [granskad](xdg-user-dirs/master/po/xdg-user-dirs.master.sv.reviewed.po), [diff](xdg-user-dirs/master/po/xdg-user-dirs.master.sv.review.diff), [notering](xdg-user-dirs/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [yelp-xsl](https://l10n.gnome.org/vertimus/yelp-xsl/master/po/sv/) | master | 64 | 0 | 0 | Klar | X | 0 | Klar utan ändringar (2026-11-23): Hela 64-posterskatalogen är radgranskad mot aktuell POT: 0 oöversatta, 0 fuzzy och ingen textändring var motiverad. msgfmt, msgcmp, l10n-lint och XML-platshållarjämförelse saknar fel. Ingen GNOME-inskickning har gjorts. [original](yelp-xsl/master/po/yelp-xsl.master.sv.original.po), [granskad](yelp-xsl/master/po/yelp-xsl.master.sv.reviewed.po), [diff](yelp-xsl/master/po/yelp-xsl.master.sv.review.diff), [notering](yelp-xsl/master/po/README.md) |
 
-## Granskade och klara — väntar på inskickning (62)
+## Granskade och klara — väntar på inskickning (63)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | Status / GNOME-statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -262,6 +262,7 @@ Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik; vid en nylig
 | Gränssnitt | Default (99% translated) | [console](https://l10n.gnome.org/vertimus/console/main/po/sv/) | main | 138 | 0 | 0 | Klar | X | 14 | Klar lokalt (2026-11-24): Hela 138-strängarskatalogen är radgranskad mot senaste POT. Tretton befintliga kvalitetsbrister är rättade; 0 oöversatta och 0 fuzzy återstår. msgfmt, msgcmp och l10n-lint saknar fel eller varningar. Hunspell-svenska saknas lokalt. Ingen GNOME-inskickning har gjorts. [original](console/main/po/console.main.sv.original.po), [granskad](console/main/po/console.main.sv.reviewed.po), [diff](console/main/po/console.main.sv.review.diff), [notering](console/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [Constrict — Compress videos to target sizes](https://l10n.gnome.org/vertimus/constrict/main/po/sv/) | main | 138 | 0 | 0 | Klar | X | 8 | Klar lokalt (2026-11-24): Hela 138-strängarskatalogen är radgranskad mot senaste POT. Åtta befintliga kvalitetsbrister är rättade; 0 oöversatta och 0 fuzzy återstår. msgfmt, msgcmp och l10n-lint saknar fel eller varningar. Hunspell-svenska saknas lokalt. Ingen GNOME-inskickning har gjorts. [original](constrict/main/po/constrict.main.sv.original.po), [granskad](constrict/main/po/constrict.main.sv.reviewed.po), [diff](constrict/main/po/constrict.main.sv.review.diff), [notering](constrict/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [Curtail](https://l10n.gnome.org/vertimus/curtail/main/po/sv/) | main | 102 | 0 | 0 | Klar | X | 8 | Klar lokalt (2026-11-24): Hela 102-strängarskatalogen är radgranskad mot senaste POT. Åtta befintliga kvalitetsbrister är rättade; 0 oöversatta och 0 fuzzy återstår. msgfmt, msgcmp och l10n-lint saknar fel eller varningar. Engelska sökord är avsiktligt oförändrade enligt utvecklarens kommentar. Hunspell-svenska saknas lokalt. Ingen GNOME-inskickning har gjorts. [original](curtail/main/po/Curtail.main.sv.original.po), [granskad](curtail/main/po/Curtail.main.sv.reviewed.po), [diff](curtail/main/po/Curtail.main.sv.review.diff), [notering](curtail/main/po/README.md) |
+| Gränssnitt | Default (99% translated) | [dconf-editor](https://l10n.gnome.org/vertimus/dconf-editor/master/po/sv/) | master | 389 | 0 | 0 | Klar | X | 119 | Klar lokalt (2026-11-30): Alla 389 aktiva poster radgranskade mot senaste POT (2026-10-07): 0 nya översättningar och 119 rättade befintliga poster. Slutresultat 389 översatta, 0 fuzzy och 0 oöversatta. msgfmt, msgcmp, egna platshållar-, markup-, URL-, entitets-, radbrytnings- och acceleratorjämförelser godkända. l10n-lint utan --gtk har 0 fel och 2 dokumenterade varningar för oförändrade juridiska copyrightintervall. Hunspell-undantag dokumenterade. Ingen reservation eller aktiv åtgärd syns på aktivitetssidan; inte inskickad till GNOME. [original](dconf-editor/master/po/dconf-editor.master.sv.original.po), [granskad](dconf-editor/master/po/dconf-editor.master.sv.reviewed.po), [diff](dconf-editor/master/po/dconf-editor.master.sv.review.diff), [notering](dconf-editor/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [eartag](https://l10n.gnome.org/vertimus/eartag/main/po/sv/) | main | 211 | 0 | 0 | Klar | X | 48 | Klar lokalt (2026-11-27): 211/211 strängar radgranskade mot senaste POT; 48 befintliga översättningar rättade. msgfmt, msgcmp, l10n-lint och Hunspell-SV godkända. Inte inskickad till GNOME. [original](eartag/main/po/eartag.main.sv.original.po), [granskad](eartag/main/po/eartag.main.sv.reviewed.po), [diff](eartag/main/po/eartag.main.sv.review.diff), [notering](eartag/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [evolution-data-server](https://l10n.gnome.org/vertimus/evolution-data-server/master/po/sv/) | master | 88 | 0 | 0 | Klar | X | 10 | Klar lokalt (2026-11-24): Hela 88-strängarskatalogen är radgranskad mot senaste POT. Tio befintliga kvalitetsbrister är rättade; 0 oöversatta och 0 fuzzy återstår. msgfmt och msgcmp är godkända. l10n-lint saknar fel och har fyra informationsnotiser om citattecken och avsiktliga översättningsskillnader. Hunspell-svenska saknas lokalt. Ingen GNOME-inskickning har gjorts. [original](evolution-data-server/master/po/evolution-data-server.master.sv.original.po), [granskad](evolution-data-server/master/po/evolution-data-server.master.sv.reviewed.po), [diff](evolution-data-server/master/po/evolution-data-server.master.sv.review.diff), [notering](evolution-data-server/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [evolution-mapi](https://l10n.gnome.org/module/evolution-mapi/) | master | 226 | 0 | 0 | Klar | X | 49 | Klar lokalt (2026-11-27): Alla 226 meddelanden radgranskade mot senaste POT: 49 befintliga strängar rättade, 0 nya, 0 fuzzy och 0 oöversatta. Validering godkänd. Inskickning blockerad: Damned Lies API erbjuder inga workflow-åtgärder (actions: []). [original](evolution-mapi/master/po/evolution-mapi.master.sv.original.po), [granskad](evolution-mapi/master/po/evolution-mapi.master.sv.reviewed.po), [diff](evolution-mapi/master/po/evolution-mapi.master.sv.review.diff), [notering](evolution-mapi/master/po/README.md) |
@@ -326,7 +327,7 @@ Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik; vid en nylig
 | Gränssnitt | Default (99% translated) | [squeekboard](https://l10n.gnome.org/vertimus/squeekboard/main/po/sv/) | main | 6 | 0 | 0 | Klar | X | 0 | Externt blockerad (2026-11-23): Hela sexsträngarskatalogen är lokalt komplett: 0 oöversatta, 0 fuzzy och ingen textändring var motiverad. msgfmt, msgcmp och l10n-lint saknar fel. Damned Lies API svarar state None och reservation nekas med HTTP 403, så inskickning är externt blockerad. [original](squeekboard/main/po/squeekboard.main.sv.original.po), [granskad](squeekboard/main/po/squeekboard.main.sv.reviewed.po), [diff](squeekboard/main/po/squeekboard.main.sv.review.diff), [notering](squeekboard/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [xdg-user-dirs-gtk](https://l10n.gnome.org/vertimus/xdg-user-dirs-gtk/master/po/sv/) | master | 11 | 0 | 0 | Klar | X | 3 | Externt blockerad (2026-11-23): Aktuell 11-strängarskatalog: tre befintliga kvalitetsbrister är rättade. msgfmt, msgcmp och l10n-lint är felfria. Inskickad till DL 2026-11-23 med kommentaren ”Granskad och klar”. Inskickning blockerad: Damned Lies API saknar UploadTranslation (tillgängliga åtgärder: ReserveForTranslation, WriteAComment). Senaste Damned Lies-API-kontroll: tillgänglig åtgärd endast WriteAComment; UploadTranslation och ReserveForTranslation saknas. [original](xdg-user-dirs-gtk/master/po/xdg-user-dirs-gtk.master.sv.original.po), [granskad](xdg-user-dirs-gtk/master/po/xdg-user-dirs-gtk.master.sv.reviewed.po), [diff](xdg-user-dirs-gtk/master/po/xdg-user-dirs-gtk.master.sv.review.diff), [notering](xdg-user-dirs-gtk/master/po/README.md) |
 
-## Behöver arbete (297)
+## Behöver arbete (296)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | Status / GNOME-statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -457,7 +458,6 @@ Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik; vid en nylig
 | Gränssnitt | Default (99% translated) | [chatty](https://l10n.gnome.org/vertimus/chatty/main/po/sv/) | main | 429 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [Crosswords](https://l10n.gnome.org/vertimus/crosswords/main/po/sv/) | main | 672 | 0 | 0 | Tidigare inskickad · aktuell katalog behöver arbete |  | 146 | Klar och inskickad (2026-11-27): 653/653 poster matchar aktuell POT; 0 fuzzy/oöversatta; 146 ändrade PO-poster. Inskickad med ”Granskad och klar”; action 1582095, sammanslagen 653/0/0, merged PO identisk med granskad. [original](crosswords/main/po/crosswords.main.sv.original.po), [granskad](crosswords/main/po/crosswords.main.sv.reviewed.po), [diff](crosswords/main/po/crosswords.main.sv.review.diff), [notering](crosswords/main/po/README.md) |
 | Dokumentation | Default (71% translated) | [dasher](https://l10n.gnome.org/vertimus/dasher/master/help/sv/) | master | 218 | 0 | 0 | Klar |  | — | Ej granskad |
-| Gränssnitt | Default (99% translated) | [dconf-editor](https://l10n.gnome.org/vertimus/dconf-editor/master/po/sv/) | master | 389 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [deja-dup](https://l10n.gnome.org/vertimus/deja-dup/main/po/sv/) | main | 344 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [dia](https://l10n.gnome.org/vertimus/dia/master/po/sv/) | master | 2535 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [easytag](https://l10n.gnome.org/vertimus/easytag/master/po/sv/) | master | 995 | 0 | 0 | Klar |  | — | Ej granskad |

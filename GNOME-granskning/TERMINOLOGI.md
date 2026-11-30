@@ -1055,3 +1055,25 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | hold (piece reserve) | reserv | Etikett för klossen som sparas till senare. |
 | clear a row | rensa en rad | Naturligare spelterm än att ”förstöra” raden. |
 | game view | spelplan | Spelområdet där klossarna faller. |
+
+## dconf-editor
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| bookmark (verb) | bokmärk | Åtgärd i menyer. |
+| bookmark (noun) | bokmärke | Plural: bokmärken. |
+| key | nyckel | dconf-/GSettings-nyckel; översätts i användartext. |
+| schema | schema | GSettings-schema. |
+| path | sökväg | Även när sökvägen pekar på en nyckel. |
+| path bar | sökvägsrad | Navigationsdelen i redigerarens huvudfönster. |
+| parent folder | överordnad mapp | Undvik *föräldramapp*. |
+| child folder | undermapp | I sökvägsnavigering. |
+| delayed mode | fördröjningsläge | Läget där ändringar väntar på att verkställas. |
+| pending changes | väntande ändringar | Ändringar som ännu inte verkställts. |
+| apply changes | verkställ ändringar | Använd *verkställ* för att spara ändringar till dconf/GSettings. |
+| dismiss changes | förkasta ändringar | När ej verkställda ändringar tas bort. |
+| erase key | ta bort nyckel | Dconf Editor tar bort nyckeln; använd inte *radera* som generell term. |
+| nullable | som kan vara null | Beskrivande term i användartext. |
+| maybe type | maybe-typ | Teknisk GVariant-typ; behåll den särskilda termen och förklara vid behov. |
+| array | vektor | Svensk teknisk term i typbeskrivningar. |
+| backend | bakände | Använd etablerad GNOME-term; skriv om meningen om det blir onaturligt. |
