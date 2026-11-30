@@ -6,7 +6,9 @@ Senast uppdaterad: 2026-11-29. För aktuell verifierad täckning, behörighetshi
 
 ## Pågående radgranskning i Lokalise
 
-Senast uppdaterad: 2026-11-30. Granskningen är fortfarande aktiv och inte färdig. Senast kontrollerade intervallet är **18398–18517** (batch 149). Nästa position i Lokalise-sekvensen: **18518**.
+Senast uppdaterad: 2026-11-30. Granskningen är fortfarande aktiv och inte färdig. Senast kontrollerade intervallet är **18518–18637** (batch 150). Nästa position i Lokalise-sekvensen: **18638**.
+
+Batch 150: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 107 aktiva källmatchningar, 10 referenser (alla matchar sina ägare) och 3 tidigare rapporterade UniFi-nycklar utan aktuell källväg. 30 ändringar sparade/API-lästa tillbaka. Tomma 0, pluraler 0, platshållarmismatch 0. `svlang` utan skrivregel- eller anglicismfynd; Hunspell utan okända ord i ändringarna och inga ordboksändringar behövdes. TMX validerad: 58 116 poster (56 933 Lokalise-ID; 120 hanterade). `is_reviewed`-flaggan är fortsatt falsk eftersom API-rollen tidigare nekats HTTP 403. Nästa position 18638. Rapport: `2026-11-30-reviewed-core-gap-0150-position-18518-18637.md`.
 
 Batch 149: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 86 aktiva källmatchningar, 14 referenser (alla 14 matchar sina 8 ägare) samt 20 tidigare rapporterade KNX-nycklar utan aktuell källväg. 38 ändringar sparades/API-lästes tillbaka. Tomma 0, pluraler 0, platshållarmismatch 0. `svlang` utan skrivregel- eller anglicismfynd. Hunspell 20/20 tester, inga okända svenska ord; `.knxkeys` undantagen som filändelse. Ordboken fick granskade ZHA/DSMR-termer. TMX validerad: 58 004 poster (56 821 Lokalise-ID; 120 hanterade). Uppföljning: verifiera rökkoncentrationens enhetskontext och KNX gamla inaktiva nycklar när aktiv källa hittas. Nästa position 18518. Rapport: `2026-11-30-reviewed-core-gap-0149-position-18398-18517.md`.
 
