@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 0217, aktiv nyckelkö
+
+120 poster granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 73 direkta källsträngar, 32 referenser (32/32 live-matchade mot 23 ägare) och 15 tidigare dokumenterade nycklar utan aktuell källväg. 20 direkta rättelser sparades och API-lästes tillbaka. Fyra aktiva nycklar fanns i äldre rapporter och återkontrollerades. Tomma mål, pluralrader och platshållarmissar: 0. `svlang` rent. TMX validerar med 60 745 enheter; SHA-256 `16c42305e7fdd9dacbd4d1593de9338fc611c2c75613f50b59c9155c45fb1332`. Nästa råindexposition: 26 678. Råpositioner räknas inte som ogranskade poster; kvar-räkningen är indragen tills fullständig nyckelavstämning är klar. Se `2026-11-30-reviewed-core-gap-0217-position-26558-26677-report.md` och JSON-underlagen.
+
 ## 2026-11-30 – indexomräkning korrigerad och batch 0216
 
 En kontroll upptäckte att den tidigare kvar-siffran 51 443 inte var verifierad: den bygger på råpositioner utan full deduplicering mot äldre granskningsrapporter och blandar indexmetoder. Den ska inte användas som aktuell täckningsgrad. Färsk Lokalise-lista: 77 880 nycklar totalt, 77 860 synliga/aktiva; totalen redan granskad är ännu inte tillförlitligt omräknad. Från och med denna rapport betyder positionsintervall råindexpositioner, inte antal återstående strängar. Nästa råindexposition efter denna batch: 26 558.
