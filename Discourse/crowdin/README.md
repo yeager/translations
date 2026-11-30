@@ -106,13 +106,13 @@ Underlag, granskade filer, diffar, kvitton och efterkontroller finns i respektiv
 | Translator `main` (`server.yml`, `client.yml`) | 100% översatt / 20% godkänt; 40/40 fraser. Samtliga strängar granskade; 24 nya förslag, 5 lokala Crowdin-förslag uppdaterade. QA: 34 passerade, 6 flaggor. Den svenska termen är `insticksmodul`. | `reviews/translator-server-main/2026-11-29/`, `reviews/translator-client-main/2026-11-29/` |
 
 
-## Senaste granskningen: Discourse Core release — batch 080
+## Senaste granskningen: Discourse Core release — batch 081
 
 | Komponent/gren | Startstatus | Granskat | Nya förslag | Rättelser | Validering | Slutstatus / blockerare |
 |---|---|---:|---:|---:|---|---|
-| Core `release` (admin-sökord, DSA-motiveringar, modererings- och avvisningsmeddelanden) | 13 543/21 503 översatta; 6 339 godkända; QA 705 misslyckade | 30 strängar / 30 former | 25 nya förslag; 5 befintliga TM-förslag behölls | 0 | `msgfmt`, `l10n-lint` med glossary, `svlang`, svensk Hunspell, Crowdin QA samt Markdown-, länk-, platshållar-, radbrytnings- och separatorjämförelser. | 13 568/21 503 översatta; 6 339 godkända; QA 709 misslyckade. Alla 30 återlästa; 2 310 godkännanden oförändrade. Se [batchrapport](reviews/discourse-release/2026-11-30/batch-080-review-notes.md). |
+| Core `release` (händelser, modereringsåtgärder, Google-inloggning och blogggränssnitt) | 13 568/21 503 översatta; 6 339 godkända; QA 709 misslyckade | 30 strängar / 30 former | 30 nya förslag | 8 rättelser av befintliga TM-förslag | `msgfmt`, `l10n-lint` med glossary, `svlang`, svensk Hunspell, Crowdin QA samt platshållar-, markup-, URL-, radbrytnings- och trippelbokstavskontroller. | 13 598/21 503 översatta; 6 339 godkända; QA 709 misslyckade. 30 nya texter och 8 rättelser exakt återlästa; 2 310 godkännanden oförändrade. Se [batchrapport](reviews/discourse-release/2026-11-30/batch-081-review-notes.md). |
 
-Underlag: `reviews/discourse-release/2026-11-30/batch-080-review-notes.md`.
+Underlag: `reviews/discourse-release/2026-11-30/batch-081-review-notes.md`.
 
 ## Senaste granskningen: Perspective API
 
