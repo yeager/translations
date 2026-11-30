@@ -6,10 +6,13 @@ Senast uppdaterad: 2026-11-30. För aktuell verifierad täckning, behörighetshi
 
 ## Pågående radgranskning i Lokalise
 
+### Batch 175: 21518–21637
+
+120 rader granskades mot Home Assistant Core `e43044911650f7fb5e25d9b1a54a701264b8f14f`: 87 direkta källmatchningar, 26 referenser (26/26 ägarmål verifierade) och 7 tidigare rapporterade nycklar utan aktuell källväg. 36 förbättringar sparades i Lokalise och API-lästes tillbaka. 77 aktuella mål behölls. Aktiva tomma mål 0, platshållarmismatchar 0, pluraler 0. `svlang skrivregler` utan fynd; inga ordlisteändringar behövdes. Kanonisk TMX validerar med 60 737 enheter (59 554 Lokalise-ID:n). Xiaomi BLE “Release antilock” kvarstår som termuppföljning. `is_reviewed`-flaggan kan inte sättas med API-rollen (HTTP 403 tidigare verifierat). Nästa position: 21638. Rapport och JSON-underlag finns i `2026-11-30-reviewed-core-gap-0175-position-21518-21637.*`.
+
 ### Batch 174: 21398–21517
 
 120 rader granskades mot Home Assistant Core `e43044911650f7fb5e25d9b1a54a701264b8f14f`: 108 direkta källmatchningar, 8 referenser (8/8 ägarmål verifierade) och 4 tidigare rapporterade nycklar utan aktiv källväg. 30 rättelser sparades och API-återlästes; 78 direkta mål behölls. Aktiva tomma mål 0, platshållarmismatchar 0, pluraler 0 och källdrifter 0. `svlang` utan skrivregelfynd; Hunspell kompletterades med `Elmax` och `KD101`, 21/21 tester passerade. Kanonisk TMX validerar med 60 627 enheter (59 444 Lokalise-ID:n). `is_reviewed` nekas fortsatt av API (HTTP 403). Nästa position: 21518. Rapport och JSON-underlag finns i `2026-11-30-reviewed-core-gap-0174-position-21398-21517.*`.
-
 ### Batch 173: 21278–21397
 
 120 Lokalise-rader granskades mot HA Core 7c74666feee00510df9b690fd6bcbdc5cc40e700: 77 aktuella källmatchningar, 32 referensanvändningar (alla 32 mål verifierade) och 11 tidigare rapporterade nycklar utan aktuell källväg. 34 ändringar sparades och API-lästes tillbaka. Aktiva tomma mål 0, platshållarmismatchar 0 och pluralposter 0. `svlang` utan skrivregelfynd; Hunspell-sv uppdaterades med verifierade Ambi/Ambiclimate-, Logi Circle-, Logitech- och Safe Protect-namn, testsviten passerade 20/20. TMX validerad: 60 518 poster (59 335 Lokalise-ID). Osäkert: historisk pluralmetadata vid position 21358 saknar källväg; Ecovacs `border_switch` saknar dokumentation. is_reviewed-flaggan nekas via API (HTTP 403). Nästa position: 21398. Se `2026-11-30-reviewed-core-gap-0173-position-21278-21397.md` och underlagen.
