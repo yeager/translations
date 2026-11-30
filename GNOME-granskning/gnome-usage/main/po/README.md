@@ -19,3 +19,6 @@
 ## Inskickning
 
 Inskickning är blockerad av Damned Lies: aktuell aktivitetssida visar `No current actions` och säger att inloggning samt medlemskap i svenska teamet krävs. Den tillgängliga API-statistiken är läsbar men inga uppladdningsåtgärder exponeras. Ingen uppladdning har gjorts. Senaste POT, aktuell PO, API-statistik och aktivitetssida sparas som kontrollunderlag.
+
+
+Uppladdad av Daniel Nylander 2026-11-28 med kommentaren ”Granskad och klar” (aktivitet 1582229). Sammanslagen fil verifierad 2026-11-30: 70/0/0 och exakt matchning mot den granskade PO-filen.
