@@ -4,11 +4,11 @@
 
 - Senaste POT: 3 407 poster, SHA-256 `b0815a6c…`; granskad arbetsfil matchar POT och har 3 407 översatta, 0 fuzzy och 0 oöversatta poster. Originalfilen är svensk upstream-katalog, hämtad 2026-11-30 (271 översatta, 834 fuzzy, 2 302 oöversatta).
 - Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta; statistiken är oförändrad sedan kontrollen.
-- Uniknyckelkontroll mot senaste POT: 2 481 av 3 170 översättningsbara texter är radgranskade; 689 återstår. Räknat per unikt msgid från 154 granskade batchkataloger; dubbletter avräknade, bildmetadata och två `no-wrap`-kodposter är uteslutna. Tidigare sammanräkning räknade batchposter som unika och är ersatt av denna kontroll. 143 befintliga texter har rättats tidigare; batch 201 lade till en ny svensk etikett, totalt 144 ändrade poster.
-- Batch 160 rättade “Glossary entry” till “ordlisteposten”; batch 161 rättade “Paths Dialog” till “Dialogrutan Banor”. Batch 164–184 harmoniserade färgscheman, dialognamn, ikoninställningar, namnlist, uppdateringssökning, ångringshistorik och verktygsförinställningar. Batch 201 rättade `R, G, B (normal)` till `R, G, B (standard)` och verifierade 19 tekniska formatbeteckningar.
+- Uniknyckelkontroll mot senaste POT: 2 501 av 3 170 översättningsbara texter är radgranskade; 669 återstår. Räknat per unikt msgid från 155 granskade batchkataloger; dubbletter avräknade, bildmetadata och två `no-wrap`-kodposter är uteslutna. Tidigare sammanräkning räknade batchposter som unika och är ersatt av denna kontroll. 149 befintliga texter har rättats; 6 nya svenska översättningar tillkomna.
+- Batch 160 rättade “Glossary entry” till “ordlisteposten”; batch 161 rättade “Paths Dialog” till “Dialogrutan Banor”. Batch 164–184 harmoniserade färgscheman, dialognamn, ikoninställningar, namnlist, uppdateringssökning, ångringshistorik och verktygsförinställningar. Batch 201 ändrade `R, G, B (normal)` till `R, G, B (standard)` och verifierade 19 tekniska formatbeteckningar. Batch 202 rättade sex fuzzy-poster och lade till fem nya översättningar. Batch 201 lade till en svensk etikett och verifierade 19 tekniska formatbeteckningar. Batch 202 tillförde fem översättningar, rättade sex fuzzy-poster och verifierade nio befintliga översättningar.
 - l10n-lint: batch 164 har en dokumenterad DocBook-informationsnotis; batch 166 har en varning för bokstavlig Ctrl+1-9-notation inne i `<keycap>`; batch 167 har 0 fel och 0 varningar. Batch 168 har 0 l10n-lint-fel/varningar; en gränsteckeninfo och Hunspell-flaggan Mappinställningar dokumenteras. Batchens markup och platshållare matchar.
 - `ikontema` har lagts till i hunspell-sv och testas i båda ordlistorna. Övriga godtagna Hunspell-flaggor dokumenteras i respektive batch.
-- Ingen inskickning till GNOME har gjorts. Batchbevis finns i respektive batchmapp, senast `batch-201/`.
+- Ingen inskickning till GNOME har gjorts. Batchbevis finns i respektive batchmapp, senast `batch-202/`.
 
 ## Tidigare kataloggranskning
 
