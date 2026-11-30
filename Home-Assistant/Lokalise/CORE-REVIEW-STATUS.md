@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 182 (position 22 358–22 477)
+
+120 rader granskade: 81 källmatchningar, 30 live-verifierade referenser och nio tidigare rapporterade saknade källvägar. 21 ändringar sparade/återlästa; 60 direkta strängar oförändrade. Inga tomma mål, pluraler eller platshållaravvikelser. TMX: 61 428 enheter; SHA-256 `6c6c78647474b576195c8f780c45c12d55198f7964a6689ccc822274fedcf773`. `is_reviewed`-flaggan gav HTTP 403. Nästa position 22 478; 55 373 återstår. Se `2026-11-30-reviewed-core-gap-0182-position-22358-22477.md`.
+
 ## 2026-11-30 – batch 181 (position 22 238–22 357)
 
 120 rows reviewed: 91 source matches, 23 live-validated references and six previously reported missing source paths. 22 changes saved/read back; no empty targets, plurals or placeholder mismatches. Canonical TMX: 61,329 unique units. SHA-256 `9271c750b10ecdf1d87e37e3a6bb20d03933f38f2140152f3655fa179b547979`. Next position 22,358; 55,493 positions remain. See `2026-11-30-reviewed-core-gap-0181-position-22238-22357.md`.
