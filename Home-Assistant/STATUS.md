@@ -1,5 +1,9 @@
 # Home Assistant Core review status
 
+Latest completed batch: 200 (positions 24,518–24,637) against source revision `45570187c1096169efe67aad1dcf0890aef6f935`. Next: 24,638. The Lokalise index has 77,854 keys; 53,217 remain. Batch 200 covers 83 direct strings, 20 references and 17 reported historic paths (two matched current Ollama equivalents; 15 remain follow-ups). Thirty-one values were corrected and verified, including three retroactive live owners and two old Ollama paths. No empty targets, plural rows or placeholder mismatches. Canonical TMX: 63,326 units; SHA-256 `7168eba5facfa26a7f46751c197b8b417a00b6baf87270cd22457d78bb80278e`.
+
+# Home Assistant Core review status
+
 Latest completed batch: 199 (positions 24,398–24,517) against source revision `45570187c1096169efe67aad1dcf0890aef6f935`. Next: 24,518. The Lokalise index has 77,854 keys; 53,337 remain. Batch 199 reviewed 22 direct current strings, eight live references and 90 historical source-absent keys (84 matched current equivalents; six retained as traceable follow-ups). Three current values and one legacy VOC value were corrected and verified via API. No empty targets, plural rows or placeholder mismatches. Hunspell updated with `VOC-halt`; 22 tests passed, no release created. Canonical TMX: 63,207 units; SHA-256 `c264aa0a3cae1b9851a91e09dcf80195ffc8f7432ef700270d533ea6a1841f6f`.
 
 # Home Assistant Core review status
