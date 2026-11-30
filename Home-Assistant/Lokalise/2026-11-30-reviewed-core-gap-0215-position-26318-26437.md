@@ -113,4 +113,4 @@ Granskningen gjordes 2026-11-30 mot Home Assistant Core-revision `45570187c10961
 - `2026-11-30-reviewed-core-gap-0215-position-26318-26437-tmx-manifest.json` innehåller 47 Lokalise-API-lästa EN/SV-par som ska läggas till eller ersätta tidigare felaktiga TM-poster.
 - Fullständiga beslut finns i `2026-11-30-reviewed-core-gap-0215-position-26318-26437-review.json`; API-återläsning, referenser, historiska uppföljningar och språk-QA ligger i motsvarande underlagsfiler.
 
-Position 26 437 av 77 854 är nu granskad. Nästa position: 26 438. Kvar enligt indexet: 51 417. Granskningen fortsätter.
+Efter batchen hämtades Lokalise-indexet på nytt. 26 nycklar tillkom sist; tidigare positioner är oförändrade. Senaste granskade position: 26 437 av 77 880. Nästa position: 26 438. Kvar enligt det uppdaterade indexet: 51 443. Granskningen fortsätter.

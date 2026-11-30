@@ -4,7 +4,7 @@
 
 # Home Assistant Core review status
 
-Latest completed batch: 215 (positions 26,318–26,437). Next: 26,438. 51,417 Lokalise index positions remain. Batch 215 saved 47 changes with API read-back; all 20 live references matched. The canonical TMX validates at 64,597 units. See `Lokalise/CORE-REVIEW-STATUS.md` and `Lokalise/2026-11-30-reviewed-core-gap-0215-position-26318-26437.md`.
+Latest completed batch: 215 (positions 26,318–26,437). Next: 26,438. 51,443 Lokalise index positions remain. Batch 215 saved 47 changes with API read-back; all 20 live references matched. The canonical TMX validates at 64,597 units. The index was refreshed after this batch and now contains 77,880 keys (26 new tail keys). See `Lokalise/CORE-REVIEW-STATUS.md` and `Lokalise/2026-11-30-reviewed-core-gap-0215-position-26318-26437.md`.
 
 ## 2026-11-30 – batch 212 (position 25 958–26 077)
 

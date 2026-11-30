@@ -1,6 +1,10 @@
+## 2026-11-30 – indexuppdatering
+
+En ny Lokalise API-hämtning hittade 26 nycklar efter tidigare indexposition 77 854. De har lagts till sist i indexet på position 77 855–77 880; äldre positioner är oförändrade. Uppdaterat totalt index: 77 880. Batch 215 avslutades på 26 437; nästa position är 26 438 och **51 443 återstår**. Se `2026-11-30-lokalise-key-index-refresh-77880.md`.
+
 ## 2026-11-30 – batch 215 (position 26 318–26 437)
 
-120 positioner granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 89 direkta källmatchningar (84 utan tidigare granskningsspår), 20 referensanvändningar (20/20 live-matchade mot 14 ägare) och 11 tidigare dokumenterade historiska nyckelvägar utan aktuell källtext. 47 rättelser sparades och API-återlästes; 37 nya direkta poster verifierades utan ändring. Åtta historiska rader har 29 live-verifierade exakta motsvarighetspar; tre saknar aktuell motsvarighet och kräver uppföljning. Tomma mål, pluralposter, platshållaravvikelser och källmismatchar: 0. `svlang` skrivregler och svengelska: inga fynd; Hunspell flaggade endast produktnamn och kod-/URL-delar. HA-TMX validerar med 64 597 enheter. Nästa position **26 438**; **51 417 återstår**. Se `2026-11-30-reviewed-core-gap-0215-position-26318-26437-report.md` och underlagen.
+120 positioner granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 89 direkta källmatchningar (84 utan tidigare granskningsspår), 20 referensanvändningar (20/20 live-matchade mot 14 ägare) och 11 tidigare dokumenterade historiska nyckelvägar utan aktuell källtext. 47 rättelser sparades och API-återlästes; 37 nya direkta poster verifierades utan ändring. Åtta historiska rader har 29 live-verifierade exakta motsvarighetspar; tre saknar aktuell motsvarighet och kräver uppföljning. Tomma mål, pluralposter, platshållaravvikelser och källmismatchar: 0. `svlang` skrivregler och svengelska: inga fynd; Hunspell flaggade endast produktnamn och kod-/URL-delar. HA-TMX validerar med 64 597 enheter. Nästa position **26 438**; **51 443 återstår**. Se `2026-11-30-reviewed-core-gap-0215-position-26318-26437-report.md` och underlagen.
 
 ## 2026-11-30 – batch 214 (position 26 198–26 317)
 
