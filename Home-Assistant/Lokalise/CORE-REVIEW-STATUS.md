@@ -2021,3 +2021,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ## 2026-12-01 – batch 0255 (position 31 118–31 237)
 
 120/120 poster jämförda mot Lokalise, Core-källa och historik; alla redan radgranskade i två batcher 25 nov. Engelska källor oförändrade; två ändrade svenska mål regranskades och godkändes. 114 direkta, 2 referenser utan mismatch och 4 historiska nycklar utan aktiv källnod. Inga nya ändringar behövdes. 116 aktiva mål API-verifierade; tomma/plural/platshållarmismatchar: 0. TMX 64256 poster, SHA-256 `b14fbd4da0dcb7eddb254143cdcb0287e5634bc43739efa9ce87e65a3ba9b3bf`. Nästa råindexposition: **31238**. Ingen kvar-räkning anges. Rapport och fullständiga spår i `Home-Assistant/Lokalise`.
+
+
+## 2026-12-01 – batch 0256 (position 31 238–31 357)
+
+120/120 poster finns redan i tidigare radgranskningar och jämfördes mot aktuell källa/livevärden. En Google Drive-måltext ändrades sedan snapshot och granskades på nytt; nuvarande lydelse godkänd. 42 direkta, 71 referenser utan mismatch och 7 tidigare dokumenterade poster utan aktiv källnod. Inga nya Lokalise-rättelser behövdes. 113 aktiva mål TM-verifierade; tomma/plural/platshållarmismatchar: 0. TMX 64256 poster, SHA-256 `e3f170f8180bc4b3d2e404f76b058d22b495ba58fa6e762d4d648f90f436396e`. Nästa råindexposition: **31358**. Se rapport och spår i `Home-Assistant/Lokalise`; ingen kvar-räkning anges.
