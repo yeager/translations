@@ -463,7 +463,7 @@ def markdown_rows(
     for item in catalogs:
         review = find_review(reviews, item)
         changes = review_change_count(review)
-        done = "X" if (item["status"] == "Klar" or bool(review and review.get("verified_current_pot"))) and review_is_complete(review, int(item["total"])) else ""
+        done = "X" if review_is_complete(review, int(item["total"])) else ""
         rows.append("| " + " | ".join((
             markdown_cell(item["kind"]), markdown_cell(item["category"]),
             f"[{markdown_cell(item['module'])}]({item['url']})", markdown_cell(item["branch"]),
@@ -547,7 +547,7 @@ def render(catalogs: list[dict[str, object]]) -> str:
                 classes = "locally-ready"
             else:
                 classes = "needs-work" if item["status"] != "Klar" else "upstream-complete"
-            done = "X" if (item["status"] == "Klar" or bool(review and review.get("verified_current_pot"))) and review_is_complete(review, int(item["total"])) else ""
+            done = "X" if review_is_complete(review, int(item["total"])) else ""
             rows.append(
                 f'<tr class="{classes}">'
                 f'{cell(item["kind"], "type")}'
