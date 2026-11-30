@@ -1,5 +1,13 @@
 # Home Assistant Core review status
 
+Latest completed batch: 212 (positions 25,958–26,077). Next: 26,078. 51,777 Lokalise index positions remain. Batch 212 saved 29 changes with API read-back; TMX validates at 60,539 units. See `Lokalise/CORE-REVIEW-STATUS.md` and `Lokalise/2026-11-30-reviewed-core-gap-0212-position-25958-26077.md`.
+
+## 2026-11-30 – batch 212 (position 25 958–26 077)
+
+120 poster granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 100 direkta källmatchningar, varav 83 tidigare orapporterade; 14 referenser (14/14 live-matchade mot 13 ägare); 6 historiska källvägar utan aktiv källa, varav två har verifierad aktuell motsvarighet. 29 rättelser sparades och API-återlästes. Fyra äldre emonCMS-poster behöver fortsatt källuppföljning. Tomma mål: 0; pluraler: 0; platshållaravvikelser: 0. `svlang` utan skrivregel- eller anglicismfynd. Hunspell-SV kompletterades med `rumsbörvärde` och `röstkön`; testsviten 22/22 godkänd. TMX formatvaliderad: 60 539 enheter. Nästa position 26 078; 51 777 återstår. Se `2026-11-30-reviewed-core-gap-0212-position-25958-26077.md` och JSON-underlagen.
+
+# Home Assistant Core review status
+
 Latest completed batch: 181 (positions 22,238–22,357). Next: 22,358. 55,493 index positions remain. See `Lokalise/CORE-REVIEW-STATUS.md` and `Lokalise/2026-11-30-reviewed-core-gap-0181-position-22238-22357.md`.
 
 # Lokalise Core review status
