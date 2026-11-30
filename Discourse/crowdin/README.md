@@ -37,7 +37,7 @@ Projekt-, gren- och filinventeringen finns i `inventory.json`, `component-status
 
 | Projekt/gren | Översatt | Godkänt | Ord: översatta/godkända av totalt | Strängar: översatta av totalt | QA-fel |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Discourse Core `release` | 54% | 30% | 79 481 / 44 383 av 145 569 | 13 266 / 21 503 | 617 |
+| Discourse Core `release` | 54% | 30% | 79 978 / 44 383 av 145 569 | 13 306 / 21 503 | 636 |
 | Discourse Core `latest` | 100% | 0% | 2 736 / 0 av 2 736 | 404 / 404 | 18 |
 | Follow `main` | 99% | 95% | 383 / 368 av 385 | 57 / 58 | 0 |
 | Salesforce `main` | 89% | 1% | 3 405 / 59 av 3 407 | 490 / 491 | 116 |
@@ -106,13 +106,13 @@ Underlag, granskade filer, diffar, kvitton och efterkontroller finns i respektiv
 | Translator `main` (`server.yml`, `client.yml`) | 100% översatt / 20% godkänt; 40/40 fraser. Samtliga strängar granskade; 24 nya förslag, 5 lokala Crowdin-förslag uppdaterade. QA: 34 passerade, 6 flaggor. Den svenska termen är `insticksmodul`. | `reviews/translator-server-main/2026-11-29/`, `reviews/translator-client-main/2026-11-29/` |
 
 
-## Senaste granskningen: Discourse Core release — batch 070
+## Senaste granskningen: Discourse Core release — batch 071
 
 | Komponent/gren | Startstatus | Granskat | Nya förslag | Rättelser | Validering | Slutstatus / blockerare |
 |---|---|---:|---:|---:|---|---|
-| Core `release` (MCP-feltexter för grupper, teman, användarkonton, moderering, rapporter och källkod) | 13 236/21 503 översatta; 6 339 godkända; QA 612 misslyckade | 30 strängar / 31 former | 30 | 0 | `msgfmt`, `l10n-lint` med glossary, `svlang`, svensk Hunspell, TM, Crowdin QA och kontroller av pluraler, API-värden, sökvägar och platshållare. Rimliga tekniska stavningsflaggor dokumenterade. | 13 266/21 503 översatta; 6 339 godkända; QA 617 misslyckade. Alla 31 former verifierade; 2 310 godkännanden oförändrade. |
+| Core `release` (MCP-feltexter för tema-, tagggrupps- och webhookhantering) | 13 266/21 503 översatta; 6 339 godkända; QA 617 misslyckade | 40 strängar / 40 former | 40 | 0 | `msgfmt`, `l10n-lint` med glossary, `svlang`, svensk Hunspell, TM, Crowdin QA och kontroller av tekniska literaler, platshållare och upprepade bokstäver. Rimliga stavningsflaggor dokumenterade. | 13 306/21 503 översatta; 6 339 godkända; QA 636 misslyckade. Alla 40 strängar verifierade; 2 310 godkännanden oförändrade. |
 
-Underlag: `reviews/discourse-release/2026-11-30/batch-070-review-notes.md`.
+Underlag: `reviews/discourse-release/2026-11-30/batch-071-review-notes.md`.
 
 ## Senaste granskningen: Perspective API
 
