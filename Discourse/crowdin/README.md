@@ -106,13 +106,13 @@ Underlag, granskade filer, diffar, kvitton och efterkontroller finns i respektiv
 | Translator `main` (`server.yml`, `client.yml`) | 100% översatt / 20% godkänt; 40/40 fraser. Samtliga strängar granskade; 24 nya förslag, 5 lokala Crowdin-förslag uppdaterade. QA: 34 passerade, 6 flaggor. Den svenska termen är `insticksmodul`. | `reviews/translator-server-main/2026-11-29/`, `reviews/translator-client-main/2026-11-29/` |
 
 
-## Senaste granskningen: Discourse Core release — batch 082
+## Senaste granskningen: Discourse Core release — batch 083
 
 | Komponent/gren | Startstatus | Granskat | Nya förslag | Rättelser | Validering | Slutstatus / blockerare |
 |---|---|---:|---:|---:|---|---|
-| Core `release` (bloggredigerarens tema och mallar) | 13 598/21 503 översatta; 6 339 godkända; QA 709 misslyckade | 30 strängar / 30 former | 30 nya förslag | 0 | `msgfmt`, `l10n-lint` med glossary, `svlang`, svensk Hunspell, Crowdin QA samt platshållar-, markup-, URL-, radbrytnings- och trippelbokstavskontroller. | 13 628/21 503 översatta; 6 339 godkända; QA 710 misslyckade. Alla 30 nya texter återlästa; QA-flaggan gäller facktermen `Liquid`. Se [batchrapport](reviews/discourse-release/2026-11-30/batch-082-review-notes.md). |
+| Core `release` (bloggteman, inställningar och artiklar) | 13 628/21 503 översatta; 6 339 godkända; QA 710 misslyckade | 30 strängar / 30 former | 30 nya förslag | 0 | `msgfmt`, `l10n-lint` med glossary, `svlang`, svensk Hunspell, Crowdin QA samt platshållar-, markup-, URL-, kod-, radbrytnings- och trippelbokstavskontroller. | 13 658/21 503 översatta; 6 339 godkända; QA 712 misslyckade. Alla 30 nya texter återlästa; två QA-flaggor manuellt bedömda (`document.createElement`, `proxy`). Se [batchrapport](reviews/discourse-release/2026-11-30/batch-083-review-notes.md). |
 
-Underlag: `reviews/discourse-release/2026-11-30/batch-082-review-notes.md`.
+Underlag: `reviews/discourse-release/2026-11-30/batch-083-review-notes.md`.
 
 ## Senaste granskningen: Perspective API
 
