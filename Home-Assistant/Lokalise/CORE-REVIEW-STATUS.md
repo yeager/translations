@@ -1,3 +1,9 @@
+## 2026-11-30 – indexomräkning korrigerad och batch 0216
+
+En kontroll upptäckte att den tidigare kvar-siffran 51 443 inte var verifierad: den bygger på råpositioner utan full deduplicering mot äldre granskningsrapporter och blandar indexmetoder. Den ska inte användas som aktuell täckningsgrad. Färsk Lokalise-lista: 77 880 nycklar totalt, 77 860 synliga/aktiva; totalen redan granskad är ännu inte tillförlitligt omräknad. Från och med denna rapport betyder positionsintervall råindexpositioner, inte antal återstående strängar. Nästa råindexposition efter denna batch: 26 558.
+
+120 nycklar granskades mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 55 direkta källsträngar, 63 referenser verifierade mot 32 unika live-ägare och två tidigare dokumenterade nycklar utan aktuell källväg. 11 direkta värden korrigerades; en tolfte Lokalise-översättning ändrades automatiskt när den delade referensägaren uppdaterades. Alla 12 ändringar API-lästes tillbaka. Tomma mål, pluraler och platshållarmissar: 0. `svlang` rent. Hunspell-ordet `avlarmning` verifierades mot svensk alarmterminologi, lades till i båda ordböckerna och regressionerna; sv_SE-sviten passerade 22 tester. Kanonisk TMX validerar med 60 651 enheter; SHA-256 `51ad4dfa6dc1b0370723bbcf5734873f93a3c7d3f4f9105d2a3e0130dbc31cee`. Detaljer: `2026-11-30-reviewed-core-gap-0216-position-26438-26557-report.md` och JSON-underlagen.
+
 ## 2026-11-30 – indexuppdatering
 
 En ny Lokalise API-hämtning hittade 26 nycklar efter tidigare indexposition 77 854. De har lagts till sist i indexet på position 77 855–77 880; äldre positioner är oförändrade. Uppdaterat totalt index: 77 880. Batch 215 avslutades på 26 437; nästa position är 26 438 och **51 443 återstår**. Se `2026-11-30-lokalise-key-index-refresh-77880.md`.
