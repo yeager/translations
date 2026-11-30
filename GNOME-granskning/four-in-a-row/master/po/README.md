@@ -1,17 +1,11 @@
 # Fyra i rad — master/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/four-in-a-row/master/po/sv/>
-- Käll-POT: `four-in-a-row.master.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 136 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 136 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 7
+- Inskickning: [åtgärd 1582793](https://l10n.gnome.org/vertimus/action/1582793/qcheck/)
+- Kommentar: ”Granskad och klar”
+- Senaste POT: hämtad 2026-11-30, SHA-256 `5ccf21e3d21220817972a0add61a728169e56428bc5d343b8eed8caccfc1c0fa`
+- Utgångs- och slutstatistik: 136 översatta, 0 fuzzy, 0 oöversatta
+- Rättade befintliga översättningar: 7; nya översättningar: 0
+- Sammanslagna PO matchar den granskade filen exakt för samtliga 136 poster.
 
-Hela katalogen är radgranskad. Grammatik i svårighetsgrad, brädinställningar
-och färgteman är rättad; ett svenskt tankstreck används i upphovsrätten.
-`Last-Translator` är uppdaterad till Daniel Nylander
-`<gnome@danielnylander.se>`.
-
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Informationsnotiser från l10n-lint gäller avsiktliga
-acceleratortangenter och upphovsrättsrader. Den svenska Hunspell-ordlistan
-saknas lokalt. Ingen GNOME-inskickning har gjorts enligt arbetsmålet.
+`msgcmp --use-fuzzy` och `msgfmt --check --check-format` godkända. l10n-lint: 0 fel och 0 varningar; informationsnotiser gäller acceleratorer och upphovsrättstexter. Hunspell-SV:s 18 okända token finns i `hunspell-unknown-2026-11-30.txt` och undantagen är förklarade i `hunspell-undantag-2026-11-30.md`.
