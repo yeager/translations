@@ -1145,3 +1145,7 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | install from source | installera från källkod | Programvarubygge från källkodsträd. |
 | header file | huvudfil | C/C++-fil med deklarationer; plural *huvudfiler*. |
 | command-line argument | kommandoradsargument | Själva argumentnamn och metavariabler bevaras om de är tekniska identifierare. |
+| container widget | behållarwidget | Widget som rymmer andra widgetar. |
+| signal handler | signalhanterare | Funktion som tar emot en signal. |
+| event-driven | händelsestyrd | Om programmodell som reagerar på händelser. |
+| text box | textruta | Textinmatningsfält. |
