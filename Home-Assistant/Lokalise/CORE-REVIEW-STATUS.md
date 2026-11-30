@@ -1,5 +1,12 @@
 # Home Assistant Core – granskningsstatus
 
+Senast uppdaterad: 2026-11-30. Senaste radgranskning: batch 178 (Lokalise-positioner 21 878–21 997); nästa position 21 998. Aktuell batchrapport: [`2026-11-30-reviewed-core-gap-0178-position-21878-21997.md`](2026-11-30-reviewed-core-gap-0178-position-21878-21997.md).
+
+## Senaste batch 178
+
+120 positioner granskades mot Core `e43044911650f7fb5e25d9b1a54a701264b8f14f`: 77 direkta källmatchningar, 13 referenser (13/13 verifierade efter ändringar) och 30 tidigare rapporterade nycklar utan aktuell källväg. 31 svenska värden sparades och API-lästes tillbaka: 27 huvudnycklar och fyra generic camera options-referenser som inte synkades automatiskt. 59 övriga aktuella mål behölls. Aktiva tomma mål 0, platshållarmismatchar 0, pluralposter 0. `svlang skrivregler` utan fynd; inga Hunspell-ord lades till. Kanonisk TMX validerar med 61 044 enheter (59 861 Lokalise-ID:n, 1 183 äldre). Nästa position: 21 998. Alla 30 saknade källvägar är tidigare rapporterade och ingår inte i aktiv TMX.
+
+
 Senast uppdaterad: 2026-11-30. För aktuell verifierad täckning, behörighetshinder och granskningsstatus, se [`Lokalise/CORE-REVIEW-STATUS.md`](Lokalise/CORE-REVIEW-STATUS.md).
 
 # Home Assistant Core – aktuell granskningsstatus
