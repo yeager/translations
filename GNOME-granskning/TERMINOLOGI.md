@@ -1142,3 +1142,6 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | C++ binding layer | C++-bindningslager | Beskrivande sammansättning för gtkmm:s C++-gränssnitt till GTK. |
 | prebuilt package | färdigt paket | Färdigbyggt distributionspaket. |
 | dependency | beroende | Program- eller biblioteksberoende. |
+| install from source | installera från källkod | Programvarubygge från källkodsträd. |
+| header file | huvudfil | C/C++-fil med deklarationer; plural *huvudfiler*. |
+| command-line argument | kommandoradsargument | Själva argumentnamn och metavariabler bevaras om de är tekniska identifierare. |

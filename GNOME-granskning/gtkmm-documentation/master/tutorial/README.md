@@ -7,7 +7,8 @@
 - Ursprunglig svensk PO: 0 översatta, 0 fuzzy och 2 303 oöversatta. Ingen aktuell reservation på aktivitetssidan när katalogen hämtades.
 - Batch 001: 29 poster granskade (författarbidrag, introduktion och projektsammanfattning).
 - Batch 002: ytterligare 33 poster granskade (jämförelse med Qt, C++-bindningar, länkar, beroenden och distributionspaket). Egennamn och tekniska paketnamn behölls; `translator-credits` fylldes med granskarens kreditering.
-- Totalt: 62 översatta poster, 0 fuzzy och 2 241 oöversatta poster kvar enligt den sparade POT-filen. Inga strängar har skickats till GNOME.
-- Batchkontroller: `l10n-lint --language sv` utan `--gtk` visar 0 fel och 0 varningar för batch 002 (en informationsnotis om ändrad meningsstart); anpassad jämförelse av DocBook-taggar och URL:er passerar; `hunspell -d sv_SE -l` körd. Okända markeringar och fackord dokumenteras i `batches/hunspell-unknown-batch-002.txt` och `hunspell-sv-undantag.md`.
+- Batch 003: ytterligare 32 poster granskade (installation från källkod, plattformsnoteringar och ett grundläggande C++-exempel). Kod, kommandon och identifierare bevarades exakt.
+- Totalt: 94 översatta poster, 0 fuzzy och 2 209 oöversatta poster kvar enligt den sparade POT-filen. Inga strängar har skickats till GNOME.
+- Batchkontroller: `l10n-lint --language sv` utan `--gtk` visar 0 fel/0 varningar för batch 002 och 003; anpassade jämförelser av DocBook-taggar, URL:er, kod, kommandon och tekniska element passerar; `hunspell -d sv_SE -l` körd. Okända markeringar och fackord dokumenteras i `batches/hunspell-unknown-batch-002.txt` och `hunspell-sv-undantag.md`.
 - Senaste POT och källkontext hämtades en gång; källrevision `b89295e22598db8697d1aa22dd528a103d956c9b`.
 - PO-filen är inte färdig. Slutlig filkontroll med `msgfmt --check` görs först när hela katalogen är klar.
