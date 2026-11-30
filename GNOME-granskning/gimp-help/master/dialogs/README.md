@@ -2,11 +2,11 @@
 
 ## Status 2026-11-30: radgranskning pågår
 
-- Senaste POT har 3 407 aktiva poster, SHA-256 `b0815a6c…`; Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta. Den fullständiga lokala arbetsfilen matchar POT: 3 407/0/0.
-- Uniknyckel-audit: **2 881 av 3 170** översättningsbara strängar är radgranskade; **289 återstår**. Räknat per unikt msgid; dubbletter räknas en gång, bildmetadata och två `no-wrap`-kodposter undantas.
-- Hittills har **272 befintliga översättningar rättats** och **231 nya svenska översättningar tillkommit**. Totalt **516 PO-poster ändrade**, där en tidigare ändring enbart avfuzzade en oförändrad text.
-- Batch 221: 13 tomma strängar översattes, 6 fuzzy-översättningar korrigerades och avfuzzades; 1 korrekt text behölls. Totalt ändrades 19 PO-poster. Batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/6 varningar, samma antal som batch 220. `msgcmp` och formatkontroller passerar. `msgfmt --check` körs när modulen är klar.
-- Ingen inskickning till GNOME har gjorts. Batchbevis finns i respektive mapp, senast `batch-221/`.
+- Senaste POT har 3 407 aktiva poster, SHA-256 b0815a6c…; Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta. Den fullständiga lokala arbetsfilen matchar POT: 3 407/0/0.
+- Uniknyckel-audit: **2 901 av 3 170** översättningsbara strängar är radgranskade; **269 återstår**. Dubbletter räknas en gång; bildmetadata och två no-wrap-kodposter undantas.
+- Hittills har **276 befintliga översättningar rättats** och **231 nya svenska översättningar tillkommit**. Totalt **520 PO-poster ändrade**.
+- Batch 222: 20 strängar granskades, 0 nya översättningar och 4 befintliga översättningar rättades. Pure html blev Vanlig HTML; två penselalternativ fick idiomatisk svensk interpunktion och hänvisningen till HTML-valet synkades. Batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/6 varningar. msgcmp och formatkontroller passerar. msgfmt --check körs när modulen är klar.
+- Ingen inskickning till GNOME har gjorts. Senaste batchunderlag finns i batch-222/.
 
 ## Tidigare kataloggranskning
 
@@ -316,3 +316,12 @@ GNOME-katalog: [gimp-help/master/dialogs](https://l10n.gnome.org/vertimus/gimp-h
 20 rader granskades: 13 tomma strängar översattes; 6 fuzzy-översättningar korrigerades och avfuzzades; 1 korrekt befintlig översättning behölls. Totalt ändrades 19 PO-poster. “Paste Named” fick samma böjning som GIMP-gränssnittets “Klistra in namngiven”. Täckning: 2 881/3 170; 289 återstår.
 
 Validering: batch-l10n-lint 0 fel/0 varningar/0 info; full katalog 0 fel/6 varningar, samma antal som batch 220. `msgcmp`, markup-, platshållar-, URL-, radbrytnings- och acceleratorjämförelser godkända. `msgfmt --check` skjuts upp tills hela modulen är färdig. Hunspell-SV-undantag dokumenterade. GNOME-TM: alla 20 källsträngar hade exakta träffar; TM-importen korrigerade fyra äldre generiska och dialogspecifika Paste Named-varianter; 18 batchposter matchade redan. Ingen GNOME-inskickning.
+
+
+## Batch 222 — 2026-11-30
+
+GNOME-katalog: [https://l10n.gnome.org/vertimus/gimp-help/master/dialogs/sv/](https://l10n.gnome.org/vertimus/gimp-help/master/dialogs/sv/). Radgranskad mot senaste POT (b0815a6c…), svensk PO och källkod i GNOME/gimp-help master (f9e0d91edf99c901a6e61ca793f6c9216cd38fc3). Damned Lies: 271 översatta, 834 fuzzy och 2 302 oöversatta av 3 407; lokal arbetsfil matchar POT med 3 407/0/0.
+
+20 unika kösträngar granskades; inga nya översättningar behövdes. Två kösträngar rättades. Två tidigare granskade strängar rättades retroaktivt och en hänvisning i löptext synkades. Totalt 4 befintliga översättningar ändrades. Täckning: **2 901/3 170**, 269 återstår.
+
+Validering: batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/6 varningar. msgcmp, DocBook-markup, platshållare, URL:er och radbrytningar godkända. Hunspell-SV-undantag dokumenterade. 20/20 exakta källträffar i GNOME-TM; TMX parsades. msgfmt --check skjuts upp tills hela modulen är granskad. Ingen GNOME-inskickning.
