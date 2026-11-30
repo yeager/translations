@@ -37,7 +37,7 @@ Granskad omfattning: Lokalise-position 25,478–25,597 (120/77,854). Källrevisi
 | 25557 | `component::lcn::config::step::user::data::dim_mode` | Dimringsläge | Dimningsläge | Etablerad svensk term. |
 | 25562 | `component::lcn::config::step::user::data::sk_num_tries` | Skanningsförsök för segmentkopplare | Antal skanningsförsök efter segmentkopplare | Gör det tydligt att värdet är ett antal försök att hitta segmentkopplaren. |
 | 25564 | `component::lcn::config::step::user::description` | Upprätta ny anslutning till LCN-värd. | Upprätta en ny anslutning till LCN-värden. | Lägger till artikel och bestämd form i teknisk betydelse host=värd. |
-| 25583 | `component::zwave_js::services::invoke_cc_api::fields::area_id::description` | Området/områdena som ska vara mål för åtgärden. Om ett område anges kommer alla Z-wave-enheter och -entiteter i det området att vara mål för denna åtgärd. | Område(n) som omfattas av åtgärden. Om ett område anges omfattas alla Z-Wave-enheter och entiteter i området av åtgärden. | Rättar stavningen Z-Wave och ersätter den onaturliga konstruktionen ”vara mål”. |
+| 25583 | `component::zwave_js::services::invoke_cc_api::fields::area_id::description` | Området/områdena som ska vara mål för åtgärden. Om ett område anges kommer alla Z-wave-enheter och -entiteter i det området att vara mål för denna åtgärd. | Området eller områdena som omfattas av åtgärden. Om ett område anges omfattar åtgärden alla Z-Wave-enheter och entiteter i området. | Rättar stavningen Z-Wave och ersätter den onaturliga konstruktionen ”vara mål”. |
 | 25584 | `component::zwave_js::services::invoke_cc_api::fields::area_id::name` | Områdes-ID(n) | Områdes-ID:n | Svensk pluralform för flera ID:n. |
 | 25585 | `component::zwave_js::services::invoke_cc_api::fields::device_id::description` | Enheten/enheterna som ska vara mål för denna åtgärd. | Enhet(er) som omfattas av åtgärden. | Naturligare än ”ska vara mål”. |
 | 25586 | `component::zwave_js::services::invoke_cc_api::fields::device_id::name` | Enhets-ID(n) | Enhets-ID:n | Svensk pluralform för flera ID:n. |
@@ -53,3 +53,6 @@ Granskad omfattning: Lokalise-position 25,478–25,597 (120/77,854). Källrevisi
 ## TM och status
 
 Manifestet skiljer API-sparade/readbackade texter från oförändrade granskade strängar, live-verifierade referenser och historiska källvägsuppföljningar. Canonical Home Assistant-TMX har uppdaterats med batchen.
+
+
+Efter batchen uppdaterades 15 referensrader i den här omfattningen som del av en retroaktiv synkronisering av återanvända Z-Wave-texter. Se den gemensamma Z-Wave-rapporten för fullständig ändringslista.
