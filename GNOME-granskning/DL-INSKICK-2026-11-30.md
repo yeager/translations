@@ -5,10 +5,11 @@
 
 
 
-Uppladdade och verifierade kataloger i denna logg: **30**.
+Uppladdade och verifierade kataloger i denna logg: **31**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
+| gnome-clocks | master | po | 7 | Senaste POT SHA verifierad före uppladdning; åtgärd 1582782 med ”Granskad och klar”. Damned Lies visar 187/0/0 och sammanslagen PO matchar den granskade filen exakt. |
 | bustle | main | po | 6 | Aktuell POT verifierad; uppladdning 1582781 med ”Granskad och klar”. Damned Lies visar 140/0/0 och sammanslagen PO matchar granskad fil exakt. |
 | simple-scan | master | po | 12 | API-uppladdning accepterad. Aktivitet 1582572 visar kommentaren ”Granskad och klar” och sammanslagen katalog 224/0/0. Uppladdad efter kontroll mot aktuell POT (SHA-256 `8ef42a66…`), `msgcmp` och `msgfmt --check`. Statistik-API:t visar ännu 220/1/3. |
 | decoder | master | po | 10 | API-uppladdning accepterad 10:28 UTC. Aktivitet 1582574 visar kommentaren ”Granskad och klar” och sammanslagen katalog 75/0/0. Aktuell POT kontrollerad direkt före uppladdningen (SHA-256 `4f472f72…`); `msgcmp` och `msgfmt --check --check-format` godkända. Statistik-API:t visar ännu 74/0/1. |
