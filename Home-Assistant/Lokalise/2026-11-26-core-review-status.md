@@ -950,3 +950,11 @@ Terminologiverifiering av Husqvarna GeoFence ledde till en separat retroaktiv ko
 - Fem rättelser sparades och API-lästes tillbaka. Inga tomma mål, pluralformer eller platshållarmissar. svlang-kontrollerna var rena.
 - HA-TMX validerar med 61 052 poster; SHA-256 `1c7c5c2c5e63fc3cd4a041b52ff8bcf7ef464494c5d24d877be4aea5d72c4734`.
 - Nästa råindexposition: 27 158; inte ett återstående antal. Totalräkning väntar på full nyckelavstämning.
+
+
+## Fortsättning 2026-11-30 – batch 0222
+
+- Råindex 27 158–27 277 granskad: 52 direkta strängar, 40 live-verifierade referenser (29 ägare) och 28 historiska nycklar utan aktuell källväg. 32 nycklar hade tidigare spår.
+- Nio rättelser sparades och API-lästes tillbaka, inklusive två Shelly-referensalias som inte matchade ägarens svenska översättning.
+- HA-TMX validerar med 61 140 poster; SHA-256 `52b3235c7e7dd32529ede3ac3f519f26b65c36ed2dc638e533004edae6cd9612`.
+- Nästa råindexposition: 27 278, inte ett återstående antal. Totalräkning väntar på full nyckelavstämning.
