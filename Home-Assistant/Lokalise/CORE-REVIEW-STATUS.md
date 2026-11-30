@@ -6,6 +6,13 @@ Senast uppdaterad: 2026-11-29. För aktuell verifierad täckning, behörighetshi
 
 ## Pågående radgranskning i Lokalise
 
+Senast uppdaterad: 2026-11-30. Granskningen är fortfarande aktiv och inte färdig. Senast kontrollerade intervallet är **17558–17677** (batch 142). Nästa position i Lokalise-sekvensen: **17678**.
+
+Batch 142: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 22 direkta källmatchningar, 16 referenser och 82 poster utan aktiv källväg (samtliga 82 tidigare rapporterade). 21 direkta poster granskades för första gången och 1 tidigare granskad post verifierades på nytt. Alla 16 referenser matchar sina 11 ägare. Sju rättelser sparades och API-lästes tillbaka. Platshållare 120/120, tomma 0, pluraler 0. `svlang` och Hunspell utan fynd i ändrade texter. Kanonisk TMX validerad: 57 202 poster (+120). Rapport och fullständigt manifest: `2026-11-30-reviewed-core-gap-0142-position-17558-17677.md` och JSON-underlagen.
+
+
+## Pågående radgranskning i Lokalise
+
 Senast uppdaterad: 2026-11-30. Granskningen är fortfarande aktiv och inte färdig. Senast kontrollerade intervallet är **17438–17557** (batch 141). Nästa position i Lokalise-sekvensen: **17558**.
 
 Batch 141: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 81 direkta källmatchningar, 20 referenser och 19 poster utan aktiv källväg (alla 19 tidigare rapporterade). 70 direkta poster granskades för första gången och 11 tidigare granskade verifierades på nytt. Två inaktuella SkyConnect/Yellow-referenser synkroniserades till ägartexten; därefter matchar alla 20 referenser. 34 rättelser sparades och API-lästes tillbaka. Platshållare 120/120, tomma 0, pluraler 0. `svlang` utan skrivregelfynd/anglicismer; Hunspell 20 tester passerade och inga ord saknas i de ändrade texterna. Kanonisk TMX validerad: 57 082 poster (+120 poster ändrade eller tillagda). Hunspell fick `brisdrift`, `brisdriften` och `radion`; commit `66fba3c`. SMA-förkortningen är markerad för källkontroll. Rapport och fullständigt manifest: `2026-11-30-reviewed-core-gap-0141-position-17438-17557.md` och JSON-underlagen.
