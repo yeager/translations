@@ -5,10 +5,11 @@
 
 
 
-Uppladdade och verifierade kataloger i denna logg: **47**.
+Uppladdade och verifierade kataloger i denna logg: **48**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
+| Identity | main | po | 9 | Senaste POT verifierad; uppladdning och ”Granskad och klar” syns i Damned Lies. Sammanslagen PO är 90/0/0 och matchar exakt. |
 | gnome-klotski | master | po | 7 | Senaste POT verifierad; uppladdning och ”Granskad och klar” syns i Damned Lies. Sammanslagen PO är 85/0/0 och matchar exakt. |
 | gnome-mahjongg | main | po | 10 | Senaste POT verifierad; uppladdning och ”Granskad och klar” syns i Damned Lies. Sammanslagen PO är 100/0/0 och matchar exakt. |
 | decoder | master | po | 10 | Redan inskickad 10:28 UTC med ”Granskad och klar”; sammanslagen PO 75/0/0 matchar exakt. Statistik-API visar avvikande 74/0/1; ingen dubblett skickad. |

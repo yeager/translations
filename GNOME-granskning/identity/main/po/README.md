@@ -1,17 +1,9 @@
 # Identity — main/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/identity/main/po/sv/>
-- Käll-POT: `identity.main.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 90 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 90 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 10
+- Inskickad: 2026-11-30 med kommentaren ”Granskad och klar”
+- Senaste POT verifierad: 90 poster, 0 fuzzy, 0 oöversatta
+- Nya översättningar: 0; rättade befintliga översättningar: 9
+- Sammanslagen PO matchar samtliga 90 granskade översättningar exakt.
 
-Hela katalogen är radgranskad. Singular/plural, visningsnamn, ordval och
-versionsnotiser har rättats. Rust-format, kommandoradsflaggor och tekniska
-identifierare är bevarade. `Last-Translator` är uppdaterad till Daniel
-Nylander `<gnome@danielnylander.se>`.
-
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Lint har en informationsnotis om den avsiktligt identiska
-numeriska zoomnivån `1:1`. Den svenska Hunspell-ordlistan saknas lokalt.
-Ingen GNOME-inskickning har gjorts enligt arbetsmålet.
+`msgfmt --check --check-format`, `msgcmp --use-fuzzy`, platshållar-/markup-kontroll och l10n-lint godkända utan fel eller varningar. l10n-lint gav en informationsnotis för avsiktligt oförändrat `Zoom 1:1`. Hunspell-undantag för produktnamn och exakta CLI-värden redovisas i `hunspell-undantag-2026-11-30.md`.
