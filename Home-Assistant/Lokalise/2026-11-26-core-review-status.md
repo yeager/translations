@@ -926,3 +926,11 @@ Terminologiverifiering av Husqvarna GeoFence ledde till en separat retroaktiv ko
 ### Senaste batch: 48 617–48 736
 
 120 positioner granskades: 84 direkta strängar, 25 referenser och 11 historiska poster som redan fanns dokumenterade. Sex MTA-strängar korrigerades; två Mastodon-mål uppdaterades retroaktivt så att samtliga referenser matchar. Platshållare 120/120; inga pluralnycklar; `svlang` utan skrivregelfel. Hunspell kompletterades med Advantage Air, Daikin, Hypontech, Indevolt, MTA och Mealie-termer; 19/19 tester passerade utan release. TMX validerar med 33 308 poster (33 077 Lokalise-ID, 231 historiska); speglarna är byteidentiska. Nästa position **48 737**; **28 804 positioner** återstår. Granskningen fortsätter. Se `2026-11-26-reviewed-core-48617-48736.md` och JSON-underlagen.
+
+
+## Fortsättning 2026-11-30 – batch 0219
+
+- Råindexpositioner 26 798–26 917 granskade: 89 aktiva direkta källsträngar, 20 live-verifierade referenser (17 ägare) och 11 historiska poster utan aktuell källväg. 12 rader hade äldre granskningsspår.
+- En Tedee-sträng rättades i Lokalise och API-lästes tillbaka. Tre sensorbeskrivningar är tomma i Lokalise och saknar motsvarande aktuell Core-källtext; de flaggas för uppföljning och lämnades utanför TM.
+- TMX validerar med 60 860 poster. Korrigerad Tedee EN/SV-post var redan identisk, så TMX SHA-256 är oförändrad.
+- Nästa råindexposition: 26 918. Detta är inte ett antal återstående strängar. Total kvar-räkning inväntar fullständig avstämning på fullständiga nycklar mot äldre rapporter; tidigare positionsbaserade totalsiffror gäller inte.
