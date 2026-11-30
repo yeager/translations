@@ -5,10 +5,11 @@
 
 
 
-Uppladdade och verifierade kataloger i denna logg: **48**.
+Uppladdade och verifierade kataloger i denna logg: **49**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
+| eog-plugins | master | po | 30 | Aktuell POT verifierad (100 poster); API-uppladdning med ”Granskad och klar”. Aktivitet 852421 och sammanslagen PO bekräftar 100/0/0 och exakt matchning. |
 | Identity | main | po | 9 | Senaste POT verifierad; uppladdning och ”Granskad och klar” syns i Damned Lies. Sammanslagen PO är 90/0/0 och matchar exakt. |
 | gnome-klotski | master | po | 7 | Senaste POT verifierad; uppladdning och ”Granskad och klar” syns i Damned Lies. Sammanslagen PO är 85/0/0 och matchar exakt. |
 | gnome-mahjongg | main | po | 10 | Senaste POT verifierad; uppladdning och ”Granskad och klar” syns i Damned Lies. Sammanslagen PO är 100/0/0 och matchar exakt. |
