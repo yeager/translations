@@ -934,3 +934,11 @@ Terminologiverifiering av Husqvarna GeoFence ledde till en separat retroaktiv ko
 - En Tedee-sträng rättades i Lokalise och API-lästes tillbaka. Tre sensorbeskrivningar är tomma i Lokalise och saknar motsvarande aktuell Core-källtext; de flaggas för uppföljning och lämnades utanför TM.
 - TMX validerar med 60 860 poster. Korrigerad Tedee EN/SV-post var redan identisk, så TMX SHA-256 är oförändrad.
 - Nästa råindexposition: 26 918. Detta är inte ett antal återstående strängar. Total kvar-räkning inväntar fullständig avstämning på fullständiga nycklar mot äldre rapporter; tidigare positionsbaserade totalsiffror gäller inte.
+
+
+## Fortsättning 2026-11-30 – batch 0220
+
+- Råindex 26 918–27 037 granskad: 51 direkta källsträngar, 42 referenser (24 ägare) och 27 äldre källfrånvarande nycklar. 32 fullständiga nycklar hade tidigare spår.
+- 23 rättelser sparades och API-lästes tillbaka. Inga tomma mål, pluralformer eller platshållarmissar. Ett Home Connect-namn hölls osäkert i väntan på modellkontext.
+- HA-TMX validerar med 60 948 enheter; SHA-256 `69ad57d32ea62874809ce5213362227f6687f85994ea550db75444f1dca3999a`.
+- Nästa råindexposition: 27 038. Detta är inte ett antal återstående strängar. Total kvar-räkning inväntar fullständig avstämning med fullständiga nycklar mot äldre rapporter.
