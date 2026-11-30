@@ -2,13 +2,11 @@
 
 ## Status 2026-11-30: radgranskning pågår
 
-- Senaste POT: 3 407 poster, SHA-256 `b0815a6c…`; granskad arbetsfil matchar POT och har 3 407 översatta, 0 fuzzy och 0 oöversatta poster. Originalfilen är svensk upstream-katalog, hämtad 2026-11-30 (271 översatta, 834 fuzzy, 2 302 oöversatta).
-- Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta; statistiken är oförändrad sedan kontrollen.
-- Uniknyckelkontroll mot senaste POT: 2 601 av 3 170 översättningsbara texter är radgranskade; 569 återstår. Räknat per unikt msgid från 160 granskade batchkataloger (3 043 batchposter); dubbletter avräknade, bildmetadata och två `no-wrap`-kodposter är uteslutna. Tidigare sammanräkning räknade batchposter som unika och är ersatt av denna kontroll. 202 befintliga texter har rättats; 50 nya svenska översättningar tillkommit (252 ändrade poster totalt).
-- Batch 160 rättade “Glossary entry” till “ordlisteposten”; batch 161 rättade “Paths Dialog” till “Dialogrutan Banor”. Batch 164–184 harmoniserade färgscheman, dialognamn, ikoninställningar, namnlist, uppdateringssökning, ångringshistorik och verktygsförinställningar. Batch 198–200 löste 60 fuzzy-statusar; batch 202 löste 6, batch 203 löste 16 och batch 204 och batch 205 löste 15 vardera och batch 206 löste 7 (119 totalt). Batch 201 ändrade `R, G, B (normal)` till `R, G, B (standard)` och verifierade 19 formatbeteckningar; batch 202 tillförde fem översättningar; batch 203 tillförde fyra formatbeteckningar och rättade texter för JPEG 2000-, ICO-, ICNS- och HTML-tabellsexport. Batch 204 rättade 15 fuzzy-poster och kompletterade HEJ2- och AVIF-identifierare. Batch 205 rättade 15 fuzzy-poster i GIF, pensel, FLI, FITS, Farbfeld och OpenEXR. Batch 206 fyllde 13 tekniska format-/komprimeringsbeteckningar och rättade sex fuzzy-översättningar i EPS-, DICOM- och DDS-katalogerna.
-- l10n-lint: batch 164 har en dokumenterad DocBook-informationsnotis; batch 166 har en varning för bokstavlig Ctrl+1-9-notation inne i `<keycap>`; batch 167 har 0 fel och 0 varningar. Batch 168 har 0 l10n-lint-fel/varningar; en gränsteckeninfo och Hunspell-flaggan Mappinställningar dokumenteras. Batchens markup och platshållare matchar.
-- `ikontema` har lagts till i hunspell-sv och testas i båda ordlistorna. Övriga godtagna Hunspell-flaggor dokumenteras i respektive batch.
-- Ingen inskickning till GNOME har gjorts. Batchbevis finns i respektive batchmapp, senast `batch-207/`.
+- Senaste POT: 3 407 aktiva poster, SHA-256 `b0815a6c…`; Damned Lies 271 översatta, 834 fuzzy och 2 302 oöversatta. Den fullständiga lokala arbetsfilen matchar POT och har 3 407 översatta, 0 fuzzy och 0 oöversatta poster.
+- Uniknyckel-audit: **2 621 av 3 170** översättningsbara strängar är radgranskade; **549 återstår**. Räknat per unikt msgid från 161 granskade batchkataloger (3 063 batchposter); dubbletter räknas en gång, bildmetadata och två `no-wrap`-kodposter undantas.
+- Hittills har 205 befintliga översättningar rättats och 67 nya svenska översättningar tillkommit (**272 ändrade poster**). Batch 208 granskade 20 rader: 17 nya översättningar och 3 fuzzy-poster rättade/avfuzzade.
+- Batch 208: l10n-lint 0 fel/0 varningar (2 informationsnotiser om flyttad `<quote>` enligt svensk ordföljd); full katalog 0 fel/7 varningar, samma sju som baslinjen. `msgcmp`, `msgfmt --check --check-format` och kontroller av markup, länkar, platshållare och radbrytningar godkända. Hunspell-undantag dokumenterade i batchmappen.
+- Ingen inskickning till GNOME har gjorts. Batchbevis finns i respektive mapp, senast `batch-208/`.
 
 ## Tidigare kataloggranskning
 
@@ -174,3 +172,12 @@ Coverage räknas från unika `msgid` i senaste POT, med granskade nycklar hämta
 ## Batch 207 — 2026-11-30
 
 20 oöversatta rader fylldes efter radgranskning mot senaste POT och GNOME-källkod. En tidigare granskad procentsats ändrades till `5–10 procent` och en felaktig `python-format`-flagga togs bort. Sex lokala utkast förfinades, varav den äldre översättningsrättelsen redovisas separat. Batch-l10n-lint: 0 fel/0 varningar; full katalog: 0 fel/7 varningar, samma som baslinjen. `msgcmp`, `msgfmt --check --check-format` och formatkontroller passerar. Hunspell-undantag finns i batchrapporten. Täckning: 2 601/3 170 unika strängar; 569 återstår. Ingen GNOME-inskickning.
+
+
+## Batch 208 — 2026-11-30
+
+GNOME-katalog: [gimp-help/master/dialogs](https://l10n.gnome.org/vertimus/gimp-help/master/dialogs/sv/). Radgranskad mot senaste POT (`b0815a6c…`) och källkod på commit `f9e0d91edf99c901a6e61ca793f6c9216cd38fc3`. Upstream före ändring: 271 översatta, 834 fuzzy, 2 302 oöversatta av 3 407. Lokal komplett arbetsfil efter granskning: 3 407 översatta, 0 fuzzy, 0 oöversatta.
+
+20 strängar granskades: 17 nya översättningar och 3 befintliga fuzzy-översättningar rättades och avfuzzades. Unik täckning ökade till 2 621/3 170; 549 strängar återstår. GNOME-TM: 5 par tillagda, 5 befintliga poster uppdaterade och 10 redan identiska.
+
+Validering: batchens l10n-lint 0 fel/0 varningar/2 informationsnotiser; full katalog 0 fel/7 varningar (samma sju som baslinjen). `msgcmp` och `msgfmt --check --check-format` passerar. DocBook-markup, länkmål, platshållare, URL:er och radbrytningar matchar. Hunspell-SV-undantagen `A8`, `ABGR8`, `AEXP`, `ANSI-escape-sekvenser`, `ASCII-konst`, `ritytan`, `ritytan.` och `ritytor` dokumenteras i batchmappen. Ingen GNOME-inskickning.
