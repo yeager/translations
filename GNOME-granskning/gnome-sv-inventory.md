@@ -1,12 +1,12 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Hämtad 2026-11-30 00:44 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventeringen hämtades 2026-11-30 00:44 UTC; Endeavour verifierades 00:56 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md).
 
 - Kataloger: 575
 - Kataloger med öppna poster enligt GNOME-statistiken: 118
-- Kataloger som behöver arbete lokalt: 303
+- Kataloger som behöver arbete lokalt: 302
 - Oöversatta strängar: 19,945
 - Fuzzy-strängar: 3,547
 
@@ -296,15 +296,16 @@ Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik; vid en nylig
 | Gränssnitt | Default (99% translated) | [xdg-desktop-portal-gnome](https://l10n.gnome.org/vertimus/xdg-desktop-portal-gnome/main/po/sv/) | main | 74 | 0 | 0 | Klar | X | 2 | Klar lokalt (2026-11-24): Hela 74-strängarskatalogen är radgranskad mot senaste POT. Två befintliga kvalitetsbrister är rättade; 0 oöversatta och 0 fuzzy återstår. msgfmt, msgcmp och l10n-lint saknar fel eller varningar. Hunspell-svenska saknas lokalt. Ingen GNOME-inskickning har gjorts. [original](xdg-desktop-portal-gnome/main/po/xdg-desktop-portal-gnome.main.sv.original.po), [granskad](xdg-desktop-portal-gnome/main/po/xdg-desktop-portal-gnome.main.sv.reviewed.po), [diff](xdg-desktop-portal-gnome/main/po/xdg-desktop-portal-gnome.main.sv.review.diff), [notering](xdg-desktop-portal-gnome/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [zenity](https://l10n.gnome.org/vertimus/zenity/master/po/sv/) | master | 203 | 0 | 0 | Klar | X | 63 | Klar lokalt (2026-11-26): Alla 203 poster radgranskade mot aktuell POT: 0 oöversatta och 0 fuzzy. 63 befintliga översättningar rättade. msgfmt och msgcmp godkända; l10n-lint har 0 fel och 3 dokumenterade varningar för naturligt omformulerad versionsmetadata. Inaktiv i Damned Lies; ingen inskickning har gjorts. [original](zenity/master/po/zenity.master.po.sv.original.po), [granskad](zenity/master/po/zenity.master.po.sv.reviewed.po), [diff](zenity/master/po/zenity.master.po.sv.review.diff), [notering](zenity/master/po/README.md) |
 
-## Helt klara men blockerade för inskickning (3)
+## Helt klara men blockerade för inskickning (4)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | Status / GNOME-statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
 | Gränssnitt | Default (99% translated) | [avahi — Local network service discovery via mDNS/DNS-SD](https://l10n.gnome.org/vertimus/avahi/master/po/sv/) | master | 16 | 0 | 0 | Klar | X | 3 | Externt blockerad (2026-11-24): Hela 16-strängarskatalogen är radgranskad mot senaste POT; tre befintliga kvalitetsbrister är rättade, 0 oöversatta och 0 fuzzy återstår. En tidigare version skickades till Damned Lies 2026-11-23; den här senare granskningen har inte skickats in. Aktuell PO har 16 översatta strängar. msgfmt, msgcmp och l10n-lint saknar fel eller varningar. Inskickning blockerad: Damned Lies API saknar UploadTranslation (tillgängliga åtgärder: ReserveForTranslation, WriteAComment). Senaste Damned Lies-API-kontroll: tillgänglig åtgärd endast WriteAComment; UploadTranslation och ReserveForTranslation saknas. [original](avahi/master/po/avahi.master.po.sv.original.po), [granskad](avahi/master/po/avahi.master.po.sv.reviewed.po), [diff](avahi/master/po/avahi.master.po.sv.review.diff), [notering](avahi/master/po/README.md) |
+| Dokumentation | Default (71% translated) | [Endeavour](https://l10n.gnome.org/vertimus/endeavour/main/help/sv/) | main | 86 | 0 | 0 | Klar | X | 46 | Externt blockerad (2026-11-30): Radgranskad mot senaste POT 2026-11-10 och upstream main (commit 78fedbbe); 86/86 översatta, 0 fuzzy och 0 oöversatta. 46 befintliga översättningar rättade, 0 nya. msgfmt, msgcmp, l10n-lint (0 fel/0 varningar), XML-, markup- och platshållarkontroller godkända. Hunspell-undantag dokumenterade. Inskickning blockerad: Damned Lies kräver autentisering och medlemskap i svenska teamet. [original](endeavour/main/help/endeavour.main.help.sv.original.po), [granskad](endeavour/main/help/endeavour.main.help.sv.reviewed.po), [diff](endeavour/main/help/endeavour.main.help.sv.review.diff), [notering](endeavour/main/help/README.md) |
 | Gränssnitt | Default (99% translated) | [squeekboard](https://l10n.gnome.org/vertimus/squeekboard/main/po/sv/) | main | 6 | 0 | 0 | Klar | X | 0 | Externt blockerad (2026-11-23): Hela sexsträngarskatalogen är lokalt komplett: 0 oöversatta, 0 fuzzy och ingen textändring var motiverad. msgfmt, msgcmp och l10n-lint saknar fel. Damned Lies API svarar state None och reservation nekas med HTTP 403, så inskickning är externt blockerad. [original](squeekboard/main/po/squeekboard.main.sv.original.po), [granskad](squeekboard/main/po/squeekboard.main.sv.reviewed.po), [diff](squeekboard/main/po/squeekboard.main.sv.review.diff), [notering](squeekboard/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [xdg-user-dirs-gtk](https://l10n.gnome.org/vertimus/xdg-user-dirs-gtk/master/po/sv/) | master | 11 | 0 | 0 | Klar | X | 3 | Externt blockerad (2026-11-23): Aktuell 11-strängarskatalog: tre befintliga kvalitetsbrister är rättade. msgfmt, msgcmp och l10n-lint är felfria. Inskickad till DL 2026-11-23 med kommentaren ”Granskad och klar”. Inskickning blockerad: Damned Lies API saknar UploadTranslation (tillgängliga åtgärder: ReserveForTranslation, WriteAComment). Senaste Damned Lies-API-kontroll: tillgänglig åtgärd endast WriteAComment; UploadTranslation och ReserveForTranslation saknas. [original](xdg-user-dirs-gtk/master/po/xdg-user-dirs-gtk.master.sv.original.po), [granskad](xdg-user-dirs-gtk/master/po/xdg-user-dirs-gtk.master.sv.reviewed.po), [diff](xdg-user-dirs-gtk/master/po/xdg-user-dirs-gtk.master.sv.review.diff), [notering](xdg-user-dirs-gtk/master/po/README.md) |
 
-## Behöver arbete (303)
+## Behöver arbete (302)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | Status / GNOME-statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -445,7 +446,6 @@ Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik; vid en nylig
 | Gränssnitt | Default (99% translated) | [dia](https://l10n.gnome.org/vertimus/dia/master/po/sv/) | master | 2535 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [easytag](https://l10n.gnome.org/vertimus/easytag/master/po/sv/) | master | 995 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [easytag](https://l10n.gnome.org/vertimus/easytag/master/help/sv/) | master | 163 | 0 | 0 | Klar |  | — | Ej granskad |
-| Dokumentation | Default (71% translated) | [Endeavour](https://l10n.gnome.org/vertimus/endeavour/main/help/sv/) | main | 86 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [enter-tex](https://l10n.gnome.org/vertimus/enter-tex/main/po/sv/) | main | 563 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [eog — Eye of GNOME](https://l10n.gnome.org/vertimus/eog/master/po/sv/) | master | 317 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [eog — Eye of GNOME](https://l10n.gnome.org/vertimus/eog/master/help/sv/) | master | 325 | 0 | 0 | Klar |  | — | Ej granskad |
