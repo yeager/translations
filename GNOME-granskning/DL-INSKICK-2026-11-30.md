@@ -2,9 +2,9 @@
 
 ## Uppladdad
 
-Uppladdade och verifierade kataloger i denna logg: **6**.
+Uppladdade och verifierade kataloger i denna logg: **7**.
 
-Uppladdade och verifierade kataloger i denna logg: **6**.
+Uppladdade och verifierade kataloger i denna logg: **7**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
@@ -12,6 +12,7 @@ Uppladdade och verifierade kataloger i denna logg: **6**.
 | decoder | master | po | 10 | API-uppladdning accepterad 10:28 UTC. Aktivitet 1582574 visar kommentaren ”Granskad och klar” och sammanslagen katalog 75/0/0. Aktuell POT kontrollerad direkt före uppladdningen (SHA-256 `4f472f72…`); `msgcmp` och `msgfmt --check --check-format` godkända. Statistik-API:t visar ännu 74/0/1. |
 | podcasts | main | po | 49 | Senaste POT hämtad 2026-11-30, 202 meddelanden (SHA-256 `053490a9…`); `msgcmp --use-fuzzy` och `msgfmt --check --check-format` godkända. Katalogen har 1 ny översättning och 48 rättade befintliga poster. Uppladdad via API med ”Granskad och klar”; aktivitet [1582620](https://l10n.gnome.org/vertimus/action/1582620/qcheck/) och sammanslagen PO verifierar 202/0/0 och matchar granskad fil. Statistik-API:t visar ännu 201/0/1. |
 | foundry | main | po | 130 | Senaste POT hämtad 2026-11-30 (SHA-256 `4a758195…`), 452 meddelanden. `msgcmp --use-fuzzy`, `msgfmt --check --check-format` godkända. En ny översättning och 129 befintliga rättningar; den tidigare uppladdningen av Anders Jonsson skilde sig i 130 översättningar. Reserverad och inskickad via API med ”Granskad och klar”; aktivitet 1582614 och sammanslagen PO bekräftar 452/0/0 och exakt matchning mot den granskade filen. Statistik-API:t visar ännu 451/0/1. |
+| folks | main | po | 3 | Senaste POT hämtad 2026-11-30 (SHA-256 `35b2e875…`), aktuell statistik 124/0/0. `msgcmp --use-fuzzy`, `msgfmt --check --check-format` och l10n-lint (0 fel/0 varningar, 1 källförklarad informationsnotis) godkända. Hunspell-SV-ord flaggade tekniska namn och sammansättningar som granskades. Uppladdad via API med ”Granskad och klar”; aktivitet [1582635](https://l10n.gnome.org/vertimus/action/1582635/qcheck/) verifierar 124/0/0; sammanslagen PO matchar granskad fil. |
 | calls | main | po | 5 | Senaste POT hämtad 2026-11-30 (SHA-256 `0c6475c3…`), 122 strängar. `msgcmp --use-fuzzy`, `msgfmt --check --check-format` och l10n-lint (0 fel/0 varningar) godkända. Hunspell-SV flaggade endast tekniknamnen ModemManager och DBus. Uppladdad via API med ”Granskad och klar”; aktivitet [1582627](https://l10n.gnome.org/vertimus/action/1582627/qcheck/) och sammanslagen PO bekräftar 122/0/0 samt exakt matchning mot granskad fil. Tre poster skilde sig från föregående uppladdning. |
 | gimp-help | master | dialogs | 653 | Full katalog radgranskad mot senaste POT (SHA-256 `b0815a6c…`), 3 407/3 407 aktiva poster och 3 170/3 170 unika översättningsbara strängar. Nio översättningar rättades i sista batchen. API-uppladdning accepterad; aktivitet [1582603](https://l10n.gnome.org/vertimus/action/1582603/qcheck/) har kommentaren ”Granskad och klar” och sammanslagen fil 3 407/0/0. Nedladdad sammanslagen PO matchar granskade översättningar. `msgcmp`, `msgfmt --check --check-format` och batch-l10n-lint godkända; helkatalogslint 0 fel/5 befintliga varningar. Statistik-API:t visar ännu 271/834/2 302. |
 | podcasts | main | po | 49 | Senaste POT hämtad 2026-11-30, 202 meddelanden (SHA-256 `053490a9…`); `msgcmp --use-fuzzy` och `msgfmt --check --check-format` godkända. Katalogen har 1 ny översättning och 48 rättade befintliga poster. Uppladdad via API med ”Granskad och klar”; aktivitet [1582620](https://l10n.gnome.org/vertimus/action/1582620/qcheck/) och sammanslagen PO verifierar 202/0/0 och matchar granskad fil. Statistik-API:t visar ännu 201/0/1. |
