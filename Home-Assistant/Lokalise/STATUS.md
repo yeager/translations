@@ -1,6 +1,10 @@
+## 2026-11-30 – batch 213 (position 26 078–26 197)
+
+120 poster granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 88 direkta källmatchningar, varav 84 tidigare orapporterade; 21 referenser (21/21 live-matchade mot 15 ägare); 11 historiska källvägar, varav tio har verifierad aktiv motsvarighet och en WeHeat-post saknar exakt mål. 36 rättelser sparades och API-återlästes. Tomma mål: 0; pluraler: 0; platshållaravvikelser: 0. `svlang` utan skrivregel- eller anglicismfynd. Hunspell-SV kompletterades med `Varmvattenhysteres`, `frånslag`, `Zigbee-flashläge` och `17TRACK`-former; testsviten 22/22 godkänd. Den samlade kanoniska TMX-filen validerar med 64 516 enheter efter live-avstämning mellan de två tidigare TMX-kopiorna. Nästa position 26 198; 51 657 återstår. Se `2026-11-30-reviewed-core-gap-0213-position-26078-26197.md` och JSON-underlagen.
+
 # Home Assistant Core review status
 
-Latest completed batch: 212 (positions 25,958–26,077). Next: 26,078. 51,777 Lokalise index positions remain. Batch 212 saved 29 changes with API read-back; TMX validates at 60,539 units. See `Lokalise/CORE-REVIEW-STATUS.md` and `Lokalise/2026-11-30-reviewed-core-gap-0212-position-25958-26077.md`.
+Latest completed batch: 213 (positions 26,078–26,197). Next: 26,198. 51,657 Lokalise index positions remain. Batch 213 saved 36 changes with API read-back. The reconciled canonical TMX validates at 64,516 units. See `Lokalise/CORE-REVIEW-STATUS.md` and `Lokalise/2026-11-30-reviewed-core-gap-0213-position-26078-26197.md`.
 
 ## 2026-11-30 – batch 212 (position 25 958–26 077)
 
