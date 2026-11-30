@@ -6,6 +6,8 @@ Senast uppdaterad: 2026-11-29. För aktuell verifierad täckning, behörighetshi
 
 ## Pågående radgranskning i Lokalise
 
+Retroaktiv TMX-avstämning 2026-11-30: 70 sparade ändringshistoriker från batch 151–155 hade felaktigt kvar gammalt sv-segment. Alla 70 mål har nu synkats från återlästa förslag och verifierats (0 avvikelser); manifests och TMX-verktyg korrigerade. Se `2026-11-30-home-assistant-tmx-retroactive-reconciliation.md`.
+
 Batch 155: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 65 aktiva källmatchningar, 23 referenser (alla matchar) och 32 tidigare rapporterade nycklar utan aktuell källväg. 20 rättelser sparade/API-lästa tillbaka. Platshållarmismatch 0, tomma mål 0, pluraler 0. `svlang` utan fynd; Hunspell kompletterad med Somfy/TaHoma och 19/19 tester passerade. TMX validerad: 58 686 poster (57 503 Lokalise-ID). Nästa position 19238. `is_reviewed` blockeras fortsatt av API-behörighet (HTTP 403). Rapport: `2026-11-30-reviewed-core-gap-0155-position-19118-19237.md`.
 
 Batch 154: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 87 aktiva källmatchningar, 12 referenser (alla mål matchar) och 21 tidigare rapporterade nycklar utan aktuell källväg; 30 poster jämfördes med tidigare rapporter. 37 rättelser sparade/API-lästa tillbaka, bland annat Z-Wave-lås, Todo och Reolink-strömkvalitet. Platshållarmismatch 0, tomma mål 0, pluraler 0. `svlang` utan fynd; Hunspell kompletterad med tre HA-termer och 19/19 tester passerade. TMX validerad: 58 573 poster (57 390 Lokalise-ID). Uppföljning: verifiera Trafikverkets ”Road water equivalent depth”. Nästa position 19118. `is_reviewed` blockeras fortsatt av API-behörighet (HTTP 403). Rapport: `2026-11-30-reviewed-core-gap-0154-position-18998-19117.md`.
