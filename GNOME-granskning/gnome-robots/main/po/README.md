@@ -1,17 +1,11 @@
 # GNOME Robots — main/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/gnome-robots/main/po/sv/>
-- Käll-POT: `gnome-robots.main.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 99 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 99 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 10
+- Inskickning: [åtgärd 1582798](https://l10n.gnome.org/vertimus/action/1582798/qcheck/)
+- Kommentar: ”Granskad och klar”
+- Senaste POT: hämtad 2026-11-30, SHA-256 `376da190f64b84c8dd35a2c095c617804de940afc6f57535970be32c5c98ddc5`
+- Utgångs- och slutstatistik: 99 översatta, 0 fuzzy, 0 oöversatta
+- Rättade befintliga översättningar: 10; nya översättningar: 0
+- Sammanslagna PO matchar granskad fil exakt för samtliga 99 poster.
 
-Hela katalogen är radgranskad. Spelbeskrivning, resultattexter och en
-ofullständig variantetikett har rättats. En nordisk accelerator på ”Å” har
-flyttats till `t`. Rust-format och övriga acceleratorer är bevarade.
-`Last-Translator` är uppdaterad till Daniel Nylander
-`<gnome@danielnylander.se>`.
-
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Den svenska Hunspell-ordlistan saknas lokalt. Ingen GNOME-
-inskickning har gjorts enligt arbetsmålet.
+`msgcmp --use-fuzzy`, `msgfmt --check --check-format` och l10n-lint godkända (0 fel, 0 varningar; två informationsnotiser om acceleratorer). Fyra Hunspell-undantag (`Robotar2`, speltermerna `teleporter`/`teleportör` och acceleratorfragmentet `terställ`) dokumenteras i `hunspell-undantag-2026-11-30.md`.
