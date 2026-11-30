@@ -1868,3 +1868,11 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 172: 21158–21277
 
 120 Lokalise-rader granskades mot HA Core 7c74666feee00510df9b690fd6bcbdc5cc40e700: 69 källmatchningar, 21 referensanvändningar och 30 tidigare rapporterade poster utan direkt källväg. Alla 21 referenskanter matchar. 35 ändringar sparades och API-lästes tillbaka; tomma mål 0, platshållarmismatchar 0, pluralposter 0. svlang utan skrivregelfynd. Hunspell kompletterades med Hubbgeneration, multifaktorautentisering och Ubiquiti; 20/20 tester passerade. Husqvarna-läget HOME översattes som Parkering eftersom klipparen parkeras vid laddstationen. TMX validerad: 60 415 poster. Källfel rapporterade: [Home Assistant-issue #195477](https://github.com/home-assistant/core/issues/195477) för felaktig 60-minuterstimertext och [issue #195484](https://github.com/home-assistant/core/issues/195484) för föråldrad MFA-varning i framtidsform. Nästa position: 21278. is_reviewed-flaggning via API nekas med HTTP 403. Se 2026-11-30-reviewed-core-gap-0172-position-21158-21277.md och underlagen.
+
+## 2026-11-30 – batch 0231
+
+- Granskade Lokalise-råindexpositionerna 28 238–28 357: 75 direkta källsträngar, 42 liveverifierade referenser mot 26 unika ägare och 3 tidigare dokumenterade nycklar vars källväg saknas i aktuell Core.
+- 20 korrigeringar sparades och verifierades med API-läsning tillbaka. Inga tomma mål, pluralformer eller platshållaravvikelser.
+- Kanonisk TMX validerad med 62 148 enheter, SHA-256 `$(sha256sum tools/swedish-tm/Home-Assistant/sv-home-assistant-core-lokalise-verified-canonical-2026-11-30.tmx | cut -d' ' -f1)`.
+- Nästa råindexposition: 28 358. Råindexpositioner ska inte tolkas som antal kvarvarande ogranskade nycklar.
+- Rapport och underlag sparas i `yeager/translations`; `yeager/swedish-tm` får endast kanoniska TMX-filer.
