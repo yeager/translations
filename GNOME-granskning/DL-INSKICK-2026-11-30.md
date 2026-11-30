@@ -30,6 +30,7 @@ Uppladdade och verifierade kataloger i denna logg: **9**.
 
 | Modul | Tidigare aktivitet | Kontroll | Åtgärd idag |
 |---|---|---|---|
+| postr/master/po | 1582243, 2026-11-28; ”Granskad och klar” | Aktuell POT 61/61. Sammanslagen PO verifierad 61/0/0 och matchar granskad katalog exakt. | Ingen dubblett skickad. |
 | gnome-extensions-app/main/po | 1582152, 2026-11-28; ”Granskad och klar” | Aktuell POT har 49/49 aktiva nycklar. Sammanslagen fil verifierad 49/0/0 och matchar granskad PO exakt. | Ingen dubblett skickad. |
 | baobab/main/po | 1582236, 2026-11-28; ”Granskad och klar” | Sammanslagen fil 78/0/0 och matchar den lokalt granskade filen för aktiva strängar. Arkivets aktuella PO är ännu en aktiv översättning efter. | Ingen dubblettuppladdning; tillfällig reservation ångrades (1582586). |
 | baobab/main/help | 1582235, 2026-11-28; ”Granskad och klar” | Sammanslagen fil 70/0/0; samtliga aktiva strängar matchar. | Ingen ny uppladdning. |

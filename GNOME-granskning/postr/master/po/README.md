@@ -15,5 +15,4 @@ Platshållare, markup och Flickr-namnet är oförändrade.
 `msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
 eller varningar. Informationsnotiserna gäller giltiga acceleratortangenter.
 
-Den granskade filen är komplett och fuzzy-fri. Ingen inskickning till GNOME
-har gjorts i detta steg.
+Den granskade filen är komplett och fuzzy-fri. Uppladdad till Damned Lies 2026-11-28 med kommentaren ”Granskad och klar” (aktivitet 1582243). Den sammanslagna PO-filen verifierades 2026-11-30 och matchar granskad fil exakt: 61/0/0.
