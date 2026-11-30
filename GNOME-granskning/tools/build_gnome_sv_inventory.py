@@ -408,6 +408,7 @@ def apply_verified_statistics(
         for key in ("translated", "fuzzy", "untranslated"):
             if key in stats:
                 item[key] = int(stats[key])
+        item["percent"] = (int(item["translated"]) / total * 100) if total else 100.0
         if int(item["fuzzy"]) == 0 and int(item["untranslated"]) == 0:
             item["status"] = "Klar"
 
