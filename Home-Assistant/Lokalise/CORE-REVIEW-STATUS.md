@@ -1658,3 +1658,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 134: 16598–16717
 
 120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 41 källmatchningar, 75 aliasreferenser och 4 tidigare rapporterade nycklar utan aktiv källväg. Alla alias matchar sina ägare. 20 ändringar sparades och API-lästes tillbaka; tomma 0, pluraler 0, platshållarmismatch 0. `svlang` utan skrivregelfynd. Hunspell kompletterades med `nederläge`/`nederläget`; 20/20 tester passerar, commit `cd16e14`. TMX validerad: 56 360 poster (+120). Nästa position 16718. Se `2026-11-30-reviewed-core-gap-0134-position-16598-16717.md` och underlagen.
+
+### Batch 168: 20678–20797
+
+120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 64 källmatchningar, 49 referensanvändningar och 7 tidigare rapporterade nycklar utan direkt källväg. Alla 49 referenskanter matchar målens engelska och svenska. 36 ändringar sparades och API-lästes tillbaka. Tomma mål 0, platshållarmismatchar 0, pluralposter 0. `svlang` skrivregler utan fynd. Hunspell kompletterades med Electronics-, HUUM-, LUPUSEC-, LeaOne- och Olufsen-termer; 20/20 tester passerade. TMX validerad: 60 014 poster (+113). Nästa position: **20798**. `is_reviewed` flaggan kan inte sättas via API (HTTP 403). Se `2026-11-30-reviewed-core-gap-0168-position-20678-20797.md` och underlagen.
