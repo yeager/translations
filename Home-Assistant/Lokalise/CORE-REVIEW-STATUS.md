@@ -1551,3 +1551,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 133: 16478–16597
 
 120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 86 källmatchningar, 32 aliasreferenser och 2 tidigare rapporterade nycklar utan aktiv källväg. Alla alias matchar sina ägare. 40 ändringar sparades och API-lästes tillbaka. Tomma 0, pluraler 0, platshållarmismatch 0. `svlang` utan skrivregelfynd. Hunspell fick `brisläge`, `förbikopplingsnivå` och `geostaket` med böjningar; 20/20 tester passerar, commit `b5772d5`. TMX validerad: 56 240 poster (113 nya, 7 ersatta). Nästa position 16598. Se `2026-11-30-reviewed-core-gap-0133-position-16478-16597.md` och underlagen.
+
+### Batch 134: 16598–16717
+
+120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 41 källmatchningar, 75 aliasreferenser och 4 tidigare rapporterade nycklar utan aktiv källväg. Alla alias matchar sina ägare. 20 ändringar sparades och API-lästes tillbaka; tomma 0, pluraler 0, platshållarmismatch 0. `svlang` utan skrivregelfynd. Hunspell kompletterades med `nederläge`/`nederläget`; 20/20 tester passerar, commit `cd16e14`. TMX validerad: 56 360 poster (+120). Nästa position 16718. Se `2026-11-30-reviewed-core-gap-0134-position-16598-16717.md` och underlagen.
