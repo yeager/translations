@@ -5,7 +5,7 @@
 
 
 
-Uppladdade och verifierade kataloger i denna logg: **28**.
+Uppladdade och verifierade kataloger i denna logg: **29**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
@@ -25,6 +25,7 @@ Uppladdade och verifierade kataloger i denna logg: **28**.
 | swell-foop | main | help | 22 | Senaste POT 72/0/0; kontroll av format, markup, platshållare, l10n-lint och Hunspell-SV godkänd. Uppladdad med ”Granskad och klar”; aktivitet [1582685](https://l10n.gnome.org/vertimus/action/1582685/qcheck/) bekräftar 72/0/0 och exakt PO-match. |
 | gnome-mines | main | help | 46 | Senaste POT 90/0/0; format, markup, platshållare, l10n-lint och Hunspell-SV kontrollerade. Uppladdad med ”Granskad och klar”; aktivitet [1582693](https://l10n.gnome.org/vertimus/action/1582693/qcheck/) verifierar 90/0/0 och exakt matchning av aktiva nycklar. |
 | gnome-sudoku | main | po | 15 | Senaste POT 140/0/0; 12 terminologirättelser från ”öronmärkning” till ”kandidatanteckningar”. Format, acceleratorer, platshållare, l10n-lint och Hunspell-SV kontrollerade. Uppladdad med ”Granskad och klar”; aktivitet [1582694](https://l10n.gnome.org/vertimus/action/1582694/qcheck/) bekräftar 140/0/0 och exakt matchning. |
+| gcr | main | po | 12 | Senaste POT (SHA-256 `5380401c…`), 189/0/0; `msgcmp`, `msgfmt` och Hunspell-SV godkända; l10n-lint 0 fel, sex GOST-versionvarningar dokumenterade. Uppladdad med ”Granskad och klar”; aktivitet [1582766](https://l10n.gnome.org/vertimus/action/1582766/qcheck/) och sammanslagen PO bekräftar 189/0/0 samt exakt matchning. |
 | gnome-2048 | master | po | 10 | Senaste POT (SHA-256 `16934d75…`), 91/0/0; `msgcmp`, `msgfmt`, l10n-lint och Hunspell-SV godkända. Uppladdad med ”Granskad och klar”; aktivitet [1582755](https://l10n.gnome.org/vertimus/action/1582755/qcheck/) och sammanslagen PO bekräftar 91/0/0 samt exakt matchning. |
 | gdm | main | po | 5 | Senaste POT (SHA-256 `169b37de…`), 118/0/0; `msgcmp`, `msgfmt`, l10n-lint och Hunspell-SV godkända. Uppladdad med ”Granskad och klar”; aktivitet [1582754](https://l10n.gnome.org/vertimus/action/1582754/qcheck/) och sammanslagen PO bekräftar 118/0/0 samt exakt matchning. |
 | citations | master | po | 9 | Senaste POT (SHA-256 `946d6f51…`), 161/0/0; `msgcmp`, `msgfmt` och Hunspell-SV godkända; l10n-lint 0 fel, en förklarad bibliografisk termvarning. Uppladdad med ”Granskad och klar”; aktivitet [1582753](https://l10n.gnome.org/vertimus/action/1582753/qcheck/) och sammanslagen PO bekräftar 161/0/0 samt exakt matchning. |
