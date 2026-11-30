@@ -1,3 +1,5 @@
+Latest verified work is batch 0218 (2026-11-30). Current API, TMX and review evidence is in `Lokalise/2026-11-30-reviewed-core-gap-0218-position-26678-26797-*`. Earlier remaining-count figures remain withdrawn pending full-key reconciliation.
+
 Latest verified work is batch 0217 (2026-11-30). Current API, TMX and review evidence is in `Lokalise/2026-11-30-reviewed-core-gap-0217-position-26558-26677-*`. Earlier remaining-count figures are withdrawn pending full-key reconciliation.
 
 Latest verified work is batch 0216 (2026-11-30). The latest source, API, TMX and QA evidence is in `Lokalise/2026-11-30-reviewed-core-gap-0216-position-26438-26557-*`. Earlier remaining-count figures are withdrawn pending full-key reconciliation.
