@@ -1,6 +1,6 @@
 # Hunspell-sv-undantag — gtkmm-documentation
 
-Granskad hittills: batch 001, kontrollerad med `hunspell -l -d sv_SE`. Okända ord är markup-/DocBook-identifierare, egennamn, tekniska API-termer och giltiga sammansättningar; inga stavfel har lämnats kvar. Se rålistan `batches/hunspell-unknown-batch-001.txt`.
+Granskad hittills: batch 001–002, kontrollerad med `hunspell -l -d sv_SE`. Okända ord är markup-/DocBook-identifierare, egennamn, tekniska API-termer och giltiga sammansättningar; inga stavfel har lämnats kvar. Se rålistan `batches/hunspell-unknown-batch-001.txt`.
 
 - **DocBook-markup och attribut:** `application`, `personname`, `firstname`, `surname`, `contrib`, `year`, `holder`, `link`, `linkend`, `xlink:href`, `phrase`, `role`, `nowrap`.
 - **Produktnamn, personnamn och tekniska namn:** `gtkmm`, `GTK`, `GTK+`, `gtk--`, `C++`, `Cairo`, `Gtk::Grid`, `gmmproc`, `LGPL`, `GNU Free Documentation License`, `Free Software Foundation`, `Murray Cumming`, `Bernhard Rieder`, `Jonathon Jongsma`, `Ole Laursen`, `Marko Anastasov`, `Daniel Elstner`, `Chris Vine`, `David King`, `Pedro Ferreira`, `Kjell Ahlstedt`, `Daniel Boles`, `DropDown`, `ListView`, `GridView`, `ColumnView`.
@@ -8,3 +8,5 @@ Granskad hittills: batch 001, kontrollerad med `hunspell -l -d sv_SE`. Okända o
 - **Gränsfragment ur löptext:** `-API:t`, `-bindningar`, `-program.`, `-programmerare`, `-tekniker`, `-utvecklare`; dessa uppstår när Hunspell delar bindestreckssammansättningar.
 
 Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
+
+- **Tillkom i batch 002:** `C++-mässigt`, `C++-bindningslager`, `API-/ABI-kompatibla`, `Linuxdistributioner`, `pakethanterare`, `paketnamnen`, distributions- och produktnamn (`Trolltech`, `Qt`, `Mandriva`, `Suse`), paketnamn och versioner (`sigc++-3.0`, `gtk4`, `glibmm-2.68`, `cairomm-1.16`, `pangomm-2.48`, `gdk-pixbuf-2.0`, `graphene-1.0`, `gtkmm4.0-devel`, `libgtkmm-4.0-dev`, `pkg-config`) samt URL- och markupfragment. Rålistan finns i `batches/hunspell-unknown-batch-002.txt`.

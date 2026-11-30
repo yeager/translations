@@ -4,8 +4,10 @@
 
 - GNOME-aktivitet: <https://l10n.gnome.org/vertimus/gtkmm-documentation/master/tutorial/sv/>.
 - Senaste POT: 2 303 aktiva poster, skapad 2026-11-10 16:57 UTC, SHA-256 `0831b371b84b9a88e76e17b42356eafc7c8f6b0ce5e21fdbb78ababe299f389c`.
-- Ursprunglig svensk PO: 0 översatta, 0 fuzzy och 2 303 oöversatta. Ingen aktuell reservation på aktivitetssidan.
-- Batch 001: 29 poster granskade från `docs/tutorial/C/index-in.docbook` (master commit `b89295e22598db8697d1aa22dd528a103d956c9b`). 29 poster har nu svensk eller avsiktligt oförändrad text; 2 274 oöversatta poster återstår, inklusive den tomma tekniska krediteringsposten.
-- Namn, produkt- och licensnamn bevaras. Författarbidrag och löptext översattes. `Introduction` valdes som *Inledning* efter TM-träffar på både *Introduktion* och *Inledning*; valet följer vanlig svensk dokumentationsterminologi.
-- Batchkontroller: `msgfmt --check --check-format` passerar (29 meddelanden); `l10n-lint --language sv` 0 fel/0 varningar; jämförelse av DocBook-taggar och attribut utan avvikelser; hunspell-sv körd. Okända markeringar och fackord finns i `batches/hunspell-unknown-batch-001.txt` och `hunspell-sv-undantag.md`.
-- Hela filen är ännu inte färdig, därför körs inte slutlig filvalidering och ingen GNOME-inskickning görs.
+- Ursprunglig svensk PO: 0 översatta, 0 fuzzy och 2 303 oöversatta. Ingen aktuell reservation på aktivitetssidan när katalogen hämtades.
+- Batch 001: 29 poster granskade (författarbidrag, introduktion och projektsammanfattning).
+- Batch 002: ytterligare 33 poster granskade (jämförelse med Qt, C++-bindningar, länkar, beroenden och distributionspaket). Egennamn och tekniska paketnamn behölls; `translator-credits` fylldes med granskarens kreditering.
+- Totalt: 62 översatta poster, 0 fuzzy och 2 241 oöversatta poster kvar enligt den sparade POT-filen. Inga strängar har skickats till GNOME.
+- Batchkontroller: `l10n-lint --language sv` utan `--gtk` visar 0 fel och 0 varningar för batch 002 (en informationsnotis om ändrad meningsstart); anpassad jämförelse av DocBook-taggar och URL:er passerar; `hunspell -d sv_SE -l` körd. Okända markeringar och fackord dokumenteras i `batches/hunspell-unknown-batch-002.txt` och `hunspell-sv-undantag.md`.
+- Senaste POT och källkontext hämtades en gång; källrevision `b89295e22598db8697d1aa22dd528a103d956c9b`.
+- PO-filen är inte färdig. Slutlig filkontroll med `msgfmt --check` görs först när hela katalogen är klar.

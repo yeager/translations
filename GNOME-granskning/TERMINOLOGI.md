@@ -1139,3 +1139,6 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | source code | källkod | |
 | internationalization | internationalisering | |
 | widget | widget | Bevara typnamn och API-identifierare exakt. |
+| C++ binding layer | C++-bindningslager | Beskrivande sammansättning för gtkmm:s C++-gränssnitt till GTK. |
+| prebuilt package | färdigt paket | Färdigbyggt distributionspaket. |
+| dependency | beroende | Program- eller biblioteksberoende. |
