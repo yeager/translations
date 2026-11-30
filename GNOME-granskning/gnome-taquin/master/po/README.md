@@ -1,15 +1,11 @@
 # GNOME Taquin — master/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/gnome-taquin/master/po/sv/>
-- Käll-POT: `gnome-taquin.master.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 111 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 111 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 2
+- Inskickning: [åtgärd 1582790](https://l10n.gnome.org/vertimus/action/1582790/qcheck/)
+- Kommentar: ”Granskad och klar”
+- Senaste POT: hämtad 2026-11-30, SHA-256 `7c86629c1c62045372f21867e7b5475a254c5d60914e9db515b8fb09ee6d8dab`
+- Utgångs- och slutstatistik: 111 översatta, 0 fuzzy, 0 oöversatta
+- Rättade befintliga översättningar: 2; nya översättningar: 0
+- Den sammanslagna PO-filen matchar den granskade filen exakt för samtliga 111 poster.
 
-Hela katalogen är radgranskad. Ett stavfel och terminologi för pusslets
-sidlängd är rättade; svenska intervall använder tankstreck. `Last-Translator`
-är uppdaterad till Daniel Nylander `<gnome@danielnylander.se>`.
-
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Den svenska Hunspell-ordlistan saknas lokalt. Ingen
-GNOME-inskickning har gjorts enligt arbetsmålet.
+`msgcmp --use-fuzzy` och `msgfmt --check --check-format` godkända. l10n-lint: 0 fel, 0 varningar och 3 informationsnotiser om acceleratorer och oförändrade upphovsrättsrader. Hunspell-SV:s 18 undantag är dokumenterade; de gäller namn, käll-/produktidentifierare, booleskt värde, svensk sammansättning och acceleratorfragment.

@@ -5,10 +5,11 @@
 
 
 
-Uppladdade och verifierade kataloger i denna logg: **34**.
+Uppladdade och verifierade kataloger i denna logg: **35**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
+| gnome-taquin | master | po | 2 | Aktuell POT verifierad; åtgärd 1582790 med ”Granskad och klar”. Damned Lies visar 111/0/0 och sammanslagen PO matchar exakt. |
 | gnome-keyring | main | po | 4 | Aktuell POT verifierad; åtgärd 1582789 med ”Granskad och klar”. Damned Lies visar 99/0/0, sammanslagen PO matchar exakt. Samtidig aktivitet i gnome-51 noterad. |
 | gnome-text-editor | gnome-51 | help | 24 | Aktuell POT verifierad; åtgärd 1582788 med ”Granskad och klar”, 65/0/0 och uppladdningen godkänd. Sammanslagna översättningar matchar exakt. Damned Lies varnar för samtidig main-aktivitet. |
 | d-spy | gnome-51 | po | 3 | Aktuell POT och 68/0/0 verifierade; åtgärd 1582787 med ”Granskad och klar”. Sammanslagen PO matchar exakt. Damned Lies varnar för samtidig aktivitet i main-grenen. |
