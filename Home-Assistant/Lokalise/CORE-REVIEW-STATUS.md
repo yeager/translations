@@ -1666,3 +1666,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 169: 20798–20917
 
 120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 99 källmatchningar, 18 referensanvändningar och 3 tidigare rapporterade nycklar utan direkt källväg. Alla 18 referenskanter matchar. 41 ändringar sparades och API-lästes tillbaka. Tomma mål 0, platshållarmismatchar 0, pluralposter 0. `svlang` utan skrivregelfynd. Hunspell fick `enhetsmetadata`, `Mopptillsats`, `börvärdesändring`, `Life` och `ROMY`; 20/20 tester passerade. Två ZHA-termer om ”Hooks” är markerade för källkontroll och utelämnade ur TMX tills betydelsen fastställts. TMX validerad: 60 119 poster (+115). Teslas `grid_qualifying` kontrollerades mot Teslas dokumentation och översattes som pågående stabilitetskontroll. Nästa position: **20918**. `is_reviewed` flaggan kan inte sättas via API (HTTP 403). Se `2026-11-30-reviewed-core-gap-0169-position-20798-20917.md` och underlagen.
+
+ 
+### Batch 170: 20918–21037
+ 
+120 Lokalise-rader granskades mot Core commit 7c74666feee00510df9b690fd6bcbdc5cc40e700: 84 källmatchningar, 20 referensanvändningar och 16 tidigare rapporterade nycklar utan direkt källväg. Alla 20 referenskanter matchar. 46 ändringar sparades och API-lästes tillbaka. Tomma mål 0, platshållarmismatchar 0, pluralposter 0. svlang utan skrivregelfynd. Hunspell fick Ecovacs-, OctoPrint- och TrueDetect-namnen; 20/20 tester passerade. OneWire-termen Latch är markerad för hårdvarukontroll och har lämnats utanför TMX. TMX validerad: 60 220 poster (+103). Nästa position: 21038. Flaggningen av is_reviewed kan inte sättas via API (HTTP 403). Se 2026-11-30-reviewed-core-gap-0170-position-20918-21037.md och underlagen.
