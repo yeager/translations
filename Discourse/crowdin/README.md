@@ -110,13 +110,13 @@ Underlag, granskade filer, diffar, kvitton och efterkontroller finns i respektiv
 | Translator `main` (`server.yml`, `client.yml`) | 100% översatt / 20% godkänt; 40/40 fraser. Samtliga strängar granskade; 24 nya förslag, 5 lokala Crowdin-förslag uppdaterade. QA: 34 passerade, 6 flaggor. Den svenska termen är `insticksmodul`. | `reviews/translator-server-main/2026-11-29/`, `reviews/translator-client-main/2026-11-29/` |
 
 
-## Senaste granskningen: Discourse Core release — batch 093
+## Senaste granskningen: Discourse Core release — batch 095
 
-| Komponent/gren | Startstatus | Granskat | Nya förslag | Rättelser | Validering | Slutstatus / blockerare |
+| Komponent | Utgångsstatus | Granskade rader | Nya förslag | Rättade befintliga | Validering | Slutstatus |
 |---|---|---:|---:|---:|---|---|
-| Core `release` (LLM-rapport och triage) | 13 911/21 503 översatta; 6 339 godkända; QA 731 misslyckade | 32 strängar / 32 former | 32 nya förslag | 2 rättelser | `msgfmt`, `l10n-lint` med glossary, `svlang`, svensk Hunspell, Crowdin QA samt format- och termkontroller. | 13 943/21 503 översatta; 6 339 godkända; QA 733 misslyckade. Alla 32 återlästa; fyra Crowdin QA-flaggor för tekniska LLM-termer granskades. Se [batchrapport](reviews/discourse-release/2026-11-30/batch-093-review-notes.md). |
+| Core `release` (AI-funktioner och skräpposthantering, fil 2371) | 13 975/21 503 fraser; 6 339 godkända; QA 736 misslyckade | 32 | 32 strängar; ett extra korrigerat förslag för att bevara siffran `3` | 0; tidigare Crowdin-förslag kunde inte raderas | `msgfmt`, `l10n-lint`, `svlang`, Hunspell-sv, Crowdin QA och token-/URL-kontroller | 14 007/21 503 fraser, 87 068/145 569 ord; 6 339 godkända; QA 742 misslyckade, 13 279 passerade. Alla 32 strängar och korrigeringen återlästa. |
 
-Underlag: `reviews/discourse-release/2026-11-30/batch-093-review-notes.md`.
+Underlag: [batchrapport](reviews/discourse-release/2026-11-30/batch-095-review-notes.md) och [alla API-/valideringsartefakter](reviews/discourse-release/2026-11-30/).
 
 ## Senaste granskningen: Perspective API
 
