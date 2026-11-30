@@ -6,6 +6,9 @@ Senast uppdaterad: 2026-11-30. För aktuell verifierad täckning, behörighetshi
 
 ## Pågående radgranskning i Lokalise
 
+Batch 167: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 94 aktuella källmatchningar, 24 referenser (alla matchar) och 2 tidigare rapporterade poster utan direkt källväg. 33 ändringar sparade i Lokalise och API-lästa tillbaka. Platshållarmismatchar 0, tomma mål 0 och pluralformer 0. `svlang` utan fynd; Hunspell kompletterad med `Avluftstemperatur`, `TP-Link-uppgifter` och `UTC`, 20/20 tester passerade. TMX validerad: 59 910 poster (58 727 Lokalise-ID). Nästa position 20678. `is_reviewed` blockeras fortsatt av API-behörighet (HTTP 403). Rapport: `2026-11-30-reviewed-core-gap-0167-position-20558-20677.md`.
+
+
 Batch 166: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 80 aktuella källmatchningar, 23 referenser (alla matchar) och 17 tidigare rapporterade poster utan direkt källväg. 27 ändringar sparade i Lokalise och API-lästa tillbaka. Platshållarmismatchar 0, tomma mål 0 och pluralformer 0. `svlang` utan fynd; Hunspell kompletterad med La Marzocco- och TechnoVE-former, 20/20 tester passerade. TMX validerad: 59 792 poster (58 609 Lokalise-ID). Nästa position 20558. `is_reviewed` blockeras fortsatt av API-behörighet (HTTP 403). Rapport: `2026-11-30-reviewed-core-gap-0166-position-20438-20557.md`.
 
 
