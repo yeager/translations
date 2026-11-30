@@ -3,10 +3,10 @@
 ## Status 2026-11-30: radgranskning pågår
 
 - Senaste POT har 3 407 aktiva poster, SHA-256 `b0815a6c…`; Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta. Den fullständiga lokala arbetsfilen matchar POT: 3 407/0/0.
-- Uniknyckel-audit: **2 801 av 3 170** översättningsbara strängar är radgranskade; **349 återstår**. Räknat per unikt msgid; dubbletter räknas en gång, bildmetadata och två `no-wrap`-kodposter undantas.
-- Hittills har **261 befintliga översättningar rättats** och **176 nya svenska översättningar tillkommit**. Totalt **441 PO-poster ändrade**, där en tidigare ändring enbart avfuzzade en oförändrad text.
-- Batch 218: 17 nya översättningar lades till; 3 korrekta befintliga översättningar behölls. Batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/6 varningar, en färre än batch 215. `msgcmp` och formatkontroller passerar. `msgfmt --check` körs när modulen är klar.
-- Ingen inskickning till GNOME har gjorts. Batchbevis finns i respektive mapp, senast `batch-218/`.
+- Uniknyckel-audit: **2 841 av 3 170** översättningsbara strängar är radgranskade; **329 återstår**. Räknat per unikt msgid; dubbletter räknas en gång, bildmetadata och två `no-wrap`-kodposter undantas.
+- Hittills har **264 befintliga översättningar rättats** och **191 nya svenska översättningar tillkommit**. Totalt **459 PO-poster ändrade**, där en tidigare ändring enbart avfuzzade en oförändrad text.
+- Batch 219: 15 tomma strängar översattes, 3 fuzzy-texter korrigerades och avfuzzades, och 2 korrekta texter behölls. Totalt ändrades 18 PO-poster. Batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/6 varningar, samma antal som batch 218. `msgcmp` och formatkontroller passerar. `msgfmt --check` körs när modulen är klar.
+- Ingen inskickning till GNOME har gjorts. Batchbevis finns i respektive mapp, senast `batch-219/`.
 
 ## Tidigare kataloggranskning
 
@@ -286,3 +286,13 @@ GNOME-katalog: [gimp-help/master/dialogs](https://l10n.gnome.org/vertimus/gimp-h
 20 rader granskades: 17 nya översättningar lades till; 3 korrekta befintliga översättningar behölls. Täckning: 2 801/3 170; 349 återstår.
 
 Validering: batch-l10n-lint 0 fel/0 varningar/0 info; full katalog 0 fel/6 varningar, en färre än batch 215. `msgcmp`, markup-, platshållar-, URL-, radbrytnings- och acceleratorjämförelser godkända. `msgfmt --check` skjuts upp tills hela modulen är färdig. Hunspell-SV-undantag dokumenterade. GNOME-TM: alla 20 källsträngar hade exakta träffar; batchimporten lade till 11 poster, uppdaterade 2 äldre poster och fann 7 matchande. Ingen GNOME-inskickning.
+
+
+
+## Batch 219 — 2026-11-30
+
+GNOME-katalog: [gimp-help/master/dialogs](https://l10n.gnome.org/vertimus/gimp-help/master/dialogs/sv/). Radgranskad mot aktuell POT (`b0815a6c…`) och källkod i `GNOME/gimp-help` commit `f9e0d91edf99c901a6e61ca793f6c9216cd38fc3`. Damned Lies före ändringen: 271 översatta, 834 fuzzy och 2 302 oöversatta av 3 407; lokal arbetsfil 3 407/0/0.
+
+20 rader granskades: 15 tomma strängar översattes; 3 fuzzy-poster korrigerades och avfuzzades; 2 korrekta befintliga översättningar behölls. Totalt ändrades 18 PO-poster, där en äldre TM-formulering ersattes. Täckning: 2 841/3 170; 329 återstår.
+
+Validering: batch-l10n-lint 0 fel/0 varningar/0 info; full katalog 0 fel/6 varningar, samma antal som batch 218. `msgcmp`, markup-, platshållar-, URL-, radbrytnings- och acceleratorjämförelser godkända. `msgfmt --check` skjuts upp tills hela modulen är färdig. Hunspell-SV-undantag dokumenterade. GNOME-TM: alla 20 källsträngar hade exakta träffar; alla 20 batchposter matchar TM efter importen; den gamla generella magentaposten ersattes. Ingen GNOME-inskickning.
