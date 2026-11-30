@@ -6,6 +6,6 @@ GNOME activity: <https://l10n.gnome.org/vertimus/gimp-help/master/dialogs/sv/>. 
 
 Coverage is now **3,125/3,170 unique translatable strings**; **45 remain**. The separate in-progress queue contains the 45 remaining unique strings.
 
-Checks: PO parsing and `msgcmp` against the latest POT pass. Batch `l10n-lint`: 0 errors/0 warnings; full-catalog `l10n-lint`: 0 errors/5 pre-existing warnings. `msgfmt --check` remains deferred until the full component review is complete. Hunspell-SV exceptions are documented in `hunspell-sv-undantag.md`.
+Checks: PO parsing and `msgcmp` against the latest POT pass. Batch `l10n-lint`: 0 errors/0 warnings; full-catalog `l10n-lint`: 0 errors/6 pre-existing warnings. `msgfmt --check` remains deferred until the full component review is complete. Hunspell-SV exceptions are documented in `hunspell-sv-undantag.md`.
 
 The terminology corrections use **körlängdskodning** and **körlängdskodad** for Run-Length Encoding/Encoded. `tm-update.json` records the verified update to `swedish-tm`. The module is not complete and has not been submitted. The updated GNOME TM passed Gitleaks with 0 findings.

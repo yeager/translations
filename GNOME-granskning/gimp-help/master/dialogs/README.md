@@ -1,12 +1,12 @@
 # GIMP Help — master — dialogs — svenska
 
-## Status 2026-11-30: radgranskning pågår
+## Status 2026-11-30: radgranskning slutförd
 
 - Senaste POT har 3 407 aktiva poster, SHA-256 b0815a6c…; Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta. Den fullständiga lokala arbetsfilen matchar POT: 3 407/0/0.
-- Uniknyckel-audit: **3 125 av 3 170** översättningsbara strängar är radgranskade; **45 återstår**. Dubbletter räknas en gång; bildmetadata och två no-wrap-kodposter undantas.
-- Hittills har **307 befintliga översättningar rättats** och **337 nya svenska översättningar tillkommit**. Totalt **644 PO-poster ändrade**.
-- Senaste batchen är 234: 12 nya unika strängar granskades, sex befintliga översättningar rättades och nio verifierades utan textändring. Batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/5 varningar. `msgcmp` mot senaste POT passerar; `msgfmt --check` körs när modulen är klar.
-- Ingen inskickning till GNOME har gjorts. Senaste batchunderlag finns i in-progress/batch-234/.
+- Uniknyckel-audit: **3 170 av 3 170** översättningsbara strängar är radgranskade; **0 återstår**. Dubbletter räknas en gång; bildmetadata och två no-wrap-kodposter undantas.
+- Hittills har **316 befintliga översättningar rättats** och **337 nya svenska översättningar tillkommit**. Totalt **653 PO-poster ändrade**.
+- Sista batchen är 235: samtliga 45 återstående unika strängar granskades; nio befintliga översättningar rättades och 36 verifierades utan textändring. 0 nya översättningar behövdes. Batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/5 varningar. `msgcmp` mot senaste POT passerar; `msgfmt --check --check-format` godkändes på hela katalogen.
+- Katalogen är komplett och radgranskad mot senaste POT. Inskickad via Damned Lies 2026-11-30 med kommentaren ”Granskad och klar” (aktivitet 1582603). Aktivitetssidan visar en sammanslagen fil med 3 407 översatta, 0 fuzzy och 0 oöversatta poster; den nedladdade filen matchar den granskade PO-filen semantiskt. Statistikpanelen visar ännu 271/834/2 302. Batchunderlag finns i in-progress/batch-235/.
 
 ## Tidigare kataloggranskning
 
