@@ -305,9 +305,13 @@ OpenWeatherMap-nyckeln `component::openweathermap::issues::deprecated_v25::fix_f
 
 Kanonisk TMX innehåller 108 live-verifierade poster från denna batch och totalt **61 958 enheter**. Format- och innehållsvalidering godkändes: 60 775 Lokalise-ID och 1 183 äldre källnycklar. SHA-256: `9f9a47217159215f51dc99e0b4b2e92ea17a8e7b74323ffa797c96c4430ab49f`. Identiska kopior sparas i `yeager/swedish-tm` och `yeager/translations`.
 
+## Uppdatering av Lokalise-nyckellistan
+
+En ny API-avläsning visade fyra nycklar som tillkommit efter den tidigare ögonblicksbilden. Ordningen verifierades mot API:ts sista sida; nycklarna lades till på positionerna 77 851–77 854 och granskades separat. Den aktuella listan innehåller 77 854 nycklar. Se `2026-11-30-lokalise-index-refresh-and-source-sync.md`.
+
 ## Framsteg
 
-Nästa position: **23 198**. Återstår enligt indexräkningen: **54 653 positioner**. Core-granskningen pågår.
+Nästa position: **23 198**. Återstår enligt indexräkningen: **54 657 positioner**. Core-granskningen pågår.
 
 ## Källor
 

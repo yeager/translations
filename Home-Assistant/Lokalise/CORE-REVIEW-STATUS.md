@@ -1,3 +1,11 @@
+## 2026-11-30 – batch 189 (position 23 198–23 317)
+
+120 positioner granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 61 källmatchningar, 24 referenser och 35 tidigare rapporterade saknade källvägar. 25 ändringar sparades/återlästes; 36 direkta värden verifierades oförändrade. De 35 källvägarna finns som `source-path-follow-up` i TMX. Nya nycklar och retroaktiv MQTT-källsynk finns i `2026-11-30-lokalise-index-refresh-and-source-sync.md`. Tomma mål, pluralposter och platshållaravvikelser: 0. TMX: 62 081 enheter; SHA-256 `2010ad44a0595cda67ae4b93c5e1efc2279425aaa6a86fbfc86c4069832c3251`. Nästa position 23 318; 54 537 återstår. Se `2026-11-30-reviewed-core-gap-0189-position-23198-23317.md`.
+
+## 2026-11-30 – batch 188 (position 23 078–23 197)
+
+120 positioner granskade: 85 källmatchningar, 23 live-verifierade referenser och 12 tidigare rapporterade saknade källvägar. 30 ändringar sparades/återlästes; 55 direkta värden verifierades oförändrade. Inga tomma mål, pluralposter eller platshållaravvikelser. Fyra sent tillkomna Lokalise-nycklar verifierades och lades till i indexet. TMX efter batch 188: 61 958 enheter. Uppdaterad indexomfattning: 77 854 nycklar, 54 657 kvar efter batch 188. Se `2026-11-30-reviewed-core-gap-0188-position-23078-23197.md` och `2026-11-30-lokalise-index-refresh-and-source-sync.md`.
+
 ## 2026-11-30 – batch 188 (position 23 078–23 197)
 
 120 positioner granskade: 85 källmatchningar, 23 live-verifierade referenser och 12 tidigare rapporterade saknade källvägar. 30 ändringar sparades/återlästes; 55 direkta värden verifierades oförändrade. Två Ecovacs-termer står som osäkra uppföljningar. Tomma mål, pluralposter och platshållaravvikelser: 0. TMX: 61 958 enheter; SHA-256 `9f9a47217159215f51dc99e0b4b2e92ea17a8e7b74323ffa797c96c4430ab49f`. Nästa position 23 198; 54 653 återstår. Se `2026-11-30-reviewed-core-gap-0188-position-23078-23197.md`.
