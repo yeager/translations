@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 0244 (position 29 798–29 917)
+
+120 poster granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 92 direkta strängar, 20 referenser live-verifierade mot 17 ägare och 8 äldre nycklar utan aktuell källväg. 17 korrigeringar sparades i Lokalise och API-lästes tillbaka. Alla referensmål matchade; tomma mål, pluralformer och placeholder-avvikelser: 0. TMX validerar med 63 440 enheter; SHA-256 `bed210888f0cb00bd69d6f3b88fdb7b52ef072279559ddab204375fa7b74ed3c`. Nästa råindexposition: 29 918; ingen kvar-räkning anges. Se batchens rapport och JSON-underlag.
+
 ## 2026-11-30 – batch 0243 (position 29 678–29 797)
 
 120 poster granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 88 direkta strängar, 21 referenser live-verifierade mot 14 ägare och 11 äldre nycklar utan aktuell källväg. 16 fel eller källversionsavvikelser korrigerades i Lokalise och API-lästes tillbaka. Alla referensmål matchade; tomma mål, pluralformer och placeholder-avvikelser: 0. `SI corrosive` står som produktterm att kontrollera. TMX validerar med 63 338 enheter; SHA-256 `ab34e1fbb38a2d68d6c42f5854230e677635c68c4bea9ef9321e068f6ef20141`. Nästa råindexposition: 29 798; ingen kvar-räkning anges. Se batchens rapport och JSON-underlag.
