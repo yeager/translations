@@ -37,8 +37,8 @@ Projekt-, gren- och filinventeringen finns i `inventory.json`, `component-status
 
 | Projekt/gren | Översatt | Godkänt | Ord: översatta/godkända av totalt | Strängar: översatta av totalt | QA-fel |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Discourse Core `release` | 56% | 30% | 84 217 / 44 383 av 145 569 | 13 543 / 21 503 | 705 |
-| Discourse Core `latest` | 100% | 0% | 2 736 / 0 av 2 736 | 404 / 404 | 18 |
+| Discourse Core `release` | 58% | 30% | 84 595 / 44 383 av 145 569 | 13 568 / 21 503 | 709 |
+| Discourse Core `latest` | 100% | 0% | 2 777 / 0 av 2 777 | 409 / 409 | 19 |
 | Follow `main` | 99% | 95% | 383 / 368 av 385 | 57 / 58 | 0 |
 | Salesforce `main` | 89% | 1% | 3 405 / 59 av 3 407 | 490 / 491 | 116 |
 
@@ -106,13 +106,13 @@ Underlag, granskade filer, diffar, kvitton och efterkontroller finns i respektiv
 | Translator `main` (`server.yml`, `client.yml`) | 100% översatt / 20% godkänt; 40/40 fraser. Samtliga strängar granskade; 24 nya förslag, 5 lokala Crowdin-förslag uppdaterade. QA: 34 passerade, 6 flaggor. Den svenska termen är `insticksmodul`. | `reviews/translator-server-main/2026-11-29/`, `reviews/translator-client-main/2026-11-29/` |
 
 
-## Senaste granskningen: Discourse Core release — batch 079
+## Senaste granskningen: Discourse Core release — batch 080
 
 | Komponent/gren | Startstatus | Granskat | Nya förslag | Rättelser | Validering | Slutstatus / blockerare |
 |---|---|---:|---:|---:|---|---|
-| Core `release` (admin-sökord, DSA-motiveringar, modererings- och avvisningsmeddelanden) | 13 515/21 503 översatta; 6 339 godkända; QA 703 misslyckade | 30 strängar / 30 former | 28 nya förslag + 1 TM-rättelseförslag; 1 TM-form behölls | `msgfmt`, `l10n-lint` med glossary, `svlang`, svensk Hunspell, Crowdin QA samt Markdown-, länk-, platshållar-, radbrytnings- och separatorjämförelser. | 13 543/21 503 översatta; 6 339 godkända; QA 705 misslyckade. Alla 30 texter verifierade; 2 310 godkännanden oförändrade. Två QA-stavningsflaggor manuellt bedömda. |
+| Core `release` (admin-sökord, DSA-motiveringar, modererings- och avvisningsmeddelanden) | 13 543/21 503 översatta; 6 339 godkända; QA 705 misslyckade | 30 strängar / 30 former | 25 nya förslag; 5 befintliga TM-förslag behölls | 0 | `msgfmt`, `l10n-lint` med glossary, `svlang`, svensk Hunspell, Crowdin QA samt Markdown-, länk-, platshållar-, radbrytnings- och separatorjämförelser. | 13 568/21 503 översatta; 6 339 godkända; QA 709 misslyckade. Alla 30 återlästa; 2 310 godkännanden oförändrade. Se [batchrapport](reviews/discourse-release/2026-11-30/batch-080-review-notes.md). |
 
-Underlag: `reviews/discourse-release/2026-11-30/batch-079-review-notes.md`.
+Underlag: `reviews/discourse-release/2026-11-30/batch-080-review-notes.md`.
 
 ## Senaste granskningen: Perspective API
 
@@ -551,6 +551,6 @@ Statusen hämtades och verifierades på nytt 2026-11-30; inga översättningar e
 
 | Komponent | Utgångsstatus | Granskade strängar | Nya förslag | Rättade befintliga | Validering | Slutstatus |
 |---|---|---:|---:|---:|---|---|
-| Discourse `latest` (94 filer, synliga fraser; dolda dubbletter följer mastersträngen) | 341/404 översatta (81 %), 0 godkända; 2 235/2 736 ord | 404/404, inklusive 404 aktuella och tidigare strängar granskade | 63 nya förslag och 4 rättelser av TM-förslag; 9 batcher | 0 | `msgfmt`, `l10n-lint`, `svlang` svengelska/skrivregler, Hunspell sv, svensk TMX, Crowdin QA, platshållar-, markup-, plural-, blankstegs- och trippelbokstavskontroller; varje batch återläst från Crowdin | 404/404 fraser och 2 736/2 736 ord översatta (100 %), 0 godkända; QA 386 godkända och 18 flaggor manuellt bedömda. Alla förslag lämnades ogranskade för godkännande. |
+| Discourse `latest` (färsk inventering: 409 synliga strängar, 21 434 dolda dubbletter) | Äldre snapshot: 341/404; färsk API-inventering visade 409 aktiva strängar | 409/409 strängar, 411 pluralformer | 5 nyupptäckta strängar | 8 förbättrade alternativ | `msgfmt`, `l10n-lint` med ordlista, `svlang`, Hunspell-sv, svensk TMX, Crowdin QA och formatkontroller | 409/409 fraser, 2 777/2 777 ord; 0 godkända; 19 stavningsflaggor och 1 sifferflagga manuellt bedömda som falska positiva. |
 
-Crowdin QA-flaggorna gäller bland annat produktnamn och facktermer (`Discourse`, `MCP`, OAuth, webhooks), namn i platshållare och giltiga svenska former. Efter batch 009 är de 18 flaggorna manuellt bedömda; tre nya gäller produktnamnet `Discourse`, det oförändrade typvärdet `voice` och den korrekta svenska pluralformen `emojier`. Inga förslag godkändes. Batchdokumentation finns i `reviews/discourse-latest/2026-11-29/` och `reviews/discourse-latest/2026-11-30/`.
+Alla förslag är återlästa från Crowdin API och lämnade ogranskade för godkännande. Inga godkännanden ändrades. 280 strängar kom från tidigare batcher; 124 befintliga översättningar återhämtades/granskades från färsk API-data utan att skicka om korrekta förslag; fem nyupptäckta strängar översattes. Åtta befintliga alternativ förbättrades. Dolda dubbletter behandlades inte separat. Se [slutrapporten](reviews/discourse-latest/2026-11-30/latest-review-notes.md), [överlappningsmåtten](reviews/discourse-latest/2026-11-30/latest-release-overlap.json) och [batchunderlagen](reviews/discourse-latest/2026-11-30/).
