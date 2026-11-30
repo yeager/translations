@@ -9,4 +9,6 @@
 - DocBook-taggar, attribut, filnamn, kommandoutdata, protokollnamn, identifierare och radbrytningar bevarades. Hunspell-undantag dokumenteras i `hunspell-undantag.md`.
 - Terminologi: batteriets laddning uttrycks som `laddning`; `backend` återges här som `bakände` i teknisk hjälptext; `battery monitor` som `batteriövervakare`.
 - Last-Translator: Daniel Nylander <gnome@danielnylander.se>, 2026-11-26.
-- Inskickning: inte inskickad till GNOME.
+## Inskickning
+
+Den granskade PO-filen skickades till Damned Lies 2026-11-30 kl. 14:29 UTC med kommentaren **Granskad och klar**. Aktivitet [1582696](https://l10n.gnome.org/vertimus/action/1582696/qcheck/) bekräftar sammanslagning till 95/0/0. Sammanslagen PO matchar granskade översättningar exakt för alla 95 aktiva poster (0 skillnader); SHA-256 `7168a69aa39a2dd98157e08023e0c2d1766d18908437b9e623f9f24abcd0d01d`.

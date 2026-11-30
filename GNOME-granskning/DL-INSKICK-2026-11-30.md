@@ -5,7 +5,7 @@
 
 
 
-Uppladdade och verifierade kataloger i denna logg: **16**.
+Uppladdade och verifierade kataloger i denna logg: **17**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
@@ -35,6 +35,7 @@ Uppladdade och verifierade kataloger i denna logg: **16**.
 | Modul | Tidigare aktivitet | Kontroll | Åtgärd idag |
 |---|---|---|---|
 | swell-foop | main | help | 22 | Senaste POT SHA-256 `a345ae34…`, statistik 72/0/0. `msgcmp --use-fuzzy`, `msgfmt --check --check-format`, l10n-lint (0 fel/0 varningar), markup-, platshållar- och Hunspell-SV-kontroller godkända. Uppladdad med ”Granskad och klar”; aktivitet [1582685](https://l10n.gnome.org/vertimus/action/1582685/qcheck/) bekräftar 72/0/0 och exakt matchning mellan sammanslagen och granskad PO. |
+| gnome-applets | master | battstat | 29 | Senaste POT SHA-256 `8ab524a8…`, statistik 95/0/0. `msgcmp`, `msgfmt`, l10n-lint (0 fel/0 varningar) och Hunspell-SV godkända; DocBook- och formatkontroller godkända. Aktivitet [1582696](https://l10n.gnome.org/vertimus/action/1582696/qcheck/) bekräftar sammanslagning 95/0/0 och exakt PO-match. |
 | gnome-sudoku | main | po | 15 | Senaste POT SHA-256 `e0403dcd…`, statistik 140/0/0. 12 termrättelser från ”öronmärkning” till ”kandidatanteckningar” gjordes före uppladdning. `msgcmp`, `msgfmt`, l10n-lint (0 fel/0 varningar), Hunspell-SV och accelerator-/platshållarkontroller godkända. Aktivitet [1582694](https://l10n.gnome.org/vertimus/action/1582694/qcheck/) bekräftar 140/0/0 och exakt matchning. |
 | gnome-mines | main | help | 46 | Senaste POT SHA-256 `cd1e243d…`, statistik 90/0/0. `msgcmp`, `msgfmt`, l10n-lint (0 fel/0 varningar) och markup-/platshållarkontroller godkända; Hunspell-undantag dokumenterade. Uppladdad med ”Granskad och klar”; aktivitet [1582693](https://l10n.gnome.org/vertimus/action/1582693/qcheck/) verifierar 90/0/0 och exakt matchning av 88 aktiva nycklar. |
 | gnome-mines/main/po | 1582252, 2026-11-28; ”Granskad och klar” | Aktuell POT 75 poster; API och sammanslagen PO verifierar 75/0/0 och exakt matchning mot granskad katalog. `msgcmp` och `msgfmt` passerar. | Ingen dubblett skickad. |
