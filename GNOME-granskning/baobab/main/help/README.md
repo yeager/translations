@@ -10,3 +10,8 @@
 - Hunspell-SV: inga vanliga svenska stavfel. 32 rapporterade token (namn, markup, länkmål, licensnamn och markupavbrutna sammansättningar) dokumenteras i `hunspell-undantag.md`; råutdata finns i `hunspell-raw.txt`.
 - Översättarmetadata: Daniel Nylander <gnome@danielnylander.se>, 2026-11-26.
 - GNOME-inskick: inte inskickad.
+
+
+## Damned Lies-kontroll — 2026-11-30
+
+Senaste POT från API:t (SHA-256 `4d15b0e4…`) innehåller 70 poster; aktuell statistik är 70 översatta, 0 fuzzy och 0 oöversatta. Aktivitet 1582235 visar uppladdning 2026-11-28 med kommentaren ”Granskad och klar”. Den sammanslagna uppladdningsfilen matchar den lokalt granskade PO-filen för samtliga 70 aktiva poster. Ingen uppföljande inskickning behövdes.

@@ -3,10 +3,10 @@
 ## Status 2026-11-30: radgranskning pågår
 
 - Senaste POT har 3 407 aktiva poster, SHA-256 b0815a6c…; Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta. Den fullständiga lokala arbetsfilen matchar POT: 3 407/0/0.
-- Uniknyckel-audit: **3 021 av 3 170** översättningsbara strängar är radgranskade; **149 återstår**. Dubbletter räknas en gång; bildmetadata och två no-wrap-kodposter undantas.
-- Hittills har **284 befintliga översättningar rättats** och **283 nya svenska översättningar tillkommit**. Totalt **581 PO-poster ändrade**.
-- Batch 228: 20 strängar granskades; 19 nya översättningar tillkom och en befintlig rättades. Inga fuzzy-poster. Batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/6 varningar. msgcmp och formatkontroller passerar. msgfmt --check körs när modulen är klar.
-- Ingen inskickning till GNOME har gjorts. Senaste batchunderlag finns i batch-228/.
+- Uniknyckel-audit: **3 125 av 3 170** översättningsbara strängar är radgranskade; **45 återstår**. Dubbletter räknas en gång; bildmetadata och två no-wrap-kodposter undantas.
+- Hittills har **307 befintliga översättningar rättats** och **337 nya svenska översättningar tillkommit**. Totalt **644 PO-poster ändrade**.
+- Senaste batchen är 234: 12 nya unika strängar granskades, sex befintliga översättningar rättades och nio verifierades utan textändring. Batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/5 varningar. `msgcmp` mot senaste POT passerar; `msgfmt --check` körs när modulen är klar.
+- Ingen inskickning till GNOME har gjorts. Senaste batchunderlag finns i in-progress/batch-234/.
 
 ## Tidigare kataloggranskning
 
@@ -382,3 +382,8 @@ GNOME-katalog: [https://l10n.gnome.org/vertimus/gimp-help/master/dialogs/sv/](ht
 20 unika strängar granskades. 19 oöversatta strängar fylldes i. En befintlig formulering ändrades till ”Med den här knappen kan du”. Ingen fuzzy-post fanns. Täckning: **3 021/3 170**, 149 återstår.
 
 Validering: batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/6 varningar. `msgcmp`, DocBook-markup, platshållare, URL:er och radbrytningar godkända. Hunspell-undantag dokumenterade. 20/20 källsträngar matchar den uppdaterade GNOME-TM:n. `msgfmt --check` körs när hela modulen är granskad. Ingen GNOME-inskickning.
+
+
+## Batch 234 — 2026-11-30
+
+12 tidigare ogranskade unika strängar radgranskades mot senaste POT och upstream-källor. Fem befintliga översättningar rättades: två i de nygranskade källsträngarna och tre terminologikorrigeringar. Tio ytterligare översättningar verifierades utan ändring. Termerna Run-Length Encoding/Encoded följer nu konsekvent **körlängdskodning/körlängdskodad**. Täckning: **3 045/3 170**, 45 återstår; den separata batchkön har 45 nycklar. Batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/6 tidigare varningar. `msgcmp` mot aktuell POT godkänt; `msgfmt --check` väntar tills hela modulen är klar. Hunspell-undantag dokumenterade. Ingen GNOME-inskickning.

@@ -1,3 +1,3 @@
 # Hunspell-undantag — batch 233
 
-- `run-length-kodning` — teknisk sammansättning för komprimeringsmetoden Run-Length Encoding i exportdialogens hjälptext.
+- `körlängdskodning` — svensk teknisk term för Run-Length Encoding i exportdialogens hjälptext.
