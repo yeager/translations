@@ -4,11 +4,11 @@
 
 - Senaste POT: 3 407 poster, SHA-256 `b0815a6c…`; granskad arbetsfil matchar POT och har 3 407 översatta, 0 fuzzy och 0 oöversatta poster. Originalfilen är svensk upstream-katalog, hämtad 2026-11-30 (271 översatta, 834 fuzzy, 2 302 oöversatta).
 - Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta; statistiken är oförändrad sedan kontrollen.
-- Uniknyckelkontroll mot senaste POT: 2 581 av 3 170 översättningsbara texter är radgranskade; 589 återstår. Räknat per unikt msgid från 159 granskade batchkataloger; dubbletter avräknade, bildmetadata och två `no-wrap`-kodposter är uteslutna. Tidigare sammanräkning räknade batchposter som unika och är ersatt av denna kontroll. 201 befintliga texter har rättats; 30 nya svenska översättningar tillkomna.
+- Uniknyckelkontroll mot senaste POT: 2 601 av 3 170 översättningsbara texter är radgranskade; 569 återstår. Räknat per unikt msgid från 160 granskade batchkataloger (3 043 batchposter); dubbletter avräknade, bildmetadata och två `no-wrap`-kodposter är uteslutna. Tidigare sammanräkning räknade batchposter som unika och är ersatt av denna kontroll. 202 befintliga texter har rättats; 50 nya svenska översättningar tillkommit (252 ändrade poster totalt).
 - Batch 160 rättade “Glossary entry” till “ordlisteposten”; batch 161 rättade “Paths Dialog” till “Dialogrutan Banor”. Batch 164–184 harmoniserade färgscheman, dialognamn, ikoninställningar, namnlist, uppdateringssökning, ångringshistorik och verktygsförinställningar. Batch 198–200 löste 60 fuzzy-statusar; batch 202 löste 6, batch 203 löste 16 och batch 204 och batch 205 löste 15 vardera och batch 206 löste 7 (119 totalt). Batch 201 ändrade `R, G, B (normal)` till `R, G, B (standard)` och verifierade 19 formatbeteckningar; batch 202 tillförde fem översättningar; batch 203 tillförde fyra formatbeteckningar och rättade texter för JPEG 2000-, ICO-, ICNS- och HTML-tabellsexport. Batch 204 rättade 15 fuzzy-poster och kompletterade HEJ2- och AVIF-identifierare. Batch 205 rättade 15 fuzzy-poster i GIF, pensel, FLI, FITS, Farbfeld och OpenEXR. Batch 206 fyllde 13 tekniska format-/komprimeringsbeteckningar och rättade sex fuzzy-översättningar i EPS-, DICOM- och DDS-katalogerna.
 - l10n-lint: batch 164 har en dokumenterad DocBook-informationsnotis; batch 166 har en varning för bokstavlig Ctrl+1-9-notation inne i `<keycap>`; batch 167 har 0 fel och 0 varningar. Batch 168 har 0 l10n-lint-fel/varningar; en gränsteckeninfo och Hunspell-flaggan Mappinställningar dokumenteras. Batchens markup och platshållare matchar.
 - `ikontema` har lagts till i hunspell-sv och testas i båda ordlistorna. Övriga godtagna Hunspell-flaggor dokumenteras i respektive batch.
-- Ingen inskickning till GNOME har gjorts. Batchbevis finns i respektive batchmapp, senast `batch-206/`.
+- Ingen inskickning till GNOME har gjorts. Batchbevis finns i respektive batchmapp, senast `batch-207/`.
 
 ## Tidigare kataloggranskning
 
@@ -153,7 +153,7 @@ Två befintliga poster använder nu **Fyll** som verktygsnamn och **fyllnadsverk
 
 ## Korrigerad täckningsräkning — 2026-11-30
 
-Coverage räknas från unika `msgid` i senaste POT, med granskade nycklar hämtade ur 153 individuella batchkataloger. Dubbletter mellan batchar räknas en gång. Bildmetadata (`@@image:`) och de två `no-wrap`-poster som är kod/identifierare ingår inte i översättningsbara strängar. Resultat: 2 461 av 3 170 radgranskade; 709 återstår. Det tidigare värdet 2 864/3 172 summerade batchposter och överskattade täckningen. Bevis: `coverage-audit-2026-11-30.json` och `unreviewed-keys-2026-11-30.json`.
+Coverage räknas från unika `msgid` i senaste POT, med granskade nycklar hämtade ur 160 individuella batchkataloger. Dubbletter mellan batchar räknas en gång. Bildmetadata (`@@image:`) och de två `no-wrap`-poster som är kod/identifierare ingår inte i översättningsbara strängar. Resultat: 2 601 av 3 170 radgranskade; 569 återstår. Bevis: `coverage-audit-2026-11-30.json` och `unreviewed-keys-2026-11-30.json`.
 
 
 ## Batch 198 — 2026-11-30
@@ -169,3 +169,8 @@ Coverage räknas från unika `msgid` i senaste POT, med granskade nycklar hämta
 ## Batch 200 — 2026-11-30
 
 20 fuzzy-strängar för Alias Pix, PFM, PDF, PCX, GIMP-mönster, OpenRaster, MNG och JPEG XL granskades mot aktuell upstream. Alla svenska formuleringar är korrekta; 20 fuzzy-statusar löstes lokalt, 0 textändringar. Batch-l10n-lint 0 fel/0 varningar; `msgcmp`, `msgfmt` och markupkontroller passerar. 2 461/3 170 unika texter granskade; 709 återstår. Ingen inskickning.
+
+
+## Batch 207 — 2026-11-30
+
+20 oöversatta rader fylldes efter radgranskning mot senaste POT och GNOME-källkod. En tidigare granskad procentsats ändrades till `5–10 procent` och en felaktig `python-format`-flagga togs bort. Sex lokala utkast förfinades, varav den äldre översättningsrättelsen redovisas separat. Batch-l10n-lint: 0 fel/0 varningar; full katalog: 0 fel/7 varningar, samma som baslinjen. `msgcmp`, `msgfmt --check --check-format` och formatkontroller passerar. Hunspell-undantag finns i batchrapporten. Täckning: 2 601/3 170 unika strängar; 569 återstår. Ingen GNOME-inskickning.
