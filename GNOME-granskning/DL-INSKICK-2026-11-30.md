@@ -5,7 +5,7 @@
 
 
 
-Uppladdade och verifierade kataloger i denna logg: **13**.
+Uppladdade och verifierade kataloger i denna logg: **14**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
@@ -34,6 +34,7 @@ Uppladdade och verifierade kataloger i denna logg: **13**.
 
 | Modul | Tidigare aktivitet | Kontroll | Åtgärd idag |
 |---|---|---|---|
+| swell-foop | main | help | 22 | Senaste POT SHA-256 `a345ae34…`, statistik 72/0/0. `msgcmp --use-fuzzy`, `msgfmt --check --check-format`, l10n-lint (0 fel/0 varningar), markup-, platshållar- och Hunspell-SV-kontroller godkända. Uppladdad med ”Granskad och klar”; aktivitet [1582685](https://l10n.gnome.org/vertimus/action/1582685/qcheck/) bekräftar 72/0/0 och exakt matchning mellan sammanslagen och granskad PO. |
 | upscaler/main/po | 1582234, 2026-11-28; ”Granskad och klar” | Aktuell POT 76 poster; sammanslagen PO 76/0/0 matchar granskad fil exakt. Ny validering 2026-11-30: `msgcmp`, `msgfmt`, l10n-lint 0 fel/0 varningar, Hunspell-SV. | Ingen dubblett skickad. |
 | gnome-usage/main/po | 1582229, 2026-11-28; ”Granskad och klar” | Aktuell POT 70/70. Sammanslagen PO verifierad 70/0/0 och matchar granskad katalog exakt. | Ingen dubblett skickad. |
 | postr/master/po | 1582243, 2026-11-28; ”Granskad och klar” | Aktuell POT 61/61. Sammanslagen PO verifierad 61/0/0 och matchar granskad katalog exakt. | Ingen dubblett skickad. |
