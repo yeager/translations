@@ -2,23 +2,22 @@
 
 ## Resultat
 
-- Färsk API-inventering vid första genomgången: 21 843 strängar, 409 synliga och 21 434 dolda dubbletter. En senare livehämtning fann 21 845 strängar, 417 synliga och 21 428 dolda dubbletter.
-- Samtliga 417 synliga strängar och deras 419 pluralformer har kontextgranskats.
-- Efter den senaste batchen: 417/417 fraser och 2 902/2 902 ord översatta. 0 förslag godkända.
-- 13 synliga strängar tillkom sedan den äldre 404-snapshoten. Tolv fick nya översättningsförslag och återlästes. En hade redan ett exakt TM-förslag från Crowdin; det granskades i sammanhang och behölls. Batch 010 lade till sju nya förslag efter 409-granskningen.
-- Åtta befintliga förslag fick korrigerade alternativ. Förslagen lämnades ogranskade för godkännande; godkännandestatus ändrades inte.
-- Crowdin rapporterar nu 20 misslyckade QA-kontroller. Batch 010 gav två flaggor på samma sträng: variabelflaggan gäller att länketiketten efter `|` i `{{settings:...|...}}` översattes, vilket källkontexten uttryckligen kräver; stavningsflaggan gäller den oförändrade setting-identifieraren `settings`. Inga struktur- eller formatfel hittades.
+- Aktuell Crowdin API-inventering 2026-11-30: 21 916 källposter, 488 synliga mastersträngar och 21 428 dolda dubbletter.
+- De 417 strängarna i den tidigare fullständiga granskningen återfinns i den aktuella synliga inventeringen. Sedan dess har 71 synliga strängar tillkommit.
+- Av de 71 tillkomna fanns fem med TM-förslag; alla fem hämtades från API:t och granskades manuellt. Förslagen bedömdes passa sammanhanget och behölls. De återstående 66 saknade svensk text och översattes i batch 011–013.
+- Alla 488 synliga fraser är nu översatta och radgranskade (3 439 ord). Crowdin status: 100 % översatt, 0 % godkänt. Förslag godkändes inte.
+- Efter uppladdning verifierades varje ny översättning med Crowdin API. Crowdin QA: 462 passerade, 26 misslyckades; de nya batcharnas sex stavningsvarningar gäller dokumenterade tekniska namn, produktnamn och svenska sammansättningar.
 
 ## Kontroller
 
-`msgfmt --check --check-format`, `l10n-lint --language sv --glossary discourse-glossary.tsv`, `svlang svengelska`, `svlang skrivregler`, svensk Hunspell, svensk TMX, Crowdin QA samt separata kontroller av platshållare, HTML/Markdown, pluralformer, radbrytningar, förbjudet ordval (`plugin`) och tre identiska bokstäver i följd kördes. Batch 010:s platshållare, markup och identifierare bevarades enligt källkontexten; `svlang` hittade inga svengelska uttryck eller skrivregelproblem. TM hade 19 exakta träffar i den första 409-granskningen; de sju nya källfraserna i batch 010 saknade exakta TMX-träffar.
+Samtliga nya batchar kontrollerades med `msgfmt --check --check-format`, `l10n-lint --language sv --glossary discourse-glossary.tsv`, `svlang svengelska`, `svlang skrivregler` och svensk Hunspell. Batch 011–013 passerade formatkontroll, lint och svlang. TM-arkivet granskades manuellt; batch 011–013 hade inga exakta träffar. Fem befintliga TM-förslag bedömdes manuellt i batch 014 och behölls. Relevanta termer kontrollerades även mot Swedish FOSS terminology.
 
-QA:s 19 stavningsflaggor omfattar bl.a. produkt- och tekniknamn, identifierare och korrekt svensk morfologi. Sifferflaggan gäller att `two-factor` återges som `tvåfaktorsautentisering`, samtidigt som `(2FA)` bevaras. Duplicate-flaggor från QA-förkontrollen kommer av att redan existerande förslag kontrollerades igen; de är inte översättningsfel.
+Platshållare, HTML-taggar, entiteter, tekniska identifierare och exempelvägar bevarades; inga nya batchar innehåller pluralformer eller acceleratorer. Egen kontroll av samtliga 488 måltexter fann varken `plugin`, oöversatt `Top P` eller tre identiska bokstäver i följd. Crowdin QA:s sex nya stavningsflaggor och tillhörande rimliga undantag dokumenteras i batch 011 och 013.
 
-## Omfång och dubbelarbete
+## Tidigare granskning och dubbelarbete
 
 Av de ursprungliga 409 strängarna hade 280 redan granskats i batch 001–008. 63 strängar som en äldre snapshot felaktigt visade som saknade fanns redan översatta när de hämtades per ID från API:t. Ytterligare 61 befintliga översättningar granskades. Fem nya synliga strängar hittades vid den första uppdateringen; den senare livehämtningen tillförde åtta synliga strängar, varav sju saknade översättning. Ett åttonde nytillskott hade redan ett exakt Crowdin-TM-förslag (`låt användare välja språk`), som granskades i sökordskontext och behölls. Totalt skickades tolv nya förslag för nytillskotten; åtta befintliga alternativ förbättrades. Dolda dubbletter översattes inte separat.
 
 ## Underlag
 
-Alla färska källor, sammanställda PO/POT-filer, Crowdin-API-svar, återläsningar, kvitton, QA-resultat och verktygsutskrifter finns i denna katalog. `latest-reviewed-417.json` är den aktuella sammanhållna radvisa granskningen; `latest-reviewed-417.po` och `.pot` är motsvarande kataloger. `latest-reviewed-409.*` bevarar den första genomgången.
+Alla källor, översättningar, Crowdin API-svar, återläsningar, kvitton, QA-resultat och verktygsutskrifter finns i denna katalog. `latest-reviewed-488.json` och `latest-reviewed-488.po` innehåller den aktuella fullständiga granskningen. Filerna `latest-reviewed-417.*`, `latest-reviewed-409.*` och äldre batchar bevarar tidigare kontrollpunkter.
