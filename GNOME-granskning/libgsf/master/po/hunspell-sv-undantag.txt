@@ -1,10 +1,8 @@
-Tekniska undantag från hunspell-sv:
-- GsfInfile: GSF API-typ.
-- ODF-versionen: etablerad filformatsförkortning i svensk sammansättning.
-- VBA-projekthuvudet: VBA-produktförkortning i sammansättning.
-- ZIP-huvud, ZIP64 och ZIP64-format: arkivformat och identifierare.
-- clipdata: kontrollutdata från variabeln `clip_data`; underscore togs bort i Hunspell-tokeniseringen.
-- deflate-komprimeringen: komprimeringsalgoritmens namn.
-- läspositionen: korrekt teknisk sammansättning, saknas i ordlistan.
-- type: oförändrat attributnamn i diagnostikformatet `type='%s'`.
-- zlibs: genitivform av biblioteket zlib.
+Tekniska undantag från hunspell-sv, kontrollerade mot sammanhanget:
+
+- Filformat, komprimering och identifierare: BITMAP, DIB, Enhanced Metafile, OLE2, ODF, VBA, VT_CF, ZIP, ZIP64/Zip64, BZ2, zlib, gzip, mmap, GsfInfile/GsfOutfile/GsfOutput och GDateTime.
+- Exakta kodvärden och kommandoradsfragment: `clip_data`, `type`, `NULL`, `0x`, `-1`, `--help`, `cat`, `dump`, `hex`, `help`, `listprops`, `createole`, `createzip`, `gsf` och filändelsen `.xml`.
+- Korrekt svenska tekniska sammansättningar som ordlistan saknar: blockallokeringstabell, indatanamnet, indatastorleken, indataposition, indatateckenkodning, radslutstecken, läspositionen, minnesmappas, zip-katalogpost samt komprimerings- och filformatstermer.
+- Engelska ord i oförändrade formatnamn, API-värden och CLI-exempel: Content, Types, Enhanced, CF, DIB och Types.
+
+`hunspell -d sv_SE -l` kördes mot samtliga svenska översättningar i katalogen. Alla rapporterade ord kontrollerades i käll- och målkontext; inga vanliga svenska felstavningar återstår.

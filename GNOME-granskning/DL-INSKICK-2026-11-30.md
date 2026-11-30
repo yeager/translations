@@ -5,10 +5,11 @@
 
 
 
-Uppladdade och verifierade kataloger i denna logg: **50**.
+Uppladdade och verifierade kataloger i denna logg: **51**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
+| libgsf | master | po | 29 | Aktuell POT verifierad (152 poster); API-uppladdning med ”Granskad och klar”. Aktivitet 977693 och sammanslagen PO bekräftar 152/0/0 och exakt matchning. |
 | gnome-shell-extensions | main | po | 4 | Aktuell POT verifierad (82 poster); API-uppladdning med ”Granskad och klar”. Aktivitet 977299 och sammanslagen PO bekräftar 82/0/0 och exakt matchning. |
 | eog-plugins | master | po | 30 | Aktuell POT verifierad (100 poster); API-uppladdning med ”Granskad och klar”. Aktivitet 852421 och sammanslagen PO bekräftar 100/0/0 och exakt matchning. |
 | Identity | main | po | 9 | Senaste POT verifierad; uppladdning och ”Granskad och klar” syns i Damned Lies. Sammanslagen PO är 90/0/0 och matchar exakt. |
