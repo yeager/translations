@@ -41,8 +41,8 @@ Projekt-, gren- och filinventeringen finns i `inventory.json`, `component-status
 
 | Projekt/gren | Översatt | Godkänt | Ord: översatta/godkända av totalt | Strängar: översatta av totalt | QA-fel |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Discourse Core `release` | 58% | 30% | 84 595 / 44 383 av 145 569 | 13 568 / 21 503 | 709 |
-| Discourse Core `latest` | 100% | 0% | 2 777 / 0 av 2 777 | 409 / 409 | 19 |
+| Discourse Core `release` | 59% | 30% | 86 902 / 44 383 av 145 569 | 13 975 / 21 503 | 736 |
+| Discourse Core `latest` | 100% | 0% | 2 902 / 0 av 2 902 | 417 / 417 | 20 |
 | Follow `main` | 99% | 95% | 383 / 368 av 385 | 57 / 58 | 0 |
 | Salesforce `main` | 89% | 1% | 3 405 / 59 av 3 407 | 490 / 491 | 116 |
 
@@ -555,6 +555,6 @@ Statusen hämtades och verifierades på nytt 2026-11-30; inga översättningar e
 
 | Komponent | Utgångsstatus | Granskade strängar | Nya förslag | Rättade befintliga | Validering | Slutstatus |
 |---|---|---:|---:|---:|---|---|
-| Discourse `latest` (färsk inventering: 409 synliga strängar, 21 434 dolda dubbletter) | Äldre snapshot: 341/404; färsk API-inventering visade 409 aktiva strängar | 409/409 strängar, 411 pluralformer | 5 nyupptäckta strängar | 8 förbättrade alternativ | `msgfmt`, `l10n-lint` med ordlista, `svlang`, Hunspell-sv, svensk TMX, Crowdin QA och formatkontroller | 409/409 fraser, 2 777/2 777 ord; 0 godkända; 19 stavningsflaggor och 1 sifferflagga manuellt bedömda som falska positiva. |
+| Discourse `latest` (färsk inventering: 417 synliga strängar, 21 428 dolda dubbletter) | Äldre snapshot: 341/404; första liveinventeringen visade 409, senare 417 | 417/417 strängar, 419 pluralformer | 13 synliga nytillskott sedan 404; 12 nya förslag totalt, 1 befintligt TM-förslag behölls | 8 förbättrade alternativ | `msgfmt`, `l10n-lint`, `svlang`, Hunspell-sv, svensk TMX, Crowdin QA och formatkontroller | 417/417 fraser, 2 902/2 902 ord; 0 godkända; QA 20 misslyckade. Batch 010:s två markeringar på en sträng dokumenterade utifrån källkontexten. |
 
 Alla förslag är återlästa från Crowdin API och lämnade ogranskade för godkännande. Inga godkännanden ändrades. 280 strängar kom från tidigare batcher; 124 befintliga översättningar återhämtades/granskades från färsk API-data utan att skicka om korrekta förslag; fem nyupptäckta strängar översattes. Åtta befintliga alternativ förbättrades. Dolda dubbletter behandlades inte separat. Se [slutrapporten](reviews/discourse-latest/2026-11-30/latest-review-notes.md), [överlappningsmåtten](reviews/discourse-latest/2026-11-30/latest-release-overlap.json) och [batchunderlagen](reviews/discourse-latest/2026-11-30/).
