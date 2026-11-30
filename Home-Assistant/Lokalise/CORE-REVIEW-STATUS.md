@@ -1552,6 +1552,10 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 
 120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 86 källmatchningar, 32 aliasreferenser och 2 tidigare rapporterade nycklar utan aktiv källväg. Alla alias matchar sina ägare. 40 ändringar sparades och API-lästes tillbaka. Tomma 0, pluraler 0, platshållarmismatch 0. `svlang` utan skrivregelfynd. Hunspell fick `brisläge`, `förbikopplingsnivå` och `geostaket` med böjningar; 20/20 tester passerar, commit `b5772d5`. TMX validerad: 56 240 poster (113 nya, 7 ersatta). Nästa position 16598. Se `2026-11-30-reviewed-core-gap-0133-position-16478-16597.md` och underlagen.
 
+### Batch 138: 17078–17197
+
+120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 77 källmatchningar, 26 referensalias och 17 tidigare rapporterade poster utan aktiv källväg. Alla alias matchar ägarna. 27 ändringar sparades och API-lästes tillbaka. Tomma 0, pluraler 0, platshållarmismatch 0. `svlang` skrivregler och anglicismkontroll utan fynd; naturlighet 9,9/10. Hunspell 20 tester/323 deltester passerade. TMX validerad: 56 766 poster (+103). Nästa position: **17198**. Se `2026-11-30-reviewed-core-gap-0138-position-17078-17197.md` och underlagen.
+
 ### Batch 137: 16958–17077
 
 120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 104 källmatchningar, 13 aliasreferenser och 3 historiskt rapporterade nycklar utan aktiv källväg. Alla referenser matchar sina ägare. 15 ändringar sparades och API-lästes tillbaka; tomma 0, pluraler 0, platshållarmismatch 0. `svlang` skrivregler/anglicismer utan fynd, naturlighet 9,0/10. Hunspell 20 tester och 323 deltester passerade. Källfel flaggat: Ambient Station-nyckeln `pm25_indoor_aqi_24h_average` har felaktigt duplicerad engelska utan ”24 hour average”. TMX validerad: 56 665 poster (+117). Nästa position: **17078**. Se `2026-11-30-reviewed-core-gap-0137-position-16958-17077.md` och underlagen.
