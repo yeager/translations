@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 0250 (position 30 518–30 637)
+
+120 poster granskade: 75 direkta strängar, 34 referenser live-verifierade mot 28 ägare och 11 äldre nycklar utan aktuell källväg. 15 direkta korrigeringar sparades och API-lästes tillbaka. Alla referensmål matchade; tomma mål och placeholder-avvikelser: 0. TMX validerar med 64 074 enheter; SHA-256 `8ae2dce4288d64d62fceac0ab4ddf8c64c3e1e7049ffaeaf7319967a9fbad38f`. `svlang` naturlighet 10/10; Hunspell-fynd var produktnamn/platshållare. Nästa råindexposition: 30 638; ingen kvar-räkning anges.
+
 ## 2026-11-30 – batch 0249 (position 30 398–30 517)
 
 120 poster granskade: 60 direkta strängar, 51 referenser live-verifierade mot 34 ägare och 9 äldre nycklar utan aktuell källväg. 23 ändringar (13 direkta och 10 Sensibo-referenser) sparades i Lokalise och API-lästes tillbaka. Alla referensmål matchar nu; tomma mål och placeholder-avvikelser: 0. TMX validerar med 63 969 enheter; SHA-256 `4f78388b4199fec8d24721206ef2e6a1a7bc9616d37f408c2602c2e109cceae0`. `svlang` naturlighet 10/10; Hunspell-fynd var endast placeholderfragment. Nästa råindexposition: 30 518; ingen kvar-räkning anges.
