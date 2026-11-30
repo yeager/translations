@@ -1916,3 +1916,11 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 - Kanonisk TMX validerad med 62 680 enheter, SHA-256 `7157fdc468f1ccbfa756f5188b8ed0314c722e59383794bcfd1e7c8547715232`.
 - Nästa råindexposition: 28 958. Råindexpositioner är inte kvar-räkning.
 - Rapport/underlag till `yeager/translations`; enbart TMX till `yeager/swedish-tm`.
+
+## 2026-11-30 – batch 0237
+
+- Granskade Lokalise-råindexpositionerna 28 958–29 077: samtliga 120 är Home Connect-programalias; samtliga 120 referenser och unika ägare verifierades.
+- 15 programägare och deras alias korrigerades/synkroniserades i Lokalise med API-readback.
+- Kanonisk TMX validerad med 62 800 enheter, SHA-256 `65eb342984205067cd5ce6afac45e8648be5d63e6d61ce944b0d11286df9cd63`.
+- Nästa råindexposition: 29 078. Råindexpositioner är inte kvar-räkning.
+- Rapport/underlag till `yeager/translations`; enbart TMX till `yeager/swedish-tm`.
