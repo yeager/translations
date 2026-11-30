@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 186 (position 22 838–22 957)
+
+120 positioner granskade: 35 källmatchningar, 11 live-verifierade referenser och 74 historiskt rapporterade saknade källvägar. 12 ändringar sparades/återlästes; 23 direkta strängar verifierades oförändrade. Inga tomma mål, pluraler eller platshållaravvikelser. TMX: 61 756 enheter; SHA-256 `300ce59d803ee8d49cd1f6b4398013f852e792455a24612ebff6b67e49f0c405`. Nästa position 22 958; 54 893 återstår. Se `2026-11-30-reviewed-core-gap-0186-position-22838-22957.md`.
+
 ## 2026-11-30 – batch 185 (position 22 718–22 837)
 
 120 rader granskade: 66 källmatchningar, 34 live-verifierade referenser och 20 tidigare dokumenterade saknade källvägar. 19 ändringar i intervallet plus en retroaktiv Waze-korrigering sparades/återlästes; 47 direkta strängar oförändrade. Inga tomma mål, pluraler eller platshållaravvikelser. TMX: 61 716 enheter; SHA-256 `51742fdea8a817ed617ed942053ec44c46e03c4d3fcf80bc5158fa4b5b196390`. Nästa position 22 838; 55 013 återstår. Se `2026-11-30-reviewed-core-gap-0185-position-22718-22837.md`.
