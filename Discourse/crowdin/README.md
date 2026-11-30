@@ -37,7 +37,7 @@ Projekt-, gren- och filinventeringen finns i `inventory.json`, `component-status
 
 | Projekt/gren | Översatt | Godkänt | Ord: översatta/godkända av totalt | Strängar: översatta av totalt | QA-fel |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Discourse Core `release` | 53% | 30% | 78 586 / 44 383 av 145 569 | 13 153 / 21 503 | 594 |
+| Discourse Core `release` | 54% | 30% | 78 755 / 44 383 av 145 569 | 13 176 / 21 503 | 596 |
 | Discourse Core `latest` | 100% | 0% | 2 736 / 0 av 2 736 | 404 / 404 | 18 |
 | Follow `main` | 99% | 95% | 383 / 368 av 385 | 57 / 58 | 0 |
 | Salesforce `main` | 89% | 1% | 3 405 / 59 av 3 407 | 490 / 491 | 116 |
@@ -106,13 +106,13 @@ Underlag, granskade filer, diffar, kvitton och efterkontroller finns i respektiv
 | Translator `main` (`server.yml`, `client.yml`) | 100% översatt / 20% godkänt; 40/40 fraser. Samtliga strängar granskade; 24 nya förslag, 5 lokala Crowdin-förslag uppdaterade. QA: 34 passerade, 6 flaggor. Den svenska termen är `insticksmodul`. | `reviews/translator-server-main/2026-11-29/`, `reviews/translator-client-main/2026-11-29/` |
 
 
-## Senaste granskningen: Discourse Core release — batch 066
+## Senaste granskningen: Discourse Core release — batch 067
 
 | Komponent/gren | Startstatus | Granskat | Nya förslag | Rättelser | Validering | Slutstatus / blockerare |
 |---|---|---:|---:|---:|---|---|
-| Core `release` (ämnesfilter) | 13 118/21 503 översatta; 6 339 godkända; QA 590 misslyckade | 35 strängar | 35 | 0 | `msgfmt`, `l10n-lint`, `svlang`, svensk Hunspell, TM, Crowdin QA och bokstavskontroller. `gillningar` är ett dokumenterat QA-undantag. | 13 153/21 503 översatta; 6 339 godkända; QA 594 misslyckade. Alla 35 förslag verifierade; 2 310 godkännanden oförändrade. |
+| Core `release` (återstående ämnesfilter) | 13 153/21 503 översatta; 6 339 godkända; QA 594 misslyckade | 23 strängar | 23 | 0 | `msgfmt`, `l10n-lint`, `svlang`, svensk Hunspell, TM, Crowdin QA och format-/bokstavskontroller. Två `YYYY-MM-DD`-flaggor dokumenterade. | 13 176/21 503 översatta; 6 339 godkända; QA 596 misslyckade. Alla 23 förslag verifierade; 2 310 godkännanden oförändrade. |
 
-Underlag: `reviews/discourse-release/2026-11-30/batch-066-review-notes.md`.
+Underlag: `reviews/discourse-release/2026-11-30/batch-067-review-notes.md`.
 
 ## Senaste granskningen: Perspective API
 
