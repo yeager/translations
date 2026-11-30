@@ -6,7 +6,7 @@ Granska samtliga 93 Discourse Crowdin-projekt och alla 94 aktiva grenar som finn
 
 ## Aktuell API-inventering (2026-11-30)
 
-Crowdin API inventerade 93 projekt och 94 grenar; alla 94 har svenska aktiverat. Enligt aktuell progress återstår 7 110 fraser: 7 108 i Core `release`, 1 i `follow` och 1 i `salesforce`. Övriga grenar visar inga oöversatta fraser. Både råa projektsnapshots och sammanfattad progress finns i `inventory.json`, `component-status.csv` och `original/project-snapshots.json`. Status mäter Crowdins `translated` och `approved` separat; en maskinöversättning eller tidigare förslag räknas inte som färdiggranskad text.
+Crowdin API inventerade 93 projekt och 94 grenar; alla 94 har svenska aktiverat. Enligt aktuell progress återstår 7 087 fraser: 7 085 i Core `release`, 1 i `follow` och 1 i `salesforce`. Övriga grenar visar inga oöversatta fraser. Både råa projektsnapshots och sammanfattad progress finns i `inventory.json`, `component-status.csv` och `original/project-snapshots.json`. Status mäter Crowdins `translated` och `approved` separat; en maskinöversättning eller tidigare förslag räknas inte som färdiggranskad text.
 
 ## Arbetsflöde för varje batch
 
@@ -110,13 +110,13 @@ Underlag, granskade filer, diffar, kvitton och efterkontroller finns i respektiv
 | Translator `main` (`server.yml`, `client.yml`) | 100% översatt / 20% godkänt; 40/40 fraser. Samtliga strängar granskade; 24 nya förslag, 5 lokala Crowdin-förslag uppdaterade. QA: 34 passerade, 6 flaggor. Den svenska termen är `insticksmodul`. | `reviews/translator-server-main/2026-11-29/`, `reviews/translator-client-main/2026-11-29/` |
 
 
-## Senaste granskningen: Discourse Core release — batch 108
+## Senaste granskningen: Discourse Core release — batch 109
 
 | Komponent | Utgångsstatus | Granskade rader | Nya förslag | Rättelser | Validering | Slutstatus |
 |---|---|---:|---:|---:|---|---|
-| Core `release` (AI-inställningar och sammanfattningar, fil 2371) | 14 364/21 503 fraser; 6 339 godkända; QA 802 misslyckade | 32 | 31 | 0 | `msgfmt`, `l10n-lint`, `svlang`, Hunspell-sv, Crowdin QA, TM och format-/platshållarkontroller | 14 395/21 503 fraser, 89 100/145 569 ord; 6 339 godkända; QA 803 misslyckade, 13 606 passerade. Alla 33 textformer återlästa. |
+| Core `release` (AI-autentiseringsuppgifter och sök, fil 2371) | 14 395/21 503 fraser; 6 339 godkända; QA 803 misslyckade | 32 | 23 | 0 | `msgfmt`, `l10n-lint`, `svlang`, Hunspell-sv, Crowdin QA, TM och format-/platshållarkontroller | 14 418/21 503 fraser, 89 205/145 569 ord; 6 339 godkända; QA 805 misslyckade, 13 627 passerade. Alla 23 förslag återlästa. |
 
-Underlag: [batchrapport](reviews/discourse-release/2026-11-30/batch-108-review-notes.md) och [API-/valideringsartefakter](reviews/discourse-release/2026-11-30/).
+Underlag: [batchrapport](reviews/discourse-release/2026-11-30/batch-109-review-notes.md) och [API-/valideringsartefakter](reviews/discourse-release/2026-11-30/).
 
 ## Senaste granskningen: Perspective API
 
