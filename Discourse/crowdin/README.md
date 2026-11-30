@@ -6,7 +6,7 @@ Granska samtliga 93 Discourse Crowdin-projekt och alla 94 aktiva grenar som finn
 
 ## Aktuell API-inventering (2026-11-30)
 
-Crowdin API inventerade 93 projekt och 94 grenar; alla 94 har svenska aktiverat. Inventeringen visade först 6 972 öppna fraser; efter batch 120 återstår 6 753: 6 751 i Core `release`, 1 i `follow` och 1 i `salesforce`. Övriga grenar visar inga oöversatta fraser. Både råa projektsnapshots och sammanfattad progress finns i `inventory.json`, `component-status.csv` och `original/project-snapshots.json`. Status mäter Crowdins `translated` och `approved` separat; en maskinöversättning eller tidigare förslag räknas inte som färdiggranskad text. Senast genomförda Core `release`-batchar: [114](reviews/discourse-release/2026-11-30/batch-114-report.md), [115](reviews/discourse-release/2026-11-30/batch-115-report.md) och [116](reviews/discourse-release/2026-11-30/batch-116-report.md) och [117](reviews/discourse-release/2026-11-30/batch-117-report.md) och [118](reviews/discourse-release/2026-11-30/batch-118-report.md) och [119](reviews/discourse-release/2026-11-30/batch-119-report.md) och [120](reviews/discourse-release/2026-11-30/batch-120-report.md); batch 120 granskade 32 strängar och verifierade 48 pluralformer via API.
+Crowdin API inventerade 93 projekt och 94 grenar; alla 94 har svenska aktiverat. Inventeringen visade först 6 972 öppna fraser; efter batch 121 återstår 6 721: 6 719 i Core `release`, 1 i `follow` och 1 i `salesforce`. Övriga grenar visar inga oöversatta fraser. Både råa projektsnapshots och sammanfattad progress finns i `inventory.json`, `component-status.csv` och `original/project-snapshots.json`. Status mäter Crowdins `translated` och `approved` separat; en maskinöversättning eller tidigare förslag räknas inte som färdiggranskad text. Senast genomförda Core `release`-batchar: [114](reviews/discourse-release/2026-11-30/batch-114-report.md), [115](reviews/discourse-release/2026-11-30/batch-115-report.md) och [116](reviews/discourse-release/2026-11-30/batch-116-report.md) och [117](reviews/discourse-release/2026-11-30/batch-117-report.md) och [118](reviews/discourse-release/2026-11-30/batch-118-report.md) och [119](reviews/discourse-release/2026-11-30/batch-119-report.md) och [120](reviews/discourse-release/2026-11-30/batch-120-report.md) samt [121](reviews/discourse-release/2026-11-30/batch-121-report.md); batch 121 granskade och verifierade 32 nya förslag via API.
 
 ## Arbetsflöde för varje batch
 
@@ -41,7 +41,7 @@ Projekt-, gren- och filinventeringen finns i `inventory.json`, `component-status
 
 | Projekt/gren | Översatt | Godkänt | Ord: översatta/godkända av totalt | Strängar: översatta av totalt | QA-fel |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Discourse Core `release` | 59% | 30% | 86 902 / 44 383 av 145 569 | 13 975 / 21 503 | 736 |
+| Discourse Core `release` | 62% | 30% | 91 144 / 44 383 av 145 569 | 14 784 / 21 503 | 873 |
 | Discourse Core `latest` | 100% | 0% | 2 902 / 0 av 2 902 | 417 / 417 | 20 |
 | Follow `main` | 99% | 95% | 383 / 368 av 385 | 57 / 58 | 0 |
 | Salesforce `main` | 89% | 1% | 3 405 / 59 av 3 407 | 490 / 491 | 116 |
@@ -114,7 +114,7 @@ Underlag, granskade filer, diffar, kvitton och efterkontroller finns i respektiv
 
 | Komponent | Utgångsstatus | Granskade rader | Nya förslag | Rättelser | Validering | Slutstatus |
 |---|---|---:|---:|---:|---|---|
-| Core `release` (kärnsampling och agentexempel, fil 2371) | 14 505/21 503 fraser; 6 339 godkända; QA 812 misslyckade | 32 | 28 | 1 rättelse | `msgfmt`, `l10n-lint`, `svlang`, Hunspell-sv, Crowdin QA, TM och format-/platshållarkontroller | 14 533/21 503 fraser, 89 946/145 569 ord; 6 339 godkända; QA 818 misslyckade, 13 729 passerade. Alla 29 förslag återlästa. |
+| Core `release` (kärnsampling och agentexempel, fil 2371) | 14 752/21 503 fraser; 6 339 godkända; QA 870 misslyckade | 32 | 32 | 0 | `msgfmt`, `l10n-lint`, `svlang`, Hunspell-sv, Crowdin QA, TM och format-/platshållarkontroller | 14 784/21 503 fraser, 91 144/145 569 ord; 6 339 godkända; QA 873 misslyckade, 13 925 passerade. Alla 32 förslag återlästa. |
 
 Underlag: [batchrapport](reviews/discourse-release/2026-11-30/batch-113-review-notes.md) och [API-/valideringsartefakter](reviews/discourse-release/2026-11-30/).
 
