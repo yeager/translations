@@ -1515,3 +1515,11 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 124: 15638–15757
 
 120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 103 direkta källmatchningar, 11 referenser och 6 historiska rader utan aktiv källväg (samtliga sex redan rapporterade). De 114 aktiva raderna är nygranskade. Alla 23 referenser matchar sina 9 ägare. 27 ändringar sparades och API-lästes tillbaka. Platshållare 120/120, tomma 0, pluraler 0. `svlang`-skrivregler utan fynd; naturlighet 10,0/10 för de ändrade texterna. Hunspell-SV kompletterades med fem fackord/böjningsformer; regressionsordlistan har noll saknade ord i båda lexikonen; commit `1f78017`. TMX-validering genomförs nedan. Se `2026-11-30-reviewed-core-gap-0125-position-15638-15757.md` och underlagen.
+
+### Batch 124: 15758–15877
+
+120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 103 direkta källmatchningar, 11 referenser och 6 historiska rader utan aktiv källväg (samtliga sex redan rapporterade). De 114 aktiva raderna är nygranskade. Alla 23 referenser matchar sina 9 ägare. 32 ändringar sparades och API-lästes tillbaka. Platshållare 120/120, tomma 0, pluraler 0. `svlang`-skrivregler utan fynd; naturlighet 10,0/10 för de ändrade texterna. Hunspell-SV kompletterades med fem fackord/böjningsformer; regressionsordlistan har noll saknade ord i båda lexikonen; commit `1f78017`. TMX-validering genomförs nedan. Se `2026-11-30-reviewed-core-gap-0126-position-15758-15877.md` och underlagen.
+
+### Batch 126: 15758–15877
+
+120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 77 direkta källmatchningar och 43 referenser; inga rader saknar aktiv källväg. 103 poster nygranskades, 17 hade tidigare rapporterats. 32 ändringar sparades och API-lästes tillbaka. Alla 43 referenser matchar sina 34 ägare. Platshållare 120/120, tomma 0, pluraler 0. `svlang` utan skrivregelfynd; naturlighet 9,96/10. Hunspell fick granskade ZHA/Z-Wave-termer; dess 20 tester passerar och båda regressionsordlistorna är rena. TMX-validerad: 55 564 poster (+112). Nästa position: 15878.
