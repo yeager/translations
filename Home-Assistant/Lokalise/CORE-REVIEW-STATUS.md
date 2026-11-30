@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 192 (position 23 558–23 677)
+
+120 positioner granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 92 källmatchningar, 26 referenser och 2 tidigare rapporterade saknade källvägar. 35 ändringar sparades/återlästes; 57 direktmatchade värden verifierades oförändrade. Alla 26 referenser matchade live; tomma mål, pluralposter och platshållaravvikelser: 0. Reviewed-flaggan lämnades orörd på grund av kontobehörighet (`review: 0`), bekräftad av användaren. TMX: 62,412 enheter, SHA-256 `076bee3adfd6b2e3e74f4fcdc76dc770e45674aafa5b1006db563dffe8a4d92e`. Nästa position 23,678; 54,177 återstår. Se `2026-11-30-reviewed-core-gap-0192-position-23558-23677-report.md`.
+
 ## 2026-11-30 – batch 191 (position 23 438–23 557)
 
 120 positioner granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 74 källmatchningar, 23 referenser och 23 tidigare rapporterade saknade källvägar. 16 ändringar sparades/återlästes; 58 direkta värden verifierades oförändrade. Alla 23 referenser matchade live; tomma mål, pluralposter och platshållaravvikelser: 0. Reviewed-flaggan är blockerad av kontots behörighet (`review: 0`), bekräftad av användaren. TMX: 62,294 enheter, SHA-256 `1e27ee2dc007580226295954afb9d6fd65a7135acc630ff55d494dfbd6640116`. Nästa position 23,558; 54,297 återstår. Se `2026-11-30-reviewed-core-gap-0191-position-23438-23557.md`.
