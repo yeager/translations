@@ -110,13 +110,13 @@ Underlag, granskade filer, diffar, kvitton och efterkontroller finns i respektiv
 | Translator `main` (`server.yml`, `client.yml`) | 100% översatt / 20% godkänt; 40/40 fraser. Samtliga strängar granskade; 24 nya förslag, 5 lokala Crowdin-förslag uppdaterade. QA: 34 passerade, 6 flaggor. Den svenska termen är `insticksmodul`. | `reviews/translator-server-main/2026-11-29/`, `reviews/translator-client-main/2026-11-29/` |
 
 
-## Senaste granskningen: Discourse Core release — batch 090
+## Senaste granskningen: Discourse Core release — batch 091
 
 | Komponent/gren | Startstatus | Granskat | Nya förslag | Rättelser | Validering | Slutstatus / blockerare |
 |---|---|---:|---:|---:|---|---|
-| Core `release` (bloggredigeringens inställningar) | 13 844/21 503 översatta; 6 339 godkända; QA 727 misslyckade | 32 strängar / 32 former | 32 nya förslag | 0 | `msgfmt`, `l10n-lint` med glossary, `svlang`, svensk Hunspell, Crowdin QA samt identifierar-, platshållar- och formatkontroller. | 13 876/21 503 översatta; 6 339 godkända; QA 727 misslyckade. Alla 32 återlästa; QA-förkontrollen gav inga flaggor. Tre manuellt granskade TM-träffar användes. Se [batchrapport](reviews/discourse-release/2026-11-30/batch-090-review-notes.md). |
+| Core `release` (blogginställningar) | 13 876/21 503 översatta; 6 339 godkända; QA 727 misslyckade | 4 strängar / 4 former | 4 nya förslag | 0 | `msgfmt`, `l10n-lint` med glossary, `svlang`, svensk Hunspell, Crowdin QA samt identifierar-, platshållar- och formatkontroller. | 13 880/21 503 översatta; 6 339 godkända; QA 727 misslyckade. Alla fyra återlästa; QA-förkontrollen gav inga flaggor. Se [batchrapport](reviews/discourse-release/2026-11-30/batch-091-review-notes.md). |
 
-Underlag: `reviews/discourse-release/2026-11-30/batch-090-review-notes.md`.
+Underlag: `reviews/discourse-release/2026-11-30/batch-091-review-notes.md`.
 
 ## Senaste granskningen: Perspective API
 
