@@ -6,6 +6,12 @@ Senast uppdaterad: 2026-11-30. För aktuell verifierad täckning, behörighetshi
 
 Senast uppdaterad: 2026-11-29
 
+## Pågående radgranskning i Lokalise
+
+### Batch 174: 21398–21517
+
+120 rader granskades mot Home Assistant Core `e43044911650f7fb5e25d9b1a54a701264b8f14f`: 108 direkta källmatchningar, 8 referenser (8/8 ägarmål verifierade) och 4 tidigare rapporterade nycklar utan aktiv källväg. 30 rättelser sparades och API-återlästes; 78 direkta mål behölls. Aktiva tomma mål 0, platshållarmismatchar 0, pluraler 0 och källdrifter 0. `svlang` utan skrivregelfynd; Hunspell kompletterades med `Elmax` och `KD101`, 21/21 tester passerade. Kanonisk TMX validerar med 60 627 enheter (59 444 Lokalise-ID:n). `is_reviewed` nekas fortsatt av API (HTTP 403). Nästa position: 21518. Rapport och JSON-underlag finns i `2026-11-30-reviewed-core-gap-0174-position-21398-21517.*`.
+
 ## Aktuellt läge
 
 Senaste verifiering mot upstream d196f8e1c81f381e13aff5c16173a065e4d63d8a: effektiv täckning **68 568/68 569**. Kanonisk HA Core-TMX validerar med **47 485 poster** (47 252 Lokalise-ID:n, 233 historiska poster). 68 366 nycklar matchar exakt; 198 sparade par har extra terminalt kolon i Lokalise; fyra källblad täcks via options-, plural- eller referensnycklar; en LaMetric-nyckel saknas. Tre råa källdrifter är endast newline-serialisering (normaliserat 0 semantiska drift); 32 tomma/inaktuella poster är container-/arkivmetadata. Rollen saknar Manage keys. Full avstämning: Home-Assistant/Lokalise/2026-11-29-current-core-source-key-coverage.md.
