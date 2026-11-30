@@ -1,6 +1,6 @@
 # Home Assistant Core – granskningsstatus
 
-Senast uppdaterad: 2026-11-30. Senaste radgranskning: batch 175 (Lokalise-positioner 21 518–21 637); nästa position 21 638. Aktuell batchrapport finns i `Lokalise/2026-11-30-reviewed-core-gap-0175-position-21518-21637.md`. För aktuell verifierad täckning, behörighetshinder och historik, se [`Lokalise/CORE-REVIEW-STATUS.md`](Lokalise/CORE-REVIEW-STATUS.md).
+Senast uppdaterad: 2026-11-30. Senaste radgranskning: batch 176 (Lokalise-positioner 21 638–21 757); nästa position 21 758. Aktuell batchrapport finns i `Lokalise/2026-11-30-reviewed-core-gap-0176-position-21638-21757.md`. För aktuell verifierad täckning, behörighetshinder och historik, se [`Lokalise/CORE-REVIEW-STATUS.md`](Lokalise/CORE-REVIEW-STATUS.md).
 
 Senast uppdaterad: 2026-11-30. För aktuell verifierad täckning, behörighetshinder och granskningsstatus, se [`Lokalise/CORE-REVIEW-STATUS.md`](Lokalise/CORE-REVIEW-STATUS.md).
 
