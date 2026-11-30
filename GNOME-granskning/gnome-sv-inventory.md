@@ -1,14 +1,23 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Hämtad 2026-11-30 20:39 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Hämtad 2026-11-30 20:43 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md).
 
-- Kataloger: 577
+- Kataloger totalt: 577
 - Kataloger med öppna poster enligt GNOME-statistiken: 116
+- Granskade kataloger: 407
+- Helt klara och inskickade: 193
+- Helt klara utan ändringar: 17
+- Granskade och klara i inskickningskö: 61
+- Kompletta men blockerade för inskickning: 7
+- Granskade kataloger med ändringar: 365
+- Ändrade strängar i aktuella kataloggranskningar: 22,507
 - Kataloger som behöver arbete lokalt: 299
-- Oöversatta strängar: 19,951
+- Strängar totalt: 229,503
+- Översatta strängar: 206,015
 - Fuzzy-strängar: 3,537
+- Oöversatta strängar: 19,951
 
 Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik; vid en nylig inskickning används den senaste POT-matchade sammanslagna filens siffror om statistik-API:t är cachat. Då dokumenteras den inaktuella API-statistiken i noteringen. Äldre inskickningar som inte täcker aktuell POT märks **Tidigare inskickad · aktuell katalog behöver arbete**. Kompletta filer som inte kan skickas in på grund av en extern spärr listas separat. **Klar lokalt** visar `X` endast när filen är komplett och fuzzy-fri mot aktuell katalog. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen; nolländringsinskickningar utan filändringar arkiveras inte.
 
