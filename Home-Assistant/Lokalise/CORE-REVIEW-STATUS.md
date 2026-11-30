@@ -1948,3 +1948,11 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 - Kanonisk TMX validerad med 63 090 enheter, SHA-256 `981f61fe08cb11b3dfded6c70df7b3af2e9ce1e387a953e08b40977b91576695`.
 - Nästa råindexposition: 29 438. Råindexpositioner är inte kvar-räkning.
 - Rapport/underlag till `yeager/translations`; enbart TMX till `yeager/swedish-tm`.
+
+## 2026-11-30 – batch 0241
+
+- Granskade Lokalise-råindexpositionerna 29 438–29 557: 70 direkta strängar, 20 referenser verifierade mot 17 unika ägare och 30 äldre nycklar vars källväg saknas i aktuell Core.
+- 3 korrigeringar sparades och verifierades med API-läsning tillbaka. Inga tomma mål, pluralformer eller platshållaravvikelser.
+- Kanonisk TMX validerad med 63 172 enheter, SHA-256 `d3cb625d646b916c9b64f072c7583f7333b2c790bbfcb9e5a4acaf369c819f38`.
+- Nästa råindexposition: 29 558. Råindexpositioner är inte kvar-räkning.
+- Rapport/underlag till `yeager/translations`; enbart TMX till `yeager/swedish-tm`.
