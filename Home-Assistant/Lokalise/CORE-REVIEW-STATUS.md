@@ -1543,3 +1543,7 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 131: 16238–16357
 
 120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 86 aktiva källmatchningar, 17 aliasreferenser och 17 tidigare rapporterade poster utan aktiv källväg. Alla alias matchar. 29 ändringar sparades och API-lästes tillbaka; tomma 0, pluraler 0, platshållarmismatch 0. `svlang` utan skrivregelfynd. Hunspell fick `anjon`/`anjoner` och `batterilås`/`batterilåset`; 20/20 tester passerar, commit `63f52af`. TMX validerad: 56 019 poster (109 nya, 11 ersatta). Tuya-termer med enhetsberoende betydelse är markerade för uppföljning. Nästa position 16358. Se `2026-11-30-reviewed-core-gap-0131-position-16238-16357.md` och underlagen.
+
+### Batch 132: 16358–16477
+
+120 Lokalise-poster granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 106 källmatchningar, 6 aliasreferenser och 8 tidigare rapporterade nycklar utan aktiv källväg. Alla alias matchar ägare. 42 ändringar sparades och API-lästes tillbaka. Tomma 0, pluralposter 0, platshållarmismatch 0. `svlang` utan skrivregelfynd. Hunspell fick granskade Core-termer för CoIoT, ECM, EV, IntelliFire, Subaru och Tolo; 20/20 tester passerar, commit `201a276`. TMX validerad: 56 127 poster (108 nya, 12 ersatta). Nästa position 16478. Se `2026-11-30-reviewed-core-gap-0132-position-16358-16477.md` och underlagen.
