@@ -2006,3 +2006,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ## 2026-12-01 – batch 0252 (position 30 758–30 877)
 
 120 poster radgranskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 86 direkta källmatchningar, 25 referenser och 9 tidigare dokumenterade nycklar utan aktiv källnod. 39 korrigeringar sparade och API-lästes tillbaka. Alla 25 referenskanter matchade; tomma värden, pluralposter och platshållarmismatchar: 0. `svlang` stickprov 10/10; Hunspell expanded inga Tesla-ord flaggade; inga verktygsordlistor ändrade. Osäkra Tesla Fleet-energinyanser och Enphase `fixtures` dokumenterade i rapporten. TMX: 64256 poster, SHA-256 `27e2f130667eefce299491cf4cb1afa235d5a2edb43c903602e71f13dfa94cff`. Nästa råindexposition: **30878**; ingen kvar-räkning anges. Rapport och fullständiga spår finns i `Home-Assistant/Lokalise`.
+
+
+## 2026-12-01 – batch 0253 (position 30 878–30 997)
+
+120 poster API-hämtade. 99 radgranskade i batchen 30 857–30 976 den 25 nov.; källorna stämde, och fem ändrade svenska mål granskades igen och godkändes. 21 nytillkomna nycklar radgranskades. 3 korrigeringar sparade och API-lästes tillbaka. 89 direkta källsträngar, 25 referenser utan mismatch och 6 historiska nycklar utan aktiv källnod; tomma/plural/platshållarmismatchar: 0. `svlang` 10/10 i stickprov; Hunspell flaggade endast MCP/SSE/admin. TMX 64256 poster, SHA-256 `8e97ed6fb7f2ae3e1ac31a90c4b235894ce3f031494bc86dc8830616ef802514`. Nästa råindexposition: **30998**, ingen kvar-räkning anges. Se batchrapport och underlag i `Home-Assistant/Lokalise`.
