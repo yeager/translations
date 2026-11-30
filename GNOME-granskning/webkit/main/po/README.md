@@ -12,16 +12,6 @@
 - Slutlig lokal status: 517 översatta, 0 fuzzy, 0 oöversatta.
 
 
-## Terminologirättelse 2026-11-29 — po
+## Upstream status check — 2026-11-29
 
-- Aktuell POT: 517 meddelanden (SHA-256 9033eb72b62067662b616937ec92775791a5b55065e6482630c775282228e4d0).
-- GNOME-statistik: 516/1/0 (översatta/fuzzy/oöversatta).
-- 1 befintliga poster ändrade; *plugin/plug-in* översätts med **insticksmodul**. Källidentifierare, kod, filnamn och länkmål lämnades oförändrade.
-- Lokal täckning: 517/517 poster finns; 0 fuzzy, 0 verkligt tomma, 0 saknade. 0 källmarkerade poster är avsiktligt tomma.
-- 2 PO-poster skiljer sig från originalet; 2 texter skiljer sig från aktuell API-fil. Ingen inskickning gjord.
-- Upstreamreservation/aktivitet: Ingen extern reservation noterad.
-
-## Terminologirättelse 2026-11-29 — sv
-
-- 1 befintlig översättning ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
-- Sammanlagt 2 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.
+Fetched the current POT and activity page again. The archived reviewed PO is semantically identical to action 1581386 and matches the current 517-string POT; action 1581386 is dated 2026-11-23 and has the comment “Granskad och klar”. Current activity merge is 517/0/0. The public statistics API still reports 516/1/0, so the report uses the verified merged-file counts. The earlier line review is less than 14 days old; no strings were re-reviewed.

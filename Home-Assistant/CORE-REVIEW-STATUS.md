@@ -1,6 +1,6 @@
 # Home Assistant Core – granskningsstatus
 
-Senast uppdaterad: 2026-11-29. För aktuell verifierad täckning, behörighetshinder och granskningsstatus, se [`Lokalise/CORE-REVIEW-STATUS.md`](Lokalise/CORE-REVIEW-STATUS.md).
+Senast uppdaterad: 2026-11-30. För aktuell verifierad täckning, behörighetshinder och granskningsstatus, se [`Lokalise/CORE-REVIEW-STATUS.md`](Lokalise/CORE-REVIEW-STATUS.md).
 
 # Home Assistant Core – aktuell granskningsstatus
 

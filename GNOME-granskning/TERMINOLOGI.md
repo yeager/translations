@@ -776,6 +776,10 @@ argumentet betyder i just det programmet.
 | Engelska | Rekommenderad svenska | Anmärkning |
 |---|---|---|
 | codec | kodek | Följ etablerad svensk teknisk term. |
+| codecs | kodekar | Plural av *kodek*; böj efter meningen vid bestämd form. |
+| codec plugin(s) | insticksmodul(er) för kodek/kodekar | Använd *insticksmodul* för *plugin* och böj *kodek* efter meningen; undvik hopskrivningen *kodekinstick*. |
+| addon codecs | tilläggskodekar | Skriv sammansättningen på svenska, inte *kodek-tillägg*. |
+| Codecs page | Sida om kodekar | GNOME Software-sidnamn. |
 | video codec / audio codec / subtitle codec | videokodek / ljudkodek / undertextkodek | Skriv isär som svenska sammansättningar. |
 | decoder / encoder | avkodare / kodare | Komponentnamn, inte verb. |
 | performer | artist | Musikmetadata. |

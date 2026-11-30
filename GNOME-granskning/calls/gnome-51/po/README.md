@@ -27,8 +27,3 @@
 - `validation.json`, `l10n-lint.json`, `hunspell-unknown.txt`: valideringsunderlag.
 
 Ingen fil har skickats in till GNOME.
-
-## Terminologirättelse 2026-11-29 — sv
-
-- 2 befintliga översättningar ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
-- Sammanlagt 5 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.
