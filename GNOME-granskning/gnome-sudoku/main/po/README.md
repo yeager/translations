@@ -10,4 +10,6 @@ Hela katalogen är radgranskad. En instruktion, en sökfras och ett importfelmed
 Daniel Nylander `<gnome@danielnylander.se>`.
 
 `msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. `l10n-lint` ger 0 fel och 0 varningar; informationsnotiser gäller avsiktliga acceleratortangenter. Platshållar- och acceleratorantal är bevarade, nordiska acceleratorer saknas. `hunspell-sv` körd; egennamn, Sudoku-termer, källidentifieraren `true` och fragment från acceleratorunderstrykningar bedömda. `sv-gnome.tmx` innehöll redan de korrekta kandidatanteckningsparen, så TM behövde inte ändras. Ingen GNOME-inskickning har gjorts ännu.
+eller varningar. `l10n-lint` ger 0 fel och 0 varningar; informationsnotiser gäller avsiktliga acceleratortangenter. Platshållar- och acceleratorantal är bevarade, nordiska acceleratorer saknas. `hunspell-sv` körd; egennamn, Sudoku-termer, källidentifieraren `true` och fragment från acceleratorunderstrykningar bedömda. `sv-gnome.tmx` innehöll redan de korrekta kandidatanteckningsparen, så TM behövde inte ändras. ## Inskickning
+
+Den uppdaterade granskade PO-filen skickades via Damned Lies API 2026-11-30 kl. 14:19 UTC med kommentaren **Granskad och klar**. Aktivitet [1582694](https://l10n.gnome.org/vertimus/action/1582694/qcheck/) bekräftar sammanslagning till 140/0/0. Den inskickade filen och sammanslagna PO-filen matchar granskningen för alla 135 aktiva nycklar, inklusive pluralformer (0 skillnader). SHA-256 för sammanslagen PO: `de3a4f1f17983806c5994a6ea56206efadcac6382943ad0ebc3536a9b74510fc`.
