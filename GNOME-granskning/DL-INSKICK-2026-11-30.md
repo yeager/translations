@@ -5,10 +5,11 @@
 
 
 
-Uppladdade och verifierade kataloger i denna logg: **43**.
+Uppladdade och verifierade kataloger i denna logg: **44**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
+| gnome-power-manager | master | po | 4 | Senaste POT verifierad; uppladdning och ”Granskad och klar” syns i Damned Lies. Sammanslagen PO är 122/0/0 och matchar exakt; två korrekta l10n-lint-pluralvarningar dokumenterade. |
 | Solitaire | main | po | 4 | Senaste POT verifierad; uppladdning och ”Granskad och klar” syns i Damned Lies. Sammanslagen PO är 144/0/0 och matchar exakt. |
 | gnome-tetravex | master | po | 11 | Senaste POT verifierad; uppladdningen och kommentaren ”Granskad och klar” syns i Damned Lies. Den inskickade sammanslagna PO:n är 101/0/0 och matchar exakt. |
 | gnome-robots | main | po | 10 | Aktuell POT verifierad; åtgärd 1582798 med ”Granskad och klar”. Damned Lies visar 99/0/0 och sammanslagen PO matchar exakt. |

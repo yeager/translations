@@ -1,16 +1,9 @@
 # GNOME Power Manager — master/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/gnome-power-manager/master/po/sv/>
-- Käll-POT: `gnome-power-manager.master.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 122 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 122 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 4
+- Inskickad: 2026-11-30 med kommentaren ”Granskad och klar”
+- Senaste POT verifierad: 122 poster, 0 fuzzy, 0 oöversatta
+- Nya översättningar: 0; rättade befintliga översättningar: 4
+- Sammanslagen PO matchar samtliga 122 översättningar exakt.
 
-Hela katalogen är radgranskad. En oöversatt sträng, litiumterminologi och
-formuleringen för förfluten tid är rättade. `Last-Translator` är uppdaterad
-till Daniel Nylander `<gnome@danielnylander.se>`.
-
-`msgfmt --check` och `msgcmp --use-fuzzy` är godkända. l10n-lint har två
-korrekta svenska pluralvarningar: *tangentbord* och *mediaspelare* har
-samma form i singular och plural. Den svenska Hunspell-ordlistan saknas
-lokalt. Ingen GNOME-inskickning har gjorts enligt arbetsmålet.
+`msgfmt --check --check-format`, `msgcmp --use-fuzzy` och platshållar-/markup-kontroll godkända. l10n-lint rapporterar två dokumenterade svenska pluralundantag: ”tangentbord” och ”mediaspelare” har samma form i singular och plural. Hunspell-kontroll och tekniska sammansättningar redovisas i `hunspell-undantag-2026-11-30.md`.
