@@ -1097,3 +1097,24 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | enter key | Retur / returtangenten | I inställningsbeskrivningar: ”Anger om Retur skickar meddelandet”. |
 | unarchive | avarkivera | Åtgärd för att återföra en chatt från arkivet. |
 | emoji | emoji; plural emojier | Behåll formen *emoji* som singular. |
+
+
+## Gedit Hjälp
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| plugin | insticksmodul | Använd konsekvent; plural *insticksmoduler*. Undvik *plugin*. |
+| text editor | textredigerare | |
+| word processor | ordbehandlingsprogram | Skilj från textredigerare. |
+| file browser | filhanterare | I Gedit används filhanteraren i sidopanelen. |
+| File Browser Panel | Filhanterarpanel | Funktions- och modulnamn. |
+| tab group | flikgrupp | |
+| case (text) | skiftläge | Till exempel gemener och versaler. |
+| syntax highlighting | syntaxmarkering | |
+| escape sequence | escape-sekvens | |
+| backslash | omvänt snedstreck | Tecknet `\`. |
+| line break | radbrytning | |
+| newline | nyrad | |
+| modeline | lägesrad | Redigerarinställningar i en fils början eller slut. |
+| Shift key | Skift | Tangentnamn. |
+| Enter key | Retur | Tangentnamn. |
