@@ -5,10 +5,11 @@
 
 
 
-Uppladdade och verifierade kataloger i denna logg: **29**.
+Uppladdade och verifierade kataloger i denna logg: **30**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
+| bustle | main | po | 6 | Aktuell POT verifierad; uppladdning 1582781 med ”Granskad och klar”. Damned Lies visar 140/0/0 och sammanslagen PO matchar granskad fil exakt. |
 | simple-scan | master | po | 12 | API-uppladdning accepterad. Aktivitet 1582572 visar kommentaren ”Granskad och klar” och sammanslagen katalog 224/0/0. Uppladdad efter kontroll mot aktuell POT (SHA-256 `8ef42a66…`), `msgcmp` och `msgfmt --check`. Statistik-API:t visar ännu 220/1/3. |
 | decoder | master | po | 10 | API-uppladdning accepterad 10:28 UTC. Aktivitet 1582574 visar kommentaren ”Granskad och klar” och sammanslagen katalog 75/0/0. Aktuell POT kontrollerad direkt före uppladdningen (SHA-256 `4f472f72…`); `msgcmp` och `msgfmt --check --check-format` godkända. Statistik-API:t visar ännu 74/0/1. |
 | podcasts | main | po | 49 | Senaste POT hämtad 2026-11-30, 202 meddelanden (SHA-256 `053490a9…`); `msgcmp --use-fuzzy` och `msgfmt --check --check-format` godkända. Katalogen har 1 ny översättning och 48 rättade befintliga poster. Uppladdad via API med ”Granskad och klar”; aktivitet [1582620](https://l10n.gnome.org/vertimus/action/1582620/qcheck/) och sammanslagen PO verifierar 202/0/0 och matchar granskad fil. Statistik-API:t visar ännu 201/0/1. |
