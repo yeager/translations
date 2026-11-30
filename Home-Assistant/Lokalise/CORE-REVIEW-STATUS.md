@@ -6,10 +6,13 @@ Senast uppdaterad: 2026-11-30. För aktuell verifierad täckning, behörighetshi
 
 ## Pågående radgranskning i Lokalise
 
+### Batch 177: 21758–21877
+
+120 rader granskades mot Home Assistant Core `e43044911650f7fb5e25d9b1a54a701264b8f14f`: 77 direkta källmatchningar, 35 referenser (35/35 verifierade efter ändringar) och 8 tidigare rapporterade nycklar utan källväg. 35 mål korrigerades i slutläget: 34 API-sparningar/återläsningar och en automatisk referenssynkning. En kandidat för FYTA-fältet E-postadress återställdes till gemensamt referensvärde E-post. 77 mål behölls. Tomma mål 0, platshållarmismatchar 0, pluralposter 0. `svlang skrivregler` utan fynd; inga ordboksändringar. Kanonisk TMX validerar med 60 958 enheter (59 775 Lokalise-ID:n). Åtta källfrånvarande äldre nycklar dokumenteras separat och ingår inte i TMX. Nästa position: 21878. Rapport och JSON-underlag: `2026-11-30-reviewed-core-gap-0177-position-21758-21877.*`.
+
 ### Batch 176: 21638–21757
 
 120 rader granskades mot Home Assistant Core `e43044911650f7fb5e25d9b1a54a701264b8f14f`: 99 direkta källmatchningar och 21 referenser (21/21 liveägare verifierade före och efter sparning). Inga källfrånvarande, tomma eller plurala mål och inga platshållarmismatchar. 43 korrigerings-/aliasposter verifierades: 39 texter skrevs och API-lästes tillbaka; fyra Xiaomi-alias synkades automatiskt när ägarna uppdaterades. 77 mål behölls. `svlang skrivregler` och Hunspell hittade inga fel. APCUPSD-mätvärden kontrollerades mot apcaccess-dokumentationen. Kanonisk TMX validerar med 60 851 enheter (59 668 Lokalise-ID:n). Xiaomi `antilock` och en felaktig engelsk Xiaomi-händelsetext är markerade som osäkra. Nästa position: 21758. Se `2026-11-30-reviewed-core-gap-0176-position-21638-21757.*`.
-
 ### Batch 175: 21518–21637
 
 120 rader granskades mot Home Assistant Core `e43044911650f7fb5e25d9b1a54a701264b8f14f`: 87 direkta källmatchningar, 26 referenser (26/26 ägarmål verifierade) och 7 tidigare rapporterade nycklar utan aktuell källväg. 36 förbättringar sparades i Lokalise och API-lästes tillbaka. 77 aktuella mål behölls. Aktiva tomma mål 0, platshållarmismatchar 0, pluraler 0. `svlang skrivregler` utan fynd; inga ordlisteändringar behövdes. Kanonisk TMX validerar med 60 737 enheter (59 554 Lokalise-ID:n). Xiaomi BLE “Release antilock” kvarstår som termuppföljning. `is_reviewed`-flaggan kan inte sättas med API-rollen (HTTP 403 tidigare verifierat). Nästa position: 21638. Rapport och JSON-underlag finns i `2026-11-30-reviewed-core-gap-0175-position-21518-21637.*`.
