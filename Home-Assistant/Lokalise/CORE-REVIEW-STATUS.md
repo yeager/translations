@@ -2001,3 +2001,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 0251: 30638–30757
 
 120 Lokalise-poster granskades mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 85 direkta källmatchningar, 12 referensposter och 23 tidigare rapporterade nycklar utan aktiv källnod. Alla 12 referensalias matchar sina liveägare. 21 korrigeringar sparades och API-lästes tillbaka; tomma 0, pluralposter 0, platshållarmismatchar 0. `svlang` naturlighetskontroll gav 10/10 för normala prosaförslag; Hunspell-anropet misslyckades på felaktig dictionary-sökväg och markeras som ej verifierat, inga ordlistor ändrade. Osäker Teslemetry-signal `emergency_lane_departure_avoidance` behöver fordonskällekontroll. TMX validerad: 64167 poster, SHA-256 `b79cb9c2a51db60d93621acd84ecb95fdfba732123db2fbb436b65333874ad71`. Nästa råindexposition: **30758**; råindex är inte kvar-räkning. Rapport och fullständiga nyckelspår sparade i translations.
+
+
+## 2026-12-01 – batch 0252 (position 30 758–30 877)
+
+120 poster radgranskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 86 direkta källmatchningar, 25 referenser och 9 tidigare dokumenterade nycklar utan aktiv källnod. 39 korrigeringar sparade och API-lästes tillbaka. Alla 25 referenskanter matchade; tomma värden, pluralposter och platshållarmismatchar: 0. `svlang` stickprov 10/10; Hunspell expanded inga Tesla-ord flaggade; inga verktygsordlistor ändrade. Osäkra Tesla Fleet-energinyanser och Enphase `fixtures` dokumenterade i rapporten. TMX: 64256 poster, SHA-256 `27e2f130667eefce299491cf4cb1afa235d5a2edb43c903602e71f13dfa94cff`. Nästa råindexposition: **30878**; ingen kvar-räkning anges. Rapport och fullständiga spår finns i `Home-Assistant/Lokalise`.
