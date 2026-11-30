@@ -1523,3 +1523,11 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 126: 15758–15877
 
 120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 77 direkta källmatchningar och 43 referenser; inga rader saknar aktiv källväg. 103 poster nygranskades, 17 hade tidigare rapporterats. 32 ändringar sparades och API-lästes tillbaka. Alla 43 referenser matchar sina 34 ägare. Platshållare 120/120, tomma 0, pluraler 0. `svlang` utan skrivregelfynd; naturlighet 9,96/10. Hunspell fick granskade ZHA/Z-Wave-termer; dess 20 tester passerar och båda regressionsordlistorna är rena. TMX-validerad: 55 564 poster (+112). Nästa position: 15878.
+
+### Batch 124: 15878–15997
+
+120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 103 direkta källmatchningar, 11 referenser och 6 historiska rader utan aktiv källväg (samtliga sex redan rapporterade). De 114 aktiva raderna är nygranskade. Alla 23 referenser matchar sina 9 ägare. 26 ändringar sparades och API-lästes tillbaka. Platshållare 120/120, tomma 0, pluraler 0. `svlang`-skrivregler utan fynd; naturlighet 10,0/10 för de ändrade texterna. Hunspell-SV kompletterades med fem fackord/böjningsformer; regressionsordlistan har noll saknade ord i båda lexikonen; commit `1f78017`. TMX-validering genomförs nedan. Se `2026-11-30-reviewed-core-gap-0127-position-15878-15997.md` och underlagen.
+
+### Batch 127: 15878–15997
+
+120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 106 direkta källmatchningar, 11 referenser och 3 historiska rader utan aktiv källväg (samtliga redan rapporterade). 117 aktiva rader: 101 nygranskade och 16 tidigare rapporterade. 26 ändringar sparades och API-lästes tillbaka. Alla 11 referenser matchar sina 11 ägare. Platshållare 120/120, tomma 0, pluraler 0. `svlang` utan skrivregelfynd; naturlighet 10,0/10. Hunspell fick `Loudness-korrigering` och `Pekkontroller`; 20 tester passerar, båda regressionlistorna är rena. TMX validerad: 55 682 poster (+118). Nästa position: 15998.
