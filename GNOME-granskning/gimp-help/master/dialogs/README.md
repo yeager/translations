@@ -4,11 +4,11 @@
 
 - Senaste POT: 3 407 poster, SHA-256 `b0815a6c…`; granskad arbetsfil matchar POT och har 3 407 översatta, 0 fuzzy och 0 oöversatta poster. Originalfilen är svensk upstream-katalog, hämtad 2026-11-29 (271 översatta, 834 fuzzy, 2 302 oöversatta).
 - Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta; statistiken är oförändrad sedan kontrollen.
-- 2 864 av 3 172 översättningsbara poster har radgranskningsunderlag. Batch 147–149 och 151–194 har granskat 940 poster; 141 befintliga svenska texter har rättats och inga nya översättningar har lagts till. 308 poster återstår att radgranska.
+- Uniknyckelkontroll mot senaste POT: 2 421 av 3 170 översättningsbara texter är radgranskade; 749 återstår. Räknat per unikt msgid från 151 granskade batchkataloger; bildmetadata och två `no-wrap`-kodposter är uteslutna. Tidigare sammanräkning räknade batchposter som unika och är ersatt av denna kontroll. 142 befintliga texter har rättats enligt batcharnas ändringsloggar.
 - Batch 160 rättade “Glossary entry” till “ordlisteposten”; batch 161 rättade “Paths Dialog” till “Dialogrutan Banor”. Batch 164–184 harmoniserade färgscheman, dialognamn, ikoninställningar, namnlist, uppdateringssökning, ångringshistorik och verktygsförinställningar.
 - l10n-lint: batch 164 har en dokumenterad DocBook-informationsnotis; batch 166 har en varning för bokstavlig Ctrl+1-9-notation inne i `<keycap>`; batch 167 har 0 fel och 0 varningar. Batch 168 har 0 l10n-lint-fel/varningar; en gränsteckeninfo och Hunspell-flaggan Mappinställningar dokumenteras. Batchens markup och platshållare matchar.
 - `ikontema` har lagts till i hunspell-sv och testas i båda ordlistorna. Övriga godtagna Hunspell-flaggor dokumenteras i respektive batch.
-- Ingen inskickning till GNOME har gjorts. Batchbevis finns i respektive batchmapp, senast `batch-194/`.
+- Ingen inskickning till GNOME har gjorts. Batchbevis finns i respektive batchmapp, senast `batch-198/`.
 
 ## Tidigare kataloggranskning
 
@@ -144,8 +144,18 @@ Två befintliga poster använder nu **Fyll** som verktygsnamn och **fyllnadsverk
 
 ## Batch 196 — 2026-11-30
 
-20 XPM, XMC, XBM, WebP och TIM-strängar granskades mot senaste POT och upstream-master. Alla befintliga översättningar är korrekta; 0 ändringar. Batch-l10n-lint, `msgcmp`, `msgfmt --check --check-format` och markup-/radbrytningskontroller passerar. Full katalog har 0 lintfel och 7 tidigare dokumenterade varningar. Hunspell-undantag dokumenterade. 2 844/3 172 poster radgranskade; 328 återstår. Ingen inskickning.
+20 XPM, XMC, XBM, WebP och TIM-strängar granskades mot senaste POT och upstream-master. Alla befintliga översättningar är korrekta; 0 ändringar. Batch-l10n-lint, `msgcmp`, `msgfmt --check --check-format` och markup-/radbrytningskontroller passerar. Full katalog har 0 lintfel och 7 tidigare dokumenterade varningar. Hunspell-undantag dokumenterade. 2 381/3 170 unika texter radgranskade; 789 återstår vid slutet av batch 196. Ingen inskickning.
 
 ## Batch 197 — 2026-11-30
 
-20 koordinat-, TIFF- och TGA-strängar granskades mot senaste POT och upstream-källor. En befintlig mening rättades för idiomatik; 0 nya översättningar. Batch-l10n-lint, `msgcmp`, `msgfmt --check --check-format` och markup-/radbrytningskontroller passerar. Full katalog: 0 lintfel och 7 tidigare dokumenterade varningar. Hunspell-undantag dokumenterade. 2 864/3 172 poster granskade; 308 återstår. Ingen inskickning.
+20 koordinat-, TIFF- och TGA-strängar granskades mot senaste POT och upstream-källor. En befintlig mening rättades för idiomatik; 0 nya översättningar. Batch-l10n-lint, `msgcmp`, `msgfmt --check --check-format` och markup-/radbrytningskontroller passerar. Full katalog: 0 lintfel och 7 tidigare dokumenterade varningar. Hunspell-undantag dokumenterade. 2 421/3 170 unika texter granskade; 749 återstår enligt coverage-audit 2026-11-30. Ingen inskickning.
+
+
+## Korrigerad täckningsräkning — 2026-11-30
+
+Coverage räknas från unika `msgid` i senaste POT, med granskade nycklar hämtade ur 151 individuella batchkataloger. Dubbletter mellan batchar räknas en gång. Bildmetadata (`@@image:`) och de två `no-wrap`-poster som är kod/identifierare ingår inte i översättningsbara strängar. Resultat: 2 421 av 3 170 radgranskade; 749 återstår. Det tidigare värdet 2 864/3 172 summerade batchposter och överskattade täckningen. Bevis: `coverage-audit-2026-11-30.json` och `unreviewed-keys-2026-11-30.json`.
+
+
+## Batch 198 — 2026-11-30
+
+20 ogranskade fuzzy-strängar för SVG, Sun Raster, SGI, RGBE, råbild, QOI och Photoshop granskades mot aktuell upstream-källa. Alla svenska formuleringar var korrekta; 20 fuzzy-statusar verifierades och löstes lokalt, 0 textändringar. Batch-l10n-lint 0 fel/0 varningar; `msgcmp`, `msgfmt` och formatkontroller passerar. 2 421/3 170 unika översättningsbara texter granskade; 749 återstår. Ingen GNOME-inskickning.
