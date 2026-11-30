@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 181 (position 22 238–22 357)
+
+120 rows reviewed: 91 source matches, 23 live-validated references and six previously reported missing source paths. 22 changes saved/read back; no empty targets, plurals or placeholder mismatches. Canonical TMX: 61,329 unique units. SHA-256 `9271c750b10ecdf1d87e37e3a6bb20d03933f38f2140152f3655fa179b547979`. Next position 22,358; 55,493 positions remain. See `2026-11-30-reviewed-core-gap-0181-position-22238-22357.md`.
+
 ## 2026-11-30 – batch 180 (position 22 118–22 237)
 
 120 rows reviewed: 115 direct source matches, four live-validated references, one previously reported missing source path. Four changes saved/read back. No empty targets, plurals or placeholder mismatches. Canonical HA TMX: 61,216 unique units; validation passed. Next position 22,238; 55,613 index positions remain. Open follow-ups: Husqvarna `park_override` semantics and error suffixes `curr`/`dir`/`drive`. See `2026-11-30-reviewed-core-gap-0180-position-22118-22237.md`.

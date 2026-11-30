@@ -1,3 +1,7 @@
+# Home Assistant Core review status
+
+Latest completed batch: 181 (positions 22,238–22,357). Next: 22,358. 55,493 index positions remain. See `Lokalise/CORE-REVIEW-STATUS.md` and `Lokalise/2026-11-30-reviewed-core-gap-0181-position-22238-22357.md`.
+
 # Lokalise Core review status
 
 Latest completed batch: 180 (positions 22,118–22,237). Next position: 22,238. 55,613 positions remain in the current index. Four changes were saved and read back. See `Lokalise/CORE-REVIEW-STATUS.md` and `Lokalise/2026-11-30-reviewed-core-gap-0180-position-22118-22237.md`.
