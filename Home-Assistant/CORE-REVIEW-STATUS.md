@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 198 (position 24 278–24 397)
+
+120 positioner granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 92 källmatchningar, 25 live-verifierade referenslänkar och 3 historiska poster utan aktuell källväg. 39 korrigerade mål verifierades via Lokalise API; de inkluderar Roborock- och Statistics-strängar. 54 direktmatchade strängar granskades utan ändring. Alla 25 referenslänkar matchade sina mål live; tomma mål: 0, pluralposter: 0, platshållaravvikelser: 0. `svlang` och Hunspell godkände förslagen. Granskningsflaggor lämnades orörda eftersom kontot saknar review-behörighet. TMX: 63 089 enheter, SHA-256 `362b70fe3bc55a0b74f8f906240244249a0e9fac4d99c5b454b6c288f0199a1f`. Nästa position 24 398; 53 457 återstår. Se `2026-11-30-reviewed-core-gap-0198-position-24278-24397-report.md`.
+
 ## 2026-11-30 – batch 196 (position 24 038–24 157)
 
 120 positioner granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 77 källmatchningar, 34 referenser och 9 saknade källvägar (8 tidigare rapporterade). 28 ändringar sparades/återlästes; 52 direktmatchade värden verifierades oförändrade. Alla referenser matchade live; tomma mål: 0, pluralobjekt: 1 (one/other bevarade), platshållaravvikelser: 0. Reviewed-flaggan lämnades orörd på grund av kontobehörighet (`review: 0`), bekräftad av användaren. TMX: 62,852 enheter, SHA-256 `5708f5bbbb28120f8f9bcc905fb0b66b6cad4d90645051084e5b892497926f71`. Validatorn korrigerades för plural-JSON. Nästa position 24,158; 53,697 återstår. Se `2026-11-30-reviewed-core-gap-0196-position-24038-24157-report.md`.
