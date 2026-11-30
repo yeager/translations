@@ -11,7 +11,7 @@
 
 ## Språk- och formatkontroller
 
-`msgfmt --check --check-format`, `l10n-lint --language sv --glossary discourse-glossary.tsv`, `svlang svengelska`, `svlang skrivregler` och Hunspell-sv kördes. Platshållare, pluralformer, trippelbokstäver och förbudet mot `plugin` kontrollerades. Lokala linter och svlang passerade; Hunspell markerade endast `count`, som är del av den tekniska platshållaren `%{count}`. Ingen TMX-fil fanns i arbetskopian att söka igenom.
+`msgfmt --check --check-format`, `l10n-lint --language sv --glossary discourse-glossary.tsv`, `svlang svengelska`, `svlang skrivregler` och Hunspell-sv kördes. Platshållare, pluralformer, trippelbokstäver och förbudet mot `plugin` kontrollerades. Lokala linter och svlang passerade; Hunspell markerade endast `count`, som är del av den tekniska platshållaren `%{count}`. `swedish-tm/sv-discourse.tmx` gav en exakt träff: `Create link` → `Skapa länk`. Den matchade förslaget och bekräftade termvalet.
 
 ## Granskade texter
 

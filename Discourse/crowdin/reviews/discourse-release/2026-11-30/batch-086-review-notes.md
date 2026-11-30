@@ -1,6 +1,6 @@
 # Discourse release – batch 086 (2026-11-30)
 
-30 nya strängar för temahantering och bloggpublicering granskades. Två av de 32 synliga kandidaterna hade redan svenska förslag och hoppades över. Batchen innehåller 31 målformer eftersom en sträng har pluralformerna `one` och `other`. Ingen exakt TM-träff fanns.
+30 nya strängar för temahantering och bloggpublicering granskades. Två av de 32 synliga kandidaterna hade redan svenska förslag och hoppades över. Batchen innehåller 31 målformer eftersom en sträng har pluralformerna `one` och `other`. Sökning i `swedish-tm/sv-discourse.tmx` gav inga exakta källträffar.
 
 ## Inskick och kontroll
 

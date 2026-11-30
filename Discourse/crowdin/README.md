@@ -4,6 +4,10 @@
 
 Granska samtliga 93 Discourse Crowdin-projekt och alla 94 aktiva grenar som finns i inventeringen, inklusive Discourse Core och komponenter. Målet är att granska alla svenska källsträngar och översättningar och komplettera saknade översättningar. Crowdin-statusen `translated` är inte samma sak som `approved`; rapportera båda.
 
+## Aktuell API-inventering (2026-11-30)
+
+Crowdin API inventerade 93 projekt och 94 grenar; alla 94 har svenska aktiverat. Enligt aktuell progress återstår 7 693 fraser: 7 691 i Core `release`, 1 i `follow` och 1 i `salesforce`. Övriga grenar visar inga oöversatta fraser. Både råa projektsnapshots och sammanfattad progress finns i `inventory.json`, `component-status.csv` och `original/project-snapshots.json`. Status mäter Crowdins `translated` och `approved` separat; en maskinöversättning eller tidigare förslag räknas inte som färdiggranskad text.
+
 ## Arbetsflöde för varje batch
 
 1. Läs in aktuell källa och svenska översättningar direkt från rätt projekt och gren i Crowdin. Använd `projectId`, `branchId`, `fileId`, `stringId` och `languageId` från API-svaren; anta aldrig att ID:n eller innehållet är oförändrade sedan inventeringen. Crowdin-listningar kan innehålla dolda strängar och dubbletter (`isHidden`, `isDuplicate`, `masterStringId`); behandla inte sådana rader som självständiga översättningsbehov. Dubbletter ska kopplas till sin mastersträng.

@@ -6,6 +6,7 @@
 
 - 32 nya förslag skickades via Crowdin-API; alla 33 målformer återlästes.
 - Fil 2640 hade 0 godkännanden före och efter. Inga godkännanden ändrades.
+- `swedish-tm/sv-discourse.tmx` föreslog `Behöver godkännande` för `Needs approval`; efter kontextgranskning behölls `Väntar på godkännande`, eftersom etiketten visar att bidraget väntar på ett godkännande.
 - Crowdin QA-förkontrollen gav inga flaggor.
 - Efter batchen: 13 780/21 503 fraser och 85 737/145 569 ord översatta; 6 339 fraser godkända. QA: 727 misslyckade (13 067 passerade).
 
