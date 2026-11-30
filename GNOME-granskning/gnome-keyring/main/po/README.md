@@ -1,16 +1,13 @@
 # GNOME Keyring — main/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/gnome-keyring/main/po/sv/>
-- Käll-POT: `gnome-keyring.main.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 99 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 99 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 4
+- Inskickning: [åtgärd 1582789](https://l10n.gnome.org/vertimus/action/1582789/qcheck/)
+- Kommentar: ”Granskad och klar”
+- Senaste POT: hämtad 2026-11-30, SHA-256 `f3cbd24475a601e44dbc844192c4b9e73a1d7c5524bf3ea577b013a7a69e8be9`
+- Utgångs- och slutstatistik: 99 översatta, 0 oöversatta, 0 fuzzy
+- Rättade befintliga översättningar: 4; nya översättningar: 0
+- Sammanslagna PO matchar den granskade filen exakt för samtliga 99 poster.
 
-Hela katalogen är radgranskad. Säkerhetsdialogerna beskriver nu korrekt
-programmen som begär åtkomst och använder naturlig svensk terminologi.
-`Last-Translator` är uppdaterad till Daniel Nylander
-`<gnome@danielnylander.se>`.
+`msgcmp --use-fuzzy`, `msgfmt --check --check-format` och l10n-lint är godkända utan fel eller varningar; l10n-lint rapporterade tre informationsnotiser om svenska citattecken. Hunspell-SV rapporterade 10 ord, dokumenterade som certifikatfält, algoritm-/standardnamn, kommandonamn och sammansättningar i `hunspell-undantag-2026-11-30.md`.
 
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Den svenska Hunspell-ordlistan saknas lokalt. Ingen
-GNOME-inskickning har gjorts enligt arbetsmålet.
+Damned Lies varnar för samtidig aktivitet i `gnome-51` för samma modul. Uppladdningen till `main` godkändes; committers behöver samordna grenarna för att undvika divergens.
