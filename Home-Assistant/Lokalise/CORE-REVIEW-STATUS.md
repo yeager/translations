@@ -1475,3 +1475,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ### Batch 117: 14678–14797
 
 120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 97 direkta källmatchningar och 23 referenser; inga poster saknar aktiv källväg. Alla 23 referensrader matchar efter API-kontroll sina 21 ägare. 22 ändringar sparades i Lokalise och API-lästes tillbaka. Platshållare 120/120, tomma 0, pluraler 0. `svlang` gav inga skrivregelträffar; Hunspell-SV täcker `sluggen` och dess böjningar; testerna passerade (11 tester, 10 deltester). TMX har 54535 poster, 120 tillagda; SHA-256 `db5f69f8e86a822f43ca3b0f0f4b679f4e7a226302199a3987b2a09a25634202`. Nästa position **14798**. Se `2026-11-30-reviewed-core-gap-0117-position-14678-14797.md` och tillhörande JSON-underlag.
+
+### Batch 118: 14798–14917
+
+120 Lokalise-rader granskades mot Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`: 104 direkta källmatchningar och 16 referensrader; inga saknade källvägar. Alla 16 referenser matchar sina 13 ägare. Fyra rader hade tidigare rapportspår och 116 är nygranskade. 32 ändringar sparades och API-lästes tillbaka. Platshållare 120/120, tomma 0, pluraler 0. `svlang`-skrivregler utan fel; naturlighet 10,0/10 i genomsnitt för de 32 ändrade strängarna. Hunspell-SV kompletterades med `intent-skript`-böjningar; 11 tester och 10 deltester passerade, commit `8daa6f5`. TMX: 54653 poster, 118 nya och 2 uppdaterade/återverifierade; SHA-256 `f63b472267ac156d89880605d5cda123c56de6579643d3beef7b294aacfce5be`. LaMetric-ljudnamnens exakta betydelse markeras för uppföljning. Se `2026-11-30-reviewed-core-gap-0118-position-14798-14917.md` och batchunderlagen.
+
