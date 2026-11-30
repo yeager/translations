@@ -6,7 +6,9 @@ Senast uppdaterad: 2026-11-29. För aktuell verifierad täckning, behörighetshi
 
 ## Pågående radgranskning i Lokalise
 
-Senast uppdaterad: 2026-11-30. Granskningen är fortfarande aktiv och inte färdig. Senast kontrollerade intervallet är **18158–18277** (batch 147). Nästa position i Lokalise-sekvensen: **18278**.
+Senast uppdaterad: 2026-11-30. Granskningen är fortfarande aktiv och inte färdig. Senast kontrollerade intervallet är **18278–18397** (batch 148). Nästa position i Lokalise-sekvensen: **18398**.
+
+Batch 148: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 103 källmatchningar och 17 referenser (16 ägare), alla referenser verifierat matchande. Inga nycklar saknar källväg i denna batch. 28 ändringar sparades och API-lästes tillbaka. Platshållare 120/120, tomma 0, pluraler 0. `svlang` skrivregler/anglicismer utan fynd. Hunspell standard/utökad utan okända ord; 20/20 tester passerar. Hunspell fick granskade teknikord och HA-termer med böjningar. TMX validerad: 57 885 poster (56 702 Lokalise-ID; 120 enheter batchhanterade). Uppföljning: verifiera ”Brittiska måttenheter” mot Googles Imperial-omvandling och bedöm om HA:s generiska ”Jalusi” är tillräckligt brett för cover-domänen. Nästa position 18398. Rapport: `2026-11-30-reviewed-core-gap-0148-position-18278-18397.md`.
 
 Batch 147: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 115 direkta källmatchningar, 2 referenser och 3 poster utan aktiv källväg (alla tidigare rapporterade). Båda referenserna matchar sina ägare. 32 rättelser sparades/lästes tillbaka, bland annat Goal Zero-laddningsgrad, Huawei LTE-datamängder och nätverkstermer, SMS-status och Wi-Fi-skrivning. Platshållare 120/120, tomma 0, pluraler 0. `svlang` och Hunspell utan fynd; inga ord behövde läggas till. Kanonisk TMX validerad: 57 775 poster (+120 hanterade enheter; 56 592 Lokalise-ID). Rapport och fullständigt manifest: `2026-11-30-reviewed-core-gap-0147-position-18158-18277.md` och JSON-underlagen.
 
