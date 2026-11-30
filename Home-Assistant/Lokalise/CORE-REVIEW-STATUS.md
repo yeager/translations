@@ -4,6 +4,13 @@ Senast uppdaterad: 2026-11-29. För aktuell verifierad täckning, behörighetshi
 
 # Home Assistant Core – aktuell granskningsstatus
 
+## Pågående radgranskning i Lokalise
+
+Senast uppdaterad: 2026-11-30. Granskningen är fortfarande aktiv och inte färdig. Senast kontrollerade intervallet är **17318–17437** (batch 140). Nästa position i Lokalise-sekvensen: **17438**.
+
+Batch 140: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 99 direkta källmatchningar, 18 referenser och 3 poster utan aktiv källväg (alla tre redan rapporterade). En tidigare direktgranskad post verifierades igen. Alla 18 referensvärden matchar sina 14 ägare. 47 rättelser sparades och API-lästes tillbaka. Platshållare 120/120, tomma 0, pluraler 0. `svlang` utan skrivregelfynd eller anglicismträffar; Hunspell 20 tester passerade och ändrade texter hade inga stavningsträffar. Kanonisk TMX validerad: 56 978 poster (+120). Hunspell fick `JIT`, `OPcache`, `TTL` och `spärrlistad`-former; commit `915f29b`. En semantisk kontrollpunkt kvarstår för PHP OPcache blacklist-statistik. Rapport och fullständigt manifest: `2026-11-30-reviewed-core-gap-0140-position-17318-17437.md` och JSON-underlagen.
+
+
 Senast uppdaterad: 2026-11-29
 
 ## Aktuellt läge
