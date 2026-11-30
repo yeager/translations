@@ -1045,3 +1045,13 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | foundation | grundhög | Hög där korten byggs upp efter färg och valör. |
 | seed (random seed) | slumptalsfrö | Tal som styr kortens ordning. |
 | plugin | insticksmodul | Använd denna svenska term i GNOME-texter. |
+
+## Quadrapassel (gränssnitt)
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| block (fallande spelbit) | kloss | Håll konsekvent isär spelets klossar och abstrakta kodblock. |
+| seed (random seed) | slumptalsfrö | Tal som styr vilka klossar spelet väljer. |
+| hold (piece reserve) | reserv | Etikett för klossen som sparas till senare. |
+| clear a row | rensa en rad | Naturligare spelterm än att ”förstöra” raden. |
+| game view | spelplan | Spelområdet där klossarna faller. |

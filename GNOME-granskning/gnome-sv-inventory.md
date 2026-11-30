@@ -1,23 +1,28 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Hämtad 2026-11-30 20:43 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Hämtad 2026-11-30 21:04 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md).
 
+## GNOME:s översättningsstatus
+
 - Kataloger totalt: 577
 - Kataloger med öppna poster enligt GNOME-statistiken: 116
+- Översatta strängar: 206,015
+- Fuzzy-strängar: 3,537
+- Oöversatta strängar: 19,951
+
+## Granskningsstatistik
+
 - Granskade kataloger: 407
 - Helt klara och inskickade: 193
 - Helt klara utan ändringar: 17
 - Granskade och klara i inskickningskö: 61
 - Kompletta men blockerade för inskickning: 7
 - Granskade kataloger med ändringar: 365
-- Ändrade strängar i aktuella kataloggranskningar: 22,507
+- Ändrade strängar i aktuella kataloggranskningar: 22,545
 - Kataloger som behöver arbete lokalt: 299
 - Strängar totalt: 229,503
-- Översatta strängar: 206,015
-- Fuzzy-strängar: 3,537
-- Oöversatta strängar: 19,951
 
 Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik; vid en nylig inskickning används den senaste POT-matchade sammanslagna filens siffror om statistik-API:t är cachat. Då dokumenteras den inaktuella API-statistiken i noteringen. Äldre inskickningar som inte täcker aktuell POT märks **Tidigare inskickad · aktuell katalog behöver arbete**. Kompletta filer som inte kan skickas in på grund av en extern spärr listas separat. **Klar lokalt** visar `X` endast när filen är komplett och fuzzy-fri mot aktuell katalog. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen; nolländringsinskickningar utan filändringar arkiveras inte.
 
@@ -418,7 +423,7 @@ Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik; vid en nylig
 | Gränssnitt | Default (99% translated) | [gnome-software](https://l10n.gnome.org/vertimus/gnome-software/main/po/sv/) | main | 1180 | 0 | 1 | Inskickad · GNOME-statistiken visar ännu öppna poster |  | 6 | Klar och inskickad (2026-11-22): 1181/1181 poster matchar senaste POT; 0 fuzzy och 0 oöversatta. En ny översättning och två befintliga rättningar gjordes i granskningen 2026-11-22. Uppladdad 2026-11-23 med ”Granskad och klar”; aktivitet 1581362 och sammanslagen PO bekräftar 1181/0/0 och identisk översättningstext. Statistik-API:t visar ännu 1180/0/1. Inom 14-dagarsintervallet; ingen ny granskning utförd. [original](gnome-software/main/po/gnome-software.main.sv.original.po), [granskad](gnome-software/main/po/gnome-software.main.sv.reviewed.po), [diff](gnome-software/main/po/gnome-software.main.sv.review.diff), [notering](gnome-software/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [metronome](https://l10n.gnome.org/vertimus/metronome/main/po/sv/) | main | 36 | 0 | 1 | Inskickad · GNOME-statistiken visar ännu öppna poster |  | 10 | Klar och inskickad (2026-11-27): Alla 37 strängar radgranskade mot senaste POT (2024-10-15): 37 översatta, 0 fuzzy, 0 oöversatta. 10 PO-poster ändrade jämfört med aktuell GNOME-fil. msgfmt, msgcmp, l10n-lint, platshållarkontroll och hunspell-sv godkända. Uppladdad 2026-11-27 kl. 00:53 UTC med kommentaren ”Granskad och klar”; aktivitetssidan bekräftar sammanslagning 37/0/0. Statistik-API:t visar ännu äldre 36/0/1. [original](metronome/main/po/metronome.main.sv.original.po), [granskad](metronome/main/po/metronome.main.sv.reviewed.po), [diff](metronome/main/po/metronome.main.sv.review.diff), [notering](metronome/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [podcasts](https://l10n.gnome.org/vertimus/podcasts/main/po/sv/) | main | 201 | 0 | 1 | Klar lokalt · GNOME-statistiken visar öppna poster |  | 49 | Klar lokalt (2026-11-24): Senaste POT har 202 poster. Hela katalogen är granskad; 49 poster ändrade (48 rättade, 1 ny översättning), och slutfilen är komplett och fuzzy-fri. Inget har skickats till GNOME. [original](podcasts/main/po/podcasts.main.sv.original.po), [granskad](podcasts/main/po/podcasts.main.sv.reviewed.po), [diff](podcasts/main/po/podcasts.main.sv.review.diff), [notering](podcasts/main/po/README.md) |
-| Gränssnitt | Default (99% translated) | [quadrapassel](https://l10n.gnome.org/vertimus/quadrapassel/main/po/sv/) | main | 94 | 0 | 1 | Behöver arbete |  | 8 | Klar lokalt (2026-11-24): Hela 86-strängarskatalogen är radgranskad mot senaste POT. Åtta befintliga kvalitetsbrister är rättade; 0 oöversatta och 0 fuzzy återstår. msgfmt, msgcmp och l10n-lint saknar fel eller varningar. Hunspell-svenska saknas lokalt. Ingen GNOME-inskickning har gjorts. [original](quadrapassel/main/po/quadrapassel.main.sv.original.po), [granskad](quadrapassel/main/po/quadrapassel.main.sv.reviewed.po), [diff](quadrapassel/main/po/quadrapassel.main.sv.review.diff), [notering](quadrapassel/main/po/README.md) |
+| Gränssnitt | Default (99% translated) | [quadrapassel](https://l10n.gnome.org/vertimus/quadrapassel/main/po/sv/) | main | 94 | 0 | 1 | Klar lokalt · GNOME-statistiken visar öppna poster |  | 46 | Klar lokalt (2026-11-30): 95/95 strängar radgranskade mot senaste POT. 1 ny översättning och 45 befintliga översättningar rättade. 0 fuzzy och 0 oöversatta. msgfmt, msgcmp, l10n-lint, Hunspell-SV samt kontroller av formatargument, markup, acceleratorer och nycklar godkända. Klar lokalt; ingen GNOME-inskickning gjord enligt instruktion. [original](quadrapassel/main/po/quadrapassel.main.sv.original.po), [granskad](quadrapassel/main/po/quadrapassel.main.sv.reviewed.po), [diff](quadrapassel/main/po/quadrapassel.main.sv.review.diff), [notering](quadrapassel/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [sushi](https://l10n.gnome.org/vertimus/sushi/main/po/sv/) | main | 23 | 0 | 1 | Inskickad · GNOME-statistiken visar ännu öppna poster |  | 6 | Klar och inskickad (2026-11-23): Aktivitetssidan visar uppladdningar 2026-11-23 17:01 och 20:02 UTC, båda sammanfogade med 24/0/0 och kommentaren ”Granskad och klar”. Aktuell POT har fortfarande 24 strängar. API-statistik 2026-11-26 visar 23/0/1, en avvikelse; ingen duplicerad uppladdning gjord. [original](sushi/main/po/sushi.main.sv.original.po), [granskad](sushi/main/po/sushi.main.sv.reviewed.po), [diff](sushi/main/po/sushi.main.sv.review.diff), [notering](sushi/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [fractal](https://l10n.gnome.org/vertimus/fractal/main/po/sv/) | main | 1037 | 10 | 0 | Behöver arbete |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [gimp-help — GIMP User Manual](https://l10n.gnome.org/vertimus/gimp-help/master/gimp-keys/sv/) | master | 255 | 7 | 0 | Inskickad · GNOME-statistiken visar ännu öppna poster |  | 57 | Klar och inskickad (2026-11-25): 262/262 strängar granskade mot senaste POT 2026-11-12 12:03-0500; 0 fuzzy, 0 oöversatta. 57 texter rättade och 7 fuzzy-markeringar avlägsnade. Skickad via Damned Lies API 2026-11-26 med kommentaren ”Granskad och klar”; aktivitetssidan bekräftar sammanslagningen 262/0/0. [original](gimp-help/master/gimp-keys/gimp-help.master.gimp-keys.sv.original.po), [granskad](gimp-help/master/gimp-keys/gimp-help.master.gimp-keys.sv.reviewed.po), [diff](gimp-help/master/gimp-keys/gimp-help.master.gimp-keys.sv.review.diff), [notering](gimp-help/master/gimp-keys/README.md) |

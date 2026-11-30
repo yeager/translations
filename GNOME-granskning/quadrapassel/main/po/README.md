@@ -1,21 +1,13 @@
-# Quadrapassel — main/po (sv)
+# Quadrapassel — main — po — svenska
 
-- Aktivitet: <https://l10n.gnome.org/vertimus/quadrapassel/main/po/sv/>
-- Käll-POT: `quadrapassel.main.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 86 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 86 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 8
+- GNOME-aktivitet: <https://l10n.gnome.org/vertimus/quadrapassel/main/po/sv/>.
+- POT hämtad från Damned Lies 2026-11-30; källan skapades 2026-11-27 16:58 UTC. POT: 95 aktiva poster. Aktuell svensk PO: 94 översatta, 0 fuzzy och 1 oöversatt.
+- Hela katalogen radgranskades: 95 poster. Slutresultat: 95 översatta, 0 fuzzy och 0 oöversatta.
+- Ändringar jämfört med den aktuella PO-filen: 1 ny översättning och 45 korrigerade befintliga översättningar, totalt 46 ändrade poster.
+- Källkoden kontrollerades för speltermer och formatkommentaren: <https://github.com/GNOME/quadrapassel/blob/main/src/quadrapassel.vala>. `%'ld` är formatargumentet; suffixet `k` är en engelsk tusenförkortning och har översatts till `tusen`.
+- GNOME-termer: `block` → `kloss`, `seed` → `slumptalsfrö`, `hold` → `reserv`, `game view` → `spelplan`.
+- Validering: `msgfmt --check --check-format` godkänd; `msgcmp --use-fuzzy` godkänd mot aktuell POT; `l10n-lint` granskade 95 poster, 0 fel och 0 varningar (3 informationsnotiser om korrekt omplacerade acceleratorer). Egen kontroll av källnycklar, formatargument, markup och acceleratorantal godkänd. Hunspell-SV hittade inga stavfel; ordlisteundantag står i `hunspell-undantag.md`.
+- `Last-Translator`: Daniel Nylander <gnome@danielnylander.se>.
+- Inskickningsstatus: **inte inskickad**. Enligt arbetsinstruktionen skickas inget till GNOME i detta skede.
 
-Hela katalogen är radgranskad. Spelinstruktioner, konsekvent terminologi för
-klossar och en oidiomatisk pausåtgärd är rättade. `Last-Translator` är
-uppdaterad till Daniel Nylander `<gnome@danielnylander.se>`.
-
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Lint har två informationsnotiser om avsiktlig
-acceleratorplacering. Den svenska Hunspell-ordlistan saknas lokalt. Ingen
-GNOME-inskickning har gjorts enligt arbetsmålet.
-
-
-## Upstream status after local review — 2026-11-29
-
-Latest POT has 95 entries (SHA-256 `07fac45f2cff19a3029b5f415a8e49d5a575e4f04c5217de9fde4519d17b376f`). The existing local review from 2026-11-24 covers the earlier 86-entry POT and corrected eight existing translations. Anders Jonsson uploaded a newer file on 2026-11-26 (activity 1581924, merged statistics 95/0/0); the merged file adds nine active keys and changes nine translations compared with the archived review. This newer upload is preserved as `submitted-1581924.po` and `latest-merged-1581924.po`. It has not been independently line-reviewed here because the current local review is less than 14 days old. No GNOME upload or edit was made.
+Filer: [original PO](quadrapassel.main.sv.original.po), [granskad PO](quadrapassel.main.sv.reviewed.po), [diff](quadrapassel.main.sv.review.diff), [senaste POT](quadrapassel.main.latest-2026-11-30.pot), [aktuell PO](quadrapassel.main.live-2026-11-30.po), [aktivitetssida](activity-current-2026-11-30.html), [lintresultat](l10n-lint-final.json), [Hunspell-undantag](hunspell-undantag.md).
