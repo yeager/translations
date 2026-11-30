@@ -4,7 +4,7 @@
 
 - Senaste POT har 3 407 aktiva poster, SHA-256 b0815a6c…; Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta. Den fullständiga lokala arbetsfilen matchar POT: 3 407/0/0.
 - Uniknyckel-audit: **3 170 av 3 170** översättningsbara strängar är radgranskade; **0 återstår**. Dubbletter räknas en gång; bildmetadata och två no-wrap-kodposter undantas.
-- Hittills har **316 befintliga översättningar rättats** och **337 nya svenska översättningar tillkommit**. Totalt **653 PO-poster ändrade**.
+- Totalt rättades **325 befintliga översättningar** och **337 nya svenska översättningar tillkom** i de dokumenterade granskningsbatcharna. Det är **662 manuella översättningsändringar**. Den sista batchen ändrade ytterligare nio befintliga översättningar.
 - Sista batchen är 235: samtliga 45 återstående unika strängar granskades; nio befintliga översättningar rättades och 36 verifierades utan textändring. 0 nya översättningar behövdes. Batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/5 varningar. `msgcmp` mot senaste POT passerar; `msgfmt --check --check-format` godkändes på hela katalogen.
 - Katalogen är komplett och radgranskad mot senaste POT. Inskickad via Damned Lies 2026-11-30 med kommentaren ”Granskad och klar” (aktivitet 1582603). Aktivitetssidan visar en sammanslagen fil med 3 407 översatta, 0 fuzzy och 0 oöversatta poster; den nedladdade filen matchar den granskade PO-filen semantiskt. Statistikpanelen visar ännu 271/834/2 302. Batchunderlag finns i in-progress/batch-235/.
 
