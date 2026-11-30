@@ -6,6 +6,9 @@ Senast uppdaterad: 2026-11-30. För aktuell verifierad täckning, behörighetshi
 
 ## Pågående radgranskning i Lokalise
 
+Batch 165: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 87 aktuella källmatchningar, 17 referenser (alla matchar) och 16 tidigare rapporterade poster utan direkt källväg. 16 ändringar sparade i Lokalise och API-lästa tillbaka. Platshållarmismatchar 0, tomma mål 0 och pluralformer 0. `svlang` utan fynd; Hunspell kompletterad med containrar, Lutron-repeater, Life360, SpeakerHub, YoLink och Roborock-termer, 20/20 tester passerade. TMX validerad: 59 694 poster (58 511 Lokalise-ID). Nästa position 20438. `is_reviewed` blockeras fortsatt av API-behörighet (HTTP 403). Rapport: `2026-11-30-reviewed-core-gap-0165-position-20318-20437.md`.
+
+
 Batch 164: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 86 aktuella källmatchningar, 22 referenser (alla matchar) och 12 tidigare rapporterade poster utan direkt källväg. 33 ändringar sparade i Lokalise och API-lästa tillbaka. Aktiva platshållarmismatchar 0, tomma mål 0 och pluralformer 0. `svlang` utan skrivregelfynd; Hunspell kompletterad med Withings- och Tedee-termer, 20/20 tester passerade. TMX validerad: 59 595 poster (58 412 Lokalise-ID). Nästa position 20318. En Netgear-term kräver källkontext; se rapporten. `is_reviewed` är fortsatt blockerat av API-behörighet (HTTP 403). Rapport: `2026-11-30-reviewed-core-gap-0164-position-20198-20317.md`.
 
 
