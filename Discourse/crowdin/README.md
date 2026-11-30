@@ -37,7 +37,7 @@ Projekt-, gren- och filinventeringen finns i `inventory.json`, `component-status
 
 | Projekt/gren | Översatt | Godkänt | Ord: översatta/godkända av totalt | Strängar: översatta av totalt | QA-fel |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Discourse Core `release` | 56% | 30% | 83 878 / 44 383 av 145 569 | 13 515 / 21 503 | 703 |
+| Discourse Core `release` | 56% | 30% | 84 217 / 44 383 av 145 569 | 13 543 / 21 503 | 705 |
 | Discourse Core `latest` | 100% | 0% | 2 736 / 0 av 2 736 | 404 / 404 | 18 |
 | Follow `main` | 99% | 95% | 383 / 368 av 385 | 57 / 58 | 0 |
 | Salesforce `main` | 89% | 1% | 3 405 / 59 av 3 407 | 490 / 491 | 116 |
@@ -106,13 +106,13 @@ Underlag, granskade filer, diffar, kvitton och efterkontroller finns i respektiv
 | Translator `main` (`server.yml`, `client.yml`) | 100% översatt / 20% godkänt; 40/40 fraser. Samtliga strängar granskade; 24 nya förslag, 5 lokala Crowdin-förslag uppdaterade. QA: 34 passerade, 6 flaggor. Den svenska termen är `insticksmodul`. | `reviews/translator-server-main/2026-11-29/`, `reviews/translator-client-main/2026-11-29/` |
 
 
-## Senaste granskningen: Discourse Core release — batch 078
+## Senaste granskningen: Discourse Core release — batch 079
 
 | Komponent/gren | Startstatus | Granskat | Nya förslag | Rättelser | Validering | Slutstatus / blockerare |
 |---|---|---:|---:|---:|---|---|
-| Core `release` (DSA, API, AWS, Google OAuth, granskningskö, mobilnavigering och admin-sökord) | 13 486/21 503 översatta; 6 339 godkända; QA 690 misslyckade | 30 strängar / 30 former | 29 nya förslag; 1 TM-form behölls | `msgfmt`, `l10n-lint` med glossary, `svlang`, svensk Hunspell, svensk TM, Crowdin QA samt HTML-, länk-, platshållar-, parentes- och identifierarkontroller. | 13 515/21 503 översatta; 6 339 godkända; QA 703 misslyckade. Alla 30 texter verifierade; 2 310 godkännanden oförändrade. 13 tekniska/namnrelaterade QA-stavningsflaggor manuellt bedömda. |
+| Core `release` (admin-sökord, DSA-motiveringar, modererings- och avvisningsmeddelanden) | 13 515/21 503 översatta; 6 339 godkända; QA 703 misslyckade | 30 strängar / 30 former | 28 nya förslag + 1 TM-rättelseförslag; 1 TM-form behölls | `msgfmt`, `l10n-lint` med glossary, `svlang`, svensk Hunspell, Crowdin QA samt Markdown-, länk-, platshållar-, radbrytnings- och separatorjämförelser. | 13 543/21 503 översatta; 6 339 godkända; QA 705 misslyckade. Alla 30 texter verifierade; 2 310 godkännanden oförändrade. Två QA-stavningsflaggor manuellt bedömda. |
 
-Underlag: `reviews/discourse-release/2026-11-30/batch-078-review-notes.md`.
+Underlag: `reviews/discourse-release/2026-11-30/batch-079-review-notes.md`.
 
 ## Senaste granskningen: Perspective API
 
