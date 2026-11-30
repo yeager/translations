@@ -1118,3 +1118,24 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | modeline | lägesrad | Redigerarinställningar i en fils början eller slut. |
 | Shift key | Skift | Tangentnamn. |
 | Enter key | Retur | Tangentnamn. |
+
+
+## gtkmm-dokumentation
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| C++ wrapper (gtkmm) | C++-bindningar | Beskriv bibliotekets C++-gränssnitt till GTK; använd inte *omslag*. |
+| widget | widget | Plural: *widgetar*. |
+| type-safe | typsäker | *More type-safe* → *mer typsäkert*. |
+| inheritance | arv | Objektorienterad programmering. |
+| derive (a class/widget) | härleda | Skapa en klass eller widget genom arv. |
+| constructor | konstruktor | |
+| method | metod | |
+| pointer | pekare | |
+| run time | körning | *At run time* → *när programmet körs*. |
+| cast macro | typomvandlingsmakro | Makro som konverterar mellan typer. |
+| multi-threaded program | flertrådat program | |
+| timeouts | tidsgränser | |
+| source code | källkod | |
+| internationalization | internationalisering | |
+| widget | widget | Bevara typnamn och API-identifierare exakt. |
