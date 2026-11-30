@@ -6,6 +6,13 @@ Senast uppdaterad: 2026-11-29. För aktuell verifierad täckning, behörighetshi
 
 ## Pågående radgranskning i Lokalise
 
+Senast uppdaterad: 2026-11-30. Granskningen är fortfarande aktiv och inte färdig. Senast kontrollerade intervallet är **17438–17557** (batch 141). Nästa position i Lokalise-sekvensen: **17558**.
+
+Batch 141: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 81 direkta källmatchningar, 20 referenser och 19 poster utan aktiv källväg (alla 19 tidigare rapporterade). 70 direkta poster granskades för första gången och 11 tidigare granskade verifierades på nytt. Två inaktuella SkyConnect/Yellow-referenser synkroniserades till ägartexten; därefter matchar alla 20 referenser. 34 rättelser sparades och API-lästes tillbaka. Platshållare 120/120, tomma 0, pluraler 0. `svlang` utan skrivregelfynd/anglicismer; Hunspell 20 tester passerade och inga ord saknas i de ändrade texterna. Kanonisk TMX validerad: 57 082 poster (+120 poster ändrade eller tillagda). Hunspell fick `brisdrift`, `brisdriften` och `radion`; commit `66fba3c`. SMA-förkortningen är markerad för källkontroll. Rapport och fullständigt manifest: `2026-11-30-reviewed-core-gap-0141-position-17438-17557.md` och JSON-underlagen.
+
+
+## Pågående radgranskning i Lokalise
+
 Senast uppdaterad: 2026-11-30. Granskningen är fortfarande aktiv och inte färdig. Senast kontrollerade intervallet är **17318–17437** (batch 140). Nästa position i Lokalise-sekvensen: **17438**.
 
 Batch 140: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 99 direkta källmatchningar, 18 referenser och 3 poster utan aktiv källväg (alla tre redan rapporterade). En tidigare direktgranskad post verifierades igen. Alla 18 referensvärden matchar sina 14 ägare. 47 rättelser sparades och API-lästes tillbaka. Platshållare 120/120, tomma 0, pluraler 0. `svlang` utan skrivregelfynd eller anglicismträffar; Hunspell 20 tester passerade och ändrade texter hade inga stavningsträffar. Kanonisk TMX validerad: 56 978 poster (+120). Hunspell fick `JIT`, `OPcache`, `TTL` och `spärrlistad`-former; commit `915f29b`. En semantisk kontrollpunkt kvarstår för PHP OPcache blacklist-statistik. Rapport och fullständigt manifest: `2026-11-30-reviewed-core-gap-0140-position-17318-17437.md` och JSON-underlagen.
