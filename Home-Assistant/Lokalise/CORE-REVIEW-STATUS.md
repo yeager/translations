@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 0249 (position 30 398–30 517)
+
+120 poster granskade: 60 direkta strängar, 51 referenser live-verifierade mot 34 ägare och 9 äldre nycklar utan aktuell källväg. 23 ändringar (13 direkta och 10 Sensibo-referenser) sparades i Lokalise och API-lästes tillbaka. Alla referensmål matchar nu; tomma mål och placeholder-avvikelser: 0. TMX validerar med 63 969 enheter; SHA-256 `4f78388b4199fec8d24721206ef2e6a1a7bc9616d37f408c2602c2e109cceae0`. `svlang` naturlighet 10/10; Hunspell-fynd var endast placeholderfragment. Nästa råindexposition: 30 518; ingen kvar-räkning anges.
+
 ## 2026-11-30 – batch 0248 (position 30 278–30 397)
 
 120 poster granskade: 33 direkta strängar, 86 referenser live-verifierade mot 36 ägare och 1 äldre MCP-beskrivning utan aktuell källväg. Sex korrigeringar sparades och API-lästes tillbaka. Källsökaren rättades för HA:s äldre `state_attributes::options::state`-form; 17 GIOS-alias verifierades (6 direkta, 11 referenser), plus ett äldre MCP-fältnamn mot dess nuvarande gemensamma ägare. Alla referensmål matchade. TMX validerar med 63 858 enheter; SHA-256 `76359e3f6d64fbdf384d1378f39fdc2bd6f678342960380d6c73b7fbd3cdccb7`. `svlang` naturlighet 10/10; Hunspell-fynd var akronym/platshållare; FOSS-termbasen bekräftade API-nyckel. Nästa råindexposition: 30 398; ingen kvar-räkning anges.
