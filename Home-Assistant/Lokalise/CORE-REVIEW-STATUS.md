@@ -6,6 +6,10 @@ Senast uppdaterad: 2026-11-30. För aktuell verifierad täckning, behörighetshi
 
 ## Pågående radgranskning i Lokalise
 
+### Batch 173: 21278–21397
+
+120 Lokalise-rader granskades mot HA Core 7c74666feee00510df9b690fd6bcbdc5cc40e700: 77 aktuella källmatchningar, 32 referensanvändningar (alla 32 mål verifierade) och 11 tidigare rapporterade nycklar utan aktuell källväg. 34 ändringar sparades och API-lästes tillbaka. Aktiva tomma mål 0, platshållarmismatchar 0 och pluralposter 0. `svlang` utan skrivregelfynd; Hunspell-sv uppdaterades med verifierade Ambi/Ambiclimate-, Logi Circle-, Logitech- och Safe Protect-namn, testsviten passerade 20/20. TMX validerad: 60 518 poster (59 335 Lokalise-ID). Osäkert: historisk pluralmetadata vid position 21358 saknar källväg; Ecovacs `border_switch` saknar dokumentation. is_reviewed-flaggan nekas via API (HTTP 403). Nästa position: 21398. Se `2026-11-30-reviewed-core-gap-0173-position-21278-21397.md` och underlagen.
+
 Batch 167: 120 poster mot HA Core `7c74666feee00510df9b690fd6bcbdc5cc40e700`; 94 aktuella källmatchningar, 24 referenser (alla matchar) och 2 tidigare rapporterade poster utan direkt källväg. 33 ändringar sparade i Lokalise och API-lästa tillbaka. Platshållarmismatchar 0, tomma mål 0 och pluralformer 0. `svlang` utan fynd; Hunspell kompletterad med `Avluftstemperatur`, `TP-Link-uppgifter` och `UTC`, 20/20 tester passerade. TMX validerad: 59 910 poster (58 727 Lokalise-ID). Nästa position 20678. `is_reviewed` blockeras fortsatt av API-behörighet (HTTP 403). Rapport: `2026-11-30-reviewed-core-gap-0167-position-20558-20677.md`.
 
 
