@@ -1,0 +1,10 @@
+# Hunspell-sv-undantag — gtkmm-documentation
+
+Granskad hittills: batch 001, kontrollerad med `hunspell -l -d sv_SE`. Okända ord är markup-/DocBook-identifierare, egennamn, tekniska API-termer och giltiga sammansättningar; inga stavfel har lämnats kvar. Se rålistan `batches/hunspell-unknown-batch-001.txt`.
+
+- **DocBook-markup och attribut:** `application`, `personname`, `firstname`, `surname`, `contrib`, `year`, `holder`, `link`, `linkend`, `xlink:href`, `phrase`, `role`, `nowrap`.
+- **Produktnamn, personnamn och tekniska namn:** `gtkmm`, `GTK`, `GTK+`, `gtk--`, `C++`, `Cairo`, `Gtk::Grid`, `gmmproc`, `LGPL`, `GNU Free Documentation License`, `Free Software Foundation`, `Murray Cumming`, `Bernhard Rieder`, `Jonathon Jongsma`, `Ole Laursen`, `Marko Anastasov`, `Daniel Elstner`, `Chris Vine`, `David King`, `Pedro Ferreira`, `Kjell Ahlstedt`, `Daniel Boles`, `DropDown`, `ListView`, `GridView`, `ColumnView`.
+- **Svenska sammansättningar och böjningsformer:** `C++-API:t`, `C++-bindningar`, `C++-program`, `C++-programmerare`, `C++-tekniker`, `C++-utvecklare`, `framsidestext`, `konstruktorer`, `typomvandlingsmakron`, `LGPL-licensen`.
+- **Gränsfragment ur löptext:** `-API:t`, `-bindningar`, `-program.`, `-programmerare`, `-tekniker`, `-utvecklare`; dessa uppstår när Hunspell delar bindestreckssammansättningar.
+
+Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
