@@ -3,10 +3,10 @@
 ## Status 2026-11-30: radgranskning pågår
 
 - Senaste POT har 3 407 aktiva poster, SHA-256 b0815a6c…; Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta. Den fullständiga lokala arbetsfilen matchar POT: 3 407/0/0.
-- Uniknyckel-audit: **2 901 av 3 170** översättningsbara strängar är radgranskade; **269 återstår**. Dubbletter räknas en gång; bildmetadata och två no-wrap-kodposter undantas.
+- Uniknyckel-audit: **2 921 av 3 170** översättningsbara strängar är radgranskade; **249 återstår**. Dubbletter räknas en gång; bildmetadata och två no-wrap-kodposter undantas.
 - Hittills har **276 befintliga översättningar rättats** och **231 nya svenska översättningar tillkommit**. Totalt **520 PO-poster ändrade**.
-- Batch 222: 20 strängar granskades, 0 nya översättningar och 4 befintliga översättningar rättades. Pure html blev Vanlig HTML; två penselalternativ fick idiomatisk svensk interpunktion och hänvisningen till HTML-valet synkades. Batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/6 varningar. msgcmp och formatkontroller passerar. msgfmt --check körs när modulen är klar.
-- Ingen inskickning till GNOME har gjorts. Senaste batchunderlag finns i batch-222/.
+- Batch 223: 20 strängar granskades och godkändes utan ändringar. Batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/6 varningar. msgcmp och formatkontroller passerar. msgfmt --check körs när modulen är klar.
+- Ingen inskickning till GNOME har gjorts. Senaste batchunderlag finns i batch-223/.
 
 ## Tidigare kataloggranskning
 
@@ -325,3 +325,12 @@ GNOME-katalog: [https://l10n.gnome.org/vertimus/gimp-help/master/dialogs/sv/](ht
 20 unika kösträngar granskades; inga nya översättningar behövdes. Två kösträngar rättades. Två tidigare granskade strängar rättades retroaktivt och en hänvisning i löptext synkades. Totalt 4 befintliga översättningar ändrades. Täckning: **2 901/3 170**, 269 återstår.
 
 Validering: batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/6 varningar. msgcmp, DocBook-markup, platshållare, URL:er och radbrytningar godkända. Hunspell-SV-undantag dokumenterade. 20/20 exakta källträffar i GNOME-TM; TMX parsades. msgfmt --check skjuts upp tills hela modulen är granskad. Ingen GNOME-inskickning.
+
+
+## Batch 223 — 2026-11-30
+
+GNOME-katalog: [https://l10n.gnome.org/vertimus/gimp-help/master/dialogs/sv/](https://l10n.gnome.org/vertimus/gimp-help/master/dialogs/sv/). Radgranskad mot senaste POT (b0815a6c…), aktuell svensk PO och GNOME/gimp-help master (f9e0d91edf99c901a6e61ca793f6c9216cd38fc3). Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta av 3 407; lokal arbetsfil matchar med 3 407/0/0.
+
+20 unika kösträngar granskades. Alla befintliga svenska översättningar bedömdes korrekta; inga ändringar eller nya översättningar behövdes. 20/20 källsträngar matchade GNOME-TM. Täckning: **2 921/3 170**, 249 återstår.
+
+Validering: batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/6 varningar. msgcmp, DocBook-markup, platshållare, URL:er och radbrytningar godkända. Hunspell-undantaget Skurlängdskodad är dokumenterat. msgfmt --check skjuts upp tills hela modulen är granskad. Ingen GNOME-inskickning.
