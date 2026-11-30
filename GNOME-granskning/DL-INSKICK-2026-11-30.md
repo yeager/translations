@@ -9,6 +9,7 @@ Uppladdade och verifierade kataloger i denna logg: **40**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
+| gnome-bluetooth | master | po | 6 | Senaste POT har 93 poster; åtgärd 1582797 med ”Granskad och klar”. Damned Lies visar 93/0/0 och sammanslagen PO matchar exakt. |
 | gnome-chess | main | help | 46 | Aktuell POT verifierad; åtgärd 1582796 med ”Granskad och klar”. Damned Lies visar 94/0/0 och sammanslagen PO matchar exakt. |
 | enter-tex | main | help | 46 | Aktuell POT verifierad; åtgärd 1582795 med ”Granskad och klar”. Damned Lies visar 84/0/0 och sammanslagen PO matchar exakt. |
 | gnome-logs | master | po | 7 | Aktuell POT verifierad; åtgärd 1582794 med ”Granskad och klar”. Damned Lies visar 128/0/0, sammanslagen PO matchar exakt; tre dokumenterade l10n-lint-varningar för fm/em. |

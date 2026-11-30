@@ -1,16 +1,11 @@
 # GNOME Bluetooth — master/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/gnome-bluetooth/master/po/sv/>
-- Käll-POT: `gnome-bluetooth.master.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 94 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 94 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 6
+- Inskickning: [åtgärd 1582797](https://l10n.gnome.org/vertimus/action/1582797/qcheck/)
+- Kommentar: ”Granskad och klar”
+- Senaste POT: hämtad 2026-11-30, SHA-256 `26adcd6a83dcd790f741442c6e236c40fc8c2df7cffb611761b59c8cd56f3621`
+- Utgångs- och slutstatistik enligt senaste POT: 93 översatta, 0 fuzzy, 0 oöversatta
+- Rättade befintliga översättningar: 6; nya översättningar: 0
+- Damned Lies-sammanslagningen matchar granskad PO exakt för alla 93 poster.
 
-Hela katalogen är radgranskad. Formuleringar för ihopparning, borttagning,
-mappar och enhetstyper är rättade. `Last-Translator` är uppdaterad till
-Daniel Nylander `<gnome@danielnylander.se>`.
-
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Lints informationsnotiser avser avsiktligt svenska
-acceleratortangenter. Den svenska Hunspell-ordlistan saknas lokalt. Ingen
-GNOME-inskickning har gjorts enligt arbetsmålet.
+`msgcmp --use-fuzzy`, `msgfmt --check --check-format` och l10n-lint är godkända: 0 fel och 0 varningar, med informationsnotiser om acceleratorer. Hunspell-SV rapporterade inga okända ord i de ändrade texterna.
