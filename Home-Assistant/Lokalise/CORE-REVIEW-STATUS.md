@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 190 (position 23 318–23 437)
+
+120 positioner granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 73 källmatchningar, 32 referenser och 15 tidigare rapporterade saknade källvägar. 38 textändringar sparades/återlästes; 35 direkta värden verifierades oförändrade. Alla referenser matchar live; tomma mål, pluralposter och platshållaravvikelser: 0. **Lokalise Reviewed-flagga kunde inte ändras**: API 403, kontobehörighet `review: 0`. TMX: 62,183 enheter, SHA-256 `b9e743ff997e90789e9f9d25f255ea8f3253b4cb460a4f10c580d24abd905839`. Nästa position 23,438; 54,417 återstår. Se `2026-11-30-reviewed-core-gap-0190-position-23318-23437.md` och `2026-11-30-reviewed-core-gap-0190-position-23318-23437-review-flag-blocked.json`.
+
 ## 2026-11-30 – batch 189 (position 23 198–23 317)
 
 120 positioner granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 61 källmatchningar, 24 referenser och 35 tidigare rapporterade saknade källvägar. 25 ändringar sparades/återlästes; 36 direkta värden verifierades oförändrade. De 35 källvägarna finns som `source-path-follow-up` i TMX. Nya nycklar och retroaktiv MQTT-källsynk finns i `2026-11-30-lokalise-index-refresh-and-source-sync.md`. Tomma mål, pluralposter och platshållaravvikelser: 0. TMX: 62 081 enheter; SHA-256 `2010ad44a0595cda67ae4b93c5e1efc2279425aaa6a86fbfc86c4069832c3251`. Nästa position 23 318; 54 537 återstår. Se `2026-11-30-reviewed-core-gap-0189-position-23198-23317.md`.
