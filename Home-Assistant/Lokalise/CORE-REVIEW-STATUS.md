@@ -1,3 +1,7 @@
+## 2026-11-30 – batch 180 (position 22 118–22 237)
+
+120 rows reviewed: 115 direct source matches, four live-validated references, one previously reported missing source path. Four changes saved/read back. No empty targets, plurals or placeholder mismatches. Canonical HA TMX: 61,216 unique units; validation passed. Next position 22,238; 55,613 index positions remain. Open follow-ups: Husqvarna `park_override` semantics and error suffixes `curr`/`dir`/`drive`. See `2026-11-30-reviewed-core-gap-0180-position-22118-22237.md`.
+
 # Home Assistant Core – granskningsstatus
 
 Senast uppdaterad: 2026-11-30. Senaste radgranskning: batch 179 (Lokalise-positioner 21 998–22 117); nästa position 22 118. Aktuell batchrapport: [`2026-11-30-reviewed-core-gap-0179-position-21998-22117.md`](2026-11-30-reviewed-core-gap-0179-position-21998-22117.md).
