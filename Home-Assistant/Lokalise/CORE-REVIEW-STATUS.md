@@ -1876,3 +1876,11 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 - Kanonisk TMX validerad med 62 148 enheter, SHA-256 `$(sha256sum tools/swedish-tm/Home-Assistant/sv-home-assistant-core-lokalise-verified-canonical-2026-11-30.tmx | cut -d' ' -f1)`.
 - Nästa råindexposition: 28 358. Råindexpositioner ska inte tolkas som antal kvarvarande ogranskade nycklar.
 - Rapport och underlag sparas i `yeager/translations`; `yeager/swedish-tm` får endast kanoniska TMX-filer.
+
+## 2026-11-30 – batch 0232
+
+- Granskade Lokalise-råindexpositionerna 28 358–28 477: 74 direkta källsträngar, 32 referenser verifierade mot 19 liveägare och 14 historiska nycklar vars källväg saknas i aktuell Core.
+- 25 korrigeringar sparades och verifierades med API-läsning tillbaka. Inga tomma mål, pluralformer eller platshållaravvikelser.
+- Kanonisk TMX validerad med 62 248 enheter, SHA-256 `af008a4e7859589c72354e9c27320b35215ef05e0fa72411f07ce6a392f5597a`.
+- Nästa råindexposition: 28 478. Råindexpositioner är inte kvar-räkning.
+- Rapport/underlag till `yeager/translations`; enbart TMX till `yeager/swedish-tm`.
