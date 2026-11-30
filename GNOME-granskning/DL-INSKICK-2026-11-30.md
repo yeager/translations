@@ -5,7 +5,7 @@
 
 
 
-Uppladdade och verifierade kataloger i denna logg: **18**.
+Uppladdade och verifierade kataloger i denna logg: **19**.
 
 | Modul | Gren | Domän | Ändrade PO-poster | Verifiering |
 |---|---|---|---:|---|
@@ -25,6 +25,7 @@ Uppladdade och verifierade kataloger i denna logg: **18**.
 | swell-foop | main | help | 22 | Senaste POT 72/0/0; kontroll av format, markup, platshållare, l10n-lint och Hunspell-SV godkänd. Uppladdad med ”Granskad och klar”; aktivitet [1582685](https://l10n.gnome.org/vertimus/action/1582685/qcheck/) bekräftar 72/0/0 och exakt PO-match. |
 | gnome-mines | main | help | 46 | Senaste POT 90/0/0; format, markup, platshållare, l10n-lint och Hunspell-SV kontrollerade. Uppladdad med ”Granskad och klar”; aktivitet [1582693](https://l10n.gnome.org/vertimus/action/1582693/qcheck/) verifierar 90/0/0 och exakt matchning av aktiva nycklar. |
 | gnome-sudoku | main | po | 15 | Senaste POT 140/0/0; 12 terminologirättelser från ”öronmärkning” till ”kandidatanteckningar”. Format, acceleratorer, platshållare, l10n-lint och Hunspell-SV kontrollerade. Uppladdad med ”Granskad och klar”; aktivitet [1582694](https://l10n.gnome.org/vertimus/action/1582694/qcheck/) bekräftar 140/0/0 och exakt matchning. |
+| gnome-applets | master | cpufreq | 47 | Senaste POT (SHA-256 `39e00550…`), 82/0/0. `msgcmp`, `msgfmt`, DocBook-/platshållarkontroller godkända; l10n-lint 0 fel med fem kontextbedömda varningar/notiser; Hunspell-undantag dokumenterade. Uppladdad med ”Granskad och klar”; aktivitet [1582716](https://l10n.gnome.org/vertimus/action/1582716/qcheck/) och sammanslagen PO bekräftar 82/0/0 samt exakt matchning. |
 | gnome-applets | master | battstat | 29 | Senaste POT 95/0/0; DocBook, format, `msgcmp`, `msgfmt`, l10n-lint och Hunspell-SV godkända. Uppladdad med ”Granskad och klar”; aktivitet [1582696](https://l10n.gnome.org/vertimus/action/1582696/qcheck/) bekräftar 95/0/0 och exakt PO-match. |
 | snapshot | main | po | 7 | Senaste POT 97/0/0; `msgcmp`, `msgfmt`, l10n-lint och Hunspell-SV godkända. Uppladdad med ”Granskad och klar”; aktivitet [1582698](https://l10n.gnome.org/vertimus/action/1582698/qcheck/) bekräftar 97/0/0 och exakt PO-match. |
 
