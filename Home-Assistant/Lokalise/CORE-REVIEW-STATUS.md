@@ -1,3 +1,11 @@
+## 2026-11-30 – batch 0248 (position 30 278–30 397)
+
+120 poster granskade: 33 direkta strängar, 86 referenser live-verifierade mot 36 ägare och 1 äldre MCP-beskrivning utan aktuell källväg. Sex korrigeringar sparades och API-lästes tillbaka. Källsökaren rättades för HA:s äldre `state_attributes::options::state`-form; 17 GIOS-alias verifierades (6 direkta, 11 referenser), plus ett äldre MCP-fältnamn mot dess nuvarande gemensamma ägare. Alla referensmål matchade. TMX validerar med 63 858 enheter; SHA-256 `76359e3f6d64fbdf384d1378f39fdc2bd6f678342960380d6c73b7fbd3cdccb7`. `svlang` naturlighet 10/10; Hunspell-fynd var akronym/platshållare; FOSS-termbasen bekräftade API-nyckel. Nästa råindexposition: 30 398; ingen kvar-räkning anges.
+
+## 2026-11-30 – batch 0248 (position 30 278–30 397)
+
+120 poster granskade: 33 direkta källsträngar, 85 referenser live-verifierade mot 35 ägare och 2 äldre MCP-nycklar utan aktuell källväg. Sex korrigeringar sparades och API-lästes tillbaka. Den automatiska källgranskaren utökades för att känna igen HA:s äldre `state_attributes::options::state`-form mot aktuell `state::`-sökväg; 17 GIOS-alias verifierades därigenom (6 direkta, 11 referenser). Alla referensmål matchade. TMX validerar med 63 858 enheter; SHA-256 `76359e3f6d64fbdf384d1378f39fdc2bd6f678342960380d6c73b7fbd3cdccb7`. `svlang` 10/10 naturlighet; Hunspell-fynd var akronym/platshållare; termen `API-nyckel` bekräftad i FOSS-termbasen. Nästa råindexposition: 30 398; ingen kvar-räkning anges.
+
 ## 2026-11-30 – batch 0247 (position 30 158–30 277)
 
 120 poster granskade: 69 aktuella direkta strängar, 22 referenser live-verifierade mot 22 ägare och 29 nycklar vars gamla sökväg inte är en textnod i aktuell Core. Tio direkta korrigeringar sparades och API-lästes tillbaka. Två gamla Roborock-beskrivningar är tomma i både EN och SV; Swiss Public Transport/KNX har omstrukturerade källvägar som kräver aliasavstämning. Placeholder-avvikelser och olösta referenser: 0. TMX validerar med 63 740 enheter; SHA-256 `214d7b0354dfab0d48886a322367dcadbfeed1ac105f9089968de57eb96446e0`. Nästa råindexposition: 30 278; ingen kvar-räkning anges. Se batchens rapport och JSON-underlag.
