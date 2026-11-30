@@ -4,10 +4,10 @@
 
 ## Inskick och kontroll
 
-- 32 översättningsförslag skickades via Crowdin-API och samtliga återlästes.
+- 32 översättningsförslag skickades via Crowdin-API och samtliga återlästes. Efter granskningen ersattes de två förslagen för `Top P` via API:t: den engelska termen togs bort och de svenska förslagen lades in på nytt.
 - Fil 2371 hade 0 godkännanden före och efter. Inga godkännanden ändrades.
-- QA-förkontrollen flaggade `Top P`, `LLM-triage`, `LLM-svaret` och `Råtext`; de granskades manuellt som korrekt AI-/API-terminologi. Efter uppladdning kvarstod fyra Crowdin-flaggor för `Top`, `LLM-triage` och `LLM-svaret`.
-- Efter batchen: 13 943/21 503 fraser och 86 749/145 569 ord översatta; 6 339 fraser godkända. QA: 735 misslyckade (13 222 passerade).
+- Crowdin QA-förkontrollen accepterade `Kärnsampling`; filkontrollen har sju stavningsflaggor för tekniska termer som `LLM-modell`, `LLM-triage`, `LLM-svaret` och `OAuth`.
+- Efter batchen: 13 943/21 503 fraser och 86 749/145 569 ord översatta; 6 339 fraser godkända. QA: 733 misslyckade (13 224 passerade).
 
 ## Språk- och formatkontroller
 
@@ -34,8 +34,8 @@ Sökning i `swedish-tm/sv-discourse.tmx` gav inga exakta träffar.
 - `201555` `Prioritize content from this group in the report` → `Prioritera innehåll från den här gruppen i rapporten`
 - `201557` `Temperature` → `Temperatur`
 - `201559` `Temperature to use for the LLM. Increase to increase randomness (leave empty to use model default)` → `Temperaturen som ska användas för LLM. Höj den för att öka variationen (lämna tomt för modellens standardvärde)`
-- `201561` `Top P` → `Top P`
-- `201563` `Top P to use for the LLM, increase to increase randomness (leave empty to use model default)` → `Top P-värde för LLM; höj det för att öka variationen (lämna tomt för modellens standardvärde)`
+- `201561` `Top P` → `Kärnsampling`
+- `201563` `Top P to use for the LLM, increase to increase randomness (leave empty to use model default)` → `Värde för kärnsampling i LLM; höj det för att öka variationen (lämna tomt för modellens standardvärde)`
 - `201593` `Max Post Tokens` → `Maximalt antal token per inlägg`
 - `201595` `The maximum number of tokens to scan using LLM triage` → `Det högsta antalet token som ska analyseras i LLM-triage`
 - `201597` `Stop Sequences` → `Stoppsekvenser`
