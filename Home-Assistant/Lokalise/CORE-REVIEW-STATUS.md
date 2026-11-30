@@ -2016,3 +2016,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ## 2026-12-01 – batch 0254 (position 30 998–31 117)
 
 120 poster API-hämtade. 99 fanns i batch 30 977–31 096 (25 nov.); dagens engelska källa stämde, och två ändrade svenska mål verifierades på nytt. 21 nytillkomna nycklar radgranskades. 12 rättelser sparade och API-lästes tillbaka. 81 direkta, 15 referenser och 24 äldre källsaknade nycklar; 24 saknade paths tidigare dokumenterade. En Nest-referensavvikelse rättad; alla referenser matchar nu. Tomma/plural/platshållarmismatchar: 0. ZHA `block_time`, breath detection och frost lock dokumenterade som osäkra. TMX 64256 poster, SHA-256 `5b748e33a1ba1f4004a8ac8ca7342fdff72dd10511575e72b75536112fbdb4bf`. Nästa råindexposition: **31118**. Ingen kvar-räkning anges. Rapport och underlag i `Home-Assistant/Lokalise`.
+
+
+## 2026-12-01 – batch 0255 (position 31 118–31 237)
+
+120/120 poster jämförda mot Lokalise, Core-källa och historik; alla redan radgranskade i två batcher 25 nov. Engelska källor oförändrade; två ändrade svenska mål regranskades och godkändes. 114 direkta, 2 referenser utan mismatch och 4 historiska nycklar utan aktiv källnod. Inga nya ändringar behövdes. 116 aktiva mål API-verifierade; tomma/plural/platshållarmismatchar: 0. TMX 64256 poster, SHA-256 `b14fbd4da0dcb7eddb254143cdcb0287e5634bc43739efa9ce87e65a3ba9b3bf`. Nästa råindexposition: **31238**. Ingen kvar-räkning anges. Rapport och fullständiga spår i `Home-Assistant/Lokalise`.
