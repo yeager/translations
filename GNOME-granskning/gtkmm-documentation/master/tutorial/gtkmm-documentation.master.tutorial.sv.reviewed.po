@@ -15854,7 +15854,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:7385
 msgid "Testing and adding translations"
-msgstr ""
+msgstr "Testa och lägga till översättningar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7387
@@ -15864,6 +15864,9 @@ msgid ""
 "<filename>po</filename> subdirectory of your project and execute the "
 "following command:"
 msgstr ""
+"Om du vill kontrollera att allt fungerar kan du lägga till en översättning "
+"för en ny lokal. Gå till projektets underkatalog <filename>po</filename> och"
+" kör följande kommando:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7393
@@ -15882,6 +15885,13 @@ msgid ""
 "translated strings to be entered. Make sure you set the encoding of the "
 "<filename>.po</filename> file to <literal>UTF-8</literal>."
 msgstr ""
+"Det skapar en fil med namnet <filename>programname.pot</filename>. Kopiera "
+"den till en fil med namnet <filename>languagecode.po</filename>, till "
+"exempel <filename>de.po</filename> eller <filename>hu.po</filename>. Lägg "
+"också till språkkoden i <literal>LINGUAS</literal>. "
+"<filename>.po</filename>-filen innehåller ett huvud och en lista med "
+"engelska strängar, med plats för översättningarna. Se till att "
+"<filename>.po</filename>-filens teckenkodning är <literal>UTF-8</literal>."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7404
@@ -15898,11 +15908,16 @@ msgid ""
 "simply remove the <literal>fuzzy</literal> tag. A <literal>fuzzy</literal> "
 "tag appears if a string content changed, but the location is still the same."
 msgstr ""
+"Vissa strängar kan vara märkta som <literal>fuzzy</literal> i "
+"<filename>.po</filename>-filen. Då ersätter översättningarna inte "
+"originalsträngen. Ta bort märkningen <literal>fuzzy</literal> om du vill att"
+" de ska användas. Märkningen <literal>fuzzy</literal> läggs till när "
+"strängens innehåll har ändrats men dess plats är densamma."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7420
 msgid "Resources"
-msgstr ""
+msgstr "Resurser"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7428
@@ -15911,6 +15926,9 @@ msgid ""
 "xlink:href=\"https://wiki.gnome.org/TranslationProject/DevGuidelines\"> L10N"
 " Guidelines for Developers</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://wiki.gnome.org/TranslationProject/DevGuidelines\"> "
+"Riktlinjer för utvecklare inom L10N</link>"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7435
@@ -15919,6 +15937,9 @@ msgid ""
 "xlink:href=\"http://bazaar.launchpad.net/~intltool/intltool/trunk/view/head:/README\">Intltool"
 " README</link>"
 msgstr ""
+"<link "
+"xlink:href=\"http://bazaar.launchpad.net/~intltool/intltool/trunk/view/head:/README\">Intltool"
+" README</link>"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7441
@@ -15926,6 +15947,8 @@ msgid ""
 "<link xlink:href=\"https://wiki.gnome.org/TranslationProject/GitHowTo\">How "
 "to use Git for GNOME translators</link>"
 msgstr ""
+"<link xlink:href=\"https://wiki.gnome.org/TranslationProject/GitHowTo\">Så "
+"använder GNOME-översättare Git</link>"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7447
@@ -15934,6 +15957,9 @@ msgid ""
 "xlink:href=\"http://www.gnu.org/software/gettext/manual/gettext.html\">gettext"
 " manual</link>"
 msgstr ""
+"<link "
+"xlink:href=\"http://www.gnu.org/software/gettext/manual/gettext.html\">Handboken"
+" för gettext</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7422
@@ -15941,11 +15967,13 @@ msgid ""
 "More information about what lies behind the internationalization and "
 "localization process is presented and demonstrated in: <_:itemizedlist-1/>"
 msgstr ""
+"Mer information om internationalisering och lokalisering finns i följande "
+"resurser: <_:itemizedlist-1/>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7458
 msgid "Expecting UTF8"
-msgstr ""
+msgstr "Att förutsätta UTF-8"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7460
@@ -15956,6 +15984,11 @@ msgid ""
 "shouldn't use <classname>std::string</classname> or standard C functions "
 "such as <function>strlen()</function> because they make the same assumption."
 msgstr ""
+"Ett korrekt internationaliserat program antar inte att ett tecken alltid "
+"består av ett visst antal byte. Använd därför inte pekararitmetik för att gå"
+" igenom tecknen i en sträng. Använd inte heller "
+"<classname>std::string</classname> eller vanliga C-funktioner som "
+"<function>strlen()</function>, eftersom de bygger på samma antagande."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7467
@@ -15966,11 +15999,16 @@ msgid ""
 "linkend=\"sec-basics-ustring\">Basics</link> chapter about "
 "<classname>Glib::ustring</classname>."
 msgstr ""
+"Du undviker förmodligen redan nakna char*-arrayer och pekararitmetik genom "
+"att använda <classname>std::string</classname>. Byt då till "
+"<classname>Glib::ustring</classname> i stället. Läs kapitlet <link "
+"linkend=\"sec-basics-ustring\">Grunderna</link> om "
+"<classname>Glib::ustring</classname>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7475
 msgid "Glib::ustring and std::iostreams"
-msgstr ""
+msgstr "Glib::ustring och std::iostreams"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7478
@@ -15992,6 +16030,22 @@ msgid ""
 "the <classname>std::string</classname> from a "
 "<classname>ostringstream</classname>:"
 msgstr ""
+"Tyvärr är integrationen med standardbibliotekets iostreams inte helt "
+"problemfri. <application>gtkmm</application> konverterar "
+"<classname>Glib::ustring</classname>-objekt till en lokalberoende "
+"teckenkodning (vanligtvis inte UTF-8) när de skrivs till en "
+"<classname>ostream</classname> med <function>operator&lt;&lt;</function>. På"
+" motsvarande sätt konverteras <classname>Glib::ustring</classname>-objekt "
+"från <classname>istream</classname> i motsatt riktning med "
+"<function>operator&gt;&gt;</function>. Detta fungerar däremot inte om du går"
+" via en <classname>std::string</classname>, till exempel genom att läsa text"
+" från en ström till en <classname>std::string</classname> och sedan implicit"
+" konvertera den till en <classname>Glib::ustring</classname>. Om strängen "
+"innehåller tecken utanför ASCII och den aktuella lokalen inte använder UTF-8"
+" blir resultatet ett felaktigt <classname>Glib::ustring</classname>-objekt. "
+"Du kan undvika det genom att konvertera manuellt. Så här hämtar du till "
+"exempel en <classname>std::string</classname> från en "
+"<classname>ostringstream</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7494
@@ -16014,7 +16068,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:7505
 msgid "Pitfalls"
-msgstr ""
+msgstr "Fallgropar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7507
@@ -16022,11 +16076,13 @@ msgid ""
 "There are a few common mistakes that you would discover eventually yourself."
 " But this section might help you to avoid them."
 msgstr ""
+"Det finns några vanliga misstag som du kanske upptäcker själv så småningom. "
+"Det här avsnittet kan hjälpa dig att undvika dem."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7510
 msgid "Same strings, different semantics"
-msgstr ""
+msgstr "Samma strängar, olika betydelser"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7512
@@ -16035,6 +16091,9 @@ msgid ""
 "different contexts, so they would probably not be identical when translated."
 " Since the English strings are used as look-up keys, this causes problems."
 msgstr ""
+"Ibland är två engelska strängar identiska trots att de betyder olika saker i"
+" olika sammanhang. Då behöver de förmodligen översättas olika. Det skapar "
+"problem eftersom de engelska strängarna används som uppslagsnycklar."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7516
@@ -16048,6 +16107,13 @@ msgid ""
 "<function>gettext</function> call. Such comments will be shown in the "
 "<filename>.po</filename> files. For instance:"
 msgstr ""
+"Lägg i sådana fall till extra tecken i strängarna. Använd till exempel "
+"<literal>\"jumps[noun]\"</literal> och <literal>\"jumps[verb]\"</literal> i "
+"stället för enbart <literal>\"jumps\"</literal>, och ta sedan bort tilläggen"
+" utanför anropet till <function>gettext</function>. Om du lägger till sådana"
+" tecken bör du också skriva en kommentar till översättarna före anropet till"
+" <function>gettext</function>. Kommentarerna visas i "
+"<filename>.po</filename>-filerna. Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7525

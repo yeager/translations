@@ -239,3 +239,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `SUBDIRS`, `INTLTOOL_FILES`, `DISTCLEANFILES`, `AM_CPPFLAGS`, `Makefile.am`, `src`, `gettext`, `Glib`, `glibmm`, `i18n`, `GNU gettext`, `my-strings`, `intltool-update`, `xgettext`, `mypackage.pot`, `localename.po`, `msgmerge`, `/usr/share/locale/`, `LANG=de_DE.UTF-8`, `Bash`, `AM_GLIB_GNU_GETTEXT`, `autogen.sh`, `PROGRAMNAME`, `LOCALEDIR`, `POTFILES`, `XML`, `.pot`, `.po`, `.mo`, `.cc`: verktyg, konfigurationsvariabler, sökvägar, filnamn, format och kommandon.
 - **strängliteraler**, **förprocessormakro**, **stödmakron**, **datum- och talformat** och **Bash-terminal**: svenska tekniska benämningar; Hunspell kan dela upp vissa sammansättningar och filnamn.
+
+## Batch 041 — 2026-12-01
+
+- `UTF-8`, `.po`, `.pot`, `programname`, `languagecode`, `de.po`, `hu.po`, `LINGUAS`, `fuzzy`, `L10N`, `Intltool`, `README`, `Git`, `gettext`, `std::string`, `strlen()`, `char*`, `Glib::ustring`, `std::iostreams`, `ostream`, `istream`, `ASCII`, `ostringstream`, `jumps[noun]`, `jumps[verb]`: filnamn, kod-/API-identifierare, tekniska förkortningar och exakta exempelsträngar.
+- **-arrayer**, **-objekt**, **-objektet**: korrekta svenska sammansättningar med tekniska namn.
