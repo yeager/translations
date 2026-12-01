@@ -26,4 +26,6 @@
 - `activity-before.html` och `activity-after.html`: Damned Lies-status före och efter.
 - `validation.json`, `l10n-lint.json`, `hunspell-unknown.txt`: valideringsunderlag.
 
-Ingen fil har skickats in till GNOME.
+Uppladdad till GNOME Damned Lies 2026-12-01 med ”Granskad och klar” (åtgärd 1583013). Sammanslagen PO verifierad 122/0/0 och matchar granskad fil.
+
+- Aktuell POT hämtades igen 2026-12-01; inskickad fil: [calls.gnome-51.sv.merged-1583013.po](calls.gnome-51.sv.merged-1583013.po).

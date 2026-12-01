@@ -27,3 +27,5 @@ GNOME-inskickning har gjorts enligt arbetsmålet.
 - `l10n-lint --language sv`: 0 fel, 0 varningar.
 - `hunspell-sv` kördes på de fem ändrade texterna. Endast produkt-/tekniknamnen `ModemManager` och `DBus` flaggades; de är avsiktliga undantag.
 - Aktivitet 1582627 och uppladdad sammanslagen PO verifierar 122/0/0.
+
+- Aktuell sammanfogad fil: [calls.main.sv.merged-1582627.po](calls.main.sv.merged-1582627.po), 122/0/0 och identisk med granskad fil.
