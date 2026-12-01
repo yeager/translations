@@ -1162,3 +1162,8 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | enum | uppräkningstyp | Typ med en avgränsad uppsättning namngivna värden. |
 | event signal | händelsesignal | Signal som utlöses av en händelse. |
 | compiler | kompilator | |
+| range widget | intervallwidget | Widget som visar eller ändrar värde inom ett intervall. |
+| scrollbar | rullningslist | Reglering för att rulla innehåll. |
+| slider | skjutreglage | Reglage som flyttas längs ett spår. |
+| trough (range widget) | spår | Banan som skjutreglaget rör sig längs. |
+| label | etikett | Text som inte kan redigeras och beskriver ett kontrollfält. |
