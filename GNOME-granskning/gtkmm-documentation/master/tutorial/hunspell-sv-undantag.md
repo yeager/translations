@@ -38,3 +38,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `Hello`: del av exempelnamnet *Hello World 2*.
 - `Popover`: gtkmm-exempel-/widgetnamn som behålls i källkodslänkens etikett.
 - `rityta`: korrekt svensk sammansättning för ett område där ritning visas; Hunspell känner inte igen ordet.
+
+## Batch 014
+
+- `Gtk`, `Application`, `Grid`, `Notebook`: GTK-/gtkmm-klassnamn eller delar av produktnamn; tekniska namn bevaras i dokumentation och kod.
+- `Cambalache`: namn på grafiskt GTK-gränssnittsverktyg.
+- `expand`, `margin`: egenskapsnamn i GTK-källtexten, markerade med DocBook-emphasis; lämnas oförändrade som tekniska termer.
+- `Flikvy`, `flikvyer`, `fliksidor`: kontextuella GTK-termer och svenska sammansättningar.
+- `konstruktorn`: korrekt bestämd form av *konstruktor*; falskt positivt i den installerade ordlistan.
