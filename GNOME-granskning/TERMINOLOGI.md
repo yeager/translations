@@ -1163,6 +1163,9 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | selection model (GTK) | markeringsmodell | Modell som hanterar markering av objekt i en vy. |
 | factory (GTK list model) | fabrik | Skapar presentationsobjekt för listvyernas data. |
 | list widget | listwidget | Widget som visar listdata. |
+| view (GTK list model) | vy | Widget som visar modelldata. |
+| sorting (GTK list model) | sortering | Ordning av objekt i en listmodell. |
+| filtering (GTK list model) | filtrering | Begränsning av vilka objekt som visas i en listmodell. |
 | Notebook (GTK widget) | flikvy | GTK-behållare med flikar; API-typen `Gtk::Notebook` behålls i kod. |
 | Grid (GTK layout widget) | rutnät | GTK-widget som placerar underordnade widgetar i rader och kolumner. |
 | Box / boxes (Gtk::Box layout) | box / boxar | GTK:s behållarwidget; API-klassen `Gtk::Box` behålls i kod. |
