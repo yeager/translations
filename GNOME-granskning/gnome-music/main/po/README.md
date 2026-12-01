@@ -10,4 +10,4 @@ Hela katalogen är radgranskad. Snabbkommandon, navigering och inställningar an
 
 `msgfmt --check --check-format`, `msgcmp` och `l10n-lint --language sv` passerar utan fel eller varningar. l10n-lint visar två informationsnotiser om längre men tydliga svenska knappnamn: ”Spela i slumpmässig ordning” och ”Ta bort stjärnmärkning”. Egen kontroll av printf-platshållare, markup, radbrytningar och acceleratorer passerar. `hunspell -d sv_SE -l` flaggar endast enumvärdena `none`, `song` och `shuffle`, som inte ska översättas.
 
-Katalogen är komplett och står i inskickningskö.
+Inskickad 2026-12-01 10:50 UTC med kommentaren ”Granskad och klar” (åtgärd 1582942). Aktivitetssidan visar 123/0/0; den sammanslagna filen matchar alla 123 aktiva översättningar.

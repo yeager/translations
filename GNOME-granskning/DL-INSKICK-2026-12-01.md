@@ -12,6 +12,7 @@ Endast kompletta och radgranskade kataloger med ändrade översättningar skicka
 | refine | main | po | 9 korrigerade | Uppladdad 10:20 UTC med ”Granskad och klar”; aktivitet [1582932](https://l10n.gnome.org/vertimus/refine/main/po/sv/) visar sammanslagen fil 85/0/0, identisk i aktiva översättningar. |
 | schemes | main | po | 6 korrigerade | Uppladdad 10:30 UTC med ”Granskad och klar”; aktivitet [1582934](https://l10n.gnome.org/vertimus/schemes/main/po/sv/) visar sammanslagen fil 111/0/0, identisk i aktiva översättningar. |
 | libgedit-tepl | main | po | 7 korrigerade | Uppladdad 10:40 UTC med ”Granskad och klar”; aktivitet [1582937](https://l10n.gnome.org/vertimus/libgedit-tepl/main/po/sv/) visar sammanslagen fil 118/0/0, identisk i aktiva översättningar. |
+| gnome-music | main | po | 4 korrigerade | Uppladdad 10:50 UTC med ”Granskad och klar”; aktivitet [1582942](https://l10n.gnome.org/vertimus/gnome-music/main/po/sv/) visar sammanslagen fil 123/0/0, identisk i aktiva översättningar. |
 
 `gnome-text-editor/main/help` skickades inte in: dagens granskning ändrade endast bildmetadata, inte någon översättning. `packagekit/main/po` skickades inte till Damned Lies eftersom komponenten är skrivskyddad och sköts via Weblate.
 
