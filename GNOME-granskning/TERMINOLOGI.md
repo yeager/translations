@@ -1158,6 +1158,8 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | single-item container | behållare med en widget | GTK-behållare som har en enda underordnad widget. |
 | aspect ratio | bildförhållande | Förhållandet mellan bredd och höjd. |
 | widget packing | placering av widgetar | GTK-systemet som ordnar och dimensionerar widgetar i behållare. |
+| Notebook (GTK widget) | flikvy | GTK-behållare med flikar; API-typen `Gtk::Notebook` behålls i kod. |
+| Grid (GTK layout widget) | rutnät | GTK-widget som placerar underordnade widgetar i rader och kolumner. |
 | Box / boxes (Gtk::Box layout) | box / boxar | GTK:s behållarwidget; API-klassen `Gtk::Box` behålls i kod. |
 | multiple-item container | behållare med flera widgetar | Behållare som kan innehålla flera underordnade widgetar. |
 | container widget | behållarwidget | Widget som rymmer andra widgetar. |
