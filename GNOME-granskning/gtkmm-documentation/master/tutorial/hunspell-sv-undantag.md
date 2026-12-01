@@ -72,3 +72,10 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `pixbuf`: GDK/GTK-bildbuffertterm.
 - `iteratorn`, `vykolumn`, `vykolumnen`, `vykolumner`: svenska böjningar/sammansättningar för iterator respektive vy och kolumn.
 - `återanropsfunktion`: svensk term för callback; korrekt sammansättning som saknas i ordlistan.
+
+## Batch 019
+
+- `TreeSortable`, `TreeModelSort`, `TreeModel`, `TreeStore`, `ListStore`, `TreeView`, `Gtk::TreeView::Selection`, metodnamn, kodexempel och C++-identifierare: GTK-/gtkmm-API som bevaras.
+- `widgetar`, `kolumnrubrik`, `standardbibliotekets`, `återanropsfunktion`, `iteratorn`, `iteratorer`, `demonstration`, `demonstrationskategori`: avsiktliga svenska ord och sammansättningar i dokumentationstext.
+- `C++:s`, `API:et` och fragment som `:s`, `:et`, `-loop`: ordlistehantering av förkortningsböjning respektive bindestreckssammansättning.
+- Engelska API-ord som `children`, `begin`, `end`, `changed`, `selected`, `select`, `path`, `iterator`, `true`, `false`, `function`, `foreach`, `column`, `rows`, `gtk`, `iter`, `Row` förekommer endast som tekniska namn, kodfragment eller signallabel. Se rålistan `batches/hunspell-unknown-batch-019.txt`.

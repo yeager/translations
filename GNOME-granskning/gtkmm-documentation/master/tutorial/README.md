@@ -27,3 +27,5 @@
 - Batchkontroller: `l10n-lint --language sv` utan `--gtk` visar 0 fel/0 varningar för batch 002–009; anpassade jämförelser av DocBook-taggar, URL:er, kod, kommandon och tekniska element passerar; `hunspell -d sv_SE -l` körd. Okända markeringar och fackord dokumenteras i `batches/hunspell-unknown-batch-002.txt` och `hunspell-sv-undantag.md`.
 - Senaste POT och källkontext hämtades en gång; källrevision `b89295e22598db8697d1aa22dd528a103d956c9b`.
 - PO-filen är inte färdig. Slutlig filkontroll med `msgfmt --check` görs först när hela katalogen är klar.
+
+- Batch 019: 36 poster om iteration, markering, sortering, dra och släpp och snabbmenyer; 611 översatta, 0 fuzzy, 1 692 oöversatta. `l10n-lint` utan `--gtk`: 0 fel/0 varningar; skyddade DocBook-taggar och API-identifierare passerar.
