@@ -1,8 +1,10 @@
 # Home Assistant Core – aktuell Lokalise-status
 
-Uppdaterad 2026-12-01. Core-granskningen pågår och är inte färdig. Senaste upstream `dev`: `f640abd4fedef6e75a0e3f86777f3cbaa909cc65`.
+Uppdaterad 2026-12-02. Core-granskningen pågår och är inte färdig. Senaste upstream `dev`: `f640abd4fedef6e75a0e3f86777f3cbaa909cc65`.
 
 ## Senaste ändringar
+
+- **Batch 0340, fjärde batchen om 120 tidigare ospårade nycklar:** alla 120 hämtades live och granskades mot aktuell Core-källtext. Sju texter rättades, sparades och återlästes; 113 behölls. 0 tomma mål, plural- eller platshållarfel; alla mål är verifierade. svlang hittade inga skrivregelfel. Två korta Bosch-termer om ventilintervall är markerade som osäkra. TMX validerar med 65 198 enheter. [Radrapport](Lokalise/2026-12-02-reviewed-core-uncovered-0340-next-120/report.md).
 
 - **Batch 0339, tredje batchen om 120 tidigare ospårade nycklar:** alla 120 hämtades från Lokalise live och matchades mot aktuell Core-källtext. 12 rättelser sparades och återlästes; 108 texter behölls. 0 tomma mål, plural- eller platshållarfel; alla mål är verifierade (is_unverified=false). svlang hittade inga skrivregelfel. TMX validerar med 65 084 enheter. [Radrapport](Lokalise/2026-12-01-reviewed-core-uncovered-0339-next-120/report.md).
 
@@ -12,7 +14,7 @@ Uppdaterad 2026-12-01. Core-granskningen pågår och är inte färdig. Senaste u
 
 - **Batch 0336, 88 nya radgranskningar:** av 120 ursprungliga kandidater hade 32 redan spår och exkluderades. 88 granskades; fyra felaktiga översättningar rättades och återlästes i Lokalise. De felaktigt dubbelräknade batch 0335-posterna togs bort och TMX återställdes innan riktiga poster lades till. [Radrapport och exkluderingslista](Lokalise/2026-12-01-reviewed-core-uncovered-0336-mixed-integration-keys/report.md).
 
-- **Täckningskontroll korrigerad:** den breda kontrollen som kunde räkna index som granskning gav ett falskt resultat på 0 kvar. Strikt kontroll utesluter snapshots, index, inventeringar och sammanfattningar; den hittar nu **62 921 av 68 753** källnycklar med spår och **5 832 utan matchande dokumenterat radspår**. Det är granskningsspårens täckning, inte ett påstående om tomma/oreviderade Lokalise-mål. Nästa batch väljs från den strikt verifierade listan och kontrollen räknas om efter varje batch.
+- **Täckningskontroll korrigerad:** den breda kontrollen som kunde räkna index som granskning gav ett falskt resultat på 0 kvar. Strikt kontroll utesluter snapshots, index, inventeringar och sammanfattningar; den hittar nu **63 041 av 68 753** källnycklar med spår och **5 712 utan matchande dokumenterat radspår**. Det är granskningsspårens täckning, inte ett påstående om tomma/oreviderade Lokalise-mål. Nästa batch väljs från den strikt verifierade listan och kontrollen räknas om efter varje batch.
 
 - **Batch 0334, aktuell källnyckelsavstämning:** 203 råa nyckelnamnsavvikelser klassificerades mot källrevision `f640abd4fedef6e75a0e3f86777f3cbaa909cc65` och Lokalise live. 198 mål finns under felaktiga nyckelnamn men har källmatchande, sparad svensk text; 4 täcks av befintliga ägar-/pluralnycklar; endast LaMetric `Win 2` saknar nyckel. Alla 198 och tre ägare återlästes; två ändrade värden synkades till TM. En lokal `Vinst 2`-post finns i TM med status `locally-proposed-unsaved`. TMX validerar med 64 695 enheter. Nyckelnamn och saknad post kräver `Manage keys` (API gav 403). [Avstämningsrapport](Lokalise/2026-12-01-current-core-key-name-reconciliation/report.md).
 
@@ -29,7 +31,7 @@ Uppdaterad 2026-12-01. Core-granskningen pågår och är inte färdig. Senaste u
 
 ## Täckning och nästa steg
 
-Aktuell strikt täckningskontroll mot 68 753 källnycklar visar 62 681 med dokumenterat radgranskningsspår och 5 832 utan matchande spår. Kontrollens underlag finns i `.ha_audit_review_coverage.py`; den utesluter key-index, inventeringar, snapshots och generella sammanfattningar. Första 360 i den verifierade kön är nu granskade (batch 0337–0339). Fortsätt med nästa nycklar på den kvarvarande listan och kontrollera källtext, referenser och Lokalise live före granskning. Källnycklar som saknar aktiv Lokalise-post ska särredovisas, inte räknas som översatta. Fullständig Core-granskning är inte klar.
+Aktuell strikt täckningskontroll mot 68 753 källnycklar visar 63 041 med dokumenterat radgranskningsspår och 5 712 utan matchande spår. Kontrollens underlag finns i `.ha_audit_review_coverage.py`; den utesluter key-index, inventeringar, snapshots och generella sammanfattningar. Första 360 i den verifierade kön är nu granskade (batch 0337–0340). Fortsätt med nästa nycklar på den kvarvarande listan och kontrollera källtext, referenser och Lokalise live före granskning. Källnycklar som saknar aktiv Lokalise-post ska särredovisas, inte räknas som översatta. Fullständig Core-granskning är inte klar.
 
 ## Kvarstående uppföljningar
 
@@ -37,4 +39,4 @@ Aktuell strikt täckningskontroll mot 68 753 källnycklar visar 62 681 med dokum
 - **Återkontrollerat mot samma revision:** MQTT-klimatets `preset_mode_state_topic` och `preset_mode_value_template` refererar fortfarande till fläktinställningarnas beskrivningar (`homeassistant/components/mqtt/strings.json`, raderna 530–531). Detta är en upstream-källbugg, inte en översättningsändring; behålls som rapporterad uppföljning.
 - Lokalises `is_reviewed`-flagga kunde inte sättas för 324 granskade HA-poster: PUT gav 403 och GET bekräftade oförändrad text och `is_reviewed=false`. Kräver Reviewer/review permission.
 
-Fullständig Core-granskning är **inte klar**: den strikta spårkontrollen visar 5 832 källnycklar utan dokumenterat radspår. Därutöver saknas LaMetric `Win 2`-nyckeln och 198 sparade mål sitter under felaktiga nyckelnamn; dessa nyckelhanteringsåtgärder kräver `Manage keys`. Lokalises `is_reviewed` API-flagga kan inte sättas med nuvarande behörighet. Täckningsantalet gäller dokumenterade radspår; varje nästa post måste verifieras live innan den räknas som granskad.
+Fullständig Core-granskning är **inte klar**: den strikta spårkontrollen visar 5 712 källnycklar utan dokumenterat radspår. Därutöver saknas LaMetric `Win 2`-nyckeln och 198 sparade mål sitter under felaktiga nyckelnamn; dessa nyckelhanteringsåtgärder kräver `Manage keys`. Lokalises `is_reviewed` API-flagga kan inte sättas med nuvarande behörighet. Täckningsantalet gäller dokumenterade radspår; varje nästa post måste verifieras live innan den räknas som granskad.

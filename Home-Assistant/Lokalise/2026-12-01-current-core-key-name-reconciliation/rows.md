@@ -6,7 +6,7 @@
 - **4** källblad täcks av befintliga liveägare/pluralnycklar: Denon `other`, Light RGBW-beskrivningen och Roborock `one`/`two`. Alla tre Lokalise-ägare återlästes; engelska och svenska finns, verifierade och icke-tomma.
 - **1** faktisk nyckel saknas: LaMetric `Win 2`. Förslaget `Vinst 2` är sparat som lokalt förslag i TMX med status `locally-proposed-unsaved`; det är inte markerat som befintlig Lokalise-text.
 - Effektiv källtäckning: 68 752 av 68 753 strängar (99,9985 %). Det återstår 198 felaktiga nyckelnamn att rätta och en nyckel att skapa; båda kräver `Manage keys`. Ett ofarligt tomt POST till `/keys` gav `403 Forbidden` och skapade inget.
-- Källinventeringens tidigare etikett ”203 saknade nycklar” var missvisande. Den är korrigerad i [aktuell status](../../CURRENT-STATUS-2026-12-01.md) och inventeringsfilen.
+- Källinventeringens tidigare etikett ”203 saknade nycklar” var missvisande. Den är korrigerad i [aktuell status](../../CURRENT-STATUS-2026-12-02.md) och inventeringsfilen.
 
 ## 198 befintliga översättningar under felaktiga Lokalise-nyckelnamn
 
