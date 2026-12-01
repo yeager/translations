@@ -10,3 +10,15 @@
 - Hunspell-svenska: inga stavfel hittades. Dokumenterade undantag bland ändrade strängar: produktnamnet `GHex`; tekniska termer `ASCII`, `Quadword`, `little-endian`, `0x`, `fd`; samt korrekta sammansättningar som `hexdata`, `hexsiffra`, `byteintervall`, `byteposition` och `hexvyn`. Acceleratorn `_` delar upp `Å_ngra` och `Å_terställ` i ordfragment.
 - Översättarmetadata: `Daniel Nylander <gnome@danielnylander.se>`, 2026-11-26.
 - GNOME-inskick: inget — enligt arbetsinstruktionen.
+
+## Validering inför inskickning (2026-12-01)
+
+- Senaste POT: `ghex.master.live-2026-12-01.pot` (260 poster; SHA-256 `2a78cc919d1c9d0454433f03003393ce733ccf3f9f0fa3c07f2c54e99edc6ff6`). Den granskade filen matchar POT exakt.
+- 60 aktiva PO-poster ändrade jämfört med originalet.
+- `msgcmp --use-fuzzy` och `msgfmt --check --check-format`: godkända.
+- `l10n-lint --language sv`: 0 fel, 1 varningar. l10n-lintens tankstrecksnotis gäller postnumret `02110-1301` i Free Software Foundations adress (ZIP+4), som ska återges exakt.
+- `hunspell -d sv_SE -l` kördes separat på filens svenska målsträngar. 53 unika flaggningar sparade i `hunspell-pre-submit-unknown-2026-12-01.txt`. Exempel: `GHex`, `hexadecimalredigering.`, `ASCII-representationen`, `Logan`, `Rathbone`, `ASCII`, `License`, `Free`, `Foundation`, `GHex.`, `Inc.`, `Fifth`. Flaggningarna är potentiella undantag (acceleratorfragment, produkt-/protokoll-/API-namn, formatkoder eller tekniska sammansättningar). Rålistan finns sparad; flaggningarna är inte automatiskt godtagna stavningar.
+- Last-Translator: `Daniel Nylander <gnome@danielnylander.se>`.
+## Inskickning till Damned Lies — 2026-12-01
+
+Inskickad via Damned Lies API med kommentaren **Granskad och klar** (åtgärd 1583099). [Aktivitetssida](https://l10n.gnome.org/vertimus/ghex/master/po/sv/). Den senaste sammanslagna filen `ghex.master.po.merged-1583099.po` visar **260/0/0** och alla aktiva källnycklar, översättningar, pluralformer och fuzzy-flaggor matchar den granskade katalogen.

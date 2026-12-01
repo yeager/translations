@@ -11,3 +11,17 @@
 - Lintundantag: `fm` och `em` skrivs med gemener på svenska; `jobb` och `försök` har samma form i båda pluralformerna. Lintervarningarna är därför falsklarm, inte oåtgärdade översättningsfel.
 - GNOME-inskick: inget. Filen är endast färdig lokalt enligt instruktionen att inte skicka in ännu.
 - Artefakter: `gnome-control-center.main.sv.original.po`, `gnome-control-center.main.sv.reviewed.po`, `gnome-control-center.main.sv.review.diff`, `gnome-control-center.main.pot` och `activity-2026-11-29.html`.
+
+## Validering inför inskickning (2026-12-01)
+
+- Senaste POT: `gnome-control-center.main.live-2026-12-01.pot` (2172 poster; SHA-256 `bc67e3677a3be684b9679f8808d34c703cfe1be1183377d6649ef201ceba5cbb`). Den granskade filen matchar POT exakt.
+- 41 aktiva PO-poster ändrade jämfört med originalet.
+- `msgcmp --use-fuzzy` och `msgfmt --check --check-format`: godkända.
+- `l10n-lint --language sv`: 0 fel, 5 varningar. l10n-lint flaggar versalerna `AM`/`PM` och identiska svenska pluralformer för ”jobb” och ”försök”. Det är etablerade förkortningar och giltiga identiska svenska pluralformer.
+- `hunspell -d sv_SE -l` kördes separat på filens svenska målsträngar. 304 unika flaggningar sparade i `hunspell-pre-submit-unknown-2026-12-01.txt`. Exempel: `dardprogram`, `Öp`, `pna`, `Skä`, `rmbilder`, `Lj`, `ud`, `latstjänster`, `ortkommandon`, `terställ`, `ngra`, `usik`. Flaggningarna är potentiella undantag (acceleratorfragment, produkt-/protokoll-/API-namn, formatkoder eller tekniska sammansättningar). Rålistan finns sparad; flaggningarna är inte automatiskt godtagna stavningar.
+- Last-Translator: `Daniel Nylander <gnome@danielnylander.se>`.
+## Inskickning till Damned Lies — 2026-12-01
+
+Inskickad via Damned Lies API med kommentaren **Granskad och klar** (åtgärd 1583103). [Aktivitetssida](https://l10n.gnome.org/vertimus/gnome-control-center/main/po/sv/). Den senaste sammanslagna filen `gnome-control-center.main.po.merged-1583103.po` visar **2172/0/0** och alla aktiva källnycklar, översättningar, pluralformer och fuzzy-flaggor matchar den granskade katalogen.
+
+Statistik-API:t låg efter uppladdningen (2140/27/5); aktivitetssidan och den hämtade sammanslagna PO-filen bekräftar slutresultatet.

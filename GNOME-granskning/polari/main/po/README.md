@@ -10,3 +10,15 @@
 - Terminologi för rum/kanal, smeknamn, tysta/avtysta och offentlig delningstjänst finns i GNOME:s terminologilista.
 - Översättarmetadata: `Daniel Nylander <gnome@danielnylander.se>`, 2026-11-26.
 - GNOME-inskick: inget — enligt arbetsinstruktionen.
+
+## Validering inför inskickning (2026-12-01)
+
+- Senaste POT: `polari.main.live-2026-12-01.pot` (205 poster; SHA-256 `58127a855bd9a420c8885b004a5c7d7120c4b3292d1e34898a40f26abe810afc`). Den granskade filen matchar POT exakt.
+- 77 aktiva PO-poster ändrade jämfört med originalet.
+- `msgcmp --use-fuzzy` och `msgfmt --check --check-format`: godkända.
+- `l10n-lint --language sv`: 0 fel, 0 varningar. Inga l10n-lint-varningar återstår.
+- `hunspell -d sv_SE -l` kördes separat på filens svenska målsträngar. 18 unika flaggningar sparade i `hunspell-pre-submit-unknown-2026-12-01.txt`. Exempel: `Polari`, `Müllner`, `Identify`, `Identify-kommando`, `Identify-användarnamn`, `Identify-kommandot`, `username`, `erveradress`, `sä`, `ker`, `erkställ`, `Polari-konfiguration`. Flaggningarna är potentiella undantag (acceleratorfragment, produkt-/protokoll-/API-namn, formatkoder eller tekniska sammansättningar). Rålistan finns sparad; flaggningarna är inte automatiskt godtagna stavningar.
+- Last-Translator: `Daniel Nylander <gnome@danielnylander.se>`.
+## Inskickning till Damned Lies — 2026-12-01
+
+Inskickad via Damned Lies API med kommentaren **Granskad och klar** (åtgärd 1583120). [Aktivitetssida](https://l10n.gnome.org/vertimus/polari/main/po/sv/). Den senaste sammanslagna filen `polari.main.po.merged-1583120.po` visar **205/0/0** och alla aktiva källnycklar, översättningar, pluralformer och fuzzy-flaggor matchar den granskade katalogen.

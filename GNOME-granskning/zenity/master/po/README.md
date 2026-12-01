@@ -17,3 +17,15 @@
 - `hunspell-sv` kördes på ändrade texter. Undantag: `Ikonfilen` (böjd form av den korrekta sammansättningen *ikonfil*) och `Zenity` (produktnamn). Se `hunspell-sv-undantag.txt`.
 
 Ingen GNOME-inskickning har gjorts.
+
+## Validering inför inskickning (2026-12-01)
+
+- Senaste POT: `zenity.master.live-2026-12-01.pot` (203 poster; SHA-256 `740ef245c4d1255970345352be7296c921f8ab865ab57b23418d1e9a9a15532d`). Den granskade filen matchar POT exakt.
+- 63 aktiva PO-poster ändrade jämfört med originalet.
+- `msgcmp --use-fuzzy` och `msgfmt --check --check-format`: godkända.
+- `l10n-lint --language sv`: 0 fel, 3 varningar. l10n-lint flaggar borttagen kolon i versionsmetadata av formen ”Since: 4.4”; den svenska formuleringen anger versionsgränsen naturligt utan kolon.
+- `hunspell -d sv_SE -l` kördes separat på filens svenska målsträngar. 38 unika flaggningar sparade i `hunspell-pre-submit-unknown-2026-12-01.txt`. Exempel: `Zenity`, `skalskript`, `--extra-button`, `--file-selection`, `utfasad`, `Zenity.`, `zenity`, `--help`, `stdin`, `UTFASAD`, `--icon`, `IKONNAMN`. Flaggningarna är potentiella undantag (acceleratorfragment, produkt-/protokoll-/API-namn, formatkoder eller tekniska sammansättningar). Rålistan finns sparad; flaggningarna är inte automatiskt godtagna stavningar.
+- Last-Translator: `Daniel Nylander <gnome@danielnylander.se>`.
+## Inskickning till Damned Lies — 2026-12-01
+
+Inskickad via Damned Lies API med kommentaren **Granskad och klar** (åtgärd 1583126). [Aktivitetssida](https://l10n.gnome.org/vertimus/zenity/master/po/sv/). Den senaste sammanslagna filen `zenity.master.po.merged-1583126.po` visar **203/0/0** och alla aktiva källnycklar, översättningar, pluralformer och fuzzy-flaggor matchar den granskade katalogen.
