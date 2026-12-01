@@ -224,3 +224,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `Gtk::Builder`, `Gtk`, `GtkWidget`, `Gtk::Application`, `Gtk::Box`, `Gdk::Pixbuf`, `Pango::Font`, `Glib::Object`, `Glib::RefPtr<>`, `Cairo::RefPtr<>`, `Cairomm`, `RefPtr`, `MyContainer`, `pButton`, `run()`, `window`, `remove()`, `create()`, `append()`, `manage()`, `unref()`, `pixbuf`, `gtkmm`, `gtk3`, `gtk4`, `new`, `delete`, `.ui` och `UI`: produktnamn, identifierare, API, exempelvariabler och filändelser.
 - **smartpekare**, **-objekt**, **-kod** och **.ui-filen**: svenska termer och korrekta sammansättningar i dokumentationens kontext.
 - **Stroustrup** och **Josuttis**: författarnamn i bibliografiska hänvisningar; engelska boktitlar bevaras.
+
+## Batch 038 — 2026-12-01
+
+- `Cambalache`, `Gtk`, `Gtk::Window`, `Gtk::Dialog`, `Gtk::Builder`, `Gtk::Application`, `Glib::Property`, `Glib::ObjectBase`, `Glib::RefPtr`, `GType`, `GtkWindow`, `BaseObjectType`, `nullptr`, `null`, `create_from_*()`, `add_from_*()`, `get_widget()`, `get_widget_derived()`, `manage()`, `gtkmm`, `gtk3`, `gtk4`, `i18n`, `l10n`, `UI`, `.ui`, `derived`, `typedef`, `MyContainer`, `pButton`, `run()`, `remove()`, `create()` och XML: produktnamn, kod-/API-identifierare, versioner och förkortningar.
+- **konstruktor**, **konstruktorn**, **-objekt**, **-klasser**, **-program**, **-systemet**, **-kod**, **ui-filen** och **typedef-namnet**: svenska facktermer och korrekta sammansättningar i sammanhanget.
