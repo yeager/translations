@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: chatty main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/World/Chatty/issues\n"
-"POT-Creation-Date: 2026-10-20 13:04+0000\n"
-"PO-Revision-Date: 2026-11-30 00:00+0100\n"
+"POT-Creation-Date: 2026-11-13 16:52+0000\n"
+"PO-Revision-Date: 2026-12-01 11:50+0000\n"
 "Last-Translator: Daniel Nylander <gnome@danielnylander.se>\n"
 "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
 "Language: sv\n"
@@ -291,10 +291,10 @@ msgstr ""
 "Det uppstod ett fel vid visning av hjälp:\n"
 "%s"
 
-#: src/chatty-application.c:193 src/chatty-manager.c:681
-#: src/chatty-message-bar.c:468 src/purple/chatty-purple-notify.c:35
-#: src/purple/chatty-purple.c:199 src/purple/chatty-purple.c:619
-#: src/dialogs/chatty-new-chat-dialog.c:227
+#: src/chatty-application.c:193 src/chatty-chat-page.c:269
+#: src/chatty-manager.c:681 src/chatty-message-bar.c:468
+#: src/purple/chatty-purple-notify.c:35 src/purple/chatty-purple.c:199
+#: src/purple/chatty-purple.c:619 src/dialogs/chatty-new-chat-dialog.c:227
 #: src/dialogs/chatty-settings-dialog.c:219
 #: src/dialogs/chatty-settings-dialog.c:668
 #: src/dialogs/chatty-settings-dialog.c:705
@@ -365,17 +365,45 @@ msgstr "Dina meddelanden krypteras"
 msgid "Your messages are not encrypted"
 msgstr "Dina meddelanden krypteras inte"
 
-#: src/chatty-chat.c:726
+#: src/chatty-chat-page.c:267
+msgid "Failed to Delete Message"
+msgstr "Det gick inte att ta bort meddelandet"
+
+#: src/chatty-chat-page.c:303
+msgid "Delete Message?"
+msgstr "Ta bort meddelandet?"
+
+#: src/chatty-chat-page.c:304
+msgid ""
+"The message will be deleted for everyone in this chat. This can't be undone."
+msgstr ""
+"Meddelandet tas bort för alla i den här chatten. Det går inte att ångra."
+
+#: src/chatty-chat-page.c:307 src/purple/chatty-purple.c:293
+#: src/chatty-window.c:396 src/chatty-window.c:492
+#: src/dialogs/chatty-settings-dialog.c:483
+#: src/ui/chatty-dialog-wrong-pw.ui:23 src/ui/chatty-dialog-new-chat.ui:31
+#: src/ui/chatty-settings-dialog.ui:25 src/ui/chatty-settings-dialog.ui:55
+#: src/ui/chatty-settings-dialog.ui:75 src/ui/chatty-verification-page.ui:129
+#: src/ui/chatty-verification-page.ui:158
+msgid "_Cancel"
+msgstr "_Avbryt"
+
+#: src/chatty-chat-page.c:308
+msgid "_Delete"
+msgstr "_Ta bort"
+
+#: src/chatty-chat.c:755
 msgid "Empty room"
 msgstr "Tomt rum"
 
 #. TRANSLATORS: %s are name/user-id/phone numbers of two users
-#: src/chatty-chat.c:733
+#: src/chatty-chat.c:762
 #, c-format
 msgid "%s and %s"
 msgstr "%s och %s"
 
-#: src/chatty-chat.c:735
+#: src/chatty-chat.c:764
 #, c-format
 msgid "%s and %u other"
 msgid_plural "%s and %u others"
@@ -572,7 +600,11 @@ msgstr ""
 msgid "Don't Show Again"
 msgstr "Visa inte igen"
 
-#: src/chatty-message.c:230
+#: src/chatty-message-row.c:379
+msgid "Message deleted"
+msgstr "Meddelandet har tagits bort"
+
+#: src/chatty-message.c:256
 msgid "Got an encrypted message, but couldn't decrypt due to missing keys"
 msgstr ""
 "Fick ett krypterat meddelande, men kunde inte dekryptera på grund av saknade"
@@ -662,15 +694,6 @@ msgstr "Auktorisera %s?"
 #, c-format
 msgid "Add %s to contact list"
 msgstr "Lägg till %s i kontaktlistan"
-
-#: src/purple/chatty-purple.c:293 src/chatty-window.c:396
-#: src/chatty-window.c:492 src/dialogs/chatty-settings-dialog.c:483
-#: src/ui/chatty-dialog-wrong-pw.ui:23 src/ui/chatty-dialog-new-chat.ui:31
-#: src/ui/chatty-settings-dialog.ui:25 src/ui/chatty-settings-dialog.ui:55
-#: src/ui/chatty-settings-dialog.ui:75 src/ui/chatty-verification-page.ui:129
-#: src/ui/chatty-verification-page.ui:158
-msgid "_Cancel"
-msgstr "_Avbryt"
 
 #: src/purple/chatty-purple.c:294
 msgid "Authorize"
@@ -1602,6 +1625,10 @@ msgstr "_Ta bort chatt"
 #: src/ui/chatty-message-row.ui:161
 msgid "Copy Text"
 msgstr "Kopiera text"
+
+#: src/ui/chatty-message-row.ui:170
+msgid "Delete Message"
+msgstr "Ta bort meddelande"
 
 #: src/ui/chatty-pp-chat-info.ui:23 src/ui/chatty-pp-account-details.ui:39
 msgid "Change Avatar"

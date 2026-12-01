@@ -13,6 +13,8 @@
 - `l10n-lint --language sv --max-warnings 1`: 0 fel, 1 varning. Den enda varningen gäller att svensk singular och plural för `{} pending job(s) in queue` har samma översättning; det är korrekt eftersom `jobb` har samma form i båda numerusformerna.
 - Platshållar-, plural-, markup- och acceleratorjämförelse: inga fel. Inga acceleratorer använder å, ä eller ö.
 - Hunspell `sv_SE`: efter att formatering, mejladresser och tekniska identifierare rensats återstår bara accepterade undantag: gemena format-/produktord i desktop-nyckelord (`djvu`, `tiff`, `papers`) och korrekta sammansättningar (`Dokumentvy`, `höger-till-vänster-läsriktning`, `presentatörsläge`, `sidcache`, `sidetikett`, `Sidhantering`, `sidval`, `Textmarkörsnavigering`). Filformat, produktnamn, enheter, CLI-argument och identifierare kontrollerades strukturellt och skickades inte till stavningskontrollen.
-- Uppladdning: inte gjord; det aktiva arbetsmålet säger att inget ska skickas till GNOME ännu. Modulen är därför lokalt klar och står i inskickningskön.
+- Uppladdning blockerad vid kontroll 2026-12-01: API visar reservation av Anders Jonsson från 2026-11-20 och endast `WriteAComment` är tillgänglig. API-statistiken är 477/13/3; senaste aktivitetssidan visar en tidigare inskickad fil 493/0/0. Ingen fil skickades in medan en annan översättare har reservationen.
 
 Filerna `original`, `reviewed`, `POT`, `diff`, `review-audit.tsv`, lintresultat och Hunspell-lista bevarar underlaget för radgranskningen.
+
+- Live-API och reservation: [API](api-current-2026-12-01.json), [åtgärder](actions-current-2026-12-01.json), [aktivitet](activity-current-2026-12-01.html).

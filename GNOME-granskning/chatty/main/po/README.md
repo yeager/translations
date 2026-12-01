@@ -2,30 +2,30 @@
 
 - GNOME-modul: [chatty](https://l10n.gnome.org/module/chatty/)
 - Gren och komponent: `main/po`
-- Aktuell aktivitetssida: [svenska översättningen](https://l10n.gnome.org/vertimus/chatty/main/po/sv/)
-- POT: 2026-10-20 13:04+0000 (429 aktiva poster)
-- Granskad: 2026-11-30
-- Status: komplett lokalt; **inte inskickad till GNOME**
+- Aktivitet: [svenska översättningen](https://l10n.gnome.org/vertimus/chatty/main/po/sv/)
+- Aktuell POT: hämtad från Damned Lies API 2026-12-01; 435 meddelanden.
+- Status: komplett och inskickad i Damned Lies av Daniel Nylander 2026-12-01 11:57 UTC med ”Granskad och klar” (åtgärd 1582963).
 
 ## Resultat
 
-Alla 429 aktiva strängar har radgranskats mot aktuell POT och källkod. Före granskningen var GNOME-statistiken 429/0/0; efter granskningen är den lokala katalogen 429/0/0 (översatta/luddiga/oöversatta). Ändrade befintliga poster: 49. Nya översättningar: 0. Inga fuzzy-poster eller tomma strängar återstår.
+Alla 435 meddelanden matchar senaste POT och är översatta; 0 fuzzy och 0 oöversatta. Den aktuella granskningen rättade 49 befintliga översättningar och lade till 6 översättningar för nya källsträngar. Damned Lies aktivitetssida visar 435/0/0, och den sammanslagna filen från åtgärd 1582963 matchar den granskade filens aktiva översättningar exakt.
 
-Källkoden granskades från commit `02c43414bf4c73ef8d6c0b80262fe59cb4a16f5a`.
+`Last-Translator` är Daniel Nylander <gnome@danielnylander.se>. Svenska termen ”humörsymboler” och Chattys meddelandeterminologi har bevarats.
 
 ## Kontroller
 
-- `msgfmt --check`: godkänd, 429 översatta meddelanden.
-- `msgcmp` mot aktuell POT: godkänd.
-- Egna jämförelser av platshållare, markup, radbrytningar och acceleratorantal: godkända.
-- `l10n-lint` utan `--gtk`: 0 fel och 2 varningar. Varningarna gäller identiska svenska pluralformer för ”%s and %u other” och kolon i den bokstavliga smileyn `:)`; båda är avsiktliga. Lintens informationsnotiser om minnesträffar har granskats manuellt.
-- Hunspell `sv_SE`: alla 41 okända former granskade; se [undantag](hunspell-sv-undantag.md).
+- `msgcmp` mot senaste POT: godkänd.
+- `msgfmt --check --check-format`: godkänd, 435 översatta meddelanden.
+- Egen jämförelse av platshållare, markup och acceleratorantal: godkänd. Den nya acceleratorn `_Ta bort` använder en giltig latinsk tangent.
+- `l10n-lint --language sv --reference <aktuell POT>` utan `--gtk`: 0 fel och 2 dokumenterade varningar. Identiska pluralformer för “%s and %u other” är naturliga på svenska (”%s och %u till”). Regeln om blanksteg runt `:)` är en falsk signal eftersom tecknen är en bokstavlig smiley i både källtext och översättning.
+- Hunspell `sv_SE` på de sex nya texterna: inga okända ord. Tidigare kontrollerade tekniska termer dokumenteras i [Hunspell-undantag](hunspell-sv-undantag.md).
+- Översättningsminnet `swedish-tm/sv-gnome.po` söktes för nyckelsträngarna; inga direkt användbara träffar hittades.
 
 ## Arkivfiler
 
-- Original: [chatty.main.sv.original.po](chatty.main.sv.original.po)
-- Granskad: [chatty.main.sv.reviewed.po](chatty.main.sv.reviewed.po)
-- Diff: [chatty.main.sv.review.diff](chatty.main.sv.review.diff)
-- POT: [chatty.main.sv.pot](chatty.main.sv.pot)
-- QA-data: [format-check.json](format-check.json), [l10n-lint-final.json](l10n-lint-final.json)
-- Aktivitetssida som hämtades: [activity-current.html](activity-current.html)
+- [Original](chatty.main.sv.original.po)
+- [Granskad](chatty.main.sv.reviewed.po)
+- [Diff](chatty.main.sv.review.diff)
+- [Senaste POT](chatty.main.live-2026-12-01.pot)
+- [Damned Lies sammanslagna fil](chatty.main.sv.merged-2026-12-01.po)
+- [Lintresultat](l10n-lint-final.json), [formatkontroll](format-check.json)
