@@ -1,9 +1,20 @@
 # Home Assistant Core – aktuell Lokalise-status
 
-- Senast granskad: 2026-12-01, positioner 39 038–39 157 (batch 0321).
-- Nästa position: **39 158**.
-- 120/120 rader granskades; alla hade tidigare rapportspår. Varje historisk källtext matchar exakt; inga källvägar förblir olösta.
-- 3 ändringar sparades i Lokalise och API-lästes tillbaka. 0 tomma, pluralnycklar, platshållarfel eller `is_unverified=true`.
-- Kanonisk TMX i `swedish-tm`-rot uppdaterades retroaktivt och validerar med 64 480 enheter; inga TMX-filer ligger i undermappar. Hunspell-sv kompletterades med `rumstoner` och `telefonpip`; 22 tester passerade, ingen release skapades.
-- Kvarstående dokumenterade historiska källvägar från tidigare block: Datadog (2), Immich (2) och Tuya (1), samtliga utan belagd aktuell runtime-mappning.
-- Granskningen fortsätter; Core-omfattningen är inte färdig. Rapport: `2026-12-01-reviewed-core-gap-0321-position-39038-39157/`.
+Uppdaterad 2026-12-01 efter batch 0322.
+
+## Senaste granskning
+
+- Batch **0322**, positioner **39 158–39 277**: 120/120 rader granskade. Nästa position är **39 278**.
+- 80 direkta källmatchningar, 12 live-kontrollerade referenser och 28 exakta historiska Alexa-källmatchningar; 0 olösta källvägar.
+- 12 mål ändrade/synkade i Lokalise och API-lästa tillbaka; alla 120 mål är ifyllda och verifierade. 0 pluralposter eller platshållar-, länk- och inline-kodfel.
+- Samtliga 120 Lokalise-ID:n finns i den kanoniska TMX-filen i `swedish-tm`-rot. TMX-enheter: 64,480; TMX-filer i rot: 23; TMX-filer i undermappar: 0.
+- Hunspell-sv uppdaterad med två validerade poster; 22 tester passerade. Ingen release skapad.
+
+## Kontrollerad historik
+
+- Live-texten matchade tidigare snapshots från 2026-11-26 för samtliga 120 nycklar; ändringar i batch 0322 gjordes efter den nya radgranskningen.
+- Batch 0321: 39 038–39 157; 3 ändringar sparade. Se `2026-12-01-reviewed-core-gap-0321-position-39038-39157/report.md`.
+- Batch 0320: 38 918–39 037; 7 ändringar sparade. Se `2026-12-01-reviewed-core-gap-0320-position-38918-39037/report.md`.
+- Tidigare historiska källvägsuppföljningar från äldre batcher finns kvar; de här 120 nycklarna tillför inga olösta uppföljningar.
+
+**Core-granskningen är pågående, inte färdig.** Nästa arbetsmarkör är position **39 278**. Full rapport: `2026-12-01-reviewed-core-gap-0322-position-39158-39277/report.md`.
