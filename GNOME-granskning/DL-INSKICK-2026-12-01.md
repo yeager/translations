@@ -47,3 +47,5 @@ Kontroll av övriga aktuella köposter: Nautilus senaste lokala granskning är k
 | Constrict | main | po | 8 korrigerade | Uppladdad 13:00 UTC med ”Granskad och klar” (åtgärd 1583014); aktuell POT och sammanslagen fil verifierade till 138/0/0, och sammanslagen PO matchar granskningen. l10n-lint 0 fel/varningar; Hunspell-flaggen gäller två dokumenterade svenska sammansättningar. |
 
 | Curtail | main | po | 8 korrigerade | Uppladdad 13:10 UTC med ”Granskad och klar” (åtgärd 1583015); aktuell POT och sammanslagen fil verifierade till 102/0/0, och sammanslagen PO matchar granskningen. l10n-lint 0 fel/varningar; engelska sökord bevarade enligt källkommentar. |
+
+Kökontroll: `xdg-desktop-portal-gnome/main/po` var felaktigt markerad som väntande. Aktivitet 1582251 visar att den redan skickades 2026-11-28 med ”Granskad och klar”; aktuell POT och sammanslagen PO verifierade mot den granskade filen till 74/0/0. Ingen dubblett skickades; rapporten är korrigerad.
