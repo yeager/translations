@@ -73,6 +73,7 @@ def main() -> int:
     # outputs. Only row-level review reports and their entry/readback artifacts count.
     excluded = (
         "index", "inventory", "snapshot", "manifest", "qa", "changes-readback",
+        "live-readback", "references-readback",
         "audit", "coverage", "reconciliation", "source-and", "reference-owner",
         "tool-assessment", "key-name",
     )
