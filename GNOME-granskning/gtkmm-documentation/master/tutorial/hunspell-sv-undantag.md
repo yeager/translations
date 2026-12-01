@@ -79,3 +79,9 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `widgetar`, `kolumnrubrik`, `standardbibliotekets`, `återanropsfunktion`, `iteratorn`, `iteratorer`, `demonstration`, `demonstrationskategori`: avsiktliga svenska ord och sammansättningar i dokumentationstext.
 - `C++:s`, `API:et` och fragment som `:s`, `:et`, `-loop`: ordlistehantering av förkortningsböjning respektive bindestreckssammansättning.
 - Engelska API-ord som `children`, `begin`, `end`, `changed`, `selected`, `select`, `path`, `iterator`, `true`, `false`, `function`, `foreach`, `column`, `rows`, `gtk`, `iter`, `Row` förekommer endast som tekniska namn, kodfragment eller signallabel. Se rålistan `batches/hunspell-unknown-batch-019.txt`.
+
+## Batch 020
+
+- `DropDown`, `ComboBox`, `Entry`, `ListStore`, `TreeStore`, `TreeView`, `ListView`, `ColumnView`, `Gio::ListModel`, `Glib::Object`, `Pango::FontMap` och andra klass-/metodnamn: GTK-/gtkmm-API som behålls exakt.
+- `rullgardinsmeny`, `heltalskolumn`, `cellrenderare`, `widgetar`, `underklass`, `snabbmeny`, `TreeView-exemplet`: avsiktliga termer och svenska sammansättningar; `cellrenderare` och `widgetar` följer GNOME-terminologin.
+- `-exemplet`, `-fält`, `:et`, `::append`, `::get`, `.signal` och engelska ord som `changed`, `editable`, `enable`, `expression`, `factory`, `model`, `search`, `selected`, `treeview`, `column`: ordlistefragment, API-/kodidentifierare eller tekniska termer som lämnas oförändrade. Se rålistan `batches/hunspell-unknown-batch-020.txt`.
