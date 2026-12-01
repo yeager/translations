@@ -1,10 +1,12 @@
 # Home Assistant Core – aktuell Lokalise-status
 
-Uppdaterad 2026-12-01. Core-granskningen pågår och är inte färdig.
+Uppdaterad 2026-12-01. Core-granskningen pågår och är inte färdig. Senaste upstream `dev`: `f640abd4fedef6e75a0e3f86777f3cbaa909cc65`.
 
 ## Senaste ändringar
 
-- **Helinventering 2026-12-01:** 68 753 aktuella källsträngar jämfördes med 77 997 Lokalise-nycklar. De sju nyupptäckta tomma målen fylldes i batch 0333 och verifierades; den aktuella källmängden har nu 0 tomma mål. 203 källsträngar saknar fortfarande Lokalise-nyckel och kan inte översättas/sparas i projektet med nuvarande API-roll. De redovisas som öppet blockerande omfattning; [inventering och fullständig nyckellista](Lokalise/2026-12-01-reviewed-core-gap-0333-current-empty-targets/current-full-core-inventory.json). Tre käll-/målskillnader är endast radbrytnings-/escapeformat och dokumenteras i inventeringen.
+- **Batch 0334, aktuell källnyckelsavstämning:** 203 råa nyckelnamnsavvikelser klassificerades mot källrevision `f640abd4fedef6e75a0e3f86777f3cbaa909cc65` och Lokalise live. 198 mål finns under felaktiga nyckelnamn men har källmatchande, sparad svensk text; 4 täcks av befintliga ägar-/pluralnycklar; endast LaMetric `Win 2` saknar nyckel. Alla 198 och tre ägare återlästes; två ändrade värden synkades till TM. En lokal `Vinst 2`-post finns i TM med status `locally-proposed-unsaved`. TMX validerar med 64 695 enheter. Nyckelnamn och saknad post kräver `Manage keys` (API gav 403). [Avstämningsrapport](Lokalise/2026-12-01-current-core-key-name-reconciliation/report.md).
+
+- **Helinventering 2026-12-01:** 68 753 aktuella källsträngar jämfördes med 77 997 Lokalise-nycklar. De sju nyupptäckta tomma målen fylldes i batch 0333 och verifierades; den aktuella källmängden har nu 0 tomma mål. Av 203 råa nyckelnamnsavvikelser finns 198 svenska mål under felaktiga nyckelnamn, fyra källblad täcks av befintliga ägare/pluraler och endast LaMetric `Win 2` saknar nyckel. Se [avstämningsrapporten](Lokalise/2026-12-01-current-core-key-name-reconciliation/report.md) och [inventeringen](Lokalise/2026-12-01-reviewed-core-gap-0333-current-empty-targets/current-full-core-inventory.json). Tre käll-/målskillnader är endast radbrytnings-/escapeformat och dokumenteras i inventeringen.
 
 - **Batch 0333, tomma mål:** sju nya AnyList- och Victron GX-poster sparades och återlästes. 7/7 är verifierade; 0 platshållarfel. [Radrapport](Lokalise/2026-12-01-reviewed-core-gap-0333-current-empty-targets/report.md). HA-minnet innehåller 64 661 enheter.
 
@@ -17,12 +19,12 @@ Uppdaterad 2026-12-01. Core-granskningen pågår och är inte färdig.
 
 ## Täckning och nästa steg
 
-Den senaste fullständiga Lokalise API-inventeringen innehåller 77 997 nycklar. Äldre rapporter använder flera snapshotindex och innehåller överlappande återgranskningar, så ett enda positionstal är inte ett tillförlitligt mått på kvarvarande strängar. Nästa steg är att granska obrutna ännu ej täckta rader efter **77 990** och behandla de 203 saknade källnycklarna när nycklar kan skapas i Lokalise. De senaste sju nya nycklarna fanns redan översatta eller fylldes i batch 0333. Nycklar med tidigare komplett rapport ska inte granskas om utan en dokumenterad ändring i källa eller måltext. Nycklar med tidigare komplett rapport ska inte granskas om utan en dokumenterad ändring i källa eller måltext.
+Den senaste fullständiga Lokalise API-inventeringen innehåller 77 997 nycklar. Äldre rapporter använder flera snapshotindex och innehåller överlappande återgranskningar, så ett enda positionstal är inte ett tillförlitligt mått på kvarvarande strängar. Nästa steg är att fortsätta med obrutna nytillkomna Lokalise-rader efter **77 997**; historiska nyckelvägar granskas inte om utan dokumenterad käll- eller måltextdrift. För full Lokalise-täckning återstår att rätta 198 felaktiga nyckelnamn och skapa LaMetric `Win 2`, vilket kräver `Manage keys`.
 
 ## Kvarstående uppföljningar
 
 - Sex äldre nyckelvägar saknar aktuell Core-källa/runtime-referens; de är dokumenterade i batch 0326 `source-path-follow-ups.md`.
 - MQTT-källreferensbuggen för klimatets preset state-topic/value-template kvarstår från batch 0323; se dess `source-code-findings.md`.
-- Äldre Core-käll-/Lokalise-avstämning visar 203 aktuella engelska Core-nycklar som saknades i Lokalise; tidigare importförsök nekades av API-rollens behörighet. Statusen behöver kontrolleras mot aktuell upstream och API-roll innan kvarantal anges.
+- Lokalises `is_reviewed`-flagga kunde inte sättas för 324 granskade HA-poster: PUT gav 403 och GET bekräftade oförändrad text och `is_reviewed=false`. Kräver Reviewer/review permission.
 
-Fullständig Core-granskning är **inte klar**: 203 aktuella källsträngar saknar fortfarande Lokalise-nyckel och kan inte sparas med nuvarande roll; hela nyckelbeståndet återstår att kontrollera efter den obrutna senaste indexpositionen. Statusen skiljer nyöversatta strängar från återgranskade historiska intervall och anger inget ogrundat totalantal kvar.
+Fullständig Core-täckning är **inte klar**: ett LaMetric-mål saknar nyckel och 198 sparade mål sitter under felaktiga nyckelnamn. Kvarstående åtgärder kräver `Manage keys`; den obrutna livegranskningen fortsätter efter senaste positionen. Statusen skiljer nyöversatta strängar från återgranskade historiska intervall och anger inget ogrundat totalantal kvar.
