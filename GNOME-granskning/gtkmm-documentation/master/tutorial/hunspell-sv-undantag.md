@@ -155,3 +155,12 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `external ref`, `figures`, `md5` och de två hexadecimala bildsummorna: oförändrade bildreferenser från källkatalogen.
 - `Cairo-kontexten`, `MIME-typer`, `ritbart`, `ritfunktionen`, `ritområdet`, `släppdata`, `släppmål`, `släppmålet`, `släppåtgärden`, `-koden`, `-objekt`, `-signaler`, `-värde`, `sekund-` och `minut-`: giltiga facktermer, sammansättningar eller orddelar. Hunspell delar ibland sammansättningar vid DocBook-taggar och markerar då ett avsiktligt suffix som ett separat ord.
 - Rålistan finns i `batches/hunspell-unknown-batch-029.txt`. Inga andra misstänkta stavningar återstod efter manuell granskning av rålistan.
+
+
+## Batch 030
+
+- `Clipboard`, `DropTarget`, `Gdk::Clipboard`, `Gdk::Drop`, `Gdk::DragAction`, `Gdk::ContentFormats`, `Gtk::Entry`, `Gtk::TextView`, `Gtk::Widget`, `sigc::slot` samt signal- och metodnamn: bibliotekets klass- och API-namn som behålls exakt.
+- `ExampleWindow::on_button_copy`, `read_text_async`, `connect`, `after`, `false`, `async`, `button`, `copy`, `paste`, `read`, `received`, `bool`, `void` och `sigc::mem_fun`: oförändrade kodnamn, parametrar, typer och värden.
+- `gedit`, `examples/others/dnd`, bildfilen och MD5-summan: produktnamn, sökväg och bildreferens.
+- `MIME-typen`, `standardtextformat`, `återanropsfunktion`, `återanropsfunktioner`, `släppmålet`, `-objekt` och `-värde`: korrekta svenska facktermer, sammansättningar och orddelar som Hunspell inte känner igen.
+- Rålistan finns i `batches/hunspell-unknown-batch-030.txt`; övriga okända ord är kodfragment eller tekniska identifierare.
