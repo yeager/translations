@@ -1,13 +1,14 @@
 # Home Assistant Core – aktuell Lokalise-status
 
-Uppdaterad 2026-12-01 efter batch 0293. Granskningen fortsätter; Core är inte färdiggranskat.
+Uppdaterad 2026-12-01 efter batch 0294. Granskningen fortsätter; Core är inte färdiggranskat.
 
-- Senaste batch: **0293**, indexpositioner 35 678–35 797 (120/120 granskade).
-- Utfallet: 108 källmatchningar, 12 referensanvändningar verifierade mot 8 ägare.
-- Lokalise: 19 korrigeringar sparade via API och lästa tillbaka. Alla 120 har `is_unverified=false`.
-- QA: 0 tomma mål, 0 pluralnycklar, 0 platshållaravvikelser.
-- TMX: `sv-home-assistant-core-lokalise-verified-canonical-2026-12-01.tmx` direkt i `swedish-tm`-roten; 64 402 TU, SHA-256 `05d5d5779d5f231804a58aa054ff2bf5383d5a54833e79e2feb629c4c206b980`.
-- Index: 77 969 nycklar totalt, 77 949 aktiva. 42 nytillkomna nycklar ligger sist i kön och återstår att granska.
-- Nästa position: **35 798**. Indexpositioner är inte antalet återstående ogranskade nycklar.
+- Senaste batch: **0294**, indexpositioner 35 798–35 917 (120/120 granskade).
+- Källutfall: 45 direkta matchningar, 38 referenser och 37 äldre sökvägar mappade till aktuella Core-fält med identisk engelsk text.
+- Lokalise: 13 korrigeringar i intervallet plus en retroaktiv ändring av delad ägare; allt sparat och API-läst tillbaka. Alla 38 referenser matchar.
+- QA: 0 tomma mål, 0 pluralnycklar, 0 platshållaravvikelser; alla mål verifierade.
+- TMX: 64 409 TU, 14 berörda poster, SHA-256 `d8e3d8f5bbf1d9fa724aedab5be91b2a67399575c2054ec6986aef9de8faeaff`; HA/MA TMX-filer ligger direkt i roten av `swedish-tm`.
+- TMX-validatorn uppdaterades för att godta en redan förekommande historisk granskningsstatus; valideringen passerar. Ingen release gjordes.
+- Lokalise-index: 77 969 nycklar totalt, 77 949 aktiva; 42 nya nycklar ligger sist i sekvensen och återstår.
+- Nästa position: **35 918**. Indexpositioner är inte kvarvarande antal.
 
-Senaste rapport: [`2026-12-01-reviewed-core-gap-0293-position-35678-35797/report.md`](2026-12-01-reviewed-core-gap-0293-position-35678-35797/report.md).
+Senaste rapport: [`2026-12-01-reviewed-core-gap-0294-position-35798-35917/report.md`](2026-12-01-reviewed-core-gap-0294-position-35798-35917/report.md).
