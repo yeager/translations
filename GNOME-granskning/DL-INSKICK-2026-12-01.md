@@ -19,3 +19,5 @@ Endast kompletta och radgranskade kataloger med ändrade översättningar skicka
 Kögranskning efter uppladdningarna: `baobab/main/help` (1582235), `baobab/main/po` (1582236) och `krb5-auth-dialog/main/help` (1582249) var redan inskickade; deras sammanslagna PO-filer matchar aktuella granskningar och inga dubbletter gjordes. `gnome-applets/master/accessx-status` var också redan inskickad 2026-11-28 (1582231), men rapporten angav felaktigt att den låg i kö. En identisk ny uppladdning skedde 09:48 UTC (1582926); ingen översättningstext ändrades. Rapporten är korrigerad och markerar dubbletten.
 
 Kökontroll: `libgedit-gtksourceview/main/po` låg felaktigt kvar som lokal köpost. Aktivitet 1582247 visar att exakt samma granskade text redan skickades 2026-11-28 med ”Granskad och klar” (69/0/0); ingen dubblett skickades.
+
+| gupnp-tools | master | po | 7 korrigerade | Uppladdad 11:04 UTC med ”Granskad och klar” (åtgärd 1582945); sammanslagen PO bekräftar 128/0/0 och matchar granskade översättningar. |

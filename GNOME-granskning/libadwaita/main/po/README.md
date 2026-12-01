@@ -1,18 +1,13 @@
 # libadwaita — main/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/libadwaita/main/po/sv/>
-- Käll-POT: `libadwaita.main.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 143 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 143 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 9
+- Aktuell POT hämtad på nytt via Damned Lies API 2026-12-01: 143 aktiva strängar; `msgcmp` bekräftar att granskningen matchar.
+- API före uppladdning: 143 översatta, 0 fuzzy, 0 oöversatta. Ingen tidigare uppladdning finns på aktivitetssidan; ReserveForTranslation och UploadTranslation är tillgängliga.
+- Nya översättningar: 0
+- Rättade befintliga översättningar: 9
 
-Hela katalogen är radgranskad. Versionskommentarer, en stavning,
-tillgänglighetsmeddelandet, färgschemsval, en accelerator och en
-inställningsformulering är rättade. `Last-Translator` är uppdaterad till
-Daniel Nylander `<gnome@danielnylander.se>`.
+Hela katalogen är radgranskad. Versionskommentarer, stavning, hjälpmedelstext, färgscheman, acceleratorer och inställningsbeskrivningar är granskade. `Accessibility` är översatt med ”Hjälpmedel”. `Last-Translator` är Daniel Nylander <gnome@danielnylander.se>.
 
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Informationsnotiser från l10n-lint gäller avsiktligt
-oförändrade licensnamn, förväntade längdskillnader och acceleratorn i
-`Öppna länk`. Den svenska Hunspell-ordlistan saknas lokalt. Ingen
-GNOME-inskickning har gjorts enligt arbetsmålet.
+`msgfmt --check --check-format`, `msgcmp` och `l10n-lint --language sv` passerar utan fel eller varningar. l10n-lint visar informationsnotiser för oförändrade licensnamn, naturligt längre svenska formuleringar och acceleratorn i ”Öppna länk”. Egen kontroll av printf-platshållare, markup, radbrytningar och acceleratorantal passerar. Pluralformen `%u Tab`/`%u Tabs` har `%u` bevarat i båda formerna (`%u flik`, `%u flikar`); `msgfmt` godkänner pluraldefinitionen. Inga acceleratorer använder `ä`, `å` eller `ö`. `hunspell -d sv_SE -l` kördes på ändrade texter; inga okända ord flaggades.
+
+Katalogen är komplett och står i inskickningskö.

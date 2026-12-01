@@ -10,4 +10,6 @@ Hela katalogen är radgranskad. Terminologi för kontrollpunkter och åtgärdsan
 
 `msgfmt --check --check-format`, `msgcmp` och `l10n-lint --language sv` passerar utan fel eller varningar. l10n-lint visar informationsnotiser om flyttade svenska acceleratorpositioner; den egna jämförelsen bekräftar samma antal acceleratorer och inga acceleratorer på `ä`, `å` eller `ö`. Platshållar- och markupkontroller passerar. `hunspell -d sv_SE -l` flaggar endast ”AV-renderaren”, en teknisk sammansättning som är korrekt i AV-renderingskontext.
 
-Katalogen är komplett och står i inskickningskö.
+Katalogen skickades till Damned Lies 2026-12-01 med kommentaren ”Granskad och klar”. Den inskickade sammanslagna filen verifierades mot den granskade filen: 128 översatta, 0 fuzzy och 0 oöversatta.
+
+- Inskickad fil: `gupnp-tools.master.sv.merged-2026-12-01.po` (128 aktiva poster; identisk med granskad fil).
