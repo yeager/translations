@@ -2075,3 +2075,8 @@ Batch 0264: 120/120 rader granskade. 33 direkta aktiva källmatchningar, 75 veri
 ## 2026-12-01 – batch 0265 (position 32 318–32 437)
 
 120/120 poster granskade mot live-Lokalise, Core-källa och historik: 69 direkta matchningar, 42 referenser (42/42 matchar 34 liveägare) och 9 tidigare dokumenterade nycklar utan aktiv källväg. 35 svenska måltexter skiljde sig från snapshots och kontrollerades på nytt; nya textändringar: 0. Alla 111 aktiva mål verifierades i Lokalise (`is_unverified=false`) med API-readback; källsaknade omarkerades. Tomma/plural/platshållarmismatchar: 0. svlang 4/5 10/10, en korrekt passiv UI-text bedömdes manuellt; Hunspell flaggor endast produkt-/versions-/nyckelord. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `21202e0f8ad77f6ef7d04019b5e1b970e88e01705eac1484feb31fea1174a3ce`. Nästa råindexposition: **32438**. Rapport och spår i `Home-Assistant/Lokalise`; enbart TMX till `yeager/swedish-tm`.
+
+
+## 2026-12-01 – batch 0266 (position 32 438–32 557)
+
+120/120 poster granskade: 100 direkta aktiva källmatchningar, 11 referenser (alla matchar 9 liveägare) och 9 äldre nycklar utan aktuell källväg. Alla historiska målskillnader kontrollerades; 30 ändrade snapshots, 0 nya textändringar. Alla 111 aktiva poster verifierade och API-readback bekräftad; 9 utan källväg lämnades omarkerade. Tomma/plural/platshållarmismatchar: 0. svlang 5/5 10/10. Hunspell flaggade 5 tekniska/formatrelaterade poster; `Avfrågningsintervall` har lagts till i hunspell-sv och testerna passerar 22/22. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `e425256ec26ba7abf5c041b6dea9c982882813a41516b6feeeff131f46278ba4`. Nästa råposition: **32558**. Rapport och spår här; till `swedish-tm` skickas endast TMX.
