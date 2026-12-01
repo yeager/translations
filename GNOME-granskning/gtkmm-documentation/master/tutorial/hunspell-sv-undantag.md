@@ -139,3 +139,10 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `-API`, `-program`, `Cairo-kontext`, `Cairo-kontexter`, `Cairo-ritfunktioner`, `linjeskarvsstilen`, `ritfunktion`, `ritmodell`, `ritobjekt`, `rityta`, `ritytan`, `smartpekare`: korrekta svenska sammansättningar, böjningsformer och ordlistefragment.
 - `Ritfunktionen`, `Ritkoden`, `Rityta`: versal i meningsbörjan eller rubrik; saknar versalform i ordlistan.
 - Rålistan finns i `batches/hunspell-unknown-batch-027.txt`.
+
+## Batch 028
+
+- `Cairo`, `Cairos`, `Pango`, `FAQ`: produkt-, bibliotek- och dokumentationsnamn.
+- `Bézierkurvor`, `Pango-layoutobjekt`, `PNG-fil`, `pixbuf`, `ritavsnitt`, `rityta`, `ritytan`, `ritytans`: korrekta svenska facktermer och sammansättningar; den installerade Hunspell-ordlistan saknar dem eller deras böjningsformer.
+- `start-`: avsiktligt sammansättningsfragment i ”start- och slutvinkeln”.
+- Rålistan finns i `batches/hunspell-unknown-batch-028.txt`.

@@ -10933,6 +10933,11 @@ msgid ""
 "ending, with the center of the square at the end point). This setting is set"
 " using the function <methodname>Cairo::Context::set_line_cap()</methodname>."
 msgstr ""
+"Linjeändar kan också ha olika utformning. Som standard slutar linjen exakt "
+"vid ändpunkten; det kallas ett plant avslut. Alternativen är rundat avslut "
+"(med cirkelns mittpunkt vid ändpunkten) och fyrkantigt avslut (med "
+"kvadratens mittpunkt vid ändpunkten). Ange utformningen med funktionen "
+"<methodname>Cairo::Context::set_line_cap()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4940
@@ -10942,11 +10947,15 @@ msgid ""
 "documentation. Dashed lines are shown in the example in the <link "
 "linkend=\"cairo-example-curves\">Drawing Curved Lines</link> section."
 msgstr ""
+"Du kan anpassa fler saker, till exempel rita streckade linjer. Mer "
+"information finns i Cairos API-dokumentation. Exemplet i avsnittet <link "
+"linkend=\"cairo-example-curves\">Rita böjda linjer</link> visar streckade "
+"linjer."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:4950
 msgid "Drawing thin lines"
-msgstr ""
+msgstr "Rita tunna linjer"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4951
@@ -10960,6 +10969,13 @@ msgid ""
 "possible). This happens when the width of the line is an odd number of "
 "pixels (not just one pixel)."
 msgstr ""
+"Om du ritar linjer som är en bildpunkt breda kan de bli suddiga och bredare "
+"än väntat. Cairo ritar från den angivna positionen åt båda hållen, hälften "
+"åt vardera håll. Om positionen ligger precis i skärningspunkten mellan "
+"bildpunkterna och du vill rita en linje som är en bildpunkt bred, försöker "
+"Cairo använda halva var och en av de intilliggande bildpunkterna. Det går "
+"inte eftersom en bildpunkt är minsta möjliga enhet. Det här händer vid "
+"linjebredder med ett udda antal bildpunkter, inte bara en."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4961
@@ -10968,11 +10984,14 @@ msgid ""
 "to be drawn, and thus guaranteeing you get the desired results. See <link "
 "xlink:href=\"http://cairographics.org/FAQ/#sharp_lines\">Cairo FAQ</link>."
 msgstr ""
+"Placera i stället linjen mitt i den bildpunkt där den ska ritas, så får du "
+"önskat resultat. Se <link "
+"xlink:href=\"http://cairographics.org/FAQ/#sharp_lines\">Cairos FAQ</link>."
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:4968
 msgid "Drawing Area - Thin Lines"
-msgstr ""
+msgstr "Rityta – tunna linjer"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -10993,11 +11012,13 @@ msgid ""
 "documentation/tree/master/examples/book/drawingarea/thin_lines\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/drawingarea/thin_lines\">Källkod</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:4979
 msgid "Drawing Curved Lines"
-msgstr ""
+msgstr "Rita böjda linjer"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4980
@@ -11010,6 +11031,12 @@ msgid ""
 "for two 'control' points. This is best explained using an example, so let's "
 "dive in."
 msgstr ""
+"Förutom raka linjer kan Cairo enkelt rita böjda linjer, tekniskt sett "
+"kubiska Bézierkurvor, med funktionerna "
+"<methodname>Cairo::Context::curve_to()</methodname> och "
+"<methodname>Cairo::Context::rel_curve_to()</methodname>. Funktionerna tar "
+"koordinater för en slutpunkt och två kontrollpunkter. Det blir tydligare med"
+" ett exempel, så nu går vi igenom ett."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4992
@@ -11017,11 +11044,13 @@ msgid ""
 "This simple application draws a curve with Cairo and displays the control "
 "points for each end of the curve."
 msgstr ""
+"Det här enkla programmet ritar en kurva med Cairo och visar kurvans "
+"kontrollpunkter."
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:4997
 msgid "Drawing Area - Curve"
-msgstr ""
+msgstr "Rityta – kurva"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -11042,6 +11071,8 @@ msgid ""
 "documentation/tree/master/examples/book/drawingarea/curve\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/drawingarea/curve\">Källkod</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5004
@@ -11050,6 +11081,9 @@ msgid ""
 " the <methodname>on_draw()</methodname> function, but there are a few new "
 "concepts and functions introduced here, so let's examine them briefly."
 msgstr ""
+"Den enda skillnaden mellan det här exemplet och exemplet med raka linjer "
+"finns i funktionen <methodname>on_draw()</methodname>. Här tillkommer dock "
+"några nya begrepp och funktioner som vi går igenom kort."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5010
@@ -11060,6 +11094,11 @@ msgid ""
 "equal to 1.0 'units'. There's no particular reason to scale the coordinate "
 "system in this case, but sometimes it can make drawing operations easier."
 msgstr ""
+"Vi anropar <methodname>Cairo::Context::scale()</methodname> och skickar med "
+"ritytans bredd och höjd. Då skalas koordinatsystemet i användarutrymmet så "
+"att både widgetens bredd och höjd blir 1,0 ”enheter”. Det finns ingen "
+"särskild anledning att skala koordinatsystemet just här, men ibland blir "
+"ritningen enklare."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5019
@@ -11077,6 +11116,15 @@ msgid ""
 "argument specifying the alpha value of the color (valid values are between 0"
 " and 1)."
 msgstr ""
+"Anropet till <methodname>Cairo::Context::curve_to()</methodname> är ganska "
+"självförklarande. Det första koordinatparet anger kurvans första "
+"kontrollpunkt. Det andra paret anger den andra kontrollpunkten och det sista"
+" paret anger slutpunkten. För att göra kontrollpunkterna lättare att se har "
+"vi ritat en linje från var och en av dem till motsvarande slutpunkt på "
+"kurvan. Linjerna är halvgenomskinliga. Det får vi till med en variant av "
+"<methodname>set_source_rgb()</methodname> som heter "
+"<methodname>set_source_rgba()</methodname>. Funktionen tar ett fjärde "
+"argument som anger färgens alfavärde, mellan 0 och 1."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5034
@@ -11085,11 +11133,14 @@ msgid ""
 "variations. Dashed lines can be more complicated. For instance the dashes "
 "can have different lengths like in dash-dotted lines."
 msgstr ""
+"Linjerna till kontrollpunkterna är streckade. Det här är två möjliga "
+"varianter; streckmönster kan vara mer avancerade. Strecken kan till exempel "
+"ha olika längd, som i linjer med streck och prickar."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:5043
 msgid "Drawing Arcs and Circles"
-msgstr ""
+msgstr "Rita bågar och cirklar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5044
@@ -11107,6 +11158,16 @@ msgid ""
 "transformation matrix, angles increase in a clockwise direction. (Remember "
 "that the positive Y axis points downwards.)"
 msgstr ""
+"Med Cairo används samma funktion för att rita bågar, cirklar och ellipser: "
+"<methodname>Cairo::Context::arc()</methodname>. Funktionen tar fem argument."
+" De två första anger bågens mittpunkt, det tredje radien och de två sista "
+"start- och slutvinkeln. Alla vinklar anges i radianer. En cirkel ritas genom"
+" att rita en båge från 0 till 2 * M_PI radianer. Vinkeln 0 pekar längs den "
+"positiva X-axeln (i användarutrymmet). Vinkeln M_PI/2 radianer (90 grader) "
+"pekar längs den positiva Y-axeln (i användarutrymmet). Vinklarna ökar från "
+"den positiva X-axeln mot den positiva Y-axeln. Med "
+"standardtransformationsmatrisen ökar de därför medurs. (Kom ihåg att den "
+"positiva Y-axeln pekar nedåt.)"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5059
@@ -11116,6 +11177,10 @@ msgid ""
 " with center at <varname>x</varname>, <varname>y</varname> and size "
 "<varname>width</varname>, <varname>height</varname>:"
 msgstr ""
+"Skala den aktuella transformationsmatrisen olika mycket längs X- och Y-axeln"
+" om du vill rita en ellips. Rita till exempel en ellips med mittpunkten "
+"<varname>x</varname>, <varname>y</varname> och storleken "
+"<varname>width</varname> gånger <varname>height</varname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:5065
@@ -11134,11 +11199,13 @@ msgid ""
 "Here's an example of a simple program that draws an arc, a circle and an "
 "ellipse into a drawing area."
 msgstr ""
+"Här är ett enkelt program som ritar en båge, en cirkel och en ellips på en "
+"rityta."
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:5078
 msgid "Drawing Area - Arcs"
-msgstr ""
+msgstr "Rityta – bågar"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -11159,6 +11226,8 @@ msgid ""
 "documentation/tree/master/examples/book/drawingarea/arcs\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/drawingarea/arcs\">Källkod</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5086
@@ -11169,6 +11238,11 @@ msgid ""
 "that function. In addition, the first part of the function is nearly "
 "identical to the previous examples, so we'll skip that portion."
 msgstr ""
+"Det finns några saker att uppmärksamma i det här exemplet. Den enda "
+"egentliga skillnaden mot de tidigare exemplen finns i funktionen "
+"<methodname>on_draw()</methodname>, så vi fokuserar på den. Den första delen"
+" av funktionen är nästan identisk med de tidigare exemplen och utelämnas "
+"därför."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5094
@@ -11181,6 +11255,12 @@ msgid ""
 "<methodname>save()</methodname>/<methodname>restore()</methodname> pair so "
 "that we're back at a known state after each drawing."
 msgstr ""
+"Här uttrycks nästan allt i förhållande till fönstrets höjd och bredd, även "
+"linjebredden. Därför skalas allt när fönstret ändrar storlek. Lägg också "
+"märke till att funktionen har tre ritavsnitt, vart och ett omslutet av ett "
+"par anrop till "
+"<methodname>save()</methodname>/<methodname>restore()</methodname>. Då "
+"återgår vi till ett känt tillstånd efter varje avsnitt."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5103
@@ -11195,11 +11275,18 @@ msgid ""
 "together. If you use <methodname>line_to()</methodname> instead, the lines "
 "will end at the same point, but Cairo won't do any special joining."
 msgstr ""
+"Avsnittet om bågar introducerar funktionen "
+"<methodname>close_path()</methodname>. Den drar en rak linje från den "
+"aktuella punkten tillbaka till banans första punkt. Det är skillnad mellan "
+"att anropa <methodname>close_path()</methodname> och att själv rita en linje"
+" tillbaka till startpunkten. Med <methodname>close_path()</methodname> fogas"
+" linjerna samman snyggt. Med <methodname>line_to()</methodname> når linjen "
+"samma punkt, men Cairo fogar inte samman linjerna på något särskilt sätt."
 
 #. (itstool) path: note/title
 #: C/index-in.docbook:5116
 msgid "Drawing counter-clockwise"
-msgstr ""
+msgstr "Rita moturs"
 
 #. (itstool) path: note/para
 #: C/index-in.docbook:5117
@@ -11208,16 +11295,19 @@ msgid ""
 "exactly the same as <methodname>Cairo::Context::arc()</methodname> but the "
 "angles go the opposite direction."
 msgstr ""
+"Funktionen <methodname>Cairo::Context::arc_negative()</methodname> fungerar "
+"precis som <methodname>Cairo::Context::arc()</methodname>, men vinklarna går"
+" åt motsatt håll."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:5129
 msgid "Drawing Text"
-msgstr ""
+msgstr "Rita text"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:5132
 msgid "Drawing Text with Pango"
-msgstr ""
+msgstr "Rita text med Pango"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5133
@@ -11229,6 +11319,12 @@ msgid ""
 "font, etc. Finally, the layout can be rendered using the "
 "<methodname>Pango::Layout::show_in_cairo_context()</methodname> method."
 msgstr ""
+"Text ritas med Pango-layoutobjekt. Enklast skapar du ett objekt av typen "
+"<classname>Pango::Layout</classname> med "
+"<methodname>Gtk::Widget::create_pango_layout()</methodname>. När objektet "
+"har skapats kan du ändra bland annat text och teckensnitt. Visa sedan "
+"layouten med metoden "
+"<methodname>Pango::Layout::show_in_cairo_context()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5146
@@ -11237,11 +11333,14 @@ msgid ""
 "down. The Printing chapter contains another <link linkend=\"sec-printing-"
 "examples\">example</link> of drawing text."
 msgstr ""
+"Här är ett exempel på ett program som ritar text, delvis upp och ned. "
+"Kapitlet Utskrift innehåller ett annat <link linkend=\"sec-printing-"
+"examples\">exempel</link> på text i en ritning."
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:5152
 msgid "Drawing Area - Text"
-msgstr ""
+msgstr "Rityta – text"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -11262,11 +11361,13 @@ msgid ""
 "documentation/tree/master/examples/book/drawingarea/pango_text\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/drawingarea/pango_text\">Källkod</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:5170
 msgid "Drawing Images"
-msgstr ""
+msgstr "Rita bilder"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5171
@@ -11276,6 +11377,10 @@ msgid ""
 " buffer is a useful wrapper around a collection of pixels, which can be read"
 " from files, and manipulated in various ways."
 msgstr ""
+"Det finns en metod för att rita en <classname>Gdk::Pixbuf</classname> i en "
+"<classname>Cairo::Context</classname>. Ett objekt av typen "
+"<classname>Gdk::Pixbuf</classname> är en behållare för bildpunkter som kan "
+"läsas från filer och ändras på olika sätt."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5178
@@ -11285,6 +11390,11 @@ msgid ""
 "<methodname>Gdk::Pixbuf::create_from_resource()</methodname>, which can read"
 " an image file, such as a png file into a pixbuf ready for rendering."
 msgstr ""
+"Vanligast är att skapa objekt av typen <classname>Gdk::Pixbuf</classname> "
+"med metoden <methodname>Gdk::Pixbuf::create_from_file()</methodname> eller "
+"<methodname>Gdk::Pixbuf::create_from_resource()</methodname>. Metoderna kan "
+"läsa in en bildfil, till exempel en PNG-fil, till en pixbuf som är färdig "
+"att ritas."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:5186
