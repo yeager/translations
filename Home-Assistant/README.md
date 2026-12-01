@@ -2,7 +2,7 @@
 
 Senast uppdaterad: 2026-12-01
 
-**Aktuell Core-granskning pågår.** Se [aktuell status](CURRENT-STATUS-2026-12-01.md), den senaste [granskningen av nya nycklarna](Lokalise/2026-12-01-reviewed-core-new-tail-77970-77990/report.md) och den separata [återgranskningen av äldre mål](Lokalise/2026-12-01-reviewed-core-gap-0326-position-39638-39757/report.md). Positionsmarkörer kommer från olika indexögonblicksbilder och är inte i sig ett kvarantal.
+**Aktuell Core-granskning pågår.** Se [aktuell status](CURRENT-STATUS-2026-12-01.md), den senaste [radgranskningen 77 747–77 866](Lokalise/2026-12-01-reviewed-core-gap-0331-position-77747-77866/report.md), [granskningen av nya nycklarna](Lokalise/2026-12-01-reviewed-core-new-tail-77970-77990/report.md) och den separata [återgranskningen av äldre mål](Lokalise/2026-12-01-reviewed-core-gap-0326-position-39638-39757/report.md). Positionsmarkörer kommer från olika indexögonblicksbilder och är inte i sig ett kvarantal.
 
 ## Historisk sammanfattning från 2026-11-16
 
