@@ -1,16 +1,13 @@
 # Schemes — main/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/schemes/main/po/sv/>
-- Käll-POT: `schemes.main.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 111 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 111 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 6
+- POT hämtad på nytt via Damned Lies API 2026-12-01: 111 aktiva strängar. `msgcmp` bekräftar att granskningen matchar den senaste tillgängliga POT-filen.
+- API före uppladdning: 111 översatta, 0 fuzzy, 0 oöversatta. Ingen tidigare uppladdning finns på aktivitetssidan; ReserveForTranslation och UploadTranslation är tillgängliga.
+- Nya översättningar: 0
+- Rättade befintliga översättningar: 6
 
-Hela katalogen är radgranskad. Tydliga förbättringar av stilnamn,
-användarupplevelse och färgpalettens hjälptester är genomförda utan att ändra
-acceleratortangenter eller markup. `Last-Translator` är uppdaterad till Daniel
-Nylander `<gnome@danielnylander.se>`.
+Hela katalogen är radgranskad. Stilnamn, användarupplevelse, färgpalett och hjälptester är granskade. Den användarsynliga termen `hex` har rättats till ”hexadecimalt format”; funktionsanropen `<tt>rgb()</tt>` och `<tt>rgba()</tt>` är bevarade exakt. Acceleratortangenter och markup har jämförts mot källan. `Last-Translator` är Daniel Nylander <gnome@danielnylander.se>.
 
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Den svenska Hunspell-ordlistan saknas lokalt. Ingen
-GNOME-inskickning har gjorts enligt arbetsmålet.
+`msgfmt --check --check-format`, `msgcmp` och `l10n-lint --language sv` passerar utan fel eller varningar. Egen kontroll av printf-platshållare, markup, radbrytningar och acceleratorer passerar. Den enda newline-avvikelsen gäller `translator-credits`, där översättarlistan avsiktligt består av flera rader. `hunspell -d sv_SE -l` flaggar endast formatdelarna `tt`, `rgb` och `rgba`; de är avsiktliga markup-/kodidentifierare.
+
+Ingen GNOME-inskickning har gjorts ännu.
