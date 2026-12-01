@@ -40,6 +40,8 @@ Ytterligare blockerare verifierade 2026-12-01: `libgdata/main/po` (70/0/0), `soc
 
 | TinySPARQL | main | po | 5 korrigerade | Uppladdad 14:22 UTC med ”Granskad och klar” (åtgärd 1583048); aktuell POT och sammanslagen fil verifierade till 104/0/0; exakt filmatch. |
 
+| extensions-web | master | po | 62 korrigerade | Uppladdad 14:33 UTC med ”Granskad och klar” (åtgärd 1583062); aktuell POT och sammanslagen fil verifierade till 143/0/0; exakt filmatch. |
+
 ## Könoteringar
 
 `gnome-text-editor/main/help` skickades inte in: dagens granskning ändrade endast bildmetadata, inte någon översättning. `packagekit/main/po` skickades inte till Damned Lies eftersom komponenten är skrivskyddad och sköts via Weblate.
