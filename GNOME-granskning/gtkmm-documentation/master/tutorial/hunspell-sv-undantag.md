@@ -249,3 +249,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `Glib`, `sprintf()`, `Glib::ustring`, `compose()`, `gtkmm`, `ASCII`, `gettext`, `en_US.po`, `git`, `damned-lies`, `POTFILES.in`, `intltool-update -m`, `myprogram.pot`, `.po`, `autotools`, `Gtk::TextView`: produkt-/API-namn, verktyg och exempelidentifierare.
 - **stödmakron**, **-widgetar**, **-kod**, **engelsköversättning** och **git-arkiv**: svenska tekniska sammansättningar; Hunspell delar ibland upp bindestrecksformer.
+
+## Batch 043 — 2026-12-01
+
+- `gtkmm`, `Gtk::Widget`, `Gtk::SizeRequestMode`, `get_request_mode_vfunc()`, `measure_vfunc()`, `size_allocate_vfunc()`, `Gtk::Widget::measure()`, `gtkmm__GtkWidget`, `signal_destroy()`, `Gtk::Box`, `Gtk::Grid`, `Gtk::Label`, `on_realize()`, `on_unrealize()`, `on_map()`, `on_unmap()`, `snapshot_vfunc()`, `Cairo::Context`, `GTK`, `Glib::ExtraClassInit`: produkt-/API-namn, klass-/metodidentifierare och tekniska symboler.
+- **finaliseras**, **destruktorn**, **-objektet**, **renderingsnod** och **-nod**: etablerade eller korrekta svenska tekniska termer och sammansättningar.

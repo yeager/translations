@@ -16362,7 +16362,7 @@ msgstr ""
 #. (itstool) path: figure/title
 #: C/index-in.docbook:7643
 msgid "Translatable Strings"
-msgstr ""
+msgstr "Översättningsbara strängar"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -16380,12 +16380,14 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/i18n\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/i18n\">Källkod</link>"
 
 #. (itstool) path: chapter/title
 #. (itstool) path: section/title
 #: C/index-in.docbook:7654 C/index-in.docbook:7736
 msgid "Custom Widgets"
-msgstr ""
+msgstr "Anpassade widgetar"
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:7656
@@ -16397,11 +16399,16 @@ msgid ""
 "suitable starting point already exists. In this case, you can implement a "
 "widget from scratch."
 msgstr ""
+"Med <application>gtkmm</application> är det enkelt att härleda nya widgetar "
+"från en befintlig widgetklass. Du kan till exempel härleda från en behållare"
+" och lägga till underordnade widgetar, eller härleda från en widget som "
+"visar ett enda objekt och ändra dess beteende. Ibland finns det dock ingen "
+"lämplig klass att utgå från. Då kan du implementera en widget från grunden."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7663
 msgid "Custom Containers"
-msgstr ""
+msgstr "Anpassade behållare"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7668
@@ -16409,6 +16416,8 @@ msgid ""
 "<methodname>get_request_mode_vfunc()</methodname>: Return what "
 "<literal>Gtk::SizeRequestMode</literal> is preferred by the container."
 msgstr ""
+"<methodname>get_request_mode_vfunc()</methodname>: Returnera det "
+"<literal>Gtk::SizeRequestMode</literal> som behållaren föredrar."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7669
@@ -16416,6 +16425,8 @@ msgid ""
 "<methodname>measure_vfunc()</methodname>: Calculate the minimum and natural "
 "width or height of the container."
 msgstr ""
+"<methodname>measure_vfunc()</methodname>: Beräkna behållarens minsta och "
+"naturliga bredd eller höjd."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7670
@@ -16423,6 +16434,9 @@ msgid ""
 "<methodname>size_allocate_vfunc()</methodname>: Position the child widgets, "
 "given the height and width that the container has actually been given."
 msgstr ""
+"<methodname>size_allocate_vfunc()</methodname>: Placera de underordnade "
+"widgetarna utifrån den bredd och höjd som behållaren faktiskt har "
+"tilldelats."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7665
@@ -16431,6 +16445,9 @@ msgid ""
 "<classname>Gtk::Widget</classname>, you should override the following "
 "virtual methods: <_:itemizedlist-1/>"
 msgstr ""
+"När du härleder en anpassad behållarwidget direkt från "
+"<classname>Gtk::Widget</classname> bör du åsidosätta följande virtuella "
+"metoder: <_:itemizedlist-1/>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7674
@@ -16450,6 +16467,20 @@ msgid ""
 "examining each widget's parent, and its parent, this logic will eventually "
 "decide the size of the top-level window."
 msgstr ""
+"De virtuella metoderna <methodname>get_request_mode_vfunc()</methodname>, "
+"<methodname>measure_vfunc()</methodname> och "
+"<methodname>size_allocate_vfunc()</methodname> styr de underordnade "
+"widgetarnas layout. Om behållaren till exempel har två widgetar, den ena "
+"under den andra, kan <methodname>get_request_mode_vfunc()</methodname> "
+"begära en höjd-för-bredd-layout. När "
+"<methodname>measure_vfunc()</methodname> ombeds ange bredd kan den då "
+"rapportera den största bredden bland de underordnade widgetarna. När den "
+"ombeds ange höjd kan den rapportera summan av deras höjder. Om det ska "
+"finnas utfyllnad mellan widgetarna lägger du även till den i bredden och "
+"höjden. Widgetens överordnade behållare använder resultatet för att se till "
+"att widgeten får tillräckligt med utrymme. Genom att följa varje widgets "
+"förälder uppåt i hierarkin avgör logiken till slut storleken på fönstret på "
+"toppnivå."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7691
@@ -16462,6 +16493,12 @@ msgid ""
 " which may be better documented than "
 "<methodname>measure_vfunc()</methodname>."
 msgstr ""
+"Du är inte garanterad att få det <literal>Gtk::SizeRequestMode</literal> du "
+"begär. Därför måste <methodname>measure_vfunc()</methodname> returnera "
+"rimliga värden för alla rimliga indatavärden. En beskrivning av parametrarna"
+" till <methodname>measure_vfunc()</methodname> finns även i dokumentationen "
+"för <methodname>Gtk::Widget::measure()</methodname>, som kan vara "
+"utförligare än dokumentationen för <methodname>measure_vfunc()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7698
@@ -16474,6 +16511,13 @@ msgid ""
 " your child widgets to fill the space, or you might choose to expand the "
 "padding between your widgets. It's your container, so you decide."
 msgstr ""
+"<methodname>size_allocate_vfunc()</methodname> får den bredd och höjd som "
+"den överordnade behållaren faktiskt har tilldelat widgeten. Måtten kan vara "
+"större än minimistorleken, eller till och med större än den naturliga "
+"storleken, till exempel om fönstret på toppnivå har förstorats. Du kan "
+"ignorera det extra utrymmet och lämna en tom yta, låta de underordnade "
+"widgetarna fylla den eller öka utfyllnaden mellan widgetarna. Det är din "
+"behållare, så du bestämmer."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7707
@@ -16488,6 +16532,16 @@ msgid ""
 "want your container to be useful both ways, unparent the children both in "
 "the destructor and in a signal handler. See the example code."
 msgstr ""
+"Behållaren måste koppla loss sina underordnade widgetar från föräldern innan"
+" det underliggande C-objektet (<classname>gtkmm__GtkWidget</classname>) "
+"finaliseras. Om behållaren används som en hanterad widget ska den koppla "
+"loss barnen i en hanterare för "
+"<methodname>Gtk::Widget::signal_destroy()</methodname> (tillgänglig sedan "
+"<application>gtkmm</application> 4.8). Om behållaren inte är hanterad "
+"anropas inte signalhanteraren. Koppla då loss barnen i destruktorn för "
+"<phrase role=\"nowrap\">C++</phrase>-objektet. Om behållaren ska fungera i "
+"båda fallen kopplar du loss barnen både i destruktorn och i en "
+"signalhanterare. Se exempelkoden."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7719
@@ -16496,11 +16550,15 @@ msgid ""
 " Of course, in this case it would be far simpler just to use a vertical "
 "<classname>Gtk::Box</classname> or <classname>Gtk::Grid</classname>."
 msgstr ""
+"Exemplet implementerar en behållare med underordnade widgetar placerade "
+"under varandra. I det här fallet vore det förstås mycket enklare att använda"
+" en vertikal <classname>Gtk::Box</classname> eller "
+"<classname>Gtk::Grid</classname>."
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:7724
 msgid "Custom Container"
-msgstr ""
+msgstr "Anpassad behållare"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -16521,6 +16579,8 @@ msgid ""
 "documentation/tree/master/examples/book/custom/custom_container/\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/custom/custom_container/\">Källkod</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7738
@@ -16530,6 +16590,10 @@ msgid ""
 "widgets. For instance, a <classname>Gtk::Label</classname> draws the text of"
 " the label, but does not do this by using other widgets."
 msgstr ""
+"Om du härleder direkt från <classname>Gtk::Widget</classname> kan widgeten "
+"själv rita allt innehåll, i stället för att bara placera ut underordnade "
+"widgetar. <classname>Gtk::Label</classname> ritar till exempel sin egen text"
+" utan att använda andra widgetar."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7749
@@ -16537,6 +16601,8 @@ msgid ""
 "<methodname>get_request_mode_vfunc()</methodname>: (optional) Return what "
 "<literal>Gtk::SizeRequestMode</literal> is preferred by the widget."
 msgstr ""
+"<methodname>get_request_mode_vfunc()</methodname>: (valfri) Returnera det "
+"<literal>Gtk::SizeRequestMode</literal> som widgeten föredrar."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7750
@@ -16544,6 +16610,8 @@ msgid ""
 "<methodname>measure_vfunc()</methodname>: Calculate the minimum and natural "
 "width or height of the widget."
 msgstr ""
+"<methodname>measure_vfunc()</methodname>: Beräkna widgetens minsta och "
+"naturliga bredd eller höjd."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7751
@@ -16551,26 +16619,28 @@ msgid ""
 "<methodname>size_allocate_vfunc()</methodname>: (optional) Position the "
 "widget, given the height and width that it has actually been given."
 msgstr ""
+"<methodname>size_allocate_vfunc()</methodname>: (valfri) Placera widgeten "
+"utifrån den bredd och höjd som den faktiskt har tilldelats."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7752
 msgid "<methodname>on_realize()</methodname>: (optional)"
-msgstr ""
+msgstr "<methodname>on_realize()</methodname>: (valfri)"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7753
 msgid "<methodname>on_unrealize()</methodname>: (optional)"
-msgstr ""
+msgstr "<methodname>on_unrealize()</methodname>: (valfri)"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7754
 msgid "<methodname>on_map()</methodname>: (optional)"
-msgstr ""
+msgstr "<methodname>on_map()</methodname>: (valfri)"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7755
 msgid "<methodname>on_unmap()</methodname>: (optional)"
-msgstr ""
+msgstr "<methodname>on_unmap()</methodname>: (valfri)"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7756
@@ -16578,6 +16648,8 @@ msgid ""
 "<methodname>snapshot_vfunc()</methodname>: Create a render node, e.g. a "
 "<classname>Cairo::Context</classname> node, and draw on it."
 msgstr ""
+"<methodname>snapshot_vfunc()</methodname>: Skapa en renderingsnod, till "
+"exempel en <classname>Cairo::Context</classname>-nod, och rita på den."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7744
@@ -16587,6 +16659,10 @@ msgid ""
 "overridden in all custom widgets. The base class's methods may be "
 "appropriate. <_:itemizedlist-1/>"
 msgstr ""
+"När du härleder från <classname>Gtk::Widget</classname> bör du åsidosätta "
+"följande virtuella metoder. Metoderna som märkts (valfri) behöver inte "
+"åsidosättas i alla anpassade widgetar. Basklassens metoder kan vara "
+"lämpliga. <_:itemizedlist-1/>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7760
@@ -16595,11 +16671,14 @@ msgid ""
 "containers. They are briefly described in the <link linkend=\"sec-custom-"
 "containers\">Custom Containers</link> section."
 msgstr ""
+"De tre första metoderna i föregående tabell åsidosätts även i anpassade "
+"behållare. De beskrivs kort i avsnittet <link linkend=\"sec-custom-"
+"containers\">Anpassade behållare</link>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7766
 msgid "Class Init and Instance Init Functions"
-msgstr ""
+msgstr "Initieringsfunktioner för klass och instans"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7768
@@ -16613,6 +16692,14 @@ msgid ""
 "from that class. The <link linkend=\"custom-css-name-example\">custom CSS "
 "name example</link> shows how that's done."
 msgstr ""
+"Vissa funktioner i <application>GTK</application> måste anropas från "
+"klassens initieringsfunktion. Andra funktioner i "
+"<application>GTK</application> ska anropas från instansens "
+"initieringsfunktion när de används. Om din anpassade widget behöver någon av"
+" dessa funktioner kan du härleda en klass från "
+"<classname>Glib::ExtraClassInit</classname> och sedan härleda widgetklassen "
+"från den. Exemplet <link linkend=\"custom-css-name-example\">Exempel på "
+"anpassat CSS-namn</link> visar hur det går till."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7780
