@@ -1,11 +1,12 @@
 # Home Assistant Core – aktuell Lokalise-status
 
-Uppdaterad 2026-12-01 efter batch 0301. Granskningen fortsätter; Core är inte färdiggranskat.
-
-- Senaste batch: **0301**, positioner 36 638–36 757 (120/120 radgranskade): 119 direkta källmatchningar, 1 referensnyckel; alla 120 hade tidigare rapportspår.
-- Lokalise: 14 språk-/termrättelser sparade och API-lästa tillbaka. Alla 120 har is_unverified=false; 0 tomma mål, pluralnycklar eller platshållaravvikelser. is_reviewed-status ändrades inte; senaste tidigare försök gav HTTP 403.
-- TMX: 64 457 unika TU; batchen täcktes redan helt utan skillnader. 23 TMX-filer direkt i swedish-tm-roten, inga i undermappar. SHA-256: 1eeedddcc760b56ff0c18f2316d0454caeae4252319618526d726b99633c1452.
-- Verktyg: Hunspell-SV har fått spritskaka och böjningar, 22 tester passerar; FOSS-ordlistan har kontexttermerna svängning, Spritskakor och Petit-chouer. Ingen release.
-- Nästa position: **36 758**. Granskningen fortsätter.
-
-Senaste rapport: [2026-12-01-reviewed-core-gap-0301-position-36638-36757/report.md](2026-12-01-reviewed-core-gap-0301-position-36638-36757/report.md).
+- Senast granskad: 2026-12-01, positioner 36 758–36 877 (batch 0302).
+- Nästa position: **36 878**.
+- Lokalise-index före batchen: component::config_entry_example::config::error::invalid_object_id … component::music_assistant::entity::number::queue_playback_speed::name; batchen omfattade 120 poster.
+- Alla 120 mål var ifyllda, ej plural och `is_unverified=false`; alla 120 hade tidigare rapportspår.
+- Källkontroll: 97 direkta träffar, 16 referenser verifierade mot live-ägare, 7 saknade äldre källvägar för uppföljning.
+- Sex term-/språkrättelser sparades och lästes tillbaka från Lokalise API.
+- 0 platshållaravvikelser; referensägarnas engelska och svenska matchade aliastexterna.
+- TMX: kanonisk HA Core-fil ligger i `swedish-tm`-rot; 64 464 enheter efter synk. Validator godkänd. Alla 23 TMX-filer ligger direkt i roten; inga TMX i undermappar.
+- Granskningsflagga i Lokalise lämnades orörd eftersom tidigare API-försök nekades med HTTP 403; samtliga `is_unverified=false`.
+- Rapport: `2026-12-01-reviewed-core-gap-0302-position-36758-36877/`. Arbetet fortsätter; Core-omfattningen är inte färdig.
