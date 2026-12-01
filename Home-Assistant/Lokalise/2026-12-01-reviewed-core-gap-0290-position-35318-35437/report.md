@@ -12,6 +12,6 @@
 
 `svlang svengelska` och `svlang skrivregler` kördes endast på svenska måltexter och passerade utan flaggor. Hunspell-SV flaggade facktermen “Termocentrifugering”, men Mieles svenska dokumentation belägger termen; inga verktygsfel som motiverar ordlisteändring identifierades.
 
-Kanonisk HA-TMX uppdaterad i roten av `yeager/swedish-tm`. Uppdaterades 110 aktiva/ägarenheter (8 inaktiva källvägar exkluderade från batchsynk; befintliga historiska TU bevaras). Två referensnycklar representeras av gemensamma ägare. Format/XML validerat; 64 400 TU. SHA-256: `b5b7fabd555d4fb9f93a0250ddf028631be2e40d4153c7bc0549da3e4ab08c12`
+Kanonisk HA-TMX ligger direkt i roten av `yeager/swedish-tm`. Den ändrade översättningen för `starch_stop` synkades till befintlig TMX-enhet; övriga kontrollerade värden lämnades oförändrade. De åtta gamla källvägarna behölls enbart som historik och två referenser representeras av gemensamma ägare. Format/XML validerat; 64 400 TU. SHA-256: `b5b7fabd555d4fb9f93a0250ddf028631be2e40d4153c7bc0549da3e4ab08c12`
 
 Core-granskningen fortsätter; nästa position **35 438**. Positionen är en indexmarkör och inte ett mått på återstående ogranskade nycklar.

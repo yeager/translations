@@ -1,3 +1,7 @@
+## 2026-12-01 – batch 0291 (position 35 438–35 557)
+
+120/120 granskade: 106 källmatchningar, 2 referenser och 12 omlokaliserade historiska MQTT-sökvägar. Fyra ändringar i intervallet och två retroaktiva ägarrättelser sparades och lästes tillbaka. 44 äldre snapshotsskillnader upptäcktes och dokumenterades; inga duplicerade skrivningar gjordes. TMX: sex uppdaterade segment, 64 400 TU, SHA-256 `5781357d22ee51b1fc5fc7d6195b70671e65d59b81702f46e2857068c53810d7`. Nästa position: **35 558**. Full rapport: `2026-12-01-reviewed-core-gap-0291-position-35438-35557/report.md`.
+
 ## 2026-12-01 – batch 0290 (position 35 318–35 437)
 
 120/120 poster granskades mot live-Lokalise, historiska rapporter och Core `45570187c1096169efe67aad1dcf0890aef6f935`: 91 direkta källmatchningar, 21 live-verifierade delade referenser och 8 historiska Stiebel Eltron-sökvägar utan aktiv exakt nod. En ändring — `component::miele::entity::sensor::program_phase::state::starch_stop` — sparades och lästes tillbaka: “Stärkelsestopp” → “Stärkningsstopp”, belagt i Mieles svenska manualer. Alla 120 har `is_unverified=false`; tomma mål, pluralproblem och platshållaravvikelser: 0. `svlang` passerade; facktermen “Termocentrifugering” bekräftas av Mieles svenska material. Root-TMX validerar med 64 400 TU, SHA-256 `b5b7fabd555d4fb9f93a0250ddf028631be2e40d4153c7bc0549da3e4ab08c12`. Full radrapport: `2026-12-01-reviewed-core-gap-0290-position-35318-35437/report.md`. Nästa position: **35 438**; granskningen fortsätter.

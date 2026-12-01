@@ -1,3 +1,7 @@
+## 2026-12-01 – batch 0291 (position 35 438–35 557)
+
+120/120 rader granskade mot live-Lokalise, tidigare rapporter och Core `45570187c1096169efe67aad1dcf0890aef6f935`: 106 direkta källmatchningar, två verifierade referenser och 12 äldre MQTT-nycklar med spårade aktiva ersättningsvägar. Fyra ändringar i blocket samt två retroaktiva ägarrättelser sparades/readback-verifierades. Nästa position **35 558**. Rapport: `Lokalise/2026-12-01-reviewed-core-gap-0291-position-35438-35557/`.
+
 ## 2026-12-01 – batch 0290 (position 35 318–35 437)
 
 120/120 poster granskades mot live-Lokalise, tidigare rapporter och Core `45570187c1096169efe67aad1dcf0890aef6f935`: 91 direkta källmatchningar, 21 live-verifierade referenser och 8 äldre Stiebel Eltron-sökvägar som saknar aktiv nod. En översättning korrigerades och API-lästes tillbaka; inga tomma mål, pluralproblem eller platshållaravvikelser. Nästa position: **35 438**. Full rapport finns i `Lokalise/2026-12-01-reviewed-core-gap-0290-position-35318-35437/`.
