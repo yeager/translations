@@ -164,3 +164,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `gedit`, `examples/others/dnd`, bildfilen och MD5-summan: produktnamn, sökväg och bildreferens.
 - `MIME-typen`, `standardtextformat`, `återanropsfunktion`, `återanropsfunktioner`, `släppmålet`, `-objekt` och `-värde`: korrekta svenska facktermer, sammansättningar och orddelar som Hunspell inte känner igen.
 - Rålistan finns i `batches/hunspell-unknown-batch-030.txt`; övriga okända ord är kodfragment eller tekniska identifierare.
+
+
+## Batch 031
+
+- `Cairo`, `Pango`, `Gdk::ContentFormats`, `Gtk::PrintOperation`, `Gtk::PrintContext`, `Gtk::PageSetup`, `Gtk::PaperSize`, `Gtk::PageOrientation`, `PrintContext`, `PrintOperation`, `Pango::Layout`, `Pango::LayoutLine` samt metod- och signalnamn: bibliotek, API-typer och identifierare som behålls exakt.
+- `external`, `figures`, `md5`, `simple.png`, `ideal.png` och de två MD5-summorna: bildreferenser och filnamn.
+- `allow`, `async`, `begin`, `changed`, `done`, `draw`, `end`, `paginate`, `request`, `run`, `setup`, `track`, `unit`, `use`, `width`, `height`, `print`, `context`, `clipboard` och `on`: API-/kodfragment, inte svenska löpord i dessa sammanhang.
+- `Pango-baserad`, `Pango-text`, `sidmåtten`, `destruktorn`, `Cairos`, `-objekt` och `utskriftsloopen`: korrekta facktermer, böjningar och sammansättningar. Rålistan finns i `batches/hunspell-unknown-batch-031.txt`.
