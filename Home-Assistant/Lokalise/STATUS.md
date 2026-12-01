@@ -1,3 +1,9 @@
+# Home Assistant Core Lokalise – löpande status
+
+Uppdaterad 2026-12-01. Granskningen fortsätter; Core är inte färdiggranskat. Senaste batch 0290 täckte indexpositionerna 35 318–35 437 (120/120 granskade; 1 ändring sparad/readback; 21 referenser verifierade; 8 källbortfall dokumenterade). Nästa position: **35 438**. Det uppdaterade Lokalise-indexet innehåller 77 927 nycklar, så positionsmarkören ska inte behandlas som antal kvarvarande ogranskade nycklar. Root-only HA/MA TMX-filer finns direkt i roten av `yeager/swedish-tm`; granskningsrapporter finns i `yeager/translations`.
+
+Se [aktuell batchrapport](2026-12-01-reviewed-core-gap-0290-position-35318-35437/report.md), [radradstabell](2026-12-01-reviewed-core-gap-0290-position-35318-35437/rows.md) och [samlad Core-status](CORE-REVIEW-STATUS.md).
+
 ## 2026-11-30 – batch 215 (position 26 318–26 437)
 
 120 poster granskade mot Core `45570187c1096169efe67aad1dcf0890aef6f935`: 88 direkta källmatchningar, varav 84 tidigare orapporterade; 21 referenser (21/21 live-matchade mot 15 ägare); 11 historiska källvägar, varav tio har verifierad aktiv motsvarighet och en WeHeat-post saknar exakt mål. 36 rättelser sparades och API-återlästes. Tomma mål: 0; pluraler: 0; platshållaravvikelser: 0. `svlang` utan skrivregel- eller anglicismfynd. Hunspell-SV kompletterades med `Varmvattenhysteres`, `frånslag`, `Zigbee-flashläge` och `17TRACK`-former; testsviten 22/22 godkänd. Den samlade kanoniska TMX-filen validerar med 64 516 enheter efter live-avstämning mellan de två tidigare TMX-kopiorna. Nästa position 26 198; 51 657 återstår. Se `2026-11-30-reviewed-core-gap-0213-position-26078-26197.md` och JSON-underlagen.

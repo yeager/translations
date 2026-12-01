@@ -1,3 +1,7 @@
+## 2026-12-01 – batch 0290 (position 35 318–35 437)
+
+120/120 poster granskades mot live-Lokalise, tidigare rapporter och Core `45570187c1096169efe67aad1dcf0890aef6f935`: 91 direkta källmatchningar, 21 live-verifierade referenser och 8 äldre Stiebel Eltron-sökvägar som saknar aktiv nod. En översättning korrigerades och API-lästes tillbaka; inga tomma mål, pluralproblem eller platshållaravvikelser. Nästa position: **35 438**. Full rapport finns i `Lokalise/2026-12-01-reviewed-core-gap-0290-position-35318-35437/`.
+
 ## 2026-12-01 – batch 0289 (position 35 198–35 317)
 
 120/120 poster granskades rad för rad mot live-Lokalise, historik och Core `45570187c1096169efe67aad1dcf0890aef6f935`: 120 direkta källträffar, inga referenser eller saknade källvägar. Alla hade tidigare rapportspår; historiska värdesskillnader är redan API-verifierade och skrevs inte om. Tio måltexter korrigerades och API-lästes tillbaka. Samtliga 120 har `is_unverified=false`; tomma mål, pluralproblem och platshållaravvikelser: 0. `svlang` utan anglicismer eller skrivregelproblem; Hunspellflaggor var belagda fack-/produkttermer eller egennamn. Rot-TMX uppdaterad och validerad med 64 400 poster, SHA-256 `36703655cee7bf1cae8c11dcb31a25c5ffb2d7cc4f7d1c7f7c5419f6ede02a6d`. Full radrapport: `{folder}`. Nästa position: **35 318**; granskningen fortsätter.
