@@ -1,3 +1,7 @@
+## 2026-12-01 – batch 0292 (position 35 558–35 677)
+
+120/120 poster radgranskades: 81 aktuella källmatchningar, 35 live-verifierade referenser och 4 äldre Teslemetry-sökvägar mappade till verifierad aktiv källa. 25 ändringar inom intervallet och en retroaktiv gemensam referensägare sparades/lästes tillbaka. Alla 35 referenser matchar efter ändringen; tomma mål, pluralproblem, platshållaravvikelser och obekräftade översättningar: 0. Jämförelse mot 2026-11-26-snapshot gav 0 värdeskillnader bland arkiverade nycklar; 5 saknades i snapshoten. TMX `sv-home-assistant-core-lokalise-verified-canonical-2026-12-01.tmx` validerar med 64 401 TU; 26 ändrade/tillagda segment; SHA-256 `7697e56700b206657a29c0a41b8457e8c196b7a00ba3582567de8c6105b9aa9c`. Hunspell-sv kompletterades med `kylflänstemperatur`; ingen verktygsrelease skapades. Nästa position: **35 678**; Core-granskningen fortsätter. [Full rapport](2026-12-01-reviewed-core-gap-0292-position-35558-35677/report.md).
+
 ## 2026-12-01 – batch 0291 (position 35 438–35 557)
 
 120/120 granskade: 106 källmatchningar, 2 referenser och 12 omlokaliserade historiska MQTT-sökvägar. Fyra ändringar i intervallet och två retroaktiva ägarrättelser sparades och lästes tillbaka. 44 äldre snapshotsskillnader upptäcktes och dokumenterades; inga duplicerade skrivningar gjordes. TMX: sex uppdaterade segment, 64 400 TU, SHA-256 `5781357d22ee51b1fc5fc7d6195b70671e65d59b81702f46e2857068c53810d7`. Nästa position: **35 558**. Full rapport: `2026-12-01-reviewed-core-gap-0291-position-35438-35557/report.md`.
