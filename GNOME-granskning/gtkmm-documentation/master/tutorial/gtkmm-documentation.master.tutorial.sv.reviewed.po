@@ -10354,6 +10354,9 @@ msgid ""
 "your own dialog by deriving a class from <classname>Window</classname> and "
 "fill it with the widgets you need."
 msgstr ""
+"Om ingen av de fördefinierade dialogrutorna passar kan du skapa en egen "
+"genom att härleda en klass från <classname>Window</classname> och fylla den "
+"med de widgetar du behöver."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4659
@@ -10362,11 +10365,14 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1Window.html\">Window"
 " Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1Window.html\">Window-"
+"referens</link>"
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:4665
 msgid "Window Dialog"
-msgstr ""
+msgstr "Fönsterdialogruta"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -10387,11 +10393,13 @@ msgid ""
 "documentation/tree/master/examples/book/dialogs/windowdialog\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/dialogs/windowdialog\">Källkod</link>"
 
 #. (itstool) path: chapter/title
 #: C/index-in.docbook:4678
 msgid "The DrawingArea Widget"
-msgstr ""
+msgstr "Widgeten DrawingArea"
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:4679
@@ -10406,6 +10414,13 @@ msgid ""
 "This is done by setting a draw function with a call to the "
 "<methodname>set_draw_func()</methodname> member function."
 msgstr ""
+"Widgeten <classname>DrawingArea</classname> är ett tomt fönster där du kan "
+"skapa valfri grafik. Med den friheten följer ansvaret för att rita i "
+"widgeten. När en widget visas första gången, eller när den täcks över och "
+"sedan blir synlig igen, behöver den ritas om. De flesta widgetar sköter det "
+"själva, men <classname>DrawingArea</classname> gör det inte. Därför kan du "
+"skriva en egen ritfunktion som bestämmer hur widgetens innehåll ska ritas. "
+"Ange ritfunktionen med metoden <methodname>set_draw_func()</methodname>."
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:4691
@@ -10415,6 +10430,11 @@ msgid ""
 "xlink:href=\"http://www.cairographics.org/cairomm/\">cairomm</link> <phrase "
 "role=\"nowrap\">C++</phrase> API for cairo."
 msgstr ""
+"GTK använder grafik-API:t <link "
+"xlink:href=\"http://cairographics.org\">Cairo</link>. Med "
+"<application>gtkmm</application> kan du använda <link "
+"xlink:href=\"http://www.cairographics.org/cairomm/\">cairomm</link>s <phrase"
+" role=\"nowrap\">C++</phrase>-API för Cairo."
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:4696
@@ -10427,11 +10447,17 @@ msgid ""
 "complex transformations, do compositing of images, and render antialiased "
 "text."
 msgstr ""
+"Cairo kan rita mycket avancerade former, men metoderna för det är enkla. "
+"Cairo har metoder för att rita raka och böjda linjer samt bågar, däribland "
+"cirklar. Dessa grundformer kan kombineras till mer komplexa former och banor"
+" som går att fylla med enfärgade ytor, toningar, mönster och annat. Cairo "
+"kan också utföra avancerade omvandlingar, kombinera bilder och återge "
+"kantutjämnad text."
 
 #. (itstool) path: note/title
 #: C/index-in.docbook:4706
 msgid "Cairo and Pango"
-msgstr ""
+msgstr "Cairo och Pango"
 
 #. (itstool) path: note/para
 #: C/index-in.docbook:4707
@@ -10441,6 +10467,10 @@ msgid ""
 "rendering such as wrapping or ellipsizing text. Drawing text with Cairo "
 "should only be done if the text is part of a graphic."
 msgstr ""
+"Cairo kan återge text, men är inte tänkt att ersätta Pango. Pango passar "
+"bättre när du behöver mer avancerad textrendering, till exempel radbrytning "
+"eller förkortning av text med ellips. Rita bara text med Cairo om texten "
+"ingår i en bild."
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:4712
@@ -10450,11 +10480,14 @@ msgid ""
 "and then present a simple application that uses Cairo to draw a custom clock"
 " widget."
 msgstr ""
+"I det här avsnittet går vi igenom Cairos grundläggande ritmodell, beskriver "
+"de grundläggande delarna av ritningen med exempel och visar sedan ett enkelt"
+" program som använder Cairo för att rita en egen klockwidget."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:4720
 msgid "The Cairo Drawing Model"
-msgstr ""
+msgstr "Cairos ritmodell"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4721
@@ -10462,6 +10495,8 @@ msgid ""
 "The basic concept of drawing in Cairo involves defining 'invisible' paths "
 "and then stroking or filling them to make them visible."
 msgstr ""
+"Grundidén med ritning i Cairo är att definiera ”osynliga” banor och sedan "
+"rita konturer längs dem eller fylla dem så att de blir synliga."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4725
@@ -10484,6 +10519,22 @@ msgid ""
 " difference between <classname>Gdk::CairoContext</classname> and "
 "<classname>Cairo::Context</classname>.)"
 msgstr ""
+"För att rita med Cairo i <application>gtkmm</application> måste du först "
+"hämta ett objekt av typen <classname>Cairo::Context</classname>. Klassen "
+"innehåller alla grafikparametrar som beskriver hur ritningen ska utföras, "
+"bland annat linjebredd, färg, rityta och annat. Därmed behöver "
+"ritfunktionerna färre argument, vilket förenklar gränssnittet. Vanligtvis "
+"använder du objektet <classname>Cairo::Context</classname> som skickas till "
+"ritfunktionen du anger med metoden <methodname>set_draw_func()</methodname>."
+" Du kan också skapa ett objekt av typen "
+"<classname>Cairo::Context</classname> genom att anropa funktionerna "
+"<methodname>Gdk::Surface::create_cairo_context()</methodname> och "
+"<methodname>Gdk::CairoContext::cairo_create()</methodname>. Eftersom Cairo-"
+"kontexter är referensräknade returnerar "
+"<methodname>cairo_create()</methodname> ett objekt av typen "
+"<classname>Cairo::RefPtr&lt;Cairo::Context&gt;</classname>. (Observera "
+"skillnaden mellan <classname>Gdk::CairoContext</classname> och "
+"<classname>Cairo::Context</classname>.)"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4742
@@ -10492,6 +10543,9 @@ msgid ""
 "color of red and a width of 2. Any drawing functions that use this context "
 "will use these settings."
 msgstr ""
+"Följande exempel visar hur du skapar en Cairo-kontext med röd förgrundsfärg "
+"och linjebredden 2. Alla ritfunktioner som använder kontexten använder de "
+"här inställningarna."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:4747
@@ -10515,6 +10569,13 @@ msgid ""
 "<classname>Cairo::Context</classname> object. The final two lines change the"
 " graphics state of the context."
 msgstr ""
+"Varje <classname>Cairo::Context</classname> hör till en viss "
+"<classname>Gdk::Surface</classname>. Därför skapar den första raden i "
+"exemplet widgeten <classname>Gtk::DrawingArea</classname>, och de två "
+"följande raderna använder den tillhörande "
+"<classname>Gdk::Surface</classname> för att skapa ett objekt av typen "
+"<classname>Cairo::Context</classname>. De två sista raderna ändrar "
+"kontextens grafikinställningar."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4761
@@ -10534,6 +10595,19 @@ msgid ""
 "xlink:href=\"http://www.cairographics.org/cairomm/\">cairomm</link> API "
 "documentation."
 msgstr ""
+"Du kan ställa in flera grafikvariabler för en Cairo-kontext. De vanligaste "
+"är färg (med <methodname>set_source_rgb()</methodname> eller "
+"<methodname>set_source_rgba()</methodname> för halvgenomskinliga färger), "
+"linjebredd (med <methodname>set_line_width()</methodname>), streckmönster "
+"(med <methodname>set_dash()</methodname>), linjeavslut (med "
+"<methodname>set_line_cap()</methodname>), linjeskarvar (med "
+"<methodname>set_line_join()</methodname>) och teckensnittsegenskaper (med "
+"<methodname>set_font_size()</methodname>, "
+"<methodname>set_font_face()</methodname> med flera). Du kan också ställa in "
+"bland annat transformationsmatriser, fyllnadsregler och kantutjämning. Mer "
+"information finns i <link "
+"xlink:href=\"http://www.cairographics.org/cairomm/\">cairomm</link>-API:ets "
+"dokumentation."
 
 #. (itstool) path: tip/para
 #: C/index-in.docbook:4793
@@ -10544,6 +10618,11 @@ msgid ""
 "<classname>Cairo::Context</classname> reference as an argument, you might "
 "implement it as follows:"
 msgstr ""
+"Det är god praxis att samla alla ändringar av grafikinställningarna mellan "
+"anropen <methodname>save()</methodname> och "
+"<methodname>restore()</methodname>. Om en funktion till exempel tar emot en "
+"referens till <classname>Cairo::Context</classname> kan du skriva den så "
+"här:"
 
 #. (itstool) path: tip/programlisting
 #: C/index-in.docbook:4799
@@ -10583,6 +10662,19 @@ msgid ""
 "<methodname>restore()</methodname> restores the state from the matching "
 "paired <methodname>save()</methodname>. <_:tip-1/>"
 msgstr ""
+"Det aktuella tillståndet i en <classname>Cairo::Context</classname> kan "
+"sparas i en intern stack och senare återställas till det sparade "
+"tillståndet. Använd metoderna <methodname>save()</methodname> och "
+"<methodname>restore()</methodname>. Det är praktiskt om du tillfälligt vill "
+"ändra linjebredd, färg eller någon annan grafikinställning för att rita "
+"något och sedan återgå till de tidigare inställningarna. Anropa då "
+"<methodname>Cairo::Context::save()</methodname>, ändra "
+"grafikinställningarna, rita linjerna och anropa sedan "
+"<methodname>Cairo::Context::restore()</methodname> för att återställa det "
+"ursprungliga tillståndet. Du kan kapsla anrop till "
+"<methodname>save()</methodname> och <methodname>restore()</methodname>; "
+"varje anrop till <methodname>restore()</methodname> återställer tillståndet "
+"från motsvarande anrop till <methodname>save()</methodname>. <_:tip-1/>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4808
@@ -10593,11 +10685,15 @@ msgid ""
 "widget. It is not necessary to save and restore this Cairo context in the "
 "draw function."
 msgstr ""
+"Ritfunktionen som du anger med <methodname>set_draw_func()</methodname> "
+"anropas med en Cairo-kontext som används för att rita i widgeten "
+"<classname>Gtk::DrawingArea</classname>. Ritfunktionen behöver inte spara "
+"och återställa Cairo-kontexten."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:4816
 msgid "Drawing Straight Lines"
-msgstr ""
+msgstr "Rita raka linjer"
 
 #. (itstool) path: tip/para
 #: C/index-in.docbook:4825
@@ -10612,6 +10708,15 @@ msgid ""
 "square') or some other mapping that works for your application. This can be "
 "done with the <methodname>Cairo::Context::scale()</methodname> function."
 msgstr ""
+"Eftersom grafikbiblioteket Cairo stöder flera utdataenheter (X Window "
+"System, PNG-bilder, OpenGL med mera) skiljer man mellan koordinater i "
+"användarutrymmet och koordinater i enhetsutrymmet. Som standard motsvarar "
+"systemen varandra ett-till-ett, så att heltalsvärden ungefär motsvarar "
+"bildpunkter på skärmen. Du kan ändra den här inställningen. Ibland är det "
+"praktiskt att skala koordinaterna så att fönstrets hela bredd och höjd går "
+"från 0 till 1 (”enhetskvadraten”) eller använda en annan avbildning som "
+"passar programmet. Gör det med funktionen "
+"<methodname>Cairo::Context::scale()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4817
@@ -10623,6 +10728,11 @@ msgid ""
 "located in the upper-left corner of the window with positive x values to the"
 " right and positive y values going down. <_:tip-1/>"
 msgstr ""
+"Nu när vi kan grunderna i grafikbiblioteket Cairo är det snart dags att "
+"börja rita. Vi börjar med det enklaste ritobjektet: en rät linje. Först "
+"behöver du känna till Cairos koordinatsystem. Origo ligger i fönstrets övre "
+"vänstra hörn. Positiva x-värden går åt höger och positiva y-värden nedåt. "
+"<_:tip-1/>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4841
@@ -10638,6 +10748,16 @@ msgid ""
 "the point you were at and the point you moved to. To draw a line between two"
 " points, use the <methodname>line_to()</methodname> function."
 msgstr ""
+"I det här exemplet bygger vi ett litet men fullt fungerande "
+"<application>gtkmm</application>-program och ritar linjer i fönstret. "
+"Linjerna skapas genom att först skapa en bana och sedan rita en linje längs "
+"den. Skapa banan med funktionerna "
+"<methodname>Cairo::Context::move_to()</methodname> och "
+"<methodname>Cairo::Context::line_to()</methodname>. Funktionen "
+"<methodname>move_to()</methodname> motsvarar att lyfta pennan från papperet "
+"och sätta ned den någon annanstans – ingen linje dras mellan den gamla och "
+"den nya positionen. Rita en linje mellan två punkter med funktionen "
+"<methodname>line_to()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4853
@@ -10649,6 +10769,11 @@ msgid ""
 "<classname>Cairo::Context</classname> object. After stroking, the current "
 "path will be cleared so that you can start on your next path."
 msgstr ""
+"När du har skapat banan syns den inte ännu. Gör den synlig med funktionen "
+"<methodname>stroke()</methodname>, som ritar en kontur längs den aktuella "
+"banan med linjebredden och stilen i objektet "
+"<classname>Cairo::Context</classname>. Därefter rensas banan så att du kan "
+"börja på nästa."
 
 #. (itstool) path: tip/para
 #: C/index-in.docbook:4862
@@ -10660,11 +10785,17 @@ msgid ""
 "variant, the current path will be retained so that you can use the same path"
 " with the next drawing function."
 msgstr ""
+"Många Cairo-ritfunktioner har en variant som slutar på "
+"<methodname>_preserve()</methodname>. Vanligtvis rensar funktioner som "
+"<methodname>clip()</methodname>, <methodname>fill()</methodname> och "
+"<methodname>stroke()</methodname> den aktuella banan. Varianten "
+"<methodname>_preserve()</methodname> behåller banan så att du kan använda "
+"den med nästa ritfunktion."
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:4872
 msgid "Drawing Area - Lines"
-msgstr ""
+msgstr "Rityta – linjer"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -10685,6 +10816,8 @@ msgid ""
 "documentation/tree/master/examples/book/drawingarea/simple\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/drawingarea/simple\">Källkod</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4880
@@ -10706,11 +10839,25 @@ msgid ""
 "<methodname>line_to()</methodname>, and then stroked this path with "
 "<methodname>stroke()</methodname>."
 msgstr ""
+"Programmet innehåller en klass, <classname>MyArea</classname>, som är en "
+"underklass till <classname>Gtk::DrawingArea</classname> och har "
+"medlemsfunktionen <methodname>on_draw()</methodname>. Med ett anrop till "
+"<methodname>set_draw_func()</methodname> i konstruktorn för "
+"<classname>MyArea</classname> anges funktionen som ritfunktion. "
+"<methodname>on_draw()</methodname> anropas sedan när innehållet på ritytan "
+"behöver ritas om. Funktionen får en smartpekare av typen "
+"<classname>Cairo::RefPtr</classname> till ett objekt av typen "
+"<classname>Cairo::Context</classname> som används för ritningen. Ritkoden "
+"anger färgen med funktionen <methodname>set_source_rgb()</methodname>, som "
+"tar argument för önskad röd, grön och blå komponent (värden mellan 0 och 1)."
+" När färgen har angetts skapar vi en ny bana med funktionerna "
+"<methodname>move_to()</methodname> och <methodname>line_to()</methodname> "
+"och ritar sedan konturen med <methodname>stroke()</methodname>."
 
 #. (itstool) path: tip/title
 #: C/index-in.docbook:4899
 msgid "Drawing with relative coordinates"
-msgstr ""
+msgstr "Rita med relativa koordinater"
 
 #. (itstool) path: tip/para
 #: C/index-in.docbook:4900
@@ -10719,11 +10866,14 @@ msgid ""
 "also draw using relative coordinates. For a straight line, this is done with"
 " the function <methodname>Cairo::Context::rel_line_to()</methodname>."
 msgstr ""
+"I exemplet ovan använde vi absoluta koordinater. Du kan också rita med "
+"relativa koordinater. En rak linje ritas relativt med funktionen "
+"<methodname>Cairo::Context::rel_line_to()</methodname>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:4907
 msgid "Line styles"
-msgstr ""
+msgstr "Linjestilar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4908
@@ -10732,6 +10882,9 @@ msgid ""
 "that you can customize about a line. You've already seen examples of setting"
 " a line's color and width, but there are others as well."
 msgstr ""
+"Förutom att rita raka linjer kan du anpassa flera egenskaper. Du har redan "
+"sett exempel på hur du ställer in linjens färg och bredd, men det finns fler"
+" inställningar."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4914
@@ -10740,11 +10893,14 @@ msgid ""
 "join together in a certain way. Cairo offers three different ways to join "
 "lines together: Miter, Bevel, and Round. These are show below:"
 msgstr ""
+"Om du har ritat flera linjer som bildar en bana kan du välja hur de ska "
+"sammanfogas. Cairo har tre sätt att sammanfoga linjer: med spetsiga hörn, "
+"fasade hörn eller rundade hörn. Se nedan:"
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:4921
 msgid "Different join types in Cairo"
-msgstr ""
+msgstr "Olika typer av linjeskarvar i Cairo"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -10764,6 +10920,8 @@ msgid ""
 "The line join style is set using the function "
 "<methodname>Cairo::Context::set_line_join()</methodname>."
 msgstr ""
+"Ange linjeskarvsstilen med funktionen "
+"<methodname>Cairo::Context::set_line_join()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4930

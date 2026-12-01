@@ -1143,6 +1143,12 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | activity mode | aktivitetsläge | Läget där förloppsindikatorn visar pågående aktivitet utan beräknad andel. |
 | auto-repeat | automatisk upprepning | Funktion som upprepar en åtgärd medan knappen hålls ned. |
 | widget | widget | Plural: *widgetar*. |
+| drawing area (GTK concept) | rityta | Området där programmet själv ritar; API-klassen `DrawingArea` behålls. |
+| Cairo path (graphics) | ritbana | Bana med linjer och kurvor som kan fyllas eller kontureras; skilj från en filsökväg. |
+| stroke (Cairo drawing) | rita kontur längs en bana | Gör en ritbana synlig genom att rita längs den med aktuell linjebredd och stil. |
+| Cairo context | Cairo-kontext | Objekt med grafikinställningar som används vid ritning; API-klassen `Cairo::Context` behålls. |
+| user-space coordinate | koordinat i användarutrymmet | Koordinat före avbildning till en utdataenhet. |
+| device-space coordinate | koordinat i enhetsutrymmet | Koordinat som motsvarar platsen på utdataenheten. |
 | text buffer (GTK concept) | textbuffert | Textmodel som hör till en `TextView`; API-klassen `TextBuffer` behålls exakt. |
 | text tag (GTK formatting) | texttagg / tagg | Formateringsinformation som tillämpas på ett område i en textbuffert; API-klassen `Tag` bevaras. |
 | text mark (GTK) | textmarkör / markör | Stabil position i en textbuffert; API-klassen `Mark` bevaras. |

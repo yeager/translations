@@ -131,3 +131,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `AlertDialog-referens`, `MessageDialog-referens`, `FileDialog-referens`, `FileChooserDialog-referens`, `ColorDialog-referens`, `ColorChooserDialog-referens`, `FontDialog-referens`, `FontChooserDialog-referens`: länktexter med oförändrade klassnamn och svensk referensetikett.
 - `gedit`, `response`, `int`, `add_button`, `set_visible`, `set_hide_on_close`: produktnamn, signalnamn, typ och metodnamn.
 - Rålistan finns i `batches/hunspell-unknown-batch-026.txt`.
+
+
+## Batch 027
+
+- `Cairo`, `Cairo::Context`, `Cairo::RefPtr`, `Gdk::Surface`, `Gdk::CairoContext`, `Gtk::DrawingArea`, `DrawingArea`, `Window`, `MyArea`, `C++`, `GTK`, `OpenGL`, `Pango`, `cairomm`, `PNG`, `set_draw_func`, `set_source_rgb`, `set_line_join`, `move_to`, `line_to`, `stroke`, `save`, `restore` och övriga metod-/klassnamn: grafik-API och identifierare som bevaras exakt.
+- `-API`, `-program`, `Cairo-kontext`, `Cairo-kontexter`, `Cairo-ritfunktioner`, `linjeskarvsstilen`, `ritfunktion`, `ritmodell`, `ritobjekt`, `rityta`, `ritytan`, `smartpekare`: korrekta svenska sammansättningar, böjningsformer och ordlistefragment.
+- `Ritfunktionen`, `Ritkoden`, `Rityta`: versal i meningsbörjan eller rubrik; saknar versalform i ordlistan.
+- Rålistan finns i `batches/hunspell-unknown-batch-027.txt`.
