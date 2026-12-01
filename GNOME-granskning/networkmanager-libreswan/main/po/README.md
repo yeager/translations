@@ -13,3 +13,5 @@ Hela katalogen är radgranskad. VPN-beskrivningarna och terminologin är granska
 `hunspell -d sv_SE -l` kördes på ändrade texter. Efter rättelserna flaggar den bara tekniska identifierare, enumvärden, algoritmer/protokoll och korrekta sammansättningar, till exempel `IPsec`, `RSA`, `ECDSA`, `SHA2`, `RSASSA-PSS`, `ike`, `dpddelay`, `NSS`, `Libreswan`, `yes/no`, `redigeringsinsticksmodulen` och `säkerhetsgatewayerna`.
 
 Katalogen är komplett och står i inskickningskö; den skickas när intervallet på minst tio minuter sedan föregående uppladdning har passerat.
+
+- Inskickad fil: `networkmanager-libreswan.main.sv.merged-2026-12-01.po` (119 aktiva poster; identisk med granskad fil).

@@ -21,3 +21,5 @@ Kögranskning efter uppladdningarna: `baobab/main/help` (1582235), `baobab/main/
 Kökontroll: `libgedit-gtksourceview/main/po` låg felaktigt kvar som lokal köpost. Aktivitet 1582247 visar att exakt samma granskade text redan skickades 2026-11-28 med ”Granskad och klar” (69/0/0); ingen dubblett skickades.
 
 | gupnp-tools | master | po | 7 korrigerade | Uppladdad 11:04 UTC med ”Granskad och klar” (åtgärd 1582945); sammanslagen PO bekräftar 128/0/0 och matchar granskade översättningar. |
+
+| NetworkManager-libreswan | main | po | 14 korrigerade | Uppladdad 11:15 UTC med ”Granskad och klar” (åtgärd 1582950); sammanslagen PO verifierad 119/0/0 och matchar granskningen. |
