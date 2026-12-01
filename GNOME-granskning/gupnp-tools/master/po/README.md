@@ -1,17 +1,13 @@
 # GUPnP Tools — master/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/gupnp-tools/master/po/sv/>
-- Käll-POT: `gupnp-tools.master.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 128 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 128 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 7
+- Aktuell POT hämtad på nytt via Damned Lies API 2026-12-01: 128 aktiva strängar; `msgcmp` bekräftar att granskningen matchar.
+- API före uppladdning: 128 översatta, 0 fuzzy, 0 oöversatta. Ingen tidigare uppladdning finns på aktivitetssidan; ReserveForTranslation och UploadTranslation är tillgängliga.
+- Nya översättningar: 0
+- Rättade befintliga översättningar: 7
 
-Hela katalogen är radgranskad. Terminologi för kontrollpunkter och
-åtgärdsanrop är rättad, liksom svenskt mellanrum före procenttecken.
-`Last-Translator` är uppdaterad till Daniel Nylander
-`<gnome@danielnylander.se>`.
+Hela katalogen är radgranskad. Terminologi för kontrollpunkter och åtgärdsanrop är rättad, liksom svenskt mellanrum före procenttecken. ”Öka luminansen” och ”Minska luminansen” använder korrekt bestämd form. `Last-Translator` är Daniel Nylander <gnome@danielnylander.se>.
 
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Informationsnotiser från l10n-lint gäller avsiktliga
-acceleratortangenter. Den svenska Hunspell-ordlistan saknas lokalt. Ingen
-GNOME-inskickning har gjorts enligt arbetsmålet.
+`msgfmt --check --check-format`, `msgcmp` och `l10n-lint --language sv` passerar utan fel eller varningar. l10n-lint visar informationsnotiser om flyttade svenska acceleratorpositioner; den egna jämförelsen bekräftar samma antal acceleratorer och inga acceleratorer på `ä`, `å` eller `ö`. Platshållar- och markupkontroller passerar. `hunspell -d sv_SE -l` flaggar endast ”AV-renderaren”, en teknisk sammansättning som är korrekt i AV-renderingskontext.
+
+Katalogen är komplett och står i inskickningskö.

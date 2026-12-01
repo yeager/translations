@@ -7,6 +7,11 @@ Endast kompletta och radgranskade kataloger med ändrade översättningar skicka
 | gnome-calculator | main | help | 92 (1 ny, 91 korrigerade) | Uppladdad 08:42 UTC med ”Granskad och klar”; aktivitet [1582919](https://l10n.gnome.org/vertimus/action/1582919/qcheck/) visar sammanslagen fil 403/0/0 som matchar granskningen. Statistik-API:t ligger kvar på 398/4/1. |
 | gedit | main | po | 138 (2 nya, 136 korrigerade) | Uppladdad 09:12 UTC med ”Granskad och klar”; aktivitet [1582921](https://l10n.gnome.org/vertimus/gedit/main/po/sv/) visar sammanslagen fil 574/0/0 som matchar granskningen. Statistik-API:t ligger kvar på 570/2/2. |
 | gedit | main | help | 109 (3 nya, 106 korrigerade) | Uppladdad 09:32 UTC med ”Granskad och klar”; aktivitet [1582924](https://l10n.gnome.org/vertimus/gedit/main/help/sv/) visar sammanslagen fil 389/0/0 som matchar granskningen. Statistik-API:t ligger kvar på 386/0/3. |
+| metacity | master | po | 4 korrigerade | Uppladdad 09:59 UTC med ”Granskad och klar”; aktivitet [1582928](https://l10n.gnome.org/vertimus/metacity/master/po/sv/) visar sammanslagen fil 95/0/0, identisk i aktiva översättningar. |
+| grilo-plugins | master | po | 21 korrigerade | Uppladdad 10:09 UTC med ”Granskad och klar”; aktivitet [1582930](https://l10n.gnome.org/vertimus/grilo-plugins/master/po/sv/) visar sammanslagen fil 84/0/0, identisk i aktiva översättningar. |
+| refine | main | po | 9 korrigerade | Uppladdad 10:20 UTC med ”Granskad och klar”; aktivitet [1582932](https://l10n.gnome.org/vertimus/refine/main/po/sv/) visar sammanslagen fil 85/0/0, identisk i aktiva översättningar. |
+| schemes | main | po | 6 korrigerade | Uppladdad 10:30 UTC med ”Granskad och klar”; aktivitet [1582934](https://l10n.gnome.org/vertimus/schemes/main/po/sv/) visar sammanslagen fil 111/0/0, identisk i aktiva översättningar. |
+| libgedit-tepl | main | po | 7 korrigerade | Uppladdad 10:40 UTC med ”Granskad och klar”; aktivitet [1582937](https://l10n.gnome.org/vertimus/libgedit-tepl/main/po/sv/) visar sammanslagen fil 118/0/0, identisk i aktiva översättningar. |
 
 `gnome-text-editor/main/help` skickades inte in: dagens granskning ändrade endast bildmetadata, inte någon översättning. `packagekit/main/po` skickades inte till Damned Lies eftersom komponenten är skrivskyddad och sköts via Weblate.
 

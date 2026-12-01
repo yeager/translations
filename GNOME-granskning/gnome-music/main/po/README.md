@@ -1,16 +1,13 @@
-# GNOME Musik — main/po (sv)
+# GNOME Music — main/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/gnome-music/main/po/sv/>
-- Käll-POT: `gnome-music.main.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 123 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 123 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 4
+- Aktuell POT hämtad på nytt via Damned Lies API 2026-12-01: 123 aktiva strängar; `msgcmp` bekräftar att granskningen matchar.
+- API före uppladdning: 123 översatta, 0 fuzzy, 0 oöversatta. Ingen tidigare uppladdning finns på aktivitetssidan; ReserveForTranslation och UploadTranslation är tillgängliga.
+- Nya översättningar: 0
+- Rättade befintliga översättningar: 4
 
-Hela katalogen är radgranskad. Snabbkommandon och navigering använder nu
-naturliga svenska formuleringar; skiljetecken i inställningstexten är också
-rättat. `Last-Translator` är uppdaterad till Daniel Nylander
-`<gnome@danielnylander.se>`.
+Hela katalogen är radgranskad. Snabbkommandon, navigering och inställningar använder naturlig svenska. Beskrivningen av läget `shuffle` har förtydligats: den säger nu att spellistan spelas i slumpmässig ordning och upprepas. Enumvärden som `none`, `song` och `shuffle` är tekniska värden och förblir oförändrade. `Last-Translator` är Daniel Nylander <gnome@danielnylander.se>.
 
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Den svenska Hunspell-ordlistan saknas lokalt. Ingen
-GNOME-inskickning har gjorts enligt arbetsmålet.
+`msgfmt --check --check-format`, `msgcmp` och `l10n-lint --language sv` passerar utan fel eller varningar. l10n-lint visar två informationsnotiser om längre men tydliga svenska knappnamn: ”Spela i slumpmässig ordning” och ”Ta bort stjärnmärkning”. Egen kontroll av printf-platshållare, markup, radbrytningar och acceleratorer passerar. `hunspell -d sv_SE -l` flaggar endast enumvärdena `none`, `song` och `shuffle`, som inte ska översättas.
+
+Katalogen är komplett och står i inskickningskö.
