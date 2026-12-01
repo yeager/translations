@@ -57,3 +57,9 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `ColumnView`, `FilterListModel`, `GridView`, `ListView`, `SortListModel`: GTK-klassnamn som behålls oförändrade.
 - `vywidgetar`: begriplig svensk sammansättning för widgetar som visar en vy.
+
+## Batch 017
+
+- `ListStore`, `TreeListModel`, `TreeStore`, `TreeView`: GTK-klassnamn som behålls oförändrade.
+- `iteratorn`: korrekt svensk böjning av *iterator*; falskt positivt i ordlistan.
+- `singleton`: etablerad programmeringsterm för en instans som skapas en gång.

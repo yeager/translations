@@ -1166,6 +1166,11 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | view (GTK list model) | vy | Widget som visar modelldata. |
 | sorting (GTK list model) | sortering | Ordning av objekt i en listmodell. |
 | filtering (GTK list model) | filtrering | Begränsning av vilka objekt som visas i en listmodell. |
+| list item (GTK) | listelement | Ett objekt som visas som rad i en listvy. |
+| tree view (GTK) | trädvy | Vy som visar hierarkiska data i rader. GTK-typen bevaras som `Gtk::TreeView`. |
+| model column (GTK) | modellkolumn | Kolumn och datatyp i en GTK-trädmodell. |
+| model row (GTK) | modellrad | Rad i en `ListStore` eller `TreeStore`. |
+| dereference (iterator) | dereferera | Hämta objektet som en iterator pekar på. |
 | Notebook (GTK widget) | flikvy | GTK-behållare med flikar; API-typen `Gtk::Notebook` behålls i kod. |
 | Grid (GTK layout widget) | rutnät | GTK-widget som placerar underordnade widgetar i rader och kolumner. |
 | Box / boxes (Gtk::Box layout) | box / boxar | GTK:s behållarwidget; API-klassen `Gtk::Box` behålls i kod. |
