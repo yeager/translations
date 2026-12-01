@@ -37,3 +37,8 @@ Gnumerics hjälp (`help`) är också radgranskad mot senaste POT; se [hjälprapp
 
 - 2 befintliga översättningar ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
 - Sammanlagt 88 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.
+
+## Statuskontroll 2026-12-01
+
+- `po-functions`: aktuell POT, uppladdning 1581404 och granskad PO har 2 183 poster och matchar; senaste sammanslagna statistik är 2 183/0/0. GNOME-listans 2 129/43/11 är inaktuell. Ingen ny radgranskning har gjorts; 14-dagarsgränsen från 2026-11-23 har inte passerat.
+- `po`: aktuell POT innehåller 4 001 poster och GNOME visar 3 948/36/17. Den arkiverade granskade PO-filen innehåller 4 008 poster och matchar inte aktuell POT. Aktivitetssidan visar Anders Jonssons aktiva reservation, åtgärd 1582853 från 2026-11-30 22:42 UTC. Katalogen har lämnats orörd medan reservationen är aktiv.
