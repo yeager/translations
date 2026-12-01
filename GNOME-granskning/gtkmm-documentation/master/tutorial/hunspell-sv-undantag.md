@@ -298,3 +298,7 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `Gio::Action`, `on_startup()`, `Gtk::Application::set_accel_for_action()`, `Ctrl-Q`: API-namn och exakt tangentbordsgenväg.
 - **-objekt**, **genvägen**: korrekt böjning/sammansättning; Hunspell delar ibland upp bindestrecksformer.
+
+## Batch 053 — 2026-12-01
+
+- `Gio::Settings`, `org.gtkmm.exampleapp.gschema.xml`, `GIO`, `autotools`, `GSettings`, `compile_schemas()`, `Gio::Settings::bind()`, `ExampleAppWindow`, `Gtk::TextTag`, `ExampleAppWindow::open_file_view()`, `gsettings`, `Gtk::Window`, `Gtk::Builder`, `Gtk::FontDialogButton`, `Gtk::DropDown`, `prefs.ui`, `ExampleAppPrefs`, `ExampleApplication::on_action_preferences()`: bibliotek, klass-/metodnamn, filnamn och verktyg.

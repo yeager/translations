@@ -1,5 +1,5 @@
 --- GNOME-granskning/gtkmm-documentation/master/tutorial/gtkmm-documentation.master.tutorial.sv.original.po	2026-12-01 00:43:31.042849564 +0100
-+++ GNOME-granskning/gtkmm-documentation/master/tutorial/gtkmm-documentation.master.tutorial.sv.reviewed.po	2026-12-01 18:21:10.448805975 +0100
++++ GNOME-granskning/gtkmm-documentation/master/tutorial/gtkmm-documentation.master.tutorial.sv.reviewed.po	2026-12-01 18:24:33.044688495 +0100
 @@ -10,2 +10,2 @@
 -"PO-Revision-Date: 2026-11-10 16:57+0000\n"
 -"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
@@ -11737,48 +11737,107 @@
 @@ -13327,0 +18042,2 @@
 +"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 +"documentation/tree/master/examples/book/buildapp/step4\">Källkod</link>"
-@@ -13355,2 +18071,2 @@
+@@ -13333 +18049 @@
+-msgstr ""
++msgstr "En inställningsdialogruta"
+@@ -13341,0 +18058,3 @@
++"Ett vanligt program har ofta inställningar som ska sparas mellan körningar. "
++"Även i vårt enkla exempel kanske vi vill kunna ändra typsnittet som används "
++"för innehållet."
+@@ -13350,0 +18070,4 @@
++"Vi använder <classname>Gio::Settings</classname> för att spara "
++"inställningarna. <classname>Gio::Settings</classname> kräver ett schema som "
++"beskriver dem. I vårt fall är det filen "
++"<filename>org.gtkmm.exampleapp.gschema.xml</filename>."
+@@ -13355,2 +18078,2 @@
 -"Before we can make use of this schema in our application, we need to compile "
 -"it into the binary form that <classname>Gio::Settings</classname> expects. "
 +"Before we can make use of this schema in our application, we need to compile"
 +" it into the binary form that <classname>Gio::Settings</classname> expects. "
-@@ -13358,4 +18074,5 @@
+@@ -13358,5 +18081,14 @@
 -"description of <link xlink:href=\"https://docs.gtk.org/gio/"
 -"class.Settings.html\">GSettings</link>. Meson provides the "
 -"<function>compile_schemas()</function> function in the <link "
 -"xlink:href=\"https://mesonbuild.com/Gnome-module.html\">GNOME module</link>."
+-msgstr ""
 +"description of <link "
 +"xlink:href=\"https://docs.gtk.org/gio/class.Settings.html\">GSettings</link>."
 +" Meson provides the <function>compile_schemas()</function> function in the "
 +"<link xlink:href=\"https://mesonbuild.com/Gnome-module.html\">GNOME "
 +"module</link>."
-@@ -13413,4 +18130,4 @@
++msgstr ""
++"Innan programmet kan använda schemat måste vi kompilera det till det "
++"binärformat som <classname>Gio::Settings</classname> förväntar sig. GIO "
++"tillhandahåller makron för detta i projekt som bygger med autotools. Se "
++"beskrivningen av <link "
++"xlink:href=\"https://docs.gtk.org/gio/class.Settings.html\">GSettings</link>."
++" Meson tillhandahåller funktionen <function>compile_schemas()</function> i "
++"<link xlink:href=\"https://mesonbuild.com/Gnome-module.html\">GNOME-"
++"modulen</link>."
+@@ -13372,0 +18105,5 @@
++"Sedan kopplar vi inställningarna till widgetarna som de ska styra. Ett "
++"smidigt sätt är att använda <methodname>Gio::Settings::bind()</methodname> "
++"för att binda inställningsnycklar till objektegenskaper, som vi gör med "
++"övergångsinställningen i konstruktorn för "
++"<classname>ExampleAppWindow</classname>."
+@@ -13390,0 +18128,4 @@
++"Det krävs lite mer arbete för att koppla typsnittsinställningen, eftersom "
++"den motsvarar en objektegenskap i en <classname>Gtk::TextTag</classname> som"
++" vi först måste skapa. Koden finns i metoden "
++"<methodname>ExampleAppWindow::open_file_view()</methodname>."
+@@ -13413,5 +18154,17 @@
 -"<classname>Gtk::FontDialogButton</classname> and <classname>Gtk::DropDown</"
 -"classname> in the preference dialog. The types of the properties in these "
 -"classes can't be automatically converted to the string type that "
 -"<classname>Gio::Settings</classname> requires."
+-msgstr ""
 +"<classname>Gtk::FontDialogButton</classname> and "
 +"<classname>Gtk::DropDown</classname> in the preference dialog. The types of "
 +"the properties in these classes can't be automatically converted to the "
 +"string type that <classname>Gio::Settings</classname> requires."
-@@ -13459,2 +18176,2 @@
++msgstr ""
++"Nu reagerar programmet redan om du ändrar någon inställning, till exempel "
++"med kommandoradsverktyget <command>gsettings</command>. Programmet bör "
++"förstås också ha en inställningsdialogruta. Det ordnar vi nu. Dialogrutan "
++"blir en underklass av <classname>Gtk::Window</classname>, och vi använder "
++"samma metoder som tidigare i <classname>ExampleAppWindow</classname>: en "
++"gränssnittsfil för <classname>Gtk::Builder</classname> och "
++"inställningsbindningar. Här är bindningarna mer komplicerade. I "
++"inställningsdialogrutan använder vi "
++"<classname>Gtk::FontDialogButton</classname> och "
++"<classname>Gtk::DropDown</classname>. Egenskapstyperna i dessa klasser kan "
++"inte automatiskt omvandlas till den strängtyp som "
++"<classname>Gio::Settings</classname> kräver."
+@@ -13426,0 +18180,5 @@
++"När filen <filename>prefs.ui</filename> och klassen "
++"<classname>ExampleAppPrefs</classname> är klara går vi tillbaka till metoden"
++" <methodname>ExampleApplication::on_action_preferences()</methodname> i "
++"programklassen och ändrar den så att den öppnar en ny "
++"inställningsdialogruta."
+@@ -13442,0 +18201,2 @@
++"Efter allt det här arbetet kan programmet nu visa en inställningsdialogruta "
++"som denna:"
+@@ -13459,2 +18219,2 @@
 -"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-documentation/tree/"
 -"master/examples/book/buildapp/step5\">Source Code</link>"
 +"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 +"documentation/tree/master/examples/book/buildapp/step5\">Source Code</link>"
-@@ -13474,3 +18191,3 @@
+@@ -13461,0 +18222,2 @@
++"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
++"documentation/tree/master/examples/book/buildapp/step5\">Källkod</link>"
+@@ -13474,3 +18236,3 @@
 -"<classname>Gtk::SearchEntry</classname> and <classname>Gtk::SearchBar</"
 -"classname>. The search bar is a widget that can slide in from the top to "
 -"present a search entry."
 +"<classname>Gtk::SearchEntry</classname> and "
 +"<classname>Gtk::SearchBar</classname>. The search bar is a widget that can "
 +"slide in from the top to present a search entry."
-@@ -13482,2 +18199,2 @@
+@@ -13482,2 +18244,2 @@
 -"We add a toggle button to the header bar, which can be used to slide out the "
 -"search bar below the header bar. The new widgets are added in the "
 +"We add a toggle button to the header bar, which can be used to slide out the"
 +" search bar below the header bar. The new widgets are added in the "
-@@ -13490,4 +18207,4 @@
+@@ -13490,4 +18252,4 @@
 -"Implementing the search needs quite a few code changes that we are not going "
 -"to completely go over here. The central piece of the search implementation "
 -"is a signal handler that listens for text changes in the search entry, shown "
@@ -11787,7 +11846,7 @@
 +" to completely go over here. The central piece of the search implementation "
 +"is a signal handler that listens for text changes in the search entry, shown"
 +" here without error handling."
-@@ -13518,0 +18236,18 @@
+@@ -13518,0 +18281,18 @@
 +"<code>void ExampleAppWindow::on_search_text_changed()\n"
 +"{\n"
 +"  const auto text = m_searchentry-&gt;get_text();\n"
@@ -11806,22 +11865,22 @@
 +"  }\n"
 +"}\n"
 +"</code>"
-@@ -13540,2 +18275,2 @@
+@@ -13540,2 +18320,2 @@
 -"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-documentation/tree/"
 -"master/examples/book/buildapp/step6\">Source Code</link>"
 +"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 +"documentation/tree/master/examples/book/buildapp/step6\">Source Code</link>"
-@@ -13563,2 +18298,2 @@
+@@ -13563,2 +18343,2 @@
 -"file is a little too involved to go into here. But we'll look at the code to "
 -"add a checkbutton for the new feature to the menu. A menu item is added to "
 +"file is a little too involved to go into here. But we'll look at the code to"
 +" add a checkbutton for the new feature to the menu. A menu item is added to "
-@@ -13573,2 +18308,2 @@
+@@ -13573,2 +18353,2 @@
 -"<classname>Gio::Settings</classname> key. In <classname>ExampleAppWindow</"
 -"classname>'s constructor:"
 +"<classname>Gio::Settings</classname> key. In "
 +"<classname>ExampleAppWindow</classname>'s constructor:"
-@@ -13589,0 +18325,8 @@
+@@ -13589,0 +18370,8 @@
 +"<code>// Anslut menyn till menyknappen m_gears och bind inställningen show-words\n"
 +"// till åtgärden win.show-words och menyobjektet \"Words\".\n"
 +"// (Kopplingen mellan åtgärden och menyobjektet anges i gears_menu.ui.)\n"
@@ -11830,32 +11889,32 @@
 +"m_gears-&gt;set_menu_model(menu);\n"
 +"add_action(m_settings-&gt;create_action(\"show-words\"));\n"
 +"</code>"
-@@ -13611,2 +18354,2 @@
+@@ -13611,2 +18399,2 @@
 -"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-documentation/tree/"
 -"master/examples/book/buildapp/step7\">Source Code</link>"
 +"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 +"documentation/tree/master/examples/book/buildapp/step7\">Source Code</link>"
-@@ -13693,2 +18436,2 @@
+@@ -13693,2 +18481,2 @@
 -"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-documentation/tree/"
 -"master/examples/book/buildapp/step8\">Source Code</link>"
 +"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 +"documentation/tree/master/examples/book/buildapp/step8\">Source Code</link>"
-@@ -13706,2 +18449,2 @@
+@@ -13706,2 +18494,2 @@
 -"Our application already uses a <classname>Gtk::HeaderBar</classname> instead "
 -"of a 'normal' window titlebar. The header bar is a direct child of the "
 +"Our application already uses a <classname>Gtk::HeaderBar</classname> instead"
 +" of a 'normal' window titlebar. The header bar is a direct child of the "
-@@ -13717,2 +18460,2 @@
+@@ -13717,2 +18505,2 @@
 -"<filename>window.ui</filename> file, to show only the close button, and hide "
 -"the minimize and maximize buttons. We also include an icon in the resource "
 +"<filename>window.ui</filename> file, to show only the close button, and hide"
 +" the minimize and maximize buttons. We also include an icon in the resource "
-@@ -13762,2 +18505,2 @@
+@@ -13762,2 +18550,2 @@
 -"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-documentation/tree/"
 -"master/examples/book/buildapp/step9\">Source Code</link>"
 +"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 +"documentation/tree/master/examples/book/buildapp/step9\">Source Code</link>"
-@@ -13783,4 +18526,5 @@
+@@ -13783,4 +18571,5 @@
 -"Ideally, we would like you to <link xlink:href=\"https://gitlab.gnome.org/"
 -"GNOME/gtkmm-documentation/-/merge_requests\"> provide a merge request</link> "
 -"to the <filename>docs/tutorial/C/index-in.docbook</filename> file. This file "
@@ -11865,28 +11924,28 @@
 +"documentation/-/merge_requests\"> provide a merge request</link> to the "
 +"<filename>docs/tutorial/C/index-in.docbook</filename> file. This file is in "
 +"the <literal>gtkmm-documentation</literal> module in GNOME git."
-@@ -13792,2 +18536,2 @@
+@@ -13792,2 +18581,2 @@
 -"If you do decide to contribute, please post your contribution as an issue or "
 -"merge request to <link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 +"If you do decide to contribute, please post your contribution as an issue or"
 +" merge request to <link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
-@@ -13796,2 +18540,3 @@
+@@ -13796,2 +18585,3 @@
 -"under the <link xlink:href=\"https://discourse.gnome.org/c/platform/language-"
 -"bindings\"> Platform/Language bindings</link> category with a "
 +"under the <link "
 +"xlink:href=\"https://discourse.gnome.org/c/platform/language-bindings\"> "
 +"Platform/Language bindings</link> category with a "
-@@ -13801,2 +18546,2 @@
+@@ -13801,2 +18591,2 @@
 -"and copies of this document (including your contribution) may be distributed "
 -"freely."
 +"and copies of this document (including your contribution) may be distributed"
 +" freely."
-@@ -13813,2 +18558,2 @@
+@@ -13813,2 +18603,2 @@
 -"<classname>Glib::RefPtr</classname> is a smartpointer. Specifically, it is a "
 -"reference-counting smartpointer. You might be familiar with "
 +"<classname>Glib::RefPtr</classname> is a smartpointer. Specifically, it is a"
 +" reference-counting smartpointer. You might be familiar with "
-@@ -13819,4 +18564,4 @@
+@@ -13819,4 +18609,4 @@
 -"<classname>std::shared_ptr&lt;&gt;</classname>, which is reference-counting. "
 -"<classname>Glib::RefPtr&lt;&gt;</classname> was introduced long before there "
 -"was a reference-counting smartpointer in the <phrase role=\"nowrap\">C++</"
@@ -11895,36 +11954,36 @@
 +" <classname>Glib::RefPtr&lt;&gt;</classname> was introduced long before "
 +"there was a reference-counting smartpointer in the <phrase "
 +"role=\"nowrap\">C++</phrase> Standard Library."
-@@ -13828,2 +18573,2 @@
+@@ -13828,2 +18618,2 @@
 -"If you make your own <classname>Glib::ObjectBase</classname>-derived classes "
 -"with <methodname>create()</methodname> methods that return a "
 +"If you make your own <classname>Glib::ObjectBase</classname>-derived classes"
 +" with <methodname>create()</methodname> methods that return a "
-@@ -13833,2 +18578,2 @@
+@@ -13833,2 +18623,2 @@
 -"<classname>std::shared_ptr</classname> with a special deleter, which handles "
 -"the reference-count for the wrapped C object."
 +"<classname>std::shared_ptr</classname> with a special deleter, which handles"
 +" the reference-count for the wrapped C object."
-@@ -13849,2 +18594,2 @@
+@@ -13849,2 +18639,2 @@
 -"<link xlink:href=\"https://gnome.pages.gitlab.gnome.org/glibmm/"
 -"group__RefPtr.html\">Reference</link>"
 +"<link "
 +"xlink:href=\"https://gnome.pages.gitlab.gnome.org/glibmm/group__RefPtr.html\">Reference</link>"
-@@ -13936,0 +18682,3 @@
+@@ -13936,0 +18727,3 @@
 +"<code>auto refPixbuf = Gdk::Pixbuf::create_from_file(filename);\n"
 +"auto&amp; underlying = *refPixbuf; // Möjligt, men inte rekommenderat\n"
 +"</code>"
-@@ -13992,2 +18740,2 @@
+@@ -13992,2 +18785,2 @@
 -"Just like normal pointers, you can check whether a <classname>RefPtr</"
 -"classname> points to anything."
 +"Just like normal pointers, you can check whether a "
 +"<classname>RefPtr</classname> points to anything."
-@@ -14012,2 +18760,2 @@
+@@ -14012,2 +18805,2 @@
 -"But unlike normal pointers, <classname>RefPtr</classname>s are automatically "
 -"initialized to <literal>nullptr</literal> so you don't need to remember to "
 +"But unlike normal pointers, <classname>RefPtr</classname>s are automatically"
 +" initialized to <literal>nullptr</literal> so you don't need to remember to "
-@@ -14025,4 +18773,5 @@
+@@ -14025,4 +18818,5 @@
 -"The use of the <literal>const</literal> keyword in <phrase role=\"nowrap\">C+"
 -"+</phrase> is not always clear. You might not realize that <type>const "
 -"Something*</type> declares a pointer to a <type>const Something</type>. The "
@@ -11934,7 +11993,7 @@
 +" <type>const Something*</type> declares a pointer to a <type>const "
 +"Something</type>. The pointer can be changed, but not the "
 +"<type>Something</type> that it points to."
-@@ -14034,5 +18783,5 @@
+@@ -14034,5 +18828,5 @@
 -"Therefore, the <classname>RefPtr</classname> equivalent of <type>Something*</"
 -"type> for a method parameter is <type>const "
 -"Glib::RefPtr&lt;Something&gt;&amp;</type>, and the equivalent of <type>const "
@@ -11945,12 +12004,12 @@
 +"Glib::RefPtr&lt;Something&gt;&amp;</type>, and the equivalent of <type>const"
 +" Something*</type> is <type>const Glib::RefPtr&lt;const "
 +"Something&gt;&amp;</type>."
-@@ -14060,2 +18809,2 @@
+@@ -14060,2 +18854,2 @@
 -"which allow you to connect your signal handler. Thanks to the flexibility of "
 -"<application>libsigc++</application>, the callback library used by "
 +"which allow you to connect your signal handler. Thanks to the flexibility of"
 +" <application>libsigc++</application>, the callback library used by "
-@@ -14142,4 +18891,5 @@
+@@ -14142,4 +18936,5 @@
 -"Note that we don't pass a pointer to <methodname>on_button_clicked()</"
 -"methodname> directly to the signal's <methodname>connect()</methodname> "
 -"method. Instead, we call <function>sigc::ptr_fun()</function>, and pass the "
@@ -11960,7 +12019,7 @@
 +"<methodname>connect()</methodname> method. Instead, we call "
 +"<function>sigc::ptr_fun()</function>, and pass the result to "
 +"<methodname>connect()</methodname>."
-@@ -14151,6 +18901,7 @@
+@@ -14151,6 +18946,7 @@
 -"<function>sigc::ptr_fun()</function> generates a <classname>sigc::slot</"
 -"classname>. A slot is an object which looks and feels like a function, but "
 -"is actually an object. These are also known as function objects, or "
@@ -11974,29 +12033,29 @@
 +"generates a slot for a standalone function or static method. "
 +"<function>sigc::mem_fun()</function> generates a slot for a member method of"
 +" a particular instance."
-@@ -14165,3 +18916,3 @@
+@@ -14165,3 +18961,3 @@
 -"instead of <function>sigc::ptr_fun()</function>. It's also possible to use a "
 -"lambda expression instead of <function>sigc::mem_fun()</function>, but then "
 -"you won't get automatic disconnection of the signal handler when a "
 +"instead of <function>sigc::ptr_fun()</function>. It's also possible to use a"
 +" lambda expression instead of <function>sigc::mem_fun()</function>, but then"
 +" you won't get automatic disconnection of the signal handler when a "
-@@ -14206,2 +18957,2 @@
+@@ -14206,2 +19002,2 @@
 -"The first call to <methodname>connect()</methodname> is just like the one we "
 -"saw last time; nothing new here."
 +"The first call to <methodname>connect()</methodname> is just like the one we"
 +" saw last time; nothing new here."
-@@ -14213,2 +18964,2 @@
+@@ -14213,2 +19009,2 @@
 -"The next is more interesting. <function>sigc::mem_fun()</function> is called "
 -"with two arguments. The first argument is <parameter>*this</parameter>, "
 +"The next is more interesting. <function>sigc::mem_fun()</function> is called"
 +" with two arguments. The first argument is <parameter>*this</parameter>, "
-@@ -14225,2 +18976,2 @@
+@@ -14225,2 +19021,2 @@
 -"<methodname>connect()</methodname> twice for the same signal object. This is "
 -"perfectly fine - when the button is clicked, both signal handlers will be "
 +"<methodname>connect()</methodname> twice for the same signal object. This is"
 +" perfectly fine - when the button is clicked, both signal handlers will be "
-@@ -14236,3 +18987,4 @@
+@@ -14236,3 +19032,4 @@
 -"expecting none (unless you use an adapter, such as <function>sigc::bind()</"
 -"function>, of course). Therefore, it's important to know what type of signal "
 -"handler you'll be expected to connect to a given signal."
@@ -12004,7 +12063,7 @@
 +"<function>sigc::bind()</function>, of course). Therefore, it's important to "
 +"know what type of signal handler you'll be expected to connect to a given "
 +"signal."
-@@ -14249,4 +19001,4 @@
+@@ -14249,4 +19046,4 @@
 -"To find out what type of signal handler you can connect to a signal, you can "
 -"look it up in the reference documentation or the header file. Here's an "
 -"example of a signal declaration you might see in the <application>gtkmm</"
@@ -12013,22 +12072,22 @@
 +" look it up in the reference documentation or the header file. Here's an "
 +"example of a signal declaration you might see in the "
 +"<application>gtkmm</application> headers:"
-@@ -14267,2 +19019,2 @@
+@@ -14267,2 +19064,2 @@
 -"arguments are important to note here. The first argument, <type>bool</type>, "
 -"is the type that the signal handler should return; and the type within "
 +"arguments are important to note here. The first argument, <type>bool</type>,"
 +" is the type that the signal handler should return; and the type within "
-@@ -14294,2 +19046,2 @@
+@@ -14294,2 +19091,2 @@
 -"the argument types, in order. Our signal handler's prototype could look like "
 -"this:"
 +"the argument types, in order. Our signal handler's prototype could look like"
 +" this:"
-@@ -14350,2 +19102,2 @@
+@@ -14350,2 +19147,2 @@
 -"Instead of laboriously connecting signal handlers to signals, you can simply "
 -"make a new class which inherits from a widget - say, a Button - and then "
 +"Instead of laboriously connecting signal handlers to signals, you can simply"
 +" make a new class which inherits from a widget - say, a Button - and then "
-@@ -14400,0 +19153,16 @@
+@@ -14400,0 +19198,16 @@
 +"<code>#include &lt;gtkmm/button.h&gt;\n"
 +"\n"
 +"class OverriddenButton : public Gtk::Button\n"
@@ -12045,7 +12104,7 @@
 +"  Gtk::Button::on_clicked();\n"
 +"}\n"
 +"</code>"
-@@ -14408,5 +19176,5 @@
+@@ -14408,5 +19221,5 @@
 -"whenever <classname>Gtk::Button</classname> emits the <literal>clicked</"
 -"literal> signal. This method prints \"Hello World\" to <literal>stdout</"
 -"literal>, and then calls the original, overridden method, to let "
@@ -12056,7 +12115,7 @@
 +"<literal>stdout</literal>, and then calls the original, overridden method, "
 +"to let <classname>Gtk::Button</classname> do what it would have done had we "
 +"not overridden."
-@@ -14419,7 +19187,7 @@
+@@ -14419,7 +19232,7 @@
 -"might not want to. Note that we called the parent method <emphasis>after</"
 -"emphasis> writing \"Hello World\", but we could have called it before. In "
 -"this simple example, it hardly matters much, but there are times when it "
@@ -12071,12 +12130,12 @@
 +"to change details like this, and you can do something here which you can't "
 +"do at all with connected signal handlers: you can call the parent method in "
 +"the <emphasis>middle</emphasis> of your custom code."
-@@ -14436,2 +19204,2 @@
+@@ -14436,2 +19249,2 @@
 -"If you use one signal handler to catch the same signal from several widgets, "
 -"you might like that signal handler to receive some extra information. For "
 +"If you use one signal handler to catch the same signal from several widgets,"
 +" you might like that signal handler to receive some extra information. For "
-@@ -14454,4 +19222,4 @@
+@@ -14454,4 +19267,4 @@
 -"This says that we want the signal to send an extra <classname>Glib::ustring</"
 -"classname> argument to the signal handler, and that the value of that "
 -"argument should be \"button 1\". Of course we will need to add that extra "
@@ -12085,7 +12144,7 @@
 +"<classname>Glib::ustring</classname> argument to the signal handler, and "
 +"that the value of that argument should be \"button 1\". Of course we will "
 +"need to add that extra argument to the declaration of our signal handler:"
-@@ -14477,7 +19245,7 @@
+@@ -14477,7 +19290,7 @@
 -"it helpful sometimes. If you are familiar with <application>GTK</"
 -"application> programming then you have probably noticed that this is similar "
 -"to the extra <literal>gpointer data</literal> arguments which all GTK "
@@ -12100,12 +12159,12 @@
 +"<application>GTK</application> to pass information that should be stored as "
 +"member data in a derived widget, but widget derivation is very difficult in "
 +"C. We have far less need of this hack in <application>gtkmm</application>."
-@@ -14494,2 +19262,2 @@
+@@ -14494,2 +19307,2 @@
 -"Event signals are emitted as a result of some user input, for instance a key "
 -"press or a mouse motion. Usually you don't handle these events directly. "
 +"Event signals are emitted as a result of some user input, for instance a key"
 +" press or a mouse motion. Usually you don't handle these events directly. "
-@@ -14506,6 +19274,7 @@
+@@ -14506,6 +19319,7 @@
 -"something you can't accomplish with normal signals. <classname>Gtk::Button</"
 -"classname>, for example, does not send mouse-pointer coordinates with its "
 -"<literal>clicked</literal> signal, but you could handle "
@@ -12119,7 +12178,7 @@
 +"needed this information. "
 +"<methodname>Gtk::EventControllerKey::signal_key_pressed()</methodname> is "
 +"often used to handle key-presses."
-@@ -14519,4 +19288,4 @@
+@@ -14519,4 +19333,4 @@
 -"the event. If the value is <literal>false</literal> then <application>gtkmm</"
 -"application> will pass the event on to the next signal handler. If the value "
 -"is <literal>true</literal> then no other signal handlers will need to be "
@@ -12128,7 +12187,7 @@
 +"<application>gtkmm</application> will pass the event on to the next signal "
 +"handler. If the value is <literal>true</literal> then no other signal "
 +"handlers will need to be called."
-@@ -14558,6 +19327,6 @@
+@@ -14558,6 +19372,6 @@
 -"The call to <methodname>set_propagation_phase()</methodname> is necessary in "
 -"this case because the <classname>GtkButton</classname> C class adds an event "
 -"controller, handling button clicks in the capture phase. "
@@ -12141,16 +12200,16 @@
 +"<classname>GtkButton</classname> claims the event, meaning that the event is"
 +" not propagated in the bubble phase, where event controllers handle events "
 +"by default."
-@@ -14596 +19365,2 @@
+@@ -14596 +19410,2 @@
 -msgid "The event is propagated between widgets in 3 phases. <_:orderedlist-1/>"
 +msgid ""
 +"The event is propagated between widgets in 3 phases. <_:orderedlist-1/>"
-@@ -14602,2 +19372,2 @@
+@@ -14602,2 +19417,2 @@
 -"The <link xlink:href=\"https://docs.gtk.org/gtk4/input-handling.html\">Input "
 -"Handling</link> chapter in the GTK documentation describes user input "
 +"The <link xlink:href=\"https://docs.gtk.org/gtk4/input-handling.html\">Input"
 +" Handling</link> chapter in the GTK documentation describes user input "
-@@ -14615,4 +19385,4 @@
+@@ -14615,4 +19430,4 @@
 -"When a program is aborted because of an unhandled <phrase role=\"nowrap\">C+"
 -"+</phrase> exception, it's sometimes possible to use a debugger to find the "
 -"location where the exception was thrown. This is more difficult than usual "
@@ -12159,28 +12218,28 @@
 +"role=\"nowrap\">C++</phrase> exception, it's sometimes possible to use a "
 +"debugger to find the location where the exception was thrown. This is more "
 +"difficult than usual if the exception was thrown from a signal handler."
-@@ -14624,2 +19394,2 @@
+@@ -14624,2 +19439,2 @@
 -"This section describes primarily what you can expect on a Linux system, when "
 -"you use <link xlink:href=\"http://www.gnu.org/software/gdb/\">the gdb "
 +"This section describes primarily what you can expect on a Linux system, when"
 +" you use <link xlink:href=\"http://www.gnu.org/software/gdb/\">the gdb "
-@@ -14683,2 +19453,3 @@
+@@ -14683,2 +19498,3 @@
 -"You can see that the exception was thrown from <filename>without_signal.cc</"
 -"filename>, line 6 (<code>throw \"Something\";</code>)."
 +"You can see that the exception was thrown from "
 +"<filename>without_signal.cc</filename>, line 6 (<code>throw "
 +"\"Something\";</code>)."
-@@ -14745,2 +19516,2 @@
+@@ -14745,2 +19561,2 @@
 -"program ends with a call to <function>g_error()</function>. Other exceptions "
 -"may result in different behavior, but in any case the exception from a "
 +"program ends with a call to <function>g_error()</function>. Other exceptions"
 +" may result in different behavior, but in any case the exception from a "
-@@ -14755,2 +19526,2 @@
+@@ -14755,2 +19571,2 @@
 -"To see where the exception is thrown, you can use the <application>gdb</"
 -"application> command <userinput>catch throw</userinput>."
 +"To see where the exception is thrown, you can use the "
 +"<application>gdb</application> command <userinput>catch throw</userinput>."
-@@ -14818,4 +19589,4 @@
+@@ -14818,4 +19634,4 @@
 -"Now that you've seen signals and signal handlers in <application>gtkmm</"
 -"application>, you might like to use the same technique to allow interaction "
 -"between your own classes. That's actually very simple by using the "
@@ -12189,19 +12248,19 @@
 +"<application>gtkmm</application>, you might like to use the same technique "
 +"to allow interaction between your own classes. That's actually very simple "
 +"by using the <application>libsigc++</application> library directly."
-@@ -14838,3 +19609,3 @@
+@@ -14838,3 +19654,3 @@
 -"For instance, to create a signal that sends 2 parameters, a <type>bool</"
 -"type> and an <type>int</type>, just declare a <classname>sigc::signal</"
 -"classname>, like so:"
 +"For instance, to create a signal that sends 2 parameters, a "
 +"<type>bool</type> and an <type>int</type>, just declare a "
 +"<classname>sigc::signal</classname>, like so:"
-@@ -14855,2 +19626,2 @@
+@@ -14855,2 +19671,2 @@
 -"people find that distasteful and prefer to make it available via an accessor "
 -"method, like so:"
 +"people find that distasteful and prefer to make it available via an accessor"
 +" method, like so:"
-@@ -14879,0 +19651,16 @@
+@@ -14879,0 +19696,16 @@
 +"<code>class Server\n"
 +"{\n"
 +"public:\n"
@@ -12218,19 +12277,19 @@
 +"  return m_signal_something;\n"
 +"}\n"
 +"</code>"
-@@ -14905,2 +19692,2 @@
+@@ -14905,2 +19737,2 @@
 -"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-documentation/tree/"
 -"master/examples/book/signals/custom/\">Source Code</link>"
 +"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 +"documentation/tree/master/examples/book/signals/custom/\">Source Code</link>"
-@@ -14933,3 +19720,3 @@
+@@ -14933,3 +19765,3 @@
 -"<application>gtkmm</application> signal handlers are strongly-typed, whereas "
 -"<application>GTK</application> C code allows you to connect a callback with "
 -"the wrong number and type of arguments, leading to a segfault at runtime. "
 +"<application>gtkmm</application> signal handlers are strongly-typed, whereas"
 +" <application>GTK</application> C code allows you to connect a callback with"
 +" the wrong number and type of arguments, leading to a segfault at runtime. "
-@@ -14955,7 +19742,7 @@
+@@ -14955,7 +19787,7 @@
 -"This is one of the places where the beauty of <phrase role=\"nowrap\">C++</"
 -"phrase> really comes out. One wouldn't think of subclassing a GTK widget "
 -"simply to override its action method; it's just too much trouble. In GTK, "
@@ -12245,12 +12304,12 @@
 +"unless you're writing a new widget. But because overriding methods is so "
 +"easy in <phrase role=\"nowrap\">C++</phrase>, it's entirely practical - and "
 +"sensible - to subclass a button for that purpose."
-@@ -14973,2 +19760,2 @@
+@@ -14973,2 +19805,2 @@
 -"is crossplatform. <application>gtkmm</application> programs written on other "
 -"platforms such as GNU/Linux can generally be transferred to Windows (and "
 +"is crossplatform. <application>gtkmm</application> programs written on other"
 +" platforms such as GNU/Linux can generally be transferred to Windows (and "
-@@ -14984,8 +19771,9 @@
+@@ -14984,8 +19816,9 @@
 -"or later. It also works with Microsoft Visual <phrase role=\"nowrap\">C++</"
 -"phrase> 2017 15.7.x or later (including the freely available express/"
 -"community editions) on the Windows platform. There is an <link "
@@ -12268,35 +12327,35 @@
 +" of this writing (December 2024) it only contains an installer for gtkmm2. "
 +"Please be aware that although normally it is fine to mix builds done with "
 +"Visual Studio 2017 and 2019, please do not do so when building "
-@@ -14998,2 +19786,2 @@
+@@ -14998,2 +19831,2 @@
 -"There are README files, describing how to build <application>gtkmm</"
 -"application> and its dependencies on Windows:"
 +"There are README files, describing how to build "
 +"<application>gtkmm</application> and its dependencies on Windows:"
-@@ -15005,3 +19793,3 @@
+@@ -15005,3 +19838,3 @@
 -"libsigc++: <link xlink:href=\"https://github.com/libsigcplusplus/"
 -"libsigcplusplus/blob/master/MSVC_NMake/MSVC-Builds.md\">MSVC_NMake/MSVC-"
 -"Builds.md</link>"
 +"libsigc++: <link "
 +"xlink:href=\"https://github.com/libsigcplusplus/libsigcplusplus/blob/master/MSVC_NMake/MSVC-"
 +"Builds.md\">MSVC_NMake/MSVC-Builds.md</link>"
-@@ -15013,2 +19801,2 @@
+@@ -15013,2 +19846,2 @@
 -"glibmm: <link xlink:href=\"https://gitlab.gnome.org/GNOME/glibmm/tree/master/"
 -"README.win32.md\">README.win32.md</link>"
 +"glibmm: <link "
 +"xlink:href=\"https://gitlab.gnome.org/GNOME/glibmm/tree/master/README.win32.md\">README.win32.md</link>"
-@@ -15020,2 +19808,3 @@
+@@ -15020,2 +19853,3 @@
 -"cairomm: <link xlink:href=\"https://gitlab.freedesktop.org/cairo/cairomm/-/"
 -"blob/master/MSVC_NMake/MSVC-Builds.md\">MSVC_NMake/MSVC-Builds.md</link>"
 +"cairomm: <link "
 +"xlink:href=\"https://gitlab.freedesktop.org/cairo/cairomm/-/blob/master/MSVC_NMake/MSVC-"
 +"Builds.md\">MSVC_NMake/MSVC-Builds.md</link>"
-@@ -15027,2 +19816,2 @@
+@@ -15027,2 +19861,2 @@
 -"pangomm: <link xlink:href=\"https://gitlab.gnome.org/GNOME/pangomm/tree/"
 -"master/README.win32.md\">README.win32.md</link>"
 +"pangomm: <link "
 +"xlink:href=\"https://gitlab.gnome.org/GNOME/pangomm/tree/master/README.win32.md\">README.win32.md</link>"
-@@ -15034,4 +19823,4 @@
+@@ -15034,4 +19868,4 @@
 -"gtkmm: <link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm/tree/master/"
 -"README.win32.md\">README.win32.md</link>, <link xlink:href=\"https://"
 -"gitlab.gnome.org/GNOME/gtkmm/tree/master/MSVC_NMake/README\">MSVC_NMake/"
@@ -12305,7 +12364,7 @@
 +"xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm/tree/master/README.win32.md\">README.win32.md</link>,"
 +" <link "
 +"xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm/tree/master/MSVC_NMake/README\">MSVC_NMake/README</link>"
-@@ -15049,6 +19838,6 @@
+@@ -15049,6 +19883,6 @@
 -"<application>gtkmm</application>, or fixing a bug in <application>gtkmm</"
 -"application>, you'll probably need to build the development version of "
 -"<application>gtkmm</application>. However, you should not install a "
@@ -12318,7 +12377,7 @@
 +" not install a development version over your stable version. Instead, you "
 +"should install it alongside your existing <application>gtkmm</application> "
 +"installation, in a separate path."
-@@ -15060,9 +19849,11 @@
+@@ -15060,9 +19894,11 @@
 -"The easiest way to do this is using <link xlink:href=\"https://"
 -"wiki.gnome.org/Projects/Jhbuild\">jhbuild</link>. <application>jhbuild</"
 -"application> is a program that makes building GNOME software much easier by "
@@ -12339,14 +12398,14 @@
 +"the <link "
 +"xlink:href=\"https://gnome.pages.gitlab.gnome.org/jhbuild/\">jhbuild "
 +"manual</link>."
-@@ -15087,3 +19878,3 @@
+@@ -15087,3 +19923,3 @@
 -"xlink:href=\"https://wiki.gnome.org/Newcomers/"
 -"BuildSystemComponent\">Building system components</link> wiki page, but here "
 -"we concentrate on <application>jhbuild</application>."
 +"xlink:href=\"https://wiki.gnome.org/Newcomers/BuildSystemComponent\">Building"
 +" system components</link> wiki page, but here we concentrate on "
 +"<application>jhbuild</application>."
-@@ -15107,6 +19898,6 @@
+@@ -15107,6 +19943,6 @@
 -"instructions from the <link xlink:href=\"https://"
 -"gnome.pages.gitlab.gnome.org/jhbuild/\">jhbuild manual</link>. After you "
 -"have installed <application>jhbuild</application>, you should copy the "
@@ -12359,12 +12418,12 @@
 +"you should copy the sample <application>jhbuild</application> configuration "
 +"file into your home directory by executing the following command from the "
 +"<application>jhbuild</application> directory: <_:screen-1/>"
-@@ -15120,2 +19911,2 @@
+@@ -15120,2 +19956,2 @@
 -"edit your <filename>jhbuildrc</filename> file and set your moduleset setting "
 -"like so:"
 +"edit your <filename>jhbuildrc</filename> file and set your moduleset setting"
 +" like so:"
-@@ -15133,4 +19924,4 @@
+@@ -15133,4 +19969,4 @@
 -"After setting the correct moduleset, you need to tell <application>jhbuild</"
 -"application> which module or modules to build. To build <application>gtkmm</"
 -"application> and all of its dependencies, set <varname>modules</varname> "
@@ -12373,14 +12432,14 @@
 +"<application>jhbuild</application> which module or modules to build. To "
 +"build <application>gtkmm</application> and all of its dependencies, set "
 +"<varname>modules</varname> like so:"
-@@ -15165,3 +19956,3 @@
+@@ -15165,3 +20001,3 @@
 -"By default, <application>jhbuild</application>'s configuration is configured "
 -"to install all software built with <application>jhbuild</application> under "
 -"the <filename>~/jhbuild/install</filename> prefix. You can choose a "
 +"By default, <application>jhbuild</application>'s configuration is configured"
 +" to install all software built with <application>jhbuild</application> under"
 +" the <filename>~/jhbuild/install</filename> prefix. You can choose a "
-@@ -15169,4 +19960,4 @@
+@@ -15169,4 +20005,4 @@
 -"from other software that you've installed (don't set it to <filename>/usr</"
 -"filename>!) If you've followed the jhbuild instructions then this prefix "
 -"belongs to your user, so you don't need to run jhbuild as <literal>root</"
@@ -12389,7 +12448,7 @@
 +"<filename>/usr</filename>!) If you've followed the jhbuild instructions then"
 +" this prefix belongs to your user, so you don't need to run jhbuild as "
 +"<literal>root</literal>."
-@@ -15178,9 +19969,9 @@
+@@ -15178,9 +20014,9 @@
 -"You should also set <varname>buildroot</varname> in <filename>jhbuildrc</"
 -"filename>. <application>jhbuild</application> builds <application>gtkmm</"
 -"application> and many of its dependencies with Meson. Meson does not allow "
@@ -12408,7 +12467,7 @@
 +"directory. Some modules have a <filename>build</filename> directory with "
 +"files used when building with Autotools. Those files can be destroyed if you"
 +" let <application>jhbuild</application> build in that directory."
-@@ -15194,5 +19985,6 @@
+@@ -15194,5 +20030,6 @@
 -"specifying dependencies between modules. By default <application>jhbuild</"
 -"application> does not use the downloaded versions of these files, but reads "
 -"the latest versions in the git repository. This is usually what you want. If "
@@ -12420,27 +12479,27 @@
 +"usually what you want. If you don't want it, use the "
 +"<varname>use_local_modulesets</varname> variable in "
 +"<filename>jhbuildrc</filename>."
-@@ -15222,2 +20014,2 @@
+@@ -15222,2 +20059,2 @@
 -"<application>jhbuild</application> has the required tools and verify that it "
 -"is set up correctly: <_:screen-1/>"
 +"<application>jhbuild</application> has the required tools and verify that it"
 +" is set up correctly: <_:screen-1/>"
-@@ -15229,2 +20021,2 @@
+@@ -15229,2 +20066,2 @@
 -"Installing <application>gtkmm</application> with <application>jhbuild</"
 -"application>"
 +"Installing <application>gtkmm</application> with "
 +"<application>jhbuild</application>"
-@@ -15239,2 +20031,2 @@
+@@ -15239,2 +20076,2 @@
 -"<application>gtkmm</application> in the <varname>modules</varname> variable, "
 -"with the command <command>jhbuild build gtkmm</command>)."
 +"<application>gtkmm</application> in the <varname>modules</varname> variable,"
 +" with the command <command>jhbuild build gtkmm</command>)."
-@@ -15252,2 +20044,2 @@
+@@ -15252,2 +20089,2 @@
 -"of its dependencies) with the command <command>jhbuild buildone gtkmm</"
 -"command>."
 +"of its dependencies) with the command <command>jhbuild buildone "
 +"gtkmm</command>."
-@@ -15267,9 +20059,9 @@
+@@ -15267,9 +20104,9 @@
 -"need to set some environment variables so that your <filename>configure</"
 -"filename> or <filename>meson.build</filename> script knows where to find the "
 -"new libraries. Fortunately, <application>jhbuild</application> offers an "
@@ -12459,7 +12518,7 @@
 +"configure and build your project just as you usually do, it should link "
 +"against the newly installed libraries. To return to your previous "
 +"environment, simply exit the <application>jhbuild</application> shell."
-@@ -15286,4 +20078,4 @@
+@@ -15286,4 +20123,4 @@
 -"environment using the following command: <command>jhbuild run command-name</"
 -"command>. In this case, the command will be run with the correct environment "
 -"variables set, but will return to your previous environment after the "
@@ -12468,7 +12527,7 @@
 +"name</command>. In this case, the command will be run with the correct "
 +"environment variables set, but will return to your previous environment "
 +"after the program exits."
-@@ -15300,4 +20092,5 @@
+@@ -15300,4 +20137,5 @@
 -"<application>gtkmm</application> uses the <command>gmmproc</command> tool to "
 -"generate most of its source code, using .defs files that define the APIs of "
 -"<classname>GObject</classname>-based libraries. So it's quite easy to create "
@@ -12478,7 +12537,7 @@
 +" <classname>GObject</classname>-based libraries. So it's quite easy to "
 +"create additional gtkmm-style wrappers of other glib/GObject-based "
 +"libraries."
-@@ -15325,4 +20118,4 @@
+@@ -15325,4 +20163,4 @@
 -"files to use these appropriately, but a much better option is to make use of "
 -"the build infrastructure provided by the <application>mm-common</"
 -"application> module. To get started, it helps a lot to pick an existing "
@@ -12487,27 +12546,27 @@
 +" the build infrastructure provided by the <application>mm-"
 +"common</application> module. To get started, it helps a lot to pick an "
 +"existing binding module as an example to look at."
-@@ -15349,2 +20142,2 @@
+@@ -15349,2 +20187,2 @@
 -"by copying the <link xlink:href=\"https://gitlab.gnome.org/GNOME/mm-common/"
 -"tree/master/skeletonmm\"> skeleton source tree</link> from the "
 +"by copying the <link xlink:href=\"https://gitlab.gnome.org/GNOME/mm-"
 +"common/tree/master/skeletonmm\"> skeleton source tree</link> from the "
-@@ -15352,2 +20145,2 @@
+@@ -15352,2 +20190,2 @@
 -"common</application> 1.0.0 this skeleton application is built with the <link "
 -"xlink:href=\"https://mesonbuild.com/\">Meson build system</link>."
 +"common</application> 1.0.0 this skeleton application is built with the <link"
 +" xlink:href=\"https://mesonbuild.com/\">Meson build system</link>."
-@@ -15418,2 +20211,2 @@
+@@ -15418,2 +20256,2 @@
 -"A number of the skeleton files must still be filled in with project-specific "
 -"content later."
 +"A number of the skeleton files must still be filled in with project-specific"
 +" content later."
-@@ -15426,2 +20219,2 @@
+@@ -15426,2 +20264,2 @@
 -"files with the same name but without the <filename>.in</filename> suffix, by "
 -"replacing some variables with actual values during the configure stage."
 +"files with the same name but without the <filename>.in</filename> suffix, by"
 +" replacing some variables with actual values during the configure stage."
-@@ -15447,4 +20240,4 @@
+@@ -15447,4 +20285,4 @@
 -"multiple-file search-replace utility for this, such as <command>regexxer</"
 -"command>. Note that nearly all of the files provided with the skeleton "
 -"source tree contain placeholder text. Thus, the substitutions should be "
@@ -12516,7 +12575,7 @@
 +"<command>regexxer</command>. Note that nearly all of the files provided with"
 +" the skeleton source tree contain placeholder text. Thus, the substitutions "
 +"should be performed globally, and not be limited to the Meson files."
-@@ -15458,3 +20251,4 @@
+@@ -15458,3 +20296,4 @@
 -"\"libsomething\". In the same manner, all instances of <varname>SKELETON</"
 -"varname> should be replaced by \"SOMETHING\" or \"LIBSOMETHING\", and all "
 -"occurrences of <varname>Skeleton</varname> changed to \"Something\"."
@@ -12524,34 +12583,34 @@
 +"<varname>SKELETON</varname> should be replaced by \"SOMETHING\" or "
 +"\"LIBSOMETHING\", and all occurrences of <varname>Skeleton</varname> changed"
 +" to \"Something\"."
-@@ -15466,3 +20260,3 @@
+@@ -15466,3 +20305,3 @@
 -"Likewise, replace all instances of <varname>Joe Hacker</varname> by the name "
 -"of the intended copyright holder, which is probably you. Do the same for the "
 -"<varname>joe@example.com</varname> email address."
 +"Likewise, replace all instances of <varname>Joe Hacker</varname> by the name"
 +" of the intended copyright holder, which is probably you. Do the same for "
 +"the <varname>joe@example.com</varname> email address."
-@@ -15482,2 +20276,2 @@
+@@ -15482,2 +20321,2 @@
 -"avoid starting with an even minor version number as that usually indicates a "
 -"stable release."
 +"avoid starting with an even minor version number as that usually indicates a"
 +" stable release."
-@@ -15496,2 +20290,2 @@
+@@ -15496,2 +20335,2 @@
 -"You probably need to add more required modules than <application>glibmm</"
 -"application> and <application>skeleton</application> "
 +"You probably need to add more required modules than "
 +"<application>glibmm</application> and <application>skeleton</application> "
-@@ -15536,2 +20330,2 @@
+@@ -15536,2 +20375,2 @@
 -"We must mention all of our <filename>.hg</filename> and <filename>.ccg</"
 -"filename> files here."
 +"We must mention all of our <filename>.hg</filename> and "
 +"<filename>.ccg</filename> files here."
-@@ -15548,2 +20342,2 @@
+@@ -15548,2 +20387,2 @@
 -"Any additional hand-written <filename>.h</filename> and <filename>.cc</"
 -"filename> source files go here."
 +"Any additional hand-written <filename>.h</filename> and "
 +"<filename>.cc</filename> source files go here."
-@@ -15567,4 +20361,5 @@
+@@ -15567,4 +20406,5 @@
 -"We should now create our first <filename>.hg</filename> and <filename>.ccg</"
 -"filename> files, to wrap one of the objects in the C library. One pair of "
 -"example source files already exists: <filename>skeleton.ccg</filename> and "
@@ -12561,14 +12620,14 @@
 +"library. One pair of example source files already exists: "
 +"<filename>skeleton.ccg</filename> and <filename>skeleton.hg</filename>. "
 +"Create copies of these files as necessary."
-@@ -15685,3 +20480,3 @@
+@@ -15685,3 +20525,3 @@
 -"generates all <filename>.defs</filename> files and the <filename>*_docs.xml</"
 -"filename> file, described in the <link linkend=\"sec-wrapping-"
 -"documentation\">Documentation</link> section."
 +"generates all <filename>.defs</filename> files and the "
 +"<filename>*_docs.xml</filename> file, described in the <link linkend=\"sec-"
 +"wrapping-documentation\">Documentation</link> section."
-@@ -15693,6 +20488,6 @@
+@@ -15693,6 +20533,6 @@
 -"If the wrapped C library uses <link xlink:href=\"https://"
 -"gi.readthedocs.io\">GObject-introspection</link> and generates a GIR file, "
 -"you can alternatively copy and adapt the <filename>skeletonmm/tools/"
@@ -12581,17 +12640,17 @@
 +"<filename>skeletonmm/tools/generate_from_gir.sh</filename> script, which "
 +"also generates all <filename>.defs</filename> files and the "
 +"<filename>*_docs.xml</filename> file."
-@@ -15715,2 +20510,2 @@
+@@ -15715,2 +20555,2 @@
 -"It is generated by the <command>h2def.py</command> script which you can find "
 -"in glibmm's <filename>tools/defs_gen</filename> directory. For instance,"
 +"It is generated by the <command>h2def.py</command> script which you can find"
 +" in glibmm's <filename>tools/defs_gen</filename> directory. For instance,"
-@@ -15735,2 +20530,2 @@
+@@ -15735,2 +20575,2 @@
 -"This <filename>.defs</filename> file describes enum types and their possible "
 -"values. It is generated by the <filename>enumextract.py</filename> script "
 +"This <filename>.defs</filename> file describes enum types and their possible"
 +" values. It is generated by the <filename>enumextract.py</filename> script "
-@@ -15757,4 +20552,4 @@
+@@ -15757,4 +20597,4 @@
 -"This <filename>.defs</filename> file describes signals and properties. It is "
 -"generated by the special <filename>generate_extra_defs</filename> utility "
 -"that is in every wrapping project, such as <filename>gtkmm/tools/"
@@ -12600,7 +12659,7 @@
 +" generated by the special <filename>generate_extra_defs</filename> utility "
 +"that is in every wrapping project, such as "
 +"<filename>gtkmm/tools/extra_defs_gen/</filename>. For instance"
-@@ -15775,8 +20570,9 @@
+@@ -15775,8 +20615,9 @@
 -"You must edit the source code of your own <filename>generate_extra_defs</"
 -"filename> tool in order to generate the <filename>.defs</filename> for the "
 -"GObject C types that you wish to wrap. In the skeleton source tree, the "
@@ -12618,11 +12677,11 @@
 +"binding substituted for the <varname>skeleton</varname> placeholder. The "
 +"<filename>tools/extra_defs_gen/meson.build</filename> file should also "
 +"mention the new source filename."
-@@ -15789 +20585,2 @@
+@@ -15789 +20630,2 @@
 -"For instance, your <function>main()</function> function might look like this:"
 +"For instance, your <function>main()</function> function might look like "
 +"this:"
-@@ -15820,4 +20617,4 @@
+@@ -15820,4 +20662,4 @@
 -"It must be written by hand. There is the skeleton file <filename>skeleton/"
 -"src/skeleton_vfunc.defs</filename> to start from. You can also look at "
 -"<application>gtkmm</application>'s <filename>gtk/src/gtk_vfuncs.defs</"
@@ -12631,7 +12690,7 @@
 +"<filename>skeleton/src/skeleton_vfunc.defs</filename> to start from. You can"
 +" also look at <application>gtkmm</application>'s "
 +"<filename>gtk/src/gtk_vfuncs.defs</filename> file."
-@@ -15834,4 +20631,4 @@
+@@ -15834,4 +20676,4 @@
 -"Glibmm since version 2.88.1 contains the <command>mmgir</command> tool. This "
 -"is a <phrase role=\"nowrap\">C++</phrase> program. To use it, build glibmm "
 -"with <command>meson</command> with the <literal>-Dbuild-mmgir=true</literal> "
@@ -12640,7 +12699,7 @@
 +" is a <phrase role=\"nowrap\">C++</phrase> program. To use it, build glibmm "
 +"with <command>meson</command> with the <literal>-Dbuild-mmgir=true</literal>"
 +" option."
-@@ -15870,5 +20667,6 @@
+@@ -15870,5 +20712,6 @@
 -"such as <function>_CLASS_GOBJECT()</function> and <function>_WRAP_METHOD()</"
 -"function>, from which <command>gmmproc</command> generates appropriate "
 -"<phrase role=\"nowrap\">C++</phrase> source code, usually at the same "
@@ -12652,7 +12711,7 @@
 +"usually at the same position in the header. Any additional <phrase "
 +"role=\"nowrap\">C++</phrase> source code will be copied verbatim into the "
 +"corresponding .h or .cc file."
-@@ -15922,0 +20721,32 @@
+@@ -15922,0 +20766,32 @@
 +"<code>#include &lt;gtkmm/widget.h&gt;\n"
 +"#include &lt;gtkmm/actionable.h&gt;\n"
 +"_DEFS(gtkmm,gtk)\n"
@@ -12685,12 +12744,12 @@
 +"\n"
 +"} // namnrymd Gtk\n"
 +"</code>"
-@@ -16003,2 +20833,2 @@
+@@ -16003,2 +20878,2 @@
 -"processing them with <command>gmmproc</command> like so, though this happens "
 -"automatically when using the above build structure:"
 +"processing them with <command>gmmproc</command> like so, though this happens"
 +" automatically when using the above build structure:"
-@@ -16027,4 +20857,4 @@
+@@ -16027,4 +20902,4 @@
 -"You should avoid including the C header from your <phrase role=\"nowrap\">C+"
 -"+</phrase> header, to avoid polluting the global namespace, and to avoid "
 -"exporting unnecessary public API. But you will need to include the necessary "
@@ -12699,7 +12758,7 @@
 +"role=\"nowrap\">C++</phrase> header, to avoid polluting the global "
 +"namespace, and to avoid exporting unnecessary public API. But you will need "
 +"to include the necessary C headers from your .ccg file."
-@@ -16048,6 +20878,7 @@
+@@ -16048,6 +20923,7 @@
 -"versa. <command>gmmproc</command> takes this information from an .m4 file in "
 -"your <literal>tools/m4/</literal> or <literal>codegen/m4/</literal> "
 -"directory. This allows it to call a C function in the implementation of your "
@@ -12713,7 +12772,7 @@
 +"parameters to that C function. For instance, this tells "
 +"<command>gmmproc</command> how to convert a "
 +"<classname>GtkTreeView</classname> pointer to a "
-@@ -16111,6 +20942,6 @@
+@@ -16111,6 +20987,6 @@
 -"For example, if there was a C function that returned a <type>GtkWidget*</"
 -"type> and for some reason, instead of having the <phrase role=\"nowrap\">C+"
 -"+</phrase> method also return the widget, it was desirable to have the "
@@ -12726,12 +12785,12 @@
 +" to have the <phrase role=\"nowrap\">C++</phrase> method place the widget in"
 +" a specified output parameter, an initialization macro such as the following"
 +" would be necessary:"
-@@ -16132,2 +20963,2 @@
+@@ -16132,2 +21008,2 @@
 -"be replaced by the return of the C function when this initialization is used "
 -"by <command>gmmproc</command>. For convenience, <literal>$1</literal> will "
 +"be replaced by the return of the C function when this initialization is used"
 +" by <command>gmmproc</command>. For convenience, <literal>$1</literal> will "
-@@ -16165,5 +20996,5 @@
+@@ -16165,5 +21041,5 @@
 -"Most class macros take an optional argument, <parameter>declaration prefix</"
 -"parameter>. It's typically used for a C preprocessor macro defined as "
 -"<literal>__declspec(dllexport)</literal> or <literal>__declspec(dllimport)</"
@@ -12742,27 +12801,27 @@
 +"as <literal>__declspec(dllexport)</literal> or "
 +"<literal>__declspec(dllimport)</literal> when building with MSVC on Windows,"
 +" defined as an empty string otherwise."
-@@ -16189,2 +21020,2 @@
+@@ -16189,2 +21065,2 @@
 -"class, C base class, real C class, real C base class, declaration prefix )</"
 -"function>"
 +"class, C base class, real C class, real C base class, declaration prefix "
 +")</function>"
-@@ -16196,2 +21027,2 @@
+@@ -16196,2 +21072,2 @@
 -"<parameter>real C class</parameter> and <parameter>real C base class</"
 -"parameter> are optional. They are seldom used. For instance, from "
 +"<parameter>real C class</parameter> and <parameter>real C base "
 +"class</parameter> are optional. They are seldom used. For instance, from "
-@@ -16225,2 +21056,2 @@
+@@ -16225,2 +21101,2 @@
 -"class, C base class, real C class, real C base class, declaration prefix )</"
 -"function>"
 +"class, C base class, real C class, real C base class, declaration prefix "
 +")</function>"
-@@ -16232,2 +21063,2 @@
+@@ -16232,2 +21108,2 @@
 -"<parameter>real C class</parameter> and <parameter>real C base class</"
 -"parameter> are optional. They are seldom used. For instance, from "
 +"<parameter>real C class</parameter> and <parameter>real C base "
 +"class</parameter> are optional. They are seldom used. For instance, from "
-@@ -16257,7 +21088,7 @@
+@@ -16257,7 +21133,7 @@
 -"You might also derive non-widget classes from <classname>Gtk::Object</"
 -"classname> so they can be used without <classname>Glib::RefPtr</classname>. "
 -"For instance, they could then be instantiated with "
@@ -12777,27 +12836,27 @@
 +"as a member variable. This is convenient, but you should use this only when "
 +"you are sure that true reference-counting is not needed. We consider it "
 +"useful for widgets."
-@@ -16281,2 +21112,2 @@
+@@ -16281,2 +21157,2 @@
 -"<function>_CLASS_BOXEDTYPE( C++ class, C class, new function, copy function, "
 -"free function, declaration prefix )</function>"
 +"<function>_CLASS_BOXEDTYPE( C++ class, C class, new function, copy function,"
 +" free function, declaration prefix )</function>"
-@@ -16315,2 +21146,2 @@
+@@ -16315,2 +21191,2 @@
 -"<function>_CLASS_BOXEDTYPE_STATIC( C++ class, C class, declaration prefix )</"
 -"function>"
 +"<function>_CLASS_BOXEDTYPE_STATIC( C++ class, C class, declaration prefix "
 +")</function>"
-@@ -16374,2 +21205,2 @@
+@@ -16374,2 +21250,2 @@
 -"<phrase role=\"nowrap\">C++</phrase> wrapper cannot be directly instantiated "
 -"and can only be used with <classname>Glib::RefPtr</classname>."
 +"<phrase role=\"nowrap\">C++</phrase> wrapper cannot be directly instantiated"
 +" and can only be used with <classname>Glib::RefPtr</classname>."
-@@ -16445,2 +21276,2 @@
+@@ -16445,2 +21321,2 @@
 -"<function>_CLASS_INTERFACE( C++ class, C class, C casting macro, C interface "
 -"struct, Base C++ class (optional), Base C class (optional), declaration "
 +"<function>_CLASS_INTERFACE( C++ class, C class, C casting macro, C interface"
 +" struct, Base C++ class (optional), Base C class (optional), declaration "
-@@ -16491,10 +21322,10 @@
+@@ -16491,10 +21367,10 @@
 -"The <function>_CTOR_DEFAULT()</function> and <function>_WRAP_CTOR()</"
 -"function> macros add constructors, wrapping the specified <function>*_new()</"
 -"function> C functions. These macros assume that the C object has properties "
@@ -12818,19 +12877,19 @@
 +"<application>gtkmm</application> must actually instantiate derived GTypes, "
 +"and the <function>*_new()</function> C functions are meant only as "
 +"convenience functions for C programmers."
-@@ -16506,2 +21337,2 @@
+@@ -16506,2 +21382,2 @@
 -"When using <function>_CLASS_GOBJECT()</function>, the constructors should be "
 -"protected (rather than public) and each constructor should have a "
 +"When using <function>_CLASS_GOBJECT()</function>, the constructors should be"
 +" protected (rather than public) and each constructor should have a "
-@@ -16562,3 +21393,3 @@
+@@ -16562,3 +21438,3 @@
 -"This tells <command>gmmproc</command> that the C <function>*_new()</"
 -"function> has a final <type>GError**</type> parameter which should be "
 -"ignored."
 +"This tells <command>gmmproc</command> that the C "
 +"<function>*_new()</function> has a final <type>GError**</type> parameter "
 +"which should be ignored."
-@@ -16582,6 +21413,6 @@
+@@ -16582,6 +21458,6 @@
 -"directly to object properties, or because the <function>*_new()</function> C "
 -"function does more than call <function>g_object_new()</function>, the "
 -"<function>_CONSTRUCT()</function> macro may be used in the .ccg file to save "
@@ -12843,23 +12902,23 @@
 +" some work. The <function>_CONSTRUCT</function> macro takes a series of "
 +"property names and values. For instance, from "
 +"<filename>button.ccg</filename>:"
-@@ -16624,2 +21455,3 @@
+@@ -16624,2 +21500,3 @@
 -"<function>_CLASS_BOXEDTYPE</function>, <function>_CLASS_BOXEDTYPE_STATIC</"
 -"function> and <function>_CLASS_OPAQUE_COPYABLE</function>."
 +"<function>_CLASS_BOXEDTYPE</function>, "
 +"<function>_CLASS_BOXEDTYPE_STATIC</function> and "
 +"<function>_CLASS_OPAQUE_COPYABLE</function>."
-@@ -16637,2 +21469,2 @@
+@@ -16637,2 +21514,2 @@
 -"pointer to the wrapped C object in <function>_CLASS_BOXEDTYPE</function> and "
 -"<function>_CLASS_BOXEDTYPE_STATIC</function>."
 +"pointer to the wrapped C object in <function>_CLASS_BOXEDTYPE</function> and"
 +" <function>_CLASS_BOXEDTYPE_STATIC</function>."
-@@ -16644,2 +21476,2 @@
+@@ -16644,2 +21521,2 @@
 -"Suppresses definition of the constructor that takes a pointer to the wrapped "
 -"C object in <function>_CLASS_INTERFACE</function> and "
 +"Suppresses definition of the constructor that takes a pointer to the wrapped"
 +" C object in <function>_CLASS_INTERFACE</function> and "
-@@ -16652,4 +21484,4 @@
+@@ -16652,4 +21529,4 @@
 -"Suppresses definition of the constructor that takes a pointer to the wrapped "
 -"C object and the constructor that takes construct_params in "
 -"<function>_CLASS_GOBJECT</function> and <function>_CLASS_GTKOBJECT</"
@@ -12868,12 +12927,12 @@
 +" C object and the constructor that takes construct_params in "
 +"<function>_CLASS_GOBJECT</function> and "
 +"<function>_CLASS_GTKOBJECT</function>."
-@@ -16727,2 +21559,2 @@
+@@ -16727,2 +21604,2 @@
 -"<function>_CLASS_GOBJECT</function> and <function>_CLASS_GTKOBJECT</"
 -"function>."
 +"<function>_CLASS_GOBJECT</function> and "
 +"<function>_CLASS_GTKOBJECT</function>."
-@@ -16740,4 +21572,6 @@
+@@ -16740,4 +21617,6 @@
 -"function in <function>_CLASS_GOBJECT</function>, <function>_CLASS_BOXEDTYPE</"
 -"function>, <function>_CLASS_BOXEDTYPE_STATIC</function>, "
 -"<function>_CLASS_OPAQUE_COPYABLE</function>, <function>_CLASS_INTERFACE</"
@@ -12884,12 +12943,12 @@
 +"<function>_CLASS_OPAQUE_COPYABLE</function>, "
 +"<function>_CLASS_INTERFACE</function> and "
 +"<function>_CLASS_GTKOBJECT</function>."
-@@ -16759,2 +21593,2 @@
+@@ -16759,2 +21638,2 @@
 -"This macro generates the <phrase role=\"nowrap\">C++</phrase> method to wrap "
 -"a C function."
 +"This macro generates the <phrase role=\"nowrap\">C++</phrase> method to wrap"
 +" a C function."
-@@ -16786,5 +21620,6 @@
+@@ -16786,5 +21665,6 @@
 -"more fully in the .defs file, and the <filename>convert*.m4</filename> files "
 -"contain the necessary conversion from the <phrase role=\"nowrap\">C++</"
 -"phrase> parameter type to the C parameter type. This macro also generates "
@@ -12901,7 +12960,7 @@
 +"macro also generates doxygen documentation comments based on the "
 +"<filename>*_docs.xml</filename> and <filename>*_docs_override.xml</filename>"
 +" files."
-@@ -16813,6 +21648,6 @@
+@@ -16813,6 +21693,6 @@
 -"Use the last GError** parameter of the C function to throw an exception. The "
 -"optional \"&lt;exceptions&gt;\" is a comma-separated list of exceptions that "
 -"can be thrown. It determines which @throws Doxygen commands are added to the "
@@ -12914,7 +12973,7 @@
 +"to the documentation. Default value is <classname>Glib::Error</classname>. "
 +"If you want a comma in the description of an exception, precede it by a "
 +"backslash. Example: <code>errthrow \"Glib::OptionError Hello\\, world, "
-@@ -16897,4 +21732,4 @@
+@@ -16897,4 +21777,4 @@
 -"pass the copy on to the C function in its final <literal>gpointer user_data</"
 -"literal> parameter. The <literal>slot_callback</literal> option must also be "
 -"used to specify the name of the glue callback function to also pass on to "
@@ -12923,37 +12982,37 @@
 +"user_data</literal> parameter. The <literal>slot_callback</literal> option "
 +"must also be used to specify the name of the glue callback function to also "
 +"pass on to the C function."
-@@ -16926,3 +21761,3 @@
+@@ -16926,3 +21806,3 @@
 -"function, if the method has one. Instead the slot itself is passed. The slot "
 -"parameter name and the glue callback function must have been specified with "
 -"the <literal>slot_name</literal> and <literal>slot_callback</literal> "
 +"function, if the method has one. Instead the slot itself is passed. The slot"
 +" parameter name and the glue callback function must have been specified with"
 +" the <literal>slot_name</literal> and <literal>slot_callback</literal> "
-@@ -16941,3 +21776,3 @@
+@@ -16941,3 +21821,3 @@
 -"Objects used via <classname>RefPtr</classname>: Pass the <classname>RefPtr</"
 -"classname> as a const reference. For instance, <code>const "
 -"Glib::RefPtr&lt;Gtk::FileFilter&gt;&amp; filter</code>."
 +"Objects used via <classname>RefPtr</classname>: Pass the "
 +"<classname>RefPtr</classname> as a const reference. For instance, "
 +"<code>const Glib::RefPtr&lt;Gtk::FileFilter&gt;&amp; filter</code>."
-@@ -16961,2 +21796,2 @@
+@@ -16961,2 +21841,2 @@
 -"the C function. The list can then be wrapped by a <classname>std::vector</"
 -"classname> type. For instance, "
 +"the C function. The list can then be wrapped by a "
 +"<classname>std::vector</classname> type. For instance, "
-@@ -16976,2 +21811,2 @@
+@@ -16976,2 +21856,2 @@
 -"should probably put directly into the .hg file because the ownership depends "
 -"on the function rather than the type. For instance:"
 +"should probably put directly into the .hg file because the ownership depends"
 +" on the function rather than the type. For instance:"
-@@ -16983 +21818,4 @@
+@@ -16983 +21863,4 @@
 -msgid "<code>#m4 _CONVERSION(`GSList*',`std::vector&lt;Widget*&gt;',`Glib::SListHandler&lt;Widget*&gt;::slist_to_vector($3, Glib::OWNERSHIP_SHALLOW)')</code>"
 +msgid ""
 +"<code>#m4 "
 +"_CONVERSION(`GSList*',`std::vector&lt;Widget*&gt;',`Glib::SListHandler&lt;Widget*&gt;::slist_to_vector($3,"
 +" Glib::OWNERSHIP_SHALLOW)')</code>"
-@@ -16989,4 +21827,5 @@
+@@ -16989,4 +21872,5 @@
 -"Selecting which <phrase role=\"nowrap\">C++</phrase> types should be used is "
 -"also important when wrapping C API. Though it's usually obvious what <phrase "
 -"role=\"nowrap\">C++</phrase> types should be used in the <phrase "
@@ -12963,7 +13022,7 @@
 +"<phrase role=\"nowrap\">C++</phrase> types should be used in the <phrase "
 +"role=\"nowrap\">C++</phrase> method, here are some hints: "
 +"<_:itemizedlist-1/>"
-@@ -17031,6 +21870,6 @@
+@@ -17031,6 +21915,6 @@
 -"Excludes documentation of the last GError** parameter of the C function. The "
 -"optional \"&lt;exceptions&gt;\" is a comma-separated list of exceptions that "
 -"can be thrown. It determines which @throws Doxygen commands are added to the "
@@ -12976,7 +13035,7 @@
 +"to the documentation. Default value is <classname>Glib::Error</classname>. "
 +"If you want a comma in the description of an exception, precede it by a "
 +"backslash. Example: <code>errthrow \"Glib::OptionError Hello\\, world, "
-@@ -17061,6 +21900,7 @@
+@@ -17061,6 +21945,7 @@
 -"<command>gmmproc</command> will warn you on stdout about functions, signals, "
 -"properties and child properties that you have forgotten to wrap, helping to "
 -"ensure that you are wrapping the complete API. But if you don't want to wrap "
@@ -12990,7 +13049,7 @@
 +"chose to hand-code some methods then you can use the _IGNORE(), "
 +"_IGNORE_SIGNAL() or _IGNORE_PROPERTY() macro to make "
 +"<command>gmmproc</command> stop complaining."
-@@ -17100,4 +21940,4 @@
+@@ -17100,4 +21985,4 @@
 -"This macro generates the <phrase role=\"nowrap\">C++</phrase> libsigc++-"
 -"style signal to wrap a C GObject signal. It actually generates a public "
 -"accessor method, such as <function>signal_clicked()</function>, which "
@@ -12999,32 +13058,32 @@
 +"libsigc++-style signal to wrap a C GObject signal. It actually generates a "
 +"public accessor method, such as <function>signal_clicked()</function>, which"
 +" returns a proxy object. <command>gmmproc</command> uses the .defs file to "
-@@ -17111,2 +21951,2 @@
+@@ -17111,2 +21996,2 @@
 -"<function>_WRAP_SIGNAL( C++ signal handler signature, C signal name)</"
 -"function>"
 +"<function>_WRAP_SIGNAL( C++ signal handler signature, C signal "
 +"name)</function>"
-@@ -17132,2 +21972,2 @@
+@@ -17132,2 +22017,2 @@
 -"corresponding enum value and a <function>g_signal_new()</function> in the .c "
 -"file."
 +"corresponding enum value and a <function>g_signal_new()</function> in the .c"
 +" file."
-@@ -17147,2 +21987,2 @@
+@@ -17147,2 +22032,2 @@
 -"size of the class's virtual function table, and when adding a signal without "
 -"a public C default handler."
 +"size of the class's virtual function table, and when adding a signal without"
 +" a public C default handler."
-@@ -17160,2 +22000,2 @@
+@@ -17160,2 +22045,2 @@
 -"method in the <filename>.h</filename> file, but do not generate a definition "
 -"in the <filename>.cc</filename> file. Use this when you must generate the "
 +"method in the <filename>.h</filename> file, but do not generate a definition"
 +" in the <filename>.cc</filename> file. Use this when you must generate the "
-@@ -17173,2 +22013,2 @@
+@@ -17173,2 +22058,2 @@
 -"Do not generate a C callback function for the signal. Use this when you must "
 -"generate the callback function by hand."
 +"Do not generate a C callback function for the signal. Use this when you must"
 +" generate the callback function by hand."
-@@ -17223,3 +22063,4 @@
+@@ -17223,3 +22108,4 @@
 -"only the <literal>detail_name</literal> option one method is generated, with "
 -"a parameter with default value. Use the <literal>two_signal_methods</"
 -"literal> option, if it's necessary in order to preserve ABI."
@@ -13032,27 +13091,27 @@
 +" a parameter with default value. Use the "
 +"<literal>two_signal_methods</literal> option, if it's necessary in order to "
 +"preserve ABI."
-@@ -17236,2 +22077,2 @@
+@@ -17236,2 +22122,2 @@
 -"This macro generates the <phrase role=\"nowrap\">C++</phrase> method to wrap "
 -"a C GObject property. You must specify the property name and the wanted "
 +"This macro generates the <phrase role=\"nowrap\">C++</phrase> method to wrap"
 +" a C GObject property. You must specify the property name and the wanted "
-@@ -17264,2 +22105,2 @@
+@@ -17264,2 +22150,2 @@
 -"This macro generates the <phrase role=\"nowrap\">C++</phrase> method to wrap "
 -"a virtual C function."
 +"This macro generates the <phrase role=\"nowrap\">C++</phrase> method to wrap"
 +" a virtual C function."
-@@ -17292,2 +22133,2 @@
+@@ -17292,2 +22178,2 @@
 -"<filename>convert*.m4</filename> files contain the necessary conversion from "
 -"the <phrase role=\"nowrap\">C++</phrase> parameter type to the C parameter "
 +"<filename>convert*.m4</filename> files contain the necessary conversion from"
 +" the <phrase role=\"nowrap\">C++</phrase> parameter type to the C parameter "
-@@ -17316,2 +22157,2 @@
+@@ -17316,2 +22202,2 @@
 -"overridden <function>something_vfunc()</function> function in the C callback "
 -"function, in case the calling C function expects it to provide a reference."
 +"overridden <function>something_vfunc()</function> function in the C callback"
 +" function, in case the calling C function expects it to provide a reference."
-@@ -17382,4 +22223,4 @@
+@@ -17382,4 +22268,4 @@
 -"role=\"nowrap\">C++</phrase> <function>something_vfunc()</function> function "
 -"throws an exception which is propagated to the C callback function. If "
 -"return_value is specified, but err_return_value is not, then return_value is "
@@ -13061,7 +13120,7 @@
 +" throws an exception which is propagated to the C callback function. If "
 +"return_value is specified, but err_return_value is not, then return_value is"
 +" used also when an exception is propagated."
-@@ -17391,5 +22232,6 @@
+@@ -17391,5 +22277,6 @@
 -"A rule to which there may be exceptions: If the virtual C function returns a "
 -"pointer to an object derived from <classname>GObject</classname>, i.e. a "
 -"reference-counted object, then the virtual <phrase role=\"nowrap\">C++</"
@@ -13073,14 +13132,14 @@
 +"role=\"nowrap\">C++</phrase> function shall return a "
 +"<classname>Glib::RefPtr&lt;&gt;</classname> object. One of the extra "
 +"arguments <parameter>refreturn</parameter> or "
-@@ -17445,3 +22287,3 @@
+@@ -17445,3 +22332,3 @@
 -"This macro generates a <phrase role=\"nowrap\">C++</phrase> enum to wrap a C "
 -"enum. You must specify the desired <phrase role=\"nowrap\">C++</phrase> name "
 -"and the name of the underlying C enum."
 +"This macro generates a <phrase role=\"nowrap\">C++</phrase> enum to wrap a C"
 +" enum. You must specify the desired <phrase role=\"nowrap\">C++</phrase> "
 +"name and the name of the underlying C enum."
-@@ -17472,4 +22314,4 @@
+@@ -17472,4 +22359,4 @@
 -"the case when there is no <function>*_get_type()</function> function for the "
 -"C enum, but be careful that you don't just need to include an extra header "
 -"for that function. You should also file a bug against the C API, because all "
@@ -13089,19 +13148,19 @@
 +" C enum, but be careful that you don't just need to include an extra header "
 +"for that function. You should also file a bug against the C API, because all"
 +" enums should be registered as GTypes."
-@@ -17507,2 +22349,2 @@
+@@ -17507,2 +22394,2 @@
 -"Specifies the name of the <function>*_get_type()</function> function for the "
 -"C enum. Use this parameter if <command>gmmproc</command> can't deduce the "
 +"Specifies the name of the <function>*_get_type()</function> function for the"
 +" C enum. Use this parameter if <command>gmmproc</command> can't deduce the "
-@@ -17587,3 +22429,3 @@
+@@ -17587,3 +22474,3 @@
 -"<literal>__declspec(dllexport)</literal> or <literal>__declspec(dllimport)</"
 -"literal> when building with MSVC on Windows, defined as an empty string "
 -"otherwise."
 +"<literal>__declspec(dllexport)</literal> or "
 +"<literal>__declspec(dllimport)</literal> when building with MSVC on Windows,"
 +" defined as an empty string otherwise."
-@@ -17601,7 +22443,8 @@
+@@ -17601,7 +22488,8 @@
 -"is useful for enums that can't be wrapped with <function>_WRAP_ENUM()</"
 -"function> because they are complexly defined (maybe using C macros) but "
 -"including the generated enum documentation is still desired. It is used with "
@@ -13117,26 +13176,26 @@
 +"(though NO_GTYPE, gtype_func &lt;function_name&gt; and CONV_TO_INT are "
 +"ignored because they make no difference when just generating the enum's "
 +"documentation)."
-@@ -17618,2 +22461,2 @@
+@@ -17618,2 +22506,2 @@
 -"This macro generates a <phrase role=\"nowrap\">C++</phrase> exception class, "
 -"derived from <classname>Glib::Error</classname>, with a <type>Code</type> "
 +"This macro generates a <phrase role=\"nowrap\">C++</phrase> exception class,"
 +" derived from <classname>Glib::Error</classname>, with a <type>Code</type> "
-@@ -17726,0 +22570,3 @@
+@@ -17726,0 +22615,3 @@
 +"<code>// _MEMBER_GET_PTR(engine_lang, lang_engine, EngineLang*, PangoEngineLang*)\n"
 +"// Det är bara en kommentar. Det är svårt att hitta ett exempel från verkligheten.\n"
 +"</code>"
-@@ -17788,2 +22634,2 @@
+@@ -17788,2 +22679,2 @@
 -"For all the macros that process method signatures, it is possible to specify "
 -"a different order for the <phrase role=\"nowrap\">C++</phrase> parameters "
 +"For all the macros that process method signatures, it is possible to specify"
 +" a different order for the <phrase role=\"nowrap\">C++</phrase> parameters "
-@@ -17792,2 +22638,2 @@
+@@ -17792,2 +22683,2 @@
 -"role=\"nowrap\">C++</phrase> method for the <classname>Gtk::Widget</"
 -"classname> class:"
 +"role=\"nowrap\">C++</phrase> method for the "
 +"<classname>Gtk::Widget</classname> class:"
-@@ -17828,4 +22674,4 @@
+@@ -17828,4 +22719,4 @@
 -"tells <command>gmmproc</command> to map the <phrase role=\"nowrap\">C++</"
 -"phrase> parameter to the specified C parameter within the <literal>{}</"
 -"literal>. Since the <phrase role=\"nowrap\">C++</phrase> parameter names "
@@ -13145,7 +13204,7 @@
 +"role=\"nowrap\">C++</phrase> parameter to the specified C parameter within "
 +"the <literal>{}</literal>. Since the <phrase role=\"nowrap\">C++</phrase> "
 +"parameter names correspond to the C ones, the above could be re-written as:"
-@@ -17847,6 +22693,6 @@
+@@ -17847,6 +22738,6 @@
 -"Please note that when reordering parameters for a <function>_WRAP_SIGNAL()</"
 -"function> method signature, the C parameter names would always be "
 -"<literal>p0</literal>, <literal>p1</literal>, etc. because the "
@@ -13158,7 +13217,7 @@
 +"the <filename>generate_extra_defs</filename> utility uses those parameter "
 +"names no matter what the C API's parameter names may be. It's how the "
 +"utility is written presently."
-@@ -17863,6 +22709,7 @@
+@@ -17863,6 +22754,7 @@
 -"For all macros processing method signatures except <function>_WRAP_SIGNAL()</"
 -"function> and <function>_WRAP_VFUNC()</function> it is also possible to make "
 -"the parameters optional so that extra <phrase role=\"nowrap\">C++</phrase> "
@@ -13172,7 +13231,7 @@
 +"optional parameter. For example, say that the following "
 +"<function>*_new()</function> function were being wrapped as a constructor in"
 +" the <classname>Gtk::ToolButton</classname> class:"
-@@ -17882,6 +22729,6 @@
+@@ -17882,6 +22774,6 @@
 -"Also, say that the C API allowed NULL for the function's <parameter>label</"
 -"parameter> parameter so that that parameter is optional. It would be "
 -"possible to have <command>gmmproc</command> generate the original "
@@ -13185,12 +13244,12 @@
 +"original constructor (with all the parameters) along with an additional "
 +"constructor without that optional parameter by appending a "
 +"<literal>{?}</literal> to the parameter name like so:"
-@@ -17918,2 +22765,2 @@
+@@ -17918,2 +22810,2 @@
 -"like the C function does. To do that, simply include the output parameter in "
 -"the <phrase role=\"nowrap\">C++</phrase> method parameter list appending a "
 +"like the C function does. To do that, simply include the output parameter in"
 +" the <phrase role=\"nowrap\">C++</phrase> method parameter list appending a "
-@@ -17953,5 +22800,5 @@
+@@ -17953,5 +22845,5 @@
 -"The <literal>{OUT}</literal> appended to the name of the <parameter>mode</"
 -"parameter> output parameter tells <command>gmmproc</command> to place the "
 -"return of the C function in that output parameter. In this case, however, a "
@@ -13201,12 +13260,12 @@
 +"<command>gmmproc</command> to place the return of the C function in that "
 +"output parameter. In this case, however, a necessary initialization macro "
 +"like the following would also have to be specified:"
-@@ -17987,2 +22834,2 @@
+@@ -17987,2 +22879,2 @@
 -"wrap the following C function that returns a value in its C output parameter "
 -"<parameter>out_mime_type</parameter>:"
 +"wrap the following C function that returns a value in its C output parameter"
 +" <parameter>out_mime_type</parameter>:"
-@@ -18023,9 +22870,10 @@
+@@ -18023,9 +22915,10 @@
 -"The <literal>{&gt;&gt;}</literal> following the <parameter>out_mime_type</"
 -"parameter> parameter name indicates that the <phrase role=\"nowrap\">C++</"
 -"phrase> output parameter should be set from the value returned in the C "
@@ -13226,7 +13285,7 @@
 +"parameter from the temporary variable. In this case it may be necessary to "
 +"have an <function>_INITIALIZATION()</function> describing how to set a "
 +"<classname>Glib::ustring&amp;</classname> from a <classname>const "
-@@ -18054,5 +22902,5 @@
+@@ -18054,5 +22947,5 @@
 -"std::string&amp;</type>. In C code it's a <type>const gchar*</type>. When an "
 -"empty string is converted to <type>const gchar*</type>, it can be converted "
 -"either to <literal>nullptr</literal> or to a pointer to an empty string "
@@ -13237,12 +13296,12 @@
 +" either to <literal>nullptr</literal> or to a pointer to an empty string "
 +"(with <methodname>c_str()</methodname>). Some parameters in some C functions"
 +" accept a <literal>nullptr</literal>, and interpret it in a special way. "
-@@ -18072,2 +22920,2 @@
+@@ -18072,2 +22965,2 @@
 -"for optional parameters (with appended <literal>{?}</literal>): empty string "
 -"to <literal>nullptr</literal>."
 +"for optional parameters (with appended <literal>{?}</literal>): empty string"
 +" to <literal>nullptr</literal>."
-@@ -18082,4 +22930,4 @@
+@@ -18082,4 +22975,4 @@
 -"<literal>{?!NULL}</literal> to an optional parameter (<literal>!NULL</"
 -"literal> = not <literal>NULL</literal>). If you append both a C parameter "
 -"name and <literal>NULL</literal>, separate them with a space: "
@@ -13251,57 +13310,57 @@
 +"(<literal>!NULL</literal> = not <literal>NULL</literal>). If you append both"
 +" a C parameter name and <literal>NULL</literal>, separate them with a space:"
 +" <literal>{c_param_name NULL}</literal>."
-@@ -18100,2 +22948,2 @@
+@@ -18100,2 +22993,2 @@
 -"APIs and what you might convert them to in a <phrase role=\"nowrap\">C++</"
 -"phrase> wrapper library."
 +"APIs and what you might convert them to in a <phrase "
 +"role=\"nowrap\">C++</phrase> wrapper library."
-@@ -18174,2 +23022,2 @@
+@@ -18174,2 +23067,2 @@
 -"You might want to include additional source files that will not be generated "
 -"by <command>gmmproc</command> from <filename>.hg</filename> and "
 +"You might want to include additional source files that will not be generated"
 +" by <command>gmmproc</command> from <filename>.hg</filename> and "
-@@ -18178,2 +23026,3 @@
+@@ -18178,2 +23071,3 @@
 -"in the <filename>meson.build</filename> in the <varname>extra_h_files</"
 -"varname> and <varname>extra_cc_files</varname> variables."
 +"in the <filename>meson.build</filename> in the "
 +"<varname>extra_h_files</varname> and <varname>extra_cc_files</varname> "
 +"variables."
-@@ -18210,0 +23060,6 @@
+@@ -18210,0 +23105,6 @@
 +"<code>void init()\n"
 +"{\n"
 +"  Gtk::init_gtkmm_internals(); //Initierar GType-systemet och tabellen för Glib::wrap().\n"
 +"  wrap_init(); //Berättar för Glib::wrap()-tabellen om klasserna i libsomethingmm.\n"
 +"}\n"
 +"</code>"
-@@ -18219,3 +23074,3 @@
+@@ -18219,3 +23119,3 @@
 -"<filename>wrap_init.h</filename> so that the <function>wrap_init()</"
 -"function> function appears in the correct <phrase role=\"nowrap\">C++</"
 -"phrase> namespace."
 +"<filename>wrap_init.h</filename> so that the "
 +"<function>wrap_init()</function> function appears in the correct <phrase "
 +"role=\"nowrap\">C++</phrase> namespace."
-@@ -18263,2 +23118,2 @@
+@@ -18263,2 +23163,2 @@
 -"The extra typedef allows the struct to be used in a header without including "
 -"its full definition, simply by predeclaring it, by repeating that typedef. "
 +"The extra typedef allows the struct to be used in a header without including"
 +" its full definition, simply by predeclaring it, by repeating that typedef. "
-@@ -18267,2 +23122,2 @@
+@@ -18267,2 +23167,2 @@
 -"public API. <command>gmmproc</command> assumes that this technique was used, "
 -"so you will see compiler errors if that is not the case."
 +"public API. <command>gmmproc</command> assumes that this technique was used,"
 +" so you will see compiler errors if that is not the case."
-@@ -18303,2 +23158,2 @@
+@@ -18303,2 +23203,2 @@
 -"This is easy to correct in the C library, so do send a patch to the relevant "
 -"maintainer."
 +"This is easy to correct in the C library, so do send a patch to the relevant"
 +" maintainer."
-@@ -18316,2 +23171,2 @@
+@@ -18316,2 +23216,2 @@
 -"functions, such as <function>example_widget_new()</function> that do nothing "
 -"more than call <function>g_object_new()</function> and return the result. "
 +"functions, such as <function>example_widget_new()</function> that do nothing"
 +" more than call <function>g_object_new()</function> and return the result. "
-@@ -18380,0 +23236,14 @@
+@@ -18380,0 +23281,14 @@
 +"<code>GtkWidget* example_widget_new(int something, const char* thing)\n"
 +"{\n"
 +"        ExampleWidget* widget;\n"
@@ -13316,24 +13375,24 @@
 +"        do_something(something);\n"
 +"}\n"
 +"</code>"
-@@ -18385,3 +23254,3 @@
+@@ -18385,3 +23299,3 @@
 -"Adding properties, and ensuring that they interact properly with each other, "
 -"is relatively difficult to correct in the C library, but it is possible, so "
 -"do file a bug and try to send a patch to the relevant maintainer."
 +"Adding properties, and ensuring that they interact properly with each other,"
 +" is relatively difficult to correct in the C library, but it is possible, so"
 +" do file a bug and try to send a patch to the relevant maintainer."
-@@ -18412,2 +23281,2 @@
+@@ -18412,2 +23326,2 @@
 -"You might wish to reuse documentation that exists for the C library that you "
 -"are wrapping. GTK-style C libraries typically use gtk-doc or gi-docgen and "
 +"You might wish to reuse documentation that exists for the C library that you"
 +" are wrapping. GTK-style C libraries typically use gtk-doc or gi-docgen and "
-@@ -18419,2 +23288,2 @@
+@@ -18419,2 +23333,2 @@
 -"try to transform the documentation to make it more appropriate for a <phrase "
 -"role=\"nowrap\">C++</phrase> API."
 +"try to transform the documentation to make it more appropriate for a <phrase"
 +" role=\"nowrap\">C++</phrase> API."
-@@ -18451,9 +23320,11 @@
+@@ -18451,9 +23365,11 @@
 -"If you copied the skeleton source tree in <application>mm-common</"
 -"application> and substituted the placeholder text, then you will already "
 -"have suitable <filename>meson.build</filename> and <filename>Doxyfile.in</"
@@ -13354,66 +13413,66 @@
 +"defined in the Doxygen configuration file, but passed along from "
 +"<command>meson/ninja</command> to the standard input of "
 +"<command>doxygen</command>."
-@@ -18489,2 +23360,2 @@
+@@ -18489,2 +23405,2 @@
 -"License preserves for the author and publisher a way to get credit for their "
 -"work, while not being considered responsible for modifications made by "
 +"License preserves for the author and publisher a way to get credit for their"
 +" work, while not being considered responsible for modifications made by "
-@@ -18497,2 +23368,2 @@
+@@ -18497,2 +23413,2 @@
 -"This License is a kind of \"copyleft\", which means that derivative works of "
 -"the document must themselves be free in the same sense. It complements the "
 +"This License is a kind of \"copyleft\", which means that derivative works of"
 +" the document must themselves be free in the same sense. It complements the "
-@@ -18508,3 +23379,3 @@
+@@ -18508,3 +23424,3 @@
 -"should come with manuals providing the same freedoms that the software does. "
 -"But this License is not limited to software manuals; it can be used for any "
 -"textual work, regardless of subject matter or whether it is published as a "
 +"should come with manuals providing the same freedoms that the software does."
 +" But this License is not limited to software manuals; it can be used for any"
 +" textual work, regardless of subject matter or whether it is published as a "
-@@ -18545,2 +23416,2 @@
+@@ -18545,2 +23461,2 @@
 -"A \"Secondary Section\" is a named appendix or a front-matter section of the "
 -"Document that deals exclusively with the relationship of the publishers or "
 +"A \"Secondary Section\" is a named appendix or a front-matter section of the"
 +" Document that deals exclusively with the relationship of the publishers or "
-@@ -18562,3 +23433,3 @@
+@@ -18562,3 +23478,3 @@
 -"the above definition of Secondary then it is not allowed to be designated as "
 -"Invariant. The Document may contain zero Invariant Sections. If the Document "
 -"does not identify any Invariant Sections then there are none."
 +"the above definition of Secondary then it is not allowed to be designated as"
 +" Invariant. The Document may contain zero Invariant Sections. If the "
 +"Document does not identify any Invariant Sections then there are none."
-@@ -18572,2 +23443,2 @@
+@@ -18572,2 +23488,2 @@
 -"Document is released under this License. A Front-Cover Text may be at most 5 "
 -"words, and a Back-Cover Text may be at most 25 words."
 +"Document is released under this License. A Front-Cover Text may be at most 5"
 +" words, and a Back-Cover Text may be at most 25 words."
-@@ -18583,2 +23454,2 @@
+@@ -18583,2 +23499,2 @@
 -"programs or (for drawings) some widely available drawing editor, and that is "
 -"suitable for input to text formatters or for automatic translation to a "
 +"programs or (for drawings) some widely available drawing editor, and that is"
 +" suitable for input to text formatters or for automatic translation to a "
-@@ -18598,2 +23469,2 @@
+@@ -18598,2 +23514,2 @@
 -"a publicly available DTD, and standard-conforming simple HTML, PostScript or "
 -"PDF designed for human modification. Examples of transparent image formats "
 +"a publicly available DTD, and standard-conforming simple HTML, PostScript or"
 +" PDF designed for human modification. Examples of transparent image formats "
-@@ -18613,2 +23484,2 @@
+@@ -18613,2 +23529,2 @@
 -"not have any title page as such, \"Title Page\" means the text near the most "
 -"prominent appearance of the work's title, preceding the beginning of the "
 +"not have any title page as such, \"Title Page\" means the text near the most"
 +" prominent appearance of the work's title, preceding the beginning of the "
-@@ -18621,2 +23492,2 @@
+@@ -18621,2 +23537,2 @@
 -"A section \"Entitled XYZ\" means a named subunit of the Document whose title "
 -"either is precisely XYZ or contains XYZ in parentheses following text that "
 +"A section \"Entitled XYZ\" means a named subunit of the Document whose title"
 +" either is precisely XYZ or contains XYZ in parentheses following text that "
-@@ -18634,2 +23505,2 @@
+@@ -18634,2 +23550,2 @@
 -"states that this License applies to the Document. These Warranty Disclaimers "
 -"are considered to be included by reference in this License, but only as "
 +"states that this License applies to the Document. These Warranty Disclaimers"
 +" are considered to be included by reference in this License, but only as "
-@@ -18653,4 +23524,4 @@
+@@ -18653,4 +23569,4 @@
 -"reproduced in all copies, and that you add no other conditions whatsoever to "
 -"those of this License. You may not use technical measures to obstruct or "
 -"control the reading or further copying of the copies you make or distribute. "
@@ -13422,7 +13481,7 @@
 +" those of this License. You may not use technical measures to obstruct or "
 +"control the reading or further copying of the copies you make or distribute."
 +" However, you may accept compensation in exchange for copies. If you "
-@@ -18677,9 +23548,9 @@
+@@ -18677,9 +23593,9 @@
 -"If you publish printed copies (or copies in media that commonly have printed "
 -"covers) of the Document, numbering more than 100, and the Document's license "
 -"notice requires Cover Texts, you must enclose the copies in covers that "
@@ -13441,17 +13500,17 @@
 +"front cover must present the full title with all words of the title equally "
 +"prominent and visible. You may add other material on the covers in addition."
 +" Copying with changes limited to the covers, as long as they preserve the "
-@@ -18705,2 +23576,2 @@
+@@ -18705,2 +23621,2 @@
 -"download using public-standard network protocols a complete Transparent copy "
 -"of the Document, free of added material. If you use the latter option, you "
 +"download using public-standard network protocols a complete Transparent copy"
 +" of the Document, free of added material. If you use the latter option, you "
-@@ -18718,2 +23589,2 @@
+@@ -18718,2 +23634,2 @@
 -"Document well before redistributing any large number of copies, to give them "
 -"a chance to provide you with an updated version of the Document."
 +"Document well before redistributing any large number of copies, to give them"
 +" a chance to provide you with an updated version of the Document."
-@@ -18732,5 +23603,5 @@
+@@ -18732,5 +23648,5 @@
 -"conditions of sections 2 and 3 above, provided that you release the Modified "
 -"Version under precisely this License, with the Modified Version filling the "
 -"role of the Document, thus licensing distribution and modification of the "
@@ -13462,7 +13521,7 @@
 +" role of the Document, thus licensing distribution and modification of the "
 +"Modified Version to whoever possesses a copy of it. In addition, you must do"
 +" these things in the Modified Version:"
-@@ -18742,5 +23613,5 @@
+@@ -18742,5 +23658,5 @@
 -"Use in the Title Page (and on the covers, if any) a title distinct from that "
 -"of the Document, and from those of previous versions (which should, if there "
 -"were any, be listed in the History section of the Document). You may use the "
@@ -13473,12 +13532,12 @@
 +"there were any, be listed in the History section of the Document). You may "
 +"use the same title as a previous version if the original publisher of that "
 +"version gives permission."
-@@ -18754,2 +23625,2 @@
+@@ -18754,2 +23670,2 @@
 -"together with at least five of the principal authors of the Document (all of "
 -"its principal authors, if it has fewer than five), unless they release you "
 +"together with at least five of the principal authors of the Document (all of"
 +" its principal authors, if it has fewer than five), unless they release you "
-@@ -18801,6 +23672,6 @@
+@@ -18801,6 +23717,6 @@
 -"Preserve the section Entitled \"History\", Preserve its Title, and add to it "
 -"an item stating at least the title, year, new authors, and publisher of the "
 -"Modified Version as given on the Title Page. If there is no section Entitled "
@@ -13491,22 +13550,22 @@
 +"Entitled \"History\" in the Document, create one stating the title, year, "
 +"authors, and publisher of the Document as given on its Title Page, then add "
 +"an item describing the Modified Version as stated in the previous sentence."
-@@ -18814,2 +23685,2 @@
+@@ -18814,2 +23730,2 @@
 -"locations given in the Document for previous versions it was based on. These "
 -"may be placed in the \"History\" section. You may omit a network location "
 +"locations given in the Document for previous versions it was based on. These"
 +" may be placed in the \"History\" section. You may omit a network location "
-@@ -18833,2 +23704,2 @@
+@@ -18833,2 +23749,2 @@
 -"Preserve all the Invariant Sections of the Document, unaltered in their text "
 -"and in their titles. Section numbers or the equivalent are not considered "
 +"Preserve all the Invariant Sections of the Document, unaltered in their text"
 +" and in their titles. Section numbers or the equivalent are not considered "
-@@ -18863,2 +23734,2 @@
+@@ -18863,2 +23779,2 @@
 -"invariant. To do this, add their titles to the list of Invariant Sections in "
 -"the Modified Version's license notice. These titles must be distinct from "
 +"invariant. To do this, add their titles to the list of Invariant Sections in"
 +" the Modified Version's license notice. These titles must be distinct from "
-@@ -18883,4 +23754,4 @@
+@@ -18883,4 +23799,4 @@
 -"and one of Back-Cover Text may be added by (or through arrangements made by) "
 -"any one entity. If the Document already includes a cover text for the same "
 -"cover, previously added by you or by arrangement made by the same entity you "
@@ -13515,64 +13574,64 @@
 +" any one entity. If the Document already includes a cover text for the same "
 +"cover, previously added by you or by arrangement made by the same entity you"
 +" are acting on behalf of, you may not add another; but you may replace the "
-@@ -18911,3 +23782,3 @@
+@@ -18911,3 +23827,3 @@
 -"of all of the original documents, unmodified, and list them all as Invariant "
 -"Sections of your combined work in its license notice, and that you preserve "
 -"all their Warranty Disclaimers."
 +"of all of the original documents, unmodified, and list them all as Invariant"
 +" Sections of your combined work in its license notice, and that you preserve"
 +" all their Warranty Disclaimers."
-@@ -18923,2 +23794,2 @@
+@@ -18923,2 +23839,2 @@
 -"parentheses, the name of the original author or publisher of that section if "
 -"known, or else a unique number. Make the same adjustment to the section "
 +"parentheses, the name of the original author or publisher of that section if"
 +" known, or else a unique number. Make the same adjustment to the section "
-@@ -18989,2 +23860,2 @@
+@@ -18989,2 +23905,2 @@
 -"the Document within the aggregate, or the electronic equivalent of covers if "
 -"the Document is in electronic form. Otherwise they must appear on printed "
 +"the Document within the aggregate, or the electronic equivalent of covers if"
 +" the Document is in electronic form. Otherwise they must appear on printed "
-@@ -19006,2 +23877,2 @@
+@@ -19006,2 +23922,2 @@
 -"copyright holders, but you may include translations of some or all Invariant "
 -"Sections in addition to the original versions of these Invariant Sections. "
 +"copyright holders, but you may include translations of some or all Invariant"
 +" Sections in addition to the original versions of these Invariant Sections. "
-@@ -19011,2 +23882,2 @@
+@@ -19011,2 +23927,2 @@
 -"versions of those notices and disclaimers. In case of a disagreement between "
 -"the translation and the original version of this License or a notice or "
 +"versions of those notices and disclaimers. In case of a disagreement between"
 +" the translation and the original version of this License or a notice or "
-@@ -19020,2 +23891,2 @@
+@@ -19020,2 +23936,2 @@
 -"\"Dedications\", or \"History\", the requirement (section 4) to Preserve its "
 -"Title (section 1) will typically require changing the actual title."
 +"\"Dedications\", or \"History\", the requirement (section 4) to Preserve its"
 +" Title (section 1) will typically require changing the actual title."
-@@ -19036,2 +23907,2 @@
+@@ -19036,2 +23952,2 @@
 -"automatically terminate your rights under this License. However, parties who "
 -"have received copies, or rights, from you under this License will not have "
 +"automatically terminate your rights under this License. However, parties who"
 +" have received copies, or rights, from you under this License will not have "
-@@ -19053,2 +23924,2 @@
+@@ -19053,2 +23969,2 @@
 -"address new problems or concerns. See <link xlink:href=\"https://www.gnu.org/"
 -"licenses/\">https://www.gnu.org/licenses/</link>."
 +"address new problems or concerns. See <link "
 +"xlink:href=\"https://www.gnu.org/licenses/\">https://www.gnu.org/licenses/</link>."
-@@ -19060,2 +23931,2 @@
+@@ -19060,2 +23976,2 @@
 -"Each version of the License is given a distinguishing version number. If the "
 -"Document specifies that a particular numbered version of this License \"or "
 +"Each version of the License is given a distinguishing version number. If the"
 +" Document specifies that a particular numbered version of this License \"or "
-@@ -19098,0 +23970,5 @@
+@@ -19098,0 +24015,5 @@
 +"Tillstånd ges att kopiera, distribuera och/eller ändra det här dokumentet "
 +"enligt villkoren i GNU Free Documentation License, version 1.2 eller en "
 +"senare version som publicerats av Free Software Foundation, utan "
 +"oföränderliga avsnitt, framsidestext eller baksidestext. En kopia av "
 +"licensen finns i avsnittet ”GNU Free Documentation License”."
-@@ -19118 +23994,2 @@
+@@ -19118 +24039,2 @@
 -"combination of the three, merge those two alternatives to suit the situation."
 +"combination of the three, merge those two alternatives to suit the "
 +"situation."
-@@ -19126,2 +24003,2 @@
+@@ -19126,2 +24048,2 @@
 -"license, such as the GNU General Public License, to permit their use in free "
 -"software."
 +"license, such as the GNU General Public License, to permit their use in free"

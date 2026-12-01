@@ -18046,7 +18046,7 @@ msgstr ""
 #. (itstool) path: figure/title
 #: C/index-in.docbook:8469 C/index-in.docbook:8539
 msgid "A preference dialog"
-msgstr ""
+msgstr "En inställningsdialogruta"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8471
@@ -18055,6 +18055,9 @@ msgid ""
 "from one run to the next. Even for our simple example application, we may "
 "want to change the font that is used for the content."
 msgstr ""
+"Ett vanligt program har ofta inställningar som ska sparas mellan körningar. "
+"Även i vårt enkla exempel kanske vi vill kunna ändra typsnittet som används "
+"för innehållet."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8477
@@ -18064,6 +18067,10 @@ msgid ""
 "describes our settings, in our case the "
 "<filename>org.gtkmm.exampleapp.gschema.xml</filename> file."
 msgstr ""
+"Vi använder <classname>Gio::Settings</classname> för att spara "
+"inställningarna. <classname>Gio::Settings</classname> kräver ett schema som "
+"beskriver dem. I vårt fall är det filen "
+"<filename>org.gtkmm.exampleapp.gschema.xml</filename>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8483
@@ -18077,6 +18084,14 @@ msgid ""
 "<link xlink:href=\"https://mesonbuild.com/Gnome-module.html\">GNOME "
 "module</link>."
 msgstr ""
+"Innan programmet kan använda schemat måste vi kompilera det till det "
+"binärformat som <classname>Gio::Settings</classname> förväntar sig. GIO "
+"tillhandahåller makron för detta i projekt som bygger med autotools. Se "
+"beskrivningen av <link "
+"xlink:href=\"https://docs.gtk.org/gio/class.Settings.html\">GSettings</link>."
+" Meson tillhandahåller funktionen <function>compile_schemas()</function> i "
+"<link xlink:href=\"https://mesonbuild.com/Gnome-module.html\">GNOME-"
+"modulen</link>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8492
@@ -18087,6 +18102,11 @@ msgid ""
 "object properties, as we do for the transition setting in "
 "<classname>ExampleAppWindow</classname>'s constructor."
 msgstr ""
+"Sedan kopplar vi inställningarna till widgetarna som de ska styra. Ett "
+"smidigt sätt är att använda <methodname>Gio::Settings::bind()</methodname> "
+"för att binda inställningsnycklar till objektegenskaper, som vi gör med "
+"övergångsinställningen i konstruktorn för "
+"<classname>ExampleAppWindow</classname>."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:8498
@@ -18105,6 +18125,10 @@ msgid ""
 "that we must first create. The code is in "
 "<methodname>ExampleAppWindow::open_file_view()</methodname>."
 msgstr ""
+"Det krävs lite mer arbete för att koppla typsnittsinställningen, eftersom "
+"den motsvarar en objektegenskap i en <classname>Gtk::TextTag</classname> som"
+" vi först måste skapa. Koden finns i metoden "
+"<methodname>ExampleAppWindow::open_file_view()</methodname>."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:8507
@@ -18132,6 +18156,18 @@ msgid ""
 "the properties in these classes can't be automatically converted to the "
 "string type that <classname>Gio::Settings</classname> requires."
 msgstr ""
+"Nu reagerar programmet redan om du ändrar någon inställning, till exempel "
+"med kommandoradsverktyget <command>gsettings</command>. Programmet bör "
+"förstås också ha en inställningsdialogruta. Det ordnar vi nu. Dialogrutan "
+"blir en underklass av <classname>Gtk::Window</classname>, och vi använder "
+"samma metoder som tidigare i <classname>ExampleAppWindow</classname>: en "
+"gränssnittsfil för <classname>Gtk::Builder</classname> och "
+"inställningsbindningar. Här är bindningarna mer komplicerade. I "
+"inställningsdialogrutan använder vi "
+"<classname>Gtk::FontDialogButton</classname> och "
+"<classname>Gtk::DropDown</classname>. Egenskapstyperna i dessa klasser kan "
+"inte automatiskt omvandlas till den strängtyp som "
+"<classname>Gio::Settings</classname> kräver."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8525
@@ -18141,6 +18177,11 @@ msgid ""
 "<methodname>ExampleApplication::on_action_preferences()</methodname> method "
 "in our application class, and make it open a new preference dialog."
 msgstr ""
+"När filen <filename>prefs.ui</filename> och klassen "
+"<classname>ExampleAppPrefs</classname> är klara går vi tillbaka till metoden"
+" <methodname>ExampleApplication::on_action_preferences()</methodname> i "
+"programklassen och ändrar den så att den öppnar en ny "
+"inställningsdialogruta."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:8530
@@ -18157,6 +18198,8 @@ msgid ""
 "After all this work, our application can now show a preference dialog like "
 "this:"
 msgstr ""
+"Efter allt det här arbetet kan programmet nu visa en inställningsdialogruta "
+"som denna:"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -18176,6 +18219,8 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/buildapp/step5\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/buildapp/step5\">Källkod</link>"
 
 #. (itstool) path: section/title
 #. (itstool) path: figure/title
