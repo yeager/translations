@@ -998,6 +998,13 @@ msgid ""
 "<filename>README</filename> file in <application>gtkmm-"
 "documentation</application> describes how to build the examples."
 msgstr ""
+"Även om vi har visat kompileringskommandot för det enkla exemplet bör du "
+"använda byggsystemet <link "
+"xlink:href=\"https://mesonbuild.com/\">Meson</link>. Exemplen i boken ingår "
+"i paketet <application>gtkmm-documentation</application> tillsammans med "
+"lämpliga byggfiler, så vi visar inte byggkommandona i fortsättningen. Filen "
+"<filename>README</filename> i <application>gtkmm-documentation</application>"
+" beskriver hur exemplen byggs."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:414
@@ -1012,6 +1019,16 @@ msgid ""
 "compiler to link with and the directories to find them in. Try running it "
 "from your shell-prompt to see the results on your system."
 msgstr ""
+"För att förenkla kompileringen använder vi <literal>pkg-config</literal>, "
+"som finns i alla (korrekt installerade) "
+"<application>gtkmm</application>-installationer. Programmet känner till "
+"vilka kompilatorflaggor som behövs för att kompilera program som använder "
+"<application>gtkmm</application>. Alternativet <literal>--cflags</literal> "
+"gör att <literal>pkg-config</literal> skriver ut en lista med sökvägar till "
+"headerfiler som kompilatorn ska söka i. Alternativet "
+"<literal>--libs</literal> begär en lista över biblioteken som kompilatorn "
+"ska länka till och sökvägarna till dem. Prova att köra programmet från "
+"skalprompten för att se resultatet på ditt system."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:424
@@ -1020,6 +1037,8 @@ msgid ""
 "<function>dependency()</function> function in a "
 "<filename>meson.build</filename> file with Meson. For instance:"
 msgstr ""
+"Det blir ännu enklare med funktionen <function>dependency()</function> i en "
+"<filename>meson.build</filename>-fil för Meson. Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:428
@@ -1027,6 +1046,7 @@ msgstr ""
 msgid ""
 "<code>gtkmm_dep = dependency('gtkmm-4.0', version: '&gt;= 4.6.0')</code>"
 msgstr ""
+"<code>gtkmm_dep = dependency('gtkmm-4.0', version: '&gt;= 4.6.0')</code>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:429
@@ -1035,6 +1055,9 @@ msgid ""
 "<literal>gtkmm_dep</literal> for use in your "
 "<filename>meson.build</filename> files. For instance:"
 msgstr ""
+"Det här kontrollerar att gtkmm finns och definierar "
+"<literal>gtkmm_dep</literal> som du kan använda i dina "
+"<filename>meson.build</filename>-filer. Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:433
@@ -1045,6 +1068,10 @@ msgid ""
 "  win_subsystem: 'windows',\n"
 ")</code>"
 msgstr ""
+"<code>exe_file = executable('my_program', 'my_source1.cc', 'my_source2.cc',\n"
+"  dependencies: gtkmm_dep,\n"
+"  win_subsystem: 'windows',\n"
+")</code>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:437
@@ -1057,6 +1084,13 @@ msgid ""
 "break. There might be a future gtkmm-5.0 API which would install in parallel"
 " with gtkmm-4.0 without affecting existing applications."
 msgstr ""
+"gtkmm-4.0 är namnet på det aktuella stabila API:t. Det finns äldre API:er "
+"som heter gtkmm-2.4 och gtkmm-3.0, vilka kan installeras parallellt. Det "
+"finns flera versioner av gtkmm-2.4, till exempel gtkmm 2.10, och även flera "
+"versioner av API:t gtkmm-3.0. API-namnet ändras inte för varje version, "
+"eftersom det skulle bryta API- och ABI-kompatibiliteten. I framtiden kan det"
+" komma ett gtkmm-5.0-API som installeras parallellt med gtkmm-4.0 utan att "
+"påverka befintliga program."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:444
@@ -1067,6 +1101,11 @@ msgid ""
 "<filename>meson.build</filename> files in the <link linkend=\"chapter-"
 "building-applications\">Building applications</link> chapter."
 msgstr ""
+"Om du börjar med att prova dig fram i ett litet program som bara är avsett "
+"för eget bruk är det enklast att utgå från en "
+"<filename>meson.build</filename>-fil som liknar filerna "
+"<filename>meson.build</filename> i kapitlet <link linkend=\"chapter-"
+"building-applications\">Bygga program</link>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:449
@@ -1079,11 +1118,18 @@ msgid ""
 "and Libtool\" by Gary Vaughan et al. and \"Autotools, A Practitioner's Guide"
 " to GNU Autoconf, Automake, and Libtool\" by John Calcote."
 msgstr ""
+"Om du använder det äldre byggsystemet Autotools kan du också läsa "
+"informationen på GNU:s webbplats om <link "
+"xlink:href=\"https://www.gnu.org/software/autoconf/\">autoconf</link> och "
+"<link xlink:href=\"https://www.gnu.org/software/automake/\">automake</link>."
+" Det finns även böcker om Autotools, bland annat ”GNU Autoconf, Automake, "
+"and Libtool” av Gary Vaughan med flera och ”Autotools, A Practitioner's "
+"Guide to GNU Autoconf, Automake, and Libtool” av John Calcote."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:460 C/index-in.docbook:6617
 msgid "Widgets"
-msgstr ""
+msgstr "Widgetar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:462
@@ -1095,6 +1141,12 @@ msgid ""
 "So you just need to call a method of the widget's class to affect the "
 "visible widget."
 msgstr ""
+"Program med <application>gtkmm</application> består av fönster med widgetar,"
+" till exempel knappar och textrutor. I vissa andra system kallas widgetar "
+"för ”kontroller”. Varje widget i programmets fönster motsvaras av ett "
+"<phrase role=\"nowrap\">C++</phrase>-objekt i programmets kod. Du behöver "
+"alltså bara anropa en metod i widgetens klass för att påverka den synliga "
+"widgeten."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:463
@@ -1106,6 +1158,12 @@ msgid ""
 "<classname>Gtk::Button</classname> widgets to a "
 "<classname>Gtk::Box</classname> container widget:"
 msgstr ""
+"Widgetar placeras i behållarwidgetar, till exempel ramar och flikvyer, i en "
+"hierarki där widgetar innehåller andra widgetar. Vissa behållarwidgetar, som"
+" <classname>Gtk::Grid</classname>, visas inte; de används bara för att ordna"
+" andra widgetar. Följande kodexempel lägger till två widgetar av typen "
+"<classname>Gtk::Button</classname> i behållarwidgeten "
+"<classname>Gtk::Box</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:465
@@ -1114,6 +1172,8 @@ msgid ""
 "<code>m_box.append(m_Button1);\n"
 "m_box.append(m_Button2);</code>"
 msgstr ""
+"<code>m_box.append(m_Button1);\n"
+"m_box.append(m_Button2);</code>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:467
@@ -1122,12 +1182,15 @@ msgid ""
 " buttons, to a <classname>Gtk::Frame</classname>, which has a visible frame "
 "and title:"
 msgstr ""
+"Så här lägger du till <classname>Gtk::Box</classname>, som innehåller "
+"knapparna, i <classname>Gtk::Frame</classname>, som har en synlig ram och "
+"titel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:469
 #, no-wrap
 msgid "<code>m_frame.set_child(m_box);</code>"
-msgstr ""
+msgstr "<code>m_frame.set_child(m_box);</code>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:470
@@ -1136,6 +1199,9 @@ msgid ""
 "linkend=\"chapter-container-widgets\">Container Widgets</link> section for "
 "more details about adding widgets to container widgets."
 msgstr ""
+"De flesta kapitlen i boken handlar om specifika widgetar. Avsnittet <link "
+"linkend=\"chapter-container-widgets\">Behållarwidgetar</link> innehåller mer"
+" information om hur widgetar läggs till i behållarwidgetar."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:474
@@ -1147,6 +1213,12 @@ msgid ""
 "<classname>Gtk::Builder</classname>. See the <link linkend=\"chapter-"
 "builder\">Gtk::Builder</link> chapter."
 msgstr ""
+"Du kan ange fönsters och widgetars layout och utseende med <phrase "
+"role=\"nowrap\">C++</phrase>-kod, men det är troligen smidigare att utforma "
+"användargränssnittet i XML-filer med filändelsen <filename "
+"class=\"extension\">.ui</filename> och läsa in dem när programmet körs med "
+"<classname>Gtk::Builder</classname>. Se kapitlet <link linkend=\"chapter-"
+"builder\">Gtk::Builder</link>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:480
@@ -1163,13 +1235,24 @@ msgid ""
 " <application>gtkmm</application> memory management techniques in the <link "
 "linkend=\"chapter-memory\">Memory Management chapter</link>."
 msgstr ""
+"Widgetinstanser i <application>gtkmm</application> har livslängd och "
+"räckvidd på samma sätt som andra <phrase "
+"role=\"nowrap\">C++</phrase>-klasser. <application>gtkmm</application> har "
+"också en valfri funktion som sparar tid och som används i några av exemplen."
+" Med <function>Gtk::make_managed()</function> kan du skapa en widget och "
+"ange att behållaren där du placerar den ska äga den. Då kan du skapa "
+"widgeten och lägga till den i behållaren utan att själv behöva ta bort den; "
+"det sker när den överordnade behållaren tas bort. Den behållaren kan i sin "
+"tur vara hanterad. Läs mer om minneshantering i "
+"<application>gtkmm</application> i kapitlet <link linkend=\"chapter-"
+"memory\">Minneshantering</link>."
 
 #. (itstool) path: section/title
 #. (itstool) path: appendix/title
 #: C/index-in.docbook:494 C/index-in.docbook:5395 C/index-in.docbook:5638
 #: C/index-in.docbook:8910
 msgid "Signals"
-msgstr ""
+msgstr "Signaler"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:496
@@ -1182,6 +1265,12 @@ msgid ""
 "in an action, we set up a <emphasis>signal handler</emphasis> to catch the "
 "button's \"clicked\" signal."
 msgstr ""
+"<application>gtkmm</application> är, liksom de flesta verktygspaket för "
+"grafiska gränssnitt, <emphasis>händelsestyrt</emphasis>. När en händelse "
+"inträffar, till exempel ett musklick, <emphasis>skickar</emphasis> den "
+"widget som klickades på en signal. Olika widgetar kan skicka olika signaler."
+" Om ett knapptryck ska utföra en åtgärd kopplar vi en "
+"<emphasis>signalhanterare</emphasis> till knappens ”clicked”-signal."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:503
@@ -1190,6 +1279,9 @@ msgid ""
 "signals. Here is an example line of code that connects a Gtk::Button's "
 "\"clicked\" signal with a signal handler called \"on_button_clicked\":"
 msgstr ""
+"<application>gtkmm</application> använder biblioteket libsigc++ för att "
+"hantera signaler. Följande kodrad kopplar signalen ”clicked” från en "
+"Gtk::Button till signalhanteraren ”on_button_clicked”:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:505
@@ -1198,6 +1290,8 @@ msgid ""
 "<code>m_button1.signal_clicked().connect( sigc::mem_fun(*this,\n"
 "  &amp;HelloWorld::on_button_clicked) );</code>"
 msgstr ""
+"<code>m_button1.signal_clicked().connect( sigc::mem_fun(*this,\n"
+"  &amp;HelloWorld::on_button_clicked) );</code>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:508
@@ -1205,6 +1299,8 @@ msgid ""
 "For more detailed information about signals, see the <link "
 "linkend=\"chapter-signals\">appendix</link>."
 msgstr ""
+"Mer utförlig information om signaler finns i <link linkend=\"chapter-"
+"signals\">bilagan</link>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:509
@@ -1213,11 +1309,14 @@ msgid ""
 "connecting to the existing <application>gtkmm</application> signals, see the"
 " <link linkend=\"chapter-custom-signals\">appendix</link>."
 msgstr ""
+"Information om hur du implementerar egna signaler, i stället för att bara "
+"koppla dig till befintliga signaler i <application>gtkmm</application>, "
+"finns i <link linkend=\"chapter-custom-signals\">bilagan</link>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:515
 msgid "Glib::ustring"
-msgstr ""
+msgstr "Glib::ustring"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:517
@@ -1230,6 +1329,13 @@ msgid ""
 " and ignore the rest of this section. But read on if you want to use "
 "languages other than English in your application."
 msgstr ""
+"Det kanske förvånar dig att <application>gtkmm</application> inte använder "
+"<classname>std::string</classname> i sina gränssnitt. I stället används "
+"<classname>Glib::ustring</classname>, som är så lik och smidig att du nästan"
+" kan behandla varje <classname>Glib::ustring</classname> som en "
+"<classname>std::string</classname> och hoppa över resten av det här "
+"avsnittet. Läs vidare om du vill använda andra språk än engelska i ditt "
+"program."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:518
@@ -1244,6 +1350,15 @@ msgid ""
 "It provides almost exactly the same interface as std::string, along with "
 "automatic conversions to and from std::string."
 msgstr ""
+"std::string använder 8 bitar per tecken, men det räcker inte för att koda "
+"språk som arabiska, kinesiska och japanska. Teckenkodningarna för dessa "
+"språk har fastställts av <link "
+"xlink:href=\"http://www.unicode.org/\">Unicode Consortium</link>, men C- och"
+" <phrase role=\"nowrap\">C++</phrase>-språken har ännu inget standardiserat "
+"stöd för Unicode med UTF-8-kodning. GTK och GNOME valde att implementera "
+"Unicode med UTF-8, och det är den kodning som Glib::ustring använder. "
+"Klassen har nästan samma gränssnitt som std::string och konverterar "
+"automatiskt till och från std::string."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:523
@@ -1256,6 +1371,12 @@ msgid ""
 "Then all you need to do is start using <classname>Glib::ustring</classname> "
 "instead."
 msgstr ""
+"En fördel med UTF-8 är att du bara behöver använda det när du vill, så du "
+"behöver inte anpassa all kod på en gång. <classname>std::string</classname> "
+"fungerar fortfarande för 7-bitars ASCII-strängar. Men när du lokaliserar "
+"programmet för språk som kinesiska kan du börja stöta på märkliga fel och "
+"kanske krascher. Då behöver du bara börja använda "
+"<classname>Glib::ustring</classname> i stället."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:524
@@ -1266,6 +1387,11 @@ msgid ""
 " have to convert them to UTF-8 (e.g. the Bavarian greeting \"Grüß Gott\" "
 "would be \"Gr\\xC3\\xBC\\xC3\\x9F Gott\")."
 msgstr ""
+"Observera att UTF-8 inte är kompatibelt med 8-bitarskodningar som "
+"ISO-8859-1. Tyska omljudstecken ligger till exempel utanför ASCII-området "
+"och kräver fler än 1 byte i UTF-8-kodning. Om koden innehåller "
+"8-bitarssträngliteraler måste du konvertera dem till UTF-8. Den bayerska "
+"hälsningen ”Grüß Gott” skrivs till exempel ”Gr\\xC3\\xBC\\xC3\\x9F Gott”."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:525
@@ -1277,6 +1403,11 @@ msgid ""
 "you so you can use methods such as Glib::ustring::substr() while still "
 "thinking in terms of characters instead of bytes."
 msgstr ""
+"Undvik pekararitmetik i C-stil och funktioner som strlen(). I UTF-8 kan "
+"varje tecken bestå av 1 till 6 byte, så nästa byte är inte nödvändigtvis ett"
+" nytt tecken. <classname>Glib::ustring</classname> hanterar detaljerna åt "
+"dig, så att du kan använda metoder som Glib::ustring::substr() och tänka i "
+"tecken i stället för byte."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:527
@@ -1285,6 +1416,10 @@ msgid ""
 " compiler options to process string literals, and it does not result in "
 "Unicode executables and libraries which are incompatible with ASCII ones."
 msgstr ""
+"Till skillnad från Windows-lösningen UCS-2 kräver detta inga särskilda "
+"kompilatoralternativ för att hantera strängliteraler. Det leder inte heller "
+"till Unicode-program och bibliotek som är inkompatibla med ASCII-"
+"motsvarigheterna."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:529
@@ -1292,6 +1427,8 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/glibmm/classGlib_1_1ustring.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/glibmm/classGlib_1_1ustring.html\">Referens</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:531
@@ -1300,11 +1437,14 @@ msgid ""
 "internationalization\">Internationalization</link> section for information "
 "about providing the UTF-8 string literals."
 msgstr ""
+"Se avsnittet <link linkend=\"chapter-"
+"internationalization\">Internationalisering</link> om hur du tillhandahåller"
+" UTF-8-strängliteraler."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:536
 msgid "Mixing C and C++ APIs"
-msgstr ""
+msgstr "Blanda C- och C++-API:er"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:538
@@ -1317,6 +1457,13 @@ msgid ""
 "role=\"nowrap\">C++</phrase> wrapper object from a C object, provided that "
 "the C API is also based on the <classname>GObject</classname> system."
 msgstr ""
+"Du kan använda C-API:er som ännu saknar smidiga <phrase "
+"role=\"nowrap\">C++</phrase>-gränssnitt. Det brukar inte vara något problem "
+"att använda C-API:er från <phrase role=\"nowrap\">C++</phrase>. "
+"<application>gtkmm</application> ger åtkomst till det underliggande "
+"C-objektet och ett enkelt sätt att skapa ett <phrase "
+"role=\"nowrap\">C++</phrase>-bindningsobjekt utifrån ett C-objekt, förutsatt"
+" att C-API:t också bygger på systemet <classname>GObject</classname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:544
@@ -1326,6 +1473,11 @@ msgid ""
 "role=\"nowrap\">C++</phrase> instance’s <function>gobj()</function> function"
 " to obtain a pointer to the underlying C instance. For example:"
 msgstr ""
+"Om du vill använda en instans från <application>gtkmm</application> med en "
+"C-funktion som kräver en C-instans av <classname>GObject</classname> "
+"använder du funktionen <function>gobj()</function> på <phrase "
+"role=\"nowrap\">C++</phrase>-instansen för att hämta en pekare till den "
+"underliggande C-instansen. Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:549
@@ -1335,6 +1487,9 @@ msgid ""
 "gtk_button_do_something_that_gtkmm_cannot(button.gobj());\n"
 "</code>"
 msgstr ""
+"<code>Gtk::Button button(\"example\");\n"
+"gtk_button_do_something_that_gtkmm_cannot(button.gobj());\n"
+"</code>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:553
@@ -1346,6 +1501,11 @@ msgid ""
 "<parameter>take_copy</parameter> argument to <literal>true</literal>. For "
 "example:"
 msgstr ""
+"Om du vill skapa en instans från <application>gtkmm</application> utifrån en"
+" C-instans av <classname>GObject</classname> använder du någon av de många "
+"överlagrade funktionerna <function>Glib::wrap()</function>. C-instansens "
+"referensräknare ökas inte, såvida du inte anger det valfria argumentet "
+"<parameter>take_copy</parameter> som <literal>true</literal>. Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:559
@@ -1356,6 +1516,10 @@ msgid ""
 "button-&gt;set_label(\"Now I speak C++ too!\");\n"
 "</code>"
 msgstr ""
+"<code>GtkButton* cbutton = get_a_button();\n"
+"Gtk::Button* button = Glib::wrap(cbutton);\n"
+"button-&gt;set_label(\"Now I speak C++ too!\");\n"
+"</code>"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:565
@@ -1363,12 +1527,15 @@ msgid ""
 "it's a widget or other class that inherits from "
 "<classname>Gtk::Object</classname>, and"
 msgstr ""
+"det är en widget eller en annan klass som ärver från "
+"<classname>Gtk::Object</classname>, och"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:566
 msgid ""
 "the C instance has a floating reference when the wrapper is created, and"
 msgstr ""
+"C-instansen har en flytande referens när bindningsobjektet skapas, och"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:567
@@ -1376,6 +1543,8 @@ msgid ""
 "<function>Gtk::manage()</function> has not been called on it (which includes"
 " if it was created with <function>Gtk::make_managed()</function>), or"
 msgstr ""
+"<function>Gtk::manage()</function> har inte anropats för den (vilket även "
+"gäller om den skapades med <function>Gtk::make_managed()</function>), eller"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:568
@@ -1383,6 +1552,8 @@ msgid ""
 "<function>Gtk::manage()</function> was called on it, but it was never added "
 "to a parent."
 msgstr ""
+"<function>Gtk::manage()</function> anropades för den, men den lades aldrig "
+"till i en överordnad widget."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:563
@@ -1393,6 +1564,11 @@ msgid ""
 "the <phrase role=\"nowrap\">C++</phrase> instance before you want the C "
 "instance to die."
 msgstr ""
+"<phrase role=\"nowrap\">C++</phrase>-instansen måste raderas uttryckligen om"
+" <_:itemizedlist-1/> <function>Glib::wrap()</function> binder samman C- och "
+"<phrase role=\"nowrap\">C++</phrase>-instanserna. Radera inte <phrase "
+"role=\"nowrap\">C++</phrase>-instansen förrän du vill att C-instansen ska "
+"förstöras."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:573
@@ -1402,11 +1578,15 @@ msgid ""
 "This includes all <function>Glib::wrap()</function> overloads that return a "
 "<classname>Glib::RefPtr</classname>."
 msgstr ""
+"I alla andra fall tas <phrase role=\"nowrap\">C++</phrase>-instansen bort "
+"automatiskt när den sista referensen till C-instansen släpps. Det gäller "
+"även alla överlagrade <function>Glib::wrap()</function>-funktioner som "
+"returnerar en <classname>Glib::RefPtr</classname>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:580
 msgid "Hello World in <application>gtkmm</application>"
-msgstr ""
+msgstr "Hello World med <application>gtkmm</application>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:582
@@ -1415,6 +1595,9 @@ msgid ""
 "ancient tradition of computer science, we now introduce Hello World, a la "
 "<application>gtkmm</application>:"
 msgstr ""
+"Nu har vi lärt oss tillräckligt för att titta på ett verkligt exempel. "
+"Enligt en gammal tradition inom datavetenskapen presenterar vi nu Hello "
+"World på <application>gtkmm</application>-vis:"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:587
@@ -1422,6 +1605,8 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/helloworld\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/helloworld\">Källkod</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:589
@@ -1429,11 +1614,13 @@ msgid ""
 "Try to compile and run it before going on. You should see something like "
 "this:"
 msgstr ""
+"Prova att kompilera och köra programmet innan du fortsätter. Du bör se något"
+" i den här stilen:"
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:594
 msgid "Hello World"
-msgstr ""
+msgstr "Hello World"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -1452,6 +1639,8 @@ msgid ""
 "Pretty thrilling, eh? Let's examine the code. First, the "
 "<classname>HelloWorld</classname> class:"
 msgstr ""
+"Ganska häftigt, eller hur? Vi tittar närmare på koden. Först klassen "
+"<classname>HelloWorld</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:605
@@ -1471,6 +1660,19 @@ msgid ""
 "  Gtk::Button m_button;\n"
 "};</code>"
 msgstr ""
+"<code>class HelloWorld : public Gtk::Window\n"
+"{\n"
+"public:\n"
+"  HelloWorld();\n"
+"  ~HelloWorld() override;\n"
+"\n"
+"protected:\n"
+"  //Signal handlers:\n"
+"  void on_button_clicked();\n"
+"\n"
+"  //Member widgets:\n"
+"  Gtk::Button m_button;\n"
+"};</code>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:619
@@ -1481,6 +1683,11 @@ msgid ""
 "constructor to do all of the initialization work for the window, including "
 "setting up the signals. Here it is, with the comments omitted:"
 msgstr ""
+"Klassen implementerar fönstret ”Hello World”. Den är härledd från "
+"<classname>Gtk::Window</classname> och har en enda "
+"<classname>Gtk::Button</classname> som medlemsvariabel. Vi använder "
+"konstruktorn för att initiera fönstret, bland annat genom att koppla "
+"signalerna. Här är konstruktorn utan kommentarer:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:628
@@ -1495,6 +1702,14 @@ msgid ""
 "  set_child(m_button);\n"
 "}</code>"
 msgstr ""
+"<code>HelloWorld::HelloWorld()\n"
+": m_button(\"Hello World\")\n"
+"{\n"
+"  m_button.set_margin(10);\n"
+"  m_button.signal_clicked().connect(sigc::mem_fun(*this,\n"
+"    &amp;HelloWorld::on_button_clicked));\n"
+"  set_child(m_button);\n"
+"}</code>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:637
@@ -1502,6 +1717,8 @@ msgid ""
 "Notice that we've used an initializer statement to give the "
 "<literal>m_button</literal> object the label \"Hello World\"."
 msgstr ""
+"Observera att vi använde en initieringssats för att ge objektet "
+"<literal>m_button</literal> etiketten ”Hello World”."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:642
@@ -1509,6 +1726,8 @@ msgid ""
 "Next we call the Button's <methodname>set_margin()</methodname> method. This"
 " sets the amount of space around the button."
 msgstr ""
+"Sedan anropar vi metoden <methodname>set_margin()</methodname> för knappen. "
+"Den anger hur mycket utrymme som ska finnas runt knappen."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:647
@@ -1517,6 +1736,9 @@ msgid ""
 "<literal>clicked</literal> signal. This prints our friendly greeting to "
 "<literal>stdout</literal>."
 msgstr ""
+"Därefter kopplar vi en signalhanterare till signalen "
+"<literal>clicked</literal> för <literal>m_button</literal>. Den skriver vår "
+"vänliga hälsning till <literal>stdout</literal>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:652
@@ -1525,6 +1747,9 @@ msgid ""
 " <literal>m_button</literal> in the Window. The "
 "<methodname>set_child()</methodname> method places the Widget in the Window."
 msgstr ""
+"Sedan använder vi fönstrets metod <methodname>set_child()</methodname> för "
+"att lägga in <literal>m_button</literal> i fönstret. Metoden "
+"<methodname>set_child()</methodname> placerar widgeten i fönstret."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:658
@@ -1532,6 +1757,8 @@ msgid ""
 "Now let's look at our program's <function>main()</function> function. Here "
 "it is, without comments:"
 msgstr ""
+"Nu tittar vi på funktionen <function>main()</function> i programmet. Här är "
+"den utan kommentarer:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:663
@@ -1543,6 +1770,11 @@ msgid ""
 "  return app-&gt;make_window_and_run&lt;HelloWorld&gt;(argc, argv);\n"
 "}</code>"
 msgstr ""
+"<code>int main(int argc, char* argv[])\n"
+"{\n"
+"  auto app = Gtk::Application::create(\"org.gtkmm.example\");\n"
+"  return app-&gt;make_window_and_run&lt;HelloWorld&gt;(argc, argv);\n"
+"}</code>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:669
@@ -1553,6 +1785,11 @@ msgid ""
 "<classname>Gtk::Application</classname>. Every "
 "<application>gtkmm</application> program must have one of these."
 msgstr ""
+"Först instansierar vi ett objekt av typen "
+"<classname>Gtk::Application</classname>, som lagras i en smartpekare av "
+"typen <classname>Glib::RefPtr</classname> och kallas <literal>app</literal>."
+" Alla program med <application>gtkmm</application> måste ha ett sådant "
+"objekt."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:674
@@ -1566,6 +1803,14 @@ msgid ""
 "will return, causing our <function>main()</function> function to return. The"
 " application will then finish."
 msgstr ""
+"Därefter anropar vi <methodname>make_window_and_run()</methodname>, som "
+"skapar ett objekt av klassen <classname>HelloWorld</classname>, visar "
+"fönstret och startar <application>gtkmm</application>s "
+"<emphasis>händelseloop</emphasis>. Under händelseloopen väntar "
+"<application>gtkmm</application> på åtgärder från användaren och reagerar på"
+" dem. När användaren stänger fönstret returnerar "
+"<methodname>make_window_and_run()</methodname>, vilket gör att funktionen "
+"<function>main()</function> returnerar. Programmet avslutas då."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:683
@@ -1573,11 +1818,13 @@ msgid ""
 "Like the simple example we showed earlier, this Hello World program does not"
 " use the command-line parameters."
 msgstr ""
+"Precis som det enkla exempel vi visade tidigare använder det här Hello "
+"World-programmet inte kommandoradsparametrarna."
 
 #. (itstool) path: chapter/title
 #: C/index-in.docbook:692
 msgid "Changes in <application>gtkmm</application> 3"
-msgstr ""
+msgstr "Ändringar i <application>gtkmm</application> 3"
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:694
