@@ -23,8 +23,8 @@ Den senaste fullständiga Lokalise API-inventeringen innehåller 77 997 nycklar.
 
 ## Kvarstående uppföljningar
 
-- Sex äldre nyckelvägar saknar aktuell Core-källa/runtime-referens; de är dokumenterade i batch 0326 `source-path-follow-ups.md`.
-- MQTT-källreferensbuggen för klimatets preset state-topic/value-template kvarstår från batch 0323; se dess `source-code-findings.md`.
+- **Återkontrollerat mot Core `f640abd4fedef6e75a0e3f86777f3cbaa909cc65`:** de sex historiska nyckelvägarna från batch 0326 har fortfarande ingen motsvarande aktiv text eller runtime-referens i `ezviz/strings.json`, `template/strings.json` eller `mqtt/strings.json`. De är historiska Lokalise-rader och räknas inte som aktuella Core-strängar förrän nyckel-/arkivhistorik styrker det.
+- **Återkontrollerat mot samma revision:** MQTT-klimatets `preset_mode_state_topic` och `preset_mode_value_template` refererar fortfarande till fläktinställningarnas beskrivningar (`homeassistant/components/mqtt/strings.json`, raderna 530–531). Detta är en upstream-källbugg, inte en översättningsändring; behålls som rapporterad uppföljning.
 - Lokalises `is_reviewed`-flagga kunde inte sättas för 324 granskade HA-poster: PUT gav 403 och GET bekräftade oförändrad text och `is_reviewed=false`. Kräver Reviewer/review permission.
 
 Fullständig Core-täckning är **inte klar**: ett LaMetric-mål saknar nyckel och 198 sparade mål sitter under felaktiga nyckelnamn. Kvarstående åtgärder kräver `Manage keys`; den obrutna livegranskningen fortsätter efter senaste positionen. Statusen skiljer nyöversatta strängar från återgranskade historiska intervall och anger inget ogrundat totalantal kvar.
