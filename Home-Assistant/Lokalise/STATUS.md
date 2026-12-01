@@ -1,8 +1,8 @@
 # Home Assistant Core Lokalise – löpande status
 
-Uppdaterad 2026-12-01. Granskningen fortsätter; Core är inte färdiggranskat. Senaste batch 0292 täckte positionerna 35 558–35 677: 120/120 rader granskades, 25 ändringar sparades i intervallet och en delad Teslemetry-ägare rättades retroaktivt. 35 referenser verifierades live; fyra äldre sökvägar mappades till en aktiv källa. Nästa position: **35 678**. Lokalise-indexet innehåller 77 927 nycklar; positionsmarkören är inte antalet återstående ogranskade nycklar.
+Uppdaterad 2026-12-01. Granskningen fortsätter; Core är inte färdiggranskat. Senaste batch 0296 täckte positionerna 36 038–36 157: 120/120 rader granskades och tre Miele-termer rättades/sparades/lästes tillbaka. 16 referenser verifierades live. Nästa position: **36 158**. Lokalise-indexet innehåller 77 969 nycklar; positionsmarkören är inte antalet återstående ogranskade nycklar.
 
-Rapporter ligger i `yeager/translations/Home-Assistant/Lokalise`. HA/MA-TMX-filer ligger direkt i roten av `yeager/swedish-tm`. [Senaste batchrapport](2026-12-01-reviewed-core-gap-0292-position-35558-35677/report.md), [radtabell](2026-12-01-reviewed-core-gap-0292-position-35558-35677/rows.md), [samlad Core-status](CORE-REVIEW-STATUS.md).
+Rapporter ligger i `yeager/translations/Home-Assistant/Lokalise`. HA/MA-TMX-filer ligger direkt i roten av `yeager/swedish-tm`. [Senaste batchrapport](2026-12-01-reviewed-core-gap-0296-position-36038-36157/report.md), [radtabell](2026-12-01-reviewed-core-gap-0292-position-35558-35677/rows.md), [samlad Core-status](CORE-REVIEW-STATUS.md).
 
 # Home Assistant Core Lokalise – löpande status
 
