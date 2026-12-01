@@ -25,3 +25,5 @@ Kökontroll: `libgedit-gtksourceview/main/po` låg felaktigt kvar som lokal köp
 | NetworkManager-libreswan | main | po | 14 korrigerade | Uppladdad 11:15 UTC med ”Granskad och klar” (åtgärd 1582950); sammanslagen PO verifierad 119/0/0 och matchar granskningen. |
 
 | gnome-tweaks | master | po | 15 korrigerade | Uppladdad 11:25 UTC med ”Granskad och klar” (åtgärd 1582955); sammanslagen PO verifierad 126/0/0 och matchar granskningen. |
+
+| iagno | main | po | 8 korrigerade | Uppladdad 11:35 UTC med ”Granskad och klar” (åtgärd 1582959); sammanslagen PO verifierad 138/0/0 och matchar granskningen. |
