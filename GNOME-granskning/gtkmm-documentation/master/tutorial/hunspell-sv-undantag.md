@@ -52,3 +52,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `AdwCarousel`, `ColumnView`, `GridView`, `ListView`: libadwaita-/GTK-klassnamn.
 - `libadwaita`: namn på C-bibliotek.
 - `sidtypen`: korrekt svensk sammansättning för typen av sida; falskt positivt i ordlistan.
+
+## Batch 016
+
+- `ColumnView`, `FilterListModel`, `GridView`, `ListView`, `SortListModel`: GTK-klassnamn som behålls oförändrade.
+- `vywidgetar`: begriplig svensk sammansättning för widgetar som visar en vy.
