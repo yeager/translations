@@ -2055,3 +2055,8 @@ Samtliga 120 aktiva poster i batch 0260 markerades i Lokalise som verifierade (`
 ## 2026-12-01 – batch 0261 (position 31 838–31 957)
 
 120/120 poster jämförda med live-Lokalise, Core-källa och historik: 79 direkta aktiva källmatchningar, 9 referenser (9/9 matchar 4 liveägare) samt 32 tidigare rapporterade nycklar utan aktiv källnod. Alla tidigare radgranskade; 29 ändrade svenska mål regranskades. Nya översättningsrättelser: 0. De 88 aktiva måltexterna markerades som verifierade (`is_unverified=false`) och API-lästes tillbaka; 32 källsaknade lämnades omarkerade och utanför TMX. Tomma/plural/platshållarmismatchar: 0. svlang 5/5 stickprov 10/10; Hunspell flaggor manuellt bedömda. TMX {len(units)} enheter, 0 duplicerade ID:n, SHA-256 `{h}`. Nästa råindexposition: **31958**. Rapport och spår i `Home-Assistant/Lokalise`; enbart TMX till `yeager/swedish-tm`.
+
+
+## 2026-12-01 – batch 0262 (position 31 958–32 077)
+
+120/120 poster granskade mot live-Lokalise, Core-källa och historik: 106 direkta aktiva källmatchningar och 14 referenser, inga källsaknade. Alla tidigare granskade; 37 ändrade svenska mål regranskades. Tre Synology DSM-alias rättades till sina ägartexter och API-verifierades. Alla 14 referenser matchar liveägare. Alla 120 aktiva mål verifierades i Lokalise (`is_unverified=false`) med API-readback. Tomma/plural/platshållarmismatchar: 0. svlang 5/5 etiketter 10/10 plus passiv men korrekt UI-mening manuellt bedömd; Hunspell flaggor endast namn/platshållarfragment. TMX 64256 enheter, 0 duplicerade ID:n, SHA-256 `22243a96307071efc093af97ed78a3327b20236c0999d48d7b48b132df47dcb1`. Nästa råindexposition: **32078**. Rapport och spår i `Home-Assistant/Lokalise`; enbart TMX till `yeager/swedish-tm`.
