@@ -205,3 +205,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 ## Batch 034 — l10n-lint
 
 0 fel, 0 varningar. Kontroll kördes utan `--gtk`. Egen kontroll bekräftade oförändrad DocBook-markup, URL:er och skyddad kod/bildmetadata.
+
+## Batch 035 — 2026-12-01
+
+- **fildeskriptorn**: korrekt böjd form av den tekniska termen *fildeskriptor*.
+- `Glib`, `gtkmm`, `Glib::IOCondition`, `IO_IN`, `IO_OUT`, `IO_PRI`, `IO_ERR`, `IO_HUP`, `ERR`, `HUP`, `IO`, `OUT` och `PRI`: bibliotek, API-typer och villkorskonstanter; bevaras exakt.
+- `sigc`, `connection`, `disconnect`, `condition`, `fun` och `ptr`: API-namn, parameteridentifierare och kodfragment; bevaras exakt.
+- `echo`, `Hello`, `Q` och `testfifo`: kommandon, argument och filnamn i terminalexemplet; bevaras exakt.
+- `Unix-uttag`: fackterm i sammanhanget Unix-socket; teknisk svensk sammansättning.
