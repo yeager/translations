@@ -24,3 +24,7 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - **Tillkom i batch 008:** C++-/gtkmm-identifierare och exempelkod (`Gtk::CheckButton`, `Gtk::Button`, `Gtk::ToggleButton`, `Gtk::Image`, `Gtk::make_managed`, `set_group`, `mnemonic`, `pButton`, `rb1`, `rb2`, `rb3`), händelsesignalnamn (`clicked`, `toggled`), API-länkfragment och acceleratorundstrecket i kodexemplet. Se `batches/hunspell-unknown-batch-008.txt`.
 
 - **Tillkom i batch 009:** GTK-klassnamn och identifierare (`Gtk::Scale`, `Gtk::Range`, `Gtk::Scrollbar`, `Gtk::Adjustment`, `Gtk::Entry`, `Gtk::Viewport`, `Gtk::ScrolledWindow`, `Gtk::Label`, `get_adjustment`, `set_draw_value`, `set_digits`, `set_value_pos`, `set_justify`, `set_wrap`, `set_markup`, `m_Label_Normal`), API-termen Pango Markup och svenska fackord `intervallwidget`, `rullningslist`, `skjutreglage`, `spår`, `lodrät`, `vågrät`. Se `batches/hunspell-unknown-batch-009.txt`.
+## Batch 010
+
+- `Entry`: gtkmm-klassnamn som förekommer utanför markup i källtexten; behålls som teknisk identifierare.
+- `återanropsfunktion`: korrekt svensk sammansättning för callback-funktion i denna beskrivning; Hunspell markerar den men termen är begriplig och konsekvent.

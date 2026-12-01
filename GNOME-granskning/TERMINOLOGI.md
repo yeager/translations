@@ -1125,6 +1125,9 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Engelska | Rekommenderad svenska | Anmärkning |
 |---|---|---|
 | C++ wrapper (gtkmm) | C++-bindningar | Beskriv bibliotekets C++-gränssnitt till GTK; använd inte *omslag*. |
+| entry (text input widget) | inmatningsfält | Gtk::Entry-fältets funktion och dokumentationsrubrik; API-klassen `Entry` behålls oförändrad. |
+| entry completion | komplettering av inmatningsfält | Automatisk kompletteringsfunktion i ett inmatningsfält. |
+| callback slot | återanropsfunktion | Används för gtkmm:s callback-parameter; klass- och metodnamn förblir oförändrade. |
 | widget | widget | Plural: *widgetar*. |
 | type-safe | typsäker | *More type-safe* → *mer typsäkert*. |
 | inheritance | arv | Objektorienterad programmering. |

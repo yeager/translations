@@ -14,7 +14,8 @@
 - Batch 007: ytterligare 32 poster granskade (gtkmm 4.0/4.10, API-portering och knappsorter).
 - Batch 008: ytterligare 32 poster granskade (kryssrutor, alternativknappar och knappfunktioner).
 - Batch 009: ytterligare 32 poster granskade (intervallwidgetar, rullningslister, skjutreglage och etiketter).
-- Totalt: 286 översatta poster, 0 fuzzy och 2 017 oöversatta poster kvar enligt den sparade POT-filen. Inga strängar har skickats till GNOME.
+- Batch 010: ytterligare 32 användarsynliga poster granskade (inmatningsfält, komplettering, ikoner och förloppsindikator).
+- Totalt: 318 översatta poster, 0 fuzzy och 1 985 oöversatta poster kvar enligt den sparade POT-filen. Inga strängar har skickats till GNOME.
 - Batchkontroller: `l10n-lint --language sv` utan `--gtk` visar 0 fel/0 varningar för batch 002–009; anpassade jämförelser av DocBook-taggar, URL:er, kod, kommandon och tekniska element passerar; `hunspell -d sv_SE -l` körd. Okända markeringar och fackord dokumenteras i `batches/hunspell-unknown-batch-002.txt` och `hunspell-sv-undantag.md`.
 - Senaste POT och källkontext hämtades en gång; källrevision `b89295e22598db8697d1aa22dd528a103d956c9b`.
 - PO-filen är inte färdig. Slutlig filkontroll med `msgfmt --check` görs först när hela katalogen är klar.
