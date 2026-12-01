@@ -160,7 +160,7 @@ De här nycklarna finns i Lokalise, men inte som exakta strängar i Core-revisio
 ## TMX och placering
 
 - Manifest: 114 poster, 5 med historisk källstatus. 8 nya tuid och 1 befintligt EN/SV-par ändrat; resterande befintliga målenheter uppdaterades med spårbar verifieringsmetadata.
-- HA- och MA-TMX-filer har flyttats till `swedish-tm/`-roten; ingen TMX finns längre i egna Home Assistant- eller Music Assistant-mappar. Rapporter finns endast i `yeager/translations`.
+- HA- och MA-TMX-filer har flyttats till `swedish-tm/`-roten; ingen TMX finns längre i egna Home Assistant- eller Music Assistant-mappar. Rapporter finns endast i `yeager/translations`. Ändringen sparades i `swedish-tm/main` (`29caad9a`); Hunspell-SV-uppdateringen är pushad till `hunspell-sv/main` (`768a2de`).
 - Det enda ändrade befintliga språkparet var `component::nut::config::step::reconfigure_ups::data::alias`: TM hade `NUT-serverns UPS-namn`, medan live-Lokalise hade `UPS-namn på NUT-servern`; TM skrevs över med den aktuellt verifierade Lokalise-texten.
 - Inga ändringar från andra TMX-enheter hittades jämfört med baslinjen. TMX-par, Lokalise-ID, full nyckel och XML validerades.
 
