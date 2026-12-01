@@ -2060,3 +2060,8 @@ Samtliga 120 aktiva poster i batch 0260 markerades i Lokalise som verifierade (`
 ## 2026-12-01 – batch 0262 (position 31 958–32 077)
 
 120/120 poster granskade mot live-Lokalise, Core-källa och historik: 106 direkta aktiva källmatchningar och 14 referenser, inga källsaknade. Alla tidigare granskade; 37 ändrade svenska mål regranskades. Tre Synology DSM-alias rättades till sina ägartexter och API-verifierades. Alla 14 referenser matchar liveägare. Alla 120 aktiva mål verifierades i Lokalise (`is_unverified=false`) med API-readback. Tomma/plural/platshållarmismatchar: 0. svlang 5/5 etiketter 10/10 plus passiv men korrekt UI-mening manuellt bedömd; Hunspell flaggor endast namn/platshållarfragment. TMX 64256 enheter, 0 duplicerade ID:n, SHA-256 `22243a96307071efc093af97ed78a3327b20236c0999d48d7b48b132df47dcb1`. Nästa råindexposition: **32078**. Rapport och spår i `Home-Assistant/Lokalise`; enbart TMX till `yeager/swedish-tm`.
+
+
+## 2026-12-01 – batch 0263 (position 32 078–32 197)
+
+120/120 poster granskade mot live-Lokalise, Core-källa och historik: 29 direkta källmatchningar och 91 referenser; alla 91 referensalias matchar liveägare efter korrigering av ett Home Connect-alias (`Behållare för bönor` → `Bönbehållare`). Tio ändrade svenska mål regranskades. Alla 120 aktiva mål verifierades i Lokalise (`is_unverified=false`) med API-readback. Källsaknade/tomma/plural/platshållarmismatchar: 0. svlang 5/5 etiketter 10/10; Hunspell flaggade bara produktnamn och platshållare. TMX 64256 enheter, 0 duplicerade ID:n, SHA-256 `de8dc32b6851dcf555093a617fea46cd389bc13a6f64c84f6a750bce2c379619`. Nästa råindexposition: **32198**. Rapport och spår i `Home-Assistant/Lokalise`; enbart TMX till `yeager/swedish-tm`.
