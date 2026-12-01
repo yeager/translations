@@ -16906,6 +16906,23 @@ msgid ""
 " or calls to any <classname>sigc::connection</classname> object relating to "
 "such a connection."
 msgstr ""
+"Det beror bland annat på att en klass som ärver från "
+"<classname>sigc::trackable</classname> via detta arv får ett "
+"<classname>std::list</classname>-objekt som håller reda på de slotar som "
+"skapas genom anrop till <function>sigc::mem_fun()</function> för klassens "
+"icke-statiska metoder. Mer specifikt innehåller listan återanrop som gör de "
+"anslutna slotarna ogiltiga när objektet förstörs. Varje "
+"<classname>sigc::slot</classname>-objekt håller också, via "
+"<classname>sigc::slot_rep</classname>, ett eget "
+"<classname>sigc::trackable</classname>-objekt. Det håller reda på de "
+"<classname>sigc::connection</classname>-objekt som sloten behöver meddela "
+"när den förstörs. Slotobjektet har dessutom en funktion som avregistrerar "
+"det från alla <classname>sigc::trackable</classname>-objekt när anslutningen"
+" kopplas från eller objektet förstörs. Även "
+"<classname>sigc::signal</classname>-objekt håller listor över slotar. "
+"Listorna uppdateras när signalens <methodname>connect()</methodname>-metod "
+"anropas eller när ett <classname>sigc::connection</classname>-objekt som hör"
+" till anslutningen används."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7859
@@ -16918,11 +16935,17 @@ msgid ""
 " when using <application>libsigc++</application> are protected by a mutex or"
 " other means of synchronization. <_:footnote-1/>"
 msgstr ""
+"Var försiktig när du skriver program med <application>gtkmm</application> "
+"som använder flera trådar. <application>libsigc++</application>, och i "
+"synnerhet <classname>sigc::trackable</classname>, är inte trådsäkra. De "
+"komplexa förlopp som sker bakom kulisserna när "
+"<application>libsigc++</application> används skyddas nämligen inte med en "
+"mutex eller någon annan synkronisering. <_:footnote-1/>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7892
 msgid "The rules"
-msgstr ""
+msgstr "Reglerna"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7894
@@ -16933,6 +16956,11 @@ msgid ""
 "from <classname>sigc::trackable</classname>, because the effects are "
 "unintuitive (see particularly points 4 and 5 below)."
 msgstr ""
+"När du skriver flertrådade program med <application>gtkmm</application> "
+"behöver du följa ett antal regler. De anges nedan. Var särskilt försiktig "
+"när du härleder klasser från <classname>sigc::trackable</classname>, "
+"eftersom följderna kan vara svåra att förutse (se i synnerhet punkt 4 och 5 "
+"nedan)."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7905
@@ -16941,6 +16969,9 @@ msgid ""
 "<application>gtkmm</application> functions from worker threads (this is "
 "dealt with in more detail in the next section)."
 msgstr ""
+"Använd <classname>Glib::Dispatcher</classname> för att anropa "
+"<application>gtkmm</application>-funktioner från arbetstrådar. Detta "
+"beskrivs närmare i nästa avsnitt."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7913
@@ -16957,6 +16988,17 @@ msgid ""
 "referenced by slots connected to the signal object should only be destroyed "
 "in that thread."
 msgstr ""
+"Betrakta ett <classname>sigc::signal</classname>-objekt som ägt av tråden "
+"som skapade det. Endast den tråden ska ansluta ett "
+"<classname>sigc::slot</classname>-objekt till signalobjektet. Endast samma "
+"tråd ska anropa <methodname>emit()</methodname> eller "
+"<methodname>operator()()</methodname> på signalen, eller göra anslutna "
+"<classname>sigc::slot</classname>-objekt ogiltiga. Det innebär bland annat "
+"att signalobjekt från en <application>gtkmm</application>-widget bara ska "
+"användas i det grafiska huvudgränssnittets tråd. Objekt som ärver från "
+"<classname>sigc::trackable</classname> och vars icke-statiska metoder "
+"används av slotar anslutna till signalobjektet ska också förstöras i den "
+"tråden."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7929
@@ -16966,6 +17008,10 @@ msgid ""
 "<classname>sigc::connection</classname> object was called. Only that thread "
 "should call <classname>sigc::connection</classname> methods on the object."
 msgstr ""
+"Betrakta varje <classname>sigc::connection</classname>-objekt som ägt av "
+"tråden där metoden som returnerade ett "
+"<classname>sigc::connection</classname>-objekt anropades. Endast den tråden "
+"ska anropa metoder på <classname>sigc::connection</classname>-objektet."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7939
@@ -16976,6 +17022,11 @@ msgid ""
 "to another thread, nor destroyed by a different thread than the one which "
 "created it."
 msgstr ""
+"Kopiera aldrig ett <classname>sigc::slot</classname>-objekt till en annan "
+"tråd om det skapades med <function>sigc::mem_fun()</function> och hänvisar "
+"till en metod i en klass som ärver från "
+"<classname>sigc::trackable</classname>. Förstör inte heller ett sådant "
+"objekt i någon annan tråd än den där det skapades."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7949
@@ -16990,6 +17041,13 @@ msgid ""
 "nulling those slots by disconnecting them or destroying the trackable "
 "object."
 msgstr ""
+"Om ett klassobjekt ärver från <classname>sigc::trackable</classname> ska "
+"bara en tråd skapa <classname>sigc::slot</classname>-objekt för någon av "
+"klassens icke-statiska metoder med <function>sigc::mem_fun()</function>. "
+"Tråden som först skapar en sådan slot ska betraktas som ägare till objektet "
+"när fler slotar skapas för <emphasis>någon</emphasis> av dess icke-statiska "
+"metoder med den funktionen, eller när slotarna görs ogiltiga genom att de "
+"kopplas från eller genom att det spårbara objektet förstörs."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7963
@@ -17005,6 +17063,16 @@ msgid ""
 "loop, or manipulate any <classname>sigc::connection</classname> object "
 "returned by them."
 msgstr ""
+"Även om <application>glib</application> i sig är trådsäkert är C++-omslagen "
+"i <application>glibmm</application> som använder "
+"<application>libsigc++</application> inte trådsäkra. Därför ska till exempel"
+" bara tråden där en huvudloop körs anropa "
+"<methodname>Glib::SignalIdle::connect()</methodname>, "
+"<methodname>Glib::SignalIO::connect()</methodname>, "
+"<methodname>Glib::SignalTimeout::connect()</methodname> eller "
+"<methodname>Glib::SignalTimeout::connect_seconds</methodname> för den "
+"huvudloopen. Endast den tråden ska också hantera "
+"<classname>sigc::connection</classname>-objekt som dessa metoder returnerar."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7975
@@ -17017,6 +17085,13 @@ msgid ""
 "<function>sigc::mem_fun()</function> which represents a method of a class "
 "deriving from <classname>sigc::trackable</classname>."
 msgstr ""
+"Varianterna connect*_once(), "
+"<methodname>Glib::SignalIdle::connect_once()</methodname>, "
+"<methodname>Glib::SignalTimeout::connect_once()</methodname> och "
+"<methodname>Glib::SignalTimeout::connect_seconds_once()</methodname> är "
+"trådsäkra om sloten inte skapats med ett anrop till "
+"<function>sigc::mem_fun()</function> som hänvisar till en metod i en klass "
+"som ärver från <classname>sigc::trackable</classname>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7993

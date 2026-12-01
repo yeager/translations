@@ -259,3 +259,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `CSS`, `Cascading Style Sheets`, `gtk`, `GType`, `Gtk::Widget::set_name()`, `Gtk::Widget::add_class_name()`, `Gtk::CssProvider::load_from_*()`, `Gtk::StyleProvider::add_provider_for_display()`, `Gtk::StyleContext::add_provider_for_display()`, `gtkmm`, `GTK`: produkt-/API-namn, tekniska förkortningar och exakta metodnamn.
 - `CSS-nodnamn`, `CSS-nodnamnet`, `-konstruktor`: svenska tekniska sammansättningar; Hunspell delar ibland upp bindestrecksformer.
+
+## Batch 045 — 2026-12-01
+
+- `sigc::trackable`, `std::list`, `sigc::mem_fun()`, `sigc::slot`, `sigc::connection`, `sigc::signal`, `Glib::Dispatcher`, `Glib::SignalIdle::connect()`, `Glib::SignalIO::connect()`, `Glib::SignalTimeout::connect()`, `glib`, `glibmm`, `gtkmm`, `libsigc++`, `C++`, `mutex`, `mainloop`: bibliotek, typer, funktioner, lånade tekniska termer och exakta API-namn.
+- **slotar**, **slotobjekt**, **signalobjekt**, **arbetstrådar**, **huvudloop**, **trådsäkra**, **-objekt**: svenska böjningar/sammansättningar som Hunspell delar vid symbolgränser.
