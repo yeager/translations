@@ -269,3 +269,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `Glib::Dispatcher`, `Glib::MainContext`, `sigc::signal<void()>`, `sigc::connection`, `ExampleWorker`, `std::mutex`, `g++`, `-pthread`, `dependency('threads')`, `meson`, `gtkmm`, `glibmm`, `emit()`, `connect()`, `void`: produkt-/API-namn, kompilatorflaggor, byggsystem, metodnamn och exakta kodidentifierare.
 - **GLib-huvudloop**, **flertrådat**, **-objekt**, **-objektet**, **-objekten**, **-funktioner**, **konstruktor**: korrekta tekniska sammansättningar och ord som saknas i Hunspell-ordlistan.
+
+## Batch 047 — 2026-12-01
+
+- `Meson`, `build.ninja`, `Window`, `Gtk::Application::make_window_and_run()`, `Gtk::Window::close()`, `Gtk::Window::on_close_request()`, `Gtk::make_managed()`, `Gtk::Box::append()`, `Gtk::Widget::set_visible()`, `sigc::signal`, `libsigc++`, `gtkmm`, `new`, `C++`, `dependency('threads')`: produktnamn, API-/kodidentifierare, funktioner och byggsystem.
+- **kodstil**, **standardkonstruktor**, **flertrådat**, **underklasser**, **anroparen**, **-widget**, **-filer**: svenska tekniska ord/sammansättningar; Hunspell delar ibland upp bindestrecksformer.

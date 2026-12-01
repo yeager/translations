@@ -22,7 +22,7 @@
 - Batch 031: 37 poster om urklippsexempel och utskrifts-API:t; 34 nya svenska översättningar och 3 oförändrade bild-/klassreferenser.
 - Batch 032: 37 poster om utskriftsdialogen och nyligen använda dokument; 31 nya svenska översättningar och 6 oförändrade bild-, kod- och klassposter.
 - Batch 033: 37 poster om listan över senaste filer, FileChooser/FileDialog, filfilter och tangentbordshändelser; 34 nya svenska översättningar och 3 oförändrade kod-/bildreferenser.
-- Totalt: 1 395 svenska översättningar, 0 fuzzy och 908 tomma poster av 2 303 enligt senaste POT. Ytterligare 14 poster (kod, API, bild- och länkreferenser) har granskats och behållits oförändrade. 1 398 unika poster har granskats; 905 återstår. Ingen fil har skickats till GNOME.
+- Totalt: 1 410 svenska översättningar, 0 fuzzy och 893 tomma poster av 2 303 enligt senaste POT. Ytterligare 14 poster (kod, API, bild- och länkreferenser) har granskats och behållits oförändrade. 1 413 unika poster har granskats; 890 återstår. Ingen fil har skickats till GNOME.
 - Oöversatta poster omfattar 75 bildreferenser, 177 kodexempel och 927 rubriker, länketiketter och löptext. Av ursprungligen 51 kodexempel med kommentarer har 40 fått kommentarerna översatta; 11 återstår att bedöma.
 - Batch 028: `l10n-lint --language sv` utan `--gtk`: 0 fel och 0 varningar. Egen kontroll av DocBook-taggar i ordning, attribut, API-namn, länkar och skyddade identifierare: 0 avvikelser. Hunspell-ord som är namn eller korrekta facktermer/sammansättningar dokumenterade i batchens rålista och undantag. Batch 027 hade 0 lintfel/varningar.
 - Batch 026: 0 lintfel/varningar och 4 informationsnotiser. Batch 025: 0 lintfel, en dokumenterad falsk varning om branch-ID:t `gtkmm-4-0` och en informationsnotis. Batch 024: 0 lintfel/varningar och 5 informationsnotiser. Batch 023: 0 lintfel/varningar och 4 informationsnotiser. Batch 022: 0 lintfel/varningar och 3 informationsnotiser. Batch 021: 0 lintfel och 43 dokumenterade varningar; koden utanför kommentarer jämfördes och var oförändrad. Batch 002–033 har körts genom `hunspell -d sv_SE -l`; undantag finns i `hunspell-sv-undantag.md` och rålistor per batch.
@@ -50,3 +50,5 @@
 - Batch 045: 11 poster om trådsäkerhet, sigc::signal, slotar och trådar. 916 unika poster återstår att granska. Batchlint 0 fel/0 varningar; DocBook-taggar och API-namn godkända. Hunspell-undantag dokumenterade.
 
 - Batch 046: 11 poster om Glib::Dispatcher och flertrådsexemplet; 10 svenska översättningar och en oförändrad bildreferens. 905 unika poster återstår att granska. Batchlint 0 fel/0 varningar; DocBook-taggar, API-namn och länkar godkända. Hunspell-undantag dokumenterade.
+
+- Batch 047: 15 poster om Meson, signaler, programlivslängd och widgetar; 15 svenska översättningar. 890 unika poster återstår att granska. Batchlint 0 fel och 1 dokumenterad punktvarning om kolon i källans smiley `:)`; DocBook-taggar, API-namn och länkar godkända. Hunspell-undantag dokumenterade.
