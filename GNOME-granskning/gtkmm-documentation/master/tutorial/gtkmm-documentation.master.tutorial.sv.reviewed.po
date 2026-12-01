@@ -8415,11 +8415,13 @@ msgid ""
 "documentation/tree/master/examples/book/combobox/entry_complex\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/combobox/entry_complex\">Källkod</link>"
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:3710
 msgid "ComboBoxText with Entry"
-msgstr ""
+msgstr "ComboBoxText med inmatningsfält"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -8440,12 +8442,14 @@ msgid ""
 "documentation/tree/master/examples/book/combobox/entry_text\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/combobox/entry_text\">Källkod</link>"
 
 #. (itstool) path: chapter/title
 #. (itstool) path: figure/title
 #: C/index-in.docbook:3724 C/index-in.docbook:3949
 msgid "TextView"
-msgstr ""
+msgstr "TextView"
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:3726
@@ -8455,11 +8459,15 @@ msgid ""
 "it has a model/view design. In this case the "
 "<classname>TextBuffer</classname> is the model."
 msgstr ""
+"Widgeten <classname>TextView</classname> kan användas för att visa och "
+"redigera stora mängder formaterad text. Precis som "
+"<classname>TreeView</classname> har den en modell/vy-design. Här är "
+"<classname>TextBuffer</classname> modellen."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:3734
 msgid "The Buffer"
-msgstr ""
+msgstr "Bufferten"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3736
@@ -8474,6 +8482,16 @@ msgid ""
 "<classname>Gtk::TextBuffer</classname>s and choose to display each one at "
 "different times in the same <classname>Gtk::TextView</classname> widget."
 msgstr ""
+"<classname>Gtk::TextBuffer</classname> är en modell som innehåller data för "
+"<classname>Gtk::TextView</classname>, ungefär som "
+"<classname>Gtk::TreeModel</classname> används av "
+"<classname>Gtk::TreeView</classname>. Då kan två eller fler widgetar av "
+"typen <classname>Gtk::TextView</classname> dela samma "
+"<classname>TextBuffer</classname> och visa buffertens innehåll på olika "
+"sätt. Du kan också behålla flera "
+"<classname>Gtk::TextBuffer</classname>-objekt och välja att visa vart och "
+"ett vid olika tillfällen i samma widget av typen "
+"<classname>Gtk::TextView</classname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3746
@@ -8482,6 +8500,9 @@ msgid ""
 "<classname>TextBuffer</classname>, which you can access via the "
 "<methodname>get_buffer()</methodname> method."
 msgstr ""
+"Widgeten <classname>TextView</classname> skapar en egen standardbuffert av "
+"typen <classname>TextBuffer</classname>, som du når via metoden "
+"<methodname>get_buffer()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3752
@@ -8489,11 +8510,13 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TextBuffer.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TextBuffer.html\">Referens</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:3755
 msgid "Iterators"
-msgstr ""
+msgstr "Iteratorer"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3757
@@ -8506,6 +8529,13 @@ msgid ""
 "used to preserve positions across buffer modifications. To preserve a "
 "position, use <classname>Gtk::TextBuffer::Mark</classname>."
 msgstr ""
+"En <classname>Gtk::TextBuffer::iterator</classname> och en "
+"<classname>Gtk::TextBuffer::const_iterator</classname> anger en position "
+"mellan två tecken i textbufferten. Om bufferten ändras på ett sätt som "
+"påverkar antalet tecken blir alla befintliga iteratorer ogiltiga. Därför kan"
+" iteratorer inte användas för att bevara positioner när bufferten ändras. "
+"Använd <classname>Gtk::TextBuffer::Mark</classname> för att bevara en "
+"position."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3764
@@ -8513,16 +8543,18 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TextIter.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TextIter.html\">Referens</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:3768
 msgid "Tags and Formatting"
-msgstr ""
+msgstr "Taggar och formatering"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:3771
 msgid "Tags"
-msgstr ""
+msgstr "Taggar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3773
@@ -8532,6 +8564,9 @@ msgid ""
 "tag to the region of text. For instance, to define the tag and its "
 "properties:"
 msgstr ""
+"För att ge text i bufferten en viss formatering skapar du en tagg som "
+"innehåller formateringsinställningarna och tillämpar den sedan på "
+"textområdet. Så här definierar du till exempel taggen och dess egenskaper:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3776
@@ -8547,11 +8582,13 @@ msgid ""
 "You can specify a name for the <classname>Tag</classname> when using the "
 "<methodname>create()</methodname> method, but it is not necessary."
 msgstr ""
+"Du kan ange ett namn för en <classname>Tag</classname> när du använder "
+"metoden <methodname>create()</methodname>, men det är inte nödvändigt."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3783
 msgid "The <classname>Tag</classname> class has many other properties."
-msgstr ""
+msgstr "Klassen <classname>Tag</classname> har många andra egenskaper."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3787
@@ -8559,11 +8596,13 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TextTag.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TextTag.html\">Referens</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:3792
 msgid "TagTable"
-msgstr ""
+msgstr "TagTable"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3794
@@ -8575,6 +8614,13 @@ msgid ""
 "<classname>TagTable</classname>. When you create <classname>Tag</classname>s"
 " you should add them to the <classname>TagTable</classname>. For instance:"
 msgstr ""
+"Varje <classname>Gtk::TextBuffer</classname> använder en "
+"<classname>Gtk::TextBuffer::TagTable</classname>, som innehåller buffertens "
+"<classname>Tag</classname>-objekt. Två eller fler "
+"<classname>TextBuffer</classname>-objekt kan dela samma "
+"<classname>TagTable</classname>. När du skapar "
+"<classname>Tag</classname>-objekt bör du lägga till dem i "
+"<classname>TagTable</classname>. Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3802
@@ -8599,6 +8645,10 @@ msgid ""
 "modify, the <classname>TextBuffer</classname>'s default "
 "<classname>TagTable</classname> instead of creating one explicitly."
 msgstr ""
+"Du kan också använda metoden <methodname>get_tag_table()</methodname> för "
+"att hämta och vid behov ändra <classname>TextBuffer</classname>-objektets "
+"standardtabell <classname>TagTable</classname>, i stället för att skapa en "
+"uttryckligen."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3814
@@ -8606,11 +8656,13 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TextTagTable.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TextTagTable.html\">Referens</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:3819
 msgid "Applying Tags"
-msgstr ""
+msgstr "Tillämpa taggar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3821
@@ -8621,6 +8673,11 @@ msgid ""
 " that formatting. You define the start and end of the range of text by "
 "specifying <classname>Gtk::TextBuffer::iterator</classname>s. For instance:"
 msgstr ""
+"Om du har skapat en <classname>Tag</classname> och lagt till den i "
+"<classname>TagTable</classname> kan du tillämpa taggen på en del av "
+"<classname>TextBuffer</classname> så att texten visas med den formateringen."
+" Ange början och slutet på textområdet med objekt av typen "
+"<classname>Gtk::TextBuffer::iterator</classname>. Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3828
@@ -8633,7 +8690,7 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:3829
 msgid "Or you could specify the tag when first inserting the text:"
-msgstr ""
+msgstr "Du kan också ange taggen när du först infogar texten:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3832
@@ -8652,11 +8709,17 @@ msgid ""
 " might specify different values for the same properties, but you can resolve"
 " these conflicts by using <methodname>Tag::set_priority()</methodname>."
 msgstr ""
+"Du kan tillämpa mer än en <classname>Tag</classname> på samma text genom att"
+" anropa <methodname>apply_tag()</methodname> flera gånger eller använda "
+"<methodname>insert_with_tags()</methodname>. "
+"<classname>Tag</classname>-objekten kan ange olika värden för samma "
+"egenskaper. Du kan lösa sådana konflikter med metoden "
+"<methodname>Tag::set_priority()</methodname>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:3846
 msgid "Marks"
-msgstr ""
+msgstr "Markörer"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3848
@@ -8666,6 +8729,10 @@ msgid ""
 "<classname>Gtk::TextBuffer::Mark</classname> to remember a position in these"
 " situations. For instance,"
 msgstr ""
+"Iteratorer för <classname>TextBuffer</classname> blir vanligtvis ogiltiga "
+"när texten ändras, men i sådana situationer kan du använda en "
+"<classname>Gtk::TextBuffer::Mark</classname> för att spara en position. Till"
+" exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3853
@@ -8679,6 +8746,9 @@ msgid ""
 "You can then use the <methodname>get_iter()</methodname> method later to "
 "create an iterator for the <classname>Mark</classname>'s new position."
 msgstr ""
+"Du kan sedan använda metoden <methodname>get_iter()</methodname> för att "
+"skapa en iterator vid den nya positionen för "
+"<classname>Mark</classname>-objektet."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3860
@@ -8689,6 +8759,11 @@ msgid ""
 "<methodname>get_insert()</methodname> and "
 "<methodname>get_selection_bound()</methodname> methods."
 msgstr ""
+"Det finns två inbyggda objekt av typen <classname>Mark</classname>: "
+"<literal>insert</literal> och <literal>selection_bound</literal>, som du når"
+" via metoderna i <classname>TextBuffer</classname>-klassen: "
+"<methodname>get_insert()</methodname> och "
+"<methodname>get_selection_bound()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3867
@@ -8696,6 +8771,8 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TextMark.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TextMark.html\">Referens</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3874
@@ -8705,6 +8782,10 @@ msgid ""
 "<classname>TextView</classname>s can share the same "
 "<classname>TextBuffer</classname>."
 msgstr ""
+"Som nämnts ovan har varje <classname>TextView</classname> en "
+"<classname>TextBuffer</classname>, och en eller flera widgetar av typen "
+"<classname>TextView</classname> kan dela samma "
+"<classname>TextBuffer</classname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3881
@@ -8714,6 +8795,10 @@ msgid ""
 "<classname>ScrolledWindow</classname> to allow the user to see and move "
 "around the whole text area with scrollbars."
 msgstr ""
+"Precis som med <classname>TreeView</classname> bör du antagligen placera "
+"<classname>TextView</classname> i en <classname>ScrolledWindow</classname> "
+"så att användaren kan se och navigera i hela textområdet med "
+"rullningslister."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3888
@@ -8721,11 +8806,13 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TextView.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TextView.html\">Referens</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:3891
 msgid "Default formatting"
-msgstr ""
+msgstr "Standardformatering"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3893
@@ -8738,6 +8825,13 @@ msgid ""
 "<methodname>set_right_margin()</methodname>, "
 "<methodname>set_indent()</methodname>, etc."
 msgstr ""
+"<classname>TextView</classname> har flera metoder som låter dig ändra hur "
+"bufferten visas i just den här vyn. Vissa inställningar kan åsidosättas av "
+"<classname>Gtk::TextTag</classname>-objekt i bufferten om de anger samma "
+"egenskaper. Exempel på sådana metoder är "
+"<methodname>set_left_margin()</methodname>, "
+"<methodname>set_right_margin()</methodname>, "
+"<methodname>set_indent()</methodname> med flera."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:3904

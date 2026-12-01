@@ -1137,6 +1137,10 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | activity mode | aktivitetsläge | Läget där förloppsindikatorn visar pågående aktivitet utan beräknad andel. |
 | auto-repeat | automatisk upprepning | Funktion som upprepar en åtgärd medan knappen hålls ned. |
 | widget | widget | Plural: *widgetar*. |
+| text buffer (GTK concept) | textbuffert | Textmodel som hör till en `TextView`; API-klassen `TextBuffer` behålls exakt. |
+| text tag (GTK formatting) | texttagg / tagg | Formateringsinformation som tillämpas på ett område i en textbuffert; API-klassen `Tag` bevaras. |
+| text mark (GTK) | textmarkör / markör | Stabil position i en textbuffert; API-klassen `Mark` bevaras. |
+| text iterator (GTK) | textiterator / iterator | Position mellan två tecken i en textbuffert; klassnamnen `iterator` och `const_iterator` bevaras. |
 | type-safe | typsäker | *More type-safe* → *mer typsäkert*. |
 | inheritance | arv | Objektorienterad programmering. |
 | derive (a class/widget) | härleda | Skapa en klass eller widget genom arv. |

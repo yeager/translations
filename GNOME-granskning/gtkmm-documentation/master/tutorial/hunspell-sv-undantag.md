@@ -98,3 +98,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `DropDown`, `ComboBox`, `ComboBoxText`, `Entry`, `TreeView`, `TreeModel`, `TreeModelColumn`, `CellRenderer`, `CellLayout`, `SignalListItemFactory`, `Pango::FontMap`, `Gio::ListModel`, `FontDialogButton` och GTK-/gtkmm-metoder: klass-, metod- och API-namn som behålls.
 - `cellrenderaren`, `konstruktorns`, `rullgardinsmenyn`, `kombinationsrutor`, `teckensnittsexempel`, `inmatningsfält`: avsiktliga svenska termer och böjningsformer.
 - `-fält`, `-klass`, `-signal`, `::get`, `::iterator`, `::pack` är ordlistefragment från API-sammansättningar. `activate`, `active`, `add`, `attribute`, `changed`, `column`, `end`, `entry`, `func`, `leave`, `model`, `Row`, `true` är tekniska metod-, signal-, typ- eller värdenamn. Se `batches/hunspell-unknown-batch-022.txt`.
+
+
+## Batch 023
+
+- `Gtk::TextBuffer`, `Gtk::TextBuffer::Mark`, `Gtk::TextBuffer::TagTable`, `Gtk::TextBuffer::iterator`, `Gtk::TextBuffer::const_iterator`, `Gtk::TextTag`, `Gtk::TextView`, `Gtk::TreeModel`, `Gtk::TreeView`, `ComboBoxText`, `ScrolledWindow`, `Tag`, `TagTable`, `TextBuffer`, `TextView`, `TreeView` och metodnamn: GTK-/gtkmm-API och klassnamn, bevaras exakt.
+- `insert`, `selection_bound`, `apply_tag`, `insert_with_tags`, `get_iter`, `get_insert`, `get_selection_bound`, `get_tag_table`, `set_priority`, `set_left_margin`, `set_right_margin`, `set_indent`: kodvärden och metodnamn.
+- `iterator`, `iteratorer`, `Iteratorer`, `-objekt`, `-objekten`, `-objektet`, `-objektets`: korrekt svensk teknisk term, rubrikversalisering och sammansättningsfragment som Hunspell delar upp.
+- Rålistan finns i `batches/hunspell-unknown-batch-023.txt`.

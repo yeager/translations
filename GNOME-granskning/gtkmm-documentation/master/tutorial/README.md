@@ -4,16 +4,17 @@
 
 - GNOME-aktivitet: <https://l10n.gnome.org/vertimus/gtkmm-documentation/master/tutorial/sv/>.
 - Senaste sparade POT: 2 303 aktiva poster, skapad 2026-11-10 16:57 UTC, SHA-256 `0831b371b84b9a88e76e17b42356eafc7c8f6b0ce5e21fdbb78ababe299f389c`.
-- Ursprunglig svensk PO: 0 översatta, 0 fuzzy och 2 303 oöversatta. Ingen aktuell reservation på aktivitetssidan när katalogen hämtades.
+- Ursprunglig svensk PO: 0 översatta, 0 fuzzy och 2 303 oöversatta. Ingen aktuell reservation på den sparade aktivitetssidan när katalogen hämtades.
 - Batch 001–013: 414 poster granskade inom introduktion, bygginstruktioner och GTK-widgetar.
 - Batch 014: 33 nya poster och en tidigare formulering granskade/rättade.
 - Batch 015–018: 128 poster om list- och trädmodeller, vyer, sortering, CellRenderer och redigerbara celler.
 - Batch 019–020: 72 poster om iteration, markering, sortering, dragning och släpp, snabbmenyer, TreeView-exempel och DropDown.
 - Batch 021: 40 kodexempel granskade; endast förklarande kommentarer översatta och övrig kod verifierad oförändrad.
 - Batch 022: 36 poster om teckensnitt, ComboBox, modeller och inmatningsfält.
-- Totalt: 723 översatta poster, 0 fuzzy och 1 580 oöversatta poster enligt den sparade POT-filen. Inga strängar har skickats till GNOME.
-- Oöversatta poster omfattar 84 bildreferenser, 184 kodexempel och 1 312 rubriker, länketiketter och löptext. Av ursprungligen 51 kodexempel med kommentarer har 40 fått kommentarerna översatta; 11 återstår att bedöma.
-- Batch 022: `l10n-lint --language sv` utan `--gtk`: 0 fel/0 varningar och 3 informationsnotiser om kolon före kodexempel. Egen kontroll av DocBook-taggar, attribut, klass-/metodnamn, API-värden och URL:er: 0 avvikelser.
-- Batch 021: 0 lintfel och 43 dokumenterade varningar; koden utanför kommentarer jämfördes och var oförändrad. Batch 002–022 har körts genom `hunspell -d sv_SE -l`; undantag finns i `hunspell-sv-undantag.md` och rålistor per batch.
+- Batch 023: 36 poster om TextBuffer, iteratorer, taggar, markörer och standardformatering.
+- Totalt: 759 översatta poster, 0 fuzzy och 1 544 oöversatta poster enligt den sparade POT-filen. Inga strängar har skickats till GNOME.
+- Oöversatta poster omfattar 84 bildreferenser, 184 kodexempel och 1 276 rubriker, länketiketter och löptext. Av ursprungligen 51 kodexempel med kommentarer har 40 fått kommentarerna översatta; 11 återstår att bedöma.
+- Batch 023: `l10n-lint --language sv` utan `--gtk`: 0 fel/0 varningar och 4 informationsnotiser om kolon/meningsgränser före exempel. Egen kontroll av DocBook-taggar i ordning, attribut, klass-/metodnamn, API-värden och URL:er: 0 avvikelser.
+- Batch 022: 0 lintfel/varningar och 3 dokumenterade informationsnotiser. Batch 021: 0 lintfel och 43 dokumenterade varningar; koden utanför kommentarer jämfördes och var oförändrad. Batch 002–023 har körts genom `hunspell -d sv_SE -l`; undantag finns i `hunspell-sv-undantag.md` och rålistor per batch.
 - Källrevision `b89295e22598db8697d1aa22dd528a103d956c9b`; ingen ny GNOME-hämtning gjordes efter den dagliga hämtningen.
 - PO-filen är inte färdig. `msgfmt --check` körs först när katalogen är komplett.
