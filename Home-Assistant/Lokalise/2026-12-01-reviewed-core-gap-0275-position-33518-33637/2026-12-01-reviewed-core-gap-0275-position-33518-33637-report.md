@@ -13,6 +13,7 @@ Datum 2026-12-01. Råpositioner i Lokalise. Granskningen fortsätter; detta är 
 - `svlang skrivregler`: inga skrivregelfel. Anglicismkontrollen flaggade endast `trigger` i en platshållare. Hunspell-fynd var fält-/platshållarfragment eller identifierare (`device`, `entity`, `code`, `trigger`, `shutter`, `BLE`, `Medie-ID`, `förannonsering` m.fl.), inte felstavade löpord.
 - Swedish FOSS Terminology bekräftar `firmware` → `fast programvara`; Home Assistant-minnet användes för Assist Satellite, Medie-ID och Home Connects tillstånd. Verktygsträffar bedömdes som underlag.
 - TMX validerar som XML: 64 285 enheter, 0 duplicerade `tuid`; SHA-256 `91e3bc0897276d1a558941030a6b7e2a9bf4177d969b67b5b335752f1c6251c4`.
+- Swedish TM version `v1.1.33` publicerades efter version `v1.1.32` (2026-11-28); releasen innehåller de nya och uppdaterade Home Assistant-TMX-enheterna.
 
 ## Ändringar sparade i Lokalise
 
