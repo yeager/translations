@@ -172,3 +172,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `external`, `figures`, `md5`, `simple.png`, `ideal.png` och de två MD5-summorna: bildreferenser och filnamn.
 - `allow`, `async`, `begin`, `changed`, `done`, `draw`, `end`, `paginate`, `request`, `run`, `setup`, `track`, `unit`, `use`, `width`, `height`, `print`, `context`, `clipboard` och `on`: API-/kodfragment, inte svenska löpord i dessa sammanhang.
 - `Pango-baserad`, `Pango-text`, `sidmåtten`, `destruktorn`, `Cairos`, `-objekt` och `utskriftsloopen`: korrekta facktermer, böjningar och sammansättningar. Rålistan finns i `batches/hunspell-unknown-batch-031.txt`.
+
+
+## Batch 032
+
+- `CustomPrintOperation`, `Gtk::PrintDialog`, `Gtk::PrintOperation`, `Gtk::RecentManager`, `Gtk::Widget`, `Gtk::Box`, `Gtk::Entry`, `Gtk::Label`, `Gtk::Orientation::HORIZONTAL`, `PrintDialog`, `PrintOperation`, `RecentManager`, `PrintSettings` och övriga metod-/klassnamn: GTK-/gtkmm-API som bevaras exakt.
+- `external`, `figures`, `md5`, `simple.png`, `printdialog.png`, `advanced`, `examples/book/printing/advanced`, `My custom tab`, `Enter some text`, `m_Entry`, `hbox`, `label`, `uri`, `auto`, `void`, `append`, `set_margin` och `get_text`: bildvägar, filnamn, kod, variabler och litterala exempel som behålls.
+- `URI`, `URI:n`, `MIME-typ`, `escape-tecken`, `Pango-renderingen`, `Cairo-` och `URI:n`: korrekta facktermer och avsiktliga sammansättningsfragment; URI är en förkortning och får svensk bestämd ändelse med kolon.
+- Rålistan finns i `batches/hunspell-unknown-batch-032.txt`; övriga okända ord är kodexempel, klassnamn eller sökvägar.

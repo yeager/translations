@@ -13060,7 +13060,7 @@
  
  #. (itstool) path: section/programlisting
  #: C/index-in.docbook:5841
-@@ -9457,6 +12716,16 @@
+@@ -9457,19 +12716,32 @@
  "}\n"
  "</code>"
  msgstr ""
@@ -13077,7 +13077,11 @@
  
  #. (itstool) path: section/title
  #: C/index-in.docbook:5855
-@@ -9467,8 +12736,8 @@
+ msgid "Export to PDF"
+-msgstr ""
++msgstr "Exportera till PDF"
+ 
+ #. (itstool) path: section/para
  #: C/index-in.docbook:5857
  msgid ""
  "The 'Print to file' option is available in the print dialog, without the "
@@ -13086,9 +13090,13 @@
 +"need for extra implementation. However, it is sometimes useful to generate a"
 +" pdf file directly from code. For instance,"
  msgstr ""
++"Alternativet ”Skriv ut till fil” finns i utskriftsdialogrutan och kräver "
++"ingen egen implementation. Ibland kan det ändå vara användbart att skapa en "
++"PDF-fil direkt från koden. Till exempel:"
  
  #. (itstool) path: section/programlisting
-@@ -9481,6 +12750,11 @@
+ #: C/index-in.docbook:5860
+@@ -9481,11 +12753,16 @@
  "auto res = op-&gt;run(Gtk::PrintOperation::Action::EXPORT);\n"
  "</code>"
  msgstr ""
@@ -13100,20 +13108,110 @@
  
  #. (itstool) path: section/title
  #: C/index-in.docbook:5869
-@@ -9515,9 +12789,9 @@
+ msgid "Extending the print dialog"
+-msgstr ""
++msgstr "Utöka utskriftsdialogrutan"
+ 
+ #. (itstool) path: listitem/para
+ #: C/index-in.docbook:5876
+@@ -9496,6 +12773,11 @@
+ "signal handler. You'll probably want this to be a container widget, packed "
+ "with some others."
+ msgstr ""
++"Ange flikens namn med "
++"<methodname>PrintOperation::set_custom_tab_label()</methodname>, skapa en ny"
++" widget och returnera den från signalhanteraren för "
++"<literal>create_custom_widget</literal>. En behållarwidget som innehåller "
++"andra widgetar passar troligen bäst."
+ 
+ #. (itstool) path: listitem/para
+ #: C/index-in.docbook:5886
+@@ -9503,11 +12785,14 @@
+ "Get the data from the widgets in the <literal>custom_widget_apply</literal> "
+ "signal handler."
+ msgstr ""
++"Hämta data från widgetarna i signalhanteraren för "
++"<literal>custom_widget_apply</literal>."
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:5871
+ msgid "You may add a custom tab to the print dialog: <_:itemizedlist-1/>"
+ msgstr ""
++"Du kan lägga till en egen flik i utskriftsdialogrutan: <_:itemizedlist-1/>"
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:5894
+@@ -9515,10 +12800,16 @@
  "Although the <literal>custom_widget_apply</literal> signal provides the "
  "widget you previously created, to simplify things you can keep the widgets "
  "you expect to contain some user input as class members. For example, let's "
 -"say you have a <classname>Gtk::Entry</classname> called <literal>m_Entry</"
 -"literal> as a member of your <classname>CustomPrintOperation</classname> "
 -"class:"
+-msgstr ""
 +"say you have a <classname>Gtk::Entry</classname> called "
 +"<literal>m_Entry</literal> as a member of your "
 +"<classname>CustomPrintOperation</classname> class:"
- msgstr ""
++msgstr ""
++"Signalhanteraren för <literal>custom_widget_apply</literal> får den widget "
++"som du skapade tidigare. För att förenkla koden kan du i stället spara "
++"widgetarna som klassmedlemmar om de ska innehålla indata från användaren. "
++"Anta till exempel att du har en <classname>Gtk::Entry</classname> som "
++"klassmedlem med namnet <literal>m_Entry</literal> i klassen "
++"<classname>CustomPrintOperation</classname>:"
  
  #. (itstool) path: section/programlisting
-@@ -9574,6 +12848,11 @@
+ #: C/index-in.docbook:5901
+@@ -9546,16 +12837,38 @@
+ "}\n"
+ "</code>"
+ msgstr ""
++"<code>Gtk::Widget* CustomPrintOperation::on_create_custom_widget()\n"
++"{\n"
++"  set_custom_tab_label(\"My custom tab\");\n"
++"\n"
++"  auto hbox = new Gtk::Box(Gtk::Orientation::HORIZONTAL, 8);\n"
++"  hbox-&gt;set_margin(6);\n"
++"\n"
++"  auto label = Gtk::make_managed&lt;Gtk::Label&gt;(\"Enter some text: \");\n"
++"  hbox-&gt;append(*label);\n"
++"\n"
++"  hbox-&gt;append(m_Entry);\n"
++"\n"
++"  return hbox;\n"
++"}\n"
++"\n"
++"void CustomPrintOperation::on_custom_widget_apply(Gtk::Widget* /* widget */)\n"
++"{\n"
++"  auto user_input = m_Entry.get_text();\n"
++"  //...\n"
++"}\n"
++"</code>"
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:5923
+ msgid "The example in examples/book/printing/advanced demonstrates this."
+ msgstr ""
++"Det här visas i det avancerade exemplet i examples/book/printing/advanced."
+ 
+ #. (itstool) path: section/title
+ #: C/index-in.docbook:5930
+ msgid "Preview"
+-msgstr ""
++msgstr "Förhandsgranskning"
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:5932
+@@ -9563,6 +12876,8 @@
+ "The native GTK print dialog has a preview button, but you may also start a "
+ "preview directly from an application:"
+ msgstr ""
++"Den inbyggda utskriftsdialogrutan i GTK har en knapp för förhandsgranskning,"
++" men programmet kan också starta en förhandsgranskning direkt:"
+ 
+ #. (itstool) path: section/programlisting
+ #: C/index-in.docbook:5936
+@@ -9574,6 +12889,11 @@
  "op-&gt;run(Gtk::PrintOperation::Action::PREVIEW, *this);\n"
  "</code>"
  msgstr ""
@@ -13125,7 +13223,22 @@
  
  #. (itstool) path: section/para
  #: C/index-in.docbook:5942
-@@ -9592,12 +12871,13 @@
+@@ -9583,36 +12903,54 @@
+ "override this behavior and provide a custom preview dialog. See the example "
+ "located in /examples/book/printing/advanced."
+ msgstr ""
++"I Unix används ett externt visningsprogram som standard för "
++"förhandsgranskning. I Windows visas den inbyggda dialogrutan för "
++"förhandsgranskning. Om det behövs kan du ändra beteendet och tillhandahålla "
++"en egen förhandsgranskningsdialogruta. Se exemplet i "
++"/examples/book/printing/advanced."
+ 
+ #. (itstool) path: section/title
+ #: C/index-in.docbook:5952 C/index-in.docbook:5989
+ msgid "PrintDialog"
+-msgstr ""
++msgstr "PrintDialog"
+ 
  #. (itstool) path: section/para
  #: C/index-in.docbook:5954
  msgid ""
@@ -13135,6 +13248,7 @@
 -"classname> and <classname>PrintSettings</classname> classes as "
 -"<classname>PrintOperation</classname>. The rendering with Cairo and Pango is "
 -"also similar."
+-msgstr ""
 +"Since <application>gtkmm</application> 4.14 "
 +"<classname>Gtk::PrintDialog</classname> is an alternative to "
 +"<classname>Gtk::PrintOperation</classname>. "
@@ -13142,22 +13256,47 @@
 +"<classname>PageSetup</classname> and <classname>PrintSettings</classname> "
 +"classes as <classname>PrintOperation</classname>. The rendering with Cairo "
 +"and Pango is also similar."
- msgstr ""
++msgstr ""
++"Sedan <application>gtkmm</application> 4.14 finns "
++"<classname>Gtk::PrintDialog</classname> som ett alternativ till "
++"<classname>Gtk::PrintOperation</classname>. "
++"<classname>PrintDialog</classname> använder samma klasser "
++"<classname>PageSetup</classname> och <classname>PrintSettings</classname> "
++"som <classname>PrintOperation</classname>. Cairo- och Pango-renderingen "
++"fungerar på liknande sätt."
  
  #. (itstool) path: section/para
-@@ -9605,8 +12885,9 @@
+ #: C/index-in.docbook:5970
  msgid ""
  "The following example demonstrates how to print some input from a user "
  "interface using <classname>PrintOperation</classname>. It shows how to "
 -"implement <literal>on_begin_print</literal> and <literal>on_draw_page</"
 -"literal>, as well as how to track print status and update the print settings."
+-msgstr ""
 +"implement <literal>on_begin_print</literal> and "
 +"<literal>on_draw_page</literal>, as well as how to track print status and "
 +"update the print settings."
- msgstr ""
++msgstr ""
++"Följande exempel visar hur du skriver ut indata från ett användargränssnitt "
++"med <classname>PrintOperation</classname>. Det visar hur du implementerar "
++"<literal>on_begin_print</literal> och <literal>on_draw_page</literal>, "
++"följer utskriftsstatusen och uppdaterar utskriftsinställningarna."
  
  #. (itstool) path: figure/title
-@@ -9629,8 +12910,9 @@
+ #: C/index-in.docbook:5978
+ msgid "Printing - Simple"
+-msgstr ""
++msgstr "Utskrift – enkelt exempel"
+ 
+ #. (itstool) path: imageobject/imagedata
+ #. This is a reference to an external file such as an image or video. When
+@@ -9625,13 +12963,18 @@
+ "external ref='figures/printing_simple.png' "
+ "md5='8e7f72103094230cafcd912cb6b34277'"
+ msgstr ""
++"external ref='figures/printing_simple.png' "
++"md5='8e7f72103094230cafcd912cb6b34277'"
+ 
  #. (itstool) path: section/para
  #: C/index-in.docbook:5984
  msgid ""
@@ -13167,9 +13306,34 @@
 +"documentation/tree/master/examples/book/printing/simple/\">Source "
 +"Code</link>"
  msgstr ""
++"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
++"documentation/tree/master/examples/book/printing/simple/\">Källkod</link>"
  
  #. (itstool) path: section/para
-@@ -9661,8 +12943,9 @@
+ #: C/index-in.docbook:5991
+@@ -9640,11 +12983,14 @@
+ "interface using <classname>PrintDialog</classname>. The user interface is "
+ "similar to the previous example."
+ msgstr ""
++"Följande exempel visar hur du skriver ut indata från ett användargränssnitt "
++"med <classname>PrintDialog</classname>. Användargränssnittet liknar det i "
++"föregående exempel."
+ 
+ #. (itstool) path: figure/title
+ #: C/index-in.docbook:5998
+ msgid "Printing - PrintDialog"
+-msgstr ""
++msgstr "Utskrift – PrintDialog"
+ 
+ #. (itstool) path: imageobject/imagedata
+ #. This is a reference to an external file such as an image or video. When
+@@ -9657,18 +13003,23 @@
+ "external ref='figures/printing_printdialog.png' "
+ "md5='131a217e90587b80335c230cace02a57'"
+ msgstr ""
++"external ref='figures/printing_printdialog.png' "
++"md5='131a217e90587b80335c230cace02a57'"
+ 
  #. (itstool) path: section/para
  #: C/index-in.docbook:6004
  msgid ""
@@ -13179,22 +13343,61 @@
 +"documentation/tree/master/examples/book/printing/print_dialog/\">Source "
 +"Code</link>"
  msgstr ""
++"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
++"documentation/tree/master/examples/book/printing/print_dialog/\">Källkod</link>"
  
  #. (itstool) path: chapter/title
-@@ -9697,9 +12980,9 @@
+ #: C/index-in.docbook:6011
+ msgid "Recently Used Documents"
+-msgstr ""
++msgstr "Senast använda dokument"
+ 
+ #. (itstool) path: chapter/para
+ #: C/index-in.docbook:6013
+@@ -9677,6 +13028,9 @@
+ "used documents. This functionality is implemented in the "
+ "<classname>Gtk::RecentManager</classname> class."
+ msgstr ""
++"<application>gtkmm</application> har en enkel funktion för att hantera "
++"senast använda dokument. Funktionen implementeras av klassen "
++"<classname>Gtk::RecentManager</classname>."
+ 
+ #. (itstool) path: chapter/para
+ #: C/index-in.docbook:6017
+@@ -9687,41 +13041,55 @@
+ "application registered it, whether it's private to the registering "
+ "application, and several other things."
+ msgstr ""
++"Varje post i listan över senast använda filer identifieras med sin URI och "
++"kan ha metadata. Metadata kan ange hur filen ska visas, innehålla en "
++"beskrivning och MIME-typ, ange vilket program som registrerade filen samt om"
++" den är privat för det programmet. Det finns också andra metadatafält."
+ 
+ #. (itstool) path: section/title
+ #: C/index-in.docbook:6026
+ msgid "RecentManager"
+-msgstr ""
++msgstr "RecentManager"
+ 
+ #. (itstool) path: section/para
  #: C/index-in.docbook:6027
  msgid ""
  "<classname>RecentManager</classname> acts as a database of recently used "
 -"files. You use this class to register new files, remove files from the list, "
 -"or look up recently used files. There is one list of recently used files per "
 -"user."
+-msgstr ""
 +"files. You use this class to register new files, remove files from the list,"
 +" or look up recently used files. There is one list of recently used files "
 +"per user."
- msgstr ""
++msgstr ""
++"<classname>RecentManager</classname> fungerar som en databas över senast "
++"använda filer. Använd klassen för att registrera nya filer, ta bort filer "
++"från listan eller söka efter filer som använts nyligen. Varje användare har "
++"en egen lista över senast använda filer."
  
  #. (itstool) path: section/para
-@@ -9707,8 +12990,8 @@
+ #: C/index-in.docbook:6033
  msgid ""
  "You can create a new <classname>RecentManager</classname>, but you'll most "
  "likely just want to use the default one. You can get a reference to the "
@@ -13203,9 +13406,17 @@
 +"default <classname>RecentManager</classname> with "
 +"<methodname>get_default()</methodname>."
  msgstr ""
++"Du kan skapa en ny <classname>RecentManager</classname>, men oftast vill du "
++"använda standardinstansen. Hämta en referens till standardinstansen "
++"<classname>RecentManager</classname> med "
++"<methodname>get_default()</methodname>."
  
  #. (itstool) path: section/title
-@@ -9719,8 +13002,8 @@
+ #: C/index-in.docbook:6041
+ msgid "Adding Items to the List of Recent Files"
+-msgstr ""
++msgstr "Lägg till objekt i listan över senaste filer"
+ 
  #. (itstool) path: section/para
  #: C/index-in.docbook:6042
  msgid ""
@@ -13214,9 +13425,39 @@
 +"To add a new file to the list of recent documents, in the simplest case, you"
 +" only need to provide the URI. For example:"
  msgstr ""
++"I det enklaste fallet behöver du bara ange URI:n när du lägger till en fil i"
++" listan över senaste dokument. Till exempel:"
  
  #. (itstool) path: section/programlisting
-@@ -9751,8 +13034,8 @@
+ #: C/index-in.docbook:6046
+@@ -9730,6 +13098,8 @@
+ "<code>auto recent_manager = Gtk::RecentManager::get_default();\n"
+ "recent_manager-&gt;add_item(uri);</code>"
+ msgstr ""
++"<code>auto recent_manager = Gtk::RecentManager::get_default();\n"
++"recent_manager-&gt;add_item(uri);</code>"
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:6048
+@@ -9739,6 +13109,10 @@
+ "<methodname>add_item()</methodname>. The metadata that can be set on a "
+ "particular file item is as follows:"
+ msgstr ""
++"Om du vill registrera en fil med metadata kan du skicka en parameter av "
++"typen <classname>RecentManager::Data</classname> till "
++"<methodname>add_item()</methodname>. Följande metadata kan anges för en "
++"filpost:"
+ 
+ #. (itstool) path: listitem/para
+ #: C/index-in.docbook:6056
+@@ -9747,13 +13121,17 @@
+ "resource. This string may contain the \"f\" and \"u\" escape characters "
+ "which will be expanded to the resource file path and URI respectively"
+ msgstr ""
++"<varname>app_exec</varname>: Kommandoraden som används för att starta "
++"resursen. Strängen kan innehålla escape-tecknen ”f” och ”u”, som ersätts med"
++" sökvägen respektive URI:n till resursfilen"
+ 
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:6062
  msgid ""
@@ -13225,9 +13466,38 @@
 +"<varname>app_name</varname>: The name of the application that registered the"
 +" resource"
  msgstr ""
++"<varname>app_name</varname>: Namnet på programmet som registrerade resursen"
  
  #. (itstool) path: listitem/para
-@@ -9793,8 +13076,8 @@
+ #: C/index-in.docbook:6066
+@@ -9761,6 +13139,8 @@
+ "<varname>description</varname>: A short description of the resource as a "
+ "UTF-8 encoded string"
+ msgstr ""
++"<varname>description</varname>: En kort beskrivning av resursen kodad i "
++"UTF-8"
+ 
+ #. (itstool) path: listitem/para
+ #: C/index-in.docbook:6070
+@@ -9768,6 +13148,7 @@
+ "<varname>display_name</varname>: The name of the resource to be used for "
+ "display as a UTF-8 encoded string"
+ msgstr ""
++"<varname>display_name</varname>: Resursens visningsnamn, kodat i UTF-8"
+ 
+ #. (itstool) path: listitem/para
+ #: C/index-in.docbook:6074
+@@ -9777,6 +13158,9 @@
+ "resource. They can be thought of as 'categories' (such as \"email\", "
+ "\"graphics\", etc) or tags for the resource."
+ msgstr ""
++"<varname>groups</varname>: En lista över grupper som hör till posten. "
++"Grupperna är godtyckliga strängar som kopplas till en resurs. De kan vara "
++"kategorier, till exempel ”e-post” och ”grafik”, eller taggar."
+ 
+ #. (itstool) path: listitem/para
+ #: C/index-in.docbook:6080
+@@ -9793,8 +13177,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6087
  msgid ""
@@ -13238,7 +13508,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -9807,10 +13090,10 @@
+@@ -9807,10 +13191,10 @@
  msgid ""
  "To look up recently used files, <classname>RecentManager</classname> "
  "provides several functions. To look up a specific item by its URI, you can "
@@ -13253,7 +13523,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -9831,24 +13114,37 @@
+@@ -9831,24 +13215,37 @@
  "  // item was found\n"
  "}</code>"
  msgstr ""
@@ -13297,7 +13567,7 @@
  "files:"
  msgstr ""
  
-@@ -9862,8 +13158,8 @@
+@@ -9862,8 +13259,8 @@
  #: C/index-in.docbook:6132
  msgid ""
  "The maximum age of items in the recently used files list can be set with "
@@ -13308,7 +13578,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -9894,9 +13190,9 @@
+@@ -9894,9 +13291,9 @@
  #: C/index-in.docbook:6155
  msgid ""
  "The functions <methodname>move_item()</methodname>, "
@@ -13321,7 +13591,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -9911,17 +13207,18 @@
+@@ -9911,17 +13308,18 @@
  "by widgets displaying a list of files. <application>gtkmm</application> "
  "provides three built-in implementations for choosing recent files or other "
  "files: <classname>FileChooserWidget</classname>, "
@@ -13346,7 +13616,7 @@
  msgstr ""
  
  #. (itstool) path: note/para
-@@ -9941,12 +13238,12 @@
+@@ -9941,12 +13339,12 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6193
  msgid ""
@@ -13365,7 +13635,7 @@
  msgstr ""
  
  #. (itstool) path: note/para
-@@ -9960,8 +13257,8 @@
+@@ -9960,8 +13358,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6210
  msgid ""
@@ -13376,7 +13646,7 @@
  "similar to the following window."
  msgstr ""
  
-@@ -9973,14 +13270,15 @@
+@@ -9973,14 +13371,15 @@
  #: C/index-in.docbook:6216
  msgctxt "_"
  msgid ""
@@ -13395,7 +13665,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -9988,8 +13286,8 @@
+@@ -9988,8 +13387,8 @@
  msgid ""
  "The constructor for <classname>ExampleWindow</classname> creates the menu "
  "and the toolbar using <classname>Builder</classname> (see <xref "
@@ -13406,7 +13676,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -10000,19 +13298,19 @@
+@@ -10000,19 +13399,19 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6228
  msgid ""
@@ -13434,7 +13704,7 @@
  "<methodname>FileChooser::add_filter()</methodname> function."
  msgstr ""
  
-@@ -10052,8 +13350,8 @@
+@@ -10052,8 +13451,8 @@
  "<type>Gdk::ModifierType</type> <varname>state</varname>). As described in "
  "the <link linkend=\"sec-eventsignals\">appendix</link>, the key press event "
  "signal handler returns a <type>bool</type> value, to indicate that the "
@@ -13445,7 +13715,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -10061,10 +13359,11 @@
+@@ -10061,10 +13460,11 @@
  msgid ""
  "To determine which key was pressed or released, you read the value of the "
  "<varname>keyval</varname> argument and compare it with a constant in the "
@@ -13461,7 +13731,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -10096,14 +13395,33 @@
+@@ -10096,14 +13496,33 @@
  "add_controller(controller);\n"
  "</code>"
  msgstr ""
@@ -13499,7 +13769,7 @@
  msgstr ""
  
  #. (itstool) path: figure/title
-@@ -10126,8 +13444,9 @@
+@@ -10126,8 +13545,9 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6318
  msgid ""
@@ -13511,7 +13781,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -10153,8 +13472,9 @@
+@@ -10153,8 +13573,9 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6325
  msgid ""
@@ -13523,7 +13793,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -10162,12 +13482,12 @@
+@@ -10162,12 +13583,12 @@
  msgid ""
  "A keyboard event is first sent to the toplevel window "
  "(<classname>Gtk::Window</classname>), where it will be checked for any "
@@ -13542,7 +13812,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -10180,10 +13500,11 @@
+@@ -10180,10 +13601,11 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6352
  msgid ""
@@ -13558,7 +13828,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -10229,8 +13550,9 @@
+@@ -10229,8 +13651,9 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6382
  msgid ""
@@ -13570,7 +13840,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -10273,17 +13595,18 @@
+@@ -10273,17 +13696,18 @@
  "The event classes that handle mouse events are also useful for handling "
  "events from touchscreens. There are also many subclasses of "
  "<classname>Gtk::EventController</classname> which are only (or mainly) "
@@ -13595,7 +13865,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -10306,8 +13629,8 @@
+@@ -10306,8 +13730,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6426
  msgid ""
@@ -13606,7 +13876,7 @@
  msgstr ""
  
  #. (itstool) path: chapter/title
-@@ -10343,9 +13666,10 @@
+@@ -10343,9 +13767,10 @@
  msgid ""
  "The first argument is a <classname>slot</classname> you wish to have called "
  "when the timeout occurs. The second argument is the number of milliseconds "
@@ -13620,7 +13890,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -10390,8 +13714,8 @@
+@@ -10390,8 +13815,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6479
  msgid ""
@@ -13631,7 +13901,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -10402,10 +13726,10 @@
+@@ -10402,10 +13827,10 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6486
  msgid ""
@@ -13646,7 +13916,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -10423,8 +13747,8 @@
+@@ -10423,8 +13848,8 @@
  msgid ""
  "The first argument is a slot you wish to have called when the specified "
  "event (see argument 3) occurs on the file descriptor you specify using "
@@ -13657,7 +13927,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/para
-@@ -10467,8 +13791,8 @@
+@@ -10467,8 +13892,8 @@
  msgid ""
  "The return value is a <classname>sigc::connection</classname> that may be "
  "used to stop monitoring this file descriptor using its "
@@ -13668,7 +13938,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -10497,15 +13821,15 @@
+@@ -10497,15 +13922,15 @@
  "terminal; it doesn't create a window. It will create a pipe named "
  "<literal>testfifo</literal> in the current directory. Then start another "
  "shell and execute <literal>echo \"Hello\" &gt; testfifo</literal>. The "
@@ -13688,7 +13958,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -10536,8 +13860,9 @@
+@@ -10536,8 +13961,9 @@
  "whenever nothing else is happening. You can add a priority (lower numbers "
  "are higher priorities). There are two ways to remove the signal handler: "
  "calling <methodname>disconnect()</methodname> on the "
@@ -13700,7 +13970,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -10558,25 +13883,25 @@
+@@ -10558,25 +13984,25 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6594
  msgid ""
@@ -13734,7 +14004,7 @@
  msgstr ""
  
  #. (itstool) path: chapter/title
-@@ -10595,32 +13920,33 @@
+@@ -10595,32 +14021,33 @@
  "<application>gtkmm</application> allows the programmer to control the "
  "lifetime (that is, the construction and destruction) of any widget in the "
  "same manner as any other <phrase role=\"nowrap\">C++</phrase> object. This "
@@ -13782,7 +14052,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -10633,15 +13959,15 @@
+@@ -10633,15 +14060,15 @@
  msgid ""
  "If a programmer does not need dynamic memory allocation, automatic widgets "
  "in class scope may be used. One advantage of automatic widgets in class "
@@ -13802,7 +14072,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -10658,6 +13984,15 @@
+@@ -10658,6 +14085,15 @@
  "};\n"
  "</code>"
  msgstr ""
@@ -13818,7 +14088,7 @@
  
  #. (itstool) path: section/title
  #: C/index-in.docbook:6666
-@@ -10703,13 +14038,14 @@
+@@ -10703,13 +14139,14 @@
  #: C/index-in.docbook:6690
  msgid ""
  "Usually, the programmer will prefer to allow containers to automatically "
@@ -13840,7 +14110,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -10721,6 +14057,10 @@
+@@ -10721,6 +14158,10 @@
  "delete pButton;\n"
  "</code>"
  msgstr ""
@@ -13851,7 +14121,7 @@
  
  #. (itstool) path: section/para
  #: C/index-in.docbook:6703
-@@ -10739,11 +14079,11 @@
+@@ -10739,11 +14180,11 @@
  msgid ""
  "Alternatively, you can let a widget's container control when the widget is "
  "destroyed. In most cases, you want a widget to last only as long as the "
@@ -13868,7 +14138,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -10764,13 +14104,14 @@
+@@ -10764,13 +14205,14 @@
  #: C/index-in.docbook:6730
  msgid ""
  "Every widget except a top-level window must be added to a parent container "
@@ -13888,7 +14158,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -10781,11 +14122,12 @@
+@@ -10781,11 +14223,12 @@
  "modern <phrase role=\"nowrap\">C++</phrase> style discourages use of the "
  "<literal>new</literal> operator, which was required when passing a newly "
  "created widget to <function>manage()</function>. Therefore, "
@@ -13906,7 +14176,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -10799,6 +14141,12 @@
+@@ -10799,6 +14242,12 @@
  "}\n"
  "</code>"
  msgstr ""
@@ -13919,7 +14189,7 @@
  
  #. (itstool) path: section/para
  #: C/index-in.docbook:6757
-@@ -10821,8 +14169,8 @@
+@@ -10821,8 +14270,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6771
  msgid ""
@@ -13930,7 +14200,7 @@
  "of the traditional <phrase role=\"nowrap\">C++</phrase> techniques. Or you "
  "can let <methodname>Gtk::Application::make_window_and_run()</methodname> "
  "create a top-level window and delete it when it's closed."
-@@ -10838,11 +14186,12 @@
+@@ -10838,11 +14287,12 @@
  msgid ""
  "Some objects, such as <classname>Gdk::Pixbuf</classname>s and "
  "<classname>Pango::Font</classname>s, are obtained from a shared store. "
@@ -13948,7 +14218,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -10863,8 +14212,8 @@
+@@ -10863,8 +14313,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6802
  msgid ""
@@ -13959,7 +14229,7 @@
  "much like a normal pointer:"
  msgstr ""
  
-@@ -10883,10 +14232,10 @@
+@@ -10883,10 +14333,10 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6814
  msgid ""
@@ -13974,7 +14244,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -10907,8 +14256,8 @@
+@@ -10907,8 +14357,8 @@
  msgid ""
  "or if you pass it as a method argument or a return type, then "
  "<classname>RefPtr</classname> will do any necessary referencing to ensure "
@@ -13985,7 +14255,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -10921,8 +14270,8 @@
+@@ -10921,8 +14371,8 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:6834
  msgid ""
@@ -13996,7 +14266,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/para
-@@ -10951,8 +14300,8 @@
+@@ -10951,8 +14401,8 @@
  "xlink:href=\"https://gitlab.gnome.org/jpu/cambalache\">Cambalache</link> "
  "application allows you to layout widgets on screen and then save an XML "
  "description of the arrangement. Your application can then use the "
@@ -14007,7 +14277,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/simpara
-@@ -10987,10 +14336,11 @@
+@@ -10987,10 +14437,11 @@
  #. (itstool) path: chapter/para
  #: C/index-in.docbook:6875
  msgid ""
@@ -14023,7 +14293,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -11054,8 +14404,9 @@
+@@ -11054,8 +14505,9 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6910
  msgid ""
@@ -14035,7 +14305,7 @@
  "<application>gtkmm</application> 4.10."
  msgstr ""
  
-@@ -11083,8 +14434,8 @@
+@@ -11083,8 +14535,8 @@
  "one that already exists. You will always receive a pointer to the same "
  "instance when you call <methodname>get_widget()</methodname> on the same "
  "<classname>Gtk::Builder</classname>, with the same widget name. The widgets "
@@ -14046,7 +14316,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -11103,23 +14454,23 @@
+@@ -11103,23 +14555,23 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:6942
  msgid ""
@@ -14077,7 +14347,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -11156,11 +14507,12 @@
+@@ -11156,11 +14608,12 @@
  #: C/index-in.docbook:6974
  msgid ""
  "Your derived class must have a constructor that takes a pointer to the "
@@ -14094,7 +14364,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -11185,9 +14537,9 @@
+@@ -11185,9 +14638,9 @@
  #: C/index-in.docbook:6991
  msgid ""
  "You could then encapsulate the manipulation of the child widgets in the "
@@ -14107,7 +14377,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -11207,14 +14559,26 @@
+@@ -11207,14 +14660,26 @@
  "}\n"
  "</code>"
  msgstr ""
@@ -14136,7 +14406,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -11257,13 +14621,13 @@
+@@ -11257,13 +14722,13 @@
  "becomes slightly more complicated. A derived widget that contains "
  "<classname>Glib::Property</classname> members must be registered with its "
  "own name in the <type>GType</type> system. It must be registered before any "
@@ -14157,7 +14427,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -11280,32 +14644,42 @@
+@@ -11280,32 +14745,42 @@
  "}\n"
  "</code>"
  msgstr ""
@@ -14211,7 +14481,7 @@
  msgstr ""
  
  #. (itstool) path: chapter/title
-@@ -11335,19 +14709,19 @@
+@@ -11335,19 +14810,19 @@
  #: C/index-in.docbook:7093
  msgid ""
  "The process of writing source code that allows for translation is called "
@@ -14238,7 +14508,7 @@
  "covered."
  msgstr ""
  
-@@ -11369,35 +14743,37 @@
+@@ -11369,35 +14844,37 @@
  #: C/index-in.docbook:7120
  msgid ""
  "In the instructions below we will assume that you will not be using "
@@ -14292,7 +14562,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -11461,12 +14837,12 @@
+@@ -11461,12 +14938,12 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7189
  msgid ""
@@ -14311,7 +14581,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -11484,11 +14860,12 @@
+@@ -11484,11 +14961,12 @@
  "mark strings for translation if they are in source code file. However, if "
  "you use <application>intltool</application>, you can mark strings for "
  "translation in a variety of other file formats, including <filename "
@@ -14329,7 +14599,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -11496,8 +14873,8 @@
+@@ -11496,8 +14974,8 @@
  msgid ""
  "Now that there is a place to put your translations, you need to initialize "
  "<application>intltool</application> and <application>gettext</application>. "
@@ -14340,7 +14610,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -11520,26 +14897,28 @@
+@@ -11520,26 +14998,28 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7233
  msgid ""
@@ -14377,7 +14647,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/para
-@@ -11560,8 +14939,8 @@
+@@ -11560,8 +15040,8 @@
  #: C/index-in.docbook:7263
  msgid ""
  "Add <literal>INTLTOOL_FILES</literal> to the <literal>EXTRA_DIST</literal> "
@@ -14388,7 +14658,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/para
-@@ -11612,7 +14991,9 @@
+@@ -11612,7 +15092,9 @@
  #. (itstool) path: section/programlisting
  #: C/index-in.docbook:7295
  #, no-wrap
@@ -14399,7 +14669,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -11647,10 +15028,10 @@
+@@ -11647,10 +15129,10 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7319
  msgid ""
@@ -14414,7 +14684,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -11689,8 +15070,8 @@
+@@ -11689,8 +15171,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7340
  msgid ""
@@ -14425,7 +14695,7 @@
  "initialize gettext."
  msgstr ""
  
-@@ -11711,16 +15092,17 @@
+@@ -11711,16 +15193,17 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7352
  msgid ""
@@ -14453,7 +14723,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -11728,20 +15110,20 @@
+@@ -11728,20 +15211,20 @@
  msgid ""
  "At install time, the <filename>.po</filename> files are converted to a "
  "binary format (with the extension <filename>.mo</filename>) and placed in a "
@@ -14482,7 +14752,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -11753,8 +15135,9 @@
+@@ -11753,8 +15236,9 @@
  #: C/index-in.docbook:7387
  msgid ""
  "To convince yourself that you've done well, you may wish to add a "
@@ -14494,7 +14764,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -11766,13 +15149,13 @@
+@@ -11766,13 +15250,13 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7395
  msgid ""
@@ -14515,7 +14785,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -11784,11 +15167,11 @@
+@@ -11784,11 +15268,11 @@
  #. (itstool) path: note/para
  #: C/index-in.docbook:7408
  msgid ""
@@ -14532,7 +14802,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -11799,15 +15182,17 @@
+@@ -11799,15 +15283,17 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:7428
  msgid ""
@@ -14554,7 +14824,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/para
-@@ -11820,8 +15205,9 @@
+@@ -11820,8 +15306,9 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:7447
  msgid ""
@@ -14566,7 +14836,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -11839,8 +15225,8 @@
+@@ -11839,8 +15326,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7460
  msgid ""
@@ -14577,7 +14847,7 @@
  "arithmetic to step through the characters in a string, and it means you "
  "shouldn't use <classname>std::string</classname> or standard C functions "
  "such as <function>strlen()</function> because they make the same assumption."
-@@ -11849,11 +15235,11 @@
+@@ -11849,11 +15336,11 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7467
  msgid ""
@@ -14594,7 +14864,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -11864,22 +15250,22 @@
+@@ -11864,22 +15351,22 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7478
  msgid ""
@@ -14632,7 +14902,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -11893,6 +15279,12 @@
+@@ -11893,6 +15380,12 @@
  "output &lt;&lt; percentage &lt;&lt; \" % done\";\n"
  "label-&gt;set_text(Glib::locale_to_utf8(output.str()));</code>"
  msgstr ""
@@ -14645,7 +14915,7 @@
  
  #. (itstool) path: section/title
  #: C/index-in.docbook:7505
-@@ -11902,8 +15294,8 @@
+@@ -11902,8 +15395,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7507
  msgid ""
@@ -14656,7 +14926,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -11915,18 +15307,19 @@
+@@ -11915,18 +15408,19 @@
  #: C/index-in.docbook:7512
  msgid ""
  "Sometimes two English strings are identical but have different meanings in "
@@ -14682,7 +14952,7 @@
  "<function>gettext</function> call. Such comments will be shown in the "
  "<filename>.po</filename> files. For instance:"
  msgstr ""
-@@ -11939,6 +15332,9 @@
+@@ -11939,6 +15433,9 @@
  "// just here to distinguish the string from another \"jumps\" string\n"
  "text = strip(gettext(\"jumps[noun]\"), \"[noun]\");</code>"
  msgstr ""
@@ -14692,7 +14962,7 @@
  
  #. (itstool) path: section/para
  #: C/index-in.docbook:7529
-@@ -11987,10 +15383,9 @@
+@@ -11987,10 +15484,9 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7554
  msgid ""
@@ -14706,7 +14976,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -12063,30 +15458,30 @@
+@@ -12063,30 +15559,30 @@
  msgid ""
  "If your program is free software, there is a whole <literal>GNOME</literal> "
  "subproject devoted to helping you make translations, the <link "
@@ -14749,7 +15019,7 @@
  "translations will then start to tick in as <filename>.po</filename> files."
  msgstr ""
  
-@@ -12105,8 +15500,8 @@
+@@ -12105,8 +15601,8 @@
  #: C/index-in.docbook:7634
  msgid ""
  "Here is a simple example with translatable strings in <phrase "
@@ -14760,7 +15030,7 @@
  "using the <classname>Gtk::TextView</classname> widget."
  msgstr ""
  
-@@ -12136,8 +15531,8 @@
+@@ -12136,8 +15632,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7649
  msgid ""
@@ -14771,7 +15041,7 @@
  msgstr ""
  
  #. (itstool) path: chapter/title
-@@ -12149,8 +15544,8 @@
+@@ -12149,8 +15645,8 @@
  #. (itstool) path: chapter/para
  #: C/index-in.docbook:7656
  msgid ""
@@ -14782,7 +15052,7 @@
  "container and adding child widgets, or by deriving from a single-item "
  "widget, and changing its behavior. But you might occasionally find that no "
  "suitable starting point already exists. In this case, you can implement a "
-@@ -12217,19 +15612,20 @@
+@@ -12217,19 +15713,20 @@
  "that you request. Therefore <methodname>measure_vfunc()</methodname> must "
  "return sensible values for all reasonable values of its input parameters. "
  "For a description of <methodname>measure_vfunc()</methodname>'s parameters "
@@ -14809,7 +15079,7 @@
  "padding between your widgets. It's your container, so you decide."
  msgstr ""
  
-@@ -12250,8 +15646,8 @@
+@@ -12250,8 +15747,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7719
  msgid ""
@@ -14820,7 +15090,7 @@
  "<classname>Gtk::Box</classname> or <classname>Gtk::Grid</classname>."
  msgstr ""
  
-@@ -12275,8 +15671,9 @@
+@@ -12275,8 +15772,9 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7730
  msgid ""
@@ -14832,7 +15102,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -12284,8 +15681,8 @@
+@@ -12284,8 +15782,8 @@
  msgid ""
  "By deriving directly from <classname>Gtk::Widget</classname> you can do all "
  "the drawing for your widget directly, instead of just arranging child "
@@ -14843,7 +15113,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/para
-@@ -12362,12 +15759,13 @@
+@@ -12362,12 +15860,13 @@
  #: C/index-in.docbook:7768
  msgid ""
  "Some <application>GTK</application> functions, if called at all, must be "
@@ -14863,7 +15133,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -12395,8 +15793,9 @@
+@@ -12395,8 +15894,9 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7789
  msgid ""
@@ -14875,7 +15145,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -12463,12 +15862,13 @@
+@@ -12463,12 +15963,13 @@
  msgid ""
  "To add a style sheet to an application, use one of the "
  "<methodname>Gtk::CssProvider::load_from_*()</methodname> methods. Then add "
@@ -14893,7 +15163,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -12503,8 +15903,9 @@
+@@ -12503,8 +16004,9 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:7847
  msgid ""
@@ -14905,7 +15175,7 @@
  msgstr ""
  
  #. (itstool) path: chapter/title
-@@ -12522,31 +15923,32 @@
+@@ -12522,31 +16024,32 @@
  msgid ""
  "These interactions arise from the fact that, amongst other things, a class "
  "inheriting from <classname>sigc::trackable</classname> will, via that "
@@ -14956,7 +15226,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -12567,9 +15969,9 @@
+@@ -12567,9 +16070,9 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:7905
  msgid ""
@@ -14969,7 +15239,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/para
-@@ -12577,13 +15979,13 @@
+@@ -12577,13 +16080,13 @@
  msgid ""
  "A <classname>sigc::signal</classname> object should be regarded as owned by "
  "the thread which created it. Only that thread should connect a "
@@ -14990,7 +15260,7 @@
  "referenced by slots connected to the signal object should only be destroyed "
  "in that thread."
  msgstr ""
-@@ -12610,23 +16012,25 @@
+@@ -12610,23 +16113,25 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:7949
  msgid ""
@@ -15027,7 +15297,7 @@
  "<methodname>Glib::SignalIO::connect()</methodname>, "
  "<methodname>Glib::SignalTimeout::connect()</methodname>, "
  "<methodname>Glib::SignalTimeout::connect_seconds</methodname> for that main "
-@@ -12637,8 +16041,9 @@
+@@ -12637,8 +16142,9 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:7975
  msgid ""
@@ -15039,7 +15309,7 @@
  "<methodname>Glib::SignalTimeout::connect_seconds_once()</methodname>, are "
  "thread-safe for any case where the slot is not created by a call to "
  "<function>sigc::mem_fun()</function> which represents a method of a class "
-@@ -12668,20 +16073,21 @@
+@@ -12668,20 +16174,21 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8009
  msgid ""
@@ -15071,7 +15341,7 @@
  "has started, additional synchronization will normally be required to ensure "
  "visibility)."
  msgstr ""
-@@ -12693,10 +16099,10 @@
+@@ -12693,10 +16200,10 @@
  "thread, <classname>Glib::Dispatcher</classname> objects are similar to "
  "<classname>sigc::signal&lt;void()&gt;</classname> objects. They therefore "
  "cannot pass unbound arguments nor return a value. The best way to pass "
@@ -15086,7 +15356,7 @@
  "safety with strong exception safety)."
  msgstr ""
  
-@@ -12705,24 +16111,25 @@
+@@ -12705,24 +16212,25 @@
  msgid ""
  "A <classname>Glib::Dispatcher</classname> object can be emitted on by the "
  "receiver thread as well as by a worker thread, although this should be done "
@@ -15124,7 +15394,7 @@
  "It is deleted when the work is finished, when you press the <literal>Stop "
  "work</literal> button, or when you press the <literal>Quit</literal> button."
  msgstr ""
-@@ -12731,10 +16138,10 @@
+@@ -12731,10 +16239,10 @@
  #: C/index-in.docbook:8071
  msgid ""
  "A <classname>Glib::Dispatcher</classname> is used for sending notifications "
@@ -15139,7 +15409,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -12761,14 +16168,15 @@
+@@ -12761,14 +16269,15 @@
  #: C/index-in.docbook:8090
  msgctxt "_"
  msgid ""
@@ -15158,7 +15428,7 @@
  msgstr ""
  
  #. (itstool) path: chapter/title
-@@ -12786,12 +16194,13 @@
+@@ -12786,12 +16295,13 @@
  #. (itstool) path: chapter/para
  #: C/index-in.docbook:8107
  msgid ""
@@ -15177,7 +15447,7 @@
  msgstr ""
  
  #. (itstool) path: chapter/para
-@@ -12807,9 +16216,9 @@
+@@ -12807,9 +16317,9 @@
  msgid ""
  "Create your own signals instead of passing pointers around. Objects can "
  "communicate with each other via signals and signal handlers. This is much "
@@ -15190,7 +15460,7 @@
  "<classname>sigc::signal</classname>s, as described in the "
  "<application>libsigc++</application> documentation."
  msgstr ""
-@@ -12826,11 +16235,11 @@
+@@ -12826,11 +16336,11 @@
  "one main window. These applications can use "
  "<methodname>Gtk::Application::make_window_and_run(int argc, char** argv, "
  "T_Args&amp;&amp;... args)</methodname>. It creates and shows a window. When "
@@ -15207,7 +15477,7 @@
  "overriding <methodname>Gtk::Window::on_close_request()</methodname>."
  msgstr ""
  
-@@ -12885,10 +16294,10 @@
+@@ -12885,10 +16395,10 @@
  #: C/index-in.docbook:8187
  msgid ""
  "If you don't want all widgets to be shown, call "
@@ -15222,7 +15492,7 @@
  msgstr ""
  
  #. (itstool) path: chapter/title
-@@ -12900,10 +16309,11 @@
+@@ -12900,10 +16410,11 @@
  #: C/index-in.docbook:8200
  msgid ""
  "This chapter is similar to <emphasis>Building applications</emphasis> and "
@@ -15238,7 +15508,7 @@
  msgstr ""
  
  #. (itstool) path: varlistentry/term
-@@ -12924,9 +16334,9 @@
+@@ -12924,9 +16435,9 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:8215
  msgid ""
@@ -15251,7 +15521,7 @@
  msgstr ""
  
  #. (itstool) path: varlistentry/term
-@@ -12937,8 +16347,9 @@
+@@ -12937,8 +16448,9 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:8221
  msgid ""
@@ -15263,7 +15533,7 @@
  msgstr ""
  
  #. (itstool) path: varlistentry/term
-@@ -12965,8 +16376,8 @@
+@@ -12965,8 +16477,8 @@
  "Other files, such as <classname>Gtk::Builder</classname> ui files, are best "
  "loaded from resources stored in the application binary itself. This "
  "eliminates the need for most of the files that would traditionally be "
@@ -15274,7 +15544,7 @@
  msgstr ""
  
  #. (itstool) path: chapter/para
-@@ -12981,10 +16392,11 @@
+@@ -12981,10 +16493,11 @@
  "on top of <classname>Gio::Application</classname>. In this chapter we'll "
  "build a simple application by starting from scratch, adding more and more "
  "pieces over time. Along the way, we'll learn about "
@@ -15290,7 +15560,7 @@
  msgstr ""
  
  #. (itstool) path: chapter/para
-@@ -12996,11 +16408,12 @@
+@@ -12996,11 +16509,12 @@
  "online in the <link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
  "documentation/tree/master/examples/book/buildapp\"><application>gtkmm-"
  "documentation</application> git repository</link>. You can build each "
@@ -15308,7 +15578,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -13012,8 +16425,8 @@
+@@ -13012,8 +16526,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8264
  msgid ""
@@ -15319,7 +15589,7 @@
  "<methodname>Gtk::Application::run()</methodname> on an instance of our "
  "application class."
  msgstr ""
-@@ -13033,34 +16446,37 @@
+@@ -13033,34 +16547,37 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8279
  msgid ""
@@ -15369,7 +15639,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -13099,8 +16515,8 @@
+@@ -13099,8 +16616,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8317
  msgid ""
@@ -15380,7 +15650,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -13113,8 +16529,8 @@
+@@ -13113,8 +16630,8 @@
  #: C/index-in.docbook:8324
  msgid ""
  "In this step, we use a <classname>Gtk::Builder</classname> instance to "
@@ -15391,7 +15661,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -13141,24 +16557,27 @@
+@@ -13141,24 +16658,27 @@
  #. (itstool) path: para/screen
  #: C/index-in.docbook:8353
  #, no-wrap
@@ -15432,7 +15702,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -13181,8 +16600,8 @@
+@@ -13181,8 +16701,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8371
  msgid ""
@@ -15443,7 +15713,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -13210,10 +16629,11 @@
+@@ -13210,10 +16730,11 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8389
  msgid ""
@@ -15459,7 +15729,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -13228,8 +16648,8 @@
+@@ -13228,8 +16749,8 @@
  msgid ""
  "The stack switcher gets all its information it needs to display tabs from "
  "the stack that it belongs to. Here, we are passing the label to show for "
@@ -15470,7 +15740,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -13252,8 +16672,8 @@
+@@ -13252,8 +16773,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8418
  msgid ""
@@ -15481,7 +15751,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -13265,8 +16685,8 @@
+@@ -13265,8 +16786,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8425
  msgid ""
@@ -15492,7 +15762,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -13280,16 +16700,16 @@
+@@ -13280,16 +16801,16 @@
  #: C/index-in.docbook:8435
  msgid ""
  "To make the menu appear, we have to load the ui file and associate the "
@@ -15514,7 +15784,7 @@
  "primary application instance."
  msgstr ""
  
-@@ -13322,8 +16742,8 @@
+@@ -13322,8 +16843,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8464
  msgid ""
@@ -15525,7 +15795,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -13352,13 +16772,14 @@
+@@ -13352,13 +16873,14 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8483
  msgid ""
@@ -15546,7 +15816,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -13410,10 +16831,10 @@
+@@ -13410,10 +16932,10 @@
  "we've already seen in <classname>ExampleAppWindow</classname>: a "
  "<classname>Gtk::Builder</classname> ui file and settings bindings. In this "
  "case the bindings are more involved, though. We use "
@@ -15561,7 +15831,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -13456,8 +16877,8 @@
+@@ -13456,8 +16978,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8545
  msgid ""
@@ -15572,7 +15842,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -13471,26 +16892,26 @@
+@@ -13471,26 +16993,26 @@
  msgid ""
  "We continue to flesh out the functionality of our application. For now, we "
  "add search. <application>gtkmm</application> supports this with "
@@ -15608,7 +15878,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -13516,6 +16937,24 @@
+@@ -13516,6 +17038,24 @@
  "}\n"
  "</code>"
  msgstr ""
@@ -15633,7 +15903,7 @@
  
  #. (itstool) path: section/para
  #: C/index-in.docbook:8587
-@@ -13537,8 +16976,8 @@
+@@ -13537,8 +17077,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8598
  msgid ""
@@ -15644,7 +15914,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -13560,8 +16999,8 @@
+@@ -13560,8 +17100,8 @@
  #: C/index-in.docbook:8611
  msgid ""
  "The code to populate the sidebar with buttons for the words found in each "
@@ -15655,7 +15925,7 @@
  "the ui file <filename>gears_menu.ui</filename>."
  msgstr ""
  
-@@ -13570,8 +17009,8 @@
+@@ -13570,8 +17110,8 @@
  msgid ""
  "To connect the menu item to the new <literal>show-words</literal> setting, "
  "we use a <classname>Gio::Action</classname> corresponding to the given "
@@ -15666,7 +15936,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -13587,6 +17026,14 @@
+@@ -13587,6 +17127,14 @@
  "add_action(m_settings-&gt;create_action(\"show-words\"));\n"
  "</code>"
  msgstr ""
@@ -15681,7 +15951,7 @@
  
  #. (itstool) path: section/para
  #: C/index-in.docbook:8632
-@@ -13608,8 +17055,8 @@
+@@ -13608,8 +17156,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8643
  msgid ""
@@ -15692,7 +15962,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -13690,8 +17137,8 @@
+@@ -13690,8 +17238,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8696
  msgid ""
@@ -15703,7 +15973,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -13703,8 +17150,8 @@
+@@ -13703,8 +17251,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8703
  msgid ""
@@ -15714,7 +15984,7 @@
  "window, and its type is <literal>titlebar</literal>. This is set in the "
  "<filename>window.ui</filename> file."
  msgstr ""
-@@ -13714,8 +17161,8 @@
+@@ -13714,8 +17262,8 @@
  msgid ""
  "Here we'll just make two small changes to the header bar. The "
  "<literal>decoration-layout</literal> property is set in the "
@@ -15725,7 +15995,7 @@
  "file, and set up this icon as the window icon. In "
  "<classname>ExampleAppWindow</classname>'s constructor:"
  msgstr ""
-@@ -13759,8 +17206,8 @@
+@@ -13759,8 +17307,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8739
  msgid ""
@@ -15736,7 +16006,7 @@
  msgstr ""
  
  #. (itstool) path: chapter/title
-@@ -13780,26 +17227,28 @@
+@@ -13780,26 +17328,28 @@
  #. (itstool) path: chapter/para
  #: C/index-in.docbook:8754
  msgid ""
@@ -15775,7 +16045,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/title
-@@ -13810,28 +17259,28 @@
+@@ -13810,28 +17360,28 @@
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:8777
  msgid ""
@@ -15814,7 +16084,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/para
-@@ -13846,8 +17295,8 @@
+@@ -13846,8 +17396,8 @@
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:8802
  msgid ""
@@ -15825,7 +16095,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/para
-@@ -13934,6 +17383,9 @@
+@@ -13934,6 +17484,9 @@
  "auto&amp; underlying = *refPixbuf; // Possible, but not recommended\n"
  "</code>"
  msgstr ""
@@ -15835,7 +16105,7 @@
  
  #. (itstool) path: section/title
  #: C/index-in.docbook:8845
-@@ -13989,8 +17441,8 @@
+@@ -13989,8 +17542,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8867
  msgid ""
@@ -15846,7 +16116,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -14009,8 +17461,8 @@
+@@ -14009,8 +17562,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8878
  msgid ""
@@ -15857,7 +16127,7 @@
  "do that yourself."
  msgstr ""
  
-@@ -14022,20 +17474,21 @@
+@@ -14022,20 +17575,21 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8886
  msgid ""
@@ -15888,7 +16158,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -14057,8 +17510,8 @@
+@@ -14057,8 +17611,8 @@
  msgid ""
  "<application>gtkmm</application> widget classes have signal accessor "
  "methods, such as <methodname>Gtk::Button::signal_clicked()</methodname>, "
@@ -15899,7 +16169,7 @@
  "<application>gtkmm</application>, the signal handler can be almost any kind "
  "of function, but you will probably want to use a class method. Among "
  "<application>GTK</application> C coders, these signal handlers are often "
-@@ -14139,21 +17592,23 @@
+@@ -14139,21 +17693,23 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:8987
  msgid ""
@@ -15933,7 +16203,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -14162,9 +17617,9 @@
+@@ -14162,9 +17718,9 @@
  "A <phrase role=\"nowrap\">C++</phrase> lambda expression is a functor which "
  "can be implicitly converted to a <classname>sigc::slot</classname> in the "
  "call to <methodname>connect()</methodname>. A lambda expression can be used "
@@ -15946,7 +16216,7 @@
  "<classname>sigc::trackable</classname>-derived object goes out of scope."
  msgstr ""
  
-@@ -14203,15 +17658,15 @@
+@@ -14203,15 +17759,15 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9038
  msgid ""
@@ -15966,7 +16236,7 @@
  "which is the object that our new slot will be pointing at. The second "
  "argument is a pointer to one of its methods. This particular version of "
  "<function>sigc::mem_fun()</function> creates a slot which will, when "
-@@ -14222,8 +17677,8 @@
+@@ -14222,8 +17778,8 @@
  #: C/index-in.docbook:9050
  msgid ""
  "Another thing to note about this example is that we made the call to "
@@ -15977,7 +16247,7 @@
  "called."
  msgstr ""
  
-@@ -14233,9 +17688,10 @@
+@@ -14233,9 +17789,10 @@
  "We just told you that the button's <literal>clicked</literal> signal is "
  "expecting to call a method with no arguments. All signals have requirements "
  "like this - you can't hook a function with two arguments to a signal "
@@ -15991,7 +16261,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -14246,10 +17702,10 @@
+@@ -14246,10 +17803,10 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9071
  msgid ""
@@ -16006,7 +16276,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -14264,8 +17720,8 @@
+@@ -14264,8 +17821,8 @@
  #: C/index-in.docbook:9080
  msgid ""
  "Other than the signal's name (<literal>focus</literal>), the template "
@@ -16017,7 +16287,7 @@
  "parentheses, <type>Gtk::DirectionType</type>, is the type of this signal's "
  "first, and only, argument. By looking at the reference documentation, you "
  "can see the names of the arguments too."
-@@ -14291,8 +17747,8 @@
+@@ -14291,8 +17848,8 @@
  msgid ""
  "It follows the same form. The first type is <type>void</type>, so that "
  "should be our signal handler's return type. The following three types are "
@@ -16028,7 +16298,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -14347,8 +17803,8 @@
+@@ -14347,8 +17904,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9135
  msgid ""
@@ -16039,7 +16309,7 @@
  "override the default signal handler, such as Button::on_clicked(). This can "
  "be a lot simpler than hooking up signal handlers for everything."
  msgstr ""
-@@ -14398,6 +17854,22 @@
+@@ -14398,6 +17955,22 @@
  "}\n"
  "</code>"
  msgstr ""
@@ -16062,7 +16332,7 @@
  
  #. (itstool) path: section/para
  #: C/index-in.docbook:9173
-@@ -14405,24 +17877,24 @@
+@@ -14405,24 +17978,24 @@
  "Here we define a new class called <classname>OverriddenButton</classname>, "
  "which inherits from <classname>Gtk::Button</classname>. The only thing we "
  "change is the <methodname>on_clicked()</methodname> method, which is called "
@@ -16099,7 +16369,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -14433,8 +17905,8 @@
+@@ -14433,8 +18006,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9200
  msgid ""
@@ -16110,7 +16380,7 @@
  "instance, you might want to know which button was clicked. You can do this "
  "with <function>sigc::bind()</function>. Here's some code from the <link "
  "linkend=\"sec-helloworld2\">helloworld2</link> example."
-@@ -14451,10 +17923,10 @@
+@@ -14451,10 +18024,10 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9208
  msgid ""
@@ -16125,7 +16395,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -14474,13 +17946,13 @@
+@@ -14474,13 +18047,13 @@
  #: C/index-in.docbook:9217
  msgid ""
  "<function>sigc::bind()</function> is not commonly used, but you might find "
@@ -16146,7 +16416,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -14491,8 +17963,8 @@
+@@ -14491,8 +18064,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9231
  msgid ""
@@ -16157,7 +16427,7 @@
  "Instead, you use a subclass of <classname>Gtk::EventController</classname>, "
  "such as <classname>Gtk::EventControllerKey</classname> or "
  "<classname>Gtk::GestureClick</classname>. Event controllers can be added to "
-@@ -14503,12 +17975,13 @@
+@@ -14503,12 +18076,13 @@
  #: C/index-in.docbook:9238
  msgid ""
  "You might occasionally find it useful to handle events when there's "
@@ -16177,7 +16447,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -14516,10 +17989,10 @@
+@@ -14516,10 +18090,10 @@
  msgid ""
  "Some event controller signals behave slightly differently. The value "
  "returned from the signal handler indicates whether it has fully \"handled\" "
@@ -16192,7 +16462,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -14555,12 +18028,12 @@
+@@ -14555,12 +18129,12 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9276
  msgid ""
@@ -16211,7 +16481,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -14593,14 +18066,15 @@
+@@ -14593,14 +18167,15 @@
  
  #. (itstool) path: section/para
  #: C/index-in.docbook:9299
@@ -16230,7 +16500,7 @@
  "handling in more detail."
  msgstr ""
  
-@@ -14612,17 +18086,17 @@
+@@ -14612,17 +18187,17 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9317
  msgid ""
@@ -16254,7 +16524,7 @@
  "debugger</link>."
  msgstr ""
  
-@@ -14680,8 +18154,9 @@
+@@ -14680,8 +18255,9 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9359
  msgid ""
@@ -16266,7 +16536,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -14742,8 +18217,8 @@
+@@ -14742,8 +18318,8 @@
  #: C/index-in.docbook:9399
  msgid ""
  "The exception is caught in <application>glibmm</application>, and the "
@@ -16277,7 +16547,7 @@
  "signal handler is caught in <application>glibmm</application> or "
  "<application>gtkmm</application>, and <application>gdb</application> can't "
  "see where it was thrown."
-@@ -14752,8 +18227,8 @@
+@@ -14752,8 +18328,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9405
  msgid ""
@@ -16288,7 +16558,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -14815,10 +18290,10 @@
+@@ -14815,10 +18391,10 @@
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:9448
  msgid ""
@@ -16303,7 +16573,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/para
-@@ -14835,9 +18310,9 @@
+@@ -14835,9 +18411,9 @@
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:9461
  msgid ""
@@ -16316,7 +16586,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/programlisting
-@@ -14852,8 +18327,8 @@
+@@ -14852,8 +18428,8 @@
  #: C/index-in.docbook:9468
  msgid ""
  "You could just declare that signal as a public member variable, but some "
@@ -16327,7 +16597,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/programlisting
-@@ -14877,6 +18352,22 @@
+@@ -14877,6 +18453,22 @@
  "}\n"
  "</code>"
  msgstr ""
@@ -16350,7 +16620,7 @@
  
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:9490
-@@ -14902,8 +18393,8 @@
+@@ -14902,8 +18494,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9505
  msgid ""
@@ -16361,7 +16631,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/title
-@@ -14930,9 +18421,9 @@
+@@ -14930,9 +18522,9 @@
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:9529
  msgid ""
@@ -16374,7 +16644,7 @@
  "And, unlike <application>Qt</application>, <application>gtkmm</application> "
  "achieves this without modifying the <phrase role=\"nowrap\">C++</phrase> "
  "language."
-@@ -14952,13 +18443,13 @@
+@@ -14952,13 +18544,13 @@
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:9543
  msgid ""
@@ -16395,7 +16665,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/title
-@@ -14970,8 +18461,8 @@
+@@ -14970,8 +18562,8 @@
  #: C/index-in.docbook:9555
  msgid ""
  "One of the major advantages of <application>gtkmm</application> is that it "
@@ -16406,7 +16676,7 @@
  "vice versa) with few modifications to the source."
  msgstr ""
  
-@@ -14981,60 +18472,62 @@
+@@ -14981,60 +18573,62 @@
  "<application>gtkmm</application> currently works with the <link "
  "xlink:href=\"http://mingw.org/\">MinGW/GCC compiler</link> with a compiler "
  "version that supports <phrase role=\"nowrap\">C++17</phrase>, such as gcc 7 "
@@ -16492,7 +16762,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/title
-@@ -15046,26 +18539,28 @@
+@@ -15046,26 +18640,28 @@
  #: C/index-in.docbook:9598
  msgid ""
  "If you are interested in helping out with the development of "
@@ -16536,7 +16806,7 @@
  msgstr ""
  
  #. (itstool) path: note/para
-@@ -15084,9 +18579,9 @@
+@@ -15084,9 +18680,9 @@
  msgid ""
  "<application>gnome-build-meta</application> is an alternative to "
  "<application>jhbuild</application>. It is described at the <link "
@@ -16549,7 +16819,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -15104,12 +18599,12 @@
+@@ -15104,12 +18700,12 @@
  #: C/index-in.docbook:9632
  msgid ""
  "To set up <application>jhbuild</application>, follow the basic installation "
@@ -16568,7 +16838,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -15117,8 +18612,8 @@
+@@ -15117,8 +18713,8 @@
  msgid ""
  "The <application>gtkmm</application> module is defined in the "
  "<filename>gnome-suites-core-deps-latest.modules</filename> moduleset. So "
@@ -16579,7 +16849,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -15130,10 +18625,10 @@
+@@ -15130,10 +18726,10 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9647
  msgid ""
@@ -16594,7 +16864,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -15162,28 +18657,28 @@
+@@ -15162,28 +18758,28 @@
  #. (itstool) path: important/para
  #: C/index-in.docbook:9665
  msgid ""
@@ -16639,7 +16909,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -15191,11 +18686,12 @@
+@@ -15191,11 +18787,12 @@
  msgid ""
  "When you downloaded <application>jhbuild</application> from the git "
  "repository, you got a number of <filename>.modules</filename> files, "
@@ -16657,7 +16927,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -15219,15 +18715,15 @@
+@@ -15219,15 +18816,15 @@
  "above, building <application>gtkmm</application> should be relatively "
  "straightforward. The first time you run <application>jhbuild</application>, "
  "you should run the following sequence of commands to ensure that "
@@ -16677,7 +16947,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -15236,8 +18732,8 @@
+@@ -15236,8 +18833,8 @@
  "If everything worked correctly, you should be able to build "
  "<application>gtkmm</application> and all of its dependencies from git by "
  "executing <command>jhbuild build</command> (or, if you didn't specify "
@@ -16688,7 +16958,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -15249,8 +18745,8 @@
+@@ -15249,8 +18846,8 @@
  "files that changed since the last build. Alternatively, after you've built "
  "and installed <application>gtkmm</application> the first time, you can "
  "rebuild <application>gtkmm</application> by itself (without rebuilding all "
@@ -16699,7 +16969,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -15264,15 +18760,15 @@
+@@ -15264,15 +18861,15 @@
  "After you've installed the git version of <application>gtkmm</application>, "
  "you're ready to start using and experimenting with it. In order to use the "
  "new version of <application>gtkmm</application> you've just installed, you "
@@ -16724,7 +16994,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -15283,10 +18779,10 @@
+@@ -15283,10 +18880,10 @@
  "<command>jhbuild shell</command> command to start a new shell with the "
  "<application>jhbuild</application> environment set up. Alternatively, you "
  "can execute a one-off command in the <application>jhbuild</application> "
@@ -16739,7 +17009,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/title
-@@ -15297,10 +18793,11 @@
+@@ -15297,10 +18894,11 @@
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:9766
  msgid ""
@@ -16755,7 +17025,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/para
-@@ -15322,10 +18819,10 @@
+@@ -15322,10 +18920,10 @@
  "tools such as <command>gmmproc</command> and "
  "<filename>generate_wrap_init.pl</filename>, which are included in "
  "<application>glibmm</application>. In theory you could write your own build "
@@ -16770,7 +17040,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -15346,11 +18843,11 @@
+@@ -15346,11 +18944,11 @@
  #: C/index-in.docbook:9794
  msgid ""
  "Typically our wrapper library would be called libsomethingmm. We can start "
@@ -16786,7 +17056,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -15415,16 +18912,16 @@
+@@ -15415,16 +19013,16 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9828
  msgid ""
@@ -16807,7 +17077,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -15444,10 +18941,10 @@
+@@ -15444,10 +19042,10 @@
  #: C/index-in.docbook:9840
  msgid ""
  "Now we edit the files to adapt them to our needs. You might prefer to use a "
@@ -16822,7 +17092,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -15455,17 +18952,18 @@
+@@ -15455,17 +19053,18 @@
  msgid ""
  "All mentions of <varname>skeleton</varname> should be replaced by the "
  "correct name of the C library you are wrapping, such as \"something\" or "
@@ -16847,7 +17117,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -15479,8 +18977,8 @@
+@@ -15479,8 +19078,8 @@
  "It is common for binding modules to track the version number of the library "
  "they are wrapping. So, for instance, if the C library is at version 1.23.4, "
  "then the initial version of the binding module would be 1.23.0. However, "
@@ -16858,7 +17128,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/para
-@@ -15493,8 +18991,8 @@
+@@ -15493,8 +19092,8 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:9864
  msgid ""
@@ -16869,7 +17139,7 @@
  "(<application>libsomething</application>)."
  msgstr ""
  
-@@ -15533,8 +19031,8 @@
+@@ -15533,8 +19132,8 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:9888
  msgid ""
@@ -16880,7 +17150,7 @@
  msgstr ""
  
  #. (itstool) path: varlistentry/term
-@@ -15545,8 +19043,8 @@
+@@ -15545,8 +19144,8 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:9893
  msgid ""
@@ -16891,7 +17161,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -15564,10 +19062,11 @@
+@@ -15564,10 +19163,11 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9905
  msgid ""
@@ -16907,7 +17177,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -15682,20 +19181,20 @@
+@@ -15682,20 +19282,20 @@
  #: C/index-in.docbook:9955
  msgid ""
  "The <filename>skeletonmm/tools/generate_defs_and_docs.sh</filename> script "
@@ -16937,7 +17207,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -15712,8 +19211,8 @@
+@@ -15712,8 +19312,8 @@
  #: C/index-in.docbook:9971
  msgid ""
  "This <filename>.defs</filename> file describes objects and their functions. "
@@ -16948,7 +17218,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -15732,8 +19231,8 @@
+@@ -15732,8 +19332,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9982
  msgid ""
@@ -16959,7 +17229,7 @@
  "which you can also find in glibmm's <filename>tools/defs_gen</filename> "
  "directory. For instance,"
  msgstr ""
-@@ -15754,10 +19253,10 @@
+@@ -15754,10 +19354,10 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:9993
  msgid ""
@@ -16974,7 +17244,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -15772,21 +19271,23 @@
+@@ -15772,21 +19372,23 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10001
  msgid ""
@@ -17007,7 +17277,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -15817,10 +19318,10 @@
+@@ -15817,10 +19419,10 @@
  #: C/index-in.docbook:10029
  msgid ""
  "This <filename>.defs</filename> file describes virtual functions (vfuncs). "
@@ -17022,7 +17292,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -15831,10 +19332,10 @@
+@@ -15831,10 +19433,10 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10041
  msgid ""
@@ -17037,7 +17307,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -15867,11 +19368,12 @@
+@@ -15867,11 +19469,12 @@
  msgid ""
  "The .hg and .ccg source files are very much like .h and .cc <phrase "
  "role=\"nowrap\">C++</phrase> source files, but they contain extra macros, "
@@ -17055,7 +17325,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -15920,6 +19422,38 @@
+@@ -15920,6 +19523,38 @@
  "} // namespace Gtk\n"
  "</code>"
  msgstr ""
@@ -17094,7 +17364,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/index-in.docbook:10109
-@@ -16000,8 +19534,8 @@
+@@ -16000,8 +19635,8 @@
  #: C/index-in.docbook:10136
  msgid ""
  "The .h and .cc files will be generated from the .hg and .ccg files by "
@@ -17105,7 +17375,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -16024,10 +19558,10 @@
+@@ -16024,10 +19659,10 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10146
  msgid ""
@@ -17120,7 +17390,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -16045,12 +19579,13 @@
+@@ -16045,12 +19680,13 @@
  msgid ""
  "The macros that you use in the .hg and .ccg files often need to know how to "
  "convert a <phrase role=\"nowrap\">C++</phrase> type to a C type, or vice-"
@@ -17140,7 +17410,7 @@
  "<classname>Gtk::TreeView</classname> pointer:"
  msgstr ""
  
-@@ -16108,12 +19643,12 @@
+@@ -16108,12 +19744,12 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10193
  msgid ""
@@ -17159,7 +17429,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -16129,8 +19664,8 @@
+@@ -16129,8 +19765,8 @@
  msgid ""
  "<literal>$3</literal> will be replaced by the output parameter name of the "
  "<phrase role=\"nowrap\">C++</phrase> method and <literal>$4</literal> will "
@@ -17170,7 +17440,7 @@
  "also be replaced by the <phrase role=\"nowrap\">C++</phrase> type without "
  "the ampersand (&amp;) and <literal>$2</literal> will be replaced by the C "
  "type."
-@@ -16162,11 +19697,11 @@
+@@ -16162,11 +19798,11 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10223
  msgid ""
@@ -17187,7 +17457,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -16186,15 +19721,15 @@
+@@ -16186,15 +19822,15 @@
  #: C/index-in.docbook:10234
  msgid ""
  "<function>_CLASS_GOBJECT( C++ class, C class, C casting macro, C++ base "
@@ -17207,7 +17477,7 @@
  "<filename>adjustment.hg</filename>:"
  msgstr ""
  
-@@ -16222,15 +19757,15 @@
+@@ -16222,15 +19858,15 @@
  #: C/index-in.docbook:10247
  msgid ""
  "<function>_CLASS_GTKOBJECT( C++ class, C class, C casting macro, C++ base "
@@ -17227,7 +17497,7 @@
  "<filename>button.hg</filename>:"
  msgstr ""
  
-@@ -16254,13 +19789,13 @@
+@@ -16254,13 +19890,13 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10257
  msgid ""
@@ -17248,7 +17518,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -16278,8 +19813,8 @@
+@@ -16278,8 +19914,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10272
  msgid ""
@@ -17259,7 +17529,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -16312,8 +19847,8 @@
+@@ -16312,8 +19948,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10286
  msgid ""
@@ -17270,7 +17540,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -16371,8 +19906,8 @@
+@@ -16371,8 +20007,8 @@
  #: C/index-in.docbook:10308
  msgid ""
  "This macro declares a wrapper for a reference-counted opaque struct. The "
@@ -17281,7 +17551,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -16442,8 +19977,8 @@
+@@ -16442,8 +20078,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10336
  msgid ""
@@ -17292,7 +17562,7 @@
  "prefix (optional) )</function>"
  msgstr ""
  
-@@ -16488,23 +20023,23 @@
+@@ -16488,23 +20124,23 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10357
  msgid ""
@@ -17328,7 +17598,7 @@
  "corresponding <function>_WRAP_CREATE()</function> in the public section. "
  "This prevents the class from being instantiated without using a "
  "<classname>RefPtr</classname>. For instance:"
-@@ -16559,9 +20094,9 @@
+@@ -16559,9 +20195,9 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:10405
  msgid ""
@@ -17341,7 +17611,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -16579,12 +20114,12 @@
+@@ -16579,12 +20215,12 @@
  msgid ""
  "When a constructor must be partly hand written because, for instance, the "
  "<function>*_new()</function> C function's parameters do not correspond "
@@ -17360,7 +17630,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -16621,8 +20156,9 @@
+@@ -16621,8 +20257,9 @@
  #: C/index-in.docbook:10445
  msgid ""
  "Suppresses declaration and definition of default constructor in "
@@ -17372,7 +17642,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -16634,25 +20170,25 @@
+@@ -16634,25 +20271,25 @@
  #: C/index-in.docbook:10454
  msgid ""
  "Suppresses declaration and definition of the constructor that takes a "
@@ -17406,7 +17676,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -16724,8 +20260,8 @@
+@@ -16724,8 +20361,8 @@
  #: C/index-in.docbook:10509
  msgid ""
  "Suppresses definition of <function>Glib::wrap()</function> function in "
@@ -17417,7 +17687,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -16737,10 +20273,12 @@
+@@ -16737,10 +20374,12 @@
  #: C/index-in.docbook:10517
  msgid ""
  "Suppresses declaration and definition of <function>Glib::wrap()</function> "
@@ -17434,7 +17704,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -16756,8 +20294,8 @@
+@@ -16756,8 +20395,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10532
  msgid ""
@@ -17445,7 +17715,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -16783,11 +20321,12 @@
+@@ -16783,11 +20422,12 @@
  #: C/index-in.docbook:10537
  msgid ""
  "The C function (e.g. <function>gtk_entry_set_text</function>) is described "
@@ -17463,7 +17733,7 @@
  msgstr ""
  
  #. (itstool) path: varlistentry/term
-@@ -16810,12 +20349,12 @@
+@@ -16810,12 +20450,12 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:10555
  msgid ""
@@ -17482,7 +17752,7 @@
  "Glib::ConvertError\"</code>"
  msgstr ""
  
-@@ -16894,10 +20433,10 @@
+@@ -16894,10 +20534,10 @@
  msgid ""
  "Specifies the name of the slot parameter of the method, if it has one. This "
  "enables <command>gmmproc</command> to generate code to copy the slot and "
@@ -17497,7 +17767,7 @@
  msgstr ""
  
  #. (itstool) path: varlistentry/term
-@@ -16923,9 +20462,9 @@
+@@ -16923,9 +20563,9 @@
  #: C/index-in.docbook:10626 C/index-in.docbook:10966
  msgid ""
  "Tells <command>gmmproc</command> not to pass a copy of the slot to the C "
@@ -17510,7 +17780,7 @@
  "options respectively."
  msgstr ""
  
-@@ -16938,9 +20477,9 @@
+@@ -16938,9 +20578,9 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:10639
  msgid ""
@@ -17523,7 +17793,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/para
-@@ -16958,8 +20497,8 @@
+@@ -16958,8 +20598,8 @@
  "Wrapping <classname>GList*</classname> and <classname>GSList*</classname> "
  "parameters: First, you need to discover what objects are contained in the "
  "list's data field for each item, usually by reading the documentation for "
@@ -17534,7 +17804,7 @@
  "<code>std::vector&lt;Glib::RefPtr&lt;Gdk::Pixbuf&gt;&gt;</code>. You may "
  "need to define a Traits type to specify how the C and <phrase "
  "role=\"nowrap\">C++</phrase> types should be converted."
-@@ -16973,23 +20512,27 @@
+@@ -16973,23 +20613,27 @@
  "whether it should release the items in the list, again by reading the "
  "documentation of the C function. With this information you can choose the "
  "ownership (none, shallow or deep) for the m4 conversion rule, which you "
@@ -17569,7 +17839,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -17028,12 +20571,12 @@
+@@ -17028,12 +20672,12 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:10685
  msgid ""
@@ -17588,7 +17858,7 @@
  "Glib::ConvertError\"</code>"
  msgstr ""
  
-@@ -17058,12 +20601,13 @@
+@@ -17058,12 +20702,13 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10717
  msgid ""
@@ -17608,7 +17878,7 @@
  msgstr ""
  
  #. (itstool) path: para/literallayout
-@@ -17097,10 +20641,10 @@
+@@ -17097,10 +20742,10 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10738
  msgid ""
@@ -17623,7 +17893,7 @@
  "discover the C parameter types and the .m4 convert files to discover "
  "appropriate type conversions."
  msgstr ""
-@@ -17108,8 +20652,8 @@
+@@ -17108,8 +20753,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10744
  msgid ""
@@ -17634,7 +17904,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -17129,8 +20673,8 @@
+@@ -17129,8 +20774,8 @@
  #: C/index-in.docbook:10748
  msgid ""
  "Signals usually have function pointers in the GTK struct, with a "
@@ -17645,7 +17915,7 @@
  msgstr ""
  
  #. (itstool) path: varlistentry/term
-@@ -17144,8 +20688,8 @@
+@@ -17144,8 +20789,8 @@
  "Do not generate an <function>on_something()</function> virtual method to "
  "allow easy overriding of the default signal handler. Use this when adding a "
  "signal with a default signal handler would break the ABI by increasing the "
@@ -17656,7 +17926,7 @@
  msgstr ""
  
  #. (itstool) path: varlistentry/term
-@@ -17157,8 +20701,8 @@
+@@ -17157,8 +20802,8 @@
  #: C/index-in.docbook:10767
  msgid ""
  "Generate a declaration of the <function>on_something()</function> virtual "
@@ -17667,7 +17937,7 @@
  "definition by hand."
  msgstr ""
  
-@@ -17170,8 +20714,8 @@
+@@ -17170,8 +20815,8 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:10776
  msgid ""
@@ -17678,7 +17948,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/para
-@@ -17220,9 +20764,10 @@
+@@ -17220,9 +20865,10 @@
  "Used in conjunction with the <literal>detail_name</literal> option to "
  "generate two <methodname>signal_something()</methodname> methods, one "
  "without a parameter and one with a parameter without a default value. With "
@@ -17692,7 +17962,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -17233,8 +20778,8 @@
+@@ -17233,8 +20879,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10844
  msgid ""
@@ -17703,7 +17973,7 @@
  "<phrase role=\"nowrap\">C++</phrase> type for the property. "
  "<command>gmmproc</command> uses the .defs file to discover the C type and "
  "the .m4 convert files to discover appropriate type conversions."
-@@ -17261,8 +20806,8 @@
+@@ -17261,8 +20907,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:10875
  msgid ""
@@ -17714,7 +17984,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -17289,8 +20834,8 @@
+@@ -17289,8 +20935,8 @@
  msgid ""
  "The C function (e.g. <function>get_request_mode</function>) is described "
  "more fully in the <filename>*_vfuncs.defs</filename> file, and the "
@@ -17725,7 +17995,7 @@
  "type. Conversions can also be written in the .hg file. Virtual functions "
  "often require special conversions that are best kept local to the .hg file "
  "where they are used."
-@@ -17313,8 +20858,8 @@
+@@ -17313,8 +20959,8 @@
  #: C/index-in.docbook:10899
  msgid ""
  "Do an extra <function>reference()</function> on the return value of an "
@@ -17736,7 +18006,7 @@
  msgstr ""
  
  #. (itstool) path: varlistentry/term
-@@ -17379,20 +20924,21 @@
+@@ -17379,20 +21025,21 @@
  #: C/index-in.docbook:10982
  msgid ""
  "Defines a non-default return value, used only if the <phrase "
@@ -17767,7 +18037,7 @@
  "<parameter>refreturn_ctype</parameter> is required."
  msgstr ""
  
-@@ -17442,9 +20988,9 @@
+@@ -17442,9 +21089,9 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11035
  msgid ""
@@ -17780,7 +18050,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -17469,10 +21015,10 @@
+@@ -17469,10 +21116,10 @@
  #: C/index-in.docbook:11045
  msgid ""
  "Use this option, if the enum is not a <classname>GType</classname>. This is "
@@ -17795,7 +18065,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/para
-@@ -17504,8 +21050,8 @@
+@@ -17504,8 +21151,8 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:11061
  msgid ""
@@ -17806,7 +18076,7 @@
  "correct function name from the name of the C enum type."
  msgstr ""
  
-@@ -17584,9 +21130,9 @@
+@@ -17584,9 +21231,9 @@
  #: C/index-in.docbook:11095
  msgid ""
  "Typically used for a C preprocessor macro defined as "
@@ -17819,7 +18089,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -17598,13 +21144,14 @@
+@@ -17598,13 +21245,14 @@
  #: C/index-in.docbook:11121
  msgid ""
  "This macro just generates a Doxygen documentation block for the enum. This "
@@ -17841,7 +18111,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -17615,8 +21162,8 @@
+@@ -17615,8 +21263,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11135
  msgid ""
@@ -17852,7 +18122,7 @@
  "enum and a <methodname>code()</methodname> method. You must specify the "
  "desired <phrase role=\"nowrap\">C++</phrase> name, the name of the "
  "corresponding C enum, and the prefix for the C enum values."
-@@ -17724,6 +21271,9 @@
+@@ -17724,6 +21372,9 @@
  "// It's just a comment. It's difficult to find a real-world example.\n"
  "</code>"
  msgstr ""
@@ -17862,7 +18132,7 @@
  
  #. (itstool) path: section/title
  #: C/index-in.docbook:11179
-@@ -17785,12 +21335,12 @@
+@@ -17785,12 +21436,12 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11205
  msgid ""
@@ -17879,7 +18149,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -17825,10 +21375,10 @@
+@@ -17825,10 +21476,10 @@
  #: C/index-in.docbook:11222
  msgid ""
  "The <literal>{c_param_name}</literal> following the method parameter names "
@@ -17894,7 +18164,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -17844,12 +21394,12 @@
+@@ -17844,12 +21495,12 @@
  #. (itstool) path: warning/para
  #: C/index-in.docbook:11232
  msgid ""
@@ -17913,7 +18183,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -17860,12 +21410,13 @@
+@@ -17860,12 +21511,13 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11246
  msgid ""
@@ -17933,7 +18203,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -17879,12 +21430,12 @@
+@@ -17879,12 +21531,12 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11256
  msgid ""
@@ -17952,7 +18222,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -17915,8 +21466,8 @@
+@@ -17915,8 +21567,8 @@
  "of the wrapped C function (if it has one) to be placed in an output "
  "parameter of the <phrase role=\"nowrap\">C++</phrase> method instead of "
  "having the <phrase role=\"nowrap\">C++</phrase> method also return a value "
@@ -17963,7 +18233,7 @@
  "<literal>{OUT}</literal> to the output parameter name. For example, if "
  "<function>gtk_widget_get_request_mode()</function> is declared as the "
  "following:"
-@@ -17950,11 +21501,11 @@
+@@ -17950,11 +21602,11 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11290
  msgid ""
@@ -17980,7 +18250,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -17984,8 +21535,8 @@
+@@ -17984,8 +21636,8 @@
  "<function>_WRAP_METHOD()</function> also supports setting <phrase "
  "role=\"nowrap\">C++</phrase> output parameters from C output parameters if "
  "the C function being wrapped has any. Suppose, for example, that we want to "
@@ -17991,7 +18261,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -18020,15 +21571,16 @@
+@@ -18020,15 +21672,16 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11318
  msgid ""
@@ -18017,7 +18287,7 @@
  "char**</classname> such as the following:"
  msgstr ""
  
-@@ -18051,11 +21603,11 @@
+@@ -18051,11 +21704,11 @@
  msgid ""
  "A string-valued input parameter in a <phrase role=\"nowrap\">C++</phrase> "
  "method is usually a <type>const Glib::ustring&amp;</type> or a <type>const "
@@ -18034,7 +18304,7 @@
  "Other parameters must not be <literal>nullptr</literal>."
  msgstr ""
  
-@@ -18069,8 +21621,8 @@
+@@ -18069,8 +21722,8 @@
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:11351
  msgid ""
@@ -18045,7 +18315,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -18079,10 +21631,10 @@
+@@ -18079,10 +21732,10 @@
  "The default conversion in <function>_WRAP_METHOD()</function> and similar "
  "macros is <_:itemizedlist-1/> If the default conversion is not the best "
  "conversion, append <literal>{NULL}</literal> to a mandatory parameter or "
@@ -18060,7 +18330,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -18097,8 +21649,8 @@
+@@ -18097,8 +21750,8 @@
  "<phrase role=\"nowrap\">C++</phrase>. For example, there's no need for a "
  "<type>gboolean</type> type since <phrase role=\"nowrap\">C++</phrase> has "
  "<type>bool</type>. The following list shows some commonly-used types in C "
@@ -18071,7 +18341,7 @@
  msgstr ""
  
  #. (itstool) path: segmentedlist/segtitle
-@@ -18171,12 +21723,13 @@
+@@ -18171,12 +21824,13 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11388
  msgid ""
@@ -18089,7 +18359,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -18208,6 +21761,12 @@
+@@ -18208,6 +21862,12 @@
  "}\n"
  "</code>"
  msgstr ""
@@ -18102,7 +18372,7 @@
  
  #. (itstool) path: section/para
  #: C/index-in.docbook:11414
-@@ -18216,9 +21775,9 @@
+@@ -18216,9 +21876,9 @@
  "<filename>wrap_init.cc</filename> is generated by "
  "<filename>generate_wrap_init.pl</filename>, but the declaration in "
  "<filename>wrap_init.h</filename> is hand-coded, so you will need to adjust "
@@ -18115,7 +18385,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -18260,12 +21819,12 @@
+@@ -18260,12 +21920,12 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11437
  msgid ""
@@ -18132,7 +18402,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -18300,8 +21859,8 @@
+@@ -18300,8 +21960,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11452
  msgid ""
@@ -18143,7 +18413,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -18313,8 +21872,8 @@
+@@ -18313,8 +21973,8 @@
  #: C/index-in.docbook:11458
  msgid ""
  "By convention, glib/GTK-style objects have <function>*_new()</function> "
@@ -18154,7 +18424,7 @@
  "The input parameters are supplied to <function>g_object_new()</function> "
  "along with the names of the properties for which they are values. For "
  "instance,"
-@@ -18378,13 +21937,27 @@
+@@ -18378,13 +22038,27 @@
  "}\n"
  "</code>"
  msgstr ""
@@ -18185,7 +18455,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -18409,15 +21982,15 @@
+@@ -18409,15 +22083,15 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11510
  msgid ""
@@ -18205,7 +18475,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -18448,15 +22021,17 @@
+@@ -18448,15 +22122,17 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11534
  msgid ""
@@ -18232,7 +18502,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/title
-@@ -18486,16 +22061,16 @@
+@@ -18486,16 +22162,16 @@
  "functional and useful document \"free\" in the sense of freedom: to assure "
  "everyone the effective freedom to copy and redistribute it, with or without "
  "modifying it, either commercially or noncommercially. Secondarily, this "
@@ -18253,7 +18523,7 @@
  "GNU General Public License, which is a copyleft license designed for free "
  "software."
  msgstr ""
-@@ -18505,9 +22080,9 @@
+@@ -18505,9 +22181,9 @@
  msgid ""
  "We have designed this License in order to use it for manuals for free "
  "software, because free software needs free documentation: a free program "
@@ -18266,7 +18536,7 @@
  "printed book. We recommend this License principally for works whose purpose "
  "is instruction or reference."
  msgstr ""
-@@ -18542,8 +22117,8 @@
+@@ -18542,8 +22218,8 @@
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:11603
  msgid ""
@@ -18277,7 +18547,7 @@
  "authors of the Document to the Document's overall subject (or to related "
  "matters) and contains nothing that could fall directly within that overall "
  "subject. (Thus, if the Document is in part a textbook of mathematics, a "
-@@ -18559,9 +22134,9 @@
+@@ -18559,9 +22235,9 @@
  "The \"Invariant Sections\" are certain Secondary Sections whose titles are "
  "designated, as being those of Invariant Sections, in the notice that says "
  "that the Document is released under this License. If a section does not fit "
@@ -18290,7 +18560,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/para
-@@ -18569,8 +22144,8 @@
+@@ -18569,8 +22245,8 @@
  msgid ""
  "The \"Cover Texts\" are certain short passages of text that are listed, as "
  "Front-Cover Texts or Back-Cover Texts, in the notice that says that the "
@@ -18301,7 +18571,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/para
-@@ -18580,8 +22155,8 @@
+@@ -18580,8 +22256,8 @@
  "represented in a format whose specification is available to the general "
  "public, that is suitable for revising the document straightforwardly with "
  "generic text editors or (for images composed of pixels) generic paint "
@@ -18312,7 +18582,7 @@
  "variety of formats suitable for input to text formatters. A copy made in an "
  "otherwise Transparent file format whose markup, or absence of markup, has "
  "been arranged to thwart or discourage subsequent modification by readers is "
-@@ -18595,8 +22170,8 @@
+@@ -18595,8 +22271,8 @@
  msgid ""
  "Examples of suitable formats for Transparent copies include plain ASCII "
  "without markup, Texinfo input format, LaTeX input format, SGML or XML using "
@@ -18323,7 +18593,7 @@
  "include PNG, XCF and JPG. Opaque formats include proprietary formats that "
  "can be read and edited only by proprietary word processors, SGML or XML for "
  "which the DTD and/or processing tools are not generally available, and the "
-@@ -18610,16 +22185,16 @@
+@@ -18610,16 +22286,16 @@
  "The \"Title Page\" means, for a printed book, the title page itself, plus "
  "such following pages as are needed to hold, legibly, the material this "
  "License requires to appear in the title page. For works in formats which do "
@@ -18344,7 +18614,7 @@
  "translates XYZ in another language. (Here XYZ stands for a specific section "
  "name mentioned below, such as \"Acknowledgements\", \"Dedications\", "
  "\"Endorsements\", or \"History\".) To \"Preserve the Title\" of such a "
-@@ -18631,8 +22206,8 @@
+@@ -18631,8 +22307,8 @@
  #: C/index-in.docbook:11672
  msgid ""
  "The Document may include Warranty Disclaimers next to the notice which "
@@ -18355,7 +18625,7 @@
  "regards disclaiming warranties: any other implication that these Warranty "
  "Disclaimers may have is void and has no effect on the meaning of this "
  "License."
-@@ -18650,10 +22225,10 @@
+@@ -18650,10 +22326,10 @@
  "You may copy and distribute the Document in any medium, either commercially "
  "or noncommercially, provided that this License, the copyright notices, and "
  "the license notice saying this License applies to the Document are "
@@ -18370,7 +18640,7 @@
  "distribute a large enough number of copies you must also follow the "
  "conditions in section 3."
  msgstr ""
-@@ -18674,15 +22249,15 @@
+@@ -18674,15 +22350,15 @@
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:11701
  msgid ""
@@ -18395,7 +18665,7 @@
  "title of the Document and satisfy these conditions, can be treated as "
  "verbatim copying in other respects."
  msgstr ""
-@@ -18702,8 +22277,8 @@
+@@ -18702,8 +22378,8 @@
  "than 100, you must either include a machine-readable Transparent copy along "
  "with each Opaque copy, or state in or with each Opaque copy a computer-"
  "network location from which the general network-using public has access to "
@@ -18406,7 +18676,7 @@
  "must take reasonably prudent steps, when you begin distribution of Opaque "
  "copies in quantity, to ensure that this Transparent copy will remain thus "
  "accessible at the stated location until at least one year after the last "
-@@ -18715,8 +22290,8 @@
+@@ -18715,8 +22391,8 @@
  #: C/index-in.docbook:11733
  msgid ""
  "It is requested, but not required, that you contact the authors of the "
@@ -18417,7 +18687,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/bridgehead
-@@ -18729,21 +22304,21 @@
+@@ -18729,21 +22405,21 @@
  #: C/index-in.docbook:11742
  msgid ""
  "You may copy and distribute a Modified Version of the Document under the "
@@ -18449,7 +18719,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/simpara
-@@ -18751,8 +22326,8 @@
+@@ -18751,8 +22427,8 @@
  msgid ""
  "List on the Title Page, as authors, one or more persons or entities "
  "responsible for authorship of the modifications in the Modified Version, "
@@ -18460,7 +18730,7 @@
  "from this requirement."
  msgstr ""
  
-@@ -18798,12 +22373,12 @@
+@@ -18798,12 +22474,12 @@
  #. (itstool) path: listitem/simpara
  #: C/index-in.docbook:11805
  msgid ""
@@ -18479,7 +18749,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/simpara
-@@ -18811,8 +22386,8 @@
+@@ -18811,8 +22487,8 @@
  msgid ""
  "Preserve the network location, if any, given in the Document for public "
  "access to a Transparent copy of the Document, and likewise the network "
@@ -18490,7 +18760,7 @@
  "for a work that was published at least four years before the Document "
  "itself, or if the original publisher of the version it refers to gives "
  "permission."
-@@ -18830,8 +22405,8 @@
+@@ -18830,8 +22506,8 @@
  #. (itstool) path: listitem/simpara
  #: C/index-in.docbook:11835
  msgid ""
@@ -18501,7 +18771,7 @@
  "part of the section titles."
  msgstr ""
  
-@@ -18860,8 +22435,8 @@
+@@ -18860,8 +22536,8 @@
  "If the Modified Version includes new front-matter sections or appendices "
  "that qualify as Secondary Sections and contain no material copied from the "
  "Document, you may at your option designate some or all of these sections as "
@@ -18512,7 +18782,7 @@
  "any other section titles."
  msgstr ""
  
-@@ -18880,10 +22455,10 @@
+@@ -18880,10 +22556,10 @@
  "You may add a passage of up to five words as a Front-Cover Text, and a "
  "passage of up to 25 words as a Back-Cover Text, to the end of the list of "
  "Cover Texts in the Modified Version. Only one passage of Front-Cover Text "
@@ -18527,7 +18797,7 @@
  "old one, on explicit permission from the previous publisher that added the "
  "old one."
  msgstr ""
-@@ -18908,9 +22483,9 @@
+@@ -18908,9 +22584,9 @@
  "You may combine the Document with other documents released under this "
  "License, under the terms defined in section 4 above for modified versions, "
  "provided that you include in the combination all of the Invariant Sections "
@@ -18540,7 +18810,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/para
-@@ -18920,8 +22495,8 @@
+@@ -18920,8 +22596,8 @@
  "identical Invariant Sections may be replaced with a single copy. If there "
  "are multiple Invariant Sections with the same name but different contents, "
  "make the title of each such section unique by adding at the end of it, in "
@@ -18551,7 +18821,7 @@
  "titles in the list of Invariant Sections in the license notice of the "
  "combined work."
  msgstr ""
-@@ -18986,8 +22561,8 @@
+@@ -18986,8 +22662,8 @@
  "If the Cover Text requirement of section 3 is applicable to these copies of "
  "the Document, then if the Document is less than one half of the entire "
  "aggregate, the Document's Cover Texts may be placed on covers that bracket "
@@ -18562,7 +18832,7 @@
  "covers that bracket the whole aggregate."
  msgstr ""
  
-@@ -19003,13 +22578,13 @@
+@@ -19003,13 +22679,13 @@
  "Translation is considered a kind of modification, so you may distribute "
  "translations of the Document under the terms of section 4. Replacing "
  "Invariant Sections with translations requires special permission from their "
@@ -18580,7 +18850,7 @@
  "disclaimer, the original version will prevail."
  msgstr ""
  
-@@ -19017,8 +22592,8 @@
+@@ -19017,8 +22693,8 @@
  #: C/index-in.docbook:11970
  msgid ""
  "If a section in the Document is Entitled \"Acknowledgements\", "
@@ -18591,7 +18861,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/bridgehead
-@@ -19033,8 +22608,8 @@
+@@ -19033,8 +22709,8 @@
  "You may not copy, modify, sublicense, or distribute the Document except as "
  "expressly provided for under this License. Any other attempt to copy, "
  "modify, sublicense or distribute the Document is void, and will "
@@ -18602,7 +18872,7 @@
  "their licenses terminated so long as such parties remain in full compliance."
  msgstr ""
  
-@@ -19050,15 +22625,15 @@
+@@ -19050,15 +22726,15 @@
  "The Free Software Foundation may publish new, revised versions of the GNU "
  "Free Documentation License from time to time. Such new versions will be "
  "similar in spirit to the present version, but may differ in detail to "
@@ -18622,7 +18892,7 @@
  "any later version\" applies to it, you have the option of following the "
  "terms and conditions either of that specified version or of any later "
  "version that has been published (not as a draft) by the Free Software "
-@@ -19096,6 +22671,11 @@
+@@ -19096,6 +22772,11 @@
  "license is included in the section entitled \"GNU Free Documentation "
  "License\"."
  msgstr ""
@@ -18634,7 +18904,7 @@
  
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:12028
-@@ -19115,7 +22695,8 @@
+@@ -19115,7 +22796,8 @@
  #: C/index-in.docbook:12038
  msgid ""
  "If you have Invariant Sections without Cover Texts, or some other "
@@ -18644,7 +18914,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/para
-@@ -19123,6 +22704,6 @@
+@@ -19123,6 +22805,6 @@
  msgid ""
  "If your document contains nontrivial examples of program code, we recommend "
  "releasing these examples in parallel under your choice of free software "
