@@ -254,3 +254,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `gtkmm`, `Gtk::Widget`, `Gtk::SizeRequestMode`, `get_request_mode_vfunc()`, `measure_vfunc()`, `size_allocate_vfunc()`, `Gtk::Widget::measure()`, `gtkmm__GtkWidget`, `signal_destroy()`, `Gtk::Box`, `Gtk::Grid`, `Gtk::Label`, `on_realize()`, `on_unrealize()`, `on_map()`, `on_unmap()`, `snapshot_vfunc()`, `Cairo::Context`, `GTK`, `Glib::ExtraClassInit`: produkt-/API-namn, klass-/metodidentifierare och tekniska symboler.
 - **finaliseras**, **destruktorn**, **-objektet**, **renderingsnod** och **-nod**: etablerade eller korrekta svenska tekniska termer och sammansättningar.
+
+## Batch 044 — 2026-12-01
+
+- `CSS`, `Cascading Style Sheets`, `gtk`, `GType`, `Gtk::Widget::set_name()`, `Gtk::Widget::add_class_name()`, `Gtk::CssProvider::load_from_*()`, `Gtk::StyleProvider::add_provider_for_display()`, `Gtk::StyleContext::add_provider_for_display()`, `gtkmm`, `GTK`: produkt-/API-namn, tekniska förkortningar och exakta metodnamn.
+- `CSS-nodnamn`, `CSS-nodnamnet`, `-konstruktor`: svenska tekniska sammansättningar; Hunspell delar ibland upp bindestrecksformer.
