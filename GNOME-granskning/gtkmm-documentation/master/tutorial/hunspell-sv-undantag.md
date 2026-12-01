@@ -274,3 +274,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `Meson`, `build.ninja`, `Window`, `Gtk::Application::make_window_and_run()`, `Gtk::Window::close()`, `Gtk::Window::on_close_request()`, `Gtk::make_managed()`, `Gtk::Box::append()`, `Gtk::Widget::set_visible()`, `sigc::signal`, `libsigc++`, `gtkmm`, `new`, `C++`, `dependency('threads')`: produktnamn, API-/kodidentifierare, funktioner och byggsystem.
 - **kodstil**, **standardkonstruktor**, **flertrådat**, **underklasser**, **anroparen**, **-widget**, **-filer**: svenska tekniska ord/sammansättningar; Hunspell delar ibland upp bindestrecksformer.
+
+## Batch 048 — 2026-12-01
+
+- `GTK`, `gtkmm`, `Gio::Settings`, `dconf-editor`, `Gtk::Builder`, `Gio::Application`, `Gtk::Application`, `Gtk::HeaderBar`, `Gtk::Stack`, `Gtk::SearchBar`, `Gtk::ListBox`, `gtkmm-documentation`, `git`, `meson.build`, `Makefile.example`, `README`, `examples/book/buildapp`: produkt-/API-namn, kommandon, sökvägar och filnamn.
+- `GTK-dokumentationen`, `git-arkiv`: egennamn och etablerade tekniska sammansättningar.
