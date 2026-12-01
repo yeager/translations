@@ -180,3 +180,13 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `external`, `figures`, `md5`, `simple.png`, `printdialog.png`, `advanced`, `examples/book/printing/advanced`, `My custom tab`, `Enter some text`, `m_Entry`, `hbox`, `label`, `uri`, `auto`, `void`, `append`, `set_margin` och `get_text`: bildvägar, filnamn, kod, variabler och litterala exempel som behålls.
 - `URI`, `URI:n`, `MIME-typ`, `escape-tecken`, `Pango-renderingen`, `Cairo-` och `URI:n`: korrekta facktermer och avsiktliga sammansättningsfragment; URI är en förkortning och får svensk bestämd ändelse med kolon.
 - Rålistan finns i `batches/hunspell-unknown-batch-032.txt`; övriga okända ord är kodexempel, klassnamn eller sökvägar.
+
+
+## Batch 033
+
+`hunspell -d sv_SE -l` kördes på batchens nya svenska text. De 48 unika signalerna är granskade i kontext; inga kvarvarande stavfel hittades.
+
+- API-/klassnamn och identifierare: `RecentManager`, `RecentInfo`, `RecentManagerError`, `FileChooser`, `FileChooserWidget`, `FileChooserDialog`, `FileChooserNative`, `FileDialog`, `FileFilter`, `ExampleWindow`, `Builder`, `Gtk::Settings::property_gtk_recent_files_max_age()`, `FileChooser::add_filter()`, `Gdk::ModifierType`, `std::vector`, `gdk/gdkkeysyms.h`, `guint`, `keyval`, `keycode`, `state`, `bool`, `true`, `false`, `Esc`, `URI`, `lookup_item()`, `get_items()`, `move_item()`, `remove_item()`, `purge_items()`, `add_pattern()`, `add_mime_type()` och andra koddelar.
+- Fristående ordfragment från API-namn: `lookup`, `items`, `move`, `remove`, `purge`, `add`, `pattern`, `mime`, `type`, `age`, `gtk`, `gdk`. De är kodfragment eller delar av identifierare i källan.
+- Giltiga svenska ord och sammansättningar: `MIME-typ`, `URI:n`, `URI:erna`, `modifierartangenter`, `sidofältsobjektet`, `Konstruktorn`, `FileDialog-exempel`, `Tangentbords-` och `tangentbords-`, samt `-värde`. `modifierartangenter` följer etablerad GNOME-terminologi.
+- Rålistan finns i `batches/hunspell-unknown-batch-033.txt`; stavningssignalerna `Esc` och API-/källkodstermer är avsiktligt oförändrade.

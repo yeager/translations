@@ -13168,11 +13168,13 @@ msgid ""
 "<varname>is_private</varname>: Whether this resource should be visible only "
 "to applications that have registered it or not"
 msgstr ""
+"<varname>is_private</varname>: Anger om resursen bara ska vara synlig för "
+"program som har registrerat den"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:6084
 msgid "<varname>mime_type</varname>: The MIME type of the resource"
-msgstr ""
+msgstr "<varname>mime_type</varname>: Resursens MIME-typ"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6087
@@ -13180,11 +13182,13 @@ msgid ""
 "In addition to adding items to the list, you can also look up items from the"
 " list and modify or remove items."
 msgstr ""
+"Förutom att lägga till poster kan du också söka efter dem i listan, ändra "
+"dem eller ta bort dem."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:6094
 msgid "Looking up Items in the List of Recent Files"
-msgstr ""
+msgstr "Söka i listan över senaste filer"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6095
@@ -13196,6 +13200,13 @@ msgid ""
 " in the list of recent files, <methodname>lookup_item()</methodname> throws "
 "a <classname>RecentManagerError</classname> exception. For example:"
 msgstr ""
+"Klassen <classname>RecentManager</classname> innehåller flera funktioner för"
+" att söka efter filer som använts nyligen. Om du vill söka efter en viss "
+"post med dess URI använder du funktionen "
+"<methodname>lookup_item()</methodname>, som returnerar ett objekt av typen "
+"<classname>RecentInfo</classname>. Om URI:n inte finns i listan över senaste"
+" filer kastar <methodname>lookup_item()</methodname> ett undantag av typen "
+"<classname>RecentManagerError</classname>. Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:6104
@@ -13237,6 +13248,10 @@ msgid ""
 "use this object to look up any of the properties listed <link "
 "linkend=\"list-file-metadata\">above</link>."
 msgstr ""
+"Ett objekt av typen <classname>RecentInfo</classname> innehåller i princip "
+"alla metadata för en enskild fil som använts nyligen. Med objektet kan du "
+"hämta egenskaperna som listas <link linkend=\"list-file-"
+"metadata\">ovan</link>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6123
@@ -13248,12 +13263,17 @@ msgid ""
 " The following code demonstrates how you might get a list of recently used "
 "files:"
 msgstr ""
+"Om du inte vill söka efter en viss URI utan i stället vill hämta alla "
+"nyligen använda poster, har <classname>RecentManager</classname> funktionen "
+"<methodname>get_items()</methodname>. Funktionen returnerar en "
+"<classname>std::vector</classname> med alla filer som använts nyligen. "
+"Följande kod visar hur du kan hämta listan:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:6131
 #, no-wrap
 msgid "<code>auto info_list = recent_manager-&gt;get_items();</code>"
-msgstr ""
+msgstr "<code>auto info_list = recent_manager-&gt;get_items();</code>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6132
@@ -13262,11 +13282,14 @@ msgid ""
 "<methodname>Gtk::Settings::property_gtk_recent_files_max_age()</methodname>."
 " Default value: 30 days."
 msgstr ""
+"Du kan ange den högsta åldern för poster i listan över senaste filer med "
+"<methodname>Gtk::Settings::property_gtk_recent_files_max_age()</methodname>."
+" Standardvärde: 30 dagar."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:6140
 msgid "Modifying the List of Recent Files"
-msgstr ""
+msgstr "Ändra listan över senaste filer"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6141
@@ -13277,6 +13300,10 @@ msgid ""
 "location. You can update an item's location by using "
 "<methodname>move_item()</methodname>."
 msgstr ""
+"Ibland behöver du ändra listan över senaste filer. Om en fil till exempel "
+"flyttas eller byter namn behöver du kanske uppdatera filens plats i listan, "
+"så att den inte pekar på fel plats. Ändra filens plats med "
+"<methodname>move_item()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6148
@@ -13286,6 +13313,10 @@ msgid ""
 "accomplished with <methodname>remove_item()</methodname>, the latter with "
 "<methodname>purge_items()</methodname>."
 msgstr ""
+"Du kan ändra en fils URI eller ta bort poster ur listan, en i taget eller "
+"alla på en gång. Använd <methodname>remove_item()</methodname> för att ta "
+"bort en post och <methodname>purge_items()</methodname> för att tömma "
+"listan."
 
 #. (itstool) path: note/para
 #: C/index-in.docbook:6155
@@ -13295,11 +13326,15 @@ msgid ""
 "<methodname>purge_items()</methodname> have no effect on the actual files "
 "that are referred to by the URIs, they only modify the list of recent files."
 msgstr ""
+"Funktionerna <methodname>move_item()</methodname>, "
+"<methodname>remove_item()</methodname> och "
+"<methodname>purge_items()</methodname> påverkar inte filerna som URI:erna "
+"pekar på. De ändrar bara listan över senaste filer."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:6167
 msgid "FileChooser and FileDialog"
-msgstr ""
+msgstr "FileChooser och FileDialog"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6169
@@ -13311,6 +13346,12 @@ msgid ""
 "<classname>FileChooserDialog</classname>, and "
 "<classname>FileChooserNative</classname>."
 msgstr ""
+"<classname>FileChooser</classname> är ett gränssnitt som kan implementeras "
+"av widgetar som visar en lista med filer. <application>gtkmm</application> "
+"har tre inbyggda implementationer för att välja senaste filer eller andra "
+"filer: <classname>FileChooserWidget</classname>, "
+"<classname>FileChooserDialog</classname> och "
+"<classname>FileChooserNative</classname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6178
@@ -13321,6 +13362,11 @@ msgid ""
 "<classname>FileChooserDialog</classname>, but you can embed it into your "
 "user interface if you want to."
 msgstr ""
+"<classname>FileChooserWidget</classname> är en enkel widget som visar en "
+"lista över nyligen använda filer eller andra filer. "
+"<classname>FileChooserWidget</classname> är grundkomponenten i "
+"<classname>FileChooserDialog</classname>, men du kan också bädda in den i "
+"användargränssnittet."
 
 #. (itstool) path: note/para
 #: C/index-in.docbook:6185
@@ -13330,11 +13376,15 @@ msgid ""
 "replaced by <classname>FileDialog</classname>, which is available since "
 "<application>gtkmm</application> 4.10."
 msgstr ""
+"Klassen <classname>FileChooser</classname> och dess implementationer är "
+"föråldrade sedan <application>gtkmm</application> 4.10. De har ersatts av "
+"<classname>FileDialog</classname>, som finns sedan "
+"<application>gtkmm</application> 4.10."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:6191
 msgid "Simple FileDialog example"
-msgstr ""
+msgstr "Enkelt FileDialog-exempel"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6193
@@ -13346,6 +13396,12 @@ msgid ""
 "select <guimenuitem>Recent</guimenuitem> in the sidebar, the list of "
 "recently used files is shown."
 msgstr ""
+"Här visas ett enkelt exempel på hur klassen "
+"<classname>FileDialog</classname> används i ett program. Programmet har en "
+"menyrad med menyobjektet <guimenuitem>Fildialog</guimenuitem>. När du väljer"
+" menyobjektet visas en dialogruta med en fillista. Om du väljer "
+"<guimenuitem>Senaste</guimenuitem> i sidofältet visas listan över filer som "
+"använts nyligen."
 
 #. (itstool) path: note/para
 #: C/index-in.docbook:6203
@@ -13354,6 +13410,9 @@ msgid ""
 "framework, the dialog may be empty at first. Otherwise it should show the "
 "list of recently used documents registered by other applications."
 msgstr ""
+"Om det är första gången du använder ett program med ramverket för senaste "
+"filer kan dialogrutan vara tom till en början. Annars bör den visa dokument "
+"som andra program har registrerat i listan."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6210
@@ -13362,6 +13421,9 @@ msgid ""
 " <guimenuitem>Recent</guimenuitem> sidebar item, you should see something "
 "similar to the following window."
 msgstr ""
+"När du har valt menyobjektet <guimenuitem>Fildialog</guimenuitem> och "
+"sidofältsobjektet <guimenuitem>Senaste</guimenuitem> bör ett fönster som "
+"liknar det här visas."
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -13374,6 +13436,8 @@ msgid ""
 "external ref='figures/recentfiles.png' "
 "md5='2ca280c98b5c8822ad48ca40f7ce0bb4'"
 msgstr ""
+"external ref='figures/recentfiles.png' "
+"md5='2ca280c98b5c8822ad48ca40f7ce0bb4'"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6218
@@ -13381,6 +13445,8 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/recent_files\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/recent_files\">Källkod</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6219
@@ -13390,11 +13456,15 @@ msgid ""
 "linkend=\"chapter-menus-and-toolbars\"/> for more information). It then adds"
 " the menu and the toolbar to the window."
 msgstr ""
+"Konstruktorn för <classname>ExampleWindow</classname> skapar menyn och "
+"verktygsfältet med <classname>Builder</classname> (se <xref "
+"linkend=\"chapter-menus-and-toolbars\"/> för mer information). Sedan lägger "
+"den till menyn och verktygsfältet i fönstret."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:6227
 msgid "Filtering Files"
-msgstr ""
+msgstr "Filtrera filer"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6228
@@ -13406,6 +13476,11 @@ msgid ""
 " files by their name (<methodname>add_pattern()</methodname>), or their mime"
 " type (<methodname>add_mime_type()</methodname>)."
 msgstr ""
+"Om du inte vill visa alla filer i listan kan du filtrera den i vilken som "
+"helst av klasserna <classname>FileChooser</classname>. Klassen "
+"<classname>FileFilter</classname> kan filtrera filer efter namn med "
+"<methodname>add_pattern()</methodname> eller efter MIME-typ med "
+"<methodname>add_mime_type()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6237
@@ -13414,12 +13489,15 @@ msgid ""
 " you can apply a filter to a chooser widget with the "
 "<methodname>FileChooser::add_filter()</methodname> function."
 msgstr ""
+"När du har skapat och konfigurerat ett filter kan du använda det på en "
+"väljarwidget med funktionen "
+"<methodname>FileChooser::add_filter()</methodname>."
 
 #. (itstool) path: chapter/title
 #. (itstool) path: figure/title
 #: C/index-in.docbook:6247 C/index-in.docbook:6420
 msgid "Keyboard and Mouse Events"
-msgstr ""
+msgstr "Tangentbords- och mushändelser"
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:6248
@@ -13429,11 +13507,16 @@ msgid ""
 "section in the appendix. Here we will use keyboard events and mouse events "
 "to show how events can be used in a program."
 msgstr ""
+"Signaler för händelser skiljer sig på några sätt från andra signaler. "
+"Skillnaderna beskrivs i avsnittet <link linkend=\"sec-"
+"eventsignals\">Signaler för händelser</link> i appendixet. Här används "
+"tangentbords- och mushändelser för att visa hur händelser kan användas i ett"
+" program."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:6255
 msgid "Overview"
-msgstr ""
+msgstr "Översikt"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6257
@@ -13441,6 +13524,9 @@ msgid ""
 "Whenever you press or release a key, an event is emitted. You can add an "
 "event controller and connect a signal handler to handle such events."
 msgstr ""
+"Varje gång du trycker på eller släpper en tangent skickas en händelse ut. Du"
+" kan lägga till en händelsekontroller och koppla en signalhanterare till den"
+" för att hantera sådana händelser."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6261
@@ -13454,6 +13540,14 @@ msgid ""
 "signal is fully handled (<literal>true</literal>) or allow event propagation"
 " (<literal>false</literal>)."
 msgstr ""
+"Signalhanteraren för händelsen får argument som beror på händelsetypen. Vid "
+"en tangentnedtryckning är argumenten (<type>guint</type> "
+"<varname>keyval</varname>, <type>guint</type> <varname>keycode</varname>, "
+"<type>Gdk::ModifierType</type> <varname>state</varname>). Som beskrivs i "
+"<link linkend=\"sec-eventsignals\">appendixet</link> returnerar "
+"signalhanteraren ett <type>bool</type>-värde som anger om händelsen har "
+"hanterats helt (<literal>true</literal>) eller om händelsen ska skickas "
+"vidare (<literal>false</literal>)."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6270
@@ -13466,11 +13560,18 @@ msgid ""
 "states of modifier keys (shift, ctrl, etc.) are available as bit-flags in "
 "<varname>state</varname>."
 msgstr ""
+"Läs värdet i argumentet <varname>keyval</varname> och jämför det med en "
+"konstant i filen <link "
+"xlink:href=\"https://gitlab.gnome.org/GNOME/gtk/tree/main/gdk/gdkkeysyms.h\">"
+" <filename>&lt;gdk/gdkkeysyms.h&gt;</filename></link> för att ta reda på "
+"vilken tangent som trycktes ned eller släpptes. Tillståndet för "
+"modifierartangenter, till exempel Skift och Ctrl, finns som bitflaggor i "
+"<varname>state</varname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6278 C/index-in.docbook:9263
 msgid "Here's a simple example:"
-msgstr ""
+msgstr "Här är ett enkelt exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:6281
@@ -13524,11 +13625,15 @@ msgid ""
 "<keycap>Alt</keycap>+<keycap>2</keycap> selects the second one, and the "
 "<keycap>Esc</keycap> key closes the window."
 msgstr ""
+"I det här exemplet finns tre tangentbordsgenvägar: "
+"<keycap>Alt</keycap>+<keycap>1</keycap> väljer den första alternativknappen,"
+" <keycap>Alt</keycap>+<keycap>2</keycap> väljer den andra och tangenten "
+"<keycap>Esc</keycap> stänger fönstret."
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:6312
 msgid "Keyboard Events - Simple"
-msgstr ""
+msgstr "Tangentbordshändelser – enkelt exempel"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -13541,6 +13646,8 @@ msgid ""
 "external ref='figures/events_simple.png' "
 "md5='59e69135f7b646af1a9f528eba13a5df'"
 msgstr ""
+"external ref='figures/events_simple.png' "
+"md5='59e69135f7b646af1a9f528eba13a5df'"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6318
