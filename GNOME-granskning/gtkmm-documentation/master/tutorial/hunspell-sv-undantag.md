@@ -190,3 +190,18 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - Fristående ordfragment från API-namn: `lookup`, `items`, `move`, `remove`, `purge`, `add`, `pattern`, `mime`, `type`, `age`, `gtk`, `gdk`. De är kodfragment eller delar av identifierare i källan.
 - Giltiga svenska ord och sammansättningar: `MIME-typ`, `URI:n`, `URI:erna`, `modifierartangenter`, `sidofältsobjektet`, `Konstruktorn`, `FileDialog-exempel`, `Tangentbords-` och `tangentbords-`, samt `-värde`. `modifierartangenter` följer etablerad GNOME-terminologi.
 - Rålistan finns i `batches/hunspell-unknown-batch-033.txt`; stavningssignalerna `Esc` och API-/källkodstermer är avsiktligt oförändrade.
+
+## Batch 034 — 2026-12-01
+
+`hunspell -d sv_SE -l` kördes på måltext efter att DocBook-taggar och API-markup tagits bort. Godtagna undantag:
+
+- **Bubblingsfasen**, **bubblingsfasen**, **Infångningsfasen**, **infångningsfasen**, **Målfasen**, **målfasen**, **spridningsfas** och **spridningsfaserna**: tekniska svenska namn på händelsespridningens faser och korrekt böjning.
+- **tangentnedtryckningshändelse** och **fildeskriptor**: korrekta tekniska svenska sammansättningar.
+- **mnemoniska**: korrekt böjning i uttrycket ”mnemoniska tecken”.
+- **-objekt**: fogeform i `sigc::connection-objekt`.
+- **Glib**, **gtkmm**, **Gtk**, **Label**, **Window**, **EventController** och underklasserna `Gesture*`: produktnamn och API-identifierare; deras versaler bevaras.
+- **bool**, **true**, **false**, `sigc::connection`, `sigc::slot`, `disconnect()` och `signal-handler-sequence`: programmeringsspråkets värden, API och DocBook-länkmål; ska inte översättas.
+
+## Batch 034 — l10n-lint
+
+0 fel, 0 varningar. Kontroll kördes utan `--gtk`. Egen kontroll bekräftade oförändrad DocBook-markup, URL:er och skyddad kod/bildmetadata.

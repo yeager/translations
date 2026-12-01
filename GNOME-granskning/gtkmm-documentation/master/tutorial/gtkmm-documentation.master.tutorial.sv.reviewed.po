@@ -13656,26 +13656,32 @@ msgid ""
 "documentation/tree/master/examples/book/events/keyboard_simple/\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/events/keyboard_simple/\">Källkod</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:6323
 msgid "Event Propagation"
-msgstr ""
+msgstr "Händelsespridning"
 
 #. (itstool) path: listitem/simpara
 #: C/index-in.docbook:6329 C/index-in.docbook:9301
 msgid "Capture phase - runs from the toplevel down to the event widget."
 msgstr ""
+"Infångningsfasen – går från toppnivåfönstret ned till widgeten som tar emot "
+"händelsen."
 
 #. (itstool) path: listitem/simpara
 #: C/index-in.docbook:6330 C/index-in.docbook:9302
 msgid "Target phase - runs only on the event widget."
-msgstr ""
+msgstr "Målfasen – körs endast för widgeten som tar emot händelsen."
 
 #. (itstool) path: listitem/simpara
 #: C/index-in.docbook:6331 C/index-in.docbook:9303
 msgid "Bubble phase - runs from the event widget up to the toplevel."
 msgstr ""
+"Bubblingsfasen – går från widgeten som tar emot händelsen upp till "
+"toppnivåfönstret."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6325
@@ -13684,6 +13690,8 @@ msgid ""
 "sequence\">appendix</link> event signals are propagated in 3 phases: "
 "<_:orderedlist-1/>"
 msgstr ""
+"Som beskrivs i <link linkend=\"signal-handler-sequence\">appendixet</link> "
+"sprids händelsesignaler i tre faser: <_:orderedlist-1/>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6334
@@ -13697,6 +13705,13 @@ msgid ""
 "top-level widget, or until you stop the propagation by returning "
 "<literal>true</literal> from an event handler."
 msgstr ""
+"En tangentbordshändelse skickas först till toppnivåfönstret "
+"(<classname>Gtk::Window</classname>), där eventuella tangentbordsgenvägar "
+"kontrolleras (snabbtangenter och mnemoniska tecken som används för att välja"
+" menyalternativ med tangentbordet). Om händelsen inte hanteras där sprids "
+"den nedåt tills den når widgeten med tangentbordsfokus. Sedan sprids den "
+"uppåt tills den når widgeten på toppnivån eller tills du stoppar spridningen"
+" genom att returnera <literal>true</literal> från en händelsehanterare."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6344
@@ -13704,6 +13719,8 @@ msgid ""
 "Notice, that after canceling an event, no other function will be called "
 "(even if it is from the same widget)."
 msgstr ""
+"Observera att när du avbryter en händelse anropas ingen annan funktion, inte"
+" ens en funktion i samma widget."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6352
@@ -13714,6 +13731,11 @@ msgid ""
 "each of the widgets there is one event controller for each propagation "
 "phase."
 msgstr ""
+"I det här exemplet finns nio instanser av "
+"<classname>EventControllerKey</classname>, tre i vart och ett av "
+"<classname>Gtk::Window</classname>, <classname>Gtk::Box</classname> och "
+"<classname>Gtk::Label</classname>. I var och en av widgetarna finns en "
+"händelsekontroller för varje spridningsfas."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6358
@@ -13721,6 +13743,8 @@ msgid ""
 "The purpose of this example is to show the steps the event takes when it is "
 "emitted."
 msgstr ""
+"Syftet med exemplet är att visa vilka steg en händelse går igenom när den "
+"skickas ut."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6361
@@ -13737,11 +13761,23 @@ msgid ""
 "the <classname>Label</classname> above the <classname>Label</classname> "
 "you're writing in."
 msgstr ""
+"När du skriver i etiketten skickas en tangentnedtryckningshändelse. Först "
+"går den i infångningsfasen till toppnivåfönstret "
+"(<classname>Gtk::Window</classname>), sedan ned till dess underordnade "
+"widget, rutan, och vidare till rutans underordnade widget, etiketten med "
+"tangentbordsfokus. I målfasen skickas händelsen endast till widgeten med "
+"tangentbordsfokus (etiketten). I bubblingsfasen går händelsen först till "
+"widgeten med tangentbordsfokus (etiketten), sedan till dess överordnade "
+"widget (rutan) och vidare till rutans överordnade widget (fönstret). Om "
+"händelsen sprids hela vägen ned till etiketten och sedan upp till fönstret "
+"utan att stoppas, visas texten du skriver i etiketten "
+"<classname>Label</classname> ovanför den <classname>Label</classname> du "
+"skriver i."
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:6376
 msgid "Keyboard Events - Event Propagation"
-msgstr ""
+msgstr "Tangentbordshändelser – händelsespridning"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -13754,6 +13790,8 @@ msgid ""
 "external ref='figures/events_propagation.png' "
 "md5='4250a1b17c413f3243cf11485e7a7bb9'"
 msgstr ""
+"external ref='figures/events_propagation.png' "
+"md5='4250a1b17c413f3243cf11485e7a7bb9'"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6382
@@ -13762,11 +13800,13 @@ msgid ""
 "documentation/tree/master/examples/book/events/keyboard_propagation/\">Source"
 " Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/events/keyboard_propagation/\">Källkod</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:6387
 msgid "Mouse Events"
-msgstr ""
+msgstr "Mushändelser"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:6392
@@ -13774,6 +13814,8 @@ msgid ""
 "You use <classname>Gtk::GestureClick</classname> instead of "
 "<classname>Gtk::EventControllerKey</classname>."
 msgstr ""
+"Använd <classname>Gtk::GestureClick</classname> i stället för "
+"<classname>Gtk::EventControllerKey</classname>."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:6394
@@ -13782,6 +13824,9 @@ msgid ""
 "for instance <classname>Gtk::EventControllerMotion</classname> and "
 "<classname>Gtk::EventControllerScroll</classname>."
 msgstr ""
+"Det finns andra händelseklasser som kan hantera mushändelser, till exempel "
+"<classname>Gtk::EventControllerMotion</classname> och "
+"<classname>Gtk::EventControllerScroll</classname>."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:6397
@@ -13789,6 +13834,8 @@ msgid ""
 "Many signal handlers don't return a <literal>bool</literal>. You can't stop "
 "those events from propagating."
 msgstr ""
+"Många signalhanterare returnerar inte en <literal>bool</literal>. Därför kan"
+" du inte stoppa spridningen av dessa händelser."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6389
@@ -13796,6 +13843,8 @@ msgid ""
 "Mouse events are similar to keyboard events. There are some differences, "
 "though. <_:itemizedlist-1/>"
 msgstr ""
+"Mushändelser liknar tangentbordshändelser, men det finns några skillnader: "
+"<_:itemizedlist-1/>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6402
@@ -13809,6 +13858,14 @@ msgid ""
 "<classname>Gtk::GestureSwipe</classname>, "
 "<classname>Gtk::GestureLongPress</classname>."
 msgstr ""
+"Händelseklasserna som hanterar mushändelser är också användbara för "
+"pekskärmshändelser. Det finns dessutom flera underklasser till "
+"<classname>Gtk::EventController</classname> som bara, eller främst, är "
+"användbara för pekskärmar. Exempel: "
+"<classname>Gtk::GestureRotate</classname>, "
+"<classname>Gtk::GestureZoom</classname>, "
+"<classname>Gtk::GestureSwipe</classname> och "
+"<classname>Gtk::GestureLongPress</classname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6411
@@ -13816,11 +13873,15 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1EventController.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1EventController.html\">Referens</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6415
 msgid "This is an expanded version of the simple keyboard events example."
 msgstr ""
+"Det här är en utökad version av det enkla exemplet med "
+"tangentbordshändelser."
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -13833,6 +13894,8 @@ msgid ""
 "external ref='figures/events_mouse.png' "
 "md5='e92832c065b3b626a14b5da77d209b2f'"
 msgstr ""
+"external ref='figures/events_mouse.png' "
+"md5='e92832c065b3b626a14b5da77d209b2f'"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6426
@@ -13840,16 +13903,18 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/events/mouse/\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/events/mouse/\">Källkod</link>"
 
 #. (itstool) path: chapter/title
 #: C/index-in.docbook:6432
 msgid "Timeouts, I/O and Idle Functions"
-msgstr ""
+msgstr "Tidsgränser, I/O och vilofunktioner"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:6435
 msgid "Timeouts"
-msgstr ""
+msgstr "Tidsgränser"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6437
@@ -13859,6 +13924,9 @@ msgid ""
 "following methods you can create a timeout method that will be called every "
 "few milliseconds."
 msgstr ""
+"Du kanske undrar hur du får <application>gtkmm</application> att utföra "
+"arbete medan programmet väntar. Det finns flera sätt. Med metoderna nedan "
+"kan du skapa en metod som anropas med några millisekunders mellanrum."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:6443
@@ -13868,6 +13936,9 @@ msgid ""
 "                                      unsigned int interval, int priority = Glib::PRIORITY_DEFAULT);\n"
 "</code>"
 msgstr ""
+"<code>sigc::connection Glib::SignalTimeout::connect(const sigc::slot&lt;bool()&gt;&amp; slot,\n"
+"                                      unsigned int interval, int priority = Glib::PRIORITY_DEFAULT);\n"
+"</code>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6447
@@ -13879,6 +13950,11 @@ msgid ""
 "deactivate the connection using its <methodname>disconnect()</methodname> "
 "method:"
 msgstr ""
+"Det första argumentet är en <classname>slot</classname> som ska anropas när "
+"tidsgränsen löper ut. Det andra argumentet anger antalet millisekunder "
+"mellan anropen. Du får ett <classname>sigc::connection</classname>-objekt "
+"som kan användas för att inaktivera anslutningen med metoden "
+"<methodname>disconnect()</methodname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:6455
@@ -13887,6 +13963,8 @@ msgid ""
 "<code>my_connection.disconnect();\n"
 "</code>"
 msgstr ""
+"<code>my_connection.disconnect();\n"
+"</code>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6458
@@ -13897,6 +13975,10 @@ msgid ""
 "<literal>bool</literal>. A definition of a sample method might look like "
 "this:"
 msgstr ""
+"Du kan också avsluta anslutningen i signalhanteraren. Den ska vara av typen "
+"<classname>sigc::slot&lt;bool()&gt;</classname>. Som du ser i definitionen "
+"måste signalhanteraren returnera ett värde av typen <literal>bool</literal>."
+" En exempelmetod kan se ut så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:6466
@@ -13905,6 +13987,8 @@ msgid ""
 "<code>bool MyCallback() { std::cout &lt;&lt; \"Hello World!\\n\" &lt;&lt; std::endl; return true; }\n"
 "</code>"
 msgstr ""
+"<code>bool MyCallback() { std::cout &lt;&lt; \"Hello World!\\n\" &lt;&lt; std::endl; return true; }\n"
+"</code>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6469
@@ -13913,11 +13997,14 @@ msgid ""
 "your signal handler. Therefore, if you want your method to be called "
 "repeatedly, it should return <literal>true</literal>."
 msgstr ""
+"Du stoppar tidsgränsmetoden genom att returnera <literal>false</literal> "
+"från signalhanteraren. Om du vill att metoden ska anropas upprepade gånger "
+"ska den därför returnera <literal>true</literal>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6475
 msgid "Here's an example of this technique:"
-msgstr ""
+msgstr "Här är ett exempel på den här tekniken:"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6479
@@ -13925,11 +14012,13 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/timeout/\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/timeout/\">Källkod</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:6484
 msgid "Monitoring I/O"
-msgstr ""
+msgstr "Övervaka in- och utdata"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:6486
@@ -13939,6 +14028,10 @@ msgid ""
 "on a file descriptor for you. This is especially useful for networking "
 "applications. The following method is used to do this:"
 msgstr ""
+"En användbar funktion i Glib (ett av biblioteken som "
+"<application>gtkmm</application> bygger på) är att låta biblioteket "
+"kontrollera om det finns data på en fildeskriptor. Det är särskilt "
+"användbart i nätverksprogram. Följande metod används för detta:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:6493
