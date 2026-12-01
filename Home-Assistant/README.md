@@ -1,8 +1,14 @@
 # Home Assistant – svensk Lokalise-granskning
 
-Senast uppdaterad: 2026-11-16
+Senast uppdaterad: 2026-12-01
 
-Den svenska Lokalise-kön har granskats rad för rad där källtext finns.
+**Aktuell Core-granskning pågår.** Se [aktuell status](CURRENT-STATUS-2026-12-01.md) och de senaste [radrapporterna](Lokalise/2026-12-01-reviewed-core-gap-0326-position-39638-39757/report.md). Den aktuella markören är position 39 758 av 77 990.
+
+## Historisk sammanfattning från 2026-11-16
+
+Följande avsnitt beskriver statusen vid den äldre kontrollen och ska inte läsas som dagens Core-status.
+
+Den svenska Lokalise-kön granskades rad för rad där källtext fanns.
 Ändringarna är sparade via Lokalise API och varje ändring har lästs tillbaka
 från API:t efter sparningen.
 
