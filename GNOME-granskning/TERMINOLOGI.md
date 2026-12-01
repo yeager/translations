@@ -1129,6 +1129,12 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | DropDown (GTK class) | DropDown | API-/klassnamn som behålls oförändrat; böj i beskrivande text runt namnet. |
 | ComboBox (visible concept) | kombinationsruta | Svenska UI-begreppet; API-klasserna `Gtk::ComboBox` och `Gtk::ComboBoxText` behålls exakt. |
 | dropdown menu (GTK) | rullgardinsmeny | Lista med val som visas från widgeten `DropDown`; klassnamnet översätts inte. |
+| menu bar (GTK) | menyrad | Vågrät rad med menyer. |
+| toolbar (GTK) | verktygsfält | Rad med knappar eller andra åtgärder. |
+| popup menu / context menu (GTK) | snabbmeny | Meny som visas tillfälligt, ofta vid högerklick. |
+| resource bundle (Gio) | resurspaket | Binärt paket med resurser som bäddas in i programmet. |
+| child anchor (TextBuffer) | underordnat ankare | Position där en widget bäddas in i textbufferten; API-klassen `ChildAnchor` bevaras. |
+| action group (Gio) | åtgärdsgrupp | Samling åtgärder som kan kopplas till ett fönster eller en widget. |
 | C++ wrapper (gtkmm) | C++-bindningar | Beskriv bibliotekets C++-gränssnitt till GTK; använd inte *omslag*. |
 | entry (text input widget) | inmatningsfält | Gtk::Entry-fältets funktion och dokumentationsrubrik; API-klassen `Entry` behålls oförändrad. |
 | entry completion | komplettering av inmatningsfält | Automatisk kompletteringsfunktion i ett inmatningsfält. |

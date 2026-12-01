@@ -106,3 +106,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `insert`, `selection_bound`, `apply_tag`, `insert_with_tags`, `get_iter`, `get_insert`, `get_selection_bound`, `get_tag_table`, `set_priority`, `set_left_margin`, `set_right_margin`, `set_indent`: kodvärden och metodnamn.
 - `iterator`, `iteratorer`, `Iteratorer`, `-objekt`, `-objekten`, `-objektet`, `-objektets`: korrekt svensk teknisk term, rubrikversalisering och sammansättningsfragment som Hunspell delar upp.
 - Rålistan finns i `batches/hunspell-unknown-batch-023.txt`.
+
+
+## Batch 024
+
+- `Gio::Resource`, `Gio::Resource-referens`, `Gio::ActionGroup`, `Gio::ActionMap`, `Gio::SimpleAction`, `Gio::SimpleActionGroup`, `Gtk::ApplicationWindow`, `Gtk::PopoverMenu`, `Gtk::PopoverMenuBar`, `Gtk::GestureClick`, `Gtk::Builder`, `Gtk::TextView`, `Gtk::TextBuffer`, `Gtk::Menu`, `Gtk::Box`, `Gtk::Button`, `Gio::File`, `RefPtr`, `TextView` och övriga metod-/klassnamn: GTK-/gtkmm-API som bevaras exakt.
+- `glib-compile-resources`, `--generate-source`, `.ui`, `$datadir/appname`, `translatable='yes'`, `pressed`, `resource:///toolbar/rain.png` och XML/UI-fragment: programnamn, kommandoradsflagga, filnamn, kodvärden och exempelidentifierare.
+- `UI-strängen`, `URI:er`, `XML-fil`, `XML-kod`, `verktygsfältsknapp`, `verktygsfältsknappar`, `-objekt`: avsiktliga svenska termer, böjningar och sammansättningsfragment.
+- Rålistan finns i `batches/hunspell-unknown-batch-024.txt`.
