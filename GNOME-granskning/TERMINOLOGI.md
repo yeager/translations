@@ -1153,3 +1153,7 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | signal | signal | Händelsemeddelande i GTK-/gtkmm-API:er. |
 | floating reference | flytande referens | GTK/GObject-ägarskapsbegrepp. |
 | memory management | minneshantering | |
+| deprecated API | föråldrat API | API som har markerats för utfasning. |
+| port (code) | porta | Anpassa källkod till ett annat API eller en nyare version. |
+| wrapper object | bindningsobjekt | C++-objekt som kapslar in ett C-objekt i gtkmm. |
+| global locale | global lokal | Lokalinställning som gäller globalt för processen. |
