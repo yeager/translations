@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
+from copy import deepcopy
 from html import escape
 import fcntl
 import json
@@ -107,6 +108,17 @@ def save_inventory_cache(catalogs: list[dict[str, object]]) -> None:
         "catalogs": catalogs,
     }
     atomic_write(CACHE_PATH, json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+
+
+def format_timestamp(value: str) -> str:
+    """Format the source inventory timestamp, not the report build time."""
+    try:
+        fetched_at = datetime.fromisoformat(value)
+        if fetched_at.tzinfo is None:
+            fetched_at = fetched_at.replace(tzinfo=timezone.utc)
+        return fetched_at.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    except (TypeError, ValueError):
+        return "okänd tid"
 
 
 def cell(value: object, key: str) -> str:
@@ -473,11 +485,12 @@ def markdown_rows(
     return rows
 
 
-def render_markdown(catalogs: list[dict[str, object]]) -> str:
+def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     reviews = load_reviews()
+    inventory_open = sum(1 for item in catalogs if item["status"] != "Klar")
     apply_verified_statistics(catalogs, reviews)
     submitted, unchanged, queued, blocked, unreviewed = split_catalogs(catalogs, reviews)
-    api_open = sum(1 for item in catalogs if item["status"] != "Klar")
+    verified_open = sum(1 for item in catalogs if item["status"] != "Klar")
     translated = sum(int(item["translated"]) for item in catalogs)
     untranslated = sum(int(item["untranslated"]) for item in catalogs)
     fuzzy = sum(int(item["fuzzy"]) for item in catalogs)
@@ -490,11 +503,14 @@ def render_markdown(catalogs: list[dict[str, object]]) -> str:
     table_rule = "|---|---|---|---|---:|---:|---:|---|:---:|---:|---|"
     lines = [
         "# GNOME – svensk översättningsinventering", "",
-        f"Källa: [GNOME Damned Lies, svenska]({BASE}/languages/sv/). Hämtad {generated}. Endast grenarna `main`, `master` och `gnome-51` ingår.", "",
+        f"Källa: [GNOME Damned Lies, svenska]({BASE}/languages/sv/). Inventering hämtad {format_timestamp(fetched_at)}; rapport uppdaterad {generated}. Endast grenarna `main`, `master` och `gnome-51` ingår.", "",
         "Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md).", "",
         f"## GNOME:s översättningsstatus", "",
-        f"- Kataloger totalt: {len(catalogs)}", f"- Kataloger med öppna poster enligt GNOME-statistiken: {api_open}",
-        f"- Översatta strängar: {translated:,}", f"- Fuzzy-strängar: {fuzzy:,}", f"- Oöversatta strängar: {untranslated:,}", "",
+        f"- Kataloger totalt: {len(catalogs)}", f"- Kataloger med öppna poster i den hämtade GNOME-inventeringen: {inventory_open}",
+        f"- Kataloger med öppna poster efter verifierade inskickningar: {verified_open}",
+        f"- Översatta strängar efter verifierade inskickningar: {translated:,}",
+        f"- Fuzzy-strängar efter verifierade inskickningar: {fuzzy:,}",
+        f"- Oöversatta strängar efter verifierade inskickningar: {untranslated:,}", "",
         "## Granskningsstatistik", "",
         f"- Granskade kataloger: {len(reviewed)}", f"- Helt klara och inskickade: {len(submitted)}",
         f"- Helt klara utan ändringar: {len(unchanged)}", f"- Granskade och klara i inskickningskö: {len(queued)}",
@@ -502,7 +518,7 @@ def render_markdown(catalogs: list[dict[str, object]]) -> str:
         f"- Ändrade strängar i aktuella kataloggranskningar: {changed_strings:,}",
         f"- Kataloger som behöver arbete lokalt: {len(unreviewed)}",
         f"- Strängar totalt: {translated + fuzzy + untranslated:,}", "",
-        "Kolumnerna Översatta/Fuzzy/Oöversatta återger GNOME:s statistik; vid en nylig inskickning används den senaste POT-matchade sammanslagna filens siffror om statistik-API:t är cachat. Då dokumenteras den inaktuella API-statistiken i noteringen. Äldre inskickningar som inte täcker aktuell POT märks **Tidigare inskickad · aktuell katalog behöver arbete**. Kompletta filer som inte kan skickas in på grund av en extern spärr listas separat. **Klar lokalt** visar `X` endast när filen är komplett och fuzzy-fri mot aktuell katalog. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen; nolländringsinskickningar utan filändringar arkiveras inte.", "",
+        "Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstiden. När en senare inskickning har verifierats mot aktuell POT och sammanslagen PO används dess statistik för den katalogen; därför redovisas både öppna kataloger i den hämtade inventeringen och öppna kataloger efter verifierade inskickningar. Äldre inskickningar som inte täcker aktuell POT märks **Tidigare inskickad · aktuell katalog behöver arbete**. Kompletta filer som inte kan skickas in på grund av en extern spärr listas separat. **Klar lokalt** visar `X` endast när filen är komplett och fuzzy-fri mot aktuell katalog. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen; nolländringsinskickningar utan filändringar arkiveras inte.", "",
         f"## Helt klara och inskickade ({len(submitted)})", "",
         table_header,
         table_rule,
@@ -519,12 +535,13 @@ def render_markdown(catalogs: list[dict[str, object]]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def render(catalogs: list[dict[str, object]]) -> str:
+def render(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     reviews = load_reviews()
+    inventory_open = sum(1 for item in catalogs if item["status"] != "Klar")
     apply_verified_statistics(catalogs, reviews)
     submitted, unchanged, queued, blocked, unreviewed = split_catalogs(catalogs, reviews)
     total = len(catalogs)
-    api_open = sum(1 for item in catalogs if item["status"] != "Klar")
+    verified_open = sum(1 for item in catalogs if item["status"] != "Klar")
     translated = sum(int(item["translated"]) for item in catalogs)
     untranslated = sum(int(item["untranslated"]) for item in catalogs)
     fuzzy = sum(int(item["fuzzy"]) for item in catalogs)
@@ -574,13 +591,13 @@ def render(catalogs: list[dict[str, object]]) -> str:
 body{{font:15px system-ui,sans-serif;margin:1rem;color:#1f2937;background:#f8fafc}}main{{width:100%;max-width:none;margin:0 auto}}h1{{margin-bottom:.25rem}}.meta{{color:#475569}}.cards{{display:flex;gap:1rem;flex-wrap:wrap;margin:1.5rem 0}}.card{{background:white;border:1px solid #cbd5e1;border-radius:.5rem;padding:.8rem 1rem;min-width:150px}}.card b{{display:block;font-size:1.4rem}}.review-cards{{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}}.review-cards .card{{min-width:0;overflow-wrap:anywhere}}.filters{{display:flex;gap:1rem;flex-wrap:wrap;align-items:end}}input,select{{min-width:16rem;padding:.65rem;border:1px solid #94a3b8;border-radius:.35rem;background:white}}.table-wrap{{overflow-x:auto;background:white;border:1px solid #cbd5e1}}table{{border-collapse:collapse;width:100%;table-layout:fixed}}th,td{{padding:.55rem .65rem;border-bottom:1px solid #e2e8f0;text-align:left;white-space:normal;overflow-wrap:anywhere;vertical-align:top}}th{{position:sticky;top:0;background:#e2e8f0;cursor:pointer}}th.num,td.num{{text-align:right}}th:nth-child(1){{width:6%}}th:nth-child(2){{width:9%}}th:nth-child(3){{width:8%}}th:nth-child(4){{width:5%}}th:nth-child(5),th:nth-child(6),th:nth-child(7),th:nth-child(8),th:nth-child(9),th:nth-child(11),th:nth-child(12){{width:4%}}th:nth-child(10){{width:8%}}th:nth-child(13){{width:26%}}.review-cell{{overflow-wrap:anywhere}}tr.needs-work{{background:#fff7ed}}tr.locally-ready{{background:#eff6ff}}tr.locally-queued{{background:#fef3c7}}tr.fully-complete{{background:#00FF00}}tr.fully-complete-unchanged{{background:#dbeafe}}tr.upstream-complete{{background:#f8fafc}}a{{color:#075985}}.legend{{font-size:.9rem;color:#475569}}@media(max-width:900px){{.review-cards{{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}}}
 </style></head><body><main>
 <h1>GNOME – svensk översättningsinventering</h1>
-<p class="meta">Källa: <a href="{BASE}/languages/sv/">GNOME Damned Lies, svenska</a>. Hämtad {generated}. Endast grenarna <code>main</code>, <code>master</code> och <code>gnome-51</code> ingår.</p>
+<p class="meta">Källa: <a href="{BASE}/languages/sv/">GNOME Damned Lies, svenska</a>. Inventering hämtad {format_timestamp(fetched_at)}; rapport uppdaterad {generated}. Endast grenarna <code>main</code>, <code>master</code> och <code>gnome-51</code> ingår.</p>
 <p class="meta">Terminologistöd: <a href="TERMINOLOGI.md">Svenska GNOME-termer</a>.</p>
 <h2>GNOME:s översättningsstatus</h2>
-<div class="cards"><div class="card"><b>{total}</b>kataloger totalt</div><div class="card"><b>{len(unreviewed)}</b>behöver arbete lokalt</div><div class="card"><b>{api_open}</b>med öppna poster enligt GNOME</div><div class="card"><b>{untranslated:,}</b>oöversatta strängar</div><div class="card"><b>{fuzzy:,}</b>fuzzy-strängar</div></div>
+<div class="cards"><div class="card"><b>{total}</b>kataloger totalt</div><div class="card"><b>{len(unreviewed)}</b>behöver arbete lokalt</div><div class="card"><b>{inventory_open}</b>öppna i hämtad GNOME-inventering</div><div class="card"><b>{verified_open}</b>öppna efter verifierade inskickningar</div><div class="card"><b>{untranslated:,}</b>oöversatta strängar efter verifierade inskickningar</div><div class="card"><b>{fuzzy:,}</b>fuzzy-strängar efter verifierade inskickningar</div></div>
 <h2>Granskningsstatistik</h2>
 <div class="cards review-cards"><div class="card"><b>{len(reviewed)}</b>granskade moduler</div><div class="card"><b>{len(submitted)}</b>klara och inskickade</div><div class="card"><b>{len(unchanged)}</b>klara utan ändringar</div><div class="card"><b>{len(queued)}</b>klara i inskickningskö</div><div class="card"><b>{len(blocked)}</b>kompletta men blockerade</div><div class="card"><b>{changed_modules} / {changed_strings:,}</b>moduler / strängar ändrade</div></div>
-<p class="legend">Strängstatus totalt: {translated:,} översatta · {fuzzy:,} fuzzy · {untranslated:,} oöversatta · {translated + fuzzy + untranslated:,} totalt.</p>
+<p class="legend">Strängstatus efter verifierade inskickningar: {translated:,} översatta · {fuzzy:,} fuzzy · {untranslated:,} oöversatta · {translated + fuzzy + untranslated:,} totalt.</p>
 <div class="filters"><label>Sök i alla kolumner<br><input id="filter" placeholder="Exempel: Settings, 51, dokumentation"></label><label>Filtrera efter status<br><select id="status-filter"><option value="all">Alla statusar</option><option value="submitted">Helt klara och inskickade</option><option value="unchanged">Helt klara utan ändringar</option><option value="queued">Granskade och klara, väntar på inskickning</option><option value="blocked">Kompletta men blockerade</option><option value="needs-work">Behöver arbete</option></select></label></div><p id="filtered-count" class="legend" aria-live="polite">Visar {total} av {total} kataloger</p>
 <p class="legend">Helt klara och inskickade kataloger visas med grön bakgrund (<code>#00FF00</code>), färdiga utan ändringar med blå, färdiggranskade kataloger som väntar på inskickning med gul och externt blockerade kompletta kataloger med ljusblå bakgrund. Statuskolumnen skiljer lokal inskickning från GNOME-statistiken, som kan ligga efter. En äldre inskickning som inte täcker aktuell POT märks tydligt och ligger kvar bland dem som behöver arbete. Klicka på en kolumnrubrik för sortering inom respektive avsnitt.</p>
 <h2 data-status="submitted">Helt klara och inskickade ({len(submitted)})</h2>
@@ -642,8 +659,10 @@ def main() -> None:
         catalogs = list(unique.values())
         if fetched_live:
             save_inventory_cache(catalogs)
-        atomic_write(OUTPUT, render(catalogs))
-        atomic_write(MARKDOWN_OUTPUT, render_markdown(catalogs))
+        cached = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+        fetched_at = str(cached.get("fetched_at", ""))
+        atomic_write(OUTPUT, render(deepcopy(catalogs), fetched_at))
+        atomic_write(MARKDOWN_OUTPUT, render_markdown(deepcopy(catalogs), fetched_at))
         source_note = "fresh GNOME fetch" if fetched_live else "24-hour cache"
         print(f"Wrote {OUTPUT} with {len(catalogs)} catalog rows ({source_note})")
 
