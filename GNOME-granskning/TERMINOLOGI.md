@@ -1149,3 +1149,7 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | signal handler | signalhanterare | Funktion som tar emot en signal. |
 | event-driven | händelsestyrd | Om programmodell som reagerar på händelser. |
 | text box | textruta | Textinmatningsfält. |
+| event loop | händelseloop | Huvudloopen som hanterar programhändelser. |
+| signal | signal | Händelsemeddelande i GTK-/gtkmm-API:er. |
+| floating reference | flytande referens | GTK/GObject-ägarskapsbegrepp. |
+| memory management | minneshantering | |
