@@ -85,3 +85,10 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `DropDown`, `ComboBox`, `Entry`, `ListStore`, `TreeStore`, `TreeView`, `ListView`, `ColumnView`, `Gio::ListModel`, `Glib::Object`, `Pango::FontMap` och andra klass-/metodnamn: GTK-/gtkmm-API som behålls exakt.
 - `rullgardinsmeny`, `heltalskolumn`, `cellrenderare`, `widgetar`, `underklass`, `snabbmeny`, `TreeView-exemplet`: avsiktliga termer och svenska sammansättningar; `cellrenderare` och `widgetar` följer GNOME-terminologin.
 - `-exemplet`, `-fält`, `:et`, `::append`, `::get`, `.signal` och engelska ord som `changed`, `editable`, `enable`, `expression`, `factory`, `model`, `search`, `selected`, `treeview`, `column`: ordlistefragment, API-/kodidentifierare eller tekniska termer som lämnas oförändrade. Se rålistan `batches/hunspell-unknown-batch-020.txt`.
+
+## Batch 021
+
+- `Gtk::Window`, `GtkBuilder`, `Glib::wrap()`, `GType`, `PrintSettings`, `PrintOperation`, `MyClass`, `MyButton`, `MyContainer`, `m_gears`, `show-words`, `win.show-words`, `gears_menu.ui`, `libsomethingmm`, `Glib::init()`, `get_status()` och övriga klass-, metod-, variabel- och filnamn: tekniska identifierare i exempelkod och kommentarer.
+- `jumps`, `[noun]`, `ustring`, `int`, `namespace`, `API`, `TreeView` och andra engelska ord i kodkommentarer: bibehålls när de utgör stränginnehåll, C++-typnamn eller API-begrepp.
+- `namnrymd`, `lövnoder`, `ritoperationer`, `justeringsobjekt`, `konstruktorn`, `tabellen` och `global lokal`: avsiktlig svensk fackterminologi eller sammansättning.
+- `-tabellen`, `...konfigurera`, `ExampleWindow...`, `Gtk::Window...`, `op...`, `Foo-objektet` är ordlistefragment från kodnära kommentartext. Se `batches/hunspell-unknown-batch-021.txt`.

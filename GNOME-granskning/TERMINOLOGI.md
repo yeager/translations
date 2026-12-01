@@ -1124,6 +1124,7 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 
 | Engelska | Rekommenderad svenska | Anmärkning |
 |---|---|---|
+| namespace (C++) | namnrymd | C++-språkets `namespace`-deklaration; det faktiska nyckelordet i kod bevaras. |
 | source code (link label) | källkod | Översätt länketiketten; URL och sökväg bevaras. |
 | DropDown (GTK class) | DropDown | API-/klassnamn som behålls oförändrat; böj i beskrivande text runt namnet. |
 | ComboBox (visible concept) | kombinationsruta | Svenska UI-begreppet; API-klasserna `Gtk::ComboBox` och `Gtk::ComboBoxText` behålls exakt. |
