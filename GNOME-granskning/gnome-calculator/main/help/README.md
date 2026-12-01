@@ -1,7 +1,7 @@
 # GNOME Calculator Hjälp — main/help (sv)
 
 - Aktivitet: https://l10n.gnome.org/vertimus/gnome-calculator/main/help/sv/
-- Käll-POT: `gnome-calculator-help.main.pot`, skapad 2026-11-25 16:17 UTC
+- Senaste POT hämtad 2026-12-01; SHA-256 `e9a6678bce4af529ff4137b07a25431604ae53fcdc3c51caae9efc588f30a664` (403 aktiva poster).
 - Utgångsstatus i Damned Lies: 398 översatta, 4 fuzzy, 1 oöversatt
 - Slutstatus i granskad fil: 403 översatta, 0 fuzzy, 0 oöversatta
 - Nya översättningar: 1
@@ -23,4 +23,4 @@ avvikelser. `hunspell-sv` kördes på ändrade strängar; undantag för matemati
 funktionsnamn, symboler, personnamn och svenska facktermer/sammansättningar
 listas i `hunspell-unknown.txt`.
 
-Ingen ändring har skickats till GNOME.
+Uppladdad till Damned Lies 2026-12-01 med kommentaren ”Granskad och klar” (åtgärd [1582919](https://l10n.gnome.org/vertimus/action/1582919/qcheck/)). Aktivitetssidan visar den sammanslagna filen som 403/0/0 och den matchar den granskade PO-filen exakt. Statistik-API:t ligger efter och visar fortfarande 398/4/1. Jämfört med PO-filen före uppladdningen ändrades 92 översättningar (1 ny och 91 korrigerade). Underlag för dagens POT, API-status, sammanslagen PO, validering och uppladdning finns i den här katalogen.
