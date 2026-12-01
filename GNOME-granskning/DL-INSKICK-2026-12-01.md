@@ -33,3 +33,5 @@ Kökontroll: `libgedit-gtksourceview/main/po` låg felaktigt kvar som lokal köp
 | chatty | main | po | 55 (6 nya, 49 korrigerade) | Uppladdad 11:57 UTC med ”Granskad och klar” (åtgärd 1582963); sammanslagen PO verifierad 435/0/0. |
 
 Kontroll av övriga aktuella köposter: Nautilus senaste lokala granskning är komplett mot POT och skiljer sig från tidigare inskickning; den står kvar i kön. Papers är externt blockerad av Anders Jonssons aktiva reservation (endast kommentar tillgänglig).
+
+| nautilus | main | po | 195 korrigerade/nya poster enligt granskningen | Uppladdad 12:08 UTC med ”Granskad och klar” (åtgärd 1582995); sammanslagen PO 1178/0/0 matchar granskningen. API-statistiken är cachad (1149/26/3). |
