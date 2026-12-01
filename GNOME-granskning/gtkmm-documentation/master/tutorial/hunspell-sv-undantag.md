@@ -306,3 +306,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 ## Batch 054 — 2026-12-01
 
 - `gtkmm`, `Gtk::SearchEntry`, `Gtk::SearchBar`, `window.ui`: produkt-/API-namn och filnamn.
+
+## Batch 055 — 2026-12-01
+
+- `Gtk::Revealer`, `Gtk::ListBox`, `window.ui`, `gears_menu.ui`, `show-words`, `Gio::Action`, `Gio::Settings`, `ExampleAppWindow`, `win.show-words`: API-/klassnamn, filnamn och identifierare.
+- **-menyobjekt**, **gears**: tekniska termer och identifierare.
