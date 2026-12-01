@@ -36,6 +36,8 @@ Endast kompletta och radgranskade kataloger med ändrade översättningar skicka
 
 | udisks | master | po | 4 korrigerade | Uppladdad 14:12 UTC med ”Granskad och klar” (åtgärd 1583047); aktuell POT och sammanslagen fil verifierade till 94/0/0; exakt filmatch. |
 
+Ytterligare blockerare verifierade 2026-12-01: `libgdata/main/po` (70/0/0), `social/main/po` (45/0/0), `tracker-miner-chatlog/master/po` (2/0/0) och `tracker/main/po` (105/0/0) är kompletta mot aktuell POT (`msgcmp` godkänt), men Damned Lies API returnerar `available_actions: []` för samtliga. Ingen uppladdning gjordes.
+
 ## Könoteringar
 
 `gnome-text-editor/main/help` skickades inte in: dagens granskning ändrade endast bildmetadata, inte någon översättning. `packagekit/main/po` skickades inte till Damned Lies eftersom komponenten är skrivskyddad och sköts via Weblate.
