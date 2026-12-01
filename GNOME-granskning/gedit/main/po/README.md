@@ -3,7 +3,7 @@
 - Damned Lies: https://l10n.gnome.org/vertimus/gedit/main/po/sv/
 - Gren: `main`
 - Granskningsdatum: 2026-11-30
-- Senaste POT: `gedit.main.pot`, skapad 2026-11-29
+- Senaste POT: `gedit.main.live-2026-12-01.pot`, hämtad 2026-12-01 (POT skapad 2026-11-29)
 - Upstream-commit: `205a772b403773f6b65d411b3bf71a3aa2177493`
 
 ## Omfattning och resultat
