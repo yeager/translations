@@ -28,3 +28,7 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `Entry`: gtkmm-klassnamn som förekommer utanför markup i källtexten; behålls som teknisk identifierare.
 - `återanropsfunktion`: korrekt svensk sammansättning för callback-funktion i denna beskrivning; Hunspell markerar den men termen är begriplig och konsekvent.
+
+## Batch 011
+
+- `konstruktorn`: etablerad fackterm för funktionen som skapar ett objekt i objektorienterad programmering.

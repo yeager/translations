@@ -3805,12 +3805,14 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/entry/progress\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/entry/progress\">Källkod</link>"
 
 #. (itstool) path: section/title
 #. (itstool) path: figure/title
 #: C/index-in.docbook:1489 C/index-in.docbook:1612
 msgid "SpinButton"
-msgstr ""
+msgstr "Stegningsruta"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1491
@@ -3822,6 +3824,12 @@ msgid ""
 "<classname>Entry</classname> widget may also be used to enter a value "
 "directly."
 msgstr ""
+"En <classname>SpinButton</classname> låter användaren välja ett värde inom "
+"ett numeriskt intervall. Den har en widget av typen "
+"<classname>Entry</classname> med knappar för att öka och minska värdet. När "
+"du klickar på knapparna ökar eller minskar värdet inom det möjliga "
+"intervallet. Widgeten <classname>Entry</classname> kan också användas för "
+"att skriva in ett värde direkt."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1499
@@ -3832,21 +3840,25 @@ msgid ""
 "optionally cause the value to change more quickly the longer the button is "
 "held down."
 msgstr ""
+"Antalet decimaler kan ställas in och storleken på steget kan konfigureras. "
+"Widgetar av typen <classname>SpinButton</classname> har också automatisk "
+"upprepning: om du håller ned knappen för att öka eller minska värdet kan det"
+" ändras snabbare ju längre du håller knappen nere."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:1513
 msgid "<literal>value</literal>: value for the Spin Button"
-msgstr ""
+msgstr "<literal>value</literal>: värdet i stegningsrutan"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:1519
 msgid "<literal>lower</literal>: lower range value"
-msgstr ""
+msgstr "<literal>lower</literal>: det nedre värdet i intervallet"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:1525
 msgid "<literal>upper</literal>: upper range value"
-msgstr ""
+msgstr "<literal>upper</literal>: det övre värdet i intervallet"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:1530
@@ -3854,6 +3866,8 @@ msgid ""
 "<literal>step_increment</literal>: value to increment/decrement when "
 "pressing mouse button 1"
 msgstr ""
+"<literal>step_increment</literal>: värdet som ökas eller minskas när "
+"musknapp 1 trycks ned"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:1537
@@ -3861,11 +3875,13 @@ msgid ""
 "<literal>page_increment</literal>: value to increment/decrement when "
 "pressing mouse button 2"
 msgstr ""
+"<literal>page_increment</literal>: värdet som ökas eller minskas när "
+"musknapp 2 trycks ned"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:1544
 msgid "<literal>page_size</literal>: unused"
-msgstr ""
+msgstr "<literal>page_size</literal>: används inte"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1506
@@ -3875,6 +3891,10 @@ msgid ""
 " values. These Adjustment attributes are used by the Spin Button like so: "
 "<_:itemizedlist-1/>"
 msgstr ""
+"Widgetar av typen <classname>SpinButton</classname> använder ett objekt av "
+"typen <link linkend=\"chapter-adjustment\">justering</link> för att lagra "
+"information om värdeintervallet. Attributen för Adjustment används så här: "
+"<_:itemizedlist-1/>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1552
@@ -3882,6 +3902,8 @@ msgid ""
 "Additionally, mouse button 3 can be used to jump directly to the "
 "<literal>upper</literal> or <literal>lower</literal> values."
 msgstr ""
+"Du kan också använda musknapp 3 för att hoppa direkt till värdet "
+"<literal>upper</literal> eller <literal>lower</literal>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1557
@@ -3891,6 +3913,10 @@ msgid ""
 "<methodname>get_adjustment()</methodname> method, or you can specify an "
 "existing <classname>Adjustment</classname> in the constructor."
 msgstr ""
+"<classname>SpinButton</classname> kan skapa ett standardobjekt av typen "
+"<classname>Adjustment</classname>, som du kommer åt med metoden "
+"<methodname>get_adjustment()</methodname>. Du kan också ange ett befintligt "
+"objekt av typen <classname>Adjustment</classname> i konstruktorn."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1568
@@ -3898,6 +3924,8 @@ msgid ""
 "The number of decimal places can be altered using the "
 "<methodname>set_digits()</methodname> method."
 msgstr ""
+"Du kan ändra antalet decimaler med metoden "
+"<methodname>set_digits()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1573
@@ -3906,6 +3934,9 @@ msgid ""
 "<methodname>set_value()</methodname> method, and retrieve it with "
 "<methodname>get_value()</methodname>."
 msgstr ""
+"Du kan ställa in stegningsrutans värde med metoden "
+"<methodname>set_value()</methodname> och hämta det med "
+"<methodname>get_value()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1578
@@ -3915,6 +3946,10 @@ msgid ""
 "had been clicked. You need to specify a <classname>Gtk::SpinType</classname>"
 " to specify the direction or new position."
 msgstr ""
+"Metoden <methodname>spin()</methodname> ändrar värdet på "
+"<classname>SpinButton</classname> som om knappen för att öka eller minska "
+"värdet hade klickats. Du måste ange en <classname>Gtk::SpinType</classname> "
+"för att bestämma riktningen eller den nya positionen."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1585
@@ -3923,6 +3958,9 @@ msgid ""
 "pass <literal>true</literal> to the <methodname>set_numeric()</methodname> "
 "method."
 msgstr ""
+"Om du vill förhindra att användaren skriver andra tecken än siffror i "
+"inmatningsfältet skickar du <literal>true</literal> till metoden "
+"<methodname>set_numeric()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1590
@@ -3930,6 +3968,9 @@ msgid ""
 "To make the <classname>SpinButton</classname> 'wrap' between its upper and "
 "lower bounds, use the <methodname>set_wrap()</methodname> method."
 msgstr ""
+"Om du vill att <classname>SpinButton</classname> ska slå om mellan den övre "
+"och den undre gränsen använder du metoden "
+"<methodname>set_wrap()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1595
@@ -3937,6 +3978,9 @@ msgid ""
 "To force it to snap to the nearest <literal>step_increment</literal>, use "
 "<methodname>set_snap_to_ticks()</methodname>."
 msgstr ""
+"Om du vill tvinga värdet att hamna på närmaste steg enligt "
+"<literal>step_increment</literal> använder du "
+"<methodname>set_snap_to_ticks()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1600
@@ -3944,11 +3988,13 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1SpinButton.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1SpinButton.html\">Referens</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1607
 msgid "Here's an example of a <classname>SpinButton</classname> in action:"
-msgstr ""
+msgstr "Så här fungerar en <classname>SpinButton</classname>:"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -3967,12 +4013,14 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/spinbutton\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/spinbutton\">Källkod</link>"
 
 #. (itstool) path: section/title
 #. (itstool) path: figure/title
 #: C/index-in.docbook:1625 C/index-in.docbook:1675
 msgid "ProgressBar"
-msgstr ""
+msgstr "Förloppsindikator"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1627
@@ -3981,6 +4029,9 @@ msgid ""
 "instance, a <classname>ProgressBar</classname> can show how much of a task "
 "has been completed."
 msgstr ""
+"Förloppsindikatorer visar status för en pågående åtgärd. En widget av typen "
+"<classname>ProgressBar</classname> kan till exempel visa hur stor del av en "
+"uppgift som har slutförts."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1633
@@ -3989,6 +4040,9 @@ msgid ""
 "method, passing a <type>double</type> between 0.0 and 1.0 to provide the new"
 " fraction."
 msgstr ""
+"Om du vill ändra det visade värdet använder du metoden "
+"<methodname>set_fraction()</methodname> och skickar ett värde av typen "
+"<type>double</type> mellan 0.0 och 1.0 som den nya andelen."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1638
@@ -3997,6 +4051,9 @@ msgid ""
 "default, but you can change it to a vertical progress bar by using the "
 "<methodname>set_orientation()</methodname> method."
 msgstr ""
+"Som standard är en <classname>ProgressBar</classname> vågrät och fylls från "
+"vänster till höger. Du kan ändra den till en lodrät förloppsindikator med "
+"metoden <methodname>set_orientation()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1644
@@ -4004,11 +4061,13 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1ProgressBar.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1ProgressBar.html\">Referens</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:1647
 msgid "Activity Mode"
-msgstr ""
+msgstr "Aktivitetsläge"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1649
@@ -4021,6 +4080,12 @@ msgid ""
 "operation cannot be calculated as a value range (e.g., receiving a file of "
 "unknown length)."
 msgstr ""
+"Förutom att visa hur långt förloppet har kommit kan förloppsindikatorn även "
+"visa att en åtgärd pågår. Det gör du genom att sätta indikatorn i "
+"<emphasis>aktivitetsläge</emphasis>. Då visas en liten rektangel i "
+"indikatorn som rör sig fram och tillbaka. Aktivitetsläge är användbart när "
+"åtgärdens förlopp inte kan beräknas som ett värdeintervall, till exempel när"
+" en fil av okänd storlek tas emot."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1659
@@ -4029,6 +4094,9 @@ msgid ""
 "regular intervals. You can also choose the step size, with the "
 "<methodname>set_pulse_step()</methodname> method."
 msgstr ""
+"För att göra detta behöver du anropa metoden "
+"<methodname>pulse()</methodname> med jämna mellanrum. Du kan också välja "
+"steglängd med metoden <methodname>set_pulse_step()</methodname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:1665
@@ -4036,6 +4104,8 @@ msgid ""
 "The progress bar can also display a configurable text string next to the "
 "bar, using the <methodname>set_text()</methodname> method."
 msgstr ""
+"Förloppsindikatorn kan också visa en inställningsbar text intill indikatorn."
+" Ange texten med metoden <methodname>set_text()</methodname>."
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -4055,6 +4125,8 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/progressbar\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/progressbar\">Källkod</link>"
 
 #. (itstool) path: section/title
 #. (itstool) path: figure/title
