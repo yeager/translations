@@ -92,3 +92,9 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `jumps`, `[noun]`, `ustring`, `int`, `namespace`, `API`, `TreeView` och andra engelska ord i kodkommentarer: bibehålls när de utgör stränginnehåll, C++-typnamn eller API-begrepp.
 - `namnrymd`, `lövnoder`, `ritoperationer`, `justeringsobjekt`, `konstruktorn`, `tabellen` och `global lokal`: avsiktlig svensk fackterminologi eller sammansättning.
 - `-tabellen`, `...konfigurera`, `ExampleWindow...`, `Gtk::Window...`, `op...`, `Foo-objektet` är ordlistefragment från kodnära kommentartext. Se `batches/hunspell-unknown-batch-021.txt`.
+
+## Batch 022
+
+- `DropDown`, `ComboBox`, `ComboBoxText`, `Entry`, `TreeView`, `TreeModel`, `TreeModelColumn`, `CellRenderer`, `CellLayout`, `SignalListItemFactory`, `Pango::FontMap`, `Gio::ListModel`, `FontDialogButton` och GTK-/gtkmm-metoder: klass-, metod- och API-namn som behålls.
+- `cellrenderaren`, `konstruktorns`, `rullgardinsmenyn`, `kombinationsrutor`, `teckensnittsexempel`, `inmatningsfält`: avsiktliga svenska termer och böjningsformer.
+- `-fält`, `-klass`, `-signal`, `::get`, `::iterator`, `::pack` är ordlistefragment från API-sammansättningar. `activate`, `active`, `add`, `attribute`, `changed`, `column`, `end`, `entry`, `func`, `leave`, `model`, `Row`, `true` är tekniska metod-, signal-, typ- eller värdenamn. Se `batches/hunspell-unknown-batch-022.txt`.
