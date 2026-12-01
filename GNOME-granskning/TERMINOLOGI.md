@@ -1151,6 +1151,11 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | install from source | installera från källkod | Programvarubygge från källkodsträd. |
 | header file | huvudfil | C/C++-fil med deklarationer; plural *huvudfiler*. |
 | command-line argument | kommandoradsargument | Själva argumentnamn och metavariabler bevaras om de är tekniska identifierare. |
+| info bar / InfoBar (GTK) | informationsrad | Meddelandeområde högst upp i fönstret; API-klassen `InfoBar` bevaras i kod. |
+| frame (GTK container widget) | ram | Behållarwidget som visuellt ramar in en eller flera widgetar; GIMP:s bildbetydelse är *bildruta*. |
+| Paned (GTK section) | delad ruta | Widget som visar två områden med en flyttbar avdelare. |
+| ScrolledWindow (GTK) | rullningsfönster | Behållare med rullningsbart innehåll; API-klassen bevaras i kod. |
+| single-item container | behållare med en widget | GTK-behållare som har en enda underordnad widget. |
 | container widget | behållarwidget | Widget som rymmer andra widgetar. |
 | signal handler | signalhanterare | Funktion som tar emot en signal. |
 | event-driven | händelsestyrd | Om programmodell som reagerar på händelser. |
