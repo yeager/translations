@@ -1157,3 +1157,8 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | port (code) | porta | Anpassa källkod till ett annat API eller en nyare version. |
 | wrapper object | bindningsobjekt | C++-objekt som kapslar in ett C-objekt i gtkmm. |
 | global locale | global lokal | Lokalinställning som gäller globalt för processen. |
+| push button | tryckknapp | Knapp som utför en åtgärd när den trycks ned. |
+| toggle button | växlingsknapp | Knapp som växlar mellan på- och avläge. |
+| enum | uppräkningstyp | Typ med en avgränsad uppsättning namngivna värden. |
+| event signal | händelsesignal | Signal som utlöses av en händelse. |
+| compiler | kompilator | |
