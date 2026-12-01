@@ -218,3 +218,9 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `gtkmm`, `GtkWidget`, `Gtk::Application`, `Gtk::Box`, `run()`, `window`, `append()`, `manage()`, `make_managed()`, `managed`, `pButton`, `new`, `delete` och `C++`: produkt-/API-namn, kodoperatorer och identifierare.
 - `-objekt`, `-objektet`, `-4`, `-stil`, `-uttryck` och `funktionslokala`: korrekt uppdelade delar av svenska sammansättningar eller tekniska benämningar; bedöms i sitt sammanhang.
+
+## Batch 037 — 2026-12-01
+
+- `Gtk::Builder`, `Gtk`, `GtkWidget`, `Gtk::Application`, `Gtk::Box`, `Gdk::Pixbuf`, `Pango::Font`, `Glib::Object`, `Glib::RefPtr<>`, `Cairo::RefPtr<>`, `Cairomm`, `RefPtr`, `MyContainer`, `pButton`, `run()`, `window`, `remove()`, `create()`, `append()`, `manage()`, `unref()`, `pixbuf`, `gtkmm`, `gtk3`, `gtk4`, `new`, `delete`, `.ui` och `UI`: produktnamn, identifierare, API, exempelvariabler och filändelser.
+- **smartpekare**, **-objekt**, **-kod** och **.ui-filen**: svenska termer och korrekta sammansättningar i dokumentationens kontext.
+- **Stroustrup** och **Josuttis**: författarnamn i bibliografiska hänvisningar; engelska boktitlar bevaras.

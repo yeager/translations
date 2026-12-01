@@ -38,3 +38,4 @@
 
 - Batch 035: 22 poster om I/O, vilofunktioner och minneshantering; 18 svenska översättningar och 4 oförändrade kodposter. 1 120 unika poster återstår att granska. Batchlint 0 fel/0 varningar; DocBook-markup, API-identifierare och kod godkända. Hunspell-undantag dokumenterade.
 - Batch 036: 19 poster om minneshantering i C++; 19 svenska översättningar. 1 101 unika poster återstår att granska. Batchlint 0 fel/0 varningar och 1 dokumenterad informationsnotis; DocBook-taggar, kodoperatorer och API-namn godkända. Hunspell-undantag dokumenterade.
+- Batch 037: 26 poster om delade resurser och Gtk::Builder; 25 svenska översättningar och en oförändrad API-rubrik. 1 075 unika poster återstår att granska. Batchlint 0 fel/0 varningar och 9 dokumenterade informationsnotiser om kolon i exempelintroduktioner; DocBook-taggar och API-namn godkända. Hunspell-undantag dokumenterade.
