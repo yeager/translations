@@ -46,3 +46,9 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `expand`, `margin`: egenskapsnamn i GTK-källtexten, markerade med DocBook-emphasis; lämnas oförändrade som tekniska termer.
 - `Flikvy`, `flikvyer`, `fliksidor`: kontextuella GTK-termer och svenska sammansättningar.
 - `konstruktorn`: korrekt bestämd form av *konstruktor*; falskt positivt i den installerade ordlistan.
+
+## Batch 015
+
+- `AdwCarousel`, `ColumnView`, `GridView`, `ListView`: libadwaita-/GTK-klassnamn.
+- `libadwaita`: namn på C-bibliotek.
+- `sidtypen`: korrekt svensk sammansättning för typen av sida; falskt positivt i ordlistan.

@@ -1158,6 +1158,11 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | single-item container | behållare med en widget | GTK-behållare som har en enda underordnad widget. |
 | aspect ratio | bildförhållande | Förhållandet mellan bredd och höjd. |
 | widget packing | placering av widgetar | GTK-systemet som ordnar och dimensionerar widgetar i behållare. |
+| data model (GTK) | datamodell | Modellklass som tillhandahåller data till en GTK-vy. |
+| item (Gio::ListModel) | objekt | Ett objekt i en listmodell; posterna är Glib-objekt. |
+| selection model (GTK) | markeringsmodell | Modell som hanterar markering av objekt i en vy. |
+| factory (GTK list model) | fabrik | Skapar presentationsobjekt för listvyernas data. |
+| list widget | listwidget | Widget som visar listdata. |
 | Notebook (GTK widget) | flikvy | GTK-behållare med flikar; API-typen `Gtk::Notebook` behålls i kod. |
 | Grid (GTK layout widget) | rutnät | GTK-widget som placerar underordnade widgetar i rader och kolumner. |
 | Box / boxes (Gtk::Box layout) | box / boxar | GTK:s behållarwidget; API-klassen `Gtk::Box` behålls i kod. |
