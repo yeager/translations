@@ -10,9 +10,10 @@
 - Batch 015–018: 128 ytterligare poster om list- och trädmodeller, vyer, sortering, CellRenderer och redigerbara celler.
 - Batch 019: 36 strängar om iteration, markering, sortering, dra och släpp och snabbmenyer.
 - Batch 020: 36 strängar om TreeView-exempel, DropDown, modellhantering, markering och sökning.
-- Totalt: 647 översatta poster, 0 fuzzy och 1 656 oöversatta poster enligt den sparade POT-filen. Inga strängar har skickats till GNOME.
-- Räkningen av oöversatta poster omfattar 84 bildreferenser, 224 kodexempel och 1 348 rubriker, länketiketter och löptext. Av kodexemplen innehåller 51 engelska kommentarer som ska granskas separat; kommentarer översätts där de kan ändras utan att påverka kod, API eller formatering.
-- Batch 020: `l10n-lint --language sv` utan `--gtk`: 0 fel/0 varningar. Egna kontroller av DocBook-taggar, attribut, skyddade klass-/metodnamn, API-värden och URL:er: 0 avvikelser. Hunspell-ordlistefragment och tekniska termer dokumenterade.
-- Batch 002–020 kontrollerades med `hunspell -d sv_SE -l`; undantag finns i `hunspell-sv-undantag.md` och rålistor per batch.
+- Batch 021: 40 kodexempel granskade; endast förklarande kommentarer översatta och övrig kod verifierad oförändrad.
+- Totalt: 687 översatta poster, 0 fuzzy och 1 616 oöversatta poster enligt den sparade POT-filen. Inga strängar har skickats till GNOME.
+- Räkningen av oöversatta poster omfattar 84 bildreferenser, 184 kodexempel och 1 348 rubriker, länketiketter och löptext. Av kodexemplen innehöll 51 engelska kommentarer; 40 kodexempel har nu fått kommentarerna översatta efter särskild kodjämförelse. 11 återstående kodexempel har kommentarsfragment eller tekniskt innehåll som behöver bedömas.
+- Batch 020: `l10n-lint --language sv` utan `--gtk`: 0 fel/0 varningar. Batch 021: 0 fel och 43 dokumenterade varningar (40 översatta kommentarer inuti `<code>` och 3 ordöverlappningar vid radbrytning). Kodjämförelse, DocBook-taggar, attribut, klass-/metodnamn, API-värden och URL:er: 0 avvikelser. Hunspell-ordlistefragment och tekniska termer dokumenterade.
+- Batch 002–021 kontrollerades med `hunspell -d sv_SE -l`; undantag finns i `hunspell-sv-undantag.md` och rålistor per batch.
 - Senaste sparade POT och lokal källkontext används; källrevision `b89295e22598db8697d1aa22dd528a103d956c9b`. Ingen ny GNOME-hämtning gjordes efter den dagliga hämtningen.
 - PO-filen är inte färdig. `msgfmt --check` körs först när katalogen är komplett.
