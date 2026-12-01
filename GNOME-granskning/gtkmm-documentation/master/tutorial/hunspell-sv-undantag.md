@@ -288,3 +288,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `Gtk::Builder`, `Gtk::Stack`, `Gtk::ApplicationWindow`, `Gtk::Builder::create_from_resource()`, `Gtk::Builder::get_widget_derived()`, `ExampleAppWindow::create()`, `_from_resource()`, `GLib`, `glib-compile-resources`, `Gio::Resource`, `compile_resources()`, `.gresource.xml`, `Meson`, `GNOME`: produkt-/API-namn, verktyg och filnamn.
 - **gränssnittsfiler**, **-widget**, **-klass**, **-källfil**, **-fil**: korrekta svenska tekniska sammansättningar; Hunspell delar ibland upp bindestrecksformer.
+
+## Batch 051 — 2026-12-01
+
+- `Gtk::Stack`, `Gtk::Builder::get_widget()`, `ExampleAppWindow::open_file_view()`, `Gtk::TextView`, `Gtk::StackSwitcher`, `Gtk::Stack::add()`: GTK API-/metodnamn.
+- **stackväxlaren**, **-widget**, **konstruktor**: korrekta svenska former och tekniska sammansättningar; Hunspell delar ibland upp bindestrecksformer.
