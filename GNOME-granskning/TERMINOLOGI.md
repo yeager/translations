@@ -1171,6 +1171,10 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | model column (GTK) | modellkolumn | Kolumn och datatyp i en GTK-trädmodell. |
 | model row (GTK) | modellrad | Rad i en `ListStore` eller `TreeStore`. |
 | dereference (iterator) | dereferera | Hämta objektet som en iterator pekar på. |
+| hidden column (GTK model) | dold modellkolumn | Modellkolumn som inte visas i vyn. |
+| editable cell (GTK) | redigerbar cell | Cell som användaren kan ändra direkt i vyn. |
+| callback | återanropsfunktion | Funktion som anropas av ett bibliotek vid en händelse eller åtgärd. |
+| cell renderer (GTK) | cellrenderare | GTK-komponent som ritar innehåll i en vycell; API-namnet `CellRenderer` bevaras. |
 | Notebook (GTK widget) | flikvy | GTK-behållare med flikar; API-typen `Gtk::Notebook` behålls i kod. |
 | Grid (GTK layout widget) | rutnät | GTK-widget som placerar underordnade widgetar i rader och kolumner. |
 | Box / boxes (Gtk::Box layout) | box / boxar | GTK:s behållarwidget; API-klassen `Gtk::Box` behålls i kod. |

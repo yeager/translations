@@ -63,3 +63,19 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `ListStore`, `TreeListModel`, `TreeStore`, `TreeView`: GTK-klassnamn som behålls oförändrade.
 - `iteratorn`: korrekt svensk böjning av *iterator*; falskt positivt i ordlistan.
 - `singleton`: etablerad programmeringsterm för en instans som skapas en gång.
+
+## Batch 018
+
+- `CellRenderer`, `CellRendererText`, `CellRendererToggle`: GTK-klassnamn.
+- `editable`, `activatable`, `edited`, `true`: GTK-egenskaps-, signal- och C++-termer som bevaras exakt.
+- `int`, `long`, `short`, `unsigned`: C++-typer och typmodifierare.
+- `pixbuf`: GDK/GTK-bildbuffertterm.
+- `iteratorn`, `vykolumn`, `vykolumnen`, `vykolumner`: svenska böjningar/sammansättningar för iterator respektive vy och kolumn.
+- `återanropsfunktion`: svensk term för callback; korrekt sammansättning som saknas i ordlistan.
+
+## Batch 019
+
+- `TreeSortable`, `TreeModelSort`, `TreeModel`, `TreeStore`, `ListStore`, `TreeView`, `Gtk::TreeView::Selection`, metodnamn, kodexempel och C++-identifierare: GTK-/gtkmm-API som bevaras.
+- `widgetar`, `kolumnrubrik`, `standardbibliotekets`, `återanropsfunktion`, `iteratorn`, `iteratorer`, `demonstration`, `demonstrationskategori`: avsiktliga svenska ord och sammansättningar i dokumentationstext.
+- `C++:s`, `API:et` och fragment som `:s`, `:et`, `-loop`: ordlistehantering av förkortningsböjning respektive bindestreckssammansättning.
+- Engelska API-ord som `children`, `begin`, `end`, `changed`, `selected`, `select`, `path`, `iterator`, `true`, `false`, `function`, `foreach`, `column`, `rows`, `gtk`, `iter`, `Row` förekommer endast som tekniska namn, kodfragment eller signallabel. Se rålistan `batches/hunspell-unknown-batch-019.txt`.

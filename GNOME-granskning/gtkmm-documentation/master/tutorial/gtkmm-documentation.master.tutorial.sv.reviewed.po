@@ -6446,6 +6446,9 @@ msgid ""
 " for a particular column in the row, specifying the "
 "<classname>TreeModelColumn</classname> used to create the model."
 msgstr ""
+"Använd överlagringen av <methodname>operator[]</methodname> för att ange "
+"data i en viss kolumn i raden. Ange den "
+"<classname>TreeModelColumn</classname> som användes när modellen skapades."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:2790
@@ -6456,7 +6459,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:2794
 msgid "Getting values"
-msgstr ""
+msgstr "Hämta värden"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2796
@@ -6465,6 +6468,9 @@ msgid ""
 " in a particular column in a row, specifying the "
 "<classname>TreeModelColumn</classname> used to create the model."
 msgstr ""
+"Använd överlagringen av <methodname>operator[]</methodname> för att hämta "
+"data från en viss kolumn i raden. Ange den "
+"<classname>TreeModelColumn</classname> som användes när modellen skapades."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:2801
@@ -6480,6 +6486,8 @@ msgid ""
 "The compiler will complain if you use an inappropriate type. For instance, "
 "this would generate a compiler error:"
 msgstr ""
+"Kompilatorn ger ett fel om du använder en olämplig typ. Följande kod skulle "
+"till exempel ge ett kompileringsfel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:2807
@@ -6492,7 +6500,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:2812
 msgid "\"Hidden\" Columns"
-msgstr ""
+msgstr "\"Dolda\" kolumner"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2814
@@ -6500,6 +6508,8 @@ msgid ""
 "You might want to associate extra data with each row. If so, just add it as "
 "a Model column, but don't add it to the View."
 msgstr ""
+"Du kan vilja koppla extra data till varje rad. Lägg i så fall till den som "
+"en kolumn i modellen utan att lägga till den i vyn."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2825
@@ -6509,6 +6519,10 @@ msgid ""
 "the user to interact with it. The View can show all of the model's columns, "
 "or just some, and it can show them in various ways."
 msgstr ""
+"Vyn är själva widgeten <classname>Gtk::TreeView</classname> som visar data "
+"från modellen <classname>Gtk::TreeModel</classname> och låter användaren "
+"interagera med dem. Vyn kan visa alla modellens kolumner eller bara några av"
+" dem, på olika sätt."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2832
@@ -6516,11 +6530,13 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TreeView.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TreeView.html\">Referens</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:2835
 msgid "Using a Model"
-msgstr ""
+msgstr "Använda en modell"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2837
@@ -6529,6 +6545,9 @@ msgid ""
 "the <classname>Gtk::TreeView</classname>, or you can use the "
 "<methodname>set_model()</methodname> method, like so:"
 msgstr ""
+"Du kan ange en <classname>Gtk::TreeModel</classname> när du skapar "
+"<classname>Gtk::TreeView</classname>, eller använda metoden "
+"<methodname>set_model()</methodname>, så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:2842
@@ -6539,7 +6558,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:2846
 msgid "Adding View Columns"
-msgstr ""
+msgstr "Lägga till vykolumner"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2848
@@ -6548,6 +6567,8 @@ msgid ""
 "View that it should display certain Model columns, in a certain order, with "
 "a certain column title."
 msgstr ""
+"Använd metoden <methodname>append_column()</methodname> för att ange vilka "
+"modellkolumner vyn ska visa, i vilken ordning och med vilken kolumnrubrik."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:2853
@@ -6570,11 +6591,23 @@ msgid ""
 "not supported by default - You could use (unsigned) int or (unsigned) long "
 "as the column type instead."
 msgstr ""
+"När du använder den här enkla överlagringen av "
+"<methodname>append_column()</methodname> visar "
+"<classname>TreeView</classname> modelldata med en lämplig "
+"<classname>CellRenderer</classname>. Strängar och tal visas till exempel i "
+"en enkel <classname>Gtk::Entry</classname>-widget, medan booleska värden "
+"visas i en <classname>Gtk::CheckButton</classname>-widget. Vanligtvis räcker"
+" det. För andra kolumntyper måste du antingen ansluta en återanropsfunktion "
+"som omvandlar typen till en strängrepresentation med "
+"<methodname>TreeViewColumn::set_cell_data_func()</methodname>, eller härleda"
+" en egen <classname>CellRenderer</classname>. Observera att (unsigned) short"
+" inte stöds som standard. Använd i stället (unsigned) int eller (unsigned) "
+"long som kolumntyp."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:2870
 msgid "More than one Model Column per View Column"
-msgstr ""
+msgstr "Flera modellkolumner i en vykolumn"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2872
@@ -6583,6 +6616,10 @@ msgid ""
 "the <classname>TreeView::Column</classname> widget manually, and use "
 "<methodname>pack_start()</methodname> to add the model columns to it."
 msgstr ""
+"Om du vill visa flera modellkolumner i en vykolumn måste du skapa widgeten "
+"<classname>TreeView::Column</classname> manuellt och använda "
+"<methodname>pack_start()</methodname> för att lägga till modellkolumnerna i "
+"den."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2878
@@ -6595,6 +6632,13 @@ msgid ""
 "generates an appropriate <classname>Gtk::TreeView::Column</classname> "
 "widget."
 msgstr ""
+"Använd sedan <methodname>append_column()</methodname> för att lägga till "
+"vykolumnen i vyn. Observera att "
+"<methodname>Gtk::TreeView::append_column()</methodname> är överlagrad: den "
+"kan ta emot antingen en färdig widget av typen "
+"<classname>Gtk::TreeView::Column</classname> eller en "
+"<classname>TreeModelColumn</classname>, från vilken den skapar en lämplig "
+"<classname>Gtk::TreeView::Column</classname>-widget."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2885
@@ -6602,6 +6646,8 @@ msgid ""
 "Here is some example code, which has a pixbuf icon and a text name in the "
 "same column:"
 msgstr ""
+"Här är ett kodexempel där samma kolumn innehåller en pixbuf-ikon och ett "
+"namn i text:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:2888
@@ -6620,7 +6666,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:2899
 msgid "Specifying CellRenderer details"
-msgstr ""
+msgstr "Ange detaljer för CellRenderer"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2901
@@ -6633,6 +6679,12 @@ msgid ""
 "the data from various model columns through various aspects of its "
 "appearance."
 msgstr ""
+"Vanligtvis räcker standardinställningarna och standardbeteendet för "
+"<classname>CellRenderer</classname>, men ibland kan du behöva finare "
+"kontroll. I följande kodexempel från <filename>gtkmm/demos/gtk-"
+"demo/example_treeview_treestore.cc</filename> läggs en "
+"<classname>Gtk::CellRenderer</classname>-widget till som får i uppgift att "
+"återge data från olika modellkolumner med olika utseende."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:2909
@@ -6653,6 +6705,8 @@ msgid ""
 "You can also connect to <classname>CellRenderer</classname> signals to "
 "detect user actions. For instance:"
 msgstr ""
+"Du kan också ansluta till signaler från <classname>CellRenderer</classname> "
+"för att upptäcka användaråtgärder. Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:2921
@@ -6668,12 +6722,12 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:2929 C/index-in.docbook:3293
 msgid "Editable Cells"
-msgstr ""
+msgstr "Redigerbara celler"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:2932
 msgid "Automatically-stored editable cells"
-msgstr ""
+msgstr "Redigerbara celler som sparas automatiskt"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2934
@@ -6688,11 +6742,21 @@ msgid ""
 "are templates which can only be instantiated for simple column types such as"
 " <classname>Glib::ustring</classname>, int, and long."
 msgstr ""
+"I <classname>TreeView</classname> kan användaren redigera celler direkt på "
+"plats. För att tillåta detta använder du metoderna "
+"<classname>Gtk::TreeView</classname> "
+"<methodname>insert_column_editable()</methodname> och "
+"<methodname>append_column_editable()</methodname> i stället för "
+"<methodname>insert_column()</methodname> och "
+"<methodname>append_column()</methodname>. När cellerna redigeras sparas de "
+"nya värdena direkt i modellen. Observera att metoderna är mallar som bara "
+"kan instansieras för enkla kolumntyper, till exempel "
+"<classname>Glib::ustring</classname>, int och long."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:2948
 msgid "Implementing custom logic for editable cells"
-msgstr ""
+msgstr "Implementera egen logik för redigerbara celler"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2950
@@ -6701,6 +6765,8 @@ msgid ""
 "instance, maybe you want to restrict the input to certain characters or "
 "ranges of values."
 msgstr ""
+"Du kanske inte vill att nya värden ska sparas direkt. Du kan till exempel "
+"vilja begränsa inmatningen till vissa tecken eller värdeintervall."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2955
@@ -6712,6 +6778,11 @@ msgid ""
 "<methodname>get_column_cell_renderer()</methodname> to get the "
 "<classname>Gtk::CellRenderer</classname> used by that column."
 msgstr ""
+"Använd i så fall <classname>Gtk::TreeView</classname> med de vanliga "
+"metoderna <methodname>insert_column()</methodname> och "
+"<methodname>append_column()</methodname>. Använd sedan "
+"<methodname>get_column_cell_renderer()</methodname> för att hämta den "
+"<classname>Gtk::CellRenderer</classname> som kolumnen använder."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2961
@@ -6720,6 +6791,9 @@ msgid ""
 "specific <classname>CellRenderer</classname> that you expect, so you can use"
 " specific API."
 msgstr ""
+"Typomvandla sedan <classname>Gtk::CellRenderer*</classname> till den "
+"specifika typen av <classname>CellRenderer</classname> som du förväntar dig,"
+" så att du kan använda dess API."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2965
@@ -6727,6 +6801,8 @@ msgid ""
 "For instance, for a CellRendererText, you would set the cell's "
 "<emphasis>editable</emphasis> property to true, like so:"
 msgstr ""
+"För en CellRendererText anger du till exempel cellens egenskap "
+"<emphasis>editable</emphasis> till true, så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:2968
@@ -6740,6 +6816,8 @@ msgid ""
 "For a CellRendererToggle, you would set the <emphasis>activatable</emphasis>"
 " property instead."
 msgstr ""
+"För en CellRendererToggle anger du i stället egenskapen "
+"<emphasis>activatable</emphasis>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2973
@@ -6751,6 +6829,12 @@ msgid ""
 "you will need to use <methodname>Gtk::TreeView::get_column()</methodname> "
 "and then call <methodname>get_cells()</methodname> on that view Column."
 msgstr ""
+"Anslut sedan till den relevanta signalen \"edited\", till exempel "
+"<methodname>Gtk::CellRendererText::signal_edited()</methodname> eller "
+"<methodname>Gtk::CellRendererToggle::signal_toggled()</methodname>. Om "
+"kolumnen innehåller fler än en <classname>CellRenderer</classname> behöver "
+"du använda <methodname>Gtk::TreeView::get_column()</methodname> och sedan "
+"anropa <methodname>get_cells()</methodname> på vykolumnen."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2981
@@ -6758,11 +6842,13 @@ msgid ""
 "In your signal handler, you should examine the new value and then store it "
 "in the Model if that is appropriate for your application."
 msgstr ""
+"I signalhanteraren undersöker du det nya värdet och sparar det i modellen om"
+" det passar för programmet."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:2990
 msgid "Iterating over Model Rows"
-msgstr ""
+msgstr "Iterera över modellrader"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:2992
@@ -6773,6 +6859,12 @@ msgid ""
 "the familiar <methodname>begin()</methodname> and "
 "<methodname>end()</methodname> methods iterator incrementing, like so:"
 msgstr ""
+"<classname>Gtk::TreeModel</classname> tillhandahåller en behållare med sina "
+"underordnade rader enligt <phrase "
+"role=\"nowrap\">C++</phrase>-standardbibliotekets modell, via metoden "
+"<methodname>children()</methodname>. Du kan använda de välbekanta metoderna "
+"<methodname>begin()</methodname> och <methodname>end()</methodname> och öka "
+"iteratorn, så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:2998
@@ -6793,6 +6885,9 @@ msgid ""
 "syntax is possible using <phrase role=\"nowrap\">C++</phrase>'s range-based "
 "<literal>for</literal> loop:"
 msgstr ""
+"Om du alltid vill iterera över hela intervallet kan du skriva betydligt "
+"kortare kod med <phrase role=\"nowrap\">C++</phrase>:s intervallbaserade "
+"<literal>for</literal>-loop:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3008
@@ -6807,7 +6902,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:3014
 msgid "Row children"
-msgstr ""
+msgstr "Underordnade rader"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3016
@@ -6817,6 +6912,10 @@ msgid ""
 "<methodname>Gtk::TreeModel::Row::children()</methodname> to get the "
 "container of child <classname>Row</classname>s:"
 msgstr ""
+"I en <classname>Gtk::TreeStore</classname> kan rader ha underordnade rader, "
+"som i sin tur kan ha egna underordnade rader. Använd "
+"<methodname>Gtk::TreeModel::Row::children()</methodname> för att få "
+"behållaren med underordnade <classname>Row</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3021
@@ -6827,7 +6926,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:3027
 msgid "The Selection"
-msgstr ""
+msgstr "Markeringen"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3029
@@ -6836,6 +6935,9 @@ msgid ""
 "<classname>Gtk::TreeView::Selection</classname> object from the "
 "<classname>TreeView</classname>, like so:"
 msgstr ""
+"Hämta objektet <classname>Gtk::TreeView::Selection</classname> från "
+"<classname>TreeView</classname> för att ta reda på vilka rader användaren "
+"har markerat, så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3034
@@ -6846,7 +6948,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:3037
 msgid "Single or multiple selection"
-msgstr ""
+msgstr "En markering eller flera"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3039
@@ -6854,6 +6956,8 @@ msgid ""
 "By default, only single rows can be selected, but you can allow multiple "
 "selection by setting the mode, like so:"
 msgstr ""
+"Som standard kan du bara markera en rad åt gången, men du kan tillåta flera "
+"markeringar genom att ställa in läget, så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3043
@@ -6865,7 +6969,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:3047
 msgid "The selected rows"
-msgstr ""
+msgstr "Markerade rader"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3049
@@ -6873,6 +6977,8 @@ msgid ""
 "For single-selection, you can just call "
 "<methodname>get_selected()</methodname>, like so:"
 msgstr ""
+"Vid enkelmarkering räcker det att anropa "
+"<methodname>get_selected()</methodname>, så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3053
@@ -6895,6 +7001,12 @@ msgid ""
 "<methodname>selected_foreach_path()</methodname>, or "
 "<methodname>selected_foreach_iter()</methodname>, like so:"
 msgstr ""
+"Vid flermarkering behöver du anropa "
+"<methodname>get_selected_rows()</methodname> eller definiera en "
+"återanropsfunktion och skicka den till "
+"<methodname>selected_foreach()</methodname>, "
+"<methodname>selected_foreach_path()</methodname> eller "
+"<methodname>selected_foreach_iter()</methodname>, så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3067
@@ -6914,7 +7026,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:3080
 msgid "The \"changed\" signal"
-msgstr ""
+msgstr "Signalen ”changed”"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3082
@@ -6922,6 +7034,8 @@ msgid ""
 "To respond to the user clicking on a row or range of rows, connect to the "
 "signal like so:"
 msgstr ""
+"Om du vill reagera när användaren klickar på en rad eller ett radintervall "
+"ansluter du till signalen så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3086
@@ -6935,7 +7049,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:3092
 msgid "Preventing row selection"
-msgstr ""
+msgstr "Förhindra radmarkering"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3094
@@ -6944,6 +7058,10 @@ msgid ""
 " For instance, in the gtk-demo, you can select a demo to see the source "
 "code, but it doesn't make any sense to select a demo category."
 msgstr ""
+"Du kanske inte vill att användaren ska kunna markera alla objekt i listan "
+"eller trädet. I gtk-demo kan man till exempel markera en demonstration för "
+"att visa källkoden, men det är meningslöst att markera en "
+"demonstrationskategori."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3099
@@ -6952,6 +7070,9 @@ msgid ""
 "<methodname>set_select_function()</methodname> method, providing a "
 "<classname>sigc::slot</classname> callback. For instance:"
 msgstr ""
+"Använd metoden <methodname>set_select_function()</methodname> för att styra "
+"vilka rader som får markeras; ange ett återanrop av typen "
+"<classname>sigc::slot</classname>. Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3104
@@ -6964,7 +7085,7 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:3106
 msgid "and then"
-msgstr ""
+msgstr "och sedan"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3109
@@ -6982,7 +7103,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:3119
 msgid "Changing the selection"
-msgstr ""
+msgstr "Ändra markeringen"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3121
@@ -6991,6 +7112,9 @@ msgid ""
 "<classname>Gtk::TreeModel::iterator</classname> or "
 "<classname>Gtk::TreeModel::Row</classname>, like so:"
 msgstr ""
+"Ange en <classname>Gtk::TreeModel::iterator</classname> eller en "
+"<classname>Gtk::TreeModel::Row</classname> för att ändra markeringen, så "
+"här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3126
@@ -7026,6 +7150,13 @@ msgid ""
 "<methodname>set_sort_func()</methodname> to implement a more complicated "
 "sorting algorithm."
 msgstr ""
+"Standardmodellerna för träd (<classname>TreeStore</classname> och "
+"<classname>ListStore</classname>) ärver från "
+"<classname>TreeSortable</classname> och har därför sorteringsfunktioner. "
+"Anropa till exempel <methodname>set_sort_column()</methodname> för att "
+"sortera modellen efter den angivna kolumnen. Du kan också skicka en "
+"återanropsfunktion till <methodname>set_sort_func()</methodname> för att "
+"implementera en mer avancerad sorteringsalgoritm."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3145
@@ -7034,11 +7165,14 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TreeSortable.html\">TreeSortable"
 " Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TreeSortable.html\">TreeSortable"
+" – referens</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:3148
 msgid "Sorting by clicking on columns"
-msgstr ""
+msgstr "Sortera genom att klicka på kolumnrubriker"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3150
@@ -7049,6 +7183,12 @@ msgid ""
 " the model column on which model should be sorted when the header is "
 "clicked. For instance:"
 msgstr ""
+"Om användaren ska kunna klicka på en "
+"<classname>TreeView</classname>-kolumnrubrik för att sortera innehållet i "
+"<classname>TreeView</classname> anropar du "
+"<methodname>Gtk::TreeView::Column::set_sort_column()</methodname> och anger "
+"den modellkolumn som modellen ska sorteras efter när rubriken klickas. Till "
+"exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3153
@@ -7062,7 +7202,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:3159
 msgid "Independently sorted views of the same model"
-msgstr ""
+msgstr "Oberoende sorterade vyer av samma modell"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3161
@@ -7077,6 +7217,15 @@ msgid ""
 " presenting a sorted version of that model. For instance, you might add a "
 "sorted version of a model to a <classname>TreeView</classname> like so:"
 msgstr ""
+"<classname>TreeView</classname> låter dig redan visa samma "
+"<classname>TreeModel</classname> i två "
+"<classname>TreeView</classname>-widgetar. Om du vill att de ska sortera "
+"modellen på olika sätt använder du <classname>TreeModelSort</classname> i "
+"stället för att till exempel bara anropa "
+"<methodname>Gtk::TreeViewColumn::set_sort_column()</methodname>. "
+"<classname>TreeModelSort</classname> är en modell som innehåller en annan "
+"modell och visar en sorterad version av den. Du kan till exempel lägga till "
+"en sorterad modell i en <classname>TreeView</classname>, så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3169
@@ -7094,6 +7243,9 @@ msgid ""
 " You must convert them to iterators to the underlying child model in order "
 "to perform actions on that model. For instance:"
 msgstr ""
+"Observera dock att TreeView tillhandahåller iteratorer till den sorterade "
+"modellen. Du måste omvandla dem till iteratorer för den underliggande "
+"modellen för att kunna utföra åtgärder på den. Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:3175
@@ -7121,6 +7273,9 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TreeModelSort.html\">TreeModelSort"
 " Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1TreeModelSort.html\">TreeModelSort"
+" – referens</link>"
 
 #. (itstool) path: section/title
 #. (itstool) path: chapter/title
@@ -7128,7 +7283,7 @@ msgstr ""
 #: C/index-in.docbook:3195 C/index-in.docbook:3313 C/index-in.docbook:5299
 #: C/index-in.docbook:5457
 msgid "Drag and Drop"
-msgstr ""
+msgstr "Dra och släpp"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3197
@@ -7140,11 +7295,16 @@ msgid ""
 " and dropped, using the normal <link linkend=\"chapter-draganddrop\">Drag "
 "and Drop</link> API."
 msgstr ""
+"<classname>Gtk::TreeView</classname> har redan stöd för enkel dra-och-släpp "
+"när den används med modellerna <classname>Gtk::ListStore</classname> eller "
+"<classname>Gtk::TreeStore</classname> (sedan gtk 4.8). Vid behov kan du "
+"också implementera mer avancerat beteende med hjälp av det vanliga API:et "
+"för <link linkend=\"chapter-draganddrop\">dra och släpp</link>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:3206
 msgid "Reorderable rows"
-msgstr ""
+msgstr "Rader som kan ordnas om"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3208
@@ -7153,6 +7313,9 @@ msgid ""
 "your TreeView's items can be moved within the treeview itself. This is "
 "demonstrated in the <classname>TreeStore</classname> example."
 msgstr ""
+"Om du anropar <methodname>Gtk::TreeView::set_reorderable()</methodname> kan "
+"objekten ordnas om direkt i din TreeView. Detta visas i exemplet "
+"<classname>TreeStore</classname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3213
@@ -7167,16 +7330,25 @@ msgid ""
 "provided and allow or disallow dragging or dropping by returning "
 "<literal>true</literal> or <literal>false</literal>."
 msgstr ""
+"Det ger dig däremot ingen kontroll över vilka objekt som kan dras eller var "
+"de kan släppas. Om du behöver den kontrollen kan du härleda en egen "
+"<literal>Gtk::TreeModel</literal> från <literal>Gtk::TreeStore</literal> "
+"eller <literal>Gtk::ListStore</literal> och åsidosätta de virtuella "
+"metoderna <literal>Gtk::TreeDragSource::row_draggable_vfunc()</literal> och "
+"<literal>Gtk::TreeDragDest::row_drop_possible_vfunc()</literal>. Du kan "
+"undersöka de <literal>Gtk::TreeModel::Path</literal>-objekt som skickas in "
+"och tillåta eller förhindra dragning och släpp genom att returnera "
+"<literal>true</literal> eller <literal>false</literal>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3220
 msgid "This is demonstrated in the drag_and_drop example."
-msgstr ""
+msgstr "Detta visas i exemplet drag_and_drop."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:3226 C/index-in.docbook:3336
 msgid "Popup Context Menu"
-msgstr ""
+msgstr "Snabbmeny"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3228
@@ -7187,6 +7359,11 @@ msgid ""
 "described in the <link linkend=\"sec-menus-popup\">menus chapter</link>. You"
 " use a <classname>Gtk::GestureClick</classname> to detect the mouse click."
 msgstr ""
+"Många behöver skapa snabbmenyer för högerklick på "
+"<classname>TreeView</classname>-widgetar, så här går vi igenom hur du gör "
+"för att spara tid. Det fungerar ungefär som en vanlig snabbmeny, enligt "
+"beskrivningen i kapitlet <link linkend=\"sec-menus-popup\">menyer</link>. "
+"Använd <classname>Gtk::GestureClick</classname> för att upptäcka musklicket."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:3235
@@ -7194,6 +7371,8 @@ msgid ""
 "This is demonstrated in the Popup Context Menu example. In that example a "
 "derived <classname>TreeView</classname> is used, but that's not necessary."
 msgstr ""
+"Detta visas i exemplet Snabbmeny. Där används en klass som härletts från "
+"<classname>TreeView</classname>, men det är inte nödvändigt."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:3242 C/index-in.docbook:3943 C/index-in.docbook:4245
