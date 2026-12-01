@@ -32,6 +32,8 @@ Endast kompletta och radgranskade kataloger med ändrade översättningar skicka
 | GNOME Keysign | master | locale | 9 korrigerade | Uppladdad 13:51 UTC med ”Granskad och klar” (åtgärd 1583043); aktuell POT och sammanslagen fil verifierade till 80/0/0; exakt filmatch. |
 | Loupe help | main | help | 36 korrigerade | Kökontroll: redan uppladdad av Daniel Nylander 2026-11-28 med ”Granskad och klar” (åtgärd 1582255). Live-POT och sammanslagen PO verifierade 2026-12-01 till 78/0/0; exakt match, ingen dubblett. |
 
+| evolution-data-server | master | po | 10 korrigerade | Uppladdad 14:02 UTC med ”Granskad och klar” (åtgärd 1583044); aktuell POT och sammanslagen fil verifierade till 88/0/0; exakt filmatch. |
+
 ## Könoteringar
 
 `gnome-text-editor/main/help` skickades inte in: dagens granskning ändrade endast bildmetadata, inte någon översättning. `packagekit/main/po` skickades inte till Damned Lies eftersom komponenten är skrivskyddad och sköts via Weblate.

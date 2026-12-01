@@ -1,17 +1,8 @@
 # Evolution Data Server — master/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/evolution-data-server/master/po/sv/>
-- Käll-POT: `evolution-data-server.master.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 88 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 88 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 10
-
-Hela katalogen är radgranskad. Tydliga grammatiska och idiomatiska brister i
-inställningsbeskrivningar för påminnelser, GPG och nätverksövervakning är
-rättade. Schema- och API-värdena är oförändrade. `Last-Translator` är
-uppdaterad till Daniel Nylander `<gnome@danielnylander.se>`.
-
-`msgfmt --check` och `msgcmp --use-fuzzy` är godkända. `l10n-lint` saknar fel
-men ger fyra informationsnotiser om befintliga citattecken och avsiktliga
-översättningsskillnader. Den svenska Hunspell-ordlistan saknas lokalt. Ingen
-GNOME-inskickning har gjorts enligt arbetsmålet.
+- Live-POT hämtad 2026-12-01 13:59 UTC: 88 aktiva meddelanden. `msgcmp` bekräftar full täckning.
+- Hela katalogen radgranskades 2026-11-24. Tio befintliga översättningar rättades; slutlig statistik 88 översatta, 0 fuzzy och 0 oöversatta.
+- `msgfmt --check --check-format` passerar. `l10n-lint`: 0 fel; fyra informationsnotiser om naturliga svenska citattecken och gränstecken.
+- Hunspell-SV kördes på ändrade översättningar. Undantag: `HOST`, `REALNAME`, `USER`, `always-online`, `true` och `standard-GNetworkMonitor` är tekniska värden/identifierare; `krypteraren`, `signeraren` och `slumringstider` är korrekta böjningar/sammansättningar; `skrivbords-` är en avsiktlig avstavning före snedstreck.
+- Uppladdad 2026-12-01 kl. 14:02 UTC med kommentaren ”Granskad och klar” (åtgärd 1583044). Aktivitetssidan visar 88/0/0; sammanslagen PO matchar granskade översättningar exakt.
