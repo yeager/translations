@@ -1,17 +1,14 @@
 # Curtail — main/po (sv)
 
-- Aktivitet: <https://l10n.gnome.org/vertimus/curtail/main/po/sv/>
-- Käll-POT: `Curtail.main.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 102 översatta, 0 oöversatta, 0 fuzzy
-- Slutstatistik: 102 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 8
+- Aktivitet: https://l10n.gnome.org/vertimus/curtail/main/po/sv/
+- POT: `Curtail.main.live-pre-submit-2026-12-01.pot`, hämtad 2026-12-01
+- Statistik före uppladdning: 102 översatta, 0 fuzzy, 0 oöversatta
+- Statistik efter uppladdning: 102 översatta, 0 fuzzy, 0 oöversatta
+- Ändrade befintliga översättningar: 8; nya översättningar: 0
+- Aktivitet: [1583015](https://l10n.gnome.org/vertimus/curtail/main/po/sv/)
 
-Hela katalogen är radgranskad. Språkbruk i komprimeringsinställningar,
-säkerhetsdialoger och plural/infinitivkonstruktioner är rättade.
-`Last-Translator` är uppdaterad till Daniel Nylander
-`<gnome@danielnylander.se>`.
+Alla 102 poster granskades mot aktuell POT. `msgcmp` och `msgfmt --check --check-format` passerar. Egen kontroll av platshållare, markup och acceleratorantal passerar. `l10n-lint --language sv` rapporterar 0 fel och 0 varningar. Informationsnotiser gäller källans sökord och acceleratorplacering.
 
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. De engelska sökorden är avsiktligt oförändrade enligt
-utvecklarens kommentar. Den svenska Hunspell-ordlistan saknas lokalt. Ingen
-GNOME-inskickning har gjorts enligt arbetsmålet.
+Hunspell-SV flaggade `compress`, `optimize` och `photo`. De står kvar enligt källkommentaren ”Keywords, do not translate”; de är skrivbordsfilens avsiktligt engelska sökord, inte felöversatta gränssnittstexter.
+
+Uppladdad till Damned Lies 2026-12-01 med kommentaren ”Granskad och klar”. Den sammanslagna filen är identisk med den granskade filen och har 102/0/0.
