@@ -19,7 +19,8 @@
 - Batch 012: ytterligare 32 användarsynliga poster granskade (inforutor, behållarwidgetar, ramar, delade rutor och rullningsfönster).
 - Batch 013: ytterligare 32 användarsynliga poster granskade (aspektfönster, behållare, widgetplacering, rutnät och boxar).
 - Batch 014: 33 nya poster och en tidigare formulering granskade/rättade (widgetplacering, kommandoradsargument, rutnät och flikvyer). `l10n-lint` utan `--gtk` visar 0 fel/0 varningar; DocBook-taggar, länkar, URL:er och skyddade API-element passerar egna kontroller. Hunspell-undantag dokumenterade.
-- Totalt: 447 översatta poster, 0 fuzzy och 1856 oöversatta poster kvar enligt den sparade POT-filen. Inga strängar har skickats till GNOME.
+- Batch 015: ytterligare 32 poster granskade (assistent, övriga behållare, listvyernas datamodell, markeringsmodell och fabrik). `l10n-lint` utan `--gtk` visar 0 fel/0 varningar och en informationsnotis för oförändrade klassnamn; DocBook-/URL-/API-kontroller passerar.
+- Totalt: 479 översatta poster, 0 fuzzy och 1824 oöversatta poster kvar enligt den sparade POT-filen. Inga strängar har skickats till GNOME.
 - Batchkontroller: `l10n-lint --language sv` utan `--gtk` visar 0 fel/0 varningar för batch 002–009; anpassade jämförelser av DocBook-taggar, URL:er, kod, kommandon och tekniska element passerar; `hunspell -d sv_SE -l` körd. Okända markeringar och fackord dokumenteras i `batches/hunspell-unknown-batch-002.txt` och `hunspell-sv-undantag.md`.
 - Senaste POT och källkontext hämtades en gång; källrevision `b89295e22598db8697d1aa22dd528a103d956c9b`.
 - PO-filen är inte färdig. Slutlig filkontroll med `msgfmt --check` görs först när hela katalogen är klar.
