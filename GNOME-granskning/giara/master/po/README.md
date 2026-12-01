@@ -15,3 +15,5 @@ Alla 89 aktuella katalogposter radgranskades mot POT och källkodens användning
 Hunspell kördes med `hunspell -d sv_SE`; `hunspell-unknown.txt` innehåller okända ord. Undantag är personnamn/varumärken (`Gabriele`, `Giara`, `Musco`, `Reddit`, `Invidious`, `Nitter`), tekniska Reddit-termer (`subreddit`, `multireddit`, `flair`) och etablerade beteckningar (`NSFW`, `popular`). `Standardvy` är ett sammansatt gränssnittsbegrepp.
 
 Ingen ändring har skickats till GNOME.
+
+Inskickning blockerad 2026-12-01: Damned Lies markerar komponenten som ”Inactive” och API:t returnerar `available_actions: []`. Ingen uppladdning gjordes.

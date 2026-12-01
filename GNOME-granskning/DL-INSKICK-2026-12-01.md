@@ -34,6 +34,8 @@ Endast kompletta och radgranskade kataloger med ändrade översättningar skicka
 
 | evolution-data-server | master | po | 10 korrigerade | Uppladdad 14:02 UTC med ”Granskad och klar” (åtgärd 1583044); aktuell POT och sammanslagen fil verifierade till 88/0/0; exakt filmatch. |
 
+| udisks | master | po | 4 korrigerade | Uppladdad 14:12 UTC med ”Granskad och klar” (åtgärd 1583047); aktuell POT och sammanslagen fil verifierade till 94/0/0; exakt filmatch. |
+
 ## Könoteringar
 
 `gnome-text-editor/main/help` skickades inte in: dagens granskning ändrade endast bildmetadata, inte någon översättning. `packagekit/main/po` skickades inte till Damned Lies eftersom komponenten är skrivskyddad och sköts via Weblate.
