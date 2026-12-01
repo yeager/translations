@@ -146,3 +146,12 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `Bézierkurvor`, `Pango-layoutobjekt`, `PNG-fil`, `pixbuf`, `ritavsnitt`, `rityta`, `ritytan`, `ritytans`: korrekta svenska facktermer och sammansättningar; den installerade Hunspell-ordlistan saknar dem eller deras böjningsformer.
 - `start-`: avsiktligt sammansättningsfragment i ”start- och slutvinkeln”.
 - Rålistan finns i `batches/hunspell-unknown-batch-028.txt`.
+
+
+## Batch 029
+
+- `Cairo`, `Gdk::Pixbuf`, `Gdk::ContentFormats`, `Gdk::Drag`, `Gdk::ContentProvider`, `Gtk::DragSource`, `Gtk::DropTarget`, `Gdk::DragAction`, `Glib::Value`, `GType`, `Clock`, `Shift` och samtliga `::`-/metodnamn: bibliotek, API, klassnamn eller tangentnamn som behålls exakt.
+- `glib-compile-resources`, `--target`, `--generate-source`, `resources.c`, `image.gresource.xml`, `source`, `target`, `actions`, `auto`, `bool`, `int`, `void`, `const`, `begin`, `end`, `prepare`, `reject`, `icon`, `value` och kodfragment: kommandon, variabler, metodsignaturer och identifierare i exempel som inte ska översättas.
+- `external ref`, `figures`, `md5` och de två hexadecimala bildsummorna: oförändrade bildreferenser från källkatalogen.
+- `Cairo-kontexten`, `MIME-typer`, `ritbart`, `ritfunktionen`, `ritområdet`, `släppdata`, `släppmål`, `släppmålet`, `släppåtgärden`, `-koden`, `-objekt`, `-signaler`, `-värde`, `sekund-` och `minut-`: giltiga facktermer, sammansättningar eller orddelar. Hunspell delar ibland sammansättningar vid DocBook-taggar och markerar då ett avsiktligt suffix som ett separat ord.
+- Rålistan finns i `batches/hunspell-unknown-batch-029.txt`. Inga andra misstänkta stavningar återstod efter manuell granskning av rålistan.
