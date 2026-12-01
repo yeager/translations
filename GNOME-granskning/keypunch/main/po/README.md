@@ -1,16 +1,13 @@
 # Keypunch — main/po (sv)
 
-- Aktivitet: <https://l10n.gnome.org/vertimus/keypunch/main/po/sv/>
-- Käll-POT: `Keypunch.main.pot`, hämtad 2026-11-24
-- Utgångsstatistik: 84 översatta, 0 oöversatta, 1 fuzzy (filhuvudet)
-- Slutstatistik: 84 översatta, 0 oöversatta, 0 fuzzy
-- Ändrade befintliga strängar: 5 samt filhuvudets fuzzy-markering
+- Aktivitet: https://l10n.gnome.org/vertimus/keypunch/main/po/sv/
+- POT: `Keypunch.main.live-pre-submit-2026-12-01.pot`, hämtad 2026-12-01
+- Statistik före/efter: 84 översatta, 0 fuzzy, 0 oöversatta
+- Rättade översättningar: 5; dessutom togs den felaktiga fuzzy-markeringen i filhuvudet bort
+- Aktivitet: [1583031](https://l10n.gnome.org/vertimus/keypunch/main/po/sv/)
 
-Hela katalogen är radgranskad. En otydlig långtext, en onödligt formell
-formulering, två grammatiska brister och en otillåten nordisk accelerator är
-rättade. Rust-platshållare och format är bevarade. `Last-Translator` är
-uppdaterad till Daniel Nylander `<gnome@danielnylander.se>`.
+Alla 84 aktiva poster matchar aktuell POT. `msgcmp` och `msgfmt --check --check-format` passerar. Egen kontroll av platshållare, markup och acceleratorantal passerar. `l10n-lint --language sv` rapporterar 0 fel och 0 varningar.
 
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
-eller varningar. Den svenska Hunspell-ordlistan saknas lokalt. Ingen GNOME-
-inskickning har gjorts enligt arbetsmålet.
+Hunspell-SV-flaggor: `hwila` är den etablerade pangrammens avsiktliga stavning, `wpm` är ett sökord, `sv` är språkkoden i exempeldata och `Mir` är en namnfragmentering från Miró i översättarkrediterna.
+
+Uppladdad till Damned Lies 2026-12-01 med ”Granskad och klar”. Sammanslagen PO är identisk med granskad fil och har 84/0/0.
