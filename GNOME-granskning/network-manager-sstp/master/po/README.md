@@ -1,23 +1,15 @@
-# NetworkManager-sstp — master/po
+# NetworkManager-sstp — master/po (sv)
 
-- GNOME-aktivitet: <https://l10n.gnome.org/vertimus/network-manager-sstp/master/po/sv/>
-- Granskad: 2026-11-24
-- Aktuell POT: 73 aktiva strängar; 73 översatta, 0 fuzzy och 0 oöversatta efter granskning.
-- Nya översättningar: 0
-- Rättade befintliga översättningar: 16
+- Aktivitet: https://l10n.gnome.org/vertimus/network-manager-sstp/master/po/sv/
+- POT: `network-manager-sstp.master.live-pre-submit-2026-12-01.pot`, hämtad 2026-12-01
+- Statistik före/efter: 73 översatta, 0 fuzzy, 0 oöversatta
+- Ändrade befintliga poster: 18
+- Aktivitet: [1583018](https://l10n.gnome.org/vertimus/network-manager-sstp/master/po/sv/)
 
-## Ändringar
+Den tidigare inskickningen 1582250 hade en översättning som inte stämde med den granskade filen. Två formuleringar har nu rättats: `redigeringsinsticksmodulen` används konsekvent, och `factory` har översatts med `fabriksfunktionen` efter kontroll av källkoden där namnet skickas till `dlsym`.
 
-Språkgranskningen rättar betydelse och idiomatik i bland annat certifikatinställningar, felmeddelanden, VPN-sammansättningar och utförlig felsökningsloggning. Protokoll, binärnamn, D-Bus-namn, platshållare och literalsyntax är bevarade. NetworkManager används nu som produktnamn.
+Alla 73 aktiva poster matchar aktuell POT. `msgcmp` och `msgfmt --check --check-format` passerar. Egen kontroll av platshållare, markup och acceleratorantal passerar. `l10n-lint --language sv` rapporterar 0 fel och 0 varningar.
 
-## Validering
+Hunspell-SV-flaggor: `insticksmodulfilen`, `redigeringsinsticksmodulen` och `sstp-klienten` är korrekta sammansättningar; `nm-sstp-service`, `pkcs`, `pppd` och `yes`/`no` är produkt-/protokollnamn eller bokstavliga booleska värden som programmet kräver.
 
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` har körts utan fel eller varningar. Platshållarkontrollen hittar inga avvikelser. Hunspell-utdata består av tekniska produkt- och protokollnamn.
-
-Ingen GNOME-inskickning har gjorts.
-
-
-## Terminologirättelse 2026-11-29 — sv
-
-- 1 befintlig översättning ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
-- Sammanlagt 17 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.
+Uppdaterad fil uppladdad 2026-12-01 med ”Granskad och klar”. Sammanslagen PO är identisk med granskad fil och har 73/0/0.
