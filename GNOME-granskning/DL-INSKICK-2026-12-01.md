@@ -55,3 +55,4 @@ Kökontroll: `libgedit-gtksourceview/main/po` låg felaktigt kvar som lokal köp
 Kontroll av övriga aktuella köposter: Nautilus senaste lokala granskning är komplett mot POT och skiljer sig från tidigare inskickning; den står kvar i kön. Papers är externt blockerad av Anders Jonssons aktiva reservation (endast kommentar tillgänglig).
 
 Kökontroll: `xdg-desktop-portal-gnome/main/po` var felaktigt markerad som väntande. Aktivitet 1582251 visar att den redan skickades 2026-11-28 med ”Granskad och klar”; aktuell POT och sammanslagen PO verifierade mot den granskade filen till 74/0/0. Ingen dubblett skickades; rapporten är korrigerad.
+| GNOME Online Accounts | master | po | 12 korrigerade | Uppladdad 14:54 UTC med ”Granskad och klar” (åtgärd 1583066); aktuell POT och sammanslagen fil verifierade till 161/0/0; exakt filmatch. |
