@@ -16134,6 +16134,9 @@ msgid ""
 "Use <function>C_()</function> instead of <function>_()</function>. For "
 "instance:"
 msgstr ""
+"Det blir enklare om du använder <application>Glib</application>s stödmakron."
+" Använd <function>C_()</function> i stället för <function>_()</function>. "
+"Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7533
@@ -16144,7 +16147,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:7538
 msgid "Composition of strings"
-msgstr ""
+msgstr "Sätta samman strängar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7540
@@ -16155,11 +16158,16 @@ msgid ""
 "fragment of text is translated separately, without allowing the translators "
 "to rearrange them according to the grammar of the language."
 msgstr ""
+"C-programmerare använder <function>sprintf()</function> för att sätta samman"
+" strängar. I <phrase role=\"nowrap\">C++</phrase> används oftare strömmar, "
+"men det gör översättningen svårare eftersom varje textdel översätts separat."
+" Översättarna kan då inte ändra ordningen så att den passar språkets "
+"grammatik."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7547
 msgid "For instance, this code would be problematic:"
-msgstr ""
+msgstr "Den här koden skulle till exempel vara problematisk:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7549
@@ -16178,6 +16186,9 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/glibmm/classGlib_1_1ustring.html\"><function>Glib::ustring::compose()</function></link>"
 " which supports syntax such as:"
 msgstr ""
+"Undvik därför den här situationen eller använd <link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/glibmm/classGlib_1_1ustring.html\"><function>Glib::ustring::compose()</function></link>,"
+" som har stöd för en syntax som denna:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7559
@@ -16192,7 +16203,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:7566
 msgid "Assuming the displayed size of strings"
-msgstr ""
+msgstr "Räkna med att översatta strängar tar större plats"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7568
@@ -16202,11 +16213,15 @@ msgid ""
 "Luckily, most <application>gtkmm</application> widgets will expand at "
 "runtime to the required size."
 msgstr ""
+"Du kan inte veta hur mycket plats en översatt sträng tar på skärmen. Den kan"
+" mycket väl bli dubbelt så lång som den engelska originalsträngen. Som tur "
+"är anpassar sig de flesta <application>gtkmm</application>-widgetar till den"
+" storlek som behövs vid körning."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7572
 msgid "Unusual words"
-msgstr ""
+msgstr "Ovanliga ord"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7574
@@ -16215,11 +16230,14 @@ msgid ""
 "difficult to translate, and are often difficult for even native speakers to "
 "understand."
 msgstr ""
+"Undvik kryptiska förkortningar, slang och jargong. De är oftast svåra att "
+"översätta och kan vara svåra att förstå även för personer som har språket "
+"som modersmål."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7580
 msgid "Using non-ASCII characters in strings"
-msgstr ""
+msgstr "Använda tecken utanför ASCII i strängar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7582
@@ -16228,6 +16246,9 @@ msgid ""
 "characters (i.e. any characters with a code above 127) in source code. For "
 "instance, you cannot use the copyright sign (©)."
 msgstr ""
+"För närvarande har <application>gettext</application> inte stöd för tecken "
+"utanför ASCII (det vill säga tecken med kodvärden över 127) i källkoden. Du "
+"kan till exempel inte använda copyrighttecknet (©)."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7588
@@ -16238,11 +16259,15 @@ msgid ""
 "American English <filename>en_US.po</filename> translation which used that "
 "special character."
 msgstr ""
+"Du kan komma runt det genom att skriva en kommentar i källkoden före "
+"strängen och be översättarna använda specialtecknet om det finns i deras "
+"språk. För engelska kan du då skapa en amerikansk engelsköversättning i "
+"filen <filename>en_US.po</filename> som använder specialtecknet."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7596
 msgid "Getting help with translations"
-msgstr ""
+msgstr "Få hjälp med översättningar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7598
@@ -16252,6 +16277,10 @@ msgid ""
 "xlink:href=\"https://wiki.gnome.org/TranslationProject/\"><literal>GNOME</literal>"
 " Translation Project</link>."
 msgstr ""
+"Om programmet är fri programvara finns det ett helt underprojekt inom "
+"<literal>GNOME</literal> som hjälper till med översättning: <link "
+"xlink:href=\"https://wiki.gnome.org/TranslationProject/\"><literal>GNOME</literal>s"
+" översättningsprojekt</link>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7603
@@ -16263,6 +16292,12 @@ msgid ""
 "to the <link xlink:href=\"http://l10n.gnome.org/module/\">list of modules to"
 " translate</link>."
 msgstr ""
+"Du laddar upp källkoden till ett git-arkiv som översättarna kommer åt. Skapa"
+" sedan ett <link "
+"xlink:href=\"https://gitlab.gnome.org/Infrastructure/damned-"
+"lies/-/issues\">ärende i projektet damned-lies</link> och be att programmet "
+"läggs till i <link xlink:href=\"http://l10n.gnome.org/module/\">listan över "
+"moduler som kan översättas</link>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7609
@@ -16275,6 +16310,13 @@ msgid ""
 "on the number of strings your program contains and how popular it is, the "
 "translations will then start to tick in as <filename>.po</filename> files."
 msgstr ""
+"Se sedan till att uppdatera filen <filename>POTFILES.in</filename> i "
+"underkatalogen <filename>po/</filename> (<command>intltool-update "
+"-m</command> kan hjälpa till). Då får översättarna alltid tillgång till "
+"uppdaterade <filename>myprogram.pot</filename>-filer. Frys strängarna minst "
+"ett par dagar före en ny version släpps. Beroende på hur många strängar "
+"programmet innehåller och hur populärt det är börjar översättningarna sedan "
+"komma in som <filename>.po</filename>-filer."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7621
@@ -16286,6 +16328,12 @@ msgid ""
 "your project as being really serious (in the sense that it is polished and "
 "being maintained) they may decide to spend their time on some other project."
 msgstr ""
+"Tänk på att de flesta språkgrupper bara består av en till tre personer. Om "
+"programmet innehåller många strängar kan det därför dröja innan någon hinner"
+" granska det. Översättare vill inte heller lägga sin tid på ett projekt som "
+"inte verkar seriöst – det vill säga välpolerat och underhållet – eftersom "
+"översättning tar mycket tid. De kan då välja att arbeta med ett annat "
+"projekt."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7634
@@ -16295,6 +16343,10 @@ msgid ""
 " autotools or <application>meson</application>. It is also an example of "
 "using the <classname>Gtk::TextView</classname> widget."
 msgstr ""
+"Här är ett enkelt exempel på översättningsbara strängar i <phrase "
+"role=\"nowrap\">C++</phrase>-kod. Det visar vad du kan göra om du inte "
+"använder autotools eller <application>meson</application>. Exemplet visar "
+"också hur widgeten <classname>Gtk::TextView</classname> används."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7638
@@ -16303,6 +16355,9 @@ msgid ""
 "This is not normal behavior. Most programs accept the locale that the user "
 "has selected, for instance with an environment variable."
 msgstr ""
+"Det här programmet kan ställa in lokalen om den anges i en "
+"konfigurationsfil. Det är ovanligt; de flesta program använder den lokal som"
+" användaren valt, till exempel med en miljövariabel."
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:7643

@@ -244,3 +244,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `UTF-8`, `.po`, `.pot`, `programname`, `languagecode`, `de.po`, `hu.po`, `LINGUAS`, `fuzzy`, `L10N`, `Intltool`, `README`, `Git`, `gettext`, `std::string`, `strlen()`, `char*`, `Glib::ustring`, `std::iostreams`, `ostream`, `istream`, `ASCII`, `ostringstream`, `jumps[noun]`, `jumps[verb]`: filnamn, kod-/API-identifierare, tekniska förkortningar och exakta exempelsträngar.
 - **-arrayer**, **-objekt**, **-objektet**: korrekta svenska sammansättningar med tekniska namn.
+
+## Batch 042 — 2026-12-01
+
+- `Glib`, `sprintf()`, `Glib::ustring`, `compose()`, `gtkmm`, `ASCII`, `gettext`, `en_US.po`, `git`, `damned-lies`, `POTFILES.in`, `intltool-update -m`, `myprogram.pot`, `.po`, `autotools`, `Gtk::TextView`: produkt-/API-namn, verktyg och exempelidentifierare.
+- **stödmakron**, **-widgetar**, **-kod**, **engelsköversättning** och **git-arkiv**: svenska tekniska sammansättningar; Hunspell delar ibland upp bindestrecksformer.
