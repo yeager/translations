@@ -279,3 +279,7 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `GTK`, `gtkmm`, `Gio::Settings`, `dconf-editor`, `Gtk::Builder`, `Gio::Application`, `Gtk::Application`, `Gtk::HeaderBar`, `Gtk::Stack`, `Gtk::SearchBar`, `Gtk::ListBox`, `gtkmm-documentation`, `git`, `meson.build`, `Makefile.example`, `README`, `examples/book/buildapp`: produkt-/API-namn, kommandon, sökvägar och filnamn.
 - `GTK-dokumentationen`, `git-arkiv`: egennamn och etablerade tekniska sammansättningar.
+
+## Batch 049 — 2026-12-01
+
+- `Gtk::Application`, `Gtk::Application::run()`, `signal_activate()`, `signal_open()`, `Gio::Application`, `Gtk::ApplicationWindow`, `gtkmm`: produkt-/API-namn och metodidentifierare.

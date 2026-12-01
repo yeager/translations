@@ -17614,7 +17614,7 @@ msgstr ""
 #. (itstool) path: figure/title
 #: C/index-in.docbook:8262 C/index-in.docbook:8306
 msgid "A trivial application"
-msgstr ""
+msgstr "Ett enkelt program"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8264
@@ -17624,6 +17624,10 @@ msgid ""
 "<methodname>Gtk::Application::run()</methodname> on an instance of our "
 "application class."
 msgstr ""
+"När du använder <classname>Gtk::Application</classname> kan funktionen "
+"<function>main()</function> vara mycket enkel. Vi anropar bara "
+"<methodname>Gtk::Application::run()</methodname> på en instans av "
+"programklassen."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8270
@@ -17636,6 +17640,12 @@ msgid ""
 "files, but our subclassed application window does not yet do what it's told "
 "to do.)"
 msgstr ""
+"All programlogik finns i programklassen, som är en underklass av "
+"<classname>Gtk::Application</classname>. Vårt exempel har ännu inga "
+"intressanta funktioner. Det öppnar bara ett fönster när det aktiveras utan "
+"argument och öppnar de filer som skickas till det om det startas med "
+"argument. (Eller rättare sagt: programklassen försöker öppna filerna, men "
+"fönsterklassen som vi har härlett har ännu inte lärt sig vad den ska göra.)"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8279
@@ -17646,6 +17656,11 @@ msgid ""
 "<methodname>signal_open()</methodname>'s default handler, which gets called "
 "when the application is launched with commandline arguments."
 msgstr ""
+"För att hantera dessa två fall åsidosätter vi standardhanteraren för "
+"<methodname>signal_activate()</methodname>, som anropas när programmet "
+"startas utan kommandoradsargument, och standardhanteraren för "
+"<methodname>signal_open()</methodname>, som anropas när programmet startas "
+"med kommandoradsargument."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8286
@@ -17654,6 +17669,9 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/glibmm/classGio_1_1Application.html\">Gio::Application"
 " Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/glibmm/classGio_1_1Application.html\">Referens"
+" för Gio::Application</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8287
@@ -17662,6 +17680,9 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1Application.html\">Gtk::Application"
 " Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1Application.html\">Referens"
+" för Gtk::Application</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8289
@@ -17672,6 +17693,10 @@ msgid ""
 " well. Our subclass does not do anything yet, so we will just get an empty "
 "window."
 msgstr ""
+"En annan viktig klass i <application>gtkmm</application>s programstöd är "
+"<classname>Gtk::ApplicationWindow</classname>. Även den härleds vanligtvis "
+"till en underklass. Vår underklass gör ännu ingenting, så vi får bara ett "
+"tomt fönster."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8295
@@ -17680,11 +17705,15 @@ msgid ""
 "a desktop file. Note that @bindir@ in the desktop file needs to be replaced "
 "with the actual path to the binary before this desktop file can be used."
 msgstr ""
+"När vi först konfigurerar programmet skapar vi också en ikon och en "
+"skrivbordsfil. Observera att @bindir@ i skrivbordsfilen måste ersättas med "
+"den faktiska sökvägen till den körbara filen innan skrivbordsfilen kan "
+"användas."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8301
 msgid "Here is what we've achieved so far:"
-msgstr ""
+msgstr "Hittills har vi åstadkommit följande:"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -17705,6 +17734,9 @@ msgid ""
 "presenting itself on the session bus, it has single-instance semantics, and "
 "it accepts files as commandline arguments."
 msgstr ""
+"Programmet ser ännu inte särskilt imponerande ut, men det har redan "
+"registrerat sig på sessionsbussen, hanterar en enda instans och tar emot "
+"filer som kommandoradsargument."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8317
@@ -17712,6 +17744,8 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/buildapp/step1\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/buildapp/step1\">Källkod</link>"
 
 #. (itstool) path: section/title
 #. (itstool) path: figure/title
