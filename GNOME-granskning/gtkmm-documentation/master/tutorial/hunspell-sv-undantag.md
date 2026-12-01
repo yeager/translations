@@ -63,3 +63,12 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `ListStore`, `TreeListModel`, `TreeStore`, `TreeView`: GTK-klassnamn som behålls oförändrade.
 - `iteratorn`: korrekt svensk böjning av *iterator*; falskt positivt i ordlistan.
 - `singleton`: etablerad programmeringsterm för en instans som skapas en gång.
+
+## Batch 018
+
+- `CellRenderer`, `CellRendererText`, `CellRendererToggle`: GTK-klassnamn.
+- `editable`, `activatable`, `edited`, `true`: GTK-egenskaps-, signal- och C++-termer som bevaras exakt.
+- `int`, `long`, `short`, `unsigned`: C++-typer och typmodifierare.
+- `pixbuf`: GDK/GTK-bildbuffertterm.
+- `iteratorn`, `vykolumn`, `vykolumnen`, `vykolumner`: svenska böjningar/sammansättningar för iterator respektive vy och kolumn.
+- `återanropsfunktion`: svensk term för callback; korrekt sammansättning som saknas i ordlistan.
