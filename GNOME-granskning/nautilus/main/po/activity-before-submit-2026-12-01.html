@@ -114,7 +114,7 @@
 
             <div class="dropdown-divider"></div>
             <form action="/logout/" method="post" class="form">
-                <input type="hidden" name="csrfmiddlewaretoken" value="iRHKdkhaorXE5om0yZzlMnorsu8HjbXENsOILNWxmaXNFwgikf9fjqdXfghC1S6w">
+                <input type="hidden" name="csrfmiddlewaretoken" value="iEjdmpubbjWulKXHTcJiqWnCVrs1ttbrfAwdGErLU9xcDBmE4mtLepJBJ8SAt5U7">
                 <input type="hidden" name="logout" value="1">
                 <input type="hidden" name="next" value="/vertimus/nautilus/main/po/sv/">
                 <div class="form-group">
@@ -204,7 +204,7 @@
 
             <div class="dropdown-divider"></div>
             <form action="/logout/" method="post" class="form">
-                <input type="hidden" name="csrfmiddlewaretoken" value="iRHKdkhaorXE5om0yZzlMnorsu8HjbXENsOILNWxmaXNFwgikf9fjqdXfghC1S6w">
+                <input type="hidden" name="csrfmiddlewaretoken" value="iEjdmpubbjWulKXHTcJiqWnCVrs1ttbrfAwdGErLU9xcDBmE4mtLepJBJ8SAt5U7">
                 <input type="hidden" name="logout" value="1">
                 <input type="hidden" name="next" value="/vertimus/nautilus/main/po/sv/">
                 <div class="form-group">
@@ -285,10 +285,10 @@
     </div>
 
     <h2 class="my-2">
-        <span class="badge text-bg-warning text-dark">Translated</span>
+        <span class="badge text-bg-primary text-light">Translating</span>
 
-            <span class="mx-2"><i class="bi bi-calendar me-2"></i>Nov. 23, 2026</span>
-            <span class="mx-2"><i class="bi bi-clock me-2"></i>5:37 p.m.</span>
+            <span class="mx-2"><i class="bi bi-calendar me-2"></i>Dec. 1, 2026</span>
+            <span class="mx-2"><i class="bi bi-clock me-2"></i>noon</span>
 
     </h2>
 
@@ -736,6 +736,49 @@
                         </div>
 
 
+
+
+
+
+                        <div class="card mb-3" id="1582964">
+                            <div class="card-header d-flex align-items-center justify-content-between py-2 px-3 border-bottom-0">
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="face_image flex-shrink-0"><img class="rounded-circle avatar-100" src="https://secure.gravatar.com/avatar/3ff05e9455a2a5e0ea6fd61dc72195da.jpg?s=80&amp;d=identicon&amp;r=g" alt="avatar icon" crossorigin="anonymous"></div>
+                                    <div>
+
+                                            <a href="/users/yeager/" class="fw-semibold text-decoration-none">Daniel Nylander</a>
+
+                                        <div class="text-muted small">
+                                            <strong>Reserved for translation</strong>
+                                            <span class="collapse" id="time-2026_12_00_24">
+                                                &mdash; 2026-12-01 12:00 p.m. +0000
+                                            </span>
+                                            <span class="d-none d-sm-inline"
+                                                  title="2026-12-01 12:00 p.m. +0000">&mdash; 7 minutes ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="d-flex align-items-center gap-2 flex-shrink-0">
+
+                                        <i class="bi bi-envelope-fill text-muted"
+                                           title="This message was sent to the mailing list"></i>
+
+
+                                    <a role="button" href="#time-2026_12_00_24"
+                                       data-bs-toggle="collapse" class="d-md-none text-muted"
+                                       aria-expanded="false">
+                                        <i class="bi bi-clock"></i>
+                                    </a>
+
+                                </div>
+                            </div>
+
+
+
+
+                        </div>
+
+
             </div>
 
 
@@ -754,13 +797,15 @@
                     <script>
                         let send_mail_defaults = Array();
 
-                            send_mail_defaults['ReserveForTranslation'] = false;
+                            send_mail_defaults['UploadTranslation'] = true;
+
+                            send_mail_defaults['Undo'] = false;
 
                             send_mail_defaults['WriteAComment'] = false;
 
                     </script>
 
-                    <input type="hidden" name="csrfmiddlewaretoken" value="iRHKdkhaorXE5om0yZzlMnorsu8HjbXENsOILNWxmaXNFwgikf9fjqdXfghC1S6w">
+                    <input type="hidden" name="csrfmiddlewaretoken" value="iEjdmpubbjWulKXHTcJiqWnCVrs1ttbrfAwdGErLU9xcDBmE4mtLepJBJ8SAt5U7">
                     <table>
 
         <tr class="tr_action">
@@ -768,7 +813,9 @@
             <td>
 
                 <select name="action" id="id_action">
-  <option value="ReserveForTranslation">Reserve for translation</option>
+  <option value="UploadTranslation">Upload the new translation</option>
+
+  <option value="Undo">Undo the last state change</option>
 
   <option value="WriteAComment">Write a comment</option>
 
