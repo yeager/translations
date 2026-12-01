@@ -15594,11 +15594,13 @@ msgid ""
 "Without this, your translations won't get built and installed when you build"
 " the program"
 msgstr ""
+"Lägg till <literal>po</literal> i variabeln <literal>SUBDIRS</literal>. "
+"Annars byggs och installeras inte översättningarna när du bygger programmet."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7256
 msgid "Define <literal>INTLTOOL_FILES</literal> as:"
-msgstr ""
+msgstr "Definiera <literal>INTLTOOL_FILES</literal> så här:"
 
 #. (itstool) path: listitem/programlisting
 #: C/index-in.docbook:7258
@@ -15616,11 +15618,14 @@ msgid ""
 "list of files. This ensures that when you do a <command>make dist</command>,"
 " these files will be included in the source tarball."
 msgstr ""
+"Lägg till <literal>INTLTOOL_FILES</literal> i fillistan "
+"<literal>EXTRA_DIST</literal>. Då följer filerna med i källkodspaketet när "
+"du kör <command>make dist</command>."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7271
 msgid "Update your <literal>DISTCLEANFILES</literal>:"
-msgstr ""
+msgstr "Uppdatera <literal>DISTCLEANFILES</literal>:"
 
 #. (itstool) path: listitem/programlisting
 #: C/index-in.docbook:7273
@@ -15638,6 +15643,8 @@ msgid ""
 "Depending on the types of files that contain translatable strings, add code "
 "such as"
 msgstr ""
+"Lägg till kod som denna, beroende på vilka filtyper som innehåller "
+"översättningsbara strängar:"
 
 #. (itstool) path: listitem/programlisting
 #: C/index-in.docbook:7282
@@ -15661,6 +15668,9 @@ msgid ""
 "<literal>AM_CPPFLAGS</literal> to add the following preprocessor macro "
 "definition:"
 msgstr ""
+"I <literal>src/Makefile.am</literal> ska du uppdatera "
+"<literal>AM_CPPFLAGS</literal> och lägga till följande definition av ett "
+"förprocessormakro:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7295
@@ -15676,11 +15686,12 @@ msgid ""
 "This macro will be used when you initialize <literal>gettext</literal> in "
 "your source code."
 msgstr ""
+"Makrot används när du initierar <literal>gettext</literal> i källkoden."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7303
 msgid "Marking strings for translation"
-msgstr ""
+msgstr "Markera strängar för översättning"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7305
@@ -15690,6 +15701,10 @@ msgid ""
 "function. These strings will be extracted for translation and the "
 "translations may be used at runtime instead of the original English strings."
 msgstr ""
+"Strängliteraler i källkoden ska skrivas på engelska, men omges av ett anrop "
+"till funktionen <function>gettext()</function>. Strängarna hämtas då för "
+"översättning och den översatta texten kan användas vid körning i stället för"
+" den engelska originaltexten."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7313
@@ -15698,6 +15713,9 @@ msgid ""
 "strings in source code, extract those strings for translation, and use the "
 "translated strings in your application."
 msgstr ""
+"Paketet <application>GNU gettext</application> låter dig markera strängar i "
+"källkoden, hämta dem för översättning och använda översättningarna i "
+"programmet."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7319
@@ -15707,6 +15725,10 @@ msgid ""
 "an easy-to-use form. To use these macros, include "
 "<literal>&lt;glibmm/i18n.h&gt;</literal>, and then, for example, substitute:"
 msgstr ""
+"<application>Glib</application> definierar dock stödmakron för "
+"<function>gettext()</function> som är kortare och enklare att använda. Ta "
+"med <literal>&lt;glibmm/i18n.h&gt;</literal> för att använda makrona. Ersätt"
+" sedan till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7325
@@ -15717,7 +15739,7 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:7326
 msgid "with:"
-msgstr ""
+msgstr "med:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7327
@@ -15734,6 +15756,10 @@ msgid ""
 "named <literal>my-strings</literal>, execute the following command, within "
 "the source code directory:"
 msgstr ""
+"Du kan också skapa en fil med alla strängar i koden, även de som inte "
+"markerats för översättning, tillsammans med filnamn och radnummer. Kör "
+"följande kommando i källkodskatalogen för att skapa en sådan fil med namnet "
+"<literal>my-strings</literal>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7338
@@ -15748,6 +15774,9 @@ msgid ""
 " this code to the beginning of your <filename>main.cc</filename> file, to "
 "initialize gettext."
 msgstr ""
+"Lägg slutligen till den här koden i början av filen "
+"<filename>main.cc</filename> för att initiera gettext och låta programmet "
+"använda översättningen för den aktuella lokalen."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7345
@@ -15761,7 +15790,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:7350
 msgid "How gettext works"
-msgstr ""
+msgstr "Så fungerar gettext"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7352
@@ -15778,6 +15807,17 @@ msgid ""
 "<filename>localename.po</filename> files from the regenerated "
 "<filename>.pot</filename> file."
 msgstr ""
+"Skriptet <application>intltool-update</application> eller "
+"<application>xgettext</application> hämtar strängarna och lägger dem i filen"
+" <filename>mypackage.pot</filename>. Programmets översättare skapar "
+"översättningar genom att först kopiera filen <filename>.pot</filename> till "
+"en fil med namnet <filename>localename.po</filename>. En lokal identifierar "
+"ett språk och dess teckenkodning, inklusive datum- och talformat. När texten"
+" i källkoden senare ändras används skriptet "
+"<application>msgmerge</application> eller <application>intltool-"
+"update</application> för att uppdatera filerna "
+"<filename>localename.po</filename> från den nya "
+"<filename>.pot</filename>-filen."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7366
@@ -15787,6 +15827,10 @@ msgid ""
 "system-wide directory for locale files, for example "
 "<filename>/usr/share/locale/</filename>."
 msgstr ""
+"Vid installationen omvandlas <filename>.po</filename>-filerna till "
+"binärformat med filändelsen <filename>.mo</filename>. De placeras sedan i en"
+" systemgemensam katalog för lokalfiler, till exempel "
+"<filename>/usr/share/locale/</filename>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7373
@@ -15799,6 +15843,13 @@ msgid ""
 " it looks for a translation of a particular string. If none is found, the "
 "original string is used."
 msgstr ""
+"När programmet körs kontrollerar biblioteket "
+"<application>gettext</application> den systemgemensamma katalogen efter en "
+"<filename>.mo</filename>-fil för användarens lokal. Du kan till exempel "
+"ställa in lokalen från en Bash-terminal med kommandot \"export "
+"LANG=de_DE.UTF-8\". När programmet senare anropar <literal>gettext</literal>"
+" söker det efter en översättning av den aktuella strängen. Om ingen hittas "
+"används originalsträngen."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7385

@@ -234,3 +234,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `gettext`, `intltool`, `GNOME`, `autogen.sh`, `gnome-common`, `Meson`, `autotools`, `automake`, `autoconf`, `LINGUAS`, `POTFILES.in`, `PROGRAMNAME_LOCALEDIR`, `configure.ac`, `Makefile.am`, `AM_GLIB_GNU_GETTEXT`, `AM_GNU_GETTEXT`, `AM_GNU_GETTEXT_VERSION`, `POTFILES`, `PROGRAMNAME`, `LOCALEDIR`, `src`, `XML`, `.ui`, `.desktop`, `.pot`, `.po`, `i18n`, `l10n` och `#`: verktyg, produkt-/filnamn, konfigurationsnycklar, format och etablerade förkortningar.
 - **strängliteraler**, **standardfilerna**, **autotools**, **desktop-filer** och **rotkatalog**: svenska böjningar eller korrekta sammansättningar i teknisk kontext.
+
+## Batch 040 — 2026-12-01
+
+- `SUBDIRS`, `INTLTOOL_FILES`, `DISTCLEANFILES`, `AM_CPPFLAGS`, `Makefile.am`, `src`, `gettext`, `Glib`, `glibmm`, `i18n`, `GNU gettext`, `my-strings`, `intltool-update`, `xgettext`, `mypackage.pot`, `localename.po`, `msgmerge`, `/usr/share/locale/`, `LANG=de_DE.UTF-8`, `Bash`, `AM_GLIB_GNU_GETTEXT`, `autogen.sh`, `PROGRAMNAME`, `LOCALEDIR`, `POTFILES`, `XML`, `.pot`, `.po`, `.mo`, `.cc`: verktyg, konfigurationsvariabler, sökvägar, filnamn, format och kommandon.
+- **strängliteraler**, **förprocessormakro**, **stödmakron**, **datum- och talformat** och **Bash-terminal**: svenska tekniska benämningar; Hunspell kan dela upp vissa sammansättningar och filnamn.
