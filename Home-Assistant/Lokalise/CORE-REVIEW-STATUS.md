@@ -2110,3 +2110,8 @@ Batch 0264: 120/120 rader granskade. 33 direkta aktiva källmatchningar, 75 veri
 ## 2026-12-01 – batch 0272 (position 33 158–33 277)
 
 120/120 granskade: 23 direkta källmatchningar, 85 referenser (alla matchar 74 ägare) och 12 äldre poster utan aktiv källväg. 16 mål som ändrats sedan snapshots regranskades; nya textändringar: 0. 23 aktiva mål verifierade med API-readback; 85 referenser ägarverifierade; 12 källsaknade omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `e425256ec26ba7abf5c041b6dea9c982882813a41516b6feeeff131f46278ba4`. Nästa råposition **33278**; rapport/evidens här, till TM repo endast TMX.
+
+
+## 2026-12-01 – batch 0273 (position 33 278–33 397)
+
+120/120 poster granskade: 81 direkta källmatchningar, 34 referenser (12 matchar generiska liveägare; 22 Reolink-tillstånd kontextgranskade separat) och 5 historiska poster utan aktiv källväg. 51 ändrade snapshots regranskades; nya textändringar: 0. 81 aktiva mål verifierade med API-readback; 12 referenser ägarverifierade; 22 kontextundantag och 5 källsaknade omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `e425256ec26ba7abf5c041b6dea9c982882813a41516b6feeeff131f46278ba4`. Nästa råposition **33398**; rapport/evidens här, till TM repo endast TMX.
