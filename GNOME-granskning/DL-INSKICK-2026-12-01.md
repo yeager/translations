@@ -38,6 +38,8 @@ Endast kompletta och radgranskade kataloger med ändrade översättningar skicka
 
 Ytterligare blockerare verifierade 2026-12-01: `libgdata/main/po` (70/0/0), `social/main/po` (45/0/0), `tracker-miner-chatlog/master/po` (2/0/0) och `tracker/main/po` (105/0/0) är kompletta mot aktuell POT (`msgcmp` godkänt), men Damned Lies API returnerar `available_actions: []` för samtliga. Ingen uppladdning gjordes.
 
+| TinySPARQL | main | po | 5 korrigerade | Uppladdad 14:22 UTC med ”Granskad och klar” (åtgärd 1583048); aktuell POT och sammanslagen fil verifierade till 104/0/0; exakt filmatch. |
+
 ## Könoteringar
 
 `gnome-text-editor/main/help` skickades inte in: dagens granskning ändrade endast bildmetadata, inte någon översättning. `packagekit/main/po` skickades inte till Damned Lies eftersom komponenten är skrivskyddad och sköts via Weblate.
