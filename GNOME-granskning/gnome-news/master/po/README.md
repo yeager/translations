@@ -4,7 +4,7 @@
 - **Source:** [archived GNOME News source at commit `11ea4db2190aaa0d34c50e0e82b89899fb62ab25`](https://gitlab.gnome.org/Archive/gnome-news/-/tree/11ea4db2190aaa0d34c50e0e82b89899fb62ab25)
 - **POT date:** 2023-01-25 19:12 UTC
 - **POT SHA-256:** `9cbeda7645f4f298b9d339d6b7aaebf7d44af1b40e597ac35b50ac7027cae71a`
-- **Review date:** 2026-12-01
+- **Review date:** 2026-12-02
 
 ## Review
 
