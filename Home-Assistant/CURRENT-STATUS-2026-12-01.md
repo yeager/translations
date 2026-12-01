@@ -4,6 +4,10 @@ Uppdaterad 2026-12-01. Core-granskningen pågår och är inte färdig.
 
 ## Senaste ändringar
 
+- **Helinventering 2026-12-01:** 68 753 aktuella källsträngar jämfördes med 77 997 Lokalise-nycklar. De sju nyupptäckta tomma målen fylldes i batch 0333 och verifierades; den aktuella källmängden har nu 0 tomma mål. 203 källsträngar saknar fortfarande Lokalise-nyckel och kan inte översättas/sparas i projektet med nuvarande API-roll. De redovisas som öppet blockerande omfattning; [inventering och fullständig nyckellista](Lokalise/2026-12-01-reviewed-core-gap-0333-current-empty-targets/current-full-core-inventory.json). Tre käll-/målskillnader är endast radbrytnings-/escapeformat och dokumenteras i inventeringen.
+
+- **Batch 0333, tomma mål:** sju nya AnyList- och Victron GX-poster sparades och återlästes. 7/7 är verifierade; 0 platshållarfel. [Radrapport](Lokalise/2026-12-01-reviewed-core-gap-0333-current-empty-targets/report.md). HA-minnet innehåller 64 661 enheter.
+
 - **Batch 0332, Core-positioner 77 867–77 969:** 103/103 källor matchar `origin/dev` 8c163ad; 22 referenser kontrollerades. En rad var tidigare granskad (77 867) och återkontrollerades utan dubbelarbete. 72 ändrade poster sparades, verifierades och återlästes; omfattar 69 poster i intervallet och 3 retroaktiva Input-referenser. 0 plural- eller platshållarfel; alla mål är verifierade. [Radrapport](Lokalise/2026-12-01-reviewed-core-gap-0332-position-77867-77969/report.md). HA-minnet innehåller nu 64 654 enheter; TMX parsevalidering passerade. Osäker term `Wheelplan` är dokumenterad för specialistkontroll.
 
 - **Batch 0331, Core-positioner 77 747–77 866:** 120/120 källor matchar `origin/dev` 8c163ad; 34 referenser verifierades mot 33 liveägare. Fem tidigare fullständigt granskade rader kontrollerades utan dubbelarbete. 39 mål i intervallet ändrades och 8 ägare korrigerades retroaktivt; 47/47 återlästes. 0 plural- eller platshållarfel. [Radrapport](Lokalise/2026-12-01-reviewed-core-gap-0331-position-77747-77866/report.md). HA-minnet innehåller nu 64 585 TMX-enheter och validerar efter att valideraren kompletterats med tidigare statusalias.
@@ -13,7 +17,7 @@ Uppdaterad 2026-12-01. Core-granskningen pågår och är inte färdig.
 
 ## Täckning och nästa steg
 
-Lokalise-indexet innehåller nu 77 990 nycklar. Äldre rapporter använder flera snapshotindex och innehåller överlappande återgranskningar, så ett enda positionstal är inte ett tillförlitligt mått på kvarvarande strängar. Nästa steg är att granska livevärdena och källorna för **77 970 och senare nytillkomna nycklar**. Nycklar med tidigare komplett rapport ska inte granskas om utan en dokumenterad ändring i källa eller måltext. Nycklar med tidigare komplett rapport ska inte granskas om utan en dokumenterad ändring i källa eller måltext.
+Den senaste fullständiga Lokalise API-inventeringen innehåller 77 997 nycklar. Äldre rapporter använder flera snapshotindex och innehåller överlappande återgranskningar, så ett enda positionstal är inte ett tillförlitligt mått på kvarvarande strängar. Nästa steg är att granska obrutna ännu ej täckta rader efter **77 990** och behandla de 203 saknade källnycklarna när nycklar kan skapas i Lokalise. De senaste sju nya nycklarna fanns redan översatta eller fylldes i batch 0333. Nycklar med tidigare komplett rapport ska inte granskas om utan en dokumenterad ändring i källa eller måltext. Nycklar med tidigare komplett rapport ska inte granskas om utan en dokumenterad ändring i källa eller måltext.
 
 ## Kvarstående uppföljningar
 
@@ -21,4 +25,4 @@ Lokalise-indexet innehåller nu 77 990 nycklar. Äldre rapporter använder flera
 - MQTT-källreferensbuggen för klimatets preset state-topic/value-template kvarstår från batch 0323; se dess `source-code-findings.md`.
 - Äldre Core-käll-/Lokalise-avstämning visar 203 aktuella engelska Core-nycklar som saknades i Lokalise; tidigare importförsök nekades av API-rollens behörighet. Statusen behöver kontrolleras mot aktuell upstream och API-roll innan kvarantal anges.
 
-Fullständig Core-granskning är **inte klar**. Statusen skiljer nyöversatta strängar från återgranskade historiska intervall och anger inget ogrundat totalantal kvar.
+Fullständig Core-granskning är **inte klar**: 203 aktuella källsträngar saknar fortfarande Lokalise-nyckel och kan inte sparas med nuvarande roll; hela nyckelbeståndet återstår att kontrollera efter den obrutna senaste indexpositionen. Statusen skiljer nyöversatta strängar från återgranskade historiska intervall och anger inget ogrundat totalantal kvar.
