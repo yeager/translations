@@ -43,3 +43,5 @@ Kontroll av övriga aktuella köposter: Nautilus senaste lokala granskning är k
 | dconf-editor | master | po | 119 korrigerade | Uppladdad 12:39 UTC med ”Granskad och klar” (åtgärd 1583007); sammanslagen PO 389/0/0 matchar granskningen. |
 
 | calls | gnome-51 | po | 3 korrigerade | Uppladdad 12:49 UTC med ”Granskad och klar” (åtgärd 1583013); sammanslagen PO 122/0/0 matchar granskningen. |
+
+| Constrict | main | po | 8 korrigerade | Uppladdad 13:00 UTC med ”Granskad och klar” (åtgärd 1583014); aktuell POT och sammanslagen fil verifierade till 138/0/0, och sammanslagen PO matchar granskningen. l10n-lint 0 fel/varningar; Hunspell-flaggen gäller två dokumenterade svenska sammansättningar. |
