@@ -17751,7 +17751,7 @@ msgstr ""
 #. (itstool) path: figure/title
 #: C/index-in.docbook:8322 C/index-in.docbook:8365
 msgid "Populating the window"
-msgstr ""
+msgstr "Fylla fönstret med innehåll"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8324
@@ -17760,6 +17760,9 @@ msgid ""
 "associate a <classname>Gtk::Builder</classname> ui file with our application"
 " window class."
 msgstr ""
+"I det här steget använder vi en instans av "
+"<classname>Gtk::Builder</classname> för att koppla en gränssnittsfil för "
+"<classname>Gtk::Builder</classname> till programmets fönsterklass."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8329
@@ -17767,6 +17770,8 @@ msgid ""
 "Our simple ui file gives the window a title, and puts a "
 "<classname>Gtk::Stack</classname> widget as the main content."
 msgstr ""
+"Vår enkla gränssnittsfil ger fönstret en titel och placerar en "
+"<classname>Gtk::Stack</classname>-widget som huvudinnehåll."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8334
@@ -17781,6 +17786,15 @@ msgid ""
 "widgets</link> section for more information about "
 "<methodname>get_widget_derived()</methodname>."
 msgstr ""
+"För att använda filen i programmet går vi tillbaka till vår underklass av "
+"<classname>Gtk::ApplicationWindow</classname> och anropar "
+"<methodname>Gtk::Builder::create_from_resource()</methodname> och "
+"<methodname>Gtk::Builder::get_widget_derived()</methodname> från metoden "
+"<methodname>ExampleAppWindow::create()</methodname> för att skapa en instans"
+" av vår härledda <classname>Gtk::ApplicationWindow</classname>-klass. Se "
+"avsnittet <link linkend=\"sec-builder-using-derived-widgets\">Använda "
+"härledda widgetar</link> för mer information om "
+"<methodname>get_widget_derived()</methodname>."
 
 #. (itstool) path: para/screen
 #: C/index-in.docbook:8353
@@ -17789,6 +17803,8 @@ msgid ""
 "$ glib-compile-resources --target=resources.c --generate-source "
 "exampleapp.gresource.xml"
 msgstr ""
+"$ glib-compile-resources --target=resources.c --generate-source "
+"exampleapp.gresource.xml"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8345
@@ -17807,11 +17823,24 @@ msgid ""
 "function in Meson's <link xlink:href=\"https://mesonbuild.com/Gnome-"
 "module.html\">GNOME module</link>."
 msgstr ""
+"Du kanske har lagt märke till att vi använder varianten "
+"<methodname>_from_resource()</methodname> av metoden som läser "
+"gränssnittsfilen. Nu behöver vi använda resurshanteringen i "
+"<application>GLib</application> för att ta med gränssnittsfilen i den "
+"körbara filen. Vanligtvis listas alla resurser i en .gresource.xml-fil. Den "
+"filen måste omvandlas till en C-källfil som kompileras och länkas till "
+"programmet tillsammans med de övriga källfilerna. Till det använder vi "
+"verktyget <application>glib-compile-resources</application>: <_:screen-1/> "
+"Avsnittet <link linkend=\"sec-gio-resource\">Gio::Resource och glib-compile-"
+"resources</link> innehåller mer information om resursfiler. Om du bygger med"
+" Meson använder du funktionen <function>compile_resources()</function> i "
+"<link xlink:href=\"https://mesonbuild.com/Gnome-module.html\">Mesons GNOME-"
+"modul</link>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8360
 msgid "Our application now looks like this:"
-msgstr ""
+msgstr "Nu ser programmet ut så här:"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -17831,6 +17860,8 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/buildapp/step2\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/buildapp/step2\">Källkod</link>"
 
 #. (itstool) path: section/title
 #. (itstool) path: figure/title

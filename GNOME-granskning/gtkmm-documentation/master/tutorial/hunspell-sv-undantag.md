@@ -283,3 +283,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 ## Batch 049 — 2026-12-01
 
 - `Gtk::Application`, `Gtk::Application::run()`, `signal_activate()`, `signal_open()`, `Gio::Application`, `Gtk::ApplicationWindow`, `gtkmm`: produkt-/API-namn och metodidentifierare.
+
+## Batch 050 — 2026-12-01
+
+- `Gtk::Builder`, `Gtk::Stack`, `Gtk::ApplicationWindow`, `Gtk::Builder::create_from_resource()`, `Gtk::Builder::get_widget_derived()`, `ExampleAppWindow::create()`, `_from_resource()`, `GLib`, `glib-compile-resources`, `Gio::Resource`, `compile_resources()`, `.gresource.xml`, `Meson`, `GNOME`: produkt-/API-namn, verktyg och filnamn.
+- **gränssnittsfiler**, **-widget**, **-klass**, **-källfil**, **-fil**: korrekta svenska tekniska sammansättningar; Hunspell delar ibland upp bindestrecksformer.
