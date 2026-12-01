@@ -213,3 +213,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `sigc`, `connection`, `disconnect`, `condition`, `fun` och `ptr`: API-namn, parameteridentifierare och kodfragment; bevaras exakt.
 - `echo`, `Hello`, `Q` och `testfifo`: kommandon, argument och filnamn i terminalexemplet; bevaras exakt.
 - `Unix-uttag`: fackterm i sammanhanget Unix-socket; teknisk svensk sammansättning.
+
+## Batch 036 — 2026-12-01
+
+- `gtkmm`, `GtkWidget`, `Gtk::Application`, `Gtk::Box`, `run()`, `window`, `append()`, `manage()`, `make_managed()`, `managed`, `pButton`, `new`, `delete` och `C++`: produkt-/API-namn, kodoperatorer och identifierare.
+- `-objekt`, `-objektet`, `-4`, `-stil`, `-uttryck` och `funktionslokala`: korrekt uppdelade delar av svenska sammansättningar eller tekniska benämningar; bedöms i sitt sammanhang.
