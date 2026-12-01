@@ -1215,6 +1215,12 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | adjustment (GTK) | justeringsobjekt | Objekt som håller värde, gränser och steg för en reglerbar widget; API-klassen `Gtk::Adjustment` bevaras. |
 | adjustment value | justeringsvärde | Värdet för den aktuella positionen eller inställningen. |
 | dialog (GTK) | dialogruta | Sekundärfönster för information eller frågor. |
+| modal dialog (GTK) | modal dialogruta | Dialogruta som hindrar användaren från att använda resten av programmet medan den visas. |
+| non-modal dialog (GTK) | icke-modal dialogruta | Dialogruta som låter användaren använda andra programfönster samtidigt. |
+| message dialog (GTK) | meddelandedialogruta | Standardiserad dialogruta för ett meddelande och svarsknappar. |
+| file chooser dialog (GTK) | filväljardialogruta | Dialogruta för att välja eller spara en fil. API-klassen `FileChooserDialog` behålls. |
+| color chooser dialog (GTK) | färgväljardialogruta | Dialogruta för att välja en färg. |
+| font chooser dialog (GTK) | teckensnittsväljardialogruta | Dialogruta för att välja ett teckensnitt. |
 | scrollbar | rullningslist | Reglering för att rulla innehåll. |
 | slider | skjutreglage | Reglage som flyttas längs ett spår. |
 | trough (range widget) | spår | Banan som skjutreglaget rör sig längs. |

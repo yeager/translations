@@ -9920,6 +9920,11 @@ msgid ""
 "<classname>Dialog</classname>, you could use the "
 "<methodname>add_button()</methodname> method."
 msgstr ""
+"För att placera widgetar i en anpassad dialogruta lägger du dem i "
+"<classname>Gtk::Box</classname>, som du når via metoden "
+"<methodname>get_content_area()</methodname>. Om du bara vill lägga till en "
+"<classname>Button</classname> längst ned i <classname>Dialog</classname> kan"
+" du använda metoden <methodname>add_button()</methodname>."
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:4492
@@ -9930,6 +9935,11 @@ msgid ""
 "standard button, or it could be the custom response value that you specified"
 " when using <methodname>add_button()</methodname>."
 msgstr ""
+"Signalhanteraren för signalen <literal>response</literal> tar emot ett värde"
+" av typen <literal>int</literal>. Det kan vara ett värde av typen "
+"<type>Gtk::ResponseType</type> om användaren stänger dialogrutan med en "
+"standardknapp, eller det egna svarsvärde som du angav med metoden "
+"<methodname>add_button()</methodname>."
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:4499
@@ -9942,6 +9952,13 @@ msgid ""
 "<literal>response</literal> signal handler is also where you should hide the"
 " dialog."
 msgstr ""
+"Visa dialogrutan genom att anropa "
+"<methodname>set_visible(true)</methodname>. Om samma dialogruta ska visas "
+"flera gånger måste du också anropa "
+"<methodname>set_hide_on_close()</methodname>, annars förstörs dialogrutan "
+"när den stängs. Anslut till signalen <literal>response</literal> om du vill "
+"veta vilken knapp som trycktes. Signalhanteraren för "
+"<literal>response</literal> är också rätt plats att dölja dialogrutan på."
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:4508
@@ -9949,11 +9966,13 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1Dialog.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1Dialog.html\">Referens</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:4511
 msgid "AlertDialog and MessageDialog"
-msgstr ""
+msgstr "AlertDialog och MessageDialog"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4512
@@ -9965,6 +9984,12 @@ msgid ""
 "create simple, standard message dialogs, with a message and buttons for user"
 " response."
 msgstr ""
+"<classname>MessageDialog</classname> (föråldrad sedan "
+"<application>gtkmm</application> 4.10) och "
+"<classname>AlertDialog</classname> (tillgänglig sedan "
+"<application>gtkmm</application> 4.10) är färdiga klasser för att skapa "
+"enkla, standardiserade meddelandedialogrutor med ett meddelande och "
+"svarsknappar."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4519
@@ -9973,6 +9998,9 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1AlertDialog.html\">AlertDialog"
 " Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1AlertDialog.html\">AlertDialog-"
+"referens</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4520
@@ -9981,11 +10009,14 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1MessageDialog.html\">MessageDialog"
 " Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1MessageDialog.html\">MessageDialog-"
+"referens</link>"
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:4526
 msgid "AlertDialog"
-msgstr ""
+msgstr "AlertDialog"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -10006,11 +10037,13 @@ msgid ""
 "documentation/tree/master/examples/book/dialogs/alertdialog\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/dialogs/alertdialog\">Källkod</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:4537
 msgid "FileDialog and FileChooserDialog"
-msgstr ""
+msgstr "FileDialog och FileChooserDialog"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4538
@@ -10020,6 +10053,10 @@ msgid ""
 " (available since <application>gtkmm</application> 4.10) are suitable for "
 "use with \"Open\" or \"Save\" menu items."
 msgstr ""
+"<classname>FileChooserDialog</classname> (föråldrad sedan "
+"<application>gtkmm</application> 4.10) och <classname>FileDialog</classname>"
+" (tillgänglig sedan <application>gtkmm</application> 4.10) passar för "
+"menyobjekten ”Öppna” och ”Spara”."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4543
@@ -10028,6 +10065,9 @@ msgid ""
 "<classname>FileChooserDialog</classname> are actually in the "
 "<classname>Gtk::FileChooser</classname> base class."
 msgstr ""
+"De flesta användbara medlemsmetoderna för "
+"<classname>FileChooserDialog</classname> finns egentligen i basklassen "
+"<classname>Gtk::FileChooser</classname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4548
@@ -10036,6 +10076,9 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1FileDialog.html\">FileDialog"
 " Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1FileDialog.html\">FileDialog-"
+"referens</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4549
@@ -10044,11 +10087,14 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1FileChooserDialog.html\">FileChooserDialog"
 " Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1FileChooserDialog.html\">FileChooserDialog-"
+"referens</link>"
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:4555
 msgid "FileDialog"
-msgstr ""
+msgstr "FileDialog"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -10069,11 +10115,13 @@ msgid ""
 "documentation/tree/master/examples/book/dialogs/filedialog\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/dialogs/filedialog\">Källkod</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:4566
 msgid "ColorDialog and ColorChooserDialog"
-msgstr ""
+msgstr "ColorDialog och ColorChooserDialog"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4567
@@ -10088,6 +10136,15 @@ msgid ""
 "<application>gtkmm</application> 4.10) open a color selection dialog when it"
 " is clicked."
 msgstr ""
+"<classname>ColorChooserDialog</classname> (föråldrad sedan "
+"<application>gtkmm</application> 4.10) och "
+"<classname>ColorDialog</classname> (tillgänglig sedan "
+"<application>gtkmm</application> 4.10) låter användaren välja en färg. "
+"<classname>ColorButton</classname> (föråldrad sedan "
+"<application>gtkmm</application> 4.10) och "
+"<classname>ColorDialogButton</classname> (tillgänglig sedan "
+"<application>gtkmm</application> 4.10) öppnar en färgväljardialog när "
+"användaren klickar på knappen."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4575
@@ -10096,6 +10153,9 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1ColorDialog.html\">ColorDialog"
 " Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1ColorDialog.html\">ColorDialog-"
+"referens</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4576
@@ -10104,11 +10164,14 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1ColorChooserDialog.html\">ColorChooserDialog"
 " Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1ColorChooserDialog.html\">ColorChooserDialog-"
+"referens</link>"
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:4582
 msgid "ColorDialog"
-msgstr ""
+msgstr "ColorDialog"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -10129,11 +10192,13 @@ msgid ""
 "documentation/tree/master/examples/book/dialogs/colordialog\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/dialogs/colordialog\">Källkod</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:4593
 msgid "FontDialog and FontChooserDialog"
-msgstr ""
+msgstr "FontDialog och FontChooserDialog"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4594
@@ -10147,6 +10212,14 @@ msgid ""
 "<application>gtkmm</application> 4.10) open a font chooser dialog when it is"
 " clicked."
 msgstr ""
+"<classname>FontChooserDialog</classname> (föråldrad sedan "
+"<application>gtkmm</application> 4.10) och <classname>FontDialog</classname>"
+" (tillgänglig sedan <application>gtkmm</application> 4.10) låter användaren "
+"välja ett teckensnitt. <classname>FontButton</classname> (föråldrad sedan "
+"<application>gtkmm</application> 4.10) och "
+"<classname>FontDialogButton</classname> (tillgänglig sedan "
+"<application>gtkmm</application> 4.10) öppnar en teckensnittsväljardialog "
+"när användaren klickar på knappen."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4602
@@ -10155,6 +10228,9 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1FontDialog.html\">FontDialog"
 " Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1FontDialog.html\">FontDialog-"
+"referens</link>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4603
@@ -10163,11 +10239,14 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1FontChooserDialog.html\">FontChooserDialog"
 " Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1FontChooserDialog.html\">FontChooserDialog-"
+"referens</link>"
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:4609
 msgid "FontDialog"
-msgstr ""
+msgstr "FontDialog"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -10188,11 +10267,13 @@ msgid ""
 "documentation/tree/master/examples/book/dialogs/fontdialog\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/dialogs/fontdialog\">Källkod</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:4620
 msgid "Non-modal AboutDialog"
-msgstr ""
+msgstr "Icke-modal AboutDialog"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4621
@@ -10201,6 +10282,9 @@ msgid ""
 "information about a program, like its logo, name, copyright, website and "
 "license."
 msgstr ""
+"<classname>AboutDialog</classname> är ett enkelt sätt att visa information "
+"om ett program, till exempel dess logotyp, namn, upphovsrätt, webbplats och "
+"licens."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4625
@@ -10213,6 +10297,14 @@ msgid ""
 "non-modal dialogs can be useful in other cases. E.g. "
 "<application>gedit</application>'s search-and-replace dialog is non-modal."
 msgstr ""
+"De flesta dialogrutorna i det här kapitlet är modala, vilket innebär att "
+"resten av programmet inte kan användas medan de visas. Det går också att "
+"skapa en icke-modal dialogruta som inte hindrar användaren från att använda "
+"programmets övriga fönster. Exemplet nedan visar en icke-modal "
+"<classname>AboutDialog</classname>. Det är kanske inte en dialogruta som man"
+" vanligtvis gör icke-modal, men icke-modala dialogrutor kan vara användbara "
+"i andra fall. Till exempel är sök-och-ersätt-dialogrutan i "
+"<application>gedit</application> icke-modal."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4635
@@ -10220,11 +10312,13 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1AboutDialog.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/gtkmm/classGtk_1_1AboutDialog.html\">Referens</link>"
 
 #. (itstool) path: figure/title
 #: C/index-in.docbook:4641
 msgid "AboutDialog"
-msgstr ""
+msgstr "AboutDialog"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -10245,11 +10339,13 @@ msgid ""
 "documentation/tree/master/examples/book/dialogs/aboutdialog\">Source "
 "Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/dialogs/aboutdialog\">Källkod</link>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:4652
 msgid "Custom Dialog"
-msgstr ""
+msgstr "Anpassad dialogruta"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:4653

@@ -123,3 +123,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `Gtk::Adjustment`-parametrar (`value`, `lower`, `upper`, `step_increment`, `page_increment`, `page_size`) och signalerna `value_changed`, `changed`, `response`: API-identifierare och kodvärden som behålls.
 - `gtkmm-4-0`: oförändrat namn på källgrenen; l10n-lint tolkar felaktigt `4-0` som ett talintervall. `Git-arkivet` och `TextView-widgeten` är korrekta sammansättningar.
 - Rålistan finns i `batches/hunspell-unknown-batch-025.txt`.
+
+
+## Batch 026
+
+- `AboutDialog`, `AlertDialog`, `MessageDialog`, `FileDialog`, `FileChooserDialog`, `ColorDialog`, `ColorChooserDialog`, `FontDialog`, `FontChooserDialog`, `Gtk::Dialog`, `Gtk::Box`, `Gtk::FileChooser`, `Gtk::ResponseType` och övriga metod-/klassnamn: gtkmm-API som bevaras exakt.
+- `AlertDialog-referens`, `MessageDialog-referens`, `FileDialog-referens`, `FileChooserDialog-referens`, `ColorDialog-referens`, `ColorChooserDialog-referens`, `FontDialog-referens`, `FontChooserDialog-referens`: länktexter med oförändrade klassnamn och svensk referensetikett.
+- `gedit`, `response`, `int`, `add_button`, `set_visible`, `set_hide_on_close`: produktnamn, signalnamn, typ och metodnamn.
+- Rålistan finns i `batches/hunspell-unknown-batch-026.txt`.
