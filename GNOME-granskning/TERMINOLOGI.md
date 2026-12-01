@@ -1125,6 +1125,9 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Engelska | Rekommenderad svenska | Anmärkning |
 |---|---|---|
 | C++ wrapper (gtkmm) | C++-bindningar | Beskriv bibliotekets C++-gränssnitt till GTK; använd inte *omslag*. |
+| entry (text input widget) | inmatningsfält | Gtk::Entry-fältets funktion och dokumentationsrubrik; API-klassen `Entry` behålls oförändrad. |
+| entry completion | komplettering av inmatningsfält | Automatisk kompletteringsfunktion i ett inmatningsfält. |
+| callback slot | återanropsfunktion | Används för gtkmm:s callback-parameter; klass- och metodnamn förblir oförändrade. |
 | widget | widget | Plural: *widgetar*. |
 | type-safe | typsäker | *More type-safe* → *mer typsäkert*. |
 | inheritance | arv | Objektorienterad programmering. |
@@ -1162,3 +1165,8 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | enum | uppräkningstyp | Typ med en avgränsad uppsättning namngivna värden. |
 | event signal | händelsesignal | Signal som utlöses av en händelse. |
 | compiler | kompilator | |
+| range widget | intervallwidget | Widget som visar eller ändrar värde inom ett intervall. |
+| scrollbar | rullningslist | Reglering för att rulla innehåll. |
+| slider | skjutreglage | Reglage som flyttas längs ett spår. |
+| trough (range widget) | spår | Banan som skjutreglaget rör sig längs. |
+| label | etikett | Text som inte kan redigeras och beskriver ett kontrollfält. |
