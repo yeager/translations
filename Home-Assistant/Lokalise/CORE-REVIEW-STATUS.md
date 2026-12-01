@@ -2046,3 +2046,12 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ## 2026-12-01 – batch 0260 (position 31 718–31 837)
 
 120/120 poster jämförda med live-Lokalise, aktuell Core-källa och historik; samtliga har aktiv källmatchning, 0 referenser och 0 källsaknade. Alla tidigare radgranskade; 64 måltexter hade ändrats sedan snapshots och kontrollerades på nytt. 2 fel i Home Connect-kaffeprogram rättades, sparades och API-lästes tillbaka. Tomma/plural/platshållarmismatchar: 0. `svlang` båda nya mål 10/10; Hunspell inga flaggor. TMX 64 256 enheter, 0 duplicerade ID:n, SHA-256 `b9592fed52825d4275e4a2f6cfaf6640b91a2bbf7fcf2a76b2b888cca929e026`. Nästa råindexposition: **31838**. Rapport och spår i `Home-Assistant/Lokalise`; enbart TMX till `yeager/swedish-tm`.
+
+
+## Efterkontroll: verifieringsflagga, batch 0260
+
+Samtliga 120 aktiva poster i batch 0260 markerades i Lokalise som verifierade (`is_unverified=false`); varje flagga och måltext verifierades genom API GET-readback. Detta är en statusändring, inga ytterligare måltextändringar. Underlag med fullständiga nycklar ligger i rapportkatalogen.
+
+## 2026-12-01 – batch 0261 (position 31 838–31 957)
+
+120/120 poster jämförda med live-Lokalise, Core-källa och historik: 79 direkta aktiva källmatchningar, 9 referenser (9/9 matchar 4 liveägare) samt 32 tidigare rapporterade nycklar utan aktiv källnod. Alla tidigare radgranskade; 29 ändrade svenska mål regranskades. Nya översättningsrättelser: 0. De 88 aktiva måltexterna markerades som verifierade (`is_unverified=false`) och API-lästes tillbaka; 32 källsaknade lämnades omarkerade och utanför TMX. Tomma/plural/platshållarmismatchar: 0. svlang 5/5 stickprov 10/10; Hunspell flaggor manuellt bedömda. TMX {len(units)} enheter, 0 duplicerade ID:n, SHA-256 `{h}`. Nästa råindexposition: **31958**. Rapport och spår i `Home-Assistant/Lokalise`; enbart TMX till `yeager/swedish-tm`.
