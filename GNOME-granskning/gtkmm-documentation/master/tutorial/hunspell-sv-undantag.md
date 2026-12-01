@@ -229,3 +229,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `Cambalache`, `Gtk`, `Gtk::Window`, `Gtk::Dialog`, `Gtk::Builder`, `Gtk::Application`, `Glib::Property`, `Glib::ObjectBase`, `Glib::RefPtr`, `GType`, `GtkWindow`, `BaseObjectType`, `nullptr`, `null`, `create_from_*()`, `add_from_*()`, `get_widget()`, `get_widget_derived()`, `manage()`, `gtkmm`, `gtk3`, `gtk4`, `i18n`, `l10n`, `UI`, `.ui`, `derived`, `typedef`, `MyContainer`, `pButton`, `run()`, `remove()`, `create()` och XML: produktnamn, kod-/API-identifierare, versioner och förkortningar.
 - **konstruktor**, **konstruktorn**, **-objekt**, **-klasser**, **-program**, **-systemet**, **-kod**, **ui-filen** och **typedef-namnet**: svenska facktermer och korrekta sammansättningar i sammanhanget.
+
+## Batch 039 — 2026-12-01
+
+- `gettext`, `intltool`, `GNOME`, `autogen.sh`, `gnome-common`, `Meson`, `autotools`, `automake`, `autoconf`, `LINGUAS`, `POTFILES.in`, `PROGRAMNAME_LOCALEDIR`, `configure.ac`, `Makefile.am`, `AM_GLIB_GNU_GETTEXT`, `AM_GNU_GETTEXT`, `AM_GNU_GETTEXT_VERSION`, `POTFILES`, `PROGRAMNAME`, `LOCALEDIR`, `src`, `XML`, `.ui`, `.desktop`, `.pot`, `.po`, `i18n`, `l10n` och `#`: verktyg, produkt-/filnamn, konfigurationsnycklar, format och etablerade förkortningar.
+- **strängliteraler**, **standardfilerna**, **autotools**, **desktop-filer** och **rotkatalog**: svenska böjningar eller korrekta sammansättningar i teknisk kontext.

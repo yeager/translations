@@ -15326,6 +15326,10 @@ msgid ""
 " your application will work normally regardless of how many strings you've "
 "covered."
 msgstr ""
+"Det viktigaste i internationaliseringsarbetet är att hitta strängar som "
+"användarna ser och markera dem för översättning. Du behöver inte göra allt "
+"på en gång. Om du förbereder projektets grundstruktur rätt fungerar "
+"programmet som det ska oavsett hur många strängar du hunnit översätta."
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:7109
@@ -15335,11 +15339,15 @@ msgid ""
 "utility can then extract the marked strings for translation, and substitute "
 "the translated text at runtime."
 msgstr ""
+"Strängliteraler i källkoden ska skrivas på engelska och omges av ett makro. "
+"Verktyget <application>gettext</application> (eller intltool) kan sedan "
+"hämta de markerade strängarna för översättning och ersätta dem med den "
+"översatta texten vid körning."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:7117
 msgid "Preparing your project"
-msgstr ""
+msgstr "Förbereda projektet"
 
 #. (itstool) path: note/para
 #: C/index-in.docbook:7120
@@ -15354,6 +15362,16 @@ msgid ""
 " <filename class=\"extension\">.ui</filename> files, into standard "
 "<application>gettext</application> <filename>.pot/.po</filename> files."
 msgstr ""
+"I instruktionerna nedan utgår vi från att du inte använder "
+"<application>gettext</application> direkt utan "
+"<application>intltool</application>, som skrevs särskilt för "
+"<literal>GNOME</literal>. <application>intltool</application> använder "
+"<function>gettext()</function> för att hämta strängar från källkoden. "
+"<application>intltool</application> kan också sammanställa strängar från "
+"andra filer, till exempel skrivbordets menybeskrivningar och grafiska "
+"resursfiler som <filename class=\"extension\">.ui</filename>, till "
+"standardfilerna <application>gettext</application> "
+"<filename>.pot/.po</filename>."
 
 #. (itstool) path: note/para
 #: C/index-in.docbook:7131
@@ -15368,6 +15386,15 @@ msgid ""
 "<literal>autogen.sh</literal> file, which, among other things, takes care of"
 " some <application>intltool</application> initialization."
 msgstr ""
+"Vi utgår också från att du använder autotools "
+"(<application>automake</application> och "
+"<application>autoconf</application>) för att bygga projektet (autotools "
+"rekommenderas dock inte för nya program) och att du använder <link "
+"xlink:href=\"https://gitlab.gnome.org/Archive/gnome-"
+"common/-/blob/master/autogen.sh\"> <literal>./autogen.sh</literal> från "
+"<application>gnome-common</application></link> eller en liknande "
+"<literal>autogen.sh</literal>-fil. Den sköter bland annat en del av "
+"initieringen av <application>intltool</application>."
 
 #. (itstool) path: note/para
 #: C/index-in.docbook:7143
@@ -15377,6 +15404,10 @@ msgid ""
 "xlink:href=\"https://mesonbuild.com/Localisation.html\">Localisation</link> "
 "chapter in Meson's manual. You can then skip this section."
 msgstr ""
+"Om du använder <application>meson</application> (rekommenderas) kan du läsa "
+"kapitlet <link "
+"xlink:href=\"https://mesonbuild.com/Localisation.html\">Lokalisering</link> "
+"i Mesons handbok och sedan hoppa över det här avsnittet."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7150
@@ -15384,6 +15415,8 @@ msgid ""
 "An alternative to <application>gnome-common</application>'s "
 "<literal>autogen.sh</literal> may look like this:"
 msgstr ""
+"Ett alternativ från <application>gnome-common</application> med "
+"<literal>autogen.sh</literal> kan se ut så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7154
@@ -15407,6 +15440,10 @@ msgid ""
 "Within it, create a file named <literal>LINGUAS</literal> and a file named "
 "<literal>POTFILES.in</literal>."
 msgstr ""
+"Skapa en underkatalog med namnet <literal>po</literal> i projektets "
+"rotkatalog. Den kommer så småningom att innehålla alla översättningar. Skapa"
+" där en fil med namnet <literal>LINGUAS</literal> och en fil med namnet "
+"<literal>POTFILES.in</literal>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7170
@@ -15418,6 +15455,12 @@ msgid ""
 "<literal>.po</literal> file. So, if your program has German and Japanese "
 "translations, your <literal>LINGUAS</literal> file would look like this:"
 msgstr ""
+"<literal>LINGUAS</literal> innehåller en alfabetiskt sorterad lista med "
+"språkkoder för de språk som programmet har översatts till. Kommentarrader "
+"som börjar med <literal>#</literal> ignoreras. Varje språkkod i filen "
+"<literal>LINGUAS</literal> måste ha en motsvarande "
+"<literal>.po</literal>-fil. Om programmet till exempel har tyska och "
+"japanska översättningar kan filen <literal>LINGUAS</literal> se ut så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7179
@@ -15435,6 +15478,9 @@ msgid ""
 "<literal>ja.po</literal> in your <literal>po</literal> directory which "
 "contain the German and Japanese translations, respectively.)"
 msgstr ""
+"(Du har dessutom filerna <literal>de.po</literal> och "
+"<literal>ja.po</literal> i katalogen <literal>po</literal>, med de tyska "
+"respektive japanska översättningarna.)"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7189
@@ -15446,6 +15492,11 @@ msgid ""
 "contained strings that should be translated, your "
 "<literal>POTFILES.in</literal> file might look like this:"
 msgstr ""
+"<literal>POTFILES.in</literal> innehåller sökvägar, räknade från projektets "
+"rotkatalog, till alla filer med strängar som markerats för översättning. Om "
+"källkoden till exempel ligger i underkatalogen <literal>src</literal> och "
+"två filer innehåller översättningsbara strängar kan "
+"<literal>POTFILES.in</literal> se ut så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7198
@@ -15469,6 +15520,15 @@ msgid ""
 "<filename class=\"extension\">.ui</filename> files to the list in "
 "<literal>POTFILES.in</literal>."
 msgstr ""
+"Om du använder <application>gettext</application> direkt kan du bara markera"
+" strängar i källkodsfiler för översättning. Med "
+"<application>intltool</application> kan du även markera strängar i flera "
+"andra filformat, bland annat <filename class=\"extension\">.ui</filename>, "
+"XML och <link xlink:href=\"http://standards.freedesktop.org/desktop-entry-"
+"spec/latest/\">.desktop-filer</link>. Om delar av programmets "
+"användargränssnitt är utformade i XML-filer ska du alltså även lägga till "
+"<filename class=\"extension\">.ui</filename>-filerna i listan i "
+"<literal>POTFILES.in</literal>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7214
@@ -15478,6 +15538,10 @@ msgid ""
 "Add the following code to your <literal>configure.ac</literal>, substituting"
 " 'programname' with the name of your program:"
 msgstr ""
+"Nu när det finns en plats för översättningarna behöver du initiera "
+"<application>intltool</application> och <application>gettext</application>. "
+"Lägg till följande kod i <literal>configure.ac</literal> och ersätt "
+"”programname” med programmets namn:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:7221
@@ -15504,6 +15568,9 @@ msgid ""
 "used when you initialize <application>gettext</application> in your source "
 "code."
 msgstr ""
+"Variabeln <varname>PROGRAMNAME_LOCALEDIR</varname> används senare i filen "
+"<literal>Makefile.am</literal> för att definiera ett makro som används när "
+"du initierar <application>gettext</application> i källkoden."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7240
@@ -15514,6 +15581,11 @@ msgid ""
 "<literal>AM_GLIB_GNU_GETTEXT</literal> is now deprecated, and shall not be "
 "used in new code."
 msgstr ""
+"<literal>AM_GLIB_GNU_GETTEXT</literal> har varit ett alternativ till "
+"<literal>AM_GNU_GETTEXT</literal> och "
+"<literal>AM_GNU_GETTEXT_VERSION</literal>, men "
+"<literal>AM_GLIB_GNU_GETTEXT</literal> är numera föråldrat och ska inte "
+"användas i ny kod."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:7251
@@ -15580,7 +15652,7 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:7247
 msgid "In the top-level Makefile.am: <_:itemizedlist-1/>"
-msgstr ""
+msgstr "I Makefile.am på den översta nivån: <_:itemizedlist-1/>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:7290
