@@ -2,7 +2,7 @@
 
 - Granskade: 7 aktuella tomma svenska mål; samtliga källor kontrollerade mot HA Core `8c163ad0e1c52436cdd7f31bee4b27dbc54c786b` och referenser upplösta.
 - Lokalise API inventering: {A["lokalise_key_count"]} nycklar; källinventering {A["source_key_count"]} strängar. Efter denna batch återstår **0 tomma svenska mål** i aktuell Core-källmängd.
-- {len(A["missing_source_keys"])} aktuella Core-strängar saknas fortfarande som Lokalise-nycklar och kan därför inte sparas eller verifieras i Lokalise. Tidigare importförsök nekades av API-rollens behörighet; spärren kvarstår som blockerande uppföljning. Fullständig nyckellista finns i `current-full-core-inventory.json`.
+- {len(A["missing_source_keys"])} aktuella Core-strängar saknas fortfarande som Lokalise-nycklar och kan därför inte sparas eller verifieras i Lokalise. Ett ofarligt behörighetskontrollanrop med tom nyckellista svarade `403 Forbidden` och skapade inget. Lokalises API kräver `Manage keys`-administratörsrättighet för att skapa nycklar; spärren kvarstår som blockerande uppföljning ([officiell dokumentation](https://developers.lokalise.com/reference/create-keys)). Fullständig nyckellista finns i `current-full-core-inventory.json`.
 - 3 engelska källor har format-/referensdrift i radbrytningar jämfört med Lokalise; identiska sakfel/felöversättningar ska undersökas separat.
 - Alla 7 mål nedan skrevs via API, återlästes och markerades `is_unverified=false`. Skrivregler passerade; Hunspell flaggade endast produktnamnet AnyList.
 
