@@ -2079,39 +2079,44 @@ Batch 0264: 120/120 rader granskade. 33 direkta aktiva källmatchningar, 75 veri
 
 ## 2026-12-01 – batch 0266 (position 32 438–32 557)
 
-120/120 poster granskade: 100 direkta aktiva källmatchningar, 11 referenser (alla matchar 9 liveägare) och 9 äldre nycklar utan aktuell källväg. Alla historiska målskillnader kontrollerades; 30 ändrade snapshots, 0 nya textändringar. Alla 111 aktiva poster verifierade och API-readback bekräftad; 9 utan källväg lämnades omarkerade. Tomma/plural/platshållarmismatchar: 0. svlang 5/5 10/10. Hunspell flaggade 5 tekniska/formatrelaterade poster; `Avfrågningsintervall` har lagts till i hunspell-sv och testerna passerar 22/22. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `e425256ec26ba7abf5c041b6dea9c982882813a41516b6feeeff131f46278ba4`. Nästa råposition: **32558**. Rapport och spår här; till `swedish-tm` skickas endast TMX.
+120/120 poster granskade: 100 direkta aktiva källmatchningar, 11 referenser (alla matchar 9 liveägare) och 9 äldre nycklar utan aktuell källväg. Alla historiska målskillnader kontrollerades; 30 ändrade snapshots, 0 nya textändringar. Alla 111 aktiva poster verifierade och API-readback bekräftad; 9 utan källväg lämnades omarkerade. Tomma/plural/platshållarmismatchar: 0. svlang 5/5 10/10. Hunspell flaggade 5 tekniska/formatrelaterade poster; `Avfrågningsintervall` har lagts till i hunspell-sv och testerna passerar 22/22. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `c9fb87d21e882076275d4ca8c2aa0e3914497e1105b09d728aaca10c2cc5eef1`. Nästa råposition: **32558**. Rapport och spår här; till `swedish-tm` skickas endast TMX.
 
 
 ## 2026-12-01 – batch 0267 (position 32 558–32 677)
 
-120/120 poster granskade: 77 aktiva källmatchningar, 11 referenser (alla matchar sex ägare) och 32 historiska nycklar utan aktiv källväg. 26 ändrade snapshots regranskades; nya textändringar: 0. Alla 88 aktiva poster verifierades med API-readback; 32 gamla källsaknade poster lämnades omarkerade och utanför TM. Tomma/plural/platshållarmismatchar: 0. Hunspell flaggade sex manuellt bedömda teknik-/produktord. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `e425256ec26ba7abf5c041b6dea9c982882813a41516b6feeeff131f46278ba4`. Nästa råposition **32678**. Rapport och evidens sparas här; till `swedish-tm` endast TMX.
+120/120 poster granskade: 77 aktiva källmatchningar, 11 referenser (alla matchar sex ägare) och 32 historiska nycklar utan aktiv källväg. 26 ändrade snapshots regranskades; nya textändringar: 0. Alla 88 aktiva poster verifierades med API-readback; 32 gamla källsaknade poster lämnades omarkerade och utanför TM. Tomma/plural/platshållarmismatchar: 0. Hunspell flaggade sex manuellt bedömda teknik-/produktord. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `c9fb87d21e882076275d4ca8c2aa0e3914497e1105b09d728aaca10c2cc5eef1`. Nästa råposition **32678**. Rapport och evidens sparas här; till `swedish-tm` endast TMX.
 
 
 ## 2026-12-01 – batch 0268 (position 32 678–32 797)
 
-120/120 granskade: 79 direkta källmatchningar, 36 referenser (33 ägarmatchningar, 3 kontextspecifika undantag) och 5 äldre nycklar utan aktiv källväg. 24 historiskt ändrade mål regranskades; nya textändringar: 0. 103 verifieringsflaggor bekräftade med API-readback. 12 referensalias kan inte flaggas (Lokalise HTTP 400) men har ägarreadback; 5 källsaknade lämnades omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `e425256ec26ba7abf5c041b6dea9c982882813a41516b6feeeff131f46278ba4`. Nästa råposition **32798**; rapport och evidens här, till TM repo endast TMX.
+120/120 granskade: 79 direkta källmatchningar, 36 referenser (33 ägarmatchningar, 3 kontextspecifika undantag) och 5 äldre nycklar utan aktiv källväg. 24 historiskt ändrade mål regranskades; nya textändringar: 0. 103 verifieringsflaggor bekräftade med API-readback. 12 referensalias kan inte flaggas (Lokalise HTTP 400) men har ägarreadback; 5 källsaknade lämnades omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `c9fb87d21e882076275d4ca8c2aa0e3914497e1105b09d728aaca10c2cc5eef1`. Nästa råposition **32798**; rapport och evidens här, till TM repo endast TMX.
 
 
 ## 2026-12-01 – batch 0269 (position 32 798–32 917)
 
-120/120 poster granskade: 53 direkta källmatchningar, 59 referenser (alla matchar 29 liveägare) och 8 äldre nycklar utan aktiv källväg. 28 ändrade historiska mål regranskades; nya textändringar: 0. 53 aktiva mål markerades verifierade med API-readback; 59 referenser granskades mot ägare; 8 källsaknade lämnades omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `e425256ec26ba7abf5c041b6dea9c982882813a41516b6feeeff131f46278ba4`. Nästa råposition **32918**; rapport/evidens här, till TM repo endast TMX.
+120/120 poster granskade: 53 direkta källmatchningar, 59 referenser (alla matchar 29 liveägare) och 8 äldre nycklar utan aktiv källväg. 28 ändrade historiska mål regranskades; nya textändringar: 0. 53 aktiva mål markerades verifierade med API-readback; 59 referenser granskades mot ägare; 8 källsaknade lämnades omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `c9fb87d21e882076275d4ca8c2aa0e3914497e1105b09d728aaca10c2cc5eef1`. Nästa råposition **32918**; rapport/evidens här, till TM repo endast TMX.
 
 
 ## 2026-12-01 – batch 0270 (position 32 918–33 037)
 
-120/120 poster granskade: 63 direkta källmatchningar, 55 referenser (alla matchar 45 liveägare) och 2 äldre nycklar utan aktiv källväg. 36 historiskt ändrade måltexter regranskades; nya textändringar: 0. 63 aktiva mål verifierade med API-readback; 55 referenser verifierade mot ägare; 2 källsaknade poster omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `e425256ec26ba7abf5c041b6dea9c982882813a41516b6feeeff131f46278ba4`. Nästa råposition **33038**; rapport/evidens här, till TM repo endast TMX.
+120/120 poster granskade: 63 direkta källmatchningar, 55 referenser (alla matchar 45 liveägare) och 2 äldre nycklar utan aktiv källväg. 36 historiskt ändrade måltexter regranskades; nya textändringar: 0. 63 aktiva mål verifierade med API-readback; 55 referenser verifierade mot ägare; 2 källsaknade poster omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `c9fb87d21e882076275d4ca8c2aa0e3914497e1105b09d728aaca10c2cc5eef1`. Nästa råposition **33038**; rapport/evidens här, till TM repo endast TMX.
 
 
 ## 2026-12-01 – batch 0271 (position 33 038–33 157)
 
-120/120 granskade: 88 direkta källmatchningar, 22 referenser (alla matchar 22 ägare) och 10 äldre poster utan aktiv källväg. 35 mål som ändrats sedan snapshots regranskades; nya textändringar: 0. 88 aktiva mål verifierade med API-readback; 22 ägarreferenser verifierade; 10 källsaknade omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `e425256ec26ba7abf5c041b6dea9c982882813a41516b6feeeff131f46278ba4`. Nästa råposition **33158**; rapport/evidens här, till TM repo endast TMX.
+120/120 granskade: 88 direkta källmatchningar, 22 referenser (alla matchar 22 ägare) och 10 äldre poster utan aktiv källväg. 35 mål som ändrats sedan snapshots regranskades; nya textändringar: 0. 88 aktiva mål verifierade med API-readback; 22 ägarreferenser verifierade; 10 källsaknade omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `c9fb87d21e882076275d4ca8c2aa0e3914497e1105b09d728aaca10c2cc5eef1`. Nästa råposition **33158**; rapport/evidens här, till TM repo endast TMX.
 
 
 ## 2026-12-01 – batch 0272 (position 33 158–33 277)
 
-120/120 granskade: 23 direkta källmatchningar, 85 referenser (alla matchar 74 ägare) och 12 äldre poster utan aktiv källväg. 16 mål som ändrats sedan snapshots regranskades; nya textändringar: 0. 23 aktiva mål verifierade med API-readback; 85 referenser ägarverifierade; 12 källsaknade omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `e425256ec26ba7abf5c041b6dea9c982882813a41516b6feeeff131f46278ba4`. Nästa råposition **33278**; rapport/evidens här, till TM repo endast TMX.
+120/120 granskade: 23 direkta källmatchningar, 85 referenser (alla matchar 74 ägare) och 12 äldre poster utan aktiv källväg. 16 mål som ändrats sedan snapshots regranskades; nya textändringar: 0. 23 aktiva mål verifierade med API-readback; 85 referenser ägarverifierade; 12 källsaknade omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `c9fb87d21e882076275d4ca8c2aa0e3914497e1105b09d728aaca10c2cc5eef1`. Nästa råposition **33278**; rapport/evidens här, till TM repo endast TMX.
 
 
 ## 2026-12-01 – batch 0273 (position 33 278–33 397)
 
-120/120 poster granskade: 81 direkta källmatchningar, 34 referenser (12 matchar generiska liveägare; 22 Reolink-tillstånd kontextgranskade separat) och 5 historiska poster utan aktiv källväg. 51 ändrade snapshots regranskades; nya textändringar: 0. 81 aktiva mål verifierade med API-readback; 12 referenser ägarverifierade; 22 kontextundantag och 5 källsaknade omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `e425256ec26ba7abf5c041b6dea9c982882813a41516b6feeeff131f46278ba4`. Nästa råposition **33398**; rapport/evidens här, till TM repo endast TMX.
+120/120 poster granskade: 81 direkta källmatchningar, 34 referenser (12 matchar generiska liveägare; 22 Reolink-tillstånd kontextgranskade separat) och 5 historiska poster utan aktiv källväg. 51 ändrade snapshots regranskades; nya textändringar: 0. 81 aktiva mål verifierade med API-readback; 12 referenser ägarverifierade; 22 kontextundantag och 5 källsaknade omarkerade. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `c9fb87d21e882076275d4ca8c2aa0e3914497e1105b09d728aaca10c2cc5eef1`. Nästa råposition **33398**; rapport/evidens här, till TM repo endast TMX.
+
+
+## 2026-12-01 – batch 0274 (position 33 398–33 517)
+
+120/120 granskade: 90 direkta källmatchningar, 30 referenser (alla liveägare matchar), inga källsaknade. 57 historiskt ändrade mål regranskades; fyra Squeezebox-knappnamn rättades genom att ta bort meningsavslutande punkt och API-readback bekräftade ändringarna. 90 aktiva mål verifierade med API-readback. Tomma/plural/platshållarmismatchar: 0. TMX 64284 enheter, 0 duplicerade ID:n, SHA-256 `c9fb87d21e882076275d4ca8c2aa0e3914497e1105b09d728aaca10c2cc5eef1`. Nästa råposition **33518**; rapport/evidens här, till TM repo endast TMX.
