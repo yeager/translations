@@ -1,14 +1,13 @@
 # Home Assistant Core – aktuell Lokalise-status
 
-Uppdaterad 2026-12-01 efter batch 0294. Granskningen fortsätter; Core är inte färdiggranskat.
+Uppdaterad 2026-12-01 efter batch 0295. Granskningen fortsätter; Core är inte färdiggranskat.
 
-- Senaste batch: **0294**, indexpositioner 35 798–35 917 (120/120 granskade).
-- Källutfall: 45 direkta matchningar, 38 referenser och 37 äldre sökvägar mappade till aktuella Core-fält med identisk engelsk text.
-- Lokalise: 13 korrigeringar i intervallet plus en retroaktiv ändring av delad ägare; allt sparat och API-läst tillbaka. Alla 38 referenser matchar.
-- QA: 0 tomma mål, 0 pluralnycklar, 0 platshållaravvikelser; alla mål verifierade.
-- TMX: 64 409 TU, 14 berörda poster, SHA-256 `d8e3d8f5bbf1d9fa724aedab5be91b2a67399575c2054ec6986aef9de8faeaff`; HA/MA TMX-filer ligger direkt i roten av `swedish-tm`.
-- TMX-validatorn uppdaterades för att godta en redan förekommande historisk granskningsstatus; valideringen passerar. Ingen release gjordes.
-- Lokalise-index: 77 969 nycklar totalt, 77 949 aktiva; 42 nya nycklar ligger sist i sekvensen och återstår.
-- Nästa position: **35 918**. Indexpositioner är inte kvarvarande antal.
+- Senaste batch: **0295**, positioner 35 918–36 037 (120/120 granskade).
+- Källutfall: 89 direkta matchningar, 16 referenser verifierade mot live-ägare och 15 äldre källvägar; 8 exakta alias, 1 semantiskt närliggande alias, 6 utan motsvarighet i aktuell Core-källtext.
+- Lokalise: 4 korrigeringar sparade och API-lästa tillbaka; 0 tomma mål, pluralnycklar, platshållaravvikelser eller obekräftade översättningar.
+- TMX: 64 413 TU, 4 tillagda värden, SHA-256 `b68f516335ae1987769cff04a6ecb32b6f2ea9693205011f0741b9e5379a42ea`; HA/MA TMX ligger direkt i `swedish-tm`-roten.
+- Hunspell-sv uppdaterat med `halakisk` och `domänregistrar`/`domänregistraren`; ordräkningar och regressioner verifierade. Ingen release gjordes.
+- Lokalise-index: 77 969 nycklar totalt, 77 949 aktiva; 42 nya nycklar ligger sist i sekvensen.
+- Nästa position: **36 038**. Core-granskningen fortsätter.
 
-Senaste rapport: [`2026-12-01-reviewed-core-gap-0294-position-35798-35917/report.md`](2026-12-01-reviewed-core-gap-0294-position-35798-35917/report.md).
+Senaste rapport: [`2026-12-01-reviewed-core-gap-0295-position-35918-36037/report.md`](2026-12-01-reviewed-core-gap-0295-position-35918-36037/report.md).
