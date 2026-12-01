@@ -134,12 +134,17 @@ def load_reviews() -> dict[tuple[str, str, str, str], dict[str, str]]:
     # newest review state wins and a single activity cannot be classified
     # differently depending on which alias the inventory used.
     status_rank = {
-        "Granskning pågår": 6,
-        "Klar och inskickad": 5,
-        "Klar lokalt": 4,
-        "Klar utan ändringar": 3,
-        "Externt blockerad": 2,
-        "Blockerad": 1,
+        "Klar och inskickad": 9,
+        "Klar lokalt": 8,
+        "Klar utan ändringar": 7,
+        "Externt blockerad": 6,
+        "Aktuell uppladdning verifierad – lokal granskning ofullständig": 5,
+        "Nyligen uppladdad – lokal granskning avvaktar 14 dagar": 5,
+        "Granskning pågår": 4,
+        "Kräver omgranskning": 3,
+        "Behöver arbete": 2,
+        "Validering återstår": 1,
+        "Blockerad": 0,
     }
     selected: dict[tuple[str, str, str], dict[str, str]] = {}
     for item in data.get("reviews", []):
