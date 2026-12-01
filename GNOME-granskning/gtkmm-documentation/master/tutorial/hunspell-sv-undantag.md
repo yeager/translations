@@ -114,3 +114,12 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - `glib-compile-resources`, `--generate-source`, `.ui`, `$datadir/appname`, `translatable='yes'`, `pressed`, `resource:///toolbar/rain.png` och XML/UI-fragment: programnamn, kommandoradsflagga, filnamn, kodvärden och exempelidentifierare.
 - `UI-strängen`, `URI:er`, `XML-fil`, `XML-kod`, `verktygsfältsknapp`, `verktygsfältsknappar`, `-objekt`: avsiktliga svenska termer, böjningar och sammansättningsfragment.
 - Rålistan finns i `batches/hunspell-unknown-batch-024.txt`.
+
+
+## Batch 025
+
+- `DEPRECATED`, `GTKMM_DISABLE_DEPRECATED`, `GDKMM_DISABLE_DEPRECATED`: tekniska makron som anger om föråldrade GTK-/gtkmm-API:er har inaktiverats.
+- `Gtk::Adjustment`, `Adjustment`, `Gtk::Application`, `Gtk::ApplicationWindow`, `Gtk::Window`, `Gtk::Dialog`, `Gtk::MessageDialog`, `Range`, `Scrollbar`, `Scale`, `ScaleButton`, `SpinButton`, `Viewport`, `ScrolledWindow`, `TextView`, `RefPtr` och övriga metod-/klassnamn: GTK-/gtkmm-API som bevaras exakt.
+- `Gtk::Adjustment`-parametrar (`value`, `lower`, `upper`, `step_increment`, `page_increment`, `page_size`) och signalerna `value_changed`, `changed`, `response`: API-identifierare och kodvärden som behålls.
+- `gtkmm-4-0`: oförändrat namn på källgrenen; l10n-lint tolkar felaktigt `4-0` som ett talintervall. `Git-arkivet` och `TextView-widgeten` är korrekta sammansättningar.
+- Rålistan finns i `batches/hunspell-unknown-batch-025.txt`.

@@ -13,9 +13,10 @@
 - Batch 022: 36 poster om teckensnitt, ComboBox, modeller och inmatningsfält.
 - Batch 023: 36 poster om TextBuffer, iteratorer, taggar, markörer och standardformatering.
 - Batch 024: 36 poster om TextView-rullning, underordnade ankare, menyer och verktygsfält samt Gio-resurser.
-- Totalt: 795 översatta poster, 0 fuzzy och 1 508 oöversatta poster enligt den sparade POT-filen. Inga strängar har skickats till GNOME.
-- Oöversatta poster omfattar 84 bildreferenser, 184 kodexempel och 1 240 rubriker, länketiketter och löptext. Av ursprungligen 51 kodexempel med kommentarer har 40 fått kommentarerna översatta; 11 återstår att bedöma.
-- Batch 024: `l10n-lint --language sv` utan `--gtk`: 0 fel/0 varningar och 5 informationsnotiser om gränstecken och exempelkolon. Egen kontroll av DocBook-taggar i ordning, attribut, klass-/metodnamn, filnamn, kommandon, URI:er och platshållare: 0 avvikelser.
-- Batch 023: 0 lintfel/varningar och 4 dokumenterade informationsnotiser. Batch 022: 0 lintfel/varningar och 3 informationsnotiser. Batch 021: 0 lintfel och 43 dokumenterade varningar; koden utanför kommentarer jämfördes och var oförändrad. Batch 002–024 har körts genom `hunspell -d sv_SE -l`; undantag finns i `hunspell-sv-undantag.md` och rålistor per batch.
+- Batch 025: 36 poster om justeringsobjekt, justerbara widgetar och dialogrutor.
+- Totalt: 831 översatta poster, 0 fuzzy och 1 472 oöversatta poster enligt den sparade POT-filen. Inga strängar har skickats till GNOME.
+- Oöversatta poster omfattar 84 bildreferenser, 184 kodexempel och 1 204 rubriker, länketiketter och löptext. Av ursprungligen 51 kodexempel med kommentarer har 40 fått kommentarerna översatta; 11 återstår att bedöma.
+- Batch 025: `l10n-lint --language sv` utan `--gtk`: 0 fel, en dokumenterad falsk varning om branch-ID:t `gtkmm-4-0` och en informationsnotis. Egen kontroll av DocBook-taggar i ordning, attribut, API-argument, signaler, makron och länkar: 0 avvikelser.
+- Batch 024: 0 lintfel/varningar och 5 dokumenterade informationsnotiser. Batch 023: 0 lintfel/varningar och 4 informationsnotiser. Batch 022: 0 lintfel/varningar och 3 informationsnotiser. Batch 021: 0 lintfel och 43 dokumenterade varningar; koden utanför kommentarer jämfördes och var oförändrad. Batch 002–025 har körts genom `hunspell -d sv_SE -l`; undantag finns i `hunspell-sv-undantag.md` och rålistor per batch.
 - Källrevision `b89295e22598db8697d1aa22dd528a103d956c9b`; ingen ny GNOME-hämtning gjordes efter den dagliga hämtningen.
 - PO-filen är inte färdig. `msgfmt --check` körs först när katalogen är komplett.
