@@ -2041,3 +2041,8 @@ Två delade Generic-referenser uppdaterades efter sina ägartexter; API-återlä
 ## 2026-12-01 – batch 0259 (position 31 598–31 717)
 
 120/120 poster live-jämförda; alla hade tidigare granskats. Källor oförändrade, 41 ändrade svenska mål regranskade. Tre rättelser för Home Connect-köksfläktens intensivlägen sparade och API-lästes tillbaka. 110 direkta, 2 referenser utan mismatch och 8 historiska nycklar utan aktiv källnod. Tomma/plural/platshållarmismatchar: 0. `svlang` 10/10 i 7 stickprov; Hunspell inga nya mål flaggade. En Home Connect-kartetikett dokumenterad som osäker. TMX 64256 poster, SHA-256 `1c2628a00ce07046e3ab8e9e9a698adcac62d66a2b8fbef881b12599c0faf59c`. Nästa råindexposition: **31718**. Se rapport och spår i `Home-Assistant/Lokalise`; ingen kvar-räkning anges.
+
+
+## 2026-12-01 – batch 0260 (position 31 718–31 837)
+
+120/120 poster jämförda med live-Lokalise, aktuell Core-källa och historik; samtliga har aktiv källmatchning, 0 referenser och 0 källsaknade. Alla tidigare radgranskade; 64 måltexter hade ändrats sedan snapshots och kontrollerades på nytt. 2 fel i Home Connect-kaffeprogram rättades, sparades och API-lästes tillbaka. Tomma/plural/platshållarmismatchar: 0. `svlang` båda nya mål 10/10; Hunspell inga flaggor. TMX 64 256 enheter, 0 duplicerade ID:n, SHA-256 `b9592fed52825d4275e4a2f6cfaf6640b91a2bbf7fcf2a76b2b888cca929e026`. Nästa råindexposition: **31838**. Rapport och spår i `Home-Assistant/Lokalise`; enbart TMX till `yeager/swedish-tm`.
