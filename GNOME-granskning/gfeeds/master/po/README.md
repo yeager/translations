@@ -10,3 +10,6 @@ upphovspersonens namn `Gabriele Musco`, som avsiktligt återges oförändrat.
 Damned Lies API svarar `state: None` med tom åtgärdslista. Katalogen kan
 därför inte reserveras, kommenteras eller laddas upp förrän extern status
 ändras.
+## Damned Lies-status — 2026-12-01
+
+Ingen uppladdning gjordes: Ingen uppladdning gjordes 2026-12-01. Damned Lies API returnerar available_actions: []; uppladdningsåtgärd saknas. Fullständighet mot senaste POT är inte verifierad i dagens inskickningskontroll; därför markeras katalogen inte som helt klar.

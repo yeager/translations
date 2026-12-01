@@ -6,3 +6,6 @@
 - Ändringar: Den kvarvarande kommandoradstexten `Show version` är översatt till `Visa version`.
 - Validering: `msgfmt --check` godkänd; `l10n-lint` rapporterar 0 fel och en rimlig varning för standardnamnet `HDMI / DisplayPort`.
 - Ingen ändring har skickats till GNOME.
+## Damned Lies-status — 2026-12-01
+
+Ingen uppladdning gjordes: Ingen uppladdning gjordes 2026-12-01. Damned Lies API returnerade HTTP 404 för katalogen. Fullständighet mot senaste POT är inte verifierad i dagens inskickningskontroll; därför markeras katalogen inte som helt klar.

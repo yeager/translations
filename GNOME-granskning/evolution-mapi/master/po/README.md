@@ -11,3 +11,6 @@
 - Swedish TM: 104 exakta källträffar användes som jämförelsestöd; skillnader godkändes eller korrigerades manuellt.
 - API-inskick: ej genomfört. Damned Lies API svarade `actions: []`; ingen uppladdning eller kommentar har gjorts.
 - Status: komplett och radgranskad lokalt; inskickning blockerad av Damned Lies-behörighet.
+## Damned Lies-status — 2026-12-01
+
+Ingen uppladdning gjordes: Ingen uppladdning gjordes 2026-12-01. Damned Lies API returnerar available_actions: []; uppladdningsåtgärd saknas. Fullständighet mot senaste POT är inte verifierad i dagens inskickningskontroll; därför markeras katalogen inte som helt klar.

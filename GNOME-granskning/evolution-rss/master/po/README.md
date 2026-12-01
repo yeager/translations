@@ -10,3 +10,6 @@
 - Hunspell-sv: ordlistan körd över svenska textsegmenten; granskade undantag dokumenterade i `hunspell-sv-undantag.md`.
 - API-inskick: ej genomfört. API:t returnerade ingen tillgänglig workflow-åtgärd (`actions: []`) och `ReserveTranslation` svarade 403 `This module cannot be reserved`. Ingen `Granskad och klar`-kommentar har därför publicerats.
 - Status: komplett och radgranskad lokalt; inskickning blockerad av Damned Lies-behörighet.
+## Damned Lies-status — 2026-12-01
+
+Ingen uppladdning gjordes: Ingen uppladdning gjordes 2026-12-01. Damned Lies API returnerar available_actions: []; uppladdningsåtgärd saknas. Fullständighet mot senaste POT är inte verifierad i dagens inskickningskontroll; därför markeras katalogen inte som helt klar.

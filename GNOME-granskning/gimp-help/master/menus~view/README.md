@@ -9,3 +9,6 @@
 - Validering: `msgfmt --check --check-format` och `msgcmp --use-fuzzy` godkända; `l10n-lint` 0 fel, 13 varningar (menynamn och kommandon kan avsiktligt upprepa ”Visa”; två omskrivna meningar skiljer sig i skiljetecken); DocBook-taggar, XML-entiteter och platshållare utan avvikelser; Hunspell-träffar kontextgranskade, undantag dokumenterade.
 - Inskickning blockerad: API erbjuder endast `WriteAComment`. Aktivitetssidan anger att kontot måste vara autentiserat och medlem i svenska teamet. Ingen uppladdning eller kommentar skickad.
 - Översättarmetadata: Daniel Nylander <gnome@danielnylander.se>.
+## Damned Lies-status — 2026-12-01
+
+Ingen uppladdning gjordes: Ingen uppladdning gjordes 2026-12-01. Damned Lies tillåter endast kommentering (state Translating); uppladdningsåtgärd saknas. Fullständighet mot senaste POT är inte verifierad i dagens inskickningskontroll; därför markeras katalogen inte som helt klar.

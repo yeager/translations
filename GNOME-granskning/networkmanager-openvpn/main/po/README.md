@@ -23,3 +23,6 @@ Ingen fil har skickats in till GNOME.
 - [Granskad PO](networkmanager-openvpn.main.sv.reviewed.po)
 - [Diff](networkmanager-openvpn.main.sv.diff)
 - [Senaste POT](NetworkManager-openvpn.main.pot)
+## Damned Lies-status — 2026-12-01
+
+Ingen uppladdning gjordes: Ingen uppladdning gjordes 2026-12-01. Damned Lies API returnerade HTTP 404 för katalogen. Fullständighet mot senaste POT är inte verifierad i dagens inskickningskontroll; därför markeras katalogen inte som helt klar.

@@ -21,3 +21,6 @@ saknas lokalt. Ingen GNOME-inskickning har gjorts enligt arbetsmålet.
 - 1 befintlig sträng korrigerad: beskrivande kommandoradsargument översatta till svenska.
 - Validering: `msgfmt --check`; `l10n-lint`-regeln `metavariable-translation` ger inga kvarvarande träffar i de 295 granskade huvudgrenarnas kataloger.
 - Ändringen är lokal och har inte skickats till GNOME.
+## Damned Lies-status — 2026-12-01
+
+Ingen uppladdning gjordes: Ingen uppladdning gjordes 2026-12-01. Damned Lies API returnerade HTTP 404 för katalogen. Fullständighet mot senaste POT är inte verifierad i dagens inskickningskontroll; därför markeras katalogen inte som helt klar.

@@ -18,3 +18,6 @@
 - Unified diff: `gimp-help.master.filters-artistic.sv.review.diff`.
 - Tidigare lokalt original före POT-uppdateringen bevaras som `gimp-help.master.filters-artistic.sv.original-before-refresh-2026-11-23.po`.
 - Fullständiga data finns i `validation-2026-11-28.json`, `submission-result-2026-11-28.json` och aktivitetssidan `activity-current-2026-11-28.html`.
+## Damned Lies-status — 2026-12-01
+
+Ingen uppladdning gjordes: Ingen uppladdning gjordes 2026-12-01. Damned Lies tillåter endast kommentering (state Translating); uppladdningsåtgärd saknas. Fullständighet mot senaste POT är inte verifierad i dagens inskickningskontroll; därför markeras katalogen inte som helt klar.

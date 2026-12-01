@@ -39,3 +39,36 @@ Alla uppladdningar innehåller kommentaren ”Granskad och klar”. Varje inskic
 |---|---|---|---:|---:|---|
 
 Samtliga 24 kataloger är inskickade och verifierade på aktivitetssidan.
+
+## Övriga lokala kataloger
+
+
+Kataloger som inte skickades in ingår inte i dagens 24-filsbatch eftersom de antingen saknar fullständig POT-matchning, saknar uppladdningsåtgärd eller inte har ändrade svenska strängar.
+
+### Behöver arbete
+
+| Modul | Lokal statistik | Orsak |
+|---|---:|---|
+| bazaar | 0/0/0 av None | Senaste POT har 805 poster |
+| gnome-calculator | 0/0/0 av None | Senaste POT har 795 poster |
+
+### Externt blockerade
+
+| Modul | Orsak |
+|---|---|
+| evolution-mapi | Ingen uppladdning gjordes 2026-12-01 |
+| evolution-rss | Ingen uppladdning gjordes 2026-12-01 |
+| gfeeds | Ingen uppladdning gjordes 2026-12-01 |
+| gimp-help | Ingen uppladdning gjordes 2026-12-01 |
+| gimp-help | Ingen uppladdning gjordes 2026-12-01 |
+| graphs | Ingen uppladdning gjordes 2026-12-01 |
+| localsearch | Ingen uppladdning gjordes 2026-12-01 |
+| networkmanager-openvpn | Ingen uppladdning gjordes 2026-12-01 |
+| niepce | Ingen uppladdning gjordes 2026-12-01 |
+| pipewire | Ingen uppladdning gjordes 2026-12-01 |
+
+### Klara utan översättningsändringar
+
+| Modul | Statistik | Notering |
+|---|---:|---|
+| gnome-text-editor | 0/0/0 | Inga svenska strängar ändrades; därför inte inskickad. |
