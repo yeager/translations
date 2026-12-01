@@ -1,18 +1,21 @@
 # Home Assistant Core – aktuell Lokalise-status
 
-Uppdaterad 2026-12-01 efter batch 0326.
+Uppdaterad 2026-12-01. Core-granskningen pågår och är inte färdig.
 
-## Senaste granskning
+## Senaste ändringar
 
-- Batch **0326**, positioner **39 638–39 757**: 120/120 rader granskade och jämförda med två 11/26-snapshots. Alla hade tidigare rapportspår; 17 äldre målskillnader kontrollerades mot aktuell källa/ägare och historik.
-- Källutfall: 58 direkta träffar, 17 exakt matchade legacyalias, 39 referensanvändningar och 6 historiska källvägar utan aktuell Core-källa/runtime-referens. 56 ägarjämförelser, alla matchar.
-- **4 Lokalise-mål** ändrade i batchen och API-lästa tillbaka; dessutom 1 äldre aktiv MQTT-aliasrättning. 120/120 mål ifyllda; inga pluralposter, platshållarfel eller `is_unverified=true`.
-- Kanonisk HA-TMX direkt i `swedish-tm`-rot: 64,524 enheter; 97 befintliga batchenheter uppdaterade, 23 tillagda och 2 retroaktiva TMX-poster rättade. SHA-256 `6690e2082cecd3906d7b03c7566d4e616cd97ca154c1b80a2a39739d902421d6`; 0 HA/MA-TMX i undermappar.
-- Hunspell-sv fick TOTP-akronymen och svenska sammansättningar; 22 tester passerade. Ingen ny release eftersom `swedish-tm` `v1.1.33` redan publicerades 2026-12-01.
+- **Nya Lokalise-nycklar 77 970–77 990:** 21 nya tomma svenska mål översattes och sparades via API. Alla 21 återlästes; nu finns 0 tomma och 0 `is_unverified=true`. 20 strängar matchar aktuell Core-källa direkt och en titelreferens matchar sin liveägare. [Radrapport och evidens](Lokalise/2026-12-01-reviewed-core-new-tail-77970-77990/report.md).
+- **HA-TMX:** 21 enheter lades till direkt i roten av `yeager/swedish-tm`. Nu 64 545 TUs; XML, segment, TUID-unikhet och provenance validerar. Ingen release gjordes; dagens `swedish-tm`-releasegräns var redan använd.
+- **Batch 0326, position 39 638–39 757:** separat återgranskning av befintliga poster mot snapshots, inte nästa obrutna köintervall. Fyra mål inom intervallet ändrades och ett äldre aktivt MQTT-alias rättades. Se [rapporten](Lokalise/2026-12-01-reviewed-core-gap-0326-position-39638-39757/report.md).
+
+## Täckning och nästa steg
+
+Lokalise-indexet innehåller nu 77 990 nycklar. Äldre rapporter använder flera snapshotindex och innehåller överlappande återgranskningar, så ett enda positionstal är inte ett tillförlitligt mått på kvarvarande strängar. Nästa steg är att jämföra per-nyckelrapporter och livevärden för nyckelspannet **77 747–77 969**, därefter fortsätta med varje faktisk lucka. Nycklar med tidigare komplett rapport ska inte granskas om utan en dokumenterad ändring i källa eller måltext.
 
 ## Kvarstående uppföljningar
 
-- Sex äldre Lokalise-nycklar saknar aktuell Core-källa/runtime-referens; se batch 0326 `source-path-follow-ups.md`.
-- MQTT-källreferensbuggen i klimatets preset state-topic/value-template kvarstår från batch 0323; se `source-code-findings.md` där.
+- Sex äldre nyckelvägar saknar aktuell Core-källa/runtime-referens; de är dokumenterade i batch 0326 `source-path-follow-ups.md`.
+- MQTT-källreferensbuggen för klimatets preset state-topic/value-template kvarstår från batch 0323; se dess `source-code-findings.md`.
+- Äldre Core-käll-/Lokalise-avstämning visar 203 aktuella engelska Core-nycklar som saknades i Lokalise; tidigare importförsök nekades av API-rollens behörighet. Statusen behöver kontrolleras mot aktuell upstream och API-roll innan kvarantal anges.
 
-**Core-granskningen pågår, inte är färdig.** Nästa position: **39 758** av 77 990; **38 233 återstår**. Full rapport: `Lokalise/2026-12-01-reviewed-core-gap-0326-position-39638-39757/report.md`.
+Fullständig Core-granskning är **inte klar**. Statusen skiljer nyöversatta strängar från återgranskade historiska intervall och anger inget ogrundat totalantal kvar.
