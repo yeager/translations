@@ -32,3 +32,9 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 ## Batch 011
 
 - `konstruktorn`: etablerad fackterm för funktionen som skapar ett objekt i objektorienterad programmering.
+
+## Batch 013
+
+- `Hello`: del av exempelnamnet *Hello World 2*.
+- `Popover`: gtkmm-exempel-/widgetnamn som behålls i källkodslänkens etikett.
+- `rityta`: korrekt svensk sammansättning för ett område där ritning visas; Hunspell känner inte igen ordet.

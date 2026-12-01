@@ -1156,6 +1156,10 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Paned (GTK section) | delad ruta | Widget som visar två områden med en flyttbar avdelare. |
 | ScrolledWindow (GTK) | rullningsfönster | Behållare med rullningsbart innehåll; API-klassen bevaras i kod. |
 | single-item container | behållare med en widget | GTK-behållare som har en enda underordnad widget. |
+| aspect ratio | bildförhållande | Förhållandet mellan bredd och höjd. |
+| widget packing | placering av widgetar | GTK-systemet som ordnar och dimensionerar widgetar i behållare. |
+| Box / boxes (Gtk::Box layout) | box / boxar | GTK:s behållarwidget; API-klassen `Gtk::Box` behålls i kod. |
+| multiple-item container | behållare med flera widgetar | Behållare som kan innehålla flera underordnade widgetar. |
 | container widget | behållarwidget | Widget som rymmer andra widgetar. |
 | signal handler | signalhanterare | Funktion som tar emot en signal. |
 | event-driven | händelsestyrd | Om programmodell som reagerar på händelser. |
