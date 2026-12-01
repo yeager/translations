@@ -12,3 +12,5 @@ oöversatta och 0 fuzzy återstår.
 
 `msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
 eller varningar. Ingen inskickning till GNOME har gjorts i detta steg.
+
+Livekontroll 2026-12-01: aktuell POT verifierad med `msgcmp`; statistik 45/0/0. Inskickning blockerad eftersom API:t returnerar `available_actions: []`. Ingen uppladdning gjordes.

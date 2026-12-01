@@ -22,3 +22,5 @@ arbetsmålet.
 - 1 befintlig sträng korrigerad: beskrivande kommandoradsargument översatta till svenska.
 - Validering: `msgfmt --check`; `l10n-lint`-regeln `metavariable-translation` ger inga kvarvarande träffar i de 295 granskade huvudgrenarnas kataloger.
 - Ändringen är lokal och har inte skickats till GNOME.
+
+Livekontroll 2026-12-01: aktuell POT verifierad med `msgcmp`; statistik 105/0/0. Inskickning blockerad eftersom API:t returnerar `available_actions: []`. Ingen uppladdning gjordes.

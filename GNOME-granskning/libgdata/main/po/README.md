@@ -13,3 +13,5 @@ Nylander `<gnome@danielnylander.se>`.
 `msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är godkända utan fel
 eller varningar. Den svenska Hunspell-ordlistan saknas lokalt. Ingen
 GNOME-inskickning har gjorts enligt arbetsmålet.
+
+Livekontroll 2026-12-01: aktuell POT verifierad med `msgcmp`; statistik 70/0/0. Inskickning blockerad eftersom API:t returnerar `available_actions: []`. Ingen uppladdning gjordes.
