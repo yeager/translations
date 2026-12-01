@@ -10,4 +10,6 @@ Hela katalogen är radgranskad. Produktnamn, fokusbeteende, styrplattans sekund�
 
 `msgfmt --check --check-format`, `msgcmp` och `l10n-lint --language sv` passerar utan fel eller varningar. l10n-lint visar en informationsnotis för den avsiktligt flyttade acceleratorn. Egen kontroll av printf-platshållare, markup, radbrytningar och acceleratorantal passerar; inga acceleratorer använder `ä`, `å` eller `ö`. `hunspell -d sv_SE -l` kördes på alla ändrade svenska texter; inga okända ord flaggades.
 
-Katalogen är komplett och står i inskickningskö.
+Katalogen skickades till Damned Lies 2026-12-01 med kommentaren ”Granskad och klar” (åtgärd 1582955). Den sammanslagna filen verifierades: 126 översatta, 0 fuzzy och 0 oöversatta; aktiva översättningar matchar den granskade filen.
+
+- Inskickad fil: `gnome-tweaks.master.sv.merged-2026-12-01.po` (126 aktiva poster; identisk med granskad fil).
