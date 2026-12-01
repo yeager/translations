@@ -264,3 +264,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `sigc::trackable`, `std::list`, `sigc::mem_fun()`, `sigc::slot`, `sigc::connection`, `sigc::signal`, `Glib::Dispatcher`, `Glib::SignalIdle::connect()`, `Glib::SignalIO::connect()`, `Glib::SignalTimeout::connect()`, `glib`, `glibmm`, `gtkmm`, `libsigc++`, `C++`, `mutex`, `mainloop`: bibliotek, typer, funktioner, lånade tekniska termer och exakta API-namn.
 - **slotar**, **slotobjekt**, **signalobjekt**, **arbetstrådar**, **huvudloop**, **trådsäkra**, **-objekt**: svenska böjningar/sammansättningar som Hunspell delar vid symbolgränser.
+
+## Batch 046 — 2026-12-01
+
+- `Glib::Dispatcher`, `Glib::MainContext`, `sigc::signal<void()>`, `sigc::connection`, `ExampleWorker`, `std::mutex`, `g++`, `-pthread`, `dependency('threads')`, `meson`, `gtkmm`, `glibmm`, `emit()`, `connect()`, `void`: produkt-/API-namn, kompilatorflaggor, byggsystem, metodnamn och exakta kodidentifierare.
+- **GLib-huvudloop**, **flertrådat**, **-objekt**, **-objektet**, **-objekten**, **-funktioner**, **konstruktor**: korrekta tekniska sammansättningar och ord som saknas i Hunspell-ordlistan.
