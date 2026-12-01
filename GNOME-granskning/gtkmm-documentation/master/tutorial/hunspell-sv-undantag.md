@@ -293,3 +293,8 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `Gtk::Stack`, `Gtk::Builder::get_widget()`, `ExampleAppWindow::open_file_view()`, `Gtk::TextView`, `Gtk::StackSwitcher`, `Gtk::Stack::add()`: GTK API-/metodnamn.
 - **stackväxlaren**, **-widget**, **konstruktor**: korrekta svenska former och tekniska sammansättningar; Hunspell delar ibland upp bindestrecksformer.
+
+## Batch 052 — 2026-12-01
+
+- `Gio::Action`, `on_startup()`, `Gtk::Application::set_accel_for_action()`, `Ctrl-Q`: API-namn och exakt tangentbordsgenväg.
+- **-objekt**, **genvägen**: korrekt böjning/sammansättning; Hunspell delar ibland upp bindestrecksformer.
