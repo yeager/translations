@@ -1,3 +1,7 @@
+## Aktuell fortsättning – 2026-12-01 batch 0299
+
+120/120 Lokalise-poster (36 398–36 517) granskade; 22 texträttelser sparade och API-lästa tillbaka. Alla 120 har `is_unverified=false`; 24 referenser matchar liveägare. `is_reviewed`-statusflaggan avslogs av Lokalise API med 403. Root-TMX: 64 432 TU, 23 HA/MA-TMX-filer direkt i `swedish-tm`-roten, inga undermappar, SHA-256 `8bd3478c2cc0465dfd5494340ef388a7cc18f9827313a0fd66fc55e1dac5d4af`. Nästa position **36 518**; Core-granskningen är pågående. Rapport: `Lokalise/2026-12-01-reviewed-core-gap-0299-position-36398-36517/report.md`.
+
 ## 2026-12-01 – batch 0291 (position 35 438–35 557)
 
 120/120 rader granskade mot live-Lokalise, tidigare rapporter och Core `45570187c1096169efe67aad1dcf0890aef6f935`: 106 direkta källmatchningar, två verifierade referenser och 12 äldre MQTT-nycklar med spårade aktiva ersättningsvägar. Fyra ändringar i blocket samt två retroaktiva ägarrättelser sparades/readback-verifierades. Nästa position **35 558**. Rapport: `Lokalise/2026-12-01-reviewed-core-gap-0291-position-35438-35557/`.

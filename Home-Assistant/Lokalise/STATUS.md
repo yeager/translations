@@ -1,3 +1,11 @@
+# Home Assistant Core Lokalise – aktuell status
+
+Uppdaterad 2026-12-01 efter batch 0299. 120/120 poster granskades i position 36 398–36 517; 22 ändringar sparades och API-lästes tillbaka. Nästa position: **36 518**. Alla 120 har `is_unverified=false`; `is_reviewed` nekades av API med 403.
+
+Senaste rapport: [`2026-12-01-reviewed-core-gap-0299-position-36398-36517/report.md`](2026-12-01-reviewed-core-gap-0299-position-36398-36517/report.md). HA/MA-TMX-filer ligger direkt i `swedish-tm`-roten.
+
+---
+
 # Home Assistant Core Lokalise – löpande status
 
 Uppdaterad 2026-12-01. Granskningen fortsätter; Core är inte färdiggranskat. Senaste batch 0298 täckte positionerna 36 278–36 397: 120/120 rader granskades och nio ändringar sparades/lästes tillbaka. 28 referenser verifierades live. Nästa position: **36 398**. Lokalise-indexet innehåller 77 969 nycklar; positionsmarkören är inte antalet återstående ogranskade nycklar.
