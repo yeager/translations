@@ -68,8 +68,13 @@ listan är stöd, inte en ursäkt för mekanisk ersättning.
 | contact details | kontaktuppgifter | Undvik *kontakters information*. |
 | address book | adressbok | Plural: *adressböcker*. |
 | avatar | profilbild | I gränssnittet för Kontakter. |
+| address line / Extension | adressrad / adressrad 2 | Kompletterande adressfält i en postadress; inte en telefonanknytning. |
+| individual ID | ID | Unikt ID som identifierar en kontaktpost. |
+| instant messaging address | adress för snabbmeddelanden | Skriv hellre ut uttrycket än att använda *IM-adress*. |
+| Personal (contact type) | Privat | Etikett för privat e-postadress. |
+| contacts.vcf | contacts.vcf | Förvalt filnamn vid export; bevara filnamnet exakt. |
 | selected (contacts) | markerad / markerade | Använd *markera* för åtgärden att välja kontakter i listan. |
-| link contacts | länka kontakter | När samma person finns i flera adressböcker. |
+| link contacts | länka ihop kontakter | Slår ihop kontaktuppgifter från flera adressböcker för samma person. |
 | online accounts | nätkonton | Namnet på GNOME-funktionen **Nätkonton**. |
 | task | uppgift | Produktivitetsprogram och att-göra-listor. |
 | task list | uppgiftslista | |
