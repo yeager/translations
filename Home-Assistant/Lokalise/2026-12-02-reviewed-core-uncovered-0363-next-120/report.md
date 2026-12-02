@@ -6,6 +6,8 @@ Alla 120 kandidater kontrollerades mot aktuell Core-källa och Lokalise live API
 
 ## Resultat
 
+Tre ViCare-etiketter för varmvattenberedaren har lästs om direkt via Lokalise efter senaste granskningen; samtliga aktuella värden är dokumenterade i [`vicare-storage-status-readback.json`](vicare-storage-status-readback.json). Bottentexten är den sparade rättelsen `Varmvattenberedarens bottentemperatur`; mitt- och topplabeln är oförändrade.
+
 - 20 tidigare granskade direkta strängar revaliderades oförändrade.
 - 40 direkta strängar radgranskades och behölls.
 - 8 rättningar sparades i Lokalise och lästes tillbaka.
