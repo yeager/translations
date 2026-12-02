@@ -281,6 +281,11 @@ GIMP har etablerade verktygs- och filtertermer; kontrollera sammanhanget och
 | Parental Controls | Föräldrakontroller | GNOME-appens namn. |
 | child user / child account | barnkonto | Föredras framför *barnanvändare*. |
 | non-administrator account | konto utan administratörsbehörighet | Tydligt i hjälptext. |
+| screen time | skärmtid | Om tid som ett konto använder datorn eller ett program. |
+| screen time limit | skärmtidsgräns | Begränsning av hur länge ett konto får använda datorn eller ett program. |
+| app filter | programfilter | Filter för program som ett användarkonto får köra. |
+| web filter | webbfilter | Filter för webbinnehåll. |
+| parental unlock (Malcontent) | föräldraautentisering | Förälderns autentisering som krävs för att visa eller ändra barnkontons inställningar. |
 | Control Center (legacy GNOME) | Kontrollcenter | Äldre appnamn; välj inte *Kontrollpanel* i GNOME-dokumentation. |
 | Application Suitability | Lämplighet för program | Etikett i föräldrakontrollernas gränssnitt. |
 | age rating / age suitability | åldersklassificering / åldersinställning | Välj efter om texten beskriver en klassificering eller användarens inställning. |
