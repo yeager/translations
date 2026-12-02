@@ -246,7 +246,15 @@ def review_links(review: dict[str, str] | None, expected_total: int | None = Non
     if review.get("status") == "Blockerad":
         note = escape(review.get("note", ""))
         date = escape(review.get("date", ""))
-        return f'<td data-sort="Blockerad" class="review-cell">Blockerad · {date}<br><small>{note}</small></td>'
+        if "path" not in review:
+            return f'<td data-sort="Blockerad" class="review-cell">Blockerad · {date}<br><small>{note}</small></td>'
+        base = review["path"] + "/"
+        links = " · ".join(
+            f'<a href="{escape(base + review[key])}">{escape(label)}</a>'
+            for key, label in (("original", "original"), ("reviewed", "granskad"), ("diff", "diff"), ("report", "rapport"))
+            if key in review
+        )
+        return f'<td data-sort="Blockerad" class="review-cell">Blockerad · {date}<br><small>{note}<br>{links}</small></td>'
     state = review_display_state(review, expected_total)
     note_text = display_note(review)
     if review.get("status") == "Klar och inskickad" and state != "Klar och inskickad":
@@ -407,7 +415,16 @@ def review_markdown(review: dict[str, str] | None, expected_total: int | None = 
     if review is None:
         return "Ej granskad"
     if review.get("status") == "Blockerad":
-        return f"Blockerad ({review.get('date', '')}): {review.get('note', '')}"
+        note = review.get("note", "")
+        if "path" not in review:
+            return f"Blockerad ({review.get('date', '')}): {note}"
+        base = review["path"] + "/"
+        links = ", ".join(
+            f"[{review.get('reviewed_label', label) if key == 'reviewed' else label}]({base + review[key]})"
+            for key, label in (("original", "original"), ("reviewed", "granskad"), ("diff", "diff"), ("report", "notering"))
+            if key in review
+        )
+        return f"Blockerad ({review.get('date', '')}): {note} {links}"
     state = review_display_state(review, expected_total)
     note = display_note(review)
     if review.get("status") == "Klar och inskickad" and state != "Klar och inskickad":
@@ -474,7 +491,8 @@ def split_catalogs(
     """Separate verified work, historical reviews, and catalogs needing work."""
     locally_complete = [
         item for item in catalogs
-        if (item["status"] == "Klar" or bool((find_review(reviews, item) or {}).get("verified_current_pot")))
+        if (find_review(reviews, item) or {}).get("status") != "Blockerad"
+        and (item["status"] == "Klar" or bool((find_review(reviews, item) or {}).get("verified_current_pot")))
         and review_is_complete(find_review(reviews, item), int(item["total"]))
     ]
     submitted = [
@@ -493,8 +511,10 @@ def split_catalogs(
         and review_change_count(find_review(reviews, item)) not in (None, 0)
     ]
     blocked = [
-        item for item in locally_complete
-        if find_review(reviews, item).get("status") == "Externt blockerad"
+        item for item in catalogs
+        if (review := find_review(reviews, item)) is not None
+        and review.get("status") in {"Blockerad", "Externt blockerad"}
+        and (review.get("status") == "Blockerad" or item in locally_complete)
     ]
     needs_verification = [
         item for item in catalogs
@@ -525,7 +545,7 @@ def markdown_rows(
     for item in catalogs:
         review = find_review(reviews, item)
         changes = review_change_count(review)
-        done = "X" if review_is_complete(review, int(item["total"])) else ""
+        done = "X" if review and review.get("status") != "Blockerad" and review_is_complete(review, int(item["total"])) else ""
         rows.append("| " + " | ".join((
             markdown_cell(item["kind"]), markdown_cell(item["category"]),
             f"[{markdown_cell(item['module'])}]({item['url']})", markdown_cell(item["branch"]),
@@ -564,12 +584,12 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
         "## Granskningsstatistik", "",
         f"- Kataloger med granskningspost: {len(reviewed)}", f"- Helt klara och inskickade: {len(submitted)}",
         f"- Helt klara utan ändringar: {len(unchanged)}", f"- Granskade och klara i inskickningskö: {len(queued)}",
-        f"- Kompletta men blockerade för inskickning: {len(blocked)}", f"- Kataloger med ändringar i granskningsarkivet: {changed_modules}",
+        f"- Kataloger blockerade eller arkiverade: {len(blocked)}", f"- Kataloger med ändringar i granskningsarkivet: {changed_modules}",
         f"- Tidigare granskade, aktuell POT-verifiering saknas: {len(needs_verification)}",
         f"- Ändrade PO-poster i granskningsarkivet: {changed_strings:,}",
         f"- Kataloger där lokal radgranskning återstår: {len(unreviewed)}",
         f"- Strängar totalt: {translated + fuzzy + untranslated:,}", "",
-        "Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstiden. När en senare inskickning har verifierats mot aktuell POT och sammanslagen PO används dess statistik för katalogen. Historiska gransknings- eller inskickningsnoteringar utan uttrycklig verifiering mot aktuell POT listas separat under **Aktuell POT-verifiering saknas**; de räknas inte som klara och får inget `X`. Kompletta filer som inte kan skickas in på grund av en extern spärr listas separat. **Klar lokalt** visar `X` endast när den aktuella katalogen har verifierats komplett och fuzzy-fri. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen.", "",
+        "Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstiden. När en senare inskickning har verifierats mot aktuell POT och sammanslagen PO används dess statistik för katalogen. Historiska gransknings- eller inskickningsnoteringar utan uttrycklig verifiering mot aktuell POT listas separat under **Aktuell POT-verifiering saknas**; de räknas inte som klara och får inget `X`. Arkiverade moduler och andra blockerade kataloger listas separat och räknas inte som lokalt granskningsarbete. **Klar lokalt** visar `X` endast när den aktuella katalogen har verifierats komplett och fuzzy-fri. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen.", "",
         f"## Helt klara och inskickade ({len(submitted)})", "",
         table_header,
         table_rule,
@@ -579,7 +599,7 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     lines.extend(markdown_rows(unchanged, reviews))
     lines.extend(("", f"## Granskade och klara — väntar på inskickning ({len(queued)})", "", table_header, table_rule))
     lines.extend(markdown_rows(queued, reviews))
-    lines.extend(("", f"## Helt klara men blockerade för inskickning ({len(blocked)})", "", table_header, table_rule))
+    lines.extend(("", f"## Blockerade eller arkiverade ({len(blocked)})", "", table_header, table_rule))
     lines.extend(markdown_rows(blocked, reviews))
     lines.extend(("", f"## Aktuell POT-verifiering saknas ({len(needs_verification)})", "", table_header, table_rule))
     lines.extend(markdown_rows(needs_verification, reviews))
@@ -619,7 +639,7 @@ def render(catalogs: list[dict[str, object]], fetched_at: str) -> str:
                 classes = "needs-verification"
             else:
                 classes = "needs-work" if item["status"] != "Klar" else "upstream-complete"
-            done = "X" if review_is_complete(review, int(item["total"])) else ""
+            done = "X" if review and review.get("status") != "Blockerad" and review_is_complete(review, int(item["total"])) else ""
             rows.append(
                 f'<tr class="{classes}">'
                 f'{cell(item["kind"], "type")}'
@@ -651,10 +671,10 @@ body{{font:15px system-ui,sans-serif;margin:1rem;color:#1f2937;background:#f8faf
 <h2>GNOME:s översättningsstatus</h2>
 <div class="cards"><div class="card"><b>{total}</b>kataloger totalt</div><div class="card"><b>{len(unreviewed)}</b>lokal radgranskning återstår</div><div class="card"><b>{len(needs_verification)}</b>äldre granskningar behöver POT-verifiering</div><div class="card"><b>{inventory_open}</b>öppna enligt hämtad GNOME-inventering</div><div class="card"><b>{verified_open}</b>öppna efter verifierade inskickningar</div><div class="card"><b>{untranslated:,}</b>oöversatta strängar efter verifierade inskickningar</div><div class="card"><b>{fuzzy:,}</b>fuzzy-strängar efter verifierade inskickningar</div></div>
 <h2>Granskningsstatistik</h2>
-<div class="cards review-cards"><div class="card"><b>{len(reviewed)}</b>kataloger med granskningspost</div><div class="card"><b>{len(submitted)}</b>klara och inskickade, aktuellt verifierade</div><div class="card"><b>{len(unchanged)}</b>klara utan ändringar</div><div class="card"><b>{len(queued)}</b>klara i inskickningskö</div><div class="card"><b>{len(blocked)}</b>kompletta men blockerade</div><div class="card"><b>{len(needs_verification)}</b>behöver aktuell POT-verifiering</div><div class="card"><b>{changed_modules} / {changed_strings:,}</b>kataloger / strängar ändrade i arkivet</div></div>
+<div class="cards review-cards"><div class="card"><b>{len(reviewed)}</b>kataloger med granskningspost</div><div class="card"><b>{len(submitted)}</b>klara och inskickade, aktuellt verifierade</div><div class="card"><b>{len(unchanged)}</b>klara utan ändringar</div><div class="card"><b>{len(queued)}</b>klara i inskickningskö</div><div class="card"><b>{len(blocked)}</b>blockerade eller arkiverade</div><div class="card"><b>{len(needs_verification)}</b>behöver aktuell POT-verifiering</div><div class="card"><b>{changed_modules} / {changed_strings:,}</b>kataloger / strängar ändrade i arkivet</div></div>
 <p class="legend">Strängstatus efter verifierade inskickningar: {translated:,} översatta · {fuzzy:,} fuzzy · {untranslated:,} oöversatta · {translated + fuzzy + untranslated:,} totalt.</p>
-<div class="filters"><label>Sök i alla kolumner<br><input id="filter" placeholder="Exempel: Settings, 51, dokumentation"></label><label>Filtrera efter status<br><select id="status-filter"><option value="all">Alla statusar</option><option value="submitted">Helt klara och inskickade</option><option value="unchanged">Helt klara utan ändringar</option><option value="queued">Granskade och klara, väntar på inskickning</option><option value="blocked">Kompletta men blockerade</option><option value="needs-verification">Aktuell POT-verifiering saknas</option><option value="needs-work">Lokal radgranskning återstår</option></select></label></div><p id="filtered-count" class="legend" aria-live="polite">Visar {total} av {total} kataloger</p>
-<p class="legend">Helt klara och inskickade kataloger visas med grön bakgrund (<code>#00FF00</code>), färdiga utan ändringar med blå, färdiggranskade kataloger som väntar på inskickning med gul, saknad aktuell POT-verifiering med lila och externt blockerade kompletta kataloger med ljusblå bakgrund. Kolumnerna GNOME-status och statistik visar dagens inventering och verifierade sammanslagna inskickningar. Kolumnen Lokal granskning visar granskningspostens ålder och verifieringsläge. Ett äldre inskickat resultat utan aktuell POT-verifiering får inget `X` och listas separat. Klicka på en kolumnrubrik för sortering inom respektive avsnitt.</p>
+<div class="filters"><label>Sök i alla kolumner<br><input id="filter" placeholder="Exempel: Settings, 51, dokumentation"></label><label>Filtrera efter status<br><select id="status-filter"><option value="all">Alla statusar</option><option value="submitted">Helt klara och inskickade</option><option value="unchanged">Helt klara utan ändringar</option><option value="queued">Granskade och klara, väntar på inskickning</option><option value="blocked">Blockerade eller arkiverade</option><option value="needs-verification">Aktuell POT-verifiering saknas</option><option value="needs-work">Lokal radgranskning återstår</option></select></label></div><p id="filtered-count" class="legend" aria-live="polite">Visar {total} av {total} kataloger</p>
+<p class="legend">Helt klara och inskickade kataloger visas med grön bakgrund (<code>#00FF00</code>), färdiga utan ändringar med blå, färdiggranskade kataloger som väntar på inskickning med gul, saknad aktuell POT-verifiering med lila och blockerade eller arkiverade kataloger med ljusblå bakgrund. Kolumnerna GNOME-status och statistik visar dagens inventering och verifierade sammanslagna inskickningar. Kolumnen Lokal granskning visar granskningspostens ålder och verifieringsläge. Ett äldre inskickat resultat utan aktuell POT-verifiering får inget `X` och listas separat. Klicka på en kolumnrubrik för sortering inom respektive avsnitt.</p>
 <h2 data-status="submitted">Helt klara och inskickade ({len(submitted)})</h2>
 <div class="table-wrap"><table class="inventory" data-status="submitted"><thead><tr>
 <th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>GNOME-status / statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning</th>
@@ -667,7 +687,7 @@ body{{font:15px system-ui,sans-serif;margin:1rem;color:#1f2937;background:#f8faf
 <div class="table-wrap"><table class="inventory" data-status="queued"><thead><tr>
 <th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>GNOME-status / statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning / köstatus</th>
 </tr></thead><tbody>{html_rows(queued)}</tbody></table></div>
-<h2 data-status="blocked">Helt klara men blockerade för inskickning ({len(blocked)})</h2>
+<h2 data-status="blocked">Blockerade eller arkiverade ({len(blocked)})</h2>
 <div class="table-wrap"><table class="inventory" data-status="blocked"><thead><tr>
 <th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>GNOME-status / statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning / blockerare</th>
 </tr></thead><tbody>{html_rows(blocked)}</tbody></table></div>
