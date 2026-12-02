@@ -13,6 +13,10 @@ Uppdaterad 2026-12-02. Mot aktuell Home Assistant Core `dev` `868dc22499588e431c
 
 Tre ViCare-burner-stop-kategorier behöver exakt felkodsmappning från Viessmann: `temperature_monitor_ionization_comparison`, `safety_shutdown_error_shutdown` och `ionization_alignment`. Texterna är sparade med tydligt dokumenterad osäkerhet i rapporten för de 18 kompletteringarna. Hue `unload_failed` och iCloud `last_wiped` verifierades mot aktuell källa och behölls; Huawei LTE är API-avstämd och synkad; Russound RIO:s felaktiga `Ljudstyrka` korrigerades till `Loudness` och lästes tillbaka. Äldre UniFi Protect-källvägar saknas i aktuell Core och ligger utanför aktiv täckning. Två uppströmsluckor återstår i Core-strängkällan trots aktiv kod: Alexa Devices saknar fem binärsensorsträngar och Z-Wave JS saknar `signal_strength`. MQTT-beskrivningen har ett grammatikfel i engelska källan; Miele har `Tart flambè` samt två kodnycklar med `hazlenut`-stavning. Dessa är Core-källuppföljningar, inte saknade svenska Lokalise-översättningar. Se [uppföljningsrapport](Lokalise/2026-12-02-watchlist-follow-up.md).
 
+## Rapporterade källfel
+
+Fem verifierade Core-källfel rapporterades och lästes tillbaka som öppna issues: [Alexa Devices #195986](https://github.com/home-assistant/core/issues/195986), [Z-Wave JS #195987](https://github.com/home-assistant/core/issues/195987), [MQTT #195988](https://github.com/home-assistant/core/issues/195988), [Miele – synligt namn #195989](https://github.com/home-assistant/core/issues/195989) och [Miele – program-ID-sensorvärden #195990](https://github.com/home-assistant/core/issues/195990). Kvitto: [`2026-12-02-core-source-issues.json`](2026-12-02-core-source-issues.json).
+
 ## TMX och verktyg
 
 Kanonisk HA Core-TMX ligger direkt i roten av `yeager/swedish-tm` och speglas i `yeager/translations/Home-Assistant/`. Validering passerade: **67 595 enheter** (66 416 Lokalise-ID, 1 178 historiska source-key-ID och 1 lokal osparad proposition), SHA-256 `505172c27de4615cad32220739057262d9f43f452bf92908006a1f030e80483a`. Kopiorna är identiska. Svlang skrivregler och svengelska kontroller passerade för de retroaktiva tilläggen; Hunspell godkände orden.

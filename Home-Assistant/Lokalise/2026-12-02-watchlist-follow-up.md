@@ -51,3 +51,16 @@ Källrevision för samtliga kontroller nedan: `868dc22499588e431ccde2abd2a56cd4a
 - **Källtextfel som inte är svenska översättningsfel:** MQTT-källan `component::mqtt::services::publish::fields::message_expiry_interval::description` innehåller fortfarande grammatiken `is not a valid as a preset mode`. Mieles aktiva källor visar `Tart flambè` i stället för den franska maträttsformen `Tarte flambée`; två Miele-kodnycklar stavar dessutom `hazelnut` som `hazlenut` även om visad engelsk text är rättstavad. Dessa bör rättas i Core-källan; svenska målrader kräver ingen ändring på grund av dessa noter.
 
 Källstöd: aktuella filer i [Home Assistant Core](https://github.com/home-assistant/core/tree/868dc22499588e431ccde2abd2a56cd4ae1086f8/homeassistant/components); exakt grupp och API-readback för den aktiva containerbeskrivningen finns i `2026-12-02-follow-up-audit.json`. De två källkodsluckorna och Miele/MQTT-källfelen är redovisade som kvarstående upstream-arbete, inte som saknade Lokalise-översättningar i den aktiva källinventeringen.
+
+
+## Rapporterade fel i Home Assistant Core
+
+Efter kontroll av aktuella `dev`-filer och sökning efter dubbletter öppnades följande issues 2026-12-02:
+
+- [#195986 – Alexa Devices: källsträngar för fem deklarerade binärsensorer](https://github.com/home-assistant/core/issues/195986).
+- [#195987 – Z-Wave JS: saknad källsträng för signalstyrkesensorn](https://github.com/home-assistant/core/issues/195987).
+- [#195988 – MQTT: grammatikfel i valideringstext](https://github.com/home-assistant/core/issues/195988).
+- [#195989 – Miele: felstavad källtext för Tarte flambée](https://github.com/home-assistant/core/issues/195989).
+- [#195990 – Miele: kompatibilitetskänsliga `hazlenut`-stavningar i sensorvärdena för program-ID 502/503](https://github.com/home-assistant/core/issues/195990).
+
+Alla fem issues returnerades som öppna efter skapandet. De två Miele-program-ID:na är separata från de korrekt stavade synliga etiketter; rapporten ber om en kompatibilitetssäker bedömning innan eventuella namn ändras. Issue-kvitton finns i [`2026-12-02-core-source-issues.json`](2026-12-02-core-source-issues.json).
