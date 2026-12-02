@@ -62,5 +62,6 @@ Efter kontroll av aktuella `dev`-filer och sökning efter dubbletter öppnades f
 - [#195988 – MQTT: grammatikfel i valideringstext](https://github.com/home-assistant/core/issues/195988).
 - [#195989 – Miele: felstavad källtext för Tarte flambée](https://github.com/home-assistant/core/issues/195989).
 - [#195990 – Miele: kompatibilitetskänsliga `hazlenut`-stavningar i sensorvärdena för program-ID 502/503](https://github.com/home-assistant/core/issues/195990).
+- [#195993 – ViCare: klargör de tre burner-stop-diagnoskategoriernas betydelse](https://github.com/home-assistant/core/issues/195993).
 
-Alla fem issues returnerades som öppna efter skapandet. De två Miele-program-ID:na är separata från de korrekt stavade synliga etiketter; rapporten ber om en kompatibilitetssäker bedömning innan eventuella namn ändras. Issue-kvitton finns i [`2026-12-02-core-source-issues.json`](2026-12-02-core-source-issues.json).
+Alla sex issues returnerades som öppna efter skapandet. De två Miele-program-ID:na är separata från de korrekt stavade synliga etiketter; ViCare-frågan dokumenterar de tre osäkra källbetydelserna; rapporten ber om en kompatibilitetssäker bedömning innan eventuella namn ändras. Issue-kvitton finns i [`2026-12-02-core-source-issues.json`](2026-12-02-core-source-issues.json).
