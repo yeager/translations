@@ -25,4 +25,4 @@ Samtliga 670 aktiva strängar har granskats rad för rad mot den aktuella POT-fi
 - Platshållare, markup, URL:er, radbrytningar och acceleratorantal jämförda: inga avvikelser. Inga nordiska bokstäver används som acceleratorer.
 - Hunspell-SV: okända tokens granskade; rimliga spel-, teknik- och sammansättningsundantag dokumenteras i `hunspell-exceptions.md`.
 
-Ingen uppladdning eller inskickning till GNOME har gjorts.
+Uppladdad till Damned Lies 2026-12-02 med kommentaren ”Granskad och klar” (åtgärd 1583169). Aktivitetssidan visar 670/0/0; den sammanslagna PO-filen matchar den granskade filen exakt.
