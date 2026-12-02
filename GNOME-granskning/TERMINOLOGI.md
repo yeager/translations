@@ -468,6 +468,16 @@ argumentet betyder i just det programmet.
 | Engelska | Rekommenderad svenska | Anmärkning |
 |---|---|---|
 | chess engine | schackmotor | |
+| chess game / game (in chess) | schackparti / parti | Använd *parti* om en pågående eller avslutad match. |
+| resign | ge upp | Schackpartiet avslutas genom att spelaren ger upp. |
+| draw (chess) | remi | I uttryck som *begära remi* och *partiet är remi*. |
+| check / checkmate | schack / schackmatt | *Stå i schack*, *sätta schackmatt*. |
+| pawn / rook / knight / bishop | bonde / torn / springare / löpare | Svenska namn på schackpjäser. |
+| queen / king | dam / kung | Svenska namn på schackpjäser. |
+| castling kingside / queenside | kort rockad / lång rockad | |
+| algebraic notation | algebraisk notation | Flyttformat för schackdrag. |
+| figurine notation | figurnotation | Notation där pjäser visas med symboler. |
+| en passant | en passant | Schackterm; skrivs oförändrad. |
 | chessboard | schackbräde | |
 | chess piece | schackpjäs | |
 | move hints | dragtips | Hjälpfunktion som visar möjliga drag. |
