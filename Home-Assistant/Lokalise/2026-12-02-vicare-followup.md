@@ -1,0 +1,35 @@
+# ViCare: uppföljning av tre kategorinamn
+
+Kontrollerad 2026-12-02 mot Home Assistant Core `dev` (`868dc22499588e431ccde2abd2a56cd4ae1086f8`), Lokalise-radrapporten `2026-12-02-untranslated-missing-swedish-42/report.md`, integrationens `strings.json`, `sensor.py`, testdata samt sökbara Viessmann-dokument.
+
+## Resultat per fullständig nyckel
+
+### `component::vicare::entity::sensor::burner_stops_temperature_monitor_ionization_comparison::name`
+
+- Källa: `Burner stops by ionization comparison`
+- Sparad svenska: `Brännarstopp vid jämförelse mellan temperatursensor och jonisering`
+- Källkod: räknaren läses som `getBurnerStopsAll("temperatureMonitorIonizationComparison")`; testfixturen innehåller separata `AllStops`- och `LastStops`-räknare.
+- Bedömning: API-identifikatorn stödjer en direkt översättning, men tillgängliga Viessmann-dokument beskriver inte vad jämförelsen faktiskt avser. Det går därför inte att belägga att temperatursensor uttryckligen ingår i just denna felkategori. Behåll nuvarande formulering som provisorisk och markera kategoriinnebörden osäker.
+
+### `component::vicare::entity::sensor::burner_stops_safety_shutdown_error_shutdown::name`
+
+- Källa: `Burner stops by error shutdown`
+- Sparad svenska: `Brännarstopp vid felutlöst avstängning`
+- Källkod: räknaren läses som `getBurnerStopsAll("safetyShutdownErrorShutdown")`; testfixturen har en egen räknare skild från `safetyShutdown`.
+- Bedömning: separat API-kategori bekräftad, men ingen leverantörskälla hittades som förklarar skillnaden mot `safetyShutdown`. Behåll provisorisk översättning; exakt felkodstolkning är osäker.
+
+### `component::vicare::entity::sensor::burner_stops_ionization_alignment::name`
+
+- Källa: `Burner stops by ionization alignment`
+- Sparad svenska: `Brännarstopp vid joniseringsjustering`
+- Källkod: räknaren läses som `getBurnerStopsAll("ionizationAlignment")`; testfixturen har dess AllStops/LastStops-värden.
+- Bedömning: Viessmanns servicematerial bekräftar att joniseringselektrodens läge/gap justeras, men kopplar inte den proceduren till ViCare-kategorin. `Joniseringsjustering` är språkligt rimligt men kategoritolkningen är fortfarande osäker.
+
+## Kontroll som utfördes
+
+- Jämförde respektive `strings.json`-källrad med fullständig nyckel och integrationskod.
+- Kontrollerade ViCare-testfixturen för exakta API-fältnamn; detta bekräftar att räknarna finns separat, inte deras fysikaliska/felkodsmässiga innebörd.
+- Sökning efter exakta API-fältnamn gav ingen indexerad Viessmann-källa. Officiellt Viessmann-material beskriver joniseringselektrod och säkerhetstid i andra sammanhang, men ingen entydig mappning till dessa tre kategorier.
+- Ingen svensk text ändrades i denna uppföljning; Lokalise- och TMX-värdena står kvar oförändrade. Följ upp om ViCare API-dokumentation eller en leverantörsförklaring ger exakta definitioner.
+
+Källkod: `homeassistant/components/vicare/strings.json`, `sensor.py`, `tests/components/vicare/test_sensor.py` i ovan angiven revision. Exempel på officiellt referensmaterial om elektroder (inte en mappning av kategorierna): [Viessmann installation and service instructions](https://viessmanndirect.co.uk/files/627e9ed8-30af-4791-9ce9-1d38070423bf/B1HG%20Installation%20and%20service%20instructions.pdf).
