@@ -1,6 +1,6 @@
 # Home Assistant Core Lokalise – aktuell status
 
-Uppdaterad 2026-12-02. Se [aktuell granskningsstatus](CURRENT-STATUS-2026-12-02.md) och [täckningsaudit](2026-12-02-review-coverage-latest-dev.json). **68 771/68 771** aktuella Core-nycklar har granskningsspår; 18 tomma mål kompletterades och sparades i Lokalise. Kanonisk TMX validerar med 67 595 enheter, SHA-256 `3ebc63298c3c5ab87d22768644bd3938f9485a220e7b665d2b52fb7ca1fde734`. Huawei LTE-posten är färsk API-avstämd och synkad till TMX; tre ViCare-kategorier kvarstår som dokumenterade semantiska uppföljningar.
+Uppdaterad 2026-12-02. Se [aktuell granskningsstatus](CURRENT-STATUS-2026-12-02.md) och [täckningsaudit](2026-12-02-review-coverage-latest-dev.json). **68 771/68 771** aktuella Core-nycklar har granskningsspår; 18 tomma mål kompletterades och sparades i Lokalise. Kanonisk TMX validerar med 67 595 enheter, SHA-256 `505172c27de4615cad32220739057262d9f43f452bf92908006a1f030e80483a`. Huawei LTE-posten är färsk API-avstämd och synkad till TMX; Russound RIO korrigerades och API-lästes tillbaka. Tre ViCare-kategorier kvarstår semantiskt osäkra. Alexa Devices saknar fem aktiva strängkällor, Z-Wave JS saknar `signal_strength` i strängkällan; MQTT och Miele har fel i engelsk Core-källtext. Dessa är uppströmsuppföljningar, inte svenska mål som saknas i Lokalise. UniFi Protect-noteringarna är historiska och saknar aktuell Core-källväg.
 
 ---
 
