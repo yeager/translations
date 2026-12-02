@@ -15,7 +15,7 @@ Lokalise nekar ändring av `is_reviewed`/verifieringsstatus med aktuell token (4
 
 ## Täckning och nästa steg
 
-Strikt täckningskontroll mot Core `00db2678f915838201aa13d5d2df879b032e4dbb` visar **64 355 av 68 753** nycklar med dokumenterat radgranskningsspår och **4 398 utan spår**. Detta mäter granskning, inte tomma mål. Batch 0359 är nästa: första nyckeln är `component::input_text::entity_component::_::state_attributes::mode::state::text`. Aktuell kandidatlistefil och täckning är uppdaterade; kontrollera aktuell källtext, live-Lokalise och referenser före varje beslut. Granskningen är inte klar.
+Strikt täckningskontroll mot Core `00db2678f915838201aa13d5d2df879b032e4dbb` visar **64 475 av 68 753** nycklar med dokumenterat radgranskningsspår och **4 278 utan spår**. Detta mäter granskning, inte tomma mål. Batch 0360 är nästa: första nyckeln är `component::kaco_modbus::config::step::reconfigure::data_description::host`. Aktuell kandidatlistefil och täckning är uppdaterade; kontrollera aktuell källtext, live-Lokalise och referenser före varje beslut. Granskningen är inte klar.
 
 ## Kvarstående uppföljningar
 
