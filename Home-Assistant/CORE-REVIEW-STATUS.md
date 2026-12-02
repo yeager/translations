@@ -4,7 +4,7 @@ Uppdaterad 2026-12-02 mot Home Assistant Core `dev` `868dc22499588e431ccde2abd2a
 
 De sista rapporterade granskningsomgångarna omfattade batch 0361–0364. 18 aktuella Core-nycklar som saknade svensk text har nu kompletterats, sparats och API-lästs tillbaka. Fullständig avstämning av tomma mål, äldre källfrånvarande poster och osäkra formuleringar: [Lokalise/2026-12-02-untranslated-missing-swedish-42/report.md](Lokalise/2026-12-02-untranslated-missing-swedish-42/report.md).
 
-TMX validerar med 67 595 enheter och är identisk i roten av `yeager/swedish-tm` samt under `Home-Assistant/` i `yeager/translations`. Inga aktiva Core-nycklar saknar svenska enligt den aktuella Lokalise API-kontrollen. Tre ViCare-kategorier har ännu ingen verifierad leverantörsmappning; de är dokumenterade som öppna semantiska uppföljningar.
+TMX validerar med 67 595 enheter, SHA-256 `3ebc63298c3c5ab87d22768644bd3938f9485a220e7b665d2b52fb7ca1fde734`, och är identisk i roten av `yeager/swedish-tm` samt under `Home-Assistant/` i `yeager/translations`. Inga aktiva Core-nycklar saknar svenska enligt den aktuella Lokalise API-kontrollen. Tre ViCare-kategorier har ännu ingen verifierad leverantörsmappning; de är dokumenterade som öppna semantiska uppföljningar. Huawei LTE kontrollerades på nytt mot aktuell kod och färsk Lokalise-GET; TMX synkad. [Huawei-uppföljning](Lokalise/2026-12-02-watchlist-follow-up.md).
 
 ## Historiska batchanteckningar
 

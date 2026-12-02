@@ -1,6 +1,6 @@
 # Home Assistant Core Lokalise – aktuell status
 
-Uppdaterad 2026-12-02. Se [aktuell granskningsstatus](CURRENT-STATUS-2026-12-02.md) och [täckningsaudit](2026-12-02-review-coverage-latest-dev.json). **68 771/68 771** aktuella Core-nycklar har granskningsspår; 18 tomma mål kompletterades och sparades i Lokalise. Kanonisk TMX validerar med 67 594 enheter.
+Uppdaterad 2026-12-02. Se [aktuell granskningsstatus](CURRENT-STATUS-2026-12-02.md) och [täckningsaudit](2026-12-02-review-coverage-latest-dev.json). **68 771/68 771** aktuella Core-nycklar har granskningsspår; 18 tomma mål kompletterades och sparades i Lokalise. Kanonisk TMX validerar med 67 595 enheter, SHA-256 `3ebc63298c3c5ab87d22768644bd3938f9485a220e7b665d2b52fb7ca1fde734`. Huawei LTE-posten är färsk API-avstämd och synkad till TMX; tre ViCare-kategorier kvarstår som dokumenterade semantiska uppföljningar.
 
 ---
 

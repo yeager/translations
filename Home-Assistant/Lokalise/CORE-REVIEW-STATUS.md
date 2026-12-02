@@ -4,9 +4,9 @@ Uppdaterad 2026-12-02 mot Core `dev` `868dc22499588e431ccde2abd2a56cd4ae1086f8`:
 
 Senaste komplettering: 18 aktiva tomma svenska mål sparade och API-lästa tillbaka; full nyckelrapport [2026-12-02-untranslated-missing-swedish-42/report.md](2026-12-02-untranslated-missing-swedish-42/report.md). Efter retroaktiv statusavstämning har inga aktiva Core-nycklar `is_unverified=true`. Kvarvarande 16 sådana poster saknar aktiv Core-källa (13 key-ID:n utan key-detaljer, 3 arkiverade Tesla-rader). Alla 33 liveposter i `filter_untranslated=1` saknas också i aktuell Core-källa.
 
-TMX i `yeager/swedish-tm`-roten och `yeager/translations/Home-Assistant/` är identiska, validerade med 67 594 enheter och SHA-256 `a8745b3d52042715af260f6139420db11401e48413ddda1fa2000c0674f9d4cb`. En lokal osparad LaMetric-proposition är fortsatt tydligt skild från Lokalise-sparade värden.
+TMX i `yeager/swedish-tm`-roten och `yeager/translations/Home-Assistant/` är identiska, validerade med 67 595 enheter och SHA-256 `3ebc63298c3c5ab87d22768644bd3938f9485a220e7b665d2b52fb7ca1fde734`. En lokal osparad LaMetric-proposition är fortsatt tydligt skild från Lokalise-sparade värden.
 
-Öppna semantiska uppföljningar: tre ViCare-kategorier kräver leverantörens exakta felkodsmappning; bevakningsnoter för Hue, iCloud och Huawei LTE finns kvar enligt rapporterna. Äldre Lokalise-reviewhindret är inte längre aktuellt för flaggan `is_unverified`: den retroaktiva flaggändringen fungerade.
+Öppna semantiska uppföljningar: tre ViCare-kategorier kräver fortfarande leverantörens exakta felkodsmappning. Hue `unload_failed` och iCloud `last_wiped` har återkontrollerats mot aktuell källa och deras sparade texter behålls. Huawei LTE `serial_number_not_found_unauthenticated` har färsk Lokalise-GET-avstämning; TMX uppdaterades. Se [Huawei-uppföljning](2026-12-02-watchlist-follow-up.md). Äldre Lokalise-reviewhindret är inte längre aktuellt för flaggan `is_unverified`: den retroaktiva flaggändringen fungerade.
 
 ---
 
