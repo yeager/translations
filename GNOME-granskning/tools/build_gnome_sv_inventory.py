@@ -372,27 +372,7 @@ def review_is_complete(review: dict[str, str] | None, expected_total: int | None
 
 
 def display_status(item: dict[str, object], review: dict[str, str] | None) -> str:
-    """Reconcile stale upstream counts with a verified, complete local submission."""
-    if review is None:
-        return str(item["status"])
-    complete = review_is_complete(review, int(item["total"]))
-    if review.get("status") in {
-        "Klar lokalt", "Klar och inskickad", "Klar utan ändringar", "Externt blockerad"
-    } and not complete:
-        if review.get("status") == "Klar och inskickad":
-            return "Tidigare inskickad · aktuell POT ej verifierad"
-        return "Granskningsfilen behöver verifieras mot aktuell POT"
-    if item["status"] != "Behöver arbete" or not complete:
-        return str(item["status"])
-    state = review.get("status")
-    if state == "Externt blockerad":
-        return "Komplett lokalt · inskickning blockerad"
-    if state == "Klar och inskickad":
-        return "Inskickad · GNOME-statistiken visar ännu öppna poster"
-    if state == "Klar utan ändringar":
-        return "Klar utan ändringar · GNOME-statistiken visar öppna poster"
-    if state == "Klar lokalt":
-        return "Klar lokalt · GNOME-statistiken visar öppna poster"
+    """Show GNOME's current source-of-truth status, separate from local review."""
     return str(item["status"])
 
 
@@ -569,7 +549,7 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     changed_modules = sum(count is not None and count > 0 for count in change_counts)
     changed_strings = sum(count or 0 for count in change_counts)
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    table_header = "| Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | Status / GNOME-statistik | Klar lokalt | Ändringar | Lokal granskning |"
+    table_header = "| Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |"
     table_rule = "|---|---|---|---|---:|---:|---:|---|:---:|---:|---|"
     lines = [
         "# GNOME – svensk översättningsinventering", "",
@@ -582,12 +562,12 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
         f"- Fuzzy-strängar efter verifierade inskickningar: {fuzzy:,}",
         f"- Oöversatta strängar efter verifierade inskickningar: {untranslated:,}", "",
         "## Granskningsstatistik", "",
-        f"- Granskade kataloger: {len(reviewed)}", f"- Helt klara och inskickade: {len(submitted)}",
+        f"- Kataloger med granskningspost: {len(reviewed)}", f"- Helt klara och inskickade: {len(submitted)}",
         f"- Helt klara utan ändringar: {len(unchanged)}", f"- Granskade och klara i inskickningskö: {len(queued)}",
-        f"- Kompletta men blockerade för inskickning: {len(blocked)}", f"- Granskade kataloger med ändringar: {changed_modules}",
+        f"- Kompletta men blockerade för inskickning: {len(blocked)}", f"- Kataloger med ändringar i granskningsarkivet: {changed_modules}",
         f"- Tidigare granskade, aktuell POT-verifiering saknas: {len(needs_verification)}",
-        f"- Ändrade strängar i aktuella kataloggranskningar: {changed_strings:,}",
-        f"- Kataloger som behöver arbete lokalt: {len(unreviewed)}",
+        f"- Ändrade PO-poster i granskningsarkivet: {changed_strings:,}",
+        f"- Kataloger där lokal radgranskning återstår: {len(unreviewed)}",
         f"- Strängar totalt: {translated + fuzzy + untranslated:,}", "",
         "Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstiden. När en senare inskickning har verifierats mot aktuell POT och sammanslagen PO används dess statistik för katalogen. Historiska gransknings- eller inskickningsnoteringar utan uttrycklig verifiering mot aktuell POT listas separat under **Aktuell POT-verifiering saknas**; de räknas inte som klara och får inget `X`. Kompletta filer som inte kan skickas in på grund av en extern spärr listas separat. **Klar lokalt** visar `X` endast när den aktuella katalogen har verifierats komplett och fuzzy-fri. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen.", "",
         f"## Helt klara och inskickade ({len(submitted)})", "",
@@ -603,7 +583,7 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     lines.extend(markdown_rows(blocked, reviews))
     lines.extend(("", f"## Aktuell POT-verifiering saknas ({len(needs_verification)})", "", table_header, table_rule))
     lines.extend(markdown_rows(needs_verification, reviews))
-    lines.extend(("", f"## Behöver arbete ({len(unreviewed)})", "", table_header, table_rule))
+    lines.extend(("", f"## Lokal radgranskning återstår ({len(unreviewed)})", "", table_header, table_rule))
     lines.extend(markdown_rows(unreviewed, reviews))
     return "\n".join(lines) + "\n"
 
@@ -669,35 +649,35 @@ body{{font:15px system-ui,sans-serif;margin:1rem;color:#1f2937;background:#f8faf
 <p class="meta">Källa: <a href="{BASE}/languages/sv/">GNOME Damned Lies, svenska</a>. Inventering hämtad {format_timestamp(fetched_at)}; rapport uppdaterad {generated}. Endast grenarna <code>main</code>, <code>master</code> och <code>gnome-51</code> ingår.</p>
 <p class="meta">Terminologistöd: <a href="TERMINOLOGI.md">Svenska GNOME-termer</a>.</p>
 <h2>GNOME:s översättningsstatus</h2>
-<div class="cards"><div class="card"><b>{total}</b>kataloger totalt</div><div class="card"><b>{len(unreviewed)}</b>behöver arbete lokalt</div><div class="card"><b>{inventory_open}</b>öppna i hämtad GNOME-inventering</div><div class="card"><b>{verified_open}</b>öppna efter verifierade inskickningar</div><div class="card"><b>{untranslated:,}</b>oöversatta strängar efter verifierade inskickningar</div><div class="card"><b>{fuzzy:,}</b>fuzzy-strängar efter verifierade inskickningar</div></div>
+<div class="cards"><div class="card"><b>{total}</b>kataloger totalt</div><div class="card"><b>{len(unreviewed)}</b>lokal radgranskning återstår</div><div class="card"><b>{len(needs_verification)}</b>äldre granskningar behöver POT-verifiering</div><div class="card"><b>{inventory_open}</b>öppna enligt hämtad GNOME-inventering</div><div class="card"><b>{verified_open}</b>öppna efter verifierade inskickningar</div><div class="card"><b>{untranslated:,}</b>oöversatta strängar efter verifierade inskickningar</div><div class="card"><b>{fuzzy:,}</b>fuzzy-strängar efter verifierade inskickningar</div></div>
 <h2>Granskningsstatistik</h2>
-<div class="cards review-cards"><div class="card"><b>{len(reviewed)}</b>granskade kataloger</div><div class="card"><b>{len(submitted)}</b>klara och inskickade</div><div class="card"><b>{len(unchanged)}</b>klara utan ändringar</div><div class="card"><b>{len(queued)}</b>klara i inskickningskö</div><div class="card"><b>{len(blocked)}</b>kompletta men blockerade</div><div class="card"><b>{len(needs_verification)}</b>behöver aktuell POT-verifiering</div><div class="card"><b>{changed_modules} / {changed_strings:,}</b>moduler / strängar ändrade</div></div>
+<div class="cards review-cards"><div class="card"><b>{len(reviewed)}</b>kataloger med granskningspost</div><div class="card"><b>{len(submitted)}</b>klara och inskickade, aktuellt verifierade</div><div class="card"><b>{len(unchanged)}</b>klara utan ändringar</div><div class="card"><b>{len(queued)}</b>klara i inskickningskö</div><div class="card"><b>{len(blocked)}</b>kompletta men blockerade</div><div class="card"><b>{len(needs_verification)}</b>behöver aktuell POT-verifiering</div><div class="card"><b>{changed_modules} / {changed_strings:,}</b>kataloger / strängar ändrade i arkivet</div></div>
 <p class="legend">Strängstatus efter verifierade inskickningar: {translated:,} översatta · {fuzzy:,} fuzzy · {untranslated:,} oöversatta · {translated + fuzzy + untranslated:,} totalt.</p>
-<div class="filters"><label>Sök i alla kolumner<br><input id="filter" placeholder="Exempel: Settings, 51, dokumentation"></label><label>Filtrera efter status<br><select id="status-filter"><option value="all">Alla statusar</option><option value="submitted">Helt klara och inskickade</option><option value="unchanged">Helt klara utan ändringar</option><option value="queued">Granskade och klara, väntar på inskickning</option><option value="blocked">Kompletta men blockerade</option><option value="needs-verification">Aktuell POT-verifiering saknas</option><option value="needs-work">Behöver arbete</option></select></label></div><p id="filtered-count" class="legend" aria-live="polite">Visar {total} av {total} kataloger</p>
-<p class="legend">Helt klara och inskickade kataloger visas med grön bakgrund (<code>#00FF00</code>), färdiga utan ändringar med blå, färdiggranskade kataloger som väntar på inskickning med gul, saknad aktuell POT-verifiering med lila och externt blockerade kompletta kataloger med ljusblå bakgrund. Statuskolumnen skiljer lokal inskickning från GNOME-statistiken. Ett äldre inskickat resultat utan aktuell POT-verifiering får inget `X` och listas separat. Klicka på en kolumnrubrik för sortering inom respektive avsnitt.</p>
+<div class="filters"><label>Sök i alla kolumner<br><input id="filter" placeholder="Exempel: Settings, 51, dokumentation"></label><label>Filtrera efter status<br><select id="status-filter"><option value="all">Alla statusar</option><option value="submitted">Helt klara och inskickade</option><option value="unchanged">Helt klara utan ändringar</option><option value="queued">Granskade och klara, väntar på inskickning</option><option value="blocked">Kompletta men blockerade</option><option value="needs-verification">Aktuell POT-verifiering saknas</option><option value="needs-work">Lokal radgranskning återstår</option></select></label></div><p id="filtered-count" class="legend" aria-live="polite">Visar {total} av {total} kataloger</p>
+<p class="legend">Helt klara och inskickade kataloger visas med grön bakgrund (<code>#00FF00</code>), färdiga utan ändringar med blå, färdiggranskade kataloger som väntar på inskickning med gul, saknad aktuell POT-verifiering med lila och externt blockerade kompletta kataloger med ljusblå bakgrund. Kolumnerna GNOME-status och statistik visar dagens inventering och verifierade sammanslagna inskickningar. Kolumnen Lokal granskning visar granskningspostens ålder och verifieringsläge. Ett äldre inskickat resultat utan aktuell POT-verifiering får inget `X` och listas separat. Klicka på en kolumnrubrik för sortering inom respektive avsnitt.</p>
 <h2 data-status="submitted">Helt klara och inskickade ({len(submitted)})</h2>
 <div class="table-wrap"><table class="inventory" data-status="submitted"><thead><tr>
-<th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>Status / GNOME-statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning</th>
+<th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>GNOME-status / statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning</th>
 </tr></thead><tbody>{html_rows(submitted)}</tbody></table></div>
 <h2 data-status="unchanged">Helt klara men utan ändringar ({len(unchanged)})</h2>
 <div class="table-wrap"><table class="inventory" data-status="unchanged"><thead><tr>
-<th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>Status / GNOME-statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning</th>
+<th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>GNOME-status / statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning</th>
 </tr></thead><tbody>{html_rows(unchanged)}</tbody></table></div>
 <h2 data-status="queued">Granskade och klara — väntar på inskickning ({len(queued)})</h2>
 <div class="table-wrap"><table class="inventory" data-status="queued"><thead><tr>
-<th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>Status / GNOME-statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning / köstatus</th>
+<th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>GNOME-status / statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning / köstatus</th>
 </tr></thead><tbody>{html_rows(queued)}</tbody></table></div>
 <h2 data-status="blocked">Helt klara men blockerade för inskickning ({len(blocked)})</h2>
 <div class="table-wrap"><table class="inventory" data-status="blocked"><thead><tr>
-<th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>Status / GNOME-statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning / blockerare</th>
+<th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>GNOME-status / statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning / blockerare</th>
 </tr></thead><tbody>{html_rows(blocked)}</tbody></table></div>
 <h2 data-status="needs-verification">Aktuell POT-verifiering saknas ({len(needs_verification)})</h2>
 <div class="table-wrap"><table class="inventory" data-status="needs-verification"><thead><tr>
-<th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>Status / GNOME-statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning</th>
+<th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>GNOME-status / statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning</th>
 </tr></thead><tbody>{html_rows(needs_verification)}</tbody></table></div>
-<h2 data-status="needs-work">Behöver arbete ({len(unreviewed)})</h2>
+<h2 data-status="needs-work">Lokal radgranskning återstår ({len(unreviewed)})</h2>
 <div class="table-wrap"><table class="inventory" data-status="needs-work"><thead><tr>
-<th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>Status / GNOME-statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning</th>
+<th>Typ</th><th>Kategori</th><th>Modul</th><th>Gren</th><th class="num">Andel</th><th class="num">Översatta</th><th class="num">Fuzzy</th><th class="num">Oöversatta</th><th class="num">Totalt</th><th>GNOME-status / statistik</th><th>Klar lokalt</th><th class="num">Ändringar</th><th>Lokal granskning</th>
 </tr></thead><tbody>{html_rows(unreviewed)}</tbody></table></div></main>
 <script>
 const tables=[...document.querySelectorAll('table.inventory')];
