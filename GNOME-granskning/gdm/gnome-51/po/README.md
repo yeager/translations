@@ -31,3 +31,6 @@ Ingen uppladdning har gjorts. Damned Lies kräver autentisering och medlemskap i
 - POT: `gdm.gnome-51.pot`
 - Radgranskningslogg: `review-audit.tsv`
 - Upstream-commit: `upstream-commit.txt`
+## Live-status 2026-12-02
+
+Damned Lies varnar för aktivitet på grenarna main och en gren utanför arbetsomfånget. gnome-50 är utanför arbetsomfånget; för att undvika parallell aktivitet avvaktar uppladdningen av gnome-51. Live-API 2026-12-02 visar 118/0/0 och uppladdningsåtgärd finns.

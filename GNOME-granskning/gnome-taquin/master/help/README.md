@@ -31,3 +31,6 @@ Damned Lies API visar endast `ReserveForTranslation` och `WriteAComment`; `Uploa
 - Diff: `gnome-taquin-help.master.sv.review.diff`
 - Senaste POT: `gnome-taquin-help.master.pot`
 - Validering: `validation-current.json`, `l10n-lint.json`
+## Live-status 2026-12-02
+
+Live-API 2026-12-02 visar 66/0/0, men UploadTranslation saknas (endast ReserveForTranslation och WriteAComment).

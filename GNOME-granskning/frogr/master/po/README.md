@@ -28,3 +28,6 @@ arbetsmålet.
 ## Inskickning till Damned Lies — 2026-12-01
 
 Inskickad via Damned Lies API med kommentaren **Granskad och klar** (åtgärd 1583097). [Aktivitetssida](https://l10n.gnome.org/vertimus/frogr/master/po/sv/). Den senaste sammanslagna filen `frogr.master.po.merged-1583097.po` visar **189/0/0** och alla aktiva källnycklar, översättningar, pluralformer och fuzzy-flaggor matchar den granskade katalogen.
+## Live-status 2026-12-02
+
+Live-API 2026-12-02 visar 189/0/0 och state Translated; endast ReserveForTranslation och WriteAComment finns. Korrigeringarna väntar tills UploadTranslation blir tillgänglig.

@@ -38,3 +38,6 @@ Lokalt färdiggranskad men blockerad för insändning. Aktivitetssidan visar att
 - [Formatkontroll](format-check.json)
 - [Hunspell-undantag](hunspell-undantag.md)
 - [Källfiler och SHA-256](source-checksums.json) · [Upstream-commit](upstream-commit.json)
+## Live-status 2026-12-02
+
+Damned Lies varnar för pågående aktivitet på grenen main. Live-API 2026-12-02 visar 103/0/0 och uppladdningsåtgärd finns; vänta tills grenvarningen är borta.

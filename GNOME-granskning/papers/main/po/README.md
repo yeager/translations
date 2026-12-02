@@ -18,3 +18,6 @@
 Filerna `original`, `reviewed`, `POT`, `diff`, `review-audit.tsv`, lintresultat och Hunspell-lista bevarar underlaget för radgranskningen.
 
 - Live-API och reservation: [API](api-current-2026-12-01.json), [åtgärder](actions-current-2026-12-01.json), [aktivitet](activity-current-2026-12-01.html).
+## Live-status 2026-12-02
+
+Aktiv reservation av Anders Jonsson. Live-API 2026-12-02 visar 477/13/3 och endast WriteAComment; katalogen är inte komplett i aktuell serverfil.

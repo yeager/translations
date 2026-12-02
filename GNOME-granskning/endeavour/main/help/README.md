@@ -34,3 +34,6 @@ Ingen uppladdning har gjorts. Aktivitetssidan visar inga aktuella åtgärder och
 - Senaste POT: `endeavour.main.help.pot`
 - Radgranskningslogg: `review-audit.tsv`
 - Upstream-commit: `upstream-commit.txt`
+## Live-status 2026-12-02
+
+Damned Lies API returnerar HTTP 404 för komponentens endpoint. Uppladdningsbarhet och aktuell status kan därför inte verifieras.

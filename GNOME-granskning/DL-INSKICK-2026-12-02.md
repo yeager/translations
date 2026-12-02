@@ -1,6 +1,6 @@
 # GNOME Damned Lies — inskickningar 2026-12-02
 
-Kontrollerade uppladdningar i dag: **21 moduler**, **2191 ändrade strängar** enligt granskningsrapporterna. De nya uppladdningarna verifierades mot aktuell PO-statistik och aktivitetssida; de inskickade sammanfogade PO-filerna matchar granskade översättningar semantiskt.
+Kontrollerade uppladdningar i dag: **21 moduler**, **2 191 ändrade strängar** enligt granskningsrapporterna. De nya uppladdningarna verifierades mot aktuell PO-statistik och aktivitetssida; de inskickade sammanfogade PO-filerna matchar granskade översättningar semantiskt.
 
 | Modul | Gren | Domän | Strängar klara | Ändringar | Damned Lies |
 |---|---|---|---:|---:|---|
@@ -26,6 +26,14 @@ Kontrollerade uppladdningar i dag: **21 moduler**, **2191 ändrade strängar** e
 | systemd | main | po | 240 | 118 | [Åtgärd 1583166](https://l10n.gnome.org/vertimus/systemd/main/po/sv/) |
 | totem | master | po | 381 | 133 | [Åtgärd 1583236](https://l10n.gnome.org/vertimus/totem/master/po/sv/) |
 
-## Väntar
+## Väntar på gren eller API
 
-GNOME Calendar `gnome-51/po` har 357/0/0 och är färdiggranskad lokalt (56 ändringar), men uppladdningen avvaktar eftersom Damned Lies varnar för pågående aktivitet på grenen `main`. Ingen parallell aktivitet startades.
+- **gdm — gnome-51/po:** Ongoing activity on branches main and another out-of-scope branch; gnome-50 is out of scope. Current API: 118/0/0; upload action exists, but do not work in parallel while Damned Lies warns about branch activity.
+- **gnome-initial-setup — gnome-51/po:** Ongoing activity on branch main; current gnome-51 API stats 144/0/0. Upload action exists, but wait until the branch conflict clears.
+- **quadrapassel — gnome-51/po:** Ongoing activity on branch main; current gnome-51 API stats 103/0/0. Upload action exists, but wait until the branch conflict clears.
+- **gnome-calendar — gnome-51/po:** Damned Lies activity page reports ongoing translation activity on main; the page warns that only one branch should have activity at a time.
+- **papers — main/po:** Active reservation by Anders Jonsson; live API currently 477/13/3 and only WriteAComment is available.
+- **xkeyboard-config — XKeyboard-Config — master/po:** Live API 2026-12-02: 1312/3/4, state Translating; only WriteAComment is available.
+- **frogr — master/po:** Live API 2026-12-02: 189/0/0, state Translated; actions are ReserveForTranslation and WriteAComment, with no UploadTranslation.
+- **gnome-taquin — master/help:** Live API 2026-12-02: 66/0/0; UploadTranslation is absent (ReserveForTranslation and WriteAComment only).
+- **endeavour — main/help:** Damned Lies API returns HTTP 404 for this component endpoint; upload cannot be verified or submitted.

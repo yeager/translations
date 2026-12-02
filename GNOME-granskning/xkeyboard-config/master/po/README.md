@@ -13,3 +13,6 @@
 - Ingen översättning har skickats in. Damned Lies anger uttryckligen att modulen är skrivskyddad och att inskickning via plattformen inte är tillgänglig.
 
 Filer: [original](xkeyboard-config.master.sv.original.po), [granskad](xkeyboard-config.master.sv.reviewed.po), [unified diff](xkeyboard-config.master.sv.review.diff), [POT](xkeyboard-config.master.pot).
+## Live-status 2026-12-02
+
+Live-API 2026-12-02 visar 1312/3/4, state Translating och endast WriteAComment. Den lokala granskade filen är 1319/0/0 men den aktuella serverfilen har fuzzy och oöversatta strängar; ingen uppladdning görs medan workflow är låst.
