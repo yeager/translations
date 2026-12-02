@@ -1293,3 +1293,21 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | deal (cards) | dela ut | Om att dela ut kort i spelet. |
 | redeal (noun / verb) | omgiv / dela om | *Omgiv* är kortspelstermen för en ny giv; använd *dela om* i instruktioner. |
 | tableau | spelplan / bordshög | Välj *spelplan* om hela området och *bordshög* om en enskild korthög. |
+
+## systemd — behörigheter och systemtjänster
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| home area (systemd-homed) | hemkatalog | I behörighetsdialoger används den begripliga termen *hemkatalog*. |
+| credentials | inloggningsuppgifter | Undvik *kreditiv*. |
+| pretty hostname | datorns visningsnamn | Skilj från det statiska värdnamnet. |
+| boot loader | starthanterare | Använd inte *uppstartsladdare*. |
+| wall message | meddelande till alla inloggade användare | *wall* skickar text till användarnas terminaler. |
+| pseudo TTY | pseudoterminal | Skriv ihop termen på svenska. |
+| seat (systemd-logind) | plats | En fysisk arbetsplats med anslutna enheter och sessioner. |
+| system sleep | strömsparläge | Övergripande vilotillstånd; skilj från *suspend* (vänteläge) och *hibernate* (viloläge). |
+| suspend | vänteläge | Systemet kan återupptas utan full omstart. |
+| hibernate | viloläge | Systemtillståndet sparas innan datorn stängs av. |
+| negative trust anchor (DNSSEC) | negativt tillitsankare | DNSSEC-term; en tillfällig konfigurerad DNSSEC-valideringsundantagsdomän. |
+| FORCERENEW | FORCERENEW | DHCP-meddelandet enligt RFC 3203; bevara protokollidentifieraren. |
+| rate limit | begränsning av anropsfrekvens | Använd när anropstakten begränsas, inte när datahastighet avses. |
