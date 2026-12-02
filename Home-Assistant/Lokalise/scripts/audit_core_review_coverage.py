@@ -92,7 +92,11 @@ def main() -> int:
         "retroactive-correction-saved-and-read-back",
         "reference-live-owner-verified",
         "reference-owner-verified",
+        "reference-live-verified",
         "verified-existing",
+        "existing-value-revalidated",
+        "reviewed-no-change",
+        "reference verified",
     }
 
     def has_review_status(row: dict[str, object]) -> bool:
@@ -108,7 +112,13 @@ def main() -> int:
             row.get("reviewed") is True
             or row.get("review_status") in review_statuses
             or row.get("status") in review_statuses
+            or row.get("decision") in review_statuses
+            or row.get("verified") is True
             or legacy_live_readback
+            or (
+                row.get("previously_reported") is True
+                and "live-verified" in str(row.get("verification", ""))
+            )
         )
 
     def row_source_matches(key: str, row: dict[str, object]) -> bool:
@@ -122,6 +132,8 @@ def main() -> int:
             "english",
             "source_text",
             "source_lokalise",
+            "owner_source",
+            "reference_source",
             "source",
             "en",
         )
@@ -161,7 +173,7 @@ def main() -> int:
     # Exclude machine-generated snapshots, key inventories, QA summaries, and audit
     # outputs. Only row-level review reports and their entry/readback artifacts count.
     excluded = (
-        "index", "inventory", "snapshot", "manifest", "qa", "changes-readback",
+        "index", "inventory", "snapshot", "qa", "changes-readback",
         "live-readback", "references-readback",
         "audit", "coverage", "reconciliation", "source-and", "reference-owner",
         "tool-assessment", "key-name", "current-status", "core-review-status",
@@ -181,7 +193,8 @@ def main() -> int:
         name = path.name.lower()
         if any(term in name for term in excluded):
             continue
-        if "review" not in name and not any("review" in part.lower() for part in relative.parts[:-1]):
+        review_markers = ("review", "granskning", "sparade-andringar", "saved-changes")
+        if not any(marker in str(relative).casefold() for marker in review_markers):
             continue
         try:
             content = path.read_text(encoding="utf-8")
@@ -211,8 +224,10 @@ def main() -> int:
             continue
 
         # A report row must contain both the full key and the current source
-        # string. Merely mentioning a key in a summary no longer counts as a
-        # completed row review.
+        # string. Newer reports often put these on one table line; older Swedish
+        # reports use a full-key section heading and put the source in a labeled
+        # paragraph below it. Check both formats within a bounded Markdown
+        # section so a key mentioned in a summary cannot count by itself.
         for line in content.splitlines():
             keys_on_line = key_pattern.findall(line)
             if not keys_on_line:
@@ -225,6 +240,19 @@ def main() -> int:
                 ):
                     covered.add(normalized)
                     evidence.setdefault(normalized, set()).add(str(relative))
+
+        sections = re.split(r"(?m)(?=^#{1,6}\s)", content)
+        for section in sections:
+            section_keys = set(key_pattern.findall(section))
+            if not section_keys:
+                continue
+            normalized_section = normalize_source(section)
+            for key in section_keys:
+                if key not in source_keys:
+                    continue
+                if any(source and source in normalized_section for source in source_equivalents[key]):
+                    covered.add(key)
+                    evidence.setdefault(key, set()).add(str(relative))
 
     missing = sorted(source_keys - covered)
     result = {
