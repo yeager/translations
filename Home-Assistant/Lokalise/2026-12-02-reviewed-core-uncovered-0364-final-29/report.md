@@ -16,6 +16,7 @@ Samtliga kandidater saknades i den föregående granskningstäckningen. Alla 29 
 ## Verktyg och QA
 
 - svlang: 10/10 naturlighet, inga skrivregelfel.
+- swedish-foss-terminology: termbanken saknar exakta poster för `Current clean area`, `Actual speed`, `sensor lifetime` och Aqara-låskrokar. Generiska `hook`-träffar gäller bland annat mjukvarukrokar eller bokstavliga krokar och styr inte Aqara-termen; `locked`-träffar stöder `låst`. HA-minnet innehåller `Last clean area` → `Senast rengjort område`, vilket stödjer den parallella formuleringen för aktuell körning.
 - Hunspell-sv flaggade först `låskrok` och `låskrokarnas`, trots att de är regelrätta sammansättningar. ISOF:s råd om sammansättningar kontrollerades; `låskrok` och sju böjningar lades till i båda Hunspell-ordböckerna och regressionstermlistan. Direkt Hunspell-kontroll godkände samtliga former. Ingen paketrelease gjordes.
 - Aktuell källrevision och livevärden dokumenteras i reviewed-entries och TMX-manifestet. TMX innehåller direkta poster och ägarposter, inte alias som separata poster.
 
