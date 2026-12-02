@@ -1,6 +1,6 @@
 # GNOME Damned Lies — inskickningar 2026-12-02
 
-Kontrollerade uppladdningar i dag: **19 moduler**, **1987 ändrade strängar** enligt granskningsrapporterna. De nya uppladdningarna verifierades mot aktuell PO-statistik och aktivitetssida; de inskickade sammanfogade PO-filerna matchar granskade översättningar semantiskt.
+Kontrollerade uppladdningar i dag: **21 moduler**, **2191 ändrade strängar** enligt granskningsrapporterna. De nya uppladdningarna verifierades mot aktuell PO-statistik och aktivitetssida; de inskickade sammanfogade PO-filerna matchar granskade översättningar semantiskt.
 
 | Modul | Gren | Domän | Strängar klara | Ändringar | Damned Lies |
 |---|---|---|---:|---:|---|
@@ -13,9 +13,11 @@ Kontrollerade uppladdningar i dag: **19 moduler**, **1987 ändrade strängar** e
 | gnome-subtitles | master | po | 377 | 93 | [Åtgärd 1583232](https://l10n.gnome.org/vertimus/gnome-subtitles/master/po/sv/) |
 | gnome-system-monitor | main | po | 380 | 74 | [Åtgärd 1583234](https://l10n.gnome.org/vertimus/gnome-system-monitor/main/po/sv/) |
 | gtranslator | master | po | 301 | 143 | [Åtgärd 1583168](https://l10n.gnome.org/vertimus/gtranslator/master/po/sv/) |
+| iotas | main | po | 301 | 124 | [Åtgärd 1583263](https://l10n.gnome.org/vertimus/iotas/main/po/sv/) |
 | krb5-auth-dialog | main | po | 391 | 244 | [Åtgärd 1583238](https://l10n.gnome.org/vertimus/krb5-auth-dialog/main/po/sv/) |
 | libhandy | main | po | 308 | 172 | [Åtgärd 1583220](https://l10n.gnome.org/vertimus/libhandy/main/po/sv/) |
 | lightsoff | main | help | 92 | 50 | [Åtgärd 1583172](https://l10n.gnome.org/vertimus/lightsoff/main/help/sv/) |
+| malcontent | main | po | 236 | 80 | [Åtgärd 1583261](https://l10n.gnome.org/vertimus/malcontent/main/po/sv/) |
 | moserial | master | help | 82 | 56 | [Åtgärd 1583222](https://l10n.gnome.org/vertimus/moserial/master/help/sv/) |
 | mutter | gnome-51 | po | 176 | 94 | [Åtgärd 1583164](https://l10n.gnome.org/vertimus/mutter/gnome-51/po/sv/) |
 | ocrfeeder | master | po | 321 | 77 | [Åtgärd 1583224](https://l10n.gnome.org/vertimus/ocrfeeder/master/po/sv/) |

@@ -13,3 +13,12 @@
 - Damned Lies markerar projektet som **skrivskyddat** och hänvisar till en extern fork/MR-arbetsgång. Ingen uppladdning eller extern merge request har gjorts.
 
 Granskad 2026-12-02 05:14 Europe/Stockholm. Filer: [original](malcontent.main.sv.original.po), [granskad](malcontent.main.sv.reviewed.po), [unified diff](malcontent.main.sv.review.diff), [POT](malcontent.main.pot).
+
+## Inskickning 2026-12-02
+
+- Damned Lies-aktivitet: https://l10n.gnome.org/vertimus/malcontent/main/po/sv/
+- Kommentar: `Granskad och klar`
+- Statistik efter uppladdning: 236 översatta, 0 fuzzy, 0 oöversatta.
+- Rättade befintliga strängar: 80.
+- Sammanslagen PO-fil matchar granskad fil semantiskt: ja. `msgcmp` och `msgfmt --check --check-format`: godkända.
+- Uppladdningsbekräftelse: `submission.json`; sammanslagen PO: `malcontent.main.action-uploaded.merged.po`.

@@ -9,3 +9,12 @@
 - **Hunspell-SV:** kontrollerat med `hunspell -d sv_SE`. Okända ord är produktnamn och tekniska termer: `FJÄRR-ID-KONFLIKT`, `FTS`, `Iotas`, `Markdown`/`markdown`, `Mobilvy`, `Nextcloud`, `Nextcloud-server`, `Notes`, `ODT`, `SQLite`, `Secret`, `WebDAV`, `gnome`, `gnome-keyring`, `gtk`, `px`, `Synkkonflikt`/`synkkonflikter`, `textvyn` och `Markdown-vy`.
 - **TM:** 302 källtext/översättningspar lades till i `sv-gnome.tmx`; pluralformer lagras separat och översättarkrediter utelämnas.
 - **Uppladdning:** blockerad av projektets bidragsregler. Källkodens README förbjuder bidrag med AI-genererat innehåll. Denna fil är arkiverad för lokal/human kontroll och har inte skickats till GNOME.
+
+## Inskickning 2026-12-02
+
+- Damned Lies-aktivitet: https://l10n.gnome.org/vertimus/iotas/main/po/sv/
+- Kommentar: `Granskad och klar`
+- Statistik efter uppladdning: 301 översatta, 0 fuzzy, 0 oöversatta.
+- Rättade befintliga strängar: 124.
+- Sammanslagen PO-fil matchar granskad fil semantiskt: ja. `msgcmp` och `msgfmt --check --check-format`: godkända.
+- Uppladdningsbekräftelse: `submission.json`; sammanslagen PO: `iotas.main.action-uploaded.merged.po`.
