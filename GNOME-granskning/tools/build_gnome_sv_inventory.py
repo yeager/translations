@@ -374,10 +374,12 @@ def display_status(item: dict[str, object], review: dict[str, str] | None) -> st
     if review is None:
         return str(item["status"])
     complete = review_is_complete(review, int(item["total"]))
-    if review.get("status") == "Klar och inskickad" and not complete:
-        if not review.get("verified_current_pot"):
+    if review.get("status") in {
+        "Klar lokalt", "Klar och inskickad", "Klar utan ändringar", "Externt blockerad"
+    } and not complete:
+        if review.get("status") == "Klar och inskickad":
             return "Tidigare inskickad · aktuell POT ej verifierad"
-        return "Tidigare inskickad · aktuell katalog behöver arbete"
+        return "Granskningsfilen behöver verifieras mot aktuell POT"
     if item["status"] != "Behöver arbete" or not complete:
         return str(item["status"])
     state = review.get("status")
@@ -509,7 +511,7 @@ def split_catalogs(
         item for item in catalogs
         if (review := find_review(reviews, item)) is not None
         and review.get("status") in {"Klar lokalt", "Klar och inskickad", "Klar utan ändringar", "Externt blockerad"}
-        and not review.get("verified_current_pot")
+        and not review_is_complete(review, int(item["total"]))
     ]
     remaining = [
         item for item in catalogs
