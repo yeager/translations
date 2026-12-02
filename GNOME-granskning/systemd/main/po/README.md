@@ -20,3 +20,7 @@
 ## Underlag
 
 Originalfilen, granskad fil och unified diff finns tillsammans med POT-filen och maskinläsbara valideringsresultat. Termerna *hemkatalog*, *inloggningsuppgifter*, *starthanterare*, *pseudoterminal*, *tillitsankare* och *FORCERENEW* har lagts till i GNOME:s [terminologilista](../../../TERMINOLOGI.md). DHCP-termen *FORCERENEW* följer [RFC 3203](https://www.rfc-editor.org/rfc/rfc3203.html); negativa DNSSEC-tillitsankare följer [RFC 7646](https://www.rfc-editor.org/rfc/rfc7646.html).
+
+## Inskickning 2026-12-02
+
+Uppladdad via Damned Lies med kommentaren ”Granskad och klar” (åtgärd 1583166). Sammanslagen PO-fil hämtad från aktivitetssidan: 240/0/0 och exakt samma översättningar som den granskade filen.
