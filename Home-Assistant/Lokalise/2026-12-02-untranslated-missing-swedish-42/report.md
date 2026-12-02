@@ -211,13 +211,13 @@ Granskade värden som redan fanns i äldre rapporter markerades också verifiera
 
 ## Full API-kontroll av tomma svenska mål
 
-En ny API-fråga `filter_lang_id=754&filter_untranslated=1` gav 33 svenska översättningsposter under 33 nyckel-ID:n. Samtliga jämfördes mot aktuell Core-revision `868dc22499588e431ccde2abd2a56cd4ae1086f8`; **0 finns i aktuell Core-källa**. Av dessa har 24 kvarvarande Lokalise-nycklar kända namn, och 9 nyckel-ID:n ger HTTP 404 vid direkt nyckeluppslag. Resultatet med fullständiga ID:n och värden finns i `current-untranslated-readback.json`. Därför finns inga aktiva Core-källnycklar kvar med tom svensk text.
+Historisk snapshot: API-frågan `filter_untranslated=1` gav tidigare 33 poster. En ny kontroll 2026-12-02 07:46 UTC gav **11 aktuella tomma mål**: 8 med kända namn och 3 ID:n där key-uppslag saknar detaljer. Jämförelse mot Core `868dc22499588e431ccde2abd2a56cd4ae1086f8` visar **0 aktiva Core-nycklar**. Aktuellt resultat finns i [`current-untranslated-readback-fresh.json`](current-untranslated-readback-fresh.json); den äldre snapshoten är bevarad som historik.
 
 ViCare-kategorierna ovan är de enda nya terminologiska osäkerheter i dessa 18 kompletteringar. Sökning i Viessmanns officiella servicematerial bekräftar joniseringselektrod och säkerhetstid, men gav ingen exakt mappning mellan ViCare-API:ts tre kategoriidentifierare och deras operativa felkoder. De tre osäkra formuleringarna hålls därför synliga som uppföljningar i stället för att gissas bort. Se den förnyade kontrollen i [ViCare-uppföljningen](../2026-12-02-vicare-followup.md). [Viessmann servicemanual](https://community.viessmann.de/viessmann/attachments/viessmann/customers-gas/131642/1/6223903VMA00001_1.pdf).
 
 ## Kvarvarande `Unverified`-poster i projektet
 
-En ny livefråga efter API-uppdateringarna gav 16 svenska `Unverified`-poster. Ingen finns i Home Assistant Core `dev`-källan `868dc22499588e431ccde2abd2a56cd4ae1086f8`: 13 translation-ID:n saknar motsvarande nyckel i Lokalises aktuella key-detaljer, och tre poster är arkiverade Tesla-konfigurationsnycklar (`password`, `username`, `mfa`). De är dokumenterade i `current-unverified-readback.json`; de räknas inte som aktiva Core-granskningsluckor.
+Färsk direktfråga 2026-12-02 07:45 UTC gav 16 svenska `Unverified`-poster. Ingen finns i aktiv Core-källa: 13 nyckel-ID:n saknar key-detaljer, tre är arkiverade Tesla-konfigurationsnycklar (`password`, `username`, `mfa`). Aktuell full readback finns i [`current-unverified-readback-fresh.json`](current-unverified-readback-fresh.json); äldre snapshot är historik.
 
 ## QA och filer
 

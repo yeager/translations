@@ -5,7 +5,7 @@ Uppdaterad 2026-12-02. Mot aktuell Home Assistant Core `dev` `868dc22499588e431c
 ## Nya livekontroller
 
 - 18 aktiva Core-nycklar som saknade svensk måltext kompletterades i Lokalise; samtliga sparades, GET-lästes tillbaka och fick `is_unverified=false`. Full nyckelrapport: [42 poster i Lokalise-filterkontrollen](Lokalise/2026-12-02-untranslated-missing-swedish-42/report.md).
-- 33 översättningsposter returneras fortfarande av Lokalises `filter_untranslated=1`; samtliga är utanför aktuell Core-källa (24 namngivna äldre nycklar och 9 ID:n vars key-uppslag ger 404). 16 poster är `Unverified`; ingen motsvarar en aktiv Core-nyckel (13 key-ID:n saknar key-detaljer, 3 är arkiverade Tesla-nycklar). Se `Lokalise/2026-12-02-untranslated-missing-swedish-42/current-untranslated-readback.json` och `current-unverified-readback.json`.
+- Färsk Lokalise-kontroll 2026-12-02 07:46 UTC: 11 poster har tom svensk text (8 namngivna äldre nycklar och 3 ID:n utan key-detaljer); 16 poster är `Unverified` (13 ID:n utan key-detaljer och tre arkiverade Tesla-nycklar). Ingen motsvarar aktiv Core-källa. Se `Lokalise/2026-12-02-untranslated-missing-swedish-42/current-untranslated-readback-fresh.json` och `current-unverified-readback-fresh.json`; äldre snapshotar behålls som historik.
 - 113 tidigare granskade TMX-värden och 5 tidigare rapporterade aktiva rader verifierades retroaktivt i Lokalise. De tre äldre MQTT/Velbus-flaggorna markerades också verifierade.
 - Två dokumenterade follow-ups löstes mot leverantörsdokumentation (Imou, INDI Allsky); Growatt-etiketten förtydligades mot aktuell Core-källtext.
 
