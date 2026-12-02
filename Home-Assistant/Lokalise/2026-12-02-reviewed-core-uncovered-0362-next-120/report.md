@@ -6,6 +6,10 @@ Alla 120 nycklar har granskats mot aktuell Core-källa. 119 har Lokalise-post oc
 
 ## Resultat
 
+Retroaktiv TM-avstämning: två textändringar som sparats i Lokalise (`component::powerwall::config::step::reauth_confirm::description` och `component::scrape::config_subentries::entity::step::reconfigure::data_description::select`) saknades i den första manifestversionen. Båda lades till med nyckel-ID, translation-ID, EN/SV-värden och spårbar granskning.
+
+Retroaktiv TM-avstämning: två textändringar som sparats i Lokalise (`component::powerwall::config::step::reauth_confirm::description` och `component::scrape::config_subentries::entity::step::reconfigure::data_description::select`) saknades i den första manifestversionen. Båda lades till med nyckel-ID, translation-ID, EN/SV-värden och spårbar granskning.
+
 - 44 direkta texter behölls efter radgranskning.
 - 13 direkta översättningar ändrades och sparades.
 - 63 referensnycklar verifierades mot ägare; en av dem saknar separat Lokalise-post.
@@ -18,7 +22,7 @@ Alla 120 nycklar har granskats mot aktuell Core-källa. 119 har Lokalise-post oc
 - Hunspell-sv: flaggade platshållare/egennamn och `Aktivitetslås`; tillagt `aktivitetslås` med kontrollerade böjningar i båda ordlistorna.
 - Terminologi: `brytare`, `zon`, `grind` och OneWire-aktivitetsspärr kontrollerades mot termbank och HA-dokumentation.
 - Alla 120 rader kontrollerade för platshållare; ingen pluralpost. 62 aliasvärden jämfördes mot sina ägare.
-- swedish-tm: 97 direkta/ägarnycklar jämfördes med HEAD i kanonisk TMX: 54 saknades, 40 fanns med samma EN/SV och tre hade gammal källtext eller översättning. TMX fick 54 nya, 40 uppdaterade i proveniens och tre ersatta poster. De gamla värdena finns i `tmx-history-comparison.json`.
+- swedish-tm: manifestet innehåller 99 direkta/ägarnycklar: ursprungligen 54 saknades, 40 fanns med samma EN/SV och tre hade gammal källtext eller översättning; efterkontrollen hittade dessutom två sparade direktändringar som saknades i manifestet. TMX fick 56 nya, 40 uppdaterade i proveniens och tre ersatta poster. De gamla värdena finns i `tmx-history-comparison.json`; de två retroaktiva tilläggen dokumenteras i QA och manifestet. Exakt efterkontroll av 46 sparade/korrigerade eller nyss kompletterade svenska värden, källtexter och Lokalise-ID:n finns i [`tmx-reconciliation-readback.json`](tmx-reconciliation-readback.json). Exakt efterkontroll av 46 sparade/korrigerade eller nyss kompletterade svenska värden, källtexter och Lokalise-ID:n finns i [`tmx-reconciliation-readback.json`](tmx-reconciliation-readback.json).
 
 ## Öppna punkter
 
