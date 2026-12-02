@@ -12,3 +12,8 @@ Alla 452 aktiva strängar radgranskades. Jag rättade särskilt utvecklartermino
 Validering: `msgfmt --check --check-format` godkänd (452 översatta meddelanden); `msgcmp --use-fuzzy` godkänd. `l10n-lint --language sv` gav 0 fel och 0 varningar. Egna kontroller av platshållare, markup, URL:er och radbrytningar passerar; inga nordiska acceleratorer förekommer. Hunspell kördes med `hunspell -d sv_SE`; undantag listas i `hunspell-undantag.md`.
 
 Uppladdad via Damned Lies API 2026-11-30 med kommentaren ”Granskad och klar” (aktivitet 1582614). Uppladdad fil är 452/0/0 och dess 452 aktiva svenska översättningar matchar den granskade filen. Statistik-API:t ligger efter på 451/0/1. Ändringarna omfattar en ny översättning och 129 rättade befintliga poster. Den tidigare uppladdningen av Anders Jonsson hade samma 452 nycklar men skilde sig i 130 svenska översättningar; uppdateringen skickades efter kontroll av senaste POT.
+
+
+## POT-uppdatering efter inskickning (2026-12-02)
+
+Damned Lies publicerade en ny POT 2026-12-01 (451 poster; SHA-256 `088eb22a004f22b67a79d493d611997bf7e6d656bca714894673b58e80f98700`). Den ersätter den felaktiga nyckeln `Try a difference search` med `Try a different search` och innehåller även den oöversatta strängen `Skipping Flatpak source downloads on a metered connection.`. Live-PO-statistiken är nu 449/1/1. Den senaste fullständiga granskningen var 2026-11-30; den nya genomgången väntar till 2026-12-14 enligt 14-dagarsregeln. API:t visar för närvarande endast `ReserveForTranslation` och `WriteAComment`; `UploadTranslation` är inte tillgänglig.
