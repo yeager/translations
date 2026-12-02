@@ -1,6 +1,6 @@
-## Aktuell fortsättning – 2026-12-01 batch 0299
+## Aktuellt – 2026-12-02, batch 0346
 
-120/120 Lokalise-poster (36 398–36 517) granskade; 22 texträttelser sparade och API-lästa tillbaka. Alla 120 har `is_unverified=false`; 24 referenser matchar liveägare. `is_reviewed`-statusflaggan avslogs av Lokalise API med 403. Root-TMX: 64 432 TU, 23 HA/MA-TMX-filer direkt i `swedish-tm`-roten, inga undermappar, SHA-256 `8bd3478c2cc0465dfd5494340ef388a7cc18f9827313a0fd66fc55e1dac5d4af`. Nästa position **36 518**; Core-granskningen är pågående. Rapport: `Lokalise/2026-12-01-reviewed-core-gap-0299-position-36398-36517/report.md`.
+120/120 nycklar granskade mot Core `00db2678f915838201aa13d5d2df879b032e4dbb`. Nio batchvärden och tre retroaktiva referensvärden sparades och lästes tillbaka; 111 oförändrade batchtexter behölls. 38 referenser kontrollerades. TMX: 65 849 enheter, SHA-256 `51639e00f9c45724e4b8919bebd0092feaa420fe5fb35b1ad3914521d5e89464`. Strikt täckning: 63 760/68 753; 4 993 saknar granskningsspår. Nästa kandidat: `component::google::exceptions::invalid_calendar_config::message`. Granskningen pågår. Se [batchrapporten](Lokalise/2026-12-02-reviewed-core-uncovered-0346-next-120/report.md) och [aktuell status](CURRENT-STATUS-2026-12-02.md).
 
 ## 2026-12-01 – batch 0291 (position 35 438–35 557)
 
