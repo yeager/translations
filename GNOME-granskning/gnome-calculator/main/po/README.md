@@ -1,12 +1,31 @@
-# Kalkylator — main/po
+# GNOME Calculator — main/po
 
-- GNOME-aktivitet: <https://l10n.gnome.org/vertimus/gnome-calculator/main/po/sv/>
-- Aktuell POT: 795 aktiva poster. Den hämtade svenska katalogen hade 2 oöversatta och 3 fuzzy-poster; den granskade filen har 0 oöversatta och 0 fuzzy.
-- Granskning: hela katalogen är radgranskad. Två nya översättningar har tillkommit och 85 befintliga poster har rättats för matematisk och finansiell terminologi, valuta- och enhetsnamn, grammatik samt idiomatik.
-- Acceleratorer: inga `_ä`, `_å` eller `_ö`; acceleratorerna använder ASCII-bokstäver.
-- Validering: `msgfmt --check` utan fel; aktuell POT och granskad katalog har samma 795 aktiva nycklar, utan platshållaravvikelser. `l10n-lint` har inga fel; de två dokumenterade varningarna är `T&T Dollar`, där `&` är del av egennamnet men har översatts till ”och”, och svenskans identiska singular/plural för ”argument”.
-- Hunspell: tekniska identifierare, enhetsalias, valuta- och egennamn är manuellt kontrollerade undantag, bland annat `MPFR`, `UTF-8`, `UTF-16`, `CFA`, `NAND`, `XNOR`, `XOR`, SI- och IEC-prefix samt kommandoflaggor. Fragment som uppstår när Hunspell delar acceleratorsträngar ignoreras.
-- GNOME-inskick: uppladdad till Damned Lies 2026-11-23 efter reservation, med kommentaren `Granskad och klar` (`{"result":"OK"}`).
-## Damned Lies-status — 2026-12-01
+- **GNOME-aktivitet:** [https://l10n.gnome.org/vertimus/gnome-calculator/main/po/sv/](https://l10n.gnome.org/vertimus/gnome-calculator/main/po/sv/)
+- **Senaste POT:** hämtad från Damned Lies API 2026-12-02; 795 aktiva poster; SHA-256 `3863e8cf86c5e655aa46b462443d24f3badfedfe913254af3ef3d0dc0eaa8f49`.
+- **Live före granskning:** 787 översatta, 6 luddiga, 2 oöversatta (API-statistik).
+- **Efter synk och uppdatering:** 795 översatta, 0 luddiga, 0 oöversatta.
+- **Jämfört med livekatalogen:** 2 nya översättningar, 88 rättade befintliga översättningar (90 poster totalt). 85 befintliga rättelser återanvänds från den tidigare fullgranskningen 2026-11-23; tre luddiga genvägsbeskrivningar uppdaterades mot nyare källtext i denna komplettering.
+- **Terminologi:** `Expression` i genvägsdialogen är avsnittsrubriken ”Uttryck”; navigering i historiken anges som ”Föregående/Nästa uttryck i historiken”. Valutor och bitstorlekar följer GNOME:s svenska TM.
+- **Fullgranskning:** 795 poster granskades 2026-11-23. Den här kompletteringen återanvänder den granskade filen och behandlar de oöversatta/luddiga posterna mot senaste POT.
+- **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
+- **Damned Lies:** inskickad 2026-12-02 med kommentaren `Granskad och klar` (åtgärd `1583268`). Aktivitetssidan visar 795/0/0; den sammanslagna PO-filen matchar granskad fil semantiskt. Statistik-API:t visar fortfarande cachade 787/6/2, så verifieringen bygger på aktivitetssidan och den sammanslagna filen.
 
-Katalogen lämnades oskickad: Senaste POT har 795 poster. Den lokala granskade PO-filen saknar översättning för 2 poster; `msgcmp` mot aktuell POT misslyckas. Damned Lies har ingen UploadTranslation-åtgärd. Ingen uppladdning gjordes.
+## Validering
+
+- `msgcmp` mot senaste POT: godkänd.
+- `msgfmt --check --check-format`: godkänd. `msgfmt --statistics`: 795 översatta meddelanden.
+- `l10n-lint --language sv --reference <latest POT>`: 0 fel och 2 varningar. Varningarna gäller `T&T Dollar` (ampersand är del av namnet, inte en accelerator) och identiska svenska pluralformer för `argument`. Inga `--gtk`-flaggor användes.
+- Hunspell-SV-körning: flaggningar har granskats manuellt; rimliga tekniska/lexikala undantag dokumenteras i [hunspell-undantag.md](hunspell-undantag.md).
+- Platshållare, markup, radbrytningar och acceleratorer: 0 avvikelser i 90 ändrade poster. Pluralformer: alla ifyllda, inklusive svenskans identiska singular- och pluralform för ”argument”. Se [validation-2026-12-02.json](validation-2026-12-02.json) och [format-compare-2026-12-02.json](format-compare-2026-12-02.json).
+
+## Filer
+
+- [Original PO](gnome-calculator.main.sv.original.po)
+- [Granskad PO](gnome-calculator.main.sv.reviewed.po)
+- [Unified diff](gnome-calculator.main.sv.review.diff)
+- [Senaste POT](gnome-calculator.main.latest-2026-12-02.pot)
+- [Validering](validation-2026-12-02.json)
+- [Hunspell-undantag](hunspell-undantag.md)
+- [l10n-lint-resultat](l10n-lint-2026-12-02.json)
+- [Damned Lies-aktivitet](activity-after-upload.html)
+- [Inskickningsbevis](submission.json)
