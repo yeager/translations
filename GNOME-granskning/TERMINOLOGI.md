@@ -1311,3 +1311,19 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | negative trust anchor (DNSSEC) | negativt tillitsankare | DNSSEC-term; en tillfällig konfigurerad DNSSEC-valideringsundantagsdomän. |
 | FORCERENEW | FORCERENEW | DHCP-meddelandet enligt RFC 3203; bevara protokollidentifieraren. |
 | rate limit | begränsning av anropsfrekvens | Använd när anropstakten begränsas, inte när datahastighet avses. |
+
+
+## libhandy — adaptiva GTK-widgetar
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| widget | widget | Följ GNOME:s etablerade term; plural *widgetar*. |
+| HdyFlap / flap | panel | Adaptiv panel som visas bredvid eller ovanpå innehållet; översätt inte till *flikpanel*. |
+| HdyLeaflet / Leaflet | Leaflet | Klassnamn; översätt inte till *broschyr*. Skriv *Leaflet-widgeten* vid behov. |
+| HdySqueezer / Squeezer | Squeezer | Klassnamn; översätt inte till *press*. |
+| HdyClamp / Clamp | Clamp | Klassnamn; behåll oförändrat i egenskapsbeskrivningar. |
+| homogeneous sizing | samma bredd / samma höjd | Ange måttet som hålls lika; undvik den bokstavliga men missvisande termen *homogen omformning*. |
+| folded / unfolded | hopfälld / utfälld | Tillstånd för adaptiva behållare. |
+| pinned tab | fäst flik | Använd *fäst*, inte *nålad*. |
+| tab context menu | flikens snabbmeny | Följ GNOME-termen *snabbmeny*. |
+| ellipsize | placera ellips / korta av med ellips | Beskriv var texten kortas av i stället för att använda *elliptisera*. |
