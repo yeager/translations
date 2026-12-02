@@ -23,8 +23,12 @@ Alla 120 nycklar har granskats mot aktuell Core-källa. 119 har Lokalise-post oc
 ## Öppna punkter
 
 - Uppföljningen för `component::local_calendar::config::step::user::data::import` är avslutad: `strings.json` och `config_flow.py` bekräftar att fältet väljer mellan tom kalender och iCalendar-import. “Startalternativ” beskriver därför funktionen.
-- `component::mqtt::services::publish::fields::message_expiry_interval::description`: översättningen är granskad men är fortsatt markerad Unverified i Lokalise; flaggan kunde inte ändras med aktuell API-behörighet. Den äldre TMX-källtexten hade en mening om MQTT 5.0 som inte finns i aktuell Core-källa och ersattes.
+- `component::mqtt::services::publish::fields::message_expiry_interval::description`: den äldre TMX-källtexten hade en mening om MQTT 5.0 som saknas i aktuell Core-källa och ersattes. En ny direktuppslagning visar `is_unverified=false`; se [status-readback](mqtt-status-readback.json).
 - Granskningsflaggan kunde inte sättas för batchens strängar av samma behörighetsskäl.
+
+## Retroaktiv statuskontroll – MQTT
+
+Translation-ID `8476810524` lästes åter via Lokalise API; aktuell text matchar och `is_unverified=false`. Den tidigare noteringen om Unverified var inaktuell.
 
 ## Radgranskning
 
