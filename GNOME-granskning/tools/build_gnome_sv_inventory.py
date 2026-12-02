@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timezone
 from copy import deepcopy
 from html import escape
 import fcntl
@@ -29,7 +29,6 @@ OUTPUT = REVIEW_ROOT / "gnome-sv-inventory.html"
 MARKDOWN_OUTPUT = REVIEW_ROOT / "gnome-sv-inventory.md"
 REVIEW_INDEX = REVIEW_ROOT / "index.json"
 CACHE_PATH = REVIEW_ROOT / "inventory-source-cache.json"
-CACHE_TTL = timedelta(hours=24)
 SUPPORTED_BRANCHES = {"main", "master", "gnome-51"}
 
 
@@ -86,13 +85,16 @@ def parse_catalogs(kind: str, url: str) -> list[dict[str, object]]:
 
 
 def load_fresh_inventory_cache() -> list[dict[str, object]] | None:
-    """Reuse a complete GNOME inventory snapshot for 24 hours."""
+    """Reuse the complete GNOME inventory snapshot for the current UTC day."""
     try:
         cached = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
         fetched_at = datetime.fromisoformat(cached["fetched_at"])
         if fetched_at.tzinfo is None:
             fetched_at = fetched_at.replace(tzinfo=timezone.utc)
-        if datetime.now(timezone.utc) - fetched_at.astimezone(timezone.utc) >= CACHE_TTL:
+        # Fetch the complete UI + documentation inventory no more than once
+        # per UTC calendar day. A 24-hour TTL can accidentally skip an update
+        # after midnight when yesterday's snapshot was fetched late in the day.
+        if fetched_at.astimezone(timezone.utc).date() != datetime.now(timezone.utc).date():
             return None
         catalogs = cached.get("catalogs")
         return catalogs if isinstance(catalogs, list) and catalogs else None
@@ -255,7 +257,7 @@ def review_links(review: dict[str, str] | None, expected_total: int | None = Non
         return f'<td data-sort="{escape(state)}" class="review-cell">{escape(state)} · {date}<br><small>{note}</small></td>'
     base = review["path"] + "/"
     links = " · ".join(
-        f'<a href="{escape(base + review[key])}">{label}</a>'
+        f'<a href="{escape(base + review[key])}">{escape(review.get("reviewed_label", label) if key == "reviewed" else label)}</a>'
         for key, label in (("original", "original"), ("reviewed", "granskad"), ("diff", "diff"), ("report", "rapport"))
     )
     note = escape(note_text)
@@ -434,7 +436,7 @@ def review_markdown(review: dict[str, str] | None, expected_total: int | None = 
         return f"{state} ({review.get('date', '')}): {note}"
     base = review["path"] + "/"
     links = ", ".join(
-        f"[{label}]({base + review[key]})"
+        f"[{review.get('reviewed_label', label) if key == 'reviewed' else label}]({base + review[key]})"
         for key, label in (("original", "original"), ("reviewed", "granskad"), ("diff", "diff"), ("report", "notering"))
     )
     return f"{state} ({review['date']}): {note} {links}"
@@ -733,7 +735,7 @@ def main() -> None:
         fetched_at = str(cached.get("fetched_at", ""))
         atomic_write(OUTPUT, render(deepcopy(catalogs), fetched_at))
         atomic_write(MARKDOWN_OUTPUT, render_markdown(deepcopy(catalogs), fetched_at))
-        source_note = "fresh GNOME fetch" if fetched_live else "24-hour cache"
+        source_note = "fresh GNOME fetch" if fetched_live else "current UTC day cache"
         print(f"Wrote {OUTPUT} with {len(catalogs)} catalog rows ({source_note})")
 
 
