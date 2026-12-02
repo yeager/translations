@@ -12,7 +12,7 @@ Alla 120 kandidater kontrollerades mot aktuell Core-källa och Lokalise live API
 - 52 referensalias verifierades live; separata alias-TMX-poster skapas inte.
 - Tidigare granskning av Tedee `open_failed` återanvändes: “Det gick inte att öppna dörrspärren” behölls efter att en synonym provades och återställdes.
 - Två extra `{error}`-platshållare i Velbus-översättningar togs bort eftersom de inte finns i aktuell engelska.
-- Lokalise-reviewflaggan avvisades med `403 No permission to update translation status`; två Velbus-strängar är fortsatt Unverified. Textvärdena sparades oberoende och verifierades med GET.
+- Lokalise-reviewflaggan avvisades med `403 No permission to update translation status`. En senare direktuppslagning visar dock att båda Velbus-strängarnas `is_unverified=false`; se retroaktiv statuskontroll nedan.
 
 ### Verktyg och QA
 
@@ -21,6 +21,10 @@ Alla 120 kandidater kontrollerades mot aktuell Core-källa och Lokalise live API
 - Terminologi och TM jämfördes för `åtkomsttoken`, `behörighet`, prisplan, zon, OneWire och varmvatten. En tidigare Home Assistant-bedömning av VVB-sensortexten användes som stöd.
 - Källreferenser: engelska och svenska matchar för 52/52 alias; placeholders matchar 120/120; pluralposter 0.
 - swedish-tm-manifestet innehåller aktuella direkta strängar och ägare, utan referensalias. Före/efter-HISTORIK och add/replace/refresh-resultat finns i manifestet.
+
+## Retroaktiv statuskontroll – Velbus
+
+En ny direktuppslagning av translation-ID:n `7365726919` och `7365726983` visar `is_unverified=false` för båda korrigerade svenska texterna. Tidigare batch-QA återgav statusen från den första readbacken och är nu rättad. Se [`velbus-status-readback.json`](velbus-status-readback.json).
 
 ## Radgranskning
 
