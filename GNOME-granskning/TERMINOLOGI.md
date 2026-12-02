@@ -91,6 +91,18 @@ listan är stöd, inte en ursäkt för mekanisk ersättning.
 | application / app | program | *App* kan användas i produktnamn eller etablerad mobilkontext. |
 | extension | tillägg | |
 | plugin | insticksmodul | Använd *tillägg* när GNOME-modulen använder termen extension. Hunspell-undantag: *insticksmoduler*, *insticksmodulens*, *anteckningsinsticksmodulen* och tekniska sammansättningar med *insticksmodul* är etablerade böjningar/sammansättningar. |
+| monitor | bildskärm | Fysisk eller virtuell bildskärmsenhet; använd *skärm* om källan avser en logisk skärmyta. |
+| display server | bildskärmsserver | Mutter och Wayland. |
+| compositor | kompositionshanterare | GNOME:s etablerade svenska term. |
+| titlebar | titellist | Fönstrets rad med titel och fönsterkontroller. |
+| modifier key | modifierartangent | Tangent som Alt eller Super i en tangentkombination. |
+| edge tiling | kantplacering | Fönster som placeras eller maximeras när de släpps vid en skärmkant. |
+| scanout buffer | scanout-buffert | Behåll den etablerade grafiktekniska termen. |
+| luminance | luminans | Skilj från *brightness* (ljusstyrka). |
+| headless | utan ansluten bildskärm | Mutter kan köras utan fysisk bildskärm ansluten. |
+| WxH@R (bildskärmsläge) | BxH@U | Förklarande metavariabler för bredd, höjd och uppdateringsfrekvens; de ersätts med numeriska värden. |
+| true, sloppy, mouse | lämnas oförändrade | Booleskt värde respektive Mutter-inställningars enumvärden. |
+| Mutter Development Kit | Mutter Development Kit | Produktnamn; lämnas oförändrat. |
 | update | uppdatering | Verb: *uppdatera*. |
 | notification | avisering | |
 | permission | behörighet | |
@@ -388,7 +400,7 @@ argumentet betyder i just det programmet.
 | move (in the puzzle) | drag | Ett drag i spelet, inte ett steg. |
 | move a block | flytta ett block | I instruktioner: *dra blocket* när musgesten beskrivs. |
 | header bar | rubrikrad | GNOME-gränssnittets header bar. |
-| titlebar | titellist | Fönstrets namnlist i dokumentation och bildtext. |
+| titlebar | titellist | Fönstrets rad med titel och fönsterkontroller. |
 | patterned block | mönstrat block | Spelets särskilda block. |
 | markers | markeringar | De gröna markeringarna som visar målytan. |
 | puzzle | pussel | En spelbrädesvariant. |
