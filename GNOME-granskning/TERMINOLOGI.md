@@ -1231,3 +1231,14 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | slider | skjutreglage | Reglage som flyttas längs ett spår. |
 | trough (range widget) | spår | Banan som skjutreglaget rör sig längs. |
 | label | etikett | Text som inte kan redigeras och beskriver ett kontrollfält. |
+
+## GNOME Schedule (hjälp)
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| Gnome Schedule | GNOME-schemaläggaren | Produktnamnet översätts; GNOME skrivs med versaler. |
+| scheduled task | schemalagd aktivitet | Använd *aktivitet* i löptext och *jobb* när en cron-/at-post avses. |
+| cron / at | cron / at | Systemtjänster och kommandon; behåll de tekniska namnen. |
+| invariant sections | oföränderliga avsnitt | Svensk GFDL-terminologi. |
+| front-cover texts | framsidestexter | Svensk GFDL-terminologi. |
+| back-cover texts | baksidestexter | Svensk GFDL-terminologi. |
