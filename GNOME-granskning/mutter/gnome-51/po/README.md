@@ -7,7 +7,7 @@
 - **Statistik före granskning:** 176 översatta, 0 fuzzy, 0 oöversatta.
 - **Statistik efter granskning:** 176 översatta, 0 fuzzy, 0 oöversatta.
 - **Ändringar:** 0 nya översättningar; 94 befintliga översättningar korrigerade.
-- **Status:** Klar lokalt. Inte inskickad till Damned Lies enligt arbetsmålet.
+- **Status:** Inskickad 2026-12-02 med kommentaren ”Granskad och klar” (åtgärd 1583164). Damned Lies visar `Translated`; den sammanslagna filen är 176/0/0.
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
 ## Granskning
