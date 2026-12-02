@@ -456,21 +456,28 @@ def apply_verified_statistics(
     catalogs: list[dict[str, object]],
     reviews: dict[tuple[str, str, str, str], dict[str, str]],
 ) -> None:
-    """Use a recent activity-verified merge when the public API cache is stale."""
+    """Use current merged-PO statistics when the daily overview is stale.
+
+    Review records were written with two names for the merge-verification flag
+    over time.  The counts themselves are useful when the reviewed file is
+    complete against the current POT and the merged-PO total matches the
+    catalog, even when an older record lacks the explicit equality flag.
+    """
     for item in catalogs:
         review = find_review(reviews, item)
         if (
             review is None
             or review.get("status") != "Klar och inskickad"
-            or review.get("merged_matches_reviewed") is not True
             or not review.get("verified_current_pot")
         ):
             continue
-        stats = review.get("verified_merged_stats")
+        total = int(review.get("verified_total", -1))
+        if total != int(item["total"]) or not review_is_complete(review, total):
+            continue
+        stats = review.get("verified_merged_stats") or review.get("verified_statistics")
         if not isinstance(stats, dict):
             continue
-        total = int(review.get("verified_total", -1))
-        if total != int(item["total"]):
+        if sum(int(stats.get(key, 0)) for key in ("translated", "fuzzy", "untranslated")) != total:
             continue
         for key in ("translated", "fuzzy", "untranslated"):
             if key in stats:
