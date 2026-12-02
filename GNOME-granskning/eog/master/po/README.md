@@ -12,7 +12,9 @@
 - `msgfmt --check --check-format`: godkänd
 - `l10n-lint --language sv --reference … --glossary eog-glossary.tsv`: 0 fel, 0 varningar, informationsnotiser om acceleratorer som medvetet flyttats från engelska startpositioner samt oförändrat produktnamn
 - Egen kontroll: platshållare, pluralformer, markup, URL:er och radbrytningar matchar; inga `_ä`, `_å` eller `_ö`; acceleratorantalet bevarat
-- Inskickning: inte skickad till GNOME; lokal granskning ligger klar enligt instruktionen att avvakta.
+- Inskickning: uppladdad 2026-12-02 med kommentaren ”Granskad och klar”; aktivitetssidan och sammanfogad PO verifierade.
 - GNOME-TM: samtliga 322 översättningspar införda med EOG-proveniens; 75 äldre EOG-par korrigerade.
 
 Filerna `eog.master.sv.original.po`, `eog.master.sv.reviewed.po` och `eog.master.sv.review.diff` innehåller jämförelsen. `activity-current-2026-12-02.html` är den hämtade aktivitetssidan.
+
+Uppladdningen gav HTTP 200. Damned Lies visar 317/0/0; sammanslagna översättningar, pluralformer och källnycklar matchar den granskade filen.
