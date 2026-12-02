@@ -1327,3 +1327,21 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | pinned tab | fäst flik | Använd *fäst*, inte *nålad*. |
 | tab context menu | flikens snabbmeny | Följ GNOME-termen *snabbmeny*. |
 | ellipsize | placera ellips / korta av med ellips | Beskriv var texten kortas av i stället för att använda *elliptisera*. |
+
+
+## EOG — bildvisning
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| image viewer | bildvisare | GNOME-programmets funktion. Produktnamnet Eye of GNOME behålls när det avser det etablerade namnet. |
+| image view | bildvisning | Inställningsavsnittet för hur bilden visas. |
+| image gallery | bildgalleri | Panelen med miniatyrbilder. |
+| side pane / sidebar | sidopanel | Använd samma term för EOG:s sidopanel. |
+| slideshow | bildspel | Sammanhängande visning av en bildsekvens. |
+| image sequence | bildsekvens | Föredras framför *slingsekvens*. |
+| loop sequence | upprepa bildsekvensen | Beskriv vad inställningen gör. |
+| wallpaper / desktop background | skrivbordsbakgrund | Använd samma term i menyer och beskrivningar. |
+| scroll wheel zoom | zoomning med rullhjulet | Kort och tydlig inställningsrubrik. |
+| Best Fit | anpassa till fönstret | Kommando som skalar bilden så den ryms i fönstret. |
+| plugin | insticksmodul | Använd *insticksmodul*, inte *plugin*. |
+| EXIF, XMP, IPTC, XDG | oförändrade | Standard- och protokollnamn bevaras. |
