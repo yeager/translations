@@ -13,7 +13,7 @@ Samtliga **244 strängar** har radgranskats mot aktuell POT och källkoden. För
 
 - Nya översättningar: **0**.
 - Rättade befintliga poster: **57**.
-- `swedish-tm`: 48 exakta källtextträffar jämfördes; varje rad bedömdes i sitt sammanhang. Alla 244 granskade poster sparas i GNOME-TM; de sex källtextmatchningar från äldre GNOME-Schackposter som överlappade var redan korrekta och behövde inte skrivas om.
+- `swedish-tm`: 48 exakta källtextträffar jämfördes; varje rad bedömdes i sitt sammanhang. Alla 244 granskade poster sparas i GNOME-TM; de tre äldre GNOME-Schackposter som matchade exakt var redan korrekta och behövde inte skrivas om.
 - Terminologilistan kompletterades med schackpjäser, remi, rockad, schackmatt och notationsformat.
 
 ## Validering
