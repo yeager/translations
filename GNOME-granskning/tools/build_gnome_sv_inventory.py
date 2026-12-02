@@ -455,9 +455,14 @@ def apply_verified_statistics(
     """Use a recent activity-verified merge when the public API cache is stale."""
     for item in catalogs:
         review = find_review(reviews, item)
-        if review is None or not review.get("verified_current_pot"):
+        if (
+            review is None
+            or review.get("status") != "Klar och inskickad"
+            or review.get("merged_matches_reviewed") is not True
+            or not review.get("verified_current_pot")
+        ):
             continue
-        stats = review.get("verified_statistics")
+        stats = review.get("verified_merged_stats")
         if not isinstance(stats, dict):
             continue
         total = int(review.get("verified_total", -1))
