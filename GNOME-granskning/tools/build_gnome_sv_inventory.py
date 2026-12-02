@@ -582,6 +582,7 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
         f"- Fuzzy-strängar efter verifierade inskickningar: {fuzzy:,}",
         f"- Oöversatta strängar efter verifierade inskickningar: {untranslated:,}", "",
         "## Granskningsstatistik", "",
+        f"Talet 107 i Pika Backup Help avser strängar som redan granskats och skickats in; det är inte kölängden. Den aktuella uppladdningskön innehåller {len(queued)} kompletta kataloger som API:t tillåter att ladda upp.", "",
         f"- Kataloger med granskningspost: {len(reviewed)}", f"- Helt klara och inskickade: {len(submitted)}",
         f"- Helt klara utan ändringar: {len(unchanged)}", f"- Granskade och klara i inskickningskö: {len(queued)}",
         f"- Kataloger blockerade eller arkiverade: {len(blocked)}", f"- Kataloger med ändringar i granskningsarkivet: {changed_modules}",

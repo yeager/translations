@@ -23,3 +23,7 @@
 - `deja-dup.main.sv.diff` — unified diff.
 - `live-stats-2026-12-02.json` — Damned Lies-statistik före granskning.
 - `validation-current.json` — kontrollresultat och verifieringsmetadata.
+
+## Aktuell status 2026-12-02
+
+Damned Lies visar den aktuella PO-filen som 343/3/3. Aktivitetssidan visar samtidigt att Anders Jonsson laddade upp en översättning 2026-12-01 20:33 UTC; den inskickade filen var 349/0/0. API:t erbjuder inte `UploadTranslation`. Vänta på att workflow uppdateras; skriv inte över den pågående inskickningen.

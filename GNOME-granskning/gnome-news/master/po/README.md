@@ -22,3 +22,7 @@ The main terminology correction is RSS `feed` → **flöde**. The starred-articl
 - Hunspell exceptions: none.
 
 **Submission:** not uploaded to GNOME.
+
+## Aktuell status 2026-12-02
+
+Damned Lies markerar projektet arkiverat och ber uttryckligen översättare att sluta översätta det. POT-filen är från 2023-01-25, alltså äldre än två år. Lokal fil sparas som granskningsarkiv; ingen uppladdning görs.

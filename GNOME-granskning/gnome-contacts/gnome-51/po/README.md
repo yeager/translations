@@ -25,3 +25,9 @@ Alla **215 strängar** har radgranskats mot den aktuella katalogen och källkode
 - Hunspell-SV: 27 okända tokens har bedömts och dokumenterats i `hunspell-exceptions.md`.
 
 Ingen uppladdning eller inskickning till GNOME har gjorts.
+
+## Inskickning
+
+- Aktuell POT SHA-256: `a63dbe9a97531d8ef72104255f0ec31c5b3044663d10c4b74adebc3d365a0368` (Last-Modified 2026-12-01 10:52:17 UTC).
+- Sammanslagen PO hämtad från Damned Lies och jämförd mot granskad fil: 215/0/0; 0 nyckel- eller översättningsskillnader.
+- Varning på aktivitetssidan: `main` har också pågående aktivitet.
