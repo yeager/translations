@@ -1054,12 +1054,16 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 
 | Engelska | Rekommenderad svenska | Anmärkning |
 |---|---|---|
-| FreeCell | Kungen | Svenskt namn på patiensspelet i Solitaire; förväxla inte med Napoleon på S:t Helena. |
+| FreeCell | Kungen | Etablerat svenskt namn på patiensen; Napoleon på S:t Helena är ett annat spel. |
 | Spider | Spindelharpan | Etablerat svenskt namn på patiensspelet. |
+| Klondike | Harpan | Etablerat svenskt namn på den vanliga Klondike-patiensen. |
 | stock (card stack) | talong | Kort som ännu inte delats ut. |
 | waste (card stack) | kasthög | Hög med kort som dragits från talongen. |
-| tableau | spelplan | Spelområdets ordnade korthögar. |
+| tableau | spelplan; bordshög | *Spelplan* för området som helhet; *bordshög* för en enskild hög i Aisleriot. |
 | foundation | grundhög | Hög där korten byggs upp efter färg och valör. |
+| deal (cards) | dela ut | Verbet för att lägga kort i högar. |
+| redeal (noun) / redeal (verb) | omgiv / dela om | *Omgiv* är kortspelstermen för en ny giv; använd verbet *dela om* i instruktioner. |
+| face-down card | kort med baksidan uppåt | Beskrivning av ett dolt kort. |
 | seed (random seed) | slumptalsfrö | Tal som styr kortens ordning. |
 | plugin | insticksmodul | Använd denna svenska term i GNOME-texter. |
 
@@ -1259,3 +1263,18 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | invariant sections | oföränderliga avsnitt | Svensk GFDL-terminologi. |
 | front-cover texts | framsidestexter | Svensk GFDL-terminologi. |
 | back-cover texts | baksidestexter | Svensk GFDL-terminologi. |
+
+
+## Aisleriot-patiens
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| FreeCell | Kungen | Etablerat svenskt namn på patiensen; skilj från Napoleon på S:t Helena. |
+| Spider | Spindelharpan | Etablerat svenskt namn på patiensspelet. |
+| Klondike | Harpan | Etablerat svenskt namn på den vanliga Klondike-patiensen. |
+| stock (card stack) | talong | Kort som ännu inte delats ut. |
+| waste (card stack) | kasthög | Hög med kort som dragits från talongen. |
+| face-down card | kort med baksidan uppåt | Beskriv kortets synliga sida. |
+| deal (cards) | dela ut | Om att dela ut kort i spelet. |
+| redeal (noun / verb) | omgiv / dela om | *Omgiv* är kortspelstermen för en ny giv; använd *dela om* i instruktioner. |
+| tableau | spelplan / bordshög | Välj *spelplan* om hela området och *bordshög* om en enskild korthög. |
