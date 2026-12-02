@@ -1,3 +1,15 @@
+# Home Assistant Core – aktuell granskningsstatus
+
+Uppdaterad 2026-12-02 mot Home Assistant Core `dev` `868dc22499588e431ccde2abd2a56cd4ae1086f8`: **68 771/68 771 nycklar har dokumenterat granskningsspår; 0 saknas**. Senaste audit finns i [2026-12-02-review-coverage-latest-dev.json](Lokalise/2026-12-02-review-coverage-latest-dev.json). Senaste batchrapporter: [0361](Lokalise/2026-12-02-reviewed-core-uncovered-0361-next-120/report.md), [0362](Lokalise/2026-12-02-reviewed-core-uncovered-0362-next-120/report.md), [0363](Lokalise/2026-12-02-reviewed-core-uncovered-0363-next-120/report.md), [0364](Lokalise/2026-12-02-reviewed-core-uncovered-0364-final-29/report.md).
+
+18 aktiva Core-nycklar som saknade svensk måltext kompletterades i Lokalise, sparades och GET-lästes tillbaka. Full rapport: [2026-12-02-untranslated-missing-swedish-42/report.md](Lokalise/2026-12-02-untranslated-missing-swedish-42/report.md). En färsk API-kontroll visar att kvarvarande 33 tomma svenska översättningsposter och 16 `Unverified`-poster saknar motsvarande aktiv Core-källa.
+
+Kanonisk HA Core-TMX ligger direkt i roten av `yeager/swedish-tm` och speglas i `yeager/translations/Home-Assistant/`. Validerad omfattning: 67 594 enheter; SHA-256 `a8745b3d52042715af260f6139420db11401e48413ddda1fa2000c0674f9d4cb`. Tre ViCare-kategorier har fortfarande osäker felkodstolkning och redovisas som öppna uppföljningar. Growatt, Imou och INDI Allsky har följts upp och dokumenterats.
+
+---
+
+## Historiska batchanteckningar
+
 ## Aktuell fortsättning – 2026-12-01 batch 0299
 
 120/120 Lokalise-poster (36 398–36 517) granskade; 22 texträttelser sparade och API-lästa tillbaka. Alla 120 har `is_unverified=false`; 24 referenser matchar liveägare. `is_reviewed`-statusflaggan avslogs av Lokalise API med 403. Root-TMX: 64 432 TU, 23 HA/MA-TMX-filer direkt i `swedish-tm`-roten, inga undermappar, SHA-256 `8bd3478c2cc0465dfd5494340ef388a7cc18f9827313a0fd66fc55e1dac5d4af`. Nästa position **36 518**; Core-granskningen är pågående. Rapport: `Lokalise/2026-12-01-reviewed-core-gap-0299-position-36398-36517/report.md`.

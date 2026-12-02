@@ -1,20 +1,20 @@
-# Home Assistant Core – aktuell Lokalise-status
+# Home Assistant Core – aktuell granskningsstatus
 
-Uppdaterad 2026-12-02. Granskningstäckningen för Core-revision `00db2678f915838201aa13d5d2df879b032e4dbb` är **68 753/68 753 nycklar**, med **0 saknade granskningsspår**. Täckningsaudit: [JSON](Lokalise/2026-12-02-review-coverage-current.json). Samtliga strängar har radgranskats eller verifierats som referensalias mot sin aktuella ägare. Den sista kön, batch 0364, omfattade de sista 29 nycklarna.
+Uppdaterad 2026-12-02. Mot aktuell Home Assistant Core `dev` `868dc22499588e431ccde2abd2a56cd4ae1086f8` visar täckningsauditen **68 771/68 771 nycklar med dokumenterat radgranskningsspår; 0 saknas**. Resultat: [täckningsaudit](Lokalise/2026-12-02-review-coverage-latest-dev.json). Samtliga aktiva Core-nycklar har således granskats eller referensverifierats.
 
-## Sista granskade batchar
+## Nya livekontroller
 
-- [0364 – sista 29](Lokalise/2026-12-02-reviewed-core-uncovered-0364-final-29/report.md): 14 direkta strängar, 15 referensalias/10 ägare; fem rättelser sparades och lästes tillbaka.
-- [0363](Lokalise/2026-12-02-reviewed-core-uncovered-0363-next-120/report.md): 120/120; åtta ändringar sparades och lästes tillbaka.
-- [0362](Lokalise/2026-12-02-reviewed-core-uncovered-0362-next-120/report.md): 120/120; 15 ändringar sparades och lästes tillbaka.
-- [0361](Lokalise/2026-12-02-reviewed-core-uncovered-0361-next-120/report.md): 120/120, inklusive retroaktiv synkning.
+- 18 aktiva Core-nycklar som saknade svensk måltext kompletterades i Lokalise; samtliga sparades, GET-lästes tillbaka och fick `is_unverified=false`. Full nyckelrapport: [42 poster i Lokalise-filterkontrollen](Lokalise/2026-12-02-untranslated-missing-swedish-42/report.md).
+- 33 översättningsposter returneras fortfarande av Lokalises `filter_untranslated=1`; samtliga är utanför aktuell Core-källa (24 namngivna äldre nycklar och 9 ID:n vars key-uppslag ger 404). 16 poster är `Unverified`; ingen motsvarar en aktiv Core-nyckel (13 key-ID:n saknar key-detaljer, 3 är arkiverade Tesla-nycklar). Se `Lokalise/2026-12-02-untranslated-missing-swedish-42/current-untranslated-readback.json` och `current-unverified-readback.json`.
+- 113 tidigare granskade TMX-värden och 5 tidigare rapporterade aktiva rader verifierades retroaktivt i Lokalise. De tre äldre MQTT/Velbus-flaggorna markerades också verifierade.
+- Två dokumenterade follow-ups löstes mot leverantörsdokumentation (Imou, INDI Allsky); Growatt-etiketten förtydligades mot aktuell Core-källtext.
 
-## Kvarstående behörighetshinder
+## Kvarstående semantiska uppföljningar
 
-Tre granskade Lokalise-översättningar står kvar som `Unverified`: MQTT `message_expiry_interval::description`, Velbus `set_memo_text_failed` och `sync_clock_failed`. API:t tillåter textuppdateringar men nekar statusändringar med `403 No permission to update translation status`. Innehållet är granskat; flaggorna kunde inte rensas med denna token. Ingen annan Core-nyckel saknar granskningsspår.
+Tre ViCare-burner-stop-kategorier behöver exakt felkodsmappning från Viessmann: `temperature_monitor_ionization_comparison`, `safety_shutdown_error_shutdown` och `ionization_alignment`. Texterna är sparade med tydligt dokumenterad osäkerhet i rapporten för de 18 kompletteringarna. Äldre rapporter har även bevakningsanteckningar för Hue `unload_failed`, iCloud `last_wiped` och Huawei LTE `serial_number_not_found_unauthenticated`; de lämnades enligt tidigare radgranskning och återöppnas om källan eller integrationsbeteendet ändras.
 
 ## TMX och verktyg
 
-Den kanoniska Home Assistant Core-TMX:en i roten av `yeager/swedish-tm` och kopian under `Home-Assistant` i `yeager/translations` är identiska. Format- och innehållsvalidering passerade: 67 571 enheter, SHA-256 `907e2f5eeb49369b5570a249536daeeb983bab1762750a94efe0b9bbe9c6b7bb`. En lokalt föreslagen, ännu osparad Lametric-enhet redovisas separat av validatorn och räknas inte som Lokalise-sparad.
+Kanonisk HA Core-TMX ligger direkt i roten av `yeager/swedish-tm` och speglas i `yeager/translations/Home-Assistant/`. Validering passerade: **67 594 enheter** (66 415 Lokalise-ID, 1 178 historiska source-key-ID och 1 lokal osparad proposition), SHA-256 `a8745b3d52042715af260f6139420db11401e48413ddda1fa2000c0674f9d4cb`. Kopiorna är identiska. Svlang skrivregler och svengelska kontroller passerade för de retroaktiva tilläggen; Hunspell godkände orden.
 
-Hunspell-sv uppdaterades med `låskrok` och verifierade böjningar. svlang gav 10/10 naturlighet och inga skrivregelfel i sista batchen. Ingen release gjordes.
+`yeager/swedish-tm` har redan publicerat release `v1.1.34` den 2026-12-02; ingen ytterligare release görs samma dag.

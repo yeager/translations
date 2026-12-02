@@ -1,5 +1,13 @@
 # Home Assistant Core Lokalise – aktuell status
 
+Uppdaterad 2026-12-02. Se [aktuell granskningsstatus](CURRENT-STATUS-2026-12-02.md) och [täckningsaudit](2026-12-02-review-coverage-latest-dev.json). **68 771/68 771** aktuella Core-nycklar har granskningsspår; 18 tomma mål kompletterades och sparades i Lokalise. Kanonisk TMX validerar med 67 594 enheter.
+
+---
+
+# Historiska status- och batchanteckningar
+
+# Home Assistant Core Lokalise – aktuell status
+
 Uppdaterad 2026-12-01 efter batch 0299. 120/120 poster granskades i position 36 398–36 517; 22 ändringar sparades och API-lästes tillbaka. Nästa position: **36 518**. Alla 120 har `is_unverified=false`; `is_reviewed` nekades av API med 403.
 
 Senaste rapport: [`2026-12-01-reviewed-core-gap-0299-position-36398-36517/report.md`](2026-12-01-reviewed-core-gap-0299-position-36398-36517/report.md). HA/MA-TMX-filer ligger direkt i `swedish-tm`-roten.

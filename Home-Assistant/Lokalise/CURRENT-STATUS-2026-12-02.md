@@ -1,23 +1,20 @@
-# Home Assistant Core – aktuell Lokalise-status
+# Home Assistant Core – aktuell granskningsstatus
 
-Uppdaterad 2026-12-02. Core-granskningen pågår; den är inte färdig. Senaste upstream `dev`: `00db2678f915838201aa13d5d2df879b032e4dbb`.
+Uppdaterad 2026-12-02. Mot aktuell Home Assistant Core `dev` `868dc22499588e431ccde2abd2a56cd4ae1086f8` visar täckningsauditen **68 771/68 771 nycklar med dokumenterat radgranskningsspår; 0 saknas**. Resultat: [täckningsaudit](Lokalise/2026-12-02-review-coverage-latest-dev.json). Samtliga aktiva Core-nycklar har således granskats eller referensverifierats.
 
-## Senaste batcher
+## Nya livekontroller
 
-- **0358:** 120/120 rader granskade (54 direkta och 66 alias/42 ägare); inga ändringar i batchen. [Radrapport](2026-12-02-reviewed-core-uncovered-0358-next-120/report.md). Batch 0356 fick retroaktivt tio korrigeringar sparade och återlästa: [tilläggsrapport](2026-12-02-reviewed-core-uncovered-0356-next-120/retroactive-corrections-2026-12-02.md).
-- **0355:** 120/120 granskade (70 direkta, 50 alias/39 ägare). Fem batchrättelser och en delad ägarrättelse sparades/lästes tillbaka; bland annat Home Assistant-appspråk, varningar till allmänheten och OpenThread Border Router. [Radrapport](2026-12-02-reviewed-core-uncovered-0355-next-120/report.md).
-- **0354:** 120/120 granskade; fyra rättelser för Home Connect och integrationskategorier. [Radrapport](2026-12-02-reviewed-core-uncovered-0354-next-120/report.md).
-- **0353:** 120/120 granskade; 18 rättelser, inklusive app-termer och HASE-fasetikett. [Radrapport](2026-12-02-reviewed-core-uncovered-0353-next-120/report.md).
-- **0352:** 120/120 granskade; fyra Growatt-rättelser, med en IPM-semantikuppföljning kvar. [Radrapport](2026-12-02-reviewed-core-uncovered-0352-next-120/report.md).
-- **0347–0351:** 600/600 granskade; rapporter per batch.
+- 18 aktiva Core-nycklar som saknade svensk måltext kompletterades i Lokalise; samtliga sparades, GET-lästes tillbaka och fick `is_unverified=false`. Full nyckelrapport: [42 poster i Lokalise-filterkontrollen](Lokalise/2026-12-02-untranslated-missing-swedish-42/report.md).
+- 33 översättningsposter returneras fortfarande av Lokalises `filter_untranslated=1`; samtliga är utanför aktuell Core-källa (24 namngivna äldre nycklar och 9 ID:n vars key-uppslag ger 404). 16 poster är `Unverified`; ingen motsvarar en aktiv Core-nyckel (13 key-ID:n saknar key-detaljer, 3 är arkiverade Tesla-nycklar). Se `Lokalise/2026-12-02-untranslated-missing-swedish-42/current-untranslated-readback.json` och `current-unverified-readback.json`.
+- 113 tidigare granskade TMX-värden och 5 tidigare rapporterade aktiva rader verifierades retroaktivt i Lokalise. De tre äldre MQTT/Velbus-flaggorna markerades också verifierade.
+- Två dokumenterade follow-ups löstes mot leverantörsdokumentation (Imou, INDI Allsky); Growatt-etiketten förtydligades mot aktuell Core-källtext.
 
-Lokalise nekar ändring av `is_reviewed`/verifieringsstatus med aktuell token (403); textändringar fungerar och har lästs tillbaka. Ingen Hunspell-paketrelease har gjorts i dag.
+## Kvarstående semantiska uppföljningar
 
-## Täckning och nästa steg
+Tre ViCare-burner-stop-kategorier behöver exakt felkodsmappning från Viessmann: `temperature_monitor_ionization_comparison`, `safety_shutdown_error_shutdown` och `ionization_alignment`. Texterna är sparade med tydligt dokumenterad osäkerhet i rapporten för de 18 kompletteringarna. Äldre rapporter har även bevakningsanteckningar för Hue `unload_failed`, iCloud `last_wiped` och Huawei LTE `serial_number_not_found_unauthenticated`; de lämnades enligt tidigare radgranskning och återöppnas om källan eller integrationsbeteendet ändras.
 
-Strikt täckningskontroll mot Core `00db2678f915838201aa13d5d2df879b032e4dbb` visar **64 475 av 68 753** nycklar med dokumenterat radgranskningsspår och **4 278 utan spår**. Detta mäter granskning, inte tomma mål. Batch 0360 är nästa: första nyckeln är `component::kaco_modbus::config::step::reconfigure::data_description::host`. Aktuell kandidatlistefil och täckning är uppdaterade; kontrollera aktuell källtext, live-Lokalise och referenser före varje beslut. Granskningen är inte klar.
+## TMX och verktyg
 
-## Kvarstående uppföljningar
+Kanonisk HA Core-TMX ligger direkt i roten av `yeager/swedish-tm` och speglas i `yeager/translations/Home-Assistant/`. Validering passerade: **67 594 enheter** (66 415 Lokalise-ID, 1 178 historiska source-key-ID och 1 lokal osparad proposition), SHA-256 `a8745b3d52042715af260f6139420db11401e48413ddda1fa2000c0674f9d4cb`. Kopiorna är identiska. Svlang skrivregler och svengelska kontroller passerade för de retroaktiva tilläggen; Hunspell godkände orden.
 
-- Batch 0352: kontrollera Growatt `inverter_ipm_temperature` mot exakt växelriktarmodell/API; se radrapporten.
-- Tidigare rapporterade saknade källvägar och key-management-uppföljningar kvarstår enligt äldre rapporter. Lokalises statusflaggor kräver Reviewer/review permission; API svarar 403.
+`yeager/swedish-tm` har redan publicerat release `v1.1.34` den 2026-12-02; ingen ytterligare release görs samma dag.

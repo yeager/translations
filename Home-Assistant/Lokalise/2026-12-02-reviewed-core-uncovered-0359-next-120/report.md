@@ -138,6 +138,10 @@ Datum: 2026-12-02. Källrevision: `00db2678f915838201aa13d5d2df879b032e4dbb`. Om
 
 ### Osäkra fall och uppföljningar
 
-- `component::imou::entity::switch::play_sound::name`: ”Prompt sound” kan syfta på ljudprompt som kameran spelar. Behåller ”Informationsljud” tills Imous API-funktionens exakta beteende kan verifieras.
-- `component::indi_allsky::entity::sensor::sqm::name`: SQM är teknisk förkortning inom astronomi; ”Himmelskvalitet” behålls, men bör kontrolleras mot API-måttets definition.
+- `component::imou::entity::switch::play_sound::name`: följdfrågan löstes 2026-12-02 mot Imous officiella API, där `audio.prompt.enabled` är en enhetsinställning för promptljud. Svenskan uppdaterades från ”Informationsljud” till ”Enhetens ljudsignaler” och API-återlästes; se [Imou API](https://open.imou.com/document/capabilities/audio/prompt/) och batch 0358:s `retroactive-imou-prompt-sound-readback.json`.
+- `component::indi_allsky::entity::sensor::sqm::name`: följdfrågan löstes mot aktuell Core-källa, som anger ”Sky quality”, samt INDI Allsky-dokumentation som beskriver SQM som mätning av himlens ljusstyrka. ”Himmelskvalitet” behålls; se [Home Assistant-integrationen](https://www.home-assistant.io/integrations/indi_allsky/) och [INDI Allsky SQM-dokumentation](https://github.com/aaronwmorris/indi-allsky/blob/main/docs/wiki/SQM-Sky-Brightness-Measurement.md).
 
+
+## Retroaktiv uppföljning – 2026-12-02
+
+Imou-etiketten och INDI Allsky-måttet följdes upp enligt ovan; för Imou se batch 0358, `retroactive-imou-prompt-sound-readback.json`.

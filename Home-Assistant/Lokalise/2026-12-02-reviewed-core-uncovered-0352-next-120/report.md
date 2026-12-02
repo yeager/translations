@@ -131,7 +131,7 @@ Datum: 2026-12-02. Källrevision: `00db2678f915838201aa13d5d2df879b032e4dbb`. Om
 
 ## Osäker uppföljning
 
-- `component::growatt_server::entity::sensor::inverter_ipm_temperature::name`: källan säger “Intelligent Power Management temperature”, medan API-fältet är `ipmTemperature`; Growatt använder IPM även för “Intelligent Power Module”. Behåll befintlig svenska tills betydelsen verifierats mot exakt växelriktarmodell/API.
+- `component::growatt_server::entity::sensor::inverter_ipm_temperature::name`: uppföljningen om källbetydelsen löstes mot aktuell Core-källa `868dc22499588e431ccde2abd2a56cd4ae1086f8`, som uttryckligen anger “Intelligent Power Management temperature”. Översättningen ändrades till ”Temperatur för intelligent effektstyrning” och sparades/lästes tillbaka i Lokalise. API-fältet heter `ipmTemperature`; detta fältnamn ändrar inte den synliga källtextens uttryckliga betydelse.
 
 ## Verktygskontroll
 
@@ -144,3 +144,7 @@ Datum: 2026-12-02. Källrevision: `00db2678f915838201aa13d5d2df879b032e4dbb`. Om
 - 16/16 referensalias matchar sina livehämtade ägare; inga ägare saknas.
 - Alla batchöversättningar är ifyllda, icke-plurala och platshållare matchar.
 - Fyra korrigeringar sparades och återlästes. Lokalise-statusflaggan kan inte ändras med denna token (403 `No permission to update translation status`).
+
+## Retroaktiv uppföljning – 2026-12-02
+
+`component::growatt_server::entity::sensor::inverter_ipm_temperature::name` ändrades från **Temperatur för Intelligent Power Management** till **Temperatur för intelligent effektstyrning**. Aktuell Core-källa expanderar IPM som “Intelligent Power Management”; ändringen sparades och GET-lästes tillbaka via Lokalise API (`is_unverified=false`). Spår: `retroactive-growatt-ipm-readback.json`.

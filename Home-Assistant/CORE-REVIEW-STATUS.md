@@ -1,12 +1,12 @@
-## Aktuell slutkontroll – 2026-12-02
+# Home Assistant Core – aktuell slutkontroll
 
-Home Assistant Core `00db2678f915838201aa13d5d2df879b032e4dbb`: den fullständiga nyckelinventeringen innehåller **68 753 nycklar** och täckningsaudit visar **68 753/68 753 med dokumenterat granskningsspår; 0 saknas**. Slutrapportens audit: `Lokalise/2026-12-02-review-coverage-current.json`. Detta anger att varje källnyckel har granskats eller referensverifierats; det ändrar inte översättningsposternas Lokalise-reviewstatus.
+Uppdaterad 2026-12-02 mot Home Assistant Core `dev` `868dc22499588e431ccde2abd2a56cd4ae1086f8`: **68 771 nycklar, 68 771 med dokumenterat granskningsspår, 0 saknas**. Full audit: [Lokalise/2026-12-02-review-coverage-latest-dev.json](Lokalise/2026-12-02-review-coverage-latest-dev.json).
 
-Sista tidigare otäckta omgångarna: [0361](Lokalise/2026-12-02-reviewed-core-uncovered-0361-next-120/report.md), [0362](Lokalise/2026-12-02-reviewed-core-uncovered-0362-next-120/report.md), [0363](Lokalise/2026-12-02-reviewed-core-uncovered-0363-next-120/report.md) och [0364](Lokalise/2026-12-02-reviewed-core-uncovered-0364-final-29/report.md). De täckte 389 kandidatrader; 0364 slutförde de sista 29. Sista omgången sparade och API-återläste fem rättelser. Totalt 29 nycklar i slutbatchen: 14 direkta poster och 15 alias mot 10 live-verifierade ägare. Slutlig rot-TMX innehåller 67 571 enheter, XML/platshållarvalidering passerade och de två kopiorna i `translations` och `swedish-tm` är identiska (SHA-256 `907e2f5eeb49369b5570a249536daeeb983bab1762750a94efe0b9bbe9c6b7bb`).
+De sista rapporterade granskningsomgångarna omfattade batch 0361–0364. 18 aktuella Core-nycklar som saknade svensk text har nu kompletterats, sparats och API-lästs tillbaka. Fullständig avstämning av tomma mål, äldre källfrånvarande poster och osäkra formuleringar: [Lokalise/2026-12-02-untranslated-missing-swedish-42/report.md](Lokalise/2026-12-02-untranslated-missing-swedish-42/report.md).
 
-Tre granskade poster har fortfarande Lokalise-flaggan `Unverified`: MQTT `message_expiry_interval::description` samt Velbus `set_memo_text_failed` och `sync_clock_failed`. Textvärdena har kontrollerats; API:t avvisar statusändring med `403 No permission to update translation status`. Flaggan är därför ett behörighetshinder, inte en rad som hoppats över. Tidigare osäkerheter i Local Calendar och Teslas Storm Watch har följts upp och dokumenterats som lösta i respektive rapport. Hunspell-sv fick den regelbundna sammansättningen `låskrok` med böjningar; ingen paketrelease gjordes.
+TMX validerar med 67 594 enheter och är identisk i roten av `yeager/swedish-tm` samt under `Home-Assistant/` i `yeager/translations`. Inga aktiva Core-nycklar saknar svenska enligt den aktuella Lokalise API-kontrollen. Tre ViCare-kategorier har ännu ingen verifierad leverantörsmappning; de är dokumenterade som öppna semantiska uppföljningar.
 
-Historiska batchanteckningar följer nedan. Äldre totalsiffror och köpositioner är historiska och ska inte användas som aktuell täckningsstatus. Se även [aktuell status](CURRENT-STATUS-2026-12-02.md).
+## Historiska batchanteckningar
 
 ## 2026-12-01 – batch 0291 (position 35 438–35 557)
 

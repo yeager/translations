@@ -1,6 +1,14 @@
-## Aktuellt – 2026-12-02, batches 0347–0356
+# Home Assistant Core – aktuell granskningsstatus
 
-Batchar 0347–0356: **1 200/1 200** rader granskade mot Core `00db2678f915838201aa13d5d2df879b032e4dbb` och live-Lokalise. **43 korrigeringar** sparades och lästes tillbaka; 508 referensalias jämfördes med liveägare och matchar. Platshållare matchade; inga tomma mål eller pluralposter. Batch 0355 rättade fyra direkta rader och en aliasrad samt en delad ägare retroaktivt; batch 0356 gav sex rättelser för Homematic IP, PIN-hjälp, HomeWizard-flöde, Hot Spring-lägen och HTTPS-hjälp. Hunspell fick `Habiticas` och `Helty`-former; 22/22 tester passerade. Ingen paketrelease. Lokalise-reviewstatus kan inte ändras med denna token (403). HA-TMX validerar med **67 022** poster; SHA-256 `5dcfebb8dd1b8e8a5f83ddd02c76fca89b934ce0369adcad3a156bc3a7b6b0ea`. Strikt täckning: **64 115/68 753**, **4 638** saknar radgranskningsspår. Batch 0357 hämtad live men ännu inte granskad. [Batch 0356](Lokalise/2026-12-02-reviewed-core-uncovered-0356-next-120/report.md); [status](CURRENT-STATUS-2026-12-02.md).
+Uppdaterad 2026-12-02 mot Core `dev` `868dc22499588e431ccde2abd2a56cd4ae1086f8`: **68 771/68 771 nycklar spårade; 0 saknade granskningsspår**. Senaste audit finns i [2026-12-02-review-coverage-latest-dev.json](2026-12-02-review-coverage-latest-dev.json).
+
+Senaste komplettering: 18 aktiva tomma svenska mål sparade och API-lästa tillbaka; full nyckelrapport [2026-12-02-untranslated-missing-swedish-42/report.md](2026-12-02-untranslated-missing-swedish-42/report.md). Efter retroaktiv statusavstämning har inga aktiva Core-nycklar `is_unverified=true`. Kvarvarande 16 sådana poster saknar aktiv Core-källa (13 key-ID:n utan key-detaljer, 3 arkiverade Tesla-rader). Alla 33 liveposter i `filter_untranslated=1` saknas också i aktuell Core-källa.
+
+TMX i `yeager/swedish-tm`-roten och `yeager/translations/Home-Assistant/` är identiska, validerade med 67 594 enheter och SHA-256 `a8745b3d52042715af260f6139420db11401e48413ddda1fa2000c0674f9d4cb`. En lokal osparad LaMetric-proposition är fortsatt tydligt skild från Lokalise-sparade värden.
+
+Öppna semantiska uppföljningar: tre ViCare-kategorier kräver leverantörens exakta felkodsmappning; bevakningsnoter för Hue, iCloud och Huawei LTE finns kvar enligt rapporterna. Äldre Lokalise-reviewhindret är inte längre aktuellt för flaggan `is_unverified`: den retroaktiva flaggändringen fungerade.
+
+---
 
 ## 2026-12-01 – batch 0299 (position 36 398–36 517)
 

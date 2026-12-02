@@ -138,6 +138,10 @@ Datum: 2026-12-02. Källrevision: `00db2678f915838201aa13d5d2df879b032e4dbb`. Om
 
 ### Osäkra fall och uppföljningar
 
-- `component::imou::entity::switch::play_sound::name`: ”Prompt sound” kan syfta på uppmaningsljud som kameran spelar. Behåller ”Informationsljud” tills Imou API-funktionens exakta beteende kan verifieras.
+- `component::imou::entity::switch::play_sound::name`: uppföljningen löstes 2026-12-02. Imous officiella API anger att `audio.prompt.enabled` är en enhetsinställning för promptljud. Efter kontroll av integrationens enhetsswitch ändrades ”Informationsljud” till ”Enhetens ljudsignaler”; texten sparades och lästes tillbaka. Se [Imou prompt-sound API](https://open.imou.com/document/capabilities/audio/prompt/), [Imou kapabiliteter](https://open.imou.com/document/api/legacy/ability-switch/) och `retroactive-imou-prompt-sound-readback.json`.
 - `component::indi_allsky::entity::sensor::sqm::name`: SQM är teknisk förkortning för sky quality meter/measurement i astronomiskt sammanhang; ”Himmelskvalitet” behålls, men bör kontrolleras mot enhetens API-måttdefinition.
 
+
+## Retroaktiv uppföljning – 2026-12-02
+
+`component::imou::entity::switch::play_sound::name` uppdaterades från **Informationsljud** till **Enhetens ljudsignaler** efter kontroll av Imous officiella `audio.prompt.enabled`-funktion. Lokalise API återläste den nya texten; `is_unverified=false`. TMX uppdaterad med aktuell källrevision `868dc22499588e431ccde2abd2a56cd4ae1086f8`.
