@@ -18,3 +18,12 @@
 - [Unified diff](gnome-applets.master.sv.review.diff)
 - [Senaste POT](gnome-applets.master.latest-2026-12-01.pot)
 - [l10n-lint-resultat](l10n-lint.json)
+
+## Inskickning 2026-12-02
+
+- Damned Lies-aktivitet: https://l10n.gnome.org/vertimus/gnome-applets/master/po/sv/
+- Kommentar: `Granskad och klar`
+- Statistik efter uppladdning: 377 översatta, 0 fuzzy, 0 oöversatta.
+- Rättade befintliga strängar: 127.
+- Sammanslagen PO-fil matchar granskad fil semantiskt: ja. `msgcmp` och `msgfmt --check --check-format`: godkända.
+- Uppladdningsbekräftelse: `submission.json`; sammanslagen PO: `gnome-applets.master.action-uploaded.merged.po`.

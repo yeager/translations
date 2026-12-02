@@ -22,3 +22,12 @@
 - [l10n-lint](l10n-lint-final.json)
 - [Egen validering](custom-validation.json)
 - [TM-uppdatering](TM-uppdatering.json)
+
+## Inskickning 2026-12-02
+
+- Damned Lies-aktivitet: https://l10n.gnome.org/vertimus/totem/master/po/sv/
+- Kommentar: `Granskad och klar`
+- Statistik efter uppladdning: 381 översatta, 0 fuzzy, 0 oöversatta.
+- Rättade befintliga strängar: 133.
+- Sammanslagen PO-fil matchar granskad fil semantiskt: ja. `msgcmp` och `msgfmt --check --check-format`: godkända.
+- Uppladdningsbekräftelse: `submission.json`; sammanslagen PO: `totem.master.action-uploaded.merged.po`.

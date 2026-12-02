@@ -29,3 +29,12 @@ Alla 359 katalogposter har radgranskats mot den senaste POT-filen och källkoden
 - [Aktivitetssida](activity-current.html)
 - [Valideringsrapport](validation.json), [l10n-lint](l10n-lint.json), [formatkontroller](custom-format-checks.json)
 - [Hunspell-undantag](hunspell-sv-undantag.md)
+
+## Inskickning 2026-12-02
+
+- Damned Lies-aktivitet: https://l10n.gnome.org/vertimus/phosh-mobile-settings/main/po/sv/
+- Kommentar: `Granskad och klar`
+- Statistik efter uppladdning: 359 översatta, 0 fuzzy, 0 oöversatta.
+- Rättade befintliga strängar: 107.
+- Sammanslagen PO-fil matchar granskad fil semantiskt: ja. `msgcmp` och `msgfmt --check --check-format`: godkända.
+- Uppladdningsbekräftelse: `submission.json`; sammanslagen PO: `phosh-mobile-settings.main.action-uploaded.merged.po`.

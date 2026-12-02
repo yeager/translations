@@ -24,3 +24,12 @@ Ingen uppladdning till Damned Lies har gjorts.
 - `validation.json`, `l10n-lint*.json`, `custom-format-checks.json` — valideringsunderlag
 - `hunspell-sv-*` — Hunspell-underlag och dokumenterade undantag
 - `tm-update.json` — TM-uppdatering
+
+## Inskickning 2026-12-02
+
+- Damned Lies-aktivitet: https://l10n.gnome.org/vertimus/phosh/main/po/sv/
+- Kommentar: `Granskad och klar`
+- Statistik efter uppladdning: 331 översatta, 0 fuzzy, 0 oöversatta.
+- Rättade befintliga strängar: 71.
+- Sammanslagen PO-fil matchar granskad fil semantiskt: ja. `msgcmp` och `msgfmt --check --check-format`: godkända.
+- Uppladdningsbekräftelse: `submission.json`; sammanslagen PO: `phosh.main.action-uploaded.merged.po`.

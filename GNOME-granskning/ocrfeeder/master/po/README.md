@@ -21,3 +21,12 @@ GNOME-TM uppdaterades med samtliga 320 granskade käll-/målpar. Av 242 befintli
 - `ocrfeeder.master.sv.review.diff`: unified diff
 - `ocrfeeder.master.pot`: aktuell POT
 - `validation.json`: källor, hashvärden och valideringsresultat
+
+## Inskickning 2026-12-02
+
+- Damned Lies-aktivitet: https://l10n.gnome.org/vertimus/ocrfeeder/master/po/sv/
+- Kommentar: `Granskad och klar`
+- Statistik efter uppladdning: 321 översatta, 0 fuzzy, 0 oöversatta.
+- Rättade befintliga strängar: 77.
+- Sammanslagen PO-fil matchar granskad fil semantiskt: ja. `msgcmp` och `msgfmt --check --check-format`: godkända.
+- Uppladdningsbekräftelse: `submission.json`; sammanslagen PO: `ocrfeeder.master.action-uploaded.merged.po`.
