@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-02 02:32 UTC; rapport uppdaterad 2026-12-02 09:47 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-02 02:32 UTC; rapport uppdaterad 2026-12-02 10:07 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md).
 
@@ -14,15 +14,15 @@ Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md).
 
 ## Granskningsstatistik
 
-- Kataloger med lokal statusnotering: 453
-- Kompletta och verifierade mot aktuell POT: 122
+- Kataloger med lokal statusnotering: 454
+- Kompletta och verifierade mot aktuell POT: 123
 - Helt klara och inskickade: 112
 - Helt klara utan ändringar: 1
 - Granskade och klara i inskickningskö: 0
-- Kompletta men blockerade för inskickning: 9
-- Kataloger med ändringar: 379
-- Ändrade strängar i aktuella kataloggranskningar: 26,283
-- Kataloger som behöver arbete lokalt: 455
+- Kompletta men blockerade för inskickning: 10
+- Kataloger med ändringar: 380
+- Ändrade strängar i aktuella kataloggranskningar: 26,321
+- Kataloger som behöver arbete lokalt: 454
 - Strängar totalt: 229,549
 
 Kolumnerna Översatta/Fuzzy/Oöversatta utgår från den senaste hämtade GNOME-inventeringen. En katalogs senaste sammanslagna fil ersätter liststatistiken endast när aktivitetssidan, aktuell POT, totalantalet och filmatchningen är verifierade; skillnaden dokumenteras i noteringen. `X` visas endast när en lokalt granskad fil uttryckligen verifierats komplett mot aktuell POT. Tidigare uppladdningar utan sådan verifiering markeras **Kräver verifiering mot aktuell POT**. Kompletta filer som inte kan skickas in på grund av en extern spärr listas separat. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen.
@@ -155,7 +155,7 @@ Kolumnerna Översatta/Fuzzy/Oöversatta utgår från den senaste hämtade GNOME-
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | Status / GNOME-statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
 
-## Helt klara men blockerade för inskickning (9)
+## Helt klara men blockerade för inskickning (10)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | Status / GNOME-statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -165,11 +165,12 @@ Kolumnerna Översatta/Fuzzy/Oöversatta utgår från den senaste hämtade GNOME-
 | Dokumentation | Default (71% translated) | [Endeavour](https://l10n.gnome.org/vertimus/endeavour/main/help/sv/) | main | 86 | 0 | 0 | Klar | X | 46 | Externt blockerad (2026-11-30): Alla 86 aktiva PO-poster radgranskade mot senaste POT (2026-11-10 11:47+0000) och upstream main. 46 befintliga översättningar rättade, 0 nya, 0 fuzzy och 0 oöversatta. msgcmp, msgfmt --check --check-format, l10n-lint (0 fel/0 varningar), XML-, markup- och platshållarkontroller godkända. Hunspell-undantag dokumenterade i modulrapporten. Inskickning blockerad: Damned Lies kräver autentisering och medlemskap i svenska teamet. [original](endeavour/main/help/endeavour.main.help.sv.original.po), [granskad](endeavour/main/help/endeavour.main.help.sv.reviewed.po), [diff](endeavour/main/help/endeavour.main.help.sv.review.diff), [notering](endeavour/main/help/README.md) |
 | Gränssnitt | Default (99% translated) | [gdm](https://l10n.gnome.org/vertimus/gdm/gnome-51/po/sv/) | gnome-51 | 118 | 0 | 0 | Klar | X | 5 | Externt blockerad (2026-11-30): Alla 118 poster del senaste POT (2026-11-24 18:08+0000) matchar den nyligen granskade main-katalogen; 5 befintliga översättningar återanvändes från main. Validering godkänd. Uppladdning blockerad av autentiserings- och medlemskapskrav för svenska teamet. [original](gdm/gnome-51/po/gdm.gnome-51.sv.original.po), [granskad](gdm/gnome-51/po/gdm.gnome-51.sv.reviewed.po), [diff](gdm/gnome-51/po/gdm.gnome-51.sv.review.diff), [notering](gdm/gnome-51/po/README.md) |
 | Gränssnitt | Default (99% translated) | [gnome-initial-setup](https://l10n.gnome.org/vertimus/gnome-initial-setup/gnome-51/po/sv/) | gnome-51 | 144 | 0 | 0 | Klar | X | 20 | Externt blockerad (2026-11-30): 144/144 aktiva poster kompletta mot senaste POT; 20 befintliga översättningar uppdaterades från nyligen granskad main-katalog med samma engelska nyckel. Den branchunika All done! kontrollerades mot UI-källan. Validering godkänd. Uppladdning blockerad av krav på autentisering och medlemskap i svenska teamet. [original](gnome-initial-setup/gnome-51/po/gnome-initial-setup.gnome-51.sv.original.po), [granskad](gnome-initial-setup/gnome-51/po/gnome-initial-setup.gnome-51.sv.reviewed.po), [diff](gnome-initial-setup/gnome-51/po/gnome-initial-setup.gnome-51.sv.review.diff), [notering](gnome-initial-setup/gnome-51/po/README.md) |
+| Dokumentation | Default (71% translated) | [gnome-taquin](https://l10n.gnome.org/vertimus/gnome-taquin/master/help/sv/) | master | 66 | 0 | 0 | Klar | X | 38 | Externt blockerad (2026-12-02): Alla 66 strängar radgranskade mot senaste POT (skapad 2026-12-01 11:51 UTC); 38 befintliga översättningar rättade. 0 nya, 0 fuzzy och 0 oöversatta. msgcmp, msgfmt, l10n-lint och egen formatkontroll godkända; Hunspell-SV-undantag dokumenterade. Uppladdning blockerad: Damned Lies API erbjuder endast ReserveForTranslation och WriteAComment för kontot; UploadTranslation saknas. Aktivitetssidan säger att uppladdning kräver medlemskap i den svenska gruppen. [original](gnome-taquin/master/help/gnome-taquin-help.master.sv.original.po), [granskad](gnome-taquin/master/help/gnome-taquin-help.master.sv.reviewed.po), [diff](gnome-taquin/master/help/gnome-taquin-help.master.sv.review.diff), [notering](gnome-taquin/master/help/README.md) |
 | Gränssnitt | Default (99% translated) | [iotas](https://l10n.gnome.org/vertimus/iotas/main/po/sv/) | main | 301 | 0 | 0 | Klar | X | 124 | Externt blockerad (2026-12-02): Alla 301 aktiva poster radgranskade mot senaste POT (2026-12-01): 301 översatta, 0 fuzzy, 0 oöversatta. 124 befintliga översättningar rättade, 0 nya. msgcmp, msgfmt och l10n-lint godkända; Hunspell-SV och formatkontroller dokumenterade. Uppladdning blockerad: källkoden förbjuder AI-genererat innehåll i projektbidrag. Ingen GNOME-inskickning. [original](iotas/main/po/iotas.main.sv.original.po), [granskad](iotas/main/po/iotas.main.sv.reviewed.po), [diff](iotas/main/po/iotas.main.sv.review.diff), [notering](iotas/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [malcontent](https://l10n.gnome.org/vertimus/malcontent/main/po/sv/) | main | 236 | 0 | 0 | Klar | X | 80 | Externt blockerad (2026-12-02): Alla 236 strängar radgranskade mot aktuell POT: 0 nya översättningar och 80 befintliga rättade; slutresultat 236/0/0. msgcmp, msgfmt --check --check-format, l10n-lint, Hunspell-SV och formatjämförelser godkända. Damned Lies markerar projektet som skrivskyddat och hänvisar till extern fork/MR-arbetsgång. Ingen uppladdning eller extern merge request har gjorts. [original](malcontent/main/po/malcontent.main.sv.original.po), [granskad](malcontent/main/po/malcontent.main.sv.reviewed.po), [diff](malcontent/main/po/malcontent.main.sv.review.diff), [notering](malcontent/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [quadrapassel](https://l10n.gnome.org/vertimus/quadrapassel/gnome-51/po/sv/) | gnome-51 | 103 | 0 | 0 | Klar | X | 54 | Externt blockerad (2026-12-02): Hela 103-strängarskatalogen är radgranskad mot aktuell POT (103 översatta, 0 fuzzy, 0 oöversatta); 54 befintliga poster rättades och 0 nya lades till. msgfmt, msgcmp, l10n-lint (0 fel/0 varningar) samt egna kontroller av nycklar, platshållare, markup, radbrytningar och acceleratorantal godkända. Aktivitetssidan visar att en annan gren (main) har pågående aktivitet och säger att användaren behöver vara inloggad och medlem i Swedish-teamet för att skapa en åtgärd. Ingen inskickning gjord. [original](quadrapassel/gnome-51/po/quadrapassel.gnome-51.sv.original.po), [granskad](quadrapassel/gnome-51/po/quadrapassel.gnome-51.sv.reviewed.po), [diff](quadrapassel/gnome-51/po/quadrapassel.gnome-51.sv.review.diff), [notering](quadrapassel/gnome-51/po/README.md) |
 
-## Behöver arbete (455)
+## Behöver arbete (454)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | Status / GNOME-statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -456,7 +457,6 @@ Kolumnerna Översatta/Fuzzy/Oöversatta utgår från den senaste hämtade GNOME-
 | Dokumentation | Default (71% translated) | [gnome-sudoku](https://l10n.gnome.org/vertimus/gnome-sudoku/gnome-51/help/sv/) | gnome-51 | 118 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [gnome-system-monitor](https://l10n.gnome.org/vertimus/gnome-system-monitor/main/po/sv/) | main | 380 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [gnome-system-monitor](https://l10n.gnome.org/vertimus/gnome-system-monitor/main/help/sv/) | main | 258 | 0 | 0 | Klar |  | — | Ej granskad |
-| Dokumentation | Default (71% translated) | [gnome-taquin](https://l10n.gnome.org/vertimus/gnome-taquin/master/help/sv/) | master | 66 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [gnome-terminal](https://l10n.gnome.org/vertimus/gnome-terminal/gnome-51/po/sv/) | gnome-51 | 533 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [gnome-terminal](https://l10n.gnome.org/vertimus/gnome-terminal/master/help/sv/) | master | 496 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [gnome-terminal](https://l10n.gnome.org/vertimus/gnome-terminal/gnome-51/help/sv/) | gnome-51 | 496 | 0 | 0 | Klar |  | — | Ej granskad |
