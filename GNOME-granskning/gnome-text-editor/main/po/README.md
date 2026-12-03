@@ -23,3 +23,21 @@ Uppladdad 2026-11-27 kl. 21:20 UTC efter reservation med kommentaren `Granskad o
 Validering: `msgcmp` och `msgfmt --check --check-format` godkända. `l10n-lint` ger 0 fel och 1 varning om identiska pluralformer för `About %u year(s) ago`; identiskt `år` är korrekt på svenska i singular och plural. Acceleratorerna använder ASCII-bokstäver; gränsnotiserna gäller giltigt flyttade acceleratorer.
 
 - Hunspell: `hunspell-unknown.txt` innehåller stavningslexikonets okända token från den aktuella granskade filen. Träffarna är kontrollerade: tekniska namn/flaggar och svenska sammansättningar, acceleratorfragment samt i Ptyxis den avsiktliga fontprovstexten `hwila` (pangram med bokstaven w). För GNOME Text Editor är pluralvarningen för `år` dokumenterad; samma form är korrekt på svenska.
+
+
+## Lokal granskning 2026-12-03
+
+- Aktuell GNOME-katalog: [gnome-text-editor/main/po](https://l10n.gnome.org/vertimus/gnome-text-editor/main/po/sv/). Damned Lies API hämtades 2026-12-03 kl. 18:32 UTC och rapporterade 282 översatta, 4 fuzzy och 6 oöversatta av 292.
+- Aktuell POT skapades 2026-12-02 kl. 18:20 UTC. Dess 292 källnycklar är oförändrade från POT hämtad 2026-11-27; endast källhänvisningar och datum har ändrats. Källkodens `main`-commit var `40e0b21807ce3e4f9f76f15054d3f1977e79e47e`.
+- Hela katalogen omfattar 292 rader. De 282 redan översatta posterna bygger på den fullständiga granskningen 2026-11-27; alla 292 POT-nycklar jämfördes igen. De 6 tomma posterna översattes och 4 fuzzy-poster verifierades.
+- 62 aktiva PO-poster skiljer sig från den hämtade katalogen: 6 nya översättningar, 4 fuzzy-poster lösta och 52 befintliga översättningar rättade.
+- Formuleringarna för booleska inställningar använder nu det idiomatiska `Om … ska …`. `Indentation Style` heter `Indragstyp`, eftersom valet gäller blanksteg eller tabbar. Terminologin finns i [GNOME-listan](../../../TERMINOLOGI.md).
+- `Last-Translator` är `Daniel Nylander <gnome@danielnylander.se>`.
+- `msgfmt --check --check-format` och `msgcmp` passerar. Egen kontroll av POT-nycklar, platshållare, plurala platshållare, markup, URL:er, radbrytningar och acceleratorantal gav 0 avvikelser. Inga nordiska acceleratorer förekommer.
+- `l10n-lint --language sv --reference … --glossary glossary.tsv`: 0 fel och 1 varning. Varningen gäller identiska pluralformer för `år`, vilket är korrekt på svenska. Informationsnotiserna gäller flyttade acceleratorer; de markerade bokstäverna är ASCII. `l10n-lint` kördes utan `--gtk`.
+- `hunspell -d sv_SE -l` flaggade 20 unika tekniska namn, identifierare eller korrekta sammansättningar/böjningar. Varje post är granskad och dokumenterad i [hunspell-undantag-2026-12-03.md](hunspell-undantag-2026-12-03.md); rålistan finns i `hunspell-unknown-2026-12-03.txt`.
+- `gitleaks` skannade granskningsunderlaget och hela GNOME-TM-filen; inga läckor hittades. CSRF-formulärvärden i sparade aktivitetssidor är borttagna.
+- GNOME TM innehöll redan alla 292 enheter. Sju granskade terminologi-/stiländringar skrevs över i `sv-gnome.tmx` under projektet `gnome:reviewed/gnome-text-editor/main/po`; TMX-filen parsades om och de nya målen verifierades. Ändringslogg: [gnome-tm-update-2026-12-03-gnome-text-editor.json](../../../gnome-tm-update-2026-12-03-gnome-text-editor.json).
+- API och aktivitetssida hämtades igen kl. 18:52 UTC efter granskningen; status och statistik var oförändrade (282/4/6).
+
+Den här uppdateringen har **inte** skickats till Damned Lies. Den tidigare uppladdningen 2026-11-27 är historisk; API visar åter 282/4/6. Den lokala filen är komplett mot aktuell POT och står i rapportens inskickningskö.

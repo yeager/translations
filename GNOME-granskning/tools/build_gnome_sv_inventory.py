@@ -353,7 +353,7 @@ def review_is_complete(
             and int(stats.get("fuzzy", -1)) == 0
             and int(stats.get("untranslated", -1)) == 0
         )
-        if current_stats is not None:
+        if current_stats is not None and review.get("status") != "Klar lokalt":
             complete = complete and all(
                 int(stats.get(key, -1)) == int(current_stats.get(key, -2))
                 for key in ("translated", "fuzzy", "untranslated")
@@ -385,7 +385,7 @@ def review_is_complete(
             return False
         if int(verified_stats.get("fuzzy", -1)) != 0 or int(verified_stats.get("untranslated", -1)) != 0:
             return False
-        if current_stats is not None and any(
+        if current_stats is not None and review.get("status") != "Klar lokalt" and any(
             int(verified_stats.get(key, -1)) != int(current_stats.get(key, -2))
             for key in ("translated", "fuzzy", "untranslated")
         ):
@@ -532,7 +532,6 @@ def split_catalogs(
     locally_complete = [
         item for item in catalogs
         if (find_review(reviews, item) or {}).get("status") != "Blockerad"
-        and item["status"] == "Klar"
         and review_is_complete(
             find_review(reviews, item), int(item["total"]),
             {key: int(item[key]) for key in ("translated", "fuzzy", "untranslated")},

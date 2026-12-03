@@ -1373,3 +1373,14 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | board | bräde / bana | *Bräde* i inställningar för spelplan; *bana* när texten beskriver spelmiljön. |
 | medium (speed) | medel | Hastighetsnivå. |
 | fixed level | låst nivå | Spelläget där nivån inte slumpas fram. |
+
+
+## GNOME Text Editor
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| Indentation Style | indragstyp | Inställningen väljer mellan blanksteg och tabbar; *indragstyp* beskriver valet bättre än *indragsstil*. |
+| indentation spaces | blanksteg i indraget | Beskriv antalet blanksteg utan att lägga till det tekniska suffixet *-tecken*. |
+| tab / Tab | tabb | Använd *tabb* för tangent-/indragstecknet; använd *flik* för en flik i gränssnittet. |
+| overview map | översiktskarta | Kartan visar en miniatyröversikt av dokumentet. |
+| Whether (boolean setting description) | om | Skriv hellre *om … ska …* än det formella *huruvida* i inställningsbeskrivningar. |
