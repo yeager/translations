@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-03 02:35 UTC; rapport uppdaterad 2026-12-03 18:17 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-03 02:35 UTC; rapport uppdaterad 2026-12-03 18:26 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-03.json) — 392 kompletta kataloger samt granskade rättelser i 46 pågående kataloger.
 
@@ -15,12 +15,12 @@ Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsr
 
 ## Granskningsstatistik
 
-Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 1 komplett(e) katalog(er).
+Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 0 komplett(e) katalog(er).
 
 - Kataloger med granskningspost: 508
-- Helt klara och inskickade: 142
+- Helt klara och inskickade: 143
 - Helt klara utan ändringar: 0
-- Granskade och klara i inskickningskö: 1
+- Granskade och klara i inskickningskö: 0
 - Kataloger blockerade eller arkiverade: 71
 - Kataloger med ändringar i granskningsarkivet: 420
 - Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: 277
@@ -30,7 +30,7 @@ Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte anta
 
 Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstiden. När en senare inskickning har verifierats mot aktuell POT och sammanslagen PO används dess statistik för katalogen. Historiska gransknings- eller inskickningsnoteringar vars statistik inte matchar dagens inventering eller som saknar verifiering mot aktuell POT listas separat under **Aktuell POT-verifiering eller statistikmatchning saknas**; de räknas inte som klara och får inget `X`. Arkiverade moduler och andra blockerade kataloger listas separat och räknas inte som lokalt granskningsarbete. **Klar lokalt** visar `X` endast när den aktuella katalogen har verifierats komplett och fuzzy-fri. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen.
 
-## Helt klara och inskickade (142)
+## Helt klara och inskickade (143)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -146,6 +146,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Dokumentation | Default (71% translated) | [moserial](https://l10n.gnome.org/vertimus/moserial/master/help/sv/) | master | 82 | 0 | 0 | Klar | X | 56 | Klar och inskickad (2026-12-02): Alla 82 aktiva strängar är radgranskade mot senaste POT; 56 befintliga översättningar rättades. 0 fuzzy och 0 oöversatta. Uppladdad till Damned Lies 2026-12-02 med ‘Granskad och klar’ (åtgärd 1583222). Aktivitetssidan visar 100 %; den inskickade sammanslagna PO-filen matchar den granskade filen semantiskt och msgcmp/msgfmt --check --check-format godkänns. [original](moserial/master/help/moserial.master.help.sv.original.po), [granskad](moserial/master/help/moserial.master.help.sv.reviewed.po), [diff](moserial/master/help/moserial.master.help.sv.review.diff), [notering](moserial/master/help/README.md) |
 | Gränssnitt | Default (99% translated) | [mutter](https://l10n.gnome.org/vertimus/mutter/gnome-51/po/sv/) | gnome-51 | 176 | 0 | 0 | Klar | X | 94 | Klar och inskickad (2026-12-02): Samtliga 176 strängar radgranskade mot aktuell POT och källkod på gnome-51. 94 befintliga översättningar rättade; 0 nya, 0 fuzzy och 0 oöversatta. msgcmp, msgfmt --check --check-format, l10n-lint (0 fel/0 varningar), Hunspell-SV samt kontroller av platshållare, markup och acceleratorer godkända. Uppladdad 2026-12-02 (åtgärd 1583164) med kommentaren ”Granskad och klar”. Damned Lies bekräftar 176/0/0; aktivitetssidan visar kommentaren. [original](mutter/gnome-51/po/mutter.gnome-51.sv.original.po), [granskad](mutter/gnome-51/po/mutter.gnome-51.sv.reviewed.po), [diff](mutter/gnome-51/po/mutter.gnome-51.sv.review.diff), [notering](mutter/gnome-51/po/README.md) |
 | Gränssnitt | Default (99% translated) | [mutter](https://l10n.gnome.org/vertimus/mutter/main/po/sv/) | main | 176 | 0 | 0 | Klar | X | 16 | Klar och inskickad (2026-12-01): Radgranskad mot senaste POT 2026-12-01: 176/0/0. 16 PO-poster ändrade. Inskickad med kommentaren ‘Granskad och klar’ (åtgärd 1583115); senaste sammanslagna filen matchar den granskade PO-filen. [original](mutter/main/po/mutter.main.sv.original.po), [granskad](mutter/main/po/mutter.main.sv.reviewed.po), [diff](mutter/main/po/mutter.main.sv.review.diff), [notering](mutter/main/po/README.md) |
+| Gränssnitt | Default (99% translated) | [network-manager-applet](https://l10n.gnome.org/vertimus/network-manager-applet/main/po/sv/) | main | 870 | 0 | 0 | Klar | X | 217 | Klar och inskickad (2026-12-03): Alla 870 aktiva strängar radgranskade mot senaste POT; 217 befintliga översättningar rättade. 0 nya, 0 fuzzy och 0 oöversatta. Uppladdad 2026-12-03 med kommentaren ”Granskad och klar” (åtgärd 1583539). Aktivitetssidan visar 870/0/0; uppladdad och sammanslagen PO matchar granskad fil semantiskt. [original](network-manager-applet/main/po/network-manager-applet.main.sv.original.po), [granskad](network-manager-applet/main/po/network-manager-applet.main.sv.reviewed.po), [diff](network-manager-applet/main/po/network-manager-applet.main.sv.review.diff), [notering](network-manager-applet/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [network-manager-sstp](https://l10n.gnome.org/vertimus/network-manager-sstp/master/po/sv/) | master | 73 | 0 | 0 | Klar | X | 18 | Klar och inskickad (2026-12-01): Aktuell POT (2026-12-01): 73/73 översatta, 0 fuzzy och 0 oöversatta. Totalt 18 ändrade aktiva poster. En uppdaterad genomgång rättade två redigeringsfel: ”redigerarinsticksmodulen” blev ”redigeringsinsticksmodulen”, och ”kan inte öppna fabriken” blev ”kan inte läsa in fabriksfunktionen”. Källkodskontroll bekräftade att factory är en funktionssymbol. msgcmp, msgfmt --check --check-format, l10n-lint (0 fel/varningar) och egna platshållar-, markup- och acceleratorjämförelser godkända. Hunspell-flaggar dokumenterade: svenska sammansättningar; nm-sstp-service, PKCS, pppd och yes/no-literals. Uppladdad 2026-12-01 med ”Granskad och klar” (åtgärd 1583018); sammanslagen PO 73/0/0 matchar exakt granskad fil. [original](network-manager-sstp/master/po/network-manager-sstp.master.po.sv.original.po), [granskad](network-manager-sstp/master/po/network-manager-sstp.master.po.sv.reviewed.po), [diff](network-manager-sstp/master/po/network-manager-sstp.master.po.sv.review.diff), [notering](network-manager-sstp/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [NetworkManager-libreswan](https://l10n.gnome.org/vertimus/networkmanager-libreswan/main/po/sv/) | main | 119 | 0 | 0 | Klar | X | 14 | Klar och inskickad (2026-12-01): Alla 119 aktiva strängar matchar senaste POT hämtad via API 2026-12-01; 14 befintliga översättningar rättade. 0 fuzzy och 0 oöversatta. Tidigare notering angav felaktigt 12 ändringar. msgcmp, msgfmt, l10n-lint och egna platshållar-, metavariabel-, radbrytnings- och acceleratorjämförelser godkända. Stavfelen ekunder/inuter/agar är rättade. Hunspell-flaggar gäller dokumenterade tekniska identifierare, algoritmer och korrekta sammansättningar. ReserveForTranslation och UploadTranslation finns; ingen tidigare uppladdning. Uppladdad till Damned Lies 2026-12-01 med ”Granskad och klar” (åtgärd 1582950); sammanslagen PO verifierad 119/0/0 och matchar granskad fil. [original](networkmanager-libreswan/main/po/networkmanager-libreswan.main.sv.original.po), [granskad](networkmanager-libreswan/main/po/networkmanager-libreswan.main.sv.reviewed.po), [diff](networkmanager-libreswan/main/po/networkmanager-libreswan.main.sv.review.diff), [notering](networkmanager-libreswan/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [ocrfeeder](https://l10n.gnome.org/vertimus/ocrfeeder/master/po/sv/) | master | 321 | 0 | 0 | Klar | X | 77 | Klar och inskickad (2026-12-02): Alla 321 aktiva strängar är radgranskade mot senaste POT; 77 befintliga översättningar rättades. 0 fuzzy och 0 oöversatta. Uppladdad till Damned Lies 2026-12-02 med ‘Granskad och klar’ (åtgärd 1583224). Aktivitetssidan visar 100 %; den inskickade sammanslagna PO-filen matchar den granskade filen semantiskt och msgcmp/msgfmt --check --check-format godkänns. [original](ocrfeeder/master/po/ocrfeeder.master.sv.original.po), [granskad](ocrfeeder/master/po/ocrfeeder.master.sv.reviewed.po), [diff](ocrfeeder/master/po/ocrfeeder.master.sv.review.diff), [notering](ocrfeeder/master/po/README.md) |
@@ -182,11 +183,10 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
 
-## Granskade och klara — väntar på inskickning (1)
+## Granskade och klara — väntar på inskickning (0)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
-| Gränssnitt | Default (99% translated) | [network-manager-applet](https://l10n.gnome.org/vertimus/network-manager-applet/main/po/sv/) | main | 870 | 0 | 0 | Klar | X | 217 | Klar lokalt (2026-12-03): Alla 870 aktiva strängar radgranskade mot senaste POT; 217 befintliga översättningar rättade, 0 nya, 0 fuzzy och 0 oöversatta. msgfmt, msgcmp, l10n-lint, Hunspell och formatkontroller godkända. Klar för uppladdning. [original](network-manager-applet/main/po/network-manager-applet.main.sv.original.po), [granskad](network-manager-applet/main/po/network-manager-applet.main.sv.reviewed.po), [diff](network-manager-applet/main/po/network-manager-applet.main.sv.review.diff), [notering](network-manager-applet/main/po/README.md) |
 
 ## Blockerade eller arkiverade (71)
 

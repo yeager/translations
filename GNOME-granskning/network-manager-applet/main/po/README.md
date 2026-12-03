@@ -24,4 +24,4 @@ Alla **870** aktiva strängar har radgranskats mot den aktuella POT-filen. **217
 
 GNOME-TM innehåller nu 876 singular- och pluralpar för katalogen. 195 äldre NetworkManager-par skrevs över med de granskade översättningarna; samtliga aktuella par verifierades. Se [TMX-uppdateringsrapporten](tmx-update-2026-12-03.json).
 
-Granskningen är komplett. Uppladdningsstatus och Damned Lies-åtgärd uppdateras efter verifiering.
+Uppladdad till Damned Lies 2026-12-03 med kommentaren **Granskad och klar** (åtgärd [1583539](https://l10n.gnome.org/vertimus/network-manager-applet/main/po/sv/)). Aktivitetssidan visar 870/0/0; både uppladdad och sammanfogad PO-fil matchar den granskade filen semantiskt. Se [verifieringsunderlaget](upload-2026-12-03/submission-verification.json).
