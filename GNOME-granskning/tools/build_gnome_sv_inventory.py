@@ -611,7 +611,7 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     lines = [
         "# GNOME – svensk översättningsinventering", "",
         f"Källa: [GNOME Damned Lies, svenska]({BASE}/languages/sv/). Inventering hämtad {format_timestamp(fetched_at)}; rapport uppdaterad {generated}. Endast grenarna `main`, `master` och `gnome-51` ingår.", "",
-        "Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md).", "",
+        "Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-03.json) — 389 granskade kataloger, 94 160 enheter backfyllda.", "",
         f"## GNOME:s översättningsstatus", "",
         f"- Kataloger totalt: {len(catalogs)}", f"- Kataloger med öppna poster i den hämtade GNOME-inventeringen: {inventory_open}",
         f"- Kataloger med öppna poster efter verifierade inskickningar: {verified_open}",
@@ -706,7 +706,7 @@ body{{font:15px system-ui,sans-serif;margin:1rem;color:#1f2937;background:#f8faf
 </style></head><body><main>
 <h1>GNOME – svensk översättningsinventering</h1>
 <p class="meta">Källa: <a href="{BASE}/languages/sv/">GNOME Damned Lies, svenska</a>. Inventering hämtad {format_timestamp(fetched_at)}; rapport uppdaterad {generated}. Endast grenarna <code>main</code>, <code>master</code> och <code>gnome-51</code> ingår.</p>
-<p class="meta">Terminologistöd: <a href="TERMINOLOGI.md">Svenska GNOME-termer</a>.</p>
+<p class="meta">Terminologistöd: <a href="TERMINOLOGI.md">Svenska GNOME-termer</a>. GNOME-TM: <a href="GNOME-TM-coverage-2026-12-03.json">täckningsrapport</a> — 389 granskade kataloger, 94 160 enheter backfyllda.</p>
 <h2>GNOME:s översättningsstatus</h2>
 <div class="cards"><div class="card"><b>{total}</b>kataloger totalt</div><div class="card"><b>{len(unreviewed)}</b>lokal radgranskning återstår</div><div class="card"><b>{len(needs_verification)}</b>äldre granskningar behöver POT-verifiering</div><div class="card"><b>{inventory_open}</b>öppna enligt hämtad GNOME-inventering</div><div class="card"><b>{verified_open}</b>öppna efter verifierade inskickningar</div><div class="card"><b>{untranslated:,}</b>oöversatta strängar efter verifierade inskickningar</div><div class="card"><b>{fuzzy:,}</b>fuzzy-strängar efter verifierade inskickningar</div></div>
 <h2>Granskningsstatistik</h2>
