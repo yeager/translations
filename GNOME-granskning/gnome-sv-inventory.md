@@ -1,8 +1,8 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-03 02:35 UTC; rapport uppdaterad 2026-12-03 15:51 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-03 02:35 UTC; rapport uppdaterad 2026-12-03 15:55 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
-Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-03.json) — 389 granskade kataloger, 94 160 enheter backfyllda.
+Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-03.json) — 389 kompletta kataloger samt granskade rättelser i 46 pågående kataloger.
 
 ## GNOME:s översättningsstatus
 
