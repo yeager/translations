@@ -10,6 +10,11 @@ Kontrollerat med Hunspell 1.7.3 och ordboken `sv_SE`. Acceleratorunderstreck (`_
 - **Domäntermer och namn på diagramsamlingar:** Istar, KAOS, Gane–Sarson, Beziergon, Bezierkurva, pixbuf, spline, hydrocyklon, zenerdiod, pilparametrar, polylinje och UML-/nätverkskomponenter.
 - **Sammansättningar:** många korrekta svenska sammansättningar med Dia-termer, formatnamn eller identifierare, exempelvis `gdk-pixbuf-baserade`, `XSLT-insticksmodul`, `entitetsrelationsdiagram` och `translationsrörelse`.
 
+
+## Stavningskontroll — tillägg 2026-12-04
+
+Hunspell-SV flaggade 839 tokenförekomster, varav 587 unika. De fem nytillkomna tokenen i batchen är kontrollerade och är formatfragment/identifierare: `0.3gcm` och `lu` kommer från printf-formatet `%0.3gcm` respektive `%lu`; `Esc` är tangentnamnet i `<Esc>`; `contents` är ett oförändrat attributnamn i `<contents>`; `d.dia` är filändelsen i `Diagram%d.dia`. Ingen ny vanlig svensk felstavning hittades.
+
 ## Arbetsstatus
 
-Hunspell rapporterade 799 förekomster av 552 unika token i den pågående filen. Listan finns i [hunspell-unknown.txt](hunspell-unknown.txt). Den innehåller tekniska namn, kodfragment och svenska sammansättningar; varje misstänkt vanlig svensk ordform ska bedömas separat innan undantag godtas. Ordboken ändras inte automatiskt.
+Hunspell rapporterade 839 förekomster av 587 unika token i den pågående filen. Listan finns i [hunspell-unknown.txt](hunspell-unknown.txt). Den innehåller tekniska namn, kodfragment och svenska sammansättningar; varje misstänkt vanlig svensk ordform ska bedömas separat innan undantag godtas. Ordboken ändras inte automatiskt.
