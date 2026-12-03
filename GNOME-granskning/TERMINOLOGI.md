@@ -622,6 +622,21 @@ argumentet betyder i just det programmet.
 | point-to-point connection | punkt-till-punkt-anslutning | PPP-anslutning. |
 
 
+## NetworkManager — Anslutningsredigeraren
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| NetworkManager connection editor | anslutningsredigeraren för Nätverkshanteraren | Beskrivande programtitel. |
+| ad hoc network | ad hoc-nätverk | Skriv *ad hoc* som två ord. |
+| Data Center Bridging (DCB) | datacenterbryggning (DCB) | Svensk beskrivning; behåll standardförkortningen. |
+| Input key / Output key | indatanyckel / utdatanyckel | Nycklar för inkommande respektive utgående tunnelpaket. |
+| Attachment Unit Interface (AUI) | gränssnitt för anslutningsenhet (AUI) | Behåll den etablerade standardförkortningen. |
+| point-to-point encryption | punkt-till-punkt-kryptering | Översätt hela beskrivningen; MPPE-förkortningen bevaras. |
+| bond / bonded connection | länkaggregering / länkaggregerad anslutning | Använd för NetworkManagers aggregerade gränssnitt. |
+| STP hello time | STP-hälsningsintervall | Tidsintervall i Spanning Tree Protocol. |
+| IGMP snooping | IGMP-snooping | Protokollnamnet är etablerad teknisk term. |
+
+
 ## phodav
 
 | Engelska | Rekommenderad svenska | Anmärkning |
