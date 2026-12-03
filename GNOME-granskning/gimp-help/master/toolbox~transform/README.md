@@ -2,7 +2,7 @@
 
 - Modul/branch: `gimp-help/master/toolbox~transform`
 - Damned Lies: https://l10n.gnome.org/vertimus/gimp-help/master/toolbox~transform/sv/
-- POT: `latest-2026-12-03.pot` (genererad 2026-12-02 17:03 UTC; SHA-256 `290dfb3ac762f0291989a0de0e36c09a6219ba6dece8c980f3fabacb39650755`)
+- POT: `latest-2026-12-03.pot` (genererad 2026-12-03 07:08 UTC; SHA-256 `2be1b2dab0307a13dd8239d6c427bb7cdf408f65ec0634180cf37aa86f0161e6`)
 - Granskad: 2026-12-03
 - Status: helt granskad och komplett lokalt; inte inskickad till Damned Lies.
 
