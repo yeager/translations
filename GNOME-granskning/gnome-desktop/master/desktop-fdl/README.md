@@ -23,6 +23,7 @@ Alla 72 poster granskades mot aktuell POT och upstream-licenstext. Korrigeringar
 - `msgfmt --check --check-format`: godkänd.
 - `l10n-lint --language sv`: 0 fel, 2 varningar och 3 informationsmeddelanden. Varningarna gäller datumet `2000-03` och postnumret `02110-1301` i den fasta amerikanska adressen; de ska bevaras exakt. Informationsmeddelandena gäller den officiella engelska licenstiteln och markup-gränser.
 - Egen kontroll av markup-token, taggbalans, platshållarliknande format, understreck och radbrytningar: 0 avvikelser.
+- GNOME-TM: uppdaterad 2026-12-03 med 71 översättningspar; 60 befintliga poster uppdaterades och fick katalogsammanhang, 11 saknade poster lades till. Se `tm-update.json`.
 - Hunspell-SV: körd; undantag dokumenteras i [HUNSPELL-UNDANTAG.md](HUNSPELL-UNDANTAG.md).
 - Ingen uppladdning till Damned Lies har gjorts.
 
