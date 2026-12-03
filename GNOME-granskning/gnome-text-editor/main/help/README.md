@@ -1,11 +1,13 @@
 # GNOME Text Editor — main — svensk hjälp
 
-- GNOME-aktivitet: <https://l10n.gnome.org/vertimus/gnome-text-editor/main/help/sv/>.
-- Utgångsläge: 65 aktiva strängar, 1 fuzzy och 0 oöversatta.
-- Ändringar: källidentisk MD5-metadata för en skärmbild synkroniserades; ingen användarvisad svensk text ändrades.
-- Validering: `msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` är felfria.
-- Slutlig lokal status: 65 översatta, 0 fuzzy och 0 oöversatta.
-- GNOME-inskick: skickas med kommentaren `Granskad och allt ser bra ut`.
-## Damned Lies-status — 2026-12-01
+- GNOME-aktivitet: https://l10n.gnome.org/vertimus/gnome-text-editor/main/help/sv/
+- Senaste POT hämtad 2026-12-03 17:36 UTC; 65 poster.
+- Statistik från Damned Lies före och efter granskningen: 64 översatta, 1 fuzzy, 0 oöversatta (65 totalt).
+- Lokal granskning: 65 poster, 0 fuzzy, 0 oöversatta.
+- Rättade befintliga, användarsynliga översättningar: 26. Nya översättningar: 0. En fuzzy Mallard-mediereferens synkroniserades med källans hash; den är inte användartext.
+- Ändringarna är lokala och arkiverade; inget har skickats till GNOME.
+- Validering: `msgfmt --check --check-format`, `msgcmp` och `l10n-lint --language sv --reference gnome-text-editor-help.main.pot` godkända. Egen kontroll av PO/POT-nycklar, markup, formatplatshållare och radbrytningar: inga avvikelser.
+- Hunspell-SV: kvarvarande okända ord dokumenterade i `hunspell-undantag-2026-12-03.md`; kontrollen exkluderade Mallard-metadata.
+- TMX uppdaterad med granskade svenska hjälpsträngar; se `gnome-tm-update-2026-12-03.json`.
 
-Katalogen matchar aktuell POT men saknar svenska strängändringar; ingen uppladdning gjordes. 65 poster matchar aktuell POT och är fuzzy-fria. Endast en icke-användarsynlig Mallard-mediereferens synkroniserades; inga svenska strängar ändrades. Ingen uppladdning gjordes eftersom inga översättningsändringar fanns.
+Filer: `gnome-text-editor-help.main.sv.original.po` (hämtad före granskning), `gnome-text-editor-help.main.sv.reviewed.po`, `gnome-text-editor-help.main.sv.review.diff`, `review-audit-2026-12-03.tsv`.

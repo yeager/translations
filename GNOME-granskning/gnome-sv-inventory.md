@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-03 02:35 UTC; rapport uppdaterad 2026-12-03 18:54 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-03 02:35 UTC; rapport uppdaterad 2026-12-03 19:15 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-03.json) — 392 kompletta kataloger samt granskade rättelser i 46 pågående kataloger.
 
@@ -15,16 +15,16 @@ Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsr
 
 ## Granskningsstatistik
 
-Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 1 komplett(e) katalog(er).
+Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 2 komplett(e) katalog(er).
 
 - Kataloger med granskningspost: 508
 - Helt klara och inskickade: 143
 - Helt klara utan ändringar: 0
-- Granskade och klara i inskickningskö: 1
+- Granskade och klara i inskickningskö: 2
 - Kataloger blockerade eller arkiverade: 71
-- Kataloger med ändringar i granskningsarkivet: 420
-- Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: 276
-- Ändrade PO-poster i granskningsarkivet: 32,470
+- Kataloger med ändringar i granskningsarkivet: 421
+- Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: 275
+- Ändrade PO-poster i granskningsarkivet: 32,496
 - Kataloger där lokal radgranskning återstår: 86
 - Strängar totalt: 229,568
 
@@ -183,11 +183,12 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
 
-## Granskade och klara — väntar på inskickning (1)
+## Granskade och klara — väntar på inskickning (2)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
 | Gränssnitt | Default (99% translated) | [gnome-text-editor](https://l10n.gnome.org/vertimus/gnome-text-editor/main/po/sv/) | main | 282 | 4 | 6 | Behöver arbete | X | 62 | Klar lokalt (2026-12-03): Alla 292 poster granskade och kompletta mot aktuell POT. Lokalt 292/0/0; Damned Lies API visar fortfarande 282/4/6. Sex nya översättningar, fyra fuzzy-poster lösta och 52 befintliga översättningar rättade. Ändringen är inte inskickad; tidigare uppladdning 2026-11-27 är historisk. [original](gnome-text-editor/main/po/gnome-text-editor.main.sv.original.po), [granskad](gnome-text-editor/main/po/gnome-text-editor.main.sv.reviewed.po), [diff](gnome-text-editor/main/po/gnome-text-editor.main.sv.review.diff), [notering](gnome-text-editor/main/po/README.md) |
+| Dokumentation | Default (71% translated) | [gnome-text-editor](https://l10n.gnome.org/vertimus/gnome-text-editor/main/help/sv/) | main | 64 | 1 | 0 | Behöver arbete | X | 26 | Klar lokalt (2026-12-03): Alla 65 poster granskade mot aktuell POT. 26 användarsynliga befintliga översättningar rättade; 0 nya. 1 fuzzy Mallard-hashpost synkroniserades med källan. Lokalt 65 översatta, 0 fuzzy, 0 oöversatta. Ingen uppladdning till GNOME gjordes. [original](gnome-text-editor/main/help/gnome-text-editor-help.main.sv.original.po), [granskad](gnome-text-editor/main/help/gnome-text-editor-help.main.sv.reviewed.po), [diff](gnome-text-editor/main/help/gnome-text-editor-help.main.sv.review.diff), [notering](gnome-text-editor/main/help/README.md) |
 
 ## Blockerade eller arkiverade (71)
 
@@ -265,7 +266,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Gränssnitt | Default (99% translated) | [tracker-miners](https://l10n.gnome.org/module/tracker-miners/) | main | 290 | 0 | 0 | Klar |  | — | Blockerad (2026-12-02): Damned Lies modulsidan kontrollerad 2026-12-02; den markerar modulen som arkiverad och anger uttryckligen: “This module has been archived. It is only kept for statistical purposes. Please don’t translate it any more.” Ingen ny granskning eller uppladdning görs. |
 | Gränssnitt | Default (99% translated) | [welcome.gnome.org — Welcome to GNOME](https://l10n.gnome.org/vertimus/welcome-gnome-org/main/ui/sv/) | main | 291 | 0 | 0 | Klar | X | 161 | Blockerad (2026-12-02): Alla 291 aktiva strängar radgranskade mot aktuell POT; 0 nya översättningar, 161 befintliga poster korrigerade, 0 fuzzy och 0 oöversatta. msgcmp, msgfmt, l10n-lint, Hunspell och strukturella kontroller godkända. Damned Lies kräver autentisering och medlemskap i Swedish team för att skapa en åtgärd; ingen inskickning har gjorts enligt instruktionen att vänta. [original](welcome-gnome-org/main/ui/welcome.gnome.org.main.ui.sv.original.po), [granskad](welcome-gnome-org/main/ui/welcome.gnome.org.main.ui.sv.reviewed.po), [diff](welcome-gnome-org/main/ui/welcome.gnome.org.main.ui.sv.review.diff), [notering](welcome-gnome-org/main/ui/README.md) |
 
-## Aktuell POT-verifiering eller statistikmatchning saknas (276)
+## Aktuell POT-verifiering eller statistikmatchning saknas (275)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -333,7 +334,6 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Gränssnitt | Default (99% translated) | [gnome-commander](https://l10n.gnome.org/vertimus/gnome-commander/main/po/sv/) | main | 1878 | 3 | 0 | Behöver arbete |  | 4 | Kräver verifiering mot aktuell POT (2026-11-23): Historisk inskickning; aktuell katalog är inte verifierad mot POT. Klar och inskickad (2026-11-23): aktuell 1 882-posters POT matchar lokalt granskad fil; 0 fuzzy och 0 oöversatta. Fyra befintliga strängar rättades. Uppladdad med ”Granskad och klar”; Damned Lies API returnerade OK enligt arkiverad notering. Inga ändringar efter inskickningen; skickas inte upp igen. [original](gnome-commander/main/po/gnome-commander.main.sv.original.po), [granskad](gnome-commander/main/po/gnome-commander.main.sv.reviewed.po), [diff](gnome-commander/main/po/gnome-commander.main.sv.review.diff), [notering](gnome-commander/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [PulseAudio](https://l10n.gnome.org/vertimus/pulseaudio/master/po/sv/) | master | 572 | 2 | 0 | Behöver arbete |  | — | Blockerad (2026-12-03): Externt blockerad. Aktivitetssidan kontrollerad 2026-12-03 visar 572/2/0 (574 strängar). Damned Lies anger uttryckligen att översättningen hanteras externt och länkar till Fedora Weblate: https://translate.fedoraproject.org/projects/pulseaudio/pulseaudio/. Ingen lokal ändring eller inskickning görs här. |
 | Gränssnitt | Default (99% translated) | [showtime](https://l10n.gnome.org/vertimus/showtime/main/po/sv/) | main | 78 | 2 | 0 | Behöver arbete |  | 13 | Kräver verifiering mot aktuell POT (2026-11-27): Historisk inskickning; aktuell katalog är inte verifierad mot POT. Alla 80 strängar radgranskade mot senaste POT (2026-11-26 20:48 UTC): 80 översatta, 0 fuzzy, 0 oöversatta. 13 PO-poster ändrade jämfört med den aktuella GNOME-filen. msgfmt, msgcmp, plural-/platshållarkontroll, l10n-lint och hunspell-sv godkända. Uppladdad 2026-11-27 kl. 01:34 UTC med kommentaren ”Granskad och klar”; aktivitetssidan bekräftar sammanslagning 80/0/0. Statistik-API:t visar ännu äldre 78/2/0. [original](showtime/main/po/showtime.main.sv.original.po), [granskad](showtime/main/po/showtime.main.sv.reviewed.po), [diff](showtime/main/po/showtime.main.sv.review.diff), [notering](showtime/main/po/README.md) |
-| Dokumentation | Default (71% translated) | [gnome-text-editor](https://l10n.gnome.org/vertimus/gnome-text-editor/main/help/sv/) | main | 64 | 1 | 0 | Behöver arbete |  | 0 | Kräver verifiering mot aktuell POT (2026-11-23): 65 poster matchar aktuell POT och är fuzzy-fria. Endast en icke-användarsynlig Mallard-mediereferens synkroniserades; inga svenska strängar ändrades. Ingen uppladdning gjordes eftersom inga översättningsändringar fanns. Ingen GNOME-inskickning har gjorts. [original](gnome-text-editor/main/help/gnome-text-editor.main.help.sv.original.po), [granskad](gnome-text-editor/main/help/gnome-text-editor.main.help.sv.reviewed.po), [diff](gnome-text-editor/main/help/gnome-text-editor.main.help.sv.review.diff), [notering](gnome-text-editor/main/help/README.md) |
 | Gränssnitt | Default (99% translated) | [gnote](https://l10n.gnome.org/vertimus/gnote/master/po/sv/) | master | 556 | 1 | 0 | Behöver arbete |  | 6 | Kräver verifiering mot aktuell POT (2026-11-23): Historisk inskickning; aktuell katalog är inte verifierad mot POT. Damned Lies aktuella 557-strängarsfil är komplett lokalt: en fuzzy-rättning och en ASCII-acceleratorrättning; 0 oöversatta och 0 fuzzy. msgfmt och l10n-lint saknar fel. Ingen GNOME-inskickning har gjorts. Tidigare uppladdning med kommentaren ”Granskad och klar” verifierades på Damned Lies aktivitetssida 2026-11-23; filen skickas inte om. [original](gnote/master/po/gnote.master.sv.original.po), [granskad](gnote/master/po/gnote.master.sv.reviewed.po), [diff](gnote/master/po/gnote.master.sv.review.diff), [notering](gnote/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [p11-kit](https://l10n.gnome.org/vertimus/p11-kit/master/po/sv/) | master | 0 | 1 | 0 | Behöver arbete |  | 0 | Blockerad (2026-11-26): Lokalt radgranskad: 1 översatt, 0 fuzzy och 0 oöversatta. Damned Lies markerar modulen som read-only och tillåter inte uppladdning. Ingen inskickning har gjorts. [original](p11-kit/master/po/p11-kit.master.sv.original.po), [granskad](p11-kit/master/po/p11-kit.master.sv.reviewed.po), [diff](p11-kit/master/po/p11-kit.master.sv.review.diff), [notering](p11-kit/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [polkit](https://l10n.gnome.org/vertimus/polkit/main/po/sv/) | main | 27 | 1 | 0 | Behöver arbete |  | 1 | Blockerad (2026-11-26): Alla 28 strängar radgranskade; den enda fuzzy-strängen rättades. Slutstatus 28 översatta, 0 fuzzy och 0 oöversatta. Damned Lies markerar komponenten read-only; uppladdning via DL kan inte göras. Ingen inskickning. [original](polkit/main/po/polkit.main.sv.original.po), [granskad](polkit/main/po/polkit.main.sv.reviewed.po), [diff](polkit/main/po/polkit.main.sv.review.diff), [notering](polkit/main/po/README.md) |
