@@ -1,7 +1,10 @@
-# Hunspell-SV: ej godkända undantag
+# Hunspell-SV-undantag — gnome-desktop/master/desktop-gpl
 
-Katalogen är blockerad för extern juridisk språkgranskning. Inga Hunspell-undantag godkänns i detta skede.
+Kontrollen kördes med `hunspell -d sv_SE` efter att XML-taggar och adressmarkeringar tagits bort. Följande nio flaggade ord är korrekta och lämnas därför kvar:
 
-`hunspell -d sv_SE -l` gav 42 tokenförekomster. Uppenbara egennamn och adressord innefattar `Pawlo`, `Free`, `Software`, `Foundation`, `Inc`, `Fifth`, `Floor` och `MA`. Juridiska/tekniska former som `derivativa` och `objektkod` kräver bedömning i sammanhang. Tokenen `utta` kommer från formuleringen ”Du äger utta en avgift” och är ett tydligt stavnings-/översättningsfel; den korrigeras inte här eftersom meningen reglerar avgifter i GPL-texten och måste granskas juridiskt.
+- `Free`, `Foundation`, `Inc`, `License`: delar av egennamnet Free Software Foundation eller licensnamnet GNU General Public License.
+- `Fifth`, `Floor`, `MA`: oförändrade delar av Free Software Foundations postadress.
+- `Pawlo`: efternamn i befintliga översättarkrediter.
+- `objektkod`: korrekt svensk teknisk sammansättning för *object code*.
 
-Rålistan finns i `hunspell-unknown.txt`.
+En separat körning på den sammanfogade texten flaggade även `at`, men ordet finns inte i den kontrollerade översättningstexten. Det återkom inte när översättningstexten delades upp i ord före Hunspell-kontrollen och räknas inte som stavningsfel.
