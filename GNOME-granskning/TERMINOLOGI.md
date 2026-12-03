@@ -1345,3 +1345,16 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Best Fit | anpassa till fönstret | Kommando som skalar bilden så den ryms i fönstret. |
 | plugin | insticksmodul | Använd *insticksmodul*, inte *plugin*. |
 | EXIF, XMP, IPTC, XDG | oförändrade | Standard- och protokollnamn bevaras. |
+
+
+## GNOME Nibbles
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| worm | mask | Spelarfigur i Nibbles. |
+| enemy worm | fiendemask | Skriv ihop som svensk sammansättning. |
+| fake bonus | falsk bonus | Bonusföremål som är en attrapp; använd konsekvent i namn och inställningar. |
+| level | nivå | Nivå i spelet. |
+| board | bräde / bana | *Bräde* i inställningar för spelplan; *bana* när texten beskriver spelmiljön. |
+| medium (speed) | medel | Hastighetsnivå. |
+| fixed level | låst nivå | Spelläget där nivån inte slumpas fram. |
