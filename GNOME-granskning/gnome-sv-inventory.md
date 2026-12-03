@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-03 02:35 UTC; rapport uppdaterad 2026-12-03 11:03 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-03 02:35 UTC; rapport uppdaterad 2026-12-03 11:35 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md).
 
@@ -17,20 +17,20 @@ Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md).
 
 Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 0 komplett(e) katalog(er).
 
-- Kataloger med granskningspost: 491
-- Helt klara och inskickade: 148
+- Kataloger med granskningspost: 492
+- Helt klara och inskickade: 149
 - Helt klara utan ändringar: 1
 - Granskade och klara i inskickningskö: 0
 - Kataloger blockerade eller arkiverade: 74
-- Kataloger med ändringar i granskningsarkivet: 408
+- Kataloger med ändringar i granskningsarkivet: 409
 - Tidigare granskade, aktuell POT-verifiering saknas: 251
-- Ändrade PO-poster i granskningsarkivet: 30,809
-- Kataloger där lokal radgranskning återstår: 103
+- Ändrade PO-poster i granskningsarkivet: 30,994
+- Kataloger där lokal radgranskning återstår: 102
 - Strängar totalt: 229,568
 
 Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstiden. När en senare inskickning har verifierats mot aktuell POT och sammanslagen PO används dess statistik för katalogen. Historiska gransknings- eller inskickningsnoteringar utan uttrycklig verifiering mot aktuell POT listas separat under **Aktuell POT-verifiering saknas**; de räknas inte som klara och får inget `X`. Arkiverade moduler och andra blockerade kataloger listas separat och räknas inte som lokalt granskningsarbete. **Klar lokalt** visar `X` endast när den aktuella katalogen har verifierats komplett och fuzzy-fri. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen.
 
-## Helt klara och inskickade (148)
+## Helt klara och inskickade (149)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -108,6 +108,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Gränssnitt | Default (99% translated) | [gnome-nibbles](https://l10n.gnome.org/vertimus/gnome-nibbles/master/po/sv/) | master | 501 | 0 | 0 | Klar | X | 352 | Klar och inskickad (2026-12-03): Alla 501 aktiva strängar radgranskade mot aktuell POT; 352 befintliga översättningar rättade. 0 fuzzy och 0 oöversatta. `msgcmp` och `msgfmt --check --check-format` godkända; l10n-lint 0 fel och 3 dokumenterade copyright-årsintervall. Hunspell-SV-undantag dokumenterade. Uppladdad 2026-12-03 med ”Granskad och klar” (åtgärd 1583316); aktuell statistik 501/0/0. Aktivitetssidan, uppladdad fil och sammanslagen PO verifierade; båda filer matchar den granskade exakt. [original](gnome-nibbles/master/po/gnome-nibbles.master.po.sv.original.po), [granskad](gnome-nibbles/master/po/gnome-nibbles.master.po.sv.reviewed.po), [diff](gnome-nibbles/master/po/gnome-nibbles.master.po.sv.review.diff), [notering](gnome-nibbles/master/po/README.md) |
 | Dokumentation | Default (71% translated) | [gnome-nibbles](https://l10n.gnome.org/vertimus/gnome-nibbles/master/help/sv/) | master | 71 | 0 | 0 | Klar | X | 36 | Klar och inskickad (2026-11-28): Daniel Nylander skickade in 2026-11-28 med ”Granskad och klar” (åtgärd 1582191). Uppladdningen har 71/0/0 och matchar senaste POT från 2026-12-01 exakt. Den granskades inte om inom 14 dagar; aktivitet, uppladdad PO och sammanslagen förhandsvisning verifierades. 36 PO-poster skiljer sig från föregående källfil. [original](gnome-nibbles/master/help/gnome-nibbles.master.help.sv.original.po), [granskad](gnome-nibbles/master/help/gnome-nibbles.master.help.sv.reviewed.po), [diff](gnome-nibbles/master/help/gnome-nibbles.master.help.sv.review.diff), [notering](gnome-nibbles/master/help/README.md) |
 | Gränssnitt | Default (99% translated) | [gnome-online-accounts](https://l10n.gnome.org/vertimus/gnome-online-accounts/master/po/sv/) | master | 161 | 0 | 0 | Klar | X | 12 | Klar och inskickad (2026-12-01): Alla 161 aktiva strängar radgranskade mot senaste POT (2026-12-01): 12 befintliga översättningar rättade. 161/0/0. msgfmt, msgcmp och l10n-lint godkända; Hunspell- och lintundantag för exempeladresser, UUID och etiketten ”Exempel” dokumenterade. Uppladdad 2026-12-01 kl. 14:54 UTC med ”Granskad och klar” (åtgärd 1583066); sammanslagen PO matchar granskningen exakt. [original](gnome-online-accounts/master/po/gnome-online-accounts.master.sv.original.po), [granskad](gnome-online-accounts/master/po/gnome-online-accounts.master.sv.reviewed.po), [diff](gnome-online-accounts/master/po/gnome-online-accounts.master.sv.review.diff), [notering](gnome-online-accounts/master/po/README.md) |
+| Gränssnitt | Default (99% translated) | [gnome-packagekit](https://l10n.gnome.org/vertimus/gnome-packagekit/master/po/sv/) | master | 548 | 0 | 0 | Klar | X | 185 | Klar och inskickad (2026-12-03): Alla 548 aktiva strängar radgranskade mot senaste POT och upstream-källkod; 185 befintliga översättningar rättade. 0 nya, 0 luddiga och 0 oöversatta. Uppladdad 2026-12-03 med kommentaren ”Granskad och klar” (åtgärd 1583330); aktuell statistik 548/0/0. Uppladdad fil och sammanslagen PO matchar granskad fil exakt. GNOME-TM uppdaterad med 564 enheter. [original](gnome-packagekit/master/po/gnome-packagekit.master.sv.original.po), [granskad](gnome-packagekit/master/po/gnome-packagekit.master.sv.reviewed.po), [diff](gnome-packagekit/master/po/gnome-packagekit.master.sv.review.diff), [notering](gnome-packagekit/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [gnome-power-manager](https://l10n.gnome.org/vertimus/gnome-power-manager/master/po/sv/) | master | 122 | 0 | 0 | Klar | X | 4 | Klar och inskickad (2026-11-30): Alla 122 poster granskade mot senaste POT; 4 befintliga översättningar rättade. 122/0/0. Inskickad med ”Granskad och klar”; sammanslagen PO matchar granskad fil exakt. Två l10n-lint-varningar om svenska pluralformer är dokumenterade. [original](gnome-power-manager/master/po/gnome-power-manager.master.sv.original.po), [granskad](gnome-power-manager/master/po/gnome-power-manager.master.sv.reviewed.po), [diff](gnome-power-manager/master/po/gnome-power-manager.master.sv.review.diff), [notering](gnome-power-manager/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [gnome-robots](https://l10n.gnome.org/vertimus/gnome-robots/main/po/sv/) | main | 99 | 0 | 0 | Klar | X | 10 | Klar och inskickad (2026-11-30): Alla 99 poster granskade mot senaste POT; 10 befintliga översättningar rättade. Slutresultat 99/0/0. Inskickad via Damned Lies, åtgärd 1582798, med ”Granskad och klar”; sammanslagen PO matchar exakt. [original](gnome-robots/main/po/gnome-robots.main.sv.original.po), [granskad](gnome-robots/main/po/gnome-robots.main.sv.reviewed.po), [diff](gnome-robots/main/po/gnome-robots.main.sv.review.diff), [notering](gnome-robots/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [gnome-settings-daemon](https://l10n.gnome.org/vertimus/gnome-settings-daemon/main/po/sv/) | main | 536 | 0 | 0 | Klar | X | 327 | Klar och inskickad (2026-12-03): Alla 536 aktiva strängar radgranskade mot aktuell POT; 327 befintliga översättningar rättade. 0 fuzzy och 0 oöversatta. Uppladdad 2026-12-03 med ”Granskad och klar” (åtgärd 1583304); aktivitetssidan visar 536/0/0 och sammanslagen PO matchar granskad fil exakt. [original](gnome-settings-daemon/main/po/gnome-settings-daemon.main.sv.original.po), [granskad](gnome-settings-daemon/main/po/gnome-settings-daemon.main.sv.reviewed.po), [diff](gnome-settings-daemon/main/po/gnome-settings-daemon.main.sv.review.diff), [notering](gnome-settings-daemon/main/po/README.md) |
@@ -529,7 +530,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Gränssnitt | Default (99% translated) | [yelp](https://l10n.gnome.org/vertimus/yelp/master/po/sv/) | master | 83 | 0 | 0 | Klar |  | 4 | Kräver verifiering mot aktuell POT (2026-11-23): Historisk inskickning; aktuell katalog är inte verifierad mot POT. Hela 83-posterskatalogen är radgranskad: 4 befintliga översättningar har korrigerats och 0 oöversatta eller fuzzy återstår. msgfmt, msgcmp, l10n-lint samt platshållar- och acceleratorgranskning saknar fel. Skickad till Damned Lies 2026-11-23 med kommentaren ”Granskad och klar”. [original](yelp/master/po/yelp.master.sv.original.po), [granskad](yelp/master/po/yelp.master.sv.reviewed.po), [diff](yelp/master/po/yelp.master.sv.review.diff), [notering](yelp/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [yelp-xsl](https://l10n.gnome.org/vertimus/yelp-xsl/master/po/sv/) | master | 64 | 0 | 0 | Klar |  | 0 | Kräver verifiering mot aktuell POT (2026-11-23): Hela 64-posterskatalogen är radgranskad mot aktuell POT: 0 oöversatta, 0 fuzzy och ingen textändring var motiverad. msgfmt, msgcmp, l10n-lint och XML-platshållarjämförelse saknar fel. Ingen GNOME-inskickning har gjorts. [original](yelp-xsl/master/po/yelp-xsl.master.sv.original.po), [granskad](yelp-xsl/master/po/yelp-xsl.master.sv.reviewed.po), [diff](yelp-xsl/master/po/yelp-xsl.master.sv.review.diff), [notering](yelp-xsl/master/po/README.md) |
 
-## Lokal radgranskning återstår (103)
+## Lokal radgranskning återstår (102)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -584,7 +585,6 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Gränssnitt | Default (99% translated) | [gnome-control-center](https://l10n.gnome.org/vertimus/gnome-control-center/gnome-51/po/sv/) | gnome-51 | 2149 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [gnome-disk-utility](https://l10n.gnome.org/vertimus/gnome-disk-utility/main/po/sv/) | main | 672 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [gnome-maps](https://l10n.gnome.org/vertimus/gnome-maps/gnome-51/po/sv/) | gnome-51 | 535 | 0 | 0 | Klar |  | — | Ej granskad |
-| Gränssnitt | Default (99% translated) | [gnome-packagekit](https://l10n.gnome.org/vertimus/gnome-packagekit/master/po/sv/) | master | 548 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [gnome-panel](https://l10n.gnome.org/vertimus/gnome-panel/master/clock/sv/) | master | 100 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [gnome-robots](https://l10n.gnome.org/vertimus/gnome-robots/main/help/sv/) | main | 163 | 0 | 0 | Klar |  | — | Ej granskad |
 | Gränssnitt | Default (99% translated) | [gnome-software](https://l10n.gnome.org/vertimus/gnome-software/gnome-51/po/sv/) | gnome-51 | 1180 | 0 | 0 | Klar |  | — | Ej granskad |
