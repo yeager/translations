@@ -31,3 +31,14 @@ Inskickad via Damned Lies API med kommentaren **Granskad och klar** (åtgärd 15
 ## Live-status 2026-12-02
 
 Live-API 2026-12-02 visar 189/0/0 och state Translated; endast ReserveForTranslation och WriteAComment finns. Korrigeringarna väntar tills UploadTranslation blir tillgänglig.
+
+
+## Inskickning av korrigeringar — 2026-12-03
+
+Dagens POT hämtades på nytt och har samma SHA-256 som filen från 2026-12-01. Den granskade katalogen matchar den exakt: 189/0/0. `msgcmp`, `msgfmt --check --check-format`, `l10n-lint` (0 fel/0 varningar) och Hunspell-SV passerar; de 33 Hunspell-flaggningarna är oförändrade och dokumenterade.
+
+Reserverad och uppladdad via Damned Lies API med kommentaren **Granskad och klar** (åtgärd **1583654**). Aktivitetssidan visar 189/0/0. Den uppladdade filen och den sammanslagna filen är semantiskt identiska med den granskade katalogen.
+
+Filer: `frogr.master.live-2026-12-03.pot`, `uploaded-2026-12-03.po`, `merged-2026-12-03.po`, `stats-after-upload-2026-12-03.json`, `actions-after-upload-2026-12-03.json`, `activity-after-upload-2026-12-03.html`, `upload-response-2026-12-03.json`.
+
+TM-kontrollen i `swedish-tm/sv-gnome.tmx` bekräftade att alla 192 singular- och pluralpar redan finns under `gnome:reviewed/frogr/master`; ingen ny TMX-ändring behövdes.

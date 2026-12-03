@@ -41,3 +41,8 @@ Lokalt färdiggranskad men blockerad för insändning. Aktivitetssidan visar att
 ## Live-status 2026-12-02
 
 Damned Lies varnar för pågående aktivitet på grenen main. Live-API 2026-12-02 visar 103/0/0 och uppladdningsåtgärd finns; vänta tills grenvarningen är borta.
+
+
+## Live-kontroll 2026-12-03
+
+API-statistik: 103/0/0. API:t erbjuder `UploadTranslation`, men aktivitetssidan fortsätter att varna om pågående aktivitet på `main` och uppmanar till aktivitet i en enda gren åt gången. Uppladdningen avvaktar därför tills den konflikten har lösts. Aktuell aktivitetssida och API-svar sparades i `activity-current-2026-12-03.html`, `live-stats-2026-12-03.json` och `available-actions-2026-12-03.json`.

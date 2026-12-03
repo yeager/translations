@@ -1,0 +1,15 @@
+# Hunspell-undantag — Dia (pågående)
+
+Kontrollerat med Hunspell 1.7.3 och ordboken `sv_SE`. Acceleratorunderstreck (`_`) har tagits bort ur stavningskontrollens indata; själva PO-filen är oförändrad av detta steg.
+
+## Undantagsklasser
+
+- **Produktnamn och upphovspersoner:** Dia, GNOME, Visio, Cisco och translator-credit-namn.
+- **Filformat, protokoll och standarder:** SVG, PNG, EPS, XFIG, WMF, WPG, DXF, CGM, Cairo, XSLT, UML, GRAFCET, SDL, TeX, PostScript, GPL och XML.
+- **Källkods- och formatidentifierare:** `dia_plugin_init`, `DiaRenderScript`, `NULL`, `HOME`, `--filter`, `res:/...`, filnamn, CSS/SVG-attribut och tekniska nycklar.
+- **Domäntermer och namn på diagramsamlingar:** Istar, KAOS, Gane–Sarson, Beziergon, Bezierkurva, pixbuf, spline, hydrocyklon, zenerdiod, pilparametrar, polylinje och UML-/nätverkskomponenter.
+- **Sammansättningar:** många korrekta svenska sammansättningar med Dia-termer, formatnamn eller identifierare, exempelvis `gdk-pixbuf-baserade`, `XSLT-insticksmodul`, `entitetsrelationsdiagram` och `translationsrörelse`.
+
+## Arbetsstatus
+
+Hunspell rapporterade 799 förekomster av 552 unika token i den pågående filen. Listan finns i [hunspell-unknown.txt](hunspell-unknown.txt). Den innehåller tekniska namn, kodfragment och svenska sammansättningar; varje misstänkt vanlig svensk ordform ska bedömas separat innan undantag godtas. Ordboken ändras inte automatiskt.
