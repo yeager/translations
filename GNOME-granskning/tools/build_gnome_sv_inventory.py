@@ -231,16 +231,24 @@ def find_review(reviews: dict[tuple[str, str, str, str], dict[str, str]], item: 
     return None
 
 
-def review_display_state(review: dict[str, str] | None, expected_total: int | None = None) -> str:
+def review_display_state(
+    review: dict[str, str] | None,
+    expected_total: int | None = None,
+    current_stats: dict[str, int] | None = None,
+) -> str:
     if review is None:
         return "Ej granskad"
     complete_statuses = {"Klar lokalt", "Klar och inskickad", "Klar utan ändringar", "Externt blockerad"}
-    if review.get("status") in complete_statuses and not review_is_complete(review, expected_total):
+    if review.get("status") in complete_statuses and not review_is_complete(review, expected_total, current_stats):
         return "Kräver verifiering mot aktuell POT"
     return str(review.get("status", "Okänd status"))
 
 
-def review_links(review: dict[str, str] | None, expected_total: int | None = None) -> str:
+def review_links(
+    review: dict[str, str] | None,
+    expected_total: int | None = None,
+    current_stats: dict[str, int] | None = None,
+) -> str:
     if review is None:
         return '<td data-sort="Ej granskad" class="review-cell">Ej granskad</td>'
     if review.get("status") in {"Blockerad", "Externt blockerad"}:
@@ -255,7 +263,7 @@ def review_links(review: dict[str, str] | None, expected_total: int | None = Non
             if key in review
         )
         return f'<td data-sort="Blockerad" class="review-cell">Blockerad · {date}<br><small>{note}<br>{links}</small></td>'
-    state = review_display_state(review, expected_total)
+    state = review_display_state(review, expected_total, current_stats)
     note_text = display_note(review)
     if review.get("status") == "Klar och inskickad" and state != "Klar och inskickad":
         note_text = f"Historisk inskickning; aktuell katalog är inte verifierad mot POT. {note_text}"
@@ -311,7 +319,11 @@ def review_change_count(review: dict[str, str] | None) -> int | None:
     )
 
 
-def review_is_complete(review: dict[str, str] | None, expected_total: int | None = None) -> bool:
+def review_is_complete(
+    review: dict[str, str] | None,
+    expected_total: int | None = None,
+    current_stats: dict[str, int] | None = None,
+) -> bool:
     """Whether the reviewed PO is explicitly verified against the current POT."""
     if review is None or review.get("status") not in {
         "Klar lokalt",
@@ -325,12 +337,18 @@ def review_is_complete(review: dict[str, str] | None, expected_total: int | None
         return False
     if review.get("verified_current_pot") and "path" not in review:
         stats = review.get("verified_statistics", {})
-        return (
+        complete = (
             expected_total is not None
             and int(review.get("verified_total", -1)) == expected_total
             and int(stats.get("fuzzy", -1)) == 0
             and int(stats.get("untranslated", -1)) == 0
         )
+        if current_stats is not None:
+            complete = complete and all(
+                int(stats.get(key, -1)) == int(current_stats.get(key, -2))
+                for key in ("translated", "fuzzy", "untranslated")
+            )
+        return complete
     try:
         reviewed = polib.pofile(
             str(REVIEW_ROOT / review["path"] / review["reviewed"]), encoding="utf-8"
@@ -357,7 +375,14 @@ def review_is_complete(review: dict[str, str] | None, expected_total: int | None
             return False
         if int(verified_stats.get("fuzzy", -1)) != 0 or int(verified_stats.get("untranslated", -1)) != 0:
             return False
+        if current_stats is not None and any(
+            int(verified_stats.get(key, -1)) != int(current_stats.get(key, -2))
+            for key in ("translated", "fuzzy", "untranslated")
+        ):
+            return False
     elif expected_total is not None and len(active) != expected_total:
+        return False
+    elif current_stats is not None:
         return False
     allowed = review.get("nontranslatable_blank", {})
     prefix = allowed.get("prefix") if isinstance(allowed, dict) else None
@@ -412,7 +437,11 @@ def markdown_cell(value: object) -> str:
     return str(value).replace("|", "\\|").replace("\n", " ")
 
 
-def review_markdown(review: dict[str, str] | None, expected_total: int | None = None) -> str:
+def review_markdown(
+    review: dict[str, str] | None,
+    expected_total: int | None = None,
+    current_stats: dict[str, int] | None = None,
+) -> str:
     if review is None:
         return "Ej granskad"
     if review.get("status") in {"Blockerad", "Externt blockerad"}:
@@ -426,7 +455,7 @@ def review_markdown(review: dict[str, str] | None, expected_total: int | None = 
             if key in review
         )
         return f"Blockerad ({review.get('date', '')}): {note} {links}"
-    state = review_display_state(review, expected_total)
+    state = review_display_state(review, expected_total, current_stats)
     note = display_note(review)
     if review.get("status") == "Klar och inskickad" and state != "Klar och inskickad":
         note = f"Historisk inskickning; aktuell katalog är inte verifierad mot POT. {note}"
@@ -493,8 +522,11 @@ def split_catalogs(
     locally_complete = [
         item for item in catalogs
         if (find_review(reviews, item) or {}).get("status") != "Blockerad"
-        and (item["status"] == "Klar" or bool((find_review(reviews, item) or {}).get("verified_current_pot")))
-        and review_is_complete(find_review(reviews, item), int(item["total"]))
+        and item["status"] == "Klar"
+        and review_is_complete(
+            find_review(reviews, item), int(item["total"]),
+            {key: int(item[key]) for key in ("translated", "fuzzy", "untranslated")},
+        )
     ]
     submitted = [
         item for item in locally_complete
@@ -521,7 +553,10 @@ def split_catalogs(
         item for item in catalogs
         if (review := find_review(reviews, item)) is not None
         and review.get("status") in {"Klar lokalt", "Klar och inskickad", "Klar utan ändringar", "Externt blockerad"}
-        and not review_is_complete(review, int(item["total"]))
+        and not review_is_complete(
+            review, int(item["total"]),
+            {key: int(item[key]) for key in ("translated", "fuzzy", "untranslated")},
+        )
     ]
     remaining = [
         item for item in catalogs
@@ -546,12 +581,13 @@ def markdown_rows(
     for item in catalogs:
         review = find_review(reviews, item)
         changes = review_change_count(review)
-        done = "X" if review and review.get("status") != "Blockerad" and review_is_complete(review, int(item["total"])) else ""
+        current_stats = {key: int(item[key]) for key in ("translated", "fuzzy", "untranslated")}
+        done = "X" if review and review.get("status") != "Blockerad" and review_is_complete(review, int(item["total"]), current_stats) else ""
         rows.append("| " + " | ".join((
             markdown_cell(item["kind"]), markdown_cell(item["category"]),
             f"[{markdown_cell(item['module'])}]({item['url']})", markdown_cell(item["branch"]),
             str(item["translated"]), str(item["fuzzy"]), str(item["untranslated"]),
-            markdown_cell(display_status(item, review)), done, "—" if changes is None else str(changes), review_markdown(review, int(item["total"])),
+            markdown_cell(display_status(item, review)), done, "—" if changes is None else str(changes), review_markdown(review, int(item["total"]), current_stats),
         )) + " |")
     return rows
 
@@ -587,11 +623,11 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
         f"- Kataloger med granskningspost: {len(reviewed)}", f"- Helt klara och inskickade: {len(submitted)}",
         f"- Helt klara utan ändringar: {len(unchanged)}", f"- Granskade och klara i inskickningskö: {len(queued)}",
         f"- Kataloger blockerade eller arkiverade: {len(blocked)}", f"- Kataloger med ändringar i granskningsarkivet: {changed_modules}",
-        f"- Tidigare granskade, aktuell POT-verifiering saknas: {len(needs_verification)}",
+        f"- Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: {len(needs_verification)}",
         f"- Ändrade PO-poster i granskningsarkivet: {changed_strings:,}",
         f"- Kataloger där lokal radgranskning återstår: {len(unreviewed)}",
         f"- Strängar totalt: {translated + fuzzy + untranslated:,}", "",
-        "Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstiden. När en senare inskickning har verifierats mot aktuell POT och sammanslagen PO används dess statistik för katalogen. Historiska gransknings- eller inskickningsnoteringar utan uttrycklig verifiering mot aktuell POT listas separat under **Aktuell POT-verifiering saknas**; de räknas inte som klara och får inget `X`. Arkiverade moduler och andra blockerade kataloger listas separat och räknas inte som lokalt granskningsarbete. **Klar lokalt** visar `X` endast när den aktuella katalogen har verifierats komplett och fuzzy-fri. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen.", "",
+        "Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstiden. När en senare inskickning har verifierats mot aktuell POT och sammanslagen PO används dess statistik för katalogen. Historiska gransknings- eller inskickningsnoteringar vars statistik inte matchar dagens inventering eller som saknar verifiering mot aktuell POT listas separat under **Aktuell POT-verifiering eller statistikmatchning saknas**; de räknas inte som klara och får inget `X`. Arkiverade moduler och andra blockerade kataloger listas separat och räknas inte som lokalt granskningsarbete. **Klar lokalt** visar `X` endast när den aktuella katalogen har verifierats komplett och fuzzy-fri. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen.", "",
         f"## Helt klara och inskickade ({len(submitted)})", "",
         table_header,
         table_rule,
@@ -603,7 +639,7 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     lines.extend(markdown_rows(queued, reviews))
     lines.extend(("", f"## Blockerade eller arkiverade ({len(blocked)})", "", table_header, table_rule))
     lines.extend(markdown_rows(blocked, reviews))
-    lines.extend(("", f"## Aktuell POT-verifiering saknas ({len(needs_verification)})", "", table_header, table_rule))
+    lines.extend(("", f"## Aktuell POT-verifiering eller statistikmatchning saknas ({len(needs_verification)})", "", table_header, table_rule))
     lines.extend(markdown_rows(needs_verification, reviews))
     lines.extend(("", f"## Lokal radgranskning återstår ({len(unreviewed)})", "", table_header, table_rule))
     lines.extend(markdown_rows(unreviewed, reviews))
@@ -641,7 +677,8 @@ def render(catalogs: list[dict[str, object]], fetched_at: str) -> str:
                 classes = "needs-verification"
             else:
                 classes = "needs-work" if item["status"] != "Klar" else "upstream-complete"
-            done = "X" if review and review.get("status") != "Blockerad" and review_is_complete(review, int(item["total"])) else ""
+            current_stats = {key: int(item[key]) for key in ("translated", "fuzzy", "untranslated")}
+            done = "X" if review and review.get("status") != "Blockerad" and review_is_complete(review, int(item["total"]), current_stats) else ""
             rows.append(
                 f'<tr class="{classes}">'
                 f'{cell(item["kind"], "type")}'
@@ -656,7 +693,7 @@ def render(catalogs: list[dict[str, object]], fetched_at: str) -> str:
                 f'{cell(display_status(item, review), "status")}'
                 f'{cell(done, "complete")}'
                 f'{cell("—" if changes is None else changes, "changes")}'
-                f'{review_links(review, int(item["total"]))}'
+                f'{review_links(review, int(item["total"]), current_stats)}'
                 "</tr>"
             )
         return "".join(rows)
@@ -675,7 +712,7 @@ body{{font:15px system-ui,sans-serif;margin:1rem;color:#1f2937;background:#f8faf
 <h2>Granskningsstatistik</h2>
 <div class="cards review-cards"><div class="card"><b>{len(reviewed)}</b>kataloger med granskningspost</div><div class="card"><b>{len(submitted)}</b>klara och inskickade, aktuellt verifierade</div><div class="card"><b>{len(unchanged)}</b>klara utan ändringar</div><div class="card"><b>{len(queued)}</b>klara i inskickningskö</div><div class="card"><b>{len(blocked)}</b>blockerade eller arkiverade</div><div class="card"><b>{len(needs_verification)}</b>behöver aktuell POT-verifiering</div><div class="card"><b>{changed_modules} / {changed_strings:,}</b>kataloger / strängar ändrade i arkivet</div></div>
 <p class="legend">Strängstatus efter verifierade inskickningar: {translated:,} översatta · {fuzzy:,} fuzzy · {untranslated:,} oöversatta · {translated + fuzzy + untranslated:,} totalt.</p>
-<div class="filters"><label>Sök i alla kolumner<br><input id="filter" placeholder="Exempel: Settings, 51, dokumentation"></label><label>Filtrera efter status<br><select id="status-filter"><option value="all">Alla statusar</option><option value="submitted">Helt klara och inskickade</option><option value="unchanged">Helt klara utan ändringar</option><option value="queued">Granskade och klara, väntar på inskickning</option><option value="blocked">Blockerade eller arkiverade</option><option value="needs-verification">Aktuell POT-verifiering saknas</option><option value="needs-work">Lokal radgranskning återstår</option></select></label></div><p id="filtered-count" class="legend" aria-live="polite">Visar {total} av {total} kataloger</p>
+<div class="filters"><label>Sök i alla kolumner<br><input id="filter" placeholder="Exempel: Settings, 51, dokumentation"></label><label>Filtrera efter status<br><select id="status-filter"><option value="all">Alla statusar</option><option value="submitted">Helt klara och inskickade</option><option value="unchanged">Helt klara utan ändringar</option><option value="queued">Granskade och klara, väntar på inskickning</option><option value="blocked">Blockerade eller arkiverade</option><option value="needs-verification">Aktuell POT-verifiering eller statistikmatchning saknas</option><option value="needs-work">Lokal radgranskning återstår</option></select></label></div><p id="filtered-count" class="legend" aria-live="polite">Visar {total} av {total} kataloger</p>
 <p class="legend">Helt klara och inskickade kataloger visas med grön bakgrund (<code>#00FF00</code>), färdiga utan ändringar med blå, färdiggranskade kataloger som väntar på inskickning med gul, saknad aktuell POT-verifiering med lila och blockerade eller arkiverade kataloger med ljusblå bakgrund. Kolumnerna GNOME-status och statistik visar dagens inventering och verifierade sammanslagna inskickningar. Kolumnen Lokal granskning visar granskningspostens ålder och verifieringsläge. Ett äldre inskickat resultat utan aktuell POT-verifiering får inget `X` och listas separat. Klicka på en kolumnrubrik för sortering inom respektive avsnitt.</p>
 <h2 data-status="submitted">Helt klara och inskickade ({len(submitted)})</h2>
 <div class="table-wrap"><table class="inventory" data-status="submitted"><thead><tr>
