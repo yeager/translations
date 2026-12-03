@@ -243,7 +243,7 @@ def review_display_state(review: dict[str, str] | None, expected_total: int | No
 def review_links(review: dict[str, str] | None, expected_total: int | None = None) -> str:
     if review is None:
         return '<td data-sort="Ej granskad" class="review-cell">Ej granskad</td>'
-    if review.get("status") == "Blockerad":
+    if review.get("status") in {"Blockerad", "Externt blockerad"}:
         note = escape(review.get("note", ""))
         date = escape(review.get("date", ""))
         if "path" not in review:
@@ -267,6 +267,7 @@ def review_links(review: dict[str, str] | None, expected_total: int | None = Non
     links = " · ".join(
         f'<a href="{escape(base + review[key])}">{escape(review.get("reviewed_label", label) if key == "reviewed" else label)}</a>'
         for key, label in (("original", "original"), ("reviewed", "granskad"), ("diff", "diff"), ("report", "rapport"))
+        if review.get(key)
     )
     note = escape(note_text)
     date = escape(review.get("date", ""))
@@ -414,7 +415,7 @@ def markdown_cell(value: object) -> str:
 def review_markdown(review: dict[str, str] | None, expected_total: int | None = None) -> str:
     if review is None:
         return "Ej granskad"
-    if review.get("status") == "Blockerad":
+    if review.get("status") in {"Blockerad", "Externt blockerad"}:
         note = review.get("note", "")
         if "path" not in review:
             return f"Blockerad ({review.get('date', '')}): {note}"
