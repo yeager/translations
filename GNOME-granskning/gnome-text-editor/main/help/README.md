@@ -11,3 +11,5 @@
 - TMX uppdaterad med granskade svenska hjälpsträngar; se `gnome-tm-update-2026-12-03.json`.
 
 Filer: `gnome-text-editor-help.main.sv.original.po` (hämtad före granskning), `gnome-text-editor-help.main.sv.reviewed.po`, `gnome-text-editor-help.main.sv.review.diff`, `review-audit-2026-12-03.tsv`.
+
+Inskickad till Damned Lies 2026-12-03 med kommentaren `Granskad och klar` (åtgärd 1583616). Aktivitetssidan visar 65/0/0; sammanslagna översättningar matchar den granskade filen.

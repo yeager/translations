@@ -40,4 +40,4 @@ Validering: `msgcmp` och `msgfmt --check --check-format` godkända. `l10n-lint` 
 - GNOME TM innehöll redan alla 292 enheter. Sju granskade terminologi-/stiländringar skrevs över i `sv-gnome.tmx` under projektet `gnome:reviewed/gnome-text-editor/main/po`; TMX-filen parsades om och de nya målen verifierades. Ändringslogg: [gnome-tm-update-2026-12-03-gnome-text-editor.json](../../../gnome-tm-update-2026-12-03-gnome-text-editor.json).
 - API och aktivitetssida hämtades igen kl. 18:52 UTC efter granskningen; status och statistik var oförändrade (282/4/6).
 
-Den här uppdateringen har **inte** skickats till Damned Lies. Den tidigare uppladdningen 2026-11-27 är historisk; API visar åter 282/4/6. Den lokala filen är komplett mot aktuell POT och står i rapportens inskickningskö.
+Uppdateringen skickades därefter till Damned Lies 2026-12-03 med kommentaren `Granskad och klar` (åtgärd 1583614). Aktivitetssidan visar den sammanslagna filen som 292/0/0; dess översättningar matchar den granskade filen exakt. API-statistiken visar ännu den tidigare basfilen 282/4/6 i väntan på granskning.

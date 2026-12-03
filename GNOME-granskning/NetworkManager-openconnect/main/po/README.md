@@ -10,6 +10,6 @@
 - `Last-Translator`: Daniel Nylander <gnome@danielnylander.se>.
 - Validering: `msgcmp` godkänd; `msgfmt --check --check-format` godkänd; `l10n-lint --language sv --reference POT` 0 fel och 0 varningar; egen kontroll av katalognycklar, platshållare, markup, radbrytningar, pluralformer och fuzzy-markeringar godkänd.
 - Hunspell-sv: 208 flaggade poster manuellt granskade; produktnamn, protokoll, kodsymboler och tekniska sammansättningar dokumenterade i [undantagslistan](hunspell-sv-undantag-2026-12-03.md). Inga uppenbara stavfel återstår.
-- Inskickning: ingen. Filen är endast granskad lokalt enligt arbetsinstruktionen.
+- Inskickad 2026-12-03 med kommentaren `Granskad och klar` (åtgärd 1583618). Aktivitetssidan visar 1 665/0/0; sammanslagna översättningar matchar granskad fil.
 
 Filerna `*.original.po`, `*.reviewed.po` och `*.review.diff` bevarar ursprung, granskning och ändringar. `review-audit-2026-12-03.tsv` listar alla aktiva källsträngar med före/efter-värden.
