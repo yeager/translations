@@ -24,6 +24,6 @@ Alla 357 poster granskades mot aktuell POT och källkod. Rättelserna omfattar b
 - `l10n-lint --language sv`: 0 fel och 3 varningar. Två varningar gäller de korrekta svenska förkortningarna `fm` och `em`, vars gemener skiljer sig från versalerna `AM` och `PM` i källan. Den tredje gäller svensk skiljeteckenplacering i slutparentesen i produktbeskrivningen; punkten står korrekt efter parentesen på svenska.
 - Egen kontroll av platshållare, markup, radbrytningar, acceleratorer och mjuka bindestreck: 0 avvikelser. Inga nordiska acceleratorer.
 - Hunspell-SV: körd; samtliga undantag dokumenteras i [HUNSPELL-UNDANTAG.md](HUNSPELL-UNDANTAG.md).
-- Ingen uppladdning till Damned Lies har gjorts.
+- Inskickad till Damned Lies 2026-12-03 med ”Granskad och klar” (åtgärd 1583298). Sammanfogad PO matchar den granskade filen.
 
 Se originalfil, granskad fil och unified diff i denna katalog.
