@@ -22,4 +22,4 @@
 
 ## Status
 
-Granskad och komplett lokalt 2026-12-03. **Inte inskickad till GNOME Damned Lies.**
+Granskad och inskickad 2026-12-03 med kommentaren ”Granskad och klar” (åtgärd 1583292). Aktivitetssidan visar 1743/0/0; dess sammanslagna PO matchar den granskade filen exakt. Se [insändningsrapport](UPLOAD-2026-12-03.md) och [serverevidens](upload-2026-12-03/).
