@@ -8,7 +8,7 @@
 
 ## Resultat
 
-Alla 540 aktiva strängar granskades rad för rad mot senaste POT och upstream-källan. Utgångsläge och slutläge är 540 översatta, 0 luddiga och 0 oöversatta. Inga nya översättningar behövdes; 107 befintliga översättningar korrigerades. Inskickning till Damned Lies har inte gjorts.
+Alla 540 aktiva strängar granskades rad för rad mot senaste POT och upstream-källan. Utgångsläge och slutläge är 540 översatta, 0 luddiga och 0 oöversatta. Inga nya översättningar behövdes; 107 befintliga översättningar korrigerades. Inskickad till Damned Lies 2026-12-03 med kommentaren ”Granskad och klar” (åtgärd [1583305](https://l10n.gnome.org/vertimus/diff/1583305/0/0/)). Den sammanslagna filen visar 540/0/0 och matchar den granskade filen.
 
 ## Kontroller
 
