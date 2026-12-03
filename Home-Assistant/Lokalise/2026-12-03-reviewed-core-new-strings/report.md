@@ -5,7 +5,7 @@ Radgranskning av nya och tomma svenska mål i Lokalise mot Home Assistant Core `
 - 60 tomma, aktiva mål granskades och sparades i Lokalise; samtliga 60 lästes tillbaka via API.
 - Alla 60 är markerade som verifierade (`is_unverified=false`). Lokalise nekade `is_reviewed=true` med HTTP 403 för den aktuella rollen, så flaggan kunde inte sättas.
 - Platshållare bevarade: 60/60. `svlang` skrivregler och svengelska: inga fynd. Hunspell-sv: inga fynd efter att nio belagda HA-termer och produktnamn lagts till i ordlistan.
-- TMX uppdaterad i swedish-tm-rot: 60 nya poster, 0 uppdaterade befintliga poster; XML och unika TUID-koder validerade.
+- VVS-termen returluft kontrollerades mot Swegons svenska installationsunderlag. TMX uppdaterad i swedish-tm-rot: 60 nya poster; en termjustering sparades därefter i samma TMX-post; XML och unika TUID-koder validerade.
 
 ## Omfattning
 Källan innehåller 68,839 strängar. 78,098 Lokalise-nycklar hämtades. Efter den här batchen återstår noll tomma svenska mål bland de aktiva nycklar som matchar aktuell Core-källa. 203 källnycklar saknar dock motsvarande Lokalise-nyckel och kunde därför inte sparas där; de redovisas i `inventory.json`. Tre strängar har käll-/engelsktextdrift i audit och lämnas till separat kontroll.
@@ -14,7 +14,7 @@ Källan innehåller 68,839 strängar. 78,098 Lokalise-nycklar hämtades. Efter d
 
 - `component::electrasmart::entity::binary_sensor::filter_clean_required::name` — Filter cleaning required → **Filterrengöring krävs**
 - `component::electrasmart::entity::binary_sensor::indoor_coil_sensor_fault::name` — Indoor coil sensor fault → **Fel på inomhusbatteriets givare**
-- `component::electrasmart::entity::binary_sensor::return_air_sensor_fault::name` — Return air sensor fault → **Fel på återluftsgivaren**
+- `component::electrasmart::entity::binary_sensor::return_air_sensor_fault::name` — Return air sensor fault → **Fel på returluftsgivaren**
 - `component::nintendo_parental_controls::exceptions::invalid_auth::message` — Invalid authentication → **Ogiltig autentisering**
 - `component::openhome::exceptions::communication_error::message` — An error occurred while communicating with the OpenHome device → **Ett fel uppstod vid kommunikation med OpenHome-enheten**
 - `component::switchbot_cloud::entity::light::light::state_attributes::effect::state::alarm` — Alarm → **Larm**
