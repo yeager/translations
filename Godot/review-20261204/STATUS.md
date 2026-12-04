@@ -666,3 +666,7 @@ Corrected the PackedScene overview example to keep the source numeral `3` unchan
 ## Class Reference batch 109
 
 `class-reference-batch-109.po` adds 14 Panel, PanoramaSkyMaterial and Parallax2D descriptions and labels. Code values, API references and the external tool link were preserved. Validation: `l10n-lint --terminology` (no errors; one reviewed URL warning is caused by the unchanged URL inside BBCode), `svlang skrivregler` (no findings), Hunspell-sv (reviewed Godot/API and graphics terms), no three identical consecutive letters, and code values/markup match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 14 targets. Weblate now reports 13,483 translated, 11,210 empty and 69 failing checks (two fuzzy entries are included in the 13,485 non-empty PO strings).
+
+## Class Reference batch 110
+
+`class-reference-batch-110.po` adds 9 Parallax2D and ParallaxLayer descriptions for scrolling limits, offsets, scaling and repeat intervals. Inline code values and Godot references were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (reviewed code/API names), no three identical consecutive letters, and all inline code values match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 9 targets. Weblate now reports 13,492 translated, 11,201 empty and 69 failing checks (two fuzzy entries are included in the 13,494 non-empty PO strings).

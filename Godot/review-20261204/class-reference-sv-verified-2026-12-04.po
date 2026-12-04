@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 19:26+0200\n"
+"POT-Creation-Date: 2026-12-04 19:28+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -132996,6 +132996,9 @@ msgid ""
 "limit, the [Parallax2D] will stop scrolling. Must be higher than [member "
 "limit_begin] and the viewport size combined to work."
 msgstr ""
+"Nedre högra gränser för när rullningen ska avslutas. Om kameran befinner sig "
+"utanför gränsen slutar [Parallax2D] att rulla. Värdet måste vara högre än "
+"summan av [member limit_begin] och visningsområdets storlek för att fungera."
 
 #: doc/classes/Parallax2D.xml
 #, bbcode-text
@@ -133006,6 +133009,11 @@ msgid ""
 "size. If an axis is set to [code]0[/code], the [Texture2D] will not be "
 "repeated."
 msgstr ""
+"Upprepar varje underordnad [Texture2D] till den här noden och förskjuter "
+"kopiorna med det här värdet. När noden rullar upprepas dess position, vilket "
+"ger intrycket av en oändligt rullande bakgrund om värdena är större än "
+"skärmstorleken. Om en axel är [code]0[/code] upprepas inte [Texture2D] i den "
+"riktningen."
 
 #: doc/classes/Parallax2D.xml
 #, bbcode-text
@@ -133014,6 +133022,9 @@ msgid ""
 "evenly from the original by [member repeat_size]. Useful for when zooming "
 "out with a camera."
 msgstr ""
+"Åsidosätter antalet gånger texturen upprepas. Varje texturkopia placeras "
+"jämnt med avståndet [member repeat_size] från originalet. Användbart när du "
+"zoomar ut med en kamera."
 
 #: doc/classes/Parallax2D.xml
 #, bbcode-text
@@ -133021,6 +133032,9 @@ msgid ""
 "Offset used to scroll this [Parallax2D]. This value is updated automatically "
 "unless [member ignore_camera_scroll] is [code]true[/code]."
 msgstr ""
+"Förskjutning som används för att rulla den här [Parallax2D]. Värdet "
+"uppdateras automatiskt om inte [member ignore_camera_scroll] är [code]true[/"
+"code]."
 
 #: doc/classes/Parallax2D.xml
 #, bbcode-text
@@ -133030,6 +133044,10 @@ msgid ""
 "[b]Note:[/b] Values will loop if [member repeat_size] is set higher than "
 "[code]0[/code]."
 msgstr ""
+"Förskjutningen för [Parallax2D]. Liknar [member screen_offset] och [member "
+"Node2D.position], men åsidosätts inte.\n"
+"[b]Obs:[/b] Värden upprepas om [member repeat_size] är större än [code]0[/"
+"code]."
 
 #: doc/classes/Parallax2D.xml
 #, bbcode-text
@@ -133041,12 +133059,19 @@ msgid ""
 "appear closer. Less than [code]1[/code] scrolls slower, making objects "
 "appear further, and a value of [code]0[/code] stops the objects completely."
 msgstr ""
+"Multiplikator för den slutliga förskjutningen av [Parallax2D]. Kan användas "
+"för att simulera avstånd från kameran.\n"
+"Värdet [code]1[/code] gör till exempel att objekt rullar i samma hastighet "
+"som kameran. Värden större än [code]1[/code] gör att de rullar snabbare och "
+"ser ut att vara närmare. Värden mindre än [code]1[/code] gör att de rullar "
+"långsammare och ser ut att vara längre bort. Värdet [code]0[/code] stoppar "
+"objekten helt."
 
 #: doc/classes/ParallaxBackground.xml
 #: doc/classes/ParallaxLayer.xml
 #, bbcode-text
 msgid "Use the [Parallax2D] node instead."
-msgstr ""
+msgstr "Använd noden [Parallax2D] i stället."
 
 #: doc/classes/ParallaxBackground.xml
 #, bbcode-text
@@ -133062,6 +133087,16 @@ msgid ""
 "in a split-screen game, you need create an individual [ParallaxBackground] "
 "for each [Viewport] you want it to be drawn on."
 msgstr ""
+"En [ParallaxBackground] använder en eller flera underordnade noder av typen "
+"[ParallaxLayer] för att skapa en parallaxeffekt. Varje [ParallaxLayer] kan "
+"röra sig i olika hastigheter med [member ParallaxLayer.motion_offset]. Det "
+"skapar en känsla av djup i ett 2D-spel. Om noden inte används med en "
+"[Camera2D] måste du beräkna [member scroll_offset] manuellt.\n"
+"[b]Obs:[/b] Varje [ParallaxBackground] ritas i en specifik [Viewport] och "
+"kan inte delas mellan flera [Viewport]. Se [member "
+"CanvasLayer.custom_viewport]. Om du använder flera [Viewport], till exempel "
+"i ett spel med delad skärm, måste du skapa en separat [ParallaxBackground] "
+"för varje [Viewport] där den ska ritas."
 
 #: doc/classes/ParallaxBackground.xml
 #, bbcode-text
@@ -133162,6 +133197,25 @@ msgid ""
 "[b]Note:[/b] Despite the name, the layer will not be mirrored, it will only "
 "be repeated."
 msgstr ""
+"Intervallet i pixlar mellan upprepade renderingar av [ParallaxLayer]. "
+"Användbart för att skapa en oändligt rullande bakgrund. Om en axel är "
+"[code]0[/code] ritas [ParallaxLayer] bara en gång i den riktningen.\n"
+"[b]Obs:[/b] Om upprepningen ska passa exakt med en [Texture2D] som visas av "
+"en underordnad nod måste du ta hänsyn till eventuell skalning av texturen "
+"när du anger intervallet. Om du till exempel visar en textur på 600×600 "
+"pixlar med en underordnad [Sprite2D] skalad till [code]0.5[/code] och vill "
+"upprepa den kontinuerligt vågrätt ska speglingen anges till [code]Vector2"
+"(300, 0)[/code].\n"
+"[b]Obs:[/b] Om visningsområdets längd längs en axel är större än dubbla "
+"storleken på den upprepade axeln blir upprepningen inte oändlig, eftersom "
+"parallaxlagret bara ritar två instanser samtidigt. Synlighetsfönstret "
+"beräknas utifrån den överordnade [ParallaxBackground]-nodens position, inte "
+"lagrets egen position. Om du använder spegling ska du därför [b]inte[/b] "
+"ändra [ParallaxLayer]-nodens position i förhållande till den överordnade "
+"noden. Om du behöver justera bakgrundens position anger du i stället "
+"egenskapen [member CanvasLayer.offset] på den överordnade "
+"[ParallaxBackground].\n"
+"[b]Obs:[/b] Trots namnet speglas inte lagret; det upprepas bara."
 
 #: doc/classes/ParallaxLayer.xml
 #, bbcode-text
