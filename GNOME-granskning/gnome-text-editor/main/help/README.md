@@ -12,10 +12,10 @@
 
 Filer: `gnome-text-editor-help.main.sv.original.po` (hämtad före granskning), `gnome-text-editor-help.main.sv.reviewed.po`, `gnome-text-editor-help.main.sv.review.diff`, `review-audit-2026-12-03.tsv`.
 
-Inskickad till Damned Lies 2026-12-03 med kommentaren `Granskad och klar` (åtgärd 1583616). Aktivitetssidan visar 65/0/0; sammanslagna översättningar matchar den granskade filen.
+Inskickad till Damned Lies 2026-12-03 med kommentaren `Granskad och klar` (åtgärd 1583616). Aktivitetshistoriken visar att 65/0/0 slogs samman, men den aktuella PO-filen från tjänsten visar fortfarande 64/1/0.
 
 ## POT- och statuskontroll — 2026-12-04
 
-- Damned Lies aktivitetssida kontrollerad idag. Senaste POT har 65 poster, SHA-256 `f8133149c0002687e683fa6794e2644b6b4c25919b5aee56b776ff820d0add10`. Den aktuella PO-filen från tjänsten är 64/1/0; vår granskade fil matchar POT-nycklarna och är 65/0/0. Ingen ny textändring behövdes i den här kontrollen.
+- Damned Lies aktivitetssida kontrollerad idag. Senaste POT har 65 poster, SHA-256 `f8133149c0002687e683fa6794e2644b6b4c25919b5aee56b776ff820d0add10`. Den aktuella PO-filen från tjänsten är 64/1/0 (1 fuzzy); vår granskade fil matchar POT-nycklarna och är 65/0/0. Ingen ny textändring behövdes i den här kontrollen.
 - `msgfmt --check --check-format` och `msgcmp --use-fuzzy` godkända. `l10n-lint --language sv --reference` kördes utan `--gtk`: 0 fel, 0 varningar och 0 informationsnotiser
 - Hunspell-SV kördes med markup och acceleratorunderstreck borttagna. 13 flaggade token granskades; de är dokumenterade tekniska namn, Mallard-metadata eller korrekta svenska sammansättningar. Rålista: `hunspell-unknown-2026-12-04-refresh.txt`.

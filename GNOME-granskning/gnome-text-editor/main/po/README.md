@@ -40,10 +40,10 @@ Validering: `msgcmp` och `msgfmt --check --check-format` godkända. `l10n-lint` 
 - GNOME TM innehöll redan alla 292 enheter. Sju granskade terminologi-/stiländringar skrevs över i `sv-gnome.tmx` under projektet `gnome:reviewed/gnome-text-editor/main/po`; TMX-filen parsades om och de nya målen verifierades. Ändringslogg: [gnome-tm-update-2026-12-03-gnome-text-editor.json](../../../gnome-tm-update-2026-12-03-gnome-text-editor.json).
 - API och aktivitetssida hämtades igen kl. 18:52 UTC efter granskningen; status och statistik var oförändrade (282/4/6).
 
-Uppdateringen skickades därefter till Damned Lies 2026-12-03 med kommentaren `Granskad och klar` (åtgärd 1583614). Aktivitetssidan visar den sammanslagna filen som 292/0/0; dess översättningar matchar den granskade filen exakt. API-statistiken visar ännu den tidigare basfilen 282/4/6 i väntan på granskning.
+Uppdateringen skickades därefter till Damned Lies 2026-12-03 med kommentaren `Granskad och klar` (åtgärd 1583614). Aktivitetshistoriken anger att den sammanslagna filen var 292/0/0; den aktuella PO-filen från tjänsten visade dock fortfarande 282/4/6 vid nästa kontroll.
 
 ## POT- och statuskontroll — 2026-12-04
 
-- Damned Lies aktivitetssida kontrollerad idag. Senaste POT har 292 poster, SHA-256 `82109b43a8f9b7c192d1049c19946ecd5159b429f95a7e55eaf5a985f1f3709d`. Den aktuella PO-filen från tjänsten är 282/4/6; vår granskade fil matchar POT-nycklarna och är 292/0/0. Ingen ny textändring behövdes i den här kontrollen.
+- Damned Lies aktivitetssida kontrollerad idag. Senaste POT har 292 poster, SHA-256 `82109b43a8f9b7c192d1049c19946ecd5159b429f95a7e55eaf5a985f1f3709d`. Den aktuella PO-filen från tjänsten är 282/4/6 (4 fuzzy och 6 oöversatta); vår granskade fil matchar POT-nycklarna och är 292/0/0. Ingen ny textändring behövdes i den här kontrollen.
 - `msgfmt --check --check-format` och `msgcmp --use-fuzzy` godkända. `l10n-lint --language sv --reference` kördes utan `--gtk`: 0 fel, 1 varningar och 12 informationsnotiser. Varningen gäller den korrekta svenska pluralformen `Ungefär %u år sedan`; informationsnotiserna gäller flyttade ASCII-acceleratorer.
 - Hunspell-SV kördes med markup och acceleratorunderstreck borttagna. 24 flaggade token granskades; de är dokumenterade tekniska namn, Mallard-metadata eller korrekta svenska sammansättningar. Rålista: `hunspell-unknown-2026-12-04-refresh.txt`.

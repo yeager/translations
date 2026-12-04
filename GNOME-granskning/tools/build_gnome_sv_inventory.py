@@ -514,6 +514,14 @@ def apply_verified_statistics(
         stats = review.get("verified_merged_stats") or review.get("verified_statistics")
         if not isinstance(stats, dict):
             continue
+        live_stats = review.get("live_po_statistics")
+        if isinstance(live_stats, dict) and any(
+            int(live_stats.get(key, -1)) != int(stats.get(key, -2))
+            for key in ("translated", "fuzzy", "untranslated")
+        ):
+            # A complete action preview does not prove that the current PO
+            # endpoint contains that merge. Keep the report on live statistics.
+            continue
         if sum(int(stats.get(key, 0)) for key in ("translated", "fuzzy", "untranslated")) != total:
             continue
         for key in ("translated", "fuzzy", "untranslated"):
