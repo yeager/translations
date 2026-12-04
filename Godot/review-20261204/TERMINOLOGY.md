@@ -93,3 +93,6 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | depth prepass | djupförpass | Early depth rendering pass for opaque geometry. |
 | anisotropic filtering | anisotropisk filtrering | Texture filtering for surfaces viewed at a shallow angle. |
 | alpha blending | alpha-blandning | Blend based on the alpha channel. |
+| multiple scattering | multipelspridning | Rendering technique used for more accurate light reflection. |
+| flipbook animation | blädderboksanimering | Particle animation using frames from a sprite sheet. |
+| billboard rendering | billboardvisning | Camera-facing rendering mode for particles and objects. |

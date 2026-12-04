@@ -960,3 +960,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 texture-filter, material-rendering and depth-test descriptions; verified all targets in a fresh whole-file PO. Live status is 14,021/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added reviewed terms for mipmap levels, depth prepass, anisotropic filtering and alpha blending.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv reports only renderer/API terms and code names.
+
+
+## Class-reference batch 155
+
+Uploaded 12 material, renderer and stencil preset descriptions; verified all targets in a fresh whole-file PO. Live status is 14,033/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `multipelspridning`, `blädderboksanimering`, and `billboardvisning` to the Godot glossary.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API identifiers removed) signals accepted renderer names and code properties.
