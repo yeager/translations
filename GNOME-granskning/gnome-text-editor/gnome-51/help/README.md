@@ -1,19 +1,28 @@
-# GNOME Text Editor — gnome-51/help (sv)
+# GNOME Text Editor — gnome-51/help
 
-- Aktivitet: <https://l10n.gnome.org/vertimus/gnome-text-editor/gnome-51/help/sv/>
-- Inskickning: [åtgärd 1582788](https://l10n.gnome.org/vertimus/action/1582788/qcheck/)
-- Kommentar: ”Granskad och klar”
-- Senaste POT: hämtad 2026-11-30, SHA-256 `7ad01dcbd277a527b8e60714881d18b12810459e9f2c204f9cef915395541809`
-- Utgångs- och slutstatistik: 65 översatta, 0 fuzzy, 0 oöversatta
-- Rättade befintliga översättningar: 24; nya översättningar: 0
-- Damned Lies godkände uppladdningen. Den sammanslagna PO-filen matchar den granskade filen exakt för alla 65 poster.
+- **Damned Lies:** [GNOME Text Editor, gnome-51, svenska](https://l10n.gnome.org/vertimus/gnome-text-editor/gnome-51/help/sv/)
+- **Senaste POT:** hämtad 2026-12-04, SHA-256 `db7eeb60318d526001078ee6f19ba9a369a32cdf9120bc83a6f2b82e4e3cd8d2`; 65 aktiva meddelanden.
+- **Radgranskning:** 65/65 poster. Alla strängar är översatta; 0 fuzzy och 0 oöversatta.
+- **Ändringar:** 0 nya översättningar och 26 rättade befintliga PO-poster jämfört med originalet. 4 katalogposter ändrades sedan den föregående uppladdningen. Ändringsantalet avser aktiva PO-poster, inte antal pluralformer.
+- **Filer:** [original](gnome-text-editor-help.gnome-51.sv.original.po), [granskad](gnome-text-editor-help.gnome-51.sv.reviewed.po), [diff](gnome-text-editor-help.gnome-51.sv.review.diff), [POT](gnome-text-editor-help.gnome-51.latest-2026-12-04.pot), [inskickad PO](gnome-text-editor.gnome-51.help.action-1583762.submitted.po), [sammanslagen PO](gnome-text-editor.gnome-51.help.action-1583762.merged.po).
+- **Översättningsminne:** uppdaterat på `github/yeager/swedish-tm` `main`; commit `f07e4df4800d0452719067749074c60cee6bf083` verifierades, därefter korrigerades den gamla pluralminnesposten och TMX validerades igen.
 
-`msgcmp --use-fuzzy`, `msgfmt --check --check-format` och l10n-lint (0 fel, 0 varningar) är godkända. Hunspell-SV:s 23 okända token är dokumenterade i `hunspell-unknown.txt`; de gäller markup, nyckelnamn, egennamn, licenstermer och svenska sammansättningar.
+## Statistik
 
-Damned Lies varnar för samtidig aktivitet i `main` för samma modul. Denna uppladdning gäller `gnome-51`; svenska teamets committers behöver samordna grenarna för att undvika divergens.
+| Källa | Översatta | Fuzzy | Oöversatta |
+|---|---:|---:|---:|
+| Före granskning | 65 | 0 | 0 |
+| Granskad och sammanslagen PO | 65 | 0 | 0 |
+| Aktuell PO-endpoint efter uppladdning | 65 | 0 | 0 |
 
-## POT- och statuskontroll — 2026-12-04
+## Validering
 
-- Damned Lies aktivitetssida kontrollerad idag. Senaste POT har 65 poster, SHA-256 `db7eeb60318d526001078ee6f19ba9a369a32cdf9120bc83a6f2b82e4e3cd8d2`. Den aktuella PO-filen från tjänsten är 65/0/0; vår granskade fil matchar POT-nycklarna och är 65/0/0. Ingen ny textändring behövdes i den här kontrollen.
-- `msgfmt --check --check-format` och `msgcmp --use-fuzzy` godkända. `l10n-lint --language sv --reference` kördes utan `--gtk`: 0 fel, 0 varningar och 0 informationsnotiser
-- Hunspell-SV kördes med markup och acceleratorunderstreck borttagna. 14 flaggade token granskades; de är dokumenterade tekniska namn, Mallard-metadata eller korrekta svenska sammansättningar. Rålista: `hunspell-unknown-2026-12-04-refresh.txt`.
+- `msgcmp --use-fuzzy` mot senaste POT: godkänd.
+- `msgfmt --check --check-format`: godkänd.
+- `l10n-lint --language sv --reference` (utan `--gtk`): 0 fel, 0 varningar, 0 acceleratorgränsnotiser. Varje UI-katalogs varning gäller två identiska svenska pluralformer av `år`, vilket är korrekt; acceleratornotiserna har granskats och använder ASCII-bokstäver.
+- `hunspell -d sv_SE -l`: 9 unika träffar granskade; giltiga produktnamn, svenska sammansättningar, metadata och tekniska identifierare dokumenteras i [undantagslistan](../../HUNSPELL-EXCEPTIONS-2026-12-04.md).
+- Egen kontroll av källnycklar, pluralformer, platshållare, markup, URL:er, radbrytningar och acceleratorantal: 0 avvikelser.
+
+## Inskickning
+
+Uppladdad 2026-12-04 med kommentaren **Granskad och klar** (åtgärd [1583762](https://l10n.gnome.org/vertimus/gnome-text-editor/gnome-51/help/sv/)). Aktivitetssidan visar sammanslagen statistik 65/0/0. Den nedladdade sammanslagna PO-filen har jämförts med den granskade filen: 0 skillnader. Damned Lies separata aktuella PO-endpoint svarar fortfarande med tidigare filinnehåll; detta är noterat ovan och i API-statusfilen.

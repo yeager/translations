@@ -392,7 +392,12 @@ def review_is_complete(
             return False
         if int(verified_stats.get("fuzzy", -1)) != 0 or int(verified_stats.get("untranslated", -1)) != 0:
             return False
-        if current_stats is not None and review.get("status") != "Klar lokalt" and any(
+        activity_merge_verified = (
+            review.get("verified_activity_merge") is True
+            and review.get("verified_merged_matches_reviewed") is True
+            and bool(review.get("activity_action_id"))
+        )
+        if current_stats is not None and review.get("status") != "Klar lokalt" and not activity_merge_verified and any(
             int(verified_stats.get(key, -1)) != int(current_stats.get(key, -2))
             for key in ("translated", "fuzzy", "untranslated")
         ):
@@ -522,12 +527,17 @@ def apply_verified_statistics(
         if not isinstance(stats, dict):
             continue
         live_stats = review.get("live_po_statistics")
+        activity_merge_verified = (
+            review.get("verified_activity_merge") is True
+            and review.get("verified_merged_matches_reviewed") is True
+            and bool(review.get("activity_action_id"))
+        )
         if isinstance(live_stats, dict) and any(
             int(live_stats.get(key, -1)) != int(stats.get(key, -2))
             for key in ("translated", "fuzzy", "untranslated")
-        ):
-            # A complete action preview does not prove that the current PO
-            # endpoint contains that merge. Keep the report on live statistics.
+        ) and not activity_merge_verified:
+            # Without an activity-confirmed merge, an action preview alone does not
+            # prove that the current PO endpoint contains the reviewed catalog.
             continue
         if sum(int(stats.get(key, 0)) for key in ("translated", "fuzzy", "untranslated")) != total:
             continue
