@@ -145,3 +145,12 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | color swatch | färgprov | Small preview of a color in a UI control. |
 | intensity slider | intensitetsreglage | Slider that adjusts color intensity in the ColorPicker. |
 | focus visual effect | fokuseffekt | Visual cue showing keyboard/controller focus on a picker part. |
+
+| surface (Mesh) | yta | Renderable mesh surface containing vertex and optional index arrays. |
+| vertex array / index array | vertexarray / indexarray | Mesh data structures; retain API identifiers such as `Mesh.ARRAY_VERTEX`. |
+| chorus effect | choruseffekt | Audio effect that layers pitch-modulated copies of a signal. |
+| compressor | kompressor | Audio effect that reduces level above a threshold. |
+| distortion effect | distorsionseffekt | Nonlinear audio effect that changes a waveform. |
+| rendering pipeline | renderingspipeline | Ordered stages used to render a Viewport. |
+| depth pre-pass | djupförpass | Early depth-rendering pass used by the compositor. |
+| roughness buffer | råhetsbuffert | Rendering buffer containing material roughness data. |
