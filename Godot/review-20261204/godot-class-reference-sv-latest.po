@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 20:56+0200\n"
+"POT-Creation-Date: 2026-12-04 20:58+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -28251,6 +28251,11 @@ msgid ""
 "[ResourceImporterWAV]. The usage of [param options] is identical to [method "
 "AudioStreamWAV.load_from_file]."
 msgstr ""
+"Skapar en ny instans av [AudioStreamWAV] från den angivna bufferten. "
+"Bufferten måste innehålla WAV-data.\n"
+"Nycklarna och värdena i [param options] motsvarar egenskaperna för "
+"[ResourceImporterWAV]. [param options] används på samma sätt som i [method "
+"AudioStreamWAV.load_from_file]."
 
 #: doc/classes/AudioStreamWAV.xml
 #, bbcode-text
@@ -28275,6 +28280,26 @@ msgid ""
 "\t\taudio_player.play()\n"
 "[/codeblock]"
 msgstr ""
+"Skapar en ny instans av [AudioStreamWAV] från den angivna filsökvägen. Filen "
+"måste vara i WAV-format.\n"
+"Nycklarna och värdena i [param options] motsvarar egenskaperna för "
+"[ResourceImporterWAV].\n"
+"[b]Exempel:[/b] Läs in och spela upp den första WAV-filen som släpps på "
+"fönstret:\n"
+"[codeblock]\n"
+"@onready var audio_player = $AudioStreamPlayer\n"
+"\n"
+"func _ready():\n"
+"\tget_window().files_dropped.connect(_on_files_dropped)\n"
+"\n"
+"func _on_files_dropped(files):\n"
+"\tif files[0].get_extension() == \"wav\":\n"
+"\t\taudio_player.stream = AudioStreamWAV.load_from_file(files[0], {\n"
+"\t\t\t\t\"force/max_rate\": true,\n"
+"\t\t\t\t\"force/max_rate_hz\": 11025\n"
+"\t\t\t})\n"
+"\t\taudio_player.play()\n"
+"[/codeblock]"
 
 #: doc/classes/AudioStreamWAV.xml
 #, bbcode-text
@@ -28284,6 +28309,10 @@ msgid ""
 "[b]Note:[/b] A [code].wav[/code] extension is automatically appended to "
 "[param path] if it is missing."
 msgstr ""
+"Sparar AudioStreamWAV som en WAV-fil vid [param path]. Det går inte att "
+"spara samplingar i IMA ADPCM- eller Quite OK Audio-format.\n"
+"[b]Obs:[/b] Filändelsen [code].wav[/code] läggs automatiskt till [param "
+"path] om den saknas."
 
 #: doc/classes/AudioStreamWAV.xml
 #, bbcode-text
@@ -28295,11 +28324,17 @@ msgid ""
 "[b]Note:[/b] If [member format] is set to [constant FORMAT_QOA], this "
 "property expects data from a full QOA file."
 msgstr ""
+"Innehåller ljuddata i byte.\n"
+"[b]Obs:[/b] Om [member format] är inställd på [constant FORMAT_8_BITS] "
+"förväntar egenskapen sig signerade 8-bitars PCM-data. Omvandla osignerade 8-"
+"bitars PCM-data genom att subtrahera 128 från varje byte.\n"
+"[b]Obs:[/b] Om [member format] är inställd på [constant FORMAT_QOA] "
+"förväntar egenskapen sig data från en fullständig QOA-fil."
 
 #: doc/classes/AudioStreamWAV.xml
 #, bbcode-text
 msgid "Audio format."
-msgstr ""
+msgstr "Ljudformat."
 
 #: doc/classes/AudioStreamWAV.xml
 #, bbcode-text
@@ -28307,6 +28342,8 @@ msgid ""
 "The loop start point (in number of samples, relative to the beginning of the "
 "stream)."
 msgstr ""
+"Startpositionen för upprepningen i antal samplingar, räknat från strömmens "
+"början."
 
 #: doc/classes/AudioStreamWAV.xml
 #, bbcode-text
@@ -28314,11 +28351,13 @@ msgid ""
 "The loop end point (in number of samples, relative to the beginning of the "
 "stream)."
 msgstr ""
+"Slutpositionen för upprepningen i antal samplingar, räknat från strömmens "
+"början."
 
 #: doc/classes/AudioStreamWAV.xml
 #, bbcode-text
 msgid "The loop mode."
-msgstr ""
+msgstr "Upprepningsläge."
 
 #: doc/classes/AudioStreamWAV.xml
 #, bbcode-text
@@ -28366,21 +28405,29 @@ msgid ""
 "[b]Note:[/b] Only WAV files using a [code]LIST[/code] chunk with an "
 "identifier of [code]INFO[/code] to encode the tags are currently supported."
 msgstr ""
+"Innehåller användardefinierade taggar som hittas i WAV-data.\n"
+"Vanliga taggar är [code]title[/code], [code]artist[/code], [code]album[/"
+"code], [code]tracknumber[/code] och [code]date[/code]. Taggen [code]date[/"
+"code] har inget standardiserat datumformat.\n"
+"[b]Obs:[/b] Det är [i]inte garanterat[/i] att varje fil innehåller en tagg. "
+"Kontrollera därför att nycklarna finns innan du använder dem.\n"
+"[b]Obs:[/b] För närvarande stöds bara WAV-filer där taggarna kodas i ett "
+"[code]LIST[/code]-block med identifieraren [code]INFO[/code]."
 
 #: doc/classes/AudioStreamWAV.xml
 #, bbcode-text
 msgid "8-bit PCM audio codec."
-msgstr ""
+msgstr "Ljudkodek med 8-bitars PCM."
 
 #: doc/classes/AudioStreamWAV.xml
 #, bbcode-text
 msgid "16-bit PCM audio codec."
-msgstr ""
+msgstr "Ljudkodek med 16-bitars PCM."
 
 #: doc/classes/AudioStreamWAV.xml
 #, bbcode-text
 msgid "Audio is lossily compressed as IMA ADPCM."
-msgstr ""
+msgstr "Ljudet är förlustkomprimerat med IMA ADPCM."
 
 #: doc/classes/AudioStreamWAV.xml
 #, bbcode-text

@@ -904,3 +904,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 randomized and synchronized audio-stream descriptions; verified all targets in a fresh complete PO. Live status is 13,925/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `slumpmässig tonhöjdsvariation`, `sannolikhetsvikt`, and `i synk` to the Godot glossary.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv was run with markup/API code removed; signals remaining were code property names and numeric formula fragments.
+
+
+## Class-reference batch 147
+
+Uploaded 12 WAV loading, saving, codec, and metadata descriptions; verified all targets in a fresh whole-file PO. Live status is 13,937/24,695 translated, 2 fuzzy entries, and 72 failing checks. The code example in the file-loading description was preserved and checked unchanged.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup and code removed) reports only codec and format names.
