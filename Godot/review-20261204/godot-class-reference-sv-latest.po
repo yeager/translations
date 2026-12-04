@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:28+0200\n"
+"POT-Creation-Date: 2026-12-05 00:30+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -64365,12 +64365,12 @@ msgstr ""
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
 msgid "A toast notification expires or is explicitly dismissed by the user."
-msgstr ""
+msgstr "En toast-notis löper ut eller avfärdas uttryckligen av användaren."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
 msgid "Attempts to raise a toast notification failed."
-msgstr ""
+msgstr "Det gick inte att visa en toast-notis."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -64383,6 +64383,12 @@ msgid ""
 "framerate with [member Engine.max_fps] (lower values result in less coil "
 "whine).[/note]"
 msgstr ""
+"Ingen vertikal synkronisering. Motorn visar då bildrutor så snabbt som "
+"möjligt (bildrivsfenomen kan uppstå). Bildfrekvensen är obegränsad, oavsett "
+"[member Engine.max_fps].\n"
+"[note]Mycket hög bildfrekvens kan orsaka hörbart spolsurr beroende på "
+"maskinvaran. Begränsa bildfrekvensen med [member Engine.max_fps] för att "
+"undvika detta (lägre värden ger mindre spolsurr).[/note]"
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -64391,6 +64397,9 @@ msgid ""
 "vertical blanking intervals (no tearing is visible). Framerate is limited by "
 "the monitor refresh rate (regardless of [member Engine.max_fps])."
 msgstr ""
+"Standardläget för vertikal synkronisering. Bilden visas bara vid vertikala "
+"släckningsintervall (inget bildrivsfenomen syns). Bildfrekvensen begränsas "
+"av skärmens uppdateringsfrekvens, oavsett [member Engine.max_fps]."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -64402,6 +64411,12 @@ msgid ""
 "Engine.max_fps]). Behaves like [constant VSYNC_ENABLED] when using the "
 "Compatibility rendering method."
 msgstr ""
+"Fungerar som [constant VSYNC_DISABLED] när bildfrekvensen sjunker under "
+"skärmens uppdateringsfrekvens, för att minska hack (bildrivsfenomen kan "
+"uppstå). Annars aktiveras vertikal synkronisering för att undvika "
+"bildrivsfenomen. Bildfrekvensen begränsas av skärmens uppdateringsfrekvens, "
+"oavsett [member Engine.max_fps]. Fungerar som [constant VSYNC_ENABLED] med "
+"renderingsmetoden Compatibility."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -64419,6 +64434,17 @@ msgid ""
 "framerate with [member Engine.max_fps] (lower values result in less coil "
 "whine).[/note]"
 msgstr ""
+"Visar den senaste bilden i kön vid vertikala släckningsintervall medan de "
+"andra bilderna renderas (inget bildrivsfenomen syns). Bildfrekvensen är "
+"obegränsad, oavsett [member Engine.max_fps].\n"
+"Även om det inte kan garanteras kan bilder renderas så snabbt som möjligt, "
+"vilket kan minska inmatningsfördröjningen (kallas även snabbt V-Sync-läge). "
+"[constant VSYNC_MAILBOX] fungerar bäst när minst dubbelt så många bildrutor "
+"som skärmens uppdateringsfrekvens renderas. Fungerar som [constant "
+"VSYNC_ENABLED] med renderingsmetoden Compatibility.\n"
+"[note]Mycket hög bildfrekvens kan orsaka hörbart spolsurr beroende på "
+"maskinvaran. Begränsa bildfrekvensen med [member Engine.max_fps] för att "
+"undvika detta (lägre värden ger mindre spolsurr).[/note]"
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -64486,6 +64512,8 @@ msgid ""
 "The GLX [code]VisualID[/code] for the window.\n"
 "[b]Note:[/b] Only available on Linux when using X11."
 msgstr ""
+"Fönstrets GLX-[code]VisualID[/code].\n"
+"[b]Obs:[/b] Endast tillgängligt i Linux med X11."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -64493,6 +64521,8 @@ msgid ""
 "The [code]GLXFBConfig[/code] for the window.\n"
 "[b]Note:[/b] Only available on Linux when using X11."
 msgstr ""
+"Fönstrets [code]GLXFBConfig[/code].\n"
+"[b]Obs:[/b] Endast tillgängligt i Linux med X11."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -64517,7 +64547,7 @@ msgstr "Yttrandet nådde en ord- eller meningsgräns."
 #: doc/classes/DPITexture.xml
 #, bbcode-text
 msgid "An automatically scalable [Texture2D] based on an SVG image."
-msgstr ""
+msgstr "En automatiskt skalbar [Texture2D] baserad på en SVG-bild."
 
 #: doc/classes/DPITexture.xml
 #, bbcode-text
@@ -64528,6 +64558,12 @@ msgid ""
 "[member ProjectSettings.display/window/stretch/mode] (\"canvas_items\" mode) "
 "and [member Viewport.oversampling_override]."
 msgstr ""
+"En automatiskt skalbar [Texture2D] baserad på en SVG-bild. [DPITexture] "
+"används för att automatiskt rastrera om ikoner och andra textur-baserade "
+"element i gränssnittstemat så att de följer visningsområdets skala och "
+"teckensnittets översampling. Se även [member ProjectSettings.display/window/"
+"stretch/mode] (läget \"canvas_items\") och [member "
+"Viewport.oversampling_override]."
 
 #: doc/classes/DPITexture.xml
 #, bbcode-text
@@ -64535,6 +64571,8 @@ msgid ""
 "Creates a new [DPITexture] and initializes it by allocating and setting the "
 "SVG data to [param source]."
 msgstr ""
+"Skapar en ny [DPITexture] och initierar den genom att allokera och ange SVG-"
+"data från [param source]."
 
 #: doc/classes/DPITexture.xml
 #, bbcode-text
@@ -64542,6 +64580,8 @@ msgid ""
 "Returns the [RID] of the texture rasterized to match the oversampling of the "
 "currently drawn canvas item."
 msgstr ""
+"Returnerar [RID] för den textur som rastrerats för att motsvara "
+"översamplingen av det visningsområdesobjekt som ritas för närvarande."
 
 #: doc/classes/DPITexture.xml
 #, bbcode-text

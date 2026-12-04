@@ -1473,3 +1473,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 23 window flag and window event descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,176/24,695 translated, 9,519 empty entries, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; platform names, API identifiers, and event labels were preserved.
+
+
+## Class-reference batch 228
+
+Uploaded 12 toast, V-Sync, and DPI texture descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,188/24,695 translated, 9,507 empty entries, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; API identifiers and BBCode notes were preserved.
