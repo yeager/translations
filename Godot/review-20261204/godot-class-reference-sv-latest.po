@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 20:38+0200\n"
+"POT-Creation-Date: 2026-12-04 20:40+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -26119,6 +26119,8 @@ msgid ""
 "Returns the number of times the playback skipped due to a buffer underrun in "
 "the audio sample data. This value is reset at the start of the playback."
 msgstr ""
+"Returnerar antalet gånger uppspelningen hoppade över ljuddata på grund av "
+"buffertunderflöde. Värdet återställs när uppspelningen startar."
 
 #: doc/classes/AudioStreamGeneratorPlayback.xml
 #, bbcode-text
@@ -26150,6 +26152,8 @@ msgid ""
 "Audio stream that can playback music interactively, combining clips and a "
 "transition table."
 msgstr ""
+"Ljudström för interaktiv musikuppspelning med ljudklipp och en "
+"övergångstabell."
 
 #: modules/interactive_music/doc_classes/AudioStreamInteractive.xml
 #, bbcode-text
@@ -26164,6 +26168,15 @@ msgid ""
 "will smoothly go from the current to the new one while using the "
 "corresponding transition rule defined in the transition table."
 msgstr ""
+"Den här ljudströmmen kan spela upp musik interaktivt med ljudklipp och en "
+"övergångstabell. Lägg först till ljudklippen och ange sedan "
+"övergångsreglerna med [method add_transition]. Strömmen tillhandahåller även "
+"en egenskapsparameter för att styra uppspelningen via [AudioStreamPlayer], "
+"[AudioStreamPlayer2D] eller [AudioStreamPlayer3D].\n"
+"Fyll först på med ljudklipp och konfigurera sedan övergångstabellen. "
+"Därefter väljs ljudklipp för uppspelning, och musiken går mjukt från det "
+"aktuella klippet till det nya enligt den tillhörande övergångsregeln i "
+"tabellen."
 
 #: modules/interactive_music/doc_classes/AudioStreamInteractive.xml
 #, bbcode-text
@@ -26187,6 +26200,24 @@ msgid ""
 "can be used together with [constant AUTO_ADVANCE_RETURN_TO_HOLD] to return "
 "to this clip after another is done playing."
 msgstr ""
+"Lägger till en övergång mellan två ljudklipp. Ange indexen för källklippet "
+"och må klippet, eller använd konstanten [constant CLIP_ANY] för att ange att "
+"övergången gäller från eller till vilket klipp som helst.\n"
+"* [param from_time] anger vid vilken tidpunkt i det aktuella klippet "
+"övergången börjar efter att den har utlösts.\n"
+"* [param to_time] anger vid vilken tidpunkt i nästa klipp uppspelningen "
+"börjar.\n"
+"* [param fade_mode] anger hur ljudet tonas mellan klippen. Om du är osäker "
+"använder du [constant FADE_AUTOMATIC], som väljer den vanligaste typen av "
+"toning för varje situation.\n"
+"* [param fade_beats] anger hur många taktslag toningen varar. Decimaltal är "
+"tillåtna.\n"
+"* [param use_filler_clip] anger om ett utfyllnadsklipp används mellan "
+"källklippet och målklippet.\n"
+"* [param filler_clip] är indexet för utfyllnadsklippet.\n"
+"* Om [param hold_previous] används sparas det här klippet. Tillsammans med "
+"[constant AUTO_ADVANCE_RETURN_TO_HOLD] kan detta användas för att återgå "
+"till klippet när ett annat har spelats färdigt."
 
 #: modules/interactive_music/doc_classes/AudioStreamInteractive.xml
 #, bbcode-text
@@ -26194,6 +26225,8 @@ msgid ""
 "Erase a transition by providing [param from_clip] and [param to_clip] clip "
 "indices. [constant CLIP_ANY] can be used for either argument or both."
 msgstr ""
+"Tar bort en övergång med indexen [param from_clip] och [param to_clip] för "
+"klippen. [constant CLIP_ANY] kan användas för det ena eller båda argumenten."
 
 #: modules/interactive_music/doc_classes/AudioStreamInteractive.xml
 #, bbcode-text
@@ -26201,6 +26234,8 @@ msgid ""
 "Return whether a clip has auto-advance enabled. See [method "
 "set_clip_auto_advance]."
 msgstr ""
+"Returnerar om automatisk fortsättning är aktiverad för ett klipp. Se [method "
+"set_clip_auto_advance]."
 
 #: modules/interactive_music/doc_classes/AudioStreamInteractive.xml
 #, bbcode-text
@@ -26208,6 +26243,8 @@ msgid ""
 "Return the clip towards which the clip referenced by [param clip_index] will "
 "auto-advance to."
 msgstr ""
+"Returnerar klippet som klippet vid [param clip_index] automatiskt fortsätter "
+"till."
 
 #: modules/interactive_music/doc_classes/AudioStreamInteractive.xml
 #, bbcode-text
@@ -26223,7 +26260,7 @@ msgstr "Returnerar [AudioStream]en associerad med ett klipp."
 #, bbcode-text
 msgid ""
 "Return the time (in beats) for a transition (see [method add_transition])."
-msgstr ""
+msgstr "Returnerar övergångens längd i taktslag (se [method add_transition])."
 
 #: modules/interactive_music/doc_classes/AudioStreamInteractive.xml
 #, bbcode-text
@@ -26233,7 +26270,7 @@ msgstr "Returnerar läget för en övergång (se [method add_transition])."
 #: modules/interactive_music/doc_classes/AudioStreamInteractive.xml
 #, bbcode-text
 msgid "Return the filler clip for a transition (see [method add_transition])."
-msgstr ""
+msgstr "Returnerar övergångens utfyllnadsklipp (se [method add_transition])."
 
 #: modules/interactive_music/doc_classes/AudioStreamInteractive.xml
 #, bbcode-text
@@ -26241,6 +26278,8 @@ msgid ""
 "Return the source time position for a transition (see [method "
 "add_transition])."
 msgstr ""
+"Returnerar övergångens startposition i källklippet (se [method "
+"add_transition])."
 
 #: modules/interactive_music/doc_classes/AudioStreamInteractive.xml
 #, bbcode-text
@@ -26253,6 +26292,8 @@ msgid ""
 "Return the destination time position for a transition (see [method "
 "add_transition])."
 msgstr ""
+"Returnerar övergångens startposition i målklippet (se [method "
+"add_transition])."
 
 #: modules/interactive_music/doc_classes/AudioStreamInteractive.xml
 #, bbcode-text
@@ -26269,6 +26310,8 @@ msgid ""
 "Return whether a transition uses the [i]hold previous[/i] functionality (see "
 "[method add_transition])."
 msgstr ""
+"Returnerar om övergången använder funktionen [i]håll kvar föregående[/i] (se "
+"[method add_transition])."
 
 #: modules/interactive_music/doc_classes/AudioStreamInteractive.xml
 #, bbcode-text

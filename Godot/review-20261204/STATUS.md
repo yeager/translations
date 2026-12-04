@@ -827,3 +827,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no erro
 Translated the prose surrounding the GDScript and C# sine-wave generator example, preserving code verbatim. Uploaded and verified the new target in a fresh complete PO. Live status is 13,793/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass; Hunspell-sv (markup and code example removed) reports only class and language names.
+
+
+## Class-reference batch 136
+
+Uploaded 12 interactive music stream descriptions and verified them in a fresh whole-file PO. Live status is 13,805/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `ljudklipp`, `utfyllnadsklipp`, `övergångstabell`, and `buffertunderflöde` to the Godot glossary.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology`, `svlang skrivregler`, and Hunspell-sv (markup/API identifiers removed) pass. No repeated-letter runs occur in these translations.

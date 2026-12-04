@@ -66,3 +66,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | audio sample / sample playback | ljudsampling / uppspelning som ljudsampling | Distinguish the audio data/playback mode from a code sample. |
 | audio driver | ljuddrivrutin | The operating-system/backend component that handles audio input or output. |
 | Doppler effect | Dopplereffekt | Godot audio listener terminology; retain the linked destination and API identifiers. |
+| audio clip | ljudklipp | A clip used as a segment in an interactive audio stream. |
+| filler clip | utfyllnadsklipp | Intermediate audio clip used between a source and destination clip. |
+| transition table | övergångstabell | Stores transition rules for interactive music playback. |
+| buffer underrun | buffertunderflöde | Audio playback skips when the buffer lacks data. |
