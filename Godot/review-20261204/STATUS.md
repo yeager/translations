@@ -549,3 +549,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Documentation batch 022
 
 `documentation-batch-022.po` adds 27 strings for the image-compression comparison and memory-use tables. Mode names, status markers, table values, units and pixel dimensions were checked and preserved where fixed; missing numeric-only targets were set to the same value as their source. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining flags are codec names, units and Godot graphics terms), no three identical consecutive letters, and table markup preserved. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified the targets: 20,509/29,722 translated, 9,213 empty.
+
+## Documentation batch 023
+
+`documentation-batch-023.po` adds 7 strings on texture quality after 3D detection, mipmaps, memory savings and the Inspector preview. Godot editor panel names match the localized catalog; percentages, codecs, cross-references and credit link were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; only a proper name and graphics terms flagged), no three identical consecutive letters, and markup preserved. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified the targets: 20,516/29,722 translated, 9,206 empty.
