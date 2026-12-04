@@ -1459,3 +1459,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 9 screen identifier and orientation entries as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,131/24,695 translated, 9,564 empty entries, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; API names and constants were preserved.
+
+
+## Class-reference batch 226
+
+Uploaded 22 cursor, file dialog, full-screen, and window flag descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,153/24,695 translated, 9,542 empty entries, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; platform names, documentation links, and API identifiers were preserved.
