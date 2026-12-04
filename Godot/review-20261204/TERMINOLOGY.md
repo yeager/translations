@@ -73,3 +73,6 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | panning / stereo panning | panorering / stereopanorering | Audio placement across output channels; preserve fixed API identifiers. |
 | Doppler tracking | Doppler-spårning | Tracking listener movement for Doppler simulation. |
 | azimuth angle | azimutvinkel | Angle relative to the listener in audio panning. |
+| random pitch variation | slumpmässig tonhöjdsvariation | Variation in the pitch of randomized audio streams. |
+| probability weight | sannolikhetsvikt | Weight used to determine the chance of selecting a stream. |
+| in sync | i synk / synkroniserat | Use `synkroniserad` for the adjective when describing streams. |
