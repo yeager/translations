@@ -1149,3 +1149,10 @@ Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuz
 Uploaded 18 CollisionPolygon and CollisionShape node descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,527/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuzzy` pass. Hunspell-sv found only proper/API terms; repeated-letter scan found no triple-letter sequences.
+
+
+## Class-reference batch 182
+
+Uploaded 22 Color descriptions (properties, constructors, hexadecimal conversion, sRGB conversion, and OKHSL components) as a complete PO file, then verified all batch targets in a fresh whole-file download. Live status is 14,551/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 3 URL-preservation warnings caused by Godot BBCode URL syntax; direct URL and markup comparisons confirm all links are preserved. Hunspell-sv flagged only established technical terms and compounds. Swedish prose has no triple-letter sequences; code placeholders such as `RRGGBBAA` remain unchanged.

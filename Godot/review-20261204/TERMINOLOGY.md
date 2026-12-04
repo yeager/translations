@@ -131,3 +131,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | autowrap | automatisk radbrytning | Automatic wrapping of text to fit a control. |
 | stylebox margin | stilrutemarginal | Margin defined by a Godot style box. |
 | multitouch | multitouch | Multiple simultaneous touch inputs. |
+
+| color luminance | färgluminans | Luminance used to describe perceived color brightness; Godot's `Color.get_luminance` expects linear-encoded values. |
+| colorimetry transformation | färgimetriomvandling | Transformation used in color measurement and color-space calculations. |
+| color primaries | färgprimärer | Red, green, and blue reference primaries defining a color space. |
+| linear encoding | linjär kodning | Encoding used for physically correct lighting and color calculations. |
+| nonlinear sRGB transfer function | icke-linjär sRGB-överföringsfunktion | Transfer function used by standard sRGB-encoded color values. |
+| OKHSL lightness / saturation / hue | ljushet / mättnad / nyans i OKHSL | Components of Godot's OKHSL representation; retain `OKHSL` unchanged. |
