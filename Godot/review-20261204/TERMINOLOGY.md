@@ -32,6 +32,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | uniform variable | uniformvariabel | Shader parameter exposed to scripts. |
 | fade amount | uttoningsgrad | Godot chroma-key example control. |
 | pickup range | färgurvalets intervall | Color-distance range in the chroma-key example. |
+| Cubemap | kubkarta | FOSS term-bank canonical term; keep the Godot resource identifier `Cubemap` unchanged. |
+| texture array | texturarray | Existing Godot Class Reference usage; distinguish from the generic `Array` container. |
+| texture atlas | texturatlas | Graphics term for an image grouping multiple textures. |
+| mipmap(s) | mipmap(s) | Retain Godot rendering terminology and the editor label `Mipmaps`. |
 | process frame | bearbetningstillfälle / bearbetningsbildruta | Use the natural form for the sentence; do not calque `process` as an English noun. |
 | Call Method | anropsmetod | General FOSS suggestion; when naming the Godot editor track, use the UI label above. |
 

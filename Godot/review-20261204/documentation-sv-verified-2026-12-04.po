@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 18:02+0200\n"
+"POT-Creation-Date: 2026-12-04 18:06+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -85932,6 +85932,9 @@ msgid ""
 "directly onto 2D or 3D nodes, but the pixel values can be queried from a "
 "script using :ref:`get_pixel<class_Image_method_get_pixel>`."
 msgstr ""
+"**Image:** Importera bilden i originalform. Den här resurstypen kan inte "
+"visas direkt på 2D- eller 3D-noder, men ett skript kan hämta pixelvärdena "
+"med :ref:`get_pixel<class_Image_method_get_pixel>`."
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:108
 #, rst-text
@@ -85939,6 +85942,8 @@ msgid ""
 "**Texture2D:** Import the image as a 2-dimensional texture, suited for "
 "display on 2D and 3D surfaces. This is the default import mode."
 msgstr ""
+"**Texture2D:** Importera bilden som en tvådimensionell textur som lämpar sig "
+"för visning på 2D- och 3D-ytor. Detta är standardläget för import."
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:110
 #, rst-text
@@ -85963,6 +85968,12 @@ msgid ""
 "<doc_canvas_item_shader>` or :ref:`3D <doc_spatial_shader>` to display a "
 "texture from a texture array."
 msgstr ""
+"**Texture2DArray:** Importera bilden som en samling tvådimensionella "
+"texturer. Texture2DArray liknar en tredimensionell textur, men utan "
+"interpolering mellan lagren. Inbyggda 2D- och 3D-shaderprogram kan inte visa "
+"texturarrayer. Därför måste du skapa ett anpassat shaderprogram i :ref:`2D "
+"<doc_canvas_item_shader>` eller :ref:`3D <doc_spatial_shader>` för att visa "
+"en textur från en texturarray."
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:118
 #, rst-text
@@ -85975,6 +85986,13 @@ msgid ""
 "` vector fields, :ref:`class_Environment` 3D LUT color correction, and "
 "custom shaders."
 msgstr ""
+"**Texture3D:** Importera bilden som en tredimensionell textur. Det här är "
+"*inte* en 2D-textur som har lagts på en 3D-yta. Texture3D liknar en "
+"texturarray, men interpolerar mellan lagren. Den används vanligtvis för "
+"densitetskartor i :ref:`volymetrisk dimma <doc_volumetric_fog>` med "
+":ref:`class_FogMaterial`, vektorfält för :ref:`partikelattraktorer "
+"<doc_3d_particles_attractors>`, 3D-LUT-färgkorrigering i "
+":ref:`class_Environment` och anpassade shaderprogram."
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:124
 #, rst-text
@@ -85983,6 +86001,9 @@ msgid ""
 "be used to reduce memory usage for animated 2D sprites. Only supported in 2D "
 "due to missing support in built-in 3D shaders."
 msgstr ""
+"**TextureAtlas:** Importera bilden som en *atlas* med olika texturer. Den "
+"kan minska minnesanvändningen för animerade 2D-sprites. Stöds bara i 2D "
+"eftersom inbyggda 3D-shaderprogram saknar stöd för detta."
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:128
 #, rst-text
@@ -85991,6 +86012,9 @@ msgid ""
 "Godot's coordinate system, so Y+ is \"up\" and Z- is \"forward\"). Here are "
 "templates you can use for cubemap images (right-click > **Save Link As…**):"
 msgstr ""
+"För **Cubemap** ska bilderna komma i ordningen X+, X-, Y+, Y-, Z+, Z- (i "
+"koordinatsystemet i Godot motsvarar Y+ ”upp” och Z- ”framåt”). Här finns "
+"mallar för kubkartor som du kan använda (högerklicka > **Spara länk som…**):"
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:132
 #, rst-text
@@ -85998,21 +86022,23 @@ msgid ""
 ":download:`2×3 cubemap template (default layout option) <img/"
 "cubemap_template_2x3.webp>`"
 msgstr ""
+":download:`2×3-mall för kubkarta (standardlayout) <img/"
+"cubemap_template_2x3.webp>`"
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:133
 #, rst-text
 msgid ":download:`3×2 cubemap template <img/cubemap_template_3x2.webp>`"
-msgstr ""
+msgstr ":download:`3×2-mall för kubkarta <img/cubemap_template_3x2.webp>`"
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:134
 #, rst-text
 msgid ":download:`1×6 cubemap template <img/cubemap_template_1x6.webp>`"
-msgstr ""
+msgstr ":download:`1×6-mall för kubkarta <img/cubemap_template_1x6.webp>`"
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:135
 #, rst-text
 msgid ":download:`6×1 cubemap template <img/cubemap_template_6x1.webp>`"
-msgstr ""
+msgstr ":download:`6×1-mall för kubkarta <img/cubemap_template_6x1.webp>`"
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:138
 #, rst-text
@@ -86031,6 +86057,14 @@ msgid ""
 ":ref:`doc_importing_images_detect_3d_compress_to` is changed. The texture is "
 "also reimported automatically."
 msgstr ""
+"Standardalternativen för import (inga mipmaps och **Förlustfri** "
+"komprimering) lämpar sig för 2D, men inte för de flesta 3D-projekt. "
+"**Detektera 3D** gör att Godot känner av när en textur används i en 3D-scen, "
+"till exempel i ett :ref:`class_BaseMaterial3D`. Då ändras flera "
+"importalternativ så att texturflaggorna passar bättre för 3D. Mipmaps "
+"aktiveras och komprimeringsläget ändras till **VRAM Compressed**, om du inte "
+"ändrar :ref:`doc_importing_images_detect_3d_compress_to`. Texturen "
+"importeras också om automatiskt."
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:149
 #, rst-text
@@ -86038,6 +86072,8 @@ msgid ""
 "A message is printed to the Output panel when a texture is detected to be "
 "used in 3D."
 msgstr ""
+"Ett meddelande visas i panelen Utmatning när Godot upptäcker att en textur "
+"används i 3D."
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:151
 #, rst-text
