@@ -242,3 +242,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | tangential acceleration | tangentiell acceleration | Acceleration along a direction tangent to particle motion. |
 | cryptographically secure random bytes | kryptografiskt säkra slumpmässiga bytevärden | Random byte values generated for cryptographic use. |
 | self-signed certificate | självsignerat certifikat | X.509 certificate signed by its own key. |
+
+| self-signed certificate | självsignerat certifikat | X.509 certificate signed by its own key. |
+| manifold mesh | manifold-nät | Closed mesh without self-intersections or internal faces. |
+| CSG (constructive solid geometry) | CSG (konstruktiv solid geometri) | Operations that combine shapes to create geometry. |
+| bake static mesh | baka statiskt nät | Precompute CSG result into a static mesh resource. |
+| tangent (mesh) | tangent | Per-vertex direction used with normal maps. |
+| snapping (geometry) | snäppning | Alignment of points or geometry to a grid or constraint. |

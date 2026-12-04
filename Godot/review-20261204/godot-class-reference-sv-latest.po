@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:25+0200\n"
+"POT-Creation-Date: 2026-12-04 23:27+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -54770,6 +54770,33 @@ msgid ""
 "[/csharp]\n"
 "[/codeblocks]"
 msgstr ""
+"Genererar ett självsignerat [X509Certificate] från angiven [CryptoKey] och "
+"[param issuer_name]. Certifikatets giltighet bestäms av [param not_before] "
+"(första giltighetsdatum) och [param not_after] (sista giltighetsdatum). "
+"[param issuer_name] måste innehålla minst ”CN=” (Common Name, det vill säga "
+"domännamnet), ”O=” (Organization, det vill säga organisationens namn) och ”"
+"C=” (Country, det vill säga organisationens tvåbokstavskod enligt ISO 3166)"
+".\n"
+"Ett kort exempel på hur du skapar en RSA-nyckel och ett självsignerat X.509-"
+"certifikat:\n"
+"[codeblocks]\n"
+"[gdscript]\n"
+"var crypto = Crypto.new()\n"
+"# Generate 4096 bits RSA key.\n"
+"var key = crypto.generate_rsa(4096)\n"
+"# Generate self-signed certificate using the given key.\n"
+"var cert = crypto.generate_self_signed_certificate(key, \"CN=example.com,O=A "
+"Game Company,C=IT\")\n"
+"[/gdscript]\n"
+"[csharp]\n"
+"var crypto = new Crypto();\n"
+"// Generate 4096 bits RSA key.\n"
+"CryptoKey key = crypto.GenerateRsa(4096);\n"
+"// Generate self-signed certificate using the given key.\n"
+"X509Certificate cert = crypto.GenerateSelfSignedCertificate(key, "
+"\"CN=mydomain.com,O=My Game Company,C=IT\");\n"
+"[/csharp]\n"
+"[/codeblocks]"
 
 #: doc/classes/Crypto.xml
 #, bbcode-text
@@ -54807,7 +54834,7 @@ msgstr ""
 #: doc/classes/CryptoKey.xml
 #, bbcode-text
 msgid "A cryptographic key (RSA or elliptic-curve)."
-msgstr ""
+msgstr "En kryptografisk nyckel (RSA eller elliptisk kurva)."
 
 #: doc/classes/CryptoKey.xml
 #, bbcode-text
@@ -54828,7 +54855,7 @@ msgstr ""
 #: doc/classes/X509Certificate.xml
 #, bbcode-text
 msgid "SSL certificates"
-msgstr ""
+msgstr "SSL-certifikat"
 
 #: doc/classes/CryptoKey.xml
 #, bbcode-text
@@ -55042,6 +55069,16 @@ msgid ""
 "CSG node also has a significant CPU cost, so it should be avoided during "
 "gameplay."
 msgstr ""
+"Med den här CSG-noden kan valfri nätresurs användas som CSG-form, förutsatt "
+"att den är [i]manifold[/i]. En manifold form är sluten, skär inte sig själv, "
+"innehåller inga inre ytor och har inga kanter som ansluter till fler än två "
+"ytor. Se även [CSGPolygon3D] för att rita 2D-extruderade polygoner som CSG-"
+"noder.\n"
+"[b]Obs:[/b] CSG-noder är avsedda för prototypframställning av nivåer. Att "
+"skapa CSG-noder innebär en betydande processorkostnad jämfört med att skapa "
+"en [MeshInstance3D] med en [PrimitiveMesh]. Det är också processorkrävande "
+"att flytta en CSG-nod inuti en annan CSG-nod, så undvik detta under spelets "
+"gång."
 
 #: modules/csg/doc_classes/CSGMesh3D.xml
 #, bbcode-text
@@ -55066,6 +55103,20 @@ msgid ""
 "shader is required for a face, ensure that all vertex normals of the face "
 "are approximately equal."
 msgstr ""
+"[Mesh]-resursen som ska användas som CSG-form.\n"
+"[b]Obs:[/b] Vissa [Mesh]-typer, till exempel [PlaneMesh], [PointMesh], "
+"[QuadMesh] och [RibbonTrailMesh], utesluts från typförslaget eftersom dessa "
+"primitiva former inte är [i]manifold[/i] och därför inte är kompatibla med "
+"CSG-algoritmen.\n"
+"[b]Obs:[/b] När en [ArrayMesh] används ignoreras alla vertexattribut utom "
+"[constant Mesh.ARRAY_VERTEX], [constant Mesh.ARRAY_NORMAL] och [constant "
+"Mesh.ARRAY_TEX_UV]. Endast [constant Mesh.ARRAY_VERTEX] och [constant "
+"Mesh.ARRAY_TEX_UV] skickas till grafikprocessorn.\n"
+"[constant Mesh.ARRAY_NORMAL] används endast för att avgöra vilka ytor som "
+"ska använda platt skuggning. Som standard ignorerar CSGMesh nätets "
+"vertexnormaler, räknar om dem för varje vertex och använder en mjuk shader. "
+"Om en yta behöver en shader med platt skuggning ska alla dess vertexnormaler "
+"vara ungefär likadana."
 
 #: modules/csg/doc_classes/CSGPolygon3D.xml
 #, bbcode-text
@@ -55186,6 +55237,8 @@ msgid ""
 "When [member mode] is [constant MODE_PATH], the path rotation method used to "
 "rotate the [member polygon] as it is extruded."
 msgstr ""
+"När [member mode] är [constant MODE_PATH] anger detta metoden för "
+"banrotation, som roterar [member polygon] när den extruderas."
 
 #: modules/csg/doc_classes/CSGPolygon3D.xml
 #, bbcode-text
@@ -55195,6 +55248,10 @@ msgid ""
 "points. If [code]false[/code] an approximation is used, which decreases in "
 "accuracy as the number of subdivisions decreases."
 msgstr ""
+"När [member mode] är [constant MODE_PATH] roteras polygonen längs banans "
+"tangentriktning vid samplingspunkterna om värdet är [code]true[/code]. Om "
+"värdet är [code]false[/code] används en approximation vars noggrannhet "
+"minskar när antalet delningar blir färre."
 
 #: modules/csg/doc_classes/CSGPolygon3D.xml
 #, bbcode-text
@@ -55380,6 +55437,19 @@ msgid ""
 "the editor glTF scene exporter: [b]Scene > Export As... > glTF 2.0 Scene...[/"
 "b]"
 msgstr ""
+"Basklass som ger Godots olika CSG-noder stöd för CSG-operationer.\n"
+"[b]Prestanda:[/b] CSG-noder är endast avsedda för prototypframställning "
+"eftersom de innebär en betydande processorkostnad. Överväg att baka "
+"resultatet av den slutliga CSG-operationen till statisk geometri och ersätta "
+"CSG-noderna med den.\n"
+"Enskilda resultat från CSG-rotnoder kan bakas till noder med statiska "
+"resurser via redigerarmenyn som visas när en CSG-rotnod är markerad.\n"
+"Enskilda CSG-rotnoder kan också bakas till statiska resurser med skript "
+"genom att anropa [method bake_static_mesh] för det visuella nätet eller "
+"[method bake_collision_shape] för kollisionsformen.\n"
+"Hela scener med CSG-noder kan bakas till statisk geometri och exporteras med "
+"redigerarens glTF-scenexportör: [b]Scen > Exportera som ... > glTF 2.0-scen "
+"...[/b]"
 
 #: modules/csg/doc_classes/CSGShape3D.xml
 #, bbcode-text
@@ -55397,6 +55467,18 @@ msgid ""
 ".process_frame[/code] before using [method bake_collision_shape] in [method "
 "Node._ready] or after changing properties on the [CSGShape3D]."
 msgstr ""
+"Returnerar en förbakad [ConcavePolygonShape3D] för resultatet av nodens CSG-"
+"operation. Returnerar en tom form om noden inte är en CSG-rotnod eller "
+"saknar giltig geometri.\n"
+"[b]Prestanda:[/b] Om CSG-operationen ger mycket detaljerad geometri med "
+"många ytor blir fysikprestandan mycket långsam. Konkava former bör i "
+"allmänhet endast användas för statisk nivågeometri, inte för rörliga "
+"dynamiska objekt.\n"
+"[b]Obs:[/b] Uppdateringar av CSG-nätdata skjuts upp och sker med en "
+"bildrutas fördröjning. Undvik en tom form eller inaktuella nätdata genom att "
+"anropa [code]await get_tree().process_frame[/code] innan du använder [method "
+"bake_collision_shape] i [method Node._ready] eller efter att du ändrat "
+"egenskaper på [CSGShape3D]."
 
 #: modules/csg/doc_classes/CSGShape3D.xml
 #, bbcode-text
@@ -55410,6 +55492,15 @@ msgid ""
 ".process_frame[/code] before using [method bake_static_mesh] in [method "
 "Node._ready] or after changing properties on the [CSGShape3D]."
 msgstr ""
+"Returnerar ett förbakat statiskt [ArrayMesh] för resultatet av nodens CSG-"
+"operation. Material från de CSG-noder som ingår läggs till som extra nät-"
+"ytor. Returnerar ett tomt nät om noden inte är en CSG-rotnod eller saknar "
+"giltig geometri.\n"
+"[b]Obs:[/b] Uppdateringar av CSG-nätdata skjuts upp och sker med en "
+"bildrutas fördröjning. Undvik ett tomt nät eller inaktuella nätdata genom "
+"att anropa [code]await get_tree().process_frame[/code] innan du använder "
+"[method bake_static_mesh] i [method Node._ready] eller efter att du ändrat "
+"egenskaper på [CSGShape3D]."
 
 #: modules/csg/doc_classes/CSGShape3D.xml
 #, bbcode-text
@@ -55423,6 +55514,13 @@ msgid ""
 ".process_frame[/code] before using [method get_meshes] in [method "
 "Node._ready] or after changing properties on the [CSGShape3D]."
 msgstr ""
+"Returnerar en [Array] med två element: först nodens [Transform3D], sedan "
+"nodens rotnät av typen [Mesh]. Fungerar endast om noden är rotformen.\n"
+"[b]Obs:[/b] Uppdateringar av CSG-nätdata skjuts upp och sker med en "
+"bildrutas fördröjning. Undvik en tom form eller inaktuella nätdata genom att "
+"anropa [code]await get_tree().process_frame[/code] innan du använder [method "
+"get_meshes] i [method Node._ready] eller efter att du ändrat egenskaper på "
+"[CSGShape3D]."
 
 #: modules/csg/doc_classes/CSGShape3D.xml
 #, bbcode-text
@@ -55441,6 +55539,10 @@ msgid ""
 "angle between faces.\n"
 "Children of a [CSGCombiner3D] node will be treated as a single mesh."
 msgstr ""
+"Aktiverar automatisk utjämning. Åsidosätter eventuell utjämning på CSG-noden "
+"och använder i stället [member smoothing_angle] för att beräkna normaler "
+"utifrån vinkeln mellan ytorna.\n"
+"Underordnade noder till en [CSGCombiner3D] behandlas som ett enda nät."
 
 #: modules/csg/doc_classes/CSGShape3D.xml
 #, bbcode-text
@@ -55450,6 +55552,9 @@ msgid ""
 "on any child. Setting this to [code]false[/code] can speed up shape "
 "generation slightly."
 msgstr ""
+"Beräknar tangenter för CSG-formen så att normal- och höjdkartor kan "
+"användas. Gäller endast rotformen och ignoreras för underordnade noder. Om "
+"värdet anges till [code]false[/code] kan formgenereringen bli något snabbare."
 
 #: modules/csg/doc_classes/CSGShape3D.xml
 #, bbcode-text
@@ -55521,16 +55626,21 @@ msgid ""
 "Note: An angle lower than 0.1 will cause all smoothing to be disabled, this "
 "can be used to increase performance."
 msgstr ""
+"När automatisk utjämning är aktiverad jämnas ytor med en vinkel mellan sig "
+"som överstiger det här värdet ut, medan ytor med mindre vinkel förblir "
+"skarpa.\n"
+"Obs: Om vinkeln är mindre än 0,1 inaktiveras all utjämning, vilket kan "
+"förbättra prestandan."
 
 #: modules/csg/doc_classes/CSGShape3D.xml
 #, bbcode-text
 msgid "The CSG library no longer uses snapping."
-msgstr ""
+msgstr "CSG-biblioteket använder inte längre fästning."
 
 #: modules/csg/doc_classes/CSGShape3D.xml
 #, bbcode-text
 msgid "This property does nothing."
-msgstr ""
+msgstr "Egenskapen gör ingenting."
 
 #: modules/csg/doc_classes/CSGShape3D.xml
 #, bbcode-text
@@ -55683,6 +55793,8 @@ msgid ""
 "A script implemented in the C# programming language, saved with the "
 "[code].cs[/code] extension (Mono-enabled builds only)."
 msgstr ""
+"Ett skript skrivet i programmeringsspråket C# och sparat med tillägget "
+"[code].cs[/code] (endast byggen med Mono aktiverat)."
 
 #: modules/mono/doc_classes/CSharpScript.xml
 #, bbcode-text
@@ -55690,6 +55802,8 @@ msgid ""
 "This class represents a C# script. It is the C# equivalent of the [GDScript] "
 "class and is only available in Mono-enabled Godot builds."
 msgstr ""
+"Den här klassen representerar ett C#-skript. Den motsvarar klassen "
+"[GDScript] i C# och är endast tillgänglig i Godot-byggen med Mono aktiverat."
 
 #: modules/mono/doc_classes/CSharpScript.xml
 #, bbcode-text
