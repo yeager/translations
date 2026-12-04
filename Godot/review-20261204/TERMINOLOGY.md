@@ -263,3 +263,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | unit curve | enhetskurva | Curve whose domain spans the unit interval from 0 to 1. |
 | tangent angle | tangentvinkel | Angle of a curve tangent at a point. |
 | minimum / maximum domain | minsta / största definitionsområdesvärde | Bound on the X-coordinate of curve points. |
+
+| control point | kontrollpunkt | Point used to define a curve's shape, including Bézier handles. |
+| up vector | uppvektor | Orientation vector used to determine a curve's 3D frame. |
+| tilt angle | lutningsvinkel | Rotation around the path tangent at a Curve3D point. |
+| CurveTexture | CurveTexture | Godot 1D texture representing one curve. Preserve API class name. |
+| CurveXYZTexture | CurveXYZTexture | Godot 1D texture representing three curves in RGB channels. Preserve API class name. |
