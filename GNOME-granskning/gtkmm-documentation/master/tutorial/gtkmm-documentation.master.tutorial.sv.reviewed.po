@@ -23679,18 +23679,23 @@ msgid ""
 "member that is a pointer type. For the getter function, it will create two "
 "methods, one const and one non-const."
 msgstr ""
+"Använd de här makrona för att automatiskt skapa hämtnings- och "
+"tilldelningsmetoder för en datamedlem av pekartyp. Hämtningsmetoden skapar "
+"två metoder: en const-metod och en icke-const-metod."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11169
 msgid ""
 "<function>_MEMBER_GET_PTR(C++ name, C name, C++ type, C type)</function>"
 msgstr ""
+"<function>_MEMBER_GET_PTR(C++-namn, C-namn, C++-typ, C-typ)</function>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11170
 msgid ""
 "<function>_MEMBER_SET_PTR(C++ name, C name, C++ type, C type)</function>"
 msgstr ""
+"<function>_MEMBER_SET_PTR(C++-namn, C-namn, C++-typ, C-typ)</function>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11171
@@ -23698,6 +23703,8 @@ msgid ""
 "For example, for <classname>Pango::Analysis</classname> in "
 "<filename>item.hg</filename>:"
 msgstr ""
+"Ett exempel för <classname>Pango::Analysis</classname> i "
+"<filename>item.hg</filename>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11173
@@ -23723,23 +23730,28 @@ msgid ""
 "<classname>GObject</classname> type that must be referenced before being "
 "returned."
 msgstr ""
+"Använd de här makrona för att skapa hämtnings- och tilldelningsmetoder för "
+"en datamedlem av typen <classname>GObject</classname>, som måste få en "
+"referens innan den returneras."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11185
 msgid ""
 "<function>_MEMBER_GET_GOBJECT(C++ name, C name, C++ type, C type)</function>"
 msgstr ""
+"<function>_MEMBER_GET_GOBJECT(C++-namn, C-namn, C++-typ, C-typ)</function>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11186
 msgid ""
 "<function>_MEMBER_SET_GOBJECT(C++ name, C name, C++ type, C type)</function>"
 msgstr ""
+"<function>_MEMBER_SET_GOBJECT(C++-namn, C-namn, C++-typ, C-typ)</function>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11187
 msgid "For example, in Pangomm, <filename>layoutline.hg</filename>:"
-msgstr ""
+msgstr "Ett exempel i Pangomm, i <filename>layoutline.hg</filename>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11188
@@ -23752,7 +23764,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:11195
 msgid "gmmproc Parameter Processing"
-msgstr ""
+msgstr "Hantering av parametrar i gmmproc"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11196
@@ -23762,11 +23774,15 @@ msgid ""
 "<function>_WRAP_METHOD()</function>, <function>_WRAP_CTOR()</function> and "
 "<function>_WRAP_CREATE()</function>) in a variety of ways:"
 msgstr ""
+"<command>gmmproc</command> kan hantera metodparametrar på flera olika sätt "
+"med makron för metodsignaturer, till exempel "
+"<function>_WRAP_METHOD()</function>, <function>_WRAP_CTOR()</function> och "
+"<function>_WRAP_CREATE()</function>:"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:11203
 msgid "Parameter Reordering"
-msgstr ""
+msgstr "Omordning av parametrar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11205
@@ -23778,6 +23794,12 @@ msgid ""
 "role=\"nowrap\">C++</phrase> method for the "
 "<classname>Gtk::Widget</classname> class:"
 msgstr ""
+"För alla makron som hanterar metodsignaturer går det att ange en annan "
+"ordning för parametrarna i <phrase role=\"nowrap\">C++</phrase> än den "
+"befintliga ordningen i C-funktionen, den virtuella funktionen eller "
+"signalen. Anta till exempel att följande C-funktion ska omslutas som en "
+"<phrase role=\"nowrap\">C++</phrase>-metod för klassen "
+"<classname>Gtk::Widget</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11211
@@ -23796,6 +23818,10 @@ msgid ""
 "wrap the function as a <phrase role=\"nowrap\">C++</phrase> method with a "
 "different order for the two parameters:"
 msgstr ""
+"Det är dock nödvändigt att ändra ordningen på de två parametrarna i <phrase "
+"role=\"nowrap\">C++</phrase>-metoden. Följande kod skulle omsluta funktionen"
+" som en <phrase role=\"nowrap\">C++</phrase>-metod med omvänd "
+"parameterordning:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11218
@@ -23816,6 +23842,12 @@ msgid ""
 "the <literal>{}</literal>. Since the <phrase role=\"nowrap\">C++</phrase> "
 "parameter names correspond to the C ones, the above could be re-written as:"
 msgstr ""
+"<literal>{c_param_name}</literal> efter metodparameternamnen anger för "
+"<command>gmmproc</command> att parametern i <phrase "
+"role=\"nowrap\">C++</phrase> ska kopplas till den angivna C-parametern inom "
+"<literal>{}</literal>. Eftersom parameternamnen i <phrase "
+"role=\"nowrap\">C++</phrase> motsvarar C-parametrarna kan exemplet ovan "
+"skrivas om så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11227
@@ -23837,11 +23869,16 @@ msgid ""
 "names no matter what the C API's parameter names may be. It's how the "
 "utility is written presently."
 msgstr ""
+"Observera att vid omordning av parametrar i en metodsignatur för "
+"<function>_WRAP_SIGNAL()</function> ska C-parametrarna alltid heta "
+"<literal>p0</literal>, <literal>p1</literal> och så vidare. Verktyget "
+"<filename>generate_extra_defs</filename> använder dessa parameternamn "
+"oavsett vilka namn C-API:t har. Så fungerar verktyget för närvarande."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:11244
 msgid "Optional Parameter Processing"
-msgstr ""
+msgstr "Hantering av valfria parametrar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11246
@@ -23854,6 +23891,12 @@ msgid ""
 "<function>*_new()</function> function were being wrapped as a constructor in"
 " the <classname>Gtk::ToolButton</classname> class:"
 msgstr ""
+"För alla makron som hanterar metodsignaturer, utom "
+"<function>_WRAP_SIGNAL()</function> och <function>_WRAP_VFUNC()</function>, "
+"går det även att göra parametrar valfria. Då genereras extra <phrase "
+"role=\"nowrap\">C++</phrase>-metoder utan den angivna valfria parametern. "
+"Anta till exempel att följande <function>*_new()</function>-funktion omsluts"
+" som en konstruktor i klassen <classname>Gtk::ToolButton</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11254
@@ -23873,6 +23916,11 @@ msgid ""
 "constructor without that optional parameter by appending a "
 "<literal>{?}</literal> to the parameter name like so:"
 msgstr ""
+"Anta också att C-API:t tillåter NULL för funktionens parameter "
+"<parameter>label</parameter>, vilket gör parametern valfri. Du kan låta "
+"<command>gmmproc</command> generera den ursprungliga konstruktorn med alla "
+"parametrar och dessutom en konstruktor utan den valfria parametern genom att"
+" lägga till <literal>{?}</literal> efter parameternamnet:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11262
@@ -23889,11 +23937,13 @@ msgid ""
 "In this case, two constructors would be generated: One with the optional "
 "parameter and one without it."
 msgstr ""
+"I det här fallet genereras två konstruktorer: en med den valfria parametern "
+"och en utan den."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:11271
 msgid "Output Parameter Processing"
-msgstr ""
+msgstr "Hantering av utparametrar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11273
@@ -23908,6 +23958,15 @@ msgid ""
 "<function>gtk_widget_get_request_mode()</function> is declared as the "
 "following:"
 msgstr ""
+"Med <function>_WRAP_METHOD()</function> går det att placera returvärdet från"
+" den omslutna C-funktionen, om den har ett, i en utparameter för <phrase "
+"role=\"nowrap\">C++</phrase>-metoden. Då returnerar <phrase "
+"role=\"nowrap\">C++</phrase>-metoden inte själv ett värde, till skillnad "
+"från C-funktionen. Lägg till utparametern i <phrase "
+"role=\"nowrap\">C++</phrase>-metodens parameterlista och skriv "
+"<literal>{OUT}</literal> efter utparameterns namn. Om "
+"<function>gtk_widget_get_request_mode()</function> till exempel deklareras "
+"så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11282
@@ -23924,6 +23983,9 @@ msgid ""
 "parameter is desired instead of returning a <type>SizeRequestMode</type>, "
 "something like the following could be used:"
 msgstr ""
+"Om du vill att <phrase role=\"nowrap\">C++</phrase>-metoden ska tilldela en "
+"utparameter i stället för att returnera en <type>SizeRequestMode</type> kan "
+"du använda något i stil med följande:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11287
@@ -23943,6 +24005,10 @@ msgid ""
 "output parameter. In this case, however, a necessary initialization macro "
 "like the following would also have to be specified:"
 msgstr ""
+"<literal>{OUT}</literal> efter namnet på utparametern "
+"<parameter>mode</parameter> anger för <command>gmmproc</command> att "
+"C-funktionens returvärde ska placeras i den utparametern. I det här fallet "
+"måste du också ange ett initieringsmakro, till exempel följande:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11295
@@ -23955,7 +24021,7 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:11297
 msgid "Which could also be written as:"
-msgstr ""
+msgstr "Det kan också skrivas så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11298
@@ -23974,6 +24040,11 @@ msgid ""
 "wrap the following C function that returns a value in its C output parameter"
 " <parameter>out_mime_type</parameter>:"
 msgstr ""
+"<function>_WRAP_METHOD()</function> stöder även att utparametrar i <phrase "
+"role=\"nowrap\">C++</phrase> får värden från C-utparametrar, om den omslutna"
+" C-funktionen har sådana. Anta till exempel att vi vill omsluta följande "
+"C-funktion, som returnerar ett värde i sin utparameter "
+"<parameter>out_mime_type</parameter>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11306
@@ -23992,6 +24063,10 @@ msgid ""
 "parameter, something like the following <function>_WRAP_METHOD()</function> "
 "macro could be used:"
 msgstr ""
+"För att låta <command>gmmproc</command> placera det returnerade värdet i "
+"utparametern för <phrase role=\"nowrap\">C++</phrase>-metoden "
+"<parameter>out_mime_type</parameter> kan du använda ett "
+"<function>_WRAP_METHOD()</function>-makro i stil med följande:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11313
@@ -24019,6 +24094,16 @@ msgid ""
 "<classname>Glib::ustring&amp;</classname> from a <classname>const "
 "char**</classname> such as the following:"
 msgstr ""
+"<literal>{&gt;&gt;}</literal> efter parameternamnet "
+"<parameter>out_mime_type</parameter> anger att utparametern i <phrase "
+"role=\"nowrap\">C++</phrase> ska få värdet från C-funktionens C-utparameter."
+" <command>gmmproc</command> genererar en deklaration av en tillfällig "
+"variabel som lagrar värdet från C-utparametern och en sats som anger "
+"utparametern i <phrase role=\"nowrap\">C++</phrase> utifrån den tillfälliga "
+"variabeln. I det här fallet kan det behövas ett "
+"<function>_INITIALIZATION()</function>-makro som beskriver hur en "
+"<classname>Glib::ustring&amp;</classname> skapas från en <classname>const "
+"char**</classname>, till exempel följande:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11328
@@ -24032,7 +24117,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:11334
 msgid "String Parameter Processing"
-msgstr ""
+msgstr "Hantering av strängparametrar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11336
@@ -24046,6 +24131,14 @@ msgid ""
 " accept a <literal>nullptr</literal>, and interpret it in a special way. "
 "Other parameters must not be <literal>nullptr</literal>."
 msgstr ""
+"En strängparameter i en <phrase role=\"nowrap\">C++</phrase>-metod är "
+"vanligtvis av typen <type>const Glib::ustring&amp;</type> eller <type>const "
+"std::string&amp;</type>. I C-kod är typen <type>const gchar*</type>. När en "
+"tom sträng konverteras till <type>const gchar*</type> kan den bli antingen "
+"<literal>nullptr</literal> eller en pekare till en tom sträng, med "
+"<methodname>c_str()</methodname>. Vissa parametrar i C-funktioner accepterar"
+" <literal>nullptr</literal> och tolkar det på ett särskilt sätt. Andra "
+"parametrar får inte vara <literal>nullptr</literal>."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:11349
@@ -24053,6 +24146,8 @@ msgid ""
 "for mandatory parameters (with or without default values): empty string to "
 "empty string,"
 msgstr ""
+"för obligatoriska parametrar, med eller utan standardvärden: tom sträng "
+"konverteras till tom sträng,"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:11351
@@ -24060,6 +24155,8 @@ msgid ""
 "for optional parameters (with appended <literal>{?}</literal>): empty string"
 " to <literal>nullptr</literal>."
 msgstr ""
+"för valfria parametrar, där <literal>{?}</literal> har lagts till: tom "
+"sträng konverteras till <literal>nullptr</literal>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11345
@@ -24072,11 +24169,18 @@ msgid ""
 " a C parameter name and <literal>NULL</literal>, separate them with a space:"
 " <literal>{c_param_name NULL}</literal>."
 msgstr ""
+"Standardkonverteringen i <function>_WRAP_METHOD()</function> och liknande "
+"makron är <_:itemizedlist-1/> Om standardkonverteringen inte passar kan du "
+"lägga till <literal>{NULL}</literal> efter en obligatorisk parameter eller "
+"<literal>{?!NULL}</literal> efter en valfri parameter "
+"(<literal>!NULL</literal> betyder ”inte <literal>NULL</literal>”). Om du "
+"lägger till både ett C-parameternamn och <literal>NULL</literal> ska du "
+"skilja dem åt med ett blanksteg: <literal>{c_param_name NULL}</literal>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:11365
 msgid "Basic Types"
-msgstr ""
+msgstr "Grundtyper"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11366
@@ -24088,11 +24192,17 @@ msgid ""
 "APIs and what you might convert them to in a <phrase "
 "role=\"nowrap\">C++</phrase> wrapper library."
 msgstr ""
+"För vissa grundtyper i C-API:er finns bättre alternativ i <phrase "
+"role=\"nowrap\">C++</phrase>. Exempelvis behövs inte typen "
+"<type>gboolean</type>, eftersom <phrase role=\"nowrap\">C++</phrase> har "
+"typen <type>bool</type>. Listan visar några vanliga typer i C-API:er och vad"
+" de kan konverteras till i ett <phrase "
+"role=\"nowrap\">C++</phrase>-bindningsbibliotek."
 
 #. (itstool) path: segmentedlist/segtitle
 #: C/index-in.docbook:11373
 msgid "C type"
-msgstr ""
+msgstr "C-typ"
 
 #. (itstool) path: segmentedlist/segtitle
 #: C/index-in.docbook:11374

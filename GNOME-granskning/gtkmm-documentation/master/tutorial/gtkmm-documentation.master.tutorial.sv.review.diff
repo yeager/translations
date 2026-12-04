@@ -1,5 +1,5 @@
---- gtkmm-documentation.master.tutorial.sv.original.po
-+++ gtkmm-documentation.master.tutorial.sv.reviewed.po
+--- original
++++ reviewed
 @@ -7,109 +7,137 @@
  msgstr ""
  "Project-Id-Version: gtkmm-documentation master\n"
@@ -23695,7 +23695,40 @@
  
  #. (itstool) path: section/programlisting
  #: C/index-in.docbook:11159
-@@ -17724,6 +23707,9 @@
+@@ -17696,18 +23679,23 @@
+ "member that is a pointer type. For the getter function, it will create two "
+ "methods, one const and one non-const."
+ msgstr ""
++"Använd de här makrona för att automatiskt skapa hämtnings- och "
++"tilldelningsmetoder för en datamedlem av pekartyp. Hämtningsmetoden skapar "
++"två metoder: en const-metod och en icke-const-metod."
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:11169
+ msgid ""
+ "<function>_MEMBER_GET_PTR(C++ name, C name, C++ type, C type)</function>"
+ msgstr ""
++"<function>_MEMBER_GET_PTR(C++-namn, C-namn, C++-typ, C-typ)</function>"
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:11170
+ msgid ""
+ "<function>_MEMBER_SET_PTR(C++ name, C name, C++ type, C type)</function>"
+ msgstr ""
++"<function>_MEMBER_SET_PTR(C++-namn, C-namn, C++-typ, C-typ)</function>"
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:11171
+@@ -17715,6 +23703,8 @@
+ "For example, for <classname>Pango::Analysis</classname> in "
+ "<filename>item.hg</filename>:"
+ msgstr ""
++"Ett exempel för <classname>Pango::Analysis</classname> i "
++"<filename>item.hg</filename>:"
+ 
+ #. (itstool) path: section/programlisting
+ #: C/index-in.docbook:11173
+@@ -17724,6 +23714,9 @@
  "// It's just a comment. It's difficult to find a real-world example.\n"
  "</code>"
  msgstr ""
@@ -23705,7 +23738,60 @@
  
  #. (itstool) path: section/title
  #: C/index-in.docbook:11179
-@@ -17785,12 +23771,12 @@
+@@ -17737,23 +23730,28 @@
+ "<classname>GObject</classname> type that must be referenced before being "
+ "returned."
+ msgstr ""
++"Använd de här makrona för att skapa hämtnings- och tilldelningsmetoder för "
++"en datamedlem av typen <classname>GObject</classname>, som måste få en "
++"referens innan den returneras."
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:11185
+ msgid ""
+ "<function>_MEMBER_GET_GOBJECT(C++ name, C name, C++ type, C type)</function>"
+ msgstr ""
++"<function>_MEMBER_GET_GOBJECT(C++-namn, C-namn, C++-typ, C-typ)</function>"
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:11186
+ msgid ""
+ "<function>_MEMBER_SET_GOBJECT(C++ name, C name, C++ type, C type)</function>"
+ msgstr ""
++"<function>_MEMBER_SET_GOBJECT(C++-namn, C-namn, C++-typ, C-typ)</function>"
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:11187
+ msgid "For example, in Pangomm, <filename>layoutline.hg</filename>:"
+-msgstr ""
++msgstr "Ett exempel i Pangomm, i <filename>layoutline.hg</filename>:"
+ 
+ #. (itstool) path: section/programlisting
+ #: C/index-in.docbook:11188
+@@ -17766,7 +23764,7 @@
+ #. (itstool) path: section/title
+ #: C/index-in.docbook:11195
+ msgid "gmmproc Parameter Processing"
+-msgstr ""
++msgstr "Hantering av parametrar i gmmproc"
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:11196
+@@ -17776,22 +23774,32 @@
+ "<function>_WRAP_METHOD()</function>, <function>_WRAP_CTOR()</function> and "
+ "<function>_WRAP_CREATE()</function>) in a variety of ways:"
+ msgstr ""
++"<command>gmmproc</command> kan hantera metodparametrar på flera olika sätt "
++"med makron för metodsignaturer, till exempel "
++"<function>_WRAP_METHOD()</function>, <function>_WRAP_CTOR()</function> och "
++"<function>_WRAP_CREATE()</function>:"
+ 
+ #. (itstool) path: section/title
+ #: C/index-in.docbook:11203
+ msgid "Parameter Reordering"
+-msgstr ""
++msgstr "Omordning av parametrar"
+ 
  #. (itstool) path: section/para
  #: C/index-in.docbook:11205
  msgid ""
@@ -23720,9 +23806,27 @@
 +"role=\"nowrap\">C++</phrase> method for the "
 +"<classname>Gtk::Widget</classname> class:"
  msgstr ""
++"För alla makron som hanterar metodsignaturer går det att ange en annan "
++"ordning för parametrarna i <phrase role=\"nowrap\">C++</phrase> än den "
++"befintliga ordningen i C-funktionen, den virtuella funktionen eller "
++"signalen. Anta till exempel att följande C-funktion ska omslutas som en "
++"<phrase role=\"nowrap\">C++</phrase>-metod för klassen "
++"<classname>Gtk::Widget</classname>:"
  
  #. (itstool) path: section/programlisting
-@@ -17825,10 +23811,10 @@
+ #: C/index-in.docbook:11211
+@@ -17810,6 +23818,10 @@
+ "wrap the function as a <phrase role=\"nowrap\">C++</phrase> method with a "
+ "different order for the two parameters:"
+ msgstr ""
++"Det är dock nödvändigt att ändra ordningen på de två parametrarna i <phrase "
++"role=\"nowrap\">C++</phrase>-metoden. Följande kod skulle omsluta funktionen"
++" som en <phrase role=\"nowrap\">C++</phrase>-metod med omvänd "
++"parameterordning:"
+ 
+ #. (itstool) path: section/programlisting
+ #: C/index-in.docbook:11218
+@@ -17825,11 +23837,17 @@
  #: C/index-in.docbook:11222
  msgid ""
  "The <literal>{c_param_name}</literal> following the method parameter names "
@@ -23730,14 +23834,22 @@
 -"phrase> parameter to the specified C parameter within the <literal>{}</"
 -"literal>. Since the <phrase role=\"nowrap\">C++</phrase> parameter names "
 -"correspond to the C ones, the above could be re-written as:"
+-msgstr ""
 +"tells <command>gmmproc</command> to map the <phrase "
 +"role=\"nowrap\">C++</phrase> parameter to the specified C parameter within "
 +"the <literal>{}</literal>. Since the <phrase role=\"nowrap\">C++</phrase> "
 +"parameter names correspond to the C ones, the above could be re-written as:"
- msgstr ""
++msgstr ""
++"<literal>{c_param_name}</literal> efter metodparameternamnen anger för "
++"<command>gmmproc</command> att parametern i <phrase "
++"role=\"nowrap\">C++</phrase> ska kopplas till den angivna C-parametern inom "
++"<literal>{}</literal>. Eftersom parameternamnen i <phrase "
++"role=\"nowrap\">C++</phrase> motsvarar C-parametrarna kan exemplet ovan "
++"skrivas om så här:"
  
  #. (itstool) path: section/programlisting
-@@ -17844,12 +23830,12 @@
+ #: C/index-in.docbook:11227
+@@ -17844,29 +23862,41 @@
  #. (itstool) path: warning/para
  #: C/index-in.docbook:11232
  msgid ""
@@ -23747,16 +23859,26 @@
 -"<filename>generate_extra_defs</filename> utility uses those parameter names "
 -"no matter what the C API's parameter names may be. It's how the utility is "
 -"written presently."
+-msgstr ""
 +"Please note that when reordering parameters for a "
 +"<function>_WRAP_SIGNAL()</function> method signature, the C parameter names "
 +"would always be <literal>p0</literal>, <literal>p1</literal>, etc. because "
 +"the <filename>generate_extra_defs</filename> utility uses those parameter "
 +"names no matter what the C API's parameter names may be. It's how the "
 +"utility is written presently."
- msgstr ""
++msgstr ""
++"Observera att vid omordning av parametrar i en metodsignatur för "
++"<function>_WRAP_SIGNAL()</function> ska C-parametrarna alltid heta "
++"<literal>p0</literal>, <literal>p1</literal> och så vidare. Verktyget "
++"<filename>generate_extra_defs</filename> använder dessa parameternamn "
++"oavsett vilka namn C-API:t har. Så fungerar verktyget för närvarande."
  
  #. (itstool) path: section/title
-@@ -17860,12 +23846,13 @@
+ #: C/index-in.docbook:11244
+ msgid "Optional Parameter Processing"
+-msgstr ""
++msgstr "Hantering av valfria parametrar"
+ 
  #. (itstool) path: section/para
  #: C/index-in.docbook:11246
  msgid ""
@@ -23766,6 +23888,7 @@
 -"methods are generated without the specified optional parameter. For example, "
 -"say that the following <function>*_new()</function> function were being "
 -"wrapped as a constructor in the <classname>Gtk::ToolButton</classname> class:"
+-msgstr ""
 +"For all macros processing method signatures except "
 +"<function>_WRAP_SIGNAL()</function> and <function>_WRAP_VFUNC()</function> "
 +"it is also possible to make the parameters optional so that extra <phrase "
@@ -23773,10 +23896,17 @@
 +"optional parameter. For example, say that the following "
 +"<function>*_new()</function> function were being wrapped as a constructor in"
 +" the <classname>Gtk::ToolButton</classname> class:"
- msgstr ""
++msgstr ""
++"För alla makron som hanterar metodsignaturer, utom "
++"<function>_WRAP_SIGNAL()</function> och <function>_WRAP_VFUNC()</function>, "
++"går det även att göra parametrar valfria. Då genereras extra <phrase "
++"role=\"nowrap\">C++</phrase>-metoder utan den angivna valfria parametern. "
++"Anta till exempel att följande <function>*_new()</function>-funktion omsluts"
++" som en konstruktor i klassen <classname>Gtk::ToolButton</classname>:"
  
  #. (itstool) path: section/programlisting
-@@ -17879,12 +23866,12 @@
+ #: C/index-in.docbook:11254
+@@ -17879,13 +23909,18 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11256
  msgid ""
@@ -23786,16 +23916,38 @@
 -"constructor (with all the parameters) along with an additional constructor "
 -"without that optional parameter by appending a <literal>{?}</literal> to the "
 -"parameter name like so:"
+-msgstr ""
 +"Also, say that the C API allowed NULL for the function's "
 +"<parameter>label</parameter> parameter so that that parameter is optional. "
 +"It would be possible to have <command>gmmproc</command> generate the "
 +"original constructor (with all the parameters) along with an additional "
 +"constructor without that optional parameter by appending a "
 +"<literal>{?}</literal> to the parameter name like so:"
- msgstr ""
++msgstr ""
++"Anta också att C-API:t tillåter NULL för funktionens parameter "
++"<parameter>label</parameter>, vilket gör parametern valfri. Du kan låta "
++"<command>gmmproc</command> generera den ursprungliga konstruktorn med alla "
++"parametrar och dessutom en konstruktor utan den valfria parametern genom att"
++" lägga till <literal>{?}</literal> efter parameternamnet:"
  
  #. (itstool) path: section/programlisting
-@@ -17915,8 +23902,8 @@
+ #: C/index-in.docbook:11262
+@@ -17902,11 +23937,13 @@
+ "In this case, two constructors would be generated: One with the optional "
+ "parameter and one without it."
+ msgstr ""
++"I det här fallet genereras två konstruktorer: en med den valfria parametern "
++"och en utan den."
+ 
+ #. (itstool) path: section/title
+ #: C/index-in.docbook:11271
+ msgid "Output Parameter Processing"
+-msgstr ""
++msgstr "Hantering av utparametrar"
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:11273
+@@ -17915,12 +23952,21 @@
  "of the wrapped C function (if it has one) to be placed in an output "
  "parameter of the <phrase role=\"nowrap\">C++</phrase> method instead of "
  "having the <phrase role=\"nowrap\">C++</phrase> method also return a value "
@@ -23806,7 +23958,30 @@
  "<literal>{OUT}</literal> to the output parameter name. For example, if "
  "<function>gtk_widget_get_request_mode()</function> is declared as the "
  "following:"
-@@ -17950,11 +23937,11 @@
+ msgstr ""
++"Med <function>_WRAP_METHOD()</function> går det att placera returvärdet från"
++" den omslutna C-funktionen, om den har ett, i en utparameter för <phrase "
++"role=\"nowrap\">C++</phrase>-metoden. Då returnerar <phrase "
++"role=\"nowrap\">C++</phrase>-metoden inte själv ett värde, till skillnad "
++"från C-funktionen. Lägg till utparametern i <phrase "
++"role=\"nowrap\">C++</phrase>-metodens parameterlista och skriv "
++"<literal>{OUT}</literal> efter utparameterns namn. Om "
++"<function>gtk_widget_get_request_mode()</function> till exempel deklareras "
++"så här:"
+ 
+ #. (itstool) path: section/programlisting
+ #: C/index-in.docbook:11282
+@@ -17937,6 +23983,9 @@
+ "parameter is desired instead of returning a <type>SizeRequestMode</type>, "
+ "something like the following could be used:"
+ msgstr ""
++"Om du vill att <phrase role=\"nowrap\">C++</phrase>-metoden ska tilldela en "
++"utparameter i stället för att returnera en <type>SizeRequestMode</type> kan "
++"du använda något i stil med följande:"
+ 
+ #. (itstool) path: section/programlisting
+ #: C/index-in.docbook:11287
+@@ -17950,12 +23999,16 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11290
  msgid ""
@@ -23815,15 +23990,30 @@
 -"return of the C function in that output parameter. In this case, however, a "
 -"necessary initialization macro like the following would also have to be "
 -"specified:"
+-msgstr ""
 +"The <literal>{OUT}</literal> appended to the name of the "
 +"<parameter>mode</parameter> output parameter tells "
 +"<command>gmmproc</command> to place the return of the C function in that "
 +"output parameter. In this case, however, a necessary initialization macro "
 +"like the following would also have to be specified:"
- msgstr ""
++msgstr ""
++"<literal>{OUT}</literal> efter namnet på utparametern "
++"<parameter>mode</parameter> anger för <command>gmmproc</command> att "
++"C-funktionens returvärde ska placeras i den utparametern. I det här fallet "
++"måste du också ange ett initieringsmakro, till exempel följande:"
  
  #. (itstool) path: section/programlisting
-@@ -17984,8 +23971,8 @@
+ #: C/index-in.docbook:11295
+@@ -17968,7 +24021,7 @@
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:11297
+ msgid "Which could also be written as:"
+-msgstr ""
++msgstr "Det kan också skrivas så här:"
+ 
+ #. (itstool) path: section/programlisting
+ #: C/index-in.docbook:11298
+@@ -17984,9 +24037,14 @@
  "<function>_WRAP_METHOD()</function> also supports setting <phrase "
  "role=\"nowrap\">C++</phrase> output parameters from C output parameters if "
  "the C function being wrapped has any. Suppose, for example, that we want to "
@@ -23832,9 +24022,26 @@
 +"wrap the following C function that returns a value in its C output parameter"
 +" <parameter>out_mime_type</parameter>:"
  msgstr ""
++"<function>_WRAP_METHOD()</function> stöder även att utparametrar i <phrase "
++"role=\"nowrap\">C++</phrase> får värden från C-utparametrar, om den omslutna"
++" C-funktionen har sådana. Anta till exempel att vi vill omsluta följande "
++"C-funktion, som returnerar ett värde i sin utparameter "
++"<parameter>out_mime_type</parameter>:"
  
  #. (itstool) path: section/programlisting
-@@ -18020,15 +24007,16 @@
+ #: C/index-in.docbook:11306
+@@ -18005,6 +24063,10 @@
+ "parameter, something like the following <function>_WRAP_METHOD()</function> "
+ "macro could be used:"
+ msgstr ""
++"För att låta <command>gmmproc</command> placera det returnerade värdet i "
++"utparametern för <phrase role=\"nowrap\">C++</phrase>-metoden "
++"<parameter>out_mime_type</parameter> kan du använda ett "
++"<function>_WRAP_METHOD()</function>-makro i stil med följande:"
+ 
+ #. (itstool) path: section/programlisting
+ #: C/index-in.docbook:11313
+@@ -18020,17 +24082,28 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11318
  msgid ""
@@ -23859,8 +24066,28 @@
 +"<classname>Glib::ustring&amp;</classname> from a <classname>const "
  "char**</classname> such as the following:"
  msgstr ""
++"<literal>{&gt;&gt;}</literal> efter parameternamnet "
++"<parameter>out_mime_type</parameter> anger att utparametern i <phrase "
++"role=\"nowrap\">C++</phrase> ska få värdet från C-funktionens C-utparameter."
++" <command>gmmproc</command> genererar en deklaration av en tillfällig "
++"variabel som lagrar värdet från C-utparametern och en sats som anger "
++"utparametern i <phrase role=\"nowrap\">C++</phrase> utifrån den tillfälliga "
++"variabeln. I det här fallet kan det behövas ett "
++"<function>_INITIALIZATION()</function>-makro som beskriver hur en "
++"<classname>Glib::ustring&amp;</classname> skapas från en <classname>const "
++"char**</classname>, till exempel följande:"
  
-@@ -18051,11 +24039,11 @@
+ #. (itstool) path: section/programlisting
+ #: C/index-in.docbook:11328
+@@ -18044,20 +24117,28 @@
+ #. (itstool) path: section/title
+ #: C/index-in.docbook:11334
+ msgid "String Parameter Processing"
+-msgstr ""
++msgstr "Hantering av strängparametrar"
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:11336
  msgid ""
  "A string-valued input parameter in a <phrase role=\"nowrap\">C++</phrase> "
  "method is usually a <type>const Glib::ustring&amp;</type> or a <type>const "
@@ -23876,8 +24103,24 @@
 +" accept a <literal>nullptr</literal>, and interpret it in a special way. "
  "Other parameters must not be <literal>nullptr</literal>."
  msgstr ""
++"En strängparameter i en <phrase role=\"nowrap\">C++</phrase>-metod är "
++"vanligtvis av typen <type>const Glib::ustring&amp;</type> eller <type>const "
++"std::string&amp;</type>. I C-kod är typen <type>const gchar*</type>. När en "
++"tom sträng konverteras till <type>const gchar*</type> kan den bli antingen "
++"<literal>nullptr</literal> eller en pekare till en tom sträng, med "
++"<methodname>c_str()</methodname>. Vissa parametrar i C-funktioner accepterar"
++" <literal>nullptr</literal> och tolkar det på ett särskilt sätt. Andra "
++"parametrar får inte vara <literal>nullptr</literal>."
  
-@@ -18069,8 +24057,8 @@
+ #. (itstool) path: listitem/para
+ #: C/index-in.docbook:11349
+@@ -18065,13 +24146,17 @@
+ "for mandatory parameters (with or without default values): empty string to "
+ "empty string,"
+ msgstr ""
++"för obligatoriska parametrar, med eller utan standardvärden: tom sträng "
++"konverteras till tom sträng,"
+ 
  #. (itstool) path: listitem/para
  #: C/index-in.docbook:11351
  msgid ""
@@ -23886,9 +24129,12 @@
 +"for optional parameters (with appended <literal>{?}</literal>): empty string"
 +" to <literal>nullptr</literal>."
  msgstr ""
++"för valfria parametrar, där <literal>{?}</literal> har lagts till: tom "
++"sträng konverteras till <literal>nullptr</literal>."
  
  #. (itstool) path: section/para
-@@ -18079,10 +24067,10 @@
+ #: C/index-in.docbook:11345
+@@ -18079,16 +24164,23 @@
  "The default conversion in <function>_WRAP_METHOD()</function> and similar "
  "macros is <_:itemizedlist-1/> If the default conversion is not the best "
  "conversion, append <literal>{NULL}</literal> to a mandatory parameter or "
@@ -23896,14 +24142,29 @@
 -"literal> = not <literal>NULL</literal>). If you append both a C parameter "
 -"name and <literal>NULL</literal>, separate them with a space: "
 -"<literal>{c_param_name NULL}</literal>."
+-msgstr ""
 +"<literal>{?!NULL}</literal> to an optional parameter "
 +"(<literal>!NULL</literal> = not <literal>NULL</literal>). If you append both"
 +" a C parameter name and <literal>NULL</literal>, separate them with a space:"
 +" <literal>{c_param_name NULL}</literal>."
- msgstr ""
++msgstr ""
++"Standardkonverteringen i <function>_WRAP_METHOD()</function> och liknande "
++"makron är <_:itemizedlist-1/> Om standardkonverteringen inte passar kan du "
++"lägga till <literal>{NULL}</literal> efter en obligatorisk parameter eller "
++"<literal>{?!NULL}</literal> efter en valfri parameter "
++"(<literal>!NULL</literal> betyder ”inte <literal>NULL</literal>”). Om du "
++"lägger till både ett C-parameternamn och <literal>NULL</literal> ska du "
++"skilja dem åt med ett blanksteg: <literal>{c_param_name NULL}</literal>."
  
  #. (itstool) path: section/title
-@@ -18097,8 +24085,8 @@
+ #: C/index-in.docbook:11365
+ msgid "Basic Types"
+-msgstr ""
++msgstr "Grundtyper"
+ 
+ #. (itstool) path: section/para
+ #: C/index-in.docbook:11366
+@@ -18097,14 +24189,20 @@
  "<phrase role=\"nowrap\">C++</phrase>. For example, there's no need for a "
  "<type>gboolean</type> type since <phrase role=\"nowrap\">C++</phrase> has "
  "<type>bool</type>. The following list shows some commonly-used types in C "
@@ -23912,9 +24173,22 @@
 +"APIs and what you might convert them to in a <phrase "
 +"role=\"nowrap\">C++</phrase> wrapper library."
  msgstr ""
++"För vissa grundtyper i C-API:er finns bättre alternativ i <phrase "
++"role=\"nowrap\">C++</phrase>. Exempelvis behövs inte typen "
++"<type>gboolean</type>, eftersom <phrase role=\"nowrap\">C++</phrase> har "
++"typen <type>bool</type>. Listan visar några vanliga typer i C-API:er och vad"
++" de kan konverteras till i ett <phrase "
++"role=\"nowrap\">C++</phrase>-bindningsbibliotek."
  
  #. (itstool) path: segmentedlist/segtitle
-@@ -18171,12 +24159,13 @@
+ #: C/index-in.docbook:11373
+ msgid "C type"
+-msgstr ""
++msgstr "C-typ"
+ 
+ #. (itstool) path: segmentedlist/segtitle
+ #: C/index-in.docbook:11374
+@@ -18171,12 +24269,13 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11388
  msgid ""
@@ -23932,7 +24206,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -18208,6 +24197,12 @@
+@@ -18208,6 +24307,12 @@
  "}\n"
  "</code>"
  msgstr ""
@@ -23945,7 +24219,7 @@
  
  #. (itstool) path: section/para
  #: C/index-in.docbook:11414
-@@ -18216,9 +24211,9 @@
+@@ -18216,9 +24321,9 @@
  "<filename>wrap_init.cc</filename> is generated by "
  "<filename>generate_wrap_init.pl</filename>, but the declaration in "
  "<filename>wrap_init.h</filename> is hand-coded, so you will need to adjust "
@@ -23958,7 +24232,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -18260,12 +24255,12 @@
+@@ -18260,12 +24365,12 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11437
  msgid ""
@@ -23975,7 +24249,7 @@
  msgstr ""
  
  #. (itstool) path: section/para
-@@ -18300,8 +24295,8 @@
+@@ -18300,8 +24405,8 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11452
  msgid ""
@@ -23986,7 +24260,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -18313,8 +24308,8 @@
+@@ -18313,8 +24418,8 @@
  #: C/index-in.docbook:11458
  msgid ""
  "By convention, glib/GTK-style objects have <function>*_new()</function> "
@@ -23997,7 +24271,7 @@
  "The input parameters are supplied to <function>g_object_new()</function> "
  "along with the names of the properties for which they are values. For "
  "instance,"
-@@ -18378,13 +24373,27 @@
+@@ -18378,13 +24483,27 @@
  "}\n"
  "</code>"
  msgstr ""
@@ -24028,7 +24302,7 @@
  msgstr ""
  
  #. (itstool) path: section/title
-@@ -18409,15 +24418,15 @@
+@@ -18409,15 +24528,15 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11510
  msgid ""
@@ -24048,7 +24322,7 @@
  msgstr ""
  
  #. (itstool) path: section/programlisting
-@@ -18448,15 +24457,17 @@
+@@ -18448,15 +24567,17 @@
  #. (itstool) path: section/para
  #: C/index-in.docbook:11534
  msgid ""
@@ -24075,7 +24349,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/title
-@@ -18486,16 +24497,16 @@
+@@ -18486,16 +24607,16 @@
  "functional and useful document \"free\" in the sense of freedom: to assure "
  "everyone the effective freedom to copy and redistribute it, with or without "
  "modifying it, either commercially or noncommercially. Secondarily, this "
@@ -24096,7 +24370,7 @@
  "GNU General Public License, which is a copyleft license designed for free "
  "software."
  msgstr ""
-@@ -18505,9 +24516,9 @@
+@@ -18505,9 +24626,9 @@
  msgid ""
  "We have designed this License in order to use it for manuals for free "
  "software, because free software needs free documentation: a free program "
@@ -24109,7 +24383,7 @@
  "printed book. We recommend this License principally for works whose purpose "
  "is instruction or reference."
  msgstr ""
-@@ -18542,8 +24553,8 @@
+@@ -18542,8 +24663,8 @@
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:11603
  msgid ""
@@ -24120,7 +24394,7 @@
  "authors of the Document to the Document's overall subject (or to related "
  "matters) and contains nothing that could fall directly within that overall "
  "subject. (Thus, if the Document is in part a textbook of mathematics, a "
-@@ -18559,9 +24570,9 @@
+@@ -18559,9 +24680,9 @@
  "The \"Invariant Sections\" are certain Secondary Sections whose titles are "
  "designated, as being those of Invariant Sections, in the notice that says "
  "that the Document is released under this License. If a section does not fit "
@@ -24133,7 +24407,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/para
-@@ -18569,8 +24580,8 @@
+@@ -18569,8 +24690,8 @@
  msgid ""
  "The \"Cover Texts\" are certain short passages of text that are listed, as "
  "Front-Cover Texts or Back-Cover Texts, in the notice that says that the "
@@ -24144,7 +24418,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/para
-@@ -18580,8 +24591,8 @@
+@@ -18580,8 +24701,8 @@
  "represented in a format whose specification is available to the general "
  "public, that is suitable for revising the document straightforwardly with "
  "generic text editors or (for images composed of pixels) generic paint "
@@ -24155,7 +24429,7 @@
  "variety of formats suitable for input to text formatters. A copy made in an "
  "otherwise Transparent file format whose markup, or absence of markup, has "
  "been arranged to thwart or discourage subsequent modification by readers is "
-@@ -18595,8 +24606,8 @@
+@@ -18595,8 +24716,8 @@
  msgid ""
  "Examples of suitable formats for Transparent copies include plain ASCII "
  "without markup, Texinfo input format, LaTeX input format, SGML or XML using "
@@ -24166,7 +24440,7 @@
  "include PNG, XCF and JPG. Opaque formats include proprietary formats that "
  "can be read and edited only by proprietary word processors, SGML or XML for "
  "which the DTD and/or processing tools are not generally available, and the "
-@@ -18610,16 +24621,16 @@
+@@ -18610,16 +24731,16 @@
  "The \"Title Page\" means, for a printed book, the title page itself, plus "
  "such following pages as are needed to hold, legibly, the material this "
  "License requires to appear in the title page. For works in formats which do "
@@ -24187,7 +24461,7 @@
  "translates XYZ in another language. (Here XYZ stands for a specific section "
  "name mentioned below, such as \"Acknowledgements\", \"Dedications\", "
  "\"Endorsements\", or \"History\".) To \"Preserve the Title\" of such a "
-@@ -18631,8 +24642,8 @@
+@@ -18631,8 +24752,8 @@
  #: C/index-in.docbook:11672
  msgid ""
  "The Document may include Warranty Disclaimers next to the notice which "
@@ -24198,7 +24472,7 @@
  "regards disclaiming warranties: any other implication that these Warranty "
  "Disclaimers may have is void and has no effect on the meaning of this "
  "License."
-@@ -18650,10 +24661,10 @@
+@@ -18650,10 +24771,10 @@
  "You may copy and distribute the Document in any medium, either commercially "
  "or noncommercially, provided that this License, the copyright notices, and "
  "the license notice saying this License applies to the Document are "
@@ -24213,7 +24487,7 @@
  "distribute a large enough number of copies you must also follow the "
  "conditions in section 3."
  msgstr ""
-@@ -18674,15 +24685,15 @@
+@@ -18674,15 +24795,15 @@
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:11701
  msgid ""
@@ -24238,7 +24512,7 @@
  "title of the Document and satisfy these conditions, can be treated as "
  "verbatim copying in other respects."
  msgstr ""
-@@ -18702,8 +24713,8 @@
+@@ -18702,8 +24823,8 @@
  "than 100, you must either include a machine-readable Transparent copy along "
  "with each Opaque copy, or state in or with each Opaque copy a computer-"
  "network location from which the general network-using public has access to "
@@ -24249,7 +24523,7 @@
  "must take reasonably prudent steps, when you begin distribution of Opaque "
  "copies in quantity, to ensure that this Transparent copy will remain thus "
  "accessible at the stated location until at least one year after the last "
-@@ -18715,8 +24726,8 @@
+@@ -18715,8 +24836,8 @@
  #: C/index-in.docbook:11733
  msgid ""
  "It is requested, but not required, that you contact the authors of the "
@@ -24260,7 +24534,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/bridgehead
-@@ -18729,21 +24740,21 @@
+@@ -18729,21 +24850,21 @@
  #: C/index-in.docbook:11742
  msgid ""
  "You may copy and distribute a Modified Version of the Document under the "
@@ -24292,7 +24566,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/simpara
-@@ -18751,8 +24762,8 @@
+@@ -18751,8 +24872,8 @@
  msgid ""
  "List on the Title Page, as authors, one or more persons or entities "
  "responsible for authorship of the modifications in the Modified Version, "
@@ -24303,7 +24577,7 @@
  "from this requirement."
  msgstr ""
  
-@@ -18798,12 +24809,12 @@
+@@ -18798,12 +24919,12 @@
  #. (itstool) path: listitem/simpara
  #: C/index-in.docbook:11805
  msgid ""
@@ -24322,7 +24596,7 @@
  msgstr ""
  
  #. (itstool) path: listitem/simpara
-@@ -18811,8 +24822,8 @@
+@@ -18811,8 +24932,8 @@
  msgid ""
  "Preserve the network location, if any, given in the Document for public "
  "access to a Transparent copy of the Document, and likewise the network "
@@ -24333,7 +24607,7 @@
  "for a work that was published at least four years before the Document "
  "itself, or if the original publisher of the version it refers to gives "
  "permission."
-@@ -18830,8 +24841,8 @@
+@@ -18830,8 +24951,8 @@
  #. (itstool) path: listitem/simpara
  #: C/index-in.docbook:11835
  msgid ""
@@ -24344,7 +24618,7 @@
  "part of the section titles."
  msgstr ""
  
-@@ -18860,8 +24871,8 @@
+@@ -18860,8 +24981,8 @@
  "If the Modified Version includes new front-matter sections or appendices "
  "that qualify as Secondary Sections and contain no material copied from the "
  "Document, you may at your option designate some or all of these sections as "
@@ -24355,7 +24629,7 @@
  "any other section titles."
  msgstr ""
  
-@@ -18880,10 +24891,10 @@
+@@ -18880,10 +25001,10 @@
  "You may add a passage of up to five words as a Front-Cover Text, and a "
  "passage of up to 25 words as a Back-Cover Text, to the end of the list of "
  "Cover Texts in the Modified Version. Only one passage of Front-Cover Text "
@@ -24370,7 +24644,7 @@
  "old one, on explicit permission from the previous publisher that added the "
  "old one."
  msgstr ""
-@@ -18908,9 +24919,9 @@
+@@ -18908,9 +25029,9 @@
  "You may combine the Document with other documents released under this "
  "License, under the terms defined in section 4 above for modified versions, "
  "provided that you include in the combination all of the Invariant Sections "
@@ -24383,7 +24657,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/para
-@@ -18920,8 +24931,8 @@
+@@ -18920,8 +25041,8 @@
  "identical Invariant Sections may be replaced with a single copy. If there "
  "are multiple Invariant Sections with the same name but different contents, "
  "make the title of each such section unique by adding at the end of it, in "
@@ -24394,7 +24668,7 @@
  "titles in the list of Invariant Sections in the license notice of the "
  "combined work."
  msgstr ""
-@@ -18986,8 +24997,8 @@
+@@ -18986,8 +25107,8 @@
  "If the Cover Text requirement of section 3 is applicable to these copies of "
  "the Document, then if the Document is less than one half of the entire "
  "aggregate, the Document's Cover Texts may be placed on covers that bracket "
@@ -24405,7 +24679,7 @@
  "covers that bracket the whole aggregate."
  msgstr ""
  
-@@ -19003,13 +25014,13 @@
+@@ -19003,13 +25124,13 @@
  "Translation is considered a kind of modification, so you may distribute "
  "translations of the Document under the terms of section 4. Replacing "
  "Invariant Sections with translations requires special permission from their "
@@ -24423,7 +24697,7 @@
  "disclaimer, the original version will prevail."
  msgstr ""
  
-@@ -19017,8 +25028,8 @@
+@@ -19017,8 +25138,8 @@
  #: C/index-in.docbook:11970
  msgid ""
  "If a section in the Document is Entitled \"Acknowledgements\", "
@@ -24434,7 +24708,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/bridgehead
-@@ -19033,8 +25044,8 @@
+@@ -19033,8 +25154,8 @@
  "You may not copy, modify, sublicense, or distribute the Document except as "
  "expressly provided for under this License. Any other attempt to copy, "
  "modify, sublicense or distribute the Document is void, and will "
@@ -24445,7 +24719,7 @@
  "their licenses terminated so long as such parties remain in full compliance."
  msgstr ""
  
-@@ -19050,15 +25061,15 @@
+@@ -19050,15 +25171,15 @@
  "The Free Software Foundation may publish new, revised versions of the GNU "
  "Free Documentation License from time to time. Such new versions will be "
  "similar in spirit to the present version, but may differ in detail to "
@@ -24465,7 +24739,7 @@
  "any later version\" applies to it, you have the option of following the "
  "terms and conditions either of that specified version or of any later "
  "version that has been published (not as a draft) by the Free Software "
-@@ -19096,6 +25107,11 @@
+@@ -19096,6 +25217,11 @@
  "license is included in the section entitled \"GNU Free Documentation "
  "License\"."
  msgstr ""
@@ -24477,7 +24751,7 @@
  
  #. (itstool) path: appendix/para
  #: C/index-in.docbook:12028
-@@ -19115,7 +25131,8 @@
+@@ -19115,7 +25241,8 @@
  #: C/index-in.docbook:12038
  msgid ""
  "If you have Invariant Sections without Cover Texts, or some other "
@@ -24487,7 +24761,7 @@
  msgstr ""
  
  #. (itstool) path: appendix/para
-@@ -19123,6 +25140,6 @@
+@@ -19123,6 +25250,6 @@
  msgid ""
  "If your document contains nontrivial examples of program code, we recommend "
  "releasing these examples in parallel under your choice of free software "

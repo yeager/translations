@@ -403,3 +403,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - **Filnamn och kodfragment:** `dbusproxy.hg`, `enums.hg`, `dialog.hg`, `icontheme.hg`, `pixbuf.hg`, `rectangle.hg`, `toplevel.hg`, `grid.hg`, `dllexport`, `dllimport`, `declspec`, `func`, `err`, `vfunc`, `something`, `return`, `value`, `property`.
 - **Svenska termer och sammansättningar:** `C-förprocessormakro`, `C-återanropsfunktion`, `initieringskod`, `headerfil`, `hämtnings-` och suffix som `-funktion`, `-gränssnittsnamn`, `-namn`, `-typ`, `-undantagsklass`, `-uppräkningstyp`. De är korrekta sammansättningar eller ordlistefragment från bindestrecksformer.
 - Full rålista: `batches/hunspell-findings-batch-070.txt` (89 förekomster, 61 unika).
+
+
+## Batch 071
+
+- Hunspell granskades på samtliga 35 nya svenska texter. Alla flaggade former kontrollerades i sammanhang; inga stavfel återstår.
+- **Korrekt svensk terminologi och sammansättningar:** `hämtnings-`, `const-metod`, `icke-const-metod`, `metodparametrar`, `metodparameternamnen`, `konstruktor`, `konstruktorn`, `konstruktorer`, `initieringsmakro`, `utparameter`, `utparametern`, `utparameterns`, `utparametrar`, `C-utparameter`, `C-utparametern`, `C-utparametrar`. Bindestrecksfragmenten `-metod`, `-metoden`, `-metodens`, `-metoder`, `-metoden.`, `-funktion` och `-makro` kommer från sammansatta meningar och radgranskades i sitt sammanhang.
+- **Tekniska namn och källsyntax:** `Pangomm`, `gmmproc`, `NULL`. Dessa är produkt-/verktygsnamn eller makrosyntax och ska bevaras.
+- Full rålista: `batches/hunspell-findings-batch-071.txt`.
