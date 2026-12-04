@@ -862,3 +862,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 audio-stream playback parameter and mixing descriptions, then verified every target in a fresh complete PO. Live status is 13,853/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology`, `svlang skrivregler`, and Hunspell-sv (markup/API identifiers removed) pass.
+
+
+## Class-reference batch 141
+
+Uploaded 12 interactive, Ogg Vorbis, and playlist playback descriptions; verified all targets in a fresh whole-file PO. Live status is 13,865/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology`, `svlang skrivregler`, and Hunspell-sv (markup/API identifiers removed) pass.
