@@ -1072,3 +1072,10 @@ Validation: `svlang skrivregler` passes; `l10n-lint --language sv --skip-fuzzy` 
 Uploaded 23 camera projection, culling, physical exposure, depth-of-field and camera-feed descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,234/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `svlang skrivregler` passes; `l10n-lint --language sv --skip-fuzzy` reports one false URL-preservation warning for the BBCode Doppler link; URL is unchanged. Hunspell-sv found technical identifiers and compounds only, and repeated-letter scan found no triple-letter sequences.
+
+
+## Class-reference batch 171
+
+Uploaded 23 camera-feed, CanvasItem and 2D drawing descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,257/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuzzy` pass with one informational boundary notice; Hunspell-sv found technical compounds/API terms only, and repeated-letter scan found no triple-letter sequences. Shader and GDScript examples are preserved exactly.
