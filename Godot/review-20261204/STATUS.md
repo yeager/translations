@@ -1417,3 +1417,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 12 screen orientation, toast notification, icon, and status indicator descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,042/24,695 translated, 9,653 empty entries, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; platform names, API identifiers, and key names were preserved.
+
+
+## Class-reference batch 220
+
+Uploaded 13 speech synthesis and HDR output descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,055/24,695 translated, 9,640 empty entries, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; API identifiers and physical units were preserved.
