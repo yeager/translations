@@ -215,3 +215,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | mouse filter | musfilter | Control setting that determines how mouse events are handled and propagated. |
 | mouse event propagation | vidarebefordran av mushändelser | Bubbling of an input event through parent Controls. |
 | expand direction | tillväxtriktning | Direction in which a Control grows or shrinks when resized. |
+
+| left-to-right / right-to-left layout | layout från vänster till höger / från höger till vänster | Text and UI layout directions. |
+| reference bone | referensben | Bone whose pose is copied or used in a constraint. |
+| apply bone | målben | Bone receiving the constrained transform. |
+| rest pose | vilopos | Default skeleton pose used as the relative transform baseline. |
+| additive transform | additiv transform | Transform added to the target pose instead of replacing it. |
+| remapping range | ommappningsintervall | Source or destination range used by a transform remap. |

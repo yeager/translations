@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:14+0200\n"
+"POT-Creation-Date: 2026-12-04 23:16+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -52290,6 +52290,18 @@ msgid ""
 "ProjectSettings.internationalization/rendering/"
 "force_right_to_left_layout_direction]."
 msgstr ""
+"Automatisk layout som bestäms av den aktuella språkvarianten. Layout från "
+"höger till vänster används automatiskt för språk som kräver det, till "
+"exempel arabiska och hebreiska, men endast om en giltig översättningsfil har "
+"lästs in för språket. Undantag gäller om språket har angetts som reservspråk "
+"i [member ProjectSettings.internationalization/locale/fallback]. För alla "
+"andra språk, eller om Godot inte hittar någon giltig översättningsfil, "
+"används layout från vänster till höger. Om [TextServerFallback] används "
+"([member ProjectSettings.internationalization/rendering/text_driver]) "
+"används alltid layout från vänster till höger, oavsett språk. Du kan även "
+"tvinga layout från höger till vänster med [member "
+"ProjectSettings.internationalization/rendering/"
+"force_right_to_left_layout_direction]."
 
 #: doc/classes/Control.xml
 #: doc/classes/Window.xml
@@ -52315,6 +52327,14 @@ msgid ""
 "text_driver]), left-to-right layout direction is always used regardless of "
 "the language."
 msgstr ""
+"Automatisk layout som bestäms av systemets språkvariant. Layout från höger "
+"till vänster används automatiskt för språk som kräver det, till exempel "
+"arabiska och hebreiska, men endast om en giltig översättningsfil har lästs "
+"in för språket. För alla andra språk, eller om Godot inte hittar någon "
+"giltig översättningsfil, används layout från vänster till höger. Om "
+"[TextServerFallback] används ([member ProjectSettings.internationalization/"
+"rendering/text_driver]) används alltid layout från vänster till höger, "
+"oavsett språk."
 
 #: doc/classes/Control.xml
 #: doc/classes/Window.xml
@@ -52326,7 +52346,7 @@ msgstr "Representerar storleken på uppräkningsmängden [enum LayoutDirection].
 #: doc/classes/Window.xml
 #, bbcode-text
 msgid "Use [constant LAYOUT_DIRECTION_APPLICATION_LOCALE] instead."
-msgstr ""
+msgstr "Använd [constant LAYOUT_DIRECTION_APPLICATION_LOCALE] i stället."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -52358,6 +52378,8 @@ msgid ""
 "A [SkeletonModifier3D] that apply transform to the bone which converted from "
 "reference."
 msgstr ""
+"En [SkeletonModifier3D] som tillämpar den transform som har omvandlats från "
+"referensbenet på benet."
 
 #: doc/classes/ConvertTransformModifier3D.xml
 #, bbcode-text
@@ -52386,6 +52408,28 @@ msgid ""
 "[b]Note:[/b] If there is a rotation greater than [code]180[/code] degrees "
 "with constrained axes, flipping may occur."
 msgstr ""
+"Tillämpar den kopierade transformen från benet som anges med [method "
+"BoneConstraint3D.set_reference_bone] på benet som anges med [method "
+"BoneConstraint3D.set_apply_bone]. Transformen tillämpas runt en angiven axel "
+"och mappas om med vissa alternativ.\n"
+"Transformen kan tillämpas på fyra sätt, beroende på kombinationen av [method "
+"set_relative] och [method set_additive].\n"
+"[b]Relativ + additiv:[/b]\n"
+"- Hämtar referensposen relativt viloposen och lägger till den i målbenets "
+"pose.\n"
+"[b]Relativ + inte additiv:[/b]\n"
+"- Hämtar referensposen relativt viloposen och lägger till den i målbenets "
+"vilopos.\n"
+"[b]Inte relativ + additiv:[/b]\n"
+"- Hämtar referensposen absolut och lägger till den i målbenets pose.\n"
+"[b]Inte relativ + inte additiv:[/b]\n"
+"- Hämtar referensposen absolut och ersätter målbenets pose med den.\n"
+"[b]Obs:[/b] Alternativen för relativ och global transform är endast "
+"tillgängliga när [method BoneConstraint3D.get_reference_type] är [constant "
+"BoneConstraint3D.REFERENCE_TYPE_BONE]. Se även [enum "
+"BoneConstraint3D.ReferenceType].\n"
+"[b]Obs:[/b] Om en begränsad axel roteras mer än [code]180[/code] grader kan "
+"den vändas."
 
 #: doc/classes/ConvertTransformModifier3D.xml
 #, bbcode-text
@@ -52460,6 +52504,14 @@ msgid ""
 "is replaced with the processed transform. However, if set [method "
 "set_relative] to [code]true[/code], the transform is relative to rest."
 msgstr ""
+"Anger det additiva alternativet för inställningen vid [param index] till "
+"[param enabled]. Alternativet påverkar främst hur transformen tillämpas på "
+"benet som anges med [method BoneConstraint3D.set_apply_bone].\n"
+"Om [param enabled] är [code]true[/code] läggs den behandlade transformen "
+"till i posen för det aktuella målbenet.\n"
+"Om [param enabled] är [code]false[/code] ersätts posen för det aktuella "
+"målbenet med den behandlade transformen. Om [method set_relative] är "
+"[code]true[/code] är transformen dock relativ till viloposen."
 
 #: doc/classes/ConvertTransformModifier3D.xml
 #, bbcode-text
@@ -52474,12 +52526,12 @@ msgstr "Anger det högsta värdet för ommappningens målintervall."
 #: doc/classes/ConvertTransformModifier3D.xml
 #, bbcode-text
 msgid "Sets the minimum value of the remapping destination range."
-msgstr ""
+msgstr "Anger det lägsta värdet för ommappningens målintervall."
 
 #: doc/classes/ConvertTransformModifier3D.xml
 #, bbcode-text
 msgid "Sets the operation of the remapping destination transform."
-msgstr ""
+msgstr "Anger vilken åtgärd som ska utföras på den ommappade måltransformen."
 
 #: doc/classes/ConvertTransformModifier3D.xml
 #, bbcode-text
@@ -52493,6 +52545,15 @@ msgid ""
 "the reference bone is sheared as seen from global space. Since the local "
 "pose cannot bring in the shear, the scale may not be applied as intended."
 msgstr ""
+"Anger det globala alternativet för inställningen vid [param index] till "
+"[param enabled].\n"
+"Om [param enabled] är [code]true[/code] används referensbenets globala pose "
+"som källa för ommappningen.\n"
+"Om [param enabled] är [code]false[/code] används referensbenets lokala pose "
+"som källa för ommappningen.\n"
+"[b]Obs:[/b] Om referensbenets förälder har ojämn skala skjuvas referensbenet "
+"sett från det globala koordinatsystemet. Eftersom den lokala posen inte kan "
+"återge skjuvningen kanske skalan inte tillämpas som avsett."
 
 #: doc/classes/ConvertTransformModifier3D.xml
 #, bbcode-text
@@ -52524,21 +52585,27 @@ msgid ""
 "If [param enabled] is [code]false[/code], the extracted transform is "
 "absolute."
 msgstr ""
+"Anger det relativa alternativet för inställningen vid [param index] till "
+"[param enabled].\n"
+"Om [param enabled] är [code]true[/code] är den extraherade och tillämpade "
+"transformen relativ till viloposen.\n"
+"Om [param enabled] är [code]false[/code] är den extraherade transformen "
+"absolut."
 
 #: doc/classes/ConvertTransformModifier3D.xml
 #, bbcode-text
 msgid "Convert with position. Transfer the difference."
-msgstr ""
+msgstr "Omvandlar med position. Överför skillnaden."
 
 #: doc/classes/ConvertTransformModifier3D.xml
 #, bbcode-text
 msgid "Convert with rotation. The angle is the roll for the specified axis."
-msgstr ""
+msgstr "Omvandlar med rotation. Vinkeln är rullningen runt den angivna axeln."
 
 #: doc/classes/ConvertTransformModifier3D.xml
 #, bbcode-text
 msgid "Convert with scale. Transfers the ratio, not the difference."
-msgstr ""
+msgstr "Omvandlar med skala. Överför kvoten, inte skillnaden."
 
 #: doc/classes/ConvexPolygonShape2D.xml
 #, bbcode-text
