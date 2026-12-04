@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 18:58+0200\n"
+"POT-Creation-Date: 2026-12-04 19:00+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -129320,6 +129320,12 @@ msgid ""
 "compressed by Godot, for example if data compressed with the deflate "
 "compression mode lacks a checksum or header."
 msgstr ""
+"Returnerar en ny [PackedByteArray] med dekomprimerade data. Ange storleken "
+"på dekomprimerade data i [param buffer_size]. Välj komprimeringsläge med en "
+"av konstanterna i [enum FileAccess.CompressionMode].\n"
+"[b]Obs:[/b] Det är inte säkert att dekomprimering fungerar med data som inte "
+"komprimerats av Godot, till exempel om data som komprimerats med deflate "
+"saknar kontrollsumma eller huvud."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129341,6 +129347,23 @@ msgid ""
 "compressed by Godot, for example if data compressed with the deflate "
 "compression mode lacks a checksum or header."
 msgstr ""
+"Returnerar en ny [PackedByteArray] med dekomprimerade data. Välj "
+"komprimeringsläge med en av konstanterna i [enum "
+"FileAccess.CompressionMode]. [b]Metoden stöder bara komprimeringslägena "
+"brotli, gzip och deflate.[/b]\n"
+"Metoden kan vara långsammare än [method decompress], eftersom "
+"utdatabufferten kan behöva allokeras om flera gånger under dekomprimeringen. "
+"[method decompress] känner däremot till storleken på utdatabufferten från "
+"början.\n"
+"GZIP har ett maximalt komprimeringsförhållande på 1032:1. Det innebär att en "
+"liten komprimerad datamängd kan dekomprimeras till mycket stora data. För "
+"att begränsa detta kan du ange den maximala storleken i byte som funktionen "
+"får allokera i [param max_output_size]. Om värdet -1 anges tillåts "
+"obegränsad utdata. Om ett positivt värde anges och dekomprimeringen "
+"överskrider det returneras ett fel.\n"
+"[b]Obs:[/b] Det är inte säkert att dekomprimering fungerar med data som inte "
+"komprimerats av Godot, till exempel om data som komprimerats med deflate "
+"saknar kontrollsumma eller huvud."
 
 #: doc/classes/PackedByteArray.xml
 #: doc/classes/PackedColorArray.xml
@@ -129363,6 +129386,8 @@ msgid ""
 "byte_offset] bytes. The array must have at least 8 bytes of allocated space, "
 "starting at the offset."
 msgstr ""
+"Kodar ett 64-bitars flyttal som byte med start vid positionen [param "
+"byte_offset]. Arrayen måste ha minst 8 byte allokerade från den positionen."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129371,6 +129396,8 @@ msgid ""
 "byte_offset] bytes. The array must have at least 4 bytes of space, starting "
 "at the offset."
 msgstr ""
+"Kodar ett 32-bitars flyttal som byte med start vid positionen [param "
+"byte_offset]. Arrayen måste ha minst 4 byte tillgängliga från den positionen."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129379,6 +129406,8 @@ msgid ""
 "byte_offset] bytes. The array must have at least 2 bytes of space, starting "
 "at the offset."
 msgstr ""
+"Kodar ett 16-bitars flyttal som byte med start vid positionen [param "
+"byte_offset]. Arrayen måste ha minst 2 byte tillgängliga från den positionen."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129471,6 +129500,11 @@ msgid ""
 "permitted and will instead be serialized as ID-only. Returns the length of "
 "the encoded data in bytes."
 msgstr ""
+"Kodar en [Variant] som byte med start vid positionen [param byte_offset]. "
+"Tillräckligt med utrymme måste allokeras utifrån den kodade variantens "
+"storlek. Om [param allow_objects] är [code]false[/code] tillåts inte värden "
+"som härletts från [Object]; de serialiseras i stället enbart som ID. "
+"Returnerar längden på de kodade data i byte."
 
 #: doc/classes/PackedByteArray.xml
 #: doc/classes/PackedColorArray.xml
@@ -129484,6 +129518,10 @@ msgid ""
 "and [code]false[/code] is returned. To remove an element by index, use "
 "[method remove_at] instead."
 msgstr ""
+"Tar bort det första förekommande värdet ur arrayen och returnerar "
+"[code]true[/code]. Om värdet inte finns i arrayen händer ingenting och "
+"[code]false[/code] returneras. Om du vill ta bort ett element med dess index "
+"använder du [method remove_at]."
 
 #: doc/classes/PackedByteArray.xml
 #: doc/classes/PackedColorArray.xml
@@ -129527,6 +129565,12 @@ msgid ""
 "Most notably, when this method fails, it doesn't pause project execution if "
 "run from the editor."
 msgstr ""
+"Returnerar byten vid det angivna [param index] i arrayen. Om [param index] "
+"är utanför gränserna eller negativt misslyckas metoden och returnerar "
+"[code]0[/code].\n"
+"Metoden liknar operatorn [code][][/code], men fungerar inte helt likadant. "
+"Framför allt pausas inte projektkörningen om metoden misslyckas när den "
+"anropas från editorn."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129538,6 +129582,13 @@ msgid ""
 "user input always use [method get_string_from_utf8]. This is the inverse of "
 "[method String.to_ascii_buffer]."
 msgstr ""
+"Konverterar en ASCII-/Latin-1-kodad array till [String]. Det är ett snabbt "
+"alternativ till [method get_string_from_utf8] när innehållet bara består av "
+"ASCII eller Latin-1. Till skillnad från UTF-8-funktionen mappar den här "
+"funktionen varje byte till ett tecken i arrayen. Multibytesekvenser tolkas "
+"inte korrekt. Använd alltid [method get_string_from_utf8] när "
+"användarinmatning ska tolkas. Detta är den inversa metoden till [method "
+"String.to_ascii_buffer]."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129552,6 +129603,16 @@ msgid ""
 "- For macOS and Linux/BSD, see [code]libiconv[/code] library documentation "
 "and [code]iconv --list[/code] for a list of supported encodings."
 msgstr ""
+"Konverterar en array kodad med systemets multibytekodsida till [String]. Om "
+"konverteringen misslyckas returneras en tom sträng. Detta är den inversa "
+"metoden till [method String.to_multibyte_char_buffer].\n"
+"Tillåtna värden för [param encoding] beror på systemet. Om [param encoding] "
+"är en tom sträng används systemets standardkodning.\n"
+"- För Windows: se .NET-namnen i [url=https://learn.microsoft.com/en-us/"
+"windows/win32/Intl/code-page-identifiers]Identifierare för kodsidor[/url].\n"
+"- För macOS och Linux/BSD: se dokumentationen för biblioteket "
+"[code]libiconv[/code] och [code]iconv --list[/code] för en lista över "
+"kodningar som stöds."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129562,6 +129623,12 @@ msgid ""
 "should always be preferred. Returns empty string if source array is not "
 "valid UTF-8 string. This is the inverse of [method String.to_utf8_buffer]."
 msgstr ""
+"Konverterar en UTF-8-kodad array till [String]. Metoden är långsammare än "
+"[method get_string_from_ascii], men stöder UTF-8-kodade data. Använd den om "
+"du är osäker på varifrån data kommer. Den bör alltid användas för "
+"användarinmatning. Returnerar en tom sträng om källarrayen inte innehåller "
+"en giltig UTF-8-sträng. Detta är den inversa metoden till [method "
+"String.to_utf8_buffer]."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129570,6 +129637,10 @@ msgid ""
 "endianness is assumed. Returns empty string if source array is not valid UTF-"
 "16 string. This is the inverse of [method String.to_utf16_buffer]."
 msgstr ""
+"Konverterar en UTF-16-kodad array till [String]. Om BOM saknas antas little-"
+"endian. Returnerar en tom sträng om källarrayen inte innehåller en giltig "
+"UTF-16-sträng. Detta är den inversa metoden till [method "
+"String.to_utf16_buffer]."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129578,6 +129649,9 @@ msgid ""
 "array is not valid UTF-32 string. This is the inverse of [method "
 "String.to_utf32_buffer]."
 msgstr ""
+"Konverterar en UTF-32-kodad array till [String]. Returnerar en tom sträng om "
+"källarrayen inte innehåller en giltig UTF-32-sträng. Detta är den inversa "
+"metoden till [method String.to_utf32_buffer]."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129587,6 +129661,10 @@ msgid ""
 "array is not valid wide string. This is the inverse of [method "
 "String.to_wchar_buffer]."
 msgstr ""
+"Konverterar en array kodad med breda tecken ([code]wchar_t[/code]; UTF-16 på "
+"Windows och UTF-32 på andra plattformar) till [String]. Returnerar en tom "
+"sträng om källarrayen inte innehåller en giltig sträng med breda tecken. "
+"Detta är den inversa metoden till [method String.to_wchar_buffer]."
 
 #: doc/classes/PackedByteArray.xml
 #: doc/classes/PackedColorArray.xml
