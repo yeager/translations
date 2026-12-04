@@ -22,3 +22,8 @@ Hunspell rapporterade 839 förekomster av 587 unika token i den pågående filen
 ## Acceleratorfragment — batch 221–300
 
 Hunspell flaggade `listra`, `ngra` och `nsticksmoduler` när den kördes på text med acceleratorunderstreck. De är delar av de korrekta orden `Klistra`, `Ångra` och `Insticksmoduler`, där understrykningen delar ordet i två token. Ingen ordform ändrades för att passa stavningskontrollen.
+
+
+## Stavningskontroll — batch 301–380
+
+Hunspell-SV `sv_SE` flaggade `Avgruppera` (korrekt verb), `Beziergon` (Dia-formverktyg), `Polylinje` och `Bezierkurva` (diagram-/geometriord), samt `-tooldata` och `toolmenuselect` (källkodsidentifierare). Inga vanliga svenska felstavningar hittades.
