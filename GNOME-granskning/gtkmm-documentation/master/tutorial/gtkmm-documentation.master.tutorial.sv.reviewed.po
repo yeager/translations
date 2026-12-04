@@ -21924,6 +21924,9 @@ msgid ""
 "This macro declares a wrapper for a non-<classname>GObject</classname> "
 "struct, registered with <function>g_boxed_type_register_static()</function>."
 msgstr ""
+"Makrot deklarerar ett omslag för en struktur som inte härleds från "
+"<classname>GObject</classname> och som registreras med "
+"<function>g_boxed_type_register_static()</function>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10272
@@ -21935,7 +21938,7 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:10274
 msgid "For instance, from <classname>Gdk::RGBA</classname>:"
-msgstr ""
+msgstr "Till exempel för <classname>Gdk::RGBA</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10275
@@ -21958,6 +21961,10 @@ msgid ""
 "<function>_CLASS_BOXEDTYPE</function>, but the C struct is not allocated "
 "dynamically."
 msgstr ""
+"Det här makrot deklarerar ett omslag för en enkel, tilldelningsbar struktur "
+"som <classname>GdkRectangle</classname>. Det liknar "
+"<function>_CLASS_BOXEDTYPE</function>, men C-strukturen allokeras inte "
+"dynamiskt."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10286
@@ -21969,7 +21976,7 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:10287
 msgid "For instance, for <classname>Gdk::Rectangle</classname>:"
-msgstr ""
+msgstr "Till exempel för <classname>Gdk::Rectangle</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10288
@@ -21991,6 +21998,10 @@ msgid ""
 "functions. The new, copy and free functions will be used to instantiate the "
 "default constructor, copy constructor and destructor."
 msgstr ""
+"Det här makrot deklarerar ett omslag för en ogenomskinlig struktur med "
+"funktioner för kopiering och frigöring. Funktionerna för att skapa, kopiera "
+"och frigöra används av standardkonstruktorn, kopieringskonstruktorn och "
+"destruktorn."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10298
@@ -22002,7 +22013,7 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:10300
 msgid "For instance, from <classname>Glib::VariantType</classname>:"
-msgstr ""
+msgstr "Till exempel för <classname>Glib::VariantType</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10301
@@ -22024,6 +22035,10 @@ msgid ""
 "<phrase role=\"nowrap\">C++</phrase> wrapper cannot be directly instantiated"
 " and can only be used with <classname>Glib::RefPtr</classname>."
 msgstr ""
+"Det här makrot deklarerar ett omslag för en referensräknad, ogenomskinlig "
+"struktur. <phrase role=\"nowrap\">C++</phrase>-omslaget kan inte "
+"instansieras direkt och får bara användas med "
+"<classname>Glib::RefPtr</classname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10311
@@ -22035,7 +22050,7 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:10313
 msgid "For instance, for <classname>Gtk::CssSection</classname>:"
-msgstr ""
+msgstr "Till exempel för <classname>Gtk::CssSection</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10314
@@ -22056,6 +22071,8 @@ msgid ""
 "This macro can be used to wrap structs which don't fit into any specialized "
 "category."
 msgstr ""
+"Det här makrot kan användas för strukturer som inte passar någon "
+"specialiserad kategori."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10323
@@ -22068,6 +22085,8 @@ msgid ""
 "Note: No <parameter>declaration prefix</parameter> argument. For instance, "
 "for <classname>Gdk::TimeCoord</classname>:"
 msgstr ""
+"Obs! Det finns inget argument för <parameter>deklarationsprefix</parameter>."
+" Till exempel för <classname>Gdk::TimeCoord</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10326
@@ -22088,6 +22107,8 @@ msgid ""
 "This macro declares a wrapper for a type that is derived from "
 "<classname>GTypeInterface</classname>."
 msgstr ""
+"Det här makrot deklarerar ett omslag för en typ som är härledd från "
+"<classname>GTypeInterface</classname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10336
@@ -22100,7 +22121,7 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:10338
 msgid "For instance, from <filename>celleditable.hg</filename>:"
-msgstr ""
+msgstr "Till exempel från <filename>celleditable.hg</filename>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10340
@@ -22121,6 +22142,12 @@ msgid ""
 "implement B. For instance, from <filename>loadableicon.hg</filename> in "
 "glibmm-2.4:"
 msgstr ""
+"Två extra valfria parametrar lades tidigare till för fall där gränssnittet "
+"ärver från ett annat gränssnitt, eftersom man trodde att en GInterface med "
+"ett annat GInterface som förutsättning var ett sådant fall. Det är dock en "
+"missuppfattning: om GInterface A har GInterface B som förutsättning måste "
+"varje klass som implementerar A också implementera B. Till exempel i "
+"<filename>loadableicon.hg</filename> i glibmm-2.4:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10348
@@ -22133,7 +22160,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:10355
 msgid "Constructor macros"
-msgstr ""
+msgstr "Konstruktormakron"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10357
@@ -22149,6 +22176,16 @@ msgid ""
 "and the <function>*_new()</function> C functions are meant only as "
 "convenience functions for C programmers."
 msgstr ""
+"Makrona <function>_CTOR_DEFAULT()</function> och "
+"<function>_WRAP_CTOR()</function> lägger till konstruktorer som omsluter "
+"angivna C-funktioner <function>*_new()</function>. De förutsätter att "
+"C-objektets egenskaper har samma namn som funktionsparametrarna, vilket "
+"vanligtvis stämmer, så att parametrarna kan skickas direkt till anropet "
+"<function>g_object_new()</function>. Konstruktorerna anropar aldrig "
+"C-funktionerna <function>*_new()</function>, eftersom "
+"<application>gtkmm</application> måste instansiera härledda GType-typer och "
+"C-funktionerna <function>*_new()</function> bara är bekvämlighetsfunktioner "
+"för C-programmerare."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10367
@@ -22159,6 +22196,10 @@ msgid ""
 "This prevents the class from being instantiated without using a "
 "<classname>RefPtr</classname>. For instance:"
 msgstr ""
+"När <function>_CLASS_GOBJECT()</function> används ska konstruktorerna vara "
+"skyddade i stället för publika, och varje konstruktor ska ha en motsvarande "
+"<function>_WRAP_CREATE()</function> i den publika delen. Då kan klassen inte"
+" instansieras utan en <classname>RefPtr</classname>. Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10372
@@ -22184,7 +22225,7 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:10386
 msgid "This macro creates a default constructor with no arguments."
-msgstr ""
+msgstr "Det här makrot skapar en standardkonstruktor utan argument."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10391
@@ -22200,6 +22241,11 @@ msgid ""
 "constructor with the same argument types. It takes a <phrase "
 "role=\"nowrap\">C++</phrase> constructor signature, and a C function name."
 msgstr ""
+"Det här makrot skapar en konstruktor med argument, motsvarande en C-funktion"
+" <function>*_new()</function>. Det anropar inte C-funktionen "
+"<function>*_new()</function>, utan skapar bara en motsvarande konstruktor "
+"med samma argumenttyper. Makrot tar en konstruktorsignatur i <phrase "
+"role=\"nowrap\">C++</phrase> och ett C-funktionsnamn."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10403 C/index-in.docbook:10914
@@ -22213,16 +22259,19 @@ msgid ""
 "<function>*_new()</function> has a final <type>GError**</type> parameter "
 "which should be ignored."
 msgstr ""
+"Talar om för <command>gmmproc</command> att C-funktionen "
+"<function>*_new()</function> har en sista parameter av typen "
+"<type>GError**</type> som ska ignoreras."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10400
 msgid "It also takes an optional extra argument: <_:variablelist-1/>"
-msgstr ""
+msgstr "Det tar också ett extra valfritt argument: <_:variablelist-1/>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10414
 msgid "Hand-coding constructors"
-msgstr ""
+msgstr "Handskrivna konstruktorer"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10416
@@ -22236,6 +22285,13 @@ msgid ""
 "property names and values. For instance, from "
 "<filename>button.ccg</filename>:"
 msgstr ""
+"När en konstruktor delvis måste skrivas för hand, till exempel för att "
+"parametrarna i C-funktionen <function>*_new()</function> inte motsvarar "
+"objektets egenskaper direkt eller för att <function>*_new()</function> gör "
+"mer än att anropa <function>g_object_new()</function>, kan makrot "
+"<function>_CONSTRUCT()</function> användas i .ccg-filen för att förenkla "
+"arbetet. Makrot <function>_CONSTRUCT</function> tar en serie egenskapsnamn "
+"och värden. Till exempel i <filename>button.ccg</filename>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10424
@@ -22251,7 +22307,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:10434
 msgid "Macros that suppress generation of some code"
-msgstr ""
+msgstr "Makron som hindrar kodgenerering"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10436
@@ -22261,6 +22317,10 @@ msgid ""
 "generated .cc file, others suppress both the declaration in the .h file and "
 "the definition in the .cc file."
 msgstr ""
+"Vissa makron hindrar kod från att genereras när de används efter ett "
+"<function>_CLASS_*</function>-makro. Vissa hindrar definitionen i den "
+"genererade .cc-filen, medan andra hindrar både deklarationen i .h-filen och "
+"definitionen i .cc-filen."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10443
@@ -22275,6 +22335,10 @@ msgid ""
 "<function>_CLASS_BOXEDTYPE_STATIC</function> and "
 "<function>_CLASS_OPAQUE_COPYABLE</function>."
 msgstr ""
+"Hindrar att standardkonstruktorn deklareras och definieras i "
+"<function>_CLASS_BOXEDTYPE</function>, "
+"<function>_CLASS_BOXEDTYPE_STATIC</function> och "
+"<function>_CLASS_OPAQUE_COPYABLE</function>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10452

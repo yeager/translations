@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-04 00:18 UTC; rapport uppdaterad 2026-12-04 03:24 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-04 00:18 UTC; rapport uppdaterad 2026-12-04 03:55 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-03.json) — 393 kompletta kataloger samt granskade rättelser i 45 pågående kataloger.
 
@@ -15,16 +15,17 @@ Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsr
 
 ## Granskningsstatistik
 
-Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 1 komplett(e) katalog(er).
+Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 1 komplett(e) katalog(er), varav 0 insändningsbara just nu.
 
 - Kataloger med granskningspost: 512
 - Helt klara och inskickade: 148
 - Helt klara utan ändringar: 0
 - Granskade och klara i inskickningskö: 1
+- Insändningsbara ur kön just nu: 0
 - Kataloger blockerade eller arkiverade: 70
 - Kataloger med ändringar i granskningsarkivet: 425
 - Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: 275
-- Ändrade PO-poster i granskningsarkivet: 34,910
+- Ändrade PO-poster i granskningsarkivet: 34,935
 - Kataloger där lokal radgranskning återstår: 83
 - Strängar totalt: 229,671
 
@@ -553,7 +554,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
-| Dokumentation | Default (71% translated) | [gtkmm-documentation](https://l10n.gnome.org/vertimus/gtkmm-documentation/master/tutorial/sv/) | master | 0 | 0 | 2303 | Behöver arbete |  | 1722 | Granskning pågår (2026-12-04): Senaste POT hämtad och verifierad 2026-12-04; 2 303 aktiva poster, SHA-256 b7fcf29a4e605434918e809bcfbec8167e7a1cb4db16f618cb1a5cb40a1844d6; källrevision b89295e22598db8697d1aa22dd528a103d956c9b. Batch 001–066 har radgranskat 1 940 aktuella poster: 1 722 svenska måltexter, 218 tomma kod-/bild-/fil-/kommandoposter lämnade oförändrade efter källkontroll och 363 poster återstår. Batch 066: 32 översättningar, 18 skyddade kod-/makro-/identifierarposter; l10n-lint utan --gtk 0 fel/0 varningar, 7 informationsnotiser granskade; DocBook-taggar, URL:er, platshållare och radbrytningar utan avvikelser. Hunspell-fynd dokumenterade. GNOME-TM uppdaterad. Upstream-PO/aktivitetssida verifierad 2026-12-04 visar 0/0/2303. Lokal granskning pågår; inget uppladdat till GNOME. [original](gtkmm-documentation/master/tutorial/gtkmm-documentation.master.tutorial.sv.original.po), [granskad](gtkmm-documentation/master/tutorial/gtkmm-documentation.master.tutorial.sv.reviewed.po), [diff](gtkmm-documentation/master/tutorial/gtkmm-documentation.master.tutorial.sv.review.diff), [notering](gtkmm-documentation/master/tutorial/README.md) |
+| Dokumentation | Default (71% translated) | [gtkmm-documentation](https://l10n.gnome.org/vertimus/gtkmm-documentation/master/tutorial/sv/) | master | 0 | 0 | 2303 | Behöver arbete |  | 1747 | Granskning pågår (2026-12-04): Senaste POT hämtad och verifierad 2026-12-04; 2 303 aktiva poster, SHA-256 b7fcf29a4e605434918e809bcfbec8167e7a1cb4db16f618cb1a5cb40a1844d6; källrevision b89295e22598db8697d1aa22dd528a103d956c9b. Batch 001–067 har radgranskat 1 990 aktuella poster: 1 747 svenska måltexter, 243 tomma kod-/bild-/fil-/kommandoposter lämnade oförändrade efter källkontroll och 313 poster återstår. Batch 067: 25 översättningar, 25 skyddade kod-/makroposter; l10n-lint utan --gtk 0 fel/0 varningar; DocBook-taggar, URL:er, platshållare och radbrytningar utan avvikelser. Hunspell-fynd dokumenterade. GNOME-TM uppdaterad med 25 par på main (commit c4871765457da3b7e2f83db7d17f190f8a11aa4e). Upstream-PO/aktivitetssida verifierad 2026-12-04 visar 0/0/2303. Lokal granskning pågår; inget uppladdat till GNOME. [original](gtkmm-documentation/master/tutorial/gtkmm-documentation.master.tutorial.sv.original.po), [granskad](gtkmm-documentation/master/tutorial/gtkmm-documentation.master.tutorial.sv.reviewed.po), [diff](gtkmm-documentation/master/tutorial/gtkmm-documentation.master.tutorial.sv.review.diff), [notering](gtkmm-documentation/master/tutorial/README.md) |
 | Gränssnitt | Default (99% translated) | [gnome-terminal](https://l10n.gnome.org/vertimus/gnome-terminal/master/po/sv/) | master | 381 | 91 | 34 | Behöver arbete |  | 5 | Behöver arbete (2026-11-23): Senaste POT hämtad 2026-12-01 innehåller 506 aktiva poster, men den arkiverade granskade filen har 521; `msgcmp` misslyckas mot aktuell POT. Aktuell Damned Lies-statistik: 381/91/34 (översatta/fuzzy/oöversatta). Lokal PO behöver synkas mot POT, granskas och valideras innan inskickning. Ingen fil skickad. Två aktiva poster i senaste POT har nordiska acceleratorer; ingen ändring gjordes eftersom aktivitetssidan visar samtidig aktivitet på annan gren. [original](gnome-terminal/master/po/gnome-terminal.master.sv.original.po), [granskad](gnome-terminal/master/po/gnome-terminal.master.sv.reviewed.po), [diff](gnome-terminal/master/po/gnome-terminal.master.sv.review.diff), [notering](gnome-terminal/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [NetworkManager](https://l10n.gnome.org/vertimus/networkmanager/main/po/sv/) | main | 2520 | 15 | 31 | Behöver arbete |  | 13 | Kräver omgranskning (2026-11-24): Tre ARGUMENTS-etiketter i hjälpsyntaxen har rättats till ARGUMENT. Aktuell Damned Lies-status är 2 520 översatta, 15 fuzzy och 31 oöversatta; arkivet kräver uppdatering mot senaste POT. [original](networkmanager/main/po/networkmanager.main.sv.original.po), [granskad](networkmanager/main/po/networkmanager.main.sv.reviewed.po), [diff](networkmanager/main/po/networkmanager.main.sv.review.diff), [notering](networkmanager/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [gnome-maps](https://l10n.gnome.org/vertimus/gnome-maps/main/po/sv/) | main | 535 | 8 | 18 | Behöver arbete |  | 112 | Behöver arbete (2026-11-27): Senaste POT hämtad 2026-12-01 innehåller 561 aktiva poster, men den arkiverade granskade filen har 558; `msgcmp` misslyckas mot aktuell POT. Aktuell Damned Lies-statistik: 535/8/18 (översatta/fuzzy/oöversatta). Lokal PO behöver synkas mot POT, granskas och valideras innan inskickning. Ingen fil skickad. [original](gnome-maps/main/po/gnome-maps.main.sv.original.po), [granskad](gnome-maps/main/po/gnome-maps.main.sv.reviewed.po), [diff](gnome-maps/main/po/gnome-maps.main.sv.review.diff), [notering](gnome-maps/main/po/README.md) |

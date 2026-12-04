@@ -372,3 +372,10 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - Godtagna facktermer och korrekta sammansättningar: **headerfil**, **headerfiler**, **typdefinitioner**, **utparameter**, **initieringsmakro**, **klassmakro**, **konverteringsfil**, **källkod** och böjningar.
 - Orsaker till Hunspell-fynd: C++-/GNOME-API:n och makron (`GtkTreeView`, `Gtk::TreeView`, `GtkWidget`, `GObject`, `Glib::wrap`, `gmmproc`, `_CLASS_GOBJECT`, `_WRAP_METHOD`, `MSVC`), filändelser/sökvägar (`.hg`, `.ccg`, `.defs`, `.m4`, `.h`, `.cc`, `tools/m4`, `codegen/m4`), kodtermer (`typedef`, `declspec`, `dllexport`, `dllimport`) samt ordfragment som uppstår när bindestreckssammansättningar delas (`-källkod`, `.hg-`, `.ccg-`).
 - `amp` från den första rålistan kom från den escapade XML-entiteten `&amp;`; Hunspell-indatan avkodades före slutkörningen.
+
+
+## Batch 067 — 2026-12-04
+
+- Hunspell kördes på batchens 25 nya svenska texter efter att DocBook-taggar tagits bort. De 79 flaggade förekomsterna (52 unika token) granskades i sammanhang; inga stavfel återstår.
+- Godtagna svenska former: **tilldelningsbar**, **standardkonstruktorn**, **kopieringskonstruktorn**, **destruktorn**, **konstruktormakron**, **konstruktorer**, **konstruktorsignatur**, **instansiera**, **kodgenerering** och korrekt böjda tekniska sammansättningar.
+- Övriga fynd är C++-/GNOME-identifierare och makrodelar (`GObject`, `GTypeInterface`, `GInterface`, `RefPtr`, `GError`, `CTOR`, `CREATE`, `CONSTRUCT`, `CLASS`, `BOXEDTYPE`, `STATIC`, `OPAQUE`, `COPYABLE`), funktionsnamn (`*_new`, `g_object_new`, `g_boxed_type_register_static`), bibliotek, filnamn och attribut (`gtkmm`, `glibmm-2.4`, `celleditable.hg`, `loadableicon.hg`, `button.ccg`, `.cc`, `.h`, `.ccg-filen`). Hunspell delar ibland kodetiketter och bindestreckssammansättningar i fragment, bland annat **C++-omslaget**.

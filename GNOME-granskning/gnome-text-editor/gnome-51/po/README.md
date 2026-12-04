@@ -26,3 +26,8 @@ Ingen ändring har skickats till Damned Lies. Livekontroll 2026-12-04 bekräftar
 - Damned Lies aktivitetssida kontrollerad idag. Senaste POT har 288 poster, SHA-256 `28e9dd03854ee0c5df52acd812e1c69f8420b99b961c2db2f8f2cbaff8b020a8`. Den aktuella PO-filen från tjänsten är 288/0/0; vår granskade fil matchar POT-nycklarna och är 288/0/0. Ingen ny textändring behövdes i den här kontrollen.
 - `msgfmt --check --check-format` och `msgcmp --use-fuzzy` godkända. `l10n-lint --language sv --reference` kördes utan `--gtk`: 0 fel, 1 varningar och 12 informationsnotiser. Varningen gäller den korrekta svenska pluralformen `Ungefär %u år sedan`; informationsnotiserna gäller flyttade ASCII-acceleratorer.
 - Hunspell-SV kördes med markup och acceleratorunderstreck borttagna. 24 flaggade token granskades; de är dokumenterade tekniska namn, Mallard-metadata eller korrekta svenska sammansättningar. Rålista: `hunspell-unknown-2026-12-04-refresh.txt`.
+
+
+## Inskickningskö — 2026-12-04
+
+Katalogen är komplett och radgranskad (288/0/0; 69 ändrade poster), men den kan inte skickas in nu. Den uppdaterade aktivitetssidan varnar fortfarande för pågående aktivitet på `main`. Ingen uppladdning gjordes. Därför är den enda färdiggranskade lokala katalogen i kön inte insändningsbar just nu. Se [köverifieringen](../../../submission-queue-check-2026-12-04.json).
