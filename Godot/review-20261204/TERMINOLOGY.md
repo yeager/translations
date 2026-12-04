@@ -185,3 +185,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | theme color override | temafärgsåsidosättning | Local replacement for a color item in a Theme. |
 | focused control | kontroll med fokus | UI control receiving keyboard/controller input. |
 | hidden focus | dolt fokus | Focus state that is intentionally not displayed visually. |
+
+| UI sound | ljud i användargränssnittet | Sound played for interface interactions. |
+| callable | anropbart objekt | Callable function or method used as a callback. |
+| drag preview | förhandsvisning vid dragning | Control shown while dragging data. |
+| size cache | storlekscache | Cached minimum or maximum control size. |
+| live region | aktiv region | UI region announced when it changes, even without current focus. |
