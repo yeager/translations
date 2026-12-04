@@ -1058,3 +1058,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy` and `svlang skrivregler` pass
 Uploaded 25 button theme and Callable descriptions using the complete PO file, then verified every target in a fresh whole-file download. Live status is 14,193/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `l10n-lint --language sv --skip-fuzzy` and `svlang skrivregler` pass; Hunspell-sv surfaced only compounds and technical API terminology; repeated-letter scan found no triple-letter sequences. All example code blocks and newline counts are preserved.
+
+
+## Class-reference batch 169
+
+Uploaded 18 Callable, tween callback and camera descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,211/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `svlang skrivregler` passes; `l10n-lint --language sv --skip-fuzzy` reports only its BBCode URL parser false positives for two preserved image links and one low-severity source false-friend warning; URLs were directly compared. Hunspell-sv found technical compounds/API names, and repeated-letter scan found no triple-letter sequences. Example code blocks are identical to source.
