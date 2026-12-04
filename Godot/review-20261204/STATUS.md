@@ -1065,3 +1065,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy` and `svlang skrivregler` pass
 Uploaded 18 Callable, tween callback and camera descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,211/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `svlang skrivregler` passes; `l10n-lint --language sv --skip-fuzzy` reports only its BBCode URL parser false positives for two preserved image links and one low-severity source false-friend warning; URLs were directly compared. Hunspell-sv found technical compounds/API names, and repeated-letter scan found no triple-letter sequences. Example code blocks are identical to source.
+
+
+## Class-reference batch 170
+
+Uploaded 23 camera projection, culling, physical exposure, depth-of-field and camera-feed descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,234/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `svlang skrivregler` passes; `l10n-lint --language sv --skip-fuzzy` reports one false URL-preservation warning for the BBCode Doppler link; URL is unchanged. Hunspell-sv found technical identifiers and compounds only, and repeated-letter scan found no triple-letter sequences.
