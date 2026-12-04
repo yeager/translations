@@ -105,3 +105,5 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | determinant | determinant | Matrix property used to test invertibility and scale. |
 | invertible matrix | inverterbar matris | Matrix with a defined inverse. |
 | Euler angle | Euler-vinkel | Rotation angle around an axis; retain API type and member names. |
+| pitch / yaw / roll (Euler angles) | lutning / girning / rullning | Rotation around X, Y, and Z axes respectively in Godot's Euler-angle convention. |
+| inspector panel | egenskapspanel | Godot editor panel that displays and edits object properties. |

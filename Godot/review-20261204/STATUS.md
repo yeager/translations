@@ -981,3 +981,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no erro
 Uploaded eight Basis constructors, determinant and inverse descriptions, and a 2.5D demo title. Verified all targets in a fresh whole-file PO. Live status is 14,053/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `kvaternion`, `determinant`, `inverterbar matris`, and `Euler-vinkel` to the Godot glossary.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and two known URL parser warnings; both destinations are preserved exactly. `svlang skrivregler` passes; Hunspell-sv only signals proper technical names.
+
+
+## Class-reference batch 158
+
+Uploaded four Basis scale and Euler-angle descriptions, preserving all GDScript and C# examples verbatim; verified targets in a fresh complete PO. Live status is 14,057/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added Euler-axis and inspector-panel terminology to the glossary.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and three known BBCode parser warnings; all link destinations are preserved exactly. `svlang skrivregler` passes.
