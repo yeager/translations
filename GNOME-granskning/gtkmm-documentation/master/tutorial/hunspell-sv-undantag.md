@@ -411,3 +411,12 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - **Korrekt svensk terminologi och sammansättningar:** `hämtnings-`, `const-metod`, `icke-const-metod`, `metodparametrar`, `metodparameternamnen`, `konstruktor`, `konstruktorn`, `konstruktorer`, `initieringsmakro`, `utparameter`, `utparametern`, `utparameterns`, `utparametrar`, `C-utparameter`, `C-utparametern`, `C-utparametrar`. Bindestrecksfragmenten `-metod`, `-metoden`, `-metodens`, `-metoder`, `-metoden.`, `-funktion` och `-makro` kommer från sammansatta meningar och radgranskades i sitt sammanhang.
 - **Tekniska namn och källsyntax:** `Pangomm`, `gmmproc`, `NULL`. Dessa är produkt-/verktygsnamn eller makrosyntax och ska bevaras.
 - Full rålista: `batches/hunspell-findings-batch-071.txt`.
+
+
+## Batch 072
+
+- 40 flaggade förekomster (37 unika token) i de 35 nya svenska måltexterna granskades i sitt sammanhang. Inga stavfel hittades.
+- **Svenska sammansättningar och böjningar:** `fördeklarera`, `fördeklareras`, `konstruktorn`, `konstruktorer`, `indataparametrarna`, `standardindata`, `Doxygen-indatafiler`, `Doxygen-kommentarer`, `Doxygen-konfigurationsfilen`, `copyleft-licens`, `typedef-definitionen`, `typedef-raden`, `vfuncs`, `C-API`, `C++-huvudet`, `källkod` och suffixfragmenten `-API`, `-huvudet`, `-kod`, `-konstruktorn`, `-typ`, `.c-fil`, `.sgml-`, `.xml-fil`, `.xml-filer.`. Dessa är korrekta sammansättningar, böjningar eller utdrag från filnamn.
+- **Namn, verktyg och kod:** `GLib`, `GTK`, `GType`, `Doxygen`, `gtkmm`, `glibmm`, `gtk-doc`, `gi-docgen`, `docextract`, `xml.py`, `Foundation`, `Free`, `License` och `to` (del av verktygs-/filnamnet `docextract_to_xml.py`).
+- GFDL-raderna är ett arbetsutkast och kräver extern juridisk granskning före ett avslut eller en inskickning; se modulrapporten och GNU:s översättningspolicy.
+- Full rålista: `batches/hunspell-findings-batch-072.txt`.
