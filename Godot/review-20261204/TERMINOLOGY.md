@@ -168,3 +168,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | focus | fokus | Keyboard/controller focus state for a UI control. |
 | input event | indatahändelse | UI or gameplay event propagated through the scene tree. |
 | drop position | släpposition | Position where drag-and-drop data is released. |
+
+| drag-and-drop data | dra-och-släpp-data | Data transferred by dragging between controls. |
+| drop data | släppdata | Data delivered to a control at the end of a drag operation. |
+| cursor shape | pekarform | Shape of the mouse pointer over a control. |
+| tooltip | hjälptext | Contextual text shown when hovering over a control. |
+| screen reader | skärmläsare | Assistive technology that reads interface content aloud. |
