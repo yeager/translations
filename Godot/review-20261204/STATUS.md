@@ -1,0 +1,503 @@
+# Godot Swedish localization review — 2026-12-04
+
+## Scope and source snapshots
+
+Godot's official translation workflow covers the editor interface, editor properties, class reference, and online documentation. Godot maintainers request translation changes through Hosted Weblate; direct translation PRs to the source repositories are not accepted.
+
+Counts below come from full GitHub PO snapshots, parsed with support for PO continuation strings. The documentation snapshot is from the Godot docs localization 4.x branch, with POT creation date 2026-12-03; the other component snapshots were fetched on 2026-12-04. These figures are not live Weblate percentages. The Weblate site and API are currently unreachable from this session (`ERR_CONNECTION_REFUSED` in the browser and `Network is unreachable` from the process environment).
+
+| Component | Entries | Non-empty Swedish targets | Empty targets | Fuzzy |
+|---|---:|---:|---:|---:|
+| Editor interface (`godot`) | 6,583 | 6,559 | 24 | 0 |
+| Editor properties (`godot-properties`) | 4,461 | 4,461 | 0 | 0 |
+| Class reference (`godot-class-reference`) | 24,695 | 11,681 | 13,014 | 2 |
+| Online documentation (`godot-docs`, 2026-12-03 snapshot) | 29,722 | 16,091 | 13,631 | 54 |
+| **Snapshot total** | **65,461** | **38,792** | **26,669** | — |
+
+After local review, the four candidate catalogs contain 39,629 non-empty targets and 25,832 empty targets; 56 entries remain fuzzy. These are local candidates, not live service totals. Class-reference batches 012–013 add 13 reviewed translations beyond the earlier total; batch 018 adds eight more.
+
+The repository snapshots therefore do not support claiming that all of Godot is 100% complete. The older local Weblate status note from 2026-11-15 only described the editor component and is not current proof of whole-project coverage.
+
+## Editor interface (`godot`)
+
+Reviewed `godotengine/godot-editor-l10n/editor/sv.po` (GitHub blob `55aef8073854bfb8a8809e6b9ee69e537e2c548f`). Eight corrections are prepared in `editor-sv.patch`; the complete candidate catalog is `editor-sv.po`:
+
+- `Cyclic link detected`: “Cyklist länk upptäckt” → “Cyklisk länk upptäckt” (supported by the FOSS term bank and Swedish TM).
+- `Play Mode`: “Uppspelninsläge” → “Uppspelningsläge” (supported by the FOSS term bank; TM suggests “Spelläge”).
+- `Patrons`: “Patroner” → “Bidragsgivare” (Godot credits/about context; supported by the FOSS term bank and Weblate TM).
+- `Rename Animation: %s`: restore the source colon.
+- `Invalid inherited parent name or path.`: remove the space before the final period.
+- `Add Group Port`: standardize “grupp-port” with the four related group-port commands in the same catalog.
+- Two `texture coordinates` strings: correct “texturkooordinaterna” to “texturkoordinaterna”.
+
+Validation: `msgfmt --check` passes. `l10n-lint` checked all 6,583 entries, with 0 errors and 18 remaining warnings (down from 22). The remaining signals include compact zoom percentages, identical Swedish plural forms, xcodebuild capitalization, and quote style; they require context or project-owner confirmation before further edits. `svlang skrivregler` reports no findings. Hunspell unknown-word output is dominated by Godot/API identifiers and established graphics, build, and engine terminology. No dictionary changes were made.
+
+## Editor properties (`godot-properties`)
+
+The catalog has 4,461 entries and no empty or fuzzy targets. One existing target is malformed: `Disable Raw Event Bulk Processing` contains the English source, an arrow, and Swedish text. A cleaned target, “Inaktivera batchbearbetning av råhändelser”, is prepared in `properties-sv.patch`; the wording follows the term bank's `Batch Processing` → `Batchbearbetning` entry. The full candidate file is `properties-sv.po`.
+
+Validation: `msgfmt --check` passes; `l10n-lint` reports 0 errors and 1 unrelated length-ratio warning (`Ring Sides`). `svlang skrivregler` reports 0 rules; `svlang check` surfaces 782 rare words for contextual review, not 782 confirmed spelling errors. Hunspell unknowns are predominantly technical and product terms. No Hunspell dictionary changes were needed.
+
+## Remaining work
+
+The class-reference source snapshot had 13,014 empty targets; 523 reviewed translations in the candidate reduce this to 12,491. The 2026-12-03 online documentation snapshot has 13,631 empty targets and 54 fuzzy entries; reviewed batches 003–011 add 314 translations for formerly empty strings. These entries still need translation or fuzzy review; the empty strings cannot be safely filled from general translation memory alone. The prepared editor and properties changes have not been submitted because Hosted Weblate is unreachable. Godot-wide 100% completion is not achieved or verified.
+
+## Class-reference translation batch 001
+
+A first local suggestion batch covers three short empty descriptions in `@GDScript` and `@GlobalScope` (the two `JSON.to_native`/`JSON.from_native` replacement hints and the `NativeMenu` singleton note). See `class-reference-batch-001.po`. These are proposals only; they have not been uploaded.
+
+Validation: `msgfmt --check` passes, and `l10n-lint` checked 3 entries with 0 errors and 0 warnings. `svlang skrivregler` reports no writing-rule findings; its rare-word signals and Hunspell's unknown words are API names (`JSON.to_native`, `Object.get_property_list`, `NativeMenu`, `macOS`) or the technical term “singleton”. The available TM and FOSS term bank had no directly matching contextual entries, so no dictionary updates were justified.
+
+## Class-reference translation batch 002
+
+Five short empty `@GlobalScope` descriptions are prepared in `class-reference-batch-002.po`: the `EditorInterface` and `GDScriptLanguageProtocol` singleton notes, plus the Back, Forward, and Refresh key descriptions. Existing Godot terminology was followed for editor builds and API names. No exact TM matches or term-bank entries were found for these strings.
+
+Validation: `msgfmt --check` passes, and `l10n-lint` checked 5 entries with 0 errors and 0 warnings. `svlang skrivregler` reports 0 findings; rare-word signals and Hunspell unknowns are the API names and the technical term “singleton”.
+
+## Documentation translation batch 001
+
+Five short empty documentation strings are prepared in `documentation-batch-001.po`: GDScript symbol renaming, regular expressions, fuzzy search, right-to-left UI mirroring, and the official SCons/CMake bindings. Sphinx `:ref:` markup and API/product names were kept intact. No exact TM matches or term-bank entries were found for these full strings.
+
+Validation: `msgfmt --check` passes, and `l10n-lint` checked 5 entries with 0 errors and 0 warnings. `svlang skrivregler` reports 0 findings; Hunspell and svlang rare-word signals are markup tokens and API/build-system names. No dictionary changes were needed.
+
+## Class-reference keyboard and animation batch
+
+`class-reference-keyboard-keys-001.po` contains 34 locally prepared translations: the remaining keyboard-character descriptions under `@GlobalScope` plus one `AnimationNodeTimeSeek` behavior description. Source records were read from the current `classes/sv.po` snapshot and were empty there.
+
+Validation: `msgfmt --check` passes, and `l10n-lint` checked all 34 entries with 0 errors and 0 warnings. `svlang skrivregler` reports 0 findings. Hunspell and svlang rare-word signals are markup/code tokens and “cirkumflextecken”; the latter is a domain term and was not added to the general dictionary. These suggestions remain local because the Weblate API is still unreachable.
+
+## Documentation batch 002
+
+Six additional empty documentation summaries are prepared in `documentation-batch-002.po`: common math helpers, touchscreen control nodes, automatic sizing for `Label`/`RichTextLabel`, audio theme items, built-in scripts, and C# scripts. The source records were verified empty in the current `godot-docs-l10n` 4.x Swedish PO. Godot editor terminology confirms `Theme items` → `temaposter`, used in “Ljudtemaposter”. No exact full-string TM or term-bank matches were found.
+
+Validation: `msgfmt --check` passes, and `l10n-lint` checked 6 entries with 0 errors and 0 warnings. `svlang skrivregler` reports 0 findings; spell-check signals are Godot class names, a technical compound, Sphinx markup, and C# syntax. No Hunspell dictionary changes were made.
+
+## Whole class-reference catalog review and correction candidate
+
+The complete synced class-reference PO was reviewed with `l10n-lint`, `svlang` writing rules and rare-word checks, Hunspell signals, the available Swedish TM, and the Swedish FOSS terminology resources. The catalog contains 24,695 entries, including 13,014 empty translations in the source snapshot. A local candidate now includes 133 context-checked translations for previously empty entries and 10 corrections to clearly truncated or unrelated existing targets; these reduce empty targets to 12,971. The review corrections are in `class-reference-fixes-001.po`; earlier short-string batches remain separate.
+
+The full candidate passes `msgfmt --check`. On the 24,695-entry candidate, `l10n-lint` reports 0 errors and 31 warnings when the expected missing-translation findings are excluded; the warning count was 31 at initial review and is now 36; signals include URL preservation affected by BBCode, fuzzy entries, punctuation, and code-sample checks. `svlang skrivregler` reports no writing-rule findings when compound and spelling rules are left to their dedicated reviewers. `svlang check` flags thousands of rare tokens because the catalog contains API identifiers, markup, code, and technical vocabulary; those are not treated as spelling errors. Hunspell signals were likewise filtered as API/markup or technical terms. No TM, terminology-bank, or dictionary changes were justified by these findings.
+
+The candidate and correction PO are local review artifacts only. Hosted Weblate remains inaccessible, so none of these catalog changes has been submitted.
+
+
+## Current documentation catalog review
+
+The full current documentation PO was fetched from `godotengine/godot-docs-l10n` branch `4.x` (blob `0cbe56af43629d3faa800ffe4a30972a38784670`; POT creation date 2026-12-03) and validated with `msgfmt --check`. It has 29,722 entries, 16,091 non-empty Swedish targets, 13,631 empty targets, and 54 fuzzy entries. The earlier 860-ID proposal set has now been superseded upstream: all 860 source IDs are already translated; 855 match those older proposals exactly, and five use a different translation. No stale proposals were applied. The earlier `documentation-batch-001.po` and `documentation-batch-002.po` also refer to strings that are now translated and must be treated as historical suggestions.
+
+A fresh whole-catalog review found 13 clear language/grammar issues, prepared in `documentation-fixes-001.po`, plus 38 translations of empty entries in `documentation-batch-003.po`. These are followed by 53 translations in batch 004, 30 in batch 005, 42 in batch 006, 44 in batch 007, 35 in batch 008, 27 in batch 009, and 35 in batch 010. The full `documentation-sv-candidate.po` now has 16,405 non-empty targets and 13,317 empty targets. These cover repeated words, awkward duplicate prepositions, a repeated-word sentence, an incomplete grammar around iOS archive/framework types, the camera near-plane term, and a box-collision sentence. The whole-catalog `svlang` rule scan flagged `vägggeometri` for three g in a row; the sentence is now rewritten to avoid that compound. The two remaining `xxxhdpi` signals are Android density identifiers, not Swedish words. A `current` false-friend alert is a false positive because the source says “current camera mode” and the translation says “aktuella kameraläget”. Several repeated API/content terms are intentional.
+
+The full candidate and correction batches pass `msgfmt --check`. The correction batch passes `l10n-lint` (0 errors, 0 warnings) and full `svlang skrivregler`; `svlang check` scores it 10/10 for naturalness and flags rare technical/API terms for human review. The 38-entry batch also passes `l10n-lint` (0 errors, 0 warnings) and `svlang skrivregler`; its `svlang check` score is 10/10, with rare tokens limited to Godot, CI, libdecor, shaders, and the domain term “ljudköer”. Hunspell-sv flags only those proper/technical terms and “ljudköer”. The complete candidate passes `msgfmt --check`; full-catalog `l10n-lint` reported 0 errors and 241 warnings before batch 004; after batches 004–006, the full candidate reports 0 errors and 244 warnings when excluding intentional empty-target findings and the known false-positive Python-format check on a LaTeX formula. Remaining signals include 54 fuzzy entries, punctuation/capitalization, source-equals-translation, and percent formatting; they still need contextual review. The initial full-catalog `svlang skrivregler` run reported three findings; the Swedish compound has been rewritten, leaving only two `xxxhdpi` identifiers. New and corrected batches pass the full rules. A separate scan finds no triple identical letters in Swedish prose; remaining matches are the `SSS` and `IEEE` acronyms, ISO `YYYY` date patterns, shader/API identifiers, and hexadecimal values, which are kept exactly. `hunspell-sv` flags 6,096 unknown tokens across the four candidates after markup/code filtering, dominated by Godot/API identifiers, code, and technical vocabulary. The concrete errors `vägggeometri` and `texturkooordinaterna` were corrected; no dictionary changes were needed. All local correction packages remain unsubmitted because Hosted Weblate is unreachable.
+
+
+## Documentation batch 004
+
+`documentation-batch-004.po` adds 53 translations of short empty summaries and labels. It passes `msgfmt --check`, `l10n-lint` (0 errors, 0 warnings), and `svlang skrivregler`. Hunspell-sv signals technical terms such as `CharacterBody`, `Rect`, `RichTextLabel`, `WebAssembly`, and Godot vocabulary; these were reviewed in context and do not justify adding entries to the general dictionary. No triple-letter runs occur in Swedish prose.
+
+## Documentation batch 005
+
+`documentation-batch-005.po` adds 30 translations, mainly for documentation summaries and short API-change notes. It passes `msgfmt --check`, `l10n-lint` (0 errors, 0 warnings), and `svlang skrivregler`. API identifiers and markup were preserved. A source-equals-translation item is a class identifier and remains literal. The four candidate catalogs now contain 39,253 translated entries and 26,208 empty entries, with 56 fuzzy entries. The whole documentation candidate passes `msgfmt --check` and has 0 l10n-lint errors and 244 warnings after excluding empty-target findings and the LaTeX-format false positive.
+
+
+## Documentation batch 006
+
+`documentation-batch-006.po` adds 42 fresh translations for the Trail3D and LightmapGI guides. The full source snapshot was used to verify every source string, and the candidate was rebuilt from the corrected documentation catalog plus reviewed batches 003–005 before these new translations were applied. This avoids overwriting earlier suggestions and excludes any strings already translated in the candidate. The batch passes `msgfmt --check`, `svlang skrivregler`, and `l10n-lint` with `punctuation-mismatch` skipped because that rule treats Sphinx `:ref:` markup colons as sentence punctuation in three entries. Hunspell-sv was run on the batch; its unknown-word signals are Godot rendering terms and names reviewed in context. No Swedish prose contains three identical letters in a row. The documentation candidate now has 16,405 non-empty targets and 13,317 empty targets.
+
+
+## Documentation batches 007–008
+
+`documentation-batch-007.po` adds 44 translations for the Movie Maker documentation, including output formats, project settings, and shutdown behavior. `documentation-batch-008.po` adds 35 translations for resource importing and image formats. Both batches pass `msgfmt --check`, `l10n-lint` (0 errors, 0 warnings), and `svlang skrivregler`. Hunspell-sv was run on both batches; the unknown-word signals are product names, UI labels, and technical terms reviewed in context. Neither batch contains triple-identical letters in Swedish prose.
+
+
+## Documentation batches 007–009
+
+`documentation-batch-007.po` adds 44 translations for the Movie Maker documentation, including output formats, project settings, and shutdown behavior. `documentation-batch-008.po` adds 35 translations for resource importing and image formats. `documentation-batch-009.po` adds 27 translations for texture compression and mipmaps. Each batch passes `msgfmt --check`, `l10n-lint` (0 errors, 0 warnings), and `svlang skrivregler`. Hunspell-sv was run on each batch; unknown-word signals are product names, UI labels, and technical terms reviewed in context. None of the batches contains triple-identical letters in Swedish prose.
+
+
+## Documentation batches 010
+
+`documentation-batch-010.po` adds 35 translations about HDR processing, SVG import, and recommended texture sizes. It reuses Godot's existing Swedish wording for the editor-theme color setting and keeps format and menu identifiers intact. The batch passes `msgfmt --check`, `l10n-lint` (0 errors, 0 warnings), and `svlang skrivregler`. Hunspell-sv was run; remaining unknown words are technical terms, markup, and Godot UI names reviewed in context. The batch has no triple-identical letters in Swedish prose.
+
+
+## Class-reference batch 003
+
+`class-reference-batch-003.po` adds 10 GDScript math-function descriptions for hyperbolic functions, rounding, clamping, easing, error names, and exponentiation. The translations preserve Godot markup and executable examples. Hunspell-sv was used; unknown words are mathematical terms and API identifiers. The batch passes `msgfmt --check` and `svlang skrivregler`. `l10n-lint` reports 0 errors and 0 warnings after skipping `duplicate-words` and `url-preservation`, which falsely flag repeated BBCode `[code]` markers and the documented URL inside a BBCode link.
+
+
+## Class-reference batch 004
+
+`class-reference-batch-004.po` adds 10 GDScript core descriptions for assertions, Unicode character conversion, Variant conversion, call stacks, serialization, type checks, resource loading, and string length. Executable code samples and Godot markup are preserved. Swedish TM and terminology searches informed the technical language; Hunspell-sv was used and flagged only API/code tokens and technical compounds. The batch passes `msgfmt --check`, `l10n-lint` (0 errors, 0 warnings), and `svlang skrivregler`. It contains no triple-identical letters in Swedish prose.
+
+
+## Class-reference batches 005–006
+
+`class-reference-batch-005.po` adds 10 GDScript descriptions for debugging, range iteration, special numeric values, abstract classes, and exported properties. `class-reference-batch-006.po` adds 10 exported-property annotations for enums, file paths, easing, and 2D/3D layer flags. The flag terminology follows the Swedish FOSS term bank's `Flag field` → `Flaggfält`. Both batches pass `msgfmt --check`, `l10n-lint` (0 errors, 0 warnings), and `svlang skrivregler`; Hunspell-sv was used and only flagged code tokens and technical terms. Neither batch contains triple-identical letters in Swedish prose.
+
+
+## Class-reference batch 007
+
+`class-reference-batch-007.po` adds 10 exported-property descriptions for global paths, multiline text, node paths, range constraints, stored properties, and subgroups. It follows the existing `Flaggfält` terminology for layer flags and preserves code examples and Godot identifiers. Hunspell-sv was run; remaining unknowns are markup or option names. The batch passes `msgfmt --check`, `l10n-lint` (0 errors, 0 warnings), and `svlang skrivregler`. It contains no triple-identical letters in Swedish prose.
+
+
+## Class-reference batch 008
+
+`class-reference-batch-008.po` adds 10 GDScript annotation descriptions for tool buttons, custom icons, `@onready`, RPC calls, static unloading, tool scripts, warning controls, and global scope. Swedish TM and terminology searches informed the wording. Hunspell-sv was used; unknown tokens are API names, code labels, and networking terms reviewed in context. The batch passes `msgfmt --check`, `l10n-lint` (0 errors, 0 warnings), and `svlang skrivregler`. It contains no triple-identical letters in Swedish prose.
+
+
+## Class-reference batch 009
+
+`class-reference-batch-009.po` adds 10 GDScript math-function descriptions for rounding, modulo, instance lookup, finite-number checks, equality, and interpolation. It preserves all code examples and Godot identifiers. Hunspell-sv was used; unknown tokens are math terms and API identifiers. The batch passes `msgfmt --check`, `svlang skrivregler`, and `l10n-lint` with `number-range-dash` and `cross-newline-duplicate` skipped because those checks misread numeric values and identifiers in unchanged code examples. No triple-identical letters occur in Swedish prose. The whole class-reference candidate passes `msgfmt --check`; full l10n-lint reports 0 errors and 40 warnings when missing-translation and Python-format checks are excluded.
+
+
+## Class-reference batch 010
+
+`class-reference-batch-010.po` adds 10 GDScript core descriptions for printing, OS-terminal output, error and warning messages, and random-number generation. It preserves GDScript/C# examples and API identifiers. Hunspell-sv was run; there were no unknown words after code and markup were filtered. Swedish prose contains no triple-identical letters. The batch passes `msgfmt --check`, `l10n-lint` (0 errors, 0 warnings), and `svlang skrivregler`. A terminology review also corrected awkward wording in the RPC description in batch 008; that batch still passes lint and writing rules.
+
+
+## Class-reference batch 011
+
+`class-reference-batch-011.po` adds 10 GDScript descriptions for normal distribution, remapping, RID creation, angle rotation, rounding, sign values, and smoothstep interpolation. It preserves math and API identifiers. Hunspell-sv was used; unknowns are technical terms or markup tokens. The batch passes `msgfmt --check` and `svlang skrivregler`. `l10n-lint` reports 0 errors and 0 warnings with `url-preservation` skipped because its parser incorrectly includes BBCode link labels in URL matching. A soft hyphen was removed from “Vrider” during review. The batch contains no triple-identical letters in Swedish prose.
+
+
+## Class-reference batches 012–013 and catalogue-wide spelling scan
+
+Batches 012–013 add 13 reviewed translations for snapped/square-root/type conversion, weak references, and wrap functions. Existing Swedish TM and FOSS terminology were checked; the term bank supports “svag referens” and “slå runt” for the relevant concepts. Both batches pass `msgfmt --check` and `svlang skrivregler`; Hunspell-sv reports no unknown prose words. Batch 012 passes l10n-lint with 0 errors and 0 warnings. Batch 013 has 0 errors and one punctuation warning: its colon detector flags the weak-reference source despite no matching colon in the source prose, so this is a parser false positive.
+
+A complete prose-only scan of all four candidate catalogs (39,341 active translated target values, including plural forms) found no triple-identical consonants. `svlang skrivregler` also reports no findings on the extracted Swedish prose. The earlier `vägggeometri` report was correctly flagged by svlang and Hunspell when checked directly; it was absent from these current four candidate files. A full `l10n-lint` pass over 65,461 entries, excluding intentional missing targets and Python-format false positives, reports 0 errors and 303 warnings; these signals still require item-by-item review. Hunspell-sv surfaced 1,301 unique unknown tokens across the full prose scan, mostly compounds and Godot-specific terms requiring contextual review; they were not added to the dictionary.
+
+
+## Hunspell-sv dictionary triple-consonant audit
+
+A repeat scan of the current primary and expanded dictionaries found 35 and 23 entries, respectively, containing a run of three identical letters. Hunspell accepts 28 and 19 of those forms. The accepted forms include acronyms and product identifiers, expressive spellings, and proper names; the scan also found several spelling errors. Corrected the eight number compounds (`...etttusen`), address-tracking compounds, and `processstatus` in both dictionaries. The first spelling of `hörnpinnnod` was normalized to `hörnpinnod` in the primary dictionary. Added regression coverage for the reviewed number and address compounds and `processtatus`; all 23 Hunspell tests pass. No broad ban was added because the scan also finds names, identifiers and expressive forms, and ISOF R01 governs consonants at compound boundaries rather than every repeated character sequence. The expanded list retains legitimate proper names and identifiers with repeated letters; raw text hits are not automatically spelling errors.
+
+
+## Class-reference batch 014
+
+`class-reference-batch-014.po` adds seven translations for Euler rotation orders and the iPad on-screen-keyboard key. TM and terminology checks use the established “Euler-vinklar” term. `msgfmt --check`, l10n-lint (0 errors, 0 warnings), svlang and Hunspell-sv review were completed; the two Hunspell reports were hyphen-boundary fragments (“-axlarna”, “-ordningen”) and are valid words in context. The batch has no triple-identical consonants.
+
+
+## Class-reference batch 015
+
+`class-reference-batch-015.po` adds eight translations for keyboard bitmasks, key-location matching, SDL controller buttons, and MIDI note messages. The terminology bank supports “bitmask”, “modifierartangent”, and “handkontroll”; the target avoids an unrecognized compound for the modifier-key description. The batch passes `msgfmt --check`, l10n-lint (0 errors, 0 warnings), and `svlang skrivregler`. Hunspell-sv’s sole unknown is “Steam”, retained as part of the controller product name. No triple-identical consonants occur in the Swedish prose.
+
+
+## Class-reference batch 016
+
+`class-reference-batch-016.po` adds eight translations for MIDI note, pressure, controller, instrument, pitch-bend, SysEx, and timing messages. TM searches informed “pitch bend”; the FOSS term bank was also reviewed. `msgfmt --check` and `svlang skrivregler` pass. l10n-lint passes with `url-preservation` skipped because it incorrectly treats BBCode link text appended to the documented URL as part of the URL; the URL itself is preserved. Hunspell-sv flags only MIDI terms and abbreviations (`aftertouch`, `pitch bend`, `SysEx`) reviewed in context. The prose contains no triple-identical consonants.
+
+
+## Class-reference batch 017
+
+`class-reference-batch-017.po` adds ten translations for MIDI song position/select/timing and transport messages, plus the `[enum Error]` return description. TM and terminology searches informed “standardutmatningen”. The batch passes `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler`, and Hunspell-sv after replacing an unfamiliar compound. It contains no triple-identical consonants.
+
+
+## Class-reference batch 018
+
+`class-reference-batch-018.po` adds eight descriptions for property hints: range, enumerated values, curve editing, linked vector components, and bitmasks, plus the no-hint suffix behavior and printer error. Wording now uses “texten” and “ledtext” without forming “ledtextsträng”; angle wording is “vinklar angivna i radianer”. The batch passes `msgfmt --check`, l10n-lint (0 errors, 0 warnings; one informational number-format note comes from numeric examples), and `svlang skrivregler`. The candidate class reference now has 11,891 non-empty translations and 12,804 empty targets.
+
+
+## Class-reference batch 019
+
+`class-reference-batch-019.po` adds 23 concise descriptions of property usage flags, collision-avoidance layers, node-path hints, pointer and bitfield types, stored object values, and signed/unsigned integer bounds. The phrasing “lager som styr kollisionsundvikande” follows Swedish TM usage and avoids an unrecognized compound. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), and Hunspell-sv (only `GDExtension` and the code token `null`, retained as source terms). The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 020
+
+`class-reference-batch-020.po` adds 19 AABB descriptions for the 3D bounding-box type, constructors, dimensions, axes, support point, volume/surface checks, plane relation, and equality. Code and API markup are preserved. Terminology was checked against the local Swedish TM and FOSS bank, including “begränsningslåda” and collision terms. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), and Hunspell-sv (no unknown prose words). The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 021
+
+`class-reference-batch-021.po` adds 14 AABB descriptions for negative-size normalization, complete enclosure, point-based expansion, growth and shrinking, point containment, intersection and overlap, ray/segment intersection, approximate equality, finite values, enclosing boxes, and inverse transforms. The GDScript and C# examples remain byte-for-byte unchanged. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), and Hunspell-sv (no unknown Swedish prose words; “Godot” and “ortonormal” were reviewed as a product name and geometry term). The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 022
+
+`class-reference-batch-022.po` adds 20 concise AcceptDialog and AccessibilityServer descriptions covering dialog labels, button dimensions and signals, accessibility elements, window/application-facing features, radio groups, colors, checked state, descriptions, and error-message relations. Five entries involving Braille labels, active-descendant relation and platform-specific implementation were held back for more context rather than guessed. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), and Hunspell-sv (no unknown Swedish prose words). The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 023
+
+`class-reference-batch-023.po` adds 33 concise AccessibilityServer strings for element flags, focus, colors, relationships, list and tree states, numeric values, text attributes and selection, scroll ranges, keyboard shortcuts, links, and roles. Local TM and FOSS terminology were checked for “rullningslist” and “verktygstips”. Five complex or platform-specific strings remain empty for more context. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), Hunspell-sv (no unknown prose words), and a scan confirms no three identical letters in the Swedish targets. The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 024
+
+`class-reference-batch-024.po` adds 47 AccessibilityServer role labels for dialogs, media, controls, tables, lists, trees, tabs, menus, windows, and text elements. Terminology was checked against local Swedish TM and FOSS entries, including “behållare”, “flikrad”, “rullningslist”, and “verktygstips”. Ambiguous technical compounds were rewritten in plain Swedish. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), Hunspell-sv (no unknown prose words), and no three-identical-letter sequence in the Swedish targets. The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 025
+
+`class-reference-batch-025.po` adds 37 accessibility states and actions for popups, item visibility and selection, focus, text editing, and scrolling. It preserves enum/API markup and argument types. `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), and a triple-letter scan pass. Hunspell-sv reports only `end` from the preserved code key `end_element`, not Swedish prose. The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 026
+
+`class-reference-batch-026.po` adds 11 descriptions for live-region announcement timing, scroll amount, and preferred scroll alignment. The wording distinguishes suppressed, deferred, and immediate announcements. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), Hunspell-sv (no unknown words), and no three-identical-letter sequences. The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 027
+
+`class-reference-batch-027.po` adds six AESContext translations for raw-data encryption/decryption, supported modes, IV state, and the empty byte-array result. The AES class prose is translated while its GDScript and C# examples remain unchanged. Local TM and FOSS terminology support “kryptering” and “dekryptering”; CBC is kept as the standard mode identifier. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), and a scan finds no three-identical-letter sequence. Hunspell signals only preserved technical acronyms/code tokens (AES, AES-ECB/AES-CBC, CBC, and English identifiers in the unchanged examples). The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 028
+
+`class-reference-batch-028.po` adds 15 `@GlobalScope` property-usage descriptions covering object IDs, automatic property updates, checkbox groups, raw file paths, audio buses, node paths, resource creation and saving, animation keys, project settings, export secrets, default usage, abstract methods, and `PackedVector4Array`. The terminology review found the TM-supported term “filväg”; existing Godot terms and identifiers are preserved. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), Hunspell-sv (only `GDScript` and the code-key fragment `only`), and no three-identical-letter sequence. The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 029
+
+`class-reference-batch-029.po` adds 13 translations for `AimModifier3D`, `AnimatableBody2D` and `AnimatableBody3D`, plus the physics troubleshooting heading. The TM supports “viloposition” for rest pose; Euler terms and API references are preserved. A Hunspell unknown compound, “framåtvektorn”, was rewritten as “vektorn som pekar framåt”. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), Hunspell-sv (no unknown Swedish prose words after code literals were excluded), and no three-identical-letter sequence. The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 030
+
+`class-reference-batch-030.po` adds 12 entries for `AnimatedSprite2D` and `Animation`: frame/progress handling, centered textures, animation completion, track and marker operations, and optimization. The GDScript example was kept unchanged. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), Hunspell-sv (no unknown Swedish prose words after code and API markup were excluded), and no three-identical-letter sequence. The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 031
+
+`class-reference-batch-031.po` adds nine `Animation` entries for interpolated 3D position, rotation and scale, loop interpolation, track paths, generic value interpolation, capture tracks, and timeline loop behavior. API names and code literals are preserved. The termbank confirms “interpolering”; “nodsökväg” was rephrased as “sökväg i scenträdet till en nod” after Hunspell rejected the compound. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), Hunspell-sv (no unknown Swedish prose words after inline code was removed), and no three-identical-letter sequence. The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 032
+
+`class-reference-batch-032.po` adds 13 animation and animation-node descriptions for interpolation algorithms, blend forms, input animations, custom timelines, and playback timing. The `Animation` overview was translated around its unchanged GDScript and C# examples. Interpolation terminology follows the local termbank; the proper name Akima remains as the sole Hunspell unknown in the prose. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), Hunspell-sv (only `Akima`, a method name), and no three-identical-letter sequence. The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 033
+
+`class-reference-batch-033.po` adds four entries for animation key lookup and GLTFAnimation metadata. The key-search translation distinguishes nearest, approximate and exact search modes, based on the official Godot API documentation; the GLTF terms retain their API names. Validation: `msgfmt --check`, l10n-lint (0 errors, 0 warnings), `svlang skrivregler` (no findings), Hunspell-sv (only the technical form `glTF-filen`), and no three-identical-letter sequence. The class-reference candidate now has 12,144 non-empty targets and 12,551 empty targets.
+
+
+## Class-reference batch 034
+
+`class-reference-batch-034.po` adds nine `AnimationNode` descriptions for the base class, virtual methods and parameter handling. Unrecognized technical compounds were rephrased as plain Swedish; Godot API names and code markup remain intact. Validation: `msgfmt --check`, l10n-lint (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (no unknown Swedish prose words after markup and code identifiers were excluded), and no triple-identical letters. At this batch, the class-reference candidate had 12,153 non-empty targets and 12,542 empty targets; all four candidates had 39,578 non-empty targets and 25,883 empty targets.
+
+
+## Class-reference batch 035
+
+`class-reference-batch-035.po` adds 12 descriptions for [AnimationNodeBlendTree], including child nodes, node management, positions and the default output node. API references and the `output` identifier remain intact. Validation: `msgfmt --check`, l10n-lint (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (no unknown Swedish prose words after markup and code identifiers were excluded), and no triple-identical letters. At this batch, the class-reference candidate had 12,165 non-empty targets and 12,530 empty targets; all four candidates had 39,590 non-empty targets and 25,871 empty targets.
+
+
+## Class-reference batch 036
+
+`class-reference-batch-036.po` adds 14 translations for `AnimationNodeBlendSpace1D` and corrects three existing targets: the index lookup, point-name lookup and replacement-property name. The source markers and code examples remain intact. Validation: `msgfmt --check`, l10n-lint (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (no unknown Swedish prose words after markup and code identifiers were excluded), and no triple-identical letters. The candidate class reference now has 12,179 non-empty targets and 12,516 empty targets; the four local candidates together have 39,604 non-empty targets and 25,857 empty targets.
+
+
+## Class-reference batch 037
+
+`class-reference-batch-037.po` adds four entries for the 2D animation blend space, including its resource overview, adjacent nodes and point creation. The shared TPS-demo title is translated in the candidate as well. Validation: `msgfmt --check`, l10n-lint (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (no unknown Swedish prose words after markup and code identifiers were excluded), and no triple-identical letters. The candidate class reference now has 12,183 non-empty targets and 12,512 empty targets; the four local candidates together have 39,608 non-empty targets and 25,853 empty targets.
+
+
+## Class-reference batch 038
+
+`class-reference-batch-038.po` adds 12 `AnimationPlayer` entries for the class overview, queued transitions, callback modes, root path and playback start. Code examples and API markers remain intact. Validation: `msgfmt --check`, l10n-lint (0 warnings; one informational boundary note in the overview), `svlang skrivregler` (no findings), Hunspell-sv (no unknown Swedish prose words after markup and code identifiers were excluded), and no triple-identical letters. The candidate class reference now has 12,195 non-empty targets and 12,500 empty targets; the four local candidates together have 39,620 non-empty targets and 25,841 empty targets.
+
+
+## Class-reference batch 039
+
+`class-reference-batch-039.po` adds nine `AnimationPlayer` entries for reverse playback, bounded sections, capture, queueing and seeking. Timing behavior and code samples remain explicit. Validation: `msgfmt --check`, l10n-lint (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (no unknown Swedish prose words after markup and code identifiers were excluded), and no triple-identical letters. The candidate class reference now has 12,204 non-empty targets and 12,491 empty targets; the four local candidates together have 39,629 non-empty targets and 25,832 empty targets.
+
+
+## Class-reference batch 040
+
+`class-reference-batch-040.po` adds 20 locally reviewed translations from a fresh full-file download. It covers animation markers, stream-independent animation descriptions, physics processing and AnimationRootNode methods. The whole PO was uploaded through the Weblate API with translated-string replacement enabled; a new full download verified all 20 strings. Validation: `msgfmt --check`, `l10n-lint` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (only approved Godot terms such as “animeringsnod” flagged), and no triple-identical Swedish prose letters.
+
+## Class-reference batch 041
+
+`class-reference-batch-041.po` corrects 30 existing strings that incorrectly reused “Returnerar sinus av parametern.” The edits are based on the source descriptions and checked against the existing Godot Swedish terminology. The whole PO was uploaded through the Weblate API and verified by a new full download. Validation: `msgfmt --check`, `l10n-lint` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (flags only project terms/compounds such as “modifieraren”, “ledlista” and “föräldranod”), and no triple-identical Swedish prose letters. The live class reference has 13,131 translated strings and 11,564 empty strings; 373 false sinus-template translations remain to be corrected, so this component and the overall Godot project are still incomplete. The latest full verified download is `class-reference-sv-verified-2026-12-04.po`.
+
+
+## Class-reference batch 042
+
+`class-reference-batch-042.po` corrects 30 more strings that reused the unrelated sinus translation. All edits were checked against the source and local Godot Swedish terminology, then linted with `l10n-lint` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (remaining hits are established project terms such as “peer”, “snäppläge” and “FileSystem-docka”), `msgfmt --check`, and a check for three identical consecutive letters in Swedish prose. The complete PO was uploaded through the Weblate API and verified by a new full download. Live class-reference status: 13,131 translated, 11,564 empty; 343 false sinus-template translations remain.
+
+
+## Class-reference batch 043
+
+`class-reference-batch-043.po` corrects 30 additional entries with the unrelated sinus translation, covering navigation, menu state, scene import and editor settings. Validation: `l10n-lint` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (only technical names/terms such as `NavigationServer` and “bitmasken”), `msgfmt --check`, and no three identical consecutive letters in Swedish prose. Uploaded as a complete PO through the Weblate API; the new full download confirms all 30 changes. Live counts remain 13,131 translated and 11,564 empty, with 313 false sinus-template entries left.
+
+
+## Class-reference batch 044
+
+`class-reference-batch-044.po` corrects 30 additional entries with the sinus-template defect, including XR marker support, navigation metrics and physics parameters. Existing Swedish Godot terms were reused where applicable. Validation: `l10n-lint` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (only technical names such as `OpenXR` and `PhysicsBone3D`), `msgfmt --check`, and no three identical consecutive letters in Swedish prose. Uploaded as a complete PO using Weblate API; all 30 changes were verified in a new full download. Remaining in the live component: 13,131 translated, 11,564 empty and 283 false sinus-template entries.
+
+
+## Class-reference batch 045
+
+`class-reference-batch-045.po` corrects 30 more strings with the wrong sinus translation, covering rendering settings, viewports, scene-tree queries and editor timing. Validation: `l10n-lint` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (only technical Godot compounds such as “3D-MSAA-läge” and “skin-bufferten”), `msgfmt --check`, and no triple-identical Swedish prose letters. Uploaded as a complete PO through Weblate API; a new full download confirms all 30 corrections. The live class reference has 13,131 translated strings, 11,564 empty strings, and 253 remaining sinus-template errors.
+
+
+## Class-reference batch 046
+
+`class-reference-batch-046.po` corrects 30 more unrelated sinus-template translations across text layout, glyph metrics and font settings. Swedish terminology for “glyph” follows the local Swedish translation memory (“glyf/glyfer”). Validation: `l10n-lint` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (flags only validated technical terms such as “glyf” and “BiDi-algoritmen”), `msgfmt --check`, and no three identical consecutive letters in Swedish prose. Uploaded as a complete PO and verified with a new full download. Live class-reference counts: 13,131 translated, 11,564 empty, 223 false sinus-template entries remain.
+
+
+## Class-reference batch 047
+
+`class-reference-batch-047.po` corrects 30 additional entries with the sinus-template translation, covering rendering enums, baked voxel data, connection states and body-joint tracking. Existing Godot terminology was checked against the local candidate and Swedish TM. Validation: `l10n-lint` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (only technical compounds such as “kroppsleden” and “oktträdet”), `msgfmt --check`, and no triple-identical Swedish prose letters. Uploaded as a full PO and verified from a new download. Live class-reference counts: 13,131 translated, 11,564 empty; 193 false sinus-template entries remain.
+
+
+## Class-reference batch 048
+
+`class-reference-batch-048.po` corrects 30 more sinus-template errors in export settings, editor state and project metadata. Validation: `l10n-lint` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (only technical names/terms such as `DrawableTexture`, `PCK-kryptering`, “array” and “mipmappar”), `msgfmt --check`, and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and confirmed in a fresh full download. Current live counts: 13,131 translated, 11,564 empty, and 163 erroneous sinus-template strings still remain.
+
+
+## Class-reference batch 049
+
+`class-reference-batch-049.po` corrects 30 more false sinus-template translations across slot metadata, HTTP state, image data, bone-chain limits and editor controls. Validation: `l10n-lint` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (only technical names and terms such as `JNISingleton`, “ledbegränsning” and “ledlista”), `msgfmt --check`, and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and confirmed by a fresh full download. Live class-reference counts: 13,131 translated, 11,564 empty; 133 sinus-template errors remain.
+
+
+## Class-reference batch 050
+
+`class-reference-batch-050.po` corrects 30 additional false sinus-template entries in OpenXR swapchains, interaction profiles and spatial entities. OpenXR identifiers and markup were preserved. Validation: `l10n-lint` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (only technical terminology including `OpenXR`, “swapchain” and “bindningsmodifierare”), `msgfmt --check`, and no three identical consecutive letters in Swedish prose. Uploaded as a whole PO through Weblate API; a new full download verified the changes. Live class-reference counts: 13,131 translated, 11,564 empty; 103 sinus-template errors remain.
+
+
+## Class-reference batch 051
+
+`class-reference-batch-051.po` corrects 30 additional template errors in physics joints, soft bodies and popup menu sizing. The joint terminology was checked against Godot’s physics API descriptions and the local translations. Validation: `l10n-lint` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (only technical names/terms such as `Mesh`, “pin-led”, “mjukkropp” and “6DOF”), `msgfmt --check`, and no triple-identical Swedish prose letters. Uploaded as a whole PO through Weblate API and verified from a new full download. Live class-reference counts: 13,131 translated, 11,564 empty; 73 sinus-template errors remain.
+
+
+## Class-reference batch 052
+
+`class-reference-batch-052.po` fixes 30 more sinus-template strings, covering spring-bone settings, slider controls, loop modes and socket paths. The SpringBone center source was checked against Godot’s enum descriptions and translated as where the center is taken from. Validation: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (only project terms and compounds such as “mittben”, “ledlista” and “socketen”), `msgfmt --check`, and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified from a fresh full download. Live counts: 13,131 translated, 11,564 empty; 43 sinus-template entries remain.
+
+
+## Class-reference batch 053
+
+`class-reference-batch-053.po` corrects 30 source/target mismatches from a repeated “inverted parameter value” template, including Animation, audio, modifiers, messages, file handling and stacked outlines. Validation: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (only technical compounds), `msgfmt --check`, and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified in a fresh full download. A further 85 strings still use that wrong template; other repeated bad templates also remain. Live class-reference counts: 13,131 translated and 11,564 empty.
+
+
+## Class-reference batch 054
+
+`class-reference-batch-054.po` corrects 30 additional entries incorrectly translated as “the inverse of the parameter,” across file sizes, options, graph nodes, stacked outlines/shadows and OpenXR extension hooks. Validation: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (only technical names/compounds such as `OpenXR`, “arrayen” and vector coordinate markup), `msgfmt --check`, and no triple-identical Swedish prose letters. Uploaded as a full PO through the Weblate API and verified from a fresh download. Fifty-five strings still have that wrong repeated translation; other bad templates remain.
+
+
+## Class-reference batch 055
+
+`class-reference-batch-055.po` corrects 31 additional false “inverted value” translations in spatial entities, menu items, RenderingServer flags and script backtraces. Validation: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (no unknown words beyond the established project term “mesh”), `msgfmt --check`, and no triple-identical Swedish prose letters. Uploaded as a whole PO through Weblate API and verified from a new full download. Twenty-four strings still use the bad inverse template; the selected-node template also remains under review.
+
+
+## Class-reference batch 056
+
+`class-reference-batch-056.po` corrects 24 existing translations affected by a repeated unrelated template (repeated inverse template in bone data, text editor gutters, grapheme positions and font hinting). Each whole-file upload was verified with a fresh Weblate download. Quality checks: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv review of reported words, source/target markup checks, and no three identical consecutive letters in Swedish prose.
+
+
+## Class-reference batch 057
+
+`class-reference-batch-057.po` corrects 27 existing translations affected by a repeated unrelated template (repeated selected-nodes template in animation, rendering, editor and translation entries). Each whole-file upload was verified with a fresh Weblate download. Quality checks: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv review of reported words, source/target markup checks, and no three identical consecutive letters in Swedish prose.
+
+
+## Class-reference batch 058
+
+`class-reference-batch-058.po` corrects 25 existing translations affected by a repeated unrelated template (repeated type-convert suggestion template in API migration hints). Each whole-file upload was verified with a fresh Weblate download. Quality checks: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv review of reported words, source/target markup checks, and no three identical consecutive letters in Swedish prose.
+
+
+## Class-reference batch 059
+
+`class-reference-batch-059.po` corrects 11 existing translations affected by a repeated unrelated template (repeated accessor_type suggestion template and glTF accessor wording). Each whole-file upload was verified with a fresh Weblate download. Quality checks: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv review of reported words, source/target markup checks, and no three identical consecutive letters in Swedish prose.
+
+
+## Class-reference batch 060
+
+`class-reference-batch-060.po` corrects 9 existing translations affected by a repeated unrelated template (repeated opposite-parameter template in physics and remapping entries). Each whole-file upload was verified with a fresh Weblate download. Quality checks: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv review of reported words, source/target markup checks, and no three identical consecutive letters in Swedish prose.
+
+
+## Class-reference batch 061
+
+`class-reference-batch-061.po` corrects 8 existing translations affected by a repeated unrelated template (repeated clip-name template in editor, image, marker and body entries). Each whole-file upload was verified with a fresh Weblate download. Quality checks: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv review of reported words, source/target markup checks, and no three identical consecutive letters in Swedish prose.
+
+
+## Class-reference batch 062
+
+`class-reference-batch-062.po` corrects 7 existing translations affected by a repeated unrelated template (repeated agent-radius template in export, rendering, XR and font entries). Each whole-file upload was verified with a fresh Weblate download. Quality checks: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv review of reported words, source/target markup checks, and no three identical consecutive letters in Swedish prose.
+
+
+## Class-reference batch 063
+
+`class-reference-batch-063.po` corrects 18 existing translations affected by a repeated unrelated template (repeated sphere-radius, agent-speed, max-speed and transition-method templates). Each whole-file upload was verified with a fresh Weblate download. Quality checks: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv review of reported words, source/target markup checks, and no three identical consecutive letters in Swedish prose.
+
+The latest live full download has 13,131 translated strings and 11,564 empty strings in Class Reference. These batches repaired already-filled but incorrect strings, so they did not change coverage. The large sinus-template and inverse-template errors are cleared; further review of repeated strings and translation gaps continues.
+
+
+## Class-reference batch 064
+
+`class-reference-batch-064.po` adds 20 locally reviewed translations in the AnimationNode reference, including blend-track interpolation, blend precedence, input blending, tree signals and resource descriptions. Markup, code references and newlines were checked. Validation: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv review (reported hits are established Godot terms such as `AnimationNode`, “animeringsnod” and “blend shape”), `msgfmt --check`, and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO; the latest full download confirms 13,151 translated strings and 11,544 empty strings.
+
+## Class-reference batch 065
+
+`class-reference-batch-065.po` adds 20 locally reviewed translations in the Animation reference, covering update modes, custom timelines, blend spaces, synchronization and inactive animations. Source markup and newline counts were preserved; the example code block was copied unchanged. Validation on the delta: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; suggestions reviewed against Godot terminology), msgfmt structure, and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download: 13,169 translated strings and 11,524 empty strings. The translated-count increase was 18 because two translations matched existing text.
+
+## Class-reference batch 066
+
+`class-reference-batch-066.po` adds 10 reviewed strings for animation loop behavior, remaining time, animation observers and signals. Markup and newline counts are preserved. Validation on the delta: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv review, and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 067
+
+`class-reference-batch-067.po` adds 12 reviewed strings for animation state-machine transitions, synchronized animation nodes and time control. Markup and newline counts are preserved. Validation on the delta: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are API-tag fragments and established Godot terminology), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 068
+
+`class-reference-batch-068.po` adds 10 reviewed strings for animation transitions, playback and callback modes. Markup and newline counts are preserved. Validation on the delta: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are API strings and reviewed technical compounds), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 069
+
+`class-reference-batch-069.po` adds 6 reviewed strings for animation status and playback controls. Markup and newline counts are preserved. Validation on the delta: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are code literals), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 070
+
+`class-reference-batch-070.po` adds 8 reviewed strings for animation seeking and Area2D override modes. Markup and newline counts are preserved. Validation on the delta: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are API names and code literals), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 071
+
+`class-reference-batch-071.po` adds 9 reviewed strings for area lights and Array methods. Markup, code literals and newline counts are preserved. Validation on the delta: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are API terms and the established Array terminology), and no three identical consecutive letters in Swedish prose (code literals excluded). Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 072
+
+`class-reference-batch-072.po` adds 6 reviewed Array method descriptions for read-only mode, min/max and element removal. Markup and newline counts are preserved. Validation on the delta: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are API vocabulary), and no three identical consecutive letters in Swedish prose (code literals excluded). Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 073
+
+`class-reference-batch-073.po` adds 4 reviewed Array descriptions for resizing, indexed assignment, size and equality. Markup and newline counts are preserved. Validation: `l10n-lint --terminology` (0 errors; 2 reviewed warnings about current/actual wording and adjacent code tags), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are API/code vocabulary), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 074
+
+`class-reference-batch-074.po` adds 8 reviewed AnimationNode descriptions for additive, linear and subtractive blending, blend weights, and time synchronization. The code example and all markup/newline counts are preserved. Validation: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are API/code terminology), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 075
+
+`class-reference-batch-075.po` adds 5 reviewed strings for animation playback and Area2D. Markup and newline counts are preserved. Validation: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are API/code terminology), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 076
+
+`class-reference-batch-076.po` adds 5 reviewed Array descriptions for reverse search, randomization and lexicographic comparison. Markup and newline counts are preserved. Validation: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are API/code terms), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 077
+
+`class-reference-batch-077.po` adds 4 reviewed descriptions for Array element removal/access and mesh surfaces/blend shapes. Markup and newline counts are preserved. Validation: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are reviewed Godot compounds), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 078
+
+`class-reference-batch-078.po` adds 3 reviewed descriptions for gravity distance, area lights and Array access. Markup and newline counts are preserved. Validation: `l10n-lint --terminology` (0 errors; 1 reviewed warning caused by adjacent code tags), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are renderer/API names and technical terms), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 079
+
+`class-reference-batch-079.po` adds 2 reviewed Array method descriptions for mapping and slicing. Both embedded examples are preserved verbatim; markup and newline counts are preserved. Validation: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are example code), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 080
+
+`class-reference-batch-080.po` adds 2 reviewed Array descriptions for sorting and concatenation. Embedded examples are preserved verbatim; markup and newline counts are preserved. Validation: `l10n-lint --terminology` (0 errors; 1 reviewed URL-preservation warning despite the Wikipedia URL being unchanged verbatim), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are unchanged code examples), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 081
+
+`class-reference-batch-081.po` adds 3 reviewed Array comparison descriptions and the occlusion culling term, using existing Godot terminology. Markup and newline counts are preserved. Validation: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are API/code vocabulary), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Class-reference batch 082
+
+`class-reference-batch-082.po` reuses 10 translations from the local candidate that were still blank on Weblate, after line review. Added markup in two candidate strings was removed to match the source, and the animation player wording was adjusted. All code blocks are identical to source; markup and newline counts are preserved. Validation: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining hits are API/code terminology and established Godot words), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
+
+## Documentation batch 011
+
+`documentation-batch-011.po` applies 260 locally reviewed translations from the saved candidate to strings still empty in Weblate. Seven descriptions were repaired after lint exposed missing numeric details, omitted explanations and one outdated setting path; eight editor setting paths use the existing localized property labels. The uploaded file was rebased onto a fresh full Weblate download to preserve newer live translations. All code blocks, markup and newlines were checked. Validation: `l10n-lint --terminology` (0 errors, 0 warnings; two informational signals reviewed: a method identifier boundary and an unchanged OpenXR type name), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; unknown tokens are API/markup/code/English names in the documentation), `msgfmt --check` (only default metadata warnings), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download.
