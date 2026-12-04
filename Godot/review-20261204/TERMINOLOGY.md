@@ -70,3 +70,6 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | filler clip | utfyllnadsklipp | Intermediate audio clip used between a source and destination clip. |
 | transition table | övergångstabell | Stores transition rules for interactive music playback. |
 | buffer underrun | buffertunderflöde | Audio playback skips when the buffer lacks data. |
+| panning / stereo panning | panorering / stereopanorering | Audio placement across output channels; preserve fixed API identifiers. |
+| Doppler tracking | Doppler-spårning | Tracking listener movement for Doppler simulation. |
+| azimuth angle | azimutvinkel | Angle relative to the listener in audio panning. |

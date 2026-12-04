@@ -883,3 +883,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology`, `svlang skrivr
 Uploaded 12 AudioStreamPlayer state and configuration descriptions; verified them in a fresh whole-file PO. Live status is 13,889/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API identifiers removed) reports only boolean values.
+
+
+## Class-reference batch 144
+
+Uploaded 12 volume, Doppler, and stereo-panning descriptions; verified all targets in a fresh whole-file PO. Live status is 13,901/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `panorering`, `Doppler-spårning`, and `azimutvinkel` to the Godot glossary.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and a known BBCode URL parser warning for the StereoPannerNode documentation link, whose destination is preserved exactly. `svlang skrivregler` passes; Hunspell-sv signals are technical names and terms.

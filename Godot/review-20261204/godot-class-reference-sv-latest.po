@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 20:51+0200\n"
+"POT-Creation-Date: 2026-12-04 20:53+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -27324,6 +27324,10 @@ msgid ""
 "[b]Note:[/b] This property is automatically changed when exiting or entering "
 "the tree, or this node is paused (see [member Node.process_mode])."
 msgstr ""
+"Om värdet är [code]true[/code] pausas ljuden. Om [member stream_paused] "
+"ändras till [code]false[/code] återupptas alla ljud.\n"
+"[b]Obs:[/b] Egenskapen ändras automatiskt när noden lämnar eller går in i "
+"scenträdet eller pausas (se [member Node.process_mode])."
 
 #: doc/classes/AudioStreamPlayer.xml
 #, bbcode-text
@@ -27334,6 +27338,12 @@ msgid ""
 "sliders do), use [member volume_linear], or [method "
 "@GlobalScope.db_to_linear] and [method @GlobalScope.linear_to_db]."
 msgstr ""
+"Ljudets volym i decibel. Värdet är ett tillägg till volymen för [member "
+"stream].\n"
+"[b]Obs:[/b] Använd [member volume_linear] eller [method "
+"@GlobalScope.db_to_linear] och [method @GlobalScope.linear_to_db] för att "
+"omvandla mellan decibel och linjär ljudnivå, vilket de flesta volymreglage "
+"gör."
 
 #: doc/classes/AudioStreamPlayer.xml
 #, bbcode-text
@@ -27345,6 +27355,12 @@ msgid ""
 "equivalent to setting [member volume_db] to the result of [method "
 "@GlobalScope.linear_to_db] on a value."
 msgstr ""
+"Ljudets volym som ett linjärt värde.\n"
+"[b]Obs:[/b] Den här egenskapen ändrar [member volume_db] för enkelhetens "
+"skull. Det returnerade värdet motsvarar resultatet av [method "
+"@GlobalScope.db_to_linear] för [member volume_db]. Om egenskapen ändras "
+"ställs [member volume_db] in på resultatet av [method "
+"@GlobalScope.linear_to_db] för värdet."
 
 #: doc/classes/AudioStreamPlayer.xml
 #, bbcode-text
@@ -27353,12 +27369,15 @@ msgid ""
 "[i]not[/i] emitted when calling [method stop], or when exiting the tree "
 "while sounds are playing."
 msgstr ""
+"Skickas när ett ljud spelas färdigt utan avbrott. Signalen [i]skickas inte[/"
+"i] när [method stop] anropas eller när noden lämnar scenträdet medan ljud "
+"spelas upp."
 
 #: doc/classes/AudioStreamPlayer.xml
 #, bbcode-text
 msgid ""
 "The audio will be played only on the first channel. This is the default."
-msgstr ""
+msgstr "Ljudet spelas bara upp på den första kanalen. Detta är standardläget."
 
 #: doc/classes/AudioStreamPlayer.xml
 #, bbcode-text
@@ -27548,7 +27567,7 @@ msgstr ""
 #: doc/classes/AudioStreamPlayer2D.xml
 #, bbcode-text
 msgid "Base volume before attenuation, in decibels."
-msgstr ""
+msgstr "Grundvolym före dämpning, i decibel."
 
 #: doc/classes/AudioStreamPlayer2D.xml
 #, bbcode-text
@@ -27560,6 +27579,12 @@ msgid ""
 "equivalent to setting [member volume_db] to the result of [method "
 "@GlobalScope.linear_to_db] on a value."
 msgstr ""
+"Grundvolym före dämpning, som ett linjärt värde.\n"
+"[b]Obs:[/b] Den här egenskapen ändrar [member volume_db] för enkelhetens "
+"skull. Det returnerade värdet motsvarar resultatet av [method "
+"@GlobalScope.db_to_linear] för [member volume_db]. Om egenskapen ändras "
+"ställs [member volume_db] in på resultatet av [method "
+"@GlobalScope.linear_to_db] för värdet."
 
 #: doc/classes/AudioStreamPlayer2D.xml
 #: doc/classes/AudioStreamPlayer3D.xml
@@ -27691,6 +27716,13 @@ msgid ""
 "effect is desired, doppler tracking should be enabled on both the "
 "[AudioStreamPlayer3D] and the current [Camera3D]/[AudioListener3D]."
 msgstr ""
+"Anger i vilket processteg Dopplereffekten ska beräknas.\n"
+"[b]Obs:[/b] Om [member doppler_tracking] inte är [constant "
+"DOPPLER_TRACKING_DISABLED], men den aktuella [Camera3D] eller "
+"[AudioListener3D] har inaktiverad Doppler-spårning, hörs Dopplereffekten "
+"utan att hänsyn tas till lyssnarens rörelse. Aktivera Doppler-spårning på "
+"både [AudioStreamPlayer3D] och den aktuella [Camera3D] eller "
+"[AudioListener3D] för att få en korrekt Dopplereffekt."
 
 #: doc/classes/AudioStreamPlayer3D.xml
 #, bbcode-text
@@ -27718,7 +27750,7 @@ msgstr ""
 #: doc/classes/AudioStreamPlayer3D.xml
 #, bbcode-text
 msgid "Sets the absolute maximum of the sound level, in decibels."
-msgstr ""
+msgstr "Anger ljudnivåns absoluta maxvärde i decibel."
 
 #: doc/classes/AudioStreamPlayer3D.xml
 #, bbcode-text
@@ -27754,6 +27786,18 @@ msgid ""
 "For other speaker arrangements such as the 5.1 and 7.1 the SPCAP (Speaker-"
 "Placement Correction Amplitude) algorithm is implemented."
 msgstr ""
+"Skalar nodens panoreringsstyrka genom att multiplicera grundvärdet [member "
+"ProjectSettings.audio/general/3d_panning_strength] med den här faktorn. Om "
+"produkten är [code]0.0[/code] inaktiveras stereopanoreringen och volymen är "
+"lika hög i alla kanaler. Om produkten är [code]1.0[/code] stängs en av "
+"kanalerna av när ljudet befinner sig rakt till vänster eller höger om "
+"lyssnaren.\n"
+"Stereokonfigurationer med två högtalare följer [url=https://"
+"webaudio.github.io/web-audio-api/#stereopanner-algorithm]WebAudio-standarden "
+"för StereoPannerNode-panorering[/url], där volymen beräknas som cosinus för "
+"halva azimutvinkeln mot örat.\n"
+"För andra högtalarkonfigurationer, som 5.1 och 7.1, används SPCAP-algoritmen "
+"(Speaker-Placement Correction Amplitude)."
 
 #: doc/classes/AudioStreamPlayer3D.xml
 #, bbcode-text
@@ -27784,6 +27828,12 @@ msgid ""
 "equivalent to setting [member volume_db] to the result of [method "
 "@GlobalScope.linear_to_db] on a value."
 msgstr ""
+"Grundljudnivå före dämpning, som ett linjärt värde.\n"
+"[b]Obs:[/b] Den här egenskapen ändrar [member volume_db] för enkelhetens "
+"skull. Det returnerade värdet motsvarar resultatet av [method "
+"@GlobalScope.db_to_linear] för [member volume_db]. Om egenskapen ändras "
+"ställs [member volume_db] in på resultatet av [method "
+"@GlobalScope.linear_to_db] för värdet."
 
 #: doc/classes/AudioStreamPlayer3D.xml
 #, bbcode-text
@@ -27825,6 +27875,8 @@ msgid ""
 "Executes doppler tracking during process frames (see [constant "
 "Node.NOTIFICATION_INTERNAL_PROCESS])."
 msgstr ""
+"Utför Doppler-spårning vid bearbetningstillfällen (se [constant "
+"Node.NOTIFICATION_INTERNAL_PROCESS])."
 
 #: doc/classes/AudioStreamPlayer3D.xml
 #, bbcode-text
