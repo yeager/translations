@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 18:34+0200\n"
+"POT-Creation-Date: 2026-12-04 18:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -127882,6 +127882,13 @@ msgid ""
 "[b]Note:[/b] This method is implemented on Android, iOS, Linux, macOS and "
 "Windows."
 msgstr ""
+"Avslutar (terminerar) processen med det angivna process-ID:t ([param pid]), "
+"till exempel ID:t som returneras av [method execute] i icke-blockerande "
+"läge. Se även [method crash].\n"
+"[b]Obs:[/b] Metoden kan även användas för att avsluta processer som inte "
+"startades av motorn.\n"
+"[b]Obs:[/b] Metoden är implementerad på Android, iOS, Linux, macOS och "
+"Windows."
 
 #: doc/classes/OS.xml
 #, bbcode-text
@@ -127908,6 +127915,26 @@ msgid ""
 "[b]Note:[/b] If the user has disabled the recycle bin on their system, the "
 "file will be permanently deleted instead."
 msgstr ""
+"Flyttar filen eller katalogen på den angivna [param path] till systemets "
+"papperskorg. Se även [method DirAccess.remove].\n"
+"Metoden tar bara globala sökvägar, så du kan behöva använda [method "
+"ProjectSettings.globalize_path]. Använd den inte för filer i [code]res://[/"
+"code], eftersom den inte fungerar i exporterade projekt.\n"
+"Returnerar [constant FAILED] om filen eller katalogen inte hittas eller om "
+"systemet inte har stöd för metoden.\n"
+"[codeblocks]\n"
+"[gdscript]\n"
+"var file_to_remove = \"user://slot1.save\"\n"
+"OS.move_to_trash(ProjectSettings.globalize_path(file_to_remove))\n"
+"[/gdscript]\n"
+"[csharp]\n"
+"var fileToRemove = \"user://slot1.save\";\n"
+"OS.MoveToTrash(ProjectSettings.GlobalizePath(fileToRemove));\n"
+"[/csharp]\n"
+"[/codeblocks]\n"
+"[b]Obs:[/b] Metoden är implementerad på Android, Linux, macOS och Windows.\n"
+"[b]Obs:[/b] Om användaren har inaktiverat systemets papperskorg tas filen "
+"bort permanent i stället."
 
 #: doc/classes/OS.xml
 #, bbcode-text
@@ -127989,7 +128016,7 @@ msgstr ""
 #: doc/classes/OS.xml
 #, bbcode-text
 msgid "Remove a custom logger added by [method add_logger]."
-msgstr ""
+msgstr "Tar bort en anpassad loggare som lagts till med [method add_logger]."
 
 #: doc/classes/OS.xml
 #, bbcode-text
@@ -128009,6 +128036,20 @@ msgid ""
 "[b]Note:[/b] This method is implemented on Android, macOS, and visionOS "
 "platforms."
 msgstr ""
+"Begär behörighet från operativsystemet för det angivna [param name]. "
+"Returnerar [code]true[/code] om behörigheten redan har beviljats. Se även "
+"[signal MainLoop.on_request_permissions_result].\n"
+"[param name] måste vara det fullständiga behörighetsnamnet. Till exempel:\n"
+"- [code]OS.request_permission(\"android.permission.READ_EXTERNAL_STORAGE\")[/"
+"code]\n"
+"- [code]OS.request_permission(\"android.permission.POST_NOTIFICATIONS\")[/"
+"code]\n"
+"- [code]OS.request_permission(\"macos.permission.RECORD_SCREEN\")[/code]\n"
+"- [code]OS.request_permission(\"appleembedded.permission.AUDIO_RECORD\")[/"
+"code]\n"
+"[b]Obs:[/b] På Android måste behörigheten kontrolleras vid export.\n"
+"[b]Obs:[/b] Metoden är implementerad på plattformarna Android, macOS och "
+"visionOS."
 
 #: doc/classes/OS.xml
 #, bbcode-text
@@ -128020,6 +128061,12 @@ msgid ""
 "[b]Note:[/b] This method is only implemented on Android. Normal permissions "
 "are automatically granted at install time in Android applications."
 msgstr ""
+"Begär [i]farliga[/i] behörigheter från operativsystemet. Returnerar "
+"[code]true[/code] om behörigheterna redan har beviljats. Se även [signal "
+"MainLoop.on_request_permissions_result].\n"
+"[b]Obs:[/b] Behörigheter måste kontrolleras vid export.\n"
+"[b]Obs:[/b] Metoden är bara implementerad på Android. Normala behörigheter "
+"beviljas automatiskt vid installation i Android-appar."
 
 #: doc/classes/OS.xml
 #, bbcode-text
@@ -128027,6 +128074,8 @@ msgid ""
 "On macOS (sandboxed applications only), this function clears list of user "
 "selected folders accessible to the application."
 msgstr ""
+"På macOS (endast appar i sandlåda) rensar den här funktionen listan över "
+"användarvalda mappar som programmet har åtkomst till."
 
 #: doc/classes/OS.xml
 #, bbcode-text

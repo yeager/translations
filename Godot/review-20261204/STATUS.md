@@ -573,3 +573,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Class Reference batch 087
 
 `class-reference-batch-087.po` adds 17 descriptions for rendering drivers, standard directories and standard I/O devices. Command examples, path names, parameters and markup were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (reviewed API/platform and technical terms), no three identical consecutive letters, and code markup retained. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 17 targets. Weblate now reports 13,316 translated, 11,377 empty and 68 failing checks (two fuzzy entries are included in the 13,318 non-empty PO strings).
+
+## Class Reference batch 088
+
+`class-reference-batch-088.po` adds 6 OS methods covering process termination, moving files to the recycle bin, custom loggers, permission requests and sandbox folder access. Code examples, permission identifiers and API references were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (only reviewed permission identifiers and platform names flagged), no three identical consecutive letters, and all embedded code/tag blocks match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 6 targets. Weblate now reports 13,322 translated, 11,371 empty and 68 failing checks (two fuzzy entries are included in the 13,324 non-empty PO strings).
