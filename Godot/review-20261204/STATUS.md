@@ -1016,3 +1016,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 2D and 3D skeleton bone descriptions; verified them in a fresh whole-file PO. Live status is 14,105/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added bone, rest-pose, bone-angle, bone-length and gizmo terms.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv signals are markup fragments and project UI vocabulary.
+
+
+## Class-reference batch 163
+
+Uploaded 12 Skeleton3D attachment and modifier descriptions; verified all targets in a fresh complete PO. Live status is 14,117/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and one low-severity boundary notice for a string that begins with `[NodePath]`; `svlang skrivregler` passes.

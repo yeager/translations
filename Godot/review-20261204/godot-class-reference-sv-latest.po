@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 21:27+0200\n"
+"POT-Creation-Date: 2026-12-04 21:28+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -33138,6 +33138,9 @@ msgid ""
 "This function is where the [BoneAttachment3D] node updates its position so "
 "it is correctly bound when it is [i]not[/i] set to override the bone pose."
 msgstr ""
+"En funktion som anropas automatiskt när [Skeleton3D] uppdateras. Funktionen "
+"uppdaterar positionen för noden [BoneAttachment3D] så att den sitter rätt "
+"när den [i]inte[/i] är inställd på att åsidosätta benets pose."
 
 #: doc/classes/BoneAttachment3D.xml
 #: doc/classes/ModifierBoneTarget3D.xml
@@ -33156,7 +33159,7 @@ msgstr "Namnet på det kopplade benet."
 #: doc/classes/BoneAttachment3D.xml
 #, bbcode-text
 msgid "The [NodePath] to the external [Skeleton3D] node."
-msgstr ""
+msgstr "[NodePath] till den externa noden [Skeleton3D]."
 
 #: doc/classes/BoneAttachment3D.xml
 #, bbcode-text
@@ -33169,6 +33172,13 @@ msgid ""
 "process using signals due to the old design. It may cause unintended "
 "behavior when used at the same time with [SkeletonModifier3D]."
 msgstr ""
+"Anger om noden [BoneAttachment3D] ska åsidosätta posen för benet den är fäst "
+"vid. Om värdet är [code]true[/code] kan noden [BoneAttachment3D] ändra "
+"benposen. Om värdet är [code]false[/code] följer noden alltid benets "
+"transformering.\n"
+"[b]Obs:[/b] På grund av en äldre design avbryter den här åsidosättningen "
+"skelettets uppdatering via signaler. Det kan orsaka oväntat beteende om den "
+"används samtidigt med [SkeletonModifier3D]."
 
 #: doc/classes/BoneAttachment3D.xml
 #, bbcode-text
@@ -33178,12 +33188,17 @@ msgid ""
 "to [code]true[/code], the [BoneAttachment3D] node will use the external "
 "[Skeleton3D] node set in [member external_skeleton]."
 msgstr ""
+"Anger om noden [BoneAttachment3D] ska använda en extern [Skeleton3D] i "
+"stället för att försöka använda sin föräldranod. Om värdet är [code]true[/"
+"code] används den externa [Skeleton3D] som anges i [member "
+"external_skeleton]."
 
 #: doc/classes/BoneConstraint3D.xml
 #, bbcode-text
 msgid ""
 "A node that may modify Skeleton3D's bone with associating the two bones."
 msgstr ""
+"En nod som kan ändra ett ben i [Skeleton3D] genom att koppla samman två ben."
 
 #: doc/classes/BoneConstraint3D.xml
 #, bbcode-text
@@ -33195,6 +33210,12 @@ msgid ""
 "parameter. This parameter specifies which setting list entry to return if "
 "the IK has multiple entries (e.g. [code]settings/<index>/amount[/code])."
 msgstr ""
+"Basklass för [SkeletonModifier3D]. Den ändrar benet som anges i [method "
+"set_apply_bone] utifrån transformeringen för referensbenet som hämtas med "
+"[method get_reference_bone].\n"
+"[b]Obs:[/b] De flesta metoder i klassen tar parametern [code]index[/code]. "
+"Den anger vilken post i inställningslistan som ska hämtas om IK har flera "
+"poster, till exempel [code]settings/<index>/amount[/code]."
 
 #: doc/classes/BoneConstraint3D.xml
 #, bbcode-text
@@ -33230,6 +33251,8 @@ msgid ""
 "Returns the reference bone of the setting at [param index].\n"
 "This bone will be only referenced and not modified by this modifier."
 msgstr ""
+"Returnerar referensbenet för inställningen vid [param index].\n"
+"Benet används bara som referens och ändras inte av modifieraren."
 
 #: doc/classes/BoneConstraint3D.xml
 #, bbcode-text
@@ -33237,6 +33260,8 @@ msgid ""
 "Returns the reference bone name of the setting at [param index].\n"
 "This bone will be only referenced and not modified by this modifier."
 msgstr ""
+"Returnerar namnet på referensbenet för inställningen vid [param index].\n"
+"Benet används bara som referens och ändras inte av modifieraren."
 
 #: doc/classes/BoneConstraint3D.xml
 #, bbcode-text
@@ -33275,6 +33300,8 @@ msgid ""
 "Sets the apply bone of the setting at [param index] to [param bone]. This "
 "bone will be modified."
 msgstr ""
+"Anger benet som ska ändras för inställningen vid [param index] till [param "
+"bone]."
 
 #: doc/classes/BoneConstraint3D.xml
 #, bbcode-text
@@ -33282,6 +33309,8 @@ msgid ""
 "Sets the apply bone of the setting at [param index] to [param bone_name]. "
 "This bone will be modified."
 msgstr ""
+"Anger benet som ska ändras för inställningen vid [param index] med namnet "
+"[param bone_name]."
 
 #: doc/classes/BoneConstraint3D.xml
 #, bbcode-text
@@ -33334,7 +33363,7 @@ msgstr "Anger antalet inställningar i modifieraren."
 msgid ""
 "The reference target is a bone. In this case, the reference target space is "
 "local space."
-msgstr ""
+msgstr "Referensmålet är ett ben. I så fall är målets referensutrymme lokalt."
 
 #: doc/classes/BoneConstraint3D.xml
 #, bbcode-text
@@ -33344,6 +33373,10 @@ msgid ""
 "In other words, the reference target's coordinates are treated as if it was "
 "placed directly under the [Skeleton3D] parent of the [BoneConstraint3D]."
 msgstr ""
+"Referensmålet är en [Node3D]. I så fall är målets referensutrymme "
+"modellutrymmet.\n"
+"Det innebär att målets koordinater behandlas som om det vore placerat direkt "
+"under föräldern [Skeleton3D] till [BoneConstraint3D]."
 
 #: doc/classes/BoneMap.xml
 #, bbcode-text
