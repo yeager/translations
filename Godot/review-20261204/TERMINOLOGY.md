@@ -83,3 +83,6 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | bent normal map | normalmapp med böjda normaler | Used for indirect lighting and specular occlusion. |
 | alpha antialiasing | kantutjämning för alfakanalen | Edge smoothing method for transparency. |
 | vertex data | hörndata | Geometry data at mesh vertices; use `hörnfärg` for vertex color. |
+| vertex grow | hörnförstoring | Material option that expands mesh vertices along their normals to form outlines. |
+| face weighted normals | ytviktade normaler | Normal weighting method used when baking a bent normal map. |
+| frustum mode | frustumlåge | Camera projection mode; preserve code identifiers. |

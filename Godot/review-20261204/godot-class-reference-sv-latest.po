@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 21:04+0200\n"
+"POT-Creation-Date: 2026-12-04 21:06+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -29365,6 +29365,10 @@ msgid ""
 "visible effect when used on a transparent material, or a material that has "
 "[member depth_draw_mode] set to [constant DEPTH_DRAW_DISABLED]."
 msgstr ""
+"Anger vilken jämförelseoperator som används vid djupkontroll.\n"
+"[b]Obs:[/b] Om [member depth_test] ändras från standardvärdet syns det bara "
+"på transparenta material eller material där [member depth_draw_mode] är "
+"inställd på [constant DEPTH_DRAW_DISABLED]."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -29387,6 +29391,7 @@ msgid ""
 "Specifies how the [member detail_albedo] should blend with the current "
 "[code]ALBEDO[/code]."
 msgstr ""
+"Anger hur [member detail_albedo] blandas med aktuellt [code]ALBEDO[/code]."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -29443,11 +29448,13 @@ msgid ""
 "Specifies whether to use [code]UV[/code] or [code]UV2[/code] for the detail "
 "layer."
 msgstr ""
+"Anger om [code]UV[/code] eller [code]UV2[/code] ska användas för "
+"detaljlagret."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
 msgid "The algorithm used for diffuse light scattering."
-msgstr ""
+msgstr "Algoritmen för diffus ljusspridning."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -29462,6 +29469,10 @@ msgid ""
 "materials (e.g. particles), which without this setting will be affected even "
 "if fully transparent."
 msgstr ""
+"Om värdet är [code]true[/code] påverkas objektet inte av dimma, varken "
+"volymetrisk dimma eller djupdimma. Det är användbart för oskuggade eller "
+"transparenta material, till exempel partiklar, som annars skulle påverkas "
+"även om de är helt transparenta."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -29479,6 +29490,9 @@ msgid ""
 "ProjectSettings.rendering/reflections/specular_occlusion/enabled] is "
 "[code]false[/code]."
 msgstr ""
+"Om värdet är [code]true[/code] inaktiveras spekulär ocklusion även om "
+"[member ProjectSettings.rendering/reflections/specular_occlusion/enabled] är "
+"[code]false[/code]."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -29489,6 +29503,11 @@ msgid ""
 "start to fade away at [member distance_fade_max_distance] and will fully "
 "disappear once it reaches [member distance_fade_min_distance]."
 msgstr ""
+"Avståndet där objektet blir helt ogenomskinligt.\n"
+"[b]Obs:[/b] Om [member distance_fade_max_distance] är mindre än [member "
+"distance_fade_min_distance] vänds beteendet. Objektet börjar tonas bort vid "
+"[member distance_fade_max_distance] och försvinner helt när det når [member "
+"distance_fade_min_distance]."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -29500,6 +29519,12 @@ msgid ""
 "start to fade away at [member distance_fade_max_distance] and will fully "
 "disappear once it reaches [member distance_fade_min_distance]."
 msgstr ""
+"Avståndet där objektet börjar bli synligt. Om avståndet till objektet är "
+"mindre än detta värde är det osynligt.\n"
+"[b]Obs:[/b] Om [member distance_fade_min_distance] är större än [member "
+"distance_fade_max_distance] vänds beteendet. Objektet börjar tonas bort vid "
+"[member distance_fade_max_distance] och försvinner helt när det når [member "
+"distance_fade_min_distance]."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -29556,6 +29581,8 @@ msgid ""
 "Sets how [member emission] interacts with [member emission_texture]. Can "
 "either add or multiply."
 msgstr ""
+"Anger hur [member emission] samverkar med [member emission_texture]. Värdena "
+"kan adderas eller multipliceras."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -29572,6 +29599,11 @@ msgid ""
 "Camera3D.size] when in orthogonal/frustum mode) still affects the size the "
 "object is drawn at."
 msgstr ""
+"Om värdet är [code]true[/code] återges objektet i samma storlek oavsett "
+"avstånd. Storleken på skärmen motsvarar den som objektet skulle ha om "
+"kameran befann sig [code]1.0[/code] enheter från objektets origo, oavsett "
+"det faktiska avståndet. [Camera3D]s synfält påverkar fortfarande storleken. "
+"Detsamma gäller [member Camera3D.size] i ortogonalt läge eller frustumlåge."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -29582,6 +29614,11 @@ msgid ""
 "Additionally, it may not look correct on a non-perspective camera where the "
 "field of view setting is ignored."
 msgstr ""
+"Åsidosätter [Camera3D]s synfältsvinkel i grader.\n"
+"[b]Obs:[/b] Det fungerar som om synfältet ställdes in på en [Camera3D] med "
+"[member Camera3D.keep_aspect] inställd på [constant Camera3D.KEEP_HEIGHT]. "
+"Resultatet kan dessutom se fel ut med en kamera utan perspektiv, där "
+"synfältsinställningen ignoreras."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -29596,6 +29633,14 @@ msgid ""
 "the 3D authoring software. In this case, grow will be able to join every "
 "outline together, just like in the original mesh."
 msgstr ""
+"Om värdet är [code]true[/code] aktiveras hörnförstoring. Den kan användas "
+"för att skapa nätkonturer med ett andra materialpass där [member cull_mode] "
+"är inställd på [constant CULL_FRONT]. Se även [member grow_amount].\n"
+"[b]Obs:[/b] Hörnförstoring kan inte skapa nya hörn, så det kan uppstå "
+"synliga glapp i skarpa hörn. Det kan motverkas genom att utforma nätet med "
+"enbart mjuka normaler och använda [url=http://wiki.polycount.com/wiki/"
+"Face_weighted_normals]ytviktade normaler[/url] i 3D-programmet. Då kan "
+"hörnförstoringen sammanfoga alla konturer, precis som i originalnätet."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
