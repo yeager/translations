@@ -40,6 +40,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | lossy compression | komprimering med förlust | Match exact Swedish TM usage; mode label in prose may be `Med förlust`. |
 | VRAM compression | VRAM-komprimering | Translate the generic technique; preserve fixed mode names such as `VRAM Compressed`. |
 | process frame | bearbetningstillfälle / bearbetningsbildruta | Use the natural form for the sentence; do not calque `process` as an English noun. |
+| time seek / TimeSeek node | tidsförflyttning / TimeSeek-nod | Keep the Godot node identifier; translate the operation in explanatory prose. |
+| transition node | övergångsnod | Godot animation graph node; retain the class identifier in references. |
 | Call Method | anropsmetod | General FOSS suggestion; when naming the Godot editor track, use the UI label above. |
 
 ## Tool-derived decisions

@@ -553,3 +553,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Documentation batch 023
 
 `documentation-batch-023.po` adds 7 strings on texture quality after 3D detection, mipmaps, memory savings and the Inspector preview. Godot editor panel names match the localized catalog; percentages, codecs, cross-references and credit link were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; only a proper name and graphics terms flagged), no three identical consecutive letters, and markup preserved. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified the targets: 20,516/29,722 translated, 9,206 empty.
+
+## Class Reference batch 083
+
+`class-reference-batch-083.po` adds 5 strings for AnimationNodeExtension, TimeSeek, AnimationNodeTransition, Area2D and AreaLight3D. Embedded GDScript/C# examples are byte-for-byte unchanged; class references, code tags, numbers and markup were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; only a renderer name, class-name compound and reviewed graphics terms flagged), no three identical consecutive letters, and all embedded code blocks match the source. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 5 targets. Weblate now reports 13,281/24,695 translated, 11,412 empty and 68 failing checks (two fuzzy entries are included in the 13,283 non-empty PO strings).
