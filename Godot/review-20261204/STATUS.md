@@ -1254,3 +1254,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 18 convex collision-shape and BoneConstraint descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,768/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings. Hunspell-sv found technical/API terms and compounds; terminology lookups support `mesh` → “nät”, and prose has no triple-letter sequences.
+
+
+## Class-reference batch 197
+
+Uploaded 22 CPUParticles2D curve and emission descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,790/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings. Hunspell-sv found product/API terms and technical compounds; terminology and spelling review corrected “radiell acceleration”. Line breaks and Swedish triple-letter scan were checked.

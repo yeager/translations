@@ -228,3 +228,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | convex polyhedron | konvex polyeder | Convex 3D solid used for collision geometry. |
 | bone constraint | benbegränsning | Constraint that copies/remaps transforms between skeleton bones. |
 | axis inversion | axelinvertering | Inversion applied to a transform component or axis. |
+
+| particle emitter | partikelemitter | Node that emits particles for a simulation. |
+| particle lifetime | partikelns livstid | Time from emission until the particle expires. |
+| unit curve | enhetskurva | Curve normalized to the unit interval for particle properties. |
+| angular velocity | vinkelhastighet | Rate of change of particle rotation. |
+| radial acceleration | radiell acceleration | Acceleration directed toward or away from an emission center. |
+| particle draw order | partiklarnas ritordning | Order in which particle sprites are drawn. |
