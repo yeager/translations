@@ -1375,3 +1375,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 25 global menu API descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,979/24,695 translated, 9,716 empty entries, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; API names and macOS platform notes were preserved. No three-identical-letter runs occur in Swedish prose.
+
+
+## Class-reference batch 214
+
+Uploaded 23 menu, keyboard, input method, and system theme entries as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,002/24,695 translated, 9,693 empty entries, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; URLs, platform/API names, and key codes were preserved. No three-identical-letter runs occur in Swedish prose.

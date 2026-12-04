@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:01+0200\n"
+"POT-Creation-Date: 2026-12-05 00:03+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -60904,6 +60904,9 @@ msgid ""
 "global_menu_add_multistate_item] for details.\n"
 "[b]Note:[/b] This method is implemented only on macOS."
 msgstr ""
+"Anger antalet tillstånd för ett objekt med flera tillstånd. Se [method "
+"global_menu_add_multistate_item] för mer information.\n"
+"[b]Obs:[/b] Metoden är bara implementerad i macOS."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60914,6 +60917,11 @@ msgid ""
 "unchecking items in radio groups.\n"
 "[b]Note:[/b] This method is implemented only on macOS."
 msgstr ""
+"Anger objekttypen vid index [param idx] till alternativknapp. Om "
+"[code]false[/code] anges blir objekttypen vanlig text.\n"
+"[b]Obs:[/b] Detta är enbart visuellt; du måste själv implementera logiken "
+"för att markera och avmarkera objekt i alternativknappsgrupper.\n"
+"[b]Obs:[/b] Metoden är bara implementerad i macOS."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60922,6 +60930,9 @@ msgid ""
 "global_menu_add_multistate_item] for details.\n"
 "[b]Note:[/b] This method is implemented only on macOS."
 msgstr ""
+"Anger tillståndet för ett objekt med flera tillstånd. Se [method "
+"global_menu_add_multistate_item] för mer information.\n"
+"[b]Obs:[/b] Metoden är bara implementerad i macOS."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60930,6 +60941,9 @@ msgid ""
 "a global menu root that would be shown when the item is clicked.\n"
 "[b]Note:[/b] This method is implemented only on macOS."
 msgstr ""
+"Anger undermenyn för objektet vid index [param idx]. Undermenyn är ID:t för "
+"en global menyrot som visas när objektet klickas.\n"
+"[b]Obs:[/b] Metoden är bara implementerad i macOS."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60939,6 +60953,10 @@ msgid ""
 "assigning context data to items.\n"
 "[b]Note:[/b] This method is implemented only on macOS."
 msgstr ""
+"Anger metadata för ett objekt, som kan vara av valfri typ. Du kan senare "
+"hämta den med [method global_menu_get_item_tag], vilket är ett enkelt sätt "
+"att tilldela objekt kontextdata.\n"
+"[b]Obs:[/b] Metoden är bara implementerad i macOS."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60946,6 +60964,8 @@ msgid ""
 "Sets the text of the item at index [param idx].\n"
 "[b]Note:[/b] This method is implemented only on macOS."
 msgstr ""
+"Anger texten för objektet vid index [param idx].\n"
+"[b]Obs:[/b] Metoden är bara implementerad i macOS."
 
 #: doc/classes/DisplayServer.xml
 #: doc/classes/NativeMenu.xml
@@ -60954,6 +60974,9 @@ msgid ""
 "Sets the [String] tooltip of the item at the specified index [param idx].\n"
 "[b]Note:[/b] This method is implemented only on macOS."
 msgstr ""
+"Anger verktygstipset av typen [String] för objektet vid det angivna indexet "
+"[param idx].\n"
+"[b]Obs:[/b] Metoden är bara implementerad i macOS."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60961,6 +60984,8 @@ msgid ""
 "Registers callables to emit when the menu is respectively about to show or "
 "closed. Callback methods should have zero arguments."
 msgstr ""
+"Registrerar anropsbara objekt som körs när menyn öppnas respektive stängs. "
+"Återanropsmetoderna ska inte ha några argument."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60968,6 +60993,8 @@ msgid ""
 "Returns [code]true[/code] if any additional outputs have been registered via "
 "[method register_additional_output]."
 msgstr ""
+"Returnerar [code]true[/code] om några ytterligare utdata har registrerats "
+"med [method register_additional_output]."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60985,6 +61012,9 @@ msgid ""
 "[b]Note:[/b] This method is implemented on Android and iOS. On other "
 "platforms, this method always returns [code]true[/code]."
 msgstr ""
+"Returnerar [code]true[/code] om ett hårdvarutangentbord är anslutet.\n"
+"[b]Obs:[/b] Metoden är implementerad i Android och iOS. På andra plattformar "
+"returnerar den alltid [code]true[/code]."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60999,6 +61029,15 @@ msgid ""
 "menu.\n"
 "[b]Note:[/b] This method is implemented only on macOS."
 msgstr ""
+"Anger sökåteranrop för operativsystemets inbyggda hjälpsystem.\n"
+"[param search_callback] tar emot följande argument: [code]String "
+"search_string, int result_limit[/code] och returnerar en [Dictionary] med "
+"par av typen \"nyckel, visningsnamn\" för sökresultaten. Återanropet körs "
+"när användaren anger söktermer i menyn [code]Help[/code].\n"
+"[param action_callback] tar emot följande argument: [code]String key[/code]. "
+"Återanropet körs när användaren väljer ett sökresultat i menyn [code]Help[/"
+"code].\n"
+"[b]Obs:[/b] Metoden är bara implementerad i macOS."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61007,6 +61046,9 @@ msgid ""
 "send_toast_notification].\n"
 "[b]Note:[/b] This method is only implemented on Windows."
 msgstr ""
+"Döljer toast-notisen med [param id] som returneras av [method "
+"send_toast_notification].\n"
+"[b]Obs:[/b] Metoden är bara implementerad i Windows."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61017,6 +61059,11 @@ msgid ""
 "code] being the length of the selection.\n"
 "[b]Note:[/b] This method is implemented only on macOS."
 msgstr ""
+"Returnerar textmarkeringen i sammansättningssträngen från [url=https://"
+"en.wikipedia.org/wiki/Input_method]Input Method Editor[/url] (IME). "
+"Komponenten [code]x[/code] i [Vector2i] anger markörens position och "
+"[code]y[/code] anger markeringens längd.\n"
+"[b]Obs:[/b] Metoden är implementerad endast i macOS."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61025,6 +61072,9 @@ msgid ""
 "en.wikipedia.org/wiki/Input_method]Input Method Editor[/url] window.\n"
 "[b]Note:[/b] This method is implemented only on macOS."
 msgstr ""
+"Returnerar sammansättningssträngen i fönstret för [url=https://"
+"en.wikipedia.org/wiki/Input_method]Input Method Editor[/url] (IME).\n"
+"[b]Obs:[/b] Metoden är bara implementerad i macOS."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61033,6 +61083,9 @@ msgid ""
 "[b]Note:[/b] This method is implemented on Android, iOS, macOS, Windows, and "
 "Linux (X11/Wayland)."
 msgstr ""
+"Returnerar [code]true[/code] om operativsystemet använder mörkt läge.\n"
+"[b]Obs:[/b] Metoden är implementerad i Android, iOS, macOS, Windows och "
+"Linux (X11/Wayland)."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61041,6 +61094,9 @@ msgid ""
 "[b]Note:[/b] This method is implemented on Android, iOS, macOS, Windows, and "
 "Linux (X11/Wayland)."
 msgstr ""
+"Returnerar [code]true[/code] om operativsystemet stöder mörkt läge.\n"
+"[b]Obs:[/b] Metoden är implementerad i Android, iOS, macOS, Windows och "
+"Linux (X11/Wayland)."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61048,6 +61104,8 @@ msgid ""
 "Returns [code]true[/code] if the application is in picture-in-picture mode.\n"
 "[b]Note:[/b] This method is implemented on Android."
 msgstr ""
+"Returnerar [code]true[/code] om programmet körs i läget bild-i-bild.\n"
+"[b]Obs:[/b] Metoden är implementerad i Android."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61057,6 +61115,10 @@ msgid ""
 "ProjectSettings.input_devices/pointing/emulate_touch_from_mouse] is "
 "[code]true[/code]."
 msgstr ""
+"Returnerar [code]true[/code] om tryckhändelser är tillgängliga (Android "
+"eller iOS), om funktionen upptäcks på webben eller om [member "
+"ProjectSettings.input_devices/pointing/emulate_touch_from_mouse] är "
+"[code]true[/code]."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61066,6 +61128,10 @@ msgid ""
 "window/per_pixel_transparency/allowed] is set to [code]false[/code], or if "
 "transparency is not supported by the renderer or OS compositor."
 msgstr ""
+"Returnerar [code]true[/code] om fönstrets bakgrund kan göras genomskinlig. "
+"Metoden returnerar [code]false[/code] om [member ProjectSettings.display/"
+"window/per_pixel_transparency/allowed] är [code]false[/code], eller om "
+"renderaren eller operativsystemets kompositor inte stöder genomskinlighet."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61074,6 +61140,9 @@ msgid ""
 "[b]Note:[/b] This method is implemented on Linux (X11/Wayland), macOS, and "
 "Windows."
 msgstr ""
+"Returnerar indexet för den aktiva tangentbordslayouten.\n"
+"[b]Obs:[/b] Metoden är implementerad i Linux (X11/Wayland), macOS och "
+"Windows."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61083,6 +61152,10 @@ msgid ""
 "[b]Note:[/b] This method is implemented on Linux (X11/Wayland), macOS, and "
 "Windows."
 msgstr ""
+"Konverterar den fysiska [param keycode]-koden (US QWERTY) till motsvarande "
+"kod i den aktiva tangentbordslayouten.\n"
+"[b]Obs:[/b] Metoden är implementerad i Linux (X11/Wayland), macOS och "
+"Windows."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61092,6 +61165,11 @@ msgid ""
 "[b]Note:[/b] This method is implemented on Linux (X11/Wayland), macOS, and "
 "Windows."
 msgstr ""
+"Konverterar den fysiska [param keycode]-koden (US QWERTY) till den "
+"lokaliserade etiketten som står på tangenten i den aktiva "
+"tangentbordslayouten.\n"
+"[b]Obs:[/b] Metoden är implementerad i Linux (X11/Wayland), macOS och "
+"Windows."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61100,6 +61178,9 @@ msgid ""
 "[b]Note:[/b] This method is implemented on Linux (X11/Wayland), macOS, and "
 "Windows."
 msgstr ""
+"Returnerar antalet tangentbordslayouter.\n"
+"[b]Obs:[/b] Metoden är implementerad i Linux (X11/Wayland), macOS och "
+"Windows."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
