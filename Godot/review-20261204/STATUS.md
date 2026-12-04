@@ -513,3 +513,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Documentation batch 013
 
 `documentation-batch-013.po` adds 26 line-reviewed strings covering Godot 4.7 migration notes, directional-light contact shadows, Trail3D, and particle trails. Godot editor setting labels, identifiers, links, code, markup, and capitalization were checked against context and existing catalog terminology. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining flags are reviewed proper names, identifiers and technical compounds), no three identical consecutive letters, and markup delimiters preserved. Uploaded the complete PO after a fresh download and verified all 26 targets with a second full download: 20,393/29,722 translated, 9,329 empty.
+
+## Documentation batch 014
+
+`documentation-batch-014.po` adds 5 strings about decal limits, antialiasing properties and animation-tree blend points. Editor labels were checked against the localized editor catalog; API identifiers and links were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining flags are reviewed renderer/property terminology), no three identical consecutive letters, and markup delimiters preserved. Uploaded the complete PO and verified all 5 targets after a fresh full download: 20,398/29,722 translated, 9,324 empty.
