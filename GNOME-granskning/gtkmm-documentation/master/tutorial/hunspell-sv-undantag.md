@@ -387,3 +387,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - Korrekta svenska programmeringstermer och sammansättningar: **flyttkonstruktorn**, **flyttilldelningsoperatorn**, **metodmakron**, **metodsignatur**, **parametertypen**, **Doxygen-dokumentationskommentarer**, **icke-const-versionen**, **komma-separerad**, **parameternamn**, **funktionsnamn**, **sloten**, **const-referens**, **Traits-typ**, **returvärden** och **anroparen**.
 - Översatta metavariabler i syntaxexempel: `<undantag>`, `<identifierare>`, `<parameternamn>` och `<funktionsnamn>`. Källans makro-/alternativnamn och kodidentiferare bevaras: `_WRAP_METHOD`, `slot_name`, `slot_callback`, `construct_params`, `GError**` och övriga API-/filnamn.
 - Övriga flaggningar gäller DocBook-element och attribut, kodexempel, makron, klasser, API-namn, filnamn, versioner, engelska kodfragment eller delar av bindestreckssammansättningar.
+
+
+## Batch 069
+
+- **API- och makroidentifierare:** `_WRAP_METHOD_DOCS_ONLY`, `_IGNORE`, `_IGNORE_SIGNAL`, `_IGNORE_PROPERTY`, `_WRAP_SIGNAL`, `_WRAP_PROPERTY`, `_WRAP_VFUNC`, `voidreturn`, `no_default_handler`, `custom_default_handler`, `custom_c_callback`, `exception_handler`, `detail_name`, `two_signal_methods`, `refreturn_ctype`, `keep_return`, `custom_vfunc`, `custom_vfunc_callback`, `gmmproc`, `GError**`, `GObject`, `Glib::ustring`, `G_SIGNAL_DETAILED`, `signal_clicked()`, `on_something()`, `reference()`, klass-/funktionsnamn och kodexempel.
+- **Översatta metavariabler i funktionssyntax:** `C-funktionsnamn`, `C-signalnamn`, `C-egenskapsnamn`, `C++-signatur för signalhanterare`, `C-signalnamn`, `C-egenskapsnamn`, `C++-typ`, `C++-metodsignatur`. De är beskrivande argumentnamn, inte API-identifierare, och ska därför översättas. Lintvarningarna om skyddad `<function>`-text är avsiktliga.
+- **Tekniska/svenska ord:** `egenskaper för underordnade objekt`, `omsluta`, `returtypen`, `uppräkning`, `funktionspekare`, `proxyobjekt`, `undantagshanterare`, `återanropsfunktion`, `parametertyp`, `standardhanterare`, `överlagrad`, `virtuell`. Korrekt fackterminologi eller sammansättningar; inga stavfel hittades.
+- Full rålista: `batches/hunspell-findings-batch-069.txt` (99 förekomster, 65 unika).
