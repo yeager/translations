@@ -529,3 +529,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Documentation batch 017
 
 `documentation-batch-017.po` adds 8 strings on high-resolution movie rendering, supersampling, stretch modes, and viewport/window sizing. Project-setting labels were matched against the localized Godot Properties catalog, and the documentation cross-reference and code values were preserved. Validation: `l10n-lint --terminology` (no errors or warnings after restoring the cross-reference), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; only a reviewed Godot term/property inflection and names flagged), no three identical consecutive letters, and markup delimiters preserved. Uploaded the complete PO and verified all 8 targets through a second full download: 20,432/29,722 translated, 9,290 empty.
+
+## Documentation batch 018
+
+`documentation-batch-018.po` adds 22 strings on FFmpeg post-processing, file conversion, trimming, resizing and motion blur. Command flags, codec names, sample paths, numerals and cross-references were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining flags are codec/API names and technical compounds), no three identical consecutive letters, and markup delimiters preserved. Uploaded the complete PO and verified all 22 targets in a second full download: 20,454/29,722 translated, 9,268 empty.
