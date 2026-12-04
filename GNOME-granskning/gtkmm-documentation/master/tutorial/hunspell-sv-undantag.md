@@ -323,3 +323,25 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - **dereferering**: tekniskt substantiv till *dereferera*, verifierat i GNOME-TM och i programmeringssammanhang.
 - **konstruktorer**: korrekt plural av den redan dokumenterade termen *konstruktor*.
 - Identifierare, produktnamn och det kanoniska forumkategorinamnet filtrerades ur den naturliga svenska Hunspell-indatan.
+
+
+## Batch 061 — 2026-12-04
+
+- **återanropsfunktioner**: korrekt plural av GNOME-termen *återanropsfunktion*.
+- **funktorer**: etablerad svensk C++-term för callable objects.
+- **sloten**: bestämd form av libsigc++-termen *slot*; plural *slotar*.
+- Lintvarningen om versalisering av rubriken `Constness` är avsiktlig: den svenska rubriken *const-kvalificering* bevarar C++-nyckelordet `const` med gemener.
+
+
+## Batch 061 — 2026-12-04
+
+- **återanropsfunktioner**: korrekt plural av GNOME-termen *återanropsfunktion*.
+- **funktorer**: etablerad svensk C++-term för callable objects.
+- **sloten**: bestämd form av libsigc++-termen *slot*; plural *slotar*.
+- Lintvarningen för versalisering av rubriken `Constness` är avsiktlig: *const-kvalificering* bevarar C++-nyckelordet `const` med gemener.
+
+## Batch 062 — 2026-12-04
+
+- **användarindata**, **bubblingsfasen**, **fångstfasen**: korrekta svenska former för user input, bubble phase och capture phase.
+- `GTK`, `GTK-dokumentationen`, `GTK-återanrop`, `Glib::ustring`, `Gtk::Button`, `Gtk::EventController`, `Gtk::EventControllerKey`, `Gtk::GestureClick`, `GtkButton`, `gdb`, `glibmm`, `gtkmm`, `sigc::bind`, `gpointer`: produktnamn, API-namn, bibliotek eller kodidentifierare.
+- Hunspell delade bindestrecksformer som **GTK-programmering**, **gdb-session** och **C++-undantag**; de är korrekta sammansättningar.

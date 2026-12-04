@@ -1257,6 +1257,10 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | multiple-item container | behållare med flera widgetar | Behållare som kan innehålla flera underordnade widgetar. |
 | container widget | behållarwidget | Widget som rymmer andra widgetar. |
 | signal handler | signalhanterare | Funktion som tar emot en signal. |
+| constness (C++) | const-kvalificering | Rubrikterm; behåll nyckelordet `const` med gemener. |
+| functor (C++) | funktor | Anropsbart C++-objekt som fungerar som en funktion. |
+| lambda expression | lambdauttryck | Befintlig gtkmm-term; skrivs ihop. |
+| sigc::slot (concept) | slot; plural slotar | Anropsbart objekt i libsigc++; API-klassen `sigc::slot` bevaras i kod. |
 | event-driven | händelsestyrd | Om programmodell som reagerar på händelser. |
 | text box | textruta | Textinmatningsfält. |
 | event loop | händelseloop | Huvudloopen som hanterar programhändelser. |
@@ -1388,3 +1392,14 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | tab / Tab | tabb | Använd *tabb* för tangent-/indragstecknet; använd *flik* för en flik i gränssnittet. |
 | overview map | översiktskarta | Kartan visar en miniatyröversikt av dokumentet. |
 | Whether (boolean setting description) | om | Skriv hellre *om … ska …* än det formella *huruvida* i inställningsbeskrivningar. |
+
+## Händelser och signaler i gtkmm
+
+| Engelska | Svenska | Kommentar |
+|---|---|---|
+| event signal | händelsesignal | Signal som avges som följd av en användarhändelse. |
+| event controller | händelsestyrenhet | Gtk::EventController och dess underklasser. |
+| capture phase | fångstfas | Fas då händelsestyrenheter fårnga händelsen före spridningen vidare. |
+| bubble phase | bubblingsfas | Fas då händelsen sprids från widgeten upp genom dess föräldrar. |
+| signal handler sequence | signalhanterarnas anropsordning | Ordningen signalhanterare anropas i. |
+| throw an exception | kasta ett undantag | C++-terminologi. |
