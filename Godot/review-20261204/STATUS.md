@@ -974,3 +974,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 stencil comparisons and Basis matrix descriptions; verified all targets in a fresh whole-file PO. Live status is 14,045/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added reviewed matrix and transform terms to the Godot glossary.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and a known BBCode parser warning on five links in the Basis entry. Every destination is preserved exactly. `svlang skrivregler` passes; Hunspell-sv reports proper names and math terms.
+
+
+## Class-reference batch 157
+
+Uploaded eight Basis constructors, determinant and inverse descriptions, and a 2.5D demo title. Verified all targets in a fresh whole-file PO. Live status is 14,053/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `kvaternion`, `determinant`, `inverterbar matris`, and `Euler-vinkel` to the Godot glossary.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and two known URL parser warnings; both destinations are preserved exactly. `svlang skrivregler` passes; Hunspell-sv only signals proper technical names.

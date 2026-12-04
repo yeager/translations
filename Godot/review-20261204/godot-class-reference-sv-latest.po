@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 21:15+0200\n"
+"POT-Creation-Date: 2026-12-04 21:17+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -31774,7 +31774,7 @@ msgstr "Matristransformation, demoprojekt"
 #: doc/classes/Transform3D.xml
 #, bbcode-text
 msgid "2.5D Game Demo"
-msgstr ""
+msgstr "2,5D-speldemo"
 
 #: doc/classes/Basis.xml
 #, bbcode-text
@@ -31783,6 +31783,9 @@ msgid ""
 "[b]Note:[/b] In C#, this constructs a [Basis] with all of its components set "
 "to [constant Vector3.ZERO]."
 msgstr ""
+"Skapar en [Basis] som är identisk med [constant IDENTITY].\n"
+"[b]Obs:[/b] I C# skapas en [Basis] där alla komponenter är inställda på "
+"[constant Vector3.ZERO]."
 
 #: doc/classes/Basis.xml
 #, bbcode-text
@@ -31799,6 +31802,12 @@ msgid ""
 "IDENTITY] basis. With more than one angle consider using [method "
 "from_euler], instead."
 msgstr ""
+"Skapar en [Basis] som bara representerar rotation. Den roteras runt [param "
+"axis] med den angivna vinkeln [param angle] i radianer. Axeln måste vara en "
+"normaliserad vektor.\n"
+"[b]Obs:[/b] Det motsvarar att använda [method rotated] på basen [constant "
+"IDENTITY]. Om flera vinklar ska användas bör du i stället använda [method "
+"from_euler]."
 
 #: doc/classes/Basis.xml
 #, bbcode-text
@@ -31808,6 +31817,11 @@ msgid ""
 "[b]Note:[/b] Quaternions [i]only[/i] store rotation, not scale. Because of "
 "this, conversions from [Basis] to [Quaternion] cannot always be reversed."
 msgstr ""
+"Skapar en [Basis] som bara representerar rotation från den angivna "
+"[Quaternion].\n"
+"[b]Obs:[/b] Kvaternioner lagrar [i]bara[/i] rotation, inte skala. Därför går "
+"det inte alltid att återställa en [Basis] efter konvertering till en "
+"[Quaternion]."
 
 #: doc/classes/Basis.xml
 #, bbcode-text
@@ -31815,6 +31829,7 @@ msgid ""
 "Constructs a [Basis] from 3 axis vectors. These are the columns of the basis "
 "matrix."
 msgstr ""
+"Skapar en [Basis] från tre axelvektorer. De utgör basmatrisens kolumner."
 
 #: doc/classes/Basis.xml
 #, bbcode-text
@@ -31829,6 +31844,14 @@ msgid ""
 "[b]Note:[/b] If the basis's scale is the same for every axis, its "
 "determinant is always that scale by the power of 3."
 msgstr ""
+"Returnerar [url=https://en.wikipedia.org/wiki/Determinant]determinanten[/"
+"url] för basens matris. Inom avancerad matematik kan talet användas för att "
+"avgöra några egenskaper:\n"
+"- Om determinanten är exakt [code]0.0[/code] är basen inte inverterbar (se "
+"[method inverse]).\n"
+"- Om determinanten är negativ representerar basen en negativ skala.\n"
+"[b]Obs:[/b] Om basens skala är densamma längs alla axlar är determinanten "
+"alltid skalan upphöjd till tre."
 
 #: doc/classes/Basis.xml
 #, bbcode-text
@@ -31926,6 +31949,10 @@ msgid ""
 "intuitive. For user interfaces, consider using the [method get_euler] "
 "method, which returns Euler angles."
 msgstr ""
+"Returnerar basens rotation som en [Quaternion].\n"
+"[b]Obs:[/b] Kvaternioner passar bättre för 3D-matematik, men är mindre "
+"intuitiva. I användargränssnitt bör du överväga metoden [method get_euler], "
+"som returnerar Euler-vinklar."
 
 #: doc/classes/Basis.xml
 #, bbcode-text
@@ -31969,6 +31996,8 @@ msgid ""
 "Returns the [url=https://en.wikipedia.org/wiki/Invertible_matrix]inverse of "
 "this basis's matrix[/url]."
 msgstr ""
+"Returnerar [url=https://en.wikipedia.org/wiki/Invertible_matrix]inversen "
+"till basens matris[/url]."
 
 #: doc/classes/Basis.xml
 #, bbcode-text

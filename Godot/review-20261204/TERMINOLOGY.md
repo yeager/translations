@@ -101,3 +101,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | orthonormal | ortonormal | Both orthogonal and normalized. |
 | conformal basis | konform bas | Orthogonal basis with equal-length axes. |
 | column-major / row-major | kolumnvis / radvis ordning | Matrix storage/display ordering. |
+| quaternion | kvaternion | Godot 3D rotation type; retain API class `Quaternion`. |
+| determinant | determinant | Matrix property used to test invertibility and scale. |
+| invertible matrix | inverterbar matris | Matrix with a defined inverse. |
+| Euler angle | Euler-vinkel | Rotation angle around an axis; retain API type and member names. |
