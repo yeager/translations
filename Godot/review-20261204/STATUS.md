@@ -1002,3 +1002,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 Basis transpose, axis, identity, flip and vector-transform descriptions, preserving code examples verbatim. Verified all targets in a fresh complete PO. Live status is 14,081/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API identifiers removed) signals only math and code terms.
+
+
+## Class-reference batch 161
+
+Uploaded 12 Basis arithmetic, Image and DrawableTexture descriptions; verified all targets in a fresh whole-file PO. Live status is 14,093/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added terms for bitmaps, image transfer and 2D skeleton joints.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API identifiers removed) signals only API code fragments.

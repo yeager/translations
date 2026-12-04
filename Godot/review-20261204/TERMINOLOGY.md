@@ -109,3 +109,6 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | inspector panel | egenskapspanel | Godot editor panel that displays and edits object properties. |
 | spherical-linear interpolation (slerp) | sfärisk linjär interpolering | Interpolation between rotations on a sphere. |
 | colinear vectors | kollineära vektorer | Vectors that lie on the same line. |
+| bitmap | bitmapp | Binary image representation used by the Image API. |
+| blit / blit call | bildöverföring / bildöverföringsanrop | Copying image data between drawable textures. |
+| joint (2D skeleton) | led | Node that connects a 2D skeleton to other nodes. |
