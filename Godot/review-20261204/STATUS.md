@@ -1452,3 +1452,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 18 display feature flags and mouse behavior descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,122/24,695 translated, 9,573 empty entries, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; platform lists and API identifiers were preserved.
+
+
+## Class-reference batch 225
+
+Uploaded 9 screen identifier and orientation entries as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,131/24,695 translated, 9,564 empty entries, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; API names and constants were preserved.
