@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:12+0200\n"
+"POT-Creation-Date: 2026-12-04 23:14+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -52135,6 +52135,16 @@ msgid ""
 "this flag set will be given priority in stretching. If multiple nodes have "
 "this flag set, their relative stretch ratios will still be respected."
 msgstr ""
+"Anropar den överordnade [Container]-noden att använda [member "
+"custom_maximum_size] när minsta storlek beräknas. Använd tillsammans med "
+"[member size_flags_horizontal] och [member size_flags_vertical].\n"
+"[b]Obs:[/b] Om den här flaggan anges betyder det inte nödvändigtvis att "
+"noden ändras till sin största storlek. Den överordnade behållaren kanske "
+"inte har tillräckligt med utrymme.\n"
+"[b]Obs:[/b] Om noden är underordnad en [Container] som använder [member "
+"size_flags_stretch_ratio] för layouten får noder med den här flaggan "
+"företräde vid utsträckning. Om flera noder har flaggan respekteras "
+"fortfarande deras relativa utsträckningskvoter."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -52146,6 +52156,11 @@ msgid ""
 "further to other controls. This also results in blocking signals in other "
 "controls."
 msgstr ""
+"Kontrollen tar emot musrörelse- och musklickshändelser via [method "
+"_gui_input]. Den tar även emot signalerna [signal mouse_entered] och [signal "
+"mouse_exited]. Händelserna markeras automatiskt som hanterade och skickas "
+"inte vidare till andra kontroller. Det innebär också att signaler inte "
+"skickas ut för andra kontroller."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -52161,6 +52176,16 @@ msgid ""
 "control handled it, the event will be passed to [method "
 "Node._shortcut_input] for further processing."
 msgstr ""
+"Kontrollen tar emot musrörelse- och musklickshändelser via [method "
+"_gui_input]. Den tar även emot signalerna [signal mouse_entered] och [signal "
+"mouse_exited].\n"
+"Om kontrollen inte hanterar händelsen skickas den vidare uppåt till den "
+"överordnade kontrollen, om en sådan finns. Händelsen fortsätter uppåt i "
+"nodhierarkin tills den når en nod som inte är en [CanvasItem], en kontroll "
+"med [constant MOUSE_FILTER_STOP] eller en [CanvasItem] med aktiverad [member "
+"CanvasItem.top_level]. Då kan signaler skickas ut för alla kontroller som "
+"händelsen passerar. Om ingen kontroll hanterar händelsen skickas den vidare "
+"till [method Node._shortcut_input] för fortsatt behandling."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -52176,6 +52201,16 @@ msgid ""
 "[signal mouse_exited], changing the [member mouse_filter] to [constant "
 "MOUSE_FILTER_IGNORE] will cause [signal mouse_exited] to be emitted."
 msgstr ""
+"Kontrollen tar inte emot musrörelse- eller musklickshändelser via [method "
+"_gui_input]. Den tar inte heller emot signalerna [signal mouse_entered] och "
+"[signal mouse_exited]. Detta hindrar inte andra kontroller från att ta emot "
+"händelserna eller skicka ut signalerna. Ignorerade händelser markeras inte "
+"automatiskt som hanterade. Om ett underordnat element har [constant "
+"MOUSE_FILTER_PASS] och en händelse skickas vidare till den här kontrollen "
+"fortsätter den uppåt till den överordnade kontrollen.\n"
+"[b]Obs:[/b] Om kontrollen har tagit emot [signal mouse_entered] men inte "
+"[signal mouse_exited] skickas [signal mouse_exited] när [member "
+"mouse_filter] ändras till [constant MOUSE_FILTER_IGNORE]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -52183,6 +52218,8 @@ msgid ""
 "The control will grow/shrink to the left or top if its size is changed to be "
 "larger/smaller than its current size on the respective axis."
 msgstr ""
+"Kontrollen växer eller krymper åt vänster eller uppåt när storleken ändras "
+"och blir större eller mindre längs den aktuella axeln."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -52190,6 +52227,8 @@ msgid ""
 "The control will grow/shrink to the right or bottom if its size is changed "
 "to be larger/smaller than its current size on the respective axis."
 msgstr ""
+"Kontrollen växer eller krymper åt höger eller nedåt när storleken ändras och "
+"blir större eller mindre längs den aktuella axeln."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -52197,6 +52236,8 @@ msgid ""
 "The control will grow/shrink in both directions equally if its size is "
 "changed to be larger/smaller than its current size."
 msgstr ""
+"Kontrollen växer eller krymper lika mycket i båda riktningarna när storleken "
+"ändras och blir större eller mindre."
 
 #: doc/classes/Control.xml
 #, bbcode-text

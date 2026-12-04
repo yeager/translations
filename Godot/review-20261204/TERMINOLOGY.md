@@ -210,3 +210,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | reverse order | omvänd ordning | Order in which a notification is dispatched. |
 | touch scrolling | pekrullning | Scrolling a ScrollContainer by dragging its content on a touch screen. |
 | layout direction | layoutriktning | Left-to-right or right-to-left UI and text direction. |
+
+| size flag stretch ratio | storleksflaggans utsträckningskvot | Relative weight used when a Container distributes extra space. |
+| mouse filter | musfilter | Control setting that determines how mouse events are handled and propagated. |
+| mouse event propagation | vidarebefordran av mushändelser | Bubbling of an input event through parent Controls. |
+| expand direction | tillväxtriktning | Direction in which a Control grows or shrinks when resized. |
