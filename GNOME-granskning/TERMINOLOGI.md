@@ -156,6 +156,32 @@ listan är stöd, inte en ursäkt för mekanisk ersättning.
 | tone reproduction curve | tonåtergivningskurva | |
 | colorimeter | kolorimeter | |
 
+## GEGL och rastereffekter
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| distortion (image processing) | förvrängning | Föredras framför *distorsion* i GEGL:s effektbeskrivningar. |
+| barrel distortion | tunnformig förvrängning | Fotografisk term för tunnformig objektivförvrängning. |
+| pincushion distortion | kuddformig förvrängning | Fotografisk term för kuddformig objektivförvrängning. |
+| Lens Distortion | linsförvrängning | GEGL/GIMP-filter. |
+| Lens Flare | linsöverstrålning | Etablerad svensk term i GNOME/GIMP-materialet. |
+| tile (Mosaic effect) | platta | En mosaikform; skilj från *bricka* för GEGL/GIMP:s interna bilddata. |
+| Tile neatness | plattornas regelbundenhet | Reglerar avvikelsen från plattornas ideala form. |
+| tileable output | utdata som kan upprepas sömlöst | En textur som kan upprepas utan synlig skarv. |
+| supersampling | översampling | Tar flera sampel per bildpunkt; följer svensk GIMP-terminologi. |
+| sample (per-pixel rendering) | sampel | Enskilt värde som tas längs en axel per bildpunkt. |
+| aux pad | aux-ingång | Bevara `aux`, som är GEGL-portens identifierare; översätt *pad* med *ingång*. |
+| Noise Slur | brusutsmetning | GEGL-effekt som slumpmässigt förskjuter bildpunkter nedåt. |
+| Solid Noise (GIMP UI) | enfärgat brus | Behåll den etablerade svenska GIMP-etiketten. |
+| apparent depth (rendered effect) | skenbart djup | Upplevt djup i den renderade bildstrukturen. |
+| Wrap around (tile-paper effect) | fortsätt från motsatt kant | Delplattor som går utanför bildytan fortsätter från den motsatta kanten. |
+| fractional tile type | hantering av delplattor | Anger vad som ska göras med plattor som bara delvis täcker bildytan. |
+| value propagation | värdespridning | GEGL-effekten sprider pixelvärden till närliggande bildpunkter. |
+| propagate (pixel value) | sprida | Föredras framför *propagera* i användartexter för den här effekten. |
+| Shadows-Highlights | skuggor–högdagrar | Följ GIMP-TM; använd tankstreck och gemen efter första ledet. |
+| staggered (RGB pattern) | förskjutet mönster | Ett mönster med förskjutna bildpunkter/rader. |
+| renderer | renderare | Använd *renderare* för GEGL-komponenten som genererar en bild. |
+
 ## GIMP och GIMP Help
 
 Använd dessa termer konsekvent i GIMP:s gränssnitt och användarhandbok.
