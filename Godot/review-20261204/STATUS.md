@@ -601,3 +601,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Class Reference batch 094
 
 `class-reference-batch-094.po` adds 3 descriptions for host/preferred locales and memory information. Locale structure tokens, API references, values and markup were preserved. Validation: `l10n-lint --terminology` (no errors; URL warnings are unchanged Wikipedia BBCode links; one false-friend warning was reviewed and the target correctly says “faktiska mängden”), `svlang skrivregler` (no findings), Hunspell-sv (reviewed API/locale/memory terms), no three identical consecutive letters, and all code contents match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 3 targets. Weblate now reports 13,359 translated, 11,334 empty and 68 failing checks (two fuzzy entries are included in the 13,361 non-empty PO strings).
+
+## Class Reference batch 095
+
+`class-reference-batch-095.po` adds 2 command-line argument descriptions. Embedded GDScript and C# examples are byte-for-byte unchanged; options and API references were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (only reviewed command-line terms flagged), no three identical consecutive letters, and all code blocks match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified both targets. Weblate now reports 13,361 translated, 11,332 empty and 68 failing checks (two fuzzy entries are included in the 13,363 non-empty PO strings).
