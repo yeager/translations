@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkmm-documentation master\n"
 "POT-Creation-Date: 2026-12-01 12:42+0000\n"
-"PO-Revision-Date: 2026-12-04 05:14+0100\n"
+"PO-Revision-Date: 2026-12-04 06:14+0100\n"
 "Last-Translator: Daniel Nylander <gnome@danielnylander.se>\n"
 "Language-Team: Swedish <Swedish>\n"
 "Language: sv\n"
@@ -23276,21 +23276,23 @@ msgid ""
 "Do not generate a C callback function for the vfunc. Use this when you must "
 "generate the callback function by hand."
 msgstr ""
+"Generera ingen C-återanropsfunktion för den virtuella funktionen. Använd "
+"detta när du måste skriva återanropsfunktionen för hand."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10974
 msgid "return_value &lt;value&gt;"
-msgstr ""
+msgstr "return_value &lt;värde&gt;"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:10976
 msgid "Defines a non-default return value."
-msgstr ""
+msgstr "Anger ett icke-standardiserat returvärde."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10980
 msgid "err_return_value &lt;value&gt;"
-msgstr ""
+msgstr "err_return_value &lt;värde&gt;"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:10982
@@ -23301,6 +23303,11 @@ msgid ""
 "return_value is specified, but err_return_value is not, then return_value is"
 " used also when an exception is propagated."
 msgstr ""
+"Anger ett icke-standardiserat returvärde som endast används om funktionen "
+"<phrase role=\"nowrap\">C++</phrase> <function>something_vfunc()</function> "
+"kastar ett undantag som förs vidare till C-återanropsfunktionen. Om "
+"return_value anges utan err_return_value används return_value även när ett "
+"undantag förs vidare."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10999
@@ -23313,11 +23320,18 @@ msgid ""
 "arguments <parameter>refreturn</parameter> or "
 "<parameter>refreturn_ctype</parameter> is required."
 msgstr ""
+"En regel som kan ha undantag: Om den virtuella C-funktionen returnerar en "
+"pekare till ett objekt som härleds från <classname>GObject</classname>, det "
+"vill säga ett objekt med referensräkning, ska den virtuella <phrase "
+"role=\"nowrap\">C++</phrase>-funktionen returnera ett objekt av typen "
+"<classname>Glib::RefPtr&lt;&gt;</classname>. Ett av de extra argumenten "
+"<parameter>refreturn</parameter> eller "
+"<parameter>refreturn_ctype</parameter> krävs."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:11010
 msgid "Other macros"
-msgstr ""
+msgstr "Andra makron"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:11013
@@ -23327,17 +23341,17 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:11015
 msgid "This macro generates initialization code for the interface."
-msgstr ""
+msgstr "Det här makrot genererar initieringskod för gränssnittet."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11016
 msgid "<function>_IMPLEMENTS_INTERFACE(C++ interface name)</function>"
-msgstr ""
+msgstr "<function>_IMPLEMENTS_INTERFACE(C++-gränssnittsnamn)</function>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11017
 msgid "For instance, from <filename>grid.hg</filename>:"
-msgstr ""
+msgstr "Till exempel från <filename>grid.hg</filename>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11018
@@ -23350,7 +23364,7 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:11020
 msgid "There is one optional extra argument: <_:variablelist-1/>"
-msgstr ""
+msgstr "Det finns ytterligare ett valfritt argument: <_:variablelist-1/>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:11033
@@ -23364,11 +23378,16 @@ msgid ""
 " enum. You must specify the desired <phrase role=\"nowrap\">C++</phrase> "
 "name and the name of the underlying C enum."
 msgstr ""
+"Det här makrot genererar en <phrase "
+"role=\"nowrap\">C++</phrase>-uppräkningstyp som omsluter en "
+"C-uppräkningstyp. Du måste ange önskat <phrase "
+"role=\"nowrap\">C++</phrase>-namn och namnet på den underliggande "
+"C-uppräkningstypen."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11037
 msgid "For instance, from <filename>enums.hg</filename>:"
-msgstr ""
+msgstr "Till exempel från <filename>enums.hg</filename>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11038
@@ -23392,6 +23411,12 @@ msgid ""
 "for that function. You should also file a bug against the C API, because all"
 " enums should be registered as GTypes."
 msgstr ""
+"Använd det här alternativet om uppräkningstypen inte är en "
+"<classname>GType</classname>. Så är fallet när det inte finns någon "
+"<function>*_get_type()</function>-funktion för C-uppräkningstypen. "
+"Kontrollera dock att du inte bara behöver ta med ytterligare en headerfil "
+"för funktionen. Du bör också rapportera ett fel i C-API:t, eftersom alla "
+"uppräkningar ska registreras som GTypes."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:11050
@@ -23400,11 +23425,14 @@ msgid ""
 "in _WRAP_PROPERTY. It would cause a runtime error, when the generated "
 "<methodname>property_*()</methodname> method is called."
 msgstr ""
+"Om du anger <literal>NO_GTYPE</literal> ska du inte använda den "
+"uppräkningstypen som typ i _WRAP_PROPERTY. Det skulle orsaka ett körningsfel"
+" när den genererade metoden <methodname>property_*()</methodname> anropas."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:11053
 msgid "For example, from <filename>icontheme.hg</filename>:"
-msgstr ""
+msgstr "Till exempel från <filename>icontheme.hg</filename>:"
 
 #. (itstool) path: listitem/programlisting
 #: C/index-in.docbook:11054
@@ -23417,7 +23445,7 @@ msgstr ""
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:11059
 msgid "gtype_func &lt;function_name&gt;"
-msgstr ""
+msgstr "gtype_func &lt;funktionsnamn&gt;"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:11061
@@ -23426,11 +23454,14 @@ msgid ""
 " C enum. Use this parameter if <command>gmmproc</command> can't deduce the "
 "correct function name from the name of the C enum type."
 msgstr ""
+"Anger namnet på funktionen <function>*_get_type()</function> för "
+"C-uppräkningstypen. Använd den här parametern om <command>gmmproc</command> "
+"inte kan härleda rätt funktionsnamn från namnet på C-uppräkningstypen."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:11064
 msgid "For example, from <filename>dbusproxy.hg</filename> in glibmm:"
-msgstr ""
+msgstr "Till exempel från <filename>dbusproxy.hg</filename> i glibmm:"
 
 #. (itstool) path: listitem/programlisting
 #: C/index-in.docbook:11065
@@ -23452,11 +23483,15 @@ msgid ""
 "class. Such an enum is scoped like an enum class, but unlike an enum class, "
 "it can be implicitly converted to <type>int</type>."
 msgstr ""
+"”Konverterbar till int.” Genererar en vanlig uppräkningstyp (inte en enum "
+"class) i en klass. En sådan uppräkningstyp har samma räckvidd som en enum "
+"class, men kan till skillnad från en sådan konverteras implicit till "
+"<type>int</type>."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:11075
 msgid "For example, from <filename>dialog.hg</filename>:"
-msgstr ""
+msgstr "Till exempel från <filename>dialog.hg</filename>:"
 
 #. (itstool) path: listitem/programlisting
 #: C/index-in.docbook:11076
@@ -23469,7 +23504,7 @@ msgstr ""
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:11081
 msgid "s#&lt;from&gt;#&lt;to&gt;#"
-msgstr ""
+msgstr "s#&lt;från&gt;#&lt;till&gt;#"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:11083
@@ -23477,11 +23512,13 @@ msgid ""
 "Substitutes (part of) the name of one or more enum constants. You can add "
 "any number of substitutions."
 msgstr ""
+"Ersätter (en del av) namnet på en eller flera uppräkningskonstanter. Du kan "
+"lägga till valfritt antal ersättningar."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:11085
 msgid "For example, from <filename>toplevel.hg</filename>:"
-msgstr ""
+msgstr "Till exempel från <filename>toplevel.hg</filename>:"
 
 #. (itstool) path: listitem/programlisting
 #: C/index-in.docbook:11086
@@ -23496,7 +23533,7 @@ msgstr ""
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:11093
 msgid "decl_prefix &lt;declaration_prefix&gt;"
-msgstr ""
+msgstr "decl_prefix &lt;deklarationsprefix&gt;"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:11095
@@ -23506,6 +23543,10 @@ msgid ""
 "<literal>__declspec(dllimport)</literal> when building with MSVC on Windows,"
 " defined as an empty string otherwise."
 msgstr ""
+"Används vanligtvis för ett C-förprocessormakro som definieras som "
+"<literal>__declspec(dllexport)</literal> eller "
+"<literal>__declspec(dllimport)</literal> vid byggen med MSVC i Windows. I "
+"andra fall definieras det som en tom sträng."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:11119
@@ -23525,6 +23566,15 @@ msgid ""
 "ignored because they make no difference when just generating the enum's "
 "documentation)."
 msgstr ""
+"Det här makrot genererar bara ett Doxygen-dokumentationsblock för "
+"uppräkningstypen. Det är användbart för uppräkningstyper som inte kan "
+"omslutas med <function>_WRAP_ENUM()</function> eftersom de har en komplex "
+"definition (kanske med C-makron), men där den genererade dokumentationen "
+"ändå behövs. Makrot använder samma syntax som "
+"<function>_WRAP_ENUM()</function> och hanterar även samma alternativ. "
+"NO_GTYPE, gtype_func &lt;funktionsnamn&gt; och CONV_TO_INT ignoreras "
+"eftersom de saknar betydelse när endast dokumentationen för uppräkningen "
+"genereras."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:11133
@@ -23540,6 +23590,12 @@ msgid ""
 "desired <phrase role=\"nowrap\">C++</phrase> name, the name of the "
 "corresponding C enum, and the prefix for the C enum values."
 msgstr ""
+"Det här makrot genererar en <phrase "
+"role=\"nowrap\">C++</phrase>-undantagsklass som härleds från "
+"<classname>Glib::Error</classname>, med en <type>Code</type>-uppräkningstyp "
+"och en metod <methodname>code()</methodname>. Du måste ange önskat <phrase "
+"role=\"nowrap\">C++</phrase>-namn, namnet på motsvarande C-uppräkningstyp "
+"och prefixet för C-uppräkningstypens värden."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11138
@@ -23547,11 +23603,13 @@ msgid ""
 "This exception can then be thrown by methods which are generated from "
 "_WRAP_METHOD() with the errthrow option."
 msgstr ""
+"Undantaget kan sedan kastas av metoder som genereras med _WRAP_METHOD() och "
+"alternativet errthrow."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11140
 msgid "For instance, from <filename>pixbuf.hg</filename>:"
-msgstr ""
+msgstr "Till exempel från <filename>pixbuf.hg</filename>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11141
@@ -23568,6 +23626,9 @@ msgid ""
 "CONV_TO_INT is ignored because all exception class enums are plain enums "
 "within a class)."
 msgstr ""
+"_WRAP_GERROR() godtar samma valfria argument som _WRAP_ENUM(). CONV_TO_INT "
+"ignoreras eftersom uppräkningstyperna i undantagsklasser är vanliga "
+"uppräkningstyper i en klass."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:11149
@@ -23581,21 +23642,24 @@ msgid ""
 "provides direct access to its data members, to create getters and setters "
 "for the data members."
 msgstr ""
+"Använd dessa makron när du omsluter en enkel struktur eller boxad typ som "
+"ger direkt åtkomst till sina datamedlemmar. Då skapas hämtnings- och "
+"tilldelningsmetoder för datamedlemmarna."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11154
 msgid "<function>_MEMBER_GET(C++ name, C name, C++ type, C type)</function>"
-msgstr ""
+msgstr "<function>_MEMBER_GET(C++-namn, C-namn, C++-typ, C-typ)</function>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11155
 msgid "<function>_MEMBER_SET(C++ name, C name, C++ type, C type)</function>"
-msgstr ""
+msgstr "<function>_MEMBER_SET(C++-namn, C-namn, C++-typ, C-typ)</function>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:11156
 msgid "For example, in <filename>rectangle.hg</filename>:"
-msgstr ""
+msgstr "Till exempel i <filename>rectangle.hg</filename>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:11159

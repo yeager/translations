@@ -395,3 +395,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - **Översatta metavariabler i funktionssyntax:** `C-funktionsnamn`, `C-signalnamn`, `C-egenskapsnamn`, `C++-signatur för signalhanterare`, `C-signalnamn`, `C-egenskapsnamn`, `C++-typ`, `C++-metodsignatur`. De är beskrivande argumentnamn, inte API-identifierare, och ska därför översättas. Lintvarningarna om skyddad `<function>`-text är avsiktliga.
 - **Tekniska/svenska ord:** `egenskaper för underordnade objekt`, `omsluta`, `returtypen`, `uppräkning`, `funktionspekare`, `proxyobjekt`, `undantagshanterare`, `återanropsfunktion`, `parametertyp`, `standardhanterare`, `överlagrad`, `virtuell`. Korrekt fackterminologi eller sammansättningar; inga stavfel hittades.
 - Full rålista: `batches/hunspell-findings-batch-069.txt` (99 förekomster, 65 unika).
+
+
+## Batch 070
+
+- **GTK/gtkmm-API och C/C++-makron:** `_IMPLEMENTS_INTERFACE`, `_WRAP_ENUM`, `_WRAP_ENUM_DOCS_ONLY`, `_WRAP_GERROR`, `_MEMBER_GET`, `_MEMBER_SET`, `_WRAP_METHOD`, `GObject`, `GType`/`GTypes`, `Glib::Error`, `Glib::RefPtr`, `gmmproc`, `NO_GTYPE`, `CONV_TO_INT`, `MSVC`, `decl_prefix`, `gtype_func`, `return_value`, `err_return_value`, `refreturn`, `something_vfunc()`, `*_get_type()`, `property_*()`, samt typ-/klassnamn som `enum`, `class`, `Code`, `int`, `type`, `ctype`. Dessa förekommer som API, makroargument, kod eller tekniska termer och lämnas enligt källsyntaxen.
+- **Filnamn och kodfragment:** `dbusproxy.hg`, `enums.hg`, `dialog.hg`, `icontheme.hg`, `pixbuf.hg`, `rectangle.hg`, `toplevel.hg`, `grid.hg`, `dllexport`, `dllimport`, `declspec`, `func`, `err`, `vfunc`, `something`, `return`, `value`, `property`.
+- **Svenska termer och sammansättningar:** `C-förprocessormakro`, `C-återanropsfunktion`, `initieringskod`, `headerfil`, `hämtnings-` och suffix som `-funktion`, `-gränssnittsnamn`, `-namn`, `-typ`, `-undantagsklass`, `-uppräkningstyp`. De är korrekta sammansättningar eller ordlistefragment från bindestrecksformer.
+- Full rålista: `batches/hunspell-findings-batch-070.txt` (89 förekomster, 61 unika).
