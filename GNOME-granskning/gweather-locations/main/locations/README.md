@@ -4,7 +4,7 @@
 - **Senaste POT:** hämtad 2026-12-04; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-04 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 560/4 927 poster granskade; 4 367 återstår. 37 tidigare källidentiska mål lokaliserades och 44 befintliga svenska texter rättades (81 unika PO-ändringar).
+- **Radgranskning:** 640/4 927 poster granskade; 4 287 återstår. 37 tidigare källidentiska mål lokaliserades och 46 befintliga svenska texter rättades (83 unika PO-ändringar).
 - **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-04.tsv), [TM-träffar](tm-match-batch-001-080.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
@@ -27,7 +27,7 @@ Fem lands-/regionsnamn översattes till etablerade svenska exonymer: British Ind
 
 ## Lägesrapport
 
-Katalogen är fortfarande under granskning. Raderna 1–560 har radgranskats; nästa batch fortsätter från rad 561. Den oförändrade tvetydiga källnyckeln `Armenia` måste lösas i upstream-källan för att båda användningarna ska få rätt måltext.
+Katalogen är fortfarande under granskning. Raderna 1–640 har radgranskats; nästa batch fortsätter från rad 641. Den oförändrade tvetydiga källnyckeln `Armenia` måste lösas i upstream-källan för att båda användningarna ska få rätt måltext.
 
 
 ## Granskad batch 081–160
@@ -56,7 +56,7 @@ Rättade namn och termer: `Palmer Station (Chile-tid)` → `Palmer-stationen (ch
 
 Namnen på Marquesasöarna, Sällskapsöarna, Gilbertöarna, Phoenixöarna och Linjeöarna kontrollerades mot [Utrikes namnbok, 12:e upplagan](https://www.government.se/contentassets/e9c19c4268894254bc5d7e9136065407/namnboken-12e-upplagan.pdf). Lord Howeön och Chathamöarna kontrollerades mot svenska världstidsnamn; Brasilianska delstatsnamn behöll sina accenter.
 
-Validering: `msgcmp --use-fuzzy` godkänd mot aktuell POT; 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar, 139 informationsnotiser i hela katalogen. Strukturell jämförelse gav 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade namn och ordled som listas i [undantagen](hunspell-undantag.md); inga vanliga stavfel hittades. TMX har 560 granskade GWeather-par och commit `440c4220` finns på `swedish-tm/main`; batch 481–560 lade till 80 projektposter och uppdaterade fem generiska TM-mål. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
+Validering: `msgcmp --use-fuzzy` godkänd mot aktuell POT; 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar, 139 informationsnotiser i hela katalogen. Strukturell jämförelse gav 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade namn och ordled som listas i [undantagen](hunspell-undantag.md); inga vanliga stavfel hittades. TMX har 640 granskade GWeather-par och commit `2ae937b2` finns på `swedish-tm/main`; batch 561–640 lade till 80 projektposter och uppdaterade ett generiskt TM-mål. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
 
 
 ### 321–400
@@ -80,3 +80,10 @@ Validering mot dagens POT: `msgcmp --use-fuzzy` godkänd; 4 927 nycklar matchar.
 80 indiska, mexikanska, ukrainska, brittiska och amerikanska regionnamn granskades mot POT-kommentarerna och upstream-källan; alla 80 hade exakta TM-källträffar och samtliga förslag kontrollerades manuellt. Fem befintliga översättningar rättades: `Michoacan` → `Michoacán` och `Yucatan` → `Yucatán` återställde accenter; `Kiev` → `Kyjiv`, `Kiev oblast` → `Kyjiv oblast` och `Odessa oblast` → `Odesa oblast` följer aktuella svenska rekommendationer för ukrainska namn från [Isof](https://www.isof.se/om-oss/pressrum/arkiv-pressmeddelanden/2026-09-21-isof-rekommenderar-kyjiv-i-stallet-for-kiev). Övriga regionala namn kontrollerades mot respektive lands lokala namn och källkommentarer.
 
 Validering: `msgcmp --use-fuzzy` godkänd mot POT hämtad 2026-12-05; 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Strukturell jämförelse: 0 fel i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV-flaggningar gäller ortnamn, etablerade translittereringar och främmande namnleder enligt [undantagslistan](hunspell-undantag.md). `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
+
+
+## Granskad batch 561–640
+
+80 amerikanska delstatsnamn och ortnamn i Afghanistan och Algeriet granskades mot aktuell POT och upstream-källan. Alla 80 hade TM-källträffar, som granskades manuellt. En tydlig felstavning rättades: `West Wirginia` → `West Virginia`. Utrikes namnbok anger att amerikanska namn normalt används på engelska, med etablerade exonymer som Kalifornien som undantag. Övriga delstatsnamn, exempelvis `District of Columbia`, behöll sina officiella namn. Ortstavningar som saknar en entydig svensk exonym lämnades oförändrade.
+
+Validering: `msgcmp --use-fuzzy` godkänd mot POT hämtad 2026-12-05; alla 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Strukturell jämförelse: inga avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar eller acceleratorer. Hunspell-SV-flaggningar gäller ortnamn och namnleder enligt [undantagslistan](hunspell-undantag.md). `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
