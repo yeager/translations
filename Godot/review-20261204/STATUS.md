@@ -521,3 +521,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Documentation batch 015
 
 `documentation-batch-015.po` adds 22 reviewed strings for offline movie rendering, its use cases, performance properties, Movie Maker mode, and its activation/status. Figure captions keep the source punctuation boundary; links, product names, inline code and emphasis are preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining flags are reviewed product/API names and Godot terms), no three identical consecutive letters, and markup delimiters preserved. Uploaded the complete PO and verified all 22 targets in a second full download: 20,420/29,722 translated, 9,302 empty.
+
+## Documentation batch 016
+
+`documentation-batch-016.po` adds 4 strings about Movie Maker output paths and scene metadata. The `movie_file` key, String type, root-node meaning, keyboard shortcuts and markup are preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; only Movie Maker and macOS names flagged), no three identical consecutive letters, and markup delimiters preserved. Uploaded the complete PO and verified all 4 targets through a second full download: 20,424/29,722 translated, 9,298 empty.
