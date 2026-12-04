@@ -1333,3 +1333,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 16 directory access descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,903/24,695 translated, 9,792 empty entries, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` found no errors, with three warnings from identifier spans and repeated BBCode `[code]` markup. `svlang skrivregler` reports no findings. Hunspell-sv candidates were reviewed. Code examples and platform/API names are preserved; all prose has no three-identical-letter runs.
+
+
+## Class-reference batch 208
+
+Uploaded 5 directory metadata descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,908/24,695 translated, 9,787 empty entries, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; platform names, API terms, and code values are preserved. No triple-letter runs occur in Swedish prose.
