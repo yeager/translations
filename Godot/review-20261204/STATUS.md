@@ -890,3 +890,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 volume, Doppler, and stereo-panning descriptions; verified all targets in a fresh whole-file PO. Live status is 13,901/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `panorering`, `Doppler-spårning`, and `azimutvinkel` to the Godot glossary.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and a known BBCode URL parser warning for the StereoPannerNode documentation link, whose destination is preserved exactly. `svlang skrivregler` passes; Hunspell-sv signals are technical names and terms.
+
+
+## Class-reference batch 145
+
+Uploaded 12 playlist and random-pitch descriptions, then verified every target in a fresh complete PO. Live status is 13,913/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API identifiers removed) reports only code identifiers and codec labels.
