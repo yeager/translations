@@ -1030,3 +1030,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no erro
 Uploaded 12 skeleton profile, bone-skin scale and twist modifier descriptions; verified all targets in a fresh whole-file PO. Live status is 14,129/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added terms for bone skin scaling and twist interpolation.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and a low-severity start-boundary notice where the source begins with text before `[BoneTwistDisperser3D]`; `svlang skrivregler` passes.
+
+
+## Class-reference batch 165
+
+Uploaded 12 settings for the bone-twist disperser; verified them in a fresh whole-file PO. Live status is 14,141/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API names removed) signals only reviewed skeleton terminology and boolean values.
