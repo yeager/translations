@@ -18,5 +18,5 @@
 
 ## Inskickningsstatus
 
-Ingen ändring har skickats till Damned Lies. Aktivitetssidan visar en varning om samtidig aktivitet för `main` och hänvisar till [main-aktiviteten](https://l10n.gnome.org/vertimus/4932/1332/112/). Den granskade gnome-51-filen är därför sparad lokalt och redo för senare hantering när grenvarningen är borta.
+Ingen ändring har skickats till Damned Lies. Livekontroll 2026-12-04 bekräftar 288 översatta, 0 fuzzy och 0 oöversatta strängar; gnome-51/po har inga aktuella åtgärder. Aktivitetssidan varnar samtidigt för pågående aktivitet för samma modul i `main` och anger att endast en gren ska ha aktivitet åt gången. Inskickningen ligger därför kvar i kön tills aktiviteten i `main` har avslutats. [Aktivitetssida för gnome-51](https://l10n.gnome.org/vertimus/gnome-text-editor/gnome-51/po/sv/) · [pågående main-aktivitet](https://l10n.gnome.org/vertimus/4932/1332/112/).
 - **GNOME-TM:** 283 unika översatta källmålpar lades till under `gnome:reviewed/gnome-text-editor/gnome-51/po` och verifierades i den uppdaterade TMX-filen. Tre identiska källtexter med samma översättning slogs ihop i TM; den katalogspecifika översättarkrediten undantogs. Resultat: [TM-uppdateringsrapport](tm-update-report.json).
