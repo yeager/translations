@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 20:33+0200\n"
+"POT-Creation-Date: 2026-12-04 20:35+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -25666,6 +25666,8 @@ msgstr "Ljudgenerator, demoprojekt"
 #, bbcode-text
 msgid "Override this method to return the bar beats of this stream."
 msgstr ""
+"Åsidosätt den här metoden så att den returnerar antalet slag per takt för "
+"ljudströmmen."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
@@ -25675,6 +25677,10 @@ msgid ""
 "Ideally, the returned value should be based off the stream's sample rate "
 "([member AudioStreamWAV.mix_rate], for example)."
 msgstr ""
+"Åsidosättbar metod. Bör returnera det totala antalet slag i ljudströmmen. "
+"Motorn använder värdet för att bestämma positionen för varje slag.\n"
+"Värdet bör helst baseras på ljudströmmens samplingsfrekvens, till exempel "
+"[member AudioStreamWAV.mix_rate]."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
@@ -25685,6 +25691,10 @@ msgid ""
 "Ideally, the returned value should be based off the stream's sample rate "
 "([member AudioStreamWAV.mix_rate], for example)."
 msgstr ""
+"Åsidosättbar metod. Bör returnera ljudströmmens tempo i slag per minut (BPM)"
+". Motorn använder värdet för att bestämma positionen för varje slag.\n"
+"Värdet bör helst baseras på ljudströmmens samplingsfrekvens, till exempel "
+"[member AudioStreamWAV.mix_rate]."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
@@ -25692,6 +25702,8 @@ msgid ""
 "Override this method to customize the returned value of [method get_length]. "
 "Should return the length of this audio stream, in seconds."
 msgstr ""
+"Åsidosätt den här metoden för att anpassa värdet som [method get_length] "
+"returnerar. Bör returnera ljudströmmens längd i sekunder."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
@@ -25701,6 +25713,10 @@ msgid ""
 "Object.get_property_list]). Additionally, the default value for this "
 "parameter must be added tho each dictionary in \"default_value\" field."
 msgstr ""
+"Returnerar ljudströmmens styrbara parametrar. Den här arrayen innehåller "
+"ordlistor med formatet för en egenskapsbeskrivning (se [method "
+"Object.get_property_list]). Lägg även till parameterns standardvärde i "
+"fältet \"default_value\" i varje ordlista."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
@@ -25712,6 +25728,7 @@ msgstr "Den här metoden används inte av motorn."
 msgid ""
 "Override this method to customize the name assigned to this audio stream."
 msgstr ""
+"Åsidosätt den här metoden för att anpassa namnet som tilldelas ljudströmmen."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
@@ -25722,12 +25739,19 @@ msgid ""
 "Commonly used tags include [code]title[/code], [code]artist[/code], "
 "[code]album[/code], [code]tracknumber[/code], and [code]date[/code]."
 msgstr ""
+"Åsidosätt den här metoden för att anpassa ljudströmmens taggar. Bör "
+"returnera en [Dictionary] med strängar, där taggen är nyckeln och innehållet "
+"är värdet.\n"
+"Vanliga taggar är [code]title[/code], [code]artist[/code], [code]album[/"
+"code], [code]tracknumber[/code] och [code]date[/code]."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
 msgid ""
 "Override this method to return [code]true[/code] if this stream has a loop."
 msgstr ""
+"Åsidosätt den här metoden. Returnera [code]true[/code] om ljudströmmen har "
+"en loop."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
@@ -25736,6 +25760,9 @@ msgid ""
 "instantiate_playback]. Should return a new [AudioStreamPlayback] created "
 "when the stream is played (such as by an [AudioStreamPlayer])."
 msgstr ""
+"Åsidosätt den här metoden för att anpassa värdet som [method "
+"instantiate_playback] returnerar. Bör returnera en ny [AudioStreamPlayback] "
+"som skapas när strömmen spelas upp, till exempel av en [AudioStreamPlayer]."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
@@ -25744,6 +25771,8 @@ msgid ""
 "is_monophonic]. Should return [code]true[/code] if this audio stream only "
 "supports one channel."
 msgstr ""
+"Åsidosätt den här metoden för att anpassa värdet som [method is_monophonic] "
+"returnerar. Returnera [code]true[/code] om ljudströmmen bara stöder en kanal."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
@@ -25751,11 +25780,13 @@ msgid ""
 "Returns if the current [AudioStream] can be used as a sample. Only static "
 "streams can be sampled."
 msgstr ""
+"Returnerar om den aktuella [AudioStream] kan användas som en ljudsampling. "
+"Endast statiska ljudströmmar kan samplas."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
 msgid "Generates an [AudioSample] based on the current stream."
-msgstr ""
+msgstr "Skapar ett [AudioSample] utifrån den aktuella strömmen."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text

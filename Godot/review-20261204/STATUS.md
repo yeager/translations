@@ -806,3 +806,10 @@ Validation: `svlang skrivregler` and Hunspell-sv (markup removed) report no issu
 Uploaded 12 audio-stream registration, playback, bus, microphone, and stream descriptions. Verified every target in a fresh complete PO. Live status is 13,769/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added reviewed terms for `ljudström`, `ljudsampling`, `ljuddrivrutin`, and `Dopplereffekt`.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass; Hunspell-sv (markup removed) only signals code identifiers, booleans, format names and flags. No repeated-letter runs occur in these translations.
+
+
+## Class-reference batch 133
+
+Uploaded 12 audio-stream beat, tempo, metadata, loop and playback method descriptions, and verified them in a fresh complete PO. Live status is 13,781/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv was checked with markup and code identifiers removed; signals remaining were API field names, format tags, booleans and BPM. No triple-letter runs occur in these translations.
