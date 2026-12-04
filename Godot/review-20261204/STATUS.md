@@ -1396,3 +1396,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 6 additional output and screen description entries as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,014/24,695 translated, 9,681 empty entries, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` reports no issues. `svlang skrivregler` flags only the preserved technical density identifier `xxxhdpi` in the code sample; Swedish prose has no three-identical-letter runs. Hunspell-sv candidates were reviewed, and the density code block was preserved exactly.
+
+
+## Class-reference batch 217
+
+Uploaded 6 screen capture and display metrics descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,020/24,695 translated, 9,675 empty entries, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; all code samples were preserved exactly. No three-identical-letter runs occur in Swedish prose.
