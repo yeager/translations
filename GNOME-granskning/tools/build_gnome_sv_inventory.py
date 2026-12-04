@@ -300,18 +300,8 @@ def review_links(
 
 
 def display_note(review: dict[str, str]) -> str:
-    """Keep contradictory historical upload claims out of the no-change row."""
-    note = review.get("note", "")
-    if review.get("status") == "Klar utan ändringar":
-        note = re.sub(
-            r"\s*Skickad till Damned Lies[^.]*\.",
-            "",
-            note,
-            flags=re.IGNORECASE,
-        ).strip()
-        if "Ingen GNOME-inskickning har gjorts." not in note:
-            note = f"{note} Ingen GNOME-inskickning har gjorts.".strip()
-    return note
+    """Show recorded review and submission facts without inferring an upload."""
+    return review.get("note", "")
 
 
 def review_change_count(review: dict[str, str] | None) -> int | None:
