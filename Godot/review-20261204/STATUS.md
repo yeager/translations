@@ -820,3 +820,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 11 audio-stream duration, playback, channel, and sample-rate descriptions. Verified every target in a fresh complete PO. Live status is 13,792/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and a known URL parser warning for the Nyquist–Shannon link; the link destination is unchanged. The two boundary-character notices are for entries beginning with `[AudioServer]`. `svlang skrivregler` and Hunspell-sv (markup and identifiers removed) pass.
+
+
+## Class-reference batch 135
+
+Translated the prose surrounding the GDScript and C# sine-wave generator example, preserving code verbatim. Uploaded and verified the new target in a fresh complete PO. Live status is 13,793/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass; Hunspell-sv (markup and code example removed) reports only class and language names.
