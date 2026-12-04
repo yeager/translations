@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 19:20+0200\n"
+"POT-Creation-Date: 2026-12-04 19:22+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -132118,7 +132118,7 @@ msgstr ""
 #: doc/classes/PackedVector4Array.xml
 #, bbcode-text
 msgid "A packed array of [Vector4]s."
-msgstr ""
+msgstr "En packad array med [Vector4]-värden."
 
 #: doc/classes/PackedVector4Array.xml
 #, bbcode-text
@@ -132143,11 +132143,30 @@ msgid ""
 "[code]false[/code] if it's empty. Otherwise, a packed array will always "
 "evaluate to [code]true[/code]."
 msgstr ""
+"En array som är särskilt utformad för att lagra [Vector4]. Data lagras tätt, "
+"vilket sparar minne för stora arrayer.\n"
+"[b]Skillnader mellan packade arrayer, typade arrayer och otypade arrayer:[/"
+"b] Packade arrayer är oftast snabbare att iterera över och ändra än en typad "
+"array av samma typ (till exempel [PackedVector4Array] jämfört med "
+"[code]Array[Vector4][/code]). Packade arrayer använder också mindre minne. "
+"En nackdel är att de är mindre flexibla och saknar många hjälpsamma metoder, "
+"till exempel [method Array.map]. Typade arrayer är i sin tur snabbare att "
+"iterera över och ändra än otypade arrayer.\n"
+"[b]Obs:[/b] Packade arrayer skickas alltid som referenser. Om du vill få en "
+"kopia som kan ändras oberoende av originalet använder du [method duplicate]. "
+"Detta gäller [i]inte[/i] inbyggda egenskaper och metoder. I dessa fall är "
+"den returnerade packade arrayen en kopia, och ändringar i den påverkar "
+"[i]inte[/i] originalvärdet. Om du vill uppdatera en inbyggd egenskap av den "
+"här typen ändrar du den returnerade arrayen och tilldelar den sedan "
+"egenskapen igen.\n"
+"[b]Obs:[/b] I ett booleskt sammanhang utvärderas en packad array som "
+"[code]false[/code] om den är tom. Annars utvärderas den alltid som "
+"[code]true[/code]."
 
 #: doc/classes/PackedVector4Array.xml
 #, bbcode-text
 msgid "Constructs an empty [PackedVector4Array]."
-msgstr ""
+msgstr "Skapar en tom [PackedVector4Array]."
 
 #: doc/classes/PackedVector4Array.xml
 #, bbcode-text
@@ -132155,6 +132174,7 @@ msgid ""
 "Constructs a [PackedVector4Array] as a copy of the given "
 "[PackedVector4Array]."
 msgstr ""
+"Skapar en [PackedVector4Array] som kopia av den angivna [PackedVector4Array]."
 
 #: doc/classes/PackedVector4Array.xml
 #, bbcode-text
@@ -132168,11 +132188,19 @@ msgid ""
 "56)])\n"
 "[/codeblock]"
 msgstr ""
+"Skapar en ny [PackedVector4Array]. Du kan även skicka in en generell [Array] "
+"som konverteras.\n"
+"[b]Obs:[/b] När en [PackedVector4Array] initieras med element måste den "
+"initieras med en [Array] av värden av typen [Vector4]:\n"
+"[codeblock]\n"
+"var array = PackedVector4Array([Vector4(12, 34, 56, 78), Vector4(90, 12, 34, "
+"56)])\n"
+"[/codeblock]"
 
 #: doc/classes/PackedVector4Array.xml
 #, bbcode-text
 msgid "Appends a [PackedVector4Array] at the end of this array."
-msgstr ""
+msgstr "Lägger till en [PackedVector4Array] i slutet av den här arrayen."
 
 #: doc/classes/PackedVector4Array.xml
 #, bbcode-text
@@ -132184,16 +132212,22 @@ msgid ""
 "Most notably, when this method fails, it doesn't pause project execution if "
 "run from the editor."
 msgstr ""
+"Returnerar [Vector4]-värdet vid det angivna [param index] i arrayen. Om "
+"[param index] är utanför gränserna eller negativt misslyckas metoden och "
+"returnerar [code]Vector4(0, 0, 0, 0)[/code].\n"
+"Metoden liknar operatorn [code][][/code], men fungerar inte helt likadant. "
+"Framför allt pausas inte projektkörningen om metoden misslyckas när den "
+"anropas från editorn."
 
 #: doc/classes/PackedVector4Array.xml
 #, bbcode-text
 msgid "Inserts a [Vector4] at the end."
-msgstr ""
+msgstr "Lägger till ett [Vector4] sist i arrayen."
 
 #: doc/classes/PackedVector4Array.xml
 #, bbcode-text
 msgid "Changes the [Vector4] at the given index."
-msgstr ""
+msgstr "Ändrar [Vector4]-värdet vid det angivna indexet."
 
 #: doc/classes/PackedVector4Array.xml
 #, bbcode-text
@@ -132208,6 +132242,15 @@ msgid ""
 "to the end of the array (i.e. [code]arr.slice(0, -2)[/code] is a shorthand "
 "for [code]arr.slice(0, arr.size() - 2)[/code])."
 msgstr ""
+"Returnerar ett utsnitt av [PackedVector4Array] från [param begin] "
+"(inklusive) till [param end] (exklusive), som en ny [PackedVector4Array].\n"
+"Värdena för [param begin] och [param end] begränsas till arrayens storlek. "
+"Därför gör standardvärdet för [param end] att utsnittet sträcker sig till "
+"slutet av arrayen (till exempel är [code]arr.slice(1)[/code] en kortform av "
+"[code]arr.slice(1, arr.size())[/code]).\n"
+"Om [param begin] eller [param end] är negativt räknas värdet från slutet av "
+"arrayen (till exempel är [code]arr.slice(0, -2)[/code] en kortform av "
+"[code]arr.slice(0, arr.size() - 2)[/code])."
 
 #: doc/classes/PackedVector4Array.xml
 #, bbcode-text
@@ -132216,6 +132259,9 @@ msgid ""
 "the end of this array. For better performance, consider using [method "
 "append_array] instead."
 msgstr ""
+"Returnerar en ny [PackedVector4Array] med innehållet i [param right] tillagt "
+"i slutet av den här arrayen. För bättre prestanda bör du i stället använda "
+"[method append_array]."
 
 #: doc/classes/PackedVector4Array.xml
 #, bbcode-text
@@ -132223,6 +132269,8 @@ msgid ""
 "Returns [code]true[/code] if contents of both arrays are the same, i.e. they "
 "have all equal [Vector4]s at the corresponding indices."
 msgstr ""
+"Returnerar [code]true[/code] om innehållet i båda arrayerna är detsamma, det "
+"vill säga om de innehåller likadana [Vector4]-värden vid motsvarande index."
 
 #: doc/classes/PackedVector4Array.xml
 #, bbcode-text
@@ -132231,6 +132279,9 @@ msgid ""
 "to access the elements starting from the end. Using index out of array's "
 "bounds will result in an error."
 msgstr ""
+"Returnerar [Vector4]-värdet vid [param index]. Negativa index kan användas "
+"för att komma åt element från slutet av arrayen. Om indexet ligger utanför "
+"arrayens gränser uppstår ett fel."
 
 #: doc/classes/PacketPeer.xml
 #, bbcode-text
@@ -132250,6 +132301,15 @@ msgid ""
 "exporting the project or using remote deploy. Otherwise, network "
 "communication of any kind will be blocked by Android."
 msgstr ""
+"PacketPeer är en abstraktion och basklass för paketbaserade protokoll (till "
+"exempel UDP). Den tillhandahåller ett API för att skicka och ta emot paket "
+"som rådata eller variabler. Det gör det enkelt att överföra data via ett "
+"protokoll utan att behöva koda data som byte på låg nivå eller bekymra sig "
+"om nätverksbyteordning.\n"
+"[b]Obs:[/b] När du exporterar till Android ska du aktivera behörigheten "
+"[code]INTERNET[/code] i Android-exportförinställningen innan du exporterar "
+"projektet eller använder fjärrdistribution. Annars blockerar Android all "
+"nätverkskommunikation."
 
 #: doc/classes/PacketPeer.xml
 #, bbcode-text
