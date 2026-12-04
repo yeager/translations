@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-04 00:18 UTC; rapport uppdaterad 2026-12-04 18:07 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-04 00:18 UTC; rapport uppdaterad 2026-12-04 18:28 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-04.json) — 393 kompletta kataloger samt granskade rättelser i 45 pågående kataloger.
 
@@ -25,7 +25,7 @@ Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte anta
 - Kataloger blockerade eller arkiverade: 65
 - Kataloger med ändringar i granskningsarkivet: 429
 - Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: 269
-- Ändrade PO-poster i granskningsarkivet: 38,742
+- Ändrade PO-poster i granskningsarkivet: 38,778
 - Kataloger där lokal radgranskning återstår: 78
 - Strängar totalt: 229,671
 
@@ -577,7 +577,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Dokumentation | Default (71% translated) | [bijiben](https://l10n.gnome.org/vertimus/bijiben/master/help/sv/) | master | 122 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [brasero](https://l10n.gnome.org/vertimus/brasero/master/help/sv/) | master | 143 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [dasher](https://l10n.gnome.org/vertimus/dasher/master/help/sv/) | master | 218 | 0 | 0 | Klar |  | — | Ej granskad |
-| Gränssnitt | Default (99% translated) | [dia](https://l10n.gnome.org/vertimus/dia/master/po/sv/) | master | 2535 | 0 | 0 | Klar |  | 151 | Granskning pågår (2026-12-04): 552 av 2 535 aktiva strängar radgranskade mot aktuell POT och Dia-källkod; 1 983 återstår. 151 översättningsformer i 149 poster rättade; 0 nya översättningar. Batch 461–540 granskade 79 nya rader och rättade 27 poster. msgcmp godkänd; l10n-lint 0 fel och 10 befintliga varningar; strukturell kontroll 0 avvikelser. Ingen uppladdning till Damned Lies. [original](dia/master/po/dia.master.sv.original.po), [granskad](dia/master/po/dia.master.sv.reviewed.po), [diff](dia/master/po/dia.master.sv.review.diff), [notering](dia/master/po/README.md) |
+| Gränssnitt | Default (99% translated) | [dia](https://l10n.gnome.org/vertimus/dia/master/po/sv/) | master | 2535 | 0 | 0 | Klar |  | 187 | Granskning pågår (2026-12-04): 630 av 2 535 aktiva strängar radgranskade mot aktuell POT och Dia-källkod; 1 905 återstår. 187 rättelsehändelser i 184 unika poster; 0 nya översättningar. Batch 541–620 omfattade 78 nya rader, 35 rättade poster samt en konsekvensrättning av rad 540. msgcmp godkänd; l10n-lint 0 fel och 10 befintliga varningar; strukturell kontroll 0 avvikelser. TMX uppdaterad och verifierad (638 enheter) och pushad till main. Ingen uppladdning till Damned Lies. [original](dia/master/po/dia.master.sv.original.po), [granskad](dia/master/po/dia.master.sv.reviewed.po), [diff](dia/master/po/dia.master.sv.review.diff), [notering](dia/master/po/README.md) |
 | Dokumentation | Default (71% translated) | [easytag](https://l10n.gnome.org/vertimus/easytag/master/help/sv/) | master | 163 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [eog — Eye of GNOME](https://l10n.gnome.org/vertimus/eog/master/help/sv/) | master | 325 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [epiphany](https://l10n.gnome.org/vertimus/epiphany/main/help/sv/) | main | 177 | 0 | 0 | Klar |  | — | Ej granskad |

@@ -17,7 +17,7 @@ Hunspell-SV flaggade 839 tokenförekomster, varav 587 unika. De fem nytillkomna 
 
 ## Arbetsstatus
 
-Hunspell rapporterade 839 förekomster av 587 unika token i den pågående filen. Listan finns i [hunspell-unknown.txt](hunspell-unknown.txt). Den innehåller tekniska namn, kodfragment och svenska sammansättningar; varje misstänkt vanlig svensk ordform ska bedömas separat innan undantag godtas. Ordboken ändras inte automatiskt.
+Hunspell rapporterade 790 förekomster av 548 unika token i den pågående filen. Listan finns i [hunspell-unknown.txt](hunspell-unknown.txt). Den innehåller tekniska namn, kodfragment och svenska sammansättningar; varje misstänkt vanlig svensk ordform ska bedömas separat innan undantag godtas. Ordboken ändras inte automatiskt.
 
 ## Acceleratorfragment — batch 221–300
 
@@ -39,3 +39,8 @@ Hunspell-SV `sv_SE` flaggade formatfragmenten `-inställningar` och `.shape-fil`
 Hunspell-SV `sv_SE` flaggade formatfragmentet `-baserat`, klassnamnet `DiaObject`, format-/produktnamn som `EPS`, `GPL`, `GTK`, `PNG`, `PostScript`, `SVG`, `WMF` och `XFIG`, `MacOS`, `gzip`, samt sammansättningarna `GPL-licensen` och `SVG-figur`. De är kontrollerade i sammanhanget; inga vanliga svenska stavfel hittades.
 
 Den uppdaterade helkatalogskörningen flaggar även identifierare och filnamn som `GCCXML`, `WPGEND`, `PyDia-HTML-dokumentation`, `userdata`, `toolmenuselect` och bildresursnamn, samt bitmönster som används i tekniska exempel. Fullständiga utdata finns i `hunspell-unique-final-2026-12-04.txt`; 791 träffar i 549 unika token granskades som teknik-/formattermer eller ordfragment.
+
+
+## Stavningskontroll — batch 541–620
+
+Hunspell-SV `sv_SE` flaggade `Pilegenskaper` (korrekt svensk sammansättning), `SVG-export` (formatnamn), `DataNode` och `dia_plugin_init()` (identifierare), `Bézierpunkt`/`Bézierpunktvärde` (geometriska facktermer), `p1`–`p3` (punktidentifierare) samt `strängtagg` (korrekt sammansättning). De granskades i källkodskontext; inga vanliga svenska stavfel hittades. Batchen omfattade 89 stavningskontrollerade översättningsformer.
