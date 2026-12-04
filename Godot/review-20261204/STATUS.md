@@ -1247,3 +1247,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 13 layout-direction and BoneConstraint descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,750/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings. Hunspell-sv found product/API terms and technical compounds; line breaks and Swedish triple-letter scan were checked.
+
+
+## Class-reference batch 196
+
+Uploaded 18 convex collision-shape and BoneConstraint descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,768/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings. Hunspell-sv found technical/API terms and compounds; terminology lookups support `mesh` → “nät”, and prose has no triple-letter sequences.

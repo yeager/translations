@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:16+0200\n"
+"POT-Creation-Date: 2026-12-04 23:20+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -52610,7 +52610,7 @@ msgstr "Omvandlar med skala. Överför kvoten, inte skillnaden."
 #: doc/classes/ConvexPolygonShape2D.xml
 #, bbcode-text
 msgid "A 2D convex polygon shape used for physics collision."
-msgstr ""
+msgstr "En konvex 2D-polygonform som används för kollisionsfysik."
 
 #: doc/classes/ConvexPolygonShape2D.xml
 #, bbcode-text
@@ -52635,6 +52635,24 @@ msgid ""
 "should generally be limited to medium-sized objects that cannot have their "
 "collision accurately represented by primitive shapes."
 msgstr ""
+"En konvex 2D-polygonform avsedd för fysik. Används internt av "
+"[CollisionPolygon2D] i läget [constant CollisionPolygon2D.BUILD_SOLIDS].\n"
+"[ConvexPolygonShape2D] är [i]fylld[/i], vilket innebär att den upptäcker "
+"kollisioner med objekt som befinner sig helt inuti formen. Det skiljer den "
+"från den ihåliga [ConcavePolygonShape2D]. Därför lämpar den sig bättre för "
+"både detektering och fysik.\n"
+"[b]Konvex uppdelning:[/b] En konkav polygon kan delas upp i flera konvexa "
+"polygoner. Då kan dynamiska fysikkroppar ha komplexa konkava "
+"kollisionsformer, på bekostnad av prestandan. Använd flera "
+"[ConvexPolygonShape2D]-noder eller noden [CollisionPolygon2D] i läget "
+"[constant CollisionPolygon2D.BUILD_SOLIDS]. Om du vill skapa en "
+"kollisionspolygon från en sprite väljer du noden [Sprite2D], öppnar menyn "
+"[b]Sprite2D[/b] ovanför vyporten och väljer [b]Skapa Polygon2D-syskon[/b].\n"
+"[b]Prestanda:[/b] [ConvexPolygonShape2D] är snabbare att "
+"kollisionskontrollera än [ConcavePolygonShape2D], men långsammare än "
+"primitiva kollisionsformer som [CircleShape2D] och [RectangleShape2D]. "
+"Använd den i regel endast för medelstora objekt vars kollisionsform inte kan "
+"återges exakt med primitiva former."
 
 #: doc/classes/ConvexPolygonShape2D.xml
 #, bbcode-text
@@ -52665,7 +52683,7 @@ msgstr ""
 #: doc/classes/ConvexPolygonShape3D.xml
 #, bbcode-text
 msgid "A 3D convex polyhedron shape used for physics collision."
-msgstr ""
+msgstr "En konvex 3D-polyederform som används för kollisionsfysik."
 
 #: doc/classes/ConvexPolygonShape3D.xml
 #, bbcode-text
@@ -52690,6 +52708,25 @@ msgid ""
 "generally be limited to medium-sized objects that cannot have their "
 "collision accurately represented by primitive shapes."
 msgstr ""
+"En konvex 3D-polyederform avsedd för fysik. Används vanligtvis som form för "
+"en [CollisionShape3D].\n"
+"[ConvexPolygonShape3D] är [i]fylld[/i], vilket innebär att den upptäcker "
+"kollisioner med objekt som befinner sig helt inuti formen. Det skiljer den "
+"från den ihåliga [ConcavePolygonShape3D]. Därför lämpar den sig bättre för "
+"både detektering och fysik.\n"
+"[b]Konvex uppdelning:[/b] En konkav polyeder kan delas upp i flera konvexa "
+"polyedrar. Då kan dynamiska fysikkroppar ha komplexa konkava "
+"kollisionsformer, på bekostnad av prestandan. Använd flera "
+"[ConvexPolygonShape3D]-noder. Om du vill skapa en konvex uppdelning från ett "
+"nät väljer du noden [MeshInstance3D], öppnar menyn [b]Mesh[/b] ovanför "
+"vyporten och väljer [b]Skapa flera konvexa kollisionssyskon[/b]. Alternativt "
+"kan [method MeshInstance3D.create_multiple_convex_collisions] anropas i ett "
+"skript för att göra uppdelningen under körning.\n"
+"[b]Prestanda:[/b] [ConvexPolygonShape3D] är snabbare att "
+"kollisionskontrollera än [ConcavePolygonShape3D], men långsammare än "
+"primitiva kollisionsformer som [SphereShape3D] och [BoxShape3D]. Använd den "
+"i regel endast för medelstora objekt vars kollisionsform inte kan återges "
+"exakt med primitiva former."
 
 #: doc/classes/ConvexPolygonShape3D.xml
 #, bbcode-text
@@ -52702,6 +52739,8 @@ msgid ""
 "A [SkeletonModifier3D] that apply transform to the bone which copied from "
 "reference."
 msgstr ""
+"En [SkeletonModifier3D] som tillämpar den transform som har kopierats från "
+"referensbenet på benet."
 
 #: doc/classes/CopyTransformModifier3D.xml
 #, bbcode-text
@@ -52728,6 +52767,26 @@ msgid ""
 "BoneConstraint3D.REFERENCE_TYPE_BONE]. See also [enum "
 "BoneConstraint3D.ReferenceType]."
 msgstr ""
+"Tillämpar den kopierade transformen från benet som anges med [method "
+"BoneConstraint3D.set_reference_bone] på benet som anges med [method "
+"BoneConstraint3D.set_apply_bone]. Transformen behandlas med vissa masker och "
+"alternativ.\n"
+"Transformen kan tillämpas på fyra sätt, beroende på kombinationen av [method "
+"set_relative] och [method set_additive].\n"
+"[b]Relativ + additiv:[/b]\n"
+"- Hämtar referensposen relativt viloposen och lägger till den i målbenets "
+"pose.\n"
+"[b]Relativ + inte additiv:[/b]\n"
+"- Hämtar referensposen relativt viloposen och lägger till den i målbenets "
+"vilopos.\n"
+"[b]Inte relativ + additiv:[/b]\n"
+"- Hämtar referensposen absolut och lägger till den i målbenets pose.\n"
+"[b]Inte relativ + inte additiv:[/b]\n"
+"- Hämtar referensposen absolut och ersätter målbenets pose med den.\n"
+"[b]Obs:[/b] Alternativen för relativ och global transform är endast "
+"tillgängliga när [method BoneConstraint3D.get_reference_type] är [constant "
+"BoneConstraint3D.REFERENCE_TYPE_BONE]. Se även [enum "
+"BoneConstraint3D.ReferenceType]."
 
 #: doc/classes/CopyTransformModifier3D.xml
 #, bbcode-text
@@ -52834,6 +52893,8 @@ msgstr ""
 #, bbcode-text
 msgid "Sets the flags to copy axes. If the flag is valid, the axis is copied."
 msgstr ""
+"Anger flaggorna för axlar som ska kopieras. Om flaggan är giltig kopieras "
+"axeln."
 
 #: doc/classes/CopyTransformModifier3D.xml
 #, bbcode-text
@@ -52874,6 +52935,11 @@ msgid ""
 "roll of the valid axis. If the rotation is valid for two axes, it discards "
 "the roll of the invalid axis."
 msgstr ""
+"Anger flaggorna för vilka transformåtgärder som ska behandlas. Om flaggan är "
+"giltig behandlas transformåtgärden.\n"
+"[b]Obs:[/b] Om rotationen är giltig för endast en axel bevaras den axelns "
+"rullning. Om den är giltig för två axlar ignoreras rullningen för den "
+"ogiltiga axeln."
 
 #: doc/classes/CopyTransformModifier3D.xml
 #, bbcode-text
@@ -52903,6 +52969,15 @@ msgid ""
 "the reference bone is sheared as seen from global space. Since the local "
 "pose cannot bring in the shear, the scale may not be applied as intended."
 msgstr ""
+"Anger det globala alternativet för inställningen vid [param index] till "
+"[param enabled].\n"
+"Om [param enabled] är [code]true[/code] extraheras referensbenets globala "
+"pose och tillämpas så att målbenets globala pose sammanfaller med den.\n"
+"Om [param enabled] är [code]false[/code] extraheras referensbenets lokala "
+"pose och tillämpas på målbenets lokala pose.\n"
+"[b]Obs:[/b] Om referensbenets förälder har ojämn skala skjuvas referensbenet "
+"sett från det globala koordinatsystemet. Eftersom den lokala posen inte kan "
+"återge skjuvningen kanske skalan inte tillämpas som avsett."
 
 #: doc/classes/CopyTransformModifier3D.xml
 #, bbcode-text
@@ -52916,46 +52991,55 @@ msgid ""
 "flipping only one axis may cause unintended rotation by the unflipped axes, "
 "due to the characteristics of the quaternion."
 msgstr ""
+"Anger flaggorna för axlar som ska inverteras. Om flaggan är giltig kopieras "
+"axeln.\n"
+"[b]Obs:[/b] Inverterad skala betyder ett inverterat tal, inte negativ skala. "
+"Om [code]2.0[/code] inverteras blir värdet till exempel [code]0.5[/code].\n"
+"[b]Obs:[/b] En inverterad rotation vänder komponenterna i kvaternionen. Om "
+"två axlar inverteras vänds till exempel rullningen för varje axel. Om tre "
+"axlar inverteras vänds den slutliga orienteringen. Tänk på att invertering "
+"av endast en axel kan orsaka oönskad rotation kring de axlar som inte "
+"inverteras, på grund av kvaternionens egenskaper."
 
 #: doc/classes/CopyTransformModifier3D.xml
 #, bbcode-text
 msgid "If set, allows to copy the position."
-msgstr ""
+msgstr "Om flaggan anges kan positionen kopieras."
 
 #: doc/classes/CopyTransformModifier3D.xml
 #, bbcode-text
 msgid "If set, allows to copy the rotation."
-msgstr ""
+msgstr "Om flaggan anges kan rotationen kopieras."
 
 #: doc/classes/CopyTransformModifier3D.xml
 #, bbcode-text
 msgid "If set, allows to copy the scale."
-msgstr ""
+msgstr "Om flaggan anges kan skalan kopieras."
 
 #: doc/classes/CopyTransformModifier3D.xml
 #, bbcode-text
 msgid "If set, allows to copy the position/rotation/scale."
-msgstr ""
+msgstr "Om flaggan anges kan position, rotation och skala kopieras."
 
 #: doc/classes/CopyTransformModifier3D.xml
 #, bbcode-text
 msgid "If set, allows to process the X-axis."
-msgstr ""
+msgstr "Om flaggan anges kan X-axeln behandlas."
 
 #: doc/classes/CopyTransformModifier3D.xml
 #, bbcode-text
 msgid "If set, allows to process the Y-axis."
-msgstr ""
+msgstr "Om flaggan anges kan Y-axeln behandlas."
 
 #: doc/classes/CopyTransformModifier3D.xml
 #, bbcode-text
 msgid "If set, allows to process the Z-axis."
-msgstr ""
+msgstr "Om flaggan anges kan Z-axeln behandlas."
 
 #: doc/classes/CopyTransformModifier3D.xml
 #, bbcode-text
 msgid "If set, allows to process the all axes."
-msgstr ""
+msgstr "Om flaggan anges kan alla axlar behandlas."
 
 #: doc/classes/CPUParticles2D.xml
 #, bbcode-text

@@ -222,3 +222,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | rest pose | vilopos | Default skeleton pose used as the relative transform baseline. |
 | additive transform | additiv transform | Transform added to the target pose instead of replacing it. |
 | remapping range | ommappningsintervall | Source or destination range used by a transform remap. |
+
+| solid collision shape | fylld kollisionsform | Collision shape that detects objects fully inside its volume. |
+| convex polygon | konvex polygon | Polygon whose internal angles are all below 180 degrees. |
+| convex polyhedron | konvex polyeder | Convex 3D solid used for collision geometry. |
+| bone constraint | benbegränsning | Constraint that copies/remaps transforms between skeleton bones. |
+| axis inversion | axelinvertering | Inversion applied to a transform component or axis. |
