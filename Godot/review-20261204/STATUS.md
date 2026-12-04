@@ -1303,3 +1303,12 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 19 Curve3D, CurveTexture, and CurveXYZTexture descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,862/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings, with four informational boundary notices due to opening BBCode tags. Hunspell-sv found technical identifiers and compounds; code examples, line breaks, and Swedish triple-letter scan were checked.
+
+
+## Class-reference batch 204
+
+Uploaded 8 cylinder, spring-joint, and decal descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,870/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings. Hunspell-sv found product/API terms and technical compounds; code examples and line breaks were preserved.
+
+Disk note: old temporary full-file PO snapshots were removed after a quota error while saving the candidate. The verified source and all current work are backed up in Git; local processing resumed from a fresh complete Weblate download.

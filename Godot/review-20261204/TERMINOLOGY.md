@@ -269,3 +269,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | tilt angle | lutningsvinkel | Rotation around the path tangent at a Curve3D point. |
 | CurveTexture | CurveTexture | Godot 1D texture representing one curve. Preserve API class name. |
 | CurveXYZTexture | CurveXYZTexture | Godot 1D texture representing three curves in RGB channels. Preserve API class name. |
+
+| spring joint | fjäderled | Joint that applies a spring-like force between physics bodies. |
+| damping ratio | dämpningskvot | Damping amount used by a SpringJoint. |
+| decal ORM texture | ORM-textur för dekal | Texture containing occlusion, roughness, and metallic values for a decal. |
+| albedo texture | albedotextur | Base-color texture used by materials and decals. |
+| decal filter | dekalfilter | Global filtering mode applied to Decal textures. |
