@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 18:06+0200\n"
+"POT-Creation-Date: 2026-12-04 18:10+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -86102,6 +86102,12 @@ msgid ""
 "uniform using hints described in the :ref:`doc_shading_language` "
 "documentation."
 msgstr ""
+"Sedan Godot 4.0 ställer du in texturfiltrering och upprepning i CanvasItem-"
+"egenskaperna för 2D (med en projektinställning som standardvärde) och via en "
+":ref:`materialinställning för 3D <doc_standard_material_3d_sampling>`. I "
+"anpassade shaderprogram anger du lägena för filtrering och upprepning på "
+"uniformen ``sampler2D`` med hjälp av ledtrådar som beskrivs i "
+"dokumentationen om :ref:`doc_shading_language`."
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:174
 #: ../../docs/tutorials/assets_pipeline/importing_audio_samples.rst:168
@@ -86129,6 +86135,10 @@ msgid ""
 "than VRAM Compression, though. This is also the recommended setting for "
 "pixel art."
 msgstr ""
+"**Förlustfri:** Detta är standardläget och det vanligaste komprimeringsläget "
+"för 2D-resurser. Det visar bilder utan komprimeringsartefakter och ger en "
+"rimlig komprimering på disk. Däremot använder det betydligt mer videominne "
+"än VRAM-komprimering. Det rekommenderas även för pixelgrafik."
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:184
 #, rst-text
@@ -86138,6 +86148,11 @@ msgid ""
 "compared to Lossless or VRAM Uncompressed. Video memory usage isn't "
 "decreased by this mode; it's the same as with Lossless or VRAM Uncompressed."
 msgstr ""
+"**Med förlust:** Detta passar bra för stora 2D-resurser. Det ger vissa "
+"bildartefakter, men färre än VRAM-komprimering, och filen blir flera gånger "
+"mindre än med Förlustfri eller VRAM Uncompressed. Läget minskar inte "
+"videominnesanvändningen; den är densamma som med Förlustfri eller VRAM "
+"Uncompressed."
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:188
 #, rst-text
@@ -86148,6 +86163,11 @@ msgid ""
 "should be avoided for 2D as it exhibits noticeable artifacts, especially for "
 "lower-resolution textures."
 msgstr ""
+"**VRAM Compressed:** Detta är standardläget och det vanligaste "
+"komprimeringsläget för 3D-resurser. Filstorleken minskar och "
+"videominnesanvändningen sjunker också avsevärt (vanligen med en faktor på 4 "
+"till 6). Undvik läget för 2D eftersom det ger tydliga bildartefakter, "
+"särskilt i texturer med låg upplösning."
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:193
 #, rst-text
@@ -86155,6 +86175,8 @@ msgid ""
 "**VRAM Uncompressed:** Only useful for formats that can't be compressed, "
 "such as raw floating-point images."
 msgstr ""
+"**VRAM Uncompressed:** Användbart endast för format som inte kan "
+"komprimeras, till exempel råa flyttalsbilder."
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:195
 #, rst-text
@@ -86167,6 +86189,12 @@ msgid ""
 "Universal does not support floating-point image formats (the engine will "
 "internally fall back to VRAM Compressed instead)."
 msgstr ""
+"**Basis Universal:** Detta alternativa VRAM-komprimeringsläge kodar texturen "
+"i ett format som kan omkodas till de flesta GPU-komprimerade format vid "
+"inläsning. Det ger mycket små filer med VRAM-komprimering, men kvaliteten "
+"blir lägre än med VRAM Compressed och komprimeringen tar längre tid. VRAM-"
+"användningen är vanligen densamma som med VRAM Compressed. Basis Universal "
+"stöder inte flyttalsbildformat; motorn använder då VRAM Compressed i stället."
 
 #: ../../docs/tutorials/assets_pipeline/importing_images.rst:205
 #: ../../docs/tutorials/performance/gpu_optimization.rst:224

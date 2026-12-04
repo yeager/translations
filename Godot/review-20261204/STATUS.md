@@ -541,3 +541,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Documentation batch 020
 
 `documentation-batch-020.po` adds 12 strings for image import types, cubemap templates, 3D detection and the Output panel. The UI label `Detektera 3D`, resource identifiers, coordinates, download targets and markup were checked against Godot resources and terminology. Validation: `l10n-lint --terminology` (no errors or warnings; three informational numeric signals are spelled-out dimension words), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining flags are reviewed Godot/graphics terms), no three identical consecutive letters, and markup delimiters preserved. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 12 targets: 20,476/29,722 translated, 9,246 empty.
+
+## Documentation batch 021
+
+`documentation-batch-021.po` adds 6 strings on texture filtering/repeat modes and lossless, lossy, VRAM and Basis Universal compression. Mode names follow the existing Godot catalog and Swedish TM; shader identifiers and technical properties remain intact. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining flags are reviewed Godot/API terms), no three identical consecutive letters, and markup delimiters preserved. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 6 targets: 20,482/29,722 translated, 9,240 empty.
