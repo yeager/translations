@@ -689,3 +689,9 @@ Validation: full-catalog `msgfmt --check` passes with the same two default heade
 Uploaded and re-downloaded the full PO with 11 translations for ArrayMesh, rendering buffers, occluders, AspectRatioContainer, and AStar2D path results. Verified the full code snippets and URL destinations are preserved and each target matches after download. Live class-reference status: 13,535/24,695 translated, 2 fuzzy entries, 71 failing checks.
 
 Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and one known BBCode URL parser warning (the destination is unchanged, verified directly); `svlang skrivregler` reports no findings. Hunspell-sv was run with Godot markup and code removed; unknown signals are technical vocabulary and identifiers reviewed in context.
+
+## Class-reference batch 114
+
+Uploaded 38 reviewed particle-process material descriptions and related flags, then re-downloaded the complete PO and verified every target. Live status: 13,573/24,695 translated, 2 fuzzy entries, 71 failing checks.
+
+Validation: full catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings. Hunspell-sv was run with markup and code removed. No Swedish triple-letter sequences were found; remaining unknowns are technical terms/API identifiers reviewed in context.
