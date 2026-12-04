@@ -30,4 +30,4 @@ Ingen ändring har skickats till Damned Lies. Livekontroll 2026-12-04 bekräftar
 
 ## Inskickningskö — 2026-12-04
 
-Katalogen är komplett och radgranskad (288/0/0; 69 ändrade poster), men den kan inte skickas in nu. Den uppdaterade aktivitetssidan varnar fortfarande för pågående aktivitet på `main`. Ingen uppladdning gjordes. Därför är den enda färdiggranskade lokala katalogen i kön inte insändningsbar just nu. Se [köverifieringen](../../../submission-queue-check-2026-12-04.json).
+Katalogen är komplett och radgranskad (288/0/0; 69 ändrade poster), men den kan inte skickas in nu. Den uppdaterade aktivitetssidan varnar fortfarande för pågående aktivitet på `main`. Ingen uppladdning gjordes. Därför är den enda färdiggranskade lokala katalogen i kön inte insändningsbar just nu. Se [köverifieringen](submission-queue-check-2026-12-04.json).
