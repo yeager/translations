@@ -311,3 +311,7 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 
 - `Gtk::Revealer`, `Gtk::ListBox`, `window.ui`, `gears_menu.ui`, `show-words`, `Gio::Action`, `Gio::Settings`, `ExampleAppWindow`, `win.show-words`: API-/klassnamn, filnamn och identifierare.
 - **-menyobjekt**, **gears**: tekniska termer och identifierare.
+
+## Batch 056 — 2026-12-04
+
+- **konstruktor**, **konstruktorn**, **titellist**: etablerad svensk programmeringsterm respektive GNOME:s rekommenderade term för fönstrets titlebar; Hunspell-ordlistan saknar dessa former.

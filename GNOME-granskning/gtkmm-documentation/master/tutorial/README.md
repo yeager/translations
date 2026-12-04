@@ -1,10 +1,10 @@
 # gtkmm-documentation — master/tutorial — svenska
 
-## Status 2026-12-01: granskning pågår
+## Aktuell status 2026-12-04: granskning pågår
 
 - GNOME-aktivitet: <https://l10n.gnome.org/vertimus/gtkmm-documentation/master/tutorial/sv/>.
 - Senaste sparade POT: 2 303 aktiva poster, skapad 2026-12-01 12:42 UTC, SHA-256 `b7fcf29a4e605434918e809bcfbec8167e7a1cb4db16f618cb1a5cb40a1844d6`. Källrevisionen är fortfarande `b89295e22598db8697d1aa22dd528a103d956c9b` (2026-06-30).
-- Ursprunglig svensk PO: 0 översatta, 0 fuzzy och 2 303 oöversatta. Ingen aktuell reservation på den sparade aktivitetssidan när katalogen hämtades. GNOME:s live-inventering 2026-12-01 visar fortfarande 0 översatta, 0 fuzzy och 2 303 oöversatta; lokala granskningssiffror redovisas separat.
+- Aktuell upstream-PO och aktivitetssida hämtade 2026-12-04: 0 översatta, 0 fuzzy och 2 303 oöversatta. POT-filen är oförändrad sedan 2026-12-01 och källrevisionen är fortfarande `b89295e22598db8697d1aa22dd528a103d956c9b`.
 - Batch 001–013: 414 poster granskade inom introduktion, bygginstruktioner och GTK-widgetar.
 - Batch 014: 33 nya poster och en tidigare formulering granskade/rättade.
 - Batch 015–018: 128 poster om list- och trädmodeller, vyer, sortering, CellRenderer och redigerbara celler.
@@ -22,8 +22,8 @@
 - Batch 031: 37 poster om urklippsexempel och utskrifts-API:t; 34 nya svenska översättningar och 3 oförändrade bild-/klassreferenser.
 - Batch 032: 37 poster om utskriftsdialogen och nyligen använda dokument; 31 nya svenska översättningar och 6 oförändrade bild-, kod- och klassposter.
 - Batch 033: 37 poster om listan över senaste filer, FileChooser/FileDialog, filfilter och tangentbordshändelser; 34 nya svenska översättningar och 3 oförändrade kod-/bildreferenser.
-- Totalt: 1 483 svenska översättningar, 0 fuzzy och 820 tomma poster av 2 303 enligt senaste POT. Ytterligare 25 poster (kod, API, bild- och länkreferenser) har granskats och behållits oförändrade. 1 497 unika poster har granskats; 806 återstår. Ingen fil har skickats till GNOME.
-- Oöversatta poster omfattar 75 bildreferenser, 177 kodexempel och 927 rubriker, länketiketter och löptext. Av ursprungligen 51 kodexempel med kommentarer har 40 fått kommentarerna översatta; 11 återstår att bedöma.
+- Aktuell arbets-PO: 1 495 översatta, 0 fuzzy och 808 tomma av 2 303 poster. Av de tomma posterna har 17 radgranskats och lämnats oförändrade eftersom de består av kod eller bildreferenser; 791 poster återstår att radgranska. Totalt 1 512 unika poster är granskade. Ingen fil har skickats till GNOME.
+- Arbets-PO:s 808 tomma poster omfattar 17 redan granskade kod-/bildreferenser och 791 ännu ogranskade poster. Källkod och bildreferenser lämnas bara oförändrade efter radkontroll; all vanlig text ska översättas.
 - Batch 028: `l10n-lint --language sv` utan `--gtk`: 0 fel och 0 varningar. Egen kontroll av DocBook-taggar i ordning, attribut, API-namn, länkar och skyddade identifierare: 0 avvikelser. Hunspell-ord som är namn eller korrekta facktermer/sammansättningar dokumenterade i batchens rålista och undantag. Batch 027 hade 0 lintfel/varningar.
 - Batch 026: 0 lintfel/varningar och 4 informationsnotiser. Batch 025: 0 lintfel, en dokumenterad falsk varning om branch-ID:t `gtkmm-4-0` och en informationsnotis. Batch 024: 0 lintfel/varningar och 5 informationsnotiser. Batch 023: 0 lintfel/varningar och 4 informationsnotiser. Batch 022: 0 lintfel/varningar och 3 informationsnotiser. Batch 021: 0 lintfel och 43 dokumenterade varningar; koden utanför kommentarer jämfördes och var oförändrad. Batch 002–033 har körts genom `hunspell -d sv_SE -l`; undantag finns i `hunspell-sv-undantag.md` och rålistor per batch.
 - Batch 029: l10n-lint utan `--gtk` gav 0 fel och 0 varningar samt 2 informationsnotiser om korrekt inbäddade DocBook-klassnamn. Egna kontroller av POT-nycklar, DocBook-taggar i ordning, klass-/metod-/typnamn, attribut och kod: 0 avvikelser.
@@ -65,6 +65,9 @@
 
 - Batch 053: 14 poster om inställningar och inställningsdialogrutan; 10 svenska översättningar, tre källkodsexempel och en bildreferens granskade och oförändrade. 822 unika poster återstår att granska. Batchlint 0 fel/0 varningar; DocBook-taggar, sökvägar, länkar och API-namn godkända. Hunspell-undantag dokumenterade.
 
-- Batch 054: 8 poster om sökfält; 7 svenska översättningar, varav en förklarande kodkommentar, och en oförändrad bildreferens. 814 unika poster återstår att granska. Batchlint 0 fel och 1 dokumenterad varning om den översatta kommentaren i kodblocket; resten av koden är oförändrad. Hunspell-undantag dokumenterade.
+- Batch 054: 8 poster om sökfält; 7 svenska översättningar, varav en förklarande kodkommentar, och en oförändrad bildreferens. 815 unika poster återstår att granska. Batchlint 0 fel och 1 dokumenterad varning om den översatta kommentaren i kodblocket; resten av koden är oförändrad. Hunspell-undantag dokumenterade.
 
-- Batch 055: 8 poster om sidopanelen; 7 svenska översättningar (inklusive tre kodkommentarer) och en bildreferens granskade. 806 unika poster återstår att granska. Batchlint 0 fel och 1 dokumenterad varning för översatta kommentarer i kodblocket; C++-koden är oförändrad. Hunspell-undantag dokumenterade.
+- Batch 055: 8 poster om sidopanelen; 7 svenska översättningar (inklusive tre kodkommentarer) och en bildreferens granskade. 808 unika poster återstår att granska. Batchlint 0 fel och 1 dokumenterad varning för översatta kommentarer i kodblocket; C++-koden är oförändrad. Hunspell-undantag dokumenterade.
+
+
+- Batch 056 (2026-12-04): 17 poster om egenskaper och rubrikrader radgranskade mot senaste POT; 13 nya översättningar och 4 kod-/bildposter lämnade oförändrade. Samlad status efter batchen: 1 512/2 303 poster granskade, 1 495 svenska måltexter, 17 granskade oförändrade poster och 791 återstående poster. `l10n-lint --language sv` utan `--gtk`: 0 fel/0 varningar. Egen DocBook-/identifierar-/URL-/kod-/bildkontroll: 0 avvikelser. Hunspell-SV-fynden `konstruktor`, `konstruktorn` och `titellist` är dokumenterade tekniska/terminologiska undantag. 8 av 13 källsträngar hade exakta TM-sökresultat; ingen TM-träff accepterades automatiskt. GNOME-TM uppdaterad till `main` (9 saknade par tillagda, 1 termrättning). Batchen är lokal och har inte skickats till GNOME.

@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: gtkmm-documentation master\n"
-"POT-Creation-Date: 2026-11-10 16:57+0000\n"
-"PO-Revision-Date: 2026-12-01 00:00+0100\n"
+"POT-Creation-Date: 2026-12-01 12:42+0000\n"
+"PO-Revision-Date: 2026-12-04 02:04+0100\n"
 "Last-Translator: Daniel Nylander <gnome@danielnylander.se>\n"
 "Language-Team: Swedish <Swedish>\n"
 "Language: sv\n"
@@ -18431,7 +18431,7 @@ msgstr ""
 #. (itstool) path: figure/title
 #: C/index-in.docbook:8648 C/index-in.docbook:8690
 msgid "Properties"
-msgstr ""
+msgstr "Egenskaper"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8650
@@ -18441,6 +18441,10 @@ msgid ""
 "<classname>Gio::PropertyAction</classname> or by binding them with "
 "<classname>Glib::Binding</classname>."
 msgstr ""
+"Widgetar och andra objekt har många användbara egenskaper. Här visar vi hur "
+"de kan användas på nya och flexibla sätt genom att koppla dem till åtgärder "
+"med <classname>Gio::PropertyAction</classname> eller binda dem med "
+"<classname>Glib::Binding</classname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8656
@@ -18452,6 +18456,12 @@ msgid ""
 "\"Lines\" menu item to the gears menu, which triggers the <literal>show-"
 "lines</literal> action."
 msgstr ""
+"För att ordna detta lägger vi till två etiketter i rubrikraden i filen "
+"<filename>window.ui</filename>, med namnen <literal>lines_label</literal> "
+"och <literal>lines</literal>, och hämtar pekare till dem i programfönstrets "
+"konstruktor, vilket vi har gjort några gånger tidigare. Vi lägger till ett "
+"nytt menyobjekt, ”Rader”, i kugghjulsmenyn. Det utlöser åtgärden "
+"<literal>show-lines</literal>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8664
@@ -18465,6 +18475,14 @@ msgid ""
 "widget to the same property of the <literal>lines</literal> widget. In "
 "<classname>ExampleAppWindow</classname>'s constructor:"
 msgstr ""
+"För att menyobjektet ska göra något skapar vi en egenskapsåtgärd för "
+"egenskapen <literal>visible</literal> hos etiketten <literal>lines</literal>"
+" och lägger till den bland fönstrets åtgärder. Då växlar etikettens "
+"synlighet varje gång åtgärden aktiveras. Eftersom vi vill att båda "
+"etiketterna ska visas och döljas tillsammans binder vi egenskapen "
+"<literal>visible</literal> hos widgeten <literal>lines_label</literal> till "
+"samma egenskap hos widgeten <literal>lines</literal>. I konstruktorn för "
+"<classname>ExampleAppWindow</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:8674
@@ -18484,11 +18502,14 @@ msgid ""
 "and updates the <literal>lines</literal> label. See the full source if you "
 "are interested in the details."
 msgstr ""
+"Vi behöver också en funktion som räknar raderna på den aktiva fliken och "
+"uppdaterar etiketten <literal>lines</literal>. Se hela källkoden om du vill "
+"veta mer om detaljerna."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8685
 msgid "This brings our example application to this appearance:"
-msgstr ""
+msgstr "Nu ser exempelprogrammet ut så här:"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -18508,12 +18529,14 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/buildapp/step8\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/buildapp/step8\">Källkod</link>"
 
 #. (itstool) path: section/title
 #. (itstool) path: figure/title
 #: C/index-in.docbook:8701 C/index-in.docbook:8727
 msgid "Header bar"
-msgstr ""
+msgstr "Rubrikrad"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8703
@@ -18523,6 +18546,10 @@ msgid ""
 "window, and its type is <literal>titlebar</literal>. This is set in the "
 "<filename>window.ui</filename> file."
 msgstr ""
+"Vårt program använder redan en <classname>Gtk::HeaderBar</classname> i "
+"stället för fönstrets vanliga titellist. Rubrikraden är direkt underordnad "
+"fönstret och har typen <literal>titlebar</literal>. Detta anges i filen "
+"<filename>window.ui</filename>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8710
@@ -18534,6 +18561,12 @@ msgid ""
 "file, and set up this icon as the window icon. In "
 "<classname>ExampleAppWindow</classname>'s constructor:"
 msgstr ""
+"Här gör vi bara två små ändringar i rubrikraden. Egenskapen "
+"<literal>decoration-layout</literal> anges i filen "
+"<filename>window.ui</filename> så att bara stängningsknappen visas och "
+"knapparna för att minimera och maximera döljs. Vi tar också med en ikon i "
+"resursfilen och anger den som fönstrets ikon. I konstruktorn för "
+"<classname>ExampleAppWindow</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:8717
@@ -18548,7 +18581,7 @@ msgstr ""
 #. (itstool) path: section/para
 #: C/index-in.docbook:8722
 msgid "Here is how the application now looks:"
-msgstr ""
+msgstr "Så här ser programmet ut nu:"
 
 #. (itstool) path: imageobject/imagedata
 #. This is a reference to an external file such as an image or video. When
@@ -18570,6 +18603,10 @@ msgid ""
 "<literal>title</literal>. The stack switcher becomes a custom title that "
 "hides the title label."
 msgstr ""
+"Filen <filename>window.ui</filename> anger en titel för rubrikraden, men den"
+" visas inte. Det beror på att stackväxlaren är ett underordnat objekt av "
+"typen <literal>title</literal>. Stackväxlaren blir en anpassad titel som "
+"döljer etiketten med fönstrets titel."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8739
@@ -18577,6 +18614,8 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/buildapp/step9\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/buildapp/step9\">Källkod</link>"
 
 #. (itstool) path: chapter/title
 #: C/index-in.docbook:8746
