@@ -112,3 +112,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | bitmap | bitmapp | Binary image representation used by the Image API. |
 | blit / blit call | bildöverföring / bildöverföringsanrop | Copying image data between drawable textures. |
 | joint (2D skeleton) | led | Node that connects a 2D skeleton to other nodes. |
+| bone (skeleton) | ben | Joint in a 2D or 3D skeleton hierarchy. |
+| rest pose | vilopos | Default pose to which a skeleton bone can be reset. |
+| bone angle / bone length | benvinkel / benlängd | 2D skeleton bone properties. |
+| gizmo (editor) | gizmo | Editor visual handle showing a node's orientation or transform. |

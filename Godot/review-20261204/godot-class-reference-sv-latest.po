@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 21:25+0200\n"
+"POT-Creation-Date: 2026-12-04 21:27+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -32995,6 +32995,15 @@ msgid ""
 "menu option, from the code, you need to iterate over the bones to set their "
 "individual rest poses."
 msgstr ""
+"En hierarki av [Bone2D]-noder kan kopplas till en [Skeleton2D] för att styra "
+"och animera andra [Node2D]-noder.\n"
+"Du kan använda noderna [Bone2D] och [Skeleton2D] för att animera 2D-nät som "
+"skapats med UV-redigeraren i [Polygon2D].\n"
+"Varje ben har en [member rest]-egenskap som beskriver viloposen och kan "
+"återställas med [method apply_rest]. Viloposerna anges i förhållande till "
+"benets förälder.\n"
+"I editorn kan du ange viloposen för ett helt skelett med ett menyalternativ. "
+"I kod måste du gå igenom benen och ange viloposen för vart och ett."
 
 #: doc/classes/Bone2D.xml
 #, bbcode-text
@@ -33002,6 +33011,8 @@ msgid ""
 "Resets the bone to the rest pose. This is equivalent to setting [member "
 "Node2D.transform] to [member rest]."
 msgstr ""
+"Återställer benet till viloposen. Detta motsvarar att [member "
+"Node2D.transform] ställs in på [member rest]."
 
 #: doc/classes/Bone2D.xml
 #, bbcode-text
@@ -33011,6 +33022,10 @@ msgid ""
 "[Bone2D] children, then it cannot autocalculate these values and will print "
 "a warning."
 msgstr ""
+"Returnerar om den här [Bone2D] automatiskt beräknar benlängden och "
+"benvinkeln utifrån sitt första [Bone2D]-barn, om ett sådant finns. Om det "
+"inte finns några [Bone2D]-barn går det inte att beräkna värdena automatiskt "
+"och en varning skrivs ut."
 
 #: doc/classes/Bone2D.xml
 #, bbcode-text
@@ -33020,6 +33035,10 @@ msgid ""
 "angle is the rotation of the bone shown by the gizmo, which is unaffected by "
 "the [Bone2D]'s [member Node2D.transform]."
 msgstr ""
+"Returnerar benvinkeln i [Bone2D].\n"
+"[b]Obs:[/b] Den skiljer sig från rotationen för [Bone2D]. Benvinkeln är "
+"rotationen som visas med gizmon och påverkas inte av [member "
+"Node2D.transform]."
 
 #: doc/classes/Bone2D.xml
 #, bbcode-text
@@ -33030,7 +33049,7 @@ msgstr "Returnerar nodens index i hela skelettet. Se [Skeleton2D]."
 #: doc/classes/Bone2D.xml
 #, bbcode-text
 msgid "Returns the length of the bone in the [Bone2D] node."
-msgstr ""
+msgstr "Returnerar benets längd i noden [Bone2D]."
 
 #: doc/classes/Bone2D.xml
 #, bbcode-text
@@ -33038,6 +33057,8 @@ msgid ""
 "Returns the node's [member rest] [Transform2D] if it doesn't have a parent, "
 "or its rest pose relative to its parent."
 msgstr ""
+"Returnerar nodens [member rest] i form av en [Transform2D] om den inte har "
+"en förälder. Annars returneras viloposen i förhållande till föräldern."
 
 #: doc/classes/Bone2D.xml
 #, bbcode-text
@@ -33047,6 +33068,10 @@ msgid ""
 "[Bone2D] node, if one exists. If none exist, the [Bone2D] cannot "
 "automatically calculate these values and will print a warning."
 msgstr ""
+"Om värdet är [code]true[/code] försöker noden [Bone2D] automatiskt beräkna "
+"benvinkeln och benlängden utifrån det första [Bone2D]-barnet, om ett sådant "
+"finns. Om det inte finns några barn går det inte att beräkna värdena "
+"automatiskt och en varning skrivs ut."
 
 #: doc/classes/Bone2D.xml
 #, bbcode-text
@@ -33057,11 +33082,16 @@ msgid ""
 "angle is the rotation of the bone shown by the gizmo, which is unaffected by "
 "the [Bone2D]'s [member Node2D.transform]."
 msgstr ""
+"Anger benvinkeln för [Bone2D]. Vanligtvis anges rotationen från den här "
+"[Bone2D] till en underordnad [Bone2D]-nod.\n"
+"[b]Obs:[/b] Den skiljer sig från rotationen för [Bone2D]. Benvinkeln är "
+"rotationen som visas med gizmon och påverkas inte av [member "
+"Node2D.transform]."
 
 #: doc/classes/Bone2D.xml
 #, bbcode-text
 msgid "Sets the length of the bone in the [Bone2D]."
-msgstr ""
+msgstr "Anger benlängden i [Bone2D]."
 
 #: doc/classes/Bone2D.xml
 #, bbcode-text
@@ -33078,6 +33108,8 @@ msgid ""
 "А node that dynamically copies or overrides the 3D transform of a bone in "
 "its parent [Skeleton3D]."
 msgstr ""
+"En nod som dynamiskt kopierar eller åsidosätter 3D-transformeringen för ett "
+"ben i den överordnade [Skeleton3D]."
 
 #: doc/classes/BoneAttachment3D.xml
 #, bbcode-text
@@ -33086,6 +33118,9 @@ msgid ""
 "that the [BoneAttachment3D] node will either dynamically copy or override "
 "the 3D transform of the selected bone."
 msgstr ""
+"Den här noden väljer ett ben i [Skeleton3D] och fäster sig vid det. Noden "
+"[BoneAttachment3D] kopierar då dynamiskt 3D-transformeringen för det valda "
+"benet eller åsidosätter den."
 
 #: doc/classes/BoneAttachment3D.xml
 #, bbcode-text
@@ -33093,6 +33128,8 @@ msgid ""
 "Returns the parent or external [Skeleton3D] node if it exists, otherwise "
 "returns [code]null[/code]."
 msgstr ""
+"Returnerar noden [Skeleton3D] som är förälder eller extern, om den finns. "
+"Annars returneras [code]null[/code]."
 
 #: doc/classes/BoneAttachment3D.xml
 #, bbcode-text
