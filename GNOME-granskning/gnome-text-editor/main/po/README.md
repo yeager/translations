@@ -2,7 +2,7 @@
 
 - GNOME-aktivitet: <https://l10n.gnome.org/vertimus/gnome-text-editor/main/po/sv/>
 - Aktuell POT: 292 aktiva poster. Den hämtade svenska katalogen hade 6 oöversatta och 4 fuzzy-poster; den granskade filen har 0 oöversatta och 0 fuzzy.
-- Granskning: hela katalogen är radgranskad. Sex nya översättningar har tillkommit och 52 befintliga poster har rättats för idiomatik, grammatik, teknisk betydelse och konsekvent GNOME-terminologi.
+- Granskning: alla 292 poster är radgranskade. Sex tomma poster har översatts, 52 tidigare översatta poster har rättats och fyra fuzzy-poster har granskats, fått uppdaterad text och markerats som färdiga. Totalt ändrades 62 svenska textposter.
 - Acceleratorer: inga `_ä`, `_å` eller `_ö`; acceleratorerna använder ASCII-bokstäver.
 - Validering: `msgfmt --check` och `l10n-lint --check --language sv` utan fel. Aktuell POT och granskad katalog har samma uppsättning aktiva nycklar; pluralformen för `%u` har kontrollerats separat.
 - Hunspell: tekniska identifierare och avsiktliga förkortningar är manuellt kontrollerade undantag, bland annat `GtkSourceView`, `NSURL`, `NULL`, `ILCreateFromPath`, `LF`, `CR`, `UTF-8`, `editorconfig` och kommandoflaggan `--ignore-session`. Fragment som uppstår när Hunspell delar acceleratorsträngar ignoreras.
@@ -47,3 +47,10 @@ Uppdateringen skickades därefter till Damned Lies 2026-12-03 med kommentaren `G
 - Damned Lies aktivitetssida kontrollerad idag. Senaste POT har 292 poster, SHA-256 `82109b43a8f9b7c192d1049c19946ecd5159b429f95a7e55eaf5a985f1f3709d`. Den aktuella PO-filen från tjänsten är 282/4/6 (4 fuzzy och 6 oöversatta); vår granskade fil matchar POT-nycklarna och är 292/0/0. Ingen ny textändring behövdes i den här kontrollen.
 - `msgfmt --check --check-format` och `msgcmp --use-fuzzy` godkända. `l10n-lint --language sv --reference` kördes utan `--gtk`: 0 fel, 1 varningar och 12 informationsnotiser. Varningen gäller den korrekta svenska pluralformen `Ungefär %u år sedan`; informationsnotiserna gäller flyttade ASCII-acceleratorer.
 - Hunspell-SV kördes med markup och acceleratorunderstreck borttagna. 24 flaggade token granskades; de är dokumenterade tekniska namn, Mallard-metadata eller korrekta svenska sammansättningar. Rålista: `hunspell-unknown-2026-12-04-refresh.txt`.
+
+
+## Damned Lies-status — 2026-12-04
+
+- Senaste POT och granskningsfil har samma 292 aktiva nycklar; den granskade filen är 292/0/0.
+- Filen skickades 2026-12-03 med `Granskad och klar` (åtgärd 1583614). Aktivitetshistoriken visar den kompletta sammanslagna filen, men den aktuella PO-endpointen returnerar fortfarande 282/4/6. Status är därför blockerad tills live-filen återspeglar den sammanslagna katalogen.
+- Kvar att radgranska lokalt: **0**. Kvar öppna i Damned Lies live-statistik: **10** (4 fuzzy, 6 oöversatta).

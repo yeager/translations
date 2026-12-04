@@ -5,7 +5,7 @@
 - Statistik från Damned Lies före och efter granskningen: 64 översatta, 1 fuzzy, 0 oöversatta (65 totalt).
 - Lokal granskning: 65 poster, 0 fuzzy, 0 oöversatta.
 - Rättade befintliga, användarsynliga översättningar: 26. Nya översättningar: 0. En fuzzy Mallard-mediereferens synkroniserades med källans hash; den är inte användartext.
-- Ändringarna är lokala och arkiverade; inget har skickats till GNOME.
+- Uppladdad till Damned Lies 2026-12-03 med kommentaren `Granskad och klar` (åtgärd 1583616). Aktivitetshistoriken visar 65/0/0, men aktuell PO-endpoint visar fortfarande 64/1/0; detta är en serverstatusavvikelse, inte kvarvarande lokal granskning.
 - Validering: `msgfmt --check --check-format`, `msgcmp` och `l10n-lint --language sv --reference gnome-text-editor-help.main.pot` godkända. Egen kontroll av PO/POT-nycklar, markup, formatplatshållare och radbrytningar: inga avvikelser.
 - Hunspell-SV: kvarvarande okända ord dokumenterade i `hunspell-undantag-2026-12-03.md`; kontrollen exkluderade Mallard-metadata.
 - TMX uppdaterad med granskade svenska hjälpsträngar; se `gnome-tm-update-2026-12-03.json`.
