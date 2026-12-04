@@ -1415,3 +1415,8 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | meta-package | metapaket | Paket som grupperar flera moduler. |
 | moduleset | modulsamling | JHbuilds grupp av moduler och beroenden. |
 | skeleton project | projektmall | Startmall för ett bindningsprojekt. |
+| boxed type | boxad typ | GObject-term för typer som lagras i en boxed representation. |
+| vfunc / virtual function | virtuell funktion | Använd den svenska termen i löptext; behåll `vfunc` i API- och filnamn. |
+| .defs file | .defs-fil | Verktygens format för API-definitioner; filändelsen lämnas oförändrad. |
+| GIR file | GIR-fil | GObject Introspection Repository-fil. |
+| GObject-introspection | GObject-introspection | Projektnamn skrivs oförändrat. |

@@ -358,3 +358,9 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - **huvudfilen** i betydelsen main include file och **pkg-config-filen**: etablerade termer i C-/byggsammanhang.
 - `jhbuild`, `gtkmm`, `glibmm`, `mm-common`, `gmmproc`, `GObject`, `Meson`, `Autotools`, `Ninja`, `regexxer`, `pkg-config`, `git`, `C++`, `.modules`, `.defs`, `.hg`, `.ccg`, `.h`, `.cc`, `.in`, `.pc`, `meson.build`, `jhbuildrc`, `buildroot`, `use_local_modulesets`, `meta-gnome-core`, `libsomething`, `SKELETON`, `LIBSOMETHING`, `Joe Hacker`, `joe@exempel.se`: produktnamn, verktyg, kommando-/variabelnamn, filnamn och avsiktliga ersättningsvärden.
 - Hunspell delade bindestreckssammansättningar som **-konfigurationen**, **-miljön**, **-skalet**, **-installation** och **-beroenden**. Den markerade shell-kommandoraden och filändelserna är avsiktligt oförändrade.
+
+## Batch 065 — 2026-12-04
+
+- **boxade typer**, **uppräkningstyper**, **virtuella funktioner**, **funktionspekare**, **objekt-API**, **GObject-baserade**: korrekt svensk teknisk terminologi. *Vfunc* används som kortform där källan har den formen; löptexten använder *virtuell funktion*.
+- `.defs`, `.hg`, `.ccg`, `.h`, `.cc`, `.xml`, `.sh`, `.py`, `.pl`, `.pc`, `GIR`, `vfuncs.defs`, `gmmproc`, `mmgir`, `h2def.py`, `enumextract.py`, `GObject-introspection`, `GObject`, `glibmm`, `gtkmm`, `Meson`, `Lisp`, `generate_extra_defs`, `defs_basefiles`, `hg_ccg_basenames`, `extra_cc_files`, `extra_h_files`, `GObject`-typer: filändelser, filnamn, variabler, verktyg eller API-termer.
+- Hunspell delade bindestrecksformer som **GObject-baserade**, **.ccg-filer**, **.defs-filerna** och **-källfiler**; dessa former är korrekta sammansättningar.
