@@ -677,3 +677,9 @@ Corrected the PackedScene overview example to keep the source numeral `3` unchan
 Uploaded 20 reviewed empty `ParticleProcessMaterial` entries using a fresh full PO download and full-file upload to Hosted Weblate. A second full PO download confirmed each target. The live class reference now reports 13,512/24,695 translated, 2 fuzzy entries, and 71 failing checks.
 
 Validation: `msgfmt --check` passes (only two pre-existing default header warnings); `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings. A Hunspell-sv pass was run with Godot markup and code identifiers filtered; remaining unknowns are class/type identifiers and reviewed technical compounds (`partikelattraktorer`, `partikelssystemets`, `hörnfärger`) recorded in the Godot term list. No dictionary source changes were made.
+
+## Class-reference batch 112
+
+Uploaded and re-downloaded the full PO after adding 12 short AStar2D/AStar3D and Container descriptions. Verified all 12 target strings against a fresh full-file download. Live class-reference status: 13,524/24,695 translated, 2 fuzzy entries, 71 failing checks.
+
+Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings.
