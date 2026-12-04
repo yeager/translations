@@ -785,3 +785,10 @@ Validation: full-catalog `msgfmt --check` passes with the same two default heade
 Uploaded nine spectrum-analyzer descriptions and verified each string in a fresh complete PO. Live status is 13,737/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology`, `svlang skrivregler`, and Hunspell-sv (markup removed) report no issues. No triple-letter runs occur in these translations.
+
+
+## Class-reference batch 130
+
+Uploaded eight audio recording, stereo manipulation, and Doppler listener descriptions, then verified every target in a fresh whole-file PO. Live status is 13,747/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `svlang skrivregler` and Hunspell-sv (markup removed) report no issues. `l10n-lint` reports no errors and one known URL parser warning on the Doppler-effect BBCode link; the URL target remains unchanged. The separate Hunspell dictionary scan found 33 entries with triple repeated letters, including acronyms and likely misspellings; dictionary cleanup remains a separate review item.
