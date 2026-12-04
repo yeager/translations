@@ -1,0 +1,30 @@
+# Godot Swedish terminology
+
+Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-lint` and `svlang`. General FOSS suggestions are contextual; API identifiers and Godot UI labels take precedence in this project.
+
+| English / source form | Swedish target | Usage note / evidence |
+|---|---|---|
+| Animation | animering | FOSS term bank canonical term; use `animation` only in identifiers and fixed UI names. |
+| Animation Player | animationsspelare | Established Godot prose term; class identifier remains `[AnimationPlayer]`. |
+| Animation track | animeringsspår | Preserve exact track names and code paths. |
+| blend space | blandningsrymd | Godot catalog usage; differs from the general FOSS term-bank suggestion `toningsrymd`. |
+| blend point | blandningspunkt | Godot catalog usage. |
+| blend shape | blendform / blendformer | Use these compounds in prose; preserve fixed editor label `Blend Shape` where it is a UI string. |
+| cross-fade | övertoning | Godot TM and existing class-reference usage; general FOSS suggestion `övergång` is less specific here. |
+| interpolation | interpolering | FOSS term-bank suggestion, also established in Godot strings. |
+| input port | ingångsport | FOSS term-bank canonical term. |
+| Call Method track | Anropa metod-spår / spår av typen ”Anropa metod” | Follow the Godot editor label `Call Method Track...` → `Anropa metod-spår…`; do not leave the UI label in English in prose. |
+| area light | områdesljus | Exact Swedish TM match. |
+| mesh | nät | FOSS term-bank canonical term for prose. Keep API type `[Mesh]` and product identifiers unchanged. |
+| Array / array | `Array` / array | Keep the Godot type identifier unchanged. In ordinary prose use `array`; do not use general FOSS `matris`, which is misleading for this container. |
+| Dictionary | `Dictionary` | Keep the Godot type identifier unchanged. |
+| root motion | rotförflyttning | Use in explanatory prose; keep identifiers unchanged. |
+| occlusion culling | ocklusionseliminering | Established Godot catalog term. |
+| process frame | bearbetningstillfälle / bearbetningsbildruta | Use the natural form for the sentence; do not calque `process` as an English noun. |
+| Call Method | anropsmetod | General FOSS suggestion; when naming the Godot editor track, use the UI label above. |
+
+## Tool-derived decisions
+
+- Exact FOSS term-bank and TM lookups: `Animation` → `Animering`, `Blend Space` → `Toningsrymd`, `Call Method` → `Anropsmetod`, `Cross-fade` → `Övergång`, `Interpolation` → `Interpolering`, `input port` → `ingångsport`, and `mesh` → `nät`.
+- Godot-specific exceptions were checked against `properties-sv.po`, `editor-sv.po`, the live class-reference PO, and exact TM matches. In particular, Godot uses `blandningsrymd` in existing reference strings, `övertoning` for animation fades, and `Anropa metod` for the editor track label.
+- The general TM entries are suggestions, not automatic replacements; confirm every occurrence in context and preserve code, markup, names and case.
