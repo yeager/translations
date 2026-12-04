@@ -505,3 +505,7 @@ The latest live full download has 13,131 translated strings and 11,564 empty str
 ## Godot terminology list and Class Reference corrections
 
 Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence with Godot-specific decisions, then used it to correct three existing Class Reference targets: two `Call Method` references now match the editor label “Anropa metod”, and generic `Mesh` prose uses the FOSS term-bank `nät`. Validation on the correction delta: `l10n-lint --terminology` (0 issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; no unknown terms), and no three identical consecutive letters in Swedish prose. Uploaded through the Weblate API as a whole PO and verified with a fresh full download; coverage remains 13,276 translated and 11,417 empty.
+
+## Documentation batch 012
+
+`documentation-batch-012.po` adds three reviewed RichTextLabel effect headings: Wave → “Våg”, Pulse → “Puls”, and Fade → “Toning”. WebXR `grip` is an API field in a code-style table and remains unchanged; SMAA remains an acronym. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; no unknown terms), and no three identical consecutive letters in Swedish prose. Uploaded the complete PO after a fresh Weblate download and verified it with a second full download: 20,367/29,722 translated, 9,355 empty.
