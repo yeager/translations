@@ -585,3 +585,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Class Reference batch 090
 
 `class-reference-batch-090.po` adds 6 descriptions for thread naming, safe file writing, environment variables, frame delta smoothing and low-processor modes. API references and markup were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (only reviewed project/platform terms flagged), no three identical consecutive letters, and all code content matches the source. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 6 targets. Weblate now reports 13,332 translated, 11,361 empty and 68 failing checks (two fuzzy entries are included in the 13,334 non-empty PO strings).
+
+## Class Reference batch 091
+
+`class-reference-batch-091.po` adds 3 OS descriptions for automatic restart, opening resources and opening file locations. Command examples, URI values, API references and markup were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (only reviewed code/API/platform terms flagged), no three identical consecutive letters, and code contents and link counts match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 3 targets. Weblate now reports 13,335 translated, 11,358 empty and 68 failing checks (two fuzzy entries are included in the 13,337 non-empty PO strings).
