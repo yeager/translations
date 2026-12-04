@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 19:04+0200\n"
+"POT-Creation-Date: 2026-12-04 19:06+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -130443,6 +130443,20 @@ msgid ""
 "[code]false[/code] if it's empty. Otherwise, a packed array will always "
 "evaluate to [code]true[/code]."
 msgstr ""
+"En array som är särskilt utformad för att lagra 32-bitars flyttal (float). "
+"Data lagras tätt, vilket sparar minne för stora arrayer.\n"
+"Om du behöver packa 64-bitars flyttal tätt kan du läsa mer om "
+"[PackedFloat64Array].\n"
+"[b]Obs:[/b] Packade arrayer skickas alltid som referenser. Om du vill få en "
+"kopia som kan ändras oberoende av originalet använder du [method duplicate]. "
+"Detta gäller [i]inte[/i] inbyggda egenskaper och metoder. I dessa fall är "
+"den returnerade packade arrayen en kopia, och ändringar i den påverkar "
+"[i]inte[/i] originalvärdet. Om du vill uppdatera en inbyggd egenskap av den "
+"här typen ändrar du den returnerade arrayen och tilldelar den sedan "
+"egenskapen igen.\n"
+"[b]Obs:[/b] I ett booleskt sammanhang utvärderas en packad array som "
+"[code]false[/code] om den är tom. Annars utvärderas den alltid som "
+"[code]true[/code]."
 
 #: doc/classes/PackedFloat32Array.xml
 #, bbcode-text
@@ -130486,6 +130500,15 @@ msgid ""
 "numbers. Therefore, the results from this method may not be accurate if NaNs "
 "are included."
 msgstr ""
+"Söker med binärsökning efter indexet för ett befintligt värde, eller efter "
+"indexet där värdet ska infogas för att behålla sorteringen om det inte redan "
+"finns i arrayen. Du kan ange [param before] som tillval. Om värdet är "
+"[code]false[/code] placeras det returnerade indexet efter alla befintliga "
+"förekomster av värdet i arrayen.\n"
+"[b]Obs:[/b] Om [method bsearch] anropas på en osorterad array blir "
+"resultatet oförutsägbart.\n"
+"[b]Obs:[/b] [constant @GDScript.NAN] fungerar inte som andra tal. Resultatet "
+"från metoden kan därför bli felaktigt om arrayen innehåller NaN-värden."
 
 #: doc/classes/PackedFloat32Array.xml
 #: doc/classes/PackedFloat64Array.xml
@@ -130496,6 +130519,9 @@ msgid ""
 "numbers. Therefore, the results from this method may not be accurate if NaNs "
 "are included."
 msgstr ""
+"Returnerar antalet gånger ett element förekommer i arrayen.\n"
+"[b]Obs:[/b] [constant @GDScript.NAN] fungerar inte som andra tal. Resultatet "
+"från metoden kan därför bli felaktigt om arrayen innehåller NaN-värden."
 
 #: doc/classes/PackedFloat32Array.xml
 #: doc/classes/PackedFloat64Array.xml
@@ -130509,6 +130535,12 @@ msgid ""
 "numbers. Therefore, the results from this method may not be accurate if NaNs "
 "are included."
 msgstr ""
+"Tar bort det första förekommande värdet ur arrayen och returnerar "
+"[code]true[/code]. Om värdet inte finns i arrayen händer ingenting och "
+"[code]false[/code] returneras. Om du vill ta bort ett element med dess index "
+"använder du [method remove_at].\n"
+"[b]Obs:[/b] [constant @GDScript.NAN] fungerar inte som andra tal. Resultatet "
+"från metoden kan därför bli felaktigt om arrayen innehåller NaN-värden."
 
 #: doc/classes/PackedFloat32Array.xml
 #: doc/classes/PackedFloat64Array.xml
@@ -130520,6 +130552,10 @@ msgid ""
 "numbers. Therefore, the results from this method may not be accurate if NaNs "
 "are included."
 msgstr ""
+"Söker efter ett värde i arrayen och returnerar dess index, eller [code]-1[/"
+"code] om värdet inte hittas. Du kan ange ett startindex för sökningen.\n"
+"[b]Obs:[/b] [constant @GDScript.NAN] fungerar inte som andra tal. Resultatet "
+"från metoden kan därför bli felaktigt om arrayen innehåller NaN-värden."
 
 #: doc/classes/PackedFloat32Array.xml
 #, bbcode-text
@@ -130531,6 +130567,12 @@ msgid ""
 "Most notably, when this method fails, it doesn't pause project execution if "
 "run from the editor."
 msgstr ""
+"Returnerar 32-bitarsflyttalet vid det angivna [param index] i arrayen. Om "
+"[param index] är utanför gränserna eller negativt misslyckas metoden och "
+"returnerar [code]0.0[/code].\n"
+"Metoden liknar operatorn [code][][/code], men fungerar inte helt likadant. "
+"Framför allt pausas inte projektkörningen om metoden misslyckas när den "
+"anropas från editorn."
 
 #: doc/classes/PackedFloat32Array.xml
 #: doc/classes/PackedFloat64Array.xml
@@ -130541,6 +130583,9 @@ msgid ""
 "numbers. Therefore, the results from this method may not be accurate if NaNs "
 "are included."
 msgstr ""
+"Returnerar [code]true[/code] om arrayen innehåller [param value].\n"
+"[b]Obs:[/b] [constant @GDScript.NAN] fungerar inte som andra tal. Resultatet "
+"från metoden kan därför bli felaktigt om arrayen innehåller NaN-värden."
 
 #: doc/classes/PackedFloat32Array.xml
 #: doc/classes/PackedFloat64Array.xml
@@ -130553,6 +130598,11 @@ msgid ""
 "numbers. Therefore, the results from this method may not be accurate if NaNs "
 "are included."
 msgstr ""
+"Söker igenom arrayen i omvänd ordning. Du kan ange ett startindex för "
+"sökningen. Om värdet är negativt räknas startindexet från slutet av "
+"arrayen.\n"
+"[b]Obs:[/b] [constant @GDScript.NAN] fungerar inte som andra tal. Resultatet "
+"från metoden kan därför bli felaktigt om arrayen innehåller NaN-värden."
 
 #: doc/classes/PackedFloat32Array.xml
 #: doc/classes/PackedFloat64Array.xml
@@ -130592,6 +130642,9 @@ msgid ""
 "numbers. Therefore, the results from this method may not be accurate if NaNs "
 "are included."
 msgstr ""
+"Sorterar arrayens element i stigande ordning.\n"
+"[b]Obs:[/b] [constant @GDScript.NAN] fungerar inte som andra tal. Resultatet "
+"från metoden kan därför bli felaktigt om arrayen innehåller NaN-värden."
 
 #: doc/classes/PackedFloat32Array.xml
 #, bbcode-text
@@ -130600,6 +130653,9 @@ msgid ""
 "element has been encoded as 4 bytes.\n"
 "The size of the new array will be [code]float32_array.size() * 4[/code]."
 msgstr ""
+"Returnerar en kopia av data konverterade till en [PackedByteArray], där "
+"varje element har kodats som 4 byte.\n"
+"Den nya arrayens storlek blir [code]float32_array.size() * 4[/code]."
 
 #: doc/classes/PackedFloat32Array.xml
 #, bbcode-text
