@@ -1079,3 +1079,10 @@ Validation: `svlang skrivregler` passes; `l10n-lint --language sv --skip-fuzzy` 
 Uploaded 23 camera-feed, CanvasItem and 2D drawing descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,257/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuzzy` pass with one informational boundary notice; Hunspell-sv found technical compounds/API terms only, and repeated-letter scan found no triple-letter sequences. Shader and GDScript examples are preserved exactly.
+
+
+## Class-reference batch 172
+
+Uploaded 28 CanvasItem drawing and transform descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,285/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuzzy` pass. Hunspell-sv found technical identifiers and compounds only, and repeated-letter scan found no triple-letter sequences. Shader formula and example code are preserved exactly.
