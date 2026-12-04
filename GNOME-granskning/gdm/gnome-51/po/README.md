@@ -19,10 +19,6 @@ Alla 118 poster finns både i huvudgrenens nyligen granskade katalog och i gnome
 - Format- och acceleratorjämförelse: 0 avvikelser.
 - `hunspell -d sv_SE`: körd på aktiva poster. Undantag: GDM/GNOME/PAM/XDMCP och dconf, `system-db`, `root`, `true`, CLI-ord och `--help`, översättningsbara sammansättningar/ordformer som `växlingsbar` och `autentiseringshjälpprocess`, samt hjälparsfragment från acceleratorer och formatsträngar. Inga stavfel hittades. Inaktuella PO-poster ingick inte i kontrollen.
 
-## Insändningsstatus
-
-Ingen uppladdning har gjorts. Damned Lies kräver autentisering och medlemskap i svenska teamet för att skapa en ny åtgärd. Katalogen är komplett lokalt men blockerad för insändning.
-
 ## Filer
 
 - Original: `gdm.gnome-51.sv.original.po`
@@ -31,6 +27,7 @@ Ingen uppladdning har gjorts. Damned Lies kräver autentisering och medlemskap i
 - POT: `gdm.gnome-51.pot`
 - Radgranskningslogg: `review-audit.tsv`
 - Upstream-commit: `upstream-commit.txt`
-## Live-status 2026-12-02
 
-Damned Lies varnar för aktivitet på grenarna main och en gren utanför arbetsomfånget. gnome-50 är utanför arbetsomfånget; för att undvika parallell aktivitet avvaktar uppladdningen av gnome-51. Live-API 2026-12-02 visar 118/0/0 och uppladdningsåtgärd finns.
+## Inskickningsstatus
+
+Uppladdad till GNOME Damned Lies 2026-12-04 med kommentaren **Granskad och klar** (åtgärd [1583735](https://l10n.gnome.org/vertimus/gdm/gnome-51/po/sv/)). Aktuell POT kontrollerad 2026-12-04 (SHA-256 `c5a3c865b46612009ea24519025a05a860ad2a2a725e93b31c30d17568b21da1`); statistik 118/0/0. 5 befintliga översättningar rättades och inga nya strängar behövde översättas. Den inskickade sammanslagna PO-filen matchar den granskade filen exakt; `msgfmt --check --check-format` godkändes. Validering från granskningen godkänd; aktuell POT matchar granskat PO och msgfmt är godkänt. Aktivitetssidan visade en varning om parallell aktivitet på en annan gren vid uppladdningen. Damned Lies accepterade ändå åtgärden; den granskade filen och den sammanslagna PO-filen har verifierats. Inga andra grenar har ändrats.

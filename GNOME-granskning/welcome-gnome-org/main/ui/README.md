@@ -21,10 +21,6 @@ Samtliga aktiva poster jämfördes med senaste POT och granskades rad för rad. 
 - Egen strukturell kontroll: inga skillnader i platshållare, HTML-taggar, URL:er, Markdown-länkmål eller radbrytningar. Kodspann jämfördes som mängd eftersom svensk meningsordning flyttar exempelvis `.ssh` och `.pub` utan att ändra innehållet.
 - Acceleratorer: ej tillämpligt; katalogen innehåller inga acceleratornycklar.
 
-## Uppladdningsstatus
-
-Ingen inskickning har gjorts. Den aktuella aktivitetssidan säger: “You need to be authenticated and member of the Swedish team.” Det är åtkomstkravet för att skapa en åtgärd i Damned Lies. Se [sparad aktivitetssida](activity-current.html) och [valideringsresultat](validation-current.json).
-
 ## Filer
 
 - Original: `welcome.gnome.org.main.ui.sv.original.po`
@@ -33,3 +29,7 @@ Ingen inskickning har gjorts. Den aktuella aktivitetssidan säger: “You need t
 - POT: `welcome.gnome.org.main.ui.pot`
 - l10n-lint: `l10n-lint.json`
 - Hunspell-undantag: `hunspell-undantag.md`
+
+## Inskickningsstatus
+
+Uppladdad till GNOME Damned Lies 2026-12-04 med kommentaren **Granskad och klar** (åtgärd [1583740](https://l10n.gnome.org/vertimus/welcome-gnome-org/main/ui/sv/)). Aktuell POT kontrollerad 2026-12-04 (SHA-256 `0525a056bc4327f5eb59d3679da0bb09c5cfd2d74bd0c6b6bf047b1da15a7e36`); statistik 291/0/0. 161 befintliga översättningar rättades och inga nya strängar behövde översättas. Den inskickade sammanslagna PO-filen matchar den granskade filen exakt; `msgfmt --check --check-format` godkändes. l10n-lint: 0 fel och 0 varningar; strukturella kontroller godkända.

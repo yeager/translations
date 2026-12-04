@@ -20,10 +20,6 @@ Rättelserna omfattar bland annat spelinstruktioner, tangentbordsstyrning och sv
 - Hunspell-SV (`sv_SE`): körd på översatt löptext. Rimliga namn- och licensundantag finns i [hunspell-undantag.md](hunspell-undantag.md); råutdata i `hunspell-unknown.txt`.
 - `Last-Translator`: Daniel Nylander <gnome@danielnylander.se>.
 
-## Uppladdning
-
-Damned Lies API visar endast `ReserveForTranslation` och `WriteAComment`; `UploadTranslation` är inte tillgänglig. Aktivitetssidan anger att uppladdning kräver medlemskap i den svenska gruppen. Därför är filen externt blockerad från inskickning. Se [aktuell API-status och åtgärdslista](api-current.json) och [aktivitetssidan](activity-current.html).
-
 ## Filer
 
 - Original: `gnome-taquin-help.master.sv.original.po`
@@ -31,6 +27,7 @@ Damned Lies API visar endast `ReserveForTranslation` och `WriteAComment`; `Uploa
 - Diff: `gnome-taquin-help.master.sv.review.diff`
 - Senaste POT: `gnome-taquin-help.master.pot`
 - Validering: `validation-current.json`, `l10n-lint.json`
-## Live-status 2026-12-02
 
-Live-API 2026-12-02 visar 66/0/0, men UploadTranslation saknas (endast ReserveForTranslation och WriteAComment).
+## Inskickningsstatus
+
+Uppladdad till GNOME Damned Lies 2026-12-04 med kommentaren **Granskad och klar** (åtgärd [1583733](https://l10n.gnome.org/vertimus/gnome-taquin/master/help/sv/)). Aktuell POT kontrollerad 2026-12-04 (SHA-256 `28fe6154ac2ca1a082cc2399f09b4f0bc2b4c2ffee36322ea486c676a8a07609`); statistik 66/0/0. 38 befintliga översättningar rättades och inga nya strängar behövde översättas. Den inskickade sammanslagna PO-filen matchar den granskade filen exakt; `msgfmt --check --check-format` godkändes. l10n-lint: 0 fel, 2 varningar och 1 informationsnotis; samtliga varningar är dokumenterade.

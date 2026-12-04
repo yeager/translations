@@ -22,10 +22,6 @@ Rättade bland annat stela formuleringar, inkonsekventa termer för fallande klo
 - Hunspell-SV: tre godtagna undantag (produktnamn/sammansättning och spelnamn); se `hunspell-undantag.md`.
 - `Last-Translator`: Daniel Nylander <gnome@danielnylander.se>.
 
-## Insändningsstatus
-
-Lokalt färdiggranskad men blockerad för insändning. Aktivitetssidan visar att en annan gren (`main`) har pågående aktivitet och anger att användaren behöver vara inloggad och medlem i Swedish-teamet för att skapa en åtgärd. Ingen ändring har skickats till Damned Lies.
-
 ## Arkivfiler
 
 - [Original PO](quadrapassel.gnome-51.sv.original.po)
@@ -38,11 +34,7 @@ Lokalt färdiggranskad men blockerad för insändning. Aktivitetssidan visar att
 - [Formatkontroll](format-check.json)
 - [Hunspell-undantag](hunspell-undantag.md)
 - [Källfiler och SHA-256](source-checksums.json) · [Upstream-commit](upstream-commit.json)
-## Live-status 2026-12-02
 
-Damned Lies varnar för pågående aktivitet på grenen main. Live-API 2026-12-02 visar 103/0/0 och uppladdningsåtgärd finns; vänta tills grenvarningen är borta.
+## Inskickningsstatus
 
-
-## Live-kontroll 2026-12-03
-
-API-statistik: 103/0/0. API:t erbjuder `UploadTranslation`, men aktivitetssidan fortsätter att varna om pågående aktivitet på `main` och uppmanar till aktivitet i en enda gren åt gången. Uppladdningen avvaktar därför tills den konflikten har lösts. Aktuell aktivitetssida och API-svar sparades i `activity-current-2026-12-03.html`, `live-stats-2026-12-03.json` och `available-actions-2026-12-03.json`.
+Uppladdad till GNOME Damned Lies 2026-12-04 med kommentaren **Granskad och klar** (åtgärd [1583737](https://l10n.gnome.org/vertimus/quadrapassel/gnome-51/po/sv/)). Aktuell POT kontrollerad 2026-12-04 (SHA-256 `c8a1b0925b67de8b989650f1af1a83277d9109ed5ddc8dfcd8c975d2592af0a6`); statistik 103/0/0. 54 befintliga översättningar rättades och inga nya strängar behövde översättas. Den inskickade sammanslagna PO-filen matchar den granskade filen exakt; `msgfmt --check --check-format` godkändes. l10n-lint: 0 fel och 0 varningar; aktuell POT matchar granskat PO och msgfmt är godkänt. Aktivitetssidan visade en varning om parallell aktivitet på en annan gren vid uppladdningen. Damned Lies accepterade ändå åtgärden; den granskade filen och den sammanslagna PO-filen har verifierats. Inga andra grenar har ändrats.

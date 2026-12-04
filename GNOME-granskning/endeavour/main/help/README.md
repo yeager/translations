@@ -22,10 +22,6 @@ Granskningen använde GNOME-TM och GNOME-terminologin för bland annat `header b
 - `hunspell -d sv_SE`: körd på alla översatta strängar. Godtagna namn/termer: `Discourse`, `Endeavour`, `Matrix-kanalen` och `pilikonen` (sammansättning för pilikon).
 - `yelp-check` och `itstool` är inte installerade; XML och markup kontrollerades separat.
 
-## Insändningsstatus
-
-Ingen uppladdning har gjorts. Aktivitetssidan visar inga aktuella åtgärder och meddelar att en autentiserad användare måste vara medlem i svenska teamet för att skicka en ny åtgärd. Detta är den exakta externa spärren; katalogen är därför markerad som färdig men blockerad i inventeringen.
-
 ## Filer
 
 - Original från Damned Lies: `endeavour.main.help.sv.original.po`
@@ -34,6 +30,7 @@ Ingen uppladdning har gjorts. Aktivitetssidan visar inga aktuella åtgärder och
 - Senaste POT: `endeavour.main.help.pot`
 - Radgranskningslogg: `review-audit.tsv`
 - Upstream-commit: `upstream-commit.txt`
-## Live-status 2026-12-02
 
-Damned Lies API returnerar HTTP 404 för komponentens endpoint. Uppladdningsbarhet och aktuell status kan därför inte verifieras.
+## Inskickningsstatus
+
+Uppladdad till GNOME Damned Lies 2026-12-04 med kommentaren **Granskad och klar** (åtgärd [1583738](https://l10n.gnome.org/vertimus/endeavour/main/help/sv/)). Aktuell POT kontrollerad 2026-12-04 (SHA-256 `52e530c42ee633a64bc145e46e5bbce57a29274298e79f3e7296c4a6e4f6de38`); statistik 86/0/0. 46 befintliga översättningar rättades och inga nya strängar behövde översättas. Den inskickade sammanslagna PO-filen matchar den granskade filen exakt; `msgfmt --check --check-format` godkändes. l10n-lint: 0 fel och 0 varningar; XML, markup, platshållare och formatkontroller godkända.
