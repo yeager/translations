@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:32+0200\n"
+"POT-Creation-Date: 2026-12-05 00:34+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -64789,6 +64789,8 @@ msgid ""
 "OpenGL texture format GL_RGBA32F where there are four components, each a 32-"
 "bit floating-point value."
 msgstr ""
+"OpenGL-texturformatet GL_RGBA32F med fyra komponenter, där varje komponent "
+"är ett flyttal på 32 bitar."
 
 #: doc/classes/DTLSServer.xml
 #, bbcode-text
@@ -65047,7 +65049,7 @@ msgstr ""
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
 msgid "Plugin for adding custom context menus in the editor."
-msgstr ""
+msgstr "Insticksprogram för att lägga till anpassade snabbmenyer i editorn."
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65058,6 +65060,11 @@ msgid ""
 "See [enum ContextMenuSlot] for the list of available areas where context "
 "menu plugins are supported."
 msgstr ""
+"[EditorContextMenuPlugin] gör det möjligt att lägga till anpassade "
+"alternativ i editorns snabbmeny. Registrera dem med [method "
+"EditorPlugin.add_context_menu_plugin].\n"
+"Se [enum ContextMenuSlot] för en lista över områden där "
+"snabbmenyinsticksprogram stöds."
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65068,6 +65075,11 @@ msgid ""
 "context data, which differs depending on the context menu slot. See the "
 "descriptions of [enum ContextMenuSlot] for more information."
 msgstr ""
+"Anropas när en snabbmeny skapas. Anpassade alternativ kan läggas till med "
+"funktionerna [method add_context_menu_item] eller [method "
+"add_context_menu_item_from_shortcut]. [param data] innehåller kontextdata, "
+"som varierar beroende på snabbmenyns plats. Se beskrivningarna av [enum "
+"ContextMenuSlot] för mer information."
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65080,6 +65092,8 @@ msgid ""
 "[b]Note:[/b] Implementing this method makes the shortcut callbacks receive "
 "legacy data (for compatibility reasons)."
 msgstr ""
+"[b]Obs:[/b] Om den här metoden implementeras får återanrop för kortkommandon "
+"äldre data av kompatibilitetsskäl."
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65095,6 +65109,16 @@ msgid ""
 "If you want to assign shortcut to the menu item, use [method "
 "add_context_menu_item_from_shortcut] instead."
 msgstr ""
+"Lägger till ett anpassat alternativ i snabbmenyn för insticksprogrammets "
+"angivna plats. [param callback] ska vara en metod som tar ett argument av "
+"typen [Dictionary]. Den anropas när alternativet aktiveras och får samma "
+"data som [method _get_menu_options].\n"
+"[codeblock]\n"
+"func _get_menu_options(data):\n"
+"\tadd_context_menu_item(\"File Custom options\", handle, ICON)\n"
+"[/codeblock]\n"
+"Om du vill tilldela menyobjektet ett kortkommando använder du i stället "
+"[method add_context_menu_item_from_shortcut]."
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65111,6 +65135,18 @@ msgid ""
 "ICON)\n"
 "[/codeblock]"
 msgstr ""
+"Lägger till ett anpassat alternativ i snabbmenyn för insticksprogrammets "
+"angivna plats. Alternativet får det angivna [param shortcut] och "
+"återanvänder dess återanropsfunktion. Kortkommandot måste först registreras "
+"med [method add_menu_shortcut].\n"
+"[codeblock]\n"
+"func _init():\n"
+"\tadd_menu_shortcut(SHORTCUT, handle)\n"
+"\n"
+"func _get_menu_options(paths):\n"
+"\tadd_context_menu_item_from_shortcut(\"File Custom options\", SHORTCUT, "
+"ICON)\n"
+"[/codeblock]"
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65129,6 +65165,19 @@ msgid ""
 "\tadd_context_submenu_item(\"Set Node Color\", popup_menu)\n"
 "[/codeblock]"
 msgstr ""
+"Lägger till en undermeny i snabbmenyn för insticksprogrammets angivna plats. "
+"Undermenyn hanteras inte automatiskt; du måste själv ansluta till dess "
+"signaler. Undermenyn frigörs dessutom varje gång den visas, så skapa ett "
+"nytt [PopupMenu] varje gång.\n"
+"[codeblock]\n"
+"func _get_menu_options(data):\n"
+"\tvar popup_menu = PopupMenu.new()\n"
+"\tpopup_menu.add_item(\"Blue\")\n"
+"\tpopup_menu.add_item(\"White\")\n"
+"\tpopup_menu.id_pressed.connect(_on_color_submenu_option)\n"
+"\n"
+"\tadd_context_submenu_item(\"Set Node Color\", popup_menu)\n"
+"[/codeblock]"
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65144,6 +65193,16 @@ msgid ""
 "\tadd_menu_shortcut(SHORTCUT, handle)\n"
 "[/codeblock]"
 msgstr ""
+"Registrerar ett kortkommando som hör till insticksprogrammets snabbmeny. "
+"Metoden ska anropas en gång (till exempel i insticksprogrammets [method "
+"Object._init]). [param callback] anropas när användaren trycker på [param "
+"shortcut] medan menyns kontext gäller (till exempel när filsystemsdockan har "
+"fokus). Återanropet ska ta emot en [Dictionary] med samma data som [method "
+"add_context_menu_item].\n"
+"[codeblock]\n"
+"func _init():\n"
+"\tadd_menu_shortcut(SHORTCUT, handle)\n"
+"[/codeblock]"
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
