@@ -967,3 +967,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 material, renderer and stencil preset descriptions; verified all targets in a fresh whole-file PO. Live status is 14,033/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `multipelspridning`, `blädderboksanimering`, and `billboardvisning` to the Godot glossary.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API identifiers removed) signals accepted renderer names and code properties.
+
+
+## Class-reference batch 156
+
+Uploaded 12 stencil comparisons and Basis matrix descriptions; verified all targets in a fresh whole-file PO. Live status is 14,045/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added reviewed matrix and transform terms to the Godot glossary.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and a known BBCode parser warning on five links in the Basis entry. Every destination is preserved exactly. `svlang skrivregler` passes; Hunspell-sv reports proper names and math terms.

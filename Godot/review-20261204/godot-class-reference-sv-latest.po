@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 21:13+0200\n"
+"POT-Creation-Date: 2026-12-04 21:15+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -31585,6 +31585,8 @@ msgid ""
 "The material will only be rendered where it passes a stencil comparison with "
 "existing stencil buffer values."
 msgstr ""
+"Materialet renderas bara där stenciljämförelsen godkänns mot de befintliga "
+"värdena i stencilbufferten."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -31592,6 +31594,8 @@ msgid ""
 "The material will write the reference value to the stencil buffer where it "
 "passes the depth test."
 msgstr ""
+"Materialet skriver referensvärdet till stencilbufferten där djupkontrollen "
+"godkänns."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -31599,11 +31603,13 @@ msgid ""
 "The material will write the reference value to the stencil buffer where it "
 "fails the depth test."
 msgstr ""
+"Materialet skriver referensvärdet till stencilbufferten där djupkontrollen "
+"underkänns."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
 msgid "Always passes the stencil test."
-msgstr ""
+msgstr "Stenciltestet godkänns alltid."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -31611,6 +31617,8 @@ msgid ""
 "Passes the stencil test when the reference value is less than the existing "
 "stencil value."
 msgstr ""
+"Stenciltestet godkänns när referensvärdet är mindre än det befintliga "
+"stencilvärdet."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -31618,6 +31626,8 @@ msgid ""
 "Passes the stencil test when the reference value is equal to the existing "
 "stencil value."
 msgstr ""
+"Stenciltestet godkänns när referensvärdet är lika med det befintliga "
+"stencilvärdet."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -31625,6 +31635,8 @@ msgid ""
 "Passes the stencil test when the reference value is less than or equal to "
 "the existing stencil value."
 msgstr ""
+"Stenciltestet godkänns när referensvärdet är mindre än eller lika med det "
+"befintliga stencilvärdet."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -31632,6 +31644,8 @@ msgid ""
 "Passes the stencil test when the reference value is greater than the "
 "existing stencil value."
 msgstr ""
+"Stenciltestet godkänns när referensvärdet är större än det befintliga "
+"stencilvärdet."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -31639,6 +31653,8 @@ msgid ""
 "Passes the stencil test when the reference value is not equal to the "
 "existing stencil value."
 msgstr ""
+"Stenciltestet godkänns när referensvärdet inte är lika med det befintliga "
+"stencilvärdet."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -31646,11 +31662,13 @@ msgid ""
 "Passes the stencil test when the reference value is greater than or equal to "
 "the existing stencil value."
 msgstr ""
+"Stenciltestet godkänns när referensvärdet är större än eller lika med det "
+"befintliga stencilvärdet."
 
 #: doc/classes/Basis.xml
 #, bbcode-text
 msgid "A 3×3 matrix for representing 3D rotation and scale."
-msgstr ""
+msgstr "En 3×3-matris som representerar 3D-rotation och skala."
 
 #: doc/classes/Basis.xml
 #, bbcode-text
@@ -31692,6 +31710,39 @@ msgid ""
 "code] if it's equal to [constant IDENTITY]. Otherwise, a basis will always "
 "evaluate to [code]true[/code]."
 msgstr ""
+"Den inbyggda typen [Basis] i [Variant] är en 3×3-[url=https://"
+"en.wikipedia.org/wiki/Matrix_(mathematics)]matris[/url] som representerar 3D-"
+"rotation, skala och skjuvning. Den används ofta i [Transform3D].\n"
+"En [Basis] består av tre axelvektorer som var och en utgör en matris kolumn: "
+"[member x], [member y] och [member z]. Längden på varje axel påverkar basens "
+"skala, medan axlarnas riktning påverkar rotationen. Vanligtvis är axlarna "
+"vinkelräta mot varandra. Om en axel roteras separat blir basen skjuvad. Om "
+"en skjuvad bas används på en 3D-modell ser modellen förvrängd ut.\n"
+"En [Basis] är:\n"
+"- [b]Ortogonal[/b] om axlarna är vinkelräta mot varandra.\n"
+"- [b]Normaliserad[/b] om varje axel har längden [code]1.0[/code].\n"
+"- [b]Likformig[/b] om alla axlar har samma längd (se [method get_scale]).\n"
+"- [b]Ortonormal[/b] om den både är ortogonal och normaliserad, vilket "
+"innebär att den bara kan representera rotationer (se [method "
+"orthonormalized]).\n"
+"- [b]Konform[/b] om den både är ortogonal och likformig, vilket säkerställer "
+"att den inte förvrängs.\n"
+"Se självstudien [url=$DOCS_URL/tutorials/math/"
+"matrices_and_transforms.html]Matriser och transformationer[/url] för en "
+"allmän introduktion.\n"
+"[b]Obs:[/b] Godot använder ett [url=https://en.wikipedia.org/wiki/Right-"
+"hand_rule]högerhänt koordinatsystem[/url], vilket är en vanlig standard. För "
+"inbyggda typer som [Camera3D] pekar -Z framåt (+X åt höger, +Y uppåt och +Z "
+"bakåt). Andra objekt kan använda andra riktningskonventioner. Mer "
+"information finns i självstudien [url=$DOCS_URL/tutorials/assets_pipeline/"
+"importing_3d_scenes/model_export_considerations.html#d-asset-direction-"
+"conventions]Riktningskonventioner för 3D-resurser[/url].\n"
+"[b]Obs:[/b] Basmatriserna visas i [url=https://www.mindcontrol.org/~hplus/"
+"graphics/matrix-layout.html]kolumnvis ordning[/url], precis som i OpenGL. "
+"Internt lagras de däremot i radvis ordning, precis som i DirectX.\n"
+"[b]Obs:[/b] I ett booleskt sammanhang får en bas värdet [code]false[/code] "
+"om den är lika med [constant IDENTITY]. Annars får den alltid värdet "
+"[code]true[/code]."
 
 #: doc/classes/Basis.xml
 #: doc/classes/Transform2D.xml

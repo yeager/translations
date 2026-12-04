@@ -96,3 +96,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | multiple scattering | multipelspridning | Rendering technique used for more accurate light reflection. |
 | flipbook animation | blädderboksanimering | Particle animation using frames from a sprite sheet. |
 | billboard rendering | billboardvisning | Camera-facing rendering mode for particles and objects. |
+| shear / sheared basis | skjuvning / skjuvad bas | Linear algebra and 3D transform terminology. |
+| orthogonal | ortogonal | Axes at right angles to each other. |
+| orthonormal | ortonormal | Both orthogonal and normalized. |
+| conformal basis | konform bas | Orthogonal basis with equal-length axes. |
+| column-major / row-major | kolumnvis / radvis ordning | Matrix storage/display ordering. |
