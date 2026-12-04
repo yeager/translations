@@ -1142,3 +1142,10 @@ Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuz
 Uploaded 28 syntax-highlighting, code-completion and CollisionObject2D/3D descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,509/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuzzy` pass. Hunspell-sv found technical terms and compounds only; repeated-letter scan found no triple-letter sequences.
+
+
+## Class-reference batch 181
+
+Uploaded 18 CollisionPolygon and CollisionShape node descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,527/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuzzy` pass. Hunspell-sv found only proper/API terms; repeated-letter scan found no triple-letter sequences.
