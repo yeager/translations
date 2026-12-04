@@ -911,3 +911,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 WAV loading, saving, codec, and metadata descriptions; verified all targets in a fresh whole-file PO. Live status is 13,937/24,695 translated, 2 fuzzy entries, and 72 failing checks. The code example in the file-loading description was preserved and checked unchanged.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup and code removed) reports only codec and format names.
+
+
+## Class-reference batch 148
+
+Uploaded 12 QOA, await-tween, screen-buffer and button descriptions; verified all targets in a fresh complete PO. Live status is 13,949/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `bakbuffert`, `textur för skärmläsning`, and `shader för att läsa av skärmen` to the Godot glossary.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API names removed) reports only a codec name, proper names and code terms.

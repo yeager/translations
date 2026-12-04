@@ -76,3 +76,6 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | random pitch variation | slumpmässig tonhöjdsvariation | Variation in the pitch of randomized audio streams. |
 | probability weight | sannolikhetsvikt | Weight used to determine the chance of selecting a stream. |
 | in sync | i synk / synkroniserat | Use `synkroniserad` for the adjective when describing streams. |
+| back buffer | bakbuffert | Buffered copy of screen content used by rendering shaders. |
+| screen texture | textur för skärmläsning | Godot screen texture used by shaders; keep `hint_screen_texture` unchanged. |
+| screen-reading shader | shader för att läsa av skärmen | Rendering shader that samples the screen texture. |
