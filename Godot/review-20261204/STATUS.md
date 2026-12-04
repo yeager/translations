@@ -737,3 +737,9 @@ Validation: full catalog `msgfmt --check` passes with the same two default heade
 Uploaded 12 delay-effect control descriptions and verified each in the freshly downloaded full PO. Live status is 13,655/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: full catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings. Hunspell-sv was run with markup removed; remaining signals are numeric/code values only. No triple-letter runs occur in these translations.
+
+## Class-reference batch 122
+
+Uploaded ten distortion/equalizer/filter descriptions and verified each target in a fresh full PO. Live status is 13,665/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: full catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` report no issues. Hunspell-sv was run with markup removed; remaining signals are numeric values and EQ. No triple-letter runs occur in these translations.
