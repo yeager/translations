@@ -27,3 +27,8 @@ Hunspell flaggade `listra`, `ngra` och `nsticksmoduler` när den kördes på tex
 ## Stavningskontroll — batch 301–380
 
 Hunspell-SV `sv_SE` flaggade `Avgruppera` (korrekt verb), `Beziergon` (Dia-formverktyg), `Polylinje` och `Bezierkurva` (diagram-/geometriord), samt `-tooldata` och `toolmenuselect` (källkodsidentifierare). Inga vanliga svenska felstavningar hittades.
+
+
+## Stavningskontroll — batch 387–460
+
+Hunspell-SV `sv_SE` flaggade formatfragmenten `-inställningar` och `.shape-fil`, tangentnamnet `Esc`, tekniska namn/termerna `GTK`, `UML`, `Bézierkurva` och `Bézierpolygon`, samt svenska sammansättningar/orddelar `Förgrunds-`, `Pilstil`, `Polylinje` och `pilparametrar`. De kontrollerades i sammanhanget; inga vanliga svenska stavfel hittades.
