@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: gtkmm-documentation master\n"
 "POT-Creation-Date: 2026-12-01 12:42+0000\n"
-"PO-Revision-Date: 2026-12-04 02:04+0100\n"
+"PO-Revision-Date: 2026-12-04 05:14+0100\n"
 "Last-Translator: Daniel Nylander <gnome@danielnylander.se>\n"
 "Language-Team: Swedish <Swedish>\n"
 "Language: sv\n"
@@ -22352,6 +22352,9 @@ msgid ""
 "pointer to the wrapped C object in <function>_CLASS_BOXEDTYPE</function> and"
 " <function>_CLASS_BOXEDTYPE_STATIC</function>."
 msgstr ""
+"Undertrycker deklarationen och definitionen av konstruktorn som tar en "
+"pekare till det omslutna C-objektet i <function>_CLASS_BOXEDTYPE</function> "
+"och <function>_CLASS_BOXEDTYPE_STATIC</function>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10458
@@ -22360,6 +22363,9 @@ msgid ""
 " C object in <function>_CLASS_INTERFACE</function> and "
 "<function>_CLASS_OPAQUE_COPYABLE</function>."
 msgstr ""
+"Undertrycker definitionen av konstruktorn som tar en pekare till det "
+"omslutna C-objektet i <function>_CLASS_INTERFACE</function> och "
+"<function>_CLASS_OPAQUE_COPYABLE</function>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10462
@@ -22369,6 +22375,10 @@ msgid ""
 "<function>_CLASS_GOBJECT</function> and "
 "<function>_CLASS_GTKOBJECT</function>."
 msgstr ""
+"Undertrycker definitionen av konstruktorn som tar en pekare till det "
+"omslutna C-objektet och konstruktorn som tar construct_params i "
+"<function>_CLASS_GOBJECT</function> och "
+"<function>_CLASS_GTKOBJECT</function>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10469
@@ -22381,6 +22391,9 @@ msgid ""
 "Suppresses definition of destructor in <function>_CLASS_GOBJECT</function> "
 "and <function>_CLASS_GTKOBJECT</function>."
 msgstr ""
+"Undertrycker definitionen av destruktorn i "
+"<function>_CLASS_GOBJECT</function> och "
+"<function>_CLASS_GTKOBJECT</function>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10477
@@ -22394,11 +22407,14 @@ msgid ""
 "assignment operator in <function>_CLASS_GOBJECT</function> and "
 "<function>_CLASS_GTKOBJECT</function>."
 msgstr ""
+"Undertrycker deklarationen och definitionen av flyttkonstruktorn och "
+"flyttilldelningsoperatorn i <function>_CLASS_GOBJECT</function> och "
+"<function>_CLASS_GTKOBJECT</function>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10483
 msgid "For example:"
-msgstr ""
+msgstr "Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10484
@@ -22429,6 +22445,8 @@ msgid ""
 "Suppresses definition of <function>Glib::wrap_new()</function> function in "
 "<function>_CLASS_GOBJECT</function>."
 msgstr ""
+"Undertrycker definitionen av funktionen "
+"<function>Glib::wrap_new()</function> i <function>_CLASS_GOBJECT</function>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10507
@@ -22442,6 +22460,9 @@ msgid ""
 "<function>_CLASS_GOBJECT</function> and "
 "<function>_CLASS_GTKOBJECT</function>."
 msgstr ""
+"Undertrycker definitionen av funktionen <function>Glib::wrap()</function> i "
+"<function>_CLASS_GOBJECT</function> och "
+"<function>_CLASS_GTKOBJECT</function>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10515
@@ -22459,11 +22480,18 @@ msgid ""
 "<function>_CLASS_INTERFACE</function> and "
 "<function>_CLASS_GTKOBJECT</function>."
 msgstr ""
+"Undertrycker deklarationen och definitionen av funktionen "
+"<function>Glib::wrap()</function> i <function>_CLASS_GOBJECT</function>, "
+"<function>_CLASS_BOXEDTYPE</function>, "
+"<function>_CLASS_BOXEDTYPE_STATIC</function>, "
+"<function>_CLASS_OPAQUE_COPYABLE</function>, "
+"<function>_CLASS_INTERFACE</function> och "
+"<function>_CLASS_GTKOBJECT</function>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10527
 msgid "Method macros"
-msgstr ""
+msgstr "Metodmakron"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10530
@@ -22476,17 +22504,20 @@ msgid ""
 "This macro generates the <phrase role=\"nowrap\">C++</phrase> method to wrap"
 " a C function."
 msgstr ""
+"Det här makrot genererar <phrase role=\"nowrap\">C++</phrase>-metoden som "
+"omsluter en C-funktion."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10533
 msgid ""
 "<function>_WRAP_METHOD( C++ method signature, C function name)</function>"
 msgstr ""
+"<function>_WRAP_METHOD( C++-metodsignatur, C-funktionsnamn)</function>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10534
 msgid "For instance, from <filename>entry.hg</filename>:"
-msgstr ""
+msgstr "Till exempel från <filename>entry.hg</filename>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10535
@@ -22507,6 +22538,13 @@ msgid ""
 "<filename>*_docs.xml</filename> and <filename>*_docs_override.xml</filename>"
 " files."
 msgstr ""
+"C-funktionen (t.ex. <function>gtk_entry_set_text</function>) beskrivs mer "
+"ingående i .defs-filen, och filerna <filename>convert*.m4</filename> "
+"innehåller den konvertering som behövs från <phrase "
+"role=\"nowrap\">C++</phrase>-parametertypen till C-parametertypen. Det här "
+"makrot genererar också Doxygen-dokumentationskommentarer utifrån filerna "
+"<filename>*_docs.xml</filename> och "
+"<filename>*_docs_override.xml</filename>."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10546 C/index-in.docbook:10781 C/index-in.docbook:10889
@@ -22519,11 +22557,13 @@ msgid ""
 "Do an extra <function>reference()</function> on the return value, in case "
 "the C function does not provide a reference."
 msgstr ""
+"Anropa <function>reference()</function> en extra gång på returvärdet om "
+"C-funktionen inte tillhandahåller en referens."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10553 C/index-in.docbook:10683
 msgid "errthrow [\"&lt;exceptions&gt;\"]"
-msgstr ""
+msgstr "errthrow [\"&lt;undantag&gt;\"]"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:10555
@@ -22536,6 +22576,14 @@ msgid ""
 "backslash. Example: <code>errthrow \"Glib::OptionError Hello\\, world, "
 "Glib::ConvertError\"</code>"
 msgstr ""
+"Använd den sista parametern av typen GError** i C-funktionen för att kasta "
+"ett undantag. Det valfria \"&lt;undantag&gt;\" är en kommaseparerad lista "
+"över undantag som kan kastas. Listan avgör vilka @throws-kommandon i Doxygen"
+" som läggs till i dokumentationen. Standardvärdet är "
+"<classname>Glib::Error</classname>. Om du vill ha ett kommatecken i "
+"beskrivningen av ett undantag sätter du ett omvänt snedstreck före "
+"kommatecknet. Exempel: <code>errthrow \"Glib::OptionError Hello\\, world, "
+"Glib::ConvertError\"</code>"
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10566 C/index-in.docbook:10789 C/index-in.docbook:10855
@@ -22550,6 +22598,8 @@ msgid ""
 "Puts the generated code in #ifdef blocks. Text about the deprecation can be "
 "specified as an optional parameter."
 msgstr ""
+"Placerar den genererade koden i #ifdef-block. En valfri parameter kan "
+"innehålla text om att koden är föråldrad."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10574
@@ -22563,6 +22613,9 @@ msgid ""
 "G_GNUC_BEGIN_IGNORE_DEPRECATIONS / G_GNUC_END_IGNORE_DEPRECATIONS block. "
 "(Only in glibmm &gt;= 2.70.1)"
 msgstr ""
+"Placerar den genererade koden i .cc-filen i ett block mellan "
+"G_GNUC_BEGIN_IGNORE_DEPRECATIONS och G_GNUC_END_IGNORE_DEPRECATIONS. (Endast"
+" i glibmm &gt;= 2.70.1)"
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10582
@@ -22575,6 +22628,8 @@ msgid ""
 "Just call the non-const version of the same function, instead of generating "
 "almost duplicate code."
 msgstr ""
+"Anropa bara den icke-const-versionen av samma funktion i stället för att "
+"generera nästan identisk kod."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10589 C/index-in.docbook:10696 C/index-in.docbook:10796
@@ -22589,23 +22644,25 @@ msgid ""
 "Adds a @newin Doxygen command to the documentation, or replaces the @newin "
 "command generated from the C documentation."
 msgstr ""
+"Lägger till Doxygen-kommandot @newin i dokumentationen eller ersätter "
+"@newin-kommandot som genererats från C-dokumentationen."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10596 C/index-in.docbook:10803 C/index-in.docbook:10936
 #: C/index-in.docbook:11023
 msgid "ifdef &lt;identifier&gt;"
-msgstr ""
+msgstr "ifdef &lt;identifierare&gt;"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:10598 C/index-in.docbook:10805 C/index-in.docbook:10938
 #: C/index-in.docbook:11025
 msgid "Puts the generated code in #ifdef blocks."
-msgstr ""
+msgstr "Placerar den genererade koden i #ifdef-block."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10602 C/index-in.docbook:10942
 msgid "slot_name &lt;parameter_name&gt;"
-msgstr ""
+msgstr "slot_name &lt;parameternamn&gt;"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:10604 C/index-in.docbook:10944
@@ -22617,11 +22674,17 @@ msgid ""
 "must also be used to specify the name of the glue callback function to also "
 "pass on to the C function."
 msgstr ""
+"Anger namnet på metodens slot-parameter, om den har en. Då kan "
+"<command>gmmproc</command> generera kod som kopierar sloten och skickar "
+"kopian vidare till C-funktionens sista <literal>gpointer "
+"user_data</literal>-parameter. Alternativet <literal>slot_callback</literal>"
+" måste också användas för att ange namnet på bryggfunktionen för "
+"återanropet, som också skickas vidare till C-funktionen."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10614 C/index-in.docbook:10954
 msgid "slot_callback &lt;function_name&gt;"
-msgstr ""
+msgstr "slot_callback &lt;funktionsnamn&gt;"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:10616 C/index-in.docbook:10956
@@ -22631,6 +22694,10 @@ msgid ""
 "then calling it. The address of this callback is also passed on to the C "
 "function that the method wraps."
 msgstr ""
+"Används tillsammans med alternativet <literal>slot_name</literal> för att "
+"ange namnet på bryggfunktionen för återanropet. Den hämtar ut sloten och "
+"anropar den. Adressen till den här funktionen skickas också vidare till "
+"C-funktionen som metoden omsluter."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10624 C/index-in.docbook:10964
@@ -22646,12 +22713,17 @@ msgid ""
 " the <literal>slot_name</literal> and <literal>slot_callback</literal> "
 "options respectively."
 msgstr ""
+"Säger åt <command>gmmproc</command> att inte skicka en kopia av sloten till "
+"C-funktionen, om metoden har en. I stället skickas sloten själv. Namnet på "
+"slot-parametern och bryggfunktionen för återanropet måste ha angetts med "
+"alternativen <literal>slot_name</literal> respektive "
+"<literal>slot_callback</literal>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10543 C/index-in.docbook:10680 C/index-in.docbook:10751
 #: C/index-in.docbook:10852 C/index-in.docbook:10886 C/index-in.docbook:11040
 msgid "There are some optional extra arguments: <_:variablelist-1/>"
-msgstr ""
+msgstr "Det finns några ytterligare valfria argument: <_:variablelist-1/>"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:10639
@@ -22660,6 +22732,9 @@ msgid ""
 "<classname>RefPtr</classname> as a const reference. For instance, "
 "<code>const Glib::RefPtr&lt;Gtk::FileFilter&gt;&amp; filter</code>."
 msgstr ""
+"Objekt som används via <classname>RefPtr</classname>: Skicka "
+"<classname>RefPtr</classname> som en const-referens. Till exempel "
+"<code>const Glib::RefPtr&lt;Gtk::FileFilter&gt;&amp; filter</code>."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:10643
@@ -22669,6 +22744,10 @@ msgid ""
 "even if the <classname>RefPtr</classname> is already const. For instance, "
 "<code>const Glib::RefPtr&lt;const Gtk::FileFilter&gt;&amp; filter</code>."
 msgstr ""
+"Const-objekt som används via <classname>RefPtr</classname>: Om funktionen "
+"inte ska ändra objektet måste du se till att objektet är const, även om "
+"<classname>RefPtr</classname> redan är const. Till exempel <code>const "
+"Glib::RefPtr&lt;const Gtk::FileFilter&gt;&amp; filter</code>."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:10648
@@ -22682,6 +22761,14 @@ msgid ""
 "need to define a Traits type to specify how the C and <phrase "
 "role=\"nowrap\">C++</phrase> types should be converted."
 msgstr ""
+"Omslutning av parametrar av typen <classname>GList*</classname> och "
+"<classname>GSList*</classname>: Ta först reda på vilka objekt som finns i "
+"listans datafält för varje post, vanligen genom att läsa dokumentationen för"
+" C-funktionen. Därefter kan listan omslutas av en "
+"<classname>std::vector</classname>-typ. Till exempel "
+"<code>std::vector&lt;Glib::RefPtr&lt;Gdk::Pixbuf&gt;&gt;</code>. Du kan "
+"behöva definiera en Traits-typ för att ange hur C- och <phrase "
+"role=\"nowrap\">C++</phrase>-typerna ska konverteras."
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:10656
@@ -22694,6 +22781,12 @@ msgid ""
 "should probably put directly into the .hg file because the ownership depends"
 " on the function rather than the type. For instance:"
 msgstr ""
+"Omslutning av returvärden av typen <classname>GList*</classname> och "
+"<classname>GSList*</classname>: Ta reda på om anroparen ska frigöra listan "
+"och om den ska frigöra objekten i den. Med den informationen kan du välja "
+"ägarskap (none, shallow eller deep) för m4-konverteringsregeln. Regeln bör "
+"antagligen placeras direkt i .hg-filen, eftersom ägarskapet beror på "
+"funktionen och inte på typen. Till exempel:"
 
 #. (itstool) path: listitem/programlisting
 #: C/index-in.docbook:10664
@@ -22713,6 +22806,11 @@ msgid ""
 "role=\"nowrap\">C++</phrase> method, here are some hints: "
 "<_:itemizedlist-1/>"
 msgstr ""
+"Det är också viktigt att välja vilka <phrase "
+"role=\"nowrap\">C++</phrase>-typer som ska användas när C-API:t omsluts. Det"
+" brukar vara uppenbart vilka <phrase role=\"nowrap\">C++</phrase>-typer som "
+"ska användas i <phrase role=\"nowrap\">C++</phrase>-metoden, men här följer "
+"några råd: <_:itemizedlist-1/>"
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10670

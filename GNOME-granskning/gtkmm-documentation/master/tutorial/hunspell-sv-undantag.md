@@ -379,3 +379,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - Hunspell kördes på batchens 25 nya svenska texter efter att DocBook-taggar tagits bort. De 79 flaggade förekomsterna (52 unika token) granskades i sammanhang; inga stavfel återstår.
 - Godtagna svenska former: **tilldelningsbar**, **standardkonstruktorn**, **kopieringskonstruktorn**, **destruktorn**, **konstruktormakron**, **konstruktorer**, **konstruktorsignatur**, **instansiera**, **kodgenerering** och korrekt böjda tekniska sammansättningar.
 - Övriga fynd är C++-/GNOME-identifierare och makrodelar (`GObject`, `GTypeInterface`, `GInterface`, `RefPtr`, `GError`, `CTOR`, `CREATE`, `CONSTRUCT`, `CLASS`, `BOXEDTYPE`, `STATIC`, `OPAQUE`, `COPYABLE`), funktionsnamn (`*_new`, `g_object_new`, `g_boxed_type_register_static`), bibliotek, filnamn och attribut (`gtkmm`, `glibmm-2.4`, `celleditable.hg`, `loadableicon.hg`, `button.ccg`, `.cc`, `.h`, `.ccg-filen`). Hunspell delar ibland kodetiketter och bindestreckssammansättningar i fragment, bland annat **C++-omslaget**.
+
+
+## Batch 068 — 2026-12-04
+
+- Hunspell granskades på samtliga 34 nya svenska måltexter efter att DocBook-taggar tagits bort. 145 flaggade förekomster (81 unika token) kontrollerades; inga stavfel återstår. Rålista: `batches/hunspell-findings-batch-068.txt`.
+- Korrekta svenska programmeringstermer och sammansättningar: **flyttkonstruktorn**, **flyttilldelningsoperatorn**, **metodmakron**, **metodsignatur**, **parametertypen**, **Doxygen-dokumentationskommentarer**, **icke-const-versionen**, **komma-separerad**, **parameternamn**, **funktionsnamn**, **sloten**, **const-referens**, **Traits-typ**, **returvärden** och **anroparen**.
+- Översatta metavariabler i syntaxexempel: `<undantag>`, `<identifierare>`, `<parameternamn>` och `<funktionsnamn>`. Källans makro-/alternativnamn och kodidentiferare bevaras: `_WRAP_METHOD`, `slot_name`, `slot_callback`, `construct_params`, `GError**` och övriga API-/filnamn.
+- Övriga flaggningar gäller DocBook-element och attribut, kodexempel, makron, klasser, API-namn, filnamn, versioner, engelska kodfragment eller delar av bindestreckssammansättningar.
