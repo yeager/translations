@@ -988,3 +988,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no erro
 Uploaded four Basis scale and Euler-angle descriptions, preserving all GDScript and C# examples verbatim; verified targets in a fresh complete PO. Live status is 14,057/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added Euler-axis and inspector-panel terminology to the glossary.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and three known BBCode parser warnings; all link destinations are preserved exactly. `svlang skrivregler` passes.
+
+
+## Class-reference batch 159
+
+Uploaded 12 Basis comparison, targeting, orthonormalization, rotation, scaling and interpolation descriptions, preserving code examples verbatim. Verified all targets in a fresh whole-file PO. Live status is 14,069/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added terms for spherical-linear interpolation and colinear vectors.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup and code removed) signals basis/math terms and API fragments only.
