@@ -1522,3 +1522,4 @@ Batch 237: uploaded 33 reviewed Android permission strings; full-file download v
 Batch 238: uploaded 41 reviewed Android permission strings; full-file download verified (15,388 translated, 9,307 empty, 2 fuzzy; 24,695 entries).
 Batch 239: uploaded 42 reviewed Android permission strings; full-file download verified (15,430 translated, 9,265 empty, 2 fuzzy; 24,695 entries).
 Batch 240: uploaded 36 reviewed Android permission strings; full-file download verified (15,466 translated, 9,229 empty, 2 fuzzy; 24,695 entries).
+Batch 241: uploaded 16 reviewed Android export settings; full-file download verified (15,482 translated, 9,213 empty, 2 fuzzy; 24,695 entries).
