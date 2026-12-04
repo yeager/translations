@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:05+0200\n"
+"POT-Creation-Date: 2026-12-04 23:07+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -50487,6 +50487,20 @@ msgid ""
 "clip_contents] to [code]true[/code] to prevent child controls from rendering "
 "outside of this size, especially when this node is a [Container]."
 msgstr ""
+"Nodens avgränsningsrektangels största storlek. Om värdet är större än eller "
+"lika med [code](0, 0)[/code] blir avgränsningsrektangeln aldrig större än "
+"detta värde. Ett värde mindre än [code](0, 0)[/code] innebär att det inte "
+"finns någon största storlek. Om värdet står i konflikt med [member "
+"custom_minimum_size] har det här värdet företräde.\n"
+"[b]Obs:[/b] Den slutliga största storleken kan begränsas av förälderns "
+"största storlek via [member propagate_maximum_size]. Därför rekommenderas "
+"[method get_combined_maximum_size] i stället för [method get_maximum_size]. "
+"Använd på samma sätt [method get_bound_minimum_size] i stället för [method "
+"get_combined_minimum_size] för att ta hänsyn till den största storleken.\n"
+"[b]Obs:[/b] Vissa undertyper av [Control] hanterar inte detta korrekt och "
+"deras innehåll kan hamna utanför avgränsningsrektangeln. Ange [code]true[/"
+"code] för [member clip_contents] för att hindra underordnade kontroller från "
+"att ritas utanför storleken, särskilt när den här noden är en [Container]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50503,6 +50517,17 @@ msgid ""
 "code] and [member custom_maximum_size] to [code](100, 100)[/code], the "
 "resulting size will be [code](100, 100)[/code]."
 msgstr ""
+"Nodens avgränsningsrektangels minsta storlek. Om värdet är större än [code]"
+"(0, 0)[/code] blir avgränsningsrektangeln aldrig mindre än detta värde. "
+"[Control]-noder har också en intern minsta storlek som returneras av [method "
+"get_minimum_size]. Den beror på kontrollens innehåll, till exempel text, "
+"texturer eller stilrutor. Den faktiska minsta storleken är det största av "
+"det här värdet och den interna minsta storleken (se [method "
+"get_combined_minimum_size]).\n"
+"[b]Obs:[/b] [member custom_maximum_size] har företräde framför den här "
+"egenskapen. Om du till exempel anger [code](200, 200)[/code] för [member "
+"custom_minimum_size] och [code](100, 100)[/code] för [member "
+"custom_maximum_size] blir den resulterande storleken [code](100, 100)[/code]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50512,6 +50537,10 @@ msgid ""
 "[constant FOCUS_BEHAVIOR_INHERITED], this can be used to prevent all "
 "children controls from getting focused."
 msgstr ""
+"Anger tillsammans med [member focus_mode] vilka kontroller som kan få fokus. "
+"Se [method get_focus_mode_with_override]. Eftersom standardläget är "
+"[constant FOCUS_BEHAVIOR_INHERITED] kan du använda egenskapen för att hindra "
+"alla underordnade kontroller från att få fokus."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50522,6 +50551,12 @@ msgid ""
 "determine if a control can grab focus, since [member "
 "focus_behavior_recursive] also affects it. See also [method grab_focus]."
 msgstr ""
+"Anger vilka kontroller som kan få fokus. Endast en kontroll kan ha fokus åt "
+"gången, och kontrollen med fokus tar emot tangentbords-, handkontrolls- och "
+"mushändelser i [method _gui_input]. Använd [method "
+"get_focus_mode_with_override] för att avgöra om en kontroll kan få fokus, "
+"eftersom [member focus_behavior_recursive] också påverkar detta. Se även "
+"[method grab_focus]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50631,6 +50666,8 @@ msgid ""
 "Controls the direction on the horizontal axis in which the control should "
 "grow or shrink if its horizontal size is changed."
 msgstr ""
+"Styr åt vilket håll kontrollen ska växa eller krympa längs den vågräta axeln "
+"när dess vågräta storlek ändras."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50638,6 +50675,8 @@ msgid ""
 "Controls the direction on the vertical axis in which the control should grow "
 "or shrink if its vertical size is changed."
 msgstr ""
+"Styr åt vilket håll kontrollen ska växa eller krympa längs den lodräta axeln "
+"när dess lodräta storlek ändras."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50646,6 +50685,9 @@ msgid ""
 "are necessary for certain languages (e.g. Arabic and Hebrew). See also "
 "[method is_layout_rtl]."
 msgstr ""
+"Styr layoutens riktning och textens skrivriktning. Språk som arabiska och "
+"hebreiska behöver ibland en layout som går från höger till vänster. Se även "
+"[method is_layout_rtl]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50670,6 +50712,11 @@ msgid ""
 "default behavior is [constant MOUSE_BEHAVIOR_INHERITED], this can be used to "
 "prevent all children controls from receiving mouse input."
 msgstr ""
+"Anger tillsammans med [member mouse_filter] vilka kontroller som kan ta emot "
+"mushändelser. Se [method get_mouse_filter_with_override]. Eftersom "
+"standardläget är [constant MOUSE_BEHAVIOR_INHERITED] kan du använda "
+"egenskapen för att hindra alla underordnade kontroller från att ta emot "
+"mushändelser."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50694,6 +50741,13 @@ msgid ""
 "get_mouse_filter_with_override] to determine if a control can receive mouse "
 "input, since [member mouse_behavior_recursive] also affects it."
 msgstr ""
+"Styr vilka kontroller som kan ta emot mushändelser med knappar via [method "
+"_gui_input] och signalerna [signal mouse_entered] och [signal mouse_exited]. "
+"Egenskapen styr även hur händelserna skickas vidare. Se konstanterna för en "
+"beskrivning av de olika lägena. Använd [method "
+"get_mouse_filter_with_override] för att avgöra om en kontroll kan ta emot "
+"mushändelser, eftersom [member mouse_behavior_recursive] också påverkar "
+"detta."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50706,6 +50760,13 @@ msgid ""
 "[b]Note:[/b] Because this property defaults to [code]true[/code], this "
 "allows nested scrollable containers to work out of the box."
 msgstr ""
+"När egenskapen är aktiverad skickas mushjulshändelser som behandlas av "
+"[method _gui_input] vidare till föräldrakontrollen även om [member "
+"mouse_filter] har värdet [constant MOUSE_FILTER_STOP].\n"
+"Inaktivera egenskapen på användargränssnittets rotnod om du inte vill att "
+"rullningshändelser ska behandlas av [method Node._unhandled_input].\n"
+"[b]Obs:[/b] Eftersom egenskapen är aktiverad som standard fungerar nästlade "
+"rullningsbara behållare direkt."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50777,6 +50838,9 @@ msgid ""
 "If [code]true[/code], applies all offset transform properties. Otherwise, no "
 "offset transform is applied and the properties have no effect."
 msgstr ""
+"Om [code]true[/code] tillämpas alla egenskaper för förskjutningstransform. "
+"Annars tillämpas ingen förskjutningstransform och egenskaperna har ingen "
+"effekt."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50787,6 +50851,12 @@ msgid ""
 "offset_transform_pivot_ratio].\n"
 "Has no effect unless [member offset_transform_enabled] is [code]true[/code]."
 msgstr ""
+"Pivotpunkt som används av [member offset_transform_rotation] och [member "
+"offset_transform_scale], angiven i absoluta enheter.\n"
+"Den slutliga pivotpositionen är det kombinerade värdet av den här egenskapen "
+"och [member offset_transform_pivot_ratio].\n"
+"Har ingen effekt om inte [member offset_transform_enabled] är [code]true[/"
+"code]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50799,6 +50869,14 @@ msgid ""
 "offset_transform_pivot].\n"
 "Has no effect unless [member offset_transform_enabled] is [code]true[/code]."
 msgstr ""
+"Motsvarar [member offset_transform_pivot], men uttrycks i enheter som är "
+"relativa till [member size] för [Control]. [code]Vector2(0, 0)[/code] är "
+"kontrollens övre vänstra hörn och [code]Vector2(1, 1)[/code] dess nedre "
+"högra hörn.\n"
+"Den slutliga pivotpositionen är det kombinerade värdet av den här egenskapen "
+"och [member offset_transform_pivot].\n"
+"Har ingen effekt om inte [member offset_transform_enabled] är [code]true[/"
+"code]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50807,6 +50885,11 @@ msgid ""
 "this property and [member offset_transform_position_ratio].\n"
 "Has no effect unless [member offset_transform_enabled] is [code]true[/code]."
 msgstr ""
+"Positionsförskjutning i absoluta enheter. Den slutliga förskjutningen är det "
+"kombinerade värdet av den här egenskapen och [member "
+"offset_transform_position_ratio].\n"
+"Har ingen effekt om inte [member offset_transform_enabled] är [code]true[/"
+"code]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50819,6 +50902,14 @@ msgid ""
 "offset_transform_position].\n"
 "Has no effect unless [member offset_transform_enabled] is [code]true[/code]."
 msgstr ""
+"Motsvarar [member offset_transform_position], men uttrycks i enheter som är "
+"relativa till [member size] för [Control]. [code]Vector2(0, 0)[/code] är "
+"kontrollens övre vänstra hörn och [code]Vector2(1, 1)[/code] dess nedre "
+"högra hörn.\n"
+"Den slutliga förskjutningen är det kombinerade värdet av den här egenskapen "
+"och [member offset_transform_position].\n"
+"Har ingen effekt om inte [member offset_transform_enabled] är [code]true[/"
+"code]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50827,6 +50918,10 @@ msgid ""
 "offset_transform_pivot] and [member offset_transform_pivot_ratio].\n"
 "Has no effect unless [member offset_transform_enabled] is [code]true[/code]."
 msgstr ""
+"Rotationsförskjutning. Rotationspivoten anges av [member "
+"offset_transform_pivot] och [member offset_transform_pivot_ratio].\n"
+"Har ingen effekt om inte [member offset_transform_enabled] är [code]true[/"
+"code]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50835,6 +50930,10 @@ msgid ""
 "and [member offset_transform_pivot_ratio].\n"
 "Has no effect unless [member offset_transform_enabled] is [code]true[/code]."
 msgstr ""
+"Skalförskjutning. Skalningspivoten anges av [member offset_transform_pivot] "
+"och [member offset_transform_pivot_ratio].\n"
+"Har ingen effekt om inte [member offset_transform_enabled] är [code]true[/"
+"code]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50846,6 +50945,14 @@ msgid ""
 "input events will register where the Control is visually.\n"
 "Has no effect unless [member offset_transform_enabled] is [code]true[/code]."
 msgstr ""
+"Om [code]true[/code] tillämpas förskjutningstransformen endast visuellt och "
+"påverkar inte indata. Den här [Control]-noden tar då fortfarande emot "
+"indatahändelser på sin ursprungliga position, innan förskjutningstransformen "
+"tillämpas.\n"
+"Om [code]false[/code] påverkas hela transformen för den här [Control]-noden, "
+"och indatahändelser registreras vid nodens visuella position.\n"
+"Har ingen effekt om inte [member offset_transform_enabled] är [code]true[/"
+"code]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50856,6 +50963,11 @@ msgid ""
 "The actual offset is the combined value of this property and [member "
 "pivot_offset_ratio]."
 msgstr ""
+"Som standard är nodens pivotpunkt dess övre vänstra hörn. När [member "
+"rotation] eller [member scale] ändras roterar eller skalas noden runt "
+"pivotpunkten.\n"
+"Den faktiska förskjutningen är det kombinerade värdet av den här egenskapen "
+"och [member pivot_offset_ratio]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50867,6 +50979,12 @@ msgid ""
 "The actual offset is the combined value of this property and [member "
 "pivot_offset]."
 msgstr ""
+"Motsvarar [member pivot_offset], men uttrycks som en enhetlig vektor där "
+"[code]Vector2(0, 0)[/code] är kontrollens övre vänstra hörn och [code]Vector2"
+"(1, 1)[/code] dess nedre högra hörn. Ange [code]Vector2(0.5, 0.5)[/code] för "
+"att placera pivotpunkten i kontrollens mitt.\n"
+"Den faktiska förskjutningen är det kombinerade värdet av den här egenskapen "
+"och [member pivot_offset]."
 
 #: doc/classes/Control.xml
 #, bbcode-text
@@ -50884,6 +51002,9 @@ msgid ""
 "If [code]true[/code], this Control's children will use the value returned by "
 "[method get_combined_maximum_size] in their own size calculations."
 msgstr ""
+"Om [code]true[/code] använder de underordnade noderna till den här [Control]-"
+"noden värdet som returneras av [method get_combined_maximum_size] i sina "
+"egna storleksberäkningar."
 
 #: doc/classes/Control.xml
 #, bbcode-text

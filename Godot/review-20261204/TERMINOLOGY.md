@@ -191,3 +191,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | drag preview | förhandsvisning vid dragning | Control shown while dragging data. |
 | size cache | storlekscache | Cached minimum or maximum control size. |
 | live region | aktiv region | UI region announced when it changes, even without current focus. |
+
+| bounding rectangle | avgränsningsrektangel | Rectangle defining the area occupied by a Control. |
+| minimum / maximum size | minsta / största storlek | Size constraints for UI controls and containers. |
+| focus behavior | fokusbeteende | Recursive behavior controlling whether child controls can receive focus. |
+| mouse behavior | musbeteende | Recursive behavior controlling whether child controls receive mouse input. |
+| offset transform | förskjutningstransform | Optional visual transform applied to a Control's position, rotation, or scale. |
+| pivot point | pivotpunkt | Point around which a control rotates or scales. |
