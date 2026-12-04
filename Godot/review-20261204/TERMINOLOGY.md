@@ -124,3 +124,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | bone pose | benpos | Current or rest transform of a skeleton bone; `benposen` in definite form. |
 | joint segment | ledsegment | Segment between skeleton joints; `ledsegmenten` in definite plural. |
 | rest pose | vilopos | Default pose of a skeleton bone; `viloposen` in definite form. |
+| text alignment | textjustering | Alignment of text within a control. |
+| bounding rectangle | avgränsningsrektangel | Rectangle defining a control's available area. |
+| line breaking | radbrytning | Algorithmic breaking of text into lines. |
+| text shaping | textformning | Conversion of text into positioned glyphs for display. |
+| autowrap | automatisk radbrytning | Automatic wrapping of text to fit a control. |
+| stylebox margin | stilrutemarginal | Margin defined by a Godot style box. |
+| multitouch | multitouch | Multiple simultaneous touch inputs. |

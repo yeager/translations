@@ -1044,3 +1044,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 bool and skeleton-twist descriptions in a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,151/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added boolean and short-circuit terminology, and reviewed skeleton compounds.
 
 Validation: `svlang skrivregler` passes; Hunspell-sv (markup/API names removed) finds only reviewed compounds and API/operator terminology; repeated-letter scan finds no triple-letter sequences. `l10n-lint` reports a false URL warning for a BBCode hyperlink; the URL was compared directly and is intact. `msgfmt --check` passes with the two standard header-default warnings.
+
+
+## Class-reference batch 167
+
+Uploaded 17 UI control, box collision and button strings using a complete PO file, then verified all targets in a fresh whole-file download. Live status is 14,168/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added UI terminology for text alignment, bounding rectangles, line breaking, text shaping, automatic wrapping and style box margins.
+
+Validation: `l10n-lint --language sv --skip-fuzzy` and `svlang skrivregler` pass; Hunspell-sv found only the technical term `radbryts` and code boolean literals; repeated-letter scan found no triple-letter sequences. Example code blocks are identical to source.
