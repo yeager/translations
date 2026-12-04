@@ -116,3 +116,6 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | rest pose | vilopos | Default pose to which a skeleton bone can be reset. |
 | bone angle / bone length | benvinkel / benlängd | 2D skeleton bone properties. |
 | gizmo (editor) | gizmo | Editor visual handle showing a node's orientation or transform. |
+| bone skin scaling | skalning för benskinning | Skinning scale applied to skeleton bones. |
+| twist (skeleton) | vridning | Rotation around a bone's longitudinal axis. |
+| twist interpolation | vridningsinterpolering | Smoothly distributes bone twist across parent bones. |
