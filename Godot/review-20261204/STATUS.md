@@ -779,3 +779,9 @@ Validation: full-catalog `msgfmt --check` passes with the same two default heade
 Uploaded nine reverb/reverberation descriptions and verified each target in a fresh whole-file PO. Live status is 13,728/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology`, `svlang skrivregler`, and Hunspell-sv (markup removed) report no issues. No triple-letter runs occur in these translations.
+
+## Class-reference batch 129
+
+Uploaded nine spectrum-analyzer descriptions and verified each string in a fresh complete PO. Live status is 13,737/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology`, `svlang skrivregler`, and Hunspell-sv (markup removed) report no issues. No triple-letter runs occur in these translations.
