@@ -761,3 +761,9 @@ Validation: full-catalog `msgfmt --check` passes with the same two default heade
 Uploaded 12 limiter and high-shelf descriptions, then verified every target in a fresh full PO. Live status is 13,693/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` report no issues. Hunspell-sv was run with markup removed; remaining signals are numeric units/values and acronym ISP. No triple-letter runs occur in these translations.
+
+## Class-reference batch 126
+
+Uploaded 15 high-pass, audio-effect-instance, low-pass/shelf, notch, and panner descriptions. All targets were verified in a fresh complete PO. Live status is 13,708/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` report no issues. Hunspell-sv signals are code identifiers, boolean/code values, and reviewed FOSS terminology `notchfilter`. No triple-letter runs occur in these translations.
