@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 19:00+0200\n"
+"POT-Creation-Date: 2026-12-04 19:02+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -129682,6 +129682,9 @@ msgid ""
 "[param byte_offset]. Returns [code]false[/code] otherwise or when the value "
 "is [Object]-derived and [param allow_objects] is [code]false[/code]."
 msgstr ""
+"Returnerar [code]true[/code] om ett giltigt [Variant]-värde kan avkodas vid "
+"[param byte_offset]. Returnerar annars [code]false[/code], även om värdet "
+"härletts från [Object] och [param allow_objects] är [code]false[/code]."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129698,6 +129701,17 @@ msgid ""
 "[/csharp]\n"
 "[/codeblocks]"
 msgstr ""
+"Returnerar en hexadecimal representation av arrayen som en [String].\n"
+"[codeblocks]\n"
+"[gdscript]\n"
+"var array = PackedByteArray([11, 46, 255])\n"
+"print(array.hex_encode()) # Prints \"0b2eff\"\n"
+"[/gdscript]\n"
+"[csharp]\n"
+"byte[] array = [11, 46, 255];\n"
+"GD.Print(array.HexEncode()); // Prints \"0b2eff\"\n"
+"[/csharp]\n"
+"[/codeblocks]"
 
 #: doc/classes/PackedByteArray.xml
 #: doc/classes/PackedColorArray.xml
@@ -129751,6 +129765,8 @@ msgid ""
 "Removes an element from the array by index. If [param index] is out-of-"
 "bounds or negative, this method fails."
 msgstr ""
+"Tar bort ett element ur arrayen med dess index. Metoden misslyckas om [param "
+"index] är utanför gränserna eller negativt."
 
 #: doc/classes/PackedByteArray.xml
 #: doc/classes/PackedColorArray.xml
@@ -129773,6 +129789,14 @@ msgid ""
 "is negative, or [constant ERR_OUT_OF_MEMORY] if allocations fail. Use "
 "[method size] to find the actual size of the array after resize."
 msgstr ""
+"Anger arrayens storlek. Om arrayen utökas reserveras element i slutet. Om "
+"den krymps kapas den till den nya storleken. Det går snabbare att anropa "
+"[method resize] en gång och sedan tilldela de nya värdena än att lägga till "
+"elementen ett i taget.\n"
+"Returnerar [constant OK] vid framgång, annars någon av följande konstanter i "
+"[enum Error]: [constant ERR_INVALID_PARAMETER] om storleken är negativ eller "
+"[constant ERR_OUT_OF_MEMORY] om minnesallokeringen misslyckas. Använd "
+"[method size] för att ta reda på arrayens faktiska storlek efter ändringen."
 
 #: doc/classes/PackedByteArray.xml
 #: doc/classes/PackedColorArray.xml
@@ -129863,6 +129887,12 @@ msgid ""
 "[code]byte_array.size() / 16[/code]. If the original data can't be converted "
 "to [Color] variants, the resulting data is undefined."
 msgstr ""
+"Returnerar en kopia av data konverterade till en [PackedColorArray], där "
+"varje block på 16 byte konverteras till en [Color]-variant.\n"
+"[b]Obs:[/b] Indataarrayens storlek måste vara en multipel av 16 (storleken "
+"på fyra 32-bitars flyttalsvariabler). Den nya arrayens storlek blir "
+"[code]byte_array.size() / 16[/code]. Om originaldata inte kan konverteras "
+"till [Color]-varianter är resultatet odefinierat."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129875,6 +129905,14 @@ msgid ""
 "If the original data can't be converted to 32-bit floats, the resulting data "
 "is undefined."
 msgstr ""
+"Returnerar en kopia av data konverterade till en [PackedFloat32Array], där "
+"varje block på 4 byte konverteras till ett 32-bitars flyttal (C++ [code skip-"
+"lint]float[/code]).\n"
+"Indataarrayens storlek måste vara en multipel av 4 (storleken på ett 32-"
+"bitars flyttal). Den nya arrayens storlek blir [code]byte_array.size() / 4[/"
+"code].\n"
+"Om originaldata inte kan konverteras till 32-bitars flyttal är resultatet "
+"odefinierat."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129948,6 +129986,14 @@ msgid ""
 "original data can't be converted to [Vector2] variants, the resulting data "
 "is undefined."
 msgstr ""
+"Returnerar en kopia av data konverterade till en [PackedVector2Array], där "
+"varje block på 8 eller 16 byte (32 eller 64 bitar) konverteras till en "
+"[Vector2]-variant.\n"
+"[b]Obs:[/b] Indataarrayens storlek måste vara en multipel av 8 eller 16 "
+"(beroende på bygginställningarna; se [Vector2] för mer information). Den nya "
+"arrayens storlek blir [code]byte_array.size() / (8 or 16)[/code]. Om "
+"originaldata inte kan konverteras till [Vector2]-varianter är resultatet "
+"odefinierat."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129961,6 +130007,14 @@ msgid ""
 "original data can't be converted to [Vector3] variants, the resulting data "
 "is undefined."
 msgstr ""
+"Returnerar en kopia av data konverterade till en [PackedVector3Array], där "
+"varje block på 12 eller 24 byte (32 eller 64 bitar) konverteras till en "
+"[Vector3]-variant.\n"
+"[b]Obs:[/b] Indataarrayens storlek måste vara en multipel av 12 eller 24 "
+"(beroende på bygginställningarna; se [Vector3] för mer information). Den nya "
+"arrayens storlek blir [code]byte_array.size() / (12 or 24)[/code]. Om "
+"originaldata inte kan konverteras till [Vector3]-varianter är resultatet "
+"odefinierat."
 
 #: doc/classes/PackedByteArray.xml
 #, bbcode-text
@@ -129974,6 +130028,14 @@ msgid ""
 "original data can't be converted to [Vector4] variants, the resulting data "
 "is undefined."
 msgstr ""
+"Returnerar en kopia av data konverterade till en [PackedVector4Array], där "
+"varje block på 16 eller 32 byte (32 eller 64 bitar) konverteras till en "
+"[Vector4]-variant.\n"
+"[b]Obs:[/b] Indataarrayens storlek måste vara en multipel av 16 eller 32 "
+"(beroende på bygginställningarna; se [Vector4] för mer information). Den nya "
+"arrayens storlek blir [code]byte_array.size() / (16 or 32)[/code]. Om "
+"originaldata inte kan konverteras till [Vector4]-varianter är resultatet "
+"odefinierat."
 
 #: doc/classes/PackedByteArray.xml
 #: doc/classes/PackedColorArray.xml
