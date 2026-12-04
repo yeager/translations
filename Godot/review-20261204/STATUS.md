@@ -995,3 +995,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no erro
 Uploaded 12 Basis comparison, targeting, orthonormalization, rotation, scaling and interpolation descriptions, preserving code examples verbatim. Verified all targets in a fresh whole-file PO. Live status is 14,069/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added terms for spherical-linear interpolation and colinear vectors.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup and code removed) signals basis/math terms and API fragments only.
+
+
+## Class-reference batch 160
+
+Uploaded 12 Basis transpose, axis, identity, flip and vector-transform descriptions, preserving code examples verbatim. Verified all targets in a fresh complete PO. Live status is 14,081/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API identifiers removed) signals only math and code terms.
