@@ -315,3 +315,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 ## Batch 056 — 2026-12-04
 
 - **konstruktor**, **konstruktorn**, **titellist**: etablerad svensk programmeringsterm respektive GNOME:s rekommenderade term för fönstrets titlebar; Hunspell-ordlistan saknar dessa former.
+
+
+## Batch 060 — 2026-12-04
+
+- **smartpekare**, **smartpekaren**: vedertagen svensk teknisk term för smart pointer; GNOME-TM använder *smartpekare*.
+- **dereferering**: tekniskt substantiv till *dereferera*, verifierat i GNOME-TM och i programmeringssammanhang.
+- **konstruktorer**: korrekt plural av den redan dokumenterade termen *konstruktor*.
+- Identifierare, produktnamn och det kanoniska forumkategorinamnet filtrerades ur den naturliga svenska Hunspell-indatan.

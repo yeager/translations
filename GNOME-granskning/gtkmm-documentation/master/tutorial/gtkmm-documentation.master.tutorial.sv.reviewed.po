@@ -18620,7 +18620,7 @@ msgstr ""
 #. (itstool) path: chapter/title
 #: C/index-in.docbook:8746
 msgid "Contributing"
-msgstr ""
+msgstr "Bidra"
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:8748
@@ -18630,6 +18630,10 @@ msgid ""
 "<application>gtkmm</application> that does not already have documentation, "
 "please consider contributing to this document."
 msgstr ""
+"Det här dokumentet, liksom mycket annan utmärkt programvara, har skapats "
+"ideellt av frivilliga. Om du kan något om en aspekt av "
+"<application>gtkmm</application> som ännu inte har dokumenterats, får du "
+"gärna bidra till dokumentet."
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:8754
@@ -18640,6 +18644,10 @@ msgid ""
 "<filename>docs/tutorial/C/index-in.docbook</filename> file. This file is in "
 "the <literal>gtkmm-documentation</literal> module in GNOME git."
 msgstr ""
+"Vi ser helst att du <link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/-/merge_requests\">skickar in en sammanslagningsbegäran</link>"
+" för filen <filename>docs/tutorial/C/index-in.docbook</filename>. Filen "
+"ingår i modulen <literal>gtkmm-documentation</literal> i GNOME:s Git."
 
 #. (itstool) path: chapter/para
 #: C/index-in.docbook:8760
@@ -18657,11 +18665,23 @@ msgid ""
 "and copies of this document (including your contribution) may be distributed"
 " freely."
 msgstr ""
+"Om du bestämmer dig för att bidra kan du skicka in bidraget som ett ärende "
+"eller en sammanslagningsbegäran i <link "
+"xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation\">GitLab</link>. Du kan också diskutera dina idéer på GNOME:s "
+"<link xlink:href=\"https://discourse.gnome.org\">Discourse</link>-instans, i"
+" forumkategorin <link "
+"xlink:href=\"https://discourse.gnome.org/c/platform/language-"
+"bindings\">Platform/Language bindings</link> med taggen "
+"<literal>cplusplus</literal>. Tänk också på att hela dokumentet är fritt och"
+" att alla tillägg du bidrar med också måste vara fria. Det innebär att alla "
+"måste kunna använda valfri del av exemplen i sina program och fritt "
+"distribuera kopior av dokumentet, inklusive ditt bidrag."
 
 #. (itstool) path: appendix/title
 #: C/index-in.docbook:8775
 msgid "The RefPtr smartpointer"
-msgstr ""
+msgstr "Smartpekaren RefPtr"
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:8777
@@ -18677,6 +18697,16 @@ msgid ""
 "there was a reference-counting smartpointer in the <phrase "
 "role=\"nowrap\">C++</phrase> Standard Library."
 msgstr ""
+"<classname>Glib::RefPtr</classname> är en smartpekare, närmare bestämt en "
+"smartpekare med referensräkning. Du kanske känner till "
+"<classname>std::unique_ptr&lt;&gt;</classname> och "
+"<classname>std::shared_ptr&lt;&gt;</classname>, som också är smartpekare. I "
+"<application>gtkmm</application>-4.0 är "
+"<classname>Glib::RefPtr&lt;&gt;</classname> ett alias för "
+"<classname>std::shared_ptr&lt;&gt;</classname>, som använder "
+"referensräkning. <classname>Glib::RefPtr&lt;&gt;</classname> infördes långt "
+"innan <phrase role=\"nowrap\">C++</phrase>-standardbiblioteket fick en "
+"smartpekare med referensräkning."
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:8788
@@ -18689,6 +18719,14 @@ msgid ""
 "<classname>std::shared_ptr</classname> with a special deleter, which handles"
 " the reference-count for the wrapped C object."
 msgstr ""
+"Om du skapar egna klasser som ärver från "
+"<classname>Glib::ObjectBase</classname> och har "
+"<methodname>create()</methodname>-metoder som returnerar en "
+"<classname>Glib::RefPtr</classname>, måste du använda "
+"<function>Glib::make_refptr_for_instance()</function> i dessa "
+"<methodname>create()</methodname>-metoder. Funktionen skapar en "
+"<classname>std::shared_ptr</classname> med en särskild funktion som tar bort"
+" objektet som hanterar referensräkningen för det omslutna C-objektet."
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:8796
@@ -18698,6 +18736,10 @@ msgid ""
 "instead of protected constructors and <methodname>create()</methodname> "
 "methods."
 msgstr ""
+"<classname>Glib::RefPtr</classname> används inte för att lagra widgetar som "
+"ärver från <classname>Gtk::Widget</classname>. Widgetar har publika "
+"konstruktorer i stället för skyddade konstruktorer och "
+"<methodname>create()</methodname>-metoder."
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:8802
@@ -18705,17 +18747,20 @@ msgid ""
 "<link "
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/glibmm/group__RefPtr.html\">Reference</link>"
 msgstr ""
+"<link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/glibmm/group__RefPtr.html\">Referens</link>"
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:8804
 msgid ""
 "A smartpointer acts much like a normal pointer. Here are a few examples."
 msgstr ""
+"En smartpekare fungerar ungefär som en vanlig pekare. Här är några exempel."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:8807
 msgid "Copying"
-msgstr ""
+msgstr "Kopiering"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8808
@@ -18724,6 +18769,9 @@ msgid ""
 "unlike normal pointers, you don't need to worry about deleting the "
 "underlying instance."
 msgstr ""
+"Du kan kopiera <classname>RefPtr</classname>-objekt på samma sätt som "
+"vanliga pekare. Till skillnad från vanliga pekare behöver du inte oroa dig "
+"för att frigöra den underliggande instansen."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:8813
@@ -18741,6 +18789,9 @@ msgid ""
 "standard containers, such as <classname>std::vector</classname> or "
 "<classname>std::list</classname>."
 msgstr ""
+"Det innebär förstås att du kan lagra <classname>RefPtr</classname>-objekt i "
+"standardbehållare, till exempel <classname>std::vector</classname> eller "
+"<classname>std::list</classname>."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:8820
@@ -18755,7 +18806,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:8827
 msgid "Dereferencing"
-msgstr ""
+msgstr "Dereferering"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8828
@@ -18763,6 +18814,8 @@ msgid ""
 "You can dereference a smartpointer with the -&gt; operator, to call the "
 "methods of the underlying instance, just like a normal pointer."
 msgstr ""
+"Du kan dereferera en smartpekare med operatorn -&gt; för att anropa "
+"metoderna för den underliggande instansen, precis som med en vanlig pekare."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:8831
@@ -18781,6 +18834,10 @@ msgid ""
 "so. Unless you are careful, you can end up with a pointer or a reference "
 "which is not included in the reference count."
 msgstr ""
+"Du kan också använda operatorn * och metoden <methodname>get()</methodname> "
+"för att komma åt den underliggande instansen, men det är vanligtvis en dålig"
+" idé. Om du inte är försiktig kan du få en pekare eller referens som inte "
+"räknas in i referensräkningen."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:8839
@@ -18797,7 +18854,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:8845
 msgid "Casting"
-msgstr ""
+msgstr "Typkonvertering"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:8846
@@ -18805,6 +18862,8 @@ msgid ""
 "You can cast <classname>RefPtr</classname>s to base types, just like normal "
 "pointers."
 msgstr ""
+"Du kan typkonvertera <classname>RefPtr</classname>-objekt till bastyper, "
+"precis som vanliga pekare."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:8850

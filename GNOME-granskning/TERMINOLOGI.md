@@ -1243,6 +1243,10 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | model column (GTK) | modellkolumn | Kolumn och datatyp i en GTK-trädmodell. |
 | model row (GTK) | modellrad | Rad i en `ListStore` eller `TreeStore`. |
 | dereference (iterator) | dereferera | Hämta objektet som en iterator pekar på. |
+| smart pointer | smartpekare | C++-objekt som hanterar objektets livstid; `std::unique_ptr`, `std::shared_ptr` och `Glib::RefPtr` behålls som API-namn. |
+| dereference (pointer) | dereferera | Komma åt objektet som en pekare refererar till med `*` eller `->`; substantivet *dereferering*. |
+| reference counting | referensräkning | Mekanism där antalet referenser styr objektets livstid. |
+| merge request | sammanslagningsbegäran | GNOME:s rekommenderade term; ange vid behov originaltermen första gången. |
 | hidden column (GTK model) | dold modellkolumn | Modellkolumn som inte visas i vyn. |
 | editable cell (GTK) | redigerbar cell | Cell som användaren kan ändra direkt i vyn. |
 | callback | återanropsfunktion | Funktion som anropas av ett bibliotek vid en händelse eller åtgärd. |
