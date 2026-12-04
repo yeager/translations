@@ -154,3 +154,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | rendering pipeline | renderingspipeline | Ordered stages used to render a Viewport. |
 | depth pre-pass | djupförpass | Early depth-rendering pass used by the compositor. |
 | roughness buffer | råhetsbuffert | Rendering buffer containing material roughness data. |
+
+| cubemap | cubemap | Godot environment texture; retain API class `Cubemap`. |
+| lossless / lossy compression | förlustfri komprimering / komprimering med förlust | Texture compression modes. |
+| VRAM compressed | VRAM-komprimerad | Texture data compressed for graphics memory. |
+| concave collision shape | konkav kollisionsform | Hollow polygon mesh shape used for static collision. |
+| convex decomposition | konvex uppdelning | Approximation of a concave shape using multiple convex shapes. |
+| ball-and-socket joint | kulled | Physics joint allowing rotation around multiple axes. |

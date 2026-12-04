@@ -1170,3 +1170,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 28 mesh, A* grid, audio-effects, and compositor descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,607/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 1 false URL-preservation warning because its BBCode parser includes the link label in the URL token; the full URL href was confirmed identical. Hunspell-sv found technical/API terms and compounds only. Code examples, newlines, URLs, and Swedish prose repeated-letter checks were verified.
+
+
+## Class-reference batch 185
+
+Uploaded 11 compressed-cubemap and concave-collision-shape descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,618/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings. Hunspell-sv found product/API names, file extensions, and established technical compounds; no Swedish-prose triple-letter sequences were found.
