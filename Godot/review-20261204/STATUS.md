@@ -605,3 +605,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Class Reference batch 095
 
 `class-reference-batch-095.po` adds 2 command-line argument descriptions. Embedded GDScript and C# examples are byte-for-byte unchanged; options and API references were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (only reviewed command-line terms flagged), no three identical consecutive letters, and all code blocks match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified both targets. Weblate now reports 13,361 translated, 11,332 empty and 68 failing checks (two fuzzy entries are included in the 13,363 non-empty PO strings).
+
+## Class Reference batch 096
+
+`class-reference-batch-096.po` adds 8 descriptions for system fonts, temporary directories, device identity, export templates, child-process state, sandboxing and persistent user storage. API names, font aliases and code values were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (reviewed API, platform and font-alias terms), no three identical consecutive letters, and all code contents match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 8 targets. Weblate now reports 13,369 translated, 11,324 empty and 68 failing checks (two fuzzy entries are included in the 13,371 non-empty PO strings).
