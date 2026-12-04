@@ -707,3 +707,9 @@ Validation: full catalog `msgfmt --check` passes with the same two default heade
 Uploaded 9 empty audio-effect descriptions and verified them in the freshly downloaded complete PO. Other candidate strings had been filled in Weblate during work and were left intact. Live status is 13,600/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings.
+
+## Class-reference batch 117
+
+Uploaded 9 empty AtlasTexture and audio-effect descriptions and verified each string from a fresh full PO download. Live status is 13,609/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: full catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and a boundary-markup informational note; `svlang skrivregler` reports no findings. Hunspell-sv was run with markup and code removed; remaining signals are code identifiers and audio/engine terms. No Swedish prose contains a triple-letter sequence.
