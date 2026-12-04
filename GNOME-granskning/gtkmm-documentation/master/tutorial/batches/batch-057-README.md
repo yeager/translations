@@ -6,5 +6,5 @@
 - `swedish-tm`: ingen sökning eller uppdatering behövdes; batchen saknar svenska måltexter.
 - Hunspell-SV: inga svenska måltexter; körresultat sparat separat.
 - Lint och formatkontroll körs på batchen; resultat sparas intill batchfilen.
-- Efter batchen: 1542 av 2 303 unika poster radgranskade, 1 495 svenska måltexter, 47 granskade oförändrade kod-/bildposter och 761 poster kvar att granska.
+- Efter batchen: 1534 av 2 303 aktuella poster radgranskade, 1 495 svenska måltexter, 39 granskade oförändrade kod-/bildposter och 769 poster kvar att granska.
 - Batchen är lokal och har inte skickats till GNOME. `msgfmt --check` körs först när katalogen är komplett.

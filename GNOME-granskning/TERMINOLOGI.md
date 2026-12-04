@@ -1399,13 +1399,19 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 |---|---|---|
 | event signal | händelsesignal | Signal som avges som följd av en användarhändelse. |
 | event controller | händelsestyrenhet | Gtk::EventController och dess underklasser. |
-| capture phase | fångstfas | Fas då händelsestyrenheter fårnga händelsen före spridningen vidare. |
+| capture phase | fångstfas | Fas då händelsestyrenheter fångar händelsen innan den sprids vidare. |
 | bubble phase | bubblingsfas | Fas då händelsen sprids från widgeten upp genom dess föräldrar. |
 | signal handler sequence | signalhanterarnas anropsordning | Ordningen signalhanterare anropas i. |
 | throw an exception | kasta ett undantag | C++-terminologi. |
-
 | accessor method | åtkomstmetod | Metod som ger åtkomst till en signal eller medlem. |
 | backtrace | stackspår | Följer den etablerade GNOME-termen *stacktrace*. |
 | broadcaster/listener | sändare/lyssnare | Beskriver signalobjektens och slotarnas roller i jämförelsen. |
 | cross-platform | plattformsoberoende | Föredras framför direktlånet *crossplattform*. |
 | source code | källkod | Normal teknisk svenska. |
+| build tree | byggträd | Katalogstruktur för genererade byggfiler, skild från källkodsträdet. |
+| binding module | bindningsmodul | Modul med språkbindningar till ett bibliotek. |
+| include file | inkluderingsfil | Huvudfil som inkluderas av C/C++-kod; kan även kallas headerfil. |
+| installation prefix | installationsprefix | JHbuild/Meson-sökvägen där programvara installeras. |
+| meta-package | metapaket | Paket som grupperar flera moduler. |
+| moduleset | modulsamling | JHbuilds grupp av moduler och beroenden. |
+| skeleton project | projektmall | Startmall för ett bindningsprojekt. |

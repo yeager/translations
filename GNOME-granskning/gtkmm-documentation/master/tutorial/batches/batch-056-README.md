@@ -8,5 +8,5 @@
 - `l10n-lint --language sv` (utan `--gtk`): 0 fel, 0 varningar, 17 poster kontrollerade.
 - Egen kontroll av DocBook-taggar, skyddade klass-/fil-/literalvärden, länkar/URL:er, kodblock och bildreferenser: 0 avvikelser.
 - Hunspell-SV flaggade `konstruktor`, `konstruktorn` och `titellist`; alla tre är dokumenterade tekniska/terminologiska undantag i `../hunspell-sv-undantag.md`.
-- Efter batchen: 1 512 av 2 303 poster radgranskade; arbets-PO har 1 495 översatta, 0 fuzzy och 808 tomma strängar. Av de tomma är 17 granskade kod-/bildposter; 791 poster återstår att granska. Damned Lies visar fortfarande sin upstream-fil som 0/0/2303 eftersom ingen uppladdning har gjorts.
+- Efter batchen: 1 504 av 2 303 poster radgranskade; arbets-PO har 1 495 översatta, 0 fuzzy och 808 tomma strängar. Av de tomma är 9 granskade kod-/bildposter; 799 poster återstår att granska. Damned Lies visar fortfarande sin upstream-fil som 0/0/2303 eftersom ingen uppladdning har gjorts.
 - `msgfmt --check` körs först när katalogen är komplett. Batchen är lokal och har inte skickats till GNOME.

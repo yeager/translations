@@ -351,3 +351,10 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - **signalhanterare**, **åtkomstmetod**, **stackspår**, **slotar**, **plattformsoberoende**: etablerade svenska programmeringstermer; stackspår och åtkomstmetod följer GNOME-TM/terminologin.
 - `GTK`, `GTK-widget`, `GTK:s`, `MinGW`, `GCC`, `MSVC`, `Win32`, `Qt`, `PowerPlant`, `Metrowerks`, `libsigc++`, `glibmm`, `cairomm`, `pangomm`, `gtkmm`, `jhbuild`, `gnome-build-meta`, `gdb`, `gcc`, `git`, `C++17`, `README.win32.md`, `MSVC_NMake/MSVC-Builds.md`: produktnamn, kommandon, versionsbeteckningar, filnamn eller API-/biblioteksnamn.
 - Hunspell delade bindestreckssammansättningar som **GTK-program**, **-mm-beroenden** och **gtkmm-installation**; de är korrekta i sammanhanget.
+
+## Batch 064 — 2026-12-04
+
+- **metapaket**, **modulsamling**, **källkodsträd**, **bindningsmodul**, **byggträd**, **byggfiler**, **installationsprefix**, **platshållartext**, **skelettfiler** och **konfigureringsfas**: vedertagen svensk programmerings- och byggterminologi.
+- **huvudfilen** i betydelsen main include file och **pkg-config-filen**: etablerade termer i C-/byggsammanhang.
+- `jhbuild`, `gtkmm`, `glibmm`, `mm-common`, `gmmproc`, `GObject`, `Meson`, `Autotools`, `Ninja`, `regexxer`, `pkg-config`, `git`, `C++`, `.modules`, `.defs`, `.hg`, `.ccg`, `.h`, `.cc`, `.in`, `.pc`, `meson.build`, `jhbuildrc`, `buildroot`, `use_local_modulesets`, `meta-gnome-core`, `libsomething`, `SKELETON`, `LIBSOMETHING`, `Joe Hacker`, `joe@exempel.se`: produktnamn, verktyg, kommando-/variabelnamn, filnamn och avsiktliga ersättningsvärden.
+- Hunspell delade bindestreckssammansättningar som **-konfigurationen**, **-miljön**, **-skalet**, **-installation** och **-beroenden**. Den markerade shell-kommandoraden och filändelserna är avsiktligt oförändrade.
