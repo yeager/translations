@@ -1431,3 +1431,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 16 HDR and window behavior descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,071/24,695 translated, 9,624 empty entries, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; API names, units, and signal identifiers were preserved.
+
+
+## Class-reference batch 222
+
+Uploaded 15 window geometry and behavior descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,086/24,695 translated, 9,609 empty entries, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` reports no issues. `svlang skrivregler` flags only the preserved API identifier `ProgressState`; Swedish prose contains no triple-letter sequences. Hunspell-sv candidates were reviewed, and the code examples and screen diagram are preserved.
