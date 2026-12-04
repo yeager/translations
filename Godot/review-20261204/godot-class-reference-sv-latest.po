@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:55+0200\n"
+"POT-Creation-Date: 2026-12-04 23:58+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -59789,19 +59789,27 @@ msgid ""
 "mechanism.\n"
 "[b]Note:[/b] This method is only implemented on Linux (X11/Wayland)."
 msgstr ""
+"Returnerar användarens [url=https://unix.stackexchange.com/questions/139191/"
+"whats-the-difference-between-primary-selection-and-clipboard-buffer]primary[/"
+"url] urklipp som en sträng om det är möjligt. Det här urklippet sätts när "
+"användaren markerar text i ett program, i stället för när hen trycker på "
+"[kbd]Ctrl + C[/kbd]. Urklippsinnehållet kan sedan klistras in genom att "
+"klicka med den mellersta musknappen i ett program som stöder den primära "
+"urklippsmekanismen.\n"
+"[b]Obs:[/b] Metoden är bara implementerad i Linux (X11/Wayland)."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
 msgid ""
 "Returns [code]true[/code] if there is a text content on the user's clipboard."
-msgstr ""
+msgstr "Returnerar [code]true[/code] om användarens urklipp innehåller text."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
 msgid ""
 "Returns [code]true[/code] if there is an image content on the user's "
 "clipboard."
-msgstr ""
+msgstr "Returnerar [code]true[/code] om användarens urklipp innehåller en bild."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -59820,6 +59828,14 @@ msgid ""
 "mechanism.\n"
 "[b]Note:[/b] This method is only implemented on Linux (X11/Wayland)."
 msgstr ""
+"Anger användarens [url=https://unix.stackexchange.com/questions/139191/whats-"
+"the-difference-between-primary-selection-and-clipboard-buffer]primary[/url] "
+"urklippsinnehåll till den angivna strängen. Det här urklippet sätts när "
+"användaren markerar text i ett program, i stället för när hen trycker på "
+"[kbd]Ctrl + C[/kbd]. Urklippsinnehållet kan sedan klistras in genom att "
+"klicka med den mellersta musknappen i ett program som stöder den primära "
+"urklippsmekanismen.\n"
+"[b]Obs:[/b] Metoden är bara implementerad i Linux (X11/Wayland)."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -59831,6 +59847,12 @@ msgid ""
 "[constant FEATURE_NATIVE_COLOR_PICKER] feature.\n"
 "[b]Note:[/b] This method is only implemented on Linux (X11/Wayland)."
 msgstr ""
+"Visar operativsystemets inbyggda färgväljare.\n"
+"Återanropsfunktionen får följande argument: [code]status: bool, color: "
+"Color[/code].\n"
+"[b]Obs:[/b] Metoden är implementerad om bildskärmsservern har funktionen "
+"[constant FEATURE_NATIVE_COLOR_PICKER].\n"
+"[b]Obs:[/b] Metoden är bara implementerad i Linux (X11/Wayland)."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -59841,6 +59863,11 @@ msgid ""
 "the [enum MouseButton] constants) and the click position in screen "
 "coordinates (a [Vector2i])."
 msgstr ""
+"Skapar en ny programindikator i statusfältet med den angivna ikonen, "
+"verktygstipset och återanropsfunktionen för aktivering.\n"
+"[param callback] ska ta emot två argument: den nedtryckta musknappen (en av "
+"konstanterna i [enum MouseButton]) och klickpositionen i skärmkoordinater "
+"(en [Vector2i])."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -59864,6 +59891,16 @@ msgid ""
 "[b]Note:[/b] On Web, calling this method every frame can cause the cursor to "
 "flicker."
 msgstr ""
+"Anger en anpassad muspekarbild för den angivna [param shape]. Då påverkar "
+"inte användarens operativsystem eller muspekartema längre muspekarens "
+"utseende.\n"
+"[param cursor] kan vara antingen en [Texture2D] eller en [Image], och bör "
+"inte vara större än 256×256 för att visas korrekt. Du kan ange [param "
+"hotspot] för att förskjuta bildens position i förhållande till klickpunkten. "
+"Som standard placeras [param hotspot] i bildens övre vänstra hörn. Se även "
+"[method cursor_set_shape].\n"
+"[b]Obs:[/b] I webbläsaren kan muspekaren börja flimra om metoden anropas "
+"varje bildruta."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -59879,7 +59916,7 @@ msgstr ""
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
 msgid "Removes the application status indicator."
-msgstr ""
+msgstr "Tar bort programindikatorn i statusfältet."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -59891,6 +59928,12 @@ msgid ""
 "[constant FEATURE_NATIVE_DIALOG_INPUT] feature. Supported platforms include "
 "macOS, Windows, and Android."
 msgstr ""
+"Visar en dialogruta för textinmatning med operativsystemets inbyggda "
+"utseende. [param callback] ska ta emot en enda [String]-parameter som "
+"innehåller textfältets innehåll.\n"
+"[b]Obs:[/b] Metoden är implementerad om bildskärmsservern har funktionen "
+"[constant FEATURE_NATIVE_DIALOG_INPUT]. Plattformar som stöds är bland annat "
+"macOS, Windows och Android."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -59902,6 +59945,12 @@ msgid ""
 "[constant FEATURE_NATIVE_DIALOG] feature. Supported platforms include macOS, "
 "Windows, and Android."
 msgstr ""
+"Visar en textdialogruta med operativsystemets inbyggda utseende. [param "
+"callback] ska ta emot en enda [int]-parameter som motsvarar indexet för den "
+"nedtryckta knappen.\n"
+"[b]Obs:[/b] Metoden är implementerad om bildskärmsservern har funktionen "
+"[constant FEATURE_NATIVE_DIALOG]. Plattformar som stöds är bland annat "
+"macOS, Windows och Android."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -59911,6 +59960,10 @@ msgid ""
 "the specified PID.\n"
 "[b]Note:[/b] This method is implemented only on Windows."
 msgstr ""
+"Tillåter att PID-processen [param process_id] stjäl fokus från det här "
+"fönstret. Det innebär att operativsystemets skydd mot fokusstöld inaktiveras "
+"för den angivna PID-processen.\n"
+"[b]Obs:[/b] Metoden är bara implementerad i Windows."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60013,6 +60066,10 @@ msgid ""
 "[b]Note:[/b] This method is implemented on macOS, Windows, Android, and "
 "Linux (X11/Wayland)."
 msgstr ""
+"Returnerar operativsystemstematets accentfärg. Returnerar [code]Color(0, 0, "
+"0, 0)[/code] om accentfärgen är okänd.\n"
+"[b]Obs:[/b] Metoden är implementerad i macOS, Windows, Android och Linux "
+"(X11/Wayland)."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60021,6 +60078,10 @@ msgid ""
 "[code]Color(0, 0, 0, 0)[/code] if the base color is unknown.\n"
 "[b]Note:[/b] This method is implemented on macOS, Windows, and Android."
 msgstr ""
+"Returnerar operativsystemstematets grundfärg (standardbakgrunden för "
+"kontroller). Returnerar [code]Color(0, 0, 0, 0)[/code] om grundfärgen är "
+"okänd.\n"
+"[b]Obs:[/b] Metoden är implementerad i macOS, Windows och Android."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60038,6 +60099,18 @@ msgid ""
 "platforms will return an empty array even if they do have display cutouts or "
 "notches."
 msgstr ""
+"Returnerar en [Array] med [Rect2], där varje rektangel avgränsar ett "
+"skärmurtag eller en skåra. Det är områden utan funktion på skärmar från kant "
+"till kant, där kameror och sensorer kan finnas. Returnerar en tom array om "
+"enheten saknar urtag. Se även [method get_display_safe_area].\n"
+"[b]Obs:[/b] De returnerade rektanglarna anges i förhållande till den fysiska "
+"skärmen, inte det virtuella skrivbordet.\n"
+"[b]Obs:[/b] En av följande konstanter kan användas som [param screen]: "
+"[constant SCREEN_OF_MAIN_WINDOW], [constant SCREEN_PRIMARY], [constant "
+"SCREEN_WITH_MOUSE_FOCUS] eller [constant SCREEN_WITH_KEYBOARD_FOCUS].\n"
+"[b]Obs:[/b] För närvarande är metoden bara implementerad i Android och "
+"macOS. På andra plattformar returneras en tom array, oavsett om skärmen har "
+"urtag eller skåror."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60053,6 +60126,17 @@ msgid ""
 "platforms, [code]screen_get_usable_rect(SCREEN_OF_MAIN_WINDOW)[/code] will "
 "be returned as a fallback. See also [method screen_get_usable_rect]."
 msgstr ""
+"Returnerar den obskylerade delen av skärmen där interaktiva kontroller bör "
+"renderas. Se även [method get_display_cutouts].\n"
+"[b]Obs:[/b] Den returnerade rektangeln anges i förhållande till den fysiska "
+"skärmen, inte det virtuella skrivbordet.\n"
+"[b]Obs:[/b] En av följande konstanter kan användas som [param screen]: "
+"[constant SCREEN_OF_MAIN_WINDOW], [constant SCREEN_PRIMARY], [constant "
+"SCREEN_WITH_MOUSE_FOCUS] eller [constant SCREEN_WITH_KEYBOARD_FOCUS].\n"
+"[b]Obs:[/b] För närvarande är metoden bara implementerad i Android, iOS och "
+"macOS. På andra plattformar returneras [code]screen_get_usable_rect"
+"(SCREEN_OF_MAIN_WINDOW)[/code] som reservvärde. Se även [method "
+"screen_get_usable_rect]."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60062,6 +60146,10 @@ msgid ""
 "[b]Note:[/b] This method is implemented on Linux/X11, macOS, and Windows. On "
 "other platforms, this method always returns the primary screen."
 msgstr ""
+"Returnerar indexet för skärmen där fönstret med tangentbordsfokus finns, "
+"eller indexet för huvudskärmen om inget fönster har fokus.\n"
+"[b]Obs:[/b] Metoden är implementerad i Linux/X11, macOS och Windows. På "
+"andra plattformar returnerar den alltid huvudskärmen."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60076,6 +60164,15 @@ msgid ""
 "[url=$DOCS_URL/tutorials/editor/command_line_tutorial.html]command line "
 "argument[/url])."
 msgstr ""
+"Returnerar namnet på [DisplayServer] som används för närvarande. De flesta "
+"operativsystem har bara en [DisplayServer], men Linux kan använda flera (för "
+"närvarande X11 och Wayland).\n"
+"Namnen på de inbyggda bildskärmsservrarna är [code]Windows[/code], "
+"[code]macOS[/code], [code]X11[/code] (Linux), [code]Wayland[/code] (Linux), "
+"[code]Android[/code], [code]iOS[/code], [code]web[/code] (HTML5) och "
+"[code]headless[/code] (när motorn startas med kommandoradsargumentet [code]--"
+"headless[/code] [url=$DOCS_URL/tutorials/editor/"
+"command_line_tutorial.html]command line argument[/url])."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60084,6 +60181,9 @@ msgid ""
 "[b]Note:[/b] This method is implemented on Linux/X11, macOS, and Windows. On "
 "other platforms, this method always returns [code]0[/code]."
 msgstr ""
+"Returnerar indexet för huvudskärmen.\n"
+"[b]Obs:[/b] Metoden är implementerad i Linux/X11, macOS och Windows. På "
+"andra plattformar returnerar den alltid [code]0[/code]."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -60092,6 +60192,9 @@ msgid ""
 "[b]Note:[/b] This method is implemented on Linux (X11 and Wayland), macOS, "
 "and Windows. On other platforms, this method always returns [code]1[/code]."
 msgstr ""
+"Returnerar antalet tillgängliga bildskärmar.\n"
+"[b]Obs:[/b] Metoden är implementerad i Linux (X11 och Wayland), macOS och "
+"Windows. På andra plattformar returnerar den alltid [code]1[/code]."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
