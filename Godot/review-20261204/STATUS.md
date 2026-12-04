@@ -1261,3 +1261,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 22 CPUParticles2D curve and emission descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,790/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings. Hunspell-sv found product/API terms and technical compounds; terminology and spelling review corrected “radiell acceleration”. Line breaks and Swedish triple-letter scan were checked.
+
+
+## Class-reference batch 198
+
+Uploaded 16 CPUParticles3D properties and Crypto class descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,806/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings, with one informational boundary notice caused by the opening BBCode tag on the AABB description. Hunspell-sv found product/API terms and technical compounds; code examples and line breaks were preserved.

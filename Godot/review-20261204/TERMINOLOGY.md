@@ -235,3 +235,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | angular velocity | vinkelhastighet | Rate of change of particle rotation. |
 | radial acceleration | radiell acceleration | Acceleration directed toward or away from an emission center. |
 | particle draw order | partiklarnas ritordning | Order in which particle sprites are drawn. |
+
+| fixed random seed | fast slumpfrö | Seed reused for repeatable particle simulations. |
+| particle system timeline | partikelsystemets tidslinje | Time progression used when seeking or replaying particle simulation. |
+| initial color ramp | startfärgsramp | Gradient applied to particle mesh vertex colors at emission. |
+| tangential acceleration | tangentiell acceleration | Acceleration along a direction tangent to particle motion. |
+| cryptographically secure random bytes | kryptografiskt säkra slumpmässiga bytevärden | Random byte values generated for cryptographic use. |
+| self-signed certificate | självsignerat certifikat | X.509 certificate signed by its own key. |
