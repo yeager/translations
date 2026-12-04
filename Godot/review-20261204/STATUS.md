@@ -1282,3 +1282,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 2 Cubemap descriptions and template links as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,826/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings, with a URL-preservation warning caused by its BBCode parser including link labels; URL hrefs were verified unchanged. Hunspell-sv found product/API terms and file suffixes; code, line breaks, URL hrefs, and triple-letter scan were checked.
+
+
+## Class-reference batch 201
+
+Uploaded 2 CubemapArray descriptions and template links as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,828/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings, with a URL-preservation warning due to its BBCode parser including labels; all URL hrefs were verified. Hunspell-sv found product/API terms and file suffixes; line breaks and triple-letter scan were checked.

@@ -254,3 +254,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | cubemap template | cubemapmall | Image layout used to import a Cubemap resource. |
 | skybox | skybox | Cubemap-based environment surrounding a 3D scene. |
 | texture layer | texturlager | One of the six faces stored in a Cubemap. |
+
+| cubemap array | cubemap-array | Array containing six-face cubemap textures for shader access. |
+| vertical / horizontal import layout | lodrät / vågrät importlayout | Arrangement of cubemap array layers in an imported image. |
+| compatibility renderer | kompatibilitetsrenderare | Godot renderer intended for broader graphics API support. |
