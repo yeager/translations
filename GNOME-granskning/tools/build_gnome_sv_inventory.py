@@ -363,6 +363,13 @@ def review_is_complete(
     except (OSError, KeyError):
         return False
     active = [entry for entry in reviewed if not entry.obsolete and entry.msgid]
+    # A full translation file can still have only a partial line review. Keep
+    # that progress count separate from catalog completeness so blocked or
+    # in-progress reviews never receive the "Klar lokalt" X prematurely.
+    reviewed_count = review.get("reviewed_unique_entries")
+    if reviewed_count is not None and expected_total is not None:
+        if int(reviewed_count) != expected_total:
+            return False
     pot_name = review.get("pot") or review.get("latest_pot")
     if pot_name:
         try:

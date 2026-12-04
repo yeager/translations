@@ -3,7 +3,7 @@
 - GNOME-modul: [Dia](https://l10n.gnome.org/module/dia/)
 - Gren/katalog: `master/po`
 - Aktivitet: https://l10n.gnome.org/vertimus/dia/master/po/sv/
-- Status: **Granskning pågår; inte inskickad**.
+- Status: **Externt blockerad; ingen ytterligare AI-stödd granskning eller inskickning**.
 - Damned Lies API kontrollerat 2026-12-04: 2 535 översatta, 0 fuzzy, 0 oöversatta.
 - Aktuell POT hämtad på nytt 2026-12-04. Skapad 2026-02-21 03:22 UTC; SHA-256 `266137f1a8a941df204c5b060b1b1fb224f82444c455c6c59fee6f02e138556a`.
 - Original-PO SHA-256: `3a28366119f39e40defe7102212eff9c99ff597c3fd9101a77db419be42ea8bc`.
@@ -57,3 +57,8 @@ Validering: `msgcmp --use-fuzzy` mot senaste POT godkänd; egen kontroll av plat
 78 nya rader radgranskades mot aktuell POT och Dia-master-källkod; raderna 557 och 600 var redan granskade. 35 poster i batchen rättades, inga nya översättningar behövdes. Den tidigare granskade raden 540 rättades samtidigt för konsekvent pluralform i dubbelpilspetsnamnen. Ändringarna omfattar bakgrundsfyllda pilformer, kardinalitetsnamn, filformat- och XML-fel, Dia-filter, automatisk linjedragning och flikrubriken Allmänt.
 
 Validering: `msgcmp --use-fuzzy` mot senaste POT godkänd; egen kontroll av printf-platshållare, markup, radbrytningar, blanksteg och acceleratorantal gav 0 avvikelser och inga nordiska acceleratorer. `l10n-lint --language sv --reference <aktuell POT>` (utan `--gtk`) gav 0 fel och 10 befintliga varningar; inga nya varningar från batchen. Hunspell-SV `sv_SE` kontrollerade 89 översättningsformer; flaggade korrekta sammansättningar, Béziertermer, formatnamn och identifierare, inga vanliga svenska stavfel. Se [strukturell kontroll](structural-validation-batch-2026-12-04-541-620.json), [Hunspell-indata](hunspell-input-batch-2026-12-04-541-620.txt) och [Hunspell-undantag](hunspell-undantag.md). `msgfmt --check` skjuts upp tills katalogen är färdiggranskad. Ingen uppladdning till Damned Lies har gjorts.
+
+
+## Extern blockering
+
+GNOME/Dia:s [upstream README](https://github.com/GNOME/dia/blob/master/README.md) förbjuder bidrag som genererats av stora språkmodeller och chattbotar. Den redan arkiverade delgranskningen omfattar 630 av 2 535 katalograder; 1 905 återstår. Ingen ytterligare AI-stödd översättning görs och inget skickas till Damned Lies.
