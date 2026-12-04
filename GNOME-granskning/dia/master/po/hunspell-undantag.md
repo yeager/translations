@@ -32,3 +32,10 @@ Hunspell-SV `sv_SE` flaggade `Avgruppera` (korrekt verb), `Beziergon` (Dia-formv
 ## Stavningskontroll — batch 387–460
 
 Hunspell-SV `sv_SE` flaggade formatfragmenten `-inställningar` och `.shape-fil`, tangentnamnet `Esc`, tekniska namn/termerna `GTK`, `UML`, `Bézierkurva` och `Bézierpolygon`, samt svenska sammansättningar/orddelar `Förgrunds-`, `Pilstil`, `Polylinje` och `pilparametrar`. De kontrollerades i sammanhanget; inga vanliga svenska stavfel hittades.
+
+
+## Stavningskontroll — batch 461–540
+
+Hunspell-SV `sv_SE` flaggade formatfragmentet `-baserat`, klassnamnet `DiaObject`, format-/produktnamn som `EPS`, `GPL`, `GTK`, `PNG`, `PostScript`, `SVG`, `WMF` och `XFIG`, `MacOS`, `gzip`, samt sammansättningarna `GPL-licensen` och `SVG-figur`. De är kontrollerade i sammanhanget; inga vanliga svenska stavfel hittades.
+
+Den uppdaterade helkatalogskörningen flaggar även identifierare och filnamn som `GCCXML`, `WPGEND`, `PyDia-HTML-dokumentation`, `userdata`, `toolmenuselect` och bildresursnamn, samt bitmönster som används i tekniska exempel. Fullständiga utdata finns i `hunspell-unique-final-2026-12-04.txt`; 791 träffar i 549 unika token granskades som teknik-/formattermer eller ordfragment.
