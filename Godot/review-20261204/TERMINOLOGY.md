@@ -32,6 +32,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | collision layer / mask | kollisionslager / kollisionsmask | Existing Godot documentation terminology. |
 | stretch mode | sträckläge | Match the existing localized Godot property label. |
 | renderer | renderare | Existing Godot documentation usage. |
+| distortion | distorsion | Swedish TM and FOSS terminology usage; keep distortion mode identifiers unchanged. |
+| equalizer | equalizer | Reviewed Tenacity/Zrythm FOSS terminology; pluralize in Swedish prose as needed. |
+| band-pass filter | bandpassfilter | Use in audio-filter descriptions. |
+| notch filter | notchfilter | Reviewed Tenacity FOSS terminology; retain the established compound. |
 | chroma key / chroma keying | färgnyckling | Swedish TM is mixed; use the established Swedish video term in explanatory prose. |
 | key color | nyckelfärg | Color removed by the chroma-key effect. |
 | shader | shader | Retain Godot rendering terminology; API names and code remain unchanged. |
