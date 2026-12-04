@@ -695,3 +695,9 @@ Validation: full-catalog `msgfmt --check` passes with the same two default heade
 Uploaded 38 reviewed particle-process material descriptions and related flags, then re-downloaded the complete PO and verified every target. Live status: 13,573/24,695 translated, 2 fuzzy entries, 71 failing checks.
 
 Validation: full catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings. Hunspell-sv was run with markup and code removed. No Swedish triple-letter sequences were found; remaining unknowns are technical terms/API identifiers reviewed in context.
+
+## Class-reference batch 115
+
+Uploaded 18 reviewed AStarGrid2D descriptions and verified each string in a fresh whole-file PO download. Live status is 13,591/24,695 translated, 2 fuzzy entries, and 72 failing checks (up from 71; exact Weblate check labels are not available through the REST unit endpoint).
+
+Validation: full catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings. Hunspell-sv was run after removing markup and code; remaining signals are the AStarGrid2D identifier and the established Godot term `array`. No Swedish prose has three identical letters in a row.

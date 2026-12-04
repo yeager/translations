@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 19:46+0200\n"
+"POT-Creation-Date: 2026-12-04 19:49+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/godot-class-reference/sv/>\n"
@@ -18110,6 +18110,8 @@ msgid ""
 "An implementation of A* for finding the shortest path between two points on "
 "a partial 2D grid."
 msgstr ""
+"En implementation av A* för att hitta den kortaste vägen mellan två punkter "
+"i ett partiellt 2D-rutnät."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18143,6 +18145,8 @@ msgid ""
 "Called when computing the cost between two connected points.\n"
 "Note that this function is hidden in the default [AStarGrid2D] class."
 msgstr ""
+"Anropas när kostnaden mellan två anslutna punkter beräknas.\n"
+"Observera att funktionen är dold i standardklassen [AStarGrid2D]."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18150,6 +18154,8 @@ msgid ""
 "Called when estimating the cost between a point and the path's ending point.\n"
 "Note that this function is hidden in the default [AStarGrid2D] class."
 msgstr ""
+"Anropas när kostnaden mellan en punkt och sökvägens slutpunkt uppskattas.\n"
+"Observera att funktionen är dold i standardklassen [AStarGrid2D]."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18157,6 +18163,8 @@ msgid ""
 "Clears the grid and sets the [member region] to [code]Rect2i(0, 0, 0, "
 "0)[/code]."
 msgstr ""
+"Tömmer rutnätet och sätter [member region] till [code]Rect2i(0, 0, 0, "
+"0)[/code]."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18164,6 +18172,8 @@ msgid ""
 "Fills the given [param region] on the grid with the specified value for the solid flag.\n"
 "[b]Note:[/b] Calling [method update] is not needed after the call of this function."
 msgstr ""
+"Fyller den angivna [param region] i rutnätet med det angivna värdet för solid-flaggan.\n"
+"[b]Obs:[/b] Du behöver inte anropa [method update] efter den här funktionen."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18171,6 +18181,8 @@ msgid ""
 "Fills the given [param region] on the grid with the specified value for the weight scale.\n"
 "[b]Note:[/b] Calling [method update] is not needed after the call of this function."
 msgstr ""
+"Fyller den angivna [param region] i rutnätet med det angivna värdet för viktskalan.\n"
+"[b]Obs:[/b] Du behöver inte anropa [method update] efter den här funktionen."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18180,6 +18192,10 @@ msgid ""
 "If [param from_id] point is not disabled, there is no valid path to the target, and [param allow_partial_path] is [code]true[/code], returns a path to the point closest to the target that can be reached.\n"
 "[b]Note:[/b] When [param allow_partial_path] is [code]true[/code] and [param to_id] is solid the search may take an unusually long time to finish."
 msgstr ""
+"Returnerar en array med ID:n för punkterna i sökvägen som AStarGrid2D hittar mellan de angivna punkterna. Arrayen är ordnad från sökvägens startpunkt till slutpunkt.\n"
+"Om punkten [param from_id] är inaktiverad returneras en tom array (även om [code]from_id == to_id[/code]).\n"
+"Om punkten [param from_id] inte är inaktiverad, men det saknas en giltig väg till målet och [param allow_partial_path] är [code]true[/code], returneras en väg till den punkt som ligger närmast målet och kan nås.\n"
+"[b]Obs:[/b] När [param allow_partial_path] är [code]true[/code] och [param to_id] är solid kan sökningen ta ovanligt lång tid att slutföra."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18188,6 +18204,9 @@ msgid ""
 "[Vector2i], [code]position[/code]: [Vector2], [code]solid[/code]: [bool], "
 "[code]weight_scale[/code]: [float]) within a [param region]."
 msgstr ""
+"Returnerar en array med ordböcker som innehåller punktdata ([code]id[/code]:"
+" [Vector2i], [code]position[/code]: [Vector2], [code]solid[/code]: [bool], "
+"[code]weight_scale[/code]: [float]) inom en [param region]."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18198,6 +18217,11 @@ msgid ""
 "[b]Note:[/b] This method is not thread-safe; it can only be used from a single [Thread] at a given time. Consider using [Mutex] to ensure exclusive access to one thread to avoid race conditions.\n"
 "Additionally, when [param allow_partial_path] is [code]true[/code] and [param to_id] is solid the search may take an unusually long time to finish."
 msgstr ""
+"Returnerar en array med punkterna i sökvägen som [AStarGrid2D] hittar mellan de angivna punkterna. Arrayen är ordnad från sökvägens startpunkt till slutpunkt.\n"
+"Om punkten [param from_id] är inaktiverad returneras en tom array (även om [code]from_id == to_id[/code]).\n"
+"Om punkten [param from_id] inte är inaktiverad, men det saknas en giltig väg till målet och [param allow_partial_path] är [code]true[/code], returneras en väg till den punkt som ligger närmast målet och kan nås.\n"
+"[b]Obs:[/b] Metoden är inte trådsäker. Den kan bara användas från en [Thread] åt gången. Använd [Mutex] för att säkerställa exklusiv åtkomst och undvika kapplöpningsförhållanden.\n"
+"När [param allow_partial_path] är [code]true[/code] och [param to_id] är solid kan sökningen dessutom ta ovanligt lång tid att slutföra."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18215,6 +18239,9 @@ msgid ""
 "coordinate (id), i.e. if it is inside [member region]. Equivalent to "
 "[code]region.has_point(Vector2i(x, y))[/code]."
 msgstr ""
+"Returnerar [code]true[/code] om [param x] och [param y] är giltiga "
+"rutnätskoordinater (ID), det vill säga om de ligger inom [member region]. "
+"Motsvarar [code]region.has_point(Vector2i(x, y))[/code]."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18223,6 +18250,9 @@ msgid ""
 "coordinate, i.e. if it is inside [member region]. Equivalent to "
 "[code]region.has_point(id)[/code]."
 msgstr ""
+"Returnerar [code]true[/code] om vektorn [param id] är en giltig "
+"rutnätskoordinat, det vill säga om den ligger inom [member region]. "
+"Motsvarar [code]region.has_point(id)[/code]."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18264,6 +18294,8 @@ msgid ""
 "The cell shape. Affects how the positions are placed in the grid. If "
 "changed, [method update] needs to be called before finding the next path."
 msgstr ""
+"Cellernas form. Påverkar hur positionerna placeras i rutnätet. Om den ändras"
+" måste [method update] anropas innan nästa sökväg hittas."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18331,11 +18363,13 @@ msgid ""
 "The region of grid cells available for pathfinding. If changed, [method "
 "update] needs to be called before finding the next path."
 msgstr ""
+"Området av celler som är tillgängligt för sökvägsberäkning. Om det ändras "
+"måste [method update] anropas innan nästa sökväg hittas."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
 msgid "Use [member region] instead."
-msgstr ""
+msgstr "Använd [member region] i stället."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18344,6 +18378,9 @@ msgid ""
 "axis). If changed, [method update] needs to be called before finding the "
 "next path."
 msgstr ""
+"Rutnätets storlek (antalet celler med storleken [member cell_size] längs "
+"varje axel). Om den ändras måste [method update] anropas innan nästa sökväg "
+"hittas."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18468,7 +18505,7 @@ msgstr "Representerar storleken på uppräkningen [enum DiagonalMode]."
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
 msgid "Rectangular cell shape."
-msgstr ""
+msgstr "Rektangulär cellform."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18476,6 +18513,9 @@ msgid ""
 "Diamond cell shape (for isometric look). Cell coordinates layout where the "
 "horizontal axis goes up-right, and the vertical one goes down-right."
 msgstr ""
+"Rombformade celler (för isometriskt utseende). Cellkoordinaterna är ordnade "
+"så att den horisontella axeln går uppåt åt höger och den vertikala nedåt åt "
+"höger."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
@@ -18483,6 +18523,9 @@ msgid ""
 "Diamond cell shape (for isometric look). Cell coordinates layout where the "
 "horizontal axis goes down-right, and the vertical one goes down-left."
 msgstr ""
+"Rombformade celler (för isometriskt utseende). Cellkoordinaterna är ordnade "
+"så att den horisontella axeln går nedåt åt höger och den vertikala nedåt åt "
+"vänster."
 
 #: doc/classes/AStarGrid2D.xml
 #, bbcode-text
