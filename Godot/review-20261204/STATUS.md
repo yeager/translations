@@ -1177,3 +1177,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 11 compressed-cubemap and concave-collision-shape descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,618/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings. Hunspell-sv found product/API names, file extensions, and established technical compounds; no Swedish-prose triple-letter sequences were found.
+
+
+## Class-reference batch 186
+
+Uploaded 17 ConfigFile, confirmation-dialog, and Control descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,635/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings. Hunspell-sv found API identifiers, file extensions, and established technical compounds; no Swedish-prose triple-letter sequences were found. All code blocks and line breaks were preserved.

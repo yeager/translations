@@ -161,3 +161,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | concave collision shape | konkav kollisionsform | Hollow polygon mesh shape used for static collision. |
 | convex decomposition | konvex uppdelning | Approximation of a concave shape using multiple convex shapes. |
 | ball-and-socket joint | kulled | Physics joint allowing rotation around multiple axes. |
+
+| configuration file | konfigurationsfil | Godot INI-style `ConfigFile`; keep the API class name `ConfigFile`. |
+| section / key | avsnitt / nyckel | INI-style configuration file structure. |
+| accessibility landmark navigation | landmärkesnavigering | Screen-reader navigation between labelled UI regions. |
+| focus | fokus | Keyboard/controller focus state for a UI control. |
+| input event | indatahändelse | UI or gameplay event propagated through the scene tree. |
+| drop position | släpposition | Position where drag-and-drop data is released. |
