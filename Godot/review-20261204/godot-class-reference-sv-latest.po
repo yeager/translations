@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:43+0200\n"
+"POT-Creation-Date: 2026-12-05 00:45+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -66233,6 +66233,7 @@ msgstr ""
 #, bbcode-text
 msgid "Returns array of [EditorExportPreset]s for this platform."
 msgstr ""
+"Returnerar en array med [EditorExportPreset]-objekt för den här plattformen."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66240,6 +66241,8 @@ msgid ""
 "Returns array of core file names that always should be exported regardless "
 "of preset config."
 msgstr ""
+"Returnerar en array med namn på kärnfiler som alltid ska exporteras, oavsett "
+"inställningarna i förinställningen."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66249,6 +66252,10 @@ msgid ""
 "[Dictionary] contains filename keys ([String]) and their corresponding raw "
 "data ([PackedByteArray])."
 msgstr ""
+"Returnerar ytterligare filer som alltid ska exporteras, oavsett "
+"inställningarna i förinställningen, och som inte ingår i projektets "
+"källfiler. Den returnerade [Dictionary] innehåller filnamn som nycklar "
+"([String]) och motsvarande rådata ([PackedByteArray]) som värden."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66280,11 +66287,17 @@ msgid ""
 "are [code]Windows[/code], [code]Linux[/code], [code]macOS[/code], "
 "[code]Android[/code], [code]iOS[/code], and [code]Web[/code]."
 msgstr ""
+"Returnerar namnet på det operativsystem för export som hanteras av den här "
+"[EditorExportPlatform]-klassen, i en användarvänlig form. Möjliga värden är "
+"[code]Windows[/code], [code]Linux[/code], [code]macOS[/code], [code]Android[/"
+"code], [code]iOS[/code] och [code]Web[/code]."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
 msgid "Returns most severe message type currently present in the export log."
 msgstr ""
+"Returnerar den allvarligaste meddelandetypen som för närvarande finns i "
+"exportloggen."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66299,6 +66312,15 @@ msgid ""
 "keys: [code]embedded_start: int[/code] (embedded PCK offset) and "
 "[code]embedded_size: int[/code] (embedded PCK size)."
 msgstr ""
+"Sparar ett PCK-arkiv och returnerar en [Dictionary] med följande nycklar: "
+"[code]result: Error[/code], [code]so_files: Array[/code] (en array med de "
+"delade eller statiska objekten, vars ordböcker innehåller nycklarna "
+"[code]path: String[/code], [code]tags: PackedStringArray[/code] och "
+"[code]target_folder: String[/code]).\n"
+"Om [param embed] är [code]true[/code] läggs PCK-innehållet till i slutet av "
+"filen [param path], och den returnerade [Dictionary] innehåller även "
+"nycklarna [code]embedded_start: int[/code] (PCK-arkivets startposition) och "
+"[code]embedded_size: int[/code] (PCK-arkivets storlek)."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66309,6 +66331,11 @@ msgid ""
 "[code]path: String[/code], [code]tags: PackedStringArray[/code], and "
 "[code]target_folder: String[/code])."
 msgstr ""
+"Sparar ett PCK-patcharkiv och returnerar en [Dictionary] med följande "
+"nycklar: [code]result: Error[/code], [code]so_files: Array[/code] (en array "
+"med de delade eller statiska objekten, vars ordböcker innehåller nycklarna "
+"[code]path: String[/code], [code]tags: PackedStringArray[/code] och "
+"[code]target_folder: String[/code])."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66319,6 +66346,11 @@ msgid ""
 "[code]path: String[/code], [code]tags: PackedStringArray[/code], and "
 "[code]target_folder: String[/code])."
 msgstr ""
+"Sparar ett ZIP-arkiv och returnerar en [Dictionary] med följande nycklar: "
+"[code]result: Error[/code], [code]so_files: Array[/code] (en array med de "
+"delade eller statiska objekten, vars ordböcker innehåller nycklarna "
+"[code]path: String[/code], [code]tags: PackedStringArray[/code] och "
+"[code]target_folder: String[/code])."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66329,11 +66361,16 @@ msgid ""
 "[code]path: String[/code], [code]tags: PackedStringArray[/code], and "
 "[code]target_folder: String[/code])."
 msgstr ""
+"Sparar ett ZIP-patcharkiv och returnerar en [Dictionary] med följande "
+"nycklar: [code]result: Error[/code], [code]so_files: Array[/code] (en array "
+"med de delade eller statiska objekten, vars ordböcker innehåller nycklarna "
+"[code]path: String[/code], [code]tags: PackedStringArray[/code] och "
+"[code]target_folder: String[/code])."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
 msgid "Uploads specified file over SCP protocol to the remote host."
-msgstr ""
+msgstr "Laddar upp den angivna filen till fjärrvärden via SCP-protokollet."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66341,6 +66378,8 @@ msgid ""
 "Executes specified command on the remote host via SSH protocol and returns "
 "command output in the [param output]."
 msgstr ""
+"Kör det angivna kommandot på fjärrvärden via SSH-protokollet och returnerar "
+"kommandoutdata i [param output]."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66348,18 +66387,22 @@ msgid ""
 "Executes specified command on the remote host via SSH protocol and returns "
 "process ID (on the remote host) without waiting for command to finish."
 msgstr ""
+"Kör det angivna kommandot på fjärrvärden via SSH-protokollet och returnerar "
+"process-ID:t på fjärrvärden utan att vänta på att kommandot ska slutföras."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
 msgid ""
 "Invalid message type used as the default value when no type is specified."
 msgstr ""
+"Ogiltig meddelandetyp som används som standardvärde när ingen typ har "
+"angetts."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
 msgid ""
 "Message type for informational messages that have no effect on the export."
-msgstr ""
+msgstr "Meddelandetyp för informationsmeddelanden som inte påverkar exporten."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66367,12 +66410,16 @@ msgid ""
 "Message type for warning messages that should be addressed but still allow "
 "to complete the export."
 msgstr ""
+"Meddelandetyp för varningsmeddelanden som bör åtgärdas men inte hindrar "
+"exporten från att slutföras."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
 msgid ""
 "Message type for error messages that must be addressed and fail the export."
 msgstr ""
+"Meddelandetyp för felmeddelanden som måste åtgärdas och gör att exporten "
+"misslyckas."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66383,6 +66430,11 @@ msgid ""
 "EditorSettings.filesystem/file_server/password] is defined) command line "
 "arguments to the returned list."
 msgstr ""
+"Flaggan är aktiverad om det fjärrfelsökta projektet förväntas använda "
+"fjärrfilsystemet. Om den är aktiverad lägger [method gen_export_flags] till "
+"kommandoradsargumenten [code]--remote-fs[/code] och [code]--remote-fs-"
+"password[/code] (om [member EditorSettings.filesystem/file_server/password] "
+"har angetts) i den returnerade listan."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66392,6 +66444,11 @@ msgid ""
 "breakpoints are selected in the script editor or added by the plugin) "
 "command line arguments to the returned list."
 msgstr ""
+"Flaggan är aktiverad om fjärrfelsökning är på. Om den är aktiverad lägger "
+"[method gen_export_flags] till kommandoradsargumenten [code]--remote-debug[/"
+"code] och [code]--breakpoints[/code] (om brytpunkter har valts i "
+"skriptredigeraren eller lagts till av insticksprogrammet) i den returnerade "
+"listan."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66400,6 +66457,10 @@ msgid ""
 "set, [method gen_export_flags] will use [code]localhost[/code] instead of "
 "[member EditorSettings.network/debug/remote_host] as remote debugger host."
 msgstr ""
+"Flaggan är aktiverad om det fjärrfelsökta projektet körs på localhost. Om "
+"den är aktiverad använder [method gen_export_flags] [code]localhost[/code] i "
+"stället för [member EditorSettings.network/debug/remote_host] som värd för "
+"fjärrfelsökaren."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66408,6 +66469,10 @@ msgid ""
 "enabled. If set, [method gen_export_flags] will append the [code]--debug-"
 "collisions[/code] command line argument to the returned list."
 msgstr ""
+"Flaggan är aktiverad om fjärrfelsökningsalternativet ”Visa kollisionsformer” "
+"är på. Om den är aktiverad lägger [method gen_export_flags] till "
+"kommandoradsargumentet [code]--debug-collisions[/code] i den returnerade "
+"listan."
 
 #: doc/classes/EditorExportPlatform.xml
 #, bbcode-text
@@ -66416,11 +66481,15 @@ msgid ""
 "set, [method gen_export_flags] will append the [code]--debug-navigation[/"
 "code] command line argument to the returned list."
 msgstr ""
+"Flaggan är aktiverad om fjärrfelsökningsalternativet ”Visa navigering” är "
+"på. Om den är aktiverad lägger [method gen_export_flags] till "
+"kommandoradsargumentet [code]--debug-navigation[/code] i den returnerade "
+"listan."
 
 #: platform/android/doc_classes/EditorExportPlatformAndroid.xml
 #, bbcode-text
 msgid "Exporter for Android."
-msgstr ""
+msgstr "Exportör för Android."
 
 #: platform/android/doc_classes/EditorExportPlatformAndroid.xml
 #, bbcode-text
