@@ -633,3 +633,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Class Reference batch 102
 
 `class-reference-batch-102.po` adds 10 PackedFloat32Array entries for array behavior, search/count/removal, indexed access, sorting and conversion to bytes. API references and numeric values were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (reviewed API/numeric terms), no three identical consecutive letters, and all code contents match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 10 targets. Weblate now reports 13,419 translated, 11,274 empty and 68 failing checks (two fuzzy entries are included in the 13,421 non-empty PO strings).
+
+## Class Reference batch 103
+
+`class-reference-batch-103.po` adds 9 PackedFloat64Array, PackedInt32Array and PackedInt64Array descriptions for numeric ranges, indexed access and byte conversion. Numeric bounds, code values, API references and type names were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (reviewed technical compounds/API terms), no three identical consecutive letters, and all code contents match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 9 targets. Weblate now reports 13,428 translated, 11,265 empty and 68 failing checks (two fuzzy entries are included in the 13,430 non-empty PO strings).
