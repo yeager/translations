@@ -4,7 +4,7 @@
 - **Senaste POT:** hämtad 2026-12-04; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-04 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 640/4 927 poster granskade; 4 287 återstår. 37 tidigare källidentiska mål lokaliserades och 46 befintliga svenska texter rättades (83 unika PO-ändringar).
+- **Radgranskning:** 720/4 927 poster granskade; 4 207 återstår. 39 tidigare källidentiska mål lokaliserades och 47 befintliga svenska texter rättades (86 unika PO-ändringar).
 - **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-04.tsv), [TM-träffar](tm-match-batch-001-080.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
@@ -25,9 +25,15 @@ Fem lands-/regionsnamn översattes till etablerade svenska exonymer: British Ind
 - `msgfmt --check` skjuts upp tills hela katalogen är radgranskad.
 - Inget har skickats till Damned Lies.
 
+## Granskad batch 641–720
+
+80 ortnamn i Algeriet, Amerikanska Jungfruöarna, Argentina, Armenien, Aruba, Australien och Österrike granskades mot aktuell POT och upstream-källan. Tre texter ändrades: `Amundsen-Scott South Pole Station` → `Amundsen-Scott-stationen på Sydpolen` (följer den redan etablerade översättningen av stationsnamnet med tidszon), `Neuquén` → `Neuquén` (accenten återställdes i den tidigare svenska texten), och `Yerevan` → `Jerevan`, den etablerade svenska formen som används av [Sveriges ambassad i Armenien](https://www.swedenabroad.se/sv/utlandsmyndigheter/armenien-jerevan/) och anges i [Utrikes namnbok](https://www.consilium.europa.eu/media/37178/utl%C3%A4ndska-namn-p%C3%A5-svenska.pdf). Övriga 77 namnformer lämnades oförändrade efter käll- och TM-kontroll. 73 rader hade exakt käll-/kontextträff i befintlig TM; sju saknade en sådan träff och jämfördes manuellt med ortnamnsformen i källan.
+
+Validering: `msgcmp --use-fuzzy` godkänd mot aktuell POT; alla 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Strukturell jämförelse: 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade endast geografiska egennamn och namnleder, dokumenterade i [undantagslistan](hunspell-undantag.md); inga vanliga stavfel hittades. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
+
 ## Lägesrapport
 
-Katalogen är fortfarande under granskning. Raderna 1–640 har radgranskats; nästa batch fortsätter från rad 641. Den oförändrade tvetydiga källnyckeln `Armenia` måste lösas i upstream-källan för att båda användningarna ska få rätt måltext.
+Katalogen är fortfarande under granskning. Raderna 1–720 har radgranskats; nästa batch fortsätter från rad 721. Den oförändrade tvetydiga källnyckeln `Armenia` måste lösas i upstream-källan för att båda användningarna ska få rätt måltext.
 
 
 ## Granskad batch 081–160
@@ -56,7 +62,7 @@ Rättade namn och termer: `Palmer Station (Chile-tid)` → `Palmer-stationen (ch
 
 Namnen på Marquesasöarna, Sällskapsöarna, Gilbertöarna, Phoenixöarna och Linjeöarna kontrollerades mot [Utrikes namnbok, 12:e upplagan](https://www.government.se/contentassets/e9c19c4268894254bc5d7e9136065407/namnboken-12e-upplagan.pdf). Lord Howeön och Chathamöarna kontrollerades mot svenska världstidsnamn; Brasilianska delstatsnamn behöll sina accenter.
 
-Validering: `msgcmp --use-fuzzy` godkänd mot aktuell POT; 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar, 139 informationsnotiser i hela katalogen. Strukturell jämförelse gav 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade namn och ordled som listas i [undantagen](hunspell-undantag.md); inga vanliga stavfel hittades. TMX har 640 granskade GWeather-par och commit `2ae937b2` finns på `swedish-tm/main`; batch 561–640 lade till 80 projektposter och uppdaterade ett generiskt TM-mål. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
+Validering: `msgcmp --use-fuzzy` godkänd mot aktuell POT; 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar, 138 informationsnotiser i hela katalogen. Strukturell jämförelse gav 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade namn och ordled som listas i [undantagen](hunspell-undantag.md); inga vanliga stavfel hittades. TMX har 720 granskade GWeather-par och commit `485038e8` finns på `swedish-tm/main`; batch 641–720 lade till 80 granskade projektposter och uppdaterade tre generiska TM-mål. 73 rader hade exakta käll-/kontextträffar i den tidigare TM-filen; sju saknade exakt träff. Gitleaks skannade TMX (96,09 MB) utan fynd.  `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
 
 
 ### 321–400

@@ -27,3 +27,6 @@ Batch 481–560 (`sv_SE`) gav flaggningar för mexikanska delstatsnamn (`Aguasca
 
 
 Batch 561–640 (`sv_SE`) gav flaggningar för ortnamn eller namndelar (`Adrar`, `Amrane`, `Annaba`, `Batna`, `Bechar`, `Beida`, `Bejaia`, `Berriane`, `Biskra`, `Bou`, `Chlef`, `Constantine`, `Djanet`, `Ghardaia`, `Golea`, `Hassi`, `Herat`, `I-n-Amenas`, `Illizi`, `Jijel`, `Laghouat`, `Messaoud`, `Oran`, `Ouargla`, `Saada`, `Setif`, `Sidi`) samt `District`, `North`, `of` i oförändrade engelska egennamn. Inga vanliga svenska stavfel hittades.
+
+
+Batch 641–720 (`sv_SE`) gav flaggningar för geografiska egennamn och namnleder: `Aigen`, `Bahía`, `Bariloche`, `Blanca`, `Broome`, `Bullsbrook`, `Cairns`, `Camacuri`, `Comodoro`, `Coolangatta`, `Corrientes`, `Creek`, `Córdoba`, `Dubbo`, `Ennstal`, `Ezeiza`, `Fitches`, `Forest`, `Gallegos`, `Hobart`, `Hohenems`, `Iguazú`, `Jujuy`, `Kalgoorlie`, `Klagenfurt`, `Kununurra`, `Launceston`, `Learmonth`, `Linz`, `Mar`, `Mendoza`, `Neuquén`, `Pago`, `Palomar`, `Plata`, `Posadas`, `Reconquista`, `Resistencia`, `Rivadavia`, `Rockhampton`, `Rosario`, `Río`, `Santa`, `Shellborough`, `Tamanrasset`, `Tamworth`, `Tebessa`, `Teesdorf`, `Tiaret`, `Timimoun`, `Tindouf`, `Tlemcen`, `Touggourt`, `Townsville`, `Tucumán`, `Tulln`, `Ushuaia`, `Viedma`, `Wangaratta` och `im` (tysk preposition i ortnamnet `Aigen im Ennstal`). Inga vanliga svenska stavfel hittades.
