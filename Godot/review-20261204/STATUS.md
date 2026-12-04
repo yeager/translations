@@ -1100,3 +1100,10 @@ Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuz
 Uploaded 28 CanvasItem notification, texture-filter and CanvasLayer descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,341/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuzzy` pass with four informational boundary notices. Hunspell-sv found reviewed technical compounds only; repeated-letter scan found no triple-letter sequences.
+
+
+## Class-reference batch 175
+
+Uploaded 28 CanvasTexture, capsule-shape, CCDIK, CenterContainer and CharacterBody2D descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,369/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuzzy` pass. Hunspell-sv found technical terms and compounds only; repeated-letter scan found no triple-letter sequences.
