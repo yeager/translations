@@ -533,3 +533,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Documentation batch 018
 
 `documentation-batch-018.po` adds 22 strings on FFmpeg post-processing, file conversion, trimming, resizing and motion blur. Command flags, codec names, sample paths, numerals and cross-references were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining flags are codec/API names and technical compounds), no three identical consecutive letters, and markup delimiters preserved. Uploaded the complete PO and verified all 22 targets in a second full download: 20,454/29,722 translated, 9,268 empty.
+
+## Documentation batch 019
+
+`documentation-batch-019.po` adds 10 strings for a shader-based color-key effect and its UI controls. The source has a malformed signal-handling sentence; the translation repairs its intended instruction and retains both `Control` code references. The shader filename is corrected to `ChromaKeyShader.gdshader`; this creates one reviewed `l10n-lint` end-stop warning because the English source places sentence punctuation inside the quoted filename. Other validation: `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; flags are reviewed Godot/shader terminology), no three identical consecutive letters, and all code/markup delimiters preserved. The fresh full PO was downloaded before merging and uploaded; a second whole-file download verified all 10 targets: 20,464/29,722 translated, 9,258 empty.

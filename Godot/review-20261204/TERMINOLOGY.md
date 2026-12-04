@@ -26,6 +26,12 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | collision layer / mask | kollisionslager / kollisionsmask | Existing Godot documentation terminology. |
 | stretch mode | sträckläge | Match the existing localized Godot property label. |
 | renderer | renderare | Existing Godot documentation usage. |
+| chroma key / chroma keying | färgnyckling | Swedish TM is mixed; use the established Swedish video term in explanatory prose. |
+| key color | nyckelfärg | Color removed by the chroma-key effect. |
+| shader | shader | Retain Godot rendering terminology; API names and code remain unchanged. |
+| uniform variable | uniformvariabel | Shader parameter exposed to scripts. |
+| fade amount | uttoningsgrad | Godot chroma-key example control. |
+| pickup range | färgurvalets intervall | Color-distance range in the chroma-key example. |
 | process frame | bearbetningstillfälle / bearbetningsbildruta | Use the natural form for the sentence; do not calque `process` as an English noun. |
 | Call Method | anropsmetod | General FOSS suggestion; when naming the Godot editor track, use the UI label above. |
 
