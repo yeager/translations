@@ -946,3 +946,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no erro
 Uploaded 12 particle animation, refraction, shading, specular, and stencil descriptions; verified all targets in a fresh whole-file PO. Live status is 13,997/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API identifiers removed) signals particle animation property names and established renderer terms.
+
+
+## Class-reference batch 153
+
+Uploaded 12 stencil, subsurface-scattering, texture, and camera-material descriptions; verified all targets in a fresh whole-file PO. Live status is 14,009/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `underytespridning`, `visningsområde`, and `höjdkarta` to the Godot glossary.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv reports the reviewed graphics term `underytespridning`, engine identifiers, and renderer acronyms.

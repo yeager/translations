@@ -86,3 +86,6 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | vertex grow | hörnförstoring | Material option that expands mesh vertices along their normals to form outlines. |
 | face weighted normals | ytviktade normaler | Normal weighting method used when baking a bent normal map. |
 | frustum mode | frustumlåge | Camera projection mode; preserve code identifiers. |
+| subsurface scattering | underytespridning | Rendering effect that simulates light entering, scattering within, and exiting a surface. |
+| viewport | visningsområde | Keep API class `Viewport` unchanged; use this term in general prose. |
+| heightmap | höjdkarta | Texture encoding height values. |
