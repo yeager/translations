@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 19:14+0200\n"
+"POT-Creation-Date: 2026-12-04 19:18+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -131625,6 +131625,25 @@ msgid ""
 "[code]false[/code] if it's empty. Otherwise, a packed array will always "
 "evaluate to [code]true[/code]."
 msgstr ""
+"En array som är särskilt utformad för att lagra [Vector2]. Data lagras tätt, "
+"vilket sparar minne för stora arrayer.\n"
+"[b]Skillnader mellan packade arrayer, typade arrayer och otypade arrayer:[/"
+"b] Packade arrayer är oftast snabbare att iterera över och ändra än en typad "
+"array av samma typ (till exempel [PackedVector2Array] jämfört med "
+"[code]Array[Vector2][/code]). Packade arrayer använder också mindre minne. "
+"En nackdel är att de är mindre flexibla och saknar många hjälpsamma metoder, "
+"till exempel [method Array.map]. Typade arrayer är i sin tur snabbare att "
+"iterera över och ändra än otypade arrayer.\n"
+"[b]Obs:[/b] Packade arrayer skickas alltid som referenser. Om du vill få en "
+"kopia som kan ändras oberoende av originalet använder du [method duplicate]. "
+"Detta gäller [i]inte[/i] inbyggda egenskaper och metoder. I dessa fall är "
+"den returnerade packade arrayen en kopia, och ändringar i den påverkar "
+"[i]inte[/i] originalvärdet. Om du vill uppdatera en inbyggd egenskap av den "
+"här typen ändrar du den returnerade arrayen och tilldelar den sedan "
+"egenskapen igen.\n"
+"[b]Obs:[/b] I ett booleskt sammanhang utvärderas en packad array som "
+"[code]false[/code] om den är tom. Annars utvärderas den alltid som "
+"[code]true[/code]."
 
 #: doc/classes/PackedVector2Array.xml
 #, bbcode-text
@@ -131650,6 +131669,13 @@ msgid ""
 "var array = PackedVector2Array([Vector2(12, 34), Vector2(56, 78)])\n"
 "[/codeblock]"
 msgstr ""
+"Skapar en ny [PackedVector2Array]. Du kan även skicka in en generell [Array] "
+"som konverteras.\n"
+"[b]Obs:[/b] När en [PackedVector2Array] initieras med element måste den "
+"initieras med en [Array] av värden av typen [Vector2]:\n"
+"[codeblock]\n"
+"var array = PackedVector2Array([Vector2(12, 34), Vector2(56, 78)])\n"
+"[/codeblock]"
 
 #: doc/classes/PackedVector2Array.xml
 #, bbcode-text
@@ -131672,6 +131698,16 @@ msgid ""
 "same as other vectors. Therefore, the results from this method may not be "
 "accurate if NaNs are included."
 msgstr ""
+"Söker med binärsökning efter indexet för ett befintligt värde, eller efter "
+"indexet där värdet ska infogas för att behålla sorteringen om det inte redan "
+"finns i arrayen. Du kan ange [param before] som tillval. Om värdet är "
+"[code]false[/code] placeras det returnerade indexet efter alla befintliga "
+"förekomster av värdet i arrayen.\n"
+"[b]Obs:[/b] Om [method bsearch] anropas på en osorterad array blir "
+"resultatet oförutsägbart.\n"
+"[b]Obs:[/b] Vektorer med elementet [constant @GDScript.NAN] fungerar inte "
+"som andra vektorer. Resultatet från metoden kan därför bli felaktigt om "
+"vektorerna innehåller NaN-värden."
 
 #: doc/classes/PackedVector2Array.xml
 #: doc/classes/PackedVector3Array.xml
@@ -131683,6 +131719,10 @@ msgid ""
 "same as other vectors. Therefore, the results from this method may not be "
 "accurate if NaNs are included."
 msgstr ""
+"Returnerar antalet gånger ett element förekommer i arrayen.\n"
+"[b]Obs:[/b] Vektorer med elementet [constant @GDScript.NAN] fungerar inte "
+"som andra vektorer. Resultatet från metoden kan därför bli felaktigt om "
+"vektorerna innehåller NaN-värden."
 
 #: doc/classes/PackedVector2Array.xml
 #: doc/classes/PackedVector3Array.xml
@@ -131697,6 +131737,13 @@ msgid ""
 "same as other vectors. Therefore, the results from this method may not be "
 "accurate if NaNs are included."
 msgstr ""
+"Tar bort det första förekommande värdet ur arrayen och returnerar "
+"[code]true[/code]. Om värdet inte finns i arrayen händer ingenting och "
+"[code]false[/code] returneras. Om du vill ta bort ett element med dess index "
+"använder du [method remove_at].\n"
+"[b]Obs:[/b] Vektorer med elementet [constant @GDScript.NAN] fungerar inte "
+"som andra vektorer. Resultatet från metoden kan därför bli felaktigt om "
+"vektorerna innehåller NaN-värden."
 
 #: doc/classes/PackedVector2Array.xml
 #: doc/classes/PackedVector3Array.xml
@@ -131709,6 +131756,11 @@ msgid ""
 "same as other vectors. Therefore, the results from this method may not be "
 "accurate if NaNs are included."
 msgstr ""
+"Söker efter ett värde i arrayen och returnerar dess index, eller [code]-1[/"
+"code] om värdet inte hittas. Du kan ange ett startindex för sökningen.\n"
+"[b]Obs:[/b] Vektorer med elementet [constant @GDScript.NAN] fungerar inte "
+"som andra vektorer. Resultatet från metoden kan därför bli felaktigt om "
+"vektorerna innehåller NaN-värden."
 
 #: doc/classes/PackedVector2Array.xml
 #, bbcode-text
@@ -131720,6 +131772,12 @@ msgid ""
 "Most notably, when this method fails, it doesn't pause project execution if "
 "run from the editor."
 msgstr ""
+"Returnerar [Vector2]-värdet vid det angivna [param index] i arrayen. Om "
+"[param index] är utanför gränserna eller negativt misslyckas metoden och "
+"returnerar [code]Vector2(0, 0)[/code].\n"
+"Metoden liknar operatorn [code][][/code], men fungerar inte helt likadant. "
+"Framför allt pausas inte projektkörningen om metoden misslyckas när den "
+"anropas från editorn."
 
 #: doc/classes/PackedVector2Array.xml
 #: doc/classes/PackedVector3Array.xml
@@ -131731,6 +131789,10 @@ msgid ""
 "same as other vectors. Therefore, the results from this method may not be "
 "accurate if NaNs are included."
 msgstr ""
+"Returnerar [code]true[/code] om arrayen innehåller [param value].\n"
+"[b]Obs:[/b] Vektorer med elementet [constant @GDScript.NAN] fungerar inte "
+"som andra vektorer. Resultatet från metoden kan därför bli felaktigt om "
+"vektorerna innehåller NaN-värden."
 
 #: doc/classes/PackedVector2Array.xml
 #, bbcode-text
@@ -131749,6 +131811,12 @@ msgid ""
 "same as other vectors. Therefore, the results from this method may not be "
 "accurate if NaNs are included."
 msgstr ""
+"Söker igenom arrayen i omvänd ordning. Du kan ange ett startindex för "
+"sökningen. Om värdet är negativt räknas startindexet från slutet av "
+"arrayen.\n"
+"[b]Obs:[/b] Vektorer med elementet [constant @GDScript.NAN] fungerar inte "
+"som andra vektorer. Resultatet från metoden kan därför bli felaktigt om "
+"vektorerna innehåller NaN-värden."
 
 #: doc/classes/PackedVector2Array.xml
 #, bbcode-text
@@ -131788,6 +131856,10 @@ msgid ""
 "same as other vectors. Therefore, the results from this method may not be "
 "accurate if NaNs are included."
 msgstr ""
+"Sorterar arrayens element i stigande ordning.\n"
+"[b]Obs:[/b] Vektorer med elementet [constant @GDScript.NAN] fungerar inte "
+"som andra vektorer. Resultatet från metoden kan därför bli felaktigt om "
+"vektorerna innehåller NaN-värden."
 
 #: doc/classes/PackedVector2Array.xml
 #: doc/classes/PackedVector3Array.xml
@@ -131809,6 +131881,17 @@ msgid ""
 "[code]transform.affine_inverse() * array[/code] can be used instead. See "
 "[method Transform2D.affine_inverse]."
 msgstr ""
+"Returnerar en ny [PackedVector2Array] med alla vektorer i arrayen "
+"transformerade med inversen av den angivna transformationsmatrisen "
+"[Transform2D]. Detta förutsätter att transformationens bas är ortonormal "
+"(det vill säga att rotation och spegling fungerar, men inte skalning eller "
+"skevning).\n"
+"[code]array * transform[/code] motsvarar [code]transform.inverse() * array[/"
+"code]. Se [method Transform2D.inverse].\n"
+"Om du vill transformera med inversen av en affin transformation (till "
+"exempel en som innehåller skalning) kan du använda "
+"[code]transform.affine_inverse() * array[/code] i stället. Se [method "
+"Transform2D.affine_inverse]."
 
 #: doc/classes/PackedVector2Array.xml
 #, bbcode-text
