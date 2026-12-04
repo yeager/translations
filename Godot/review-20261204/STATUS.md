@@ -1312,3 +1312,10 @@ Uploaded 8 cylinder, spring-joint, and decal descriptions as a complete PO file,
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings. Hunspell-sv found product/API terms and technical compounds; code examples and line breaks were preserved.
 
 Disk note: old temporary full-file PO snapshots were removed after a quota error while saving the candidate. The verified source and all current work are backed up in Git; local processing resumed from a fresh complete Weblate download.
+
+
+## Class-reference batch 205
+
+Uploaded 6 dictionary descriptions and documentation entries as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,876/24,695 translated, 9,819 empty entries, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` reports no issues on the batch. `svlang skrivregler` reports no findings on the batch. Hunspell-sv found source/code identifiers and English code comments; Swedish compounds and terminology were inspected. All 7 code blocks in the long Dictionary entry and its line breaks were preserved exactly; Swedish prose contains no triple-letter sequences.
