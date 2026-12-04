@@ -525,3 +525,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Documentation batch 016
 
 `documentation-batch-016.po` adds 4 strings about Movie Maker output paths and scene metadata. The `movie_file` key, String type, root-node meaning, keyboard shortcuts and markup are preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; only Movie Maker and macOS names flagged), no three identical consecutive letters, and markup delimiters preserved. Uploaded the complete PO and verified all 4 targets through a second full download: 20,424/29,722 translated, 9,298 empty.
+
+## Documentation batch 017
+
+`documentation-batch-017.po` adds 8 strings on high-resolution movie rendering, supersampling, stretch modes, and viewport/window sizing. Project-setting labels were matched against the localized Godot Properties catalog, and the documentation cross-reference and code values were preserved. Validation: `l10n-lint --terminology` (no errors or warnings after restoring the cross-reference), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; only a reviewed Godot term/property inflection and names flagged), no three identical consecutive letters, and markup delimiters preserved. Uploaded the complete PO and verified all 8 targets through a second full download: 20,432/29,722 translated, 9,290 empty.
