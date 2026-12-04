@@ -18,6 +18,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | mesh | nät | FOSS term-bank canonical term for prose. Keep API type `[Mesh]` and product identifiers unchanged. |
 | Array / array | `Array` / array | Keep the Godot type identifier unchanged. In ordinary prose use `array`; do not use general FOSS `matris`, which is misleading for this container. |
 | Dictionary | `Dictionary` | Keep the Godot type identifier unchanged. |
+| typed array / untyped array / packed array | typad array / otypad array / packad array | Keep `Array` and packed-array class identifiers unchanged. |
+| binary search | binärsökning | Established algorithm name; preserve the linked destination. |
+| random seed | slumptalsfrö | Use for the engine-wide random seed. |
 | root motion | rotförflyttning | Use in explanatory prose; keep identifiers unchanged. |
 | occlusion culling | ocklusionseliminering | Established Godot catalog term. |
 | contact shadow | kontaktskugga / kontaktskuggor | Existing Godot documentation terminology. |
