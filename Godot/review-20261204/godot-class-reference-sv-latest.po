@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:11+0200\n"
+"POT-Creation-Date: 2026-12-05 00:13+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -61638,6 +61638,14 @@ msgid ""
 "ProjectSettings.display/window/handheld/orientation] is not set to [constant "
 "SCREEN_SENSOR]."
 msgstr ""
+"Anger [param screen]s orientering. Se även [method screen_get_orientation].\n"
+"[b]Obs:[/b] En av följande konstanter kan användas som [param screen]: "
+"[constant SCREEN_OF_MAIN_WINDOW], [constant SCREEN_PRIMARY], [constant "
+"SCREEN_WITH_MOUSE_FOCUS] eller [constant SCREEN_WITH_KEYBOARD_FOCUS].\n"
+"[b]Obs:[/b] Metoden är implementerad i Android och iOS.\n"
+"[b]Obs:[/b] I iOS har metoden ingen effekt om [member "
+"ProjectSettings.display/window/handheld/orientation] inte är inställd på "
+"[constant SCREEN_SENSOR]."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61650,6 +61658,12 @@ msgid ""
 "INVALID_NOTIFICATION_ID] if it failed.\n"
 "[b]Note:[/b] This method is only implemented on Windows."
 msgstr ""
+"Visar en toast-notis med [param title], [param text] och eventuellt [param "
+"image]. [param image] bör vara kvadratisk, ha en maximal sidlängd på 512 "
+"bildpunkter och inte överstiga 4 MB som PNG. [param callback] ska ta emot "
+"två argument: [int] (notisens ID) och [enum NotificationStatus]. Returnerar "
+"notisens ID eller [constant INVALID_NOTIFICATION_ID] om det misslyckades.\n"
+"[b]Obs:[/b] Metoden är bara implementerad i Windows."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61660,6 +61674,11 @@ msgid ""
 "code]) or disconnected ([code]false[/code]).\n"
 "[b]Note:[/b] This method is only implemented on Android."
 msgstr ""
+"Anger återanropsfunktionen som körs när ett hårdvarutangentbord ansluts "
+"eller kopplas från. [param callable] ska ta emot ett [bool]-argument som "
+"anger om tangentbordet anslöts ([code]true[/code]) eller kopplades från "
+"([code]false[/code]).\n"
+"[b]Obs:[/b] Metoden är bara implementerad i Android."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61669,6 +61688,10 @@ msgid ""
 "instead.\n"
 "[b]Note:[/b] Requires support for [constant FEATURE_ICON]."
 msgstr ""
+"Anger programikonen och ikonerna för alla fönster med en [Image]. Om du vill "
+"använda ikoner i operativsystemets inbyggda format använder du i stället "
+"[method set_native_icon].\n"
+"[b]Obs:[/b] Kräver stöd för [constant FEATURE_ICON]."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61683,6 +61706,15 @@ msgid ""
 "icons in other formats, use [method set_icon] instead.\n"
 "[b]Note:[/b] Requires support for [constant FEATURE_NATIVE_ICON]."
 msgstr ""
+"Anger fönsterikonen (som vanligen visas i det övre vänstra hörnet) i "
+"operativsystemets [i]inbyggda[/i] format. Filen [param filename] måste vara "
+"i formatet [code].ico[/code] i Windows eller [code].icns[/code] i macOS. Med "
+"specialutformade [code].ico[/code]- eller [code].icns[/code]-ikoner kan "
+"[method set_native_icon] ange olika ikoner beroende på visningsstorleken. "
+"Operativsystemet avgör storleken utifrån bland annat användarens "
+"inställningar och skärmens skalningsfaktor. Om du vill använda andra "
+"ikonformat använder du i stället [method set_icon].\n"
+"[b]Obs:[/b] Kräver stöd för [constant FEATURE_NATIVE_ICON]."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61692,6 +61724,10 @@ msgid ""
 "[b]Note:[/b] This method is implemented on Android, iOS, macOS, Windows, and "
 "Linux (X11/Wayland)."
 msgstr ""
+"Anger återanropsfunktionen som körs när operativsystemets temainställningar "
+"ändras. [param callable] ska inte ta emot några argument.\n"
+"[b]Obs:[/b] Metoden är implementerad i Android, iOS, macOS, Windows och "
+"Linux (X11/Wayland)."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61699,6 +61735,8 @@ msgid ""
 "Opens system emoji and symbol picker.\n"
 "[b]Note:[/b] This method is implemented on macOS and Windows."
 msgstr ""
+"Öppnar systemets väljare för emoji och symboler.\n"
+"[b]Obs:[/b] Metoden är implementerad i macOS och Windows."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61708,6 +61746,10 @@ msgid ""
 "[Rect2].\n"
 "[b]Note:[/b] This method is implemented on macOS and Windows."
 msgstr ""
+"Returnerar rektangeln för statusindikatorn med angivet [param id], i "
+"skärmkoordinater. Om statusindikatorn inte är synlig returneras en tom "
+"[Rect2].\n"
+"[b]Obs:[/b] Metoden är implementerad i macOS och Windows."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61717,6 +61759,11 @@ msgid ""
 "MouseButton] values) and [Vector2i] click position in screen coordinates.\n"
 "[b]Note:[/b] This method is implemented on macOS and Windows."
 msgstr ""
+"Anger återanropsfunktionen för aktivering av programmets statusindikator. "
+"[param callback] ska ta emot två argument: musknappens index som [int] (ett "
+"av värdena i [enum MouseButton]) och klickpositionen som [Vector2i] i "
+"skärmkoordinater.\n"
+"[b]Obs:[/b] Metoden är implementerad i macOS och Windows."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61724,6 +61771,8 @@ msgid ""
 "Sets the application status indicator icon.\n"
 "[b]Note:[/b] This method is implemented on macOS and Windows."
 msgstr ""
+"Anger ikonen för programmets statusindikator.\n"
+"[b]Obs:[/b] Metoden är implementerad i macOS och Windows."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61738,6 +61787,15 @@ msgid ""
 "[b]Note:[/b] Native popup is only supported if [NativeMenu] supports the "
 "[constant NativeMenu.FEATURE_POPUP_MENU] feature."
 msgstr ""
+"Anger programmets inbyggda snabbmeny för statusindikatorn.\n"
+"[b]Obs:[/b] I macOS aktiveras menyn med valfri musknapp. "
+"Återanropsfunktionen för aktivering körs [i]inte[/i].\n"
+"[b]Obs:[/b] I Windows aktiveras menyn med höger musknapp, genom att markera "
+"statusikonen och trycka på [kbd]Shift + F10[/kbd] eller med "
+"programtangenten. Återanropsfunktionen för de andra musknapparna körs "
+"fortfarande.\n"
+"[b]Obs:[/b] Den inbyggda snabbmenyn stöds bara om [NativeMenu] har "
+"funktionen [constant NativeMenu.FEATURE_POPUP_MENU]."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
@@ -61745,6 +61803,8 @@ msgid ""
 "Sets the application status indicator tooltip.\n"
 "[b]Note:[/b] This method is implemented on macOS and Windows."
 msgstr ""
+"Anger verktygstipset för programmets statusindikator.\n"
+"[b]Obs:[/b] Metoden är implementerad i macOS och Windows."
 
 #: doc/classes/DisplayServer.xml
 #, bbcode-text
