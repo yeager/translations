@@ -1508,3 +1508,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 9 editor dock and debugger session descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,236/24,695 translated, 9,459 empty entries, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; API identifiers and example code blocks were preserved.
+
+
+## Class-reference batch 233
+
+Uploaded 23 editor dock properties and events as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,259/24,695 translated, 9,436 empty entries, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; UI labels and API identifiers were preserved.
