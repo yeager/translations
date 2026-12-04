@@ -834,3 +834,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 interactive music stream descriptions and verified them in a fresh whole-file PO. Live status is 13,805/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `ljudklipp`, `utfyllnadsklipp`, `övergångstabell`, and `buffertunderflöde` to the Godot glossary.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology`, `svlang skrivregler`, and Hunspell-sv (markup/API identifiers removed) pass. No repeated-letter runs occur in these translations.
+
+
+## Class-reference batch 137
+
+Uploaded 12 interactive music clip and transition settings and verified them in a fresh complete PO. Live status is 13,817/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology`, `svlang skrivregler`, and Hunspell-sv (markup/API identifiers removed) pass. No repeated-letter runs occur in these translations.
