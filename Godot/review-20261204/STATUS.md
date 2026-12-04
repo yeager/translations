@@ -939,3 +939,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no erro
 Uploaded 12 BaseMaterial3D rendering properties; verified every target in a fresh complete PO. Live status is 13,985/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `hörnförstoring`, `ytviktade normaler`, and `frustumlåge` to the Godot glossary.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and a known BBCode parser warning on the face-weighted-normals URL; the URL destination is preserved exactly. `svlang skrivregler` passes.
+
+
+## Class-reference batch 152
+
+Uploaded 12 particle animation, refraction, shading, specular, and stencil descriptions; verified all targets in a fresh whole-file PO. Live status is 13,997/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API identifiers removed) signals particle animation property names and established renderer terms.
