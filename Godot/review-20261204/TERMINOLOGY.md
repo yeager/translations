@@ -204,3 +204,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | translation context | översättningskontext | Context used to disambiguate a translatable string. |
 | font oversampling | teckensnittsöversampling | Sampling setting used to improve font rendering at different scales. |
 | MSDF font rendering | MSDF-teckensnittsrendering | Multichannel Signed Distance Field rendering for crisp scaled text. |
+
+| mouse input | musinmatning | Mouse events received by a Control. |
+| notification | meddelande | Godot node notification delivered to a Control. |
+| reverse order | omvänd ordning | Order in which a notification is dispatched. |
+| touch scrolling | pekrullning | Scrolling a ScrollContainer by dragging its content on a touch screen. |
+| layout direction | layoutriktning | Left-to-right or right-to-left UI and text direction. |
