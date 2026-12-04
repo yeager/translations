@@ -625,3 +625,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Class Reference batch 100
 
 `class-reference-batch-100.po` adds 9 PackedByteArray entries for Variant decoding, hexadecimal output, resizing/removal and conversions to color, float and vector arrays. Code examples and numeric expressions were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (reviewed API terms and compounds), no three identical consecutive letters, and all code contents match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 9 targets. Weblate now reports 13,399 translated, 11,294 empty and 68 failing checks (two fuzzy entries are included in the 13,401 non-empty PO strings).
+
+## Class Reference batch 101
+
+`class-reference-batch-101.po` adds 10 PackedColorArray and PackedDataContainer entries. Embedded GDScript/C# and text-output blocks are byte-for-byte unchanged; inline code, types and API references were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (reviewed API terms and code/output words), no three identical consecutive letters, and all code blocks match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 10 targets. Weblate now reports 13,409 translated, 11,284 empty and 68 failing checks (two fuzzy entries are included in the 13,411 non-empty PO strings).
