@@ -36,6 +36,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | equalizer | equalizer | Reviewed Tenacity/Zrythm FOSS terminology; pluralize in Swedish prose as needed. |
 | band-pass filter | bandpassfilter | Use in audio-filter descriptions. |
 | notch filter | notchfilter | Reviewed Tenacity FOSS terminology; retain the established compound. |
+| all-pass filter | allpassfilter | Audio-filter compound, retained as an established technical term in Godot audio descriptions. |
+| phaser | phaser | Retain the established audio effect name in Godot prose and UI. |
 | chroma key / chroma keying | färgnyckling | Swedish TM is mixed; use the established Swedish video term in explanatory prose. |
 | key color | nyckelfärg | Color removed by the chroma-key effect. |
 | shader | shader | Retain Godot rendering terminology; API names and code remain unchanged. |

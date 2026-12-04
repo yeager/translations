@@ -767,3 +767,9 @@ Validation: full-catalog `msgfmt --check` passes with the same two default heade
 Uploaded 15 high-pass, audio-effect-instance, low-pass/shelf, notch, and panner descriptions. All targets were verified in a fresh complete PO. Live status is 13,708/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` report no issues. Hunspell-sv signals are code identifiers, boolean/code values, and reviewed FOSS terminology `notchfilter`. No triple-letter runs occur in these translations.
+
+## Class-reference batch 127
+
+Uploaded 11 Phaser and pitch-shift descriptions and verified each target in a fresh whole-file PO. Live status is 13,719/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `phaser` and `allpassfilter` to the Godot glossary as contextual audio terms.
+
+Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and a known BBCode URL parser warning. The Fast Fourier transform URL target was checked directly and remains identical. `svlang skrivregler` reports no findings. Hunspell-sv was run with markup removed; remaining signals are reviewed project audio terms. No triple-letter runs occur in these translations.
