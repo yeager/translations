@@ -258,3 +258,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | cubemap array | cubemap-array | Array containing six-face cubemap textures for shader access. |
 | vertical / horizontal import layout | lodrät / vågrät importlayout | Arrangement of cubemap array layers in an imported image. |
 | compatibility renderer | kompatibilitetsrenderare | Godot renderer intended for broader graphics API support. |
+
+| curve domain | kurvans definitionsmängd | X-axis interval over which a mathematical curve is defined. |
+| unit curve | enhetskurva | Curve whose domain spans the unit interval from 0 to 1. |
+| tangent angle | tangentvinkel | Angle of a curve tangent at a point. |
+| minimum / maximum domain | minsta / största definitionsområdesvärde | Bound on the X-coordinate of curve points. |
