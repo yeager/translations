@@ -1494,3 +1494,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 9 editor context menu plugin descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,211/24,695 translated, 9,484 empty entries, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; all example code blocks and API identifiers were preserved.
+
+
+## Class-reference batch 231
+
+Uploaded 16 editor context data and debugger plugin descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 15,227/24,695 translated, 9,468 empty entries, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` and `svlang skrivregler` report no findings on the batch. Hunspell-sv candidates were reviewed; all example code and dictionary key identifiers were preserved.

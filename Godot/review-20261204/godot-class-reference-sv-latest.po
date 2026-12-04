@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 00:34+0200\n"
+"POT-Creation-Date: 2026-12-05 00:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -65211,6 +65211,10 @@ msgid ""
 "[code]&\"selected_nodes\": Array[Node][/code] - The list of currently "
 "selected nodes (same as [method EditorSelection.get_top_selected_nodes])."
 msgstr ""
+"Snabbmenyn i scenpanelen. Data i [Dictionary] innehåller:\n"
+"[code]&\"selected_nodes\": Array[Node][/code] – listan över noder som är "
+"markerade just nu (samma som [method EditorSelection.get_top_selected_nodes])"
+"."
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65219,6 +65223,9 @@ msgid ""
 "[code]&\"selected_files\": PackedStringArray[/code] - The list of selected "
 "files."
 msgstr ""
+"Snabbmenyn i filsystemsdockan. Data i [Dictionary] innehåller:\n"
+"[code]&\"selected_files\": PackedStringArray[/code] – listan över markerade "
+"filer."
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65232,6 +65239,14 @@ msgid ""
 "page is selected, the path will be the name of the opened class, prefixed "
 "with [code]help:[/code]."
 msgstr ""
+"Snabbmenyer för skriptflikar i skripteditorn och shaderflikar i "
+"shadereditorn. Data i [Dictionary] innehåller:\n"
+"[code]&\"selected_resource\": Resource[/code] – den resurs som är markerad. "
+"Det kan vara ett [Script], en [Shader], en textfil eller [code]null[/code] "
+"för hjälpsidor.\n"
+"[code]&\"path\": String[/code] – sökvägen till den markerade filen. Om en "
+"hjälpsida är markerad är sökvägen namnet på den öppnade klassen, med "
+"prefixet [code]help:[/code]."
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65251,6 +65266,20 @@ msgid ""
 "\t\tadd_context_menu_item(\"Image File...\", create_image)\n"
 "[/codeblock]"
 msgstr ""
+"Undermenyn \"Skapa...\" i filsystemsdockans snabbmeny eller avsnittet \"Ny\" "
+"i huvudmenyn när du klickar på ett tomt område. Data i [Dictionary] "
+"innehåller:\n"
+"[code]&\"base_directory\": String[/code] – sökvägen till baskatalogen där en "
+"fil ska skapas.\n"
+"[code]&\"needs_prefix\": bool[/code] – om alternativet behöver prefixet "
+"\"Ny\" för att följa de inbyggda alternativen.\n"
+"[codeblock]\n"
+"func _get_menu_options(data):\n"
+"\tif data[\"needs_prefix\"]:\n"
+"\t\tadd_context_menu_item(\"New Image File...\", create_image)\n"
+"\telse:\n"
+"\t\tadd_context_menu_item(\"Image File...\", create_image)\n"
+"[/codeblock]"
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65260,6 +65289,9 @@ msgid ""
 "[code]&\"code_edit\": CodeEdit[/code] - The code editor instance.\n"
 "[code]&\"file_path\": String[/code] - Path to the currently edited file."
 msgstr ""
+"Snabbmenyn i kodeditorn i skripteditorn. Data i [Dictionary] innehåller:\n"
+"[code]&\"code_edit\": CodeEdit[/code] – kodeditorns instans.\n"
+"[code]&\"file_path\": String[/code] – sökvägen till filen som redigeras."
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65268,6 +65300,9 @@ msgid ""
 "[code]&\"selected_scene\": String[/code] - Scene path of the selected/"
 "clicked scene tab. Empty if empty space was clicked."
 msgstr ""
+"Snabbmenyn för scenflikar. Data i [Dictionary] innehåller:\n"
+"[code]&\"selected_scene\": String[/code] – sökvägen till den markerade eller "
+"klickade scenfliken. Värdet är tomt om du klickade på ett tomt område."
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65278,6 +65313,10 @@ msgid ""
 "[code]&\"mouse_position\": Vector2[/code] - The local mouse position in the "
 "2D scene."
 msgstr ""
+"Snabbmenyn i 2D-editorns visningsområde. Data i [Dictionary] innehåller:\n"
+"[code]&\"hovered_nodes\": Array[CanvasItem][/code] – [CanvasItem]-noderna "
+"under pekaren.\n"
+"[code]&\"mouse_position\": Vector2[/code] – muspositionen lokalt i 2D-scenen."
 
 #: doc/classes/EditorContextMenuPlugin.xml
 #, bbcode-text
@@ -65290,6 +65329,12 @@ msgid ""
 "[code]&\"property_name\": StringName[/code] - The name of the object's "
 "property that was clicked."
 msgstr ""
+"Snabbmenyn för en egenskap i inspektorn. Data i [Dictionary] innehåller:\n"
+"[code]&\"property\": EditorProperty[/code] – det [EditorProperty]-objekt som "
+"klickades på.\n"
+"[code]&\"object\": Object[/code] – objektet som redigeras i inspektorn.\n"
+"[code]&\"property_name\": StringName[/code] – namnet på objektets egenskap "
+"som klickades på."
 
 #: doc/classes/EditorDebuggerPlugin.xml
 #, bbcode-text
@@ -65373,6 +65418,8 @@ msgstr ""
 msgid ""
 "Override this method to be notified when a breakpoint is set in the editor."
 msgstr ""
+"Åsidosätt den här metoden om du vill få en avisering när en brytpunkt sätts "
+"i editorn."
 
 #: doc/classes/EditorDebuggerPlugin.xml
 #, bbcode-text
@@ -65380,6 +65427,8 @@ msgid ""
 "Override this method to be notified when all breakpoints are cleared in the "
 "editor."
 msgstr ""
+"Åsidosätt den här metoden om du vill få en avisering när alla brytpunkter "
+"rensas i editorn."
 
 #: doc/classes/EditorDebuggerPlugin.xml
 #, bbcode-text
@@ -65389,6 +65438,10 @@ msgid ""
 "[method get_session] to retrieve the session. This method should return "
 "[code]true[/code] if the message is recognized."
 msgstr ""
+"Åsidosätt den här metoden för att hantera inkommande meddelanden. [param "
+"session_id] är ID:t för den [EditorDebuggerSession] som tog emot [param "
+"message]. Använd [method get_session] för att hämta sessionen. Metoden ska "
+"returnera [code]true[/code] om meddelandet känns igen."
 
 #: doc/classes/EditorDebuggerPlugin.xml
 #, bbcode-text
@@ -65396,6 +65449,8 @@ msgid ""
 "Override this method to be notified when a breakpoint line has been clicked "
 "in the debugger breakpoint panel."
 msgstr ""
+"Åsidosätt den här metoden om du vill få en avisering när en brytpunktsrad "
+"klickas i felsökarens brytpunkterspanel."
 
 #: doc/classes/EditorDebuggerPlugin.xml
 #, bbcode-text
@@ -65404,6 +65459,9 @@ msgid ""
 "[param capture] is \"my_message\" then messages starting with "
 "\"my_message:\" will be passed to the [method _capture] method."
 msgstr ""
+"Åsidosätt den här metoden för att ta emot meddelanden från felsökaren. Om "
+"[param capture] är \"my_message\" skickas meddelanden som börjar med "
+"\"my_message:\" till metoden [method _capture]."
 
 #: doc/classes/EditorDebuggerPlugin.xml
 #, bbcode-text
@@ -65411,6 +65469,9 @@ msgid ""
 "Override this method to be notified whenever a new [EditorDebuggerSession] "
 "is created. Note that the session may be inactive during this stage."
 msgstr ""
+"Åsidosätt den här metoden om du vill få en avisering när en ny "
+"[EditorDebuggerSession] skapas. Observera att sessionen kan vara inaktiv i "
+"det här skedet."
 
 #: doc/classes/EditorDebuggerPlugin.xml
 #, bbcode-text
@@ -65425,6 +65486,10 @@ msgid ""
 "[b]Note:[/b] Sessions in the array may be inactive, check their state via "
 "[method EditorDebuggerSession.is_active]."
 msgstr ""
+"Returnerar en array med [EditorDebuggerSession] som för närvarande är "
+"tillgängliga för det här felsökarinsticksprogrammet.\n"
+"[b]Obs:[/b] Sessionerna i arrayen kan vara inaktiva. Kontrollera deras "
+"tillstånd med [method EditorDebuggerSession.is_active]."
 
 #: doc/classes/EditorDebuggerSession.xml
 #, bbcode-text
@@ -65440,6 +65505,11 @@ msgid ""
 "messages via [method send_message], and toggle [EngineProfiler]s via [method "
 "toggle_profiler]."
 msgstr ""
+"Den här klassen kan inte instansieras direkt. Hämta den via ett "
+"[EditorDebuggerPlugin].\n"
+"Du kan lägga till flikar i sessionens gränssnitt med [method "
+"add_session_tab], skicka meddelanden med [method send_message] och växla "
+"[EngineProfiler] med [method toggle_profiler]."
 
 #: doc/classes/EditorDebuggerSession.xml
 #, bbcode-text
