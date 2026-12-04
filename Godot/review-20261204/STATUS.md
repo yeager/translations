@@ -755,3 +755,9 @@ Validation: full-catalog `msgfmt --check` passes with the same two default heade
 Uploaded eight delay/filter descriptions and verified each target in a fresh full PO. Live status is 13,681/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added reviewed audio filter terms (`bandpassfilter`, `notchfilter`) and equalizer/distortion terms to the project terminology list.
 
 Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` report no issues. Hunspell-sv was run with markup removed; the one remaining signal, `notchfilter`, is supported by reviewed Tenacity FOSS terminology. No triple-letter runs occur in these translations.
+
+## Class-reference batch 125
+
+Uploaded 12 limiter and high-shelf descriptions, then verified every target in a fresh full PO. Live status is 13,693/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` report no issues. Hunspell-sv was run with markup removed; remaining signals are numeric units/values and acronym ISP. No triple-letter runs occur in these translations.
