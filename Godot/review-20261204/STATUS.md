@@ -918,3 +918,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 QOA, await-tween, screen-buffer and button descriptions; verified all targets in a fresh complete PO. Live status is 13,949/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added `bakbuffert`, `textur för skärmläsning`, and `shader för att läsa av skärmen` to the Godot glossary.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API names removed) reports only a codec name, proper names and code terms.
+
+
+## Class-reference batch 149
+
+Uploaded 12 button and material descriptions; verified every target in a fresh whole-file PO. Live status is 13,961/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API names removed) reports only the established technical term `shaders`.
