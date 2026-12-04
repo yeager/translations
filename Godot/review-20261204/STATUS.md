@@ -517,3 +517,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Documentation batch 014
 
 `documentation-batch-014.po` adds 5 strings about decal limits, antialiasing properties and animation-tree blend points. Editor labels were checked against the localized editor catalog; API identifiers and links were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining flags are reviewed renderer/property terminology), no three identical consecutive letters, and markup delimiters preserved. Uploaded the complete PO and verified all 5 targets after a fresh full download: 20,398/29,722 translated, 9,324 empty.
+
+## Documentation batch 015
+
+`documentation-batch-015.po` adds 22 reviewed strings for offline movie rendering, its use cases, performance properties, Movie Maker mode, and its activation/status. Figure captions keep the source punctuation boundary; links, product names, inline code and emphasis are preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining flags are reviewed product/API names and Godot terms), no three identical consecutive letters, and markup delimiters preserved. Uploaded the complete PO and verified all 22 targets in a second full download: 20,420/29,722 translated, 9,302 empty.
