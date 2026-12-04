@@ -79,3 +79,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | back buffer | bakbuffert | Buffered copy of screen content used by rendering shaders. |
 | screen texture | textur för skärmläsning | Godot screen texture used by shaders; keep `hint_screen_texture` unchanged. |
 | screen-reading shader | shader för att läsa av skärmen | Rendering shader that samples the screen texture. |
+| anisotropy | anisotropi | Material rendering property; distinguish from anisotropic texture filtering. |
+| bent normal map | normalmapp med böjda normaler | Used for indirect lighting and specular occlusion. |
+| alpha antialiasing | kantutjämning för alfakanalen | Edge smoothing method for transparency. |
+| vertex data | hörndata | Geometry data at mesh vertices; use `hörnfärg` for vertex color. |

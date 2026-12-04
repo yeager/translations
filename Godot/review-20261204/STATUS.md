@@ -925,3 +925,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 button and material descriptions; verified every target in a fresh whole-file PO. Live status is 13,961/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API names removed) reports only the established technical term `shaders`.
+
+
+## Class-reference batch 150
+
+Uploaded 12 BaseMaterial3D property descriptions and verified all targets in a fresh whole-file PO. Live status is 13,973/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added reviewed terms for anisotropy, bent normal maps, alpha antialiasing, and vertex data.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and two known BBCode URL parser warnings; both URL destinations are identical to the sources. `svlang skrivregler` passes. Hunspell-sv signals are technical vocabulary and identifiers.
