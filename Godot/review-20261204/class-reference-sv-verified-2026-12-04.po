@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 18:41+0200\n"
+"POT-Creation-Date: 2026-12-04 18:44+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -127104,6 +127104,15 @@ msgid ""
 "Not to be confused with [method get_user_data_dir], which returns the "
 "[i]project-specific[/i] user data path."
 msgstr ""
+"Returnerar den [i]globala[/i] katalogen för cachedata enligt "
+"operativsystemets standarder.\n"
+"På Linux/BSD kan sökvägen åsidosättas genom att miljövariabeln "
+"[code]XDG_CACHE_HOME[/code] anges innan projektet startas. Mer information "
+"finns i dokumentationens avsnitt [url=$DOCS_URL/tutorials/io/"
+"data_paths.html]Filsökvägar i Godot-projekt[/url]. Se även [method "
+"get_config_dir] och [method get_data_dir].\n"
+"Förväxla inte med [method get_user_data_dir], som returnerar den "
+"[i]projektspecifika[/i] sökvägen till användardata."
 
 #: doc/classes/OS.xml
 #, bbcode-text
@@ -127196,6 +127205,15 @@ msgid ""
 "Not to be confused with [method get_user_data_dir], which returns the "
 "[i]project-specific[/i] user data path."
 msgstr ""
+"Returnerar den [i]globala[/i] katalogen för användarkonfiguration enligt "
+"operativsystemets standarder.\n"
+"På Linux/BSD kan sökvägen åsidosättas genom att miljövariabeln "
+"[code]XDG_CONFIG_HOME[/code] anges innan projektet startas. Mer information "
+"finns i dokumentationens avsnitt [url=$DOCS_URL/tutorials/io/"
+"data_paths.html]Filsökvägar i Godot-projekt[/url]. Se även [method "
+"get_cache_dir] och [method get_data_dir].\n"
+"Förväxla inte med [method get_user_data_dir], som returnerar den "
+"[i]projektspecifika[/i] sökvägen till användardata."
 
 #: doc/classes/OS.xml
 #, bbcode-text
@@ -127212,6 +127230,17 @@ msgid ""
 "calling [method open_midi_inputs]. The browser will refrain from processing "
 "MIDI input until the user accepts the permission request."
 msgstr ""
+"Returnerar en array med namnen på anslutna MIDI-enheter, om sådana finns. "
+"Returnerar en tom array om systemets MIDI-drivrutin inte har initierats med "
+"[method open_midi_inputs]. Se även [method close_midi_inputs].\n"
+"[b]Obs:[/b] Metoden är implementerad på Linux, macOS, Windows och webben.\n"
+"[b]Obs:[/b] På webben måste webbläsaren ha stöd för Web MIDI. [url=https://"
+"caniuse.com/midi]För närvarande[/url] stöds det i alla större webbläsare "
+"utom Safari.\n"
+"[b]Obs:[/b] På webben kräver MIDI-inmatning att webbläsaren först beviljar "
+"en behörighet. Behörighetsbegäran görs när [method open_midi_inputs] "
+"anropas. Webbläsaren behandlar inte MIDI-inmatning förrän användaren "
+"godkänner begäran."
 
 #: doc/classes/OS.xml
 #, bbcode-text
@@ -127226,6 +127255,15 @@ msgid ""
 "Not to be confused with [method get_user_data_dir], which returns the "
 "[i]project-specific[/i] user data path."
 msgstr ""
+"Returnerar den [i]globala[/i] katalogen för användardata enligt "
+"operativsystemets standarder.\n"
+"På Linux/BSD kan sökvägen åsidosättas genom att miljövariabeln "
+"[code]XDG_DATA_HOME[/code] anges innan projektet startas. Mer information "
+"finns i dokumentationens avsnitt [url=$DOCS_URL/tutorials/io/"
+"data_paths.html]Filsökvägar i Godot-projekt[/url]. Se även [method "
+"get_cache_dir] och [method get_config_dir].\n"
+"Förväxla inte med [method get_user_data_dir], som returnerar den "
+"[i]projektspecifika[/i] sökvägen till användardata."
 
 #: doc/classes/OS.xml
 #, bbcode-text
@@ -127239,6 +127277,13 @@ msgid ""
 "[b]Note:[/b] This method is not supported on the Web platform. It returns an "
 "empty string."
 msgstr ""
+"Returnerar distributionsnamnet för Linux- och BSD-plattformar (till exempel "
+"\"Ubuntu\", \"Manjaro\" eller \"OpenBSD\").\n"
+"För standardversioner av Android returneras samma värde som från [method "
+"get_name], men för populära Android-varianter, till exempel \"LineageOS\", "
+"försöker metoden returnera namnet på den anpassade ROM-versionen.\n"
+"På andra plattformar returneras samma värde som från [method get_name].\n"
+"[b]Obs:[/b] Metoden stöds inte på webben och returnerar en tom sträng."
 
 #: doc/classes/OS.xml
 #, bbcode-text
@@ -127249,6 +127294,11 @@ msgid ""
 "result in locking and entropy of lower quality on most platforms. Using "
 "[method Crypto.generate_random_bytes] is preferred in most cases."
 msgstr ""
+"Genererar en [PackedByteArray] med kryptografiskt säkra slumptal som byte, "
+"med den angivna storleken [param size].\n"
+"[b]Obs:[/b] På de flesta plattformar kan generering av stora mängder byte "
+"med den här metoden blockera och ge entropi av lägre kvalitet. I de flesta "
+"fall bör du använda [method Crypto.generate_random_bytes] i stället."
 
 #: doc/classes/OS.xml
 #, bbcode-text
@@ -127260,6 +127310,11 @@ msgid ""
 "[b]Note:[/b] On macOS, applications do not have access to shell environment "
 "variables."
 msgstr ""
+"Returnerar värdet för den angivna miljövariabeln, eller en tom sträng om "
+"[param variable] inte finns.\n"
+"[b]Obs:[/b] Kontrollera skiftläget i [param variable]. Namn på "
+"miljövariabler är skiftlägeskänsliga på alla plattformar utom Windows.\n"
+"[b]Obs:[/b] På macOS har appar inte åtkomst till skalets miljövariabler."
 
 #: doc/classes/OS.xml
 #, bbcode-text
@@ -127269,6 +127324,10 @@ msgid ""
 "always use [method create_instance] instead of relying on the executable "
 "path."
 msgstr ""
+"Returnerar sökvägen till den körbara filen för den aktuella motorprocessen.\n"
+"[b]Obs:[/b] På macOS ska du alltid använda [method create_instance] om du "
+"vill starta ytterligare en Godot-instans, i stället för att förlita dig på "
+"sökvägen till den körbara filen."
 
 #: doc/classes/OS.xml
 #, bbcode-text
