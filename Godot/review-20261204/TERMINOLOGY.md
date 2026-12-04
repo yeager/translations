@@ -180,3 +180,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | popup panel | popup-panel | Window/panel used for transient UI content; Godot class remains `PopupPanel`. |
 | focus neighbor | fokusgranne | Control used for keyboard/controller focus navigation. |
 | pivot offset | pivotförskjutning | Offset from the control's pivot point, expressed in pixels. |
+
+| global screen coordinates | globala skärmkoordinater | Screen position including the window's offset. |
+| theme color override | temafärgsåsidosättning | Local replacement for a color item in a Theme. |
+| focused control | kontroll med fokus | UI control receiving keyboard/controller input. |
+| hidden focus | dolt fokus | Focus state that is intentionally not displayed visually. |
