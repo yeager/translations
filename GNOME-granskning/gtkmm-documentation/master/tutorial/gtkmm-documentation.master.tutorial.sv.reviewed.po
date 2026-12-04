@@ -21377,7 +21377,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:10060
 msgid "The .hg and .ccg files"
-msgstr ""
+msgstr ".hg- och .ccg-filerna"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10061
@@ -21391,6 +21391,15 @@ msgid ""
 "role=\"nowrap\">C++</phrase> source code will be copied verbatim into the "
 "corresponding .h or .cc file."
 msgstr ""
+"Källfilerna .hg och .ccg liknar mycket .h- och .cc-filer i <phrase "
+"role=\"nowrap\">C++</phrase>, men innehåller extra makron, till exempel "
+"<function>_CLASS_GOBJECT()</function> och "
+"<function>_WRAP_METHOD()</function>. Utifrån dessa genererar "
+"<command>gmmproc</command> lämplig <phrase "
+"role=\"nowrap\">C++</phrase>-källkod, vanligtvis på motsvarande plats i "
+"headerfilen. Eventuell ytterligare <phrase "
+"role=\"nowrap\">C++</phrase>-källkod kopieras ordagrant till motsvarande .h-"
+" eller .cc-fil."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10069
@@ -21400,6 +21409,10 @@ msgid ""
 "<application>gtkmm</application>'s <filename>button.hg</filename> looks "
 "roughly like this:"
 msgstr ""
+"En .hg-fil innehåller vanligtvis några headerfiler och deklarerar sedan en "
+"klass med hjälp av makron som lägger till API eller beteende i klassen. Till"
+" exempel ser <application>gtkmm</application>s fil "
+"<filename>button.hg</filename> ungefär ut så här:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10074
@@ -21482,6 +21495,8 @@ msgid ""
 "Specifies the destination directory for generated sources, and the name of "
 "the main .defs file that <command>gmmproc</command> should parse."
 msgstr ""
+"Anger målkatalogen för genererade källfiler och namnet på huvudfilen .defs "
+"som <command>gmmproc</command> ska tolka."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10113
@@ -21494,6 +21509,8 @@ msgid ""
 "Tells <command>gmmproc</command> to include a header in the generated "
 "<filename>private/button_p.h</filename> file."
 msgstr ""
+"Anger att <command>gmmproc</command> ska inkludera en headerfil i den "
+"genererade filen <filename>private/button_p.h</filename>."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10117
@@ -21506,6 +21523,9 @@ msgid ""
 "Tells <command>gmmproc</command> to add some typedefs, constructors, and "
 "standard methods to this class, as appropriate when wrapping a widget."
 msgstr ""
+"Talar om för <command>gmmproc</command> att lägga till typdefinitioner, "
+"konstruktorer och standardmetoder i klassen, sådana som behövs när en widget"
+" omsluts."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10121
@@ -21518,6 +21538,8 @@ msgid ""
 "Tells <command>gmmproc</command> to add initialization code for the "
 "interface."
 msgstr ""
+"Talar om för <command>gmmproc</command> att lägga till initieringskod för "
+"gränssnittet."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10125
@@ -21527,7 +21549,7 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:10126
 msgid "Adds a default constructor."
-msgstr ""
+msgstr "Lägger till en standardkonstruktor."
 
 #. (itstool) path: varlistentry/term
 #: C/index-in.docbook:10129
@@ -21539,12 +21561,12 @@ msgstr ""
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:10132
 msgid "Add methods to wrap parts of the C API."
-msgstr ""
+msgstr "Lägger till metoder som omsluter delar av C-API:et."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10106
 msgid "The macros in this example do the following: <_:variablelist-1/>"
-msgstr ""
+msgstr "Makrona i det här exemplet gör följande: <_:variablelist-1/>"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10136
@@ -21553,6 +21575,9 @@ msgid ""
 "processing them with <command>gmmproc</command> like so, though this happens"
 " automatically when using the above build structure:"
 msgstr ""
+"Filerna .h och .cc genereras från filerna .hg och .ccg genom att bearbeta "
+"dem med <command>gmmproc</command>, ungefär så här. När byggstrukturen ovan "
+"används sker detta automatiskt:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10140
@@ -21570,6 +21595,9 @@ msgid ""
 "convert files, the path to the .defs file, the name of a .hg file, the "
 "source directory, and the destination directory."
 msgstr ""
+"Observera att vi angav sökvägen till konverteringsfilerna .m4, sökvägen till"
+" .defs-filen, namnet på en .hg-fil samt käll- och målkatalogen för "
+"<command>gmmproc</command>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10146
@@ -21579,16 +21607,20 @@ msgid ""
 "namespace, and to avoid exporting unnecessary public API. But you will need "
 "to include the necessary C headers from your .ccg file."
 msgstr ""
+"Undvik att inkludera C-headern i din <phrase "
+"role=\"nowrap\">C++</phrase>-header. Då slipper du förorena det globala "
+"namnområdet och exportera ett onödigt publikt API. Däremot behöver du "
+"inkludera nödvändiga C-headerfiler i din .ccg-fil."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10151
 msgid "The macros are explained in more detail in the following sections."
-msgstr ""
+msgstr "Makrona förklaras mer ingående i följande avsnitt."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10154
 msgid "m4 Conversions"
-msgstr ""
+msgstr "m4-konverteringar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10156
@@ -21604,6 +21636,15 @@ msgid ""
 "<classname>GtkTreeView</classname> pointer to a "
 "<classname>Gtk::TreeView</classname> pointer:"
 msgstr ""
+"Makrona i .hg- och .ccg-filerna behöver ofta veta hur en <phrase "
+"role=\"nowrap\">C++</phrase>-typ ska konverteras till en C-typ eller omvänt."
+" <command>gmmproc</command> hämtar informationen från en .m4-fil i katalogen"
+" <literal>tools/m4/</literal> eller <literal>codegen/m4/</literal>. Då kan "
+"det anropa en C-funktion från implementationen av din <phrase "
+"role=\"nowrap\">C++</phrase>-metod och skicka rätt parametrar till "
+"C-funktionen. Följande exempel talar om för <command>gmmproc</command> hur "
+"en pekare av typen <classname>GtkTreeView</classname> konverteras till en "
+"pekare av typen <classname>Gtk::TreeView</classname>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10164
@@ -21619,6 +21660,8 @@ msgid ""
 "<literal>$3</literal> will be replaced by the parameter name when this "
 "conversion is used by <command>gmmproc</command>."
 msgstr ""
+"<literal>$3</literal> ersätts med parameternamnet när konverteringen används"
+" av <command>gmmproc</command>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10171
@@ -21626,6 +21669,8 @@ msgid ""
 "Some extra macros make this easier and consistent. Look in "
 "<application>gtkmm</application>'s .m4 files for examples. For instance:"
 msgstr ""
+"Det finns extra makron som gör det enklare och mer konsekvent. Titta i "
+"<application>gtkmm</application>s .m4-filer för exempel. Till exempel:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10175
@@ -21640,7 +21685,7 @@ msgstr ""
 #. (itstool) path: section/title
 #: C/index-in.docbook:10182
 msgid "m4 Initializations"
-msgstr ""
+msgstr "m4-initieringar"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10184
@@ -21655,6 +21700,15 @@ msgid ""
 "how to initialize the <phrase role=\"nowrap\">C++</phrase> parameter from "
 "the return of the C function."
 msgstr ""
+"När metoder omsluts vill man ofta spara returvärdet från C-funktionen i det "
+"som kallas en utparameter. Då returnerar <phrase "
+"role=\"nowrap\">C++</phrase>-metoden <type>void</type>, men en utparameter "
+"som lagrar värdet från C-funktionen ingår i argumentlistan för <phrase "
+"role=\"nowrap\">C++</phrase>-metoden. <command>gmmproc</command> stöder "
+"detta, men du måste lägga till lämpliga initieringsmakron som talar om för "
+"<command>gmmproc</command> hur <phrase "
+"role=\"nowrap\">C++</phrase>-parametern ska initieras från returvärdet i "
+"C-funktionen."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10193
@@ -21666,6 +21720,11 @@ msgid ""
 " a specified output parameter, an initialization macro such as the following"
 " would be necessary:"
 msgstr ""
+"Anta till exempel att en C-funktion returnerar en <type>GtkWidget*</type>. "
+"Om man av någon anledning vill att metoden i <phrase "
+"role=\"nowrap\">C++</phrase> placerar widgeten i en angiven utparameter i "
+"stället för att metoden i <phrase role=\"nowrap\">C++</phrase> också "
+"returnerar den, behövs ett initieringsmakro som följande:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10200
@@ -21686,11 +21745,17 @@ msgid ""
 "the ampersand (&amp;) and <literal>$2</literal> will be replaced by the C "
 "type."
 msgstr ""
+"<literal>$3</literal> ersätts med namnet på utparametern i <phrase "
+"role=\"nowrap\">C++</phrase>-metoden och <literal>$4</literal> med "
+"returvärdet från C-funktionen när initieringen används av "
+"<command>gmmproc</command>. För enkelhets skull ersätts även "
+"<literal>$1</literal> med <phrase role=\"nowrap\">C++</phrase>-typen utan "
+"et-tecknet (&amp;) och <literal>$2</literal> med C-typen."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10213
 msgid "Class macros"
-msgstr ""
+msgstr "Klassmakron"
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10215
@@ -21701,6 +21766,11 @@ msgid ""
 "accessors, type registration, and the <function>Glib::wrap()</function> "
 "method, among other things."
 msgstr ""
+"Klassmakrot deklarerar själva klassen och dess förhållande till den "
+"underliggande C-typen. Det genererar bland annat interna konstruktorer, "
+"medlemsvariabeln <varname>gobject_</varname>, typdefinitioner, "
+"åtkomstmetoderna <function>gobj()</function>, typregistrering och metoden "
+"<function>Glib::wrap()</function>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10220
@@ -21709,6 +21779,9 @@ msgid ""
 "<function>_WRAP_SIGNAL()</function> may only be used after a call to a "
 "<function>_CLASS_*</function> macro."
 msgstr ""
+"Andra makron, till exempel <function>_WRAP_METHOD()</function> och "
+"<function>_WRAP_SIGNAL()</function>, får bara användas efter ett anrop till "
+"ett <function>_CLASS_*</function>-makro."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10223
@@ -21719,6 +21792,11 @@ msgid ""
 "<literal>__declspec(dllimport)</literal> when building with MSVC on Windows,"
 " defined as an empty string otherwise."
 msgstr ""
+"De flesta klassmakron har ett valfritt argument: "
+"<parameter>deklarationsprefix</parameter>. Det används vanligtvis för ett "
+"C-preprocessormakro som <literal>__declspec(dllexport)</literal> eller "
+"<literal>__declspec(dllimport)</literal> vid byggning med MSVC på Windows. "
+"Annars är det en tom sträng."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10229
@@ -21732,6 +21810,9 @@ msgid ""
 "<classname>GObject</classname>, but whose wrapper is not derived from "
 "<classname>Gtk::Object</classname>."
 msgstr ""
+"Makrot deklarerar ett omslag för en typ som är härledd från "
+"<classname>GObject</classname>, men vars omslag inte är härlett från "
+"<classname>Gtk::Object</classname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10234
@@ -21748,6 +21829,9 @@ msgid ""
 "class</parameter> are optional. They are seldom used. For instance, from "
 "<filename>adjustment.hg</filename>:"
 msgstr ""
+"<parameter>real C class</parameter> och <parameter>real C base "
+"class</parameter> är valfria och används sällan. Till exempel i filen "
+"<filename>adjustment.hg</filename>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10238
@@ -21768,6 +21852,8 @@ msgid ""
 "This macro declares a wrapper for a type whose wrapper is derived from "
 "<classname>Gtk::Object</classname>, such as a widget or dialog."
 msgstr ""
+"Makrot deklarerar ett omslag för en typ vars omslag är härlett från "
+"<classname>Gtk::Object</classname>, till exempel en widget eller dialogruta."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10247
@@ -21784,6 +21870,9 @@ msgid ""
 "class</parameter> are optional. They are seldom used. For instance, from "
 "<filename>button.hg</filename>:"
 msgstr ""
+"Parametrarna <parameter>real C class</parameter> och <parameter>real C base "
+"class</parameter> är valfria och används sällan. Till exempel i filen "
+"<filename>button.hg</filename>:"
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:10251
@@ -21801,6 +21890,10 @@ msgid ""
 "wrapping a GTK Widget, because <classname>Gtk::Widget</classname> derives "
 "from <classname>Gtk::Object</classname>."
 msgstr ""
+"Vanligtvis använder du makrot när klassen redan är härledd från "
+"<classname>Gtk::Object</classname>. Det gäller till exempel när en GTK-"
+"widget omsluts, eftersom <classname>Gtk::Widget</classname> är härledd från "
+"<classname>Gtk::Object</classname>."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:10257
@@ -21813,6 +21906,12 @@ msgid ""
 "you are sure that true reference-counting is not needed. We consider it "
 "useful for widgets."
 msgstr ""
+"Du kan också härleda klasser som inte är widgetar från "
+"<classname>Gtk::Object</classname> så att de kan användas utan "
+"<classname>Glib::RefPtr</classname>. Då kan de till exempel instansieras med"
+" <function>Gtk::make_managed()</function> eller som medlemsvariabel på "
+"stacken. Det är praktiskt, men gör det bara när du vet att referensräkning "
+"inte behövs. Vi tycker att det är användbart för widgetar."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:10267

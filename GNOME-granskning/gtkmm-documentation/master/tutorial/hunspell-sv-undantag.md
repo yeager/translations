@@ -364,3 +364,11 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - **boxade typer**, **uppräkningstyper**, **virtuella funktioner**, **funktionspekare**, **objekt-API**, **GObject-baserade**: korrekt svensk teknisk terminologi. *Vfunc* används som kortform där källan har den formen; löptexten använder *virtuell funktion*.
 - `.defs`, `.hg`, `.ccg`, `.h`, `.cc`, `.xml`, `.sh`, `.py`, `.pl`, `.pc`, `GIR`, `vfuncs.defs`, `gmmproc`, `mmgir`, `h2def.py`, `enumextract.py`, `GObject-introspection`, `GObject`, `glibmm`, `gtkmm`, `Meson`, `Lisp`, `generate_extra_defs`, `defs_basefiles`, `hg_ccg_basenames`, `extra_cc_files`, `extra_h_files`, `GObject`-typer: filändelser, filnamn, variabler, verktyg eller API-termer.
 - Hunspell delade bindestrecksformer som **GObject-baserade**, **.ccg-filer**, **.defs-filerna** och **-källfiler**; dessa former är korrekta sammansättningar.
+
+
+## Batch 066 — 2026-12-04
+
+- Hunspell kördes på batchens 32 nya måltexter efter att DocBook-taggar tagits bort och XML-entiteter avkodats. Fyndlistan finns i `batches/hunspell-findings-batch-066.txt`; varje flaggad form kontrollerades mot sammanhanget.
+- Godtagna facktermer och korrekta sammansättningar: **headerfil**, **headerfiler**, **typdefinitioner**, **utparameter**, **initieringsmakro**, **klassmakro**, **konverteringsfil**, **källkod** och böjningar.
+- Orsaker till Hunspell-fynd: C++-/GNOME-API:n och makron (`GtkTreeView`, `Gtk::TreeView`, `GtkWidget`, `GObject`, `Glib::wrap`, `gmmproc`, `_CLASS_GOBJECT`, `_WRAP_METHOD`, `MSVC`), filändelser/sökvägar (`.hg`, `.ccg`, `.defs`, `.m4`, `.h`, `.cc`, `tools/m4`, `codegen/m4`), kodtermer (`typedef`, `declspec`, `dllexport`, `dllimport`) samt ordfragment som uppstår när bindestreckssammansättningar delas (`-källkod`, `.hg-`, `.ccg-`).
+- `amp` från den första rålistan kom från den escapade XML-entiteten `&amp;`; Hunspell-indatan avkodades före slutkörningen.

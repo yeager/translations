@@ -11,3 +11,9 @@
 `msgcmp --use-fuzzy`, `msgfmt --check --check-format` och l10n-lint (0 fel, 0 varningar) är godkända. Hunspell-SV:s 23 okända token är dokumenterade i `hunspell-unknown.txt`; de gäller markup, nyckelnamn, egennamn, licenstermer och svenska sammansättningar.
 
 Damned Lies varnar för samtidig aktivitet i `main` för samma modul. Denna uppladdning gäller `gnome-51`; svenska teamets committers behöver samordna grenarna för att undvika divergens.
+
+## POT- och statuskontroll — 2026-12-04
+
+- Damned Lies aktivitetssida kontrollerad idag. Senaste POT har 65 poster, SHA-256 `db7eeb60318d526001078ee6f19ba9a369a32cdf9120bc83a6f2b82e4e3cd8d2`. Den aktuella PO-filen från tjänsten är 65/0/0; vår granskade fil matchar POT-nycklarna och är 65/0/0. Ingen ny textändring behövdes i den här kontrollen.
+- `msgfmt --check --check-format` och `msgcmp --use-fuzzy` godkända. `l10n-lint --language sv --reference` kördes utan `--gtk`: 0 fel, 0 varningar och 0 informationsnotiser
+- Hunspell-SV kördes med markup och acceleratorunderstreck borttagna. 14 flaggade token granskades; de är dokumenterade tekniska namn, Mallard-metadata eller korrekta svenska sammansättningar. Rålista: `hunspell-unknown-2026-12-04-refresh.txt`.

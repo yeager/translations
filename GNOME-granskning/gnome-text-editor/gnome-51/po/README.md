@@ -20,3 +20,9 @@
 
 Ingen ändring har skickats till Damned Lies. Livekontroll 2026-12-04 bekräftar 288 översatta, 0 fuzzy och 0 oöversatta strängar; gnome-51/po har inga aktuella åtgärder. Aktivitetssidan varnar samtidigt för pågående aktivitet för samma modul i `main` och anger att endast en gren ska ha aktivitet åt gången. Inskickningen ligger därför kvar i kön tills aktiviteten i `main` har avslutats. [Aktivitetssida för gnome-51](https://l10n.gnome.org/vertimus/gnome-text-editor/gnome-51/po/sv/) · [pågående main-aktivitet](https://l10n.gnome.org/vertimus/4932/1332/112/).
 - **GNOME-TM:** 283 unika översatta källmålpar lades till under `gnome:reviewed/gnome-text-editor/gnome-51/po` och verifierades i den uppdaterade TMX-filen. Tre identiska källtexter med samma översättning slogs ihop i TM; den katalogspecifika översättarkrediten undantogs. Resultat: [TM-uppdateringsrapport](tm-update-report.json).
+
+## POT- och statuskontroll — 2026-12-04
+
+- Damned Lies aktivitetssida kontrollerad idag. Senaste POT har 288 poster, SHA-256 `28e9dd03854ee0c5df52acd812e1c69f8420b99b961c2db2f8f2cbaff8b020a8`. Den aktuella PO-filen från tjänsten är 288/0/0; vår granskade fil matchar POT-nycklarna och är 288/0/0. Ingen ny textändring behövdes i den här kontrollen.
+- `msgfmt --check --check-format` och `msgcmp --use-fuzzy` godkända. `l10n-lint --language sv --reference` kördes utan `--gtk`: 0 fel, 1 varningar och 12 informationsnotiser. Varningen gäller den korrekta svenska pluralformen `Ungefär %u år sedan`; informationsnotiserna gäller flyttade ASCII-acceleratorer.
+- Hunspell-SV kördes med markup och acceleratorunderstreck borttagna. 24 flaggade token granskades; de är dokumenterade tekniska namn, Mallard-metadata eller korrekta svenska sammansättningar. Rålista: `hunspell-unknown-2026-12-04-refresh.txt`.
