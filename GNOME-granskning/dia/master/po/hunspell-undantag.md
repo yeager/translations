@@ -18,3 +18,7 @@ Hunspell-SV flaggade 839 tokenförekomster, varav 587 unika. De fem nytillkomna 
 ## Arbetsstatus
 
 Hunspell rapporterade 839 förekomster av 587 unika token i den pågående filen. Listan finns i [hunspell-unknown.txt](hunspell-unknown.txt). Den innehåller tekniska namn, kodfragment och svenska sammansättningar; varje misstänkt vanlig svensk ordform ska bedömas separat innan undantag godtas. Ordboken ändras inte automatiskt.
+
+## Acceleratorfragment — batch 221–300
+
+Hunspell flaggade `listra`, `ngra` och `nsticksmoduler` när den kördes på text med acceleratorunderstreck. De är delar av de korrekta orden `Klistra`, `Ångra` och `Insticksmoduler`, där understrykningen delar ordet i två token. Ingen ordform ändrades för att passa stavningskontrollen.

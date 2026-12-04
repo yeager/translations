@@ -1,6 +1,6 @@
 # GNOME Text Editor — main/po
 
-- **Damned Lies:** [GNOME Text Editor, main, svenska](https://l10n.gnome.org/vertimus/gnome-text-editor/gnome-51/help/sv/)
+- **Damned Lies:** [GNOME Text Editor, main, svenska](https://l10n.gnome.org/vertimus/gnome-text-editor/main/po/sv/)
 - **Senaste POT:** hämtad 2026-12-04, SHA-256 `82109b43a8f9b7c192d1049c19946ecd5159b429f95a7e55eaf5a985f1f3709d`; 292 aktiva meddelanden.
 - **Radgranskning:** 292/292 poster. Alla strängar är översatta; 0 fuzzy och 0 oöversatta.
 - **Ändringar:** 6 nya översättningar och 75 rättade befintliga PO-poster jämfört med originalet. 25 katalogposter ändrades sedan den föregående uppladdningen. Ändringsantalet avser aktiva PO-poster, inte antal pluralformer.
@@ -25,4 +25,4 @@
 
 ## Inskickning
 
-Uppladdad 2026-12-04 med kommentaren **Granskad och klar** (åtgärd [1583756](https://l10n.gnome.org/vertimus/gnome-text-editor/gnome-51/help/sv/)). Aktivitetssidan visar sammanslagen statistik 292/0/0. Den nedladdade sammanslagna PO-filen har jämförts med den granskade filen: 0 skillnader. Damned Lies separata aktuella PO-endpoint svarar fortfarande med tidigare filinnehåll; detta är noterat ovan och i API-statusfilen.
+Uppladdad 2026-12-04 med kommentaren **Granskad och klar** (åtgärd [1583756](https://l10n.gnome.org/vertimus/gnome-text-editor/main/po/sv/)). Aktivitetssidan visar sammanslagen statistik 292/0/0. Den nedladdade sammanslagna PO-filen har jämförts med den granskade filen: 0 skillnader. Damned Lies separata aktuella PO-endpoint svarar fortfarande med tidigare filinnehåll; detta är noterat ovan och i API-statusfilen.
