@@ -1403,3 +1403,9 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | bubble phase | bubblingsfas | Fas då händelsen sprids från widgeten upp genom dess föräldrar. |
 | signal handler sequence | signalhanterarnas anropsordning | Ordningen signalhanterare anropas i. |
 | throw an exception | kasta ett undantag | C++-terminologi. |
+
+| accessor method | åtkomstmetod | Metod som ger åtkomst till en signal eller medlem. |
+| backtrace | stackspår | Följer den etablerade GNOME-termen *stacktrace*. |
+| broadcaster/listener | sändare/lyssnare | Beskriver signalobjektens och slotarnas roller i jämförelsen. |
+| cross-platform | plattformsoberoende | Föredras framför direktlånet *crossplattform*. |
+| source code | källkod | Normal teknisk svenska. |

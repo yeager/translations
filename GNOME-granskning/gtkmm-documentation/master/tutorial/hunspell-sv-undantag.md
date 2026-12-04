@@ -345,3 +345,9 @@ Undantagen kompletteras efter varje batch och rensas efter slutlig granskning.
 - **användarindata**, **bubblingsfasen**, **fångstfasen**: korrekta svenska former för user input, bubble phase och capture phase.
 - `GTK`, `GTK-dokumentationen`, `GTK-återanrop`, `Glib::ustring`, `Gtk::Button`, `Gtk::EventController`, `Gtk::EventControllerKey`, `Gtk::GestureClick`, `GtkButton`, `gdb`, `glibmm`, `gtkmm`, `sigc::bind`, `gpointer`: produktnamn, API-namn, bibliotek eller kodidentifierare.
 - Hunspell delade bindestrecksformer som **GTK-programmering**, **gdb-session** och **C++-undantag**; de är korrekta sammansättningar.
+
+## Batch 063 — 2026-12-04
+
+- **signalhanterare**, **åtkomstmetod**, **stackspår**, **slotar**, **plattformsoberoende**: etablerade svenska programmeringstermer; stackspår och åtkomstmetod följer GNOME-TM/terminologin.
+- `GTK`, `GTK-widget`, `GTK:s`, `MinGW`, `GCC`, `MSVC`, `Win32`, `Qt`, `PowerPlant`, `Metrowerks`, `libsigc++`, `glibmm`, `cairomm`, `pangomm`, `gtkmm`, `jhbuild`, `gnome-build-meta`, `gdb`, `gcc`, `git`, `C++17`, `README.win32.md`, `MSVC_NMake/MSVC-Builds.md`: produktnamn, kommandon, versionsbeteckningar, filnamn eller API-/biblioteksnamn.
+- Hunspell delade bindestreckssammansättningar som **GTK-program**, **-mm-beroenden** och **gtkmm-installation**; de är korrekta i sammanhanget.

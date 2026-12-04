@@ -19830,6 +19830,9 @@ msgid ""
 "<filename>without_signal.cc</filename>, line 6 (<code>throw "
 "\"Something\";</code>)."
 msgstr ""
+"Du ser att undantaget kastades från filen "
+"<filename>without_signal.cc</filename>, rad 6 (<code>throw "
+"\"Something\";</code>)."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:9362
@@ -19941,6 +19944,9 @@ msgid ""
 "this method can be tedious. It can be automated with the following "
 "<application>gdb</application> commands."
 msgstr ""
+"Om det finns många fångade undantag före det intressanta ohanterade "
+"undantaget kan den här metoden vara omständlig. Den kan automatiseras med "
+"följande kommandon i <application>gdb</application>."
 
 #. (itstool) path: section/programlisting
 #: C/index-in.docbook:9429
@@ -19963,11 +19969,14 @@ msgid ""
 "continue. The backtrace from the last (or possibly the last but one) "
 "<code>throw</code> before the program stops, is the interesting one."
 msgstr ""
+"Dessa kommandon skriver ut ett stackspår för varje <code>throw</code> och "
+"fortsätter sedan. Stackspåret från det sista (eller möjligen näst sista) "
+"<code>throw</code> innan programmet stannar är den intressanta."
 
 #. (itstool) path: appendix/title
 #: C/index-in.docbook:9446
 msgid "Creating your own signals"
-msgstr ""
+msgstr "Skapa egna signaler"
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:9448
@@ -19977,6 +19986,10 @@ msgid ""
 "to allow interaction between your own classes. That's actually very simple "
 "by using the <application>libsigc++</application> library directly."
 msgstr ""
+"Nu när du har sett signaler och signalhanterare i "
+"<application>gtkmm</application> kan du kanske vilja använda samma metod för"
+" att låta dina egna klasser samverka. Det gör du enkelt direkt med "
+"biblioteket <application>libsigc++</application>."
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:9454
@@ -19988,6 +20001,13 @@ msgid ""
 "role=\"nowrap\">C++</phrase> signals, using the "
 "<classname>sigc::signal&lt;&gt;</classname> template."
 msgstr ""
+"Det här handlar inte enbart om <application>gtkmm</application> eller "
+"grafiska gränssnitt. <application>gtkmm</application> använder "
+"<application>libsigc++</application> för sina proxyomslag kring "
+"<application>GTK</application>:s signalsystem, men för nya signaler som inte"
+" hör till GTK kan du skapa rena <phrase "
+"role=\"nowrap\">C++</phrase>-signaler med mallen "
+"<classname>sigc::signal&lt;&gt;</classname>."
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:9461
@@ -19996,6 +20016,9 @@ msgid ""
 "<type>bool</type> and an <type>int</type>, just declare a "
 "<classname>sigc::signal</classname>, like so:"
 msgstr ""
+"Om du till exempel vill skapa en signal som skickar två parametrar, en "
+"<type>bool</type> och en <type>int</type>, deklarerar du helt enkelt en "
+"<classname>sigc::signal</classname>, så här:"
 
 #. (itstool) path: appendix/programlisting
 #: C/index-in.docbook:9466
@@ -20012,6 +20035,9 @@ msgid ""
 "people find that distasteful and prefer to make it available via an accessor"
 " method, like so:"
 msgstr ""
+"Du kan deklarera signalen som en offentlig medlemsvariabel, men en del "
+"tycker att det är olämpligt och föredrar att göra den tillgänglig via en "
+"åtkomstmetod, så här:"
 
 #. (itstool) path: appendix/programlisting
 #: C/index-in.docbook:9473
@@ -20057,6 +20083,8 @@ msgid ""
 "You can then connect to the signal using the same syntax used when "
 "connecting to <application>gtkmm</application> signals. For instance,"
 msgstr ""
+"Sedan kan du ansluta till signalen med samma syntax som när du ansluter till"
+" <application>gtkmm</application>-signaler. Till exempel:"
 
 #. (itstool) path: appendix/programlisting
 #: C/index-in.docbook:9494
@@ -20071,6 +20099,8 @@ msgstr ""
 #: C/index-in.docbook:9501
 msgid "This is a full working example that defines and uses custom signals."
 msgstr ""
+"Det här är ett fullständigt exempel som definierar och använder egna "
+"signaler."
 
 #. (itstool) path: section/para
 #: C/index-in.docbook:9505
@@ -20078,11 +20108,13 @@ msgid ""
 "<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
 "documentation/tree/master/examples/book/signals/custom/\">Source Code</link>"
 msgstr ""
+"<link xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm-"
+"documentation/tree/master/examples/book/signals/custom/\">Källkod</link>"
 
 #. (itstool) path: appendix/title
 #: C/index-in.docbook:9513
 msgid "Comparison with other signalling systems"
-msgstr ""
+msgstr "Jämförelse med andra signaleringssystem"
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:9515
@@ -20099,6 +20131,16 @@ msgid ""
 "broadcasters, and slots play the role of listeners - sort of. More on this "
 "later.)"
 msgstr ""
+"(En utvikning: <application>GTK</application> kallar detta upplägg "
+"”signalering”. Läsare som känner till grafiska verktygspaket kommer att "
+"känna igen samma konstruktion under namnet ”sändare–lyssnare” (till exempel "
+"i Metrowerks PowerPlant-ramverk för Macintosh). Den fungerar på ungefär "
+"samma sätt: man skapar <literal>sändare</literal> och ansluter sedan "
+"<literal>lyssnare</literal> till dem. Sändaren håller en lista över objekt "
+"som lyssnar på den. När någon skickar ett meddelande till sändaren anropar "
+"den alla objekt i listan med meddelandet. I <application>gtkmm</application>"
+" fungerar signalobjekt ungefär som sändare och slotar som lyssnare. Mer om "
+"detta senare.)"
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:9529
@@ -20110,6 +20152,12 @@ msgid ""
 "achieves this without modifying the <phrase role=\"nowrap\">C++</phrase> "
 "language."
 msgstr ""
+"<application>gtkmm</application>-signalhanterare är starkt typade, medan "
+"C-kod i <application>GTK</application> låter dig ansluta ett återanrop med "
+"fel antal argument eller fel argumenttyper, vilket kan leda till ett "
+"segmenteringsfel vid körning. Till skillnad från "
+"<application>Qt</application> klarar <application>gtkmm</application> detta "
+"utan att ändra språket <phrase role=\"nowrap\">C++</phrase>."
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:9535
@@ -20121,6 +20169,11 @@ msgid ""
 "simple, since those features are supported in the language itself; you can "
 "let the compiler do the dirty work."
 msgstr ""
+"Om att åsidosätta signalhanterare: Det går även i vanlig C-kod för GTK; det "
+"är vad GTK:s objektsystem är till för. Men i GTK måste du gå igenom en del "
+"komplicerade steg för att få objektorienterade funktioner som arv och "
+"överlagring. I <phrase role=\"nowrap\">C++</phrase> är det enkelt, eftersom "
+"språket stöder funktionerna. Du kan låta kompilatorn göra grovjobbet."
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:9543
@@ -20133,11 +20186,18 @@ msgid ""
 "easy in <phrase role=\"nowrap\">C++</phrase>, it's entirely practical - and "
 "sensible - to subclass a button for that purpose."
 msgstr ""
+"Här märks verkligen styrkan i <phrase role=\"nowrap\">C++</phrase>. Man "
+"skulle knappast härleda en GTK-widget enbart för att åsidosätta dess "
+"åtgärdsmetod; det är alldeles för omständligt. I GTK använder man nästan "
+"alltid signaler för att utföra saker, såvida man inte skriver en ny widget. "
+"Men eftersom det är enkelt att åsidosätta metoder i <phrase "
+"role=\"nowrap\">C++</phrase> är det både praktiskt och rimligt att härleda "
+"en knapp för det ändamålet."
 
 #. (itstool) path: appendix/title
 #: C/index-in.docbook:9554
 msgid "<application>gtkmm</application> and Win32"
-msgstr ""
+msgstr "<application>gtkmm</application> och Win32"
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:9555
@@ -20147,6 +20207,10 @@ msgid ""
 " platforms such as GNU/Linux can generally be transferred to Windows (and "
 "vice versa) with few modifications to the source."
 msgstr ""
+"En av de stora fördelarna med <application>gtkmm</application> är att det är"
+" plattformsoberoende. <application>gtkmm</application>-program som skrivs på"
+" andra plattformar, till exempel GNU/Linux, kan i allmänhet flyttas till "
+"Windows och omvänt med få ändringar i källkoden."
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:9560
@@ -20165,6 +20229,18 @@ msgid ""
 "Visual Studio 2017 and 2019, please do not do so when building "
 "<application>gtkmm</application> with its -mm dependencies."
 msgstr ""
+"<application>gtkmm</application> fungerar för närvarande med kompilatorn "
+"<link xlink:href=\"http://mingw.org/\">MinGW/GCC</link>, i en version som "
+"stöder <phrase role=\"nowrap\">C++17</phrase>, till exempel gcc 7 eller "
+"senare. Det fungerar också med Microsoft Visual <phrase "
+"role=\"nowrap\">C++</phrase> 2017 15.7.x eller senare (även de kostnadsfria "
+"Express-/Community-utgåvorna) på Windows. Det finns ett <link "
+"xlink:href=\"https://download.gnome.org/binaries/win32/gtkmm\">installationsprogram</link>"
+" för <application>gtkmm</application> på Microsoft Windows, men när detta "
+"skrivs (december 2024) innehåller det bara ett installationsprogram för "
+"gtkmm2. Tänk på att även om det vanligtvis går bra att blanda byggen gjorda "
+"med Visual Studio 2017 och 2019, bör du inte göra det när du bygger "
+"<application>gtkmm</application> med dess -mm-beroenden."
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:9573
@@ -20172,6 +20248,8 @@ msgid ""
 "There are README files, describing how to build "
 "<application>gtkmm</application> and its dependencies on Windows:"
 msgstr ""
+"Här finns README-filer som beskriver hur du bygger "
+"<application>gtkmm</application> och dess beroenden på Windows:"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:9578
@@ -20180,6 +20258,9 @@ msgid ""
 "xlink:href=\"https://github.com/libsigcplusplus/libsigcplusplus/blob/master/MSVC_NMake/MSVC-"
 "Builds.md\">MSVC_NMake/MSVC-Builds.md</link>"
 msgstr ""
+"libsigc++: <link "
+"xlink:href=\"https://github.com/libsigcplusplus/libsigcplusplus/blob/master/MSVC_NMake/MSVC-"
+"Builds.md\">MSVC_NMake/MSVC-Builds.md</link>"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:9581
@@ -20187,6 +20268,8 @@ msgid ""
 "glibmm: <link "
 "xlink:href=\"https://gitlab.gnome.org/GNOME/glibmm/tree/master/README.win32.md\">README.win32.md</link>"
 msgstr ""
+"glibmm: <link "
+"xlink:href=\"https://gitlab.gnome.org/GNOME/glibmm/tree/master/README.win32.md\">README.win32.md</link>"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:9584
@@ -20195,6 +20278,9 @@ msgid ""
 "xlink:href=\"https://gitlab.freedesktop.org/cairo/cairomm/-/blob/master/MSVC_NMake/MSVC-"
 "Builds.md\">MSVC_NMake/MSVC-Builds.md</link>"
 msgstr ""
+"cairomm: <link "
+"xlink:href=\"https://gitlab.freedesktop.org/cairo/cairomm/-/blob/master/MSVC_NMake/MSVC-"
+"Builds.md\">MSVC_NMake/MSVC-Builds.md</link>"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:9587
@@ -20202,6 +20288,8 @@ msgid ""
 "pangomm: <link "
 "xlink:href=\"https://gitlab.gnome.org/GNOME/pangomm/tree/master/README.win32.md\">README.win32.md</link>"
 msgstr ""
+"pangomm: <link "
+"xlink:href=\"https://gitlab.gnome.org/GNOME/pangomm/tree/master/README.win32.md\">README.win32.md</link>"
 
 #. (itstool) path: listitem/para
 #: C/index-in.docbook:9590
@@ -20211,11 +20299,15 @@ msgid ""
 " <link "
 "xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm/tree/master/MSVC_NMake/README\">MSVC_NMake/README</link>"
 msgstr ""
+"gtkmm: <link "
+"xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm/tree/master/README.win32.md\">README.win32.md</link>,"
+" <link "
+"xlink:href=\"https://gitlab.gnome.org/GNOME/gtkmm/tree/master/MSVC_NMake/README\">MSVC_NMake/README</link>"
 
 #. (itstool) path: appendix/title
 #: C/index-in.docbook:9597
 msgid "Working with gtkmm's Source Code"
-msgstr ""
+msgstr "Arbeta med gtkmm:s källkod"
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:9598
@@ -20228,6 +20320,12 @@ msgid ""
 "should install it alongside your existing <application>gtkmm</application> "
 "installation, in a separate path."
 msgstr ""
+"Om du vill bidra till utvecklingen av <application>gtkmm</application> eller"
+" rätta ett fel i <application>gtkmm</application> behöver du troligen bygga "
+"utvecklingsversionen av <application>gtkmm</application>. Installera dock "
+"inte utvecklingsversionen ovanpå den stabila versionen. Installera den i "
+"stället parallellt med din befintliga "
+"<application>gtkmm</application>-installation, i en separat sökväg."
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:9605
@@ -20244,6 +20342,16 @@ msgid ""
 "xlink:href=\"https://gnome.pages.gitlab.gnome.org/jhbuild/\">jhbuild "
 "manual</link>."
 msgstr ""
+"Det enklaste sättet är att använda <link "
+"xlink:href=\"https://wiki.gnome.org/Projects/Jhbuild\">jhbuild</link>. "
+"<application>jhbuild</application> underlättar byggandet av GNOME-program "
+"genom att beräkna beroenden och bygga dem i rätt ordning. I det här "
+"avsnittet förklarar vi kort hur du ställer in "
+"<application>jhbuild</application> för att bygga och installera "
+"<application>gtkmm</application> från källkodsförrådet (git). Aktuell "
+"information om <application>jhbuild</application> finns i <link "
+"xlink:href=\"https://gnome.pages.gitlab.gnome.org/jhbuild/\">jhbuild-"
+"handboken</link>."
 
 #. (itstool) path: note/para
 #: C/index-in.docbook:9615
@@ -20255,6 +20363,12 @@ msgid ""
 "probably encounter build problems, though these will usually be corrected "
 "quickly if you report them."
 msgstr ""
+"Tänk på att du ofta behöver bygga många av dess beroenden från git för att "
+"kunna bygga <application>gtkmm</application> från git. "
+"<application>jhbuild</application> gör det enklare än det annars skulle "
+"vara, men det tar ändå ganska lång tid att bygga och installera allt. Du "
+"kommer sannolikt att stöta på byggproblem, men de brukar åtgärdas snabbt om "
+"du rapporterar dem."
 
 #. (itstool) path: appendix/para
 #: C/index-in.docbook:9623
@@ -20265,6 +20379,11 @@ msgid ""
 " system components</link> wiki page, but here we concentrate on "
 "<application>jhbuild</application>."
 msgstr ""
+"<application>gnome-build-meta</application> är ett alternativ till "
+"<application>jhbuild</application>. Det beskrivs på wikisidan <link "
+"xlink:href=\"https://wiki.gnome.org/Newcomers/BuildSystemComponent\">Bygga "
+"systemkomponenter</link>, men här fokuserar vi på "
+"<application>jhbuild</application>."
 
 #. (itstool) path: section/title
 #: C/index-in.docbook:9630
