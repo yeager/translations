@@ -138,3 +138,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | linear encoding | linjär kodning | Encoding used for physically correct lighting and color calculations. |
 | nonlinear sRGB transfer function | icke-linjär sRGB-överföringsfunktion | Transfer function used by standard sRGB-encoded color values. |
 | OKHSL lightness / saturation / hue | ljushet / mättnad / nyans i OKHSL | Components of Godot's OKHSL representation; retain `OKHSL` unchanged. |
+
+| color palette | färgpalett | Collection of colors stored in a Godot `ColorPalette` resource. |
+| color picker | färgväljare | UI control for choosing or modifying colors; Godot class remains `ColorPicker`. |
+| eyedropper / color sampler | pipett / färgprovtagare | Tool for sampling a color from the screen or canvas. |
+| color swatch | färgprov | Small preview of a color in a UI control. |
+| intensity slider | intensitetsreglage | Slider that adjusts color intensity in the ColorPicker. |
+| focus visual effect | fokuseffekt | Visual cue showing keyboard/controller focus on a picker part. |

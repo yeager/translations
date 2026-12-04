@@ -1156,3 +1156,10 @@ Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuz
 Uploaded 22 Color descriptions (properties, constructors, hexadecimal conversion, sRGB conversion, and OKHSL components) as a complete PO file, then verified all batch targets in a fresh whole-file download. Live status is 14,551/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 3 URL-preservation warnings caused by Godot BBCode URL syntax; direct URL and markup comparisons confirm all links are preserved. Hunspell-sv flagged only established technical terms and compounds. Swedish prose has no triple-letter sequences; code placeholders such as `RRGGBBAA` remain unchanged.
+
+
+## Class-reference batch 183
+
+Uploaded 28 ColorPicker, ColorPickerButton, and ColorRect strings as a complete PO file, then verified all batch targets in a fresh whole-file download. Live status is 14,579/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings; three start-boundary notices indicate BBCode/API tokens at the start of Swedish descriptions. Hunspell-sv found only technical/API terms and valid compounds. Triple-letter scan of Swedish prose is clean. Relevant translation-memory matches support “pipett” and “färgpalett”; no dictionary additions were needed.
