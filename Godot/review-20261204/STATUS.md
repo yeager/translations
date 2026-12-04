@@ -509,3 +509,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Documentation batch 012
 
 `documentation-batch-012.po` adds three reviewed RichTextLabel effect headings: Wave → “Våg”, Pulse → “Puls”, and Fade → “Toning”. WebXR `grip` is an API field in a code-style table and remains unchanged; SMAA remains an acronym. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; no unknown terms), and no three identical consecutive letters in Swedish prose. Uploaded the complete PO after a fresh Weblate download and verified it with a second full download: 20,367/29,722 translated, 9,355 empty.
+
+## Documentation batch 013
+
+`documentation-batch-013.po` adds 26 line-reviewed strings covering Godot 4.7 migration notes, directional-light contact shadows, Trail3D, and particle trails. Godot editor setting labels, identifiers, links, code, markup, and capitalization were checked against context and existing catalog terminology. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining flags are reviewed proper names, identifiers and technical compounds), no three identical consecutive letters, and markup delimiters preserved. Uploaded the complete PO after a fresh download and verified all 26 targets with a second full download: 20,393/29,722 translated, 9,329 empty.

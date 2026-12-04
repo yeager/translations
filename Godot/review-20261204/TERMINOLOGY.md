@@ -20,6 +20,12 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | Dictionary | `Dictionary` | Keep the Godot type identifier unchanged. |
 | root motion | rotförflyttning | Use in explanatory prose; keep identifiers unchanged. |
 | occlusion culling | ocklusionseliminering | Established Godot catalog term. |
+| contact shadow | kontaktskugga / kontaktskuggor | Existing Godot documentation terminology. |
+| screen space | skärmutrymme | FOSS term-bank and existing Godot documentation usage. |
+| particle trail | partikelspår | Existing Godot documentation terminology; keep `Trail3D` as an identifier. |
+| collision layer / mask | kollisionslager / kollisionsmask | Existing Godot documentation terminology. |
+| stretch mode | sträckläge | Match the existing localized Godot property label. |
+| renderer | renderare | Existing Godot documentation usage. |
 | process frame | bearbetningstillfälle / bearbetningsbildruta | Use the natural form for the sentence; do not calque `process` as an English noun. |
 | Call Method | anropsmetod | General FOSS suggestion; when naming the Godot editor track, use the UI label above. |
 
