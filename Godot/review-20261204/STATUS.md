@@ -1319,3 +1319,10 @@ Disk note: old temporary full-file PO snapshots were removed after a quota error
 Uploaded 6 dictionary descriptions and documentation entries as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,876/24,695 translated, 9,819 empty entries, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` reports no issues on the batch. `svlang skrivregler` reports no findings on the batch. Hunspell-sv found source/code identifiers and English code comments; Swedish compounds and terminology were inspected. All 7 code blocks in the long Dictionary entry and its line breaks were preserved exactly; Swedish prose contains no triple-letter sequences.
+
+
+## Class-reference batch 206
+
+Uploaded 11 typed Dictionary method descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,887/24,695 translated, 9,808 empty entries, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `l10n-lint` reports no issues on the batch. `svlang skrivregler` reports no findings on the batch. Hunspell-sv candidates were checked; method names, enum constants, placeholders, and identifiers are preserved.

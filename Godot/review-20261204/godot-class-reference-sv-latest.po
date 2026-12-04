@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 23:45+0200\n"
+"POT-Creation-Date: 2026-12-04 23:47+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -58183,6 +58183,17 @@ msgid ""
 "dict.get(\"key\") if dict.has(\"key\") else expensive_function()\n"
 "[/codeblock]"
 msgstr ""
+"Returnerar värdet som motsvarar [param key] i ordboken. Om [param key] inte "
+"finns returneras [param default], eller [code]null[/code] om parametern "
+"utelämnas.\n"
+"[b]Obs:[/b] Om argumentet [param default] är beräkningsmässigt dyrt eller "
+"har oönskade sidoeffekter kan du använda metoden [method has] i stället:\n"
+"[codeblock]\n"
+"# Always calls `expensive_function()`.\n"
+"dict.get(\"key\", expensive_function())\n"
+"# Calls `expensive_function()` only if the key does not exist.\n"
+"dict.get(\"key\") if dict.has(\"key\") else expensive_function()\n"
+"[/codeblock]"
 
 #: doc/classes/Dictionary.xml
 #, bbcode-text
@@ -58191,6 +58202,9 @@ msgid ""
 "dictionary, this behaves like [method get]. Otherwise, the [param default] "
 "value is inserted into the dictionary and returned."
 msgstr ""
+"Hämtar ett värde och ser till att nyckeln är inställd. Om [param key] finns "
+"i ordboken fungerar detta som [method get]. Annars infogas värdet [param "
+"default] i ordboken och returneras."
 
 #: doc/classes/Dictionary.xml
 #, bbcode-text
@@ -58199,6 +58213,9 @@ msgid ""
 "[enum Variant.Type] constant. If the keys are not typed, returns [constant "
 "TYPE_NIL]. See also [method is_typed_key]."
 msgstr ""
+"Returnerar den inbyggda typen [Variant] för den typade ordbokens nycklar som "
+"en konstant av typen [enum Variant.Type]. Om nycklarna inte är typade "
+"returneras [constant TYPE_NIL]. Se även [method is_typed_key]."
 
 #: doc/classes/Dictionary.xml
 #, bbcode-text
@@ -58208,6 +58225,9 @@ msgid ""
 "empty [StringName]. See also [method is_typed_key] and [method "
 "Object.get_class]."
 msgstr ""
+"Returnerar klassnamnet för den typade ordbokens nycklar, om den inbyggda "
+"typen [Variant] är [constant TYPE_OBJECT]. Annars returneras ett tomt "
+"[StringName]. Se även [method is_typed_key] och [method Object.get_class]."
 
 #: doc/classes/Dictionary.xml
 #, bbcode-text
@@ -58215,6 +58235,9 @@ msgid ""
 "Returns the [Script] instance associated with this typed dictionary's keys, "
 "or [code]null[/code] if it does not exist. See also [method is_typed_key]."
 msgstr ""
+"Returnerar instansen av [Script] som är kopplad till den typade ordbokens "
+"nycklar, eller [code]null[/code] om den inte finns. Se även [method "
+"is_typed_key]."
 
 #: doc/classes/Dictionary.xml
 #, bbcode-text
@@ -58223,6 +58246,9 @@ msgid ""
 "[enum Variant.Type] constant. If the values are not typed, returns [constant "
 "TYPE_NIL]. See also [method is_typed_value]."
 msgstr ""
+"Returnerar den inbyggda typen [Variant] för den typade ordbokens värden som "
+"en konstant av typen [enum Variant.Type]. Om värdena inte är typade "
+"returneras [constant TYPE_NIL]. Se även [method is_typed_value]."
 
 #: doc/classes/Dictionary.xml
 #, bbcode-text
@@ -58232,6 +58258,9 @@ msgid ""
 "empty [StringName]. See also [method is_typed_value] and [method "
 "Object.get_class]."
 msgstr ""
+"Returnerar klassnamnet för den typade ordbokens värden, om den inbyggda "
+"typen [Variant] är [constant TYPE_OBJECT]. Annars returneras ett tomt "
+"[StringName]. Se även [method is_typed_value] och [method Object.get_class]."
 
 #: doc/classes/Dictionary.xml
 #, bbcode-text
@@ -58240,6 +58269,9 @@ msgid ""
 "values, or [code]null[/code] if it does not exist. See also [method "
 "is_typed_value]."
 msgstr ""
+"Returnerar instansen av [Script] som är kopplad till den typade ordbokens "
+"värden, eller [code]null[/code] om den inte finns. Se även [method "
+"is_typed_value]."
 
 #: doc/classes/Dictionary.xml
 #, bbcode-text
@@ -58353,6 +58385,8 @@ msgid ""
 "Returns [code]true[/code] if the dictionary's keys are typed the same as "
 "[param dictionary]'s keys."
 msgstr ""
+"Returnerar [code]true[/code] om ordbokens nycklar är typade på samma sätt "
+"som nycklarna i [param dictionary]."
 
 #: doc/classes/Dictionary.xml
 #, bbcode-text
@@ -58360,6 +58394,8 @@ msgid ""
 "Returns [code]true[/code] if the dictionary's values are typed the same as "
 "[param dictionary]'s values."
 msgstr ""
+"Returnerar [code]true[/code] om ordbokens värden är typade på samma sätt som "
+"värdena i [param dictionary]."
 
 #: doc/classes/Dictionary.xml
 #, bbcode-text
@@ -58369,6 +58405,10 @@ msgid ""
 "the [code][][/code] operator. Methods of typed dictionary still return "
 "[Variant]."
 msgstr ""
+"Returnerar [code]true[/code] om ordboken är typad. Typade ordböcker kan bara "
+"lagra nycklar och värden av de tillhörande typerna och ger typsäkerhet för "
+"operatorn [code][][/code]. Metoder i en typad ordbok returnerar fortfarande "
+"[Variant]."
 
 #: doc/classes/Dictionary.xml
 #, bbcode-text
