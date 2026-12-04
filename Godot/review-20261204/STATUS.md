@@ -569,3 +569,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Class Reference batch 086
 
 `class-reference-batch-086.po` adds 8 PackedByteArray entries for byte storage, array construction, byte-order swapping and floating-point decoding. The embedded GDScript example is byte-for-byte unchanged; values, parameters and markup were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (remaining flags are reviewed API terminology and technical compounds), no three identical consecutive letters, and code blocks match the source. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 8 targets. Weblate now reports 13,299 translated, 11,394 empty and 68 failing checks (two fuzzy entries are included in the 13,301 non-empty PO strings).
+
+## Class Reference batch 087
+
+`class-reference-batch-087.po` adds 17 descriptions for rendering drivers, standard directories and standard I/O devices. Command examples, path names, parameters and markup were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (reviewed API/platform and technical terms), no three identical consecutive letters, and code markup retained. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 17 targets. Weblate now reports 13,316 translated, 11,377 empty and 68 failing checks (two fuzzy entries are included in the 13,318 non-empty PO strings).
