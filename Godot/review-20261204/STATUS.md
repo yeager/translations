@@ -725,3 +725,9 @@ Validation: full-catalog `msgfmt --check` passes with the same two default heade
 Uploaded 20 translations for the AStarGrid2D update behavior and chorus effect controls, then downloaded and verified the complete PO. Live status is 13,635/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: full catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings. Hunspell-sv was run after markup removal; remaining technical signals were numeric/code tokens and the established effect label `chorus-effekt`. No Swedish prose contains a triple-letter sequence.
+
+## Class-reference batch 120
+
+Uploaded eight compressor descriptions and verified each target in a fresh whole-file PO. Live status is 13,643/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: full catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings. Hunspell-sv was run after markup removal, with no Swedish prose flags. No triple-letter runs occur in these translations.
