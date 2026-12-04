@@ -848,3 +848,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology`, `svlang skrivr
 Uploaded 12 transition modes and an MP3 audio-stream resource description; verified all targets in a fresh whole-file PO. Live status is 13,829/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API identifiers removed) reports only format, build-option and code names.
+
+
+## Class-reference batch 139
+
+Uploaded 12 MP3 and Ogg Vorbis resource descriptions, including a code example whose code block was verified unchanged. Confirmed each target in a fresh whole-file PO. Live status is 13,841/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv was run with markup, code, and format names removed; remaining signals are Ogg Vorbis tag and codec names.
