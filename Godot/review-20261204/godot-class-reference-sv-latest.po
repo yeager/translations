@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 20:29+0200\n"
+"POT-Creation-Date: 2026-12-04 20:31+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -25042,6 +25042,11 @@ msgid ""
 "objects affect how audio is perceived (changing the audio's [member "
 "AudioStreamPlayer3D.pitch_scale])."
 msgstr ""
+"Simulerar [url=https://en.wikipedia.org/wiki/Doppler_effect]Dopplereffekten[/"
+"url] genom att följa positionerna hos objekt som ändras i [code]_process[/"
+"code]. Förändringar i den här lyssnarens relativa hastighet jämfört med "
+"objekten påverkar hur ljudet uppfattas (genom att [member "
+"AudioStreamPlayer3D.pitch_scale] ändras)."
 
 #: doc/classes/AudioListener3D.xml
 #, bbcode-text
@@ -25052,16 +25057,21 @@ msgid ""
 "listener compared to those objects affect how audio is perceived (changing "
 "the audio's [member AudioStreamPlayer3D.pitch_scale])."
 msgstr ""
+"Simulerar [url=https://en.wikipedia.org/wiki/Doppler_effect]Dopplereffekten[/"
+"url] genom att följa positionerna hos objekt som ändras i "
+"[code]_physics_process[/code]. Förändringar i den här lyssnarens relativa "
+"hastighet jämfört med objekten påverkar hur ljudet uppfattas (genom att "
+"[member AudioStreamPlayer3D.pitch_scale] ändras)."
 
 #: doc/classes/AudioSample.xml
 #, bbcode-text
 msgid "Base class for audio samples."
-msgstr ""
+msgstr "Grundklass för ljudsamplingar."
 
 #: doc/classes/AudioSamplePlayback.xml
 #, bbcode-text
 msgid "Meta class for playing back audio samples."
-msgstr ""
+msgstr "Metaklass för uppspelning av ljudsamplingar."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25138,6 +25148,8 @@ msgid ""
 "Returns the index of the bus with the name [param bus_name]. Returns [code]-"
 "1[/code] if no bus with the specified name exist."
 msgstr ""
+"Returnerar indexet för ljudbussen med namnet [param bus_name]. Returnerar "
+"[code]-1[/code] om det inte finns någon ljudbuss med det angivna namnet."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25182,6 +25194,10 @@ msgid ""
 "[b]Note:[/b] The returned value is equivalent to the result of [method "
 "@GlobalScope.db_to_linear] on the result of [method get_bus_volume_db]."
 msgstr ""
+"Returnerar volymen för ljudbussen med indexet [param bus_idx] som ett "
+"linjärt värde.\n"
+"[b]Obs:[/b] Det returnerade värdet motsvarar resultatet av [method "
+"@GlobalScope.db_to_linear] på värdet från [method get_bus_volume_db]."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25193,6 +25209,12 @@ msgid ""
 "audio driver to [code]Dummy[/code]. See also [member ProjectSettings.audio/"
 "driver/driver]."
 msgstr ""
+"Returnerar namnet på den aktuella ljuddrivrutinen. Standardvärdet beror "
+"vanligtvis på operativsystemet, men kan ändras med kommandoradsargumentet "
+"[code]--audio-driver[/code] ([url=$DOCS_URL/tutorials/editor/"
+"command_line_tutorial.html]kommandoradsargument[/url]). [code]--headless[/"
+"code] ställer också automatiskt in ljuddrivrutinen på [code]Dummy[/code]. Se "
+"även [member ProjectSettings.audio/driver/driver]."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25201,6 +25223,9 @@ msgid ""
 "multiple of the audio latency and can be used to estimate the minimum rate "
 "at which the frames need to be fetched."
 msgstr ""
+"Returnerar den absoluta storleken på bufferten för mikrofonens indata. "
+"Storleken är en multipel av ljudfördröjningen och kan användas för att "
+"uppskatta den lägsta frekvens med vilken bildrutorna behöver hämtas."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25229,6 +25254,14 @@ msgid ""
 "The samples are signed floating-point PCM values between [code]-1[/code] and "
 "[code]1[/code]."
 msgstr ""
+"Returnerar en [PackedVector2Array] med exakt [param frames] ljudsamplingar "
+"från den interna mikrofonbufferten, om de finns tillgängliga. Annars "
+"returneras en tom [PackedVector2Array].\n"
+"Bufferten fylls med [method get_input_mix_rate] bildrutor per sekund när "
+"[method set_input_device_active] har anropats med [code]true[/code] och "
+"lyckats.\n"
+"Samplingarna är signerade PCM-värden med flyttalsprecision mellan [code]-1[/"
+"code] och [code]1[/code]."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25263,6 +25296,11 @@ msgid ""
 "[b]Note:[/b] This can be expensive; it is not recommended to call [method "
 "get_output_latency] every frame."
 msgstr ""
+"Returnerar ljuddrivrutinens faktiska utgångsfördröjning. Värdet baseras på "
+"[member ProjectSettings.audio/driver/output_latency], men det exakta värdet "
+"varierar beroende på operativsystem och ljuddrivrutin.\n"
+"[b]Obs:[/b] Det här anropet kan vara kostsamt. Vi avråder från att anropa "
+"[method get_output_latency] varje bildruta."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text

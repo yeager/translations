@@ -792,3 +792,10 @@ Validation: full-catalog `msgfmt --check` passes with the same two default heade
 Uploaded eight audio recording, stereo manipulation, and Doppler listener descriptions, then verified every target in a fresh whole-file PO. Live status is 13,747/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `svlang skrivregler` and Hunspell-sv (markup removed) report no issues. `l10n-lint` reports no errors and one known URL parser warning on the Doppler-effect BBCode link; the URL target remains unchanged. The separate Hunspell dictionary scan found 33 entries with triple repeated letters, including acronyms and likely misspellings; dictionary cleanup remains a separate review item.
+
+
+## Class-reference batch 131
+
+Uploaded ten Doppler-listener, audio-sample, bus, driver, and microphone-buffer descriptions. Verified all targets in a fresh complete PO. Live status is 13,757/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `svlang skrivregler` and Hunspell-sv (markup removed) report no issues; remaining Hunspell signals are code identifiers/values. `l10n-lint` reports no errors and two known BBCode URL parser warnings on the Doppler-effect links; both destinations are preserved exactly.
