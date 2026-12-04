@@ -181,7 +181,40 @@ listan är stöd, inte en ursäkt för mekanisk ersättning.
 | Shadows-Highlights | skuggor–högdagrar | Följ GIMP-TM; använd tankstreck och gemen efter första ledet. |
 | staggered (RGB pattern) | förskjutet mönster | Ett mönster med förskjutna bildpunkter/rader. |
 | renderer | renderare | Använd *renderare* för GEGL-komponenten som genererar en bild. |
-
+| frame rate | bildfrekvens | Antal bildrutor per sekund. |
+| sampling rate | samplingsfrekvens | Använd *frekvens*, inte *hastighet*, för samplingsmängd per tidsenhet. |
+| video degradation | videoförsämring | GEGL-filtret simulerar bildförsämring på en äldre RGB-bildskärm. |
+| low dot pitch | litet punktavstånd | Avståndet mellan fosforpunkterna på en äldre bildskärm. |
+| cast format | typomvandling av format | GEGL-filtret tolkar om data mellan format med samma bpp. |
+| cast color space | typomvandling av färgrymd | Använd *typomvandling* för `cast`; undvik *omstöpning*. |
+| leading edge / trailing edge | framkant / bakkant | Kanter i vindfiltrets rörelseriktning. |
+| pinch amount | knipningsgrad | Styr hur mycket Whirl Pinch drar in bilden. |
+| rendering intent | återgivningsavsikt | ICC-färghanteringens val för hur färger ska återges. |
+| black point compensation | svartpunktskompensation | Term i färghantering. |
+| stroke (path) | kontur | Banans linje/stråk; undvik *streck* och *strykning* i detta sammanhang. |
+| alpha matte | alfamatta | Mask som anger förgrundens opacitet. |
+| trimap | trimap | Förgrundssegmentering med markerade förgrunds-, bakgrunds- och osäkra områden. |
+| sampling method | samplingsmetod | GEGL:s interna metod för att hämta bildpunktsvärden. |
+| stroke color / stroke width / stroke opacity | konturfärg / konturbredd / konturopacitet | Använd *kontur* för en ritad bana. |
+| wrap width | radbrytningsbredd | Bredd där långa textrader bryts. |
+| frame grabber | bildfångare | Enhet som hämtar bildrutor från en videoström. |
+| sRGB | sRGB | Standardiserad färgrymd; skriv med gemt s. |
+| color-burn | Färgbränna | GEGL/GIMP-blandningsläge; följ samma mönster som *Färgblekning*. |
+| color-dodge | Färgblekning | Verifierat mot svensk GIMP-TM. |
+| darken / lighten | Gör mörkare / Gör ljusare | Svenska GIMP-etiketter för blandningslägen. |
+| overlay / screen | Överlagring / Skärm | Svenska GIMP-etiketter för blandningslägen. |
+| soft light / hard light | Mjukt ljus / Hårt ljus | Svenska GIMP-etiketter för blandningslägen. |
+| Porter–Duff operation | Porter–Duff-operation | Bevara operationens identifierare som `src-atop`, `dst-over` och `xor`. |
+| aux input | aux-ingång | Behåll GEGL-portidentifieraren `aux`. |
+| PPM (Portable Pixmap) | PPM (Portable Pixmap) | Formatnamn; undvik den redundanta översättningen *portabel pixmap-sparare*. |
+| wrap height (text rendering) | justeringshöjd | Höjd som används för vertikal textjustering. |
+| file directory (TIFF) | bildfilskatalog | TIFF-katalog/underfil, inte en vanlig mapp. |
+| opacity (vector fill/stroke) | opacitet | Använd konsekvent *opacitet*, inte *genomskinlighet*. |
+| dithering / dither | rastrering | Brusmönster som används för att efterlikna färger eller tonövergångar som saknas. |
+| gradient map | gradientmappning | Operation som tillämpar en färggradient på bildens värden. |
+| integral image | integralbild | Bildrepresentation med kumulativa summor. |
+| seed pixel / seed point | startpunkt | Startpunkt i bland annat Voronoi- och segmenteringsalgoritmer. |
+| K-means clustering | K-medelklustring | Klustringsalgoritm; behåll K som parameter. |
 ## GIMP och GIMP Help
 
 Använd dessa termer konsekvent i GIMP:s gränssnitt och användarhandbok.
