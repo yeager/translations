@@ -841,3 +841,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology`, `svlang skrivr
 Uploaded 12 interactive music clip and transition settings and verified them in a fresh complete PO. Live status is 13,817/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology`, `svlang skrivregler`, and Hunspell-sv (markup/API identifiers removed) pass. No repeated-letter runs occur in these translations.
+
+
+## Class-reference batch 138
+
+Uploaded 12 transition modes and an MP3 audio-stream resource description; verified all targets in a fresh whole-file PO. Live status is 13,829/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API identifiers removed) reports only format, build-option and code names.
