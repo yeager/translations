@@ -719,3 +719,9 @@ Validation: full catalog `msgfmt --check` passes with the same two default heade
 Uploaded six lengthy AStar2D/AStar3D descriptions with code samples. Fresh full-file download verified each target. All `[codeblocks]`, GDScript and C# snippets remain byte-for-byte identical. Live status is 13,615/24,695 translated, 2 fuzzy entries, 72 failing checks.
 
 Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings. Hunspell-sv signals are only Godot/API identifiers and `array`. Swedish prose contains no triple-letter sequences.
+
+## Class-reference batch 119
+
+Uploaded 20 translations for the AStarGrid2D update behavior and chorus effect controls, then downloaded and verified the complete PO. Live status is 13,635/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: full catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings. Hunspell-sv was run after markup removal; remaining technical signals were numeric/code tokens and the established effect label `chorus-effekt`. No Swedish prose contains a triple-letter sequence.
