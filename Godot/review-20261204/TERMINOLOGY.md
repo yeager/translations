@@ -89,3 +89,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | subsurface scattering | underytespridning | Rendering effect that simulates light entering, scattering within, and exiting a surface. |
 | viewport | visningsområde | Keep API class `Viewport` unchanged; use this term in general prose. |
 | heightmap | höjdkarta | Texture encoding height values. |
+| mipmap level | mipmap-nivå | Level in a texture's mipmap chain. |
+| depth prepass | djupförpass | Early depth rendering pass for opaque geometry. |
+| anisotropic filtering | anisotropisk filtrering | Texture filtering for surfaces viewed at a shallow angle. |
+| alpha blending | alpha-blandning | Blend based on the alpha channel. |

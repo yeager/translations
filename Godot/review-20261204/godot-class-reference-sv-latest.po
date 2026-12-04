@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 21:10+0200\n"
+"POT-Creation-Date: 2026-12-04 21:12+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -30749,6 +30749,9 @@ msgid ""
 "texture look smooth from up close, and grainy from a distance (due to "
 "mipmaps not being sampled)."
 msgstr ""
+"Texturfiltreringen blandar de fyra närmaste bildpunkterna. Texturen ser "
+"därför jämn ut på nära håll och grynig ut på avstånd, eftersom mipmap-"
+"nivåerna inte samplas."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -30759,6 +30762,11 @@ msgid ""
 "use_nearest_mipmap_filter] is [code]true[/code]). This makes the texture "
 "look pixelated from up close, and smooth from a distance."
 msgstr ""
+"Texturfiltreringen läser den närmaste bildpunkten och blandar de två "
+"närmaste mipmap-nivåerna. Den närmaste mipmap-nivån används i stället om "
+"[member ProjectSettings.rendering/textures/default_filters/"
+"use_nearest_mipmap_filter] är [code]true[/code]. Texturen ser därför pixlig "
+"ut på nära håll och jämn ut på avstånd."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -30769,6 +30777,11 @@ msgid ""
 "use_nearest_mipmap_filter] is [code]true[/code]). This makes the texture "
 "look smooth from up close, and smooth from a distance."
 msgstr ""
+"Texturfiltreringen blandar de fyra närmaste bildpunkterna och de två "
+"närmaste mipmap-nivåerna. Den närmaste mipmap-nivån används i stället om "
+"[member ProjectSettings.rendering/textures/default_filters/"
+"use_nearest_mipmap_filter] är [code]true[/code]. Texturen ser därför jämn ut "
+"både på nära håll och på avstånd."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -30783,6 +30796,15 @@ msgid ""
 "changed by adjusting [member ProjectSettings.rendering/textures/"
 "default_filters/anisotropic_filtering_level]."
 msgstr ""
+"Texturfiltreringen läser den närmaste bildpunkten och blandar två mipmap-"
+"nivåer utifrån vinkeln mellan ytan och kamerans siktlinje. Den närmaste "
+"mipmap-nivån används i stället om [member ProjectSettings.rendering/textures/"
+"default_filters/use_nearest_mipmap_filter] är [code]true[/code]. Texturen "
+"ser därför pixlig ut på nära håll och jämn ut på avstånd. Anisotropisk "
+"filtrering förbättrar texturkvaliteten på ytor som nästan är parallella med "
+"kamerans siktlinje, men går något långsammare. Ändra [member "
+"ProjectSettings.rendering/textures/default_filters/"
+"anisotropic_filtering_level] för att justera filtreringens anisotropinivå."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -30797,6 +30819,15 @@ msgid ""
 "changed by adjusting [member ProjectSettings.rendering/textures/"
 "default_filters/anisotropic_filtering_level]."
 msgstr ""
+"Texturfiltreringen blandar de fyra närmaste bildpunkterna och två mipmap-"
+"nivåer utifrån vinkeln mellan ytan och kamerans siktlinje. Den närmaste "
+"mipmap-nivån används i stället om [member ProjectSettings.rendering/textures/"
+"default_filters/use_nearest_mipmap_filter] är [code]true[/code]. Texturen "
+"ser därför jämn ut både på nära håll och på avstånd. Anisotropisk filtrering "
+"förbättrar texturkvaliteten på ytor som nästan är parallella med kamerans "
+"siktlinje, men går något långsammare. Ändra [member "
+"ProjectSettings.rendering/textures/default_filters/"
+"anisotropic_filtering_level] för att justera filtreringens anisotropinivå."
 
 #: doc/classes/BaseMaterial3D.xml
 #: doc/classes/CanvasItem.xml
@@ -30841,6 +30872,13 @@ msgid ""
 "[code]Preserve Alpha Test Coverage[/code] option in the texture import "
 "settings to improve distant rendering and popping."
 msgstr ""
+"Materialet tar bort alla värden under en tröskel; övriga delar förblir "
+"ogenomskinliga. De ogenomskinliga delarna renderas i djupförpasset. Det går "
+"snabbare än alpha-blandning men långsammare än ogenomskinlig rendering. "
+"Läget stöder även skuggkastning. För texturer i det här läget kan du använda "
+"alternativet [code]Preserve Alpha Test Coverage[/code] i "
+"importinställningarna för att förbättra återgivningen på avstånd och minska "
+"att objekt dyker upp plötsligt."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -30894,6 +30932,8 @@ msgid ""
 "The object will be shaded per vertex. Useful when you want cheaper shaders "
 "and do not care about visual quality."
 msgstr ""
+"Objektet skuggas per hörnpunkt. Användbart när du vill använda enklare "
+"shaders och inte behöver hög visuell kvalitet."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -30964,12 +31004,12 @@ msgstr "Konstant för att ställa in [member detail_enabled]."
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
 msgid "Constant for setting [member bent_normal_enabled]."
-msgstr ""
+msgstr "Konstant för att ställa in [member bent_normal_enabled]."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
 msgid "Constant for setting [member particles_anim_enabled]."
-msgstr ""
+msgstr "Konstant för att ställa in [member particles_anim_enabled]."
 
 #: doc/classes/BaseMaterial3D.xml
 #: doc/classes/EditorFeatureProfile.xml
@@ -31012,6 +31052,13 @@ msgid ""
 "[code]PREMUL_ALPHA_FACTOR[/code] built-in so that lighting can be modulated "
 "as well."
 msgstr ""
+"Objektets färg adderas till bakgrunden och alfakanalen används för att "
+"maskera bort den. Det här är en blandning av blandningslägena Mix och Add, "
+"användbar för exempelvis eld där lågorna ska adderas medan röken blandas med "
+"bakgrunden. Som standard fungerar detta med oskuggade material som använder "
+"förmultiplicerade texturer. Använd den inbyggda egenskapen "
+"[code]PREMUL_ALPHA_FACTOR[/code] med skuggade material så att även "
+"ljussättningen kan moduleras."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -31075,6 +31122,7 @@ msgstr ""
 #, bbcode-text
 msgid "Depth test will discard the pixel if it is behind other pixels."
 msgstr ""
+"Djupkontrollen tar bort bildpunkten om den ligger bakom andra bildpunkter."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
@@ -31082,6 +31130,8 @@ msgid ""
 "Depth test will discard the pixel if it is in front of other pixels. Useful "
 "for stencil effects."
 msgstr ""
+"Djupkontrollen tar bort bildpunkten om den ligger framför andra bildpunkter. "
+"Användbart för stencileringseffekter."
 
 #: doc/classes/BaseMaterial3D.xml
 #, bbcode-text
