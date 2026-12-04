@@ -174,3 +174,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | cursor shape | pekarform | Shape of the mouse pointer over a control. |
 | tooltip | hjälptext | Contextual text shown when hovering over a control. |
 | screen reader | skärmläsare | Assistive technology that reads interface content aloud. |
+
+| theme override | temaåsidosättning | Local value that takes precedence over a Theme resource item. |
+| tooltip | hjälptext | Contextual information shown for a UI control. |
+| popup panel | popup-panel | Window/panel used for transient UI content; Godot class remains `PopupPanel`. |
+| focus neighbor | fokusgranne | Control used for keyboard/controller focus navigation. |
+| pivot offset | pivotförskjutning | Offset from the control's pivot point, expressed in pixels. |
