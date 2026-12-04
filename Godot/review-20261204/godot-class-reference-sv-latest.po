@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 20:35+0200\n"
+"POT-Creation-Date: 2026-12-04 20:37+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -25796,6 +25796,10 @@ msgid ""
 "this stream has an indefinite length (such as for [AudioStreamGenerator] and "
 "[AudioStreamMicrophone]), returns [code]0.0[/code]."
 msgstr ""
+"Returnerar ljudströmmens längd i sekunder. Om strömmen är en "
+"[AudioStreamRandomizer] returneras längden på den senast uppspelade "
+"strömmen. Om strömmen har obestämd längd, som [AudioStreamGenerator] och "
+"[AudioStreamMicrophone], returneras [code]0.0[/code]."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
@@ -25806,6 +25810,11 @@ msgid ""
 "subresource. An example of this can be found in the source code for "
 "[code]AudioStreamRandomPitch::instantiate_playback[/code]."
 msgstr ""
+"Returnerar en ny [AudioStreamPlayback] som är avsedd att spela upp "
+"ljudströmmen. Användbart när du vill utöka [method _instantiate_playback] "
+"men anropa [method instantiate_playback] från en intern resurs av typen "
+"[AudioStream]. Ett exempel finns i källkoden för "
+"[code]AudioStreamRandomPitch::instantiate_playback[/code]."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
@@ -25813,6 +25822,8 @@ msgid ""
 "Returns [code]true[/code] if the stream is a collection of other streams, "
 "[code]false[/code] otherwise."
 msgstr ""
+"Returnerar [code]true[/code] om strömmen är en samling andra strömmar, "
+"annars [code]false[/code]."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
@@ -25821,11 +25832,14 @@ msgid ""
 "([i]monophony[/i]), or [code]false[/code] if the audio stream supports two "
 "or more channels ([i]polyphony[/i])."
 msgstr ""
+"Returnerar [code]true[/code] om ljudströmmen bara stöder en kanal "
+"([i]monofoni[/i]) eller [code]false[/code] om den stöder två eller fler "
+"kanaler ([i]polyfoni[/i])."
 
 #: doc/classes/AudioStream.xml
 #, bbcode-text
 msgid "Signal to be emitted to notify when the parameter list changed."
-msgstr ""
+msgstr "Signal som skickas när parameterlistan ändras."
 
 #: doc/classes/AudioStreamGenerator.xml
 #, bbcode-text
@@ -25938,6 +25952,25 @@ msgid ""
 "data, set [member mix_rate_mode] to [constant MIX_RATE_INPUT] or [constant "
 "MIX_RATE_OUTPUT] to automatically match current [AudioServer] mixing rate."
 msgstr ""
+"Samplingsfrekvensen som ska användas (i Hz). Högre värden kräver mer "
+"processorkraft för generering men ger bättre kvalitet.\n"
+"Vanliga samplingsfrekvenser i spel är [code]11025[/code], [code]16000[/"
+"code], [code]22050[/code], [code]32000[/code], [code]44100[/code] och "
+"[code]48000[/code].\n"
+"Enligt [url=https://en.wikipedia.org/wiki/"
+"Nyquist%E2%80%93Shannon_sampling_theorem]Nyquist-Shannons samplingsteorem[/"
+"url] ger frekvenser över 40 000 Hz ingen skillnad i ljudkvalitet för "
+"människans hörsel, eftersom de flesta bara hör upp till cirka 20 000 Hz, "
+"ofta mindre. Om du genererar ljud med lägre tonhöjd, till exempel röster, "
+"kan lägre samplingsfrekvenser som [code]32000[/code] eller [code]22050[/"
+"code] fungera utan kvalitetsförlust.\n"
+"[b]Obs:[/b] [AudioStreamGenerator] samplar inte automatiskt om indatan. "
+"Förväntat resultat fås när [member mix_rate_mode] matchar "
+"samplingsfrekvensen i de indata som matas in.\n"
+"[b]Obs:[/b] Om du använder [AudioEffectCapture] som datakälla ställer du in "
+"[member mix_rate_mode] på [constant MIX_RATE_INPUT] eller [constant "
+"MIX_RATE_OUTPUT] för att automatiskt matcha den aktuella mixningsfrekvensen "
+"för [AudioServer]."
 
 #: doc/classes/AudioStreamGenerator.xml
 #, bbcode-text
@@ -25945,26 +25978,28 @@ msgid ""
 "Mixing rate mode. If set to [constant MIX_RATE_CUSTOM], [member mix_rate] is "
 "used, otherwise current [AudioServer] mixing rate is used."
 msgstr ""
+"Mixningsfrekvensläge. Om värdet är [constant MIX_RATE_CUSTOM] används "
+"[member mix_rate]. Annars används [AudioServer]s aktuella mixningsfrekvens."
 
 #: doc/classes/AudioStreamGenerator.xml
 #, bbcode-text
 msgid "Current [AudioServer] output mixing rate."
-msgstr ""
+msgstr "[AudioServer]s aktuella mixningsfrekvens för utdata."
 
 #: doc/classes/AudioStreamGenerator.xml
 #, bbcode-text
 msgid "Current [AudioServer] input mixing rate."
-msgstr ""
+msgstr "[AudioServer]s aktuella mixningsfrekvens för indata."
 
 #: doc/classes/AudioStreamGenerator.xml
 #, bbcode-text
 msgid "Custom mixing rate, specified by [member mix_rate]."
-msgstr ""
+msgstr "Anpassad mixningsfrekvens som anges med [member mix_rate]."
 
 #: doc/classes/AudioStreamGenerator.xml
 #, bbcode-text
 msgid "Maximum value for the mixing rate mode enum."
-msgstr ""
+msgstr "Maximivärde för uppräkningen av mixningsfrekvenslägen."
 
 #: doc/classes/AudioStreamGeneratorPlayback.xml
 #, bbcode-text

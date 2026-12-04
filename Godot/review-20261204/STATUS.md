@@ -813,3 +813,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skr
 Uploaded 12 audio-stream beat, tempo, metadata, loop and playback method descriptions, and verified them in a fresh complete PO. Live status is 13,781/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv was checked with markup and code identifiers removed; signals remaining were API field names, format tags, booleans and BPM. No triple-letter runs occur in these translations.
+
+
+## Class-reference batch 134
+
+Uploaded 11 audio-stream duration, playback, channel, and sample-rate descriptions. Verified every target in a fresh complete PO. Live status is 13,792/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no errors and a known URL parser warning for the Nyquist–Shannon link; the link destination is unchanged. The two boundary-character notices are for entries beginning with `[AudioServer]`. `svlang skrivregler` and Hunspell-sv (markup and identifiers removed) pass.
