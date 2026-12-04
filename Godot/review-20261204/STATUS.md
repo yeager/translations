@@ -670,3 +670,10 @@ Corrected the PackedScene overview example to keep the source numeral `3` unchan
 ## Class Reference batch 110
 
 `class-reference-batch-110.po` adds 9 Parallax2D and ParallaxLayer descriptions for scrolling limits, offsets, scaling and repeat intervals. Inline code values and Godot references were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (reviewed code/API names), no three identical consecutive letters, and all inline code values match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 9 targets. Weblate now reports 13,492 translated, 11,201 empty and 69 failing checks (two fuzzy entries are included in the 13,494 non-empty PO strings).
+
+
+## Class-reference batch 111
+
+Uploaded 20 reviewed empty `ParticleProcessMaterial` entries using a fresh full PO download and full-file upload to Hosted Weblate. A second full PO download confirmed each target. The live class reference now reports 13,512/24,695 translated, 2 fuzzy entries, and 71 failing checks.
+
+Validation: `msgfmt --check` passes (only two pre-existing default header warnings); `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings. A Hunspell-sv pass was run with Godot markup and code identifiers filtered; remaining unknowns are class/type identifiers and reviewed technical compounds (`partikelattraktorer`, `partikelssystemets`, `hörnfärger`) recorded in the Godot term list. No dictionary source changes were made.

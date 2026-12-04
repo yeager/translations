@@ -26,6 +26,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | contact shadow | kontaktskugga / kontaktskuggor | Existing Godot documentation terminology. |
 | screen space | skärmutrymme | FOSS term-bank and existing Godot documentation usage. |
 | particle trail | partikelspår | Existing Godot documentation terminology; keep `Trail3D` as an identifier. |
+| particle attractor | partikelattraktor | Godot particle-system term; use for attractor nodes in prose. |
+| particle mesh | partikelnät | Follow `mesh` → `nät` for particle geometry; preserve API identifiers. |
+| vertex color | hörnfärg | Use `hörnfärg` and inflect normally (`hörnfärger`) in Godot graphics prose. |
 | collision layer / mask | kollisionslager / kollisionsmask | Existing Godot documentation terminology. |
 | stretch mode | sträckläge | Match the existing localized Godot property label. |
 | renderer | renderare | Existing Godot documentation usage. |
