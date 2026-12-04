@@ -650,3 +650,7 @@ Corrected the PackedScene overview example to keep the source numeral `3` unchan
 ## Class Reference batch 105
 
 `class-reference-batch-105.po` adds 11 PackedVector2Array entries for array behavior, constructors, search/count/removal, indexing, sorting and inverse transforms. API references and code values were preserved; the constructor code remains unchanged. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (reviewed API, method-name and technical terms), no three identical consecutive letters, and all code contents match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 11 targets. Weblate now reports 13,445 translated, 11,248 empty and 69 failing checks (two fuzzy entries are included in the 13,447 non-empty PO strings).
+
+## Class Reference batch 106
+
+`class-reference-batch-106.po` adds 4 PackedVector3Array descriptions for array behavior, construction, indexed access and inverse transforms. The constructor example and inline code remain unchanged; API references were preserved. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (reviewed API/type terms), no three identical consecutive letters, and all code contents match. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 4 targets. Weblate now reports 13,449 translated, 11,244 empty and 69 failing checks (two fuzzy entries are included in the 13,451 non-empty PO strings).
