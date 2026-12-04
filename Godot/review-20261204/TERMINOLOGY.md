@@ -198,3 +198,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | mouse behavior | musbeteende | Recursive behavior controlling whether child controls receive mouse input. |
 | offset transform | förskjutningstransform | Optional visual transform applied to a Control's position, rotation, or scale. |
 | pivot point | pivotpunkt | Point around which a control rotates or scales. |
+
+| size flag | storleksflagga | Flag controlling how a Control is sized within a Container. |
+| theme type variation | temavarianttyp | Theme type used to look up Control theme items. |
+| translation context | översättningskontext | Context used to disambiguate a translatable string. |
+| font oversampling | teckensnittsöversampling | Sampling setting used to improve font rendering at different scales. |
+| MSDF font rendering | MSDF-teckensnittsrendering | Multichannel Signed Distance Field rendering for crisp scaled text. |

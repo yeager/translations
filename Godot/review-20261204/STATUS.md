@@ -1219,3 +1219,10 @@ Validation: `msgfmt --check` passes with the two existing metadata-default warni
 Uploaded 21 Control size, focus, mouse behavior, and offset-transform descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,703/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings. Hunspell-sv found technical/API identifiers and compounds; line breaks and the Swedish triple-letter scan were checked.
+
+
+## Class-reference batch 192
+
+Uploaded 13 Control scale, tooltip, and maximum-size/focus-mode descriptions as a complete PO file, then verified every batch target in a fresh whole-file download. Live status is 14,716/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `msgfmt --check` passes with the two existing metadata-default warnings. `svlang skrivregler` reports no findings. `l10n-lint` reports 0 errors and 0 warnings. Hunspell-sv found product/API terms and compounds; code examples, line breaks, URL markup, and Swedish triple-letter scan were checked.
