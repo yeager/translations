@@ -1114,3 +1114,10 @@ Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuz
 Uploaded 28 CharacterBody2D/3D collision, motion and glyph data descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,397/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuzzy` pass. Hunspell-sv found technical identifiers and compounds only; repeated-letter scan found no triple-letter sequences. The KinematicCollision2D example code is preserved exactly.
+
+
+## Class-reference batch 177
+
+Uploaded 28 CheckBox, ClassDB and CodeEdit descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,425/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuzzy` pass with one informational boundary notice. Hunspell-sv found technical identifiers and compounds only; repeated-letter scan found no triple-letter sequences.
