@@ -4,7 +4,7 @@
 - **Senaste POT:** hämtad 2026-12-04; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b`.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-04 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 240/4 927 poster granskade; 4 687 återstår. Tolv tidigare engelska eller källidentiska mål lokaliserades och tio befintliga svenska namnformer rättades (22 unika PO-ändringar).
+- **Radgranskning:** 320/4 927 poster granskade; 4 607 återstår. 31 tidigare engelska eller källidentiska mål lokaliserades och 23 befintliga svenska namnformer rättades (54 unika PO-ändringar).
 - **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-04.pot), [granskningslogg](review-audit-2026-12-04.tsv), [TM-träffar](tm-match-batch-001-080.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
@@ -27,7 +27,7 @@ Fem lands-/regionsnamn översattes till etablerade svenska exonymer: British Ind
 
 ## Lägesrapport
 
-Katalogen är fortfarande under granskning. Raderna 1–240 har radgranskats; nästa batch fortsätter från rad 241. Den oförändrade tvetydiga källnyckeln `Armenia` måste lösas i upstream-källan för att båda användningarna ska få rätt måltext.
+Katalogen är fortfarande under granskning. Raderna 1–320 har radgranskats; nästa batch fortsätter från rad 321. Den oförändrade tvetydiga källnyckeln `Armenia` måste lösas i upstream-källan för att båda användningarna ska få rätt måltext.
 
 
 ## Granskad batch 081–160
@@ -44,3 +44,16 @@ Validering för batchen: `msgcmp --use-fuzzy` godkänd mot aktuell POT; 4 927 ny
 Svenska namnformer verifierades mot [Utrikes namnbok, 12:e upplagan](https://www.government.se/contentassets/e9c19c4268894254bc5d7e9136065407/namnboken-12e-upplagan.pdf), där bland annat Palestina, Eswatini, Östtimor, Saint Kitts och Nevis, Saint Vincent och Grenadinerna, São Tomé och Príncipe samt kapitaliseringsregeln för Förenade arabemiraten finns angivna. Skatteverkets [aktuella landslista](https://www.skatteverket.se/foretag/skatterochavdrag/kontrolluppgifter/kontrolluppgifterinternationellt/landskoder.4.361dc8c15312eff6fd147ce.html) styrker formen Saint Pierre och Miquelon.
 
 Validering: `msgcmp --use-fuzzy` godkänd mot senaste POT; 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar, 143 informationsnotiser i hela katalogen. Strukturell jämförelse av batchen gav 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade sju namn/orddelar: `Barthélemy`, `Eswatini`, `Mayen`, `Nevis`, `Tokelau`, `Turks-` och `arabemiraten`; inga vanliga stavfel hittades. Se [undantagen](hunspell-undantag.md) och batchens valideringsfiler. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
+
+
+## Granskad batch 241–320
+
+80 tidszons-, ögrupps- och stationsnamn granskades mot POT-kommentarerna och upstreams `Locations.xml`; samtliga 80 hade exakta källträffar i TM, som kontrollerades manuellt. Batchen ändrade 32 poster: 19 tidigare källidentiska mål lokaliserades och 13 befintliga svenska mål rättades.
+
+Nya lokaliseringar: `United States Minor Outlying Islands` → `USA:s avlägsna mindre öar`; `Western Congo` → `Västra Kongo`; forskningsstationsnamnen fick svenska huvudord (`Showa-stationen`, `Mawson-stationen`, `Vostok-stationen`, `Davis-stationen`, `Casey-stationen` och `Dumont d'Urville-stationen`); ögrupperna lokaliserades till `Lord Howeön`, `Tahiti / Sällskapsöarna`, `Marquesasöarna`, `Gambieröarna`, `Gilbertöarna`, `Phoenixöarna`, `Linjeöarna` och `Chathamöarna`; dessutom `Wakeön`, `Västra Pará, Rondônia` och `Brasília-tid`.
+
+Rättade namn och termer: `Palmer Station (Chile-tid)` → `Palmer-stationen (chilensk tid)`; `McMurdo Station (Nya zeeländsk tid)` → `McMurdo-stationen (nyzeeländsk tid)`; `Amundsen-Scott South Pole Station (Nya zeeländsk tid)` → `Amundsen-Scott-stationen på Sydpolen (nyzeeländsk tid)`; `Östra/Västra Kazakhstan` → `Östra/Västra Kazakstan`; `Central västlig tid` → `Centralvästlig tid`; indonesiska tidszonsnamn fick sammansättningarna `Västindonesisk tid`, `Centralindonesisk tid` och `Östindonesisk tid`; `Fastlandet Nya Zeeland` → `Nya Zeelands huvudöar`; `Amapá / East Para` → `Amapá / östra Pará` och delstatsnamnen `Ceará, Maranhão, Paraíba, Piauí` fick tillbaka sina accenter; `Fastlandet Chile` → `Chiles fastland`.
+
+Namnen på Marquesasöarna, Sällskapsöarna, Gilbertöarna, Phoenixöarna och Linjeöarna kontrollerades mot [Utrikes namnbok, 12:e upplagan](https://www.government.se/contentassets/e9c19c4268894254bc5d7e9136065407/namnboken-12e-upplagan.pdf). Lord Howeön och Chathamöarna kontrollerades mot svenska världstidsnamn; Brasilianska delstatsnamn behöll sina accenter.
+
+Validering: `msgcmp --use-fuzzy` godkänd mot aktuell POT; 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar, 139 informationsnotiser i hela katalogen. Strukturell jämförelse gav 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade namn och ordled som listas i [undantagen](hunspell-undantag.md); inga vanliga stavfel hittades. TMX har 320 granskade GWeather-par och commit `bceb4387` finns på `main`; batchen lade till 80 projektposter och uppdaterade 31 generiska projektposter till manuellt verifierade svenska mål. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
