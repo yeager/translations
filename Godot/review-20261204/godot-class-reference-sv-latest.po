@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-04 20:31+0200\n"
+"POT-Creation-Date: 2026-12-04 20:33+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -25356,6 +25356,11 @@ msgid ""
 "it. To prevent lag spikes, register the stream as sample with [method "
 "register_stream_as_sample]."
 msgstr ""
+"Om värdet är [code]true[/code] registreras strömmen som en ljudsampling. Då "
+"behöver motorn inte registrera den innan uppspelningen.\n"
+"Om värdet är [code]false[/code] måste strömmen registreras innan den spelas "
+"upp. Registrera strömmen som ljudsampling med [method "
+"register_stream_as_sample] för att undvika tillfälliga prestandaspikar."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25381,6 +25386,11 @@ msgid ""
 "assets, where the lag spike could be masked, instead of registering the "
 "sample right before it needs to be played."
 msgstr ""
+"Tvingar fram registrering av en ström som ljudsampling.\n"
+"[b]Obs:[/b] Det kan uppstå tillfälliga prestandaspikar när metoden anropas, "
+"särskilt i byggen med en enda tråd. Anropa helst metoden medan resurser "
+"läses in, så att prestandaspiken döljs, i stället för att registrera "
+"ljudsamplingen precis innan den ska spelas upp."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25433,6 +25443,11 @@ msgid ""
 "set_bus_volume_db] with the result of [method @GlobalScope.linear_to_db] on "
 "a value."
 msgstr ""
+"Ställer in volymen för ljudbussen med indexet [param bus_idx] till det "
+"linjära värdet [param volume_linear].\n"
+"[b]Obs:[/b] Den här metoden motsvarar ett anrop till [method "
+"set_bus_volume_db] med resultatet av [method @GlobalScope.linear_to_db] för "
+"ett värde."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25442,6 +25457,11 @@ msgid ""
 "[b]Note:[/b] This is enabled by default in the editor, as it is used by "
 "editor plugins for the audio stream previews."
 msgstr ""
+"Om värdet är [code]true[/code] anropar alla instanser av "
+"[AudioStreamPlayback] [method AudioStreamPlayback._tag_used_streams] vid "
+"varje mixningssteg.\n"
+"[b]Obs:[/b] Det här är aktiverat som standard i editorn, eftersom "
+"ljudströmmarnas förhandsvisningar används av redigeringstillägg."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25451,6 +25471,9 @@ msgid ""
 "If [param active] is [code]false[/code], stops the input stream if it is "
 "running."
 msgstr ""
+"Om [param active] är [code]true[/code] startas mikrofonens indataström som "
+"anges av [member input_device]. Om det misslyckas returneras ett fel.\n"
+"Om [param active] är [code]false[/code] stoppas indataströmmen, om den körs."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25521,11 +25544,15 @@ msgid ""
 "Engine.time_scale] to affect the general simulation speed, which is "
 "independent from [member AudioServer.playback_speed_scale]."
 msgstr ""
+"Ändrar hastigheten för ljuduppspelningen. Värdet [code]0.5[/code] gör till "
+"exempel att ljudet spelas upp med halva hastigheten. Se även [member "
+"Engine.time_scale], som påverkar den allmänna simuleringshastigheten "
+"oberoende av [member AudioServer.playback_speed_scale]."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
 msgid "Emitted when an audio bus is added, deleted, or moved."
-msgstr ""
+msgstr "Skickas när en ljudbuss läggs till, tas bort eller flyttas."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25533,6 +25560,8 @@ msgid ""
 "Emitted when the audio bus at [param bus_index] is renamed from [param "
 "old_name] to [param new_name]."
 msgstr ""
+"Skickas när ljudbussen vid [param bus_index] byter namn från [param "
+"old_name] till [param new_name]."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25560,11 +25589,13 @@ msgid ""
 "The playback will be considered of the type declared at [member "
 "ProjectSettings.audio/general/default_playback_type]."
 msgstr ""
+"Uppspelningen behandlas som den typ som anges i [member "
+"ProjectSettings.audio/general/default_playback_type]."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
 msgid "Force the playback to be considered as a stream."
-msgstr ""
+msgstr "Tvingar uppspelningen att behandlas som en ljudström."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25576,6 +25607,12 @@ msgid ""
 "[b]Note:[/b] [AudioEffect]s are not supported when playback is considered as "
 "a sample."
 msgstr ""
+"Tvingar uppspelningen att behandlas som en ljudsampling. Det kan ge kortare "
+"ljudfördröjning och stabilare uppspelning, med mindre risk för knastrande "
+"ljud, men med mindre flexibilitet.\n"
+"[b]Obs:[/b] Stöds för närvarande bara på webbplattformen.\n"
+"[b]Obs:[/b] [AudioEffect]-effekter stöds inte när uppspelningen behandlas "
+"som en ljudsampling."
 
 #: doc/classes/AudioServer.xml
 #, bbcode-text
@@ -25594,6 +25631,9 @@ msgid ""
 "music playback, and support WAV (via [AudioStreamWAV]), Ogg (via "
 "[AudioStreamOggVorbis]), and MP3 (via [AudioStreamMP3]) file formats."
 msgstr ""
+"Grundklass för ljudströmmar. Ljudströmmar används för ljudeffekter och "
+"musikuppspelning och stöder filformaten WAV (via [AudioStreamWAV]), Ogg (via "
+"[AudioStreamOggVorbis]) och MP3 (via [AudioStreamMP3])."
 
 #: doc/classes/AudioStream.xml
 #: doc/classes/AudioStreamGenerator.xml

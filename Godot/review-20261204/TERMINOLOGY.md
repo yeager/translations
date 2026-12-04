@@ -61,3 +61,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 - Exact FOSS term-bank and TM lookups: `Animation` → `Animering`, `Blend Space` → `Toningsrymd`, `Call Method` → `Anropsmetod`, `Cross-fade` → `Övergång`, `Interpolation` → `Interpolering`, `input port` → `ingångsport`, and `mesh` → `nät`.
 - Godot-specific exceptions were checked against `properties-sv.po`, `editor-sv.po`, the live class-reference PO, and exact TM matches. In particular, Godot uses `blandningsrymd` in existing reference strings, `övertoning` for animation fades, and `Anropa metod` for the editor track label.
 - The general TM entries are suggestions, not automatic replacements; confirm every occurrence in context and preserve code, markup, names and case.
+
+| audio stream | ljudström | Godot audio resource used for sound effects, music, and streamed playback. |
+| audio sample / sample playback | ljudsampling / uppspelning som ljudsampling | Distinguish the audio data/playback mode from a code sample. |
+| audio driver | ljuddrivrutin | The operating-system/backend component that handles audio input or output. |
+| Doppler effect | Dopplereffekt | Godot audio listener terminology; retain the linked destination and API identifiers. |

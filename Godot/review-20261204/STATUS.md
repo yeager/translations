@@ -799,3 +799,10 @@ Validation: full-catalog `msgfmt --check` passes with the same two default heade
 Uploaded ten Doppler-listener, audio-sample, bus, driver, and microphone-buffer descriptions. Verified all targets in a fresh complete PO. Live status is 13,757/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `svlang skrivregler` and Hunspell-sv (markup removed) report no issues; remaining Hunspell signals are code identifiers/values. `l10n-lint` reports no errors and two known BBCode URL parser warnings on the Doppler-effect links; both destinations are preserved exactly.
+
+
+## Class-reference batch 132
+
+Uploaded 12 audio-stream registration, playback, bus, microphone, and stream descriptions. Verified every target in a fresh complete PO. Live status is 13,769/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added reviewed terms for `ljudström`, `ljudsampling`, `ljuddrivrutin`, and `Dopplereffekt`.
+
+Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass; Hunspell-sv (markup removed) only signals code identifiers, booleans, format names and flags. No repeated-letter runs occur in these translations.
