@@ -4,7 +4,7 @@
 - **Senaste POT:** hämtad 2026-12-04; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-04 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 880/4 927 poster granskade; 4 047 återstår. 43 tidigare källidentiska mål lokaliserades och 56 befintliga svenska texter rättades (99 unika PO-ändringar).
+- **Radgranskning:** 960/4 927 poster granskade; 3 967 återstår. 45 tidigare källidentiska mål lokaliserades och 58 befintliga svenska texter rättades (103 unika PO-ändringar).
 - **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-04.tsv), [TM-träffar](tm-match-batch-001-080.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
@@ -43,9 +43,15 @@ Validering: `msgcmp --use-fuzzy` godkänd mot aktuell POT; alla 4 927 källnyckl
 
 Validering: `msgcmp --use-fuzzy` godkänd mot aktuell POT; alla 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Strukturell jämförelse: inga avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar eller acceleratorer. Hunspell-SV `sv_SE` flaggade endast namn och portugisiska namnleder, dokumenterade i [undantagslistan](hunspell-undantag.md); inga vanliga svenska stavfel hittades. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
 
+## Granskad batch 881–960
+
+80 brasilianska, brittiska, brunäiska, bulgariska, burkinska, burundiska, kambodjanska och kamerunska ortnamn granskades mot POT-kommentarer och upstream `Locations.xml`. Fyra svenska måltexter korrigerades: `Sao Felix` → `São Félix` och `Tarauaca` → `Tarauacá` återställer accenter; `Ngaoundere` → `Ngaoundéré` och `Yaounde` → `Yaoundé` följer fransk ortstavning. Den brasilianska källformen `Piraçununga` är felstavad i upstream; det befintliga korrekta målet `Pirassununga` behölls, verifierat mot [Pirassunungas kommun](https://pirassununga.sp.gov.br/conheca-pirassununga) och [IBGE](https://www.ibge.gov.br/cidades-e-estados/sp/pirassununga.html). Övriga 76 svenska texter behölls. 56 rader hade exakta käll-/kontextträffar i TM, medan 24 saknade exakt träff och jämfördes manuellt med källan.
+
+Validering: `msgcmp --use-fuzzy` godkänd mot aktuell POT; alla 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Strukturell jämförelse: inga avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar eller acceleratorer. Hunspell-SV `sv_SE` flaggade endast egennamn och utländska namnleder enligt [undantagslistan](hunspell-undantag.md); inga vanliga svenska stavfel hittades. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
+
 ## Lägesrapport
 
-Katalogen är fortfarande under granskning. Raderna 1–880 har radgranskats; nästa batch fortsätter från rad 881. Den oförändrade tvetydiga källnyckeln `Armenia` måste lösas i upstream-källan för att båda användningarna ska få rätt måltext.
+Katalogen är fortfarande under granskning. Raderna 1–960 har radgranskats; nästa batch fortsätter från rad 961. Den oförändrade tvetydiga källnyckeln `Armenia` måste lösas i upstream-källan för att båda användningarna ska få rätt måltext.
 
 
 ## Granskad batch 081–160
@@ -74,7 +80,7 @@ Rättade namn och termer: `Palmer Station (Chile-tid)` → `Palmer-stationen (ch
 
 Namnen på Marquesasöarna, Sällskapsöarna, Gilbertöarna, Phoenixöarna och Linjeöarna kontrollerades mot [Utrikes namnbok, 12:e upplagan](https://www.government.se/contentassets/e9c19c4268894254bc5d7e9136065407/namnboken-12e-upplagan.pdf). Lord Howeön och Chathamöarna kontrollerades mot svenska världstidsnamn; Brasilianska delstatsnamn behöll sina accenter.
 
-Validering: `msgcmp --use-fuzzy` godkänd mot aktuell POT; 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar, 139 informationsnotiser i hela katalogen. Strukturell jämförelse gav 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade namn och ordled som listas i [undantagen](hunspell-undantag.md); inga vanliga stavfel hittades. TMX har 880 granskade GWeather-par och commit `4508a38a` finns på `swedish-tm/main`; batch 801–880 lade till 80 projektposter och uppdaterade sju generiska TM-mål. 63 rader hade exakta käll-/kontextträffar i tidigare TM; 17 saknade exakt träff. Gitleaks skannade TMX utan fynd.  `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
+Validering: `msgcmp --use-fuzzy` godkänd mot aktuell POT; 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar, 139 informationsnotiser i hela katalogen. Strukturell jämförelse gav 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade namn och ordled som listas i [undantagen](hunspell-undantag.md); inga vanliga stavfel hittades. TMX har 960 granskade GWeather-par och commit `a8d99ba5` finns på `swedish-tm/main`; batch 881–960 lade till 80 projektposter och uppdaterade fyra generiska TM-mål. 56 rader hade exakta käll-/kontextträffar i tidigare TM; 24 saknade exakt träff. Gitleaks skannade TMX (96,16 MB) utan fynd.  `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
 
 
 ### 321–400
