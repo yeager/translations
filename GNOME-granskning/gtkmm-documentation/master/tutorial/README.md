@@ -1,6 +1,6 @@
 # gtkmm-documentation — master/tutorial — svenska
 
-## Aktuell status 2026-12-04: granskning pågår
+## Aktuell status 2026-12-04: blockerad — extern juridisk granskning
 
 - GNOME-aktivitet: <https://l10n.gnome.org/vertimus/gtkmm-documentation/master/tutorial/sv/>.
 - Senaste sparade POT: 2 303 aktiva poster, skapad 2026-12-01 12:42 UTC, SHA-256 `b7fcf29a4e605434918e809bcfbec8167e7a1cb4db16f618cb1a5cb40a1844d6`. Källrevisionen är fortfarande `b89295e22598db8697d1aa22dd528a103d956c9b` (2026-06-30).
@@ -107,4 +107,4 @@
 - Batch 071 (2026-12-04): 50 aktuella POT-poster radgranskade; 35 svenska texter och 15 kod-/makro-/identifierarposter verifierade och lämnade oförändrade. Batchlint utan `--gtk`: 0 fel, 4 dokumenterade varningar för metavariabler och 8 informationsnotiser; egen kontroll av POT-nycklar, DocBook-taggar och radbrytningar: 0 avvikelser. Hunspell-SV flaggade 41 förekomster (26 unika), alla dokumenterade utan stavfel. GNOME-TM uppdaterad med 35 par; XML validerad, 292 909 enheter; Gitleaks utan fynd. Efter batchen: 2 190/2 303 poster granskade, 1 883 svenska måltexter, 307 tekniska poster tomma efter granskning och 113 återstår. Ingen fil skickad till GNOME. Se `batches/batch-071-README.md`.
 
 
-- Batch 072 (2026-12-04): 50 aktuella POT-poster radgranskade; 35 svenska texter och 15 typ-/kodposter verifierade och lämnade oförändrade. Batchlint utan `--gtk`: 0 fel/0 varningar och 1 informationsnotis; egen format-/platshållarkontroll 0 avvikelser. Hunspell-SV flaggade 40 förekomster (37 unika), alla dokumenterade utan stavfel. GNOME-TM uppdaterad med 32 nya par; 3 exakta befintliga par återanvändes; XML validerad, 292 941 enheter. Efter batchen: 2 240/2 303 poster granskade, 1 918 svenska måltexter, 322 tekniska poster tomma efter granskning och 63 återstår. GFDL-texten är ett arbetsutkast som kräver extern juridisk granskning före avslut/inskickning. Ingen fil skickad till GNOME. Se `batches/batch-072-README.md`.
+- Batch 072 (2026-12-04): 50 aktuella POT-poster radgranskade; 35 svenska texter och 15 typ-/kodposter verifierade och lämnade oförändrade. Batchlint utan `--gtk`: 0 fel/0 varningar och 1 informationsnotis; egen format-/platshållarkontroll 0 avvikelser. Hunspell-SV flaggade 40 förekomster (37 unika), alla dokumenterade utan stavfel. GNOME-TM uppdaterad med 32 nya par; 3 exakta befintliga par återanvändes; XML validerad, 292 941 enheter. Efter batchen: 2 240/2 303 poster granskade, 1 918 svenska måltexter, 322 tekniska poster tomma efter granskning och 63 återstår. GFDL-texten är ett arbetsutkast; modulen är blockerad eftersom återstående 63 poster är licensklausuler och kräver besked om engelskt original samt extern juridisk granskning. Ingen fil skickad till GNOME. Se `batches/batch-072-README.md`.
