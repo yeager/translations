@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-04 00:18 UTC; rapport uppdaterad 2026-12-04 19:21 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-04 00:18 UTC; rapport uppdaterad 2026-12-04 19:34 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-04.json) — 393 kompletta kataloger samt granskade rättelser i 45 pågående kataloger.
 
@@ -15,17 +15,17 @@ Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsr
 
 ## Granskningsstatistik
 
-Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 1 komplett(e) katalog(er), varav 0 insändningsbara just nu.
+Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 2 komplett(e) katalog(er), varav 0 insändningsbara just nu.
 
 - Kataloger med granskningspost: 517
 - Helt klara och inskickade: 160
-- Helt klara utan ändringar: 5
-- Granskade och klara i inskickningskö: 1
+- Helt klara utan ändringar: 4
+- Granskade och klara i inskickningskö: 2
 - Insändningsbara ur kön just nu: 0
 - Kataloger blockerade eller arkiverade: 65
-- Kataloger med ändringar i granskningsarkivet: 430
+- Kataloger med ändringar i granskningsarkivet: 431
 - Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: 269
-- Ändrade PO-poster i granskningsarkivet: 38,882
+- Ändrade PO-poster i granskningsarkivet: 38,884
 - Kataloger där lokal radgranskning återstår: 77
 - Strängar totalt: 229,671
 
@@ -196,7 +196,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Gränssnitt | Default (99% translated) | [xdg-desktop-portal-gnome](https://l10n.gnome.org/vertimus/xdg-desktop-portal-gnome/main/po/sv/) | main | 74 | 0 | 0 | Klar | X | 2 | Klar och inskickad (2026-11-28): Aktuell POT hämtad 2026-12-01: alla 74 strängar matchar; 0 fuzzy och 0 oöversatta. Två befintliga översättningar rättades i granskningen 2026-11-24. Aktivitetssidan visar att Daniel Nylander skickade filen 2026-11-28 med ”Granskad och klar” (åtgärd 1582251); sammanslagen PO 74/0/0 matchar granskningen. Ingen dubblett skickad. [original](xdg-desktop-portal-gnome/main/po/xdg-desktop-portal-gnome.main.sv.original.po), [granskad](xdg-desktop-portal-gnome/main/po/xdg-desktop-portal-gnome.main.sv.reviewed.po), [diff](xdg-desktop-portal-gnome/main/po/xdg-desktop-portal-gnome.main.sv.review.diff), [notering](xdg-desktop-portal-gnome/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [zenity](https://l10n.gnome.org/vertimus/zenity/master/po/sv/) | master | 203 | 0 | 0 | Klar | X | 63 | Klar och inskickad (2026-12-01): Radgranskad mot senaste POT 2026-12-01: 203/0/0. 63 PO-poster ändrade. Inskickad med kommentaren ‘Granskad och klar’ (åtgärd 1583126); senaste sammanslagna filen matchar den granskade PO-filen. [original](zenity/master/po/zenity.master.po.sv.original.po), [granskad](zenity/master/po/zenity.master.po.sv.reviewed.po), [diff](zenity/master/po/zenity.master.po.sv.review.diff), [notering](zenity/master/po/README.md) |
 
-## Helt klara men utan ändringar (5)
+## Helt klara men utan ändringar (4)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -204,13 +204,13 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Gränssnitt | Default (99% translated) | [gnome-user-share](https://l10n.gnome.org/vertimus/gnome-user-share/master/po/sv/) | master | 7 | 0 | 0 | Klar | X | 0 | Klar utan ändringar (2026-11-23): Aktuell POT och sammanslagen PO verifierade 2026-12-04: 7/0/0; POT-nycklar och samtliga svenska strängar matchar arkiverad granskad fil. Ingen textändring behövdes. Kommentar inskickad 2026-12-04 (åtgärd 1583775): ”Granskad och allt ser bra ut”. [original](gnome-user-share/master/po/gnome-user-share.master.sv.original.po), [granskad](gnome-user-share/master/po/gnome-user-share.master.sv.reviewed.po), [diff](gnome-user-share/master/po/gnome-user-share.master.sv.review.diff), [notering](gnome-user-share/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [gspell](https://l10n.gnome.org/vertimus/gspell/main/po/sv/) | main | 31 | 0 | 0 | Klar | X | 0 | Klar utan ändringar (2026-11-24): Aktuell POT och sammanslagen PO verifierade 2026-12-04: 31/0/0; POT-nycklar och samtliga svenska strängar matchar arkiverad granskad fil. Ingen textändring behövdes. Kommentar inskickad 2026-12-04 (åtgärd 1583776): ”Granskad och allt ser bra ut”. [original](gspell/main/po/gspell.main.po.sv.original.po), [granskad](gspell/main/po/gspell.main.po.sv.reviewed.po), [diff](gspell/main/po/gspell.main.po.sv.review.diff), [notering](gspell/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [gtk-mac-integration](https://l10n.gnome.org/vertimus/gtk-mac-integration/master/po/sv/) | master | 9 | 0 | 0 | Klar | X | 0 | Klar utan ändringar (2026-11-23): Aktuell POT och sammanslagen PO verifierade 2026-12-04: 9/0/0; POT-nycklar och samtliga svenska strängar matchar arkiverad granskad fil. Ingen textändring behövdes. Kommentar inskickad 2026-12-04 (åtgärd 1583777): ”Granskad och allt ser bra ut”. [original](gtk-mac-integration/master/po/gtk-mac-integration.master.sv.original.po), [granskad](gtk-mac-integration/master/po/gtk-mac-integration.master.sv.reviewed.po), [diff](gtk-mac-integration/master/po/gtk-mac-integration.master.sv.review.diff), [notering](gtk-mac-integration/master/po/README.md) |
-| Gränssnitt | Default (99% translated) | [nostalgia — Set historic GNOME wallpapers](https://l10n.gnome.org/vertimus/nostalgia/main/po/sv/) | main | 7 | 0 | 0 | Klar | X | 0 | Klar utan ändringar (2026-11-24): Aktuell POT och sammanslagen PO verifierade 2026-12-04: 7/0/0; POT-nycklar och samtliga svenska strängar matchar arkiverad granskad fil. Ingen ny granskning gjordes inom 14-dagarsgränsen. Redan uppladdad 2026-11-23 (åtgärd 1581491) med ”Granskad och allt ser bra ut”. [original](nostalgia/main/po/nostalgia.main.po.sv.original.po), [granskad](nostalgia/main/po/nostalgia.main.po.sv.reviewed.po), [diff](nostalgia/main/po/nostalgia.main.po.sv.review.diff), [notering](nostalgia/main/po/README.md) |
 
-## Granskade och klara — väntar på inskickning (1)
+## Granskade och klara — väntar på inskickning (2)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
 | Dokumentation | Default (71% translated) | [gnome-software](https://l10n.gnome.org/vertimus/gnome-software/gnome-51/help/sv/) | gnome-51 | 157 | 0 | 0 | Klar | X | 104 | Klar lokalt (2026-12-04): Alla 157 rader radgranskade mot senaste POT; 0 oöversatta och 0 fuzzy. 104 befintliga översättningar rättades. Validering: msgcmp, msgfmt, l10n-lint och formatkontroller utan fel. Inte inskickad enligt aktiv arbetsinstruktion. [original](gnome-software/gnome-51/help/gnome-software-help.gnome-51.sv.original.po), [granskad](gnome-software/gnome-51/help/gnome-software-help.gnome-51.sv.reviewed.po), [diff](gnome-software/gnome-51/help/gnome-software-help.gnome-51.sv.review.diff), [notering](gnome-software/gnome-51/help/README.md) |
+| Gränssnitt | Default (99% translated) | [nostalgia — Set historic GNOME wallpapers](https://l10n.gnome.org/vertimus/nostalgia/main/po/sv/) | main | 7 | 0 | 0 | Klar | X | 2 | Klar lokalt (2026-12-04): Alla 7 strängar radgranskade mot aktuell POT och källkod. 2 befintliga översättningar rättades; 0 oöversatta, 0 fuzzy. msgcmp, msgfmt, l10n-lint och Hunspell-SV validerade. Inte inskickad enligt aktiv arbetsinstruktion. [original](nostalgia/main/po/nostalgia.main.sv.original.po), [granskad](nostalgia/main/po/nostalgia.main.sv.reviewed.po), [diff](nostalgia/main/po/nostalgia.main.sv.review.diff), [notering](nostalgia/main/po/README.md) |
 
 ## Blockerade eller arkiverade (65)
 
