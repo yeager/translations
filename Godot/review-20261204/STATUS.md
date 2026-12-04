@@ -545,3 +545,7 @@ Added `TERMINOLOGY.md`, combining exact FOSS term-bank and Swedish-TM evidence w
 ## Documentation batch 021
 
 `documentation-batch-021.po` adds 6 strings on texture filtering/repeat modes and lossless, lossy, VRAM and Basis Universal compression. Mode names follow the existing Godot catalog and Swedish TM; shader identifiers and technical properties remain intact. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining flags are reviewed Godot/API terms), no three identical consecutive letters, and markup delimiters preserved. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified all 6 targets: 20,482/29,722 translated, 9,240 empty.
+
+## Documentation batch 022
+
+`documentation-batch-022.po` adds 27 strings for the image-compression comparison and memory-use tables. Mode names, status markers, table values, units and pixel dimensions were checked and preserved where fixed; missing numeric-only targets were set to the same value as their source. Validation: `l10n-lint --terminology` (no issues), `svlang skrivregler` (no findings), Hunspell-sv (`sv_SE`; remaining flags are codec names, units and Godot graphics terms), no three identical consecutive letters, and table markup preserved. A fresh complete PO was downloaded before merging and uploaded; a second whole-file download verified the targets: 20,509/29,722 translated, 9,213 empty.
