@@ -1121,3 +1121,10 @@ Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuz
 Uploaded 28 CheckBox, ClassDB and CodeEdit descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,425/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuzzy` pass with one informational boundary notice. Hunspell-sv found technical identifiers and compounds only; repeated-letter scan found no triple-letter sequences.
+
+
+## Class-reference batch 178
+
+Uploaded 28 CodeEdit folding, indentation, line editing and code-completion descriptions as a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,453/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: `svlang skrivregler` and focused `l10n-lint --language sv --skip-fuzzy` pass with one informational end-boundary notice. Hunspell-sv found technical identifiers and compounds only; repeated-letter scan found no triple-letter sequences.
