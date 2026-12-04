@@ -701,3 +701,9 @@ Validation: full catalog `msgfmt --check` passes with the same two default heade
 Uploaded 18 reviewed AStarGrid2D descriptions and verified each string in a fresh whole-file PO download. Live status is 13,591/24,695 translated, 2 fuzzy entries, and 72 failing checks (up from 71; exact Weblate check labels are not available through the REST unit endpoint).
 
 Validation: full catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings. Hunspell-sv was run after removing markup and code; remaining signals are the AStarGrid2D identifier and the established Godot term `array`. No Swedish prose has three identical letters in a row.
+
+## Class-reference batch 116
+
+Uploaded 9 empty audio-effect descriptions and verified them in the freshly downloaded complete PO. Other candidate strings had been filled in Weblate during work and were left intact. Live status is 13,600/24,695 translated, 2 fuzzy entries, and 72 failing checks.
+
+Validation: full-catalog `msgfmt --check` passes with the same two default header warnings; `l10n-lint --language sv --skip-fuzzy --terminology` reports no issues; `svlang skrivregler` reports no findings.
