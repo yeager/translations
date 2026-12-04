@@ -249,3 +249,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | bake static mesh | baka statiskt nät | Precompute CSG result into a static mesh resource. |
 | tangent (mesh) | tangent | Per-vertex direction used with normal maps. |
 | snapping (geometry) | snäppning | Alignment of points or geometry to a grid or constraint. |
+
+| equirectangular projection | ekvirektangulär projektion | Projection used to convert a cubemap to a flat sky map. |
+| cubemap template | cubemapmall | Image layout used to import a Cubemap resource. |
+| skybox | skybox | Cubemap-based environment surrounding a 3D scene. |
+| texture layer | texturlager | One of the six faces stored in a Cubemap. |
