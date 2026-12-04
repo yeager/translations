@@ -1037,3 +1037,10 @@ Validation: `l10n-lint --language sv --skip-fuzzy --terminology` reports no erro
 Uploaded 12 settings for the bone-twist disperser; verified them in a fresh whole-file PO. Live status is 14,141/24,695 translated, 2 fuzzy entries, and 72 failing checks.
 
 Validation: `l10n-lint --language sv --skip-fuzzy --terminology` and `svlang skrivregler` pass. Hunspell-sv (markup/API names removed) signals only reviewed skeleton terminology and boolean values.
+
+
+## Class-reference batch 166
+
+Uploaded 12 bool and skeleton-twist descriptions in a complete PO file, then verified every target in a fresh whole-file download. Live status is 14,151/24,695 translated, 2 fuzzy entries, and 72 failing checks. Added boolean and short-circuit terminology, and reviewed skeleton compounds.
+
+Validation: `svlang skrivregler` passes; Hunspell-sv (markup/API names removed) finds only reviewed compounds and API/operator terminology; repeated-letter scan finds no triple-letter sequences. `l10n-lint` reports a false URL warning for a BBCode hyperlink; the URL was compared directly and is intact. `msgfmt --check` passes with the two standard header-default warnings.

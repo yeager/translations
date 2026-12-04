@@ -119,3 +119,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | bone skin scaling | skalning för benskinning | Skinning scale applied to skeleton bones. |
 | twist (skeleton) | vridning | Rotation around a bone's longitudinal axis. |
 | twist interpolation | vridningsinterpolering | Smoothly distributes bone twist across parent bones. |
+| boolean / boolean value | boolesk / booleskt värde | Godot's built-in `bool` type and values. |
+| short-circuit evaluation | kortslutningsutvärdering | Logical evaluation skips conditions that cannot affect the result. |
+| bone pose | benpos | Current or rest transform of a skeleton bone; `benposen` in definite form. |
+| joint segment | ledsegment | Segment between skeleton joints; `ledsegmenten` in definite plural. |
+| rest pose | vilopos | Default pose of a skeleton bone; `viloposen` in definite form. |
