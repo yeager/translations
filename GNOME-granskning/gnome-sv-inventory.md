@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-03 02:35 UTC; rapport uppdaterad 2026-12-03 23:20 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-03 02:35 UTC; rapport uppdaterad 2026-12-04 00:06 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-03.json) — 393 kompletta kataloger samt granskade rättelser i 45 pågående kataloger.
 
@@ -15,16 +15,16 @@ Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsr
 
 ## Granskningsstatistik
 
-Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 0 komplett(e) katalog(er).
+Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 1 komplett(e) katalog(er).
 
 - Kataloger med granskningspost: 512
 - Helt klara och inskickade: 148
 - Helt klara utan ändringar: 0
-- Granskade och klara i inskickningskö: 0
-- Kataloger blockerade eller arkiverade: 71
-- Kataloger med ändringar i granskningsarkivet: 424
+- Granskade och klara i inskickningskö: 1
+- Kataloger blockerade eller arkiverade: 70
+- Kataloger med ändringar i granskningsarkivet: 425
 - Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: 275
-- Ändrade PO-poster i granskningsarkivet: 34,096
+- Ändrade PO-poster i granskningsarkivet: 34,165
 - Kataloger där lokal radgranskning återstår: 83
 - Strängar totalt: 229,568
 
@@ -188,12 +188,13 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
 
-## Granskade och klara — väntar på inskickning (0)
+## Granskade och klara — väntar på inskickning (1)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
+| Gränssnitt | Default (99% translated) | [gnome-text-editor](https://l10n.gnome.org/vertimus/gnome-text-editor/gnome-51/po/sv/) | gnome-51 | 288 | 0 | 0 | Klar | X | 69 | Klar lokalt (2026-12-04): Alla 288 poster radgranskade mot aktuell POT; 69 befintliga översättningar rättade. 0 nya, fuzzy eller oöversatta. msgcmp, msgfmt --check --check-format och egen formatkontroll godkända. l10n-lint: 0 fel, 1 dokumenterad identisk svensk pluralform; 12 informationsnotiser om korrekt flyttade ASCII-acceleratorer. Hunspell-SV: 31 unika träffar granskade och dokumenterade, inga stavfel. GNOME-TM uppdaterad med 283 unika källmålpar. Ingen uppladdning har gjorts. Aktivitetssidan visar parallell aktivitet på main och blockerar inskickning till gnome-51 tills grenvarningen försvinner. [original](gnome-text-editor/gnome-51/po/gnome-text-editor.gnome-51.sv.original.po), [granskad](gnome-text-editor/gnome-51/po/gnome-text-editor.gnome-51.sv.reviewed.po), [diff](gnome-text-editor/gnome-51/po/gnome-text-editor.gnome-51.sv.review.diff), [notering](gnome-text-editor/gnome-51/po/README.md) |
 
-## Blockerade eller arkiverade (71)
+## Blockerade eller arkiverade (70)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -239,7 +240,6 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Gränssnitt | Default (99% translated) | [gnome-schedule](https://l10n.gnome.org/module/gnome-schedule/) | master | 244 | 0 | 0 | Klar |  | — | Blockerad (2026-12-02): Damned Lies modulsidan kontrollerad 2026-12-02; den markerar modulen som arkiverad och anger uttryckligen: “This module has been archived. It is only kept for statistical purposes. Please don’t translate it any more.” Ingen ny granskning eller uppladdning görs. |
 | Gränssnitt | Default (99% translated) | [gnome-screenshot](https://l10n.gnome.org/module/gnome-screenshot/) | master | 62 | 0 | 0 | Klar |  | — | Blockerad (2026-12-02): Damned Lies modulsidan kontrollerad 2026-12-02; den markerar modulen som arkiverad och anger uttryckligen: “This module has been archived. It is only kept for statistical purposes. Please don’t translate it any more.” Ingen ny granskning eller uppladdning görs.  |
 | Dokumentation | Default (71% translated) | [gnome-taquin](https://l10n.gnome.org/vertimus/gnome-taquin/master/help/sv/) | master | 66 | 0 | 0 | Klar | X | 38 | Blockerad (2026-12-02): Alla 66 strängar radgranskade mot senaste POT (skapad 2026-12-01 11:51 UTC); 38 befintliga översättningar rättade. 0 nya, 0 fuzzy och 0 oöversatta. msgcmp, msgfmt, l10n-lint och egen formatkontroll godkända; Hunspell-SV-undantag dokumenterade. Uppladdning blockerad: Damned Lies API erbjuder endast ReserveForTranslation och WriteAComment för kontot; UploadTranslation saknas. Aktivitetssidan säger att uppladdning kräver medlemskap i den svenska gruppen. Live-API-kontroll 2026-12-02: Live-API 2026-12-02 visar 66/0/0, men UploadTranslation saknas (endast ReserveForTranslation och WriteAComment). [original](gnome-taquin/master/help/gnome-taquin-help.master.sv.original.po), [granskad](gnome-taquin/master/help/gnome-taquin-help.master.sv.reviewed.po), [diff](gnome-taquin/master/help/gnome-taquin-help.master.sv.review.diff), [notering](gnome-taquin/master/help/README.md) |
-| Gränssnitt | Default (99% translated) | [gnome-text-editor](https://l10n.gnome.org/vertimus/gnome-text-editor/gnome-51/po/sv/) | gnome-51 | 288 | 0 | 0 | Klar |  | — | Blockerad (2026-12-04): Aktuell API och aktivitetssida hämtade 2026-12-04. gnome-51/po har 288 översatta, 0 fuzzy och 0 oöversatta strängar; samtliga 288 återstår att radgranska. Damned Lies varnar fortfarande på katalogsidan för pågående aktivitet på grenen main och hänvisar till https://l10n.gnome.org/vertimus/4932/1332/112/. Granskning på gnome-51 avvaktar tills grenvarningen är borta. |
 | Gränssnitt | Default (99% translated) | [gnome-video-arcade](https://l10n.gnome.org/module/gnome-video-arcade/) | master | 224 | 0 | 0 | Klar |  | — | Blockerad (2026-12-02): Damned Lies modulsidan kontrollerad 2026-12-02; den markerar modulen som arkiverad och anger uttryckligen: “This module has been archived. It is only kept for statistical purposes. Please don’t translate it any more.” Ingen ny granskning eller uppladdning görs. |
 | Dokumentation | Default (71% translated) | [gnome-video-arcade](https://l10n.gnome.org/module/gnome-video-arcade/) | master | 129 | 0 | 0 | Klar |  | — | Blockerad (2026-12-02): Damned Lies modulsidan kontrollerad 2026-12-02; den markerar modulen som arkiverad och anger uttryckligen: “This module has been archived. It is only kept for statistical purposes. Please don’t translate it any more.” Ingen ny granskning eller uppladdning görs. |
 | Gränssnitt | Default (99% translated) | [goobox](https://l10n.gnome.org/module/goobox/) | master | 149 | 0 | 0 | Klar |  | — | Blockerad (2026-12-02): Damned Lies modulsidan kontrollerad 2026-12-02; den markerar modulen som arkiverad och anger uttryckligen: “This module has been archived. It is only kept for statistical purposes. Please don’t translate it any more.” Ingen ny granskning eller uppladdning görs. |
