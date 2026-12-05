@@ -2078,3 +2078,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv reviewe
 Translated 12 NavigationAgent2D/3D velocity, signal, and avoidance entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,458 translated, 6,235 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 445 — 2026-12-05
+
+Translated 12 NavigationAgent3D avoidance settings and NavigationLink2D/3D entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,470 translated, 6,223 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
