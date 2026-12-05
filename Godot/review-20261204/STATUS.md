@@ -2980,3 +2980,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 23,184 translated, 1,511 empty, 2 fuzzy.
 - `msgfmt --check` passes. Isolated-batch `l10n-lint` reports 0 errors; one informational boundary heuristic is expected for [TileData] at sentence start. Markup checked; no triple-identical Swedish letters found. svlang returned 9.9/10; Hunspell flags are engine terms and API identifiers.
+
+### Batch 606 — 2026-12-05
+- Added 20 reviewed Class Reference translations about TileData, TileMap runtime updates, and tile occlusion/navigation.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,204 translated, 1,491 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are tile and navigation identifiers reviewed in context.
