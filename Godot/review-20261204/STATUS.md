@@ -2725,3 +2725,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
 - Re-downloaded the complete PO for verification: 24,695 total, 21,712 translated, 2,981 empty, 2 fuzzy.
 - Checks: l10n-lint clean; `msgfmt --check` clean; protected markup, code samples, identifiers, numeric values and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed; a svlang punctuation alert was caused by markup tokenization (`[code]true[/code]`) and not Swedish punctuation.
+
+### Batch 561 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,762 translated, 2,931 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; protected markup, URLs, GDScript/CSV examples, identifiers, numeric values and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang's long-sentence notice referred to an unchanged CSV example row; Hunspell findings were manually reviewed, including example text in several languages and technical terms.
+- Added reviewed bitmap-font and font-hinting terms to `TERMINOLOGY.md`.

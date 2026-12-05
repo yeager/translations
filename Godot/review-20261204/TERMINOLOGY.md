@@ -284,3 +284,5 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | wireframe | trådram | Mesh rendering mode that displays edges instead of filled surfaces. |
 | overdraw | överritning | Repeated drawing of pixels that are later covered by other objects. |
 | debanding | avbandning | Reduces visible color banding in rendered gradients. |
+| bitmap font | bitmappat teckensnitt | Font whose glyph images are stored as bitmap data. |
+| font hinting | hintning för teckensnitt | Font rasterization adjustments that align glyph edges to the pixel grid. |
