@@ -3032,3 +3032,11 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,391 empty, 2 fuzzy.
 - `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, literal code preservation, and Swedish prose with `svlang` and `hunspell-sv`.
 - Remaining dictionary and language-tool flags were reviewed as technical terms, identifiers, compounds, or checker artifacts.
+
+
+## Batch 612 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,371 empty, 2 fuzzy.
+- `msgfmt --check` passed; `l10n-lint` found no errors (one duplicate `PackedScene` notice reflects preserved source code). Checked markup, exact code blocks, Swedish prose with `svlang` and `hunspell-sv`, and found no triple-letter sequences.
+- Added the preferred compound `rutidentifierare` to the Godot terminology list.
