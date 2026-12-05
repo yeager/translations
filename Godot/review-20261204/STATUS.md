@@ -1701,3 +1701,7 @@ Twelve GraphNode style and GridContainer/GridMap entries were translated locally
 ## Class-reference batch 366 — 2026-12-05
 
 Twelve GridMap octant, baked mesh/lightmap, and collision-debug strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. GridMap array terminology follows existing Godot translations. Current counts: 17,520 translated, 7,173 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes with initial PO header metadata warnings. Hunspell flags are API names, code tokens, and technical compounds. No triple-identical-letter Swedish words found in the batch.
+
+## Class-reference batch 367 — 2026-12-05
+
+Fourteen GridMap editor, 2D physics joint, and HashingContext strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Embedded code examples were preserved byte-for-byte; only surrounding prose was translated. Current counts: 17,534 translated, 7,159 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes with initial PO header metadata warnings. Hunspell flags are API names, code tokens, and technical compounds. No triple-identical-letter Swedish words found in the batch.
