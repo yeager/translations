@@ -2589,3 +2589,8 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
 - Re-downloaded the complete PO for verification: 24,695 total, 20,362 translated, 4,331 empty, 2 fuzzy.
 - Checks: `msgfmt --check` clean; markup tags matched; triple-identical-letter scan clean. l10n-lint reported one URL-preservation warning on the unchanged Blurbusters URL markup in the FPS setting (no errors); svlang and Hunspell outputs were reviewed for technical identifiers and terms.
+
+### Batch 534 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,412 translated, 4,281 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; markup tags matched; triple-identical-letter scan clean.
