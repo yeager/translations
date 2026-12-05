@@ -1,92 +1,87 @@
 # Evolution — gnome-51/po: granskning pågår
 
-- **Damned Lies:** [aktivitetssida](https://l10n.gnome.org/vertimus/evolution/gnome-51/po/sv/)
-- **Gren:** `gnome-51`; senaste POT hämtad 2026-12-05, SHA-256 `9056add6d7fa9cb8178fd3427986df35060d6323371e43401b5be093a3512812`.
-- **Källor:** Evolution 51 [GSettings-schema](../source-cache/mail-gschema.xml.in), SHA-256 `bdb802a0eb4aef54f2c762cf9224c726f3ee61bd23475b7384ec8f2f6fbac756`; batch 9:s elva insticksmoduls- och skalscheman finns i [källförteckningen](source-cache-batch-9-2026-12-05.json), batch 10:s källfiler finns [här](source-cache-batch-10-2026-12-05.json), batch 11:s sex källfiler finns [här](source-cache-batch-11-2026-12-05.json), batch 12:s sju källfiler finns [här](source-cache-batch-12-2026-12-05.json), och batch 13:s källfiler samt genererade UI-referenser finns [här](source-cache-batch-13-2026-12-05.json) och batch 14:s aktuella källfiler för rättelserna finns [här](source-cache-batch-14-2026-12-05.json) och batch 15:s kontaktkortskällor finns [här](source-cache-batch-15-2026-12-05.json) och batch 16:s adressbokskällor finns [här](source-cache-batch-16-2026-12-05.json). Källkoden visar att `File under` är kontaktens sorteringsnamn och att `Death` syftar på dödsdatum. Se även [GNOME-terminologin](../../../TERMINOLOGI.md). Svarsprefixet `Sv` för `Re` kontrollerades mot aktuell PO.
-- **Aktuell statistik:** 6 388 översatta, 0 fuzzy, 0 oöversatta i Damned Lies och senaste POT. Katalogen innehåller 6 388 aktiva poster.
-- **Radgranskning:** 1 359 av 6 388 granskade; 5 029 återstår. Batch 16 omfattar 80 nya rader: 35 rättade och 45 oförändrade. Totalt 829 befintliga PO-poster ändrade och 0 nya översättningar.
-- **Validering batch 16:** `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 52 varningar; inga nya varningar. Strukturkontrollen fann 0 avvikelser i 82 former; inga nordiska acceleratorer. Hunspell-SV (`sv_SE`): flaggningar för LDAP, LDAP-stöd och filnamnet `card.vcf` dokumenterades som rimliga undantag. `msgfmt --check` körs först när katalogen är färdiggranskad.
-- **TM:** 1 361 verifierade Evolution-enheter i aktuell delgranskning; batch 16 lade till 81 enheter och uppdaterade 30 tidigare granskade Evolution-enheter. TMX pushad till `yeager/swedish-tm` main (commit `4816bf70`, SHA-256 `5412dad1bea11a84e0e27c64062bf5e7daf9ba2bf94f0d59404d0390f7df4139`). XML validerad; Gitleaks gav 0 fynd. XML validerad; Gitleaks gav 0 fynd. TMX pushad till `yeager/swedish-tm` main (commit `ad1b0b96`, SHA-256 `616ccce324537f2dfd3fbf95b5ab0a75ab870d3a99f303835e623756e788b39e`). XML validerad; Gitleaks gav 0 fynd.
-- **Inskickning:** ingen. Katalogen är bara delvis granskad och skickas inte in. Livekontroll efter batch 15 visar 6 388/0/0, inga aktuella åtgärder och samtidig aktivitet på `master`; en ny åtgärd kräver inloggning och medlemskap i svenska teamet. [Aktivitetssnapshot](activity-after-batch-15-2026-12-05.json).
+- **Damned Lies:** [aktivitetssida](https://l10n.gnome.org/vertimus/evolution/gnome-51/po/sv/) · [aktivitet efter batch 20](activity-after-batch-20-2026-12-05.json).
+- **Gren:** `gnome-51`; aktuellt POT har 6 388 poster, SHA-256 `9056add6d7fa9cb8178fd3427986df35060d6323371e43401b5be093a3512812`.
+- **Upstream:** Grenens commit `8e57cd4fe3fe6a20bee513dc7d41058c6752a9a5`; Damned Lies visar 6 388 översatta, 0 fuzzy, 0 oöversatta. Ingen aktuell åtgärd; aktivitet finns också i `master` och upload kräver medlemskap i svenska teamet.
+- **Radgranskning:** 1 677/6 388 poster granskade; 4 711 återstår. 914 befintliga PO-poster rättade; 0 nya översättningar. `Last-Translator`: Daniel Nylander <gnome@danielnylander.se>.
+- **Batch 18:** 78 rader, 8 rättelser, 70 utan ändring; två redan granskade rader överhoppade.
+- **Batch 19:** 80 rader, 14 rättelser, 66 utan ändring.
+- **Batch 20:** 80 rader, 16 rättelser, 64 utan ändring.
+- **Validering:** l10n-lint 0 fel/52 befintliga varningar, inga nya varningskontexter. Strukturkontroller batch 18–20: 0 fel. Hunspell `sv_SE`: batch 19 hade 15 kontrollerade former och den dokumenterade sammansättningen `kalendervyn`; batch 20 kontrollerade 17 ändrade former utan okända ord. `msgfmt --check` avsiktligt uppskjutet till hela katalogen är granskad.
+- **TM:** [sv-gnome.tmx](https://github.com/yeager/swedish-tm/blob/main/sv-gnome.tmx) har 308 818 GNOME-enheter och 162 745 unika EN–SV-par; den här partiella Evolution-granskningen har 1 687 enheter och 1 669 unika granskade par. Alla granskade par verifierade, 0 saknas. [TM-commit](https://github.com/yeager/swedish-tm/commit/e4a62e0e06d023bce1b6ef5d183911cc645b2bbc); Gitleaks fann inga hemligheter.
+- **Inskickning:** ingen. Katalogen är inte färdiggranskad; inget skickas till GNOME under pågående granskning.
+- **Terminologi:** se [GNOME-terminologin](../../../TERMINOLOGI.md).
 
-## Batchar
+## Batchöversikt
 
-- Index 1200–1279: 80 nya rader granskade; 35 befintliga översättningar rättade och 45 oförändrade.
-- Index 1120–1199: 80 nya rader granskade; 19 befintliga översättningar rättade och 61 oförändrade.
-- Index 1040–1119: 79 nya rader granskade; 8 befintliga översättningar rättade, 71 oförändrade och 1 redan granskad rad överhoppad.
-- Index 960–1039: 73 nya rader granskade; 17 befintliga översättningar rättade, 56 oförändrade och 7 redan granskade rader överhoppade.
-- Index 880–959 plus File under-rader 1107 och 4833: 81 nya rader; 11 befintliga översättningar rättade.
-- File under-raderna 639, 640, 889, 1107 och 4833 harmoniserades till ”Sortera som”; kontaktfältet Death korrigerades till ”Dödsdatum”.
-- Index 800–879: 78 nya rader granskade; 42 befintliga översättningar rättade (två rader var redan granskade).
-- Index 720–799: 80 rader granskade; 53 befintliga översättningar rättade.
-- Index 640–719: 80 rader granskade; 63 befintliga översättningar rättade.
-- Index 560–639: 80 rader granskade; 67 befintliga översättningar rättade.
+| Batch | POT-index/omfång | Rader | Rättelser | Oförändrade | Överhoppade |
+|---|---|---:|---:|---:|---:|
+| Inledande partiell granskning | Index 270–6260 samt separata uppföljningar | 89 | 89 | 0 | 0 |
+| batch-1 | POT entries 0–79, excluding already logged rows | 80 | 63 | 17 | 0 |
+| batch-2 | POT entries 80–159 | 80 | 74 | 6 | 0 |
+| batch-3 | POT entries 160–239 | 80 | 52 | 28 | 0 |
+| batch-4 | POT entries 240–319, excluding previously reviewed entry 270 | 79 | 61 | 18 | 0 |
+| batch-5 | POT entries 320–399 | 80 | 66 | 14 | 0 |
+| batch-6 | POT entries 400–479 | 80 | 43 | 37 | 0 |
+| batch-7 | POT entries 480–559 | 80 | 66 | 14 | 0 |
+| batch-8 | POT entries 560–639 | 80 | 67 | 13 | 0 |
+| batch-9 | POT entries 640–719 | 80 | 63 | 17 | 0 |
+| batch-10 | POT entries 720–799 | 80 | 53 | 27 | 0 |
+| batch-11 | POT entries 800–879 | 78 | 42 | 36 | 0 |
+| batch-12 | POT entries 880–959 plus linked File under rows 1107 and 4833 | 81 | 11 | 70 | 0 |
+| batch-13 | POT entries 960–1039 | 73 | 17 | 56 | 7 |
+| batch-14 | POT entries 1040–1119 | 79 | 8 | 71 | 1 |
+| batch-15 | POT entries 1120–1199 | 80 | 19 | 61 | 0 |
+| batch-16 | POT entries 1200–1279 | 80 | 35 | 45 | 0 |
+| batch-17 | POT entries 1280–1359 | 80 | 47 | 33 | 0 |
+| batch-18 | POT entries 1440–1519 | 78 | 8 | 70 | 2 |
+| batch-19 | POT entries 1520–1599 | 80 | 14 | 66 | 0 |
+| batch-20 | POT entries 1600–1679 | 80 | 16 | 64 | 0 |
+## Batch 20-underlag
 
-- Index 0–79: 80 rader granskade.
-- Index 80–159: 80 rader granskade; två felaktiga ändringsmarkeringar rättades i manifestet efter jämförelse mot original.
-- Index 160–239: 80 rader granskade, 52 rättelser.
-- Index 240–319: 79 rader granskade (index 270 hade redan granskats), 61 rättelser; index 270 följdes upp separat med källbelägg för `~/Bilder`.
-- Index 320–399: 80 rader granskade, 66 rättelser.
-- Index 400–479: 80 rader granskade, 43 rättelser.
-- Index 480–559: 80 rader granskade, 66 rättelser.
+- [Batch 20-rapport och validering](validation-batch-20-2026-12-05.json)
+- [Batch 20 formatkontroll](structural-check-batch-20-2026-12-05.json)
+- [Batch 20 l10n-lint](l10n-lint-after-batch-20-2026-12-05.json)
+- [Batch 20 Hunspell-resultat](hunspell-summary-batch-20-2026-12-05.json)
+- [Batch 20 stavningsnotering](hunspell-notes-batch-20-2026-12-05.md)
+- [Batch 20 källmanifest](source-cache-batch-20-2026-12-05.json)
+- [Batch 20 POT-snapshot](pot-before-batch-20-2026-12-05.pot)
+- [Batch 20 Damned Lies före granskning](activity-before-batch-20-2026-12-05.json)
+- [Batch 20 Damned Lies efter granskning](activity-after-batch-20-2026-12-05.json)
+- [TM-uppdateringsrapport batch 20](tmx-update-batch-20-2026-12-05.json)
+- [TM Gitleaks-rapport batch 20](gitleaks-tmx-batch-20-2026-12-05.json)
 
-TM-översikt: 393 kompletta kataloger samt granskade rättelser i 48 pågående kataloger; 308 411 TM-enheter och 162 712 unika engelska–svenska par, inklusive uppdateringen från en parallell push till main. Se [TM-täckningsrapport](../../../GNOME-TM-coverage-2026-12-05.json).
+## Huvudfiler
 
-## Filer
-
-- [Originalfil](evolution.gnome-51.sv.original.po)
+- [Originalfil före granskning](evolution.gnome-51.sv.original.po)
 - [Granskad arbetsfil](evolution.gnome-51.sv.reviewed.po)
 - [Unified diff](evolution.gnome-51.sv.review.diff)
 - [Senaste POT](evolution.gnome-51.latest-2026-12-05.pot)
 - [Radmanifest](row-review-progress.json)
-- [Batch 5 validering](validation-batch-5-2026-12-05.json)
-- [Batch 6 validering](validation-batch-6-2026-12-05.json)
-- [Batch 7 validering](validation-batch-7-2026-12-05.json)
-- [Batch 7 formatkontroll](structural-check-batch-7-2026-12-05.json)
-- [Batch 7 Hunspell-underlag](hunspell-input-batch-7-2026-12-05.txt)
-- [Batch 7 Hunspell-flaggningar](hunspell-unknown-batch-7-2026-12-05.txt)
-- [Batch 7 stavningsnotering](hunspell-undantag-batch-7-2026-12-05.md)
-- [Batch 11 validering](validation-batch-11-2026-12-05.json)
-- [Batch 12 validering](validation-batch-12-2026-12-05.json)
-- [Batch 13 validering](validation-batch-13-2026-12-05.json)
-- [Batch 16 validering](validation-batch-16-2026-12-05.json)
-- [Batch 16 formatkontroll](structural-check-batch-16-2026-12-05.json)
-- [Batch 16 källmanifest](source-cache-batch-16-2026-12-05.json)
-- [Batch 16 Hunspell-underlag](hunspell-input-batch-16-2026-12-05.txt)
-- [Batch 16 Hunspell-flaggningar](hunspell-unknown-batch-16-2026-12-05.txt)
-- [Batch 16 Hunspell-resultat](hunspell-summary-batch-16-2026-12-05.json)
-- [Batch 16 l10n-lint](l10n-lint-after-batch-16-2026-12-05.json)
-- [Batch 15 validering](validation-batch-15-2026-12-05.json)
-- [Batch 15 formatkontroll](structural-check-batch-15-2026-12-05.json)
-- [Batch 15 källmanifest](source-cache-batch-15-2026-12-05.json)
-- [Batch 15 Hunspell-underlag](hunspell-input-batch-15-2026-12-05.txt)
-- [Batch 15 Hunspell-resultat](hunspell-summary-batch-15-2026-12-05.json)
-- [Batch 15 l10n-lint](l10n-lint-after-batch-15-2026-12-05.json)
-- [Batch 14 validering](validation-batch-14-2026-12-05.json)
-- [Batch 14 formatkontroll](structural-check-batch-14-2026-12-05.json)
-- [Batch 14 källmanifest](source-cache-batch-14-2026-12-05.json)
-- [Batch 14 Hunspell-underlag](hunspell-input-batch-14-2026-12-05.txt)
-- [Batch 14 Hunspell-resultat](hunspell-summary-batch-14-2026-12-05.json)
-- [Batch 14 l10n-lint](l10n-lint-after-batch-14-2026-12-05.json)
-- [Batch 13 formatkontroll](structural-check-batch-13-2026-12-05.json)
-- [Batch 13 källmanifest](source-cache-batch-13-2026-12-05.json)
-- [Batch 13 Hunspell-underlag](hunspell-input-batch-13-2026-12-05.txt)
-- [Batch 13 Hunspell-resultat](hunspell-summary-batch-13-2026-12-05.json)
-- [Batch 13 l10n-lint](l10n-lint-after-batch-13-2026-12-05.json)
-- [Batch 12 formatkontroll](structural-check-batch-12-2026-12-05.json)
-- [Batch 12 källmanifest](source-cache-batch-12-2026-12-05.json)
-- [Batch 12 Hunspell-underlag](hunspell-input-batch-12-2026-12-05.txt)
-- [Batch 12 Hunspell-flaggningar](hunspell-unique-batch-12-2026-12-05.txt)
-- [Batch 11 formatkontroll](structural-check-batch-11-2026-12-05.json)
-- [Batch 11 källmanifest](source-cache-batch-11-2026-12-05.json)
-- [Batch 11 Hunspell-underlag](hunspell-input-batch-11-2026-12-05.txt)
-- [Batch 11 Hunspell-flaggningar](hunspell-unique-batch-11-2026-12-05.txt)
-- [Batch 11 stavningsnotering](hunspell-notes-batch-11-2026-12-05.md)
-- [TM-synkrapport](tmx-update-report.json)
-- [TM Gitleaks batch 13](gitleaks-tmx-batch-13-2026-12-05.json)
-- [TM Gitleaks batch 16](gitleaks-tmx-batch-16-2026-12-05.json)
-- [TM Gitleaks batch 15](gitleaks-tmx-batch-15-2026-12-05.json)
-- [TM Gitleaks batch 14](gitleaks-tmx-batch-14-2026-12-05.json)
-- [Bildmapp: Pictures eller Bilder?](picture-folder-localization-research.md)
+- [Aktuell TM-synkrapport](tmx-update-report.json)
+- [GNOME TM-täckning](../../../GNOME-TM-coverage-2026-12-05.json)
+- [Terminologilista](../../../TERMINOLOGI.md)
 
-`Last-Translator`: Daniel Nylander <gnome@danielnylander.se>.
+## Batch 18–19-underlag
+
+- [Batch 18 rapport och kontroller](validation-batch-18-2026-12-05.json)
+- [Batch 18 formatkontroll](structural-check-batch-18-2026-12-05.json)
+- [Batch 18 l10n-lint](l10n-lint-after-batch-18-2026-12-05.json)
+- [Batch 18 Hunspell-resultat](hunspell-summary-batch-18-2026-12-05.json)
+- [Batch 18 källmanifest](source-cache-batch-18-2026-12-05.json)
+- [Batch 18 POT-snapshot](pot-before-batch-18-2026-12-05.pot)
+- [Batch 18 Damned Lies före granskare](activity-before-batch-18-2026-12-05.json)
+- [Batch 19 rapport och kontroller](validation-batch-19-2026-12-05.json)
+- [Batch 19 formatkontroll](structural-check-batch-19-2026-12-05.json)
+- [Batch 19 l10n-lint](l10n-lint-after-batch-19-2026-12-05.json)
+- [Batch 19 Hunspell-resultat](hunspell-summary-batch-19-2026-12-05.json)
+- [Batch 19 källmanifest](source-cache-batch-19-2026-12-05.json)
+- [Batch 19 POT-snapshot](pot-before-batch-19-2026-12-05.pot)
+- [Batch 19 Damned Lies före granskare](activity-before-batch-19-2026-12-05.json)
+- [Batch 19 Damned Lies efter granskning](activity-after-batch-19-2026-12-05.json)
+- [TM-uppdateringsrapport batch 18–19](tmx-update-batch-18-19-2026-12-05.json)
+- [TM Gitleaks-rapport batch 18–19](gitleaks-tmx-batch-18-19-2026-12-05.json)
+- [Stavningsundantag batch 18](hunspell-notes-batch-18-2026-12-05.md)
+- [Stavningsundantag batch 19](hunspell-notes-batch-19-2026-12-05.md)
+
+TMX commit: `e4a62e0e06d023bce1b6ef5d183911cc645b2bbc`.

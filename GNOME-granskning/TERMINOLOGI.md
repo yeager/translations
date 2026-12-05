@@ -1416,6 +1416,13 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | contact card (address book) | kontaktkort | Använd den tydliga termen i felmeddelanden om ett kontaktkort. |
 | Extended address field | adressrad 2 / tillägg | I kontaktlistans kolumnrubriker: Hemadress/Arbetsadress, tillägg. |
 | Home Fax | Fax (hem) | Kolumnrubrik för kontaktens hemfaxnummer. |
+| Work Address / Other Address field headings | Arbetsadress, … / Annan adress, … | In address-book columns, place the category first, then the field, for example `Arbetsadress, postnummer`. |
+| State/Province (contact address) | Delstat/län | Keep the order used by Evolution’s country/region labels. |
+| CSV or Tab (contact importer) | CSV-format eller tabbseparerat format | `.csv` and `.tab` remain literal filename extensions. |
+| Meeting (Evolution calendar object) | sammanträde | Existing GNOME TM term in Evolution calendar dialogs. |
+| Memo (Evolution calendar object) | Memo | Keep the application’s calendar object name; Swedish inflects it as `memot`. |
+| cancellation notice | avbokningsmeddelande | Existing Evolution calendar wording. |
+| deletion notice | meddelande om att … har tagits bort | Use the affected meeting, task or memo in context for a natural message. |
 | query (address-book search error) | sökning | I användarmeddelanden avser detta en kontaktsökning, inte en fråga. |
 | Miscellaneous (contact section) | Övriga uppgifter | Rubrik för kontaktuppgifter som inte hör till de övriga avsnitten. |
 | Death (contact date field) | Dödsdatum | Fältet innehåller kontaktens dödsdatum, inte ett allmänt tillstånd. |
@@ -1424,6 +1431,26 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | GEO Location (contact coordinate field) | Geografisk plats | Etikett för kontaktens geografiska koordinater. |
 | Position / Job Title (contact job fields) | Befattning | Kontaktens tjänsteroll eller befattning. |
 | Assistant (contact job field) | Assistent | VCard-fältet kan avse en assistent; ”sekreterare” är för snävt. |
+
+## Evolution — kalender: hjälpmedel och tider
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| Due (Evolution task timestamp) | Förfaller | Task summary timestamp indicating the deadline. |
+| Completed (Evolution task timestamp) | Slutfördes | Use for the date/time when a task was completed. |
+| Calendar Event (accessibility text) | kalenderevenemang | Use the established Evolution term evenemang. |
+| Calendar view event (accessibility description) | evenemang i kalendervyn | Natural description of an event object in the calendar view. |
+| Event recurrence (accessibility text) | Det upprepas. | Prefer a natural verb over a literal “has recurrences”. |
+| occurrence (one item in a recurring calendar event) | förekomst | In recurrence-scope dialogs, use *förekomst/förekomster* rather than the technical *instans/instanser*. |
+| appointment (calendar list count) | evenemang | This Evolution list counts calendar events, not only meetings; Swedish singular and plural are both *evenemang*. |
+| selected (calendar list count label) | antal markerade: %d | Keep the count grammatical whether one or several events are selected. |
+| Source (calendar/task/memo list column) | Källa | Names the calendar source; do not translate this column as *källkod*. |
+| Created (calendar list column) | Skapad | Concise heading for the creation date of a calendar item. |
+| purge calendar events | rensa bort evenemang | Use a verb phrase that says what happens to calendar items; do not translate as *tömma evenemang*. |
+| Grab Focus (accessibility action) | Ta fokus | Idiomatic action label. |
+| Jump button (accessibility label) | Visa fler evenemang | Describe the action exposed by the button. |
+| reminder before/after start or end | före start/efter start/före slutet/efter slutet | Concise Swedish timing labels for calendar reminders. |
+
 | Duplicate Contact Detected | En dubblettkontakt hittades | Dialogrubrik vid en kontakt med samma namn eller e-postadress. |
 | Conflicting Contact | Kontakt med motstridiga uppgifter | Rubrik för kontaktuppgifterna som orsakar en konflikt i sammanfogningsdialogen. |
 | Geo (contact field) | Koordinater | Fältet innehåller kontaktens latitud och longitud. |
