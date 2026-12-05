@@ -6,7 +6,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 |---|---|---|
 | Animation | animering | FOSS term bank canonical term; use `animation` only in identifiers and fixed UI names. |
 | asset (game/content asset) | tillgång | Use for game-content assets such as models, textures, and audio. Keep `resurs` for Godot `Resource` objects and resource files; translate the UI feature `Asset Store` as `Tillgångsbutik` where it names the editor tab. |
-| tile identifier(s) | rutidentifierare / rutidentifierare | Use `ruta` for a tile; avoid `rutt` (“route”) in compounds about tiles. |
+| tile identifier | rutidentifierare | Use `ruta` for a tile; avoid `rutt` (“route”) in compounds about tiles. |
 | Animation Player | animationsspelare | Established Godot prose term; class identifier remains `[AnimationPlayer]`. |
 | Animation track | animeringsspår | Preserve exact track names and code paths. |
 | blend space | blandningsrymd | Godot catalog usage; differs from the general FOSS term-bank suggestion `toningsrymd`. |
