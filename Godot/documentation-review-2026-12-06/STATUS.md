@@ -1,0 +1,8 @@
+# Godot documentation review — 2026-12-06
+
+## Batch 001
+
+- Downloaded the full Swedish Godot Documentation catalog, edited locally, and uploaded the full PO using the Weblate API.
+- Weblate accepted exactly 20 translations. A subsequent complete download verified an exact 20-entry delta: 29,722 total entries, 9,186 empty, 0 fuzzy.
+- `msgfmt --check` and `l10n-lint --terminology` passed. The capitalization rule reported no issues. Exact UI labels were checked against the fully translated Godot Properties catalog; two matching technical descriptions were reused from the Godot Class Reference TM.
+- Inline code values and reStructuredText reference targets were verified unchanged. `svlang` rated the reviewed text 10/10; Hunspell flags were reviewed as Godot terminology, product labels, or code. No Swedish triple-letter sequence.
