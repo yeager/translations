@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 07:40+0000\n"
+"PO-Revision-Date: 2026-12-05 07:42+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -116359,6 +116359,7 @@ msgstr "Standard-[StyleBox] för menyalternativet."
 #: doc/classes/MenuBar.xml
 msgid "Default [StyleBox] for the menu item (for right-to-left layouts)."
 msgstr ""
+"Standard-[StyleBox] för menyalternativet (för höger-till-vänster-layout)."
 
 #: doc/classes/MenuBar.xml
 msgid "[StyleBox] used when the menu item is being pressed."
@@ -116369,10 +116370,12 @@ msgid ""
 "[StyleBox] used when the menu item is being pressed (for right-to-left "
 "layouts)."
 msgstr ""
+"[StyleBox] som används när menyalternativet trycks ned (för höger-till-"
+"vänster-layout)."
 
 #: doc/classes/MenuButton.xml
 msgid "A button that brings up a [PopupMenu] when clicked."
-msgstr ""
+msgstr "En knapp som visar en [PopupMenu] när den klickas."
 
 #: doc/classes/MenuButton.xml
 msgid ""
@@ -116382,6 +116385,11 @@ msgid ""
 "See also [BaseButton] which contains common properties and methods "
 "associated with this node."
 msgstr ""
+"En knapp som visar en [PopupMenu] när den klickas. Skapa menyalternativ i "
+"[PopupMenu] med [code]get_popup().add_item(\"My Item Name\")[/code]. Du kan "
+"även skapa dem i inspektören i Godot-redigeraren.\n"
+"Se även [BaseButton], som innehåller gemensamma egenskaper och metoder för "
+"den här noden."
 
 #: doc/classes/MenuButton.xml doc/classes/OptionButton.xml
 msgid ""
@@ -116409,6 +116417,9 @@ msgid ""
 "[b]Note:[/b] [code]index[/code] is a value in the [code]0 .. item_count - 1[/"
 "code] range."
 msgstr ""
+"Typ av kryssruta för menyalternativet vid [code]index[/code].\n"
+"[b]Observera:[/b] [code]index[/code] är ett värde i intervallet [code]0 .. "
+"item_count - 1[/code]."
 
 #: doc/classes/MenuButton.xml
 msgid ""
@@ -116419,6 +116430,13 @@ msgid ""
 "if [code]checked[/code] is set to [code]true[/code], [member popup/"
 "item_{index}/indeterminate] will be set to [code]false[/code]."
 msgstr ""
+"Om [code]true[/code] är menyalternativet vid [code]index[/code] markerat.\n"
+"[b]Observera:[/b] [code]index[/code] är ett värde i intervallet [code]0 .. "
+"item_count - 1[/code].\n"
+"[b]Observera:[/b] Ett menyalternativ kan inte vara både markerat och i ett "
+"obestämt tillstånd. Om [code]checked[/code] anges som [code]true[/code] "
+"anges därför [member popup/item_{index}/indeterminate] som [code]false[/"
+"code]."
 
 #: doc/classes/MenuButton.xml doc/classes/OptionButton.xml
 #: doc/classes/PopupMenu.xml
@@ -116427,6 +116445,9 @@ msgid ""
 "[b]Note:[/b] [code]index[/code] is a value in the [code]0 .. item_count - 1[/"
 "code] range."
 msgstr ""
+"ID för menyalternativet vid [code]index[/code].\n"
+"[b]Observera:[/b] [code]index[/code] är ett värde i intervallet [code]0 .. "
+"item_count - 1[/code]."
 
 #: doc/classes/MenuButton.xml
 msgid ""
@@ -116438,6 +116459,14 @@ msgid ""
 "if [code]indeterminate[/code] is set to [code]true[/code], [member popup/"
 "item_{index}/checked] will be set to [code]false[/code]."
 msgstr ""
+"Om [code]true[/code] är menyalternativet vid [code]index[/code] i ett "
+"obestämt tillstånd.\n"
+"[b]Observera:[/b] [code]index[/code] är ett värde i intervallet [code]0 .. "
+"item_count - 1[/code].\n"
+"[b]Observera:[/b] Ett menyalternativ kan inte vara både markerat och i ett "
+"obestämt tillstånd. Om [code]indeterminate[/code] anges som [code]true[/"
+"code] anges därför [member popup/item_{index}/checked] som [code]false[/"
+"code]."
 
 #: doc/classes/MenuButton.xml doc/classes/OptionButton.xml
 #: doc/classes/PopupMenu.xml
@@ -116446,6 +116475,10 @@ msgid ""
 "[b]Note:[/b] [code]index[/code] is a value in the [code]0 .. item_count - 1[/"
 "code] range."
 msgstr ""
+"Om [code]true[/code] är menyalternativet vid [code]index[/code] en "
+"avdelare.\n"
+"[b]Observera:[/b] [code]index[/code] är ett värde i intervallet [code]0 .. "
+"item_count - 1[/code]."
 
 #: doc/classes/MenuButton.xml
 msgid ""
@@ -116453,6 +116486,9 @@ msgid ""
 "within the same parent which also has [member switch_on_hover] enabled, it "
 "will close the current [MenuButton] and open the other one."
 msgstr ""
+"Om [code]true[/code] och pekaren förs över en annan [MenuButton] i samma "
+"förälder, vilken också har [member switch_on_hover] aktiverat, stängs den "
+"aktuella [MenuButton] och den andra öppnas."
 
 #: doc/classes/MenuButton.xml
 msgid "Emitted when the [PopupMenu] of this MenuButton is about to show."
@@ -116472,6 +116508,12 @@ msgid ""
 "editing software commonly contain multiple materials. The maximum number of "
 "surfaces per mesh is [constant RenderingServer.MAX_MESH_SURFACES]."
 msgstr ""
+"Resursen [Mesh] är av typen [Resource] som innehåller geometri baserad på en "
+"vertex-array, uppdelad i [i]ytor[/i]. Varje yta har en separat array och ett "
+"material som används för att rita den. Det är i allmänhet bättre att ett "
+"mesh har flera ytor än en enda, eftersom objekt som skapats i 3D-"
+"redigeringsprogram ofta innehåller flera material. Det största antalet ytor "
+"per mesh är [constant RenderingServer.MAX_MESH_SURFACES]."
 
 #: doc/classes/Mesh.xml
 msgid ""
@@ -116653,6 +116695,8 @@ msgid ""
 "Returns the number of surfaces that the [Mesh] holds. This is equivalent to "
 "[method MeshInstance3D.get_surface_override_material_count]."
 msgstr ""
+"Returnerar antalet ytor i [Mesh]. Motsvarar [method "
+"MeshInstance3D.get_surface_override_material_count]."
 
 #: doc/classes/Mesh.xml
 msgid ""
