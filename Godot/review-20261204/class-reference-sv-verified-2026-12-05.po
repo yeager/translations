@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 04:57+0200\n"
+"POT-Creation-Date: 2026-12-05 05:02+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -101975,6 +101975,14 @@ msgid ""
 "use case of providing a base glTF fallback image when using a custom image "
 "format."
 msgstr ""
+"Det reservbildformatsnamn som visas för användaren. Används när glTF-filen "
+"exporteras, både vid skrivning till en fil och till en byte-matris.\n"
+"Egenskapen kan endast vara \"None\", \"PNG\" eller \"JPEG\" och används bara "
+"om [member image_format] inte är något av dessa värden. Om du behöver flera "
+"tilläggsformat för bilder kan du ange dem i en klass som utökar "
+"[GLTFDocumentExtension]. Den här egenskapen täcker endast fallet där en "
+"reservbild i ett grundformat behövs för glTF när ett anpassat bildformat "
+"används."
 
 #: modules/gltf/doc_classes/GLTFDocument.xml
 #, bbcode-text
@@ -101985,6 +101993,11 @@ msgid ""
 "multiple high quality images in a glTF file defeats the file size gains of "
 "using a more efficient image format."
 msgstr ""
+"Kvaliteten på reservbilden, om en sådan finns. För PNG-filer skalas bilden "
+"ned längs båda dimensionerna med den här faktorn. För JPEG-filer anger "
+"värdet komprimeringens kvalitetsnivå. Ett lågt värde rekommenderas eftersom "
+"flera högkvalitativa bilder i en glTF-fil motverkar filstorleksvinsten med "
+"ett effektivare bildformat."
 
 #: modules/gltf/doc_classes/GLTFDocument.xml
 #, bbcode-text
@@ -101998,6 +102011,13 @@ msgid ""
 "provide multiple options for the specific format to use, or even an option "
 "that uses multiple formats at once."
 msgstr ""
+"Det bildformatsnamn som visas för användaren vid export. Används när glTF-"
+"filen exporteras, både vid skrivning till en fil och till en byte-matris.\n"
+"Som standard stöder Godot följande alternativ: \"None\", \"PNG\", \"JPEG\", "
+"\"Lossless WebP\" och \"Lossy WebP\". Klasser som utökar "
+"[GLTFDocumentExtension] kan lägga till stöd för fler bildformat. En "
+"tilläggsklass kan ange flera alternativ för ett visst format eller ett "
+"alternativ som använder flera format samtidigt."
 
 #: modules/gltf/doc_classes/GLTFDocument.xml
 #, bbcode-text
@@ -102008,6 +102028,11 @@ msgid ""
 "highest quality. A lossy quality of [code]1.0[/code] is not the same as "
 "lossless."
 msgstr ""
+"Om [member image_format] är ett bildformat med kvalitetsförlust anger detta "
+"bildens kvalitet. Värdet ligger mellan [code]0.0[/code] och [code]1.0[/"
+"code], där [code]0.0[/code] ger lägst och [code]1.0[/code] högst kvalitet. "
+"Kvalitetsförlust med värdet [code]1.0[/code] är inte samma sak som "
+"förlustfri komprimering."
 
 #: modules/gltf/doc_classes/GLTFDocument.xml
 #, bbcode-text
@@ -102018,6 +102043,10 @@ msgid ""
 "the root node type and name can be overridden in the scene import settings "
 "tab."
 msgstr ""
+"Så här behandlas rotnoden vid export. Standardvärdet och det rekommenderade "
+"värdet är [constant ROOT_NODE_MODE_SINGLE_ROOT].\n"
+"[b]Obs:[/b] Vid import kan nodtypen och namnet för rotnoden åsidosättas på "
+"fliken för scenimportinställningar, oavsett hur glTF-filen exporterades."
 
 #: modules/gltf/doc_classes/GLTFDocument.xml
 #, bbcode-text
@@ -102031,6 +102060,14 @@ msgid ""
 "desirable if using the glTF file with custom shaders, but may not display "
 "correctly with Godot's built-in materials."
 msgstr ""
+"Så här hanteras texturkartor vid import. Standardvärdet och det "
+"rekommenderade värdet är [constant "
+"TEXTURE_MAP_MODE_REMAP_TO_STANDARD_MATERIAL]. Det mappar automatiskt glTF:s "
+"flexibla system för texturkartor till de mer specifika texturplatserna i "
+"Godots klass [StandardMaterial3D]. Alternativt kan [constant "
+"TEXTURE_MAP_MODE_DO_NOT_REMAP] användas för att bevara glTF-filens "
+"ursprungliga texturkartor. Det kan vara önskvärt med anpassade skuggare, men "
+"kartorna kanske inte visas korrekt med Godots inbyggda material."
 
 #: modules/gltf/doc_classes/GLTFDocument.xml
 #, bbcode-text
@@ -102040,6 +102077,10 @@ msgid ""
 "VISIBILITY_MODE_INCLUDE_REQUIRED], which uses the [code]KHR_node_visibility[/"
 "code] extension."
 msgstr ""
+"Så här hanteras noders synlighet vid export. Inställningen påverkar inget om "
+"alla noder är synliga. Standardvärdet och det rekommenderade värdet är "
+"[constant VISIBILITY_MODE_INCLUDE_REQUIRED], som använder tillägget "
+"[code]KHR_node_visibility[/code]."
 
 #: modules/gltf/doc_classes/GLTFDocument.xml
 #, bbcode-text
@@ -102050,6 +102091,10 @@ msgid ""
 "ROOT_NODE_MODE_KEEP_ROOT] if the implementation does not support "
 "[code]GODOT_single_root[/code]."
 msgstr ""
+"Behandlar scenens rotnod i Godot som glTF-filens rotnod och markerar den som "
+"enda rotnod med tillägget [code]GODOT_single_root[/code] för glTF. Om "
+"implementationen inte stöder [code]GODOT_single_root[/code] tolkas noden som "
+"med [constant ROOT_NODE_MODE_KEEP_ROOT]."
 
 #: modules/gltf/doc_classes/GLTFDocument.xml
 #, bbcode-text
@@ -102059,6 +102104,10 @@ msgid ""
 "importing into Godot. This uses only vanilla glTF features. This is "
 "equivalent to the behavior in Godot 4.1 and earlier."
 msgstr ""
+"Behandlar scenens rotnod i Godot som glTF-filens rotnod utan att markera den "
+"på något särskilt sätt. Vid import till Godot skapas en extra rotnod. Endast "
+"funktioner som ingår i glTF-standarden används. Detta motsvarar beteendet i "
+"Godot 4.1 och tidigare."
 
 #: modules/gltf/doc_classes/GLTFDocument.xml
 #, bbcode-text
@@ -102068,6 +102117,10 @@ msgid ""
 "features. This avoids an extra root node, but only the name of the Godot "
 "scene's root node will be preserved, as it will not be saved as a node."
 msgstr ""
+"Behandlar scenens rotnod i Godot som namnet på glTF-scenen och lägger till "
+"alla dess barn som rotnoder i glTF-filen. Endast funktioner som ingår i glTF-"
+"standarden används. Då behövs ingen extra rotnod, men endast namnet på "
+"scenens rotnod i Godot bevaras, eftersom noden inte sparas som en nod."
 
 #: modules/gltf/doc_classes/GLTFDocument.xml
 #, bbcode-text
@@ -102078,6 +102131,10 @@ msgid ""
 "not display correctly with Godot's built-in materials. This is equivalent to "
 "the behavior in Godot 4.6 and earlier."
 msgstr ""
+"Importerar glTF-filens texturkartor som de är, utan att försöka passa in dem "
+"i särskilda texturplatser för Godots inbyggda material. Det kan vara "
+"önskvärt med anpassade skuggare, men kartorna kanske inte visas korrekt med "
+"Godots inbyggda material. Detta motsvarar beteendet i Godot 4.6 och tidigare."
 
 #: modules/gltf/doc_classes/GLTFDocument.xml
 #, bbcode-text
@@ -102086,6 +102143,9 @@ msgid ""
 "texture slots based on Godot's [StandardMaterial3D] class. This is the "
 "default behavior."
 msgstr ""
+"Importerar glTF-filens texturkartor och mappar dem till de texturplatser som "
+"passar bäst utifrån Godots klass [StandardMaterial3D]. Detta är "
+"standardbeteendet."
 
 #: modules/gltf/doc_classes/GLTFDocument.xml
 #, bbcode-text
