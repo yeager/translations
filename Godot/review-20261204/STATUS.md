@@ -2829,3 +2829,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries were accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 22,684 translated, 2,011 empty, 2 fuzzy.
 - The isolated batch passes `msgfmt --check` on the full candidate and `l10n-lint` with 0 errors; one URL warning is a URL-label wording detection on a translated label, while the URL itself is retained. Code examples and markup were checked. Hunspell and svlang flags are technical terms/code and BBCode punctuation; no Swedish triple-identical letter sequence found.
+
+### Batch 581 — 2026-12-05
+- Added 20 reviewed Class Reference translations for String identifier validation, joining, comparisons, numeric formatting, and split/replace methods.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,704 translated, 1,991 empty, 2 fuzzy.
+- `msgfmt --check` passes. `l10n-lint` reports 0 errors; its sole warning is a URL-label heuristic for the translated Sørensen-Dice label. Code examples and markup are preserved. svlang punctuation signals stem from API markup/code formatting; Hunspell signals are technical vocabulary and identifiers. No triple-identical Swedish letters found.
