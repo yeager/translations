@@ -2324,3 +2324,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 Translated 12 Node3D scaling, orthonormalization, transform notifications, gizmo selection, visibility, coordinate conversion, and translation descriptions. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,950 translated, 5,743 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 486 — 2026-12-05
+
+Translated 12 Node3D gizmo, basis, position, rotation, transform, and inspector display descriptions. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,962 translated, 5,731 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
