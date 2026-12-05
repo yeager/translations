@@ -2060,3 +2060,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv reviewe
 Translated 12 NativeMenu capability/system menu and NavigationAgent2D entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,422 translated, 6,271 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 errors or warnings (two informational quotation boundary notices); svlang 10/10; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 442 — 2026-12-05
+
+Translated 12 NavigationAgent2D path, target, avoidance layer, and velocity entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,434 translated, 6,259 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
