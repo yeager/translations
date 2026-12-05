@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 06:45+0000\n"
+"PO-Revision-Date: 2026-12-05 06:46+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -110957,6 +110957,11 @@ msgid ""
 "returned. If the character is a part of a composite grapheme, the bounding "
 "rectangle of the whole grapheme is returned."
 msgstr ""
+"Returnerar den omslutande rektangeln för tecknet på positionen [param pos] i "
+"etikettens lokala koordinatsystem. Om tecknet inte visas eller [param pos] "
+"ligger utanför det giltiga intervallet returneras en tom [Rect2]. Om tecknet "
+"ingår i en sammansatt grafemgrupp returneras hela gruppens omslutande "
+"rektangel."
 
 #: doc/classes/Label.xml
 msgid "Returns the number of lines of text the Label has."
@@ -110978,6 +110983,9 @@ msgid ""
 "resize_font_to_fit] is enabled, this returns the automatically calculated "
 "font size. Otherwise, it returns the theme font size."
 msgstr ""
+"Returnerar den teckenstorlek som används vid rendering. När [member "
+"resize_font_to_fit] är aktiverat returneras den automatiskt beräknade "
+"teckenstorleken. Annars returneras temats teckenstorlek."
 
 #: doc/classes/Label.xml
 msgid ""
@@ -111005,6 +111013,13 @@ msgid ""
 "Control.custom_maximum_size] or as a result of a propagated maximum size "
 "from a parent Control with [member Control.propagate_maximum_size] enabled."
 msgstr ""
+"Om värdet inte är [constant TextServer.AUTOWRAP_OFF] radbryts texten inom "
+"nodens omslutande rektangel. Om nodens storlek ändras justeras dess höjd "
+"automatiskt så att all text visas.\n"
+"[b]Observera:[/b] Etiketter med automatisk radbrytning måste ha en anpassad "
+"maximal bredd för att fungera korrekt. Den kan anges via etikettens [member "
+"Control.custom_maximum_size] eller ärvas från en föräldra-[Control] med "
+"aktiverad [member Control.propagate_maximum_size]."
 
 #: doc/classes/Label.xml
 msgid ""
@@ -111017,7 +111032,7 @@ msgstr ""
 #: doc/classes/Label.xml doc/classes/LinkButton.xml doc/classes/TextLine.xml
 #: doc/classes/TextParagraph.xml
 msgid "Ellipsis character used for text clipping."
-msgstr ""
+msgstr "Ellipstecknet som används när text beskärs."
 
 #: doc/classes/Label.xml doc/classes/Label3D.xml doc/classes/RichTextLabel.xml
 #: doc/classes/TextMesh.xml
@@ -111025,11 +111040,13 @@ msgid ""
 "Controls the text's horizontal alignment. Supports left, center, right, and "
 "fill (also known as justify)."
 msgstr ""
+"Styr textens vågräta justering. Stöder vänster, centrerad, höger och utfylld "
+"(även kallad marginaljusterad)."
 
 #: doc/classes/Label.xml doc/classes/Label3D.xml doc/classes/RichTextLabel.xml
 #: doc/classes/TextMesh.xml doc/classes/TextParagraph.xml
 msgid "Line fill alignment rules."
-msgstr ""
+msgstr "Regler för justering av radfyllnad."
 
 #: doc/classes/Label.xml
 msgid ""
@@ -111044,6 +111061,7 @@ msgid ""
 "The number of the lines ignored and not displayed from the start of the "
 "[member text] value."
 msgstr ""
+"Antalet rader i början av värdet [member text] som utelämnas och inte visas."
 
 #: doc/classes/Label.xml
 msgid "Limits the lines of text the node shows on screen."
@@ -111055,6 +111073,9 @@ msgid ""
 "[member minimum_font_size] is greater than [member maximum_font_size], the "
 "minimum font size takes precedence."
 msgstr ""
+"Den största teckenstorleken som används när [member resize_font_to_fit] är "
+"aktiverat. Om [member minimum_font_size] är större än [member "
+"maximum_font_size] prioriteras den minsta teckenstorleken."
 
 #: doc/classes/Label.xml
 msgid ""
@@ -111063,12 +111084,19 @@ msgid ""
 "parent [Container]. If [member minimum_font_size] is greater than [member "
 "maximum_font_size], the minimum font size takes precedence."
 msgstr ""
+"Den minsta teckenstorleken som används när [member resize_font_to_fit] är "
+"aktiverat. Den avgör även den minsta lodräta storleken på etiketten [Label] "
+"och kan användas av en förälder-[Container]. Om [member minimum_font_size] "
+"är större än [member maximum_font_size] prioriteras den minsta "
+"teckenstorleken."
 
 #: doc/classes/Label.xml
 msgid ""
 "String used as a paragraph separator. Each paragraph is processed "
 "independently, in its own BiDi context."
 msgstr ""
+"Sträng som används som styckeavgränsare. Varje stycke bearbetas separat i "
+"sitt eget dubbelriktade kontextläge (BiDi)."
 
 #: doc/classes/Label.xml
 msgid ""
@@ -111077,6 +111105,10 @@ msgid ""
 "between [member minimum_font_size] and [member maximum_font_size] that "
 "doesn't cause the text to be truncated."
 msgstr ""
+"Om [code]true[/code] anpassas textens storlek automatiskt genom att den "
+"krymps eller förstoras så att den ryms i nodens omslutande rektangel. Den "
+"största teckenstorleken mellan [member minimum_font_size] och [member "
+"maximum_font_size] som inte klipper texten väljs."
 
 #: doc/classes/Label.xml doc/classes/Label3D.xml doc/classes/LineEdit.xml
 #: doc/classes/LinkButton.xml doc/classes/RichTextLabel.xml
@@ -111102,6 +111134,7 @@ msgstr "Texten som ska visas på skärmen."
 msgid ""
 "The clipping behavior when the text exceeds the node's bounding rectangle."
 msgstr ""
+"Beskärningsbeteendet när texten överskrider nodens omslutande rektangel."
 
 #: doc/classes/Label.xml doc/classes/Label3D.xml doc/classes/TextMesh.xml
 msgid "If [code]true[/code], all the text displays as UPPERCASE."
