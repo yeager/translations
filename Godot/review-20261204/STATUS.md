@@ -1536,3 +1536,4 @@ Batch 251: uploaded 28 reviewed macOS signing and sandbox strings; full-file dow
 Batch 252: uploaded 42 reviewed macOS notarization, permissions and visionOS strings; full-file download verified (15,841 translated, 8,854 empty, 2 fuzzy; 24,695 entries).
 Batch 253: uploaded 29 reviewed visionOS and Web export strings; full-file download verified (15,870 translated, 8,825 empty, 2 fuzzy; 24,695 entries).
 Batch 254: uploaded 31 reviewed Web and Windows export settings; full-file download verified (15,901 translated, 8,794 empty, 2 fuzzy; 24,695 entries).
+Batch 255: uploaded 15 reviewed export plugin and Android dependency strings; full-file download verified (15,916 translated, 8,779 empty, 2 fuzzy; 24,695 entries).

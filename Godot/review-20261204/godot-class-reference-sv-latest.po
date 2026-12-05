@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 01:27+0200\n"
+"POT-Creation-Date: 2026-12-05 01:29+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -73343,11 +73343,19 @@ msgid ""
 "Register a [EditorExportPlugin] by creating a new [EditorPlugin] and calling "
 "its [method EditorPlugin.add_export_plugin] method."
 msgstr ""
+"[EditorExportPlugin]-insticksprogram anropas automatiskt när användaren "
+"exporterar projektet. De kan ändra scener och resurser under exporten "
+"utifrån vilka [url=$DOCS_URL/tutorials/export/feature_tags.html]Feature "
+"Tags[/url] som har angetts. För varje insticksprogram anropas [method "
+"_export_begin] när exporten börjar och därefter [method _export_file] för "
+"varje exporterad fil.\n"
+"Registrera ett [EditorExportPlugin] genom att skapa ett [EditorPlugin] och "
+"anropa metoden [method EditorPlugin.add_export_plugin]."
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
 msgid "Export Android plugins"
-msgstr ""
+msgstr "Exportera Android-insticksprogram"
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
@@ -73357,6 +73365,11 @@ msgid ""
 "When enabled, [method _get_customization_configuration_hash] and [method "
 "_customize_resource] will be called and must be implemented."
 msgstr ""
+"Returnera [code]true[/code] om insticksprogrammet anpassar resurser utifrån "
+"plattformen och de funktioner som används.\n"
+"När alternativet är aktiverat anropas [method "
+"_get_customization_configuration_hash] och [method _customize_resource], som "
+"måste implementeras."
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
@@ -73368,6 +73381,13 @@ msgid ""
 "[b]Note:[/b] [method _customize_scene] will only be called for scenes that "
 "have been modified since the last export."
 msgstr ""
+"Returnera [code]true[/code] om insticksprogrammet anpassar scener utifrån "
+"plattformen och de funktioner som används.\n"
+"När alternativet är aktiverat anropas [method "
+"_get_customization_configuration_hash] och [method _customize_scene], som "
+"måste implementeras.\n"
+"[b]Obs:[/b] [method _customize_scene] anropas bara för scener som har "
+"ändrats sedan den senaste exporten."
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
@@ -73390,6 +73410,22 @@ msgid ""
 "- [CompressedTexture2DArray]\n"
 "- [CompressedTexture3D]"
 msgstr ""
+"Anpassar en resurs. Om du ändrar den returnerar du samma eller en ny resurs. "
+"Annars returnerar du [code]null[/code]. När en ny resurs returneras ersätts "
+"[param resource] med en kopia av den nya resursen.\n"
+"Argumentet [param path] används bara när en faktisk fil anpassas. I annat "
+"fall ingår resursen i en annan resurs och sökvägen är tom.\n"
+"Metoden måste implementeras om [method _begin_customize_resources] "
+"returnerar [code]true[/code].\n"
+"[b]Obs:[/b] Om du anpassar någon av följande typer och returnerar en annan "
+"resurs får den nya resursen inte hoppas över med [method skip] i [method "
+"_export_file]:\n"
+"- [AtlasTexture]\n"
+"- [CompressedCubemap]\n"
+"- [CompressedCubemapArray]\n"
+"- [CompressedTexture2D]\n"
+"- [CompressedTexture2DArray]\n"
+"- [CompressedTexture3D]"
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
@@ -73402,6 +73438,13 @@ msgid ""
 "[b]Note:[/b] To change a variable in your scene, use the [code]@export[/"
 "code] annotation when declaring it."
 msgstr ""
+"Anpassar en scen. Om du ändrar den returnerar du samma eller en ny scen. "
+"Annars returnerar du [code]null[/code]. Om en ny scen returneras ansvarar du "
+"för att frigöra den gamla.\n"
+"Metoden måste implementeras om [method _begin_customize_scenes] returnerar "
+"[code]true[/code].\n"
+"[b]Obs:[/b] Om du vill ändra en variabel i scenen använder du annoteringen "
+"[code]@export[/code] när du deklarerar den."
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
@@ -73419,6 +73462,8 @@ msgid ""
 "This is called after Xcode project generation, but before it is built.\n"
 "[b]Note:[/b] Only supported on iOS and visionOS."
 msgstr ""
+"Anropas efter att Xcode-projektet har genererats, men innan det byggs.\n"
+"[b]Obs:[/b] Stöds bara på iOS och visionOS."
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
@@ -73457,6 +73502,12 @@ msgid ""
 "Calling [method skip] inside this callback will make the file not included "
 "in the export."
 msgstr ""
+"Virtuell metod som användaren kan åsidosätta. Anropas för varje exporterad "
+"fil före [method _customize_resource] och [method _customize_scene]. "
+"Argumenten identifierar filen. [param path] är filens sökväg, [param type] "
+"är [Resource] som filen motsvarar (till exempel [PackedScene]) och [param "
+"features] är listan över funktioner för exporten.\n"
+"Om [method skip] anropas i återanropet tas filen inte med i exporten."
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
@@ -73471,6 +73522,15 @@ msgid ""
 "[b]Note:[/b] Only supported on Android and requires [member "
 "EditorExportPlatformAndroid.gradle_build/use_gradle_build] to be enabled."
 msgstr ""
+"Virtuell metod som användaren kan åsidosätta. Hämtar Android-beroenden som "
+"tillhandahålls av det här insticksprogrammet. Varje Android-beroende ska ha "
+"formatet för en binär fjärrberoendereferens för Android: "
+"[code]org.godot.example:my-plugin:0.0.0[/code].\n"
+"Mer information finns i [url=https://developer.android.com/build/"
+"dependencies?agpversion=4.1#dependency-types]Android documentation on "
+"dependencies[/url].\n"
+"[b]Obs:[/b] Stöds bara på Android och kräver att [member "
+"EditorExportPlatformAndroid.gradle_build/use_gradle_build] är aktiverat."
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
@@ -73486,6 +73546,15 @@ msgid ""
 "[b]Note:[/b] Only supported on Android and requires [member "
 "EditorExportPlatformAndroid.gradle_build/use_gradle_build] to be enabled."
 msgstr ""
+"Virtuell metod som användaren kan åsidosätta. Hämtar URL:er till Maven-"
+"databaser för de Android-beroenden som insticksprogrammet tillhandahåller.\n"
+"Mer information finns i [url=https://docs.gradle.org/current/userguide/"
+"dependency_management.html#sec:maven_repo]Gradle documentation on dependency "
+"management[/url].\n"
+"[b]Obs:[/b] Googles Maven-databas och Maven Central ingår redan som "
+"standard.\n"
+"[b]Obs:[/b] Stöds bara på Android och kräver att [member "
+"EditorExportPlatformAndroid.gradle_build/use_gradle_build] är aktiverat."
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
@@ -73502,6 +73571,16 @@ msgid ""
 "[b]Note:[/b] Only supported on Android and requires [member "
 "EditorExportPlatformAndroid.gradle_build/use_gradle_build] to be enabled."
 msgstr ""
+"Virtuell metod som användaren kan åsidosätta. Hämtar lokala sökvägar till "
+"Android-biblioteksarkiv (AAR-filer) som insticksprogrammet tillhandahåller.\n"
+"[b]Obs:[/b] Relativa sökvägar [b]måste[/b] vara relativa till Godots katalog "
+"[code]res://addons/[/code]. En AAR-fil i [code]res://addons/"
+"hello_world_plugin/HelloWorld.release.aar[/code] kan till exempel returneras "
+"med den absoluta sökvägen [code]res://addons/hello_world_plugin/"
+"HelloWorld.release.aar[/code] eller den relativa sökvägen "
+"[code]hello_world_plugin/HelloWorld.release.aar[/code].\n"
+"[b]Obs:[/b] Stöds bara på Android och kräver att [member "
+"EditorExportPlatformAndroid.gradle_build/use_gradle_build] är aktiverat."
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
@@ -73512,6 +73591,10 @@ msgid ""
 "[b]Note:[/b] Only supported on Android and requires [member "
 "EditorExportPlatformAndroid.gradle_build/use_gradle_build] to be enabled."
 msgstr ""
+"Virtuell metod som användaren kan åsidosätta. Uppdaterar elementet "
+"[code]activity[/code] i det genererade Android-manifestet vid export.\n"
+"[b]Obs:[/b] Stöds bara på Android och kräver att [member "
+"EditorExportPlatformAndroid.gradle_build/use_gradle_build] är aktiverat."
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
@@ -73522,6 +73605,10 @@ msgid ""
 "[b]Note:[/b] Only supported on Android and requires [member "
 "EditorExportPlatformAndroid.gradle_build/use_gradle_build] to be enabled."
 msgstr ""
+"Virtuell metod som användaren kan åsidosätta. Uppdaterar elementet "
+"[code]application[/code] i det genererade Android-manifestet vid export.\n"
+"[b]Obs:[/b] Stöds bara på Android och kräver att [member "
+"EditorExportPlatformAndroid.gradle_build/use_gradle_build] är aktiverat."
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
@@ -73532,6 +73619,10 @@ msgid ""
 "[b]Note:[/b] Only supported on Android and requires [member "
 "EditorExportPlatformAndroid.gradle_build/use_gradle_build] to be enabled."
 msgstr ""
+"Virtuell metod som användaren kan åsidosätta. Uppdaterar elementet "
+"[code]manifest[/code] i det genererade Android-manifestet vid export.\n"
+"[b]Obs:[/b] Stöds bara på Android och kräver att [member "
+"EditorExportPlatformAndroid.gradle_build/use_gradle_build] är aktiverat."
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
@@ -73545,6 +73636,14 @@ msgid ""
 "not be called when the [EditorExportPlugin] script is modified unless this "
 "hash changes too."
 msgstr ""
+"Returnerar en hash baserad på den angivna konfigurationen (för både scener "
+"och resurser). Det gör att olika exportkonfigurationer får separata "
+"cacheminnen.\n"
+"Metoden måste implementeras om [method _begin_customize_resources] "
+"returnerar [code]true[/code].\n"
+"[b]Obs:[/b] [method _customize_resource] och [method _customize_scene] "
+"anropas inte när skriptet för [EditorExportPlugin] ändras, såvida inte även "
+"den här hashen ändras."
 
 #: doc/classes/EditorExportPlugin.xml
 #, bbcode-text
