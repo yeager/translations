@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:45+0200\n"
+"POT-Creation-Date: 2026-12-05 05:48+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -105505,6 +105505,8 @@ msgid ""
 "A spheroid-shaped attractor that influences particles from [GPUParticles3D] "
 "nodes."
 msgstr ""
+"En sfäroidformad attraktor som påverkar partiklar från noder av typen "
+"[GPUParticles3D]."
 
 #: doc/classes/GPUParticlesAttractorSphere3D.xml
 #, bbcode-text
@@ -105518,6 +105520,14 @@ msgid ""
 "[b]Note:[/b] Particle attractors only affect [GPUParticles3D], not "
 "[CPUParticles3D]."
 msgstr ""
+"En sfäroidformad attraktor som påverkar partiklar från noder av typen "
+"[GPUParticles3D]. Den kan användas för att dra partiklar mot sitt ursprung "
+"eller stöta bort dem från det.\n"
+"Partikelattraktorer verkar i realtid och kan flyttas, roteras och skalas "
+"under spelets gång. Till skillnad från kollisionsformer stöds även "
+"olikformig skalning av attraktorer.\n"
+"[b]Observera:[/b] Partikelattraktorer påverkar endast [GPUParticles3D], inte "
+"[CPUParticles3D]."
 
 #: doc/classes/GPUParticlesAttractorSphere3D.xml
 #, bbcode-text
@@ -105536,6 +105546,8 @@ msgid ""
 "A box-shaped attractor with varying directions and strengths defined in it "
 "that influences particles from [GPUParticles3D] nodes."
 msgstr ""
+"En lådformad attraktor med varierande riktning och styrka som påverkar "
+"partiklar från noder av typen [GPUParticles3D]."
 
 #: doc/classes/GPUParticlesAttractorVectorField3D.xml
 #, bbcode-text
@@ -105553,6 +105565,19 @@ msgid ""
 "[b]Note:[/b] Particle attractors only affect [GPUParticles3D], not "
 "[CPUParticles3D]."
 msgstr ""
+"En lådformad attraktor med varierande riktningar och styrkor som påverkar "
+"partiklar från noder av typen [GPUParticles3D].\n"
+"Till skillnad från [GPUParticlesAttractorBox3D] använder "
+"[GPUParticlesAttractorVectorField3D] en [member texture] för att påverka "
+"attraktionsstyrkan i lådan. Det gör det möjligt att skapa komplexa "
+"attraktionseffekter där partiklar rör sig i olika riktningar beroende på var "
+"de befinner sig. Detta kan vara användbart för vädereffekter som "
+"sandstormar.\n"
+"Partikelattraktorer verkar i realtid och kan flyttas, roteras och skalas "
+"under spelets gång. Till skillnad från kollisionsformer stöds även "
+"olikformig skalning av attraktorer.\n"
+"[b]Observera:[/b] Partikelattraktorer påverkar endast [GPUParticles3D], inte "
+"[CPUParticles3D]."
 
 #: doc/classes/GPUParticlesAttractorVectorField3D.xml
 #, bbcode-text
@@ -105582,6 +105607,8 @@ msgid ""
 "Abstract base class for 3D particle collision shapes affecting "
 "[GPUParticles3D] nodes."
 msgstr ""
+"Abstrakt basklass för 3D-partikelkollisionsformer som påverkar noder av "
+"typen [GPUParticles3D]."
 
 #: doc/classes/GPUParticlesCollision3D.xml
 #, bbcode-text
@@ -105603,6 +105630,22 @@ msgid ""
 "by setting [member GPUParticles3D.fixed_fps] to [code]0[/code] or a value "
 "that matches or exceeds the target framerate."
 msgstr ""
+"Partikelkollisionsformer kan användas för att få partiklar att stanna eller "
+"studsa mot dem.\n"
+"Partikelkollisionsformer verkar i realtid och kan flyttas, roteras och "
+"skalas under spelets gång. Till skillnad från attraktorer stöds [i]inte[/i] "
+"olikformig skalning av kollisionsformer.\n"
+"Partikelkollisionsformer kan tillfälligt inaktiveras genom att döljas.\n"
+"[b]Observera:[/b] För att kollisioner ska fungera måste [member "
+"ParticleProcessMaterial.collision_mode] i processmaterialet för "
+"[GPUParticles3D] vara [constant ParticleProcessMaterial.COLLISION_RIGID] "
+"eller [constant ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT].\n"
+"[b]Observera:[/b] Partikelkollisioner påverkar endast [GPUParticles3D], inte "
+"[CPUParticles3D].\n"
+"[b]Observera:[/b] Partiklar som stöts undan av en kolliderare som flyttas "
+"interpoleras inte, vilket kan ge synligt hackande. Det kan motverkas genom "
+"att sätta [member GPUParticles3D.fixed_fps] till [code]0[/code] eller till "
+"ett värde som motsvarar eller överstiger önskad bildfrekvens."
 
 #: doc/classes/GPUParticlesCollision3D.xml
 #, bbcode-text
@@ -105622,12 +105665,26 @@ msgid ""
 "setting [member ParticleProcessMaterial.collision_mode] on the "
 "[GPUParticles3D] node."
 msgstr ""
+"Partiklarnas renderingslager ([member VisualInstance3D.layers]) som påverkas "
+"av kollisionsformen. Som standard påverkas alla partiklar vars [member "
+"ParticleProcessMaterial.collision_mode] är inställt på [constant "
+"ParticleProcessMaterial.COLLISION_RIGID] eller [constant "
+"ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT] av kollisionsformen.\n"
+"När du har konfigurerat partikelnoderna kan du avmarkera specifika lager för "
+"att hindra kolliderare från att påverka vissa partiklar. Du kan till exempel "
+"göra detta om en kolliderare används i en besvärjelseeffekt, men inte ska "
+"påverka orelaterade väderpartiklar på samma plats.\n"
+"Partikelkollisioner kan också inaktiveras per processmaterial genom att "
+"ändra [member ParticleProcessMaterial.collision_mode] på noden "
+"[GPUParticles3D]."
 
 #: doc/classes/GPUParticlesCollisionBox3D.xml
 #, bbcode-text
 msgid ""
 "A box-shaped 3D particle collision shape affecting [GPUParticles3D] nodes."
 msgstr ""
+"En lådformad 3D-partikelkollisionsform som påverkar noder av typen "
+"[GPUParticles3D]."
 
 #: doc/classes/GPUParticlesCollisionBox3D.xml
 #, bbcode-text
@@ -105643,6 +105700,17 @@ msgid ""
 "[b]Note:[/b] Particle collision only affects [GPUParticles3D], not "
 "[CPUParticles3D]."
 msgstr ""
+"En lådformad 3D-partikelkollisionsform som påverkar noder av typen "
+"[GPUParticles3D].\n"
+"Partikelkollisionsformer verkar i realtid och kan flyttas, roteras och "
+"skalas under spelets gång. Till skillnad från attraktorer stöds [i]inte[/i] "
+"olikformig skalning av kollisionsformer.\n"
+"[b]Observera:[/b] För att kollisioner ska fungera måste [member "
+"ParticleProcessMaterial.collision_mode] i processmaterialet för "
+"[GPUParticles3D] vara [constant ParticleProcessMaterial.COLLISION_RIGID] "
+"eller [constant ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT].\n"
+"[b]Observera:[/b] Partikelkollisioner påverkar endast [GPUParticles3D], inte "
+"[CPUParticles3D]."
 
 #: doc/classes/GPUParticlesCollisionBox3D.xml
 #, bbcode-text
@@ -105655,6 +105723,8 @@ msgid ""
 "A real-time heightmap-shaped 3D particle collision shape affecting "
 "[GPUParticles3D] nodes."
 msgstr ""
+"En formad som en höjdkarta 3D-partikelkollisionsform som påverkar noder av "
+"typen [GPUParticles3D] och uppdateras i realtid."
 
 #: doc/classes/GPUParticlesCollisionHeightField3D.xml
 #, bbcode-text
@@ -105677,6 +105747,22 @@ msgid ""
 "[b]Note:[/b] Particle collision only affects [GPUParticles3D], not "
 "[CPUParticles3D]."
 msgstr ""
+"En formad som en höjdkarta 3D-partikelkollisionsform som påverkar noder av "
+"typen [GPUParticles3D] och uppdateras i realtid.\n"
+"Höjdkartor gör det möjligt att effektivt representera kollisioner för "
+"konvexa och konkava objekt med ett enda ”golv”, till exempel terräng. "
+"Lösningen är mindre flexibel än [GPUParticlesCollisionSDF3D], men kräver "
+"ingen bakningssteg.\n"
+"[GPUParticlesCollisionHeightField3D] kan också genereras om i realtid när "
+"noden eller kameran flyttas, eller till och med kontinuerligt. Därför passar "
+"klassen bra för vädereffekter som regn och snö samt spel med geometri som "
+"ändras ofta. Klassen har dock en begränsning: höjdkartor kan inte "
+"representera överhäng, exempelvis inomhusmiljöer eller grottor.\n"
+"[b]Observera:[/b] För att kollisioner ska fungera måste [member "
+"ParticleProcessMaterial.collision_mode] i processmaterialet för "
+"[GPUParticles3D] vara [code]true[/code].\n"
+"[b]Observera:[/b] Partikelkollisioner påverkar endast [GPUParticles3D], inte "
+"[CPUParticles3D]."
 
 #: doc/classes/GPUParticlesCollisionHeightField3D.xml
 #, bbcode-text
@@ -105685,6 +105771,9 @@ msgid ""
 "heightfield_mask] is enabled, given a [param layer_number] between [code]1[/"
 "code] and [code]20[/code], inclusive."
 msgstr ""
+"Returnerar [code]true[/code] om det angivna lagret i [member "
+"heightfield_mask] är aktiverat, givet ett [param layer_number] mellan "
+"[code]1[/code] och [code]20[/code], inklusive gränsvärdena."
 
 #: doc/classes/GPUParticlesCollisionHeightField3D.xml
 #, bbcode-text

@@ -1641,3 +1641,7 @@ Twelve 3D particle-system strings were translated locally from the complete curr
 ## Class-reference batch 351 — 2026-12-05
 
 Twelve particle billboard/alignment and 3D-attractor strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Existing Godot terminology for `attraktor` was followed. Current counts: 17,340 translated, 7,353 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes with initial PO header metadata warnings. Hunspell flags are technical terms/API names; no triple-identical-letter Swedish words found in the batch.
+
+## Class-reference batch 352 — 2026-12-05
+
+Twelve particle-attractor and collision-shape entries were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Current counts: 17,352 translated, 7,341 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes with initial PO header metadata warnings. Hunspell flags are API names and Godot-specific terms. No triple-identical-letter Swedish words found in the batch.
