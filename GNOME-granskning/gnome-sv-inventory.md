@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-05 00:03 UTC; rapport uppdaterad 2026-12-05 02:43 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-05 00:03 UTC; rapport uppdaterad 2026-12-05 02:47 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-04.json) — 393 kompletta kataloger samt granskade rättelser i 45 pågående kataloger.
 
@@ -25,7 +25,7 @@ Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte anta
 - Kataloger blockerade eller arkiverade: 65
 - Kataloger med ändringar i granskningsarkivet: 434
 - Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: 272
-- Ändrade PO-poster i granskningsarkivet: 39,337
+- Ändrade PO-poster i granskningsarkivet: 39,338
 - Kataloger där lokal radgranskning återstår: 75
 - Strängar totalt: 229,688
 
@@ -616,7 +616,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Dokumentation | Default (71% translated) | [gparted](https://l10n.gnome.org/vertimus/gparted/master/help/sv/) | master | 471 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [Graphs](https://l10n.gnome.org/vertimus/graphs/main/help/sv/) | main | 350 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [gucharmap](https://l10n.gnome.org/vertimus/gucharmap/master/help/sv/) | master | 130 | 0 | 0 | Klar |  | — | Ej granskad |
-| Gränssnitt | Default (99% translated) | [gweather-locations](https://l10n.gnome.org/vertimus/gweather-locations/main/locations/sv/) | main | 4927 | 0 | 0 | Klar |  | 207 | Granskning pågår (2026-12-05): 3 280/4 927 rader radgranskade mot senaste POT och upstream; 62 tidigare källidentiska ortnamn lokaliserades och 145 befintliga namnformer rättades (207 ändrade poster); 1 647 återstår. Batch 3201–3280 gav inga textändringar. l10n-lint 0 fel och en dokumenterad varning för rekommenderade al-Ayn; msgcmp och strukturella kontroller godkända. TM uppdaterad och verifierad på main. Ingen uppladdning till Damned Lies. [original](gweather-locations/main/locations/gweather-locations.main.sv.original.po), [granskad](gweather-locations/main/locations/gweather-locations.main.sv.reviewed.po), [diff](gweather-locations/main/locations/gweather-locations.main.sv.review.diff), [notering](gweather-locations/main/locations/README.md) |
+| Gränssnitt | Default (99% translated) | [gweather-locations](https://l10n.gnome.org/vertimus/gweather-locations/main/locations/sv/) | main | 4927 | 0 | 0 | Klar |  | 208 | Granskning pågår (2026-12-05): 3 360/4 927 rader radgranskade mot senaste POT och upstream; 62 tidigare källidentiska ortnamn lokaliserades och 146 befintliga namnformer rättades (208 ändrade poster); 1 567 återstår. Batch 3281–3360 uppdaterade Barrow till Utqiaġvik. l10n-lint 0 fel och en dokumenterad varning för rekommenderade al-Ayn; msgcmp och strukturella kontroller godkända. TM uppdaterad och verifierad på main. Ingen uppladdning till Damned Lies. [original](gweather-locations/main/locations/gweather-locations.main.sv.original.po), [granskad](gweather-locations/main/locations/gweather-locations.main.sv.reviewed.po), [diff](gweather-locations/main/locations/gweather-locations.main.sv.review.diff), [notering](gweather-locations/main/locations/README.md) |
 | Dokumentation | Default (71% translated) | [iagno](https://l10n.gnome.org/vertimus/iagno/main/help/sv/) | main | 226 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [libgda](https://l10n.gnome.org/vertimus/libgda/master/browser-help/sv/) | master | 330 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [meld](https://l10n.gnome.org/vertimus/meld/main/help/sv/) | main | 191 | 0 | 0 | Klar |  | — | Ej granskad |
