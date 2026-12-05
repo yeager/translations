@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 07:59+0000\n"
+"PO-Revision-Date: 2026-12-05 08:01+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -120138,6 +120138,8 @@ msgid ""
 "Emitted when a spawnable scene or custom spawn was spawned by the "
 "multiplayer authority. Only called on remote peers."
 msgstr ""
+"Skickas när auktoriteten i flerspelarläget instansierar en scen som kan "
+"instansieras eller en anpassad instansiering. Skickas endast till fjärrpeers."
 
 #: modules/multiplayer/doc_classes/MultiplayerSynchronizer.xml
 msgid ""
@@ -120165,16 +120167,35 @@ msgid ""
 "IDs of [Object]s (see [method Object.get_instance_id]) or [RID]s, will also "
 "not work in synchronization."
 msgstr ""
+"Som standard synkroniserar [MultiplayerSynchronizer] konfigurerade "
+"egenskaper till alla peers.\n"
+"Synlighet kan hanteras direkt med [method set_visibility_for] eller vid "
+"behov med [method add_visibility_filter] och [method update_visibility].\n"
+"[MultiplayerSpawner] hanterar noder enligt synligheten hos deras "
+"synkroniserare, förutsatt att noden vid [member root_path] instansierades av "
+"en sådan.\n"
+"Internt använder [MultiplayerSynchronizer] [method "
+"MultiplayerAPI.object_configuration_add] för att meddela att "
+"synkroniseringen börjar. Då skickas noden vid [member root_path] som "
+"[code]object[/code] och synkroniseraren själv som [code]configuration[/"
+"code]. Den använder [method MultiplayerAPI.object_configuration_remove] på "
+"motsvarande sätt för att meddela att synkroniseringen avslutas.\n"
+"[b]Observera:[/b] Egenskaper av typen [Object], till exempel [Resource], "
+"stöds inte för synkronisering. Egenskaper som är unika för varje peer, till "
+"exempel instans-ID:n för [Object] (se [method Object.get_instance_id]) och "
+"[RID], fungerar inte heller vid synkronisering."
 
 #: modules/multiplayer/doc_classes/MultiplayerSynchronizer.xml
 msgid ""
 "Adds a peer visibility filter for this synchronizer.\n"
 "[param filter] should take a peer ID [int] and return a [bool]."
 msgstr ""
+"Lägger till ett synlighetsfilter för peers i den här synkroniseraren.\n"
+"[param filter] ska ta ett peer-ID av typen [int] och returnera en [bool]."
 
 #: modules/multiplayer/doc_classes/MultiplayerSynchronizer.xml
 msgid "Queries the current visibility for peer [param peer]."
-msgstr ""
+msgstr "Hämtar den aktuella synligheten för peer [param peer]."
 
 #: modules/multiplayer/doc_classes/MultiplayerSynchronizer.xml
 msgid "Removes a peer visibility filter from this synchronizer."
@@ -120186,6 +120207,8 @@ msgid ""
 "[code]0[/code], the value of [member public_visibility] will be updated "
 "instead."
 msgstr ""
+"Anger om [param peer] är synlig enligt [param visible]. Om [param peer] är "
+"[code]0[/code] uppdateras i stället värdet för [member public_visibility]."
 
 #: modules/multiplayer/doc_classes/MultiplayerSynchronizer.xml
 msgid ""
@@ -120193,6 +120216,9 @@ msgid ""
 "If [param for_peer] is [code]0[/code] (the default), all peers' visibilties "
 "are updated."
 msgstr ""
+"Uppdaterar synligheten för [param for_peer] enligt synlighetsfiltren. Om "
+"[param for_peer] är [code]0[/code] (standardvärdet) uppdateras synligheten "
+"för alla peers."
 
 #: modules/multiplayer/doc_classes/MultiplayerSynchronizer.xml
 msgid ""
@@ -120201,6 +120227,11 @@ msgid ""
 "to [code]0.0[/code] (the default), delta synchronizations happen every "
 "network process frame."
 msgstr ""
+"Tidsintervallet mellan synkroniseringar av ändringar. Används när "
+"replikeringen är inställd på [constant "
+"SceneReplicationConfig.REPLICATION_MODE_ON_CHANGE]. Om värdet är [code]0.0[/"
+"code] (standardvärdet) sker synkronisering av ändringar vid varje "
+"nätverksbildruta."
 
 #: modules/multiplayer/doc_classes/MultiplayerSynchronizer.xml
 msgid ""
@@ -120223,6 +120254,10 @@ msgid ""
 "[code]0.0[/code] (the default), synchronizations happen every network "
 "process frame."
 msgstr ""
+"Tidsintervallet mellan synkroniseringar. Används när replikeringen är "
+"inställd på [constant SceneReplicationConfig.REPLICATION_MODE_ALWAYS]. Om "
+"värdet är [code]0.0[/code] (standardvärdet) sker synkronisering vid varje "
+"nätverksbildruta."
 
 #: modules/multiplayer/doc_classes/MultiplayerSynchronizer.xml
 msgid ""
@@ -120237,25 +120272,31 @@ msgstr ""
 
 #: modules/multiplayer/doc_classes/MultiplayerSynchronizer.xml
 msgid "Specifies when visibility filters are updated."
-msgstr ""
+msgstr "Anger när synlighetsfiltren uppdateras."
 
 #: modules/multiplayer/doc_classes/MultiplayerSynchronizer.xml
 msgid ""
 "Emitted when a new delta synchronization state is received by this "
 "synchronizer after the properties have been updated."
 msgstr ""
+"Skickas när synkroniseraren tar emot ett nytt tillstånd för "
+"ändringssynkronisering efter att egenskaperna har uppdaterats."
 
 #: modules/multiplayer/doc_classes/MultiplayerSynchronizer.xml
 msgid ""
 "Emitted when a new synchronization state is received by this synchronizer "
 "after the properties have been updated."
 msgstr ""
+"Skickas när synkroniseraren tar emot ett nytt synkroniseringstillstånd efter "
+"att egenskaperna har uppdaterats."
 
 #: modules/multiplayer/doc_classes/MultiplayerSynchronizer.xml
 msgid ""
 "Emitted when visibility of [param for_peer] is updated. See [method "
 "update_visibility]."
 msgstr ""
+"Skickas när synligheten för [param for_peer] uppdateras. Se [method "
+"update_visibility]."
 
 #: modules/multiplayer/doc_classes/MultiplayerSynchronizer.xml
 msgid ""
