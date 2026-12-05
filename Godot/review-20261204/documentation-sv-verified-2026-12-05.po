@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 15:18+0000\n"
+"PO-Revision-Date: 2026-12-05 15:20+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -135199,26 +135199,32 @@ msgstr "Redigerare för bindningsmodifierare."
 msgid ""
 "This is the default binding modifier editor used in the OpenXR action map."
 msgstr ""
+"Detta är standardredigeraren för bindningsmodifierare i OpenXR:s "
+"åtgärdskarta."
 
 #: modules/openxr/doc_classes/OpenXRBindingModifierEditor.xml
 msgid "Returns the [OpenXRBindingModifier] currently being edited."
-msgstr ""
+msgstr "Returnerar den [OpenXRBindingModifier] som redigeras för närvarande."
 
 #: modules/openxr/doc_classes/OpenXRBindingModifierEditor.xml
 msgid ""
 "Setup this editor for the provided [param action_map] and [param "
 "binding_modifier]."
 msgstr ""
+"Ställer in redigeraren för angiven [param action_map] och [param "
+"binding_modifier]."
 
 #: modules/openxr/doc_classes/OpenXRBindingModifierEditor.xml
 msgid ""
 "Signal emitted when the user presses the delete binding modifier button for "
 "this modifier."
 msgstr ""
+"Signal som skickas när användaren trycker på knappen för att ta bort "
+"bindningsmodifieraren."
 
 #: modules/openxr/doc_classes/OpenXRCompositionLayer.xml
 msgid "The parent class of all OpenXR composition layer nodes."
-msgstr ""
+msgstr "Föräldraklassen för alla noder med OpenXR-kompositionslager."
 
 #: modules/openxr/doc_classes/OpenXRCompositionLayer.xml
 msgid ""
@@ -135230,6 +135236,13 @@ msgid ""
 "layer type, a fallback mesh can be generated with a [ViewportTexture], in "
 "order to emulate the composition layer."
 msgstr ""
+"Kompositionslager gör att XR-kompositorn kan visa tvådimensionella "
+"visningsområden i headsetet genom särskilda projektioner som bevarar "
+"bildkvaliteten. Det gör det möjligt att rendera tydlig text med lagrets "
+"ursprungliga upplösning.\n"
+"[b]Observera:[/b] Om OpenXR-körmiljön inte stöder den angivna typen av "
+"kompositionslager kan ett reservnät skapas med en [ViewportTexture] för att "
+"emulera lagret."
 
 #: modules/openxr/doc_classes/OpenXRCompositionLayer.xml
 msgid ""
@@ -135240,6 +135253,12 @@ msgid ""
 "session. So, if [member use_android_surface] is enabled outside of an OpenXR "
 "session, it won't be created until a new session fully starts."
 msgstr ""
+"Returnerar ett [JavaObject] som representerar en [code]android.view.Surface[/"
+"code] om [member use_android_surface] är aktiverat och OpenXR har skapat "
+"ytan. Annars returneras [code]null[/code].\n"
+"[b]Observera:[/b] Ytan kan skapas endast under en aktiv OpenXR-session. Om "
+"[member use_android_surface] aktiveras utanför en OpenXR-session skapas ytan "
+"först när en ny session har startat helt."
 
 #: modules/openxr/doc_classes/OpenXRCompositionLayer.xml
 msgid ""
@@ -135247,6 +135266,9 @@ msgid ""
 "layer. [param origin] and [param direction] must be in global space.\n"
 "Returns [code]Vector2(-1.0, -1.0)[/code] if the ray doesn't intersect."
 msgstr ""
+"Returnerar UV-koordinaterna där den angivna strålen skär kompositionslagret. "
+"[param origin] och [param direction] måste anges i globalt utrymme.\n"
+"Returnerar [code]Vector2(-1.0, -1.0)[/code] om strålen inte skär lagret."
 
 #: modules/openxr/doc_classes/OpenXRCompositionLayer.xml
 msgid ""
@@ -135255,6 +135277,10 @@ msgid ""
 "[b]Note:[/b] This will only return an accurate result after the OpenXR "
 "session has started."
 msgstr ""
+"Returnerar [code]true[/code] om OpenXR-körmiljön har inbyggt stöd för den "
+"här typen av kompositionslager.\n"
+"[b]Observera:[/b] Resultatet är tillförlitligt först när OpenXR-sessionen "
+"har startat."
 
 #: modules/openxr/doc_classes/OpenXRCompositionLayer.xml
 msgid ""
@@ -135262,12 +135288,17 @@ msgid ""
 "Can be combined with [member Viewport.transparent_bg] to give the layer a "
 "transparent background."
 msgstr ""
+"Aktiverar blandning av lagret med hjälp av dess alfakanal.\n"
+"Kan kombineras med [member Viewport.transparent_bg] för att göra lagrets "
+"bakgrund genomskinlig."
 
 #: modules/openxr/doc_classes/OpenXRCompositionLayer.xml
 msgid ""
 "The size of the Android surface to create if [member use_android_surface] is "
 "enabled."
 msgstr ""
+"Storleken på Android-ytan som ska skapas om [member use_android_surface] är "
+"aktiverat."
 
 #: modules/openxr/doc_classes/OpenXRCompositionLayer.xml
 msgid ""
@@ -135279,6 +135310,13 @@ msgid ""
 "the same 3D space as everything rendered by Godot, allowing objects to "
 "appear to pass both behind or in front of the composition layer."
 msgstr ""
+"Aktiverar en teknik som skapar ett hål i projektionen. Den låter "
+"kompositionslagret placeras bakom huvudprojektionen (det vill säga genom att "
+"ange ett negativt värde för [member sort_order]) samtidigt som allt som "
+"Godot renderar görs genomskinligt där, så att lagret ändå syns.\n"
+"Tekniken kan ge en illusion av att kompositionslagret finns i samma "
+"tredimensionella utrymme som allt Godot renderar, så att objekt verkar kunna "
+"röra sig både bakom och framför lagret."
 
 #: modules/openxr/doc_classes/OpenXRCompositionLayer.xml
 msgid ""
