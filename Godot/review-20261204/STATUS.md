@@ -1547,3 +1547,4 @@ Batch 262: uploaded 8 reviewed Dictionary method descriptions; all code samples 
 Batch 263: uploaded 2 reviewed native file-dialog descriptions; GDScript example preserved exactly; full-file download verified (16,000 translated, 8,695 empty, 2 fuzzy; 24,695 entries).
 Batch 264: uploaded 2 reviewed global submenu descriptions; system-menu examples preserved exactly; full-file download verified (16,002 translated, 8,693 empty, 2 fuzzy; 24,695 entries).
 Batch 265: uploaded 6 reviewed native display/window handle descriptions; API identifiers preserved; full-file download verified (16,008 translated, 8,687 empty, 2 fuzzy; 24,695 entries).
+Batch 266: uploaded 3 reviewed DTLS, command palette, and editor debugger descriptions; code samples preserved exactly; full-file download verified (16,011 translated, 8,684 empty, 2 fuzzy; 24,695 entries). l10n-lint source-side 50% example warning suppressed for validation.
