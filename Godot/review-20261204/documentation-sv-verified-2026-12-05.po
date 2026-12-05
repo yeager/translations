@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 15:28+0000\n"
+"PO-Revision-Date: 2026-12-05 15:30+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -135991,6 +135991,9 @@ msgid ""
 "Called right after the main swapchains are (re)created.\n"
 "[b]Note:[/b] This virtual method will be called on the render thread."
 msgstr ""
+"Anropas direkt efter att huvudets swapchain-kedjor har skapats eller "
+"återskapats.\n"
+"[b]Observera:[/b] Den virtuella metoden anropas i renderingstråden."
 
 #: modules/openxr/doc_classes/OpenXRExtensionWrapper.xml
 msgid ""
@@ -135999,18 +136002,26 @@ msgid ""
 "executed.\n"
 "[b]Note:[/b] This virtual method will be called on the render thread."
 msgstr ""
+"Anropas direkt efter att det angivna visningsområdet har renderats.\n"
+"[b]Observera:[/b] Ritkommandona kan vid det här laget vara köade men ännu "
+"inte körda.\n"
+"[b]Observera:[/b] Den virtuella metoden anropas i renderingstråden."
 
 #: modules/openxr/doc_classes/OpenXRExtensionWrapper.xml
 msgid ""
 "Called right before the given viewport is rendered.\n"
 "[b]Note:[/b] This virtual method will be called on the render thread."
 msgstr ""
+"Anropas precis innan det angivna visningsområdet renderas.\n"
+"[b]Observera:[/b] Den virtuella metoden anropas i renderingstråden."
 
 #: modules/openxr/doc_classes/OpenXRExtensionWrapper.xml
 msgid ""
 "Called right before the XR viewports begin their rendering step.\n"
 "[b]Note:[/b] This virtual method will be called on the render thread."
 msgstr ""
+"Anropas precis innan XR-visningsområdena börjar renderas.\n"
+"[b]Observera:[/b] Den virtuella metoden anropas i renderingstråden."
 
 #: modules/openxr/doc_classes/OpenXRExtensionWrapper.xml
 msgid ""
@@ -136018,6 +136029,9 @@ msgid ""
 "general and physics processing steps of the main loop. During this step "
 "controller data is queried and made available to game logic."
 msgstr ""
+"Anropas som en del av OpenXR-hanteringen. Detta sker precis före den "
+"allmänna bearbetningen och fysikbearbetningen i huvudloopen. Under steget "
+"hämtas handkontrolldata och görs tillgängliga för spellogiken."
 
 #: modules/openxr/doc_classes/OpenXRExtensionWrapper.xml
 msgid ""
@@ -136028,6 +136042,12 @@ msgid ""
 "supported on the host system. The controller data is used to setup action "
 "maps for users who may have access to the relevant hardware."
 msgstr ""
+"Gör det möjligt för tillägg att registrera ytterligare metadata för "
+"handkontroller. Funktionen anropas även när OpenXR-API:t inte har skapats, "
+"eftersom redigeraren behöver tillgång till metadatan.\n"
+"Tillägg ska tillhandahålla metadata även om värdsystemet inte stöder dem. "
+"Handkontrolldata används för att ställa in åtgärdskartor åt användare som "
+"kan ha den aktuella maskinvaran."
 
 #: modules/openxr/doc_classes/OpenXRExtensionWrapper.xml
 msgid ""
@@ -136036,6 +136056,10 @@ msgid ""
 "it will be called [i]before[/i] OpenXR becomes involved in rendering, so it "
 "is safe to write to data that will be used by the render thread."
 msgstr ""
+"Anropas direkt efter att OpenXR-sessionen har skapats.\n"
+"[b]Observera:[/b] Den virtuella metoden anropas i huvudtråden innan OpenXR "
+"deltar i renderingen. Därför är det säkert att skriva till data som används "
+"av renderingstråden."
 
 #: modules/openxr/doc_classes/OpenXRExtensionWrapper.xml
 msgid ""
@@ -136044,24 +136068,30 @@ msgid ""
 "it will be called [i]after[/i] OpenXR is done being involved in rendering, "
 "so it is safe to write to data that was used by the render thread."
 msgstr ""
+"Anropas precis innan OpenXR-sessionen förstörs.\n"
+"[b]Observera:[/b] Den virtuella metoden anropas i huvudtråden efter att "
+"OpenXR har slutat delta i renderingen. Därför är det säkert att skriva till "
+"data som användes av renderingstråden."
 
 #: modules/openxr/doc_classes/OpenXRExtensionWrapper.xml
 msgid "Called when the OpenXR session state is changed to exiting."
-msgstr ""
+msgstr "Anropas när OpenXR-sessionens tillstånd ändras till avslutande."
 
 #: modules/openxr/doc_classes/OpenXRExtensionWrapper.xml
 msgid ""
 "Called when the OpenXR session state is changed to focused. This state is "
 "the active state when the game runs."
 msgstr ""
+"Anropas när OpenXR-sessionens tillstånd ändras till fokuserat. Detta är det "
+"aktiva tillståndet medan spelet körs."
 
 #: modules/openxr/doc_classes/OpenXRExtensionWrapper.xml
 msgid "Called when the OpenXR session state is changed to idle."
-msgstr ""
+msgstr "Anropas när OpenXR-sessionens tillstånd ändras till inaktivt."
 
 #: modules/openxr/doc_classes/OpenXRExtensionWrapper.xml
 msgid "Called when the OpenXR session state is changed to loss pending."
-msgstr ""
+msgstr "Anropas när OpenXR-sessionens tillstånd ändras till väntar på förlust."
 
 #: modules/openxr/doc_classes/OpenXRExtensionWrapper.xml
 msgid ""
