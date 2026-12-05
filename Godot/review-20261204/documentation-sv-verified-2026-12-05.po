@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 05:50+0000\n"
+"PO-Revision-Date: 2026-12-05 05:52+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -102863,6 +102863,15 @@ msgid ""
 "[b]Note:[/b] When sampling using [method Image.get_pixel], returned [Color]s "
 "have to be divided by [code]65535[/code] to get the correct color value."
 msgstr ""
+"OpenGL-texturformatet [code]GL_RGB16UI[/code] med tre komponenter som "
+"vardera är 16-bitars osignerade heltalsvärden. Varje komponent begränsas "
+"till intervallet [code]0[/code]–[code]65535[/code] (inklusive).\n"
+"[b]Observera:[/b] När texturen används i en shader måste du använda "
+"[code]usampler[/code]-samplers. Kompatibilitetsrenderaren stöder dessutom "
+"endast närmaste-granne-filtrering.\n"
+"[b]Observera:[/b] Vid avläsning med [method Image.get_pixel] måste de "
+"returnerade [Color]-värdena divideras med [code]65535[/code] för att få rätt "
+"färgvärde."
 
 #: doc/classes/Image.xml
 msgid ""
@@ -102875,6 +102884,15 @@ msgid ""
 "[b]Note:[/b] When sampling using [method Image.get_pixel], returned [Color]s "
 "have to be divided by [code]65535[/code] to get the correct color value."
 msgstr ""
+"OpenGL-texturformatet [code]GL_RGBA16UI[/code] med fyra komponenter som "
+"vardera är 16-bitars osignerade heltalsvärden. Varje komponent begränsas "
+"till intervallet [code]0[/code]–[code]65535[/code] (inklusive).\n"
+"[b]Observera:[/b] När texturen används i en shader måste du använda "
+"[code]usampler[/code]-samplers. Kompatibilitetsrenderaren stöder dessutom "
+"endast närmaste-granne-filtrering.\n"
+"[b]Observera:[/b] Vid avläsning med [method Image.get_pixel] måste de "
+"returnerade [Color]-värdena divideras med [code]65535[/code] för att få rätt "
+"färgvärde."
 
 #: doc/classes/Image.xml
 msgid ""
@@ -102882,12 +102900,17 @@ msgid ""
 "Adaptive_scalable_texture_compression]Adaptive Scalable Texture Compression[/"
 "url]. This implements the 6×6 (medium quality) mode."
 msgstr ""
+"[url=https://en.wikipedia.org/wiki/"
+"Adaptive_scalable_texture_compression]Adaptive Scalable Texture Compression[/"
+"url]. Implementerar läget 6×6 (medelhög kvalitet)."
 
 #: doc/classes/Image.xml
 msgid ""
 "Same format as [constant FORMAT_ASTC_6x6], but with the hint to let the GPU "
 "know it is used for HDR."
 msgstr ""
+"Samma format som [constant FORMAT_ASTC_6x6], men med en hint som talar om "
+"för grafikprocessorn att formatet används för HDR."
 
 #: doc/classes/Image.xml
 msgid "Represents the size of the [enum Format] enum."
@@ -102932,28 +102955,46 @@ msgid ""
 "On the other hand, if the image already has mipmaps, they will be used, and "
 "a new set will be generated for the resulting image."
 msgstr ""
+"Utför bilinjär filtrering separat på de två mipmap-nivåer som passar bäst "
+"och interpolerar sedan linjärt mellan dem.\n"
+"Det är långsammare än [constant INTERPOLATE_BILINEAR], men ger resultat av "
+"högre kvalitet med betydligt färre kantartefakter.\n"
+"Om bilden saknar mipmap-nivåer skapas och används sådana internt, men inga "
+"mipmap-nivåer skapas i den resulterande bilden.\n"
+"[b]Observera:[/b] Om du tänker skala flera kopior av originalbilden är det "
+"bättre att anropa [method generate_mipmaps] på den i förväg, så att mipmap-"
+"nivåerna inte skapas om i onödan varje gång.\n"
+"Om bilden redan har mipmap-nivåer används de och en ny uppsättning skapas "
+"för resultatbilden."
 
 #: doc/classes/Image.xml
 msgid ""
 "Performs Lanczos interpolation. This is the slowest image resizing mode, but "
 "it typically gives the best results, especially when downscaling images."
 msgstr ""
+"Utför Lanczos-interpolering. Detta är det långsammaste läget för "
+"storleksändring av bilder, men ger vanligtvis bäst resultat, särskilt när "
+"bilder skalas ned."
 
 #: doc/classes/Image.xml
 msgid "Image is fully opaque. It does not store alpha data."
-msgstr ""
+msgstr "Bilden är helt ogenomskinlig. Den lagrar inga alfadata."
 
 #: doc/classes/Image.xml
 msgid ""
 "Image stores either fully opaque or fully transparent pixels. Also known as "
 "punchthrough alpha."
 msgstr ""
+"Bilden lagrar antingen helt ogenomskinliga eller helt genomskinliga "
+"bildpunkter. Kallas även genomsläppande alfa."
 
 #: doc/classes/Image.xml
 msgid ""
 "Image stores alpha data with values varying between [code]0.0[/code] and "
 "[code]1.0[/code]."
 msgstr ""
+"Bilden lagrar alfadata med värden mellan [code]0.0[/code] och [code]1.0[/"
+"code]."
 
 #: doc/classes/Image.xml
 msgid "Use S3TC compression."
@@ -102981,15 +103022,15 @@ msgstr "Anger storleken på uppräkningen [enum CompressMode]."
 
 #: doc/classes/Image.xml
 msgid "The image only uses one channel for luminance (grayscale)."
-msgstr ""
+msgstr "Bilden använder endast en kanal för luminans (gråskala)."
 
 #: doc/classes/Image.xml
 msgid "The image uses two channels for luminance and alpha, respectively."
-msgstr ""
+msgstr "Bilden använder två kanaler: en för luminans och en för alfa."
 
 #: doc/classes/Image.xml
 msgid "The image only uses the red channel."
-msgstr ""
+msgstr "Bilden använder endast den röda kanalen."
 
 #: doc/classes/Image.xml
 msgid "The image uses two channels for red and green."
