@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 20:00+0000\n"
+"PO-Revision-Date: 2026-12-05 20:02+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -218302,6 +218302,14 @@ msgid ""
 "effect will harm keyboard/controller navigation usability, so this is not "
 "recommended for accessibility reasons."
 msgstr ""
+"[StyleBox] som används när [TabBar] har fokus. [StyleBox] för [theme_item "
+"tab_focus] visas [i]ovanpå[/i] grundstilen för den valda fliken, så en "
+"delvis genomskinlig [StyleBox] bör användas för att den underliggande "
+"[StyleBox] ska förbli synlig. En [StyleBox] som utgör en kontur eller ett "
+"understrykningstecken fungerar bra. Om du vill inaktivera den visuella "
+"fokuseffekten tilldelar du en resurs av typen [StyleBoxEmpty]. Observera att "
+"inaktivering av fokuseffekten försämrar tillgängligheten för tangentbords- "
+"och handkontrollnavigering och därför inte rekommenderas."
 
 #: doc/classes/TabBar.xml
 msgid ""
@@ -218309,6 +218317,10 @@ msgid ""
 "[b]Note:[/b] This style will be drawn with the same width as [theme_item "
 "tab_unselected] at minimum."
 msgstr ""
+"Stilen för fliken som muspekaren för närvarande hålls över. Gäller inte den "
+"valda fliken.\n"
+"[b]Obs![/b] Den här stilen ritas med minst samma bredd som [theme_item "
+"tab_unselected]."
 
 #: doc/classes/TabBar.xml doc/classes/TabContainer.xml
 msgid "The style of the currently selected tab."
@@ -218323,6 +218335,8 @@ msgid ""
 "A container that creates a tab for each child control, displaying only the "
 "active tab's control."
 msgstr ""
+"En behållare som skapar en flik för varje underordnad kontroll och endast "
+"visar kontrollen för den aktiva fliken."
 
 #: doc/classes/TabContainer.xml
 msgid ""
@@ -218332,6 +218346,12 @@ msgid ""
 "[b]Note:[/b] The drawing of the clickable tabs is handled by this node; "
 "[TabBar] is not needed."
 msgstr ""
+"Ordnar underordnade kontroller i en flikvy och skapar en flik för varje "
+"kontroll. Kontrollobjektet som hör till den aktiva fliken visas, medan alla "
+"andra underordnade kontroller döljs. Underordnade objekt som inte är "
+"kontroller ignoreras.\n"
+"[b]Obs![/b] Den här noden hanterar ritningen av de klickbara flikarna; "
+"[TabBar] behövs inte."
 
 #: doc/classes/TabContainer.xml
 msgid "Returns the child [Control] node located at the active tab index."
@@ -218358,6 +218378,10 @@ msgid ""
 "editing its tabs may cause a crash. If you wish to edit the tabs, use the "
 "methods provided in [TabContainer]."
 msgstr ""
+"Returnerar [TabBar] som finns i den här behållaren.\n"
+"[b]Varning:[/b] Detta är en obligatorisk intern nod. Om du tar bort och "
+"frigör den eller redigerar dess flikar kan programmet krascha. Om du vill "
+"redigera flikarna använder du metoderna i [TabContainer]."
 
 #: doc/classes/TabContainer.xml
 msgid "Returns the button icon from the tab at index [param tab_idx]."
@@ -218433,16 +218457,23 @@ msgid ""
 "as a tooltip. To hide the tooltip, assign [code]\" \"[/code] as the [param "
 "tooltip] text."
 msgstr ""
+"Anger anpassad verktygstipstext för fliken med index [param tab_idx].\n"
+"[b]Obs![/b] Som standard visas titeln som verktygstips om [param tooltip] är "
+"tomt och fliktexten är avkortad (alla tecken får inte plats på fliken). Om "
+"du vill dölja verktygstipset anger du [code]\" \"[/code] som text för [param "
+"tooltip]."
 
 #: doc/classes/TabContainer.xml
 msgid ""
 "Due to internal changes this doesn't do anything anymore, as they're always "
 "in front."
 msgstr ""
+"På grund av interna ändringar gör den här funktionen ingenting längre, "
+"eftersom de alltid ligger framför."
 
 #: doc/classes/TabContainer.xml
 msgid "This doesn't do anything."
-msgstr ""
+msgstr "Den här funktionen gör ingenting."
 
 #: doc/classes/TabContainer.xml
 msgid ""
@@ -218455,6 +218486,14 @@ msgid ""
 "(but the property will still be assigned). The actual switch will happen "
 "when the container enters the tree."
 msgstr ""
+"Index för den valda fliken. När värdet anges sätts egenskapen [code]visible[/"
+"code] för dess [Control]-nod till [code]true[/code] och egenskapen för alla "
+"andra noder sätts till [code]false[/code].\n"
+"Värdet [code]-1[/code] betyder att ingen flik är vald.\n"
+"[b]Obs![/b] Om den här egenskapen anges innan [TabContainer] ligger i "
+"scenträdet byts inte den aktuella fliken, även om indexet är inom "
+"intervallet (egenskapen tilldelas ändå). Själva flikbytet sker när "
+"behållaren läggs till i trädet."
 
 #: doc/classes/TabContainer.xml
 msgid ""
@@ -218462,6 +218501,9 @@ msgid ""
 "Click on the [member current_tab] to deselect it.\n"
 "Only the tab header will be shown if no tabs are selected."
 msgstr ""
+"Om [code]true[/code] kan alla flikar avmarkeras så att ingen flik är vald. "
+"Klicka på [member current_tab] för att avmarkera den.\n"
+"Endast flikhuvudet visas om ingen flik är vald."
 
 #: doc/classes/TabContainer.xml
 msgid ""
@@ -218469,14 +218511,17 @@ msgid ""
 "switch to that tab. Does not have effect when hovering another tab to "
 "rearrange."
 msgstr ""
+"Om [code]true[/code] växlas flik när du drar något över den. Detta påverkar "
+"inte växling mellan flikar när du håller muspekaren över en annan flik för "
+"att ändra ordningen."
 
 #: doc/classes/TabContainer.xml
 msgid "The position at which tabs will be placed."
-msgstr ""
+msgstr "Positionen där flikarna placeras."
 
 #: doc/classes/TabContainer.xml
 msgid "The focus access mode for the internal [TabBar] node."
-msgstr ""
+msgstr "Fokusåtkomstläget för den interna [TabBar]-noden."
 
 #: doc/classes/TabContainer.xml
 msgid ""
@@ -218484,6 +218529,9 @@ msgid ""
 "[b]Note:[/b] [code]index[/code] is a value in the [code]0 .. get_tab_count() "
 "- 1[/code] range."
 msgstr ""
+"Om [code]true[/code] är fliken vid [code]index[/code] inaktiverad.\n"
+"[b]Obs![/b] [code]index[/code] är ett värde i intervallet [code]0 .. "
+"get_tab_count() - 1[/code]."
 
 #: doc/classes/TabContainer.xml
 msgid ""
@@ -218491,6 +218539,9 @@ msgid ""
 "[b]Note:[/b] [code]index[/code] is a value in the [code]0 .. get_tab_count() "
 "- 1[/code] range."
 msgstr ""
+"Om [code]true[/code] är fliken vid [code]index[/code] dold.\n"
+"[b]Obs![/b] [code]index[/code] är ett värde i intervallet [code]0 .. "
+"get_tab_count() - 1[/code]."
 
 #: doc/classes/TabContainer.xml
 msgid ""
@@ -218498,6 +218549,9 @@ msgid ""
 "[b]Note:[/b] [code]index[/code] is a value in the [code]0 .. get_tab_count() "
 "- 1[/code] range."
 msgstr ""
+"Titeltexten för fliken vid [code]index[/code].\n"
+"[b]Obs![/b] [code]index[/code] är ett värde i intervallet [code]0 .. "
+"get_tab_count() - 1[/code]."
 
 #: doc/classes/TabContainer.xml
 msgid ""
@@ -218505,6 +218559,9 @@ msgid ""
 "[b]Note:[/b] [code]index[/code] is a value in the [code]0 .. get_tab_count() "
 "- 1[/code] range."
 msgstr ""
+"Verktygstipstexten för fliken vid [code]index[/code].\n"
+"[b]Obs![/b] [code]index[/code] är ett värde i intervallet [code]0 .. "
+"get_tab_count() - 1[/code]."
 
 #: doc/classes/TabContainer.xml
 msgid ""
@@ -218531,6 +218588,9 @@ msgid ""
 "minimum size take into account in the total, instead of only the currently "
 "visible one."
 msgstr ""
+"Om [code]true[/code] räknas den minsta storleken för dolda underordnade "
+"[Control]-noder med i totalsumman i stället för att endast den synliga noden "
+"räknas."
 
 #: doc/classes/TabContainer.xml
 msgid ""
@@ -218546,13 +218606,13 @@ msgstr "Skickas när användaren klickar på knappikonen på den här fliken."
 
 #: doc/classes/TabContainer.xml
 msgid "Places the tab bar at the top."
-msgstr ""
+msgstr "Placerar flikfältet högst upp."
 
 #: doc/classes/TabContainer.xml
 msgid ""
 "Places the tab bar at the bottom. The tab bar's [StyleBox] will be flipped "
 "vertically."
-msgstr ""
+msgstr "Placerar flikfältet längst ned. Flikfältets [StyleBox] vänds lodrätt."
 
 #: doc/classes/TabContainer.xml
 msgid "Represents the size of the [enum TabPosition] enum."
