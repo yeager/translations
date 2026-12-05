@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 03:44+0200\n"
+"POT-Creation-Date: 2026-12-05 03:47+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -93296,6 +93296,26 @@ msgid ""
 "[code]\"\"[/code] for each quotation mark that needs to be interpreted as "
 "such instead of the end of a text value."
 msgstr ""
+"Returnerar nästa värde i filen i CSV-format (kommaseparerade värden). Du kan "
+"ange en annan avgränsare med [param delim] än standardvärdet [code]\",\"[/"
+"code] (komma). Avgränsaren måste bestå av ett tecken och får inte vara ett "
+"dubbelt citattecken.\n"
+"Texten tolkas som UTF-8-kodad. Textvärden måste omges av dubbla citattecken "
+"om de innehåller avgränsaren. Dubbla citattecken i ett textvärde kan anges "
+"genom att skriva dem två gånger. Filmarkören flyttas till positionen efter "
+"radbrytningstecknet i slutet av raden.\n"
+"Följande CSV-rader är till exempel giltiga och tolkas korrekt som två "
+"strängar vardera:\n"
+"[codeblock lang=text]\n"
+"Alice,\"Hello, Bob!\"\n"
+"Bob,Alice! What a surprise!\n"
+"Alice,\"I thought you'd reply with \"\"Hello, world\"\".\"\n"
+"[/codeblock]\n"
+"Den andra raden kan utelämna citattecknen runt texten eftersom den inte "
+"innehåller avgränsaren. Den kan ändå omges av citattecken; den är bara "
+"skriven utan dem i demonstrationssyfte. På den tredje raden måste varje "
+"citattecken som ska tolkas som en del av textvärdet i stället för som "
+"avslutande citattecken skrivas som [code]\"\"[/code]."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93329,6 +93349,15 @@ msgid ""
 "[b]Note:[/b] On Windows, alternate data streams are used to store extended "
 "attributes."
 msgstr ""
+"Läser filens utökade attribut med namnet [param attribute_name] som en "
+"byteuppsättning.\n"
+"[b]Obs:[/b] Metoden är implementerad för Linux, macOS och Windows.\n"
+"[b]Obs:[/b] Stödet för utökade attribut beror på filsystemet. Attributen går "
+"förlorade om filen flyttas mellan inkompatibla filsystem.\n"
+"[b]Obs:[/b] I Linux går endast attribut i namnrymden \"user\" att komma åt. "
+"Prefixet för namnrymden ska inte anges.\n"
+"[b]Obs:[/b] I Windows används alternativa dataströmmar för att lagra utökade "
+"attribut."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93344,6 +93373,15 @@ msgid ""
 "[b]Note:[/b] On Windows, alternate data streams are used to store extended "
 "attributes."
 msgstr ""
+"Läser filens utökade attribut med namnet [param attribute_name] som en UTF-8-"
+"kodad sträng.\n"
+"[b]Obs:[/b] Metoden är implementerad för Linux, macOS och Windows.\n"
+"[b]Obs:[/b] Stödet för utökade attribut beror på filsystemet. Attributen går "
+"förlorade om filen flyttas mellan inkompatibla filsystem.\n"
+"[b]Obs:[/b] I Linux går endast attribut i namnrymden \"user\" att komma åt. "
+"Prefixet för namnrymden ska inte anges.\n"
+"[b]Obs:[/b] I Windows används alternativa dataströmmar för att lagra utökade "
+"attribut."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93358,6 +93396,14 @@ msgid ""
 "[b]Note:[/b] On Windows, alternate data streams are used to store extended "
 "attributes."
 msgstr ""
+"Returnerar en lista över filens utökade attribut.\n"
+"[b]Obs:[/b] Metoden är implementerad för Linux, macOS och Windows.\n"
+"[b]Obs:[/b] Stödet för utökade attribut beror på filsystemet. Attributen går "
+"förlorade om filen flyttas mellan inkompatibla filsystem.\n"
+"[b]Obs:[/b] I Linux går endast attribut i namnrymden \"user\" att komma åt. "
+"Prefixet för namnrymden ska inte anges.\n"
+"[b]Obs:[/b] I Windows används alternativa dataströmmar för att lagra utökade "
+"attribut."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93367,6 +93413,10 @@ msgid ""
 "Returns an empty [PackedByteArray] if an error occurred while opening the "
 "file. You can use [method get_open_error] to check the error that occurred."
 msgstr ""
+"Returnerar hela innehållet i filen [param path] som en [PackedByteArray], "
+"utan avkodning.\n"
+"Returnerar en tom [PackedByteArray] om ett fel inträffar när filen öppnas. "
+"Använd [method get_open_error] för att kontrollera vilket fel som inträffade."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93376,6 +93426,10 @@ msgid ""
 "Returns an empty [String] if an error occurred while opening the file. You "
 "can use [method get_open_error] to check the error that occurred."
 msgstr ""
+"Returnerar hela innehållet i filen [param path] som en [String]. Texten "
+"tolkas som UTF-8-kodad.\n"
+"Returnerar en tom [String] om ett fel inträffar när filen öppnas. Använd "
+"[method get_open_error] för att kontrollera vilket fel som inträffade."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93383,6 +93437,8 @@ msgid ""
 "Returns the next 32 bits from the file as a floating-point number. This "
 "advances the file cursor by 4 bytes."
 msgstr ""
+"Returnerar filens nästa 32 bitar som ett flyttal. Filmarkören flyttas fram 4 "
+"byte."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93390,6 +93446,8 @@ msgid ""
 "Returns the next 16 bits from the file as a half-precision floating-point "
 "number. This advances the file cursor by 2 bytes."
 msgstr ""
+"Returnerar filens nästa 16 bitar som ett halvprecisionsflyttal. Filmarkören "
+"flyttas fram 2 byte."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93398,6 +93456,9 @@ msgid ""
 "at the given path.\n"
 "[b]Note:[/b] This method is implemented on iOS, BSD, macOS, and Windows."
 msgstr ""
+"Returnerar [code]true[/code] om filen på den angivna sökvägen har attributet "
+"[b]hidden[/b].\n"
+"[b]Obs:[/b] Metoden är implementerad för iOS, BSD, macOS och Windows."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93405,6 +93466,8 @@ msgid ""
 "Returns the size of the file in bytes. For a pipe, returns the number of "
 "bytes available for reading from the pipe."
 msgstr ""
+"Returnerar filstorleken i byte. För ett rör returneras antalet byte som kan "
+"läsas från röret."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93416,6 +93479,11 @@ msgid ""
 "line.\n"
 "Text is interpreted as being UTF-8 encoded."
 msgstr ""
+"Returnerar nästa rad i filen som en [String]. Strängen innehåller varken "
+"radmatning ([code]\\n[/code]) eller vagnretur ([code]\\r[/code]), men "
+"inledande och avslutande blanksteg bevaras. Filmarkören flyttas till "
+"positionen efter radbrytningstecknet i slutet av raden.\n"
+"Texten tolkas som UTF-8-kodad."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93433,6 +93501,9 @@ msgid ""
 "format, or [code]0[/code] on error. This Unix timestamp can be converted to "
 "another format using the [Time] singleton."
 msgstr ""
+"Returnerar den senaste ändringstiden för [param file] i Unix-"
+"tidsstämpelformat, eller [code]0[/code] vid fel. Tidsstämpeln kan "
+"konverteras till ett annat format med singletonen [Time]."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93443,6 +93514,11 @@ msgid ""
 "is advanced after the bytes read.\n"
 "Text is interpreted as being UTF-8 encoded."
 msgstr ""
+"Returnerar en [String] som sparats i Pascal-format, där strängens längd "
+"lagras uttryckligen i början. Se [method store_pascal_string]. Strängen kan "
+"innehålla radbrytningstecken. Filmarkören flyttas till positionen efter de "
+"lästa byten.\n"
+"Texten tolkas som UTF-8-kodad."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93463,6 +93539,9 @@ msgid ""
 "This is the file reading/writing cursor set by [method seek] or [method "
 "seek_end] and advanced by read/write operations."
 msgstr ""
+"Returnerar filmarkörens position i byte räknat från filens början. Det är "
+"läs- och skrivmarkören som ställs in med [method seek] eller [method "
+"seek_end] och flyttas vid läs- och skrivåtgärder."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93471,6 +93550,9 @@ msgid ""
 "file at the given path.\n"
 "[b]Note:[/b] This method is implemented on iOS, BSD, macOS, and Windows."
 msgstr ""
+"Returnerar [code]true[/code] om filen på den angivna sökvägen har attributet "
+"[b]read only[/b].\n"
+"[b]Obs:[/b] Metoden är implementerad för iOS, BSD, macOS och Windows."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93483,6 +93565,13 @@ msgid ""
 "for that file is 32. Otherwise, if compiled with the [code]precision=double[/"
 "code] option, the number of read bits is 64."
 msgstr ""
+"Returnerar filens nästa bitar som ett flyttal. Filmarkören flyttas fram "
+"antingen 4 eller 8 byte, beroende på vilken precision Godot-bygget som "
+"sparade filen använder.\n"
+"Om filen sparades med ett Godot-bygge som kompilerats med alternativet "
+"[code]precision=single[/code] (standardvärdet), läses 32 bitar. Om bygget i "
+"stället kompilerats med alternativet [code]precision=double[/code], läses 64 "
+"bitar."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93490,6 +93579,8 @@ msgid ""
 "Returns an SHA-256 [String] representing the file at the given path or an "
 "empty [String] on failure."
 msgstr ""
+"Returnerar en [String] med ett SHA-256-värde för filen på den angivna "
+"sökvägen, eller en tom [String] vid fel."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -93506,6 +93597,8 @@ msgid ""
 "Returns the UNIX permissions of the file at the given path.\n"
 "[b]Note:[/b] This method is implemented on iOS, Linux/BSD, and macOS."
 msgstr ""
+"Returnerar filens UNIX-rättigheter på den angivna sökvägen.\n"
+"[b]Obs:[/b] Metoden är implementerad för iOS, Linux/BSD och macOS."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
