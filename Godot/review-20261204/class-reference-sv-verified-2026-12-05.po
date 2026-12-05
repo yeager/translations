@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 06:23+0200\n"
+"POT-Creation-Date: 2026-12-05 06:25+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -108558,6 +108558,8 @@ msgid ""
 "Returns an array of [Vector3i]s with the octant coordinates of the non-empty "
 "octants in the grid map."
 msgstr ""
+"Returnerar en array med [Vector3i]-koordinater för de oktanter i "
+"rutnätskartan som inte är tomma."
 
 #: modules/gridmap/doc_classes/GridMap.xml
 #, bbcode-text
@@ -108565,6 +108567,8 @@ msgid ""
 "Returns an array of [Vector3i]s with the octant coordinates of the octants "
 "that use the specified [param item] in the grid map."
 msgstr ""
+"Returnerar en array med [Vector3i]-koordinater för oktanterna i "
+"rutnätskartan som använder det angivna [param item]."
 
 #: modules/gridmap/doc_classes/GridMap.xml
 #, bbcode-text
@@ -108572,6 +108576,8 @@ msgid ""
 "Returns an array of [Vector3i]s with the octant coordinates of non-empty "
 "octants that are inside the local [param bounds]."
 msgstr ""
+"Returnerar en array med [Vector3i]-koordinater för de oktanter som inte är "
+"tomma och ligger inom området [param bounds] i lokala koordinater."
 
 #: modules/gridmap/doc_classes/GridMap.xml
 #, bbcode-text
@@ -108601,6 +108607,17 @@ msgid ""
 "[b]Note:[/b] Calling this method will not actually bake lightmaps, as "
 "lightmap baking is performed using the [LightmapGI] node."
 msgstr ""
+"Genererar ett bakat nät som motsvarar alla nät i det tilldelade "
+"[MeshLibrary] och kan användas med [LightmapGI]. Om [param gen_lightmap_uv] "
+"är [code]true[/code] genereras UV2-data för varje nät som används i "
+"[GridMap]. Annars kan endast nät som redan har UV2-data använda bakade "
+"ljuskartor. När UV2 genereras styr [param lightmap_uv_texel_size] "
+"texeltätheten för ljuskartorna; lägre värden ger mer detaljerade ljuskartor. "
+"[param lightmap_uv_texel_size] ignoreras om [param gen_lightmap_uv] är "
+"[code]false[/code]. Se även [method get_bake_meshes], som använder "
+"resultatet från den här metoden.\n"
+"[b]Observera:[/b] Om metoden anropas bakas inga ljuskartor. Bakningen görs "
+"med noden [LightmapGI]."
 
 #: modules/gridmap/doc_classes/GridMap.xml
 #, bbcode-text
@@ -108611,6 +108628,11 @@ msgid ""
 "convert the returned value into global coordinates, use [method "
 "Node3D.to_global]. See also [method local_to_map]."
 msgstr ""
+"Returnerar en rutnätscells position i [GridMap]s lokala koordinatsystem. "
+"Positionen centreras enligt värdena för [member cell_center_x], [member "
+"cell_center_y] och [member cell_center_z]. Använd [method Node3D.to_global] "
+"för att omvandla positionen till globala koordinater. Se även [method "
+"local_to_map]."
 
 #: modules/gridmap/doc_classes/GridMap.xml
 #, bbcode-text
@@ -108722,6 +108744,9 @@ msgid ""
 "DEBUG_VISIBILITY_MODE_DEFAULT], this depends on the show collision debug "
 "settings."
 msgstr ""
+"Visar eller döljer [GridMap]s kollisionsformer. Om värdet är [constant "
+"DEBUG_VISIBILITY_MODE_DEFAULT] beror visningen på inställningarna för "
+"kollisionsfelsökning."
 
 #: modules/gridmap/doc_classes/GridMap.xml
 #, bbcode-text
@@ -108729,6 +108754,8 @@ msgid ""
 "The [Color] used for rendering octant debug visuals when [member "
 "debug_show_octants] is enabled."
 msgstr ""
+"Tillhörande färg [Color] för oktanternas felsökningsvisualiseringar när "
+"[member debug_show_octants] är aktiverat."
 
 #: modules/gridmap/doc_classes/GridMap.xml
 #, bbcode-text
@@ -108755,7 +108782,7 @@ msgstr "Skickas ut när [member cell_size] ändras."
 #: modules/gridmap/doc_classes/GridMap.xml
 #, bbcode-text
 msgid "Emitted when the [MeshLibrary] of this GridMap changes."
-msgstr ""
+msgstr "Skickas när [MeshLibrary] för denna [GridMap] ändras."
 
 #: modules/gridmap/doc_classes/GridMap.xml
 #, bbcode-text
@@ -108774,21 +108801,25 @@ msgid ""
 "SceneTree.debug_collisions_hint] or [member SceneTree.debug_navigation_hint])"
 "."
 msgstr ""
+"Döljer kollisionsformerna för felsökning i redigeraren och använder "
+"felsökningsinställningarna för att avgöra om de visas i spelet (t.ex. "
+"[member SceneTree.debug_collisions_hint] eller [member "
+"SceneTree.debug_navigation_hint])."
 
 #: modules/gridmap/doc_classes/GridMap.xml
 #, bbcode-text
 msgid "Always show the collisions debug shapes."
-msgstr ""
+msgstr "Visar alltid kollisionsformerna för felsökning."
 
 #: modules/gridmap/doc_classes/GridMap.xml
 #, bbcode-text
 msgid "Always hide the collisions debug shapes."
-msgstr ""
+msgstr "Döljer alltid kollisionsformerna för felsökning."
 
 #: modules/gridmap/doc_classes/GridMapEditorPlugin.xml
 #, bbcode-text
 msgid "Editor for [GridMap] nodes."
-msgstr ""
+msgstr "Redigerare för [GridMap]-noder."
 
 #: modules/gridmap/doc_classes/GridMapEditorPlugin.xml
 #, bbcode-text
