@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 06:46+0000\n"
+"PO-Revision-Date: 2026-12-05 06:48+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -111145,6 +111145,7 @@ msgid ""
 "Controls the text's vertical alignment. Supports top, center, bottom, and "
 "fill."
 msgstr ""
+"Styr textens lodräta justering. Stöder övre, centrerad, nedre och utfylld."
 
 #: doc/classes/Label.xml doc/classes/RichTextLabel.xml
 msgid ""
@@ -111158,12 +111159,22 @@ msgid ""
 "codepoints). A single codepoint may contain two UTF-16 characters, which are "
 "used in C# strings."
 msgstr ""
+"Antalet tecken som ska visas. Om värdet är [code]-1[/code] visas alla "
+"tecken. Det kan vara användbart när texten animeras fram i en dialogruta.\n"
+"[b]Observera:[/b] Om den här egenskapen anges uppdateras [member "
+"visible_ratio] i enlighet med detta.\n"
+"[b]Observera:[/b] Tecken räknas som Unicode-kodpunkter. Ett synligt grafem "
+"kan bestå av flera kodpunkter (vissa emoji använder till exempel tre "
+"kodpunkter). En kodpunkt kan bestå av två UTF-16-tecken, vilket används i C#-"
+"strängar."
 
 #: doc/classes/Label.xml doc/classes/RichTextLabel.xml
 msgid ""
 "The clipping behavior when [member visible_characters] or [member "
 "visible_ratio] is set."
 msgstr ""
+"Beskärningsbeteendet som används när [member visible_characters] eller "
+"[member visible_ratio] anges."
 
 #: doc/classes/Label.xml
 msgid ""
@@ -111205,11 +111216,19 @@ msgid ""
 "[b]Note:[/b] Using a value that is larger than half the font size is not "
 "recommended, as the font outline may fail to be fully closed in this case."
 msgstr ""
+"Storleken på textens kontur.\n"
+"[b]Observera:[/b] Om ett teckensnitt har [member "
+"FontFile.multichannel_signed_distance_field] aktiverat måste [member "
+"FontFile.msdf_pixel_range] vara minst [i]dubbelt så stort[/i] som värdet för "
+"[theme_item outline_size] för att konturen ska renderas korrekt. Annars kan "
+"konturen se ut att kapas för tidigt.\n"
+"[b]Observera:[/b] Det rekommenderas inte att använda ett värde som är större "
+"än halva teckenstorleken, eftersom konturen då kanske inte sluts helt."
 
 #: doc/classes/Label.xml
 msgid ""
 "Vertical space between paragraphs. Added on top of [theme_item line_spacing]."
-msgstr ""
+msgstr "Lodrätt mellanrum mellan stycken, utöver [theme_item line_spacing]."
 
 #: doc/classes/Label.xml
 msgid "The horizontal offset of the text's shadow."
@@ -111234,7 +111253,7 @@ msgstr "Teckenstorleken för texten i [Label]."
 #: doc/classes/Label.xml
 msgid ""
 "[StyleBox] used when the [Label] is focused (when used with assistive apps)."
-msgstr ""
+msgstr "[StyleBox] som används när [Label] har fokus (i hjälpmedelsappar)."
 
 #: doc/classes/Label.xml
 msgid "Background [StyleBox] for the [Label]."
@@ -111242,7 +111261,7 @@ msgstr "Bakgrundens [StyleBox] för [Label]."
 
 #: doc/classes/Label3D.xml
 msgid "A node for displaying plain text in 3D space."
-msgstr ""
+msgstr "En nod som visar oformaterad text i 3D-rymden."
 
 #: doc/classes/Label3D.xml
 msgid ""
@@ -111250,10 +111269,13 @@ msgid ""
 "properties of this node, you can configure things such as the text's "
 "appearance and whether it always faces the camera."
 msgstr ""
+"En nod som visar oformaterad text i 3D-rymden. Genom att justera nodens "
+"olika egenskaper kan du konfigurera textens utseende och om den alltid ska "
+"vara vänd mot kameran."
 
 #: doc/classes/Label3D.xml doc/classes/TextMesh.xml
 msgid "3D text"
-msgstr ""
+msgstr "3D-text"
 
 #: doc/classes/Label3D.xml
 msgid ""
@@ -111269,7 +111291,7 @@ msgstr "Om värdet är [code]true[/code] aktiveras den angivna [param flag]."
 
 #: doc/classes/Label3D.xml doc/classes/SpriteBase3D.xml
 msgid "The alpha cutting mode to use for the sprite."
-msgstr ""
+msgstr "Alfatransparensläget som används för spriten."
 
 #: doc/classes/Label3D.xml doc/classes/SpriteBase3D.xml
 msgid "Threshold at which the alpha scissor will discard values."
@@ -111281,10 +111303,13 @@ msgid ""
 "gets wrapped inside the node's bounding rectangle. If you resize the node, "
 "it will change its height automatically to show all the text."
 msgstr ""
+"Om värdet inte är [constant TextServer.AUTOWRAP_OFF] radbryts texten inom "
+"nodens omslutande rektangel. Om nodens storlek ändras justeras dess höjd "
+"automatiskt så att all text visas."
 
 #: doc/classes/Label3D.xml
 msgid "The billboard mode to use for the label."
-msgstr ""
+msgstr "Billboard-läget som används för etiketten."
 
 #: doc/classes/Label3D.xml
 msgid ""

@@ -1832,3 +1832,9 @@ Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspe
 Translated 12 Label properties covering glyph bounds, font sizing, wrapping, alignment, paragraph separators, and clipping. Uploaded the complete PO file and verified with a second full download. Weblate accepted 12 entries; verified counts: 17,966 translated, 6,727 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with remaining tokens being API identifiers; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 404 — 2026-12-05
+
+Translated 12 Label and Label3D properties covering text alignment, character count, clipping, outlines, paragraph spacing, and billboard behavior. Uploaded the full PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 17,978 translated, 6,715 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical names and markup; no Swedish prose words with three identical consecutive letters.
