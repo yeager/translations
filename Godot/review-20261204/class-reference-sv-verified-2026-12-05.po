@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:37+0200\n"
+"POT-Creation-Date: 2026-12-05 05:42+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -104986,6 +104986,8 @@ msgid ""
 "Particles are drawn in reverse order of remaining lifetime. In other words, "
 "the particle with the lowest lifetime is drawn at the front."
 msgstr ""
+"Partiklarna ritas i omvänd ordning efter återstående livstid. Partikeln med "
+"kortast återstående livstid ritas alltså längst fram."
 
 #: doc/classes/GPUParticles2D.xml
 #: doc/classes/GPUParticles3D.xml
@@ -105029,7 +105031,7 @@ msgstr "Partikeln startar med de angivna [code]CUSTOM[/code]-data."
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
 msgid "A 3D particle emitter."
-msgstr ""
+msgstr "En 3D-partikelutsändare."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105041,6 +105043,12 @@ msgid ""
 "configure particle appearance and behavior. Alternatively, you can add a "
 "[ShaderMaterial] which will be applied to all particles."
 msgstr ""
+"3D-partikelnod som används för att skapa olika partikelsystem och effekter. "
+"[GPUParticles3D] har en utsändare som skapar ett visst antal partiklar med "
+"en viss takt.\n"
+"Använd [member process_material] för att lägga till ett "
+"[ParticleProcessMaterial] och ställa in partiklarnas utseende och beteende. "
+"Du kan också lägga till ett [ShaderMaterial] som tillämpas på alla partiklar."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105051,6 +105059,8 @@ msgstr "Styr tusentals fiskar med partiklar"
 #, bbcode-text
 msgid "Sets this node's properties to match a given [CPUParticles3D] node."
 msgstr ""
+"Ställer in egenskaperna för den här noden så att de motsvarar en angiven "
+"[CPUParticles3D]-nod."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105073,6 +105083,13 @@ msgid ""
 "ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT].\n"
 "[b]Note:[/b] Particles always have a spherical collision shape."
 msgstr ""
+"Grunddiametern för partikelkollisioner i meter. Öka värdet om partiklar "
+"verkar sjunka ner i marken vid kollision. Minska det om partiklar verkar "
+"sväva vid kollision. Detta gäller endast om [member "
+"ParticleProcessMaterial.collision_mode] är [constant "
+"ParticleProcessMaterial.COLLISION_RIGID] eller [constant "
+"ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT].\n"
+"[b]Observera:[/b] Partiklar har alltid sfärisk kollisionsform."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105082,6 +105099,11 @@ msgid ""
 "motion vectors for effects like TAA. It is suggested to use this draw order "
 "if the particles are opaque to fix ghosting artifacts."
 msgstr ""
+"Partiklarnas ritordning.\n"
+"[b]Observera:[/b] [constant DRAW_ORDER_INDEX] är det enda alternativet som "
+"stöder rörelsevektorer för effekter som TAA. Om partiklarna är "
+"ogenomskinliga rekommenderas denna ritordning för att undvika eftersläpande "
+"bildartefakter."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105123,6 +105145,17 @@ msgid ""
 "child, that is 180 degrees off from what it should be, and could result in a "
 "trail that looks \"inside-out.\""
 msgstr ""
+"Anger ett skelett att använda för partikelspår när [member trail_enabled] är "
+"aktiverat. Skelettet tillämpas på ett animerat nät som har tilldelats som "
+"ritningspass. Lämna detta tomt om du använder [RibbonTrailMesh] eller "
+"[TubeTrailMesh]\n"
+"[b]Observera:[/b] Benen placeras i spåret i den ordning de har efter ben-ID, "
+"oavsett placeringen i skelettet: först ben [code]0[/code], sedan ben "
+"[code]1[/code], ben [code]2[/code] och så vidare. När du skapar ett animerat "
+"nät för detta ändamål ska benen placeras med jämna mellanrum och vara "
+"riktade bort från det efterföljande benet. Annars blir resultatet fel. Om "
+"varje föräldrabens riktning pekar mot dess barnben är den alltså 180 grader "
+"fel, vilket kan ge ett spår som ser ut att vara vänt ut och in\""
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105157,6 +105190,8 @@ msgid ""
 "If [code]true[/code], only the number of particles equal to [member amount] "
 "will be emitted."
 msgstr ""
+"Om [code]true[/code] sänds endast det antal partiklar som anges av [member "
+"amount] ut."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105169,6 +105204,13 @@ msgid ""
 "cases it can even lead to a GPU crash due to the volume of work done in a "
 "single frame."
 msgstr ""
+"Tiden som partiklarna förberäknas innan animeringen startar. Det gör att "
+"animeringen kan starta en tid efter att partiklarna har börjat sändas ut.\n"
+"[b]Observera:[/b] Ett högt värde kan vara mycket kostsamt, eftersom "
+"partikelkuggaren då måste köras lika många gånger som värdet på [member "
+"fixed_fps] (eller 30 om [member fixed_fps] är 0) för varje sekund. I extrema "
+"fall kan arbetsmängden under en enda bildruta till och med få "
+"grafikprocessorn att krascha."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105194,6 +105236,12 @@ msgid ""
 "[b]Note:[/b] When [member sub_emitter] is set, the target [GPUParticles3D] "
 "node will no longer emit particles on its own."
 msgstr ""
+"Sökväg till en annan nod av typen [GPUParticles3D] som ska användas som "
+"underutsändare (se [member ParticleProcessMaterial.sub_emitter_mode]). "
+"Underutsändare kan användas för att skapa effekter som fyrverkerier, gnistor "
+"vid kollisioner och bubblor som spricker till vattendroppar.\n"
+"[b]Observera:[/b] När [member sub_emitter] har angetts sänder målnoden "
+"[GPUParticles3D] inte längre ut partiklar på egen hand."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105209,6 +105257,17 @@ msgid ""
 "properties. If [member draw_skin] is set, the number of trail sections will "
 "be based on the number of bones in the skin."
 msgstr ""
+"Om [code]true[/code] aktiveras partikelspår med ett system för "
+"skelettanimering av nät. Funktionen är avsedd för [RibbonTrailMesh], "
+"[TubeTrailMesh] eller ett anpassat animerat nät om [member draw_skin] har "
+"angetts.\n"
+"[b]Observera:[/b] [member BaseMaterial3D.use_particle_trails] måste också "
+"vara aktiverat i partikelnätets material. Annars har det ingen effekt att "
+"sätta [member trail_enabled] till [code]true[/code].\n"
+"[b]Observera:[/b] Till skillnad från [GPUParticles2D] anges antalet "
+"spårsektioner och delningar i egenskaperna för [RibbonTrailMesh] eller "
+"[TubeTrailMesh]. Om [member draw_skin] har angetts baseras antalet "
+"spårsektioner på antalet ben i skelettet."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105216,6 +105275,8 @@ msgid ""
 "The alignment of particles. Use this for billboarding and aligning to "
 "velocity."
 msgstr ""
+"Partiklarnas justering. Använd detta för att skapa billboard-effekter och "
+"justera efter hastigheten."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
