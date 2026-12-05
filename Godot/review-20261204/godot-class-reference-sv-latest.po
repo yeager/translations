@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 03:27+0200\n"
+"POT-Creation-Date: 2026-12-05 03:34+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -90475,6 +90475,8 @@ msgid ""
 "Returns [code]true[/code] if the debugger is skipping breakpoints otherwise "
 "[code]false[/code]."
 msgstr ""
+"Returnerar [code]true[/code] om felsökaren hoppar över brytpunkter, annars "
+"[code]false[/code]."
 
 #: doc/classes/EngineDebugger.xml
 #, bbcode-text
@@ -90483,6 +90485,9 @@ msgid ""
 "just processing events every now and then when the script might get too "
 "busy, so that bugs like infinite loops can be caught."
 msgstr ""
+"Tvingar fram en bearbetningsloop för felsökningshändelser. Metoden används "
+"för att bearbeta händelser då och då när skriptet är upptaget, så att buggar "
+"som oändliga loopar kan upptäckas."
 
 #: doc/classes/EngineDebugger.xml
 #, bbcode-text
@@ -90500,6 +90505,9 @@ msgid ""
 "name] and [param arguments]. Enables/Disables the same profiler depending on "
 "[param enable] argument."
 msgstr ""
+"Anropar profilerarens anropbara [code]toggle[/code] med angivna [param name] "
+"och [param arguments]. Aktiverar eller inaktiverar samma profilerare "
+"beroende på argumentet [param enable]."
 
 #: doc/classes/EngineDebugger.xml
 #, bbcode-text
@@ -90513,6 +90521,15 @@ msgid ""
 "unlike [method EditorDebuggerPlugin._capture]. See the "
 "[EditorDebuggerPlugin] description for an example."
 msgstr ""
+"Registrerar en meddelandefångst med angivet [param name]. Om [param name] är "
+"\"my_message\" anropas den angivna anropsbara funktionen för meddelanden som "
+"börjar med \"my_message:\".\n"
+"Den anropsbara funktionen måste ta emot en meddelandesträng och en "
+"datauppsättning som argument. Funktionen ska returnera [code]true[/code] om "
+"meddelandet känns igen.\n"
+"[b]Obs:[/b] Funktionen får meddelandet utan prefixet, till skillnad från "
+"[method EditorDebuggerPlugin._capture]. Se beskrivningen av "
+"[EditorDebuggerPlugin] för ett exempel."
 
 #: doc/classes/EngineDebugger.xml
 #, bbcode-text
@@ -90526,7 +90543,7 @@ msgstr ""
 #: doc/classes/EngineDebugger.xml
 #, bbcode-text
 msgid "Removes a breakpoint with the given [param source] and [param line]."
-msgstr ""
+msgstr "Tar bort en brytpunkt med angiven [param source] och [param line]."
 
 #: doc/classes/EngineDebugger.xml
 #, bbcode-text
@@ -90538,12 +90555,12 @@ msgstr ""
 #: doc/classes/EngineDebugger.xml
 #, bbcode-text
 msgid "Sets the current debugging depth."
-msgstr ""
+msgstr "Anger det aktuella felsökningsdjupet."
 
 #: doc/classes/EngineDebugger.xml
 #, bbcode-text
 msgid "Sets the current debugging lines that remain."
-msgstr ""
+msgstr "Anger antalet felsökningsrader som återstår."
 
 #: doc/classes/EngineDebugger.xml
 #, bbcode-text
@@ -90622,6 +90639,15 @@ msgid ""
 "- Tonemap\n"
 "- Adjustments"
 msgstr ""
+"Resurs för miljönoder (som [WorldEnvironment]) som definierar flera "
+"miljöåtgärder (till exempel bakgrund med [Sky] eller [Color], "
+"omgivningsljus, dimma och skärpedjup). Parametrarna påverkar den slutliga "
+"renderingen av scenen. Åtgärderna utförs i följande ordning:\n"
+"- Skärpedjup oskärpa\n"
+"- Automatisk exponering\n"
+"- Glöd\n"
+"- Tonmappning\n"
+"- Justeringar"
 
 #: doc/classes/Environment.xml
 #: doc/classes/WorldEnvironment.xml
@@ -90632,7 +90658,7 @@ msgstr "Miljö och efterbehandling"
 #: doc/classes/Environment.xml
 #, bbcode-text
 msgid "High dynamic range lighting"
-msgstr ""
+msgstr "Belysning med stort dynamiskt omfång"
 
 #: doc/classes/Environment.xml
 #: doc/classes/Material.xml
@@ -90670,6 +90696,10 @@ msgid ""
 "with bright colors. Effective only if [member adjustment_enabled] is "
 "[code]true[/code]."
 msgstr ""
+"Justerar den renderade bildens ljusstyrka enkelt efter tonmappningen. Använd "
+"i stället [member tonemap_exposure] för att justera scenens ljusstyrka. Den "
+"tillämpas före tonmappningen och orsakar därför mer sällan problem med ljusa "
+"färger. Gäller bara om [member adjustment_enabled] är [code]true[/code]."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90681,6 +90711,13 @@ msgid ""
 "[b]Note:[/b] Color correction does not currently support HDR output due to "
 "only supporting values in the SDR (0.0 to 1.0) range."
 msgstr ""
+"Uppslagstabellen ([i]lookup table[/i], LUT) som ska användas för den "
+"inbyggda färggraderingen efter bearbetning. Du kan använda en [Texture2D] "
+"eller [Texture3D]. En [GradientTexture1D] fungerar som endimensionell LUT "
+"och en [Texture3D] som mer avancerad LUT. Gäller bara om [member "
+"adjustment_enabled] är [code]true[/code].\n"
+"[b]Obs:[/b] Färgkorrigering stöder för närvarande inte HDR-utdata eftersom "
+"endast värden i SDR-intervallet (0.0 till 1.0) stöds."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90692,6 +90729,11 @@ msgid ""
 "bright or too dark. Effective only if [member adjustment_enabled] is "
 "[code]true[/code]."
 msgstr ""
+"Om [member adjustment_contrast] ökas blir mörka värden mörkare och ljusa "
+"värden ljusare. Den här enkla justeringen tillämpas på den renderade bilden "
+"efter tonmappningen. När [member adjustment_contrast] är större än "
+"[code]1.0[/code] kan färger klippas om de blir för ljusa eller för mörka. "
+"Gäller bara om [member adjustment_enabled] är [code]true[/code]."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90701,6 +90743,9 @@ msgid ""
 "[code]adjustment_*[/code] properties will have no effect on the rendered "
 "scene."
 msgstr ""
+"Om [code]true[/code] aktiveras resursens [code]adjustment_*[/code]-"
+"egenskaper. Om [code]false[/code] har ändringar av resursens "
+"[code]adjustment_*[/code]-egenskaper ingen effekt på den renderade scenen."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90710,6 +90755,10 @@ msgid ""
 "the rendered image will be fully converted to a grayscale image. Effective "
 "only if [member adjustment_enabled] is [code]true[/code]."
 msgstr ""
+"Justerar den renderade bildens färgmättnad enkelt efter tonmappningen. Om "
+"[member adjustment_saturation] är [code]0.0[/code] omvandlas den renderade "
+"bilden helt till gråskala. Gäller bara om [member adjustment_enabled] är "
+"[code]true[/code]."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90807,7 +90856,7 @@ msgstr ""
 #: doc/classes/Environment.xml
 #, bbcode-text
 msgid "The background mode."
-msgstr ""
+msgstr "Bakgrundsläget."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90828,6 +90877,21 @@ msgid ""
 "the sky, with more blur closer to the camera. The highest mipmap resolution "
 "is used at a depth of [member Camera3D.far]."
 msgstr ""
+"Om värdet är större än [code]0.0[/code] (exklusivt) tonas dimmans färg över "
+"i bakgrundens [Sky]-färg, som hämtas från strålningskubkartan. Det medför en "
+"liten prestandakostnad när värdet är större än [code]0.0[/code]. [member "
+"background_mode] måste vara [constant BG_SKY].\n"
+"Detta kan simulera [url=https://en.wikipedia.org/wiki/"
+"Aerial_perspective]atmosfäriskt perspektiv[/url] i stora scener med gles "
+"dimma. Det är däremot mindre användbart vid tät dimma, eftersom himlen då "
+"lyser igenom. Vid [code]1.0[/code] hämtas dimmans färg helt från [Sky]. Vid "
+"[code]0.0[/code] är det atmosfäriska perspektivet inaktiverat.\n"
+"Observera att [Sky] inte samplas direkt. I stället samplas "
+"strålningskubkartan på en mipmap-nivå som beror på det renderade "
+"bildpunktens djup. Ju längre bort bildpunkten är, desto högre upplösning får "
+"den samplade mipmap-nivån. Den faktiska färgen blir därför en suddigare "
+"version av himlen, med mer oskärpa nära kameran. Den högsta mipmap-"
+"upplösningen används vid djupet [member Camera3D.far]."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90841,6 +90905,12 @@ msgid ""
 "will fully obscure the scene, at [code]0.0[/code] the fog will not be "
 "visible."
 msgstr ""
+"Dimtätheten. Effekten beror på valt läge för [member fog_mode]:\n"
+"[b]Exponentiellt dimläge:[/b] Högre värden ger tätare dimma. Dimman renderas "
+"exponentiellt, som i verkligheten.\n"
+"[b]Djupdimläge:[/b] Den maximala intensiteten hos djupdimman, som syns på "
+"avstånd (i förhållande till kameran). Vid [code]1.0[/code] döljer dimman "
+"scenen helt. Vid [code]0.0[/code] syns den inte."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90848,6 +90918,8 @@ msgid ""
 "The fog's depth starting distance from the camera. Only available when "
 "[member fog_mode] is set to [constant FOG_MODE_DEPTH]."
 msgstr ""
+"Startavståndet för djupdimman från kameran. Tillgängligt endast när [member "
+"fog_mode] är [constant FOG_MODE_DEPTH]."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90856,6 +90928,9 @@ msgid ""
 "Inspector by right-clicking the curve. Only available when [member fog_mode] "
 "is set to [constant FOG_MODE_DEPTH]."
 msgstr ""
+"Intensitetskurvan för djupdimman. I granskaren finns flera förinställningar "
+"som du kan välja genom att högerklicka på kurvan. Tillgänglig endast när "
+"[member fog_mode] är [constant FOG_MODE_DEPTH]."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90865,6 +90940,9 @@ msgid ""
 "Camera3D.far] value. Only available when [member fog_mode] is set to "
 "[constant FOG_MODE_DEPTH]."
 msgstr ""
+"Slutavståndet för djupdimman från kameran. Om värdet är [code]0[/code] "
+"används det aktuella värdet för kamerans [member Camera3D.far]. Tillgängligt "
+"endast när [member fog_mode] är [constant FOG_MODE_DEPTH]."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90898,7 +90976,7 @@ msgstr "Dimmans ljusstyrka. Högre värden ger ljusare dimma."
 #: doc/classes/Environment.xml
 #, bbcode-text
 msgid "The fog mode."
-msgstr ""
+msgstr "Dimläget."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90935,6 +91013,10 @@ msgid ""
 "[b]Note:[/b] The Compatibility renderer always uses [constant "
 "GLOW_BLEND_MODE_SCREEN] and [member glow_blend_mode] will have no effect."
 msgstr ""
+"Blandningsläget för glöd.\n"
+"[b]Obs:[/b] Kompatibilitetsrenderaren använder alltid [constant "
+"GLOW_BLEND_MODE_SCREEN]. Egenskapen [member glow_blend_mode] har då ingen "
+"effekt."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90960,6 +91042,17 @@ msgid ""
 "glow_map], and [member glow_map_strength]. This implementation is optimized "
 "to run on low-end devices and is less flexible as a result."
 msgstr ""
+"Om [code]true[/code] aktiveras glödeffekten. Den simulerar atmosfären i "
+"verkligheten och ögats/kamerans beteende genom att låta ljusa bildpunkter "
+"blöda ut över omgivande bildpunkter.\n"
+"[b]Obs:[/b] Med renderingsmetoden Mobile ser glöden annorlunda ut på grund "
+"av det lägre dynamiska omfånget.\n"
+"[b]Obs:[/b] Med renderingsmetoden Compatibility använder glöden en annan "
+"implementation. Vissa egenskaper är då inte tillgängliga och döljs i "
+"granskaren: [code]glow_levels/*[/code], [member glow_normalized], [member "
+"glow_strength], [member glow_blend_mode], [member glow_mix], [member "
+"glow_map] och [member glow_map_strength]. Den här implementationen är mindre "
+"flexibel men optimerad för enheter med låg prestanda."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -90979,6 +91072,10 @@ msgid ""
 "[code]glow_hdr_threshold + glow_hdr_scale[/code] will not have glow reduced "
 "in this way."
 msgstr ""
+"Jämnar ut övergången mellan värden under och över [member "
+"glow_hdr_threshold] genom att minska glöden för värden nära [member "
+"glow_hdr_threshold]. Värden över [code]glow_hdr_threshold + glow_hdr_scale[/"
+"code] påverkas inte av minskningen."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
@@ -91004,6 +91101,10 @@ msgid ""
 "(which only supports a lower dynamic range up to [code]2.0[/code]), this "
 "should be increased to [code]1.5[/code] to compensate."
 msgstr ""
+"Den övergripande ljusstyrkemultiplikatorn som tillämpas på glödeffekten "
+"precis innan den blandas med scenen. Med renderingsmetoden Mobile, som bara "
+"stöder ett lägre dynamiskt omfång på upp till [code]2.0[/code], bör värdet "
+"ökas till [code]1.5[/code] som kompensation."
 
 #: doc/classes/Environment.xml
 #, bbcode-text
