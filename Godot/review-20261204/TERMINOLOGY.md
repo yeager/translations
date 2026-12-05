@@ -6,6 +6,13 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 |---|---|---|
 | Animation | animering | FOSS term bank canonical term; use `animation` only in identifiers and fixed UI names. |
 | asset (game/content asset) | tillgång | Use for game-content assets such as models, textures, and audio. Keep `resurs` for Godot `Resource` objects and resource files; translate the UI feature `Asset Store` as `Tillgångsbutik` where it names the editor tab. |
+| Input Method Editor (IME) | inmatningsmetodredigerare (IME) | Popup associated with an input method; the Wikipedia link stays unchanged. |
+| title bar | namnlist | Established in the existing Godot Class Reference catalog. |
+| taskbar / Dock | aktivitetsfält / Dock | Use `Dock` for the macOS UI area. |
+| native window | systemfönster | Distinguish an operating-system window from an embedded window. |
+| virtual pixel | virtuell bildpunkt | Pixel unit used in virtualized/scaled window content. |
+| space switching | växling mellan arbetsytor | Desktop/workspace feature. |
+| window tiling | fönsterplacering sida vid sida | Window management feature. |
 | style box / StyleBox | stilruta / `StyleBox` | Translate the generic style box in prose; preserve the Godot class identifier. |
 | HMD | HMD | Keep the established acronym; inflect with a colon, e.g. `HMD:t` (singular definite) and `HMD:er` (plural). |
 | refresh rate | uppdateringsfrekvens | Screen/display refresh rate. |
