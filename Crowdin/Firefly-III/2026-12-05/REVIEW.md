@@ -5,17 +5,18 @@ Datum: 2026-12-06 · projekt 143875 · språk `sv-SE`.
 ## Utfört
 
 - Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
-- Skickade tidigare verifierade förslag och ytterligare **1 243 nya förslag** samt **11 rättningsförslag** i manuella och terminologigranskade batchar.
+- Skickade tidigare verifierade förslag och ytterligare **1 267 nya förslag** samt **11 rättningsförslag** i manuella och terminologigranskade batchar.
 - Rättade `Page settings` till **Sidinställningar**.
 - Batch 27: 40 nya strängar och två reviderade förslag. Alla 40 förslag och båda rättningarna verifierade med Crowdin Cloud API.
 - Kontrollerade batch 27 med Crowdin QA, `l10n-lint`, aktuell `hunspell-sv`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. `l10n-lint`: 0 fel och 0 varningar. QA-flaggor bedömdes manuellt; vissa gäller tekniska namn, platshållare och dubblettkontroller.
 
 - Batch 28: 40 nya strängar. Alla 40 förslag verifierade i Crowdin Cloud API. `l10n-lint`: 0 fel och 0 varningar; QA-flaggor granskades manuellt.
 - Batch 29: 40 nya strängar. Alla 40 förslag verifierade i Crowdin Cloud API. Firefly III hade 0 l10n-lint-fel och en falsk positiv varning för NIST-länken; JabRef hade 0 fel och 0 varningar. Crowdin QA-flaggor granskades manuellt.
+- Batch 30: 24 nya strängar. Alla 24 förslag verifierade i Crowdin Cloud API. Firefly III hade 0 l10n-lint-fel och 2 varningar kring källans ellipsform; JabRef hade 0 fel och 0 varningar. Crowdin QA-flaggor granskades manuellt.
 
 ## Aktuell status
 
-- Crowdin har 4 033 källsträngar. Den aktuella språklistan innehåller **3 929 strängar med svenskt förslag** och **104 utan aktuellt förslag**. Listan kan utelämna väntande förslag.
+- Crowdin har 4 033 källsträngar. Den aktuella språklistan innehåller **3 929 strängar med svenskt förslag** och **104 utan aktuellt förslag i språklistan; samtliga dessa har nu granskade väntande förslag**. Listan kan utelämna väntande förslag.
 - Batch 27 kontrollerades sträng för sträng före granskningen; inga befintliga förslag fanns då. Efter inskick verifierades den exakta måltexten via API.
 - Granskningen fortsätter. Förslag kan behöva godkännas av projektets korrekturläsare.
 
