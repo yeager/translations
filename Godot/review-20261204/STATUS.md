@@ -2414,3 +2414,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 Translated 12 OpenXR composition layer, frame info, reference space, debug naming, render target, pose, and unregister descriptions. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 19,130 translated, 5,563 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 501 — 2026-12-05
+
+Translated 12 OpenXR extension unregister, resolution, result, blend mode, and binding modifier descriptions. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 19,142 translated, 5,551 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
