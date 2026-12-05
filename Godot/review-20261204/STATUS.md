@@ -2288,3 +2288,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 Translated 12 Node accessibility, process mode, and threaded processing descriptions. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,878 translated, 5,815 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 480 — 2026-12-05
+
+Translated 12 Node physics interpolation, duplication flags, internal placement, and automatic translation descriptions. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,890 translated, 5,803 empty, 2 fuzzy of 24,695. The embedded code sample was preserved verbatim.
+
+Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
