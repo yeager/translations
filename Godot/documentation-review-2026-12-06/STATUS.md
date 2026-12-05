@@ -20,3 +20,9 @@
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization review passed. reStructuredText references, abbreviation markup, and inline code were checked. `svlang` rated the text 10/10; its remaining rare-word flags are Godot/product terms. Hunspell flags were reviewed as format names and technical terminology.
 - The `Max Rate` breadcrumb follows the exact Godot Editor TM translation `Maximal takt` and the corrected full documentation catalog was uploaded/read back again. All 20 translations still match exactly.
 - Applied project-term refinements before final readback: `Loop mode` follows the Swedish FOSS term bank (`Slinga-läge`), while `Max Rate` follows the exact Godot Editor TM (`Maximal takt`). The revised file was uploaded and verified again.
+
+## Batch 004
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty strings about WAV loops and Ogg Vorbis/MP3 import, uploaded the full catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 20,596 translated, 9,126 empty, 0 fuzzy of 29,722; Weblate reports 1,563 failing checks.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. reStructuredText links and inline code were checked. Used Godot terminology and exact prior TM matches for `Beat Count` and `Bar Beats`, plus Swedish FOSS term bank entries for `Loop mode` and `Beats Per Minute`. `svlang` rated the reviewed text 10/10; Hunspell flags were reviewed as identifiers, formats, and technical terms. No Swedish letter triplets.
