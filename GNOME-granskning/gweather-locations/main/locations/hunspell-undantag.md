@@ -99,3 +99,6 @@ Batch 2321–2400 (`sv_SE`) gav flaggningar för malaysiska, maldiviska, maltesi
 
 
 Batch 2401–2480 (`sv_SE`) gav 62 unika flaggningar. Samtliga är geografiska egennamn eller namnleder från ortnamn i Mexiko, Mikronesiska federationen, Moldavien, Monaco, Mongoliet, Montenegro, Marocko, Moçambique, Myanmar, Namibia, Nepal och Nederländerna. Exempel på justerade former som också flaggas är `Fès`, `Meknès`, `Nouaceur`, `Ouarzazate`, `Tétouan` och `Yangon`; `aan` är en nederländsk namnled i `Alphen aan den Rijn`. `s-Hertogenbosch` är Hunspell-tokenisering av `'s-Hertogenbosch`. Inga vanliga svenska stavfel hittades.
+
+
+Batch 2481–2560 (`sv_SE`) gav 52 unika flaggningar. Samtliga är geografiska egennamn eller namnleder från ortnamn på Saba, Nya Zeeland, Nicaragua, Niger, Nigeria, Niue, Jamaica, Nordkorea, Nordmarianerna och Norge. De korrigerade norska formerna `Førde` och `Rørvik` flaggas också, men deras `ø` är del av de officiella namnen. Inga vanliga svenska stavfel hittades.
