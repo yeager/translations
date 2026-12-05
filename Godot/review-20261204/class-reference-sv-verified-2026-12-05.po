@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 06:28+0200\n"
+"POT-Creation-Date: 2026-12-05 06:31+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -109105,11 +109105,14 @@ msgid ""
 "horizontally. Child controls are rearranged automatically when their minimum "
 "size changes."
 msgstr ""
+"En variant av [BoxContainer] som endast kan ordna sina underordnade "
+"kontroller vågrätt. Kontrollerna ordnas om automatiskt när deras minsta "
+"storlek ändras."
 
 #: doc/classes/HeightMapShape3D.xml
 #, bbcode-text
 msgid "A 3D heightmap shape used for physics collision."
-msgstr ""
+msgstr "En tredimensionell kollisionsform som bygger på en höjdkarta."
 
 #: doc/classes/HeightMapShape3D.xml
 #, bbcode-text
@@ -109154,6 +109157,44 @@ msgid ""
 "bodies (that is, non-frozen [RigidBody3D] nodes); to use a scaled "
 "[HeightMapShape3D] with those, you will need to use Jolt Physics."
 msgstr ""
+"En tredimensionell kollisionsform som bygger på en höjdkarta och är avsedd "
+"att användas med [CollisionShape3D]. Den används oftast för terräng där "
+"hörnpunkterna ligger i ett regelbundet rutnät.\n"
+"Höjdkartan representeras av ett tvådimensionellt rutnät med höjdvärden som "
+"anger rutnätspunkternas position längs Y-axeln. Avståndet mellan punkterna "
+"är en enhet längs X- och Z-axlarna, och rutnätet är centrerat kring origo "
+"för noden [CollisionShape3D]. Internt delas varje ruta i rutnätet upp i två "
+"trianglar.\n"
+"På grund av höjdkartans natur går det inte att modellera överhäng eller "
+"grottor, eftersom de skulle kräva flera hörnpunkter på samma höjd. Du kan "
+"göra hål i kollisionsformen genom att tilldela [constant @GDScript.NAN] som "
+"höjdvärde för de hörnpunkter som ska tas bort. Därefter kan du lägga in nät "
+"med egna separata kollisionsformer för att skapa överhäng, grottor och "
+"liknande.\n"
+"[b]Prestanda:[/b] [HeightMapShape3D] är snabbare att kollisionskontrollera "
+"än [ConcavePolygonShape3D], men betydligt långsammare än enkla former som "
+"[BoxShape3D].\n"
+"En höjdkartskollisionsform kan också skapas från en [Image]-referens:\n"
+"[codeblocks]\n"
+"[gdscript]\n"
+"var heightmap_texture = ResourceLoader.load(\"res://heightmap_image.exr\")\n"
+"var heightmap_image = heightmap_texture.get_image()\n"
+"heightmap_image.convert(Image.FORMAT_RF)\n"
+"\n"
+"var height_min = 0.0\n"
+"var height_max = 10.0\n"
+"\n"
+"update_map_data_from_image(heightmap_image, height_min, height_max)\n"
+"[/gdscript]\n"
+"[/codeblocks]\n"
+"[b]Observera:[/b] Om du behöver ett avstånd mellan punkterna som skiljer sig "
+"från en enhet kan du ändra formens [member Node3D.scale]. Tänk dock på att "
+"GodotPhysics3D inte stöder olikformig skalning: Y-axeln måste skalas lika "
+"mycket som X- och Z-axlarna. Därför måste värdena i [member map_data] "
+"förskalas med skalningsvärdets invers. Observera även att GodotPhysics3D "
+"inte stöder någon skalning alls för dynamiska kroppar (det vill säga icke-"
+"frysta noder av typen [RigidBody3D]). Om du vill använda en skalad "
+"[HeightMapShape3D] med sådana kroppar måste du använda Jolt Physics."
 
 #: doc/classes/HeightMapShape3D.xml
 #, bbcode-text
@@ -109161,6 +109202,8 @@ msgid ""
 "Returns the largest height value found in [member map_data]. Recalculates "
 "only when [member map_data] changes."
 msgstr ""
+"Returnerar det högsta höjdvärdet i [member map_data]. Värdet beräknas om "
+"endast när [member map_data] ändras."
 
 #: doc/classes/HeightMapShape3D.xml
 #, bbcode-text
@@ -109168,6 +109211,8 @@ msgid ""
 "Returns the smallest height value found in [member map_data]. Recalculates "
 "only when [member map_data] changes."
 msgstr ""
+"Returnerar det lägsta höjdvärdet i [member map_data]. Värdet beräknas om "
+"endast när [member map_data] ändras."
 
 #: doc/classes/HeightMapShape3D.xml
 #, bbcode-text
@@ -109185,6 +109230,18 @@ msgid ""
 "HDR format is recommended. Using 8-bit height data, or a format like PNG "
 "that Godot imports as 8-bit, will result in a terraced terrain."
 msgstr ""
+"Uppdaterar [member map_data] med data som läses från en [Image]-referens. "
+"Höjdkartans [member map_width] och [member map_depth] ändras automatiskt så "
+"att de motsvarar bildens fullständiga bredd och höjd.\n"
+"Bilden måste ha formatet [constant Image.FORMAT_RF] (32 bitar), [constant "
+"Image.FORMAT_RH] (16 bitar) eller [constant Image.FORMAT_R8] (8 bitar).\n"
+"Varje bildpunkt läses som ett flyttal i intervallet [code]0.0[/code] (svart) "
+"till [code]1.0[/code] (vitt). Värdet skalas om till intervallet mellan "
+"[param height_min] och [param height_max] för att ge det slutliga "
+"höjdvärdet.\n"
+"[b]Observera:[/b] Vi rekommenderar höjdkartor med 16- eller 32-bitars data "
+"lagrade i EXR- eller HDR-format. 8-bitars höjddata, eller format som PNG som "
+"Godot läser in med 8 bitar, ger en terräng med trappsteg."
 
 #: doc/classes/HeightMapShape3D.xml
 #, bbcode-text
@@ -109192,6 +109249,8 @@ msgid ""
 "Heightmap data. The array's size must be equal to [member map_width] "
 "multiplied by [member map_depth]."
 msgstr ""
+"Höjdkartans data. Arrayens storlek måste vara lika med [member map_width] "
+"multiplicerat med [member map_depth]."
 
 #: doc/classes/HeightMapShape3D.xml
 #, bbcode-text
@@ -109199,6 +109258,8 @@ msgid ""
 "Number of vertices in the depth of the heightmap. Changing this will resize "
 "the [member map_data]."
 msgstr ""
+"Antalet hörnpunkter längs höjdkartans djup. Om värdet ändras "
+"storleksanpassas [member map_data]."
 
 #: doc/classes/HeightMapShape3D.xml
 #, bbcode-text
@@ -109206,6 +109267,8 @@ msgid ""
 "Number of vertices in the width of the heightmap. Changing this will resize "
 "the [member map_data]."
 msgstr ""
+"Antalet hörnpunkter längs höjdkartans bredd. Om värdet ändras "
+"storleksanpassas [member map_data]."
 
 #: doc/classes/HFlowContainer.xml
 #, bbcode-text
@@ -109213,6 +109276,8 @@ msgid ""
 "A container that arranges its child controls horizontally and wraps them "
 "around at the borders."
 msgstr ""
+"En behållare som ordnar sina underordnade kontroller vågrätt och radbryter "
+"dem vid kanterna."
 
 #: doc/classes/HFlowContainer.xml
 #, bbcode-text
@@ -109221,6 +109286,9 @@ msgid ""
 "horizontally, wrapping them around at the borders. This is similar to how "
 "text in a book wraps around when no more words can fit on a line."
 msgstr ""
+"En variant av [FlowContainer] som endast kan ordna sina underordnade "
+"kontroller vågrätt och radbryter dem vid kanterna. Det liknar hur text i en "
+"bok radbryts när fler ord inte får plats på samma rad."
 
 #: doc/classes/HingeJoint3D.xml
 #, bbcode-text
@@ -109228,6 +109296,8 @@ msgid ""
 "A physics joint that restricts the rotation of a 3D physics body around an "
 "axis relative to another physics body."
 msgstr ""
+"En fysikled som begränsar en tredimensionell fysikkropps rotation runt en "
+"axel i förhållande till en annan fysikkropp."
 
 #: doc/classes/HingeJoint3D.xml
 #, bbcode-text
