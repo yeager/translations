@@ -26,3 +26,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 consecutive empty strings about WAV loops and Ogg Vorbis/MP3 import, uploaded the full catalog, and downloaded it again.
 - Verified exact entry-by-entry changes: 20,596 translated, 9,126 empty, 0 fuzzy of 29,722; Weblate reports 1,563 failing checks.
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. reStructuredText links and inline code were checked. Used Godot terminology and exact prior TM matches for `Beat Count` and `Bar Beats`, plus Swedish FOSS term bank entries for `Loop mode` and `Beats Per Minute`. `svlang` rated the reviewed text 10/10; Hunspell flags were reviewed as identifiers, formats, and technical terms. No Swedish letter triplets.
+
+## Batch 005
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries about audio quality and 3D import formats, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 20,616 translated, 9,106 empty, 0 fuzzy of 29,722; Weblate reports 1,563 failing checks.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. reStructuredText targets, links, and inline code were preserved. `svlang` rated the reviewed prose 10/10. Hunspell flags were reviewed as codec, product and API names. No Swedish letter triplets.
