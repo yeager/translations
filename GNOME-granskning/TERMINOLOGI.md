@@ -1413,6 +1413,11 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Death (contact date field) | Dödsdatum | Fältet innehåller kontaktens dödsdatum, inte ett allmänt tillstånd. |
 | Free/Busy (contact link) | Ledig/upptagen | Kontaktens tillgänglighetslänk; skriv den andra delen med gemen. |
 | Manager (contact job field) | Chef | Personen som är chef till kontakten. |
+| GEO Location (contact coordinate field) | Geografisk plats | Etikett för kontaktens geografiska koordinater. |
+| Position / Job Title (contact job fields) | Befattning | Kontaktens tjänsteroll eller befattning. |
+| Assistant (contact job field) | Assistent | VCard-fältet kan avse en assistent; ”sekreterare” är för snävt. |
+| Duplicate Contact Detected | En dubblettkontakt hittades | Dialogrubrik vid en kontakt med samma namn eller e-postadress. |
+| Conflicting Contact | Kontakt med motstridiga uppgifter | Rubrik för kontaktuppgifterna som orsakar en konflikt i sammanfogningsdialogen. |
 | Geo (contact field) | Koordinater | Fältet innehåller kontaktens latitud och longitud. |
 | Anniversary (contact date field) | Årsdag | Kontaktens årsdag; använd en icke-nordisk accelerator vid behov. |
 | Quick-Add (contact dialog) | snabbregistrering av kontakt | Dialogen skapar en kontakt med de vanligaste uppgifterna; använd inte *snabbinläggning*. |
