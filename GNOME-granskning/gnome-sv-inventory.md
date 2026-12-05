@@ -1,8 +1,8 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-05 00:03 UTC; rapport uppdaterad 2026-12-05 21:23 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-05 00:03 UTC; rapport uppdaterad 2026-12-05 21:51 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
-Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-05.json) — 393 kompletta kataloger samt granskade rättelser i 48 pågående kataloger.
+Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-05.json) — 393 kompletta kataloger samt granskade rättelser i 49 pågående kataloger.
 
 ## GNOME:s översättningsstatus
 
@@ -17,16 +17,16 @@ Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsr
 
 Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 2 komplett(e) katalog(er), varav 0 insändningsbara just nu.
 
-- Kataloger med granskningspost: 529
+- Kataloger med granskningspost: 530
 - Helt klara och inskickade: 167
 - Helt klara utan ändringar: 4
 - Granskade och klara i inskickningskö: 2
 - Insändningsbara ur kön just nu: 0
-- Kataloger blockerade eller arkiverade: 65
-- Kataloger med ändringar i granskningsarkivet: 443
+- Kataloger blockerade eller arkiverade: 66
+- Kataloger med ändringar i granskningsarkivet: 444
 - Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: 274
-- Ändrade PO-poster i granskningsarkivet: 39,717
-- Kataloger där lokal radgranskning återstår: 65
+- Ändrade PO-poster i granskningsarkivet: 39,789
+- Kataloger där lokal radgranskning återstår: 64
 - Strängar totalt: 229,688
 
 Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstiden. När en senare inskickning har verifierats mot aktuell POT och sammanslagen PO används dess statistik för katalogen. Historiska gransknings- eller inskickningsnoteringar vars statistik inte matchar dagens inventering eller som saknar verifiering mot aktuell POT listas separat under **Aktuell POT-verifiering eller statistikmatchning saknas**; de räknas inte som klara och får inget `X`. Arkiverade moduler och andra blockerade kataloger listas separat och räknas inte som lokalt granskningsarbete. **Klar lokalt** visar `X` endast när den aktuella katalogen har verifierats komplett och fuzzy-fri. **Ändringar** är antalet ändrade aktiva PO-poster i den arkiverade granskningen.
@@ -219,7 +219,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Gränssnitt | Default (99% translated) | [gnome-control-center](https://l10n.gnome.org/vertimus/gnome-control-center/main/po/sv/) | main | 2140 | 27 | 5 | Behöver arbete | X | 71 | Klar lokalt (2026-12-05): Tidigare inskickning 1583103 var komplett och verifierad. Vid eftergranskning 2026-12-05 hittades ytterligare 30 lokala ändringar efter uppladdningen; totalt 71 ändrade PO-poster mot arkiverat original, varav 5 nya och 66 rättade. Inte uppladdad: Damned Lies saknar UploadTranslation och visar aktivitet på gnome-51 för samma modul. [original](gnome-control-center/main/po/gnome-control-center.main.sv.original.po), [granskad](gnome-control-center/main/po/gnome-control-center.main.sv.reviewed.po), [diff](gnome-control-center/main/po/gnome-control-center.main.sv.review.diff), [notering](gnome-control-center/main/po/README.md) |
 | Gränssnitt | Default (99% translated) | [gnome-control-center](https://l10n.gnome.org/vertimus/gnome-control-center/gnome-51/po/sv/) | gnome-51 | 2149 | 0 | 0 | Klar | X | 41 | Klar lokalt (2026-12-05): Katalogen är komplett mot senaste POT: 2149/0/0. 41 befintliga PO-poster ändrade; 0 nya. Main-grenen har pågående aktivitet och Damned Lies saknar UploadTranslation, så inskickning är tillfälligt blockerad. [original](gnome-control-center/gnome-51/po/gnome-control-center.gnome-51.sv.original.po), [granskad](gnome-control-center/gnome-51/po/gnome-control-center.gnome-51.sv.reviewed.po), [diff](gnome-control-center/gnome-51/po/gnome-control-center.gnome-51.sv.review.diff), [notering](gnome-control-center/gnome-51/po/README.md) |
 
-## Blockerade eller arkiverade (65)
+## Blockerade eller arkiverade (66)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -262,6 +262,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Dokumentation | Default (71% translated) | [gnome-photos](https://l10n.gnome.org/module/gnome-photos/) | master | 46 | 0 | 0 | Klar |  | — | Blockerad (2026-12-02): Damned Lies modulsidan kontrollerad 2026-12-02; den markerar modulen som arkiverad och anger uttryckligen: “This module has been archived. It is only kept for statistical purposes. Please don’t translate it any more.” Ingen ny granskning eller uppladdning görs. |
 | Gränssnitt | Default (99% translated) | [gnome-schedule](https://l10n.gnome.org/module/gnome-schedule/) | master | 244 | 0 | 0 | Klar |  | — | Blockerad (2026-12-02): Damned Lies modulsidan kontrollerad 2026-12-02; den markerar modulen som arkiverad och anger uttryckligen: “This module has been archived. It is only kept for statistical purposes. Please don’t translate it any more.” Ingen ny granskning eller uppladdning görs. |
 | Gränssnitt | Default (99% translated) | [gnome-screenshot](https://l10n.gnome.org/module/gnome-screenshot/) | master | 62 | 0 | 0 | Klar |  | — | Blockerad (2026-12-02): Damned Lies modulsidan kontrollerad 2026-12-02; den markerar modulen som arkiverad och anger uttryckligen: “This module has been archived. It is only kept for statistical purposes. Please don’t translate it any more.” Ingen ny granskning eller uppladdning görs.  |
+| Dokumentation | Default (71% translated) | [gnome-sudoku](https://l10n.gnome.org/vertimus/gnome-sudoku/gnome-51/help/sv/) | gnome-51 | 118 | 0 | 0 | Klar | X | 72 | Blockerad (2026-12-05): 118 poster radgranskade mot aktuell POT; 72 befintliga översättningar rättade. 118/0/0. msgfmt, msgcmp, strukturkontroll och l10n-lint (0 fel/0 varningar) godkända; Hunspell-undantag dokumenterade. Inskickning blockerad av Damned Lies-varning: endast en gren får ha aktivitet åt gången, och aktivitetssidan anger den andra grenen som main. Inget inskickat. [original](gnome-sudoku/gnome-51/help/gnome-sudoku-help.gnome-51.sv.original.po), [granskad](gnome-sudoku/gnome-51/help/gnome-sudoku-help.gnome-51.sv.reviewed.po), [diff](gnome-sudoku/gnome-51/help/gnome-sudoku-help.gnome-51.sv.review.diff), [notering](gnome-sudoku/gnome-51/help/README.md) |
 | Gränssnitt | Default (99% translated) | [gnome-video-arcade](https://l10n.gnome.org/module/gnome-video-arcade/) | master | 224 | 0 | 0 | Klar |  | — | Blockerad (2026-12-02): Damned Lies modulsidan kontrollerad 2026-12-02; den markerar modulen som arkiverad och anger uttryckligen: “This module has been archived. It is only kept for statistical purposes. Please don’t translate it any more.” Ingen ny granskning eller uppladdning görs. |
 | Dokumentation | Default (71% translated) | [gnome-video-arcade](https://l10n.gnome.org/module/gnome-video-arcade/) | master | 129 | 0 | 0 | Klar |  | — | Blockerad (2026-12-02): Damned Lies modulsidan kontrollerad 2026-12-02; den markerar modulen som arkiverad och anger uttryckligen: “This module has been archived. It is only kept for statistical purposes. Please don’t translate it any more.” Ingen ny granskning eller uppladdning görs. |
 | Gränssnitt | Default (99% translated) | [goobox](https://l10n.gnome.org/module/goobox/) | master | 149 | 0 | 0 | Klar |  | — | Blockerad (2026-12-02): Damned Lies modulsidan kontrollerad 2026-12-02; den markerar modulen som arkiverad och anger uttryckligen: “This module has been archived. It is only kept for statistical purposes. Please don’t translate it any more.” Ingen ny granskning eller uppladdning görs. |
@@ -568,7 +569,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Gränssnitt | Default (99% translated) | [yelp](https://l10n.gnome.org/vertimus/yelp/master/po/sv/) | master | 83 | 0 | 0 | Klar |  | 4 | Kräver verifiering mot aktuell POT (2026-11-23): Historisk inskickning; aktuell katalog är inte verifierad mot POT. Hela 83-posterskatalogen är radgranskad: 4 befintliga översättningar har korrigerats och 0 oöversatta eller fuzzy återstår. msgfmt, msgcmp, l10n-lint samt platshållar- och acceleratorgranskning saknar fel. Skickad till Damned Lies 2026-11-23 med kommentaren ”Granskad och klar”. [original](yelp/master/po/yelp.master.sv.original.po), [granskad](yelp/master/po/yelp.master.sv.reviewed.po), [diff](yelp/master/po/yelp.master.sv.review.diff), [notering](yelp/master/po/README.md) |
 | Gränssnitt | Default (99% translated) | [yelp-xsl](https://l10n.gnome.org/vertimus/yelp-xsl/master/po/sv/) | master | 64 | 0 | 0 | Klar |  | 0 | Kräver verifiering mot aktuell POT (2026-11-23): Hela 64-posterskatalogen är radgranskad mot aktuell POT: 0 oöversatta, 0 fuzzy och ingen textändring var motiverad. msgfmt, msgcmp, l10n-lint och XML-platshållarjämförelse saknar fel. Skickad till Damned Lies 2026-11-23 med kommentaren ”Granskad och allt ser bra ut”. [original](yelp-xsl/master/po/yelp-xsl.master.sv.original.po), [granskad](yelp-xsl/master/po/yelp-xsl.master.sv.reviewed.po), [diff](yelp-xsl/master/po/yelp-xsl.master.sv.review.diff), [notering](yelp-xsl/master/po/README.md) |
 
-## Lokal radgranskning återstår (65)
+## Lokal radgranskning återstår (64)
 
 | Typ | Kategori | Modul | Gren | Översatta | Fuzzy | Oöversatta | GNOME-status / statistik | Klar lokalt | Ändringar | Lokal granskning |
 |---|---|---|---|---:|---:|---:|---|:---:|---:|---|
@@ -609,7 +610,6 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Dokumentation | Default (71% translated) | [gnome-calculator](https://l10n.gnome.org/vertimus/gnome-calculator/gnome-51/help/sv/) | gnome-51 | 399 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [gnome-robots](https://l10n.gnome.org/vertimus/gnome-robots/main/help/sv/) | main | 163 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [gnome-software](https://l10n.gnome.org/vertimus/gnome-software/main/help/sv/) | main | 157 | 0 | 0 | Klar |  | — | Ej granskad |
-| Dokumentation | Default (71% translated) | [gnome-sudoku](https://l10n.gnome.org/vertimus/gnome-sudoku/gnome-51/help/sv/) | gnome-51 | 118 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [gnome-system-monitor](https://l10n.gnome.org/vertimus/gnome-system-monitor/main/help/sv/) | main | 258 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [gnome-terminal](https://l10n.gnome.org/vertimus/gnome-terminal/master/help/sv/) | master | 496 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [gnome-terminal](https://l10n.gnome.org/vertimus/gnome-terminal/gnome-51/help/sv/) | gnome-51 | 496 | 0 | 0 | Klar |  | — | Ej granskad |
