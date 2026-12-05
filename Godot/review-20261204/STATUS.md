@@ -2306,3 +2306,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 Translated 12 Node2D and Node3D coordinate, rotation, scale, skew, and base class descriptions. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,914 translated, 5,779 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 483 — 2026-12-05
+
+Translated 12 Node3D gizmo, transform, world, rotation, scale, translation, and visibility descriptions. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,926 translated, 5,767 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
