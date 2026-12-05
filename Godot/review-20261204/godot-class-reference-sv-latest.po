@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 02:20+0200\n"
+"POT-Creation-Date: 2026-12-05 02:23+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -80264,6 +80264,30 @@ msgid ""
 "To use an [EditorResourceConversionPlugin], register it using the [method "
 "EditorPlugin.add_resource_conversion_plugin] method first."
 msgstr ""
+"[EditorResourceConversionPlugin] anropas när användaren öppnar kontextmenyn "
+"för en resurs i redigerarens inspektör. Relevanta konverteringstillägg visas "
+"som menyalternativ för att konvertera resursen till en måltyp.\n"
+"Nedan följer ett enkelt exempel på ett tillägg som konverterar "
+"[ImageTexture] till [PortableCompressedTexture2D].\n"
+"[codeblocks]\n"
+"[gdscript]\n"
+"extends EditorResourceConversionPlugin\n"
+"\n"
+"func _handles(resource: Resource):\n"
+"\treturn resource is ImageTexture\n"
+"\n"
+"func _converts_to():\n"
+"\treturn \"PortableCompressedTexture2D\"\n"
+"\n"
+"func _convert(itex: Resource):\n"
+"\tvar ptex = PortableCompressedTexture2D.new()\n"
+"\tptex.create_from_image(itex.get_image(), "
+"PortableCompressedTexture2D.COMPRESSION_MODE_LOSSLESS)\n"
+"\treturn ptex\n"
+"[/gdscript]\n"
+"[/codeblocks]\n"
+"Om du vill använda [EditorResourceConversionPlugin] måste du först "
+"registrera det med [method EditorPlugin.add_resource_conversion_plugin]."
 
 #: doc/classes/EditorResourceConversionPlugin.xml
 #, bbcode-text
@@ -80343,6 +80367,17 @@ msgid ""
 "custom_option_index[/code] is safe (this is what the default items in the "
 "\"New\" section use)."
 msgstr ""
+"Den virtuella metoden anropas när kontextmenyn för en redigerbar "
+"[EditorResourcePicker] uppdateras. Implementera metoden om du vill ersätta "
+"avsnittet med alternativen \"Ny\" med egna alternativ. [param menu_node] är "
+"en referens till noden [PopupMenu].\n"
+"[b]Obs:[/b] Implementera [method _handle_menu_selected] för att hantera de "
+"anpassade alternativen.\n"
+"[b]Obs:[/b] Inbyggda relevanta alternativ (\"Läs in\", \"Kopiera\", "
+"\"Klistra in\" med flera) läggs automatiskt till i [param menu_node] efteråt "
+"med hårdkodade ID:n från [code]0[/code]. Använd ID:n som inte krockar för de "
+"anpassade alternativen. Intervallet [code]id = 100 + custom_option_index[/"
+"code] är säkert (det används av standardalternativen i avsnittet \"Ny\")."
 
 #: doc/classes/EditorResourcePicker.xml
 #, bbcode-text
@@ -80412,6 +80447,7 @@ msgstr ""
 #, bbcode-text
 msgid "A node used to generate previews of resources or files."
 msgstr ""
+"Nod som används för att skapa förhandsvisningar av resurser eller filer."
 
 #: doc/classes/EditorResourcePreview.xml
 #, bbcode-text
@@ -80420,6 +80456,9 @@ msgid ""
 "[b]Note:[/b] This class shouldn't be instantiated directly. Instead, access "
 "the singleton using [method EditorInterface.get_resource_previewer]."
 msgstr ""
+"Den här noden skapar förhandsvisningar av resurser eller filer.\n"
+"[b]Obs:[/b] Klassen ska inte instansieras direkt. Använd i stället [method "
+"EditorInterface.get_resource_previewer] för att komma åt singletonen."
 
 #: doc/classes/EditorResourcePreview.xml
 #, bbcode-text
@@ -80448,6 +80487,14 @@ msgid ""
 "receiver_func] will still be called, but the preview will be [code]null[/"
 "code]."
 msgstr ""
+"Lägger [param resource], som redigeras, i kön för förhandsvisning. När "
+"förhandsvisningen är klar anropas [param receiver_func] på mottagaren [param "
+"receiver]. Funktionen måste ta emot fyra argument: sökvägen [String], "
+"förhandsvisningen [Texture2D], miniatyrförhandsvisningen [Texture2D] och "
+"användardata [Variant]. [param userdata] kan innehålla vad som helst och "
+"skickas tillbaka när [param receiver_func] anropas.\n"
+"[b]Obs:[/b] Om det inte går att skapa en förhandsvisning anropas [param "
+"receiver_func] ändå, men förhandsvisningen är då [code]null[/code]."
 
 #: doc/classes/EditorResourcePreview.xml
 #, bbcode-text
@@ -80462,6 +80509,14 @@ msgid ""
 "receiver_func] will still be called, but the preview will be [code]null[/"
 "code]."
 msgstr ""
+"Lägger resursfilen på [param path] i kön för förhandsvisning. När "
+"förhandsvisningen är klar anropas [param receiver_func] på mottagaren [param "
+"receiver]. Funktionen måste ta emot fyra argument: sökvägen [String], "
+"förhandsvisningen [Texture2D], miniatyrförhandsvisningen [Texture2D] och "
+"användardata [Variant]. [param userdata] kan innehålla vad som helst och "
+"skickas tillbaka när [param receiver_func] anropas.\n"
+"[b]Obs:[/b] Om det inte går att skapa en förhandsvisning anropas [param "
+"receiver_func] ändå, men förhandsvisningen är då [code]null[/code]."
 
 #: doc/classes/EditorResourcePreview.xml
 #, bbcode-text
@@ -80488,6 +80543,9 @@ msgid ""
 "Custom code to generate previews. Check [member EditorSettings.filesystem/"
 "file_dialog/thumbnail_size] to find a proper size to generate previews at."
 msgstr ""
+"Egen kod för att skapa förhandsvisningar. Läs [member "
+"EditorSettings.filesystem/file_dialog/thumbnail_size] om du vill veta vilken "
+"storlek som passar."
 
 #: doc/classes/EditorResourcePreviewGenerator.xml
 #, bbcode-text
@@ -80514,6 +80572,15 @@ msgid ""
 "EditorResourceTooltipPlugin._make_tooltip_for_path] (like image size, sample "
 "length etc.)."
 msgstr ""
+"Skapa en förhandsvisning av resursen med den angivna storleken. Metoden "
+"måste alltid implementeras.\n"
+"Om metoden returnerar [code]null[/code] räknas det som ett godkänt sätt att "
+"misslyckas och låta en annan generator ta över.\n"
+"Var försiktig: funktionen anropas alltid från en tråd, inte från "
+"huvudtråden.\n"
+"Du kan ändra ordlistan [param metadata] och lagra filspecifika metadata där, "
+"till exempel bildstorlek eller samplingslängd. De kan användas i [method "
+"EditorResourceTooltipPlugin._make_tooltip_for_path]."
 
 #: doc/classes/EditorResourcePreviewGenerator.xml
 #, bbcode-text
@@ -80530,6 +80597,16 @@ msgid ""
 "EditorResourceTooltipPlugin._make_tooltip_for_path] (like image size, sample "
 "length etc.)."
 msgstr ""
+"Skapa en förhandsvisning direkt från sökvägen med den angivna storleken. "
+"Metoden är valfri, eftersom standardkoden läser in resursen och anropar "
+"[method _generate].\n"
+"Om metoden returnerar [code]null[/code] räknas det som ett godkänt sätt att "
+"misslyckas och låta en annan generator ta över.\n"
+"Var försiktig: funktionen anropas alltid från en tråd, inte från "
+"huvudtråden.\n"
+"Du kan ändra ordlistan [param metadata] och lagra filspecifika metadata där, "
+"till exempel bildstorlek eller samplingslängd. De kan användas i [method "
+"EditorResourceTooltipPlugin._make_tooltip_for_path]."
 
 #: doc/classes/EditorResourcePreviewGenerator.xml
 #, bbcode-text
@@ -80559,11 +80636,15 @@ msgid ""
 "Call from within [method _generate] to request the rendering server draw to "
 "the [param viewport]."
 msgstr ""
+"Anropa metoden inifrån [method _generate] om du vill att renderingsservern "
+"ska rita i visningsrutan [param viewport]."
 
 #: doc/classes/EditorResourceTooltipPlugin.xml
 #, bbcode-text
 msgid "A plugin that advanced tooltip for its handled resource type."
 msgstr ""
+"Insticksprogram som skapar avancerade verktygstips för de resurstyper de "
+"hanterar."
 
 #: doc/classes/EditorResourceTooltipPlugin.xml
 #, bbcode-text
@@ -80577,6 +80658,15 @@ msgid ""
 "_make_tooltip_for_path] is called to create the tooltip. It works similarly "
 "to [method Control._make_custom_tooltip]."
 msgstr ""
+"[FileSystemDock] använder insticksprogram för resursverktygstips till att "
+"skapa anpassade verktygstips för vissa resurser. Ett verktygstips för en "
+"[Texture2D] visar till exempel en större förhandsvisning och texturens "
+"mått.\n"
+"Registrera först insticksprogrammet med [method "
+"FileSystemDock.add_resource_tooltip_plugin]. När användaren håller pekaren "
+"över en resurs i filsystemsdockan som insticksprogrammet hanterar anropas "
+"[method _make_tooltip_for_path] för att skapa verktygstipset. Det fungerar "
+"ungefär som [method Control._make_custom_tooltip]."
 
 #: doc/classes/EditorResourceTooltipPlugin.xml
 #, bbcode-text
@@ -80584,6 +80674,8 @@ msgid ""
 "Return [code]true[/code] if the plugin is going to handle the given "
 "[Resource] [param type]."
 msgstr ""
+"Returnera [code]true[/code] om insticksprogrammet hanterar den angivna "
+"resurstypen [param type]."
 
 #: doc/classes/EditorResourceTooltipPlugin.xml
 #, bbcode-text
@@ -80611,6 +80703,28 @@ msgid ""
 "\treturn base\n"
 "[/codeblock]"
 msgstr ""
+"Skapa och returnera ett verktygstips som visas när användaren håller pekaren "
+"över en resurs på den angivna [param path] i filsystemsdockan.\n"
+"Ordboken [param metadata] tillhandahålls av förhandsvisningsgeneratorn (se "
+"[method EditorResourcePreviewGenerator._generate]).\n"
+"[param base] är standardverktygstipset: en [VBoxContainer] med etiketter för "
+"filnamn, typ och storlek. Om ett annat insticksprogram redan har hanterat "
+"samma filtyp innehåller [param base] dess resultat. Bädda in "
+"standardverktygstipset i den returnerade [Control] för bästa resultat.\n"
+"[b]Obs:[/b] Undvik [method ResourceLoader.load], särskilt för stora resurser "
+"som modeller och texturer. Det kan göra redigeraren långsam när "
+"verktygstipset skapas. Använd [method request_thumbnail] om du vill visa en "
+"förhandsvisning i verktygstipset.\n"
+"[b]Obs:[/b] Om du inte använder [param base] måste du anropa [method "
+"Node.queue_free], eftersom objektet inte frigörs automatiskt.\n"
+"[codeblock]\n"
+"func _make_tooltip_for_path(path, metadata, base):\n"
+"\tvar t_rect = TextureRect.new()\n"
+"\trequest_thumbnail(path, t_rect)\n"
+"\tbase.add_child(t_rect) # The TextureRect will appear at the bottom of the "
+"tooltip.\n"
+"\treturn base\n"
+"[/codeblock]"
 
 #: doc/classes/EditorResourceTooltipPlugin.xml
 #, bbcode-text
@@ -80619,6 +80733,8 @@ msgid ""
 "asynchronously by [EditorResourcePreview] and automatically set when "
 "available."
 msgstr ""
+"Begär en miniatyrbild för den angivna [TextureRect]. [EditorResourcePreview] "
+"skapar den asynkront och sätter den automatiskt när den är klar."
 
 #: doc/classes/EditorSceneFormatImporter.xml
 #, bbcode-text
@@ -80657,6 +80773,15 @@ msgid ""
 "recommended to add all options when [param path] is empty to allow the user "
 "to customize Import Defaults."
 msgstr ""
+"Åsidosätt metoden om du vill lägga till allmänna importalternativ. De visas "
+"i redigerarens huvudpanel för import. Lägg till alternativ med [method "
+"add_import_option] och [method add_import_option_advanced].\n"
+"[b]Obs:[/b] Alla instanser av [EditorSceneFormatImporter] och "
+"[EditorScenePostImportPlugin] lägger till alternativ för alla filer. "
+"Kontrollera därför gärna filändelsen när [param path] inte är tom.\n"
+"När användaren ändrar projektinställningarna är [param path] tom. Lägg gärna "
+"till alla alternativ när [param path] är tom, så att användaren kan anpassa "
+"importens standardinställningar."
 
 #: doc/classes/EditorSceneFormatImporter.xml
 #: doc/classes/EditorScenePostImportPlugin.xml
