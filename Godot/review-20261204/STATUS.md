@@ -1856,3 +1856,9 @@ Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspe
 Translated 12 Light3D baking and LightmapGI entries. Uploaded the whole PO file and verified with a fresh full download. Weblate accepted 12 entries; verified counts: 18,014 translated, 6,679 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 408 — 2026-12-05
+
+Translated 12 LightmapGI shadowmask, supersampling, texel-density, and bake-error entries. Downloaded the full PO to the workspace, uploaded the complete file, then verified with a second full download. Weblate accepted 12 entries; verified counts: 18,026 translated, 6,667 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters. /tmp hit the user disk quota, so the complete working files were kept in the workspace.
