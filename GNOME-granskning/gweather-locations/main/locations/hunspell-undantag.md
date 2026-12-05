@@ -102,3 +102,6 @@ Batch 2401–2480 (`sv_SE`) gav 62 unika flaggningar. Samtliga är geografiska e
 
 
 Batch 2481–2560 (`sv_SE`) gav 52 unika flaggningar. Samtliga är geografiska egennamn eller namnleder från ortnamn på Saba, Nya Zeeland, Nicaragua, Niger, Nigeria, Niue, Jamaica, Nordkorea, Nordmarianerna och Norge. De korrigerade norska formerna `Førde` och `Rørvik` flaggas också, men deras `ø` är del av de officiella namnen. Inga vanliga svenska stavfel hittades.
+
+
+Batch 2561–2640 (`sv_SE`) gav 61 unika flaggningar. Samtliga är geografiska egennamn eller namnleder från ortnamn i Norge, Oman, Pakistan, Palau, Palestina, Panama, Papua Nya Guinea, Paraguay, Peru, Filippinerna, Polen och Portugal. Däribland de korrekta namnen `Muskat`, `Panama City`, `Colonia Félix de Azara`, `Warszawa` och `Lissabon`. Inga vanliga svenska stavfel hittades.
