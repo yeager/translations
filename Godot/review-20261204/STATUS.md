@@ -2932,3 +2932,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 23,024 translated, 1,671 empty, 2 fuzzy.
 - `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are mainly identifiers, API terms, and preserved code examples.
+
+### Batch 598 — 2026-12-05
+- Added 20 reviewed Class Reference translations about text casing, justification, whitespace trimming, and ellipsis behavior.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,044 translated, 1,651 empty, 2 fuzzy.
+- `msgfmt --check` passes. Isolated-batch `l10n-lint` reports 0 errors; two duplicate-word warnings are false matches on repeated `[code]...[/code]` markup in examples. Literal flag sequence preserved. svlang returned 10/10; Hunspell flags are technical terms. No triple-identical Swedish letters found.
