@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 02:46+0200\n"
+"POT-Creation-Date: 2026-12-05 02:49+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -83835,6 +83835,7 @@ msgstr ""
 msgid ""
 "Port used for file server when exporting project with remote file system."
 msgstr ""
+"Porten som filservern använder när projekt exporteras med fjärrfilsystemet."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -83866,6 +83867,32 @@ msgid ""
 "- /opt/blender/bin/blender\n"
 "[/codeblock]"
 msgstr ""
+"Sökvägen till Blender-programmet som används för att konvertera Blender 3D-"
+"scenfiler [code].blend[/code] till formatet glTF 2.0 vid import. Blender 3.0 "
+"eller senare krävs.\n"
+"Aktivera funktionen för projektet med [member ProjectSettings.filesystem/"
+"import/blender/enabled].\n"
+"Om inställningen lämnas tom identifieras och används Blenders "
+"standardsökvägar automatiskt, i följande ordning om de finns:\n"
+"[b]Windows:[/b]\n"
+"[codeblock lang=text]\n"
+"- C:\\Program Files\\Blender Foundation\\blender.exe\n"
+"- C:\\Program Files (x86)\\Blender Foundation\\blender.exe\n"
+"[/codeblock]\n"
+"[b]macOS:[/b]\n"
+"[codeblock lang=text]\n"
+"- /opt/homebrew/bin/blender\n"
+"- /opt/local/bin/blender\n"
+"- /usr/local/bin/blender\n"
+"- /usr/local/opt/blender\n"
+"- /Applications/Blender.app/Contents/MacOS/Blender\n"
+"[/codeblock]\n"
+"[b]Linux/*BSD:[/b]\n"
+"[codeblock lang=text]\n"
+"- /usr/bin/blender\n"
+"- /usr/local/bin/blender\n"
+"- /opt/blender/bin/blender\n"
+"[/codeblock]"
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -83875,6 +83902,10 @@ msgid ""
 "Setting this to 0 effectively disables communication with Godot and the "
 "blender process, making performance slower."
 msgstr ""
+"Portnumret för RPC-kommunikation mellan Godot och den startade Blender-"
+"processen.\n"
+"Om värdet är 0 inaktiveras kommunikationen mellan Godot och Blender-"
+"processen, vilket försämrar prestandan."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -83883,6 +83914,9 @@ msgid ""
 "This prevents Godot from having to create a new process for each import "
 "within the given seconds."
 msgstr ""
+"Den längsta tid i sekunder som Blender-processen får vara inaktiv.\n"
+"Detta hindrar Godot från att behöva starta en ny process för varje import "
+"under den angivna tiden."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -83892,6 +83926,10 @@ msgid ""
 "To enable this feature for your specific project, use [member "
 "ProjectSettings.filesystem/import/fbx2gltf/enabled]."
 msgstr ""
+"Sökvägen till FBX2glTF-programmet som används för att konvertera Autodesk "
+"FBX 3D-scenfiler [code].fbx[/code] till formatet glTF 2.0 vid import.\n"
+"Aktivera funktionen för projektet med [member ProjectSettings.filesystem/"
+"import/fbx2gltf/enabled]."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -83936,6 +83974,16 @@ msgid ""
 "opposed to [code].tscn[/code], but this will make it less friendly to "
 "version control systems."
 msgstr ""
+"Om [code]true[/code] visas en varningsnotis när en textbaserad scen eller "
+"resurs som är större än 500 KiB sparas på disken. Det beror oftast på att "
+"binära underresurser bäddas in som text, vilket gör textkonverteringen "
+"långsam och ineffektiv. Det försämrar i sin tur tiden det tar att spara och "
+"läsa in scenen.\n"
+"Vanligen löser du problemet genom att flytta den inbäddade binära "
+"underresursen till en egen binär resursfil (filändelsen [code].res[/code] i "
+"stället för [code].tres[/code]). Det rekommenderas. Du kan också spara hela "
+"scenen i det binära formatet [code].scn[/code] i stället för [code].tscn[/"
+"code], men då blir den svårare att hantera i versionshanteringssystem."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -83944,6 +83992,9 @@ msgid ""
 "depending on the requested type. If set to [code]Last Used[/code], the "
 "display mode will always open the way you last used it."
 msgstr ""
+"Om värdet är [code]Adaptive[/code] öppnas dialogen i list- eller rutnätsvy "
+"beroende på vilken typ av vy som efterfrågas. Med [code]Last Used[/code] "
+"öppnas den alltid i det visningsläge du använde senast."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -83956,6 +84007,12 @@ msgid ""
 "searching \"nml\" will also find \"normal\".\n"
 "See also [member filesystem/quick_open_dialog/max_fuzzy_misses]."
 msgstr ""
+"Om [code]true[/code] visar dialogen även ungefärliga träffar tillsammans med "
+"exakta filnamnsträffar.\n"
+"Det hjälper dig att hitta rätt fil även om sökfrågan innehåller stavfel. Om "
+"du till exempel söker efter ”nprmal” visas även ”normal”. Du kan också "
+"använda kortare sökfrågor: sökningen ”nml” visar också ”normal”.\n"
+"Se även [member filesystem/quick_open_dialog/max_fuzzy_misses]."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -83963,6 +84020,8 @@ msgid ""
 "If [code]true[/code], results will include files located in the "
 "[code]addons[/code] folder."
 msgstr ""
+"Om [code]true[/code] omfattar resultaten även filer i mappen [code]addons[/"
+"code]."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -83981,17 +84040,21 @@ msgid ""
 "[code]\"normal\"[/code] would match [code]\"narmal\"[/code] and "
 "[code]\"norma\"[/code] but not [code]\"nor\"[/code]."
 msgstr ""
+"Antalet tecken i sökfrågan som får saknas i en träff när ungefärlig "
+"matchning är aktiverad. Med standardvärdet [code]2[/code] matchar till "
+"exempel [code]\"normal\"[/code] både [code]\"narmal\"[/code] och "
+"[code]\"norma\"[/code], men inte [code]\"nor\"[/code]."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
 msgid "Maximum number of matches to show in dialog."
-msgstr ""
+msgstr "Det högsta antalet träffar som visas i dialogen."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
 msgid ""
 "If [code]true[/code], results will be highlighted with their search matches."
-msgstr ""
+msgstr "Om [code]true[/code] markeras sökorden i resultaten."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84003,6 +84066,12 @@ msgid ""
 "To enable this feature for your specific project, use [member "
 "ProjectSettings.rendering/lightmapping/denoising/denoiser]."
 msgstr ""
+"Sökvägen till katalogen som innehåller programmet Open Image Denoise (OIDN), "
+"vilket kan användas för att brusreducera ljuskartor. Programmet kan hämtas "
+"från [url=https://www.openimagedenoise.org/"
+"downloads.html]openimagedenoise.org[/url].\n"
+"Aktivera funktionen för projektet med [member ProjectSettings.rendering/"
+"lightmapping/denoising/denoiser]."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84014,6 +84083,12 @@ msgid ""
 "Enabling this setting can greatly improve input responsiveness, especially "
 "in devices that struggle to run at the project's intended frame rate."
 msgstr ""
+"Om [code]true[/code] töms indatakön precis före varje bildruta för "
+"tomgångsuppdatering och fysik.\n"
+"Om [code]false[/code] töms kön bara en gång per processbildruta, mellan "
+"motorns iterationer.\n"
+"Den här inställningen kan förbättra indatans svarstid avsevärt, särskilt på "
+"enheter som har svårt att hålla projektets avsedda bildfrekvens."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84027,6 +84102,13 @@ msgid ""
 "input at the cost of increased CPU usage.\n"
 "[b]Note:[/b] Input accumulation is [i]enabled[/i] by default."
 msgstr ""
+"Om [code]true[/code] samlas liknande indatahändelser från operativsystemet i "
+"en gemensam kö. Alla indatahändelser som genereras under en bildruta slås då "
+"ihop och skickas när bildrutan har renderats. Därmed begränsas antalet anrop "
+"för indata per sekund till renderingsfrekvensen.\n"
+"Du kan inaktivera insamlingen för att få något mer precis och direkt indata, "
+"till priset av högre processorbelastning.\n"
+"[b]Obs:[/b] Insamling av indata är [i]aktiverad[/i] som standard."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84045,6 +84127,18 @@ msgid ""
 "do not count as assistive apps. To test the editor with these tools, use "
 "[b]Always Active[/b]."
 msgstr ""
+"Läge för tillgänglighetsstöd i redigeraren:\n"
+"- [b]Auto[/b] ([code]0[/code]): Tillgänglighetsstödet är aktiverat, men "
+"informationen uppdateras bara när en hjälpapp, till exempel en skärmläsare "
+"eller punktskriftsdisplay, är aktiv (standard).\n"
+"- [b]Always Active[/b] ([code]1[/code]): Tillgänglighetsstödet är aktiverat "
+"och informationen uppdateras alltid, oavsett om någon hjälpapp är aktiv.\n"
+"- [b]Disabled[/b] ([code]2[/code]): Tillgänglighetsstödet är helt "
+"inaktiverat.\n"
+"[b]Obs:[/b] Felsökningsverktyg för tillgänglighet, till exempel "
+"Accessibility Insights for Windows, Accessibility Inspector (macOS) och AT-"
+"SPI Browser (Linux/BSD), räknas inte som hjälpappar. Välj [b]Always Active[/"
+"b] för att testa redigeraren med dessa verktyg."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84052,6 +84146,8 @@ msgid ""
 "If [code]true[/code], editor inspector uses property documentation as an "
 "accessible description of the property."
 msgstr ""
+"Om [code]true[/code] använder inspektorn i redigeraren egenskapens "
+"dokumentation som en tillgänglig beskrivning av egenskapen."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84067,6 +84163,15 @@ msgid ""
 "To check if these buttons are swapped at runtime, use [method "
 "DisplayServer.get_swap_cancel_ok]."
 msgstr ""
+"Placeringen av knapparna Avbryt och OK i redigerarens [AcceptDialog]-"
+"fönster. Olika plattformar har olika konventioner. Du kan åsidosätta dem här "
+"för att undvika felklick när Godot används på flera plattformar.\n"
+"- [b]Auto[/b] följer plattformens konvention: OK först i Windows, KDE och "
+"LXQt; Avbryt först i macOS och andra Linux-skrivbordsmiljöer.\n"
+"- [b]Cancel First[/b] placerar Avbryt före OK.\n"
+"- [b]OK First[/b] placerar OK före Avbryt.\n"
+"Använd [method DisplayServer.get_swap_cancel_ok] för att kontrollera vid "
+"körning om knapparna har bytt plats."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84076,6 +84181,10 @@ msgid ""
 "editor/appearance/use_embedded_menu] is [code]true[/code].\n"
 "[b]Note:[/b] Defaults to [code]true[/code] on the Android editor."
 msgstr ""
+"Om [code]true[/code] fälls huvudmenyn ihop till en [MenuButton].\n"
+"[b]Obs:[/b] Inställningen gäller bara i macOS när [member interface/editor/"
+"appearance/use_embedded_menu] är [code]true[/code].\n"
+"[b]Obs:[/b] Standardvärdet är [code]true[/code] i Android-redigeraren."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
