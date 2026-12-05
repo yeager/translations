@@ -387,12 +387,22 @@ argumentet betyder i just det programmet.
 | queue | kö | |
 | played / listened | spelad / lyssnad | Anpassa böjningen till det som avsnittet avser. |
 
+## Nätverk och trådlös anslutning
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| access point | åtkomstpunkt | Trådlös nätverksenhet; skilj från APN, som är identifieraren för mobilnätets anslutningspunkt. |
+| Access Point Names (APNs) | åtkomstpunktsnamn (APN) | I GNOME WWAN-panelen avses namn för mobilnätets anslutningspunkter. Behåll accelerator på latinsk bokstav. |
+| Enterprise (Wi-Fi security) | företag | Säkerhetsläge för företagsnätverk; i beskrivande text skriv *företagsautentisering*. |
+| Personal (Wi-Fi security) | för privat bruk | Säkerhetsläge för privat nätverk, parallellt med *företag*. |
+| High Dynamic Range (HDR) | stort dynamiskt omfång (HDR) | Behåll den etablerade förkortningen HDR. |
+
 ## Hjälpmedel och AT-SPI
 
 | Engelska | Rekommenderad svenska | Anmärkning |
 |---|---|---|
 | accessible object | tillgängligt objekt | Skriv inte bara *den tillgängliga*; avser AT-SPI-objektet. |
-| accessible role | tillgänglighetsroll | |
+| accessible role | hjälpmedelsroll | |
 | header / heading | rubrik | Använd inte *huvud* i den här betydelsen. |
 | chart | diagram | |
 | viewport | visningsområde | |
