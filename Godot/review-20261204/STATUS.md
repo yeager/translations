@@ -2986,3 +2986,11 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 23,204 translated, 1,491 empty, 2 fuzzy.
 - `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are tile and navigation identifiers reviewed in context.
+
+
+## Batch 607 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,471 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, preserved the code sample verbatim, and reviewed Swedish prose with `svlang` and `hunspell-sv`.
+- Translation memory/tool warnings were reviewed; remaining dictionary hits are Godot identifiers and technical terminology.
