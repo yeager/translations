@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 06:31+0000\n"
+"PO-Revision-Date: 2026-12-05 06:33+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -109172,7 +109172,7 @@ msgstr "Spelas upp när ett försök görs att välja ett inaktiverat objekt."
 
 #: doc/classes/ItemList.xml doc/classes/Tree.xml
 msgid "Played when an item is selected."
-msgstr ""
+msgstr "Spelas upp när ett objekt väljs."
 
 #: doc/classes/ItemList.xml
 msgid "[StyleBox] used for the cursor, when the [ItemList] is being focused."
@@ -109185,31 +109185,34 @@ msgstr "[StyleBox] som används för markören när [ItemList] inte har fokus."
 
 #: doc/classes/ItemList.xml
 msgid "[StyleBox] for items that are disabled."
-msgstr ""
+msgstr "[StyleBox] för inaktiverade objekt."
 
 #: doc/classes/ItemList.xml
 msgid "[StyleBox] for items that are disabled, hovered, but not selected."
-msgstr ""
+msgstr "[StyleBox] för inaktiverade objekt som pekas på men inte är valda."
 
 #: doc/classes/ItemList.xml
 msgid "The focused style for the [ItemList], drawn on top of everything."
-msgstr ""
+msgstr "Fokusstilen för [ItemList], som ritas över allt annat."
 
 #: doc/classes/ItemList.xml
 msgid "[StyleBox] for the hovered, but not selected items."
-msgstr ""
+msgstr "[StyleBox] för objekt som pekas på men inte är valda."
 
 #: doc/classes/ItemList.xml
 msgid ""
 "[StyleBox] for the hovered and selected items, used when the [ItemList] is "
 "not being focused."
 msgstr ""
+"[StyleBox] för objekt som pekas på och är valda när [ItemList] inte har "
+"fokus."
 
 #: doc/classes/ItemList.xml
 msgid ""
 "[StyleBox] for the hovered and selected items, used when the [ItemList] is "
 "being focused."
 msgstr ""
+"[StyleBox] för objekt som pekas på och är valda när [ItemList] har fokus."
 
 #: doc/classes/ItemList.xml
 msgid "The background style for the [ItemList]."
@@ -109230,6 +109233,8 @@ msgstr "[StyleBox] för markerade objekt när [ItemList] har fokus."
 msgid ""
 "A [SkeletonModifier3D] to approach the goal by repeating small rotations."
 msgstr ""
+"En [SkeletonModifier3D] som närmar sig målet genom att upprepa små "
+"rotationer."
 
 #: doc/classes/IterateIK3D.xml
 msgid ""
@@ -109248,6 +109253,20 @@ msgid ""
 "this can be resolved by splitting the IK into several [SkeletonModifier3D]s "
 "and setting the iteration order manually."
 msgstr ""
+"Basklass för [SkeletonModifier3D] som närmar sig målet genom att upprepa små "
+"rotationer.\n"
+"Varje benkedja (inställning) har en effektor som bearbetas i "
+"inställningslistans ordning. Du kan ange begränsningar för varje led.\n"
+"[b]Observera:[/b] Alla metoder i den här klassen tar parametern [code]index[/"
+"code]. Parametern anger vilken post i inställningslistan som ska hämtas om "
+"IK har flera poster (till exempel [code]settings/<index>/target_node[/code])"
+".\n"
+"[b]Observera:[/b] Om [method set_joint_rotation_axis] eller [method "
+"set_joint_limitation] har anropats kanske IK-spetsen inte når målet. IK "
+"beräknar banan genom iterationer och kan i vissa fall nå en begränsning "
+"under beräkningen och misslyckas med att lösa problemet. I vissa fall kan "
+"detta åtgärdas genom att dela upp IK mellan flera [SkeletonModifier3D] och "
+"ange iterationsordningen manuellt."
 
 #: doc/classes/IterateIK3D.xml
 msgid ""
@@ -109272,6 +109291,11 @@ msgid ""
 "SkeletonModifier3D.SECONDARY_DIRECTION_NONE], this method returns "
 "[code]Vector3(0, 0, 0)[/code]."
 msgstr ""
+"Returnerar begränsningens högra axelvektor för [param joint] i benkedjans "
+"ledlista.\n"
+"Om [method get_joint_limitation_right_axis] är [constant "
+"SkeletonModifier3D.SECONDARY_DIRECTION_NONE] returnerar metoden [code]Vector3"
+"(0, 0, 0)[/code]."
 
 #: doc/classes/IterateIK3D.xml
 msgid ""
@@ -109289,6 +109313,18 @@ msgid ""
 "In here, the reference pose is the bone rest or bone pose immediately before "
 "processing IK depending on the [method is_joint_using_rest_for_limitation]."
 msgstr ""
+"Returnerar rotationsförskjutningen för begränsningen av [param joint] i "
+"benkedjans ledlista.\n"
+"Rotationen utförs i lokalt koordinatutrymme, där benets riktning (vanligtvis "
+"från förälder till barn) utgör +Y-axeln och [method "
+"get_joint_limitation_right_axis_vector] utgör +X-axeln.\n"
+"Om +X- och +Y-axlarna inte är ortogonala ändras +X-axeln implicit så att den "
+"blir ortogonal.\n"
+"Om längden på [method get_joint_limitation_right_axis_vector] dessutom är "
+"noll skapas koordinatutrymmet genom att referensposen roteras längs den "
+"kortaste bågen som får referensposens +Y-axel att följa benets riktning.\n"
+"Här är referensposen antingen benets viloläge eller benposen precis före IK-"
+"bearbetningen, beroende på [method is_joint_using_rest_for_limitation]."
 
 #: doc/classes/IterateIK3D.xml doc/classes/SpringBoneSimulator3D.xml
 msgid ""
@@ -109305,6 +109341,12 @@ msgid ""
 "SkeletonModifier3D.ROTATION_AXIS_ALL], this method returns [code]Vector3(0, "
 "0, 0)[/code]."
 msgstr ""
+"Returnerar rotationsaxelvektorn för det angivna ledet i benkedjan. Vektorn "
+"anger axeln som leden kan rotera kring. Den bestäms av rotationsaxeln som "
+"angetts för leden.\n"
+"Om [method get_joint_rotation_axis] är [constant "
+"SkeletonModifier3D.ROTATION_AXIS_ALL] returnerar metoden [code]Vector3(0, 0, "
+"0)[/code]."
 
 #: doc/classes/IterateIK3D.xml doc/classes/TwoBoneIK3D.xml
 msgid "Returns the target node that the end bone is trying to reach."
