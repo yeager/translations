@@ -2737,3 +2737,8 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Re-downloaded the complete PO for verification: 24,695 total, 21,812 translated, 2,881 empty, 2 fuzzy.
 - Checks: l10n-lint had no errors; its number-range notice referred to unchanged numeric ranges in code, and 3D numeric notices were checked against “tredimensionell”. `msgfmt --check` clean; protected markup, URLs, code samples, identifiers, numeric values and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed.
 - Added reviewed font metrics, glyph, texel, VRAM and tangent terms to `TERMINOLOGY.md`.
+
+### Batch 563 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,862 translated, 2,831 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint clean; `msgfmt --check` clean; protected markup, URLs, code samples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or API paths.
