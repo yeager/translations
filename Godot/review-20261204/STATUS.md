@@ -2162,3 +2162,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv reviewe
 Translated 12 NavigationServer link query and property entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,626 translated, 6,067 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 459 — 2026-12-05
+
+Translated 12 NavigationServer link and map query entries, including forced synchronization guidance. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,638 translated, 6,055 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
