@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 07:06+0000\n"
+"PO-Revision-Date: 2026-12-05 07:08+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -114115,6 +114115,13 @@ msgid ""
 "[b]Note:[/b] To check at caret location use "
 "[code]get_next_composite_character_column(get_caret_column())[/code]"
 msgstr ""
+"Returnerar rätt kolumn i slutet av ett sammansatt tecken som ❤️‍🩹 (hjärta som "
+"läker; Unicode: [code]U+2764 U+FE0F U+200D U+1FA79[/code]), som består av "
+"flera Unicode-kodpunkter, om markören står i början av tecknet. Returnerar "
+"även rätt kolumn om markören står mitt i ett grafem eller vid ett tecken som "
+"inte är sammansatt.\n"
+"[b]Observera:[/b] Kontrollera kolumnen vid markörens position med "
+"[code]get_next_composite_character_column(get_caret_column())[/code]"
 
 #: doc/classes/LineEdit.xml
 msgid ""
@@ -114126,6 +114133,13 @@ msgid ""
 "[b]Note:[/b] To check at caret location use "
 "[code]get_previous_composite_character_column(get_caret_column())[/code]"
 msgstr ""
+"Returnerar rätt kolumn i början av ett sammansatt tecken som ❤️‍🩹 (hjärta som "
+"läker; Unicode: [code]U+2764 U+FE0F U+200D U+1FA79[/code]), som består av "
+"flera Unicode-kodpunkter, om markören står i slutet av tecknet. Returnerar "
+"även rätt kolumn om markören står mitt i ett grafem eller vid ett tecken som "
+"inte är sammansatt.\n"
+"[b]Observera:[/b] Kontrollera kolumnen vid markörens position med "
+"[code]get_previous_composite_character_column(get_caret_column())[/code]"
 
 #: doc/classes/LineEdit.xml
 msgid ""
@@ -114152,6 +114166,8 @@ msgid ""
 "Returns [code]true[/code] if the user has text in the [url=https://"
 "en.wikipedia.org/wiki/Input_method]Input Method Editor[/url] (IME)."
 msgstr ""
+"Returnerar [code]true[/code] om användaren har text i [url=https://"
+"en.wikipedia.org/wiki/Input_method]Input Method Editor[/url] (IME)."
 
 #: doc/classes/LineEdit.xml doc/classes/TextEdit.xml doc/classes/UndoRedo.xml
 msgid "Returns [code]true[/code] if a \"redo\" action is available."
@@ -114234,11 +114250,11 @@ msgstr "Markerar hela [String]."
 
 #: doc/classes/LineEdit.xml
 msgid "Allows exiting edit mode while preserving focus."
-msgstr ""
+msgstr "Gör det möjligt att avsluta redigeringsläget utan att förlora fokus."
 
 #: doc/classes/LineEdit.xml
 msgid "The text's horizontal alignment."
-msgstr ""
+msgstr "Textens vågräta justering."
 
 #: doc/classes/LineEdit.xml doc/classes/TextEdit.xml
 msgid ""
@@ -114246,14 +114262,17 @@ msgid ""
 "backspace deletes an entire composite character such as ❤️‍🩹, instead of "
 "deleting part of the composite character."
 msgstr ""
+"Om [code]true[/code] och [member caret_mid_grapheme] är [code]false[/code] "
+"tar backsteg bort ett helt sammansatt tecken, till exempel ❤️‍🩹, i stället för "
+"en del av det."
 
 #: doc/classes/LineEdit.xml doc/classes/TextEdit.xml
 msgid "If [code]true[/code], makes the caret blink."
-msgstr ""
+msgstr "Om [code]true[/code] blinkar markören."
 
 #: doc/classes/LineEdit.xml doc/classes/TextEdit.xml
 msgid "The interval at which the caret blinks (in seconds)."
-msgstr ""
+msgstr "Intervallet mellan markörens blinkningar, i sekunder."
 
 #: doc/classes/LineEdit.xml
 msgid ""
@@ -114268,6 +114287,8 @@ msgid ""
 "If [code]true[/code], the [LineEdit] will always show the caret, even if not "
 "editing or focus is lost."
 msgstr ""
+"Om [code]true[/code] visar [LineEdit] alltid markören, även när kontrollen "
+"inte är i redigeringsläge eller har förlorat fokus."
 
 #: doc/classes/LineEdit.xml doc/classes/TextEdit.xml
 msgid ""
@@ -114286,6 +114307,8 @@ msgid ""
 "If [code]true[/code], the [LineEdit] will show a clear button if [member "
 "text] is not empty, which can be used to clear the text quickly."
 msgstr ""
+"Om [code]true[/code] visar [LineEdit] en rensningsknapp när [member text] "
+"inte är tom. Knappen kan användas för att snabbt rensa texten."
 
 #: doc/classes/LineEdit.xml
 msgid "If [code]true[/code], the context menu will appear when right-clicked."
@@ -114317,7 +114340,7 @@ msgstr ""
 
 #: doc/classes/LineEdit.xml doc/classes/TextEdit.xml
 msgid "If [code]true[/code], \"Emoji and Symbols\" menu is enabled."
-msgstr ""
+msgstr "Om [code]true[/code] aktiveras menyn ”Emoji och symboler”."
 
 #: doc/classes/LineEdit.xml
 msgid ""
@@ -114330,7 +114353,7 @@ msgstr ""
 
 #: doc/classes/LineEdit.xml
 msgid "If [code]true[/code], the [LineEdit] doesn't display decoration."
-msgstr ""
+msgstr "Om [code]true[/code] visar [LineEdit] ingen dekor."
 
 #: doc/classes/LineEdit.xml
 msgid ""
