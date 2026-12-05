@@ -4,7 +4,7 @@
 - **Senaste POT:** hämtad 2026-12-05; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-05 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 4 720/4 927 poster granskade; 207 återstår. 62 tidigare källidentiska mål lokaliserades och 149 befintliga svenska texter rättades (211 unika PO-ändringar). GNOME-TM innehåller nu 4 720 granskade par; batch 4641–4720 synkades till `github/yeager/swedish-tm` `main` (commit `9f1ed60f`; TMX SHA-256 `b2e990e2a2c01c326fcfe272beb6a9778a6892eac8ad0e38f7d799717cee5896`).
+- **Radgranskning:** 4 800/4 927 poster granskade; 127 återstår. 62 tidigare källidentiska mål lokaliserades och 151 befintliga svenska texter rättades (213 unika PO-ändringar). GNOME-TM innehåller nu 4 800 granskade par; batch 4721–4800 synkades till `github/yeager/swedish-tm` `main` (commit `bc7de1f5`; TMX SHA-256 `c65837d4898bb6d9921c5e9f855ed04e660f24dedc600c333f9c7a9a16d45f33`).
 - **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-05.tsv), [TM-träffar, batch 3521–3600](tm-match-batch-3521-3600.json), [validering, batch 3521–3600](structural-validation-batch-3521-3600.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
@@ -438,5 +438,12 @@ Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 käl
 ## Granskad batch 4641–4720
 
 80 ortnamn i USA granskades mot aktuell POT och upstreams `Locations.xml`, med orts- och delstatskontext för upprepade namn. Alla befintliga former behölls; inga nya översättningar eller rättelser behövdes. 64 TM-träffar kontrollerades manuellt. För 16 poster gällde kandidaterna andra orter eller geografiska sammanhang och avvisades efter manuell kontextkontroll; bland annat ett tyskt Stuttgart, italienska Syrakusa och spanska Toledo skilde sig från orterna i Arkansas, New York respektive Ohio.
+
+Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel; en befintlig varning gäller gemenformen `al-Ayn` i ortnamnet `Al 'Ayn`. Strukturell kontroll: 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hela katalogen har 0 tomma och 0 fuzzy poster. Hunspell-SV `sv_SE` flaggade endast geografiska egennamn och namnleder; inga vanliga svenska stavfel hittades. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
+
+
+## Granskad batch 4721–4800
+
+80 ortnamn i USA granskades mot aktuell POT och upstreams `Locations.xml`, med orts- och delstatskontext för upprepade namn. Två tydliga stavfel rättades: `Vancover` → `Vancouver` och `Virigina Beach` → `Virginia Beach`. 64 TM-träffar kontrollerades manuellt. För 16 poster gällde kandidaterna andra orter eller geografiska sammanhang och avvisades efter manuell kontextkontroll; till exempel `Warszawa` för Warsaw i Indiana och Vancouver i Kanada för orten i Washington.
 
 Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 källnycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel; en befintlig varning gäller gemenformen `al-Ayn` i ortnamnet `Al 'Ayn`. Strukturell kontroll: 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hela katalogen har 0 tomma och 0 fuzzy poster. Hunspell-SV `sv_SE` flaggade endast geografiska egennamn och namnleder; inga vanliga svenska stavfel hittades. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
