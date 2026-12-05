@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 06:43+0000\n"
+"PO-Revision-Date: 2026-12-05 06:45+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -110564,6 +110564,15 @@ msgid ""
 "\treturn JSON.to_native(JSON.parse_string(string), allow_objects)\n"
 "[/codeblock]"
 msgstr ""
+"Konverterar ett JSON-kompatibelt värde som skapats med [method from_native] "
+"tillbaka till inbyggda motortyper.\n"
+"Som standard ignoreras objekt av säkerhetsskäl, såvida inte [param "
+"allow_objects] är [code]true[/code].\n"
+"Du kan konvertera en JSON-sträng tillbaka till ett inbyggt värde så här:\n"
+"[codeblock]\n"
+"func decode_data(string, allow_objects = false):\n"
+"\treturn JSON.to_native(JSON.parse_string(string), allow_objects)\n"
+"[/codeblock]"
 
 #: doc/classes/JSON.xml
 msgid "Contains the parsed JSON data in [Variant] form."
@@ -110675,16 +110684,21 @@ msgid ""
 "- [param name]: The name that clients can use to access the callback.\n"
 "- [param callback]: The callback which will handle the specified method."
 msgstr ""
+"Registrerar ett återanrop för det angivna metodnamnet.\n"
+"- [param name]: Namnet som klienter kan använda för att anropa återanropet.\n"
+"- [param callback]: Återanropet som hanterar den angivna metoden."
 
 #: doc/classes/JSONRPC.xml
 msgid ""
 "The request could not be parsed as it was not valid by JSON standard "
 "([method JSON.parse] failed)."
 msgstr ""
+"Begäran kunde inte tolkas eftersom den inte följer JSON-standarden ([method "
+"JSON.parse] misslyckades)."
 
 #: doc/classes/JSONRPC.xml
 msgid "A method call was requested but the request's format is not valid."
-msgstr ""
+msgstr "Ett metodanrop begärdes, men begäran har ett ogiltigt format."
 
 #: doc/classes/JSONRPC.xml
 msgid ""
@@ -110699,16 +110713,20 @@ msgid ""
 "A method call was requested but the given method parameters are not valid. "
 "Not used by the built-in JSONRPC."
 msgstr ""
+"Ett metodanrop begärdes, men metodens parametrar är ogiltiga. Används inte "
+"av den inbyggda JSONRPC."
 
 #: doc/classes/JSONRPC.xml
 msgid ""
 "An internal error occurred while processing the request. Not used by the "
 "built-in JSONRPC."
 msgstr ""
+"Ett internt fel inträffade vid bearbetning av begäran. Används inte av den "
+"inbyggda JSONRPC."
 
 #: doc/classes/KinematicCollision2D.xml
 msgid "Holds collision data from the movement of a [PhysicsBody2D]."
-msgstr ""
+msgstr "Innehåller kollisionsdata från en [PhysicsBody2D]-förflyttning."
 
 #: doc/classes/KinematicCollision2D.xml
 msgid ""
@@ -110720,6 +110738,13 @@ msgid ""
 "the collision position. This data can be used to determine a custom response "
 "to the collision."
 msgstr ""
+"Innehåller kollisionsdata från en [PhysicsBody2D]-förflyttning, vanligtvis "
+"från [method PhysicsBody2D.move_and_collide]. När en [PhysicsBody2D] flyttas "
+"stannar den om den upptäcker en kollision med en annan kropp. Om en "
+"kollision upptäcks returneras ett [KinematicCollision2D]-objekt.\n"
+"Kollisionsdata innehåller det kolliderande objektet, den återstående "
+"förflyttningen och kollisionspositionen. Dessa data kan användas för att "
+"bestämma en anpassad reaktion på kollisionen."
 
 #: doc/classes/KinematicCollision2D.xml
 msgid ""
@@ -110791,7 +110816,7 @@ msgstr "Returnerar det rörliga objektets sträcka före kollisionen."
 
 #: doc/classes/KinematicCollision3D.xml
 msgid "Holds collision data from the movement of a [PhysicsBody3D]."
-msgstr ""
+msgstr "Innehåller kollisionsdata från en [PhysicsBody3D]-förflyttning."
 
 #: doc/classes/KinematicCollision3D.xml
 msgid ""
@@ -110803,6 +110828,13 @@ msgid ""
 "the collision position. This data can be used to determine a custom response "
 "to the collision."
 msgstr ""
+"Innehåller kollisionsdata från en [PhysicsBody3D]-förflyttning, vanligtvis "
+"från [method PhysicsBody3D.move_and_collide]. När en [PhysicsBody3D] flyttas "
+"stannar den om den upptäcker en kollision med en annan kropp. Om en "
+"kollision upptäcks returneras ett [KinematicCollision3D]-objekt.\n"
+"Kollisionsdata innehåller det kolliderande objektet, den återstående "
+"förflyttningen och kollisionspositionen. Dessa data kan användas för att "
+"bestämma en anpassad reaktion på kollisionen."
 
 #: doc/classes/KinematicCollision3D.xml
 msgid ""
@@ -110893,7 +110925,7 @@ msgstr ""
 
 #: doc/classes/Label.xml
 msgid "A control for displaying plain text."
-msgstr ""
+msgstr "En kontroll för att visa oformaterad text."
 
 #: doc/classes/Label.xml
 msgid ""
@@ -110907,6 +110939,15 @@ msgid ""
 "bar and threading. [RichTextLabel] generally performs better when displaying "
 "large amounts of text (several pages or more)."
 msgstr ""
+"En kontroll för att visa oformaterad text. Den ger kontroll över vågrät och "
+"lodrät justering och kan radbryta text inom nodens begränsningsrektangel. "
+"Den stöder inte fetstil, kursiv stil eller annan formaterad text. Använd "
+"[RichTextLabel] för det.\n"
+"[b]Observera:[/b] En ensam Label-nod är inte avsedd för stora textmängder. "
+"Använd [RichTextLabel] om du vill visa mycket text i en enda nod; den stöder "
+"bland annat en integrerad rullningslist och trådning. [RichTextLabel] ger i "
+"allmänhet bättre prestanda när den visar längre texter (flera sidor eller "
+"mer)."
 
 #: doc/classes/Label.xml
 msgid ""
