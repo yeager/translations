@@ -51,6 +51,7 @@ listan är stöd, inte en ursäkt för mekanisk ersättning.
 |---|---|---|
 | file | fil | |
 | folder / directory | mapp | Använd *katalog* i teknisk eller filsystemsorienterad text. |
+| Pictures (user-facing special folder) | Bilder | Använd den svenska mapp- eller menybeteckningen; behåll engelskan endast i bokstavliga sökvägar och filnamn. |
 | path | sökväg | |
 | filename | filnamn | |
 | location | plats | |
