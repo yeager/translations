@@ -3351,3 +3351,17 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Godot Documentation: 20,576/29,722 translated; 9,146 empty, 0 fuzzy after reviewed batch 003.
 - Godot Class Reference: 24,244/24,695 translated; 451 empty, 2 fuzzy after batch 658. Project completion is still in progress.
 - Godot glossary TBX is 355/355 with 0 fuzzy. Review found one duplicate uncontextualized `Asset` entry translated as `Resurs`; local correction to `Tillgång` is prepared, but Weblate marks the unit read-only and rejects PATCH (403). See `editor-review-2026-12-06/` for the candidate and server readback.
+
+## Batch 659 — 2026-12-06
+
+- Downloaded the full current Class Reference PO, translated the first 20 empty window behavior strings, and corrected the two remaining fuzzy translations (including a mismatched pose-position description).
+- Uploaded the full catalog and verified the complete downloaded file entry by entry: exactly 22 entries changed. Status: 24,264 translated, 431 empty, 0 fuzzy of 24,695; Weblate reports 191 failing checks.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. BBCode/API identifiers were checked. `svlang` rated the reviewed text 10/10; Hunspell flags reviewed are platform and API names. No Swedish triple-letter sequence.
+
+## Current component counts — 2026-12-06
+
+- Godot Editor: 6,583/6,583 translated, 0 fuzzy, 0 failing checks.
+- Godot Properties: 4,461/4,461 translated, 0 fuzzy, 0 failing checks.
+- Godot glossary: 355/355 translated, 0 fuzzy, 0 failing checks; one read-only duplicate `Asset` term still needs a maintainer to change `Resurs` to `Tillgång`.
+- Godot Class Reference: 24,264/24,695 translated, 431 empty, 0 fuzzy, 191 failing checks.
+- Godot Documentation: 20,576/29,722 translated, 9,146 empty, 0 fuzzy, 1,563 failing checks.
