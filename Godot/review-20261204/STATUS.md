@@ -2634,3 +2634,8 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted. One terminology refinement was then accepted with `replace-translated`.
 - Re-downloaded the complete PO for verification: 24,695 total, 20,812 translated, 3,881 empty, 2 fuzzy.
 - Checks: l10n-lint had no errors; three warnings were checked manually (two URL-anchor parser false positives and one false duplicate on the `[code]` markup). `msgfmt --check` clean; markup, API references, code blocks, URL targets, and newlines verified; no triple-identical-letter words in Swedish prose. svlang found no writing-rule issues; Hunspell output manually reviewed for technical identifiers and terms. Project terminology was checked against Godot's terminology list.
+
+### Batch 543 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,862 translated, 3,831 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; three URL-anchor parser warnings were checked manually and URL targets match source. `msgfmt --check` clean; markup, identifiers, code examples, URL targets, and newlines verified; no triple-identical-letter words in Swedish prose. svlang found no writing-rule issues; Hunspell output manually reviewed. Terminology checked against the Godot glossary.
