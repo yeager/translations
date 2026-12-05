@@ -1796,3 +1796,9 @@ Twelve ItemList text colors, horizontal scrollbar margins, scroll hints, and foc
 
 ## Class-reference batch 397 — 2026-12-05
 Twelve ItemList style/signal and SkeletonModifier3D inverse-kinematics strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Existing style identifiers and bone-chain terminology were retained. Current counts: 17,894 translated, 6,799 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes; Hunspell-sv reports API terms and technical compounds. No triple-identical-letter Swedish prose words found in the batch.
+
+## Class reference batch 398 — 2026-12-05
+
+Translated 12 additional entries in the full Godot Class Reference catalog. Uploaded the complete PO file to Hosted Weblate and downloaded it again for verification. The server accepted 12 entries; verified catalog counts are 17,906 translated, 6,787 empty, and 2 fuzzy out of 24,695.
+
+The local candidate and downloaded file agree on these counts. Local review used l10n-lint, svlang, msgfmt, Hunspell-sv, and the repeated-letter scan; no lint or writing-rule findings and no Swedish prose words with three identical consecutive letters. Hunspell flags a few technical compounds and code identifiers for manual review.
