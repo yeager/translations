@@ -5,7 +5,7 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 ## Utfört
 
 - Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
-- Skickade tidigare verifierade förslag och ytterligare **1 600 nya förslag** samt **3 rättningsförslag** i manuella och terminologigranskade batchar.
+- Skickade tidigare verifierade förslag och ytterligare **1 610 nya förslag** samt **3 rättningsförslag** i manuella och terminologigranskade batchar.
 - Batch 27: 40 nya strängar och två reviderade förslag. Alla 40 förslag och båda rättningarna verifierade med Crowdin Cloud API.
 - Kontrollerade batch 27 med Crowdin QA, `l10n-lint`, aktuell `hunspell-sv`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. `l10n-lint`: 0 fel och 0 varningar. QA-flaggor bedömdes manuellt; vissa gäller produktnamn, BibTeX-termer och svensk pluralform.
 
@@ -37,6 +37,8 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 - Batch 48: 9 strängar saknade förslag och skickades in; alla verifierades via API. 31 andra kandidater hade redan förslag. `l10n-lint`: 0 fel och 0 varningar; QA-flaggorna granskades manuellt.
 
 - Batch 49: 13 strängar om citeringsflöden och donation, alla verifierade via API. 27 andra kandidater hade redan förslag. `l10n-lint`: 0 fel och 0 varningar; QA-flaggorna granskades manuellt.
+
+- Batch 50: 10 strängar om citeringar och delade bibliotek saknade förslag. Alla 10 verifierades via API; `l10n-lint`: 0 fel och 0 varningar. QA-flaggorna granskades manuellt. 30 kandidater hade redan förslag.
 
 ## Aktuell status
 
