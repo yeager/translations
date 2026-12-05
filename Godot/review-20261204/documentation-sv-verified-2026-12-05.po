@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 21:54+0000\n"
+"PO-Revision-Date: 2026-12-05 21:55+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -241630,6 +241630,10 @@ msgid ""
 "maximum point of the wheel's ray cast in world space, which is defined by "
 "[code]wheel_rest_length + wheel_radius[/code]."
 msgstr ""
+"Returnerar upphängningens kollisionspunkt i världsrymden om hjulet har "
+"kontakt. Om hjulet saknar kontakt returneras den yttersta punkten för "
+"hjulets strålkastning i världsrymden, definierad av [code]wheel_rest_length "
+"+ wheel_radius[/code]."
 
 #: doc/classes/VehicleWheel3D.xml
 msgid "Returns the rotational speed of the wheel in revolutions per minute."
@@ -241672,6 +241676,13 @@ msgid ""
 "of 0.0 means the car will keep bouncing as the spring keeps its energy. A "
 "good value for this is around 0.3 for a normal car, 0.5 for a race car."
 msgstr ""
+"Dämpningen som påverkar upphängningsfjädern när den trycks ihop, det vill "
+"säga när hjulet rör sig uppåt i förhållande till fordonet. Den mäts i "
+"newtonsekunder per millimeter (N⋅s/mm) eller megagram per sekund (Mg/s). "
+"Värdet bör ligga mellan 0,0 (ingen dämpning) och 1,0, men kan vara högre. "
+"Vid värdet 0,0 fortsätter bilen att studsa eftersom fjädern behåller sin "
+"energi. Ett lämpligt värde för en vanlig bil är omkring 0,3 och för en "
+"tävlingsbil omkring 0,5."
 
 #: doc/classes/VehicleWheel3D.xml
 msgid ""
@@ -241683,6 +241694,13 @@ msgid ""
 "damping_compression] property. For a [member damping_compression] value of "
 "0.3, try a relaxation value of 0.5."
 msgstr ""
+"Dämpningen som påverkar upphängningsfjädern när den fjädrar tillbaka eller "
+"sträcks ut, det vill säga när hjulet rör sig nedåt i förhållande till "
+"fordonet. Den mäts i newtonsekunder per millimeter (N⋅s/mm) eller megagram "
+"per sekund (Mg/s). Värdet bör ligga mellan 0,0 (ingen dämpning) och 1,0, men "
+"kan vara högre. Det bör alltid vara något högre än egenskapen [member "
+"damping_compression]. Om [member damping_compression] är 0,3 kan du prova "
+"0,5."
 
 #: doc/classes/VehicleWheel3D.xml
 msgid ""
@@ -241729,6 +241747,10 @@ msgid ""
 "off-road car, a value between 50 and 100 for a race car and try something "
 "around 200 for something like a Formula 1 car."
 msgstr ""
+"Upphängningens styvhet, mätt i newton per millimeter (N/mm) eller megagram "
+"per sekundkvadrat (Mg/s²). Använd ett värde under 50 för terrängbilar, "
+"mellan 50 och 100 för tävlingsbilar och omkring 200 för exempelvis en Formel "
+"1-bil."
 
 #: doc/classes/VehicleWheel3D.xml
 msgid ""
@@ -241802,12 +241824,16 @@ msgid ""
 "your vehicle will resist body roll, while a value of 0.0 will be prone to "
 "rolling over."
 msgstr ""
+"Värdet påverkar fordonets krängning. Om det är 1,0 för alla hjul motverkas "
+"karossens krängning. Värdet 0,0 gör att fordonet lättare välter."
 
 #: doc/classes/VFlowContainer.xml
 msgid ""
 "A container that arranges its child controls vertically and wraps them "
 "around at the borders."
 msgstr ""
+"En behållare som placerar sina underordnade kontroller lodrätt och radbryter "
+"dem vid kanterna."
 
 #: doc/classes/VFlowContainer.xml
 msgid ""
@@ -241816,6 +241842,9 @@ msgid ""
 "in a book wraps around when no more words can fit on a line, except "
 "vertically."
 msgstr ""
+"En variant av [FlowContainer] som bara kan placera sina underordnade "
+"kontroller lodrätt och radbryta dem vid kanterna. Det liknar hur text i en "
+"bok radbryts när fler ord inte får plats på en rad, fast lodrätt."
 
 #: doc/classes/VideoStream.xml
 msgid "Base resource for video streams."
@@ -241832,7 +241861,7 @@ msgstr ""
 
 #: doc/classes/VideoStream.xml doc/classes/VideoStreamPlayer.xml
 msgid "Playing videos"
-msgstr ""
+msgstr "Spelar upp videor"
 
 #: doc/classes/VideoStream.xml
 msgid ""
@@ -241913,18 +241942,26 @@ msgid ""
 "_stop] multiple times before this method is called. [method _is_playing] "
 "should return [code]true[/code] once playing."
 msgstr ""
+"Anropas som svar på [member VideoStreamPlayer.autoplay] eller [method "
+"VideoStreamPlayer.play]. Manuell uppspelning kan även anropa [method _stop] "
+"flera gånger innan den här metoden anropas. [method _is_playing] ska "
+"returnera [code]true[/code] när uppspelningen har startat."
 
 #: doc/classes/VideoStreamPlayback.xml
 msgid ""
 "Seeks to [param time] seconds. Called in response to the [member "
 "VideoStreamPlayer.stream_position] setter."
 msgstr ""
+"Söker till [param time] sekunder. Anropas som svar på att värdet för [member "
+"VideoStreamPlayer.stream_position] ändras."
 
 #: doc/classes/VideoStreamPlayback.xml
 msgid ""
 "Select the audio track [param idx]. Called when playback starts, and in "
 "response to the [member VideoStreamPlayer.audio_track] setter."
 msgstr ""
+"Väljer ljudspåret [param idx]. Anropas när uppspelningen startar och när "
+"värdet för [member VideoStreamPlayer.audio_track] ändras."
 
 #: doc/classes/VideoStreamPlayback.xml
 msgid ""
@@ -241932,6 +241969,9 @@ msgid ""
 "[param paused]. Called in response to the [member VideoStreamPlayer.paused] "
 "setter."
 msgstr ""
+"Anger om videouppspelningen är pausad. [method _is_paused] måste returnera "
+"värdet [param paused]. Anropas som svar på att värdet för [member "
+"VideoStreamPlayer.paused] ändras."
 
 #: doc/classes/VideoStreamPlayback.xml
 msgid ""
@@ -241939,6 +241979,9 @@ msgid ""
 "response to [method VideoStreamPlayer.stop]. [method _is_playing] should "
 "return [code]false[/code] once stopped."
 msgstr ""
+"Stoppar uppspelningen. Kan anropas flera gånger innan [method _play] eller "
+"som svar på [method VideoStreamPlayer.stop]. [method _is_playing] ska "
+"returnera [code]false[/code] när uppspelningen har stoppats."
 
 #: doc/classes/VideoStreamPlayback.xml
 msgid ""
@@ -241946,6 +241989,9 @@ msgid ""
 "as both [method _is_paused] and [method _is_playing] return [code]true[/"
 "code]."
 msgstr ""
+"Uppdaterar videouppspelningen med [param delta] sekunder. Anropas varje "
+"bildruta så länge både [method _is_paused] och [method _is_playing] "
+"returnerar [code]true[/code]."
 
 #: doc/classes/VideoStreamPlayback.xml
 msgid ""
@@ -241953,10 +241999,13 @@ msgid ""
 "each) from [param buffer], starting from index [param offset] in the array. "
 "Returns the number of audio frames rendered, or -1 on error."
 msgstr ""
+"Renderar [param num_frames] ljudbildrutor, med [method _get_channels] "
+"flyttal i varje, från [param buffer] med start vid index [param offset] i "
+"arrayen. Returnerar antalet renderade ljudbildrutor eller -1 vid fel."
 
 #: doc/classes/VideoStreamPlayer.xml
 msgid "A control used for video playback."
-msgstr ""
+msgstr "En kontroll för videouppspelning."
 
 #: doc/classes/VideoStreamPlayer.xml
 msgid ""
@@ -241967,6 +242016,12 @@ msgid ""
 "[b]Warning:[/b] On Web, video playback [i]will[/i] perform poorly due to "
 "missing architecture-specific assembly optimizations."
 msgstr ""
+"En kontroll för uppspelning av [VideoStream]-resurser.\n"
+"Följande videoformat stöds: [url=https://www.theora.org/]Ogg Theora[/url] "
+"([code].ogv[/code], [VideoStreamTheora]) samt format som tillhandahålls via "
+"ett GDExtension-plugin.\n"
+"[b]Varning:[/b] På webben fungerar videouppspelning [i]dåligt[/i] eftersom "
+"arkitekturspecifika assembleroptimeringar saknas."
 
 #: doc/classes/VideoStreamPlayer.xml
 msgid "The length of the current stream, in seconds."
@@ -241986,6 +242041,9 @@ msgid ""
 "The texture will be continually updated as the video plays, so call [method "
 "Texture2D.get_image] to get a still frame."
 msgstr ""
+"Returnerar texturen för videouppspelningen.\n"
+"Texturen uppdateras kontinuerligt medan videon spelas. Anropa [method "
+"Texture2D.get_image] om du vill hämta en stillbild."
 
 #: doc/classes/VideoStreamPlayer.xml
 msgid ""
@@ -242001,6 +242059,8 @@ msgid ""
 "playing.\n"
 "[b]Note:[/b] If the video is paused, this will not unpause the video."
 msgstr ""
+"Startar videouppspelningen från början, om videon inte redan spelas.\n"
+"[b]Obs:[/b] Om videon är pausad återupptas den inte av det här anropet."
 
 #: doc/classes/VideoStreamPlayer.xml
 msgid ""
@@ -242040,7 +242100,7 @@ msgstr ""
 
 #: doc/classes/VideoStreamPlayer.xml
 msgid "If [code]true[/code], the video restarts when it reaches its end."
-msgstr ""
+msgstr "Om värdet är [code]true[/code] startas videon om när den når slutet."
 
 #: doc/classes/VideoStreamPlayer.xml
 msgid "If [code]true[/code], the video is paused."
