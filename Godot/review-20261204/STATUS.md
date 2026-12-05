@@ -2860,3 +2860,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 22,784 translated, 1,911 empty, 2 fuzzy.
 - `msgfmt --check` and isolated-batch `l10n-lint` pass. SyntaxHighlighter code samples and markup verified; no triple-identical Swedish letters found. svlang and Hunspell signals are API terms and identifiers reviewed in context.
+
+### Batch 586 — 2026-12-05
+- Added 20 reviewed Class Reference translations about TabBar properties, navigation, and signals.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,804 translated, 1,891 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup and code examples verified; no triple-identical Swedish letters found. svlang and Hunspell signals reviewed; remaining items are compounds and markup-related punctuation.
