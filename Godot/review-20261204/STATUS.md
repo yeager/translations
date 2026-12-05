@@ -2709,3 +2709,14 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
 - Re-downloaded the complete PO for verification: 24,695 total, 21,562 translated, 3,131 empty, 2 fuzzy.
 - Checks: l10n-lint clean; `msgfmt --check` clean; protected markup, API names, constants, numeric values and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed; remaining flags are engine terms, identifiers or specialized rendering vocabulary.
+
+### Batch 558 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,612 translated, 3,081 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; dimension notices were checked against 2D/3D/4D type descriptions. `msgfmt --check` clean; protected markup, shader code, API names, constants, numeric values and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed.
+- Added reviewed rendering terms to `TERMINOLOGY.md` for consistent use in the remaining batches.
+
+### Batch 559 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,662 translated, 3,031 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; dimension notices for 2D/3D transform types were reviewed. `msgfmt --check` clean; protected markup, shader types, identifiers, numeric values and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed.
