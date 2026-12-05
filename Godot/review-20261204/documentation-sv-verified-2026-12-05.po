@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 14:41+0000\n"
+"PO-Revision-Date: 2026-12-05 14:43+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -129704,6 +129704,8 @@ msgid ""
 "Always automatically translate. This is the inverse of [constant "
 "AUTO_TRANSLATE_MODE_DISABLED], and the default for the root node."
 msgstr ""
+"Översätter alltid automatiskt. Detta är motsatsen till [constant "
+"AUTO_TRANSLATE_MODE_DISABLED] och standardläget för rotnoden."
 
 #: doc/classes/Node.xml
 msgid ""
@@ -129712,12 +129714,18 @@ msgid ""
 "String parsing for translation template generation will be skipped for this "
 "node and children that are set to [constant AUTO_TRANSLATE_MODE_INHERIT]."
 msgstr ""
+"Översätter aldrig automatiskt. Detta är motsatsen till [constant "
+"AUTO_TRANSLATE_MODE_ALWAYS].\n"
+"Strängar i den här noden och dess underordnade noder vars läge är [constant "
+"AUTO_TRANSLATE_MODE_INHERIT] läses inte in när översättningsmallen skapas."
 
 #: doc/classes/Node2D.xml
 msgid ""
 "A 2D game object, inherited by all 2D-related nodes. Has a position, "
 "rotation, scale, and skew."
 msgstr ""
+"Ett tvådimensionellt spelobjekt som alla tvådimensionella noder ärver från. "
+"Har position, rotation, skala och skevning."
 
 #: doc/classes/Node2D.xml
 msgid ""
@@ -129729,6 +129737,14 @@ msgid ""
 "they share several concepts from the class such as the [member "
 "CanvasItem.z_index] and [member CanvasItem.visible] properties."
 msgstr ""
+"Ett tvådimensionellt spelobjekt med en transform (position, rotation och "
+"skala). Alla tvådimensionella noder, däribland fysikobjekt och sprites, "
+"ärver från Node2D. Använd Node2D som föräldranod för att flytta, skala och "
+"rotera underordnade noder i ett tvådimensionellt projekt. Nodens "
+"renderingsordning går också att styra.\n"
+"[b]Observera:[/b] Både [Node2D] och [Control] ärver från [CanvasItem] och "
+"delar därför flera koncept från klassen, till exempel egenskaperna [member "
+"CanvasItem.z_index] och [member CanvasItem.visible]."
 
 #: doc/classes/Node2D.xml doc/classes/Vector2.xml
 msgid "All 2D Demos"
@@ -129745,6 +129761,10 @@ msgid ""
 "[url=https://raw.githubusercontent.com/godotengine/godot-docs/master/img/"
 "node2d_get_angle_to.png]Illustration of the returned angle.[/url]"
 msgstr ""
+"Returnerar vinkeln i radianer mellan noden och [param point]. Se även "
+"[method look_at].\n"
+"[url=https://raw.githubusercontent.com/godotengine/godot-docs/master/img/"
+"node2d_get_angle_to.png]Illustration av den returnerade vinkeln.[/url]"
 
 #: doc/classes/Node2D.xml
 msgid "Returns the [Transform2D] relative to this node's parent."
@@ -129762,6 +129782,11 @@ msgid ""
 "[param point] should not be the same as the node's position, otherwise the "
 "node always looks to the right."
 msgstr ""
+"Roterar noden så att dess lokala positiva X-axel pekar mot [param point], "
+"som anges i globala koordinater. Metoden kombinerar [method rotate] och "
+"[method get_angle_to].\n"
+"[param point] får inte vara samma punkt som nodens position. Då pekar noden "
+"alltid åt höger."
 
 #: doc/classes/Node2D.xml
 msgid ""
@@ -129769,6 +129794,9 @@ msgid ""
 "in [param delta]. If [param scaled] is [code]false[/code], normalizes the "
 "movement to occur independently of the node's [member scale]."
 msgstr ""
+"Flyttar noden lokalt längs X-axeln med avståndet [param delta]. Om [param "
+"scaled] är [code]false[/code] normaliseras förflyttningen så att den är "
+"oberoende av nodens [member scale]."
 
 #: doc/classes/Node2D.xml
 msgid ""
@@ -129776,12 +129804,17 @@ msgid ""
 "in [param delta]. If [param scaled] is [code]false[/code], normalizes the "
 "movement to occur independently of the node's [member scale]."
 msgstr ""
+"Flyttar noden lokalt längs Y-axeln med avståndet [param delta]. Om [param "
+"scaled] är [code]false[/code] normaliseras förflyttningen så att den är "
+"oberoende av nodens [member scale]."
 
 #: doc/classes/Node2D.xml
 msgid ""
 "Applies a rotation to the node, in radians, starting from its current "
 "rotation. This is equivalent to [code]rotation += radians[/code]."
 msgstr ""
+"Roterar noden med det angivna värdet i radianer, från den aktuella "
+"rotationen. Motsvarar [code]rotation += radians[/code]."
 
 #: doc/classes/Node2D.xml
 msgid ""
@@ -129817,14 +129850,16 @@ msgid ""
 "Translates the node by the given [param offset] in local coordinates. This "
 "is equivalent to [code]position += offset[/code]."
 msgstr ""
+"Flyttar noden med angivet [param offset] i lokala koordinater. Motsvarar "
+"[code]position += offset[/code]."
 
 #: doc/classes/Node2D.xml
 msgid "Global position. See also [member position]."
-msgstr ""
+msgstr "Global position. Se även [member position]."
 
 #: doc/classes/Node2D.xml
 msgid "Global rotation in radians. See also [member rotation]."
-msgstr ""
+msgstr "Global rotation i radianer. Se även [member rotation]."
 
 #: doc/classes/Node2D.xml
 msgid ""
