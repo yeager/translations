@@ -1802,3 +1802,9 @@ Twelve ItemList style/signal and SkeletonModifier3D inverse-kinematics strings w
 Translated 12 additional entries in the full Godot Class Reference catalog. Uploaded the complete PO file to Hosted Weblate and downloaded it again for verification. The server accepted 12 entries; verified catalog counts are 17,906 translated, 6,787 empty, and 2 fuzzy out of 24,695.
 
 The local candidate and downloaded file agree on these counts. Local review used l10n-lint, svlang, msgfmt, Hunspell-sv, and the repeated-letter scan; no lint or writing-rule findings and no Swedish prose words with three identical consecutive letters. Hunspell flags a few technical compounds and code identifiers for manual review.
+
+## Class reference batch 399 — 2026-12-05
+
+Translated 12 Java/Android and JavaScript bridge entries in the complete Godot Class Reference catalog. Uploaded the full PO and verified it with a second full download. Weblate accepted 12 entries; verified counts: 17,918 translated, 6,775 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint reports 0 errors (it notes one link-label difference while the original URL and link markup are preserved); svlang writing rules pass; msgfmt passes; Hunspell-sv was reviewed for technical identifiers; no Swedish prose words with three identical consecutive letters were found. Code examples and formatting were preserved.
