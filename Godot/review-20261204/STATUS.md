@@ -1526,3 +1526,4 @@ Batch 241: uploaded 16 reviewed Android export settings; full-file download veri
 Batch 242: uploaded 19 reviewed Apple/custom export platform strings; full-file download verified (15,501 translated, 9,194 empty, 2 fuzzy; 24,695 entries).
 Batch 243: uploaded 27 reviewed iOS and Apple signing strings; full-file download verified (15,528 translated, 9,167 empty, 2 fuzzy; 24,695 entries).
 Batch 244: uploaded 38 reviewed iOS device and icon strings; full-file download verified (15,566 translated, 9,129 empty, 2 fuzzy; 24,695 entries). l10n-lint retained one punctuation warning on the A12 supported-device list despite colon present in translated list.
+Batch 245: uploaded 19 reviewed iOS icon variants; full-file download verified (15,585 translated, 9,110 empty, 2 fuzzy; 24,695 entries).
