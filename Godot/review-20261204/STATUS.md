@@ -3048,3 +3048,11 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Corrected two earlier tile-identifier strings from `ruttidentifierare` to `rutidentifierare` through Weblate unit API updates; re-downloaded and confirmed both fixes. The backup for batch 611 now reflects these corrections.
 - `msgfmt --check` passed; `l10n-lint` found no errors. Its two URL-preservation notices for Unix links were reviewed; link targets and markup are preserved exactly. The one boundary notice is the `[Timer]` class tag at the start of the translated description.
 - Markup counts were checked and both code samples are byte-for-byte unchanged. Swedish prose was checked with `svlang` and `hunspell-sv`; no triple repeated letters were found after excluding literal code and markup.
+
+
+## Batch 614 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,331 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, exact preservation of the TLS code sample, and Swedish prose with `svlang` and `hunspell-sv`.
+- Remaining dictionary and language-tool flags were reviewed as Godot/API identifiers, technical terms, or checker artifacts.
