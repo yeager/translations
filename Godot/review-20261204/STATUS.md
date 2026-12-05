@@ -2908,3 +2908,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 22,944 translated, 1,751 empty, 2 fuzzy.
 - `msgfmt --check` and isolated-batch `l10n-lint` pass. Preserved literal punctuation in custom word-separator characters and checked markup; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are API names/keyboard labels and technical terms.
+
+### Batch 594 — 2026-12-05
+- Added 20 reviewed Class Reference translations about TextEdit sound/focus settings and TextLine/TextMesh rendering.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,964 translated, 1,731 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are rendering/API terminology reviewed in context.
