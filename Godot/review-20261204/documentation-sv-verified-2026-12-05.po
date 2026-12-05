@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 07:11+0000\n"
+"PO-Revision-Date: 2026-12-05 07:13+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -114956,7 +114956,7 @@ msgstr "Standardfärgen [Color] för [LinkButton]-text."
 
 #: doc/classes/LinkButton.xml
 msgid "Text [Color] used when the [LinkButton] is disabled."
-msgstr ""
+msgstr "Textfärgen [Color] som används när [LinkButton] är inaktiverad."
 
 #: doc/classes/LinkButton.xml
 msgid ""
@@ -114976,6 +114976,8 @@ msgstr ""
 #: doc/classes/LinkButton.xml
 msgid "Text [Color] used when the [LinkButton] is being hovered and pressed."
 msgstr ""
+"Textfärgen [Color] som används när pekaren hålls över [LinkButton] och "
+"knappen trycks ned."
 
 #: doc/classes/LinkButton.xml
 msgid "The tint of text outline of the [LinkButton]."
@@ -115008,17 +115010,28 @@ msgid ""
 "harm keyboard/controller navigation usability, so this is not recommended "
 "for accessibility reasons."
 msgstr ""
+"[StyleBox] som används när [LinkButton] har fokus. [theme_item focus]-"
+"[StyleBox] visas [i]ovanpå[/i] bas-[StyleBox]en. Använd därför en delvis "
+"genomskinlig [StyleBox] så att basen förblir synlig. En [StyleBox] som visar "
+"en kontur eller understrykning passar bra. Tilldela en [StyleBoxEmpty]-"
+"resurs för att inaktivera den visuella fokuseffekten. Tänk på att det "
+"försämrar tillgängligheten vid navigering med tangentbord eller "
+"handkontroll, så det rekommenderas inte."
 
 #: doc/classes/Logger.xml
 msgid ""
 "Custom logger to receive messages from the internal error/warning stream."
 msgstr ""
+"Anpassad loggskrivare som tar emot meddelanden från den interna fel- och "
+"varningsströmmen."
 
 #: doc/classes/Logger.xml
 msgid ""
 "Custom logger to receive messages from the internal error/warning stream. "
 "Loggers are registered via [method OS.add_logger]."
 msgstr ""
+"Anpassad loggskrivare som tar emot meddelanden från den interna fel- och "
+"varningsströmmen. Loggskrivare registreras med [method OS.add_logger]."
 
 #: doc/classes/Logger.xml
 msgid "Logging"
@@ -115048,6 +115061,27 @@ msgid ""
 "supported, as it could cause infinite recursion. These errors will only show "
 "up in the console output."
 msgstr ""
+"Anropas när ett fel loggas. Felet innehåller [param function], [param file] "
+"och [param line] där det uppstod samt antingen [param code] som orsakade "
+"felet eller en [param rationale].\n"
+"Feltypen som anges i [param error_type] beskrivs i uppräkningen [enum "
+"ErrorType].\n"
+"Dessutom innehåller [param script_backtraces] anropsspår för varje "
+"skriptspråk. Som standard innehåller de endast stackramar i "
+"redigerarversioner och felsökningsversioner. Aktivera [member "
+"ProjectSettings.debug/settings/gdscript/always_track_call_stacks] om du även "
+"vill inkludera dem i utgåveversioner.\n"
+"[b]Varning:[/b] Metoden anropas från andra trådar än huvudtråden och kan "
+"anropas samtidigt från flera trådar. Implementationen måste därför vara "
+"trådsäker, till exempel med en [Mutex].\n"
+"[b]Observera:[/b] [param script_backtraces] innehåller inga insamlade "
+"variabler, eftersom kostnaden är för hög. Hämta dem genom att själv samla in "
+"anropsspåren inifrån [Logger]-metoderna med [method "
+"Engine.capture_script_backtraces].\n"
+"[b]Observera:[/b] Det stöds inte att logga fel från den här metoden med "
+"funktioner som [method @GlobalScope.push_error] eller [method "
+"@GlobalScope.push_warning], eftersom det kan orsaka oändlig rekursion. Felen "
+"visas endast i konsolutdata."
 
 #: doc/classes/Logger.xml
 msgid ""
@@ -115060,26 +115094,34 @@ msgid ""
 "[method @GlobalScope.print] is not supported, as it could cause infinite "
 "recursion. These messages will only show up in the console output."
 msgstr ""
+"Anropas när ett meddelande loggas. Om [param error] är [code]true[/code] ska "
+"meddelandet skickas till [code]stderr[/code].\n"
+"[b]Varning:[/b] Metoden anropas från andra trådar än huvudtråden och kan "
+"anropas samtidigt från flera trådar. Implementationen måste därför vara "
+"trådsäker, till exempel med en [Mutex].\n"
+"[b]Observera:[/b] Det stöds inte att logga ytterligare meddelanden från den "
+"här metoden med funktioner som [method @GlobalScope.print], eftersom det kan "
+"orsaka oändlig rekursion. Meddelandena visas endast i konsolutdata."
 
 #: doc/classes/Logger.xml
 msgid "The message received is an error."
-msgstr ""
+msgstr "Det mottagna meddelandet är ett fel."
 
 #: doc/classes/Logger.xml
 msgid "The message received is a warning."
-msgstr ""
+msgstr "Det mottagna meddelandet är en varning."
 
 #: doc/classes/Logger.xml
 msgid "The message received is a script error."
-msgstr ""
+msgstr "Det mottagna meddelandet är ett skriptfel."
 
 #: doc/classes/Logger.xml
 msgid "The message received is a shader error."
-msgstr ""
+msgstr "Det mottagna meddelandet är ett shaderfel."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid "The [LookAtModifier3D] rotates a bone to look at a target."
-msgstr ""
+msgstr "[LookAtModifier3D] roterar ett ben så att det riktas mot ett mål."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
