@@ -4,18 +4,18 @@ Datum: 2026-12-05 · Projekt 294858 · språk `sv-SE`.
 
 ## Utfört
 
-- Hämtade projektets engelska källfiler och svenska properties-filer lokalt.
-- Granskade och skickade **150 nya förslag** i flera batcher: gränssnitt, PDF/XMP-metadata, importformat, filhantering, bibliotek och statusmeddelanden. Kontrollerade varje förslag via Crowdin Cloud API.
-- Valde även kontextpassande exakta träffar ur lokal svensk TM; återanvände inte fuzzy-träffar utan granskning.
-- QA-kontrollerade variabler, kommandoflaggor, symboler och skiljetecken. Körde `l10n-lint` och `hunspell -d sv_SE`; stavningsnotiser kvarstår främst för produktnamn/formatnamn som BibTeX, XMP och Grobid.
-- Skickade rättelser till två felaktiga LaTeX-beskrivningar och till PDF(s)-strängen. Crowdin tillät inte godkännande av de två LaTeX-rättelserna (API 403), så exporten visar fortfarande de äldre godkända texterna.
+- Hämtade projektets engelska källfiler och aktuella svenska properties-filer lokalt före granskning.
+- Granskade gränssnitt, PDF/XMP-metadata, importformat, filhantering, bibliotek och statusmeddelanden mot källtext och UI-kontext.
+- Skickade och API-verifierade **427 förslag** i den samlade granskningen. Senaste omgången innehöll TM-träffar med tydlig svensk majoritet samt 44 manuellt översatta strängar om BibTeX-strängar, metadata, PDF-import, tidskriftsinformation och filhantering.
+- Kontrollerade Crowdin QA, `l10n-lint`, `hunspell -d sv_SE`, svensk TM och FOSS-terminologi. Variabler, källans symboler och faktiska radbrytningar bevarades.
+- Crowdin QA flaggade främst BibTeX-/DOI-/Grobid-namn och JabRef-termer som möjliga stavfel. De bedömdes som avsedda produkt- och tekniktermer.
 
 ## Aktuell status
 
-- Projektfilerna innehåller 6 032 källsträngar. Exporten omfattar 1 899 enheter: 1 598 `final` och 301 `translated`. 4 133 källsträngar saknas i aktuell export eftersom oöversatta strängar utelämnas.
-- `l10n-lint`: 2 fel och 19 varningar. De två felen gäller de äldre godkända `\superscript{}`-översättningarna; korrigerade förslag finns, men kan inte godkännas med aktuell Crowdin-behörighet.
-- Förslag kan behöva godkännas av en projektkorrekturläsare.
+- Crowdin-projektfilerna innehåller 6 033 källsträngar. Aktuell XLIFF-export har 2 220 enheter: 1 598 `final` och 622 `translated`. API-avläsningen visar 3 813 källsträngar utan svenskt förslag.
+- `l10n-lint`: 2 fel och 19 varningar. Felen gäller äldre godkända LaTeX-beskrivningar med felaktiga `\superscript{}`-uttryck. Korrigeringsförslag finns, men Crowdin nekade godkännandet med HTTP 403.
+- De nya manuella batcharna klarade l10n-lint utan fel eller varningar; förslagen kan behöva godkännas av projektets korrekturläsare.
 
 ## Arkiv
 
-Käll- och svenska properties-exporter, XLIFF före/efter, samtliga batchar, QA, lint och manifest sparas i samma katalog.
+Lokala käll- och språkfiler, XLIFF före/efter, Crowdin Cloud API-avläsningar, samtliga batchar, QA, lint och manifest finns i samma katalog.
