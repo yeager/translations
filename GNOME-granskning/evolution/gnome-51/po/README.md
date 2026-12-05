@@ -11,7 +11,7 @@
 - **Batch 22:** 80 rader, 13 rättelser, 67 utan ändring; en redan granskad rad överhoppad.
 - **Batch 23:** 80 rader, 20 rättelser, 60 utan ändring; en redan granskad rad överhoppad.
 - **Validering:** l10n-lint 0 fel/53 varningar: 52 baslinjevarningar och en dokumenterad varning om identiska singular-/pluralformer för ”evenemang”; detta fanns redan efter batch 20. Strukturkontroller batch 18–23: 0 fel. Batch 22–23 gav 0 nya l10n-lint-varningar (totalt 53); Hunspell `sv_SE` flaggade `memolistans` och `Slutförandedatumet`, båda korrekta böjda sammansättningar. Tidigare dokumenterade former: `kalendervyn`, `URI`, `dagsagendan`, `memolistan` och `memon`. `msgfmt --check` avsiktligt uppskjutet till hela katalogen är granskad.
-- **TM:** [sv-gnome.tmx](https://github.com/yeager/swedish-tm/blob/main/sv-gnome.tmx) har 309 053 GNOME-enheter och 162 812 unika EN–SV-par; den här partiella Evolution-granskningen har 1 922 enheter och 1 904 unika granskade par. Alla granskade par verifierade, 0 saknas. [TM-commit](https://github.com/yeager/swedish-tm/commit/a783403a8b7f795599e030f5e87835a58f51bfc8); Gitleaks fann inga hemligheter.
+- **TM:** [sv-gnome.tmx](https://github.com/yeager/swedish-tm/blob/main/sv-gnome.tmx) har 309 053 GNOME-enheter och 162 812 unika EN–SV-par; den här partiella Evolution-granskningen har 1 922 enheter och 1 904 unika granskade par. Alla granskade par verifierade, 0 saknas. [TM-commit](https://github.com/yeager/swedish-tm/commit/a783403a2ac502bb12a779e3378e7a14c3b120df); Gitleaks fann inga hemligheter.
 - **Inskickning:** ingen. Katalogen är inte färdiggranskad; inget skickas till GNOME under pågående granskning.
 - **Terminologi:** se [GNOME-terminologin](../../../TERMINOLOGI.md).
 
