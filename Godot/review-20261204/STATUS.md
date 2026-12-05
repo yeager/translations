@@ -2479,3 +2479,8 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Reviewed and uploaded the full PO via Weblate API; 12 new strings accepted.
 - Re-downloaded the complete PO for verification: 24,695 total, 19,262 translated, 5,431 empty, 2 fuzzy.
 - Checks: l10n-lint clean; `msgfmt --check` clean; svlang 10.0/10 (unusual technical tokens reviewed as identifiers); Hunspell produced only identifiers/technical terms; triple-identical-letter scan clean.
+
+### Batch 512 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 19,312 translated, 5,381 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; svlang 10.0/10 (technical identifiers reviewed); Hunspell false positives were technical/API identifiers and embedded code; triple-identical-letter scan clean.
