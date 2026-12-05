@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 16:09+0000\n"
+"PO-Revision-Date: 2026-12-05 16:12+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -152762,6 +152762,13 @@ msgid ""
 "This method is called when the property [member "
 "RigidBody2D.custom_integrator] is set."
 msgstr ""
+"Anger om kroppen ska utelämna den vanliga kraftintegreringen. Om [param "
+"enable] är [code]true[/code] används inte applicerade krafter, vridmoment "
+"och dämpning automatiskt för att uppdatera kroppens linjära hastighet och "
+"vinkelhastighet. I så fall kan [method body_set_force_integration_callback] "
+"användas för att uppdatera hastigheterna manuellt.\n"
+"Metoden anropas när egenskapen [member RigidBody2D.custom_integrator] ställs "
+"in."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid "Sets the value of the given body parameter."
@@ -152788,6 +152795,13 @@ msgid ""
 "direction, and to ensure depenetration of kinematic bodies happens in this "
 "direction."
 msgstr ""
+"Ställer in enkelriktade kollisionsparametrar för kroppens form med angivet "
+"index. Om [param enable] är [code]true[/code] används [param direction] i "
+"formens lokala koordinatsystem som kollisionsriktning (det vill säga "
+"[code]body_get_shape_transform(body, shape_idx).basis_xform(direction)"
+".normalized()[/code] i kroppens lokala koordinatsystem). Kollisioner med "
+"formen från motsatt riktning ignoreras och kinematiska kroppar separeras i "
+"den angivna riktningen."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -152838,6 +152852,9 @@ msgid ""
 "[b]Note:[/b] The state change doesn't take effect immediately. The state "
 "will change on the next physics frame."
 msgstr ""
+"Ställer in värdet för kroppens tillstånd.\n"
+"[b]Obs:[/b] Ändringen börjar inte gälla omedelbart, utan vid nästa "
+"fysikbildruta."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -152851,6 +152868,15 @@ msgid ""
 "1. [code]state[/code]: a [PhysicsDirectBodyState2D], used to retrieve the "
 "body's state."
 msgstr ""
+"Anger kroppens återanropsfunktion för tillståndssynkronisering till [param "
+"callable]. Använd en tom [Callable] ([code skip-lint]Callable()[/code]) för "
+"att rensa återanropet.\n"
+"Funktionen [param callable] anropas vid varje fysikbildruta, om kroppen var "
+"aktiv under föregående fysiksteg. Den kan användas för att hämta det senaste "
+"tillståndet från fysikservern.\n"
+"Funktionen [param callable] måste ta följande parameter:\n"
+"1. [code]state[/code]: en [PhysicsDirectBodyState2D] som används för att "
+"hämta kroppens tillstånd."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -152999,6 +153025,11 @@ msgid ""
 "point [param anchor] (given in global coordinates). To set the parameters "
 "which are specific to the pin joint, see [method pin_joint_set_param]."
 msgstr ""
+"Gör leden till en gångjärnsled. Om [param body_b] är en tom [RID] fästs "
+"[param body_a] i punkten [param anchor] (angiven i globala koordinater). "
+"Annars fästs [param body_a] vid [param body_b] i punkten [param anchor] "
+"(angiven i globala koordinater). Se [method pin_joint_set_param] för att "
+"ställa in parametrar som är specifika för gångjärnsleden."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid "Sets the value of the given joint parameter."
@@ -153006,7 +153037,7 @@ msgstr "Anger värdet för den angivna ledparametern."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid "Gets a pin joint flag."
-msgstr ""
+msgstr "Hämtar en flagga för gångjärnsleden."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid "Returns the value of a pin joint parameter."
@@ -153014,7 +153045,7 @@ msgstr "Returnerar parametervärdet för pin-leden."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid "Sets a pin joint flag."
-msgstr ""
+msgstr "Ställer in en flagga för gångjärnsleden."
 
 #: doc/classes/PhysicsServer2D.xml doc/classes/PhysicsServer3D.xml
 msgid "Sets a pin joint parameter."
@@ -153104,6 +153135,29 @@ msgid ""
 "does not check if the points supplied actually form a convex polygon (unlike "
 "the [member CollisionPolygon2D.polygon] property)."
 msgstr ""
+"Anger formdata som definierar formens konfiguration. Vilken [param data] som "
+"krävs beror på formens typ (se [method shape_get_type]):\n"
+"- [constant SHAPE_WORLD_BOUNDARY]: array med en [Vector2]-riktning "
+"[code]normal[/code] och ett [float]-avstånd [code]d[/code].\n"
+"- [constant SHAPE_SEPARATION_RAY]: dictionary med [float]-nyckeln "
+"[code]length[/code] och [bool]-nyckeln [code]slide_on_slope[/code].\n"
+"- [constant SHAPE_SEGMENT]: [Rect2] [code]rect[/code] med segmentets "
+"startpunkt i [code]rect.position[/code] och slutpunkt i [code]rect.size[/"
+"code].\n"
+"- [constant SHAPE_CIRCLE]: [float] [code]radius[/code].\n"
+"- [constant SHAPE_RECTANGLE]: [Vector2] [code]half_extents[/code].\n"
+"- [constant SHAPE_CAPSULE]: array med [float]-värdena [code]height[/code] "
+"och [code]radius[/code], eller en [Vector2].\n"
+"- [constant SHAPE_CONVEX_POLYGON]: [PackedVector2Array] med punkter som "
+"definierar en konvex polygon moturs. Utåtnormalen beräknas internt. "
+"Alternativt en [PackedFloat32Array] med längd delbar med fyra. Varje grupp "
+"om fyra [float]-värden anger en punkt och den medurs riktade utåtnormalen "
+"för segmentet till nästa punkt.\n"
+"- [constant SHAPE_CONCAVE_POLYGON]: [PackedVector2Array] med längd delbar "
+"med två. Varje punktpar bildar ett segment.\n"
+"[b]Varning:[/b] För [constant SHAPE_CONVEX_POLYGON] kontrollerar metoden "
+"inte om punkterna verkligen bildar en konvex polygon, till skillnad från "
+"egenskapen [member CollisionPolygon2D.polygon]."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -153405,6 +153459,16 @@ msgid ""
 "unit distance is set to 0.0, the gravity will be constant regardless of "
 "distance. The default value of this parameter is [code]0.0[/code]."
 msgstr ""
+"Konstant för att hämta eller ställa in avståndet där gravitationens styrka "
+"motsvarar värdet från [constant AREA_PARAM_GRAVITY]. Exempel: På en planet "
+"med radien 100 pixlar och ytgravitationen 4,0 px/s² anger du gravitationen "
+"4,0 och enhetsavståndet 100,0. Gravitationen avtar då enligt inversa "
+"kvadratlagen: vid 200 pixlar från centrum är den 1,0 px/s² (dubbelt avstånd "
+"ger en fjärdedel av gravitationen), och vid 50 pixlar är den 16,0 px/s² "
+"(halva avståndet ger fyra gånger gravitationen).\n"
+"Detta gäller endast om enhetsavståndet är positivt. Om enhetsavståndet är "
+"0,0 är gravitationen konstant oavsett avstånd. Standardvärdet för parametern "
+"är [code]0.0[/code]."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -153586,6 +153650,11 @@ msgid ""
 "based on the body's shapes when setting the parameter [constant "
 "BODY_PARAM_MASS] or when calling [method body_set_space]."
 msgstr ""
+"Konstant för att hämta eller ställa in kroppens masscentrums position i "
+"kroppens lokala koordinatsystem. Standardvärdet är [code]Vector2(0, 0)[/"
+"code]. Om parametern aldrig anges uttryckligen beräknas den på nytt utifrån "
+"kroppens former när parametern [constant BODY_PARAM_MASS] ställs in eller "
+"[method body_set_space] anropas."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -153737,23 +153806,24 @@ msgstr ""
 
 #: doc/classes/PhysicsServer2D.xml
 msgid "The maximum rotation around the pin."
-msgstr ""
+msgstr "Maximal rotation kring gångjärnet."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid "The minimum rotation around the pin."
-msgstr ""
+msgstr "Minimal rotation kring gångjärnet."
 
 #: doc/classes/PhysicsServer2D.xml doc/classes/PinJoint2D.xml
 msgid "Target speed for the motor. In radians per second."
-msgstr ""
+msgstr "Målhastighet för motorn i radianer per sekund."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid "If [code]true[/code], the pin has a maximum and a minimum rotation."
 msgstr ""
+"Om [code]true[/code] har gångjärnet en maximal och minimal rotationsvinkel."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid "If [code]true[/code], a motor turns the pin."
-msgstr ""
+msgstr "Om [code]true[/code] vrider en motor gångjärnet."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -153846,6 +153916,8 @@ msgid ""
 "Provides virtual methods that can be overridden to create custom "
 "[PhysicsServer2D] implementations."
 msgstr ""
+"Tillhandahåller virtuella metoder som kan åsidosättas för att skapa "
+"anpassade implementationer av [PhysicsServer2D]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
@@ -153855,108 +153927,127 @@ msgid ""
 "Intended for use with GDExtension to create custom implementations of "
 "[PhysicsServer2D]."
 msgstr ""
+"Den här klassen utökar [PhysicsServer2D] med ytterligare virtuella metoder "
+"som kan åsidosättas. När de åsidosätts anropas de i stället för "
+"fysikserverns interna metoder.\n"
+"Avsedd att användas med GDExtension för att skapa anpassade implementationer "
+"av [PhysicsServer2D]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_add_shape]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_add_shape]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method "
 "PhysicsServer2D.area_attach_canvas_instance_id]."
 msgstr ""
+"Åsidosättbar version av [method "
+"PhysicsServer2D.area_attach_canvas_instance_id]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method "
 "PhysicsServer2D.area_attach_object_instance_id]."
 msgstr ""
+"Åsidosättbar version av [method "
+"PhysicsServer2D.area_attach_object_instance_id]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_clear_shapes]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_clear_shapes]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_create]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_create]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method PhysicsServer2D.area_get_canvas_instance_id]."
 msgstr ""
+"Åsidosättbar version av [method PhysicsServer2D.area_get_canvas_instance_id]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method PhysicsServer2D.area_get_collision_layer]."
 msgstr ""
+"Åsidosättbar version av [method PhysicsServer2D.area_get_collision_layer]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method PhysicsServer2D.area_get_collision_mask]."
 msgstr ""
+"Åsidosättbar version av [method PhysicsServer2D.area_get_collision_mask]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method PhysicsServer2D.area_get_object_instance_id]."
 msgstr ""
+"Åsidosättbar version av [method PhysicsServer2D.area_get_object_instance_id]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_get_param]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_get_param]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_get_shape]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_get_shape]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_get_shape_count]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_get_shape_count]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method PhysicsServer2D.area_get_shape_transform]."
 msgstr ""
+"Åsidosättbar version av [method PhysicsServer2D.area_get_shape_transform]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_get_space]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_get_space]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_get_transform]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_get_transform]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_remove_shape]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_remove_shape]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method "
 "PhysicsServer2D.area_set_area_monitor_callback]."
 msgstr ""
+"Åsidosättbar version av [method "
+"PhysicsServer2D.area_set_area_monitor_callback]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method PhysicsServer2D.area_set_collision_layer]."
 msgstr ""
+"Åsidosättbar version av [method PhysicsServer2D.area_set_collision_layer]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method PhysicsServer2D.area_set_collision_mask]."
 msgstr ""
+"Åsidosättbar version av [method PhysicsServer2D.area_set_collision_mask]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method PhysicsServer2D.area_set_monitor_callback]."
 msgstr ""
+"Åsidosättbar version av [method PhysicsServer2D.area_set_monitor_callback]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_set_monitorable]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_set_monitorable]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_set_param]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_set_param]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
@@ -153965,53 +154056,65 @@ msgid ""
 "Overridable version of [PhysicsServer2D]'s internal [code]area_set_pickable[/"
 "code] method. Corresponds to [member CollisionObject2D.input_pickable]."
 msgstr ""
+"Om [code]true[/code] tillåter det angivna området att upptäcka musindata när "
+"pekaren hålls över det.\n"
+"Åsidosättbar version av den interna metoden [code]area_set_pickable[/code] i "
+"[PhysicsServer2D]. Motsvarar [member CollisionObject2D.input_pickable]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_set_shape]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_set_shape]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method PhysicsServer2D.area_set_shape_disabled]."
 msgstr ""
+"Åsidosättbar version av [method PhysicsServer2D.area_set_shape_disabled]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method PhysicsServer2D.area_set_shape_transform]."
 msgstr ""
+"Åsidosättbar version av [method PhysicsServer2D.area_set_shape_transform]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_set_space]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_set_space]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.area_set_transform]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.area_set_transform]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method PhysicsServer2D.body_add_collision_exception]."
 msgstr ""
+"Åsidosättbar version av [method "
+"PhysicsServer2D.body_add_collision_exception]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method "
 "PhysicsServer2D.body_add_constant_central_force]."
 msgstr ""
+"Åsidosättbar version av [method "
+"PhysicsServer2D.body_add_constant_central_force]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method PhysicsServer2D.body_add_constant_force]."
 msgstr ""
+"Åsidosättbar version av [method PhysicsServer2D.body_add_constant_force]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
 "Overridable version of [method PhysicsServer2D.body_add_constant_torque]."
 msgstr ""
+"Åsidosättbar version av [method PhysicsServer2D.body_add_constant_torque]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid "Overridable version of [method PhysicsServer2D.body_add_shape]."
-msgstr ""
+msgstr "Åsidosättbar version av [method PhysicsServer2D.body_add_shape]."
 
 #: doc/classes/PhysicsServer2DExtension.xml
 msgid ""
