@@ -1970,3 +1970,9 @@ Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspe
 Translated 12 convex mesh decomposition parameters. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,242 translated, 6,451 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical terminology; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 427 — 2026-12-05
+
+Translated 12 convex clipping, MeshDataTool, and MeshInstance2D entries. Preserved GDScript/C# examples and links. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,254 translated, 6,439 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers/example code; no Swedish prose words with three identical consecutive letters.
