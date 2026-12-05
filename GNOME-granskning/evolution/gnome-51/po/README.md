@@ -1,15 +1,16 @@
 # Evolution — gnome-51/po: granskning pågår
 
-- **Damned Lies:** [aktivitetssida](https://l10n.gnome.org/vertimus/evolution/gnome-51/po/sv/) · [aktivitet efter batch 21](activity-after-batch-21-2026-12-05.json).
+- **Damned Lies:** [aktivitetssida](https://l10n.gnome.org/vertimus/evolution/gnome-51/po/sv/) · [aktivitet efter batch 22](activity-after-batch-22-2026-12-05.json).
 - **Gren:** `gnome-51`; aktuellt POT har 6 388 poster, SHA-256 `9056add6d7fa9cb8178fd3427986df35060d6323371e43401b5be093a3512812`.
 - **Upstream:** Grenens commit `8e57cd4fe3fe6a20bee513dc7d41058c6752a9a5`; Damned Lies visar 6 388 översatta, 0 fuzzy, 0 oöversatta. Ingen aktuell åtgärd; aktivitet finns också i `master` och upload kräver medlemskap i svenska teamet.
-- **Radgranskning:** 1 757/6 388 poster granskade; 4 631 återstår. 952 befintliga PO-poster rättade; 0 nya översättningar. `Last-Translator`: Daniel Nylander <gnome@danielnylander.se>.
+- **Radgranskning:** 1 837/6 388 poster granskade; 4 551 återstår. 965 befintliga PO-poster rättade; 0 nya översättningar.
 - **Batch 18:** 78 rader, 8 rättelser, 70 utan ändring; två redan granskade rader överhoppade.
 - **Batch 19:** 80 rader, 14 rättelser, 66 utan ändring.
 - **Batch 20:** 80 rader, 16 rättelser, 64 utan ändring.
 - **Batch 21:** 80 rader, 38 rättelser, 42 utan ändring; två redan granskade rader överhoppade.
-- **Validering:** l10n-lint 0 fel/53 varningar: 52 baslinjevarningar och en dokumenterad varning om identiska singular-/pluralformer för ”evenemang”; detta fanns redan efter batch 20. Strukturkontroller batch 18–21: 0 fel. Hunspell `sv_SE`: batch 19:s `kalendervyn` och batch 21:s `URI`, `dagsagendan`, `memolistan` och `memon` är dokumenterade tekniska eller korrekta former; batch 20 hade inga okända ord. `msgfmt --check` avsiktligt uppskjutet till hela katalogen är granskad.
-- **TM:** [sv-gnome.tmx](https://github.com/yeager/swedish-tm/blob/main/sv-gnome.tmx) har 308 903 GNOME-enheter och 162 784 unika EN–SV-par; den här partiella Evolution-granskningen har 1 772 enheter och 1 754 unika granskade par. Alla granskade par verifierade, 0 saknas. [TM-commit](https://github.com/yeager/swedish-tm/commit/82fa2816807f069a84517b2a60cda9a264afc2b8); Gitleaks fann inga hemligheter.
+- **Batch 22:** 80 rader, 13 rättelser, 67 utan ändring; en redan granskad rad överhoppad.
+- **Validering:** l10n-lint 0 fel/53 varningar: 52 baslinjevarningar och en dokumenterad varning om identiska singular-/pluralformer för ”evenemang”; detta fanns redan efter batch 20. Strukturkontroller batch 18–22: 0 fel. Batch 22 gav 0 nya l10n-lint-varningar (totalt 53); Hunspell `sv_SE` flaggade `memolistans`, en korrekt böjd sammansättning. Tidigare dokumenterade former: `kalendervyn`, `URI`, `dagsagendan`, `memolistan` och `memon`. `msgfmt --check` avsiktligt uppskjutet till hela katalogen är granskad.
+- **TM:** [sv-gnome.tmx](https://github.com/yeager/swedish-tm/blob/main/sv-gnome.tmx) har 308 981 GNOME-enheter och 162 794 unika EN–SV-par; den här partiella Evolution-granskningen har 1 850 enheter och 1 832 unika granskade par. Alla granskade par verifierade, 0 saknas. [TM-commit](https://github.com/yeager/swedish-tm/commit/eb2684bdc9642cf294e9839f3db94ab7b5e51100); Gitleaks fann inga hemligheter.
 - **Inskickning:** ingen. Katalogen är inte färdiggranskad; inget skickas till GNOME under pågående granskning.
 - **Terminologi:** se [GNOME-terminologin](../../../TERMINOLOGI.md).
 
@@ -39,6 +40,21 @@
 | batch-19 | POT entries 1520–1599 | 80 | 14 | 66 | 0 |
 | batch-20 | POT entries 1600–1679 | 80 | 16 | 64 | 0 |
 | batch-21 | POT entries 1680–1761, skipping 1695–1696 | 80 | 38 | 42 | 2 |
+| batch-22 | POT entries 1762–1842, skipping 1813 | 80 | 13 | 67 | 1 |
+## Batch 22-underlag
+
+- [Batch 22-rapport och validering](validation-batch-22-2026-12-05.json)
+- [Batch 22 formatkontroll](structural-check-batch-22-2026-12-05.json)
+- [Batch 22 l10n-lint](l10n-lint-after-batch-22-2026-12-05.json)
+- [Batch 22 Hunspell-resultat](hunspell-summary-batch-22-2026-12-05.json)
+- [Batch 22 stavningsnotering](hunspell-notes-batch-22-2026-12-05.md)
+- [Batch 22 källmanifest](source-cache-batch-22-2026-12-05.json)
+- [Batch 22 POT-snapshot](pot-after-batch-22-2026-12-05.pot)
+- [Batch 22 Damned Lies före granskning](activity-before-batch-22-2026-12-05.json)
+- [Batch 22 Damned Lies efter granskning](activity-after-batch-22-2026-12-05.json)
+- [TM-uppdateringsrapport batch 22](tmx-update-batch-22-2026-12-05.json)
+- [TM Gitleaks-rapport batch 22](gitleaks-tmx-batch-22-2026-12-05.json)
+
 ## Batch 21-underlag
 
 - [Batch 21-rapport och validering](validation-batch-21-2026-12-05.json)
