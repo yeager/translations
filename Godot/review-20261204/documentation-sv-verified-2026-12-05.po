@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 21:20+0000\n"
+"PO-Revision-Date: 2026-12-05 21:22+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -233439,6 +233439,9 @@ msgid ""
 "and-drop. The delay for when this happens is dictated by [theme_item "
 "dragging_unfold_wait_msec]."
 msgstr ""
+"Om värdet är [code]true[/code] fälls trädelement ut när du håller pekaren "
+"över dem under en dra-och-släpp-åtgärd. Fördröjningen styrs av [theme_item "
+"dragging_unfold_wait_msec]."
 
 #: doc/classes/Tree.xml
 msgid ""
@@ -233447,6 +233450,10 @@ msgid ""
 "code]/[code]ui_left[/code] shortcuts collapses or uncollapses the [TreeItem] "
 "and all its descendants."
 msgstr ""
+"Om värdet är [code]true[/code] aktiveras rekursiv hopfällning för det här "
+"[Tree]. Om du håller ned [kbd]Shift[/kbd] när du klickar på fäll ut-/fäll in-"
+"pilen eller använder kortkommandona [code]ui_right[/code]/[code]ui_left[/"
+"code] fälls [TreeItem] och alla dess underordnade element ut eller ihop."
 
 #: doc/classes/Tree.xml
 msgid "If [code]true[/code], the folding arrow is hidden."
@@ -233541,6 +233548,9 @@ msgid ""
 "[b]Note:[/b] Despite its name, this signal is also emitted when an item is "
 "expanded."
 msgstr ""
+"Skickas när ett element fälls ut eller ihop genom att klicka på fäll ut-/"
+"fäll in-pilen eller via kod.\n"
+"[b]Obs:[/b] Trots namnet skickas signalen även när ett element fälls ut."
 
 #: doc/classes/Tree.xml
 msgid "Emitted when an item is edited."
@@ -233567,6 +233577,8 @@ msgid ""
 "Emitted instead of [signal item_selected] if [member select_mode] is set to "
 "[constant SELECT_MULTI]."
 msgstr ""
+"Skickas i stället för [signal item_selected] om [member select_mode] är "
+"inställt på [constant SELECT_MULTI]."
 
 #: doc/classes/Tree.xml
 msgid "Emitted when a left mouse button click does not select any item."
@@ -233621,6 +233633,9 @@ msgid ""
 "[b]Note:[/b] This is the default flag, it has no effect when combined with "
 "other flags."
 msgstr ""
+"Inaktiverar alla släppområden.\n"
+"[b]Obs:[/b] Detta är standardflaggan och har ingen effekt när den kombineras "
+"med andra flaggor."
 
 #: doc/classes/Tree.xml
 msgid ""
@@ -233629,6 +233644,9 @@ msgid ""
 "When combined with [constant DROP_MODE_INBETWEEN], this drop section halves "
 "in height and stays centered vertically."
 msgstr ""
+"Aktiverar släppområdet ”på element”. Området täcker hela elementet.\n"
+"När det kombineras med [constant DROP_MODE_INBETWEEN] halveras områdets höjd "
+"och det centreras lodrätt."
 
 #: doc/classes/Tree.xml
 msgid ""
@@ -233639,6 +233657,12 @@ msgid ""
 "When combined with [constant DROP_MODE_ON_ITEM], these drop sections halve "
 "in height and stay at the top and bottom respectively."
 msgstr ""
+"Aktiverar släppområdena ”ovanför element” och ”under element”. Området ”"
+"ovanför element” täcker den övre halvan, medan området ”under element” "
+"täcker den nedre halvan och sträcker sig nedåt till vänster om eventuella "
+"underordnade element.\n"
+"När de kombineras med [constant DROP_MODE_ON_ITEM] halveras områdenas höjd "
+"och de placeras längst upp respektive längst ned."
 
 #: doc/classes/Tree.xml
 msgid ""
@@ -233661,6 +233685,8 @@ msgid ""
 "[Color] used to draw the highlight outline when dragging items that can only "
 "be dropped \"on\" other items."
 msgstr ""
+"[Color] som används för att rita markeringskonturen när element som bara kan "
+"släppas ”på” andra element dras."
 
 #: doc/classes/Tree.xml
 msgid ""
@@ -233675,12 +233701,16 @@ msgid ""
 "Text [Color] for a [constant TreeItem.CELL_MODE_CHECK] mode cell when it's "
 "non-editable (see [method TreeItem.set_editable])."
 msgstr ""
+"Textfärgen [Color] för en cell i läget [constant TreeItem.CELL_MODE_CHECK] "
+"när den inte är redigerbar (se [method TreeItem.set_editable])."
 
 #: doc/classes/Tree.xml
 msgid ""
 "Text [Color] used when the item is hovered, while a button of the same item "
 "is hovered as the same time."
 msgstr ""
+"Textfärgen [Color] som används när pekaren är över elementet samtidigt som "
+"den är över en knapp i samma element."
 
 #: doc/classes/Tree.xml
 msgid "Text [Color] used when the item is selected."
@@ -233715,6 +233745,8 @@ msgid ""
 "The horizontal space between the checkbox and the text in a [constant "
 "TreeItem.CELL_MODE_CHECK] mode cell."
 msgstr ""
+"Det vågräta mellanrummet mellan kryssrutan och texten i en cell i läget "
+"[constant TreeItem.CELL_MODE_CHECK]."
 
 #: doc/classes/Tree.xml
 msgid ""
@@ -233729,6 +233761,8 @@ msgid ""
 "During a drag-and-drop, this is how many milliseconds to wait over a section "
 "before the section unfolds."
 msgstr ""
+"Så här många millisekunder dröjer det innan ett släppområde fälls ut när du "
+"håller pekaren över det under en dra-och-släpp-åtgärd."
 
 #: doc/classes/Tree.xml
 msgid ""
@@ -233757,7 +233791,7 @@ msgstr ""
 
 #: doc/classes/Tree.xml
 msgid "The horizontal space between the icon and the text in item's cells."
-msgstr ""
+msgstr "Det vågräta mellanrummet mellan ikonen och texten i elementets celler."
 
 #: doc/classes/Tree.xml
 msgid ""
@@ -233766,22 +233800,25 @@ msgid ""
 "[method TreeItem.set_icon_max_width]. The height is adjusted according to "
 "the icon's ratio."
 msgstr ""
+"Den största tillåtna ikonbredden i elementets celler. Gränsen tillämpas "
+"efter ikonens standardstorlek men före värdet som anges med [method "
+"TreeItem.set_icon_max_width]. Höjden anpassas efter ikonens bildförhållande."
 
 #: doc/classes/Tree.xml
 msgid "The inner bottom margin of a cell."
-msgstr ""
+msgstr "Cellens inre nedre marginal."
 
 #: doc/classes/Tree.xml
 msgid "The inner left margin of a cell."
-msgstr ""
+msgstr "Cellens inre vänstra marginal."
 
 #: doc/classes/Tree.xml
 msgid "The inner right margin of a cell."
-msgstr ""
+msgstr "Cellens inre högra marginal."
 
 #: doc/classes/Tree.xml
 msgid "The inner top margin of a cell."
-msgstr ""
+msgstr "Cellens inre övre marginal."
 
 #: doc/classes/Tree.xml
 msgid ""
@@ -233825,13 +233862,15 @@ msgstr "Hastigheten för kantskrollning."
 
 #: doc/classes/Tree.xml
 msgid "The horizontal separation of tree content and scrollbar."
-msgstr ""
+msgstr "Det vågräta avståndet mellan trädets innehåll och rullningslisten."
 
 #: doc/classes/Tree.xml
 msgid ""
 "The bottom margin of the scrollbars. When negative, uses [theme_item panel] "
 "bottom margin."
 msgstr ""
+"Rullningslisternas nedre marginal. Om värdet är negativt används i stället "
+"den nedre marginalen för [theme_item panel]."
 
 #: doc/classes/Tree.xml
 msgid ""
