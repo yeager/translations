@@ -1844,3 +1844,9 @@ Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspe
 Translated 12 LabelSettings and Label3D entries for camera distance, alignment, stacked outlines/shadows, and spacing. Uploaded the full PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 17,990 translated, 6,703 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers only; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 406 — 2026-12-05
+
+Translated 12 Light2D/3D shadow and light properties. Uploaded the complete PO file and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,002 translated, 6,691 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.

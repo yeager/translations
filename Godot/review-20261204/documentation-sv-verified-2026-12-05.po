@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 06:49+0000\n"
+"PO-Revision-Date: 2026-12-05 06:51+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -111733,6 +111733,9 @@ msgid ""
 "[b]Note:[/b] [code]index[/code] is a value in the [code]0 .. "
 "stacked_shadow_count - 1[/code] range."
 msgstr ""
+"Skuggans förskjutning vid [code]index[/code].\n"
+"[b]Observera:[/b] [code]index[/code] är ett värde i intervallet [code]0 .. "
+"stacked_shadow_count - 1[/code]."
 
 #: doc/classes/LabelSettings.xml
 msgid ""
@@ -111740,6 +111743,9 @@ msgid ""
 "[b]Note:[/b] [code]index[/code] is a value in the [code]0 .. "
 "stacked_shadow_count - 1[/code] range."
 msgstr ""
+"Storleken på skuggkonturen vid [code]index[/code].\n"
+"[b]Observera:[/b] [code]index[/code] är ett värde i intervallet [code]0 .. "
+"stacked_shadow_count - 1[/code]."
 
 #: doc/classes/Light2D.xml
 msgid "Casts light in a 2D environment."
@@ -111773,7 +111779,7 @@ msgstr ""
 
 #: doc/classes/Light2D.xml
 msgid "The Light2D's blend mode."
-msgstr ""
+msgstr "Blandningsläget för [Light2D]."
 
 #: doc/classes/Light2D.xml
 msgid "The Light2D's [Color]."
@@ -111835,7 +111841,7 @@ msgstr "Om [code]true[/code] kastar Light2D skuggor."
 
 #: doc/classes/Light2D.xml
 msgid "Shadow filter type."
-msgstr ""
+msgstr "Typ av skuggfilter."
 
 #: doc/classes/Light2D.xml
 msgid ""
@@ -112008,6 +112014,9 @@ msgid ""
 "visible at runtime. If [code]true[/code], the light will never be baked in "
 "[LightmapGI] regardless of its [member light_bake_mode]."
 msgstr ""
+"Om [code]true[/code] visas ljuset endast i redigeraren och inte under "
+"körning. Ljuset bakas inte in i [LightmapGI], oavsett [member "
+"light_bake_mode]."
 
 #: doc/classes/Light3D.xml
 msgid ""
@@ -112040,6 +112049,10 @@ msgid ""
 "[b]Note:[/b] Meshes' global illumination mode will also affect the global "
 "illumination rendering. See [member GeometryInstance3D.gi_mode]."
 msgstr ""
+"Ljusets bakningsläge. Det påverkar vilka tekniker för global belysning som "
+"påverkar ljusets rendering.\n"
+"[b]Observera:[/b] Mesharnas läge för global belysning påverkar också "
+"renderingen. Se [member GeometryInstance3D.gi_mode]."
 
 #: doc/classes/Light3D.xml
 msgid ""
@@ -112047,6 +112060,8 @@ msgid ""
 "be used to achieve a result equivalent to increasing the light's [member "
 "light_energy]."
 msgstr ""
+"Ljusets färg med icke-linjär sRGB-kodning. En [i]överljus[/i]-färg kan ge "
+"samma resultat som en höjning av ljusets [member light_energy]."
 
 #: doc/classes/Light3D.xml
 msgid ""
@@ -112055,6 +112070,10 @@ msgid ""
 "[LightmapGI], and volumetric fog. These will always render lights in a way "
 "that ignores the cull mask. See also [member VisualInstance3D.layers]."
 msgstr ""
+"Ljuset påverkar objekt på de valda lagren.\n"
+"[b]Observera:[/b] Ljuskällans utslagningsmask ignoreras av [VoxelGI], SDFGI, "
+"[LightmapGI] och volymetrisk dimma. De renderar alltid ljus utan hänsyn till "
+"utslagningsmasken. Se även [member VisualInstance3D.layers]."
 
 #: doc/classes/Light3D.xml
 msgid ""
@@ -112169,6 +112188,17 @@ msgid ""
 "[b]Note:[/b] PCSS for positional lights is only supported in the Forward+ "
 "and Mobile rendering methods, not Compatibility."
 msgstr ""
+"Ljusets simulerade storlek i Godot-enheter, som påverkar skuggning och "
+"skuggor. För [OmniLight3D] och [SpotLight3D] simulerar ett högre värde en "
+"sfärisk area-ljuskälla och gör de spekulära högdagrarna större. Om skuggor "
+"är aktiverade renderas en penumbra, så att skuggorna blir suddigare. För "
+"[AreaLight3D] påverkas endast skuggorna. Penumbror simuleras med mjuka "
+"skuggor med procentuell närhet (PCSS), vilket märkbart påverkar prestandan "
+"vid värden över [code]0.0[/code].\n"
+"[b]Observera:[/b] [member light_size] påverkas inte av [member Node3D.scale] "
+"(ljusets egen skala eller dess förälders skala).\n"
+"[b]Observera:[/b] PCSS för positionsljus stöds endast av renderingsmetoderna "
+"Forward+ och Mobile, inte Compatibility."
 
 #: doc/classes/Light3D.xml
 msgid ""
@@ -112243,7 +112273,7 @@ msgstr ""
 
 #: doc/classes/Light3D.xml
 msgid "The light will only cast shadows using objects in the selected layers."
-msgstr ""
+msgstr "Ljuset kastar endast skuggor från objekt på de valda lagren."
 
 #: doc/classes/Light3D.xml
 msgid ""
@@ -112251,6 +112281,9 @@ msgid ""
 "ProjectSettings.rendering/lights_and_shadows/contact_shadow/enabled] is "
 "enabled."
 msgstr ""
+"Aktiverar kontakt­skuggor för ljuset i skärmrummet. Används endast när "
+"[member ProjectSettings.rendering/lights_and_shadows/contact_shadow/enabled] "
+"är aktiverat."
 
 #: doc/classes/Light3D.xml
 msgid ""
@@ -112258,6 +112291,9 @@ msgid ""
 "shadows; higher values increase the noise magnitude. Only used when [member "
 "shadow_contact_shadows_allow] is enabled."
 msgstr ""
+"Gör kontakt­skuggans kanter suddigare. [code]0.0[/code] ger skarpa skuggor; "
+"högre värden ökar brusets amplitud. Används endast när [member "
+"shadow_contact_shadows_allow] är aktiverat."
 
 #: doc/classes/Light3D.xml
 msgid ""
