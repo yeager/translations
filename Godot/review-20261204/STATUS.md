@@ -1775,3 +1775,6 @@ Twelve magnify gesture and MIDI input, channel, controller, instrument, note, pr
 
 ## Class-reference batch 390 — 2026-12-05
 Twelve mouse-button, mouse-motion, relative/screen velocity, Wear OS rotary-input, and touch-gesture strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Existing stretch-mode and input-setting terminology was retained. Current counts: 17,810 translated, 6,883 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes; Hunspell-sv reports API names and technical compounds. No triple-identical-letter Swedish prose words found in the batch.
+
+## Class-reference batch 391 — 2026-12-05
+Twelve screen-drag, screen-touch, touch-position/velocity, and long-press strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Existing stretch-mode and screen-relative terminology was retained. Current counts: 17,822 translated, 6,871 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes; Hunspell-sv reports only code tokens and technical compounds. No triple-identical-letter Swedish prose words found in the batch.
