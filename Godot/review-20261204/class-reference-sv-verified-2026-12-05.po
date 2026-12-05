@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:04+0200\n"
+"POT-Creation-Date: 2026-12-05 05:07+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -102389,6 +102389,13 @@ msgid ""
 "[b]Note:[/b] The [param scene_parent] parameter may be [code]null[/code] if "
 "this is the single root node."
 msgstr ""
+"Del av importprocessen. Metoden körs efter [method _import_pre_generate] och "
+"före [method _import_node].\n"
+"Körs när en Godot-scenod skapas från en GLTFNode. Den returnerade noden "
+"läggs till i scenträdet. Flera noder kan skapas i det här steget genom att "
+"lägga dem som barn till den returnerade noden.\n"
+"[b]Obs:[/b] Parametern [param scene_parent] kan vara [code]null[/code] om "
+"detta är den enda rotnoden."
 
 #: modules/gltf/doc_classes/GLTFDocumentExtension.xml
 #, bbcode-text
@@ -102400,6 +102407,11 @@ msgid ""
 "[ResourceImporter] class able to import the file. If not defined or empty, "
 "Godot will save the image into a PNG file."
 msgstr ""
+"Returnerar filändelsen som ska användas när bilddata sparas, till exempel "
+"[code]\".png\"[/code]. Om värdet anges och bilderna sparas i separata filer "
+"kopieras bildbyten till filer med den här ändelsen. Om värdet anges måste "
+"det finnas en klass av typen [ResourceImporter] som kan importera filen. Om "
+"värdet inte anges eller är tomt sparar Godot bilden som en PNG-fil."
 
 #: modules/gltf/doc_classes/GLTFDocumentExtension.xml
 #, bbcode-text
@@ -102415,6 +102427,15 @@ msgid ""
 "name contains [code]\"Lossy\"[/code], the lossy quality slider will be "
 "displayed."
 msgstr ""
+"Del av exportprocessen. Metoden körs efter [method _convert_scene_node] och "
+"före [method _export_node].\n"
+"Returnerar en matris med de bildformat som det här tillägget kan spara eller "
+"exportera. Tillägget väljs som bildexportör endast om [member "
+"GLTFDocument.image_format] i [GLTFDocument] finns i matrisen. Om tillägget "
+"väljs som bildexportör körs därefter antingen [method _save_image_at_path] "
+"eller [method _serialize_image_to_bytes]. Annars körs [method _export_node]. "
+"Om formatnamnet innehåller [code]\"Lossy\"[/code] visas reglaget för "
+"kvalitet med förlust."
 
 #: modules/gltf/doc_classes/GLTFDocumentExtension.xml
 #, bbcode-text
@@ -102425,6 +102446,11 @@ msgid ""
 "GLTFDocumentExtension class. This is used to validate if a glTF file with "
 "required extensions can be loaded."
 msgstr ""
+"Del av importprocessen. Metoden körs efter [method _import_preflight] och "
+"före [method _parse_node_extensions].\n"
+"Returnerar en matris med de glTF-tillägg som stöds av den här klassen som "
+"utökar GLTFDocumentExtension. Den används för att kontrollera om en glTF-fil "
+"med obligatoriska tillägg kan läsas in."
 
 #: modules/gltf/doc_classes/GLTFDocumentExtension.xml
 #, bbcode-text
@@ -102434,6 +102460,10 @@ msgid ""
 "This method can be used to make modifications to each of the generated Godot "
 "scene nodes."
 msgstr ""
+"Del av importprocessen. Metoden körs efter [method _generate_scene_node] och "
+"före [method _import_post].\n"
+"Metoden kan användas för att ändra var och en av de Godot-scenoder som har "
+"skapats."
 
 #: modules/gltf/doc_classes/GLTFDocumentExtension.xml
 #, bbcode-text
@@ -102458,6 +102488,25 @@ msgid ""
 "function to check if this JSON pointer applies to it, then it can use [param "
 "partial_paths] and handle [code]split[4][/code]."
 msgstr ""
+"Del av importprocessen. Gör det möjligt för klasser som utökar "
+"GLTFDocumentExtension att mappa JSON-pekare till glTF-egenskaper enligt "
+"glTF:s objektmodell till egenskaper hos noder i Godots scenträd.\n"
+"Returnerar en instans av [GLTFObjectModelProperty] som anger hur egenskapen "
+"ska mappas. Om tillägget inte kan hantera egenskapen returnerar du "
+"[code]null[/code] eller en instans utan NodePath-värden (se [method "
+"GLTFObjectModelProperty.has_node_paths]). Använd [method "
+"GLTFObjectModelProperty.set_types] för att ange typerna. Funktionen [method "
+"GLTFObjectModelProperty.append_path_to_property] passar för de flesta enkla "
+"fall.\n"
+"I många fall innehåller [param partial_paths] början av en sökväg, så att "
+"tillägget kan komplettera den. För [code]/nodes/3/extensions/MY_ext/prop[/"
+"code] skickar Godot till exempel en NodePath som leder till nod 3. Klassen "
+"som utökar GLTFDocumentExtension behöver då endast lösa den sista delen av "
+"sökvägen, [code]MY_ext/prop[/code]. I detta fall ska funktionen först "
+"kontrollera [code]split.size() > 4 and split[0] == \"nodes\" and split[2] == "
+"\"extensions\" and split[3] == \"MY_ext\"[/code] för att avgöra om JSON-"
+"pekaren gäller tillägget. Därefter kan den använda [param partial_paths] och "
+"hantera [code]split[4][/code]."
 
 #: modules/gltf/doc_classes/GLTFDocumentExtension.xml
 #, bbcode-text
@@ -102480,6 +102529,10 @@ msgid ""
 "This method can be used to modify any of the data imported so far after "
 "parsing each node, but before generating the scene or any of its nodes."
 msgstr ""
+"Del av importprocessen. Metoden körs efter [method _parse_node_extensions] "
+"och före [method _import_pre_generate].\n"
+"Metoden kan användas för att ändra data som hittills har importerats efter "
+"att varje nod har tolkats, men innan scenen eller någon av dess noder skapas."
 
 #: modules/gltf/doc_classes/GLTFDocumentExtension.xml
 #, bbcode-text
@@ -102490,6 +102543,10 @@ msgid ""
 "structures, before generating the nodes and then running the final per-node "
 "import step."
 msgstr ""
+"Del av importprocessen. Metoden körs efter [method _import_post_parse] och "
+"före [method _generate_scene_node].\n"
+"Metoden kan användas för att läsa eller ändra bearbetade datastrukturer "
+"innan noderna skapas och det avslutande importsteget körs för varje nod."
 
 #: modules/gltf/doc_classes/GLTFDocumentExtension.xml
 #, bbcode-text
@@ -102501,6 +102558,11 @@ msgid ""
 "the import will use this [GLTFDocumentExtension] instance. If not "
 "overridden, [constant OK] is returned."
 msgstr ""
+"Del av importprocessen. Metoden körs först, före alla andra delar av "
+"importprocessen.\n"
+"Returvärdet avgör om den här instansen av [GLTFDocumentExtension] ska "
+"användas vid import av en viss glTF-fil. Om värdet är [constant OK] används "
+"instansen. Om metoden inte åsidosätts returneras [constant OK]."
 
 #: modules/gltf/doc_classes/GLTFDocumentExtension.xml
 #, bbcode-text
@@ -102510,6 +102572,10 @@ msgid ""
 "Runs when parsing image data from a glTF file. The data could be sourced "
 "from a separate file, a URI, or a buffer, and then is passed as a byte array."
 msgstr ""
+"Del av importprocessen. Metoden körs efter [method _parse_node_extensions] "
+"och före [method _parse_texture_json].\n"
+"Körs när bilddata från en glTF-fil tolkas. Data kan hämtas från en separat "
+"fil, en URI eller en buffert och skickas sedan som en matris med byte."
 
 #: modules/gltf/doc_classes/GLTFDocumentExtension.xml
 #, bbcode-text
@@ -102521,6 +102587,11 @@ msgid ""
 "_generate_scene_node]. The return value should be a member of the [enum "
 "Error] enum."
 msgstr ""
+"Del av importprocessen. Metoden körs efter [method "
+"_get_supported_extensions] och före [method _import_post_parse].\n"
+"Körs när noder i en GLTFNode tolkas. Metoden kan användas för att omvandla "
+"tilläggets JSON-data till ett format som [method _generate_scene_node] kan "
+"använda. Returvärdet ska vara ett värde från uppräkningstypen [enum Error]."
 
 #: modules/gltf/doc_classes/GLTFDocumentExtension.xml
 #, bbcode-text
@@ -102530,6 +102601,10 @@ msgid ""
 "Runs when parsing the texture JSON from the glTF textures array. This can be "
 "used to set the source image index to use as the texture."
 msgstr ""
+"Del av importprocessen. Metoden körs efter [method _parse_image_data] och "
+"före [method _generate_scene_node].\n"
+"Körs när JSON för texturerna i glTF-filens texturmatris tolkas. Metoden kan "
+"användas för att ange vilket källbildindex som ska användas som textur."
 
 #: modules/gltf/doc_classes/GLTFDocumentExtension.xml
 #, bbcode-text
