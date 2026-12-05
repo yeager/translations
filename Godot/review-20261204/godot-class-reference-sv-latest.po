@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 03:50+0200\n"
+"POT-Creation-Date: 2026-12-05 03:54+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -94064,6 +94064,13 @@ msgid ""
 "[b]Note:[/b] If an error occurs, the resulting value of the file position "
 "indicator is indeterminate."
 msgstr ""
+"Sparar [param line] i filen följt av ett radbrytningstecken ([code]\\n[/"
+"code]) och kodar texten som UTF-8. Filmarkören flyttas fram med radens "
+"längd, inklusive radbrytningstecknet. Antalet skrivna byte beror på UTF-8-"
+"kodningen och kan skilja sig från [method String.length], som räknar antalet "
+"UTF-32-kodpunkter. Returnerar [code]true[/code] om åtgärden lyckas.\n"
+"[b]Obs:[/b] Om ett fel inträffar är filpositionsindikatorns resulterande "
+"värde obestämt."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -94077,6 +94084,13 @@ msgid ""
 "[b]Note:[/b] If an error occurs, the resulting value of the file position "
 "indicator is indeterminate."
 msgstr ""
+"Sparar den angivna [String] som en rad i filen i Pascal-format (det vill "
+"säga även strängens längd lagras). Texten kodas som UTF-8. Filmarkören "
+"flyttas fram med antalet skrivna byte. Antalet beror på UTF-8-kodningen och "
+"kan skilja sig från [method String.length], som räknar antalet UTF-32-"
+"kodpunkter. Returnerar [code]true[/code] om åtgärden lyckas.\n"
+"[b]Obs:[/b] Om ett fel inträffar är filpositionsindikatorns resulterande "
+"värde obestämt."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -94091,6 +94105,14 @@ msgid ""
 "[b]Note:[/b] If an error occurs, the resulting value of the file position "
 "indicator is indeterminate."
 msgstr ""
+"Sparar ett flyttal i filen. Filmarkören flyttas fram 4 eller 8 byte, "
+"beroende på precisionen i det aktuella Godot-bygget.\n"
+"Om Godot-bygget har kompilerats med alternativet [code]precision=single[/"
+"code] (standardvärdet) sparar metoden ett 32-bitars flyttal. Om bygget i "
+"stället kompilerats med alternativet [code]precision=double[/code] sparas "
+"ett 64-bitars flyttal. Returnerar [code]true[/code] om åtgärden lyckas.\n"
+"[b]Obs:[/b] Om ett fel inträffar är filpositionsindikatorns resulterande "
+"värde obestämt."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -94110,6 +94132,19 @@ msgid ""
 "[b]Note:[/b] If an error occurs, the resulting value of the file position "
 "indicator is indeterminate."
 msgstr ""
+"Sparar [param string] i filen utan radbrytningstecken ([code]\\n[/code]) och "
+"kodar texten som UTF-8. Filmarkören flyttas fram med strängens längd i UTF-8-"
+"kodade byte. Antalet kan skilja sig från [method String.length], som räknar "
+"antalet UTF-32-kodpunkter. Returnerar [code]true[/code] om åtgärden lyckas.\n"
+"[b]Obs:[/b] Metoden är avsedd för textfiler. Strängen lagras som en UTF-8-"
+"kodad buffert utan stränglängd eller avslutande nolltecken, vilket innebär "
+"att den är svår att läsa in igen. Om du vill spara en sträng som kan hämtas "
+"ur en binärfil kan du använda [method store_pascal_string] i stället. Om du "
+"vill hämta strängar ur en textfil kan du använda [code]get_buffer(length)"
+".get_string_from_utf8()[/code] (om du känner till längden) eller [method "
+"get_as_text].\n"
+"[b]Obs:[/b] Om ett fel inträffar är filpositionsindikatorns resulterande "
+"värde obestämt."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -94132,6 +94167,23 @@ msgid ""
 "[b]Note:[/b] If an error occurs, the resulting value of the file position "
 "indicator is indeterminate."
 msgstr ""
+"Sparar ett godtyckligt Variant-värde i filen. Om [param full_objects] är "
+"[code]true[/code] tillåts kodning av objekt, som potentiellt kan innehålla "
+"kod. Filmarkören flyttas fram med antalet skrivna byte. Returnerar "
+"[code]true[/code] om åtgärden lyckas.\n"
+"Internt används samma kodningsmekanism som i metoden [method "
+"@GlobalScope.var_to_bytes], enligt dokumentationen för [url=$DOCS_URL/"
+"tutorials/io/binary_serialization_api.html]API för binär serialisering[/"
+"url].\n"
+"[b]Obs:[/b] Alla egenskaper tas inte med. Endast egenskaper som har flaggan "
+"[constant PROPERTY_USAGE_STORAGE] aktiverad serialiseras. Du kan lägga till "
+"en användningsflagga för en egenskap genom att åsidosätta metoden [method "
+"Object._get_property_list] i din klass. Du kan även kontrollera hur "
+"egenskapens användning är inställd genom att anropa [method "
+"Object._get_property_list]. Se [enum PropertyUsageFlags] för möjliga "
+"användningsflaggor.\n"
+"[b]Obs:[/b] Om ett fel inträffar är filpositionsindikatorns resulterande "
+"värde obestämt."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -94144,13 +94196,21 @@ msgid ""
 "endian on all supported platforms, whenever you open the file. Therefore, "
 "you must set [member big_endian] [i]after[/i] opening the file, not before."
 msgstr ""
+"Om [code]true[/code] läses filen med rak byteordning ([url=https://"
+"en.wikipedia.org/wiki/Endianness]byteordning[/url]). Om [code]false[/code] "
+"läses den med omvänd byteordning. Låt värdet vara [code]false[/code] om du "
+"är osäker, eftersom de flesta filer skrivs med omvänd byteordning.\n"
+"[b]Obs:[/b] När filen öppnas återställs detta alltid till systemets "
+"byteordning, som är omvänd byteordning på alla plattformar som stöds. Därför "
+"måste du ange [member big_endian] [i]efter[/i] att filen har öppnats, inte "
+"före."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
 msgid ""
 "Opens the file for read operations. The file cursor is positioned at the "
 "beginning of the file."
-msgstr ""
+msgstr "Öppnar filen för läsning. Filmarkören placeras i början av filen."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -94161,6 +94221,10 @@ msgid ""
 "directory. To recursively create directories for a file path, see [method "
 "DirAccess.make_dir_recursive]."
 msgstr ""
+"Öppnar filen för skrivning. Om filen finns kapas den till noll längd och "
+"dess innehåll raderas. Annars skapas den.\n"
+"[b]Obs:[/b] En fil kan bara skapas i en katalog som redan finns. Se [method "
+"DirAccess.make_dir_recursive] om kataloger i en sökväg ska skapas rekursivt."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -94168,6 +94232,8 @@ msgid ""
 "Opens the file for read and write operations. Does not truncate the file. "
 "The file cursor is positioned at the beginning of the file."
 msgstr ""
+"Öppnar filen för läsning och skrivning. Filen kapas inte. Filmarkören "
+"placeras i början av filen."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -94179,6 +94245,11 @@ msgid ""
 "directory. To recursively create directories for a file path, see [method "
 "DirAccess.make_dir_recursive]."
 msgstr ""
+"Öppnar filen för läsning och skrivning. Om filen finns kapas den till noll "
+"längd och dess innehåll raderas. Annars skapas den. Filmarkören placeras i "
+"början av filen.\n"
+"[b]Obs:[/b] En fil kan bara skapas i en katalog som redan finns. Se [method "
+"DirAccess.make_dir_recursive] om kataloger i en sökväg ska skapas rekursivt."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
@@ -94214,51 +94285,53 @@ msgid ""
 "Uses the [url=https://github.com/google/brotli]brotli[/url] compression "
 "method (only decompression is supported)."
 msgstr ""
+"Använder komprimeringsmetoden [url=https://github.com/google/brotli]brotli[/"
+"url] (endast dekomprimering stöds)."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
 msgid "Read for owner bit."
-msgstr ""
+msgstr "Läsbehörighet för ägaren."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
 msgid "Write for owner bit."
-msgstr ""
+msgstr "Skrivbehörighet för ägaren."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
 msgid "Execute for owner bit."
-msgstr ""
+msgstr "Körbehörighet för ägaren."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
 msgid "Read for group bit."
-msgstr ""
+msgstr "Läsbehörighet för gruppen."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
 msgid "Write for group bit."
-msgstr ""
+msgstr "Skrivbehörighet för gruppen."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
 msgid "Execute for group bit."
-msgstr ""
+msgstr "Körbehörighet för gruppen."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
 msgid "Read for other bit."
-msgstr ""
+msgstr "Läsbehörighet för andra."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
 msgid "Write for other bit."
-msgstr ""
+msgstr "Skrivbehörighet för andra."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
 msgid "Execute for other bit."
-msgstr ""
+msgstr "Körbehörighet för andra."
 
 #: doc/classes/FileAccess.xml
 #, bbcode-text
