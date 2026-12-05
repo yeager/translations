@@ -1868,3 +1868,9 @@ Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspe
 Translated 12 LightmapGI atlas/shadowmask, LightmapperRD, LightmapProbe, and bone rotation modifier entries. Uploaded the complete PO file and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,038 translated, 6,655 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 410 — 2026-12-05
+
+Translated 12 bone rotation modifier and Line2D entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,050 translated, 6,643 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
