@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 02:57+0200\n"
+"POT-Creation-Date: 2026-12-05 03:01+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -85428,6 +85428,9 @@ msgid ""
 "save, delete, undo, and redo without requiring a keyboard.\n"
 "[b]Note:[/b] Only available in the Android and XR editor."
 msgstr ""
+"En pekvänlig panel med snabb åtkomst till vanliga åtgärder som att spara, ta "
+"bort, ångra och göra om, utan att du behöver ett tangentbord.\n"
+"[b]Obs:[/b] Finns bara i redigeraren för Android och XR."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85449,6 +85452,22 @@ msgid ""
 "All update modes will ignore builds with different major versions (e.g. "
 "Godot 4 -> Godot 5)."
 msgstr ""
+"Anger hur motorn ska söka efter uppdateringar.\n"
+"- [b]Disable Update Checks[/b] hindrar motorn från att söka efter "
+"uppdateringar (se även [member network/connection/network_mode]).\n"
+"- [b]Auto[/b] (standard) söker efter den senaste stabila eller instabila "
+"versionen, beroende på vilken version du använder. Välj ett annat alternativ "
+"om du vill låsa dig vid en versionskanal.\n"
+"- [b]Check Newest Preview[/b] söker efter den senaste tillgängliga "
+"utvecklingsversionen.\n"
+"- [b]Check Newest Stable[/b] söker efter den senaste tillgängliga stabila "
+"versionen.\n"
+"- [b]Check Newest Patch[/b] söker efter den senaste stabila versionen inom "
+"samma delversion. Om du till exempel har [code]4.3.stable[/code] får du en "
+"avisering om [code]4.3.1.stable[/code], men inte om [code]4.4.stable[/"
+"code].\n"
+"Alla uppdateringslägen ignorerar versioner med ett annat "
+"huvudversionsnummer, till exempel Godot 4 när du använder Godot 5."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85460,6 +85479,13 @@ msgid ""
 "Editor plugins and tool scripts are recommended to follow this setting. "
 "However, Godot can't prevent them from violating this rule."
 msgstr ""
+"Anger om redigeraren får använda nätfunktioner, till exempel "
+"tillgångsbutiken och uppdateringssökning. Om du värnar om integriteten kan "
+"du inaktivera funktionerna så att redigeraren inte skickar HTTP-"
+"förfrågningar till Godots webbplats eller till tredjepartsplattformar som "
+"lagrar tillgångar från tillgångsbutiken.\n"
+"Insticksprogram och verktygsskript för redigeraren bör följa den här "
+"inställningen. Godot kan dock inte hindra dem från att bryta mot den."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85469,6 +85495,10 @@ msgid ""
 "the remote debugger (instead of restricting the remote debugger to "
 "connections from [code]localhost[/code])."
 msgstr ""
+"Adressen som fjärrfelsökaren ska lyssna på när den startas. Du kan ange "
+"enhetens lokala IP-adress så att externa klienter kan ansluta till "
+"fjärrfelsökaren, i stället för att begränsa anslutningar till "
+"[code]localhost[/code]."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85490,6 +85520,11 @@ msgid ""
 "[b]Note:[/b] Godot currently doesn't automatically use system proxy "
 "settings, so you have to enter them manually here if needed."
 msgstr ""
+"Värdnamnet för HTTP- och HTTPS-proxyn i redigeraren, som används för "
+"tillgångsbutiken och nedladdning av exportmallar. Se även [member network/"
+"http_proxy/port].\n"
+"[b]Obs:[/b] Godot använder för närvarande inte automatiskt systemets "
+"proxyinställningar. Ange dem manuellt här om det behövs."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85500,6 +85535,11 @@ msgid ""
 "[b]Note:[/b] Godot currently doesn't automatically use system proxy "
 "settings, so you have to enter them manually here if needed."
 msgstr ""
+"Portnumret för HTTP- och HTTPS-proxyn i redigeraren, som används för "
+"tillgångsbutiken och nedladdning av exportmallar. Se även [member network/"
+"http_proxy/host].\n"
+"[b]Obs:[/b] Godot använder för närvarande inte automatiskt systemets "
+"proxyinställningar. Ange dem manuellt här om det behövs."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85520,17 +85560,33 @@ msgid ""
 "[b]Note:[/b] The default value of this setting might change in future "
 "versions."
 msgstr ""
+"Om [code]true[/code] försöker språkservern hitta fler symbolträffar, men "
+"risken för felaktiga resultat ökar. Alla symboler i projektet identifieras "
+"och matchas enbart utifrån namnet, utan hänsyn till sammanhanget.\n"
+"[codeblock]\n"
+"func untyped(param):\n"
+"\tparam.print() # Will resolve to the global print method for e.g. hover "
+"hints.\n"
+"[/codeblock]\n"
+"Om du använder statisk typning rekommenderas att du inaktiverar "
+"inställningen, eftersom den annars oftast ger falska positiva resultat för "
+"typad kod.\n"
+"[b]Obs:[/b] Inställningen påverkar även hur symboler matchas när de byter "
+"namn.\n"
+"[b]Obs:[/b] Standardvärdet kan ändras i framtida versioner."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
 msgid ""
 "The upper limit of time, that the language server spends for IO each poll."
 msgstr ""
+"Den längsta tid som språkservern får använda för in- och utmatning vid varje "
+"avfrågning."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
 msgid "The host used to listen for language server clients."
-msgstr ""
+msgstr "Värdnamnet som språkservern lyssnar på efter klienter."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85539,6 +85595,9 @@ msgid ""
 "[b]Note:[/b] A port configured with command-line options will take priority "
 "over this setting: [code]--lsp-port <port>[/code]."
 msgstr ""
+"Porten som språkservern lyssnar på efter klienter.\n"
+"[b]Obs:[/b] En port som anges med kommandoradsflaggor har företräde framför "
+"inställningen: [code]--lsp-port <port>[/code]."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85550,6 +85609,12 @@ msgid ""
 "viewing Godot documentation directly in VSCode, so this option is usually "
 "not needed in VSCode."
 msgstr ""
+"Deklarationen för inbyggda symboler kan inte kopplas till en position i "
+"filsystemet. Om [code]true[/code] öppnar språkservern i stället "
+"dokumentationen för inbyggda symboler i redigeraren.\n"
+"[b]Obs:[/b] Insticksprogrammet för VSCode har ytterligare funktioner som kan "
+"visa Godots dokumentation direkt i VSCode. Därför behövs alternativet oftast "
+"inte i VSCode."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85557,6 +85622,8 @@ msgid ""
 "If [code]true[/code] the language server will run in a separate thread, if "
 "[code]false[/code] it will run on the main thread."
 msgstr ""
+"Om [code]true[/code] körs språkservern i en separat tråd. Om [code]false[/"
+"code] körs den i huvudtråden."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85566,6 +85633,10 @@ msgid ""
 "godotengine/godot/blob/master/thirdparty/certs/ca-bundle.crt]included "
 "Mozilla certificate bundle[/url] will be used."
 msgstr ""
+"Certifikatpaketet för TLS som används vid HTTP-förfrågningar från "
+"redigeraren, till exempel från fliken Tillgångsbutik. Om fältet lämnas tomt "
+"används det [url=https://github.com/godotengine/godot/blob/master/thirdparty/"
+"certs/ca-bundle.crt]inkluderade certifikatpaketet från Mozilla[/url]."
 
 #: doc/classes/EditorSettings.xml
 #: doc/classes/ProjectSettings.xml
@@ -85576,6 +85647,10 @@ msgid ""
 "distribution packages may be compiled against older system Mbed TLS packages)"
 ", otherwise the maximum supported TLS version is always TLSv1.2."
 msgstr ""
+"Om [code]true[/code] aktiveras förhandling av TLSv1.3.\n"
+"[b]Obs:[/b] Funktionen stöds bara med Mbed TLS 3.0 eller senare. "
+"Distributionspaket för Linux kan vara byggda mot äldre systemversioner av "
+"Mbed TLS. I så fall är den högsta TLS-versionen alltid TLSv1.2."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85594,6 +85669,9 @@ msgid ""
 "Convention\" (project name is directory name), \"kebab-case\" (default), "
 "\"snake_case\", \"camelCase\", \"PascalCase\", or \"Title Case\"."
 msgstr ""
+"Namngivningskonvention för kataloger i projekthanteraren. Alternativen är ”"
+"No Convention” (projektnamnet används som katalognamn), ”kebab-case” "
+"(standard), ”snake_case”, ”camelCase”, ”PascalCase” och ”Title Case”."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85627,6 +85705,9 @@ msgid ""
 "[b]Note:[/b] This option won't do anything if the bottom panel switching is "
 "locked using the pin button in the corner of the bottom panel."
 msgstr ""
+"Åtgärden som utförs på den nedre panelen när projektet startas.\n"
+"[b]Obs:[/b] Alternativet har ingen effekt om växling av nedre panelen är "
+"låst med fästknappen i panelens hörn."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85635,6 +85716,9 @@ msgid ""
 "[b]Note:[/b] This option won't do anything if the bottom panel switching is "
 "locked using the pin button in the corner of the bottom panel."
 msgstr ""
+"Åtgärden som utförs på den nedre panelen när projektet stoppas.\n"
+"[b]Obs:[/b] Alternativet har ingen effekt om växling av nedre panelen är "
+"låst med fästknappen i panelens hörn."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85651,11 +85735,14 @@ msgid ""
 "This setting does not impact the font size of the script editor (see [member "
 "interface/editor/fonts/code_font_size])."
 msgstr ""
+"Teckenstorleken i panelen [b]Output[/b] längst ned i redigeraren. "
+"Inställningen påverkar inte teckenstorleken i skriptredigeraren (se [member "
+"interface/editor/fonts/code_font_size])."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
 msgid "Maximum number of lines to show at any one time in the Output panel."
-msgstr ""
+msgstr "Det högsta antalet rader som visas samtidigt i panelen Output."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85663,6 +85750,8 @@ msgid ""
 "If [code]true[/code], on Linux/BSD, the editor will check for Wayland first "
 "instead of X11 (if available)."
 msgstr ""
+"Om [code]true[/code] söker redigeraren efter Wayland före X11 i Linux/BSD, "
+"om Wayland finns tillgängligt."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -85678,6 +85767,16 @@ msgid ""
 "with the Editor window.\n"
 "[b]Note:[/b] Only available in the Android editor."
 msgstr ""
+"Anger hur spelfönstret öppnas i förhållande till Android-redigeraren.\n"
+"- [b]Auto (based on screen size)[/b] (standard) väljer automatiskt hur "
+"spelfönstret ska öppnas utifrån enheten och skärmens mått. På telefoner "
+"används [b]Same as Editor[/b] som standard och på surfplattor [b]Side-by-"
+"side with Editor[/b].\n"
+"- [b]Same as Editor[/b] öppnar spelfönstret i samma fönster som "
+"redigeraren.\n"
+"- [b]Side-by-side with Editor[/b] öppnar spelfönstret bredvid redigerarens "
+"fönster.\n"
+"[b]Obs:[/b] Finns bara i redigeraren för Android."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
