@@ -2438,3 +2438,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 Translated 12 OpenXR swapchain mipmap, channel swizzle, wrap, Android surface, and texture filtering descriptions. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 19,178 translated, 5,515 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 505 — 2026-12-05
+
+Translated 12 OpenXR texture wrap and color-channel mappings and composition layer eye visibility labels. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 19,190 translated, 5,503 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
