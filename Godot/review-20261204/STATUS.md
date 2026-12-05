@@ -2956,3 +2956,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 23,104 translated, 1,591 empty, 2 fuzzy.
 - `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are API terminology and technical compounds.
+
+### Batch 602 — 2026-12-05
+- Added 20 reviewed Class Reference translations about text server fallback and 2D texture arrays.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,124 translated, 1,571 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass (one informational numeric mismatch on the translated term “tredimensionell”). Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are engine/rendering terminology reviewed in context.
