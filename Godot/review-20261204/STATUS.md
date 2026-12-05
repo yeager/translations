@@ -1712,3 +1712,6 @@ Twelve BoxContainer/FlowContainer, heightmap physics, and physics-joint strings 
 
 ## Class-reference batch 369 — 2026-12-05
 Twelve HingeJoint, HMACContext, and horizontal UI-control strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. HMAC code examples were preserved byte-for-byte. Current counts: 17,558 translated, 7,135 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes. Hunspell-sv was run; its unknown list consists mainly of API/code identifiers and technical compounds. No triple-identical-letter Swedish words found in the batch.
+
+## Class-reference batch 370 — 2026-12-05
+Twelve HSplitContainer, HTTPClient, and HTTP status-code strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Embedded code examples were preserved byte-for-byte. Current counts: 17,570 translated, 7,123 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors; one URL-preservation warning caused by the literal MDN markup/link being parsed together; `svlang skrivregler` 0 findings; `msgfmt --check` passes. Hunspell-sv was run; remaining unknowns are technical names/terms. No triple-identical-letter Swedish prose words found in the batch.
