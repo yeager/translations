@@ -1409,6 +1409,14 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Engelska | Rekommenderad svenska | Anmärkning |
 |---|---|---|
 | File under / File Under | Sortera som | Kontaktens sorterings-/visningsnamn. I koden är detta `E_CONTACT_FILE_AS`; alternativen ändrar namnordningen, inte arkivering. |
+| File As (address-book column) | Sortera som | Kontaktens sorterings-/visningsnamn, inte arkivering. Samma begrepp som File under. |
+| Assistant Phone | Assistentens telefon | Kontaktkortets telefonfält för en assistent. |
+| Business Phone | Arbetstelefon | Arbetsrelaterat telefonnummer i kontaktkortet. |
+| Callback Phone | Återuppringningsnummer | Telefonnummer att ringa tillbaka till. |
+| contact card (address book) | kontaktkort | Använd den tydliga termen i felmeddelanden om ett kontaktkort. |
+| Extended address field | adressrad 2 / tillägg | I kontaktlistans kolumnrubriker: Hemadress/Arbetsadress, tillägg. |
+| Home Fax | Fax (hem) | Kolumnrubrik för kontaktens hemfaxnummer. |
+| query (address-book search error) | sökning | I användarmeddelanden avser detta en kontaktsökning, inte en fråga. |
 | Miscellaneous (contact section) | Övriga uppgifter | Rubrik för kontaktuppgifter som inte hör till de övriga avsnitten. |
 | Death (contact date field) | Dödsdatum | Fältet innehåller kontaktens dödsdatum, inte ett allmänt tillstånd. |
 | Free/Busy (contact link) | Ledig/upptagen | Kontaktens tillgänglighetslänk; skriv den andra delen med gemen. |
