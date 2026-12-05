@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 14:43+0000\n"
+"PO-Revision-Date: 2026-12-05 14:46+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -129866,23 +129866,27 @@ msgid ""
 "Helper property to access [member global_rotation] in degrees instead of "
 "radians. See also [member rotation_degrees]."
 msgstr ""
+"Hjälpeegenskap för att komma åt [member global_rotation] i grader i stället "
+"för radianer. Se även [member rotation_degrees]."
 
 #: doc/classes/Node2D.xml
 msgid "Global scale. See also [member scale]."
-msgstr ""
+msgstr "Global skala. Se även [member scale]."
 
 #: doc/classes/Node2D.xml
 msgid "Global skew in radians. See also [member skew]."
-msgstr ""
+msgstr "Global skevning i radianer. Se även [member skew]."
 
 #: doc/classes/Node2D.xml
 msgid "Global [Transform2D]. See also [member transform]."
-msgstr ""
+msgstr "Global [Transform2D]. Se även [member transform]."
 
 #: doc/classes/Node2D.xml
 msgid ""
 "Position, relative to the node's parent. See also [member global_position]."
 msgstr ""
+"Position i förhållande till nodens förälder. Se även [member "
+"global_position]."
 
 #: doc/classes/Node2D.xml
 msgid ""
@@ -129891,12 +129895,18 @@ msgid ""
 "[b]Note:[/b] This property is edited in the inspector in degrees. If you "
 "want to use degrees in a script, use [member rotation_degrees]."
 msgstr ""
+"Rotation i radianer i förhållande till nodens förälder. Se även [member "
+"global_rotation].\n"
+"[b]Observera:[/b] Egenskapen redigeras i grader i inspektören. Om du vill "
+"använda grader i ett skript ska du använda [member rotation_degrees]."
 
 #: doc/classes/Node2D.xml
 msgid ""
 "Helper property to access [member rotation] in degrees instead of radians. "
 "See also [member global_rotation_degrees]."
 msgstr ""
+"Hjälpeegenskap för att komma åt [member rotation] i grader i stället för "
+"radianer. Se även [member global_rotation_degrees]."
 
 #: doc/classes/Node2D.xml
 msgid ""
@@ -129908,6 +129918,12 @@ msgid ""
 "changed to negative scales on the Y axis and a rotation of 180 degrees when "
 "decomposed."
 msgstr ""
+"Nodens skala i förhållande till dess förälder. Oskalad skala: [code](1, 1)[/"
+"code]. Se även [member global_scale].\n"
+"[b]Observera:[/b] Negativa X-skalor i två dimensioner går inte att återskapa "
+"från transformationsmatrisen. På grund av hur skalan representeras med "
+"transformationsmatriser i Godot omvandlas en negativ X-skala vid uppdelning "
+"till en negativ Y-skala och en rotation på 180 grader."
 
 #: doc/classes/Node2D.xml
 msgid ""
@@ -129919,16 +129935,27 @@ msgid ""
 "want to use degrees in a script, use [code]skew = "
 "deg_to_rad(value_in_degrees)[/code]."
 msgstr ""
+"Om värdet inte är noll lutar noden åt det ena eller andra hållet. Det går "
+"att använda för pseudo-3D-effekter. Se även [member global_skew].\n"
+"[b]Observera:[/b] Skevning utförs endast längs X-axeln och [i]mellan[/i] "
+"rotation och skalning.\n"
+"[b]Observera:[/b] Egenskapen redigeras i grader i inspektören. Om du vill "
+"använda grader i ett skript ska du använda [code]skew = deg_to_rad"
+"(value_in_degrees)[/code]."
 
 #: doc/classes/Node2D.xml
 msgid ""
 "The node's [Transform2D], relative to the node's parent. See also [member "
 "global_transform]."
 msgstr ""
+"Nodens [Transform2D] i förhållande till dess förälder. Se även [member "
+"global_transform]."
 
 #: doc/classes/Node3D.xml
 msgid "Base object in 3D space, inherited by all 3D nodes."
 msgstr ""
+"Grundobjekt i tredimensionellt utrymme som alla tredimensionella noder ärver "
+"från."
 
 #: doc/classes/Node3D.xml
 msgid ""
@@ -129946,6 +129973,19 @@ msgid ""
 "radians, use [method @GlobalScope.deg_to_rad].\n"
 "[b]Note:[/b] In Godot 3 and older, [Node3D] was named [i]Spatial[/i]."
 msgstr ""
+"Noden [Node3D] är grundrepresentationen av en nod i tredimensionellt "
+"utrymme. Alla andra tredimensionella noder ärver från klassen.\n"
+"Affina operationer (förflyttning, rotation och skala) beräknas i "
+"koordinatsystemet i förhållande till föräldern, om inte [member top_level] "
+"för [Node3D] är [code]true[/code]. I detta koordinatsystem motsvarar affina "
+"operationer direkta affina operationer på [member transform] för [Node3D]. "
+"Detta koordinatsystem kallas [i]förälderns koordinatsystem[/i]. "
+"Koordinatsystemet som är fäst vid själva [Node3D] kallas objektets lokala "
+"koordinatsystem eller [i]lokalt utrymme[/i].\n"
+"[b]Observera:[/b] Om inget annat anges måste alla metoder som tar emot "
+"vinkelparametrar få vinklar i [i]radianer[/i]. Omvandla grader till radianer "
+"med [method @GlobalScope.deg_to_rad].\n"
+"[b]Observera:[/b] I Godot 3 och äldre hette [Node3D] [i]Spatial[/i]."
 
 #: doc/classes/Node3D.xml
 msgid "Introduction to 3D"
