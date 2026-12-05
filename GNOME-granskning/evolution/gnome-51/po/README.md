@@ -4,12 +4,14 @@
 - **Gren:** `gnome-51`; senaste POT hämtad 2026-12-05, SHA-256 `9056add6d7fa9cb8178fd3427986df35060d6323371e43401b5be093a3512812`.
 - **Källor:** Evolution 51 [GSettings-schema](../source-cache/mail-gschema.xml.in), SHA-256 `bdb802a0eb4aef54f2c762cf9224c726f3ee61bd23475b7384ec8f2f6fbac756`; [källkod för svarsprefix](../source-cache/em-utils.c). Svenska GNOME-översättningen använder `Sv` för `Re`, kontrollerat mot aktuell PO.
 - **Aktuell statistik:** 6 388 översatta, 0 fuzzy, 0 oöversatta i Damned Lies och senaste POT. Katalogen innehåller 6 388 aktiva poster.
-- **Radgranskning:** 648 av 6 388 granskade; 5 740 återstår. Batch 7 (POT-index 480–559) omfattar 80 rader: 66 korrigerade, 14 oförändrade, 0 nya översättningar. Totalt 514 faktiska befintliga PO-poster ändrade och 0 nya översättningar.
-- **Validering batch 7:** `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 52 varningar totalt, samma varningsantal som före batchen. Kontroll av tekniska värden, platshållare, markup och format: 0 avvikelser. Menynamnets tre punkter normaliserades till typografiskt ellipstecken. Hunspell-SV kördes på batchens ändrade måltexter; 20 flaggningar har kontrollerats manuellt i [stavningsnoteringen](hunspell-undantag-batch-7-2026-12-05.md). `msgfmt --check` körs först när katalogen är färdiggranskad.
-- **TM:** 649 granskade käll-/målpar verifierade i TMX; 80 nya granskade enheter lades till och tre tidigare måltexter harmoniserades. XML validerad; Gitleaks gav 0 fynd. TMX pushad till `yeager/swedish-tm` main (commit `6dfe3947`, SHA-256 `9501ed18e18687f1108b1066dfefadb3f6374c26dafd53f58c320c65549d88b9`).
-- **Inskickning:** ingen. Katalogen är bara delvis granskad och skickas inte in. Livekontroll efter batch 7 visar 6 388/0/0, inga aktuella åtgärder och samtidig aktivitet på `master`; en ny åtgärd kräver inloggning och medlemskap i svenska teamet. [Aktivitetssnapshot](activity-after-batch-7-2026-12-05.json).
+- **Radgranskning:** 728 av 6 388 granskade; 5 660 återstår. Batch 8 (POT-index 560–639) omfattar 80 rader: 67 korrigerade, 13 oförändrade, 0 nya översättningar. Totalt 581 faktiska befintliga PO-poster ändrade och 0 nya översättningar.
+- **Validering batch 8:** `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 52 varningar totalt, samma varningsantal som före batchen. Kontroll av tekniska värden, platshållare, markup, format och acceleratorer: 0 avvikelser. Tre rimliga lint-varningar dokumenteras i batchrapporten. Hunspell-SV kördes på batchens ändrade måltexter; 39 flaggningar har kontrollerats manuellt i [stavningsnoteringen](hunspell-undantag-batch-8-2026-12-05.md). `msgfmt --check` körs först när katalogen är färdiggranskad.
+- **TM:** 729 granskade enheter verifierade i TMX; batch 8 lade till 80 enheter. XML validerad; Gitleaks gav 0 fynd. TMX pushad till `yeager/swedish-tm` main (commit `ba6a6234`, SHA-256 `04f57fccf9d5677c8c5369a64b31be810cca3397688db3348e10598c16c6ff46`).
+- **Inskickning:** ingen. Katalogen är bara delvis granskad och skickas inte in. Livekontroll efter batch 8 (2026-12-05 12:42 UTC) visar 6 388/0/0, inga aktuella åtgärder och samtidig aktivitet på `master`; en ny åtgärd kräver inloggning och medlemskap i svenska teamet. [Aktivitetssnapshot](activity-after-batch-8-2026-12-05.json).
 
 ## Batchar
+
+- Index 560–639: 80 rader granskade; 67 befintliga översättningar rättade.
 
 - Index 0–79: 80 rader granskade.
 - Index 80–159: 80 rader granskade; två felaktiga ändringsmarkeringar rättades i manifestet efter jämförelse mot original.
