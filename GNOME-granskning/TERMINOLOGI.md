@@ -1447,6 +1447,11 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Source (calendar/task/memo list column) | Källa | Names the calendar source; do not translate this column as *källkod*. |
 | Created (calendar list column) | Skapad | Concise heading for the creation date of a calendar item. |
 | purge calendar events | rensa bort evenemang | Use a verb phrase that says what happens to calendar items; do not translate as *tömma evenemang*. |
+| expunge completed tasks | rensa bort slutförda uppgifter | Describes removing completed tasks from their task list. |
+| selected calendar or memo list | vald kalender / vald memolista | Use *vald* for the chosen data source; reserve *markerad* for items checked or selected in a list. |
+| Appointment (event-editor title without attendees) | Evenemang | The title is for a generic calendar event, not necessarily a meeting. |
+| toggle descriptions (“Toggles whether …”) | Anger om … ska visas | Use this concise description for visibility settings instead of the calque *Växlar huruvida*. |
+| event classification (public/private/confidential) | publikt/privat/konfidentiellt | Use neuter agreement with *evenemang* in action descriptions. |
 | Grab Focus (accessibility action) | Ta fokus | Idiomatic action label. |
 | Jump button (accessibility label) | Visa fler evenemang | Describe the action exposed by the button. |
 | reminder before/after start or end | före start/efter start/före slutet/efter slutet | Concise Swedish timing labels for calendar reminders. |
