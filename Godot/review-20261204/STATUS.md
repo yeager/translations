@@ -1529,3 +1529,4 @@ Batch 244: uploaded 38 reviewed iOS device and icon strings; full-file download 
 Batch 245: uploaded 19 reviewed iOS icon variants; full-file download verified (15,585 translated, 9,110 empty, 2 fuzzy; 24,695 entries).
 Batch 246: uploaded 42 reviewed iOS privacy manifest strings; full-file download verified (15,627 translated, 9,068 empty, 2 fuzzy; 24,695 entries).
 Batch 247: uploaded 40 reviewed iOS privacy manifest strings; full-file download verified (15,667 translated, 9,028 empty, 2 fuzzy; 24,695 entries).
+Batch 248: uploaded 41 reviewed iOS privacy manifest strings; full-file download verified (15,708 translated, 8,987 empty, 2 fuzzy; 24,695 entries).
