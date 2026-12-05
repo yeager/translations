@@ -2210,3 +2210,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv reviewe
 Translated 12 NinePatchRect and Node documentation entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,722 translated, 5,971 empty, 2 fuzzy of 24,695. Embedded code example preserved verbatim.
 
 Validation: l10n-lint 0 errors or warnings (one informational boundary notice); svlang 10/10; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 467 — 2026-12-05
+
+Translated 12 Node processing, input, child, grouping, and translation entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,734 translated, 5,959 empty, 2 fuzzy of 24,695. Embedded code blocks preserved verbatim.
+
+Validation: l10n-lint 0 errors or warnings; svlang 10/10 (notices were in preserved code and URL paths); msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
