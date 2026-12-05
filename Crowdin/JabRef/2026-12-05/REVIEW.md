@@ -5,13 +5,14 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 ## Utfört
 
 - Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
-- Skickade tidigare verifierade förslag och ytterligare **1 021 nya förslag** samt **3 rättningsförslag** i manuella och terminologigranskade batchar.
+- Skickade tidigare verifierade förslag och ytterligare **1 061 nya förslag** samt **3 rättningsförslag** i manuella och terminologigranskade batchar.
 - Batch 27: 40 nya strängar och två reviderade förslag. Alla 40 förslag och båda rättningarna verifierade med Crowdin Cloud API.
 - Kontrollerade batch 27 med Crowdin QA, `l10n-lint`, aktuell `hunspell-sv`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. `l10n-lint`: 0 fel och 0 varningar. QA-flaggor bedömdes manuellt; vissa gäller produktnamn, BibTeX-termer och svensk pluralform.
 
 - Batch 28: 40 nya strängar. Alla 40 förslag verifierade i Crowdin Cloud API. `l10n-lint`: 0 fel och 0 varningar; QA-flaggor granskades manuellt.
 - Batch 29: 40 nya strängar. Alla 40 förslag verifierade i Crowdin Cloud API. Firefly III hade 0 l10n-lint-fel och en falsk positiv varning för NIST-länken; JabRef hade 0 fel och 0 varningar. Crowdin QA-flaggor granskades manuellt.
 - Batch 30: 40 nya strängar. Alla 40 förslag verifierade i Crowdin Cloud API. Firefly III hade 0 l10n-lint-fel och 2 varningar kring källans ellipsform; JabRef hade 0 fel och 0 varningar. Crowdin QA-flaggor granskades manuellt.
+- Batch 31: 40 nya JabRef-strängar. Alla förslag verifierade i Crowdin Cloud API; `l10n-lint`: 0 fel och 0 varningar. Crowdin QA-flaggor granskades manuellt.
 
 ## Aktuell status
 
