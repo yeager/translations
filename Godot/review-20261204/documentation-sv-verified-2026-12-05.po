@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 20:13+0000\n"
+"PO-Revision-Date: 2026-12-05 20:15+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -221148,6 +221148,11 @@ msgid ""
 "as font oversampling factor, otherwise viewport oversampling settings are "
 "used."
 msgstr ""
+"Ritar alla textrader och initialbokstaven på ett canvasobjekt vid angiven "
+"position med [param color]. [param pos] anger begränsningsrutans övre "
+"vänstra hörn. Om [param oversampling] är större än noll används det som "
+"faktor för typsnittets översampling, annars används vyportens inställningar "
+"för översampling."
 
 #: doc/classes/TextParagraph.xml
 msgid ""
@@ -221156,6 +221161,10 @@ msgid ""
 "oversampling] is greater than zero, it is used as font oversampling factor, "
 "otherwise viewport oversampling settings are used."
 msgstr ""
+"Ritar initialbokstaven på ett canvasobjekt vid angiven position med [param "
+"color]. [param pos] anger begränsningsrutans övre vänstra hörn. Om [param "
+"oversampling] är större än noll används det som faktor för typsnittets "
+"översampling, annars används vyportens inställningar för översampling."
 
 #: doc/classes/TextParagraph.xml
 msgid ""
@@ -221164,6 +221173,11 @@ msgid ""
 "[param oversampling] is greater than zero, it is used as font oversampling "
 "factor, otherwise viewport oversampling settings are used."
 msgstr ""
+"Ritar konturen av initialbokstaven på ett canvasobjekt vid angiven position "
+"med [param color]. [param pos] anger begränsningsrutans övre vänstra hörn. "
+"Om [param oversampling] är större än noll används det som faktor för "
+"typsnittets översampling, annars används vyportens inställningar för "
+"översampling."
 
 #: doc/classes/TextParagraph.xml
 msgid ""
@@ -221172,6 +221186,10 @@ msgid ""
 "[param oversampling] is greater than zero, it is used as font oversampling "
 "factor, otherwise viewport oversampling settings are used."
 msgstr ""
+"Ritar en textrad på ett canvasobjekt vid angiven position med [param color]. "
+"[param pos] anger begränsningsrutans övre vänstra hörn. Om [param "
+"oversampling] är större än noll används det som faktor för typsnittets "
+"översampling, annars används vyportens inställningar för översampling."
 
 #: doc/classes/TextParagraph.xml
 msgid ""
@@ -221181,6 +221199,11 @@ msgid ""
 "as font oversampling factor, otherwise viewport oversampling settings are "
 "used."
 msgstr ""
+"Ritar konturen av en textrad på ett canvasobjekt vid angiven position med "
+"[param color]. [param pos] anger begränsningsrutans övre vänstra hörn. Om "
+"[param oversampling] är större än noll används det som faktor för "
+"typsnittets översampling, annars används vyportens inställningar för "
+"översampling."
 
 #: doc/classes/TextParagraph.xml
 msgid ""
@@ -221190,10 +221213,15 @@ msgid ""
 "is used as font oversampling factor, otherwise viewport oversampling "
 "settings are used."
 msgstr ""
+"Ritar konturerna av alla textrader och initialbokstaven på ett canvasobjekt "
+"vid angiven position med [param color]. [param pos] anger begränsningsrutans "
+"övre vänstra hörn. Om [param oversampling] är större än noll används det som "
+"faktor för typsnittets översampling, annars används vyportens inställningar "
+"för översampling."
 
 #: doc/classes/TextParagraph.xml
 msgid "Duplicates this [TextParagraph]."
-msgstr ""
+msgstr "Duplicerar denna [TextParagraph]."
 
 #: doc/classes/TextParagraph.xml
 msgid "Returns number of lines used by dropcap."
@@ -221244,6 +221272,8 @@ msgid ""
 "Returns size of the bounding box of the line of text. Returned size is "
 "rounded up."
 msgstr ""
+"Returnerar storleken på textradens begränsningsruta. Den returnerade "
+"storleken avrundas uppåt."
 
 #: doc/classes/TextParagraph.xml
 msgid ""
@@ -221321,7 +221351,7 @@ msgstr "Begränsar antalet synliga textrader."
 
 #: doc/classes/TextParagraph.xml
 msgid "The clipping behavior when the text exceeds the paragraph's set width."
-msgstr ""
+msgstr "Beteendet för klippning när texten överskrider styckets angivna bredd."
 
 #: doc/classes/TextParagraph.xml
 msgid "Paragraph width."
@@ -221329,7 +221359,7 @@ msgstr "Styckets bredd."
 
 #: doc/classes/TextServer.xml
 msgid "A server interface for font management and text rendering."
-msgstr ""
+msgstr "Ett servergränssnitt för hantering av typsnitt och textrendering."
 
 #: doc/classes/TextServer.xml
 msgid ""
@@ -221347,12 +221377,27 @@ msgid ""
 "[/csharp]\n"
 "[/codeblocks]"
 msgstr ""
+"[TextServer] är API-bakänden för hantering av typsnitt och textrendering.\n"
+"[b]Obs![/b] Detta är ett API på låg nivå. Överväg att använda klasserna "
+"[TextLine], [TextParagraph] och [Font] i stället.\n"
+"Detta är en abstrakt klass. Om du vill hämta den aktiva [TextServer]-"
+"instansen använder du följande kod:\n"
+"[codeblocks]\n"
+"[gdscript]\n"
+"var ts = TextServerManager.get_primary_interface()\n"
+"[/gdscript]\n"
+"[csharp]\n"
+"var ts = TextServerManager.GetPrimaryInterface();\n"
+"[/csharp]\n"
+"[/codeblocks]"
 
 #: doc/classes/TextServer.xml
 msgid ""
 "Creates a new, empty font cache entry resource. To free the resulting "
 "resource, use the [method free_rid] method."
 msgstr ""
+"Skapar en ny, tom resurs för typsnittscachepost. Om du vill frigöra den "
+"resulterande resursen använder du metoden [method free_rid]."
 
 #: doc/classes/TextServer.xml
 msgid ""
@@ -221360,6 +221405,9 @@ msgid ""
 "and font data. To free the resulting resource, use the [method free_rid] "
 "method."
 msgstr ""
+"Skapar en ny variant av ett befintligt typsnitt som återanvänder samma "
+"glyfcache och typsnittsdata. Om du vill frigöra den resulterande resursen "
+"använder du metoden [method free_rid]."
 
 #: doc/classes/TextServer.xml
 msgid ""
@@ -221371,6 +221419,13 @@ msgid ""
 "[b]Note:[/b] Orientation is ignored if server does not support [constant "
 "FEATURE_VERTICAL_LAYOUT] feature (supported by [TextServerAdvanced])."
 msgstr ""
+"Skapar en ny buffert för komplex textlayout med angiven [param direction] "
+"och [param orientation]. Om du vill frigöra den resulterande bufferten "
+"använder du metoden [method free_rid].\n"
+"[b]Obs![/b] Riktningen ignoreras om servern inte stöder funktionen [constant "
+"FEATURE_BIDI_LAYOUT] (som stöds av [TextServerAdvanced]).\n"
+"[b]Obs![/b] Orienteringen ignoreras om servern inte stöder funktionen "
+"[constant FEATURE_VERTICAL_LAYOUT] (som stöds av [TextServerAdvanced])."
 
 #: doc/classes/TextServer.xml
 msgid ""
@@ -221386,10 +221441,13 @@ msgid ""
 "[b]Note:[/b] This function will not remove textures associated with the "
 "glyphs, use [method font_remove_texture] to remove them manually."
 msgstr ""
+"Tar bort all information om renderade glyfer från cacheposten.\n"
+"[b]Obs![/b] Funktionen tar inte bort texturer som hör till glyferna. Använd "
+"[method font_remove_texture] för att ta bort dem manuellt."
 
 #: doc/classes/TextServer.xml doc/classes/TextServerExtension.xml
 msgid "Frees all automatically loaded system fonts."
-msgstr ""
+msgstr "Frigör alla automatiskt inlästa systemtypsnitt."
 
 #: doc/classes/TextServer.xml
 msgid ""
@@ -221413,6 +221471,14 @@ msgid ""
 "[b]Note:[/b] If there are pending glyphs to render, calling this function "
 "might trigger the texture cache update."
 msgstr ""
+"Ritar en enskild glyf på ett canvasobjekt vid angiven position med [param "
+"font_rid] och storleken [param size]. Om [param oversampling] är större än "
+"noll används det som faktor för typsnittets översampling, annars används "
+"vyportens inställningar för översampling.\n"
+"[b]Obs![/b] Glyfindexet är specifikt för typsnittet. Använd glyfindex från "
+"[method shaped_text_get_glyphs] eller [method font_get_glyph_index].\n"
+"[b]Obs![/b] Om det finns väntande glyfer att rendera kan ett anrop till den "
+"här funktionen utlösa en uppdatering av texturcachen."
 
 #: doc/classes/TextServer.xml
 msgid ""
@@ -221426,6 +221492,15 @@ msgid ""
 "[b]Note:[/b] If there are pending glyphs to render, calling this function "
 "might trigger the texture cache update."
 msgstr ""
+"Ritar konturen av en enskild glyf med storleken [param outline_size] på ett "
+"canvasobjekt vid angiven position med [param font_rid] och storleken [param "
+"size]. Om [param oversampling] är större än noll används det som faktor för "
+"typsnittets översampling, annars används vyportens inställningar för "
+"översampling.\n"
+"[b]Obs![/b] Glyfindexet är specifikt för typsnittet. Använd glyfindex från "
+"[method shaped_text_get_glyphs] eller [method font_get_glyph_index].\n"
+"[b]Obs![/b] Om det finns väntande glyfer att rendera kan ett anrop till den "
+"här funktionen utlösa en uppdatering av texturcachen."
 
 #: doc/classes/TextServer.xml doc/classes/TextServerExtension.xml
 msgid "Returns font anti-aliasing mode."
@@ -221436,6 +221511,8 @@ msgid ""
 "Returns character code associated with [param glyph_index], or [code]0[/"
 "code] if [param glyph_index] is invalid. See [method font_get_glyph_index]."
 msgstr ""
+"Returnerar teckenkoden som hör till [param glyph_index], eller [code]0[/"
+"code] om [param glyph_index] är ogiltigt. Se [method font_get_glyph_index]."
 
 #: doc/classes/TextServer.xml doc/classes/TextServerExtension.xml
 msgid "Returns whether the font's embedded bitmap loading is disabled."
@@ -221452,7 +221529,7 @@ msgstr "Returnerar punktstorleken för bitmappsteckensnittet."
 
 #: doc/classes/TextServer.xml doc/classes/TextServerExtension.xml
 msgid "Returns bitmap font scaling mode."
-msgstr ""
+msgstr "Returnerar skalningsläget för bitmapstypsnitt."
 
 #: doc/classes/TextServer.xml doc/classes/TextServerExtension.xml
 msgid "Returns [code]true[/code] if font texture mipmap generation is enabled."
