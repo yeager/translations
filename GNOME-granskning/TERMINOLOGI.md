@@ -168,6 +168,8 @@ GIMP har etablerade verktygs- och filtertermer; kontrollera sammanhanget och
 | selection tool | markeringsverktyg | Verktyg som skapar eller ändrar en markering. |
 | path | bana | GIMP:s Bézierbanor; använd *sökväg* endast för filsystemssökvägar. |
 | layer | lager | |
+| color layer | färglager | GIMP-lager med färgdata; skilj från kanal och objekt i gråskala. |
+| grayscale item | objekt i gråskala | GIMP-objekt i gråskaleläge; källan säger *item*, inte *image*. |
 | layer mask | lagermask | |
 | channel | kanal | Bildkanal eller alfakanal enligt sammanhang. |
 | brush | pensel | Verktyg eller penselform. |
