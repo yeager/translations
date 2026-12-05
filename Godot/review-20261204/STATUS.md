@@ -3024,3 +3024,11 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 
 - Added the reviewed Godot term `asset` → `tillgång` for game/content assets. Keep `resurs` for Godot `Resource` objects and resource files; use `Tillgångsbutik` for the localized editor tab label `Asset Store`.
 - Ran `l10n-lint --checks inconsistent-capitalization` on the complete verified Class Reference catalog (24,695 entries); no capitalization inconsistencies were flagged.
+
+
+## Batch 611 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,391 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, literal code preservation, and Swedish prose with `svlang` and `hunspell-sv`.
+- Remaining dictionary and language-tool flags were reviewed as technical terms, identifiers, compounds, or checker artifacts.
