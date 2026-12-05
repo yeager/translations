@@ -2270,3 +2270,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 Translated 12 Node replacement, tree exit, and processing notifications. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,842 translated, 5,851 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 477 — 2026-12-05
+
+Translated 12 Node instantiation, processing, physics, mouse, window focus, and Android back request notifications. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,854 translated, 5,839 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
