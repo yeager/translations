@@ -2847,3 +2847,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 22,744 translated, 1,951 empty, 2 fuzzy.
 - `msgfmt --check` passes and isolated-batch `l10n-lint` reports 0 errors; remaining URL-label/punctuation signals are heuristic matches. Markup and code examples preserved. svlang and Hunspell signals reviewed as markup, identifiers, and technical terminology. No triple-identical Swedish letters found.
+
+### Batch 584 — 2026-12-05
+- Added 20 reviewed Class Reference translations about StyleBox texture tiling, SubViewport behavior, and SurfaceTool mesh creation.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,764 translated, 1,931 empty, 2 fuzzy.
+- `msgfmt --check` passes and isolated-batch `l10n-lint` reports 0 errors; warnings are translated URL-label and markup heuristics. Code examples and tags verified; no triple-identical Swedish letters found. svlang and Hunspell signals reviewed as markup and 3D-engine vocabulary.
