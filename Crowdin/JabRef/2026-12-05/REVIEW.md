@@ -1,9 +1,21 @@
 # JabRef — svensk Crowdin-granskning
 
-Datum: 2026-12-05. Projekt 294858, språk sv-SE.
+Datum: 2026-12-05 · Projekt 294858 · språk `sv-SE`.
 
-Källsträngar och svensk XLIFF-export hämtades lokalt. 25 poster radgranskades och API-förslag skickades; textinnehållet verifierades genom API och ny export.
+## Utfört
 
-Projektfilerna innehåller 6 032 källsträngar. Exporten innehåller 1 641 översättningsenheter: 1 598 godkända och 43 översatta förslag. 4 391 källsträngar saknas i aktuell export, som utelämnar oöversatta strängar. l10n-lint: 2 fel och 19 varningar. Felen gäller `%0` i två godkända, dubblerade LaTeX-beskrivningar där källtexten inte har en sådan platshållare; korrigeringsförslag finns i den lokala granskningen men kunde inte skickas i denna körning. API-förslagen kan invänta projektgranskarens godkännande.
+- Hämtade projektets engelska källfiler och svenska properties-filer lokalt.
+- Granskade och skickade **150 nya förslag** i flera batcher: gränssnitt, PDF/XMP-metadata, importformat, filhantering, bibliotek och statusmeddelanden. Kontrollerade varje förslag via Crowdin Cloud API.
+- Valde även kontextpassande exakta träffar ur lokal svensk TM; återanvände inte fuzzy-träffar utan granskning.
+- QA-kontrollerade variabler, kommandoflaggor, symboler och skiljetecken. Körde `l10n-lint` och `hunspell -d sv_SE`; stavningsnotiser kvarstår främst för produktnamn/formatnamn som BibTeX, XMP och Grobid.
+- Skickade rättelser till två felaktiga LaTeX-beskrivningar och till PDF(s)-strängen. Crowdin tillät inte godkännande av de två LaTeX-rättelserna (API 403), så exporten visar fortfarande de äldre godkända texterna.
 
-Lokal XLIFF före/efter, källsträngslista, svenska properties-filer och QA-rapporter finns i arbetsytans `translations/Crowdin/JabRef/2026-12-05/`.
+## Aktuell status
+
+- Projektfilerna innehåller 6 032 källsträngar. Exporten omfattar 1 899 enheter: 1 598 `final` och 301 `translated`. 4 133 källsträngar saknas i aktuell export eftersom oöversatta strängar utelämnas.
+- `l10n-lint`: 2 fel och 19 varningar. De två felen gäller de äldre godkända `\superscript{}`-översättningarna; korrigerade förslag finns, men kan inte godkännas med aktuell Crowdin-behörighet.
+- Förslag kan behöva godkännas av en projektkorrekturläsare.
+
+## Arkiv
+
+Käll- och svenska properties-exporter, XLIFF före/efter, samtliga batchar, QA, lint och manifest sparas i samma katalog.
