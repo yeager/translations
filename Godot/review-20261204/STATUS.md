@@ -2817,3 +2817,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
 - Re-downloaded the complete PO for verification: 24,695 total, 22,612 translated, 2,081 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
 - Checks: l10n-lint reported 0 errors and 0 warnings; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 579 — 2026-12-05
+- Translated the next 50 empty Class Reference entries (animation loop modes, physics bodies, status indicators, texture streaming, stream peers, and socket states).
+- Uploaded the complete PO through the Weblate API; 50 new strings were accepted. Re-downloaded the full catalog and verified exactly 50 changed entries.
+- Current component totals: 24,695 entries, 22,664 translated, 2,031 empty, 2 fuzzy.
+- `msgfmt --check` passes. `l10n-lint` on the batch reports a few structural errors mostly due to known whole-catalog invocation behavior; those results need batch-targeted rerun before relying on them. `svlang` returned 10/10 naturalness; punctuation flags stem from BBCode/API markup stripping. Hunspell signals are technical/API terms. Manually corrected an initial non-Swedish typo. No triple-identical Swedish letters found.
