@@ -156,65 +156,6 @@ listan är stöd, inte en ursäkt för mekanisk ersättning.
 | tone reproduction curve | tonåtergivningskurva | |
 | colorimeter | kolorimeter | |
 
-## GEGL och rastereffekter
-
-| Engelska | Rekommenderad svenska | Anmärkning |
-|---|---|---|
-| distortion (image processing) | förvrängning | Föredras framför *distorsion* i GEGL:s effektbeskrivningar. |
-| barrel distortion | tunnformig förvrängning | Fotografisk term för tunnformig objektivförvrängning. |
-| pincushion distortion | kuddformig förvrängning | Fotografisk term för kuddformig objektivförvrängning. |
-| Lens Distortion | linsförvrängning | GEGL/GIMP-filter. |
-| Lens Flare | linsöverstrålning | Etablerad svensk term i GNOME/GIMP-materialet. |
-| tile (Mosaic effect) | platta | En mosaikform; skilj från *bricka* för GEGL/GIMP:s interna bilddata. |
-| Tile neatness | plattornas regelbundenhet | Reglerar avvikelsen från plattornas ideala form. |
-| tileable output | utdata som kan upprepas sömlöst | En textur som kan upprepas utan synlig skarv. |
-| supersampling | översampling | Tar flera sampel per bildpunkt; följer svensk GIMP-terminologi. |
-| sample (per-pixel rendering) | sampel | Enskilt värde som tas längs en axel per bildpunkt. |
-| aux pad | aux-ingång | Bevara `aux`, som är GEGL-portens identifierare; översätt *pad* med *ingång*. |
-| Noise Slur | brusutsmetning | GEGL-effekt som slumpmässigt förskjuter bildpunkter nedåt. |
-| Solid Noise (GIMP UI) | enfärgat brus | Behåll den etablerade svenska GIMP-etiketten. |
-| apparent depth (rendered effect) | skenbart djup | Upplevt djup i den renderade bildstrukturen. |
-| Wrap around (tile-paper effect) | fortsätt från motsatt kant | Delplattor som går utanför bildytan fortsätter från den motsatta kanten. |
-| fractional tile type | hantering av delplattor | Anger vad som ska göras med plattor som bara delvis täcker bildytan. |
-| value propagation | värdespridning | GEGL-effekten sprider pixelvärden till närliggande bildpunkter. |
-| propagate (pixel value) | sprida | Föredras framför *propagera* i användartexter för den här effekten. |
-| Shadows-Highlights | skuggor–högdagrar | Följ GIMP-TM; använd tankstreck och gemen efter första ledet. |
-| staggered (RGB pattern) | förskjutet mönster | Ett mönster med förskjutna bildpunkter/rader. |
-| renderer | renderare | Använd *renderare* för GEGL-komponenten som genererar en bild. |
-| frame rate | bildfrekvens | Antal bildrutor per sekund. |
-| sampling rate | samplingsfrekvens | Använd *frekvens*, inte *hastighet*, för samplingsmängd per tidsenhet. |
-| video degradation | videoförsämring | GEGL-filtret simulerar bildförsämring på en äldre RGB-bildskärm. |
-| low dot pitch | litet punktavstånd | Avståndet mellan fosforpunkterna på en äldre bildskärm. |
-| cast format | typomvandling av format | GEGL-filtret tolkar om data mellan format med samma bpp. |
-| cast color space | typomvandling av färgrymd | Använd *typomvandling* för `cast`; undvik *omstöpning*. |
-| leading edge / trailing edge | framkant / bakkant | Kanter i vindfiltrets rörelseriktning. |
-| pinch amount | knipningsgrad | Styr hur mycket Whirl Pinch drar in bilden. |
-| rendering intent | återgivningsavsikt | ICC-färghanteringens val för hur färger ska återges. |
-| black point compensation | svartpunktskompensation | Term i färghantering. |
-| stroke (path) | kontur | Banans linje/stråk; undvik *streck* och *strykning* i detta sammanhang. |
-| alpha matte | alfamatta | Mask som anger förgrundens opacitet. |
-| trimap | trimap | Förgrundssegmentering med markerade förgrunds-, bakgrunds- och osäkra områden. |
-| sampling method | samplingsmetod | GEGL:s interna metod för att hämta bildpunktsvärden. |
-| stroke color / stroke width / stroke opacity | konturfärg / konturbredd / konturopacitet | Använd *kontur* för en ritad bana. |
-| wrap width | radbrytningsbredd | Bredd där långa textrader bryts. |
-| frame grabber | bildfångare | Enhet som hämtar bildrutor från en videoström. |
-| sRGB | sRGB | Standardiserad färgrymd; skriv med gemt s. |
-| color-burn | Färgbränna | GEGL/GIMP-blandningsläge; följ samma mönster som *Färgblekning*. |
-| color-dodge | Färgblekning | Verifierat mot svensk GIMP-TM. |
-| darken / lighten | Gör mörkare / Gör ljusare | Svenska GIMP-etiketter för blandningslägen. |
-| overlay / screen | Överlagring / Skärm | Svenska GIMP-etiketter för blandningslägen. |
-| soft light / hard light | Mjukt ljus / Hårt ljus | Svenska GIMP-etiketter för blandningslägen. |
-| Porter–Duff operation | Porter–Duff-operation | Bevara operationens identifierare som `src-atop`, `dst-over` och `xor`. |
-| aux input | aux-ingång | Behåll GEGL-portidentifieraren `aux`. |
-| PPM (Portable Pixmap) | PPM (Portable Pixmap) | Formatnamn; undvik den redundanta översättningen *portabel pixmap-sparare*. |
-| wrap height (text rendering) | justeringshöjd | Höjd som används för vertikal textjustering. |
-| file directory (TIFF) | bildfilskatalog | TIFF-katalog/underfil, inte en vanlig mapp. |
-| opacity (vector fill/stroke) | opacitet | Använd konsekvent *opacitet*, inte *genomskinlighet*. |
-| dithering / dither | rastrering | Brusmönster som används för att efterlikna färger eller tonövergångar som saknas. |
-| gradient map | gradientmappning | Operation som tillämpar en färggradient på bildens värden. |
-| integral image | integralbild | Bildrepresentation med kumulativa summor. |
-| seed pixel / seed point | startpunkt | Startpunkt i bland annat Voronoi- och segmenteringsalgoritmer. |
-| K-means clustering | K-medelklustring | Klustringsalgoritm; behåll K som parameter. |
 ## GIMP och GIMP Help
 
 Använd dessa termer konsekvent i GIMP:s gränssnitt och användarhandbok.
@@ -679,21 +620,6 @@ argumentet betyder i just det programmet.
 | bit/s / byte/s | bit/s / byte/s | Bevara enhetssymboler och skillnaden mellan gemen och versal. |
 | loopback interface | loopback-gränssnitt | Etablerad teknisk term. |
 | point-to-point connection | punkt-till-punkt-anslutning | PPP-anslutning. |
-
-
-## NetworkManager — Anslutningsredigeraren
-
-| Engelska | Rekommenderad svenska | Anmärkning |
-|---|---|---|
-| NetworkManager connection editor | anslutningsredigeraren för Nätverkshanteraren | Beskrivande programtitel. |
-| ad hoc network | ad hoc-nätverk | Skriv *ad hoc* som två ord. |
-| Data Center Bridging (DCB) | datacenterbryggning (DCB) | Svensk beskrivning; behåll standardförkortningen. |
-| Input key / Output key | indatanyckel / utdatanyckel | Nycklar för inkommande respektive utgående tunnelpaket. |
-| Attachment Unit Interface (AUI) | gränssnitt för anslutningsenhet (AUI) | Behåll den etablerade standardförkortningen. |
-| point-to-point encryption | punkt-till-punkt-kryptering | Översätt hela beskrivningen; MPPE-förkortningen bevaras. |
-| bond / bonded connection | länkaggregering / länkaggregerad anslutning | Använd för NetworkManagers aggregerade gränssnitt. |
-| STP hello time | STP-hälsningsintervall | Tidsintervall i Spanning Tree Protocol. |
-| IGMP snooping | IGMP-snooping | Protokollnamnet är etablerad teknisk term. |
 
 
 ## phodav
@@ -1302,10 +1228,6 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | model column (GTK) | modellkolumn | Kolumn och datatyp i en GTK-trädmodell. |
 | model row (GTK) | modellrad | Rad i en `ListStore` eller `TreeStore`. |
 | dereference (iterator) | dereferera | Hämta objektet som en iterator pekar på. |
-| smart pointer | smartpekare | C++-objekt som hanterar objektets livstid; `std::unique_ptr`, `std::shared_ptr` och `Glib::RefPtr` behålls som API-namn. |
-| dereference (pointer) | dereferera | Komma åt objektet som en pekare refererar till med `*` eller `->`; substantivet *dereferering*. |
-| reference counting | referensräkning | Mekanism där antalet referenser styr objektets livstid. |
-| merge request | sammanslagningsbegäran | GNOME:s rekommenderade term; ange vid behov originaltermen första gången. |
 | hidden column (GTK model) | dold modellkolumn | Modellkolumn som inte visas i vyn. |
 | editable cell (GTK) | redigerbar cell | Cell som användaren kan ändra direkt i vyn. |
 | callback | återanropsfunktion | Funktion som anropas av ett bibliotek vid en händelse eller åtgärd. |
@@ -1316,10 +1238,6 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | multiple-item container | behållare med flera widgetar | Behållare som kan innehålla flera underordnade widgetar. |
 | container widget | behållarwidget | Widget som rymmer andra widgetar. |
 | signal handler | signalhanterare | Funktion som tar emot en signal. |
-| constness (C++) | const-kvalificering | Rubrikterm; behåll nyckelordet `const` med gemener. |
-| functor (C++) | funktor | Anropsbart C++-objekt som fungerar som en funktion. |
-| lambda expression | lambdauttryck | Befintlig gtkmm-term; skrivs ihop. |
-| sigc::slot (concept) | slot; plural slotar | Anropsbart objekt i libsigc++; API-klassen `sigc::slot` bevaras i kod. |
 | event-driven | händelsestyrd | Om programmodell som reagerar på händelser. |
 | text box | textruta | Textinmatningsfält. |
 | event loop | händelseloop | Huvudloopen som hanterar programhändelser. |
@@ -1442,40 +1360,23 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | fixed level | låst nivå | Spelläget där nivån inte slumpas fram. |
 
 
-## GNOME Text Editor
+## GNOME System Administration Guide
 
 | Engelska | Rekommenderad svenska | Anmärkning |
 |---|---|---|
-| Indentation Style | indragstyp | Inställningen väljer mellan blanksteg och tabbar; *indragstyp* beskriver valet bättre än *indragsstil*. |
-| indentation spaces | blanksteg i indraget | Beskriv antalet blanksteg utan att lägga till det tekniska suffixet *-tecken*. |
-| tab / Tab | tabb | Använd *tabb* för tangent-/indragstecknet; använd *flik* för en flik i gränssnittet. |
-| overview map | översiktskarta | Kartan visar en miniatyröversikt av dokumentet. |
-| Whether (boolean setting description) | om | Skriv hellre *om … ska …* än det formella *huruvida* i inställningsbeskrivningar. |
-
-## Händelser och signaler i gtkmm
-
-| Engelska | Svenska | Kommentar |
-|---|---|---|
-| event signal | händelsesignal | Signal som avges som följd av en användarhändelse. |
-| event controller | händelsestyrenhet | Gtk::EventController och dess underklasser. |
-| capture phase | fångstfas | Fas då händelsestyrenheter fångar händelsen innan den sprids vidare. |
-| bubble phase | bubblingsfas | Fas då händelsen sprids från widgeten upp genom dess föräldrar. |
-| signal handler sequence | signalhanterarnas anropsordning | Ordningen signalhanterare anropas i. |
-| throw an exception | kasta ett undantag | C++-terminologi. |
-| accessor method | åtkomstmetod | Metod som ger åtkomst till en signal eller medlem. |
-| backtrace | stackspår | Följer den etablerade GNOME-termen *stacktrace*. |
-| broadcaster/listener | sändare/lyssnare | Beskriver signalobjektens och slotarnas roller i jämförelsen. |
-| cross-platform | plattformsoberoende | Föredras framför direktlånet *crossplattform*. |
-| source code | källkod | Normal teknisk svenska. |
-| build tree | byggträd | Katalogstruktur för genererade byggfiler, skild från källkodsträdet. |
-| binding module | bindningsmodul | Modul med språkbindningar till ett bibliotek. |
-| include file | inkluderingsfil | Huvudfil som inkluderas av C/C++-kod; kan även kallas headerfil. |
-| installation prefix | installationsprefix | JHbuild/Meson-sökvägen där programvara installeras. |
-| meta-package | metapaket | Paket som grupperar flera moduler. |
-| moduleset | modulsamling | JHbuilds grupp av moduler och beroenden. |
-| skeleton project | projektmall | Startmall för ett bindningsprojekt. |
-| boxed type | boxad typ | GObject-term för typer som lagras i en boxed representation. |
-| vfunc / virtual function | virtuell funktion | Använd den svenska termen i löptext; behåll `vfunc` i API- och filnamn. |
-| .defs file | .defs-fil | Verktygens format för API-definitioner; filändelsen lämnas oförändrad. |
-| GIR file | GIR-fil | GObject Introspection Repository-fil. |
-| GObject-introspection | GObject-introspection | Projektnamn skrivs oförändrat. |
+| system-wide / machine-wide | systemomfattande | Inställningar och resurser som gäller hela systemet. |
+| keyfile | nyckelfil | dconf-fil med inställningar i textformat. |
+| keyfile directory | nyckelfilskatalog | Katalog som innehåller dconf-nyckelfiler. |
+| keyfile back end | nyckelfilsbakände | dconf-bakänden som läser nyckelfiler. |
+| lock down (settings) | låsa (inställningar) | Hindra användare från att ändra en inställning. |
+| mains power | elnät / ansluten till elnätet | Skriv *ansluten till elnätet* om det är datorn som avses. |
+| online accounts | nätkonton | Svensk GNOME-term för Online Accounts. |
+| Compose key | Compose-tangent | Tangent som används för att skriva sammansatta tecken. |
+| XKB options | XKB-alternativ | Inställningsvärden för XKB; översätt inte identifierarna. |
+| single-application mode | läge med ett enda program | GNOME Kiosk-läge som kör ett enda program. |
+| display manager | inloggningshanterare | Programmet som hanterar inloggningsskärmen och sessionen. |
+| font cache | teckensnittscache | Cache som används av fontconfig. |
+| vendor override | leverantörsåsidosättning | Fil som åsidosätter ett schemas standardvärden. |
+| enterprise credentials | inloggningsuppgifter för företagskontot | Följ huvudtermen *credentials* → *inloggningsuppgifter*. |
+| GNOME Initial Setup | GNOME:s initiala konfiguration | Programmet för den första konfigurationen. |
+| MIME type | MIME-typ | Översätt termen i löptext; bevara MIME-identifieraren, exempelvis `application/x-newtype`. |
