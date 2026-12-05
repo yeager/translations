@@ -3199,3 +3199,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 931 empty, 2 fuzzy.
 - `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical terms/checker artifacts, with no Swedish triple-letter sequence.
 - Followed the glossary: imported 3D assets translated as “3D-tillgångar”.
+
+## Batch 635 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 911 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
