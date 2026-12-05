@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 20:09+0000\n"
+"PO-Revision-Date: 2026-12-05 20:11+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -220296,6 +220296,8 @@ msgid ""
 "If [code]true[/code], caret will be visible when [member editable] is "
 "disabled."
 msgstr ""
+"Om [code]true[/code] är insättningsmarkören synlig även när [member "
+"editable] är inaktiverad."
 
 #: doc/classes/TextEdit.xml
 msgid ""
@@ -220303,6 +220305,9 @@ msgid ""
 "before displaying the context menu.\n"
 "If [code]false[/code], the context menu ignores mouse location."
 msgstr ""
+"Om [code]true[/code] flyttas insättningsmarkören till muspekarens position "
+"vid högerklick innan snabbmenyn visas.\n"
+"Om [code]false[/code] ignorerar snabbmenyn muspekarens position."
 
 #: doc/classes/TextEdit.xml
 msgid ""
@@ -220310,6 +220315,9 @@ msgid ""
 "[kbd]Alt[/kbd] adds a new caret. See [method add_caret] and [method "
 "get_caret_count]."
 msgstr ""
+"Om [code]true[/code] tillåts flera insättningsmarkörer. Håll ned [kbd]Alt[/"
+"kbd] och klicka med vänster musknapp för att lägga till en ny markör. Se "
+"[method add_caret] och [method get_caret_count]."
 
 #: doc/classes/TextEdit.xml
 msgid "Set the type of caret to draw."
@@ -220321,12 +220329,17 @@ msgid ""
 "use_custom_word_separators] is [code]true[/code]. The characters should be "
 "defined without separation, for example [code]#_![/code]."
 msgstr ""
+"Tecknen som ska betraktas som ordavgränsare när [member "
+"use_custom_word_separators] är [code]true[/code]. Tecknen ska anges utan "
+"avgränsare, till exempel [code]#_![/code]."
 
 #: doc/classes/TextEdit.xml
 msgid ""
 "If [code]true[/code], allow drag and drop of selected text. Text can still "
 "be dropped from other sources."
 msgstr ""
+"Om [code]true[/code] tillåts dra och släppa markerad text. Text kan "
+"fortfarande släppas från andra källor."
 
 #: doc/classes/TextEdit.xml
 msgid ""
@@ -220356,6 +220369,8 @@ msgid ""
 "If [code]true[/code], a minimap is shown, providing an outline of your "
 "source code. The minimap uses a fixed-width text size."
 msgstr ""
+"Om [code]true[/code] visas en minikarta med en översikt av källkoden. "
+"Minikartan använder text med fast bredd."
 
 #: doc/classes/TextEdit.xml
 msgid "The width, in pixels, of the minimap."
@@ -220376,6 +220391,10 @@ msgid ""
 "(for example via [member Control.custom_maximum_size]) and content exceeds "
 "it, a vertical scrollbar is shown."
 msgstr ""
+"Om [code]true[/code] anpassar [TextEdit] sin minsta höjd efter antalet "
+"synliga rader i stället för att rulla lodrätt. Om en maximal höjd har "
+"angetts (till exempel med [member Control.custom_maximum_size]) och "
+"innehållet överskrider den visas en lodrät rullningslist."
 
 #: doc/classes/TextEdit.xml
 msgid ""
@@ -220384,6 +220403,10 @@ msgid ""
 "via [member Control.custom_maximum_size]) and content exceeds it, a "
 "horizontal scrollbar is shown."
 msgstr ""
+"Om [code]true[/code] anpassar [TextEdit] sin minsta bredd efter den bredaste "
+"raden i stället för att rulla vågrätt. Om en maximal bredd har angetts (till "
+"exempel med [member Control.custom_maximum_size]) och innehållet överskrider "
+"den visas en vågrät rullningslist."
 
 #: doc/classes/TextEdit.xml
 msgid ""
@@ -220399,7 +220422,7 @@ msgstr "Tillåter rullning förbi den sista raden in i ett ”virtuellt” områ
 
 #: doc/classes/TextEdit.xml
 msgid "Scroll smoothly over the text rather than jumping to the next location."
-msgstr ""
+msgstr "Rullar mjukt genom texten i stället för att hoppa till nästa position."
 
 #: doc/classes/TextEdit.xml
 msgid ""
@@ -220433,6 +220456,9 @@ msgid ""
 "handles are only visible on touchscreen and can be dragged to adjust the "
 "selected text range."
 msgstr ""
+"Om [code]true[/code] aktiveras handtagen som används för textmarkering. "
+"Handtagen visas endast på pekskärmar och kan dras för att justera "
+"textintervallet som är markerat."
 
 #: doc/classes/TextEdit.xml
 msgid ""
@@ -220440,6 +220466,9 @@ msgid ""
 "[b]Note:[/b] A [SyntaxHighlighter] instance should not be used across "
 "multiple [TextEdit] nodes."
 msgstr ""
+"Syntaxfärgläggaren som ska användas.\n"
+"[b]Obs![/b] En instans av [SyntaxHighlighter] ska inte användas av flera "
+"[TextEdit]-noder."
 
 #: doc/classes/TextEdit.xml
 msgid ""
@@ -220447,6 +220476,9 @@ msgid ""
 "[code]Tab[/code] character, otherwise it moves keyboard focus to the next "
 "[Control] in the scene."
 msgstr ""
+"Om [code]true[/code] infogar [member ProjectSettings.input/ui_text_indent] "
+"ett [code]Tab[/code]-tecken. Annars flyttas tangentbordsfokus till nästa "
+"[Control] i scenen."
 
 #: doc/classes/TextEdit.xml
 msgid "String value of the [TextEdit]."
@@ -220461,6 +220493,13 @@ msgid ""
 "custom_word_separators] is detected. Useful for subword moving. This "
 "behavior also will be applied to the behavior of text selection."
 msgstr ""
+"Om [code]false[/code] används beteendet för [member "
+"use_default_word_separators] när tangentkombinationerna [kbd]Ctrl + Left[/"
+"kbd] eller [kbd]Ctrl + Right[/kbd] (på macOS [kbd]Cmd + Left[/kbd] eller "
+"[kbd]Cmd + Right[/kbd]) används. Om värdet är [code]true[/code] stoppas "
+"insättningsmarkören även när ett tecken i [member custom_word_separators] "
+"hittas. Användbart vid förflyttning mellan delord. Beteendet gäller även "
+"textmarkering."
 
 #: doc/classes/TextEdit.xml
 msgid ""
@@ -220472,6 +220511,14 @@ msgid ""
 "Punctuation table, or the Unicode CJK Punctuation table. Useful for subword "
 "moving. This behavior also will be applied to the behavior of text selection."
 msgstr ""
+"Om [code]false[/code] stoppas förflyttning av insättningsmarkören med "
+"[kbd]Ctrl + Left[/kbd] eller [kbd]Ctrl + Right[/kbd] (på macOS [kbd]Cmd + "
+"Left[/kbd] eller [kbd]Cmd + Right[/kbd]) endast när ett blanksteg eller "
+"skiljetecken hittas. Om värdet är [code]true[/code] stoppas markören även "
+"när ett tecken tillhör [code]!\"#$%&'()*+,-./:;<=>?@[\\]^`{|}~[/code], "
+"tabellen över allmänna Unicode-skiljetecken eller tabellen över CJK-"
+"skiljetecken i Unicode. Användbart vid förflyttning mellan delord. Beteendet "
+"gäller även textmarkering."
 
 #: doc/classes/TextEdit.xml
 msgid "Sets the line wrapping mode to use."
@@ -220479,7 +220526,7 @@ msgstr "Ställer in vilket radbrytningsläge som ska användas."
 
 #: doc/classes/TextEdit.xml
 msgid "Emitted when any caret changes position."
-msgstr ""
+msgstr "Skickas ut när någon insättningsmarkör ändrar position."
 
 #: doc/classes/TextEdit.xml
 msgid "Emitted when a gutter is added."
@@ -220499,6 +220546,9 @@ msgid ""
 "When text is added [param from_line] will be less than [param to_line]. On a "
 "remove [param to_line] will be less than [param from_line]."
 msgstr ""
+"Skickas ut direkt när texten ändras.\n"
+"När text läggs till är [param from_line] mindre än [param to_line]. När text "
+"tas bort är [param to_line] mindre än [param from_line]."
 
 #: doc/classes/TextEdit.xml
 msgid "Emitted when [method clear] is called or [member text] is set."
@@ -220580,7 +220630,7 @@ msgstr "Markerar hela ord som om användaren dubbelklickade."
 
 #: doc/classes/TextEdit.xml
 msgid "Select whole lines as if the user triple clicked."
-msgstr ""
+msgstr "Markerar hela rader, som vid ett trippelklick av användaren."
 
 #: doc/classes/TextEdit.xml
 msgid "Line wrapping is disabled."
@@ -220599,12 +220649,16 @@ msgid ""
 "When a gutter is set to string using [method set_gutter_type], it is used to "
 "contain text set via the [method set_line_gutter_text] method."
 msgstr ""
+"När en marginal är av typen sträng med [method set_gutter_type] används den "
+"för att visa text som angetts med metoden [method set_line_gutter_text]."
 
 #: doc/classes/TextEdit.xml
 msgid ""
 "When a gutter is set to icon using [method set_gutter_type], it is used to "
 "contain an icon set via the [method set_line_gutter_icon] method."
 msgstr ""
+"När en marginal är av typen ikon med [method set_gutter_type] används den "
+"för att visa en ikon som angetts med metoden [method set_line_gutter_icon]."
 
 #: doc/classes/TextEdit.xml
 msgid ""
@@ -220612,6 +220666,9 @@ msgid ""
 "contain custom visuals controlled by a callback method set via the [method "
 "set_gutter_custom_draw] method."
 msgstr ""
+"När en marginal är av typen anpassad med [method set_gutter_type] används "
+"den för att visa anpassad grafik som styrs av en återuppringningsmetod "
+"angiven med [method set_gutter_custom_draw]."
 
 #: doc/classes/TextEdit.xml
 msgid ""
