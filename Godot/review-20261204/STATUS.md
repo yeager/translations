@@ -3338,3 +3338,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API; Weblate accepted exactly 20 entries.
 - Verified by downloading the complete catalog and comparing entries by index: exactly the first 20 formerly empty entries changed; total 24,695 entries, 471 empty, 2 fuzzy.
 - `msgfmt --check` and `l10n-lint --terminology` passed. The capitalization rule reported no issues. One URL-preservation warning is a parser false positive for “Input” inside the translated MDN-style link label; the URL target itself is preserved. Checked markup/code parity, Swedish prose with `svlang` (10/10) and `hunspell-sv`; remaining flags are reviewed technical compounds and acronyms. No Swedish triple-letter sequence.
+
+## Batch 658 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API; Weblate accepted 20 new entries, and a later terminology correction replaced one existing translation.
+- Verified by downloading the complete catalog: total 24,695 entries, 451 empty, 2 fuzzy; all 20 batch strings match the local review file.
+- `msgfmt --check` and `l10n-lint --terminology` passed. The capitalization rule reported no issues. Checked markup and code sample parity, Swedish prose with `svlang` (10/10) and `hunspell-sv`; remaining flags are reviewed technical names and compounds. No Swedish triple-letter sequence.
