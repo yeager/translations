@@ -4,8 +4,8 @@
 - **Senaste POT:** hämtad 2026-12-05; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-05 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 3 200/4 927 poster granskade; 1 727 återstår. 62 tidigare källidentiska mål lokaliserades och 145 befintliga svenska texter rättades (207 unika PO-ändringar).
-- **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-05.tsv), [TM-träffar, batch 3121–3200](tm-match-batch-3121-3200.json), [validering, batch 3121–3200](validation-batch-3121-3200.json).
+- **Radgranskning:** 3 280/4 927 poster granskade; 1 647 återstår. 62 tidigare källidentiska mål lokaliserades och 145 befintliga svenska texter rättades (207 unika PO-ändringar).
+- **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-05.tsv), [TM-träffar, batch 3201–3280](tm-match-batch-3201-3280.json), [validering, batch 3201–3280](validation-batch-3201-3280.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
 ## Granskad batch 001–080
@@ -307,3 +307,10 @@ Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 nyck
 Upstream-kommentaren beskriver `Butes` som en ort i sydvästra England, men källfilens koordinater (49.7175, −2.2025) placerar Butes på Alderney i Guernsey. Måltexten `Butes` behölls eftersom ortnamnet är verifierat; källans regionbeskrivning noterades som avvikelse.
 
 Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 nycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och en dokumenterad varning för `al-Ayn`, vars gemena artikelstavning följer den svenska namnformen. Strukturell kontroll: 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade 63 unika ortnamn eller namnleder; se [undantagslistan](hunspell-undantag.md). Gitleaks TMX-körningen och TM-uppdateringen dokumenteras i batchunderlaget. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
+
+
+## Granskad batch 3201–3280
+
+80 ortnamn i Storbritannien och USA granskades mot aktuell POT och upstreams `Locations.xml`, inklusive delstat/region för orter med samma namn. Inga översättningar eller rättelser behövdes; samtliga namnformer behölls. 59 rader hade exakta TM-träffar och jämfördes manuellt. De 21 raderna utan exakt TM-match var också manuellt kontrollerade mot källkontexten.
+
+Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 nycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel; den enda varningen gäller den etablerade gemenformen `al-Ayn` från föregående batch och är dokumenterad där. Strukturell kontroll: inga ändrade strängar i batchen; hela katalogen har 0 tomma och 0 fuzzy poster. Hunspell-SV `sv_SE` flaggade 52 unika ord, samtliga ortnamn eller namnleder; se [undantagslistan](hunspell-undantag.md). `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
