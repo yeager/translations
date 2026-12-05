@@ -6,3 +6,9 @@
 - Weblate accepted exactly 20 translations. A subsequent complete download verified an exact 20-entry delta: 29,722 total entries, 9,186 empty, 0 fuzzy.
 - `msgfmt --check` and `l10n-lint --terminology` passed. The capitalization rule reported no issues. Exact UI labels were checked against the fully translated Godot Properties catalog; two matching technical descriptions were reused from the Godot Class Reference TM.
 - Inline code values and reStructuredText reference targets were verified unchanged. `svlang` rated the reviewed text 10/10; Hunspell flags were reviewed as Godot terminology, product labels, or code. No Swedish triple-letter sequence.
+
+## Batch 002
+
+- Uploaded 20 locally reviewed translations to the Godot Documentation Swedish catalog; Weblate accepted exactly 20 entries.
+- Downloaded the full catalog and verified the exact 20-entry delta: 29,722 total entries, 9,166 empty, 0 fuzzy.
+- `msgfmt --check` and `l10n-lint --terminology` passed. The capitalization rule reported no issues. Editor labels were checked against Godot Properties and existing localized dock names; abbreviations and reStructuredText targets were preserved. `svlang` rated the reviewed text 10/10. Hunspell flags were reviewed as standard format/product names and technical terms. No Swedish triple-letter sequence.

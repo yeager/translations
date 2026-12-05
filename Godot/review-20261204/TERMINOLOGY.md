@@ -6,6 +6,11 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 |---|---|---|
 | Animation | animering | FOSS term bank canonical term; use `animation` only in identifiers and fixed UI names. |
 | asset (game/content asset) | tillgång | Use for game-content assets such as models, textures, and audio. Keep `resurs` for Godot `Resource` objects and resource files; translate the UI feature `Asset Store` as `Tillgångsbutik` where it names the editor tab. |
+| Normal Map Invert Y | Normalkarta: Invertera Y | Exact localized Godot Properties label. |
+| HDR as sRGB | HDR som sRGB | Exact localized Godot Properties label. |
+| Import dock / FileSystem dock | importdocka / filsystemsdocka | Match established Swedish Godot documentation usage. |
+| spatial shader | spatial shader | Established Godot term in current Swedish documentation. |
+| CBR / VBR | konstant bithastighet / variabel bithastighet | Keep the standard abbreviations and translate their expansions. |
 | feature tag (documentation) | funktionstagg | Use for the Godot documentation mechanism; the literal tag value remains code. |
 | mipmap limit | Mipmaps > Gräns | Exact localized Godot Properties label. |
 | preserve alpha test coverage | Bevara alfa-testtäckning | Exact localized Godot Properties label. |
