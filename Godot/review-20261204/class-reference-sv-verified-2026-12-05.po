@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:51+0200\n"
+"POT-Creation-Date: 2026-12-05 05:54+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -106271,11 +106271,16 @@ msgid ""
 "[b]Note:[/b] This setting has no effect when [member interpolation_mode] is "
 "set to [constant GRADIENT_INTERPOLATE_CONSTANT]."
 msgstr ""
+"Färgrymden som används för att interpolera mellan gradientens punkter. Den "
+"påverkar inte de returnerade färgerna, som alltid använder icke-linjär sRGB-"
+"kodning.\n"
+"[b]Observera:[/b] Inställningen har ingen effekt när [member "
+"interpolation_mode] är inställt på [constant GRADIENT_INTERPOLATE_CONSTANT]."
 
 #: doc/classes/Gradient.xml
 #, bbcode-text
 msgid "The algorithm used to interpolate between points of the gradient."
-msgstr ""
+msgstr "Algoritmen som används för att interpolera mellan gradientens punkter."
 
 #: doc/classes/Gradient.xml
 #, bbcode-text
@@ -106284,6 +106289,9 @@ msgid ""
 "[b]Note:[/b] Setting this property updates all offsets at once. To update "
 "any offset individually use [method set_offset]."
 msgstr ""
+"Gradientens positioner som en [PackedFloat32Array].\n"
+"[b]Observera:[/b] Om den här egenskapen ställs in uppdateras alla positioner "
+"samtidigt. Använd [method set_offset] för att uppdatera en enskild position."
 
 #: doc/classes/Gradient.xml
 #, bbcode-text
@@ -106304,12 +106312,12 @@ msgstr "Kubisk interpolation."
 #: doc/classes/Gradient.xml
 #, bbcode-text
 msgid "sRGB color space."
-msgstr ""
+msgstr "sRGB-färgrymd."
 
 #: doc/classes/Gradient.xml
 #, bbcode-text
 msgid "Linear sRGB color space."
-msgstr ""
+msgstr "Linjär sRGB-färgrymd."
 
 #: doc/classes/Gradient.xml
 #, bbcode-text
@@ -106317,11 +106325,13 @@ msgid ""
 "[url=https://bottosson.github.io/posts/oklab/]Oklab[/url] color space. This "
 "color space provides a smooth and uniform-looking transition between colors."
 msgstr ""
+"[url=https://bottosson.github.io/posts/oklab/]Oklab[/url] färgrymden ger en "
+"jämn och visuellt enhetlig övergång mellan färger."
 
 #: doc/classes/GradientTexture1D.xml
 #, bbcode-text
 msgid "A 1D texture that uses colors obtained from a [Gradient]."
-msgstr ""
+msgstr "En endimensionell textur som använder färger från en [Gradient]."
 
 #: doc/classes/GradientTexture1D.xml
 #, bbcode-text
@@ -106332,6 +106342,11 @@ msgid ""
 "it may miss some colors if there are not enough pixels. See also "
 "[GradientTexture2D], [CurveTexture] and [CurveXYZTexture]."
 msgstr ""
+"En endimensionell textur som hämtar färger från en [Gradient] för att fylla "
+"texturdata. Texturen fylls genom att läsa av gradienten för varje bildpunkt. "
+"Därför återger texturen inte nödvändigtvis gradienten exakt; vissa färger "
+"kan saknas om det inte finns tillräckligt många bildpunkter. Se även "
+"[GradientTexture2D], [CurveTexture] och [CurveXYZTexture]."
 
 #: doc/classes/GradientTexture1D.xml
 #: doc/classes/GradientTexture2D.xml
@@ -106365,6 +106380,8 @@ msgstr "Antalet färgsampel som hämtas från [Gradient]."
 msgid ""
 "A 2D texture that creates a pattern with colors obtained from a [Gradient]."
 msgstr ""
+"En tvådimensionell textur som skapar ett mönster med färger från en "
+"[Gradient]."
 
 #: doc/classes/GradientTexture2D.xml
 #, bbcode-text
@@ -106380,6 +106397,15 @@ msgid ""
 "[member height]). See also [GradientTexture1D], [CurveTexture] and "
 "[CurveXYZTexture]."
 msgstr ""
+"En tvådimensionell textur som hämtar färger från en [Gradient] för att fylla "
+"texturdata. Texturen kan omvandla en färgövergång till olika mönster, till "
+"exempel en linjär eller radiell gradient. Som standard fylls texturen genom "
+"att färger interpoleras mellan positionerna [member fill_from] och [member "
+"fill_to], men fyllningen av gradienten kan upprepas så att hela texturen "
+"täcks.\n"
+"Gradienten avläses separat för varje bildpunkt och återges därför inte "
+"nödvändigtvis exakt (se [member width] och [member height]). Se även "
+"[GradientTexture1D], [CurveTexture] och [CurveXYZTexture]."
 
 #: doc/classes/GradientTexture2D.xml
 #, bbcode-text
@@ -106413,7 +106439,7 @@ msgstr ""
 #: doc/classes/GradientTexture2D.xml
 #, bbcode-text
 msgid "The gradient's repeat type."
-msgstr ""
+msgstr "Gradientens upprepningstyp."
 
 #: doc/classes/GradientTexture2D.xml
 #, bbcode-text
@@ -106437,7 +106463,7 @@ msgstr "Färgerna interpoleras linjärt i ett cirkulärt mönster."
 #: doc/classes/GradientTexture2D.xml
 #, bbcode-text
 msgid "The colors are linearly interpolated in a square pattern."
-msgstr ""
+msgstr "Färgerna interpoleras linjärt i ett kvadratiskt mönster."
 
 #: doc/classes/GradientTexture2D.xml
 #, bbcode-text
