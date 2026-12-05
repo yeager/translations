@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 06:18+0000\n"
+"PO-Revision-Date: 2026-12-05 06:20+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -106971,7 +106971,7 @@ msgstr "Bashändelsetyp för mushändelser."
 
 #: doc/classes/InputEventMouse.xml
 msgid "Stores general information about mouse events."
-msgstr ""
+msgstr "Lagrar allmän information om mushändelser."
 
 #: doc/classes/InputEventMouse.xml
 msgid ""
@@ -107013,7 +107013,7 @@ msgstr ""
 
 #: doc/classes/InputEventMouseButton.xml
 msgid "Represents a mouse button being pressed or released."
-msgstr ""
+msgstr "Representerar en musknapp som trycks ned eller släpps."
 
 #: doc/classes/InputEventMouseButton.xml
 msgid ""
@@ -107024,6 +107024,12 @@ msgid ""
 "MOUSE_BUTTON_WHEEL_RIGHT] with the [member ProjectSettings.input_devices/"
 "pointing/android/rotary_input_scroll_axis] setting."
 msgstr ""
+"Lagrar information om musklickshändelser. Se [method Node._input].\n"
+"[b]Observera:[/b] På Wear OS-enheter mappas roterande inmatning till "
+"[constant MOUSE_BUTTON_WHEEL_UP] och [constant MOUSE_BUTTON_WHEEL_DOWN]. Du "
+"kan ändra detta till [constant MOUSE_BUTTON_WHEEL_LEFT] och [constant "
+"MOUSE_BUTTON_WHEEL_RIGHT] med inställningen [member "
+"ProjectSettings.input_devices/pointing/android/rotary_input_scroll_axis]."
 
 #: doc/classes/InputEventMouseButton.xml doc/classes/InputEventMouseMotion.xml
 msgid "Mouse and input coordinates"
@@ -107039,7 +107045,7 @@ msgstr ""
 
 #: doc/classes/InputEventMouseButton.xml
 msgid "If [code]true[/code], the mouse button event has been canceled."
-msgstr ""
+msgstr "Om [code]true[/code] har mushändelsen avbrutits."
 
 #: doc/classes/InputEventMouseButton.xml
 msgid "If [code]true[/code], the mouse button's state is a double-click."
@@ -107067,7 +107073,7 @@ msgstr ""
 
 #: doc/classes/InputEventMouseMotion.xml
 msgid "Represents a mouse or a pen movement."
-msgstr ""
+msgstr "Representerar en rörelse med mus eller penna."
 
 #: doc/classes/InputEventMouseMotion.xml
 msgid ""
@@ -107085,6 +107091,19 @@ msgid ""
 "should check that [code]relative.is_zero_approx()[/code] is [code]false[/"
 "code]."
 msgstr ""
+"Lagrar information om rörelser med mus eller penna, bland annat relativ "
+"position, absolut position och hastighet. Se [method Node._input].\n"
+"[b]Observera:[/b] Som standard skickas den här händelsen högst en gång per "
+"renderad bildruta. Om du behöver mer exakt inmatningsrapportering ställer du "
+"in [member Input.use_accumulated_input] på [code]false[/code], så att "
+"händelser skickas så ofta som möjligt. Om du använder InputEventMouseMotion "
+"för att rita linjer kan du även använda [method Geometry2D.bresenham_line] "
+"för att undvika synliga glapp om användaren rör musen snabbt.\n"
+"[b]Observera:[/b] Den här händelsen kan skickas även när musen inte har rört "
+"sig, antingen av operativsystemet eller av Godot. Om du behöver veta säkert "
+"om musen har rört sig (till exempel för att undvika att visa ett "
+"verktygstips) kontrollerar du att [code]relative.is_zero_approx()[/code] är "
+"[code]false[/code]."
 
 #: doc/classes/InputEventMouseMotion.xml
 msgid ""
@@ -107117,6 +107136,17 @@ msgid ""
 "aiming with the [constant Input.MOUSE_MODE_CAPTURED] mouse mode. To avoid "
 "this, use [member screen_relative] instead."
 msgstr ""
+"Musens position i förhållande till föregående position (positionen vid den "
+"senaste bildrutan).\n"
+"[b]Observera:[/b] Eftersom [InputEventMouseMotion] kanske bara skickas när "
+"musen rör sig går det inte att avgöra tillförlitligt med den här egenskapen "
+"när musen har slutat röra sig. En separat kort timer kan behövas.\n"
+"[b]Observera:[/b] [member relative] skalas automatiskt enligt "
+"innehållsskalningsfaktorn, som definieras av projektets inställningar för "
+"sträckläge. Därför kan muskänsligheten variera med upplösningen om [member "
+"relative] används i ett skript för musinriktning med musläget [constant "
+"Input.MOUSE_MODE_CAPTURED]. Använd [member screen_relative] för att undvika "
+"detta."
 
 #: doc/classes/InputEventMouseMotion.xml
 msgid ""
@@ -107132,6 +107162,15 @@ msgid ""
 "Input.MOUSE_MODE_CAPTURED] mouse mode, regardless of the project's stretch "
 "mode."
 msgstr ""
+"Musens oskalade position i förhållande till föregående position i "
+"skärmkoordinatsystemet (positionen vid den senaste bildrutan).\n"
+"[b]Observera:[/b] Eftersom [InputEventMouseMotion] kanske bara skickas när "
+"musen rör sig går det inte att avgöra tillförlitligt med den här egenskapen "
+"när musen har slutat röra sig. En separat kort timer kan behövas.\n"
+"[b]Observera:[/b] Den här koordinaten skalas [i]inte[/i] enligt "
+"innehållsskalningsfaktorn eller anrop till [method InputEvent.xformed_by]. "
+"Den bör användas i stället för [member relative] för musinriktning med "
+"musläget [constant Input.MOUSE_MODE_CAPTURED], oavsett projektets sträckläge."
 
 #: doc/classes/InputEventMouseMotion.xml
 msgid ""
@@ -107143,6 +107182,13 @@ msgid ""
 "hidden and locked. Use [member screen_relative] for mouse aiming using the "
 "[constant Input.MOUSE_MODE_CAPTURED] mouse mode."
 msgstr ""
+"Musens oskalade hastighet i bildpunkter per sekund i skärmkoordinater. "
+"Hastigheten skalas [i]inte[/i] enligt innehållsskalningsfaktorn eller anrop "
+"till [method InputEvent.xformed_by].\n"
+"[b]Observera:[/b] I läget [constant Input.MOUSE_MODE_CAPTURED] returnerar "
+"[member screen_velocity] [code](0, 0)[/code] eftersom muspekaren är dold och "
+"låst. Använd [member screen_relative] för musinriktning i läget [constant "
+"Input.MOUSE_MODE_CAPTURED]."
 
 #: doc/classes/InputEventMouseMotion.xml doc/classes/InputEventScreenDrag.xml
 msgid ""
@@ -107167,10 +107213,18 @@ msgid ""
 "Use [member screen_relative] for mouse aiming using the [constant "
 "Input.MOUSE_MODE_CAPTURED] mouse mode."
 msgstr ""
+"Musens hastighet i bildpunkter per sekund.\n"
+"[b]Observera:[/b] [member velocity] skalas automatiskt enligt "
+"innehållsskalningsfaktorn, som definieras av projektets inställningar för "
+"sträckläge. Därför kan muskänsligheten variera med upplösningen.\n"
+"[b]Observera:[/b] I läget [constant Input.MOUSE_MODE_CAPTURED] returnerar "
+"[member velocity] [code](0, 0)[/code] eftersom muspekaren är dold och låst. "
+"Använd [member screen_relative] för musinriktning i läget [constant "
+"Input.MOUSE_MODE_CAPTURED]."
 
 #: doc/classes/InputEventPanGesture.xml
 msgid "Represents a panning touch gesture."
-msgstr ""
+msgstr "Representerar en panoreringsgest på pekskärmen."
 
 #: doc/classes/InputEventPanGesture.xml
 msgid ""
@@ -107181,6 +107235,12 @@ msgid ""
 "ProjectSettings.input_devices/pointing/android/"
 "enable_pan_and_scale_gestures] project setting to be enabled."
 msgstr ""
+"Lagrar information om panoreringsgester. En panoreringsgest utförs när "
+"användaren drar två fingrar över pekskärmen. Den används vanligtvis för "
+"panorering eller rullning.\n"
+"[b]Observera:[/b] På Android måste projektinställningen [member "
+"ProjectSettings.input_devices/pointing/android/"
+"enable_pan_and_scale_gestures] vara aktiverad."
 
 #: doc/classes/InputEventPanGesture.xml
 msgid "Panning amount since last pan event."
