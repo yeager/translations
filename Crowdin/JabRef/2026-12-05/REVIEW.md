@@ -1,21 +1,20 @@
 # JabRef — svensk Crowdin-granskning
 
-Datum: 2026-12-05 · språk `sv-SE`.
+Datum: 2026-12-05 · projekt 294858 · språk `sv-SE`.
 
 ## Utfört
 
-- Hämtade projektets källsträngar och svenska Crowdin Cloud-förslag lokalt för granskning.
-- Radgranskade tillgängliga översättningar, rättade och kompletterade strängar i kontextuella batchar.
-- Kontrollerade Crowdin QA, `l10n-lint`, `hunspell -d sv_SE`, svensk översättningsminnesmatchning och svensk FOSS-terminologi.
-- Skickade förslagen via Crowdin Cloud API och verifierade nya strängar via efterföljande API-avläsning.
-- Arkiverade strängurval, batchar, QA-resultat, API-verifieringar och aktuella exporter.
+- Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
+- Skickade tidigare verifierade förslag och ytterligare **79 nya förslag** i manuella och terminologigranskade batchar. Nya batchar omfattar grupper, PDF-import, BibTeX, sökning, inställningar, dataskydd och integritetskontroller.
+- Kontrollerade batcharna med Crowdin Cloud QA, `l10n-lint`, `hunspell -d sv_SE`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. Alla nya förslag verifierades genom API-avläsning.
 
 ## Aktuell status
 
-- 2,326 av 6,033 källsträngar har minst ett svenskt förslag; 3,707 saknar fortfarande förslag.
-- `l10n-lint` för aktuell XLIFF-export: 2 fel och 19 varningar över 1,216 enheter. Se `l10n-lint.json` för detaljer; äldre och ej granskade innehåll påverkar resultatet.
-- Nya manuella batchar har separata lint- och Crowdin QA-resultat. Förslag som skickats in kan behöva godkännas av projektets korrekturläsare.
+- Crowdin har 6 033 källsträngar. API:t visar **2 484 strängar med svenskt förslag** och **3 549 utan förslag**.
+- `l10n-lint` för aktuell export: **2 fel, 19 varningar** över 1 216 enheter. Se `l10n-lint.json` för detaljer om befintliga poster.
+- Crowdin QA:s notiser i batcharna gäller främst produktnamn och BibTeX-termer; en särskild symbolnotis beror på att svensk plural inte använder källans `(s)`-konstruktion. Platshållare kontrollerades.
+- Granskningen fortsätter; kvarvarande strängar behöver översättas och förslagen kan behöva godkännas av projektets korrekturläsare.
 
 ## Arkiv
 
-Lokala käll- och språkfiler, XLIFF före/efter, Crowdin Cloud API-avläsningar, batchar, QA, lint och manifest finns i samma katalog.
+Lokala käll- och språkfiler, XLIFF, API-avläsningar, batchar, QA, lint och verifieringar finns i samma katalog.

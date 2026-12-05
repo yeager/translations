@@ -1,21 +1,21 @@
-# Firefly-III — svensk Crowdin-granskning
+# Firefly III — svensk Crowdin-granskning
 
-Datum: 2026-12-05 · språk `sv-SE`.
+Datum: 2026-12-05 · projekt 143875 · språk `sv-SE`.
 
 ## Utfört
 
-- Hämtade projektets källsträngar och svenska Crowdin Cloud-förslag lokalt för granskning.
-- Radgranskade tillgängliga översättningar, rättade och kompletterade strängar i kontextuella batchar.
-- Kontrollerade Crowdin QA, `l10n-lint`, `hunspell -d sv_SE`, svensk översättningsminnesmatchning och svensk FOSS-terminologi.
-- Skickade förslagen via Crowdin Cloud API och verifierade nya strängar via efterföljande API-avläsning.
-- Arkiverade strängurval, batchar, QA-resultat, API-verifieringar och aktuella exporter.
+- Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
+- Skickade tidigare verifierade förslag och ytterligare **257 nya förslag** i manuella och terminologigranskade batchar. Nya batchar omfattar filtervillkor, datum, konton, bilagor och transaktionsmetadata.
+- Rättade `Page settings` till **Sidinställningar**.
+- Kontrollerade batcharna med Crowdin Cloud QA, `l10n-lint`, `hunspell -d sv_SE`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. Alla nya förslag verifierades genom API-avläsning.
 
 ## Aktuell status
 
-- 2,732 av 4,033 källsträngar har minst ett svenskt förslag; 1,301 saknar fortfarande förslag.
-- `l10n-lint` för aktuell XLIFF-export: 0 fel och 731 varningar över 4,033 enheter. Se `l10n-lint.json` för detaljer; äldre och ej granskade innehåll påverkar resultatet.
-- Nya manuella batchar har separata lint- och Crowdin QA-resultat. Förslag som skickats in kan behöva godkännas av projektets korrekturläsare.
+- Crowdin har 4 033 källsträngar. API:t visar **2 989 strängar med svenskt förslag** och **1 044 utan förslag**.
+- `l10n-lint` för aktuell export: **0 fel, 559 varningar** över 4 033 enheter. Varningarna gäller befintligt innehåll och saknade översättningar; se `l10n-lint.json`.
+- Crowdin QA:s återstående notiser i nya filterbatchar är stavningsflaggor för `:value` / `:trigger_value`-platshållare och IBAN. Platshållare verifierades mot källtext.
+- Granskningen fortsätter; kvarvarande strängar behöver översättas och förslagen kan behöva godkännas av projektets korrekturläsare.
 
 ## Arkiv
 
-Lokala käll- och språkfiler, XLIFF före/efter, Crowdin Cloud API-avläsningar, batchar, QA, lint och manifest finns i samma katalog.
+Lokala käll- och språkfiler, XLIFF, API-avläsningar, batchar, QA, lint och verifieringar finns i samma katalog.
