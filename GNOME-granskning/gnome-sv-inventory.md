@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-05 00:03 UTC; rapport uppdaterad 2026-12-05 00:52 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-05 00:03 UTC; rapport uppdaterad 2026-12-05 00:55 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-04.json) — 393 kompletta kataloger samt granskade rättelser i 45 pågående kataloger.
 
@@ -25,7 +25,7 @@ Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte anta
 - Kataloger blockerade eller arkiverade: 65
 - Kataloger med ändringar i granskningsarkivet: 434
 - Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: 272
-- Ändrade PO-poster i granskningsarkivet: 39,264
+- Ändrade PO-poster i granskningsarkivet: 39,265
 - Kataloger där lokal radgranskning återstår: 75
 - Strängar totalt: 229,688
 
@@ -616,7 +616,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Dokumentation | Default (71% translated) | [gparted](https://l10n.gnome.org/vertimus/gparted/master/help/sv/) | master | 471 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [Graphs](https://l10n.gnome.org/vertimus/graphs/main/help/sv/) | main | 350 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [gucharmap](https://l10n.gnome.org/vertimus/gucharmap/master/help/sv/) | master | 130 | 0 | 0 | Klar |  | — | Ej granskad |
-| Gränssnitt | Default (99% translated) | [gweather-locations](https://l10n.gnome.org/vertimus/gweather-locations/main/locations/sv/) | main | 4927 | 0 | 0 | Klar |  | 134 | Granskning pågår (2026-12-05): 1 600/4 927 rader radgranskade mot den 2026-12-05 hämtade senaste POT-filen och aktuell upstream-källa; 62 tidigare källidentiska mål lokaliserades och 72 befintliga svenska texter rättades (134 PO-ändringar); 3 327 återstår. POT har 4 927 poster och samma SHA-256 som föregående dags fil, och upstream-committen är fortsatt 505f98f60126756fdd3e002acad7878ee086cb3a. l10n-lint 0 fel/0 varningar, msgcmp och strukturell kontroll godkända. Hunspell-flaggningar gäller ortnamn enligt undantagslistan. GNOME-TM har 1 600 manuellt granskade par och är pushad till github/yeager/swedish-tm main (commit 26db5715bc92e1ae1c0a4b549fbf7fb13ed4a5e6). Ingen uppladdning till Damned Lies har gjorts. [original](gweather-locations/main/locations/gweather-locations.main.sv.original.po), [granskad](gweather-locations/main/locations/gweather-locations.main.sv.reviewed.po), [diff](gweather-locations/main/locations/gweather-locations.main.sv.review.diff), [notering](gweather-locations/main/locations/README.md) |
+| Gränssnitt | Default (99% translated) | [gweather-locations](https://l10n.gnome.org/vertimus/gweather-locations/main/locations/sv/) | main | 4927 | 0 | 0 | Klar |  | 135 | Granskning pågår (2026-12-05): 1 680/4 927 rader radgranskade mot den 2026-12-05 hämtade senaste POT-filen och aktuell upstream-källa; 62 tidigare källidentiska mål lokaliserades och 73 befintliga svenska texter rättades (135 PO-ändringar); 3 247 återstår. POT har 4 927 poster och samma SHA-256 som föregående dags fil, och upstream-committen är fortsatt 505f98f60126756fdd3e002acad7878ee086cb3a. l10n-lint 0 fel/0 varningar, msgcmp och strukturell kontroll godkända. Hunspell-flaggningar gäller ortnamn enligt undantagslistan. GNOME-TM har 1 680 manuellt granskade par och är pushad till github/yeager/swedish-tm main (commit c44f024b0233a08c7cfc6fa8fd487ba51d76e4f7). Ingen uppladdning till Damned Lies har gjorts. [original](gweather-locations/main/locations/gweather-locations.main.sv.original.po), [granskad](gweather-locations/main/locations/gweather-locations.main.sv.reviewed.po), [diff](gweather-locations/main/locations/gweather-locations.main.sv.review.diff), [notering](gweather-locations/main/locations/README.md) |
 | Dokumentation | Default (71% translated) | [iagno](https://l10n.gnome.org/vertimus/iagno/main/help/sv/) | main | 226 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [libgda](https://l10n.gnome.org/vertimus/libgda/master/browser-help/sv/) | master | 330 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [meld](https://l10n.gnome.org/vertimus/meld/main/help/sv/) | main | 191 | 0 | 0 | Klar |  | — | Ej granskad |
