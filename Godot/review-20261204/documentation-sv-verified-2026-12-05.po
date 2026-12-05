@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 22:15+0000\n"
+"PO-Revision-Date: 2026-12-05 22:17+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -247179,6 +247179,7 @@ msgstr "Representerar storleken på uppräkningen [enum Hint]."
 msgid ""
 "A frame other visual shader nodes can be attached to for better organization."
 msgstr ""
+"En ram som andra visuella shadernoder kan fästas i för bättre organisering."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeFrame.xml
 msgid ""
@@ -247188,12 +247189,19 @@ msgid ""
 "automatically resize to enclose all attached nodes.\n"
 "Its title, description and color can be customized."
 msgstr ""
+"En rektangulär ram där visuella shadernoder kan grupperas för bättre "
+"organisering.\n"
+"Noder som fästs i ramen flyttas tillsammans med den när den dras. Ramen kan "
+"ändra storlek automatiskt så att alla fästa noder ryms.\n"
+"Rubrik, beskrivning och färg kan anpassas."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeFrame.xml
 msgid ""
 "Adds a node to the list of nodes attached to the frame. Should not be called "
 "directly, use the [method VisualShader.attach_node_to_frame] method instead."
 msgstr ""
+"Lägger till en nod i listan över noder som är fästa i ramen. Anropa inte "
+"metoden direkt. Använd i stället [method VisualShader.attach_node_to_frame]."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeFrame.xml
 msgid ""
@@ -247201,26 +247209,33 @@ msgid ""
 "called directly, use the [method VisualShader.detach_node_from_frame] method "
 "instead."
 msgstr ""
+"Tar bort en nod från listan över noder som är fästa i ramen. Anropa inte "
+"metoden direkt. Använd i stället [method "
+"VisualShader.detach_node_from_frame]."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeFrame.xml
 msgid "The list of nodes attached to the frame."
-msgstr ""
+msgstr "Listan över noder som är fästa i ramen."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeFrame.xml
 msgid ""
 "If [code]true[/code], the frame will automatically resize to enclose all "
 "attached nodes."
 msgstr ""
+"Om värdet är [code]true[/code] ändrar ramen automatiskt storlek så att alla "
+"fästa noder ryms."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeFrame.xml
 msgid ""
 "If [code]true[/code], the frame will be tinted with the color specified in "
 "[member tint_color]."
 msgstr ""
+"Om värdet är [code]true[/code] färgas ramen med färgen som anges i [member "
+"tint_color]."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeFrame.xml
 msgid "The title of the node."
-msgstr ""
+msgstr "Nodens rubrik."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeFresnel.xml
 msgid "A Fresnel effect to be used within the visual shader graph."
@@ -247258,7 +247273,7 @@ msgstr ""
 
 #: doc/classes/VisualShaderNodeGroup.xml
 msgid "A visual shader node that instances a [VisualShaderGroup]."
-msgstr ""
+msgstr "En visuell shadernod som skapar en instans av en [VisualShaderGroup]."
 
 #: doc/classes/VisualShaderNodeGroup.xml
 msgid ""
@@ -247268,10 +247283,15 @@ msgid ""
 "If the group contains nodes incompatible with the current shader context, "
 "the outputs will use default values and a warning will be shown."
 msgstr ""
+"Representerar en [VisualShaderGroup] i en [VisualShader] eller en annan "
+"[VisualShaderGroup]. Gruppens in- och utportar definieras av resursen "
+"[member group].\n"
+"Om gruppen innehåller noder som inte är kompatibla med det aktuella "
+"shaderkontexten används standardvärden för utportarna och en varning visas."
 
 #: doc/classes/VisualShaderNodeGroup.xml
 msgid "The [VisualShaderGroup] resource instanced by this node."
-msgstr ""
+msgstr "Resursen [VisualShaderGroup] som den här noden instansierar."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeGroupBase.xml
 msgid ""
@@ -247420,7 +247440,7 @@ msgstr ""
 
 #: doc/classes/VisualShaderNodeGroupInput.xml
 msgid "Represents the input ports of a [VisualShaderGroup] within its graph."
-msgstr ""
+msgstr "Representerar inportarna i en [VisualShaderGroup] i dess graf."
 
 #: doc/classes/VisualShaderNodeGroupInput.xml
 msgid ""
@@ -247428,10 +247448,13 @@ msgid ""
 "no input ports and its output ports correspond to the input ports defined on "
 "the parent [VisualShaderGroup]."
 msgstr ""
+"Den här noden skapas automatiskt i varje [VisualShaderGroup]. Den har inga "
+"inportar, och dess utportar motsvarar inportarna som definierats i den "
+"överordnade [VisualShaderGroup]."
 
 #: doc/classes/VisualShaderNodeGroupOutput.xml
 msgid "Represents the output ports of a [VisualShaderGroup] within its graph."
-msgstr ""
+msgstr "Representerar utportarna i en [VisualShaderGroup] i dess graf."
 
 #: doc/classes/VisualShaderNodeGroupOutput.xml
 msgid ""
@@ -247439,12 +247462,17 @@ msgid ""
 "no output ports and its input ports correspond to the output ports defined "
 "on the parent [VisualShaderGroup]."
 msgstr ""
+"Den här noden skapas automatiskt i varje [VisualShaderGroup]. Den har inga "
+"utportar, och dess inportar motsvarar utportarna som definierats i den "
+"överordnade [VisualShaderGroup]."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeIf.xml
 msgid ""
 "Outputs a 3D vector based on the result of a floating-point comparison "
 "within the visual shader graph."
 msgstr ""
+"Matar ut en 3D-vektor baserad på resultatet av en flyttalsjämförelse i den "
+"visuella shadergrafen."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeIf.xml
 msgid ""
@@ -247457,6 +247485,13 @@ msgid ""
 "if [code]a == b[/code], [code]a > b[/code], or [code]a < b[/code] "
 "respectively."
 msgstr ""
+"Den här visuella shadernoden har sex inportar:\n"
+"- Port [b]1[/b] och [b]2[/b] innehåller flyttalen [code]a[/code] och "
+"[code]b[/code] som ska jämföras.\n"
+"- Port [b]3[/b] anger toleransen, som gör att liknande flyttal kan betraktas "
+"som lika.\n"
+"- Portarna [b]4[/b], [b]5[/b] och [b]6[/b] är möjliga utdata. De returneras "
+"om [code]a == b[/code], [code]a > b[/code] respektive [code]a < b[/code]."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeInput.xml
 msgid "Represents the input shader parameter within the visual shader graph."
@@ -247506,7 +247541,7 @@ msgstr "En skalär heltalskonstant för den visuella skuggningsgrafen."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeIntConstant.xml
 msgid "Translated to [code skip-lint]int[/code] in the shader language."
-msgstr ""
+msgstr "Översätts till [code skip-lint]int[/code] i shaderspråket."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeIntConstant.xml
 msgid "An integer constant which represents a state of this node."
@@ -247637,6 +247672,8 @@ msgid ""
 "The names used for the enum select in the editor. [member hint] must be "
 "[constant HINT_ENUM] for this to take effect."
 msgstr ""
+"Namnen som används för uppräkningsvalet i redigeraren. [member hint] måste "
+"vara [constant HINT_ENUM] för att detta ska gälla."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeIntParameter.xml
 msgid "Range hint of this node. Use it to customize valid parameter range."
@@ -247694,6 +247731,8 @@ msgstr ""
 msgid ""
 "The parameter uses an enum to associate preset values to names in the editor."
 msgstr ""
+"Parametern använder en uppräkningstyp för att koppla förinställda värden "
+"till namn i redigeraren."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeIs.xml
 msgid ""
