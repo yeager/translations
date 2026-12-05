@@ -2276,3 +2276,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 Translated 12 Node instantiation, processing, physics, mouse, window focus, and Android back request notifications. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,854 translated, 5,839 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 478 — 2026-12-05
+
+Translated 12 Window, Viewport, memory, translation, crash, text server, and accessibility notifications. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,866 translated, 5,827 empty, 2 fuzzy of 24,695. The embedded code sample was preserved verbatim.
+
+Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
