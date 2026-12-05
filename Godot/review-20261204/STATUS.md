@@ -2216,3 +2216,9 @@ Validation: l10n-lint 0 errors or warnings (one informational boundary notice); 
 Translated 12 Node processing, input, child, grouping, and translation entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,734 translated, 5,959 empty, 2 fuzzy of 24,695. Embedded code blocks preserved verbatim.
 
 Validation: l10n-lint 0 errors or warnings; svlang 10/10 (notices were in preserved code and URL paths); msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 468 — 2026-12-05
+
+Translated 12 Node auto-translation, process-mode, Tween, duplication, search, accessibility, and child/group query entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,746 translated, 5,947 empty, 2 fuzzy of 24,695. Three embedded code blocks were verified verbatim.
+
+Validation: l10n-lint 0 issues; svlang 10/10 (spacing notices were in preserved code); msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
