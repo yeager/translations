@@ -3371,3 +3371,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Downloaded the full current Class Reference catalog, translated and reviewed the next 20 empty entries (thread pool, 2D/3D worlds, and a 2D world boundary), then uploaded the complete PO and downloaded it again.
 - Verified exact entry-by-entry changes: 24,284 translated, 411 empty, 0 fuzzy of 24,695; Weblate reports 191 failing checks.
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. Code sample and API markup were checked, `svlang` rated the reviewed prose 10/10, and no Swedish letter triplets were found. Hunspell flags were reviewed as Godot terminology, identifiers, and code tokens.
+
+## Batch 661 — 2026-12-06
+
+- Downloaded the full current Class Reference catalog, translated and reviewed the next 20 empty strings (2D/3D world boundary shapes, X.509 certificates, and XML parsing), uploaded the full PO, and downloaded it again.
+- Verified exact entry-by-entry changes: 24,304 translated, 391 empty, 0 fuzzy of 24,695; Weblate reports 191 failing checks.
+- `msgfmt --check` and capitalization checks passed. `l10n-lint --terminology` reported one URL-preservation warning because its parser treats the closing `]XML[/url]` in the preserved `https://en.wikipedia.org/wiki/XML` link as part of the URL; manual comparison confirmed the target URL is exact. BBCode/API markup and full GDScript/C# code sample were checked. `svlang` rated the reviewed text 10/10; Hunspell flags were reviewed as identifiers and technical terms. No Swedish letter triplets.
