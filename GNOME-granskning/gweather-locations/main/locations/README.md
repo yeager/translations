@@ -4,7 +4,7 @@
 - **Senaste POT:** hämtad 2026-12-04; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-04 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 1 520/4 927 poster granskade; 3 407 återstår. 62 tidigare källidentiska mål lokaliserades och 70 befintliga svenska texter rättades (132 unika PO-ändringar).
+- **Radgranskning:** 1 600/4 927 poster granskade; 3 327 återstår. 62 tidigare källidentiska mål lokaliserades och 72 befintliga svenska texter rättades (134 unika PO-ändringar).
 - **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-04.tsv), [TM-träffar](tm-match-batch-001-080.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
@@ -156,5 +156,12 @@ Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd (4 927 nyck
 ## Granskad batch 1441–1520
 
 80 ortnamn i Kroatien, Kuba, Cypern, Tjeckien, Danmark, Djibouti, Dominica, Dominikanska republiken, Ecuador, Egypten, El Salvador och Estland granskades mot POT-kommentarer, upstream `Locations.xml` och manuellt kontrollerade GNOME-TM-träffar. Fyra accent-/diakritfel rättades: `Camaguey` → `Camagüey`, `Guantanamo` → `Guantánamo`, `Holguin` → `Holguín` och `Holesov` → `Holešov`. Den senare stavningen verifierades mot [Holešovs kommun](https://www.holesov.cz/). Vedertagna svenska exonymer som Havanna, Karlsbad, Pilsen, Prag, Köpenhamn och Kairo behölls. Övriga namnformer behölls efter källkontroll.
+
+Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd (4 927 nycklar); `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Egen kontroll gav 0 avvikelser i nycklar, platshållare, markup, URL:er, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade enbart geografiska egennamn och namnleder; nya flaggningar dokumenteras i [undantagslistan](hunspell-undantag.md). TM granskades manuellt; 80 par lades till GNOME-TM. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
+
+
+## Granskad batch 1521–1600
+
+80 ortnamn på Falklandsöarna, Färöarna, Fiji, Finland och Frankrike granskades mot POT-kommentarer, upstream `Locations.xml` och manuellt kontrollerade GNOME-TM-träffar. Två lokala namnformer återställdes: `Sörvagur` → `Sørvágur` enligt Sørvágs kommuna, och `Hoericourt` → `Hoëricourt` enligt ortens franska namnform och register. Finlandssvenska namn som Helsingfors, Kajana, Kronoby, Villmanstrand, Sankt Michel, Uleåborg, Björneborg, Nyslott, Tammerfors, Åbo, Vasa och Vanda behölls. Övriga namnformer behölls efter källkontroll. Källor: [Sørvágs kommuna](https://sorvag.fo/newcomers) och [franska kommunregistret](https://loterre.istex.fr/D63/en/page/-ZNZRXJQ7-4).
 
 Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd (4 927 nycklar); `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Egen kontroll gav 0 avvikelser i nycklar, platshållare, markup, URL:er, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade enbart geografiska egennamn och namnleder; nya flaggningar dokumenteras i [undantagslistan](hunspell-undantag.md). TM granskades manuellt; 80 par lades till GNOME-TM. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
