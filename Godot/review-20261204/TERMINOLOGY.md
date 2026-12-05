@@ -286,3 +286,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | debanding | avbandning | Reduces visible color banding in rendered gradients. |
 | bitmap font | bitmappat teckensnitt | Font whose glyph images are stored as bitmap data. |
 | font hinting | hintning för teckensnitt | Font rasterization adjustments that align glyph edges to the pixel grid. |
+| font ascent / descent | stighöjd / fallhöjd | Vertical font metrics above and below the baseline. |
+| glyph | teckenglyf | A glyph in a font; use for Godot font-import documentation. |
+| texel | texel | Texture element, including a sample in a baked lightmap. |
+| VRAM uncompressed | VRAM-okomprimerad | Texture storage mode complementary to VRAM-komprimerad. |
+| rate-distortion optimization (RDO) | optimering av bithastighet och distorsion (RDO) | Encoding optimization that trades bitrate against distortion. |
+| vertex tangent | tangentvektor per hörn | Tangent vector stored for each mesh vertex. |
+| kerning pair | kerningpar | Pair of glyphs whose spacing is adjusted by a font. |
