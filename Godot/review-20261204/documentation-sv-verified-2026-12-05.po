@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 16:06+0000\n"
+"PO-Revision-Date: 2026-12-05 16:09+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -151180,6 +151180,14 @@ msgid ""
 "[b]Note:[/b] This method does not take into account the [code]motion[/code] "
 "property of the object."
 msgstr ""
+"Kontrollerar skärningar mellan utrymmet och en form som anges i ett "
+"[PhysicsShapeQueryParameters3D]-objekt.\n"
+"Om formen kolliderar med en eller flera andra former returnerar metoden "
+"[code]true[/code] och skriver information om den närmaste kollisionen till "
+"[PhysicsGetRestInfoResult3D]-objektet i [param result]. Om ingen kollision "
+"inträffar returneras [code]false[/code].\n"
+"[b]Obs:[/b] Metoden tar inte hänsyn till objektets egenskap [code]motion[/"
+"code]."
 
 #: doc/classes/PhysicsDirectSpaceState3D.xml
 msgid ""
@@ -151217,6 +151225,15 @@ msgid ""
 "PhysicsIntersectPointResult3D.max_intersections], to reduce the processing "
 "time."
 msgstr ""
+"Kontrollerar om en punkt ligger inuti någon solid form. Positionen och "
+"övriga parametrar anges via [PhysicsPointQueryParameters3D].\n"
+"Om en eller flera former överlappar punkten returnerar metoden [code]true[/"
+"code] och skriver skärningsdata till [PhysicsIntersectPointResult3D]-"
+"objektet i [param result]. Om inga skärningar hittas returneras [code]false[/"
+"code].\n"
+"Du kan begränsa antalet skärningar med [member "
+"PhysicsIntersectPointResult3D.max_intersections] för att minska "
+"bearbetningstiden."
 
 #: doc/classes/PhysicsDirectSpaceState3D.xml
 msgid ""
@@ -151237,6 +151254,21 @@ msgid ""
 "If the ray did not intersect anything, then an empty dictionary is returned "
 "instead."
 msgstr ""
+"Skär en stråle genom ett angivet utrymme. Strålens position och övriga "
+"parametrar anges via [PhysicsRayQueryParameters3D]. Det returnerade objektet "
+"är en dictionary med följande fält:\n"
+"[code]collider[/code]: Det kolliderande objektet.\n"
+"[code]collider_id[/code]: Objektets ID.\n"
+"[code]normal[/code]: Objektets yt-normal vid skärningspunkten, eller "
+"[code]Vector3(0, 0, 0)[/code] om strålen börjar inuti formen och [member "
+"PhysicsRayQueryParameters3D.hit_from_inside] är [code]true[/code].\n"
+"[code]position[/code]: Skärningspunkten.\n"
+"[code]face_index[/code]: Ytans index vid skärningspunkten.\n"
+"[b]Obs:[/b] Ett giltigt värde returneras endast om den skurna formen är en "
+"[ConcavePolygonShape3D]. Annars returneras [code]-1[/code].\n"
+"[code]rid[/code]: [RID] för objektet den skär.\n"
+"[code]shape[/code]: Index för den kolliderande formen.\n"
+"Om strålen inte skär något returneras en tom dictionary."
 
 #: doc/classes/PhysicsDirectSpaceState3D.xml
 msgid ""
@@ -151246,6 +151278,11 @@ msgid ""
 "the intersection information into the [PhysicsIntersectRayResult3D] object "
 "passed in [param result]. If nothing is hit, it returns [code]false[/code]."
 msgstr ""
+"Skär en stråle genom ett angivet utrymme. Strålens position och övriga "
+"parametrar anges via [PhysicsRayQueryParameters3D].\n"
+"Om strålen träffar en form returnerar metoden [code]true[/code] och skriver "
+"skärningsinformationen till [PhysicsIntersectRayResult3D]-objektet i [param "
+"result]. Om ingen träff sker returneras [code]false[/code]."
 
 #: doc/classes/PhysicsDirectSpaceState3D.xml
 msgid ""
@@ -151288,12 +151325,24 @@ msgid ""
 "[b]Note:[/b] This method does not take into account the [code]motion[/code] "
 "property of the object."
 msgstr ""
+"Kontrollerar skärningar mellan utrymmet och en form som anges i ett "
+"[PhysicsShapeQueryParameters3D]-objekt.\n"
+"Om en eller flera former skär varandra returnerar metoden [code]true[/code] "
+"och skriver skärningsdata till [PhysicsIntersectShapeResult3D]-objektet i "
+"[param result]. Om inga former skär varandra returneras [code]false[/code].\n"
+"Du kan begränsa antalet skärningar med [member "
+"PhysicsIntersectShapeResult3D.max_intersections] för att minska "
+"bearbetningstiden.\n"
+"[b]Obs:[/b] Metoden tar inte hänsyn till objektets egenskap [code]motion[/"
+"code]."
 
 #: doc/classes/PhysicsDirectSpaceState3DExtension.xml
 msgid ""
 "Provides virtual methods that can be overridden to create custom "
 "[PhysicsDirectSpaceState3D] implementations."
 msgstr ""
+"Tillhandahåller virtuella metoder som kan åsidosättas för att skapa "
+"anpassade implementationer av [PhysicsDirectSpaceState3D]."
 
 #: doc/classes/PhysicsDirectSpaceState3DExtension.xml
 msgid ""
@@ -151303,11 +151352,16 @@ msgid ""
 "Intended for use with GDExtension to create custom implementations of "
 "[PhysicsDirectSpaceState3D]."
 msgstr ""
+"Den här klassen utökar [PhysicsDirectSpaceState3D] med ytterligare virtuella "
+"metoder som kan åsidosättas. När de åsidosätts anropas de i stället för "
+"fysikserverns interna metoder.\n"
+"Avsedd att användas med GDExtension för att skapa anpassade implementationer "
+"av [PhysicsDirectSpaceState3D]."
 
 #: doc/classes/PhysicsGetRestInfoResult2D.xml
 #: doc/classes/PhysicsGetRestInfoResult3D.xml
 msgid "Stores the nearest collision information of a shape query."
-msgstr ""
+msgstr "Lagrar information om den närmaste kollisionen i en formfråga."
 
 #: doc/classes/PhysicsGetRestInfoResult2D.xml
 msgid ""
@@ -151318,6 +151372,12 @@ msgid ""
 "[b]Note:[/b] For optimal performance results, it is recommended to create "
 "this object in advance, store it, and reuse it for every subsequent query."
 msgstr ""
+"Den här klassen innehåller kollisionsdata som beräknats av [method "
+"PhysicsDirectSpaceState2D.get_rest_info_into].\n"
+"Om formen kolliderar med flera objekt lagras endast den närmaste "
+"kollisionen.\n"
+"[b]Obs:[/b] För bästa prestanda rekommenderar vi att du skapar och sparar "
+"objektet i förväg och återanvänder det för varje efterföljande fråga."
 
 #: doc/classes/PhysicsGetRestInfoResult2D.xml
 #: doc/classes/PhysicsGetRestInfoResult3D.xml
@@ -151328,7 +151388,7 @@ msgstr ""
 #: doc/classes/PhysicsIntersectShapeResult2D.xml
 #: doc/classes/PhysicsIntersectShapeResult3D.xml
 msgid "The colliding object's ID."
-msgstr ""
+msgstr "ID för det kolliderande objektet."
 
 #: doc/classes/PhysicsGetRestInfoResult2D.xml
 #: doc/classes/PhysicsGetRestInfoResult3D.xml
@@ -151339,7 +151399,7 @@ msgstr ""
 #: doc/classes/PhysicsIntersectShapeResult2D.xml
 #: doc/classes/PhysicsIntersectShapeResult3D.xml
 msgid "The intersecting object's [RID]."
-msgstr ""
+msgstr "Det skärande objektets [RID]."
 
 #: doc/classes/PhysicsGetRestInfoResult2D.xml
 #: doc/classes/PhysicsGetRestInfoResult3D.xml
@@ -151357,6 +151417,8 @@ msgid ""
 "The colliding object's velocity [Vector2]. If the object is an [Area2D], the "
 "result is [code](0, 0)[/code]."
 msgstr ""
+"Det kolliderande objektets hastighet som [Vector2]. Om objektet är en "
+"[Area2D] är resultatet [code](0, 0)[/code]."
 
 #: doc/classes/PhysicsGetRestInfoResult2D.xml
 #: doc/classes/PhysicsGetRestInfoResult3D.xml
@@ -151364,6 +151426,8 @@ msgid ""
 "The collision normal of the query shape at the intersection point, pointing "
 "away from the intersecting object."
 msgstr ""
+"Frågeformens kollisionsnormal vid skärningspunkten, riktad bort från "
+"objektet den skär."
 
 #: doc/classes/PhysicsGetRestInfoResult2D.xml
 #: doc/classes/PhysicsGetRestInfoResult3D.xml
@@ -151381,12 +151445,20 @@ msgid ""
 "[b]Note:[/b] For optimal performance results, it is recommended to create "
 "this object in advance, store it, and reuse it for every subsequent query."
 msgstr ""
+"Den här klassen innehåller kollisionsdata som beräknats av [method "
+"PhysicsDirectSpaceState3D.get_rest_info_into].\n"
+"Om formen kolliderar med flera objekt lagras endast den närmaste "
+"kollisionen.\n"
+"[b]Obs:[/b] För bästa prestanda rekommenderar vi att du skapar och sparar "
+"objektet i förväg och återanvänder det för varje efterföljande fråga."
 
 #: doc/classes/PhysicsGetRestInfoResult3D.xml
 msgid ""
 "The colliding object's velocity [Vector3]. If the object is an [Area3D], the "
 "result is [code](0, 0, 0)[/code]."
 msgstr ""
+"Det kolliderande objektets hastighet som [Vector3]. Om objektet är en "
+"[Area3D] är resultatet [code](0, 0, 0)[/code]."
 
 #: doc/classes/PhysicsIntersectPointResult2D.xml
 #: doc/classes/PhysicsIntersectPointResult3D.xml
@@ -151401,6 +151473,11 @@ msgid ""
 "[b]Note:[/b] For optimal performance results, it is recommended to create "
 "this object in advance, store it, and reuse it for every subsequent query."
 msgstr ""
+"Den här klassen innehåller skärningsinformationen från [method "
+"PhysicsDirectSpaceState2D.intersect_point_into].\n"
+"Den lagrar upp till ett användardefinierat antal överlappande former.\n"
+"[b]Obs:[/b] För bästa prestanda rekommenderar vi att du skapar och sparar "
+"objektet i förväg och återanvänder det för varje efterföljande fråga."
 
 #: doc/classes/PhysicsIntersectPointResult2D.xml
 #: doc/classes/PhysicsIntersectPointResult3D.xml
@@ -151409,7 +151486,7 @@ msgstr ""
 #: doc/classes/PhysicsIntersectShapeResult2D.xml
 #: doc/classes/PhysicsIntersectShapeResult3D.xml
 msgid "The colliding object."
-msgstr ""
+msgstr "Det kolliderande objektet."
 
 #: doc/classes/PhysicsIntersectPointResult2D.xml
 #: doc/classes/PhysicsIntersectPointResult3D.xml
@@ -151421,7 +151498,7 @@ msgstr "Returnerar antalet former som skär den efterfrågade punkten."
 #: doc/classes/PhysicsIntersectShapeResult2D.xml
 #: doc/classes/PhysicsIntersectShapeResult3D.xml
 msgid "The maximum number of intersections this result object can store."
-msgstr ""
+msgstr "Det största antalet skärningar som resultatobjektet kan lagra."
 
 #: doc/classes/PhysicsIntersectPointResult3D.xml
 msgid ""
@@ -151431,11 +151508,16 @@ msgid ""
 "[b]Note:[/b] For optimal performance results, it is recommended to create "
 "this object in advance, store it, and reuse it for every subsequent query."
 msgstr ""
+"Den här klassen innehåller skärningsinformationen från [method "
+"PhysicsDirectSpaceState3D.intersect_point_into].\n"
+"Den lagrar upp till ett användardefinierat antal överlappande former.\n"
+"[b]Obs:[/b] För bästa prestanda rekommenderar vi att du skapar och sparar "
+"objektet i förväg och återanvänder det för varje efterföljande fråga."
 
 #: doc/classes/PhysicsIntersectRayResult2D.xml
 #: doc/classes/PhysicsIntersectRayResult3D.xml
 msgid "Stores the result of a ray intersection query."
-msgstr ""
+msgstr "Lagrar resultatet av en strålskärningsfråga."
 
 #: doc/classes/PhysicsIntersectRayResult2D.xml
 msgid ""
@@ -151448,6 +151530,13 @@ msgid ""
 "[b]Note:[/b] For optimal performance results, it is recommended to create "
 "this object in advance, store it, and reuse it for every subsequent query."
 msgstr ""
+"Det här objektet innehåller skärningsinformationen från [method "
+"PhysicsDirectSpaceState2D.intersect_ray_into].\n"
+"Efter anrop av [method PhysicsDirectSpaceState2D.intersect_ray_into] fylls "
+"objektets fält med träffinformationen om strålen skär en form. Om ingen "
+"skärning sker förblir värdena oförändrade från föregående tillstånd.\n"
+"[b]Obs:[/b] För bästa prestanda rekommenderar vi att du skapar och sparar "
+"objektet i förväg och återanvänder det för varje efterföljande fråga."
 
 #: doc/classes/PhysicsIntersectRayResult2D.xml
 msgid ""
@@ -151455,6 +151544,9 @@ msgid ""
 "[/code] if the ray starts inside the shape and [member "
 "PhysicsRayQueryParameters2D.hit_from_inside] is [code]true[/code]."
 msgstr ""
+"Objektets yt-normal vid skärningspunkten, eller [code]Vector2(0, 0)[/code] "
+"om strålen börjar inuti formen och [member "
+"PhysicsRayQueryParameters2D.hit_from_inside] är [code]true[/code]."
 
 #: doc/classes/PhysicsIntersectRayResult3D.xml
 msgid ""
@@ -151467,6 +151559,13 @@ msgid ""
 "[b]Note:[/b] For optimal performance results, it is recommended to create "
 "this object in advance, store it, and reuse it for every subsequent query."
 msgstr ""
+"Det här objektet innehåller skärningsinformationen från [method "
+"PhysicsDirectSpaceState3D.intersect_ray_into].\n"
+"Efter anrop av [method PhysicsDirectSpaceState3D.intersect_ray_into] fylls "
+"objektets fält med träffinformationen om strålen skär en form. Om ingen "
+"skärning sker förblir värdena oförändrade från föregående tillstånd.\n"
+"[b]Obs:[/b] För bästa prestanda rekommenderar vi att du skapar och sparar "
+"objektet i förväg och återanvänder det för varje efterföljande fråga."
 
 #: doc/classes/PhysicsIntersectRayResult3D.xml
 msgid ""
@@ -151474,6 +151573,9 @@ msgid ""
 "[b]Note:[/b] Returns a valid number only if the intersected shape is a "
 "[ConcavePolygonShape3D]. Otherwise, [code]-1[/code] is returned."
 msgstr ""
+"Ytans index vid skärningspunkten.\n"
+"[b]Obs:[/b] Ett giltigt värde returneras endast om den skurna formen är en "
+"[ConcavePolygonShape3D]. Annars returneras [code]-1[/code]."
 
 #: doc/classes/PhysicsIntersectRayResult3D.xml
 msgid ""
@@ -151481,6 +151583,9 @@ msgid ""
 "0, 0)[/code] if the ray starts inside the shape and [member "
 "PhysicsRayQueryParameters3D.hit_from_inside] is [code]true[/code]."
 msgstr ""
+"Objektets yt-normal vid skärningspunkten, eller [code]Vector3(0, 0, 0)[/"
+"code] om strålen börjar inuti formen och [member "
+"PhysicsRayQueryParameters3D.hit_from_inside] är [code]true[/code]."
 
 #: doc/classes/PhysicsIntersectShapeResult2D.xml
 #: doc/classes/PhysicsIntersectShapeResult3D.xml
@@ -151495,6 +151600,11 @@ msgid ""
 "[b]Note:[/b] For optimal performance results, it is recommended to create "
 "this object in advance, store it, and reuse it for every subsequent query."
 msgstr ""
+"Den här klassen innehåller skärningsinformationen från [method "
+"PhysicsDirectSpaceState2D.intersect_shape_into].\n"
+"Den lagrar upp till ett användardefinierat antal överlappande former.\n"
+"[b]Obs:[/b] För bästa prestanda rekommenderar vi att du skapar och sparar "
+"objektet i förväg och återanvänder det för varje efterföljande fråga."
 
 #: doc/classes/PhysicsIntersectShapeResult2D.xml
 #: doc/classes/PhysicsIntersectShapeResult3D.xml
@@ -151509,18 +151619,27 @@ msgid ""
 "[b]Note:[/b] For optimal performance results, it is recommended to create "
 "this object in advance, store it, and reuse it for every subsequent query."
 msgstr ""
+"Den här klassen innehåller skärningsinformationen från [method "
+"PhysicsDirectSpaceState3D.intersect_shape_into].\n"
+"Den lagrar upp till ett användardefinierat antal överlappande former.\n"
+"[b]Obs:[/b] För bästa prestanda rekommenderar vi att du skapar och sparar "
+"objektet i förväg och återanvänder det för varje efterföljande fråga."
 
 #: doc/classes/PhysicsMaterial.xml
 msgid ""
 "Holds physics-related properties of a surface, namely its roughness and "
 "bounciness."
 msgstr ""
+"Innehåller fysikrelaterade egenskaper för en yta, nämligen strävhet och "
+"studs."
 
 #: doc/classes/PhysicsMaterial.xml
 msgid ""
 "Holds physics-related properties of a surface, namely its roughness and "
 "bounciness. This class is used to apply these properties to a physics body."
 msgstr ""
+"Innehåller fysikrelaterade egenskaper för en yta, nämligen strävhet och "
+"studs."
 
 #: doc/classes/PhysicsMaterial.xml
 msgid ""
@@ -151541,6 +151660,14 @@ msgid ""
 "applicable), its linear damp to [code]0.0[/code], its angular damp mode to "
 "[b]Replace[/b] (if applicable), and its angular damp to [code]0.0[/code]."
 msgstr ""
+"Kroppens studs. Värdet går från [code]0[/code] (ingen studs) till [code]1[/"
+"code] (maximal studs).\n"
+"[b]Obs:[/b] Även om [member bounce] är [code]1.0[/code] går viss energi "
+"förlorad över tid på grund av linjär och vinklad dämpning. Om en fysikkropp "
+"ska bevara all energi ställer du in [member bounce] på [code]1.0[/code], "
+"kroppens linjära dämpningsläge på [b]Ersätt[/b] (om tillämpligt), linjär "
+"dämpning på [code]0.0[/code], vinkeldämpningsläget på [b]Ersätt[/b] (om "
+"tillämpligt) och vinkeldämpningen på [code]0.0[/code]."
 
 #: doc/classes/PhysicsMaterial.xml
 msgid ""
@@ -151568,6 +151695,8 @@ msgstr ""
 msgid ""
 "Provides parameters for [method PhysicsDirectSpaceState2D.intersect_point]."
 msgstr ""
+"Tillhandahåller parametrar för [method "
+"PhysicsDirectSpaceState2D.intersect_point]."
 
 #: doc/classes/PhysicsPointQueryParameters2D.xml
 msgid ""
@@ -151577,6 +151706,11 @@ msgid ""
 "[b]Note:[/b] For optimal performance results, it is recommended to create "
 "this object in advance, store it, and reuse it for every subsequent query."
 msgstr ""
+"Konfigurera parametrarna för [method "
+"PhysicsDirectSpaceState2D.intersect_point] genom att ändra egenskaperna för "
+"objektet, till exempel punktens position.\n"
+"[b]Obs:[/b] För bästa prestanda rekommenderar vi att du skapar och sparar "
+"objektet i förväg och återanvänder det för varje efterföljande fråga."
 
 #: doc/classes/PhysicsPointQueryParameters2D.xml
 msgid ""
@@ -151631,6 +151765,12 @@ msgid ""
 "update the original property value. To update the value you need to modify "
 "the returned array, and then assign it to the property again."
 msgstr ""
+"Lista över objektens [RID] som undantas från kollisioner. Använd [method "
+"CollisionObject2D.get_rid] för att hämta [RID] för en nod som är härledd "
+"från [CollisionObject2D].\n"
+"[b]Obs:[/b] Den returnerade arrayen är en kopia. Ändringar i den påverkar "
+"inte den ursprungliga egenskapen. Om du vill uppdatera värdet ändrar du den "
+"returnerade arrayen och tilldelar den sedan egenskapen igen."
 
 #: doc/classes/PhysicsPointQueryParameters2D.xml
 #: doc/classes/PhysicsPointQueryParameters3D.xml
@@ -151641,6 +151781,8 @@ msgstr "Positionen som efterfrågas, i globala koordinater."
 msgid ""
 "Provides parameters for [method PhysicsDirectSpaceState3D.intersect_point]."
 msgstr ""
+"Tillhandahåller parametrar för [method "
+"PhysicsDirectSpaceState3D.intersect_point]."
 
 #: doc/classes/PhysicsPointQueryParameters3D.xml
 msgid ""
@@ -151650,6 +151792,11 @@ msgid ""
 "[b]Note:[/b] For optimal performance results, it is recommended to create "
 "this object in advance, store it, and reuse it for every subsequent query."
 msgstr ""
+"Konfigurera parametrarna för [method "
+"PhysicsDirectSpaceState3D.intersect_point] genom att ändra egenskaperna för "
+"objektet, till exempel punktens position.\n"
+"[b]Obs:[/b] För bästa prestanda rekommenderar vi att du skapar och sparar "
+"objektet i förväg och återanvänder det för varje efterföljande fråga."
 
 #: doc/classes/PhysicsPointQueryParameters3D.xml
 #: doc/classes/PhysicsRayQueryParameters3D.xml
@@ -151675,11 +151822,19 @@ msgid ""
 "update the original property value. To update the value you need to modify "
 "the returned array, and then assign it to the property again."
 msgstr ""
+"Lista över objektens [RID] som undantas från kollisioner. Använd [method "
+"CollisionObject3D.get_rid] för att hämta [RID] för en nod som är härledd "
+"från [CollisionObject3D].\n"
+"[b]Obs:[/b] Den returnerade arrayen är en kopia. Ändringar i den påverkar "
+"inte den ursprungliga egenskapen. Om du vill uppdatera värdet ändrar du den "
+"returnerade arrayen och tilldelar den sedan egenskapen igen."
 
 #: doc/classes/PhysicsRayQueryParameters2D.xml
 msgid ""
 "Provides parameters for [method PhysicsDirectSpaceState2D.intersect_ray]."
 msgstr ""
+"Tillhandahåller parametrar för [method "
+"PhysicsDirectSpaceState2D.intersect_ray]."
 
 #: doc/classes/PhysicsRayQueryParameters2D.xml
 msgid ""
@@ -151689,6 +151844,11 @@ msgid ""
 "[b]Note:[/b] For optimal performance results, it is recommended to create "
 "this object in advance, store it, and reuse it for every subsequent query."
 msgstr ""
+"Konfigurera parametrarna för [method "
+"PhysicsDirectSpaceState2D.intersect_ray] genom att ändra egenskaperna för "
+"objektet, till exempel strålens position.\n"
+"[b]Obs:[/b] För bästa prestanda rekommenderar vi att du skapar och sparar "
+"objektet i förväg och återanvänder det för varje efterföljande fråga."
 
 #: doc/classes/PhysicsRayQueryParameters2D.xml
 msgid ""
@@ -151733,6 +151893,8 @@ msgstr "Strålens slutpunkt, i globala koordinater."
 msgid ""
 "Provides parameters for [method PhysicsDirectSpaceState3D.intersect_ray]."
 msgstr ""
+"Tillhandahåller parametrar för [method "
+"PhysicsDirectSpaceState3D.intersect_ray]."
 
 #: doc/classes/PhysicsRayQueryParameters3D.xml
 msgid ""
@@ -151742,6 +151904,11 @@ msgid ""
 "[b]Note:[/b] For optimal performance results, it is recommended to create "
 "this object in advance, store it, and reuse it for every subsequent query."
 msgstr ""
+"Konfigurera parametrarna för [method "
+"PhysicsDirectSpaceState3D.intersect_ray] genom att ändra egenskaperna för "
+"objektet, till exempel strålens position.\n"
+"[b]Obs:[/b] För bästa prestanda rekommenderar vi att du skapar och sparar "
+"objektet i förväg och återanvänder det för varje efterföljande fråga."
 
 #: doc/classes/PhysicsRayQueryParameters3D.xml
 msgid ""
@@ -151782,7 +151949,7 @@ msgstr ""
 
 #: doc/classes/PhysicsServer2D.xml
 msgid "A server interface for low-level 2D physics access."
-msgstr ""
+msgstr "Servergränssnitt för lågnivååtkomst till 2D-fysik."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -151821,6 +151988,37 @@ msgid ""
 "respective area object in the physics server. The raycast node queries the "
 "direct state of the relevant space in the physics server."
 msgstr ""
+"PhysicsServer2D ansvarar för all 2D-fysik. Servern kan skapa och hantera "
+"alla fysikobjekt direkt:\n"
+"- Ett [i]utrymme[/i] är en fristående värld för en fysiksimulering. Det "
+"innehåller kroppar, områden och leder. Du kan fråga efter kollisioner och "
+"skärningar och ändra flera simuleringsparametrar.\n"
+"- En [i]form[/i] är en geometrisk figur, till exempel en cirkel, rektangel, "
+"kapsel eller polygon. Den kan användas för kollisionsdetektering genom att "
+"läggas till en kropp eller ett område, eventuellt med en extra "
+"transformering i förhållande till objektets origo. Kroppar och områden kan "
+"innehålla flera transformerade former, och samma form kan läggas till flera "
+"gånger med olika lokala transformeringar.\n"
+"- En [i]kropp[/i] är ett fysiskt objekt i statiskt, kinematiskt eller stelt "
+"läge. Dess tillstånd, till exempel position och hastighet, kan hämtas och "
+"uppdateras. Du kan ange ett återanrop för kraftintegrering och anpassa "
+"kroppens fysik.\n"
+"- Ett [i]område[/i] är en region i rymden som kan upptäcka kroppar och "
+"områden som går in i eller ut ur den. Återanrop kan rapportera när kroppars "
+"eller områdens former går in eller ut. Du kan åsidosätta gravitation och "
+"dämpning inom området genom att ställa in områdesparametrar.\n"
+"- En [i]led[/i] är en begränsning mellan två kroppar eller mellan en kropp "
+"och en punkt. Du kan justera parametrar som ledens bias och fjäderledens "
+"vilolängd.\n"
+"Fysikobjekt i [PhysicsServer2D] kan skapas och hanteras fristående; de "
+"behöver inte vara kopplade till noder i scenträdet.\n"
+"[b]Obs:[/b] Alla 2D-fysiknoder använder fysikservern internt. När en "
+"fysiknod läggs till i scenträdet skapas motsvarande fysikobjekt i servern. "
+"En stel kropp registrerar ett återanrop som uppdaterar nodens transformering "
+"från motsvarande kroppsobjekt vid varje fysikuppdatering. En områdesnod "
+"registrerar ett återanrop som rapporterar överlappningar med motsvarande "
+"områdesobjekt. Strålskjutningsnoden frågar efter direkt tillstånd för det "
+"aktuella utrymmet i fysikservern."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -151872,6 +152070,13 @@ msgid ""
 "add the area to a space. If you want the area to be detectable use [method "
 "area_set_monitorable]."
 msgstr ""
+"Skapar ett 2D-områdeobjekt i fysikservern och returnerar dess identifierande "
+"[RID]. Standardinställningarna anger kollisionslager och kollisionsmask till "
+"[code]1[/code] och [code]monitorable[/code] till [code]false[/code].\n"
+"Använd [method area_add_shape] för att lägga till former, [method "
+"area_set_transform] för att ange transformeringen och [method "
+"area_set_space] för att lägga till området i ett utrymme. Om området ska "
+"kunna upptäckas använder du [method area_set_monitorable]."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -151933,6 +152138,8 @@ msgid ""
 "Returns the [RID] of the space assigned to the area. Returns an empty [RID] "
 "if no space is assigned."
 msgstr ""
+"Returnerar [RID] för utrymmet som tilldelats området. Returnerar en tom "
+"[RID] om inget utrymme har tilldelats."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid "Returns the transform matrix of the area."
@@ -152271,6 +152478,12 @@ msgid ""
 "to set its transform, and use [method body_set_space] to add the body to a "
 "space."
 msgstr ""
+"Skapar ett 2D-kroppsobjekt i fysikservern och returnerar dess identifierande "
+"[RID]. Standardinställningarna anger kollisionslager och kollisionsmask till "
+"[code]1[/code] och kroppsläge till [constant BODY_MODE_RIGID].\n"
+"Använd [method body_add_shape] för att lägga till former, [method "
+"body_set_state] för att ange transformeringen och [method body_set_space] "
+"för att lägga till kroppen i ett utrymme."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -152380,6 +152593,8 @@ msgid ""
 "Returns the [RID] of the space assigned to the body. Returns an empty [RID] "
 "if no space is assigned."
 msgstr ""
+"Returnerar [RID] för utrymmet som tilldelats kroppen. Returnerar en tom "
+"[RID] om inget utrymme har tilldelats."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid "Returns the value of the given state of the body."
@@ -152390,6 +152605,8 @@ msgid ""
 "Returns [code]true[/code] if the body is omitting the standard force "
 "integration. See [method body_set_omit_force_integration]."
 msgstr ""
+"Returnerar [code]true[/code] om kroppen utelämnar den vanliga "
+"kraftintegreringen. Se [method body_set_omit_force_integration]."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -152482,6 +152699,10 @@ msgid ""
 "collide in between physics updates, instead of moving it and correcting its "
 "movement if it collided."
 msgstr ""
+"Ställer in läget för kontinuerlig kollisionsdetektering.\n"
+"Kontinuerlig kollisionsdetektering försöker förutsäga var en kropp i rörelse "
+"kommer att kollidera mellan fysikuppdateringar, i stället för att först "
+"flytta kroppen och sedan korrigera rörelsen efter en kollision."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -152501,6 +152722,21 @@ msgid ""
 "If [param userdata] is [code]null[/code], then [param callable] must take "
 "only the [code]state[/code] parameter."
 msgstr ""
+"Anger kroppens anpassade återanropsfunktion för kraftintegrering till [param "
+"callable]. Ange en tom [Callable] ([code skip-lint]Callable()[/code]) för "
+"att rensa återanropet.\n"
+"Funktionen [param callable] anropas vid varje fysiksteg före den vanliga "
+"kraftintegreringen (se [method body_set_omit_force_integration]). Den kan "
+"till exempel användas för att uppdatera kroppens linjära hastighet och "
+"vinkelhastighet utifrån kontakt med andra kroppar.\n"
+"Om [param userdata] inte är [code]null[/code] måste [param callable] ta "
+"följande två parametrar:\n"
+"1. [code]state[/code]: en [PhysicsDirectBodyState2D] som används för att "
+"hämta och ändra kroppens tillstånd,\n"
+"2. [code skip-lint]userdata[/code]: en [Variant] vars värde är [param "
+"userdata] som skickades till metoden.\n"
+"Om [param userdata] är [code]null[/code] ska [param callable] endast ta "
+"parametern [code]state[/code]."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
@@ -152514,7 +152750,7 @@ msgstr ""
 
 #: doc/classes/PhysicsServer2D.xml
 msgid "Sets the body's mode."
-msgstr ""
+msgstr "Ställer in kroppens läge."
 
 #: doc/classes/PhysicsServer2D.xml
 msgid ""
