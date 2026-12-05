@@ -4,7 +4,7 @@
 - **Senaste POT:** hämtad 2026-12-04; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-05 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 2 000/4 927 poster granskade; 2 927 återstår. 62 tidigare källidentiska mål lokaliserades och 85 befintliga svenska texter rättades (147 unika PO-ändringar).
+- **Radgranskning:** 2 080/4 927 poster granskade; 2 847 återstår. 62 tidigare källidentiska mål lokaliserades och 87 befintliga svenska texter rättades (149 unika PO-ändringar).
 - **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-05.tsv), [TM-träffar](tm-match-batch-001-080.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
@@ -198,5 +198,12 @@ Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd (4 927 nyck
 ## Granskad batch 1921–2000
 
 80 ortnamn i Indonesien, Iran och Irland granskades mot aktuell POT, källkommentarer, upstream `Locations.xml` och manuellt kontrollerade GNOME-TM-träffar. En översättning korrigerades: `Bandar 'Abbas` → `Bandar-e Abbas`, enligt den svenska translittereringen i EU-rådets [Utländska namn på svenska](https://www.consilium.europa.eu/media/37178/utl%C3%A4ndska-namn-p%C3%A5-svenska.pdf#page=120). TM hade en gammal alternativform; den avvisades. Övriga namnformer behölls.
+
+Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd (4 927 nycklar); `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Egen kontroll gav 0 avvikelser i nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade enbart ortnamn och namnleder; nya flaggningar dokumenteras i [undantagslistan](hunspell-undantag.md). GNOME-TM-matchningarna granskades manuellt. `msgfmt --check` körs först när alla 4 927 poster granskats. Ingen uppladdning till Damned Lies har gjorts.
+
+
+## Granskad batch 2001–2080
+
+80 ortnamn på Irland, Isle of Man, i Israel och i Italien granskades mot aktuell POT, källkommentarer, upstream `Locations.xml` och manuellt kontrollerade GNOME-TM-träffar. Två befintliga översättningar korrigerades: `Forli` → `Forlì` för att återställa italiensk stavning och `Genoa` → `Genua`, etablerad svensk namnform enligt EU-rådets [Utländska namn på svenska](https://www.consilium.europa.eu/media/37178/utl%C3%A4ndska-namn-p%C3%A5-svenska.pdf#page=94). Källkommentaren anger `Genova` som italienskt lokalnamn; svensk exonym valdes. TM föreslog de gamla formerna och de avvisades. Övriga namnformer behölls.
 
 Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd (4 927 nycklar); `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Egen kontroll gav 0 avvikelser i nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade enbart ortnamn och namnleder; nya flaggningar dokumenteras i [undantagslistan](hunspell-undantag.md). GNOME-TM-matchningarna granskades manuellt. `msgfmt --check` körs först när alla 4 927 poster granskats. Ingen uppladdning till Damned Lies har gjorts.
