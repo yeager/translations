@@ -1576,3 +1576,4 @@ Batch 291: uploaded 21 reviewed script editor markers, syntax colors, text place
 Batch 292: uploaded 21 reviewed Version Control username, inspector numeric controls and syntax highlighter APIs; markup preserved; full-file download verified (16,499 translated, 8,196 empty, 2 fuzzy; 24,695 entries).
 Batch 293: uploaded 19 reviewed editor notifications, undo history and Version Control methods; code sample and API markup preserved; full-file download verified (16,518 translated, 8,177 empty, 2 fuzzy; 24,695 entries).
 Batch 294: uploaded 11 reviewed Version Control credentials, staging and diff helper descriptions; API markup preserved; full-file download verified (16,529 translated, 8,166 empty, 2 fuzzy; 24,695 entries).
+Batch 295: uploaded 11 reviewed ENet host, peer and packet descriptions; markup preserved; full-file download verified (16,540 translated, 8,155 empty, 2 fuzzy; 24,695 entries).

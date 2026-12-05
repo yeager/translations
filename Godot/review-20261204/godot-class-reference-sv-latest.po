@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 03:15+0200\n"
+"POT-Creation-Date: 2026-12-05 03:18+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -88501,6 +88501,10 @@ msgid ""
 "over the specified [param channel]. See [ENetPacketPeer] [code]FLAG_*[/code] "
 "constants for available packet flags."
 msgstr ""
+"Lägger paketet [param packet] i kön för utskick till alla motparter som är "
+"kopplade till värden via den angivna kanalen [param channel]. Se "
+"konstanterna [code]FLAG_*[/code] i [ENetPacketPeer] för tillgängliga "
+"paketflaggor."
 
 #: modules/enet/doc_classes/ENetConnection.xml
 #, bbcode-text
@@ -88542,6 +88546,12 @@ msgid ""
 "[b]Note:[/b] You must call either [method create_host] or [method "
 "create_host_bound] on both ends before calling this method."
 msgstr ""
+"Startar en anslutning till den externa adressen [param address] via porten "
+"[param port] och tilldelar de begärda kanalerna [param channels]. Du kan "
+"skicka med valfria data [param data] i anslutningen som ett 32-bitars "
+"heltal.\n"
+"[b]Obs:[/b] Du måste anropa antingen [method create_host] eller [method "
+"create_host_bound] i båda ändar innan du anropar den här metoden."
 
 #: modules/enet/doc_classes/ENetConnection.xml
 #, bbcode-text
@@ -88556,6 +88566,15 @@ msgid ""
 "[b]Note:[/b] It is necessary to create a host in both client and server in "
 "order to establish a connection."
 msgstr ""
+"Skapar en ENetHost som tillåter upp till [param max_peers] anslutna "
+"motparter, med upp till [param max_channels] kanaler vardera. Du kan även "
+"begränsa bandbredden med [param in_bandwidth] och [param out_bandwidth] (om "
+"värdena är större än noll).\n"
+"Metoden binder en slumpmässig, tillgänglig dynamisk UDP-port på värddatorn "
+"till den [i]ospecificerade[/i] adressen. Använd [method create_host_bound] "
+"för att ange adress och port.\n"
+"[b]Obs:[/b] En värd måste skapas både för klienten och servern för att "
+"upprätta en anslutning."
 
 #: modules/enet/doc_classes/ENetConnection.xml
 #, bbcode-text
@@ -88568,6 +88587,13 @@ msgid ""
 "[b]Note:[/b] It is necessary to create a host in both client and server in "
 "order to establish a connection."
 msgstr ""
+"Skapar en ENetHost som binds till adressen [param bind_address] och porten "
+"[param bind_port]. Den tillåter upp till [param max_peers] anslutna "
+"motparter, med upp till [param max_channels] kanaler vardera. Du kan även "
+"begränsa bandbredden med [param in_bandwidth] och [param out_bandwidth] (om "
+"värdena är större än noll).\n"
+"[b]Obs:[/b] En värd måste skapas både för klienten och servern för att "
+"upprätta en anslutning."
 
 #: modules/enet/doc_classes/ENetConnection.xml
 #, bbcode-text
@@ -88631,7 +88657,7 @@ msgstr ""
 #: modules/enet/doc_classes/ENetConnection.xml
 #, bbcode-text
 msgid "Returns and resets host statistics."
-msgstr ""
+msgstr "Returnerar värdstatistiken och nollställer den."
 
 #: modules/enet/doc_classes/ENetConnection.xml
 #, bbcode-text
@@ -88780,6 +88806,9 @@ msgid ""
 "received. The received packet will be queued to the associated "
 "[ENetPacketPeer]."
 msgstr ""
+"Ett paket har tagits emot från en motpart. Arrayen innehåller motparten som "
+"skickade paketet och kanalnumret som det togs emot på. Det mottagna paketet "
+"läggs i kön hos den tillhörande [ENetPacketPeer]."
 
 #: modules/enet/doc_classes/ENetConnection.xml
 #, bbcode-text
@@ -88848,6 +88877,10 @@ msgid ""
 "[b]Note:[/b] The [param host] must have exactly one peer in the [constant "
 "ENetPacketPeer.STATE_CONNECTED] state."
 msgstr ""
+"Lägger till en fjärrmotpart med identifieraren [param peer_id], ansluten "
+"till värden [param host].\n"
+"[b]Obs:[/b] [param host] måste ha exakt en motpart i tillståndet [constant "
+"ENetPacketPeer.STATE_CONNECTED]."
 
 #: modules/enet/doc_classes/ENetMultiplayerPeer.xml
 #, bbcode-text
@@ -88909,6 +88942,8 @@ msgstr ""
 #, bbcode-text
 msgid "Returns the [ENetPacketPeer] associated to the given [param id]."
 msgstr ""
+"Returnerar [ENetPacketPeer] som hör till den angivna identifieraren [param "
+"id]."
 
 #: modules/enet/doc_classes/ENetMultiplayerPeer.xml
 #, bbcode-text
@@ -88966,6 +89001,9 @@ msgid ""
 "[code]FLAG_*[/code] constants for available packet flags. Note that not all "
 "flags are replicated from the sending peer to the receiving peer."
 msgstr ""
+"Returnerar ENet-flaggorna för nästa paket i mottagningskön. Se konstanterna "
+"[code]FLAG_*[/code] för tillgängliga paketflaggor. Observera att inte alla "
+"flaggor kopieras från den sändande motparten till den mottagande."
 
 #: modules/enet/doc_classes/ENetPacketPeer.xml
 #, bbcode-text
@@ -89070,6 +89108,9 @@ msgid ""
 "Queues a [param packet] to be sent over the specified [param channel]. See "
 "[code]FLAG_*[/code] constants for available packet flags."
 msgstr ""
+"Lägger paketet [param packet] i kön för utskick via den angivna kanalen "
+"[param channel]. Se konstanterna [code]FLAG_*[/code] för tillgängliga "
+"paketflaggor."
 
 #: modules/enet/doc_classes/ENetPacketPeer.xml
 #, bbcode-text
@@ -89149,6 +89190,8 @@ msgid ""
 "The peer is expected to disconnect after it has no more outgoing packets to "
 "send."
 msgstr ""
+"Motparten förväntas koppla från när den inte har fler utgående paket att "
+"skicka."
 
 #: modules/enet/doc_classes/ENetPacketPeer.xml
 #, bbcode-text
