@@ -117,3 +117,6 @@ Batch 2801–2880 (sv_SE) gav 67 unika flaggningar. Samtliga är geografiska ege
 
 
 Batch 2881–2960 (sv_SE) gav 47 unika flaggningar. Samtliga är geografiska egennamn eller namnleder från ortnamn i Spanien, Sri Lanka, Sudan, Surinam, Svalbard och Jan Mayen, Eswatini och Sverige. De korrigerade formerna Girona, Mahón, Morón och Málaga är namn som Hunspell inte känner igen. Inga vanliga svenska stavfel hittades.
+
+
+Batch 2961–3040 (sv_SE) gav 48 unika flaggningar. Samtliga är geografiska egennamn eller namnleder från ortnamn i Sverige, Schweiz, Syrien, Taiwan, Tadzjikistan, Tanzania, Thailand, Togo och Tonga. Den korrigerade formen Dusjanbe flaggas som ortnamn. Inga vanliga svenska stavfel hittades.

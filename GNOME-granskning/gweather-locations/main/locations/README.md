@@ -4,7 +4,7 @@
 - **Senaste POT:** hämtad 2026-12-04; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-05 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 2 960/4 927 poster granskade; 1 967 återstår. 62 tidigare källidentiska mål lokaliserades och 126 befintliga svenska texter rättades (188 unika PO-ändringar).
+- **Radgranskning:** 3 040/4 927 poster granskade; 1 887 återstår. 62 tidigare källidentiska mål lokaliserades och 128 befintliga svenska texter rättades (190 unika PO-ändringar).
 - **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-05.tsv), [TM-träffar](tm-match-batch-001-080.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
@@ -284,3 +284,10 @@ Validering mot POT hämtad 2026-12-05: msgcmp --use-fuzzy godkänd; 4 927 nyckla
 80 ortnamn i Spanien, Sri Lanka, Sudan, Surinam, Svalbard och Jan Mayen, Eswatini och Sverige granskades mot aktuell POT och upstream Locations.xml. Fyra mål rättades: Gerona → Girona använder stadens officiella katalanska namn; Mahon → Mahón, Moron → Morón och Malaga → Málaga återställer accenter. 67 rader hade exakta TM-träffar; samtliga jämfördes manuellt.
 
 Validering mot POT hämtad 2026-12-05: msgcmp --use-fuzzy godkänd; 4 927 nycklar matchar. l10n-lint --language sv --reference senaste POT utan --gtk: 0 fel och 0 varningar. Strukturell kontroll: 0 avvikelser i PO/POT-nycklar, tomma/fuzzy värden och format. Hunspell-SV sv_SE flaggade 47 unika ord, samtliga ortnamn eller namnleder; se undantagslistan. Gitleaks skannade TMX-filen (96,7 MB) utan fynd. msgfmt --check skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
+
+
+## Granskad batch 2961–3040
+
+80 ortnamn i Sverige, Schweiz, Syrien, Taiwan, Tadzjikistan, Tanzania, Thailand, Togo och Tonga granskades mot aktuell POT och upstream Locations.xml. Två mål rättades: Dushanbe → Dusjanbe följer svensk translitterering enligt EU-rådets namnguide; Lome → Lomé återställer ortnamnets accent. Övriga namn behölls. Samtliga 80 hade exakta TM-träffar som jämfördes manuellt.
+
+Validering mot POT hämtad 2026-12-05: msgcmp --use-fuzzy godkänd; 4 927 nycklar matchar. l10n-lint --language sv --reference senaste POT utan --gtk: 0 fel och 0 varningar. Strukturell kontroll: 0 avvikelser i PO/POT-nycklar, tomma/fuzzy värden och format. Hunspell-SV sv_SE flaggade 48 unika ord, samtliga ortnamn eller namnleder; se undantagslistan. Gitleaks skannade TMX-filen (96,8 MB) utan fynd. msgfmt --check skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
