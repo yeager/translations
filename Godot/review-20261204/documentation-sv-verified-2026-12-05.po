@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 08:41+0000\n"
+"PO-Revision-Date: 2026-12-05 08:42+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -124337,10 +124337,12 @@ msgstr ""
 #: doc/classes/NavigationRegion2D.xml doc/classes/NavigationRegion3D.xml
 msgid "Returns the current navigation map [RID] used by this region."
 msgstr ""
+"Returnerar den aktuella navigeringskartan [RID] som används av det här "
+"området."
 
 #: doc/classes/NavigationRegion2D.xml doc/classes/NavigationRegion3D.xml
 msgid "Use [method get_rid] instead."
-msgstr ""
+msgstr "Använd i stället [method get_rid]."
 
 #: doc/classes/NavigationRegion2D.xml
 msgid "Returns the [RID] of this region on the [NavigationServer2D]."
@@ -124363,6 +124365,7 @@ msgid ""
 "Returns [code]true[/code] when the [NavigationPolygon] is being baked on a "
 "background thread."
 msgstr ""
+"Returnerar [code]true[/code] om [NavigationPolygon] bakas i en bakgrundstråd."
 
 #: doc/classes/NavigationRegion2D.xml
 msgid ""
@@ -124370,6 +124373,9 @@ msgid ""
 "region will automatically join the [World2D] default navigation map so this "
 "function is only required to override the default map."
 msgstr ""
+"Anger [RID] för navigeringskartan som området ska använda. Som standard "
+"ansluts området automatiskt till standardkartan för [World2D], så funktionen "
+"behövs bara för att åsidosätta standardkartan."
 
 #: doc/classes/NavigationRegion2D.xml
 msgid "Determines if the [NavigationRegion2D] is enabled or disabled."
@@ -124381,6 +124387,9 @@ msgid ""
 "navigation mesh, this property's value is added to the path distance used to "
 "determine the shortest path."
 msgstr ""
+"När vägberäkningen går in i områdets navigeringsnät från ett annat områdes "
+"navigeringsnät läggs egenskapens värde till vägens längd när den kortaste "
+"vägen beräknas."
 
 #: doc/classes/NavigationRegion2D.xml
 msgid ""
@@ -124402,6 +124411,9 @@ msgid ""
 "distances are multiplied with [member travel_cost] for determining the "
 "shortest path."
 msgstr ""
+"När vägberäkningen går genom områdets navigeringsnät multipliceras den "
+"tillryggalagda sträckan med värdet [member travel_cost] när den kortaste "
+"vägen beräknas."
 
 #: doc/classes/NavigationRegion2D.xml doc/classes/NavigationRegion3D.xml
 msgid ""
@@ -124409,21 +124421,28 @@ msgid ""
 "other navigation regions within proximity of the navigation map edge "
 "connection margin."
 msgstr ""
+"Om funktionen är aktiverad använder navigeringsområdet kantanslutningar för "
+"att ansluta till andra navigeringsområden inom navigeringskartans marginal "
+"för kantanslutning."
 
 #: doc/classes/NavigationRegion2D.xml
 msgid "Emitted when a navigation polygon bake operation is completed."
-msgstr ""
+msgstr "Avges när bakningen av en navigeringspolygon är klar."
 
 #: doc/classes/NavigationRegion2D.xml
 msgid ""
 "Emitted when the used navigation polygon is replaced or changes to the "
 "internals of the current navigation polygon are committed."
 msgstr ""
+"Avges när den använda navigeringspolygonen ersätts eller när ändringar i den "
+"aktuella navigeringspolygonens interna data verkställs."
 
 #: doc/classes/NavigationRegion3D.xml
 msgid ""
 "A traversable 3D region that [NavigationAgent3D]s can use for pathfinding."
 msgstr ""
+"Ett 3D-område som går att färdas genom och som agenter av typen "
+"[NavigationAgent3D] kan använda vid vägberäkning."
 
 #: doc/classes/NavigationRegion3D.xml
 msgid ""
@@ -124444,6 +124463,22 @@ msgid ""
 "changes to the underlying region [RID] in [NavigationServer3D], they will "
 "not be reflected in this node's properties."
 msgstr ""
+"Ett 3D-område som går att färdas genom och som bygger på en [NavigationMesh] "
+"som agenter av typen [NavigationAgent3D] kan använda vid vägberäkning.\n"
+"Två områden kan anslutas om de har liknande kanter. Du kan ange det minsta "
+"avståndet mellan två hörn som krävs för att ansluta två kanter med [method "
+"NavigationServer3D.map_set_edge_connection_margin].\n"
+"[b]Observera:[/b] Det räcker inte att två områdens navigeringsnät överlappar "
+"för att områdena ska anslutas. De måste ha liknande kanter.\n"
+"Kostnaden för vägberäkningen när en agent går in i området från ett annat "
+"kan styras med värdet [member enter_cost].\n"
+"[b]Observera:[/b] Värdet läggs inte till i vägkostnaden om startpositionen "
+"redan är inuti området.\n"
+"Kostnaden för vägberäkningen när en agent färdas genom området kan styras "
+"med multiplikatorn [member travel_cost].\n"
+"[b]Observera:[/b] Den här noden cachelagrar ändringar av sina egenskaper. Om "
+"du ändrar den underliggande regionens [RID] i [NavigationServer3D] "
+"återspeglas ändringarna därför inte i nodens egenskaper."
 
 #: doc/classes/NavigationRegion3D.xml
 msgid ""
@@ -124471,6 +124506,8 @@ msgid ""
 "Returns the axis-aligned bounding box for the region's transformed "
 "navigation mesh."
 msgstr ""
+"Returnerar den axeljusterade begränsningslådan för områdets transformerade "
+"navigeringsnät."
 
 #: doc/classes/NavigationRegion3D.xml
 msgid "Returns the [RID] of this region on the [NavigationServer3D]."
