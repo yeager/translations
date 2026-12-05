@@ -19,3 +19,4 @@
 - Verified exact entry-by-entry changes: 29,722 total, 20,576 translated, 9,146 empty, 0 fuzzy.
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization review passed. reStructuredText references, abbreviation markup, and inline code were checked. `svlang` rated the text 10/10; its remaining rare-word flags are Godot/product terms. Hunspell flags were reviewed as format names and technical terminology.
 - The `Max Rate` breadcrumb follows the exact Godot Editor TM translation `Maximal takt` and the corrected full documentation catalog was uploaded/read back again. All 20 translations still match exactly.
+- Applied project-term refinements before final readback: `Loop mode` follows the Swedish FOSS term bank (`Slinga-läge`), while `Max Rate` follows the exact Godot Editor TM (`Maximal takt`). The revised file was uploaded and verified again.
