@@ -2853,3 +2853,10 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 22,764 translated, 1,931 empty, 2 fuzzy.
 - `msgfmt --check` passes and isolated-batch `l10n-lint` reports 0 errors; warnings are translated URL-label and markup heuristics. Code examples and tags verified; no triple-identical Swedish letters found. svlang and Hunspell signals reviewed as markup and 3D-engine vocabulary.
+
+### Batch 585 — 2026-12-05
+- Added 20 reviewed Class Reference translations about SurfaceTool geometry and SyntaxHighlighter, SystemFont, and TabBar behavior.
+- Applied the Godot glossary preference for `vertex` as `hörnpunkt` in Swedish explanatory prose; retained API names.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,784 translated, 1,911 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. SyntaxHighlighter code samples and markup verified; no triple-identical Swedish letters found. svlang and Hunspell signals are API terms and identifiers reviewed in context.
