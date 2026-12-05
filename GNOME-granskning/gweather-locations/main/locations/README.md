@@ -4,7 +4,7 @@
 - **Senaste POT:** hämtad 2026-12-04; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-05 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 2 800/4 927 poster granskade; 2 127 återstår. 62 tidigare källidentiska mål lokaliserades och 118 befintliga svenska texter rättades (180 unika PO-ändringar).
+- **Radgranskning:** 2 880/4 927 poster granskade; 2 047 återstår. 62 tidigare källidentiska mål lokaliserades och 122 befintliga svenska texter rättades (184 unika PO-ändringar).
 - **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-05.tsv), [TM-träffar](tm-match-batch-001-080.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
@@ -270,3 +270,10 @@ Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 nyck
 80 ryska och saudiska ortnamn samt namn på öar och städer i Karibien granskades mot aktuell POT och upstream Locations.xml. Nio mål rättades: Mirnyy → Mirnyj, Udachnyy → Udatjnyj och Voronezh → Voronezj följer svensk translitterering; Ad Dammam → Dammam, At Ta'if → Al-Taif, Dhahran → Zahran, Ha'il → Hail, Jiddah → Jidda och Mecca → Mekka följer EU-rådets [Utländska namn på svenska](https://www.consilium.europa.eu/media/37178/utl%C3%A4ndska-namn-p%C3%A5-svenska.pdf). 74 rader hade exakta TM-träffar; samtliga jämfördes manuellt och inga godkändes automatiskt.
 
 Validering mot POT hämtad 2026-12-05: msgcmp --use-fuzzy godkänd; 4 927 nycklar matchar. l10n-lint --language sv --reference senaste POT utan --gtk: 0 fel och 0 varningar. Strukturell kontroll: 0 avvikelser i PO/POT-nycklar, tomma/fuzzy värden och format. Hunspell-SV sv_SE flaggade 61 unika ord, samtliga ortnamn eller namnleder; se [undantagslistan](hunspell-undantag.md). Gitleaks skannade TMX-filen (96,7 MB) utan fynd. msgfmt --check skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
+
+
+## Granskad batch 2801–2880
+
+80 ortnamn i Saudiarabien, Senegal, Serbien, Seychellerna, Sierra Leone, Singapore, Slovakien, Slovenien, Salomonöarna, Sydafrika, Sydkorea och Spanien granskades mot aktuell POT och upstream Locations.xml. Fyra mål rättades: Yanbu' al Bahr → Yanbu enligt svensk namnguide; Port Elizabeth → Gqeberha efter Sydafrikas officiella namnbyte; Almeria → Almería återställer accenten; Fuenterrabía → Hondarribia använder kommunens officiella baskiska namn. 76 rader hade exakta TM-träffar; samtliga jämfördes manuellt.
+
+Validering mot POT hämtad 2026-12-05: msgcmp --use-fuzzy godkänd; 4 927 nycklar matchar. l10n-lint --language sv --reference senaste POT utan --gtk: 0 fel och 0 varningar. Strukturell kontroll: 0 avvikelser i PO/POT-nycklar, tomma/fuzzy värden och format. Hunspell-SV sv_SE flaggade 67 unika ord, samtliga ortnamn eller namnleder; se undantagslistan. Gitleaks skannade TMX-filen (96,7 MB) utan fynd. msgfmt --check skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.

@@ -111,3 +111,6 @@ Batch 2641–2720 (`sv_SE`) gav 72 unika flaggningar. Samtliga är geografiska e
 
 
 Batch 2721–2800 (sv_SE) gav 61 unika flaggningar. Samtliga är geografiska egennamn eller namnleder från ortnamn i Ryssland, Saudiarabien och Karibien. Flaggade korrigerade former inkluderar Mirnyj, Udatjnyj, Voronezj, Dammam, Al-Taif, Zahran, Hail, Jidda och Mekka. Inga vanliga svenska stavfel hittades.
+
+
+Batch 2801–2880 (sv_SE) gav 67 unika flaggningar. Samtliga är geografiska egennamn eller namnleder från ortnamn i Saudiarabien, Senegal, Serbien, Seychellerna, Sierra Leone, Singapore, Slovakien, Slovenien, Salomonöarna, Sydafrika, Sydkorea och Spanien. Bland de korrigerade namnen flaggas Gqeberha, Almería och Hondarribia. Inga vanliga svenska stavfel hittades.
