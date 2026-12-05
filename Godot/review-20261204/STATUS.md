@@ -2878,3 +2878,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 22,844 translated, 1,851 empty, 2 fuzzy.
 - `msgfmt --check` passes and isolated-batch `l10n-lint` reports 0 errors; a false-friend heuristic refers to source wording but Swedish target uses “valda”. Markup verified; no triple-identical Swedish letters found. svlang and Hunspell signals reviewed as markup and compounds.
+
+### Batch 589 — 2026-12-05
+- Added 20 reviewed Class Reference translations about text editing, multicaret editing, and text-position helpers.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,864 translated, 1,831 empty, 2 fuzzy.
+- `msgfmt --check` passes and isolated-batch `l10n-lint` reports 0 errors; a URL-label warning is heuristic because the linked Input Method label is translated. Markup and code examples verified; no triple-identical Swedish letters found. svlang and Hunspell signals reviewed as API terms, code and abbreviations.
