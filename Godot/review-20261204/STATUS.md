@@ -1916,3 +1916,9 @@ Validation: l10n-lint 0 errors/warnings (one informational start-boundary note f
 Translated 12 LinkButton theme, Logger callbacks, log message types, and LookAtModifier3D entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,134 translated, 6,559 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 errors/warnings (one informational start-boundary note for a translated class link); svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 418 — 2026-12-05
+
+Translated 12 LookAtModifier3D descriptions for targeting, interpolation, angle limits, bone selection, and forward-axis origin. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,146 translated, 6,547 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.

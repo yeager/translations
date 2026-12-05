@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 07:13+0000\n"
+"PO-Revision-Date: 2026-12-05 07:15+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -115133,6 +115133,13 @@ msgid ""
 "to the parent bone must be put above the [LookAtModifier3D] assigned to the "
 "child bone in the list in order for the child bone results to be correct."
 msgstr ""
+"Den här [SkeletonModifier3D] roterar ett ben så att det riktas mot ett mål. "
+"Det är användbart när du vill vrida en karaktärs huvud mot spelaren, rikta "
+"ett torn mot ett mål eller snabbt och enkelt rotera ett ben mot något "
+"annat.\n"
+"Om flera [LookAtModifier3D] används måste modifieraren för förälderns ben "
+"stå före modifieraren för barnets ben i listan, så att resultatet för "
+"barnets ben blir korrekt."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid "Returns the remaining seconds of the time-based interpolation."
@@ -115146,6 +115153,11 @@ msgid ""
 "This is useful to determine whether a [LookAtModifier3D] can be removed "
 "safely."
 msgstr ""
+"Returnerar [code]true[/code] om tidsbaserad interpolering pågår. Om värdet "
+"är [code]false[/code] motsvarar det att [method get_interpolation_remaining] "
+"returnerar [code]0.0[/code].\n"
+"Detta är användbart för att avgöra om en [LookAtModifier3D] kan tas bort på "
+"ett säkert sätt."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
@@ -115157,15 +115169,22 @@ msgid ""
 "we recommend using the signal [signal "
 "SkeletonModifier3D.modification_processed]."
 msgstr ""
+"Returnerar om målet befinner sig inom vinkelbegränsningarna. Det är "
+"användbart för att nollställa [member target_node] när målet ligger utanför "
+"dem.\n"
+"[b]Observera:[/b] Värdet uppdateras efter [method "
+"SkeletonModifier3D._process_modification]. Använd signalen [signal "
+"SkeletonModifier3D.modification_processed] för att hämta det uppdaterade "
+"värdet."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid "Index of the [member bone_name] in the parent [Skeleton3D]."
-msgstr ""
+msgstr "Index för [member bone_name] i den överordnade [Skeleton3D]."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
 "The bone name of the [Skeleton3D] that the modification will operate on."
-msgstr ""
+msgstr "Namnet på benet i [Skeleton3D] som modifieringen ska påverka."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
@@ -115179,40 +115198,59 @@ msgid ""
 "the angle limitation and crosses the plane of the [member forward_axis] and "
 "[member primary_rotation_axis]."
 msgstr ""
+"Tidslängden för den tidsbaserade interpoleringen. Interpolering startas i "
+"följande fall:\n"
+"- När målnoden ändras\n"
+"- När en axel vänds på grund av en vinkelbegränsning\n"
+"[b]Observera:[/b] Vändningen sker när målet ligger utanför "
+"vinkelbegränsningen och den internt beräknade sekundära rotationsaxeln för "
+"framåtriktningsvektorn vänds. Visuellt sker det när målet ligger utanför "
+"vinkelbegränsningen och passerar planet som bildas av [member forward_axis] "
+"och [member primary_rotation_axis]."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
 "The ease type of the time-based interpolation. See also [enum "
 "Tween.EaseType]."
 msgstr ""
+"Utjämningstyp för den tidsbaserade interpoleringen. Se även [enum "
+"Tween.EaseType]."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
 "The forward axis of the bone. This [SkeletonModifier3D] modifies the bone so "
 "that this axis points toward the [member target_node]."
 msgstr ""
+"Benets framåtriktningsaxel. Den här [SkeletonModifier3D] ändrar benet så att "
+"axeln pekar mot [member target_node]."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid "Index of the [member origin_bone_name] in the parent [Skeleton3D]."
-msgstr ""
+msgstr "Index för [member origin_bone_name] i den överordnade [Skeleton3D]."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
 "If [member origin_from] is [constant ORIGIN_FROM_SPECIFIC_BONE], the bone "
 "global pose position specified for this is used as origin."
 msgstr ""
+"Om [member origin_from] är [constant ORIGIN_FROM_SPECIFIC_BONE] används "
+"benets angivna globala position i posen som ursprung."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
 "If [member origin_from] is [constant ORIGIN_FROM_EXTERNAL_NODE], the global "
 "position of the [Node3D] specified for this is used as origin."
 msgstr ""
+"Om [member origin_from] är [constant ORIGIN_FROM_EXTERNAL_NODE] används den "
+"angivna [Node3D]:ns globala position som ursprung."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
 "This value determines from what origin is retrieved for use in the "
 "calculation of the forward vector."
 msgstr ""
+"Det här värdet anger vilket ursprung som hämtas och används vid beräkning av "
+"framåtriktningsvektorn."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
