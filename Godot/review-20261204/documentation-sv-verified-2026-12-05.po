@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 22:06+0000\n"
+"PO-Revision-Date: 2026-12-05 22:07+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -244130,6 +244130,13 @@ msgid ""
 "the finger can move before the joystick base starts following the touch "
 "input."
 msgstr ""
+"Multiplikatorn för styrspakens radie som anger begränsningszonen.\n"
+"Zonen begränsar hur långt styrspakens spets kan röra sig från mitten innan "
+"den stoppas.\n"
+"Värdet [code]1.0[/code] innebär att spetsen kan nå kanten av styrspakens "
+"synliga storlek.\n"
+"I läget [constant JOYSTICK_FOLLOWING] anger radien också hur långt fingret "
+"kan flyttas innan styrspakens bas börjar följa pekarens rörelse."
 
 #: doc/classes/VirtualJoystick.xml
 msgid ""
@@ -244143,16 +244150,27 @@ msgid ""
 "By default, this value is [code]0.0[/code], meaning the joystick does not "
 "apply its own deadzone and relies entirely on the InputMap action deadzones."
 msgstr ""
+"Förhållandet mellan styrspakens storlek och dess dödzon. Spetsen måste "
+"flyttas längre än detta förhållande för att styrspaken ska aktiveras.\n"
+"Dödzonen tillämpas innan indataåtgärder utlöses och påverkar styrspakens "
+"indatavektor och alla relaterade signaler.\n"
+"Indataåtgärder kan även ha egna dödzoner i InputMap. Om båda anges tillämpas "
+"styrspakens dödzon först och åtgärdens dödzon därefter.\n"
+"Standardvärdet är [code]0.0[/code], vilket innebär att styrspaken inte har "
+"en egen dödzon utan helt förlitar sig på dödzonerna för åtgärderna i "
+"InputMap."
 
 #: doc/classes/VirtualJoystick.xml
 msgid ""
 "The initial position of the joystick as a ratio of the control's size. [code]"
 "(0, 0)[/code] is top-left and [code](1, 1)[/code] is bottom-right."
 msgstr ""
+"Styrspakens startposition som en andel av kontrollens storlek. [code](0, 0)[/"
+"code] är det övre vänstra hörnet och [code](1, 1)[/code] det nedre högra."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "The joystick mode to use."
-msgstr ""
+msgstr "Styrspaksläget som ska användas."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "The size of the joystick in pixels."
@@ -244160,15 +244178,15 @@ msgstr "Styrspakens storlek i pixlar."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "The size of the joystick tip in pixels."
-msgstr ""
+msgstr "Storleken på styrspakens spets i pixlar."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "The visibility mode to use."
-msgstr ""
+msgstr "Synlighetsläget som ska användas."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "Emitted when the tip enters the deadzone after being outside of it."
-msgstr ""
+msgstr "Skickas när spetsen går in i dödzonen efter att ha varit utanför den."
 
 #: doc/classes/VirtualJoystick.xml
 msgid ""
@@ -244177,10 +244195,13 @@ msgid ""
 "strength before release. Its length is between [code]0.0[/code] and "
 "[code]1.0[/code]."
 msgstr ""
+"Skickas när spetsen har flyttats utanför dödzonen och styrspaken släpps. "
+"[param input_vector] innehåller den senaste indatariktningen och styrkan "
+"före släppet. Vektorns längd är mellan [code]0.0[/code] och [code]1.0[/code]."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "Emitted when the joystick is pressed."
-msgstr ""
+msgstr "Skickas när styrspaken trycks ned."
 
 #: doc/classes/VirtualJoystick.xml
 msgid ""
@@ -244188,20 +244209,26 @@ msgid ""
 "input direction and strength, with a length between [code]0.0[/code] and "
 "[code]1.0[/code]."
 msgstr ""
+"Skickas när styrspaken släpps. [param input_vector] anger den slutliga "
+"indatariktningen och styrkan. Vektorns längd är mellan [code]0.0[/code] och "
+"[code]1.0[/code]."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "Emitted when the joystick is released without moving the tip."
-msgstr ""
+msgstr "Skickas när styrspaken släpps utan att spetsen har flyttats."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "The joystick doesn't move."
-msgstr ""
+msgstr "Styrspaken flyttas inte."
 
 #: doc/classes/VirtualJoystick.xml
 msgid ""
 "The joystick is moved to the initial touch position as long as it's within "
 "the joystick's bounds. It moves back to its original position when released."
 msgstr ""
+"Styrspaken flyttas till den första tryckpositionen så länge den ligger inom "
+"styrspakens gränser. När den släpps återgår den till sin ursprungliga "
+"position."
 
 #: doc/classes/VirtualJoystick.xml
 msgid ""
@@ -244209,6 +244236,9 @@ msgid ""
 "the joystick's bounds. It will follow the touch input if it goes outside the "
 "joystick's range. It moves back to its original position when released."
 msgstr ""
+"Styrspaken flyttas till den första tryckpositionen så länge den ligger inom "
+"styrspakens gränser. Om fingret flyttas utanför området följer den med. När "
+"den släpps återgår den till sin ursprungliga position."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "The joystick is always visible."
@@ -244216,29 +244246,31 @@ msgstr "Alltid synlig."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "The joystick is only visible when being touched."
-msgstr ""
+msgstr "Styrspaken visas bara när den vidrörs."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "Base joystick [StyleBox]."
-msgstr ""
+msgstr "Styrspakens bas-[StyleBox]."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "Tip joystick [StyleBox]."
-msgstr ""
+msgstr "Styrspakens spets-[StyleBox]."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "Base joystick [StyleBox] when pressed."
-msgstr ""
+msgstr "Styrspakens bas-[StyleBox] när den är nedtryckt."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "Tip joystick [StyleBox] when pressed."
-msgstr ""
+msgstr "Styrspakens spets-[StyleBox] när den är nedtryckt."
 
 #: doc/classes/VisibleOnScreenEnabler2D.xml
 msgid ""
 "A rectangular region of 2D space that, when visible on screen, enables a "
 "target node."
 msgstr ""
+"Ett rektangulärt område i 2D-rymden som aktiverar en målnod när området är "
+"synligt på skärmen."
 
 #: doc/classes/VisibleOnScreenEnabler2D.xml
 msgid ""
