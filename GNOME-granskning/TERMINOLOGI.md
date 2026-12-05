@@ -1450,6 +1450,8 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | expunge completed tasks | rensa bort slutförda uppgifter | Describes removing completed tasks from their task list. |
 | selected calendar or memo list | vald kalender / vald memolista | Use *vald* for the chosen data source; reserve *markerad* for items checked or selected in a list. |
 | Appointment (event-editor title without attendees) | Evenemang | The title is for a generic calendar event, not necessarily a meeting. |
+| Appointments and Meetings (iCalendar importer) | Evenemang och möten | VEVENT-importen omfattar vanliga kalenderhändelser och möten med deltagare. |
+| Meeting (calendar item with attendees) | möte | Evolution creates an attendee invitation for this item; distinguish it from a standalone calendar evenemang. |
 | toggle descriptions (“Toggles whether …”) | Anger om … ska visas | Use this concise description for visibility settings instead of the calque *Växlar huruvida*. |
 | event classification (public/private/confidential) | publikt/privat/konfidentiellt | Use neuter agreement with *evenemang* in action descriptions. |
 | Grab Focus (accessibility action) | Ta fokus | Idiomatic action label. |
