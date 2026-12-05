@@ -1645,3 +1645,7 @@ Twelve particle billboard/alignment and 3D-attractor strings were translated loc
 ## Class-reference batch 352 — 2026-12-05
 
 Twelve particle-attractor and collision-shape entries were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Current counts: 17,352 translated, 7,341 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes with initial PO header metadata warnings. Hunspell flags are API names and Godot-specific terms. No triple-identical-letter Swedish words found in the batch.
+
+## Class-reference batch 353 — 2026-12-05
+
+Twelve heightfield, signed-distance collision, and color-gradient strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. `Bake` follows the glossary's `Baka`. Current counts: 17,364 translated, 7,329 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes with initial PO header metadata warnings. Hunspell flags are API names/technical compounds. No triple-identical-letter Swedish words found in the batch.

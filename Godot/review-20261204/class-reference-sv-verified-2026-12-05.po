@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:48+0200\n"
+"POT-Creation-Date: 2026-12-05 05:51+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -105782,6 +105782,9 @@ msgid ""
 "[member heightfield_mask], given a [param layer_number] between [code]1[/"
 "code] and [code]20[/code], inclusive."
 msgstr ""
+"Aktiverar eller inaktiverar det angivna lagret i [member heightfield_mask], "
+"baserat på [param value]. [param layer_number] ska vara mellan [code]1[/"
+"code] och [code]20[/code], inklusive gränsvärdena."
 
 #: doc/classes/GPUParticlesCollisionHeightField3D.xml
 #, bbcode-text
@@ -105818,6 +105821,19 @@ msgid ""
 "To adjust [member heightfield_mask] more easily using a script, use [method "
 "get_heightfield_mask_value] and [method set_heightfield_mask_value]."
 msgstr ""
+"De renderingslager som ska tas med när höjdkartan uppdateras. Endast objekt "
+"av typen [MeshInstance3D] vars [member VisualInstance3D.layers] "
+"överensstämmer med [member heightfield_mask] tas med i uppdateringen av "
+"höjdkartskollisionen. Som standard tas alla 20 användarsynliga lager med när "
+"höjdkartskollisionen uppdateras.\n"
+"[b]Observera:[/b] [member heightfield_mask] kan lagra totalt 32 lager. "
+"Ytterligare 12 lager används endast internt av motorn och visas inte i "
+"redigeraren. Om du ställer in [member heightfield_mask] med ett skript kan "
+"du växla dessa reserverade lager, vilket kan vara användbart för "
+"redigerarinsticksmoduler.\n"
+"Använd metoderna [method get_heightfield_mask_value] och [method "
+"set_heightfield_mask_value] för att enklare justera [member "
+"heightfield_mask] med ett skript."
 
 #: doc/classes/GPUParticlesCollisionHeightField3D.xml
 #, bbcode-text
@@ -105938,6 +105954,8 @@ msgid ""
 "A baked signed distance field 3D particle collision shape affecting "
 "[GPUParticles3D] nodes."
 msgstr ""
+"En bakad 3D-partikelkollisionsform baserad på ett signerat avståndsfält som "
+"påverkar noder av typen [GPUParticles3D]."
 
 #: doc/classes/GPUParticlesCollisionSDF3D.xml
 #, bbcode-text
@@ -105964,6 +105982,28 @@ msgid ""
 "[b]Note:[/b] Particle collision only affects [GPUParticles3D], not "
 "[CPUParticles3D]."
 msgstr ""
+"En bakad 3D-partikelkollisionsform baserad på ett signerat avståndsfält som "
+"påverkar noder av typen [GPUParticles3D].\n"
+"Signerade avståndsfält (SDF) gör det möjligt att effektivt representera "
+"ungefärliga kollisionsformer för konvexa och konkava objekt av alla former. "
+"De är mer flexibla än [GPUParticlesCollisionHeightField3D], men kräver ett "
+"bakningssteg.\n"
+"[b]Bakning:[/b] Det signerade avståndsfältets textur kan bakas genom att "
+"markera noden [GPUParticlesCollisionSDF3D] i redigeraren och sedan klicka på "
+"[b]Baka SDF[/b] högst upp i 3D-vyn. Alla [i]synliga[/i] objekt av typen "
+"[MeshInstance3D] inom [member size] tas med i bakningen, oavsett värdet på "
+"[member GeometryInstance3D.gi_mode].\n"
+"[b]Observera:[/b] Texturen [member texture] för [GPUParticlesCollisionSDF3D] "
+"kan endast bakas i redigeraren, eftersom det inte finns någon bakningsmetod "
+"för exporterade projekt. Det går dock fortfarande att läsa in förbakade "
+"[Texture3D]-texturer i egenskapen [member texture] i ett exporterat "
+"projekt.\n"
+"[b]Observera:[/b] För att kollisioner ska fungera måste [member "
+"ParticleProcessMaterial.collision_mode] i processmaterialet för "
+"[GPUParticles3D] vara [constant ParticleProcessMaterial.COLLISION_RIGID] "
+"eller [constant ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT].\n"
+"[b]Observera:[/b] Partikelkollisioner påverkar endast [GPUParticles3D], inte "
+"[CPUParticles3D]."
 
 #: doc/classes/GPUParticlesCollisionSDF3D.xml
 #: doc/classes/OccluderInstance3D.xml
@@ -106091,6 +106131,8 @@ msgstr ""
 msgid ""
 "A sphere-shaped 3D particle collision shape affecting [GPUParticles3D] nodes."
 msgstr ""
+"En sfärformad 3D-partikelkollisionsform som påverkar noder av typen "
+"[GPUParticles3D]."
 
 #: doc/classes/GPUParticlesCollisionSphere3D.xml
 #, bbcode-text
@@ -106107,6 +106149,17 @@ msgid ""
 "[b]Note:[/b] Particle collision only affects [GPUParticles3D], not "
 "[CPUParticles3D]."
 msgstr ""
+"En sfärformad 3D-partikelkollisionsform som påverkar noder av typen "
+"[GPUParticles3D].\n"
+"Partikelkollisionsformer verkar i realtid och kan flyttas, roteras och "
+"skalas under spelets gång. Till skillnad från attraktorer stöds [i]inte[/i] "
+"olikformig skalning av kollisionsformer.\n"
+"[b]Observera:[/b] För att kollisioner ska fungera måste [member "
+"ParticleProcessMaterial.collision_mode] i processmaterialet för "
+"[GPUParticles3D] vara [constant ParticleProcessMaterial.COLLISION_RIGID] "
+"eller [constant ParticleProcessMaterial.COLLISION_HIDE_ON_CONTACT].\n"
+"[b]Observera:[/b] Partikelkollisioner påverkar endast [GPUParticles3D], inte "
+"[CPUParticles3D]."
 
 #: doc/classes/GPUParticlesCollisionSphere3D.xml
 #, bbcode-text
@@ -106116,7 +106169,7 @@ msgstr "Kollisionssfärens radie i 3D-enheter."
 #: doc/classes/Gradient.xml
 #, bbcode-text
 msgid "A color transition."
-msgstr ""
+msgstr "En färgövergång."
 
 #: doc/classes/Gradient.xml
 #, bbcode-text
@@ -106126,11 +106179,15 @@ msgid ""
 "See also [Curve] which supports more complex easing methods, but does not "
 "support colors."
 msgstr ""
+"Den här resursen beskriver en färgövergång genom att definiera en "
+"uppsättning färgade punkter och hur interpolation ska göras mellan dem.\n"
+"Se även [Curve], som stöder mer avancerade metoder för mjuk övergång men "
+"inte färger."
 
 #: doc/classes/Gradient.xml
 #, bbcode-text
 msgid "Adds the specified color to the gradient, with the specified offset."
-msgstr ""
+msgstr "Lägger till den angivna färgen i gradienten vid den angivna positionen."
 
 #: doc/classes/Gradient.xml
 #, bbcode-text
@@ -106150,7 +106207,7 @@ msgstr "Returnerar antalet färger i gradienten."
 #: doc/classes/Gradient.xml
 #, bbcode-text
 msgid "Removes the color at index [param point]."
-msgstr ""
+msgstr "Tar bort färgen vid indexet [param point]."
 
 #: doc/classes/Gradient.xml
 #, bbcode-text
@@ -106176,6 +106233,13 @@ msgid ""
 "consider using [method @GlobalScope.remap] on the input value with output "
 "values set to [code]0.0[/code] and [code]1.0[/code]."
 msgstr ""
+"Returnerar den interpolerade färg som anges av [param offset]. [param "
+"offset] ska vara mellan [code]0.0[/code] och [code]1.0[/code], inklusive "
+"gränsvärdena. Om värdet är mindre än [code]0.0[/code] returneras samma färg "
+"som för [code]0.0[/code], och om det är större än [code]1.0[/code] "
+"returneras samma färg som för [code]1.0[/code]. Om indatavärdet ligger "
+"utanför intervallet kan du använda [method @GlobalScope.remap] och ange "
+"[code]0.0[/code] och [code]1.0[/code] som utdatavärden."
 
 #: doc/classes/Gradient.xml
 #, bbcode-text
@@ -106194,6 +106258,9 @@ msgid ""
 "[b]Note:[/b] Setting this property updates all colors at once. To update any "
 "color individually use [method set_color]."
 msgstr ""
+"Gradientens färger som en [PackedColorArray].\n"
+"[b]Observera:[/b] Om den här egenskapen ställs in uppdateras alla färger "
+"samtidigt. Använd [method set_color] för att uppdatera en enskild färg."
 
 #: doc/classes/Gradient.xml
 #, bbcode-text
