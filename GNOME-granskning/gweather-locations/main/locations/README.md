@@ -1,11 +1,11 @@
 # GWeather locations — main/locations — svensk radgranskning
 
 - **Damned Lies:** [gweather-locations, main, svenska](https://l10n.gnome.org/vertimus/gweather-locations/main/locations/sv/)
-- **Senaste POT:** hämtad 2026-12-04; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
+- **Senaste POT:** hämtad 2026-12-05; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-05 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 3 040/4 927 poster granskade; 1 887 återstår. 62 tidigare källidentiska mål lokaliserades och 128 befintliga svenska texter rättades (190 unika PO-ändringar).
-- **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-05.tsv), [TM-träffar](tm-match-batch-001-080.json).
+- **Radgranskning:** 3 120/4 927 poster granskade; 1 807 återstår. 62 tidigare källidentiska mål lokaliserades och 139 befintliga svenska texter rättades (201 unika PO-ändringar).
+- **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-05.tsv), [TM-träffar, batch 3041–3120](tm-match-batch-3041-3120.json), [validering, batch 3041–3120](validation-batch-3041-3120.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
 ## Granskad batch 001–080
@@ -291,3 +291,10 @@ Validering mot POT hämtad 2026-12-05: msgcmp --use-fuzzy godkänd; 4 927 nyckla
 80 ortnamn i Sverige, Schweiz, Syrien, Taiwan, Tadzjikistan, Tanzania, Thailand, Togo och Tonga granskades mot aktuell POT och upstream Locations.xml. Två mål rättades: Dushanbe → Dusjanbe följer svensk translitterering enligt EU-rådets namnguide; Lome → Lomé återställer ortnamnets accent. Övriga namn behölls. Samtliga 80 hade exakta TM-träffar som jämfördes manuellt.
 
 Validering mot POT hämtad 2026-12-05: msgcmp --use-fuzzy godkänd; 4 927 nycklar matchar. l10n-lint --language sv --reference senaste POT utan --gtk: 0 fel och 0 varningar. Strukturell kontroll: 0 avvikelser i PO/POT-nycklar, tomma/fuzzy värden och format. Hunspell-SV sv_SE flaggade 48 unika ord, samtliga ortnamn eller namnleder; se undantagslistan. Gitleaks skannade TMX-filen (96,8 MB) utan fynd. msgfmt --check skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
+
+
+## Granskad batch 3041–3120
+
+80 ortnamn i Trinidad och Tobago, Tunisien, Turkiet, Turkmenistan, Tuvalu, Uganda och Ukraina granskades mot POT-kommentarerna och upstreams `Locations.xml`. Elva befintliga mål rättades: `Gabes` → `Gabès`; turkiska ortnamn fick tillbaka lokala diakritiska tecken (`Balıkesir`, `Bandırma`, `Çorlu`, `Diyarbakır`, `Eskişehir`, `İzmir`, `Kışlaköy`, `Nevşehir`); `Ashgabat` → `Asjchabad` följer svensk namnform i [Utländska namn på svenska](https://www.consilium.europa.eu/media/37178/utl%C3%A4ndska-namn-p%C3%A5-svenska.pdf); `Kiev` → `Kyjiv` följer [Isofs rekommendation](https://frageladan.isof.se/faqs/31323). Övriga namnformer behölls efter manuell käll- och TM-kontroll. Alla 80 rader hade exakta TM-träffar; ingen träff godkändes automatiskt.
+
+Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 nycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar (139 informationsnotiser i hela katalogen gäller strängar som sammanfaller med engelska ortnamn). Strukturell kontroll: 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade 70 unika tokens, samtliga geografiska egennamn eller namnleder; se [undantagslistan](hunspell-undantag.md). Gitleaks skannade TMX-filen (96,8 MB) utan fynd. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. TM har 3 120 granskade par och uppdaterades på `github/yeager/swedish-tm` `main` (commit `e87f41780e87a7da7f8888c9c13389c44ed3d6fe`). Inget har skickats till Damned Lies.
