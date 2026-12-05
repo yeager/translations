@@ -2432,3 +2432,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 Translated 12 OpenXR composition layer and swapchain state properties, including protected content, alpha, color channel swizzle, wrap mode, and filtering. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 19,166 translated, 5,527 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 504 — 2026-12-05
+
+Translated 12 OpenXR swapchain mipmap, channel swizzle, wrap, Android surface, and texture filtering descriptions. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 19,178 translated, 5,515 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
