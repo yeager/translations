@@ -2354,3 +2354,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 Translated 12 Noise and NoiseTexture2D/3D descriptions, properties, and generation behavior. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 19,010 translated, 5,683 empty, 2 fuzzy of 24,695. Both embedded code examples were preserved verbatim.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 491 — 2026-12-05
+
+Translated 12 Noise and Object descriptions, property overrides, initialization, iterator, notification, and property revert methods. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 19,022 translated, 5,671 empty, 2 fuzzy of 24,695. All embedded GDScript and C# examples were preserved verbatim.
+
+Validation: l10n-lint 0 issues; svlang 9.2/10 (the word-length/term scan also sees preserved technical names and URL text); msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
