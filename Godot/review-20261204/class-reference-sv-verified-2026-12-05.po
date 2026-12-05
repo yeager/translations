@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:27+0200\n"
+"POT-Creation-Date: 2026-12-05 05:29+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -104132,6 +104132,9 @@ msgid ""
 "used during export. These are the images that the [member "
 "GLTFTexture.src_image] index refers to."
 msgstr ""
+"Anger bilderna i tillståndet som en matris med [Texture2D]-instanser. Detta "
+"kan användas vid export. Det är bilderna som indexet [member "
+"GLTFTexture.src_image] hänvisar till."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -104187,6 +104190,7 @@ msgid ""
 "Sets the array of texture samplers that are used by the textures contained "
 "in the glTF."
 msgstr ""
+"Anger matrisen med textursamplare som används av texturerna i glTF-filen."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -104206,6 +104210,7 @@ msgstr "Anger tillståndets unika nodnamn. Används både vid import och export.
 #, bbcode-text
 msgid "The baking fps of the animation for either import or export."
 msgstr ""
+"Bildfrekvensen (fps) för förbakning av animationen vid import eller export."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -104215,6 +104220,10 @@ msgid ""
 "set during import when appending from a file, and will be set during export "
 "when writing to a file."
 msgstr ""
+"Katalogsökvägen som hör till dessa glTF-data. Den används för att hitta "
+"andra filer som glTF-filen refererar till, till exempel bilder eller "
+"binärbuffertar. Sökvägen anges vid import när data läggs till från en fil "
+"och vid export när data skrivs till en fil."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -104223,6 +104232,9 @@ msgid ""
 "during import if present and export if non-empty. See the glTF asset header "
 "documentation for more information."
 msgstr ""
+"Upphovsrättstexten i glTF-filens tillgångshuvud. Anges vid import om den "
+"finns och vid export om den inte är tom. Mer information finns i "
+"dokumentationen för glTF-tillgångshuvudet."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -104232,11 +104244,15 @@ msgid ""
 "set during import when appending from a file, and will be set during export "
 "when writing to a file. If writing to a buffer, this will be an empty string."
 msgstr ""
+"Filnamnet som hör till dessa glTF-data. Om det slutar med [code].gltf[/code] "
+"är filen textbaserad glTF. Annars är den en binär GLB-fil. Namnet anges vid "
+"import när data läggs till från en fil och vid export när data skrivs till "
+"en fil. Om data skrivs till en buffert är strängen tom."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
 msgid "The binary buffer attached to a .glb file."
-msgstr ""
+msgstr "Den binärbuffert som är kopplad till en .glb-fil."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -104251,6 +104267,13 @@ msgid ""
 "and then the Godot scene generated from the glTF file will use the images as "
 "Godot imported them."
 msgstr ""
+"Vid import av en glTF-fil med råa binärbilder som Godot inte har importerat "
+"styr detta hur bilderna hanteras. Bilderna kan tas bort, sparas i separata "
+"filer eller bäddas in i scenen med eller utan kvalitetsförlust. Se [enum "
+"HandleBinaryImageMode] för alternativen.\n"
+"Egenskapen påverkar inte bilder i mappen [code]res://[/code] som har "
+"importerats av Godot. De hanteras direkt av Godots bildimportör, och Godot-"
+"scenen som skapas från glTF-filen använder de importerade bilderna."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -104258,11 +104281,13 @@ msgid ""
 "If [code]true[/code], forces all GLTFNodes in the document to be bones of a "
 "single [Skeleton3D] Godot node."
 msgstr ""
+"Om värdet är [code]true[/code] tvingas alla GLTFNodes i dokumentet att bli "
+"ben i en enda Godot-nod av typen [Skeleton3D]."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
 msgid "The original raw JSON document corresponding to this GLTFState."
-msgstr ""
+msgstr "Det ursprungliga råa JSON-dokumentet som motsvarar den här [GLTFState]."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -104273,6 +104298,10 @@ msgid ""
 "siblings of each other and as children of the root node of the generated "
 "Godot scene."
 msgstr ""
+"Rotnoderna i glTF-filen. Vanligtvis innehåller en glTF-fil endast en scen "
+"och därmed en rotnod. En glTF-fil kan dock innehålla flera scener och därmed "
+"flera rotnoder. De skapas då som syskonnoder till varandra och som barn till "
+"rotnoden i den skapade Godot-scenen."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -104281,6 +104310,8 @@ msgid ""
 "file name. When exporting, if specified, the scene name will be saved to the "
 "glTF file."
 msgstr ""
+"Scenens namn. Vid import används filnamnet om inget namn anges. Vid export "
+"sparas scenens namn i glTF-filen om det anges."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
