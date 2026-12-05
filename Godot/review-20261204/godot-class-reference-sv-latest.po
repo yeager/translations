@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:23+0200\n"
+"POT-Creation-Date: 2026-12-05 05:25+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -103763,11 +103763,14 @@ msgid ""
 "means that it is deprecated and not recommended for new files. However, it "
 "is still supported for loading old files."
 msgstr ""
+"KHR_materials_pbrSpecularGlossiness är ett arkiverat glTF-tillägg. Det är "
+"föråldrat och rekommenderas inte för nya filer, men stöds fortfarande vid "
+"inläsning av äldre filer."
 
 #: modules/gltf/doc_classes/GLTFSpecGloss.xml
 #, bbcode-text
 msgid "KHR_materials_pbrSpecularGlossiness glTF extension spec"
-msgstr ""
+msgstr "Specifikation för glTF-tillägget KHR_materials_pbrSpecularGlossiness"
 
 #: modules/gltf/doc_classes/GLTFSpecGloss.xml
 #, bbcode-text
@@ -103797,7 +103800,7 @@ msgstr "Materialets spegelblanka RGB-färg. Alfakanalen används inte."
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
 msgid "Represents all data of a glTF file."
-msgstr ""
+msgstr "Representerar alla data i en glTF-fil."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -103812,11 +103815,20 @@ msgid ""
 "allows for custom data to be stored in the glTF file or for custom data to "
 "be converted to/from Godot nodes."
 msgstr ""
+"Innehåller alla noder och resurser i en glTF-fil. [GLTFDocument] använder "
+"klassen för datalagring, så att [GLTFDocument] och alla klasser som utökar "
+"[GLTFDocumentExtension] kan förbli tillståndslösa.\n"
+"[GLTFState] kan fyllas med data genom att [GLTFDocument] läser in en fil "
+"eller konverterar en Godot-scen. Därefter kan data användas för att skapa en "
+"Godot-scen eller sparas i en glTF-fil. Klasser som utökar "
+"[GLTFDocumentExtension] kan ingripa i konverteringen till eller från en "
+"Godot-scen vid valfria steg. Det gör det möjligt att lagra anpassade data i "
+"glTF-filen eller omvandla anpassade data till eller från Godot-noder."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
 msgid "glTF asset header schema"
-msgstr ""
+msgstr "Schema för glTF-resurshuvud"
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -103827,6 +103839,11 @@ msgid ""
 "GLTFDocumentExtension._export_post], as that stage is too late to add "
 "extensions. The final list is sorted alphabetically."
 msgstr ""
+"Lägger till ett tillägg i listan över tillägg som används när glTF-filen "
+"serialiseras. Om [param required] är [code]true[/code] läggs tillägget även "
+"till i listan över obligatoriska tillägg. Anropa inte metoden i [method "
+"GLTFDocumentExtension._export_post], eftersom det skedet är för sent för att "
+"lägga till tillägg. Den slutliga listan sorteras alfabetiskt."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -103836,6 +103853,10 @@ msgid ""
 "returned. If [param deduplication] is [code]true[/code], the buffers are "
 "first searched for duplicate data, otherwise new bytes are always appended."
 msgstr ""
+"Lägger till den angivna byte-matrisen [param data] i buffertarna och skapar "
+"en [GLTFBufferView] för den. Returnerar indexet för den nya "
+"[GLTFBufferView]. Om [param deduplication] är [code]true[/code] genomsöks "
+"buffertarna först efter identiska data. Annars läggs nya byte alltid till."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -103858,6 +103879,21 @@ msgid ""
 "index will also be written to the [member GLTFNode.parent] property of the "
 "new node."
 msgstr ""
+"Lägger till den angivna [GLTFNode] i tillståndet och returnerar dess nya "
+"index. Detta kan användas för att exportera en Godot-nod som flera glTF-"
+"noder eller för att infoga nya glTF-noder vid import. Vid import måste "
+"metoden anropas innan [method GLTFDocumentExtension._generate_scene_node] är "
+"klar för föräldernoden. Vid export måste den anropas innan [method "
+"GLTFDocumentExtension._export_node] körs för föräldernoden.\n"
+"Parametern [param godot_scene_node] är Godot-scenoden som motsvarar den här "
+"glTF-noden. Det rekommenderas starkt att ange en giltig nod, men värdet kan "
+"vara [code]null[/code] om ingen motsvarande Godot-scenod finns. En Godot-"
+"scenod kan användas för flera glTF-noder. Om flera glTF-noder exporteras för "
+"samma Godot-scenod använder du samma Godot-scenod för var och en.\n"
+"Parametern [param parent_node_index] är indexet för föräldernoden [GLTFNode] "
+"i tillståndet. Om värdet är [code]-1[/code] blir noden en rotnod. Annars "
+"läggs den nya noden till i föräldernodens lista över barn. Indexet skrivs "
+"även till egenskapen [member GLTFNode.parent] för den nya noden."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -103869,6 +103905,13 @@ msgid ""
 "match the extension name in the glTF file), and the return value can be "
 "anything you set. If nothing was set, the return value is [code]null[/code]."
 msgstr ""
+"Hämtar ytterligare valfria data från den här instansen av [GLTFState]. Detta "
+"kan användas för att lagra data per fil i klasser som utökar "
+"[GLTFDocumentExtension], vilket är viktigt eftersom de är tillståndslösa.\n"
+"Argumentet ska vara namnet på klassen som utökar [GLTFDocumentExtension]; "
+"det behöver inte överensstämma med tilläggsnamnet i glTF-filen. Returvärdet "
+"kan vara valfria data som du har angett. Om inga data har angetts returneras "
+"[code]null[/code]."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -103877,6 +103920,9 @@ msgid ""
 "only used during the export process when converting Godot [AnimationPlayer] "
 "nodes to glTF animations."
 msgstr ""
+"Returnerar noden [AnimationPlayer] med det angivna indexet. Noderna används "
+"endast vid export när Godot-noder av typen [AnimationPlayer] konverteras "
+"till glTF-animationer."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -103885,6 +103931,9 @@ msgid ""
 "nodes are only used during the export process when converting Godot "
 "[AnimationPlayer] nodes to glTF animations."
 msgstr ""
+"Returnerar antalet [AnimationPlayer]-noder i den här [GLTFState]. Noderna "
+"används endast vid export när Godot-noder av typen [AnimationPlayer] "
+"konverteras till glTF-animationer."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
@@ -103893,6 +103942,9 @@ msgid ""
 "these will be generated as animations in an [AnimationPlayer] node. When "
 "exporting, these will be generated from Godot [AnimationPlayer] nodes."
 msgstr ""
+"Returnerar en matris med alla instanser av [GLTFAnimation] i glTF-filen. Vid "
+"import skapas animationer av dem i en nod av typen [AnimationPlayer]. Vid "
+"export skapas de från Godot-noder av typen [AnimationPlayer]."
 
 #: modules/gltf/doc_classes/GLTFState.xml
 #, bbcode-text
