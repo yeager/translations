@@ -108,3 +108,6 @@ Batch 2561–2640 (`sv_SE`) gav 61 unika flaggningar. Samtliga är geografiska e
 
 
 Batch 2641–2720 (`sv_SE`) gav 72 unika flaggningar. Samtliga är geografiska egennamn eller namnleder från ortnamn i Portugal, Puerto Rico, Qatar, Rumänien och Ryssland. Även de korrigerade formerna `Água de Pena` och `Rafael Hernández` flaggas, eftersom de är egennamn. Inga vanliga svenska stavfel hittades.
+
+
+Batch 2721–2800 (sv_SE) gav 61 unika flaggningar. Samtliga är geografiska egennamn eller namnleder från ortnamn i Ryssland, Saudiarabien och Karibien. Flaggade korrigerade former inkluderar Mirnyj, Udatjnyj, Voronezj, Dammam, Al-Taif, Zahran, Hail, Jidda och Mekka. Inga vanliga svenska stavfel hittades.
