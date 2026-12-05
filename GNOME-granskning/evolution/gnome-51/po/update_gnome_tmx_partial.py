@@ -18,6 +18,8 @@ tmx = tmx_path.read_text(encoding='utf-8')
 XML_LANG = '{http://www.w3.org/XML/1998/namespace}lang'
 review_project = 'gnome:reviewed/evolution/gnome-51/po/partial-2026-12-05'
 context_label = 'GNOME catalog: evolution/gnome-51/po; partial row review 2026-12-05'
+review_manifest = json.loads((archive / 'row-review-progress.json').read_text(encoding='utf-8'))
+reviewed_indices = {row['po_index'] for row in review_manifest['reviewed_keys']}
 related_review_projects = {'gnome:reviewed/evolution/master/po', 'gnome:reviewed/evolution/master'}
 old = {(e.msgctxt, e.msgid): e for e in original if e.msgid and not e.obsolete}
 desired: dict[tuple[str, str], str] = {}
@@ -25,14 +27,13 @@ changed_targets: dict[tuple[str, str], str] = {}
 changed_entries = 0
 excluded_metadata = {'translator_credits': 0, 'external_image_reference': 0, 'copyright_and_author_metadata': 0}
 
-for entry in reviewed:
-    if entry.obsolete or not entry.msgid:
+for entry_index, entry in enumerate(reviewed):
+    if entry.obsolete or not entry.msgid or entry_index not in reviewed_indices:
         continue
     before = old.get((entry.msgctxt, entry.msgid))
     is_changed = before is None or entry.msgstr != before.msgstr or entry.msgstr_plural != before.msgstr_plural
-    if not is_changed:
-        continue
-    changed_entries += 1
+    if is_changed:
+        changed_entries += 1
     if entry.msgid == 'translator-credits':
         excluded_metadata['translator_credits'] += 1
         continue
@@ -47,12 +48,12 @@ for entry in reviewed:
                 key = (source, entry.msgctxt or '')
                 desired[key] = target
                 old_target = (before.msgstr_plural.get(idx, '') if before and before.msgstr_plural else '')
-                if target != old_target:
+                if is_changed and target != old_target:
                     changed_targets[key] = target
     elif entry.msgstr:
         key = (entry.msgid, entry.msgctxt or '')
         desired[key] = entry.msgstr
-        if before is None or entry.msgstr != before.msgstr:
+        if is_changed and (before is None or entry.msgstr != before.msgstr):
             changed_targets[key] = entry.msgstr
 
 unit_re = re.compile(r'(?s)<tu(?:\s[^>]*)?>.*?</tu>')
@@ -113,8 +114,6 @@ check_text = new_path.read_text(encoding='utf-8')
 final = {}
 for match in unit_re.finditer(check_text):
     raw = match.group(0)
-    if review_project not in raw:
-        continue
     tu = ET.fromstring(raw.strip())
     props = {el.attrib.get('type', ''): el.text or '' for el in tu.findall('prop')}
     if props.get('project') != review_project:
@@ -141,7 +140,7 @@ report = {
     'reviewed_source_target_changes': len(changed_targets),
     'excluded_metadata': excluded_metadata,
     'verified_project_units_after': len(final),
-    'unreviewed_catalog_entries': 6388 - changed_entries,
+    'unreviewed_catalog_entries': 6388 - len(reviewed_indices),
     'tmx_sha256': hashlib.sha256(tmx.encode()).hexdigest(),
     'tmx_bytes': len(tmx.encode()),
     'tm_commit_pending': True,

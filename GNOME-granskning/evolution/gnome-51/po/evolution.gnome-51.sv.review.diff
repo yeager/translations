@@ -1,5 +1,5 @@
 diff --git a/evolution.gnome-51.sv.original.po b/evolution.gnome-51.sv.reviewed.po
-index ced52f1e6..e438e3d41 100644
+index ced52f1e6..cba086c66 100644
 --- a/evolution.gnome-51.sv.original.po
 +++ b/evolution.gnome-51.sv.reviewed.po
 @@ -22,8 +22,8 @@ msgstr ""
@@ -1733,7 +1733,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:32
  msgid "Spell checking languages"
-@@ -1573,140 +1585,146 @@ msgid ""
+@@ -1573,152 +1585,158 @@ msgid ""
  "List of dictionary language codes used for spell checking, which had been "
  "used recently."
  msgstr ""
@@ -1918,29 +1918,69 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:58
  msgid ""
-@@ -1727,8 +1745,8 @@ msgid ""
+ "Automatically enable PGP or S/MIME signatures when replying to a message "
+ "which is also PGP or S/MIME signed."
+ msgstr ""
+-"Aktivera automatiska PGP eller S/MIME-signaturer vid svar på ett meddelande "
+-"som också var signerat med PGP eller S/MIME."
++"Aktivera automatiska PGP- eller S/MIME-signaturer när du svarar på ett "
++"meddelande som också är signerat med PGP eller S/MIME."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:59
+ msgid "Encode filenames in an Outlook/GMail way"
+-msgstr "Koda filnamn liknande Outlook/GMail"
++msgstr "Koda filnamn på Outlook-/Gmail-vis"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:60
+ msgid ""
+@@ -1727,37 +1745,34 @@ msgid ""
  "because they do not follow the RFC 2231, but use the incorrect RFC 2047 "
  "standard."
  msgstr ""
 -"Koda filnamn i e-postrubriker på samma sätt som Outlook eller GMail gör, för "
 -"att låta dem visa korrekta filnamn med UTF-8-bokstäver skickade av "
-+"Koda filnamn i e-postrubriker på samma sätt som Outlook eller GMail gör, för"
-+" att låta dem visa korrekta filnamn med UTF-8-bokstäver skickade av "
- "Evolution, därför att de inte följer RFC 2231 utan använder den felaktiga "
- "standarden RFC 2047."
+-"Evolution, därför att de inte följer RFC 2231 utan använder den felaktiga "
+-"standarden RFC 2047."
++"Koda filnamn i e-postrubriker på samma sätt som Outlook och Gmail gör, så "
++"att de visar filnamn med UTF-8-tecken som skickats från Evolution korrekt. "
++"De följer inte RFC 2231 utan använder den felaktiga standarden RFC 2047."
  
-@@ -1748,8 +1766,8 @@ msgstr ""
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:61
+ msgid "Send messages through Outbox folder"
+-msgstr "Skicka meddelanden via utkorgmapp"
++msgstr "Skicka meddelanden via utkorgen"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:62
+ msgid ""
+ "Always save messages to Outbox folder when sending, to let a user choose "
+ "when the messages should be sent."
+ msgstr ""
+-"Spara alltid meddelanden till mappen utkorg då de skickas, för att låta en "
+-"användare bestämma när meddelandena ska skickas."
++"Spara alltid meddelanden i utkorgen när de skickas, så att användaren kan "
++"välja när de ska skickas."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:63
  msgid ""
  "How long to delay Outbox flush when sending messages through Outbox folder"
- msgstr ""
+-msgstr ""
 -"Hur länge tömmande av utkorg ska fördröjas vid sändning av meddelanden genom "
 -"utkorgsmapp"
-+"Hur länge tömmande av utkorg ska fördröjas vid sändning av meddelanden genom"
-+" utkorgsmapp"
++msgstr "Fördröjning innan utkorgen töms vid sändning via utkorgen"
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:64
  msgid ""
-@@ -1769,8 +1787,8 @@ msgid ""
+ "A delay, in minutes, to wait for the Outbox folder flush. Less than 0 means "
+ "never flush, 0 means immediately, the rest is the delay interval in minutes."
+ msgstr ""
+-"En fördröjning i minuter att vänta på tömmande av utkorg. Mindre än 0 "
+-"betyder aldrig, 0 betyder omedelbart, resten är fördröjningsintervallet i "
++"Fördröjning i minuter innan utkorgen töms. Värden under 0 innebär att den "
++"aldrig töms, 0 att den töms direkt och övriga värden anger fördröjningen i "
+ "minuter."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:65
+@@ -1769,12 +1784,12 @@ msgid ""
  "Include selected signature only for new messages, but have no signature "
  "added for Replies or Forwards."
  msgstr ""
@@ -1951,7 +1991,51 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:67
  msgid "Put personalized signatures at the top of replies"
-@@ -1820,8 +1838,8 @@ msgid ""
+-msgstr "Lägg personliga signaturer längst upp i svar"
++msgstr "Placera personliga signaturer överst i svar"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:68
+ msgid ""
+@@ -1782,9 +1797,8 @@ msgid ""
+ "to a message. This determines whether the signature is placed at the top of "
+ "the message or the bottom."
+ msgstr ""
+-"Användare blir väldigt irriterade över placeringen av sin signatur när de "
+-"ska svara på ett meddelande. Detta bestämmer huruvida signaturen placeras "
+-"längst upp eller längst ner i meddelandet."
++"Användare kan bli mycket upprörda över var signaturen ska placeras i ett "
++"svar. Detta avgör om signaturen placeras överst eller nederst i meddelandet."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:69
+ msgid "Do not add signature delimiter"
+@@ -1795,8 +1809,8 @@ msgid ""
+ "Set to TRUE in case you do not want to add signature delimiter before your "
+ "signature when composing a mail."
+ msgstr ""
+-"Ställ in till TRUE (sant) om du inte vill lägga till en signaturavgränsare "
+-"före din signatur när du skriver ett meddelande."
++"Ange TRUE (sant) om signaturavgränsaren inte ska läggas till före signaturen"
++" när ett meddelande skrivs."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:71
+ msgid "Keep original message signature in replies"
+@@ -1807,12 +1821,12 @@ msgid ""
+ "When set to TRUE, keep original message signature in replies, otherwise "
+ "strip the signature and everything below it when replying to the message."
+ msgstr ""
+-"När inställd till TRUE (sant) behålls ursprungliga meddelandesignaturer i "
+-"svar, annars tas signaturen och allt under den bort då meddelandet besvaras."
++"Om värdet är TRUE behålls den ursprungliga meddelandesignaturen i svar. "
++"Annars tas signaturen och allt efter den bort när meddelandet besvaras."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:73
+ msgid "Ignore list Reply-To:"
+-msgstr "Ignorera listans Svara-till:"
++msgstr "Ignorera listans Reply-To:"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:74
+ msgid ""
+@@ -1820,36 +1834,34 @@ msgid ""
  "replies to the list, even when they ask Evolution to make a private reply. "
  "Setting this option to TRUE will attempt to ignore such Reply-To: headers, "
  "so that Evolution will do as you ask it. If you use the private reply "
@@ -1961,8 +2045,26 @@ index ced52f1e6..e438e3d41 100644
 +" it will do that. It works by comparing the Reply-To: header with a List-"
  "Post: header, if there is one."
  msgstr ""
- "Vissa sändlistor ställer in en Reply-To:-rubrik för att lura användare att "
-@@ -1840,11 +1858,11 @@ msgstr "Lista över lokalanpassade ”Re”"
+-"Vissa sändlistor ställer in en Reply-To:-rubrik för att lura användare att "
+-"skicka svar till listan, även när de frågar Evolution att göra ett privat "
+-"svar. Ställ in detta alternativ till TRUE (sant) kommer att försöka att "
+-"ignorera sådana Reply-To:-rubriker, så att Evolution kommer att göra som du "
+-"vill. Om du vill använda åtgärden för privata svar så kommer den att svara "
+-"privat, men om du använder åtgärden ”Svara till lista” så kommer den att "
+-"göra det. Den fungerar så att den jämför rubriken Reply-To: med rubriken "
+-"List-Post:, om det finns någon."
++"Vissa sändlistor anger en Reply-To:-rubrik för att lura användare att skicka"
++" svar till listan, även när de ber Evolution att svara privat. Om det här "
++"alternativet är TRUE försöker Evolution ignorera sådana Reply-To:-rubriker "
++"och följa ditt val. Med åtgärden för privat svar skickas svaret privat; med "
++"åtgärden ”Svara till lista” skickas det till listan. Detta görs genom att "
++"jämföra Reply-To:-rubriken med List-Post:-rubriken, om en sådan finns."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:75
+ msgid "List of localized “Re”"
+-msgstr "Lista över lokalanpassade ”Re”"
++msgstr "Lista över lokaliserade svarsprefix (till exempel ”Sv”)"
+ 
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:76
  msgid ""
  "Comma-separated list of localized “Re” abbreviations to skip in a subject "
@@ -1973,23 +2075,158 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
 -"Kommaseparerad lista över lokalanpassade ”Re”-förkortningar att hoppa över i "
 -"en ämnestext vid svar på ett meddelande, som ett tillägg till "
-+"Kommaseparerad lista över lokalanpassade ”Re”-förkortningar att hoppa över i"
-+" en ämnestext vid svar på ett meddelande, som ett tillägg till "
- "standardprefixet ”Re”. Ett exempel är ”SV,AV”."
+-"standardprefixet ”Re”. Ett exempel är ”SV,AV”."
++"Kommaseparerad lista över lokaliserade varianter av ”Re” som ska hoppas över"
++" i ämnesraden när ett meddelande besvaras, utöver standardprefixet ”Re”. "
++"Exempel: ”SV,AV”."
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:77
-@@ -1872,8 +1890,8 @@ msgid ""
+ msgid "List of localized “Re” separators"
+-msgstr "Lista över lokalanpassade ”Re”-avskiljare"
++msgstr "Lista över lokaliserade avskiljare för svarsprefix"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:78
+ msgid ""
+@@ -1857,13 +1869,13 @@ msgid ""
+ "replying to a message, as an addition to the standard “:” and the Unicode "
+ "“︰” separators."
+ msgstr ""
+-"Lista över lokalanpassade ”Re”-avskiljare, används för att hoppa över i en "
+-"ämnestext vid svar på ett meddelande, som ett tillägg till "
+-"standardavskiljarna ”:” och Unicodes ”︰”."
++"Lista över lokaliserade avskiljare för ”Re” som ska hoppas över i ämnesraden"
++" när ett meddelande besvaras, utöver standardavskiljarna ”:” och Unicode-"
++"tecknet ”︰”."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:79
+ msgid "Use localized “Fwd”/“Re” in message Subject"
+-msgstr "Använd lokalanpassade ”Fwd”/”Re” i meddelandeämne"
++msgstr "Använd lokaliserade prefix för vidarebefordran och svar i ämnesraden"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:80
+ msgid ""
+@@ -1871,9 +1883,9 @@ msgid ""
+ "forward as provided by current locale translation, otherwise uses "
  "unlocalized version."
  msgstr ""
- "När inställd till true (sant) används lokalanpassade ”Fwd”/”Re” i "
+-"När inställd till true (sant) används lokalanpassade ”Fwd”/”Re” i "
 -"meddelandeämnet vid svar och vidarebefordran i enlighet med översättning för "
 -"aktuell lokal, i annat fall används den ej lokalanpassade versionen."
-+"meddelandeämnet vid svar och vidarebefordran i enlighet med översättning för"
-+" aktuell lokal, i annat fall används den ej lokalanpassade versionen."
++"Om värdet är true används ämnesradens lokaliserade prefix för "
++"vidarebefordran och svar från aktuell översättning. Annars används den icke-"
++"lokaliserade versionen."
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:81
  msgid "Number of characters for wrapping"
-@@ -1969,8 +1987,8 @@ msgstr "Konvertera tid i svarsrubriker till lokal tid"
+@@ -1881,43 +1893,40 @@ msgstr "Antal tecken för radbrytning"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:82
+ msgid "Will autowrap lines after given number of characters."
+-msgstr "Kommer automatiskt radbryta text efter det angivna antalet tecken."
++msgstr "Radbryt automatiskt efter det angivna antalet tecken."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:83
+ msgid ""
+ "Number of To and CC recipients to ask “prompt-on-many-to-cc-recips” from"
+ msgstr ""
+-"Antal Till- och Kopia-mottagare från vilket ”prompt-on-many-to-cc-recips” "
+-"frågas"
++"Antal Till- och Kopia-mottagare som ska utlösa frågan ”prompt-on-many-to-cc-"
++"recips”"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:84
+ msgid ""
+ "When to ask, when the number of To and CC recipients reaches this value."
+ msgstr ""
+-"När en fråga ska ställas när antalet Till- och Kopia-mottagare når detta "
+-"värde."
++"Visa en fråga när antalet Till- och Kopia-mottagare når det här värdet."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:85
+ msgid "Whether to always show main toolbar"
+-msgstr "Huruvida huvudverktygsfältet alltid ska visas"
++msgstr "Visa alltid huvudverktygsfältet"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:86
+ msgid "If set to “true”, the main toolbar will be visible."
+-msgstr "Om satt till ”true” (sant) kommer huvudverktygsfältet vara synligt."
++msgstr "Om värdet är ”true” visas huvudverktygsfältet."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:87
+ msgid "Whether to always show edit toolbar"
+-msgstr "Huruvida redigeringsverktygsfältet alltid ska visas"
++msgstr "Visa alltid redigeringsverktygsfältet"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:88
+ msgid "If set to “true”, the edit toolbar will be visible."
+-msgstr ""
+-"Om satt till ”true” (sant) kommer redigeringsverktygsfältet vara synligt."
++msgstr "Om värdet är ”true” visas redigeringsverktygsfältet."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:89
+ msgid "Whether to always show Sign and Encrypt buttons on the toolbar"
+-msgstr ""
+-"Huruvida knapparna Signera och Kryptera alltid ska visas i verktygsfältet"
++msgstr "Visa alltid knapparna Signera och Kryptera i verktygsfältet"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:90
+ msgid ""
+@@ -1925,9 +1934,9 @@ msgid ""
+ "always shown in the composer’s toolbar. Otherwise they are shown only when "
+ "being used."
+ msgstr ""
+-"Om satt till ”true” (sant) visas knapparna Signera och Kryptera för PGP "
+-"eller S/MIME alltid i redigerarens verktygsfält. Annars visas de bara då de "
+-"används."
++"Om värdet är ”true” visas knapparna Signera och Kryptera för PGP eller "
++"S/MIME alltid i meddelanderedigerarens verktygsfält. Annars visas de bara "
++"när de används."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:91
+ msgid "Wrap quoted text in replies"
+@@ -1935,58 +1944,57 @@ msgstr "Radbryt citerad text i svar"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:92
+ msgid "If set to “true” quoted text in replies will be wrapped."
+-msgstr "Om satt till ”true” (sant) kommer citerad text i svar att radbrytas."
++msgstr "Om värdet är ”true” radbryts citerad text i svar."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:93
+ msgid "Paste plain text as preformatted"
+-msgstr "Klistra in vanlig text som förformaterad"
++msgstr "Klistra in oformaterad text som förformaterad"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:94
+ msgid ""
+ "When set, paste a plain text into the composer body as Preformatted "
+ "paragraph. When not set, paste it as Normal paragraph."
+ msgstr ""
+-"När inställd klistras vanlig text in i redigerarens text som ett "
+-"förformaterat stycke. När inte inställd klistras den in som ett normalt "
+-"stycke."
++"Om detta är aktiverat klistras oformaterad text in i meddelanderedigeraren "
++"som ett förformaterat stycke. Annars klistras den in som ett normalt stycke."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:95
+ msgid "Convert UTC time in reply credits to local time"
+-msgstr "Konvertera UTC-tid i svarsrubriker till lokal tid"
++msgstr "Konvertera UTC-tid i svarsinledningen till lokal tid"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:96
+ msgid ""
+ "Whether the time in reply credits should be converted to local time when "
+ "it’s in UTC in the message."
+ msgstr ""
+-"Huruvida tiden i svarsrubriker ska konverteras till lokal tid då den är i "
+-"UTC i meddelandet."
++"Anger om tiden i svarsinledningen ska konverteras till lokal tid när den är "
++"i UTC i meddelandet."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:97
+ msgid "Convert time in reply credits to local time"
+-msgstr "Konvertera tid i svarsrubriker till lokal tid"
++msgstr "Konvertera tid i svarsinledningen till lokal tid"
+ 
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:98
  msgid ""
  "Whether the time in reply credits should be converted to local time. This "
@@ -1998,9 +2235,44 @@ index ced52f1e6..e438e3d41 100644
 +"converts any time, not only UTC times, for which “composer-reply-credits-"
 +"utc-to-localtime” can be used."
  msgstr ""
- "Huruvida tiden i svarsrubriker ska konverteras till lokal tid. Detta "
- "konverterar alla tider, inte bara UTC-tider, för vilket ”composer-reply-"
-@@ -2007,12 +2025,12 @@ msgstr ""
+-"Huruvida tiden i svarsrubriker ska konverteras till lokal tid. Detta "
+-"konverterar alla tider, inte bara UTC-tider, för vilket ”composer-reply-"
+-"credits-utc-to-localtime” kan användas."
++"Ska tidsangivelsen i svarsinledningen konverteras till lokal tid? Detta "
++"gäller alla tider, inte bara UTC-tider, som inställningen ”composer-reply-"
++"credits-utc-to-localtime” kan användas för."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:99
+ msgid "Use user date format in reply credits"
+-msgstr "Använd användarens datumformat i svarsrubriker"
++msgstr "Använd användarens datumformat i svarsinledningen"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:100
+ msgid ""
+ "Whether the date in reply credits should be shown in the user date format. "
+ "If unset, shows the header value from the original message."
+ msgstr ""
+-"Huruvida datumet i svarsrubriker ska visas i användarens datumformat. Om "
+-"inte satt visas rubrikvärdet från det ursprungliga meddelandet."
++"Ska datumet i svarsinledningen visas i användarens datumformat? Om detta "
++"inte är aktiverat visas rubrikvärdet från det ursprungliga meddelandet."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:101
+ msgid "Mark replied to messages as read"
+@@ -1997,46 +2005,45 @@ msgid ""
+ "When replying to a message and marking it as being replied to, then whether "
+ "also mark it as read."
+ msgstr ""
+-"Då ett meddelande besvaras och markeras som besvarat, huruvida det då också "
+-"ska markeras som läst."
++"Anger om meddelandet även ska markeras som läst när det besvaras och "
++"markeras som besvarat."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:103
+ msgid "Whether start Plain Text composer with Preformatted paragraph mode"
+ msgstr ""
+-"Huruvida redigerare för vanlig text ska startas med förformaterat styckeläge"
++"Ska redigeraren för oformaterad text starta i förformaterat styckeläge?"
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:104
  msgid ""
@@ -2009,40 +2281,192 @@ index ced52f1e6..e438e3d41 100644
 +"When set to true, new Plain Text messages will have preselected Preformatted"
 +" paragraph mode. The Normal paragraph mode will be used when set to false."
  msgstr ""
- "När inställd till true (sant), kommer nya vanliga textmeddelanden att "
+-"När inställd till true (sant), kommer nya vanliga textmeddelanden att "
 -"använda förformaterat styckeläge. Styckeläget Normal kommer att användas vid "
 -"false (falskt)."
-+"använda förformaterat styckeläge. Styckeläget Normal kommer att användas vid"
-+" false (falskt)."
++"När detta är aktiverat används förformaterat styckeläge för nya meddelanden "
++"med oformaterad text. Annars används normalt styckeläge."
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:105
  msgid "Whether to obey Content-Disposition:inline message header hint"
-@@ -2077,8 +2095,8 @@ msgstr ""
+-msgstr "Huruvida meddelanderubriktipset Content-Disposition:inline ska lydas"
++msgstr "Ska ledtråden Content-Disposition:inline i meddelanderubriken följas?"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:106
+ msgid ""
+ "Set to “false” to block automatic display of attachments with Content-"
+ "Disposition: inline."
+ msgstr ""
+-"Ställ in till ”false” (falskt) för att blockera automatisk visning av "
+-"bilagor med Content-Disposition: inline."
++"Ange ”false” för att blockera automatisk visning av bilagor med Content-"
++"Disposition: inline."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:107
+ msgid "Save file format for drag-and-drop operation"
+-msgstr "Filformat att spara i vid dra-och-släpp-operationer"
++msgstr "Filformat att spara i vid dra-och-släpp"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:108
+ msgid ""
+ "Can be either “mbox”, “eml” or “pdf”. The “eml” can switch to the “mbox” "
+ "when there is more than one message selected."
+ msgstr ""
+-"Kan varken vara ”mbox”, ”eml” or ”pdf”. ”eml” kan växla till ”mbox” när mer "
+-"än ett meddelande markerats."
++"Kan vara ”mbox”, ”eml” eller ”pdf”. Om flera meddelanden är markerade växlas"
++" ”eml” till ”mbox”."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:109
+ msgid "Show image animations"
+@@ -2052,78 +2059,77 @@ msgstr ""
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:111
+ msgid "Enable or disable type ahead search feature"
+-msgstr "Aktivera eller inaktivera sökfunktion för förhandsinmatning"
++msgstr "Aktivera eller inaktivera sökning medan du skriver"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:112
+ msgid ""
+ "Enable the sidebar search feature to allow interactive searching of folder "
+ "names."
+ msgstr ""
+-"Aktivera sidopanelens sökfunktion för att tillåta interaktiv sökning efter "
+-"mappnamn."
++"Aktivera sökning i sidopanelen för att söka interaktivt bland mappnamn."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:113
+ msgid "Enable or disable magic space bar"
+-msgstr "Aktivera eller inaktivera magiskt blanksteg"
++msgstr "Aktivera eller inaktivera rullning med blankstegstangenten"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:114
+ msgid ""
+ "Enable this to use Space bar key to scroll in message preview, message list "
+ "and folders."
+ msgstr ""
+-"Aktivera denna för att använda Magiskt blanksteg för att rulla i "
+-"förhandsgranskning av meddelanden, meddelandelistor och mappar."
++"Aktivera detta om du vill använda blankstegstangenten för att rulla i "
++"meddelandeförhandsvisningen, meddelandelistan och mapplistan."
+ 
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:115
  msgid "Enable to use a similar message list view settings for all folders"
  msgstr ""
 -"Aktivera för att använda liknande visningsinställningar för meddelandelistor "
 -"för alla mappar"
-+"Aktivera för att använda liknande visningsinställningar för meddelandelistor"
-+" för alla mappar"
++"Använd liknande visningsinställningar för meddelandelistor i alla mappar"
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:116
  msgid "Enable to use a similar message list view settings for all folders."
-@@ -2139,9 +2157,10 @@ msgid ""
+ msgstr ""
+-"Aktivera för att använda liknande listvisningsinställningar för alla mappar."
++"Använd liknande visningsinställningar för meddelandelistor i alla mappar."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:117
+ msgid "Enable to use the same search settings for all folders"
+-msgstr "Aktivera för att använda samma sökinställningar för alla mappar"
++msgstr "Använd samma sökinställningar i alla mappar"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:118
+ msgid "This is considered only in combination with the 'global-view-setting'."
+-msgstr "Detta övervägs endast i kombination med ”global-view-setting”."
++msgstr "Gäller endast tillsammans med inställningen ”global-view-setting”."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:119
+ msgid "Mark citations in the message “Preview”"
+-msgstr "Markera citat i meddelandets ”förhandsgranskning”"
++msgstr "Markera citat i meddelandeförhandsvisningen"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:120
+ msgid "Mark citations in the message “Preview”."
+-msgstr "Markera citat i förhandsgranskningen av meddelande."
++msgstr "Markera citat i meddelandeförhandsvisningen."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:121
+ msgid "Citation highlight color"
+-msgstr "Färgmarkeringsfärg för citat"
++msgstr "Färg för citatmarkering"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:122
+ msgid "Citation highlight color."
+-msgstr "Färgmarkeringsfärg för citat."
++msgstr "Färg för citatmarkering."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:123
+ msgid "Enable/disable caret mode"
+-msgstr "Aktivera/inaktivera markörläge"
++msgstr "Aktivera/inaktivera textmarkörläge"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:124
+ msgid "Enable caret mode, so that you can see a cursor when reading mail."
+-msgstr "Aktivera markörläge, så att du ser en markör när du läser e-post."
++msgstr ""
++"Aktivera textmarkörläge så att en textmarkör visas när du läser e-post."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:125
+ msgid "Default charset in which to display messages"
+-msgstr "Standardteckentabell som ska användas vid visning av meddelanden"
++msgstr "Standardteckenkodning för visning av meddelanden"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:126
+ msgid "Default charset in which to display messages."
+-msgstr "Standardteckentabell som ska användas vid visning av meddelanden."
++msgstr "Standardteckenkodning för visning av meddelanden."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:127
+ msgid "Automatically load images for HTML messages over HTTP"
+@@ -2139,13 +2145,13 @@ msgid ""
  "content, while the download is not allowed for the user or the site, then "
  "show a notification about it on top of the preview panel."
  msgstr ""
 -"När förhandsgranskning av meddelanden visar ett meddelande som kräver att få "
 -"hämta fjärrinnehåll medan hämtning inte är tillåten för användaren eller "
 -"platsen, visa då en avisering om det längst upp i förhandsgranskningspanelen."
-+"När förhandsgranskning av meddelanden visar ett meddelande som kräver att få"
-+" hämta fjärrinnehåll medan hämtning inte är tillåten för användaren eller "
-+"platsen, visa då en avisering om det längst upp i "
-+"förhandsgranskningspanelen."
++"Om förhandsvisningen visar ett meddelande som försöker hämta fjärrinnehåll, "
++"men användaren eller webbplatsen inte tillåter hämtningen, visas en "
++"avisering överst i förhandsvisningspanelen."
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:130
  msgid "Show Animations"
-@@ -2204,8 +2223,8 @@ msgstr "Markera alltid som läst efter angiven tidsgräns"
+-msgstr "Visa animationer"
++msgstr "Visa animeringar"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:131
+ msgid "Show animated images as animations."
+@@ -2157,7 +2163,7 @@ msgstr "Visa alla meddelanderubriker"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:133
+ msgid "Show all the headers when viewing a messages."
+-msgstr "Visa alla rubriker när meddelanden visas."
++msgstr "Visa alla rubriker när ett meddelande visas."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:134
+ msgid "List of headers to show when viewing a message."
+@@ -2169,17 +2175,17 @@ msgid ""
+ "indicating whether the header is enabled. Disabled headers are not shown "
+ "when viewing a message, but are still listed in Preferences."
+ msgstr ""
+-"Varje rubrik är representerad som ett par: rubrikens namn, och ett booleskt "
+-"värde som indikerar huruvida rubriken är påslagen. Avslagna rubriker visas "
+-"inte när ett meddelande visas, men är fortfarande listade i Inställningar."
++"Varje rubrik representeras av ett par: rubriknamnet och ett booleskt värde "
++"som anger om rubriken är aktiverad. Inaktiverade rubriker visas inte när ett"
++" meddelande visas, men finns ändå med i Inställningar."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:136
+ msgid "Show photo of the sender"
+-msgstr "Visa fotot av avsändaren"
++msgstr "Visa avsändarens foto"
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:137
+ msgid "Show the photo of the sender in the message reading pane."
+-msgstr "Visa avsändarens foto i meddelandets läsningspanel."
++msgstr "Visa avsändarens foto i meddelandets läsruta."
+ 
+ #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:138
+ msgid "Search libravatar.org for photo of the sender"
+@@ -2204,8 +2210,8 @@ msgstr "Markera alltid som läst efter angiven tidsgräns"
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:143
  msgid ""
@@ -2053,7 +2477,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Om satt till true (sant) kommer markerat meddelande sättas som oläst efter "
  "att tidsgränsen uppnåtts även efter mappbyte."
-@@ -2227,7 +2246,8 @@ msgid ""
+@@ -2227,7 +2233,8 @@ msgid ""
  "Show Attachment Bar below the message preview pane when the message has "
  "attachments."
  msgstr ""
@@ -2063,7 +2487,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:148
  msgid "Sender email-address column in the message list"
-@@ -2245,7 +2265,8 @@ msgstr "Visa borttagna meddelanden i meddelandelistan"
+@@ -2245,7 +2252,8 @@ msgstr "Visa borttagna meddelanden i meddelandelistan"
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:151
  msgid "Show deleted messages (with a strike-through) in the message-list."
@@ -2073,7 +2497,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:152
  msgid "Show junk messages in the message-list"
-@@ -2363,11 +2384,11 @@ msgstr ""
+@@ -2363,11 +2371,11 @@ msgstr ""
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:174
  msgid ""
  "When set to false, the mail addresses which contain both the name and the "
@@ -2089,7 +2513,7 @@ index ced52f1e6..e438e3d41 100644
  "namndelen, utan det faktiska e-postmeddelandet, med namnet klickbart."
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:175
-@@ -2415,7 +2436,8 @@ msgstr "Huruvida trådars undernivåer alltid sorteras stigande"
+@@ -2415,7 +2423,8 @@ msgstr "Huruvida trådars undernivåer alltid sorteras stigande"
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:182
  msgid ""
  "This setting specifies whether the thread children should be sorted always "
@@ -2099,7 +2523,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Den här inställningen anger huruvida undernivåer i trådar alltid ska "
  "sorteras stigande, i stället för att använda samma sorteringsordning som på "
-@@ -2439,8 +2461,8 @@ msgstr "Huruvida platta trådar ska genereras"
+@@ -2439,8 +2448,8 @@ msgstr "Huruvida platta trådar ska genereras"
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:186
  msgid ""
@@ -2110,7 +2534,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Ställ in till true (sant) för att generera platta trådar. Det vill säga att "
  "tråden bara kommer ha en nivå utan undernivåer."
-@@ -2451,10 +2473,10 @@ msgstr "Sortera konton i alfabetisk ordning i ett mappträd"
+@@ -2451,10 +2460,10 @@ msgstr "Sortera konton i alfabetisk ordning i ett mappträd"
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:188
  msgid ""
@@ -2125,7 +2549,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Talar om hur konton ska sorteras i ett mappträd som används i en e-postvy. "
  "När inställd till sant kommer konton att sorteras i alfabetisk ordning, med "
-@@ -2492,8 +2514,8 @@ msgid ""
+@@ -2492,8 +2501,8 @@ msgid ""
  "one minute after the last action invocation."
  msgstr ""
  "Huruvida utkorgen ska tömmas efter att filtreringen är färdig. Tömning av "
@@ -2136,7 +2560,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:195
  msgid "Default forward style"
-@@ -2521,8 +2543,8 @@ msgid ""
+@@ -2521,8 +2530,8 @@ msgid ""
  "Prompt the user when he or she tries to send a message with a key "
  "accelerator."
  msgstr ""
@@ -2147,7 +2571,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:200
  msgid "Prompt on empty subject"
-@@ -2577,12 +2599,12 @@ msgstr ""
+@@ -2577,12 +2586,12 @@ msgstr ""
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:211
  msgid ""
@@ -2164,7 +2588,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:212
  msgid "Prompt when user only fills Bcc"
-@@ -2634,9 +2656,9 @@ msgstr "Fråga när meddelanden tas bort från sökmappar"
+@@ -2634,9 +2643,9 @@ msgstr "Fråga när meddelanden tas bort från sökmappar"
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:221
  msgid ""
@@ -2177,7 +2601,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Den inaktiverar/aktiverar funktionen för upprepade varningar om att "
  "borttagning av meddelanden från en sökmapp permanent tar bort meddelandet, "
-@@ -2650,7 +2672,8 @@ msgstr "Frågar huruvida en mapp får kopieras genom dra-och-släpp i mappträde
+@@ -2650,7 +2659,8 @@ msgstr "Frågar huruvida en mapp får kopieras genom dra-och-släpp i mappträde
  msgid ""
  "Possible values are: “never” — do not allow copy with drag-and-drop of "
  "folders in folder tree, “always” — allow copy with drag-and-drop of folders "
@@ -2187,7 +2611,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Möjliga värden är: ”never” — tillåt inte kopiering genom dra-och-släpp i "
  "mappträdet, ”always” — tillåt kopiering genom dra-och-släpp av mappar i "
-@@ -2665,7 +2688,8 @@ msgstr "Frågar huruvida en mapp får flyttas genom dra-och-släpp i mappträdet
+@@ -2665,7 +2675,8 @@ msgstr "Frågar huruvida en mapp får flyttas genom dra-och-släpp i mappträdet
  msgid ""
  "Possible values are: “never” — do not allow move with drag-and-drop of "
  "folders in folder tree, “always” — allow move with drag-and-drop of folders "
@@ -2197,7 +2621,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Möjliga värden är: ”never” — tillåt inte flytt genom dra-och-släpp i "
  "mappträdet, ”always” — tillåt kopiering genom dra-och-släpp av mappar i "
-@@ -2690,13 +2714,14 @@ msgstr "Fråga när sändlista kapar privata svar"
+@@ -2690,13 +2701,14 @@ msgstr "Fråga när sändlista kapar privata svar"
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:229
  msgid ""
@@ -2216,7 +2640,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:230
  msgid "Prompt when replying to many recipients"
-@@ -2724,7 +2749,8 @@ msgid ""
+@@ -2724,7 +2736,8 @@ msgid ""
  "composer format and the content needs to lose its formatting."
  msgstr ""
  "Den inaktiverar/aktiverar funktionen för upprepade varningar om att du "
@@ -2226,7 +2650,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:234
  msgid "Prompt when sending to many To and CC recipients"
-@@ -2810,8 +2836,8 @@ msgid ""
+@@ -2810,8 +2823,8 @@ msgid ""
  "Show the original “Date” header with a user preferred format and in the "
  "local time zone value beside it."
  msgstr ""
@@ -2237,7 +2661,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:250
  msgid "List of Labels and their associated colors"
-@@ -2879,8 +2905,8 @@ msgstr ""
+@@ -2879,8 +2892,8 @@ msgstr ""
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:262
  msgid "Determines whether to lookup in address book for sender email"
  msgstr ""
@@ -2248,7 +2672,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:263
  msgid ""
-@@ -2889,9 +2915,9 @@ msgid ""
+@@ -2889,9 +2902,9 @@ msgid ""
  "can be slow, if remote address books (like LDAP) are marked for "
  "autocompletion."
  msgstr ""
@@ -2261,7 +2685,7 @@ index ced52f1e6..e438e3d41 100644
  "Uppslagningen kan vara långsam om fjärradressböcker (som LDAP) är markerade "
  "för automatisk komplettering."
  
-@@ -2900,22 +2926,24 @@ msgid ""
+@@ -2900,22 +2913,24 @@ msgid ""
  "Determines whether to look up addresses for junk filtering in local address "
  "book only"
  msgstr ""
@@ -2293,7 +2717,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:267
  msgid ""
-@@ -3012,10 +3040,10 @@ msgstr "Tillåt tömning i virtuella mappar"
+@@ -3012,10 +3027,10 @@ msgstr "Tillåt tömning i virtuella mappar"
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:284
  msgid ""
@@ -2308,7 +2732,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Aktiverar tömning i virtuella mappar, vilket betyder att Mapp→Töm kommer "
  "vara anropbar i virtuella mappar, medan tömningen själv kommer att göras i "
-@@ -3197,8 +3225,8 @@ msgstr "Lägg signaturen längst upp i meddelandet"
+@@ -3197,8 +3212,8 @@ msgstr "Lägg signaturen längst upp i meddelandet"
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:319
  msgid ""
@@ -2319,7 +2743,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Detta avgör huruvida signaturen placeras högst upp i meddelandet eller "
  "längst ner vid Alternativt svar."
-@@ -3227,8 +3255,8 @@ msgstr ""
+@@ -3227,8 +3242,8 @@ msgstr ""
  # TODO: Whether TO set
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:324
  msgid ""
@@ -2330,7 +2754,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Huruvida ”body” ska ställas in i mailto:-URI som förformaterad styckestil. "
  "Om inställd till ”false” kommer styckestilen Normal att användas."
-@@ -3266,8 +3294,8 @@ msgid ""
+@@ -3266,8 +3281,8 @@ msgid ""
  msgstr ""
  "Värdet ”off” inaktiverar fullständigt uppslagning av certifikat; värdet "
  "”autocompleted” tillhandahåller endast certifikat för automatiskt "
@@ -2341,7 +2765,7 @@ index ced52f1e6..e438e3d41 100644
  "komplettering."
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:329
-@@ -3281,7 +3309,8 @@ msgid ""
+@@ -3281,7 +3296,8 @@ msgid ""
  "messages for offline use. The option is disabled by default."
  msgstr ""
  "Om aktiverat körs synkronisering av meddelanden för frånkopplad användning "
@@ -2351,7 +2775,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:331
  msgid "Whether display delivery notification parts inline."
-@@ -3289,13 +3318,14 @@ msgstr "Huruvida leveransaviseringar ska visas infogade."
+@@ -3289,13 +3305,14 @@ msgstr "Huruvida leveransaviseringar ska visas infogade."
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:332
  msgid ""
@@ -2369,7 +2793,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:333
  msgid "Whether unset colors provided in HTML mails."
  msgstr "Huruvida undvika använda färger tillhandahållna i HTML-meddelanden."
-@@ -3313,13 +3343,13 @@ msgid ""
+@@ -3313,13 +3330,13 @@ msgid ""
  "Whether to preserve expand state of the folders when calling Copy/Move to "
  "Folder."
  msgstr ""
@@ -2387,7 +2811,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Om aktiverad kommer dialogrutan Kopiera/Flytta till mapp bevara "
  "expansionstillståndet för mapparna i dialogrutan, annars kommer alla "
-@@ -3370,8 +3400,8 @@ msgid ""
+@@ -3370,8 +3387,8 @@ msgid ""
  "Disabling the sanitization allows to use the Markdown editor as a very "
  "simple text editor without mangling the input text."
  msgstr ""
@@ -2398,7 +2822,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:345
  msgid "Show unread count in folder tree"
-@@ -3410,8 +3440,8 @@ msgid ""
+@@ -3410,8 +3427,8 @@ msgid ""
  "of the text without label, like: \"label [1] ...... [1] href\""
  msgstr ""
  "Möjliga värden: ”none” - lagra inte href i klartexten; ”inline” - visa href "
@@ -2409,7 +2833,7 @@ index ced52f1e6..e438e3d41 100644
  "”reference-without-label” - visa href som referens till slutet av texten "
  "utan etikett, som: \"label [1] ...... [1] href\""
  
-@@ -3441,9 +3471,9 @@ msgstr "Ställ in mappens textfärg för när den har fått ett nytt meddelande"
+@@ -3441,9 +3458,9 @@ msgstr "Ställ in mappens textfärg för när den har fått ett nytt meddelande"
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:355
  msgid ""
@@ -2422,7 +2846,7 @@ index ced52f1e6..e438e3d41 100644
  "color. A value 'auto' will pick a suitable blue color for the current color "
  "theme."
  msgstr ""
-@@ -3504,8 +3534,8 @@ msgstr ""
+@@ -3504,8 +3521,8 @@ msgstr ""
  
  #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:364
  msgid ""
@@ -2433,7 +2857,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "(Föråldrad) Frågar huruvida meddelandefönstret ska stängas när användaren "
  "vidarebefordrar eller svarar på meddelandet som visas i fönstret"
-@@ -3531,7 +3561,8 @@ msgstr ""
+@@ -3531,7 +3548,8 @@ msgstr ""
  "sedan de bifogades till meddelandet."
  
  #. Translators: This is a list of words for the attach reminder plugin to look
@@ -2443,7 +2867,7 @@ index ced52f1e6..e438e3d41 100644
  #. indicate that an attachment should have been attached to the message.
  #: ../data/org.gnome.evolution.plugin.attachment-reminder.gschema.xml.in.h:4
  msgid "['attachment','attaching','attached','enclosed']"
-@@ -3630,9 +3661,9 @@ msgstr "Lista över anpassade rubriker"
+@@ -3630,9 +3648,9 @@ msgstr "Lista över anpassade rubriker"
  
  #: ../data/org.gnome.evolution.plugin.email-custom-header.gschema.xml.in.h:2
  msgid ""
@@ -2456,7 +2880,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Denna nyckel anger listan över anpassade rubriker som du kan lägga till i "
  "ett utgående meddelande. Formatet är att ange en rubrik och rubrikvärde är: "
-@@ -3716,8 +3747,8 @@ msgstr "Visa en dagsagenda för inbjudans starttid"
+@@ -3716,8 +3734,8 @@ msgstr "Visa en dagsagenda för inbjudans starttid"
  
  #: ../data/org.gnome.evolution.plugin.itip.gschema.xml.in.h:10
  msgid ""
@@ -2467,7 +2891,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Visa en dagsagenda, evenemang för dagen kring evenemangets starttid i "
  "inbjudningsmeddelandet"
-@@ -3744,7 +3775,8 @@ msgstr "Aktivera ikon i aviseringsyta."
+@@ -3744,7 +3762,8 @@ msgstr "Aktivera ikon i aviseringsyta."
  
  #: ../data/org.gnome.evolution.plugin.mail-notification.gschema.xml.in.h:6
  msgid "Show new mail icon in notification area when new messages arrive."
@@ -2477,7 +2901,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.plugin.mail-notification.gschema.xml.in.h:7
  msgid "Popup message together with the icon."
-@@ -3765,8 +3797,8 @@ msgid ""
+@@ -3765,8 +3784,8 @@ msgid ""
  "the “notify-sound-beep”, “notify-sound-file”, “notify-sound-play-file” and "
  "“notify-sound-use-theme” keys are disregarded."
  msgstr ""
@@ -2488,7 +2912,7 @@ index ced52f1e6..e438e3d41 100644
  "file”, ”notify-sound-play-file” och ”notify-sound-use-theme” att inte "
  "användas."
  
-@@ -3796,8 +3828,8 @@ msgstr "Huruvida en ljudfil ska spelas upp."
+@@ -3796,8 +3815,8 @@ msgstr "Huruvida en ljudfil ska spelas upp."
  
  #: ../data/org.gnome.evolution.plugin.mail-notification.gschema.xml.in.h:16
  msgid ""
@@ -2499,7 +2923,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Huruvida en ljudfil ska spelas upp när nya meddelanden anländer. Namnet på "
  "ljudfilen anges av nyckeln ”notify-sound-file”."
-@@ -3827,13 +3859,14 @@ msgstr "Läge att använda för visning av e-post"
+@@ -3827,13 +3846,14 @@ msgstr "Läge att använda för visning av e-post"
  msgid ""
  "The mode to use for displaying mails. “normal” makes Evolution choose the "
  "best part to show, “prefer_plain” makes it use the text part, if present, "
@@ -2520,7 +2944,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.plugin.prefer-plain.gschema.xml.in.h:3
  msgid "Whether to show suppressed HTML output"
-@@ -3869,12 +3902,13 @@ msgid ""
+@@ -3869,12 +3889,13 @@ msgid ""
  "should match the From address precisely."
  msgstr ""
  "Listan är på formatet 'mottagare&lt;tabb&gt;avsändare', där mottagaren kan "
@@ -2537,7 +2961,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.plugin.templates.gschema.xml.in.h:1
  msgid ""
-@@ -3939,7 +3973,8 @@ msgid "Start in offline mode"
+@@ -3939,7 +3960,8 @@ msgid "Start in offline mode"
  msgstr "Starta i frånkopplat läge"
  
  #: ../data/org.gnome.evolution.shell.gschema.xml.in.h:12
@@ -2547,7 +2971,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Huruvida Evolution kommer att starta i frånkopplat läge i stället för "
  "anslutet läge."
-@@ -4066,7 +4101,8 @@ msgstr ""
+@@ -4066,7 +4088,8 @@ msgstr ""
  #: ../data/org.gnome.evolution.shell.gschema.xml.in.h:38
  msgid "Prefix of the URI to use to search the web with selected text."
  msgstr ""
@@ -2557,7 +2981,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.shell.gschema.xml.in.h:39
  msgid ""
-@@ -4088,8 +4124,8 @@ msgid ""
+@@ -4088,8 +4111,8 @@ msgid ""
  "setting controls the absolute smallest size. Values other than 0 can "
  "potentially break page layouts. Negative values are treated as 0."
  msgstr ""
@@ -2568,7 +2992,7 @@ index ced52f1e6..e438e3d41 100644
  "potentiellt förstöra sidlayouter. Negativa värden behandlas som 0."
  
  #: ../data/org.gnome.evolution.shell.gschema.xml.in.h:42
-@@ -4165,14 +4201,14 @@ msgstr "Huruvida symboliska ikoner ska föredras"
+@@ -4165,14 +4188,14 @@ msgstr "Huruvida symboliska ikoner ska föredras"
  msgid ""
  "Controls whether the application should prefer symbolic icons or not. The "
  "'auto' value detects whether the icon theme is using symbolic icons. Note "
@@ -2587,7 +3011,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.shell.gschema.xml.in.h:54
  msgid "Custom command to convert markdown into HTML"
-@@ -4200,8 +4236,8 @@ msgid ""
+@@ -4200,8 +4223,8 @@ msgid ""
  "Additional argument to use with markdown-to-html-command when want to get "
  "source position in the output HTML"
  msgstr ""
@@ -2598,7 +3022,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/org.gnome.evolution.shell.gschema.xml.in.h:57
  msgid ""
-@@ -4210,8 +4246,8 @@ msgid ""
+@@ -4210,8 +4233,8 @@ msgid ""
  "command command line to include them. It can be empty when not supported by "
  "that command."
  msgstr ""
@@ -2609,7 +3033,7 @@ index ced52f1e6..e438e3d41 100644
  "command-kommandoraden för att inkludera dem. Det kan vara tomt när det inte "
  "stöds av det kommandot."
  
-@@ -4229,8 +4265,8 @@ msgstr "Fullständig sökväg till kommando för att köra spamassassin"
+@@ -4229,8 +4252,8 @@ msgstr "Fullständig sökväg till kommando för att köra spamassassin"
  
  #: ../data/org.gnome.evolution.spamassassin.gschema.xml.in.h:4
  msgid ""
@@ -2620,7 +3044,7 @@ index ced52f1e6..e438e3d41 100644
  "other arguments."
  msgstr ""
  "Fullständig sökväg till ett spamassassin-kommando. Om ej inställt kommer en "
-@@ -4262,12 +4298,12 @@ msgstr "Temanamn att använda, standardvärde är ”bclear”"
+@@ -4262,12 +4285,12 @@ msgstr "Temanamn att använda, standardvärde är ”bclear”"
  #: ../data/org.gnome.evolution.text-highlight.gschema.xml.in.h:3
  msgid ""
  "Use “highlight --list-scripts=themes” to get the list of installed themes "
@@ -2637,7 +3061,7 @@ index ced52f1e6..e438e3d41 100644
  "högerklick→Formatera som→…"
  
  #. to not have "minimize" button
-@@ -4509,7 +4545,7 @@ msgstr "Som _skickatmapp"
+@@ -4509,7 +4532,7 @@ msgstr "Som _skickatmapp"
  
  #: ../data/views/mail/galview.xml.h:3
  msgid "By Su_bject"
@@ -2646,7 +3070,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../data/views/mail/galview.xml.h:4
  msgid "By Se_nder"
-@@ -4585,8 +4621,8 @@ msgid "This address book will be removed permanently."
+@@ -4585,8 +4608,8 @@ msgid "This address book will be removed permanently."
  msgstr "Denna adressbok kommer att tas bort permanent."
  
  #: ../src/addressbook/addressbook.error.xml.h:10
@@ -2657,7 +3081,7 @@ index ced52f1e6..e438e3d41 100644
  msgid "Do _Not Delete"
  msgstr "Ta inte _bort"
  
-@@ -4596,8 +4632,8 @@ msgstr "Ta bort fjärradressboken ”{0}”?"
+@@ -4596,8 +4619,8 @@ msgstr "Ta bort fjärradressboken ”{0}”?"
  
  #: ../src/addressbook/addressbook.error.xml.h:12
  msgid ""
@@ -2668,7 +3092,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Detta kommer att ta bort din adressbok ”{0}” permanent från servern. Är du "
  "säker att du vill fortsätta?"
-@@ -4644,8 +4680,8 @@ msgstr "Kan inte flytta kontakt."
+@@ -4644,8 +4667,8 @@ msgstr "Kan inte flytta kontakt."
  
  #: ../src/addressbook/addressbook.error.xml.h:22
  msgid ""
@@ -2679,7 +3103,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Du försöker flytta en kontakt från en adressbok till en annan men den kan "
  "inte flyttas från källan. Vill du spara en kopia i stället?"
-@@ -4663,7 +4699,7 @@ msgstr "Förväntad bildstorlek är upp till 1024 x 1024 bildpunkter."
+@@ -4663,7 +4686,7 @@ msgstr "Förväntad bildstorlek är upp till 1024 x 1024 bildpunkter."
  
  #: ../src/addressbook/addressbook.error.xml.h:25
  msgid "_Resize"
@@ -2688,7 +3112,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/addressbook/addressbook.error.xml.h:26
  msgid "_Use as it is"
-@@ -4687,8 +4723,8 @@ msgstr "Adressen ”{0}” finns redan."
+@@ -4687,8 +4710,8 @@ msgstr "Adressen ”{0}” finns redan."
  
  #: ../src/addressbook/addressbook.error.xml.h:31
  msgid ""
@@ -2699,7 +3123,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Det finns redan en kontakt med denna adress. Vill du ändå lägga till ett "
  "nytt kort med samma adress?"
-@@ -4731,8 +4767,8 @@ msgid ""
+@@ -4731,8 +4754,8 @@ msgid ""
  "You are trying to add addresses that are part of this list already. Would "
  "you like to add them anyway?"
  msgstr ""
@@ -2710,7 +3134,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/addressbook/addressbook.error.xml.h:35
  msgid "Skip duplicates"
-@@ -4797,9 +4833,9 @@ msgstr "Något gick gått fel då kontakten visades"
+@@ -4797,9 +4820,9 @@ msgstr "Något gick gått fel då kontakten visades"
  
  #: ../src/addressbook/addressbook.error.xml.h:48
  msgid ""
@@ -2723,7 +3147,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "En WebKitWebProcess kraschade då kontakten visades. Du kan försöka igen "
  "genom att växla till en annan kontakt och tillbaka igen. Skicka gärna in en "
-@@ -4828,11 +4864,11 @@ msgstr "Kontakten finns redan i adressboken."
+@@ -4828,11 +4851,11 @@ msgstr "Kontakten finns redan i adressboken."
  
  #: ../src/addressbook/addressbook.error.xml.h:54
  msgid ""
@@ -2739,7 +3163,7 @@ index ced52f1e6..e438e3d41 100644
  
  #. This is only shown if the EActivity has a GCancellable.
  #. no flags
-@@ -4864,8 +4900,9 @@ msgstr ""
+@@ -4864,8 +4887,9 @@ msgstr ""
  #: ../src/e-util/e-attachment-store.c:815
  #: ../src/e-util/e-attachment-store.c:821
  #: ../src/e-util/e-attachment-view.c:1073
@@ -2751,7 +3175,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-collection-account-wizard.c:231
  #: ../src/e-util/e-collection-account-wizard.c:1934
  #: ../src/e-util/e-collection-account-wizard.c:2181
-@@ -4885,13 +4922,13 @@ msgstr ""
+@@ -4885,13 +4909,13 @@ msgstr ""
  #: ../src/e-util/e-timezone-dialog.ui.h:2
  #: ../src/e-util/evolution-source-viewer.c:819 ../src/e-util/e-web-view.c:4076
  #: ../src/e-util/gal-view-instance-save-as-dialog.c:251
@@ -2772,7 +3196,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/accounts-window/e-accounts-window-editors.c:265
  #: ../src/modules/backup-restore/evolution-backup-tool.c:1297
  #: ../src/modules/book-config-ldap/evolution-book-config-ldap.c:398
-@@ -5139,7 +5176,7 @@ msgstr "Or_ganisationskatalog:"
+@@ -5139,7 +5163,7 @@ msgstr "Or_ganisationskatalog:"
  #: ../src/addressbook/gui/contact-editor/contact-editor.ui.h:46
  #: ../src/addressbook/gui/widgets/e-bulk-edit-contacts.c:1082
  msgid "_Manager:"
@@ -2781,7 +3205,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/addressbook/gui/contact-editor/contact-editor.ui.h:47
  #: ../src/addressbook/gui/widgets/e-bulk-edit-contacts.c:1087
-@@ -5445,7 +5482,8 @@ msgstr "Öppna X.509-certifikat"
+@@ -5445,7 +5469,8 @@ msgstr "Öppna X.509-certifikat"
  #: ../src/addressbook/gui/contact-editor/e-contact-editor.c:4393
  #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3173
  #: ../src/addressbook/gui/vcard-editor/e-vcard-editor-certificate.c:743
@@ -2791,7 +3215,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-html-editor-actions.c:479
  #: ../src/e-util/e-html-editor-actions.c:525
  #: ../src/e-util/e-html-editor-actions.c:638
-@@ -5453,7 +5491,7 @@ msgstr "Öppna X.509-certifikat"
+@@ -5453,7 +5478,7 @@ msgstr "Öppna X.509-certifikat"
  #: ../src/mail/e-mail-viewer.c:593 ../src/plugins/face/face.c:282
  #: ../src/shell/e-shell-utils.c:54 ../src/smime/gui/certificate-manager.c:925
  msgid "_Open"
@@ -2800,7 +3224,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/addressbook/gui/contact-editor/e-contact-editor.c:3274
  #: ../src/addressbook/gui/contact-editor/e-contact-editor.c:3546
-@@ -5560,11 +5598,11 @@ msgstr "_Hjälp"
+@@ -5560,11 +5585,11 @@ msgstr "_Hjälp"
  #: ../src/calendar/gui/e-comp-editor.c:2323
  #: ../src/e-util/e-html-editor-actions.c:1389
  msgid "_Undo"
@@ -2815,7 +3239,7 @@ index ced52f1e6..e438e3d41 100644
  msgid "Undo"
  msgstr "Ångra"
  
-@@ -5575,8 +5613,8 @@ msgid "_Redo"
+@@ -5575,8 +5600,8 @@ msgid "_Redo"
  msgstr "_Gör om"
  
  #: ../src/addressbook/gui/contact-editor/e-contact-editor.c:5316
@@ -2826,7 +3250,7 @@ index ced52f1e6..e438e3d41 100644
  msgid "Redo"
  msgstr "Gör om"
  
-@@ -5585,13 +5623,15 @@ msgstr "Gör om"
+@@ -5585,13 +5610,15 @@ msgstr "Gör om"
  #: ../src/addressbook/gui/contact-editor/fullname.ui.h:13
  #: ../src/addressbook/gui/widgets/eab-gui-util.c:271
  #: ../src/calendar/gui/e-comp-editor-page-recurrence.c:293
@@ -2844,7 +3268,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-source-selector-dialog.c:299
  #: ../src/e-util/e-table-config.c:445 ../src/e-util/e-table-config.ui.h:4
  #: ../src/e-util/e-timezone-dialog.ui.h:3
-@@ -5638,17 +5678,17 @@ msgstr "Misslyckades med att tolka vCard-data"
+@@ -5638,17 +5665,17 @@ msgstr "Misslyckades med att tolka vCard-data"
  #: ../src/addressbook/gui/contact-editor/fullname.ui.h:1
  #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:1741
  msgid "Mr."
@@ -2865,7 +3289,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/addressbook/gui/contact-editor/fullname.ui.h:4
  #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:1741
-@@ -5688,7 +5728,7 @@ msgstr "III"
+@@ -5688,7 +5715,7 @@ msgstr "III"
  #: ../src/addressbook/gui/contact-editor/fullname.ui.h:11
  #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:1742
  msgid "Esq."
@@ -2874,7 +3298,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/addressbook/gui/contact-editor/fullname.ui.h:12
  #: ../src/addressbook/gui/widgets/e-addressbook-view.etspec.h:2
-@@ -5756,7 +5796,7 @@ msgstr "Infoga e-postadresser från adressboken"
+@@ -5756,7 +5783,7 @@ msgstr "Infoga e-postadresser från adressboken"
  #: ../src/addressbook/gui/contact-list-editor/contact-list-editor.ui.h:15
  #: ../src/e-util/e-ui-customize-dialog.c:2728 ../src/e-util/filter.ui.h:29
  msgid "_Top"
@@ -2883,7 +3307,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/addressbook/gui/contact-list-editor/contact-list-editor.ui.h:16
  #: ../src/e-util/e-source-selector.c:3911
-@@ -6101,7 +6141,8 @@ msgstr "Ta bort bild"
+@@ -6101,7 +6128,8 @@ msgstr "Ta bort bild"
  msgid "Individual"
  msgstr "Person"
  
@@ -2893,7 +3317,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/addressbook/gui/vcard-editor/e-vcard-editor.c:3504
  msgctxt "Contact"
  msgid "_Kind:"
-@@ -6194,7 +6235,8 @@ msgstr "D_elstat/Län:"
+@@ -6194,7 +6222,8 @@ msgstr "D_elstat/Län:"
  msgid "Co_untry:"
  msgstr "_Land:"
  
@@ -2903,7 +3327,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/addressbook/gui/vcard-editor/e-vcard-editor-certificate.c:88
  #: ../src/addressbook/gui/vcard-editor/e-vcard-editor-certificate.c:119
  #, c-format
-@@ -6224,7 +6266,8 @@ msgstr "Certifikat"
+@@ -6224,7 +6253,8 @@ msgstr "Certifikat"
  msgid "Key ID: %s"
  msgstr "Nyckel-ID: %s"
  
@@ -2913,7 +3337,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/addressbook/gui/vcard-editor/e-vcard-editor-certificate.c:220
  #: ../src/addressbook/gui/vcard-editor/e-vcard-editor-certificate.c:281
  #: ../src/addressbook/gui/vcard-editor/e-vcard-editor-certificate.c:283
-@@ -6310,8 +6353,9 @@ msgstr "är"
+@@ -6310,8 +6340,9 @@ msgstr "är"
  #: ../src/addressbook/gui/widgets/addresstypes.xml.h:5
  #: ../src/calendar/gui/caltypes.xml.in.h:8
  #: ../src/calendar/gui/memotypes.xml.in.h:9
@@ -2925,7 +3349,7 @@ index ced52f1e6..e438e3d41 100644
  msgid "is not"
  msgstr "är inte"
  
-@@ -6413,34 +6457,42 @@ msgstr "Klicka för att öppna karta för %s"
+@@ -6413,34 +6444,42 @@ msgstr "Klicka för att öppna karta för %s"
  msgid "Open map"
  msgstr "Öppna karta"
  
@@ -2974,7 +3398,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/addressbook/gui/widgets/eab-contact-formatter.c:468
  msgctxt "partial-date"
  msgid "--/%d/%Y"
-@@ -6698,8 +6750,8 @@ msgstr ""
+@@ -6698,8 +6737,8 @@ msgstr ""
  
  #: ../src/addressbook/gui/widgets/eab-gui-util.c:114
  msgid ""
@@ -2985,7 +3409,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Adressboken kunde inte öppnas. Detta betyder antingen att du har angett en "
  "felaktig URI eller att servern inte går att komma åt."
-@@ -6732,19 +6784,22 @@ msgstr ""
+@@ -6732,19 +6771,22 @@ msgstr ""
  "specifik eller öka resultatgränsen i katalogserverinställningarna\n"
  "för denna adressbok."
  
@@ -3011,7 +3435,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/addressbook/gui/widgets/eab-gui-util.c:189
  #: ../src/addressbook/gui/widgets/eab-gui-util.c:195
  #, c-format
-@@ -6868,7 +6923,8 @@ msgstr "Är du säker på att du vill ta bort kontakten (%s)?"
+@@ -6868,7 +6910,8 @@ msgstr "Är du säker på att du vill ta bort kontakten (%s)?"
  #: ../src/modules/addressbook/e-book-shell-view-actions.c:1271
  #: ../src/modules/mail/e-mail-shell-view-actions.c:1651
  #: ../src/shell/e-shell-window-actions.c:852
@@ -3021,7 +3445,7 @@ index ced52f1e6..e438e3d41 100644
  msgid "_Delete"
  msgstr "_Ta bort"
  
-@@ -7250,7 +7306,8 @@ msgstr "vCard (.vcf, .gcrd)"
+@@ -7250,7 +7293,8 @@ msgstr "vCard (.vcf, .gcrd)"
  msgid "Evolution vCard Importer"
  msgstr "Evolutions vCard-importör"
  
@@ -3031,7 +3455,7 @@ index ced52f1e6..e438e3d41 100644
  #. * g_object_get (operation, "n-pages", &n_pages, NULL)
  #: ../src/addressbook/printing/e-contact-print.c:895
  #, c-format
-@@ -7345,7 +7402,6 @@ msgstr "Matrix"
+@@ -7345,7 +7389,6 @@ msgstr "Matrix"
  #. To Translators:
  #. * if an email address type is not one of the predefined types,
  #. * this generic label is used instead of one of the predefined labels.
@@ -3039,7 +3463,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/addressbook/util/eab-book-util.c:142
  msgctxt "addressbook-label"
  msgid "Email"
-@@ -7355,7 +7411,6 @@ msgstr "E-post"
+@@ -7355,7 +7398,6 @@ msgstr "E-post"
  #. * if a SIP address type is not one of the predefined types,
  #. * this generic label is used instead of one of the predefined labels.
  #. * SIP=Session Initiation Protocol, used for voice over IP
@@ -3047,7 +3471,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/addressbook/util/eab-book-util.c:189
  msgctxt "addressbook-label"
  msgid "SIP"
-@@ -7364,7 +7419,6 @@ msgstr "SIP"
+@@ -7364,7 +7406,6 @@ msgstr "SIP"
  #. Translators: if an IM address type is not one of the predefined types,
  #. this generic label is used instead of one of the predefined labels.
  #. IM=Instant Messaging
@@ -3055,7 +3479,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/addressbook/util/eab-book-util.c:233
  msgctxt "addressbook-label"
  msgid "IM"
-@@ -7373,7 +7427,6 @@ msgstr "Snabbmeddelande"
+@@ -7373,7 +7414,6 @@ msgstr "Snabbmeddelande"
  #. To Translators:
  #. * if a phone number type is not one of the predefined types,
  #. * this generic label is used instead of one of the predefined labels.
@@ -3063,7 +3487,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/addressbook/util/eab-book-util.c:327
  msgctxt "addressbook-label"
  msgid "Phone"
-@@ -7405,8 +7458,8 @@ msgstr "Vill du skicka ett borttagningsmeddelande till organisatören?"
+@@ -7405,8 +7445,8 @@ msgstr "Vill du skicka ett borttagningsmeddelande till organisatören?"
  
  #: ../src/calendar/calendar.error.xml.h:6
  msgid ""
@@ -3074,7 +3498,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Om du inte skickar ett borttagningsmeddelande kanske inte organisatören vet "
  "om att sammanträdet är borttaget."
-@@ -7562,7 +7615,8 @@ msgid "Are you sure you want to delete these {0} tasks?"
+@@ -7562,7 +7602,8 @@ msgid "Are you sure you want to delete these {0} tasks?"
  msgstr "Är du säker på att du vill ta bort dessa {0} uppgifter?"
  
  #: ../src/calendar/calendar.error.xml.h:34
@@ -3084,7 +3508,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "All information om dessa uppgifter kommer att tas bort och kan inte "
  "återställas."
-@@ -7572,7 +7626,8 @@ msgid "Are you sure you want to delete these {0} memos?"
+@@ -7572,7 +7613,8 @@ msgid "Are you sure you want to delete these {0} memos?"
  msgstr "Är du säker på att du vill ta bort dessa {0} memon?"
  
  #: ../src/calendar/calendar.error.xml.h:36
@@ -3094,7 +3518,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "All information i dessa memon kommer att tas bort och kan inte återställas."
  
-@@ -7592,7 +7647,7 @@ msgstr "_Spara ändringar"
+@@ -7592,7 +7634,7 @@ msgstr "_Spara ändringar"
  #: ../src/calendar/calendar.error.xml.h:40
  #: ../src/composer/mail-composer.error.xml.h:15
  msgid "_Discard Changes"
@@ -3103,7 +3527,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/calendar/calendar.error.xml.h:41
  msgid "Would you like to save your changes to this appointment?"
-@@ -7658,7 +7713,8 @@ msgid ""
+@@ -7658,7 +7700,8 @@ msgid ""
  "Email invitations will be sent to all participants and allow them to accept "
  "this task."
  msgstr ""
@@ -3113,7 +3537,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/calendar/calendar.error.xml.h:54
  msgid "Download in progress. Do you want to save the task?"
-@@ -7756,8 +7812,8 @@ msgid ""
+@@ -7756,8 +7799,8 @@ msgid ""
  "This will permanently remove the calendar “{0}” from the server. Are you "
  "sure you want to proceed?"
  msgstr ""
@@ -3124,7 +3548,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/calendar/calendar.error.xml.h:75
  msgid "Are you sure you want to delete remote task list “{0}”?"
-@@ -8124,8 +8180,8 @@ msgid ""
+@@ -8124,8 +8167,8 @@ msgid ""
  "The event “{0}” will be detached from its series and saved as a new "
  "standalone event."
  msgstr ""
@@ -3135,7 +3559,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/calendar/calendar.error.xml.h:191
  msgid "_Detach and Create Copy"
-@@ -8174,7 +8230,8 @@ msgstr "Publikt"
+@@ -8174,7 +8217,8 @@ msgstr "Publikt"
  #: ../src/calendar/gui/caltypes.xml.in.h:10
  #: ../src/calendar/gui/comp-util.c:2943
  #: ../src/calendar/gui/e-cal-list-view.c:272
@@ -3145,7 +3569,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/memotypes.xml.in.h:11
  msgid "Private"
  msgstr "Privat"
-@@ -8182,7 +8239,8 @@ msgstr "Privat"
+@@ -8182,7 +8226,8 @@ msgstr "Privat"
  #: ../src/calendar/gui/caltypes.xml.in.h:11
  #: ../src/calendar/gui/comp-util.c:2946
  #: ../src/calendar/gui/e-cal-list-view.c:273
@@ -3155,7 +3579,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/memotypes.xml.in.h:12
  #: ../src/e-util/e-html-editor-page-dialog.c:97
  msgid "Confidential"
-@@ -8217,7 +8275,7 @@ msgstr "Bilagor"
+@@ -8217,7 +8262,7 @@ msgstr "Bilagor"
  #: ../src/mail/filtertypes.xml.in.h:49 ../src/mail/searchtypes.xml.in.h:51
  #: ../src/mail/vfoldertypes.xml.in.h:52
  msgid "Exist"
@@ -3164,7 +3588,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/calendar/gui/caltypes.xml.in.h:18
  #: ../src/calendar/gui/memotypes.xml.in.h:16
-@@ -8225,7 +8283,7 @@ msgstr "finns"
+@@ -8225,7 +8270,7 @@ msgstr "finns"
  #: ../src/mail/filtertypes.xml.in.h:50 ../src/mail/searchtypes.xml.in.h:52
  #: ../src/mail/vfoldertypes.xml.in.h:53
  msgid "Do Not Exist"
@@ -3173,7 +3597,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/calendar/gui/caltypes.xml.in.h:19
  #: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2216
-@@ -8360,7 +8418,8 @@ msgstr "Delegerat"
+@@ -8360,7 +8405,8 @@ msgstr "Delegerat"
  msgid "Needs action"
  msgstr "Behöver åtgärd"
  
@@ -3183,7 +3607,7 @@ index ced52f1e6..e438e3d41 100644
  #. * Status: Accepted: X   Declined: Y   ...
  #: ../src/calendar/gui/comp-util.c:2002
  #: ../src/calendar/gui/e-cal-list-view.etspec.h:10
-@@ -8368,16 +8427,17 @@ msgstr "Behöver åtgärd"
+@@ -8368,16 +8414,17 @@ msgstr "Behöver åtgärd"
  #: ../src/calendar/gui/e-meeting-time-sel.etspec.h:9
  #: ../src/calendar/gui/e-memo-table.etspec.h:9
  #: ../src/calendar/gui/e-task-table.etspec.h:11
@@ -3205,7 +3629,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/e-week-view.c:1932 ../src/calendar/gui/print.c:1111
  #: ../src/calendar/gui/print.c:1130 ../src/calendar/gui/print.c:2734
  #: ../src/calendar/gui/print.c:2754
-@@ -8388,7 +8448,8 @@ msgstr "fm"
+@@ -8388,7 +8435,8 @@ msgstr "fm"
  #. String to use in 12-hour time format for times in the afternoon.
  #: ../src/calendar/gui/comp-util.c:2071
  #: ../src/calendar/gui/e-cal-day-column.c:944
@@ -3215,7 +3639,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/e-week-view.c:1935 ../src/calendar/gui/print.c:1116
  #: ../src/calendar/gui/print.c:1132 ../src/calendar/gui/print.c:2739
  #: ../src/calendar/gui/print.c:2756
-@@ -8424,7 +8485,8 @@ msgstr "Organisatör: %s"
+@@ -8424,7 +8472,8 @@ msgstr "Organisatör: %s"
  msgid "Location: %s"
  msgstr "Plats: %s"
  
@@ -3225,7 +3649,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/comp-util.c:2302
  #, c-format
  msgid "Start: %s (%s)"
-@@ -8444,7 +8506,8 @@ msgstr "Start: %s"
+@@ -8444,7 +8493,8 @@ msgstr "Start: %s"
  msgid "Due: %s"
  msgstr "Ska genomföras: %s"
  
@@ -3235,7 +3659,7 @@ index ced52f1e6..e438e3d41 100644
  #. Translators: It will display "Completed: DateAndTimeWhenCompleted"
  #: ../src/calendar/gui/comp-util.c:2366 ../src/calendar/gui/e-to-do-pane.c:460
  #, c-format
-@@ -8664,28 +8727,32 @@ msgstr "Hoppaknapp"
+@@ -8664,28 +8714,32 @@ msgstr "Hoppaknapp"
  msgid "Click here, you can find more events."
  msgstr "Klicka här, du kan hitta fler evenemang."
  
@@ -3272,7 +3696,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/e-alarm-list.c:386
  #: ../src/calendar/gui/e-comp-editor-page-reminders.c:2316
  msgctxt "cal-reminders"
-@@ -8827,7 +8894,8 @@ msgstr "Borttagnings_orsak:"
+@@ -8827,7 +8881,8 @@ msgstr "Borttagnings_orsak:"
  msgid "Cancellation _reason:"
  msgstr "_Orsak för avbokning:"
  
@@ -3282,7 +3706,7 @@ index ced52f1e6..e438e3d41 100644
  msgid "Destination is read only"
  msgstr "Målet är skrivskyddat"
  
-@@ -9049,9 +9117,12 @@ msgstr "%a %d %b %Y"
+@@ -9049,9 +9104,12 @@ msgstr "%a %d %b %Y"
  msgid "Deathday"
  msgstr "Dödsdag"
  
@@ -3298,7 +3722,7 @@ index ced52f1e6..e438e3d41 100644
  #. anniversary is for. Example: "Birthday: John Doe (13)"
  #: ../src/calendar/gui/e-calendar-view.c:1783
  #, c-format
-@@ -9364,12 +9435,12 @@ msgstr[1] "Kopierar %d uppgifter"
+@@ -9364,12 +9422,12 @@ msgstr[1] "Kopierar %d uppgifter"
  #. strftime format of a weekday, a date and a time, 24-hour.
  #: ../src/calendar/gui/e-cell-date-edit-text.c:157
  msgid "%a %m/%d/%Y %H:%M:%S"
@@ -3313,7 +3737,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/calendar/gui/e-cell-date-edit-text.c:168
  #, c-format
-@@ -9399,8 +9470,8 @@ msgstr ""
+@@ -9399,8 +9457,8 @@ msgstr ""
  
  #: ../src/calendar/gui/e-comp-editor-event.c:221
  msgid ""
@@ -3324,7 +3748,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Ändringar gjorda till evenemanget kommer inte skickas till deltagarna "
  "eftersom du inte är organisatören"
-@@ -9619,7 +9690,8 @@ msgstr "Bilaga ”%s” kan inte hittas, ta bort den från listan"
+@@ -9619,7 +9677,8 @@ msgstr "Bilaga ”%s” kan inte hittas, ta bort den från listan"
  
  #: ../src/calendar/gui/e-comp-editor-page-attachments.c:616
  #, c-format
@@ -3334,7 +3758,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr "Bilaga ”%s” har inte en giltig URI, ta bort den från listan"
  
  #: ../src/calendar/gui/e-comp-editor-page-attachments.c:817
-@@ -9735,7 +9807,8 @@ msgstr ""
+@@ -9735,7 +9794,8 @@ msgstr ""
  #: ../src/calendar/gui/e-comp-editor-page-general.c:1428
  msgid ""
  "Override color of the memo. If not set, then color of the memo list is used."
@@ -3344,7 +3768,7 @@ index ced52f1e6..e438e3d41 100644
  
  #. E_SOURCE_EXTENSION_TASK_LIST
  #: ../src/calendar/gui/e-comp-editor-page-general.c:1430
-@@ -9781,104 +9854,122 @@ msgstr "Lägg till undantag"
+@@ -9781,104 +9841,122 @@ msgstr "Lägg till undantag"
  msgid "Modify exception"
  msgstr "Ändra undantag"
  
@@ -3503,7 +3927,7 @@ index ced52f1e6..e438e3d41 100644
  #. * the name of a week day (like 'Monday' or 'Friday') always follow.
  #: ../src/calendar/gui/e-comp-editor-page-recurrence.c:671
  msgctxt "ECompEditorPageRecur"
-@@ -9920,9 +10011,9 @@ msgctxt "ECompEditorPageRecur"
+@@ -9920,9 +9998,9 @@ msgctxt "ECompEditorPageRecur"
  msgid "Sunday"
  msgstr "söndagen"
  
@@ -3515,7 +3939,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/e-comp-editor-page-recurrence.c:807
  msgctxt "ECompEditorPageRecur"
  msgid "on the"
-@@ -9933,26 +10024,34 @@ msgctxt "ECompEditorPageRecur"
+@@ -9933,26 +10011,34 @@ msgctxt "ECompEditorPageRecur"
  msgid "occurrences"
  msgstr "förekomster"
  
@@ -3554,7 +3978,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/e-comp-editor-page-recurrence.c:1663
  msgctxt "ECompEditorPageRecur"
  msgid "This component rec_urs"
-@@ -9974,49 +10073,65 @@ msgstr "Uppr_epning"
+@@ -9974,49 +10060,65 @@ msgstr "Uppr_epning"
  msgid "Set or unset recurrence"
  msgstr "Ange eller ta bort upprepningar"
  
@@ -3628,7 +4052,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2334
  msgctxt "ECompEditorPageRecur"
  msgid "forever"
-@@ -10024,7 +10139,8 @@ msgstr "för alltid"
+@@ -10024,7 +10126,8 @@ msgstr "för alltid"
  
  #: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2350
  msgid "This appointment contains recurrences that Evolution cannot edit."
@@ -3638,7 +4062,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2363
  msgid "Exceptions"
-@@ -10035,7 +10151,7 @@ msgstr "Undantag"
+@@ -10035,7 +10138,7 @@ msgstr "Undantag"
  #: ../src/mail/e-mail-config-identity-page.c:838
  #: ../src/mail/mail-config.ui.h:75
  msgid "A_dd"
@@ -3647,7 +4071,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/calendar/gui/e-comp-editor-page-recurrence.c:2444
  #: ../src/calendar/gui/e-comp-editor-page-reminders.c:2276
-@@ -10065,8 +10181,10 @@ msgctxt "cal-reminders"
+@@ -10065,8 +10168,10 @@ msgctxt "cal-reminders"
  msgid "None"
  msgstr "Ingen"
  
@@ -3660,7 +4084,7 @@ index ced52f1e6..e438e3d41 100644
  #. "2 days 13 hours 1 minute before".
  #: ../src/calendar/gui/e-comp-editor-page-reminders.c:1817
  #, c-format
-@@ -10097,19 +10215,22 @@ msgstr "Ta bort fördefinierade tider"
+@@ -10097,19 +10202,22 @@ msgstr "Ta bort fördefinierade tider"
  msgid "Set a custom predefined time to"
  msgstr "Ställ in en anpassad fördefinierad tid till"
  
@@ -3686,7 +4110,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/e-comp-editor-page-reminders.c:2024
  msgctxt "cal-reminders"
  msgid "_minutes"
-@@ -10128,72 +10249,84 @@ msgstr "Påminnelser"
+@@ -10128,72 +10236,84 @@ msgstr "Påminnelser"
  msgid "_Reminder"
  msgstr "_Påminnelse"
  
@@ -3783,7 +4207,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/e-comp-editor-page-reminders.c:2475
  msgctxt "cal-reminders"
  msgid "days"
-@@ -10289,7 +10422,7 @@ msgstr "_Förfallodatum:"
+@@ -10289,7 +10409,7 @@ msgstr "_Förfallodatum:"
  #: ../src/calendar/gui/e-comp-editor-property-parts.c:1901
  msgctxt "ECompEditor"
  msgid "Date _completed:"
@@ -3792,7 +4216,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/calendar/gui/e-comp-editor-property-parts.c:1917
  msgctxt "ECompEditor"
-@@ -10356,7 +10489,8 @@ msgctxt "ECompEditor"
+@@ -10356,7 +10476,8 @@ msgctxt "ECompEditor"
  msgid "Show time as _busy"
  msgstr "Visa tid som _upptagen"
  
@@ -3802,7 +4226,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/e-comp-editor-property-parts.c:2693
  #: ../src/e-util/e-webdav-browser.c:2605
  msgctxt "ECompEditor"
-@@ -10393,8 +10527,8 @@ msgid ""
+@@ -10393,8 +10514,8 @@ msgid ""
  "Changes made to the task will not be sent to the attendees, because you are "
  "not the organizer"
  msgstr ""
@@ -3813,7 +4237,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/calendar/gui/e-comp-editor-task.c:618
  msgid "Due date is not a valid date"
-@@ -10480,14 +10614,16 @@ msgstr "Stäng aktuellt fönster"
+@@ -10480,14 +10601,16 @@ msgstr "Stäng aktuellt fönster"
  msgid "_Copy"
  msgstr "_Kopiera"
  
@@ -3835,7 +4259,7 @@ index ced52f1e6..e438e3d41 100644
  msgid "_Customize Toolbar…"
  msgstr "_Anpassa verktygsfält…"
  
-@@ -10502,15 +10638,15 @@ msgstr "Anpassa åtgärder i verktygsfältet"
+@@ -10502,15 +10625,15 @@ msgstr "Anpassa åtgärder i verktygsfältet"
  msgid "Cu_t"
  msgstr "Klipp _ut"
  
@@ -3857,7 +4281,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/shell/e-shell-window-actions.c:854
  msgid "Delete the selection"
  msgstr "Ta bort markeringen"
-@@ -10527,10 +10663,10 @@ msgstr "Visa hjälp"
+@@ -10527,10 +10650,10 @@ msgstr "Visa hjälp"
  msgid "_Paste"
  msgstr "K_listra in"
  
@@ -3872,7 +4296,7 @@ index ced52f1e6..e438e3d41 100644
  msgid "Paste the clipboard"
  msgstr "Klistra in från urklipp"
  
-@@ -10555,9 +10691,9 @@ msgstr "Förhands_granskning…"
+@@ -10555,9 +10678,9 @@ msgstr "Förhands_granskning…"
  msgid "Select _All"
  msgstr "Markera _alla"
  
@@ -3885,7 +4309,7 @@ index ced52f1e6..e438e3d41 100644
  msgid "Select all text"
  msgstr "Markera all text"
  
-@@ -10573,9 +10709,9 @@ msgstr "_Klassificering"
+@@ -10573,9 +10696,9 @@ msgstr "_Klassificering"
  #. menus
  #: ../src/calendar/gui/e-comp-editor.c:2353
  #: ../src/e-util/e-html-editor-actions.c:1426
@@ -3898,7 +4322,7 @@ index ced52f1e6..e438e3d41 100644
  msgid "_File"
  msgstr "_Arkiv"
  
-@@ -10600,7 +10736,8 @@ msgstr "A_lternativ"
+@@ -10600,7 +10723,8 @@ msgstr "A_lternativ"
  #: ../src/calendar/gui/e-comp-editor.c:2388
  #: ../src/e-util/e-html-editor-actions.c:1468 ../src/mail/e-mail-browser.c:608
  #: ../src/mail/e-mail-viewer.c:1934 ../src/shell/e-shell-window-actions.c:956
@@ -3908,7 +4332,7 @@ index ced52f1e6..e438e3d41 100644
  msgid "_View"
  msgstr "_Visa"
  
-@@ -10630,7 +10767,8 @@ msgstr "Spara aktuella förändringar och stäng redigerare"
+@@ -10630,7 +10754,8 @@ msgstr "Spara aktuella förändringar och stäng redigerare"
  msgid "%A %d %B"
  msgstr "%A %d %B"
  
@@ -3918,7 +4342,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/e-day-view.c:3963
  #, c-format
  msgid "Week %d"
-@@ -10675,19 +10813,22 @@ msgstr "Ingen"
+@@ -10675,19 +10800,22 @@ msgstr "Ingen"
  msgid "Set an estimated duration for"
  msgstr "Ställ in en beräknad tidslängd på"
  
@@ -3944,7 +4368,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/e-estimated-duration-entry.c:254
  msgctxt "estimated-duration"
  msgid "_minutes"
-@@ -10797,8 +10938,8 @@ msgstr "Pågår"
+@@ -10797,8 +10925,8 @@ msgstr "Pågår"
  #, c-format
  msgid "Enter password to access free/busy information on server %s as user %s"
  msgstr ""
@@ -3955,7 +4379,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/calendar/gui/e-meeting-store.c:1981
  #, c-format
-@@ -10947,7 +11088,6 @@ msgstr "Odefinierad"
+@@ -10947,7 +11075,6 @@ msgstr "Odefinierad"
  #. Translators: "%d%%" is the percentage of a task done.
  #. * %d is the actual value, %% is replaced with a percent sign.
  #. * Result values will be 0%, 10%, 20%, ... 100%
@@ -3963,7 +4387,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/gui/e-task-table.c:482
  #, c-format
  msgid "%d%%"
-@@ -11036,8 +11176,8 @@ msgid "Time: %s"
+@@ -11036,8 +11163,8 @@ msgid "Time: %s"
  msgstr "Tid: %s"
  
  #. strftime format of a weekday and a date.
@@ -3974,7 +4398,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/itip-formatter/itip-view.c:350
  msgid "Today"
  msgstr "I dag"
-@@ -11080,7 +11220,7 @@ msgstr "_Ny tilldelad uppgift…"
+@@ -11080,7 +11207,7 @@ msgstr "_Ny tilldelad uppgift…"
  #: ../src/calendar/gui/e-to-do-pane.c:2324 ../src/mail/e-mail-viewer.c:1730
  #: ../src/modules/calendar/e-cal-shell-view-actions.c:1658
  msgid "_Open…"
@@ -3983,7 +4407,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/calendar/gui/e-to-do-pane.c:2334
  msgid "Mark Task as _Complete"
-@@ -11641,7 +11781,8 @@ msgctxt "iCalImp"
+@@ -11641,7 +11768,8 @@ msgctxt "iCalImp"
  msgid "Categories"
  msgstr "Kategorier"
  
@@ -3993,7 +4417,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/importers/icalendar-importer.c:1445
  msgctxt "iCalImp"
  msgid "Completed"
-@@ -11672,21 +11813,18 @@ msgctxt "iCalImp"
+@@ -11672,21 +11800,18 @@ msgctxt "iCalImp"
  msgid "Description"
  msgstr "Beskrivning"
  
@@ -4017,7 +4441,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/calendar/zones.h:11
  msgid "Africa/Abidjan"
  msgstr "Afrika/Abidjan"
-@@ -13387,15 +13525,15 @@ msgstr "Växlar huruvida kopiefältet ska visas"
+@@ -13387,15 +13512,15 @@ msgstr "Växlar huruvida kopiefältet ska visas"
  
  #: ../src/composer/e-composer-actions.c:620
  msgid "_From Override Field"
@@ -4036,7 +4460,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/composer/e-composer-actions.c:627
  msgid "Mail-Follow_up-To Field"
-@@ -13499,7 +13637,7 @@ msgstr "_Posta till:"
+@@ -13499,7 +13624,7 @@ msgstr "_Posta till:"
  
  #: ../src/composer/e-composer-header-table.c:965
  msgid "S_ubject:"
@@ -4045,7 +4469,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/composer/e-composer-header-table.c:975
  #: ../src/mail/e-mail-config-identity-page.c:723
-@@ -13519,8 +13657,8 @@ msgstr "Klicka här för att välja mappar att posta till"
+@@ -13519,8 +13644,8 @@ msgstr "Klicka här för att välja mappar att posta till"
  msgid ""
  "Cannot sign outgoing message: No signing certificate set for this account"
  msgstr ""
@@ -4056,7 +4480,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/composer/e-msg-composer.c:1236
  #, c-format
-@@ -13593,7 +13731,8 @@ msgstr "Du kan inte bifoga filen ”{0}” till detta meddelande."
+@@ -13593,7 +13718,8 @@ msgstr "Du kan inte bifoga filen ”{0}” till detta meddelande."
  
  #: ../src/composer/mail-composer.error.xml.h:2
  msgid "The file “{0}” is not a regular file and cannot be sent in a message."
@@ -4066,7 +4490,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/composer/mail-composer.error.xml.h:3
  msgid "Could not retrieve messages to attach from {0}."
-@@ -13623,7 +13762,7 @@ msgstr "Återställ _inte"
+@@ -13623,7 +13749,7 @@ msgstr "Återställ _inte"
  
  #: ../src/composer/mail-composer.error.xml.h:8
  msgid "_Recover"
@@ -4075,7 +4499,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/composer/mail-composer.error.xml.h:9
  msgid "Do you want to recover last saved version of the message?"
-@@ -13633,7 +13772,8 @@ msgstr "Vill du återställa den senast sparade versionen av meddelandet?"
+@@ -13633,7 +13759,8 @@ msgstr "Vill du återställa den senast sparade versionen av meddelandet?"
  msgid ""
  "Recovering the message will allow you to continue where it had been saved "
  "the last time."
@@ -4085,7 +4509,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/composer/mail-composer.error.xml.h:11
  msgid "Could not save to autosave file “{0}”."
-@@ -13649,17 +13789,17 @@ msgid ""
+@@ -13649,17 +13776,17 @@ msgid ""
  "Are you sure you want to discard the message, titled “{0}”, you are "
  "composing?"
  msgstr ""
@@ -4109,7 +4533,7 @@ index ced52f1e6..e438e3d41 100644
  "utkastmapp. Detta kommer att tillåta dig att fortsätta med meddelandet vid "
  "en senare tidpunkt."
  
-@@ -13675,7 +13815,8 @@ msgstr "_Spara utkast"
+@@ -13675,7 +13802,8 @@ msgstr "_Spara utkast"
  #: ../src/composer/mail-composer.error.xml.h:19
  msgid "Are you sure you want to discard the message you are composing?"
  msgstr ""
@@ -4119,7 +4543,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/composer/mail-composer.error.xml.h:20
  msgid "Could not create message."
-@@ -13816,7 +13957,8 @@ msgstr "Konvertera till sa_mmanträde"
+@@ -13816,7 +13944,8 @@ msgstr "Konvertera till sa_mmanträde"
  
  #: ../src/composer/mail-composer.error.xml.h:49
  msgid "Are you sure you want to convert the event into a message?"
@@ -4129,7 +4553,7 @@ index ced52f1e6..e438e3d41 100644
  
  # TODO: the message -> a message
  #: ../src/composer/mail-composer.error.xml.h:50
-@@ -14046,8 +14188,8 @@ msgstr ""
+@@ -14046,8 +14175,8 @@ msgstr ""
  
  #: ../src/em-format/e-mail-formatter-secure-button.c:43
  msgid ""
@@ -4140,7 +4564,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Detta meddelande är signerat och giltigt, vilket betyder att det är mycket "
  "sannolikt att meddelandet är autentiskt."
-@@ -14070,8 +14212,8 @@ msgstr "Giltig signatur men kan inte verifiera avsändaren"
+@@ -14070,8 +14199,8 @@ msgstr "Giltig signatur men kan inte verifiera avsändaren"
  
  #: ../src/em-format/e-mail-formatter-secure-button.c:51
  msgid ""
@@ -4151,7 +4575,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Detta meddelande är signerat med en giltig signatur, men meddelandets "
  "avsändare kan inte verifieras."
-@@ -14087,14 +14229,15 @@ msgid ""
+@@ -14087,14 +14216,15 @@ msgid ""
  "This message was digitally signed, but the corresponding public key is not "
  "present in your keyring. If you want to be able to verify the authenticity "
  "of messages from this person, you should obtain the public key through a "
@@ -4171,7 +4595,7 @@ index ced52f1e6..e438e3d41 100644
  "kommit fram utan att ha ändrats."
  
  #: ../src/em-format/e-mail-formatter-secure-button.c:64
-@@ -14115,8 +14258,8 @@ msgstr "Krypterat, svagt"
+@@ -14115,8 +14245,8 @@ msgstr "Krypterat, svagt"
  
  #: ../src/em-format/e-mail-formatter-secure-button.c:65
  msgid ""
@@ -4182,7 +4606,7 @@ index ced52f1e6..e438e3d41 100644
  "message in a practical amount of time."
  msgstr ""
  "Detta meddelande är krypterat, men med en svag krypteringsalgoritm. Det "
-@@ -14446,7 +14589,8 @@ msgstr "Evolution-konton"
+@@ -14446,7 +14576,8 @@ msgstr "Evolution-konton"
  #. widget = gtk_button_new_with_mnemonic (_("_Permissions"));
  #. gtk_box_pack_start (GTK_BOX (container), widget, FALSE, FALSE, 0);
  #. webdav_browser->priv->permissions_button = widget;
@@ -4192,7 +4616,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/em-subscription-editor.c:1928
  #: ../src/modules/mail/e-mail-shell-view-actions.c:1623
  #: ../src/modules/mail/e-mail-shell-view-actions.c:1701
-@@ -14601,7 +14745,8 @@ msgstr "Sparar"
+@@ -14601,7 +14732,8 @@ msgstr "Sparar"
  msgid "Hide Attachment _Bar"
  msgstr "Dölj _bilageraden"
  
@@ -4202,7 +4626,7 @@ index ced52f1e6..e438e3d41 100644
  msgid "Show Attachment _Bar"
  msgstr "Visa _bilageraden"
  
-@@ -15066,7 +15211,8 @@ msgstr "_Föregående"
+@@ -15066,7 +15198,8 @@ msgstr "_Föregående"
  msgid "Looking up details, please wait…"
  msgstr "Slår upp detaljer, vänta…"
  
@@ -4212,7 +4636,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-collection-account-wizard.c:507
  #, c-format
  msgid "Requires password to continue. %s."
-@@ -15079,8 +15225,8 @@ msgstr "Visa certifikat"
+@@ -15079,8 +15212,8 @@ msgstr "Visa certifikat"
  #: ../src/e-util/e-collection-account-wizard.c:562
  msgid ""
  "Found no candidates. It can also mean that the server doesn’t provide any "
@@ -4223,7 +4647,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Hittade inga kandidater. Det kan också betyda att servern inte "
  "tillhandahåller någon information om dess konfiguration med de valda "
-@@ -15340,36 +15486,42 @@ msgstr "Använd standard för lokal"
+@@ -15340,36 +15473,42 @@ msgstr "Använd standard för lokal"
  msgid "Format:"
  msgstr "Format:"
  
@@ -4272,7 +4696,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-dialog-widgets.c:422
  #, c-format
  msgid "Mark messages as read after %s seconds"
-@@ -15453,7 +15605,7 @@ msgstr "_Cool"
+@@ -15453,7 +15592,7 @@ msgstr "_Cool"
  #. Translators: O:-)
  #: ../src/e-util/e-emoticon-chooser.c:53
  msgid "Ange_l"
@@ -4281,7 +4705,7 @@ index ced52f1e6..e438e3d41 100644
  
  #. Translators: :'(
  #: ../src/e-util/e-emoticon-chooser.c:55
-@@ -15468,7 +15620,7 @@ msgstr "S_juk"
+@@ -15468,7 +15607,7 @@ msgstr "S_juk"
  #. Translators: |-)
  #: ../src/e-util/e-emoticon-chooser.c:59
  msgid "Tire_d"
@@ -4290,7 +4714,7 @@ index ced52f1e6..e438e3d41 100644
  
  #. Translators: >:-)
  #: ../src/e-util/e-emoticon-chooser.c:61
-@@ -15497,8 +15649,10 @@ msgstr "Skriver ”%s”"
+@@ -15497,8 +15636,10 @@ msgstr "Skriver ”%s”"
  msgid "Writing “%s” to %s"
  msgstr "Skriver ”%s” till %s"
  
@@ -4303,7 +4727,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-filter-datespec.c:45
  #, c-format
  msgid "1 second ago"
-@@ -15608,7 +15762,8 @@ msgstr "<klicka här för att välja ett datum>"
+@@ -15608,7 +15749,8 @@ msgstr "<klicka här för att välja ett datum>"
  msgid "now"
  msgstr "nu"
  
@@ -4313,7 +4737,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-filter-datespec.c:117
  msgid "%d-%b-%Y"
  msgstr "%d %b %Y"
-@@ -16180,8 +16335,8 @@ msgid ""
+@@ -16180,8 +16322,8 @@ msgid ""
  "not affected"
  msgstr ""
  "Ta bort direkt teckenformatering, såsom fetstil, typsnitt och färg från "
@@ -4324,7 +4748,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/e-util/e-html-editor-actions.c:1910
  #: ../src/e-util/e-html-editor-text-dialog.c:177
-@@ -16235,37 +16390,44 @@ msgstr "_Understruken"
+@@ -16235,37 +16377,44 @@ msgstr "_Understruken"
  msgid "Underline"
  msgstr "Understruken"
  
@@ -4376,7 +4800,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-html-editor-actions.c:2004
  msgid "+4"
  msgstr "+4"
-@@ -16280,7 +16442,7 @@ msgstr "Kopiera länken till urklipp"
+@@ -16280,7 +16429,7 @@ msgstr "Kopiera länken till urklipp"
  
  #: ../src/e-util/e-html-editor-actions.c:2030 ../src/e-util/e-web-view.c:1638
  msgid "_Open Link in Browser"
@@ -4385,7 +4809,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/e-util/e-html-editor-actions.c:2032 ../src/e-util/e-web-view.c:1640
  msgid "Open the link in a web browser"
-@@ -16302,12 +16464,14 @@ msgstr "Rad"
+@@ -16302,12 +16451,14 @@ msgstr "Rad"
  msgid "Table"
  msgstr "Tabell"
  
@@ -4402,7 +4826,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-html-editor-actions.c:2076
  msgid "Table Insert"
  msgstr "Tabellinfogning"
-@@ -16536,7 +16700,7 @@ msgstr "Transparent"
+@@ -16536,7 +16687,7 @@ msgstr "Transparent"
  
  #: ../src/e-util/e-html-editor-cell-dialog.c:597
  msgid "C_olor:"
@@ -4411,7 +4835,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/e-util/e-html-editor-cell-dialog.c:604
  #: ../src/e-util/e-html-editor-image-dialog.c:541
-@@ -16903,11 +17067,11 @@ msgstr "Textegenskaper"
+@@ -16903,11 +17054,11 @@ msgstr "Textegenskaper"
  
  #: ../src/e-util/e-import-assistant.c:265
  msgid ""
@@ -4427,7 +4851,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/e-util/e-import-assistant.c:283
  msgid "F_ilename:"
-@@ -16937,7 +17101,7 @@ msgstr "Importera en _enda fil"
+@@ -16937,7 +17088,7 @@ msgstr "Importera en _enda fil"
  
  #: ../src/e-util/e-import-assistant.c:406
  msgid "Import data and settings from _older programs"
@@ -4436,7 +4860,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/e-util/e-import-assistant.c:428
  #: ../src/modules/startup-wizard/e-mail-config-import-page.c:175
-@@ -16951,8 +17115,8 @@ msgid ""
+@@ -16951,8 +17102,8 @@ msgid ""
  "would like to try again, please click the “Back” button."
  msgstr ""
  "Evolution letade efter inställningar att importera från följande program: "
@@ -4447,7 +4871,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/e-util/e-import-assistant.c:581
  #: ../src/modules/startup-wizard/e-mail-config-import-page.c:204
-@@ -16994,12 +17158,10 @@ msgstr "Importera plats"
+@@ -16994,12 +17145,10 @@ msgstr "Importera plats"
  #: ../src/e-util/e-import-assistant.c:1369
  msgid ""
  "Welcome to the Evolution Import Assistant.\n"
@@ -4462,7 +4886,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/e-util/e-import-assistant.c:1387
  msgid "Importer Type"
-@@ -17118,7 +17280,7 @@ msgstr "_Skriv"
+@@ -17118,7 +17267,7 @@ msgstr "_Skriv"
  #: ../src/modules/calendar/e-task-shell-view-actions.c:878
  #: ../src/modules/mail/e-mail-shell-view-actions.c:1842
  msgid "_Preview"
@@ -4471,7 +4895,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/e-util/e-markdown-editor.c:1947
  msgid "Add bold text"
-@@ -17193,13 +17355,16 @@ msgstr "Kunde inte öppna länken."
+@@ -17193,13 +17342,16 @@ msgstr "Kunde inte öppna länken."
  msgid "Could not display help for Evolution."
  msgstr "Kunde inte visa hjälp för Evolution."
  
@@ -4490,7 +4914,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-misc-utils.c:1657
  msgctxt "partial-date"
  msgid "%B %Y"
-@@ -17262,15 +17427,11 @@ msgstr "Misslyckades med att autentisera med LDAP-server (%d): %s"
+@@ -17262,15 +17414,11 @@ msgstr "Misslyckades med att autentisera med LDAP-server (%d): %s"
  #: ../src/e-util/e-misc-utils.c:3554
  #, c-format
  msgid ""
@@ -4508,7 +4932,7 @@ index ced52f1e6..e438e3d41 100644
  "\n"
  "Utförligt fel (%d): %s"
  
-@@ -17364,7 +17525,8 @@ msgstr "Sök"
+@@ -17364,7 +17512,8 @@ msgstr "Sök"
  msgid "Select Contacts from Address Book"
  msgstr "Välj kontakt från adressbok"
  
@@ -4518,7 +4942,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-name-selector-entry.c:3244
  #, c-format
  msgid "E_xpand %s Inline"
-@@ -17463,7 +17625,7 @@ msgstr "Använd skrivbordsmiljöns inställningar"
+@@ -17463,7 +17612,7 @@ msgstr "Använd skrivbordsmiljöns inställningar"
  
  #: ../src/e-util/e-proxy-editor.c:331
  msgid "_Open Desktop Settings"
@@ -4527,7 +4951,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/e-util/e-proxy-editor.c:357
  msgid "Manual"
-@@ -17541,7 +17703,8 @@ msgstr "Lägg till regel"
+@@ -17541,7 +17690,8 @@ msgstr "Lägg till regel"
  msgid "Edit Rule"
  msgstr "Redigera regel"
  
@@ -4537,7 +4961,7 @@ index ced52f1e6..e438e3d41 100644
  #. the text itself is provided by the user.
  #: ../src/e-util/e-rule-editor.c:321
  #, c-format
-@@ -17795,8 +17958,8 @@ msgstr "Något har gått fel"
+@@ -17795,8 +17945,8 @@ msgstr "Något har gått fel"
  
  #: ../src/e-util/e-system.error.xml.h:24
  msgid ""
@@ -4548,7 +4972,7 @@ index ced52f1e6..e438e3d41 100644
  "GNOME GitLab."
  msgstr ""
  "En WebKitWebProcess kraschade då innehållet visades. Du kan försöka igen "
-@@ -17812,8 +17975,8 @@ msgid ""
+@@ -17812,8 +17962,8 @@ msgid ""
  "This will permanently remove the collection “{0}” from the server. Are you "
  "sure you want to proceed?"
  msgstr ""
@@ -4559,7 +4983,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/e-util/e-system.error.xml.h:29
  msgid "Failed to refresh list of account sources"
-@@ -17877,11 +18040,13 @@ msgstr "Töm _alla"
+@@ -17877,11 +18027,13 @@ msgstr "Töm _alla"
  msgid "_Show field in View"
  msgstr "_Visa fält i vy"
  
@@ -4575,7 +4999,7 @@ index ced52f1e6..e438e3d41 100644
  msgid "Descending"
  msgstr "Fallande"
  
-@@ -17951,7 +18116,6 @@ msgstr "Lägg till en kolumn"
+@@ -17951,7 +18103,6 @@ msgstr "Lägg till en kolumn"
  #. * The second %s is replaced with an actual  group value.
  #. * Finally the %d is replaced with count of items in this group.
  #. * Example: "Family name: Smith (13 items)"
@@ -4583,7 +5007,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-table-group-container.c:348
  #, c-format
  msgid "%s: %s (%d item)"
-@@ -17964,7 +18128,6 @@ msgstr[1] "%s: %s (%d objekt)"
+@@ -17964,7 +18115,6 @@ msgstr[1] "%s: %s (%d objekt)"
  #. * The %s is replaced with an actual group value.
  #. * The %d is replaced with count of items in this group.
  #. * Example: "Smith (13 items)"
@@ -4591,7 +5015,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-table-group-container.c:362
  #, c-format
  msgid "%s (%d item)"
-@@ -18039,12 +18202,10 @@ msgstr "Välj en tidszon"
+@@ -18039,12 +18189,10 @@ msgstr "Välj en tidszon"
  
  #: ../src/e-util/e-timezone-dialog.ui.h:4
  msgid ""
@@ -4606,7 +5030,7 @@ index ced52f1e6..e438e3d41 100644
  "Använd höger musknapp för att zooma ut."
  
  #: ../src/e-util/e-timezone-dialog.ui.h:6
-@@ -18109,7 +18270,8 @@ msgstr "Inget kortkommando har satts"
+@@ -18109,7 +18257,8 @@ msgstr "Inget kortkommando har satts"
  msgid "No action selected"
  msgstr "Ingen åtgärd har valts"
  
@@ -4616,7 +5040,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-ui-customize-dialog.c:1531
  #: ../src/e-util/e-ui-customize-dialog.c:3079
  msgid "Separator"
-@@ -18160,12 +18322,14 @@ msgstr "Lägg till eller ta bort kortkommandon för den valda åtgärden."
+@@ -18160,12 +18309,14 @@ msgstr "Lägg till eller ta bort kortkommandon för den valda åtgärden."
  msgid "Customize User Interface"
  msgstr "Anpassa användargränssnitt"
  
@@ -4633,7 +5057,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/e-util/e-ui-customize-dialog.c:3090
  msgid "Right side"
  msgstr "Höger sida"
-@@ -18644,7 +18808,7 @@ msgstr "Denna signatur har ändrats, men har inte sparats."
+@@ -18644,7 +18795,7 @@ msgstr "Denna signatur har ändrats, men har inte sparats."
  
  #: ../src/e-util/widgets.error.xml.h:3 ../src/mail/mail.error.xml.h:204
  msgid "_Discard changes"
@@ -4642,7 +5066,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/e-util/widgets.error.xml.h:4
  msgid "Blank Signature"
-@@ -18782,11 +18946,13 @@ msgstr "Användaren avbröt åtgärden"
+@@ -18782,11 +18933,13 @@ msgstr "Användaren avbröt åtgärden"
  msgid ""
  "No destination address provided, forwarding of the message has been "
  "cancelled."
@@ -4658,7 +5082,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Ingen identitet hittades att använda, vidarebefordring av meddelandet har "
  "avbrutits."
-@@ -18886,14 +19052,10 @@ msgstr "Filtrerar markerade meddelanden"
+@@ -18886,14 +19039,10 @@ msgstr "Filtrerar markerade meddelanden"
  #: ../src/libemail-engine/mail-ops.c:128
  #, c-format
  msgid ""
@@ -4675,7 +5099,7 @@ index ced52f1e6..e438e3d41 100644
  "Ursprungligt fel var: %s"
  
  #: ../src/libemail-engine/mail-ops.c:208
-@@ -18904,14 +19066,10 @@ msgstr "Hämtar post från ”%s”"
+@@ -18904,14 +19053,10 @@ msgstr "Hämtar post från ”%s”"
  #: ../src/libemail-engine/mail-ops.c:733
  #, c-format
  msgid ""
@@ -4692,7 +5116,7 @@ index ced52f1e6..e438e3d41 100644
  "Ursprungligt fel var: %s"
  
  #: ../src/libemail-engine/mail-ops.c:1027
-@@ -18982,14 +19140,17 @@ msgstr "Kunde inte skapa kökatalogen ”%s”: %s"
+@@ -18982,14 +19127,17 @@ msgstr "Kunde inte skapa kökatalogen ”%s”: %s"
  msgid "Trying to movemail a non-mbox source “%s”"
  msgstr "Försöker att använda movemail på en källa ”%s” som inte är en mbox"
  
@@ -4713,7 +5137,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/libemail-engine/mail-tools.c:194
  msgid "No Subject"
  msgstr "Inget ämne"
-@@ -19375,9 +19536,9 @@ msgid ""
+@@ -19375,9 +19523,9 @@ msgid ""
  "do not need to be filled in, unless you wish to include this information in "
  "email you send."
  msgstr ""
@@ -4726,7 +5150,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-config-identity-page.c:559
  #: ../src/mail/e-mail-config-summary-page.c:323
-@@ -19477,7 +19638,8 @@ msgstr "Alternativ för mottagning"
+@@ -19477,7 +19625,8 @@ msgstr "Alternativ för mottagning"
  msgid "Receiving Email"
  msgstr "Mottagande av e-post"
  
@@ -4736,7 +5160,7 @@ index ced52f1e6..e438e3d41 100644
  #. The first '%s' is a key ID, the second '%s' is a display name of the key.
  #: ../src/mail/e-mail-config-security-page.c:354
  #, c-format
-@@ -19709,7 +19871,7 @@ msgstr "Visa alla in_uti"
+@@ -19709,7 +19858,7 @@ msgstr "Visa alla in_uti"
  
  #: ../src/mail/e-mail-display.c:1936
  msgid "_Zoom to 100%"
@@ -4745,7 +5169,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-display.c:1938
  msgid "Zoom the image to its natural size"
-@@ -19749,7 +19911,7 @@ msgstr "Skicka ett svarsmeddelande till denna adress"
+@@ -19749,7 +19898,7 @@ msgstr "Skicka ett svarsmeddelande till denna adress"
  
  #: ../src/mail/e-mail-display.c:2112
  msgid "Create Search _Folder"
@@ -4754,7 +5178,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-display.c:2388
  #: ../src/mail/e-mail-remote-content-popover.c:239
-@@ -19798,7 +19960,8 @@ msgstr "Återställ alla nivåer"
+@@ -19798,7 +19947,8 @@ msgstr "Återställ alla nivåer"
  msgid "Reset sort order in all levels to their defaults"
  msgstr "Återställ sorteringsordning på alla nivåer till deras standardvärden"
  
@@ -4764,7 +5188,7 @@ index ced52f1e6..e438e3d41 100644
  #. The translated value should not contain spaces.
  #: ../src/mail/e-mail-free-form-exp.c:227
  msgctxt "ffe"
-@@ -20000,7 +20163,7 @@ msgstr "Hämtar meddelandet ”%s”"
+@@ -20000,7 +20150,7 @@ msgstr "Hämtar meddelandet ”%s”"
  
  #: ../src/mail/e-mail-reader.c:3086 ../src/mail/e-mail-viewer.c:1849
  msgid "A_dd Sender to Address Book"
@@ -4773,7 +5197,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-reader.c:3088
  msgid "Add sender to address book"
-@@ -20112,7 +20275,7 @@ msgstr "Skapa en regel för att filtrera meddelanden från denna avsändare"
+@@ -20112,7 +20262,7 @@ msgstr "Skapa en regel för att filtrera meddelanden från denna avsändare"
  
  #: ../src/mail/e-mail-reader.c:3184
  msgid "Create a Filter Rule for _Subject…"
@@ -4782,7 +5206,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-reader.c:3186
  msgid "Create a rule to filter messages with this subject"
-@@ -20128,7 +20291,7 @@ msgstr "Tillämpa filterregler för de markerade meddelandena"
+@@ -20128,7 +20278,7 @@ msgstr "Tillämpa filterregler för de markerade meddelandena"
  
  #: ../src/mail/e-mail-reader.c:3198 ../src/mail/e-mail-viewer.c:1779
  msgid "_Find in Message…"
@@ -4791,7 +5215,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-reader.c:3200
  msgid "Search for text in the body of the displayed message"
-@@ -20148,7 +20311,8 @@ msgstr "_Flagga som färdig"
+@@ -20148,7 +20298,8 @@ msgstr "_Flagga som färdig"
  
  #: ../src/mail/e-mail-reader.c:3214
  msgid "Set the follow-up flag to completed on the selected messages"
@@ -4801,7 +5225,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-reader.c:3219
  msgid "Follow _Up…"
-@@ -20224,7 +20388,7 @@ msgstr "I_ngen"
+@@ -20224,7 +20375,7 @@ msgstr "I_ngen"
  
  #: ../src/mail/e-mail-reader.c:3284 ../src/mail/e-mail-viewer.c:1786
  msgid "_Load Images"
@@ -4810,7 +5234,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-reader.c:3286
  msgid "Force images in HTML mail to be loaded"
-@@ -20331,7 +20495,7 @@ msgstr "Öppna ett fönster för skrivning av ett e-postmeddelande"
+@@ -20331,7 +20482,7 @@ msgstr "Öppna ett fönster för skrivning av ett e-postmeddelande"
  
  #: ../src/mail/e-mail-reader.c:3375
  msgid "_Open in New Window"
@@ -4819,7 +5243,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-reader.c:3377
  msgid "Open the selected messages in a new window"
-@@ -20403,7 +20567,7 @@ msgstr "Visa föregående tråd"
+@@ -20403,7 +20554,7 @@ msgstr "Visa föregående tråd"
  
  #: ../src/mail/e-mail-reader.c:3438
  msgid "P_revious Unread Message"
@@ -4828,7 +5252,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-reader.c:3440
  msgid "Display the previous unread message"
-@@ -20511,7 +20675,7 @@ msgstr "Visa den råa e-postkällkoden till meddelandet"
+@@ -20511,7 +20662,7 @@ msgstr "Visa den råa e-postkällkoden till meddelandet"
  
  #: ../src/mail/e-mail-reader.c:3543
  msgid "_Undelete Message"
@@ -4837,7 +5261,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-reader.c:3545
  msgid "Undelete the selected messages"
-@@ -20594,7 +20758,7 @@ msgstr "Skapa en sökmapp för denna avsändare"
+@@ -20594,7 +20745,7 @@ msgstr "Skapa en sökmapp för denna avsändare"
  
  #: ../src/mail/e-mail-reader.c:3624
  msgid "Create a Search Folder from S_ubject…"
@@ -4846,7 +5270,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-reader.c:3626
  msgid "Create a search folder for this subject"
-@@ -20626,7 +20790,7 @@ msgstr "Markera som _inte skräppost"
+@@ -20626,7 +20777,7 @@ msgstr "Markera som _inte skräppost"
  
  #: ../src/mail/e-mail-reader.c:3640
  msgid "Mark for Follo_w Up…"
@@ -4855,7 +5279,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-reader.c:3641
  msgid "Forward As _Attached"
-@@ -20706,8 +20870,8 @@ msgstr[0] ""
+@@ -20706,8 +20857,8 @@ msgstr[0] ""
  "Mappen ”%s” innehåller %u dubblerat meddelande. Är du säker på att du vill "
  "ta bort det?"
  msgstr[1] ""
@@ -4866,7 +5290,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-reader-utils.c:3033
  msgid "Save Message"
-@@ -20766,7 +20930,7 @@ msgstr "Flagga för uppföljning"
+@@ -20766,7 +20917,7 @@ msgstr "Flagga för uppföljning"
  
  #: ../src/mail/e-mail-tag-editor.c:141
  msgid "Cl_ear"
@@ -4875,7 +5299,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/e-mail-templates-store.c:109
  msgid "No Title"
-@@ -20840,7 +21004,8 @@ msgstr "E-postmeddelanden"
+@@ -20840,7 +20991,8 @@ msgstr "E-postmeddelanden"
  msgid "All Files (*)"
  msgstr "Alla filer (*)"
  
@@ -4885,7 +5309,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/e-mail-viewer.c:1393
  #, c-format
  msgid "Mail Viewer — %s"
-@@ -20909,7 +21074,8 @@ msgstr "Läser fil…"
+@@ -20909,7 +21061,8 @@ msgstr "Läser fil…"
  msgid "Failed to read file content"
  msgstr "Misslyckades med att läsa filinnehåll"
  
@@ -4895,7 +5319,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/em-composer-utils.c:436
  #, c-format
  msgid "Are you sure you want to send a message with %d To and CC recipients?"
-@@ -20922,7 +21088,8 @@ msgstr[1] ""
+@@ -20922,7 +21075,8 @@ msgstr[1] ""
  "Är du säker på att du vill skicka ett meddelande med %d Till- och Kopia-"
  "mottagare?"
  
@@ -4905,7 +5329,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/em-composer-utils.c:442
  #, c-format
  msgid ""
-@@ -20939,14 +21106,14 @@ msgid_plural ""
+@@ -20939,14 +21093,14 @@ msgid_plural ""
  "field instead."
  msgstr[0] ""
  "Du försöker skicka ett meddelande till %d mottagare i Till- och Kopia-"
@@ -4924,7 +5348,7 @@ index ced52f1e6..e438e3d41 100644
  "känner varandra eller om värnande av integriteten är angelägen. Överväg att "
  "lägga till mottagare till Blindkopia-fältet i stället."
  
-@@ -20963,17 +21130,17 @@ msgid ""
+@@ -20963,17 +21117,17 @@ msgid ""
  "Attachment “%s” changed after being added to the message. Do you want to "
  "send the message anyway?"
  msgstr ""
@@ -4948,7 +5372,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr[0] ""
  "En bilaga ändrades efter att den lagts till i meddelandet. Vill du skicka "
  "meddelandet i alla fall?"
-@@ -20981,7 +21148,8 @@ msgstr[1] ""
+@@ -20981,7 +21135,8 @@ msgstr[1] ""
  "%d bilagor ändrades efter att de lagts till i meddelandet. Vill du skicka "
  "meddelandet i alla fall?"
  
@@ -4958,7 +5382,7 @@ index ced52f1e6..e438e3d41 100644
  #. hides itself and the user sees no feedback.
  #: ../src/mail/em-composer-utils.c:1129
  msgid "Waiting for attachments to load…"
-@@ -20993,11 +21161,11 @@ msgstr "Väntar på att bilagor ska läsas in…"
+@@ -20993,11 +21148,11 @@ msgstr "Väntar på att bilagor ska läsas in…"
  #. * see mail/em-composer-utils.c:attribvars array.
  #: ../src/mail/em-composer-utils.c:2342
  msgid ""
@@ -4974,7 +5398,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/em-composer-utils.c:2348
  msgid "-------- Forwarded Message --------"
-@@ -21007,7 +21175,10 @@ msgstr "-------- Vidarebefordrat meddelande --------"
+@@ -21007,7 +21162,10 @@ msgstr "-------- Vidarebefordrat meddelande --------"
  msgid "-----Original Message-----"
  msgstr "-----Ursprungligt meddelande-----"
  
@@ -4986,7 +5410,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/em-composer-utils.c:3237
  #, c-format
  msgctxt "reply-attribution"
-@@ -21055,7 +21226,8 @@ msgstr "_Citera"
+@@ -21055,7 +21213,8 @@ msgstr "_Citera"
  msgid "Do _Not Quote"
  msgstr "Citera _inte"
  
@@ -4996,7 +5420,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/em-composer-utils.c:4622
  msgid "_Format message in"
  msgstr "_Formatera meddelande i"
-@@ -21136,7 +21308,8 @@ msgstr "Välj mapp"
+@@ -21136,7 +21295,8 @@ msgstr "Välj mapp"
  msgid "Default Account"
  msgstr "Standardkonto"
  
@@ -5006,7 +5430,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/em-filter-rule.c:874
  msgctxt "mail-filter-rule"
  msgid "Any"
-@@ -21195,7 +21368,9 @@ msgstr "Kvotanvändning (%s):"
+@@ -21195,7 +21355,9 @@ msgstr "Kvotanvändning (%s):"
  msgid "Quota usage"
  msgstr "Kvotanvändning"
  
@@ -5017,7 +5441,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/em-folder-properties.c:583
  #, c-format
  msgid "%d%% (%s of %s left)"
-@@ -21211,8 +21386,10 @@ msgid "Composer _Format Override:"
+@@ -21211,8 +21373,10 @@ msgid "Composer _Format Override:"
  msgstr "Åsidosättning för redigerar_format:"
  
  #. add send-account-override setting widgets
@@ -5030,7 +5454,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/em-folder-properties.c:748
  msgid "_Send Account Override:"
  msgstr "Åsidosätt av_sändarkonto:"
-@@ -21221,25 +21398,29 @@ msgstr "Åsidosätt av_sändarkonto:"
+@@ -21221,25 +21385,29 @@ msgstr "Åsidosätt av_sändarkonto:"
  msgid "Archive this folder using these settings:"
  msgstr "Arkivera denna mapp med dessa inställningar:"
  
@@ -5064,7 +5488,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/em-folder-properties.c:1009
  msgctxt "autoarchive"
  msgid "months"
-@@ -21279,7 +21460,8 @@ msgstr "Etikett"
+@@ -21279,7 +21447,8 @@ msgstr "Etikett"
  msgid "Appearance"
  msgstr "Utseende"
  
@@ -5074,7 +5498,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/em-folder-properties.c:1453
  msgid "Archive"
  msgstr "Arkiv"
-@@ -21330,7 +21512,6 @@ msgstr "Mappnamn kan inte innehålla ”/”"
+@@ -21330,7 +21499,6 @@ msgstr "Mappnamn kan inte innehålla ”/”"
  #. *
  #. * Do not translate the "folder-display|" part. Remove it
  #. * from your translation.
@@ -5082,7 +5506,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/em-folder-tree.c:881
  #, c-format
  msgctxt "folder-display"
-@@ -21536,13 +21717,17 @@ msgstr "Meddelandefilter"
+@@ -21536,13 +21704,17 @@ msgstr "Meddelandefilter"
  msgid "Messages from %s"
  msgstr "Meddelanden från %s"
  
@@ -5102,7 +5526,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/em-utils.c:1535
  msgctxt "reply-attribution"
  msgid ":"
-@@ -22186,8 +22371,8 @@ msgstr "Gr_uppsvar går endast till sändlistan, om möjligt"
+@@ -22186,8 +22358,8 @@ msgstr "Gr_uppsvar går endast till sändlistan, om möjligt"
  #: ../src/mail/mail-config.ui.h:29
  msgid "Digitally _sign messages when original message signed (PGP or S/MIME)"
  msgstr ""
@@ -5113,7 +5537,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail-config.ui.h:30
  msgid "_Wrap quoted text in replies"
-@@ -22246,7 +22431,8 @@ msgstr "Sändning av ett meddelande med en _tom ämnesrad"
+@@ -22246,7 +22418,8 @@ msgstr "Sändning av ett meddelande med en _tom ämnesrad"
  #. This is in the context of: Ask for confirmation before...
  #: ../src/mail/mail-config.ui.h:50
  msgid "Sending a message with only _Bcc recipients defined"
@@ -5123,7 +5547,7 @@ index ced52f1e6..e438e3d41 100644
  
  #. This is in the context of: Ask for confirmation before...
  #: ../src/mail/mail-config.ui.h:52
-@@ -22272,8 +22458,8 @@ msgstr "Tillåtande av sän_dlista att omdirigera ett privat svar till listan"
+@@ -22272,8 +22445,8 @@ msgstr "Tillåtande av sän_dlista att omdirigera ett privat svar till listan"
  #: ../src/mail/mail-config.ui.h:60
  msgid "Sending a message with _recipients not entered as mail addresses"
  msgstr ""
@@ -5134,7 +5558,7 @@ index ced52f1e6..e438e3d41 100644
  
  #. This is in the context of: Ask for confirmation before...
  #: ../src/mail/mail-config.ui.h:62
-@@ -22305,18 +22491,22 @@ msgstr "Adresser eller domäner som accepterar HTML-meddelanden:"
+@@ -22305,18 +22478,22 @@ msgstr "Adresser eller domäner som accepterar HTML-meddelanden:"
  msgid "Confirmations"
  msgstr "Bekräftelser"
  
@@ -5161,7 +5585,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/plugins/sender-validation/sender-validation.c:810
  msgid "Account"
  msgstr "Konto"
-@@ -22327,8 +22517,8 @@ msgstr "Åsidosättningar för avsändarkonto"
+@@ -22327,8 +22504,8 @@ msgstr "Åsidosättningar för avsändarkonto"
  
  #: ../src/mail/mail-config.ui.h:82
  msgid ""
@@ -5172,7 +5596,7 @@ index ced52f1e6..e438e3d41 100644
  "recipients can contain partial addresses or names. The name and the address "
  "parts are compared separately."
  msgstr ""
-@@ -22351,8 +22541,8 @@ msgstr "Åsidosättningar för redigerarformat"
+@@ -22351,8 +22528,8 @@ msgstr "Åsidosättningar för redigerarformat"
  
  #: ../src/mail/mail-config.ui.h:86
  msgid ""
@@ -5183,7 +5607,7 @@ index ced52f1e6..e438e3d41 100644
  "address parts are compared separately."
  msgstr ""
  "Åsidosätt standardredigerarformat för specifika mappar eller mottagare. "
-@@ -22447,7 +22637,7 @@ msgstr "Tillämpa samma _visningsinställningar för alla mappar"
+@@ -22447,7 +22624,7 @@ msgstr "Tillämpa samma _visningsinställningar för alla mappar"
  
  #: ../src/mail/mail-config.ui.h:110
  msgid "F_all back to threading messages by subject"
@@ -5192,7 +5616,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail-config.ui.h:111
  msgid "Group messages to _flat threads"
-@@ -22485,12 +22675,14 @@ msgstr "Arkiveringsmapp att använda för På denna dator-meddelanden"
+@@ -22485,12 +22662,14 @@ msgstr "Arkiveringsmapp att använda för På denna dator-meddelanden"
  msgid "On This Computer A_rchive folder:"
  msgstr "På denna dator-a_rkiveringsmapp:"
  
@@ -5209,7 +5633,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/mail-config.ui.h:122
  msgid "Unset colors provided in HTML mails in message previe_w"
  msgstr ""
-@@ -22596,7 +22788,7 @@ msgstr ""
+@@ -22596,7 +22775,7 @@ msgstr ""
  
  #: ../src/mail/mail-config.ui.h:150
  msgid "_Lookup in local address book only"
@@ -5218,7 +5642,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail-config.ui.h:151
  msgid "Check cu_stom headers for junk"
-@@ -22740,8 +22932,8 @@ msgstr "Ogiltig autentisering"
+@@ -22740,8 +22919,8 @@ msgstr "Ogiltig autentisering"
  
  #: ../src/mail/mail.error.xml.h:2
  msgid ""
@@ -5229,7 +5653,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Denna server stöder inte denna typ av autentisering och kanske inte alls "
  "stöder autentisering."
-@@ -22765,8 +22957,7 @@ msgstr "Är du säker på att du vill skicka ett meddelande i HTML-format?"
+@@ -22765,8 +22944,7 @@ msgstr "Är du säker på att du vill skicka ett meddelande i HTML-format?"
  
  #: ../src/mail/mail.error.xml.h:6
  msgid ""
@@ -5239,7 +5663,7 @@ index ced52f1e6..e438e3d41 100644
  "{0}"
  msgstr ""
  "Försäkra dig om att följande mottagare vill ha och kan ta emot HTML-post:\n"
-@@ -22794,17 +22985,11 @@ msgstr ""
+@@ -22794,17 +22972,11 @@ msgstr ""
  msgid ""
  "The contact list you are sending to is configured to hide list recipients.\n"
  "\n"
@@ -5259,7 +5683,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:15
  msgid ""
-@@ -22815,8 +23000,8 @@ msgid ""
+@@ -22815,8 +22987,8 @@ msgid ""
  msgstr ""
  "Många e-postsystem lägger till en ”Apparently-To”-rubrik till meddelanden "
  "som endast har blindkopiemottagare. Denna rubrik kommer, om det läggs till, "
@@ -5270,7 +5694,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:17
  msgid "Are you sure you want to send a message with invalid address?"
-@@ -22894,8 +23079,8 @@ msgid ""
+@@ -22894,8 +23066,8 @@ msgid ""
  "Please enter a valid email address in the To: field. You can search for "
  "email addresses by clicking on the To: button next to the entry box."
  msgstr ""
@@ -5281,7 +5705,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:33
  msgid "Use default drafts folder?"
-@@ -22903,13 +23088,11 @@ msgstr "Använda standardutkastmappen?"
+@@ -22903,13 +23075,11 @@ msgstr "Använda standardutkastmappen?"
  
  #: ../src/mail/mail.error.xml.h:34
  msgid ""
@@ -5297,7 +5721,7 @@ index ced52f1e6..e438e3d41 100644
  "\n"
  "Det rapporterade felet var ”{0}”."
  
-@@ -22953,7 +23136,7 @@ msgstr "Att öppna för många meddelanden på en gång kan ta lång tid."
+@@ -22953,7 +23123,7 @@ msgstr "Att öppna för många meddelanden på en gång kan ta lång tid."
  
  #: ../src/mail/mail.error.xml.h:44
  msgid "_Open Messages"
@@ -5306,7 +5730,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:45
  msgid "You have unsent messages, do you wish to quit anyway?"
-@@ -23047,8 +23230,8 @@ msgid ""
+@@ -23047,8 +23217,8 @@ msgid ""
  "If you delete the folder, all of its contents and its subfolders’ contents "
  "will be deleted permanently."
  msgstr ""
@@ -5317,7 +5741,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:70
  msgid "Really unsubscribe folder “{0}”?"
-@@ -23060,9 +23243,9 @@ msgid ""
+@@ -23060,9 +23230,9 @@ msgid ""
  "while still being available on the server. You can re-subscribe in "
  "Folder→Subscriptions... menu."
  msgstr ""
@@ -5330,7 +5754,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:72
  msgid "Do _Not Unsubscribe"
-@@ -23084,12 +23267,12 @@ msgstr "Dessa meddelanden är inte kopior."
+@@ -23084,12 +23254,12 @@ msgstr "Dessa meddelanden är inte kopior."
  
  #: ../src/mail/mail.error.xml.h:77
  msgid ""
@@ -5347,7 +5771,7 @@ index ced52f1e6..e438e3d41 100644
  "mappar som de fysiskt ligger i. Vill du ta bort dessa meddelanden?"
  
  #: ../src/mail/mail.error.xml.h:78
-@@ -23188,8 +23371,7 @@ msgid ""
+@@ -23188,8 +23358,7 @@ msgid ""
  "go to the Search Folder editor to add it explicitly, if required."
  msgstr ""
  "Denna mapp kan ha lagts till automatiskt.\n"
@@ -5357,7 +5781,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:101
  msgid "Cannot add Search Folder “{0}”."
-@@ -23226,12 +23408,10 @@ msgstr "Ingen mapp har valts."
+@@ -23226,12 +23395,10 @@ msgstr "Ingen mapp har valts."
  #: ../src/mail/mail.error.xml.h:110
  msgid ""
  "You must specify at least one folder as a source.\n"
@@ -5372,7 +5796,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:112
  msgid "Problem migrating old mail folder “{0}”."
-@@ -23241,17 +23421,15 @@ msgstr "Problem vid migrering av den gamla e-postmappen ”{0}”."
+@@ -23241,17 +23408,15 @@ msgstr "Problem vid migrering av den gamla e-postmappen ”{0}”."
  msgid ""
  "A non-empty folder at “{1}” already exists.\n"
  "\n"
@@ -5393,7 +5817,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:118
  msgid "_Append"
-@@ -23263,22 +23441,13 @@ msgstr "Evolutions lokala e-postformat har ändrats."
+@@ -23263,22 +23428,13 @@ msgstr "Evolutions lokala e-postformat har ändrats."
  
  #: ../src/mail/mail.error.xml.h:120
  msgid ""
@@ -5420,7 +5844,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:123
  msgid "_Exit Evolution"
-@@ -23294,8 +23463,8 @@ msgstr "Kan inte läsa licensfilen."
+@@ -23294,8 +23450,8 @@ msgstr "Kan inte läsa licensfilen."
  
  #: ../src/mail/mail.error.xml.h:126
  msgid ""
@@ -5431,7 +5855,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Kan inte läsa licensfilen ”{0}” på grund av ett problem med installationen. "
  "Du kommer inte att kunna använda denna leverantör innan du accepterar dess "
-@@ -23439,16 +23608,17 @@ msgid "Please enable the account or send using another account."
+@@ -23439,16 +23595,17 @@ msgid "Please enable the account or send using another account."
  msgstr "Aktivera kontot eller skicka med ett annat konto."
  
  #: ../src/mail/mail.error.xml.h:159
@@ -5454,7 +5878,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Inget aktivt e-postkonto hittades för att sända meddelandet. Skapa eller "
  "aktivera först ett konto."
-@@ -23517,11 +23687,11 @@ msgid ""
+@@ -23517,11 +23674,11 @@ msgid ""
  "This can be due to the message not being downloaded yet. The folder, or the "
  "account, can be marked for offline synchronization. Then, once the account "
  "is online again, use File→Download Messages for Offline Usage, when this "
@@ -5470,7 +5894,7 @@ index ced52f1e6..e438e3d41 100644
  "kan du använda Arkiv→Hämta ner meddelanden för frånkopplad användning då "
  "denna mapp är vald för att säkerställa att alla meddelanden i mappen kommer "
  "att vara tillgängliga i frånkopplat läge."
-@@ -23549,7 +23719,8 @@ msgstr "Misslyckades med att ta bort bilagor från meddelanden."
+@@ -23549,7 +23706,8 @@ msgstr "Misslyckades med att ta bort bilagor från meddelanden."
  #: ../src/mail/mail.error.xml.h:183
  msgid "Failed to download messages for offline viewing for account “{0}”."
  msgstr ""
@@ -5480,7 +5904,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:184
  msgid "Failed to save messages to disk."
-@@ -23604,17 +23775,20 @@ msgid "Failed to unmark subthread from being ignored in folder “{0}”"
+@@ -23604,17 +23762,20 @@ msgid "Failed to unmark subthread from being ignored in folder “{0}”"
  msgstr ""
  "Misslyckades med att avmarkera undertråd från att ignoreras i mappen ”{0}”"
  
@@ -5504,7 +5928,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/mail.error.xml.h:201
  msgid "Overdue: {0} by {1}"
  msgstr "Skulle ha genomförts: {0} innan {1}"
-@@ -23623,12 +23797,14 @@ msgstr "Skulle ha genomförts: {0} innan {1}"
+@@ -23623,12 +23784,14 @@ msgstr "Skulle ha genomförts: {0} innan {1}"
  msgid "This message note has been changed, but has not been saved."
  msgstr "Denna meddelandeanteckning har ändrats, men har inte sparats."
  
@@ -5521,7 +5945,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/mail.error.xml.h:208
  msgid "Failed to store message note in folder “{0}”"
  msgstr "Misslyckades med att spara meddelandeanteckning i mappen ”{0}”"
-@@ -23639,13 +23815,13 @@ msgstr "Något gick gått fel då meddelandet visades"
+@@ -23639,13 +23802,13 @@ msgstr "Något gick gått fel då meddelandet visades"
  
  #: ../src/mail/mail.error.xml.h:210
  msgid ""
@@ -5540,7 +5964,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:211
  msgid "Something has gone wrong when displaying the signature"
-@@ -23658,12 +23834,13 @@ msgid ""
+@@ -23658,12 +23821,13 @@ msgid ""
  "a bug report in GNOME GitLab."
  msgstr ""
  "En WebKitWebProcess kraschade då signaturen visades. Du kan försöka igen "
@@ -5557,7 +5981,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:214
  msgid ""
-@@ -23701,7 +23878,8 @@ msgstr "Misslyckades med att generera meddelandelista"
+@@ -23701,7 +23865,8 @@ msgstr "Misslyckades med att generera meddelandelista"
  msgid "_Mark as Junk"
  msgstr "_Markera som skräppost"
  
@@ -5567,7 +5991,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/mail/mail.error.xml.h:222
  msgid "Label named “{0}” already exists"
  msgstr "En etikett med namnet ”{0}” finns redan"
-@@ -23747,23 +23925,17 @@ msgstr "Sortera al_drig"
+@@ -23747,23 +23912,17 @@ msgstr "Sortera al_drig"
  
  #: ../src/mail/mail.error.xml.h:233
  msgid "Send mail with Pretty Good Privacy (PGP) public key?"
@@ -5596,7 +6020,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/mail.error.xml.h:237
  msgid "_Send with Key"
-@@ -23883,19 +24055,19 @@ msgstr "Genererar meddelandelista"
+@@ -23883,19 +24042,19 @@ msgstr "Genererar meddelandelista"
  #: ../src/mail/message-list.c:2209
  #: ../src/modules/itip-formatter/itip-view.c:364
  msgid "Today %l:%M %p"
@@ -5620,7 +6044,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/mail/message-list.c:2240
  msgid "%b %d %Y"
-@@ -23934,8 +24106,8 @@ msgstr "Genererar meddelandelista…"
+@@ -23934,8 +24093,8 @@ msgstr "Genererar meddelandelista…"
  msgid ""
  "No message satisfies your search criteria. Change search criteria by "
  "selecting a new Show message filter from the drop down list above or by "
@@ -5631,7 +6055,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Inget meddelande tillfredsställer ditt sökkriterium. Ändra sökkriterium "
  "genom att välja ett nytt Visa meddelandefilter från rullgardinslistan ovan "
-@@ -24099,7 +24271,8 @@ msgstr ""
+@@ -24099,7 +24258,8 @@ msgstr ""
  msgid "Title Bar Mode"
  msgstr "Namnlistläge"
  
@@ -5641,7 +6065,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/appearance-settings/evolution-appearance-settings.c:261
  msgid "_GNOME"
  msgstr "_GNOME"
-@@ -24108,7 +24281,8 @@ msgstr "_GNOME"
+@@ -24108,7 +24268,8 @@ msgstr "_GNOME"
  msgid "Use buttons with _icons only"
  msgstr "Använd knappar med endast _ikoner"
  
@@ -5651,7 +6075,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/appearance-settings/evolution-appearance-settings.c:306
  msgid "_Standard"
  msgstr "_Standard"
-@@ -24173,7 +24347,8 @@ msgstr "Visa stat_usrad"
+@@ -24173,7 +24334,8 @@ msgstr "Visa stat_usrad"
  msgid "Note: Some changes will not take effect until restart"
  msgstr "Obs: En del ändringar kommer inte att börja gälla förrän omstart sker"
  
@@ -5661,7 +6085,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/addressbook/autocompletion-config.c:102
  #: ../src/modules/mail/em-mailer-prefs.c:2245
  msgid "_Table column:"
-@@ -24187,7 +24362,8 @@ msgstr "_Formatera adress enligt standarden i dess land"
+@@ -24187,7 +24349,8 @@ msgstr "_Formatera adress enligt standarden i dess land"
  msgid "_Preview Personal information before Work information"
  msgstr "Förhands_granska personlig information före arbetsinformation"
  
@@ -5671,7 +6095,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/addressbook/autocompletion-config.c:130
  msgctxt "OpenMap"
  msgid "Open _maps with"
-@@ -24431,7 +24607,7 @@ msgstr "Ny kontakt_lista…"
+@@ -24431,7 +24594,7 @@ msgstr "Ny kontakt_lista…"
  
  #: ../src/modules/addressbook/e-book-shell-view-actions.c:1418
  msgid "_Open Contact"
@@ -5680,7 +6104,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/addressbook/e-book-shell-view-actions.c:1420
  msgid "View the current contact"
-@@ -24450,7 +24626,7 @@ msgstr "Skicka ett meddelande till de markerade kontakterna"
+@@ -24450,7 +24613,7 @@ msgstr "Skicka ett meddelande till de markerade kontakterna"
  #: ../src/modules/calendar/e-cal-shell-view-actions.c:1714
  #: ../src/modules/calendar/e-task-shell-view-actions.c:877
  msgid "_Actions"
@@ -5689,7 +6113,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/addressbook/e-book-shell-view-actions.c:1448
  msgid "_Sort Cards By"
-@@ -24593,8 +24769,7 @@ msgid ""
+@@ -24593,8 +24756,7 @@ msgid ""
  msgstr ""
  "Du kan återställa Evolution från en fil med din säkerhetskopia.\n"
  "\n"
@@ -5699,7 +6123,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/backup-restore/e-mail-config-restore-page.c:177
  msgid "_Restore from a backup file:"
-@@ -24814,8 +24989,8 @@ msgstr ""
+@@ -24814,8 +24976,8 @@ msgstr ""
  #: ../src/modules/backup-restore/org-gnome-backup-restore.error.xml.h:9
  msgid ""
  "To restore your data and settings, you must first close Evolution. Please "
@@ -5710,7 +6134,7 @@ index ced52f1e6..e438e3d41 100644
  "backup."
  msgstr ""
  "Du måste först stänga Evolution för att återskapa dina data och "
-@@ -25039,13 +25214,13 @@ msgstr "Sökomfattning:"
+@@ -25039,13 +25201,13 @@ msgstr "Sökomfattning:"
  msgid ""
  "The search scope defines how deep you would like the search to extend down "
  "the directory tree.  A search scope of “Subtree” will include all entries "
@@ -5729,7 +6153,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/book-config-ldap/evolution-book-config-ldap.c:834
  msgid "Search Filter:"
-@@ -25107,8 +25282,8 @@ msgstr "Servern hanterar sammanträdesinbjudningar"
+@@ -25107,8 +25269,8 @@ msgstr "Servern hanterar sammanträdesinbjudningar"
  
  #: ../src/modules/cal-config-caldav/evolution-cal-config-caldav.c:325
  msgid ""
@@ -5740,7 +6164,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Antalet dagar som evenemang kommer synkroniseras i det förflutna. Noll "
  "betyder alla evenemang."
-@@ -25166,15 +25341,17 @@ msgid "Allow Evolution to update the file"
+@@ -25166,15 +25328,17 @@ msgid "Allow Evolution to update the file"
  msgstr "Tillåt att Evolution uppdaterar filen"
  
  #. Recurse, adding the ADM1 name to the country name
@@ -5764,7 +6188,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/cal-config-weather/e-weather-location-entry.c:583
  #: ../src/modules/cal-config-weather/e-weather-location-entry.c:621
  #, c-format
-@@ -25312,7 +25489,8 @@ msgstr "Väljare för memolista"
+@@ -25312,7 +25476,8 @@ msgstr "Väljare för memolista"
  msgid "Task List Selector"
  msgstr "Väljare för uppgiftslistor"
  
@@ -5774,7 +6198,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/calendar/e-calendar-preferences.c:505
  #, c-format
  msgid "Use s_ystem time zone (%s)"
-@@ -25673,32 +25851,38 @@ msgstr "Visa på_minnelser för färdiga uppgifter"
+@@ -25673,32 +25838,38 @@ msgstr "Visa på_minnelser för färdiga uppgifter"
  msgid "Display reminders for _past events"
  msgstr "Visa _påminnelser för evenemang som redan inträffat"
  
@@ -5821,7 +6245,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/calendar/e-calendar-preferences.ui.h:103
  msgid "before every event in chosen calendars"
  msgstr "före varje evenemang i valda kalendrar"
-@@ -25715,7 +25899,8 @@ msgstr "Standardserver för ledig/upptagen"
+@@ -25715,7 +25886,8 @@ msgstr "Standardserver för ledig/upptagen"
  #, no-c-format
  msgid "%u and %d will be replaced by user and domain from the email address."
  msgstr ""
@@ -5831,7 +6255,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/calendar/e-calendar-preferences.ui.h:111
  msgid ""
-@@ -25723,7 +25908,7 @@ msgid ""
+@@ -25723,7 +25895,7 @@ msgid ""
  "authentication, like: https://USER@example.com/"
  msgstr ""
  "Ange användarnamnet för inloggning som en del av URL:en om servern kräver "
@@ -5840,7 +6264,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/calendar/e-calendar-preferences.ui.h:112
  msgid "Publishing Information"
-@@ -25927,7 +26112,7 @@ msgstr "_Delegera sammanträde…"
+@@ -25927,7 +26099,7 @@ msgstr "_Delegera sammanträde…"
  
  #: ../src/modules/calendar/e-cal-shell-view-actions.c:1546
  msgid "Delete This _Occurrence…"
@@ -5849,7 +6273,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/calendar/e-cal-shell-view-actions.c:1548
  msgid "Delete this occurrence"
-@@ -26215,7 +26400,8 @@ msgstr "Memosnabbvalsmeny"
+@@ -26215,7 +26387,8 @@ msgstr "Memosnabbvalsmeny"
  msgid "Task Context Menu"
  msgstr "Uppgiftssnabbvalsmeny"
  
@@ -5859,7 +6283,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/calendar/e-cal-shell-view.c:705
  msgid "No Event Context Menu"
  msgstr "Ingen evenemangssnabbvalsmeny"
-@@ -26241,7 +26427,7 @@ msgstr "Skapa ett nytt memo"
+@@ -26241,7 +26414,7 @@ msgstr "Skapa ett nytt memo"
  #: ../src/modules/calendar/e-cal-shell-view-memopad.c:252
  #: ../src/modules/calendar/e-memo-shell-view-actions.c:669
  msgid "_Open Memo"
@@ -5868,7 +6292,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/calendar/e-cal-shell-view-memopad.c:254
  #: ../src/modules/calendar/e-memo-shell-view-actions.c:671
-@@ -26333,7 +26519,7 @@ msgstr "Skapa en ny uppgift"
+@@ -26333,7 +26506,7 @@ msgstr "Skapa en ny uppgift"
  #: ../src/modules/calendar/e-cal-shell-view-taskpad.c:352
  #: ../src/modules/calendar/e-task-shell-view-actions.c:849
  msgid "_Open Task"
@@ -5877,7 +6301,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/calendar/e-cal-shell-view-taskpad.c:354
  #: ../src/modules/calendar/e-task-shell-view-actions.c:851
-@@ -26429,7 +26615,7 @@ msgstr "Visa _alla memolistor"
+@@ -26429,7 +26602,7 @@ msgstr "Visa _alla memolistor"
  
  #: ../src/modules/calendar/e-memo-shell-view-actions.c:683
  msgid "Memo _Preview"
@@ -5886,7 +6310,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/calendar/e-memo-shell-view-actions.c:685
  msgid "Show memo preview pane"
-@@ -26472,7 +26658,7 @@ msgstr "Memolistsnabbvalsmeny"
+@@ -26472,7 +26645,7 @@ msgstr "Memolistsnabbvalsmeny"
  msgid "%d memo"
  msgid_plural "%d memos"
  msgstr[0] "%d memo"
@@ -5895,7 +6319,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/calendar/e-task-shell-backend.c:80
  msgctxt "New"
-@@ -26505,14 +26691,11 @@ msgstr "Skriv ut uppgifter"
+@@ -26505,14 +26678,11 @@ msgstr "Skriv ut uppgifter"
  
  #: ../src/modules/calendar/e-task-shell-view-actions.c:619
  msgid ""
@@ -5912,7 +6336,7 @@ index ced52f1e6..e438e3d41 100644
  "\n"
  "Vill du verkligen ta bort dessa uppgifter?"
  
-@@ -26658,8 +26841,8 @@ msgid ""
+@@ -26658,8 +26828,8 @@ msgid ""
  "Filters for tasks that either do not have a start date or the start date is "
  "earlier than the time the filter is selected at"
  msgstr ""
@@ -5923,7 +6347,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/calendar/e-task-shell-view.c:366
  msgid "Delete Tasks"
-@@ -26785,43 +26968,43 @@ msgstr "Visa del som en inbjudan"
+@@ -26785,43 +26955,43 @@ msgstr "Visa del som en inbjudan"
  #. * in 24-hour format, without seconds.
  #: ../src/modules/itip-formatter/itip-view.c:355
  msgid "Today %H:%M"
@@ -5974,7 +6398,7 @@ index ced52f1e6..e438e3d41 100644
  
  #. strftime format of a weekday.
  #: ../src/modules/itip-formatter/itip-view.c:415
-@@ -26833,25 +27016,25 @@ msgstr "%A"
+@@ -26833,25 +27003,25 @@ msgstr "%A"
  #. * time, in 24-hour format, without seconds.
  #: ../src/modules/itip-formatter/itip-view.c:420
  msgid "%A %H:%M"
@@ -6004,7 +6428,7 @@ index ced52f1e6..e438e3d41 100644
  
  #. strftime format of a weekday and a date
  #. * without a year.
-@@ -26864,25 +27047,25 @@ msgstr "%A %e %B"
+@@ -26864,25 +27034,25 @@ msgstr "%A %e %B"
  #. * in 24-hour format, without seconds.
  #: ../src/modules/itip-formatter/itip-view.c:450
  msgid "%A, %B %e %H:%M"
@@ -6034,7 +6458,7 @@ index ced52f1e6..e438e3d41 100644
  
  #. strftime format of a weekday and a date.
  #: ../src/modules/itip-formatter/itip-view.c:471
-@@ -26893,28 +27076,30 @@ msgstr "%A %e %B %Y"
+@@ -26893,28 +27063,30 @@ msgstr "%A %e %B %Y"
  #. * time, in 24-hour format, without seconds.
  #: ../src/modules/itip-formatter/itip-view.c:476
  msgid "%A, %B %e, %Y %H:%M"
@@ -6071,7 +6495,7 @@ index ced52f1e6..e438e3d41 100644
  #. Example: 'Tomorrow 10:30 (20.2.2020)'
  #: ../src/modules/itip-formatter/itip-view.c:516
  #, c-format
-@@ -27336,7 +27521,8 @@ msgid "The task list “%s” contains a task which conflicts with this task"
+@@ -27336,7 +27508,8 @@ msgid "The task list “%s” contains a task which conflicts with this task"
  msgid_plural ""
  "The task list “%s” contains %d tasks which conflict with this task"
  msgstr[0] ""
@@ -6081,7 +6505,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr[1] ""
  "Uppgiftslistan ”%s” innehåller %d uppgifter som är i konflikt med denna "
  "uppgift"
-@@ -27629,8 +27815,8 @@ msgid ""
+@@ -27629,8 +27802,8 @@ msgid ""
  "The message does contain a calendar, but the calendar contains no events, "
  "tasks or free/busy information"
  msgstr ""
@@ -6092,7 +6516,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/itip-formatter/itip-view.c:6924
  msgid "The calendar attached contains multiple items"
-@@ -27665,7 +27851,8 @@ msgid "This meeting has been delegated"
+@@ -27665,7 +27838,8 @@ msgid "This meeting has been delegated"
  msgstr "Detta sammanträde har delegerats"
  
  #: ../src/modules/itip-formatter/org-gnome-itip-formatter.error.xml.h:3
@@ -6102,7 +6526,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr "”{0}” har delegerat sammanträdet. Vill du lägga till delegaten ”{1}”?"
  
  #: ../src/modules/mail-config/e-mail-config-google-summary.c:279
-@@ -27681,21 +27868,24 @@ msgstr "Lägg till ka_lender till detta konto"
+@@ -27681,21 +27855,24 @@ msgstr "Lägg till ka_lender till detta konto"
  msgid "Add Con_tacts to this account"
  msgstr "Lägg till kon_takter till detta konto"
  
@@ -6130,7 +6554,7 @@ index ced52f1e6..e438e3d41 100644
  #. where the 'IMAP access' and 'Calendars to synchronize' are clickable.
  #: ../src/modules/mail-config/e-mail-config-google-summary.c:314
  #, c-format
-@@ -27831,7 +28021,7 @@ msgstr ""
+@@ -27831,7 +28008,7 @@ msgstr ""
  
  #: ../src/modules/mail-config/e-mail-config-sendmail-backend.c:121
  msgid "Send mail also when in offline _mode"
@@ -6139,7 +6563,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/mail-config/e-mail-config-sendmail-backend.c:194
  msgid "Custom binary cannot be empty"
-@@ -27912,21 +28102,24 @@ msgstr "E-post_mapp"
+@@ -27912,21 +28089,24 @@ msgstr "E-post_mapp"
  msgid "Create a new mail folder"
  msgstr "Skapa en ny e-postmapp"
  
@@ -6167,7 +6591,7 @@ index ced52f1e6..e438e3d41 100644
  #. it to some user-friendly form, or keep it as is.
  #: ../src/modules/mail/e-mail-shell-backend.c:1020
  msgctxt "NetworkMonitor"
-@@ -27938,7 +28131,8 @@ msgctxt "NetworkMonitor"
+@@ -27938,7 +28118,8 @@ msgctxt "NetworkMonitor"
  msgid "Method to detect _online state:"
  msgstr "Metod för att identifiera _uppkopplingstillstånd:"
  
@@ -6177,7 +6601,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/mail/e-mail-shell-backend.c:1062
  #, c-format
  msgctxt "NetworkMonitor"
-@@ -27973,19 +28167,22 @@ msgstr "Redigerarinställningar"
+@@ -27973,19 +28154,22 @@ msgstr "Redigerarinställningar"
  msgid "Network Preferences"
  msgstr "Nätverksinställningar"
  
@@ -6203,7 +6627,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/mail/e-mail-shell-backend.c:1826
  msgctxt "addrbook"
  msgid "Included in Autocompletion"
-@@ -28072,7 +28269,7 @@ msgstr "Ändra sorteringsordningen för mapparna i mappträdet"
+@@ -28072,7 +28256,7 @@ msgstr "Ändra sorteringsordningen för mapparna i mappträdet"
  
  #: ../src/modules/mail/e-mail-shell-view-actions.c:1665
  msgid "E_xpunge"
@@ -6212,7 +6636,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/mail/e-mail-shell-view-actions.c:1667
  msgid "Permanently remove all deleted messages from this folder"
-@@ -28119,7 +28316,7 @@ msgstr "Ändra namnet på denna mapp"
+@@ -28119,7 +28303,7 @@ msgstr "Ändra namnet på denna mapp"
  
  #: ../src/modules/mail/e-mail-shell-view-actions.c:1715
  msgid "Select Message _Thread"
@@ -6221,7 +6645,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/mail/e-mail-shell-view-actions.c:1717
  msgid "Select all messages in the same thread as the selected message"
-@@ -28197,7 +28394,7 @@ msgstr "Fäll ihop alla meddelandetrådar"
+@@ -28197,7 +28381,7 @@ msgstr "Fäll ihop alla meddelandetrådar"
  
  #: ../src/modules/mail/e-mail-shell-view-actions.c:1820
  msgid "E_xpand All Threads"
@@ -6230,7 +6654,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/mail/e-mail-shell-view-actions.c:1822
  msgid "Expand all message threads"
-@@ -28524,14 +28721,16 @@ msgstr "Rubrik"
+@@ -28524,14 +28708,16 @@ msgstr "Rubrik"
  msgid "Contains Value"
  msgstr "Innehåller värde"
  
@@ -6249,7 +6673,7 @@ index ced52f1e6..e438e3d41 100644
  #. it's the text the header is presented in the GUI, aka a user friendly name
  #. of the header. Example: Header: "X-GitLab-Project" Title: "GitLab Project"
  #: ../src/modules/mail/em-mailer-prefs.c:2229
-@@ -28539,7 +28738,8 @@ msgctxt "UserHeaders"
+@@ -28539,7 +28725,8 @@ msgctxt "UserHeaders"
  msgid "Title"
  msgstr "Titel"
  
@@ -6259,7 +6683,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/mail/em-mailer-prefs.c:2247
  msgid "_Date header:"
  msgstr "_Datumrubrik:"
-@@ -28565,8 +28765,8 @@ msgstr "Vill du göra Evolution till din standardklient för e-post?"
+@@ -28565,8 +28752,8 @@ msgstr "Vill du göra Evolution till din standardklient för e-post?"
  #: ../src/modules/mdn/evolution-mdn.c:295
  #, c-format
  msgid ""
@@ -6270,7 +6694,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Ditt meddelande till %s om ”%s” den %s har visats. Detta är ingen garanti "
  "för att meddelandet har lästs eller blivit förstått."
-@@ -28721,8 +28921,8 @@ msgid ""
+@@ -28721,8 +28908,8 @@ msgid ""
  "tab → Plain Text Mode group."
  msgstr ""
  "Tillåter visning av e-postmeddelanden som klartext, även om de innehåller "
@@ -6281,7 +6705,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/rss/camel/camel-rss-folder.c:65
  #, c-format
-@@ -28848,7 +29048,8 @@ msgid "OPML files"
+@@ -28848,7 +29035,8 @@ msgid "OPML files"
  msgstr "OPML-filer"
  
  #. Translators: This is a default file name for exported RSS feeds.
@@ -6291,7 +6715,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/rss/evolution/e-rss-preferences.c:1163
  msgid "feeds.opml"
  msgstr "flöden.opml"
-@@ -28883,7 +29084,8 @@ msgstr[1] "Importerade %d flöden"
+@@ -28883,7 +29071,8 @@ msgstr[1] "Importerade %d flöden"
  #: ../src/modules/rss/evolution/e-rss-preferences.c:1398
  msgid "Failed to import data, the file does not contain valid OPML data."
  msgstr ""
@@ -6301,7 +6725,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/rss/evolution/e-rss-preferences.c:1403
  msgid "Failed to parse file content. Expected is an OPML file."
-@@ -28893,12 +29095,14 @@ msgstr "Misslyckades med att tolka filinnehåll. En OPML-fil förväntades."
+@@ -28893,12 +29082,14 @@ msgstr "Misslyckades med att tolka filinnehåll. En OPML-fil förväntades."
  msgid "Download _feed enclosures"
  msgstr "Hämta _flödesinkapslingar"
  
@@ -6318,7 +6742,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/rss/evolution/e-rss-preferences.c:1693
  msgid "KB"
  msgstr "KB"
-@@ -28934,7 +29138,8 @@ msgstr "Misslyckades med att starta SpamAssassin (%s): "
+@@ -28934,7 +29125,8 @@ msgstr "Misslyckades med att starta SpamAssassin (%s): "
  
  #: ../src/modules/spamassassin/evolution-spamassassin.c:202
  msgid "Failed to stream mail message content to SpamAssassin: "
@@ -6328,7 +6752,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/modules/spamassassin/evolution-spamassassin.c:221
  #, c-format
-@@ -28992,25 +29197,25 @@ msgstr "Importen är färdig."
+@@ -28992,25 +29184,25 @@ msgstr "Importen är färdig."
  msgid ""
  "Welcome to Evolution.\n"
  "\n"
@@ -6360,7 +6784,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/startup-wizard/e-startup-assistant.c:176
  #, c-format
  msgctxt "wizard-ca-note"
-@@ -29287,7 +29492,8 @@ msgstr "Misslyckades med att hämta meddelandeinnehåll"
+@@ -29287,7 +29479,8 @@ msgstr "Misslyckades med att hämta meddelandeinnehåll"
  msgid "Ctrl-click to go to the section “%s” of the message"
  msgstr "Ctrl-klicka för att gå till avsnittet ”%s” i meddelandet"
  
@@ -6370,7 +6794,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/modules/webkit-editor/e-webkit-editor.c:5667
  #, c-format
  msgid "Ctrl-click to open a link “%s”"
-@@ -29330,8 +29536,8 @@ msgstr "Bilagepåminnelse"
+@@ -29330,8 +29523,8 @@ msgstr "Bilagepåminnelse"
  #: ../src/plugins/attachment-reminder/org-gnome-evolution-attachment-reminder.eplug.xml.h:2
  msgid "Reminds you when you forgot to add an attachment to a mail message."
  msgstr ""
@@ -6381,7 +6805,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/plugins/bbdb/bbdb.c:701 ../src/plugins/bbdb/bbdb.c:824
  #: ../src/plugins/bbdb/org-gnome-evolution-bbdb.eplug.xml.h:1
-@@ -29380,15 +29586,11 @@ msgstr "BBDB"
+@@ -29380,15 +29573,11 @@ msgstr "BBDB"
  msgid ""
  "Takes the gruntwork out of managing your address book.\n"
  "\n"
@@ -6399,7 +6823,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/plugins/dbx-import/dbx-importer.c:255
  msgid "Importing Outlook Express data"
-@@ -29441,7 +29643,8 @@ msgctxt "email-custom-header-Security"
+@@ -29441,7 +29630,8 @@ msgctxt "email-custom-header-Security"
  msgid "Top secret"
  msgstr "Topphemlig"
  
@@ -6409,7 +6833,7 @@ index ced52f1e6..e438e3d41 100644
  #. * indicating the header will not be added to a mail message
  #: ../src/plugins/email-custom-header/email-custom-header.c:336
  msgctxt "email-custom-header"
-@@ -29452,7 +29655,8 @@ msgstr "Ingen"
+@@ -29452,7 +29642,8 @@ msgstr "Ingen"
  msgid "_Custom Header"
  msgstr "_Anpassad rubrik"
  
@@ -6419,7 +6843,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/plugins/email-custom-header/email-custom-header.c:728
  msgid ""
  "The format for specifying a Custom Header key value is:\n"
-@@ -29474,7 +29678,9 @@ msgstr "Värden"
+@@ -29474,7 +29665,9 @@ msgstr "Värden"
  msgid "Custom Header"
  msgstr "Anpassad rubrik"
  
@@ -6430,7 +6854,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/plugins/email-custom-header/org-gnome-email-custom-header.eplug.xml.h:3
  msgid "Add custom headers to outgoing mail messages."
  msgstr "Lägg till anpassade rubriker till utgående meddelanden."
-@@ -29642,7 +29848,7 @@ msgstr ""
+@@ -29642,7 +29835,7 @@ msgstr ""
  
  #: ../src/plugins/mailing-list-actions/mailing-list-actions.c:502
  msgid "Contact List _Owner"
@@ -6439,7 +6863,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/plugins/mailing-list-actions/mailing-list-actions.c:504
  msgid "Contact the owner of the mailing list this message belongs to"
-@@ -29707,8 +29913,8 @@ msgid ""
+@@ -29707,8 +29900,8 @@ msgid ""
  "Posting to this mailing list is not allowed. Possibly, this is a read-only "
  "mailing list. Contact the list owner for details."
  msgstr ""
@@ -6450,7 +6874,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/plugins/mailing-list-actions/org-gnome-mailing-list-actions.error.xml.h:5
  msgid "Send e-mail message to mailing list?"
-@@ -29716,14 +29922,11 @@ msgstr "Skicka e-postmeddelande till sändlista?"
+@@ -29716,14 +29909,11 @@ msgstr "Skicka e-postmeddelande till sändlista?"
  
  #: ../src/plugins/mailing-list-actions/org-gnome-mailing-list-actions.error.xml.h:6
  msgid ""
@@ -6468,7 +6892,7 @@ index ced52f1e6..e438e3d41 100644
  "\n"
  "Du bör få ett svar från sändlistan kort efter det att meddelandet skickats."
  
-@@ -29755,13 +29958,11 @@ msgstr "Ingen e-poståtgärd"
+@@ -29755,13 +29945,11 @@ msgstr "Ingen e-poståtgärd"
  
  #: ../src/plugins/mailing-list-actions/org-gnome-mailing-list-actions.error.xml.h:16
  msgid ""
@@ -6484,7 +6908,7 @@ index ced52f1e6..e438e3d41 100644
  "\n"
  "Rubrik: {0}"
  
-@@ -29864,7 +30065,8 @@ msgstr "Konton"
+@@ -29864,7 +30052,8 @@ msgstr "Konton"
  msgid "Notifies you when new mail messages arrive."
  msgstr "Informerar dig när nya meddelanden anländer."
  
@@ -6494,7 +6918,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/plugins/mail-to-task/mail-to-task.c:186
  #, c-format
  msgid "Created from a mail by %s"
-@@ -29903,8 +30105,8 @@ msgid ""
+@@ -29903,8 +30092,8 @@ msgid ""
  "Selected task list contains task “%s” already. Would you like to edit the "
  "old task?"
  msgstr ""
@@ -6505,7 +6929,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/plugins/mail-to-task/mail-to-task.c:627
  #, c-format
-@@ -29957,8 +30159,8 @@ msgid_plural ""
+@@ -29957,8 +30146,8 @@ msgid_plural ""
  "You have selected %d mails to be converted to memos. Do you really want to "
  "add them all?"
  msgstr[0] ""
@@ -6516,7 +6940,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr[1] ""
  "Du har valt att konvertera %d meddelanden till memon. Vill du verkligen "
  "lägga till dem alla?"
-@@ -29987,27 +30189,27 @@ msgstr "Kan inte öppna kalender. %s"
+@@ -29987,27 +30176,27 @@ msgstr "Kan inte öppna kalender. %s"
  
  #: ../src/plugins/mail-to-task/mail-to-task.c:885
  msgid ""
@@ -6552,7 +6976,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/plugins/mail-to-task/mail-to-task.c:982
  #, c-format
-@@ -30040,7 +30242,7 @@ msgstr "Skapa en ny uppgift från markerat meddelande"
+@@ -30040,7 +30229,7 @@ msgstr "Skapa en ny uppgift från markerat meddelande"
  
  #: ../src/plugins/mail-to-task/mail-to-task.c:1448
  msgid "Create a _Meeting"
@@ -6561,7 +6985,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/plugins/mail-to-task/mail-to-task.c:1450
  msgid "Create a new meeting from the selected message"
-@@ -30078,7 +30280,7 @@ msgstr "_Adressbok"
+@@ -30078,7 +30267,7 @@ msgstr "_Adressbok"
  
  #: ../src/plugins/pst-import/pst-importer.c:555
  msgid "A_ppointments"
@@ -6570,7 +6994,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/plugins/pst-import/pst-importer.c:565
  msgid "_Journal entries"
-@@ -30320,7 +30522,6 @@ msgstr "Spara markerade"
+@@ -30320,7 +30509,6 @@ msgstr "Spara markerade"
  msgid "Save a calendar or task list to disk."
  msgstr "Spara en kalender eller uppgiftslista till disk."
  
@@ -6578,7 +7002,7 @@ index ced52f1e6..e438e3d41 100644
  #. * Translator: the %FT%T is the thirth argument for a strftime function.
  #. * It lets you define the formatting of the date in the rdf-file.
  #. * Also check out http://www.w3.org/2002/12/cal/tzd
-@@ -30391,23 +30592,19 @@ msgstr "Bekräfta mottagaradress"
+@@ -30391,23 +30579,19 @@ msgstr "Bekräfta mottagaradress"
  
  #: ../src/plugins/sender-validation/org-gnome-sender-validation.error.xml.h:6
  msgid ""
@@ -6608,7 +7032,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/plugins/sender-validation/sender-validation.c:699
  msgid "Recipient Contains"
-@@ -30420,14 +30617,10 @@ msgstr "Konto att använda"
+@@ -30420,14 +30604,10 @@ msgstr "Konto att använda"
  #: ../src/plugins/sender-validation/sender-validation.c:753
  msgid ""
  "Set which recipient patterns can be used for certain account.\n"
@@ -6625,7 +7049,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/plugins/sender-validation/sender-validation.c:819
  msgid "Allow Recipients Which Contain"
-@@ -30437,7 +30630,8 @@ msgstr "Tillåt mottagare som innehåller"
+@@ -30437,7 +30617,8 @@ msgstr "Tillåt mottagare som innehåller"
  msgid ""
  "Drafts based template plugin. You can use variables like $ORIG[subject], "
  "$ORIG[from], $ORIG[to], $ORIG[body], $ORIG[quoted-body] or $ORIG[reply-"
@@ -6635,7 +7059,7 @@ index ced52f1e6..e438e3d41 100644
  msgstr ""
  "Insticksmodul för utkastbaserade mallar. Du kan använda variabler som "
  "$ORIG[subject], $ORIG[from], $ORIG[to], $ORIG[body], $ORIG[quoted-body] "
-@@ -30568,7 +30762,8 @@ msgstr "Sökningar"
+@@ -30568,7 +30749,8 @@ msgstr "Sökningar"
  msgid "Save Search"
  msgstr "Spara sökning"
  
@@ -6645,7 +7069,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/shell/e-shell-migrate.c:355
  #, c-format
  msgid "File '%s' failed: %s"
-@@ -31314,9 +31509,8 @@ msgstr ""
+@@ -31314,9 +31496,8 @@ msgstr ""
  "Hej. Tack för att du tog dig tid att hämta denna förhandsversion\n"
  "av grupprogramsviten Evolution.\n"
  "\n"
@@ -6657,7 +7081,7 @@ index ced52f1e6..e438e3d41 100644
  "\n"
  "Om du vill ha en stabil version av Evolution rekommenderar vi dig att\n"
  "avinstallera denna version och installera version %s i stället.\n"
-@@ -31362,13 +31556,11 @@ msgstr "Uppgradering från tidigare version misslyckades:"
+@@ -31362,13 +31543,11 @@ msgstr "Uppgradering från tidigare version misslyckades:"
  msgid ""
  "{0}\n"
  "\n"
@@ -6673,7 +7097,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/shell/shell.error.xml.h:7
  msgid "Continue Anyway"
-@@ -31384,8 +31576,8 @@ msgstr "Kan inte uppgradera direkt från version {0}"
+@@ -31384,8 +31563,8 @@ msgstr "Kan inte uppgradera direkt från version {0}"
  
  #: ../src/shell/shell.error.xml.h:10
  msgid ""
@@ -6684,7 +7108,7 @@ index ced52f1e6..e438e3d41 100644
  "upgrading to Evolution 3."
  msgstr ""
  "Evolution har inte längre stöd för att uppgradera direkt från version {0}. "
-@@ -31403,8 +31595,8 @@ msgid ""
+@@ -31403,8 +31582,8 @@ msgid ""
  "close immediately, or keep waiting?"
  msgstr ""
  "Evolution tar lång tid på sig att stängas, möjligen på grund av "
@@ -6695,7 +7119,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/shell/shell.error.xml.h:13
  msgid "_Close Immediately"
-@@ -31599,10 +31791,10 @@ msgid "Select a file to backup your key and certificate…"
+@@ -31599,10 +31778,10 @@ msgid "Select a file to backup your key and certificate…"
  msgstr "Välj en fil för att säkerhetskopiera din nyckel och ditt certifikat…"
  
  #. To Translators:
@@ -6708,7 +7132,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/smime/gui/certificate-manager.c:636
  #, c-format
  msgid "%s-backup.p12"
-@@ -31617,7 +31809,8 @@ msgstr "Säkerhetskopiera certifikat"
+@@ -31617,7 +31796,8 @@ msgstr "Säkerhetskopiera certifikat"
  msgid "_File name:"
  msgstr "_Filnamn:"
  
@@ -6718,7 +7142,7 @@ index ced52f1e6..e438e3d41 100644
  #: ../src/smime/gui/certificate-manager.c:715
  msgid "Please select a file…"
  msgstr "Välj en fil…"
-@@ -31629,14 +31822,11 @@ msgstr "_Inkludera certifikatkedja i säkerhetskopian"
+@@ -31629,14 +31809,11 @@ msgstr "_Inkludera certifikatkedja i säkerhetskopian"
  #. To Translators: this text was copied from Firefox
  #: ../src/smime/gui/certificate-manager.c:735
  msgid ""
@@ -6736,7 +7160,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/smime/gui/certificate-manager.c:754
  msgid "_Repeat Password:"
-@@ -31650,13 +31840,11 @@ msgstr "Lösenord stämmer inte överens"
+@@ -31650,13 +31827,11 @@ msgstr "Lösenord stämmer inte överens"
  #: ../src/smime/gui/certificate-manager.c:781
  msgid ""
  "Important:\n"
@@ -6752,7 +7176,7 @@ index ced52f1e6..e438e3d41 100644
  "Förvara det på en säker plats."
  
  #: ../src/smime/gui/certificate-manager.c:826
-@@ -31746,11 +31934,11 @@ msgstr "För_behållslöst betrott"
+@@ -31746,11 +31921,11 @@ msgstr "För_behållslöst betrott"
  
  #: ../src/smime/gui/certificate-manager.c:1304
  msgid ""
@@ -6768,7 +7192,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/smime/gui/certificate-manager.c:1319
  msgid "_Display certificate"
-@@ -31887,7 +32075,8 @@ msgstr "Lita på när denna certifikatutfärdare identifierar _e-postanvändare.
+@@ -31887,7 +32062,8 @@ msgstr "Lita på när denna certifikatutfärdare identifierar _e-postanvändare.
  
  #: ../src/smime/gui/smime-ui.ui.h:21
  msgid "Trust this CA to identify _software developers."
@@ -6778,7 +7202,7 @@ index ced52f1e6..e438e3d41 100644
  
  #: ../src/smime/gui/smime-ui.ui.h:22
  msgid ""
-@@ -31976,9 +32165,9 @@ msgstr "Importerat certifikat"
+@@ -31976,9 +32152,9 @@ msgstr "Importerat certifikat"
  #~ "differs). Otherwise always show “Date” header value in a user preferred "
  #~ "format and local time zone."
  #~ msgstr ""
@@ -6791,7 +7215,7 @@ index ced52f1e6..e438e3d41 100644
  
  #~ msgid "Input Methods"
  #~ msgstr "Inmatningsmetoder"
-@@ -32028,8 +32217,8 @@ msgstr "Importerat certifikat"
+@@ -32028,8 +32204,8 @@ msgstr "Importerat certifikat"
  #~ msgstr "%s”%s” har ett ogiltigt format"
  
  #~ msgid ""
@@ -6802,7 +7226,7 @@ index ced52f1e6..e438e3d41 100644
  #~ msgstr ""
  #~ "Antalet dagar som uppgifter kommer synkroniseras i det förflutna. Noll "
  #~ "betyder alla uppgifter."
-@@ -32044,8 +32233,8 @@ msgstr "Importerat certifikat"
+@@ -32044,8 +32220,8 @@ msgstr "Importerat certifikat"
  #~ "Enable Unmatched search folder within Search Folders. It does nothing if "
  #~ "Search Folders are disabled."
  #~ msgstr ""
@@ -6813,7 +7237,7 @@ index ced52f1e6..e438e3d41 100644
  
  #~ msgid "UNMATCHED"
  #~ msgstr "OMATCHADE"
-@@ -32284,8 +32473,7 @@ msgstr "Importerat certifikat"
+@@ -32284,8 +32460,7 @@ msgstr "Importerat certifikat"
  #~ msgstr "Visa det aktuella mötet"
  
  #~ msgid "— The Evolution PIM and Email Client"
@@ -6823,7 +7247,7 @@ index ced52f1e6..e438e3d41 100644
  
  #~ msgid "black"
  #~ msgstr "svart"
-@@ -32475,11 +32663,11 @@ msgstr "Importerat certifikat"
+@@ -32475,11 +32650,11 @@ msgstr "Importerat certifikat"
  #~ msgstr "Ska genomföras: "
  
  #~ msgid ""
@@ -6839,7 +7263,7 @@ index ced52f1e6..e438e3d41 100644
  
  #~ msgid "Send HTML mail by default"
  #~ msgstr "Skicka HTML-brev som standard"
-@@ -32512,8 +32700,7 @@ msgstr "Importerat certifikat"
+@@ -32512,8 +32687,7 @@ msgstr "Importerat certifikat"
  
  #~ msgid "Task cannot be fully edited, because you are not the organizer"
  #~ msgstr ""
@@ -6849,7 +7273,7 @@ index ced52f1e6..e438e3d41 100644
  
  #~ msgid "_Plain Text"
  #~ msgstr "_Vanlig text"
-@@ -32778,8 +32965,8 @@ msgstr "Importerat certifikat"
+@@ -32778,8 +32952,8 @@ msgstr "Importerat certifikat"
  #~ msgstr "Sammanfattning:"
  
  #~ msgid ""
@@ -6860,7 +7284,7 @@ index ced52f1e6..e438e3d41 100644
  #~ msgstr ""
  #~ "Standardintervall för slumring för påminnelser, i minuter, att matas in i "
  #~ "påminnelseaviseringsdialogen"
-@@ -32790,8 +32977,8 @@ msgstr "Importerat certifikat"
+@@ -32790,8 +32964,8 @@ msgstr "Importerat certifikat"
  #~ msgid ""
  #~ "Whether can show reminders for events/tasks/memos which already happened"
  #~ msgstr ""
@@ -6871,7 +7295,7 @@ index ced52f1e6..e438e3d41 100644
  
  #~ msgid "Reminder programs"
  #~ msgstr "Påminnelseprogram"
-@@ -32810,17 +32997,16 @@ msgstr "Importerat certifikat"
+@@ -32810,17 +32984,16 @@ msgstr "Importerat certifikat"
  #~ msgstr "Visa alltid aviseringsdialog för påminnelser överst"
  
  #~ msgid ""
@@ -6896,7 +7320,7 @@ index ced52f1e6..e438e3d41 100644
  #~ msgstr ""
  #~ "Huruvida påminnelser ska visas för färdiga uppgifter. När inställt till "
  #~ "false så döljs påminnelser för färdiga uppgifter."
-@@ -32882,8 +33068,7 @@ msgstr "Importerat certifikat"
+@@ -32882,8 +33055,7 @@ msgstr "Importerat certifikat"
  #~ msgstr "_Ja"
  
  #~ msgid ""
@@ -6906,7 +7330,7 @@ index ced52f1e6..e438e3d41 100644
  #~ "\n"
  #~ "        %s\n"
  #~ "\n"
-@@ -32910,12 +33095,12 @@ msgstr "Importerat certifikat"
+@@ -32910,12 +33082,12 @@ msgstr "Importerat certifikat"
  
  #~ msgid ""
  #~ "This is the method Evolution will use to authenticate you.  Note that "
@@ -6924,7 +7348,7 @@ index ced52f1e6..e438e3d41 100644
  
  #~ msgid "Default _snooze time (in minutes)"
  #~ msgstr "Standardtid för _slumring (i minuter)"
-@@ -32942,9 +33127,9 @@ msgstr "Importerat certifikat"
+@@ -32942,9 +33114,9 @@ msgstr "Importerat certifikat"
  #~ msgstr "Visa kortkommandon i Evolution"
  
  #~ msgid ""
@@ -6937,7 +7361,7 @@ index ced52f1e6..e438e3d41 100644
  #~ msgstr ""
  #~ "Kontrollera att ditt lösenord är rättstavat och att du använder en "
  #~ "inloggningsmetod som stöds. Kom ihåg att lösenord skiljer på gemener och "
-@@ -33219,8 +33404,7 @@ msgstr "Importerat certifikat"
+@@ -33219,8 +33391,7 @@ msgstr "Importerat certifikat"
  #~ msgid "This memo has been deleted."
  #~ msgstr "Detta memo har tagits bort."
  
@@ -6947,7 +7371,7 @@ index ced52f1e6..e438e3d41 100644
  #~ msgstr ""
  #~ "%s  Du har gjort ändringar. Glöm dessa ändringar och stäng redigeraren?"
  
-@@ -33236,11 +33420,9 @@ msgstr "Importerat certifikat"
+@@ -33236,11 +33407,9 @@ msgstr "Importerat certifikat"
  #~ msgid "This memo has been changed."
  #~ msgstr "Detta memo har ändrats."
  
@@ -6961,7 +7385,7 @@ index ced52f1e6..e438e3d41 100644
  
  #~ msgid "%s  You have made no changes, update the editor?"
  #~ msgstr "%s  Du har inte gjort några ändringar, uppdatera redigeraren?"
-@@ -33362,8 +33544,8 @@ msgstr "Importerat certifikat"
+@@ -33362,8 +33531,8 @@ msgstr "Importerat certifikat"
  #~ "Task cannot be edited, because the selected task list does not support "
  #~ "assigned tasks"
  #~ msgstr ""
@@ -6972,7 +7396,7 @@ index ced52f1e6..e438e3d41 100644
  
  #~ msgid "Due date is wrong"
  #~ msgstr "Förfallodatumet är fel"
-@@ -33379,25 +33561,25 @@ msgstr "Importerat certifikat"
+@@ -33379,25 +33548,25 @@ msgstr "Importerat certifikat"
  
  # Extremt buggigt meddelande. Borde buggrapporteras.
  #~ msgid ""

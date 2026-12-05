@@ -1731,12 +1731,12 @@ msgid ""
 "Automatically enable PGP or S/MIME signatures when replying to a message "
 "which is also PGP or S/MIME signed."
 msgstr ""
-"Aktivera automatiska PGP eller S/MIME-signaturer vid svar på ett meddelande "
-"som också var signerat med PGP eller S/MIME."
+"Aktivera automatiska PGP- eller S/MIME-signaturer när du svarar på ett "
+"meddelande som också är signerat med PGP eller S/MIME."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:59
 msgid "Encode filenames in an Outlook/GMail way"
-msgstr "Koda filnamn liknande Outlook/GMail"
+msgstr "Koda filnamn på Outlook-/Gmail-vis"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:60
 msgid ""
@@ -1745,37 +1745,34 @@ msgid ""
 "because they do not follow the RFC 2231, but use the incorrect RFC 2047 "
 "standard."
 msgstr ""
-"Koda filnamn i e-postrubriker på samma sätt som Outlook eller GMail gör, för"
-" att låta dem visa korrekta filnamn med UTF-8-bokstäver skickade av "
-"Evolution, därför att de inte följer RFC 2231 utan använder den felaktiga "
-"standarden RFC 2047."
+"Koda filnamn i e-postrubriker på samma sätt som Outlook och Gmail gör, så "
+"att de visar filnamn med UTF-8-tecken som skickats från Evolution korrekt. "
+"De följer inte RFC 2231 utan använder den felaktiga standarden RFC 2047."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:61
 msgid "Send messages through Outbox folder"
-msgstr "Skicka meddelanden via utkorgmapp"
+msgstr "Skicka meddelanden via utkorgen"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:62
 msgid ""
 "Always save messages to Outbox folder when sending, to let a user choose "
 "when the messages should be sent."
 msgstr ""
-"Spara alltid meddelanden till mappen utkorg då de skickas, för att låta en "
-"användare bestämma när meddelandena ska skickas."
+"Spara alltid meddelanden i utkorgen när de skickas, så att användaren kan "
+"välja när de ska skickas."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:63
 msgid ""
 "How long to delay Outbox flush when sending messages through Outbox folder"
-msgstr ""
-"Hur länge tömmande av utkorg ska fördröjas vid sändning av meddelanden genom"
-" utkorgsmapp"
+msgstr "Fördröjning innan utkorgen töms vid sändning via utkorgen"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:64
 msgid ""
 "A delay, in minutes, to wait for the Outbox folder flush. Less than 0 means "
 "never flush, 0 means immediately, the rest is the delay interval in minutes."
 msgstr ""
-"En fördröjning i minuter att vänta på tömmande av utkorg. Mindre än 0 "
-"betyder aldrig, 0 betyder omedelbart, resten är fördröjningsintervallet i "
+"Fördröjning i minuter innan utkorgen töms. Värden under 0 innebär att den "
+"aldrig töms, 0 att den töms direkt och övriga värden anger fördröjningen i "
 "minuter."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:65
@@ -1792,7 +1789,7 @@ msgstr ""
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:67
 msgid "Put personalized signatures at the top of replies"
-msgstr "Lägg personliga signaturer längst upp i svar"
+msgstr "Placera personliga signaturer överst i svar"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:68
 msgid ""
@@ -1800,9 +1797,8 @@ msgid ""
 "to a message. This determines whether the signature is placed at the top of "
 "the message or the bottom."
 msgstr ""
-"Användare blir väldigt irriterade över placeringen av sin signatur när de "
-"ska svara på ett meddelande. Detta bestämmer huruvida signaturen placeras "
-"längst upp eller längst ner i meddelandet."
+"Användare kan bli mycket upprörda över var signaturen ska placeras i ett "
+"svar. Detta avgör om signaturen placeras överst eller nederst i meddelandet."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:69
 msgid "Do not add signature delimiter"
@@ -1813,8 +1809,8 @@ msgid ""
 "Set to TRUE in case you do not want to add signature delimiter before your "
 "signature when composing a mail."
 msgstr ""
-"Ställ in till TRUE (sant) om du inte vill lägga till en signaturavgränsare "
-"före din signatur när du skriver ett meddelande."
+"Ange TRUE (sant) om signaturavgränsaren inte ska läggas till före signaturen"
+" när ett meddelande skrivs."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:71
 msgid "Keep original message signature in replies"
@@ -1825,12 +1821,12 @@ msgid ""
 "When set to TRUE, keep original message signature in replies, otherwise "
 "strip the signature and everything below it when replying to the message."
 msgstr ""
-"När inställd till TRUE (sant) behålls ursprungliga meddelandesignaturer i "
-"svar, annars tas signaturen och allt under den bort då meddelandet besvaras."
+"Om värdet är TRUE behålls den ursprungliga meddelandesignaturen i svar. "
+"Annars tas signaturen och allt efter den bort när meddelandet besvaras."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:73
 msgid "Ignore list Reply-To:"
-msgstr "Ignorera listans Svara-till:"
+msgstr "Ignorera listans Reply-To:"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:74
 msgid ""
@@ -1842,18 +1838,16 @@ msgid ""
 " it will do that. It works by comparing the Reply-To: header with a List-"
 "Post: header, if there is one."
 msgstr ""
-"Vissa sändlistor ställer in en Reply-To:-rubrik för att lura användare att "
-"skicka svar till listan, även när de frågar Evolution att göra ett privat "
-"svar. Ställ in detta alternativ till TRUE (sant) kommer att försöka att "
-"ignorera sådana Reply-To:-rubriker, så att Evolution kommer att göra som du "
-"vill. Om du vill använda åtgärden för privata svar så kommer den att svara "
-"privat, men om du använder åtgärden ”Svara till lista” så kommer den att "
-"göra det. Den fungerar så att den jämför rubriken Reply-To: med rubriken "
-"List-Post:, om det finns någon."
+"Vissa sändlistor anger en Reply-To:-rubrik för att lura användare att skicka"
+" svar till listan, även när de ber Evolution att svara privat. Om det här "
+"alternativet är TRUE försöker Evolution ignorera sådana Reply-To:-rubriker "
+"och följa ditt val. Med åtgärden för privat svar skickas svaret privat; med "
+"åtgärden ”Svara till lista” skickas det till listan. Detta görs genom att "
+"jämföra Reply-To:-rubriken med List-Post:-rubriken, om en sådan finns."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:75
 msgid "List of localized “Re”"
-msgstr "Lista över lokalanpassade ”Re”"
+msgstr "Lista över lokaliserade svarsprefix (till exempel ”Sv”)"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:76
 msgid ""
@@ -1861,13 +1855,13 @@ msgid ""
 "text when replying to a message, as an addition to the standard “Re” prefix."
 " An example is “SV,AV”."
 msgstr ""
-"Kommaseparerad lista över lokalanpassade ”Re”-förkortningar att hoppa över i"
-" en ämnestext vid svar på ett meddelande, som ett tillägg till "
-"standardprefixet ”Re”. Ett exempel är ”SV,AV”."
+"Kommaseparerad lista över lokaliserade varianter av ”Re” som ska hoppas över"
+" i ämnesraden när ett meddelande besvaras, utöver standardprefixet ”Re”. "
+"Exempel: ”SV,AV”."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:77
 msgid "List of localized “Re” separators"
-msgstr "Lista över lokalanpassade ”Re”-avskiljare"
+msgstr "Lista över lokaliserade avskiljare för svarsprefix"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:78
 msgid ""
@@ -1875,13 +1869,13 @@ msgid ""
 "replying to a message, as an addition to the standard “:” and the Unicode "
 "“︰” separators."
 msgstr ""
-"Lista över lokalanpassade ”Re”-avskiljare, används för att hoppa över i en "
-"ämnestext vid svar på ett meddelande, som ett tillägg till "
-"standardavskiljarna ”:” och Unicodes ”︰”."
+"Lista över lokaliserade avskiljare för ”Re” som ska hoppas över i ämnesraden"
+" när ett meddelande besvaras, utöver standardavskiljarna ”:” och Unicode-"
+"tecknet ”︰”."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:79
 msgid "Use localized “Fwd”/“Re” in message Subject"
-msgstr "Använd lokalanpassade ”Fwd”/”Re” i meddelandeämne"
+msgstr "Använd lokaliserade prefix för vidarebefordran och svar i ämnesraden"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:80
 msgid ""
@@ -1889,9 +1883,9 @@ msgid ""
 "forward as provided by current locale translation, otherwise uses "
 "unlocalized version."
 msgstr ""
-"När inställd till true (sant) används lokalanpassade ”Fwd”/”Re” i "
-"meddelandeämnet vid svar och vidarebefordran i enlighet med översättning för"
-" aktuell lokal, i annat fall används den ej lokalanpassade versionen."
+"Om värdet är true används ämnesradens lokaliserade prefix för "
+"vidarebefordran och svar från aktuell översättning. Annars används den icke-"
+"lokaliserade versionen."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:81
 msgid "Number of characters for wrapping"
@@ -1899,43 +1893,40 @@ msgstr "Antal tecken för radbrytning"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:82
 msgid "Will autowrap lines after given number of characters."
-msgstr "Kommer automatiskt radbryta text efter det angivna antalet tecken."
+msgstr "Radbryt automatiskt efter det angivna antalet tecken."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:83
 msgid ""
 "Number of To and CC recipients to ask “prompt-on-many-to-cc-recips” from"
 msgstr ""
-"Antal Till- och Kopia-mottagare från vilket ”prompt-on-many-to-cc-recips” "
-"frågas"
+"Antal Till- och Kopia-mottagare som ska utlösa frågan ”prompt-on-many-to-cc-"
+"recips”"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:84
 msgid ""
 "When to ask, when the number of To and CC recipients reaches this value."
 msgstr ""
-"När en fråga ska ställas när antalet Till- och Kopia-mottagare når detta "
-"värde."
+"Visa en fråga när antalet Till- och Kopia-mottagare når det här värdet."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:85
 msgid "Whether to always show main toolbar"
-msgstr "Huruvida huvudverktygsfältet alltid ska visas"
+msgstr "Visa alltid huvudverktygsfältet"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:86
 msgid "If set to “true”, the main toolbar will be visible."
-msgstr "Om satt till ”true” (sant) kommer huvudverktygsfältet vara synligt."
+msgstr "Om värdet är ”true” visas huvudverktygsfältet."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:87
 msgid "Whether to always show edit toolbar"
-msgstr "Huruvida redigeringsverktygsfältet alltid ska visas"
+msgstr "Visa alltid redigeringsverktygsfältet"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:88
 msgid "If set to “true”, the edit toolbar will be visible."
-msgstr ""
-"Om satt till ”true” (sant) kommer redigeringsverktygsfältet vara synligt."
+msgstr "Om värdet är ”true” visas redigeringsverktygsfältet."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:89
 msgid "Whether to always show Sign and Encrypt buttons on the toolbar"
-msgstr ""
-"Huruvida knapparna Signera och Kryptera alltid ska visas i verktygsfältet"
+msgstr "Visa alltid knapparna Signera och Kryptera i verktygsfältet"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:90
 msgid ""
@@ -1943,9 +1934,9 @@ msgid ""
 "always shown in the composer’s toolbar. Otherwise they are shown only when "
 "being used."
 msgstr ""
-"Om satt till ”true” (sant) visas knapparna Signera och Kryptera för PGP "
-"eller S/MIME alltid i redigerarens verktygsfält. Annars visas de bara då de "
-"används."
+"Om värdet är ”true” visas knapparna Signera och Kryptera för PGP eller "
+"S/MIME alltid i meddelanderedigerarens verktygsfält. Annars visas de bara "
+"när de används."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:91
 msgid "Wrap quoted text in replies"
@@ -1953,36 +1944,35 @@ msgstr "Radbryt citerad text i svar"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:92
 msgid "If set to “true” quoted text in replies will be wrapped."
-msgstr "Om satt till ”true” (sant) kommer citerad text i svar att radbrytas."
+msgstr "Om värdet är ”true” radbryts citerad text i svar."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:93
 msgid "Paste plain text as preformatted"
-msgstr "Klistra in vanlig text som förformaterad"
+msgstr "Klistra in oformaterad text som förformaterad"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:94
 msgid ""
 "When set, paste a plain text into the composer body as Preformatted "
 "paragraph. When not set, paste it as Normal paragraph."
 msgstr ""
-"När inställd klistras vanlig text in i redigerarens text som ett "
-"förformaterat stycke. När inte inställd klistras den in som ett normalt "
-"stycke."
+"Om detta är aktiverat klistras oformaterad text in i meddelanderedigeraren "
+"som ett förformaterat stycke. Annars klistras den in som ett normalt stycke."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:95
 msgid "Convert UTC time in reply credits to local time"
-msgstr "Konvertera UTC-tid i svarsrubriker till lokal tid"
+msgstr "Konvertera UTC-tid i svarsinledningen till lokal tid"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:96
 msgid ""
 "Whether the time in reply credits should be converted to local time when "
 "it’s in UTC in the message."
 msgstr ""
-"Huruvida tiden i svarsrubriker ska konverteras till lokal tid då den är i "
-"UTC i meddelandet."
+"Anger om tiden i svarsinledningen ska konverteras till lokal tid när den är "
+"i UTC i meddelandet."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:97
 msgid "Convert time in reply credits to local time"
-msgstr "Konvertera tid i svarsrubriker till lokal tid"
+msgstr "Konvertera tid i svarsinledningen till lokal tid"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:98
 msgid ""
@@ -1990,21 +1980,21 @@ msgid ""
 "converts any time, not only UTC times, for which “composer-reply-credits-"
 "utc-to-localtime” can be used."
 msgstr ""
-"Huruvida tiden i svarsrubriker ska konverteras till lokal tid. Detta "
-"konverterar alla tider, inte bara UTC-tider, för vilket ”composer-reply-"
-"credits-utc-to-localtime” kan användas."
+"Ska tidsangivelsen i svarsinledningen konverteras till lokal tid? Detta "
+"gäller alla tider, inte bara UTC-tider, som inställningen ”composer-reply-"
+"credits-utc-to-localtime” kan användas för."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:99
 msgid "Use user date format in reply credits"
-msgstr "Använd användarens datumformat i svarsrubriker"
+msgstr "Använd användarens datumformat i svarsinledningen"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:100
 msgid ""
 "Whether the date in reply credits should be shown in the user date format. "
 "If unset, shows the header value from the original message."
 msgstr ""
-"Huruvida datumet i svarsrubriker ska visas i användarens datumformat. Om "
-"inte satt visas rubrikvärdet från det ursprungliga meddelandet."
+"Ska datumet i svarsinledningen visas i användarens datumformat? Om detta "
+"inte är aktiverat visas rubrikvärdet från det ursprungliga meddelandet."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:101
 msgid "Mark replied to messages as read"
@@ -2015,46 +2005,45 @@ msgid ""
 "When replying to a message and marking it as being replied to, then whether "
 "also mark it as read."
 msgstr ""
-"Då ett meddelande besvaras och markeras som besvarat, huruvida det då också "
-"ska markeras som läst."
+"Anger om meddelandet även ska markeras som läst när det besvaras och "
+"markeras som besvarat."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:103
 msgid "Whether start Plain Text composer with Preformatted paragraph mode"
 msgstr ""
-"Huruvida redigerare för vanlig text ska startas med förformaterat styckeläge"
+"Ska redigeraren för oformaterad text starta i förformaterat styckeläge?"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:104
 msgid ""
 "When set to true, new Plain Text messages will have preselected Preformatted"
 " paragraph mode. The Normal paragraph mode will be used when set to false."
 msgstr ""
-"När inställd till true (sant), kommer nya vanliga textmeddelanden att "
-"använda förformaterat styckeläge. Styckeläget Normal kommer att användas vid"
-" false (falskt)."
+"När detta är aktiverat används förformaterat styckeläge för nya meddelanden "
+"med oformaterad text. Annars används normalt styckeläge."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:105
 msgid "Whether to obey Content-Disposition:inline message header hint"
-msgstr "Huruvida meddelanderubriktipset Content-Disposition:inline ska lydas"
+msgstr "Ska ledtråden Content-Disposition:inline i meddelanderubriken följas?"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:106
 msgid ""
 "Set to “false” to block automatic display of attachments with Content-"
 "Disposition: inline."
 msgstr ""
-"Ställ in till ”false” (falskt) för att blockera automatisk visning av "
-"bilagor med Content-Disposition: inline."
+"Ange ”false” för att blockera automatisk visning av bilagor med Content-"
+"Disposition: inline."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:107
 msgid "Save file format for drag-and-drop operation"
-msgstr "Filformat att spara i vid dra-och-släpp-operationer"
+msgstr "Filformat att spara i vid dra-och-släpp"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:108
 msgid ""
 "Can be either “mbox”, “eml” or “pdf”. The “eml” can switch to the “mbox” "
 "when there is more than one message selected."
 msgstr ""
-"Kan varken vara ”mbox”, ”eml” or ”pdf”. ”eml” kan växla till ”mbox” när mer "
-"än ett meddelande markerats."
+"Kan vara ”mbox”, ”eml” eller ”pdf”. Om flera meddelanden är markerade växlas"
+" ”eml” till ”mbox”."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:109
 msgid "Show image animations"
@@ -2070,78 +2059,77 @@ msgstr ""
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:111
 msgid "Enable or disable type ahead search feature"
-msgstr "Aktivera eller inaktivera sökfunktion för förhandsinmatning"
+msgstr "Aktivera eller inaktivera sökning medan du skriver"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:112
 msgid ""
 "Enable the sidebar search feature to allow interactive searching of folder "
 "names."
 msgstr ""
-"Aktivera sidopanelens sökfunktion för att tillåta interaktiv sökning efter "
-"mappnamn."
+"Aktivera sökning i sidopanelen för att söka interaktivt bland mappnamn."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:113
 msgid "Enable or disable magic space bar"
-msgstr "Aktivera eller inaktivera magiskt blanksteg"
+msgstr "Aktivera eller inaktivera rullning med blankstegstangenten"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:114
 msgid ""
 "Enable this to use Space bar key to scroll in message preview, message list "
 "and folders."
 msgstr ""
-"Aktivera denna för att använda Magiskt blanksteg för att rulla i "
-"förhandsgranskning av meddelanden, meddelandelistor och mappar."
+"Aktivera detta om du vill använda blankstegstangenten för att rulla i "
+"meddelandeförhandsvisningen, meddelandelistan och mapplistan."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:115
 msgid "Enable to use a similar message list view settings for all folders"
 msgstr ""
-"Aktivera för att använda liknande visningsinställningar för meddelandelistor"
-" för alla mappar"
+"Använd liknande visningsinställningar för meddelandelistor i alla mappar"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:116
 msgid "Enable to use a similar message list view settings for all folders."
 msgstr ""
-"Aktivera för att använda liknande listvisningsinställningar för alla mappar."
+"Använd liknande visningsinställningar för meddelandelistor i alla mappar."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:117
 msgid "Enable to use the same search settings for all folders"
-msgstr "Aktivera för att använda samma sökinställningar för alla mappar"
+msgstr "Använd samma sökinställningar i alla mappar"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:118
 msgid "This is considered only in combination with the 'global-view-setting'."
-msgstr "Detta övervägs endast i kombination med ”global-view-setting”."
+msgstr "Gäller endast tillsammans med inställningen ”global-view-setting”."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:119
 msgid "Mark citations in the message “Preview”"
-msgstr "Markera citat i meddelandets ”förhandsgranskning”"
+msgstr "Markera citat i meddelandeförhandsvisningen"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:120
 msgid "Mark citations in the message “Preview”."
-msgstr "Markera citat i förhandsgranskningen av meddelande."
+msgstr "Markera citat i meddelandeförhandsvisningen."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:121
 msgid "Citation highlight color"
-msgstr "Färgmarkeringsfärg för citat"
+msgstr "Färg för citatmarkering"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:122
 msgid "Citation highlight color."
-msgstr "Färgmarkeringsfärg för citat."
+msgstr "Färg för citatmarkering."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:123
 msgid "Enable/disable caret mode"
-msgstr "Aktivera/inaktivera markörläge"
+msgstr "Aktivera/inaktivera textmarkörläge"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:124
 msgid "Enable caret mode, so that you can see a cursor when reading mail."
-msgstr "Aktivera markörläge, så att du ser en markör när du läser e-post."
+msgstr ""
+"Aktivera textmarkörläge så att en textmarkör visas när du läser e-post."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:125
 msgid "Default charset in which to display messages"
-msgstr "Standardteckentabell som ska användas vid visning av meddelanden"
+msgstr "Standardteckenkodning för visning av meddelanden"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:126
 msgid "Default charset in which to display messages."
-msgstr "Standardteckentabell som ska användas vid visning av meddelanden."
+msgstr "Standardteckenkodning för visning av meddelanden."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:127
 msgid "Automatically load images for HTML messages over HTTP"
@@ -2157,14 +2145,13 @@ msgid ""
 "content, while the download is not allowed for the user or the site, then "
 "show a notification about it on top of the preview panel."
 msgstr ""
-"När förhandsgranskning av meddelanden visar ett meddelande som kräver att få"
-" hämta fjärrinnehåll medan hämtning inte är tillåten för användaren eller "
-"platsen, visa då en avisering om det längst upp i "
-"förhandsgranskningspanelen."
+"Om förhandsvisningen visar ett meddelande som försöker hämta fjärrinnehåll, "
+"men användaren eller webbplatsen inte tillåter hämtningen, visas en "
+"avisering överst i förhandsvisningspanelen."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:130
 msgid "Show Animations"
-msgstr "Visa animationer"
+msgstr "Visa animeringar"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:131
 msgid "Show animated images as animations."
@@ -2176,7 +2163,7 @@ msgstr "Visa alla meddelanderubriker"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:133
 msgid "Show all the headers when viewing a messages."
-msgstr "Visa alla rubriker när meddelanden visas."
+msgstr "Visa alla rubriker när ett meddelande visas."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:134
 msgid "List of headers to show when viewing a message."
@@ -2188,17 +2175,17 @@ msgid ""
 "indicating whether the header is enabled. Disabled headers are not shown "
 "when viewing a message, but are still listed in Preferences."
 msgstr ""
-"Varje rubrik är representerad som ett par: rubrikens namn, och ett booleskt "
-"värde som indikerar huruvida rubriken är påslagen. Avslagna rubriker visas "
-"inte när ett meddelande visas, men är fortfarande listade i Inställningar."
+"Varje rubrik representeras av ett par: rubriknamnet och ett booleskt värde "
+"som anger om rubriken är aktiverad. Inaktiverade rubriker visas inte när ett"
+" meddelande visas, men finns ändå med i Inställningar."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:136
 msgid "Show photo of the sender"
-msgstr "Visa fotot av avsändaren"
+msgstr "Visa avsändarens foto"
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:137
 msgid "Show the photo of the sender in the message reading pane."
-msgstr "Visa avsändarens foto i meddelandets läsningspanel."
+msgstr "Visa avsändarens foto i meddelandets läsruta."
 
 #: ../data/org.gnome.evolution.mail.gschema.xml.in.h:138
 msgid "Search libravatar.org for photo of the sender"
