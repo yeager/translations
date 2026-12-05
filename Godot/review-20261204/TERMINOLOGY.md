@@ -49,6 +49,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | blend space | blandningsrymd | Godot catalog usage; differs from the general FOSS term-bank suggestion `toningsrymd`. |
 | blend point | blandningspunkt | Godot catalog usage. |
 | blend shape | blendform / blendformer | Use these compounds in prose; preserve fixed editor label `Blend Shape` where it is a UI string. |
+| morph target | morfmål | Alternative name for a blend shape; used in the glTF export documentation. |
 | cross-fade | övertoning | Godot TM and existing class-reference usage; general FOSS suggestion `övergång` is less specific here. |
 | interpolation | interpolering | FOSS term-bank suggestion, also established in Godot strings. |
 | input port | ingångsport | FOSS term-bank canonical term. |

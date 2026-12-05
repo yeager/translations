@@ -32,3 +32,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries about audio quality and 3D import formats, uploaded the complete catalog, and downloaded it again.
 - Verified exact entry-by-entry changes: 20,616 translated, 9,106 empty, 0 fuzzy of 29,722; Weblate reports 1,563 failing checks.
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. reStructuredText targets, links, and inline code were preserved. `svlang` rated the reviewed prose 10/10. Hunspell flags were reviewed as codec, product and API names. No Swedish letter triplets.
+
+## Batch 006
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on glTF export/import and Blender integration, uploaded the full catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 20,636 translated, 9,086 empty, 0 fuzzy of 29,722; Weblate reports 1,563 failing checks.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. reStructuredText targets, links, and inline code were checked. Reused the exact Blender UI translation for the glTF deformation-bone setting from the Blender Swedish TM. `svlang` rated the reviewed prose 10/10; Hunspell flags were reviewed as software, formats, and technical terminology. No Swedish letter triplets (URLs excluded).
