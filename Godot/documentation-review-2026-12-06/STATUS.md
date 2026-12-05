@@ -38,3 +38,10 @@
 - Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on glTF export/import and Blender integration, uploaded the full catalog, and downloaded it again.
 - Verified exact entry-by-entry changes: 20,636 translated, 9,086 empty, 0 fuzzy of 29,722; Weblate reports 1,563 failing checks.
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. reStructuredText targets, links, and inline code were checked. Reused the exact Blender UI translation for the glTF deformation-bone setting from the Blender Swedish TM. `svlang` rated the reviewed prose 10/10; Hunspell flags were reviewed as software, formats, and technical terminology. No Swedish letter triplets (URLs excluded).
+
+## Batch 007
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on Blender, OBJ, and FBX import workflows, uploaded the complete catalog, and downloaded it again.
+- The first readback showed one new Weblate check failure. The unit check pinpointed lost italic markup around “all”; restored the emphasis and re-uploaded the full file. The corrected unit now has no failing check.
+- Verified exact entry-by-entry changes: 20,656 translated, 9,066 empty, 0 fuzzy of 29,722; Weblate reports 1,563 failing checks, back to its pre-batch count.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. reStructuredText targets, URL and inline code were checked. Used exact Godot UI terms for `Vertex Color > Use as Albedo` and Blender translation memory for its deformation-bone setting. `svlang` rated the text 10/10; Hunspell flags were reviewed as software and format names. No Swedish letter triplets.
