@@ -2132,3 +2132,9 @@ Validation: l10n-lint 0 issues; svlang 10/10 (code identifiers excluded); msgfmt
 Translated 12 NavigationPolygon and navigation baking entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,566 translated, 6,127 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 454 — 2026-12-05
+
+Translated 12 navigation baking settings and NavigationRegion2D entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,578 translated, 6,115 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
