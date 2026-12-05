@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 23:41+0000\n"
+"PO-Revision-Date: 2026-12-05 23:47+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -254532,33 +254532,42 @@ msgid ""
 "Returns [code]true[/code] if the currently parsed element has an attribute "
 "with the [param name]."
 msgstr ""
+"Returnerar [code]true[/code] om elementet som tolkas har ett attribut med "
+"namnet [param name]."
 
 #: doc/classes/XMLParser.xml
 msgid ""
 "Returns [code]true[/code] if the currently parsed element is empty, e.g. "
 "[code]<element />[/code]."
 msgstr ""
+"Returnerar [code]true[/code] om elementet som tolkas är tomt, till exempel "
+"[code]<element />[/code]."
 
 #: doc/classes/XMLParser.xml
 msgid ""
 "Opens an XML [param file] for parsing. This method returns an error code."
 msgstr ""
+"Öppnar XML-filen [param file] för tolkning. Metoden returnerar en felkod."
 
 #: doc/classes/XMLParser.xml
 msgid ""
 "Opens an XML raw [param buffer] for parsing. This method returns an error "
 "code."
 msgstr ""
+"Öppnar den råa XML-bufferten [param buffer] för tolkning. Metoden returnerar "
+"en felkod."
 
 #: doc/classes/XMLParser.xml
 msgid "Parses the next node in the file. This method returns an error code."
-msgstr ""
+msgstr "Tolkar nästa nod i filen. Metoden returnerar en felkod."
 
 #: doc/classes/XMLParser.xml
 msgid ""
 "Moves the buffer cursor to a certain offset (since the beginning) and reads "
 "the next node there. This method returns an error code."
 msgstr ""
+"Flyttar buffertens markör till den angivna positionen (räknat från början) "
+"och läser nästa nod där. Metoden returnerar en felkod."
 
 #: doc/classes/XMLParser.xml
 msgid ""
@@ -254566,6 +254575,9 @@ msgid ""
 "nodes, they will be ignored and the cursor will go to the closing of the "
 "current element."
 msgstr ""
+"Hoppar över det aktuella avsnittet. Om noden som tolkas innehåller "
+"underordnade noder ignoreras de, och markören flyttas till slutet av det "
+"aktuella elementet."
 
 #: doc/classes/XMLParser.xml
 msgid "There's no node (no file or buffer opened)."
@@ -254574,30 +254586,35 @@ msgstr "Ingen nod finns (ingen fil eller buffert har öppnats)."
 #: doc/classes/XMLParser.xml
 msgid "An element node type, also known as a tag, e.g. [code]<title>[/code]."
 msgstr ""
+"En nodtyp för element, även kallad tagg, till exempel [code]<title>[/code]."
 
 #: doc/classes/XMLParser.xml
 msgid "An end of element node type, e.g. [code]</title>[/code]."
-msgstr ""
+msgstr "En nodtyp för elementavslut, till exempel [code]</title>[/code]."
 
 #: doc/classes/XMLParser.xml
 msgid ""
 "A text node type, i.e. text that is not inside an element. This includes "
 "whitespace."
 msgstr ""
+"En nodtyp för text, det vill säga text som inte ligger i ett element. Detta "
+"omfattar även blanksteg."
 
 #: doc/classes/XMLParser.xml
 msgid "A comment node type, e.g. [code]<!--A comment-->[/code]."
-msgstr ""
+msgstr "En nodtyp för kommentarer, till exempel [code]<!--A comment-->[/code]."
 
 #: doc/classes/XMLParser.xml
 msgid ""
 "A node type for CDATA (Character Data) sections, e.g. [code]<![CDATA[CDATA "
 "section]]>[/code]."
 msgstr ""
+"En nodtyp för CDATA-avsnitt (teckendata), till exempel [code]<![CDATA[CDATA "
+"section]]>[/code]."
 
 #: doc/classes/XMLParser.xml
 msgid "An unknown node type."
-msgstr ""
+msgstr "En okänd nodtyp."
 
 #: doc/classes/XRAnchor3D.xml
 msgid "An anchor point in AR space."
@@ -254620,6 +254637,18 @@ msgid ""
 "more about the real world out there especially if only part of the surface "
 "is in view."
 msgstr ""
+"Noden [XRAnchor3D] är en punkt som representeras av [XRNode3D] och kopplar "
+"en plats i den verkliga världen, som identifierats av AR-plattformen, till "
+"en position i spelvärlden. Så länge planigenkänning är aktiverad i ARKit "
+"identifierar och uppdaterar ARKit till exempel plan (bord, golv med mera) "
+"och skapar ankare för dem.\n"
+"Noden kopplas till ett ankare med ett unikt ID. När du får en signal om att "
+"ett nytt ankare är tillgängligt bör du lägga till den här noden i scenen för "
+"ankaret. Du kan fördefiniera noder och ange deras ID; de står kvar på [code]"
+"(0, 0, 0)[/code] tills ett plan känns igen.\n"
+"Tänk på att ankarets storlek, placering och riktning uppdateras medan "
+"planigenkänningen är aktiverad, i takt med att algoritmen lär sig mer om den "
+"verkliga världen. Detta gäller särskilt om bara en del av ytan syns."
 
 #: doc/classes/XRAnchor3D.xml doc/classes/XRBodyModifier3D.xml
 #: doc/classes/XRBodyTracker.xml doc/classes/XRCamera3D.xml
@@ -254652,7 +254681,7 @@ msgstr ""
 
 #: doc/classes/XRBodyModifier3D.xml
 msgid "A node for driving body meshes from [XRBodyTracker] data."
-msgstr ""
+msgstr "En nod som styr kroppsnät utifrån data från [XRBodyTracker]."
 
 #: doc/classes/XRBodyModifier3D.xml
 msgid ""
@@ -254664,24 +254693,33 @@ msgid ""
 "Skeleton3D.motion_scale] when applied to the skeleton, which can be used to "
 "adjust the tracked body to match the scale of the body model."
 msgstr ""
+"Den här noden använder kroppsspårningsdata från en [XRBodyTracker] för att "
+"posera skelettet i ett kroppsnät.\n"
+"Kroppens position styrs genom att skapa en [XRNode3D]-nod som överordnad nod "
+"till kroppsnätet och koppla den till samma [XRBodyTracker].\n"
+"När kroppens positionsdata från spårningen tillämpas på skelettet skalas den "
+"med [member Skeleton3D.motion_scale]. Du kan använda det för att anpassa den "
+"spårade kroppen till kroppsmodellens skala."
 
 #: doc/classes/XRBodyModifier3D.xml
 msgid ""
 "The name of the [XRBodyTracker] registered with [XRServer] to obtain the "
 "body tracking data from."
 msgstr ""
+"Namnet på den [XRBodyTracker] som har registrerats med [XRServer] och "
+"används för att hämta kroppsspårningsdata."
 
 #: doc/classes/XRBodyModifier3D.xml
 msgid "Specifies the body parts to update."
-msgstr ""
+msgstr "Anger vilka kroppsdelar som ska uppdateras."
 
 #: doc/classes/XRBodyModifier3D.xml doc/classes/XRHandModifier3D.xml
 msgid "Specifies the type of updates to perform on the bones."
-msgstr ""
+msgstr "Anger vilken typ av uppdatering som ska göras av benen."
 
 #: doc/classes/XRBodyModifier3D.xml
 msgid "The skeleton's upper body joints are updated."
-msgstr ""
+msgstr "Skelettets leder i överkroppen uppdateras."
 
 #: doc/classes/XRBodyModifier3D.xml
 msgid "The skeleton's lower body joints are updated."
