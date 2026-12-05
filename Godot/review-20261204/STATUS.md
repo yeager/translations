@@ -1562,3 +1562,4 @@ Batch 277: uploaded 18 reviewed import preprocessing, editor scripts, editor set
 Batch 278: uploaded 18 reviewed editor profiler, FileSystem, scene-tree, and 2D editor settings; identifiers preserved; full-file download verified (16,210 translated, 8,485 empty, 2 fuzzy; 24,695 entries).
 Batch 279: uploaded 18 reviewed 2D/3D editor camera and navigation settings; API markup preserved; full-file download verified (16,228 translated, 8,467 empty, 2 fuzzy; 24,695 entries). Note source labels far/near clip distances as degrees, though surrounding descriptions specify distance.
 Batch 280: uploaded 21 reviewed 3D editor pan and gizmo settings; class/member/code references preserved; full-file download verified (16,249 translated, 8,446 empty, 2 fuzzy; 24,695 entries).
+Batch 281: uploaded 20 reviewed 3D gizmo colors/shapes and animation settings; class/code markup preserved; full-file download verified (16,269 translated, 8,426 empty, 2 fuzzy; 24,695 entries).
