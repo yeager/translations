@@ -3019,3 +3019,8 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, kept literal code unchanged, and reviewed Swedish prose with `svlang` and `hunspell-sv`.
 - Reviewed a terminology/capitalization sample from the full catalog. Common `asset` wording is generally translated as `tillgång`; `resurs` is retained for Godot Resource objects.
 - Remaining dictionary and language-tool flags are identifiers, proper names, technical compounds, or checker artifacts.
+
+## Terminology and capitalization review — 2026-12-05
+
+- Added the reviewed Godot term `asset` → `tillgång` for game/content assets. Keep `resurs` for Godot `Resource` objects and resource files; use `Tillgångsbutik` for the localized editor tab label `Asset Store`.
+- Ran `l10n-lint --checks inconsistent-capitalization` on the complete verified Class Reference catalog (24,695 entries); no capitalization inconsistencies were flagged.
