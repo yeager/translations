@@ -1380,3 +1380,16 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | enterprise credentials | inloggningsuppgifter för företagskontot | Följ huvudtermen *credentials* → *inloggningsuppgifter*. |
 | GNOME Initial Setup | GNOME:s initiala konfiguration | Programmet för den första konfigurationen. |
 | MIME type | MIME-typ | Översätt termen i löptext; bevara MIME-identifieraren, exempelvis `application/x-newtype`. |
+
+## GNOME Postr — Flickr-uppladdning
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| upload / uploader | skicka upp / uppladdare | Följ Postrs gränssnittsterm *Skicka upp*. |
+| set / photoset | uppsättning / fotouppsättning | Flickr-grupper och uppsättningar är skilda funktioner. |
+| tag | tagg | Nyckelord som användaren lägger till i fotot. |
+| privacy (photo visibility) | sekretess | Sekretessnivå för vem som kan se fotot. |
+| safety level | säkerhetsnivå | Flickrs innehållsklassning: säker, måttlig eller begränsad. |
+| content type | innehållstyp | Typ av uppladdat innehåll, till exempel foto eller skärmbild. |
+| authorization | behörighet | Åtkomst som användaren ger Postr till Flickr-kontot. |
+| switch user | växla användare | Matchar Postrs befintliga gränssnitt. |
