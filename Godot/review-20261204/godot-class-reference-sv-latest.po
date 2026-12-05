@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 03:10+0200\n"
+"POT-Creation-Date: 2026-12-05 03:13+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -87534,28 +87534,32 @@ msgid ""
 "[b]Note:[/b] This class shouldn't be instantiated directly. Instead, access "
 "the singleton using [method EditorInterface.get_editor_toaster]."
 msgstr ""
+"Det här objektet hanterar aviseringar i redigeraren och ser till att de "
+"visas direkt och innehåller tydlig information.\n"
+"[b]Obs:[/b] Klassen ska inte instansieras direkt. Hämta i stället "
+"singletonen med [method EditorInterface.get_editor_toaster]."
 
 #: doc/classes/EditorToaster.xml
 #, bbcode-text
 msgid "Pushes a toast notification to the editor for display."
-msgstr ""
+msgstr "Skickar en avisering till redigeraren för visning."
 
 #: doc/classes/EditorToaster.xml
 #, bbcode-text
 msgid "Toast will display with an INFO severity."
-msgstr ""
+msgstr "Aviseringen visas med informationsnivån INFO."
 
 #: doc/classes/EditorToaster.xml
 #, bbcode-text
 msgid ""
 "Toast will display with a WARNING severity and have a corresponding color."
-msgstr ""
+msgstr "Aviseringen visas med varningsnivån WARNING och en tillhörande färg."
 
 #: doc/classes/EditorToaster.xml
 #, bbcode-text
 msgid ""
 "Toast will display with an ERROR severity and have a corresponding color."
-msgstr ""
+msgstr "Aviseringen visas med felnivån ERROR och en tillhörande färg."
 
 #: doc/classes/EditorTranslationParserPlugin.xml
 #, bbcode-text
@@ -87876,6 +87880,19 @@ msgid ""
 "[b]Note:[/b] If you want to mark an edited scene as unsaved without clearing "
 "its history, use [method EditorInterface.mark_scene_as_unsaved] instead."
 msgstr ""
+"Rensar den angivna ångrahistoriken. Du kan rensa historiken för en viss "
+"scen, den globala historiken eller all historik på en gång (utom [constant "
+"REMOTE_HISTORY]) genom att ange [constant INVALID_HISTORY] för [param id].\n"
+"Om [param increase_version] är [code]true[/code] ökas ångrahistorikens "
+"versionsnummer och markeras som osparad. Det är användbart för åtgärder som "
+"ändrar scenen men inte kan ångras.\n"
+"[codeblock]\n"
+"var scene_root = EditorInterface.get_edited_scene_root()\n"
+"var undo_redo = EditorInterface.get_editor_undo_redo()\n"
+"undo_redo.clear_history(undo_redo.get_object_history_id(scene_root))\n"
+"[/codeblock]\n"
+"[b]Obs:[/b] Använd [method EditorInterface.mark_scene_as_unsaved] om du vill "
+"markera en redigerad scen som osparad utan att rensa historiken."
 
 #: doc/classes/EditorUndoRedoManager.xml
 #, bbcode-text
@@ -87883,6 +87900,8 @@ msgid ""
 "Commits the action. If [param execute] is [code]true[/code] (default), all "
 "\"do\" methods/properties are called/set when this function is called."
 msgstr ""
+"Verkställer åtgärden. Om [param execute] är [code]true[/code] (standard) "
+"anropas eller anges alla ”do”-metoder och egenskaper när funktionen körs."
 
 #: doc/classes/EditorUndoRedoManager.xml
 #, bbcode-text
@@ -87904,6 +87923,22 @@ msgid ""
 "should be left to [code]true[/code] if the action requires saving by the "
 "user or if it can cause data loss when left unsaved."
 msgstr ""
+"Skapar en ny åtgärd. Kör därefter alla anrop till [method add_do_method], "
+"[method add_undo_method], [method add_do_property] och [method "
+"add_undo_property]. Verkställ sedan åtgärden med [method commit_action].\n"
+"Hur åtgärder slås ihop avgörs av argumentet [param merge_mode].\n"
+"Om objektet [param custom_context] anges används det för att avgöra vilken "
+"målhistorik som ska användas, i stället för att utgå från den första "
+"åtgärden.\n"
+"Ordningen på ångraåtgärderna styrs av [param backward_undo_ops]. Om [param "
+"backward_undo_ops] är [code]false[/code] ordnas ångraåtgärderna i samma "
+"ordning som de lades till. Den första åtgärden som lades till blir då den "
+"första som ångras.\n"
+"Om [param mark_unsaved] är [code]false[/code] markeras inte historiken som "
+"osparad. Det är till exempel användbart för åtgärder som ändrar en markering "
+"eller en inställning som sparas automatiskt. I andra fall bör värdet vara "
+"[code]true[/code] om användaren behöver spara åtgärden eller om osparade "
+"data kan gå förlorade."
 
 #: doc/classes/EditorUndoRedoManager.xml
 #, bbcode-text
@@ -87917,6 +87952,13 @@ msgid ""
 "[code]custom_context[/code] parameter of [method create_action] is "
 "sufficient."
 msgstr ""
+"Tvingar nästa åtgärd, till exempel [method add_do_method], att använda "
+"åtgärdens historik i stället för att försöka lista ut historiken utifrån "
+"objektet. Det behövs ibland när historiken inte kan avgöras säkert, till "
+"exempel för en nästlad resurs som ännu inte har någon sökväg.\n"
+"Använd bara metoden när det är absolut nödvändigt. Annars kan historiken bli "
+"ogiltig. För de flesta komplicerade fall räcker parametern "
+"[code]custom_context[/code] i [method create_action]."
 
 #: doc/classes/EditorUndoRedoManager.xml
 #, bbcode-text
@@ -88039,7 +88081,7 @@ msgstr ""
 #: doc/classes/EditorVCSInterface.xml
 #, bbcode-text
 msgid "Version control systems"
-msgstr ""
+msgstr "Versionshanteringssystem"
 
 #: doc/classes/EditorVCSInterface.xml
 #, bbcode-text
@@ -88049,7 +88091,7 @@ msgstr "Anger om tillägget tillåter att en befintlig commit ändras."
 #: doc/classes/EditorVCSInterface.xml
 #, bbcode-text
 msgid "Checks out a [param branch_name] in the VCS."
-msgstr ""
+msgstr "Checkar ut [param branch_name] i versionshanteringssystemet."
 
 #: doc/classes/EditorVCSInterface.xml
 #, bbcode-text
@@ -88058,11 +88100,16 @@ msgid ""
 "the resulting commit. If [param amend] is [code]true[/code] the commit will "
 "modify the most recent commit instead."
 msgstr ""
+"Verkställer de ändringar som för närvarande är mellanlagrade och använder "
+"[param msg] som commitmeddelande. Om [param amend] är [code]true[/code] "
+"ändras den senaste commiten i stället."
 
 #: doc/classes/EditorVCSInterface.xml
 #, bbcode-text
 msgid "Creates a new branch named [param branch_name] in the VCS."
 msgstr ""
+"Skapar en ny gren med namnet [param branch_name] i "
+"versionshanteringssystemet."
 
 #: doc/classes/EditorVCSInterface.xml
 #, bbcode-text
@@ -88070,11 +88117,13 @@ msgid ""
 "Creates a new remote destination with name [param remote_name] and points it "
 "to [param remote_url]. This can be an HTTPS remote or an SSH remote."
 msgstr ""
+"Lägger till en fjärrdestination med namnet [param remote_name] och adressen "
+"[param remote_url]. Adressen kan vara en HTTPS- eller SSH-fjärradress."
 
 #: doc/classes/EditorVCSInterface.xml
 #, bbcode-text
 msgid "Discards the changes made in a file present at [param file_path]."
-msgstr ""
+msgstr "Förkastar ändringarna i filen som anges med [param file_path]."
 
 #: doc/classes/EditorVCSInterface.xml
 #, bbcode-text
@@ -88082,6 +88131,8 @@ msgid ""
 "Fetches new changes from the [param remote], but doesn't write changes to "
 "the current working directory. Equivalent to [code]git fetch[/code]."
 msgstr ""
+"Hämtar nya ändringar från [param remote] utan att skriva dem till den "
+"aktuella arbetskatalogen. Motsvarar [code]git fetch[/code]."
 
 #: doc/classes/EditorVCSInterface.xml
 #, bbcode-text
@@ -88107,6 +88158,12 @@ msgid ""
 "path, returns a file diff, and if it is a commit identifier, then returns a "
 "commit diff."
 msgstr ""
+"Returnerar en array med [Dictionary]-objekt (se [method create_diff_file], "
+"[method create_diff_hunk], [method create_diff_line], [method "
+"add_line_diffs_into_diff_hunk] och [method add_diff_hunks_into_diff_file]) "
+"som vart och ett innehåller information om en diff. Om [param identifier] är "
+"en filsökväg returneras en fildiff. Om det är en commitidentifierare "
+"returneras en commitdiff."
 
 #: doc/classes/EditorVCSInterface.xml
 #, bbcode-text
@@ -88115,6 +88172,9 @@ msgid ""
 "each containing a line diff between a file at [param file_path] and the "
 "[param text] which is passed in."
 msgstr ""
+"Returnerar en [Array] med [Dictionary]-objekt (se [method create_diff_hunk])"
+". Varje objekt innehåller en radskillnad mellan filen vid [param file_path] "
+"och texten i [param text]."
 
 #: doc/classes/EditorVCSInterface.xml
 #, bbcode-text
@@ -88158,6 +88218,9 @@ msgid ""
 "not the plugin was successfully initialized. A VCS project is initialized at "
 "[param project_path]."
 msgstr ""
+"Initierar versionshanteringsinsticksprogrammet när det anropas från "
+"redigeraren. Returnerar om initieringen lyckades. Versionshanteringen "
+"initieras för projektet vid [param project_path]."
 
 #: doc/classes/EditorVCSInterface.xml
 #, bbcode-text
