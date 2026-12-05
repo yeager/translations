@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 02:08+0200\n"
+"POT-Creation-Date: 2026-12-05 02:10+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -77278,6 +77278,8 @@ msgid ""
 "Saves the currently active scene. Returns either [constant OK] or [constant "
 "ERR_CANT_CREATE]."
 msgstr ""
+"Sparar den aktiva scenen. Returnerar antingen [constant OK] eller [constant "
+"ERR_CANT_CREATE]."
 
 #: doc/classes/EditorInterface.xml
 #, bbcode-text
@@ -77305,12 +77307,23 @@ msgid ""
 "editor configuration folder can be found by using [method "
 "EditorPaths.get_config_dir]."
 msgstr ""
+"Väljer och aktiverar funktionsprofilen med namnet [param profile_name]. Ange "
+"en tom sträng för [param profile_name] om du vill återställa "
+"standardprofilen.\n"
+"Du kan skapa en funktionsprofil programmässigt med klassen "
+"[EditorFeatureProfile].\n"
+"[b]Obs:[/b] Funktionsprofilen som aktiveras måste finnas i katalogen "
+"[code]feature_profiles[/code] som en fil med filändelsen [code].profile[/"
+"code]. Ett fel uppstår om profilen inte hittas. Du hittar redigerarens "
+"konfigurationskatalog med [method EditorPaths.get_config_dir]."
 
 #: doc/classes/EditorInterface.xml
 #, bbcode-text
 msgid ""
 "Use [method get_dock_by_name] with [method EditorDock.make_visible] instead."
 msgstr ""
+"Använd i stället [method get_dock_by_name] tillsammans med [method "
+"EditorDock.make_visible]."
 
 #: doc/classes/EditorInterface.xml
 #, bbcode-text
@@ -77320,6 +77333,10 @@ msgid ""
 "[code]2D[/code], [code]3D[/code], [code skip-lint]Script[/code], [code]Game[/"
 "code], or [code]Asset Store[/code] for default tabs)."
 msgstr ""
+"Anger redigerarens aktiva huvudskärm till den som anges med [param name]. "
+"Namnet måste exakt motsvara flikens rubrik (till exempel [code]2D[/code], "
+"[code]3D[/code], [code skip-lint]Script[/code], [code]Game[/code] eller "
+"[code]Asset Store[/code] för standardflikarna)."
 
 #: doc/classes/EditorInterface.xml
 #, bbcode-text
@@ -77335,6 +77352,15 @@ msgid ""
 "version. This is used to track changes in the editor and to trigger when "
 "thumbnails should be regenerated for resources."
 msgstr ""
+"Om [param edited] är [code]true[/code] markeras objektet som redigerat.\n"
+"[b]Obs:[/b] Redigeraren använder främst detta för objekt som bygger på "
+"[Resource], så att deras ändringsstatus kan följas. Metoden anropas till "
+"exempel med [code]true[/code] när en öppen scen, en resurs i inspektören "
+"eller ett skript ändras. När scenen, skriptet eller resursen sparas "
+"återställs statusen genom att metoden anropas med [code]false[/code].\n"
+"[b]Obs:[/b] Varje anrop till metoden ökar objektets redigeringsversion. "
+"Redigeraren använder den för att hålla reda på ändringar och avgöra när "
+"miniatyrbilder för resurser ska skapas på nytt."
 
 #: doc/classes/EditorInterface.xml
 #, bbcode-text
@@ -77365,11 +77391,13 @@ msgid ""
 "If [code]true[/code], the Movie Maker mode is enabled in the editor. See "
 "[MovieWriter] for more information."
 msgstr ""
+"Om [code]true[/code] är Movie Maker-läget aktiverat i redigeraren. Mer "
+"information finns i [MovieWriter]."
 
 #: doc/classes/EditorNode3DGizmo.xml
 #, bbcode-text
 msgid "Gizmo for editing [Node3D] objects."
-msgstr ""
+msgstr "Gizmo för redigering av [Node3D]-objekt."
 
 #: doc/classes/EditorNode3DGizmo.xml
 #, bbcode-text
@@ -77379,6 +77407,10 @@ msgid ""
 "gizmos, but for simple gizmos creating an [EditorNode3DGizmoPlugin] is "
 "usually recommended."
 msgstr ""
+"Gizmo som används för anpassad visualisering och redigering (handtag och "
+"subgizmon) av [Node3D]-objekt. Du kan åsidosätta den för att skapa egna "
+"gizmon. För enklare gizmon rekommenderas vanligtvis en "
+"[EditorNode3DGizmoPlugin]."
 
 #: doc/classes/EditorNode3DGizmo.xml
 #, bbcode-text
@@ -77511,6 +77543,10 @@ msgid ""
 "_subgizmos_intersect_frustum]). The [param transform] is given in the "
 "[Node3D]'s local coordinate system."
 msgstr ""
+"Åsidosätt metoden om du vill uppdatera nodens egenskaper när ett subgizmo "
+"redigeras (se [method _subgizmos_intersect_ray] och [method "
+"_subgizmos_intersect_frustum]). [param transform] anges i [Node3D]-nodens "
+"lokala koordinatsystem."
 
 #: doc/classes/EditorNode3DGizmo.xml
 #, bbcode-text
@@ -77524,6 +77560,13 @@ msgid ""
 "in other virtual methods like [method _get_subgizmo_transform] or [method "
 "_commit_subgizmos]."
 msgstr ""
+"Åsidosätt metoden om du vill kunna välja subgizmon med en markeringsruta som "
+"dras med musen. Metoden får en [param camera] och en [param frustum] och ska "
+"returnera de subgizmon som ryms i frustummet. Argumentet [param frustum] är "
+"en array med alla [Plane] som bildar urvalsfrustummet. Returvärdet ska "
+"innehålla unika identifierare för subgizmon. De kan vara vilket icke-"
+"negativt värde som helst och används av andra virtuella metoder, till "
+"exempel [method _get_subgizmo_transform] och [method _commit_subgizmos]."
 
 #: doc/classes/EditorNode3DGizmo.xml
 #, bbcode-text
@@ -77578,6 +77621,17 @@ msgid ""
 "There are virtual methods which will be called upon editing of these "
 "handles. Call this method during [method _redraw]."
 msgstr ""
+"Lägger till en lista med handtag (punkter) som kan användas för att redigera "
+"egenskaperna hos gizmons [Node3D]. Med argumentet [param ids] kan du ange en "
+"egen identifierare för varje handtag. Om du skickar en tom array tilldelas "
+"identifierarna automatiskt utifrån ordningen i [param handles].\n"
+"Argumentet [param secondary] anger att de tillagda handtagen är sekundära. "
+"De har då normalt lägre urvalsprioritet än vanliga handtag. När användaren "
+"håller ned Skift får de i stället högre prioritet. Då kan flera handtag "
+"placeras på samma punkt samtidigt som användaren fortfarande kan välja "
+"mellan dem.\n"
+"Virtuella metoder anropas när dessa handtag redigeras. Anropa den här "
+"metoden i [method _redraw]."
 
 #: doc/classes/EditorNode3DGizmo.xml
 #, bbcode-text
@@ -77645,6 +77699,8 @@ msgid ""
 "Returns [code]true[/code] if this gizmo is currently selected. Can be used "
 "to write custom visualization logic during [method _redraw]."
 msgstr ""
+"Returnerar [code]true[/code] om gizmon är markerad. Kan användas för att "
+"anpassa visualiseringen i [method _redraw]."
 
 #: doc/classes/EditorNode3DGizmo.xml
 #, bbcode-text
@@ -77677,6 +77733,7 @@ msgstr ""
 #, bbcode-text
 msgid "A class used by the editor to define Node3D gizmo types."
 msgstr ""
+"Klass som redigeraren använder för att definiera gizmotyper för [Node3D]."
 
 #: doc/classes/EditorNode3DGizmoPlugin.xml
 #, bbcode-text
@@ -77717,6 +77774,9 @@ msgid ""
 "final handle position is the same as the initial one. Returns [code]false[/"
 "code] if not overridden."
 msgstr ""
+"Åsidosätt metoden om du vill ange om gizmon ska verkställa ändringar när "
+"handtagets slutposition är samma som dess startposition. Om metoden inte "
+"åsidosätts returneras [code]false[/code]."
 
 #: doc/classes/EditorNode3DGizmoPlugin.xml
 #, bbcode-text
@@ -77777,6 +77837,9 @@ msgid ""
 "of your choice, return [code]null[/code] for the rest of nodes. See also "
 "[method _has_gizmo]."
 msgstr ""
+"Åsidosätt metoden om du vill returnera en anpassad [EditorNode3DGizmo] för "
+"valfria 3D-noder. Returnera [code]null[/code] för övriga noder. Se även "
+"[method _has_gizmo]."
 
 #: doc/classes/EditorNode3DGizmoPlugin.xml
 #, bbcode-text
