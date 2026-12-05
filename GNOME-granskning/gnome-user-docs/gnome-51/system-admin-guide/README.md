@@ -6,7 +6,7 @@
 - **Status i Damned Lies:** 660 översatta, 0 fuzzy, 0 oöversatta av 660. Ingen aktiv inskickning.
 - **Granskningsstatus:** alla 660 poster radgranskade mot senaste POT.
 - **Ändringar:** 0 nya översättningar, 280 korrigerade befintliga översättningar.
-- **Inskickning:** inte uppladdad, enligt arbetsinstruktionen att inte skicka något till GNOME ännu.
+- **Inskickning:** uppladdad via API 2026-12-05 med ”Granskad och klar” (åtgärd `1583978`). API och aktivitetssida visar `Translated`, 660/0/0; sammanfogad PO matchar granskad fil.
 
 ## Validering
 
@@ -27,7 +27,7 @@ Obs: POT-filen har en tom rad sist, som i den nedladdade källfilen. Unified dif
 - [Original PO](system-admin-guide.gnome-51.sv.original.po)
 - [Granskad PO](system-admin-guide.gnome-51.sv.reviewed.po)
 - [Unified diff](system-admin-guide.gnome-51.sv.review.diff)
-- [Senaste POT](system-admin-guide.gnome-51.latest.pot)
+- [Senaste POT](system-admin-guide.gnome-51.latest.pot) · [Köförhandskontroll](queue-preflight-2026-12-05.json) · [Kö-lint](queue-l10n-lint-2026-12-05.txt) · [Uppladdningskvittens](upload-result-2026-12-05.json) · [Efterkontroll](post-upload-verification-2026-12-05.json) · [Sammanfogad PO](gnome-user-docs.gnome-51.system-admin-guide.action-1583978.merged.po)
 - [Radvis granskningslogg, 660 poster](review-audit.tsv)
 - [Aktivitetssida sparad 2026-12-05](activity-2026-12-05.html)
 - [l10n-lint-resultat](l10n-lint-final.json)
