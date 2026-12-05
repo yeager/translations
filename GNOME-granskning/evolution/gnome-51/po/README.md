@@ -3,14 +3,14 @@
 - Aktivitet: <https://l10n.gnome.org/vertimus/evolution/gnome-51/po/sv/>
 - Gren: `gnome-51`; senaste POT hämtad 2026-12-05, SHA-256 `9056add6d7fa9cb8178fd3427986df35060d6323371e43401b5be093a3512812`.
 - Aktuell Damned Lies-status: 6 388 översatta, 0 fuzzy, 0 oöversatta. POT och lokal kandidat har 6 388 aktiva poster.
-- Radgranskning: **249 av 6 388** granskade; **6 139 återstår**. Den senaste batchen omfattade 80 rader; tidigare batcher täckte 89 och 80.
-- Ändringar mot originalfilen: **0 nya översättningar, 226 rättade befintliga poster**. Den här batchen rättade 74 poster. GSettings-värden och nycklar behölls exakt.
-- Källkontroll: senaste GNOME POT och gnome-51-källfil `data/org.gnome.evolution.calendar.gschema.xml.in` granskades. Två copy-paste-problem noterades i källan: beskrivningen för `day-start` säger felaktigt att arbetsdagen slutar, och memo-panelens beskrivning säger “task preview pane”. Svenska texten följer nycklarnas avsedda sammanhang. De 80 exakta TM-träffarna användes som referens och godkändes inte automatiskt.
-- Validering: `msgcmp --use-fuzzy` och `msgfmt --check --check-format` godkända. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 52 varningar. Originalkatalogen hade 53 fel och 66 varningar; granskningen har eliminerat felen och 14 varningar. Återstående varningar ska granskas under fortsatt radgranskning.
-- Strukturell jämförelse mot POT: inga nya avvikelser; 15 äldre fynd löstes. Fyra äldre fynd återstår utanför batchen (två källplatshållare i vinkelparenteser och två procentformaterade rubriker); de är ännu inte undantagsgodkända.
-- Hunspell-SV (`hunspell -d sv_SE -l`): 24 unika flaggade token i den senaste batchens ändrade texter; alla granskades och dokumenteras i [Hunspell-noteringen](hunspell-undantag-batch-2-2026-12-05.md). Inga förslag applicerades automatiskt. Gitleaks har inte körts för denna nya batch ännu.
-- Inskickning: **ingen**. Efterkontrollen av aktivitetssidan visar 6 388/0/0, men ingen aktuell Damned Lies-åtgärd; sidan kräver autentisering och svenskt teammedlemskap och varnar för parallellt arbete på `master`. Katalogen är inte färdiggranskad. Skicka endast när hela filen är klar, det finns ändringar och uppladdning är tillgänglig.
-- GNOME-TM: den här grenen har 249 granskade PO-rader (250 TM-enheter på grund av en pluralpost). Batchen lade till 80 enheter och uppdaterade en tidigare enhet efter lintjustering. TMX har pushats till `yeager/swedish-tm` main med commit `7735941ac2a44b4ee104a0e9027ebd64aeb4118a`; 250 TM-enheter verifierade. Gitleaks och `xmllint` godkända.
+- Radgranskning: **329 av 6 388** granskade; **6 059 återstår**. Batcherna omfattar POT-index 0–159 och 160–239 samt separat kontextgranskade rader.
+- Ändringar mot originalfilen: **0 nya översättningar, 278 rättade befintliga poster**. Batch 3 (index 160–239) granskade 80 rader och rättade 52 översättningar.
+- Källkontroll: senaste GNOME POT och aktuell kalender-GSettings-källa användes där beskrivningarna krävde sammanhang. Två exakta Evolution-TM-träffar användes som referens; inga TM-träffar godkändes automatiskt.
+- Validering batch 3: `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 52 varningar i hela katalogen, samma antal som efter föregående batch och inga nya varningar från batchen. Platshållare, markup, inline-kod och acceleratorer: 0 avvikelser. Hunspell-SV kördes på ändrade texter; flaggade ord och tekniska värden dokumenteras i [Hunspell-noteringen](hunspell-undantag-batch-3-2026-12-05.md). `msgfmt --check` körs först när katalogen är färdiggranskad.
+- Strukturella fynd från tidigare batcher: fyra äldre fynd finns kvar utanför denna batch (två källplatshållare i vinkelparenteser och två procentformaterade rubriker); de är ännu inte undantagsgodkända.
+- Inskickning: **ingen**. Aktivitetssidan verifierades efter batchen: 6 388/0/0 och inga aktuella åtgärder. GNOME visar samtidig aktivitet på `master`, och en ny åtgärd kräver inloggning och medlemskap i svenska teamet. Katalogen är inte färdiggranskad; ingen inlämning görs. När hela katalogen är klar skickas den endast om det finns ändringar och uppladdning är tillgänglig.
+- Efterkontroll: [aktivitetssnapshot](activity-after-batch-3-2026-12-05.json). Rå HTML sparas inte eftersom sidan kan bära tillfälliga autentiseringsvärden.
+- GNOME-TM: 329 radposter är granskade (pluralposter kan motsvara två TM-enheter). Batch 3 lade till 80 granskade käll-/målpar och uppdaterade tre TM-enheter efter slutlig formuleringharmonisering. TMX är XML-validerad och Gitleaks-ren; pushad direkt till `yeager/swedish-tm` main med batch 3 och de tre sista formuleringarna pushades till `main` (commit `27619132f6143dac55bb74eaea8ed0ba58e4600b`).
 - `Last-Translator`: Daniel Nylander <gnome@danielnylander.se>.
 
 ## Filer
@@ -21,5 +21,4 @@
 - Senaste POT: [evolution.gnome-51.latest-2026-12-05.pot](evolution.gnome-51.latest-2026-12-05.pot)
 - Källutdrag: [GSettings-schema](../source-cache/calendar-gschema.xml.in)
 - Radmanifest: [row-review-progress.json](row-review-progress.json)
-- Batch 2-validering: [validation-batch-2-2026-12-05.json](validation-batch-2-2026-12-05.json), [l10n-lint](l10n-lint-after-batch-2026-12-05.json), [strukturell jämförelse](structural-check-batch-2-2026-12-05.json)
-- Stavningsundantag: [Hunspell-SV](hunspell-undantag-batch-2-2026-12-05.md)
+- Batch 3: [validering](validation-batch-3-2026-12-05.json), [l10n-lint](l10n-lint-batch-3-2026-12-05.json), [strukturell jämförelse](structural-check-batch-3-2026-12-05.json), [Hunspell-undantag](hunspell-undantag-batch-3-2026-12-05.md), [TM-uppdatering](tmx-update-batch-3-2026-12-05.json).
