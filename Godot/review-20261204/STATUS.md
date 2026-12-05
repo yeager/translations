@@ -2782,3 +2782,8 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
 - Re-downloaded the complete PO for verification: 24,695 total, 22,262 translated, 2,431 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
 - Checks: l10n-lint clean; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 572 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,312 translated, 2,381 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint clean; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
