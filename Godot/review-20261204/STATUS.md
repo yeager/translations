@@ -2006,3 +2006,9 @@ Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspe
 Translated 12 MultiMesh data, interpolation, and multiplayer RPC entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,314 translated, 6,379 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 433 — 2026-12-05
+
+Translated 12 MultiplayerAPIExtension, MultiplayerPeer, and MultiplayerSpawner entries. Preserved all sample code and API identifiers. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,326 translated, 6,367 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers/example code; no Swedish prose words with three identical consecutive letters.
