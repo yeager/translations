@@ -3350,3 +3350,4 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Godot Editor (6,583/6,583) and Godot Properties (4,461/4,461) have been term-reviewed and readback-verified; see `editor-review-2026-12-06/STATUS.md`.
 - Godot Documentation: 20,576/29,722 translated; 9,146 empty, 0 fuzzy after reviewed batch 003.
 - Godot Class Reference: 24,244/24,695 translated; 451 empty, 2 fuzzy after batch 658. Project completion is still in progress.
+- Godot glossary TBX is 355/355 with 0 fuzzy. Review found one duplicate uncontextualized `Asset` entry translated as `Resurs`; local correction to `Tillgång` is prepared, but Weblate marks the unit read-only and rejects PATCH (403). See `editor-review-2026-12-06/` for the candidate and server readback.

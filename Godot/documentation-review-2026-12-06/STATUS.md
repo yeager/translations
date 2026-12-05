@@ -18,3 +18,4 @@
 - Downloaded the full current catalog, translated and reviewed 20 consecutive empty entries on WAV audio import options, uploaded the full catalog, and downloaded it again.
 - Verified exact entry-by-entry changes: 29,722 total, 20,576 translated, 9,146 empty, 0 fuzzy.
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization review passed. reStructuredText references, abbreviation markup, and inline code were checked. `svlang` rated the text 10/10; its remaining rare-word flags are Godot/product terms. Hunspell flags were reviewed as format names and technical terminology.
+- The `Max Rate` breadcrumb follows the exact Godot Editor TM translation `Maximal takt` and the corrected full documentation catalog was uploaded/read back again. All 20 translations still match exactly.
