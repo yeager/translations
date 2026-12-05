@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 07:08+0000\n"
+"PO-Revision-Date: 2026-12-05 07:10+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -114360,6 +114360,7 @@ msgid ""
 "Define the scaling behavior of the [member right_icon] and the [theme_item "
 "clear] button."
 msgstr ""
+"Anger hur ikonen [member right_icon] och knappen [theme_item clear] skalas."
 
 #: doc/classes/LineEdit.xml
 msgid ""
@@ -114367,6 +114368,9 @@ msgid ""
 "submitted by pressing [code]ui_text_submit[/code] action (by default: "
 "[kbd]Enter[/kbd] or [kbd]Kp Enter[/kbd])."
 msgstr ""
+"Om [code]true[/code] avslutar [LineEdit] inte redigeringsläget när text "
+"skickas med åtgärden [code]ui_text_submit[/code] (som standard: [kbd]Enter[/"
+"kbd] eller [kbd]Kp Enter[/kbd])."
 
 #: doc/classes/LineEdit.xml
 msgid ""
@@ -114399,6 +114403,34 @@ msgid ""
 "[/csharp]\n"
 "[/codeblocks]"
 msgstr ""
+"Det största antalet tecken som får anges i [LineEdit]. Värdet [code]0[/code] "
+"innebär att det inte finns någon gräns.\n"
+"När en gräns har angetts trunkeras tecken som skulle överskrida [member "
+"max_length]. Det gäller både befintligt innehåll i [member text] när "
+"maxlängden anges och ny text som infogas i [LineEdit], även inklistrad "
+"text.\n"
+"Om inmatad text trunkeras skickas signalen [signal text_change_rejected] med "
+"den trunkerade delsträngen som argument:\n"
+"[codeblocks]\n"
+"[gdscript]\n"
+"text = \"Hello world\"\n"
+"max_length = 5\n"
+"# `text` becomes \"Hello\".\n"
+"max_length = 10\n"
+"text += \" goodbye\"\n"
+"# `text` becomes \"Hello good\".\n"
+"# `text_change_rejected` is emitted with \"bye\" as a parameter.\n"
+"[/gdscript]\n"
+"[csharp]\n"
+"Text = \"Hello world\";\n"
+"MaxLength = 5;\n"
+"// `Text` becomes \"Hello\".\n"
+"MaxLength = 10;\n"
+"Text += \" goodbye\";\n"
+"// `Text` becomes \"Hello good\".\n"
+"// `text_change_rejected` is emitted with \"bye\" as a parameter.\n"
+"[/csharp]\n"
+"[/codeblocks]"
 
 #: doc/classes/LineEdit.xml doc/classes/TextEdit.xml
 msgid ""
@@ -114433,6 +114465,8 @@ msgid ""
 "Scale ratio of the icon when [member icon_expand_mode] is set to [constant "
 "EXPAND_MODE_FIT_TO_LINE_EDIT]."
 msgstr ""
+"Ikonens skalningsförhållande när [member icon_expand_mode] är inställt på "
+"[constant EXPAND_MODE_FIT_TO_LINE_EDIT]."
 
 #: doc/classes/LineEdit.xml
 msgid ""
@@ -114448,6 +114482,9 @@ msgid ""
 "used as the secret character. If it is longer than one character, only the "
 "first one will be used. If it is empty, a space will be used instead."
 msgstr ""
+"Tecknet som används för att maskera hemlig inmatning. Endast ett tecken kan "
+"användas som maskeringstecken. Om strängen innehåller fler än ett tecken "
+"används bara det första. Om strängen är tom används i stället ett blanksteg."
 
 #: doc/classes/LineEdit.xml
 msgid ""
@@ -114487,12 +114524,16 @@ msgid ""
 "If [code]true[/code], the native virtual keyboard is enabled on platforms "
 "that support it."
 msgstr ""
+"Om [code]true[/code] aktiveras det inbyggda virtuella tangentbordet på "
+"plattformar som stöder det."
 
 #: doc/classes/LineEdit.xml doc/classes/TextEdit.xml
 msgid ""
 "If [code]true[/code], the native virtual keyboard is shown on focus events "
 "on platforms that support it."
 msgstr ""
+"Om [code]true[/code] visas det inbyggda virtuella tangentbordet när "
+"kontrollen får fokus på plattformar som stöder det."
 
 #: doc/classes/LineEdit.xml
 msgid "Specifies the type of virtual keyboard to show."
@@ -114500,7 +114541,7 @@ msgstr "Anger vilken typ av virtuellt tangentbord som ska visas."
 
 #: doc/classes/LineEdit.xml
 msgid "Emitted when the [LineEdit] switches in or out of edit mode."
-msgstr ""
+msgstr "Skickas när [LineEdit] går in i eller lämnar redigeringsläget."
 
 #: doc/classes/LineEdit.xml
 msgid ""
@@ -114508,6 +114549,9 @@ msgid ""
 "appended text is truncated to fit [member max_length], and the part that "
 "couldn't fit is passed as the [param rejected_substring] argument."
 msgstr ""
+"Skickas när tillagd text överskrider [member max_length]. Texten trunkeras "
+"så att den ryms inom [member max_length], och den del som inte fick plats "
+"skickas som argumentet [param rejected_substring]."
 
 #: doc/classes/LineEdit.xml doc/classes/TextEdit.xml
 msgid "Emitted when the text changes."
@@ -114519,6 +114563,9 @@ msgid ""
 "default: [kbd]Enter[/kbd] or [kbd]Kp Enter[/kbd]) while the [LineEdit] has "
 "focus."
 msgstr ""
+"Skickas när användaren trycker på åtgärden [code]ui_text_submit[/code] (som "
+"standard: [kbd]Enter[/kbd] eller [kbd]Kp Enter[/kbd]) medan [LineEdit] har "
+"fokus."
 
 #: doc/classes/LineEdit.xml doc/classes/TextEdit.xml
 msgid "Cuts (copies and clears) the selected text."
@@ -114651,7 +114698,7 @@ msgstr "Infogar det mjuka bindestrecket (SHY)."
 
 #: doc/classes/LineEdit.xml doc/classes/TextEdit.xml
 msgid "Opens system emoji and symbol picker."
-msgstr ""
+msgstr "Öppnar systemets väljare för emoji och symboler."
 
 #: doc/classes/LineEdit.xml doc/classes/RichTextLabel.xml
 #: doc/classes/TextEdit.xml
@@ -114660,7 +114707,7 @@ msgstr "Representerar storleken på uppräkningstypen [enum MenuItems]."
 
 #: doc/classes/LineEdit.xml
 msgid "Use the original size for the right icon."
-msgstr ""
+msgstr "Använder ikonens ursprungliga storlek för ikonen till höger."
 
 #: doc/classes/LineEdit.xml
 msgid "Scale the right icon's size to match the size of the text."
