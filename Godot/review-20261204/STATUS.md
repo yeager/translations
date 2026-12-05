@@ -3056,3 +3056,11 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,331 empty, 2 fuzzy.
 - `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, exact preservation of the TLS code sample, and Swedish prose with `svlang` and `hunspell-sv`.
 - Remaining dictionary and language-tool flags were reviewed as Godot/API identifiers, technical terms, or checker artifacts.
+
+
+## Batch 615 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,311 empty, 2 fuzzy.
+- `msgfmt --check` passed; `l10n-lint` found no errors. Its two URL-preservation notices for translated link labels were reviewed; both link targets and markup are preserved. Checked markup tag parity, exact shader preservation, and Swedish prose with `svlang` and `hunspell-sv`.
+- Remaining dictionary and language-tool flags are API identifiers, technical terms, or checker artifacts.
