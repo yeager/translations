@@ -2330,3 +2330,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 Translated 12 Node3D gizmo, basis, position, rotation, transform, and inspector display descriptions. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,962 translated, 5,731 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 487 — 2026-12-05
+
+Translated 12 Node3D rotation order, scale, transform inheritance, visibility range, and transform notifications. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,974 translated, 5,719 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
