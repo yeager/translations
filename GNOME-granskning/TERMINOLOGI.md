@@ -1464,6 +1464,18 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | time zone | tidszon | One compound word in Swedish. |
 | custom reminder sound | eget påminnelseljud | Idiomatic label for a user-selected sound. |
 | reminder interval units after a number | minuter/timmar/dagar | Use plural forms for the repeating reminder interval fields. |
+| minute division in calendar day view | %02i-minutersintervall | Anger längden på varje tidsindelning i dagsvyn. |
+| required participant | obligatorisk deltagare | Deltagare vars medverkan krävs. |
+| optional participant | valfri deltagare | Deltagare vars medverkan inte krävs. |
+| chair person (meeting attendee role) | ordförande | Roll för mötets ordförande; använd inte den bokstavliga sammansättningen *ordförandeperson*. |
+| Needs Action (participant status) | Åtgärd krävs | Status för en deltagare som ännu behöver svara eller agera. |
+| Completed (task participant status) | Slutfört | Status för en slutförd uppgift. |
+| Complete (task checkbox column) | Slutförd | Syftar på uppgiften, som är utrum. |
+| Completion date (task table) | slutförandedatum | Samma term som i uppgiftens datumvalidering. |
+| Common Name (attendee table column) | visningsnamn | Namnet som visas för deltagaren i listan. |
+| Out of Office (availability status) | Frånvarande | Tillgänglighetsstatus i mötesschemat. |
+| RSVP | OSA | Svensk förkortning för ”om svar anhålles”. |
+| zoomed out (meeting schedule view) | utzoomat | Beskriver schemavyn med mindre förstoring. |
 
 | Duplicate Contact Detected | En dubblettkontakt hittades | Dialogrubrik vid en kontakt med samma namn eller e-postadress. |
 | Conflicting Contact | Kontakt med motstridiga uppgifter | Rubrik för kontaktuppgifterna som orsakar en konflikt i sammanfogningsdialogen. |
