@@ -1709,3 +1709,6 @@ Fourteen GridMap editor, 2D physics joint, and HashingContext strings were trans
 ## Class-reference batch 368 — 2026-12-05
 
 Twelve BoxContainer/FlowContainer, heightmap physics, and physics-joint strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. The heightmap code example was preserved byte-for-byte. Current counts: 17,546 translated, 7,147 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes with initial PO header metadata warnings. Hunspell flags are API names, code tokens, and technical compounds. No triple-identical-letter Swedish words found in the batch.
+
+## Class-reference batch 369 — 2026-12-05
+Twelve HingeJoint, HMACContext, and horizontal UI-control strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. HMAC code examples were preserved byte-for-byte. Current counts: 17,558 translated, 7,135 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes. Hunspell-sv was run; its unknown list consists mainly of API/code identifiers and technical compounds. No triple-identical-letter Swedish words found in the batch.
