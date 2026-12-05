@@ -1681,3 +1681,7 @@ Twelve GraphElement selection, dragging, resizing, and GraphFrame strings were t
 ## Class-reference batch 361 — 2026-12-05
 
 Twelve GraphFrame structure, sizing, title-bar, tint, and StyleBox strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Current counts: 17,460 translated, 7,233 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes with initial PO header metadata warnings. Hunspell flags are API names, code tokens, and a few reviewed compounds. No triple-identical-letter Swedish words found in the batch.
+
+## Class-reference batch 362 — 2026-12-05
+
+Twelve GraphNode class, slot, and input/output port strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Existing `slot`→`plats` terminology in the catalog was followed. Current counts: 17,472 translated, 7,221 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes with initial PO header metadata warnings. Hunspell flags are API names, code tokens, and markup. No triple-identical-letter Swedish words found in the batch.
