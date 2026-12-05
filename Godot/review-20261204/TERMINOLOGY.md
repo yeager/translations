@@ -6,6 +6,12 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 |---|---|---|
 | Animation | animering | FOSS term bank canonical term; use `animation` only in identifiers and fixed UI names. |
 | asset (game/content asset) | tillgång | Use for game-content assets such as models, textures, and audio. Keep `resurs` for Godot `Resource` objects and resource files; translate the UI feature `Asset Store` as `Tillgångsbutik` where it names the editor tab. |
+| HMD | HMD | Keep the established acronym; inflect with a colon, e.g. `HMD:t` (singular definite) and `HMD:er` (plural). |
+| refresh rate | uppdateringsfrekvens | Screen/display refresh rate. |
+| reference space / reference space type | referensutrymme / referensutrymmestyp | WebXR spatial reference frame and its type; preserve identifiers such as `XRReferenceSpaceType`. |
+| target ray / target ray mode | riktstråle / riktstrålens läge | WebXR ray used for gaze, screen, and tracked-pointer targeting. |
+| HDR output | HDR-utdata | Preserve the HDR acronym. |
+| WebXR session | WebXR-session | Keep WebXR unchanged and hyphenate the Swedish compound. |
 | tile identifier | rutidentifierare | Use `ruta` for a tile; avoid `rutt` (“route”) in compounds about tiles. |
 | Animation Player | animationsspelare | Established Godot prose term; class identifier remains `[AnimationPlayer]`. |
 | Animation track | animeringsspår | Preserve exact track names and code paths. |
