@@ -1814,3 +1814,9 @@ Validation: l10n-lint reports 0 errors (it notes one link-label difference while
 Translated 12 JavaScript bridge and 2D/3D physics joint entries in the complete Class Reference catalog. Uploaded the whole PO file and verified with a second full download. Weblate accepted 12 entries; verified counts: 17,930 translated, 6,763 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 errors (one link-label warning; all URL targets are unchanged); svlang writing rules pass; msgfmt passes; Hunspell-sv was reviewed for code and API identifiers; no Swedish prose words with triple identical letters. Code examples and markup were preserved.
+
+## Class reference batch 401 — 2026-12-05
+
+Translated 12 physics joint and JSON class entries. Uploaded the complete PO file and verified it from Weblate with a fresh full download. Weblate accepted 12 entries; verified counts: 17,942 translated, 6,751 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed (findings are code, API names, or untranslated example comments); no Swedish prose words with three identical consecutive letters. Embedded examples were retained.
