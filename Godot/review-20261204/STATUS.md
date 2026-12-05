@@ -1578,3 +1578,4 @@ Batch 293: uploaded 19 reviewed editor notifications, undo history and Version C
 Batch 294: uploaded 11 reviewed Version Control credentials, staging and diff helper descriptions; API markup preserved; full-file download verified (16,529 translated, 8,166 empty, 2 fuzzy; 24,695 entries).
 Batch 295: uploaded 11 reviewed ENet host, peer and packet descriptions; markup preserved; full-file download verified (16,540 translated, 8,155 empty, 2 fuzzy; 24,695 entries).
 Batch 296: uploaded 10 reviewed DTLS, ENet event/client/server, NAT and traffic-throttle descriptions; markup preserved; full-file download verified (16,550 translated, 8,145 empty, 2 fuzzy; 24,695 entries).
+Batch 297: uploaded 18 reviewed Engine metadata, backtraces, architecture, version info and singleton APIs; markup and code examples preserved; full-file download verified (16,568 translated, 8,127 empty, 2 fuzzy; 24,695 entries).
