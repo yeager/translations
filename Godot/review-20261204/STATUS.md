@@ -2841,3 +2841,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 22,724 translated, 1,971 empty, 2 fuzzy.
 - `msgfmt --check` and isolated-batch `l10n-lint` pass. Tag/code examples were checked; no triple-identical Swedish letters found. svlang punctuation signals stem from API markup/code formatting; Hunspell signals are API terms and identifiers.
+
+### Batch 583 — 2026-12-05
+- Added 20 reviewed Class Reference translations for StringName comparison and StyleBox themes, margins, and variants.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,744 translated, 1,951 empty, 2 fuzzy.
+- `msgfmt --check` passes and isolated-batch `l10n-lint` reports 0 errors; remaining URL-label/punctuation signals are heuristic matches. Markup and code examples preserved. svlang and Hunspell signals reviewed as markup, identifiers, and technical terminology. No triple-identical Swedish letters found.
