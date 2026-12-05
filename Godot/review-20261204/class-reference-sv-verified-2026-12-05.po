@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 04:08+0200\n"
+"POT-Creation-Date: 2026-12-05 04:10+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -95852,6 +95852,9 @@ msgid ""
 "wraps them around at the borders. This is similar to how text in a book "
 "wraps around when no more words can fit on a line."
 msgstr ""
+"En behållare som ordnar sina underordnade kontroller vågrätt eller lodrätt "
+"och bryter rader eller kolumner vid kanterna. Det liknar hur text i en bok "
+"radbryts när det inte får plats fler ord på en rad."
 
 #: doc/classes/FlowContainer.xml
 #, bbcode-text
@@ -95951,6 +95954,8 @@ msgid ""
 "A material that controls how volumetric fog is rendered, to be assigned to a "
 "[FogVolume]."
 msgstr ""
+"Ett material som styr hur volymetrisk dimma renderas. Tilldelas en "
+"[FogVolume]."
 
 #: doc/classes/FogMaterial.xml
 #, bbcode-text
@@ -96049,6 +96054,7 @@ msgid ""
 "A region that contributes to the default volumetric fog from the world "
 "environment."
 msgstr ""
+"Ett område som bidrar till den volymetriska standarddimman från världsmiljön."
 
 #: doc/classes/FogVolume.xml
 #, bbcode-text
@@ -96079,7 +96085,7 @@ msgstr ""
 #: doc/classes/FogVolume.xml
 #, bbcode-text
 msgid "Volumetric fog and fog volumes"
-msgstr ""
+msgstr "Volymetrisk dimma och dimvolymer"
 
 #: doc/classes/FogVolume.xml
 #, bbcode-text
@@ -96150,7 +96156,7 @@ msgstr ""
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
 msgid "A container that can be expanded/collapsed."
-msgstr ""
+msgstr "En behållare som kan fällas ut och ihop."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
@@ -96165,6 +96171,16 @@ msgid ""
 "only one of them can be opened at a time; see [member foldable_group] and "
 "[FoldableGroup]."
 msgstr ""
+"En behållare som kan fällas ut och ihop och har en rubrik där det går att "
+"placera kontroller, till exempel knappar. Den kallas även "
+"dragspelskontroll.\n"
+"Rubriken kan placeras ovanför eller under behållaren. Behållaren fälls ut "
+"eller ihop när du klickar på rubriken eller trycker på [code]ui_accept[/"
+"code] medan den har fokus. Underordnade kontrollnoder döljs när behållaren "
+"fälls ihop. Underordnade noder som inte är kontroller ignoreras.\n"
+"En FoldableContainer kan grupperas med andra FoldableContainer-noder så att "
+"bara en i taget kan vara utfälld. Se [member foldable_group] och "
+"[FoldableGroup]."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
@@ -96176,16 +96192,22 @@ msgid ""
 "previous parent if necessary. The controls will be placed aligned to the "
 "right, with the first added control being the leftmost one."
 msgstr ""
+"Lägger till en [Control] bredvid behållarens rubrik, där den skymmer den "
+"klickbara ytan. Vanligast är att lägga till [Button]-noder, men det går att "
+"använda vilken [Control] som helst.\n"
+"Kontrollen läggs till som underordnad nod till den här behållaren och tas "
+"vid behov bort från sin tidigare förälder. Kontrollerna placeras till höger; "
+"den första kontrollen som läggs till hamnar längst till vänster."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
 msgid "Expands the container and emits [signal folding_changed]."
-msgstr ""
+msgstr "Fäller ut behållaren och sänder [signal folding_changed]."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
 msgid "Folds the container and emits [signal folding_changed]."
-msgstr ""
+msgstr "Fäller ihop behållaren och sänder [signal folding_changed]."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
@@ -96195,6 +96217,10 @@ msgid ""
 "Use [method get_title_bar_control_count] to get the total number of title "
 "bar controls."
 msgstr ""
+"Returnerar rubrikens [Control] vid angivet [param index], eller [code]null[/"
+"code] om indexet ligger utanför intervallet.\n"
+"Använd [method get_title_bar_control_count] för att hämta det totala antalet "
+"kontroller i rubrikfältet."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
@@ -96211,6 +96237,8 @@ msgid ""
 "Removes a [Control] added with [method add_title_bar_control]. The node is "
 "not freed automatically, you need to use [method Node.queue_free]."
 msgstr ""
+"Tar bort en [Control] som lagts till med [method add_title_bar_control]. "
+"Noden frigörs inte automatiskt. Använd [method Node.queue_free]."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
@@ -96219,6 +96247,9 @@ msgid ""
 "[FoldableContainer] nodes share the same group, only one of them is allowed "
 "to be unfolded."
 msgstr ""
+"Den [FoldableGroup] som är kopplad till behållaren. När flera "
+"[FoldableContainer]-noder tillhör samma grupp kan bara en av dem vara "
+"utfälld."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
@@ -96235,26 +96266,28 @@ msgid ""
 "Language code used for text shaping algorithms. If left empty, the current "
 "locale is used instead."
 msgstr ""
+"Språkkoden som används av algoritmer för textformning. Om den lämnas tom "
+"används den aktuella språkvarianten i stället."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
 msgid "The container's title text."
-msgstr ""
+msgstr "Behållarens rubriktext."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
 msgid "Title's horizontal text alignment."
-msgstr ""
+msgstr "Rubrikens vågräta textjustering."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
 msgid "Title's position."
-msgstr ""
+msgstr "Rubrikens placering."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
 msgid "Title text writing direction."
-msgstr ""
+msgstr "Rubrikens skrivriktning."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
@@ -96262,11 +96295,13 @@ msgid ""
 "Defines the behavior of the title when the text is longer than the available "
 "space."
 msgstr ""
+"Anger hur rubriken hanteras när texten är längre än det tillgängliga "
+"utrymmet."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
 msgid "Emitted when the container is folded/expanded."
-msgstr ""
+msgstr "Sänds när behållaren fälls ihop eller ut."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
@@ -96279,6 +96314,7 @@ msgid ""
 "Makes the title appear at the bottom of the container. Also makes all "
 "StyleBoxes flipped vertically."
 msgstr ""
+"Placerar rubriken under behållaren. Alla StyleBoxes vänds då också lodrätt."
 
 #: doc/classes/FoldableContainer.xml
 #, bbcode-text
