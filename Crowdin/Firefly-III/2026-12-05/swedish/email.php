@@ -123,7 +123,7 @@ return [
     'error_github_html'                          => 'Om du föredrar kan du även öppna ett nytt ärende på <a href="https://github.com/firefly-iii/firefly-iii/issues">GitHub</a>.',
     'error_github_text'                          => 'Om du föredrar det kan du även skapa ett nytt ärende på https://github.com/firefly-iii/firefly-iii/issues.',
     'error_stacktrace_below'                     => 'Komplett stacktrace nedan:',
-    'error_headers'                              => 'The following headers may also be relevant:',
+    'error_headers'                              => 'Följande HTTP-rubriker kan också vara relevanta:',
     'error_post'                                 => 'This was submitted by the user:',
 
     // report new journals
@@ -147,7 +147,7 @@ return [
     'bill_warning_extension_date'                => 'Your subscription **":name"** is due to be extended or cancelled on :date. This moment will pass in about **:diff days**.',
     'bill_warning_end_date_zero'                 => 'Your subscription **":name"** is due to end on :date. This moment will pass **TODAY!**',
     'bill_warning_extension_date_zero'           => 'Your subscription **":name"** is due to be extended or cancelled on :date. This moment will pass **TODAY!**',
-    'bill_warning_please_action'                 => 'Please take the appropriate action.',
+    'bill_warning_please_action'                 => 'Vidta lämplig åtgärd.',
 
     // user has enabled MFA
     'enabled_mfa_subject'                        => 'You have enabled multi-factor authentication',

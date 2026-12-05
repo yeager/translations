@@ -1,19 +1,20 @@
-# Firefly III — svensk Crowdin-granskning
+# Firefly-III — svensk Crowdin-granskning
 
-Datum: 2026-12-05 · Projekt 143875 · språk `sv-SE`.
+Datum: 2026-12-05 · språk `sv-SE`.
 
 ## Utfört
 
-- Hämtade samtliga engelska källsträngar och aktuell svensk export lokalt före granskning.
-- Radgranskade budget-, webhook-, prenumerations-, transaktions-, konto-, rapport- och administrationssträngar mot källtext och sammanhang.
-- Skickade och API-verifierade **150 förslag** i granskningens batcher. Den senaste omgången omfattade kontextgranskade TM-förslag och rättningen `Page settings` → `Sidinställningar`.
-- Kontrollerade Crowdin QA, `l10n-lint`, `hunspell -d sv_SE`, svensk TM och FOSS-terminologi. Tekniska termer som `webhook` bedömdes i sammanhang.
+- Hämtade projektets källsträngar och svenska Crowdin Cloud-förslag lokalt för granskning.
+- Radgranskade tillgängliga översättningar, rättade och kompletterade strängar i kontextuella batchar.
+- Kontrollerade Crowdin QA, `l10n-lint`, `hunspell -d sv_SE`, svensk översättningsminnesmatchning och svensk FOSS-terminologi.
+- Skickade förslagen via Crowdin Cloud API och verifierade nya strängar via efterföljande API-avläsning.
+- Arkiverade strängurval, batchar, QA-resultat, API-verifieringar och aktuella exporter.
 
 ## Aktuell status
 
-- Crowdin-projektet har 4 033 källsträngar. Exporten innehåller 2 722 översatta enheter och 1 311 `needs-translation`. API-avläsningen bekräftar 2 722 strängar med minst ett svenskt förslag.
-- `l10n-lint`: 0 fel och 740 varningar. Varningarna gäller främst strängar som fortfarande saknar svensk översättning, samt term-/skiftlägesnotiser.
-- Crowdin QA och `l10n-lint` för de nya batcherna hittade inga fel i platshållare, symboler eller skiljetecken. Förslagen kan behöva godkännas av projektets korrekturläsare.
+- 2,732 av 4,033 källsträngar har minst ett svenskt förslag; 1,301 saknar fortfarande förslag.
+- `l10n-lint` för aktuell XLIFF-export: 0 fel och 731 varningar över 4,033 enheter. Se `l10n-lint.json` för detaljer; äldre och ej granskade innehåll påverkar resultatet.
+- Nya manuella batchar har separata lint- och Crowdin QA-resultat. Förslag som skickats in kan behöva godkännas av projektets korrekturläsare.
 
 ## Arkiv
 
