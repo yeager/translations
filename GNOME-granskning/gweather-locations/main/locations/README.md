@@ -4,7 +4,7 @@
 - **Senaste POT:** hämtad 2026-12-04; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-05 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 2 320/4 927 poster granskade; 2 607 återstår. 62 tidigare källidentiska mål lokaliserades och 89 befintliga svenska texter rättades (151 unika PO-ändringar).
+- **Radgranskning:** 2 480/4 927 poster granskade; 2 447 återstår. 62 tidigare källidentiska mål lokaliserades och 102 befintliga svenska texter rättades (164 unika PO-ändringar).
 - **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-05.tsv), [TM-träffar](tm-match-batch-001-080.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
@@ -228,3 +228,17 @@ Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd (4 927 nyck
 80 ortnamn i Japan, Jersey, Jordanien, Kazakstan, Kenya, Kiribati, Kosovo, Kuwait, Kirgizistan, Laos, Lettland, Libanon, Libyen, Liechtenstein, Litauen, Luxemburg, Macao, Nordmakedonien, Madagaskar och Malaysia granskades mot aktuell POT, källkommentarer, upstream `Locations.xml` och manuellt kontrollerade GNOME-TM-träffar. Ett diakritfel rättades: `Aqtobe` → `Aqtöbe`, i enlighet med källans kazakiska ortnamn. Svenska former som Osj och Luxemburg behölls. TM innehöll två varianter för Macau; den redan använda målformen Macau behölls efter manuell bedömning.
 
 Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd (4 927 nycklar); `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Egen kontroll gav 0 avvikelser i nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade enbart ortnamn och namnleder; nya flaggningar dokumenteras i [undantagslistan](hunspell-undantag.md). GNOME-TM-matchningarna granskades manuellt. `msgfmt --check` körs först när alla 4 927 poster granskats. Ingen uppladdning till Damned Lies har gjorts.
+
+
+## Granskad batch 2321–2400
+
+80 ortnamn i Malaysia, Maldiverna, Malta, Marshallöarna, Martinique, Mauretanien, Mauritius, Mayotte och Mexiko granskades mot aktuell POT, källkommentarer, upstream `Locations.xml` och manuellt kontrollerade GNOME-TM-träffar. Fem mexikanska ortnamn fick återställda accenter: `Chichén-Itzá`, `Ciudad Juárez`, `Culiacán`, `Mazatlán` och `Minatitlán`. `Male` behölls enligt svensk ortnamnsrekommendation; namnet med Malé förekommer också.
+
+Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd (4 927 nycklar); `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Egen kontroll gav 0 avvikelser i nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade enbart ortnamn och namnleder; nya flaggningar dokumenteras i [undantagslistan](hunspell-undantag.md). GNOME-TM-matchningarna granskades manuellt. `msgfmt --check` körs först när alla 4 927 poster granskats. Ingen uppladdning till Damned Lies har gjorts.
+
+
+## Granskad batch 2401–2480
+
+80 ortnamn i Mexiko, Mikronesiska federationen, Moldavien, Monaco, Mongoliet, Montenegro, Marocko, Moçambique, Myanmar, Namibia, Nepal och Nederländerna granskades mot aktuell POT och upstream `Locations.xml`. Åtta befintliga namnformer rättades: `Fes` → `Fès`, `Meknes` → `Meknès`, `Tangier` → `Tanger` och `Tetouan` → `Tétouan` följer svensk ortnamnspraxis enligt EU-rådets [Utländska namn på svenska](https://www.consilium.europa.eu/media/37178/utl%C3%A4ndska-namn-p%C3%A5-svenska.pdf); `Nouaseur` → `Nouaceur` och `Ouarzazat` → `Ouarzazate` rättar felstavningar i källans namn; `Rangoon` → `Yangon` använder lokalt och aktuellt namn som upstream-kommentaren anger; `The Hague` → `Haag` använder etablerat svenskt namn. Övriga namn behölls efter manuell kontroll. 77 rader hade exakta TM-träffar; tre saknades i TM.
+
+Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 nycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Strukturell kontroll: 0 avvikelser i PO/POT-nycklar, tomma/fuzzy värden och format. Hunspell-SV `sv_SE` flaggade 62 unika ord, samtliga ortnamn eller namnleder; se [undantagslistan](hunspell-undantag.md). Gitleaks skannade TMX-filen (96,6 MB) utan fynd. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
