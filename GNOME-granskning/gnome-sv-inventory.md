@@ -1,8 +1,8 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-05 00:03 UTC; rapport uppdaterad 2026-12-05 09:45 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-05 00:03 UTC; rapport uppdaterad 2026-12-05 10:15 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
-Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-05.json) — 393 kompletta kataloger samt granskade rättelser i 47 pågående kataloger.
+Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-05.json) — 393 kompletta kataloger samt granskade rättelser i 48 pågående kataloger.
 
 ## GNOME:s översättningsstatus
 
@@ -17,15 +17,15 @@ Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsr
 
 Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 2 komplett(e) katalog(er), varav 0 insändningsbara just nu.
 
-- Kataloger med granskningspost: 523
+- Kataloger med granskningspost: 524
 - Helt klara och inskickade: 162
 - Helt klara utan ändringar: 4
 - Granskade och klara i inskickningskö: 2
 - Insändningsbara ur kön just nu: 0
 - Kataloger blockerade eller arkiverade: 65
-- Kataloger med ändringar i granskningsarkivet: 437
+- Kataloger med ändringar i granskningsarkivet: 438
 - Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: 273
-- Ändrade PO-poster i granskningsarkivet: 38,400
+- Ändrade PO-poster i granskningsarkivet: 38,489
 - Kataloger där lokal radgranskning återstår: 71
 - Strängar totalt: 229,688
 
@@ -591,7 +591,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Dokumentation | Default (71% translated) | [epiphany](https://l10n.gnome.org/vertimus/epiphany/main/help/sv/) | main | 177 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [epiphany](https://l10n.gnome.org/vertimus/epiphany/gnome-51/help/sv/) | gnome-51 | 177 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [evince](https://l10n.gnome.org/vertimus/evince/main/help/sv/) | main | 563 | 0 | 0 | Klar |  | — | Ej granskad |
-| Gränssnitt | Default (99% translated) | [evolution](https://l10n.gnome.org/vertimus/evolution/gnome-51/po/sv/) | gnome-51 | 6388 | 0 | 0 | Klar |  | — | Ej granskad |
+| Gränssnitt | Default (99% translated) | [evolution](https://l10n.gnome.org/vertimus/evolution/gnome-51/po/sv/) | gnome-51 | 6388 | 0 | 0 | Klar |  | 89 | Granskning pågår (2026-12-05): 89 av 6 388 rader har granskats och ändrats; 6 299 återstår. Ingen inskickning: aktiv parallell aktivitet på master-grenen gör uppladdning olämplig, och hela filen är inte radgranskad. [original](evolution/gnome-51/po/evolution.gnome-51.sv.original.po), [granskad](evolution/gnome-51/po/evolution.gnome-51.sv.reviewed.po), [diff](evolution/gnome-51/po/evolution.gnome-51.sv.review.diff), [notering](evolution/gnome-51/po/README.md) |
 | Dokumentation | Default (71% translated) | [evolution](https://l10n.gnome.org/vertimus/evolution/gnome-51/help/sv/) | gnome-51 | 2068 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [file-roller](https://l10n.gnome.org/vertimus/file-roller/master/help/sv/) | master | 182 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [five-or-more](https://l10n.gnome.org/vertimus/five-or-more/main/help/sv/) | main | 143 | 0 | 0 | Klar |  | — | Ej granskad |
