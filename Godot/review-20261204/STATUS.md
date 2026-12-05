@@ -1718,3 +1718,6 @@ Twelve HSplitContainer, HTTPClient, and HTTP status-code strings were translated
 
 ## Class-reference batch 371 — 2026-12-05
 Twelve HTTPRequest, download handling, inverse-kinematics, and Image strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Both long HTTPRequest code-example blocks were preserved byte-for-byte. Current counts: 17,582 translated, 7,111 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes. Hunspell-sv was run; remaining unknowns are technical names and compounds. No triple-identical-letter Swedish prose words found in the batch.
+
+## Class-reference batch 372 — 2026-12-05
+Twelve Image pixel-blending, compression, metrics, and mipmap strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Terminology follows the Godot glossary (`VRAM-komprimering`, `mipmap`). Current counts: 17,594 translated, 7,099 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes. Hunspell-sv was run; remaining unknowns are format names, API terms, code values, and technical compounds. No triple-identical-letter Swedish prose words found in the batch.
