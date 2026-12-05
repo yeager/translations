@@ -7839,7 +7839,7 @@
  #: ../src/calendar/gui/e-comp-editor-page-reminders.c:2024
  msgctxt "cal-reminders"
  msgid "_minutes"
-@@ -10128,72 +10213,84 @@
+@@ -10128,76 +10213,88 @@
  msgid "_Reminder"
  msgstr "_Påminnelse"
  
@@ -7944,6 +7944,48 @@
  #: ../src/calendar/gui/e-comp-editor-page-reminders.c:2475
  msgctxt "cal-reminders"
  msgid "days"
+-msgstr "dag"
++msgstr "dagar"
+ 
+ #. page_reminders->priv->custom_email_entry is initialized on demand
+ #: ../src/calendar/gui/e-comp-editor-page-reminders.c:2512
+@@ -10209,7 +10306,7 @@
+ #: ../src/calendar/gui/e-comp-editor-page-reminders.c:2557
+ msgctxt "cal-reminders"
+ msgid "Custom reminder _sound"
+-msgstr "Anpassat påminnel_seljud"
++msgstr "Eget _påminnelseljud"
+ 
+ #: ../src/calendar/gui/e-comp-editor-page-reminders.c:2568
+ msgid "Select a sound file"
+@@ -10229,11 +10326,11 @@
+ 
+ #: ../src/calendar/gui/e-comp-editor-page-schedule.c:499
+ msgid "_Schedule"
+-msgstr "_Boka"
++msgstr "_Schema"
+ 
+ #: ../src/calendar/gui/e-comp-editor-page-schedule.c:501
+ msgid "Query free / busy information for the attendees"
+-msgstr "Fråga efter ledig-/upptageninformation för deltagarna"
++msgstr "Hämta information om när deltagarna är lediga eller upptagna"
+ 
+ #: ../src/calendar/gui/e-comp-editor-property-parts.c:81
+ msgctxt "ECompEditor"
+@@ -10243,11 +10340,11 @@
+ #: ../src/calendar/gui/e-comp-editor-property-parts.c:348
+ #: ../src/e-util/e-url-entry.c:167
+ msgid "Click here to open the URL"
+-msgstr "Klicka här för att öppna URL:en"
++msgstr "Klicka här för att öppna webbadressen"
+ 
+ #: ../src/calendar/gui/e-comp-editor-property-parts.c:350
+ msgid "Click here to open map"
+-msgstr "Klicka här för att öppna karta"
++msgstr "Klicka här för att öppna kartan"
+ 
+ #: ../src/calendar/gui/e-comp-editor-property-parts.c:417
+ msgctxt "ECompEditor"
 @@ -10289,7 +10386,7 @@
  #: ../src/calendar/gui/e-comp-editor-property-parts.c:1901
  msgctxt "ECompEditor"
@@ -7952,6 +7994,24 @@
 +msgstr "Datum för fä_rdigställande:"
  
  #: ../src/calendar/gui/e-comp-editor-property-parts.c:1917
+ msgctxt "ECompEditor"
+@@ -10319,7 +10416,7 @@
+ #: ../src/calendar/gui/e-comp-editor-property-parts.c:2028
+ msgctxt "ECompEditor"
+ msgid "Undefined"
+-msgstr "Odefinierad"
++msgstr "Ej angiven"
+ 
+ #: ../src/calendar/gui/e-comp-editor-property-parts.c:2029
+ msgctxt "ECompEditor"
+@@ -10344,7 +10441,7 @@
+ #: ../src/calendar/gui/e-comp-editor-property-parts.c:2094
+ msgctxt "ECompEditor"
+ msgid "Percent complete:"
+-msgstr "Procent klar:"
++msgstr "Färdigställandegrad:"
+ 
+ #: ../src/calendar/gui/e-comp-editor-property-parts.c:2175
  msgctxt "ECompEditor"
 @@ -10356,7 +10453,8 @@
  msgid "Show time as _busy"
@@ -7963,17 +8023,80 @@
  #: ../src/calendar/gui/e-comp-editor-property-parts.c:2693
  #: ../src/e-util/e-webdav-browser.c:2605
  msgctxt "ECompEditor"
-@@ -10393,8 +10491,8 @@
+@@ -10365,27 +10463,27 @@
+ 
+ #: ../src/calendar/gui/e-comp-editor-property-parts.c:2854
+ msgid "Esti_mated duration:"
+-msgstr "Berä_knad tidslängd:"
++msgstr "_Uppskattad tidsåtgång:"
+ 
+ #: ../src/calendar/gui/e-comp-editor-task.c:276
+ msgid "Task’s start date is in the past"
+-msgstr "Starttiden för uppgiften har redan inträffat"
++msgstr "Uppgiftens startdatum har redan passerat"
+ 
+ #: ../src/calendar/gui/e-comp-editor-task.c:284
+ msgid "Task’s due date is in the past"
+-msgstr "Sluttiden för uppgiften har redan inträffat"
++msgstr "Uppgiftens förfallodatum har redan passerat"
+ 
+ #: ../src/calendar/gui/e-comp-editor-task.c:546
+ msgid ""
+ "Task cannot be edited, because the selected task list could not be opened"
+ msgstr ""
+-"Uppgiften kan inte redigeras därför att den markerade uppgiftslistan inte "
+-"kan öppnas"
++"Uppgiften kan inte redigeras eftersom den valda uppgiftslistan inte kunde "
++"öppnas"
+ 
+ #: ../src/calendar/gui/e-comp-editor-task.c:548
+ msgid "Task cannot be edited, because the selected task list is read only"
+ msgstr ""
+-"Uppgiften kan inte redigeras därför att den markerade uppgiftslistan är "
++"Uppgiften kan inte redigeras eftersom den valda uppgiftslistan är "
+ "skrivskyddad"
+ 
+ #: ../src/calendar/gui/e-comp-editor-task.c:550
+@@ -10393,24 +10491,24 @@
  "Changes made to the task will not be sent to the attendees, because you are "
  "not the organizer"
  msgstr ""
 -"Ändringar gjorda till uppgiften kommer inte skickas till deltagarna eftersom "
 -"du inte är organisatören"
-+"Ändringar gjorda till uppgiften kommer inte skickas till deltagarna eftersom"
-+" du inte är organisatören"
++"Ändringar i uppgiften skickas inte till deltagarna eftersom du inte är "
++"organisatör"
  
  #: ../src/calendar/gui/e-comp-editor-task.c:618
  msgid "Due date is not a valid date"
+-msgstr "Förfallodatumet är inte ett giltigt datum"
++msgstr "Förfallodatumet är ogiltigt"
+ 
+ #: ../src/calendar/gui/e-comp-editor-task.c:629
+ msgid "Completed date is not a valid date"
+-msgstr "Datumet för genomförande är inte ett giltigt datum"
++msgstr "Slutförandedatumet är ogiltigt"
+ 
+ #: ../src/calendar/gui/e-comp-editor-task.c:640
+ msgid "Completed date cannot be in the future"
+-msgstr "Datum för genomförande kan inte vara i framtiden"
++msgstr "Slutförandedatumet kan inte ligga i framtiden"
+ 
+ #: ../src/calendar/gui/e-comp-editor-task.c:668
+ msgid "Due date cannot be the same as the Start date"
+-msgstr "Förfallodatum kan inte vara detsamma som startdatum"
++msgstr "Förfallodatumet får inte vara samma datum som startdatumet"
+ 
+ #: ../src/calendar/gui/e-comp-editor-task.c:697
+ msgid "Start date is required for recurring tasks"
+@@ -10422,7 +10520,7 @@
+ 
+ #: ../src/calendar/gui/e-comp-editor-task.c:811
+ msgid "Toggles whether to have All Day Task"
+-msgstr "Växlar huruvida heldagsuppgift ska användas"
++msgstr "Anger om uppgiften ska gälla hela dagen"
+ 
+ #: ../src/calendar/gui/e-comp-editor-task.c:1034
+ #, c-format
 @@ -10480,14 +10578,16 @@
  msgid "_Copy"
  msgstr "_Kopiera"
@@ -8069,6 +8192,15 @@
  msgid "_View"
  msgstr "_Visa"
  
+@@ -10615,7 +10716,7 @@
+ 
+ #: ../src/calendar/gui/e-comp-editor.c:2407
+ msgid "Save current changes and close editor"
+-msgstr "Spara aktuella förändringar och stäng redigerare"
++msgstr "Spara aktuella ändringar och stäng redigeraren"
+ 
+ #. strftime format %A = full weekday name, %d = day of month,
+ #. * %B = full month name. Don't use any other specifiers.
 @@ -10630,7 +10731,8 @@
  msgid "%A %d %B"
  msgstr "%A %d %B"

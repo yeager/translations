@@ -1455,6 +1455,15 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Grab Focus (accessibility action) | Ta fokus | Idiomatic action label. |
 | Jump button (accessibility label) | Visa fler evenemang | Describe the action exposed by the button. |
 | reminder before/after start or end | före start/efter start/före slutet/efter slutet | Concise Swedish timing labels for calendar reminders. |
+| Schedule (attendee availability page) | Schema | The Evolution editor tab queries attendees’ free/busy times; *Boka* suggests booking. |
+| free/busy availability | när deltagarna är lediga eller upptagna | Prefer a plain-language description in attendee scheduling tooltips. |
+| task due date | förfallodatum | Use for the date by which the task is due. |
+| task completed date | slutförandedatum | Use this compound in validation messages; the summary timestamp label is *Slutfördes*. |
+| task percent complete | färdigställandegrad | Natural label for the completion percentage property. |
+| estimated task duration | uppskattad tidsåtgång | The task editor’s estimated-duration field. |
+| time zone | tidszon | One compound word in Swedish. |
+| custom reminder sound | eget påminnelseljud | Idiomatic label for a user-selected sound. |
+| reminder interval units after a number | minuter/timmar/dagar | Use plural forms for the repeating reminder interval fields. |
 
 | Duplicate Contact Detected | En dubblettkontakt hittades | Dialogrubrik vid en kontakt med samma namn eller e-postadress. |
 | Conflicting Contact | Kontakt med motstridiga uppgifter | Rubrik för kontaktuppgifterna som orsakar en konflikt i sammanfogningsdialogen. |
