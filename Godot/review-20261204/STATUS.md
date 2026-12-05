@@ -1665,3 +1665,7 @@ Twelve graph connection/list and GraphEdit toolbar strings were translated local
 ## Class-reference batch 357 — 2026-12-05
 
 Twelve GraphEdit navigation and movement-signal strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Key names, action identifiers and embedded code were preserved. Current counts: 17,412 translated, 7,281 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes with initial PO header metadata warnings. Hunspell flags are API/code tokens and markup fragments. No triple-identical-letter Swedish words found in the batch.
+
+## Class-reference batch 358 — 2026-12-05
+
+Twelve GraphEdit selection signals, grid styles, and connection colors were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Current counts: 17,424 translated, 7,269 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes with initial PO header metadata warnings. Hunspell flags are API/code tokens and markup. No triple-identical-letter Swedish words found in the batch.
