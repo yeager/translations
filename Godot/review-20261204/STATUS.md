@@ -2950,3 +2950,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 23,084 translated, 1,611 empty, 2 fuzzy.
 - `msgfmt --check` passes. Isolated-batch `l10n-lint` reports 0 errors; the percent-spacing warning applies to literal code values `[code]50%[/code]` and `[code]200%[/code]`, which were preserved. svlang returned 10/10; no triple-identical Swedish letters found. Hunspell flags are graphics/font terms.
+
+### Batch 601 — 2026-12-05
+- Added 20 reviewed Class Reference translations about text server features, text buffer drawing, and shaping.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,104 translated, 1,591 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are API terminology and technical compounds.
