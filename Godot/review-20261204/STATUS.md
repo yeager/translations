@@ -1880,3 +1880,9 @@ Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspe
 Translated 12 Line2D properties for caps, closure, color, gradients, joints, points, and texture style. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,062 translated, 6,631 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 412 — 2026-12-05
+
+Translated 12 Line2D joint, cap, and texture modes and a Line3D orientation entry. Uploaded the complete PO file and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,074 translated, 6,619 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
