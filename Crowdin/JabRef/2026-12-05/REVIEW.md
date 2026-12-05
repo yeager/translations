@@ -5,13 +5,13 @@ Datum: 2026-12-05 · projekt 294858 · språk `sv-SE`.
 ## Utfört
 
 - Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
-- Skickade tidigare verifierade förslag och ytterligare **229 nya förslag** i manuella och terminologigranskade batchar. Nya batchar omfattar grupper, PDF-import, BibTeX, sökning, inställningar, dataskydd och integritetskontroller.
-- Kontrollerade batcharna med Crowdin Cloud QA, `l10n-lint`, `hunspell -d sv_SE`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. Alla nya förslag verifierades genom API-avläsning.
+- Skickade tidigare verifierade förslag och ytterligare **338 nya förslag** i manuella och terminologigranskade batchar. Nya batchar omfattar grupper, PDF-import, BibTeX, sökning, inställningar, dataskydd och integritetskontroller.
+- Kontrollerade batcharna med Crowdin Cloud QA, `l10n-lint`, `hunspell -d sv_SE`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. Alla nya förslag verifierades genom API-avläsning. Batch 13 innehåller 64 förslag och har 0 l10n-lint-fel/varningar; QA-flaggorna gäller produktnamn, biblioteksterminologi och skiftläge i källan.
 
 ## Aktuell status
 
-- Crowdin har 6 033 källsträngar. API:t visar **2 820 strängar med svenskt förslag** och **3 213 utan förslag**.
-- `l10n-lint` för aktuell export: **2 fel, 19 varningar** över 1 216 enheter. Se `l10n-lint.json` för detaljer om befintliga poster.
+- Crowdin har 6 033 källsträngar. API:t visar **3 036 strängar med svenskt förslag** och **2 997 utan förslag**.
+- `l10n-lint` för aktuell export: **2 fel, 21 varningar** över 1 216 enheter. Se `l10n-lint.json` för detaljer om befintliga poster.
 - Crowdin QA:s notiser i batcharna gäller främst produktnamn och BibTeX-termer; en särskild symbolnotis beror på att svensk plural inte använder källans `(s)`-konstruktion. Platshållare kontrollerades.
 - Granskningen fortsätter; kvarvarande strängar behöver översättas och förslagen kan behöva godkännas av projektets korrekturläsare.
 
