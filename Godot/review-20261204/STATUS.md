@@ -2024,3 +2024,9 @@ Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspe
 Translated 12 process/physics visibility, synchronization mutex, and NativeMenu entries. Preserved the native menu code example. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,350 translated, 6,343 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers/example code; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 436 — 2026-12-05
+
+Translated 12 NativeMenu item, submenu, and callback methods. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,362 translated, 6,331 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
