@@ -3,9 +3,9 @@
 - **Damned Lies:** [gweather-locations, main, svenska](https://l10n.gnome.org/vertimus/gweather-locations/main/locations/sv/)
 - **Senaste POT:** hämtad 2026-12-04; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
-- **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-04 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 1 680/4 927 poster granskade; 3 247 återstår. 62 tidigare källidentiska mål lokaliserades och 73 befintliga svenska texter rättades (135 unika PO-ändringar).
-- **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-04.tsv), [TM-träffar](tm-match-batch-001-080.json).
+- **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-05 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
+- **Radgranskning:** 1 840/4 927 poster granskade; 3 087 återstår. 62 tidigare källidentiska mål lokaliserades och 82 befintliga svenska texter rättades (144 unika PO-ändringar).
+- **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-05.tsv), [TM-träffar](tm-match-batch-001-080.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
 ## Granskad batch 001–080
@@ -172,3 +172,17 @@ Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd (4 927 nyck
 80 ortnamn i Frankrike, Franska Guyana, Franska Polynesien, Gabon, Gambia och Tyskland granskades mot POT-kommentarer, upstream `Locations.xml` och manuellt kontrollerade GNOME-TM-träffar. Ett diakritfel rättades: `Dorfgmund` → `Dorfgmünd`, enligt det bayerska ortnamnet. TM gav felaktiga homografträffar för `Nice` och `Orange` (bland annat ”Processprioritet” och ”Brandgult”); de avvisades eftersom de aktuella strängarna är ortnamn. Övriga former behölls.
 
 Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd (4 927 nycklar); `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Egen kontroll gav 0 avvikelser i nycklar, platshållare, markup, URL:er, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade enbart geografiska egennamn och namnleder; nya flaggningar dokumenteras i [undantagslistan](hunspell-undantag.md). TM granskades manuellt; 80 par lades till GNOME-TM. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
+
+
+## Granskad batch 1681–1760
+
+80 ortnamn i Tyskland och Grekland granskades mot POT-kommentarer, upstream `Locations.xml` och manuellt kontrollerade GNOME-TM-träffar. Ett tydligt stavnings-/diakritfel rättades: `Weissenfels` → `Weißenfels`. TM föreslog den engelska källformen `Athens` för samma homograf, men den svenska exonymen `Aten` behölls. Övriga namnformer behölls efter källkontroll.
+
+Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd (4 927 nycklar); `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Egen kontroll gav 0 avvikelser i nycklar, platshållare, markup, URL:er, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade enbart geografiska egennamn och namnleder; nya flaggningar dokumenteras i [undantagslistan](hunspell-undantag.md). TM granskades manuellt; 80 par lades till GNOME-TM. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
+
+
+## Granskad batch 1761–1840
+
+80 ortnamn i Grekland, Grönland, Grenada, Guadeloupe, Guam, Guatemala, Guernsey, Guinea, Guyana, Haiti, Honduras, Ungern, Island och Indien granskades mot POT-kommentarer, upstream `Locations.xml` och manuellt kontrollerade GNOME-TM-träffar. Åtta befintliga mål korrigerades: `Dundas` → `Uummannaq`, `Godthåb` → `Nuuk` och `Jakobshavn` → `Ilulissat` eftersom upstream-kommentarerna anger de aktuella kalaallisutiska ortnamnen; `Hagåtna` → `Hagåtña`, `Santa Rosa de Copan` → `Santa Rosa de Copán`, `Kecskemet` → `Kecskemét`, `Eidar` → `Eiðar` och `Ytri-Njardvík` → `Ytri-Njarðvík` för att återställa lokal stavning. Övriga namnformer behölls.
+
+Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd (4 927 nycklar); `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 0 varningar. Egen kontroll gav 0 avvikelser i nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade enbart geografiska egennamn och namnleder; nya flaggningar dokumenteras i [undantagslistan](hunspell-undantag.md). TM granskades manuellt; 80 par lades till GNOME-TM och de felaktiga tidigare formerna skrevs över i TM. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Ingen uppladdning till Damned Lies har gjorts.
