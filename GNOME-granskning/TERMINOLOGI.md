@@ -1403,3 +1403,14 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | content type | innehållstyp | Typ av uppladdat innehåll, till exempel foto eller skärmbild. |
 | authorization | behörighet | Åtkomst som användaren ger Postr till Flickr-kontot. |
 | switch user | växla användare | Matchar Postrs befintliga gränssnitt. |
+
+## Evolution — kontaktkort
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| File under / File Under | Sortera som | Kontaktens sorterings-/visningsnamn. I koden är detta `E_CONTACT_FILE_AS`; alternativen ändrar namnordningen, inte arkivering. |
+| Miscellaneous (contact section) | Övriga uppgifter | Rubrik för kontaktuppgifter som inte hör till de övriga avsnitten. |
+| Death (contact date field) | Dödsdatum | Fältet innehåller kontaktens dödsdatum, inte ett allmänt tillstånd. |
+| Quick-Add (contact dialog) | snabbregistrering av kontakt | Dialogen skapar en kontakt med de vanligaste uppgifterna; använd inte *snabbinläggning*. |
+| Edit Full (Quick-Add action) | Redigera hela kontakten | Knapp som öppnar den fullständiga kontaktredigeraren. |
+| Open in map (contact location) | Visa på karta | Verktygstips för att visa kontaktens koordinater i en karttjänst. |

@@ -53,6 +53,6 @@ mp=p/'row-review-progress.json';m=json.loads(mp.read_text());rs=m['reviewed_keys
 new_rows=0
 for i in range(800,880):
  if i in seen: continue
- rs.append({'msgid':po[i].msgid,'msgctxt':po[i].msgctxt or None,'po_index':i,'result':'corrected' if i in fix else 'reviewed-no-change','reviewed_date':'2026-12-05','batch':'batch-11'}); new_rows+=1
-rs.sort(key=lambda x:x['po_index']);m['reviewed_keys']=rs;m['reviewed_count']=len(rs);m['remaining_count']=6388-len(rs);m.setdefault('batches',[]).append({'batch':'batch-11','range':'POT entries 800–879','rows_reviewed':new_rows,'corrected':len(fix),'new_translations':0});mp.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
-print('batch rows',new_rows,'corrections',len(fix),'reviewed total',len(rs),'remaining',m['remaining_count'])
+ rs.append({'msgid':po[i].msgid,'msgctxt':po[i].msgctxt or None,'po_index':i,'result':'corrected' if (po[i].msgstr!=old[i].msgstr or po[i].msgstr_plural!=old[i].msgstr_plural) else 'reviewed-no-change','reviewed_date':'2026-12-05','batch':'batch-11'}); new_rows+=1
+rs.sort(key=lambda x:x['po_index']);m['reviewed_keys']=rs;m['reviewed_count']=len(rs);m['remaining_count']=6388-len(rs);m.setdefault('batches',[]).append({'batch':'batch-11','range':'POT entries 800–879','rows_reviewed':new_rows,'corrected':sum(po[i].msgstr!=old[i].msgstr or po[i].msgstr_plural!=old[i].msgstr_plural for i in range(800,880)),'new_translations':0});mp.write_text(json.dumps(m,ensure_ascii=False,indent=2)+'\n')
+print('batch rows',new_rows,'corrections',sum(po[i].msgstr!=old[i].msgstr or po[i].msgstr_plural!=old[i].msgstr_plural for i in range(800,880)),'reviewed total',len(rs),'remaining',m['remaining_count'])
