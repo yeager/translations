@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 22:18+0000\n"
+"PO-Revision-Date: 2026-12-05 22:20+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -248835,6 +248835,9 @@ msgid ""
 "Each vector is one row in the matrix and the last column is a [code]vec4(0, "
 "0, 0, 1)[/code]."
 msgstr ""
+"Skapar en 4×4-transformationsmatris med fyra vektorer av typen [code]vec3[/"
+"code]. Varje vektor utgör en rad i matrisen och den sista kolumnen är "
+"[code]vec4(0, 0, 0, 1)[/code]."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeTransformConstant.xml
 msgid "A [Transform3D] constant for use within the visual shader graph."
@@ -248862,6 +248865,8 @@ msgid ""
 "Takes a 4×4 transform matrix and decomposes it into four [code]vec3[/code] "
 "values, one from each row of the matrix."
 msgstr ""
+"Tar en 4×4-transformationsmatris och delar upp den i fyra [code]vec3[/code]-"
+"värden, ett från varje matrisrad."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeTransformFunc.xml
 msgid "Computes a [Transform3D] function within the visual shader graph."
@@ -248876,7 +248881,7 @@ msgstr ""
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeTransformFunc.xml
 msgid "The function to be computed."
-msgstr ""
+msgstr "Funktionen som ska beräknas."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeTransformFunc.xml
 msgid "Perform the inverse operation on the [Transform3D] matrix."
@@ -248894,10 +248899,12 @@ msgstr ""
 #: modules/visual_shader/doc_classes/VisualShaderNodeTransformOp.xml
 msgid "Applies [member operator] to two transform (4×4 matrices) inputs."
 msgstr ""
+"Tillämpa [member operator] på två indata i form av transformationer (4×4-"
+"matriser)."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeTransformOp.xml
 msgid "The type of the operation to be performed on the transforms."
-msgstr ""
+msgstr "Vilken typ av operation som ska utföras på transformationerna."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeTransformOp.xml
 msgid "Multiplies transform [code]a[/code] by the transform [code]b[/code]."
@@ -248978,10 +248985,12 @@ msgid ""
 "A multiplication operation on a transform (4×4 matrix) and a vector, with "
 "support for different multiplication operators."
 msgstr ""
+"En multiplikationsoperation mellan en transformation (4×4-matris) och en "
+"vektor, med stöd för olika multiplikationsoperatorer."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeTransformVecMult.xml
 msgid "The multiplication type to be performed."
-msgstr ""
+msgstr "Typen av multiplikation som ska utföras."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeTransformVecMult.xml
 msgid "Multiplies transform [code]a[/code] by the vector [code]b[/code]."
@@ -249091,7 +249100,7 @@ msgstr ""
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeUVFunc.xml
 msgid "A function to be applied to the texture coordinates."
-msgstr ""
+msgstr "En funktion som tillämpas på texturkoordinaterna."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeUVFunc.xml
 msgid ""
@@ -249329,7 +249338,7 @@ msgstr "En visuell shadernod som kan utföra olika funktioner med vektorer."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeVectorFunc.xml
 msgid "The function to be performed."
-msgstr ""
+msgstr "Funktionen som ska utföras."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeVectorFunc.xml
 msgid ""
@@ -249501,7 +249510,7 @@ msgstr ""
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeVectorOp.xml
 msgid "The operator to be used."
-msgstr ""
+msgstr "Operatorn som ska användas."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeVectorOp.xml
 msgid "Adds two vectors."
@@ -249586,6 +249595,8 @@ msgid ""
 "A visual shader node that calculates the position of the pixel in world "
 "space using the depth texture."
 msgstr ""
+"En visuell shadernod som beräknar pixelns position i världsrymden med hjälp "
+"av djuptexturen."
 
 #: modules/visual_shader/doc_classes/VisualShaderNodeWorldPositionFromDepth.xml
 msgid ""
@@ -249593,6 +249604,9 @@ msgid ""
 "in world space. This can be used to obtain world space UVs for projection "
 "mapping like Caustics."
 msgstr ""
+"Noden WorldPositionFromDepth återskapar pixelns position i världsrymden "
+"utifrån djupet. Den kan användas för att hämta UV-koordinater i världsrymden "
+"för projektionsmappning, till exempel kaustik."
 
 #: doc/classes/VoxelGI.xml
 msgid "Real-time global illumination (GI) probe."
@@ -249660,7 +249674,7 @@ msgstr ""
 
 #: doc/classes/VoxelGI.xml
 msgid "Using Voxel global illumination"
-msgstr ""
+msgstr "Använda global illumination med voxeldata"
 
 #: doc/classes/VoxelGI.xml
 msgid ""
@@ -249681,6 +249695,21 @@ msgid ""
 "[code]call_deferred(\"bake\")[/code] instead of calling [method bake] "
 "directly."
 msgstr ""
+"Beräknar effekten från alla [GeometryInstance3D]-objekt markerade med "
+"[constant GeometryInstance3D.GI_MODE_STATIC] och alla [Light3D]-objekt "
+"markerade med [constant Light3D.BAKE_STATIC] eller [constant "
+"Light3D.BAKE_DYNAMIC]. Om [param create_visual_debug] är [code]true[/code] "
+"skapas efter ljusberäkningen en [MultiMesh] med en kub för varje massiv "
+"cell. Kubens färg motsvarar cellens albedo. Detta kan användas för att "
+"visualisera [VoxelGI]-data och felsöka problem.\n"
+"[b]Obs:[/b] [method bake] fungerar både i redigeraren och i exporterade "
+"projekt. Därför passar den för procedurgenererade eller användarskapade "
+"nivåer. I de flesta scener tar beräkningen för en [VoxelGI]-nod 5–20 "
+"sekunder. Du kan snabba upp den genom att minska [member subdiv].\n"
+"[b]Obs:[/b] [GeometryInstance3D]- och [Light3D]-objekt måste vara helt klara "
+"innan [method bake] anropas. Om du skapar dem procedurmässigt och vissa nät "
+"eller ljus saknas i den bakade [VoxelGI] använder du [code]call_deferred"
+"(\"bake\")[/code] i stället för att anropa [method bake] direkt."
 
 #: doc/classes/VoxelGI.xml
 msgid "Calls [method bake] with [code]create_visual_debug[/code] enabled."
@@ -249712,6 +249741,10 @@ msgid ""
 "subdivisions with [member subdiv], the size of each cell will increase and "
 "result in less detailed lighting."
 msgstr ""
+"Storleken på området som [VoxelGI] täcker. Värdet måste vara minst "
+"[code]1.0[/code] på varje axel.\n"
+"[b]Obs:[/b] Om du ökar storleken utan att även öka antalet indelningar med "
+"[member subdiv] blir varje cell större och belysningen mindre detaljerad."
 
 #: doc/classes/VoxelGI.xml
 msgid ""
@@ -249790,6 +249823,10 @@ msgid ""
 "[param data_cells]. The allocated data can be retrieved later using the "
 "various getter methods."
 msgstr ""
+"Initierar den här [VoxelGIData] med de angivna data. [param octree_cells] "
+"måste vara en multipel av 32 och vara dubbelt så stort som [param "
+"data_cells]. De allokerade data kan senare hämtas med de olika "
+"gettermetoderna."
 
 #: doc/classes/VoxelGIData.xml
 msgid ""
@@ -249825,6 +249862,10 @@ msgid ""
 "when a [VoxelGI] node is selected and looking at the [b]Subdivisions[/b] "
 "field in the tooltip."
 msgstr ""
+"Returnerar den bakade oktträdet för [VoxelGIData], uttryckt som antal "
+"indelningar per axel. Värdet visas i redigeraren när du håller pekaren över "
+"knappen [b]Bake VoxelGI[/b] högst upp i 3D-vyporten medan en [VoxelGI]-nod "
+"är markerad. Läs fältet [b]Subdivisions[/b] i verktygstipset."
 
 #: doc/classes/VoxelGIData.xml
 msgid "Returns the baked cell transform for this [VoxelGIData]."
@@ -249933,7 +249974,7 @@ msgstr ""
 
 #: doc/classes/VScrollBar.xml
 msgid "A vertical scrollbar that goes from top (min) to bottom (max)."
-msgstr ""
+msgstr "En lodrät rullningslist som går uppifrån (min) och nedåt (max)."
 
 #: doc/classes/VScrollBar.xml
 msgid ""
@@ -249942,6 +249983,10 @@ msgid ""
 "control and goes from top (min) to bottom (max). Note that this direction is "
 "the opposite of [VSlider]'s."
 msgstr ""
+"En lodrät rullningslist som vanligtvis används för att navigera innehåll som "
+"sträcker sig utanför en kontrolls synliga höjd. Den är en [Range]-baserad "
+"kontroll och går uppifrån (min) och nedåt (max). Observera att riktningen är "
+"motsatt den för [VSlider]."
 
 #: doc/classes/VScrollBar.xml
 msgid ""
@@ -249950,6 +249995,10 @@ msgid ""
 "[b]Note:[/b] To apply vertical padding, modify the top/bottom content "
 "margins of [theme_item ScrollBar.scroll] instead."
 msgstr ""
+"Utfyllnaden mellan vänsterkanten på elementet [theme_item ScrollBar.scroll] "
+"och [theme_item ScrollBar.grabber].\n"
+"[b]Obs:[/b] Ändra i stället innehållsmarginalerna upptill och nedtill på "
+"[theme_item ScrollBar.scroll] om du vill lägga till lodrät utfyllnad."
 
 #: doc/classes/VScrollBar.xml
 msgid ""
