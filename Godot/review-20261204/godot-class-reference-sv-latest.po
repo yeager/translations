@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:13+0200\n"
+"POT-Creation-Date: 2026-12-05 05:15+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -103132,12 +103132,12 @@ msgstr ""
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
 msgid "GLTF Object Model"
-msgstr ""
+msgstr "Objektmodellen för glTF"
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
 msgid "KHR_animation_pointer GLTF extension"
-msgstr ""
+msgstr "Tillägget KHR_animation_pointer för glTF"
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
@@ -103148,6 +103148,11 @@ msgid ""
 "append_path_to_property] for simple cases. Be sure to also call [method "
 "set_types] once (the order does not matter)."
 msgstr ""
+"Lägger till en [NodePath] i [member node_paths]. Klasser som utökar "
+"[GLTFDocumentExtension] kan använda detta för att ange hur en egenskap i "
+"glTF:s objektmodell mappas till en eller flera Godot-egenskaper. Använd "
+"helst [method append_path_to_property] i enkla fall. Glöm inte heller att "
+"anropa [method set_types] en gång. Anropsordningen spelar ingen roll."
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
@@ -103157,6 +103162,10 @@ msgid ""
 "base and appends [param prop_name] to the subpath. Be sure to also call "
 "[method set_types] once (the order does not matter)."
 msgstr ""
+"En högnivåomslutning kring [method append_node_path] som hanterar de "
+"vanligaste fallen. Skapar en ny [NodePath] med [param node_path] som bas och "
+"lägger till [param prop_name] i undersökvägen. Glöm inte heller att anropa "
+"[method set_types] en gång. Anropsordningen spelar ingen roll."
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
@@ -103166,6 +103175,10 @@ msgid ""
 "values, and see [enum GLTFObjectModelType] for how the object model type "
 "maps to accessor types."
 msgstr ""
+"Den accessor-typ för glTF som hör till egenskapens [member "
+"object_model_type]. Se [member GLTFAccessor.accessor_type] för möjliga "
+"värden och [enum GLTFObjectModelType] för hur objektmodelltypen mappas till "
+"accessortyper."
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
@@ -103174,6 +103187,9 @@ msgid ""
 "used during export to determine if a [GLTFObjectModelProperty] can handle "
 "converting a Godot property to a glTF object model property."
 msgstr ""
+"Returnerar [code]true[/code] om [member json_pointers] inte är tom. Vid "
+"export används detta för att avgöra om en [GLTFObjectModelProperty] kan "
+"omvandla en Godot-egenskap till en egenskap i glTF:s objektmodell."
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
@@ -103182,6 +103198,9 @@ msgid ""
 "during import to determine if a [GLTFObjectModelProperty] can handle "
 "converting a glTF object model property to a Godot property."
 msgstr ""
+"Returnerar [code]true[/code] om [member node_paths] inte är tom. Vid import "
+"används detta för att avgöra om en [GLTFObjectModelProperty] kan omvandla en "
+"egenskap i glTF:s objektmodell till en Godot-egenskap."
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
@@ -103191,6 +103210,10 @@ msgid ""
 "almost always known at the same time. This method should be called once. "
 "Calling it again with the same values will have no effect."
 msgstr ""
+"Anger egenskaperna [member variant_type] och [member object_model_type]. Den "
+"här bekvämlighetsmetoden anger båda samtidigt, eftersom de nästan alltid är "
+"kända samtidigt. Metoden ska anropas en gång. Ett nytt anrop med samma "
+"värden har ingen effekt."
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
@@ -103201,6 +103224,11 @@ msgid ""
 "data needs to be transformed in some way. If [code]null[/code], the value "
 "will be copied as-is."
 msgstr ""
+"Om ett värde anges används den här [Expression] för att omvandla "
+"egenskapsvärdet från glTF:s objektmodell till det värde som Godot-egenskapen "
+"förväntar sig. Detta är användbart om glTF:s objektmodell använder ett annat "
+"enhetssystem eller om data behöver omvandlas på något annat sätt. Om värdet "
+"är [code]null[/code] kopieras värdet som det är."
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
@@ -103211,6 +103239,11 @@ msgid ""
 "data needs to be transformed in some way. If [code]null[/code], the value "
 "will be copied as-is."
 msgstr ""
+"Om ett värde anges används den här [Expression] för att omvandla "
+"egenskapsvärdet från Godot-egenskapen till det värde som glTF:s objektmodell "
+"förväntar sig. Detta är användbart om glTF:s objektmodell använder ett annat "
+"enhetssystem eller om data behöver omvandlas på något annat sätt. Om värdet "
+"är [code]null[/code] kopieras värdet som det är."
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
@@ -103220,6 +103253,10 @@ msgid ""
 "but specific cases may require multiple pointers. The items are themselves "
 "arrays which represent the JSON pointer split into its components."
 msgstr ""
+"JSON-pekare för glTF:s objektmodell som identifierar egenskapen. I de flesta "
+"fall finns det bara ett objekt i matrisen, men vissa fall kan kräva flera "
+"pekare. Objekten är själva matriser som representerar JSON-pekaren uppdelad "
+"i dess komponenter."
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
@@ -103233,6 +103270,14 @@ msgid ""
 "example, a [GLTFCamera] or [GLTFLight] used on multiple glTF nodes will be "
 "represented by multiple Godot nodes."
 msgstr ""
+"En matris med [NodePath]-värden som pekar på en eller flera egenskaper i "
+"Godots scenträd. Vid import anges värdet antingen av [GLTFDocument] eller av "
+"en klass som utökar [GLTFDocumentExtension]. I enkla fall använder du "
+"[method append_path_to_property] för att lägga till egenskaper i matrisen.\n"
+"I de flesta fall innehåller [member node_paths] bara ett objekt, men ibland "
+"kan en enda JSON-pekare i glTF mappas till flera Godot-egenskaper. En "
+"[GLTFCamera] eller [GLTFLight] som används på flera glTF-noder representeras "
+"till exempel av flera Godot-noder."
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
