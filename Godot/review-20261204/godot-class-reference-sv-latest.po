@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:11+0200\n"
+"POT-Creation-Date: 2026-12-05 05:13+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -102998,6 +102998,9 @@ msgid ""
 "[GLTFState] that describes the light's properties. If -1, this node is not a "
 "light."
 msgstr ""
+"Om den här glTF-noden är en ljuskälla är detta indexet för den [GLTFLight] i "
+"[GLTFState] som beskriver ljuskällans egenskaper. Om värdet är -1 är noden "
+"inte en ljuskälla."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
@@ -103005,11 +103008,14 @@ msgid ""
 "If this glTF node is a mesh, the index of the [GLTFMesh] in the [GLTFState] "
 "that describes the mesh's properties. If -1, this node is not a mesh."
 msgstr ""
+"Om den här glTF-noden är ett nät är detta indexet för den [GLTFMesh] i "
+"[GLTFState] som beskriver nätets egenskaper. Om värdet är -1 är noden inte "
+"ett nät."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
 msgid "The original name of the node."
-msgstr ""
+msgstr "Nodens ursprungliga namn."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
@@ -103023,17 +103029,17 @@ msgstr ""
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
 msgid "The position of the glTF node relative to its parent."
-msgstr ""
+msgstr "Positionen för glTF-noden i förhållande till dess förälder."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
 msgid "The rotation of the glTF node relative to its parent."
-msgstr ""
+msgstr "Rotationen för glTF-noden i förhållande till dess förälder."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
 msgid "The scale of the glTF node relative to its parent."
-msgstr ""
+msgstr "Skalan för glTF-noden i förhållande till dess förälder."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
@@ -103042,6 +103048,9 @@ msgid ""
 "[GLTFState] that describes the skeleton's properties. If -1, this node does "
 "not have a skeleton."
 msgstr ""
+"Om den här glTF-noden har ett skelett är detta indexet för den "
+"[GLTFSkeleton] i [GLTFState] som beskriver skelettets egenskaper. Om värdet "
+"är -1 har noden inget skelett."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
@@ -103049,6 +103058,9 @@ msgid ""
 "If this glTF node has a skin, the index of the [GLTFSkin] in the [GLTFState] "
 "that describes the skin's properties. If -1, this node does not have a skin."
 msgstr ""
+"Om den här glTF-noden har en skin är detta indexet för den [GLTFSkin] i "
+"[GLTFState] som beskriver skinens egenskaper. Om värdet är -1 har noden "
+"ingen skin."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
@@ -103058,6 +103070,10 @@ msgid ""
 "property in the Godot scene, and is exported to [code]KHR_node_visibility[/"
 "code] when [code]false[/code]."
 msgstr ""
+"Om värdet är [code]true[/code] är GLTF-noden synlig. Om värdet är "
+"[code]false[/code] är den inte synlig. Detta omvandlas till egenskapen "
+"[member Node3D.visible] i Godot-scenen och exporteras som "
+"[code]KHR_node_visibility[/code] när värdet är [code]false[/code]."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
@@ -103066,11 +103082,13 @@ msgid ""
 "usually unused since the position, rotation, and scale properties are "
 "preferred."
 msgstr ""
+"Transformeringen för glTF-noden i förhållande till dess förälder. Egenskapen "
+"används vanligtvis inte eftersom position, rotation och skala föredras."
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
 msgid "Describes how to access a property as defined in the glTF object model."
-msgstr ""
+msgstr "Beskriver hur en egenskap enligt glTF:s objektmodell nås."
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
@@ -103094,6 +103112,22 @@ msgid ""
 "glTF file as defined by the object model, see [enum GLTFObjectModelType] for "
 "possible values."
 msgstr ""
+"GLTFObjectModelProperty definierar en mappning mellan en egenskap i glTF:s "
+"objektmodell och en NodePath i Godots scenträd. Detta kan användas för att "
+"animera egenskaper i en glTF-fil med tillägget [code]KHR_animation_pointer[/"
+"code] eller för att komma åt dem via ett motoroberoende skript, till exempel "
+"en beteendegraf som definieras av tillägget [code]KHR_interactivity[/code].\n"
+"GlTF-egenskapen identifieras med JSON-pekare som lagras i [member "
+"json_pointers]. Godot-egenskapen som den mappas till anges av [member "
+"node_paths]. I de flesta fall innehåller både [member json_pointers] och "
+"[member node_paths] endast ett objekt. I vissa fall kan dock en enda JSON-"
+"pekare i glTF mappas till flera Godot-egenskaper, en enda Godot-egenskap "
+"mappas till flera JSON-pekare i glTF eller relationen vara många-till-"
+"många.\n"
+"[Expression]-objekt kan användas för att definiera omvandlingar mellan data, "
+"till exempel när glTF anger en vinkel i radianer och Godot använder grader. "
+"Egenskapen [member object_model_type] anger datatypen i glTF-filen enligt "
+"objektmodellen. Se [enum GLTFObjectModelType] för möjliga värden."
 
 #: modules/gltf/doc_classes/GLTFObjectModelProperty.xml
 #, bbcode-text
