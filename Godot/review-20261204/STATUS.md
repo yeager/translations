@@ -1532,3 +1532,4 @@ Batch 247: uploaded 40 reviewed iOS privacy manifest strings; full-file download
 Batch 248: uploaded 41 reviewed iOS privacy manifest strings; full-file download verified (15,708 translated, 8,987 empty, 2 fuzzy; 24,695 entries).
 Batch 249: uploaded 39 reviewed iOS privacy and launch screen strings; full-file download verified (15,747 translated, 8,948 empty, 2 fuzzy; 24,695 entries).
 Batch 250: uploaded 24 reviewed Linux/macOS export descriptions; full-file download verified (15,771 translated, 8,924 empty, 2 fuzzy; 24,695 entries).
+Batch 251: uploaded 28 reviewed macOS signing and sandbox strings; full-file download verified (15,799 translated, 8,896 empty, 2 fuzzy; 24,695 entries).
