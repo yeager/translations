@@ -1566,3 +1566,4 @@ Batch 281: uploaded 20 reviewed 3D gizmo colors/shapes and animation settings; c
 Batch 282: uploaded 21 reviewed animation snapping, VU meter, editor navigation, shader reopening and graph color settings; markup preserved; full-file download verified (16,290 translated, 8,405 empty, 2 fuzzy; 24,695 entries).
 Batch 283: uploaded 21 reviewed visual shader graph colors, remote deployment and terminal settings; markup preserved; full-file download verified (16,311 translated, 8,384 empty, 2 fuzzy; 24,695 entries).
 Batch 284: uploaded 19 reviewed remote file-server, Blender/FBX import, quick-open, input, accessibility and dialog settings; markup and literal path lists preserved; full-file download verified (16,330 translated, 8,365 empty, 2 fuzzy; 24,695 entries).
+Batch 285: uploaded 22 reviewed editor display, redraw, save, window, V-Sync and font settings; markup preserved; full-file download verified (16,352 translated, 8,343 empty, 2 fuzzy; 24,695 entries).
