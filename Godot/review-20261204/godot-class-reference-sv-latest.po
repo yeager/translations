@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 01:34+0200\n"
+"POT-Creation-Date: 2026-12-05 01:36+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -74887,6 +74887,8 @@ msgstr "Returnerar om den här importören är aktiv."
 #, bbcode-text
 msgid "Query support. Return [code]false[/code] if import must not continue."
 msgstr ""
+"Kontrollerar om formatet stöds. Returnera [code]false[/code] om importen "
+"inte ska fortsätta."
 
 #: doc/classes/EditorImportPlugin.xml
 #, bbcode-text
@@ -75046,6 +75048,12 @@ msgid ""
 "override this with [code]true[/code] to optimize for concurrency.\n"
 "If not overridden, returns [code]false[/code]."
 msgstr ""
+"Anger om importören kan köras parallellt på flera trådar eller om editorn "
+"bara säkert kan anropa den från huvudtråden, en fil i taget.\n"
+"Om importörens implementation är trådsäker och kan köras parallellt "
+"åsidosätter du metoden med [code]true[/code] för att förbättra "
+"samtidigheten.\n"
+"Om metoden inte åsidosätts returneras [code]false[/code]."
 
 #: doc/classes/EditorImportPlugin.xml
 #, bbcode-text
@@ -75054,6 +75062,9 @@ msgid ""
 "incompatible changes to the format of the imported resources.\n"
 "If not overridden, the format version is [code]0[/code]."
 msgstr ""
+"Hämtar importörens formatversion. Höj versionen när inkompatibla ändringar "
+"görs i formatet för importerade resurser.\n"
+"Om den inte åsidosätts är formatversionen [code]0[/code]."
 
 #: doc/classes/EditorImportPlugin.xml
 #, bbcode-text
@@ -75136,6 +75147,11 @@ msgid ""
 "_get_preset_name] to get the name of the preset.\n"
 "By default, there are no presets."
 msgstr ""
+"Hämtar antalet ursprungliga förinställningar som insticksprogrammet "
+"definierar. Använd [method _get_import_options] för att hämta "
+"förinställningens standardalternativ och [method _get_preset_name] för att "
+"hämta dess namn.\n"
+"Som standard finns inga förinställningar."
 
 #: doc/classes/EditorImportPlugin.xml
 #, bbcode-text
@@ -75206,6 +75222,18 @@ msgid ""
 "This method must be overridden to do the actual importing work. See this "
 "class's description for an example of overriding this method."
 msgstr ""
+"Importerar [param source_file] med de angivna importalternativen [param "
+"options]. Returnerar [constant @GlobalScope.OK] om importen lyckas.\n"
+"Den importerade resursen förväntas sparas som [code]save_path + \".\" + "
+"_get_save_extension()[/code]. Om en annan variant föredras för en "
+"[url=$DOCS_URL/tutorials/export/feature_tags.html]funktionstagg[/url] sparar "
+"du varianten som [code]save_path + \".\" + tag + \".\" + _get_save_extension"
+"()[/code] och lägger till funktionstaggen i [param platform_variants].\n"
+"Om ytterligare resursfiler skapas i resursfilsystemet ([code]res://[/code]) "
+"lägger du till deras fullständiga sökvägar i [param gen_files], så att "
+"editorn vet att de är beroende av [param source_file].\n"
+"Metoden måste åsidosättas för att utföra själva importen. Ett exempel finns "
+"i beskrivningen av den här klassen."
 
 #: doc/classes/EditorImportPlugin.xml
 #, bbcode-text
@@ -75223,6 +75251,16 @@ msgid ""
 "[code].import[/code] file, for example to store a md5 hash of the source "
 "data."
 msgstr ""
+"Funktionen kan bara anropas under återanropet [method _import] och "
+"importerar resurser manuellt därifrån. Det är användbart när den importerade "
+"filen skapar externa resurser som också behöver importeras, till exempel "
+"bilder. Anpassade parametrar för filen ”.import” kan skickas via [param "
+"custom_options]. Om flera importörer kan hantera en fil kan [param "
+"custom_importer] anges för att tvinga fram en viss importör. Funktionen "
+"importerar resursen och returnerar omedelbart en kod för framgång eller fel. "
+"[param generator_parameters] anger valfria metadata som sparas som [code "
+"skip-lint]generator_parameters[/code] i avsnittet [code]remap[/code] i filen "
+"[code].import[/code], till exempel en MD5-hash för källdata."
 
 #: doc/classes/EditorInspector.xml
 #, bbcode-text
@@ -75307,6 +75345,10 @@ msgid ""
 "filter_line_edit], the inspector will filter its properties based on [member "
 "LineEdit.text] whenever [signal LineEdit.text_changed] is emitted."
 msgstr ""
+"Skapar en inspektor med samma konfiguration som editorns inspektordocka. Om "
+"du anger en [LineEdit] i [param filter_line_edit] filtrerar inspektorn "
+"egenskaperna utifrån [member LineEdit.text] varje gång [signal "
+"LineEdit.text_changed] skickas."
 
 #: doc/classes/EditorInspector.xml
 #, bbcode-text
@@ -75316,11 +75358,15 @@ msgid ""
 "[b]Note:[/b] If you want to edit an object in the editor's main inspector, "
 "use the [code]edit_*[/code] methods in [EditorInterface] instead."
 msgstr ""
+"Visar egenskaperna för det angivna [param object] i inspektorn så att de kan "
+"redigeras. Rensa inspektorn genom att anropa metoden med [code]null[/code].\n"
+"[b]Obs:[/b] Om du vill redigera ett objekt i editorns huvudinspektor "
+"använder du i stället metoderna [code]edit_*[/code] i [EditorInterface]."
 
 #: doc/classes/EditorInspector.xml
 #, bbcode-text
 msgid "Expands all foldable sections."
-msgstr ""
+msgstr "Fäller ut alla avsnitt som kan fällas ut."
 
 #: doc/classes/EditorInspector.xml
 #, bbcode-text
@@ -75328,16 +75374,18 @@ msgid ""
 "Expands only the foldable sections that contain a revertable (i.e. non-"
 "default) property."
 msgstr ""
+"Fäller bara ut avsnitt som innehåller en egenskap som kan återställas (det "
+"vill säga en egenskap som inte har standardvärdet)."
 
 #: doc/classes/EditorInspector.xml
 #, bbcode-text
 msgid "Returns the object currently selected in this inspector."
-msgstr ""
+msgstr "Returnerar objektet som för närvarande är valt i inspektorn."
 
 #: doc/classes/EditorInspector.xml
 #, bbcode-text
 msgid "Gets the value currently in the property clipboard."
-msgstr ""
+msgstr "Hämtar värdet som för närvarande finns i egenskapernas urklipp."
 
 #: doc/classes/EditorInspector.xml
 #, bbcode-text
@@ -75350,6 +75398,8 @@ msgid ""
 "Creates a property editor that can be used by plugin UI to edit the "
 "specified property of an [param object]."
 msgstr ""
+"Skapar en egenskapsredigerare som kan användas i ett insticksprograms "
+"gränssnitt för att redigera den angivna egenskapen för ett [param object]."
 
 #: doc/classes/EditorInspector.xml
 #, bbcode-text

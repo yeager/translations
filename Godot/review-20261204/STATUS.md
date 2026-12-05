@@ -1540,3 +1540,4 @@ Batch 255: uploaded 15 reviewed export plugin and Android dependency strings; fu
 Batch 256: uploaded 27 reviewed export option and Apple embedded platform strings; full-file download verified (15,943 translated, 8,752 empty, 2 fuzzy; 24,695 entries).
 Batch 257: uploaded 16 reviewed export preset descriptions; full-file download verified (15,959 translated, 8,736 empty, 2 fuzzy; 24,695 entries).
 Batch 258: uploaded 8 reviewed editor dock and file dialog strings; full-file download verified (15,967 translated, 8,728 empty, 2 fuzzy; 24,695 entries).
+Batch 259: uploaded 13 reviewed resource import and inspector descriptions; full-file download verified (15,980 translated, 8,715 empty, 2 fuzzy; 24,695 entries).
