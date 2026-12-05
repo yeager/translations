@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 02:52+0200\n"
+"POT-Creation-Date: 2026-12-05 02:55+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -84692,6 +84692,11 @@ msgid ""
 "[b]Note:[/b] If the provided font is variable, a weight of 700 (bold) will "
 "be used."
 msgstr ""
+"Teckensnittet för fet text i redigerarens gränssnitt. Det måste vara en "
+"resurs av typen [Font], till exempel en teckensnittsfil av typen [code].ttf[/"
+"code] eller [code].otf[/code].\n"
+"[b]Obs:[/b] Om det angivna teckensnittet är variabelt används vikten 700 "
+"(fet)."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84708,6 +84713,18 @@ msgid ""
 "and [code]tnum[/code] enabled and [code]calt[/code] disabled by default. "
 "Supported features can be found at its website."
 msgstr ""
+"Lista över anpassade OpenType-funktioner som ska användas om det "
+"konfigurerade huvudteckensnittet stöder dem. Kontrollera först vilka "
+"OpenType-funktioner teckensnittet stöder.\n"
+"Strängen ska följa OpenType-specifikationen, till exempel "
+"[code]ss01,tnum,calt=false[/code]. I Microsofts dokumentation finns en lista "
+"över [url=https://learn.microsoft.com/en-us/typography/opentype/spec/"
+"featurelist]alla registrerade funktioner[/url].\n"
+"[b]Obs:[/b] Redigerarens standardteckensnitt ([url=https://rsms.me/"
+"inter]Inter[/url]) har anpassade OpenType-funktioner i teckensnittsfilen. "
+"[code]ss04[/code] och [code]tnum[/code] är aktiverade och [code]calt[/code] "
+"är inaktiverad som standard. På teckensnittets webbplats finns information "
+"om funktioner som stöds."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84730,7 +84747,7 @@ msgstr ""
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
 msgid "Overrides the tablet driver used by the editor."
-msgstr ""
+msgstr "Åsidosätter drivrutinen för surfplattan som redigeraren använder."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84742,6 +84759,12 @@ msgid ""
 "[url=https://contributing.godotengine.org/en/latest/development/"
 "translations.html]contribute to editor translations on Weblate![/url]"
 msgstr ""
+"Språket för redigerarens gränssnitt. Med värdet [b]Auto[/b] avgörs språket "
+"automatiskt utifrån systemets språkvariant. Se även [method "
+"EditorInterface.get_editor_language].\n"
+"Översättningarna tillhandahålls av gemenskapen. Om du hittar ett fel kan du "
+"[url=https://contributing.godotengine.org/en/latest/development/"
+"translations.html]bidra till redigeraröversättningarna på Weblate![/url]"
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84753,11 +84776,18 @@ msgid ""
 "in the Inspector dock, use [member interface/inspector/"
 "default_property_name_style] instead."
 msgstr ""
+"Om [code]true[/code] lokaliseras inställningsnamn i redigeraren när det är "
+"möjligt.\n"
+"[b]Obs:[/b] Inställningen påverkar de flesta [EditorInspector]-objekt i "
+"redigerarens gränssnitt, främst projektinställningarna och "
+"redigerarinställningarna. Om du vill styra namnen som visas i "
+"inspektordockan använder du i stället [member interface/inspector/"
+"default_property_name_style]."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
 msgid "Editor UI default layout direction."
-msgstr ""
+msgstr "Standardriktningen för redigerarens gränssnittslayout."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84765,6 +84795,9 @@ msgid ""
 "During a drag-and-drop, this is how long to wait over a UI element before it "
 "triggers a reaction (e.g. a section unfolds to show nested items)."
 msgstr ""
+"Tiden som en drag-och-släpp-åtgärd måste vila över ett gränssnittselement "
+"innan det reagerar. Till exempel kan ett avsnitt fällas ut och visa "
+"underordnade objekt."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84779,6 +84812,15 @@ msgid ""
 "update_continuously] is [code]true[/code], as enabling that setting disables "
 "low-processor mode."
 msgstr ""
+"Vilotiden mellan bildrutorna i redigeraren, i mikrosekunder. Högre värden "
+"minskar processor- och grafikprocessoranvändningen och kan förbättra "
+"batteritiden på bärbara datorer. Redigeraren blir dock mindre responsiv. "
+"Standardvärdet ger så jämn visning som möjligt på skärmar med upp till 144 "
+"Hz. Se även [member interface/editor/timers/"
+"unfocused_low_processor_mode_sleep_usec].\n"
+"[b]Obs:[/b] Inställningen ignoreras om [member interface/editor/display/"
+"update_continuously] är [code]true[/code], eftersom det inaktiverar läget "
+"för låg processoranvändning."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84795,6 +84837,17 @@ msgid ""
 "update_continuously] is [code]true[/code], as enabling that setting disables "
 "low-processor mode."
 msgstr ""
+"Vilotiden mellan bildrutorna när redigerarens fönster inte är i fokus och "
+"läget för låg processoranvändning är aktiverat, i mikrosekunder. Högre "
+"värden minskar processor- och grafikprocessoranvändningen och kan förbättra "
+"batteritiden på bärbara datorer. De kan också förbättra prestandan i det "
+"körande projektet om redigeraren måste rita om kontinuerligt. Redigeraren "
+"blir dock mindre responsiv. Standardvärdet begränsar redigeraren till 10 "
+"bilder per sekund när fönstret inte är i fokus. Se även [member interface/"
+"editor/timers/low_processor_mode_sleep_usec].\n"
+"[b]Obs:[/b] Inställningen ignoreras om [member interface/editor/display/"
+"update_continuously] är [code]true[/code], eftersom det inaktiverar läget "
+"för låg processoranvändning."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84808,6 +84861,14 @@ msgid ""
 "already has modified properties (e.g., from version control). Duplicated "
 "scenes are not considered foreign, so this setting will not affect them."
 msgstr ""
+"Om [code]true[/code] fälls egenskapsgrupper i inspektorn automatiskt ut när "
+"de innehåller ändrade värden och en scen öppnas för första gången. Det "
+"gäller bara scener utan sparade inställningar för utfällning och bara "
+"grupper med egenskaper som ändrats från sina standardvärden.\n"
+"[b]Obs:[/b] Inställningen fungerar bara i vissa fall: när en scen från ett "
+"annat projekt öppnas eller när en ny scen redan har ändrade egenskaper, till "
+"exempel från versionshanteringen. Duplicerade scener räknas inte som externa "
+"och påverkas därför inte."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84815,6 +84876,8 @@ msgid ""
 "If [code]true[/code], show the intensity slider in the [ColorPicker]s opened "
 "in the editor."
 msgstr ""
+"Om [code]true[/code] visas reglaget för färgintensitet i [ColorPicker]-"
+"dialogrutor som öppnas i redigeraren."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84822,6 +84885,8 @@ msgid ""
 "The default color picker mode to use when opening [ColorPicker]s in the "
 "editor. This mode can be temporarily adjusted on the color picker itself."
 msgstr ""
+"Standardläget för färgväljare som öppnas i redigeraren. Läget kan "
+"tillfälligt ändras direkt i färgväljaren."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84829,6 +84894,8 @@ msgid ""
 "The default color picker shape to use when opening [ColorPicker]s in the "
 "editor. This shape can be temporarily adjusted on the color picker itself."
 msgstr ""
+"Standardformen för färgväljare som öppnas i redigeraren. Formen kan "
+"tillfälligt ändras direkt i färgväljaren."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84836,6 +84903,8 @@ msgid ""
 "The floating-point precision to use for properties that don't define an "
 "explicit precision step. Lower values allow entering more precise values."
 msgstr ""
+"Flyttalsprecisionen för egenskaper som inte anger ett eget precisionssteg. "
+"Lägre värden gör det möjligt att ange mer precisa värden."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84851,6 +84920,16 @@ msgid ""
 "Editor Settings, use [member interface/editor/localization/"
 "localize_settings] instead."
 msgstr ""
+"Standardformatet för egenskapsnamn i inspektordockan. Du kan tillfälligt "
+"ändra formatet i dockans meny.\n"
+"- [b]Raw:[/b] Visar egenskaper i [code]snake_case[/code].\n"
+"- [b]Capitalized:[/b] Visar egenskapsnamn med stor begynnelsebokstav.\n"
+"- [b]Localized:[/b] Visar det lokaliserade namnet på det aktuella "
+"redigerarspråket, om det finns en översättning för egenskapen. Annars "
+"används [b]Capitalized[/b].\n"
+"[b]Obs:[/b] Använd [member interface/editor/localization/localize_settings] "
+"om du vill visa översatta inställningsnamn i projektinställningarna och "
+"redigerarinställningarna."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84861,6 +84940,11 @@ msgid ""
 "[b]Containers & Resources[/b] this parameter will have no effect since those "
 "editors will already be colored."
 msgstr ""
+"Om [code]true[/code] läggs en marginal runt redigerare för arrayer, "
+"ordlistor och resurser som inte redan har färg.\n"
+"[b]Obs:[/b] Om [member interface/inspector/nested_color_mode] är inställt på "
+"[b]Containers & Resources[/b] har parametern ingen effekt, eftersom dessa "
+"redigerare redan har färg."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84868,6 +84952,8 @@ msgid ""
 "If [code]true[/code], forces all property groups to be expanded in the "
 "Inspector dock and prevents collapsing them."
 msgstr ""
+"Om [code]true[/code] tvingas alla egenskapsgrupper att vara utfällda i "
+"inspektordockan och det går inte att fälla ihop dem."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84875,6 +84961,8 @@ msgid ""
 "Base speed for increasing/decreasing float values by dragging them in the "
 "inspector."
 msgstr ""
+"Grundhastigheten för att öka eller minska flyttalsvärden genom att dra dem i "
+"inspektorn."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84884,6 +84972,10 @@ msgid ""
 "compact, but it can be harder to view and edit large values without "
 "expanding the inspector horizontally."
 msgstr ""
+"Om [code]true[/code] visas egenskaper av typen [Vector2] och [Vector2i] på "
+"en rad i inspektorn i stället för två. Det tar mindre plats, men stora "
+"värden kan vara svårare att visa och redigera om inspektorn inte görs "
+"bredare."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84894,6 +84986,10 @@ msgid ""
 "it can be harder to view and edit large values without expanding the "
 "inspector horizontally."
 msgstr ""
+"Om [code]true[/code] visas egenskaper av typerna [Vector3], [Vector3i], "
+"[Vector4], [Vector4i], [Rect2], [Rect2i], [Plane] och [Quaternion] på en rad "
+"i inspektorn i stället för flera. Det tar mindre plats, men stora värden kan "
+"vara svårare att visa och redigera om inspektorn inte görs bredare."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
@@ -84901,6 +84997,8 @@ msgid ""
 "Base speed for increasing/decreasing integer values by dragging them in the "
 "inspector."
 msgstr ""
+"Grundhastigheten för att öka eller minska heltalsvärden genom att dra dem i "
+"inspektorn."
 
 #: doc/classes/EditorSettings.xml
 #, bbcode-text
