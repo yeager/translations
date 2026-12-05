@@ -1790,3 +1790,6 @@ Twelve ItemList selection, auto-translation, language, indexing, clipping, and s
 
 ## Class-reference batch 395 — 2026-12-05
 Twelve ItemList wrapping, mouse signal, selection, and scroll-indicator strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Existing `rullningsindikator` terminology was used consistently. Current counts: 17,870 translated, 6,823 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes; Hunspell-sv reports only code tokens. No triple-identical-letter Swedish prose words found in the batch.
+
+## Class-reference batch 396 — 2026-12-05
+Twelve ItemList text colors, horizontal scrollbar margins, scroll hints, and focus/hover sounds were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Existing scroll-indicator terminology was retained. Current counts: 17,882 translated, 6,811 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes; Hunspell-sv reports only API/markup tokens. No triple-identical-letter Swedish prose words found in the batch.
