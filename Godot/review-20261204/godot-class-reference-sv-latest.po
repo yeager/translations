@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 04:25+0200\n"
+"POT-Creation-Date: 2026-12-05 04:28+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -98394,11 +98394,13 @@ msgid ""
 "The library is initialized at the same time as the engine's editor classes. "
 "Only happens when loading the GDExtension in the editor."
 msgstr ""
+"Biblioteket initieras samtidigt som motorns redigerarklasser. Det sker "
+"endast när GDExtension läses in i redigeraren."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
 msgid "Provides access to GDExtension functionality."
-msgstr ""
+msgstr "Ger åtkomst till GDExtensions funktioner."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
@@ -98408,6 +98410,10 @@ msgid ""
 "[b]Note:[/b] Do not worry about GDExtension unless you know what you are "
 "doing."
 msgstr ""
+"GDExtensionManager läser in, initierar och håller reda på alla tillgängliga "
+"[GDExtension]-bibliotek i projektet.\n"
+"[b]Obs:[/b] Du behöver inte bekymra dig om GDExtension om du inte vet vad du "
+"gör."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
@@ -98415,11 +98421,13 @@ msgid ""
 "Returns the [GDExtension] at the given file [param path], or [code]null[/"
 "code] if it has not been loaded or does not exist."
 msgstr ""
+"Returnerar [GDExtension] vid den angivna sökvägen [param path], eller "
+"[code]null[/code] om den inte har lästs in eller inte finns."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
 msgid "Returns the file paths of all currently loaded extensions."
-msgstr ""
+msgstr "Returnerar sökvägarna till alla tillägg som har lästs in."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
@@ -98428,6 +98436,8 @@ msgid ""
 "has already been loaded successfully. See also [method "
 "get_loaded_extensions]."
 msgstr ""
+"Returnerar [code]true[/code] om tillägget vid den angivna sökvägen [param "
+"path] redan har lästs in. Se även [method get_loaded_extensions]."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
@@ -98435,6 +98445,9 @@ msgid ""
 "Loads an extension by absolute file path. The [param path] needs to point to "
 "a valid [GDExtension]. Returns [constant LOAD_STATUS_OK] if successful."
 msgstr ""
+"Läser in ett tillägg från en absolut sökväg. [param path] måste peka på en "
+"giltig [GDExtension]. Returnerar [constant LOAD_STATUS_OK] om åtgärden "
+"lyckas."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
@@ -98444,6 +98457,10 @@ msgid ""
 "[code]\"libgodot://\"[/code]. Returns [constant LOAD_STATUS_OK] if "
 "successful."
 msgstr ""
+"Läser in tillägget som redan finns i adressutrymmet med den angivna sökvägen "
+"och initieringsfunktionen. [param path] måste vara unik och börja med "
+"[code]\"libgodot://\"[/code]. Returnerar [constant LOAD_STATUS_OK] om "
+"åtgärden lyckas."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
@@ -98454,6 +98471,11 @@ msgid ""
 "[b]Note:[/b] You can only reload extensions in the editor. In release "
 "builds, this method always fails and returns [constant LOAD_STATUS_FAILED]."
 msgstr ""
+"Läser in tillägget på den angivna sökvägen igen. [param path] måste peka på "
+"en giltig [GDExtension], annars kan metoden returnera [constant "
+"LOAD_STATUS_NOT_LOADED] eller [constant LOAD_STATUS_FAILED].\n"
+"[b]Obs:[/b] Tillägg kan bara läsas in igen i redigeraren. I release-byggen "
+"misslyckas metoden alltid och returnerar [constant LOAD_STATUS_FAILED]."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
@@ -98462,6 +98484,9 @@ msgid ""
 "already loaded [GDExtension], otherwise this method returns [constant "
 "LOAD_STATUS_NOT_LOADED]."
 msgstr ""
+"Läser ur ett tillägg från dess sökväg. [param path] måste peka på en redan "
+"inläst [GDExtension]. Annars returnerar metoden [constant "
+"LOAD_STATUS_NOT_LOADED]."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
@@ -98469,6 +98494,8 @@ msgid ""
 "Emitted after the editor has finished loading a new extension.\n"
 "[b]Note:[/b] This signal is only emitted in editor builds."
 msgstr ""
+"Sänds när redigeraren har läst in ett nytt tillägg.\n"
+"[b]Obs:[/b] Signalen sänds endast i redigerarbyggen."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
@@ -98476,16 +98503,18 @@ msgid ""
 "Emitted before the editor starts unloading an extension.\n"
 "[b]Note:[/b] This signal is only emitted in editor builds."
 msgstr ""
+"Sänds innan redigeraren börjar läsa ur ett tillägg.\n"
+"[b]Obs:[/b] Signalen sänds endast i redigerarbyggen."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
 msgid "Emitted after the editor has finished reloading one or more extensions."
-msgstr ""
+msgstr "Sänds när redigeraren har läst in ett eller flera tillägg igen."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
 msgid "The extension has loaded successfully."
-msgstr ""
+msgstr "Tillägget har lästs in."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
@@ -98493,21 +98522,23 @@ msgid ""
 "The extension has failed to load, possibly because it does not exist or has "
 "missing dependencies."
 msgstr ""
+"Det gick inte att läsa in tillägget. Det kanske inte finns eller saknar "
+"beroenden."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
 msgid "The extension has already been loaded."
-msgstr ""
+msgstr "Tillägget har redan lästs in."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
 msgid "The extension has not been loaded."
-msgstr ""
+msgstr "Tillägget har inte lästs in."
 
 #: doc/classes/GDExtensionManager.xml
 #, bbcode-text
 msgid "The extension requires the application to restart to fully load."
-msgstr ""
+msgstr "Programmet måste startas om för att tillägget ska läsas in helt."
 
 #: modules/gdscript/doc_classes/GDScript.xml
 #, bbcode-text
@@ -98526,6 +98557,13 @@ msgid ""
 "If you are looking for GDScript's built-in functions, see [@GDScript] "
 "instead."
 msgstr ""
+"Ett skript skrivet i programmeringsspråket GDScript och sparat med "
+"filändelsen [code].gd[/code]. Skriptet utökar funktionerna hos alla objekt "
+"som instansierar det.\n"
+"Anropa [method new] för att skapa en ny instans av skriptet. [method "
+"Object.set_script] utökar ett befintligt objekt om objektets klass matchar "
+"någon av skriptets basklasser.\n"
+"Se [@GDScript] om du letar efter GDScripts inbyggda funktioner."
 
 #: modules/gdscript/doc_classes/GDScript.xml
 #, bbcode-text
@@ -98542,6 +98580,12 @@ msgid ""
 "print(instance.get_script() == MyClass) # Prints true\n"
 "[/codeblock]"
 msgstr ""
+"Returnerar en ny instans av skriptet.\n"
+"[codeblock]\n"
+"var MyClass = load(\"myclass.gd\")\n"
+"var instance = MyClass.new()\n"
+"print(instance.get_script() == MyClass) # Prints true\n"
+"[/codeblock]"
 
 #: modules/gdscript/doc_classes/GDScriptLanguageProtocol.xml
 #, bbcode-text
