@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 22:04+0000\n"
+"PO-Revision-Date: 2026-12-05 22:06+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -243923,6 +243923,8 @@ msgid ""
 "The [Viewport] will inherit the repeat mode from its parent [CanvasItem] or "
 "[Viewport]."
 msgstr ""
+"[Viewport] ärver upprepningsläget från sin överordnade [CanvasItem] eller "
+"[Viewport]."
 
 #: doc/classes/Viewport.xml
 msgid "Represents the size of the [enum DefaultCanvasItemTextureRepeat] enum."
@@ -243932,25 +243934,31 @@ msgstr ""
 
 #: doc/classes/Viewport.xml
 msgid "The signed distance field only covers the viewport's own rectangle."
-msgstr ""
+msgstr "Det signerade avståndsfältet täcker bara vyportens egen rektangel."
 
 #: doc/classes/Viewport.xml
 msgid ""
 "The signed distance field is expanded to cover 20% of the viewport's size "
 "around the borders."
 msgstr ""
+"Det signerade avståndsfältet utökas med 20 % av vyportens storlek runt "
+"kanterna."
 
 #: doc/classes/Viewport.xml
 msgid ""
 "The signed distance field is expanded to cover 50% of the viewport's size "
 "around the borders."
 msgstr ""
+"Det signerade avståndsfältet utökas med 50 % av vyportens storlek runt "
+"kanterna."
 
 #: doc/classes/Viewport.xml
 msgid ""
 "The signed distance field is expanded to cover 100% (double) of the "
 "viewport's size around the borders."
 msgstr ""
+"Det signerade avståndsfältet utökas med 100 % av vyportens storlek runt "
+"kanterna, alltså till dubbel storlek."
 
 #: doc/classes/Viewport.xml
 msgid "Represents the size of the [enum SDFOversize] enum."
@@ -243958,19 +243966,21 @@ msgstr "Representerar storleken på uppräkningsmängden [enum SDFOversize]."
 
 #: doc/classes/Viewport.xml
 msgid "The signed distance field is rendered at full resolution."
-msgstr ""
+msgstr "Det signerade avståndsfältet renderas med full upplösning."
 
 #: doc/classes/Viewport.xml
 msgid ""
 "The signed distance field is rendered at half the resolution of this "
 "viewport."
-msgstr ""
+msgstr "Det signerade avståndsfältet renderas med halva vyportens upplösning."
 
 #: doc/classes/Viewport.xml
 msgid ""
 "The signed distance field is rendered at a quarter the resolution of this "
 "viewport."
 msgstr ""
+"Det signerade avståndsfältet renderas med en fjärdedel av vyportens "
+"upplösning."
 
 #: doc/classes/Viewport.xml
 msgid "Represents the size of the [enum SDFScale] enum."
@@ -243978,18 +243988,22 @@ msgstr "Representerar storleken på uppräkningsmängden [enum SDFScale]."
 
 #: doc/classes/Viewport.xml
 msgid "Variable Rate Shading is disabled."
-msgstr ""
+msgstr "Variabel skuggningsfrekvens (VRS) är inaktiverad."
 
 #: doc/classes/Viewport.xml
 msgid ""
 "Variable Rate Shading uses a texture. Note, for stereoscopic use a texture "
 "atlas with a texture for each view."
 msgstr ""
+"Variabel skuggningsfrekvens (VRS) använder en textur. För stereoskopi ska "
+"texturen vara en atlas med en textur för varje vy."
 
 #: doc/classes/Viewport.xml
 msgid ""
 "Variable Rate Shading's texture is supplied by the primary [XRInterface]."
 msgstr ""
+"Texturen för variabel skuggningsfrekvens (VRS) tillhandahålls av den primära "
+"[XRInterface]."
 
 #: doc/classes/Viewport.xml
 msgid "Represents the size of the [enum VRSMode] enum."
@@ -244001,7 +244015,7 @@ msgstr "Representerar storleken på uppräkningsmängden [enum VRSUpdateMode]."
 
 #: doc/classes/ViewportTexture.xml
 msgid "Provides the content of a [Viewport] as a dynamic texture."
-msgstr ""
+msgstr "Tillhandahåller innehållet i en [Viewport] som en dynamisk textur."
 
 #: doc/classes/ViewportTexture.xml
 msgid ""
@@ -244028,6 +244042,27 @@ msgid ""
 "the result to [method ImageTexture.create_from_image]. This conversion is a "
 "slow operation, so it should not be performed every frame."
 msgstr ""
+"En [ViewportTexture] tillhandahåller innehållet i en [Viewport] som en "
+"dynamisk [Texture2D]. Den kan kombinera rendering från [Control]-, [Node2D]- "
+"och [Node3D]-noder. Du kan till exempel visa en 3D-scen i en [TextureRect] "
+"eller ett 2D-överlägg i en [Sprite3D].\n"
+"Hämta en [ViewportTexture] i kod genom att anropa [method "
+"Viewport.get_texture] på målvyporten.\n"
+"[b]Obs:[/b] En [ViewportTexture] är alltid lokal för sin scen (se [member "
+"Resource.resource_local_to_scene]). Om scenens rot inte är klar kan "
+"felaktiga data returneras (se signalen [signal Node.ready]).\n"
+"[b]Obs:[/b] Det kan uppstå märkbara hack när scener med en högupplöst "
+"[ViewportTexture] instansieras.\n"
+"[b]Obs:[/b] Om [member Viewport.use_hdr_2d] är [code]true[/code] på en "
+"[Viewport] är den returnerade texturen en HDR-bild med linjär kodning. Den "
+"kan se mörkare ut än vanligt om den visas direkt på skärmen. Konvertera till "
+"icke-linjär sRGB-kodning med [method Image.linear_to_srgb].\n"
+"[b]Obs:[/b] Vissa noder, till exempel [Decal], [Light3D] och [PointLight2D], "
+"stöder inte [ViewportTexture] direkt. Om de ska använda texturdata från en "
+"[ViewportTexture] måste du skapa en [ImageTexture] genom att anropa [method "
+"Texture2D.get_image] på [ViewportTexture] och skicka resultatet till [method "
+"ImageTexture.create_from_image]. Konverteringen är långsam och bör inte "
+"göras varje bildruta."
 
 #: doc/classes/ViewportTexture.xml
 msgid ""
@@ -244038,10 +244073,17 @@ msgid ""
 "target viewport or one of its ancestors is renamed or moved. At runtime, "
 "this path may not automatically update if the scene root cannot be found."
 msgstr ""
+"Sökvägen till [Viewport]-noden som ska visas. Den är relativ till den lokala "
+"scenroten (se [method Resource.get_local_scene]), [b]inte[/b] till noderna "
+"som använder texturen.\n"
+"[b]Obs:[/b] I redigeraren uppdateras sökvägen automatiskt när målvyporten "
+"eller någon av dess överordnade noder byter namn eller flyttas. Under "
+"körning uppdateras sökvägen eventuellt inte automatiskt om scenroten inte "
+"kan hittas."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "A virtual joystick control for touchscreen devices."
-msgstr ""
+msgstr "En virtuell styrspakskontroll för pekskärmsenheter."
 
 #: doc/classes/VirtualJoystick.xml
 msgid ""
@@ -244053,22 +244095,28 @@ msgid ""
 "which are triggered when the joystick is moved in the corresponding "
 "directions."
 msgstr ""
+"En anpassningsbar styrspakskontroll på skärmen för pekskärmsenheter. "
+"Användaren anger riktning genom att dra en virtuell styrspak inom ett "
+"definierat cirkulärt område.\n"
+"Kontrollen kan simulera riktningsåtgärder (se [member action_up], [member "
+"action_down], [member action_left] och [member action_right]). Åtgärderna "
+"aktiveras när styrspaken förs i motsvarande riktning."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "The action to trigger when the joystick is moved down."
-msgstr ""
+msgstr "Åtgärden som aktiveras när styrspaken förs nedåt."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "The action to trigger when the joystick is moved left."
-msgstr ""
+msgstr "Åtgärden som aktiveras när styrspaken förs åt vänster."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "The action to trigger when the joystick is moved right."
-msgstr ""
+msgstr "Åtgärden som aktiveras när styrspaken förs åt höger."
 
 #: doc/classes/VirtualJoystick.xml
 msgid "The action to trigger when the joystick is moved up."
-msgstr ""
+msgstr "Åtgärden som aktiveras när styrspaken förs uppåt."
 
 #: doc/classes/VirtualJoystick.xml
 msgid ""
