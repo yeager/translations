@@ -1739,3 +1739,6 @@ Twelve OpenGL integer, ASTC, mipmap interpolation, alpha, and luminance strings 
 
 ## Class-reference batch 378 — 2026-12-05
 Twelve image-channel, sRGB, ASTC quality, and texture-loading strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. ASTC block sizes and channel identifiers were retained. Current counts: 17,666 translated, 7,027 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes. Hunspell-sv was run; remaining unknowns are format terms and API identifiers. No triple-identical-letter Swedish prose words found in the batch.
+
+## Class-reference batch 379 — 2026-12-05
+Twelve color-map, image-texture, layered-texture, ImmediateMesh, and ImporterMesh strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. All code blocks were preserved byte-for-byte. Godot mesh terminology (`nät`, `hörnpunkt`) was followed. Current counts: 17,678 translated, 7,015 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes. Hunspell-sv was run; remaining unknowns are API/code identifiers and compounds. No triple-identical-letter Swedish prose words found in the batch.
