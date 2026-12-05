@@ -2890,3 +2890,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 22,884 translated, 1,811 empty, 2 fuzzy.
 - `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup and code samples verified; no triple-identical Swedish letters found. svlang returned 8.8/10 with noise from embedded code and examples; Hunspell signals are API identifiers and code.
+
+### Batch 591 — 2026-12-05
+- Added 20 reviewed Class Reference translations about TextEdit line counts, caret visibility, gutters, selections, and edit operations.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,904 translated, 1,791 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are mostly API names and literal code values.
