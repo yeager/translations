@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 01:31+0200\n"
+"POT-Creation-Date: 2026-12-05 01:33+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -74097,6 +74097,10 @@ msgid ""
 "corresponding export modes: [code]\"strip\"[/code], [code]\"keep\"[/code], "
 "or [code]\"remove\"[/code]. See also [method get_file_export_mode]."
 msgstr ""
+"Returnerar en ordbok med filer som valts på exportdialogens flik Resurser. "
+"Ordbokens nycklar är filsökvägar och värdena motsvarande exportlägen: "
+"[code]\"strip\"[/code], [code]\"keep\"[/code] eller [code]\"remove\"[/code]. "
+"Se även [method get_file_export_mode]."
 
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
@@ -74126,12 +74130,12 @@ msgstr ""
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
 msgid "Returns file filters to exclude during PCK encryption."
-msgstr ""
+msgstr "Returnerar filfilter som undantas vid PCK-kryptering."
 
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
 msgid "Returns file filters to include during PCK encryption."
-msgstr ""
+msgstr "Returnerar filfilter som inkluderas vid PCK-kryptering."
 
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
@@ -74140,11 +74144,15 @@ msgid ""
 "export preset and not the value of the [code]GODOT_SCRIPT_ENCRYPTION_KEY[/"
 "code] environment variable. See also [method resolve_encryption_key]."
 msgstr ""
+"Returnerar PCK-krypteringsnyckeln. Returnerar bara värdet i "
+"exportförinställningen, inte värdet i miljövariabeln "
+"[code]GODOT_SCRIPT_ENCRYPTION_KEY[/code]. Se även [method "
+"resolve_encryption_key]."
 
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
 msgid "Returns file filters to exclude during export."
-msgstr ""
+msgstr "Returnerar filfilter som undantas vid export."
 
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
@@ -74152,11 +74160,12 @@ msgid ""
 "Returns export file filter mode selected in the \"Resources\" tab of the "
 "export dialog."
 msgstr ""
+"Returnerar exportens filläge som valts på exportdialogens flik Resurser."
 
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
 msgid "Returns export target path."
-msgstr ""
+msgstr "Returnerar sökvägen för exportmålet."
 
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
@@ -74166,18 +74175,20 @@ msgstr "Returnerar exportläget för den angivna filen."
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
 msgid "Returns array of files to export."
-msgstr ""
+msgstr "Returnerar en array med filer som ska exporteras."
 
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
 msgid "Returns file filters to include during export."
-msgstr ""
+msgstr "Returnerar filfilter som inkluderas vid export."
 
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
 msgid ""
 "Returns export option value or value of environment variable if it is set."
 msgstr ""
+"Returnerar exportalternativets värde eller värdet från miljövariabeln om en "
+"sådan har angetts."
 
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
@@ -74195,6 +74206,9 @@ msgid ""
 "Returns the value of the setting identified by [param name] using export "
 "preset feature tag overrides instead of current OS features."
 msgstr ""
+"Returnerar värdet för inställningen [param name] med åsidosättningar från "
+"exportförinställningens funktionstaggar i stället för det aktuella "
+"operativsystemets funktioner."
 
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
@@ -74203,6 +74217,9 @@ msgid ""
 "[code]1[/code] for \"Binary tokens\", and [code]2[/code] for \"Compressed "
 "binary tokens (smaller files)\"."
 msgstr ""
+"Returnerar exportläget för GDScript-filer. [code]0[/code] för ”Text”, "
+"[code]1[/code] för ”Binära token” och [code]2[/code] för ”Komprimerade "
+"binära token (mindre filer)”."
 
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
@@ -74213,6 +74230,11 @@ msgid ""
 "If [param windows_version] is [code]true[/code], formats the returned "
 "version number to be compatible with Windows executable metadata."
 msgstr ""
+"Returnerar förinställningens versionsnummer, eller projektinställningen "
+"[member ProjectSettings.application/config/version] om versionssträngen är "
+"tom.\n"
+"Om [param windows_version] är [code]true[/code] formateras versionsnumret så "
+"att det är kompatibelt med metadata för Windows-körbara filer."
 
 #: doc/classes/EditorExportPreset.xml
 #, bbcode-text
@@ -74258,6 +74280,10 @@ msgid ""
 "will return that key instead of the key set in the export preset. See also "
 "[method get_encryption_key]."
 msgstr ""
+"Returnerar PCK-krypteringsnyckeln som en [PackedByteArray]. Om "
+"miljövariabeln [code]GODOT_SCRIPT_ENCRYPTION_KEY[/code] är inställd "
+"returneras dess nyckel i stället för nyckeln i exportförinställningen. Se "
+"även [method get_encryption_key]."
 
 #: doc/classes/EditorFeatureProfile.xml
 #, bbcode-text
@@ -74347,6 +74373,13 @@ msgid ""
 "[code].profile[/code] extension. The editor configuration folder can be "
 "found by using [method EditorPaths.get_config_dir]."
 msgstr ""
+"Läser in en profil med editorfunktioner från en fil. Filen måste följa JSON-"
+"formatet som skapas med profilhanterarens knapp [b]Exportera[/b] eller "
+"metoden [method save_to_file].\n"
+"[b]Obs:[/b] Profiler som skapats i användargränssnittet läses in från "
+"katalogen [code]feature_profiles[/code] som filer med tillägget "
+"[code].profile[/code]. Editorns konfigurationskatalog finns via [method "
+"EditorPaths.get_config_dir]."
 
 #: doc/classes/EditorFeatureProfile.xml
 #, bbcode-text
@@ -74359,6 +74392,12 @@ msgid ""
 "[code].profile[/code] extension. The editor configuration folder can be "
 "found by using [method EditorPaths.get_config_dir]."
 msgstr ""
+"Sparar profilen med editorfunktioner i en fil i JSON-format. Den kan sedan "
+"importeras med profilhanterarens knapp [b]Importera[/b] eller metoden "
+"[method load_from_file].\n"
+"[b]Obs:[/b] Profiler som skapats i användargränssnittet sparas i katalogen "
+"[code]feature_profiles[/code] som filer med tillägget [code].profile[/code]. "
+"Editorns konfigurationskatalog finns via [method EditorPaths.get_config_dir]."
 
 #: doc/classes/EditorFeatureProfile.xml
 #, bbcode-text

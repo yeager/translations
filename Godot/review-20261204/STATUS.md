@@ -1538,3 +1538,4 @@ Batch 253: uploaded 29 reviewed visionOS and Web export strings; full-file downl
 Batch 254: uploaded 31 reviewed Web and Windows export settings; full-file download verified (15,901 translated, 8,794 empty, 2 fuzzy; 24,695 entries).
 Batch 255: uploaded 15 reviewed export plugin and Android dependency strings; full-file download verified (15,916 translated, 8,779 empty, 2 fuzzy; 24,695 entries).
 Batch 256: uploaded 27 reviewed export option and Apple embedded platform strings; full-file download verified (15,943 translated, 8,752 empty, 2 fuzzy; 24,695 entries).
+Batch 257: uploaded 16 reviewed export preset descriptions; full-file download verified (15,959 translated, 8,736 empty, 2 fuzzy; 24,695 entries).
