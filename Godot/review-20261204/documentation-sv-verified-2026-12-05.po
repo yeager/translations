@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 19:13+0000\n"
+"PO-Revision-Date: 2026-12-05 19:16+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -204078,6 +204078,13 @@ msgid ""
 "\tset_deferred(\"scroll_vertical\", 600)\n"
 "[/codeblock]"
 msgstr ""
+"Det aktuella lodräta rullningsvärdet.\n"
+"[b]Obs:[/b] Om värdet anges tidigt måste det senareläggas, precis som "
+"[member scroll_horizontal].\n"
+"[codeblock]\n"
+"func _ready():\n"
+"\tset_deferred(\"scroll_vertical\", 600)\n"
+"[/codeblock]"
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
@@ -204085,12 +204092,15 @@ msgid ""
 "scroll bar's vertical increment and decrement buttons or when using arrow "
 "keys when the [ScrollBar] is focused."
 msgstr ""
+"Åsidosätter [member ScrollBar.custom_step] när du klickar på den interna "
+"rullningslistens lodräta knappar för att öka eller minska värdet, eller "
+"använder piltangenterna när [ScrollBar] har fokus."
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
 "Controls whether vertical scrollbar can be used and when it should be "
 "visible."
-msgstr ""
+msgstr "Styr om den lodräta rullningslisten kan användas och när den ska visas."
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
@@ -204102,6 +204112,13 @@ msgid ""
 "web platforms when [member ProjectSettings.input_devices/pointing/"
 "emulate_touch_from_mouse] is enabled."
 msgstr ""
+"Skickas när rullningen avslutas efter att det rullningsbara området dragits "
+"[i]med en pekhändelse[/i]. Signalen [i]skickas inte[/i] när rullningen sker "
+"genom att dra i rullningslisten, använda mushjulet eller trycka på "
+"tangentbordet eller handkontrollen.\n"
+"[b]Obs:[/b] Signalen skickas bara på Android och iOS, eller på dator- och "
+"webbplattformar när [member ProjectSettings.input_devices/pointing/"
+"emulate_touch_from_mouse] är aktiverat."
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
@@ -204113,6 +204130,13 @@ msgid ""
 "web platforms when [member ProjectSettings.input_devices/pointing/"
 "emulate_touch_from_mouse] is enabled."
 msgstr ""
+"Skickas när rullningen börjar efter att det rullningsbara området dragits "
+"[i]med en pekhändelse[/i]. Signalen [i]skickas inte[/i] när rullningen sker "
+"genom att dra i rullningslisten, använda mushjulet eller trycka på "
+"tangentbordet eller handkontrollen.\n"
+"[b]Obs:[/b] Signalen skickas bara på Android och iOS, eller på dator- och "
+"webbplattformar när [member ProjectSettings.input_devices/pointing/"
+"emulate_touch_from_mouse] är aktiverat."
 
 #: doc/classes/ScrollContainer.xml
 msgid "Scrolling disabled, scrollbar will be invisible."
@@ -204141,6 +204165,10 @@ msgid ""
 "as if it was always visible. It's useful for ensuring that content size "
 "stays the same regardless if the scrollbar is visible."
 msgstr ""
+"Kombinerar [constant SCROLL_MODE_AUTO] och [constant "
+"SCROLL_MODE_SHOW_ALWAYS]. Rullningslisten visas bara vid behov, men "
+"innehållets storlek justeras som om den alltid visades. Detta är användbart "
+"för att behålla samma innehållsstorlek oavsett om rullningslisten visas."
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
@@ -204149,53 +204177,67 @@ msgid ""
 "Control.custom_maximum_size] when set on the corresponding axis). This "
 "allows it to grow first and only start scrolling once constrained."
 msgstr ""
+"Fungerar som [constant SCROLL_MODE_AUTO], men [ScrollContainer] rapporterar "
+"en minsta storlek som baseras på innehållet. Den begränsas av [member "
+"Control.custom_maximum_size] om det har angetts för motsvarande axel. Då kan "
+"behållaren först växa och börja rulla först när den inte längre får plats."
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
 "Scroll hints will be shown at the top and bottom (if vertical), or left and "
 "right (if horizontal)."
 msgstr ""
+"Rullningsindikatorer visas upptill och nedtill vid lodrät rullning, eller "
+"till vänster och höger vid vågrät rullning."
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
 "Scroll hints will be shown at the top (if vertical), or the left (if "
 "horizontal)."
 msgstr ""
+"Rullningsindikatorer visas upptill vid lodrät rullning, eller till vänster "
+"vid vågrät rullning."
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
 "Scroll hints will be shown at the bottom (if horizontal), or the right (if "
 "horizontal)."
 msgstr ""
+"Rullningsindikatorer visas nedtill vid lodrät rullning, eller till höger vid "
+"vågrät rullning."
 
 #: doc/classes/ScrollContainer.xml
 msgid "Scroll hints will be shown on the left and right."
-msgstr ""
+msgstr "Rullningsindikatorer visas till vänster och höger."
 
 #: doc/classes/ScrollContainer.xml
 msgid "Scroll hint will be shown at the top."
-msgstr ""
+msgstr "Rullningsindikatorn visas upptill."
 
 #: doc/classes/ScrollContainer.xml
 msgid "Scroll hint will be shown at the bottom."
-msgstr ""
+msgstr "Rullningsindikatorn visas nedtill."
 
 #: doc/classes/ScrollContainer.xml
 msgid "Scroll hint will be shown on the left."
-msgstr ""
+msgstr "Rullningsindikatorn visas till vänster."
 
 #: doc/classes/ScrollContainer.xml
 msgid "Scroll hint will be shown on the right."
-msgstr ""
+msgstr "Rullningsindikatorn visas till höger."
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
 "[Color] used to modulate the [theme_item scroll_hint_horizontal] texture."
 msgstr ""
+"[Color] som används för att modulera texturen [theme_item "
+"scroll_hint_horizontal]."
 
 #: doc/classes/ScrollContainer.xml
 msgid "[Color] used to modulate the [theme_item scroll_hint_vertical] texture."
 msgstr ""
+"[Color] som används för att modulera texturen [theme_item "
+"scroll_hint_vertical]."
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
@@ -204203,6 +204245,9 @@ msgid ""
 "in pixels. No space will be added when the content's minimum size is larger "
 "than the ScrollContainer's size."
 msgstr ""
+"Avståndet i pixlar mellan ScrollContainers lodräta rullningslist och dess "
+"innehåll. Inget avstånd läggs till om innehållets minsta storlek är större "
+"än behållarens storlek."
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
@@ -204210,24 +204255,33 @@ msgid ""
 "content, in pixels. No space will be added when the content's minimum size "
 "is larger than the ScrollContainer's size."
 msgstr ""
+"Avståndet i pixlar mellan ScrollContainers vågräta rullningslist och dess "
+"innehåll. Inget avstånd läggs till om innehållets minsta storlek är större "
+"än behållarens storlek."
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
 "The indicator that will be shown when the content can still be scrolled "
 "horizontally. See [member scroll_hint_mode]."
 msgstr ""
+"Indikatorn som visas när innehållet går att rulla ytterligare i vågrät "
+"riktning. Se [member scroll_hint_mode]."
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
 "The indicator that will be shown when the content can still be scrolled "
 "vertically. See [member scroll_hint_mode]."
 msgstr ""
+"Indikatorn som visas när innehållet går att rulla ytterligare i lodrät "
+"riktning. Se [member scroll_hint_mode]."
 
 #: doc/classes/ScrollContainer.xml
 msgid ""
 "The focus border [StyleBox] of the [ScrollContainer]. Only used if [member "
 "draw_focus_border] is [code]true[/code]."
 msgstr ""
+"Fokuskanten [StyleBox] för [ScrollContainer]. Används bara om [member "
+"draw_focus_border] är [code]true[/code]."
 
 #: doc/classes/ScrollContainer.xml
 msgid "The background [StyleBox] of the [ScrollContainer]."
@@ -204235,13 +204289,15 @@ msgstr "Bakgrundens [StyleBox] i [ScrollContainer]."
 
 #: doc/classes/SegmentShape2D.xml
 msgid "A 2D line segment shape used for physics collision."
-msgstr ""
+msgstr "En 2D-linjesegmentform som används vid fysikkollisioner."
 
 #: doc/classes/SegmentShape2D.xml
 msgid ""
 "A 2D line segment shape, intended for use in physics. Usually used to "
 "provide a shape for a [CollisionShape2D]."
 msgstr ""
+"En 2D-linjesegmentform avsedd för fysik. Används vanligtvis som form för en "
+"[CollisionShape2D]."
 
 #: doc/classes/SegmentShape2D.xml
 msgid "The segment's first point position."
@@ -204256,6 +204312,8 @@ msgid ""
 "A synchronization mechanism used to control access to a shared resource by "
 "[Thread]s."
 msgstr ""
+"En synkroniseringsmekanism som styr åtkomst till en delad resurs från "
+"[Thread]-trådar."
 
 #: doc/classes/Semaphore.xml
 msgid ""
@@ -204270,12 +204328,24 @@ msgid ""
 "- When a [Thread]'s reference count reaches zero and it is therefore "
 "destroyed, it must not be waiting on any semaphore."
 msgstr ""
+"En synkroniseringssemafor som kan användas för att synkronisera flera "
+"[Thread]-trådar. Den initieras till noll när den skapas. En binär variant "
+"finns i [Mutex].\n"
+"[b]Varning:[/b] Semaforer måste användas varsamt för att undvika dödlägen.\n"
+"[b]Varning:[/b] För att säkerställa att operativsystemet kan utföra korrekt "
+"städning utan krascher eller dödlägen måste följande villkor vara "
+"uppfyllda:\n"
+"- När referensräknaren för en [Semaphore] når noll och den därmed förstörs "
+"får inga trådar vänta på den.\n"
+"- När referensräknaren för en [Thread] når noll och den därmed förstörs får "
+"den inte vänta på någon semafor."
 
 #: doc/classes/Semaphore.xml
 msgid ""
 "Lowers the [Semaphore], allowing one thread in, or more if [param count] is "
 "specified."
 msgstr ""
+"Sänker [Semaphore] och släpper in en tråd, eller fler om [param count] anges."
 
 #: doc/classes/Semaphore.xml
 msgid ""
@@ -204298,6 +204368,8 @@ msgid ""
 "A 2D ray shape used for physics collision that tries to separate itself from "
 "any collider."
 msgstr ""
+"En 2D-strålform som används vid fysikkollisioner och försöker separera sig "
+"från kolliderande objekt."
 
 #: doc/classes/SeparationRayShape2D.xml
 msgid ""
@@ -204307,6 +204379,11 @@ msgid ""
 "collision point. For example, a [SeparationRayShape2D] next to a character "
 "can allow it to instantly move up when touching stairs."
 msgstr ""
+"En 2D-strålform avsedd för fysik. Används vanligtvis som form för en "
+"[CollisionShape2D]. När en [SeparationRayShape2D] kolliderar med ett objekt "
+"försöker den separera sig genom att flytta sin ändpunkt till "
+"kollisionspunkten. En [SeparationRayShape2D] intill en figur kan till "
+"exempel göra att den omedelbart går uppför en trappa när den når trappstegen."
 
 #: doc/classes/SeparationRayShape2D.xml doc/classes/SeparationRayShape3D.xml
 msgid "The ray's length."
@@ -204329,6 +204406,8 @@ msgid ""
 "A 3D ray shape used for physics collision that tries to separate itself from "
 "any collider."
 msgstr ""
+"En 3D-strålform som används vid fysikkollisioner och försöker separera sig "
+"från kolliderande objekt."
 
 #: doc/classes/SeparationRayShape3D.xml
 msgid ""
@@ -204338,32 +204417,44 @@ msgid ""
 "collision point. For example, a [SeparationRayShape3D] next to a character "
 "can allow it to instantly move up when touching stairs."
 msgstr ""
+"En 3D-strålform avsedd för fysik. Används vanligtvis som form för en "
+"[CollisionShape3D]. När en [SeparationRayShape3D] kolliderar med ett objekt "
+"försöker den separera sig genom att flytta sin ändpunkt till "
+"kollisionspunkten. En [SeparationRayShape3D] intill en figur kan till "
+"exempel göra att den omedelbart går uppför en trappa när den når trappstegen."
 
 #: doc/classes/Separator.xml
 msgid "Abstract base class for separators."
-msgstr ""
+msgstr "Abstrakt basklass för avdelare."
 
 #: doc/classes/Separator.xml
 msgid ""
 "Abstract base class for separators, used for separating other controls. "
 "[Separator]s are purely visual and normally drawn as a [StyleBoxLine]."
 msgstr ""
+"Abstrakt basklass för avdelare, som används för att skilja andra kontroller "
+"åt. [Separator]er är rent visuella och ritas vanligtvis som en "
+"[StyleBoxLine]."
 
 #: doc/classes/Separator.xml
 msgid ""
 "The size of the area covered by the separator. Effectively works like a "
 "minimum width/height."
 msgstr ""
+"Storleken på området som avdelaren täcker. Fungerar i praktiken som en "
+"minsta bredd eller höjd."
 
 #: doc/classes/Separator.xml
 msgid ""
 "The style for the separator line. Works best with [StyleBoxLine] (remember "
 "to enable [member StyleBoxLine.vertical] for [VSeparator])."
 msgstr ""
+"Stilen för avdelarlinjen. [StyleBoxLine] fungerar bäst. Kom ihåg att "
+"aktivera [member StyleBoxLine.vertical] för [VSeparator]."
 
 #: doc/classes/Shader.xml
 msgid "A shader implemented in the Godot shading language."
-msgstr ""
+msgstr "Ett shaderprogram som implementeras i Godots shaderprogramspråk."
 
 #: doc/classes/Shader.xml
 msgid ""
@@ -204373,6 +204464,12 @@ msgid ""
 "custom behavior for rendering visual items or updating particle information. "
 "For a detailed explanation and usage, please see the tutorials linked below."
 msgstr ""
+"Ett anpassat shaderprogram som implementeras i Godots shaderprogramspråk och "
+"sparas med tillägget [code].gdshader[/code].\n"
+"Klassen används av [ShaderMaterial]. Den gör det möjligt att skriva ett eget "
+"beteende för att återge visuella objekt eller uppdatera partikelinformation. "
+"En detaljerad förklaring och användningsbeskrivning finns i de länkade "
+"handledningarna."
 
 #: doc/classes/Shader.xml doc/classes/ShaderMaterial.xml
 msgid "Shaders documentation index"
@@ -204393,7 +204490,7 @@ msgstr ""
 
 #: doc/classes/Shader.xml
 msgid "Returns the shader mode for the shader."
-msgstr ""
+msgstr "Returnerar shaderprogrammets läge."
 
 #: doc/classes/Shader.xml
 msgid ""
@@ -204405,6 +204502,13 @@ msgid ""
 "If argument [param get_groups] is [code]true[/code], parameter grouping "
 "hints are also included in the list."
 msgstr ""
+"Returnerar listan över shaderuniformer som kan tilldelas en [ShaderMaterial] "
+"och användas med [method ShaderMaterial.set_shader_parameter] och [method "
+"ShaderMaterial.get_shader_parameter]. Parametrarna returneras i ordböcker "
+"med ett format som liknar det som används av [method "
+"Object.get_property_list].\n"
+"Om [param get_groups] är [code]true[/code] ingår även tips om "
+"parametergruppering i listan."
 
 #: doc/classes/Shader.xml
 msgid ""
@@ -204412,6 +204516,9 @@ msgid ""
 "generated shader code, including all variants and internal shader code. See "
 "also [method Material.inspect_native_shader_code]."
 msgstr ""
+"Endast tillgängligt när redigeraren körs. Öppnar en popup som visar den "
+"genererade shaderkoden, inklusive alla varianter och intern shaderkod. Se "
+"även [method Material.inspect_native_shader_code]."
 
 #: doc/classes/Shader.xml
 msgid ""
@@ -204433,6 +204540,9 @@ msgid ""
 "Sets the include path for this shader. Used only if the shader does not have "
 "a resource path set, for example when created by code."
 msgstr ""
+"Anger inkluderingssökvägen för shaderprogrammet. Används bara om "
+"shaderprogrammet saknar resurssökväg, till exempel när det har skapats med "
+"kod."
 
 #: doc/classes/Shader.xml
 msgid ""
@@ -204473,10 +204583,11 @@ msgstr "Läge för att ange färgen och densiteten för volymetrisk dimma."
 #: doc/classes/Shader.xml
 msgid "Mode used for drawing to DrawableTexture resources via blit calls."
 msgstr ""
+"Läget som används för att rita till DrawableTexture-resurser via blit-anrop."
 
 #: doc/classes/ShaderGlobalsOverride.xml
 msgid "A node used to override global shader parameters' values in a scene."
-msgstr ""
+msgstr "En nod som åsidosätter värden för globala shaderparametrar i en scen."
 
 #: doc/classes/ShaderGlobalsOverride.xml
 msgid ""
@@ -204495,16 +204606,33 @@ msgid ""
 "\"shader_overrides_group_active\"[/code] group added to it. You can use this "
 "to check which [ShaderGlobalsOverride] node is currently active."
 msgstr ""
+"Precis som en [WorldEnvironment]-nod kan användas för att åsidosätta miljön "
+"när en viss scen är inläst, kan [ShaderGlobalsOverride] tillfälligt "
+"åsidosätta globala shaderparametrar. När noden tas bort återställs de "
+"projektomfattande värdena för de globala shaderparametrarna. Mer information "
+"finns i metoderna [code]global_shader_parameter_*[/code] i "
+"[RenderingServer].\n"
+"[b]Obs:[/b] Bara en [ShaderGlobalsOverride] kan användas per scen. Om "
+"sceneträdet innehåller fler än en [ShaderGlobalsOverride]-nod används bara "
+"den första i trädordningen.\n"
+"[b]Obs:[/b] Alla [ShaderGlobalsOverride]-noder läggs till i gruppen "
+"[code]\"shader_overrides_group\"[/code] när de läggs till i sceneträdet. Den "
+"aktiva [ShaderGlobalsOverride]-noden läggs även till i gruppen "
+"[code]\"shader_overrides_group_active\"[/code]. Grupperna kan användas för "
+"att kontrollera vilken [ShaderGlobalsOverride]-nod som för närvarande är "
+"aktiv."
 
 #: doc/classes/ShaderGlobalsOverride.xml
 msgid "Shading language"
-msgstr ""
+msgstr "Shaderprogramspråk"
 
 #: doc/classes/ShaderInclude.xml
 msgid ""
 "A snippet of shader code to be included in a [Shader] with [code]#include[/"
 "code]."
 msgstr ""
+"Ett utdrag av shaderkod som inkluderas i en [Shader] med [code]#include[/"
+"code]."
 
 #: doc/classes/ShaderInclude.xml
 msgid ""
@@ -204515,20 +204643,29 @@ msgid ""
 "shader_lib.gdshaderinc\"[/code]). The snippet doesn't have to be a valid "
 "shader on its own."
 msgstr ""
+"En shader-inkluderingsfil som sparas med tillägget [code].gdshaderinc[/"
+"code]. Klassen gör det möjligt att definiera ett anpassat shaderkodutdrag "
+"som inkluderas i en [Shader] med förprocessordirektivet [code]#include[/"
+"code] följt av filsökvägen, till exempel [code]#include \"res://"
+"shader_lib.gdshaderinc\"[/code]. Utdraget behöver inte vara ett giltigt "
+"shaderprogram på egen hand."
 
 #: doc/classes/ShaderInclude.xml
 msgid "Shader preprocessor"
-msgstr ""
+msgstr "Shaderförprocessor"
 
 #: doc/classes/ShaderInclude.xml
 msgid ""
 "Returns the code of the shader include file. The returned text is what the "
 "user has written, not the full generated code used internally."
 msgstr ""
+"Returnerar koden i shader-inkluderingsfilen. Den returnerade texten är det "
+"som användaren har skrivit, inte den fullständiga genererade koden som "
+"används internt."
 
 #: doc/classes/ShaderIncludeDB.xml
 msgid "Internal database of built in shader include files."
-msgstr ""
+msgstr "Intern databas med inbyggda shader-inkluderingsfiler."
 
 #: doc/classes/ShaderIncludeDB.xml
 msgid ""
