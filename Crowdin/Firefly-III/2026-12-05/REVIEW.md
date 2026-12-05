@@ -1,20 +1,22 @@
 # Firefly III — svensk Crowdin-granskning
 
-Datum: 2026-12-05 · projekt 143875 · språk `sv-SE`.
+Datum: 2026-12-06 · projekt 143875 · språk `sv-SE`.
 
 ## Utfört
 
 - Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
-- Skickade tidigare verifierade förslag och ytterligare **1 123 nya förslag** och **9 rättningsförslag** i manuella och terminologigranskade batchar. Nya batchar omfattar filtervillkor, datum, konton, bilagor och transaktionsmetadata.
+- Skickade tidigare verifierade förslag och ytterligare **1 203 nya förslag** samt **11 rättningsförslag** i manuella och terminologigranskade batchar.
 - Rättade `Page settings` till **Sidinställningar**.
-- Kontrollerade batcharna med Crowdin Cloud QA, `l10n-lint`, `hunspell -d sv_SE`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. Alla nya förslag verifierades genom API-avläsning. Batch 13 innehåller 44 förslag. Batch 14–21 och rättningen av sträng 17676 har granskats. Batch 21–25 tillförde sammanlagt 178 förslag; alla verifierades via API och varje batch hade 0 l10n-lint-fel/varningar. I batch 26 granskades 35 strängar: 34 hade redan ett identiskt Crowdin-förslag, och en befintlig formulering rättades genom ett alternativt förslag för sträng 18240. Batch 26 hade 0 l10n-lint-fel/varningar. Dubblettnotiser från QA användes för att undvika att skicka identiska förslag. Rättningen av sträng 17676 återför Authy och Google Authenticator som exempel enligt källtexten.
+- Batch 27: 40 nya strängar och två reviderade förslag. Alla 40 förslag och båda rättningarna verifierade med Crowdin Cloud API.
+- Kontrollerade batch 27 med Crowdin QA, `l10n-lint`, aktuell `hunspell-sv`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. `l10n-lint`: 0 fel och 0 varningar. QA-flaggor bedömdes manuellt; vissa gäller tekniska namn, platshållare och dubblettkontroller.
+
+- Batch 28: 40 nya strängar. Alla 40 förslag verifierade i Crowdin Cloud API. `l10n-lint`: 0 fel och 0 varningar; Crowdin QA-flaggor har granskats manuellt.
 
 ## Aktuell status
 
-- Crowdin har 4 033 källsträngar. API:t visar **3 889 strängar med en aktuell översättning i språklistan**; ytterligare **144 strängar saknas i den aktuella språklistan**. Batch 26:s 35 strängar hade redan förslag i Crowdin, vilket visar att saknade rader i språklistan ändå kan ha väntande förslag.
-- `l10n-lint` för aktuell export: **0 fel, 335 varningar** över 4 033 enheter. Varningarna gäller befintligt innehåll och saknade översättningar; se `l10n-lint.json`.
-- Crowdin QA:s återstående notiser i nya filterbatchar är stavningsflaggor för `:value` / `:trigger_value`-platshållare och IBAN. Platshållare verifierades mot källtext.
-- Granskningen fortsätter; kvarvarande strängar behöver översättas och förslagen kan behöva godkännas av projektets korrekturläsare.
+- Crowdin har 4 033 källsträngar. Den aktuella språklistan innehåller **3 929 strängar med svenskt förslag** och **104 utan aktuellt förslag**. Listan kan utelämna väntande förslag.
+- Batch 27 kontrollerades sträng för sträng före granskningen; inga befintliga förslag fanns då. Efter inskick verifierades den exakta måltexten via API.
+- Granskningen fortsätter. Förslag kan behöva godkännas av projektets korrekturläsare.
 
 ## Arkiv
 

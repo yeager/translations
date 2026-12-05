@@ -1,19 +1,21 @@
 # JabRef — svensk Crowdin-granskning
 
-Datum: 2026-12-05 · projekt 294858 · språk `sv-SE`.
+Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 
 ## Utfört
 
 - Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
-- Skickade tidigare verifierade förslag och ytterligare **861 nya förslag** i manuella och terminologigranskade batchar. Nya batchar omfattar grupper, PDF-import, BibTeX, sökning, inställningar, dataskydd och integritetskontroller.
-- Kontrollerade batcharna med Crowdin Cloud QA, `l10n-lint`, `hunspell -d sv_SE`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. Alla nya förslag verifierades genom API-avläsning. Batch 13 innehåller 64 förslag. Batch 14–21 har granskats. Batch 21–25 tillförde sammanlagt 179 förslag; alla verifierades via API och varje batch hade 0 l10n-lint-fel/varningar. I batch 26 granskades 35 strängar, och alla hade redan ett identiskt Crowdin-förslag. Inga dubbletter skickades in. Batch 26 hade 0 l10n-lint-fel/varningar.
+- Skickade tidigare verifierade förslag och ytterligare **941 nya förslag** samt **3 rättningsförslag** i manuella och terminologigranskade batchar.
+- Batch 27: 40 nya strängar och två reviderade förslag. Alla 40 förslag och båda rättningarna verifierade med Crowdin Cloud API.
+- Kontrollerade batch 27 med Crowdin QA, `l10n-lint`, aktuell `hunspell-sv`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. `l10n-lint`: 0 fel och 0 varningar. QA-flaggor bedömdes manuellt; vissa gäller produktnamn, BibTeX-termer och svensk pluralform.
+
+- Batch 28: 40 nya strängar. Alla 40 förslag verifierade i Crowdin Cloud API. `l10n-lint`: 0 fel och 0 varningar; Crowdin QA-flaggor har granskats manuellt.
 
 ## Aktuell status
 
-- Crowdin har 6 033 källsträngar. API:t visar **4 152 strängar med en aktuell översättning i språklistan**; ytterligare **1 881 strängar saknas i den aktuella språklistan**. Batch 26:s 35 strängar hade redan förslag i Crowdin, vilket visar att saknade rader i språklistan ändå kan ha väntande förslag.
-- `l10n-lint` för aktuell export: **2 fel, 21 varningar** över 1 216 enheter. Se `l10n-lint.json` för detaljer om befintliga poster.
-- Crowdin QA:s notiser i batcharna gäller främst produktnamn och BibTeX-termer; en särskild symbolnotis beror på att svensk plural inte använder källans `(s)`-konstruktion. Platshållare kontrollerades.
-- Granskningen fortsätter; kvarvarande strängar behöver översättas och förslagen kan behöva godkännas av projektets korrekturläsare.
+- Crowdin har 6 033 källsträngar. Den aktuella språklistan innehåller **4 232 strängar med svenskt förslag** och **1 801 utan aktuellt förslag**. Listan kan utelämna väntande förslag.
+- Batch 27 kontrollerades sträng för sträng före granskningen; inga befintliga förslag fanns då. Efter inskick verifierades den exakta måltexten via API.
+- Granskningen fortsätter. Förslag kan behöva godkännas av projektets korrekturläsare.
 
 ## Arkiv
 
