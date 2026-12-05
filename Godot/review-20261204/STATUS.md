@@ -1554,3 +1554,4 @@ Batch 269: uploaded 15 reviewed editor scene and dialog APIs; code examples and 
 Batch 270: uploaded 15 reviewed editor profile, scene, and 3D gizmo API descriptions; API markup preserved; full-file download verified (16,076 translated, 8,619 empty, 2 fuzzy; 24,695 entries).
 Batch 271: uploaded 16 reviewed editor paths, plugin hooks, and gizmo APIs; code examples preserved exactly; full-file download verified (16,092 translated, 8,603 empty, 2 fuzzy; 24,695 entries).
 Batch 272: uploaded 16 reviewed editor plugin lifecycle, dock, import, and inspector APIs; code samples and identifiers preserved; full-file download verified (16,108 translated, 8,587 empty, 2 fuzzy; 24,695 entries).
+Batch 273: uploaded 16 reviewed editor singleton, dock and project-signal descriptions; API names preserved; full-file download verified (16,124 translated, 8,571 empty, 2 fuzzy; 24,695 entries).
