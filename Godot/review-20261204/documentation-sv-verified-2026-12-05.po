@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 07:15+0000\n"
+"PO-Revision-Date: 2026-12-05 07:16+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -115260,6 +115260,11 @@ msgid ""
 "[b]Note:[/b] This value indicates the local position of the object set in "
 "[member origin_from]."
 msgstr ""
+"Förskjutningen av benposens ursprung. Det är användbart att matcha "
+"ursprungen genom förskjutning när flera ben alltid måste vara riktade åt "
+"samma håll, till exempel ögonen.\n"
+"[b]Observera:[/b] Värdet anger objektets lokala position som anges i [member "
+"origin_from]."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
@@ -115267,6 +115272,9 @@ msgid ""
 "based interpolation is used even if the target is within the angular "
 "limitations, to prevent the angular velocity from becoming too high."
 msgstr ""
+"Om målet passerar närmare ursprunget än det här värdet används tidsbaserad "
+"interpolering även när målet ligger inom vinkelbegränsningarna. Det "
+"förhindrar att vinkelhastigheten blir för hög."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
@@ -115277,34 +115285,48 @@ msgid ""
 "If [code]1.0[/code], no damping is performed. If [code]0.0[/code], damping "
 "is always performed."
 msgstr ""
+"Tröskelvärdet för att börja dämpa [member primary_limit_angle]. Icke-linjär "
+"interpolering med B-spline gör att motståndet ökar när rotationen närmar sig "
+"gränsen. Det är användbart för att simulera begränsningar i människors "
+"rörelser.\n"
+"Värdet [code]1.0[/code] innebär att ingen dämpning utförs. Värdet [code]0.0[/"
+"code] innebär att dämpning alltid utförs."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
 "The limit angle of the primary rotation when [member symmetry_limitation] is "
 "[code]true[/code], in radians."
 msgstr ""
+"Gränsvinkeln för den primära rotationen när [member symmetry_limitation] är "
+"[code]true[/code], i radianer."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
 "The threshold to start damping for [member primary_negative_limit_angle]."
 msgstr ""
+"Tröskelvärdet för att börja dämpa [member primary_negative_limit_angle]."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
 "The limit angle of negative side of the primary rotation when [member "
 "symmetry_limitation] is [code]false[/code], in radians."
 msgstr ""
+"Gränsvinkeln på den negativa sidan av den primära rotationen när [member "
+"symmetry_limitation] är [code]false[/code], i radianer."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
 "The threshold to start damping for [member primary_positive_limit_angle]."
 msgstr ""
+"Tröskelvärdet för att börja dämpa [member primary_positive_limit_angle]."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
 "The limit angle of positive side of the primary rotation when [member "
 "symmetry_limitation] is [code]false[/code], in radians."
 msgstr ""
+"Gränsvinkeln på den positiva sidan av den primära rotationen när [member "
+"symmetry_limitation] är [code]false[/code], i radianer."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
@@ -115316,6 +115338,13 @@ msgid ""
 "[code]true[/code], the twist is not fixed even if [member "
 "use_rest_for_limitation] is [code]true[/code]."
 msgstr ""
+"Axeln för den första rotationen. Den här [SkeletonModifier3D] kombinerar "
+"rotationer med Euler-vinklar för att undvika att rotera [member "
+"forward_axis].\n"
+"[b]Observera:[/b] När [member use_secondary_rotation] är [code]false[/code] "
+"och [member relative] är [code]true[/code] ändrar [LookAtModifier3D] aldrig "
+"vridningen. Därför korrigeras inte vridningen även om [member "
+"use_rest_for_limitation] är [code]true[/code]."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
@@ -115324,16 +115353,22 @@ msgid ""
 "rest. It means to replace the current pose with the [LookAtModifier3D]'s "
 "result."
 msgstr ""
+"Alternativet för relativ rotation. Om [code]true[/code] tillämpas rotationen "
+"relativt posen. Om [code]false[/code] tillämpas rotationen relativt "
+"referensposen. Det innebär att den aktuella posen ersätts med resultatet "
+"från [LookAtModifier3D]."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid "The threshold to start damping for [member secondary_limit_angle]."
-msgstr ""
+msgstr "Tröskelvärdet för att börja dämpa [member secondary_limit_angle]."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
 "The limit angle of the secondary rotation when [member symmetry_limitation] "
 "is [code]true[/code], in radians."
 msgstr ""
+"Gränsvinkeln för den sekundära rotationen när [member symmetry_limitation] "
+"är [code]true[/code], i radianer."
 
 #: doc/classes/LookAtModifier3D.xml
 msgid ""
