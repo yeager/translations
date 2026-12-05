@@ -3383,3 +3383,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Downloaded the full current Class Reference catalog, translated and reviewed the next 20 empty strings (XMLParser methods and XR anchor/body tracking), uploaded the full PO, and downloaded it again.
 - Verified exact entry-by-entry changes: 24,324 translated, 371 empty, 0 fuzzy of 24,695; Weblate reports 191 failing checks.
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. XML markup and API identifiers were preserved. `svlang` rated the reviewed text 10/10; Hunspell flags were reviewed as identifiers, markup contents and technical terms. No Swedish letter triplets.
+
+## Batch 663 — 2026-12-06
+
+- Downloaded the full current Class Reference catalog, translated and reviewed the next 20 empty strings on XR body tracking and joint data, uploaded the complete PO, and downloaded it again.
+- Verified exact entry-by-entry changes: 24,344 translated, 351 empty, 0 fuzzy of 24,695; Weblate reports 191 failing checks.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. XR/API markup was preserved, `svlang` rated the reviewed prose 10/10, and no Swedish letter triplets were found. Hunspell flags were reviewed as API terms and specialized skeletal-joint names.
