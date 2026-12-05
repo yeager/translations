@@ -4,7 +4,7 @@
 - **Senaste POT:** hämtad 2026-12-05; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-05 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 3 600/4 927 poster granskade; 1 327 återstår. 62 tidigare källidentiska mål lokaliserades och 147 befintliga svenska texter rättades (209 unika PO-ändringar). GNOME-TM innehåller nu 3 600 granskade par och uppdaterades på `github/yeager/swedish-tm` `main` (commit `caa2b634`).
+- **Radgranskning:** 3 680/4 927 poster granskade; 1 247 återstår. 62 tidigare källidentiska mål lokaliserades och 147 befintliga svenska texter rättades (209 unika PO-ändringar). GNOME-TM innehåller nu 3 680 granskade par och uppdaterades på `github/yeager/swedish-tm` `main` (commit `caa2b634`).
 - **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-05.tsv), [TM-träffar, batch 3521–3600](tm-match-batch-3521-3600.json), [validering, batch 3521–3600](structural-validation-batch-3521-3600.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
@@ -342,3 +342,10 @@ Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 nyck
 80 amerikanska ortnamn granskades mot aktuell POT och upstreams `Locations.xml`, med delstatskontext för upprepade namn. Alla befintliga former behölls som egennamn; inga nya översättningar eller rättelser behövdes. 62 rader hade exakta TM-träffar och granskades manuellt. De 18 utan exakt TM-träff jämfördes manuellt med källkontexten.
 
 Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 nycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och den enda varningen gäller den etablerade gemenformen `al-Ayn` från tidigare batch. Strukturell kontroll för batchen: inga ändringar och 0 avvikelser i nycklar, platshållare, markup, radbrytningar och acceleratorer. Hela katalogen har 0 tomma och 0 fuzzy poster. Hunspell-SV `sv_SE` flaggade 56 unika delar av ortnamn; samtliga är egennamn eller namnleder dokumenterade i [undantagslistan](hunspell-undantag.md). `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
+
+
+## Granskad batch 3601–3680
+
+80 ortnamn i USA granskades mot aktuell POT och upstreams `Locations.xml`, med delstatskontext för upprepade namn. Alla befintliga former behölls som egennamn; inga nya översättningar eller rättelser behövdes. Samtliga 80 hade exakta TM-träffar som jämfördes manuellt mot källkontexten.
+
+Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 nycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och den enda varningen gäller den etablerade gemenformen `al-Ayn` från tidigare batch. Strukturell kontroll för batchen: inga ändringar och 0 avvikelser i nycklar, platshållare, markup, radbrytningar och acceleratorer. Hela katalogen har 0 tomma och 0 fuzzy poster. Hunspell-SV `sv_SE` flaggade 57 unika delar av ortnamn; samtliga är geografiska egennamn eller namnleder dokumenterade i [undantagslistan](hunspell-undantag.md). `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
