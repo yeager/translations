@@ -2096,3 +2096,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv reviewe
 Translated 12 NavigationMeshGenerator and NavigationMeshSourceGeometryData3D entries, including baking and threading guidance. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,494 translated, 6,199 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 448 — 2026-12-05
+
+Translated 12 NavigationMeshSourceGeometryData entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,506 translated, 6,187 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang 10/10, with two punctuation notices inside preserved GDScript code; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
