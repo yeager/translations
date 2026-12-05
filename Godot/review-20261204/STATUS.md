@@ -1637,3 +1637,7 @@ Twelve particle-system strings were translated locally from the complete current
 ## Class-reference batch 350 — 2026-12-05
 
 Twelve 3D particle-system strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by downloading the complete catalog. A source-ending quotation mark mismatch was corrected and explicitly re-uploaded with translated-string replacement enabled; the exact live target was verified. Current counts: 17,328 translated, 7,365 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors; `svlang skrivregler` 0 findings; `msgfmt --check` passes with initial PO header metadata warnings. No triple-identical-letter Swedish words found in the batch.
+
+## Class-reference batch 351 — 2026-12-05
+
+Twelve particle billboard/alignment and 3D-attractor strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Existing Godot terminology for `attraktor` was followed. Current counts: 17,340 translated, 7,353 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes with initial PO header metadata warnings. Hunspell flags are technical terms/API names; no triple-identical-letter Swedish words found in the batch.

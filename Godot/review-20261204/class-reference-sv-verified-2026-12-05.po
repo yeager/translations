@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:42+0200\n"
+"POT-Creation-Date: 2026-12-05 05:45+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -105284,6 +105284,9 @@ msgid ""
 "When using transform align local billboard, which axis to use for the "
 "billboarding. Supports only X or Y."
 msgstr ""
+"När transformeringen är inriktad mot den lokala billboarden anger detta "
+"vilken axel som ska användas för billboardjusteringen. Endast X eller Y "
+"stöds."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105291,6 +105294,8 @@ msgid ""
 "In the case of billboarded particles, which custom channel to read from to "
 "calculate their angle."
 msgstr ""
+"För billboardpartiklar: vilken anpassad kanal som ska läsas för att beräkna "
+"partikelns vinkel."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105306,6 +105311,16 @@ msgid ""
 "GeometryInstance3D.custom_aabb] if that property is set to a non-default "
 "value."
 msgstr ""
+"Den [AABB] som anger det område runt noden som måste vara synligt på skärmen "
+"för att partikelsystemet ska vara aktivt. [member "
+"GeometryInstance3D.extra_cull_margin] läggs till längs varje axel i [AABB]. "
+"Partikelkollisioner och attraktion sker endast inom detta område.\n"
+"Öka storleken på rutan om partiklar plötsligt visas eller försvinner när "
+"noden kommer in på eller lämnar skärmen. [AABB] kan förstoras med kod eller "
+"med redigerarverktyget [b]Partiklar → Generera AABB[/b].\n"
+"[b]Observera:[/b] [member visibility_aabb] åsidosätts av [member "
+"GeometryInstance3D.custom_aabb] om den egenskapen har ett värde som inte är "
+"standardvärdet."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105317,18 +105332,20 @@ msgstr "Maximalt antal renderingspassager som stöds."
 #, bbcode-text
 msgid "Do not align particle transforms relative to the camera or velocity."
 msgstr ""
+"Justera inte partikeltransformeringarna i förhållande till kameran eller "
+"hastigheten."
 
 #: doc/classes/GPUParticles3D.xml
 #: doc/classes/RenderingServer.xml
 #, bbcode-text
 msgid "Align each particle's Z axis to face the camera."
-msgstr ""
+msgstr "Rikta varje partikels Z-axel mot kameran."
 
 #: doc/classes/GPUParticles3D.xml
 #: doc/classes/RenderingServer.xml
 #, bbcode-text
 msgid "Align each particle's Y axis to the velocity vector."
-msgstr ""
+msgstr "Rikta varje partikels Y-axel längs hastighetsvektorn."
 
 #: doc/classes/GPUParticles3D.xml
 #: doc/classes/RenderingServer.xml
@@ -105337,6 +105354,7 @@ msgid ""
 "Align each particle's Z axis to face the camera and Y axis to the velocity "
 "vector."
 msgstr ""
+"Rikta varje partikels Z-axel mot kameran och Y-axeln längs hastighetsvektorn."
 
 #: doc/classes/GPUParticles3D.xml
 #, bbcode-text
@@ -105344,11 +105362,13 @@ msgid ""
 "Align each particle's Z axis to face the camera, while preserving a given "
 "axis (X or Y)."
 msgstr ""
+"Rikta varje partikels Z-axel mot kameran samtidigt som en angiven axel (X "
+"eller Y) bevaras."
 
 #: doc/classes/GPUParticlesAttractor3D.xml
 #, bbcode-text
 msgid "Abstract base class for 3D particle attractors."
-msgstr ""
+msgstr "Abstrakt basklass för 3D-partikelattraktorer."
 
 #: doc/classes/GPUParticlesAttractor3D.xml
 #, bbcode-text
@@ -105439,12 +105459,19 @@ msgid ""
 "[code]0.0[/code], or towards local +Z if [member directionality] is greater "
 "than [code]0.0[/code]."
 msgstr ""
+"Justerar attraktorns styrka. Om [member strength] är negativ skjuts "
+"partiklarna i motsatt riktning. Om [member directionality] är [code]0.0[/"
+"code] skjuts partiklarna [i]bort[/i] från attraktorursprunget. Om [member "
+"directionality] är större än [code]0.0[/code] skjuts de i riktning mot det "
+"lokala +Z."
 
 #: doc/classes/GPUParticlesAttractorBox3D.xml
 #, bbcode-text
 msgid ""
 "A box-shaped attractor that influences particles from [GPUParticles3D] nodes."
 msgstr ""
+"En lådformad attraktor som påverkar partiklar från noder av typen "
+"[GPUParticles3D]."
 
 #: doc/classes/GPUParticlesAttractorBox3D.xml
 #, bbcode-text
@@ -105458,6 +105485,14 @@ msgid ""
 "[b]Note:[/b] Particle attractors only affect [GPUParticles3D], not "
 "[CPUParticles3D]."
 msgstr ""
+"En lådformad attraktor som påverkar partiklar från noder av typen "
+"[GPUParticles3D]. Den kan användas för att dra partiklar mot sitt ursprung "
+"eller stöta bort dem från det.\n"
+"Partikelattraktorer verkar i realtid och kan flyttas, roteras och skalas "
+"under spelets gång. Till skillnad från kollisionsformer stöds även "
+"olikformig skalning av attraktorer.\n"
+"[b]Observera:[/b] Partikelattraktorer påverkar endast [GPUParticles3D], inte "
+"[CPUParticles3D]."
 
 #: doc/classes/GPUParticlesAttractorBox3D.xml
 #, bbcode-text
