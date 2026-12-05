@@ -1543,3 +1543,4 @@ Batch 258: uploaded 8 reviewed editor dock and file dialog strings; full-file do
 Batch 259: uploaded 13 reviewed resource import and inspector descriptions; full-file download verified (15,980 translated, 8,715 empty, 2 fuzzy; 24,695 entries).
 Batch 260: uploaded 2 reviewed EditorImportPlugin descriptions; code blocks preserved exactly; full-file download verified (15,982 translated, 8,713 empty, 2 fuzzy; 24,695 entries).
 Batch 261: uploaded 8 reviewed macOS global-menu API descriptions; code blocks preserved exactly; full-file download verified (15,990 translated, 8,705 empty, 2 fuzzy; 24,695 entries).
+Batch 262: uploaded 8 reviewed Dictionary method descriptions; all code samples preserved exactly; full-file download verified (15,998 translated, 8,697 empty, 2 fuzzy; 24,695 entries). l10n-lint reports one false positive on repeated [code] markup.
