@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-05 00:03 UTC; rapport uppdaterad 2026-12-05 13:10 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-05 00:03 UTC; rapport uppdaterad 2026-12-05 13:24 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-05.json) — 393 kompletta kataloger samt granskade rättelser i 48 pågående kataloger.
 
@@ -25,7 +25,7 @@ Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte anta
 - Kataloger blockerade eller arkiverade: 65
 - Kataloger med ändringar i granskningsarkivet: 438
 - Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: 273
-- Ändrade PO-poster i granskningsarkivet: 39,097
+- Ändrade PO-poster i granskningsarkivet: 39,139
 - Kataloger där lokal radgranskning återstår: 71
 - Strängar totalt: 229,688
 
@@ -591,7 +591,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Dokumentation | Default (71% translated) | [epiphany](https://l10n.gnome.org/vertimus/epiphany/main/help/sv/) | main | 177 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [epiphany](https://l10n.gnome.org/vertimus/epiphany/gnome-51/help/sv/) | gnome-51 | 177 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [evince](https://l10n.gnome.org/vertimus/evince/main/help/sv/) | main | 563 | 0 | 0 | Klar |  | — | Ej granskad |
-| Gränssnitt | Default (99% translated) | [evolution](https://l10n.gnome.org/vertimus/evolution/gnome-51/po/sv/) | gnome-51 | 6388 | 0 | 0 | Klar |  | 697 | Granskning pågår (2026-12-05): 888 av 6 388 rader granskade; 5 500 återstår. Batch 10: 80 rader, 53 rättelser och 27 utan ändring. Totalt 697 befintliga PO-poster ändrade och 0 nya översättningar. l10n-lint: 0 fel/52 varningar, samma total som batch 9; batchen har inga egna lint-varningar. Platshållar-, markup-, format- och acceleratorjämförelse: 0 avvikelser. GNOME-TM har 889 verifierade enheter och pushades till main (2da760f5); XML godkänd, Gitleaks 0 fynd. Ingen uppladdning: aktivitetssidan visar samtidig aktivitet på master och kräver autentiserad svensk teammedlem för ny åtgärd. [original](evolution/gnome-51/po/evolution.gnome-51.sv.original.po), [granskad](evolution/gnome-51/po/evolution.gnome-51.sv.reviewed.po), [diff](evolution/gnome-51/po/evolution.gnome-51.sv.review.diff), [notering](evolution/gnome-51/po/README.md) |
+| Gränssnitt | Default (99% translated) | [evolution](https://l10n.gnome.org/vertimus/evolution/gnome-51/po/sv/) | gnome-51 | 6388 | 0 | 0 | Klar |  | 739 | Granskning pågår (2026-12-05): 966 av 6 388 rader granskade; 5 422 återstår. Batch 11: 78 nya rader, 42 rättelser och 36 oförändrade; två index var redan granskade i en tidigare delgenomgång. Totalt 739 befintliga PO-poster ändrade och 0 nya översättningar. l10n-lint: 0 fel/52 varningar, inga batchspecifika varningar. Platshållar-, markup-, format- och acceleratorjämförelse: 0 avvikelser; nordiska acceleratorer: 0. Hunspell-SV: 5 markeringar manuellt bedömda, samtliga namn, teknisk term eller korrekt sammansättning. GNOME-TM innehåller 967 verifierade Evolution-enheter och pushades till main (e605cfcd); XML validerad, Gitleaks 0 fynd. Ingen uppladdning: aktivitetssidan kräver autentiserad svensk teammedlem och visar samtidig aktivitet på master. [original](evolution/gnome-51/po/evolution.gnome-51.sv.original.po), [granskad](evolution/gnome-51/po/evolution.gnome-51.sv.reviewed.po), [diff](evolution/gnome-51/po/evolution.gnome-51.sv.review.diff), [notering](evolution/gnome-51/po/README.md) |
 | Dokumentation | Default (71% translated) | [evolution](https://l10n.gnome.org/vertimus/evolution/gnome-51/help/sv/) | gnome-51 | 2068 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [file-roller](https://l10n.gnome.org/vertimus/file-roller/master/help/sv/) | master | 182 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [five-or-more](https://l10n.gnome.org/vertimus/five-or-more/main/help/sv/) | main | 143 | 0 | 0 | Klar |  | — | Ej granskad |
