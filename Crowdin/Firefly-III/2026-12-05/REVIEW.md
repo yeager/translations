@@ -5,13 +5,13 @@ Datum: 2026-12-05 · projekt 143875 · språk `sv-SE`.
 ## Utfört
 
 - Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
-- Skickade tidigare verifierade förslag och ytterligare **608 nya förslag** och **8 rättningsförslag** i manuella och terminologigranskade batchar. Nya batchar omfattar filtervillkor, datum, konton, bilagor och transaktionsmetadata.
+- Skickade tidigare verifierade förslag och ytterligare **650 nya förslag** och **8 rättningsförslag** i manuella och terminologigranskade batchar. Nya batchar omfattar filtervillkor, datum, konton, bilagor och transaktionsmetadata.
 - Rättade `Page settings` till **Sidinställningar**.
-- Kontrollerade batcharna med Crowdin Cloud QA, `l10n-lint`, `hunspell -d sv_SE`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. Alla nya förslag verifierades genom API-avläsning. Batch 13 innehåller 44 förslag och har 0 l10n-lint-fel/varningar; QA-flaggorna gäller produktnamn, API-platshållare och tekniska termer.
+- Kontrollerade batcharna med Crowdin Cloud QA, `l10n-lint`, `hunspell -d sv_SE`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. Alla nya förslag verifierades genom API-avläsning. Batch 13 innehåller 44 förslag. Batch 14 tillför 42 förslag och har 0 l10n-lint-fel/varningar; QA-flaggorna gäller API-platshållare och tekniska termer som IBAN och webhook.
 
 ## Aktuell status
 
-- Crowdin har 4 033 källsträngar. API:t visar **3 340 strängar med svenskt förslag** och **693 utan förslag**.
+- Crowdin har 4 033 källsträngar. API:t visar **3 382 strängar med svenskt förslag** och **651 utan förslag**.
 - `l10n-lint` för aktuell export: **0 fel, 335 varningar** över 4 033 enheter. Varningarna gäller befintligt innehåll och saknade översättningar; se `l10n-lint.json`.
 - Crowdin QA:s återstående notiser i nya filterbatchar är stavningsflaggor för `:value` / `:trigger_value`-platshållare och IBAN. Platshållare verifierades mot källtext.
 - Granskningen fortsätter; kvarvarande strängar behöver översättas och förslagen kan behöva godkännas av projektets korrekturläsare.
