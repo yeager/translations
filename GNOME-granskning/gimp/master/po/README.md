@@ -13,3 +13,10 @@ GNOME-inskickningen verifierades 2026-11-26 på aktivitetssidan.
 
 - 1 befintlig översättning ändrade till **insticksmodul/insticksmoduler**. Tekniska identifierare, kod, filnamn, platshållare och länkmål är bevarade.
 - Sammanlagt 2 katalogposter skiljer sig från arkiverat original. Den här terminologigenomgångens korrigeringar har inte skickats till GNOME.
+
+
+## Ny källsträngsgranskning 2026-12-05
+
+Den senaste POT-filen har 6 146 poster. Fyra poster saknades i den senast granskade PO-filen: två nya översättningar och två korrigerade fuzzy-poster. Inga andra poster granskades i denna batch. Se [batchrapporten](batches/2026-12-05-new-strings/REPORT.md), [originalfilen](batches/2026-12-05-new-strings/original.sv.po), [granskad batch](batches/2026-12-05-new-strings/reviewed.sv.po) och [diff](batches/2026-12-05-new-strings/review.diff).
+
+Damned Lies statussida visar 6 021/91/34, medan den nedladdade PO-filen visar 5 984/91/71. Eftersom dessa källor skiljer sig åt och katalogen har oöversatta/fuzzy poster har batchen inte skickats in. `msgfmt --check` inväntar fullständig filgranskning.
