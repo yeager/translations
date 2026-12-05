@@ -2336,3 +2336,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 Translated 12 Node3D rotation order, scale, transform inheritance, visibility range, and transform notifications. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,974 translated, 5,719 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 488 — 2026-12-05
+
+Translated 12 quaternion/basis rotation, Node3DGizmo, NodePath, and 2D RPG demo entries. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,986 translated, 5,707 empty, 2 fuzzy of 24,695. All embedded code examples were preserved verbatim.
+
+Validation: l10n-lint 0 errors or warnings (one informational boundary notice); svlang 9.1/10 (long NodePath description flagged for length); msgfmt passes; Hunspell-sv found no spelling errors in prose; no Swedish prose words with three identical consecutive letters.
