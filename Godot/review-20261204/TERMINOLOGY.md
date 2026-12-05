@@ -275,3 +275,12 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | decal ORM texture | ORM-textur för dekal | Texture containing occlusion, roughness, and metallic values for a decal. |
 | albedo texture | albedotextur | Base-color texture used by materials and decals. |
 | decal filter | dekalfilter | Global filtering mode applied to Decal textures. |
+
+| tonemapping | tonmappning | Mapping scene luminance to displayable output values. |
+| glow effect | glödeffekt | Bloom-like rendering effect applied to bright scene values. |
+| emission color | emissionsfärg | Color produced by a material's emission property. |
+| global shader parameter | global shaderparameter | Project-wide shader uniform exposed through Godot's RenderingServer. |
+| G-buffer | G-buffert | Geometry buffer holding deferred-rendering data such as normals and roughness. |
+| wireframe | trådram | Mesh rendering mode that displays edges instead of filled surfaces. |
+| overdraw | överritning | Repeated drawing of pixels that are later covered by other objects. |
+| debanding | avbandning | Reduces visible color banding in rendered gradients. |
