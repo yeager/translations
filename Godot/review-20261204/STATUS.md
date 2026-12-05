@@ -3344,3 +3344,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API; Weblate accepted 20 new entries, and a later terminology correction replaced one existing translation.
 - Verified by downloading the complete catalog: total 24,695 entries, 451 empty, 2 fuzzy; all 20 batch strings match the local review file.
 - `msgfmt --check` and `l10n-lint --terminology` passed. The capitalization rule reported no issues. Checked markup and code sample parity, Swedish prose with `svlang` (10/10) and `hunspell-sv`; remaining flags are reviewed technical names and compounds. No Swedish triple-letter sequence.
+
+## Status update — 2026-12-06
+
+- Godot Editor (6,583/6,583) and Godot Properties (4,461/4,461) have been term-reviewed and readback-verified; see `editor-review-2026-12-06/STATUS.md`.
+- Godot Documentation: 20,576/29,722 translated; 9,146 empty, 0 fuzzy after reviewed batch 003.
+- Godot Class Reference: 24,244/24,695 translated; 451 empty, 2 fuzzy after batch 658. Project completion is still in progress.

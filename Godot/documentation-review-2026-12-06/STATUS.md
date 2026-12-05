@@ -12,3 +12,9 @@
 - Uploaded 20 locally reviewed translations to the Godot Documentation Swedish catalog; Weblate accepted exactly 20 entries.
 - Downloaded the full catalog and verified the exact 20-entry delta: 29,722 total entries, 9,166 empty, 0 fuzzy.
 - `msgfmt --check` and `l10n-lint --terminology` passed. The capitalization rule reported no issues. Editor labels were checked against Godot Properties and existing localized dock names; abbreviations and reStructuredText targets were preserved. `svlang` rated the reviewed text 10/10. Hunspell flags were reviewed as standard format/product names and technical terms. No Swedish triple-letter sequence.
+
+## Batch 003
+
+- Downloaded the full current catalog, translated and reviewed 20 consecutive empty entries on WAV audio import options, uploaded the full catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 29,722 total, 20,576 translated, 9,146 empty, 0 fuzzy.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization review passed. reStructuredText references, abbreviation markup, and inline code were checked. `svlang` rated the text 10/10; its remaining rare-word flags are Godot/product terms. Hunspell flags were reviewed as format names and technical terminology.

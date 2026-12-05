@@ -11,6 +11,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | Import dock / FileSystem dock | importdocka / filsystemsdocka | Match established Swedish Godot documentation usage. |
 | spatial shader | spatial shader | Established Godot term in current Swedish documentation. |
 | CBR / VBR | konstant bithastighet / variabel bithastighet | Keep the standard abbreviations and translate their expansions. |
+| audio sample rate | samplingsfrekvens | Established Swedish Godot audio terminology. |
+| loop mode / loop points (audio) | upprepningsläge / upprepningspunkter | Use Swedish wording in WAV import documentation. |
+| audio normalization | normalisering av ljud | Use `normalisera` for the process and preserve dB values. |
 | feature tag (documentation) | funktionstagg | Use for the Godot documentation mechanism; the literal tag value remains code. |
 | mipmap limit | Mipmaps > Gräns | Exact localized Godot Properties label. |
 | preserve alpha test coverage | Bevara alfa-testtäckning | Exact localized Godot Properties label. |
