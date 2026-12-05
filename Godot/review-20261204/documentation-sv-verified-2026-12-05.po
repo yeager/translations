@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 06:12+0000\n"
+"PO-Revision-Date: 2026-12-05 06:13+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -106181,10 +106181,12 @@ msgid ""
 "Device ID used for input from a mouse. This can be used to distinguish mouse "
 "input events from joypad input events."
 msgstr ""
+"Enhets-ID som används för inmatning från en mus. Kan användas för att skilja "
+"mushändelser från spelkontrollhändelser."
 
 #: doc/classes/InputEventAction.xml
 msgid "An input event type for actions."
-msgstr ""
+msgstr "En inmatningshändelsetyp för åtgärder."
 
 #: doc/classes/InputEventAction.xml
 msgid ""
@@ -106198,16 +106200,29 @@ msgid ""
 "event matches an action from the Input Map, use [method "
 "InputEvent.is_action] and [method InputEvent.is_action_pressed]."
 msgstr ""
+"Innehåller en allmän åtgärd som kan användas med flera typer av "
+"inmatningsenheter. Åtgärder och deras händelser kan ställas in på fliken "
+"[b]Indatakarta[/b] i [b]Projekt > Projektinställningar[/b] eller med klassen "
+"[InputMap].\n"
+"[b]Observera:[/b] Till skillnad från andra underklasser till [InputEvent], "
+"som motsvarar unika fysiska händelser, skickas den här virtuella händelsen "
+"inte ut av motorn. Klassen kan användas för att skicka ut åtgärder manuellt "
+"med [method Input.parse_input_event], vilka sedan tas emot i [method "
+"Node._input]. Om du vill kontrollera om en fysisk händelse motsvarar en "
+"åtgärd i indatakartan använder du [method InputEvent.is_action] och [method "
+"InputEvent.is_action_pressed]."
 
 #: doc/classes/InputEventAction.xml
 msgid "Using InputEvent: Actions"
-msgstr ""
+msgstr "Använda InputEvent: åtgärder"
 
 #: doc/classes/InputEventAction.xml
 msgid ""
 "The action's name. This is usually the name of an existing action in the "
 "[InputMap] which you want this custom event to match."
 msgstr ""
+"Åtgärdens namn. Detta är vanligtvis namnet på en befintlig åtgärd i "
+"[InputMap] som den anpassade händelsen ska motsvara."
 
 #: doc/classes/InputEventAction.xml
 msgid ""
@@ -106216,6 +106231,10 @@ msgid ""
 "will be used and actions pressed with this ID will need to be released with "
 "another [InputEventAction]."
 msgstr ""
+"Det faktiska händelseindexet i åtgärden som den här händelsen motsvarar "
+"(bland händelserna som angetts för åtgärden i [InputMap]). Om värdet är "
+"[code]-1[/code] används ett unikt ID. Åtgärder som trycks ned med detta ID "
+"måste då släppas med en annan [InputEventAction]."
 
 #: doc/classes/InputEventAction.xml
 msgid ""
@@ -106238,7 +106257,7 @@ msgstr ""
 
 #: doc/classes/InputEventFromWindow.xml
 msgid "Abstract base class for [Viewport]-based input events."
-msgstr ""
+msgstr "Abstrakt basklass för inmatningshändelser baserade på [Viewport]."
 
 #: doc/classes/InputEventFromWindow.xml
 msgid ""
@@ -106256,7 +106275,7 @@ msgstr "ID för det [Window] som tog emot händelsen."
 
 #: doc/classes/InputEventGesture.xml
 msgid "Abstract base class for touch gestures."
-msgstr ""
+msgstr "Abstrakt basklass för pekgester."
 
 #: doc/classes/InputEventGesture.xml
 msgid ""
@@ -106264,6 +106283,9 @@ msgid ""
 "touch screen. Gestures can't be emulated using mouse, because they typically "
 "require multi-touch."
 msgstr ""
+"Händelser av typen InputEventGestures skickas när användaren utför en gest "
+"som stöds på en pekskärm. Gester kan inte simuleras med en mus eftersom de "
+"vanligtvis kräver flertrycksinmatning."
 
 #: doc/classes/InputEventGesture.xml
 msgid ""
@@ -106277,7 +106299,7 @@ msgstr ""
 
 #: doc/classes/InputEventJoypadButton.xml
 msgid "Represents a gamepad button being pressed or released."
-msgstr ""
+msgstr "Representerar en spelkontrollknapp som trycks ned eller släpps."
 
 #: doc/classes/InputEventJoypadButton.xml
 msgid ""
@@ -106301,12 +106323,14 @@ msgstr ""
 
 #: doc/classes/InputEventJoypadButton.xml
 msgid "This property is never set by the engine and is always [code]0[/code]."
-msgstr ""
+msgstr "Den här egenskapen anges aldrig av motorn och är alltid [code]0[/code]."
 
 #: doc/classes/InputEventJoypadMotion.xml
 msgid ""
 "Represents axis motions (such as joystick or analog triggers) from a gamepad."
 msgstr ""
+"Representerar axelrörelser från en spelkontroll, till exempel från en "
+"styrspak eller analoga avtryckare."
 
 #: doc/classes/InputEventJoypadMotion.xml
 msgid ""

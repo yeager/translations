@@ -1763,3 +1763,6 @@ Twelve gyroscope calibration, vibration, handheld haptics, input-emulation, curs
 
 ## Class-reference batch 386 — 2026-12-05
 Twelve InputEvent titles, action matching, key-repeat behavior, and emulated-device ID strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. Input event/API identifiers and documentation links were retained. Current counts: 17,762 translated, 6,931 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes; Hunspell-sv reports only API/code tokens and technical compounds. No triple-identical-letter Swedish prose words found in the batch.
+
+## Class-reference batch 387 — 2026-12-05
+Twelve InputEvent action, viewport, touch gesture, mouse/gamepad device-ID, and button strings were translated locally from the complete current Weblate PO, uploaded as a full PO, and verified by a second full download. The localized editor path `Projekt > Projektinställningar > Indatakarta` was applied consistently. Current counts: 17,774 translated, 6,919 empty, 2 fuzzy of 24,695. Validation: `l10n-lint` 0 errors/warnings; `svlang skrivregler` 0 findings; `msgfmt --check` passes; Hunspell-sv reports only API/type and specialized terminology. No triple-identical-letter Swedish prose words found in the batch.
