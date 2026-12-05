@@ -2694,3 +2694,8 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
 - Re-downloaded the complete PO for verification: 24,695 total, 21,412 translated, 3,281 empty, 2 fuzzy.
 - Checks: l10n-lint had no errors; one URL-anchor parser warning was manually confirmed to preserve the Wikipedia destination. `msgfmt --check` clean; markup, identifiers, examples, variables and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed; remaining flags are technical terms, API/code identifiers or platform constants.
+
+### Batch 555 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,462 translated, 3,231 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; numeric notices were checked against spelled-out quantities and powers of two. `msgfmt --check` clean; markup, identifiers, examples, variables and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed; remaining flags are Godot terms, API/code identifiers or specialized rendering vocabulary.
