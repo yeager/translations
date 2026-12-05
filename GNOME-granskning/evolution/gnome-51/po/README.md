@@ -1,25 +1,25 @@
 # Evolution — gnome-51/po (granskning pågår)
 
-- Aktivitet: https://l10n.gnome.org/vertimus/evolution/gnome-51/po/sv/
+- Aktivitet: <https://l10n.gnome.org/vertimus/evolution/gnome-51/po/sv/>
 - Gren: `gnome-51`; senaste POT hämtad 2026-12-05, SHA-256 `9056add6d7fa9cb8178fd3427986df35060d6323371e43401b5be093a3512812`.
-- Status före arbete enligt API och aktivitetssida: 6 388 översatta, 0 fuzzy, 0 oöversatta. Senaste POT och lokal fil har 6 388 aktiva poster.
-- Radgranskning: 89 av 6 388 poster granskade hittills; 6 299 återstår. Hela katalogen är alltså **inte färdiggranskad**.
-- Ändringar i kandidatfilen: 0 nya översättningar, 89 korrigerade befintliga poster. Ändringarna omfattar språk-/formatfel, acceleratorer, datumformat och en illustrativ URL.
-- Validering av katalogens format: `msgcmp --use-fuzzy` godkänd; `msgfmt --check --check-format` godkänd; `l10n-lint --language sv --reference <senaste POT>` (utan `--gtk`) rapporterar 0 fel och 27 varningar; separat kontroll av aktiva POT-nycklar, platshållare, pluralformer, markup, vinkelparenteser, radbrytningar och nordiska acceleratorer godkänd.
-- Hunspell-SV (`hunspell -d sv_SE -l`): 1 005 unika flaggade tokens i hela katalogen. De ändrade raderna gav tre flaggade ord: produktnamnet `Pretty Good Privacy`, den svenska pluralformen `memon` och den tekniska sammansättningen `grupprogramsviten`. Övriga fynd är kategoriserade i [undantagsrapporten](hunspell-undantag-2026-12-05.md) och finns i [listan](hunspell-unknown-2026-12-05.txt); de innehåller bland annat tidszonsnamn, protokoll, produktnamn, inställningsnycklar, filformat, sökord och korrekta sammansättningar. Inga Hunspell-förslag applicerades automatiskt.
-- Lintvarningarna är granskade: svenska veckodagsnamn och tidsenheter skrivs med liten begynnelsebokstav; vissa plurala former är identiska på korrekt svenska (`evenemang`, `år`, `utkast`, `Signerare`); URL-regeln feltolkar källsträngar som nämner protokollen `http://` och `https://`; längdvarningen gäller en beskrivande översättning av CA-tillit.
-- Inskickning: ingen. Aktivitetssidan varnar för parallellt arbete på `master` och anger att endast en gren bör ha aktivitet åt gången. Dessutom återstår 6 299 rader i den lokala granskningen.
-- GNOME-TM: de 89 granskade posterna har lagts till som en partiell, separat granskningsmängd; 90 TM-enheter verifierade. 19 tidigare granskade Evolution-enheter harmoniserades. Commit `d8a73971683a9f466b5cbfc3c9814a6f6df7803e` på `yeager/swedish-tm` main. Oklara eller ännu ogranskade rader har inte lagts till.
+- Status före batchen enligt Damned Lies API och aktivitetssidan: 6 388 översatta, 0 fuzzy, 0 oöversatta. POT och lokal kandidat har 6 388 aktiva poster.
+- Radgranskning: **169 av 6 388** granskade; **6219 återstår**. Den här batchen omfattade 80 nya rader, efter den tidigare batchen på 89.
+- Ändringar mot originalfilen: **0 nya översättningar, 152 rättade befintliga poster**. I den nya batchen rättades 63 befintliga poster; inga nya översättningar behövdes. Bland rättelserna finns grammatik, ordval och inställningsbeskrivningar; de bokstavliga enhetsvärdena `minutes`, `hours`, `days`, tidszons-/URI-värden och GSettings-nycklar bevarades.
+- Källkontroll: GNOME:s POT och gnome-51-källfil `data/org.gnome.evolution.calendar.gschema.xml.in` granskades för de relevanta alternativen. 80 exakta TM-träffar användes som referens; de låg i linje med befintliga översättningar. TM-träffar godkändes inte automatiskt.
+- Validering: `msgcmp --use-fuzzy` och `msgfmt --check --check-format` godkända. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel och 53 varningar efter batchen (originalet hade 53 fel och 66 varningar; batchen eliminerade samtliga fel och 13 varningar). Återstående varningar ska granskas i kommande rader.
+- Strukturell jämförelse mot POT: inga nya avvikelser; 15 äldre fynd löstes. Fyra äldre fynd återstår utanför batchen (två källplatshållare inom vinkelparenteser och två procentformaterade rubriker); de är inte godkända som undantag ännu.
+- Hunspell-SV (`hunspell -d sv_SE -l`): hela katalogen har 1 052 unika flaggade token. Batchens ändrade texter kontrollerades separat. Ord som `24-timmarsformatet`, `snabbmeddelandeadresser` och `URI-schemat` är korrekta sammansättningar; `Bogofilter`, `HHMM`, `UID`, protokoll, bokstavliga värden och tokenfragment dokumenteras i [Hunspell-noteringen](hunspell-undantag-batch-2026-12-05.md). Inga förslag applicerades automatiskt. Gitleaks skannade TMX och berörda rapportfiler: 0 fynd.
+- Inskickning: **ingen ännu**. Katalogen är inte färdiggranskad, och Damned Lies varnar för parallellt arbete på `master` för samma modul. Enligt instruktionen skickas den endast när full granskning är klar och det finns ändringar.
+- GNOME-TM innehåller nu 169 granskade PO-rader (170 TM-enheter på grund av en pluralpost), verifierat mot TMX och pushat till `yeager/swedish-tm` main med commit `4ea558b987c7141ba3e9cdd824d5c04413743af7`. 80 enheter lades till och 13 tidigare granskade Evolution-enheter harmoniserades. Manifestet registrerar källnycklarna så att de inte granskas om.
 - `Last-Translator`: Daniel Nylander <gnome@danielnylander.se>.
 
 ## Filer
 
 - Original PO före ändring: [evolution.gnome-51.sv.original.po](evolution.gnome-51.sv.original.po)
-- Kandidat PO med de hittills granskade ändringarna: [evolution.gnome-51.sv.reviewed.po](evolution.gnome-51.sv.reviewed.po)
+- Granskad arbetsfil: [evolution.gnome-51.sv.reviewed.po](evolution.gnome-51.sv.reviewed.po)
 - Unified diff: [evolution.gnome-51.sv.review.diff](evolution.gnome-51.sv.review.diff)
 - Senaste POT: [evolution.gnome-51.latest-2026-12-05.pot](evolution.gnome-51.latest-2026-12-05.pot)
-- Aktivitet och API-status: [activity-before-submit-2026-12-05.html](activity-before-submit-2026-12-05.html), [API-statistik](api-before-submit-2026-12-05.json), [API-åtgärder](actions-before-submit-2026-12-05.json)
-- Stavningsundantag: [hunspell-undantag-2026-12-05.md](hunspell-undantag-2026-12-05.md)
-- TMX-synkronisering: [tmx-update-report.json](tmx-update-report.json)
-- Gitleaks: [kontroll av ändrade filer](gitleaks-changed-files-2026-12-05.json), 0 fynd.
-- Validering: [l10n-lint](l10n-lint-after-review-2026-12-05.json), [strukturell kontroll](structural-check-2026-12-05.json), [Hunspell-SV](hunspell-summary-2026-12-05.json)
+- Källutdrag: [GSettings-schema](../source-cache/calendar-gschema.xml.in)
+- Radmanifest: [row-review-progress.json](row-review-progress.json)
+- Batchvalidering: [validation-batch-2026-12-05.json](validation-batch-2026-12-05.json), [l10n-lint](l10n-lint-after-batch-2026-12-05.json), [strukturell jämförelse](structural-check-batch-2026-12-05.json), [Gitleaks](gitleaks-changed-files-2026-12-05.json) (0 fynd).
+- Stavningsundantag: [hunspell-undantag-batch-2026-12-05.md](hunspell-undantag-batch-2026-12-05.md)
