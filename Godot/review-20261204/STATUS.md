@@ -1808,3 +1808,9 @@ The local candidate and downloaded file agree on these counts. Local review used
 Translated 12 Java/Android and JavaScript bridge entries in the complete Godot Class Reference catalog. Uploaded the full PO and verified it with a second full download. Weblate accepted 12 entries; verified counts: 17,918 translated, 6,775 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint reports 0 errors (it notes one link-label difference while the original URL and link markup are preserved); svlang writing rules pass; msgfmt passes; Hunspell-sv was reviewed for technical identifiers; no Swedish prose words with three identical consecutive letters were found. Code examples and formatting were preserved.
+
+## Class reference batch 400 — 2026-12-05
+
+Translated 12 JavaScript bridge and 2D/3D physics joint entries in the complete Class Reference catalog. Uploaded the whole PO file and verified with a second full download. Weblate accepted 12 entries; verified counts: 17,930 translated, 6,763 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 errors (one link-label warning; all URL targets are unchanged); svlang writing rules pass; msgfmt passes; Hunspell-sv was reviewed for code and API identifiers; no Swedish prose words with triple identical letters. Code examples and markup were preserved.
