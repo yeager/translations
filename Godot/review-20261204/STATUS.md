@@ -3010,3 +3010,12 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,431 empty, 2 fuzzy.
 - `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, kept the example code unchanged, and reviewed Swedish prose with `svlang` and `hunspell-sv`.
 - Remaining language-tool and dictionary flags were reviewed as technical words, identifiers, or checker artifacts.
+
+
+## Batch 610 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,411 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, kept literal code unchanged, and reviewed Swedish prose with `svlang` and `hunspell-sv`.
+- Reviewed a terminology/capitalization sample from the full catalog. Common `asset` wording is generally translated as `tillgång`; `resurs` is retained for Godot Resource objects.
+- Remaining dictionary and language-tool flags are identifiers, proper names, technical compounds, or checker artifacts.
