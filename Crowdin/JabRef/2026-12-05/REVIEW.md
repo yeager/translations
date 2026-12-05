@@ -5,12 +5,12 @@ Datum: 2026-12-05 · projekt 294858 · språk `sv-SE`.
 ## Utfört
 
 - Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
-- Skickade tidigare verifierade förslag och ytterligare **79 nya förslag** i manuella och terminologigranskade batchar. Nya batchar omfattar grupper, PDF-import, BibTeX, sökning, inställningar, dataskydd och integritetskontroller.
+- Skickade tidigare verifierade förslag och ytterligare **178 nya förslag** i manuella och terminologigranskade batchar. Nya batchar omfattar grupper, PDF-import, BibTeX, sökning, inställningar, dataskydd och integritetskontroller.
 - Kontrollerade batcharna med Crowdin Cloud QA, `l10n-lint`, `hunspell -d sv_SE`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. Alla nya förslag verifierades genom API-avläsning.
 
 ## Aktuell status
 
-- Crowdin har 6 033 källsträngar. API:t visar **2 484 strängar med svenskt förslag** och **3 549 utan förslag**.
+- Crowdin har 6 033 källsträngar. API:t visar **2 752 strängar med svenskt förslag** och **3 281 utan förslag**.
 - `l10n-lint` för aktuell export: **2 fel, 19 varningar** över 1 216 enheter. Se `l10n-lint.json` för detaljer om befintliga poster.
 - Crowdin QA:s notiser i batcharna gäller främst produktnamn och BibTeX-termer; en särskild symbolnotis beror på att svensk plural inte använder källans `(s)`-konstruktion. Platshållare kontrollerades.
 - Granskningen fortsätter; kvarvarande strängar behöver översättas och förslagen kan behöva godkännas av projektets korrekturläsare.

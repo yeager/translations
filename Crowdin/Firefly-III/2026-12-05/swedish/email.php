@@ -41,12 +41,12 @@ return [
     'invitation_created_body'                    => 'Administratören ":email" skapade en användare som kan användas av vem som helst, med epost-adress ":invitee". Inbjudan är aktiv i 48 timmar.',
     'invite_user_subject'                        => 'Inbjudan till att skapa ett konto i Firefly III.',
     'invitation_introduction'                    => 'Du har bjudits in att skapa ett konto i Firefly III på **:host**. Firefly III är ett privat ekonomisystem som du driftar själv. Alla coola använder det.',
-    'invitation_invited_by'                      => 'You\'ve been invited by ":admin" and this invitation was sent to ":invitee". That\'s you, right?',
-    'invitation_url'                             => 'The invitation is valid for 48 hours and can be redeemed by surfing to [Firefly III](:url). Enjoy!',
+    'invitation_invited_by'                      => 'Du har bjudits in av ”:admin”, och inbjudan skickades till ”:invitee”. Det är väl du?',
+    'invitation_url'                             => 'Inbjudan gäller i 48 timmar och kan accepteras via [Firefly III](:url). Välkommen!',
 
     // new IP
     'login_from_new_ip'                          => 'Ny inloggning för Firefly III',
-    'slack_login_from_new_ip'                    => 'New Firefly III login from IP :ip (:host)',
+    'slack_login_from_new_ip'                    => 'Ny inloggning i Firefly III från IP :ip (:host)',
     'new_ip_body'                                => 'Firefly III upptäckte en ny inloggning på ditt konto från en okänd IP-adress. Om du aldrig loggat in från IP-adressen nedan, eller om det har varit mer än sex månader sedan, kommer Firefly III att varna dig.',
     'new_ip_warning'                             => 'Om du känner igen IP-adressen eller inloggningen kan du ignorera det här meddelandet. Om du inte loggade in eller inte vet vad det gäller bör du kontrollera lösenordets säkerhet, byta lösenord och logga ut från alla andra sessioner. Gå till profilsidan för att göra det. Du har väl redan aktiverat 2FA? Var rädd om dig!',
     'ip_address'                                 => 'IP-adress',
@@ -74,7 +74,7 @@ return [
     // registered
     'registered_subject'                         => 'Välkommen till Firefly III!',
     'registered_subject_admin'                   => 'En ny användare har registrerat sig',
-    'admin_new_user_registered'                  => 'A new user has registered. User **:email** was given user ID #:id.',
+    'admin_new_user_registered'                  => 'En ny användare har registrerat sig. Användaren **:email** fick användar-ID nummer #:id.',
     'registered_welcome'                         => 'Välkommen till [Firefly III](:address). Din registrering är klar, och det här mejlet bekräftar den. Hurra!',
     'registered_pw'                              => 'Om du redan har glömt lösenordet kan du återställa det med [verktyget för lösenordsåterställning](:address/password/reset).',
     'registered_help'                            => 'Det finns en hjälp-ikon i det övre högra hörnet av varje sida. Om du behöver hjälp, klicka på den!',
@@ -98,15 +98,15 @@ return [
 
     // OAuth token created
     'oauth_created_subject'                      => 'En ny OAuth klient har skapats',
-    'oauth_created_body'                         => 'Somebody (hopefully you) just created a new Firefly III API OAuth Client for your user account. It\'s labeled ":name" and has callback URL `:url`.',
-    'oauth_created_explanation'                  => 'With this client, they can access **all** of your financial records through the Firefly III API.',
-    'oauth_created_undo'                         => 'If this wasn\'t you, please revoke this client as soon as possible at `:url`',
+    'oauth_created_body'                         => 'Någon (förhoppningsvis du) har just skapat en ny OAuth-klient för Firefly III API på ditt användarkonto. Klientens namn är ”:name” och den använder `:url` som återanropsadress.',
+    'oauth_created_explanation'                  => 'Med den här klienten kan någon komma åt **alla** dina ekonomiska poster via Firefly III API.',
+    'oauth_created_undo'                         => 'Om du inte har gjort detta ska du återkalla klienten snarast på `:url`',
 
     // reset password
     'reset_pw_subject'                           => 'Begäran om lösenordåterställning',
     'reset_pw_message'                           => 'You have received password reset instructions in your email. If this was you, please follow the instructions.',
     'reset_pw_instructions'                      => 'Någon försökte återställa ditt lösenord. Om det var du, följ länken nedan för att göra det.',
-    'reset_pw_warning'                           => '**PLEASE** verify that the link actually goes to the Firefly III you expect it to go!',
+    'reset_pw_warning'                           => '**KONTROLLERA NOGA** att länken verkligen leder till den Firefly III-installation du förväntar dig!',
 
     // error
     'error_subject'                              => 'Hittade ett fel i Firefly III',
