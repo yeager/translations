@@ -1557,3 +1557,4 @@ Batch 272: uploaded 16 reviewed editor plugin lifecycle, dock, import, and inspe
 Batch 273: uploaded 16 reviewed editor singleton, dock and project-signal descriptions; API names preserved; full-file download verified (16,124 translated, 8,571 empty, 2 fuzzy; 24,695 entries).
 Batch 274: uploaded 16 reviewed inspector property editor APIs and signals; code/API markup preserved; full-file download verified (16,140 translated, 8,555 empty, 2 fuzzy; 24,695 entries).
 Batch 275: uploaded 16 reviewed resource conversion, preview, tooltip, and import-option APIs; code samples and identifiers preserved; full-file download verified (16,156 translated, 8,539 empty, 2 fuzzy; 24,695 entries).
+Batch 276: uploaded 18 reviewed 3D import options, FBX/glTF importers, and post-import hooks; code samples and identifiers preserved; full-file download verified (16,174 translated, 8,521 empty, 2 fuzzy; 24,695 entries).
