@@ -4,8 +4,8 @@
 - **Senaste POT:** hämtad 2026-12-05; POT-datum 2026-12-01 12:54 UTC; 4 927 aktiva poster; senast hämtad 2026-12-05, samma SHA-256 `0500c2cfc093689784f8e2f86125cb3bf8d25a72bed75411738c4ddd1fc7768b` som 2026-12-04.
 - **Upstream-källa:** `GNOME/gweather-locations` branch `main`, commit `505f98f60126756fdd3e002acad7878ee086cb3a` (2026-11-10). README säger att platsnamnen är översättningsbara.
 - **Damned Lies verifierad efter granskning:** aktivitetssidan hämtad 2026-12-05 visar senaste uppladdning av Anders Jonsson 2026-09-17, länken `New Action` och ingen aktiv åtgärd eller reservation. Aktuell PO-statistik är 4 927/0/0; POT är daterad 2026-12-01. Inget har skickats in.
-- **Radgranskning:** 3 440/4 927 poster granskade; 1 487 återstår. 62 tidigare källidentiska mål lokaliserades och 146 befintliga svenska texter rättades (208 unika PO-ändringar).
-- **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-05.tsv), [TM-träffar, batch 3361–3440](tm-match-batch-3361-3440.json), [validering, batch 3361–3440](validation-batch-3361-3440.json).
+- **Radgranskning:** 3 520/4 927 poster granskade; 1 407 återstår. 62 tidigare källidentiska mål lokaliserades och 147 befintliga svenska texter rättades (209 unika PO-ändringar).
+- **Filer:** [original](gweather-locations.main.sv.original.po), [granskad](gweather-locations.main.sv.reviewed.po), [diff](gweather-locations.main.sv.review.diff), [senaste POT](gweather-locations.main.latest-2026-12-05.pot), [granskningslogg](review-audit-2026-12-05.tsv), [TM-träffar, batch 3441–3520](tm-match-batch-3441-3520.json), [validering, batch 3441–3520](validation-batch-3441-3520.json).
 - **Last-Translator:** Daniel Nylander <gnome@danielnylander.se>.
 
 ## Granskad batch 001–080
@@ -328,3 +328,10 @@ Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 nyck
 80 amerikanska ortnamn granskades mot aktuell POT och upstreams `Locations.xml`, inklusive delstatskontext för namn som förekommer i flera delstater. Inga nya översättningar eller rättelser behövdes. 62 rader hade exakta TM-träffar och jämfördes manuellt; de övriga 18 ortnamnen granskades mot källkontexten.
 
 Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 nycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel; den enda varningen gäller den etablerade gemenformen `al-Ayn` från tidigare batch och är dokumenterad där. Strukturell kontroll: inga ändrade strängar i batchen; hela katalogen har 0 tomma och 0 fuzzy poster. Hunspell-SV `sv_SE` flaggade 56 unika namn/ordleder; se [undantagslistan](hunspell-undantag.md). Gitleaks och TM-synkroniseringen dokumenteras i batchunderlaget. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
+
+
+## Granskad batch 3441–3520
+
+80 ortnamn i USA granskades mot aktuell POT och upstreams `Locations.xml`, inklusive delstatskontext för upprepade namn. Ett befintligt mål rättades: `Kap Girardeau` → `Cape Girardeau`, eftersom `Cape` ingår i stadens officiella namn och förblir på engelska i jämförbara namn som `Cape Canaveral` och `Cape Coral`. `Cairo` i Illinois behölls som `Kairo`, en belagd svensk namnform för staden enligt [Nordisk familjebok](https://runeberg.org/nf/kairo-2). Övriga namn behölls. 56 rader hade exakta TM-träffar och granskades manuellt.
+
+Validering mot POT hämtad 2026-12-05: `msgcmp --use-fuzzy` godkänd; 4 927 nycklar matchar. `l10n-lint --language sv --reference <senaste POT>` utan `--gtk`: 0 fel; enda varningen gäller den etablerade gemenformen `al-Ayn` från tidigare batch och är dokumenterad där. Strukturell kontroll: 0 avvikelser i PO/POT-nycklar, platshållare, markup, radbrytningar och acceleratorer. Hunspell-SV `sv_SE` flaggade 46 unika namn/ordleder; se [undantagslistan](hunspell-undantag.md). Gitleaks och TM-synkroniseringen dokumenteras i batchunderlaget. `msgfmt --check` skjuts upp tills hela katalogen är radgranskad. Inget har skickats till Damned Lies.
