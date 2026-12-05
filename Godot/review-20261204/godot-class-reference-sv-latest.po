@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 03:58+0200\n"
+"POT-Creation-Date: 2026-12-05 04:01+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -94651,6 +94651,7 @@ msgstr ""
 msgid ""
 "Sets the name of the [OptionButton] or [CheckBox] with index [param option]."
 msgstr ""
+"Anger namnet på [OptionButton] eller [CheckBox] med indexet [param option]."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94667,6 +94668,12 @@ msgid ""
 "directories when its visibility changes. Be sure to call this method earlier "
 "if you want your changes to have effect."
 msgstr ""
+"Anger listan över senast använda kataloger som delas av alla [FileDialog]-"
+"noder. Den kan användas för att återställa listan som sparats med [method "
+"set_recent_list]. Metoden kan endast anropas från huvudtråden.\n"
+"[b]Obs:[/b] [FileDialog] uppdaterar sin interna [ItemList] med senaste "
+"kataloger när synligheten ändras. Anropa därför metoden innan dess om "
+"ändringarna ska få effekt."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94677,6 +94684,11 @@ msgid ""
 "use_native_dialog] is automatically used to allow limited access to host "
 "file system."
 msgstr ""
+"Omfattningen för filsystemsåtkomsten.\n"
+"[b]Varning:[/b] När projektet byggs för webben kan FileDialog inte komma åt "
+"värddatorns filsystem. I sandlådade Linux- och macOS-miljöer används [member "
+"use_native_dialog] automatiskt för att ge begränsad åtkomst till värddatorns "
+"filsystem."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94685,6 +94697,9 @@ msgid ""
 "[b]Note:[/b] For native file dialogs, this property is only treated as a "
 "hint and may not be respected by specific OS implementations."
 msgstr ""
+"Fildialogrutans aktuella arbetskatalog.\n"
+"[b]Obs:[/b] För inbyggda fildialogrutor är den här egenskapen bara ett "
+"förslag och behöver inte följas av alla operativsystem."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94702,11 +94717,13 @@ msgid ""
 "If [code]true[/code], the context menu will show the \"Delete\" option, "
 "which allows moving files and folders to trash."
 msgstr ""
+"Om [code]true[/code] visar snabbmenyn alternativet \"Ta bort\", som flyttar "
+"filer och mappar till papperskorgen."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
 msgid "Display mode of the dialog's file list."
-msgstr ""
+msgstr "Visningsläget för dialogrutans fillista."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94723,6 +94740,8 @@ msgid ""
 "If [code]true[/code], shows the toggle favorite button and favorite list on "
 "the left side of the dialog."
 msgstr ""
+"Om [code]true[/code] visas knappen för att växla favoriter och favoritlistan "
+"till vänster i dialogrutan."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94734,7 +94753,7 @@ msgstr ""
 #: doc/classes/FileDialog.xml
 #, bbcode-text
 msgid "The dialog's open or save mode, which affects the selection behavior."
-msgstr ""
+msgstr "Dialogrutans öppnings- eller sparläge, som påverkar hur val görs."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94754,6 +94773,12 @@ msgid ""
 "that can be selected instead of [member filename_filter] which is meant to "
 "be set by the user."
 msgstr ""
+"Filtret för filnamn (skiftlägesokänsligt). Om det inte är en tom sträng "
+"visas endast filer vars namn innehåller delsträngen. Användaren kan ändra "
+"[member filename_filter] med filterknappen längst upp i fildialogrutan.\n"
+"Se även [member filters], som ska användas för att begränsa vilka filtyper "
+"som kan väljas. [member filename_filter] är avsett att ställas in av "
+"användaren."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94766,6 +94791,13 @@ msgid ""
 "file extensions, while Android, Linux, and macOS file dialogs also support "
 "MIME types."
 msgstr ""
+"De tillgängliga filtypsfiltren. Varje filtersträng i arrayen ska ha följande "
+"format: [code]*.png,*.jpg,*.jpeg;Image Files;image/png,image/jpeg[/code]. "
+"Filterbeskrivningen är valfri och kan utelämnas. Ange alltid både "
+"filändelser och MIME-typ.\n"
+"[b]Obs:[/b] Inbäddade fildialogrutor och fildialogrutor i Windows stöder "
+"bara filändelser. Dialogrutorna i Android, Linux och macOS stöder även MIME-"
+"typer."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94784,6 +94816,10 @@ msgid ""
 "[constant FILE_MODE_SAVE_FILE]), and the context menu will have the \"New "
 "Folder...\" option."
 msgstr ""
+"Om [code]true[/code] visas knappen för att skapa kataloger (när [constant "
+"FILE_MODE_OPEN_DIR], [constant FILE_MODE_OPEN_ANY] eller [constant "
+"FILE_MODE_SAVE_FILE] används). Snabbmenyn får då också alternativet \"Ny "
+"mapp …\"."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94804,12 +94840,12 @@ msgstr ""
 #, bbcode-text
 msgid ""
 "The title is automatically overridden when [member Window.title] is empty."
-msgstr ""
+msgstr "Titeln åsidosätts automatiskt när [member Window.title] är tom."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
 msgid "Has no effect and always equals to [code]true[/code]."
-msgstr ""
+msgstr "Har ingen effekt och är alltid [code]true[/code]."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94822,7 +94858,7 @@ msgstr ""
 #, bbcode-text
 msgid ""
 "The number of additional [OptionButton]s and [CheckBox]es in the dialog."
-msgstr ""
+msgstr "Antalet extra [OptionButton]- och [CheckBox]-kontroller i dialogrutan."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94831,6 +94867,9 @@ msgid ""
 "[b]Note:[/b] [code]index[/code] is a value in the [code]0 .. option_count - "
 "1[/code] range."
 msgstr ""
+"Standardvärdet för alternativet vid [code]index[/code].\n"
+"[b]Obs:[/b] [code]index[/code] ligger i intervallet [code]0 .. "
+"option_count - 1[/code]."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94839,6 +94878,9 @@ msgid ""
 "[b]Note:[/b] [code]index[/code] is a value in the [code]0 .. option_count - "
 "1[/code] range."
 msgstr ""
+"Namnet på alternativet vid [code]index[/code].\n"
+"[b]Obs:[/b] [code]index[/code] ligger i intervallet [code]0 .. "
+"option_count - 1[/code]."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94847,6 +94889,9 @@ msgid ""
 "[b]Note:[/b] [code]index[/code] is a value in the [code]0 .. option_count - "
 "1[/code] range."
 msgstr ""
+"Värdelistan för alternativet vid [code]index[/code].\n"
+"[b]Obs:[/b] [code]index[/code] ligger i intervallet [code]0 .. "
+"option_count - 1[/code]."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94873,6 +94918,9 @@ msgid ""
 "i.e. user won't be able to go to its parent directory.\n"
 "[b]Note:[/b] This property is ignored by native file dialogs."
 msgstr ""
+"Om den angivna undermappen inte är tom blir den roten för [FileDialog]. "
+"Användaren kan då inte gå till den överordnade katalogen.\n"
+"[b]Obs:[/b] Egenskapen ignoreras av inbyggda fildialogrutor."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94881,6 +94929,9 @@ msgid ""
 "[b]Note:[/b] This property is ignored by native file dialogs on Android and "
 "Linux."
 msgstr ""
+"Om [code]true[/code] visar dialogrutan dolda filer.\n"
+"[b]Obs:[/b] Egenskapen ignoreras av inbyggda fildialogrutor i Android och "
+"Linux."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
@@ -94902,6 +94953,23 @@ msgid ""
 "properties can't be modified once the dialog is shown.\n"
 "[b]Note:[/b] This property is ignored in [EditorFileDialog]."
 msgstr ""
+"Om [code]true[/code] och den aktuella [DisplayServer] stöder det används "
+"operativsystemets inbyggda dialogruta i stället för den anpassade.\n"
+"[b]Obs:[/b] Inbyggda dialogrutor kan sända signalerna [signal dir_selected], "
+"[signal file_selected], [signal files_selected] och [signal "
+"AcceptDialog.canceled].\n"
+"[b]Obs:[/b] I Android stöds detta endast med åtkomstläget [constant "
+"ACCESS_FILESYSTEM]. För [constant ACCESS_RESOURCES] och [constant "
+"ACCESS_USERDATA] använder systemet den anpassade FileDialog-rutan i "
+"stället.\n"
+"[b]Obs:[/b] Sandlådade appar i Linux och macOS använder alltid inbyggda "
+"dialogrutor för att komma åt värddatorns filsystem.\n"
+"[b]Obs:[/b] I macOS sparar sandlådade appar bokmärken med säkerhetsomfång "
+"för att behålla åtkomsten till öppnade mappar mellan sessioner. Använd "
+"[method OS.get_granted_permissions] för att hämta sparade bokmärken.\n"
+"[b]Obs:[/b] Inbyggda dialogrutor är isolerade från basprocessen. Därför går "
+"det inte att ändra egenskaper för fildialogrutan efter att den har visats.\n"
+"[b]Obs:[/b] Egenskapen ignoreras i [EditorFileDialog]."
 
 #: doc/classes/FileDialog.xml
 #, bbcode-text
