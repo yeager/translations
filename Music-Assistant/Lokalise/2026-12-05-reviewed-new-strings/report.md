@@ -1,18 +1,17 @@
 # Music Assistant: Lokalise-granskning 2026-12-05
 
-Granskade och sparade 78 nytillkomna svenska mål i fyra Lokalise-projekt.
+Granskade 78 nytillkomna tomma svenska mål och sju tidigare ogranskade Music Quiz-strängar. Alla sparades eller uppdaterades via API och lästes tillbaka.
 
-| Projekt | Nycklar | Tomma före | Tomma efter |
+| Projekt | Nycklar | Tomma mål | Ogranskade mål |
 |---|---:|---:|---:|
-| frontend | 3300 | 41 | 0 |
-| mobile | 685 | 18 | 0 |
-| server | 4573 | 10 | 0 |
-| desktop | 181 | 9 | 0 |
+| frontend | 3300 | 0 | 0 |
+| mobile | 685 | 0 | 0 |
+| server | 4573 | 0 | 0 |
+| desktop | 181 | 0 | 0 |
 
 ## Kontroll
 
-- Icke-tomma API-readback: 78/78
-- Verifierade mål (`is_unverified=false`): 78/78
-- Platshållare kontrollerade: 78/78
-- TMX: 78 nya poster, 543 unika TUID:er, giltig XML.
-- Lokalise kunde inte sätta `is_reviewed` med aktuell behörighet (HTTP 403); sparade mål är ändå återlästa och `is_unverified=false`.
+- Readback: 85/85 manuellt granskade mål är icke-tomma och `is_unverified=false`.
+- Platshållare kontrollerade: 85/85.
+- TMX innehåller 85 uppdaterade/granskade poster från denna granskning; XML och unika TUID:er validerade.
+- `is_reviewed=true` kunde inte sättas eftersom API-rollen saknar behörighet (HTTP 403).
