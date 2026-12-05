@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 14:34+0000\n"
+"PO-Revision-Date: 2026-12-05 14:35+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -129025,6 +129025,10 @@ msgid ""
 "of the original parent node, but [i]before[/i] all original child nodes have "
 "been reparented to [param node]."
 msgstr ""
+"Skickas när den här noden ersätts av [param node], se [method replace_by].\n"
+"Signalen skickas [i]efter[/i] att [param node] har lagts till som "
+"underordnad nod till den ursprungliga föräldern, men [i]innan[/i] alla "
+"ursprungliga underordnade noder har fått [param node] som ny förälder."
 
 #: doc/classes/Node.xml
 msgid ""
@@ -129042,6 +129046,9 @@ msgid ""
 "This signal is emitted [i]after[/i] the related [constant "
 "NOTIFICATION_EXIT_TREE] notification."
 msgstr ""
+"Skickas när noden har lämnat trädet och inte längre är aktiv.\n"
+"Signalen skickas [i]efter[/i] det tillhörande meddelandet [constant "
+"NOTIFICATION_EXIT_TREE]."
 
 #: doc/classes/Node.xml
 msgid ""
@@ -129051,6 +129058,11 @@ msgid ""
 "This signal is emitted [i]after[/i] the node's [method _exit_tree], and "
 "[i]before[/i] the related [constant NOTIFICATION_EXIT_TREE]."
 msgstr ""
+"Skickas precis innan noden ska lämna trädet. Noden är fortfarande giltig. "
+"Det här är därför rätt plats för avinitialisering (eller en ”destruktor”, om "
+"man så vill).\n"
+"Signalen skickas [i]efter[/i] nodens [method _exit_tree] och [i]innan[/i] "
+"det tillhörande meddelandet [constant NOTIFICATION_EXIT_TREE]."
 
 #: doc/classes/Node.xml
 msgid ""
@@ -129059,6 +129071,10 @@ msgid ""
 "This notification is received [i]before[/i] the related [signal "
 "tree_entered] signal."
 msgstr ""
+"Meddelande som tas emot när noden går in i ett [SceneTree]. Se [method "
+"_enter_tree].\n"
+"Meddelandet tas emot [i]före[/i] den tillhörande signalen [signal "
+"tree_entered]."
 
 #: doc/classes/Node.xml
 msgid ""
@@ -129068,12 +129084,19 @@ msgid ""
 "signal.\n"
 "This notification is sent in reversed order."
 msgstr ""
+"Meddelande som tas emot när noden ska lämna ett [SceneTree]. Se [method "
+"_exit_tree].\n"
+"Meddelandet tas emot [i]efter[/i] den tillhörande signalen [signal "
+"tree_exiting].\n"
+"Meddelandet skickas i omvänd ordning."
 
 #: doc/classes/Node.xml
 msgid ""
 "This notification is no longer sent by the engine. Use [constant "
 "NOTIFICATION_CHILD_ORDER_CHANGED] instead."
 msgstr ""
+"Motorn skickar inte längre det här meddelandet. Använd [constant "
+"NOTIFICATION_CHILD_ORDER_CHANGED] i stället."
 
 #: doc/classes/Node.xml
 msgid "Notification received when the node is ready. See [method _ready]."
@@ -129082,12 +129105,14 @@ msgstr "Avisering som skickas ut när noden är klar. Se [method _ready]."
 #: doc/classes/Node.xml
 msgid ""
 "Notification received when the node is paused. See [member process_mode]."
-msgstr ""
+msgstr "Meddelande som tas emot när noden pausas. Se [member process_mode]."
 
 #: doc/classes/Node.xml
 msgid ""
 "Notification received when the node is unpaused. See [member process_mode]."
 msgstr ""
+"Meddelande som tas emot när noden återupptas efter en paus. Se [member "
+"process_mode]."
 
 #: doc/classes/Node.xml
 msgid ""
@@ -129095,12 +129120,17 @@ msgid ""
 "is_physics_processing] returns [code]true[/code]. See [method "
 "_physics_process]."
 msgstr ""
+"Meddelande som tas emot från trädet för varje fysikbildruta när [method "
+"is_physics_processing] returnerar [code]true[/code]. Se [method "
+"_physics_process]."
 
 #: doc/classes/Node.xml
 msgid ""
 "Notification received from the tree every rendered frame when [method "
 "is_processing] returns [code]true[/code]. See [method _process]."
 msgstr ""
+"Meddelande som tas emot från trädet för varje renderad bildruta när [method "
+"is_processing] returnerar [code]true[/code]. Se [method _process]."
 
 #: doc/classes/Node.xml
 msgid ""
@@ -129108,6 +129138,10 @@ msgid ""
 "[method add_child] and [method add_sibling]).\n"
 "[b]Note:[/b] This does [i]not[/i] mean that the node entered the [SceneTree]."
 msgstr ""
+"Meddelande som tas emot när noden blir en underordnad nod till en annan nod "
+"(se [method add_child] och [method add_sibling]).\n"
+"[b]Observera:[/b] Det betyder [i]inte[/i] att noden har gått in i "
+"[SceneTree]."
 
 #: doc/classes/Node.xml
 msgid ""
@@ -129115,6 +129149,9 @@ msgid ""
 "this node.\n"
 "[b]Note:[/b] This does [i]not[/i] mean that the node exited the [SceneTree]."
 msgstr ""
+"Meddelande som tas emot när föräldernoden anropar [method remove_child] för "
+"den här noden.\n"
+"[b]Observera:[/b] Det betyder [i]inte[/i] att noden har lämnat [SceneTree]."
 
 #: doc/classes/Node.xml
 msgid ""
