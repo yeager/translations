@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 02:13+0200\n"
+"POT-Creation-Date: 2026-12-05 02:16+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -79003,6 +79003,8 @@ msgid ""
 "Use [method add_dock] instead, with [member EditorDock.default_slot] set to "
 "[constant EditorDock.DOCK_SLOT_MAIN_SCREEN]."
 msgstr ""
+"Använd i stället [method add_dock] och ange [constant "
+"EditorDock.DOCK_SLOT_MAIN_SCREEN] för [member EditorDock.default_slot]."
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79013,6 +79015,11 @@ msgid ""
 "You can add a main screen dock by using [EditorDock] with [constant "
 "EditorDock.DOCK_LAYOUT_MAIN_SCREEN] as available layout."
 msgstr ""
+"Returnerar [code]true[/code] om detta är ett redigerartillägg för "
+"huvudskärmen (det visas i väljaren för arbetsyta tillsammans med [b]2D[/b], "
+"[b]3D[/b], [b]Script[/b], [b]Game[/b] och [b]Asset Store[/b]).\n"
+"Du kan lägga till en docka på huvudskärmen genom att ange [constant "
+"EditorDock.DOCK_LAYOUT_MAIN_SCREEN] som layout i [EditorDock]."
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79042,6 +79049,17 @@ msgid ""
 "editor's Output panel unless [member EditorSettings.run/output/"
 "always_clear_output_on_play] is [code]false[/code]."
 msgstr ""
+"Funktionen anropas när en enskild scen ska köras i redigeraren. [param args] "
+"är en lista med kommandoradsargument som skickas till den nya Godot-"
+"instansen. Listan ersätts med den som funktionen returnerar.\n"
+"[codeblock]\n"
+"func _run_scene(scene, args):\n"
+"\targs.append(\"--an-extra-argument\")\n"
+"\treturn args\n"
+"[/codeblock]\n"
+"[b]Obs:[/b] Text som skrivs ut i metoden visas inte i redigerarens utdata-"
+"panel, såvida inte [member EditorSettings.run/output/"
+"always_clear_output_on_play] är [code]false[/code]."
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79065,6 +79083,15 @@ msgid ""
 "\tpreferred_color = data.get(\"my_color\", Color.WHITE)\n"
 "[/codeblock]"
 msgstr ""
+"Återställer tillståndet som sparats med [method _get_state]. Metoden anropas "
+"när den aktiva scenfliken ändras i redigeraren.\n"
+"[b]Obs:[/b] Insticksprogrammet måste implementera [method _get_plugin_name], "
+"annars identifieras det inte och metoden anropas inte.\n"
+"[codeblock]\n"
+"func _set_state(data):\n"
+"\tzoom = data.get(\"zoom\", 1.0)\n"
+"\tpreferred_color = data.get(\"my_color\", Color.WHITE)\n"
+"[/codeblock]"
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79080,6 +79107,17 @@ msgid ""
 "Color.WHITE)\n"
 "[/codeblock]"
 msgstr ""
+"Återställer insticksprogrammets gränssnittslayout och data som sparats med "
+"[method _get_window_layout]. Metoden anropas för varje insticksprogram när "
+"redigeraren startar. Läs in sparade data från den angivna "
+"konfigurationsfilen [param configuration].\n"
+"[codeblock]\n"
+"func _set_window_layout(configuration):\n"
+"\t$Window.position = configuration.get_value(\"MyPlugin\", "
+"\"window_position\", Vector2())\n"
+"\t$Icon.modulate = configuration.get_value(\"MyPlugin\", \"icon_color\", "
+"Color.WHITE)\n"
+"[/codeblock]"
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79095,6 +79133,10 @@ msgid ""
 "the plugin will be added.\n"
 "[b]Note:[/b] A plugin instance can belong only to a single context menu slot."
 msgstr ""
+"Lägger till ett insticksprogram i kontextmenyn. [param slot] anger i vilken "
+"kontextmeny det ska läggas till.\n"
+"[b]Obs:[/b] En instans av ett insticksprogram kan bara tillhöra en enda "
+"plats i en kontextmeny."
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79102,6 +79144,8 @@ msgid ""
 "Use [method add_dock] instead, with [member EditorDock.default_slot] set to "
 "[constant EditorDock.DOCK_SLOT_BOTTOM]."
 msgstr ""
+"Använd i stället [method add_dock] och ange [constant "
+"EditorDock.DOCK_SLOT_BOTTOM] för [member EditorDock.default_slot]."
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79119,6 +79163,18 @@ msgid ""
 "Settings for inspiration. By convention, they all use the [kbd]Alt[/kbd] "
 "modifier."
 msgstr ""
+"Lägger till en kontroll i panelen längst ned (tillsammans med Utdata, "
+"Felsökning, Animation med flera). Returnerar en referens till en knapp som "
+"ligger utanför scenens träd. Du ansvarar för att visa eller dölja knappen "
+"när det behövs. När insticksprogrammet inaktiveras ska du ta bort den "
+"anpassade kontrollen med [method remove_control_from_bottom_panel] och "
+"frigöra den med [method Node.queue_free].\n"
+"[param shortcut] är ett kortkommando som växlar panelens synlighet när det "
+"aktiveras. Kortkommandot anges bara när kontrollen läggs till i panelen "
+"längst ned.\n"
+"[b]Obs:[/b] Se redigerarens standardkortkommandon för panelen längst ned "
+"under Redigerarinställningar. De använder alla modifieraren [kbd]Alt[/kbd] "
+"enligt konvention."
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79130,6 +79186,11 @@ msgid ""
 "with [method remove_control_from_container] and free it with [method "
 "Node.queue_free]."
 msgstr ""
+"Lägger till en anpassad kontroll i en behållare i redigerarens gränssnitt.\n"
+"Du måste själv styra synligheten för de anpassade kontrollerna och troligen "
+"dölja dem när de har lagts till.\n"
+"När insticksprogrammet inaktiveras ska du ta bort kontrollen med [method "
+"remove_control_from_container] och frigöra den med [method Node.queue_free]."
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79148,6 +79209,13 @@ msgid ""
 "Optionally, you can specify a shortcut parameter. When pressed, this "
 "shortcut will open and focus the dock."
 msgstr ""
+"Lägger till kontrollen på en viss dockplats.\n"
+"Om dockan flyttas medan insticksprogrammet är aktivt sparar redigeraren "
+"dockans nya position till kommande sessioner.\n"
+"När insticksprogrammet inaktiveras ska du ta bort kontrollen med [method "
+"remove_control_from_docks] och frigöra den med [method Node.queue_free].\n"
+"Du kan även ange ett kortkommando. När det aktiveras öppnas dockan och får "
+"fokus."
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79166,6 +79234,19 @@ msgid ""
 "[b]Note:[/b] Custom types added this way are not true classes. They are just "
 "a helper to create a node with specific script."
 msgstr ""
+"Lägger till en anpassad typ som visas i listan över noder eller resurser.\n"
+"När du väljer en nod eller resurs instansieras bastypen (till exempel "
+"\"Node3D\", \"Control\" eller \"Resource\"). Därefter läses skriptet in och "
+"kopplas till objektet.\n"
+"[b]Obs:[/b] Bastypen är basklassen i motorns klasshierarki som typen ärver "
+"från, inte någon anpassad typ som den ärver från.\n"
+"Använd den virtuella metoden [method _handles] för att kontrollera om det "
+"anpassade objektet redigeras genom att granska skriptet eller använda "
+"nyckelordet [code]is[/code].\n"
+"Vid körning är objektet en vanlig instans med ett skript, så funktionen "
+"behöver inte anropas då.\n"
+"[b]Obs:[/b] Anpassade typer som läggs till på det här sättet är inte riktiga "
+"klasser, utan ett hjälpmedel för att skapa en nod med ett visst skript."
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79183,6 +79264,9 @@ msgid ""
 "When your plugin is deactivated, make sure to remove your custom dock with "
 "[method remove_dock] and free it with [method Node.queue_free]."
 msgstr ""
+"Lägger till en ny docka.\n"
+"När insticksprogrammet inaktiveras ska du ta bort den anpassade dockan med "
+"[method remove_dock] och frigöra den med [method Node.queue_free]."
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79190,6 +79274,8 @@ msgid ""
 "Registers a new [EditorExportPlatform]. Export platforms provides "
 "functionality of exporting to the specific platform."
 msgstr ""
+"Registrerar en ny [EditorExportPlatform]. Exportplattformar innehåller "
+"funktioner för att exportera till den plattformen."
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79248,6 +79334,25 @@ msgid ""
 "[/gdscript]\n"
 "[/codeblocks]"
 msgstr ""
+"Registrerar ett nytt [EditorInspectorPlugin]. Inspektörstillägg utökar "
+"[EditorInspector] och tillhandahåller anpassade inställningsverktyg för "
+"objektets egenskaper.\n"
+"[b]Obs:[/b] Ta alltid bort det registrerade [EditorInspectorPlugin] med "
+"[method remove_inspector_plugin] när [EditorPlugin] inaktiveras, så undviker "
+"du resursläckor och oväntat beteende.\n"
+"[codeblocks]\n"
+"[gdscript]\n"
+"const MyInspectorPlugin = preload(\"res://addons/your_addon/path/to/your/"
+"script.gd\")\n"
+"var inspector_plugin = MyInspectorPlugin.new()\n"
+"\n"
+"func _enter_tree():\n"
+"\tadd_inspector_plugin(inspector_plugin)\n"
+"\n"
+"func _exit_tree():\n"
+"\tremove_inspector_plugin(inspector_plugin)\n"
+"[/gdscript]\n"
+"[/codeblocks]"
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79298,6 +79403,12 @@ msgid ""
 "If [param first_priority] is [code]true[/code], the new import plugin is "
 "inserted first in the list and takes precedence over pre-existing plugins."
 msgstr ""
+"Lägger till ett [EditorScenePostImportPlugin]. Med dessa insticksprogram kan "
+"du anpassa importen av 3D-resurser genom att lägga till alternativ i "
+"importdialogerna.\n"
+"Om [param first_priority] är [code]true[/code] placeras det nya "
+"importinsticksprogrammet först i listan och prioriteras framför befintliga "
+"insticksprogram."
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
@@ -79316,6 +79427,9 @@ msgid ""
 "name]. Use [method remove_tool_menu_item] on plugin clean up to remove the "
 "menu."
 msgstr ""
+"Lägger till en anpassad undermeny i [PopupMenu] under [b]Projekt > Verktyg >"
+"[/b] [param name]. Anropa [method remove_tool_menu_item] när du tar bort "
+"insticksprogrammet, så tas menyn också bort."
 
 #: doc/classes/EditorPlugin.xml
 #, bbcode-text
