@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Swedish (Godot Engine)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 05:09+0200\n"
+"POT-Creation-Date: 2026-12-05 05:11+0200\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -102849,28 +102849,29 @@ msgstr ""
 #: modules/gltf/doc_classes/GLTFMesh.xml
 #, bbcode-text
 msgid "An array of floats representing the blend weights of the mesh."
-msgstr ""
+msgstr "En matris med flyttal som anger nätets blandningsvikter."
 
 #: modules/gltf/doc_classes/GLTFMesh.xml
 #, bbcode-text
 msgid ""
 "An array of Material objects representing the materials used in the mesh."
 msgstr ""
+"En matris med [Material]-objekt som anger vilka material som används i nätet."
 
 #: modules/gltf/doc_classes/GLTFMesh.xml
 #, bbcode-text
 msgid "The [ImporterMesh] object representing the mesh itself."
-msgstr ""
+msgstr "Objektet [ImporterMesh] som representerar själva nätet."
 
 #: modules/gltf/doc_classes/GLTFMesh.xml
 #, bbcode-text
 msgid "The original name of the mesh."
-msgstr ""
+msgstr "Nätets ursprungliga namn."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
 msgid "glTF node class."
-msgstr ""
+msgstr "Klass för glTF-noder."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
@@ -102883,11 +102884,18 @@ msgid ""
 "the glTF file. You can extend a glTF node with additional properties by "
 "using [method get_additional_data] and [method set_additional_data]."
 msgstr ""
+"Representerar en glTF-nod. glTF-noder kan ha namn, transformeringar, barn "
+"(andra glTF-noder) och mer specialiserade egenskaper som representeras av "
+"egna klasser.\n"
+"GlTF-noder finns vanligtvis i [GLTFState], som innehåller alla data från en "
+"glTF-fil. De flesta egenskaperna hos GLTFNode är index till andra data i "
+"glTF-filen. Du kan utöka en glTF-nod med ytterligare egenskaper med "
+"metoderna [method get_additional_data] och [method set_additional_data]."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
 msgid "glTF scene and node spec"
-msgstr ""
+msgstr "Specifikation för glTF-scener och noder"
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
@@ -102906,6 +102914,13 @@ msgid ""
 "match the extension name in the glTF file), and the return value can be "
 "anything you set. If nothing was set, the return value is [code]null[/code]."
 msgstr ""
+"Hämtar ytterligare valfria data från den här instansen av [GLTFNode]. Detta "
+"kan användas för att lagra tillståndsdata per nod i klasser som utökar "
+"[GLTFDocumentExtension], vilket är viktigt eftersom de är tillståndslösa.\n"
+"Argumentet ska vara namnet på klassen som utökar [GLTFDocumentExtension]; "
+"det behöver inte överensstämma med tilläggsnamnet i glTF-filen. Returvärdet "
+"kan vara valfria data som du har angett. Om inga data har angetts returneras "
+"[code]null[/code]."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
@@ -102919,6 +102934,14 @@ msgid ""
 "[code]^\"A/B/C/Bone1/Bone2/Bone3\"[/code] if [code]false[/code] will become "
 "[code]^\"A/B/C/Skeleton3D:Bone3\"[/code]."
 msgstr ""
+"Returnerar den [NodePath] som glTF-noden får i Godots scenträd efter import. "
+"Detta är användbart när pekare till glTF-objektmodellen importeras med "
+"[GLTFObjectModelProperty], till exempel för att hantera tillägg som "
+"[code]KHR_animation_pointer[/code] eller [code]KHR_interactivity[/code].\n"
+"Om [param handle_skeletons] är [code]true[/code] löses sökvägar till "
+"skelettbenens glTF-noder korrekt. En sökväg som till exempel skulle vara "
+"[code]^\"A/B/C/Bone1/Bone2/Bone3\"[/code] när värdet är [code]false[/code] "
+"blir [code]^\"A/B/C/Skeleton3D:Bone3\"[/code]."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
@@ -102930,6 +102953,12 @@ msgid ""
 "to match the extension name in the glTF file), and the second argument can "
 "be anything you want."
 msgstr ""
+"Anger ytterligare valfria data i den här instansen av [GLTFNode]. Detta kan "
+"användas för att lagra tillståndsdata per nod i klasser som utökar "
+"[GLTFDocumentExtension], vilket är viktigt eftersom de är tillståndslösa.\n"
+"Det första argumentet ska vara namnet på klassen som utökar "
+"[GLTFDocumentExtension]; det behöver inte överensstämma med tilläggsnamnet i "
+"glTF-filen. Det andra argumentet kan vara valfria data."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
@@ -102938,6 +102967,9 @@ msgid ""
 "[GLTFState] that describes the camera's properties. If [code]-1[/code], this "
 "node is not a camera."
 msgstr ""
+"Om den här glTF-noden är en kamera är detta indexet för den [GLTFCamera] i "
+"[GLTFState] som beskriver kamerans egenskaper. Om värdet är [code]-1[/code] "
+"är noden inte en kamera."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
@@ -102945,6 +102977,8 @@ msgid ""
 "The indices of the child nodes in the [GLTFState]. If this glTF node has no "
 "children, this will be an empty array."
 msgstr ""
+"Indexen för barnnoderna i [GLTFState]. Om den här glTF-noden inte har några "
+"barn är värdet en tom matris."
 
 #: modules/gltf/doc_classes/GLTFNode.xml
 #, bbcode-text
