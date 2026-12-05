@@ -1946,3 +1946,9 @@ Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspe
 Translated 12 MarginContainer, position marker, and Material entries. Preserved the GDScript/C# examples. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,194 translated, 6,499 empty, 2 fuzzy of 24,695.
 
 Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers/example code; no Swedish prose words with three identical consecutive letters.
+
+## Class reference batch 423 — 2026-12-05
+
+Translated 12 Material and MenuBar descriptions, including render priority and right-to-left menu styles. Uploaded the complete PO and verified with a second full download. Weblate accepted 12 entries; verified counts: 18,206 translated, 6,487 empty, 2 fuzzy of 24,695.
+
+Validation: l10n-lint 0 issues; svlang writing rules pass; msgfmt passes; Hunspell-sv reviewed, with technical identifiers; no Swedish prose words with three identical consecutive letters.
