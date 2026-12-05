@@ -21,7 +21,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Godot Engine class reference\n"
 "Report-Msgid-Bugs-To: https://github.com/godotengine/godot\n"
-"PO-Revision-Date: 2026-12-05 20:30+0000\n"
+"PO-Revision-Date: 2026-12-05 20:32+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/godot-engine/"
@@ -224973,18 +224973,24 @@ msgid ""
 "The width of the 9-patch's left column. Only effective if [member "
 "nine_patch_stretch] is [code]true[/code]."
 msgstr ""
+"Bredden på den vänstra kolumnen i 9-fältsrutan. Gäller endast om [member "
+"nine_patch_stretch] är [code]true[/code]."
 
 #: doc/classes/TextureProgressBar.xml
 msgid ""
 "The width of the 9-patch's right column. Only effective if [member "
 "nine_patch_stretch] is [code]true[/code]."
 msgstr ""
+"Bredden på den högra kolumnen i 9-fältsrutan. Gäller endast om [member "
+"nine_patch_stretch] är [code]true[/code]."
 
 #: doc/classes/TextureProgressBar.xml
 msgid ""
 "The height of the 9-patch's top row. Only effective if [member "
 "nine_patch_stretch] is [code]true[/code]."
 msgstr ""
+"Höjden på den översta raden i 9-fältsrutan. Gäller endast om [member "
+"nine_patch_stretch] är [code]true[/code]."
 
 #: doc/classes/TextureProgressBar.xml
 msgid ""
@@ -225033,14 +225039,17 @@ msgid ""
 "is similar to [member CanvasItem.modulate], except it only affects this "
 "specific texture instead of the entire node."
 msgstr ""
+"Multiplicerar färgen för fältets textur [member texture_over]. Effekten "
+"liknar [member CanvasItem.modulate], men påverkar endast den här texturen "
+"och inte hela noden."
 
 #: doc/classes/TextureProgressBar.xml
 msgid "Multiplies the color of the bar's [member texture_progress] texture."
-msgstr ""
+msgstr "Multiplicerar färgen för fältets textur [member texture_progress]."
 
 #: doc/classes/TextureProgressBar.xml
 msgid "Multiplies the color of the bar's [member texture_under] texture."
-msgstr ""
+msgstr "Multiplicerar färgen för fältets textur [member texture_under]."
 
 #: doc/classes/TextureProgressBar.xml
 msgid "The [member texture_progress] fills from left to right."
@@ -225109,7 +225118,7 @@ msgstr ""
 
 #: doc/classes/TextureRect.xml
 msgid "A control that displays a texture."
-msgstr ""
+msgstr "En kontroll som visar en textur."
 
 #: doc/classes/TextureRect.xml
 msgid ""
@@ -225121,6 +225130,13 @@ msgid ""
 "[member texture]'s size. If you want it to be smaller, set [member "
 "expand_mode] to [constant EXPAND_IGNORE_SIZE]."
 msgstr ""
+"En kontroll som visar en textur, till exempel en ikon i ett grafiskt "
+"användargränssnitt. Texturens placering kan styras med egenskapen [member "
+"stretch_mode]. Den kan skalas, upprepas eller centreras i sin "
+"begränsningsruta.\n"
+"Som standard är [TextureRect]:s minsta storlek samma som den tilldelade "
+"texturens storlek ([member texture]). Om du vill göra den mindre anger du "
+"[constant EXPAND_IGNORE_SIZE] för [member expand_mode]."
 
 #: doc/classes/TextureRect.xml
 msgid ""
@@ -225129,15 +225145,20 @@ msgid ""
 "may result in unstable behavior in some [Container] controls. This behavior "
 "may be re-evaluated and changed in the future."
 msgstr ""
+"Användning av [constant EXPAND_FIT_WIDTH], [constant "
+"EXPAND_FIT_WIDTH_PROPORTIONAL], [constant EXPAND_FIT_HEIGHT] eller [constant "
+"EXPAND_FIT_HEIGHT_PROPORTIONAL] kan ge instabilt beteende i vissa "
+"[Container]-kontroller. Beteendet kan komma att utvärderas på nytt och "
+"ändras i framtiden."
 
 #: doc/classes/TextureRect.xml
 msgid "Defines how minimum size is determined based on the texture's size."
-msgstr ""
+msgstr "Anger hur den minsta storleken bestäms utifrån texturens storlek."
 
 #: doc/classes/TextureRect.xml
 msgid ""
 "Controls the texture's behavior when resizing the node's bounding rectangle."
-msgstr ""
+msgstr "Styr hur texturen beter sig när nodens begränsningsruta ändrar storlek."
 
 #: doc/classes/TextureRect.xml
 msgid "The node's [Texture2D] resource."
@@ -225194,6 +225215,9 @@ msgid ""
 "[b]Note:[/b] [constant STRETCH_TILE] mode is not supported for [member "
 "texture] set to an [AtlasTexture] with non-zero [member AtlasTexture.margin]."
 msgstr ""
+"Upprepar texturen i nodens begränsningsruta.\n"
+"[b]Obs![/b] Läget [constant STRETCH_TILE] stöds inte om [member texture] har "
+"tilldelats en [AtlasTexture] vars [member AtlasTexture.margin] inte är noll."
 
 #: doc/classes/TextureRect.xml
 msgid ""
@@ -225206,6 +225230,8 @@ msgstr ""
 #: doc/classes/TextureStreaming.xml
 msgid "Manages dynamic texture mipmap streaming to optimize VRAM usage."
 msgstr ""
+"Hanterar dynamisk strömning av texturens mipmapnivåer för att optimera VRAM-"
+"användningen."
 
 #: doc/classes/TextureStreaming.xml
 msgid ""
@@ -225226,6 +225252,23 @@ msgid ""
 "([member ProjectSettings.rendering/textures/streaming/enabled]) and textures "
 "must be imported with streaming support to use this feature."
 msgstr ""
+"Singletonen TextureStreaming hanterar dynamisk in- och urläsning av "
+"texturens mipmapnivåer utifrån vad som är synligt i den aktuella bildrutan. "
+"Detta gör att projekt med många stora texturer kan minska VRAM-användningen "
+"avsevärt och samtidigt bibehålla den visuella kvaliteten för synliga "
+"texturer.\n"
+"Texturströmning analyserar återkoppling från shadern för att avgöra vilka "
+"texturer som används aktivt och med vilken upplösning de visas. Mipmapnivåer "
+"med högre upplösning för texturer som är långt från kameran eller inte "
+"synliga läses ut för att spara VRAM, medan texturer nära kameran läses in "
+"med högre upplösning.\n"
+"Systemet har en minnesbudgetfunktion som automatiskt hanterar "
+"texturupplösningar så att en angiven VRAM-gräns inte överskrids. Om budgeten "
+"överskrids prioriteras texturer utifrån hur nyligen de användes och hur stor "
+"del av skärmen de täcker.\n"
+"[b]Obs![/b] Texturströmning måste vara aktiverad i projektinställningarna "
+"([member ProjectSettings.rendering/textures/streaming/enabled]), och "
+"texturerna måste ha importerats med stöd för strömning."
 
 #: doc/classes/TextureStreaming.xml
 msgid ""
@@ -225237,6 +225280,12 @@ msgid ""
 "ensure all textures are at their optimal resolution without a visible "
 "transition."
 msgstr ""
+"Tvingar alla köade texturströmningsåtgärder att slutföras omedelbart, utan "
+"den vanliga gradvisa övergången och begränsningen av I/O. Mipmapnivåer läses "
+"då omedelbart in eller ut för att nå målupplösningen för alla hanterade "
+"texturer. Därefter skickas signalen [signal flush_completed]. Användbart vid "
+"laddningsskärmar eller när spelaren teleporteras, så att alla texturer får "
+"optimal upplösning utan synlig övergång."
 
 #: doc/classes/TextureStreaming.xml
 msgid ""
@@ -225244,6 +225293,9 @@ msgid ""
 "represents the total memory consumed by all streamed textures at their "
 "currently loaded mipmap levels."
 msgstr ""
+"Returnerar den aktuella VRAM-användningen för strömmade texturer i byte. "
+"Detta är den totala mängden minne som används av alla strömmade texturer vid "
+"deras nuvarande inlästa mipmapnivåer."
 
 #: doc/classes/TextureStreaming.xml
 msgid ""
@@ -225254,6 +225306,13 @@ msgid ""
 "default from [member ProjectSettings.rendering/textures/streaming/max_lod]; "
 "when no override is active this property returns [code]-1[/code]."
 msgstr ""
+"Åsidosätter den högsta LOD-nivån (mipmapnivån) som kan läsas in för "
+"strömmade texturer under körning. Lägre värden ger högre upplösning på "
+"texturerna. Giltiga värden är [code]0[/code] (full upplösning) till "
+"[code]13[/code] (lägsta upplösning). Värden utanför intervallet rensar "
+"åsidosättningen och använder standardvärdet från [member "
+"ProjectSettings.rendering/textures/streaming/max_lod]. När ingen "
+"åsidosättning är aktiv returnerar egenskapen [code]-1[/code]."
 
 #: doc/classes/TextureStreaming.xml
 msgid ""
@@ -225264,6 +225323,12 @@ msgid ""
 "the default from [member ProjectSettings.rendering/textures/streaming/"
 "memory_budget_mb]."
 msgstr ""
+"Åsidosätter minnesbudgeten för strömmade texturer under körning (i megabyte)"
+". Om budgeten överskrids sänker systemet texturupplösningen så att den hålls "
+"inom gränsen. Värdet [code]UINT32_MAX[/code] ([code]4294967295[/code], det "
+"största osignerade 32-bitars heltalet) inaktiverar åsidosättningen och "
+"använder standardvärdet från [member ProjectSettings.rendering/textures/"
+"streaming/memory_budget_mb]."
 
 #: doc/classes/TextureStreaming.xml
 msgid ""
@@ -225274,6 +225339,13 @@ msgid ""
 "ProjectSettings.rendering/textures/streaming/min_lod]; when no override is "
 "active this property returns [code]-1[/code]."
 msgstr ""
+"Åsidosätter den lägsta LOD-nivån (mipmapnivån) som texturer börjar på när de "
+"läses in. Högre värden ger lägre ursprunglig upplösning. Giltiga värden är "
+"[code]0[/code] (full upplösning) till [code]13[/code] (lägsta upplösning). "
+"Värden utanför intervallet rensar åsidosättningen och använder "
+"standardvärdet från [member ProjectSettings.rendering/textures/streaming/"
+"min_lod]. När ingen åsidosättning är aktiv returnerar egenskapen [code]-1[/"
+"code]."
 
 #: doc/classes/TextureStreaming.xml
 msgid ""
@@ -225281,6 +225353,9 @@ msgid ""
 "flush_texture_streaming] has been called and all managed textures have "
 "reached their target resolutions."
 msgstr ""
+"Skickas ut när en tömning av texturströmningen har slutförts, efter att "
+"[method flush_texture_streaming] anropats och alla hanterade texturer nått "
+"sina målupplösningar."
 
 #: doc/classes/Theme.xml
 msgid "A resource used for styling/skinning [Control]s and [Window]s."

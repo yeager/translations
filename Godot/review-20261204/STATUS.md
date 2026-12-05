@@ -2968,3 +2968,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
 - Current component totals: 24,695 entries, 23,144 translated, 1,551 empty, 2 fuzzy.
 - `msgfmt --check` passes. Isolated-batch `l10n-lint` reports 0 errors; one duplicate-word warning is a markup false positive in code values. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are UI/graphics vocabulary.
+
+### Batch 604 — 2026-12-05
+- Added 20 reviewed Class Reference translations about NinePatch dimensions, texture controls, and dynamic texture streaming.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,164 translated, 1,531 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are GPU/texture terminology and literal code values.
