@@ -368,3 +368,10 @@
 - Verified exact entry-by-entry changes: 21,553 translated, 8,169 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 72.5%; failing checks remain 1,563.
 - Preserved API identifiers, inline code, emphasis, RST references and class names; used `fysikbildruta`, `trådpool` and `trådsäker` consistently.
 - `msgfmt --check` and all three delta-only `l10n-lint` checks (terminology, capitalization and default) passed. Swedish prose triple-letter scan passed. `svlang` rated the text 9.2/10 with one false-positive suggestion on `kommunicera`; Hunspell flags were reviewed as API names and technical compounds.
+
+## Batch 052
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on NavigationAgent avoidance callbacks and navigation maps; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,573 translated, 8,149 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 72.6%; failing checks remain 1,563.
+- Preserved API identifiers, inline code, RST references and class names; used `undanmanövrering` for avoidance and retained Godot map/resource type names.
+- `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
