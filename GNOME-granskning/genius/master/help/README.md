@@ -7,12 +7,18 @@
 
 ## Granskningsläge
 
-Granskade **1 950 av 2 466** katalogposter i följd; **516 återstår**. Batch 78 omfattade posterna 1926–1950: 10 användarsynliga poster granskades (7 rättades, 3 behölls) och 15 tekniska poster kontrollerades och bevarades. Kumulativt skiljer sig **682 katalogposter** från originalfilen. Granskningen fortsätter lokalt; Damned Lies visar `Translated` och ingen aktiv reservation.
+Granskade **1 975 av 2 466** katalogposter i följd; **491 återstår**. Batch 79 omfattade posterna 1951–1975: 9 användarsynliga poster granskades (7 rättades, 2 behölls) och 16 tekniska poster kontrollerades och bevarades. Kumulativt skiljer sig **689 katalogposter** från originalfilen. Granskningen fortsätter lokalt; Damned Lies visar `Translated` och ingen aktiv reservation.
 
 Källanmärkningar: Genius-källtexten för Im visar Re(3+4i) som imaginärdel (Re ger 3); raden om flyttal jämför 4.2 med 4.2; atan2-exemplet saknar en avslutande parentes; Planetmath-länken stavar LucasLhemer; PadicValuation kommenteras vara strikt en valuering endast om p är ett primtal; F_q-gruppens ordning anges felaktigt som q i dokumentationen. Batch 73 fann att hjälpen vänder på `abstol` och `reltol` jämfört med implementationen. Batch 74 fann också att Fourieravsnittets beskrivning av vektorerna a och b inte stämmer med formlerna. Dessa källfel är noterade; tekniska namn, kod och URL:er bevaras exakt.
 
 Batch 10 rättar bland annat *komplext tal* och *l-värde* samt förbättrar förklaringar av exponentiering och matrisoperationer. Damned Lies aktivitetssida visar Anders Jonssons reservation (åtgärd 1583075) följd av uppladdning (1583076) en minut senare; den offentliga sidan bekräftar ingen aktiv reservation nu. Katalogen skickas ändå inte in eftersom radgranskningen inte är färdig. Batch 9 förbättrade förklaringar av funktionsoperationer, GEL:s avskiljaroperator och kommentarer samt modulär aritmetik. Batch 8 rättade beskrivningar av funktionsanrop, funktionsnamn, GEL:s bakåtcitattecken, variadiska argument och funktionsnoder. Källans syntax, identifierare, DocBook-markup och kodexempel bevaras. TM-träffarna bedömdes manuellt; en Genius-specifik TM-enhet lades till för rubriken ”Using Functions”. Se [terminologilistan](../../../TERMINOLOGI.md).
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
+
+## Batch 79
+
+- [Batchrapport](batch-2026-12-06/report-part-79.json) · [radgranskning](batch-2026-12-06/row-review-part-79.json) · [rättelser](batch-2026-12-06/review-changes-part-79.json) · [TM-uppdatering](batch-2026-12-06/tm-update-part-79.json) · [validering](batch-2026-12-06/format-validation-part-79.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-79.json) · [Hunspell-okända ord](batch-2026-12-06/hunspell-part-79-unknown.txt) · [TMX Gitleaks-rapport](batch-2026-12-06/gitleaks-tmx-part-79.json) · [radvis diff](batch-2026-12-06/review-diff-part-79.patch) · [baslinje](batch-2026-12-06/review-baseline-part-79.po)
+
+Batch 79 granskade posterna 1951–1975: sju svenska texter rättades, två behölls och 16 tekniska poster bevarades. Totalt 1 975/2 466 rader granskade, 491 återstår och 689 poster skiljer sig från originalet. l10n-lint: 0 fel, 22 oförändrade baslinjevarningar och 0 nya; `--gtk` användes inte. TM uppdaterades med sju par och pushades till `main`: [8fd9437d4fc9](https://github.com/yeager/swedish-tm/commit/8fd9437d4fc94131367f7c6ae36a1922e3b543eb). Gitleaks: 0 fynd. Ingen inlämning eftersom katalogen inte är färdiggranskad.
 
 ## Batch 78
 

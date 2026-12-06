@@ -12,3 +12,8 @@ Kommentar: ”Granskad och klar”.
 ## Kontroll av färdiggranskade lokala kataloger
 
 Aktivitetssidorna för [gnome-control-center main](https://l10n.gnome.org/vertimus/gnome-control-center/main/po/sv/) och [gnome-control-center gnome-51](https://l10n.gnome.org/vertimus/gnome-control-center/gnome-51/po/sv/) kontrollerades 2026-12-06. Båda visar pågående aktivitet på den andra grenen och åtgärdslistan erbjuder endast reservation och kommentar; `UploadTranslation` saknas. `main` visar 2140 översatta, 27 fuzzy och 5 oöversatta poster. `gnome-51` visar 2149/0/0. Inga filer skickades upp eftersom DL inte erbjuder uppladdning i någon av grenarna.
+
+
+## Genius help
+
+Genius help `master` har granskats till och med 1 975/2 466 poster (491 återstår). Ingen uppladdning: katalogen är inte komplett, trots att Damned Lies just nu visar 2 465 översatta, 1 fuzzy och 0 oöversatta.

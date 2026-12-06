@@ -1644,3 +1644,7 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | trapezoid rule | trapetsregel | Numerisk integrationsmetod med trapetser; böj som *trapetsregeln*. |
 | one-sided derivative | ensidig derivata | Numerisk derivata beräknad från en sida. |
 | two-sided derivative | tvåsidig derivata | Derivata beräknad med punkter från båda sidor om x₀. |
+| Bessel function of the first kind | Besselfunktion av första slaget | Svensk matematisk benämning; ordningen anges efter kommatecken. |
+| Bessel function of the second kind | Besselfunktion av andra slaget | Svensk matematisk benämning; ordningen anges efter kommatecken. |
+| Dirichlet kernel | Dirichletkärna | Skriv ihop som sammansatt matematisk term. |
+| argument (complex number) | argument (vinkel) | Fasvinkeln för ett komplext tal. |
