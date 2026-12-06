@@ -45,14 +45,14 @@
   },
   "review_progress": {
     "rows_reviewed_this_batch": 25,
-    "user_facing_strings_reviewed": 13,
-    "translations_changed_this_batch": 7,
-    "user_facing_strings_left_unchanged": 6,
-    "code_examples_reviewed_and_left_unchanged": 12,
-    "rows_reviewed_cumulative": 625,
+    "user_facing_strings_reviewed": 15,
+    "translations_changed_this_batch": 14,
+    "user_facing_strings_left_unchanged": 1,
+    "code_examples_reviewed_and_left_unchanged": 10,
+    "rows_reviewed_cumulative": 650,
     "catalog_entries": 2466,
-    "rows_remaining": 1841,
-    "translations_changed_cumulative": 292,
+    "rows_remaining": 1816,
+    "translations_changed_cumulative": 306,
     "submitted_to_damned_lies": false
   },
   "changed_entries": [
@@ -1807,6 +1807,90 @@
       "msgid": "Prints an expression and then print a newline. The argument <varname>str</varname> can be any expression. It is made into a string before being printed.",
       "current": "Skriver ut ett uttryck och sedan en nyrad. Argumentet <varname>str</varname> kan vara ett godtyckligt uttryck. Det omvandlas till en sträng innan det skrivs ut.",
       "proposed": "Skriver ut ett uttryck och avslutar med en radbrytning. Argumentet <varname>sträng</varname> kan vara vilket uttryck som helst. Innan uttrycket skrivs ut omvandlas det till en sträng."
+    },
+    {
+      "po_entry": 626,
+      "msgid": "printn (str)",
+      "current": "printn (str)",
+      "proposed": "printn (sträng)"
+    },
+    {
+      "po_entry": 627,
+      "msgid": "Prints an expression without a trailing newline. The argument <varname>str</varname> can be any expression. It is made into a string before being printed.",
+      "current": "Skriver ut ett uttryck utan en avslutande nyrad. Argumentet <varname>str</varname> kan vara ett godtyckligt uttryck. Det omvandlas till en sträng innan det skrivs ut.",
+      "proposed": "Skriver ut ett uttryck utan avslutande radbrytning. Argumentet <varname>sträng</varname> kan vara vilket uttryck som helst. Innan det skrivs ut omvandlas det till en sträng."
+    },
+    {
+      "po_entry": 629,
+      "msgid": "PrintTable (f,v)",
+      "current": "PrintTable (f,v)",
+      "proposed": "PrintTable (funktion,vektor)"
+    },
+    {
+      "po_entry": 631,
+      "msgid": "Print a table of values for a function. The values are in the vector <varname>v</varname>. You can use the vector building notation as follows: <_:programlisting-1/> If <varname>v</varname> is a positive integer, then the table of integers from 1 up to and including v will be used.",
+      "current": "Skriv ut en tabell med värden för en funktion. Värdena är i vektorn <varname>v</varname>. Du kan använda vektorbyggnotationen enligt följande: <_:programlisting-1/> Om <varname>v</varname> är ett positivt heltal kommer tabellen av heltal från 1 upp till och inklusive v att användas.",
+      "proposed": "Skriv ut en tabell med funktionsvärden. Värdena finns i vektorn <varname>vektor</varname>. Du kan bygga en vektor med följande notation: <_:programlisting-1/> Om <varname>vektor</varname> är ett positivt heltal används heltalen från 1 till och med det talet som tabellvärden."
+    },
+    {
+      "po_entry": 633,
+      "msgid": "protect (id)",
+      "current": "protect (id)",
+      "proposed": "protect (identifierare)"
+    },
+    {
+      "po_entry": 634,
+      "msgid": "Protect a variable from being modified. This is used on the internal GEL functions to avoid them being accidentally overridden.",
+      "current": "Skydda en variabel från att ändras. Detta används på de interna GEL-funktionerna för att förhindra att de skrivs över av misstag.",
+      "proposed": "Skydda en variabel från att ändras. Det används för GEL:s inbyggda funktioner så att de inte skrivs över av misstag."
+    },
+    {
+      "po_entry": 637,
+      "msgid": "Protect all currently defined variables, parameters and functions from being modified. This is used on the internal GEL functions to avoid them being accidentally overridden. Normally <application>Genius Mathematics Tool</application> considers unprotected variables as user defined.",
+      "current": "Skydda alla för närvarande definierade variabler, parametrar och funktioner från att ändras. Detta används på de interna GEL-funktionerna för att förhindra dem från att skrivas över av misstag. Normalt anser <application>Genius matematikverktyg</application> oskyddade variabler vara användardefinierade.",
+      "proposed": "Skydda alla variabler, parametrar och funktioner som för närvarande är definierade från att ändras. Det används för GEL:s inbyggda funktioner så att de inte skrivs över av misstag. Normalt betraktar <application>Genius matematikverktyg</application> oskyddade variabler som användardefinierade."
+    },
+    {
+      "po_entry": 640,
+      "msgid": "set (id,val)",
+      "current": "set (id,värde)",
+      "proposed": "set (identifierare,värde)"
+    },
+    {
+      "po_entry": 642,
+      "msgid": "Set a global variable. The <varname>id</varname> can be either a string or a quoted identifier. For example: <_:programlisting-1/> will set the global variable <varname>x</varname> to the value 1.",
+      "current": "Ställ in en global variabel. <varname>id</varname> kan antingen vara en sträng eller en citerad identifierare. Till exempel: <_:programlisting-1/> kommer ställa in den globala variabeln <varname>x</varname> till värdet 1.",
+      "proposed": "Ställ in en global variabel. <varname>identifierare</varname> kan vara en sträng eller en citerad identifierare. Exempel: <_:programlisting-1/> ställer in den globala variabeln <varname>x</varname> till värdet 1."
+    },
+    {
+      "po_entry": 643,
+      "msgid": "The function returns the <varname>val</varname>, to be usable in chaining.",
+      "current": "Funktionen returnerar <varname>värde</varname>, att användas i en kedja.",
+      "proposed": "Funktionen returnerar <varname>värde</varname>, så att värdet kan användas i en kedja."
+    },
+    {
+      "po_entry": 645,
+      "msgid": "SetElement (id,row,col,val)",
+      "current": "SetElement (id,rad,kol,värde)",
+      "proposed": "SetElement (identifierare,rad,kolumn,värde)"
+    },
+    {
+      "po_entry": 647,
+      "msgid": "Set an element of a global variable which is a matrix. The <varname>id</varname> can be either a string or a quoted identifier. For example: <_:programlisting-1/> will set the second row third column element of the global variable <varname>x</varname> to the value 1. If no global variable of the name exists, or if it is set to something that's not a matrix, a new zero matrix of appropriate size will be created.",
+      "current": "Ställ in ett element i en global variabel som är en matris. <varname>id</varname> kan vara antingen en sträng eller en citerad identifierare. Till exempel: <_:programlisting-1/> kommer att ställa in elementet i andra raden och tredje kolumnen av den globala variabeln <varname>x</varname> till värdet 1. Om ingen global variabel med det namnet existerar, eller om den är inställd till något som inte är en matris kommer en ny nollmatris av lämplig storlek att skapas.",
+      "proposed": "Ange ett element i en global variabel som är en matris. <varname>identifierare</varname> kan vara en sträng eller en citerad identifierare. Exempel: <_:programlisting-1/> ställer in elementet på rad 2, kolumn 3 i den globala variabeln <varname>x</varname> till värdet 1. Om det inte finns någon global variabel med det namnet, eller om variabeln inte innehåller en matris, skapas en ny nollmatris med lämplig storlek."
+    },
+    {
+      "po_entry": 648,
+      "msgid": "The <varname>row</varname> and <varname>col</varname> can also be ranges, and the semantics are the same as for regular setting of the elements with an equals sign.",
+      "current": "<varname>rad</varname> och <varname>kol</varname> kan också vara intervall, och semantiken är densamma som för vanlig inställning av elementen med ett lika med-tecken.",
+      "proposed": "<varname>rad</varname> och <varname>kolumn</varname> kan också vara intervall, och beteendet är detsamma som vid vanlig tilldelning av elementen med ett likhetstecken."
+    },
+    {
+      "po_entry": 649,
+      "msgid": "Available from 1.0.18 onwards.",
+      "current": "Tillgängligt i 1.0.18 och framåt.",
+      "proposed": "Tillgängligt från och med 1.0.18."
     }
   ],
   "tm": {
@@ -1840,27 +1924,29 @@
     "l10n_lint": {
       "errors": 0,
       "warnings": 30,
-      "new_findings_vs_pre_batch_baseline": 0,
-      "removed_findings_vs_pre_batch_baseline": 0,
+      "new_findings_vs_part_25": 0,
+      "removed_findings_vs_part_25": 0,
       "exit_status": 1,
       "gtk_used": false,
       "option": "--allow-translated-varnames",
       "source_commit": "d3e49d786794c69896bd372a3f1a3d511c408f6e"
     },
     "markup_and_placeholders": "passed",
-    "protected_inline_values": "passed; constant names, function identifiers and DocBook markup validated; the reviewed <varname>str</varname> metavariable is translated to <varname>sträng</varname>",
+    "protected_inline_values": "passed; constant names, function identifiers and DocBook markup validated; reviewed metavariables v, id, val, row and kol translated while variable x and code examples remain unchanged",
     "newline_check": "passed",
     "hunspell": {
       "dictionary": "sv_SE",
       "unknown_words": [
-        "DisplayVariables",
-        "error",
-        "standardfelströmmen"
+        "PrintTable",
+        "SetElement",
+        "printn",
+        "protect"
       ],
       "documented_exceptions": [
-        "DisplayVariables",
-        "error",
-        "standardfelströmmen"
+        "PrintTable",
+        "SetElement",
+        "printn",
+        "protect"
       ]
     },
     "gitleaks": {
@@ -1890,10 +1976,11 @@
     "Batch 22: posterna 526–550 granskades; 9 översättningar rättades, 4 användarsynliga poster behölls och 12 kod-/identifierarposter lämnades oförändrade. 550/2466 poster granskade i följd; 1916 återstår; 259 poster skiljer sig från originalfilen.",
     "Batch 23: posterna 551–575 granskades; 12 översättningar rättades, 5 användarsynliga poster behölls och 8 kod-/identifierarposter lämnades oförändrade. 575/2466 poster granskade i följd; 1891 återstår; 271 poster skiljer sig från originalfilen.",
     "Batch 24: posterna 576–600 granskades; 14 översättningar rättades, 3 användarsynliga poster behölls och 8 GEL-ankare/funktionsidentifierare lämnades oförändrade. 600/2466 poster granskade i följd; 1866 återstår; 285 poster skiljer sig från originalfilen.",
-    "Batch 25: posterna 601–625 granskades; 7 översättningar rättades, 6 användarsynliga poster behölls och 12 GEL-ankare/funktionsnamn/kodexempel lämnades oförändrade. 625/2466 poster granskade i följd; 1841 återstår; 292 poster skiljer sig från originalfilen."
+    "Batch 25: posterna 601–625 granskades; 7 översättningar rättades, 6 användarsynliga poster behölls och 12 GEL-ankare/funktionsnamn/kodexempel lämnades oförändrade. 625/2466 poster granskade i följd; 1841 återstår; 292 poster skiljer sig från originalfilen.",
+    "Batch 26: posterna 626–650 granskades; 14 översättningar rättades, 1 användarsynlig post behölls och 10 GEL-ankare/funktionsnamn/kodexempel lämnades oförändrade. 650/2466 poster granskade i följd; 1816 återstår; 306 poster skiljer sig från originalfilen."
   ],
-  "last_completed_batch": 25,
-  "last_batch_report": "report-part-25.json",
+  "last_completed_batch": 26,
+  "last_batch_report": "report-part-26.json",
   "batches": [
     1,
     2,
@@ -1919,38 +2006,46 @@
     22,
     23,
     24,
-    25
+    25,
+    26
   ],
   "tm_update": {
     "component": "genius/master/help",
-    "review_batch": 25,
-    "reviewed_semantic_pairs": 13,
-    "changed_pairs": 7,
-    "unchanged_semantic_pairs": 6,
-    "tm_project_pairs_verified": 13,
-    "tm_project_pairs_updated": 7,
+    "review_batch": 26,
+    "reviewed_semantic_pairs": 15,
+    "changed_pairs": 14,
+    "unchanged_semantic_pairs": 1,
+    "tm_project_pairs_verified": 15,
+    "tm_project_pairs_updated": 14,
     "new_pairs_added": 0,
     "missing_pairs": 0,
     "wrong_pairs": 0,
-    "code_examples_excluded": 12,
+    "code_examples_excluded": 10,
     "project": "gnome:reviewed/genius/master/help",
-    "tmx_sha256": "3180eed2fa98ccfc094e3cebc8479c01f4b97e77fea782762516fe48b7fd6a25",
-    "tmx_bytes": 99457049,
+    "tmx_sha256": "4b721bfc4ad3bf0ee92025a6d71c9e2c85b40e5aac098b60b4b57b4d932dd654",
+    "tmx_bytes": 99457027,
     "tmx_total_units": 309975,
     "tmx_unique_en_sv_pairs": 163545,
     "existing_pair_count": {
-      "DisplayVariables (var1,var2,...)": 1,
-      "If called without arguments (must supply empty argument list) as <_:programlisting-1/> then all variables are printed including a stacktrace similar to <guilabel>Show user variables</guilabel> in the graphical version.": 1,
-      "error (str)": 1,
-      "Prints a string to the error stream (onto the console).": 1,
-      "Displays the user manual.": 1,
-      "print (str)": 1,
-      "Prints an expression and then print a newline. The argument <varname>str</varname> can be any expression. It is made into a string before being printed.": 1
+      "printn (str)": 1,
+      "Prints an expression without a trailing newline. The argument <varname>str</varname> can be any expression. It is made into a string before being printed.": 1,
+      "PrintTable (f,v)": 1,
+      "Print a table of values for a function. The values are in the vector <varname>v</varname>. You can use the vector building notation as follows: <_:programlisting-1/> If <varname>v</varname> is a positive integer, then the table of integers from 1 up to and including v will be used.": 1,
+      "protect (id)": 1,
+      "Protect a variable from being modified. This is used on the internal GEL functions to avoid them being accidentally overridden.": 1,
+      "Protect all currently defined variables, parameters and functions from being modified. This is used on the internal GEL functions to avoid them being accidentally overridden. Normally <application>Genius Mathematics Tool</application> considers unprotected variables as user defined.": 1,
+      "set (id,val)": 1,
+      "Set a global variable. The <varname>id</varname> can be either a string or a quoted identifier. For example: <_:programlisting-1/> will set the global variable <varname>x</varname> to the value 1.": 1,
+      "The function returns the <varname>val</varname>, to be usable in chaining.": 1,
+      "SetElement (id,row,col,val)": 1,
+      "Set an element of a global variable which is a matrix. The <varname>id</varname> can be either a string or a quoted identifier. For example: <_:programlisting-1/> will set the second row third column element of the global variable <varname>x</varname> to the value 1. If no global variable of the name exists, or if it is set to something that's not a matrix, a new zero matrix of appropriate size will be created.": 1,
+      "The <varname>row</varname> and <varname>col</varname> can also be ranges, and the semantics are the same as for regular setting of the elements with an equals sign.": 1,
+      "Available from 1.0.18 onwards.": 1
     },
     "gitleaks_findings": 0,
-    "commit": "65d9ed530035439413c43e06dfbb62024b221e61",
+    "commit": "b3b131ed987c94a87a52b68e16d5315275aa3b0a",
     "pushed_to_main": true,
     "remote_main_verified": true,
-    "cumulative_reviewed_semantic_pairs": 418
+    "cumulative_reviewed_semantic_pairs": 433
   }
 }

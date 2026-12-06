@@ -27,3 +27,4 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `CurrentTime`, `IsValue`, `Parse`, `SetFunctionFlags`, `SetHelp`, `SetHelpAlias`, `chdir` — GEL-funktionsnamn/kommandon som ska behålla källans exakta stavning.
 - `DisplayVariables`, `error` — GEL-funktionsnamn som behåller exakt källstavning.
 - `standardfelströmmen` — svensk sammansättning för standard error stream; följer GNOME-TM.
+- `PrintTable`, `SetElement`, `printn`, `protect` — GEL-funktionsnamn/kommandon som ska behålla exakt källstavning.

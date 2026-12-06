@@ -1505,6 +1505,7 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | function node | funktionsnod | GEL-nod som representerar en funktion när den skickas som argument. |
 | evaluate a function | anropa en funktion | I GEL-handboken avser detta att anropa funktionens namn med argument, inte numerisk utvärdering. |
 | user manual | användarhandbok | Använd i Genius dokumentation; undvik den engelska formen *manual*. |
+| vector-building notation | notation för att bygga en vektor | Beskrivande term för GEL-syntaxen som skapar en vektor. |
 | Office (Applications menu category) | Kontor | GNOME-kategorin för kontorsprogram. |
 | line plot | linjegraf | Graf för en funktion med en variabel; Genius hjälp skiljer den från grafer över ytor i tre dimensioner. |
 | surface plot | graf över yta | Genius hjälp använder detta om tredimensionella grafer över ytor. |
