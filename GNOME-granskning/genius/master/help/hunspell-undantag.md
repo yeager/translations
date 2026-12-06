@@ -140,3 +140,9 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `undertriangulär`, `undertriangulära` — svensk linjäralgebraterm för lower triangular matrix, verifierad mot KTH-material.
 - `Stirlingtal`, `Stirlingtalet` — etablerad svensk kombinatorisk term, styrkt av KTH:s kursmaterial.
 - `Derangemang` — svensk kombinatorisk term för permutation utan fixpunkter, verifierad i svenskt universitetsmaterial.
+
+- `OddPeriodicExtension`, `PeriodicExtension` — GEL-funktionsnamn som visas som länktext och bevaras exakt.
+- `xn` — matematisk punktbeteckning i Simpsons formel; bevaras som variabelnamn.
+- `InfiniteProduct`, `InfiniteSum` — GEL-funktionsnamn som används som tekniska identifierare i synopsiser.
+- `func`, `inc` — oförändrade argumentnamn i GEL-signaturer.
+- `vänsterrektangelregeln` — svensk sammansättning för numerisk integrering; en vänsterändpunktsvariant av rektangelmetoden.

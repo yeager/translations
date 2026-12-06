@@ -1616,3 +1616,19 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 - **conjugate transpose** → **konjugattransponat**; verbfrasen *matrix conjugate transpose* återges som *konjugattransponatet av en matris*.
 - **complex conjugate** → **komplexkonjugat**.
 - **matrix transpose** → **transponat**; i förklarande text kan också användas *transponering*.
+
+## Genius — matematisk analys och numerisk integration
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| calculus | matematisk analys | Befintlig Genius-TM använder denna term för avsnittet om integraler och derivator. |
+| triangular number | triangeltal | Svensk kombinatorisk term. |
+| permutation of size r | permutation av r tal | Beskriv urvalet som tal valda bland 1 till n. |
+| Simpson’s rule | Simpsons regel | KTH:s svenska numeriska analysmaterial använder *Simpsons regel*; skriv även *sammansatt Simpsons regel*. |
+| Gauss–Kronrod rule | Gauss–Kronrod-regeln | Behåll personnamnen och skriv ett tydligt svenskt foge-s. |
+| subinterval | delintervall | Term för delarna av integrationsintervallet. |
+| absolute / relative tolerance | absolut / relativ tolerans | Behåll argumentnamnen `abstol` och `reltol` exakt när de förekommer i kod. |
+| error estimate | feluppskattning | Skilj uppskattat fel från felgräns. |
+| Fourier series | Fourierserie | Skriv ihop som sammansatt matematikterm. |
+| even periodic extension | jämn periodisk utvidgning | *Jämn* avser en jämn funktion, inte paritet i vardaglig mening. |
+| left hand rule | vänsterrektangelregel | Genius beräknar med rektangelmetodens vänsterändpunkt; böj som *vänsterrektangelregeln*. |
