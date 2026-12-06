@@ -4115,7 +4115,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/palette/widgets/keyedit.ui" line="38" />
          <source>Create key signature</source>
-         <translation>Skapa tonart</translation>
+         <translation>Skapa tonartsförtecken</translation>
       </message>
       <message>
          <location filename="../../src/palette/widgets/keyedit.ui" line="111" />
@@ -8468,7 +8468,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2005" />
          <source>Add accidental: double-sharp</source>
-         <translation>Infoga tillfälligt förtecken: dubbelt korsförtecken</translation>
+         <translation>Infoga tillfälligt dubbelt korsförtecken</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2010" />
@@ -8488,7 +8488,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2017" />
          <source>Add accidental: natural</source>
-         <translation>Infoga tillfälligt förtecken: återställning</translation>
+         <translation>Infoga tillfälligt återställningstecken</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2022" />
@@ -8989,7 +8989,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2426" />
          <source>Toggle accidental: double-sharp</source>
-         <translation>Tillfälligt förtecken: dubbelt korsförtecken</translation>
+         <translation>Tillfälligt dubbelt korsförtecken på/av</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2432" />
@@ -12010,16 +12010,16 @@ Band %1 på strängar %2</translation>
          <location filename="../../src/engraving/types/typesconv.cpp" line="260" />
          <source>key signature(s)</source>
          <translation>
-            <numerusform>tonart</numerusform>
-            <numerusform>tonarter</numerusform>
+            <numerusform>tonartsförtecken</numerusform>
+            <numerusform>tonartsförtecken</numerusform>
          </translation>
       </message>
       <message numerus="yes">
          <location filename="../../src/engraving/types/typesconv.cpp" line="261" />
          <source>Key signature(s)</source>
          <translation>
-            <numerusform>Tonart</numerusform>
-            <numerusform>Tonarter</numerusform>
+            <numerusform>Tonartsförtecken</numerusform>
+            <numerusform>Tonartsförtecken</numerusform>
          </translation>
       </message>
       <message numerus="yes">
@@ -18201,7 +18201,7 @@ Band %1 på strängar %2</translation>
       <message>
          <location filename="../../src/engraving/dom/property.cpp" line="318" />
          <source>generating key signature</source>
-         <translation>genererar tonart</translation>
+         <translation>genererar tonartsförtecken</translation>
       </message>
       <message>
          <location filename="../../src/engraving/dom/property.cpp" line="319" />
@@ -26776,7 +26776,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/keysignatures/keysignaturesettingsmodel.cpp" line="36" />
          <source>Key signature</source>
-         <translation>Tonart</translation>
+         <translation>Tonartsförtecken</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/lines/chordbracketsettingsmodel.cpp" line="36" />
@@ -29233,12 +29233,12 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
       <message>
          <location filename="../../src/notation/internal/mscoreerrorscontroller.cpp" line="166" />
          <source>This key signature cannot be deleted</source>
-         <translation>Tonarten kan inte raderas</translation>
+         <translation>Tonartsförtecknet kan inte tas bort</translation>
       </message>
       <message>
          <location filename="../../src/notation/internal/mscoreerrorscontroller.cpp" line="167" />
          <source>Please replace it with a key signature from the palettes instead.</source>
-         <translation>Ersätt den med en tonart från paletterna istället.</translation>
+         <translation>Ersätt det i stället med ett tonartsförtecken från paletterna.</translation>
       </message>
       <message>
          <location filename="../../src/notation/internal/mscoreerrorscontroller.cpp" line="170" />
@@ -30194,7 +30194,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
       <message>
          <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="496" />
          <source>When changing to a key signature containing fewer sharps or flats</source>
-         <translation>Vid byte till tonart med färre kors- eller b-förtecken</translation>
+         <translation>Vid byte till en tonartsförteckning med färre kors- eller b-förtecken</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="508" />
@@ -30204,12 +30204,12 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
       <message>
          <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="509" />
          <source>Show naturals before the new key signature</source>
-         <translation>Visa återställningstecken innan ny tonart</translation>
+         <translation>Visa återställningstecken före den nya tonartsförteckningen</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="510" />
          <source>Show naturals after the new key signature</source>
-         <translation>Visa återställningstecken efter ny tonart</translation>
+         <translation>Visa återställningstecken efter den nya tonartsförteckningen</translation>
       </message>
    </context>
    <context>
@@ -30222,7 +30222,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
       <message>
          <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/RepeatBarlinesSection.qml" line="55" />
          <source>Use double barline before key signatures</source>
-         <translation>Använd dubbelt taktstreck innan tonartsändringar</translation>
+         <translation>Använd dubbelt taktstreck före tonartsförtecken</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/RepeatBarlinesSection.qml" line="63" />
@@ -30934,7 +30934,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
       <message>
          <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="459" />
          <source>Key signatures</source>
-         <translation>Tonarter</translation>
+         <translation>Tonartsförtecken</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="474" />
@@ -31237,12 +31237,12 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
       <message>
          <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/VoltasPage.qml" line="162" />
          <source>After key signature</source>
-         <translation>Efter tonart</translation>
+         <translation>Efter tonartsförtecknet</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/VoltasPage.qml" line="168" />
          <source>On key signature</source>
-         <translation>På tonart</translation>
+         <translation>På tonartsförtecknet</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/VoltasPage.qml" line="191" />
