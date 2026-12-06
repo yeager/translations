@@ -12,19 +12,21 @@ Katalogerna gäller MuseScore Studio 4.7.8 (källsnapshot 2026-12-03). Gransknin
 - `hammered dulcimer`: **hackbräde**; mountain/Appalachian dulcimer: **appalachiskt hackbräde**.
 - steel pan: **stålpanna**, plural **stålpannor**; instrumentnamn och varianter har granskats i sammanhang.
 
-Granskningen rättade bland annat felaktiga oljefatsöversättningar av stålpannor, engelska namn på flera varianter av appalachiskt hackbräde och det generiska hackbrädet, en felaktig etikett för valthorn i basklav, ett kvarlämnat engelskt instrumentord, fel i tuplettexter, stavfel, citattecken och kortkommandon. Nya granskningen rättade också fel i panflöjtsbeskrivningen, instrumentbeskrivningar, en importinstruktion, en ljudav/på-inställning och Unicode-områdesnamn. Engelska etiketter för Braille ersattes konsekvent med punktskrift, gagaku-stavningen korrigerades, fler stav- och grammatikfel rättades formuleringen skiljer nu tydligt mellan sidbrytningar och systembrytningar och den generiska palettetiketten översattes. Den senaste kontextgranskningen hittade dessutom en helt felaktig justeringsöversättning och korrigerade palett-, klammer-, systemtext- och notnamnstermer. Tydliga interpunktionsfel i etiketter och beskrivningar har också rättats. Se fullständig ändringslista i `*-transifex-diff-latest.json` och kontrollnoteringar i `review-report.json`.
+Granskningen rättade bland annat felöversatta stålpannor, engelska eller felaktiga instrumentnamn, tuplettexter, stavfel, citattecken och kortkommandon. Den korrigerade också panflöjtsbeskrivningen, instrumentbeskrivningar, en importinstruktion, en ljudav/på-inställning och Unicode-områdesnamn. Engelska etiketter för Braille ersattes med punktskrift och stavningen av gagaku rättades. Flera grammatikfel rättades, och terminologin skiljer nu mellan sidbrytningar och systembrytningar. Den generiska palettetiketten översattes också.
+
+Kontextgranskningen rättade en felaktig justeringsöversättning samt palett-, klammer-, systemtext- och notnamnstermer. Layoutinställningarna skiljer nu korrekt mellan notsystem och notrader. Bindebåge och legatobåge används konsekvent för tie och slur, även i partiella bågar och åtgärdsnamn. Tydliga interpunktionsfel i etiketter och beskrivningar har också rättats. Se `*-transifex-diff-latest.json` för ändringslistan och `review-report.json` för kontrollresultaten.
 
 ## Validering
 
 - `musescore_sv.ts`: 7 425 meddelanden, 0 tomma/unfinished; Qt `lrelease` kompilerar 7 425 översättningar. l10n-lint: 0 fel, 32 varningar. svlang: 0 anglicismträffar; dess 10 skrivregelträffar gäller avsiktliga dynamiksymboler som `ppp` och `fff`.
 - `instruments_sv.ts`: 3 171 meddelanden, 0 tomma/unfinished; Qt `lrelease` kompilerar 3 171 översättningar. l10n-lint: 0 fel, 233 varningar. svlang: 0 anglicismträffar och 0 skrivregelfel.
-- Totalt har 883 översättningar ändrats jämfört med det sparade Transifex-snapshotet. 265 l10n-lint-varningar är främst interpunktionsskillnader och tekniska instrument-/notationsetiketter; de är separerade från felräkningen och kan granskas i JSON-rapporterna.
+- Totalt har 618 översättningar ändrats jämfört med det sparade Transifex-snapshotet. 265 l10n-lint-varningar är främst interpunktionsskillnader och tekniska instrument-/notationsetiketter; de är separerade från felräkningen och kan granskas i JSON-rapporterna.
 
 Se `review-report.json`, `musescore-terminology-audit.json`, `*-lint-latest*.json` och `*-svlang-latest.json` för resultat.
 
 ## Kvarvarande granskningsarbete
 
-`english-identical-current-review.json` listar strängar där måltexten fortfarande är identisk med engelska. Listan har räknats om efter den senaste granskningen. Den innehåller nu 1483 kandidater. Många är musiktermer, egennamn eller tonbeteckningar; listan är en granskningskö och inte en felräkning.
+`english-identical-current-review.json` listar strängar där måltexten fortfarande är identisk med engelska. Listan har räknats om efter den senaste granskningen. Den innehåller nu 1481 kandidater. Många är musiktermer, egennamn eller tonbeteckningar; listan är en granskningskö och inte en felräkning.
 
 ## Inskickning
 

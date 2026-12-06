@@ -1626,17 +1626,17 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="482" />
             <source>Enable indentation on first system</source>
-            <translation>Aktivera indrag för första notraden</translation>
+            <translation>Aktivera indrag för första systemet</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="500" />
             <source>First system indentation:</source>
-            <translation>Indrag för första notrad:</translation>
+            <translation>Indrag för första systemet:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="532" />
             <source>Reset 'First system indentation' value</source>
-            <translation>Återställ 'Indrag för första notrad'</translation>
+            <translation>Återställ 'Indrag för första systemet'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="558" />
@@ -2138,12 +2138,12 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2899" />
             <source>Last system fill threshold:</source>
-            <translation>Fyllnadströskel för sista notrad:</translation>
+            <translation>Fyllnadströskel för sista systemet:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2934" />
             <source>Reset 'Last system fill threshold' value</source>
-            <translation>Återställ 'Fyllnadströskel för sista notrad'</translation>
+            <translation>Återställ 'Fyllnadströskel för sista systemet'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2957" />
@@ -3866,7 +3866,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="12742" />
             <source>Follow staff size</source>
-            <translation>Följ systemstorlek</translation>
+            <translation>Följ notradens storlek</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="12709" />
@@ -9019,7 +9019,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2447" />
             <source>Add slur</source>
-            <translation>Infoga legato</translation>
+            <translation>Infoga legatobåge</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2453" />
@@ -11408,7 +11408,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/dom/tiejumppointlist.cpp" line="74" />
             <source>Tie to %1 (m. %2)</source>
             <extracomment>%1 represents the preceding jump item eg. coda. %2 represents the measure number</extracomment>
-            <translation>Bind till %1 (t. %2)</translation>
+            <translation>Bindebåge till %1 (t. %2)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/tiejumppointlist.cpp" line="85" />
@@ -11463,7 +11463,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/tiejumppointlist.cpp" line="210" />
             <source>Toggle partial tie</source>
-            <translation>Delvis bindning på/av</translation>
+            <translation>Delvis bindebåge på/av</translation>
         </message>
         <message>
             <location filename="../../src/engraving/editing/cmd.cpp" line="3879" />
@@ -11484,27 +11484,27 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/editing/edit.cpp" line="7980" />
             <location filename="../../src/engraving/editing/edit.cpp" line="8160" />
             <source>Remove stale partial tie</source>
-            <translation>Ta bort överflödig delvis bindning</translation>
+            <translation>Ta bort överflödig delvis bindebåge</translation>
         </message>
         <message>
             <location filename="../../src/engraving/editing/edit.cpp" line="8046" />
             <source>Remove invalid incoming partial slur</source>
-            <translation>Ta bort felaktigt inkommande delvist legato</translation>
+            <translation>Ta bort felaktig inkommande delvis legatobåge</translation>
         </message>
         <message>
             <location filename="../../src/engraving/editing/edit.cpp" line="8054" />
             <source>Reset incoming partial slur</source>
-            <translation>Återställ inkommande delvis legato</translation>
+            <translation>Återställ inkommande delvis legatobåge</translation>
         </message>
         <message>
             <location filename="../../src/engraving/editing/edit.cpp" line="8069" />
             <source>Remove invalid outgoing partial slur</source>
-            <translation>Ta bort felaktigt utgående delvist legato</translation>
+            <translation>Ta bort felaktig utgående delvis legatobåge</translation>
         </message>
         <message>
             <location filename="../../src/engraving/editing/edit.cpp" line="8077" />
             <source>Reset outgoing partial slur</source>
-            <translation>Återställ utgående delvis legato</translation>
+            <translation>Återställ utgående delvis legatobåge</translation>
         </message>
         <message>
             <location filename="../../src/engraving/engravingerrors.h" line="66" />
@@ -11754,16 +11754,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="212" />
             <source>slur segment(s)</source>
             <translation>
-                <numerusform>legatosegment</numerusform>
-                <numerusform>legatosegment</numerusform>
+                <numerusform>legatobågesegment</numerusform>
+                <numerusform>legatobågesegment</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="213" />
             <source>Slur segment(s)</source>
             <translation>
-                <numerusform>Legatosegment</numerusform>
-                <numerusform>Legatosegment</numerusform>
+                <numerusform>Legatobågesegment</numerusform>
+                <numerusform>Legatobågesegment</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -11802,16 +11802,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="221" />
             <source>partial tie segment(s)</source>
             <translation>
-                <numerusform>delvis bindningssegment</numerusform>
-                <numerusform>delvisa bindningssegment</numerusform>
+                <numerusform>delvis bindebågesegment</numerusform>
+                <numerusform>delvisa bindebågesegment</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="222" />
             <source>Partial tie segment(s)</source>
             <translation>
-                <numerusform>Delvis bindningssegment</numerusform>
-                <numerusform>Delvisa bindningssegment</numerusform>
+                <numerusform>Delvis bindebågesegment</numerusform>
+                <numerusform>Delvisa bindebågesegment</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12182,16 +12182,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="293" />
             <source>partial tie(s)</source>
             <translation>
-                <numerusform>delvis bindning</numerusform>
-                <numerusform>delvisa bindningar</numerusform>
+                <numerusform>delvis bindebåge</numerusform>
+                <numerusform>delvisa bindebågar</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="294" />
             <source>Partial tie(s)</source>
             <translation>
-                <numerusform>Delvis bindning</numerusform>
-                <numerusform>Delvisa bindningar</numerusform>
+                <numerusform>Delvis bindebåge</numerusform>
+                <numerusform>Delvisa bindebågar</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -14778,7 +14778,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/elementpopups/partialtiepopupmodel.cpp" line="222" />
             <source>Remove partial tie</source>
-            <translation>Ta bort delvis bindning</translation>
+            <translation>Ta bort delvis bindebåge</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.cpp" line="778" />
@@ -18791,7 +18791,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="460" />
             <source>first system indentation</source>
-            <translation>indrag för första notrad</translation>
+            <translation>indrag för första systemet</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="462" />
@@ -18856,7 +18856,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="481" />
             <source>tie placement</source>
-            <translation>bindningsplacering</translation>
+            <translation>bindebågens placering</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="482" />
@@ -25647,7 +25647,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/lines/SlurAndTieSettings.qml" line="91" />
             <source>Tie placement</source>
-            <translation>Bindningsplacering</translation>
+            <translation>Bindebågens placering</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/lines/SlurAndTieSettings.qml" line="98" />
@@ -26936,7 +26936,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/lines/slurandtiesettingsmodel.cpp" line="60" />
             <source>Tie (partial)</source>
-            <translation>Bindning (delvis)</translation>
+            <translation>Bindebåge (delvis)</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/lines/slurandtiesettingsmodel.cpp" line="65" />
@@ -30231,7 +30231,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="58" />
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="171" />
             <source>Standard staff</source>
-            <translation>Standardsystem</translation>
+            <translation>Standardnotrad</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="61" />
@@ -30631,7 +30631,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/HammerOnPullOffTappingPage.qml" line="229" />
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/HammerOnPullOffTappingPage.qml" line="322" />
             <source>Half slur</source>
-            <translation>Halvt legato</translation>
+            <translation>Halv legatobåge</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/HammerOnPullOffTappingPage.qml" line="230" />
@@ -30655,7 +30655,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/HammerOnPullOffTappingPage.qml" line="385" />
             <source>Slur top and bottom notes in chords</source>
-            <translation>Bågar på övre och lägre noter i ackord</translation>
+            <translation>Legatobågar på ackordens översta och nedersta toner</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/HammerOnPullOffTappingPage.qml" line="395" />
@@ -39305,12 +39305,12 @@ misslyckades: %2</translation>
             <location filename="../../src/braille/internal/notationbraille.cpp" line="738" />
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="2880" />
             <source>Add slur</source>
-            <translation>Infoga legato</translation>
+            <translation>Infoga legatobåge</translation>
         </message>
         <message>
             <location filename="../../src/braille/internal/notationbraille.cpp" line="783" />
             <source>Add long slur</source>
-            <translation>Lägg till långt legato</translation>
+            <translation>Lägg till lång legatobåge</translation>
         </message>
         <message>
             <location filename="../../src/engraving/api/v1/qmlpluginapi.cpp" line="404" />
