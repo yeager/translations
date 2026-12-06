@@ -266,3 +266,11 @@
 - Verified exact entry-by-entry changes: 21,277 translated, 8,445 empty, 0 fuzzy of 29,722; 20 changed records match the verified readback. Documentation is 71.6%; failing checks are 1,563.
 - Preserved macOS security caveats, commands, RST markup, Android build terminology, API references and links. Fixed a newly introduced inconsistent-reStructuredText check by retaining the source emphasis as `*inte*`.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish triple-letter scan and markup/code checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as software names, identifiers and technical terms.
+
+
+## Batch 039
+
+- Downloaded the full current Documentation PO, reviewed 24 consecutive empty entries on Android Gradle installation and one-click deployment, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 21,301 translated, 8,421 empty, 0 fuzzy of 29,722; all 24 changed records match the verified readback. Documentation is 71.7%; failing checks remain 1,563.
+- Translated game-content `assets` as `tillgångar`; preserved Godot/API identifiers, menu and button directives, file paths, shell commands, links, and UI labels.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish triple-letter scan and markup/code checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as software names, UI labels, identifiers and technical terms.
