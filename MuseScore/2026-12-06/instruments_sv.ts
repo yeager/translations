@@ -2268,7 +2268,7 @@
             <source>Very rare instrument similar to the heckelphone, with slightly smaller bore and lower range.</source>
             <comment>lupophone description</comment>
             <extracomment>description for Lupophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Mycket ovanligt instrument liknande heckelfonen, med en aningen smalare borrning och lägre register.</translation>
+            <translation>Mycket ovanligt instrument som liknar heckelfonen, med något smalare borrning och lägre register.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="937" />
@@ -4165,7 +4165,7 @@
             <source>Keyless single-reed instrument with a cylindrical bore and slightly flared bell, in D.</source>
             <comment>d-xaphoon description</comment>
             <extracomment>description for Pocket Sax; transposition: D; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk mensur och aningen utsvängd klocka. Stämt i D.</translation>
+            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk borrning och aningen utsvängd klocka. Stämt i D.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1542" />
@@ -4200,7 +4200,7 @@
             <source>Keyless single-reed instrument with a cylindrical bore and slightly flared bell, in C.</source>
             <comment>xaphoon description</comment>
             <extracomment>description for Pocket Sax; transposition: C; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk mensur och aningen utsvängd klocka. Stämt i C.</translation>
+            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk borrning och aningen utsvängd klocka. Stämt i C.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1553" />
@@ -4235,7 +4235,7 @@
             <source>Keyless single-reed instrument with a cylindrical bore and slightly flared bell, in B♭.</source>
             <comment>bb-xaphoon description</comment>
             <extracomment>description for Pocket Sax; transposition: B♭; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk mensur och aningen utsvängd klocka. Stämt i B♭.</translation>
+            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk borrning och aningen utsvängd klocka. Stämt i B♭.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1564" />
@@ -4270,7 +4270,7 @@
             <source>Keyless single-reed instrument with a cylindrical bore and slightly flared bell, in G.</source>
             <comment>g-xaphoon description</comment>
             <extracomment>description for Pocket Sax; transposition: G; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk mensur och aningen utsvängd klocka. Stämt i G.</translation>
+            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk borrning och aningen utsvängd klocka. Stämt i G.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1575" />
@@ -4305,7 +4305,7 @@
             <source>Single-reed, conical bore instrument used in Hungarian and Romanian folk music.</source>
             <comment>tarogato description</comment>
             <extracomment>description for Tarogato; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Koniskt borrat instrument med enkelt rörblad. Används i ungersk och rumänsk folkmusik.</translation>
+            <translation>Instrument med enkelt rörblad och konisk borrning, använt i ungersk och rumänsk folkmusik.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1586" />
@@ -4333,7 +4333,7 @@
             <source>Very rare single-reed, conical bore woodwind instrument.</source>
             <comment>octavin description</comment>
             <extracomment>description for Octavin; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Mycket ovanligt träblåsinstrument, med enkelt rörblad och konisk borrning.</translation>
+            <translation>Mycket ovanligt träblåsinstrument med enkelt rörblad och konisk borrning.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1595" />
@@ -4501,7 +4501,7 @@
             <source>Rare wooden instrument with a wide conical bore, akin to a saxophone.</source>
             <comment>heckelphone-clarinet description</comment>
             <extracomment>description for Heckelphone-clarinet; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Ett ovanligt träinstrument med en vid konisk mensur, som liknar saxofonen.</translation>
+            <translation>Ett ovanligt träinstrument med en vid konisk borrning, som liknar saxofonen.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1649" />
@@ -4809,7 +4809,7 @@
             <source>Double-reed instrument with an unusually wide conical bore, normally made of metal.</source>
             <comment>reed-contrabass description</comment>
             <extracomment>description for Reed Contrabass; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Instrument med dubbelt rörblad med ovanligt vid konisk mensur. Vanligtvis tillverkat av metall.</translation>
+            <translation>Instrument med dubbelt rörblad och ovanligt vid konisk borrning, vanligtvis tillverkat av metall.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1748" />
@@ -4837,7 +4837,7 @@
             <source>Renaissance double-reed instrument with a folded conical bore.</source>
             <comment>dulcian description</comment>
             <extracomment>description for Dulcian; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Renässansinstrument med dubbelt rörblad och en svängd konisk mensur.</translation>
+            <translation>Renässansinstrument med dubbelt rörblad och en svängd konisk borrning.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1757" />
@@ -4893,7 +4893,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in B♭ (an octave above the soprano).</source>
             <comment>sopranino-sarrusophone description</comment>
             <extracomment>description for Sopranino Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i B♭ (en oktav ovanför sopransarussofonen).</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i B♭ (en oktav ovanför sopransarussofonen).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1775" />
@@ -4921,7 +4921,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in B♭.</source>
             <comment>sarrusophone description</comment>
             <extracomment>description for Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i E♭.</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och konisk borrning, stämt i B♭.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1784" />
@@ -4949,7 +4949,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in B♭.</source>
             <comment>soprano-sarrusophone description</comment>
             <extracomment>description for Soprano Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i B♭.</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i B♭.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1793" />
@@ -4977,7 +4977,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in E♭.</source>
             <comment>alto-sarrusophone description</comment>
             <extracomment>description for Alto Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i E♭.</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i E♭.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1802" />
@@ -5005,7 +5005,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in B♭ (an octave below the soprano).</source>
             <comment>tenor-sarrusophone description</comment>
             <extracomment>description for Tenor Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i B♭ (en oktav lägre än sopransarussofonen).</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i B♭ (en oktav lägre än sopransarussofonen).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1811" />
@@ -5033,7 +5033,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in E♭ (an octave below the alto).</source>
             <comment>baritone-sarrusophone description</comment>
             <extracomment>description for Baritone Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i E♭ (en oktav lägre än altsarussofonen).</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i E♭ (en oktav lägre än altsarussofonen).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1820" />
@@ -5061,7 +5061,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in B♭ (an octave below the tenor).</source>
             <comment>bass-sarrusophone description</comment>
             <extracomment>description for Bass Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i B♭ (en oktav lägre än tenorsarussofonen).</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i B♭ (en oktav lägre än tenorsarussofonen).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1829" />
@@ -5089,7 +5089,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in E♭ (an octave below the baritone).</source>
             <comment>contrabass-sarrusophone description</comment>
             <extracomment>description for Contrabass Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i E♭ (en oktav lägre än barytonsarrussofonen).</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i E♭ (en oktav lägre än barytonsarrussofonen).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1838" />
@@ -10101,7 +10101,7 @@
             <source>Long wooden natural horn with conical bore and wooden cup-shaped mouthpiece, originating in the Alpine regions.</source>
             <comment>alphorn description</comment>
             <extracomment>description for Alphorn; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Långt naturhorn i trä med en konisk mensur och koppformat munstycke i trä, ursprungligen från alpregionerna.</translation>
+            <translation>Långt naturhorn i trä med en konisk borrning och koppformat munstycke i trä, ursprungligen från alpregionerna.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3410" />
