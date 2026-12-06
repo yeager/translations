@@ -552,3 +552,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | minimize on close | minimera vid stängning | Hide application to the system tray instead of quitting. |
 | game embedding | spelinbäddning | Editor option to embed a running game in the editor. |
 | task switcher | programväxlare | Desktop UI for switching between running applications. |
+
+| client-side decorations / server-side decorations | fönsterdekorationer på klientsidan / fönsterdekorationer på serversidan | macOS window rendering terminology. |
+| global menu / menu bar | global meny / menyrad | Use `menyrad` for the system bar; preserve Godot node and fixed UI identifiers. |
+| progress status / progress state | förloppsstatus / förloppstillstånd | Status reported by Godot to the operating system; translate taskbar and Dock as established. |
+| window title | fönstrets namn | Use for the visible window title text; `namnlist` denotes the title bar. |

@@ -1745,3 +1745,10 @@
 - Downloaded the full current Godot documentation PO, reviewed 24 consecutive strings covering non-game application windows, native file dialogs, tray icons and menu bars, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
 - Status after upload: 26,261 translated, 3,461 empty, 0 fuzzy of 29,722; 88.3%. Failing checks: 1,804 (up from 1,803 before this batch).
 - Preserved API property names, Sphinx targets, supported-platform notes and editor menu markup. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, reference/markup parity and triple-letter scan passed.
+
+## Batch 270
+
+- Downloaded the complete current documentation PO, reviewed 24 consecutive empty entries on macOS global menus, client-side window decorations, taskbar/Dock progress reporting, and window startup behavior, then uploaded the complete PO through the Weblate API.
+- Exact full-catalog readback verified all 29,722 entries: exactly 24 intended translations changed, every other translation matched the pre-upload download; 0 fuzzy. Weblate now reports 26,285 translated (88.4%), 3,437 empty, and 1,804 units with failing checks.
+- Preserved all Sphinx reference targets, API identifiers, inline code, markup, and exact editor menu labels. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and Swedish three-identical-letter scan passed. Hunspell flags remaining after markup removal are documented Godot identifiers/UI names and technical compounds.
+- Reviewed Godot terminology and available Swedish TM/FOSS terminology resources; applied established terms `aktivitetsfält`, `Dock`, `fönsterdekorationer`, and `förloppsindikator`.
