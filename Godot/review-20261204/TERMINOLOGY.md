@@ -530,3 +530,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | assistive app | hjälpmedelsapp | Screen reader and other accessibility software. |
 | glyph spacing | glyfavstånd | Extra spacing applied between each glyph. |
 | space spacing | blankstegsavstånd | Extra spacing applied to the space character. |
+| font embolden strength | fetningsstyrka för teckensnitt | Controls outline thickening for a font. |
+| face index | teckensnittsindex | Selects a face in a TrueType/OpenType collection. |
+| font slant | lutning på teckensnitt | Positive values slant glyphs right; negative values left. |
+| OpenType variation coordinate | OpenType-variantkoordinat | Value along an OpenType variation axis. |
+| named color | namngiven färg | Color constant name accepted by RichTextLabel BBCode. |
+| alpha channel | alfakanal | The last component of an RGBA color code. |
