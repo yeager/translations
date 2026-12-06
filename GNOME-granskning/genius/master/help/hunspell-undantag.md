@@ -76,3 +76,7 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `gcd` — inbyggt GEL-funktionsnamn som visas i signaturen och ska behålla exakt källstavning.
 - `Pseudoprimtalstestet` — svensk sammansättning för testet av pseudoprimtal; teknisk term som saknas i ordlistan.
 - `gcd` — inbyggt GEL-funktionsnamn i signatur; ska behålla exakt källstavning.
+
+- `AppendElement`, `ApplyOverMatrix`, `lcm` — GEL-funktionsnamn som visas oförändrade i signaturer.
+- `SGD`, `MGM` — förkortningar för största gemensamma delaren respektive minsta gemensamma multipeln.
+- `elementvis` — korrekt svensk matematisk term för operationer som utförs på varje element för sig; saknas i Hunspell-ordlistan.
