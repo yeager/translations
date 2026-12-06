@@ -45,14 +45,14 @@
   },
   "review_progress": {
     "rows_reviewed_this_batch": 25,
-    "semantic_strings_reviewed": 13,
-    "translations_changed_this_batch": 7,
+    "semantic_strings_reviewed": 12,
+    "translations_changed_this_batch": 6,
     "semantic_strings_left_unchanged": 6,
-    "technical_identifiers_signatures_examples_reviewed": 12,
-    "rows_reviewed_cumulative": 1200,
+    "technical_identifiers_signatures_examples_reviewed": 13,
+    "rows_reviewed_cumulative": 1225,
     "catalog_entries": 2466,
-    "rows_remaining": 1266,
-    "translations_changed_cumulative": 446,
+    "rows_remaining": 1241,
+    "translations_changed_cumulative": 452,
     "submitted_to_damned_lies": false
   },
   "changed_entries": [
@@ -2731,6 +2731,42 @@
       "msgid": "Use the Miller-Rabin primality test on <varname>n</varname> with enough bases that assuming the Generalized Riemann Hypothesis the result is deterministic.",
       "current": "Använd Miller-Rabin-primalitetstestet på <varname>n</varname> med tillräckliga baser för att, givet den allmänna Riemann-hypotesen, resultatet ska vara deterministiskt.",
       "proposed": "Använd Miller-Rabin-primalitetstestet på <varname>n</varname> med tillräckligt många baser för att resultatet ska bli deterministiskt, förutsatt att den generaliserade Riemann-hypotesen är sann."
+    },
+    {
+      "po_entry": 1204,
+      "msgid": "Returns inverse of n mod m.",
+      "current": "Returnerar inversen av n mod m.",
+      "proposed": "Returnerar inversen av n modulo m."
+    },
+    {
+      "po_entry": 1208,
+      "msgid": "Return the Moebius mu function evaluated in <varname>n</varname>. That is, it returns 0 if <varname>n</varname> is not a product of distinct primes and <userinput>(-1)^k</userinput> if it is a product of <varname>k</varname> distinct primes.",
+      "current": "Returnera Möbiusfunktionen µ(n) beräknad i <varname>n</varname>. Det vill säga, returnerar 0 om <varname>n</varname> inte är en produkt av distinkta primtal och <userinput>(-1)^k</userinput> om det är en produkt av <varname>k</varname> distinkta primtal.",
+      "proposed": "Returnerar Möbiusfunktionens värde för <varname>n</varname>. Funktionen returnerar 0 om <varname>n</varname> inte är en produkt av olika primtal och <userinput>(-1)^k</userinput> om det är en produkt av <varname>k</varname> olika primtal."
+    },
+    {
+      "po_entry": 1212,
+      "msgid": "Returns the least prime greater than <varname>n</varname>. Negatives of primes are considered prime and so to get the previous prime you can use <userinput>-NextPrime(-n)</userinput>.",
+      "current": "Returnerar det minsta primtalet större än <varname>n</varname>. Negativer av primtal anses vara primtal så för att få det föregående primtalet kan du använda <userinput>-NextPrime(-n)</userinput>.",
+      "proposed": "Returnerar det minsta primtalet som är större än <varname>n</varname>. Även negativa tal vars absolutbelopp är ett primtal räknas som primtal. Använd <userinput>-NextPrime(-n)</userinput> om du vill få det föregående primtalet."
+    },
+    {
+      "po_entry": 1213,
+      "msgid": "This function uses the GMPs <function>mpz_nextprime</function>, which in turn uses the probabilistic Miller-Rabin test (See also <link linkend=\"gel-function-MillerRabinTest\"><function>MillerRabinTest</function></link>). The probability of false positive is not tunable, but is low enough for all practical purposes.",
+      "current": "Denna funktion använder GMP:s <function>mpz_nextprime</function>, som i sin tur använder det probabilistiska Miller-Rabin-testet (Se även <link linkend=\"gel-function-MillerRabinTest\"><function>MillerRabinTest</function></link>). Sannolikheten för att få falska positiva går inte att ställa in, men är låg nog för alla praktiska användningsområden.",
+      "proposed": "Den här funktionen använder GMP:s <function>mpz_nextprime</function>, som i sin tur använder det probabilistiska Miller-Rabin-testet (se även <link linkend=\"gel-function-MillerRabinTest\"><function>MillerRabinTest</function></link>). Det går inte att ställa in sannolikheten för ett falskt positivt resultat, men den är tillräckligt låg för praktiska ändamål."
+    },
+    {
+      "po_entry": 1216,
+      "msgid": "Returns the p-adic valuation (number of trailing zeros in base <varname>p</varname>).",
+      "current": "Returnera den p-adiska beräkningen (antal efterföljande nollor i bas <varname>p</varname>).",
+      "proposed": "Returnerar den p-adiska valueringen (antalet avslutande nollor i bas <varname>p</varname>)."
+    },
+    {
+      "po_entry": 1220,
+      "msgid": "Compute <userinput>a^b mod m</userinput>. The <varname>b</varname>'s power of <varname>a</varname> modulo <varname>m</varname>. It is not necessary to use this function as it is automatically used in modulo mode. Hence <userinput>a^b mod m</userinput> is just as fast.",
+      "current": "Beräkna <userinput>a^b mod m</userinput>. <varname>b</varname>-potensen av <varname>a</varname> modulo <varname>m</varname>. Det är inte nödvändigt att använda denna funktion eftersom den används automatiskt i moduloläge. Därför går <userinput>a^b mod m</userinput> precis lika snabbt.",
+      "proposed": "Beräkna <userinput>a^b mod m</userinput>, alltså <varname>a</varname> upphöjt till <varname>b</varname> modulo <varname>m</varname>. Funktionen behöver inte anropas direkt, eftersom den används automatiskt i moduloläge. Därför går <userinput>a^b mod m</userinput> lika snabbt."
     }
   ],
   "tm": {
@@ -2764,34 +2800,28 @@
     "l10n_lint_errors": 0,
     "l10n_lint_warnings": 22,
     "l10n_lint_exit_status": 1,
-    "new_l10n_lint_findings_vs_part_47": 0,
-    "removed_l10n_lint_findings_vs_part_47": 0,
+    "new_l10n_lint_findings_vs_part_48": 0,
+    "removed_l10n_lint_findings_vs_part_48": 0,
     "l10n_lint_gtk_used": false,
     "l10n_lint_option": "--allow-translated-varnames",
     "hunspell_dictionary": "sv_SE",
     "hunspell_unknown_words": [
-      "IsMersennePrimeExponent",
-      "Legendre-symbolen",
-      "Lucas-Lehmer-testet",
-      "LucasLehmer",
+      "GMP:s",
       "Mathworld",
-      "MersennePrimeExponents",
-      "Miller-Rabin-primalitetstestet",
-      "MillerRabinTest",
       "Planetmath",
-      "Riemann-hypotesen"
+      "modulo",
+      "p-adiska",
+      "probabilistiska",
+      "valueringen"
     ],
     "documented_hunspell_exceptions": [
-      "IsMersennePrimeExponent",
-      "Legendre-symbolen",
-      "Lucas-Lehmer-testet",
-      "LucasLehmer",
+      "GMP:s",
       "Mathworld",
-      "MersennePrimeExponents",
-      "Miller-Rabin-primalitetstestet",
-      "MillerRabinTest",
       "Planetmath",
-      "Riemann-hypotesen"
+      "modulo",
+      "p-adiska",
+      "probabilistiska",
+      "valueringen"
     ],
     "markup_tag_sequence_mismatches": 0,
     "protected_inline_value_mismatches": 0,
@@ -2800,7 +2830,7 @@
     "newline_mismatches": 0,
     "technical_identifier_violations": 0,
     "accelerator_check": "not applicable; help documentation catalog",
-    "activity_page_checked_utc": "2026-12-06T13:38:02.381162+00:00",
+    "activity_page_checked_utc": "2026-12-06T13:54:04.065804+00:00",
     "activity_statistics": {
       "translated": 2465,
       "fuzzy": 1,
@@ -2809,19 +2839,19 @@
     "active_reservation_confirmed": false,
     "submitted_to_damned_lies": false,
     "unified_diff_patch_dry_run": "passed",
-    "git_diff_check": "passed for changed text; unified diff patch reconstruction verified",
+    "git_diff_check": "passed on reviewed PO and README; unified diff patch reconstruction passed",
     "component_gitleaks_findings": 0,
     "tmx_gitleaks_findings": 0,
     "tmx_total_units": 309979,
     "tmx_unique_en_sv_pairs": 163545,
-    "tmx_sha256": "1d67f7da6a8b0434b2821e2e55ad470fbcd05a3d8e6a912845521ef85a1aa3e0",
-    "tm_project_pairs_verified": 13,
-    "tm_project_pairs_updated": 7,
+    "tmx_sha256": "7bbb9aa72d418c3d4863172c407b3331eda22cbadcdc565f33eacf6126bac002",
+    "tm_project_pairs_verified": 12,
+    "tm_project_pairs_updated": 6,
     "tm_project_pairs_added": 0,
-    "tmx_update_commit": "cd122d97fc8104fbfc1966d75c2f4bd81d2e2b62",
+    "tmx_update_commit": "b91151e94e1a3499954528bb4a54a6744f2080dc",
     "tmx_update_pushed_to_main": true,
     "tmx_update_remote_verified": true,
-    "live_status_checked_utc": "2026-12-06T13:38:02.381162+00:00",
+    "live_status_checked_utc": "2026-12-06T13:54:04.065804+00:00",
     "live_status": {
       "translated": 2465,
       "fuzzy": 1,
@@ -2867,8 +2897,8 @@
     "Batch 46 reviewed entries 1126–1150 (10 semantic strings; 6 corrections); 1,316 rows remain. Source metadata discrepancy for IndexCalculusPrecalculation is logged.",
     "Batch 47 reviewed entries 1151–1175 (10 semantic strings; 3 corrections); Genius help remains in progress with 1,291 rows left."
   ],
-  "last_completed_batch": 48,
-  "last_batch_report": "report-part-48.json",
+  "last_completed_batch": 49,
+  "last_batch_report": "report-part-49.json",
   "batches": [
     1,
     2,
@@ -2917,42 +2947,34 @@
     45,
     46,
     47,
-    48
+    48,
+    49
   ],
   "tm_update": {
     "component": "genius/master/help",
-    "review_batch": 48,
-    "reviewed_semantic_pairs": 13,
-    "changed_pairs": 7,
+    "review_batch": 49,
+    "reviewed_semantic_pairs": 12,
+    "changed_pairs": 6,
     "unchanged_semantic_pairs": 6,
-    "tm_project_pairs_verified": 13,
-    "tm_project_pairs_updated": 7,
+    "tm_project_pairs_verified": 12,
+    "tm_project_pairs_updated": 6,
     "new_pairs_added": 0,
     "missing_pairs": 0,
     "wrong_pairs": 0,
-    "code_examples_excluded": 12,
+    "code_examples_excluded": 13,
     "project": "gnome:reviewed/genius/master/help",
-    "tmx_sha256": "1d67f7da6a8b0434b2821e2e55ad470fbcd05a3d8e6a912845521ef85a1aa3e0",
-    "tmx_bytes": 99458264,
+    "tmx_sha256": "7bbb9aa72d418c3d4863172c407b3331eda22cbadcdc565f33eacf6126bac002",
+    "tmx_bytes": 99458283,
     "tmx_total_units": 309979,
     "tmx_unique_en_sv_pairs": 163545,
-    "existing_pair_count": {
-      "Test if 2<superscript>p</superscript>-1 is a Mersenne prime using the Lucas-Lehmer test. See also <link linkend=\"gel-function-MersennePrimeExponents\">MersennePrimeExponents</link> and <link linkend=\"gel-function-IsMersennePrimeExponent\">IsMersennePrimeExponent</link>.": 1,
-      "Return all maximal prime power factors of a number.": 1,
-      "A vector of known Mersenne prime exponents, that is a list of positive integers <varname>p</varname> such that 2<superscript>p</superscript>-1 is a prime. See also <link linkend=\"gel-function-IsMersennePrimeExponent\">IsMersennePrimeExponent</link> and <link linkend=\"gel-function-LucasLehmer\">LucasLehmer</link>.": 1,
-      "MillerRabinTest (n,reps)": 1,
-      "Use the Miller-Rabin primality test on <varname>n</varname>, <varname>reps</varname> number of times. The probability of false positive is <userinput>(1/4)^reps</userinput>. It is probably usually better to use <link linkend=\"gel-function-IsPrime\"> <function>IsPrime</function></link> since that is faster and better on smaller integers.": 1,
-      "See <ulink url=\"https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test\">Wikipedia</ulink> or <ulink url=\"http://planetmath.org/MillerRabinPrimeTest\">Planetmath</ulink> or <ulink url=\"http://mathworld.wolfram.com/Rabin-MillerStrongPseudoprimeTest.html\">Mathworld</ulink> for more information.": 1,
-      "Use the Miller-Rabin primality test on <varname>n</varname> with enough bases that assuming the Generalized Riemann Hypothesis the result is deterministic.": 1
-    },
     "gitleaks_findings": 0,
-    "commit": "cd122d97fc8104fbfc1966d75c2f4bd81d2e2b62",
+    "commit": "b91151e94e1a3499954528bb4a54a6744f2080dc",
     "pushed_to_main": true,
     "remote_main_verified": true,
-    "cumulative_reviewed_semantic_pairs": 720
+    "cumulative_reviewed_semantic_pairs": 732
   },
   "activity_verified_after_review": {
-    "checked_at_utc": "2026-12-06T13:38:02.381162+00:00",
+    "checked_at_utc": "2026-12-06T13:54:04.065804+00:00",
     "activity_url": "https://l10n.gnome.org/vertimus/genius/master/help/sv/",
     "http_status": 200,
     "pot_message_count": 2466,
@@ -2964,7 +2986,7 @@
       "Uploaded a new translation"
     ],
     "active_reservation_confirmed": false,
-    "page_statistics": "Strings: 99% 2465 1 0 Words: 99% 30768 67 0 including 100% 6 images",
+    "statistics": "Strings: 99% 2465 1 0 Words: 99% 30768 67 0 including 100% 6 images",
     "latest_upload_action_id": "1583076"
   },
   "source_issues": [
@@ -2985,6 +3007,12 @@
       "msgid": "See <ulink url=\"https://en.wikipedia.org/wiki/Lucas%E2%80%93Lehmer_primality_test\">Wikipedia</ulink>, <ulink url=\"http://planetmath.org/LucasLhemer\">Planetmath</ulink>, or <ulink url=\"http://mathworld.wolfram.com/Lucas-LehmerTest.html\">Mathworld</ulink> for more information.",
       "finding": "The Planetmath URL path spells LucasLhemer, apparently transposing letters in Lehmer. The linked text and other references use Lucas-Lehmer.",
       "handling": "Preserved the URL exactly and recorded the probable upstream typo."
+    },
+    {
+      "po_entry": 1216,
+      "msgid": "Returns the p-adic valuation (number of trailing zeros in base <varname>p</varname>).",
+      "finding": "The source comment says PadicValuation is only a valuation if p is prime, while the implementation does not validate p primality.",
+      "handling": "Translated the catalog term as p-adiska valueringen and documented the source caveat."
     }
   ],
   "source_context": {

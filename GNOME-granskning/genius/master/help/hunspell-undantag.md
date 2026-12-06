@@ -69,3 +69,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `Miller-Rabin-primalitetstestet` — vedertagen benämning på Miller–Rabin primality test.
 - `omgångar` — svensk benämning på upprepade provomgångar i metavariabeln `reps`; ordformen kan saknas i den installerade Hunspell-ordlistan.
 - `IsMersennePrimeExponent`, `LucasLehmer`, `MersennePrimeExponents`, `MillerRabinTest` — GEL-funktions- och variabelnamn som visas som länktexter och signaturer.
+- `GMP:s` — genitivform av biblioteket GNU Multiple Precision Arithmetic Library.
+- `p-adiska`, `valueringen` — p-adiska valueringen är svensk matematisk fackterm; `valuering` används även i svensk universitetsmatematik.
+- `probabilistiska` — korrekt böjningsform av probabilistisk i beskrivningen av ett probabilistiskt test; flaggas av den installerade ordlistan.
