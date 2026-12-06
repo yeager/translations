@@ -5,22 +5,22 @@
         <message>
             <location filename="../../src/notationscene/widgets/align_select.ui" line="64" />
             <source>Left-align text within its bounding box</source>
-            <translation>Visa symbolerna ”H” och ”P” på</translation>
+            <translation>Vänsterjustera text inom dess avgränsningsruta</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/align_select.ui" line="89" />
             <source>Horizontally center text within its bounding box</source>
-            <translation>Centrera horisontellt text inuti dess ruta</translation>
+            <translation>Centrera text horisontellt inom dess avgränsningsruta</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/align_select.ui" line="114" />
             <source>Right-align text within its bounding box</source>
-            <translation>Högerjustera text inuti dess ruta</translation>
+            <translation>Högerjustera text inom dess avgränsningsruta</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/align_select.ui" line="139" />
             <source>Justify text to fill the available width</source>
-            <translation>Justera text till att fylla tillgänglig bredd</translation>
+            <translation>Justera texten så att den fyller hela bredden</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/align_select.ui" line="164" />
@@ -1175,7 +1175,7 @@
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="152" />
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="8126" />
             <source>Pedal lines</source>
-            <translation>Pedalstreck</translation>
+            <translation>Pedallinjer</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="157" />
@@ -2328,7 +2328,7 @@ space unit</extracomment>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="4021" />
             <source>Reset 'Bracket thickness' value</source>
             <comment>System bracket</comment>
-            <translation>Återställ 'Balktjocklek'</translation>
+            <translation>Återställ 'Klammertjocklek'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="4060" />
@@ -6398,7 +6398,7 @@ som följs av streck</translation>
             <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/textinputmenumodel.cpp" line="90" />
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="367" />
             <source>Select all</source>
-            <translation>Markera allt</translation>
+            <translation>Markera alla</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="372" />
@@ -6478,7 +6478,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="415" />
             <source>Load style</source>
-            <translation>Ladda stil</translation>
+            <translation>Läs in stil</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="420" />
@@ -6554,7 +6554,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="464" />
             <source>Delete selected measures</source>
-            <translation>Radera markerade takter</translation>
+            <translation>Ta bort markerade takter</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="470" />
@@ -6740,7 +6740,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="584" />
             <source>System text properties</source>
-            <translation>Egenskaper för partiturtext</translation>
+            <translation>Egenskaper för systemtext</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="589" />
@@ -9384,7 +9384,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/palette/internal/paletteuiactions.cpp" line="55" />
             <source>Time signature properties</source>
-            <translation>Taktartsegenskaper</translation>
+            <translation>Egenskaper för taktart</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/paletteuiactions.cpp" line="60" />
@@ -12090,17 +12090,13 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="275" />
             <source>dead slapped</source>
             <translation>
-                <numerusform>dead slapped</numerusform>
-                <numerusform>dead slapped</numerusform>
-            </translation>
+                <numerusform>dämpat slag</numerusform><numerusform>dämpade slag</numerusform></translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="276" />
             <source>Dead slapped</source>
             <translation>
-                <numerusform>Dead slapped</numerusform>
-                <numerusform>Dead slapped</numerusform>
-            </translation>
+                <numerusform>Dämpat slag</numerusform><numerusform>Dämpade slag</numerusform></translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="278" />
@@ -12650,18 +12646,12 @@ Band %1 på strängar %2</translation>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="380" />
             <source>harp pedal diagram(s)</source>
-            <translation>
-                <numerusform>diagram för harp-pedal</numerusform>
-                <numerusform>diagram för harp-pedal</numerusform>
-            </translation>
+            <translation><numerusform>diagram över harppedaler</numerusform><numerusform>diagram över harppedaler</numerusform></translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="381" />
             <source>Harp pedal diagram(s)</source>
-            <translation>
-                <numerusform>Diagram för harp-pedal</numerusform>
-                <numerusform>Diagram för harp-pedal</numerusform>
-            </translation>
+            <translation><numerusform>Diagram över harppedaler</numerusform><numerusform>Diagram över harppedaler</numerusform></translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="383" />
@@ -14199,12 +14189,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1755" />
             <source>Harp pedal diagram</source>
-            <translation>Diagram för harp-pedal</translation>
+            <translation>Diagram över harppedaler</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1756" />
             <source>Harp pedal text diagram</source>
-            <translation>Textdiagram för harppedaler</translation>
+            <translation>Textdiagram över harppedaler</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1759" />
@@ -16872,7 +16862,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1119" />
             <source>Pitch names</source>
-            <translation>Klingande namn</translation>
+            <translation>Notnamn</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1120" />
@@ -16882,7 +16872,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1121" />
             <source>German pitch names</source>
-            <translation>Tyska tonnamn</translation>
+            <translation>Tyska notnamn</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1122" />
@@ -22410,7 +22400,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/notationscene/widgets/realizeharmonydialog.cpp" line="91" />
             <source>Show more…</source>
-            <translation>Visa mer...</translation>
+            <translation>Visa mer…</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/MultipleFilesPanel.qml" line="298" />
@@ -26117,7 +26107,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="162" />
             <source>Invisible staff lines</source>
-            <translation>Osynliga notrader</translation>
+            <translation>Osynliga notlinjer</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="172" />
@@ -26426,17 +26416,17 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="227" />
             <source>Left-align text within its bounding box</source>
-            <translation>Vänsterjustera text inuti dess ruta</translation>
+            <translation>Vänsterjustera text inom dess avgränsningsruta</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="233" />
             <source>Horizontally center text within its bounding box</source>
-            <translation>Centrera horisontellt text inuti dess ruta</translation>
+            <translation>Centrera text horisontellt inom dess avgränsningsruta</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="239" />
             <source>Right-align text within its bounding box</source>
-            <translation>Högerjustera text inuti dess ruta</translation>
+            <translation>Högerjustera text inom dess avgränsningsruta</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="244" />
@@ -26448,7 +26438,7 @@ upptakt</translation>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="245" />
             <location filename="../../src/inspector/qml/MuseScore/Inspector/text/textstylepopup/TextStylePopup.qml" line="296" />
             <source>Justify text to fill the available width</source>
-            <translation>Justera text till att fylla tillgänglig bredd</translation>
+            <translation>Justera texten så att den fyller hela bredden</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/text/TextInspectorView.qml" line="353" />
@@ -28448,7 +28438,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/SelectionFilterPanel.qml" line="281" />
             <source>Select all</source>
-            <translation>Välj alla</translation>
+            <translation>Markera alla</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/SelectMeasuresCountDialog.qml" line="60" />
@@ -29994,7 +29984,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <location filename="../../src/notationscene/widgets/editstyle.cpp" line="243" />
             <location filename="../../src/notationscene/widgets/editstyle.cpp" line="1309" />
             <source>Apply to all parts</source>
-            <translation>Applicera för alla stämmor</translation>
+            <translation>Verkställ för alla stämmor</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.cpp" line="746" />
@@ -32405,7 +32395,7 @@ misslyckades.</translation>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1498" />
             <source>Straight</source>
             <extracomment>System text to switch from swing rhythm back to straight rhythm</extracomment>
-            <translation>Straight</translation>
+            <translation>Rak</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1507" />
@@ -32689,13 +32679,13 @@ misslyckades.</translation>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1864" />
             <source>Keyboard</source>
-            <translation>Pedaleringar</translation>
+            <translation>Klaviatur</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1932" />
             <source>Pitch</source>
             <extracomment>The name of a palette</extracomment>
-            <translation>Oktaver</translation>
+            <translation>Tonhöjd</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1968" />
@@ -32705,12 +32695,12 @@ misslyckades.</translation>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1974" />
             <source>Harp pedal diagram</source>
-            <translation>Diagram för Harp-pedal</translation>
+            <translation>Diagram över harppedaler</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1979" />
             <source>Harp pedal text diagram</source>
-            <translation>Textdiagram för harp-pedal</translation>
+            <translation>Textdiagram över harppedaler</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1987" />
@@ -34975,7 +34965,7 @@ misslyckades: %2</translation>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/DefaultStyleSection.qml" line="81" />
             <location filename="../../src/preferences/qml/MuseScore/Preferences/importpreferencesmodel.cpp" line="114" />
             <source>MuseScore style file</source>
-            <translation>MuseScores stilfil</translation>
+            <translation>Stilfil för MuseScore</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/FoldersSection.qml" line="31" />
@@ -35782,7 +35772,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/DefaultStyleSection.qml" line="55" />
             <source>MuseScore style file</source>
-            <translation>MuseScores stilfil</translation>
+            <translation>Stilfil för MuseScore</translation>
         </message>
     </context>
     <context>
@@ -37289,7 +37279,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="90" />
             <source>Select all</source>
-            <translation>Välj alla</translation>
+            <translation>Markera alla</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="104" />
