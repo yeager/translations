@@ -14,8 +14,8 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `dubbelfakultetsoperatorn` — Genius-dokumentationens term för operatorn `!!` (dubbelfakultet).
 - `moduloläget` — Genius-termen för modulär beräkning aktiverad med operatorn `mod`.
 - `modulooperator`, `modulooperatorn` — svensk matematisk/programmeringsterm för restoperatorn `%`.
-- `komplexkonjugat` — matematisk term för ett komplext konjugat.
-- `konjugattransponatet` — etablerad svensk benämning på en matris transponerad och komplexkonjugerad.
-- `transponat` — svensk matematisk term för en transponerad matris.
+- `komplexkonjugat`, `komplexkonjugerade` — matematisk term och böjd adjektivform för komplexkonjugering.
+- `konjugattransponat`, `konjugattransponatet` — etablerad svensk benämning på en matris transponerad och komplexkonjugerad.
+- `transponat`, `transponatoperator` — svensk matematisk term för en transponerad matris och operatorn som ger transponatet.
 - `dereferering` — etablerad svensk benämning på operationen att följa en referens till det värde den pekar på.
 - `slingkropp`, `slingkroppen` — teknisk sammansättning för satserna som körs i en programslinga.

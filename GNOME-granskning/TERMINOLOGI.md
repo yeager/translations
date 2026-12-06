@@ -1532,6 +1532,8 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | English | Recommended Swedish | Note |
 |---|---|---|
 | vector | vektor | A list or sequence of values in GEL. |
+| matrix manipulation | matrisoperationer | För funktioner som skapar, ändrar eller analyserar matriser. |
+| matrix expansion | matrisexpansion | Genius-funktionen som låter användaren skapa en matris med expansionssyntax. |
 | row interval | radintervall | Range of matrix rows selected by the `@` operator. |
 | column interval | kolumnintervall | Range of matrix columns selected by the `@` operator. |
 | step size | steglängd | The increment used to build a numeric vector. |
