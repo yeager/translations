@@ -1806,3 +1806,9 @@
 - Downloaded the full PO and completed 24 empty strings about Godot XR starter scripts, signals, focus and refresh rate; uploaded the entire catalog using the Weblate API.
 - Exact readback confirmed all 29,722 entries and exactly the intended 24 changes. Weblate reports 26,501 translated (89.2%), 3,221 empty, 0 fuzzy, and 1,816 units with failing checks.
 - Preserved script and signal identifiers, API names, inline code, editor terms, and capitalization. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are source identifiers, product names, and technical compounds.
+
+## Batch 280
+
+- Downloaded the full PO and completed 24 empty strings about XR physics timing, visible/focused/stopped states, pose recentering, and Android export setup; uploaded the entire catalog using the Weblate API.
+- Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,525 translated (89.2%), 3,197 empty, 0 fuzzy, and 1,816 units with failing checks.
+- Preserved signal/property names, identifiers, code tokens, and references. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are source identifiers, platform names, and technical compounds.

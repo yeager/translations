@@ -595,3 +595,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | session begun (XR) | XR-sessionen har startat | OpenXR signal indicating the session is ready to receive content. |
 | focus lost / focus gained | fokus förlorat / fokus återställt | XR headset focus signals. |
 | refresh rate | uppdateringsfrekvens | Screen or headset refresh rate; established Godot term. |
+| visible state (OpenXR) | synligt läge | Session state where content is visible but lacks focus. |
+| stop state (OpenXR) | stoppläge | OpenXR session stop state; platform behavior may differ. |
+| pose recentered | positionen har centrerats om | XR headset view recenter request. |
+| Android export | Android-export | Exporting a Godot project to Android. |
