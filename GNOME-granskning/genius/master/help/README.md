@@ -2,17 +2,27 @@
 
 - GNOME-katalog: [Genius help](https://l10n.gnome.org/vertimus/genius/master/help/sv/)
 - Senaste POT hämtad på nytt 2026-12-06; 2 466 aktiva poster. Senast ändrad 2026-12-01 09:12:54 UTC. SHA-256: `ea3137043d39fea437c05785ea5525e18a56724716583482f0f04d610e3a71ae`.
-- Aktuell svensk PO enligt aktivitetssidan, verifierad 2026-12-06T14:17:44.890282Z: 2 465 översatta · 1 fuzzy · 0 oöversatta. Senaste uppladdning: Anders Jonsson, 2026-12-01, åtgärd 1583076; den arkiverade sammanslagna förhandsvisningen var 2 466/0/0.
+- Aktuell svensk PO enligt aktivitetssidan, verifierad 2026-12-06T15:02:03.466271Z: 2 465 översatta · 1 fuzzy · 0 oöversatta. Senaste uppladdning: Anders Jonsson, 2026-12-01, åtgärd 1583076; den arkiverade sammanslagna förhandsvisningen var 2 466/0/0.
 - Källgren `master`: commit [`cd4f69c499c3e5714b6d01a23403fbf4df912747`](https://gitlab.gnome.org/GNOME/genius/-/commit/cd4f69c499c3e5714b6d01a23403fbf4df912747). Källfilen `genius.xml` hämtades på nytt; SHA-256 matchar tidigare snapshot.
 
 ## Granskningsläge
 
-Granskade **1 325 av 2 466** katalogposter i följd; **1 141 återstår**. Batch 53 omfattade posterna 1301–1325: 12 semantiska poster granskades (8 rättades, 4 behölls); 13 tekniska namn, ankare och signaturer bevarades. Kumulativt skiljer sig **488 katalogposter** från originalfilen.
+Granskade **1 375 av 2 466** katalogposter i följd; **1 091 återstår**. Batch 55 omfattade posterna 1351–1375: 9 semantiska poster granskades (7 rättades, 2 behölls); 16 tekniska namn, ankare och signaturer bevarades. Kumulativt skiljer sig **504 katalogposter** från originalfilen.
 
 Källanmärkningar: Genius-källtexten för Im visar Re(3+4i) som imaginärdel (Re ger 3); raden om flyttal jämför 4.2 med 4.2; atan2-exemplet saknar en avslutande parentes; Planetmath-länken stavar LucasLhemer; PadicValuation kommenteras vara strikt en valuering endast om p är ett primtal; F_q-gruppens ordning anges felaktigt som q i dokumentationen. De är dokumenterade och kod/URL har bevarats exakt.
 
 Batch 10 rättar bland annat *komplext tal* och *l-värde* samt förbättrar förklaringar av exponentiering och matrisoperationer. Damned Lies aktivitetssida visar Anders Jonssons reservation (åtgärd 1583075) följd av uppladdning (1583076) en minut senare; den offentliga sidan bekräftar ingen aktiv reservation nu. Katalogen skickas ändå inte in eftersom radgranskningen inte är färdig. Batch 9 förbättrade förklaringar av funktionsoperationer, GEL:s avskiljaroperator och kommentarer samt modulär aritmetik. Batch 8 rättade beskrivningar av funktionsanrop, funktionsnamn, GEL:s bakåtcitattecken, variadiska argument och funktionsnoder. Källans syntax, identifierare, DocBook-markup och kodexempel bevaras. TM-träffarna bedömdes manuellt; en Genius-specifik TM-enhet lades till för rubriken ”Using Functions”. Se [terminologilistan](../../../TERMINOLOGI.md).
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
+
+## Batch 55
+
+- [Batchrapport](batch-2026-12-06/report-part-55.json) · [aktivitet före batch](batch-2026-12-06/activity-pre-batch-55.json) · [aktivitet efter batch](batch-2026-12-06/activity-post-batch-55.json) · [radgranskning](batch-2026-12-06/row-review-part-55.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-55.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-55.json) · [TM-uppdatering](batch-2026-12-06/tm-update-part-55.json) · [validering](batch-2026-12-06/format-validation-part-55.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-55.json) · [Hunspell-okända ord](batch-2026-12-06/hunspell-part-55-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-55.po)
+
+Batch 55 granskade raderna 1351–1375: 7 översättningar rättades, 2 semantiska par behölls och 16 tekniska ankare/signaturer bevarades. Totalt 1375/2466 granskade, 1091 återstår och 504 katalogposter har ändrats. Lint: 0 fel, 53 varningar, inga nya jämfört med batchens baslinje; Hunspell flaggade endast `MakeDiagonal` och `null`, dokumenterade GEL-termer. Gitleaks: 0 fynd i arkivet och TMX. TM uppdaterad och verifierad på main: [4e35e3d2d5d8](https://github.com/yeager/swedish-tm/commit/4e35e3d2d5d8a2ec2a14555cb40e2b983897effd). Ingen inlämning till Damned Lies.
+
+## Batch 54
+
+- [Batchrapport](batch-2026-12-06/report-part-54.json) · [aktivitet före batch](batch-2026-12-06/activity-pre-batch-54.json) · [aktivitet efter batch](batch-2026-12-06/activity-post-batch-54.json) · [radgranskning](batch-2026-12-06/row-review-part-54.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-54.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-54.json) · [TM-uppdatering](batch-2026-12-06/tm-update-part-54.json) · [validering](batch-2026-12-06/format-validation-part-54.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-54.json) · [Gitleaks arkiv](batch-2026-12-06/gitleaks-archive-final-part-54.json) · [Gitleaks TMX](batch-2026-12-06/gitleaks-tmx-final-part-54.json) · [Hunspell-indata](batch-2026-12-06/hunspell-input-part-54.txt) · [Hunspell-okända ord](batch-2026-12-06/hunspell-part-54-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-54.po)
 
 ## Batch 53
 
@@ -297,3 +307,5 @@ Batch 34 verifierade 13 Genius-strängpar; 7 befintliga översättningar uppdate
 Batch 35 verifierade 11 Genius-strängpar; 2 befintliga översättningar uppdaterades. Fjorton GEL-identifierare/funktionssignaturer exkluderades. TMX: 309977 TU och 163545 unika EN–SV-par. Gitleaks: 0 fynd. Push verifierad på main: [52758018e259](https://github.com/yeager/swedish-tm/commit/52758018e2594264fac236e8b84910fad34e86e4). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-35.json).
 Batch 36 verifierade 9 beskrivande Genius-par; 2 befintliga översättningar uppdaterades. 16 tekniska namn/signaturer exkluderades. TMX: 309977 TU och 163545 unika EN–SV-par. Gitleaks: 0 fynd. TM-push verifierad på main: [9ea7083d3089](https://github.com/yeager/swedish-tm/commit/9ea7083d30899b0754b72a02986a3ccfe7a601f1). Granskningen fortsätter.
 Batch 37 verifierade 12 semantiska Genius-par; 4 befintliga översättningar uppdaterades. 13 tekniska identifierare/signaturer/exempel exkluderades. Gitleaks: 0 fynd. TM-push verifierad på main: [3699492f](https://github.com/yeager/swedish-tm/commit/3699492f). Källkommentaren om ceil 4,2 dokumenteras; exempelkoden är oförändrad. Granskningen fortsätter. Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-36.json).
+
+Batch 54 granskade raderna 1326–1350: 9 översättningar rättades, 1 semantisk post lämnades oförändrad och 15 tekniska rader bevarades. Totalt 1350/2466 rader granskade, 1116 återstår och 497 katalogposter har ändrats. TM-uppdatering verifierad på main: [a18965f4c5ef](https://github.com/yeager/swedish-tm/commit/a18965f4c5efe896849623c91a3f05b8d519a1cc). Gitleaks: 0 fynd. Ingen inlämning till Damned Lies. Se [batchrapporten](batch-2026-12-06/report-part-54.json) och [TM-rapporten](batch-2026-12-06/tm-update-part-54.json).
