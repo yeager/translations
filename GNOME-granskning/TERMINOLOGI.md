@@ -1515,3 +1515,11 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Parametric (plot tab) | Parametrisk | Fliknamn i Genius grafritningsfönster. |
 | Fit dependent axis | Passa till beroende axel | Matchar den svenska etiketten i Genius-gränssnittet. |
 | Encapsulated PostScript | EPS | Genius-gränssnittet visar åtgärden som “Exportera som EPS”. |
+| rational number | rationellt tal | Tal i GEL som bildas genom division av heltal. |
+| floating-point number | flyttal | GEL:s taltyp för värden med flytande decimalpunkt. |
+| complex number | komplext tal | GEL-tal med realdel och imaginärdel. |
+| real part | realdel | Realdelen av ett komplext tal. |
+| imaginary part | imaginärdel | Imaginärdelen av ett komplext tal. |
+| mixed fraction | blandat bråk | Skrivs exempelvis `1 3/10` i GEL. |
+| Boolean value | booleskt värde | Konsekvent med rubriken `Booleska värden` i Genius hjälp. |
+| exponent delimiter | exponentmarkör | Bokstaven `E`, `e` eller symbolen `@` som avgränsar exponenten i GEL. |
