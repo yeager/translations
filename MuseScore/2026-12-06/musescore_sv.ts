@@ -10021,7 +10021,7 @@ This action will not delete any of your scores.</source>
             <source>This action will reset all your app preferences and delete all custom shortcuts. It will not delete any of your scores.
 
 This action cannot be undone.</source>
-            <translation>Åtgärden kommer att återställa alla dina programinställningar, och radera alla anpassade kortkommandon. Den kommer inte att radera några noter.
+            <translation>Alla programinställningar återställs och alla anpassade kortkommandon tas bort. Noterna tas inte bort.
 
 Åtgärden kan inte ångras.</translation>
         </message>
@@ -10079,7 +10079,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/AboutMusicXMLDialog.qml" line="60" />
             <source>MusicXML is an open file format for exchanging digital sheet music, supported by many applications.</source>
-            <translation>MusicXML är ett öppet filformat för utbyte av digitala noter, och stöds av flera program.</translation>
+            <translation>MusicXML är ett öppet filformat för utbyte av digitala noter som stöds av många program.</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/AboutMusicXMLDialog.qml" line="72" />
@@ -10487,7 +10487,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="51" />
             <source>Save your scores privately on MuseScore.com to revisit past versions and invite others to view and comment – and when you’re ready, share your music with the world.</source>
-            <translation>Spara dina noter privat på MuseScore.com för att blicka tillbaka på äldre versioner, och bjuda in andra att läsa och kommentera – och när du är redo, dela din musik med världen.</translation>
+            <translation>Spara dina noter privat på MuseScore.com så att du kan gå tillbaka till äldre versioner och bjuda in andra att titta och kommentera. När du är redo kan du dela musiken med världen.</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="53" />
@@ -10517,7 +10517,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="43" />
             <source>Includes essential new engraving tools, major improvements to playback, video export, dive notation for guitar, and features to speed up your workflow.</source>
-            <translation>Inkluderar nya notskriftsverktyg, stora förbättringar av uppspelning, videoexport, dive-notation för gitarrer, och funktioner för att underlätta ditt arbetsflöde.</translation>
+            <translation>Innehåller viktiga nya verktyg för notgravering, stora förbättringar av uppspelningen, videoexport, dive-notation för gitarr och funktioner som effektiviserar ditt arbetsflöde.</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="45" />
@@ -10532,7 +10532,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="60" />
             <source>Explore our collection of realistic sample libraries, including solo instruments, marching percussion, and full orchestra - available for free on MuseHub.</source>
-            <translation>Utforska vår samling av realistiska samplingsbibliotek, inklusive soloinstrument, marschslagverk, och fulla orkestrar - fritt tillgängliga på MuseHub.</translation>
+            <translation>Utforska vår samling realistiska samplingsbibliotek med soloinstrument, marschslagverk och hela orkestrar. Alla finns tillgängliga kostnadsfritt på MuseHub.</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="62" />
@@ -27904,7 +27904,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="129" />
             <source>To apply this update, MuseScore Studio will need to close briefly and MuseSounds Manager will open. Your MuseSounds libraries won’t work until the update is complete.</source>
-            <translation>För att verkställa uppdateringen behöver MuseScore Studio stängas tillfälligt, och MuseSounds Manager kommer att öppnas. Dina MuseSounds-bibliotek kommer inte att fungera förrän uppdateringen har slutförts.</translation>
+            <translation>MuseScore Studio behöver stängas en stund medan MuseSounds Manager öppnas för att installera uppdateringen. Dina MuseSounds-bibliotek fungerar inte förrän uppdateringen är klar.</translation>
         </message>
         <message>
             <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="134" />
@@ -32744,12 +32744,12 @@ misslyckades.</translation>
         <message>
             <location filename="../../src/palette/internal/paletteprovider.cpp" line="380" />
             <source>Do you want to hide this custom palette cell or permanently delete it?</source>
-            <translation>Vill du dölja den här anpassade palettcellen, eller radera den permanent?</translation>
+            <translation>Vill du dölja den här anpassade palettcellen eller ta bort den permanent?</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/paletteprovider.cpp" line="381" />
             <source>Do you want to hide these custom palette cells or permanently delete them?</source>
-            <translation>Vill du dölja dessa anpassade palettceller, eller radera dem permanent?</translation>
+            <translation>Vill du dölja de här anpassade palettcellerna eller ta bort dem permanent?</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/paletteprovider.cpp" line="390" />
@@ -32764,12 +32764,12 @@ misslyckades.</translation>
         <message>
             <location filename="../../src/palette/internal/paletteprovider.cpp" line="406" />
             <source>Do you want to hide this custom palette or permanently delete it?</source>
-            <translation>Vill du dölja den här anpassade paletten, eller radera den permanent?</translation>
+            <translation>Vill du dölja den här anpassade paletten eller ta bort den permanent?</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/paletteprovider.cpp" line="407" />
             <source>Do you want to hide these custom palettes or permanently delete them?</source>
-            <translation>Vill du dölja dessa anpassade paletter, eller radera dem permanent?</translation>
+            <translation>Vill du dölja de här anpassade paletterna eller ta bort dem permanent?</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/paletteprovider.cpp" line="839" />
@@ -34619,7 +34619,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/internal/onlinesoundscontroller.cpp" line="180" />
             <source>This may be due to a poor internet connection or server issue. Your score will still play, but some sounds may be missing. Please check your connection, and make sure MuseHub is running and you are logged in. &lt;a href="%1"&gt;Learn more here&lt;/a&gt;.</source>
-            <translation>Detta kan bero på en dålig internetanslutning eller serverproblem. Ditt partitur kommer att spelas upp, men vissa ljud kan saknas. Kontrollera din anslutning, och se till att MuseHub kör samt att du är inloggad. &lt;a href="%1"&gt;Läs mer här&lt;/a&gt;.</translation>
+            <translation>Det kan bero på en dålig internetanslutning eller ett serverproblem. Partituret spelas ändå upp, men vissa ljud kan saknas. Kontrollera anslutningen och att MuseHub körs och att du är inloggad. &lt;a href="%1"&gt;Läs mer&lt;/a&gt;.</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/onlinesoundscontroller.cpp" line="186" />
@@ -34758,7 +34758,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/onlinesoundsstatusmodel.cpp" line="132" />
             <source>Please check your connection, and make sure MuseHub is running and you are logged in.</source>
-            <translation>Kontrollera din anslutning, och se till att MuseHub körs samt att du är inloggad.</translation>
+            <translation>Kontrollera anslutningen och att MuseHub körs och att du är inloggad.</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/outputresourceitem.cpp" line="17" />
