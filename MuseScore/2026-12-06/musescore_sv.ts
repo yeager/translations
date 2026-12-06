@@ -35389,7 +35389,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/PublishMuseScoreComSection.qml" line="41" />
                   <source>Always prompt to share on Audio.com after publishing to MuseScore.com</source>
-                  <translation>Fråga alltid om att dela på Audio.com efter publicering på MuseScore.com</translation>
+                  <translation>Fråga alltid om du vill dela på Audio.com när du publicerar på MuseScore.com</translation>
             </message>
             <message>
                   <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/RemoteControlSection.qml" line="31" />
@@ -35409,7 +35409,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/SaveToCloudSection.qml" line="41" />
                   <source>Generate MP3 audio for private cloud scores</source>
-                  <translation>Skapa MP3-ljud för privata noter i molnet</translation>
+                  <translation>Skapa MP3-ljud för privata partitur i molnet</translation>
             </message>
             <message>
                   <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/ScrollPagesSection.qml" line="32" />
@@ -35794,7 +35794,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/framework/cloud/qml/Muse/Cloud/CloudScoresView.qml" line="159" />
                   <source>Scores will appear here when you save a file to the cloud, or publish a score on &lt;a href="%1"&gt;MuseScore.com&lt;/a&gt;.</source>
-                  <translation>Partitur visas här när du sparar en fil i molnet eller publicerar ett partitur på &lt;a href="%1"&gt;MuseScore.com&lt;/a&gt;.</translation>
+                  <translation>Dina partitur och publicerade noter visas här när du sparar i molnet eller publicerar på &lt;a href="%1"&gt;MuseScore.com&lt;/a&gt;.</translation>
             </message>
             <message>
                   <location filename="../../src/framework/cloud/qml/Muse/Cloud/CloudScoresView.qml" line="183" />
@@ -35804,17 +35804,17 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/framework/cloud/qml/Muse/Cloud/CloudScoresView.qml" line="184" />
                   <source>Log in or create a new account on &lt;a href="%1"&gt;MuseScore.com&lt;/a&gt; to view online scores.</source>
-                  <translation>Logga in eller skapa ett nytt konto på &lt;a href="%1"&gt;MuseScore.com&lt;/a&gt; för att visa online-partitur.</translation>
+                  <translation>Logga in eller skapa ett nytt konto på &lt;a href="%1"&gt;MuseScore.com&lt;/a&gt; för att visa noter online.</translation>
             </message>
             <message>
                   <location filename="../../src/framework/cloud/qml/Muse/Cloud/CloudScoresView.qml" line="247" />
                   <source>Unable to load online scores</source>
-                  <translation>Kunde inte läsa in online-partitur</translation>
+                  <translation>Kunde inte läsa in noter online</translation>
             </message>
             <message>
                   <location filename="../../src/framework/cloud/qml/Muse/Cloud/internal/CloudScoresGridView.qml" line="32" />
                   <source>Online scores grid</source>
-                  <translation>Rutnät för noter online</translation>
+                  <translation>Rutnätsvy över noter online</translation>
             </message>
             <message>
                   <location filename="../../src/framework/cloud/qml/Muse/Cloud/internal/CloudScoresListView.qml" line="35" />
@@ -35984,7 +35984,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="183" />
                   <source>My online scores</source>
-                  <translation>Mina online-partitur</translation>
+                  <translation>Mina noter online</translation>
             </message>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="198" />
@@ -36547,7 +36547,7 @@ misslyckades: %2</translation>
                   <location filename="../../src/project/qml/MuseScore/Project/ConvertFileToScoreDialog.qml" line="55" />
                   <location filename="../../src/project/qml/MuseScore/Project/ConvertFileToScoreDialog.qml" line="60" />
                   <source>Convert audio to score (beta)</source>
-                  <translation>Konvertera ljud till noter (beta)</translation>
+                  <translation>Konvertera ljud till partitur (beta)</translation>
             </message>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/ConvertFileToScoreDialog.qml" line="62" />
@@ -36592,7 +36592,7 @@ misslyckades: %2</translation>
             </message>
             <message>
                   <source>Use a PDF, images, or MP3 (beta)</source>
-                  <translation>Använd en PDF, bilder eller MP3 (beta)</translation>
+                  <translation>Använd en PDF-fil, bilder eller en MP3-fil (beta)</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/convertfiletoscorescenario.cpp" line="250" />
@@ -36606,7 +36606,7 @@ misslyckades: %2</translation>
                   <location filename="../../src/project/tests/convertfiletoscorescenario_tests.cpp" line="1355" />
                   <location filename="../../src/project/tests/convertfiletoscorescenario_tests.cpp" line="1403" />
                   <source>Would you like to convert this file to a score?</source>
-                  <translation>Vill du konvertera den här filen till noter?</translation>
+                  <translation>Vill du konvertera filen till ett partitur?</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/convertfiletoscorescenario.cpp" line="328" />
@@ -36879,7 +36879,7 @@ misslyckades: %2</translation>
                   <location filename="../../src/project/internal/convertfiletoscorescenario.cpp" line="522" />
                   <location filename="../../src/project/tests/convertfiletoscorescenario_tests.cpp" line="644" />
                   <source>Too many images selected</source>
-                  <translation>För många bilder valda</translation>
+                  <translation>Du har valt för många bilder</translation>
             </message>
             <message>
                   <source>Upload more</source>
@@ -36892,7 +36892,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="39" />
                   <source>Home &gt; Scores &gt; My online scores</source>
-                  <translation>Hem &gt; Partitur &gt; Mina online-partitur</translation>
+                  <translation>Hem &gt; Partitur &gt; Mina noter online</translation>
             </message>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="44" />
@@ -37397,7 +37397,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MnxSettingsPage.qml" line="34" />
                   <source>Enable to export the staff line of every rest. Disable to let the importing app decide.</source>
-                  <translation>Aktivera för att exportera notpositionen för varje paus. Avaktivera för att låta importprogrammet bestämma.</translation>
+                  <translation>Aktivera för att exportera vilken notlinje varje paus ligger på. Avaktivera för att låta importprogrammet avgöra placeringen.</translation>
             </message>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MnxSettingsPage.qml" line="38" />
@@ -37450,7 +37450,7 @@ misslyckades: %2</translation>
                   <location filename="../../src/project/qml/MuseScore/Project/internal/Export/PngSettingsPage.qml" line="89" />
                   <location filename="../../src/project/qml/MuseScore/Project/internal/Export/SvgSettingsPage.qml" line="59" />
                   <source>Each page of the selected parts will be exported as a separate %1 file.</source>
-                  <translation>Varje sida för de markerade stämmorna kommer att exporteras som en separat %1-fil.</translation>
+                  <translation>Varje sida i de markerade stämmorna exporteras som en separat %1-fil.</translation>
             </message>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/internal/Export/SvgSettingsPage.qml" line="45" />
@@ -38353,12 +38353,12 @@ misslyckades: %2</translation>
                   <location filename="../../src/framework/cloud/qml/Muse/Cloud/cloudsmodel.cpp" line="189" />
                   <source>Replace the existing &lt;a href="%1"&gt;online score&lt;/a&gt;</source>
                   <extracomment>The text between `&lt;a href="%1"&gt;` and `&lt;/a&gt;` will be a clickable link to the online score in question</extracomment>
-                  <translation>Ersätt befintligt &lt;a href="%1"&gt;online-partitur&lt;/a&gt;</translation>
+                  <translation>Ersätt de befintliga &lt;a href="%1"&gt;noterna online&lt;/a&gt;</translation>
             </message>
             <message>
                   <location filename="../../src/framework/cloud/qml/Muse/Cloud/cloudsmodel.cpp" line="192" />
                   <source>Publish as new online score</source>
-                  <translation>Publicera som nytt online-partitur</translation>
+                  <translation>Publicera som nya noter online</translation>
             </message>
             <message>
                   <location filename="../../src/framework/cloud/qml/Muse/Cloud/cloudsmodel.cpp" line="195" />
@@ -38509,17 +38509,17 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="574" />
                   <source>There are conflicting changes in the online score</source>
-                  <translation>Det finns motstridiga ändringar i online-partituret</translation>
+                  <translation>Det finns motstridiga ändringar i de publicerade noterna</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="576" />
                   <source>You can replace the &lt;a href="%1"&gt;online score&lt;/a&gt;, or publish this as a new score to avoid losing changes in the current online version.</source>
-                  <translation>Du kan ersätta &lt;a href="%1"&gt;online-partituret&lt;/a&gt; eller publicera partituret som ett nytt för att inte förlora ändringarna i den befintliga versionen.</translation>
+                  <translation>Du kan ersätta &lt;a href="%1"&gt;de publicerade noterna&lt;/a&gt; eller publicera partituret som nya noter så att ändringarna i den befintliga versionen inte går förlorade.</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="582" />
                   <source>Publish as new score</source>
-                  <translation>Publicera som nytt partitur</translation>
+                  <translation>Publicera som nya noter</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="583" />
@@ -38530,7 +38530,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="587" />
                   <source>You can replace the &lt;a href="%1"&gt;online score&lt;/a&gt;, or save this as a new file to avoid losing changes in the current online version.</source>
-                  <translation>Du kan ersätta &lt;a href="%1"&gt;online-partituret&lt;/a&gt; eller spara det som en ny fil för att inte förlora ändringarna i den befintliga versionen.</translation>
+                  <translation>Du kan ersätta &lt;a href="%1"&gt;de publicerade noterna&lt;/a&gt; eller spara partituret som en ny fil så att ändringarna i den befintliga versionen inte går förlorade.</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="593" />
