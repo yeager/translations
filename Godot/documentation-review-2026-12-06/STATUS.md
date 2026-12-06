@@ -695,3 +695,9 @@
 - Downloaded the full current Documentation PO and reviewed 20 empty strings on the Web export shell API. Translated seven explanatory sentences and retained 13 JavaScript API names, signatures, parameter names and type notation verbatim so the examples remain valid.
 - Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback. Weblate reports 22,560 translated, 7,162 empty, 0 fuzzy of 29,722 (75.9%) and 1,589 failing checks; most newly flagged entries are exact-source code/API strings.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 103
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on engine exit/debugger and Web export configuration. Translated six explanatory descriptions and retained 14 JavaScript property/type identifiers verbatim.
+- Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback. Weblate reports 22,580 translated, 7,142 empty, 0 fuzzy of 29,722 (75.9%) and 1,589 failing checks.
+- Reviewed Weblate's `ignore-same` quality-check flag for valid code/API strings, but the API token lacks permission to edit string flags (403). No flag changes were made. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
