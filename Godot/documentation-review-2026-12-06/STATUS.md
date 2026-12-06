@@ -1216,3 +1216,9 @@
 - Reviewed the next 24 strings covering shader derivatives and texture-size queries. Source says “course granularity” for the coarse variants; translated by intended technical meaning as “grov granularitet”.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,516/29,722 translated (82.4%), 0 fuzzy. Weblate failing checks: 1,687.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as API/type identifiers and technical terminology. No triple-letter runs in this batch.
+
+## Batch 189
+
+- Reviewed the next 24 strings covering texture-size details, LOD queries, mipmap-level queries, and texture sampler overloads. Preserved shader identifiers and signatures.
+- Full catalog upload accepted 24 translations; readback had zero mismatches: 24,540/29,722 translated (82.5%), 0 fuzzy. Weblate failing checks: 1,688.
+- `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as identifiers and technical terminology. No triple-letter runs in this batch.
