@@ -623,3 +623,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on EditorExportPlugin APIs and Android manifests; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 22,333 translated, 7,389 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 75.1%; failing checks are 1,567 after punctuation repairs and translated descriptions added to API-only labels.
 - Preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed (one boundary note); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 091
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on GDExtension setup, Godot export and Android AAR distribution; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 22,353 translated, 7,369 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 75.2%; failing checks remain 1,567.
+- Preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed after correcting one colon mismatch; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
