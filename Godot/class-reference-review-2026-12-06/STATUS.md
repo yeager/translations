@@ -63,3 +63,10 @@ Weblate component: `godot-engine/godot-class-reference/sv`.
 - Status after upload: 24,600 translated, 95 empty, 0 fuzzy of 24,695; 99.6%. Failing checks remain 191, unchanged from batch 008.
 - Preserved every Godot BBCode/API token and used consistent terminology for hand meshes, hand tracking, and hand-joint data.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review (API tag tokens excluded from spellcheck), BBCode-token parity and Swedish triple-letter scan passed.
+
+## Batch 010
+
+- Downloaded the full current Class Reference PO, reviewed 8 XR hand-joint data strings and 16 XR interface descriptions, uploaded the complete PO, and compared the full Weblate readback against the fresh preupload snapshot plus all 24 reviewed translations.
+- Status after upload: 24,624 translated, 71 empty, 0 fuzzy of 24,695; 99.7%. Failing checks remain 191, unchanged from batch 009.
+- Preserved all Godot API names, BBCode tags and the complete code example unchanged; translated explanatory text and XR interface wording.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review (API tags excluded), BBCode-token and code-block parity, and Swedish triple-letter scan passed.

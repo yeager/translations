@@ -456,3 +456,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | position data | positionsdata | Positional data applied to the tracked hand skeleton. |
 | data gloves | sensorhandskar | Wearable gloves used for accurate hand tracking. |
 | hand tracking source | källa till handspårningsdata | Source category for XR hand tracking. |
+| projection matrix | projektionsmatris | Matrix used to project a view for an XR camera. |
+| physical play area | fysisk spelzon | Physical tracked area mapped into virtual space. |
+| passthrough | genomvisning | XR view that displays the real-world camera feed. |
+| environment blend mode | blandningsläge för miljön | XR composition mode for virtual and real-world content. |
+| play area mode | läge för spelzonen | XR runtime configuration for the physical play area. |
+| orientation data | orienteringsdata | Hand-joint orientation tracking values. |
