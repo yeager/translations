@@ -1464,3 +1464,10 @@
 - Added translations for particle emitters and the sky shader rendering/update workflow. Rendering terminology uses “strålningskubkarta” for radiance cubemaps.
 - QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and shader terminology for manual review.
 - Weblate: 25,253 / 29,722 translated (85.0%), 0 fuzzy, 1,734 failing checks (unchanged).
+
+### Batch 228
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all 24 batch translations match).
+- Added translations for sky shader resolution passes and light properties; radiance cubemaps are termed “strålningskubkartor”.
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and shader names for manual review.
+- Weblate: 25,277 / 29,722 translated (85.0%), 0 fuzzy, 1,741 failing checks (up by 7, mostly source-identical code declarations).
