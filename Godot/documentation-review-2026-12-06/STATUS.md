@@ -1485,3 +1485,10 @@
 - Added translations for fog volume properties and texture blit shader behavior, including shader modes and texture inputs.
 - QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and shader API terminology for manual review.
 - Weblate: 25,325 / 29,722 translated (85.2%), 0 fuzzy, 1,744 failing checks (up by 3, largely source-identical declarations).
+
+### Batch 231
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all 24 batch translations match).
+- Added translations for shader material assignment and beginner shader tutorials; UI labels and resource terminology were localized consistently.
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and editor terminology for manual review.
+- Weblate: 25,349 / 29,722 translated (85.3%), 0 fuzzy, 1,746 failing checks (up by 2, mainly source-identical shader declarations).
