@@ -21,3 +21,10 @@ Weblate component: `godot-engine/godot-class-reference/sv`.
 - Status after upload: 24,456 translated, 239 empty, 0 fuzzy of 24,695; 99.0%. Failing checks remain 191, unchanged from batch 002.
 - Used the Godot glossary term `blendform` consistently, retained proper names and exact XR/API tokens, and preserved both documentation URLs. The l10n-lint URL heuristic does not parse the source's BBCode URL syntax when the visible link title is translated; that one rule was skipped for this batch and the URL targets were compared directly.
 - `msgfmt --check`, terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, protected BBCode/API-token parity, and Swedish triple-letter scan passed.
+
+## Batch 004
+
+- Downloaded the full current Class Reference PO, reviewed 24 consecutive empty XR facial muscle/action descriptions, uploaded the complete PO, and compared the full Weblate readback against the fresh preupload snapshot plus the exact 24 reviewed translations.
+- Status after upload: 24,480 translated, 215 empty, 0 fuzzy of 24,695; 99.1%. Failing checks remain 191, unchanged from batch 003.
+- Used anatomical Swedish terms consistently: `ögonhåla`, `ögonlock`, `pupill`, `ögonbryn`, `näsborre` and `kind`; added the expressions and motion verbs to the project glossary.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review and Swedish triple-letter scan passed.

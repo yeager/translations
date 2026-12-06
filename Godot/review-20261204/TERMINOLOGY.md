@@ -425,3 +425,11 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | eye looks outwards / inwards / upwards / downwards | öga riktas utåt / inåt / uppåt / nedåt | XR face-tracking gaze direction descriptions. |
 | eyelid | ögonlock | Face-tracking eyelid action. |
 | thumbstick / thumbpad | styrspak / styrplatta | Godot controller input terminology. |
+
+| eye socket | ögonhåla | XR face-tracking muscle group; use anatomical compound. |
+| pupil | pupill | XR face-tracking eye feature. |
+| eyebrow | ögonbryn | XR face-tracking eyebrow action. |
+| nostril | näsborre | XR face-tracking nose-canal dilation/constriction. |
+| cheek | kind | XR face-tracking cheek movement. |
+| sneer / grimace | hånfull grimas | Facial expression action in XR tracking descriptions. |
+| widen / constrict (pupil or nostril) | vidgas / dras samman | Use natural Swedish action verbs for the tracked movement. |
