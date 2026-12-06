@@ -1422,3 +1422,10 @@
 - Added translations for shader light data, transparency, and CanvasItem coordinate behavior.
 - QA: `msgfmt --check`, `l10n-lint` terminology/capitalization, `svlang skrivregler`, and triple-letter scan passed. Basic lint has one informational warning for a source-identical shader type declaration. Hunspell flags code identifiers and graphics terms for manual review.
 - Weblate: 25,109 / 29,722 translated (84.5%), 0 fuzzy, 1,729 failing checks (up by 1).
+
+### Batch 222
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all 24 batch translations match).
+- Added translations for CanvasItem coordinates, texture/color behavior, and canvas shader built-ins.
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and graphics terms for manual review.
+- Weblate: 25,133 / 29,722 translated (84.6%), 0 fuzzy, 1,731 failing checks (up by 2, primarily unchanged shader declarations).
