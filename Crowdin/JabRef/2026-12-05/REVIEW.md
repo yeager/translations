@@ -58,9 +58,11 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 
 - Batch 59: 3 av 40 kandidater saknade förslag och skickades in; alla verifierades via API. 37 hade redan förslag. `l10n-lint`: 0 fel och 0 varningar. Crowdin QA:s stavningsflaggor gällde produktnamnet JabRef och den korrekta sammansättningen temafil.
 
-- Batch 60: 9 av 40 kandidater saknade förslag och skickades in; alla verifierades via API. 31 hade redan förslag. `l10n-lint`: 0 fel och 0 varningar. Crowdin QA:s stavningsflaggor granskades; Git/GitHub-formerna är avsiktliga egennamn och tekniktermer.
+- Batch 60: 9 av 40 kandidater saknade förslag. Alla 9 verifierades via API. 31 hade redan förslag. Efter termbankskontroll skickades dessutom 4 korrigerade förslag för åtkomsttoken och GitHub-arkiv; samtliga verifierades. `l10n-lint`: 0 fel och 0 varningar.
 
 - Batch 61: 4 av 40 kandidater saknade förslag och skickades in; alla verifierades via API. 36 hade redan förslag. `l10n-lint`: 0 fel och 0 varningar. Crowdin QA:s tre stavningsflaggor gällde etablerade termerna Git-push och Git-commit.
+
+- Batch 62: 32 av 40 kandidater saknade förslag och skickades in; alla verifierades via API. 8 hade redan förslag. Termbanken ledde till 6 korrigerade förslag om åtkomsttoken och GitHub-arkiv; alla verifierades. `l10n-lint`: 0 fel och 0 varningar. TMX hade inga exakta träffar; närträffar granskades i sammanhang.
 
 ## Aktuell status
 
