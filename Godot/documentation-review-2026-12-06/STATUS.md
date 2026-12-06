@@ -1228,3 +1228,9 @@
 - Reviewed the next 24 strings covering texture sampling, shadow-coordinate behavior, projected lookups, and explicit LOD. Preserved Dsub/Dref, λbase, sampler/API names, signatures, and reference markup.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,564/29,722 translated (82.6%), 0 fuzzy. Weblate failing checks: 1,689.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as identifiers and technical terminology. No triple-letter runs in this batch.
+
+## Batch 191
+
+- Reviewed the next 24 strings covering projected explicit-LOD sampling and texture gradients. Preserved shader formulas, Greek symbols, sampler/API names, and Dref references.
+- Full catalog upload accepted 24 translations; readback had zero mismatches: 24,588/29,722 translated (82.7%), 0 fuzzy. Weblate failing checks: 1,692.
+- `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as identifiers and technical terms. No triple-letter runs in this batch.
