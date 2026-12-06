@@ -1626,3 +1626,9 @@
 - Verified exact changes: 25,805 translated, 3,917 empty, 0 fuzzy of 29,722; 24 changed entries and no mismatches. Documentation is 86.8%; failing checks remain 1,775, unchanged from before this batch.
 - Reused exact Godot editor and project-setting labels from the Editor/Properties TM, including the translated texture-filter path and font hinting values. Preserved links, class names, UI capitalization, and code markup.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and Swedish triple-letter scan passed.
+
+## Batch 251
+
+- Downloaded the full current Documentation PO, reviewed the next 24 untranslated strings on font hinting, subpixel positioning, mipmaps, and MSDF rendering; uploaded the full catalog and verified the complete readback.
+- The 24 new translations and one small existing copy edit (“designstorleken”) match the Weblate readback exactly: 25,829 translated, 3,893 empty, 0 fuzzy of 29,722. Documentation is 86.9%; failing checks remain 1,775, unchanged from batch 250.
+- Preserved technical identifiers, links, code, and markup. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and Swedish triple-letter scan passed.
