@@ -186,3 +186,7 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `ASCIIToString`, `AlphabetToString` — Genius-funktionsnamn som lämnas oförändrade i signaturer.
 - `Hilbertfunktion` — matematisk term för funktion som beskriver dimensionerna i en graderad algebra.
 - `Macaulay-gränsen`, `Macaulayrepresentationen`, `Macaulays` — matematiska sammansättningar och genitivform bildade till Macaulays sats; stavningen följer egennamnet Macaulay.
+
+## Batch 90 — 2026-12-07
+
+- `StringToASCII`, `StringToAlphabet` — Genius-funktionsnamn som behålls exakt i signaturer och inte är löptext.
