@@ -2,37 +2,39 @@
 
 Datum: 2026-12-06
 
-## Omfattning och källor
+## Underlag
 
-- Full svensk katalog hämtad från `bottlesdevs/Bottles` `main`: `po/sv.po` (676 aktiva poster; 676 översatta, 0 fuzzy, 0 tomma; 510 obsolete poster lämnas orörda).
-- Källmall: `po/bottles.pot`.
-- Git HEAD vid hämtning: `c8bd80504492d8b1c8707fd10ab2afb9de5961d8`.
-- Hosted Weblate visar 696/696 poster. Den aktuella Weblate-exporten gick inte att hämta via exportlänk/curl (403), alltså skiljer webbprojektets katalog 20 poster från GitHub-kopian. Påståenden om komplett Weblate-katalog bör därför inte dras från den lokala PO-filen.
-- Upstreamsvägen har redan använts: Daniel Nylanders fullständiga svenska granskning PR [#4944](https://github.com/bottlesdevs/Bottles/pull/4944) slogs samman 2026-11-17. Detta arbete kompletterar endast de tre interpunktionsförslagen nedan; ingen ny uppströms-PR skapas.
+- Hela officiella GitHub-filen `po/sv.po` hämtad från `bottlesdevs/Bottles` `main`, commit `c8bd80504492d8b1c8707fd10ab2afb9de5961d8`.
+- Hela aktuella Weblate-filen hämtad separat via Hosted Weblate API och sparad som `sv-weblate-original.po`.
+- Upstreamsvägen har redan använts: [PR #4944](https://github.com/bottlesdevs/Bottles/pull/4944) med fullständig svensk kataloggranskning av `yeager` slogs samman 2026-11-17. Ingen dubblett-PR skapades.
 
-## Ändringar
+## Granskning och ändringar
 
-Tre interpunktionsförbättringar identifierades lokalt:
+GitHub-katalogen har 676 aktiva poster, alla översatta, 0 fuzzy och 510 obsolete. Obsolete innehåll har lämnats orört. Tre interpunktionsfel rättades i den lokala granskningskopian:
 
-| Källtext | Nuvarande svenska | Förslag |
+| Källtext | Före | Efter |
 |---|---|---|
 | `New state [{0}] created successfully!` | `Det nya tillståndet [{0}] skapades.` | `Det nya tillståndet [{0}] skapades!` |
 | `States list retrieved successfully!` | `Tillståndslistan hämtades.` | `Tillståndslistan hämtades!` |
 | `State {0} restored successfully!` | `Tillståndet {0} återställdes.` | `Tillståndet {0} återställdes!` |
 
-Weblate-gränssnittet tog emot förslagen men lade felaktigt in både punkt och utropstecken med extra mellanrum (`… . !`). Alla tre förslagen avvisades i Weblate med förklaring. Den aktiva översättningen är låst eftersom den automatiska arkivsammanslagningen misslyckas. Den lokala `sv-reviewed.po` är en granskningskopia med de tre korrekta rättelserna; den ska skickas via API när skrivbehörighet/synk åter fungerar.
+## Weblate API och synkstatus
+
+- API-statistik för Bottles/Bottles/sv anger 640 enheter, 640 översatta (100 %) och 8 felande kvalitetskontroller.
+- API-filhämtningen returnerar 676 aktiva PO-poster; 9 är tomma och 1 är fuzzy. Katalogexporten och API-enhetslistan/statistiken är alltså ur synk. Flera poster i PO-exporten saknas bland API-enheterna.
+- Tre rättade förslag skickades med `POST /api/units/{id}/suggestions/` och verifierades via API: förslags-ID 4582655, 4582656 och 4582657. Förslagstexterna är exakt interpunkterade svenska.
+- Uppladdning av hela lokalt granskade PO-filen till API:t nekades med HTTP 403: `This translation is currently locked.` Repository-status gav också 403. Därför är de tre förslagen inskickade men filuppladdningen och de övriga tomma/fuzzy posterna kan inte uppdateras förrän Weblate-låset/synken har åtgärdats.
 
 ## Kvalitetskontroller
 
 - `msgfmt --check --statistics`: giltig PO; 676 översatta meddelanden.
-- `l10n-lint`: 0 fel. En varning gäller `Direct3D 8/9/10/11`, vilket är produkt-/API-versioner, inte lokaliserbara datum. Övriga rapporterade punkter är tekniska namn, korrekt svensk översättning av menykommandon inom hakparenteser, skrivna tal, svensk citattypografi eller förväntade längdskillnader.
-- `svlang skrivregler --enable-interpunktion`: en falsk positiv på avsiktligt emotikonmellanslag i `Du är offline :(`.
-- Hunspell `sv_SE`: granskade träffar; inga tydliga felstavningar i aktiva strängar. Flera träffar är produktnamn, API:er, mnemonics eller kodfragment. Obsolete innehåll har inte ändrats.
-- `yeager/swedish-tm`: 32 exakta källtextträffar jämförda; de flesta stämmer med översättningsminnet. Avvikelser granskas i kontext och innebär inte automatiskt att den etablerade Bottles-terminologin ska ersättas.
-- `yeager/swedish-foss-terminology`: termbanken kontrollerad manuellt för bland annat backup/säkerhetskopia och runner/körprogram. Den automatiska substrängsrapporten gav falska träffar på korta engelska ord och behandlas därför inte som lista över fel.
+- `l10n-lint`: 0 fel. En varning om datumformat är en falsk positiv på Direct3D-versionerna 8/9/10/11. Övriga informationsfynd är granskade tekniska namn, korrekt svensk interpunktion/citattypografi och förväntade längdskillnader.
+- `svlang` flaggade emotikonet `Du är offline :(`; mellanslaget före `:(` är avsiktligt.
+- Hunspell `sv_SE` kördes mot hela katalogen; kandidater omfattar produktnamn, API:er, mnemonics och kodfragment. Inga tydliga aktiva felstavningar hittades.
+- `yeager/swedish-tm` och `yeager/swedish-foss-terminology` kontrollerades. Exakta TM-träffar och terminologiavvikelser bedömdes i sammanhang; den automatiska termbanksökningen på korta delsträngar gav falska träffar och användes inte för blinda ersättningar.
 
 ## Status
 
-- Weblate: gränssnittet sparade tre felaktigt formatterade förslag; alla tre avvisades. Inga förslag kvarstår och ingen aktiv post ändrades på grund av projektlås. API-token hittades inte i Secret Service eller miljön under den här körningen.
-- Upstream GitHub: ingen ny PR, eftersom fullgranskningen redan finns i sammanslagna PR #4944.
-- Lokal granskning: 3 förslag i `sv-reviewed.po`; inga andra källposter ändrade.
+- Lokal komplett PO-kopia: 676/676 aktiva poster översatta, 0 fuzzy.
+- Weblate: 3 korrekta API-förslag inskickade och verifierade; aktiv fil uppladdning blockerad av Weblate-låset.
+- Arkiv: denna granskning sparas i `yeager/translations` PR #6.
