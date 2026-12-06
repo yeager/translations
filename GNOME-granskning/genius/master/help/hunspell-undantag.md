@@ -170,3 +170,5 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `GaussFunction` — GEL-funktionsnamn som behålls exakt.
 - `Kutta-metoden`, `Runge` — delar av egennamnet i den svenska termen Runge–Kutta-metoden.
 - `LinePlotDrawLine`, `LinePlotDrawPoints` — GEL-funktionsnamn som behålls exakt.
+- `NewtonsMethodPoly` — GEL-funktionsnamn som behålls exakt.
+- `maxn` — tekniskt argumentnamn i Genius-signaturer; lämnas oförändrat som parameteridentifierare.

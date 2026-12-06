@@ -1664,3 +1664,4 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Runge–Kutta method | Runge–Kutta-metoden | Skriv metodnamnet med tankstreck och bindestreck före efterleden. |
 | arithmetic mean | aritmetiskt medelvärde | Beräknas av matrisens element. |
 | normal distribution curve | normalkurvan | Använd termen för Gaussfördelningens kurva. |
+| remainder argument | rest | Översätt den beskrivande utargument-metavariabeln `r` till `rest`; behåll de polynomiska argumenten `p` och `q`. |
