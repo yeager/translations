@@ -109,3 +109,4 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `maxnorm`, `oändlighetsnorm`, `supremumnormen` — svenska namn på normen inom linjär algebra.
 - `ortonormaliseras` — korrekt svensk verbform för att göra vektorer ortonormala.
 - `semidefinit` — etablerad svensk matematisk term, korrekt i uttrycket positivt semidefinit; saknas i den installerade Hunspell-ordlistan.
+- `Kroneckerprodukt`, `Kroneckerprodukten`, `skevhermitesk` — etablerade svenska matematiska termer för Kroneckerprodukten respektive skevhermiteska matriser; saknas i den installerade Hunspell-ordlistan.
