@@ -131,3 +131,8 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `Frobenius-talet` — svensk matematisk term verifierad i Umeå universitets material om numeriska semigrupper; bindestrecket markerar personnamnsleden.
 - `Galois-matris`, `GaloisMatrix`, `FrobeniusNumber`, `fib` — matematisk term respektive GEL-funktionsnamn och alias som bevaras i dokumentationens signaturer.
 - `kombinationsregel` — teknisk benämning på den linjära regel som specificeras med en summa av koefficienter och variabler.
+- `HarmonicH`, `LinearRecursiveSequence` — GEL-funktionsalias respektive funktionsnamn som behålls exakt.
+- `Hofstadters` — svensk genitivform av Hofstadter i matematikerns funktion.
+- `Galois-stegning` — svensk fackterm i Genius-beskrivningen av beräkning av en linjärt rekursiv talföljd.
+- `multinomialkoefficienten` — svensk matematisk term för multinomial coefficient; saknas i den installerade ordlistan.
+- `A005185`, `OEIS` — sekvensidentifierare och namn på On-Line Encyclopedia of Integer Sequences.
