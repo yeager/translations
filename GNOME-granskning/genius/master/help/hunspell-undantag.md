@@ -167,3 +167,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `CubicFormula`, `HalleysMethod`, `NewtonsMethod`, `QuadraticFormula`, `QuarticFormula` — GEL-funktionsnamn som behålls exakt.
 - `ddf`, `df`, `maxn` — tekniska funktionsargument i Genius; bevaras i dokumentationens variabelnamn.
 - `fjärdegradsekvationens`, `fjärdegradspolynom`, `sekantmetoden` — svenska matematiska sammansättningar.
+- `GaussFunction` — GEL-funktionsnamn som behålls exakt.
+- `Kutta-metoden`, `Runge` — delar av egennamnet i den svenska termen Runge–Kutta-metoden.
+- `LinePlotDrawLine`, `LinePlotDrawPoints` — GEL-funktionsnamn som behålls exakt.

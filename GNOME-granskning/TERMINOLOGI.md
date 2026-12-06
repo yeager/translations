@@ -1661,3 +1661,6 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | cubic formula | kubikformeln | Lösningsformeln för tredjegradspolynom. |
 | quadratic formula | andragradsekvationens lösningsformel | Håll isär formeln och polynomet som löses. |
 | quartic formula | fjärdegradsekvationens lösningsformel | Lösningsformeln för fjärdegradspolynom. |
+| Runge–Kutta method | Runge–Kutta-metoden | Skriv metodnamnet med tankstreck och bindestreck före efterleden. |
+| arithmetic mean | aritmetiskt medelvärde | Beräknas av matrisens element. |
+| normal distribution curve | normalkurvan | Använd termen för Gaussfördelningens kurva. |
