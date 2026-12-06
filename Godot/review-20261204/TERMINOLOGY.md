@@ -640,3 +640,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | D-pad / D-pad binding | riktningsknapp / D‑pad‑bindning | Godot uses `Riktningsknapp Upp/Ned/Vänster/Höger` for D-pad input labels. |
 | capacitive touch sensor | kapacitiv beröringssensor | Touch sensor embedded in a controller button or surface. |
 | fallback controller | reservhandkontroll | Controller profile used as a fallback. |
+| wedge angle | kilvinkel | Angle of each D-pad sector. |
+| center region | centrerad region | Input area near the center of a trackpad. |
+| sticky action | klistrig åtgärd | D-pad action stays pressed until another sector is entered. |
+| analog threshold | analogt tröskelvärde | Threshold for converting analog input into boolean press/release. |
+| released threshold | tröskel för släpp | Threshold under which the action is released. |

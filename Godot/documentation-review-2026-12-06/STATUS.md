@@ -1866,3 +1866,9 @@
 - Downloaded the full PO and completed 24 empty strings about thumbstick inputs, profile recommendations, and D-pad binding modifiers; uploaded the entire catalog using the Weblate API.
 - Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,741 translated (89.9%), 2,981 empty, 0 fuzzy, and 1,825 units with failing checks.
 - Used localized editor terms `Riktningsknapp` for D-pad directions, `D‑pad‑bindning`, `Lägg till profil`, and `Lägg till bindningsmodifierare`. Preserved input identifiers and controller family names. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed.
+
+## Batch 290
+
+- Downloaded the full PO and completed 24 empty strings about D-pad settings and individual binding modifiers, including analog thresholds and haptics; uploaded the entire catalog using the Weblate API.
+- Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,765 translated (90.1%), 2,957 empty, 0 fuzzy, and 1,827 units with failing checks.
+- Matched the localized editor labels for Action Set, Input Path, Threshold, Center Region, Wedge Angle, Is Sticky, On/Off Haptic, On/Off Threshold, and Analog Threshold. Preserved setting values and code identifiers. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed.
