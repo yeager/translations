@@ -2063,12 +2063,12 @@ space unit</extracomment>
       <message>
          <location filename="../../src/notationscene/widgets/editstyle.ui" line="2585" />
          <source>Reset 'Clef/Key right margin' value</source>
-         <translation>Återställ 'Klav/tonarts högermarginal'</translation>
+         <translation>Återställ 'Högermarginal för klav/tonartsförtecken'</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/widgets/editstyle.ui" line="2598" />
          <source>Reset 'Clef to key distance' value</source>
-         <translation>Återställ 'Avstånd mellan klav och tonart'</translation>
+         <translation>Återställ 'Avstånd mellan klav och tonartsförtecken'</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/widgets/editstyle.ui" line="2608" />
