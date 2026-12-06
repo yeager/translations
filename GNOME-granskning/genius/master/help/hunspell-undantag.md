@@ -52,3 +52,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `Euler–Mascheronis` — namnform i den vedertagna svenska termen för Euler–Mascheroni-konstanten.
 - `vektorfältsdiagram`, `vektorfältsdiagrammet`, `ytgrafer` — svenska matematiska termer för plot-typer i Genius.
 - `gammakonstanten`, `komplexkonjugatet` — svenska matematiska sammansättningar för gamma-konstanten och det komplexa konjugatet.
+- `cosekantfunktionen`, `Cosekantfunktionen`, `cosekant` — svensk matematisk fackterm för cosecant; Hunspell känner inte igen termen.
+- `sekantfunktionen`, `Sekantfunktionen` — svensk matematisk fackterm för secant; Hunspell känner inte igen termen.
+- `Planetmath` — namnform i länktexten till det matematiska uppslagsverket Planetmath.
