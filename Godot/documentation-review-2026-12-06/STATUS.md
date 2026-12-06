@@ -1036,3 +1036,9 @@
 - Downloaded the full current Godot Documentation PO and reviewed 24 strings covering output logging, log rotation, flushing and crash stack traces. Kept command-line flags and project-setting keys intact while translating explanatory prose.
 - Uploaded the complete catalog and verified the entire populated catalog against a full readback: 23,796/29,722 translated (80.1%), 0 fuzzy. All 24 translations were accepted and the full readback matched the submitted file. Weblate reports 1,620 failing checks overall; no new flagged unit in this batch was identified by its API search (which exposes only boolean flags).
 - Exact-match suggestions were checked in the translation memory; none matched. Delta-only terminology, capitalization and general `l10n-lint` checks passed; each string was checked individually with `svlang` (minimum score 9.0/10, no flags); Hunspell flags were reviewed as identifiers and technical terms. Swedish prose triple-letter scan and full-catalog `msgfmt --check` passed.
+
+## Batch 159
+
+- Downloaded the full current Godot Documentation PO and reviewed 24 strings covering custom loggers and shader processor functions. Translated shader concepts consistently and preserved all API/function names.
+- Uploaded the complete catalog and verified the entire populated catalog against a full readback: 23,820/29,722 translated (80.1%), 0 fuzzy. All 24 translations were accepted and the full readback matched the submitted file. Weblate reports 1,620 failing checks overall; no new flagged unit in this batch was identified by its API search (which exposes only boolean flags).
+- Exact-match suggestions were checked in the translation memory; none matched. Delta-only terminology, capitalization and general `l10n-lint` checks passed; each string was checked individually with `svlang` (10/10, no flags); Hunspell flags were reviewed as identifiers and technical terms. Swedish prose triple-letter scan and full-catalog `msgfmt --check` passed.
