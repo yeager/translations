@@ -599,3 +599,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on navigation thread safety and Linux display servers; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 22,253 translated, 7,469 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 74.8%; failing checks are 1,567 (including unchanged brand/name entries Wayland/X11 and Bazzite, which Weblate reports as failing checks).
 - Checked all 16 exact-source Translation Memory exports; no full-string TM matches. Preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 087
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on Wayland HDR output and Android integration; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 22,273 translated, 7,449 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 74.9%; failing checks remain 1,567 (the two unchanged names noted in batch 086).
+- Checked exact-source TM exports for batch 086; no matches. Preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 8/10 with one long-sentence notice; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
