@@ -45,14 +45,14 @@
   },
   "review_progress": {
     "rows_reviewed_this_batch": 25,
-    "user_facing_strings_reviewed": 13,
-    "translations_changed_this_batch": 9,
-    "user_facing_strings_left_unchanged": 4,
-    "code_examples_reviewed_and_left_unchanged": 12,
-    "rows_reviewed_cumulative": 550,
+    "user_facing_strings_reviewed": 17,
+    "translations_changed_this_batch": 12,
+    "user_facing_strings_left_unchanged": 5,
+    "code_examples_reviewed_and_left_unchanged": 8,
+    "rows_reviewed_cumulative": 575,
     "catalog_entries": 2466,
-    "rows_remaining": 1916,
-    "translations_changed_cumulative": 259,
+    "rows_remaining": 1891,
+    "translations_changed_cumulative": 271,
     "submitted_to_damned_lies": false
   },
   "changed_entries": [
@@ -1609,6 +1609,78 @@
       "msgid": "IntegerFromBoolean (bval)",
       "current": "IntegerFromBoolean (bool)",
       "proposed": "IntegerFromBoolean (booleskt värde)"
+    },
+    {
+      "po_entry": 551,
+      "msgid": "Make integer (0 for <constant>false</constant> or 1 for <constant>true</constant>) from a boolean value. <varname>bval</varname> can also be a number in which case a non-zero value will be interpreted as <constant>true</constant> and zero will be interpreted as <constant>false</constant>.",
+      "current": "Skapa heltal (0 för <constant>false</constant> eller 1 för <constant>true</constant>) från booleskt värde. <varname>bool</varname> kan också vara ett tal i vilket fall ett nollskilt värde kommer tolkas som <constant>true</constant> och noll kommer tolkas som <constant>false</constant>.",
+      "proposed": "Skapa ett heltal (0 för <constant>false</constant> eller 1 för <constant>true</constant>) från ett booleskt värde. <varname>booleskt värde</varname> kan också vara ett tal. I så fall tolkas ett värde som inte är noll som <constant>true</constant>, och noll som <constant>false</constant>."
+    },
+    {
+      "po_entry": 553,
+      "msgid": "IsBoolean (arg)",
+      "current": "IsBoolean (arg)",
+      "proposed": "IsBoolean (argument)"
+    },
+    {
+      "po_entry": 556,
+      "msgid": "IsDefined (id)",
+      "current": "IsDefined (id)",
+      "proposed": "IsDefined (identifierare)"
+    },
+    {
+      "po_entry": 557,
+      "msgid": "Check if an id is defined. You should pass a string or and identifier. If you pass a matrix, each entry will be evaluated separately and the matrix should contain strings or identifiers.",
+      "current": "Kontrollera om ett id är definierat. Du bör skicka en sträng och eller identifierare. Om du skickar en matris kommer varje post att evalueras separat och matrisen bör innehålla strängar eller identifierare.",
+      "proposed": "Kontrollera om en identifierare är definierad. Du kan ange en sträng eller en identifierare. Om du anger en matris utvärderas varje element för sig, och matrisen bör innehålla strängar eller identifierare."
+    },
+    {
+      "po_entry": 559,
+      "msgid": "IsFunction (arg)",
+      "current": "IsFunction (arg)",
+      "proposed": "IsFunction (argument)"
+    },
+    {
+      "po_entry": 562,
+      "msgid": "IsFunctionOrIdentifier (arg)",
+      "current": "IsFunctionOrIdentifier (arg)",
+      "proposed": "IsFunctionOrIdentifier (argument)"
+    },
+    {
+      "po_entry": 565,
+      "msgid": "IsFunctionRef (arg)",
+      "current": "IsFunctionRef (arg)",
+      "proposed": "IsFunctionRef (argument)"
+    },
+    {
+      "po_entry": 568,
+      "msgid": "IsMatrix (arg)",
+      "current": "IsMatrix (arg)",
+      "proposed": "IsMatrix (argument)"
+    },
+    {
+      "po_entry": 569,
+      "msgid": "Check if argument is a matrix. Even though <constant>null</constant> is sometimes considered an empty matrix, the function <function>IsMatrix</function> does not consider <constant>null</constant> a matrix.",
+      "current": "Kontrollera om argumentet är en matris. Även om <constant>null</constant> ibland anses vara en tom matris så anser funktionen <function>IsMatrix</function> inte att <constant>null</constant> är en matris.",
+      "proposed": "Kontrollera om argumentet är en matris. Även om <constant>null</constant> ibland betraktas som en tom matris klassar funktionen <function>IsMatrix</function> inte <constant>null</constant> som en matris."
+    },
+    {
+      "po_entry": 571,
+      "msgid": "IsNull (arg)",
+      "current": "IsNull (arg)",
+      "proposed": "IsNull (argument)"
+    },
+    {
+      "po_entry": 572,
+      "msgid": "Check if argument is a <constant>null</constant>.",
+      "current": "Kontrollera om argumentet är ett <constant>null</constant>.",
+      "proposed": "Kontrollera om argumentet är värdet <constant>null</constant>."
+    },
+    {
+      "po_entry": 574,
+      "msgid": "IsString (arg)",
+      "current": "IsString (arg)",
+      "proposed": "IsString (argument)"
     }
   ],
   "tm": {
@@ -1648,25 +1720,29 @@
       "gtk_used": false
     },
     "markup_and_placeholders": "passed",
-    "protected_inline_values": "passed; GEL identifiers, localized metavariables and DocBook markup validated",
+    "protected_inline_values": "passed; constant names, function identifiers, localized metavariables and DocBook markup validated",
     "newline_check": "passed",
     "hunspell": {
       "dictionary": "sv_SE",
       "unknown_words": [
-        "AskButtons",
-        "AskString",
-        "Evaluate",
-        "IntegerFromBoolean",
-        "modulovärde",
-        "modulovärdet"
+        "IsBoolean",
+        "IsDefined",
+        "IsFunction",
+        "IsFunctionOrIdentifier",
+        "IsFunctionRef",
+        "IsMatrix",
+        "IsNull",
+        "IsString"
       ],
       "documented_exceptions": [
-        "AskButtons",
-        "AskString",
-        "Evaluate",
-        "IntegerFromBoolean",
-        "modulovärde",
-        "modulovärdet"
+        "IsBoolean",
+        "IsDefined",
+        "IsFunction",
+        "IsFunctionOrIdentifier",
+        "IsFunctionRef",
+        "IsMatrix",
+        "IsNull",
+        "IsString"
       ]
     },
     "gitleaks": {
@@ -1693,10 +1769,11 @@
     "Batch 19: posterna 451–475 granskades; 12 översättningar rättades och 4 behölls, 9 kodexempel lämnades oförändrade. 475/2466 poster granskade i följd; 1991 återstår; 233 poster skiljer sig från originalfilen.",
     "Batch 20: posterna 476–500 granskades; 12 översättningar rättades och 5 behölls, 8 kodexempel lämnades oförändrade. 500/2466 poster granskade i följd; 1966 återstår; 245 poster skiljer sig från originalfilen.",
     "Batch 21: posterna 501–525 granskades; 5 översättningar rättades, 10 översättningsbara poster behölls och 10 kod-/identifierarposter lämnades oförändrade. 525/2466 poster granskade i följd; 1941 återstår; 250 poster skiljer sig från originalfilen.",
-    "Batch 22: posterna 526–550 granskades; 9 översättningar rättades, 4 användarsynliga poster behölls och 12 kod-/identifierarposter lämnades oförändrade. 550/2466 poster granskade i följd; 1916 återstår; 259 poster skiljer sig från originalfilen."
+    "Batch 22: posterna 526–550 granskades; 9 översättningar rättades, 4 användarsynliga poster behölls och 12 kod-/identifierarposter lämnades oförändrade. 550/2466 poster granskade i följd; 1916 återstår; 259 poster skiljer sig från originalfilen.",
+    "Batch 23: posterna 551–575 granskades; 12 översättningar rättades, 5 användarsynliga poster behölls och 8 kod-/identifierarposter lämnades oförändrade. 575/2466 poster granskade i följd; 1891 återstår; 271 poster skiljer sig från originalfilen."
   ],
-  "last_completed_batch": 22,
-  "last_batch_report": "report-part-22.json",
+  "last_completed_batch": 23,
+  "last_batch_report": "report-part-23.json",
   "batches": [
     1,
     2,
@@ -1719,40 +1796,44 @@
     19,
     20,
     21,
-    22
+    22,
+    23
   ],
   "tm_update": {
     "component": "genius/master/help",
-    "review_batch": 22,
-    "reviewed_semantic_pairs": 13,
-    "changed_pairs": 9,
-    "unchanged_semantic_pairs": 4,
-    "tm_project_pairs_verified": 13,
-    "tm_project_pairs_updated": 9,
+    "review_batch": 23,
+    "reviewed_semantic_pairs": 17,
+    "changed_pairs": 12,
+    "unchanged_semantic_pairs": 5,
+    "tm_project_pairs_verified": 17,
+    "tm_project_pairs_updated": 12,
     "new_pairs_added": 0,
     "missing_pairs": 0,
     "wrong_pairs": 0,
-    "code_examples_excluded": 12,
+    "code_examples_excluded": 8,
     "project": "gnome:reviewed/genius/master/help",
-    "tmx_sha256": "94e847923fb4675cdb18a75fb6ba290aea846c99884e6834949e95460a3cb387",
-    "tmx_bytes": 99456815,
+    "tmx_sha256": "7d7b657bfc96d96a7f65da4991723635f22694022b60f604f127c909e30626ab",
+    "tmx_bytes": 99456867,
     "tmx_total_units": 309975,
     "tmx_unique_en_sv_pairs": 163545,
     "existing_pair_count": {
-      "Asks a question and presents a list of buttons to the user (or a menu of options in text mode). Returns the 1-based index of the button pressed. That is, returns 1 if the first button was pressed, 2 if the second button was pressed, and so on. If the user closes the window (or simply hits enter in text mode), then <constant>null</constant> is returned. The execution of the program is blocked until the user responds.": 1,
-      "Version 1.0.10 onwards.": 1,
-      "Asks a question and lets the user enter a string, which it then returns. If the user cancels or closes the window, then <constant>null</constant> is returned. The execution of the program is blocked until the user responds. If <varname>default</varname> is given, then it is pre-typed in for the user to just press enter on (version 1.0.6 onwards).": 1,
-      "Compose two functions and return a function that is the composition of <function>f</function> and <function>g</function>.": 1,
-      "Compose and execute a function with itself <varname>n</varname> times, passing <varname>x</varname> as argument. Returning <varname>x</varname> if <varname>n</varname> equals 0. Example: <_:screen-1/>": 1,
-      "Evaluate (str)": 1,
-      "Get current modulo from the context outside the function. That is, if outside of the function was executed in modulo (using <literal>mod</literal>) then this returns what this modulo was. Normally the body of the function called is not executed in modular arithmetic, and this builtin function makes it possible to make GEL functions aware of modular arithmetic.": 1,
-      "Identity function, returns its argument. It is equivalent to <userinput>function Identity(x)=x</userinput>.": 1,
-      "IntegerFromBoolean (bval)": 1
+      "Make integer (0 for <constant>false</constant> or 1 for <constant>true</constant>) from a boolean value. <varname>bval</varname> can also be a number in which case a non-zero value will be interpreted as <constant>true</constant> and zero will be interpreted as <constant>false</constant>.": 1,
+      "IsBoolean (arg)": 1,
+      "IsDefined (id)": 1,
+      "Check if an id is defined. You should pass a string or and identifier. If you pass a matrix, each entry will be evaluated separately and the matrix should contain strings or identifiers.": 1,
+      "IsFunction (arg)": 1,
+      "IsFunctionOrIdentifier (arg)": 1,
+      "IsFunctionRef (arg)": 1,
+      "IsMatrix (arg)": 1,
+      "Check if argument is a matrix. Even though <constant>null</constant> is sometimes considered an empty matrix, the function <function>IsMatrix</function> does not consider <constant>null</constant> a matrix.": 1,
+      "IsNull (arg)": 1,
+      "Check if argument is a <constant>null</constant>.": 1,
+      "IsString (arg)": 1
     },
     "gitleaks_findings": 0,
-    "commit": "50369116315c37392b829cad80d1c0417ce5c435",
+    "commit": "226c60e6aedddeb6acf8fc9e78a62fcd60a99d2d",
     "pushed_to_main": true,
     "remote_main_verified": true,
-    "cumulative_reviewed_semantic_pairs": 371
+    "cumulative_reviewed_semantic_pairs": 388
   }
 }

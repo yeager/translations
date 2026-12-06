@@ -23,3 +23,4 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `insticksmodulnamn` — svensk metavariabel för plugin_name i kommandosyntaxen.
 - `AskString`, `Evaluate`, `IntegerFromBoolean` — GEL-funktionsnamn som behåller källans stavning.
 - `modulovärde`, `modulovärdet` — matematisk term för värdet som används vid modulär aritmetik.
+- `IsBoolean`, `IsDefined`, `IsFunction`, `IsFunctionOrIdentifier`, `IsFunctionRef`, `IsMatrix`, `IsNull`, `IsString` — GEL-funktionsidentifierare som ska behålla exakt stavning.

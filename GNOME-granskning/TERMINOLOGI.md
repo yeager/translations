@@ -1532,6 +1532,7 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | English | Recommended Swedish | Note |
 |---|---|---|
 | vector | vektor | A list or sequence of values in GEL. |
+| identifier | identifierare | Ett namn som identifierar en variabel eller funktion i GEL. |
 | function composition | funktionssammansättning | Att använda en funktion som argument till en annan; även en komposition av funktioner. |
 | identity function | identitetsfunktion | Funktion som returnerar sitt argument oförändrat. |
 | modulo value | modulovärde | Det värde som används i den aktuella modulära aritmetiken. |
