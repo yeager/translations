@@ -438,3 +438,10 @@
 - Verified exact entry-by-entry changes: 21,753 translated, 7,969 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 73.2%; failing checks remain 1,563.
 - Preserved API identifiers, inline code, RST references and class names; corrected source typos in prose without changing Godot API names.
 - `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
+
+## Batch 062
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on NavigationAgent path following and common movement issues; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,773 translated, 7,949 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 73.2%; failing checks remain 1,563.
+- Preserved API identifiers, inline code, emphasis, RST references and class names; clarified update frequency, distance thresholds and synchronization timing.
+- `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
