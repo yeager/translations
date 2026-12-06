@@ -13,3 +13,5 @@ Markup-etiketter, URL:er och tekniska identifierare kontrollerades separat.
 - `gnome-genius`: kommandonamn som måste bevaras exakt.
 - `load`: Genius/GEL-kommandonamn; identifieraren översätts inte.
 - `titellist`: korrekt svensk term i GNOME:s ordlista; saknas i den installerade ordlistan.
+
+I batch 3 gav Hunspell inga okända ord efter att tekniska identifierare och filnamnsplatshållare uteslutits från ordkontrollen. Inga nya undantag behövdes.
