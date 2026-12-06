@@ -30,3 +30,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `PrintTable`, `SetElement`, `printn`, `protect` — GEL-funktionsnamn/kommandon som ska behålla exakt källstavning.
 - `SetElement` — GEL-funktionsnamn som behåller exakt källstavning.
 - `undefine`, `unprotect` — GEL-kommandon som behåller exakt källstavning.
+
+- `wait` — GEL-funktionsnamn som behåller exakt källstavning.
+- `ChopTolerance`, `ContinuousNumberOfTries` — GEL-parameternamn i signaturer; lämnas oförändrade.
