@@ -1619,3 +1619,10 @@
 - Verified exact changes: 25,781 translated, 3,941 empty, 0 fuzzy of 29,722; 24 changed entries and no mismatches. Documentation is 86.7%.
 - Weblate reports 1,775 failing checks, two above the prior 1,773 baseline. The failing-unit query identifies both WOFF heading units. Their wording was revised to Swedish while preserving WOFF/WOFF2 and file extensions, but Weblate still marks them; the API exposes only a boolean flag, not check reasons.
 - Reused exact import-property labels from Godot Properties TM. `msgfmt --check`, default/terminology/capitalization `l10n-lint` (skipping only the number-range rule for literal code ranges such as ``0-127``), `svlang skrivregler`, Hunspell review, and markup/code/link parity checks passed. The optional l10n-lint boundary note is from a sentence beginning with literal ``.woff``.
+
+## Batch 250
+
+- Downloaded the full current Documentation PO, reviewed 24 consecutive empty strings on font loading, texture filtering, outlines and shadows, antialiasing, and hinting; uploaded the entire catalog and verified the complete readback.
+- Verified exact changes: 25,805 translated, 3,917 empty, 0 fuzzy of 29,722; 24 changed entries and no mismatches. Documentation is 86.8%; failing checks remain 1,775, unchanged from before this batch.
+- Reused exact Godot editor and project-setting labels from the Editor/Properties TM, including the translated texture-filter path and font hinting values. Preserved links, class names, UI capitalization, and code markup.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and Swedish triple-letter scan passed.
