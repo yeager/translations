@@ -874,3 +874,9 @@
 - Downloaded the full current Documentation PO and reviewed 24 strings in the godot-cpp build setup and C++ source example. Used the preferred `kodförråd` for repository; preserved filenames, identifiers, code and product names.
 - Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,172 translated, 6,550 empty, 0 fuzzy of 29,722 (77.9%) and 1,595 failing checks.
 - All three delta-only `l10n-lint` checks passed (source-equals-translation notices were file paths); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/code terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 132
+
+- Downloaded the full current Documentation PO and reviewed 24 strings in the C++ GDExtension setup tutorial, covering registration files, SCons, library configuration and a Godot scene example. Preserved filenames, identifiers and technical markup.
+- Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,196 translated, 6,526 empty, 0 fuzzy of 29,722 (78.0%) and 1,596 failing checks.
+- All three delta-only `l10n-lint` checks passed after matching source punctuation (unchanged notices were file paths); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/code terms. Full-catalog `msgfmt --check` passed.
