@@ -1653,3 +1653,10 @@
 - Verified exact changes: 25,901 translated, 3,821 empty, 0 fuzzy of 29,722; 24 changed entries and no mismatches. Documentation is 87.1%; failing checks remain 1,775, unchanged from batch 253.
 - Reused Godot property/editor TM labels (`Framhäva`, `Förvandla`, `Extraavstånd`, `Glyf`, `Rymd`, `Topp`, `Botten`, `Metadata‑åsidosättningar`, `OpenType‑funktioner`, `Lägg till egenskap`) and the FOSS term bank for OpenType and font terminology. Added reviewed labels to the project glossary.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, protected-reference/code/bold/link parity, and Swedish triple-letter scan passed. Hunspell flags in this batch were reviewed as references, API names, or valid technical compounds.
+
+## Batch 255
+
+- Downloaded the full current Documentation PO, reviewed 24 consecutive empty strings on OpenType zero/kerning/ligatures, system-font loading and font aliases; refreshed the full catalog before upload and found no concurrent changes. Uploaded it and verified the full readback exactly.
+- Verified exact changes: 25,925 translated, 3,797 empty, 0 fuzzy of 29,722; 24 changed entries and no mismatches. Documentation is 87.2%; failing checks remain 1,775, unchanged from batch 254.
+- Reused current Godot documentation terminology (`Granskare`, `teckensnittsalias`) and FOSS terms for `Slashed Zero`, system fonts, kerning, ligatures and CJK. Preserved font family names and the `fontconfig` name. Added the reviewed terms to the project glossary.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, protected-reference/code/emphasis/link parity, and Swedish triple-letter scan passed. Hunspell flags in this batch were reviewed as technical font terminology.

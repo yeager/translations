@@ -391,3 +391,12 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | Add Feature | Lägg till egenskap | Exact localized Godot Editor button label. |
 | faux bold / faux italic | simulerad fetstil / simulerad kursiv stil | Artificial styling used when a designed font variant is unavailable. |
 | font spacing | teckensnittsavstånd | Godot FontVariation spacing settings. |
+
+| Slashed Zero | nolla med streck genom | FOSS term bank match for the OpenType feature; use only for the zero glyph style. |
+| system fonts | systemteckensnitt | Font files provided by the operating system and loaded at runtime. |
+| font alias | teckensnittsalias | Name mapped to a system-provided default font; exact current documentation wording. |
+| Inspector (Godot dock) | Granskare | Exact Godot Editor panel name used in the current Swedish documentation. |
+| CJK characters | CJK-tecken | Keep the CJK acronym and translate the generic word. |
+| fontconfig | fontconfig | Preserve the library/project name and its lower-case spelling. |
+| kerning | kerning | Established type-design term; use `kerningpar` for a specific pair. |
+| font family names | preserve as written | Names such as Helvetica, Roboto, Times New Roman and Comic Sans MS are product/font names. |
