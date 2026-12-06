@@ -7,23 +7,28 @@
 
 ## Granskningsläge
 
-Granskade **148 av 2 466** katalogposter; **2 318 återstår**. Batch 6 omfattade posterna 126–150: 16 användarsynliga strängar radgranskades, 10 rättades och 6 lämnades oförändrade. Nio GEL-kodexempel lämnades exakt oförändrade. Kumulativt har **80 katalogposter ändrats**.
+Granskade **173 av 2 466** katalogposter; **2 293 återstår**. Batch 7 omfattade posterna 151–175: 21 användarsynliga strängar radgranskades, 8 rättades och 13 lämnades oförändrade. Fyra GEL-kodexempel lämnades exakt oförändrade. Kumulativt har **88 katalogposter ändrats**.
 
-Batch 6 rättar text om rationella, komplexa och booleska tal samt GEL-strängar. `true`, `false`, funktionsnamn, escape-sekvenser, DocBook-markup och källans kodexempel bevaras. Escape-sekvens följer den GNOME-specifika terminologilistan. Alla TM-hintar granskades manuellt. Se [terminologilistan](../../../TERMINOLOGI.md).
+Batch 7 rättar text om GEL-specialvärdet `null`, variabelvärden och tilldelning. Specialvärden, funktionsnamn, metavariabler, DocBook-markup och kodexempel bevaras. Alla TM-träffar kontrollerades mot hjälptextens sammanhang. Se [terminologilistan](../../../TERMINOLOGI.md).
 
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
+
+## Batch 7
+
+- [Batchrapport](batch-2026-12-06/report-part-7.json) · [radgranskning](batch-2026-12-06/row-review-part-7.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-7.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-7.json) · [validering](batch-2026-12-06/format-validation-part-7.json)
+- [Aktuell POT/PO, aktivitetssida, upstream-status och källfil](batch-2026-12-06/live-check-006/)
 
 ## Validering
 
 - POT/PO-nycklar: alla 2 466 aktiva nycklar matchar. Lokal arbetsfil: 2 466 översatta, 0 fuzzy, 0 oöversatta.
 - Egen kontroll av markuptaggar och printf-platshållare i batchen: inga avvikelser.
-- `l10n-lint --language sv`: 0 fel, 53 varningar; inga nya eller borttagna fynd jämfört med batch 5. `--gtk` användes inte.
-- Hunspell kördes med systemets svenska `sv_SE`-ordlista på de nya formuleringarna. Tre korrekta tekniska sammansättningar saknas i ordlistan: `escape-sekvenser`, `escape-sekvenserna` och `exponentmarkör`; de är dokumenterade i [undantagslistan](hunspell-undantag.md).
-- `msgfmt --check` körs först när hela katalogen är radgranskad, enligt instruktion.
+- `l10n-lint --language sv`: 0 fel, 53 varningar; inga nya eller borttagna fynd jämfört med batch 6. `--gtk` användes inte.
+- Hunspell kördes med systemets svenska `sv_SE`-ordlista på de nya formuleringarna. Hunspell flaggade `GoldenRatio` och `null`, som är GEL-identifierare och tekniska värden, samt de sedan tidigare dokumenterade sammansättningarna `escape-sekvenser`, `escape-sekvenserna` och `exponentmarkör`; se [undantagslistan](hunspell-undantag.md).
+- `msgfmt --check` körs först när hela katalogen är radgranskad, enligt instruktion. HTTP-svarens 14 `Set-Cookie`-rader har tagits bort från de 12 arkiverade headerfilerna; inga sessionskakor sparas i underlagen. Gitleaks fann inga hemligheter i Genius-underlagen eller TMX-filen; den fullständiga arkivskanningen flaggade två dokumenterade falska positiva i oförändrade äldre filer.
 
 ## GNOME-TM
 
-Batch 6 verifierade 16 användarsynliga käll-/målpar. De 10 ändrade paren finns redan i Genius-gruppen och skrevs över med den granskade svenska texten; sex oförändrade par är redan korrekta. Nio GEL-kodexempel undantogs. Inga nya TM-enheter eller saknade par tillkom. TMX: 309 969 TUs och 163 545 unika EN–SV-par. Uppdateringen är pushad till `main` och verifierad på GitHub: [`35b619fb2e3a74299714b50ca361eed6d0381575`](https://github.com/yeager/swedish-tm/commit/35b619fb2e3a74299714b50ca361eed6d0381575). SHA-256: `759e971f107b80cbaf83040532dbaa32e3399a51858e13113bc08be8182ba006`. Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-6.json).
+Batch 7 verifierade 21 användarsynliga käll-/målpar. De 8 ändrade paren skrevs över med granskad text; 13 oförändrade par stämde redan. Fyra kodexempel undantogs. Inga nya enheter, saknade par eller felaktiga träffar hittades. TMX: 309 969 TUs och 163 545 unika EN–SV-par. Uppdateringen är pushad till `main` och verifierad på GitHub: [`b88dd852353afd91716eeff352a1c8dc7606214a`](https://github.com/yeager/swedish-tm/commit/b88dd852353afd91716eeff352a1c8dc7606214a). Gitleaks fann 0 fynd i TMX-filen. Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-7.json).
 
 ## Filer
 
@@ -42,8 +47,10 @@ Batch 6 verifierade 16 användarsynliga käll-/målpar. De 10 ändrade paren fin
 - [Batch 5 TM-hintar](batch-2026-12-06/tm-hints-part-5.json)
 - [Batch 5 validering](batch-2026-12-06/format-validation-part-5.json)
 - [Batch 6-rapport](batch-2026-12-06/report-part-6.json)
+- [Batch 7-rapport](batch-2026-12-06/report-part-7.json)
 - [Batch 6 radgranskning](batch-2026-12-06/row-review-part-6.json)
 - [Batch 6 rättelser](batch-2026-12-06/reviewed-changes-part-6.json)
 - [Batch 6 TM-hintar](batch-2026-12-06/tm-hints-part-6.json)
 - [Batch 6 validering](batch-2026-12-06/format-validation-part-6.json)
-- [Senaste POT/PO, aktivitetssida, upstream-status och källfil](batch-2026-12-06/live-check-005/)
+- [Batch 7 validering](batch-2026-12-06/format-validation-part-7.json)
+- [Senaste POT/PO, aktivitetssida, upstream-status och källfil](batch-2026-12-06/live-check-006/)
