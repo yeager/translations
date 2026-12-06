@@ -1854,3 +1854,9 @@
 - Downloaded the full PO and completed 24 empty strings about action mapping, button/trigger actions, and OpenXR interaction profiles; uploaded the entire catalog using the Weblate API.
 - Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,693 translated (89.8%), 3,029 empty, 0 fuzzy, and 1,820 units with failing checks.
 - Preserved action/data identifiers and API names. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are code values, XR API terms, and technical compounds.
+
+## Batch 288
+
+- Downloaded the full PO and completed 24 empty strings about interaction-profile selection, Touch controller bindings, and adapting to user-configured controls; uploaded the entire catalog using the Weblate API.
+- Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,717 translated (89.9%), 3,005 empty, 0 fuzzy, and 1,821 units with failing checks.
+- Preserved product/profile names, code values, and identifiers; followed the TM for “Lägg till profil” and the established Åtgärdskarta/åtgärdsuppsättning terms. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed.

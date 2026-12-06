@@ -633,3 +633,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | interaction profile | interaktionsprofil | OpenXR set of controller/device bindings. |
 | action priority | åtgärdsprioritet | Priority used when action sets overlap. |
 | palm tracking | handflatsspårning | Tracking of the center of the user's hand palm. |
+| XR runtime | XR-miljö | Software controlling the XR headset and exposing its features. |
+| Touch controller | Touch controller | Product/family label for Meta/Oculus Touch controllers; preserve the name. |
+| controller binding | handkontrollbindning | Link from an action to a controller input/output. |
+| input profile | inmatningsprofil | Profile describing device input/output bindings. |
