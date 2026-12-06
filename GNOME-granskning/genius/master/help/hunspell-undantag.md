@@ -110,3 +110,5 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `ortonormaliseras` — korrekt svensk verbform för att göra vektorer ortonormala.
 - `semidefinit` — etablerad svensk matematisk term, korrekt i uttrycket positivt semidefinit; saknas i den installerade Hunspell-ordlistan.
 - `Kroneckerprodukt`, `Kroneckerprodukten`, `skevhermitesk` — etablerade svenska matematiska termer för Kroneckerprodukten respektive skevhermiteska matriser; saknas i den installerade Hunspell-ordlistan.
+- `Crout-`, `Cholesky-reduktion`, `Doolittles` — namn på metoder för LU-faktorisering; `Crout-` är första ledet i den sammansatta formen ”Crout- och/eller Cholesky-reduktion”.
+- `minoren`, `pivotkolumner` — svenska linjäralgebraiska termer för matrisminor och pivotkolumner; saknas i den installerade Hunspell-ordlistan.
