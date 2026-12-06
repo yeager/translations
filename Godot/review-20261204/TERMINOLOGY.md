@@ -609,3 +609,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | local floor reference space | referensutrymme för lokalt golv | OpenXR space anchored at player position while preserving height. |
 | recenter / recentering | centrera om / centrering | XR operation aligning the user's view/pose with its origin. |
 | mono / stereo view | monovy / stereovy | View configurations for single or binocular image output. |
+| foveation / foveation level | foveering / foveeringsnivå | Godot documentation and localized inspector terminology. |
+| additive blend mode | additivt blandningsläge | OpenXR environment blend mode. |
+| alpha blend mode | alfablandningsläge | OpenXR environment blend mode using alpha compositing. |
+| motion vector buffer | rörelsevektorbuffert | Buffer used for reprojection. |
+| data gloves | datahandskar | Wearable hand input/tracking devices. |

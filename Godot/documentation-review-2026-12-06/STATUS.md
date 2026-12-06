@@ -1824,3 +1824,9 @@
 - Downloaded the full PO and completed 24 empty strings about mono/stereo views and OpenXR reference-space behavior, including recentering; uploaded the entire catalog using the Weblate API.
 - Exact readback confirmed all 29,722 entries and exactly the intended 24 changes. Weblate reports 26,573 translated (89.4%), 3,149 empty, 0 fuzzy, and 1,817 units with failing checks.
 - Preserved all OpenXR values, function calls, class references, and identifiers. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are identifiers, XR types, and technical compounds.
+
+## Batch 283
+
+- Downloaded the full PO and completed 24 empty strings about OpenXR blend modes, foveation, reprojection, and hand tracking; uploaded the entire catalog using the Weblate API.
+- Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,597 translated (89.5%), 3,125 empty, 0 fuzzy, and 1,817 units with failing checks.
+- Matched existing Godot TM choices for `foveering` and `foveerad rendering`; preserved exact enum values, OpenXR identifiers, and API names. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed.
