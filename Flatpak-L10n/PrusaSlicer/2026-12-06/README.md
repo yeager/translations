@@ -1,23 +1,29 @@
-# PrusaSlicer: kontroll av svensk l10n-status
+# PrusaSlicer — svensk appkatalog
 
-Kontrollerat mot `prusa3d/PrusaSlicer` på `master` den 2026-12-06.
+En ny svensk huvudkatalog har skapats från den aktuella upstream-mallen `PrusaSlicer.pot`. Detta är appens egen l10n, skild från wxWidgets beroendets systemdialoger. Katalogen använder endast locale `sv`.
 
-## Resultat
+## Omfattning och kontroll
 
-Upstream har en aktuell huvudkatalogmall `resources/localization/PrusaSlicer.pot` med 2 890 aktiva poster. Ingen `resources/localization/sv/PrusaSlicer_sv.po` eller annan svensk katalog för själva PrusaSlicer-gränssnittet finns i upstreams lokaliseringskatalog. Därför finns ännu ingen svensk huvudkatalog att radgranska eller skicka in.
+- 2 890 av 2 890 aktiva strängar översatta (100 %).
+- 0 tomma strängar, 0 fuzzy strängar och inga pluralposter i källmallen.
+- Källmallens POT-datum: 2026-11-03; PO-revisionsdatum: 2026-12-06.
+- `msgfmt --check --statistics`: 2 890 översatta meddelanden; PO-filen kompilerar.
+- Platshållarkontroll: inga avvikelser i printf-, klammer- eller G-kodvariabler.
+- `svlang svengelska`: inga träffar; skrivregler: inga kvarvarande stavfel.
+- `l10n-lint`: 0 fel. Varningar är främst meningsskiljetecken i verktygstips; procentkontrollen för `%1%`-formatplatshållare är avstängd i rapporten eftersom den ger falska positiva.
+- Hunspell-rapporten innehåller produktnamn, maskinvariabler, tekniska ord och sammansättningar som behöver manuell bedömning; den är en granskningslista, inte en lista med 487 bekräftade stavfel.
 
-Repositoryt innehåller däremot `resources/localization/wx_locale/sv.po`. Den katalogen identifierar sig som wxWidgets 3.1 och har POT-datum 2017-05-21 och PO-revisionsdatum 2014-02-23. Den innehåller 2 223 poster: 2 097 översatta, 106 fuzzy, 20 tomma och 332 obsolete. Detta är wxWidgets beroendets systemdialoger, inte PrusaSlicers egen programtext; den lämnas orörd här.
+## Terminologi
 
-Katalogerna i denna mapp är byte-för-byte jämförda med aktuella raw-filer från upstream. `PrusaSlicer_sv.po` i tidigare arbetsmaterial var endast en 14-byte `404: Not Found`-felsida och har inte använts som översättning.
+Den separata `prusaslicer-terminology.csv` dokumenterar termer och kontext. Exempel: `G-code` → `G-kod`, `nozzle` → `munstycke`, `extruder` → `extruder`, `bed` → `bädd`, `brim` → `vidhäftningskant`, `wipe tower` → `rensningstorn`, `ramming` → `filamentpressning`, `fuzzy skin` → `ruggig yta`, `infill` → `utfyllnad`, `perimeter` → `perimeter`. Generiska termbanksträffar avvisas när de inte passar PrusaSlicers funktion eller UI-kontext.
 
-## Nästa steg
+## Filer
 
-Skapa svensk huvudkatalog från den aktuella POT-filen, prioritera användargränssnittet och dess 3D-utskriftsterminologi, och kontrollera med PrusaSlicer-underhållarna hur en ny locale ska läggas till och vem som kan underhålla den. Skicka inte wxWidgets-katalogen som PrusaSlicer-översättning.
+- `PrusaSlicer_sv.po` — komplett svensk appkatalog.
+- `PrusaSlicer.pot` — källmall från upstream.
+- `sv-wx_locale.po` — separat wxWidgets-beroendekatalog, arkiverad som referens och inte ändrad.
+- `progress.json`, `placeholder-check.json`, `l10n-lint.json`, `svlang-*.json`, `hunspell-sv-raw.txt` — QA-resultat.
 
-## Källor
+Upstream hade ingen svensk huvudkatalog när arbetet startade. Innan katalogen skickas till PrusaSlicer behöver underhållarnas process för att lägga till en ny locale följas, inklusive bygg- och runtime-registrering.
 
-- [PrusaSlicer localization directory](https://github.com/prusa3d/PrusaSlicer/tree/master/resources/localization)
-- [PrusaSlicer localization POT](https://github.com/prusa3d/PrusaSlicer/blob/master/resources/localization/PrusaSlicer.pot)
-- [PrusaSlicer locale list](https://github.com/prusa3d/PrusaSlicer/blob/master/resources/localization/list.txt)
-- [PrusaSlicer releases](https://github.com/prusa3d/PrusaSlicer/releases)
-- [Official localization guide](https://github.com/prusa3d/PrusaSlicer/wiki/Localization-guide)
+Källor: [PrusaSlicer localization](https://github.com/prusa3d/PrusaSlicer/tree/master/resources/localization), [localization guide](https://github.com/prusa3d/PrusaSlicer/wiki/Localization-guide), [releases](https://github.com/prusa3d/PrusaSlicer/releases).
