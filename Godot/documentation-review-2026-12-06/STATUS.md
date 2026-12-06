@@ -139,3 +139,10 @@
 - Verified exact entry-by-entry changes: 20,916 translated, 8,806 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.3%; failing checks remain 1,563.
 - Preserved file extensions, links, code, API names, and the fixed `:menu:` / `:button:` text; followed the established asset → `tillgång` and Resource → `resurs` distinction.
 - `msgfmt --check`, default/terminology/capitalization lint, markup/link checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
+
+## Batch 021
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on patch PCK generation, delta encoding, compression, and loading PCK/ZIP packs, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 20,936 translated, 8,786 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.4%; failing checks remain 1,563.
+- Kept fixed `:Button:` / `:ui:` labels, API identifiers, inline code and class links intact. Security warnings retain their full meaning.
+- `msgfmt --check`, default/terminology/capitalization lint, markup/link checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
