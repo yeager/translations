@@ -844,3 +844,9 @@
 - Downloaded the full current Documentation PO and reviewed 24 strings covering shader recompilation, render callbacks, scene buffers, compute dispatch and adding the effect in the editor. Preserved Godot API names, code identifiers, references and UI labels.
 - Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,052 translated, 6,670 empty, 0 fuzzy of 29,722 (77.5%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed (the code identifier `PostProcessShader` contains the repeated letters); `svlang` rated it 10/10; Hunspell flags were reviewed as API/code terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 127
+
+- Downloaded the full current Documentation PO and reviewed 24 strings on DrawableTexture operations, blend modes, a painting example and HDR output. Kept Godot API names and identifiers intact; translated the tutorial prose and HDR terminology.
+- Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,076 translated, 6,646 empty, 0 fuzzy of 29,722 (77.6%) and 1,590 failing checks. Queried all newly translated targets with the Weblate API; none is marked with a failing check. The aggregate count increased by one independently of this batch's units.
+- All three delta-only `l10n-lint` checks passed (one informational boundary note around inline code); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/code terms. Full-catalog `msgfmt --check` passed.
