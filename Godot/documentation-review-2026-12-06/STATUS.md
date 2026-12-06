@@ -481,3 +481,10 @@
 - Verified exact entry-by-entry changes: 21,873 translated, 7,849 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 73.6%; failing checks remain 1,564.
 - Reused verified editor labels `Synlig navigering`, `Felsök` and `Felsökare`; preserved API identifiers, inline code, emphasis, RST references and class names.
 - `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
+
+## Batch 068
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on Navigation Process monitors, mesh merging/connection behavior and actor-size maps; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,893 translated, 7,829 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 73.7%; failing checks remain 1,564.
+- Preserved API identifiers, inline code, emphasis, RST references and class names; clarified mesh connection margins, exact vertex overlap and per-actor navigation maps.
+- `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
