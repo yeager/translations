@@ -125,3 +125,10 @@
 - Verified exact entry-by-entry changes: 20,876 translated, 8,846 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.2%. Fixed a missing repeated inline-code marker on `scale_base_bone`; the affected Weblate unit now passes and failing checks returned to 1,563.
 - Reused Godot export UI labels and terms such as `Exportera alla`, `Exportera som...`, `Exportsökväg`, and `Hantera exportmallar...`. Kept the fixed RST editor-menu directive exactly as source.
 - `msgfmt --check`, default/terminology/capitalization lint, markup/link checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
+
+## Batch 019
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on export template management, resource filters, export credentials, CLI export, and platform extensions, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 20,896 translated, 8,826 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.3%; failing checks remain 1,563.
+- Reused the fixed `:button:` directive exactly, kept `:ui:` and `:menu:` directives intact, preserved filenames/flags and code identifiers, and applied the asset → `tillgång` and Resource → `resurs` distinction.
+- `msgfmt --check`, default/terminology/capitalization lint, markup/link checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
