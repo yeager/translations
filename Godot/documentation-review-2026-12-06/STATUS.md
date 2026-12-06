@@ -533,3 +533,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on HTTP requests and TLS certificates; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 22,033 translated, 7,689 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 74.1%; failing checks remain 1,565.
 - Applied `speltillgångar` for game assets; preserved code literals, emphasis, links and references. `l10n-lint` found no errors (one informational mixed-quotes note around the brand `Let's Encrypt`); capitalization and default checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 076
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on TLS certificates, WebSocket/WebRTC and profiling; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 22,053 translated, 7,669 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 74.1%; failing checks are 1,565 after correcting one punctuation warning and one repeated-word flag.
+- Preserved API identifiers, inline code and references. `l10n-lint` terminology, capitalization and default checks were reviewed; two warnings were fixed. Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
