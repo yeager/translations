@@ -11873,8 +11873,7 @@ Band %1 på strängar %2</translation>
             <message numerus="yes">
                   <location filename="../../src/engraving/types/typesconv.cpp" line="234" />
                   <source>Stem slash(es)</source>
-                  <translation>
-                        <numerusform>Snedstreck på notskaft</numerusform>
+                  <translation>Snedstreck på notskaft<numerusform>Snedstreck på notskaft</numerusform>
                         <numerusform>Snedstreck på notskaft</numerusform>
                   </translation>
             </message>
