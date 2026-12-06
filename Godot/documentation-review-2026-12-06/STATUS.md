@@ -338,3 +338,11 @@
 - Verified exact entry-by-entry changes: 21,473 translated, 8,249 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 72.2%; failing checks are 1,563.
 - Preserved API references, security distinctions, class markup and navigation terminology. Weblate flagged a source capitalization error: the source literal says `Astar2D`, while the Godot class is `AStar2D`. Retained the source literal to satisfy markup and avoid an editor check error; the source itself should be corrected upstream.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish prose triple-letter scan and markup/code checks passed. `svlang` rated the text 9.8/10 (one long-sentence note); Hunspell flags were reviewed as identifiers, class names and technical terms.
+
+
+## Batch 048
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on NavigationServer RID types, maps, regions, links, agents and 2D helper nodes; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,493 translated, 8,229 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 72.3%; failing checks remain 1,563.
+- Kept Godot class names, RID terminology, API properties and bitmask identifiers intact; translated resource as `resurs` for NavigationPolygon.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish prose triple-letter scan and markup/code checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names, identifiers and technical terms.
