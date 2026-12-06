@@ -354,3 +354,10 @@
 - Verified exact entry-by-entry changes: 21,513 translated, 8,209 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 72.4%; failing checks remain 1,563.
 - Distinguished pathfinding from avoidance, used `resurs` for NavigationPolygon and preserved API names, button labels and code identifiers. Kept the source spelling `Astar3D` where required by source markup; Godot's actual class name is `AStar3D`, so the capitalization issue originates upstream.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish prose triple-letter scan and markup/code checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names, UI labels and technical compounds.
+
+## Batch 050
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on NavigationServer3D, NavigationMesh resources, and basic 3D navigation setup; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,533 translated, 8,189 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 72.5%; failing checks remain 1,563.
+- Kept Godot API and node names intact, used `resurs` for NavigationMesh, and followed established navigation mesh terminology. This batch did not include any game-content asset terms; the agreed rule remains `asset` → `tillgång` and Godot `Resource` → `resurs`.
+- `msgfmt --check` passed. `l10n-lint` terminology and default checks were run; its whole-file output contains pre-existing warnings, while capitalization warnings are unrelated to the 20 changed records. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical terms.
