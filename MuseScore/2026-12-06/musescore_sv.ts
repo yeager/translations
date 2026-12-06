@@ -17203,13 +17203,13 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="83" />
             <source>velocity type</source>
-            <translation>hastighetstyp</translation>
+            <translation>typ av anslagsstyrka</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="84" />
             <location filename="../../src/engraving/dom/property.cpp" line="206" />
             <source>velocity</source>
-            <translation>hastighet</translation>
+            <translation>anslagsstyrka</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="85" />
@@ -17673,17 +17673,17 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="196" />
             <source>velocity change</source>
-            <translation>hastighetsändring</translation>
+            <translation>ändring av anslagsstyrka</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="197" />
             <source>velocity change method</source>
-            <translation>metod för hastighetsändring</translation>
+            <translation>metod för ändring av anslagsstyrka</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="198" />
             <source>velocity change speed</source>
-            <translation>nivå av hastighetsändring</translation>
+            <translation>hastighet för ändring av anslagsstyrka</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="199" />
@@ -24464,7 +24464,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/general/playback/internal/NoteExpandableBlank.qml" line="66" />
             <source>Velocity</source>
-            <translation>Hastighet</translation>
+            <translation>Anslagsstyrka</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/general/playback/internal/NoteExpandableBlank.qml" line="85" />
@@ -34632,7 +34632,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/internal/onlinesoundscontroller.cpp" line="244" />
             <source>Are you sure you want to clear online sounds cache?</source>
-            <translation>Är du säker på att du vill rensa cache för online-ljud?</translation>
+            <translation>Är du säker på att du vill rensa cachen för online-ljud?</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/onlinesoundscontroller.cpp" line="245" />
@@ -34869,7 +34869,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/AutomaticUpdateSection.qml" line="42" />
             <source>Check to see if a new version of MuseScore Studio is available</source>
-            <translation>Kolla om en ny version av MuseScore Studio är tillgänglig</translation>
+            <translation>Kontrollera om en ny version av MuseScore Studio finns tillgänglig</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/AutomaticUpdateSection.qml" line="58" />
@@ -34939,7 +34939,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/CommonAudioApiConfiguration.qml" line="71" />
             <source>Buffer size</source>
-            <translation>Bufferstorlek</translation>
+            <translation>Buffertstorlek</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/CommonAudioApiConfiguration.qml" line="89" />
@@ -35275,7 +35275,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NotePreviewSection.qml" line="179" />
             <source>Play MIDI notes with velocity and duration during note input</source>
-            <translation>Spela MIDI-noter med hastighet och notvärde vid notinmatning</translation>
+            <translation>Spela MIDI-noter med anslagsstyrka och notvärde vid notinmatning</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/VoiceAssignmentSection.qml" line="35" />
@@ -35785,7 +35785,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/framework/cloud/qml/Muse/Cloud/CloudScoresView.qml" line="159" />
             <source>Scores will appear here when you save a file to the cloud, or publish a score on &lt;a href="%1"&gt;MuseScore.com&lt;/a&gt;.</source>
-            <translation>Partitur kommer att visas här när du sparar en fil till molnet, eller publicerar ett partitur på &lt;a href="%1"&gt;MuseScore.com&lt;/a&gt;.</translation>
+            <translation>Partitur visas här när du sparar en fil i molnet eller publicerar ett partitur på &lt;a href="%1"&gt;MuseScore.com&lt;/a&gt;.</translation>
         </message>
         <message>
             <location filename="../../src/framework/cloud/qml/Muse/Cloud/CloudScoresView.qml" line="183" />
@@ -36072,7 +36072,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="773" />
             <source>Do you want to save changes to the score “%1” before closing?</source>
-            <translation>Vill du spara ändringar till "%1" innan du stänger?</translation>
+            <translation>Vill du spara ändringarna i partituret ”%1” innan du stänger det?</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="776" />
@@ -36172,7 +36172,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1819" />
             <source>This file contains errors that could cause MuseScore Studio to malfunction.</source>
-            <translation>Denna fil innehåller fel som kan få MuseScore Studio att sluta fungera.</translation>
+            <translation>Den här filen innehåller fel som kan få MuseScore Studio att sluta fungera.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1834" />
@@ -36187,12 +36187,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1858" />
             <source>This file does not exist or cannot be accessed at the moment.</source>
-            <translation>Filen finns inte, eller går inte att komma åt just nu.</translation>
+            <translation>Filen finns inte eller går inte att komma åt just nu.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1861" />
             <source>This file could not be opened. Please make sure that MuseScore Studio has permission to read this file.</source>
-            <translation>Denna fil kunde inte öppnas. Kontrollera att MuseScore Studio har rättigheter att läsa denna fil.</translation>
+            <translation>Den här filen kunde inte öppnas. Kontrollera att MuseScore Studio har behörighet att läsa filen.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1868" />
@@ -36279,7 +36279,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1940" />
             <source>MuseScore developer files</source>
-            <translation>MuseScore utvecklarfiler</translation>
+            <translation>MuseScore-utvecklarfiler</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1941" />
@@ -36299,7 +36299,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreItemMenuButton.qml" line="70" />
             <source>Show in File Manager</source>
-            <translation>Visa i Filhanteraren</translation>
+            <translation>Visa i filhanteraren</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreItemMenuButton.qml" line="80" />
@@ -36315,7 +36315,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreItemMenuButton.qml" line="94" />
             <source>Remove from recent files list</source>
-            <translation>Ta bort från senaste filer-listan</translation>
+            <translation>Ta bort från listan över senaste filer</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreItemMenuButton.qml" line="98" />
@@ -36579,7 +36579,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/SelectFilePage.qml" line="125" />
             <source>Use a PDF, images, or an audio file (beta)</source>
-            <translation>Använd en PDF-fil, bilder, eller en ljudfil (beta)</translation>
+            <translation>Använd en PDF-fil, bilder eller en ljudfil (beta)</translation>
         </message>
         <message>
             <source>Use a PDF, images, or MP3 (beta)</source>
@@ -36639,7 +36639,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/tests/convertfiletoscorescenario_tests.cpp" line="597" />
             <location filename="../../src/project/tests/convertfiletoscorescenario_tests.cpp" line="608" />
             <source>The maximum file size is %1. Reduce the size of your file and try again.</source>
-            <translation>Den maximala filstorleken är %1. Minska storleken på din fil och försök igen.</translation>
+            <translation>Den maximala filstorleken är %1. Minska filstorleken och försök igen.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/convertfiletoscorescenario.cpp" line="457" />
@@ -36793,7 +36793,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/internal/convertfiletoscorescenario.cpp" line="498" />
             <location filename="../../src/project/tests/convertfiletoscorescenario_tests.cpp" line="581" />
             <source>Per conversion, you may select either one audio file, one PDF file, or multiple image files.</source>
-            <translation>För varje konvertering kan du välja antingen en ljudfil, en PDF-fil, eller ett godtyckligt antal bildfiler.</translation>
+            <translation>Du kan välja en ljudfil, en PDF-fil eller flera bildfiler per konvertering.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/convertfiletoscorescenario.cpp" line="528" />
@@ -38625,12 +38625,12 @@ misslyckades: %2</translation>
             <location filename="../../src/framework/midiremote/qml/Muse/MidiRemote/EditMidiMappingDialog.qml" line="32" />
             <location filename="../../src/framework/midiremote/qml/Muse/MidiRemote/internal/MidiMappingTopPanel.qml" line="51" />
             <source>MIDI remote control</source>
-            <translation>MIDI-fjärrenhet</translation>
+            <translation>MIDI-fjärrstyrning</translation>
         </message>
         <message>
             <location filename="../../src/framework/midiremote/qml/Muse/MidiRemote/EditMidiMappingDialog.qml" line="94" />
             <source>Press a key or adjust a control on your MIDI device to assign it to this action.</source>
-            <translation>Tryck en tangent eller justera en kontroll på din MIDI-enhet för att tilldela den till åtgärden.</translation>
+            <translation>Tryck på en tangent eller justera ett reglage på MIDI-enheten för att tilldela det till åtgärden.</translation>
         </message>
         <message>
             <location filename="../../src/framework/midiremote/qml/Muse/MidiRemote/EditMidiMappingDialog.qml" line="103" />
