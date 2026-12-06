@@ -591,3 +591,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | shadow to opacity shader | shader med skugga till opacitet | Preserve shader behavior terminology. |
 | XR toolkit | XR-verktygslåda | Collection of reusable XR development tools. |
 | depth buffer / color buffer | djupbuffert / färgbuffert | Graphics buffers used by the renderer. |
+| foveated rendering | foveerad rendering | XR rendering technique that prioritizes the user's gaze region. |
+| session begun (XR) | XR-sessionen har startat | OpenXR signal indicating the session is ready to receive content. |
+| focus lost / focus gained | fokus förlorat / fokus återställt | XR headset focus signals. |
+| refresh rate | uppdateringsfrekvens | Screen or headset refresh rate; established Godot term. |
