@@ -438,3 +438,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | cheek puff / suck in cheek | puffa ut kind / suga in kind | XR facial tracking actions. |
 | tuck lip into mouth | dra in läppen i munnen | XR facial tracking action. |
 | funnel lip shape | forma läppen till en spets | XR facial tracking shape; avoid literal funnel wording in Swedish. |
+| upper / lower lip | överläpp / underläpp | XR facial tracking landmarks and motion descriptions. |
+| lip pulls up / down | läpp dras uppåt / nedåt | Use natural Swedish direction wording for face-tracking actions. |
+| lip pushes in / out | läpp trycks inåt / skjuts utåt | XR facial tracking motion; keep direction explicit. |
+| lip pressed flat | läpp pressas ihop och plattas till | XR facial tracking action description. |
