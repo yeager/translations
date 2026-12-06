@@ -45,14 +45,14 @@
   },
   "review_progress": {
     "rows_reviewed_this_batch": 25,
-    "user_facing_strings_reviewed": 13,
-    "translations_changed_this_batch": 7,
-    "user_facing_strings_left_unchanged": 6,
-    "code_examples_reviewed_and_left_unchanged": 12,
-    "rows_reviewed_cumulative": 850,
+    "user_facing_strings_reviewed": 11,
+    "translations_changed_this_batch": 2,
+    "user_facing_strings_left_unchanged": 9,
+    "code_examples_reviewed_and_left_unchanged": 14,
+    "rows_reviewed_cumulative": 875,
     "catalog_entries": 2466,
-    "rows_remaining": 1616,
-    "translations_changed_cumulative": 377,
+    "rows_remaining": 1591,
+    "translations_changed_cumulative": 379,
     "submitted_to_damned_lies": false
   },
   "changed_entries": [
@@ -2317,6 +2317,18 @@
       "msgid": "Replace very small number with zero.",
       "current": "Ersätt väldigt litet tal med noll.",
       "proposed": "Ersätter tal som är mycket nära noll med noll."
+    },
+    {
+      "po_entry": 870,
+      "msgid": "Check if argument is a complex (non-real) number. Do note that we really mean nonreal number. That is, <userinput>IsComplex(3)</userinput> yields false, while <userinput>IsComplex(3-1i)</userinput> yields true.",
+      "current": "Kontrollera om argumentet är ett komplext (icke-reellt) tal. Observera att vi menar icke-reellt tal. Det vill säga <userinput>IsComplex(3)</userinput> ger false, medan <userinput>IsComplex(3-1i)</userinput> ger true.",
+      "proposed": "Kontrollera om argumentet är ett komplext (icke-reellt) tal. Här avses uttryckligen ett icke-reellt tal: <userinput>IsComplex(3)</userinput> ger false (falskt), medan <userinput>IsComplex(3-1i)</userinput> ger true (sant)."
+    },
+    {
+      "po_entry": 873,
+      "msgid": "Check if argument is a possibly complex rational number. That is, if both real and imaginary parts are given as rational numbers. Of course rational simply means \"not stored as a floating point number.\"",
+      "current": "Kontrollera om argumentet är ett möjligtvis komplext rationellt tal. Det vill säga om både real- och imaginärdelarna anges som rationella tal. Givetvis betyder rationell helt enkelt ”inte lagrad som ett flyttal”.",
+      "proposed": "Kontrollera om argumentet är ett rationellt tal, eventuellt komplext. Det innebär att både realdelen och, om talet är komplext, imaginärdelen anges som rationella tal. Med rationellt menas här att talet inte lagras som ett flyttal."
     }
   ],
   "tm": {
@@ -2350,8 +2362,8 @@
     "l10n_lint": {
       "errors": 0,
       "warnings": 30,
-      "new_findings_vs_part_33": 0,
-      "removed_findings_vs_part_33": 0,
+      "new_findings_vs_part_34": 0,
+      "removed_findings_vs_part_34": 0,
       "exit_status": 1,
       "gtk_used": false,
       "option": "--allow-translated-varnames",
@@ -2362,18 +2374,8 @@
     "newline_check": "passed",
     "hunspell": {
       "dictionary": "sv_SE",
-      "unknown_words": [
-        "MathWorld",
-        "PlanetMath",
-        "gammakonstanten",
-        "komplexkonjugatet"
-      ],
-      "documented_exceptions": [
-        "MathWorld",
-        "PlanetMath",
-        "gammakonstanten",
-        "komplexkonjugatet"
-      ]
+      "unknown_words": [],
+      "documented_exceptions": []
     },
     "gitleaks": {
       "component": 0,
@@ -2411,10 +2413,11 @@
     "Batch 31: posterna 751–775 granskades; 10 översättningar rättades, 8 användarsynliga poster behölls och 7 GEL-ankare lämnades oförändrade. Kumulativt 775/2466 poster granskade, 1691 återstår; 350 poster skiljer sig från originalfilen.",
     "Batch 32: posterna 776–800 granskades; 10 översättningar rättades, 7 användarsynliga poster behölls och 8 GEL-ankare lämnades oförändrade. Kumulativt 800/2466 poster granskade, 1666 återstår; 360 poster skiljer sig från originalfilen.",
     "Batch 33: posterna 801–825 granskades; 10 översättningar rättades, 9 användarsynliga poster behölls och 6 GEL-ankare/identifierare lämnades oförändrade. Kumulativt 825/2466 poster granskade, 1641 återstår; 370 poster skiljer sig från originalfilen.",
-    "Batch 34: posterna 826–850 granskades; 7 översättningar rättades, 6 användarsynliga poster behölls och 12 GEL-identifierare/funktionssignaturer lämnades oförändrade. Kumulativt 850/2466 poster granskade, 1616 återstår; 377 poster skiljer sig från originalfilen."
+    "Batch 34: posterna 826–850 granskades; 7 översättningar rättades, 6 användarsynliga poster behölls och 12 GEL-identifierare/funktionssignaturer lämnades oförändrade. Kumulativt 850/2466 poster granskade, 1616 återstår; 377 poster skiljer sig från originalfilen.",
+    "Batch 35: posterna 851–875 granskades; 2 översättningar rättades, 9 användarsynliga poster behölls och 14 GEL-identifierare/funktionssignaturer lämnades oförändrade. Kumulativt 875/2466 poster granskade, 1591 återstår; 379 poster skiljer sig från originalfilen. Källtexten för Im har Re(3+4i) som exempel på imaginärdelen; noterat som sannolikt källfel, kodexemplet lämnades orört."
   ],
-  "last_completed_batch": 34,
-  "last_batch_report": "report-part-34.json",
+  "last_completed_batch": 35,
+  "last_batch_report": "report-part-35.json",
   "batches": [
     1,
     2,
@@ -2449,44 +2452,40 @@
     31,
     32,
     33,
-    34
+    34,
+    35
   ],
   "tm_update": {
     "component": "genius/master/help",
-    "review_batch": 34,
-    "reviewed_semantic_pairs": 13,
-    "changed_pairs": 7,
-    "unchanged_semantic_pairs": 6,
-    "tm_project_pairs_verified": 13,
-    "tm_project_pairs_updated": 7,
+    "review_batch": 35,
+    "reviewed_semantic_pairs": 11,
+    "changed_pairs": 2,
+    "unchanged_semantic_pairs": 9,
+    "tm_project_pairs_verified": 11,
+    "tm_project_pairs_updated": 2,
     "new_pairs_added": 0,
     "missing_pairs": 0,
     "wrong_pairs": 0,
-    "code_examples_excluded": 12,
+    "code_examples_excluded": 14,
     "project": "gnome:reviewed/genius/master/help",
-    "tmx_sha256": "8b8b4358cdecb66984a49f4927ad89a105bc60382b05e9157b9159a6871affaa",
-    "tmx_bytes": 99457668,
+    "tmx_sha256": "ef56eac97a424a37989080e7291979ed1f9321953cbb0a35af3d3ddd08bd03af",
+    "tmx_bytes": 99457690,
     "tmx_total_units": 309977,
     "tmx_unique_en_sv_pairs": 163545,
     "existing_pair_count": {
-      "Free fall acceleration at sea level in meters per second squared. This is the standard gravity constant 9.80665. The gravity in your particular neck of the woods might be different due to different altitude and the fact that the earth is not perfectly round and uniform.": 1,
-      "The base of the natural logarithm. <userinput>e^x</userinput> is the exponential function <link linkend=\"gel-function-exp\"><function>exp</function></link>. It is approximately 2.71828182846... This number is sometimes called Euler's number, although there are several numbers that are also called Euler's. An example is the gamma constant: <link linkend=\"gel-function-EulerConstant\"><function>EulerConstant</function></link>.": 1,
-      "See <ulink url=\"https://en.wikipedia.org/wiki/E_(mathematical_constant)\">Wikipedia</ulink> or <ulink url=\"http://planetmath.org/E\">Planetmath</ulink> or <ulink url=\"http://mathworld.wolfram.com/e.html\">Mathworld</ulink> for more information.": 1,
-      "See <ulink url=\"https://en.wikipedia.org/wiki/Pi\">Wikipedia</ulink> or <ulink url=\"http://planetmath.org/Pi\">Planetmath</ulink> or <ulink url=\"http://mathworld.wolfram.com/Pi.html\">Mathworld</ulink> for more information.": 1,
-      "Absolute value of a number and if <varname>x</varname> is a complex value the modulus of <varname>x</varname>. I.e. this the distance of <varname>x</varname> to the origin. This is equivalent to <userinput>|x|</userinput>.": 1,
-      "See <ulink url=\"https://en.wikipedia.org/wiki/Absolute_value\">Wikipedia</ulink>, <ulink url=\"http://planetmath.org/AbsoluteValue\">Planetmath (absolute value)</ulink>, <ulink url=\"http://planetmath.org/ModulusOfComplexNumber\">Planetmath (modulus)</ulink>, <ulink url=\"http://mathworld.wolfram.com/AbsoluteValue.html\">Mathworld (absolute value)</ulink> or <ulink url=\"http://mathworld.wolfram.com/ComplexModulus.html\">Mathworld (complex modulus)</ulink> for more information.": 1,
-      "Replace very small number with zero.": 1
+      "Check if argument is a complex (non-real) number. Do note that we really mean nonreal number. That is, <userinput>IsComplex(3)</userinput> yields false, while <userinput>IsComplex(3-1i)</userinput> yields true.": 1,
+      "Check if argument is a possibly complex rational number. That is, if both real and imaginary parts are given as rational numbers. Of course rational simply means \"not stored as a floating point number.\"": 1
     },
     "gitleaks_findings": 0,
-    "commit": "bc8c1e5799825fab9922f74a8eb5187d3df693b0",
+    "commit": "52758018e2594264fac236e8b84910fad34e86e4",
     "pushed_to_main": true,
     "remote_main_verified": true,
-    "cumulative_reviewed_semantic_pairs": 561
+    "cumulative_reviewed_semantic_pairs": 572
   },
   "activity_verified_after_review": {
     "component": "genius/master/help",
     "activity_url": "https://l10n.gnome.org/vertimus/genius/master/help/sv/",
-    "checked_at_utc": "2026-12-06T11:16:03Z",
+    "checked_at_utc": "2026-12-06T11:25:33Z",
     "http_status": 200,
     "current_activity_statistics": {
       "translated": 2465,
@@ -2503,7 +2502,15 @@
       "untranslated": 0
     },
     "reservation_check": "No activity newer than the 2026-12-01 reservation/upload is displayed; no active reservation is indicated.",
-    "checked_after_batch": 34,
+    "checked_after_batch": 35,
     "submission_this_batch": false
-  }
+  },
+  "source_issues": [
+    {
+      "po_entry": 863,
+      "msgid": "Get the imaginary part of a complex number. For example <userinput>Re(3+4i)</userinput> yields 4.",
+      "finding": "The example names Re while claiming the imaginary part; Re(3+4i) is 3, while the imaginary part is 4.",
+      "handling": "Preserved the source code example exactly; recorded as a probable upstream documentation defect."
+    }
+  ]
 }
