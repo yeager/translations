@@ -45,3 +45,8 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 
 - `OutputStyle`, `ResultsAsFloats`, `ScientificNotation`, `SlopefieldTicks`, `SumProductNumberOfTries`, `SumProductSFS`, `SumProductTolerance`, `SurfacePlotDrawLegends` — GEL-parameternamn; lämnas oförändrade.
 - `riktningsfältsdiagram`, `ytgrafer` — tekniska termer för plot-typer i Genius.
+
+- `CatalanConstant`, `Catalans`, `EulerConstant`, `GoldenRatio`, `SurfacePlotVariableNames`, `SurfacePlotWindow`, `VectorfieldNormalized`, `VectorfieldTicks` — GEL-konstanter och parameternamn; ska behålla exakt källstavning.
+- `MathWorld`, `Mathworld`, `PlanetMath`, `Mascheronis` — namn på matematiska uppslagsverk.
+- `Euler–Mascheronis` — namnform i den vedertagna svenska termen för Euler–Mascheroni-konstanten.
+- `vektorfältsdiagram`, `vektorfältsdiagrammet`, `ytgrafer` — svenska matematiska termer för plot-typer i Genius.

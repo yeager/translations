@@ -2,33 +2,19 @@
 
 - GNOME-katalog: [Genius help](https://l10n.gnome.org/vertimus/genius/master/help/sv/)
 - Senaste POT hämtad på nytt 2026-12-06; 2 466 aktiva poster. Senast ändrad 2026-12-01 09:12:54 UTC. SHA-256: `ea3137043d39fea437c05785ea5525e18a56724716583482f0f04d610e3a71ae`.
-- Aktuell svensk PO enligt aktivitetssidan, verifierad 2026-12-06T10:53:14Z: 2 465 översatta · 1 fuzzy · 0 oöversatta. Senaste uppladdning: Anders Jonsson, 2026-12-01, åtgärd 1583076; den arkiverade sammanslagna förhandsvisningen var 2 466/0/0.
+- Aktuell svensk PO enligt aktivitetssidan, verifierad 2026-12-06T11:02:42Z: 2 465 översatta · 1 fuzzy · 0 oöversatta. Senaste uppladdning: Anders Jonsson, 2026-12-01, åtgärd 1583076; den arkiverade sammanslagna förhandsvisningen var 2 466/0/0.
 - Källgren `master`: commit [`cd4f69c499c3e5714b6d01a23403fbf4df912747`](https://gitlab.gnome.org/GNOME/genius/-/commit/cd4f69c499c3e5714b6d01a23403fbf4df912747). Källfilen `genius.xml` hämtades på nytt; SHA-256 matchar tidigare snapshot.
 
 ## Granskningsläge
 
-Granskade **800 av 2 466** katalogposter i följd; **1 666 återstår**. Batch 32 omfattade posterna 776–800: 17 användarsynliga poster granskades (10 rättades, 7 behölls); 8 GEL-ankare lämnades oförändrade. Kumulativt skiljer sig **360 katalogposter** från originalfilen.
+Granskade **825 av 2 466** katalogposter i följd; **1 641 återstår**. Batch 33 omfattade posterna 801–825: 19 användarsynliga poster granskades (10 rättades, 9 behölls); 6 GEL-ankare/identifierare lämnades oförändrade. Kumulativt skiljer sig **370 katalogposter** från originalfilen.
 
 Batch 10 rättar bland annat *komplext tal* och *l-värde* samt förbättrar förklaringar av exponentiering och matrisoperationer. Damned Lies aktivitetssida visar Anders Jonssons reservation (åtgärd 1583075) följd av uppladdning (1583076) en minut senare; den offentliga sidan bekräftar ingen aktiv reservation nu. Katalogen skickas ändå inte in eftersom radgranskningen inte är färdig. Batch 9 förbättrade förklaringar av funktionsoperationer, GEL:s avskiljaroperator och kommentarer samt modulär aritmetik. Batch 8 rättade beskrivningar av funktionsanrop, funktionsnamn, GEL:s bakåtcitattecken, variadiska argument och funktionsnoder. Källans syntax, identifierare, DocBook-markup och kodexempel bevaras. TM-träffarna bedömdes manuellt; en Genius-specifik TM-enhet lades till för rubriken ”Using Functions”. Se [terminologilistan](../../../TERMINOLOGI.md).
-
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
 
+## Batch 33
 
-
-
-
-
-
-- [Batchrapport](batch-2026-12-06/report-part-31.json) · [aktivitet verifierad efter batch](batch-2026-12-06/activity-post-batch-31.json) · [radgranskning](batch-2026-12-06/row-review-part-31.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-31.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-31.json) · [validering](batch-2026-12-06/format-validation-part-31.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-31.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-31.json) · [Hunspell](batch-2026-12-06/hunspell-part-31-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-31.po)
-
-
-- [Batchrapport](batch-2026-12-06/report-part-30.json) · [aktivitet verifierad efter batch](batch-2026-12-06/activity-post-batch-30.json) · [radgranskning](batch-2026-12-06/row-review-part-30.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-30.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-30.json) · [validering](batch-2026-12-06/format-validation-part-30.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-30.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-30.json) · [Hunspell](batch-2026-12-06/hunspell-part-30-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-30.po)
-
-
-- [Batchrapport](batch-2026-12-06/report-part-29.json) · [aktivitet verifierad efter batch](batch-2026-12-06/activity-post-batch-29.json) · [radgranskning](batch-2026-12-06/row-review-part-29.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-29.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-29.json) · [validering](batch-2026-12-06/format-validation-part-29.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-29.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-29.json) · [Hunspell](batch-2026-12-06/hunspell-part-29-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-29.po)
-
-
-- [Batchrapport](batch-2026-12-06/report-part-28.json) · [aktivitet verifierad efter batch](batch-2026-12-06/activity-post-batch-28.json) · [radgranskning](batch-2026-12-06/row-review-part-28.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-28.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-28.json) · [validering](batch-2026-12-06/format-validation-part-28.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-28.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-28.json) · [Hunspell](batch-2026-12-06/hunspell-part-28-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-28.po)
+- [Batchrapport](batch-2026-12-06/report-part-33.json) · [aktivitet verifierad efter batch](batch-2026-12-06/activity-post-batch-33.json) · [radgranskning](batch-2026-12-06/row-review-part-33.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-33.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-33.json) · [validering](batch-2026-12-06/format-validation-part-33.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-33.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-33.json) · [Hunspell](batch-2026-12-06/hunspell-part-33-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-33.po)
 
 ## Batch 32
 
@@ -50,70 +36,113 @@ Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. D
 
 - [Batchrapport](batch-2026-12-06/report-part-28.json) · [aktivitet verifierad efter batch](batch-2026-12-06/activity-post-batch-28.json) · [radgranskning](batch-2026-12-06/row-review-part-28.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-28.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-28.json) · [validering](batch-2026-12-06/format-validation-part-28.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-28.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-28.json) · [Hunspell](batch-2026-12-06/hunspell-part-28-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-28.po)
 
+## Batch 27
+
+- [Batchrapport](batch-2026-12-06/report-part-27.json) · [radgranskning](batch-2026-12-06/row-review-part-27.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-27.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-27.json) · [validering](batch-2026-12-06/format-validation-part-27.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-27.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-27.json) · [Hunspell](batch-2026-12-06/hunspell-part-27-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-27.po)
+
+## Batch 26
+
+- [Batchrapport](batch-2026-12-06/report-part-26.json) · [radgranskning](batch-2026-12-06/row-review-part-26.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-26.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-26.json) · [validering](batch-2026-12-06/format-validation-part-26.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-26.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-26.json) · [Hunspell](batch-2026-12-06/hunspell-part-26-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-26.po)
+
+## Batch 25
+
+- [Batchrapport](batch-2026-12-06/report-part-25.json) · [radgranskning](batch-2026-12-06/row-review-part-25.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-25.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-25.json) · [validering](batch-2026-12-06/format-validation-part-25.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-25.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-25.json) · [Hunspell](batch-2026-12-06/hunspell-part-25-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-25.po)
+
+## Batch 24
+
+- [Batchrapport](batch-2026-12-06/report-part-24.json) · [radgranskning](batch-2026-12-06/row-review-part-24.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-24.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-24.json) · [validering](batch-2026-12-06/format-validation-part-24.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-24.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-24.json) · [Hunspell](batch-2026-12-06/hunspell-part-24-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-24.po)
+
+## Batch 23
+
+- [Batchrapport](batch-2026-12-06/report-part-23.json) · [radgranskning](batch-2026-12-06/row-review-part-23.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-23.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-23.json) · [validering](batch-2026-12-06/format-validation-part-23.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-23.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-23.json) · [Hunspell](batch-2026-12-06/hunspell-part-23-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-23.po)
+
 ## Batch 22
 
-- [Batchrapport](batch-2026-12-06/report-part-22.json) · [radgranskning](batch-2026-12-06/row-review-part-22.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-22.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-22.json) · [validering](batch-2026-12-06/format-validation-part-22.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-22.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-22.json) · [stavningsindata](batch-2026-12-06/hunspell-input-part-22.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-22-unknown.txt) · [baslinje före batch](batch-2026-12-06/review-baseline-part-22.po)
+- [Batchrapport](batch-2026-12-06/report-part-22.json) · [radgranskning](batch-2026-12-06/row-review-part-22.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-22.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-22.json) · [validering](batch-2026-12-06/format-validation-part-22.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-22.json) · [Hunspell](batch-2026-12-06/hunspell-part-22-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-22.po)
 
 ## Batch 21
 
-- [Batchrapport](batch-2026-12-06/report-part-21.json) · [radgranskning](batch-2026-12-06/row-review-part-21.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-21.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-21.json) · [validering](batch-2026-12-06/format-validation-part-21.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-21.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-21.json) · [stavningsindata](batch-2026-12-06/hunspell-input-part-21.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-21-unknown.txt) · [baslinje före batch](batch-2026-12-06/review-baseline-part-21.po)
+- [Batchrapport](batch-2026-12-06/report-part-21.json) · [radgranskning](batch-2026-12-06/row-review-part-21.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-21.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-21.json) · [validering](batch-2026-12-06/format-validation-part-21.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-21.json) · [Hunspell](batch-2026-12-06/hunspell-part-21-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-21.po)
 
 ## Batch 20
 
-- [Batchrapport](batch-2026-12-06/report-part-20.json) · [radgranskning](batch-2026-12-06/row-review-part-20.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-20.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-20.json) · [validering](batch-2026-12-06/format-validation-part-20.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-20.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-20.json) · [stavningsindata](batch-2026-12-06/hunspell-input-part-20.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-20-unknown.txt) · [baslinje före batch](batch-2026-12-06/review-baseline-part-20.po)
+- [Batchrapport](batch-2026-12-06/report-part-20.json) · [radgranskning](batch-2026-12-06/row-review-part-20.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-20.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-20.json) · [validering](batch-2026-12-06/format-validation-part-20.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-20.json) · [Hunspell](batch-2026-12-06/hunspell-part-20-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-20.po)
 
 ## Batch 19
 
-- [Batchrapport](batch-2026-12-06/report-part-19.json) · [radgranskning](batch-2026-12-06/row-review-part-19.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-19.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-19.json) · [validering](batch-2026-12-06/format-validation-part-19.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-19.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-19.json) · [stavningsindata](batch-2026-12-06/hunspell-input-part-19.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-19-unknown.txt) · [baslinje före batch](batch-2026-12-06/review-baseline-part-19.po)
+- [Batchrapport](batch-2026-12-06/report-part-19.json) · [radgranskning](batch-2026-12-06/row-review-part-19.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-19.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-19.json) · [validering](batch-2026-12-06/format-validation-part-19.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-19.json) · [Hunspell](batch-2026-12-06/hunspell-part-19-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-19.po)
 
 ## Batch 18
 
-- [Batchrapport](batch-2026-12-06/report-part-18.json) · [radgranskning](batch-2026-12-06/row-review-part-18.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-18.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-18.json) · [validering](batch-2026-12-06/format-validation-part-18.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-18.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-18.json) · [stavningsindata](batch-2026-12-06/hunspell-input-part-18.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-18-unknown.txt) · [baslinje före batch](batch-2026-12-06/review-baseline-part-18.po)
+- [Batchrapport](batch-2026-12-06/report-part-18.json) · [radgranskning](batch-2026-12-06/row-review-part-18.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-18.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-18.json) · [validering](batch-2026-12-06/format-validation-part-18.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-18.json) · [Hunspell](batch-2026-12-06/hunspell-part-18-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-18.po)
 
 ## Batch 17
 
-- [Batchrapport](batch-2026-12-06/report-part-17.json) · [radgranskning](batch-2026-12-06/row-review-part-17.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-17.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-17.json) · [validering](batch-2026-12-06/format-validation-part-17.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-17.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-17.json) · [stavningsindata](batch-2026-12-06/hunspell-input-part-17.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-17-unknown.txt) · [baslinje före batch](batch-2026-12-06/review-baseline-part-17.po)
+- [Batchrapport](batch-2026-12-06/report-part-17.json) · [radgranskning](batch-2026-12-06/row-review-part-17.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-17.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-17.json) · [validering](batch-2026-12-06/format-validation-part-17.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-17.json) · [Hunspell](batch-2026-12-06/hunspell-part-17-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-17.po)
 
 ## Batch 16
 
-- [Batchrapport](batch-2026-12-06/report-part-16.json) · [radgranskning](batch-2026-12-06/row-review-part-16.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-16.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-16.json) · [validering](batch-2026-12-06/format-validation-part-16.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-16.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-16.json) · [stavningsindata](batch-2026-12-06/hunspell-input-part-16.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-16-unknown.txt)
+- [Batchrapport](batch-2026-12-06/report-part-16.json) · [radgranskning](batch-2026-12-06/row-review-part-16.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-16.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-16.json) · [validering](batch-2026-12-06/format-validation-part-16.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-16.json) · [Hunspell](batch-2026-12-06/hunspell-part-16-unknown.txt)
 
 ## Batch 15
 
-- [Batchrapport](batch-2026-12-06/report-part-15.json) · [radgranskning](batch-2026-12-06/row-review-part-15.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-15.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-15.json) · [validering](batch-2026-12-06/format-validation-part-15.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-15.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-15.json) · [stavningsindata](batch-2026-12-06/hunspell-input-part-15.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-15-unknown.txt)
+- [Batchrapport](batch-2026-12-06/report-part-15.json) · [radgranskning](batch-2026-12-06/row-review-part-15.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-15.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-15.json) · [validering](batch-2026-12-06/format-validation-part-15.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-15.json) · [Hunspell](batch-2026-12-06/hunspell-part-15-unknown.txt)
 
 ## Batch 14
 
-- [Batchrapport](batch-2026-12-06/report-part-14.json) · [radgranskning](batch-2026-12-06/row-review-part-14.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-14.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-14.json) · [validering](batch-2026-12-06/format-validation-part-14.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-14.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-14.json) · [färsk DL-/upstream-kontroll](batch-2026-12-06/live-check-010/) · [stavningsindata](batch-2026-12-06/hunspell-input-part-14.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-14-unknown.txt)
+- [Batchrapport](batch-2026-12-06/report-part-14.json) · [radgranskning](batch-2026-12-06/row-review-part-14.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-14.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-14.json) · [validering](batch-2026-12-06/format-validation-part-14.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-14.json) · [Hunspell](batch-2026-12-06/hunspell-part-14-unknown.txt)
 
 ## Batch 13
 
-- [Batchrapport](batch-2026-12-06/report-part-13.json) · [radgranskning](batch-2026-12-06/row-review-part-13.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-13.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-13.json) · [validering](batch-2026-12-06/format-validation-part-13.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-13.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-13.json) · [färsk DL-/upstream-kontroll](batch-2026-12-06/live-check-009/) · [stavningsindata](batch-2026-12-06/hunspell-input-part-13.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-13-unknown.txt)
+- [Batchrapport](batch-2026-12-06/report-part-13.json) · [radgranskning](batch-2026-12-06/row-review-part-13.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-13.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-13.json) · [validering](batch-2026-12-06/format-validation-part-13.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-13.json) · [Hunspell](batch-2026-12-06/hunspell-part-13-unknown.txt)
 
 ## Batch 12
 
-- [Batchrapport](batch-2026-12-06/report-part-12.json) · [radgranskning](batch-2026-12-06/row-review-part-12.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-12.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-12.json) · [validering](batch-2026-12-06/format-validation-part-12.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-12.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-12.json) · [stavningsindata](batch-2026-12-06/hunspell-input-part-12.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-12-unknown.txt)
+- [Batchrapport](batch-2026-12-06/report-part-12.json) · [radgranskning](batch-2026-12-06/row-review-part-12.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-12.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-12.json) · [validering](batch-2026-12-06/format-validation-part-12.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-12.json) · [Hunspell](batch-2026-12-06/hunspell-part-12-unknown.txt)
 
 ## Batch 11
 
-- [Batchrapport](batch-2026-12-06/report-part-11.json) · [radgranskning](batch-2026-12-06/row-review-part-11.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-11.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-11.json) · [validering](batch-2026-12-06/format-validation-part-11.json) · [färsk DL-/upstream-kontroll](batch-2026-12-06/live-check-008/)
+- [Batchrapport](batch-2026-12-06/report-part-11.json) · [radgranskning](batch-2026-12-06/row-review-part-11.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-11.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-11.json) · [validering](batch-2026-12-06/format-validation-part-11.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-11.json) · [Hunspell](batch-2026-12-06/hunspell-part-11-unknown.txt)
 
 ## Batch 10
 
-- [Batchrapport](batch-2026-12-06/report-part-10.json) · [radgranskning](batch-2026-12-06/row-review-part-10.json) · [följduppföljningar av lvalue-termen](batch-2026-12-06/terminology-followups-part-10.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-10.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-10.json) · [validering](batch-2026-12-06/format-validation-part-10.json) · [färsk DL-/upstream-kontroll](batch-2026-12-06/live-check-007/)
+- [Batchrapport](batch-2026-12-06/report-part-10.json) · [radgranskning](batch-2026-12-06/row-review-part-10.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-10.json) · [validering](batch-2026-12-06/format-validation-part-10.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-10.json) · [Hunspell](batch-2026-12-06/hunspell-part-10-unknown.txt)
 
 ## Batch 9
 
-- [Batchrapport](batch-2026-12-06/report-part-9.json) · [radgranskning](batch-2026-12-06/row-review-part-9.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-9.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-9.json) · [validering](batch-2026-12-06/format-validation-part-9.json)
+- [Batchrapport](batch-2026-12-06/report-part-9.json) · [radgranskning](batch-2026-12-06/row-review-part-9.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-9.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-9.json) · [validering](batch-2026-12-06/format-validation-part-9.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-9.json) · [Hunspell](batch-2026-12-06/hunspell-part-9-unknown.txt)
 
 ## Batch 8
 
-- [Batchrapport](batch-2026-12-06/report-part-8.json) · [radgranskning](batch-2026-12-06/row-review-part-8.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-8.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-8.json) · [validering](batch-2026-12-06/format-validation-part-8.json)
+- [Batchrapport](batch-2026-12-06/report-part-8.json) · [radgranskning](batch-2026-12-06/row-review-part-8.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-8.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-8.json) · [validering](batch-2026-12-06/format-validation-part-8.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-8.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-8.json) · [Hunspell](batch-2026-12-06/hunspell-part-8-unknown.txt)
 
 ## Batch 7
 
-- [Batchrapport](batch-2026-12-06/report-part-7.json) · [radgranskning](batch-2026-12-06/row-review-part-7.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-7.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-7.json) · [validering](batch-2026-12-06/format-validation-part-7.json)
-- [Aktuell POT/PO, aktivitetssida, upstream-status och källfil](batch-2026-12-06/live-check-006/)
+- [Batchrapport](batch-2026-12-06/report-part-7.json) · [radgranskning](batch-2026-12-06/row-review-part-7.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-7.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-7.json) · [validering](batch-2026-12-06/format-validation-part-7.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-7.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-7.json) · [Hunspell](batch-2026-12-06/hunspell-part-7-unknown.txt)
+
+## Batch 6
+
+- [Batchrapport](batch-2026-12-06/report-part-6.json) · [radgranskning](batch-2026-12-06/row-review-part-6.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-6.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-6.json) · [validering](batch-2026-12-06/format-validation-part-6.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-6.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-6.json) · [Hunspell](batch-2026-12-06/hunspell-part-6-unknown.txt)
+
+## Batch 5
+
+- [Batchrapport](batch-2026-12-06/report-part-5.json) · [radgranskning](batch-2026-12-06/row-review-part-5.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-5.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-5.json) · [validering](batch-2026-12-06/format-validation-part-5.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-5.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-5.json) · [Hunspell](batch-2026-12-06/hunspell-part-5-unknown.txt)
+
+## Batch 4
+
+- [Batchrapport](batch-2026-12-06/report-part-4.json) · [radgranskning](batch-2026-12-06/row-review-part-4.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-4.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-4.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-4.json) · [Hunspell](batch-2026-12-06/hunspell-part-4-unknown.txt)
+
+## Batch 3
+
+- [Batchrapport](batch-2026-12-06/report-part-3.json) · [radgranskning](batch-2026-12-06/row-review-part-3.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-3.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-3.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-3.json) · [Hunspell](batch-2026-12-06/hunspell-part-3-unknown.txt)
+
+## Batch 2
+
+- [Batchrapport](batch-2026-12-06/report-part-2.json) · [radgranskning](batch-2026-12-06/row-review-part-2.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-2.json) · [validering](batch-2026-12-06/format-validation-part-2.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-2.json)
+
+## Batch 1
+
+- [Batchrapport](batch-2026-12-06/report.json)
 
 ## Validering
 
@@ -170,14 +199,9 @@ Batch 27 verifierade 14 Genius-strängpar; 11 befintliga översättningar uppdat
 - [Senaste POT/PO, aktivitetssida, upstream-status och källfil](batch-2026-12-06/live-check-006/)
 Batch 20 verifierade 17 Genius-specifika strängpar och uppdaterade 12. Åtta kodexempel exkluderades. TMX: 309973 TU och 163545 unika EN–SV-par. Gitleaks: 0 fynd. TMX pushades och verifierades på main: [250d4f7e8680](https://github.com/yeager/swedish-tm/commit/250d4f7e868081fd74f78e55b23ca699b3db5292). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-20.json).
 
-
-
-
-
-
-
 Batch 28 verifierade 13 Genius-strängpar; 8 befintliga översättningar uppdaterades och 1 TM-post lades till. Tolv GEL-ankare, funktionsnamn och tekniska parametrar exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Push verifierad på main: [fb314e5aefeb](https://github.com/yeager/swedish-tm/commit/fb314e5aefeb2a7d7a7d04afdc47119a2734c9dc). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-28.json).
 Batch 29 verifierade 17 Genius-strängpar; 8 befintliga översättningar uppdaterades. Åtta GEL-ankare exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Push verifierad på main: [e8e2eec4bbece6](https://github.com/yeager/swedish-tm/commit/e8e2eec4bbece6fbda0c75e351ff3439243523a5). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-29.json).
 Batch 30 verifierade 17 Genius-strängpar; 7 befintliga översättningar uppdaterades. Åtta GEL-ankare exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Push verifierad på main: [ddb5ffadd877](https://github.com/yeager/swedish-tm/commit/ddb5ffadd8773a39a3fc4e3fc61c450ef3b2c11e). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-30.json).
 Batch 31 verifierade 18 Genius-strängpar; 10 befintliga översättningar uppdaterades. Sju GEL-ankare exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Push verifierad på main: [19e3bf87d12c](https://github.com/yeager/swedish-tm/commit/19e3bf87d12c29a053a3e192a9c637c59c419f59). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-31.json).
 Batch 32 verifierade 17 Genius-strängpar; 10 befintliga översättningar uppdaterades. Åtta GEL-ankare exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-32.json).
+Batch 33 verifierade 19 Genius-strängpar; 10 befintliga översättningar uppdaterades och 1 ny TM-post lades till. Sex GEL-ankare/identifierare exkluderades. TMX: 309977 TU och 163545 unika EN–SV-par. Gitleaks: 0 fynd. Push verifierad på main: [3c5403b3cbe0](https://github.com/yeager/swedish-tm/commit/3c5403b3cbe0c162ca1b3d1c2b53883daa15b2d9). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-33.json).
