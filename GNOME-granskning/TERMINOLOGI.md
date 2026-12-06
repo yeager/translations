@@ -571,6 +571,18 @@ argumentet betyder i just det programmet.
 | prompt (language model) | instruktion | Använd *instruktion* i användartext och metavariabeln `INSTRUKTION`. |
 | scrollback | rullningshistorik | Terminalens sparade utskrift. |
 
+## Tau (textredigerare)
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| line count (editor gutter) | radnummer | Tau visar radnummer i redigeringsvyns vänstermarginal. |
+| indentation | indrag | Använd *indrag* som substantiv och *dra in* som verb. |
+| tab (editor whitespace) | tabbtecken | Skilj från *flik* i gränssnittet. |
+| tab size | tabbstorlek | Antalet blanksteg som ett tabbtecken motsvarar. |
+| title bar | namnlist | GNOME-termen för namnlisten överst i ett fönster. |
+| wrap lines at the end of the view | radbryt rader vid vygränsen | Följ Tau-inställningens faktiska vybeteende. |
+| draw/show spaces or tabs | visa blanksteg eller tabbtecken | Använd *visa* i gränssnittsinställningar. |
+
 ## GNOME Remote Desktop
 
 | Engelska | Rekommenderad svenska | Anmärkning |

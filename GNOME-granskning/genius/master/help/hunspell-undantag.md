@@ -1,6 +1,7 @@
 # Hunspell-undantag — Genius help
 
 Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kontext.
+- `triangeltalet` — korrekt bestämd form av den svenska matematiska termen triangeltal; saknas i den installerade Hunspell-ordlistan.
 
 - `escape-sekvenser`, `escape-sekvenserna` — vedertagna svenska sammansättningar för escape sequences.
 - `exponentmarkör` — svensk term för exponent delimiter.
