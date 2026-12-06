@@ -314,3 +314,11 @@
 - Verified exact entry-by-entry changes: 21,413 translated, 8,309 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 72.0%; failing checks are 1,563.
 - Used `resurs` for the Godot texture resource and preserved method/class identifiers. Fixed the `translated_local()` RST warning by retaining the exact literal-code markup required by the source.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish prose triple-letter scan and markup/code checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as code identifiers, class names and technical terms.
+
+
+## Batch 045
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on matrix transforms, interpolation and Bézier curves; uploaded the whole catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,433 translated, 8,289 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 72.1%; failing checks are 1,563.
+- Preserved Godot API names and formula markup. Removed extra literal markup around `atan2` after checking Weblate's diagnostic; the unit now passes. Kept `Godot 4.0` as the exact product version; `l10n-lint` reports only its Swedish decimal style hint.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint` (no errors), Swedish prose triple-letter scan and markup/code checks passed. `svlang` rated the text 9.9/10; Hunspell flags were reviewed as identifiers, class names and technical terms.
