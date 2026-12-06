@@ -459,3 +459,10 @@
 - Verified exact entry-by-entry changes: 21,813 translated, 7,909 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 73.4%; failing checks remain 1,564.
 - Preserved API identifiers, inline code, RST references and class names; clarified RVO assumptions, obstacle roles and voxel-based geometry removal.
 - `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
+
+## Batch 065
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on NavigationObstacle behavior, mesh carving and static/dynamic avoidance; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,833 translated, 7,889 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 73.5%; failing checks remain 1,564.
+- Preserved API identifiers, inline code, RST references and class names; clarified static obstacle boundaries, dynamic obstacle radii and mesh baking effects.
+- `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
