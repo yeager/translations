@@ -2516,7 +2516,7 @@ space unit</extracomment>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="4926" />
                   <source>Only before courtesy key signatures</source>
-                  <translation>Endast före påminnande tonartsförtecken</translation>
+                  <translation>Endast före påminnelsetonartsförtecken</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="4936" />
@@ -2526,7 +2526,7 @@ space unit</extracomment>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="4956" />
                   <source>Only before courtesy time signatures</source>
-                  <translation>Endast före påminnande taktarter</translation>
+                  <translation>Endast före påminnelsetaktarter</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="4966" />
@@ -17572,7 +17572,7 @@ Band %1 på strängar %2</translation>
             <message>
                   <location filename="../../src/engraving/dom/property.cpp" line="164" />
                   <source>show stem slash</source>
-                  <translation>visa skaftstreck</translation>
+                  <translation>visa snedstreck på notskaft</translation>
             </message>
             <message>
                   <location filename="../../src/engraving/dom/property.cpp" line="166" />
@@ -25393,7 +25393,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/keysignatures/KeySignatureSettings.qml" line="48" />
                   <source>Show courtesy key signature</source>
-                  <translation>Visa påminnande tonartsförtecken</translation>
+                  <translation>Visa påminnelsetonartsförtecken</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/keysignatures/KeySignatureSettings.qml" line="58" />
@@ -25879,7 +25879,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/stems/StemSettings.qml" line="62" />
                   <source>Show stem slash</source>
-                  <translation>Visa skaftstreck</translation>
+                  <translation>Visa snedstreck på notskaft</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/stems/StemSettings.qml" line="75" />
@@ -26245,7 +26245,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/timesignatures/TimeSignatureSettings.qml" line="135" />
                   <source>Show courtesy time signature</source>
-                  <translation>Visa påminnande taktart</translation>
+                  <translation>Visa påminnelsetaktart</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/timesignatures/TimeSignatureSettings.qml" line="146" />
@@ -30823,7 +30823,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="114" />
                   <source>Show courtesy clefs</source>
-                  <translation>Visa påminnande klaver</translation>
+                  <translation>Visa påminnelseklaver</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="121" />
@@ -30908,7 +30908,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="405" />
                   <source>Show courtesy time signatures</source>
-                  <translation>Visa påminnande taktarter</translation>
+                  <translation>Visa påminnelsetaktarter</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="424" />
@@ -30948,7 +30948,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="489" />
                   <source>Show courtesy key signatures</source>
-                  <translation>Visa påminnande tonartsförtecken</translation>
+                  <translation>Visa påminnelsetonartsförtecken</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="526" />
@@ -31018,12 +31018,12 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="730" />
                   <source>Show when cancelling a courtesy before repeats</source>
-                  <translation>Visa när en påminnande notation upphävs före repriser</translation>
+                  <translation>Visa när en påminnelse före repriser upphävs</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="741" />
                   <source>Show when cancelling a courtesy before all other jumps</source>
-                  <translation>Visa när en påminnande notation upphävs före alla andra hopp</translation>
+                  <translation>Visa när en påminnelse före andra hopp upphävs</translation>
             </message>
       </context>
       <context>
