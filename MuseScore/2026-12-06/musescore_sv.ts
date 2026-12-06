@@ -1292,7 +1292,7 @@
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="364" />
                   <source>MuseScore Studio will change the style to suit the font better</source>
-                  <translation>MuseScore Studio kommer att ändra stilen för att den skall passa typsnittet bättre</translation>
+                  <translation>MuseScore Studio anpassar stilen efter typsnittet.</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="367" />
@@ -1893,7 +1893,7 @@ space unit</extracomment>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1806" />
                   <source>Grand staff distance:</source>
-                  <translation>Avstånd mellan rader i ackolad:</translation>
+                  <translation>Avstånd mellan notraderna i ackoladen:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1876" />
@@ -10227,7 +10227,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
                   <location filename="../../src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="335" />
                   <location filename="../../src/web/appshell/view/appmenumodel.cpp" line="207" />
                   <source>T&amp;uplets</source>
-                  <translation>&amp;Trioler och n-oler</translation>
+                  <translation>&amp;Trioler och N-oler</translation>
             </message>
             <message>
                   <location filename="../../src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="337" />
@@ -18760,7 +18760,7 @@ Band %1 på strängar %2</translation>
             <message>
                   <location filename="../../src/engraving/dom/property.cpp" line="450" />
                   <source>guitar dive tab pos</source>
-                  <translation>gitarr-dive tabbpos.</translation>
+                  <translation>Position för gitarrdykning i tabulatur</translation>
             </message>
             <message>
                   <location filename="../../src/engraving/dom/property.cpp" line="451" />
@@ -24016,7 +24016,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/importexport/mnx/internal/export/mnxexporter.cpp" line="103" />
                   <source>MNX export skipped because the score contains no exportable parts. (Tablature is not supported yet).</source>
-                  <translation>MNX-exporten hoppades över eftersom partituret saknar exporterbara stämmor. (Tabulatur stöds inte ännu.)</translation>
+                  <translation>MNX-exporten hoppades över eftersom partituret saknar exporterbara stämmor (tabulatur stöds inte ännu).</translation>
             </message>
             <message>
                   <location filename="../../src/importexport/mnx/internal/notationmnxreader.cpp" line="62" />
@@ -24554,7 +24554,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/measures/MeasuresInspectorView.qml" line="171" />
                   <source>Keep measures on the selected system(s) together and prevent them from reflowing to the next system</source>
-                  <translation>Håll ihop takterna i det markerade systemet och hindra att de flyttas till nästa system vid omflöde</translation>
+                  <translation>Håll ihop takterna på valt system eller valda system och hindra dem från att flyttas till nästa system.</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/measures/MeasuresInspectorView.qml" line="194" />
@@ -29947,7 +29947,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <message>
                   <location filename="../../src/notationscene/widgets/editstringdata.cpp" line="224" />
                   <source>&lt;b&gt;Always open&lt;/b&gt;&lt;br&gt;On tablature staves, fret positions other than ‘0’ cannot be entered on strings marked ‘always open’. Useful for instruments with strings that are not on the fretboard, such as the theorbo.</source>
-                  <translation>&lt;b&gt;Alltid öppen&lt;/b&gt;&lt;br&gt;På tabulaturnotrader går det bara att ange bandpositionen 0 för strängar som märkts som alltid öppna. Det är användbart för instrument med strängar utanför greppbrädan, till exempel teorb.</translation>
+                  <translation>&lt;b&gt;Alltid öppen&lt;/b&gt;&lt;br&gt;På tabulaturnotrader går det bara att ange bandpositionen 0 för strängar som markerats som alltid öppna. Det är användbart för instrument med strängar som inte ligger på greppbrädan, till exempel teorb.</translation>
             </message>
       </context>
       <context>
@@ -37820,7 +37820,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="157" />
                   <source>Please note: score layouts will be affected by improvements to MuseScore Studio</source>
-                  <translation>Observera att förbättringar i MuseScore Studio påverkar partiturens layout</translation>
+                  <translation>Observera: förbättringar i MuseScore Studio påverkar partiturens layout.</translation>
             </message>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="162" />
