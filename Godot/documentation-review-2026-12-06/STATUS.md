@@ -118,3 +118,10 @@
 - Verified exact entry-by-entry changes: 20,856 translated, 8,866 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.1%; failing checks remain 1,563.
 - Applied `tillgång` to a game asset, retained code identifiers, class refs, and `Bone Rest` terminology, and used Godot's established `högerhänt` coordinate-system terminology.
 - `msgfmt --check`, default/terminology/capitalization lint, markup checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
+
+## Batch 018
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on skeleton retargeting, glTF scene export, and project export, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 20,876 translated, 8,846 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.2%. Fixed a missing repeated inline-code marker on `scale_base_bone`; the affected Weblate unit now passes and failing checks returned to 1,563.
+- Reused Godot export UI labels and terms such as `Exportera alla`, `Exportera som...`, `Exportsökväg`, and `Hantera exportmallar...`. Kept the fixed RST editor-menu directive exactly as source.
+- `msgfmt --check`, default/terminology/capitalization lint, markup/link checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
