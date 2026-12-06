@@ -1197,7 +1197,7 @@
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="172" />
                   <source>Bends &amp; dives</source>
-                  <translation>Böjningar och dyk</translation>
+                  <translation>Gitarrböjningar och dykningar</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="177" />
@@ -1214,7 +1214,7 @@
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="187" />
                   <source>Articulations &amp; ornaments</source>
-                  <translation>Artikulationer &amp; ornament</translation>
+                  <translation>Artikulationer och ornament</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="192" />
@@ -23860,8 +23860,8 @@ antal takter</translation>
                   <location filename="../../src/importexport/midi/internal/midiimport/importmidi_model.cpp" line="642" />
                   <source>Is human
 performance</source>
-                  <translation>Är framfört
-av människa</translation>
+                  <translation>Mänskligt
+framförande</translation>
             </message>
             <message>
                   <location filename="../../src/importexport/midi/internal/midiimport/importmidi_model.cpp" line="667" />
@@ -23914,7 +23914,7 @@ ackordsymboler</translation>
                   <location filename="../../src/importexport/midi/internal/midiimport/importmidi_model.cpp" line="861" />
                   <source>Recognize
 pickup measure</source>
-                  <translation>Känn av
+                  <translation>Identifiera
 upptakt</translation>
             </message>
             <message>
@@ -23935,7 +23935,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/importexport/midi/internal/midiimport/importmidi_model.cpp" line="889" />
                   <source>Detect swing</source>
-                  <translation>Känn av swing</translation>
+                  <translation>Identifiera swing</translation>
             </message>
             <message>
                   <location filename="../../src/importexport/midi/internal/midiimport/importmidi_model.cpp" line="1220" />
@@ -34883,7 +34883,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/AutomaticUpdateSection.qml" line="58" />
                   <source>Update checking requires network access. In order to protect your privacy, MuseScore Studio does not store any personal information. See our &lt;a href="%1"&gt;privacy policy&lt;/a&gt; for more info.</source>
-                  <translation>Du behöver internetåtkomst för att leta efter uppdateringar. För att skydda din integritet kommer MuseScore Studio inte att lagra någon personlig information. Se vår &lt;a href="%1"&gt;policy&lt;/a&gt; för mer information.</translation>
+                  <translation>Det krävs internetåtkomst för att söka efter uppdateringar. MuseScore Studio lagrar inga personuppgifter. Läs mer i vår &lt;a href="%1"&gt;integritetspolicy&lt;/a&gt;.</translation>
             </message>
             <message>
                   <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/AutoSaveSection.qml" line="30" />
@@ -35214,7 +35214,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NoteInputSection.qml" line="62" />
                   <source>Apply accidentals, augmentation dots, and articulations</source>
-                  <translation>Tillämpa förtecken, punkteringar och artikulationer</translation>
+                  <translation>Använd förtecken, punkt efter not och artikulationer</translation>
             </message>
             <message>
                   <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NoteInputSection.qml" line="69" />
@@ -35249,7 +35249,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NotePreviewSection.qml" line="59" />
                   <source>Hear playback when adding, editing, and selecting notes</source>
-                  <translation>Spela upp ljud när du lägger till, redigerar, och markerar noter</translation>
+                  <translation>Spela upp ljud när du lägger till, redigerar eller markerar noter</translation>
             </message>
             <message>
                   <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NotePreviewSection.qml" line="73" />
@@ -35753,7 +35753,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/preferences/qml/MuseScore/Preferences/audiomidipreferencesmodel.cpp" line="65" />
                   <source>The selected audio driver does not have any available audio devices. MuseScore Studio will use the default audio driver instead. To use %1, ensure your hardware is set up correctly, then restart MuseScore Studio and try again.</source>
-                  <translation>Den valda ljuddrivrutinen har inga tillgängliga ljudenheter. MuseScore Studio kommer att använda standardljuddrivrutinen istället. För att använda %1, kontrollera att din hårdvara är korrekt inställd, starta sedan om MuseScore Studio och försök igen.</translation>
+                  <translation>Den valda ljuddrivrutinen saknar tillgängliga ljudenheter. MuseScore Studio använder därför standardljuddrivrutinen. Kontrollera att maskinvaran är korrekt inställd om du vill använda %1. Starta sedan om MuseScore Studio och försök igen.</translation>
             </message>
             <message>
                   <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/PlaybackQualitySection.qml" line="30" />
@@ -38396,7 +38396,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/internal/notationproject.cpp" line="967" />
                   <source>“%1” is corrupted or damaged.</source>
-                  <translation>”%1” är korrumperad eller skadad.</translation>
+                  <translation>”%1” är skadad.</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="99" />
@@ -38499,7 +38499,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="546" />
                   <source>Your score cannot be saved to the cloud</source>
-                  <translation>Ditt partitur kan inte sparas till molnet</translation>
+                  <translation>Ditt partitur kan inte sparas i molnet</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="559" />
@@ -38514,7 +38514,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="576" />
                   <source>You can replace the &lt;a href="%1"&gt;online score&lt;/a&gt;, or publish this as a new score to avoid losing changes in the current online version.</source>
-                  <translation>Du kan ersätta ditt &lt;a href="%1"&gt;online-partitur&lt;/a&gt;, eller publicera detta som ett nytt partitur för att undvika att förlora ändringar i den befintliga online-versionen.</translation>
+                  <translation>Du kan ersätta &lt;a href="%1"&gt;online-partituret&lt;/a&gt; eller publicera partituret som ett nytt för att inte förlora ändringarna i den befintliga versionen.</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="582" />
@@ -38530,7 +38530,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="587" />
                   <source>You can replace the &lt;a href="%1"&gt;online score&lt;/a&gt;, or save this as a new file to avoid losing changes in the current online version.</source>
-                  <translation>Du kan ersätta &lt;a href="%1"&gt;online-partituret&lt;/a&gt;, eller spara det som en ny fil för att undvika att förlora ändringar i den befintliga online-versionen.</translation>
+                  <translation>Du kan ersätta &lt;a href="%1"&gt;online-partituret&lt;/a&gt; eller spara det som en ny fil för att inte förlora ändringarna i den befintliga versionen.</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="593" />
@@ -40413,7 +40413,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/notationscene/widgets/stafftextpropertiesdialog.cpp" line="150" />
                   <source>Edit staff text properties</source>
-                  <translation>Redigera notradstextegenskaper</translation>
+                  <translation>Redigera egenskaper för notradstext</translation>
             </message>
             <message>
                   <location filename="../../src/palette/widgets/timesignaturepropertiesdialog.cpp" line="217" />
