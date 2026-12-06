@@ -1150,3 +1150,9 @@
 - Downloaded the full current Godot Documentation PO and reviewed 24 consecutive missing entries covering shader `max`, `clamp`, and `mix` functions. Preserved signatures, parameter names, mathematical expressions, and directives.
 - Uploaded the complete catalog and verified the entire populated catalog against a full readback: 24,252/29,722 translated (81.5%), 0 fuzzy. All 24 entries were accepted and the complete readback matched the submitted file. Weblate reports 1,674 failing checks overall; no new flagged unit was identified by its API search (which exposes only boolean flags).
 - `msgfmt --check` passed on submitted and readback catalogs. Delta-only general/terminology lint and capitalization checks passed. `svlang` writing-rule run was performed; full-catalog automated output includes numerous markup/identifier artifacts, so new prose is manually reviewed. Hunspell flags were reviewed as identifiers and technical terminology. A scan found no triple-identical letters in the new batch; existing full-catalog matches are technical terms, identifiers or properly spelled `vägggeometri` (three g's across the compound boundary).
+
+## Batch 178
+
+- Downloaded the prior full verified catalog and reviewed 24 consecutive missing entries covering shader `mix` boolean selection and `fma` precision rules. Preserved all code expressions, identifiers and API directives.
+- Uploaded the complete catalog and verified the entire populated catalog against a full readback: 24,276/29,722 translated (81.6%), 0 fuzzy. All 24 entries were accepted and the full readback matched. Weblate reports 1,679 failing checks overall; no new flagged unit was identified by its API search (boolean-only).
+- `msgfmt --check` passed. Delta general/terminology and capitalization lints passed. `svlang skrivregler` found no findings. Hunspell candidates were technical terms/identifiers (`fma`, `float`, `step`, `param`, etc.). No triple-letter repetitions in this batch.
