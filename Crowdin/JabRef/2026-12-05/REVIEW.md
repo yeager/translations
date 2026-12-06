@@ -5,7 +5,7 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 ## Utfört
 
 - Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
-- Skickade tidigare verifierade förslag och ytterligare **1 761 nya förslag** samt **13 rättningsförslag** i manuella och terminologigranskade batchar.
+- Skickade tidigare verifierade förslag och ytterligare **1 801 nya förslag** samt **13 rättningsförslag** i manuella och terminologigranskade batchar.
 - Batch 27: 40 nya strängar och två reviderade förslag. Alla 40 förslag och båda rättningarna verifierade med Crowdin Cloud API.
 - Kontrollerade batch 27 med Crowdin QA, `l10n-lint`, aktuell `hunspell-sv`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. `l10n-lint`: 0 fel och 0 varningar. QA-flaggor bedömdes manuellt; vissa gäller produktnamn, BibTeX-termer och svensk pluralform.
 
@@ -67,6 +67,8 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 - Batch 63: 39 av 40 kandidater saknade förslag och skickades in; alla verifierades via API. 1 hade redan förslag. `l10n-lint`: 0 fel och 0 varningar. TMX gav inga exakta träffar; närträffar granskades mot sammanhanget. QA-flaggor för produktnamn, fackförkortningar och svensk sammansättning granskades manuellt.
 
 - Batch 64: 38 av 40 kandidater saknade förslag och skickades in; alla verifierades via API. 2 hade redan förslag. `l10n-lint`: 0 fel och 0 varningar (en informationsnotis om etikettens längd). Termbanken styrde “Enter URL” → “Ange URL” och “URL” → “Webbadress”. Crowdin QA-flaggorna för produktnamn, filnamn och fackuttryck granskades manuellt.
+
+- Batch 65: alla 40 kandidaterna saknade förslag; alla 40 skickades in och verifierades via API. `l10n-lint`: 0 fel och 0 varningar. Termbanken och TMX granskades; exact terms för kinesiska språknamn och Git-commit tillämpades. QA-flaggor för CLI-argument, Git-termer, OCR och produktnamn granskades manuellt.
 
 ## Aktuell status
 
