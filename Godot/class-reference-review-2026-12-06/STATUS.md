@@ -14,3 +14,10 @@ Weblate component: `godot-engine/godot-class-reference/sv`.
 - Status after upload: 24,432 translated, 263 empty, 0 fuzzy of 24,695; 98.9%. Failing checks remain 191, unchanged from batch 001.
 - Reused verified counterpart joint translations and Godot XR terminology (`handkontroll`, `kameraspårare`, `spårningsdata`, `åtgärdsuppsättning`, `åtgärdskarta`). Added the reviewed XR terms to the project glossary.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, protected BBCode/API-token parity, and Swedish triple-letter scan passed.
+
+## Batch 003
+
+- Downloaded the full current Class Reference PO, reviewed 24 consecutive empty XR input, face tracking and facial blend-shape strings; refreshed before upload, found no concurrent changes, uploaded and verified the complete catalog exactly.
+- Status after upload: 24,456 translated, 239 empty, 0 fuzzy of 24,695; 99.0%. Failing checks remain 191, unchanged from batch 002.
+- Used the Godot glossary term `blendform` consistently, retained proper names and exact XR/API tokens, and preserved both documentation URLs. The l10n-lint URL heuristic does not parse the source's BBCode URL syntax when the visible link title is translated; that one rule was skipped for this batch and the URL targets were compared directly.
+- `msgfmt --check`, terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, protected BBCode/API-token parity, and Swedish triple-letter scan passed.

@@ -418,3 +418,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | scapula joint | led vid skulderbladet | XR body-tracking landmark. |
 | wrist / foot twist joint | vridled för handled / fot | XR skeleton joint used for twist tracking. |
 | design time | utvecklingstillfälle | Use to distinguish editor/design time from runtime. |
+
+| face blend shape | ansiktsblendform | Facial blend-shape weight or feature; plural `blendformer`. |
+| face blend shape weight | ansiktsblendformsvikt | Weight value for a facial blend shape. |
+| standard face mesh | standardansiktsnät | `mesh` remains `nät` in Godot prose. |
+| eye looks outwards / inwards / upwards / downwards | öga riktas utåt / inåt / uppåt / nedåt | XR face-tracking gaze direction descriptions. |
+| eyelid | ögonlock | Face-tracking eyelid action. |
+| thumbstick / thumbpad | styrspak / styrplatta | Godot controller input terminology. |
