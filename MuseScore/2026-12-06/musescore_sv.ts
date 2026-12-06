@@ -3385,7 +3385,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="9624" />
             <source>Articulation alignment when positioned at the stem</source>
-            <translation>Artikuleringsjustering när placerad vid skaftet</translation>
+            <translation>Justering av artikulationer som placeras vid skaftet</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="9630" />
@@ -20135,7 +20135,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3800" />
             <source>Soft accent-tenuto above</source>
-            <translation>Mjuk accent-tenuto ocanför</translation>
+            <translation>Mjuk accent-tenuto ovanför</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3801" />
@@ -35430,7 +35430,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/ThemesSection.qml" line="30" />
             <source>High-contrast theme</source>
-            <translation>Högkonstrasttema</translation>
+            <translation>Högkontrasttema</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/ThemesSection.qml" line="30" />
@@ -35445,7 +35445,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/ThemesSection.qml" line="91" />
             <source>Enable high-contrast</source>
-            <translation>Aktivera högkonstrast</translation>
+            <translation>Aktivera högkontrast</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/UiColorsSection.qml" line="32" />
@@ -35704,7 +35704,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/preferencesmodel.cpp" line="179" />
             <source>MIDI mappings</source>
-            <translation>MIDI-mapping</translation>
+            <translation>MIDI-mappningar</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/preferencesmodel.cpp" line="183" />
@@ -36284,7 +36284,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1941" />
             <source>MuseScore backup files</source>
-            <translation>MuseScore säkerhetskopior</translation>
+            <translation>MuseScore-säkerhetskopior</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/ScoreItemMenuButton.qml" line="68" />
@@ -36325,7 +36325,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectconfiguration.cpp" line="142" />
             <source>Create backup of file on disk before saving new changes</source>
-            <translation>Skapa en back-up av filen på disk innan nya ändringar sparas</translation>
+            <translation>Skapa en säkerhetskopia av filen på disken innan nya ändringar sparas</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectconfiguration.cpp" line="389" />
@@ -38662,7 +38662,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/framework/midiremote/qml/Muse/MidiRemote/internal/MidiMappingBottomPanel.qml" line="43" />
             <source>MIDI mapping bottom panel</source>
-            <translation>MIDI mapping nedre panelen</translation>
+            <translation>Nedre panelen för MIDI-mappning</translation>
         </message>
         <message>
             <location filename="../../src/framework/midiremote/qml/Muse/MidiRemote/internal/MidiMappingBottomPanel.qml" line="55" />
@@ -38672,7 +38672,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/framework/midiremote/qml/Muse/MidiRemote/internal/MidiMappingTopPanel.qml" line="40" />
             <source>MIDI mapping top panel</source>
-            <translation>MIDI mapping övre panelen</translation>
+            <translation>Övre panelen för MIDI-mappning</translation>
         </message>
         <message>
             <location filename="../../src/framework/shortcuts/qml/Muse/Shortcuts/internal/ShortcutsBottomPanel.qml" line="45" />
@@ -38770,7 +38770,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/framework/shortcuts/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="37" />
             <source>MuseScore Studio shortcuts file</source>
-            <translation>MuseScore Studio kortkommandofil</translation>
+            <translation>Kortkommandofil för MuseScore Studio</translation>
         </message>
         <message>
             <location filename="../../src/framework/shortcuts/qml/Muse/Shortcuts/shortcutsmodel.cpp" line="192" />
