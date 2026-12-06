@@ -431,3 +431,10 @@
 - Verified exact entry-by-entry changes: 21,733 translated, 7,989 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 73.1%; failing checks remain 1,563.
 - Preserved API identifiers, inline code, RST references and class names; clarified metadata flags and region inclusion/exclusion behavior for chunked maps.
 - `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
+
+## Batch 061
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on path search limits and NavigationAgent settings; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,753 translated, 7,969 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 73.2%; failing checks remain 1,563.
+- Preserved API identifiers, inline code, RST references and class names; corrected source typos in prose without changing Godot API names.
+- `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
