@@ -5,7 +5,7 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 ## Utfört
 
 - Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
-- Skickade tidigare verifierade förslag och ytterligare **2 001 nya förslag** samt **13 rättningsförslag** i manuella och terminologigranskade batchar.
+- Skickade tidigare verifierade förslag och ytterligare **2 042 nya förslag** samt **13 rättningsförslag** i manuella och terminologigranskade batchar.
 - Batch 27: 40 nya strängar och två reviderade förslag. Alla 40 förslag och båda rättningarna verifierade med Crowdin Cloud API.
 - Kontrollerade batch 27 med Crowdin QA, `l10n-lint`, aktuell `hunspell-sv`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. `l10n-lint`: 0 fel och 0 varningar. QA-flaggor bedömdes manuellt; vissa gäller produktnamn, BibTeX-termer och svensk pluralform.
 
@@ -80,11 +80,15 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 
 - Batch 70: alla 40 kandidaterna saknade förslag; alla 40 skickades in och verifierades via API. `l10n-lint`: 0 fel och 0 varningar (en informationsnotis för målspråkets parentes). Termbanken bekräftade “No value” → “Inget värde”. QA-flaggor för CiteDrive, BibSonomy, Markdown och JStyles granskades manuellt.
 
+- Batch 71: alla 40 kandidater saknade förslag; alla skickades in och verifierades via API. `l10n-lint`: 0 fel, 1 skiljeteckensvarning och 2 informationsnotiser; kolonvarningen granskades manuellt. Crowdin QA-flaggor för produktnamn, BibTeX-fältnamn och svensk sammansättning granskades; extra parentes i procentmeddelandet togs bort. `svlang natural`: samtliga 40 fick 10/10.
+
+- Batch 72: den sista strängen i den hämtade inventeringen saknade förslag. “Calculating differences...” → “Beräknar skillnader …” skickades in och verifierades. Crowdin QA, `l10n-lint`, Hunspell och `svlang natural` gav inga anmärkningar (10/10 naturlighet).
+
 ## Aktuell status
 
 - Crowdin har 6 033 källsträngar. Den aktuella språklistan innehåller **4 232 strängar med svenskt förslag** och **1 801 utan aktuellt förslag**. Listan kan utelämna väntande förslag.
 - Batch 27 kontrollerades sträng för sträng före granskningen; inga befintliga förslag fanns då. Efter inskick verifierades den exakta måltexten via API.
-- Granskningen fortsätter. Förslag kan behöva godkännas av projektets korrekturläsare.
+- Alla 1 801 strängar i den hämtade listan har nu förslag inlämnade eller redan befintliga. Förslagen kan behöva godkännas av projektets korrekturläsare.
 
 Termnotering: **Page settings = Sidinställningar**.
 
