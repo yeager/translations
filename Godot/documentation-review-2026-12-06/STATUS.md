@@ -306,3 +306,11 @@
 - Verified exact entry-by-entry changes: 21,393 translated, 8,329 empty, 0 fuzzy of 29,722; all 27 changed records match the verified readback. Documentation is 72.0%; failing checks are back to 1,563.
 - Preserved math and code identifiers, RST references and source-specific video URLs. Removed an extra RST directive from `point_a`/`point_b` after checking the Weblate diagnostic; all new units now pass.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish prose triple-letter scan and markup/code checks passed. `svlang` rated the text 9.5/10 (one long-sentence note); Hunspell flags were reviewed as identifiers, URLs and technical terms.
+
+
+## Batch 044
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on matrix bases, origin vectors, local/global translation and nested transforms; uploaded the whole catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,413 translated, 8,309 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 72.0%; failing checks are 1,563.
+- Used `resurs` for the Godot texture resource and preserved method/class identifiers. Fixed the `translated_local()` RST warning by retaining the exact literal-code markup required by the source.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish prose triple-letter scan and markup/code checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as code identifiers, class names and technical terms.
