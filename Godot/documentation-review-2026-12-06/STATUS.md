@@ -1836,3 +1836,9 @@
 - Downloaded the full PO and completed 24 empty strings about hand tracking and eye gaze, spatial entities, and the XR action map; uploaded the entire catalog using the Weblate API.
 - Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,621 translated (89.6%), 3,101 empty, 0 fuzzy, and 1,819 units with failing checks.
 - Preserved pose/action identifiers, API names, inline code, Sphinx references, and signal capitalization. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are source identifiers, action names, and technical compounds.
+
+## Batch 285
+
+- Downloaded the full PO and completed 24 empty strings about Godot/OpenXR input-map differences and organizing actions into action sets; uploaded the entire catalog using the Weblate API.
+- Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,645 translated (89.7%), 3,077 empty, 0 fuzzy, and 1,819 units with failing checks.
+- Preserved the editor's exact `Åtgärdskarta` wording and kept technical identifiers intact. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are source identifiers, action names, and technical compounds.

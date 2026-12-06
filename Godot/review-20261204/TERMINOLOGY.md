@@ -620,3 +620,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | binding modifier | bindningsmodifierare | XR action map input transformation or threshold modifier. |
 | hand interaction profile | interaktionsprofil för händer | OpenXR hand interaction profile. |
 | eye tracking | ögonspårning | Tracking the user's gaze/eyes. |
+| action set | åtgärdsuppsättning | Set of OpenXR actions that can be enabled or disabled together. |
+| input binding | indatabindning | Binding between physical XR input and an action. |
+| device ID | enhets-ID | Numeric input device identifier. |
+| controller trigger | avtryckare på handkontroll | Physical XR controller trigger input. |
