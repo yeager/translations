@@ -290,3 +290,11 @@
 - Verified exact entry-by-entry changes: 21,345 translated, 8,377 empty, 0 fuzzy of 29,722; all 22 changed records match the verified readback. Documentation is 71.8%; failing checks remain 1,563.
 - Followed Godot's terminology distinction: `resource` objects/files are `resurser`; preserved all exact option labels, feature tags, commands and paths.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish triple-letter scan and markup/code checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers, UI labels and technical compounds.
+
+
+## Batch 042
+
+- Downloaded the full current Documentation PO, reviewed 24 consecutive empty entries on dedicated-server PCKs and the introduction to vector mathematics; uploaded the full catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,369 translated, 8,353 empty, 0 fuzzy of 29,722; all 24 changed records match the verified readback. Documentation is 71.9%; failing checks remain 1,563.
+- Used `resurs` for Godot Resource objects; preserved class/method references, GDScript identifiers, math symbols and formatting.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish triple-letter scan and markup/code checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers, markup, class names and technical terms.
