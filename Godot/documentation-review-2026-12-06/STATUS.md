@@ -1591,3 +1591,10 @@
 - Found and corrected three Weblate check failures: preserved the second ``font_color`` code token, restored the audio-bus reference, and translated the standalone StyleBox heading while retaining the class name. Failing checks returned to the pre-batch count of 1,773.
 - Preserved Godot class names, reStructuredText targets, code identifiers, emphasis, and editor menu path. Used ``resurs`` for the Theme resource.
 - ``msgfmt --check``, basic/terminology/capitalization ``l10n-lint``, ``svlang skrivregler``, Hunspell review, and Swedish triple-letter scan passed.
+
+## Batch 246
+
+- Downloaded the full current Documentation PO, reviewed 24 consecutive empty strings on theme type variations, local overrides, project themes, theme lookup order, and theme use outside controls; uploaded the entire catalog and verified the full readback.
+- Verified exact changes: 25,709 translated, 4,013 empty, 0 fuzzy of 29,722; 24 changed entries and no mismatches. Documentation is 86.4%; failing checks remain 1,773.
+- Followed the Godot glossary: `theme type variation` → `temavarianttyp`, `theme override` → `temaåsidosättning`; retained fixed project setting labels and class identifiers.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and Swedish triple-letter scan passed.
