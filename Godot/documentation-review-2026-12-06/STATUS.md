@@ -545,3 +545,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on performance measurement and direct server APIs; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 22,073 translated, 7,649 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 74.2%; failing checks are 1,565.
 - Applied `tillgång` to game content and `resurs` to Godot Resource objects; preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 078
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on server APIs, profiling, caching, languages and threading; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 22,093 translated, 7,629 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 74.3%; failing checks are 1,565.
+- Applied `tillgång` to game content and `resurs` to Godot Resource objects; preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed after correcting punctuation; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
