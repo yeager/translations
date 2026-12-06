@@ -5533,7 +5533,7 @@ som följs av streck</translation>
          <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="158" />
          <location filename="../../src/web/appshell/internal/applicationuiactions.cpp" line="93" />
          <source>Show/hide undo history</source>
-         <translation>Via/dölj ångrahistorik</translation>
+         <translation>Visa/dölj ångrahistorik</translation>
       </message>
       <message>
          <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="166" />
@@ -5785,7 +5785,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/framework/diagnostics/internal/diagnosticsactions.cpp" line="66" />
          <source>Show &amp;accessibility tree…</source>
-         <translation>Visa &amp;accessibility tree</translation>
+         <translation>Visa &amp;tillgänglighetsträd…</translation>
       </message>
       <message>
          <location filename="../../src/framework/diagnostics/internal/diagnosticsactions.cpp" line="67" />
