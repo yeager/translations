@@ -10,9 +10,9 @@ En första, parallell resursstatusfråga omfattade 5 721 resurser men gav tidsgr
 
 ## Inskickad batch
 
-31 strängar i fem resurser: Azahar (8), Cyberduck (1), LibrePCB (3), Freedesktop shared-mime-info (9) och Stellarium (10). Alla API-uppdateringar svarade HTTP 200 och varje sträng lästes tillbaka exakt. Strängarna är sparade i `sv-reviewed-batch-20261206.json`.
+Totalt 49 strängar i åtta resurser: Azahar (8), Cyberduck (1), LibrePCB (3), Freedesktop shared-mime-info (9), Stellarium (10), VBA-M (6), Dolphin Emulator (10) och Sphinx-kärnan (2). Alla API-uppdateringar svarade HTTP 200 och varje sträng lästes tillbaka exakt. Batcherna finns i `sv-reviewed-batch-20261206.json` och `sv-reviewed-batch-20261206-second.json`. Strängarna är sparade i `sv-reviewed-batch-20261206.json`.
 
-Kontroller: `l10n-lint` 31 poster, 0 fel och 0 varningar; `svlang skrivregler` passerade; HTML/XML-markup och platshållare kontrollerades. `svlang check` gav 8/10 och flaggade en lång infotext samt tekniska egennamn; dessa bedömdes manuellt. Hunspell-sv-träffar i sammansatta facktermer/varumärken är arkiverade i `spell-input.txt`/målraderna och har inte lagts till i ordlistan utan stöd. Lokala TM och den allmänna FOSS-termbanken slogs upp; kontextbundna val redovisas i JSON.
+Kontroller: `l10n-lint` 31 + 18 poster, 0 fel och 0 varningar; `svlang skrivregler` passerade; HTML/XML-markup och platshållare kontrollerades. `svlang check` gav 8/10 och flaggade en lång infotext samt tekniska egennamn; dessa bedömdes manuellt. Hunspell-sv-träffar i sammansatta facktermer/varumärken är arkiverade i `spell-input.txt`/målraderna och har inte lagts till i ordlistan utan stöd. Lokala TM och den allmänna FOSS-termbanken slogs upp; kontextbundna val redovisas i JSON.
 
 ## Fortsättning krävs
 
