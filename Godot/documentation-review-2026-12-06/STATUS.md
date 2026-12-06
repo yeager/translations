@@ -1984,3 +1984,10 @@
 - Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on visionOS XR setup, passthrough backgrounds, rendering, and depth-buffer shaders. Preserved `Color(...)`, RST image substitutions, shader values, API names, inline code, and references. Followed the project glossary for visningsområde, genomvisning, djupbuffert, and the renderer name Mobile; used the Godot editor TM for XR/shader terminology.
 - Weblate accepted 24 translations. Full-catalog readback contains exactly those 24 changes in 29,722 entries: 27,173 translated, 2,549 empty, 0 fuzzy (91.4%). The component has 1,827 failing checks, unchanged; exact unit queries found no newly flagged units.
 - Project/FOSS terminology and capitalization `l10n-lint`, Godot editor translation-memory consistency, `svlang skrivregler`, `msgfmt --check`, Hunspell-sv, and the no-triple-letter check were reviewed. Automated checks passed. Hunspell flags are code/API values, proper names, RST identifiers, and technical XR/rendering compounds.
+
+## Batch 308
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on visionOS depth-buffer shader setup, camera clipping planes, mobile VR, ARCore, OpenVR, and TiltFive. Preserved API names, inline code, formulas, links, plugin/product names, and capitalization. Reviewed Godot terminology and TM for `visningsområde`, `närplan`, `fjärrplan`, `stereoskopisk rendering`, and `distorsion`.
+- Weblate accepted 24 translations. Full-catalog readback contains exactly those 24 changes in 29,722 entries: 27,197 translated, 2,525 empty, 0 fuzzy (91.5%).
+- The unchanged-translation check on the product name `TiltFive` was inspected and dismissed. Its unit no longer has a failing check; component total returned to 1,827.
+- Project/FOSS terminology and capitalization `l10n-lint`, current Godot catalog and editor TM consistency, `svlang skrivregler`, `msgfmt --check`, Hunspell-sv, and the no-triple-letter scan were reviewed. Automated checks passed. Hunspell flags are source identifiers, proper names, RST targets, and technical XR/graphics compounds.
