@@ -6,7 +6,7 @@ Datum för uttag: 2026-12-06. Rangordningen hämtades från Flathubs publika `/a
 
 Jag räknar en översättning som “bra” endast när en aktuell svensk katalog/täckningsgrad har kontrollerats eller en tidigare granskning finns dokumenterad. Flathub AppStream saknar översättningsgrad. Åtta GNOME-appar förekommer i listan. På användarens instruktion ändras inga GNOME-projekt; jag visar endast deras offentligt publicerade l10n-statistik som läsdata. För övriga appar användes den redan sparade dokumentationen i yeager/translations; tidigare arbete markeras uttryckligen och räknas inte som ny granskning. “Ej bedömd” betyder att denna kontroll inte fastställer kvalitet eller frånvaro av svenska.
 
-Läsdata från [Damned Lies](https://l10n.gnome.org/languages/sv/gnome-49/ui/): Bazaar 100%, Resources 99% (1 luddig), Image Viewer/Loupe 97% (4 luddiga, 3 saknade), Camera/Snapshot 100%, Shortwave 100%, Calculator 98% (9 luddiga, 3 saknade), Disk Usage Analyzer/Baobab 100%, Document Viewer/Papers 96% (13 luddiga, 3 saknade). Ingen katalog har ändrats eller skickats in.
+Läsdata från [Damned Lies](https://l10n.gnome.org/languages/sv/gnome-49/ui/): Bazaar 100%, Resources 99% (1 luddig), Image Viewer/Loupe 97% (4 luddiga, 3 saknade), Camera/Snapshot 100%, Shortwave 100%, Calculator 98% (9 luddiga, 3 saknade), Disk Usage Analyzer/Baobab 100%, Document Viewer/Papers 96% (13 luddiga, 3 saknade). Inga GNOME-kataloger har ändrats eller skickats in.
 
 ## Samtliga 100
 
