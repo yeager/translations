@@ -509,3 +509,9 @@
 - Verified exact entry-by-entry changes: 21,953 translated, 7,769 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 73.8%; failing checks are 1,564 after correcting one RST warning.
 - Preserved API identifiers, inline code, abbreviations and references. Corrected the translation to match the source's `Navigation PerformanceMonitor` content after Weblate flagged an inaccurate debug-overlay description.
 - Delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds. Full-catalog `msgfmt --check` passed.
+
+## Batch 072
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on Godot high-level multiplayer and RPCs; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,973 translated, 7,749 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 73.9%; failing checks are 1,564 after preserving emphasis in the RPC signature example.
+- Preserved API identifiers, inline code and class references. `l10n-lint` terminology, capitalization and default checks passed; Swedish prose triple-letter scan passed; `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical terms. Full-catalog `msgfmt --check` passed.
