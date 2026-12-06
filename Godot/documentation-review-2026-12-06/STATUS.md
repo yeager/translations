@@ -1204,3 +1204,9 @@
 - Reviewed the next 24 strings covering texture LOD queries, texture sampler signatures, projected reads, and custom mipmap reads. Preserved all sampler signatures, identifiers, and API references.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,468/29,722 translated (82.3%), 0 fuzzy. Weblate failing checks: 1,686.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were API names and type fragments. No triple-letter runs in this batch.
+
+## Batch 187
+
+- Reviewed the next 24 strings covering projected texture reads, explicit gradients, texel fetch, and derivative functions. Kept all sampler signatures, shader names, and technical abbreviations intact.
+- Full catalog upload accepted 24 translations; readback had zero mismatches: 24,492/29,722 translated (82.4%), 0 fuzzy. Weblate failing checks: 1,686.
+- `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as API/type identifiers. No triple-letter runs in this batch.
