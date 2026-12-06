@@ -1,7 +1,7 @@
 {
   "project": "Python 3.14",
   "base_snapshot_reviewed_rows": 57,
-  "overlay_reviewed_rows": 183,
+  "overlay_reviewed_rows": 191,
   "readback_verified": true,
   "changes": [
     {
@@ -1283,6 +1283,62 @@
       "resource": "o:python-doc:p:python-314:r:c-api--code",
       "source": "You generally call this function once (per interpreter). Use the result with :c:func:`PyUnstable_Code_GetExtra` and :c:func:`PyUnstable_Code_SetExtra` to manipulate data on individual code objects.",
       "target": "Vanligtvis anropas funktionen en gång per tolk. Använd returvärdet tillsammans med :c:func:`PyUnstable_Code_GetExtra` och :c:func:`PyUnstable_Code_SetExtra` för att hantera data i enskilda kodobjekt.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--call:s:302c4965308e11f0a5ec28c0920561d0:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--call",
+      "source": "*args* is a C array consisting of the positional arguments followed by the values of the keyword arguments. This can be *NULL* if there are no arguments.",
+      "target": "*args* är en C-array som består av positionsargumenten följda av nyckelordsargumentens värden. Den kan vara *NULL* om det inte finns några argument.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--call:s:55a108c08f8129945944c7725853c7ef:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--call",
+      "source": "*nargsf* is the number of positional arguments plus possibly the :c:macro:`PY_VECTORCALL_ARGUMENTS_OFFSET` flag. To get the actual number of positional arguments from *nargsf*, use :c:func:`PyVectorcall_NARGS`.",
+      "target": "*nargsf* är antalet positionsargument, eventuellt plus flaggan :c:macro:`PY_VECTORCALL_ARGUMENTS_OFFSET`. Använd :c:func:`PyVectorcall_NARGS` för att få det faktiska antalet positionsargument från *nargsf*.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--call:s:5786744062c783adb2ea7dc839db8082:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--call",
+      "source": "*kwnames* is a tuple containing the names of the keyword arguments; in other words, the keys of the kwargs dict. These names must be strings (instances of ``str`` or a subclass) and they must be unique. If there are no keyword arguments, then *kwnames* can instead be *NULL*.",
+      "target": "*kwnames* är en tupel som innehåller nyckelordsargumentens namn, det vill säga nycklarna i ordboken *kwargs*. Namnen måste vara strängar (instanser av ``str`` eller en underklass) och vara unika. Om det inte finns några nyckelordsargument kan *kwnames* i stället vara *NULL*.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--call:s:088f2aa7f674ce29b1c20d7424933422:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--call",
+      "source": "as ``_PyObject_Vectorcall``",
+      "target": "Tidigare kallad ``_PyObject_Vectorcall``",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--call:s:f57161dce0d38f411ebaf5fc1cfa144b:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--call",
+      "source": "Renamed to the current name, without the leading underscore. The old provisional name is :term:`soft deprecated`.",
+      "target": "Fick sitt nuvarande namn utan det inledande understrecket. Det tidigare provisoriska namnet är :term:`soft deprecated`.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--arg:s:bef6fe153409d4b5c41f64d68e2592c7:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--arg",
+      "source": "This format accepts any object which implements the read-write buffer interface. It fills a :c:type:`Py_buffer` structure provided by the caller. The buffer may contain embedded null bytes. The caller has to call :c:func:`PyBuffer_Release` when it is done with the buffer.",
+      "target": "Det här formatet accepterar alla objekt som implementerar gränssnittet för läsning och skrivning av buffertar. Det fyller en :c:type:`Py_buffer`-struktur som anroparen tillhandahåller. Bufferten kan innehålla inbäddade NUL-byte. Anroparen måste anropa :c:func:`PyBuffer_Release` när den är klar med bufferten.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--arg:s:261c68df6e48a5292599ca45a3427419:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--arg",
+      "source": "Indicates that the remaining arguments in the Python argument list are optional. The C variables corresponding to optional arguments should be initialized to their default value --- when an optional argument is not specified, :c:func:`PyArg_ParseTuple` does not touch the contents of the corresponding C variable(s). For example, the format string ``\"OO|OO\"`` corresponds to the Python signature ``f(a, b, c=None, d=None)``.",
+      "target": "Markerar att de återstående argumenten i Pythons argumentlista är valfria. C-variablerna för de valfria argumenten bör initieras med sina standardvärden. Om ett valfritt argument inte anges rör :c:func:`PyArg_ParseTuple` inte innehållet i motsvarande C-variabler. Till exempel motsvarar formatsträngen ``\"OO|OO\"`` Python-signaturen ``f(a, b, c=None, d=None)``.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--arg:s:27aacad76b13ed6c0b9371b9ed390dfb:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--arg",
+      "source": ":c:func:`PyArg_ParseTupleAndKeywords` only: Indicates that the remaining arguments in the Python argument list are keyword-only. They are optional if ``|`` was specified before ``$``, and required otherwise. ``|`` cannot be specified after ``$``. For example, the format string ``\"O|O$O\"`` corresponds to the Python signature ``f(a, b=None, *, c=None)``, and the format string ``\"OO$OO\"`` corresponds to ``f(a, b, *, c, d)``.",
+      "target": ":c:func:`PyArg_ParseTupleAndKeywords` enbart: Markerar att de återstående argumenten i Pythons argumentlista endast kan anges med nyckelord. De är valfria om ``|`` anges före ``$`` och obligatoriska annars. ``|`` kan inte anges efter ``$``. Till exempel motsvarar formatsträngen ``\"O|O$O\"`` Python-signaturen ``f(a, b=None, *, c=None)``, medan formatsträngen ``\"OO$OO\"`` motsvarar ``f(a, b, *, c, d)``.",
       "reviewed": true
     }
   ],
