@@ -1537,6 +1537,16 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | step size | steglängd | The increment used to build a numeric vector. |
 | imaginary unit | imaginär enhet | The unit `i` used to form imaginary numbers. |
 | swap values | byta plats på värden | Use for GEL `swapwith`, which exchanges both values. |
+| comparison operator | jämförelseoperator | Använd i Genius/GEL-dokumentationen. |
+| logical expression | logiskt uttryck | Ett uttryck som byggs upp med GEL:s logiska operatorer. |
+| boolean expression | booleskt uttryck | Uttryck vars resultat är sant eller falskt. |
+| dynamically scoped language | språk med dynamisk räckvidd | Beskriver hur variabler syns i anropskontexter. |
+| variable scope | variablers räckvidd | Håll isär räckvidden från variabelns värde. |
+| higher call context | högre anropskontext | Anropsramar från funktioner som anropats av den aktuella funktionen. |
+| `break` command | `break` | GEL-kommando som avslutar den aktuella slingan; behåll identifieraren. |
+| `continue` command | `continue` | GEL-kommando som går vidare till nästa iteration; behåll identifieraren. |
+| `RowsOf` and `ColumnsOf` | `RowsOf` och `ColumnsOf` | Inbyggda GEL-funktionsnamn; bevara versalerna exakt. |
+| `sum` and `prod` | `sum` och `prod` | GEL-nyckelord för summor respektive produkter; bevara exakt. |
 | dereference | dereferering | Operationen att följa en referens till värdet den pekar på. |
 | loop body | slingkropp | Satserna som körs vid varje iteration. |
 | loop increment | steglängd | Värdet som läggs till mellan iterationerna. |
