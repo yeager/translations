@@ -7112,7 +7112,7 @@ som följs av streck</translation>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="856" />
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="857" />
          <source>Break beam left</source>
-         <translation>Bryt balk vänster</translation>
+         <translation>Bryt balken åt vänster</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="863" />
@@ -12683,16 +12683,16 @@ Band %1 på strängar %2</translation>
          <location filename="../../src/engraving/types/typesconv.cpp" line="386" />
          <source>tremolo bar(s)</source>
          <translation>
-            <numerusform>tremolobalk</numerusform>
-            <numerusform>tremolobalkar</numerusform>
+            <numerusform>svajarmslinje</numerusform>
+            <numerusform>svajarmslinjer</numerusform>
          </translation>
       </message>
       <message numerus="yes">
          <location filename="../../src/engraving/types/typesconv.cpp" line="387" />
          <source>Tremolo bar(s)</source>
          <translation>
-            <numerusform>Tremolobalk</numerusform>
-            <numerusform>Tremolobalkar</numerusform>
+            <numerusform>Svajarmslinje</numerusform>
+            <numerusform>Svajarmslinjer</numerusform>
          </translation>
       </message>
       <message numerus="yes">
@@ -24555,7 +24555,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/measures/MeasuresInspectorView.qml" line="171" />
          <source>Keep measures on the selected system(s) together and prevent them from reflowing to the next system</source>
-         <translation>Håll ihop takter på det markerade systemet och hindra dem från att spilla över till nästa system</translation>
+         <translation>Håll ihop takterna i det markerade systemet och hindra att de flyttas till nästa system vid omflöde</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/measures/MeasuresInspectorView.qml" line="194" />
@@ -24799,7 +24799,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="63" />
          <source>Break beam left</source>
-         <translation>Bryt balk vänster</translation>
+         <translation>Bryt balken åt vänster</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/beams/BeamTypeSelector.qml" line="64" />
@@ -25026,7 +25026,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/clefs/ClefSettings.qml" line="63" />
          <source>Position relative to barline</source>
-         <translation>Position relativt mot taktstrecket</translation>
+         <translation>Position i förhållande till taktstrecket</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/clefs/ClefSettings.qml" line="72" />
@@ -26197,7 +26197,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="256" />
          <source>Generate key signatures</source>
-         <translation>Skapa nya tonarter</translation>
+         <translation>Skapa tonartsförtecken</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/stringtunings/StringTuningsSettings.qml" line="51" />
@@ -26256,7 +26256,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="58" />
          <source>Tremolo bar type</source>
-         <translation>Typ av tremolo-linje</translation>
+         <translation>Typ av svajarmslinje</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="65" />
@@ -26296,7 +26296,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="150" />
          <source>You have multiple tremolo bars selected. Select a single one to edit its settings.</source>
-         <translation>Du har markerat flera tremolo-linjer. Välj en enda linje för att redigera dess inställningar.</translation>
+         <translation>Du har markerat flera svajarmslinjer. Markera en enda för att ändra dess inställningar.</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml" line="48" />
@@ -27201,7 +27201,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/tremolobarsettingsmodel.cpp" line="36" />
          <source>Tremolo bar</source>
-         <translation>Tremolo-linje</translation>
+         <translation>Svajarmslinje</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolos/tremolosettingsmodel.cpp" line="38" />
