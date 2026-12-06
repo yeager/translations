@@ -1830,3 +1830,9 @@
 - Downloaded the full PO and completed 24 empty strings about OpenXR blend modes, foveation, reprojection, and hand tracking; uploaded the entire catalog using the Weblate API.
 - Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,597 translated (89.5%), 3,125 empty, 0 fuzzy, and 1,817 units with failing checks.
 - Matched existing Godot TM choices for `foveering` and `foveerad rendering`; preserved exact enum values, OpenXR identifiers, and API names. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed.
+
+## Batch 284
+
+- Downloaded the full PO and completed 24 empty strings about hand tracking and eye gaze, spatial entities, and the XR action map; uploaded the entire catalog using the Weblate API.
+- Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,621 translated (89.6%), 3,101 empty, 0 fuzzy, and 1,819 units with failing checks.
+- Preserved pose/action identifiers, API names, inline code, Sphinx references, and signal capitalization. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are source identifiers, action names, and technical compounds.

@@ -614,3 +614,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | alpha blend mode | alfablandningsläge | OpenXR environment blend mode using alpha compositing. |
 | motion vector buffer | rörelsevektorbuffert | Buffer used for reprojection. |
 | data gloves | datahandskar | Wearable hand input/tracking devices. |
+| pinch pose / poke pose | nypningspose / petpose | XR hand interaction poses. |
+| pinch / aim activation / grasp gesture | nypning / aktivering genom pekning / grepp | XR hand gesture inputs. |
+| eye gaze interaction | blickinteraktion | OpenXR eye gaze extension and input. |
+| binding modifier | bindningsmodifierare | XR action map input transformation or threshold modifier. |
+| hand interaction profile | interaktionsprofil för händer | OpenXR hand interaction profile. |
+| eye tracking | ögonspårning | Tracking the user's gaze/eyes. |
