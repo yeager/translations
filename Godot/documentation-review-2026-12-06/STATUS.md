@@ -928,3 +928,9 @@
 - Downloaded the full current Documentation PO and reviewed 24 strings explaining the Godot class reference tables for properties, methods, signals, enumerations and constants. Preserved exact API terms and UI headings.
 - Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,388 translated, 6,334 empty, 0 fuzzy of 29,722 (78.6%) and 1,605 failing checks.
 - All three delta-only `l10n-lint` checks passed (informational boundary notes around inline-code labels); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/UI terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 141
+
+- Downloaded the full current Godot Documentation PO, reviewed 24 newly untranslated strings on API method descriptions, editor output, remote deployment and run-instance settings. Applied the user's terminology preference: *asset* → **tillgång**, while Godot's `Resource` type remains **resurs**. Corrected five inconsistent Swedish setting labels encountered in this section.
+- Uploaded the complete catalog and verified the entire populated catalog against a full readback: 23,412/29,722 translated (78.7%), 0 fuzzy and 1,605 failing checks. Upload accepted all 29 changed entries (24 new translations and 5 label corrections).
+- Delta-only terminology, capitalization and general `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API identifiers, markup, and technical compounds. Full-catalog `msgfmt --check` passed.
