@@ -1300,3 +1300,9 @@
 - Downloaded the full current PO and reviewed the next 24 entries on the `frexp` remainder and shader preprocessor. Added 8 Swedish translations; left function signatures, directives, and syntax identifiers untranslated. `preprocessor` follows the reviewed Godot term `förprocessor`.
 - Full catalog upload accepted the 8 new strings; a full readback verified all 8. Two Weblate markup checks caught missing emphasis on `**never**` and `*not*`; restored both and uploaded the full catalog again. Final status: 24,800/29,722 translated (83.4%), 0 fuzzy, 1,704 failing checks, back to the prior baseline.
 - `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization checks, `svlang skrivregler`, and the Swedish triple-letter scan passed. Hunspell flags were reviewed as established Godot/GLSL terms and compounds.
+
+## Batch 203
+
+- Downloaded the full current PO and reviewed the next 24 entries on `#define`/`#undef` macro behavior. Added 5 Swedish translations and left directive/syntax-only entries untranslated.
+- Full catalog upload accepted 5 translations. Readback caught one missing emphasis on *concatenation*; translated as *sammanfogning*, restored emphasis, and uploaded again. Final full readback matches all 5 intended changes: 24,805/29,722 translated (83.4%), 0 fuzzy. Failing checks returned from 1,705 to 1,704.
+- `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization checks, `svlang skrivregler`, and the Swedish triple-letter scan passed. Hunspell flags reviewed as Godot terminology/compounds.
