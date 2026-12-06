@@ -586,3 +586,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | see-through display | genomskinlig bildskärm | Display that lets the user see the real-world environment. |
 | ambient light | omgivningsljus | Lighting applied uniformly around a 3D scene. |
 | environment blend mode | blandningsläge för miljön | XR mode combining virtual and real environments. |
+| boundary mode (XR safety area) | gränsläge | XR headset guardian/safety-boundary behavior. |
+| shadow to opacity | skugga till opacitet | Spatial shader render mode that makes shadowed surfaces opaque. |
+| shadow to opacity shader | shader med skugga till opacitet | Preserve shader behavior terminology. |
+| XR toolkit | XR-verktygslåda | Collection of reusable XR development tools. |
+| depth buffer / color buffer | djupbuffert / färgbuffert | Graphics buffers used by the renderer. |

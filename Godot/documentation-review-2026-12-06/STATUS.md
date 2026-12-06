@@ -1794,3 +1794,9 @@
 - Downloaded the full PO and completed 24 empty strings about XR scene setup, AR, passthrough, and environment blend modes; uploaded the complete catalog through the Weblate API.
 - Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,453 translated (89.0%), 3,269 empty, 0 fuzzy, and 1,814 units with failing checks.
 - Applied the glossary term `genomvisning` consistently and preserved XR API/property identifiers, footnote markup, links, and code. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. A numeric informational note on version `3.0.0` is documented; there are no l10n-lint errors or warnings.
+
+## Batch 278
+
+- Downloaded the full PO and completed 24 empty strings about passthrough configuration, shadow-to-opacity shaders, and XR resources; uploaded the entire catalog using the Weblate API.
+- Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,477 translated (89.1%), 3,245 empty, 0 fuzzy, and 1,815 units with failing checks.
+- Preserved the exact OpenXR property values, code, links, footnotes, and API names. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are API names, code terms, and XR terminology.
