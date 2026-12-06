@@ -9925,7 +9925,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="360" />
             <source>Are you sure you want to revert to factory settings?</source>
-            <translation>Är du säker på att du vill återställa fabriksinställningar?</translation>
+            <translation>Är du säker på att du vill återställa fabriksinställningarna?</translation>
         </message>
         <message>
             <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="361" />
@@ -35882,12 +35882,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/RecentScoresView.qml" line="60" />
             <source>Recent scores grid</source>
-            <translation>Rutnät för de senaste noterna</translation>
+            <translation>Rutnätsvy över senaste partitur</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/RecentScoresView.qml" line="108" />
             <source>Recent scores list</source>
-            <translation>Lista över senaste partitur</translation>
+            <translation>Listvy över senaste partitur</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="34" />
@@ -36099,7 +36099,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1569" />
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1611" />
             <source>Revert to last saved</source>
-            <translation>Återgå till senast sparade</translation>
+            <translation>Återställ till den senast sparade versionen</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1592" />
@@ -36145,7 +36145,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1716" />
             <source>Revert to last saved?</source>
-            <translation>Återgå till senast sparade?</translation>
+            <translation>Återställ till den senast sparade versionen?</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1717" />
@@ -36470,7 +36470,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="499" />
             <source>The file could not be downloaded to your disk.</source>
-            <translation>Filen kunde inte laddas ned till din hårddisk.</translation>
+            <translation>Filen kunde inte laddas ned till datorn.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="502" />
@@ -38204,7 +38204,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="414" />
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="558" />
             <source>Save to computer</source>
-            <translation>Spara till dator</translation>
+            <translation>Spara på datorn</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/AskSaveLocationTypeDialog.qml" line="60" />
@@ -38219,7 +38219,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/AskSaveLocationTypeDialog.qml" line="79" />
             <source>Files are saved privately on your own personal account. You can share drafts with others and publish your finished scores publicly too.</source>
-            <translation>Filer sparas privat på ditt personliga konto. Du kan dela skisser med andra, och dessutom publicera dina färdiga noter.</translation>
+            <translation>Filer sparas privat på ditt konto. Du kan dela utkast med andra och även publicera dina färdiga noter.</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/AskSaveLocationTypeDialog.qml" line="81" />
@@ -38548,7 +38548,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1502" />
             <source>Your changes will be saved to a local file until the connection resumes.</source>
-            <translation>Dina ändringar kommer att sparas till en lokal fil tills anslutningen återetableras.</translation>
+            <translation>Dina ändringar sparas i en lokal fil tills anslutningen återupprättas.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1517" />
