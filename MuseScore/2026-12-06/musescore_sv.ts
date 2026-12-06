@@ -1214,7 +1214,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="187" />
             <source>Articulations &amp; ornaments</source>
-            <translation>Artikuleringar &amp; ornament</translation>
+            <translation>Artikulationer &amp; ornament</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="192" />
@@ -3212,7 +3212,7 @@ space unit</extracomment>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="8987" />
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="9323" />
             <source>Dash size:</source>
-            <translation>Strecksstorlek:</translation>
+            <translation>Streckstorlek:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="7753" />
