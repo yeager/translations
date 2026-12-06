@@ -23688,7 +23688,7 @@ Band %1 på strängar %2</translation>
             <message>
                   <location filename="../../src/importexport/capella/internal/capella.cpp" line="2882" />
                   <source>Import failed: %1</source>
-                  <translation>Import misslyckades: %1</translation>
+                  <translation>Importen misslyckades: %1</translation>
             </message>
       </context>
       <context>
@@ -23737,7 +23737,7 @@ Band %1 på strängar %2</translation>
             <message>
                   <location filename="../../src/importexport/midi/internal/midiimport/importmidi.cpp" line="1274" />
                   <source>Import failed: %1</source>
-                  <translation>Import misslyckades: %1</translation>
+                  <translation>Importen misslyckades: %1</translation>
             </message>
             <message>
                   <location filename="../../src/importexport/midi/internal/midiimport/importmidi_model.cpp" line="89" />
@@ -29471,7 +29471,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <message>
                   <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="1503" />
                   <source>Bitmap</source>
-                  <translation>Bitmap</translation>
+                  <translation>Bitmapp</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="1504" />
