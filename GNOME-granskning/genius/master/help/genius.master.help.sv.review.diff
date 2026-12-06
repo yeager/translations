@@ -1,5 +1,5 @@
---- genius.master.help.sv.original.po
-+++ genius.master.help.sv.reviewed.po
+--- a/genius.master.help.sv.original.po
++++ b/genius.master.help.sv.reviewed.po
 @@ -7,8 +7,8 @@
  msgstr ""
  "Project-Id-Version: genius master\n"
@@ -3210,7 +3210,29 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1726
-@@ -3190,8 +3202,8 @@
+@@ -3150,8 +3162,8 @@
+ msgid ""
+ "Get row of a matrix (or multiple rows if <varname>b</varname> is a vector)."
+ msgstr ""
+-"Hämta rad av en matris (eller flera rader om <varname>b</varname> är en "
+-"vektor)."
++"Hämta en rad från en matris (eller flera rader om <varname>b</varname> är en"
++" vektor)."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:1736
+@@ -3173,8 +3185,8 @@
+ msgid ""
+ "Get column of a matrix (or columns if <varname>c</varname> is a vector)."
+ msgstr ""
+-"Hämta kolumn av en matris (eller kolumner om <varname>c</varname> är en "
+-"vektor)."
++"Hämta en kolumn från en matris (eller flera kolumner om <varname>c</varname>"
++" är en vektor)."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:1757
+@@ -3190,11 +3202,11 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1769
  msgid ""
@@ -3219,9 +3241,14 @@
 +"Get an element from a matrix treating it as a vector. This will traverse the"
 +" matrix row-wise."
  msgstr ""
- "Hämta ett element från en matris behandlad som en vektor. Detta kommer "
- "traversera matrisen radvis."
-@@ -3214,9 +3226,9 @@
+-"Hämta ett element från en matris behandlad som en vektor. Detta kommer "
+-"traversera matrisen radvis."
++"Hämta ett element ur en matris som behandlas som en vektor. Matrisen "
++"genomsöks radvis."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:1778
+@@ -3214,17 +3226,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1780
  msgid ""
@@ -3234,7 +3261,32 @@
  "<_:programlisting-1/> as <userinput>2:4</userinput> will return a vector "
  "<userinput>[2,3,4]</userinput>."
  msgstr ""
-@@ -3259,35 +3271,36 @@
+-"Bygg en vektor från <varname>a</varname> till <varname>b</varname> (eller "
+-"ange en rad- och kolumnregion för <literal>@</literal>-operatorn). Till "
+-"exempel kan vi för att få raderna 2 till 4 av matrisen <varname>A</varname> "
+-"utföra <_:programlisting-1/> eftersom <userinput>2:4</userinput> kommer "
+-"returnera en vektor <userinput>[2,3,4]</userinput>."
++"Skapa en vektor från <varname>a</varname> till <varname>b</varname> (eller "
++"ange ett rad- eller kolumnintervall för <literal>@</literal>-operatorn). Om "
++"du till exempel vill hämta raderna 2 till 4 i matrisen <varname>A</varname> "
++"kan du göra så här: <_:programlisting-1/>. <userinput>2:4</userinput> "
++"returnerar vektorn <userinput>[2,3,4]</userinput>."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:1792
+@@ -3249,9 +3261,8 @@
+ "Build a vector from <varname>a</varname> to <varname>c</varname> with "
+ "<varname>b</varname> as a step. That is for example <_:programlisting-1/>"
+ msgstr ""
+-"Bygg en vektor från <varname>a</varname> till <varname>c</varname> med "
+-"<varname>b</varname> som steglängd. Det vill säga exempelvis "
+-"<_:programlisting-1/>"
++"Skapa en vektor från <varname>a</varname> till <varname>c</varname> med "
++"<varname>b</varname> som steglängd. Exempel: <_:programlisting-1/>"
+ 
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:1802
+@@ -3259,35 +3270,36 @@
  "When the numbers involved are floating point numbers, for example "
  "<userinput>1.0:0.4:3.0</userinput>, the output is what is expected even "
  "though adding 0.4 to 1.0 five times is actually just slightly more than 3.0 "
@@ -3277,25 +3329,25 @@
 +"and is ever so slightly more precise than "
  "<userinput>1.0:0.4:3.0</userinput>."
 +msgstr ""
-+"Då de inblandade talen är flyttal, till exempel "
-+"<userinput>1.0:0.4:3.0</userinput>, är utmatningen vad som förväntas även om"
-+" att lägga till 0.4 till 1.0 fem gånger faktiskt är något mindre än 3.0 på "
-+"grund av sättet som flyttal lagras i bas 2 (det finns inget 0.4, det "
-+"faktiska lagrade talet är bara något större). Sättet detta hanteras är "
-+"detsamma som i for-, sum-, och prod-slingorna. Om slutet är inom "
-+"<userinput>2^-20</userinput> gånger stegstorleken till ändpunkten, används "
-+"ändpunkten och vi antar att det fanns avrundningsfel. Detta är inte perfekt,"
-+" men hanterar de flesta fallen. Denna kontroll görs bara från version 1.0.18"
-+" och framåt, så exekvering av din kod kan skilja sig åt i äldre versioner. "
-+"Använd faktiska rationella tal om du vill undvika att hantera detta problem,"
-+" möjligen tillsammans med <function>float</function> om du vill få flyttal i"
-+" slutet. Till exempel gör <userinput>1:2/5:3</userinput> rätt sak och "
-+"<userinput>float(1:2/5:3)</userinput> ger dig till och med flyttal och är "
-+"även något mer exakt än <userinput>1.0:0.4:3.0</userinput>."
++"När talen är flyttal, till exempel <userinput>1.0:0.4:3.0</userinput>, blir "
++"resultatet som väntat, trots att fem upprepade additioner av 0.4 till 1.0 i "
++"själva verket ger ett värde som är en aning större än 3.0. Det beror på hur "
++"flyttal lagras i bas 2 (0.4 går inte att representera exakt; det lagrade "
++"värdet är en aning större). Hanteringen är densamma som i slingorna for, sum"
++" och prod. Om slutvärdet ligger mindre än <userinput>2^-20</userinput> "
++"gånger steglängden från slutpunkten används slutpunkten, eftersom vi antar "
++"att skillnaden beror på avrundningsfel. Metoden är inte perfekt, men "
++"fungerar i de flesta fall. Kontrollen görs bara från och med version 1.0.18,"
++" så koden kan köras annorlunda i äldre versioner. Använd exakta rationella "
++"tal för att slippa problemet; använd eventuellt <function>float</function> "
++"om du vill få flyttal som slutresultat. Till exempel ger "
++"<userinput>1:2/5:3</userinput> rätt resultat. "
++"<userinput>float(1:2/5:3)</userinput> ger dessutom flyttal och är en aning "
++"mer exakt än <userinput>1.0:0.4:3.0</userinput>."
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1828
-@@ -3307,15 +3320,15 @@
+@@ -3307,15 +3319,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1830
  msgid ""
@@ -3314,13 +3366,13 @@
 +"is equal to <_:programlisting-1/>"
 +msgstr ""
 +"Gör <varname>a</varname> till ett imaginärt tal (multiplicera "
-+"<varname>a</varname> med det imaginära). Vanligen skrivs det imaginära talet"
-+" <varname>i</varname> som <userinput>1i</userinput>, så det ovanstående är "
-+"detsamma som <_:programlisting-1/>"
++"<varname>a</varname> med den imaginära enheten). Det imaginära talet "
++"<varname>i</varname> skrivs vanligen som <userinput>1i</userinput>. "
++"Uttrycket ovan motsvarar alltså <_:programlisting-1/>"
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1842
-@@ -3328,8 +3341,8 @@
+@@ -3328,8 +3340,8 @@
  "Quote an identifier so that it doesn't get evaluated. Or quote a matrix so "
  "that it doesn't get expanded."
  msgstr ""
@@ -3331,7 +3383,21 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1852
-@@ -3355,8 +3368,8 @@
+@@ -3343,9 +3355,10 @@
+ "Currently does not operate on ranges of matrix elements. It returns "
+ "<constant>null</constant>. Available from version 1.0.13."
+ msgstr ""
+-"Byt värde på <varname>a</varname> med värdet av <varname>b</varname>. "
+-"Opererar för närvarande inte på intervall av matriselement. Det returnerar "
+-"<constant>null</constant>. Tillgängligt från version 1.0.13."
++"Byt plats på värdena i <varname>a</varname> och <varname>b</varname>. "
++"Funktionen kan för närvarande inte användas på intervall av matriselement. "
++"Den returnerar <constant>null</constant>. Funktionen finns från och med "
++"version 1.0.13."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:1865
+@@ -3355,15 +3368,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1867
  msgid ""
@@ -3342,6 +3408,17 @@
  "<userinput>a=a+1</userinput>, but it is somewhat faster. It returns "
  "<constant>null</constant>. Available from version 1.0.13."
  msgstr ""
+-"Inkrementera variabeln <varname>a</varname> med 1. Om <varname>a</varname> "
+-"är en matris inkrementeras varje element. Detta är ekvivalent med "
+-"<userinput>a=a+1</userinput>, men är något snabbare. Det returnerar "
+-"<constant>null</constant>. Tillgängligt från version 1.0.13."
++"Öka variabeln <varname>a</varname> med 1. Om <varname>a</varname> är en "
++"matris ökas varje element med 1. Detta motsvarar "
++"<userinput>a=a+1</userinput>, men går något snabbare. Funktionen returnerar "
++"<constant>null</constant>. Funktionen finns från och med version 1.0.13."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:1878
 @@ -3386,14 +3399,14 @@
  #. (itstool) path: note/para
  #: C/genius.xml:1894

@@ -1529,6 +1529,16 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 
 ## Genius / GEL
 
+| English | Recommended Swedish | Note |
+|---|---|---|
+| vector | vektor | A list or sequence of values in GEL. |
+| row interval | radintervall | Range of matrix rows selected by the `@` operator. |
+| column interval | kolumnintervall | Range of matrix columns selected by the `@` operator. |
+| step size | steglängd | The increment used to build a numeric vector. |
+| imaginary unit | imaginär enhet | The unit `i` used to form imaginary numbers. |
+| swap values | byta plats på värden | Use for GEL `swapwith`, which exchanges both values. |
+
+
 - **separator** → **avskiljare**; UI-/dokumentationsterm.
 - **separator operator** → **avskiljaroperator**.
 - **modular evaluation** → **modulär beräkning**.
