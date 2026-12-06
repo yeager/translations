@@ -7,11 +7,15 @@
 
 ## Granskningsläge
 
-Granskade **173 av 2 466** katalogposter; **2 293 återstår**. Batch 7 omfattade posterna 151–175: 21 användarsynliga strängar radgranskades, 8 rättades och 13 lämnades oförändrade. Fyra GEL-kodexempel lämnades exakt oförändrade. Kumulativt har **88 katalogposter ändrats**.
+Granskade **198 av 2 466** katalogposter; **2 268 återstår**. Batch 8 omfattade posterna 176–200: 19 användarsynliga strängar radgranskades, 10 rättades och 9 lämnades oförändrade. Sex GEL-kodexempel lämnades exakt oförändrade. Kumulativt har **98 katalogposter ändrats**.
 
-Batch 7 rättar text om GEL-specialvärdet `null`, variabelvärden och tilldelning. Specialvärden, funktionsnamn, metavariabler, DocBook-markup och kodexempel bevaras. Alla TM-träffar kontrollerades mot hjälptextens sammanhang. Se [terminologilistan](../../../TERMINOLOGI.md).
+Batch 8 rättar beskrivningar av funktionsanrop, funktionsnamn, GEL:s bakåtcitattecken, variadiska argument och funktionsnoder. Källans syntax, identifierare, DocBook-markup och kodexempel bevaras. TM-träffarna bedömdes manuellt; en Genius-specifik TM-enhet lades till för rubriken ”Using Functions”. Se [terminologilistan](../../../TERMINOLOGI.md).
 
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
+
+## Batch 8
+
+- [Batchrapport](batch-2026-12-06/report-part-8.json) · [radgranskning](batch-2026-12-06/row-review-part-8.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-8.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-8.json) · [validering](batch-2026-12-06/format-validation-part-8.json)
 
 ## Batch 7
 
@@ -22,13 +26,13 @@ Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. D
 
 - POT/PO-nycklar: alla 2 466 aktiva nycklar matchar. Lokal arbetsfil: 2 466 översatta, 0 fuzzy, 0 oöversatta.
 - Egen kontroll av markuptaggar och printf-platshållare i batchen: inga avvikelser.
-- `l10n-lint --language sv`: 0 fel, 53 varningar; inga nya eller borttagna fynd jämfört med batch 6. `--gtk` användes inte.
-- Hunspell kördes med systemets svenska `sv_SE`-ordlista på de nya formuleringarna. Hunspell flaggade `GoldenRatio` och `null`, som är GEL-identifierare och tekniska värden, samt de sedan tidigare dokumenterade sammansättningarna `escape-sekvenser`, `escape-sekvenserna` och `exponentmarkör`; se [undantagslistan](hunspell-undantag.md).
+- `l10n-lint --language sv`: 0 fel, 53 varningar; inga nya eller borttagna fynd jämfört med batch 7. `--gtk` användes inte.
+- Hunspell kördes med systemets svenska `sv_SE`-ordlista på de nya formuleringarna. Hunspell flaggade `funktionsnod`, en Genius/GEL-term som dokumenteras i [undantagslistan](hunspell-undantag.md).
 - `msgfmt --check` körs först när hela katalogen är radgranskad, enligt instruktion. HTTP-svarens 14 `Set-Cookie`-rader har tagits bort från de 12 arkiverade headerfilerna; inga sessionskakor sparas i underlagen. Gitleaks fann inga hemligheter i Genius-underlagen eller TMX-filen; den fullständiga arkivskanningen flaggade två dokumenterade falska positiva i oförändrade äldre filer.
 
 ## GNOME-TM
 
-Batch 7 verifierade 21 användarsynliga käll-/målpar. De 8 ändrade paren skrevs över med granskad text; 13 oförändrade par stämde redan. Fyra kodexempel undantogs. Inga nya enheter, saknade par eller felaktiga träffar hittades. TMX: 309 969 TUs och 163 545 unika EN–SV-par. Uppdateringen är pushad till `main` och verifierad på GitHub: [`b88dd852353afd91716eeff352a1c8dc7606214a`](https://github.com/yeager/swedish-tm/commit/b88dd852353afd91716eeff352a1c8dc7606214a). Gitleaks fann 0 fynd i TMX-filen. Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-7.json).
+Batch 8 verifierade 19 användarsynliga käll-/målpar. Tio ändrade par uppdaterades och ett saknat Genius-specifikt par lades till; de nio oförändrade paren stämde redan. Sex kodexempel undantogs. Inga par saknas eller har fel mål. TMX: 309 970 TUs och 163 545 unika EN–SV-par. Uppdateringen är pushad till `main` och verifierad på GitHub: [`6fb3a80d172091905c05c611454a492913e32d3a`](https://github.com/yeager/swedish-tm/commit/6fb3a80d172091905c05c611454a492913e32d3a). Gitleaks fann 0 fynd i TMX-filen. Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-8.json).
 
 ## Filer
 
@@ -48,9 +52,11 @@ Batch 7 verifierade 21 användarsynliga käll-/målpar. De 8 ändrade paren skre
 - [Batch 5 validering](batch-2026-12-06/format-validation-part-5.json)
 - [Batch 6-rapport](batch-2026-12-06/report-part-6.json)
 - [Batch 7-rapport](batch-2026-12-06/report-part-7.json)
+- [Batch 8-rapport](batch-2026-12-06/report-part-8.json)
 - [Batch 6 radgranskning](batch-2026-12-06/row-review-part-6.json)
 - [Batch 6 rättelser](batch-2026-12-06/reviewed-changes-part-6.json)
 - [Batch 6 TM-hintar](batch-2026-12-06/tm-hints-part-6.json)
 - [Batch 6 validering](batch-2026-12-06/format-validation-part-6.json)
 - [Batch 7 validering](batch-2026-12-06/format-validation-part-7.json)
+- [Batch 8 validering](batch-2026-12-06/format-validation-part-8.json)
 - [Senaste POT/PO, aktivitetssida, upstream-status och källfil](batch-2026-12-06/live-check-006/)

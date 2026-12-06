@@ -2015,9 +2015,9 @@ msgid ""
 "<_:programlisting-1/>"
 msgstr ""
 "Variablerna <varname>Ans</varname> och <varname>ans</varname> kan användas "
-"för att få resultatet av det senaste uttrycket. Om du till exempel utfört "
-"någon beräkning kan du göra följande för att lägga till 389 till resultatet:"
-" <_:programlisting-1/>"
+"för att hämta resultatet av det senaste uttrycket. Om du till exempel har "
+"gjort en beräkning och vill lägga till 389 till resultatet kan du skriva: "
+"<_:programlisting-1/>"
 
 #. (itstool) path: sect1/title
 #: C/genius.xml:1024
@@ -2051,11 +2051,10 @@ msgid ""
 " function to its arguments. The number of arguments to the function is, of "
 "course, different for each function."
 msgstr ""
-"Syntax: <_:programlisting-1/> Exempel: <_:programlisting-2/> För att "
-"evaluera en funktion, mata in funktionens namn följt av funktionens argument"
-" (om sådana finns) i parenteser. Detta kommer returnera resultatet av att "
-"tillämpa funktionen på dess argument. Antalet argument för funktionen "
-"skiljer sig förstås åt för varje funktion."
+"Syntax: <_:programlisting-1/> Exempel: <_:programlisting-2/> Om du vill "
+"anropa en funktion skriver du funktionsnamnet och därefter eventuella "
+"argument inom parentes. Då returneras resultatet av funktionsanropet. "
+"Antalet argument varierar förstås mellan olika funktioner."
 
 #. (itstool) path: sect1/para
 #: C/genius.xml:1039
@@ -2099,9 +2098,9 @@ msgid ""
 "<function>dosomething</function>, <function>DOSOMETHING</function> and "
 "<function>DoSomething</function> are all different functions."
 msgstr ""
-"Namnen på funktioner är skiftlägeskänsliga. Detta betyder att funktionerna "
-"med namnen <function>arbeta</function>, <function>ARBETA</function> och "
-"<function>Arbeta</function> alla är olika funktioner."
+"Funktionsnamn är skiftlägeskänsliga. Det innebär att "
+"<function>görnågot</function>, <function>GÖRNÅGOT</function> och "
+"<function>GörNågot</function> är tre olika funktioner."
 
 #. (itstool) path: sect2/title
 #: C/genius.xml:1059
@@ -2125,9 +2124,9 @@ msgid ""
 "character, and signifies an anonymous function. By setting it to a variable "
 "name you effectively define a function."
 msgstr ""
-"Syntax: <_:programlisting-1/> <literal>`</literal> är tecknet grav accent "
-"och betecknar en anonym funktion. Genom att sätta den till ett variabelnamn "
-"definierar du praktiskt sett en funktion."
+"Syntax: <_:programlisting-1/> Tecknet <literal>`</literal> är ett "
+"bakåtcitattecken och markerar en anonym funktion. Genom att tilldela den ett"
+" variabelnamn definierar du i praktiken en funktion."
 
 #. (itstool) path: para/programlisting
 #: C/genius.xml:1071
@@ -2145,11 +2144,10 @@ msgid ""
 " <_:programlisting-1/> then <userinput>addup(1,4,9)</userinput> yields 14"
 msgstr ""
 "En funktion tar noll eller fler kommaseparerade argument och returnerar "
-"resultatet av funktionskroppen. Att definiera dina egna funktioner är främst"
-" en bekvämlighetsfråga; en möjlig användning är att ha uppsättningar av "
-"funktioner definierade i GEL-filer som Genius kan läsa in för att göra dem "
-"tillgängliga. Exempel: <_:programlisting-1/> och sedan "
-"<userinput>addup(1,4,9)</userinput> ger 14"
+"resultatet av funktionskroppen. Det är främst praktiskt att definiera egna "
+"funktioner. Du kan till exempel samla funktioner i GEL-filer som Genius kan "
+"läsa in så att de blir tillgängliga. Exempel: <_:programlisting-1/> Då ger "
+"<userinput>addup(1,4,9)</userinput> resultatet 14"
 
 #. (itstool) path: sect2/title
 #: C/genius.xml:1078
@@ -2174,20 +2172,18 @@ msgid ""
 "<computeroutput>[2,3]</computeroutput>, while <userinput>f(1)</userinput> "
 "yields a <constant>null</constant>."
 msgstr ""
-"Om du inkluderar <literal>...</literal> efter det sista argumentnamnet i "
-"funktionsdeklarationen kommer Genius att tillåta ett godtyckligt antal "
-"argument att skickas i stället för det argumentet. Om inga skickades så "
-"kommer det argumentet att ställas in till <constant>null</constant>. I andra"
-" fall kommer det vara en horisontell vektor som innehåller alla argumenten. "
-"Till exempel: <_:programlisting-1/> Då kommer "
-"<userinput>f(1,2,3)</userinput> att ge "
+"Om du skriver <literal>...</literal> efter det sista argumentnamnet i "
+"funktionsdeklarationen kan Genius ta emot valfritt antal argument där. Om "
+"inga argument skickas får det argumentet värdet <constant>null</constant>. "
+"Annars blir det en horisontell vektor som innehåller argumenten. Till "
+"exempel: <_:programlisting-1/> Då ger <userinput>f(1,2,3)</userinput> "
 "<computeroutput>[2,3]</computeroutput>, medan <userinput>f(1)</userinput> "
-"ger ett <constant>null</constant>."
+"ger <constant>null</constant>."
 
 #. (itstool) path: sect2/title
 #: C/genius.xml:1089
 msgid "Passing Functions to Functions"
-msgstr "Skicka funktioner till funktioner"
+msgstr "Skicka funktioner som argument"
 
 #. (itstool) path: sect2/para
 #: C/genius.xml:1091
@@ -2196,9 +2192,8 @@ msgid ""
 "function. This can be done using either ‘function nodes’ or anonymous "
 "functions."
 msgstr ""
-"I Genius är det möjligt att skicka en funktion som ett argument till en "
-"annan funktion. Detta kan antingen göras med ”funktionsnoder” eller anonyma "
-"funktioner."
+"I Genius kan du skicka en funktion som argument till en annan funktion, "
+"antingen som en ”funktionsnod” eller som en anonym funktion."
 
 #. (itstool) path: para/programlisting
 #: C/genius.xml:1098
@@ -2220,10 +2215,9 @@ msgid ""
 "function node can then be passed to another function. Example: "
 "<_:programlisting-1/>"
 msgstr ""
-"Om du inte matar in parenteserna efter ett funktionsnamn så kommer "
-"funktionen i stället för att evalueras returneras som en ”funktionsnod”. "
-"Funktionsnoden kan sedan skickas till en annan funktion. Exempel: "
-"<_:programlisting-1/>"
+"Om du utelämnar parenteserna efter ett funktionsnamn anropas inte "
+"funktionen. I stället returneras den som en ”funktionsnod”, som du sedan kan"
+" skicka vidare till en annan funktion. Exempel: <_:programlisting-1/>"
 
 #. (itstool) path: para/programlisting
 #: C/genius.xml:1107
@@ -2253,11 +2247,10 @@ msgid ""
 "to pass a function without giving it a name. Syntax: <_:programlisting-1/> "
 "Example: <_:programlisting-2/> This will return 5."
 msgstr ""
-"För att skicka funktioner som inte är definierade kan du använda en anonym "
-"funktion (se <xref linkend=\"genius-gel-functions-defining\"/>). Det vill "
-"säga att du vill skicka en funktion utan att ge den ett namn. Syntax: "
-"<_:programlisting-1/> Exempel: <_:programlisting-2/> Detta kommer returnera "
-"5."
+"Om du vill skicka en funktion utan att först definiera den kan du använda en"
+" anonym funktion (se <xref linkend=\"genius-gel-functions-defining\"/>). Du "
+"skickar då funktionen utan att ge den ett namn. Syntax: "
+"<_:programlisting-1/> Exempel: <_:programlisting-2/> Då returneras 5."
 
 #. (itstool) path: sect2/title
 #: C/genius.xml:1120

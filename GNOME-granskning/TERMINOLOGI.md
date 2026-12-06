@@ -1501,6 +1501,9 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | working area | arbetsyta | Huvudområdet där användaren arbetar med program och uttryck. |
 | Run dialog | dialogrutan Kör | Dialogrutan för att starta ett kommando. |
 | `load` command | `load` | Kommandonamn i Genius/GEL; översätt inte identifieraren. |
+| backquote / backtick (GEL syntax) | bakåtcitattecken | Tecknet U+0060 i GEL-syntax; skilj det från grav accent som diakritiskt tecken. |
+| function node | funktionsnod | GEL-nod som representerar en funktion när den skickas som argument. |
+| evaluate a function | anropa en funktion | I GEL-handboken avser detta att anropa funktionens namn med argument, inte numerisk utvärdering. |
 | Office (Applications menu category) | Kontor | GNOME-kategorin för kontorsprogram. |
 | line plot | linjegraf | Graf för en funktion med en variabel; Genius hjälp skiljer den från grafer över ytor i tre dimensioner. |
 | surface plot | graf över yta | Genius hjälp använder detta om tredimensionella grafer över ytor. |

@@ -2130,7 +2130,7 @@
  
  #. (itstool) path: sect2/title
  #: C/genius.xml:1014
-@@ -1994,13 +2011,13 @@
+@@ -1994,12 +2011,12 @@
  msgid ""
  "The <varname>Ans</varname> and <varname>ans</varname> variables can be used "
  "to get the result of the last expression. For example, if you had performed "
@@ -2140,15 +2140,14 @@
 +"<_:programlisting-1/>"
  msgstr ""
  "Variablerna <varname>Ans</varname> och <varname>ans</varname> kan användas "
- "för att få resultatet av det senaste uttrycket. Om du till exempel utfört "
+-"för att få resultatet av det senaste uttrycket. Om du till exempel utfört "
 -"någon beräkning kan du göra följande för att lägga till 389 till resultatet: "
--"<_:programlisting-1/>"
-+"någon beräkning kan du göra följande för att lägga till 389 till resultatet:"
-+" <_:programlisting-1/>"
++"för att hämta resultatet av det senaste uttrycket. Om du till exempel har "
++"gjort en beräkning och vill lägga till 389 till resultatet kan du skriva: "
+ "<_:programlisting-1/>"
  
  #. (itstool) path: sect1/title
- #: C/genius.xml:1024
-@@ -2029,14 +2046,14 @@
+@@ -2029,16 +2046,15 @@
  #: C/genius.xml:1026
  msgid ""
  "Syntax: <_:programlisting-1/> Example: <_:programlisting-2/> To evaluate a "
@@ -2160,15 +2159,19 @@
 +" function to its arguments. The number of arguments to the function is, of "
  "course, different for each function."
  msgstr ""
- "Syntax: <_:programlisting-1/> Exempel: <_:programlisting-2/> För att "
+-"Syntax: <_:programlisting-1/> Exempel: <_:programlisting-2/> För att "
 -"evaluera en funktion, mata in funktionens namn följt av funktionens argument "
 -"(om sådana finns) i parenteser. Detta kommer returnera resultatet av att "
-+"evaluera en funktion, mata in funktionens namn följt av funktionens argument"
-+" (om sådana finns) i parenteser. Detta kommer returnera resultatet av att "
- "tillämpa funktionen på dess argument. Antalet argument för funktionen "
- "skiljer sig förstås åt för varje funktion."
+-"tillämpa funktionen på dess argument. Antalet argument för funktionen "
+-"skiljer sig förstås åt för varje funktion."
++"Syntax: <_:programlisting-1/> Exempel: <_:programlisting-2/> Om du vill "
++"anropa en funktion skriver du funktionsnamnet och därefter eventuella "
++"argument inom parentes. Då returneras resultatet av funktionsanropet. "
++"Antalet argument varierar förstås mellan olika funktioner."
  
-@@ -2054,17 +2071,17 @@
+ #. (itstool) path: sect1/para
+ #: C/genius.xml:1039
+@@ -2054,17 +2070,17 @@
  "Det finns många inbyggda funktioner, som <link linkend=\"gel-function-"
  "sin\"><function>sin</function></link>, <link linkend=\"gel-function-"
  "cos\"><function>cos</function></link> och <link linkend=\"gel-function-"
@@ -2192,7 +2195,33 @@
  msgstr ""
  "Du kan använda tabbkomplettering för att få Genius att komplettera "
  "funktionsnamn åt dig. Skriv in de första bokstäverna i namnet och tryck "
-@@ -2123,13 +2140,13 @@
+@@ -2082,9 +2098,9 @@
+ "<function>dosomething</function>, <function>DOSOMETHING</function> and "
+ "<function>DoSomething</function> are all different functions."
+ msgstr ""
+-"Namnen på funktioner är skiftlägeskänsliga. Detta betyder att funktionerna "
+-"med namnen <function>arbeta</function>, <function>ARBETA</function> och "
+-"<function>Arbeta</function> alla är olika funktioner."
++"Funktionsnamn är skiftlägeskänsliga. Det innebär att "
++"<function>görnågot</function>, <function>GÖRNÅGOT</function> och "
++"<function>GörNågot</function> är tre olika funktioner."
+ 
+ #. (itstool) path: sect2/title
+ #: C/genius.xml:1059
+@@ -2108,9 +2124,9 @@
+ "character, and signifies an anonymous function. By setting it to a variable "
+ "name you effectively define a function."
+ msgstr ""
+-"Syntax: <_:programlisting-1/> <literal>`</literal> är tecknet grav accent "
+-"och betecknar en anonym funktion. Genom att sätta den till ett variabelnamn "
+-"definierar du praktiskt sett en funktion."
++"Syntax: <_:programlisting-1/> Tecknet <literal>`</literal> är ett "
++"bakåtcitattecken och markerar en anonym funktion. Genom att tilldela den ett"
++" variabelnamn definierar du i praktiken en funktion."
+ 
+ #. (itstool) path: para/programlisting
+ #: C/genius.xml:1071
+@@ -2123,16 +2139,15 @@
  msgid ""
  "A function takes zero or more comma separated arguments, and returns the "
  "result of the function body. Defining your own functions is primarily a "
@@ -2206,30 +2235,87 @@
  "En funktion tar noll eller fler kommaseparerade argument och returnerar "
 -"resultatet av funktionskroppen. Att definiera dina egna funktioner är främst "
 -"en bekvämlighetsfråga; en möjlig användning är att ha uppsättningar av "
-+"resultatet av funktionskroppen. Att definiera dina egna funktioner är främst"
-+" en bekvämlighetsfråga; en möjlig användning är att ha uppsättningar av "
- "funktioner definierade i GEL-filer som Genius kan läsa in för att göra dem "
- "tillgängliga. Exempel: <_:programlisting-1/> och sedan "
- "<userinput>addup(1,4,9)</userinput> ger 14"
-@@ -2160,11 +2177,12 @@
- "Om du inkluderar <literal>...</literal> efter det sista argumentnamnet i "
- "funktionsdeklarationen kommer Genius att tillåta ett godtyckligt antal "
- "argument att skickas i stället för det argumentet. Om inga skickades så "
+-"funktioner definierade i GEL-filer som Genius kan läsa in för att göra dem "
+-"tillgängliga. Exempel: <_:programlisting-1/> och sedan "
+-"<userinput>addup(1,4,9)</userinput> ger 14"
++"resultatet av funktionskroppen. Det är främst praktiskt att definiera egna "
++"funktioner. Du kan till exempel samla funktioner i GEL-filer som Genius kan "
++"läsa in så att de blir tillgängliga. Exempel: <_:programlisting-1/> Då ger "
++"<userinput>addup(1,4,9)</userinput> resultatet 14"
+ 
+ #. (itstool) path: sect2/title
+ #: C/genius.xml:1078
+@@ -2157,19 +2172,18 @@
+ "<computeroutput>[2,3]</computeroutput>, while <userinput>f(1)</userinput> "
+ "yields a <constant>null</constant>."
+ msgstr ""
+-"Om du inkluderar <literal>...</literal> efter det sista argumentnamnet i "
+-"funktionsdeklarationen kommer Genius att tillåta ett godtyckligt antal "
+-"argument att skickas i stället för det argumentet. Om inga skickades så "
 -"kommer det argumentet att ställas in till <constant>null</constant>. I andra "
 -"fall kommer det vara en horisontell vektor som innehåller alla argumenten. "
 -"Till exempel: <_:programlisting-1/> Då kommer <userinput>f(1,2,3)</"
 -"userinput> att ge <computeroutput>[2,3]</computeroutput>, medan "
 -"<userinput>f(1)</userinput> ger ett <constant>null</constant>."
-+"kommer det argumentet att ställas in till <constant>null</constant>. I andra"
-+" fall kommer det vara en horisontell vektor som innehåller alla argumenten. "
-+"Till exempel: <_:programlisting-1/> Då kommer "
-+"<userinput>f(1,2,3)</userinput> att ge "
++"Om du skriver <literal>...</literal> efter det sista argumentnamnet i "
++"funktionsdeklarationen kan Genius ta emot valfritt antal argument där. Om "
++"inga argument skickas får det argumentet värdet <constant>null</constant>. "
++"Annars blir det en horisontell vektor som innehåller argumenten. Till "
++"exempel: <_:programlisting-1/> Då ger <userinput>f(1,2,3)</userinput> "
 +"<computeroutput>[2,3]</computeroutput>, medan <userinput>f(1)</userinput> "
-+"ger ett <constant>null</constant>."
++"ger <constant>null</constant>."
  
  #. (itstool) path: sect2/title
  #: C/genius.xml:1089
-@@ -2274,29 +2292,30 @@
+ msgid "Passing Functions to Functions"
+-msgstr "Skicka funktioner till funktioner"
++msgstr "Skicka funktioner som argument"
+ 
+ #. (itstool) path: sect2/para
+ #: C/genius.xml:1091
+@@ -2178,9 +2192,8 @@
+ "function. This can be done using either ‘function nodes’ or anonymous "
+ "functions."
+ msgstr ""
+-"I Genius är det möjligt att skicka en funktion som ett argument till en "
+-"annan funktion. Detta kan antingen göras med ”funktionsnoder” eller anonyma "
+-"funktioner."
++"I Genius kan du skicka en funktion som argument till en annan funktion, "
++"antingen som en ”funktionsnod” eller som en anonym funktion."
+ 
+ #. (itstool) path: para/programlisting
+ #: C/genius.xml:1098
+@@ -2202,10 +2215,9 @@
+ "function node can then be passed to another function. Example: "
+ "<_:programlisting-1/>"
+ msgstr ""
+-"Om du inte matar in parenteserna efter ett funktionsnamn så kommer "
+-"funktionen i stället för att evalueras returneras som en ”funktionsnod”. "
+-"Funktionsnoden kan sedan skickas till en annan funktion. Exempel: "
+-"<_:programlisting-1/>"
++"Om du utelämnar parenteserna efter ett funktionsnamn anropas inte "
++"funktionen. I stället returneras den som en ”funktionsnod”, som du sedan kan"
++" skicka vidare till en annan funktion. Exempel: <_:programlisting-1/>"
+ 
+ #. (itstool) path: para/programlisting
+ #: C/genius.xml:1107
+@@ -2235,11 +2247,10 @@
+ "to pass a function without giving it a name. Syntax: <_:programlisting-1/> "
+ "Example: <_:programlisting-2/> This will return 5."
+ msgstr ""
+-"För att skicka funktioner som inte är definierade kan du använda en anonym "
+-"funktion (se <xref linkend=\"genius-gel-functions-defining\"/>). Det vill "
+-"säga att du vill skicka en funktion utan att ge den ett namn. Syntax: "
+-"<_:programlisting-1/> Exempel: <_:programlisting-2/> Detta kommer returnera "
+-"5."
++"Om du vill skicka en funktion utan att först definiera den kan du använda en"
++" anonym funktion (se <xref linkend=\"genius-gel-functions-defining\"/>). Du "
++"skickar då funktionen utan att ge den ett namn. Syntax: "
++"<_:programlisting-1/> Exempel: <_:programlisting-2/> Då returneras 5."
+ 
+ #. (itstool) path: sect2/title
+ #: C/genius.xml:1120
+@@ -2274,29 +2285,30 @@
  #: C/genius.xml:1121
  msgid ""
  "Some functions allow arithmetic operations, and some single argument "
@@ -2278,7 +2364,7 @@
  
  #. (itstool) path: warning/para
  #: C/genius.xml:1140
-@@ -2304,8 +2323,8 @@
+@@ -2304,8 +2316,8 @@
  "Not all functions can be used in this way. For example, when you use a "
  "binary operation the functions must take the same number of arguments."
  msgstr ""
@@ -2289,7 +2375,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:1150
-@@ -2321,8 +2340,8 @@
+@@ -2321,8 +2333,8 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:1151
  msgid ""
@@ -2300,7 +2386,7 @@
  "separator operator. That is, if you want to type more than one expression "
  "you have to use the <literal>;</literal> operator in between the "
  "expressions. This is a way in which both expressions are evaluated and the "
-@@ -2343,12 +2362,12 @@
+@@ -2343,12 +2355,12 @@
  msgid ""
  "This will require some parenthesizing to make it unambiguous sometimes, "
  "especially if the <literal>;</literal> is not the top most primitive. This "
@@ -2319,7 +2405,7 @@
  "<userinput>;null</userinput>. This is useful in case you do not want to "
  "return a value from a loop, or if you handle the return differently."
  msgstr ""
-@@ -2357,11 +2376,12 @@
+@@ -2357,11 +2369,12 @@
  "skiljer sig något från andra programmeringsspråk där <literal>;</literal> "
  "terminerar satser, medan den i GEL faktiskt är en binär operator. Om du är "
  "bekant med pascal faller detta sig naturligt. Genius kan dock låta dig "
@@ -2337,7 +2423,7 @@
  
  #. (itstool) path: sect1/para
  #: C/genius.xml:1175
-@@ -2375,10 +2395,10 @@
+@@ -2375,10 +2388,10 @@
  msgstr ""
  "Om du skriver uttryck i ett program måste du inte lägga till ett semikolon. "
  "I detta fall kommer genius helt enkelt att skriva ut returvärdet närhelst "
@@ -2352,7 +2438,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:1185
-@@ -2422,8 +2442,8 @@
+@@ -2422,8 +2435,8 @@
  msgid ""
  "Genius implements modular arithmetic. To use it you just add \"mod "
  "&lt;integer&gt;\" after the expression. Example: <userinput>2^(5!) * 3^(6!) "
@@ -2363,7 +2449,7 @@
  "operator, which simply gives the remainder, but that may be time consuming "
  "if not impossible when working with larger numbers. For example, "
  "<userinput>10^(10^10) % 6</userinput> will simply not work (the exponent "
-@@ -2434,14 +2454,14 @@
+@@ -2434,14 +2447,14 @@
  msgstr ""
  "Genius implementerar modulär aritmetik. För att använda det lägger du bara "
  "till ”mod &lt;heltal&gt;” efter uttrycket. Exempel: <userinput>2^(5!) * "
@@ -2382,7 +2468,7 @@
  "division med 6, medan det andra uttrycket evaluerar allting modulo 6 till "
  "att börja med."
  
-@@ -2474,8 +2494,8 @@
+@@ -2474,8 +2487,8 @@
  "rational numbers (as long as the desired inverse exists, of course). "
  "Examples: <_:programlisting-1/> Modular evaluation also works with matrices "
  "including taking inverses, powers, and dividing. Example: "
@@ -2393,7 +2479,7 @@
  msgstr ""
  "Inverserna av tal modulo något heltal beräknas genom att skriva dem som "
  "rationella tal (givetvis måste den önskade inversen existera). Exempel: "
-@@ -2503,19 +2523,20 @@
+@@ -2503,19 +2516,20 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:1228
  msgid ""
@@ -2427,7 +2513,7 @@
  
  #. (itstool) path: sect1/para
  #: C/genius.xml:1243
-@@ -2531,12 +2552,13 @@
+@@ -2531,12 +2545,13 @@
  msgstr ""
  "Kedja inte samman modulo-operatorer, placera det helt enkelt i slutet på "
  "beräkningen, alla beräkningar i uttrycket till vänster kommer utföras i "
@@ -2447,7 +2533,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:1256
-@@ -2562,11 +2584,12 @@
+@@ -2562,11 +2577,12 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1268
  msgid ""
@@ -2464,7 +2550,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1280
-@@ -2576,17 +2599,17 @@
+@@ -2576,17 +2592,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1282
  msgid ""
@@ -2493,7 +2579,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1294
-@@ -2596,15 +2619,17 @@
+@@ -2596,15 +2612,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1296
  msgid ""
@@ -2520,7 +2606,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1307
-@@ -2625,11 +2650,13 @@
+@@ -2625,11 +2643,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1316
  msgid ""
@@ -2538,7 +2624,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1325
-@@ -2642,8 +2669,8 @@
+@@ -2642,8 +2662,8 @@
  "Exponentiation, raises <varname>a</varname> to the <varname>b</varname>th "
  "power."
  msgstr ""
@@ -2549,7 +2635,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1335
-@@ -2654,20 +2681,21 @@
+@@ -2654,20 +2674,21 @@
  #: C/genius.xml:1337
  msgid ""
  "Element by element exponentiation. Raise each element of a matrix "
@@ -2585,7 +2671,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1352
-@@ -2679,12 +2707,12 @@
+@@ -2679,12 +2700,12 @@
  msgid ""
  "Addition. Adds two numbers, matrices, functions or strings. If you add a "
  "string to anything the result will just be a string. If one is a square "
@@ -2603,7 +2689,7 @@
  "identitetsmatrisen."
  
  #. (itstool) path: varlistentry/term
-@@ -2715,8 +2743,8 @@
+@@ -2715,8 +2736,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1387
  msgid ""
@@ -2614,7 +2700,7 @@
  msgstr ""
  "Elementvis multiplikation om <varname>a</varname> och <varname>b</varname> "
  "är matriser."
-@@ -2745,8 +2773,8 @@
+@@ -2745,8 +2766,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1410
  msgid ""
@@ -2625,7 +2711,7 @@
  msgstr ""
  "Elementvis division. Samma som <userinput>a/b</userinput> för tal, men "
  "opererar elementvis på matriser."
-@@ -2760,8 +2788,8 @@
+@@ -2760,8 +2781,8 @@
  #: C/genius.xml:1421
  msgid "Back division. That is this is the same as <userinput>b/a</userinput>."
  msgstr ""
@@ -2636,7 +2722,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1429
-@@ -2816,9 +2844,9 @@
+@@ -2816,9 +2837,9 @@
  "modular-evaluation\"/>. Some functions and operators behave differently "
  "modulo an integer."
  msgstr ""
@@ -2649,7 +2735,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1477
-@@ -2840,11 +2868,11 @@
+@@ -2840,11 +2861,11 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1490
  msgid ""
@@ -2665,7 +2751,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1499
-@@ -2854,13 +2882,13 @@
+@@ -2854,13 +2875,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1501
  msgid ""
@@ -2686,7 +2772,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1511
-@@ -2870,13 +2898,13 @@
+@@ -2870,13 +2891,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1513
  msgid ""
@@ -2706,7 +2792,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1523
-@@ -2911,8 +2939,8 @@
+@@ -2911,8 +2932,8 @@
  "Mindre än eller lika med-operator, returnerar <constant>true</constant> om "
  "<varname>a</varname> är mindre eller lika med <varname>b</varname>, "
  "returnerar annars <constant>false</constant>. Dessa kan kombineras som i "
@@ -2717,7 +2803,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1550
-@@ -2931,8 +2959,8 @@
+@@ -2931,8 +2952,8 @@
  "Större än eller lika med-operator, returnerar <constant>true</constant> om "
  "<varname>a</varname> är större eller lika med <varname>b</varname>, "
  "returnerar annars <constant>false</constant>. Dessa kan kombineras som i "
@@ -2728,7 +2814,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1564
-@@ -2942,13 +2970,14 @@
+@@ -2942,13 +2963,14 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1566
  msgid ""
@@ -2749,7 +2835,7 @@
  "<constant>false</constant>. Dessa kan kombineras som i <userinput>a &lt; b "
  "&lt; c</userinput> (kan också kombineras med mindre än eller lika med-"
  "operatorn)."
-@@ -2961,13 +2990,14 @@
+@@ -2961,13 +2983,14 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1581
  msgid ""
@@ -2770,7 +2856,7 @@
  "<constant>false</constant>. Dessa kan kombineras som i <userinput>a &gt; b "
  "&gt; c</userinput> (kan också kombineras med större än eller lika med-"
  "operatorn)."
-@@ -2980,15 +3010,15 @@
+@@ -2980,15 +3003,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1596
  msgid ""
@@ -2795,7 +2881,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1608
-@@ -2998,13 +3028,13 @@
+@@ -2998,13 +3021,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1610
  msgid ""
@@ -2816,7 +2902,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1621
-@@ -3014,9 +3044,9 @@
+@@ -3014,9 +3037,9 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1623
  msgid ""
@@ -2829,7 +2915,7 @@
  msgstr ""
  "Logiskt eller. Returnerar true om antingen <varname>a</varname> eller "
  "<varname>b</varname> är true, returnerar annars false. Om tal gives "
-@@ -3034,9 +3064,9 @@
+@@ -3034,9 +3057,9 @@
  "<varname>b</varname> is true, else returns false. If given numbers, nonzero "
  "numbers are treated as true."
  msgstr ""
@@ -2842,7 +2928,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1649
-@@ -3101,12 +3131,12 @@
+@@ -3101,12 +3124,12 @@
  msgid ""
  "Matrix conjugate transpose. That is, rows and columns get swapped and we "
  "take complex conjugate of all entries. That is if the i,j element of "
@@ -2859,7 +2945,7 @@
  "<userinput>a'</userinput> då x-iy."
  
  #. (itstool) path: varlistentry/term
-@@ -3118,8 +3148,8 @@
+@@ -3118,8 +3141,8 @@
  #: C/genius.xml:1704
  msgid ""
  "Matrix transpose, does not conjugate the entries. That is, the i,j element "
@@ -2870,7 +2956,7 @@
  msgstr ""
  "Matristransponat, konjugerar inte posterna. Det vill säga i,j-elementet av "
  "<varname>a</varname> blir j,i-elementet av <userinput>a.'</userinput>."
-@@ -3132,13 +3162,14 @@
+@@ -3132,13 +3155,14 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1715
  msgid ""
@@ -2889,7 +2975,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1726
-@@ -3190,8 +3221,8 @@
+@@ -3190,8 +3214,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1769
  msgid ""
@@ -2900,7 +2986,7 @@
  msgstr ""
  "Hämta ett element från en matris behandlad som en vektor. Detta kommer "
  "traversera matrisen radvis."
-@@ -3214,9 +3245,9 @@
+@@ -3214,9 +3238,9 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1780
  msgid ""
@@ -2913,7 +2999,7 @@
  "<_:programlisting-1/> as <userinput>2:4</userinput> will return a vector "
  "<userinput>[2,3,4]</userinput>."
  msgstr ""
-@@ -3259,35 +3290,36 @@
+@@ -3259,35 +3283,36 @@
  "When the numbers involved are floating point numbers, for example "
  "<userinput>1.0:0.4:3.0</userinput>, the output is what is expected even "
  "though adding 0.4 to 1.0 five times is actually just slightly more than 3.0 "
@@ -2974,7 +3060,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1828
-@@ -3307,15 +3339,15 @@
+@@ -3307,15 +3332,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1830
  msgid ""
@@ -2999,7 +3085,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1842
-@@ -3328,8 +3360,8 @@
+@@ -3328,8 +3353,8 @@
  "Quote an identifier so that it doesn't get evaluated. Or quote a matrix so "
  "that it doesn't get expanded."
  msgstr ""
@@ -3010,7 +3096,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:1852
-@@ -3355,8 +3387,8 @@
+@@ -3355,8 +3380,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:1867
  msgid ""
@@ -3021,7 +3107,7 @@
  "<userinput>a=a+1</userinput>, but it is somewhat faster. It returns "
  "<constant>null</constant>. Available from version 1.0.13."
  msgstr ""
-@@ -3386,14 +3418,14 @@
+@@ -3386,14 +3411,14 @@
  #. (itstool) path: note/para
  #: C/genius.xml:1894
  msgid ""
@@ -3043,7 +3129,7 @@
  "a@(,1:2) dig de två första kolumnerna i en matris. Du kan också tilldela "
  "till @()-operatorn, så länge som högervärdet är en matris som matchar "
  "regionens storlek, eller om det är någon annan sorts värde."
-@@ -3402,9 +3434,10 @@
+@@ -3402,9 +3427,10 @@
  #: C/genius.xml:1900
  msgid ""
  "The comparison operators (except for the &lt;=&gt; operator, which behaves "
@@ -3057,7 +3143,7 @@
  msgstr ""
  "Jämförelseoperatorerna (förutom &lt;=&gt;-operatorn, vilken beter sig "
  "normalt) är inte strikt binära operatorer, de kan i själva verket grupperas "
-@@ -3425,8 +3458,8 @@
+@@ -3425,8 +3451,8 @@
  "Observera att den unära minusoperatorn binder mindre nära än exponenten, så "
  "<userinput>-1^k</userinput> är egentligen <userinput>-(1)^k</userinput>. Om "
  "du vill ha <userinput>(-1)^k</userinput> behöver du parenteserna. Äldre "
@@ -3068,7 +3154,7 @@
  "parenteser."
  
  #. (itstool) path: chapter/title
-@@ -3442,14 +3475,15 @@
+@@ -3442,14 +3468,15 @@
  #. (itstool) path: para/programlisting
  #: C/genius.xml:1926
  #, no-wrap
@@ -3087,7 +3173,7 @@
  "<literal>NULL</literal> is returned."
  msgstr ""
  "Syntax: <_:programlisting-1/> Om <literal>else</literal> utesluts och "
-@@ -3490,8 +3524,8 @@
+@@ -3490,8 +3517,8 @@
  "<literal>if</literal>, so <_:programlisting-2/> will be interpreted as: "
  "<_:programlisting-3/>"
  msgstr ""
@@ -3098,7 +3184,7 @@
  "<literal>if</literal>, så <_:programlisting-2/> kommer tolkas som: "
  "<_:programlisting-3/>"
  
-@@ -3522,19 +3556,19 @@
+@@ -3522,19 +3549,19 @@
  #. (itstool) path: sect2/para
  #: C/genius.xml:1951
  msgid ""
@@ -3126,7 +3212,7 @@
  
  #. (itstool) path: sect2/title
  #: C/genius.xml:1964
-@@ -3562,31 +3596,31 @@
+@@ -3562,31 +3589,31 @@
  msgid ""
  "Syntax: <_:programlisting-1/> Loop with identifier being set to all values "
  "from <literal>&lt;from&gt;</literal> to <literal>&lt;to&gt;</literal>, "
@@ -3178,7 +3264,7 @@
  
  #. (itstool) path: para/programlisting
  #: C/genius.xml:1979
-@@ -3616,13 +3650,13 @@
+@@ -3616,13 +3643,13 @@
  "on older versions."
  msgstr ""
  "Då ett av värdena är ett flyttal görs den sista kontrollen till inom 2^-20 "
@@ -3199,7 +3285,7 @@
  "<_:programlisting-2/> Denna kontroll görs bara från version 1.0.16 och "
  "framåt, så exekvering av din kod kan skilja sig åt i äldre versioner."
  
-@@ -3661,8 +3695,8 @@
+@@ -3661,8 +3688,8 @@
  "print out [1,2] and then [3,4]."
  msgstr ""
  "Syntax: <_:programlisting-1/> För varje element i matrisen, från rad till "
@@ -3210,7 +3296,7 @@
  "ordning kan du göra: <_:programlisting-2/> Om du vill gå genom raderna och "
  "kolumnerna i en matris kan du använda funktionerna RowsOf och ColumnsOf som "
  "returnerar en vektor av raderna eller kolumnerna i matrisen. Så "
-@@ -3692,16 +3726,16 @@
+@@ -3692,16 +3719,16 @@
  #. (itstool) path: sect2/para
  #: C/genius.xml:2012
  msgid ""
@@ -3234,7 +3320,7 @@
  "aktuella slingan. <_:programlisting-1/>"
  
  #. (itstool) path: sect1/title
-@@ -3739,18 +3773,18 @@
+@@ -3739,18 +3766,18 @@
  "Syntax: <_:programlisting-1/> Om du ersätter <literal>for</literal> med "
  "<literal>sum</literal> eller <literal>prod</literal> kommer du att få en "
  "summa eller en produkt i stället för en <literal>for</literal>-slinga. I "
@@ -3260,7 +3346,7 @@
  "<literal>prod</literal> att returnera 1 som är standardkonventionen."
  
  #. (itstool) path: sect1/para
-@@ -3772,23 +3806,25 @@
+@@ -3772,23 +3799,25 @@
  msgid ""
  "The following standard comparison operators are supported in GEL and have "
  "the obvious meaning: <literal>==</literal>, <literal>&gt;=</literal>, "
@@ -3300,7 +3386,7 @@
  
  #. (itstool) path: para/programlisting
  #: C/genius.xml:2067
-@@ -3804,11 +3840,11 @@
+@@ -3804,11 +3833,11 @@
  #: C/genius.xml:2063
  msgid ""
  "Normally <literal>=</literal> is translated to <literal>==</literal> if it "
@@ -3317,7 +3403,7 @@
  msgstr ""
  "Normalt översätts <literal>=</literal> till <literal>==</literal> om det "
  "förekommer någonstans där GEL förväntar sig ett villkor som i if-villkoret. "
-@@ -3826,9 +3862,9 @@
+@@ -3826,9 +3855,9 @@
  "(<literal>1&lt;x&lt;=y&lt;5</literal>) is a legal boolean expression and "
  "means just what it should, that is (1&lt;x and x≤y and y&lt;5)"
  msgstr ""
@@ -3330,7 +3416,7 @@
  "(<literal>1&lt;x&lt;=y&lt;5</literal>) ett giltigt booleskt uttryck och "
  "betyder precis vad det borde, det vill säga (1&lt;x och x≤y och y&lt;5)"
  
-@@ -3839,17 +3875,17 @@
+@@ -3839,17 +3868,17 @@
  "<literal>and</literal>, <literal>or</literal>, <literal>xor</literal>. The "
  "operators <literal>or</literal> and <literal>and</literal> are special "
  "beasts as they evaluate their arguments one by one, so the usual trick for "
@@ -3359,7 +3445,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:2096
-@@ -3859,16 +3895,18 @@
+@@ -3859,16 +3888,18 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2097
  msgid ""
@@ -3388,7 +3474,7 @@
  "parameters\">parametervariabler</link> som alltid är globala."
  
  #. (itstool) path: para/programlisting
-@@ -3891,21 +3929,21 @@
+@@ -3891,21 +3922,21 @@
  "function and from all functions that are called (all higher contexts). For "
  "example, suppose a function <function>f</function> defines a variable "
  "<varname>a</varname> and then calls function <function>g</function>. Then "
@@ -3418,7 +3504,7 @@
  "Funktionen <function>g</function> kan inte anropas på toppnivån (utanför "
  "<function>f</function> eftersom <varname>a</varname> inte kommer vara "
  "definierad). <_:programlisting-1/>"
-@@ -3933,17 +3971,17 @@
+@@ -3933,17 +3964,17 @@
  "call <function>g</function> outside of <function>f</function> then you will "
  "get a printout of 10. Note that setting <varname>a</varname> to 5 inside "
  "<function>f</function> does not change the value of <varname>a</varname> at "
@@ -3443,7 +3529,7 @@
  
  #. (itstool) path: sect1/para
  #: C/genius.xml:2143
-@@ -3983,10 +4021,10 @@
+@@ -3983,10 +4014,10 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2150
  msgid ""
@@ -3458,7 +3544,7 @@
  msgstr ""
  "Funktioner behandlas precis som variabler. Därmed kan du definiera om "
  "funktioner lokalt. Normalt (på toppnivån) kan du inte definiera om skyddade "
-@@ -4020,19 +4058,19 @@
+@@ -4020,19 +4051,19 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2165
  msgid ""
@@ -3489,7 +3575,7 @@
  "<_:programlisting-1/> Ibland är det dock nödvändigt att ställa in en global "
  "variabel inifrån en funktion. Då detta beteende behövs, använd funktionen "
  "<link linkend=\"gel-function-set\"><function>set</function></link>. Att "
-@@ -4044,8 +4082,8 @@
+@@ -4044,8 +4075,8 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2187
  msgid ""
@@ -3500,7 +3586,7 @@
  "this is required, must use passing by reference."
  msgstr ""
  "Funktionen <function>set</function> ställer alltid in toppnivåglobalen. Det "
-@@ -4055,9 +4093,9 @@
+@@ -4055,9 +4086,9 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2193
  msgid ""
@@ -3513,7 +3599,7 @@
  msgstr ""
  "Se även funktionerna <link linkend=\"gel-function-"
  "SetElement\"><function>SetElement</function></link> och <link linkend=\"gel-"
-@@ -4072,8 +4110,8 @@
+@@ -4072,8 +4103,8 @@
  "the context is lowered. A function or a variable is always visible from all "
  "higher numbered contexts. When a variable was defined in a lower numbered "
  "context, then setting this variable has the effect of creating a new local "
@@ -3524,7 +3610,7 @@
  msgstr ""
  "För att upprepa med mer tekniskt språk: Genius arbetar med olika numrerade "
  "kontexter. Toppnivån är kontext 0 (noll). Närhelst vi går in i en funktion "
-@@ -4089,8 +4127,8 @@
+@@ -4089,8 +4120,8 @@
  msgid ""
  "There are also true local variables that are not seen from anywhere but the "
  "current context. Also when returning functions by value it may reference "
@@ -3535,7 +3621,7 @@
  "Variables</link> and <link linkend=\"genius-gel-returning-"
  "functions\">Returning Functions</link>."
  msgstr ""
-@@ -4118,9 +4156,9 @@
+@@ -4118,9 +4149,9 @@
  "As we said before, there exist special variables called parameters that "
  "exist in all scopes. To declare a parameter called <varname>foo</varname> "
  "with the initial value 1, we write <_:programlisting-1/> From then on, "
@@ -3548,7 +3634,7 @@
  msgstr ""
  "Som vi sa tidigare finns det specialvariabler som kallas parametrar som "
  "finns i alla räckvidder. För att deklarera en parameter som kallas "
-@@ -4156,8 +4194,8 @@
+@@ -4156,8 +4187,8 @@
  msgid ""
  "Normally a function is one or several expressions separated by a semicolon, "
  "and the value of the last expression is returned. This is fine for simple "
@@ -3559,7 +3645,7 @@
  "function. In this case, you can use the <literal>return</literal> keyword. "
  "<literal>return</literal> takes one argument, which is the value to be "
  "returned."
-@@ -4166,8 +4204,8 @@
+@@ -4166,8 +4197,8 @@
  "semikolon, och värdet för det sista uttrycket returneras. Detta är bra för "
  "enkla funktioner, men ibland vill du inte att en funktion ska returnera det "
  "sista som beräknades. Du kan exempelvis vilja returnera från mitten av en "
@@ -3570,7 +3656,7 @@
  "returneras."
  
  #. (itstool) path: para/programlisting
-@@ -4202,17 +4240,17 @@
+@@ -4202,17 +4233,17 @@
  msgid ""
  "It may be necessary for some functions to return more than one value. This "
  "may be accomplished by returning a vector of values, but many times it is "
@@ -3596,7 +3682,7 @@
  
  #. (itstool) path: para/programlisting
  #: C/genius.xml:2285
-@@ -4232,22 +4270,24 @@
+@@ -4232,22 +4263,24 @@
  msgstr ""
  "Då du använder funktioner som returnerar värden genom referenser i "
  "argumentlistan, skicka bara variabelnamnet med ett et-tecken. Till exempel "
@@ -3629,7 +3715,7 @@
  
  #. (itstool) path: para/programlisting
  #: C/genius.xml:2297
-@@ -4302,40 +4342,41 @@
+@@ -4302,40 +4335,41 @@
  #: C/genius.xml:2308
  msgid ""
  "The first time a variable is referenced, it is created in the current "
@@ -3698,7 +3784,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:2338
-@@ -4350,17 +4391,17 @@
+@@ -4350,17 +4384,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:2346
  msgid ""
@@ -3722,7 +3808,7 @@
  msgstr ""
  "Dereferering av en identifierare. Detta kommer ställa in den variabel som "
  "<varname>a</varname> pekar på."
-@@ -4377,8 +4418,8 @@
+@@ -4377,8 +4411,8 @@
  "regular @() operator, and can be a single entry, or an entire region of the "
  "matrix."
  msgstr ""
@@ -3733,7 +3819,7 @@
  
  #. (itstool) path: sect1/para
  #: C/genius.xml:2339
-@@ -4408,9 +4449,9 @@
+@@ -4408,9 +4442,9 @@
  msgid ""
  "Examples: <_:programlisting-1/> Note that both <literal>:=</literal> and "
  "<literal>=</literal> can be used interchangeably. Except if the assignment "
@@ -3746,7 +3832,7 @@
  msgstr ""
  "Exempel: <_:programlisting-1/> Observera att både <literal>:=</literal> och "
  "<literal>=</literal> är direkt utbytbara med varandra förutom om "
-@@ -4493,8 +4534,8 @@
+@@ -4493,8 +4527,8 @@
  "gentemot då de används inom parenteser eller i funktioner. På toppnivån "
  "uppför sig retur just som om du tryckte retur på kommandoraden. Tänk därför "
  "på program som bara en följd av rader som matats in på kommandoraden. I "
@@ -3757,7 +3843,7 @@
  "avskiljare på toppnivån skrivs resultatet ut efter körning."
  
  #. (itstool) path: para/programlisting
-@@ -4542,12 +4583,12 @@
+@@ -4542,12 +4576,12 @@
  "function (a representation of the function, in this case "
  "<computeroutput>(`(x)=(x^2))</computeroutput>) and then the expected 9. To "
  "avoid this, enter a separator after the function definition. "
@@ -3774,7 +3860,7 @@
  "För att undvika detta, ange en avskiljare efter funktionsdefinitionen. "
  "<_:programlisting-2/> Om du behöver stoppa en avskiljare i din funktion "
  "måste den omges av parenteser. Till exempel: <_:programlisting-3/>"
-@@ -4572,8 +4613,8 @@
+@@ -4572,8 +4606,8 @@
  "The following code will produce an error when entered on the top level of a "
  "program, while it will work just fine in a function. <_:programlisting-1/>"
  msgstr ""
@@ -3785,7 +3871,7 @@
  
  #. (itstool) path: para/programlisting
  #: C/genius.xml:2468
-@@ -4594,23 +4635,23 @@
+@@ -4594,23 +4628,23 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2460
  msgid ""
@@ -3819,7 +3905,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:2478
-@@ -4663,8 +4704,8 @@
+@@ -4663,8 +4697,8 @@
  "alla identifierare refererade i funktionskroppen som gick utanför räckvidd "
  "föregångna med en privat ordbok av den returnerade funktionen. Funktionen "
  "kommer därmed se alla variabler som var inom räckvidd då den definierades. "
@@ -3830,7 +3916,7 @@
  "lägger till <varname>k</varname> till <varname>x</varname>. Du kan använda "
  "detta som följer. <_:programlisting-2/> och <userinput>g(5)</userinput> "
  "skulle returnera 10."
-@@ -4693,44 +4734,44 @@
+@@ -4693,44 +4727,44 @@
  "One thing to note is that the value of <varname>k</varname> that is used is "
  "the one that's in effect when the <function>f</function> returns. For "
  "example: <_:programlisting-1/> will return a function that adds 10 to its "
@@ -3900,7 +3986,7 @@
  "inte lägga <varname>k</varname> i den privata ordboken eftersom den var "
  "global (toppnivå) då <function>r</function> definierades."
  
-@@ -4761,8 +4802,8 @@
+@@ -4761,8 +4795,8 @@
  "brackets after the arguments with the list of variables to be copied "
  "separated by commas. If you do this, then variables are copied into the "
  "private dictionary at time of the function definition, and the private "
@@ -3911,7 +3997,7 @@
  "copy of <varname>k</varname> was created when the function was defined."
  msgstr ""
  "Ibland är det bättre att ha mer kontroll över hur variabler kopieras till "
-@@ -4800,9 +4841,9 @@
+@@ -4800,9 +4834,9 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2560
  msgid ""
@@ -3924,7 +4010,7 @@
  "dictionary is not needed or when you want the function to lookup all "
  "variables as it sees them when called. For example suppose you want the "
  "function returned from <function>f</function> to see the value of "
-@@ -4812,8 +4853,8 @@
+@@ -4812,8 +4846,8 @@
  "value of 5 was added to the private dictionary."
  msgstr ""
  "Då du vill att funktionen inte ska ha någon privat ordbok sätter du tomma "
@@ -3935,7 +4021,7 @@
  "privat ordbok inte behövs eller när du inte vill att funktionen ska slå upp "
  "alla variabler då den ser dem då de anropas. Anta till exempel att du vill "
  "att funktionen som returneras från <function>f</function> ska se värdet av "
-@@ -4850,27 +4891,27 @@
+@@ -4850,27 +4884,27 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2588
  msgid ""
@@ -3979,7 +4065,7 @@
  
  #. (itstool) path: para/programlisting
  #: C/genius.xml:2620
-@@ -4893,27 +4934,27 @@
+@@ -4893,27 +4927,27 @@
  msgid ""
  "But there is another solution. Since version 1.0.7 there are true local "
  "variables. These are variables that are visible only from the current "
@@ -4024,7 +4110,7 @@
  
  #. (itstool) path: para/programlisting
  #: C/genius.xml:2637
-@@ -4963,15 +5004,15 @@
+@@ -4963,15 +4997,15 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2653
  msgid ""
@@ -4044,7 +4130,7 @@
  
  #. (itstool) path: sect1/para
  #: C/genius.xml:2657
-@@ -4980,8 +5021,8 @@
+@@ -4980,8 +5014,8 @@
  "compile it with <command>genius --compile loader.gel &gt; lib.cgel</command>"
  msgstr ""
  "Om du någonsin ändrar biblioteket i dess installerade plats måste du först "
@@ -4055,7 +4141,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:2664
-@@ -5018,9 +5059,9 @@
+@@ -5018,9 +5052,9 @@
  "up a file in a middle of a session (or from within another file), you can "
  "type <command>load &lt;list of filenames&gt;</command> at the prompt. This "
  "has to be done on the top level and not inside any function or whatnot, and "
@@ -4068,7 +4154,7 @@
  "typed, if you use the \"\" quotes, special characters will be unescaped as "
  "they are for strings. Example: <_:programlisting-1/> There are also "
  "<command>cd</command>, <command>pwd</command> and <command>ls</command> "
-@@ -5031,21 +5072,22 @@
+@@ -5031,21 +5065,22 @@
  msgstr ""
  "Ibland har du ett större program som du skrev till en fil och vill läsa in "
  "den filen i <application>Genius matematikverktyg</application>. I dessa "
@@ -4101,7 +4187,7 @@
  
  #. (itstool) path: chapter/title
  #: C/genius.xml:2681
-@@ -5058,8 +5100,8 @@
+@@ -5058,8 +5093,8 @@
  "Genius has support for vectors and matrices and possesses a sizable library "
  "of matrix manipulation and linear algebra functions."
  msgstr ""
@@ -4112,7 +4198,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:2689
-@@ -5088,19 +5130,19 @@
+@@ -5088,19 +5123,19 @@
  #: C/genius.xml:2690
  msgid ""
  "To enter matrices, you can use one of the following two syntaxes. You can "
@@ -4139,7 +4225,7 @@
  
  #. (itstool) path: para/programlisting
  #: C/genius.xml:2711
-@@ -5183,8 +5225,8 @@
+@@ -5183,8 +5218,8 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2740
  msgid ""
@@ -4150,7 +4236,7 @@
  "matrix row-wise."
  msgstr ""
  "Då matriser evalueras så evalueras och traverseras de radvis. Detta är "
-@@ -5194,13 +5236,13 @@
+@@ -5194,13 +5229,13 @@
  #. (itstool) path: note/para
  #: C/genius.xml:2746
  msgid ""
@@ -4171,7 +4257,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:2756
-@@ -5224,16 +5266,16 @@
+@@ -5224,16 +5259,16 @@
  msgid ""
  "You can conjugate transpose a matrix by using the <literal>'</literal> "
  "operator. That is the entry in the <varname>i</varname>th column and the "
@@ -4195,7 +4281,7 @@
  "rad <varname>i</varname> av originalmatrisen. Till exempel: "
  "<_:programlisting-1/> Vi transponerar den andra vektorn för att göra "
  "matrismultiplikation möjlig. Om du bara vill transponera en matris utan att "
-@@ -5249,11 +5291,11 @@
+@@ -5249,11 +5284,11 @@
  "to always use the <literal>.'</literal> operator when working with real "
  "matrices and vectors."
  msgstr ""
@@ -4212,7 +4298,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:2782 C/genius.xml:6015
-@@ -5265,8 +5307,9 @@
+@@ -5265,8 +5300,9 @@
  msgid ""
  "Genius implements many useful linear algebra and matrix manipulation "
  "routines. See the <link linkend=\"genius-gel-function-list-linear-"
@@ -4224,7 +4310,7 @@
  msgstr ""
  "Genius implementerar många användbara rutiner för linjär algebra och "
  "matrismanipulation. Se avsnitten för <link linkend=\"genius-gel-function-"
-@@ -5293,12 +5336,12 @@
+@@ -5293,12 +5329,12 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2798
  msgid ""
@@ -4242,7 +4328,7 @@
  msgstr ""
  "Till exempel är det meningslöst att beräkna rang och nollrum för en "
  "flyttalsmatris eftersom för alla praktiska ändamål måste vi anse att "
-@@ -5312,16 +5355,17 @@
+@@ -5312,16 +5348,17 @@
  msgid ""
  "In general when Genius computes the basis of a certain vectorspace (for "
  "example with the <link linkend=\"gel-function-"
@@ -4267,7 +4353,7 @@
  
  #. (itstool) path: sect1/para
  #: C/genius.xml:2813
-@@ -5330,15 +5374,15 @@
+@@ -5330,15 +5367,15 @@
  "For example, it will remember that a matrix is in row reduced form. If many "
  "calls are made to functions that internally use row reduced form of the "
  "matrix, we can just row reduce the matrix beforehand once. Successive calls "
@@ -4290,7 +4376,7 @@
  
  #. (itstool) path: chapter/title
  #: C/genius.xml:2826
-@@ -5376,14 +5420,14 @@
+@@ -5376,14 +5413,14 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2836
  msgid ""
@@ -4311,7 +4397,7 @@
  "<_:programlisting-2/>"
  
  #. (itstool) path: para/programlisting
-@@ -5411,22 +5455,25 @@
+@@ -5411,22 +5448,25 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2847
  msgid ""
@@ -4348,7 +4434,7 @@
  "MultiplyPoly\"><function>MultiplyPoly</function></link>. Du kan skriva ut "
  "ett polynom med funktionen <link linkend=\"gel-function-"
  "PolyToString\"><function>PolyToString</function></link>. Till exempel, "
-@@ -5443,14 +5490,15 @@
+@@ -5443,14 +5483,15 @@
  "using the function <link linkend=\"gel-function-"
  "PolynomialRoots\"><function>PolynomialRoots</function></link>, which calls "
  "the appropriate formula function. Higher degree polynomials must be "
@@ -4369,7 +4455,7 @@
  msgstr ""
  "Det är också möjligt att hitta rötter för polynom av grad 1 till 4 med "
  "funktionen <link linkend=\"gel-function-"
-@@ -5468,8 +5516,8 @@
+@@ -5468,8 +5509,8 @@
  #. (itstool) path: sect1/para
  #: C/genius.xml:2882
  msgid ""
@@ -4380,7 +4466,7 @@
  msgstr ""
  "Se <xref linkend=\"genius-gel-function-list-polynomials\"/> i "
  "funktionslistan för resten av funktionerna som arbetar på polynom."
-@@ -5499,12 +5547,12 @@
+@@ -5499,12 +5540,12 @@
  #: C/genius.xml:2901
  msgid ""
  "Just like vectors, objects in sets can include numbers, strings, "
@@ -4398,7 +4484,7 @@
  msgstr ""
  "Precis som vektorer kan objekt i mängder inkludera tal, strängar, "
  "<constant>null</constant>, matriser och vektorer. Det planeras att i "
-@@ -5531,10 +5579,10 @@
+@@ -5531,10 +5572,10 @@
  "MakeSet\"><function>MakeSet</function></link> function. Currently, it will "
  "just return a new vector where every element is unique. <_:screen-1/>"
  msgstr ""
@@ -4413,7 +4499,7 @@
  
  #. (itstool) path: para/screen
  #: C/genius.xml:2924
-@@ -5551,12 +5599,12 @@
+@@ -5551,12 +5592,12 @@
  msgid ""
  "Similarly there are functions <link linkend=\"gel-function-"
  "Union\"><function>Union</function></link>, <link linkend=\"gel-function-"
@@ -4432,7 +4518,7 @@
  msgstr ""
  "På liknande sätt finns funktionerna <link linkend=\"gel-function-"
  "Union\"><function>Union</function></link>, <link linkend=\"gel-function-"
-@@ -5583,10 +5631,10 @@
+@@ -5583,10 +5624,10 @@
  "For testing membership, there are functions <link linkend=\"gel-function-"
  "IsIn\"><function>IsIn</function></link> and <link linkend=\"gel-function-"
  "IsSubset\"><function>IsSubset</function></link>, which return a boolean "
@@ -4447,7 +4533,7 @@
  msgstr ""
  "För att testa medlemskap finns funktionerna <link linkend=\"gel-function-"
  "IsIn\"><function>IsIn</function></link> och <link linkend=\"gel-function-"
-@@ -5594,8 +5642,8 @@
+@@ -5594,8 +5635,8 @@
  "booleskt värde. Till exempel: <_:screen-1/> Inmatningen "
  "<userinput>IsIn(x,X)</userinput> är ekvivalent med "
  "<userinput>IsSubset([x],X)</userinput>. Observera att eftersom den tomma "
@@ -4458,7 +4544,7 @@
  
  #. (itstool) path: chapter/title
  #: C/genius.xml:2951
-@@ -5758,19 +5806,19 @@
+@@ -5758,19 +5799,19 @@
  #: C/genius.xml:3025
  msgid ""
  "Asks a question and presents a list of buttons to the user (or a menu of "
@@ -4484,7 +4570,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:3031 C/genius.xml:3685 C/genius.xml:3823 C/genius.xml:3871
-@@ -5801,13 +5849,13 @@
+@@ -5801,13 +5842,13 @@
  "Asks a question and lets the user enter a string, which it then returns. If "
  "the user cancels or closes the window, then <constant>null</constant> is "
  "returned. The execution of the program is blocked until the user responds. "
@@ -4502,7 +4588,7 @@
  "användaren helt enkelt kan trycka retur (version 1.0.6 och framåt)."
  
  #. (itstool) path: varlistentry/term
-@@ -5827,8 +5875,8 @@
+@@ -5827,8 +5868,8 @@
  "Compose two functions and return a function that is the composition of "
  "<function>f</function> and <function>g</function>."
  msgstr ""
@@ -4513,7 +4599,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3056
-@@ -5899,10 +5947,11 @@
+@@ -5899,10 +5940,11 @@
  #: C/genius.xml:3085
  msgid ""
  "Get current modulo from the context outside the function. That is, if "
@@ -4529,7 +4615,7 @@
  msgstr ""
  "Hämta aktuell modulo från kontexten utanför funktionen. Det vill säga, om "
  "utsidan av funktionen exekverades i modulo (med <literal>mod</literal>) så "
-@@ -5944,15 +5993,17 @@
+@@ -5944,15 +5986,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3104
  msgid ""
@@ -4556,7 +4642,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3115
-@@ -6010,8 +6061,7 @@
+@@ -6010,8 +6054,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3142
@@ -4566,7 +4652,7 @@
  msgstr ""
  "<anchor id=\"gel-function-IsFunctionOrIdentifier\"/>IsFunctionOrIdentifier"
  
-@@ -6040,7 +6090,8 @@
+@@ -6040,7 +6083,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3153
  msgid ""
@@ -4576,7 +4662,7 @@
  msgstr ""
  "Kontrollera om argumentet är en funktionsreferens. Detta inkluderar "
  "variabelreferenser."
-@@ -6060,12 +6111,14 @@
+@@ -6060,12 +6104,14 @@
  #: C/genius.xml:3162
  msgid ""
  "Check if argument is a matrix. Even though <constant>null</constant> is "
@@ -4595,7 +4681,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3169
-@@ -6132,8 +6185,8 @@
+@@ -6132,8 +6178,8 @@
  "Parses but does not evaluate a string. Note that certain pre-computation is "
  "done during the parsing stage."
  msgstr ""
@@ -4606,7 +4692,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3202
-@@ -6150,15 +6203,16 @@
+@@ -6150,15 +6196,16 @@
  #: C/genius.xml:3205
  msgid ""
  "Set flags for a function, currently <literal>\"PropagateMod\"</literal> and "
@@ -4632,7 +4718,7 @@
  "<literal>\"PropagateMod\"</literal> är inställd, kommer funktionens kropp "
  "evalueras i modulär aritmetik då funktionen är anropad inuti ett block som "
  "evaluerats med modulär aritmetik (med <literal>mod</literal>). Om "
-@@ -6227,8 +6281,8 @@
+@@ -6227,8 +6274,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3241
  msgid ""
@@ -4643,7 +4729,7 @@
  msgstr ""
  "Returnerar aktuell UNIX-tid med mikrosekundsprecision som ett flyttal. Det "
  "vill säga, returnera antalet sekunder sedan 1 januari 1970."
-@@ -6299,7 +6353,8 @@
+@@ -6299,7 +6346,8 @@
  msgid ""
  "If called without arguments (must supply empty argument list) as "
  "<_:programlisting-1/> then all variables are printed including a stacktrace "
@@ -4653,7 +4739,7 @@
  msgstr ""
  "Om anropad utan argument (måste skicka med tom argumentlista) som "
  "<_:programlisting-1/> så skrivs alla variabler ut inklusive ett stackspår "
-@@ -6401,12 +6456,12 @@
+@@ -6401,12 +6449,12 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3312
  msgid ""
@@ -4671,7 +4757,7 @@
  "skrivs ut."
  
  #. (itstool) path: varlistentry/term
-@@ -6423,13 +6478,13 @@
+@@ -6423,13 +6471,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3321
  msgid ""
@@ -4692,7 +4778,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3327
-@@ -6499,10 +6554,10 @@
+@@ -6499,10 +6547,10 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3355
  msgid ""
@@ -4707,7 +4793,7 @@
  msgstr ""
  "Skydda alla för närvarande definierade variabler, parametrar och funktioner "
  "från att ändras. Detta används på de interna GEL-funktionerna för att "
-@@ -6541,8 +6596,8 @@
+@@ -6541,8 +6589,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3367
  msgid ""
@@ -4718,7 +4804,7 @@
  "variable <varname>x</varname> to the value 1."
  msgstr ""
  "Ställ in en global variabel. <varname>id</varname> kan antingen vara en "
-@@ -6580,20 +6635,20 @@
+@@ -6580,20 +6628,20 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3383
  msgid ""
@@ -4753,7 +4839,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:3391
-@@ -6635,20 +6690,20 @@
+@@ -6635,20 +6683,20 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3403
  msgid ""
@@ -4788,7 +4874,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:3411
-@@ -6748,11 +6803,11 @@
+@@ -6748,11 +6796,11 @@
  "other functions safely."
  msgstr ""
  "Avdefiniera alla oskyddade globala variabler (inklusive funktioner och "
@@ -4805,7 +4891,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3465
-@@ -6805,18 +6860,18 @@
+@@ -6805,18 +6853,18 @@
  #: C/genius.xml:3486
  msgid ""
  "Waits a specified number of seconds. <varname>secs</varname> must be non-"
@@ -4830,7 +4916,7 @@
  msgstr ""
  "Sedan version 1.0.18 kan <varname>sek</varname> vara ett icke-heltal, så "
  "<userinput>wait(0.1)</userinput> kommer vänta en tiondels sekund."
-@@ -6838,8 +6893,8 @@
+@@ -6838,8 +6886,8 @@
  "Returns the version of Genius as a horizontal 3-vector with major version "
  "first, then minor version and finally the patch level."
  msgstr ""
@@ -4841,7 +4927,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3504
-@@ -6865,11 +6920,11 @@
+@@ -6865,11 +6913,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3518
  msgid ""
@@ -4857,7 +4943,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:3520
-@@ -6905,11 +6960,11 @@
+@@ -6905,11 +6953,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3530
  msgid ""
@@ -4873,7 +4959,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:3532
-@@ -6930,17 +6985,17 @@
+@@ -6930,17 +6978,17 @@
  "linkend=\"gel-function-"
  "AdaptiveGaussKronrod\"><function>AdaptiveGaussKronrod</function></link> som "
  "är standardalgoritmen för <link linkend=\"gel-function-"
@@ -4897,7 +4983,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:3544
-@@ -6997,7 +7052,8 @@
+@@ -6997,7 +7045,8 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:3565
@@ -4907,7 +4993,7 @@
  msgstr ""
  "Hur många iterationer för att försöka hitta gränsvärdet för kontinuitet och "
  "gränsvärden."
-@@ -7055,7 +7111,8 @@
+@@ -7055,7 +7104,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3589
  msgid "How many iterations to try to find the limit for derivative."
@@ -4917,7 +5003,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3594
-@@ -7095,8 +7152,7 @@
+@@ -7095,8 +7145,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3610
@@ -4927,7 +5013,7 @@
  msgstr ""
  "<anchor id=\"gel-function-ErrorFunctionTolerance\"/>ErrorFunctionTolerance"
  
-@@ -7150,11 +7206,11 @@
+@@ -7150,11 +7199,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3634
  msgid ""
@@ -4943,7 +5029,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:3636
-@@ -7189,8 +7245,7 @@
+@@ -7189,8 +7238,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3650
@@ -4953,7 +5039,7 @@
  msgstr ""
  "<anchor id=\"gel-function-IsPrimeMillerRabinReps\"/>IsPrimeMillerRabinReps"
  
-@@ -7204,12 +7259,12 @@
+@@ -7204,12 +7252,12 @@
  #: C/genius.xml:3653
  msgid ""
  "Number of extra Miller-Rabin tests to run on a number before declaring it a "
@@ -4970,7 +5056,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3658
-@@ -7230,13 +7285,12 @@
+@@ -7230,13 +7278,12 @@
  "function-LinePlot\"><function>LinePlot</function></link>."
  msgstr ""
  "Säger till genius att rita ut förklaringar för <link linkend=\"genius-gel-"
@@ -4987,7 +5073,7 @@
  msgstr ""
  "<anchor id=\"gel-function-LinePlotDrawAxisLabels\"/>LinePlotDrawAxisLabels"
  
-@@ -7249,13 +7303,13 @@
+@@ -7249,13 +7296,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3671
  msgid ""
@@ -5006,7 +5092,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:3674 C/genius.xml:3858 C/genius.xml:7848 C/genius.xml:7861
-@@ -7266,10 +7320,8 @@
+@@ -7266,10 +7313,8 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3679
@@ -5019,7 +5105,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:3681
-@@ -7281,14 +7333,14 @@
+@@ -7281,14 +7326,14 @@
  #: C/genius.xml:3682
  msgid ""
  "Tells genius which variable names are used as default names for <link "
@@ -5039,7 +5125,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3690
-@@ -7304,8 +7356,8 @@
+@@ -7304,8 +7349,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3693
  msgid ""
@@ -5050,7 +5136,7 @@
  "LinePlot\"><function>LinePlot</function></link>."
  msgstr ""
  "Ställer in gränserna för <link linkend=\"genius-gel-function-list-"
-@@ -7363,11 +7415,11 @@
+@@ -7363,11 +7408,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3725
  msgid ""
@@ -5066,7 +5152,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:3727
-@@ -7419,8 +7471,7 @@
+@@ -7419,8 +7464,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3738
@@ -5076,7 +5162,7 @@
  msgstr ""
  "<anchor id=\"gel-function-NumericalIntegralSteps\"/>NumericalIntegralSteps"
  
-@@ -7438,15 +7489,15 @@
+@@ -7438,15 +7482,15 @@
  "the <link linkend=\"gel-function-"
  "NumericalIntegral\"><function>NumericalIntegralFunction</function></link>, "
  "then that is the number of steps used when <link linkend=\"gel-function-"
@@ -5098,7 +5184,7 @@
  "NumericalIntegral\"><function>NumericalIntegral</function></link> anropas. "
  "Som standard används den adaptiva Gauss-Kronrod-metoden och den använder "
  "inte denna parameter."
-@@ -7467,9 +7518,9 @@
+@@ -7467,9 +7511,9 @@
  msgid ""
  "When another number in the object being printed (a matrix or a value) is "
  "greater than 10<superscript>-OutputChopWhenExponent</superscript>, and the "
@@ -5111,7 +5197,7 @@
  msgstr ""
  "Då ett annat tal i objektet som skrivs ut (en matris eller ett värde) är "
  "större än 10<superscript>-OutputChopWhenExponent</superscript>, och talet "
-@@ -7488,9 +7539,10 @@
+@@ -7488,9 +7532,10 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3763
  msgid ""
@@ -5125,7 +5211,7 @@
  msgstr ""
  "Om du vill att utdata alltid ska klippas enligt "
  "<function>OutputChopExponent</function>, ställ då in "
-@@ -7499,8 +7551,7 @@
+@@ -7499,8 +7544,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3774
@@ -5135,7 +5221,7 @@
  msgstr ""
  "<anchor id=\"gel-function-OutputChopWhenExponent\"/>OutputChopWhenExponent"
  
-@@ -7533,11 +7584,13 @@
+@@ -7533,11 +7577,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3787
  msgid ""
@@ -5154,7 +5240,7 @@
  
  #. (itstool) path: para/programlisting
  #: C/genius.xml:3794
-@@ -7548,8 +7601,8 @@
+@@ -7548,8 +7594,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3790
  msgid ""
@@ -5165,7 +5251,7 @@
  "<_:programlisting-1/>"
  msgstr ""
  "Detta påverkar främst hur matriser och bråk skrivs ut och är användbart då "
-@@ -7603,8 +7656,8 @@
+@@ -7603,8 +7649,8 @@
  #: C/genius.xml:3820
  msgid ""
  "Sets the number of vertical and horizontal ticks in a slopefield plot. (See "
@@ -5176,7 +5262,7 @@
  msgstr ""
  "Ställer in antalet vertikala och horisontella skalstreck i en "
  "riktningsfältsgraf. (Se <link linkend=\"gel-function-"
-@@ -7628,13 +7681,13 @@
+@@ -7628,13 +7674,13 @@
  msgid ""
  "How many iterations to try for <link linkend=\"gel-function-"
  "InfiniteSum\"><function>InfiniteSum</function></link> and <link "
@@ -5194,7 +5280,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3836
-@@ -7652,12 +7705,12 @@
+@@ -7652,12 +7698,12 @@
  msgid ""
  "How many successive steps to be within tolerance for <link linkend=\"gel-"
  "function-InfiniteSum\"><function>InfiniteSum</function></link> and <link "
@@ -5211,7 +5297,7 @@
  "InfiniteProduct\"><function>InfiniteProduct</function></link>."
  
  #. (itstool) path: varlistentry/term
-@@ -7676,18 +7729,17 @@
+@@ -7676,18 +7722,17 @@
  msgid ""
  "Tolerance for <link linkend=\"gel-function-"
  "InfiniteSum\"><function>InfiniteSum</function></link> and <link "
@@ -5235,7 +5321,7 @@
  msgstr ""
  "<anchor id=\"gel-function-SurfacePlotDrawLegends\"/>SurfacePlotDrawLegends"
  
-@@ -7702,7 +7754,8 @@
+@@ -7702,7 +7747,8 @@
  msgid ""
  "Tells genius to draw the legends for <link linkend=\"genius-gel-function-"
  "list-plotting\">surface plotting functions</link> such as <link "
@@ -5245,7 +5331,7 @@
  msgstr ""
  "Säger till genius att rita ut förklaringar för <link linkend=\"genius-gel-"
  "function-list-plotting\">ytgrafsfunktioner</link> som <link linkend=\"gel-"
-@@ -7711,11 +7764,11 @@
+@@ -7711,11 +7757,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3863
  msgid ""
@@ -5261,7 +5347,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:3865
-@@ -7727,18 +7780,18 @@
+@@ -7727,18 +7773,18 @@
  #: C/genius.xml:3866
  msgid ""
  "Tells genius which variable names are used as default names for <link "
@@ -5288,7 +5374,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3876
-@@ -7762,10 +7815,8 @@
+@@ -7762,10 +7808,8 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3884
@@ -5301,7 +5387,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:3886
-@@ -7778,8 +7829,8 @@
+@@ -7778,8 +7822,8 @@
  msgid ""
  "Should the vectorfield plotting have normalized arrow length. If true, "
  "vector fields will only show direction and not magnitude. (See <link "
@@ -5312,7 +5398,7 @@
  msgstr ""
  "Ska vektorfältsgrafen ha normaliserad pillängd. Om true kommer vektorfält "
  "endast visa riktning och inte magnitud. (Se <link linkend=\"gel-function-"
-@@ -7799,9 +7850,9 @@
+@@ -7799,9 +7843,9 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3897
  msgid ""
@@ -5325,7 +5411,7 @@
  msgstr ""
  "Ställer in antalet vertikala och horisontella skalstreck i en "
  "vektorfältsgraf. (Se <link linkend=\"gel-function-"
-@@ -7831,21 +7882,23 @@
+@@ -7831,21 +7875,23 @@
  "<varname>k</varname> ranges from 0 to infinity."
  msgstr ""
  "Catalans konstant, ungefär 0.915... Den är definierad som serien där "
@@ -5360,7 +5446,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3926
-@@ -7865,22 +7918,23 @@
+@@ -7865,22 +7911,23 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:3930
@@ -5391,7 +5477,7 @@
  "MascheroniConstant.html\">Mathworld</ulink> för mer information."
  
  #. (itstool) path: varlistentry/term
-@@ -7902,15 +7956,19 @@
+@@ -7902,15 +7949,19 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:3948
  msgid ""
@@ -5420,7 +5506,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3958
-@@ -7931,19 +7989,21 @@
+@@ -7931,19 +7982,21 @@
  "of the woods might be different due to different altitude and the fact that "
  "the earth is not perfectly round and uniform."
  msgstr ""
@@ -5451,7 +5537,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3972
-@@ -7960,31 +8020,34 @@
+@@ -7960,31 +8013,34 @@
  #: C/genius.xml:3975
  msgid ""
  "The base of the natural logarithm. <userinput>e^x</userinput> is the "
@@ -5504,7 +5590,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:3992
-@@ -8044,8 +8107,9 @@
+@@ -8044,8 +8100,9 @@
  #: C/genius.xml:4019
  msgid ""
  "Absolute value of a number and if <varname>x</varname> is a complex value "
@@ -5516,7 +5602,7 @@
  msgstr ""
  "Absolutbeloppet av ett tal, och om <varname>x</varname> är ett komplext tal "
  "så är detta avståndet för <varname>x</varname> till origo. Detta är "
-@@ -8054,23 +8118,27 @@
+@@ -8054,23 +8111,27 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4025
  msgid ""
@@ -5561,7 +5647,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4038
-@@ -8107,8 +8175,8 @@
+@@ -8107,8 +8168,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4050
  msgid ""
@@ -5572,7 +5658,7 @@
  "conjugated."
  msgstr ""
  "Beräknar komplexkonjugatet av det komplexa talet <varname>z</varname>. Om "
-@@ -8117,11 +8185,13 @@
+@@ -8117,11 +8178,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4052
  msgid ""
@@ -5590,7 +5676,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4060
-@@ -8142,11 +8212,13 @@
+@@ -8142,11 +8205,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4064
  msgid ""
@@ -5608,7 +5694,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4072
-@@ -8167,11 +8239,13 @@
+@@ -8167,11 +8232,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4076
  msgid ""
@@ -5626,7 +5712,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4084
-@@ -8192,8 +8266,8 @@
+@@ -8192,8 +8259,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4088
  msgid ""
@@ -5637,7 +5723,7 @@
  msgstr ""
  "Hämta den imaginära delen av ett komplext tal. Till exempel ger "
  "<userinput>Re(3+4i)</userinput> svaret 4."
-@@ -8201,11 +8275,13 @@
+@@ -8201,11 +8268,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4089
  msgid ""
@@ -5655,7 +5741,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4097
-@@ -8303,8 +8379,8 @@
+@@ -8303,8 +8372,8 @@
  #: C/genius.xml:4136
  msgid ""
  "Check if argument is a possibly complex integer. That is a complex integer "
@@ -5666,7 +5752,7 @@
  msgstr ""
  "Kontrollera om argumentet är ett möjligtvis komplext heltal. Det vill säga "
  "ett komplext heltal är ett heltal på formen <userinput>n+1i*m</userinput> "
-@@ -8340,8 +8416,8 @@
+@@ -8340,8 +8409,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4154
  msgid ""
@@ -5677,7 +5763,7 @@
  msgstr ""
  "Kontrollera om argumentet är ett icke-negativt reellt heltal. Det vill säga "
  "antingen ett positivt heltal eller noll."
-@@ -8426,8 +8502,8 @@
+@@ -8426,8 +8495,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4189
  msgid ""
@@ -5688,7 +5774,7 @@
  msgstr ""
  "Se <ulink url=\"https://en.wikipedia.org/wiki/Numerator\">Wikipedia</ulink> "
  "för mer information."
-@@ -8451,8 +8527,8 @@
+@@ -8451,8 +8520,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4201
  msgid ""
@@ -5699,7 +5785,7 @@
  msgstr ""
  "Hämta den reella delen av ett komplext tal. Till exempel ger "
  "<userinput>Re(3+4i)</userinput> svaret 3."
-@@ -8460,8 +8536,8 @@
+@@ -8460,8 +8529,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4202
  msgid ""
@@ -5710,7 +5796,7 @@
  msgstr ""
  "Se <ulink url=\"https://en.wikipedia.org/wiki/Real_part\">Wikipedia</ulink> "
  "för mer information."
-@@ -8490,10 +8566,11 @@
+@@ -8490,10 +8559,11 @@
  "if value is positive. If <varname>x</varname> is a complex value then "
  "<function>Sign</function> returns the direction or 0."
  msgstr ""
@@ -5726,7 +5812,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4224
-@@ -8528,8 +8605,8 @@
+@@ -8528,8 +8598,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4228
  msgid ""
@@ -5737,7 +5823,7 @@
  msgstr ""
  "Hämta det minsta heltalet större än eller lika med <varname>n</varname>. "
  "Exempel: <_:screen-1/>"
-@@ -8544,11 +8621,11 @@
+@@ -8544,11 +8614,11 @@
  "rational representation <userinput>42/10</userinput> if you want exact "
  "arithmetic."
  msgstr ""
@@ -5753,7 +5839,7 @@
  "aritmetik."
  
  #. (itstool) path: varlistentry/term
-@@ -8576,17 +8653,21 @@
+@@ -8576,17 +8646,21 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4256
  msgid ""
@@ -5786,7 +5872,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4266
-@@ -8649,17 +8730,20 @@
+@@ -8649,17 +8723,20 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4287
  msgid ""
@@ -5818,7 +5904,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4297
-@@ -8682,13 +8766,14 @@
+@@ -8682,13 +8759,14 @@
  #: C/genius.xml:4301
  msgid ""
  "Logarithm of <varname>x</varname> base <varname>b</varname> (calls <link "
@@ -5838,7 +5924,7 @@
  "function-e\"><varname>e</varname></link>."
  
  #. (itstool) path: varlistentry/term
-@@ -8913,13 +8998,15 @@
+@@ -8913,13 +8991,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4398
  msgid ""
@@ -5860,7 +5946,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4407
-@@ -8934,7 +9021,8 @@
+@@ -8934,7 +9014,8 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:4410
@@ -5870,7 +5956,7 @@
  msgstr "Alias: <function>Truncate</function> <function>IntegerPart</function>"
  
  #. (itstool) path: listitem/para
-@@ -9181,13 +9269,15 @@
+@@ -9181,13 +9262,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4517
  msgid ""
@@ -5893,7 +5979,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4526
-@@ -9232,26 +9322,28 @@
+@@ -9232,26 +9315,28 @@
  "Calculates the arctan2 function. If <userinput>x&gt;0</userinput> then it "
  "returns <userinput>atan(y/x)</userinput>. If <userinput>x&lt;0</userinput> "
  "then it returns <userinput>sign(y) * (pi - atan(|y/x|)</userinput>. When "
@@ -5933,7 +6019,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4556
-@@ -9273,15 +9365,17 @@
+@@ -9273,15 +9358,17 @@
  #: C/genius.xml:4560 C/genius.xml:4586 C/genius.xml:4612 C/genius.xml:4638
  #: C/genius.xml:4664 C/genius.xml:4690
  msgid ""
@@ -5959,7 +6045,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4569
-@@ -9303,13 +9397,17 @@
+@@ -9303,13 +9390,17 @@
  #: C/genius.xml:4573 C/genius.xml:4599 C/genius.xml:4625 C/genius.xml:4651
  #: C/genius.xml:4677 C/genius.xml:4703
  msgid ""
@@ -5984,7 +6070,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4582
-@@ -9491,25 +9589,30 @@
+@@ -9491,25 +9582,30 @@
  #: C/genius.xml:4721
  msgid ""
  "Are the real integers <varname>a</varname> and <varname>b</varname> "
@@ -6029,7 +6115,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4735
-@@ -9530,13 +9633,17 @@
+@@ -9530,13 +9626,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4739
  msgid ""
@@ -6054,7 +6140,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4748
-@@ -9568,24 +9675,26 @@
+@@ -9568,24 +9668,26 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4756
  msgid ""
@@ -6096,7 +6182,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:4768
-@@ -9634,11 +9743,11 @@
+@@ -9634,11 +9736,11 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4787
  msgid ""
@@ -6112,7 +6198,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4792
-@@ -9660,24 +9769,26 @@
+@@ -9660,24 +9762,26 @@
  "algorithm."
  msgstr ""
  "Hitta diskret logaritm av <varname>n</varname> bas <varname>b</varname> i "
@@ -6153,7 +6239,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4808
-@@ -9722,15 +9833,17 @@
+@@ -9722,15 +9826,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4824
  msgid ""
@@ -6180,7 +6266,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4834
-@@ -9747,16 +9860,17 @@
+@@ -9747,16 +9853,17 @@
  #: C/genius.xml:4837
  msgid ""
  "Return <userinput>n/d</userinput> but only if <varname>d</varname> divides "
@@ -6206,7 +6292,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4849
-@@ -9786,8 +9900,8 @@
+@@ -9786,8 +9893,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4852
  msgid ""
@@ -6217,7 +6303,7 @@
  "example: <_:screen-1/>"
  msgstr ""
  "Returnera faktoriseringen av ett tal som en matris. Den första raden är "
-@@ -9797,11 +9911,13 @@
+@@ -9797,11 +9904,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4861
  msgid ""
@@ -6235,7 +6321,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4869
-@@ -9857,15 +9973,17 @@
+@@ -9857,15 +9966,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4891
  msgid ""
@@ -6262,7 +6348,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:4898
-@@ -9879,11 +9997,13 @@
+@@ -9879,11 +9990,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4902
  msgid ""
@@ -6281,7 +6367,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4910
-@@ -9905,18 +10025,18 @@
+@@ -9905,18 +10018,18 @@
  "group of order <varname>q</varname>. Of course <varname>q</varname> must be "
  "a prime."
  msgstr ""
@@ -6307,7 +6393,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:4921
-@@ -9947,30 +10067,28 @@
+@@ -9947,30 +10060,28 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4931
  msgid ""
@@ -6355,7 +6441,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:4942
-@@ -9989,8 +10107,8 @@
+@@ -9989,8 +10100,8 @@
  "primes). The logs will be precalculated and returned in the second column."
  msgstr ""
  "Kör förberäkningssteget av <link linkend=\"gel-function-"
@@ -6366,7 +6452,7 @@
  "ordning <varname>q</varname> (<varname>q</varname> ett primtal) för "
  "faktorbasen <varname>S</varname> (där <varname>S</varname> är en "
  "kolumnvektor av primtal). Logaritmerna kommer vara förberäknade och "
-@@ -10030,8 +10148,8 @@
+@@ -10030,8 +10141,8 @@
  msgid ""
  "Tests if a positive integer <varname>p</varname> is a Mersenne prime "
  "exponent. That is if 2<superscript>p</superscript>-1 is a prime. It does "
@@ -6377,7 +6463,7 @@
  "MersennePrimeExponents\">MersennePrimeExponents</link> and <link "
  "linkend=\"gel-function-LucasLehmer\">LucasLehmer</link>."
  msgstr ""
-@@ -10045,17 +10163,20 @@
+@@ -10045,17 +10156,20 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4975 C/genius.xml:5191
  msgid ""
@@ -6409,7 +6495,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:4987
-@@ -10072,8 +10193,8 @@
+@@ -10072,8 +10186,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:4990
  msgid ""
@@ -6420,7 +6506,7 @@
  "IsPerfectPower\">IsPerfectPower</link> and <link linkend=\"gel-function-"
  "IsPerfectSquare\">IsPerfectSquare</link>."
  msgstr ""
-@@ -10114,8 +10235,8 @@
+@@ -10114,8 +10228,8 @@
  msgid ""
  "Check an integer for being any perfect power, a<superscript>b</superscript>."
  msgstr ""
@@ -6431,7 +6517,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5017
-@@ -10155,18 +10276,20 @@
+@@ -10155,18 +10269,20 @@
  "Tests primality of integers, for numbers less than 2.5e10 the answer is "
  "deterministic (if Riemann hypothesis is true). For numbers larger, the "
  "probability of a false positive depends on <link linkend=\"gel-function-"
@@ -6458,7 +6544,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:5043
-@@ -10174,24 +10297,27 @@
+@@ -10174,24 +10290,27 @@
  "If <constant>false</constant> is returned, you can be sure that the number "
  "is a composite. If you want to be absolutely sure that you have a prime you "
  "can use <link linkend=\"gel-function-MillerRabinTestSure\"> "
@@ -6496,7 +6582,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5060
-@@ -10207,23 +10333,23 @@
+@@ -10207,23 +10326,23 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5063
  msgid ""
@@ -6532,7 +6618,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:5071
-@@ -10234,16 +10360,17 @@
+@@ -10234,16 +10353,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5072
  msgid ""
@@ -6560,7 +6646,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5080
-@@ -10259,14 +10386,14 @@
+@@ -10259,14 +10379,14 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5083
  msgid ""
@@ -6581,7 +6667,7 @@
  "PseudoprimeTest\"><function>PseudoprimeTest</function></link>"
  
  #. (itstool) path: varlistentry/term
-@@ -10283,8 +10410,8 @@
+@@ -10283,8 +10403,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5092
  msgid ""
@@ -6592,7 +6678,7 @@
  msgstr ""
  "Testa om <varname>n</varname> är ett starkt pseudoprimtal för basen "
  "<varname>b</varname> men inte ett primtal."
-@@ -10349,8 +10476,8 @@
+@@ -10349,8 +10469,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5118
  msgid ""
@@ -6603,7 +6689,7 @@
  msgstr ""
  "Returnera residualen av <varname>a</varname> mod <varname>n</varname> med "
  "det minsta absolutbeloppet (i intervallet -n/2 till n/2)."
-@@ -10380,12 +10507,14 @@
+@@ -10380,12 +10500,14 @@
  #: C/genius.xml:5128
  msgid ""
  "See <ulink url=\"http://planetmath.org/LegendreSymbol\">Planetmath</ulink> "
@@ -6622,7 +6708,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5137
-@@ -10404,29 +10533,29 @@
+@@ -10404,29 +10526,29 @@
  "Test if 2<superscript>p</superscript>-1 is a Mersenne prime using the Lucas-"
  "Lehmer test. See also <link linkend=\"gel-function-"
  "MersennePrimeExponents\">MersennePrimeExponents</link> and <link "
@@ -6667,7 +6753,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5156
-@@ -10447,24 +10576,26 @@
+@@ -10447,24 +10569,26 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5160
  msgid ""
@@ -6707,7 +6793,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:5172
-@@ -10479,8 +10610,7 @@
+@@ -10479,8 +10603,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5178
@@ -6717,7 +6803,7 @@
  msgstr ""
  "<anchor id=\"gel-function-MersennePrimeExponents\"/>MersennePrimeExponents"
  
-@@ -10494,8 +10624,8 @@
+@@ -10494,8 +10617,8 @@
  #: C/genius.xml:5181
  msgid ""
  "A vector of known Mersenne prime exponents, that is a list of positive "
@@ -6728,7 +6814,7 @@
  "IsMersennePrimeExponent\">IsMersennePrimeExponent</link> and <link "
  "linkend=\"gel-function-LucasLehmer\">LucasLehmer</link>."
  msgstr ""
-@@ -10519,29 +10649,32 @@
+@@ -10519,29 +10642,32 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5206
  msgid ""
@@ -6770,7 +6856,7 @@
  "url=\"http://planetmath.org/MillerRabinPrimeTest\">Planetmath</ulink> eller "
  "<ulink url=\"http://mathworld.wolfram.com/Rabin-"
  "MillerStrongPseudoprimeTest.html\">Mathworld</ulink> för mer information."
-@@ -10565,22 +10698,24 @@
+@@ -10565,22 +10691,24 @@
  "deterministic."
  msgstr ""
  "Använd Miller-Rabin-primalitetstestet på <varname>n</varname> med "
@@ -6805,7 +6891,7 @@
  "MillerStrongPseudoprimeTest.html\">Mathworld</ulink> för mer information."
  
  #. (itstool) path: varlistentry/term
-@@ -10602,11 +10737,13 @@
+@@ -10602,11 +10730,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5247
  msgid ""
@@ -6823,7 +6909,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5255
-@@ -10623,8 +10760,8 @@
+@@ -10623,8 +10753,8 @@
  #: C/genius.xml:5258
  msgid ""
  "Return the Moebius mu function evaluated in <varname>n</varname>. That is, "
@@ -6834,7 +6920,7 @@
  "distinct primes."
  msgstr ""
  "Returnera Möbiusfunktionen µ(n) beräknad i <varname>n</varname>. Det vill "
-@@ -10636,12 +10773,14 @@
+@@ -10636,12 +10766,14 @@
  #: C/genius.xml:5264
  msgid ""
  "See <ulink url=\"http://planetmath.org/MoebiusFunction\">Planetmath</ulink> "
@@ -6853,7 +6939,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5273
-@@ -10661,8 +10800,8 @@
+@@ -10661,8 +10793,8 @@
  "primes are considered prime and so to get the previous prime you can use "
  "<userinput>-NextPrime(-n)</userinput>."
  msgstr ""
@@ -6864,7 +6950,7 @@
  "använda <userinput>-NextPrime(-n)</userinput>."
  
  #. (itstool) path: listitem/para
-@@ -10670,15 +10809,16 @@
+@@ -10670,15 +10802,16 @@
  msgid ""
  "This function uses the GMPs <function>mpz_nextprime</function>, which in "
  "turn uses the probabilistic Miller-Rabin test (See also <link linkend=\"gel-"
@@ -6886,7 +6972,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5298
-@@ -10694,8 +10834,8 @@
+@@ -10694,8 +10827,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5301
  msgid ""
@@ -6897,7 +6983,7 @@
  msgstr ""
  "Returnera den p-adiska beräkningen (antal efterföljande nollor i bas "
  "<varname>p</varname>)."
-@@ -10703,13 +10843,15 @@
+@@ -10703,13 +10836,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5302
  msgid ""
@@ -6920,7 +7006,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5311
-@@ -10731,9 +10873,9 @@
+@@ -10731,9 +10866,9 @@
  "<userinput>a^b mod m</userinput> is just as fast."
  msgstr ""
  "Beräkna <userinput>a^b mod m</userinput>. <varname>b</varname>-potensen av "
@@ -6933,7 +7019,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5325
-@@ -10775,13 +10917,17 @@
+@@ -10775,13 +10910,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5343
  msgid ""
@@ -6958,7 +7044,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5352
-@@ -10807,12 +10953,14 @@
+@@ -10807,12 +10946,14 @@
  #: C/genius.xml:5357
  msgid ""
  "See <ulink url=\"http://planetmath.org/Pseudoprime\">Planetmath</ulink> or "
@@ -6978,7 +7064,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5366
-@@ -10829,8 +10977,8 @@
+@@ -10829,8 +10970,8 @@
  #: C/genius.xml:5369
  msgid ""
  "Removes all instances of the factor <varname>m</varname> from the number "
@@ -6989,7 +7075,7 @@
  msgstr ""
  "Tar bort alla förekomster av faktorn <varname>m</varname> från talet "
  "<varname>n</varname>. Det vill säga dividerar med den största potensen av "
-@@ -10844,17 +10992,18 @@
+@@ -10844,17 +10985,18 @@
  "for more information."
  msgstr ""
  "Se <ulink url=\"http://planetmath.org/Divisibility\">Planetmath</ulink> "
@@ -7014,7 +7100,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:5381
-@@ -10868,14 +11017,14 @@
+@@ -10868,14 +11010,14 @@
  "Find discrete log of <varname>n</varname> base <varname>b</varname> in "
  "F<subscript>q</subscript>, the finite group of order <varname>q</varname>, "
  "where <varname>q</varname> is a prime using the Silver-Pohlig-Hellman "
@@ -7035,7 +7121,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5387
-@@ -10902,20 +11051,20 @@
+@@ -10902,20 +11044,20 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5391
  msgid ""
@@ -7065,7 +7151,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:5402
-@@ -10926,26 +11075,28 @@
+@@ -10926,26 +11068,28 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5403
  msgid ""
@@ -7109,7 +7195,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5414
-@@ -10967,29 +11118,33 @@
+@@ -10967,29 +11111,33 @@
  #: C/genius.xml:5418
  msgid ""
  "Greatest common divisor of integers. You can enter as many integers as you "
@@ -7158,7 +7244,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5435
-@@ -11011,29 +11166,32 @@
+@@ -11011,29 +11159,32 @@
  #: C/genius.xml:5439
  msgid ""
  "Least common multiplier of integers. You can enter as many integers as you "
@@ -7206,7 +7292,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:5458
-@@ -11055,13 +11213,13 @@
+@@ -11055,13 +11206,13 @@
  #: C/genius.xml:5464
  msgid ""
  "Append an element to a vector and return the vector. No expansion is done. "
@@ -7224,7 +7310,7 @@
  "kolumnvektor."
  
  #. (itstool) path: varlistentry/term
-@@ -11227,11 +11385,13 @@
+@@ -11227,11 +11378,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5544
  msgid ""
@@ -7243,7 +7329,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5552
-@@ -11247,8 +11407,8 @@
+@@ -11247,8 +11400,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5555
  msgid ""
@@ -7254,7 +7340,7 @@
  "complex numbers; This is the bilinear scalar product not the sesquilinear "
  "scalar product. See <link linkend=\"gel-function-"
  "HermitianProduct\">HermitianProduct</link> for the standard sesquilinear "
-@@ -11264,13 +11424,15 @@
+@@ -11264,13 +11417,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5557
  msgid ""
@@ -7276,7 +7362,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5566
-@@ -11286,15 +11448,15 @@
+@@ -11286,15 +11441,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5569
  msgid ""
@@ -7297,7 +7383,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5579
-@@ -11319,19 +11481,23 @@
+@@ -11319,19 +11474,23 @@
  "size. This is a sesquilinear form using the identity matrix."
  msgstr ""
  "Hämta den hermiteska produkten av två vektorer. Vektorerna måste vara av "
@@ -7330,7 +7416,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5593
-@@ -11356,20 +11522,22 @@
+@@ -11356,20 +11515,22 @@
  "<varname>n</varname>. If <varname>n</varname> is zero, returns "
  "<constant>null</constant>."
  msgstr ""
@@ -7363,7 +7449,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5607
-@@ -11385,16 +11553,16 @@
+@@ -11385,16 +11546,16 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5610
  msgid ""
@@ -7386,7 +7472,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5617
-@@ -11415,13 +11583,15 @@
+@@ -11415,13 +11576,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5621 C/genius.xml:5771
  msgid ""
@@ -7409,7 +7495,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5630
-@@ -11439,14 +11609,14 @@
+@@ -11439,14 +11602,14 @@
  msgid ""
  "Check if a matrix is the identity matrix. Automatically returns "
  "<constant>false</constant> if the matrix is not square. Also works on "
@@ -7430,7 +7516,7 @@
  "<varname>x</varname> är <constant>null</constant> (vi kan tänka oss detta "
  "som en 0×0-matris), genereras inget fel och <constant>false</constant> "
  "returneras."
-@@ -11511,11 +11681,13 @@
+@@ -11511,11 +11674,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5663 C/genius.xml:5677
  msgid ""
@@ -7448,7 +7534,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5671
-@@ -11646,11 +11818,11 @@
+@@ -11646,11 +11811,11 @@
  #: C/genius.xml:5733
  msgid ""
  "Is argument a horizontal or a vertical vector. Genius does not distinguish "
@@ -7464,7 +7550,7 @@
  "eller <varname>n</varname>×1-matrix."
  
  #. (itstool) path: varlistentry/term
-@@ -11668,16 +11840,16 @@
+@@ -11668,16 +11833,16 @@
  #: C/genius.xml:5745
  msgid ""
  "Check if a matrix is composed of all zeros. Also works on numbers, in which "
@@ -7487,7 +7573,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5755
-@@ -11693,11 +11865,11 @@
+@@ -11693,11 +11858,11 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5758
  msgid ""
@@ -7503,7 +7589,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5763
-@@ -11718,9 +11890,10 @@
+@@ -11718,9 +11883,10 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5767
  msgid ""
@@ -7517,7 +7603,7 @@
  msgstr ""
  "Skapa diagonalmatris från en vektor. Alternativt kan du skicka med värdena "
  "att placera i diagonalen som argument. Därmed är "
-@@ -11792,11 +11965,11 @@
+@@ -11792,11 +11958,11 @@
  #: C/genius.xml:5804
  msgid ""
  "Calculate the product of all elements in a matrix or vector. That is we "
@@ -7533,7 +7619,7 @@
  "element."
  
  #. (itstool) path: varlistentry/term
-@@ -11890,9 +12063,9 @@
+@@ -11890,9 +12056,9 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5855
  msgid ""
@@ -7546,7 +7632,7 @@
  msgstr ""
  "Hämta den yttre produkten av två vektorer. Det vill säga anta att "
  "<varname>u</varname> och <varname>v</varname> är vertikala vektorer, då är "
-@@ -11935,8 +12108,8 @@
+@@ -11935,8 +12101,8 @@
  "Calculate sum of each row in a matrix and return a vertical vector with the "
  "result."
  msgstr ""
@@ -7557,7 +7643,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5879
-@@ -11973,16 +12146,16 @@
+@@ -11973,16 +12139,16 @@
  #: C/genius.xml:5890
  msgid ""
  "Gets the rows of a matrix as a vertical vector. Each element of the vector "
@@ -7580,7 +7666,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5899
-@@ -12097,14 +12270,14 @@
+@@ -12097,14 +12263,14 @@
  #: C/genius.xml:5948
  msgid ""
  "Return column(s) and row(s) from a matrix. This is just equivalent to "
@@ -7601,7 +7687,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5955
-@@ -12136,8 +12309,8 @@
+@@ -12136,8 +12302,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5966
  msgid ""
@@ -7612,7 +7698,7 @@
  msgstr ""
  "Returnerar en kopia av matrisen <varname>M</varname> där alla poster under "
  "diagonalen satts till noll."
-@@ -12250,9 +12423,9 @@
+@@ -12250,9 +12416,9 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6021
  msgid ""
@@ -7625,7 +7711,7 @@
  msgstr ""
  "Hämta hjälpenhetsmatrisen av storlek <varname>n</varname>. Detta är en "
  "kvadratisk matris med bara nollor, förutom element i överdiagonalen (i,i+1) "
-@@ -12261,15 +12434,17 @@
+@@ -12261,15 +12427,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6023
  msgid ""
@@ -7652,7 +7738,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6032
-@@ -12284,7 +12459,8 @@
+@@ -12284,7 +12452,8 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:6035
@@ -7662,7 +7748,7 @@
  msgstr ""
  "Beräkna (v,w) med avseende på den bilinjära formen given av matrisen A."
  
-@@ -12311,11 +12487,11 @@
+@@ -12311,11 +12480,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6048
  msgid ""
@@ -7678,7 +7764,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:6050
-@@ -12348,24 +12524,26 @@
+@@ -12348,24 +12517,26 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6058 C/genius.xml:6075
  msgid ""
@@ -7717,7 +7803,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:6069
-@@ -12400,8 +12578,8 @@
+@@ -12400,8 +12571,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6087
  msgid ""
@@ -7728,7 +7814,7 @@
  "That is the space spanned by the columns of <varname>M</varname>."
  msgstr ""
  "Hämta en basmatris för kolumnrummet för en matris. Det vill säga returnera "
-@@ -12411,11 +12589,13 @@
+@@ -12411,11 +12582,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6091 C/genius.xml:6281
  msgid ""
@@ -7747,7 +7833,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6099
-@@ -12433,8 +12613,8 @@
+@@ -12433,8 +12606,8 @@
  msgid ""
  "Return the commutation matrix <userinput>K(m,n)</userinput>, which is the "
  "unique <userinput>m*n</userinput> by <userinput>m*n</userinput> matrix such "
@@ -7758,7 +7844,7 @@
  msgstr ""
  "Returnera kommutationsmatrisen <userinput>K(m,n)</userinput> som är den "
  "unika <userinput>m*n</userinput>×<userinput>m*n</userinput>-matrisen så att "
-@@ -12480,13 +12660,17 @@
+@@ -12480,13 +12653,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6122
  msgid ""
@@ -7783,7 +7869,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6131
-@@ -12552,20 +12736,22 @@
+@@ -12552,20 +12729,22 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6154
  msgid ""
@@ -7814,7 +7900,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:6164
-@@ -12597,18 +12783,18 @@
+@@ -12597,18 +12776,18 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6174 C/genius.xml:6186
  msgid ""
@@ -7842,7 +7928,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:6184
-@@ -12640,9 +12826,9 @@
+@@ -12640,9 +12819,9 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6198
  msgid ""
@@ -7855,7 +7941,7 @@
  msgstr ""
  "Hämta egenvärdena för en kvadratisk matris. Fungerar för närvarande endast "
  "för upp till matriser av storlek upp till 4×4-matriser eller triangulära "
-@@ -12651,15 +12837,17 @@
+@@ -12651,15 +12830,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6203
  msgid ""
@@ -7882,7 +7968,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6213
-@@ -12689,8 +12877,8 @@
+@@ -12689,8 +12870,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6218
  msgid ""
@@ -7893,7 +7979,7 @@
  "size up to 2 by 2."
  msgstr ""
  "Hämta egenvektorerna för en kvadratisk matris. Hämta valfritt även "
-@@ -12700,15 +12888,17 @@
+@@ -12700,15 +12881,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6222
  msgid ""
@@ -7920,7 +8006,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6232
-@@ -12726,8 +12916,8 @@
+@@ -12726,8 +12909,8 @@
  msgid ""
  "Apply the Gram-Schmidt process (to the columns) with respect to inner "
  "product given by <varname>B</varname>. If <varname>B</varname> is not given "
@@ -7931,7 +8017,7 @@
  "sesquilinear form. The vectors will be made orthonormal with respect to "
  "<varname>B</varname>."
  msgstr ""
-@@ -12741,15 +12931,17 @@
+@@ -12741,15 +12924,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6241
  msgid ""
@@ -7958,7 +8044,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6250
-@@ -12762,29 +12954,33 @@
+@@ -12762,29 +12947,33 @@
  msgid "HankelMatrix (c,r)"
  msgstr "HankelMatrix (k,r)"
  
@@ -8007,7 +8093,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6264
-@@ -12805,13 +13001,15 @@
+@@ -12805,13 +12994,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6268 C/genius.xml:6309
  msgid ""
@@ -8030,7 +8116,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6277
-@@ -12895,20 +13093,24 @@
+@@ -12895,20 +13086,24 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:6321
@@ -8063,7 +8149,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6331
-@@ -12940,11 +13142,11 @@
+@@ -12940,11 +13135,11 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6342
  msgid ""
@@ -8079,7 +8165,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6347
-@@ -12986,12 +13188,14 @@
+@@ -12986,12 +13181,14 @@
  #: C/genius.xml:6360
  msgid ""
  "See <ulink url=\"http://planetmath.org/NormalMatrix\">Planetmath</ulink> or "
@@ -8098,7 +8184,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6369
-@@ -13009,10 +13213,10 @@
+@@ -13009,10 +13206,10 @@
  msgid ""
  "Is <varname>M</varname> a Hermitian positive definite matrix. That is if "
  "<userinput>HermitianProduct(M*v,v)</userinput> is always strictly positive "
@@ -8113,7 +8199,7 @@
  msgstr ""
  "Är <varname>M</varname> en hermitesk positivt definit matris. Det vill säga "
  "om <userinput>HermitianProduct(M*v,v)</userinput> alltid är strikt positiv "
-@@ -13027,8 +13231,9 @@
+@@ -13027,8 +13224,9 @@
  "Note that some authors (for example Mathworld) do not require that "
  "<varname>M</varname> be Hermitian, and then the condition is on the real "
  "part of the inner product, but we do not take this view. If you wish to "
@@ -8125,7 +8211,7 @@
  msgstr ""
  "Observera att vissa författare (till exempel Mathworld) inte kräver att "
  "<varname>M</varname> är hermitesk, och då är villkoret på realdelen av den "
-@@ -13040,21 +13245,22 @@
+@@ -13040,21 +13238,22 @@
  #: C/genius.xml:6387
  msgid ""
  "See <ulink url=\"https://en.wikipedia.org/wiki/Positive-"
@@ -8158,7 +8244,7 @@
  msgstr ""
  "<anchor id=\"gel-function-IsPositiveSemidefinite\"/>IsPositiveSemidefinite"
  
-@@ -13067,8 +13273,8 @@
+@@ -13067,8 +13266,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6400
  msgid ""
@@ -8169,7 +8255,7 @@
  "any vector <varname>v</varname>. <varname>M</varname> must be square and "
  "Hermitian to be positive semidefinite. The check that is performed is that "
  "every principal submatrix has a non-negative determinant. (See <link "
-@@ -13093,20 +13299,24 @@
+@@ -13093,20 +13292,24 @@
  msgstr ""
  "Observera att vissa författare inte kräver att <varname>M</varname> är "
  "hermitesk, och då är villkoret på realdelen av den inre produkten, men vi "
@@ -8203,7 +8289,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6424
-@@ -13131,11 +13341,13 @@
+@@ -13131,11 +13334,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6428
  msgid ""
@@ -8221,7 +8307,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6436
-@@ -13160,13 +13372,17 @@
+@@ -13160,13 +13365,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6442
  msgid ""
@@ -8246,7 +8332,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6451
-@@ -13187,8 +13403,8 @@
+@@ -13187,8 +13396,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6455
  msgid ""
@@ -8257,7 +8343,7 @@
  msgstr ""
  "Hämta Jordanblocket som motsvarar egenvärdet <varname>lambda</varname> med "
  "multiplicitet <varname>n</varname>."
-@@ -13196,15 +13412,17 @@
+@@ -13196,15 +13405,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6458
  msgid ""
@@ -8283,7 +8369,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6467
-@@ -13254,16 +13472,19 @@
+@@ -13254,16 +13465,19 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6486
  msgid ""
@@ -8313,7 +8399,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6498
-@@ -13279,50 +13500,54 @@
+@@ -13279,50 +13493,54 @@
  #. (itstool) path: para/screen
  #: C/genius.xml:6509
  #, no-wrap
@@ -8390,7 +8476,7 @@
  msgstr ""
  "Alla matriser har inte LU-faktoriseringar, till exempel har "
  "<userinput>[0,1;1,0]</userinput> inte det och denna funktion returnerar "
-@@ -13332,15 +13557,19 @@
+@@ -13332,15 +13550,19 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6529
  msgid ""
@@ -8419,7 +8505,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6539
-@@ -13357,8 +13586,8 @@
+@@ -13357,8 +13579,8 @@
  #: C/genius.xml:6542
  msgid "Get the <varname>i</varname>-<varname>j</varname> minor of a matrix."
  msgstr ""
@@ -8430,7 +8516,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:6543
-@@ -13420,13 +13649,13 @@
+@@ -13420,13 +13642,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6571
  msgid ""
@@ -8448,7 +8534,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:6575
-@@ -13434,8 +13663,8 @@
+@@ -13434,8 +13656,8 @@
  "See <ulink url=\"http://planetmath.org/Nullspace\">Planetmath</ulink> for "
  "more information."
  msgstr ""
@@ -8459,7 +8545,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6583
-@@ -13456,8 +13685,8 @@
+@@ -13456,8 +13678,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6587
  msgid ""
@@ -8470,7 +8556,7 @@
  msgstr ""
  "Hämta nulliteten av en matris. Det vill säga returnera nollrummets "
  "dimension; dimensionen på kärnan av <varname>M</varname>."
-@@ -13465,8 +13694,8 @@
+@@ -13465,8 +13687,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6589
  msgid ""
@@ -8481,7 +8567,7 @@
  msgstr ""
  "Se <ulink url=\"http://planetmath.org/Nullity\">Planetmath</ulink> för mer "
  "information."
-@@ -13504,8 +13733,8 @@
+@@ -13504,8 +13726,8 @@
  "Return pivot columns of a matrix, that is columns that have a leading 1 in "
  "row reduced form. Also returns the row where they occur."
  msgstr ""
@@ -8492,7 +8578,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6613
-@@ -13521,17 +13750,18 @@
+@@ -13521,17 +13743,18 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6616
  msgid ""
@@ -8522,7 +8608,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6626
-@@ -13547,41 +13777,50 @@
+@@ -13547,41 +13770,50 @@
  #. (itstool) path: para/screen
  #: C/genius.xml:6636
  #, no-wrap
@@ -8596,7 +8682,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6653
-@@ -13606,8 +13845,8 @@
+@@ -13606,8 +13838,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6657
  msgid ""
@@ -8607,7 +8693,7 @@
  msgstr ""
  "Se <ulink url=\"http://planetmath.org/RayleighQuotient\">Planetmath</ulink> "
  "för mer information."
-@@ -13615,11 +13854,11 @@
+@@ -13615,11 +13847,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6665
  msgid ""
@@ -8623,7 +8709,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:6667
-@@ -13631,28 +13870,29 @@
+@@ -13631,28 +13863,29 @@
  #: C/genius.xml:6668
  msgid ""
  "Find eigenvalues of <varname>A</varname> using the Rayleigh quotient "
@@ -8666,7 +8752,7 @@
  msgstr ""
  "Se <ulink url=\"http://planetmath.org/RayleighQuotient\">Planetmath</ulink> "
  "för mer information om Rayleighkvot."
-@@ -13684,8 +13924,8 @@
+@@ -13684,8 +13917,8 @@
  "See <ulink url=\"http://planetmath.org/SylvestersLaw\">Planetmath</ulink> "
  "for more information."
  msgstr ""
@@ -8677,7 +8763,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6699
-@@ -13729,8 +13969,8 @@
+@@ -13729,8 +13962,8 @@
  "Return the matrix corresponding to rotation around origin in "
  "R<superscript>2</superscript>."
  msgstr ""
@@ -8688,7 +8774,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6716
-@@ -13749,8 +13989,8 @@
+@@ -13749,8 +13982,8 @@
  "Return the matrix corresponding to rotation around origin in "
  "R<superscript>3</superscript> about the x-axis."
  msgstr ""
@@ -8699,7 +8785,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6724
-@@ -13769,8 +14009,8 @@
+@@ -13769,8 +14002,8 @@
  "Return the matrix corresponding to rotation around origin in "
  "R<superscript>3</superscript> about the y-axis."
  msgstr ""
@@ -8710,7 +8796,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6732
-@@ -13789,8 +14029,8 @@
+@@ -13789,8 +14022,8 @@
  "Return the matrix corresponding to rotation around origin in "
  "R<superscript>3</superscript> about the z-axis."
  msgstr ""
@@ -8721,7 +8807,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6740
-@@ -13829,11 +14069,11 @@
+@@ -13829,11 +14062,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6756
  msgid ""
@@ -8737,7 +8823,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:6758
-@@ -13873,16 +14113,17 @@
+@@ -13873,16 +14106,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6768 C/genius.xml:6780
  msgid ""
@@ -8761,7 +8847,7 @@
  msgstr ""
  "<anchor id=\"gel-function-SmithNormalFormInteger\"/>SmithNormalFormInteger"
  
-@@ -13894,7 +14135,8 @@
+@@ -13894,7 +14128,8 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:6779
@@ -8771,7 +8857,7 @@
  msgstr ""
  "Returnerar Smiths normalform för kvadratiska heltalsmatriser över heltal."
  
-@@ -13937,8 +14179,8 @@
+@@ -13937,8 +14172,8 @@
  msgid ""
  "Return the Toeplitz matrix constructed given the first column c and "
  "(optionally) the first row r. If only the column c is given then it is "
@@ -8782,7 +8868,7 @@
  msgstr ""
  "Returnera Toeplitzmatrisen skapad med den första kolumnen k och (valfritt) "
  "den första raden r. Om endast kolumnen k anges så konjugeras den och den "
-@@ -13948,13 +14190,15 @@
+@@ -13948,13 +14183,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6803
  msgid ""
@@ -8805,7 +8891,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6812
-@@ -13982,13 +14226,15 @@
+@@ -13982,13 +14219,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6817
  msgid ""
@@ -8828,7 +8914,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6826
-@@ -14007,14 +14253,14 @@
+@@ -14007,14 +14246,14 @@
  "Transpose of a matrix. This is the same as the <userinput>.'</userinput> "
  "operator."
  msgstr ""
@@ -8847,7 +8933,7 @@
  "more information."
  msgstr ""
  "Se <ulink url=\"https://en.wikipedia.org/wiki/Transpose\">Wikipedia</ulink> "
-@@ -14045,11 +14291,13 @@
+@@ -14045,11 +14284,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6845
  msgid ""
@@ -8865,7 +8951,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6853
-@@ -14065,16 +14313,17 @@
+@@ -14065,16 +14306,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6856
  msgid ""
@@ -8893,7 +8979,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6865
-@@ -14095,11 +14344,11 @@
+@@ -14095,11 +14337,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6873
  msgid ""
@@ -8909,7 +8995,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:6875
-@@ -14167,11 +14416,11 @@
+@@ -14167,11 +14409,11 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6901
  msgid ""
@@ -8925,7 +9011,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:6902
-@@ -14202,13 +14451,15 @@
+@@ -14202,13 +14444,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6912
  msgid ""
@@ -8948,7 +9034,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6921
-@@ -14233,20 +14484,22 @@
+@@ -14233,20 +14477,22 @@
  "but not backaddition to <varname>M</varname>. The pivot rows are divided to "
  "make all pivots 1."
  msgstr ""
@@ -8981,7 +9067,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6937
-@@ -14262,7 +14515,8 @@
+@@ -14262,7 +14508,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6940
  msgid ""
@@ -8991,7 +9077,7 @@
  msgstr ""
  "Alias: <function>RREF</function> <function>ReducedRowEchelonForm</function>"
  
-@@ -14273,21 +14527,23 @@
+@@ -14273,21 +14520,23 @@
  "elimination together with backaddition to <varname>M</varname>."
  msgstr ""
  "Hämta den radreducerade trappstegsformen av en matris. Det vill säga "
@@ -9025,7 +9111,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:6954
-@@ -14337,17 +14593,19 @@
+@@ -14337,17 +14586,19 @@
  "also <link linkend=\"gel-function-NextCombination\">NextCombination</link>)"
  msgstr ""
  "Hämta alla kombinationer av k tal från 1 till n som en vektor av vektorer. "
@@ -9051,7 +9137,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:6983
-@@ -14396,8 +14654,8 @@
+@@ -14396,8 +14647,8 @@
  "See <ulink url=\"http://planetmath.org/Factorial\">Planetmath</ulink> for "
  "more information."
  msgstr ""
@@ -9062,7 +9148,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7007
-@@ -14418,8 +14676,8 @@
+@@ -14418,8 +14669,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7011
  msgid ""
@@ -9073,7 +9159,7 @@
  msgstr ""
  "Se <ulink url=\"http://planetmath.org/FallingFactorial\">Planetmath</ulink> "
  "för mer information."
-@@ -14445,27 +14703,31 @@
+@@ -14445,27 +14696,31 @@
  msgid ""
  "Calculate <varname>n</varname>th Fibonacci number. That is the number "
  "defined recursively by <userinput>Fibonacci(n) = Fibonacci(n-1) + "
@@ -9119,7 +9205,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7040
-@@ -14481,8 +14743,8 @@
+@@ -14481,8 +14736,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7043
  msgid ""
@@ -9130,7 +9216,7 @@
  "non-negative integers. The vector can be given as separate numbers or a "
  "single vector. All the numbers given should have GCD of 1."
  msgstr ""
-@@ -14494,13 +14756,17 @@
+@@ -14494,13 +14749,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7050
  msgid ""
@@ -9155,7 +9241,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7059
-@@ -14518,8 +14784,8 @@
+@@ -14518,8 +14777,8 @@
  msgid ""
  "Galois matrix given a linear combining rule (a_1*x_1+...+a_n*x_n=x_(n+1))."
  msgstr ""
@@ -9166,7 +9252,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7067
-@@ -14538,7 +14804,8 @@
+@@ -14538,7 +14797,8 @@
  "Find the vector <varname>c</varname> of non-negative integers such that "
  "taking the dot product with <varname>v</varname> is equal to n. If not "
  "possible returns <constant>null</constant>. <varname>v</varname> should be "
@@ -9176,7 +9262,7 @@
  msgstr ""
  "Hitta vektorn <varname>c</varname> av icke-negativa heltal så att "
  "skalärprodukten med <varname>v</varname> är lika med n. Om inte möjligt "
-@@ -14548,13 +14815,17 @@
+@@ -14548,13 +14808,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7077
  msgid ""
@@ -9201,7 +9287,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7086
-@@ -14576,9 +14847,9 @@
+@@ -14576,9 +14840,9 @@
  #: C/genius.xml:7090
  msgid ""
  "Harmonic Number, the <varname>n</varname>th harmonic number of order "
@@ -9214,7 +9300,7 @@
  msgstr ""
  "Harmoniskt tal, det <varname>n</varname>:e harmoniska talet av ordning "
  "<varname>r</varname>. Det vill säga summan av <userinput>1/k^r</userinput> "
-@@ -14588,11 +14859,13 @@
+@@ -14588,11 +14852,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7093
  msgid ""
@@ -9232,7 +9318,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7101
-@@ -14608,22 +14881,24 @@
+@@ -14608,22 +14874,24 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7104
  msgid ""
@@ -9268,7 +9354,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7114
-@@ -14659,11 +14934,11 @@
+@@ -14659,11 +14927,11 @@
  msgid ""
  "Calculate multinomial coefficients. Takes a vector of <varname>k</varname> "
  "non-negative integers and computes the multinomial coefficient. This "
@@ -9284,7 +9370,7 @@
  "koefficienten i det homogena polynomet i <varname>k</varname> variabler med "
  "motsvarande potenser."
  
-@@ -14676,32 +14951,34 @@
+@@ -14676,32 +14944,34 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7131
  msgid ""
@@ -9336,7 +9422,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7151
-@@ -14780,9 +15057,9 @@
+@@ -14780,9 +15050,9 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7184
  msgid ""
@@ -9349,7 +9435,7 @@
  msgstr ""
  "Hämta Pascals triangel som en matris. Detta kommer att returnera en "
  "(<varname>i</varname>+1)×(<varname>i</varname>+1) nedåt diagonal matris som "
-@@ -14811,22 +15088,25 @@
+@@ -14811,22 +15081,25 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7199
  msgid ""
@@ -9386,7 +9472,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7209
-@@ -14882,15 +15162,17 @@
+@@ -14882,15 +15155,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7227
  msgid ""
@@ -9413,7 +9499,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7236
-@@ -14916,15 +15198,17 @@
+@@ -14916,15 +15191,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7241
  msgid ""
@@ -9440,7 +9526,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7250
-@@ -14961,11 +15245,12 @@
+@@ -14961,11 +15238,12 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7262
  msgid ""
@@ -9457,7 +9543,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7270
-@@ -14986,11 +15271,11 @@
+@@ -14986,11 +15264,11 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7274
  msgid ""
@@ -9473,7 +9559,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:7276
-@@ -15015,8 +15300,8 @@
+@@ -15015,8 +15293,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7287
  msgid ""
@@ -9484,7 +9570,7 @@
  msgstr ""
  "Beräkna antalet permutationer av storlek <varname>r</varname> av tal från 1 "
  "till <varname>n</varname>."
-@@ -15040,32 +15325,29 @@
+@@ -15040,32 +15318,29 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7307
  msgid ""
@@ -9533,7 +9619,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:7314 C/genius.xml:7334
-@@ -15074,25 +15356,28 @@
+@@ -15074,25 +15349,28 @@
  "limit, then <constant>null</constant> is returned and error is printed."
  msgstr ""
  "Om en uppskattning inom det angivna intervallet inte uppnås inom "
@@ -9572,7 +9658,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7328
-@@ -15103,14 +15388,14 @@
+@@ -15103,14 +15381,14 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7329
  msgid ""
@@ -9591,7 +9677,7 @@
  msgstr ""
  "Hitta integralen för <function>f</function> över intervallet [a,b] med en "
  "adaptiv algoritm som använder Gauss-Kronrod-regeln G7 K15. Den kommer dela "
-@@ -15118,8 +15403,8 @@
+@@ -15118,8 +15396,8 @@
  "eller det absoluta felet är inom <varname>reltol</varname>. Delintervallet "
  "med det största felet delas i två till vi får ett nog litet fel eller till "
  "vi når <link linkend=\"gel-function-"
@@ -9602,7 +9688,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:7337
-@@ -15132,19 +15417,18 @@
+@@ -15132,19 +15410,18 @@
  "<link linkend=\"gel-function-"
  "NumericalIntegral\"><function>NumericalIntegral</function></link>"
  msgstr ""
@@ -9630,7 +9716,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7349
-@@ -15162,8 +15446,8 @@
+@@ -15162,8 +15439,8 @@
  msgstr ""
  "Integration av <varname>f</varname> med sammansatt Simpsons 1/3-regel på "
  "intervallet [a,b] med <varname>n</varname> delintervall med fel "
@@ -9641,7 +9727,7 @@
  "jämnt."
  
  #. (itstool) path: listitem/para
-@@ -15192,22 +15476,24 @@
+@@ -15192,22 +15469,24 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7358 C/genius.xml:7372 C/genius.xml:7386
  msgid ""
@@ -9677,7 +9763,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7369
-@@ -15226,28 +15512,29 @@
+@@ -15226,28 +15505,29 @@
  "subintervals). Normally the 1/3 rule is used. If there is an odd number of "
  "subintervals, the 3/8 rule is used on the last 3 subintervals."
  msgstr ""
@@ -9716,7 +9802,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:7385
-@@ -15284,18 +15571,17 @@
+@@ -15284,18 +15564,17 @@
  #: C/genius.xml:7399 C/genius.xml:7553 C/genius.xml:8975 C/genius.xml:8989
  #: C/genius.xml:9003 C/genius.xml:9017
  msgid ""
@@ -9742,7 +9828,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7409
-@@ -15306,17 +15592,17 @@
+@@ -15306,17 +15585,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7410
  msgid ""
@@ -9769,7 +9855,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:7415
-@@ -15331,10 +15617,8 @@
+@@ -15331,10 +15610,8 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7426
@@ -9782,7 +9868,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7428
-@@ -15346,31 +15630,37 @@
+@@ -15346,31 +15623,37 @@
  #: C/genius.xml:7429
  msgid ""
  "Return a function that is a Fourier series with the coefficients given by "
@@ -9836,7 +9922,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7446
-@@ -15490,8 +15780,8 @@
+@@ -15490,8 +15773,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7499
  msgid ""
@@ -9847,7 +9933,7 @@
  msgstr ""
  "Testa och se om en reellvärd funktion är kontinuerlig vid x0 genom att "
  "beräkna gränsvärdet där."
-@@ -15565,8 +15855,8 @@
+@@ -15565,8 +15848,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7533
  msgid ""
@@ -9858,7 +9944,7 @@
  msgstr ""
  "Beräkna gränsvärdet för en reellvärd funktion vid x0. Försöker beräkna både "
  "vänster- och högergränsvärden."
-@@ -15584,7 +15874,8 @@
+@@ -15584,7 +15867,8 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:7541
@@ -9868,7 +9954,7 @@
  msgstr ""
  "Integration enligt mittpunktsregeln på intervallet [a,b] med n delintervall."
  
-@@ -15617,11 +15908,11 @@
+@@ -15617,11 +15901,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7561
  msgid ""
@@ -9884,7 +9970,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7563
-@@ -15633,32 +15924,32 @@
+@@ -15633,32 +15917,32 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7564
  msgid ""
@@ -9933,7 +10019,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7585
-@@ -15670,17 +15961,17 @@
+@@ -15670,17 +15954,17 @@
  #: C/genius.xml:7586
  msgid ""
  "Return a function that is the Fourier series of <function>f</function> with "
@@ -9959,7 +10045,7 @@
  "trigonometriska reella serien som byggs upp av sinus och cosinus. "
  "Koefficienterna beräknas med numerisk integration med <link linkend=\"gel-"
  "function-NumericalIntegral\"><function>NumericalIntegral</function></link>."
-@@ -15688,11 +15979,11 @@
+@@ -15688,11 +15972,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7603
  msgid ""
@@ -9975,7 +10061,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7605
-@@ -15703,47 +15994,53 @@
+@@ -15703,47 +15987,53 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7606
  msgid ""
@@ -10058,7 +10144,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7630
-@@ -15754,30 +16051,31 @@
+@@ -15754,30 +16044,31 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7631
  msgid ""
@@ -10106,7 +10192,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7651
-@@ -15788,41 +16086,46 @@
+@@ -15788,41 +16079,46 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7652
  msgid ""
@@ -10176,7 +10262,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7673
-@@ -15834,17 +16137,18 @@
+@@ -15834,17 +16130,18 @@
  #: C/genius.xml:7674
  msgid ""
  "Return a function that is the sine Fourier series of <function>f</function> "
@@ -10204,7 +10290,7 @@
  "sinustermer. Serien beräknas upp till <varname>N</varname>:e deltonen. "
  "Koefficienterna beräknas med numerisk integration med <link linkend=\"gel-"
  "function-NumericalIntegral\"><function>NumericalIntegral</function></link>."
-@@ -15868,11 +16172,11 @@
+@@ -15868,11 +16165,11 @@
  "AdaptiveGaussKronrod\"><function>AdaptiveGaussKronrod</function></link>, "
  "which implements an adaptive algorithm based on the Gauss-Kronrod G7 K15 "
  "rule. It is possible that <constant>null</constant> is returned if the "
@@ -10220,7 +10306,7 @@
  "AdaptiveGaussKronrod\"><function>AdaptiveGaussKronrod</function></link>, "
  "vilken implementerar en adaptiv algoritm baserad på Gauss-Kronrod-regeln G7 "
  "K15. Det är möjligt att <constant>null</constant> returneras om algoritmen "
-@@ -15905,32 +16209,35 @@
+@@ -15905,32 +16202,35 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7713
  msgid ""
@@ -10267,7 +10353,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7723
-@@ -15957,37 +16264,37 @@
+@@ -15957,37 +16257,37 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7732
  msgid ""
@@ -10322,7 +10408,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7750
-@@ -16003,11 +16310,11 @@
+@@ -16003,11 +16303,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7756
  msgid ""
@@ -10338,7 +10424,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7758
-@@ -16038,9 +16345,9 @@
+@@ -16038,9 +16338,9 @@
  "defined on the interval <userinput>[a,b]</userinput> and has period "
  "<userinput>b-a</userinput>."
  msgstr ""
@@ -10351,7 +10437,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:7770
-@@ -16086,9 +16393,11 @@
+@@ -16086,9 +16386,11 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7794
  msgid ""
@@ -10365,7 +10451,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7799
-@@ -16104,20 +16413,20 @@
+@@ -16104,20 +16406,20 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7802
  msgid ""
@@ -10394,7 +10480,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7811
-@@ -16133,11 +16442,11 @@
+@@ -16133,11 +16435,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7817
  msgid ""
@@ -10410,7 +10496,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:7819
-@@ -16200,11 +16509,13 @@
+@@ -16200,11 +16502,13 @@
  #: C/genius.xml:7844 C/genius.xml:7857 C/genius.xml:7870 C/genius.xml:7883
  #: C/genius.xml:7896 C/genius.xml:7909
  msgid ""
@@ -10429,7 +10515,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7853
-@@ -16263,8 +16574,8 @@
+@@ -16263,8 +16567,8 @@
  "Bessel function of the second kind of order 0. Only implemented for real "
  "numbers."
  msgstr ""
@@ -10440,7 +10526,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7892
-@@ -16283,8 +16594,8 @@
+@@ -16283,8 +16587,8 @@
  "Bessel function of the second kind of order 1. Only implemented for real "
  "numbers."
  msgstr ""
@@ -10451,7 +10537,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7905
-@@ -16362,13 +16673,15 @@
+@@ -16362,13 +16666,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7939
  msgid ""
@@ -10474,7 +10560,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7948
-@@ -16421,13 +16734,15 @@
+@@ -16421,13 +16727,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7966
  msgid ""
@@ -10495,7 +10581,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:7975
-@@ -16479,11 +16794,13 @@
+@@ -16479,11 +16787,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:7995 C/genius.xml:8015
  msgid ""
@@ -10513,7 +10599,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8004
-@@ -16507,8 +16824,8 @@
+@@ -16507,8 +16817,8 @@
  msgstr ""
  "Minus-ett-grenen av Lamberts W-funktion beräknad endast för reella värden "
  "större än eller lika med <userinput>-1/e</userinput> och mindre än 0. Det "
@@ -10524,7 +10610,7 @@
  "LambertW\"><function>LambertW</function></link> för huvudgrenen."
  
  #. (itstool) path: varlistentry/term
-@@ -16547,14 +16864,17 @@
+@@ -16547,14 +16857,17 @@
  #: C/genius.xml:8035 C/genius.xml:8048 C/genius.xml:8061 C/genius.xml:8074
  #: C/genius.xml:8087
  msgid ""
@@ -10549,7 +10635,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8044
-@@ -16579,11 +16899,11 @@
+@@ -16579,11 +16892,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8057
  msgid ""
@@ -10565,7 +10651,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:8059
-@@ -16603,11 +16923,11 @@
+@@ -16603,11 +16916,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8070
  msgid ""
@@ -10581,7 +10667,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:8072
-@@ -16621,17 +16941,17 @@
+@@ -16621,17 +16934,17 @@
  "Moebius mapping using the cross ratio taking infinity to 1 and z3,z4 to 0 "
  "and infinity respectively."
  msgstr ""
@@ -10605,7 +10691,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:8085
-@@ -16645,8 +16965,8 @@
+@@ -16645,8 +16958,8 @@
  "Moebius mapping using the cross ratio taking infinity to 0 and z2,z4 to 1 "
  "and infinity respectively."
  msgstr ""
@@ -10616,7 +10702,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8096
-@@ -16709,13 +17029,17 @@
+@@ -16709,13 +17022,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8117
  msgid ""
@@ -10641,7 +10727,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8126
-@@ -16731,8 +17055,8 @@
+@@ -16731,8 +17048,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8129
  msgid ""
@@ -10652,7 +10738,7 @@
  msgstr ""
  "Enhetsstegfunktionen är 0 för x&lt;0, 1 annars. Detta är integralen för "
  "Diracs delta-funktion. Också kallad Heavisidefunktionen."
-@@ -16740,8 +17064,8 @@
+@@ -16740,8 +17057,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8130
  msgid ""
@@ -10663,7 +10749,7 @@
  msgstr ""
  "Se <ulink url=\"https://en.wikipedia.org/wiki/Unit_step\">Wikipedia</ulink> "
  "för mer information."
-@@ -16760,11 +17084,11 @@
+@@ -16760,11 +17077,11 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8141
  msgid ""
@@ -10679,7 +10765,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8149
-@@ -16812,13 +17136,13 @@
+@@ -16812,13 +17129,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8168
  msgid ""
@@ -10699,7 +10785,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:8171
-@@ -16856,23 +17180,27 @@
+@@ -16856,23 +17173,27 @@
  "one real solution."
  msgstr ""
  "Beräkna rötter för ett tredjegradspolynom med formel. Polynomet ska anges "
@@ -10736,7 +10822,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8209
-@@ -16891,16 +17219,16 @@
+@@ -16891,16 +17212,16 @@
  "Use classical Euler's method to numerically solve y'=f(x,y) for initial "
  "<varname>x0</varname>, <varname>y0</varname> going to <varname>x1</varname> "
  "with <varname>n</varname> increments, returns <varname>y</varname> at "
@@ -10760,7 +10846,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:8222 C/genius.xml:8263 C/genius.xml:8468 C/genius.xml:8506
-@@ -16913,20 +17241,24 @@
+@@ -16913,20 +17234,24 @@
  msgstr ""
  "System kan lösas genom att helt enkelt låta <varname>y</varname> vara en "
  "(kolumn)vektor överallt. Det vill säga, <varname>y0</varname> kan vara en "
@@ -10795,7 +10881,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8238
-@@ -16947,17 +17279,18 @@
+@@ -16947,17 +17272,18 @@
  "with <varname>n</varname> increments, returns an <userinput>n+1</userinput> "
  "by 2 matrix with the <varname>x</varname> and <varname>y</varname> values. "
  "Unless you explicitly want to use Euler's method, you should really think "
@@ -10823,7 +10909,7 @@
  "RungeKuttaFull\">RungeKuttaFull</link> för lösning av ODE. Lämplig för att "
  "koppla ihop med <link linkend=\"gel-function-"
  "LinePlotDrawLine\">LinePlotDrawLine</link> eller <link linkend=\"gel-"
-@@ -17005,11 +17338,11 @@
+@@ -17005,11 +17331,11 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8270 C/genius.xml:8513
  msgid ""
@@ -10839,7 +10925,7 @@
  msgstr ""
  "Utdata för ett system är fortfarande en n×2-matris där den andra posten är "
  "en vektor. Om du vill rita linjen, se till att använda radvektorer och "
-@@ -17031,32 +17364,32 @@
+@@ -17031,32 +17357,32 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8298
  msgid ""
@@ -10891,7 +10977,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:8309
-@@ -17067,33 +17400,32 @@
+@@ -17067,33 +17393,32 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8310
  msgid ""
@@ -10944,7 +11030,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:8321
-@@ -17104,21 +17436,21 @@
+@@ -17104,21 +17429,21 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8322
  msgid ""
@@ -10979,7 +11065,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8329
-@@ -17135,24 +17467,26 @@
+@@ -17135,24 +17460,26 @@
  #: C/genius.xml:8332
  msgid ""
  "Find root of a function using the secant method. <varname>a</varname> and "
@@ -11020,7 +11106,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8341
-@@ -17181,28 +17515,32 @@
+@@ -17181,28 +17508,32 @@
  "<varname>ddf</varname> är andraderivatan av <varname>f</varname>. "
  "<varname>gissning</varname> är den ursprungliga gissningen. Funktionen "
  "returnerar efter att två på varandra följande värden är inom "
@@ -11062,7 +11148,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:8354 C/genius.xml:8380 C/genius.xml:8722
-@@ -17212,11 +17550,13 @@
+@@ -17212,11 +17543,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8359
  msgid ""
@@ -11080,7 +11166,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8368
-@@ -17242,38 +17582,44 @@
+@@ -17242,38 +17575,44 @@
  "Hitta nollor med Newtons metod. <varname>f</varname> är funktionen och "
  "<varname>df</varname> är derivatan av <varname>f</varname>. "
  "<varname>gissning</varname> är den ursprungliga gissningen. Funktionen "
@@ -11139,7 +11225,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8394
-@@ -17290,14 +17636,14 @@
+@@ -17290,14 +17629,14 @@
  #: C/genius.xml:8397
  msgid ""
  "Compute roots of a polynomial (degrees 1 through 4) using one of the "
@@ -11160,7 +11246,7 @@
  "<userinput>[1,2,0,4]</userinput>. Returnerar en kolumnvektor av lösningarna."
  
  #. (itstool) path: listitem/para
-@@ -17328,28 +17674,33 @@
+@@ -17328,28 +17667,33 @@
  #: C/genius.xml:8419
  msgid ""
  "Compute roots of a quadratic (degree 2) polynomial using the quadratic "
@@ -11211,7 +11297,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8437
-@@ -17372,22 +17723,26 @@
+@@ -17372,22 +17716,26 @@
  "solutions."
  msgstr ""
  "Beräkna rötter för ett fjärdegradspolynom med formel. Polynomet ska anges "
@@ -11247,7 +11333,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8458
-@@ -17405,26 +17760,27 @@
+@@ -17405,26 +17753,27 @@
  msgid ""
  "Use classical non-adaptive fourth order Runge-Kutta method to numerically "
  "solve y'=f(x,y) for initial <varname>x0</varname>, <varname>y0</varname> "
@@ -11286,7 +11372,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8484
-@@ -17442,20 +17798,20 @@
+@@ -17442,20 +17791,20 @@
  msgid ""
  "Use classical non-adaptive fourth order Runge-Kutta method to numerically "
  "solve y'=f(x,y) for initial <varname>x0</varname>, <varname>y0</varname> "
@@ -11319,7 +11405,7 @@
  
  #. (itstool) path: para/screen
  #: C/genius.xml:8501
-@@ -17525,12 +17881,14 @@
+@@ -17525,12 +17874,14 @@
  #: C/genius.xml:8550 C/genius.xml:8615
  msgid ""
  "See <ulink url=\"https://en.wikipedia.org/wiki/Mean\">Wikipedia</ulink> or "
@@ -11339,7 +11425,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8559
-@@ -17546,8 +17904,8 @@
+@@ -17546,8 +17897,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8562
  msgid ""
@@ -11350,7 +11436,7 @@
  msgstr ""
  "Integral av GaussFunction från 0 till <varname>x</varname> (area under "
  "normalkurvan)."
-@@ -17555,15 +17913,17 @@
+@@ -17555,15 +17906,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8563 C/genius.xml:8576
  msgid ""
@@ -11377,7 +11463,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8572
-@@ -17605,22 +17965,24 @@
+@@ -17605,22 +17958,24 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8591 C/genius.xml:8629
  msgid ""
@@ -11411,7 +11497,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:8602
-@@ -17686,11 +18048,11 @@
+@@ -17686,11 +18041,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8638
  msgid ""
@@ -11427,7 +11513,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:8640
-@@ -17805,11 +18167,13 @@
+@@ -17805,11 +18160,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8687
  msgid ""
@@ -11445,7 +11531,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8695
-@@ -17866,10 +18230,10 @@
+@@ -17866,10 +18223,10 @@
  msgstr ""
  "Hitta en rot av ett polynom med Newtons metod. <varname>poly</varname> är "
  "polynomet som en vektor och <varname>gissning</varname> är den ursprungliga "
@@ -11460,7 +11546,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:8719
-@@ -17883,8 +18247,12 @@
+@@ -17883,8 +18240,12 @@
  #. (itstool) path: para/screen
  #: C/genius.xml:8724
  #, no-wrap
@@ -11475,7 +11561,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8735
-@@ -18041,8 +18409,8 @@
+@@ -18041,8 +18402,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8808
  msgid ""
@@ -11486,7 +11572,7 @@
  msgstr ""
  "Returnerar <constant>true</constant> (sant) om X är en delmängd av Y (X och "
  "Y är vektorer som föreställer att vara mängder)."
-@@ -18077,8 +18445,8 @@
+@@ -18077,8 +18438,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8824
  msgid ""
@@ -11497,7 +11583,7 @@
  msgstr ""
  "Returnerar den mängdteoretiska differensen X-Y (X och Y är vektorer som "
  "föreställer att vara mängder)."
-@@ -18131,10 +18499,8 @@
+@@ -18131,10 +18492,8 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8852
@@ -11510,7 +11596,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:8854
-@@ -18186,8 +18552,8 @@
+@@ -18186,8 +18545,8 @@
  "function-StringToASCII\"><function>StringToASCII</function></link>."
  msgstr ""
  "Konvertera en vektor av ASCII-värden till en sträng. Se även <link "
@@ -11521,7 +11607,7 @@
  
  #. (itstool) path: para/screen
  #: C/genius.xml:8884
-@@ -18202,8 +18568,8 @@
+@@ -18202,8 +18561,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:8888 C/genius.xml:8928
  msgid ""
@@ -11532,7 +11618,7 @@
  msgstr ""
  "Se <ulink url=\"https://en.wikipedia.org/wiki/ASCII\">Wikipedia</ulink> för "
  "mer information."
-@@ -18269,12 +18635,12 @@
+@@ -18269,12 +18628,12 @@
  #: C/genius.xml:8918
  msgid ""
  "Convert a string to a (row) vector of ASCII values. See also <link "
@@ -11549,7 +11635,7 @@
  
  #. (itstool) path: para/screen
  #: C/genius.xml:8924
-@@ -18301,14 +18667,14 @@
+@@ -18301,14 +18660,14 @@
  #: C/genius.xml:8939
  msgid ""
  "Convert a string to a (row) vector of 0-based alphabet values (positions in "
@@ -11568,7 +11654,7 @@
  
  #. (itstool) path: para/screen
  #: C/genius.xml:8947
-@@ -18346,8 +18712,8 @@
+@@ -18346,8 +18705,8 @@
  "Attempt to symbolically differentiate the function f, where f is a function "
  "of one variable."
  msgstr ""
@@ -11579,7 +11665,7 @@
  
  #. (itstool) path: para/screen
  #: C/genius.xml:8969
-@@ -18365,10 +18731,8 @@
+@@ -18365,10 +18724,8 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:8983
@@ -11592,7 +11678,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:8985
-@@ -18384,17 +18748,15 @@
+@@ -18384,17 +18741,15 @@
  "silent. (See <link linkend=\"gel-function-"
  "SymbolicDerivative\"><function>SymbolicDerivative</function></link>)"
  msgstr ""
@@ -11615,7 +11701,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:8999
-@@ -18406,21 +18768,21 @@
+@@ -18406,21 +18761,21 @@
  #: C/genius.xml:9000
  msgid ""
  "Attempt to symbolically differentiate a function n times. (See <link "
@@ -11645,7 +11731,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:9013
-@@ -18435,18 +18797,19 @@
+@@ -18435,18 +18790,19 @@
  "<constant>null</constant> on failure (See <link linkend=\"gel-function-"
  "SymbolicNthDerivative\"><function>SymbolicNthDerivative</function></link>)"
  msgstr ""
@@ -11671,7 +11757,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:9027
-@@ -18492,8 +18855,8 @@
+@@ -18492,8 +18848,8 @@
  msgstr ""
  "Exportera innehållet för graffönstret till en fil. Typen är en sträng som "
  "anger filtypen att använda, \"png\", \"eps\" eller \"ps\". Om typen inte är "
@@ -11682,7 +11768,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:9051
-@@ -18562,17 +18925,18 @@
+@@ -18562,17 +18918,18 @@
  "plotting window as <varname>x1</varname>, <varname>x2</varname>, "
  "<varname>y1</varname>, <varname>y2</varname>. If limits are not specified, "
  "then the currently set limits apply (See <link linkend=\"gel-function-"
@@ -11708,7 +11794,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:9087 C/genius.xml:9131 C/genius.xml:9329 C/genius.xml:9448
-@@ -18643,27 +19007,30 @@
+@@ -18643,27 +19000,30 @@
  #: C/genius.xml:9118
  msgid ""
  "Plot a parametric complex valued function with a line. First comes the "
@@ -11749,7 +11835,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9141
-@@ -18685,8 +19052,9 @@
+@@ -18685,8 +19045,9 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:9145
  msgid ""
@@ -11761,7 +11847,7 @@
  "<varname>x2</varname>,<varname>y2</varname> can be replaced by an "
  "<varname>n</varname> by 2 matrix for a longer polyline. Alternatively the "
  "vector <varname>v</varname> may be a column vector of complex numbers, that "
-@@ -18694,12 +19062,13 @@
+@@ -18694,12 +19055,13 @@
  "considered a point in the plane."
  msgstr ""
  "Rita en linje från <varname>x1</varname>,<varname>y1</varname> till "
@@ -11781,7 +11867,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:9155
-@@ -18714,18 +19083,18 @@
+@@ -18714,18 +19076,18 @@
  msgstr ""
  "Extra parametrar kan läggas till för att ange linjefärg, tjocklek, pilar, "
  "graffönstret eller förklaring. Du kan göra detta genom att lägga till en "
@@ -11807,7 +11893,7 @@
  msgstr ""
  "Om linjen ska behandlas som en fylld polygon som är fylld med den angivna "
  "färgen kan du ange argumentet <userinput>\"filled\"</userinput>. Sedan "
-@@ -18747,11 +19116,11 @@
+@@ -18747,11 +19109,11 @@
  msgstr ""
  "Färgen ska vara antingen en sträng som indikerar det vanliga engelska ordet "
  "för färgen som GTK kommer känna igen, som <userinput>\"red\"</userinput>, "
@@ -11824,7 +11910,7 @@
  "version 1.0.18 färgen också anges som en reell vektor som anger de röda "
  "gröna och blåa komponenterna där komponenterna är mellan 0 och 1, t.ex. "
  "<userinput>[1.0,0.5,0.1]</userinput>."
-@@ -18759,15 +19128,15 @@
+@@ -18759,15 +19121,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:9180 C/genius.xml:9255
  msgid ""
@@ -11845,7 +11931,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:9187
-@@ -18855,13 +19224,13 @@
+@@ -18855,13 +19217,13 @@
  "is an <varname>n</varname> by 1 matrix and each complex number is then "
  "considered a point in the plane."
  msgstr ""
@@ -11865,7 +11951,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:9235
-@@ -18869,8 +19238,8 @@
+@@ -18869,8 +19231,8 @@
  "Extra parameters can be added to specify color, thickness, the plotting "
  "window, or legend. You can do this by adding an argument string "
  "<userinput>\"color\"</userinput>, <userinput>\"thickness\"</userinput>, "
@@ -11876,7 +11962,7 @@
  "legend."
  msgstr ""
  "Extra parametrar kan läggas till för att ange färg, tjocklek, graffönstret "
-@@ -18895,11 +19264,11 @@
+@@ -18895,11 +19257,11 @@
  msgstr ""
  "Färgen ska vara antingen en sträng som indikerar det vanliga engelska ordet "
  "för färgen som GTK kommer känna igen, som <userinput>\"red\"</userinput>, "
@@ -11893,7 +11979,7 @@
  "också anges som en reell vektor som anger de röda gröna och blåa "
  "komponenterna där komponenterna är mellan 0 och 1."
  
-@@ -18931,8 +19300,8 @@
+@@ -18931,8 +19293,8 @@
  "Till skillnad från många andra funktioner som inte bryr sig om de tar en "
  "kolumn- eller radvektor så måste på grund av möjliga tvetydigheter punkter "
  "som anges som en vektor av komplexa tal alltid anges som en kolumnvektor. "
@@ -11904,7 +11990,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:9283
-@@ -18947,10 +19316,8 @@
+@@ -18947,10 +19309,8 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9292
@@ -11917,7 +12003,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:9294
-@@ -18964,19 +19331,20 @@
+@@ -18964,19 +19324,20 @@
  "Returns a row vector of a point on the line plot corresponding to the "
  "current mouse location. If the line plot is not visible, then prints an "
  "error and returns <constant>null</constant>. In this case you should run "
@@ -11946,7 +12032,7 @@
  "LinePlotWaitForClick\"><function>LinePlotWaitForClick</function></link>."
  
  #. (itstool) path: varlistentry/term
-@@ -19022,18 +19390,19 @@
+@@ -19022,18 +19383,19 @@
  "<varname>t</varname> limits as <userinput>t1,t2,tinc</userinput>, then "
  "optionally the limits as <userinput>x1,x2,y1,y2</userinput>."
  msgstr ""
@@ -11973,7 +12059,7 @@
  msgstr ""
  "Om x- och y-gränser inte anges kommer de aktuellt inställda gränserna att "
  "användas (Se <link linkend=\"gel-function-"
-@@ -19086,12 +19455,12 @@
+@@ -19086,12 +19448,12 @@
  "Freeze drawing of the canvas plot temporarily. Useful if you need to draw a "
  "bunch of elements and want to delay drawing everything to avoid flicker in "
  "an animation. After everything has been drawn you should call <link "
@@ -11990,7 +12076,7 @@
  "function-PlotCanvasThaw\"><function>PlotCanvasThaw</function></link>."
  
  #. (itstool) path: listitem/para
-@@ -19165,11 +19534,11 @@
+@@ -19165,11 +19527,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9404
  msgid ""
@@ -12006,7 +12092,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:9406
-@@ -19185,13 +19554,12 @@
+@@ -19185,13 +19547,12 @@
  "function."
  msgstr ""
  "Rensar bort lösningarna som ritats av funktionen <link linkend=\"gel-"
@@ -12023,7 +12109,7 @@
  msgstr ""
  "<anchor id=\"gel-function-SlopefieldDrawSolution\"/>SlopefieldDrawSolution"
  
-@@ -19206,19 +19574,19 @@
+@@ -19206,19 +19567,19 @@
  msgid ""
  "When a slope field plot is active, draw a solution with the specified "
  "initial condition. The standard Runge-Kutta method is used with increment "
@@ -12051,7 +12137,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9433
-@@ -19242,25 +19610,29 @@
+@@ -19242,25 +19603,29 @@
  msgid ""
  "Plot a slope field. The function <varname>func</varname> should take two "
  "real numbers <varname>x</varname> and <varname>y</varname>, or a single "
@@ -12091,7 +12177,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9462
-@@ -19300,8 +19672,8 @@
+@@ -19300,8 +19665,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:9469
  msgid ""
@@ -12102,7 +12188,7 @@
  "<varname>x2</varname>, <varname>y1</varname>, <varname>y2</varname>, "
  "<varname>z1</varname>, <varname>z2</varname>. If limits are not specified, "
  "then the currently set limits apply (See <link linkend=\"gel-function-"
-@@ -19313,14 +19685,14 @@
+@@ -19313,14 +19678,14 @@
  "<varname>x2</varname>, <varname>y1</varname>, <varname>y2</varname>, "
  "<varname>z1</varname>, <varname>z2</varname>. Om gränser inte anges kommer "
  "de aktuellt inställda gränserna att användas (Se <link linkend=\"gel-"
@@ -12121,7 +12207,7 @@
  msgstr ""
  "Om z-gränserna inte är angivna kommer maximi- och minimivärdena för "
  "funktionen att användas."
-@@ -19406,13 +19778,13 @@
+@@ -19406,13 +19771,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:9513
  msgid ""
@@ -12140,7 +12226,7 @@
  "multipel av 3 och därmed innehåller tripplarna av x, y, z. Data ska "
  "innehålla minst 3 punkter."
  
-@@ -19420,10 +19792,10 @@
+@@ -19420,10 +19785,10 @@
  #: C/genius.xml:9520
  msgid ""
  "Optionally we can give the label and also optionally the limits. If limits "
@@ -12155,7 +12241,7 @@
  msgstr ""
  "Valfritt kan vi ange etiketten och valfritt även gränserna. Om gränserna "
  "inte anges beräknas de från data, <link linkend=\"gel-function-"
-@@ -19499,22 +19871,22 @@
+@@ -19499,22 +19864,22 @@
  "Plot a surface from regular rectangular data. The data is given in a n by m "
  "matrix where the rows are the x coordinate and the columns are the y "
  "coordinate. The x coordinate is divided into equal n-1 subintervals and y "
@@ -12191,7 +12277,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:9568
-@@ -19522,7 +19894,8 @@
+@@ -19522,7 +19887,8 @@
  "Optionally we can give the label, if label is not given then empty label is "
  "used."
  msgstr ""
@@ -12201,7 +12287,7 @@
  
  #. (itstool) path: para/screen
  #: C/genius.xml:9574
-@@ -19558,47 +19931,50 @@
+@@ -19558,47 +19924,50 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:9589
  msgid ""
@@ -12275,7 +12361,7 @@
  
  #. (itstool) path: para/screen
  #: C/genius.xml:9630
-@@ -19617,10 +19993,8 @@
+@@ -19617,10 +19986,8 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9641
@@ -12288,7 +12374,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:9643
-@@ -19637,16 +20011,17 @@
+@@ -19637,16 +20004,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:9645
  msgid ""
@@ -12315,7 +12401,7 @@
  
  # * TODO: Syntaxfel i första raden
  # 20220905: ser inget problem, fixat?
-@@ -19663,11 +20038,11 @@
+@@ -19663,11 +20031,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9695
  msgid ""
@@ -12331,7 +12417,7 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:9697
-@@ -19679,12 +20054,12 @@
+@@ -19679,12 +20047,12 @@
  #: C/genius.xml:9698
  msgid ""
  "Clears the solutions drawn by the <link linkend=\"gel-function-"
@@ -12348,7 +12434,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:9703 C/genius.xml:9722
-@@ -19712,18 +20087,18 @@
+@@ -19712,18 +20080,18 @@
  "<varname>dt</varname> for an interval of length <varname>tlen</varname>. "
  "Solutions stay on the graph until a different plot is shown or until you "
  "call <link linkend=\"gel-function-"
@@ -12376,7 +12462,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9727
-@@ -19746,43 +20121,48 @@
+@@ -19746,43 +20114,48 @@
  #: C/genius.xml:9731
  msgid ""
  "Plot a two dimensional vector field. The function <varname>funcx</varname> "
@@ -12446,7 +12532,7 @@
  
  #. (itstool) path: chapter/title
  #: C/genius.xml:9771
-@@ -19840,11 +20220,11 @@
+@@ -19840,11 +20213,11 @@
  #. (itstool) path: chapter/para
  #: C/genius.xml:9788
  msgid ""
@@ -12463,7 +12549,7 @@
  msgstr ""
  "Detta är en direkt portering av fakultetsfunktionen från manualsidan för "
  "<application>bc</application>. Syntaxen verkar liknande som i "
-@@ -19862,8 +20242,8 @@
+@@ -19862,8 +20235,8 @@
  #: C/genius.xml:9797
  msgid ""
  "By far the easiest way to define a factorial function would be using the "
@@ -12474,7 +12560,7 @@
  msgstr ""
  "Det absolut enklaste sättet att definiera en fakultetsfunktion är att "
  "använda produktloopen enligt följande. Detta är inte bara kortast och "
-@@ -19963,16 +20343,16 @@
+@@ -19963,16 +20336,16 @@
  msgid ""
  "Here is a larger example, this basically redefines the internal <link "
  "linkend=\"gel-function-ref\"><function>ref</function></link> function to "
@@ -12499,7 +12585,7 @@
  
  #. (itstool) path: chapter/title
  #: C/genius.xml:9858
-@@ -19983,16 +20363,17 @@
+@@ -19983,16 +20356,17 @@
  #: C/genius.xml:9860
  msgid ""
  "To configure <application>Genius Mathematics Tool</application>, choose "
@@ -12527,7 +12613,7 @@
  
  #. (itstool) path: note/title
  #: C/genius.xml:9870
-@@ -20005,8 +20386,8 @@
+@@ -20005,8 +20379,8 @@
  "Many of the settings in Genius are simply global variables, and can be "
  "evaluated and assigned to in the same way as normal variables. See <xref "
  "linkend=\"genius-gel-variables\"/> about evaluating and assigning to "
@@ -12538,7 +12624,7 @@
  msgstr ""
  "Många av inställningarna i Genius är helt enkelt globala variabler, och kan "
  "evalueras och tilldelas till på samma sätt som vanliga variabler. Se <xref "
-@@ -20023,11 +20404,11 @@
+@@ -20023,11 +20397,11 @@
  #. (itstool) path: note/para
  #: C/genius.xml:9878
  msgid ""
@@ -12554,7 +12640,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:9886
-@@ -20088,8 +20469,8 @@
+@@ -20088,8 +20462,8 @@
  "than a line) (<link linkend=\"gel-function-"
  "FullExpressions\"><function>FullExpressions</function></link>)"
  msgstr ""
@@ -12565,7 +12651,7 @@
  "FullExpressions\"><function>FullExpressions</function></link>)"
  
  #. (itstool) path: varlistentry/term
-@@ -20111,10 +20492,11 @@
+@@ -20111,10 +20485,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9931
  msgid ""
@@ -12580,7 +12666,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:9935
-@@ -20130,8 +20512,8 @@
+@@ -20130,8 +20505,8 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9942
  msgid ""
@@ -12591,7 +12677,7 @@
  msgstr ""
  "<guilabel>Klipp endast tal när ett annat tal är större än 10^-x</guilabel>"
  
-@@ -20139,14 +20521,16 @@
+@@ -20139,14 +20514,16 @@
  #: C/genius.xml:9946
  msgid ""
  "When to chop output. This is set by the parameter <link linkend=\"gel-"
@@ -12616,7 +12702,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9953
-@@ -20160,9 +20544,9 @@
+@@ -20160,9 +20537,9 @@
  "options</guilabel> frame be remembered for next session. Does not apply to "
  "the <guilabel>Error/Info output options</guilabel> frame."
  msgstr ""
@@ -12629,7 +12715,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:9959
-@@ -20170,7 +20554,8 @@
+@@ -20170,7 +20547,8 @@
  "If unchecked, either the default or any previously saved settings are used "
  "each time Genius starts up. Note that settings are saved at the end of the "
  "session, so if you wish to change the defaults check this box, restart "
@@ -12639,7 +12725,7 @@
  msgstr ""
  "Om ej ikryssad kommer antingen standardinställningen eller tidigare sparade "
  "inställningar användas varje gång Genius startas. Observera att "
-@@ -20257,20 +20642,21 @@
+@@ -20257,20 +20635,21 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:10029
  msgid ""
@@ -12675,7 +12761,7 @@
  
  #. (itstool) path: sect1/title
  #: C/genius.xml:10041
-@@ -20290,18 +20676,18 @@
+@@ -20290,18 +20669,18 @@
  "changing this only affects newly computed quantities. Old values stored in "
  "variables are obviously still in the old precision and if you want to have "
  "them more precise you will have to recompute them. Exceptions to this are "
@@ -12701,7 +12787,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:10062
-@@ -20314,8 +20700,8 @@
+@@ -20314,8 +20693,8 @@
  "Should the precision setting be remembered for the next session. If "
  "unchecked, either the default or any previously saved setting is used each "
  "time Genius starts up. Note that settings are saved at the end of the "
@@ -12712,7 +12798,7 @@
  msgstr ""
  "Ska precisionsinställningen kommas ihåg för nästa session. Om ej ikryssad "
  "används antingen standardinställningen eller någon tidigare sparad "
-@@ -20392,9 +20778,9 @@
+@@ -20392,9 +20771,9 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:10129
  msgid ""
@@ -12725,7 +12811,7 @@
  "uses too much memory, such as a recursion without end. This could slow your "
  "computer and make it hard to even interrupt the program."
  msgstr ""
-@@ -20407,19 +20793,19 @@
+@@ -20407,19 +20786,19 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:10137
  msgid ""
@@ -12758,7 +12844,7 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:10145
-@@ -20441,20 +20827,20 @@
+@@ -20441,20 +20820,20 @@
  "<application>Genius Mathematics Tool</application> was written by Jiří "
  "(George) Lebl (<email>jiri.lebl@gmail.com</email>). The history of "
  "<application>Genius Mathematics Tool</application> goes back to late 1997. "
@@ -12787,7 +12873,7 @@
  
  #. (itstool) path: chapter/para
  #: C/genius.xml:10168
-@@ -20480,17 +20866,18 @@
+@@ -20480,17 +20859,18 @@
  "Detta program distribueras under villkoren i GNU General Public License, "
  "publicerad av Free Software Foundation, antingen version 3 eller (om du så "
  "vill) någon senare version. En kopia av denna licens kan hittas på denna "
@@ -12811,7 +12897,7 @@
  msgstr ""
  "Jiří Lebl fick under diverse delar av utvecklingen stöd för arbetet av NSF-"
  "stipendierna DMS 0900885, DMS 1362337, the University of Illinois at Urbana-"
-@@ -20500,17 +20887,17 @@
+@@ -20500,17 +20880,17 @@
  
  #~ msgid ""
  #~ "The unitary minus operates in a different fashion depending on where it "
@@ -12837,7 +12923,7 @@
  #~ "<userinput>(-1)^k</userinput>, men <userinput>-foo(1)^k</userinput> är "
  #~ "verkligen <userinput>-(foo(1)^k)</userinput>. Så var aktsam över hur du "
  #~ "använder det, och om du är osäker, lägg till parenteser."
-@@ -20523,16 +20910,16 @@
+@@ -20523,16 +20903,16 @@
  #~ "NumericalIntegral\"><function>NumericalIntegral</function></link>."
  
  #~ msgid ""
@@ -12861,7 +12947,7 @@
  #~ msgstr ""
  #~ "Integration efter regel inställd i NumericalIntegralFunction av f från a "
  #~ "till b med NumericalIntegralSteps steg. Som standard är det "
-@@ -20605,33 +20992,25 @@
+@@ -20605,33 +20985,25 @@
  #~ msgstr "Hjälp"
  
  #~ msgid ""
@@ -12908,7 +12994,7 @@
  #~ "</screen>"
  
  #~ msgid "Shows the line plotting window."
-@@ -20653,17 +21032,13 @@
+@@ -20653,17 +21025,13 @@
  #~ msgstr "Absolutbelopp för den komplexa cosinusfunktionen."
  
  #~ msgid ""
