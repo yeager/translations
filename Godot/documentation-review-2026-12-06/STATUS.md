@@ -728,3 +728,10 @@
 - Corrected the example lead-in punctuation to match the required colon; Weblate reports no failing checks in this batch.
 - Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback. Weblate reports 22,660 translated, 7,062 empty, 0 fuzzy of 29,722 (76.2%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as technical terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 108
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on import-plugin options, presets, resource generation and 3D gizmos. Kept Godot `Resource` concepts as `resurs` and translated UI prose and technical descriptions.
+- Preserved source markup for API names and editor properties. Removed extra code/emphasis markup after Weblate flagged it; final API readback shows zero new failing-check flags for this batch.
+- Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback. Weblate reports 22,680 translated, 7,042 empty, 0 fuzzy of 29,722 (76.3%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as technical terms. Full-catalog `msgfmt --check` passed.
