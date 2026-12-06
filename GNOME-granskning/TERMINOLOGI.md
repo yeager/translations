@@ -1632,3 +1632,7 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Fourier series | Fourierserie | Skriv ihop som sammansatt matematikterm. |
 | even periodic extension | jämn periodisk utvidgning | *Jämn* avser en jämn funktion, inte paritet i vardaglig mening. |
 | left hand rule | vänsterrektangelregel | Genius beräknar med rektangelmetodens vänsterändpunkt; böj som *vänsterrektangelregeln*. |
+| harmonic term (Fourier series) | harmonisk term | Anger ordningen i Fourierserien. Undvik *överton* här eftersom det numreringssättet utesluter grundtonen. |
+| sine coefficient | sinuskoefficient | Koefficient för en sinuskomponent i Fourierserien. |
+| sine term | sinusterm | En term som innehåller sinusfunktionen i en trigonometrisk serie. |
+| cosine coefficient | cosinuskoefficient | Koefficient för en cosinuskomponent i Fourierserien. |
