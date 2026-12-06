@@ -1588,6 +1588,6 @@
 
 - Downloaded the full current Documentation PO, reviewed 24 consecutive empty strings about Godot GUI themes, uploaded the complete catalog, and downloaded it again.
 - Verified exact entry-by-entry changes: 25,685 translated, 4,037 empty, 0 fuzzy of 29,722; 24 changed entries and no mismatches. Documentation is 86.4%.
-- The Weblate API reported 1,776 failing checks, up from 1,773 before this batch. The three newly counted failures require investigation; no further batch should be uploaded until those checks are identified and resolved.
-- Preserved Godot class names, reStructuredText targets, code identifiers, emphasis, and editor menu path. Used `resurs` for the Theme resource; retained `StyleBox` as the Godot class name.
-- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, and the Swedish triple-letter scan passed. Hunspell flags were reviewed as Godot names or valid compounds.
+- Found and corrected three Weblate check failures: preserved the second ``font_color`` code token, restored the audio-bus reference, and translated the standalone StyleBox heading while retaining the class name. Failing checks returned to the pre-batch count of 1,773.
+- Preserved Godot class names, reStructuredText targets, code identifiers, emphasis, and editor menu path. Used ``resurs`` for the Theme resource.
+- ``msgfmt --check``, basic/terminology/capitalization ``l10n-lint``, ``svlang skrivregler``, Hunspell review, and Swedish triple-letter scan passed.
