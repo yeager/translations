@@ -1297,12 +1297,12 @@
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="367" />
                   <source>Automatically load style settings based on font</source>
-                  <translation>Läs automatiskt in stilinställningar baserade på teckensnitt</translation>
+                  <translation>Läs automatiskt in stilinställningar baserat på teckensnittet</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="390" />
                   <source>Musical text font:</source>
-                  <translation>Teckensnitt för text i noter:</translation>
+                  <translation>Teckensnitt för musikalisk text:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="434" />
@@ -1809,7 +1809,7 @@ space unit</extracomment>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1312" />
                   <source>Factor for distance above/below brace:</source>
-                  <translation>Faktor för avstånd ovanför/nedanför klammer:</translation>
+                  <translation>Faktor för avstånd ovanför/nedanför svängd klammer:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1358" />
@@ -2301,22 +2301,22 @@ space unit</extracomment>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="3940" />
                   <source>Brace thickness:</source>
-                  <translation>Klammerns tjocklek:</translation>
+                  <translation>Tjocklek på svängd klammer:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="3975" />
                   <source>Reset 'Brace thickness' value</source>
-                  <translation>Återställ 'Klammertjocklek'</translation>
+                  <translation>Återställ Tjocklek på svängd klammer</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="3985" />
                   <source>Brace distance:</source>
-                  <translation>Klammeravstånd:</translation>
+                  <translation>Avstånd till svängd klammer:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="3998" />
                   <source>Reset 'Brace distance' value</source>
-                  <translation>Återställ 'Klammeravstånd'</translation>
+                  <translation>Återställ Avstånd till svängd klammer</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="4008" />
