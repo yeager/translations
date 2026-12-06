@@ -1489,3 +1489,16 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Quick-Add (contact dialog) | snabbregistrering av kontakt | Dialogen skapar en kontakt med de vanligaste uppgifterna; använd inte *snabbinläggning*. |
 | Edit Full (Quick-Add action) | Redigera hela kontakten | Knapp som öppnar den fullständiga kontaktredigeraren. |
 | Open in map (contact location) | Visa på karta | Verktygstips för att visa kontaktens koordinater i en karttjänst. |
+
+## Genius — gränssnitt och hjälp
+
+| Engelska | Rekommenderad svenska | Anmärkning |
+|---|---|---|
+| Genius Mathematics Tool / Genius Math Tool | Genius matematikverktyg | Produktnamnet i Genius gränssnitt och hjälpdokumentation; bekräftat mot den granskade Genius-PO-filen. |
+| calculator engine | beräkningsmotor | Den interna motorn som utför beräkningar; undvik den oidiomatiska *miniräknarmotor*. |
+| titlebar | titellist | Fönstrets rad med titel och kontroller; samma term som i GNOME:s allmänna ordlista. |
+| menubar | menyrad | Menyraden i Genius-fönstret. |
+| working area | arbetsyta | Huvudområdet där användaren arbetar med program och uttryck. |
+| Run dialog | dialogrutan Kör | Dialogrutan för att starta ett kommando. |
+| `load` command | `load` | Kommandonamn i Genius/GEL; översätt inte identifieraren. |
+| Office (Applications menu category) | Kontor | GNOME-kategorin för kontorsprogram. |

@@ -1,36 +1,37 @@
-# Genius hjälp — master — svenska (pågående)
+# Genius hjälp — master — svenska (granskning pågår)
 
 - GNOME-katalog: [Genius help](https://l10n.gnome.org/vertimus/genius/master/help/sv/)
-- Aktuell POT: hämtad från Damned Lies 2026-12-01 09:12 UTC; 2 466 poster. POT-SHA-256: `ea3137043d39fea437c05785ea5525e18a56724716583482f0f04d610e3a71ae`.
-- Senaste källrevision i GitLab: [`cd4f69c499c3e5714b6d01a23403fbf4df912747`](https://gitlab.gnome.org/GNOME/genius/-/commit/cd4f69c499c3e5714b6d01a23403fbf4df912747).
-- GNOME:s PO-statistik vid inventeringen: **2 465 översatta · 1 fuzzy · 0 oöversatta**.
-- Senaste uppladdning av Anders Jonsson 2026-12-01 15:33 UTC (uppladdning 307052) och sammanslagen förhandsvisning: **2 466/0/0**.
+- Aktuell POT hämtades igen 2026-12-05 23:58 UTC; 2 466 poster. SHA-256: `ea3137043d39fea437c05785ea5525e18a56724716583482f0f04d610e3a71ae`. Hashen är oförändrad från den föregående hämtningen.
+- Aktuell svensk PO: 2 465 översatta · 1 fuzzy · 0 oöversatta. Senaste uppladdning av Anders Jonsson 2026-12-01 (åtgärd 307052); sammanslagen förhandsvisning: 2 466/0/0.
+- Källgren `master`: commit [`cd4f69c499c3e5714b6d01a23403fbf4df912747`](https://gitlab.gnome.org/GNOME/genius/-/commit/cd4f69c499c3e5714b6d01a23403fbf4df912747), verifierad på nytt 2026-12-05.
 
-## Lokal granskning
+## Granskningsläge
 
-Två förekomster av samma GFDL-licensnotis har rättats. Den tidigare formuleringen kallade *Invariant Sections* för ”standardavsnitt” och slog ihop framsides- och baksidestexter till ”omslagstexter”. Den uppdaterade formuleringen följer GNOME:s terminologilista: **oföränderliga avsnitt**, **framsidestexter**, **baksidestexter**. Markup, URL och placeholder har bevarats. `Last-Translator` är satt till Daniel Nylander <gnome@danielnylander.se>.
+Granskade **48 av 2 466** katalogposter; **2 418 återstår**. Den här batchen omfattade posterna 26–50: 24 användarsynliga strängar radgranskades, 15 rättades och 9 lämnades oförändrade. En extern bildreferens granskades som resursidentifierare och lämnades exakt oförändrad. I föregående batch granskades 21 poster, varav 12 översättningar rättades, 3 lämnades oförändrade och 6 metadatafält granskades. Tillsammans med de två tidigare GFDL-rättelserna är **29 katalogposter ändrade**.
 
-**Katalogen är inte radgranskad i sin helhet.** De övriga 2 464 strängarna är inte omgranskade i denna omgång. Filen är därför markerad som pågående och får inget klar-X i inventeringen. Ingen ändring har skickats till Damned Lies.
+Rättelserna i den här batchen omfattar Genius-menyposten, startinstruktioner, fönstrets beskrivning, menyer och kommandon. Identifieraren `<command>load</command>` bevaras. GNOME:s kategoriterm `Office` följer den etablerade svenska översättningen **Kontor**. Projekttermerna finns i [GNOME:s terminologilista](../../../TERMINOLOGI.md). `Last-Translator` är `Daniel Nylander <gnome@danielnylander.se>`.
 
-## Validering av arbetsfilen
+Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
 
-- POT/PO-nycklar: identiska, 2 466 poster.
-- Arbetsfil: 2 466 översatta, 0 fuzzy, 0 oöversatta.
-- `msgfmt --check --check-format` och `msgcmp` mot aktuell POT: godkända.
-- Egen markup-/platshållarkontroll av båda ändrade poster: godkänd.
-- `l10n-lint`: 0 fel; 53 varningar (94 rapporterade poster inklusive informationsnotiser). Basfilen har samma 53 varningar; inga nya linterfynd tillkom. `--gtk` användes inte.
-- `hunspell-sv` kördes på de två ändrade översättningarna. Undantag: `COPYING-DOCS`, `Documentation`, `Free Software Foundation`, `GFDL`, `GNU Free Documentation License` och den sammansatta termen `framsidestexter`.
+## Validering
 
-## Filer
-
-- `genius.master.help.sv.repository-current.po` — PO-filen från Damned Lies före senaste uppladdningen, 2 465/1/0.
-- `genius.master.help.sv.upload.po` och `genius.master.help.sv.upload-merged.po` — senaste uppladdningen och sammanslagen förhandsvisning.
-- `genius.master.help.sv.original.po` — sammanslagen fil före denna lokala korrigering.
-- `genius.master.help.sv.reviewed.po` — arbetsfil med två korrigerade förekomster; kataloggranskning pågår.
-- `genius.master.help.sv.review.diff` — unified diff.
-- `genius.master.help.pot` — aktuell POT.
+- POT/PO-nycklar: `msgcmp` godkänd mot den nyhämtade POT-filen.
+- `msgfmt --check --check-format`: godkänd, 2 466 meddelanden.
+- Egen kontroll av markup, platshållare och acceleratorer: inga avvikelser i batcherna.
+- `l10n-lint --language sv`: 0 fel. Batch 2 har 52 varningar jämfört med 53 i basfilen; ingen ny varning, en tidigare markupvarning försvann. Ett nytt informationsfynd om gränstecken vid `<application>`-namnet dokumenterades; inga formatproblem. `--gtk` användes inte.
+- `hunspell-sv` kördes på ändrade svenska texter. Undantag för licensnamn, `GMP`/`GUI`/`STEM`, kommandona `gnome-genius` och `load` samt den korrekta sammansättningen `titellist` finns i [undantagslistan](hunspell-undantag.md).
 
 ## GNOME-TM
 
-- Lades till 2 granskade källenheter för Genius hjälp.
-- 12 befintliga GFDL-enheter i GNOME-TM korrigerades till terminologilistans ”oföränderliga avsnitt” och separata framsides-/baksidestexter; 22 aktuella grenenheter använder nu termen. `gucharmap/unicode-11` lämnades orörd eftersom grenen är utanför scope.
+För batch 2 verifierades 24 innehållspar: 6 lades till, 14 befintliga Genius-poster uppdaterades och 4 var redan korrekta. Inga saknade eller felaktiga par återstår. Batch 1 finns separat i dess batchrapport. TMX omfattar nu 309 969 TUs och 163 545 unika EN–SV-par; Genius har 2 423 TUs. SHA-256: `4765314793087fb175659fe3ead35fb21c12bd17269b3cf329e166052f96ef16`. Commit [`3f1db04479a46d9628a5c65599da3aad30dc244b`](https://github.com/yeager/swedish-tm/commit/3f1db04479a46d9628a5c65599da3aad30dc244b) är pushad till `main`.
+
+## Filer
+
+- [Basfil före lokal granskning](genius.master.help.sv.original.po)
+- [Granskad arbetsfil](genius.master.help.sv.reviewed.po)
+- [Unified diff](genius.master.help.sv.review.diff)
+- [Batch 1-rapport](batch-2026-12-06/report.json)
+- [Batch 2-rapport](batch-2026-12-06/report-part-2.json)
+- [Batch 2 radgranskning](batch-2026-12-06/row-review-part-2.json)
+- [Batch 2 rättelser](batch-2026-12-06/reviewed-changes-part-2.json)
+- [Senaste POT/PO och activity-snapshot](batch-2026-12-06/)
