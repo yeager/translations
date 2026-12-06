@@ -651,3 +651,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | plane tracking | planspårning | Established Godot Weblate UI term; distinguish from plane detection. |
 | plane detection | planigenkänning | Detecting planes/surfaces, distinct from tracking them over time. |
 | UUID value in reStructuredText prose | UUID-värde | Avoid Swedish colon suffixes such as `UUID:t`, which Weblate parses as extra reStructuredText role markup. |
+| spatial context | rumslig kontext | Configuration context for one or more OpenXR spatial capabilities. |
+| marker tracker | markörspårare | OpenXR object tracking a detected marker. |
+| hole-punch material | urstansningsmaterial | XR plane material used to clear depth/rendering behind a passthrough surface. |
+| occluder | ockluderare | Object that occludes other rendered geometry. |

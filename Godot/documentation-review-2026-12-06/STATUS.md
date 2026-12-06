@@ -1939,3 +1939,9 @@
 - Weblate accepted 24 translations. Full-catalog review also aligned an existing translation with established terminology (`spatial capabilities` → `rumsliga funktioner`; `plane tracking` consistently uses `planspårning`). The final readback differs from the pre-batch catalog in exactly 25 entries: the 24 new translations and one terminology correction.
 - Four Weblate checks initially flagged `UUID:t` as extra reStructuredText role markup. Replaced that form with `UUID-värdet`; all four units now pass. Failing checks returned from 1,831 to the pre-batch baseline of 1,827. Final statistics: 27,005 translated, 2,717 empty, 0 fuzzy of 29,722.
 - `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` pass on the final delta. Hunspell flags were reviewed as API terms and proper names. No Swedish triple-letter sequence.
+
+## Batch 301
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on XR plane materials, marker tracking, and the spatial entity/plane-tracking APIs.
+- Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 27,029 translated, 2,693 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
+- `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API identifiers, technical XR terms and proper names. Asset is consistently translated as `tillgång`; code identifiers, RST targets and property names were preserved. No Swedish triple-letter sequence.
