@@ -7,7 +7,7 @@ Officiell inskickningsväg: [Hosted Weblate](https://hosted.weblate.org/projects
 
 ## Granskning
 
-Hela svenska YAML-filen och engelska källfilen hämtades före redigering. Engelskan innehåller 1024 bladnycklar; alla har svensk motsvarighet. Den svenska filen har dessutom 7 extra nycklar som saknas i aktuell engelska; de har lämnats kvar. Granskningen identifierade och korrigerade 14 interpunktions- och UI-längdproblem. Alla andra aktiva strängar kontrollerades mot källan; engelska-identiska poster är produktnamn, protokoll, korta UI-termer eller formatnamn.
+Hela svenska YAML-filen och engelska källfilen hämtades före redigering. Engelskan innehåller 1024 bladnycklar; alla har svensk motsvarighet. Den svenska filen har dessutom 7 extra nycklar som saknas i aktuell engelska; de har lämnats kvar. Granskningen identifierade och korrigerade 15 strängar, inklusive interpunktion, UI-längd och en skillnad mellan ”Visa svar” och ”Visa svaren”. Alla andra aktiva strängar kontrollerades mot källan; engelska-identiska poster är produktnamn, protokoll, korta UI-termer eller formatnamn.
 
 Den personliga svenska TM:n gav 33 exakta matchningar. Terminologi kontrollerades mot `swedish-foss-terminology`; `prenumeration`, `spellista`, `video`, `genväg` och `proxy` används konsekvent. Obsolete/extra YAML-poster har inte raderats.
 
@@ -20,4 +20,4 @@ Den personliga svenska TM:n gav 33 exakta matchningar. Terminologi kontrollerade
 
 ## Inskickningsstatus
 
-Ändringarna är inte uppladdade. Projektet hänvisar översättare till Hosted Weblate; dess API svarar för närvarande med rate limit och den tillgängliga webbläsarsessionen är utloggad. GitHub-PR-historiken kontrollerades och ingen svensk PR från den här arbetsomgången fanns. Se `status.json`.
+Fem strängar korrigerades eller bekräftades direkt i den inloggade Hosted Weblate-redigeraren. Tio kontroller granskades och avfärdades som korrekta svenska meningsslut, produkt-/färgnamn eller tekniska termer. Översikten visar 1 024 av 1 024 översatta strängar och inga felande kontroller. Se `status.json`.
