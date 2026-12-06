@@ -1380,3 +1380,10 @@
 - Added translations for shader built-ins, constants and spatial shader descriptions (25 catalog entries; one repeated source string occurs at two catalog locations).
 - QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and triple-letter scan passed. Hunspell flags code identifiers, proper names and some technical compounds for manual review.
 - Weblate: 24,965 / 29,722 translated (84.0%), 0 fuzzy, 1,717 failing checks (up by 4, primarily source-identical shader type declarations).
+
+### Batch 216
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all 24 batch translations match).
+- Added translations for shader built-ins and camera/view descriptions; code identifiers and shader type declarations remain unchanged.
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and triple-letter scan passed. Hunspell flags code identifiers and technical terms for manual review.
+- Weblate: 24,989 / 29,722 translated (84.1%), 0 fuzzy, 1,718 failing checks (up by 1).
