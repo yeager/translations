@@ -1270,3 +1270,9 @@
 - Reviewed the next 24 strings covering least/most significant bit lookup, extended integer arithmetic, floating-point exponent helpers, and bitfield extraction. Preserved identifiers and output signatures.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,732/29,722 translated (83.2%), 0 fuzzy. Weblate failing checks: 1,700.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as identifiers/technical terms. No triple-letter runs in this batch.
+
+## Batch 198
+
+- Downloaded the complete current Swedish Documentation PO and reviewed the next 24 entries on GLSL bitfield extraction/insertion, bit reversal, bit counting, and least-significant-bit lookup. Added 15 Swedish translations; the remaining entries are technical parameter/signature strings that Weblate accepted unchanged. Refined the wording around `base` and `bits` after Hunspell review.
+- Uploaded the complete catalog through the Weblate API and downloaded the complete file again. The verified readback contains the 24 accepted entries and 3 terminology refinements with zero mismatches against the intended nonempty target values. Weblate reports 24,756/29,722 translated (83.2%), 0 fuzzy, and 1,704 failing checks (four more than before this batch, on unchanged technical strings).
+- `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization checks, `svlang skrivregler`, and Hunspell-SV passed. No three-identical-letter sequences. Hunspell found no unknown words after phrasing adjustments.
