@@ -1478,3 +1478,10 @@
 - Added translations for sky shader parameters and fog shader overview/inputs; radiance cubemap terminology remains “strålningskubkarta”.
 - QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and volumetric rendering terms for manual review.
 - Weblate: 25,301 / 29,722 translated (85.1%), 0 fuzzy, 1,741 failing checks (unchanged).
+
+### Batch 230
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all 24 batch translations match).
+- Added translations for fog volume properties and texture blit shader behavior, including shader modes and texture inputs.
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and shader API terminology for manual review.
+- Weblate: 25,325 / 29,722 translated (85.2%), 0 fuzzy, 1,744 failing checks (up by 3, largely source-identical declarations).
