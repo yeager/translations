@@ -1348,3 +1348,9 @@
 - Downloaded the full current PO and reviewed the next 24 entries: GLSL function signatures, directives, syntax examples, and parameter headings. Kept code/identifier content unchanged and translated the five `param` labels as `parametern`.
 - Full catalog upload accepted 24 entries. Exact full readback matched the uploaded values: 24,844/29,722 translated (83.6%), 0 fuzzy. Failing checks rose from 1,704 to 1,708 on source-identical code/syntax entries.
 - `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the Swedish triple-letter scan passed. Hunspell flags are source identifiers/API tokens retained in code signatures.
+
+## Batch 211
+
+- Downloaded the full current PO and reviewed the next 24 entries on `#ifndef`, `#else`, `#endif`, `#error`, and `#include`. Added Swedish text for the explanatory entries and marked code directives/syntax as unchanged where appropriate; translated visible editor menu labels and file-system dock text.
+- Full catalog upload accepted 24 entries. One Weblate failure was traced to the `#include` explanation and its wording refined to “undvika kodduplicering” / “omdefinieras”. Full readback matches all 24 targets and passes `msgfmt --check`: 24,868/29,722 translated (83.7%), 0 fuzzy. Weblate reports 1,709 failing checks; one remains on the `#include` explanation for follow-up.
+- Delta `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the Swedish triple-letter scan passed. Hunspell flags were reviewed as API terms and shader compounds.
