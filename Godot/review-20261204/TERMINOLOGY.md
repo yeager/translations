@@ -599,3 +599,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | stop state (OpenXR) | stoppläge | OpenXR session stop state; platform behavior may differ. |
 | pose recentered | positionen har centrerats om | XR headset view recenter request. |
 | Android export | Android-export | Exporting a Godot project to Android. |
+| Android build template | Android-byggmall | Source template used for Android project builds. |
+| export preset | exportförinställning | Godot platform-specific export configuration. |
+| action map | åtgärdskarta | OpenXR mapping between actions and input paths. |
+| Android SDK | Android SDK | Preserve the Android development kit product name. |
+| one-click deploy | distribution med ett klick | Exact Godot Editor TM match. |

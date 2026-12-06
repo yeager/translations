@@ -1812,3 +1812,9 @@
 - Downloaded the full PO and completed 24 empty strings about XR physics timing, visible/focused/stopped states, pose recentering, and Android export setup; uploaded the entire catalog using the Weblate API.
 - Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,525 translated (89.2%), 3,197 empty, 0 fuzzy, and 1,816 units with failing checks.
 - Preserved signal/property names, identifiers, code tokens, and references. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are source identifiers, platform names, and technical compounds.
+
+## Batch 281
+
+- Downloaded the full PO and completed 24 empty strings about Android builds, export presets, deployment, and OpenXR settings; uploaded the entire catalog using the Weblate API.
+- Exact readback confirmed all 29,722 entries and exactly the 24 intended changes. Weblate reports 26,549 translated (89.3%), 3,173 empty, 0 fuzzy, and 1,817 units with failing checks.
+- Used localized editor labels from the Godot editor TM for Project/Export/Add, Asset Store, Runnable, Use Gradle Build, XR Mode, and Action Map. Preserved command flags, file/value identifiers, API names, and capitalization. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are source identifiers, formats, and product names.
