@@ -826,3 +826,9 @@
 - Downloaded the full current Documentation PO and reviewed 20 strings on jitter, stutter, shader compilation and Windows behavior. Used `skakningar` for jitter and `hackningar` for stutter; kept engine identifiers and markup intact.
 - Uploaded the entire catalog and verified every changed translation against the readback. Weblate reports 22,980 translated, 6,742 empty, 0 fuzzy of 29,722 (77.3%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed (one informational boundary note around the linked Feral GameMode name); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API/markup terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 124
+
+- Downloaded the full current Documentation PO and reviewed 24 strings on physics tick rate, input buffering, V-Sync, frame-rate caps, mouse polling and issue reports. Used `skakningar` for jitter and `hackningar` for stutter; preserved API identifiers, UI setting paths and markup.
+- Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,004 translated, 6,718 empty, 0 fuzzy of 29,722 (77.3%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed (numeric refresh-rate strings are intentionally identical); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/UI/technical terms and link names. Full-catalog `msgfmt --check` passed.
