@@ -22,7 +22,7 @@ Se `*-transifex-diff-latest.json` för ändringslistan och `review-report.json` 
 
 - `musescore_sv.ts`: 7 425 meddelanden, 0 tomma/unfinished; Qt `lrelease` kompilerar 7 425 översättningar. l10n-lint: 0 fel, 34 varningar. svlang: 0 anglicismträffar; dess 10 skrivregelträffar gäller avsiktliga dynamiksymboler som `ppp` och `fff`.
 - `instruments_sv.ts`: 3 171 meddelanden, 0 tomma/unfinished; Qt `lrelease` kompilerar 3 171 översättningar. l10n-lint: 0 fel, 233 varningar. svlang: 0 anglicismträffar och 0 skrivregelfel.
-- Totalt har 1 297 översättningar ändrats jämfört med det sparade Transifex-snapshotet (1 066 i huvudkatalogen och 231 i instrumentkatalogen). 267 l10n-lint-varningar är främst interpunktionsskillnader och tekniska instrument-/notationsetiketter; de är separerade från felräkningen och kan granskas i JSON-rapporterna.
+- Totalt har 1 305 översättningar ändrats jämfört med det sparade Transifex-snapshotet (1 066 i huvudkatalogen och 239 i instrumentkatalogen). 267 l10n-lint-varningar är främst interpunktionsskillnader och tekniska instrument-/notationsetiketter; de är separerade från felräkningen och kan granskas i JSON-rapporterna.
 
 Se `review-report.json`, `musescore-terminology-audit.json`, `*-lint-latest*.json` och `*-svlang-latest.json` för resultat.
 

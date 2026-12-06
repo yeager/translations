@@ -35,7 +35,7 @@
             <source>Piccolo in E♭, sounding a minor third above the standard piccolo.</source>
             <comment>eb-piccolo description</comment>
             <extracomment>description for Piccolo; transposition: E♭; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>E♭-piccola, klingar en liten ters ovanför den vanliga piccolan.</translation>
+            <translation>Piccolaflöjt i E♭, som klingar en liten ters högre än den vanliga piccolaflöjten.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="226" />
@@ -70,7 +70,7 @@
             <source>Piccolo in D♭, sounding a semitone above the standard piccolo.</source>
             <comment>db-piccolo description</comment>
             <extracomment>description for Piccolo; transposition: D♭; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>D♭-piccola, klingar en liten sekund ovanför den vanliga piccolan.</translation>
+            <translation>Piccolaflöjt i D♭, som klingar en halvton högre än den vanliga piccolaflöjten.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="237" />
@@ -105,7 +105,7 @@
             <source>Standard concert piccolo in C.</source>
             <comment>piccolo description</comment>
             <extracomment>description for Piccolo; transposition: C; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Vanlig piccola i C.</translation>
+            <translation>Vanlig konsertpiccolaflöjt i C.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="248" />
@@ -168,7 +168,7 @@
             <source>Notched, end-blown vertical bamboo flute used in Korean folk music.</source>
             <comment>danso description</comment>
             <extracomment>description for Danso; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Skuren randblåst bambuflöjt, används i Koreansk folkmusik.</translation>
+            <translation>Lodrät, ändblåst bambuflöjt med skåra, som används i koreansk folkmusik.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="268" />
@@ -2352,7 +2352,7 @@
             <source>12th-century conical bore, double-reed instrument, pitched in F (a fifth below the soprano shawm).</source>
             <comment>alto-shawm description</comment>
             <extracomment>description for Alto Shawm; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Instrument från 1100-talet med konisk borrning och dubbelt rörblad, stämt i F (en oktav under sopranskalmejan).</translation>
+            <translation>Instrument från 1100-talet med koniskt lopp och dubbelt rörblad, stämt i F (en kvint under sopranskalmejan).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="964" />
@@ -3745,7 +3745,7 @@
             <source>Member of the clarinet family with a larger bore and extended lower range.</source>
             <comment>basset-horn description</comment>
             <extracomment>description for Basset Horn; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Medlem i klarinettfamiljen med en grövre borrning och utökat lågt register.</translation>
+            <translation>Instrument i klarinettfamiljen med grövre borrning och större omfång i det lägre registret.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1408" />
@@ -11426,7 +11426,7 @@
             <source>Crotales, sometimes called antique cymbals.</source>
             <comment>crotales description</comment>
             <extracomment>description for Crotales; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Crotaler, kallas ibland antika cymbaler.</translation>
+            <translation>Crotaler, som ibland kallas antika cymbaler.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3660" />
@@ -14310,7 +14310,7 @@
             <source>Dried donkey or horse jawbone, traditionally used as a rattle in some Latin American countries.</source>
             <comment>quijada description</comment>
             <extracomment>description for Quijada; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Torkad käke från åsna eller häst, används traditionellt som en skallra i vissa latinamerikanska länder.</translation>
+            <translation>Torkad käke från åsna eller häst som traditionellt används som skallra i vissa latinamerikanska länder.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4626" />
@@ -19552,7 +19552,7 @@
             <source>The largest tamburica, used for playing bass lines.</source>
             <comment>berda description</comment>
             <extracomment>description for Berda; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Den största tamburican, används till att spela baslinjer.</translation>
+            <translation>Den största tamburican, som används för att spela basstämmor.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6386" />
