@@ -116,3 +116,5 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `QR-faktoriseringen`, `hermiteska`, `unitära`, `seskvilinjär` — etablerade termer för QR-faktorisering, hermiteska/ unitära matriser och seskvilinjära former; ordlistan flaggar vissa böjningar.
 - `Rayleigh`, `Rayleigh-kvoten`, `Rayleigh–Ritz-kvoten`, `Rayleigh-förhållandet`, `Rayleigh-kvotiterationsmetoden`, `Ritz-kvoten` — namn och facktermer för Rayleigh-kvoten och dess iterationsmetod.
 - `maxiter`, `vecref`, `RayleighQuotientIteration` — faktiska GEL-argument och funktionsnamn; bevaras exakt.
+- `Rossermatrisen` — svensk benämning på Rossermatrisen; korrekt namn på matrisen i linjär algebra.
+- `RotationMatrix` — oförändrat GEL-funktionsnamn som visas som alias i dokumentationen.
