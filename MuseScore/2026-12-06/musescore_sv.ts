@@ -6335,7 +6335,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="325" />
          <source>Double selected duration (includes dotted values)</source>
-         <translation>Dubblera markerat notvärde (inklusive punkteringar)</translation>
+         <translation>Dubblera markerat notvärde (även punkterade notvärden)</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="330" />
@@ -6345,7 +6345,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="331" />
          <source>Halve selected duration (includes dotted values)</source>
-         <translation>Halvera markerat notvärde (inklusive punkteringar)</translation>
+         <translation>Halvera markerat notvärde (även punkterade notvärden)</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="336" />
@@ -25775,7 +25775,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/internal/NoteheadTypeSelector.qml" line="32" />
          <source>Notehead duration</source>
-         <translation>Nothuvudets längd</translation>
+         <translation>Nothuvudets notvärde</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/internal/NoteheadTypeSelector.qml" line="39" />
