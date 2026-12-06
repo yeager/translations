@@ -1532,6 +1532,12 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | English | Recommended Swedish | Note |
 |---|---|---|
 | vector | vektor | A list or sequence of values in GEL. |
+| vector space | vektorrum | Linjärt rum som representeras med en matris i Genius hjälp. |
+| column space | kolumnrum | Kolonnrummet för en matris; befintlig Genius-terminologi använder *kolumnrum*. |
+| polynomial | polynom | Algebraisk term som behandlas som en vektor i GEL. |
+| set theory | mängdlära | Term i Genius-dokumentationens avsnitt om mängder. |
+| set membership | mängdmedlemskap | Om ett element ingår i en mängd. |
+| floating-point number | flyttal | Tal med flyttalsrepresentation; särskiljs från heltal i Genius. |
 | matrix manipulation | matrisoperationer | För funktioner som skapar, ändrar eller analyserar matriser. |
 | matrix expansion | matrisexpansion | Genius-funktionen som låter användaren skapa en matris med expansionssyntax. |
 | row interval | radintervall | Range of matrix rows selected by the `@` operator. |
