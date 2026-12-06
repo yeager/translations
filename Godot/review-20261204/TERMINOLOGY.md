@@ -400,3 +400,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | fontconfig | fontconfig | Preserve the library/project name and its lower-case spelling. |
 | kerning | kerning | Established type-design term; use `kerningpar` for a specific pair. |
 | font family names | preserve as written | Names such as Helvetica, Roboto, Times New Roman and Comic Sans MS are product/font names. |
+
+| joint (hand/body tracking) | led | Use the established Godot Class Reference terminology; labels may omit “led” when the existing paired wording does. |
+| metacarpal joint | mellanhandsled | Existing verified Class Reference translation for hand-tracking joints. |
+| proximal / intermediate / distal phalanx joint | proximal / mellersta / distal falangled | Existing verified Class Reference translations; `phalanx` is `falang` in the FOSS term bank. |
+| fingertip joint | led vid fingertoppen | Use “leden vid spetsen av [finger]” for named hand landmarks. |
+| pinky finger | lillfinger | FOSS term bank and Godot Class Reference usage. |
+| middle finger | långfinger | Established Swedish anatomical term. |
