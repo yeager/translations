@@ -814,3 +814,15 @@
 - Downloaded the full current Documentation PO and reviewed 20 strings on fullscreen behavior, recommended resolution settings, stretch modes, asset resolution and DPI awareness. Translated ordinary 2D assets as `tillgångar`; retained exact Godot setting/property labels and added Swedish glosses for setting paths.
 - Uploaded the full catalog and verified the readback; all 20 changed records match. Weblate reports 22,940 translated, 6,782 empty, 0 fuzzy of 29,722 (77.2%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API/UI terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 122
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on hiDPI, DPI awareness, oversampling and display scaling. Preserved Godot setting names, identifiers and references.
+- Uploaded the entire catalog and verified the readback; all changed entries match. Weblate reports 22,960 translated, 6,762 empty, 0 fuzzy of 29,722 (77.2%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API/markup terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 123
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on jitter, stutter, shader compilation and Windows behavior. Used `skakningar` for jitter and `hackningar` for stutter; kept engine identifiers and markup intact.
+- Uploaded the entire catalog and verified every changed translation against the readback. Weblate reports 22,980 translated, 6,742 empty, 0 fuzzy of 29,722 (77.3%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed (one informational boundary note around the linked Feral GameMode name); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API/markup terms. Full-catalog `msgfmt --check` passed.
