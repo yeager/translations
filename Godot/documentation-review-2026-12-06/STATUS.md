@@ -635,3 +635,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on Android embedding and GDExtension usage; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 22,373 translated, 7,349 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 75.2%; failing checks remain 1,567.
 - Preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 9.5/10 with one long-sentence notice; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 093
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on embedding Godot in Android applications; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 22,393 translated, 7,329 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 75.3%; failing checks are 1,567 after fixing a typo warning and an extra end stop.
+- Preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 9.5/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
