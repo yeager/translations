@@ -1908,3 +1908,9 @@
 - Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on pinch and grasp gestures, Microsoft and HTC hand interaction profiles, and simple controller fallbacks.
 - Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 26,885 translated, 2,837 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
 - `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API/reference markup, OpenXR profile names and Godot/XR terms. Identifiers, URL and setting values were preserved. No Swedish triple-letter sequence.
+
+## Batch 296
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on gesture-based input, hand tracker data, OpenXR body tracking and HTC tracker roles.
+- Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 26,909 translated, 2,813 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
+- `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API/reference markup and OpenXR/Godot terms. All `/user/...` tracker paths and RST targets were preserved. No Swedish triple-letter sequence.
