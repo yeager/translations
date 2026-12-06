@@ -153,3 +153,10 @@
 - Verified exact entry-by-entry changes: 20,956 translated, 8,766 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.5%; failing checks are 1,563.
 - Kept Godot API names and links intact. Added the Swedish descriptor `Funktionstaggen` before the literal `visionos` identifier to avoid Weblate treating an unchanged tag value as untranslated; the tag itself remains unchanged and now passes its check.
 - `msgfmt --check`, default/terminology/capitalization lint, markup/link checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
+
+## Batch 023
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on OS feature tags, editor/template builds, precision modes, and CPU architectures, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 20,976 translated, 8,746 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.5%; failing checks remain 1,563.
+- Kept feature-tag identifiers unchanged and added `Funktionstaggen` descriptors so those standalone labels are translated without changing their literal values.
+- `msgfmt --check`, default/terminology/capitalization lint, markup checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
