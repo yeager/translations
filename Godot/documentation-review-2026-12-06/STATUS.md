@@ -1324,3 +1324,9 @@
 - Downloaded the full current PO and reviewed the next 24 entries on shader runtime branches, static branching, and VGPR register pressure. Added 3 Swedish translations; left directive/syntax-only entries untranslated.
 - Full catalog upload accepted 3 translations. Complete readback and `msgfmt --check` verified all 3 exact changes: 24,816/29,722 translated (83.5%), 0 fuzzy. Weblate failing checks remain 1,704.
 - Delta `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the Swedish triple-letter scan passed. Hunspell flags were reviewed as shader/graphics terms and compound forms.
+
+## Batch 207
+
+- Downloaded the full current PO and reviewed the next 24 entries on `#elif` conditional-compilation behavior and `defined()`. Added 2 Swedish translations; left directives and syntax labels untranslated.
+- Full catalog upload accepted 2 translations; complete readback plus `msgfmt --check` verified both exact changes: 24,818/29,722 translated (83.5%), 0 fuzzy. Weblate failing checks remain 1,704.
+- Delta `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the Swedish triple-letter scan passed. Hunspell flags reviewed as code-adjacent hyphenation.
