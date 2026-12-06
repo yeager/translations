@@ -7182,7 +7182,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="920" />
          <source>Enter interval: unison</source>
-         <translation>Mata in intervall: unison</translation>
+         <translation>Mata in intervall: prim</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="925" />
@@ -7242,7 +7242,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="956" />
          <source>Enter interval: seventh above</source>
-         <translation>Mata in intervall: sept ovanför</translation>
+         <translation>Mata in intervall: septim ovanför</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="961" />
@@ -7332,7 +7332,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1010" />
          <source>Enter interval: seventh below</source>
-         <translation>Mata in intervall: sept nedanför</translation>
+         <translation>Mata in intervall: septim nedanför</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1015" />
@@ -14084,7 +14084,7 @@ Band %1 på strängar %2</translation>
       <message>
          <location filename="../../src/engraving/types/typesconv.cpp" line="1724" />
          <source>Repeat play count</source>
-         <translation>Reprisuppspelningsantal</translation>
+         <translation>Antal reprisuppspelningar</translation>
       </message>
       <message>
          <location filename="../../src/engraving/types/typesconv.cpp" line="1725" />
@@ -24819,7 +24819,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/bends/BendSettings.qml" line="68" />
          <source>Hold line</source>
-         <translation>Håll linje</translation>
+         <translation>Hållinje</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/bends/BendSettings.qml" line="77" />
@@ -26035,7 +26035,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="180" />
          <source>Accidental visibility</source>
-         <translation>Tillfälliga förteckens synlighet</translation>
+         <translation>Synlighet för tillfälliga förtecken</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="188" />
