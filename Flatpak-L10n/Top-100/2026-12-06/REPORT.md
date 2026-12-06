@@ -1,6 +1,6 @@
 # Svensk l10n-status för Flathubs 100 populäraste appar
 
-Datum för uttag: 2026-12-06. Flathubs publika `/api/v2/collection/popular`-API gav listan `popular` och separata tal för `installs_last_month`. Antalet i tabellen är senaste månadens installationer, inte livstidsnedladdningar. Flathubs statistik omfattar hämtningar och uppdateringar, så talet ska inte tolkas som unika användare. Alla appar i top 100 är med. Listan avser sorteringen “popular” (inte en officiell topplista efter nedladdningsantal); installationstalet är ett separat fält i API-svaret.
+Datum för uttag: 2026-12-06. Flathubs publika `/api/v2/collection/popular`-API gav listan `popular` och separata tal för `installs_last_month`. Antalet i tabellen är senaste månadens installationer, inte livstidsnedladdningar. Flathubs statistik omfattar hämtningar och uppdateringar, så talet ska inte tolkas som unika användare. Alla 100 poster i Flathubs `popular`-samling är med. Samlingen är en popularitetslista, inte en rankning av posterna efter `installs_last_month`; det fältet redovisas separat.
 
 ## Resultat och metod
 
