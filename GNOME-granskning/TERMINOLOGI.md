@@ -1640,3 +1640,7 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | right derivative | högerderivata | Den numeriska derivatan från höger. |
 | odd periodic extension | udda periodisk utvidgning | Den periodiska utvidgning som ger en udda funktion på symmetriintervallet. |
 | five-point formula | fempunktsformel | Numerisk formel som använder fem funktionsvärden. |
+| right hand rule (numerical integration) | högerrektangelregel | Rektangelmetod där funktionsvärdet vid högra ändpunkten används. |
+| trapezoid rule | trapetsregel | Numerisk integrationsmetod med trapetser; böj som *trapetsregeln*. |
+| one-sided derivative | ensidig derivata | Numerisk derivata beräknad från en sida. |
+| two-sided derivative | tvåsidig derivata | Derivata beräknad med punkter från båda sidor om x₀. |
