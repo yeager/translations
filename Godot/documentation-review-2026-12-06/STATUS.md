@@ -683,3 +683,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on JavaScriptBridge and the Web export shell API; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 22,533 translated, 7,189 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 75.8%; Weblate reports 1,577 failing checks (eight new exact-source flags are code examples/API signatures intentionally preserved verbatim).
 - Preserved JavaScript identifiers, code examples and signatures; translated explanatory text. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 101
+
+- Downloaded the full current Documentation PO, reviewed the next 20 empty strings: 13 JavaScript API signatures/types were retained untranslated because they are code/API notation; translated seven explanatory Fetch, secure-context and cross-origin isolation descriptions.
+- Corrected the source typo `SharedBufferArray` to the actual API name `SharedArrayBuffer` in Swedish. Uploaded the entire catalog and downloaded it again; all seven changed records match the verified readback.
+- Weblate reports 22,540 translated, 7,182 empty, 0 fuzzy of 29,722 (75.8%) and 1,577 failing checks. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
