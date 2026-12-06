@@ -32,15 +32,17 @@
     }
   },
   "review_progress": {
-    "entries_reviewed_this_batch": 21,
-    "entries_reviewed_cumulative": 23,
-    "entries_total": 2466,
-    "entries_remaining": 2443,
-    "changed_translations_this_batch": 12,
-    "changed_translations_cumulative": 14,
-    "unchanged_semantic_entries_this_batch": 3,
-    "metadata_or_credit_entries_reviewed_this_batch": 6,
-    "submitted_to_damned_lies": false
+    "rows_reviewed_this_batch": 25,
+    "user_facing_strings_reviewed": 17,
+    "resource_references_reviewed_and_left_unchanged": 0,
+    "rows_reviewed_cumulative": 223,
+    "catalog_entries": 2466,
+    "rows_remaining": 2243,
+    "translations_changed_this_batch": 13,
+    "translations_changed_cumulative": 111,
+    "user_facing_strings_left_unchanged": 4,
+    "submitted_to_damned_lies": false,
+    "code_examples_reviewed_and_left_unchanged": 8
   },
   "changed_entries": [
     {
@@ -138,33 +140,41 @@
   "validation": {
     "latest_pot_matches_archived": true,
     "msgcmp": "passed",
-    "msgfmt_check_and_format": "passed; 2466 messages",
-    "markup_mismatches": 0,
-    "placeholder_mismatches": 0,
+    "msgfmt_check": "deferred_until_catalog_review_complete",
+    "local_po_statistics": {
+      "translated": 2466,
+      "fuzzy": 0,
+      "untranslated": 0
+    },
     "l10n_lint": {
       "errors": 0,
       "warnings": 53,
-      "baseline_warnings": 53,
-      "new_findings": 0,
-      "gtk_option_used": false
+      "new_findings_vs_previous_batch": 0,
+      "removed_findings_vs_previous_batch": 0,
+      "gtk_used": false
     },
-    "hunspell_sv": {
-      "command": "hunspell -d sv_SE -l",
-      "flagged": [
-        "DOCUMENTATION",
-        "FREE",
-        "GFDL.",
-        "GMP-biblioteket.",
-        "GUI-versionen.",
-        "LICENSE",
-        "STEM-områden"
+    "markup_and_placeholders": "passed",
+    "hunspell": {
+      "dictionary": "sv_SE",
+      "unknown_words": [
+        "modulo",
+        "null"
       ],
-      "exceptions": "Formal English license title/acronym, GNU/GMP/GUI technical names and STEM technical compound; see README."
-    }
+      "documented_exceptions": [
+        "modulo",
+        "null"
+      ]
+    },
+    "submitted_to_damned_lies": false
   },
   "notes": [
     "No Damned Lies submission: the full catalog is not yet line-reviewed.",
     "Current live source catalog is unchanged from the archived POT; branch master remains within scope.",
     "Six non-user-facing author/revision metadata entries are recorded as reviewed but excluded from the semantic TM."
+  ],
+  "last_completed_batch": 9,
+  "last_batch_report": "report-part-9.json",
+  "batches": [
+    9
   ]
 }

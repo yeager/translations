@@ -1526,3 +1526,11 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | mixed fraction | blandat bråk | Skrivs exempelvis `1 3/10` i GEL. |
 | Boolean value | booleskt värde | Konsekvent med rubriken `Booleska värden` i Genius hjälp. |
 | exponent delimiter | exponentmarkör | Bokstaven `E`, `e` eller symbolen `@` som avgränsar exponenten i GEL. |
+
+## Genius / GEL
+
+- **separator** → **avskiljare**; UI-/dokumentationsterm.
+- **separator operator** → **avskiljaroperator**.
+- **modular evaluation** → **modulär beräkning**.
+- **modular arithmetic** → **modulär aritmetik**.
+- **function node** → **funktionsnod**.
