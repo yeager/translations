@@ -832,3 +832,9 @@
 - Downloaded the full current Documentation PO and reviewed 24 strings on physics tick rate, input buffering, V-Sync, frame-rate caps, mouse polling and issue reports. Used `skakningar` for jitter and `hackningar` for stutter; preserved API identifiers, UI setting paths and markup.
 - Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,004 translated, 6,718 empty, 0 fuzzy of 29,722 (77.3%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed (numeric refresh-rate strings are intentionally identical); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/UI/technical terms and link names. Full-catalog `msgfmt --check` passed.
+
+## Batch 125
+
+- Downloaded the full current Documentation PO and reviewed 24 strings introducing the compositor and a custom post-processing shader effect. Used `resurs` for the Godot Compositor resource; retained exact class names, code identifiers and references.
+- Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,028 translated, 6,694 empty, 0 fuzzy of 29,722 (77.4%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed after matching source punctuation; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/code terms. Full-catalog `msgfmt --check` passed.
