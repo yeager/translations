@@ -1513,3 +1513,10 @@
 - Added translations for VisualShader editor controls, node ports, grouping, and type descriptions; UI labels were localized in their markup.
 - QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and editor terminology for manual review.
 - Weblate: 25,421 / 29,722 translated (85.5%), 0 fuzzy, 1,753 failing checks (up by 3, mainly source-identical shader declarations).
+
+### Batch 235
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all 24 batch translations match).
+- Added translations for VisualShader nodes and controls, plus compute shader introduction and platform notes.
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and shader names for manual review.
+- Weblate: 25,445 / 29,722 translated (85.6%), 0 fuzzy, 1,756 failing checks (up by 3, mostly source-identical code entries).
