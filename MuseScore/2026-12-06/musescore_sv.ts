@@ -5805,32 +5805,32 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/framework/diagnostics/internal/diagnosticsactions.cpp" line="78" />
             <source>Show engraving &amp;elements</source>
-            <translation>Visa tryck&amp;element</translation>
+            <translation>Visa &amp;objekt i notbilden</translation>
         </message>
         <message>
             <location filename="../../src/framework/diagnostics/internal/diagnosticsactions.cpp" line="79" />
             <source>Show engraving elements</source>
-            <translation>Visa tryckelement</translation>
+            <translation>Visa objekt i notbilden</translation>
         </message>
         <message>
             <location filename="../../src/framework/diagnostics/internal/diagnosticsactions.cpp" line="84" />
             <source>Show engraving &amp;undo stack</source>
-            <translation>Visa ångrahistorik för &amp;notgravering</translation>
+            <translation>Visa ångerhistorik för &amp;notbilden</translation>
         </message>
         <message>
             <location filename="../../src/framework/diagnostics/internal/diagnosticsactions.cpp" line="85" />
             <source>Show engraving undo stack</source>
-            <translation>Visa ångrastack för tryck</translation>
+            <translation>Visa ångerhistorik för notbilden</translation>
         </message>
         <message>
             <location filename="../../src/framework/diagnostics/internal/diagnosticsactions.cpp" line="90" />
             <source>Show engraving &amp;style options list</source>
-            <translation>Visa lista med &amp;stilalternativ för tryck</translation>
+            <translation>Visa lista med &amp;stilalternativ för notbilden</translation>
         </message>
         <message>
             <location filename="../../src/framework/diagnostics/internal/diagnosticsactions.cpp" line="91" />
             <source>Show engraving style options list</source>
-            <translation>Visa lista med stilalternativ för tryck</translation>
+            <translation>Visa lista med stilalternativ för notbilden</translation>
         </message>
         <message>
             <location filename="../../src/framework/diagnostics/internal/diagnosticsactions.cpp" line="96" />
@@ -6919,7 +6919,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="712" />
             <source>Insert at &amp;start of score…</source>
-            <translation>Infoga i &amp;början…</translation>
+            <translation>Infoga i partiturets &amp;början…</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="718" />
@@ -6929,7 +6929,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="724" />
             <source>Insert at &amp;end of score…</source>
-            <translation>Infoga i &amp;slutet…</translation>
+            <translation>Infoga i partiturets &amp;slut…</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="725" />
@@ -10298,7 +10298,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="568" />
             <source>&amp;Engraving</source>
-            <translation>&amp;Tryck</translation>
+            <translation>&amp;Notbild</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="569" />
@@ -11415,7 +11415,7 @@ Band %1 på strängar %2</translation>
             <source>start of score</source>
             <comment>partial tie menu</comment>
             <extracomment>Used at %1 in the string "Tie to %1 (m. %2)"</extracomment>
-            <translation>början av partitur</translation>
+            <translation>början av partituret</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/tiejumppointlist.cpp" line="101" />
@@ -11534,7 +11534,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/engravingerrors.h" line="81" />
             <source>This file was last saved in a version older than 2.0.0. You can convert this score by opening and then saving in MuseScore version 2.x. Visit the &lt;a href="%1"&gt;MuseScore download page&lt;/a&gt; to obtain such a 2.x version.</source>
-            <translation>Den här filen sparades senast i en version äldre än 2.0.0. Du kan konvertera notbladet genom att öppna och sedan spara det i MuseScore version 2.x. Besök &lt;a href="%1"&gt;MuseScores nedladdningssida&lt;/a&gt; för att hämta specifika versioner.</translation>
+            <translation>Den här filen sparades senast i en version äldre än 2.0.0. Du kan konvertera partituret genom att öppna det och spara det i MuseScore 2.x. Besök &lt;a href="%1"&gt;MuseScores nedladdningssida&lt;/a&gt; för att hämta MuseScore 2.x.</translation>
         </message>
         <message>
             <location filename="../../src/engraving/engravingerrors.h" line="88" />
@@ -17291,7 +17291,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="102" />
             <source>barline type</source>
-            <translation>takstreckstyp</translation>
+            <translation>taktstreckstyp</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="103" />
@@ -24168,12 +24168,12 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="165" />
             <source>Save as default style for this score</source>
-            <translation>Spara som standardstil för detta stycke</translation>
+            <translation>Spara som standardstil för det här partituret</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="167" />
             <source>This is set as the default style for this score</source>
-            <translation>Denna används som standardstil för detta stycke</translation>
+            <translation>Den här stilen används som standard för partituret</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/common/OffsetSection.qml" line="36" />
@@ -28976,13 +28976,13 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <location filename="../../src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="706" />
             <location filename="../../src/web/appshell/view/appmenumodel.cpp" line="370" />
             <source>Insert at &amp;start of score…</source>
-            <translation>Infoga i &amp;början…</translation>
+            <translation>Infoga i partiturets &amp;början…</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="707" />
             <location filename="../../src/web/appshell/view/appmenumodel.cpp" line="371" />
             <source>Insert at &amp;end of score…</source>
-            <translation>Infoga i &amp;slutet…</translation>
+            <translation>Infoga i partiturets &amp;slut…</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="721" />
@@ -29511,7 +29511,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="1863" />
             <source>Since this style file is from a different version of MuseScore Studio, your score is not guaranteed to display correctly.</source>
-            <translation>Eftersom denna stilfil kommer från en annan version av MuseScore Studio är det inte garanterat att den visas korrekt.</translation>
+            <translation>Eftersom stilfilen kommer från en annan version av MuseScore Studio är det inte säkert att partituret visas korrekt.</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="1865" />
@@ -31730,7 +31730,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/palette/qml/MuseScore/Palette/internal/MoreElementsPopup.qml" line="315" />
             <source>Drag items to the palette or directly on your score</source>
-            <translation>Dra objekt till paletten eller direkt till ditt notblad</translation>
+            <translation>Dra objekt till paletten eller direkt till partituret</translation>
         </message>
         <message>
             <location filename="../../src/palette/qml/MuseScore/Palette/internal/PaletteGridView.qml" line="139" />
@@ -35129,7 +35129,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/MusicXmlSection.qml" line="75" />
             <source>Apply default typeface (Edwin) to imported scores</source>
-            <translation>Använd standardteckensnitt (Edwin) för importerade stycken</translation>
+            <translation>Använd standardteckensnitt (Edwin) för importerade partitur</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/MusicXmlSection.qml" line="90" />
@@ -35265,7 +35265,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NotePreviewSection.qml" line="147" />
             <source>Play preview notes with score dynamics</source>
-            <translation>Spela förhandsgranskningsnoter med styckets dynamik</translation>
+            <translation>Spela upp noter som förhandslyssning med partiturets dynamik</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NotePreviewSection.qml" line="164" />
@@ -35345,7 +35345,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/PageSection.qml" line="56" />
             <source>Invert score colors</source>
-            <translation>Invertera färger</translation>
+            <translation>Invertera färger i partituret</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/PageSection.qml" line="74" />
@@ -35370,7 +35370,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/ProgramStartSection.qml" line="88" />
             <source>Choose starting score</source>
-            <translation>Välj notblad att börja med</translation>
+            <translation>Välj startpartitur</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/PublishMuseScoreComSection.qml" line="30" />
@@ -35780,7 +35780,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/framework/cloud/qml/Muse/Cloud/CloudScoresView.qml" line="158" />
             <source>You don’t have any online scores yet</source>
-            <translation>Du har inga online-stycken ännu</translation>
+            <translation>Du har inga noter online ännu</translation>
         </message>
         <message>
             <location filename="../../src/framework/cloud/qml/Muse/Cloud/CloudScoresView.qml" line="159" />
@@ -35805,12 +35805,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/framework/cloud/qml/Muse/Cloud/internal/CloudScoresGridView.qml" line="32" />
             <source>Online scores grid</source>
-            <translation>Rutnät för online-stycken</translation>
+            <translation>Rutnät för noter online</translation>
         </message>
         <message>
             <location filename="../../src/framework/cloud/qml/Muse/Cloud/internal/CloudScoresListView.qml" line="35" />
             <source>Online scores list</source>
-            <translation>Lista för online-stycken</translation>
+            <translation>Lista över noter online</translation>
         </message>
         <message>
             <location filename="../../src/framework/cloud/qml/Muse/Cloud/internal/CloudScoresListView.qml" line="181" />
@@ -35837,7 +35837,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="188" />
             <location filename="../../src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="349" />
             <source>Untitled score</source>
-            <translation>Namnlös</translation>
+            <translation>Namnlöst partitur</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/GeneralInfoView.qml" line="83" />
@@ -35939,7 +35939,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ScoresGridView.qml" line="93" />
             <source>Scores grid</source>
-            <translation>Rutnät för stycken</translation>
+            <translation>Rutnät för partitur</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ScoresListView.qml" line="87" />
@@ -36330,7 +36330,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectconfiguration.cpp" line="389" />
             <source>Untitled</source>
-            <translation>Namnlös</translation>
+            <translation>Namnlöst partitur</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/templatesrepository.cpp" line="62" />
@@ -36434,7 +36434,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/AlsoShareAudioComDialog.qml" line="126" />
             <source>Share your score’s audio with millions of listeners on this free streaming platform</source>
-            <translation>Dela ditt styckes audio med miljoner lyssnare på denna gratis streaming-plattform</translation>
+            <translation>Dela ljudet från ditt partitur med miljontals lyssnare på den här kostnadsfria strömningstjänsten</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="444" />
@@ -37214,7 +37214,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityFeedbackPanel.qml" line="37" />
             <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityFeedbackPanel.qml" line="73" />
             <source>Help us improve score processing with your thoughts on what went wrong</source>
-            <translation>Hjälp oss att förbättra notbehandlingen med dina idéer om vad som blev fel</translation>
+            <translation>Hjälp oss att förbättra konverteringen till noter genom att berätta vad som blev fel</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityFeedbackPanel.qml" line="82" />
@@ -37791,7 +37791,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="83" />
             <source>Select the engraving improvements you would like to apply to your score</source>
-            <translation>Välj de tryckförbättringar som du vill använda i ditt stycke</translation>
+            <translation>Välj vilka förbättringar av notbilden du vill tillämpa på partituret</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="112" />
@@ -37946,7 +37946,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/TempoSettings.qml" line="99" />
             <source>Show tempo marking on my score</source>
-            <translation>Visa tempomarkering i mitt stycke</translation>
+            <translation>Visa tempomarkering i mitt partitur</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/additionalinfomodel.cpp" line="97" />
@@ -38480,7 +38480,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="542" />
             <source>Your score could not be saved to the cloud</source>
-            <translation>Ditt stycke kunde inte sparas i molnet</translation>
+            <translation>Ditt partitur kunde inte sparas i molnet</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="545" />
@@ -38568,7 +38568,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1685" />
             <source>An error occurred while saving your score</source>
-            <translation>Ett fel uppstod när dina noter skulle sparas</translation>
+            <translation>Ett fel uppstod när partituret skulle sparas</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1687" />
@@ -40064,7 +40064,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="6610" />
             <source>Set score view settings</source>
-            <translation>Ange inställningar för notvy</translation>
+            <translation>Ange inställningar för partiturvyn</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="6780" />
