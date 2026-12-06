@@ -209,3 +209,10 @@
 - Verified exact entry-by-entry changes: 21,116 translated, 8,606 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 71.0%; failing checks remain 1,563.
 - Preserved entitlement usage-message keys, export identifiers, API references, and platform setup caveats. Clarified that the Android editor configures SDKs automatically from Godot 4.8.
 - `msgfmt --check`, default/terminology/capitalization lint, code/reference/URL checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
+
+## Batch 031
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on Android export setup, adaptive/themed icons, AAB signing, and custom Gradle builds; uploaded the complete catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,136 translated, 8,586 empty, 0 fuzzy of 29,722; 20 entries match the verified readback. Documentation is 71.1%; failing checks remain 1,563.
+- Preserved editor setting keys, SDK/CLI names, URLs, code values, and the fixed `:menu:` directive. Added the Swedish menu label outside the literal directive so the translated UI meaning is clear and the RST check passes. Followed the Android UI terminology from Godot's Editor/Properties catalogs.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, markup/URL/code checks, and Swedish triple-letter scan passed. `svlang` rated the reviewed text 10/10. Hunspell flags were reviewed as platform, product, code, and technical compounds.
