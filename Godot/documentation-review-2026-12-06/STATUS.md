@@ -796,3 +796,9 @@
 - Downloaded the full current Documentation PO and reviewed 20 strings on Viewport cameras, World3D/World2D separation, nested SubViewports, scaling and debug drawing. Preserved Godot class names and required references.
 - Weblate flagged two strings: one translated final period absent from the source and one missing `:ref:`class_Viewport`` link. Corrected both, re-uploaded the full catalog, and verified the readback. All 20 changed records match; Weblate reports 22,880 translated, 6,842 empty, 0 fuzzy of 29,722 (76.9%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 9.1/10 with one sentence-length note; Hunspell flags were reviewed as Godot/API/markup terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 119
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on Debug Draw modes, SubViewport clear/update behavior and multi-resolution settings. Kept UI identifiers and code names intact, preserving the `:ui:` label while adding a Swedish gloss.
+- Checked Weblate flags on changed strings and fixed three reStructuredText/end-markup issues: removed an unmatched final period, removed extra inline code spans, and restored a required reference while eliminating an extra reference elsewhere. Re-uploaded the full catalog and verified the readback; all changed records match and the aggregate failing count returned to 1,589. Weblate reports 22,900 translated, 6,822 empty, 0 fuzzy of 29,722 (77.0%).
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API/markup terms. Full-catalog `msgfmt --check` passed.
