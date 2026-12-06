@@ -511,3 +511,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | text highlight padding | utfyllnad för textmarkering | Theme spacing around highlighted text. |
 | outline size / outline color | konturstorlek / konturfärg | RichTextLabel text outline settings. |
 | baseline alignment | baslinjejustering | Align table rows against the text baseline. |
+| assistive app | hjälpmedelsapp | App such as a screen reader that consumes accessible text. |
+| unordered / ordered list | punktlista / numrerad lista | RichTextLabel list types; preserve BBCode tags `ul` and `ol`. |
+| left-to-right mark / right-to-left mark | markör för vänster till höger / markör för höger till vänster | Unicode bidirectional control characters. |
+| directional isolate | riktningsisolering | Unicode bidi isolate control behavior. |
+| faux bold / faux italic | simulerad fetstil / simulerad kursiv stil | Synthetic font styles generated when custom variants are unavailable. |
