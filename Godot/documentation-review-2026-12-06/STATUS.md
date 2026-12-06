@@ -45,3 +45,9 @@
 - The first readback showed one new Weblate check failure. The unit check pinpointed lost italic markup around “all”; restored the emphasis and re-uploaded the full file. The corrected unit now has no failing check.
 - Verified exact entry-by-entry changes: 20,656 translated, 9,066 empty, 0 fuzzy of 29,722; Weblate reports 1,563 failing checks, back to its pre-batch count.
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. reStructuredText targets, URL and inline code were checked. Used exact Godot UI terms for `Vertex Color > Use as Albedo` and Blender translation memory for its deformation-bone setting. `svlang` rated the text 10/10; Hunspell flags were reviewed as software and format names. No Swedish letter triplets.
+
+## Batch 008
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on 3D asset orientation, materials, suffixes, and import conventions, uploaded the full catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 20,676 translated, 9,046 empty, 0 fuzzy of 29,722; Weblate reports 1,563 failing checks, unchanged.
+- All uses of “asset” in this batch are translated as “tillgång”. `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. reStructuredText targets, links, inline code, suffix identifiers and Blender UI labels were checked. `svlang` rated the reviewed prose 10/10; Hunspell flags were reviewed as software, formats, and identifiers. No Swedish letter triplets.
