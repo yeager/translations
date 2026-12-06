@@ -42,3 +42,10 @@ Weblate component: `godot-engine/godot-class-reference/sv`.
 - Status after upload: 24,528 translated, 167 empty, 0 fuzzy of 24,695; 99.3%. Failing checks remain 191, unchanged from batch 005.
 - Kept facial anatomy and action wording consistent with the glossary, including `överläpp`, `underläpp`, `mungipa`, `kind` and natural direction verbs.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review and Swedish triple-letter scan passed.
+
+## Batch 007
+
+- Downloaded the full current Class Reference PO, reviewed 24 consecutive XR lip, tongue, throat, neck and eye-action descriptions, uploaded the complete PO, and compared the full Weblate readback against the fresh preupload snapshot plus all 24 reviewed translations.
+- Status after upload: 24,552 translated, 143 empty, 0 fuzzy of 24,695; 99.4%. Failing checks remain 191, unchanged from batch 006.
+- Used standard anatomical Swedish and localized movement descriptions for tongue, Adam's apple, neck, eyelids and pupils.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review and Swedish triple-letter scan passed.

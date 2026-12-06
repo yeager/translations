@@ -442,3 +442,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | lip pulls up / down | läpp dras uppåt / nedåt | Use natural Swedish direction wording for face-tracking actions. |
 | lip pushes in / out | läpp trycks inåt / skjuts utåt | XR facial tracking motion; keep direction explicit. |
 | lip pressed flat | läpp pressas ihop och plattas till | XR facial tracking action description. |
+| tongue tip | tungspets | XR facial tracking anatomical landmark. |
+| clockwise / counter-clockwise | medurs / moturs | Direction of tracked tongue rotation. |
+| Adam's apple | adamsäpple | Swedish anatomical term; lowercase in running text. |
+| eye lids | ögonlock | Use the compound `ögonlock`; plural `ögonlocken`. |
+| throat (inside mouth) | inre delen av munhålan | XR face-tracking region; prefer this clear description over a literal anatomical calque. |
