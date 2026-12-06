@@ -1288,3 +1288,9 @@
 - Downloaded the full current PO and reviewed the next 24 entries on unsigned addition/subtraction with carry/borrow and floating-point exponent helpers. Added 10 Swedish translations; kept code signatures and parameter directives untranslated.
 - Full catalog upload accepted 10 translations. The first readback was truncated, so I downloaded it again; the complete verified readback has 10 exact changes, 24,782/29,722 translated (83.4%), 0 fuzzy. Weblate failing checks remain at 1,704.
 - `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization checks, `svlang skrivregler`, Hunspell-SV, and the no-three-identical-letters scan passed. Hunspell's `:sup` flags came from RST superscript markup.
+
+## Batch 201
+
+- Downloaded the full current PO and reviewed the next 24 entries on `frexp` and shader preprocessing. Added 10 Swedish translations; kept code signatures and parameter directives untranslated. Standardized *preprocessor* as `förprocessor` and used `mantissa` for the floating-point significand.
+- Full catalog upload accepted 10 translations. Complete readback verified all 10 exact changes: 24,792/29,722 translated (83.4%), 0 fuzzy. Weblate failing checks remain at 1,704.
+- `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization checks, `svlang skrivregler`, and the Swedish triple-letter scan passed. Hunspell flags were reviewed as Godot/GLSL terms and compounds (`shader`, `GLSL`, `C/C++`) rather than misspellings.
