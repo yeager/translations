@@ -1727,3 +1727,9 @@
 - Downloaded the full current Godot documentation PO, reviewed 24 consecutive BBCode font spacing, emboldening, slant, OpenType feature and named-color descriptions, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
 - Status after upload: 26,189 translated, 3,533 empty, 0 fuzzy of 29,722; 88.1%. Failing checks: 1,802 (up from 1,794 before this batch).
 - Preserved BBCode identifiers, OpenType links, inline examples and color codes; localized visible example text. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, token/reference parity and triple-letter scan passed. Source-equals-target notices are unchanged BBCode parameter identifiers.
+
+## Batch 267
+
+- Downloaded the full current Godot documentation PO, reviewed 24 consecutive BBCode table/list and animated text-effect descriptions, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
+- Status after upload: 26,213 translated, 3,509 empty, 0 fuzzy of 29,722; 88.1%. Failing checks remain 1,802, unchanged from batch 266.
+- Preserved BBCode syntax, option names, effect parameters, Unicode character references and Sphinx links. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, token/reference parity and triple-letter scan passed.

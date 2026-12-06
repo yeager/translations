@@ -536,3 +536,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | OpenType variation coordinate | OpenType-variantkoordinat | Value along an OpenType variation axis. |
 | named color | namngiven färg | Color constant name accepted by RichTextLabel BBCode. |
 | alpha channel | alfakanal | The last component of an RGBA color code. |
+| cell expansion ratio | cellexpansionskvot | Determines proportional expansion behavior in a table. |
+| unordered list bullet | punkttecken i punktlista | Bullet glyph preceding an unordered list item. |
+| animated text effect | animerad texteffekt | BBCode effect that animates text appearance or position. |
+| pulse effect | pulserande effekt | Multiplies text opacity and color through a repeating pulse. |
+| wave effect | vågeffekt | Moves text glyphs up and down. |
+| ligature | ligatur | Connected glyph form produced by a font. |
