@@ -1312,3 +1312,9 @@
 - Downloaded the full current PO and reviewed the next 24 entries on `#if` directives and conditional compilation. Added 4 Swedish translations; left syntax labels/directives and parameter signatures untranslated.
 - Full catalog upload accepted 4 translations. A Weblate check identified a missing code literal (`condition`); added it, reuploaded the full catalog, and verified the final four changes. Status: 24,809/29,722 translated (83.4%), 0 fuzzy, 1,704 failing checks, unchanged from baseline.
 - `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization checks, `svlang skrivregler`, and the Swedish triple-letter scan passed. Hunspell flags reviewed as code-adjacent compounds and identifiers.
+
+## Batch 205
+
+- Downloaded the full current PO and reviewed the next 24 entries on `defined()` checks and runtime `if` statements. Added 4 translations; left syntax directives/headings untranslated.
+- Full catalog upload accepted 4 translations. Readback and `msgfmt --check` verified all 4 exact changes: 24,813/29,722 translated (83.5%), 0 fuzzy. Weblate failing checks remain 1,704.
+- `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the no-three-identical-letters scan passed. One informational boundary-character notice is due to the translated text beginning with an RST reference; markup and target were retained.
