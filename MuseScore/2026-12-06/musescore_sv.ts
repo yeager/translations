@@ -37368,7 +37368,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MeiSettingsPage.qml" line="31" />
             <source>Include page and system breaks</source>
-            <translation>Inkludera sido- och systembrytningar</translation>
+            <translation>Inkludera sidbrytningar och systembrytningar</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MeiSettingsPage.qml" line="45" />
