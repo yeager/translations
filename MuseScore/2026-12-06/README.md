@@ -22,13 +22,13 @@ Se `*-transifex-diff-latest.json` för ändringslistan och `review-report.json` 
 
 - `musescore_sv.ts`: 7 425 meddelanden, 0 tomma/unfinished; Qt `lrelease` kompilerar 7 425 översättningar. l10n-lint: 0 fel, 34 varningar. svlang: 0 anglicismträffar; dess 10 skrivregelträffar gäller avsiktliga dynamiksymboler som `ppp` och `fff`.
 - `instruments_sv.ts`: 3 171 meddelanden, 0 tomma/unfinished; Qt `lrelease` kompilerar 3 171 översättningar. l10n-lint: 0 fel, 233 varningar. svlang: 0 anglicismträffar och 0 skrivregelfel.
-- Totalt har 1 287 översättningar ändrats jämfört med det sparade Transifex-snapshotet (1 064 i huvudkatalogen och 223 i instrumentkatalogen). 267 l10n-lint-varningar är främst interpunktionsskillnader och tekniska instrument-/notationsetiketter; de är separerade från felräkningen och kan granskas i JSON-rapporterna.
+- Totalt har 1 289 översättningar ändrats jämfört med det sparade Transifex-snapshotet (1 066 i huvudkatalogen och 223 i instrumentkatalogen). 267 l10n-lint-varningar är främst interpunktionsskillnader och tekniska instrument-/notationsetiketter; de är separerade från felräkningen och kan granskas i JSON-rapporterna.
 
 Se `review-report.json`, `musescore-terminology-audit.json`, `*-lint-latest*.json` och `*-svlang-latest.json` för resultat.
 
 ## Kvarvarande granskningsarbete
 
-`english-identical-current-review.json` listar strängar där måltexten fortfarande är identisk med engelska. Listan har räknats om efter den senaste granskningen. Den innehåller nu 1481 kandidater. Många är musiktermer, egennamn eller tonbeteckningar; listan är en granskningskö och inte en felräkning.
+`english-identical-current-review.json` listar strängar där måltexten fortfarande är identisk med engelska. Listan har räknats om efter den senaste granskningen. Den innehåller nu 1465 kandidater. Många är musiktermer, egennamn eller tonbeteckningar; listan är en granskningskö och inte en felräkning.
 
 ## Inskickning
 

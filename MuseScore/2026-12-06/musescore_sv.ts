@@ -1181,7 +1181,7 @@
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="157" />
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="8447" />
             <source>Trill lines</source>
-            <translation>Drillstreck</translation>
+            <translation>Drillinjer</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="162" />
@@ -3420,7 +3420,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="9709" />
             <source>Trill cue note</source>
-            <translation>Drill-inprickning</translation>
+            <translation>Drillens förslagsnot</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="9715" />
