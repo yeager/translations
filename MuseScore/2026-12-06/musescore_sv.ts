@@ -1255,7 +1255,7 @@
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="222" />
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="11417" />
             <source>Rehearsal marks</source>
-            <translation>Repetitionsbokstav</translation>
+            <translation>Repetitionsbokstäver</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="227" />
@@ -5498,7 +5498,7 @@ som följs av streck</translation>
             <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="137" />
             <location filename="../../src/web/appshell/internal/applicationuiactions.cpp" line="72" />
             <source>Show/hide layout panel</source>
-            <translation>Visa/dölj layout-panel</translation>
+            <translation>Visa/dölj panelen Layout</translation>
         </message>
         <message>
             <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="143" />
@@ -12567,16 +12567,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="365" />
             <source>rehearsal mark(s)</source>
             <translation>
-                <numerusform>orienteringstecken</numerusform>
-                <numerusform>orienteringstecken</numerusform>
+                <numerusform>repetitionsbokstav</numerusform>
+                <numerusform>repetitionsbokstäver</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="366" />
             <source>Rehearsal mark(s)</source>
             <translation>
-                <numerusform>Orienteringstecken</numerusform>
-                <numerusform>Orienteringstecken</numerusform>
+                <numerusform>Repetitionsbokstav</numerusform>
+                <numerusform>Repetitionsbokstäver</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -17583,7 +17583,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="169" />
             <source>tempo align right of rehearsal mark</source>
-            <translation>tempo justeras till höger om orienteringstecken</translation>
+            <translation>tempo justeras till höger om repetitionsbokstaven</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="171" />
@@ -20791,7 +20791,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="5372" />
             <source>Mordent with upper prefix</source>
-            <translation>Mordent med övre prefix</translation>
+            <translation>Mordent med övre förslag</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="5374" />
@@ -25058,7 +25058,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/dynamics/DynamicsSettings.qml" line="117" />
             <source>Use text centering</source>
-            <translation>Använd text-centrering</translation>
+            <translation>Använd textcentrering</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/expressions/ExpressionSettings.qml" line="53" />
@@ -39101,13 +39101,13 @@ misslyckades: %2</translation>
             <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/ValueList.qml" line="159" />
             <source>Value list header panel</source>
             <extracomment>Accessibility description of the header of a value list (table)</extracomment>
-            <translation>Värdelista rubrikpanel</translation>
+            <translation>Rubrikpanel för värdelista</translation>
         </message>
         <message>
             <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/ValueList.qml" line="253" />
             <source>Value list panel</source>
             <extracomment>Accessibility description of the body of a value list (table)</extracomment>
-            <translation>Värdelista panel</translation>
+            <translation>Panel för värdelista</translation>
         </message>
         <message>
             <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/VisibilityBox.qml" line="65" />
