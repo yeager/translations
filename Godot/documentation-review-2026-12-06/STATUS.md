@@ -934,3 +934,9 @@
 - Downloaded the full current Godot Documentation PO, reviewed 24 newly untranslated strings on API method descriptions, editor output, remote deployment and run-instance settings. Applied the user's terminology preference: *asset* → **tillgång**, while Godot's `Resource` type remains **resurs**. Corrected five inconsistent Swedish setting labels encountered in this section.
 - Uploaded the complete catalog and verified the entire populated catalog against a full readback: 23,412/29,722 translated (78.7%), 0 fuzzy and 1,605 failing checks. Upload accepted all 29 changed entries (24 new translations and 5 label corrections).
 - Delta-only terminology, capitalization and general `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API identifiers, markup, and technical compounds. Full-catalog `msgfmt --check` passed.
+
+## Batch 142
+
+- Downloaded the full current Godot Documentation PO and reviewed 24 strings covering launch arguments, debugger breakpoints, debug settings and the Output panel. Preserved Godot identifiers and localized UI labels in Swedish sentence case.
+- Uploaded the complete catalog and verified the entire populated catalog against a full readback: 23,436/29,722 translated (78.8%), 0 fuzzy and 1,605 failing checks. All 24 new translations were accepted.
+- Exact-match suggestions were checked in the translation memory; no matching source entries were found. Delta-only terminology, capitalization and general `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as identifiers, markup and technical compounds. Full-catalog `msgfmt --check` passed.
