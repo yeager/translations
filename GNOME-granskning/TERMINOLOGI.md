@@ -1532,6 +1532,10 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | English | Recommended Swedish | Note |
 |---|---|---|
 | vector | vektor | A list or sequence of values in GEL. |
+| function composition | funktionssammansättning | Att använda en funktion som argument till en annan; även en komposition av funktioner. |
+| identity function | identitetsfunktion | Funktion som returnerar sitt argument oförändrat. |
+| modulo value | modulovärde | Det värde som används i den aktuella modulära aritmetiken. |
+| 1-based index | index med start på 1 | Första elementet har index 1. |
 | interpreter | tolk | Programmet som kör GEL-kommandon. |
 | command line | kommandorad | Inmatningsraden i Genius-konsolen. |
 | working directory | arbetskatalog | Katalogen som relativa filsökvägar utgår från. |

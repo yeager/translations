@@ -21,3 +21,5 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `slingkropp`, `slingkroppen` — teknisk sammansättning för satserna som körs i en programslinga.
 - `AskButtons`, `help`, `load` — GEL-funktions- och kommandonamn som måste behålla källans stavning.
 - `insticksmodulnamn` — svensk metavariabel för plugin_name i kommandosyntaxen.
+- `AskString`, `Evaluate`, `IntegerFromBoolean` — GEL-funktionsnamn som behåller källans stavning.
+- `modulovärde`, `modulovärdet` — matematisk term för värdet som används vid modulär aritmetik.
