@@ -689,3 +689,9 @@
 - Downloaded the full current Documentation PO, reviewed the next 20 empty strings: 13 JavaScript API signatures/types were retained untranslated because they are code/API notation; translated seven explanatory Fetch, secure-context and cross-origin isolation descriptions.
 - Corrected the source typo `SharedBufferArray` to the actual API name `SharedArrayBuffer` in Swedish. Uploaded the entire catalog and downloaded it again; all seven changed records match the verified readback.
 - Weblate reports 22,540 translated, 7,182 empty, 0 fuzzy of 29,722 (75.8%) and 1,577 failing checks. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 102
+
+- Downloaded the full current Documentation PO and reviewed 20 empty strings on the Web export shell API. Translated seven explanatory sentences and retained 13 JavaScript API names, signatures, parameter names and type notation verbatim so the examples remain valid.
+- Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback. Weblate reports 22,560 translated, 7,162 empty, 0 fuzzy of 29,722 (75.9%) and 1,589 failing checks; most newly flagged entries are exact-source code/API strings.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
