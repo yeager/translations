@@ -521,3 +521,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | justification flags | marginaljusteringsflaggor | TextServer fill-alignment options. |
 | tab stop | tabbstopp | Horizontal offset applied to tab characters. |
 | assistive app | hjälpmedelsapp | Screen readers and other accessibility tools. |
+| target height / target width | målhöjd / målbredd | Desired size of a RichTextLabel rule or image. |
+| color modulation | färgmodulering | BBCode image/rule tint applied by modulation. |
+| URL target | målwebbadress | Destination address used by the `url` BBCode tag. |
+| alternative units | alternativa enheter | Image dimensions may be expressed as percentages or `em`. |

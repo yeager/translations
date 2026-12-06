@@ -1709,3 +1709,9 @@
 - Downloaded the full current Godot documentation PO, reviewed 24 consecutive RichTextLabel BBCode option descriptions for paragraph alignment, bidi behavior, justification, language and tab stops, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
 - Status after upload: 26,117 translated, 3,605 empty, 0 fuzzy of 29,722; 87.8%. Failing checks: 1,787 (up from 1,783 before this batch).
 - Preserved BBCode option identifiers and abbreviations, enum values, numeric examples, and API signal names. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review and token/reference parity passed. Source-equals-target notices are unchanged BBCode option identifiers.
+
+## Batch 264
+
+- Downloaded the full current Godot documentation PO, reviewed 24 consecutive RichTextLabel BBCode URL, image and horizontal-rule option descriptions, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
+- Status after upload: 26,141 translated, 3,581 empty, 0 fuzzy of 29,722; 87.9%. Failing checks: 1,790 (up from 1,787 before this batch).
+- Preserved BBCode syntax, signal identifiers, numeric/code examples and Sphinx references. `msgfmt --check`, terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, token/reference parity and triple-letter scan passed. Skipped l10n-lint's `percent-spacing` rule because it incorrectly flags required BBCode examples such as `height=50%`; the code values were verified unchanged.
