@@ -587,3 +587,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on MultiMesh and GPU-animated fish; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 22,213 translated, 7,389 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 74.7%; failing checks remain 1,565.
 - Preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 085
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on particle shaders and thread safety; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 22,233 translated, 7,489 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 74.8%; failing checks are 1,565 after correcting two missing terminal periods.
+- Preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
