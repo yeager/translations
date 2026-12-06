@@ -181,3 +181,10 @@
 - Verified exact entry-by-entry changes: 21,036 translated, 8,686 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.7%; failing checks are 1,563.
 - Corrected a capitalization check by using lowercase `arm` consistently with the source in the ARM32 paragraph. Weblate now reports the affected unit passes. Preserved setting names, environment variables, executables, API references, and URLs.
 - `msgfmt --check`, default/terminology/capitalization lint, markup/link checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
+
+## Batch 027
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on Linux architecture guidance, macOS app bundles, bundle IDs, code signing, and notarization, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 21,056 translated, 8,666 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.8%; failing checks remain 1,563.
+- Preserved API references, fixed setting names, terminal commands, permission flags, paths, and URL destinations. `A-Z`/`a-z` ranges are intentionally preserved as literal technical values despite a number-range style hint.
+- `msgfmt --check`, default/terminology/capitalization lint, code/reference/URL checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
