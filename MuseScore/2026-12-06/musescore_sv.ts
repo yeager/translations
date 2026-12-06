@@ -462,7 +462,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="309" />
             <source>Part properties</source>
-            <translation>Stämegenskaper</translation>
+            <translation>Egenskaper för stämma</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="332" />
@@ -675,7 +675,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="819" />
             <source>Prefer sharps or flats for transposed key signatures:</source>
-            <translation>Föredra kors- eller b-förtecken för transponerade tonarter:</translation>
+            <translation>Föredra kors- eller b-förtecken för transponerade tonartsförtecken:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="830" />
@@ -768,7 +768,7 @@
             <location filename="../../src/notationscene/widgets/editstafftype.ui" line="244" />
             <location filename="../../src/notationscene/widgets/editstafftype.ui" line="360" />
             <source>Show key signature</source>
-            <translation>Visa tonart</translation>
+            <translation>Visa tonartsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstafftype.ui" line="251" />
@@ -992,7 +992,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstafftype.ui" line="1237" />
             <source>As slashed stem</source>
-            <translation>Som streckat skaft</translation>
+            <translation>Med snedstreck på skaftet</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstafftype.ui" line="1265" />
@@ -1814,7 +1814,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1358" />
             <source>Max. staff distance:</source>
-            <translation>Max. radavstånd:</translation>
+            <translation>Max. avstånd mellan notrader:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1368" />
@@ -1825,7 +1825,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1381" />
             <source>Reset 'Min. staff distance' value</source>
-            <translation>Återställ 'Min. radavstånd'</translation>
+            <translation>Återställ 'Min. avstånd mellan notrader'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1410" />
@@ -1835,7 +1835,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1439" />
             <source>Min. staff distance:</source>
-            <translation>Min. radavstånd:</translation>
+            <translation>Min. avstånd mellan notrader:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1477" />
@@ -1851,7 +1851,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1519" />
             <source>Reset 'Max. staff distance' value</source>
-            <translation>Återställ 'Max. radavstånd'</translation>
+            <translation>Återställ 'Max. avstånd mellan notrader'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1529" />
@@ -1883,12 +1883,12 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1707" />
             <source>Reset 'Staff distance' value</source>
-            <translation>Återställ 'Radavstånd'</translation>
+            <translation>Återställ 'Avstånd mellan notrader'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1790" />
             <source>Staff distance:</source>
-            <translation>Radavstånd:</translation>
+            <translation>Avstånd mellan notrader:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1806" />
@@ -1943,17 +1943,17 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2074" />
             <source>Key signature to time signature:</source>
-            <translation>Tonart till taktart:</translation>
+            <translation>Tonartsförtecken till taktart:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2087" />
             <source>Reset 'Key to barline distance' value</source>
-            <translation>Återställ 'Avstånd mellan tonart och taktstreck'</translation>
+            <translation>Återställ 'Avstånd mellan tonartsförtecken och taktstreck'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2113" />
             <source>Reset 'Key to time signature distance' value</source>
-            <translation>Återställ 'Avstånd mellan tonart och taktart'</translation>
+            <translation>Återställ 'Avstånd mellan tonartsförtecken och taktart'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2136" />
@@ -1978,7 +1978,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2254" />
             <source>Barline to key signature:</source>
-            <translation>Taktstreck till tonart:</translation>
+            <translation>Taktstreck till tonartsförtecken:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2267" />
@@ -2008,7 +2008,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2342" />
             <source>Key signature to barline:</source>
-            <translation>Tonart till taktstreck:</translation>
+            <translation>Tonartsförtecken till taktstreck:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2352" />
@@ -2053,7 +2053,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2542" />
             <source>Clef to key signature:</source>
-            <translation>Klav till tonart:</translation>
+            <translation>Klav till tonartsförtecken:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2565" />
@@ -2103,12 +2103,12 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2732" />
             <source>System header</source>
-            <translation>Första systemet</translation>
+            <translation>Systemhuvud</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2741" />
             <source>Reset 'System header distance' value</source>
-            <translation>Återställ 'Avstånd till systemrubrik'</translation>
+            <translation>Återställ 'Avstånd till systemhuvudet'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2751" />
@@ -2118,7 +2118,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2790" />
             <source>Reset 'System header with time signature distance' value</source>
-            <translation>Återställ 'Avstånd till systemrubrik med taktart'</translation>
+            <translation>Återställ 'Avstånd till systemhuvudet med taktart'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2800" />
@@ -2499,7 +2499,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="4906" />
             <source>Use double barlines before key signatures</source>
-            <translation>Använd dubbla taktstreck före tonarter</translation>
+            <translation>Använd dubbla taktstreck före tonartsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="4912" />
@@ -2516,7 +2516,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="4926" />
             <source>Only before courtesy key signatures</source>
-            <translation>Endast före påminnande tonarter</translation>
+            <translation>Endast före påminnande tonartsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="4936" />
@@ -5150,7 +5150,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/transposedialog.ui" line="385" />
             <source>Transpose key signatures</source>
-            <translation>Transponera tonarter</translation>
+            <translation>Transponera tonartsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/transposedialog.ui" line="398" />
@@ -25087,7 +25087,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/HorizontalFrameSettings.qml" line="86" />
             <source>Display brackets, clefs and key signatures in the next measure</source>
-            <translation>Visa klamrar, klaver och tonarter i nästa takt</translation>
+            <translation>Visa klamrar, klaver och tonartsförtecken i nästa takt</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="35" />
@@ -25384,7 +25384,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/keysignatures/KeySignatureSettings.qml" line="48" />
             <source>Show courtesy key signature</source>
-            <translation>Visa påminnande tonart</translation>
+            <translation>Visa påminnande tonartsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/keysignatures/KeySignatureSettings.qml" line="58" />
@@ -30939,7 +30939,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="489" />
             <source>Show courtesy key signatures</source>
-            <translation>Visa påminnande tonarter</translation>
+            <translation>Visa påminnande tonartsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="526" />
