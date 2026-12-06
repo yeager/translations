@@ -380,3 +380,14 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | Extra Black / Ultra Black | extra svart / ultrasvart | Synonymous variable-font weight names. |
 | Faux bold and italic | simulerad fetstil och kursiv stil | Artificially styled text when a designed font variant is unavailable. |
 | Quick Load / Load | Snabbladdning / Läs in | Exact localized Godot Editor labels from the editor TM. |
+
+| Embolden | Framhäva | Exact Godot property label from the verified Properties TM. |
+| Transform | Förvandla | Exact Godot property label in FontVariation. |
+| Extra Spacing | Extraavstånd | Exact Godot FontVariation section label. |
+| Glyph / Space / Top / Bottom | Glyf / Rymd / Topp / Botten | Exact Godot spacing-property labels. |
+| Metadata Overrides | Metadata‑åsidosättningar | Exact localized Godot import label; preserve its nonbreaking hyphen. |
+| OpenType Features | OpenType‑funktioner | Exact Godot terminology; keep the OpenType name and nonbreaking hyphen. |
+| Features (0 of N set) | Funktioner (0 av N angivna) | Dynamic count label in the OpenType feature list. |
+| Add Feature | Lägg till egenskap | Exact localized Godot Editor button label. |
+| faux bold / faux italic | simulerad fetstil / simulerad kursiv stil | Artificial styling used when a designed font variant is unavailable. |
+| font spacing | teckensnittsavstånd | Godot FontVariation spacing settings. |
