@@ -1660,3 +1660,9 @@
 - Verified exact changes: 25,925 translated, 3,797 empty, 0 fuzzy of 29,722; 24 changed entries and no mismatches. Documentation is 87.2%; failing checks remain 1,775, unchanged from batch 254.
 - Reused current Godot documentation terminology (`Granskare`, `teckensnittsalias`) and FOSS terms for `Slashed Zero`, system fonts, kerning, ligatures and CJK. Preserved font family names and the `fontconfig` name. Added the reviewed terms to the project glossary.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, protected-reference/code/emphasis/link parity, and Swedish triple-letter scan passed. Hunspell flags in this batch were reviewed as technical font terminology.
+
+## Batch 256
+
+- Downloaded the full current Godot documentation PO, reviewed 24 consecutive strings in the system-font and font-prerendering tutorial, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
+- Status after upload: 25,949 translated, 3,773 empty, 0 fuzzy of 29,722; 87.3%. Failing checks: 1,777 (up from 1,775 before this batch).
+- Preserved font family names, Sphinx reference targets, UI capitalization and technical terms. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, reference-target parity and Swedish triple-letter scan passed.

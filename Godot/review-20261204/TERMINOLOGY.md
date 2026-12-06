@@ -479,3 +479,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | ZIP archive | ZIP-arkiv | Use uppercase ZIP in Godot class reference prose. |
 | compression level | komprimeringsnivå | ZIP packer setting used for Deflate/store modes. |
 | archive directory | katalog i arkivet | Directory entry within a ZIP archive. |
+| font prerendering | förhandsrendering av teckensnitt | Rendering glyphs before runtime to avoid stuttering. |
+| prerender glyph | förhandsrendera glyf | Rasterize a glyph before it is first needed at runtime. |
+| signed distance field (MSDF) | signerade avståndsfält (MSDF) | MSDF font texture representation; preserve acronym. |
+| glyph from translations | glyf från översättningar | Godot import dialog tab for translation-sourced glyphs. |
+| glyph shaping | formning av glyfer | Process of shaping translated strings into glyphs. |
