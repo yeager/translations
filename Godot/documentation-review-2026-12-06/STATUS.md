@@ -1632,3 +1632,10 @@
 - Downloaded the full current Documentation PO, reviewed the next 24 untranslated strings on font hinting, subpixel positioning, mipmaps, and MSDF rendering; uploaded the full catalog and verified the complete readback.
 - The 24 new translations and one small existing copy edit (“designstorleken”) match the Weblate readback exactly: 25,829 translated, 3,893 empty, 0 fuzzy of 29,722. Documentation is 86.9%; failing checks remain 1,775, unchanged from batch 250.
 - Preserved technical identifiers, links, code, and markup. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and Swedish triple-letter scan passed.
+
+## Batch 252
+
+- Downloaded the full current Documentation PO, reviewed 24 consecutive empty strings on emoji fonts, icon fonts, and font fallbacks; uploaded the entire catalog and verified the complete readback exactly.
+- Verified exact changes: 25,853 translated, 3,869 empty, 0 fuzzy of 29,722; 24 changed entries and no mismatches. Documentation is 86.9%; failing checks remain 1,775, unchanged from batch 251.
+- Reused the Godot editor/property translation memories for exact UI labels (`Basfont`, `Avancerat…`, `Reservlösningar`, `Lägg till element`), and checked the general FOSS term bank for fallback-font, bitmap-font, icon-font, glyph, and font-size terminology. Added these project terms to the glossary.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, protected-markup parity, and Swedish triple-letter scan passed. Hunspell flags remaining in this technical batch are listed and reviewed as Godot/API identifiers, proper names, or valid technical compounds.
