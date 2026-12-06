@@ -784,3 +784,9 @@
 - Downloaded the full current Documentation PO and reviewed 20 strings on per-mesh light limits, PCSS, baked lightmaps, fog, post-processing, SMAA and buffers. Preserved Godot rendering/API names.
 - Uploaded the entire catalog and read it back; all 20 changed records match. Weblate reports 22,840 translated, 6,882 empty, 0 fuzzy of 29,722 (76.8%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API terms and warning glyphs. Full-catalog `msgfmt --check` passed.
+
+## Batch 117
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on HDR color/depth precision and Viewport/SubViewport concepts. Preserved Godot class names and linked API identifiers; added Swedish glosses for key Viewport concepts.
+- Uploaded the entire catalog and read it back; all 20 changed records match. Weblate reports 22,860 translated, 6,862 empty, 0 fuzzy of 29,722 (76.9%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API/markup terms. Full-catalog `msgfmt --check` passed.
