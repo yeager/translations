@@ -1336,3 +1336,9 @@
 - Downloaded the full current PO and reviewed the next 24 entries on `#ifdef`. Added one explanatory Swedish translation; left directive/syntax-only entries untranslated.
 - Full catalog upload accepted the translation. Complete readback and `msgfmt --check` verified its exact change: 24,819/29,722 translated (83.5%), 0 fuzzy. Weblate failing checks remain 1,704.
 - Delta `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the Swedish triple-letter scan passed. Hunspell flags reviewed as code-adjacent hyphenation.
+
+## Batch 209
+
+- Downloaded the full current PO and reviewed the next 24 entries on `#elifdef` limitations. Added one Swedish explanatory translation and left directive/syntax-only strings untranslated.
+- Full catalog upload accepted the translation. Readback and `msgfmt --check` verified its exact change: 24,820/29,722 translated (83.5%), 0 fuzzy. Weblate failing checks remain 1,704.
+- Delta `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the Swedish triple-letter scan passed.
