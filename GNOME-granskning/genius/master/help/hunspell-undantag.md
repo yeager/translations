@@ -103,3 +103,8 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 
 - `Eigenvectors` — GEL-funktionsnamn som behålls oförändrat i en funktionssignatur.
 - `determinantaldivisorerna` — svensk matematisk fackterm för determinantal divisors, enligt GNOME-TM.
+
+- `Hankelmatris`, `Hilbertmatris` — svenska namn på två standardmatriser; produktspecifika termer som saknas i ordlistan.
+- `hermitesk`, `hermiteska`, `konjugattransponat`, `seskvilinjär` — etablerade svenska matematiska termer/böjningsformer.
+- `maxnorm`, `oändlighetsnorm`, `supremumnormen` — svenska namn på normen inom linjär algebra.
+- `ortonormaliseras` — korrekt svensk verbform för att göra vektorer ortonormala.
