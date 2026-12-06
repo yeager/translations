@@ -1174,3 +1174,9 @@
 - Reviewed 24 strings covering matrix functions and vector length/distance/dot/cross/normalize/reflection signatures. Preserved all identifiers, math expressions, and cross-references.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,348/29,722 translated (81.9%), 0 fuzzy. Weblate failing checks: 1,682.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as function names and accepted technical vocabulary. No triple-letter runs in this batch.
+
+## Batch 182
+
+- Reviewed the next 24 strings covering reflection/refraction, `faceforward`, and component-wise matrix multiplication. Preserved shader identifiers, code, directives, and function signatures.
+- Full catalog upload accepted 24 translations; readback had zero mismatches: 24,372/29,722 translated (81.9%), 0 fuzzy. Weblate failing checks: 1,684.
+- `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as identifiers and technical terminology. No triple-letter runs in this batch.
