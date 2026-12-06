@@ -45,14 +45,15 @@
   },
   "review_progress": {
     "rows_reviewed_this_batch": 25,
-    "user_facing_strings_reviewed": 16,
-    "translations_changed_this_batch": 13,
-    "user_facing_strings_left_unchanged": 3,
-    "code_examples_reviewed_and_left_unchanged": 9,
-    "rows_reviewed_cumulative": 400,
+    "user_facing_strings_reviewed": 17,
+    "translations_changed_this_batch": 15,
+    "user_facing_strings_left_unchanged": 2,
+    "code_examples_reviewed_and_left_unchanged": 7,
+    "code_examples_restored_to_source": 1,
+    "rows_reviewed_cumulative": 425,
     "catalog_entries": 2466,
-    "rows_remaining": 2066,
-    "translations_changed_cumulative": 192,
+    "rows_remaining": 2041,
+    "translations_changed_cumulative": 207,
     "submitted_to_damned_lies": false
   },
   "changed_entries": [
@@ -1197,16 +1198,106 @@
       "proposed": "Referenshanteringen och syntaxen liknar C. Operatorn <literal>&amp;</literal> skapar en referens till en variabel, och <literal>*</literal> derefererar variabeln. Båda operatorerna kan bara användas på en identifierare, så <literal>**a</literal> är inte ett giltigt GEL-uttryck."
     },
     {
+      "po_entry": 401,
+      "msgid": "References are best explained by an example: <_:programlisting-1/> now <varname>a</varname> contains 2. You can also reference functions: <_:programlisting-2/> gives us 4.",
+      "current": "Referenser förklaras bäst med ett exempel: <_:programlisting-1/> nu innehåller <varname>a</varname> 2. Du kan också referera till funktioner: <_:programlisting-2/> ger oss 4.",
+      "proposed": "Referenser förklaras bäst med ett exempel: <_:programlisting-1/> Då innehåller <varname>a</varname> värdet 2. Du kan också skapa en referens till en funktion: <_:programlisting-2/> ger värdet 4."
+    },
+    {
+      "po_entry": 403,
+      "msgid": "The first time a variable is referenced, it is created in the current context unless it exists. So if we make a function that sets the variable to 2, such as <userinput>function f(k) = (*k=2)</userinput>, then the call <userinput>f(&amp;n)</userinput> will declare a new variable <varname>n</varname> then the function <function>f</function> will run and set it to 2. So there is no need to write something like <userinput>n=0;f(&amp;n)</userinput>. A new variable in the current context is created even if a variable exists in a higher context, such as in the global context. So for example after <_:programlisting-1/> the variable <varname>n</varname> is still 3 and not 2. That is because inside <function>g</function>, when <varname>n</varname> is referenced, it is a new variable in the context of <function>g</function>. The function <function>f</function> then sets this <varname>n</varname> to 2, and then 2 is printed, but the <varname>n</varname> in the global context is not touched. So we can use references to get values out of functions and we do not need to explicitly declare them, nor do we have to worry about messing up global variables that the user might be using for something else.",
+      "current": "Den första gång en variabel refereras skapas den i den aktuella kontexten om den inte finns. Så om vi gör en funktion som sätter variabeln till 2, som <userinput>function f(k) = (*k=2)</userinput>, så kommer anropet <userinput>f(&amp;n)</userinput> deklarera en ny variabel <varname>n</varname>, sedan kommer funktionen <function>f</function> köras och sätta den till 2. Så det finns inget behov att skriva något som <userinput>n=0;f(&amp;n)</userinput>. En ny variabel i aktuell kontext skapas även om en variabel finns i en högre kontext, som i den globala kontexten. Så till exempel är efter <_:programlisting-1/> variabeln <varname>n</varname> fortfarande 3 och inte 2. Detta är för att inuti <function>g</function>, när <varname>n</varname> refereras, är det en ny variabel i kontexten för <function>g</function>. Funktionen <function>f</function> sätter sedan detta <varname>n</varname> till 2, och sedan skrivs 2 ut, men <varname>n</varname> i den globala kontexten rörs inte. Så vi kan använda referenser för att få värden ur funktioner och vi behöver inte deklarera dem explicit, och inte heller behöver vi oroa oss för att röra till globala variabler som användaren kanske använder till något annat.",
+      "proposed": "När en variabel refereras för första gången skapas den i den aktuella kontexten, om den inte redan finns där. Om vi till exempel definierar funktionen <userinput>function f(k) = (*k=2)</userinput> som sätter variabeln till 2, skapar anropet <userinput>f(&amp;n)</userinput> variabeln <varname>n</varname> och kör sedan funktionen <function>f</function>, som sätter variabeln till 2. Därför behöver vi inte skriva något i stil med <userinput>n=0;f(&amp;n)</userinput>. En ny variabel skapas i den aktuella kontexten även om det finns en variabel med samma namn i en högre kontext, till exempel den globala. Efter <_:programlisting-1/> har variabeln <varname>n</varname> alltså fortfarande värdet 3, inte 2. Det beror på att när <function>g</function> refererar till <varname>n</varname>, skapas variabeln på nytt i <function>g</function>s kontext. Sedan sätter <function>f</function> <varname>n</varname> till 2, och värdet 2 skrivs ut. Den globala variabeln <varname>n</varname> påverkas inte. Med referenser kan vi alltså hämta värden från funktioner utan att uttryckligen deklarera variablerna. Vi riskerar inte heller att ändra globala variabler som användaren kan behöva till något annat."
+    },
+    {
       "po_entry": 404,
       "msgid": "Lvalues",
       "current": "Vvärden",
       "proposed": "L-värden"
     },
     {
+      "po_entry": 406,
+      "msgid": "Identifier. Here we would be setting the variable of name <varname>a</varname>.",
+      "current": "Identifierare. Här skulle vi ställa in variabeln med namn <varname>a</varname>.",
+      "proposed": "Identifierare. Här skulle vi tilldela variabeln <varname>a</varname> ett värde."
+    },
+    {
+      "po_entry": 407,
+      "msgid": "Dereference of an identifier. This will set whatever variable <varname>a</varname> points to.",
+      "current": "Dereferering av en identifierare. Detta kommer ställa in den variabel som <varname>a</varname> pekar på.",
+      "proposed": "Dereferering av en identifierare. Detta ändrar värdet på variabeln som <varname>a</varname> pekar på."
+    },
+    {
+      "po_entry": 409,
+      "msgid": "A region of a matrix. Here the region is specified normally as with the regular @() operator, and can be a single entry, or an entire region of the matrix.",
+      "current": "En matrisregion. Här specificeras regionen som vanligt med den vanliga @()-operatorn, och kan vara en ensam post, eller en hel region av matrisen.",
+      "proposed": "En del av en matris. Regionen anges på vanligt sätt med @()-operatorn. Den kan omfatta en enskild post eller ett helt område i matrisen."
+    },
+    {
       "po_entry": 410,
       "msgid": "An lvalue is the left hand side of an assignment. In other words, an lvalue is what you assign something to. Valid lvalues are: <_:variablelist-1/>",
       "current": "Ett vvärde är vänstersidan av en tilldelning. Med andra ord är ett vvärde vad du tilldelar något till. Giltiga vvärden är: <_:variablelist-1/>",
-      "proposed": "Ett l-värde är vänsterledet i en tilldelning. Med andra ord är ett l-värde det som tilldelas ett värde. Giltiga l-värden är: <_:variablelist-1/>"
+      "proposed": "Ett l-värde är vänsterledet i en tilldelning. Med andra ord är l-värdet det som du tilldelar ett värde. Giltiga l-värden är: <_:variablelist-1/>"
+    },
+    {
+      "po_entry": 412,
+      "msgid": "Examples: <_:programlisting-1/> Note that both <literal>:=</literal> and <literal>=</literal> can be used interchangeably. Except if the assignment appears in a condition. It is thus always safer to just use <literal>:=</literal> when you mean assignment, and <literal>==</literal> when you mean comparison.",
+      "current": "Exempel: <_:programlisting-1/> Observera att både <literal>:=</literal> och <literal>=</literal> är direkt utbytbara med varandra förutom om tilldelningen sker i ett villkor. Det är därför alltid säkrare att helt enkelt använda <literal>:=</literal> då du menar tilldelning och <literal>==</literal> då du menar jämförelse.",
+      "proposed": "Exempel: <_:programlisting-1/> Observera att <literal>:=</literal> och <literal>=</literal> vanligtvis kan användas omväxlande, utom när tilldelningen ingår i ett villkor. Använd därför helst <literal>:=</literal> för tilldelning och <literal>==</literal> för jämförelse."
+    },
+    {
+      "po_entry": 413,
+      "msgid": "Advanced Programming with GEL",
+      "current": "Avancerad programmering med GEL",
+      "proposed": "Avancerad programmering i GEL"
+    },
+    {
+      "po_entry": 415,
+      "msgid": "If you detect an error in your function, you can bail out of it. For normal errors, such as wrong types of arguments, you can fail to compute the function by adding the statement <literal>bailout</literal>. If something went really wrong and you want to completely kill the current computation, you can use <literal>exception</literal>.",
+      "current": "Om du upptäcker ett fel i din funktion kan du avbryta den. För normala fel, som felaktiga typer på argument kan du misslyckas att beräkna funktionen genom att lägga till satsen <literal>bailout</literal>. Om något gick väldigt fel och du vill fullständigt döda den pågående beräkningen kan du använda <literal>exception</literal>.",
+      "proposed": "Om funktionen upptäcker ett fel kan den avbrytas. Vid vanliga fel, till exempel argument av fel typ, kan du få funktionsberäkningen att misslyckas genom att lägga till satsen <literal>bailout</literal>. Om något har gått riktigt fel och du vill avsluta den pågående beräkningen helt kan du använda <literal>exception</literal>."
+    },
+    {
+      "po_entry": 416,
+      "msgid": "function f(M) = (\n  if not IsMatrix (M) then (\n    error (\"M not a matrix!\");\n    bailout\n  );\n  ...\n)\n",
+      "current": "function f(M) = (\n  if not IsMatrix (M) then (\n    error (\"M inte en matris!\");\n    bailout\n  );\n  ...\n)\n",
+      "proposed": "function f(M) = (\n  if not IsMatrix (M) then (\n    error (\"M är ingen matris!\");\n    bailout\n  );\n  ...\n)\n"
+    },
+    {
+      "po_entry": 417,
+      "msgid": "For example if you want to check for arguments in your function. You could use the following code. <_:programlisting-1/>",
+      "current": "Om du till exempel vill kontrollera argument i din funktion kan du använda följande kod. <_:programlisting-1/>",
+      "proposed": "Om du till exempel vill kontrollera funktionsargument kan du använda följande kod. <_:programlisting-1/>"
+    },
+    {
+      "po_entry": 418,
+      "msgid": "Toplevel Syntax",
+      "current": "Toppnivåsyntax",
+      "proposed": "Syntax på toppnivån"
+    },
+    {
+      "po_entry": 419,
+      "msgid": "The syntax is slightly different if you enter statements on the top level versus when they are inside parentheses or inside functions. On the top level, enter acts the same as if you press return on the command line. Therefore think of programs as just a sequence of lines as if they were entered on the command line. In particular, you do not need to enter the separator at the end of the line (unless it is part of several statements inside parentheses). When a statement does not end with a separator on the top level, the result is printed after being executed.",
+      "current": "Syntaxen skiljer sig något beroende på om du matar in satser på toppnivån gentemot då de används inom parenteser eller i funktioner. På toppnivån uppför sig retur just som om du tryckte retur på kommandoraden. Tänk därför på program som bara en följd av rader som matats in på kommandoraden. I synnerhet behöver du inte ange avskiljaren i slutet på raden (om den inte är del av flera satser inom parenteser). Då en sats inte avslutas med en avskiljare på toppnivån skrivs resultatet ut efter körning.",
+      "proposed": "Syntaxen skiljer sig något mellan satser på toppnivån och satser inom parenteser eller funktioner. På toppnivån körs satsen när du trycker på Retur, precis som på kommandoraden. Tänk därför på program som sekvenser av rader, som om de hade skrivits in på kommandoraden. Du behöver framför allt inte skriva något avskiljningstecken i slutet av raden (såvida raden inte ingår i flera satser inom parenteser). Om en sats på toppnivån inte avslutas med ett avskiljningstecken skrivs resultatet ut när satsen har körts."
+    },
+    {
+      "po_entry": 423,
+      "msgid": "For example, <_:programlisting-1/> will print first the result of setting a function (a representation of the function, in this case <computeroutput>(`(x)=(x^2))</computeroutput>) and then the expected 9. To avoid this, enter a separator after the function definition. <_:programlisting-2/> If you need to put a separator into your function then you have to surround with parenthesis. For example: <_:programlisting-3/>",
+      "current": "Till exempel kommer <_:programlisting-1/> att först skriva ut resultatet av att ställa in en funktion (en representation av funktionen, i det här fallet <computeroutput>(`(x)=(x^2))</computeroutput>) och sedan det förväntade 9. För att undvika detta, ange en avskiljare efter funktionsdefinitionen. <_:programlisting-2/> Om du behöver stoppa en avskiljare i din funktion måste den omges av parenteser. Till exempel: <_:programlisting-3/>",
+      "proposed": "Till exempel skriver <_:programlisting-1/> först ut värdet från funktionsdefinitionen (en representation av funktionen, här <computeroutput>(`(x)=(x^2))</computeroutput>) och därefter det förväntade värdet 9. Lägg till ett avskiljningstecken efter funktionsdefinitionen för att undvika detta. <_:programlisting-2/> Om du behöver ha ett avskiljningstecken i funktionen måste du omsluta den med parenteser. Till exempel: <_:programlisting-3/>"
+    },
+    {
+      "po_entry": 424,
+      "msgid": "if Something() then\n  DoSomething()\nelse\n  DoSomethingElse()\n",
+      "current": "if Ngt() then\n  ExekveraNgt()\nelse\n  ExekveraNgtAnnat()\n",
+      "proposed": "if Something() then\n  DoSomething()\nelse\n  DoSomethingElse()\n"
+    },
+    {
+      "po_entry": 425,
+      "msgid": "The following code will produce an error when entered on the top level of a program, while it will work just fine in a function. <_:programlisting-1/>",
+      "current": "Följande kod producerar ett fel då den matas in i toppnivån för ett program, medan den kommer fungera fint i en funktion. <_:programlisting-1/>",
+      "proposed": "Följande kod ger ett fel om den skrivs in på toppnivån i ett program, men fungerar i en funktion. <_:programlisting-1/>"
     }
   ],
   "tm": {
@@ -1242,24 +1333,27 @@
       "warnings": 53,
       "new_findings_vs_previous_batch": 0,
       "removed_findings_vs_previous_batch": 0,
-      "exit_status": 1,
-      "exit_note": "CLI reported 0 errors, 53 warnings; no new or removed findings.",
+      "exit_status": 0,
       "gtk_used": false
     },
     "markup_and_placeholders": "passed",
-    "protected_inline_values": "passed; literal values and GEL identifiers preserved",
+    "protected_inline_values": "passed; markup tags, literal values and GEL identifiers preserved; erroneous translated example identifiers restored to source",
     "newline_check": "passed",
     "hunspell": {
       "dictionary": "sv_SE",
-      "unknown_words": [],
-      "documented_exceptions": []
+      "unknown_words": [
+        "Dereferering"
+      ],
+      "documented_exceptions": [
+        "dereferering"
+      ]
     },
     "gitleaks": {
       "component": 0,
       "tmx": 0
     },
     "unified_diff_patch_dry_run": "passed",
-    "git_diff_check": "Passed for reviewed PO and report files. The unified diff preserves unchanged code examples.",
+    "git_diff_check": "Passed for reviewed PO and report files. The unified diff retains pre-existing blank whitespace lines and is validated by patch reconstruction.",
     "submitted_to_damned_lies": false,
     "reservation_status": "No submission made; help catalog remains under review."
   },
@@ -1272,10 +1366,11 @@
     "Batch 13: 25 poster granskade (11 beskrivningar, 14 kodexempel), 9 svenska strängar rättade. 325/2466 poster granskade i följd; 2141 återstår; 154 poster ändrade totalt.",
     "Batch 14: 25 poster granskade (18 användarsynliga strängar, 7 kodexempel), 10 strängar rättade. 350/2466 poster granskade i följd; 2116 återstår; 164 katalogposter ändrade totalt.",
     "Batch 15: 25 poster granskade (20 användarsynliga strängar, 5 kodexempel), 15 strängar rättade. 375/2466 poster granskade i följd; 2091 återstår; 179 katalogposter ändrade totalt.",
-    "Batch 16: 25 poster granskade (16 användarsynliga strängar, 9 kodexempel), 13 strängar rättade. 400/2466 poster granskade i följd; 2066 återstår; 192 katalogposter ändrade totalt."
+    "Batch 16: 25 poster granskade (16 användarsynliga strängar, 9 kodexempel), 13 strängar rättade. 400/2466 poster granskade i följd; 2066 återstår; 192 katalogposter ändrade totalt.",
+    "Batch 17: 25 poster granskade (17 användarsynliga par), 15 översättningar rättades; ett GEL-kodexempel återställdes till originalets funktionsnamn. 425/2466 poster granskade i följd; 2041 återstår; 207 katalogposter skiljer sig nu från originalfilen; kodexemplet som hade felöversatta funktionsnamn är återställt."
   ],
-  "last_completed_batch": 16,
-  "last_batch_report": "report-part-16.json",
+  "last_completed_batch": 17,
+  "last_batch_report": "report-part-17.json",
   "batches": [
     1,
     2,
@@ -1292,47 +1387,50 @@
     13,
     14,
     15,
-    16
+    16,
+    17
   ],
   "tm_update": {
     "component": "genius/master/help",
-    "review_batch": 16,
-    "reviewed_semantic_pairs": 16,
-    "changed_pairs": 13,
-    "unchanged_semantic_pairs": 3,
-    "tm_project_pairs_verified": 16,
-    "tm_project_pairs_updated": 13,
-    "new_pairs_added": 1,
+    "review_batch": 17,
+    "reviewed_semantic_pairs": 17,
+    "changed_pairs": 15,
+    "unchanged_semantic_pairs": 2,
+    "tm_project_pairs_verified": 17,
+    "tm_project_pairs_updated": 15,
+    "new_pairs_added": 0,
     "missing_pairs": 0,
     "wrong_pairs": 0,
-    "code_examples_excluded": 9,
+    "code_examples_excluded": 8,
     "project": "gnome:reviewed/genius/master/help",
-    "tmx_sha256": "31724857071f1d6f788b1ebb6716259135f52cd29d3af2b78d42553a3c94a93a",
-    "tmx_bytes": 99457445,
+    "tmx_sha256": "324b2ee11e93deb4b7251435fbd2b6d3dca08945582072c0b0e4deb38f9d16b1",
+    "tmx_bytes": 99457376,
     "tmx_total_units": 309972,
     "tmx_unique_en_sv_pairs": 163545,
     "existing_pair_count": {
-      "Functions are treated exactly like variables. Hence you can locally redefine functions. Normally (on the top level) you cannot redefine protected variables and functions. But locally you can do this. Consider the following session: <_:screen-1/>": 1,
-      "Functions and variables defined at the top level are considered global. They are visible from anywhere. As we said the following function <function>f</function> will not change the value of <varname>a</varname> to 5. <_:programlisting-1/> Sometimes, however, it is necessary to set a global variable from inside a function. When this behavior is needed, use the <link linkend=\"gel-function-set\"><function>set</function></link> function. Passing a string or a quoted identifier to this function sets the variable globally (on the top level). For example, to set <varname>a</varname> to the value 3 you could call: <_:programlisting-2/> or: <_:programlisting-3/>": 1,
-      "The <function>set</function> function always sets the toplevel global. There is no way to set a local variable in some function from a subroutine. If this is required, must use passing by reference.": 1,
-      "So to recap in a more technical language: Genius operates with different numbered contexts. The top level is the context 0 (zero). Whenever a function is entered, the context is raised, and when the function returns the context is lowered. A function or a variable is always visible from all higher numbered contexts. When a variable was defined in a lower numbered context, then setting this variable has the effect of creating a new local variable in the current context number and this variable will now be visible from all higher numbered contexts.": 1,
-      "There are also true local variables that are not seen from anywhere but the current context. Also when returning functions by value it may reference variables not visible from higher context and this may be a problem. See the sections <link linkend=\"genius-gel-true-local-variables\">True Local Variables</link> and <link linkend=\"genius-gel-returning-functions\">Returning Functions</link>.": 1,
-      "As we said before, there exist special variables called parameters that exist in all scopes. To declare a parameter called <varname>foo</varname> with the initial value 1, we write <_:programlisting-1/> From then on, <varname>foo</varname> is a strictly global variable. Setting <varname>foo</varname> inside any function will modify the variable in all contexts, that is, functions do not have a private copy of parameters.": 1,
-      "When you undefine a parameter using the <link linkend=\"gel-function-undefine\"> <function>undefine</function></link> function, it stops being a parameter.": 1,
-      "Some parameters are built-in and modify the behavior of genius.": 1,
-      "Returning": 1,
-      "Normally a function is one or several expressions separated by a semicolon, and the value of the last expression is returned. This is fine for simple functions, but sometimes you do not want a function to return the last thing calculated. You may, for example, want to return from a middle of a function. In this case, you can use the <literal>return</literal> keyword. <literal>return</literal> takes one argument, which is the value to be returned.": 1,
-      "It may be necessary for some functions to return more than one value. This may be accomplished by returning a vector of values, but many times it is convenient to use passing a reference to a variable. You pass a reference to a variable to a function, and the function will set the variable for you using a dereference. You do not have to use references only for this purpose, but this is their main use.": 1,
-      "When using functions that return values through references in the argument list, just pass the variable name with an ampersand. For example the following code will compute an eigenvalue of a matrix <varname>A</varname> with initial eigenvector guess <varname>x</varname>, and store the computed eigenvector into the variable named <varname>v</varname>: <_:programlisting-1/>": 1,
-      "The details of how references work and the syntax is similar to the C language. The operator <literal>&amp;</literal> references a variable and <literal>*</literal> dereferences a variable. Both can only be applied to an identifier, so <literal>**a</literal> is not a legal expression in GEL.": 1
+      "References are best explained by an example: <_:programlisting-1/> now <varname>a</varname> contains 2. You can also reference functions: <_:programlisting-2/> gives us 4.": 1,
+      "The first time a variable is referenced, it is created in the current context unless it exists. So if we make a function that sets the variable to 2, such as <userinput>function f(k) = (*k=2)</userinput>, then the call <userinput>f(&amp;n)</userinput> will declare a new variable <varname>n</varname> then the function <function>f</function> will run and set it to 2. So there is no need to write something like <userinput>n=0;f(&amp;n)</userinput>. A new variable in the current context is created even if a variable exists in a higher context, such as in the global context. So for example after <_:programlisting-1/> the variable <varname>n</varname> is still 3 and not 2. That is because inside <function>g</function>, when <varname>n</varname> is referenced, it is a new variable in the context of <function>g</function>. The function <function>f</function> then sets this <varname>n</varname> to 2, and then 2 is printed, but the <varname>n</varname> in the global context is not touched. So we can use references to get values out of functions and we do not need to explicitly declare them, nor do we have to worry about messing up global variables that the user might be using for something else.": 1,
+      "Identifier. Here we would be setting the variable of name <varname>a</varname>.": 1,
+      "Dereference of an identifier. This will set whatever variable <varname>a</varname> points to.": 1,
+      "A region of a matrix. Here the region is specified normally as with the regular @() operator, and can be a single entry, or an entire region of the matrix.": 1,
+      "An lvalue is the left hand side of an assignment. In other words, an lvalue is what you assign something to. Valid lvalues are: <_:variablelist-1/>": 1,
+      "Examples: <_:programlisting-1/> Note that both <literal>:=</literal> and <literal>=</literal> can be used interchangeably. Except if the assignment appears in a condition. It is thus always safer to just use <literal>:=</literal> when you mean assignment, and <literal>==</literal> when you mean comparison.": 1,
+      "Advanced Programming with GEL": 1,
+      "If you detect an error in your function, you can bail out of it. For normal errors, such as wrong types of arguments, you can fail to compute the function by adding the statement <literal>bailout</literal>. If something went really wrong and you want to completely kill the current computation, you can use <literal>exception</literal>.": 1,
+      "function f(M) = (\n  if not IsMatrix (M) then (\n    error (\"M not a matrix!\");\n    bailout\n  );\n  ...\n)\n": 1,
+      "For example if you want to check for arguments in your function. You could use the following code. <_:programlisting-1/>": 1,
+      "Toplevel Syntax": 1,
+      "The syntax is slightly different if you enter statements on the top level versus when they are inside parentheses or inside functions. On the top level, enter acts the same as if you press return on the command line. Therefore think of programs as just a sequence of lines as if they were entered on the command line. In particular, you do not need to enter the separator at the end of the line (unless it is part of several statements inside parentheses). When a statement does not end with a separator on the top level, the result is printed after being executed.": 1,
+      "For example, <_:programlisting-1/> will print first the result of setting a function (a representation of the function, in this case <computeroutput>(`(x)=(x^2))</computeroutput>) and then the expected 9. To avoid this, enter a separator after the function definition. <_:programlisting-2/> If you need to put a separator into your function then you have to surround with parenthesis. For example: <_:programlisting-3/>": 1,
+      "The following code will produce an error when entered on the top level of a program, while it will work just fine in a function. <_:programlisting-1/>": 1
     },
     "gitleaks_findings": 0,
     "commit_pending": false,
     "pushed_to_main": true,
     "remote_main_verified": true,
     "tm_commit_pending": false,
-    "tm_commit": "9b4ac12e265446ae1278792aea275bab8c906944",
-    "commit": "9b4ac12e265446ae1278792aea275bab8c906944",
-    "cumulative_reviewed_semantic_pairs": 278
+    "tm_commit": "f030bf87cf1d09462857d224dd85207993137d90",
+    "commit": "f030bf87cf1d09462857d224dd85207993137d90",
+    "cumulative_reviewed_semantic_pairs": 295
   }
 }
