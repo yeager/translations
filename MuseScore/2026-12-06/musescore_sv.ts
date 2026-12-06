@@ -1651,7 +1651,7 @@ space unit</extracomment>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="577" />
                   <source>Show brackets when spanning a single staff</source>
-                  <translation>Visa klamrar vid omfattning av enstaka notrad</translation>
+                  <translation>Visa klamrar även om de bara omfattar en notrad</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="587" />
@@ -1759,22 +1759,22 @@ space unit</extracomment>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="998" />
                   <source>Reset 'Music bottom margin' value</source>
-                  <translation>Återställ 'Notbladets nedre marginal'</translation>
+                  <translation>Återställ ”Noters nedre marginal”</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1036" />
                   <source>Music bottom margin:</source>
-                  <translation>Notbladets nedre marginal:</translation>
+                  <translation>Noters nedre marginal:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1062" />
                   <source>Reset 'Music top margin' value</source>
-                  <translation>Återställ 'Notbladets övre marginal'</translation>
+                  <translation>Återställ ”Noters övre marginal”</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1106" />
                   <source>Music top margin:</source>
-                  <translation>Notbladets övre marginal:</translation>
+                  <translation>Noters övre marginal:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1123" />
@@ -1814,28 +1814,28 @@ space unit</extracomment>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1358" />
                   <source>Max. staff distance:</source>
-                  <translation>Max. avstånd mellan notrader:</translation>
+                  <translation>Största radavstånd:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1368" />
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1666" />
                   <source>Reset 'Max. system distance' value</source>
-                  <translation>Återställ 'Max. avstånd mellan system:'</translation>
+                  <translation>Återställ ”Max. avstånd mellan system”</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1381" />
                   <source>Reset 'Min. staff distance' value</source>
-                  <translation>Återställ 'Min. avstånd mellan notrader'</translation>
+                  <translation>Återställ ”Minsta radavstånd”</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1410" />
                   <source>Max. grand staff distance:</source>
-                  <translation>Max. avstånd mellan rader i ackolad:</translation>
+                  <translation>Största ackoladavstånd:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1439" />
                   <source>Min. staff distance:</source>
-                  <translation>Min. avstånd mellan notrader:</translation>
+                  <translation>Minsta radavstånd:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1477" />
@@ -1846,12 +1846,12 @@ space unit</extracomment>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1506" />
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1761" />
                   <source>Reset 'Min. system distance' value</source>
-                  <translation>Återställ 'Min. avstånd mellan system:'</translation>
+                  <translation>Återställ ”Min. avstånd mellan system”</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1519" />
                   <source>Reset 'Max. staff distance' value</source>
-                  <translation>Återställ 'Max. avstånd mellan notrader'</translation>
+                  <translation>Återställ ”Största radavstånd”</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1529" />
@@ -1861,7 +1861,7 @@ space unit</extracomment>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1555" />
                   <source>Reset 'Max. grand staff distance' value</source>
-                  <translation>Återställ 'Max. avstånd mellan rader i ackolad'</translation>
+                  <translation>Återställ ”Största ackoladavstånd”</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1565" />
@@ -1883,22 +1883,22 @@ space unit</extracomment>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1707" />
                   <source>Reset 'Staff distance' value</source>
-                  <translation>Återställ 'Avstånd mellan notrader'</translation>
+                  <translation>Återställ ”Notradsavstånd”</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1790" />
                   <source>Staff distance:</source>
-                  <translation>Avstånd mellan notrader:</translation>
+                  <translation>Notradsavstånd:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1806" />
                   <source>Grand staff distance:</source>
-                  <translation>Avstånd mellan notraderna i ackoladen:</translation>
+                  <translation>Ackoladavstånd:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1876" />
                   <source>Reset 'Grand staff distance' value</source>
-                  <translation>Återställ 'Avstånd mellan rader i ackolad'</translation>
+                  <translation>Återställ ”Ackoladavstånd”</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1909" />
@@ -2128,7 +2128,7 @@ space unit</extracomment>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="2836" />
                   <source>Start of the system to first note:</source>
-                  <translation>Början av system till första not:</translation>
+                  <translation>Avstånd från systemets början till första noten:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="2889" />
@@ -30140,12 +30140,12 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.cpp" line="1403" />
                   <source>Copyright, on first page only</source>
-                  <translation>Copyright, endast på första sidan</translation>
+                  <translation>Upphovsrätt, endast på första sidan</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.cpp" line="1405" />
                   <source>Copyright, on all pages</source>
-                  <translation>Copyright, på alla sidor</translation>
+                  <translation>Upphovsrätt, på alla sidor</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.cpp" line="1407" />
@@ -31464,7 +31464,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/elementpopups/StaffVisibilityPopup.qml" line="59" />
                   <source>Staff visibility popup</source>
-                  <translation>Popup för notradssynlighet</translation>
+                  <translation>Snabbmeny för notradssynlighet</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/elementpopups/StaffVisibilityPopup.qml" line="85" />
@@ -31484,7 +31484,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/elementpopups/staffvisibilitypopupmodel.cpp" line="299" />
                   <source>Reset all staff visibility</source>
-                  <translation>Återställ all notradssynlighet</translation>
+                  <translation>Återställ synligheten för alla notrader</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/elementpopups/staffvisibilitypopupmodel.cpp" line="340" />
@@ -37785,7 +37785,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentFor362.qml" line="75" />
                   <source>Please note that the appearance of your score will change due to improvements we have made to default settings for beaming, ties, slurs, system objects and horizontal spacing.</source>
-                  <translation>Observera att noternas utseende ändras eftersom standardinställningarna för balkar, bindebågar, legatobågar, systemobjekt och horisontella avstånd har förbättrats.</translation>
+                  <translation>Observera att partiturets utseende ändras eftersom standardinställningarna för balkar, bindebågar, legatobågar, systemobjekt och horisontella avstånd har förbättrats.</translation>
             </message>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentFor362.qml" line="85" />
