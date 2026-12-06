@@ -202,3 +202,10 @@
 - Verified exact entry-by-entry changes: 21,096 translated, 8,626 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.9%; failing checks remain 1,563.
 - Preserved API identifiers, entitlement usage-description keys, footnotes, and Apple links. The translation retains each permission's required usage-message guidance.
 - `msgfmt --check`, default/terminology/capitalization lint, markup/link/footnote checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
+
+## Batch 030
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on macOS export variables and Android export prerequisites/setup, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 21,116 translated, 8,606 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 71.0%; failing checks remain 1,563.
+- Preserved entitlement usage-message keys, export identifiers, API references, and platform setup caveats. Clarified that the Android editor configures SDKs automatically from Godot 4.8.
+- `msgfmt --check`, default/terminology/capitalization lint, code/reference/URL checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
