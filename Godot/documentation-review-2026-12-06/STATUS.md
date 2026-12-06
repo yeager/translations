@@ -714,3 +714,10 @@
 - Preserved API identifiers, project settings names and required `:button:` role text; added a Swedish gloss for the button label. Fixed the Weblate reStructuredText flag by restoring the exact required role markup.
 - Uploaded the entire catalog and downloaded it again; all 21 changed records match the verified readback. Weblate reports 22,620 translated, 7,102 empty, 0 fuzzy of 29,722 (76.1%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 106
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on custom-node/dock plugins, autoloads and main-screen plugins. Translated all 20, following Godot terminology such as `dockningspanel`, `autoladdning`, `insticksprogram` and `tillgångsbibliotek` where applicable.
+- Kept the Godot editor tab name `AssetLib` as a product/UI identifier, consistent with the existing Swedish Godot docs, while translating ordinary asset/library references elsewhere as `tillgång`/`tillgångsbibliotek`.
+- Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback. Weblate reports 22,640 translated, 7,082 empty, 0 fuzzy of 29,722 (76.1%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as technical terms. Full-catalog `msgfmt --check` passed.
