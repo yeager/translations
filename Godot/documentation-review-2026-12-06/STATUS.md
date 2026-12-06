@@ -1240,3 +1240,9 @@
 - Reviewed the next 24 strings covering projected-gradient sampling, texel fetch/gather, and dFdx behavior. Preserved shader formulas, component mappings, APIs, and reference links.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,612/29,722 translated (82.8%), 0 fuzzy. Weblate failing checks: 1,696.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as identifiers and technical terms. No triple-letter runs in this batch.
+
+## Batch 193
+
+- Reviewed the next 24 strings covering coarse/fine derivatives, fwidth functions, and the packing-functions heading. Preserved shader identifiers and API references.
+- Full catalog upload accepted 24 translations; readback had zero mismatches: 24,636/29,722 translated (82.8%), 0 fuzzy. Weblate failing checks: 1,696.
+- `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as function names and technical terms. No triple-letter runs in this batch.
