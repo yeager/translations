@@ -772,3 +772,9 @@
 - Downloaded the full current Documentation PO and reviewed 20 strings on changing renderers, graphics-driver fallback, RenderingDevice support and hardware requirements. Preserved Godot renderer/API names and added Swedish gloss for the referenced settings path.
 - Weblate flagged one markup mismatch because a bold heading had two separately emphasized source segments. Matched that emphasis in Swedish and re-uploaded the full catalog. All 20 changed records are present in the verified readback; Weblate reports 22,800 translated, 6,922 empty, 0 fuzzy of 29,722 (76.7%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API/markup terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 115
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on renderer suitability, feature availability, hardware costs, lighting methods and OmniLights. Retained Godot renderer/API names and translated explanatory prose.
+- Uploaded the entire catalog and read it back; all 20 changed records match. Weblate reports 22,820 translated, 6,902 empty, 0 fuzzy of 29,722 (76.8%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API terms and warning glyphs. Full-catalog `msgfmt --check` passed.
