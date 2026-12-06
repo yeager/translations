@@ -34839,7 +34839,7 @@ misslyckades: %2</translation>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/AdvancedTopSection.qml" line="67" />
             <source>Search advanced</source>
             <extracomment>Search advanced preferences</extracomment>
-            <translation>Avancerat sök</translation>
+            <translation>Avancerad sökning</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/AudioApiSection.qml" line="29" />
@@ -34884,7 +34884,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/AutoSaveSection.qml" line="49" />
             <source>Auto save every</source>
-            <translation>Autospara vid</translation>
+            <translation>Autospara var</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/BrailleAdvancedSection.qml" line="29" />
@@ -34909,7 +34909,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/BrailleSection.qml" line="40" />
             <source>Show braille panel</source>
-            <translation>Visa braille-panel</translation>
+            <translation>Visa punktskriftspanel</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/CharsetsSection.qml" line="29" />
@@ -34919,7 +34919,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/CharsetsSection.qml" line="37" />
             <source>Overture import character set</source>
-            <translation>Importera teckenuppsättning från Overture</translation>
+            <translation>Teckenuppsättning vid import från Overture</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/ColorAndWallpaperSection.qml" line="64" />
@@ -34986,7 +34986,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/FFmpegSection.qml" line="43" />
             <source>FFmpeg library version:</source>
-            <translation>FFmpeg-bibliotek version:</translation>
+            <translation>FFmpeg-bibliotekets version:</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/FFmpegSection.qml" line="45" />
@@ -35069,7 +35069,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/MidiDevicesSection.qml" line="63" />
             <source>MIDI output</source>
-            <translation>MIDI-ut</translation>
+            <translation>MIDI-utgång</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/MidiSection.qml" line="42" />
@@ -35109,7 +35109,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/MnxSection.qml" line="42" />
             <source>Require exact schema validation</source>
-            <translation>Krävs exakt schemavalidering</translation>
+            <translation>Kräv exakt schemavalidering</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/MusicXmlSection.qml" line="29" />
@@ -35205,7 +35205,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NoteInputSection.qml" line="62" />
             <source>Apply accidentals, augmentation dots, and articulations</source>
-            <translation>Verkställ förtecken, punkteringar, och artikuleringar</translation>
+            <translation>Tillämpa förtecken, punkteringar och artikulationer</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NoteInputSection.qml" line="69" />
@@ -35330,7 +35330,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/OnlineSoundsSection.qml" line="126" />
             <source>Only if processing is unfinished during playback</source>
-            <translation>Endast om behandling inte slutförs under uppspelning</translation>
+            <translation>Endast om behandlingen fortfarande pågår under uppspelning</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/OnlineSoundsSection.qml" line="129" />
@@ -35848,7 +35848,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/GeneralInfoView.qml" line="85" />
             <source>Composer / arranger</source>
-            <translation>Kompositör/arrangör</translation>
+            <translation>Tonsättare/arrangör</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/NewScore/GeneralInfoView.qml" line="109" />
@@ -35904,7 +35904,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ProjectUploadedDialog.qml" line="120" />
             <source>All saved changes will now update to the cloud</source>
-            <translation>Alla sparade ändringar kommer nu att uppdateras på molnet</translation>
+            <translation>Alla sparade ändringar synkroniseras nu med molnet</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ProjectUploadedDialog.qml" line="162" />
@@ -35919,7 +35919,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ProjectUploadedDialog.qml" line="188" />
             <source>Gain followers and receive score comments and ratings</source>
-            <translation>Få följare, och kommentarer och betyg för dina noter</translation>
+            <translation>Få följare, kommentarer och betyg på dina noter</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ProjectUploadedDialog.qml" line="189" />
@@ -37353,7 +37353,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/LrcSettingsPage.qml" line="31" />
             <source>LRC enhanced format</source>
-            <translation>LRC utökat format</translation>
+            <translation>Utökat LRC-format</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MeiSettingsPage.qml" line="31" />
@@ -37388,7 +37388,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MnxSettingsPage.qml" line="34" />
             <source>Enable to export the staff line of every rest. Disable to let the importing app decide.</source>
-            <translation>Aktivera för att exportera notraden för varje paus. Avaktivera för att låta importprogrammet bestämma.</translation>
+            <translation>Aktivera för att exportera notpositionen för varje paus. Avaktivera för att låta importprogrammet bestämma.</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MnxSettingsPage.qml" line="38" />
@@ -37451,17 +37451,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/importexport/audioexport/internal/audioexportconfiguration.cpp" line="131" />
             <source>16-bit integer</source>
-            <translation>16-bit heltal</translation>
+            <translation>16-bitars heltal</translation>
         </message>
         <message>
             <location filename="../../src/importexport/audioexport/internal/audioexportconfiguration.cpp" line="133" />
             <source>24-bit integer</source>
-            <translation>24-bit heltal</translation>
+            <translation>24-bitars heltal</translation>
         </message>
         <message>
             <location filename="../../src/importexport/audioexport/internal/audioexportconfiguration.cpp" line="135" />
             <source>32-bit float</source>
-            <translation>32-bit flyttal</translation>
+            <translation>32-bitars flyttal</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/exportprojectscenario.cpp" line="72" />
