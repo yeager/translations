@@ -1292,7 +1292,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="364" />
             <source>MuseScore Studio will change the style to suit the font better</source>
-            <translation>MuseScore Studio kommer att ändra stilen för att den skall passa fonten bättre</translation>
+            <translation>MuseScore Studio kommer att ändra stilen för att den skall passa typsnittet bättre</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="367" />
@@ -5551,13 +5551,13 @@ som följs av streck</translation>
             <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="175" />
             <location filename="../../src/web/appshell/internal/applicationuiactions.cpp" line="110" />
             <source>&amp;Braille</source>
-            <translation>&amp;Braille</translation>
+            <translation>&amp;Punktskrift</translation>
         </message>
         <message>
             <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="176" />
             <location filename="../../src/web/appshell/internal/applicationuiactions.cpp" line="111" />
             <source>Show/hide braille panel</source>
-            <translation>Visa/dölj braille-panel</translation>
+            <translation>Visa eller dölj punktskriftspanelen</translation>
         </message>
         <message>
             <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="184" />
@@ -10624,7 +10624,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/braille/qml/MuseScore/Braille/BrailleView.qml" line="41" />
             <source>Braille</source>
-            <translation>Braille</translation>
+            <translation>Punktskrift</translation>
         </message>
         <message>
             <location filename="../../src/braille/qml/MuseScore/Braille/BrailleView.qml" line="172" />
@@ -15284,38 +15284,38 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2758" />
             <source>Half pele on low A</source>
-            <translation>Half pele på låga A</translation>
+            <translation>Halv pele på låga A</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2759" />
             <source>Half pele on B</source>
-            <translation>Half pele på B</translation>
+            <translation>Halv pele på B</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2760" />
             <source>Half pele on C</source>
-            <translation>Half pele på C</translation>
+            <translation>Halv pele på C</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2761" />
             <location filename="../../src/engraving/types/typesconv.cpp" line="2762" />
             <source>Half pele on D</source>
-            <translation>Half pele på D</translation>
+            <translation>Halv pele på D</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2763" />
             <source>Half pele on E</source>
-            <translation>Half pele på E</translation>
+            <translation>Halv pele på E</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2764" />
             <source>Half pele on F</source>
-            <translation>Half pele på F</translation>
+            <translation>Halv pele på F</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2765" />
             <source>Half pele on high G</source>
-            <translation>Half pele på höga G</translation>
+            <translation>Halv pele på höga G</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2768" />
@@ -33367,7 +33367,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="192" />
             <source>Braille Patterns</source>
-            <translation>Braille-mönster</translation>
+            <translation>Punktskriftsmönster</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="193" />
@@ -34904,7 +34904,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/BrailleAdvancedSection.qml" line="41" />
             <source>Braille table for lyrics</source>
-            <translation>Braille-tabell för sångtext</translation>
+            <translation>Punktskriftstabell för sångtext</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/BrailleAdvancedSection.qml" line="57" />
@@ -35744,7 +35744,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/preferencesmodel.cpp" line="201" />
             <source>Braille</source>
-            <translation>Braille</translation>
+            <translation>Punktskrift</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/audiomidipreferencesmodel.cpp" line="64" />
@@ -37658,12 +37658,12 @@ misslyckades: %2</translation>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/exportdialogmodel.cpp" line="117" />
             <source>Braille (basic bar-over-bar)</source>
             <extracomment>Meaning like "measure-over-measure", but called "bar-over-bar" even in US English. Not to be confused with "bar-by-bar" format. See https://handbook.musescore.org/file-management/file-export#braille</extracomment>
-            <translation>Braille (enkel takt ovanför takt)</translation>
+            <translation>Punktskrift (enkel takt ovanför takt)</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/exportdialogmodel.cpp" line="118" />
             <source>Braille files</source>
-            <translation>Braille-filer</translation>
+            <translation>Punktskriftsfiler</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/exportdialogmodel.cpp" line="120" />
@@ -38270,7 +38270,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/qml/MuseScore/Project/AudioGenerationSettings.qml" line="141" />
             <source>Every %1 saves</source>
             <extracomment>`%1` will be replaced with a number input field. Text before it will appear before that number field, text after will appear after the field.</extracomment>
-            <translation>Varje %1 sparningar</translation>
+            <translation>Var %1:e sparning</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/AudioGenerationSettings.qml" line="174" />
@@ -39025,7 +39025,7 @@ misslyckades: %2</translation>
             <source>checked</source>
             <comment>checkstate</comment>
             <extracomment>Describes the 'on' state of a toggle-able ui item.</extracomment>
-            <translation>förbockad</translation>
+            <translation>markerad</translation>
         </message>
         <message>
             <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/internal/StyledMenuItem.qml" line="78" />
@@ -39341,7 +39341,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/engraving/dom/lyrics.cpp" line="185" />
             <source>Paste lyrics</source>
-            <translation>Klista in sångtext</translation>
+            <translation>Klistra in sångtext</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/playcounttext.cpp" line="53" />
@@ -39641,12 +39641,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="2211" />
             <source>Move range</source>
-            <translation>Flytta interval</translation>
+            <translation>Flytta intervall</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="2212" />
             <source>Copy range</source>
-            <translation>Kopiera interval</translation>
+            <translation>Kopiera intervall</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="2326" />
@@ -39701,7 +39701,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="4288" />
             <source>Nudge</source>
-            <translation>FInjustera</translation>
+            <translation>Finjustera</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="4402" />
@@ -39999,7 +39999,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="6455" />
             <source>Delete range</source>
-            <translation>Ta bort interval</translation>
+            <translation>Ta bort intervall</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="6462" />
@@ -40274,7 +40274,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notation/internal/notationparts.cpp" line="310" />
             <source>Set sharps/flats preference</source>
-            <translation>Ange kors-/b-förteckenspreferenser</translation>
+            <translation>Ange preferens för kors- eller b-förtecken</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationparts.cpp" line="431" />

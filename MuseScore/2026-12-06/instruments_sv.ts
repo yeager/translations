@@ -770,7 +770,7 @@
             <source>Japanese double-reed instrument used in gagaku court music.</source>
             <comment>hichiriki description</comment>
             <extracomment>description for Hichiriki; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Japanskt träblåsinstrument med dubbla rörblad, som används i gagku-hovmusik.</translation>
+            <translation>Japanskt träblåsinstrument med dubbla rörblad, som används i gagaku, japansk hovmusik.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="460" />
@@ -8995,7 +8995,7 @@
             <source>Medieval wind instrument, consisting of a conical wooden pipe covered in leather. The soprano is the most common cornett.</source>
             <comment>cornett description</comment>
             <extracomment>description for Cornett; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Medeltida blåsintrument, bestående av ett koniskt trärör inklätt i läder. Sopransinkan är den vanligaste sinkan.</translation>
+            <translation>Medeltida blåsinstrument, bestående av ett koniskt trärör inklätt i läder. Sopransinkan är den vanligaste sinkan.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3060" />
@@ -9023,7 +9023,7 @@
             <source>Medieval wind instrument, consisting of a conical wooden pipe covered in leather. The soprano is the most common cornett.</source>
             <comment>soprano-cornett description</comment>
             <extracomment>description for Soprano Cornett; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Medeltida blåsintrument, bestående av ett koniskt trärör inklätt i läder. Sopransinkan är den vanligaste sinkan.</translation>
+            <translation>Medeltida blåsinstrument, bestående av ett koniskt trärör inklätt i läder. Sopransinkan är den vanligaste sinkan.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3069" />
@@ -9051,7 +9051,7 @@
             <source>Medieval wind instrument, consisting of a conical wooden pipe covered in leather.</source>
             <comment>alto-cornett description</comment>
             <extracomment>description for Alto Cornett; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Medeltida blåsintrument, bestående av ett koniskt trärör inklätt i läder.</translation>
+            <translation>Medeltida blåsinstrument, bestående av ett koniskt trärör inklätt i läder.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3078" />
@@ -9079,7 +9079,7 @@
             <source>Medieval wind instrument, consisting of a conical wooden pipe covered in leather.</source>
             <comment>tenor-cornett description</comment>
             <extracomment>description for Tenor Cornett; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Medeltida blåsintrument, bestående av ett koniskt trärör inklätt i läder.</translation>
+            <translation>Medeltida blåsinstrument, bestående av ett koniskt trärör inklätt i läder.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3087" />
@@ -20475,7 +20475,7 @@
             <source>Bass viola da gamba (tablature). Third lowest member of the viol family.</source>
             <comment>viola-da-gamba-tablature description</comment>
             <extracomment>description for Bass Viol (tablature); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Basgamba (tabulatur). Den tredje lägst stämda medlemman i gambafamiljen.</translation>
+            <translation>Basgamba (tabulatur). Den tredje lägst stämda medlemmen i gambafamiljen.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6689" />
@@ -20713,7 +20713,7 @@
             <source>Swedish bowed instrument with keys to change the pitch of the strings.</source>
             <comment>nyckelharpa description</comment>
             <extracomment>description for Nyckelharpa; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Svenskt stråkinstrument med nycklar/knavrar för att ändra tonhöjd på strängarna.</translation>
+            <translation>Svenskt stråkinstrument med tangenter (knavrar) som ändrar strängarnas tonhöjd.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6762" />
