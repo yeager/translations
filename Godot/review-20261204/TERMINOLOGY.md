@@ -506,3 +506,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | hyperlink | hyperlänk | Underlined clickable text created by the BBCode `url` tag. |
 | tooltip hint | verktygstips | Text displayed when hovering over RichTextLabel content. |
 | vertical alignment (image) | vertikal justering | Alignment of an inline BBCode image with surrounding text. |
+| drop cap | förstorad begynnelsebokstav | Enlarged initial character spanning multiple text lines. |
+| OpenType feature | OpenType-funktion | Custom typographic feature applied by a font. |
+| text highlight padding | utfyllnad för textmarkering | Theme spacing around highlighted text. |
+| outline size / outline color | konturstorlek / konturfärg | RichTextLabel text outline settings. |
+| baseline alignment | baslinjejustering | Align table rows against the text baseline. |
