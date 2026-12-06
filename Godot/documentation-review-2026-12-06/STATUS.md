@@ -1282,3 +1282,9 @@
 - Downloaded the full current PO and reviewed the next 24 entries on least/most significant bit lookup and extended signed/unsigned integer multiplication. Added 16 Swedish translations; kept 8 code signatures/parameter directives untranslated.
 - Full catalog upload accepted 16 translations. A complete readback verified all 16 exact changes: 24,772/29,722 translated (83.3%), 0 fuzzy. Weblate failing checks stayed at 1,704.
 - `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization checks, `svlang skrivregler`, and Hunspell-SV passed; Hunspell's sole `-1.` flag is the literal numeric return value. No three-identical-letter sequences.
+
+## Batch 200
+
+- Downloaded the full current PO and reviewed the next 24 entries on unsigned addition/subtraction with carry/borrow and floating-point exponent helpers. Added 10 Swedish translations; kept code signatures and parameter directives untranslated.
+- Full catalog upload accepted 10 translations. The first readback was truncated, so I downloaded it again; the complete verified readback has 10 exact changes, 24,782/29,722 translated (83.4%), 0 fuzzy. Weblate failing checks remain at 1,704.
+- `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization checks, `svlang skrivregler`, Hunspell-SV, and the no-three-identical-letters scan passed. Hunspell's `:sup` flags came from RST superscript markup.
