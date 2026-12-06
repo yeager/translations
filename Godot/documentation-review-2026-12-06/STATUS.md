@@ -892,3 +892,9 @@
 - Downloaded the full current Documentation PO and reviewed 24 strings on the SCons build system, IDE setup, platform binaries and custom API files. Used `kodförråd` for repository and retained exact commands, filenames and identifiers.
 - Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,268 translated, 6,454 empty, 0 fuzzy of 29,722 (78.2%) and 1,604 failing checks. API inspection found three newly translated command-only entries (`scons`, `scons --help`, `scons --clean`) flagged by Weblate although their targets must remain identical to their executable commands.
 - All three delta-only `l10n-lint` checks passed (file command strings were intentionally unchanged; one informational inline-link boundary note); Swedish prose triple-letter scan passed; `svlang` rated it 9.3/10 with a sentence-length note caused by joining command examples; Hunspell flags were reviewed as API/build terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 135
+
+- Downloaded the full current Documentation PO and reviewed 24 strings on custom C++ binding-generator hooks and CMake configuration. Preserved exact option names, identifiers and technical markup.
+- Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,268 translated, 6,454 empty, 0 fuzzy of 29,722 (78.2%) and 1,604 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/build terms. Full-catalog `msgfmt --check` passed.
