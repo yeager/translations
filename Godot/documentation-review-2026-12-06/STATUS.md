@@ -195,3 +195,10 @@
 - Verified exact entry-by-entry changes: 21,076 translated, 8,646 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.9%; failing checks remain 1,563.
 - Preserved signing/notarization commands, option paths, certificate terms, API fields, footnotes, and link URLs. Used the localized editor value `Avaktiverad` for the disabled notarization option.
 - `msgfmt --check`, default/terminology/capitalization lint, markup/link/footnote checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
+
+## Batch 029
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on Apple notarization credentials and macOS entitlements for code execution, libraries, microphone, camera, location, contacts, calendar, photos, and Apple events, uploaded the full catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 21,096 translated, 8,626 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.9%; failing checks remain 1,563.
+- Preserved API identifiers, entitlement usage-description keys, footnotes, and Apple links. The translation retains each permission's required usage-message guidance.
+- `msgfmt --check`, default/terminology/capitalization lint, markup/link/footnote checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
