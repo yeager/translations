@@ -172,3 +172,17 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `LinePlotDrawLine`, `LinePlotDrawPoints` — GEL-funktionsnamn som behålls exakt.
 - `NewtonsMethodPoly` — GEL-funktionsnamn som behålls exakt.
 - `maxn` — tekniskt argumentnamn i Genius-signaturer; lämnas oförändrat som parameteridentifierare.
+
+
+## Batch 89 — 2026-12-07
+
+- `ASCIIToString`, `AlphabetToString` — Genius-funktionsnamn som lämnas oförändrade i signaturer.
+- `Hilbertfunktion` — matematisk term för funktion som beskriver dimensionerna i en graderad algebra.
+- `Macaulay-gränsen`, `Macaulayrepresentationen`, `Macaulays` — matematiska sammansättningar och genitivform bildade till Macaulays sats; stavningen följer egennamnet Macaulay.
+
+
+## Batch 89 — 2026-12-07
+
+- `ASCIIToString`, `AlphabetToString` — Genius-funktionsnamn som lämnas oförändrade i signaturer.
+- `Hilbertfunktion` — matematisk term för funktion som beskriver dimensionerna i en graderad algebra.
+- `Macaulay-gränsen`, `Macaulayrepresentationen`, `Macaulays` — matematiska sammansättningar och genitivform bildade till Macaulays sats; stavningen följer egennamnet Macaulay.
