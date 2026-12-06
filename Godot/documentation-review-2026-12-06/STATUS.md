@@ -1926,3 +1926,9 @@
 - Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on render model nodes, signals, the OpenXR render model API and its methods.
 - Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 26,957 translated, 2,765 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
 - `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API/reference markup and OpenXR/Godot terms. Method names, signals, identifiers and RST targets were preserved. No Swedish triple-letter sequence.
+
+## Batch 299
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on render model API methods and OpenXR spatial entities, anchors, plane detection and marker tracking.
+- Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 26,981 translated, 2,741 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
+- `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API terms and proper names. Chose consistent Swedish `rumsliga entiteter` / `rumsliga ankare`; no Swedish triple-letter sequence.
