@@ -502,3 +502,10 @@
 - Verified exact entry-by-entry changes: 21,933 translated, 7,789 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation remains 73.7%; Weblate reports 1,564 failing checks.
 - Preserved API identifiers, inline code and class names; retained exact technical scale value `0.001`.
 - Delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. Hunspell flags were reviewed as API names and technical compounds. Full-catalog `msgfmt --check` passed.
+
+## Batch 071
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on navigation performance and networking; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,953 translated, 7,769 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 73.8%; failing checks are 1,564 after correcting one RST warning.
+- Preserved API identifiers, inline code, abbreviations and references. Corrected the translation to match the source's `Navigation PerformanceMonitor` content after Weblate flagged an inaccurate debug-overlay description.
+- Delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds. Full-catalog `msgfmt --check` passed.
