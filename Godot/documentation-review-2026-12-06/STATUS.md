@@ -230,3 +230,10 @@
 - Verified exact entry-by-entry changes: 21,176 translated, 8,546 empty, 0 fuzzy of 29,722; 20 entries match the verified readback. Documentation is 71.2%; failing checks remain 1,563.
 - Applied Godot's `App Role`, `Window`, and provisioning-profile terminology; used `insticksmodul` for iOS plugins. Preserved project/file keys, shell commands, code paths, class-reference targets, URLs, and the visionOS spelling.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, markup/URL/code checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10. Hunspell flags were reviewed as Xcode labels, identifiers, product names, and technical compounds.
+
+## Batch 034
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on visionOS immersion and HTML5/Web export, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 21,196 translated, 8,526 empty, 0 fuzzy of 29,722; 20 entries match the verified readback. Documentation is 71.3%; failing checks remain 1,563.
+- Applied the Godot glossary's `immersive mode` → `uppslukande läge`, retained exact keyboard shortcuts, code identifiers, class refs and links. Adapted Web export terminology and preserved the renderer names and platform casing.
+- `msgfmt --check`, terminology/capitalization/default `l10n-lint`, markup/URL/code checks, and Swedish triple-letter scan passed. `l10n-lint` reports two number-range warnings inside source blog URLs (`godot-4-2` and `in-4-3`); URLs remain unchanged. `svlang` rated the text 10/10. Hunspell flags were reviewed as identifiers, link text, and technical compounds.
