@@ -1180,3 +1180,9 @@
 - Reviewed the next 24 strings covering reflection/refraction, `faceforward`, and component-wise matrix multiplication. Preserved shader identifiers, code, directives, and function signatures.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,372/29,722 translated (81.9%), 0 fuzzy. Weblate failing checks: 1,684.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as identifiers and technical terminology. No triple-letter runs in this batch.
+
+## Batch 183
+
+- Reviewed the next 24 strings covering outer products, transpose/determinant/inverse, and vector comparison functions. Preserved identifiers, operators, and API references.
+- Full catalog upload accepted 24 translations; readback had zero mismatches: 24,396/29,722 translated (82.0%), 0 fuzzy. Weblate failing checks: 1,684.
+- `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell candidates were API names and technical compounds. No triple-letter runs in this batch.
