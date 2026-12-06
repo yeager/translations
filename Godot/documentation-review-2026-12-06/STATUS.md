@@ -1156,3 +1156,9 @@
 - Downloaded the prior full verified catalog and reviewed 24 consecutive missing entries covering shader `mix` boolean selection and `fma` precision rules. Preserved all code expressions, identifiers and API directives.
 - Uploaded the complete catalog and verified the entire populated catalog against a full readback: 24,276/29,722 translated (81.6%), 0 fuzzy. All 24 entries were accepted and the full readback matched. Weblate reports 1,679 failing checks overall; no new flagged unit was identified by its API search (boolean-only).
 - `msgfmt --check` passed. Delta general/terminology and capitalization lints passed. `svlang skrivregler` found no findings. Hunspell candidates were technical terms/identifiers (`fma`, `float`, `step`, `param`, etc.). No triple-letter repetitions in this batch.
+
+## Batch 179
+
+- Reviewed the next 24 strings covering shader step/smoothstep functions, NaN/infinity checks, and float bit conversions. Kept all code identifiers, formulas, and signatures unchanged.
+- Full catalog upload accepted all 24 changes; full readback matched exactly: 24,300/29,722 translated (81.7%), 0 fuzzy. Weblate failing checks: 1,680.
+- `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as API/type identifiers and domain terminology. Triple-identical-letter scan found none in this batch.
