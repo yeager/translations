@@ -121,3 +121,5 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `Toeplitzmatrisen`, `Smiths normalform`, `diagonalelementen`, `okonjugerade` — svenska matematiktermer och böjningsformer i Genius-dokumentation; saknas i den installerade Hunspell-ordlistan.
 - `hermitesk`, `Transponat` — etablerad svensk matematikterm; versalen används i början av meningen.
 - `Mx`, `null`, `trace`, `Planetmath` — matematisk formel, GEL-konstant/funktionsalias respektive webbplatsnamn; bevaras oförändrade.
+- `Vandermondematrisen`, `kofaktormatrisen`, `transponatet` — svenska matematiktermer/böjningsformer i Genius-hjälpen.
+- `Adjugate`, `CREF`, `ColumnReducedEchelonForm`, `vander` — oförändrade GEL-funktionsalias som visas som tekniska namn.
