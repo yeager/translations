@@ -1964,3 +1964,10 @@
 - Weblate accepted 24 translations. Full-catalog readback matches the upload exactly: 27,101 translated, 2,621 empty, 0 fuzzy of 29,722.
 - Six unchanged-translation warnings on code-only reStructuredText class references were inspected in Weblate and dismissed as valid identical code references. The component's failing-check count returned to its pre-batch baseline of 1,829.
 - Terminology and capitalization `l10n-lint`, `svlang skrivregler`, `msgfmt --check`, Hunspell review, and the no-triple-letter scan passed. API names and reStructuredText targets were preserved; no Swedish triple-letter sequence.
+
+## Batch 305
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on ArUco/QR marker configuration and WebXR input documentation. Also corrected seven adjacent legacy translations: the WebXR introduction sentence, the `Controller input` heading, and literal input identifiers/descriptions for `trigger_click`, `ax_button`, `by_button`, and thumbstick X/Y movement.
+- Weblate accepted 24 new translations and seven existing-value corrections. Full catalog readback verified all 31 changes: 27,125 translated, 2,597 empty, 0 fuzzy of 29,722 (91.2%).
+- The unchanged-translation checks for `ax_button` and `by_button` were inspected and dismissed as valid literal WebXR input IDs. Failing checks returned to 1,829.
+- Terminology and capitalization `l10n-lint`, `svlang skrivregler`, `msgfmt --check`, Hunspell review, and the no-triple-letter scan passed. API names and identifiers were preserved; no Swedish triple-letter sequence.
