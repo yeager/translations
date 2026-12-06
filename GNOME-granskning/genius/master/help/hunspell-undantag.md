@@ -91,3 +91,5 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `IsVector`, `MakeDiagonal` — GEL-funktionsnamn som visas oförändrat i rubriker, signaturer eller kodexempel.
 
 - `NonzeroElements`, `RowsOf` — GEL-funktionsnamn som behåller exakt källstavning; `do` är GEL-nyckelord i kodexemplet.
+
+- `SortVector`, `Submatrix`, `SwapRows` — GEL-funktionsnamn som behåller exakt källstavning.

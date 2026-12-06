@@ -1,5 +1,5 @@
 --- GNOME-granskning/genius/master/help/genius.master.help.sv.original.po	2026-12-05 20:54:17.385443845 +0100
-+++ GNOME-granskning/genius/master/help/genius.master.help.sv.reviewed.po	2026-12-06 16:11:24.493875244 +0100
++++ GNOME-granskning/genius/master/help/genius.master.help.sv.reviewed.po	2026-12-06 16:19:20.269312611 +0100
 @@ -7,8 +7,8 @@
  msgstr ""
  "Project-Id-Version: genius master\n"
@@ -10449,7 +10449,7 @@
 -"Vänd på elementen i en vektor. Returnera <constant>null</constant> om "
 -"<constant>null</constant> ges"
 +"Vänder på elementen i en vektor. Returnerar <constant>null</constant> om "
-+"argumentet är <constant>null</constant>."
++"argumentet är <constant>null</constant>"
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5870
@@ -10525,28 +10525,85 @@
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:5916
-@@ -12097,14 +12233,14 @@
+@@ -12043,12 +12179,12 @@
+ #: C/genius.xml:5923
+ #, no-wrap
+ msgid "SortVector (v)"
+-msgstr "SortVector (v)"
++msgstr "SortVector (vektor)"
+ 
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:5924
+ msgid "Sort vector elements in an increasing order."
+-msgstr "Sortera vektorelement i stigande ordning."
++msgstr "Sorterar elementen i en vektor i stigande ordning."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:5929
+@@ -12064,7 +12200,7 @@
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:5932
+ msgid "Removes any all-zero columns of <varname>M</varname>."
+-msgstr "Ta bort alla kolumner med endast nollor i <varname>M</varname>."
++msgstr "Tar bort kolumner i <varname>M</varname> där alla element är noll."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:5937
+@@ -12080,7 +12216,7 @@
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:5940
+ msgid "Removes any all-zero rows of <varname>M</varname>."
+-msgstr "Ta bort alla rader med endast nollor i <varname>M</varname>."
++msgstr "Tar bort rader i <varname>M</varname> där alla element är noll."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:5945
+@@ -12091,20 +12227,20 @@
+ #: C/genius.xml:5947
+ #, no-wrap
+ msgid "Submatrix (m,r,c)"
+-msgstr "Submatrix (m,r,c)"
++msgstr "Submatrix (matris,rader,kolumner)"
+ 
+ #. (itstool) path: listitem/para
  #: C/genius.xml:5948
  msgid ""
  "Return column(s) and row(s) from a matrix. This is just equivalent to "
 -"<userinput>m@(r,c)</userinput>. <varname>r</varname> and <varname>c</"
 -"varname> should be vectors of rows and columns (or single numbers if only "
 -"one row or column is needed)."
-+"<userinput>m@(r,c)</userinput>. <varname>r</varname> and "
-+"<varname>c</varname> should be vectors of rows and columns (or single "
-+"numbers if only one row or column is needed)."
- msgstr ""
- "Returnera kolumn(er) och rad(er) från en matris. Detta är ekvivalent med "
+-msgstr ""
+-"Returnera kolumn(er) och rad(er) från en matris. Detta är ekvivalent med "
 -"<userinput>m@(r,c)</userinput>. <varname>r</varname> och <varname>c</"
 -"varname> ska vara vektorer av rader och kolumner (eller enskilda tal om "
 -"endast en rad eller kolumn behövs)."
-+"<userinput>m@(r,c)</userinput>. <varname>r</varname> och "
-+"<varname>c</varname> ska vara vektorer av rader och kolumner (eller enskilda"
-+" tal om endast en rad eller kolumn behövs)."
++"<userinput>m@(r,c)</userinput>. <varname>r</varname> and "
++"<varname>c</varname> should be vectors of rows and columns (or single "
++"numbers if only one row or column is needed)."
++msgstr ""
++"Returnerar en eller flera kolumner och rader ur en matris. Detta motsvarar "
++"<userinput>matris@(rader,kolumner)</userinput>. <varname>rader</varname> och"
++" <varname>kolumner</varname> ska vara vektorer med rad- respektive "
++"kolumnindex (eller enskilda tal om bara en rad eller kolumn behövs)."
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5955
-@@ -12136,8 +12272,8 @@
+@@ -12115,12 +12251,12 @@
+ #: C/genius.xml:5957
+ #, no-wrap
+ msgid "SwapRows (m,row1,row2)"
+-msgstr "SwapRows (m,rad1,rad2)"
++msgstr "SwapRows (matris,rad1,rad2)"
+ 
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:5958
+ msgid "Swap two rows in a matrix."
+-msgstr "Byt plats på två rader i en matris."
++msgstr "Byter plats på två rader i en matris."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:5963
+@@ -12136,11 +12272,11 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5966
  msgid ""
@@ -10555,8 +10612,31 @@
 +"Returns a copy of the matrix <varname>M</varname> with all the entries below"
 +" the diagonal set to zero."
  msgstr ""
- "Returnerar en kopia av matrisen <varname>M</varname> där alla poster under "
- "diagonalen satts till noll."
+-"Returnerar en kopia av matrisen <varname>M</varname> där alla poster under "
+-"diagonalen satts till noll."
++"Returnerar en kopia av matrisen <varname>M</varname> där alla element under "
++"diagonalen sätts till noll."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:5971
+@@ -12156,7 +12292,7 @@
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:5974
+ msgid "Get the number of columns of a matrix."
+-msgstr "Hämta antalet kolumner i en matris."
++msgstr "Returnerar antalet kolumner i en matris."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:5979
+@@ -12175,7 +12311,7 @@
+ "Get the total number of elements of a matrix. This is the number of columns "
+ "times the number of rows."
+ msgstr ""
+-"Hämta det totala antalet element i en matris. Detta är antalet kolumner "
++"Returnerar antalet element i en matris, det vill säga antalet kolumner "
+ "gånger antalet rader."
+ 
+ #. (itstool) path: varlistentry/term
 @@ -12250,9 +12386,9 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:6021
