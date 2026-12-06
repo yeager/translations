@@ -3,25 +3,23 @@
   "upstream_release": "MuseScore Studio 4.7.8 (catalog snapshot 2026-12-03)",
   "scope": "sv catalogs only; sv_SE catalogs not edited",
   "review_method": [
-    "Reviewed Swedish entries against English source strings and Qt contexts; prior Swedish targets were not treated as authoritative.",
-    "Reviewed Qt plural forms and translator comments for instrument names.",
-    "Cross-checked terminology with the project glossary, l10n-lint, svlang, the system Swedish Hunspell dictionary, and Qt lrelease."
+    "Reviewed strings against English sources, Qt contexts, and instrument comments; previous Swedish targets were not treated as authoritative.",
+    "Reviewed Qt plural forms and technical/UI terms in context.",
+    "Cross-checked terminology with the local glossary, l10n-lint, svlang, Hunspell Swedish dictionary, and Qt lrelease."
   ],
   "catalogs": {
     "musescore_sv.ts": {
       "entries": 7425,
-      "translation_changes_vs_snapshot": 538,
+      "translation_changes_vs_snapshot": 593,
       "unfinished": 0,
       "l10n_lint_errors": 0,
       "l10n_lint_warnings": 51,
       "qt_lrelease": "7425 translations, 0 unfinished",
-      "svlang_anglicisms": 0,
-      "svlang_writing_rule_findings": 10,
-      "writing_rule_findings_note": "All 10 are false positives for repeated dynamics/notation symbols (ppp, fff, etc.)."
+      "svlang_anglicisms": 0
     },
     "instruments_sv.ts": {
       "entries": 3171,
-      "translation_changes_vs_snapshot": 183,
+      "translation_changes_vs_snapshot": 207,
       "unfinished": 0,
       "l10n_lint_errors": 0,
       "l10n_lint_warnings": 265,
@@ -30,17 +28,27 @@
       "svlang_writing_rule_findings": 0
     }
   },
-  "total_translation_changes_vs_snapshot": 721,
+  "total_translation_changes_vs_snapshot": 800,
   "confirmed_fixes": [
-    "Corrected metric modulation typo and Swedish number/quote typography.",
-    "Used partitur for editor scores and instrument-partitura context; preserved noter for the public sheet-music library.",
-    "Corrected chord-symbol mnemonic and several tuplet/error messages.",
-    "Replaced erroneous oil-drum translations of steel-pan instruments with consistent stålpanna terminology across instrument names, variants, and family labels.",
-    "Translated all mountain/Appalachian dulcimer variants consistently and distinguished them from hammered dulcimer (hackbräde).",
-    "Corrected the Mark Tree description, Horn (bass clef) label, and several spelling/grammar errors.",
-    "Removed unnecessary Vänligen phrasing from reviewed user-facing messages."
+    "Corrected metric modulation typo, number-range typography, quote style, and chord-symbol mnemonic.",
+    "Used partitur for editor scores while preserving noter for public sheet-music context.",
+    "Corrected tuplets and misrendered error messages.",
+    "Replaced incorrect oil-drum translations of steel-pan instruments throughout their family and variants.",
+    "Translated mountain/Appalachian dulcimer variants consistently and distinguished the hammered dulcimer as hackbräde.",
+    "Normalized greppbrädesdiagram terminology; localized carillon as klockspel and corrected its description.",
+    "Localized several playback mixer controls (Koppla förbi, Tysta, Efterklang, Ljudfonter, Volymreglage, Aux-sändningar).",
+    "Corrected English or misleading Mark Tree, Horn (bass clef), Roto-Tom, tom, and foot-stamp labels; fixed spelling and grammar issues.",
+    "Removed unnecessary Vänligen phrasing from reviewed user-facing messages.",
+    "Fixed the pan-flute description to preserve the row of closed tubes and end-blown construction.",
+    "Corrected typos in instrument descriptions and an import instruction; clarified the toggle behavior for track muting.",
+    "Rewrote Unicode Private Use Area labels as Swedish technical names."
   ],
-  "known_remaining_lint_warnings": "316 total (51 main catalog, 265 instrument catalog), predominantly punctuation consistency and instrument abbreviation/notation-label findings. No l10n-lint errors remain.",
+  "known_remaining_lint_warnings": "316 total (51 main catalog, 265 instrument catalog); includes punctuation consistency and instrument abbreviation/notation-label findings. No l10n-lint errors remain.",
+  "english_identical_candidate_inventory": {
+    "file": "english-identical-current-review.json",
+    "entries": 1450,
+    "interpretation": "Candidate inventory, not an error count; review continues for possible untranslated phrases."
+  },
   "terminology_audit": "musescore-terminology-audit.json",
   "files": [
     "musescore_sv.ts",
@@ -53,6 +61,7 @@
     "musescore-svlang-latest.json",
     "instruments-svlang-latest.json",
     "musescore-transifex-diff-latest.json",
-    "instruments-transifex-diff-latest.json"
+    "instruments-transifex-diff-latest.json",
+    "english-identical-current-review.json"
   ]
 }

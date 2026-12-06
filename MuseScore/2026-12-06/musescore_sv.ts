@@ -1271,7 +1271,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="237" />
             <source>Fretboard diagrams</source>
-            <translation>Greppbrädediagram</translation>
+            <translation>Greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="242" />
@@ -5206,7 +5206,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/transposedialog.ui" line="513" />
             <source>Transpose chord symbols and fretboard diagrams</source>
-            <translation>Transponera ackordsymboler och greppbrädediagram</translation>
+            <translation>Transponera ackordsymboler och greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/transposedialog.ui" line="523" />
@@ -6523,12 +6523,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="444" />
             <source>Add &amp;fretboard diagram</source>
-            <translation>Infoga &amp;greppbrädediagram</translation>
+            <translation>Infoga &amp;greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="445" />
             <source>Add fretboard diagram</source>
-            <translation>Infoga greppbrädediagram</translation>
+            <translation>Infoga greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="451" />
@@ -6969,12 +6969,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="751" />
             <source>Insert &amp;fretboard diagram legend</source>
-            <translation>Infoga lista med &amp;greppbrädediagram</translation>
+            <translation>Infoga lista med &amp;greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="752" />
             <source>Insert fretboard diagram legend</source>
-            <translation>Infoga lista med greppbrädediagram</translation>
+            <translation>Infoga lista med greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="758" />
@@ -7009,12 +7009,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="779" />
             <source>&amp;Fretboard diagram legend</source>
-            <translation>Lista med &amp;greppbrädediagram</translation>
+            <translation>Lista med &amp;greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="780" />
             <source>Insert fretboard diagram legend at end of score</source>
-            <translation>Infoga lista med greppbrädediagram i slutet av partituret</translation>
+            <translation>Infoga lista med greppbrädesdiagram i slutet av partituret</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="786" />
@@ -10256,7 +10256,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="341" />
             <source>&amp;Chords and fretboard diagrams</source>
-            <translation>A&amp;ckord och greppbrädediagram</translation>
+            <translation>A&amp;ckord och greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="345" />
@@ -10270,7 +10270,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="177" />
             <source>Fretboard diagram legend</source>
-            <translation>Lista med greppbrädediagram</translation>
+            <translation>Lista med greppbrädesdiagram</translation>
         </message>
     </context>
     <context>
@@ -12635,16 +12635,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="377" />
             <source>fretboard diagram(s)</source>
             <translation>
-                <numerusform>greppbrädediagram</numerusform>
-                <numerusform>greppbrädediagram</numerusform>
+                <numerusform>greppbrädesdiagram</numerusform>
+                <numerusform>greppbrädesdiagram</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="378" />
             <source>Fretboard diagram(s)</source>
             <translation>
-                <numerusform>Greppbrädediagram</numerusform>
-                <numerusform>Greppbrädediagram</numerusform>
+                <numerusform>Greppbrädesdiagram</numerusform>
+                <numerusform>Greppbrädesdiagram</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -13660,16 +13660,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="572" />
             <source>fretboard diagram frame(s)</source>
             <translation>
-                <numerusform>ram för greppbrädediagram</numerusform>
-                <numerusform>ramar för greppbrädediagram</numerusform>
+                <numerusform>ram för greppbrädesdiagram</numerusform>
+                <numerusform>ramar för greppbrädesdiagram</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="573" />
             <source>Fretboard diagram frame(s)</source>
             <translation>
-                <numerusform>Ram för greppbrädediagram</numerusform>
-                <numerusform>Ramar för greppbrädediagram</numerusform>
+                <numerusform>Ram för greppbrädesdiagram</numerusform>
+                <numerusform>Ramar för greppbrädesdiagram</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -14798,7 +14798,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.cpp" line="779" />
             <source>Long</source>
-            <translation>Long</translation>
+            <translation>Lång</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.cpp" line="780" />
@@ -16998,7 +16998,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2098" />
             <source>Mute</source>
             <extracomment>For brass and plucked string instruments: staff text that prescribes to use mute while playing, see https://en.wikipedia.org/wiki/Mute_(music)</extracomment>
-            <translation>Mute</translation>
+            <translation>Sordin</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2099" />
@@ -18061,12 +18061,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="283" />
             <source>fretboard diagram fingering visible</source>
-            <translation>fingersättning för greppbrädediagram synlig</translation>
+            <translation>fingersättning för greppbrädesdiagram synlig</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="284" />
             <source>fretboard diagram fingering</source>
-            <translation>fingersättning för greppbrädediagram</translation>
+            <translation>fingersättning för greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="286" />
@@ -22415,12 +22415,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/MultipleFilesPanel.qml" line="298" />
             <source>Move up</source>
-            <translation>Flytta till systemet ovanför</translation>
+            <translation>Flytta upp</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/MultipleFilesPanel.qml" line="312" />
             <source>Move down</source>
-            <translation>Flytta till systemet nedanför</translation>
+            <translation>Flytta ned</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/MultipleFilesPanel.qml" line="327" />
@@ -25016,7 +25016,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="167" />
             <source>Add fretboard diagram</source>
-            <translation>Infoga greppbrädediagram</translation>
+            <translation>Infoga greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/clefs/ClefSettings.qml" line="55" />
@@ -25144,12 +25144,12 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/internal/FretFrameChordsControlPanel.qml" line="60" />
             <source>Move up</source>
-            <translation>Flytta till systemet ovanför</translation>
+            <translation>Flytta upp</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/internal/FretFrameChordsControlPanel.qml" line="78" />
             <source>Move down</source>
-            <translation>Flytta till systemet nedanför</translation>
+            <translation>Flytta ned</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/internal/FretFrameChordsControlPanel.qml" line="93" />
@@ -25332,7 +25332,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/fretdiagrams/internal/FretGeneralSettingsTab.qml" line="149" />
             <source>You have multiple fretboard diagrams selected. Select a single diagram to edit its settings.</source>
-            <translation>Du har markerat flera greppdiagram. Markera ett enstaka diagram för att redigera dess inställningar.</translation>
+            <translation>Du har markerat flera greppbrädesdiagram. Markera ett enstaka diagram för att redigera dess inställningar.</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="57" />
@@ -26736,7 +26736,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/fretframesettingsproxymodel.cpp" line="35" />
             <source>Fretboard diagram legend</source>
-            <translation>Lista med greppbrädediagram</translation>
+            <translation>Lista med greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/horizontalframesettingsmodel.cpp" line="35" />
@@ -26756,7 +26756,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/fretdiagrams/fretdiagramsettingsmodel.cpp" line="36" />
             <source>Fretboard diagram</source>
-            <translation>Greppbrädediagram</translation>
+            <translation>Greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/images/imagesettingsmodel.cpp" line="35" />
@@ -27787,9 +27787,9 @@ In addition, Mastering MuseScore features a supportive community of musicians, w
 (Note: Mastering MuseScore is available in English only)</source>
             <translation>Välkommen till Mastering MuseScore – den mest omfattande resursen för att lära dig använda världens populäraste notskrivningsprogram! Jag heter Marc Sabatella och jag har hjälpt till att utveckla, stödja och marknadsföra MuseScore sedan dess första utgåva för över tio år sedan.
 
-Vare sig du just har börjat med notskrift, eller är en van användare som vill utforska mer avancerade gravyr- och uppspelningstekniker, omfattar min främsta onlinekurs Mastering MuseScore allt du behöver för att dra största nytta av MuseScore.
+Vare sig du just har börjat med notskrift, eller är en van användare som vill utforska avancerad notgravering och uppspelning, omfattar min huvudkurs på nätet, Mastering MuseScore allt du behöver för att dra största nytta av MuseScore.
 
-Dessutom har Mastering MuseScore en hjälpsam gemenskap bestående av musiker, med diskussionsplatser, live-streaming och andra relaterade kurser och tjänster för att hjälpa dig skapa din allra bästa musik. Dra nytta av detta tillfälle att lära dig om MuseScore från en av dess mest erkända experter!
+Dessutom har Mastering MuseScore en stödjande gemenskap av musiker med diskussionsforum och direktsändningar och andra relaterade kurser och tjänster för att hjälpa dig skapa din allra bästa musik. Passa på att lära dig MuseScore från en av dess mest erkända experter!
 
 (Obs: Mastering MuseScore är endast tillgänglig på engelska)</translation>
         </message>
@@ -28310,12 +28310,12 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/internal/CustomiseControlPanel.qml" line="99" />
             <source>Move up</source>
-            <translation>Flytta till systemet ovanför</translation>
+            <translation>Flytta upp</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/internal/CustomiseControlPanel.qml" line="115" />
             <source>Move down</source>
-            <translation>Flytta till systemet nedanför</translation>
+            <translation>Flytta ned</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/internal/NotationSwitchPanel.qml" line="108" />
@@ -28575,12 +28575,12 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ChordSymbolsPage.qml" line="654" />
             <source>Alignment to fretboard diagram:</source>
-            <translation>Justering mot greppbrädediagram:</translation>
+            <translation>Justering mot greppbrädesdiagram:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ChordSymbolsPage.qml" line="690" />
             <source>Min. space to fretboard diagram:</source>
-            <translation>Minsta avstånd till greppbrädediagram:</translation>
+            <translation>Minsta avstånd till greppbrädesdiagram:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ChordSymbolsPage.qml" line="729" />
@@ -28621,7 +28621,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/FretboardsPage.qml" line="48" />
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/selectionfilter/elementsselectionfiltermodel.cpp" line="85" />
             <source>Fretboard diagrams</source>
-            <translation>Greppbrädediagram</translation>
+            <translation>Greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/FretboardsPage.qml" line="56" />
@@ -29263,12 +29263,12 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notation/internal/mscoreerrorscontroller.cpp" line="178" />
             <source>Some fretboard diagrams could not be transposed</source>
-            <translation>Vissa greppbrädediagram kunde inte transponeras</translation>
+            <translation>Vissa greppbrädesdiagram kunde inte transponeras</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/mscoreerrorscontroller.cpp" line="179" />
             <source>Fretboard diagrams that could not be transposed have been left blank. You can undo this action if required.</source>
-            <translation>Greppbrädediagram som inte kunde transponeras har lämnats tomma. Du kan ångra åtgärden vid behov.</translation>
+            <translation>Greppbrädesdiagram som inte kunde transponeras har lämnats tomma. Du kan ångra åtgärden vid behov.</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/mscoreerrorscontroller.cpp" line="183" />
@@ -29687,12 +29687,12 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/noteinputbarmodel.cpp" line="604" />
             <source>Chords and fretboard diagrams</source>
-            <translation>Ackord- och greppbrädediagram</translation>
+            <translation>Ackord- och greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/noteinputbarmodel.cpp" line="752" />
             <source>Fretboard diagram legend</source>
-            <translation>Lista med greppbrädediagram</translation>
+            <translation>Lista med greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/partlistmodel.cpp" line="129" />
@@ -30423,7 +30423,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ChordSymbolsPage.qml" line="625" />
             <source>Vertically align chord symbols and fretboard diagrams on the same system</source>
-            <translation>Justera vertikalt ackordsymboler och greppbrädediagram i samma notsystem</translation>
+            <translation>Justera vertikalt ackordsymboler och greppbrädesdiagram i samma notsystem</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ChordSymbolsPage.qml" line="667" />
@@ -32563,7 +32563,7 @@ misslyckades.</translation>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1676" />
             <source>Fretboard diagrams</source>
-            <translation>Greppbrädediagram</translation>
+            <translation>Greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1689" />
@@ -33672,7 +33672,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="253" />
             <source>Private Use Area</source>
-            <translation>Enskild användning</translation>
+            <translation>Privat användningsområde</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="254" />
@@ -34422,12 +34422,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="403" />
             <source>Supplementary Private Use Area-A</source>
-            <translation>Tillägg enskild användning område-A</translation>
+            <translation>Kompletterande privat användningsområde A</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="404" />
             <source>Supplementary Private Use Area-B</source>
-            <translation>Tillägg enskild användning område-B</translation>
+            <translation>Kompletterande privat användningsområde B</translation>
         </message>
     </context>
     <context>
@@ -34458,7 +34458,7 @@ misslyckades: %2</translation>
             <location filename="../../src/playback/qml/MuseScore/Playback/internal/AudioResourceControl.qml" line="99" />
             <location filename="../../src/playback/qml/MuseScore/Playback/internal/AuxSendControl.qml" line="91" />
             <source>Bypass</source>
-            <translation>Bypass</translation>
+            <translation>Koppla förbi</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/internal/AudioResourceControl.qml" line="261" />
@@ -34480,7 +34480,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerAuxSendsSection.qml" line="33" />
             <source>Aux sends</source>
-            <translation>Aux sänder</translation>
+            <translation>Aux-sändningar</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerBalanceSection.qml" line="33" />
@@ -34498,7 +34498,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerMuteAndSoloSection.qml" line="64" />
             <source>Mute</source>
-            <translation>Mute</translation>
+            <translation>Tysta</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/internal/MixerMuteAndSoloSection.qml" line="91" />
@@ -34565,7 +34565,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/OnlineSoundsStatusView.qml" line="117" />
             <source>Online sounds processed</source>
-            <translation>Online-ljud behandlas</translation>
+            <translation>Online-ljud har behandlats</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/PlaybackToolBar.qml" line="40" />
@@ -34652,7 +34652,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/internal/playbackcontroller.cpp" line="93" />
             <source>Reverb</source>
-            <translation>Reverb</translation>
+            <translation>Efterklang</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/playbackcontroller.cpp" line="99" />
@@ -34683,7 +34683,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/inputresourceitem.cpp" line="391" />
             <source>SoundFonts</source>
-            <translation>SoundFonts</translation>
+            <translation>Ljudfonter</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/inputresourceitem.cpp" line="434" />
@@ -34734,12 +34734,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/mixerpanelcontextmenumodel.cpp" line="49" />
             <source>Fader</source>
-            <translation>Fader</translation>
+            <translation>Volymreglage</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/mixerpanelcontextmenumodel.cpp" line="50" />
             <source>Mute and solo</source>
-            <translation>Mute och solo</translation>
+            <translation>Ljud av och solo</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/mixerpanelcontextmenumodel.cpp" line="170" />
@@ -35104,7 +35104,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/MixerSection.qml" line="41" />
             <source>Toggle track mute by showing/hiding instruments in the Layout panel</source>
-            <translation>Tysta spår genom att dölja instrument i layout-panelen.</translation>
+            <translation>Växla mellan att tysta och slå på spår genom att visa eller dölja instrument i panelen Layout.</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/MnxSection.qml" line="30" />
@@ -35149,12 +35149,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/FretboardDiagramsSection.qml" line="35" />
             <source>Fretboard diagrams</source>
-            <translation>Greppbrädediagram</translation>
+            <translation>Greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/FretboardDiagramsSection.qml" line="41" />
             <source>Never autofill fretboard diagrams when changing chord symbols</source>
-            <translation>Autofyll aldrig greppbrädediagram när ackordsymboler ändras</translation>
+            <translation>Autofyll aldrig greppbrädesdiagram när ackordsymboler ändras</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/MidiInputSection.qml" line="33" />
@@ -35584,7 +35584,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/folderspreferencesmodel.cpp" line="121" />
             <source>SoundFonts</source>
-            <translation>SoundFonts</translation>
+            <translation>Ljudfonter</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/folderspreferencesmodel.cpp" line="126" />
@@ -36660,7 +36660,7 @@ misslyckades: %2</translation>
         </message>
         <message>
             <source>Make sure you’re importing a suitable PDF, image or MP3 file.</source>
-            <translation>Kontollera att du importerar en lämplig PDF-, bild- eller MP3-fil.</translation>
+            <translation>Kontrollera att du importerar en lämplig PDF-, bild- eller MP3-fil.</translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/project/internal/convertfiletoscorescenario.cpp" line="512" />
@@ -39472,17 +39472,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/fretframe/fretframechordssettingsmodel.cpp" line="130" />
             <source>Reset fretboard diagram legend chords list</source>
-            <translation>Återställ lista med greppbrädediagram</translation>
+            <translation>Återställ lista med greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/fretdiagrams/internal/fretcanvas.cpp" line="273" />
             <source>Edit fretboard diagram</source>
-            <translation>Redigera greppbrädediagram</translation>
+            <translation>Redigera greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/fretdiagrams/internal/fretcanvas.cpp" line="382" />
             <source>Clear fretboard diagram</source>
-            <translation>Rensa greppbrädediagram</translation>
+            <translation>Rensa greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="54" />
@@ -39656,7 +39656,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="3395" />
             <source>Add chord symbol to fretboard diagram</source>
-            <translation>Lägg till ackordsymbol i greppbrädediagram</translation>
+            <translation>Lägg till ackordsymbol i greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="3963" />
@@ -39750,7 +39750,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="5177" />
             <source>Add fretboard diagram legend</source>
-            <translation>Lägg till lista med greppbrädediagram</translation>
+            <translation>Lägg till lista med greppbrädesdiagram</translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="5178" />
@@ -40140,7 +40140,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="8064" />
             <source>Add fretboard diagram</source>
-            <translation>Infoga greppbrädediagram</translation>
+            <translation>Infoga greppbrädesdiagram</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="8205" />
