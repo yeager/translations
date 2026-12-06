@@ -1192,3 +1192,9 @@
 - Reviewed the next 24 strings covering vector comparison operators and boolean vector functions. Preserved shader identifiers, operators, and markup references.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,420/29,722 translated (82.1%), 0 fuzzy. Weblate failing checks: 1,684.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were API identifiers/type fragments. No triple-letter runs in this batch.
+
+## Batch 185
+
+- Reviewed the next 24 strings covering equality/boolean-vector operations and shader texture-size/query signatures. Preserved all operators, API identifiers, and markup.
+- Full catalog upload accepted 24 translations; readback had zero mismatches: 24,444/29,722 translated (82.2%), 0 fuzzy. Weblate failing checks: 1,686.
+- `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were API identifiers/type fragments. No triple-letter runs in this batch.
