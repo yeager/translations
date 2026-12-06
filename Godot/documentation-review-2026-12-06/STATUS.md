@@ -515,3 +515,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on Godot high-level multiplayer and RPCs; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 21,973 translated, 7,749 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 73.9%; failing checks are 1,564 after preserving emphasis in the RPC signature example.
 - Preserved API identifiers, inline code and class references. `l10n-lint` terminology, capitalization and default checks passed; Swedish prose triple-letter scan passed; `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 073
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on RPC options and network channels; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,993 translated, 7,729 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 73.9%; Weblate reports 1,565 failing checks (one new flag on the translated `multiplayer.get_remote_sender_id()` description; local lints passed, so it remains to investigate).
+- Preserved code literals and references. `l10n-lint` terminology, capitalization and default checks passed; Swedish prose triple-letter scan passed; `svlang` rated the text 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
