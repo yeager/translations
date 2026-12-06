@@ -1258,3 +1258,9 @@
 - Reviewed the next 24 strings covering half-float unpacking and normalized signed/unsigned packing. Preserved bit widths, ranges, APIs, and signatures.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,684/29,722 translated (83.0%), 0 fuzzy. Weblate failing checks: 1,697.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as API names and technical terms. No triple-letter runs in this batch.
+
+## Batch 196
+
+- Reviewed the next 24 strings covering normalized signed/unsigned packing, unpacking, and bitfield operations. Preserved numeric formulas, ranges, and function references.
+- Full catalog upload accepted the 24 missing entries; exact full-file readback matched: 24,708/29,722 translated (83.1%), 0 fuzzy. Weblate failing checks: 1,697.
+- `msgfmt --check`, delta terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell candidates were function names and technical vocabulary. The pre-existing translation for `packUnorm4x8` describes 16-bit integers even though the function is 4×8-bit; this prior entry was left unchanged in this batch and recorded for a focused correction after confirming the corresponding Weblate unit.
