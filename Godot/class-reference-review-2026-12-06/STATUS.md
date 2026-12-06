@@ -84,3 +84,9 @@ Weblate component: `godot-engine/godot-class-reference/sv`.
 - Status after upload: 24,672 translated, 23 empty, 0 fuzzy of 24,695; 99.9%. Failing checks remain 191, unchanged from batch 011.
 - Preserved Godot API tokens and code references, clarified XR tracker and origin concepts, and used consistent terminology for reference frames and spatial tracking.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review (markup/API tokens excluded), BBCode-token parity and Swedish triple-letter scan passed.
+
+## Batch 013 — Class Reference complete
+
+- Downloaded the full current Class Reference PO, translated the final 23 empty tracker, VRS, ZIP packer and ZIP reader strings, uploaded the complete PO, and compared the full Weblate readback against the fresh preupload snapshot plus all reviewed translations.
+- Status after upload: 24,695 translated, 0 empty, 0 fuzzy of 24,695; 100%. Weblate reports 196 strings with failing checks (up from 191 before this batch); these require separate inspection in the Weblate interface because the current REST API exposes only a per-unit failing-check boolean, not check names/details.
+- Preserved all BBCode/API tokens and code examples verbatim. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review (markup/API tokens excluded), code-block parity and Swedish triple-letter scan passed.

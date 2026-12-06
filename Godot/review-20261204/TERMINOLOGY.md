@@ -473,3 +473,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | recenter on HMD | centrera om kring HMD:n | XR operation aligning the tracking origin with the headset. |
 | world origin transform | världens origo-transformering | XRServer signal/property describing the world origin transform. |
 | tracking confidence | spårningssäkerhet | Confidence value associated with an XR pose. |
+| variable rate shading (VRS) | VRS | Godot rendering feature acronym; preserve in Swedish. |
+| focal point | fokuspunkt | Eye focus point used when generating VRS textures. |
+| VRS density map | VRS-densitetskarta | Data map controlling variable rate shading density. |
+| ZIP archive | ZIP-arkiv | Use uppercase ZIP in Godot class reference prose. |
+| compression level | komprimeringsnivå | ZIP packer setting used for Deflate/store modes. |
+| archive directory | katalog i arkivet | Directory entry within a ZIP archive. |
