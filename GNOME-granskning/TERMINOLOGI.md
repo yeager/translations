@@ -1537,3 +1537,12 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 - **lvalue** → **l-värde**; den tilldelningsbara vänstersidan i en tilldelning.
 - **exponentiation** → **exponentiering**.
 - **element by element** → **elementvis**.
+- **back division** → **omvänd division**; GEL-operatorn `a\b` motsvarar `b/a`.
+- **mod operator** → **modulooperator**; avser operatorn `%` när den returnerar resten av heltalsdivisionen.
+- **modular mode** → **moduloläge**.
+- **double factorial** → **dubbelfakultet**; belagt i svensk funktionsdokumentation.
+- **factorial operator** → **fakultetsoperator**.
+- **equality operator** → **likhetsoperator**.
+- **inequality operator** → **olikhetsoperator**.
+- **less than or equal operator** → **operator för mindre än eller lika med**.
+- **greater than or equal operator** → **operator för större än eller lika med**.

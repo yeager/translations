@@ -13,3 +13,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `exponentiering` — svensk matematisk term för exponentiation.
 - `elementvis` — etablerad matematisk term för operationer element för element.
 - `exponentiering` — svensk matematisk term för exponentiation.
+- `dubbelfakultetsoperatorn` — Genius-dokumentationens term för operatorn `!!` (dubbelfakultet).
+- `moduloläget` — Genius-termen för modulär beräkning aktiverad med operatorn `mod`.
+- `modulooperator`, `modulooperatorn` — svensk matematisk/programmeringsterm för restoperatorn `%`.
