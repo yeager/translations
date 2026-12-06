@@ -3871,7 +3871,7 @@
             <source>Bass clarinet in A. Extremely rare and almost never used today. Notated in the treble clef (‘French notation’).</source>
             <comment>a-bass-clarinet description</comment>
             <extracomment>description for Bass Clarinet; transposition: A; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Basklarinett i A. Extremt ovanlig och nästan aldrig använd numera. Noterad i G-klav ("Fransks notation").</translation>
+            <translation>Basklarinett i A. Extremt ovanlig och nästan aldrig använd numera. Noterad i G-klav ("fransk notation").</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1448" />
@@ -10535,7 +10535,7 @@
             <source>Steel pans on a grand staff.</source>
             <comment>steel-drums description</comment>
             <extracomment>description for Steel Pans; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Panntrummor av stål på stor notrad.</translation>
+            <translation>Panntrummor av stål på ackolad.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3552" />
@@ -11060,7 +11060,7 @@
             <source>Small 5-string guitar originating in the Canary Islands. Like a ukulele with a high C string (re-entrant) and an added D string. (Staff notation).</source>
             <comment>timple-canario description</comment>
             <extracomment>description for Canarian Timple; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Liten femsträngad gitarr som kommer från Kanarieöarna. Påminner om en ukulele med en hög C-sträng (re-entrant) och en ytterligare D-sträng. (Notlinjer.)</translation>
+            <translation>Liten femsträngad gitarr från Kanarieöarna. Liknar en ukulele med en hög C-sträng (omvänd stämning) och en extra D-sträng. (Noter.)</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6436" />
@@ -11081,7 +11081,7 @@
             <source>Small 5-string guitar originating in the Canary Islands. Like a ukulele with a high C string (re-entrant) and an added D string. (Tablature).</source>
             <comment>timple-canario-tablature description</comment>
             <extracomment>description for Canarian Timple (tablature); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Liten femsträngad gitarr som kommer från Kanarieöarna. Påminner om en ukulele med en hög C-sträng (re-entrant) och en ytterligare D-sträng. (Tablatur.)</translation>
+            <translation>Liten femsträngad gitarr från Kanarieöarna. Liknar en ukulele med en hög C-sträng (omvänd stämning) och en extra D-sträng. (Tabulatur.)</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6445" />
@@ -16987,7 +16987,7 @@
             <source>Small Portuguese 4-string guitar (staff notation).</source>
             <comment>cavaquinho description</comment>
             <extracomment>description for Cavaquinho; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Liten portugisisk gitarr med fyra strängar (noterad på en notrad).</translation>
+            <translation>Liten portugisisk gitarr med fyra strängar (noter).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5501" />
@@ -17216,7 +17216,7 @@
             <source>Acoustic steel-string guitar (staff notation, with 8va bassa treble clef).</source>
             <comment>guitar-steel description</comment>
             <extracomment>description for Acoustic Guitar; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Stålsträngad akustisk gitarr (notrader med G-klav, noteras en oktav över klingande ton).</translation>
+            <translation>Stålsträngad akustisk gitarr (noter med G-klav, noteras en oktav över klingande ton).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5573" />
@@ -17265,7 +17265,7 @@
             <source>Acoustic steel-string guitar (staff notation, with normal treble clef).</source>
             <comment>guitar-steel-treble-clef description</comment>
             <extracomment>description for Acoustic Guitar (treble clef); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Stålsträngad akustisk gitarr (notrader med vanlig G-klav).</translation>
+            <translation>Stålsträngad akustisk gitarr (noter med vanlig G-klav).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5588" />
@@ -17293,7 +17293,7 @@
             <source>Acoustic nylon-string guitar (staff notation, with 8va bassa treble clef).</source>
             <comment>guitar-nylon description</comment>
             <extracomment>description for Classical Guitar; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Nylonsträngad akustisk gitarr (notrader med G-klav, noteras en oktav över klingande ton).</translation>
+            <translation>Nylonsträngad akustisk gitarr (noter med G-klav, noteras en oktav över klingande ton).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5597" />
@@ -17335,7 +17335,7 @@
             <source>Acoustic nylon-string guitar (staff notation, with normal treble clef).</source>
             <comment>guitar-nylon-treble-clef description</comment>
             <extracomment>description for Guitar (treble clef); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Nylonsträngad akustisk gitarr (notrader med vanlig G-klav).</translation>
+            <translation>Nylonsträngad akustisk gitarr (noter med vanlig G-klav).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5610" />
@@ -17558,7 +17558,7 @@
             <source>7-string guitar (staff notation).</source>
             <comment>7-string-guitar description</comment>
             <extracomment>description for 7-string Guitar; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Sjusträngad gitarr (notrader).</translation>
+            <translation>Sjusträngad gitarr (noter).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5681" />
@@ -17698,7 +17698,7 @@
             <source>5-string electric bass guitar (staff notation).</source>
             <comment>5-string-electric-bass description</comment>
             <extracomment>description for 5-str. Electric Bass; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Femsträngad elektrisk basgitarr (notrader).</translation>
+            <translation>Femsträngad elektrisk basgitarr (noter).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5725" />
@@ -17740,7 +17740,7 @@
             <source>5-string electric bass guitar, high C tuning (staff notation).</source>
             <comment>5-string-electric-bass-high-c description</comment>
             <extracomment>description for 5-str. Electric Bass (high C/tenor); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Femsträngad elektrisk basgitarr, stämd i höga C (notrader).</translation>
+            <translation>Femsträngad elektrisk basgitarr, stämd i höga C (noter).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5738" />
@@ -17824,7 +17824,7 @@
             <source>6-string electric bass guitar (staff notation).</source>
             <comment>6-string-electric-bass description</comment>
             <extracomment>description for 6-str. Electric Bass; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Sexsträngad elektrisk basgitarr (notrader).</translation>
+            <translation>Sexsträngad elektrisk basgitarr (noter).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5765" />
@@ -17887,7 +17887,7 @@
             <source>Bass guitar (staff notation).</source>
             <comment>bass-guitar description</comment>
             <extracomment>description for Bass Guitar; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Basgitarr (notrader).</translation>
+            <translation>Basgitarr (noter).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5785" />
@@ -17929,7 +17929,7 @@
             <source>Electric bass guitar (staff notation).</source>
             <comment>electric-bass description</comment>
             <extracomment>description for Electric Bass; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Elektrisk basgitarr (notrader).</translation>
+            <translation>Elektrisk basgitarr (noter).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5798" />
@@ -18117,7 +18117,7 @@
             <source>5-string banjo (staff notation).</source>
             <comment>banjo description</comment>
             <extracomment>description for Banjo; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Femsträngad banjo (notrader).</translation>
+            <translation>Femsträngad banjo (noter).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5889" />
@@ -18194,7 +18194,7 @@
             <source>4-string Irish tenor banjo (staff notation).</source>
             <comment>irish-tenor-banjo description</comment>
             <extracomment>description for Irish Tenor Banjo; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Fyrsträngad irländsk tenorbanjo (notrader).</translation>
+            <translation>Fyrsträngad irländsk tenorbanjo (noter).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5914" />
@@ -18271,7 +18271,7 @@
             <source>Standard ukulele (staff notation).</source>
             <comment>ukulele description</comment>
             <extracomment>description for Ukulele; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Standardukulele (notrader).</translation>
+            <translation>Standardukulele (noter).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5939" />
@@ -18376,7 +18376,7 @@
             <source>Mandolin (staff notation).</source>
             <comment>mandolin description</comment>
             <extracomment>description for Mandolin; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Mandolin (notrader).</translation>
+            <translation>Mandolin (noter).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5973" />
@@ -18565,7 +18565,7 @@
             <source>Also known as the Appalachian dulcimer, among other names. A fretted string instrument of the zither family. (Staff notation).</source>
             <comment>mtn-dulcimer-std description</comment>
             <extracomment>description for Mtn. Dulcimer; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Även känd som appalachiskt hackbräde, bland många namn. Ett stränginstrument med band, medlem i cittrafamiljen. (Notrader.)</translation>
+            <translation>Även känd som appalachiskt hackbräde, bland många namn. Ett stränginstrument med band, medlem i cittrafamiljen. (Noter.)</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6034" />
@@ -18614,7 +18614,7 @@
             <source>Larger version of the mountain or Appalachian dulcimer. (Staff notation).</source>
             <comment>mtn-dulcimer-baritone description</comment>
             <extracomment>description for Mtn. Dulcimer - Baritone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Större variant av bergs- eller appalachiskt hackbräde. (Notrader.)</translation>
+            <translation>Större variant av bergs- eller appalachiskt hackbräde. (Noter.)</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6050" />
@@ -18663,7 +18663,7 @@
             <source>Very large mountain or Appalachian dulcimer, an octave lower than the regular dulcimer. (Staff notation).</source>
             <comment>mtn-dulcimer-bass description</comment>
             <extracomment>description for Mtn. Dulcimer - Bass; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Väldigt stort bergs- eller appalachiskt hackbräde, en oktav lägre än ett vanligt hackbräde. (Notrader.)</translation>
+            <translation>Väldigt stort bergs- eller appalachiskt hackbräde, en oktav lägre än ett vanligt hackbräde. (Noter.)</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6066" />
@@ -18712,7 +18712,7 @@
             <source>6-course lute (staff notation).</source>
             <comment>lute description</comment>
             <extracomment>description for Lute; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Luta med sex körer (notrad).</translation>
+            <translation>Luta med sex körer (noter).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6082" />
@@ -19608,7 +19608,7 @@
             <source>Spanish folk instrument similar to the mandolin. (Staff notation).</source>
             <comment>bandurria description</comment>
             <extracomment>description for Bandurria; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Spanskt folkinstrument som liknar mandolinen. (Notrader.)</translation>
+            <translation>Spanskt folkinstrument som liknar mandolinen. (Noter.)</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6404" />
@@ -19657,7 +19657,7 @@
             <source>Spanish lute similar to the bandurria. (Staff notation).</source>
             <comment>laud description</comment>
             <extracomment>description for Laúd; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Spansk luta som liknar bandurria. (Notrader.)</translation>
+            <translation>Spansk luta som liknar bandurria. (Noter.)</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6420" />
@@ -20426,7 +20426,7 @@
             <source>Bass viola da gamba (staff notation). Third lowest member of the viol family.</source>
             <comment>viola-da-gamba description</comment>
             <extracomment>description for Bass Viol; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Basgamba (notradsnotation). Tredje lägst stämda medlemmen i gambafamiljen.</translation>
+            <translation>Basgamba (noter). Tredje lägst stämda medlemmen i gambafamiljen.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6674" />
@@ -21575,17 +21575,17 @@
         <message>
             <location filename="../instruments/instrumentsxml.h" line="32" />
             <source>SATB Closed Score</source>
-            <translation>SATB particell</translation>
+            <translation>SATB-partitur</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="33" />
             <source>SATB Closed Score + Organ</source>
-            <translation>SATB particell + orgel</translation>
+            <translation>SATB-partitur + orgel</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="34" />
             <source>SATB Closed Score + Piano</source>
-            <translation>SATB particell + piano</translation>
+            <translation>SATB-partitur + piano</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="35" />

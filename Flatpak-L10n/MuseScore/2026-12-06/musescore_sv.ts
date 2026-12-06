@@ -705,7 +705,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="913" />
             <source>Don’t reflect transposition in linked tablature staves</source>
-            <translation>Återspegla inte transponering i länkade tablatursystem</translation>
+            <translation>Återspegla inte transponering i länkade tabulaturnotrader</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="950" />
@@ -1086,7 +1086,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="72" />
             <source>Measure numbers</source>
-            <translation>Taktsiffror</translation>
+            <translation>Taktnummer</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="77" />
@@ -1232,7 +1232,7 @@
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="202" />
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="9902" />
             <source>Staff text</source>
-            <translation>Radtext</translation>
+            <translation>Notradstext</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="207" />
@@ -1779,7 +1779,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1123" />
             <source>Enable vertical justification of staves</source>
-            <translation>Aktivera vertikal justering för notrad</translation>
+            <translation>Aktivera vertikal justering för notrader</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1150" />
@@ -1878,7 +1878,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1607" />
             <source>Disable vertical justification of staves</source>
-            <translation>Avaktivera vertikal justering för notrader</translation>
+            <translation>Avaktivera vertikal justering för notraderer</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1707" />
@@ -1993,7 +1993,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2293" />
             <source>Reset 'Key signature left margin' value</source>
-            <translation>Återställ 'Tonarters vänstermarginal'</translation>
+            <translation>Återställ 'Tonartsförteckningens vänstermarginal'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2319" />
@@ -2123,7 +2123,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2800" />
             <source>Clef/key signature to first note:</source>
-            <translation>Klav/förtecken till första not:</translation>
+            <translation>Klav/tonartsförtecken till första not:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="2836" />
@@ -3152,7 +3152,7 @@ space unit</extracomment>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="7326" />
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="7329" />
             <source>Override score font</source>
-            <translation>Åsidosätt ordinarie teckensnitt</translation>
+            <translation>Åsidosätt partiturets teckensnitt</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="7338" />
@@ -3710,7 +3710,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="11925" />
             <source>Select the elements you would like displayed in common and simple tablature staves</source>
-            <translation>Markera elementen som du vill visa i vanliga och förenklade tablatursystem</translation>
+            <translation>Markera elementen som du vill visa i vanliga och förenklade tabulaturnotrader</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="12014" />
@@ -4271,7 +4271,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/measureproperties.ui" line="412" />
             <source>Measure number mode:</source>
-            <translation>Läge för taktsiffror:</translation>
+            <translation>Läge för taktnummer:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/measureproperties.ui" line="423" />
@@ -5611,7 +5611,7 @@ som följs av streck</translation>
             <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="213" />
             <location filename="../../src/web/appshell/internal/applicationuiactions.cpp" line="148" />
             <source>Score comparison tool</source>
-            <translation>Verktyg för notbladsjämförelse</translation>
+            <translation>Verktyg för partitursjämförelse</translation>
         </message>
         <message>
             <location filename="../../src/appshell/internal/applicationuiactions.cpp" line="221" />
@@ -6023,7 +6023,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="131" />
             <source>Select next element in score</source>
-            <translation>Markera nästa element i noterna</translation>
+            <translation>Markera nästa element i partituret</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="136" />
@@ -6033,7 +6033,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="137" />
             <source>Select previous element in score</source>
-            <translation>Markera föregående element i noterna</translation>
+            <translation>Markera föregående element i partituret</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="142" />
@@ -6123,7 +6123,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="191" />
             <source>Go to first element in score</source>
-            <translation>Gå till första elementet i noterna</translation>
+            <translation>Gå till första elementet i partituret</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="196" />
@@ -6133,7 +6133,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="197" />
             <source>Go to last element in score</source>
-            <translation>Gå till sista elementet i noterna</translation>
+            <translation>Gå till sista elementet i partituret</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="202" />
@@ -6725,12 +6725,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="577" />
             <source>Staff text properties…</source>
-            <translation>Egenskaper för radtext…</translation>
+            <translation>Egenskaper för notradstext…</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="578" />
             <source>Staff text properties</source>
-            <translation>Egenskaper för notsystemtext</translation>
+            <translation>Egenskaper för notradstext</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="583" />
@@ -6899,12 +6899,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="713" />
             <source>Insert measures at start of score</source>
-            <translation>Infoga takter i början av stycket</translation>
+            <translation>Infoga takter i början av partituret</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="719" />
             <source>Insert one measure at end of score</source>
-            <translation>Infoga en takt i slutet av stycket</translation>
+            <translation>Infoga en takt i slutet av partituret</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="700" />
@@ -6934,7 +6934,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="725" />
             <source>Insert measures at end of score</source>
-            <translation>Infoga takter i slutet av stycket</translation>
+            <translation>Infoga takter i slutet av partituret</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="730" />
@@ -6984,7 +6984,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="759" />
             <source>Insert horizontal frame at end of score</source>
-            <translation>Infoga horisontell ram i slutet av stycket</translation>
+            <translation>Infoga horisontell ram i slutet av partituret</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="765" />
@@ -6994,7 +6994,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="766" />
             <source>Insert vertical frame at end of score</source>
-            <translation>Infoga vertikal ram i slutet av stycket</translation>
+            <translation>Infoga vertikal ram i slutet av partituret</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="772" />
@@ -7004,7 +7004,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="773" />
             <source>Insert text frame at end of score</source>
-            <translation>Infoga textram i slutet av stycket</translation>
+            <translation>Infoga textram i slutet av partituret</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="779" />
@@ -7014,7 +7014,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="780" />
             <source>Insert fretboard diagram legend at end of score</source>
-            <translation>Infoga lista med greppbrädediagram i slutet av stycket</translation>
+            <translation>Infoga lista med greppbrädediagram i slutet av partituret</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="786" />
@@ -7415,7 +7415,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1274" />
             <source>Add hairpin: crescendo</source>
-            <translation>Infoga dynamik: crescendo</translation>
+            <translation>Infoga crescendopil</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1279" />
@@ -7425,7 +7425,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1280" />
             <source>Add hairpin: diminuendo</source>
-            <translation>Infoga dynamik: diminuendo</translation>
+            <translation>Infoga diminuendopil</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1285" />
@@ -7525,7 +7525,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1345" />
             <source>Add text: staff text</source>
-            <translation>Infoga text: radtext</translation>
+            <translation>Infoga text: notradstext</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1350" />
@@ -7877,13 +7877,13 @@ som följs av streck</translation>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1586" />
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1587" />
             <source>Select to beginning of score</source>
-            <translation>Markera till notbladets början</translation>
+            <translation>Markera till partiturets början</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1592" />
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1593" />
             <source>Select to end of score</source>
-            <translation>Markera till notbladets slut</translation>
+            <translation>Markera till partiturets slut</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1598" />
@@ -8569,7 +8569,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2070" />
             <source>Toggle empty staves</source>
-            <translation>Tomma system på/av</translation>
+            <translation>Tomma notrader på/av</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2071" />
@@ -9530,7 +9530,7 @@ som följs av streck</translation>
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="148" />
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="149" />
             <source>Play chord symbols</source>
-            <translation>Spela ackordbeteckningar</translation>
+            <translation>Spela ackordsymboler</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="156" />
@@ -9545,12 +9545,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="164" />
             <source>Pan score automatically</source>
-            <translation>Panorera noterna automatiskt</translation>
+            <translation>Panorera partituret automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="165" />
             <source>Pan score automatically during playback</source>
-            <translation>Flytta noterna automatiskt vid uppspelning</translation>
+            <translation>Panorera partituret automatiskt vid uppspelning</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="172" />
@@ -9578,7 +9578,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="208" />
             <source>Clear online sounds cache for this score</source>
-            <translation>Rensa online-ljudcache för stycket</translation>
+            <translation>Rensa online-ljudcache för partituret</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/playbacktoolbarmodel.cpp" line="117" />
@@ -9979,7 +9979,7 @@ This action will not delete any of your scores.</source>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/maintoolbarmodel.cpp" line="106" />
             <source>Score</source>
-            <translation>Noter</translation>
+            <translation>Partitur</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/maintoolbarmodel.cpp" line="107" />
@@ -10737,7 +10737,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/engraving/accessibility/accessibleroot.cpp" line="109" />
             <source>Score</source>
-            <translation>Dokument</translation>
+            <translation>Partitur</translation>
         </message>
         <message>
             <location filename="../../src/engraving/accessibility/accessibleroot.cpp" line="145" />
@@ -12138,16 +12138,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="284" />
             <source>measure repeat(s)</source>
             <translation>
-                <numerusform>taktupprepning</numerusform>
-                <numerusform>taktupprepningar</numerusform>
+                <numerusform>taktrepris</numerusform>
+                <numerusform>taktrepriser</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="285" />
             <source>Measure repeat(s)</source>
             <translation>
-                <numerusform>Taktupprepning</numerusform>
-                <numerusform>Taktupprepningar</numerusform>
+                <numerusform>Taktrepris</numerusform>
+                <numerusform>Taktrepriser</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12442,16 +12442,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="341" />
             <source>staff text(s)</source>
             <translation>
-                <numerusform>systemtext</numerusform>
-                <numerusform>systemtext</numerusform>
+                <numerusform>notradstext</numerusform>
+                <numerusform>notradstexter</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="342" />
             <source>Staff text(s)</source>
             <translation>
-                <numerusform>Systemtext</numerusform>
-                <numerusform>Systemtext</numerusform>
+                <numerusform>Notradstext</numerusform>
+                <numerusform>Notradstexter</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12619,16 +12619,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="374" />
             <source>chord symbol(s)</source>
             <translation>
-                <numerusform>ackordtecken</numerusform>
-                <numerusform>ackordtecken</numerusform>
+                <numerusform>ackordsymbol</numerusform>
+                <numerusform>ackordsymboler</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="375" />
             <source>Chord symbol(s)</source>
             <translation>
-                <numerusform>Ackordtecken</numerusform>
-                <numerusform>Ackordtecken</numerusform>
+                <numerusform>Ackordsymbol</numerusform>
+                <numerusform>Ackordsymboler</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12715,16 +12715,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="392" />
             <source>hairpin segment(s)</source>
             <translation>
-                <numerusform>dynamiksegment</numerusform>
-                <numerusform>dynamiksegment</numerusform>
+                <numerusform>segment av crescendo-/diminuendopil</numerusform>
+                <numerusform>segment av crescendo-/diminuendopilar</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="393" />
             <source>Hairpin segment(s)</source>
             <translation>
-                <numerusform>Dynamiksegment</numerusform>
-                <numerusform>Dynamiksegment</numerusform>
+                <numerusform>Segment av crescendo-/diminuendopil</numerusform>
+                <numerusform>Segment av crescendo-/diminuendopilar</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -13259,16 +13259,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="494" />
             <source>hairpin(s)</source>
             <translation>
-                <numerusform>crescendo/diminuendo</numerusform>
-                <numerusform>crescendon/diminuendon</numerusform>
+                <numerusform>crescendo-/diminuendopil</numerusform>
+                <numerusform>crescendo-/diminuendopilar</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="495" />
             <source>Hairpin(s)</source>
             <translation>
-                <numerusform>Crescendo/Diminuendo</numerusform>
-                <numerusform>Crescendon/Diminuendon</numerusform>
+                <numerusform>Crescendo-/diminuendopil</numerusform>
+                <numerusform>Crescendo-/diminuendopilar</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -14054,7 +14054,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1716" />
             <source>Measure number</source>
-            <translation>Taktsiffror</translation>
+            <translation>Taktnummer</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1718" />
@@ -14124,7 +14124,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1733" />
             <source>Hairpin</source>
-            <translation>Crescendo/diminuendo</translation>
+            <translation>Crescendo-/diminuendopil</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1734" />
@@ -14808,7 +14808,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/soundflagsettingsmodel.cpp" line="374" />
             <source>Staff text</source>
-            <translation>Radtext</translation>
+            <translation>Notradstext</translation>
         </message>
     </context>
     <context>
@@ -17663,22 +17663,22 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="191" />
             <source>hairpin with circled tip</source>
-            <translation>dynamik med inringad udd</translation>
+            <translation>crescendo-/diminuendopil med inringad spets</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="193" />
             <source>hairpin type</source>
-            <translation>dynamiktyp</translation>
+            <translation>typ av crescendo-/diminuendopil</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="194" />
             <source>hairpin height</source>
-            <translation>dynamikhöjd</translation>
+            <translation>höjd på crescendo-/diminuendopil</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="195" />
             <source>hairpin cont height</source>
-            <translation>dynamikfortsättnings höjd</translation>
+            <translation>fortsättningshöjd för crescendo-/diminuendopil</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="196" />
@@ -17936,7 +17936,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="252" />
             <source>vertical position of measure repeat number</source>
-            <translation>vertikal position för taktupprepningssiffra</translation>
+            <translation>vertikal position för taktreprissiffra</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="253" />
@@ -18946,7 +18946,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="502" />
             <source>show measure numbers</source>
-            <translation>visa taktsiffror</translation>
+            <translation>visa taktnummer</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="503" />
@@ -24017,7 +24017,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/importexport/mnx/internal/export/mnxexporter.cpp" line="103" />
             <source>MNX export skipped because the score contains no exportable parts. (Tablature is not supported yet).</source>
-            <translation>MNX-export hoppades över eftersom stycket saknar exporterbara stämmor. (Tabulatur stöds ännu inte.)</translation>
+            <translation>MNX-exporten hoppades över eftersom partituret saknar exporterbara stämmor. (Tabulatur stöds inte ännu.)</translation>
         </message>
         <message>
             <location filename="../../src/importexport/mnx/internal/notationmnxreader.cpp" line="62" />
@@ -24311,7 +24311,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/emptystaves/EmptyStavesVisibilityInspectorView.qml" line="68" />
             <source>Hide empty staves</source>
-            <translation>Dölj tomma system</translation>
+            <translation>Dölj tomma notrader</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/emptystaves/EmptyStavesVisibilityInspectorView.qml" line="87" />
@@ -25159,7 +25159,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/internal/FretFrameChordsTab.qml" line="114" />
             <source>Add chord symbols to your score and they’ll automatically appear in the legend.</source>
-            <translation>Lägg till ackordsymboler i dina noter så kommer de automatiskt att visas i listan.</translation>
+            <translation>Lägg till ackordsymboler i partituret så visas de automatiskt i listan.</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/internal/FretFrameGapsSection.qml" line="53" />
@@ -26087,7 +26087,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/sectionbreaks/SectionBreakSettings.qml" line="75" />
             <source>Reset measure numbers for new section</source>
-            <translation>Nollställ taktsiffror för nytt avsnitt</translation>
+            <translation>Nollställ taktnummer för nytt avsnitt</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/sectionbreaks/SectionBreakSettings.qml" line="85" />
@@ -26536,7 +26536,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/text/TextSettings.qml" line="234" />
             <source>Staff text properties</source>
-            <translation>Egenskaper för radtext</translation>
+            <translation>Egenskaper för notradstext</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/text/textstylepopup/FrameSubPopup.qml" line="47" />
@@ -27520,7 +27520,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/SystemObjectsLayerSettingsPopup.qml" line="60" />
             <source>Display at this position on the score</source>
-            <translation>Visa på denna position i noterna</translation>
+            <translation>Visa på den här positionen i partituret</translation>
         </message>
         <message>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/LayoutPanel.qml" line="135" />
@@ -27629,7 +27629,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="132" />
             <source>Hide empty staves</source>
-            <translation>Dölj tomma system</translation>
+            <translation>Dölj tomma notrader</translation>
         </message>
         <message>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="144" />
@@ -27688,7 +27688,7 @@ upptakt</translation>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="200" />
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="224" />
             <source>Hide empty staves</source>
-            <translation>Dölj tomma system</translation>
+            <translation>Dölj tomma notrader</translation>
         </message>
         <message>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="212" />
@@ -28868,7 +28868,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/RepeatPage.qml" line="83" />
             <source>Number consecutive measure repeats</source>
-            <translation>Numrera på varandra följande respristakter</translation>
+            <translation>Numrera sammanhängande taktrepriser</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/RepeatPage.qml" line="103" />
@@ -29223,7 +29223,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notation/internal/mscoreerrorscontroller.cpp" line="159" />
             <source>This score already has part scores. Changing local time signatures while part scores are present is not yet supported.</source>
-            <translation>Det här stycket har redan stämmor. Att ändra lokala taktarter efter att stämmor skapats stöds ännu inte.</translation>
+            <translation>Det här partituret har redan stämutdrag. Det går inte att ändra lokala taktarter medan stämutdrag finns.</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/mscoreerrorscontroller.cpp" line="163" />
@@ -29948,7 +29948,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/widgets/editstringdata.cpp" line="224" />
             <source>&lt;b&gt;Always open&lt;/b&gt;&lt;br&gt;On tablature staves, fret positions other than ‘0’ cannot be entered on strings marked ‘always open’. Useful for instruments with strings that are not on the fretboard, such as the theorbo.</source>
-            <translation>&lt;b&gt;Alltid öppen&lt;/b&gt;&lt;br&gt;På tablatursystem kan inga andra bandpositioner än ‘0’ matas in på strängar märkta som ‘alltid öppen’. Användbart för instrument med strängar som inte sitter på greppbrädan, som teorb.</translation>
+            <translation>&lt;b&gt;Alltid öppen&lt;/b&gt;&lt;br&gt;På tabulaturnotrader kan inga andra bandpositioner än ‘0’ matas in på strängar märkta som ‘alltid öppen’. Användbart för instrument med strängar som inte sitter på greppbrädan, som teorb.</translation>
         </message>
     </context>
     <context>
@@ -31050,12 +31050,12 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="53" />
             <source>Measure numbers</source>
-            <translation>Taktsiffror</translation>
+            <translation>Taktnummer</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="65" />
             <source>Show measure numbers</source>
-            <translation>Visa taktsiffror</translation>
+            <translation>Visa taktnummer</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="72" />
@@ -31167,12 +31167,12 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="320" />
             <source>Measure number range at multimeasure rests</source>
-            <translation>Intervall för taktsiffror vid flertaktspauser</translation>
+            <translation>Intervall för taktnummer vid flertaktspauser</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="328" />
             <source>Show measure number ranges</source>
-            <translation>Visa taktnummeromfattning</translation>
+            <translation>Visa taktnummer</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="374" />
@@ -31457,7 +31457,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/widgets/stafftextpropertiesdialog.cpp" line="58" />
             <source>Staff text properties</source>
-            <translation>Egenskaper för radtext</translation>
+            <translation>Egenskaper för notradstext</translation>
         </message>
     </context>
     <context>
@@ -31470,7 +31470,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/elementpopups/StaffVisibilityPopup.qml" line="85" />
             <source>Hide empty staves</source>
-            <translation>Dölj tomma system</translation>
+            <translation>Dölj tomma notrader</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/elementpopups/StaffVisibilityPopup.qml" line="93" />
@@ -32203,7 +32203,7 @@ misslyckades.</translation>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1274" />
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1519" />
             <source>Staff text line</source>
-            <translation>Textlinje för notrad</translation>
+            <translation>notradstextlinje</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1280" />
@@ -32416,7 +32416,7 @@ misslyckades.</translation>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1513" />
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1514" />
             <source>Staff text</source>
-            <translation>Radtext</translation>
+            <translation>Notradstext</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1522" />
@@ -32521,7 +32521,7 @@ misslyckades.</translation>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1585" />
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1586" />
             <source>Measure number</source>
-            <translation>Taktsiffror</translation>
+            <translation>Taktnummer</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1589" />
@@ -34724,7 +34724,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/mixerchannelitem.cpp" line="687" />
             <source>Sound flags on this instrument may be reset, but staff text will remain. This action can’t be undone.</source>
-            <translation>Ljudflaggor för det här instrumentet kan återställas, men radtexten kommer att finnas kvar. Åtgärden kan inte ångras.</translation>
+            <translation>Ljudflaggor för det här instrumentet kan återställas, men notradstexten kommer att finnas kvar. Åtgärden kan inte ångras.</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/mixerpanelcontextmenumodel.cpp" line="44" />
@@ -34789,7 +34789,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/soundflagsettingsmodel.cpp" line="309" />
             <source>Apply selection to all staves</source>
-            <translation>Använd urval på alla stämmor</translation>
+            <translation>Använd urval på alla notrader</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/soundflagsettingsmodel.cpp" line="393" />
@@ -34809,7 +34809,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/soundprofilesmodel.cpp" line="165" />
             <source>Sound flags may be reset, but staff text will remain. This action can’t be undone.</source>
-            <translation>Ljudflaggor kan återställas, men radtexten kommer att finnas kvar. Åtgärden kan inte ångras.</translation>
+            <translation>Ljudflaggor kan återställas, men notradstexten kommer att finnas kvar. Åtgärden kan inte ångras.</translation>
         </message>
     </context>
     <context>
@@ -35897,7 +35897,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ScoresPage/RecentScoresView.qml" line="108" />
             <source>Recent scores list</source>
-            <translation>Lista med senaste stycken</translation>
+            <translation>Lista över senaste partitur</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/NewScoreDialog.qml" line="34" />
@@ -36016,7 +36016,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="380" />
             <source>Score manager (online)</source>
-            <translation>Nothanterare (online)</translation>
+            <translation>Partiturhanterare (online)</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="400" />
@@ -36491,12 +36491,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="506" />
             <source>This score does not belong to this account. To access this score, make sure you are logged in to the desktop app with the account to which this score belongs.</source>
-            <translation>Stycket tillhör inte detta konto. För att komma åt det, kontrollera att du är inloggad i programmet med kontot som stycket tillhör.</translation>
+            <translation>Partituret tillhör inte det här kontot. Kontrollera att du är inloggad i datorprogrammet med rätt konto för att komma åt det.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="510" />
             <source>The score could not be found, or cannot be accessed by your account.</source>
-            <translation>Stycket kunde inte hittas, eller kan inte kommas åt av ditt konto.</translation>
+            <translation>Partituret kunde inte hittas eller är inte tillgängligt för ditt konto.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="523" />
@@ -38402,7 +38402,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="99" />
             <source>Save score</source>
-            <translation>Spara noterna</translation>
+            <translation>Spara partituret</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="104" />
@@ -38426,12 +38426,12 @@ misslyckades: %2</translation>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="241" />
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1056" />
             <source>Log in to MuseScore.com to save this score to the cloud.</source>
-            <translation>Logga in på MuseScore.com för att spara stycket till molnet.</translation>
+            <translation>Logga in på MuseScore.com för att spara partituret i molnet.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="242" />
             <source>Log in to MuseScore.com to publish this score.</source>
-            <translation>Logga in på MuseScore.com för att publicera stycket.</translation>
+            <translation>Logga in på MuseScore.com för att publicera partituret.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="363" />
@@ -38543,7 +38543,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="488" />
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="581" />
             <source>Log in or create a free account on MuseScore.com to open this score.</source>
-            <translation>Logga in eller skapa ett gratis konto på MuseScore.com för att öppna stycket.</translation>
+            <translation>Logga in eller skapa ett kostnadsfritt konto på MuseScore.com för att öppna partituret.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1423" />
@@ -38553,7 +38553,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1426" />
             <source>All saved changes will now update to the cloud. You can manage this file in the score manager on MuseScore.com.</source>
-            <translation>Alla sparade ändringar kommer nu att uppdateras på molnet. Du kan hantera filen i nothanteraren på MuseScore.com.</translation>
+            <translation>Alla sparade ändringar synkroniseras nu med molnet. Du kan hantera filen i partiturhanteraren på MuseScore.com.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1502" />
@@ -39415,7 +39415,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/emptystaves/emptystavesvisiblitysettingsmodel.cpp" line="85" />
             <source>Hide empty staves</source>
-            <translation>Dölj tomma system</translation>
+            <translation>Dölj tomma notrader</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/emptystaves/emptystavesvisiblitysettingsmodel.cpp" line="108" />
@@ -40350,7 +40350,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="483" />
             <source>Toggle empty staves</source>
-            <translation>Tomma stämmor på/av</translation>
+            <translation>Tomma notrader på/av</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="486" />
@@ -40375,7 +40375,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/elementpopups/dynamicpopupmodel.cpp" line="196" />
             <source>Remove hairpin</source>
-            <translation>Ta bort pil</translation>
+            <translation>Ta bort crescendo-/diminuendopil</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/elementpopups/harppedalpopupmodel.cpp" line="179" />
@@ -40415,7 +40415,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notationscene/widgets/stafftextpropertiesdialog.cpp" line="150" />
             <source>Edit staff text properties</source>
-            <translation>Redigera radtextegenskaper</translation>
+            <translation>Redigera notradstextegenskaper</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/timesignaturepropertiesdialog.cpp" line="217" />
