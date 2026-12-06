@@ -1583,3 +1583,11 @@
 - Added translations for FlowContainer/CenterContainer descriptions and keyboard/controller focus navigation.
 - QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and editor terminology for manual review.
 - Weblate: 25,661 / 29,722 translated (86.3%), 0 fuzzy, 1,773 failing checks (up by 1).
+
+## Batch 245
+
+- Downloaded the full current Documentation PO, reviewed 24 consecutive empty strings about Godot GUI themes, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 25,685 translated, 4,037 empty, 0 fuzzy of 29,722; 24 changed entries and no mismatches. Documentation is 86.4%.
+- The Weblate API reported 1,776 failing checks, up from 1,773 before this batch. The three newly counted failures require investigation; no further batch should be uploaded until those checks are identified and resolved.
+- Preserved Godot class names, reStructuredText targets, code identifiers, emphasis, and editor menu path. Used `resurs` for the Theme resource; retained `StyleBox` as the Godot class name.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, and the Swedish triple-letter scan passed. Hunspell flags were reviewed as Godot names or valid compounds.
