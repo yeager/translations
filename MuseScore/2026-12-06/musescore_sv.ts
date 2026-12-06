@@ -6300,7 +6300,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="306" />
          <source>Up octave</source>
-         <translation>Upp oktav</translation>
+         <translation>Upp en oktav</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="307" />
@@ -7247,7 +7247,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="961" />
          <source>Octave &amp;above</source>
-         <translation>&amp;Oktav över</translation>
+         <translation>&amp;Oktav ovanför</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="962" />
@@ -7257,7 +7257,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="967" />
          <source>Ninth abov&amp;e</source>
-         <translation>Non&amp;a över</translation>
+         <translation>Nona ovan&amp;för</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="968" />
@@ -7277,7 +7277,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="979" />
          <source>&amp;Second below</source>
-         <translation>&amp;Sekund under</translation>
+         <translation>&amp;Sekund nedanför</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="980" />
@@ -7287,7 +7287,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="985" />
          <source>&amp;Third below</source>
-         <translation>&amp;Ters under</translation>
+         <translation>&amp;Ters nedanför</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="986" />
@@ -7307,7 +7307,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="997" />
          <source>&amp;Fifth below</source>
-         <translation>K&amp;vint under</translation>
+         <translation>K&amp;vint nedanför</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="998" />
@@ -7337,7 +7337,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1015" />
          <source>Octave &amp;below</source>
-         <translation>O&amp;ktav under</translation>
+         <translation>O&amp;ktav nedanför</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1016" />
@@ -7347,7 +7347,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1021" />
          <source>Ninth belo&amp;w</source>
-         <translation>Nona un&amp;der</translation>
+         <translation>Nona nedan&amp;för</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1022" />
@@ -25006,7 +25006,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="115" />
          <source>Do not stack modifiers</source>
-         <translation>Stapla inte modifierare</translation>
+         <translation>Stapla inte tillägg</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/chordsymbols/ChordSymbolSettings.qml" line="136" />
@@ -26025,7 +26025,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="163" />
          <source>Seventh</source>
-         <translation>Septima</translation>
+         <translation>Septim</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="164" />
