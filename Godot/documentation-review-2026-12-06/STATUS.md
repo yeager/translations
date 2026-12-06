@@ -1132,3 +1132,9 @@
 - Downloaded the full current Godot Documentation PO and reviewed 24 strings covering logarithms, square roots, inverse square roots and absolute values. Preserved shader identifiers and documented numeric domains.
 - Uploaded the complete catalog and verified the entire populated catalog against a full readback: 24,180/29,722 translated (81.4%), 0 fuzzy. All 24 entries were accepted and the full readback matched the submitted file. Weblate reports 1,656 failing checks overall; no new flagged unit in this batch was identified by its API search (which exposes only boolean flags).
 - Exact-match suggestions were checked in the translation memory; none matched. Delta-only terminology, capitalization and general `l10n-lint` checks passed; each string was checked individually with `svlang` (10/10, no flags); Hunspell flags were reviewed as identifiers and technical terms. Swedish prose triple-letter scan and full-catalog `msgfmt --check` passed.
+
+## Batch 175
+
+- Downloaded the full current Godot Documentation PO and reviewed 24 strings covering sign, floor, round, roundEven, truncation, ceil and fractional functions. Preserved shader identifiers and clarified implementation-dependent rounding.
+- Uploaded the complete catalog and verified the entire populated catalog against a full readback: 24,204/29,722 translated (81.4%), 0 fuzzy. All 24 entries were accepted and the full readback matched the submitted file. Weblate reports 1,659 failing checks overall; no new flagged unit in this batch was identified by its API search (which exposes only boolean flags).
+- Exact-match suggestions were checked in the translation memory; none matched. Delta-only terminology, capitalization and general `l10n-lint` checks passed; each string was checked individually with `svlang` (10/10, no flags); Hunspell flags were reviewed as identifiers and technical terms. Swedish prose triple-letter scan and full-catalog `msgfmt --check` passed.
