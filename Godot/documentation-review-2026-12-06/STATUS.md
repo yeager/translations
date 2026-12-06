@@ -856,3 +856,9 @@
 - Downloaded the full current Documentation PO and reviewed 24 strings covering HDR setup and output behavior. Kept project setting names, Godot API references and platform identifiers intact; translated the explanatory prose and SDR/HDR terminology.
 - Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,100 translated, 6,622 empty, 0 fuzzy of 29,722 (77.7%) and 1,592 failing checks. Queried newly translated targets through the API; none is marked as failing.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 8.6/10 with one sentence-length advisory; Hunspell flags were reviewed as API/settings/markup terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 129
+
+- Downloaded the full current Documentation PO and reviewed 24 strings on HDR output ranges, tonemapping and reference luminance. Preserved Godot API references and technical setting names while translating the prose.
+- Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,124 translated, 6,598 empty, 0 fuzzy of 29,722 (77.8%) and 1,594 failing checks. Queried newly translated targets through the API; none is marked as failing.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/reference/technical terms. Full-catalog `msgfmt --check` passed.
