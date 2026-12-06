@@ -1,5 +1,5 @@
---- GNOME-granskning/genius/master/help/genius.master.help.sv.original.po	2026-12-05 20:54:17.385443845 +0100
-+++ GNOME-granskning/genius/master/help/genius.master.help.sv.reviewed.po	2026-12-06 14:24:13.211293290 +0100
+--- a/genius.master.help.sv.original.po
++++ b/genius.master.help.sv.reviewed.po
 @@ -7,8 +7,8 @@
  msgstr ""
  "Project-Id-Version: genius master\n"
@@ -9064,7 +9064,8 @@
 +"linkend=\"gel-function-"
 +"IsMersennePrimeExponent\">IsMersennePrimeExponent</link>."
  msgstr ""
- "Testa om 2<superscript>p</superscript>-1 är ett Mersenne-primtal med Lucas-"
+-"Testa om 2<superscript>p</superscript>-1 är ett Mersenne-primtal med Lucas-"
++"Testa om 2<superscript>p</superscript>-1 är ett Mersenneprimtal med Lucas-"
  "Lehmer-testet. Se även <link linkend=\"gel-function-"
  "MersennePrimeExponents\">MersennePrimeExponents</link> och <link "
 -"linkend=\"gel-function-IsMersennePrimeExponent\">IsMersennePrimeExponent</"
@@ -9140,7 +9141,12 @@
  
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:5172
-@@ -10479,8 +10576,7 @@
+@@ -10475,12 +10572,11 @@
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:5173
+ msgid "Return all maximal prime power factors of a number."
+-msgstr "Returnera alla maximala potenser av primtalsfaktorer för ett tal."
++msgstr "Returnera alla maximala primtalspotenser som delar ett tal."
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5178
@@ -9150,7 +9156,7 @@
  msgstr ""
  "<anchor id=\"gel-function-MersennePrimeExponents\"/>MersennePrimeExponents"
  
-@@ -10494,8 +10590,8 @@
+@@ -10494,14 +10590,14 @@
  #: C/genius.xml:5181
  msgid ""
  "A vector of known Mersenne prime exponents, that is a list of positive "
@@ -9161,7 +9167,22 @@
  "IsMersennePrimeExponent\">IsMersennePrimeExponent</link> and <link "
  "linkend=\"gel-function-LucasLehmer\">LucasLehmer</link>."
  msgstr ""
-@@ -10519,29 +10615,32 @@
+-"En vektor av kända Mersenne-primtalsexponenter, det vill säga en lista över "
+-"positiva heltal <varname>p</varname> så att 2<superscript>p</superscript>-1 "
+-"är ett primtal. Se även <link linkend=\"gel-function-"
++"En vektor med kända exponenter för Mersenneprimtal, det vill säga positiva "
++"heltal <varname>p</varname> för vilka 2<superscript>p</superscript>-1 är ett"
++" primtal. Se även <link linkend=\"gel-function-"
+ "IsMersennePrimeExponent\">IsMersennePrimeExponent</link> och <link "
+ "linkend=\"gel-function-LucasLehmer\">LucasLehmer</link>."
+ 
+@@ -10514,34 +10610,37 @@
+ #: C/genius.xml:5205
+ #, no-wrap
+ msgid "MillerRabinTest (n,reps)"
+-msgstr "MillerRabinTest (n,reps)"
++msgstr "MillerRabinTest (n,omgångar)"
+ 
  #. (itstool) path: listitem/para
  #: C/genius.xml:5206
  msgid ""
@@ -9174,14 +9195,17 @@
  "<link linkend=\"gel-function-IsPrime\"> <function>IsPrime</function></link> "
  "since that is faster and better on smaller integers."
  msgstr ""
- "Använd Miller-Rabin-primalitetstestet på <varname>n</varname>, "
- "<varname>reps</varname> gånger. Sannolikheten för falska positiva är "
- "<userinput>(1/4)^reps</userinput>. Det är troligen vanligen bättre att "
+-"Använd Miller-Rabin-primalitetstestet på <varname>n</varname>, "
+-"<varname>reps</varname> gånger. Sannolikheten för falska positiva är "
+-"<userinput>(1/4)^reps</userinput>. Det är troligen vanligen bättre att "
 -"använda <link linkend=\"gel-function-IsPrime\"> <function>IsPrime</"
 -"function></link> eftersom det är snabbare och bättre för mindre heltal."
-+"använda <link linkend=\"gel-function-IsPrime\"> "
-+"<function>IsPrime</function></link> eftersom det är snabbare och bättre för "
-+"mindre heltal."
++"Upprepa Miller-Rabin-primalitetstestet <varname>omgångar</varname> gånger "
++"för <varname>n</varname>. Sannolikheten för ett falskt positivt resultat är "
++"<userinput>(1/4)^reps</userinput>. Det är troligen oftast bättre att använda"
++" <link linkend=\"gel-function-IsPrime\"> "
++"<function>IsPrime</function></link>, eftersom den är snabbare och ger bättre"
++" resultat för mindre heltal."
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:5215
@@ -9198,8 +9222,8 @@
 -"Se <ulink url=\"https://en.wikipedia.org/wiki/"
 -"Miller%E2%80%93Rabin_primality_test\">Wikipedia</ulink> eller <ulink "
 +"Se <ulink "
-+"url=\"https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test\">Wikipedia</ulink>"
-+" eller <ulink "
++"url=\"https://en.wikipedia.org/wiki/Miller%E2%80%93Rabin_primality_test\">Wikipedia</ulink>,"
++" <ulink "
  "url=\"http://planetmath.org/MillerRabinPrimeTest\">Planetmath</ulink> eller "
  "<ulink url=\"http://mathworld.wolfram.com/Rabin-"
  "MillerStrongPseudoprimeTest.html\">Mathworld</ulink> för mer information."
@@ -9209,8 +9233,8 @@
  "Använd Miller-Rabin-primalitetstestet på <varname>n</varname> med "
 -"tillräckliga baser för att, givet den allmänna Riemann-hypotesen, resultatet "
 -"ska vara deterministiskt."
-+"tillräckliga baser för att, givet den allmänna Riemann-hypotesen, resultatet"
-+" ska vara deterministiskt."
++"tillräckligt många baser för att resultatet ska bli deterministiskt, "
++"förutsatt att den generaliserade Riemann-hypotesen är sann."
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:5233

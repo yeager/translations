@@ -64,3 +64,8 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `Riemann-hypotesen` — namn på den matematiska hypotesen; bindestrecket följer etablerad svensk skrivning för personnamn.
 - `Jacobi-symbolen` — etablerad matematisk term för Jacobi symbol.
 - `Kronecker-tillägget` — teknisk benämning på Kroneckers utvidgning av Jacobi-symbolen.
+- `Legendre-symbolen` — svensk matematisk benämning på Legendre symbol.
+- `Lucas-Lehmer-testet` — namn på primalitetstestet för Mersenneprimtal.
+- `Miller-Rabin-primalitetstestet` — vedertagen benämning på Miller–Rabin primality test.
+- `omgångar` — svensk benämning på upprepade provomgångar i metavariabeln `reps`; ordformen kan saknas i den installerade Hunspell-ordlistan.
+- `IsMersennePrimeExponent`, `LucasLehmer`, `MersennePrimeExponents`, `MillerRabinTest` — GEL-funktions- och variabelnamn som visas som länktexter och signaturer.
