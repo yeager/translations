@@ -33,3 +33,5 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 
 - `wait` — GEL-funktionsnamn som behåller exakt källstavning.
 - `ChopTolerance`, `ContinuousNumberOfTries` — GEL-parameternamn i signaturer; lämnas oförändrade.
+
+- `ContinuousSFS`, `ContinuousTolerance`, `DerivativeNumberOfTries`, `DerivativeSFS`, `DerivativeTolerance`, `ErrorFunctionTolerance`, `FloatPrecision`, `FullExpressions` — GEL-parameternamn i signaturer; lämnas oförändrade.
