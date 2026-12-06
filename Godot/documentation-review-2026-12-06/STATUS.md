@@ -1541,3 +1541,10 @@
 - Added translations for screen/depth/normal-roughness textures and shader preprocessor/formatting guidance.
 - QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and shader terminology for manual review.
 - Weblate: 25,517 / 29,722 translated (85.8%), 0 fuzzy, 1,759 failing checks (unchanged).
+
+### Batch 239
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all 24 batch translations match).
+- Added translations for shader formatting and a SubViewport-based procedural planet tutorial.
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and editor terminology for manual review.
+- Weblate: 25,541 / 29,722 translated (85.9%), 0 fuzzy, 1,762 failing checks (up by 3, largely source-identical identifiers).
