@@ -336,4 +336,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | import hint | importtips | Special suffix on a 3D object name that changes import behavior. |
 | level of detail (LOD) / LOD level | detaljnivå (LOD) / LOD-nivå | Use `LOD-nivåer` for generated distance-based mesh variants. |
 | shadow mesh | skuggnät | Mesh generated to optimize shadow rendering; follows `mesh` → `nät`. |
+| Skin resource | Skin-resurs | Godot resource used to bind mesh data to a skeleton; preserve the class identifier `Skin`. |
+| Light Baking / Static Lightmaps | Ljusbakning / Statiska ljuskartor | Localized Godot import property and value. |
+| embedded texture handling | hantering av inbäddade texturer | Import option for textures stored inside glTF or FBX scenes. |
+| geometry helper node | geometrihjälpnod | Helper node created by the 3D scene importer. |
 | kerning pair | kerningpar | Pair of glyphs whose spacing is adjusted by a font. |

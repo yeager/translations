@@ -69,3 +69,10 @@
 - Two formatting checks were found on readback and corrected: removed added code markup from the `-vcol` heading and restored emphasis in the Import dock caption. Verified those units and all batch 010 units report no failing checks.
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. `svlang` rated the reviewed text 10/10. Hunspell flags were reviewed as identifiers, code fragments and technical terms. No Swedish letter triplets.
 - Added `root scale`, `import hint`, `LOD level`, and `shadow mesh` to the Godot terminology list.
+
+## Batch 011
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on light baking, skin data, animation import options, and embedded textures for glTF/FBX scenes, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 20,736 translated, 8,986 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Weblate reports 1,563 failing checks, unchanged.
+- Reused exact localized editor terms for `Light Baking`, `Lightmap Texel Size`, `Use Named Skins`, `Trimming`, `Remove Immutable Tracks`, `Path`, and `Allow Geometry Helper Nodes`. `glTF` and `FBX` are preserved as product/file-format identifiers.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. Link targets, inline code, markup, and URLs were checked. `svlang` rated the reviewed text 10/10; Hunspell flags were reviewed as API identifiers and technical terms. No Swedish letter triplets.
