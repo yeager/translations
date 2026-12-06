@@ -7580,7 +7580,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1380" />
             <source>C&amp;hord symbol</source>
-            <translation>Ac&amp;kordtecken</translation>
+            <translation>Ac&amp;kordsymbol</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1381" />
@@ -9291,7 +9291,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2699" />
             <source>Color segment shapes</source>
-            <translation>Färgglägg segmentformer</translation>
+            <translation>Färglägg segmentformer</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2705" />
@@ -11194,7 +11194,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/segment.cpp" line="2527" />
             <source>Annotations:</source>
-            <translation>Antekningar:</translation>
+            <translation>Anteckningar:</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/spanner.cpp" line="1630" />
@@ -11270,7 +11270,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1135" />
             <source>Tab. 6-str. full</source>
-            <translation>Tab. 6-str full</translation>
+            <translation>Tab. 6-str fullständig</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1136" />
@@ -11285,7 +11285,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1138" />
             <source>Tab. 4-str. full</source>
-            <translation>Tab. 4-str full</translation>
+            <translation>Tab. 4-str fullständig</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1139" />
@@ -11300,7 +11300,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1141" />
             <source>Tab. 5-str. full</source>
-            <translation>Tab. 5-str full</translation>
+            <translation>Tab. 5-str fullständig</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1142" />
@@ -11315,7 +11315,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1144" />
             <source>Tab. dulcimer</source>
-            <translation>Tab. dulcimer</translation>
+            <translation>Tab. hackbräde</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1145" />
@@ -12826,16 +12826,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="413" />
             <source>whammy bar segment(s)</source>
             <translation>
-                <numerusform>whammybalksegment</numerusform>
-                <numerusform>whammybalksegment</numerusform>
+                <numerusform>tremolo-linjesegment</numerusform>
+                <numerusform>tremolo-linjesegment</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="414" />
             <source>Whammy bar segment(s)</source>
             <translation>
-                <numerusform>Whammybalksegment</numerusform>
-                <numerusform>Whammybalksegment</numerusform>
+                <numerusform>Tremolo-linjesegment</numerusform>
+                <numerusform>Tremolo-linjesegment</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -13387,16 +13387,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="518" />
             <source>whammy bar(s)</source>
             <translation>
-                <numerusform>whammybalk</numerusform>
-                <numerusform>whammybalkar</numerusform>
+                <numerusform>tremolo-linje</numerusform>
+                <numerusform>tremolo-linjer</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="519" />
             <source>Whammy bar(s)</source>
             <translation>
-                <numerusform>Whammybalk</numerusform>
-                <numerusform>Whammybalkar</numerusform>
+                <numerusform>Tremolo-linje</numerusform>
+                <numerusform>Tremolo-linjer</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -13691,16 +13691,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="581" />
             <source>sticking(s)</source>
             <translation>
-                <numerusform>sticking(s)</numerusform>
-                <numerusform>sticking(s)</numerusform>
+                <numerusform>handsättning</numerusform>
+                <numerusform>handsättningar</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="582" />
             <source>Sticking(s)</source>
             <translation>
-                <numerusform>Sticking(s)</numerusform>
-                <numerusform>Sticking(s)</numerusform>
+                <numerusform>Handsättning</numerusform>
+                <numerusform>Handsättningar</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -14248,7 +14248,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1768" />
             <source>Whammy bar</source>
-            <translation>Whammy-balk</translation>
+            <translation>Tremolo-linje</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1769" />
@@ -17127,7 +17127,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="65" />
             <source>stacking order</source>
-            <translation>staplingsordning</translation>
+            <translation>lagerordning</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="66" />
@@ -17607,7 +17607,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="173" />
             <source>stacking order offset</source>
-            <translation>staplingsordningsförskjutning</translation>
+            <translation>lagerordningsförskjutning</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="174" />
@@ -18965,7 +18965,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="508" />
             <source>cutaway</source>
-            <translation>bortklipp</translation>
+            <translation>Dölj tomma notsystem</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="509" />
@@ -27681,7 +27681,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="182" />
             <source>Hide all measures that do not contain notation (cutaway)</source>
-            <translation>Dölj alla takter som inte innehåller noter (bortklipp)</translation>
+            <translation>Dölj alla takter som saknar notation (dölj tomma notsystem)</translation>
         </message>
         <message>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="200" />
@@ -27880,9 +27880,9 @@ Om problemet kvarstår, följ stegen på felsökningslänken nedanför.</transla
             <source>To load MuseSounds, open MuseHub and check that you’re running the latest version. Update if needed and restart your machine.
 
 If the issue persists, follow the steps at the troubleshooting link below.</source>
-            <translation>För att ladda MuseSounds, öppna MuseHub och kontrollera att du kör den senaste versionen. Uppdatera vid behov och starta om din maskin.
+            <translation>För att läsa in MuseSounds öppnar du MuseHub och kontrollerar att du har den senaste versionen. Uppdatera vid behov och starta om datorn.
 
-Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</translation>
+Om problemet kvarstår följer du stegen via felsökningslänken nedan.</translation>
         </message>
         <message>
             <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="104" />
@@ -30294,7 +30294,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="236" />
             <source>Whammy bar line</source>
-            <translation>Whammy-balklinje</translation>
+            <translation>Tremolo-linje</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="246" />
@@ -31842,7 +31842,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/palette/qml/MuseScore/Palette/PaletteCellPropertiesDialog.qml" line="33" />
             <source>Palette cell properties</source>
-            <translation>Palettcellegenskaper</translation>
+            <translation>Egenskaper för palettceller</translation>
         </message>
         <message>
             <location filename="../../src/palette/qml/MuseScore/Palette/PaletteCellPropertiesDialog.qml" line="68" />
@@ -32683,7 +32683,7 @@ misslyckades.</translation>
             <location filename="../../src/palette/internal/palettecompat.cpp" line="301" />
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1759" />
             <source>Whammy bar</source>
-            <translation>Whammy-balk</translation>
+            <translation>Tremolo-linje</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1864" />
@@ -32916,7 +32916,7 @@ misslyckades: %2</translation>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="102" />
             <source>Basic Latin</source>
             <extracomment>For strings in the "palette/unicodeRanges" context, it may help to refer to https://en.wikipedia.org/wiki/Unicode_block or translated versions of this resource.</extracomment>
-            <translation>Enkel latin</translation>
+            <translation>Grundläggande latinska tecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="103" />
@@ -32926,12 +32926,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="104" />
             <source>Latin Extended-A</source>
-            <translation>Latin utökad-A</translation>
+            <translation>Utökade latinska tecken A</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="105" />
             <source>Latin Extended-B</source>
-            <translation>Latin utökad-B</translation>
+            <translation>Utökade latinska tecken B</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="106" />
@@ -32951,7 +32951,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="109" />
             <source>Greek and Coptic</source>
-            <translation>Grekiska och Koptiska</translation>
+            <translation>Grekiska och koptiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="110" />
@@ -33016,7 +33016,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="122" />
             <source>Arabic Extended-A</source>
-            <translation>Arabiska utökad-A</translation>
+            <translation>Utökade arabiska tecken A</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="123" />
@@ -33116,7 +33116,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="142" />
             <source>Unified Canadian Aboriginal Syllabics</source>
-            <translation>Kanadensisk stavelseskrift</translation>
+            <translation>Kanadensisk urfolksstavelseskrift</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="143" />
@@ -33161,7 +33161,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="151" />
             <source>Unified Canadian Aboriginal Syllabics Extended</source>
-            <translation>Kanadensisk stavelseskrift, utökad</translation>
+            <translation>Utökad kanadensisk urfolksstavelseskrift</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="152" />
@@ -33181,7 +33181,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="155" />
             <source>Khmer Symbols</source>
-            <translation>Khmerskrift</translation>
+            <translation>Khmersymboler</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="156" />
@@ -33221,17 +33221,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="163" />
             <source>Ol Chiki</source>
-            <translation>Oi Chiki</translation>
+            <translation>Ol Chiki</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="164" />
             <source>Cyrillic Extended-C</source>
-            <translation>Kyrillisk utökad-C</translation>
+            <translation>Utökade kyrilliska tecken C</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="165" />
             <source>Georgian Extended</source>
-            <translation>Georgisk utökad</translation>
+            <translation>Utökade georgiska tecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="166" />
@@ -33261,17 +33261,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="171" />
             <source>Latin Extended Additional</source>
-            <translation>Latin utökad, extra</translation>
+            <translation>Ytterligare utökade latinska tecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="172" />
             <source>Greek Extended</source>
-            <translation>Grekiska utökad</translation>
+            <translation>Utökade grekiska tecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="173" />
             <source>General Punctuation</source>
-            <translation>Allmän punktering</translation>
+            <translation>Allmän interpunktion</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="174" />
@@ -33296,7 +33296,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="178" />
             <source>Number Forms</source>
-            <translation>Siffertecken</translation>
+            <translation>Talformer</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="179" />
@@ -33316,7 +33316,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="182" />
             <source>Control Pictures</source>
-            <translation>Styrbilder</translation>
+            <translation>Kontrollbilder</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="183" />
@@ -33356,7 +33356,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="190" />
             <source>Miscellaneous Mathematical Symbols-A</source>
-            <translation>Diverse matematiska symboler-A</translation>
+            <translation>Övriga matematiska symboler A</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="191" />
@@ -33376,12 +33376,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="194" />
             <source>Miscellaneous Mathematical Symbols-B</source>
-            <translation>Diverse matematiska symboler-B</translation>
+            <translation>Övriga matematiska symboler B</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="195" />
             <source>Supplemental Mathematical Operators</source>
-            <translation>Matematiska operatorer, tillägg</translation>
+            <translation>Tillägg till matematiska operatorer</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="196" />
@@ -33396,7 +33396,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="198" />
             <source>Latin Extended-C</source>
-            <translation>Latin utökad-C</translation>
+            <translation>Utökade latinska tecken C</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="199" />
@@ -33421,7 +33421,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="203" />
             <source>Cyrillic Extended-A</source>
-            <translation>Kyrilliska utökad-A</translation>
+            <translation>Utökade kyrilliska tecken A</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="204" />
@@ -33431,7 +33431,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="205" />
             <source>CJK Radicals Supplement</source>
-            <translation>CJK-radikaler, tillägg</translation>
+            <translation>Tillägg till CJK-radikaler</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="206" />
@@ -33446,7 +33446,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="208" />
             <source>CJK Symbols and Punctuation</source>
-            <translation>CJK-symboler och punktering</translation>
+            <translation>CJK-symboler och interpunktion</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="209" />
@@ -33466,7 +33466,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="212" />
             <source>Hangul Compatibility Jamo</source>
-            <translation>Hangul Jamo-kompatibel</translation>
+            <translation>Kompatibilitetsjamo för hangul</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="213" />
@@ -33496,22 +33496,22 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="218" />
             <source>CJK Compatibility</source>
-            <translation>CJK-kompatibel</translation>
+            <translation>CJK-kompatibilitet</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="219" />
             <source>CJK Unified Ideographs Extension A</source>
-            <translation>CJK-gemensamma ideografiska utökningar-A</translation>
+            <translation>Utökning A av förenade CJK-ideografer</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="220" />
             <source>Yijing Hexagram Symbols</source>
-            <translation>Yiying-hexagram</translation>
+            <translation>Yijing-hexagramsymboler</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="221" />
             <source>CJK Unified Ideographs</source>
-            <translation>CJK-gemensamma ideografer</translation>
+            <translation>Förenade CJK-ideografer</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="222" />
@@ -33551,7 +33551,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="229" />
             <source>Latin Extended-D</source>
-            <translation>Latin utökad-D</translation>
+            <translation>Utökade latinska tecken D</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="230" />
@@ -33631,7 +33631,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="245" />
             <source>Latin Extended-E</source>
-            <translation>Latin utökad-E</translation>
+            <translation>Utökade latinska tecken E</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="246" />
@@ -33661,7 +33661,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="251" />
             <source>High Private Use Surrogates</source>
-            <translation>Höga enskilda surrogat</translation>
+            <translation>Höga surrogat för privat bruk</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="252" />
@@ -33731,12 +33731,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="265" />
             <source>Linear B Syllabary</source>
-            <translation>Linear B, stavelser</translation>
+            <translation>Stavelseskrift Linear B</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="266" />
             <source>Linear B Ideograms</source>
-            <translation>Linear B, ideogram</translation>
+            <translation>Linear B-ideogram</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="267" />
@@ -33766,7 +33766,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="272" />
             <source>Carian</source>
-            <translation>Carian</translation>
+            <translation>Kariska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="273" />
@@ -33776,7 +33776,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="274" />
             <source>Old Italic</source>
-            <translation>Fornitaliensk</translation>
+            <translation>Fornitaliska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="275" />
@@ -33866,7 +33866,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="292" />
             <source>Lydian</source>
-            <translation>Lydisk</translation>
+            <translation>Lydiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="293" />
@@ -33876,7 +33876,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="294" />
             <source>Meroitic Cursive</source>
-            <translation>Meroitisk kursiv</translation>
+            <translation>Meroitisk kursivskrift</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="295" />
@@ -33901,7 +33901,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="299" />
             <source>Avestan</source>
-            <translation>Avestan</translation>
+            <translation>Avestiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="300" />
@@ -33921,12 +33921,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="303" />
             <source>Old Turkic</source>
-            <translation>Gammalturkiska</translation>
+            <translation>Fornturkiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="304" />
             <source>Old Hungarian</source>
-            <translation>Gammalungerska</translation>
+            <translation>Fornungerska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="305" />
@@ -33956,7 +33956,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="310" />
             <source>Chorasmian</source>
-            <translation>Chorasmian</translation>
+            <translation>Chorasmiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="311" />
@@ -34041,7 +34041,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="327" />
             <source>Mongolian Supplement</source>
-            <translation>Mongoliskt tillägg</translation>
+            <translation>Mongoliska tillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="328" />
@@ -34086,7 +34086,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="336" />
             <source>Pau Cin Hau</source>
-            <translation>Pai Cin Hau</translation>
+            <translation>Pau Cin Hau</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="337" />
@@ -34131,7 +34131,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="345" />
             <source>Cuneiform Numbers and Punctuation</source>
-            <translation>Kilskriftssiffror och punktering</translation>
+            <translation>Kilskriftssiffror och interpunktion</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="346" />
@@ -34146,7 +34146,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="348" />
             <source>Egyptian Hieroglyph Format Controls</source>
-            <translation>Formatkontroll för Egyptiska hieroglyfer</translation>
+            <translation>Formateringskontroller för egyptiska hieroglyfer</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="349" />
@@ -34156,7 +34156,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="350" />
             <source>Bamum Supplement</source>
-            <translation>Baum, tillägg</translation>
+            <translation>Bamum-tillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="351" />
@@ -34201,7 +34201,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="359" />
             <source>Tangut Supplement</source>
-            <translation>Tangut tillägg</translation>
+            <translation>Tangut-tillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="360" />
@@ -34231,7 +34231,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="365" />
             <source>Shorthand Format Controls</source>
-            <translation>Stenografiska formateringar</translation>
+            <translation>Formateringskontroller för stenografi</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="366" />
@@ -34246,7 +34246,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="368" />
             <source>Ancient Greek Musical Notation</source>
-            <translation>Gammalgrekiska musikaliska tecken</translation>
+            <translation>Antikgrekisk notskrift</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="369" />
@@ -34296,12 +34296,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="378" />
             <source>Indic Siyaq Numbers</source>
-            <translation>Indiska siyaq-nummer</translation>
+            <translation>Indiska siyaq-tal</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="379" />
             <source>Ottoman Siyaq Numbers</source>
-            <translation>Ottomanska siyaq-nummer</translation>
+            <translation>Osmanska siyaq-tal</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="380" />
@@ -34326,12 +34326,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="384" />
             <source>Enclosed Alphanumeric Supplement</source>
-            <translation>Omslutna alfanumeriska tecken, tillägg</translation>
+            <translation>Tillägg till omslutna alfanumeriska tecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="385" />
             <source>Enclosed Ideographic Supplement</source>
-            <translation>Omslutna ideografiska, tillägg</translation>
+            <translation>Tillägg till omslutna ideogram</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="386" />
@@ -34341,7 +34341,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="387" />
             <source>Emoticons (Emoji)</source>
-            <translation>Emotikoner (Emoji)</translation>
+            <translation>Emotikoner (emoji)</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="388" />
@@ -34361,7 +34361,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="391" />
             <source>Geometric Shapes Extended</source>
-            <translation>Geometriska symboler, utökad</translation>
+            <translation>Utökade geometriska former</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="392" />
@@ -34381,27 +34381,27 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="395" />
             <source>Symbols and Pictographs Extended-A</source>
-            <translation>Symboler och piktogram utökad-A</translation>
+            <translation>Utökade symboler och piktogram A</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="396" />
             <source>Symbols for Legacy Computing</source>
-            <translation>Symboler för äldre datorer</translation>
+            <translation>Symboler för äldre datorteknik</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="397" />
             <source>CJK Unified Ideographs Extension B</source>
-            <translation>CJK-gemensamma ideogram utökningar B</translation>
+            <translation>Utökning B av förenade CJK-ideografer</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="398" />
             <source>CJK Unified Ideographs Extension C</source>
-            <translation>CJK-gemensamma ideogram utökningar C</translation>
+            <translation>Utökning C av förenade CJK-ideografer</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="399" />
             <source>CJK Unified Ideographs Extension D</source>
-            <translation>CJK-gemensamma ideogram utökningar D</translation>
+            <translation>Utökning D av förenade CJK-ideografer</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="400" />
@@ -34411,12 +34411,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="401" />
             <source>Tags</source>
-            <translation>Etiketter</translation>
+            <translation>Taggtecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="402" />
             <source>Variation Selectors Supplement</source>
-            <translation>Variantväljarens tillägg</translation>
+            <translation>Tillägg till variantväljare</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="403" />
