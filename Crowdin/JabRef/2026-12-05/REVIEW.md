@@ -60,6 +60,8 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 
 - Batch 60: 9 av 40 kandidater saknade förslag och skickades in; alla verifierades via API. 31 hade redan förslag. `l10n-lint`: 0 fel och 0 varningar. Crowdin QA:s stavningsflaggor granskades; Git/GitHub-formerna är avsiktliga egennamn och tekniktermer.
 
+- Batch 61: 4 av 40 kandidater saknade förslag och skickades in; alla verifierades via API. 36 hade redan förslag. `l10n-lint`: 0 fel och 0 varningar. Crowdin QA:s tre stavningsflaggor gällde etablerade termerna Git-push och Git-commit.
+
 ## Aktuell status
 
 - Crowdin har 6 033 källsträngar. Den aktuella språklistan innehåller **4 232 strängar med svenskt förslag** och **1 801 utan aktuellt förslag**. Listan kan utelämna väntande förslag.
