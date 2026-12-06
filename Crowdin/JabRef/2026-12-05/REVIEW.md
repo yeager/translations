@@ -5,7 +5,7 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 ## Utfört
 
 - Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
-- Skickade tidigare verifierade förslag och ytterligare **1 610 nya förslag** samt **3 rättningsförslag** i manuella och terminologigranskade batchar.
+- Skickade tidigare verifierade förslag och ytterligare **1 723 nya förslag** samt **13 rättningsförslag** i manuella och terminologigranskade batchar.
 - Batch 27: 40 nya strängar och två reviderade förslag. Alla 40 förslag och båda rättningarna verifierade med Crowdin Cloud API.
 - Kontrollerade batch 27 med Crowdin QA, `l10n-lint`, aktuell `hunspell-sv`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. `l10n-lint`: 0 fel och 0 varningar. QA-flaggor bedömdes manuellt; vissa gäller produktnamn, BibTeX-termer och svensk pluralform.
 
@@ -64,11 +64,15 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 
 - Batch 62: 32 av 40 kandidater saknade förslag och skickades in; alla verifierades via API. 8 hade redan förslag. Termbanken ledde till 6 korrigerade förslag om åtkomsttoken och GitHub-arkiv; alla verifierades. `l10n-lint`: 0 fel och 0 varningar. TMX hade inga exakta träffar; närträffar granskades i sammanhang.
 
+- Batch 63: 39 av 40 kandidater saknade förslag och skickades in; alla verifierades via API. 1 hade redan förslag. `l10n-lint`: 0 fel och 0 varningar. TMX gav inga exakta träffar; närträffar granskades mot sammanhanget. QA-flaggor för produktnamn, fackförkortningar och svensk sammansättning granskades manuellt.
+
 ## Aktuell status
 
 - Crowdin har 6 033 källsträngar. Den aktuella språklistan innehåller **4 232 strängar med svenskt förslag** och **1 801 utan aktuellt förslag**. Listan kan utelämna väntande förslag.
 - Batch 27 kontrollerades sträng för sträng före granskningen; inga befintliga förslag fanns då. Efter inskick verifierades den exakta måltexten via API.
 - Granskningen fortsätter. Förslag kan behöva godkännas av projektets korrekturläsare.
+
+Termnotering: **Page settings = Sidinställningar**.
 
 ## Arkiv
 
