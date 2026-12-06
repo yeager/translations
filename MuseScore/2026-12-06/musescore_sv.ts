@@ -32786,7 +32786,7 @@ misslyckades.</translation>
             <location filename="../../src/palette/internal/paletteprovider.cpp" line="907" />
             <location filename="../../src/palette/internal/paletteprovider.cpp" line="910" />
             <source>MuseScore Studio palette</source>
-            <translation>MuseScore Studio palette</translation>
+            <translation>Palett för MuseScore Studio</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/paletteprovider.cpp" line="909" />

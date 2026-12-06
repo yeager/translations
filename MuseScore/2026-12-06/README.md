@@ -12,13 +12,13 @@ Katalogerna gäller MuseScore Studio 4.7.8 (källsnapshot 2026-12-03). Gransknin
 - `hammered dulcimer`: **hackbräde**; mountain/Appalachian dulcimer: **appalachiskt hackbräde**.
 - steel pan: **stålpanna**, plural **stålpannor**; instrumentnamn och varianter har granskats i sammanhang.
 
-Granskningen rättade bland annat felaktiga oljefatsöversättningar av stålpannor, engelska namn på flera varianter av appalachiskt hackbräde och det generiska hackbrädet, en felaktig etikett för valthorn i basklav, ett kvarlämnat engelskt instrumentord, fel i tuplettexter, stavfel, citattecken och kortkommandon. Nya granskningen rättade också fel i panflöjtsbeskrivningen, instrumentbeskrivningar, en importinstruktion, en ljudav/på-inställning och Unicode-områdesnamn. Engelska etiketter för Braille ersattes konsekvent med punktskrift, gagaku-stavningen korrigerades, fler stav- och grammatikfel rättades och formuleringen skiljer nu tydligt mellan sidbrytningar och systembrytningar. Se fullständig ändringslista i `*-transifex-diff-latest.json` och kontrollnoteringar i `review-report.json`.
+Granskningen rättade bland annat felaktiga oljefatsöversättningar av stålpannor, engelska namn på flera varianter av appalachiskt hackbräde och det generiska hackbrädet, en felaktig etikett för valthorn i basklav, ett kvarlämnat engelskt instrumentord, fel i tuplettexter, stavfel, citattecken och kortkommandon. Nya granskningen rättade också fel i panflöjtsbeskrivningen, instrumentbeskrivningar, en importinstruktion, en ljudav/på-inställning och Unicode-områdesnamn. Engelska etiketter för Braille ersattes konsekvent med punktskrift, gagaku-stavningen korrigerades, fler stav- och grammatikfel rättades formuleringen skiljer nu tydligt mellan sidbrytningar och systembrytningar och den generiska palettetiketten översattes. Se fullständig ändringslista i `*-transifex-diff-latest.json` och kontrollnoteringar i `review-report.json`.
 
 ## Validering
 
 - `musescore_sv.ts`: 7 425 meddelanden, 0 tomma/unfinished; Qt `lrelease` kompilerar 7 425 översättningar. l10n-lint: 0 fel, 51 varningar. svlang: 0 anglicismträffar; dess 10 skrivregelträffar gäller avsiktliga dynamiksymboler som `ppp` och `fff`.
 - `instruments_sv.ts`: 3 171 meddelanden, 0 tomma/unfinished; Qt `lrelease` kompilerar 3 171 översättningar. l10n-lint: 0 fel, 265 varningar. svlang: 0 anglicismträffar och 0 skrivregelfel.
-- Totalt har 832 översättningar ändrats jämfört med det sparade Transifex-snapshotet. l10n-lint-varningarna är främst interpunktionsskillnader och tekniska instrument-/notationsetiketter; de är separerade från felräkningen och kan granskas i JSON-rapporterna.
+- Totalt har 833 översättningar ändrats jämfört med det sparade Transifex-snapshotet. l10n-lint-varningarna är främst interpunktionsskillnader och tekniska instrument-/notationsetiketter; de är separerade från felräkningen och kan granskas i JSON-rapporterna.
 
 Se `review-report.json`, `musescore-terminology-audit.json`, `*-lint-latest*.json` och `*-svlang-latest.json` för resultat.
 
