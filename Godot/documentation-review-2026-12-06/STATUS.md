@@ -1971,3 +1971,10 @@
 - Weblate accepted 24 new translations and seven existing-value corrections. Full catalog readback verified all 31 changes: 27,125 translated, 2,597 empty, 0 fuzzy of 29,722 (91.2%).
 - The unchanged-translation checks for `ax_button` and `by_button` were inspected and dismissed as valid literal WebXR input IDs. Failing checks returned to 1,829.
 - Terminology and capitalization `l10n-lint`, `svlang skrivregler`, `msgfmt --check`, Hunspell review, and the no-triple-letter scan passed. API names and identifiers were preserved; no Swedish triple-letter sequence.
+
+## Batch 306
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on WebXR controller input and visionOS XR setup. Preserved literal WebXR identifiers (including `grip_click`, `touchpad_x`, and `thumbstick_y`), code values, `Vector2`, reStructuredText targets, and product capitalization. Matched Godot TM and glossary wording for `styrplatta`, `styrspak`, `handkontroll`, and `XR‑shaders`.
+- Weblate accepted 24 translations. Full-catalog readback contains exactly those 24 changes in 29,722 entries: 27,149 translated, 2,573 empty, 0 fuzzy (91.3%).
+- Inspected and dismissed ten `Oförändrad översättning` checks for exact WebXR input identifiers. The component returned to the prior baseline of 1,827 failing checks.
+- Godot translation memory, project glossary, FOSS terminology and capitalization `l10n-lint`, `svlang skrivregler`, `msgfmt --check`, Hunspell-sv, and the no-triple-letter scan were reviewed. All automated checks passed. Hunspell flags are code/API tokens, RST target fragments, Godot/XR product terms, or technical compounds retained by the TM.
