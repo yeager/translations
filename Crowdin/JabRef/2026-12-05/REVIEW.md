@@ -5,7 +5,7 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 ## Utfört
 
 - Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
-- Skickade tidigare verifierade förslag och ytterligare **2 042 nya förslag** samt **13 rättningsförslag** i manuella och terminologigranskade batchar.
+- Skickade tidigare verifierade förslag och ytterligare **2 048 nya förslag** samt **13 rättningsförslag** i manuella och terminologigranskade batchar.
 - Batch 27: 40 nya strängar och två reviderade förslag. Alla 40 förslag och båda rättningarna verifierade med Crowdin Cloud API.
 - Kontrollerade batch 27 med Crowdin QA, `l10n-lint`, aktuell `hunspell-sv`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. `l10n-lint`: 0 fel och 0 varningar. QA-flaggor bedömdes manuellt; vissa gäller produktnamn, BibTeX-termer och svensk pluralform.
 
@@ -84,11 +84,13 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 
 - Batch 72: den sista strängen i den hämtade inventeringen saknade förslag. “Calculating differences...” → “Beräknar skillnader …” skickades in och verifierades. Crowdin QA, `l10n-lint`, Hunspell och `svlang natural` gav inga anmärkningar (10/10 naturlighet).
 
+- Batch 73: full API-jämförelse mot båda JabRef-filerna hittade sex saknade strängar i fil 363. Alla sex granskades i källkontext, skickades in och verifierades. Crowdin QA hade en granskad stavningsflagga för korrekt svensk sammansättning; `l10n-lint`: 0 fel och 0 varningar; Hunspell inga flaggor; `svlang natural`: alla sex 10/10. Termbanken gav “Citation” → “Citering”, “Character style” → “Teckenformatmall” och “Style file” → “Stilfil”.
+
 ## Aktuell status
 
-- Crowdin har 6 033 källsträngar. Den aktuella språklistan innehåller **4 232 strängar med svenskt förslag** och **1 801 utan aktuellt förslag**. Listan kan utelämna väntande förslag.
+- Ny fullständig Cloud API-avläsning av båda projektfilerna visar **6 033 källsträngar och 6 033 med svenskt förslag**; inga saknade strängar återstår.
 - Batch 27 kontrollerades sträng för sträng före granskningen; inga befintliga förslag fanns då. Efter inskick verifierades den exakta måltexten via API.
-- Alla 1 801 strängar i den hämtade listan har nu förslag inlämnade eller redan befintliga. Förslagen kan behöva godkännas av projektets korrekturläsare.
+- Alla strängar i båda filerna har svenskt förslag enligt den paginerade Cloud API-inventeringen. Projektets korrekturläsare kan fortfarande behöva godkänna väntande förslag.
 
 Termnotering: **Page settings = Sidinställningar**.
 

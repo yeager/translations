@@ -16,9 +16,9 @@ Datum: 2026-12-06 · projekt 143875 · språk `sv-SE`.
 
 ## Aktuell status
 
-- Crowdin har 4 033 källsträngar. Den aktuella språklistan innehåller **3 929 strängar med svenskt förslag** och **104 utan aktuellt förslag i språklistan; samtliga dessa har nu granskade väntande förslag**. Listan kan utelämna väntande förslag.
+- Ny fullständig Cloud API-avläsning visar **4 033 källsträngar och 4 033 med svenskt förslag**; inga saknade strängar återstår.
 - Batch 27 kontrollerades sträng för sträng före granskningen; inga befintliga förslag fanns då. Efter inskick verifierades den exakta måltexten via API.
-- Granskningen fortsätter. Förslag kan behöva godkännas av projektets korrekturläsare.
+- Alla Firefly III-källsträngar har nu svenskt förslag enligt den paginerade Cloud API-inventeringen. Projektets korrekturläsare kan fortfarande behöva godkänna väntande förslag.
 
 ## Arkiv
 
