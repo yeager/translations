@@ -361,3 +361,10 @@
 - Verified exact entry-by-entry changes: 21,533 translated, 8,189 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 72.5%; failing checks remain 1,563.
 - Kept Godot API and node names intact, used `resurs` for NavigationMesh, and followed established navigation mesh terminology. This batch did not include any game-content asset terms; the agreed rule remains `asset` → `tillgång` and Godot `Resource` → `resurs`.
 - `msgfmt --check` passed. `l10n-lint` terminology and default checks were run; its whole-file output contains pre-existing warnings, while capitalization warnings are unrelated to the 20 changed records. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical terms.
+
+## Batch 051
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on NavigationServer synchronization, physics frames, and navigation queries; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,553 translated, 8,169 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 72.5%; failing checks remain 1,563.
+- Preserved API identifiers, inline code, emphasis, RST references and class names; used `fysikbildruta`, `trådpool` and `trådsäker` consistently.
+- `msgfmt --check` and all three delta-only `l10n-lint` checks (terminology, capitalization and default) passed. Swedish prose triple-letter scan passed. `svlang` rated the text 9.2/10 with one false-positive suggestion on `kommunicera`; Hunspell flags were reviewed as API names and technical compounds.
