@@ -2574,9 +2574,8 @@ msgid ""
 "The separator, just evaluates both <varname>a</varname> and "
 "<varname>b</varname>, but returns only the result of <varname>b</varname>."
 msgstr ""
-"Avskiljaren, evaluerar helt enkelt både <varname>a</varname> och "
-"<varname>b</varname>, men returnerar bara resultatet av "
-"<varname>b</varname>."
+"Avskiljaren beräknar både <varname>a</varname> och <varname>b</varname>, men"
+" returnerar bara resultatet av <varname>b</varname>."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1280
@@ -2592,10 +2591,10 @@ msgid ""
 "operator may be translated to <literal>==</literal> if used in a place where"
 " boolean expression is expected)"
 msgstr ""
-"Tilldelningsoperatorn. Denna tilldelar <varname>b</varname> till "
+"Tilldelningsoperatorn. Tilldelar <varname>b</varname> till "
 "<varname>a</varname> (<varname>a</varname> måste vara ett giltigt <link "
-"linkend=\"genius-gel-lvalues\">vvärde</link>) (observera dock att denna "
-"operator kan översättas till <literal>==</literal> om den används där ett "
+"linkend=\"genius-gel-lvalues\">l-värde</link>) (observera dock att den här "
+"operatorn kan tolkas som <literal>==</literal> om den används där ett "
 "booleskt uttryck förväntas)"
 
 #. (itstool) path: varlistentry/term
@@ -2614,9 +2613,8 @@ msgid ""
 msgstr ""
 "Tilldelningsoperatorn. Tilldelar <varname>b</varname> till "
 "<varname>a</varname> (<varname>a</varname> måste vara ett giltigt <link "
-"linkend=\"genius-gel-lvalues\">vvärde</link>) Detta skiljer sig från "
-"<literal>=</literal> eftersom det aldrig översätts till "
-"<literal>==</literal>."
+"linkend=\"genius-gel-lvalues\">l-värde</link>). Till skillnad från "
+"<literal>=</literal> tolkas den aldrig som <literal>==</literal>."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1307
@@ -2630,9 +2628,8 @@ msgid ""
 "be the modulus (distance from the origin). For example: <userinput>|3 * "
 "e^(1i*pi)|</userinput> returns 3."
 msgstr ""
-"Absolutbelopp. Om uttrycket är ett komplext tak kommer resultatet vara "
-"avståndet från origo. Till exempel: <userinput>|3 * e^(1i*pi)|</userinput> "
-"returnerar 3."
+"Absolutbelopp. Om uttrycket är ett komplext tal är resultatet avståndet från"
+" origo. Till exempel: <userinput>|3 * e^(1i*pi)|</userinput> returnerar 3."
 
 #. (itstool) path: listitem/para
 #: C/genius.xml:1316
@@ -2656,7 +2653,7 @@ msgid ""
 "Exponentiation, raises <varname>a</varname> to the <varname>b</varname>th "
 "power."
 msgstr ""
-"Exponentiering, upphöjer <varname>a</varname> till exponenten "
+"Exponentiering. Beräknar <varname>a</varname> upphöjt till "
 "<varname>b</varname>."
 
 #. (itstool) path: varlistentry/term
@@ -2675,14 +2672,12 @@ msgid ""
 "same size as <varname>b</varname> with <varname>a</varname> raised to all "
 "the different powers in <varname>b</varname>."
 msgstr ""
-"Elementvis exponentiering. Upphöj varje element i en matris "
-"<varname>a</varname> till exponenten <varname>b</varname>. Eller om "
-"<varname>b</varname> är en matris med samma storlek som "
-"<varname>a</varname>, gör i så fall operationen elementvis. Om "
-"<varname>a</varname> är ett tal och <varname>b</varname> är en matris så "
-"skapar det en matris av samma storlek som <varname>b</varname> med "
-"<varname>a</varname> upphöjt till alla de olika exponenterna i "
-"<varname>b</varname>."
+"Elementvis exponentiering. Upphöjer varje element i matrisen "
+"<varname>a</varname> till <varname>b</varname>. Om <varname>b</varname> är "
+"en matris av samma storlek som <varname>a</varname> utförs operationen "
+"elementvis. Om <varname>a</varname> är ett tal och <varname>b</varname> en "
+"matris skapas en matris av samma storlek som <varname>b</varname>, där "
+"<varname>a</varname> upphöjs till varje exponent i <varname>b</varname>."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1352
@@ -2697,10 +2692,10 @@ msgid ""
 "matrix and the other a number, then the number is multiplied by the identity"
 " matrix."
 msgstr ""
-"Addition. Adderar två tal, matriser, funktioner eller strängar. Om du lägger"
-" till en sträng kommer resultatet att vara en sträng. Om en är en kvadratisk"
-" matris och den andra ett tal kommer talet att multipliceras med "
-"identitetsmatrisen."
+"Addition. Lägger ihop två tal, matriser, funktioner eller strängar. Om du "
+"adderar en sträng till något annat blir resultatet en sträng. Om den ena "
+"operanden är en kvadratisk matris och den andra ett tal multipliceras talet "
+"med identitetsmatrisen."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1365
@@ -2748,8 +2743,8 @@ msgid ""
 "numbers this is the normal division. When they are matrices, then this is "
 "equivalent to <userinput>a*b^-1</userinput>."
 msgstr ""
-"Division. Då <varname>a</varname> och <varname>b</varname> bara är tal är "
-"detta vanlig division. Då de är matriser är detta ekvivalent med "
+"Division. Om <varname>a</varname> och <varname>b</varname> är tal är det här"
+" vanlig division. Om de är matriser motsvarar divisionen "
 "<userinput>a*b^-1</userinput>."
 
 #. (itstool) path: varlistentry/term
@@ -2763,8 +2758,8 @@ msgid ""
 "Element by element division. Same as <userinput>a/b</userinput> for numbers,"
 " but operates element by element on matrices."
 msgstr ""
-"Elementvis division. Samma som <userinput>a/b</userinput> för tal, men "
-"opererar elementvis på matriser."
+"Elementvis division. Fungerar som <userinput>a/b</userinput> för tal, men på"
+" matriser utförs divisionen element för element."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1419
@@ -4368,7 +4363,7 @@ msgstr ""
 #. (itstool) path: sect1/title
 #: C/genius.xml:2338
 msgid "Lvalues"
-msgstr "Vvärden"
+msgstr "L-värden"
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:2344
@@ -4414,8 +4409,8 @@ msgid ""
 "An lvalue is the left hand side of an assignment. In other words, an lvalue "
 "is what you assign something to. Valid lvalues are: <_:variablelist-1/>"
 msgstr ""
-"Ett vvärde är vänstersidan av en tilldelning. Med andra ord är ett vvärde "
-"vad du tilldelar något till. Giltiga vvärden är: <_:variablelist-1/>"
+"Ett l-värde är vänsterledet i en tilldelning. Med andra ord är ett l-värde "
+"det som tilldelas ett värde. Giltiga l-värden är: <_:variablelist-1/>"
 
 #. (itstool) path: para/programlisting
 #: C/genius.xml:2375

@@ -8,3 +8,8 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `null` — GEL-specialvärde och identifierare; ska behålla exakt stavning.
 - `funktionsnod` — Genius/GEL-term för ett funktionsvärde som skickas som argument.
 - `modulo` — etablerad matematisk term i uttrycket ”modulo ett heltal”.
+- `l-värde`, `l-värden` — etablerad svensk stavning för ett tilldelningsbart värde (lvalue).
+- `elementvis` — etablerad matematisk term för operationer element för element.
+- `exponentiering` — svensk matematisk term för exponentiation.
+- `elementvis` — etablerad matematisk term för operationer element för element.
+- `exponentiering` — svensk matematisk term för exponentiation.

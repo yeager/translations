@@ -1534,3 +1534,6 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 - **modular evaluation** → **modulär beräkning**.
 - **modular arithmetic** → **modulär aritmetik**.
 - **function node** → **funktionsnod**.
+- **lvalue** → **l-värde**; den tilldelningsbara vänstersidan i en tilldelning.
+- **exponentiation** → **exponentiering**.
+- **element by element** → **elementvis**.
