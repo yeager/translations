@@ -958,3 +958,9 @@
 - Downloaded the full current Godot Documentation PO and reviewed 24 strings covering debugger expressions, the profiler and Visual Profiler. Preserved expressions, API references, rendering mode identifiers and formatting.
 - Uploaded the complete catalog and verified the entire populated catalog against a full readback: 23,484/29,722 translated (79.0%), 0 fuzzy and 1,604 failing checks. All 24 new translations were accepted.
 - Exact-match suggestions were checked in the translation memory; none matched. Delta-only terminology, capitalization and general `l10n-lint` checks passed; each string was checked individually with `svlang` (minimum score 9.0/10, no flags); Hunspell flags were reviewed as identifiers and markup. Swedish prose triple-letter scan and full-catalog `msgfmt --check` passed.
+
+## Batch 146
+
+- Downloaded the full current Godot Documentation PO and reviewed 24 strings covering profiler metrics, bandwidth and performance graphs. Corrected the existing `Monitors` label to **Mätvärden** and preserved profiler/API identifiers.
+- Uploaded the complete catalog and verified the entire populated catalog against a full readback: 23,508/29,722 translated (79.0%), 0 fuzzy and 1,604 failing checks. All 25 changes were accepted.
+- One exact translation-memory match was checked in context. Delta-only terminology, capitalization and general `l10n-lint` checks passed; each string was checked individually with `svlang` (minimum score 9.0/10, no flags); Hunspell flags were reviewed as identifiers and markup. Swedish prose triple-letter scan and full-catalog `msgfmt --check` passed.
