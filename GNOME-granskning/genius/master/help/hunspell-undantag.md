@@ -24,3 +24,4 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `AskString`, `Evaluate`, `IntegerFromBoolean` — GEL-funktionsnamn som behåller källans stavning.
 - `modulovärde`, `modulovärdet` — matematisk term för värdet som används vid modulär aritmetik.
 - `IsBoolean`, `IsDefined`, `IsFunction`, `IsFunctionOrIdentifier`, `IsFunctionRef`, `IsMatrix`, `IsNull`, `IsString` — GEL-funktionsidentifierare som ska behålla exakt stavning.
+- `CurrentTime`, `IsValue`, `Parse`, `SetFunctionFlags`, `SetHelp`, `SetHelpAlias`, `chdir` — GEL-funktionsnamn/kommandon som ska behålla källans exakta stavning.

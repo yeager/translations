@@ -46,13 +46,13 @@
   "review_progress": {
     "rows_reviewed_this_batch": 25,
     "user_facing_strings_reviewed": 17,
-    "translations_changed_this_batch": 12,
-    "user_facing_strings_left_unchanged": 5,
+    "translations_changed_this_batch": 14,
+    "user_facing_strings_left_unchanged": 3,
     "code_examples_reviewed_and_left_unchanged": 8,
-    "rows_reviewed_cumulative": 575,
+    "rows_reviewed_cumulative": 600,
     "catalog_entries": 2466,
-    "rows_remaining": 1891,
-    "translations_changed_cumulative": 271,
+    "rows_remaining": 1866,
+    "translations_changed_cumulative": 285,
     "submitted_to_damned_lies": false
   },
   "changed_entries": [
@@ -1681,6 +1681,90 @@
       "msgid": "IsString (arg)",
       "current": "IsString (arg)",
       "proposed": "IsString (argument)"
+    },
+    {
+      "po_entry": 577,
+      "msgid": "IsValue (arg)",
+      "current": "IsValue (arg)",
+      "proposed": "IsValue (argument)"
+    },
+    {
+      "po_entry": 580,
+      "msgid": "Parse (str)",
+      "current": "Parse (str)",
+      "proposed": "Parse (sträng)"
+    },
+    {
+      "po_entry": 581,
+      "msgid": "Parses but does not evaluate a string. Note that certain pre-computation is done during the parsing stage.",
+      "current": "Tolkar men evaluerar inte en sträng. Observera att viss förberäkning sker på tolkstadiet.",
+      "proposed": "Tolkar en sträng utan att beräkna den. Observera att vissa beräkningar görs redan när strängen tolkas."
+    },
+    {
+      "po_entry": 583,
+      "msgid": "SetFunctionFlags (id,flags...)",
+      "current": "SetFunctionFlags (id,flaggor...)",
+      "proposed": "SetFunctionFlags (identifierare,flaggor...)"
+    },
+    {
+      "po_entry": 584,
+      "msgid": "Set flags for a function, currently <literal>\"PropagateMod\"</literal> and <literal>\"NoModuloArguments\"</literal>. If <literal>\"PropagateMod\"</literal> is set, then the body of the function is evaluated in modular arithmetic when the function is called inside a block that was evaluated using modular arithmetic (using <literal>mod</literal>). If <literal>\"NoModuloArguments\"</literal>, then the arguments of the function are never evaluated using modular arithmetic.",
+      "current": "Ställ in flaggor för en funktion, för närvarande <literal>\"PropagateMod\"</literal> och <literal>\"NoModuloArguments\"</literal>. Om <literal>\"PropagateMod\"</literal> är inställd, kommer funktionens kropp evalueras i modulär aritmetik då funktionen är anropad inuti ett block som evaluerats med modulär aritmetik (med <literal>mod</literal>). Om <literal>\"NoModuloArguments\"</literal>, evalueras funktionens argument aldrig med modulär aritmetik.",
+      "proposed": "Ange flaggor för en funktion; för närvarande <literal>\"PropagateMod\"</literal> och <literal>\"NoModuloArguments\"</literal>. Om <literal>\"PropagateMod\"</literal> är aktiverad beräknas funktionens kropp med modulär aritmetik när funktionen anropas i ett block som har beräknats med modulär aritmetik (med <literal>mod</literal>). Om <literal>\"NoModuloArguments\"</literal> är aktiverad beräknas funktionens argument aldrig med modulär aritmetik."
+    },
+    {
+      "po_entry": 586,
+      "msgid": "SetHelp (id,category,desc)",
+      "current": "SetHelp (id,kategori,beskr)",
+      "proposed": "SetHelp (identifierare,kategori,beskrivning)"
+    },
+    {
+      "po_entry": 587,
+      "msgid": "Set the category and help description line for a function.",
+      "current": "Ställer in kategori- och hjälpbeskrivningsraderna för en funktion.",
+      "proposed": "Anger kategorin och beskrivningstexten som visas i hjälpen för en funktion."
+    },
+    {
+      "po_entry": 589,
+      "msgid": "SetHelpAlias (id,alias)",
+      "current": "SetHelpAlias (id,alias)",
+      "proposed": "SetHelpAlias (identifierare,alias)"
+    },
+    {
+      "po_entry": 590,
+      "msgid": "Sets up a help alias.",
+      "current": "Konfigurerar ett hjälpalias.",
+      "proposed": "Skapar ett alias för hjälpen."
+    },
+    {
+      "po_entry": 592,
+      "msgid": "chdir (dir)",
+      "current": "chdir (kat)",
+      "proposed": "chdir (katalog)"
+    },
+    {
+      "po_entry": 593,
+      "msgid": "Changes current directory, same as the <command>cd</command>.",
+      "current": "Ändrar aktuell katalog, samma som <command>cd</command>.",
+      "proposed": "Ändrar den aktuella katalogen, precis som kommandot <command>cd</command>."
+    },
+    {
+      "po_entry": 596,
+      "msgid": "Returns the current UNIX time with microsecond precision as a floating point number. That is, returns the number of seconds since January 1st 1970.",
+      "current": "Returnerar aktuell UNIX-tid med mikrosekundsprecision som ett flyttal. Det vill säga, returnera antalet sekunder sedan 1 januari 1970.",
+      "proposed": "Returnerar den aktuella Unix-tiden som ett flyttal med mikrosekunders precision, det vill säga antalet sekunder sedan den 1 januari 1970."
+    },
+    {
+      "po_entry": 599,
+      "msgid": "display (str,expr)",
+      "current": "display (str,uttr)",
+      "proposed": "display (sträng,uttryck)"
+    },
+    {
+      "po_entry": 600,
+      "msgid": "Display a string and an expression with a colon to separate them.",
+      "current": "Visa en sträng och ett uttryck med ett kolon mellan dem.",
+      "proposed": "Visar en sträng och ett uttryck, åtskilda av ett kolon."
     }
   ],
   "tm": {
@@ -1725,24 +1809,22 @@
     "hunspell": {
       "dictionary": "sv_SE",
       "unknown_words": [
-        "IsBoolean",
-        "IsDefined",
-        "IsFunction",
-        "IsFunctionOrIdentifier",
-        "IsFunctionRef",
-        "IsMatrix",
-        "IsNull",
-        "IsString"
+        "CurrentTime",
+        "IsValue",
+        "Parse",
+        "SetFunctionFlags",
+        "SetHelp",
+        "SetHelpAlias",
+        "chdir"
       ],
       "documented_exceptions": [
-        "IsBoolean",
-        "IsDefined",
-        "IsFunction",
-        "IsFunctionOrIdentifier",
-        "IsFunctionRef",
-        "IsMatrix",
-        "IsNull",
-        "IsString"
+        "CurrentTime",
+        "IsValue",
+        "Parse",
+        "SetFunctionFlags",
+        "SetHelp",
+        "SetHelpAlias",
+        "chdir"
       ]
     },
     "gitleaks": {
@@ -1770,10 +1852,11 @@
     "Batch 20: posterna 476–500 granskades; 12 översättningar rättades och 5 behölls, 8 kodexempel lämnades oförändrade. 500/2466 poster granskade i följd; 1966 återstår; 245 poster skiljer sig från originalfilen.",
     "Batch 21: posterna 501–525 granskades; 5 översättningar rättades, 10 översättningsbara poster behölls och 10 kod-/identifierarposter lämnades oförändrade. 525/2466 poster granskade i följd; 1941 återstår; 250 poster skiljer sig från originalfilen.",
     "Batch 22: posterna 526–550 granskades; 9 översättningar rättades, 4 användarsynliga poster behölls och 12 kod-/identifierarposter lämnades oförändrade. 550/2466 poster granskade i följd; 1916 återstår; 259 poster skiljer sig från originalfilen.",
-    "Batch 23: posterna 551–575 granskades; 12 översättningar rättades, 5 användarsynliga poster behölls och 8 kod-/identifierarposter lämnades oförändrade. 575/2466 poster granskade i följd; 1891 återstår; 271 poster skiljer sig från originalfilen."
+    "Batch 23: posterna 551–575 granskades; 12 översättningar rättades, 5 användarsynliga poster behölls och 8 kod-/identifierarposter lämnades oförändrade. 575/2466 poster granskade i följd; 1891 återstår; 271 poster skiljer sig från originalfilen.",
+    "Batch 24: posterna 576–600 granskades; 14 översättningar rättades, 3 användarsynliga poster behölls och 8 GEL-ankare/funktionsidentifierare lämnades oförändrade. 600/2466 poster granskade i följd; 1866 återstår; 285 poster skiljer sig från originalfilen."
   ],
-  "last_completed_batch": 23,
-  "last_batch_report": "report-part-23.json",
+  "last_completed_batch": 24,
+  "last_batch_report": "report-part-24.json",
   "batches": [
     1,
     2,
@@ -1797,43 +1880,46 @@
     20,
     21,
     22,
-    23
+    23,
+    24
   ],
   "tm_update": {
     "component": "genius/master/help",
-    "review_batch": 23,
+    "review_batch": 24,
     "reviewed_semantic_pairs": 17,
-    "changed_pairs": 12,
-    "unchanged_semantic_pairs": 5,
+    "changed_pairs": 14,
+    "unchanged_semantic_pairs": 3,
     "tm_project_pairs_verified": 17,
-    "tm_project_pairs_updated": 12,
+    "tm_project_pairs_updated": 14,
     "new_pairs_added": 0,
     "missing_pairs": 0,
     "wrong_pairs": 0,
     "code_examples_excluded": 8,
     "project": "gnome:reviewed/genius/master/help",
-    "tmx_sha256": "7d7b657bfc96d96a7f65da4991723635f22694022b60f604f127c909e30626ab",
-    "tmx_bytes": 99456867,
+    "tmx_sha256": "02ff59cdcdb0a68e3368193b4c5da1e9595335ededf66122569679b27f622413",
+    "tmx_bytes": 99456971,
     "tmx_total_units": 309975,
     "tmx_unique_en_sv_pairs": 163545,
     "existing_pair_count": {
-      "Make integer (0 for <constant>false</constant> or 1 for <constant>true</constant>) from a boolean value. <varname>bval</varname> can also be a number in which case a non-zero value will be interpreted as <constant>true</constant> and zero will be interpreted as <constant>false</constant>.": 1,
-      "IsBoolean (arg)": 1,
-      "IsDefined (id)": 1,
-      "Check if an id is defined. You should pass a string or and identifier. If you pass a matrix, each entry will be evaluated separately and the matrix should contain strings or identifiers.": 1,
-      "IsFunction (arg)": 1,
-      "IsFunctionOrIdentifier (arg)": 1,
-      "IsFunctionRef (arg)": 1,
-      "IsMatrix (arg)": 1,
-      "Check if argument is a matrix. Even though <constant>null</constant> is sometimes considered an empty matrix, the function <function>IsMatrix</function> does not consider <constant>null</constant> a matrix.": 1,
-      "IsNull (arg)": 1,
-      "Check if argument is a <constant>null</constant>.": 1,
-      "IsString (arg)": 1
+      "IsValue (arg)": 1,
+      "Parse (str)": 1,
+      "Parses but does not evaluate a string. Note that certain pre-computation is done during the parsing stage.": 1,
+      "SetFunctionFlags (id,flags...)": 1,
+      "Set flags for a function, currently <literal>\"PropagateMod\"</literal> and <literal>\"NoModuloArguments\"</literal>. If <literal>\"PropagateMod\"</literal> is set, then the body of the function is evaluated in modular arithmetic when the function is called inside a block that was evaluated using modular arithmetic (using <literal>mod</literal>). If <literal>\"NoModuloArguments\"</literal>, then the arguments of the function are never evaluated using modular arithmetic.": 1,
+      "SetHelp (id,category,desc)": 1,
+      "Set the category and help description line for a function.": 1,
+      "SetHelpAlias (id,alias)": 1,
+      "Sets up a help alias.": 1,
+      "chdir (dir)": 1,
+      "Changes current directory, same as the <command>cd</command>.": 1,
+      "Returns the current UNIX time with microsecond precision as a floating point number. That is, returns the number of seconds since January 1st 1970.": 1,
+      "display (str,expr)": 1,
+      "Display a string and an expression with a colon to separate them.": 1
     },
     "gitleaks_findings": 0,
-    "commit": "226c60e6aedddeb6acf8fc9e78a62fcd60a99d2d",
+    "commit": "e2a5386f8cedd02b30d71eb5ba38cb529faee550",
     "pushed_to_main": true,
     "remote_main_verified": true,
-    "cumulative_reviewed_semantic_pairs": 388
+    "cumulative_reviewed_semantic_pairs": 405
   }
 }
