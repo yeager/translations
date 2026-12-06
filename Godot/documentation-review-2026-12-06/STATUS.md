@@ -216,3 +216,10 @@
 - Verified exact entry-by-entry changes: 21,136 translated, 8,586 empty, 0 fuzzy of 29,722; 20 entries match the verified readback. Documentation is 71.1%; failing checks remain 1,563.
 - Preserved editor setting keys, SDK/CLI names, URLs, code values, and the fixed `:menu:` directive. Added the Swedish menu label outside the literal directive so the translated UI meaning is clear and the RST check passes. Followed the Android UI terminology from Godot's Editor/Properties catalogs.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, markup/URL/code checks, and Swedish triple-letter scan passed. `svlang` rated the reviewed text 10/10. Hunspell flags were reviewed as platform, product, code, and technical compounds.
+
+## Batch 032
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on Android keystore options and iOS export/Xcode instructions, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 21,156 translated, 8,566 empty, 0 fuzzy of 29,722; 20 entries match the verified readback. Documentation is 71.1%; failing checks remain 1,563.
+- Reused the Editor/Properties catalog wording for `Keystore`, `Debug User`, `Debug Password`, `Release User`, `Release Password`, `Identifier`, and `Application`. Preserved class/reference targets, the App Store ID example, code, and the external Xcode controls needed to follow the steps.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, markup/URL/code checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10. Hunspell flags were reviewed as Xcode labels, identifiers, product names, and technical compounds.
