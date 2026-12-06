@@ -12683,16 +12683,16 @@ Band %1 på strängar %2</translation>
          <location filename="../../src/engraving/types/typesconv.cpp" line="386" />
          <source>tremolo bar(s)</source>
          <translation>
-            <numerusform>svajarmslinje</numerusform>
-            <numerusform>svajarmslinjer</numerusform>
+            <numerusform>tremolo-linje</numerusform>
+            <numerusform>tremolo-linjer</numerusform>
          </translation>
       </message>
       <message numerus="yes">
          <location filename="../../src/engraving/types/typesconv.cpp" line="387" />
          <source>Tremolo bar(s)</source>
          <translation>
-            <numerusform>Svajarmslinje</numerusform>
-            <numerusform>Svajarmslinjer</numerusform>
+            <numerusform>Tremolo-linje</numerusform>
+            <numerusform>Tremolo-linjer</numerusform>
          </translation>
       </message>
       <message numerus="yes">
@@ -14094,7 +14094,7 @@ Band %1 på strängar %2</translation>
       <message>
          <location filename="../../src/engraving/types/typesconv.cpp" line="1726" />
          <source>Repeat text right</source>
-         <translation>Högerjusterad respristext</translation>
+         <translation>Högerjusterad repristext</translation>
       </message>
       <message>
          <location filename="../../src/engraving/types/typesconv.cpp" line="1727" />
@@ -14548,42 +14548,42 @@ Band %1 på strängar %2</translation>
       <message>
          <location filename="../../src/engraving/types/typesconv.cpp" line="2927" />
          <source>Slide out down</source>
-         <translation>Gliss ut nedåt</translation>
+         <translation>Glid ut nedåt</translation>
       </message>
       <message>
          <location filename="../../src/engraving/types/typesconv.cpp" line="2928" />
          <source>Slide out up</source>
-         <translation>Gliss ut uppåt</translation>
+         <translation>Glid ut uppåt</translation>
       </message>
       <message>
          <location filename="../../src/engraving/types/typesconv.cpp" line="2929" />
          <source>Slide in above</source>
-         <translation>Gliss in ovanför</translation>
+         <translation>Glid in ovanför</translation>
       </message>
       <message>
          <location filename="../../src/engraving/types/typesconv.cpp" line="2930" />
          <source>Slide in below</source>
-         <translation>Gliss in nedanför</translation>
+         <translation>Glid in nedanför</translation>
       </message>
       <message>
          <location filename="../../src/engraving/types/typesconv.cpp" line="2932" />
          <source>Slide out down (rough)</source>
-         <translation>Gliss ut nedåt (grov)</translation>
+         <translation>Glid ut nedåt (grov)</translation>
       </message>
       <message>
          <location filename="../../src/engraving/types/typesconv.cpp" line="2933" />
          <source>Slide out up (rough)</source>
-         <translation>Gliss ut uppåt (grov)</translation>
+         <translation>Glid ut uppåt (grov)</translation>
       </message>
       <message>
          <location filename="../../src/engraving/types/typesconv.cpp" line="2934" />
          <source>Slide in above (rough)</source>
-         <translation>Gliss in över (grov)</translation>
+         <translation>Glid in ovanför (grov)</translation>
       </message>
       <message>
          <location filename="../../src/engraving/types/typesconv.cpp" line="2935" />
          <source>Slide in below (rough)</source>
-         <translation>Gliss in under (grov)</translation>
+         <translation>Glid in nedanför (grov)</translation>
       </message>
       <message>
          <location filename="../../src/engraving/types/typesconv.cpp" line="3052" />
@@ -17863,12 +17863,12 @@ Band %1 på strängar %2</translation>
       <message>
          <location filename="../../src/engraving/dom/property.cpp" line="236" />
          <source>ornament show accidental</source>
-         <translation>ornament visa förtecken</translation>
+         <translation>visa förtecken för ornament</translation>
       </message>
       <message>
          <location filename="../../src/engraving/dom/property.cpp" line="237" />
          <source>ornament show cue note</source>
-         <translation>ornament visa inprickning</translation>
+         <translation>visa inprickning för ornament</translation>
       </message>
       <message>
          <location filename="../../src/engraving/dom/property.cpp" line="238" />
@@ -18191,7 +18191,7 @@ Band %1 på strängar %2</translation>
       <message>
          <location filename="../../src/engraving/dom/property.cpp" line="316" />
          <source>generating clefs</source>
-         <translation>genererar  klaver</translation>
+         <translation>genererar klaver</translation>
       </message>
       <message>
          <location filename="../../src/engraving/dom/property.cpp" line="317" />
@@ -18776,7 +18776,7 @@ Band %1 på strängar %2</translation>
       <message>
          <location filename="../../src/engraving/dom/property.cpp" line="453" />
          <source>guitar dive is slack</source>
-         <translation>gitarr-drive är slakt</translation>
+         <translation>gitarrdykningen är slak</translation>
       </message>
       <message>
          <location filename="../../src/engraving/dom/property.cpp" line="455" />
@@ -24262,7 +24262,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="115" />
          <source>All voices on this staff only</source>
-         <translation>Alla stämmor i endast denna notrad</translation>
+         <translation>Alla stämmor endast på den här notraden</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="153" />
@@ -26256,7 +26256,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="58" />
          <source>Tremolo bar type</source>
-         <translation>Typ av svajarmslinje</translation>
+         <translation>Typ av tremolo-linje</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="65" />
@@ -26296,7 +26296,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="150" />
          <source>You have multiple tremolo bars selected. Select a single one to edit its settings.</source>
-         <translation>Du har markerat flera svajarmslinjer. Markera en enda för att ändra dess inställningar.</translation>
+         <translation>Du har markerat flera tremolo-linjer. Markera en enda för att ändra dess inställningar.</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolos/TremoloSettings.qml" line="48" />
@@ -27201,7 +27201,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/tremolobarsettingsmodel.cpp" line="36" />
          <source>Tremolo bar</source>
-         <translation>Svajarmslinje</translation>
+         <translation>Tremolo-linje</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolos/tremolosettingsmodel.cpp" line="38" />
