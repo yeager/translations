@@ -282,3 +282,11 @@
 - Verified exact entry-by-entry changes: 21,323 translated, 8,399 empty, 0 fuzzy of 29,722; all 22 changed records match the verified readback. Documentation is 71.7%; failing checks remain 1,563.
 - Preserved UI setting names, exact menu directives, shell commands, code identifiers, links, and security requirements for remote access and TLS.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish triple-letter scan and markup/code checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers, UI labels, software names and technical terms.
+
+
+## Batch 041
+
+- Downloaded the full current Documentation PO, reviewed 22 consecutive empty entries on dedicated-server binaries, export presets and server resource stripping; uploaded the complete catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,345 translated, 8,377 empty, 0 fuzzy of 29,722; all 22 changed records match the verified readback. Documentation is 71.8%; failing checks remain 1,563.
+- Followed Godot's terminology distinction: `resource` objects/files are `resurser`; preserved all exact option labels, feature tags, commands and paths.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish triple-letter scan and markup/code checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers, UI labels and technical compounds.
