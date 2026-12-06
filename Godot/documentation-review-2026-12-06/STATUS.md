@@ -1294,3 +1294,9 @@
 - Downloaded the full current PO and reviewed the next 24 entries on `frexp` and shader preprocessing. Added 10 Swedish translations; kept code signatures and parameter directives untranslated. Standardized *preprocessor* as `förprocessor` and used `mantissa` for the floating-point significand.
 - Full catalog upload accepted 10 translations. Complete readback verified all 10 exact changes: 24,792/29,722 translated (83.4%), 0 fuzzy. Weblate failing checks remain at 1,704.
 - `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization checks, `svlang skrivregler`, and the Swedish triple-letter scan passed. Hunspell flags were reviewed as Godot/GLSL terms and compounds (`shader`, `GLSL`, `C/C++`) rather than misspellings.
+
+## Batch 202
+
+- Downloaded the full current PO and reviewed the next 24 entries on the `frexp` remainder and shader preprocessor. Added 8 Swedish translations; left function signatures, directives, and syntax identifiers untranslated. `preprocessor` follows the reviewed Godot term `förprocessor`.
+- Full catalog upload accepted the 8 new strings; a full readback verified all 8. Two Weblate markup checks caught missing emphasis on `**never**` and `*not*`; restored both and uploaded the full catalog again. Final status: 24,800/29,722 translated (83.4%), 0 fuzzy, 1,704 failing checks, back to the prior baseline.
+- `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization checks, `svlang skrivregler`, and the Swedish triple-letter scan passed. Hunspell flags were reviewed as established Godot/GLSL terms and compounds.
