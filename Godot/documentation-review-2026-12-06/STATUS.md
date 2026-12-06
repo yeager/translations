@@ -665,3 +665,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on Google Play Console symbol uploads and Android crash-log symbolication; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 22,473 translated, 7,249 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 75.6%; failing checks remain 1,568.
 - Translated the Play Console UI label `Assets` as `Tillgångar`; preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 098
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on iOS plugin configuration, dependency declarations and static-library linking; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 22,493 translated, 7,229 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 75.6%; Weblate reports 1,568 failing checks.
+- Used `tillgång` for asset-related content; preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
