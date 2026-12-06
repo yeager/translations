@@ -24335,7 +24335,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/general/appearance/internal/ArrangeSection.qml" line="72" />
                   <source>Reset stacking order to default</source>
-                  <translation>Återställ stackordning till standard</translation>
+                  <translation>Återställ lagerordningen till standard</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/general/appearance/internal/ArrangeSection.qml" line="98" />
@@ -25114,7 +25114,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="61" />
                   <source>Align left edge of legend to reference point</source>
-                  <translation>Justera vänster kant av ackordlista mot referenspunkt</translation>
+                  <translation>Rikta ackordlistans vänsterkant mot referenspunkten</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="66" />
@@ -25126,7 +25126,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="67" />
                   <source>Align horizontal center of legend to reference point</source>
-                  <translation>Justera horisontell mittpunkt av ackordlista mot referenspunkt</translation>
+                  <translation>Rikta ackordlistans mittpunkt horisontellt mot referenspunkten</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="72" />
@@ -25138,7 +25138,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/internal/FretFrameAlignmentSection.qml" line="73" />
                   <source>Align right edge of legend to reference point</source>
-                  <translation>Justera höger kant av ackordlista mot referenspunkt</translation>
+                  <translation>Rikta ackordlistans högerkant mot referenspunkten</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/internal/FretFrameChordsControlPanel.qml" line="60" />
@@ -25824,7 +25824,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/noteheads/HeadSettings.qml" line="100" />
                   <source>Duration dot position</source>
-                  <translation>Position för punktering</translation>
+                  <translation>Notpunktens position</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/noteheads/HeadSettings.qml" line="108" />
@@ -26039,7 +26039,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="188" />
                   <source>Show any alteration</source>
-                  <translation>Visa alla varianter</translation>
+                  <translation>Visa förtecken igen</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="189" />
@@ -26096,7 +26096,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/sectionbreaks/SectionBreakSettings.qml" line="95" />
                   <source>Hide courtesy clefs and signatures</source>
-                  <translation>Dölj påminnande klaver och ton-/taktarter</translation>
+                  <translation>Dölj påminnelseklaver, tonartsförtecken och taktarter</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="111" />
