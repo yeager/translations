@@ -367,3 +367,16 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | Fallbacks | Reservlösningar | Exact localized Godot property label. |
 | Advanced... | Avancerat… | Exact localized Godot Editor label; use the ellipsis character. |
 | Add Element | Lägg till element | Exact localized Godot Editor button label. |
+
+| variable font | variabelt teckensnitt | Font file that supports multiple weights and styles. |
+| font weight / weight axis | teckensnittsvikt / viktaxel | Weight setting or variable-font axis; FOSS term bank supports `vikt`. |
+| slant axis | lutningsaxel | Variable-font axis controlling the slant. |
+| Variation / Variation Coordinates | Variant / Variantkoordinater | Godot FontVariation UI labels; `Variant` is confirmed by editor TM. |
+| Thin / Hairline | tunn / hårfin | Synonymous variable-font weight names. |
+| Extra Light / Ultra Light | extra mager / ultralätt | Synonymous weight names; `Extra Light` follows the FOSS term bank. |
+| Regular (Normal) | normal (standard) | Regular variable-font weight name. |
+| Semi-Bold / Demi-Bold | halvfet / medelfet | Synonymous variable-font weight names; `halvfet` follows the FOSS term bank. |
+| Black / Heavy | svart / tung | Synonymous variable-font weight names. |
+| Extra Black / Ultra Black | extra svart / ultrasvart | Synonymous variable-font weight names. |
+| Faux bold and italic | simulerad fetstil och kursiv stil | Artificially styled text when a designed font variant is unavailable. |
+| Quick Load / Load | Snabbladdning / Läs in | Exact localized Godot Editor labels from the editor TM. |

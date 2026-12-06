@@ -1639,3 +1639,10 @@
 - Verified exact changes: 25,853 translated, 3,869 empty, 0 fuzzy of 29,722; 24 changed entries and no mismatches. Documentation is 86.9%; failing checks remain 1,775, unchanged from batch 251.
 - Reused the Godot editor/property translation memories for exact UI labels (`Basfont`, `Avancerat…`, `Reservlösningar`, `Lägg till element`), and checked the general FOSS term bank for fallback-font, bitmap-font, icon-font, glyph, and font-size terminology. Added these project terms to the glossary.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, protected-markup parity, and Swedish triple-letter scan passed. Hunspell flags remaining in this technical batch are listed and reviewed as Godot/API identifiers, proper names, or valid technical compounds.
+
+## Batch 253
+
+- Downloaded the full current Documentation PO, reviewed 24 consecutive empty strings on font fallbacks and variable-font weights/axes; uploaded the full catalog and verified the complete readback exactly.
+- Verified exact changes: 25,877 translated, 3,845 empty, 0 fuzzy of 29,722; 24 changed entries and no mismatches. Documentation is 87.0%; failing checks remain 1,775, unchanged from batch 252.
+- Reused exact Godot editor labels (`Snabbladdning`, `Läs in`, `Basfont`, `Variant`) and checked the FOSS term bank for variable-font terminology and weight names. Added the reviewed terminology to the glossary.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, protected-reference/code/bold/link parity, and Swedish triple-letter scan passed. Hunspell flags remaining in this technical batch were reviewed as a reference label and valid Godot/font-typography compounds.
