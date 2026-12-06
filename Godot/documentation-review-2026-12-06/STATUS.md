@@ -1443,3 +1443,10 @@
 - Added translations for 2D light inputs, signed distance field helpers, and GPU/CPU particle shader documentation.
 - QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and graphics terminology for manual review.
 - Weblate: 25,181 / 29,722 translated (84.7%), 0 fuzzy, 1,732 failing checks (up by 1).
+
+### Batch 225
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all 24 batch translations match).
+- Added translations for particle process built-ins and particle emission flags.
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and particle graphics terminology for manual review.
+- Weblate: 25,205 / 29,722 translated (84.8%), 0 fuzzy, 1,734 failing checks (up by 2, primarily unchanged shader declarations).
