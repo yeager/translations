@@ -433,3 +433,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | cheek | kind | XR face-tracking cheek movement. |
 | sneer / grimace | hånfull grimas | Facial expression action in XR tracking descriptions. |
 | widen / constrict (pupil or nostril) | vidgas / dras samman | Use natural Swedish action verbs for the tracked movement. |
+| jawbone / jaw muscles | underkäke / käkmuskler | XR facial tracking actions refer to movement of the lower jaw. |
+| lip corner | mungipa | Facial tracking landmark; use right/left mungipa. |
+| cheek puff / suck in cheek | puffa ut kind / suga in kind | XR facial tracking actions. |
+| tuck lip into mouth | dra in läppen i munnen | XR facial tracking action. |
+| funnel lip shape | forma läppen till en spets | XR facial tracking shape; avoid literal funnel wording in Swedish. |

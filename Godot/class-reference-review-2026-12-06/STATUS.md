@@ -28,3 +28,10 @@ Weblate component: `godot-engine/godot-class-reference/sv`.
 - Status after upload: 24,480 translated, 215 empty, 0 fuzzy of 24,695; 99.1%. Failing checks remain 191, unchanged from batch 003.
 - Used anatomical Swedish terms consistently: `ögonhåla`, `ögonlock`, `pupill`, `ögonbryn`, `näsborre` and `kind`; added the expressions and motion verbs to the project glossary.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review and Swedish triple-letter scan passed.
+
+## Batch 005
+
+- Downloaded the full current Class Reference PO, reviewed 24 consecutive XR cheek, jaw, mouth and lip action descriptions, uploaded the complete PO, and compared the full Weblate readback against the fresh preupload snapshot plus all 24 reviewed translations.
+- Status after upload: 24,504 translated, 191 empty, 0 fuzzy of 24,695; 99.2%. Failing checks remain 191, unchanged from batch 004.
+- Applied consistent facial anatomy terms (`kind`, `underkäke`, `läpp`, `mungipa`) and updated the project glossary.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review and Swedish triple-letter scan passed.
