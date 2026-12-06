@@ -490,3 +490,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | Basic Latin / Latin-1 Supplement / Cyrillic | Grundläggande latinska / Tillägg till Latin-1 / kyrilliska | Unicode character set labels as shown in the font importer. |
 | RichTextLabel | RichTextLabel | Godot class name; preserve as written. |
 | Scroll Active | Rullning aktiv | RichTextLabel inspector property label. |
+| BBCode tag stack | BBCode-taggstack | RichTextLabel stores formatting tags as a stack. |
+| escape user input | escapa användarindata | Prevent user-provided BBCode from being parsed as formatting. |
+| unescaped user input | användarindata utan escapning | Raw user text that may contain BBCode injection. |
+| strip BBCode tags | ta bort BBCode-taggar | Remove markup tags from RichTextLabel text. |
+| append text | lägga till text | Add text using RichTextLabel's `append_text()` method. |
