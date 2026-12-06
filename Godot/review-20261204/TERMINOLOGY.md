@@ -624,3 +624,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | input binding | indatabindning | Binding between physical XR input and an action. |
 | device ID | enhets-ID | Numeric input device identifier. |
 | controller trigger | avtryckare på handkontroll | Physical XR controller trigger input. |
+| aim pose | siktningspose | OpenXR controller pose directed forward from the controller. |
+| grip pose | grip-pose | Controller pose associated with the grip location. |
+| haptic feedback | haptisk återkoppling | Tactile feedback such as controller vibration. |
+| discrete / analog input | diskret / analog indata | Button-like versus continuous input values. |
+| vector input | vektorindata | Input values represented as a vector. |
