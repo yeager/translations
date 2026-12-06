@@ -60,3 +60,5 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `n:e` — ordinalform där GEL-variabeln `n` får svensk ordinalsuffix.
 - `Planetmath`, `Mathworld` — namnformer i källans länktext till matematiska uppslagsverk.
 - `moduli` — etablerad latinsk pluralform av modulus i matematiskt sammanhang.
+- `GIMPS` — akronym för Great Internet Mersenne Prime Search.
+- `Riemann-hypotesen` — namn på den matematiska hypotesen; bindestrecket följer etablerad svensk skrivning för personnamn.

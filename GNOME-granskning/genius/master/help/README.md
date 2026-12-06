@@ -7,12 +7,16 @@
 
 ## Granskningsläge
 
-Granskade **1 125 av 2 466** katalogposter i följd; **1 341 återstår**. Batch 45 omfattade posterna 1101–1125: 11 semantiska poster granskades (6 rättades, 5 behölls); 14 tekniska namn, kodexempel och signaturer bevarades. Kumulativt skiljer sig **430 katalogposter** från originalfilen.
+Granskade **1 150 av 2 466** katalogposter i följd; **1 316 återstår**. Batch 46 omfattade posterna 1126–1150: 10 semantiska poster granskades (6 rättades, 4 behölls); 15 tekniska namn, kodexempel och signaturer bevarades. Kumulativt skiljer sig **436 katalogposter** från originalfilen.
 
 Källanmärkningar: Genius-källtexten för Im visar Re(3+4i) som imaginärdel (Re ger 3); raden om flyttal jämför 4.2 med 4.2; atan2-exemplet saknar en avslutande parentes. De är dokumenterade och kodexemplen bevarade exakt.
 
 Batch 10 rättar bland annat *komplext tal* och *l-värde* samt förbättrar förklaringar av exponentiering och matrisoperationer. Damned Lies aktivitetssida visar Anders Jonssons reservation (åtgärd 1583075) följd av uppladdning (1583076) en minut senare; den offentliga sidan bekräftar ingen aktiv reservation nu. Katalogen skickas ändå inte in eftersom radgranskningen inte är färdig. Batch 9 förbättrade förklaringar av funktionsoperationer, GEL:s avskiljaroperator och kommentarer samt modulär aritmetik. Batch 8 rättade beskrivningar av funktionsanrop, funktionsnamn, GEL:s bakåtcitattecken, variadiska argument och funktionsnoder. Källans syntax, identifierare, DocBook-markup och kodexempel bevaras. TM-träffarna bedömdes manuellt; en Genius-specifik TM-enhet lades till för rubriken ”Using Functions”. Se [terminologilistan](../../../TERMINOLOGI.md).
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
+
+## Batch 46
+
+- [Batchrapport](batch-2026-12-06/report-part-46.json) · [aktivitet före batch](batch-2026-12-06/activity-pre-batch-46.json) · [aktivitet efter batch](batch-2026-12-06/activity-post-batch-46.json) · [radgranskning](batch-2026-12-06/row-review-part-46.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-46.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-46.json) · [validering](batch-2026-12-06/format-validation-part-46.json) · [källkontext](batch-2026-12-06/source-context-part-46.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-46.json) · [Gitleaks arkiv](batch-2026-12-06/gitleaks-archive-part-46.json) · [Gitleaks TMX](batch-2026-12-06/gitleaks-tmx-part-46.json) · [Hunspell-indata](batch-2026-12-06/hunspell-input-part-46.txt) · [Hunspell-okända ord](batch-2026-12-06/hunspell-part-46-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-46.po)
 
 ## Batch 45
 
