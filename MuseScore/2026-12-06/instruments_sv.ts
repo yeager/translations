@@ -70,7 +70,7 @@
             <source>Piccolo in D♭, sounding a semitone above the standard piccolo.</source>
             <comment>db-piccolo description</comment>
             <extracomment>description for Piccolo; transposition: D♭; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>D♭-piccola, klingar en liten sekund ovanför den vanliga piccolan</translation>
+            <translation>D♭-piccola, klingar en liten sekund ovanför den vanliga piccolan.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="237" />
@@ -11081,7 +11081,7 @@
             <source>Small 5-string guitar originating in the Canary Islands. Like a ukulele with a high C string (re-entrant) and an added D string. (Tablature).</source>
             <comment>timple-canario-tablature description</comment>
             <extracomment>description for Canarian Timple (tablature); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Liten femsträngad gitarr från Kanarieöarna. Liknar en ukulele med en hög C-sträng (omvänd stämning) och en extra D-sträng. (Tabulatur.)</translation>
+            <translation>Liten femsträngad gitarr från Kanarieöarna. Liknar en ukulele med en hög C-sträng (omvänd stämning) och en extra D-sträng. (Tabulatur).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6445" />
@@ -12154,7 +12154,7 @@
             <source>Korean hourglass-shaped drum.</source>
             <comment>janggu description</comment>
             <extracomment>description for Janggu; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Koreansk timglasformad trumma</translation>
+            <translation>Koreansk timglasformad trumma.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3897" />
@@ -14170,7 +14170,7 @@
             <source>Chinese wood block.</source>
             <comment>bangzi description</comment>
             <extracomment>description for Bangzi; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Kinesiskt träblock</translation>
+            <translation>Kinesiskt träblock.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4581" />
@@ -15178,7 +15178,7 @@
             <source>Alto voice.</source>
             <comment>alto description</comment>
             <extracomment>description for Alto; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Altstämma</translation>
+            <translation>Altstämma.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4914" />
@@ -16063,7 +16063,7 @@
             <source>Ondes Martenot.</source>
             <comment>ondes-martenot description</comment>
             <extracomment>description for Ondes Martenot; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Ondes martenot</translation>
+            <translation>Ondes martenot.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5207" />
@@ -18565,7 +18565,7 @@
             <source>Also known as the Appalachian dulcimer, among other names. A fretted string instrument of the zither family. (Staff notation).</source>
             <comment>mtn-dulcimer-std description</comment>
             <extracomment>description for Mtn. Dulcimer; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Det kallas också appalachiskt hackbräde. Det är ett stränginstrument med greppband och tillhör cittrafamiljen. (Noterat på notrader.)</translation>
+            <translation>Det kallas också appalachiskt hackbräde. Det är ett stränginstrument med greppband och tillhör cittrafamiljen. (Noterat på notrader).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6034" />
@@ -18593,7 +18593,7 @@
             <source>Also known as the Appalachian dulcimer, among other names. A fretted string instrument of the zither family. (Tablature).</source>
             <comment>mtn-dulcimer-std-chrom-tab description</comment>
             <extracomment>description for Mtn. Dulcimer (tablature); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Det kallas också appalachiskt hackbräde. Det är ett stränginstrument med greppband och tillhör cittrafamiljen. (Tabulatur.)</translation>
+            <translation>Det kallas också appalachiskt hackbräde. Det är ett stränginstrument med greppband och tillhör cittrafamiljen. (Tabulatur).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6043" />
@@ -18614,7 +18614,7 @@
             <source>Larger version of the mountain or Appalachian dulcimer. (Staff notation).</source>
             <comment>mtn-dulcimer-baritone description</comment>
             <extracomment>description for Mtn. Dulcimer - Baritone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Större variant av det appalachiska hackbrädet. (Noterat på notrader.)</translation>
+            <translation>Större variant av det appalachiska hackbrädet. (Noterat på notrader).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6050" />
@@ -18642,7 +18642,7 @@
             <source>Larger version of the mountain or Appalachian dulcimer. (Tablature).</source>
             <comment>mtn-dulcimer-bartn-chrom-tab description</comment>
             <extracomment>description for Mtn. Dulcimer - Baritone (tablature); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Större variant av det appalachiska hackbrädet. (Tabulatur.)</translation>
+            <translation>Större variant av det appalachiska hackbrädet. (Tabulatur).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6059" />
@@ -18663,7 +18663,7 @@
             <source>Very large mountain or Appalachian dulcimer, an octave lower than the regular dulcimer. (Staff notation).</source>
             <comment>mtn-dulcimer-bass description</comment>
             <extracomment>description for Mtn. Dulcimer - Bass; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Mycket stort appalachiskt hackbräde, en oktav lägre än standardvarianten. (Noterat på notrader.)</translation>
+            <translation>Mycket stort appalachiskt hackbräde, en oktav lägre än standardvarianten. (Noterat på notrader).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6066" />
@@ -18691,7 +18691,7 @@
             <source>Very large mountain or Appalachian dulcimer, an octave lower than the regular dulcimer. (Tablature).</source>
             <comment>mtn-dulcimer-bass-chrom-tab description</comment>
             <extracomment>description for Mtn. Dulcimer - Bass (tablature); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Mycket stort appalachiskt hackbräde, en oktav lägre än standardvarianten. (Tabulatur.)</translation>
+            <translation>Mycket stort appalachiskt hackbräde, en oktav lägre än standardvarianten. (Tabulatur).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6075" />
@@ -18936,7 +18936,7 @@
             <source>10-course Renaissance tenor lute.</source>
             <comment>ren.-tenor-lute-10-course description</comment>
             <extracomment>description for Tenor Lute; course: 10-course; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Tio-körig tenorluta från renässansen</translation>
+            <translation>Tio-körig tenorluta från renässansen.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6153" />
@@ -19636,7 +19636,7 @@
             <source>Spanish folk instrument similar to the mandolin. (Tablature).</source>
             <comment>bandurria-tablature description</comment>
             <extracomment>description for Bandurria (tablature); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Spanskt folkinstrument som liknar mandolinen. (Tabulatur.)</translation>
+            <translation>Spanskt folkinstrument som liknar mandolinen. (Tabulatur).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6413" />
@@ -19685,7 +19685,7 @@
             <source>Spanish lute similar to the bandurria. (Tablature).</source>
             <comment>laud-tablature description</comment>
             <extracomment>description for Laúd (tablature); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Spansk luta som liknar bandurria. (Tabulatur.)</translation>
+            <translation>Spansk luta som liknar bandurria. (Tabulatur).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6429" />
@@ -19986,7 +19986,7 @@
             <source>Violoncello.</source>
             <comment>violoncello description</comment>
             <extracomment>description for Violoncello; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Violoncell</translation>
+            <translation>Violoncell.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6539" />

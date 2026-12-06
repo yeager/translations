@@ -1893,7 +1893,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1806" />
             <source>Grand staff distance:</source>
-            <translation>Avstånd mellan rader i ackolad</translation>
+            <translation>Avstånd mellan rader i ackolad:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1876" />
@@ -2734,7 +2734,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="5783" />
             <source>Spacing of symbols:</source>
-            <translation>Avstånd mellan symboler</translation>
+            <translation>Avstånd mellan symboler:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="5806" />
@@ -5895,7 +5895,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/framework/workspace/internal/workspaceuiactions.cpp" line="42" />
             <source>Edit workspaces…</source>
-            <translation>Redigera arbetsytor...</translation>
+            <translation>Redigera arbetsytor…</translation>
         </message>
         <message>
             <location filename="../../src/framework/workspace/internal/workspaceuiactions.cpp" line="43" />
@@ -5910,7 +5910,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/instrumentsscene/internal/instrumentsuiactions.cpp" line="38" />
             <source>Add/remove instruments…</source>
-            <translation>Infoga/ta bort instrument...</translation>
+            <translation>Infoga/ta bort instrument…</translation>
         </message>
         <message>
             <location filename="../../src/instrumentsscene/internal/instrumentsuiactions.cpp" line="39" />
@@ -6073,7 +6073,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="161" />
             <source>Go to previous measure / move text left quickly</source>
-            <translation>Gå till föregående takt / flytta text åt vänster snabbt.</translation>
+            <translation>Gå till föregående takt / flytta text åt vänster snabbt</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="166" />
@@ -6715,7 +6715,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="571" />
             <source>Staff/Part properties…</source>
-            <translation>Egenskaper för notrad/stämma...</translation>
+            <translation>Egenskaper för notrad/stämma…</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="572" />
@@ -9359,7 +9359,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/palette/internal/paletteuiactions.cpp" line="41" />
             <source>&amp;Master palette…</source>
-            <translation>Huvudpa&amp;lett...</translation>
+            <translation>Huvudpa&amp;lett…</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/paletteuiactions.cpp" line="42" />
@@ -22395,7 +22395,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/notationscene/widgets/realizeharmonydialog.cpp" line="91" />
             <source>Show less…</source>
-            <translation>Visa mindre...</translation>
+            <translation>Visa mindre…</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/realizeharmonydialog.cpp" line="91" />
@@ -23666,7 +23666,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/importexport/audioexport/internal/abstractaudiowriter.cpp" line="143" />
             <source>Processing online sounds…</source>
-            <translation>Behandlar online-ljud...</translation>
+            <translation>Behandlar online-ljud…</translation>
         </message>
     </context>
     <context>
@@ -35094,7 +35094,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/MixerSection.qml" line="41" />
             <source>Toggle track mute by showing/hiding instruments in the Layout panel</source>
-            <translation>Växla mellan att tysta och slå på spår genom att visa eller dölja instrument i panelen Layout.</translation>
+            <translation>Växla mellan att tysta och slå på spår genom att visa eller dölja instrument i panelen Layout</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/MnxSection.qml" line="30" />
@@ -36646,7 +36646,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/tests/convertfiletoscorescenario_tests.cpp" line="600" />
             <location filename="../../src/project/tests/convertfiletoscorescenario_tests.cpp" line="611" />
             <source>This file is too large</source>
-            <translation>Den här filen är för stor.</translation>
+            <translation>Den här filen är för stor</translation>
         </message>
         <message>
             <source>Make sure you’re importing a suitable PDF, image or MP3 file.</source>
@@ -37141,7 +37141,7 @@ misslyckades: %2</translation>
             <extracomment>%n is the maximum number of pages; shown as a short label/badge, e.g. "20 pages max"</extracomment>
             <translation>
                 <numerusform>Max %n sida.</numerusform>
-                <numerusform>Max %n sidor</numerusform>
+                <numerusform>Max %n sidor.</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -37811,7 +37811,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="157" />
             <source>Please note: score layouts will be affected by improvements to MuseScore Studio</source>
-            <translation>Observera att förbättringar i MuseScore Studio påverkar partiturens layout.</translation>
+            <translation>Observera att förbättringar i MuseScore Studio påverkar partiturens layout</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Migration/MigrationContentForPre362.qml" line="162" />
@@ -38410,7 +38410,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="189" />
             <source>Log in or create a new account on Audio.com to share your music.</source>
-            <translation>Logga in eller skapa ett nytt konto på Audio.com för att dela din musik</translation>
+            <translation>Logga in eller skapa ett nytt konto på Audio.com för att dela din musik.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="241" />
