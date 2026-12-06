@@ -123,3 +123,7 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `Mx`, `null`, `trace`, `Planetmath` — matematisk formel, GEL-konstant/funktionsalias respektive webbplatsnamn; bevaras oförändrade.
 - `Vandermondematrisen`, `kofaktormatrisen`, `transponatet` — svenska matematiktermer/böjningsformer i Genius-hjälpen.
 - `Adjugate`, `CREF`, `ColumnReducedEchelonForm`, `vander` — oförändrade GEL-funktionsalias som visas som tekniska namn.
+- `Catalan-talet` — svensk benämning på Catalan-tal, enligt KTH:s svenska matematikmaterial.
+- `Pivotraderna`, `pivotelementen` — svenska termer i Gausselimination och trappstegsform.
+- `NextCombination`, `RREF`, `ReducedRowEchelonForm`, `RowEchelonForm` — GEL-funktionsnamn och alias som bevaras oförändrade.
+- `Planetmath`, `Semifakultet` — webbplatsnamn respektive svensk matematisk benämning på double factorial.
