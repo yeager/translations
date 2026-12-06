@@ -862,3 +862,9 @@
 - Downloaded the full current Documentation PO and reviewed 24 strings on HDR output ranges, tonemapping and reference luminance. Preserved Godot API references and technical setting names while translating the prose.
 - Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,124 translated, 6,598 empty, 0 fuzzy of 29,722 (77.8%) and 1,594 failing checks. Queried newly translated targets through the API; none is marked as failing.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/reference/technical terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 130
+
+- Downloaded the full current Documentation PO and reviewed 24 strings introducing godot-cpp, C++ modules and version compatibility. Used the preferred Swedish `kodförråd` for repository and `tillgång` for the Asset Store concept; retained exact API and product identifiers.
+- Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,148 translated, 6,574 empty, 0 fuzzy of 29,722 (77.8%) and 1,595 failing checks.
+- All three delta-only `l10n-lint` checks passed after resolving one capitalization advisory; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/product terms. Full-catalog `msgfmt --check` passed.
