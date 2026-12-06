@@ -637,3 +637,6 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | Touch controller | Touch controller | Product/family label for Meta/Oculus Touch controllers; preserve the name. |
 | controller binding | handkontrollbindning | Link from an action to a controller input/output. |
 | input profile | inmatningsprofil | Profile describing device input/output bindings. |
+| D-pad / D-pad binding | riktningsknapp / D‑pad‑bindning | Godot uses `Riktningsknapp Upp/Ned/Vänster/Höger` for D-pad input labels. |
+| capacitive touch sensor | kapacitiv beröringssensor | Touch sensor embedded in a controller button or surface. |
+| fallback controller | reservhandkontroll | Controller profile used as a fallback. |

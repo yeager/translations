@@ -1860,3 +1860,9 @@
 - Downloaded the full PO and completed 24 empty strings about interaction-profile selection, Touch controller bindings, and adapting to user-configured controls; uploaded the entire catalog using the Weblate API.
 - Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,717 translated (89.9%), 3,005 empty, 0 fuzzy, and 1,821 units with failing checks.
 - Preserved product/profile names, code values, and identifiers; followed the TM for “Lägg till profil” and the established Åtgärdskarta/åtgärdsuppsättning terms. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed.
+
+## Batch 289
+
+- Downloaded the full PO and completed 24 empty strings about thumbstick inputs, profile recommendations, and D-pad binding modifiers; uploaded the entire catalog using the Weblate API.
+- Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,741 translated (89.9%), 2,981 empty, 0 fuzzy, and 1,825 units with failing checks.
+- Used localized editor terms `Riktningsknapp` for D-pad directions, `D‑pad‑bindning`, `Lägg till profil`, and `Lägg till bindningsmodifierare`. Preserved input identifiers and controller family names. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed.
