@@ -1,6 +1,6 @@
 # Home Assistant – svensk Lokalise-granskning
 
-Senast uppdaterad: 2026-12-02
+Senast uppdaterad: 2026-12-07
 
 Senast slutförda komplettering: [404 nya HA Core-strängar i Lokalise (2026-12-06)](Lokalise/2026-12-06-core-untranslated-404/report.md). Översättningarna sparades och återlästes; Lokalise nekade reviewer-status via API-behörighet. Termminnet är uppdaterat i [yeager/swedish-tm, rotfilen](https://github.com/yeager/swedish-tm/blob/main/sv-home-assistant-core-lokalise-verified-canonical.tmx).
 
