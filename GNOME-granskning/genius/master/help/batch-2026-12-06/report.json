@@ -45,14 +45,14 @@
   },
   "review_progress": {
     "rows_reviewed_this_batch": 25,
-    "user_facing_strings_reviewed": 15,
-    "translations_changed_this_batch": 14,
-    "user_facing_strings_left_unchanged": 1,
-    "code_examples_reviewed_and_left_unchanged": 10,
-    "rows_reviewed_cumulative": 650,
+    "user_facing_strings_reviewed": 14,
+    "translations_changed_this_batch": 11,
+    "user_facing_strings_left_unchanged": 3,
+    "code_examples_reviewed_and_left_unchanged": 11,
+    "rows_reviewed_cumulative": 675,
     "catalog_entries": 2466,
-    "rows_remaining": 1816,
-    "translations_changed_cumulative": 306,
+    "rows_remaining": 1791,
+    "translations_changed_cumulative": 317,
     "submitted_to_damned_lies": false
   },
   "changed_entries": [
@@ -1891,6 +1891,72 @@
       "msgid": "Available from 1.0.18 onwards.",
       "current": "Tillgängligt i 1.0.18 och framåt.",
       "proposed": "Tillgängligt från och med 1.0.18."
+    },
+    {
+      "po_entry": 651,
+      "msgid": "SetElement (id,elt,val)",
+      "current": "SetElement (id,elt,värde)",
+      "proposed": "SetElement (identifierare,element,värde)"
+    },
+    {
+      "po_entry": 653,
+      "msgid": "Set an element of a global variable which is a vector. The <varname>id</varname> can be either a string or a quoted identifier. For example: <_:programlisting-1/> will set the second element of the global vector variable <varname>x</varname> to the value 1. If no global variable of the name exists, or if it is set to something that's not a vector (matrix), a new zero row vector of appropriate size will be created.",
+      "current": "Ställ in ett element i en global variabel som är en vektor. <varname>id</varname> kan vara antingen en sträng eller en citerad identifierare. Till exempel: <_:programlisting-1/> kommer att ställa in det andra elementet i den globala vektorvariabeln <varname>x</varname> till värdet 1. Om ingen global variabel med det namnet existerar, eller om den är inställd till något som inte är en vektor (matris) kommer en ny nollradvektor av lämplig storlek att skapas.",
+      "proposed": "Ange ett element i en global variabel som är en vektor. <varname>identifierare</varname> kan vara en sträng eller en citerad identifierare. Exempel: <_:programlisting-1/> ställer in det andra elementet i den globala vektorn <varname>x</varname> till värdet 1. Om det inte finns någon global variabel med det namnet, eller om den inte är en vektor (matris), skapas en ny radvektor fylld med nollor och med lämplig storlek."
+    },
+    {
+      "po_entry": 654,
+      "msgid": "The <varname>elt</varname> can also be a range, and the semantics are the same as for regular setting of the elements with an equals sign.",
+      "current": "<varname>elt</varname> kan också vara ett intervall, och semantiken är densamma som för vanlig inställning av elementen med ett lika med-tecken.",
+      "proposed": "<varname>element</varname> kan också vara ett intervall, och beteendet är detsamma som vid vanlig tilldelning av elementen med ett likhetstecken."
+    },
+    {
+      "po_entry": 656,
+      "msgid": "string (s)",
+      "current": "string (s)",
+      "proposed": "string (sträng)"
+    },
+    {
+      "po_entry": 657,
+      "msgid": "Make a string. This will make a string out of any argument.",
+      "current": "Skapa en sträng. Detta kommer göra en sträng av ett godtyckligt argument.",
+      "proposed": "Skapa en sträng. Funktionen omvandlar valfritt argument till en sträng."
+    },
+    {
+      "po_entry": 663,
+      "msgid": "undefine (id)",
+      "current": "undefine (id)",
+      "proposed": "undefine (identifierare)"
+    },
+    {
+      "po_entry": 665,
+      "msgid": "Undefine a variable. This includes locals and globals, every value on all context levels is wiped. This function should really not be used on local variables. A vector of identifiers can also be passed to undefine several variables.",
+      "current": "Avdefiniera en variabel. Detta inkluderar lokala och globala variabler, varje värde i alla kontextnivåer rensas. Denna funktion bör egentligen inte användas på lokala variabler. En vektor av identifierare kan också skickas för att avdefiniera flera variabler.",
+      "proposed": "Ta bort definitionen av en variabel. Det gäller både lokala och globala variabler: alla värden rensas på samtliga kontextnivåer. Använd helst inte funktionen på lokala variabler. Du kan också ange en vektor med identifierare för att ta bort definitionerna av flera variabler."
+    },
+    {
+      "po_entry": 668,
+      "msgid": "Undefine all unprotected global variables (including functions and parameters). Normally <application>Genius Mathematics Tool</application> considers protected variables as system defined functions and variables. Note that <function>UndefineAll</function> only removes the global definition of symbols not local ones, so that it may be run from inside other functions safely.",
+      "current": "Avdefiniera alla oskyddade globala variabler (inklusive funktioner och parametrar). Normalt anser <application>Genius matematikverktyg</application> skyddade variabler vara systemdefinierade funktioner och variabler. Observera att <function>UndefineAll</function> endast tar bort den globala definitionen av symboler, inte lokala, så den kan köras säkert inifrån andra funktioner.",
+      "proposed": "Ta bort definitionerna av alla oskyddade globala variabler (även funktioner och parametrar). <application>Genius matematikverktyg</application> betraktar normalt skyddade variabler som systemdefinierade funktioner och variabler. Observera att <function>UndefineAll</function> bara tar bort symbolernas globala definitioner, inte de lokala. Därför kan funktionen köras säkert inifrån andra funktioner."
+    },
+    {
+      "po_entry": 670,
+      "msgid": "unprotect (id)",
+      "current": "unprotect (id)",
+      "proposed": "unprotect (identifierare)"
+    },
+    {
+      "po_entry": 671,
+      "msgid": "Unprotect a variable from being modified.",
+      "current": "Skydda inte längre en variabel från att ändras.",
+      "proposed": "Ta bort skyddet mot ändringar från en variabel."
+    },
+    {
+      "po_entry": 674,
+      "msgid": "Return a vector of identifiers of user defined (unprotected) global variables.",
+      "current": "Returnera en vektor av identifierar för användardefinierade (oskyddade) globala variabelnamn.",
+      "proposed": "Returnerar en vektor med identifierare för användardefinierade (oskyddade) globala variabler."
     }
   ],
   "tm": {
@@ -1924,29 +1990,27 @@
     "l10n_lint": {
       "errors": 0,
       "warnings": 30,
-      "new_findings_vs_part_25": 0,
-      "removed_findings_vs_part_25": 0,
+      "new_findings_vs_part_26": 0,
+      "removed_findings_vs_part_26": 0,
       "exit_status": 1,
       "gtk_used": false,
       "option": "--allow-translated-varnames",
       "source_commit": "d3e49d786794c69896bd372a3f1a3d511c408f6e"
     },
     "markup_and_placeholders": "passed",
-    "protected_inline_values": "passed; constant names, function identifiers and DocBook markup validated; reviewed metavariables v, id, val, row and kol translated while variable x and code examples remain unchanged",
+    "protected_inline_values": "passed; constant names, function identifiers and DocBook markup validated; reviewed metavariables id, elt and signature arguments were translated while executable identifiers remain unchanged",
     "newline_check": "passed",
     "hunspell": {
       "dictionary": "sv_SE",
       "unknown_words": [
-        "PrintTable",
         "SetElement",
-        "printn",
-        "protect"
+        "undefine",
+        "unprotect"
       ],
       "documented_exceptions": [
-        "PrintTable",
         "SetElement",
-        "printn",
-        "protect"
+        "undefine",
+        "unprotect"
       ]
     },
     "gitleaks": {
@@ -1977,10 +2041,11 @@
     "Batch 23: posterna 551–575 granskades; 12 översättningar rättades, 5 användarsynliga poster behölls och 8 kod-/identifierarposter lämnades oförändrade. 575/2466 poster granskade i följd; 1891 återstår; 271 poster skiljer sig från originalfilen.",
     "Batch 24: posterna 576–600 granskades; 14 översättningar rättades, 3 användarsynliga poster behölls och 8 GEL-ankare/funktionsidentifierare lämnades oförändrade. 600/2466 poster granskade i följd; 1866 återstår; 285 poster skiljer sig från originalfilen.",
     "Batch 25: posterna 601–625 granskades; 7 översättningar rättades, 6 användarsynliga poster behölls och 12 GEL-ankare/funktionsnamn/kodexempel lämnades oförändrade. 625/2466 poster granskade i följd; 1841 återstår; 292 poster skiljer sig från originalfilen.",
-    "Batch 26: posterna 626–650 granskades; 14 översättningar rättades, 1 användarsynlig post behölls och 10 GEL-ankare/funktionsnamn/kodexempel lämnades oförändrade. 650/2466 poster granskade i följd; 1816 återstår; 306 poster skiljer sig från originalfilen."
+    "Batch 26: posterna 626–650 granskades; 14 översättningar rättades, 1 användarsynlig post behölls och 10 GEL-ankare/funktionsnamn/kodexempel lämnades oförändrade. 650/2466 poster granskade i följd; 1816 återstår; 306 poster skiljer sig från originalfilen.",
+    "Batch 27: posterna 651–675 granskades; 11 översättningar rättades, 3 användarsynliga poster behölls och 11 GEL-ankare/funktionsnamn/kodexempel lämnades oförändrade. 675/2466 poster granskade i följd; 1791 återstår; 317 poster skiljer sig från originalfilen."
   ],
-  "last_completed_batch": 26,
-  "last_batch_report": "report-part-26.json",
+  "last_completed_batch": 27,
+  "last_batch_report": "report-part-27.json",
   "batches": [
     1,
     2,
@@ -2007,45 +2072,43 @@
     23,
     24,
     25,
-    26
+    26,
+    27
   ],
   "tm_update": {
     "component": "genius/master/help",
-    "review_batch": 26,
-    "reviewed_semantic_pairs": 15,
-    "changed_pairs": 14,
-    "unchanged_semantic_pairs": 1,
-    "tm_project_pairs_verified": 15,
-    "tm_project_pairs_updated": 14,
+    "review_batch": 27,
+    "reviewed_semantic_pairs": 14,
+    "changed_pairs": 11,
+    "unchanged_semantic_pairs": 3,
+    "tm_project_pairs_verified": 14,
+    "tm_project_pairs_updated": 11,
     "new_pairs_added": 0,
     "missing_pairs": 0,
     "wrong_pairs": 0,
-    "code_examples_excluded": 10,
+    "code_examples_excluded": 11,
     "project": "gnome:reviewed/genius/master/help",
-    "tmx_sha256": "4b721bfc4ad3bf0ee92025a6d71c9e2c85b40e5aac098b60b4b57b4d932dd654",
-    "tmx_bytes": 99457027,
+    "tmx_sha256": "5be83b0e17b4ebf2f8c92657579d03008ebf405c9b3805938b1854b508491de4",
+    "tmx_bytes": 99457063,
     "tmx_total_units": 309975,
     "tmx_unique_en_sv_pairs": 163545,
     "existing_pair_count": {
-      "printn (str)": 1,
-      "Prints an expression without a trailing newline. The argument <varname>str</varname> can be any expression. It is made into a string before being printed.": 1,
-      "PrintTable (f,v)": 1,
-      "Print a table of values for a function. The values are in the vector <varname>v</varname>. You can use the vector building notation as follows: <_:programlisting-1/> If <varname>v</varname> is a positive integer, then the table of integers from 1 up to and including v will be used.": 1,
-      "protect (id)": 1,
-      "Protect a variable from being modified. This is used on the internal GEL functions to avoid them being accidentally overridden.": 1,
-      "Protect all currently defined variables, parameters and functions from being modified. This is used on the internal GEL functions to avoid them being accidentally overridden. Normally <application>Genius Mathematics Tool</application> considers unprotected variables as user defined.": 1,
-      "set (id,val)": 1,
-      "Set a global variable. The <varname>id</varname> can be either a string or a quoted identifier. For example: <_:programlisting-1/> will set the global variable <varname>x</varname> to the value 1.": 1,
-      "The function returns the <varname>val</varname>, to be usable in chaining.": 1,
-      "SetElement (id,row,col,val)": 1,
-      "Set an element of a global variable which is a matrix. The <varname>id</varname> can be either a string or a quoted identifier. For example: <_:programlisting-1/> will set the second row third column element of the global variable <varname>x</varname> to the value 1. If no global variable of the name exists, or if it is set to something that's not a matrix, a new zero matrix of appropriate size will be created.": 1,
-      "The <varname>row</varname> and <varname>col</varname> can also be ranges, and the semantics are the same as for regular setting of the elements with an equals sign.": 1,
-      "Available from 1.0.18 onwards.": 1
+      "SetElement (id,elt,val)": 1,
+      "Set an element of a global variable which is a vector. The <varname>id</varname> can be either a string or a quoted identifier. For example: <_:programlisting-1/> will set the second element of the global vector variable <varname>x</varname> to the value 1. If no global variable of the name exists, or if it is set to something that's not a vector (matrix), a new zero row vector of appropriate size will be created.": 1,
+      "The <varname>elt</varname> can also be a range, and the semantics are the same as for regular setting of the elements with an equals sign.": 1,
+      "string (s)": 1,
+      "Make a string. This will make a string out of any argument.": 1,
+      "undefine (id)": 1,
+      "Undefine a variable. This includes locals and globals, every value on all context levels is wiped. This function should really not be used on local variables. A vector of identifiers can also be passed to undefine several variables.": 1,
+      "Undefine all unprotected global variables (including functions and parameters). Normally <application>Genius Mathematics Tool</application> considers protected variables as system defined functions and variables. Note that <function>UndefineAll</function> only removes the global definition of symbols not local ones, so that it may be run from inside other functions safely.": 1,
+      "unprotect (id)": 1,
+      "Unprotect a variable from being modified.": 1,
+      "Return a vector of identifiers of user defined (unprotected) global variables.": 1
     },
     "gitleaks_findings": 0,
-    "commit": "b3b131ed987c94a87a52b68e16d5315275aa3b0a",
+    "commit": "fb314e5aefeb2a7d7a7d04afdc47119a2734c9dc",
     "pushed_to_main": true,
     "remote_main_verified": true,
-    "cumulative_reviewed_semantic_pairs": 433
+    "cumulative_reviewed_semantic_pairs": 447
   }
 }

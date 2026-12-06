@@ -6636,7 +6636,7 @@ msgstr "<anchor id=\"gel-function-SetVElement\"/>SetVElement"
 #: C/genius.xml:3402
 #, no-wrap
 msgid "SetElement (id,elt,val)"
-msgstr "SetElement (id,elt,värde)"
+msgstr "SetElement (identifierare,element,värde)"
 
 #. (itstool) path: para/programlisting
 #: C/genius.xml:3407
@@ -6658,13 +6658,12 @@ msgid ""
 "of the name exists, or if it is set to something that's not a vector "
 "(matrix), a new zero row vector of appropriate size will be created."
 msgstr ""
-"Ställ in ett element i en global variabel som är en vektor. "
-"<varname>id</varname> kan vara antingen en sträng eller en citerad "
-"identifierare. Till exempel: <_:programlisting-1/> kommer att ställa in det "
-"andra elementet i den globala vektorvariabeln <varname>x</varname> till "
-"värdet 1. Om ingen global variabel med det namnet existerar, eller om den är"
-" inställd till något som inte är en vektor (matris) kommer en ny "
-"nollradvektor av lämplig storlek att skapas."
+"Ange ett element i en global variabel som är en vektor. "
+"<varname>identifierare</varname> kan vara en sträng eller en citerad "
+"identifierare. Exempel: <_:programlisting-1/> ställer in det andra elementet"
+" i den globala vektorn <varname>x</varname> till värdet 1. Om det inte finns"
+" någon global variabel med det namnet, eller om den inte är en vektor "
+"(matris), skapas en ny radvektor fylld med nollor och med lämplig storlek."
 
 #. (itstool) path: listitem/para
 #: C/genius.xml:3411
@@ -6672,8 +6671,8 @@ msgid ""
 "The <varname>elt</varname> can also be a range, and the semantics are the "
 "same as for regular setting of the elements with an equals sign."
 msgstr ""
-"<varname>elt</varname> kan också vara ett intervall, och semantiken är "
-"densamma som för vanlig inställning av elementen med ett lika med-tecken."
+"<varname>element</varname> kan också vara ett intervall, och beteendet är "
+"detsamma som vid vanlig tilldelning av elementen med ett likhetstecken."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:3420
@@ -6684,13 +6683,13 @@ msgstr "<anchor id=\"gel-function-string\"/>string"
 #: C/genius.xml:3422
 #, no-wrap
 msgid "string (s)"
-msgstr "string (s)"
+msgstr "string (sträng)"
 
 #. (itstool) path: listitem/para
 #: C/genius.xml:3423
 msgid "Make a string. This will make a string out of any argument."
 msgstr ""
-"Skapa en sträng. Detta kommer göra en sträng av ett godtyckligt argument."
+"Skapa en sträng. Funktionen omvandlar valfritt argument till en sträng."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:3428
@@ -6722,7 +6721,7 @@ msgstr "<anchor id=\"gel-function-undefine\"/>undefine"
 #: C/genius.xml:3439
 #, no-wrap
 msgid "undefine (id)"
-msgstr "undefine (id)"
+msgstr "undefine (identifierare)"
 
 #. (itstool) path: listitem/para
 #: C/genius.xml:3440
@@ -6737,10 +6736,10 @@ msgid ""
 "variables. A vector of identifiers can also be passed to undefine several "
 "variables."
 msgstr ""
-"Avdefiniera en variabel. Detta inkluderar lokala och globala variabler, "
-"varje värde i alla kontextnivåer rensas. Denna funktion bör egentligen inte "
-"användas på lokala variabler. En vektor av identifierare kan också skickas "
-"för att avdefiniera flera variabler."
+"Ta bort definitionen av en variabel. Det gäller både lokala och globala "
+"variabler: alla värden rensas på samtliga kontextnivåer. Använd helst inte "
+"funktionen på lokala variabler. Du kan också ange en vektor med "
+"identifierare för att ta bort definitionerna av flera variabler."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:3450
@@ -6763,12 +6762,12 @@ msgid ""
 "definition of symbols not local ones, so that it may be run from inside "
 "other functions safely."
 msgstr ""
-"Avdefiniera alla oskyddade globala variabler (inklusive funktioner och "
-"parametrar). Normalt anser <application>Genius "
-"matematikverktyg</application> skyddade variabler vara systemdefinierade "
-"funktioner och variabler. Observera att <function>UndefineAll</function> "
-"endast tar bort den globala definitionen av symboler, inte lokala, så den "
-"kan köras säkert inifrån andra funktioner."
+"Ta bort definitionerna av alla oskyddade globala variabler (även funktioner "
+"och parametrar). <application>Genius matematikverktyg</application> "
+"betraktar normalt skyddade variabler som systemdefinierade funktioner och "
+"variabler. Observera att <function>UndefineAll</function> bara tar bort "
+"symbolernas globala definitioner, inte de lokala. Därför kan funktionen "
+"köras säkert inifrån andra funktioner."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:3465
@@ -6779,12 +6778,12 @@ msgstr "<anchor id=\"gel-function-unprotect\"/>unprotect"
 #: C/genius.xml:3467
 #, no-wrap
 msgid "unprotect (id)"
-msgstr "unprotect (id)"
+msgstr "unprotect (identifierare)"
 
 #. (itstool) path: listitem/para
 #: C/genius.xml:3468
 msgid "Unprotect a variable from being modified."
-msgstr "Skydda inte längre en variabel från att ändras."
+msgstr "Ta bort skyddet mot ändringar från en variabel."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:3473
@@ -6803,8 +6802,8 @@ msgid ""
 "Return a vector of identifiers of user defined (unprotected) global "
 "variables."
 msgstr ""
-"Returnera en vektor av identifierar för användardefinierade (oskyddade) "
-"globala variabelnamn."
+"Returnerar en vektor med identifierare för användardefinierade (oskyddade) "
+"globala variabler."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:3483
