@@ -93,3 +93,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `NonzeroElements`, `RowsOf` — GEL-funktionsnamn som behåller exakt källstavning; `do` är GEL-nyckelord i kodexemplet.
 
 - `SortVector`, `Submatrix`, `SwapRows` — GEL-funktionsnamn som behåller exakt källstavning.
+
+- `AuxiliaryUnitMatrix`, `CharacteristicPolynomialFunction`, `M-xI` — GEL-funktionsnamn respektive matematisk formel som bevaras exakt.
+- `Jordanblock`, `bilinära` — etablerad svensk matematisk term respektive korrekt böjningsform; Hunspell saknar orden.
