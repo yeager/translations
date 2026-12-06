@@ -18086,12 +18086,12 @@ Band %1 på strängar %2</translation>
       <message>
          <location filename="../../src/engraving/dom/property.cpp" line="289" />
          <source>chord symbol bass scale</source>
-         <translation>ackordsymbolens basskala</translation>
+         <translation>ackordsymbolens basnotskala</translation>
       </message>
       <message>
          <location filename="../../src/engraving/dom/property.cpp" line="290" />
          <source>chord symbol do not stack modifiers</source>
-         <translation>ackordsymbol staplar inte modifierare</translation>
+         <translation>stapla inte tillägg i ackordsymboler</translation>
       </message>
       <message>
          <location filename="../../src/engraving/dom/property.cpp" line="292" />
