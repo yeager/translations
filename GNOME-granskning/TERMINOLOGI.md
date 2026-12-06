@@ -1532,6 +1532,10 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | English | Recommended Swedish | Note |
 |---|---|---|
 | vector | vektor | A list or sequence of values in GEL. |
+| interpreter | tolk | Programmet som kör GEL-kommandon. |
+| command line | kommandorad | Inmatningsraden i Genius-konsolen. |
+| working directory | arbetskatalog | Katalogen som relativa filsökvägar utgår från. |
+| metavariable | metavariabel | Beskrivande argumentnamn i exempel, till exempel FunctionName eller plugin_name; översätts när det inte är ett GEL-identifierarnamn. |
 | vector space | vektorrum | Linjärt rum som representeras med en matris i Genius hjälp. |
 | column space | kolumnrum | Kolonnrummet för en matris; befintlig Genius-terminologi använder *kolumnrum*. |
 | polynomial | polynom | Algebraisk term som behandlas som en vektor i GEL. |

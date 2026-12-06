@@ -19,3 +19,5 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `transponat`, `transponatoperator` — svensk matematisk term för en transponerad matris och operatorn som ger transponatet.
 - `dereferering` — etablerad svensk benämning på operationen att följa en referens till det värde den pekar på.
 - `slingkropp`, `slingkroppen` — teknisk sammansättning för satserna som körs i en programslinga.
+- `AskButtons`, `help`, `load` — GEL-funktions- och kommandonamn som måste behålla källans stavning.
+- `insticksmodulnamn` — svensk metavariabel för plugin_name i kommandosyntaxen.
