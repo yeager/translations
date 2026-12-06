@@ -1,7 +1,7 @@
 {
   "project": "Python 3.14",
   "base_snapshot_reviewed_rows": 57,
-  "overlay_reviewed_rows": 231,
+  "overlay_reviewed_rows": 256,
   "readback_verified": true,
   "changes": [
     {
@@ -1212,7 +1212,7 @@
       "id": "o:python-doc:p:python-314:r:c-api--codec:s:bb21b11dbf416625a8381a0e6e8e7438:l:sv",
       "resource": "o:python-doc:p:python-314:r:c-api--codec",
       "source": "In the following functions, the *encoding* string is looked up converted to all lower-case characters, which makes encodings looked up through this mechanism effectively case-insensitive.  If no codec is found, a :exc:`LookupError` is set and ``NULL`` returned.",
-      "target": "I följande funktioner omvandlas strängen *encoding* till enbart gemener vid sökning. Därför blir kodningar som söks upp via den här mekanismen i praktiken skiftlägesokänsliga. Om ingen kodek hittas sätts ett :exc:`LookupError`-undantag och ``NULL`` returneras.",
+      "target": "I följande funktioner omvandlas strängen *encoding* till gemener vid sökning. Därför blir kodningar som söks upp via den här mekanismen i praktiken skiftlägesokänsliga. Om ingen kodek hittas anges ett :exc:`LookupError`-undantag och ``NULL`` returneras.",
       "reviewed": true
     },
     {
@@ -1619,6 +1619,181 @@
       "resource": "o:python-doc:p:python-314:r:c-api--bytearray",
       "source": "bytearray",
       "target": "bytearray",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:ce55d7c7587c24c21d48551b4096c801:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Codec registry and support functions",
+      "target": "Kodekregister och stödfunktioner",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:377984f7b044925c9e335271bb05cf94:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Register a new codec search function.",
+      "target": "Registrera en ny sökfunktion för kodekar.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:c148162af5797a221fc290fa5c5ac462:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Unregister a codec search function and clear the registry's cache. If the search function is not registered, do nothing. Return 0 on success. Raise an exception and return -1 on error.",
+      "target": "Avregistrera en sökfunktion för kodekar och töm registrets cache. Om sökfunktionen inte är registrerad gör ingenting. Returnera ``0`` vid framgång. Utlös ett undantag och returnera ``-1`` vid fel.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:d33f7955a6d930a464ac0991862eb515:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Return ``1`` or ``0`` depending on whether there is a registered codec for the given *encoding*.  This function always succeeds.",
+      "target": "Returnerar ``1`` eller ``0`` beroende på om det finns en registrerad kodek för den angivna *encoding*. Funktionen lyckas alltid.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:d6496f15d680d253691ff07654f20424:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Generic codec based encoding API.",
+      "target": "Generiskt kodekbaserat API för kodning.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:fff95f592557703bc8db35f0d1532895:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "*object* is passed through the encoder function found for the given *encoding* using the error handling method defined by *errors*.  *errors* may be ``NULL`` to use the default method defined for the codec.  Raises a :exc:`LookupError` if no encoder can be found.",
+      "target": "*object* skickas genom kodningsfunktionen som hittats för den angivna *encoding*, med den felhanteringsmetod som definieras av *errors*. *errors* kan vara ``NULL`` för att använda kodekens standardmetod. Om ingen kodare hittas utlöses :exc:`LookupError`.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:2262bd939326d619709a719b2a2d8ecf:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Generic codec based decoding API.",
+      "target": "Generiskt kodekbaserat API för avkodning.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:ab056df154b8239c59aeba55943a2df8:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Codec lookup API",
+      "target": "API för kodekuppslagning",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:5dc448a91010fdf2f6a66586dbd8e089:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Get an encoder function for the given *encoding*.",
+      "target": "Hämta en kodningsfunktion för den angivna *encoding*.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:2094df964cdc702230d9d8c632bfae4d:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Get a decoder function for the given *encoding*.",
+      "target": "Hämta en avkodningsfunktion för den angivna *encoding*.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:e4cd4a7891f4d56e921ca7eeaa090536:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Get an :class:`~codecs.IncrementalEncoder` object for the given *encoding*.",
+      "target": "Hämta ett objekt av typen :class:`~codecs.IncrementalEncoder` för den angivna *encoding*.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:6b61a7b3d3c45c698bf964da8ef2770c:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Get an :class:`~codecs.IncrementalDecoder` object for the given *encoding*.",
+      "target": "Hämta ett objekt av typen :class:`~codecs.IncrementalDecoder` för den angivna *encoding*.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:6e0055d4dbf238a5b41ec5271fc6cc52:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Get a :class:`~codecs.StreamReader` factory function for the given *encoding*.",
+      "target": "Hämta en fabriksfunktion av typen :class:`~codecs.StreamReader` för den angivna *encoding*.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:1b67c8ec710c259754d380d5f22907d6:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Get a :class:`~codecs.StreamWriter` factory function for the given *encoding*.",
+      "target": "Hämta en fabriksfunktion av typen :class:`~codecs.StreamWriter` för den angivna *encoding*.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:976428d1435371fb6df4497a7043ad76:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Registry API for Unicode encoding error handlers",
+      "target": "Register-API för felhanterare för Unicode-kodning",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:b9fc5d25f175cb0af7c52c85a9b0de23:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Register the error handling callback function *error* under the given *name*. This callback function will be called by a codec when it encounters unencodable characters/undecodable bytes and *name* is specified as the error parameter in the call to the encode/decode function.",
+      "target": "Registrera återanropsfunktionen för felhantering *error* under namnet *name*. Kodekar anropar funktionen när den stöter på tecken som inte kan kodas eller byte som inte kan avkodas och *name* anges som värdet för felparametern i anropet till kodnings- eller avkodningsfunktionen.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:19d2f16fa4d787c63f705219ffbc7225:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "The callback gets a single argument, an instance of :exc:`UnicodeEncodeError`, :exc:`UnicodeDecodeError` or :exc:`UnicodeTranslateError` that holds information about the problematic sequence of characters or bytes and their offset in the original string (see :ref:`unicodeexceptions` for functions to extract this information).  The callback must either raise the given exception, or return a two-item tuple containing the replacement for the problematic sequence, and an integer giving the offset in the original string at which encoding/decoding should be resumed.",
+      "target": "Återanropsfunktionen får ett enda argument: en instans av :exc:`UnicodeEncodeError`, :exc:`UnicodeDecodeError` eller :exc:`UnicodeTranslateError` som innehåller information om den problematiska tecken- eller bytesekvensen och dess position i originalsträngen (se :ref:`unicodeexceptions` för funktioner som hämtar den här informationen). Återanropsfunktionen måste antingen utlösa det angivna undantaget eller returnera en tupel med två element som innehåller en ersättning för den problematiska sekvensen och ett heltal som anger positionen i originalsträngen där kodningen eller avkodningen ska återupptas.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:f8121314844a1e4591ce925db99dfbe0:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Return ``0`` on success, ``-1`` on error.",
+      "target": "Returnerar ``0`` vid framgång och ``-1`` vid fel.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:7af2a3b637ee62e9672473bdf374e169:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Lookup the error handling callback function registered under *name*.  As a special case ``NULL`` can be passed, in which case the error handling callback for \"strict\" will be returned.",
+      "target": "Slå upp återanropsfunktionen för felhantering som registrerats under *name*. Som specialfall kan ``NULL`` skickas; då returneras återanropsfunktionen för ``strict``.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:2a3537fd54c2931d27e8557f4617b326:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Raise *exc* as an exception.",
+      "target": "Utlös *exc* som ett undantag.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:f373c92ae4783f3698e771e0fd2762b1:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Ignore the unicode error, skipping the faulty input.",
+      "target": "Ignorera Unicode-felet och hoppa över den felaktiga inmatningen.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:9219b4645de092328ca6a1c57fab92c8:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Replace the unicode encode error with ``?`` or ``U+FFFD``.",
+      "target": "Ersätt Unicode-kodningsfelet med ``?`` eller ``U+FFFD``.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:df0e0912ed8394f8c31c00302cf99ead:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Replace the unicode encode error with XML character references.",
+      "target": "Ersätt Unicode-kodningsfelet med XML-teckenreferenser.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:376560f85547296e668370d9fe71e6e3:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Replace the unicode encode error with backslash escapes (``\\x``, ``\\u`` and ``\\U``).",
+      "target": "Ersätt Unicode-kodningsfelet med escape-sekvenser (``\\x``, ``\\u`` och ``\\U``).",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--codec:s:ab9c75687f55d8757f7a0f1db6043121:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--codec",
+      "source": "Replace the unicode encode error with ``\\N{...}`` escapes.",
+      "target": "Ersätt Unicode-kodningsfelet med escape-sekvensen ``\\N{...}``.",
       "reviewed": true
     }
   ],
