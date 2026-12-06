@@ -223,3 +223,10 @@
 - Verified exact entry-by-entry changes: 21,156 translated, 8,566 empty, 0 fuzzy of 29,722; 20 entries match the verified readback. Documentation is 71.1%; failing checks remain 1,563.
 - Reused the Editor/Properties catalog wording for `Keystore`, `Debug User`, `Debug Password`, `Release User`, `Release Password`, `Identifier`, and `Application`. Preserved class/reference targets, the App Store ID example, code, and the external Xcode controls needed to follow the steps.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, markup/URL/code checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10. Hunspell flags were reviewed as Xcode labels, identifiers, product names, and technical compounds.
+
+## Batch 033
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on Xcode project membership, iOS export troubleshooting/environment settings, and visionOS export, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 21,176 translated, 8,546 empty, 0 fuzzy of 29,722; 20 entries match the verified readback. Documentation is 71.2%; failing checks remain 1,563.
+- Applied Godot's `App Role`, `Window`, and provisioning-profile terminology; used `insticksmodul` for iOS plugins. Preserved project/file keys, shell commands, code paths, class-reference targets, URLs, and the visionOS spelling.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, markup/URL/code checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10. Hunspell flags were reviewed as Xcode labels, identifiers, product names, and technical compounds.
