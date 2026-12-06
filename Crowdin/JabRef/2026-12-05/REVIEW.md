@@ -92,7 +92,7 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 - Batch 27 kontrollerades sträng för sträng före granskningen; inga befintliga förslag fanns då. Efter inskick verifierades den exakta måltexten via API.
 - Alla strängar i båda filerna har svenskt förslag enligt den paginerade Cloud API-inventeringen. Projektets korrekturläsare kan fortfarande behöva godkänna väntande förslag.
 
-Termnotering: **Page settings = Sidinställningar**.
+Termnoteringar: **Page settings = Sidinställningar**; **File** som toppmeny = **Arkiv**; **Edit** = **Redigera**.
 
 ## Arkiv
 
