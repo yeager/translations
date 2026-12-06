@@ -1,6 +1,6 @@
 # Tau — Swedish master/po review
 
-**Status:** locally complete; not submitted to Damned Lies.
+**Status:** reviewed, submitted and merged in Damned Lies on 2026-12-06 (action 1584270).
 
 **Activity:** https://l10n.gnome.org/vertimus/tau/master/po/sv/
 
@@ -21,6 +21,10 @@ The original file is the current PO downloaded from the Damned Lies activity pag
 - Batch summary: [module-report.json](batch-2026-12-06/module-report.json)
 - Current source/POT check: [live-check-manifest.json](live-check-manifest.json)
 - Hunspell exceptions: [hunspell-undantag.md](hunspell-undantag.md)
+
+## Damned Lies submission
+
+Uploaded through the Damned Lies API with the comment “Granskad och klar”. Activity page: https://l10n.gnome.org/vertimus/tau/master/po/sv/#1584270. The activity page shows 186 translated, 0 fuzzy and 0 untranslated. The merged PO is archived as [tau.master.sv.action-1584270.merged.po](tau.master.sv.action-1584270.merged.po); its 186 active entries match the reviewed translations exactly.
 
 ## Validation
 
