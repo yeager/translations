@@ -604,3 +604,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | action map | åtgärdskarta | OpenXR mapping between actions and input paths. |
 | Android SDK | Android SDK | Preserve the Android development kit product name. |
 | one-click deploy | distribution med ett klick | Exact Godot Editor TM match. |
+| local reference space | lokalt referensutrymme | OpenXR space anchored at the player's head. |
+| stage reference space | referensutrymme för scenegolv | OpenXR playspace-centered reference space. |
+| local floor reference space | referensutrymme för lokalt golv | OpenXR space anchored at player position while preserving height. |
+| recenter / recentering | centrera om / centrering | XR operation aligning the user's view/pose with its origin. |
+| mono / stereo view | monovy / stereovy | View configurations for single or binocular image output. |
