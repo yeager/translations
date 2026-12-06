@@ -1504,6 +1504,11 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Office (Applications menu category) | Kontor | GNOME-kategorin för kontorsprogram. |
 | line plot | linjegraf | Graf för en funktion med en variabel; Genius hjälp skiljer den från grafer över ytor i tre dimensioner. |
 | surface plot | graf över yta | Genius hjälp använder detta om tredimensionella grafer över ytor. |
+| Surface Plot (tab label) | Ytgraf | Befintlig kort fliketikett i Genius-gränssnittet; skilj den från löptextens graf över yta. |
+| slope field plot | riktningsfältsgraf | Tvådimensionell graf som visar ett riktningsfält. |
+| vector field plot | vektorfältsgraf | Tvådimensionell graf som visar ett vektorfält. |
+| solver dialog | dialogruta för lösaren | Beskrivande benämning för dialogrutan som öppnas via menyn Lösare. |
+| vector field magnitude | vektorfältets styrka | Begriplig svensk term i hjälpförklaringen; undvik den obekanta magnitud. |
 | legend | teckenförklaring | Etiketten i Genius-gränssnittet för ritning av en grafs förklaring. |
 | axis labels | axelrubriker | Etiketten i Genius-gränssnittet för texten vid grafens axlar. |
 | Function line plot | Linjegraf för funktion | Fliknamn i Genius grafritningsfönster, återgivet i hjälptexten. |

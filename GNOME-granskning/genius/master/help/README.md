@@ -7,9 +7,9 @@
 
 ## Granskningsläge
 
-Granskade **98 av 2 466** katalogposter; **2 368 återstår**. Batch 4 omfattade posterna 76–100: 21 användarsynliga översättningar radgranskades, 13 rättades och 8 lämnades oförändrade. Fyra externa bildreferenser med filnamn och kontrollsumma granskades och lämnades exakt oförändrade. Kumulativt har **57 katalogposter ändrats**.
+Granskade **123 av 2 466** katalogposter; **2 343 återstår**. Batch 5 omfattade posterna 101–125: 21 användarsynliga översättningar radgranskades, 13 rättades och 8 lämnades oförändrade. En extern bildreferens och tre kodexempel granskades och lämnades exakt oförändrade. Kumulativt har **70 katalogposter ändrats**.
 
-Batch 4 rättar instruktioner för ominläsning från disk, grafritning, linje- och parametriska grafer, och inställningar för etiketter och intervall. UI-etiketter följer Genius-gränssnittets svenska PO, till exempel `Skapa graf`, `Graf`, `Passa till beroende axel`, `Teckenförklaring` och `Axelrubriker`. Källans `LinePlot`, `LinePlotParametric` och `LinePlotCParametric`-identifierare bevaras. Alla 21 TM-träffar granskades manuellt. Se [terminologilistan](../../../TERMINOLOGI.md).
+Batch 5 rättar instruktioner för riktnings- och vektorfält, ytgrafer och GEL. UI-etiketter följer Genius-gränssnittets svenska PO, exempelvis `Skapa graf`, `Graf`, `Riktningsfält`, `Vektorfält`, `Ytgraf` och `Lösare`. GEL-funktionsnamn, exempelutdata och DocBook-markup bevaras. Alla 21 TM-träffar granskades manuellt. Se [terminologilistan](../../../TERMINOLOGI.md).
 
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
 
@@ -18,12 +18,12 @@ Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. D
 - POT/PO-nycklar: alla 2 466 aktiva nycklar matchar. Lokal arbetsfil: 2 466 översatta, 0 fuzzy, 0 oöversatta.
 - Egen kontroll av markuptaggar och printf-platshållare i batchen: inga avvikelser.
 - `l10n-lint --language sv`: 0 fel, 53 varningar (samma antal som batch 3); inga nya varningar. `--gtk` användes inte.
-- Hunspell kördes med systemets svenska `sv_SE`-ordlista på de nya formuleringarna; inga okända ord återstod efter att kod, filnamn och tekniska identifierare uteslutits.
+- Hunspell kördes med systemets svenska `sv_SE`-ordlista på de nya formuleringarna. Tre korrekta Genius-termer saknas i ordlistan: `Ytgraf`, `riktningsfältsgraf` och `vektorfältsgraf`; de är dokumenterade i [undantagslistan](hunspell-undantag.md).
 - `msgfmt --check` körs först när hela katalogen är radgranskad, enligt instruktion.
 
 ## GNOME-TM
 
-Batch 4 verifierade 21 användarsynliga käll-/målpar. Alla 13 ändrade par fanns redan i Genius-gruppen och skrevs över med den granskade svenska texten; åtta oförändrade par var redan korrekta. Inga nya TM-enheter eller saknade par återstår. TMX: 309 969 TUs och 163 545 unika EN–SV-par. Uppdateringen är pushad till `main` och verifierad på GitHub: [`3a402143366fb4351f0388682b6d42966904e20f`](https://github.com/yeager/swedish-tm/commit/3a402143366fb4351f0388682b6d42966904e20f). SHA-256: `901890962153ee9350e8912abd6e91c9201e0e451fdb9538c86ce53f31d75a04`.
+Batch 5 verifierade 21 användarsynliga käll-/målpar. De 13 ändrade paren finns redan i Genius-gruppen och skrivs över med den granskade svenska texten; åtta oförändrade par är redan korrekta. Inga nya TM-enheter eller saknade par tillkommer. TMX: 309 969 TUs och 163 545 unika EN–SV-par. Uppdateringen är pushad till `main` och verifierad på GitHub: [`1e1726569b2b63623f59506e81168935601e36da`](https://github.com/yeager/swedish-tm/commit/1e1726569b2b63623f59506e81168935601e36da). SHA-256: `ae70e26092d18af0aebe92e42eea9f47ce3d760e4a80e0ce46047e6140d3a18c`. Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-5.json).
 
 ## Filer
 
@@ -36,4 +36,9 @@ Batch 4 verifierade 21 användarsynliga käll-/målpar. Alla 13 ändrade par fan
 - [Batch 4-rapport](batch-2026-12-06/report-part-4.json)
 - [Batch 4 radgranskning](batch-2026-12-06/row-review-part-4.json)
 - [Batch 4 rättelser](batch-2026-12-06/reviewed-changes-part-4.json)
-- [Senaste POT/PO, aktivitetssida, upstream-status och källfil](batch-2026-12-06/live-check-003/)
+- [Batch 5-rapport](batch-2026-12-06/report-part-5.json)
+- [Batch 5 radgranskning](batch-2026-12-06/row-review-part-5.json)
+- [Batch 5 rättelser](batch-2026-12-06/reviewed-changes-part-5.json)
+- [Batch 5 TM-hintar](batch-2026-12-06/tm-hints-part-5.json)
+- [Batch 5 validering](batch-2026-12-06/format-validation-part-5.json)
+- [Senaste POT/PO, aktivitetssida, upstream-status och källfil](batch-2026-12-06/live-check-004/)
