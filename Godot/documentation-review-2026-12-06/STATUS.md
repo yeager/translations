@@ -1872,3 +1872,9 @@
 - Downloaded the full PO and completed 24 empty strings about D-pad settings and individual binding modifiers, including analog thresholds and haptics; uploaded the entire catalog using the Weblate API.
 - Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,765 translated (90.1%), 2,957 empty, 0 fuzzy, and 1,827 units with failing checks.
 - Matched the localized editor labels for Action Set, Input Path, Threshold, Center Region, Wedge Angle, Is Sticky, On/Off Haptic, On/Off Threshold, and Analog Threshold. Preserved setting values and code identifiers. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed.
+
+## Batch 291
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on OpenXR composition layers and XR interface interaction.
+- Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 26,789 translated, 2,933 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
+- `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API/reference markup and technical names. Godot node identifiers, property values and RST targets were preserved. No Swedish triple-letter sequence.
