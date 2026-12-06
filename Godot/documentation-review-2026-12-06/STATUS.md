@@ -659,3 +659,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on Android Java APIs, app integration and native debug symbols; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 22,453 translated, 7,269 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 75.5%; failing checks remain 1,568.
 - Applied `tillgång` to Android app/game content; preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 097
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on Google Play Console symbol uploads and Android crash-log symbolication; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 22,473 translated, 7,249 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 75.6%; failing checks remain 1,568.
+- Translated the Play Console UI label `Assets` as `Tillgångar`; preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
