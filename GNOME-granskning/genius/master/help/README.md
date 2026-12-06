@@ -7,12 +7,18 @@
 
 ## Granskningsläge
 
-Granskade **1 650 av 2 466** katalogposter i följd; **816 återstår**. Batch 66 omfattade posterna 1626–1650: 9 användarsynliga strängar granskades (8 förbättrades, 1 behölls) och 16 tekniska poster bevarades. Översättningsbara argumentnamn som `angle` lokaliseras till `vinkel`; faktiska GEL-variabler bevaras. Kumulativt skiljer sig **593 katalogposter** från originalfilen.
+Granskade **1 675 av 2 466** katalogposter i följd; **791 återstår**. Batch 67 omfattade posterna 1651–1675: 11 användarsynliga strängar granskades (6 rättades, 5 behölls) och 14 tekniska poster kontrollerades. Kumulativt skiljer sig **601 katalogposter** från originalfilen.
 
 Källanmärkningar: Genius-källtexten för Im visar Re(3+4i) som imaginärdel (Re ger 3); raden om flyttal jämför 4.2 med 4.2; atan2-exemplet saknar en avslutande parentes; Planetmath-länken stavar LucasLhemer; PadicValuation kommenteras vara strikt en valuering endast om p är ett primtal; F_q-gruppens ordning anges felaktigt som q i dokumentationen. De är dokumenterade och kod/URL har bevarats exakt.
 
 Batch 10 rättar bland annat *komplext tal* och *l-värde* samt förbättrar förklaringar av exponentiering och matrisoperationer. Damned Lies aktivitetssida visar Anders Jonssons reservation (åtgärd 1583075) följd av uppladdning (1583076) en minut senare; den offentliga sidan bekräftar ingen aktiv reservation nu. Katalogen skickas ändå inte in eftersom radgranskningen inte är färdig. Batch 9 förbättrade förklaringar av funktionsoperationer, GEL:s avskiljaroperator och kommentarer samt modulär aritmetik. Batch 8 rättade beskrivningar av funktionsanrop, funktionsnamn, GEL:s bakåtcitattecken, variadiska argument och funktionsnoder. Källans syntax, identifierare, DocBook-markup och kodexempel bevaras. TM-träffarna bedömdes manuellt; en Genius-specifik TM-enhet lades till för rubriken ”Using Functions”. Se [terminologilistan](../../../TERMINOLOGI.md).
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
+
+## Batch 67
+
+- [Batchrapport](batch-2026-12-06/report-part-67.json) · [aktivitet efter batch](batch-2026-12-06/activity-post-batch-67.html) · [radgranskning](batch-2026-12-06/row-review-part-67.json) · [rättelser](batch-2026-12-06/review-changes-part-67.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-67.json) · [TM-uppdatering](batch-2026-12-06/tm-update-part-67.json) · [validering](batch-2026-12-06/format-validation-part-67.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-67.json) · [Hunspell-okända ord](batch-2026-12-06/hunspell-part-67-unknown.txt) · [diff](batch-2026-12-06/review-diff-part-67.patch) · [källkod och verifiering](batch-2026-12-06/live-check-016/manifest.json) · [baslinje](batch-2026-12-06/review-baseline-part-67.po)
+
+Batch 67 granskade posterna 1651–1675: sex användarsynliga översättningar rättades och fem behölls; 14 tekniska poster kontrollerades, varav två rättades. Den generiska `args...`-metavariabeln lokaliserades till `argument...`, medan källkodens formella parameter `c` behölls. Källkoden för `SolveLinearSystem` bekräftar att lösningsmatrisen returneras och att extra referenser kan fyllas med reducerade M och V. Totalt 1675/2466 granskade, 791 återstår och 601 katalogposter skiljer sig från originalet. `msgcmp` och egna tagg-, attribut-, platshållar- och radbrytningskontroller godkända. l10n-lint: 0 fel, 22 varningar, inga nya. Hunspell-undantag dokumenterade. TM uppdaterad med 13 granskade par och pushad till main: [64d6dd739175](https://github.com/yeager/swedish-tm/commit/64d6dd739175f60c3ef76de33baefd1b57422136). Damned Lies visar 2465/1/0; ingen aktiv reservation och ingen inlämning. `msgfmt --check` avvaktar tills hela PO-filen är granskad.
 
 ## Batch 66
 

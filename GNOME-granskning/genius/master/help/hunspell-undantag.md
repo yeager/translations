@@ -118,3 +118,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `maxiter`, `vecref`, `RayleighQuotientIteration` — faktiska GEL-argument och funktionsnamn; bevaras exakt.
 - `Rossermatrisen` — svensk benämning på Rossermatrisen; korrekt namn på matrisen i linjär algebra.
 - `RotationMatrix` — oförändrat GEL-funktionsnamn som visas som alias i dokumentationen.
+- `Toeplitzmatrisen`, `Smiths normalform`, `diagonalelementen`, `okonjugerade` — svenska matematiktermer och böjningsformer i Genius-dokumentation; saknas i den installerade Hunspell-ordlistan.
+- `hermitesk`, `Transponat` — etablerad svensk matematikterm; versalen används i början av meningen.
+- `Mx`, `null`, `trace`, `Planetmath` — matematisk formel, GEL-konstant/funktionsalias respektive webbplatsnamn; bevaras oförändrade.
