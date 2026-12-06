@@ -653,3 +653,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on Android billing and JavaClassWrapper/AndroidRuntime; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 22,433 translated, 7,289 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 75.4%; failing checks are 1,568, including a new Weblate flag on the Android plugin system description that still needs investigation.
 - Preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 8.2/10 with a long-sentence notice; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 096
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on Android Java APIs, app integration and native debug symbols; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 22,453 translated, 7,269 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 75.5%; failing checks remain 1,568.
+- Applied `tillgång` to Android app/game content; preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
