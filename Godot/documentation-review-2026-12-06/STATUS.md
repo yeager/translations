@@ -1605,3 +1605,10 @@
 - Verified exact changes: 25,733 translated, 3,989 empty, 0 fuzzy of 29,722; 26 changed entries and no mismatches. The 26 include 24 new translations and two capitalization corrections in existing prose references to the Inspector dock. Documentation is 86.5%; failing checks remain 1,773.
 - Reused exact Godot editor labels from the Editor TM; followed the Godot glossary for `temavarianttyp`, `temapost`, and `resurs`. Retained reference targets, class names, code identifiers, and fixed UI strings.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and Swedish triple-letter scan passed. One optional l10n-lint info notes the ellipsis glyph in the exact editor label `Hantera objekt...`.
+
+## Batch 248
+
+- Downloaded the full current Documentation PO, reviewed 24 consecutive empty strings on theme item import, theme type variations, and font configuration/formats; uploaded the entire catalog and verified the full readback.
+- Verified exact changes: 25,757 translated, 3,965 empty, 0 fuzzy of 29,722; 24 changed entries and no mismatches. Documentation is 86.6%; failing checks remain 1,773.
+- Reused exact Godot editor and Properties TM labels for import controls, theme overrides, font tabs, and default font. Followed glossary `temavarianttyp` and `temaåsidosättning`; preserved class identifiers, links, extensions, and code literals.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and Swedish triple-letter scan passed.
