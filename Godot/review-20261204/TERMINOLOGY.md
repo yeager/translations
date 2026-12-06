@@ -500,3 +500,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | underline / strikethrough | stryka under / genomstryka | BBCode text decoration operations. |
 | line break (BBCode) | radbrytning | Adds a line break without opening a new paragraph. |
 | horizontal rule | horisontell linje | BBCode separator between content blocks. |
+| left-aligned / right-aligned | vänsterjusterad / högerjusterad | BBCode paragraph text alignment. |
+| fill alignment | fyllnadsjustering | Makes text fill the available RichTextLabel width. |
+| indent (BBCode) | indrag | Adds one list-width indentation without a bullet. |
+| hyperlink | hyperlänk | Underlined clickable text created by the BBCode `url` tag. |
+| tooltip hint | verktygstips | Text displayed when hovering over RichTextLabel content. |
+| vertical alignment (image) | vertikal justering | Alignment of an inline BBCode image with surrounding text. |

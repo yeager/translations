@@ -1685,3 +1685,9 @@
 - Status after upload: 26,021 translated, 3,701 empty, 0 fuzzy of 29,722; 87.5%. Failing checks: 1,782 (up from 1,779 before this batch).
 - Preserved BBCode tag identifiers, placeholders and Sphinx reference targets; translated the explanatory prose and emphasis consistently.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, placeholder/reference parity and Swedish triple-letter scan passed.
+
+## Batch 260
+
+- Downloaded the full current Godot documentation PO, reviewed 24 consecutive BBCode tag descriptions for alignment, indentation, links and images, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
+- Status after upload: 26,045 translated, 3,677 empty, 0 fuzzy of 29,722; 87.6%. Failing checks remain 1,782, unchanged from batch 259.
+- Preserved BBCode tag names, code placeholders, escape sequences and Sphinx reference targets. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, placeholder/reference parity and Swedish triple-letter scan passed.
