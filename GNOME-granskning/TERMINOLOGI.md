@@ -1537,6 +1537,20 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | step size | steglängd | The increment used to build a numeric vector. |
 | imaginary unit | imaginär enhet | The unit `i` used to form imaginary numbers. |
 | swap values | byta plats på värden | Use for GEL `swapwith`, which exchanges both values. |
+| dereference | dereferering | Operationen att följa en referens till värdet den pekar på. |
+| loop body | slingkropp | Satserna som körs vid varje iteration. |
+| loop increment | steglängd | Värdet som läggs till mellan iterationerna. |
+| while loop | while-slinga | Behåll GEL-nyckelordet `while`; inled rubriker med stor bokstav. |
+| for loop | for-slinga | Behåll GEL-nyckelordet `for`; inled rubriker med stor bokstav. |
+| foreach loop | foreach-slinga | Behåll GEL-nyckelordet `foreach`; inled rubriker med stor bokstav. |
+| unary minus operator | unär minusoperator | Skilj operatorn från binär subtraktion. |
+| operator precedence | operatorprioritet | Använd när en operator binder starkare eller svagare än en annan. |
+| overshoot (loop endpoint) | gå förbi slutvärdet | Beskriver att en slinga passerar det angivna slutvärdet. |
+| expression (metavariable) | uttryck | Översätt metavariablerna `expression1`, `expression2` osv. till `uttryck1`, `uttryck2` osv. |
+| body (metavariable) | slingkropp | Använd i `for`-syntaxens metavariabel `<body>`. |
+| from (metavariable) | från | Översätt `<from>` till `<från>`. |
+| to (metavariable) | till | Översätt metavariabeln `<to>` till `<till>`, men lämna GEL-nyckelordet `to` oförändrat. |
+| increment (metavariable) | steglängd | Översätt `<increment>` till `<steglängd>`; värdet anger steget mellan iterationerna. |
 
 
 - **separator** → **avskiljare**; UI-/dokumentationsterm.
