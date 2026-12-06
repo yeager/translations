@@ -808,3 +808,9 @@
 - Downloaded the full current Documentation PO and reviewed 20 strings on runtime stretch settings, integer/fractional scaling and pixel-art rendering. Kept Godot property names, setting values and UI paths intact, adding a Swedish gloss for the referenced theme-scale setting.
 - Uploaded the full catalog and verified the readback; all 20 changed records match. Weblate reports 22,920 translated, 6,802 empty, 0 fuzzy of 29,722 (77.1%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API/UI terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 121
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on fullscreen behavior, recommended resolution settings, stretch modes, asset resolution and DPI awareness. Translated ordinary 2D assets as `tillgångar`; retained exact Godot setting/property labels and added Swedish glosses for setting paths.
+- Uploaded the full catalog and verified the readback; all 20 changed records match. Weblate reports 22,940 translated, 6,782 empty, 0 fuzzy of 29,722 (77.2%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API/UI terms. Full-catalog `msgfmt --check` passed.
