@@ -100,3 +100,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `CharacteristicPolynomial`, `CommutationMatrix`, `CompanionMatrix`, `Convolution`, `ConvolutionVector`, `MakeVector` — GEL-funktionsnamn som behåller exakt källstavning.
 - `Konjugattransponatet` — versal form av den matematiska termen konjugattransponat i början av en mening.
 - `M-xI` — uttryck i den karakteristiska polynomformeln; bevaras exakt.
+
+- `Eigenvectors` — GEL-funktionsnamn som behålls oförändrat i en funktionssignatur.
+- `determinantaldivisorerna` — svensk matematisk fackterm för determinantal divisors, enligt GNOME-TM.
