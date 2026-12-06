@@ -760,3 +760,9 @@
 - Downloaded the full current Documentation PO and reviewed 20 strings on running EditorScripts, edited-scene safety and rendering layers. Kept Godot API names and markup intact and used established Godot terminology.
 - Restored the source's two line breaks in the rendering-layer description after lint flagged a mismatch; re-uploaded the entire catalog and read it back. All 20 changed records are in the verified catalog. Weblate reports 22,760 translated, 6,962 empty, 0 fuzzy of 29,722 (76.5%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as markup and technical/API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 113
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on rendering abstractions, renderers, drivers and platform selection. Preserved Godot renderer names (Forward+, Mobile, Compatibility) and API/product terms.
+- Uploaded the entire catalog and read it back; all 20 changed records match the verified catalog. Weblate reports 22,780 translated, 6,942 empty, 0 fuzzy of 29,722 (76.6%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed (two informational boundary notes); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API/renderer terms. Full-catalog `msgfmt --check` passed.
