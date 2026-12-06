@@ -1246,3 +1246,9 @@
 - Reviewed the next 24 strings covering coarse/fine derivatives, fwidth functions, and the packing-functions heading. Preserved shader identifiers and API references.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,636/29,722 translated (82.8%), 0 fuzzy. Weblate failing checks: 1,696.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as function names and technical terms. No triple-letter runs in this batch.
+
+## Batch 194
+
+- Reviewed the next 24 strings covering packing/unpacking floating-point values and integer representations. Preserved formats, bit ranges, API names, and signatures.
+- Full catalog upload accepted 24 translations; readback had zero mismatches: 24,660/29,722 translated (82.9%), 0 fuzzy. Weblate failing checks: 1,697.
+- `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as identifiers/numeric ranges and technical vocabulary. No triple-letter runs in this batch.
