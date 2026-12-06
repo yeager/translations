@@ -1555,3 +1555,10 @@
 - Added translations for the procedural planet tutorial and post-processing shader introduction.
 - QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and shader names for manual review.
 - Weblate: 25,565 / 29,722 translated (86.0%), 0 fuzzy, 1,768 failing checks (up by 6, mostly source-identical identifiers).
+
+### Batch 241
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all 24 batch translations match).
+- Added translations for multi-pass post-processing and depth-buffer reconstruction, including the full-screen triangle method.
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and graphics terms for manual review.
+- Weblate: 25,589 / 29,722 translated (86.1%), 0 fuzzy, 1,771 failing checks (up by 3, largely source-identical code entries).
