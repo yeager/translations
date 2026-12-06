@@ -1648,3 +1648,7 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Bessel function of the second kind | Besselfunktion av andra slaget | Svensk matematisk benämning; ordningen anges efter kommatecken. |
 | Dirichlet kernel | Dirichletkärna | Skriv ihop som sammansatt matematisk term. |
 | argument (complex number) | argument (vinkel) | Fasvinkeln för ett komplext tal. |
+| error function | felfunktion | Namn på specialfunktionen; formeln ska innehålla faktorn `sqrt(pi)`. |
+| Fejér kernel | Fejérkärna | Svensk matematisk term; behåll accenten i egennamnet. |
+| Lambert W function | Lambert W-funktion | Skriv Lambert W som funktionsnamn; använd huvudgren och grenen med index −1. |
+| injective | injektiv | Matematisk egenskap; på svenska kan uttryckas som ”injektiv”. |

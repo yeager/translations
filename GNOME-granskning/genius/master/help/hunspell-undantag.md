@@ -150,3 +150,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `EvenPeriodicExtension`, `PeriodicExtension`, `NumericalIntegralFunction` — GEL-funktions- och parameternamn; ska behålla exakt källstavning.
 - `fun` — funktionssymbol i uttrycket `f(step_fun(i))`; teknisk notation, inte svensk löptext.
 - `Dirichletkärna` — etablerad matematisk term för Dirichlet kernel; saknas i den installerade ordlistan.
+- `Fejérkärnan` — svensk matematisk term för Fejér kernel; ordlistan saknar accenterad sammansättning.
+- `dt` — differentialnotation i integralformeln för felfunktionen, inte ett svenskt ord.
+- `injektivt` — matematisk term för en funktion som avbildar olika argument på olika värden.
