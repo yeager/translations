@@ -104,3 +104,10 @@
 - Verified exact entry-by-index changes: 20,816 translated, 8,906 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Weblate reports 1,563 failing checks, unchanged.
 - Reused exact localized property labels for `Förenklingsavstånd`, `Spara till fil`, `Skapa skuggmesher`, `Ljuskarta‑UV`, `Normal‑sammanslagningsvinkel`, `Använd extern`, and Godot's `Mesher`/`Material` tabs. Preserved `Mesh` class links and external-resource terminology.
 - `msgfmt --check` and default, terminology, and capitalization `l10n-lint` checks passed. Link targets, code, emphasis and URLs were checked. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms. No Swedish letter triplets.
+
+## Batch 016
+
+- Downloaded the current full Documentation PO, reviewed 20 consecutive empty entries on material extraction and sharing skeletal animations, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 20,836 translated, 8,886 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.1%; failing checks remain 1,563, unchanged.
+- Reused exact editor labels for `Actions…`, `Extract Materials`, `Use External`, `Materials`, `Save to File`, `Path`, and `Retarget`. Followed established Godot prose for `Bone Rest`, `Bone Pose`, bone poses, `mesh` → `nät`, and asset/resource distinction.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, markup/link checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.

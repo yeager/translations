@@ -161,7 +161,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | twist interpolation | vridningsinterpolering | Smoothly distributes bone twist across parent bones. |
 | boolean / boolean value | boolesk / booleskt värde | Godot's built-in `bool` type and values. |
 | short-circuit evaluation | kortslutningsutvärdering | Logical evaluation skips conditions that cannot affect the result. |
-| bone pose | benpos | Current or rest transform of a skeleton bone; `benposen` in definite form. |
+| Bone Rest | `Bone Rest` in Godot technical prose; vilopose where the conceptual pose is meant | Godot 4 skeleton rest transform; retain fixed API/editor term where the doc uses the property concept. |
+| Bone Pose | benpose (`benposen`) | Current transform/pose of a skeleton bone; follow the Godot editor label `benposer`. |
 | joint segment | ledsegment | Segment between skeleton joints; `ledsegmenten` in definite plural. |
 | rest pose | vilopos | Default pose of a skeleton bone; `viloposen` in definite form. |
 | text alignment | textjustering | Alignment of text within a control. |
