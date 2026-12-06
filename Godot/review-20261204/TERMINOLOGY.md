@@ -468,3 +468,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | XR origin | XR-origo | Node mapping the physical tracking origin into the virtual world. |
 | origin node | origo-nod | Godot node representing the XR tracking origin. |
 | pose name | posenamn | Name identifying an XR tracked pose or action. |
+| positional tracker | positionsspårare | XR runtime object tracking a physical device or body part. |
+| reference frame | referensram | Coordinate frame used to align physical and virtual space. |
+| recenter on HMD | centrera om kring HMD:n | XR operation aligning the tracking origin with the headset. |
+| world origin transform | världens origo-transformering | XRServer signal/property describing the world origin transform. |
+| tracking confidence | spårningssäkerhet | Confidence value associated with an XR pose. |

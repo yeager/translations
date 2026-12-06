@@ -77,3 +77,10 @@ Weblate component: `godot-engine/godot-class-reference/sv`.
 - Status after upload: 24,648 translated, 47 empty, 0 fuzzy of 24,695; 99.8%. Failing checks remain 191, unchanged from batch 010.
 - Preserved API identifiers, BBCode and code examples. Added reviewed XR interface and composition terms to the project glossary.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review (markup/API tokens excluded), BBCode-token and code-block parity, and Swedish triple-letter scan passed.
+
+## Batch 012
+
+- Downloaded the full current Class Reference PO, reviewed 24 consecutive XR pose, positional tracker and server descriptions, uploaded the complete PO, and compared the full Weblate readback against the fresh preupload snapshot plus all 24 reviewed translations.
+- Status after upload: 24,672 translated, 23 empty, 0 fuzzy of 24,695; 99.9%. Failing checks remain 191, unchanged from batch 011.
+- Preserved Godot API tokens and code references, clarified XR tracker and origin concepts, and used consistent terminology for reference frames and spatial tracking.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review (markup/API tokens excluded), BBCode-token parity and Swedish triple-letter scan passed.
