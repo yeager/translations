@@ -1739,3 +1739,9 @@
 - Downloaded the full current Godot documentation PO, reviewed 24 consecutive RichTextLabel animated-effect and custom-effect API descriptions, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
 - Status after upload: 26,237 translated, 3,485 empty, 0 fuzzy of 29,722; 88.2%. Failing checks: 1,803 (up from 1,802 before this batch).
 - Preserved BBCode tags, GDScript identifiers, custom-effect variables, and Sphinx references; translated the explanatory documentation and inspector UI labels. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, token/reference parity and triple-letter scan passed.
+
+## Batch 269
+
+- Downloaded the full current Godot documentation PO, reviewed 24 consecutive strings covering non-game application windows, native file dialogs, tray icons and menu bars, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
+- Status after upload: 26,261 translated, 3,461 empty, 0 fuzzy of 29,722; 88.3%. Failing checks: 1,804 (up from 1,803 before this batch).
+- Preserved API property names, Sphinx targets, supported-platform notes and editor menu markup. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, reference/markup parity and triple-letter scan passed.

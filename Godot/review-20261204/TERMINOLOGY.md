@@ -547,3 +547,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | falloff | uttoning | Gradual reduction of an effect over text characters. |
 | pulse frequency | pulseringsfrekvens | Rate of a full or half pulse cycle. |
 | outline rendering | konturrendering | Drawing the outline of text glyphs. |
+| native file dialog | inbyggd fildialogruta | File picker provided by the operating system. |
+| system tray / notification area | systemfält / meddelandefält | Desktop status area holding application icons. |
+| minimize on close | minimera vid stängning | Hide application to the system tray instead of quitting. |
+| game embedding | spelinbäddning | Editor option to embed a running game in the editor. |
+| task switcher | programväxlare | Desktop UI for switching between running applications. |
