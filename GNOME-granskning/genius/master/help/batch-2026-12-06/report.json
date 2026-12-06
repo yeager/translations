@@ -45,14 +45,14 @@
   },
   "review_progress": {
     "rows_reviewed_this_batch": 25,
-    "semantic_strings_reviewed": 13,
-    "translations_changed_this_batch": 9,
+    "semantic_strings_reviewed": 12,
+    "translations_changed_this_batch": 8,
     "semantic_strings_left_unchanged": 4,
-    "technical_identifiers_signatures_examples_reviewed": 12,
-    "rows_reviewed_cumulative": 1300,
+    "technical_identifiers_signatures_examples_reviewed": 13,
+    "rows_reviewed_cumulative": 1325,
     "catalog_entries": 2466,
-    "rows_remaining": 1166,
-    "translations_changed_cumulative": 480,
+    "rows_remaining": 1141,
+    "translations_changed_cumulative": 488,
     "submitted_to_damned_lies": false
   },
   "changed_entries": [
@@ -2935,11 +2935,59 @@
       "msgid": "Get the Hermitian product of two vectors. The vectors must be of the same size. This is a sesquilinear form using the identity matrix.",
       "current": "Hämta den hermiteska produkten av två vektorer. Vektorerna måste vara av samma storlek. Detta är en seskvilinjär form som använder identitetsmatrisen.",
       "proposed": "Beräkna den hermiteska produkten av två vektorer. De måste ha samma storlek. Produkten är en seskvilinjär form med identitetsmatrisen."
+    },
+    {
+      "po_entry": 1305,
+      "msgid": "Return an identity matrix of a given size, that is <varname>n</varname> by <varname>n</varname>. If <varname>n</varname> is zero, returns <constant>null</constant>.",
+      "current": "Returnera identitetsmatris av given storlek, det vill säga <varname>n</varname>×<varname>n</varname>. Om <varname>n</varname> är noll returneras <constant>null</constant>.",
+      "proposed": "Returnera en identitetsmatris av den angivna storleken, det vill säga <varname>n</varname>×<varname>n</varname>. Om <varname>n</varname> är noll returneras <constant>null</constant>."
+    },
+    {
+      "po_entry": 1308,
+      "msgid": "IndexComplement (vec,msize)",
+      "current": "IndexComplement (vek,mstorl)",
+      "proposed": "IndexComplement (vektor,matrisstorlek)"
+    },
+    {
+      "po_entry": 1309,
+      "msgid": "Return the index complement of a vector of indexes. Everything is one based. For example for vector <userinput>[2,3]</userinput> and size <userinput>5</userinput>, we return <userinput>[1,4,5]</userinput>. If <varname>msize</varname> is 0, we always return <constant>null</constant>.",
+      "current": "Returnera indexkomplementet av en vektor med index. Allt är i basen ett. Till exempel för vektorn <userinput>[2,3]</userinput> och storlek <userinput>5</userinput> returnerar vi <userinput>[1,4,5]</userinput>. Om <varname>mstorl</varname> är 0, returnerar vi alltid <constant>null</constant>.",
+      "proposed": "Returnerar komplementet till en vektor med index. Indexeringen börjar på ett. Till exempel: för vektorn <userinput>[2,3]</userinput> och storleken <userinput>5</userinput> returneras <userinput>[1,4,5]</userinput>. Om <varname>matrisstorlek</varname> är 0 returneras alltid <constant>null</constant>."
+    },
+    {
+      "po_entry": 1312,
+      "msgid": "Is a matrix diagonal.",
+      "current": "Är en matris diagonal.",
+      "proposed": "Kontrollerar om en matris är diagonal."
+    },
+    {
+      "po_entry": 1316,
+      "msgid": "Check if a matrix is the identity matrix. Automatically returns <constant>false</constant> if the matrix is not square. Also works on numbers, in which case it is equivalent to <userinput>x==1</userinput>. When <varname>x</varname> is <constant>null</constant> (we could think of that as a 0 by 0 matrix), no error is generated and <constant>false</constant> is returned.",
+      "current": "Kontrollera om en matris är identitetsmatrisen. Returnerar automatiskt <constant>false</constant> om matrisen inte är kvadratisk. Fungerar också på tal, i vilket fall den är ekvivalent med <userinput>x==1</userinput>. Då <varname>x</varname> är <constant>null</constant> (vi kan tänka oss detta som en 0×0-matris), genereras inget fel och <constant>false</constant> returneras.",
+      "proposed": "Kontrollerar om en matris är en identitetsmatris. Om matrisen inte är kvadratisk returneras alltid <constant>false</constant>. Funktionen fungerar även på tal. Då motsvarar den <userinput>x==1</userinput>. Om <varname>x</varname> är <constant>null</constant> (vilket kan ses som en 0×0-matris) genereras inget fel, utan <constant>false</constant> returneras."
+    },
+    {
+      "po_entry": 1319,
+      "msgid": "Is a matrix lower triangular. That is, are all the entries above the diagonal zero.",
+      "current": "Är en matris nedåt triangulär. Det vill säga, är alla poster ovanför diagonalen noll.",
+      "proposed": "Kontrollerar om en matris är undre triangulär, det vill säga om alla element ovanför diagonalen är noll."
+    },
+    {
+      "po_entry": 1322,
+      "msgid": "Check if a matrix is a matrix of integers (non-complex).",
+      "current": "Kontrollera om en matris är en matris med heltal (icke-komplex).",
+      "proposed": "Kontrollerar om matrisen bara innehåller heltal (inga komplexa tal)."
+    },
+    {
+      "po_entry": 1325,
+      "msgid": "Check if a matrix is non-negative, that is if each element is non-negative. Do not confuse positive matrices with positive semi-definite matrices.",
+      "current": "Kontrollera om en matris är icke-negativ, det vill säga om varje element är icke-negativt. Förväxla inte positiva matriser med positivt semidefinita matriser.",
+      "proposed": "Kontrollerar om matrisen är icke-negativ, det vill säga om varje element är icke-negativt. Förväxla inte positiva matriser med positivt semidefinita matriser."
     }
   ],
   "tm": {
     "project": "gnome:reviewed/genius/master/help",
-    "reviewed_semantic_pairs_verified": 773,
+    "reviewed_semantic_pairs_verified": 785,
     "missing_pairs": 0,
     "wrong_pairs": 0,
     "project_units_added": 6,
@@ -2947,7 +2995,7 @@
     "in_scope_gfdl_units_corrected_in_other_projects": 25,
     "tu_total_after": 309980,
     "unique_english_swedish_pairs_after": 163545,
-    "tmx_sha256": "9800823f3604f8294ecf7c202474507c77dddbcc5f223d19a72174b0d7f587e0",
+    "tmx_sha256": "bfa00fd6ba6e626dd1c2ed7f3631eaa3280d62dc1a656ebd5b752c750816dcb5",
     "tmx_bytes": 99458116,
     "commit_pending": true,
     "context_sensitive_feedback_records_unchanged_outside_component": true,
@@ -2956,7 +3004,7 @@
     "pushed_to_main": true,
     "verified_remote_main": true,
     "tmx_update_commit_pending": false,
-    "tmx_update_commit": "8225f568e466dfe3a419e132741c878f6890d398",
+    "tmx_update_commit": "5ce8f31c9e03d8ba5baa40fa9a547bb722352941",
     "remote_main_verified": true,
     "gitleaks_findings": 0
   },
@@ -2978,16 +3026,12 @@
     "l10n_lint_option": "--allow-translated-varnames",
     "hunspell_dictionary": "sv_SE",
     "hunspell_unknown_words": [
-      "DeleteColumn",
-      "HermitianProduct",
-      "hermiteska",
-      "seskvilinjär"
+      "IndexComplement",
+      "semidefinita"
     ],
     "documented_hunspell_exceptions": [
-      "DeleteColumn",
-      "HermitianProduct",
-      "hermiteska",
-      "seskvilinjär"
+      "IndexComplement",
+      "semidefinita"
     ],
     "markup_tag_sequence_mismatches": 0,
     "protected_inline_value_mismatches": 0,
@@ -2996,10 +3040,11 @@
     "newline_mismatches": 0,
     "technical_identifier_violations": 0,
     "approved_translatable_metavariables": [
-      "col → kolumn"
+      "vec → vektor",
+      "msize → matrisstorlek"
     ],
     "accelerator_check": "not applicable; help documentation catalog",
-    "activity_page_checked_utc": "2026-12-06T14:34:13.148443+00:00",
+    "activity_page_checked_utc": "2026-12-06T14:44:44.722625+00:00",
     "activity_statistics": {
       "translated": 2465,
       "fuzzy": 1,
@@ -3013,11 +3058,11 @@
     "tmx_gitleaks_findings": 0,
     "tmx_total_units": 309980,
     "tmx_unique_en_sv_pairs": 163545,
-    "tmx_sha256": "9800823f3604f8294ecf7c202474507c77dddbcc5f223d19a72174b0d7f587e0",
-    "tm_project_pairs_verified": 13,
-    "tm_project_pairs_updated": 9,
+    "tmx_sha256": "bfa00fd6ba6e626dd1c2ed7f3631eaa3280d62dc1a656ebd5b752c750816dcb5",
+    "tm_project_pairs_verified": 12,
+    "tm_project_pairs_updated": 8,
     "tm_project_pairs_added": 0,
-    "tmx_update_commit": "8225f568e466dfe3a419e132741c878f6890d398",
+    "tmx_update_commit": "5ce8f31c9e03d8ba5baa40fa9a547bb722352941",
     "tmx_update_pushed_to_main": true,
     "tmx_update_remote_verified": true,
     "live_status_checked_utc": "2026-12-06T14:07:14.171673+00:00",
@@ -3037,7 +3082,10 @@
     "final_gitleaks_tmx_findings": 0,
     "final_gitleaks_scanned_before_push": true,
     "new_l10n_lint_findings_vs_part_51": 0,
-    "removed_l10n_lint_findings_vs_part_51": 0
+    "removed_l10n_lint_findings_vs_part_51": 0,
+    "new_l10n_lint_findings_vs_part_52": 0,
+    "removed_l10n_lint_findings_vs_part_52": 0,
+    "documented_lint_exception": "The duplicate-word warning for n×n reflects the required repeated dimension metavariable; same warning existed in previous text."
   },
   "notes": [
     "No Damned Lies submission: the full catalog is not yet line-reviewed. The public activity timeline shows a reservation by Anders Jonsson at 15:32 UTC (action 1583075), followed by an upload at 15:33 UTC (1583076); a current active reservation is not confirmed.",
@@ -3075,10 +3123,11 @@
     "Batch 46 reviewed entries 1126–1150 (10 semantic strings; 6 corrections); 1,316 rows remain. Source metadata discrepancy for IndexCalculusPrecalculation is logged.",
     "Batch 47 reviewed entries 1151–1175 (10 semantic strings; 3 corrections); Genius help remains in progress with 1,291 rows left.",
     "Batch 51: posterna 1251–1275 granskades; 12 översättningar rättades, 3 semantiska poster behölls och 10 tekniska identifierare/signaturer/ankare lämnades oförändrade. 1275/2466 poster granskade; 1191 återstår; 471 poster skiljer sig från originalfilen. metavariablerna args..., elt och func översattes där de är dokumenterande argumentnamn.",
-    "Batch 52: posterna 1276–1300 granskades; 9 översättningar rättades, 4 semantiska poster behölls och 12 GEL-identifierare/signaturer lämnades oförändrade. 1300/2466 poster granskade; 1166 återstår; 480 poster skiljer sig från originalfilen. metavariabeln col översattes till kolumn."
+    "Batch 52: posterna 1276–1300 granskades; 9 översättningar rättades, 4 semantiska poster behölls och 12 GEL-identifierare/signaturer lämnades oförändrade. 1300/2466 poster granskade; 1166 återstår; 480 poster skiljer sig från originalfilen. metavariabeln col översattes till kolumn.",
+    "Batch 53: posterna 1301–1325 granskades; 8 översättningar rättades, 4 semantiska poster behölls och 13 GEL-identifierare/signaturer lämnades oförändrade. 1325/2466 poster granskade; 1141 återstår; 488 poster skiljer sig från originalfilen. metavariablerna vec och msize översattes till vektor respektive matrisstorlek."
   ],
-  "last_completed_batch": 52,
-  "last_batch_report": "report-part-52.json",
+  "last_completed_batch": 53,
+  "last_batch_report": "report-part-53.json",
   "batches": [
     1,
     2,
@@ -3131,33 +3180,34 @@
     49,
     50,
     51,
-    52
+    52,
+    53
   ],
   "tm_update": {
     "component": "genius/master/help",
-    "review_batch": 52,
-    "reviewed_semantic_pairs": 13,
-    "changed_pairs": 9,
+    "review_batch": 53,
+    "reviewed_semantic_pairs": 12,
+    "changed_pairs": 8,
     "unchanged_semantic_pairs": 4,
-    "tm_project_pairs_verified": 13,
-    "tm_project_pairs_updated": 9,
+    "tm_project_pairs_verified": 12,
+    "tm_project_pairs_updated": 8,
     "new_pairs_added": 0,
     "missing_pairs": 0,
     "wrong_pairs": 0,
-    "code_examples_excluded": 12,
+    "code_examples_excluded": 13,
     "project": "gnome:reviewed/genius/master/help",
-    "tmx_sha256": "9800823f3604f8294ecf7c202474507c77dddbcc5f223d19a72174b0d7f587e0",
-    "tmx_bytes": 99458522,
+    "tmx_sha256": "bfa00fd6ba6e626dd1c2ed7f3631eaa3280d62dc1a656ebd5b752c750816dcb5",
+    "tmx_bytes": 99458569,
     "tmx_total_units": 309980,
     "tmx_unique_en_sv_pairs": 163545,
     "gitleaks_findings": 0,
-    "commit": "8225f568e466dfe3a419e132741c878f6890d398",
+    "commit": "5ce8f31c9e03d8ba5baa40fa9a547bb722352941",
     "pushed_to_main": true,
     "remote_main_verified": true,
-    "cumulative_reviewed_semantic_pairs": 773
+    "cumulative_reviewed_semantic_pairs": 785
   },
   "activity_verified_after_review": {
-    "checked_at_utc": "2026-12-06T14:34:13.148443+00:00",
+    "checked_at_utc": "2026-12-06T14:44:44.722625+00:00",
     "activity_url": "https://l10n.gnome.org/vertimus/genius/master/help/sv/",
     "http_status": 200,
     "pot_message_count": 2466,

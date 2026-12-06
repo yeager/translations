@@ -84,3 +84,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `DeleteColumn`, `HermitianProduct` — GEL-funktionsnamn som visas oförändrade i signaturer eller markup.
 - `hermiteska` — korrekt svensk böjning av hermitesk, bildat från matematikern Hermite.
 - `seskvilinjär` — etablerad svensk matematisk term för en seskvilinjär form; saknas i den installerade ordlistan.
+
+- `IndexComplement` — GEL-funktionsnamn som visas oförändrat i rubrik och signatur.
+- `semidefinita` — korrekt svensk böjning i termen positivt semidefinit; saknas i den installerade ordlistan.

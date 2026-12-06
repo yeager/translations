@@ -7,12 +7,18 @@
 
 ## Granskningsläge
 
-Granskade **1 300 av 2 466** katalogposter i följd; **1 166 återstår**. Batch 52 omfattade posterna 1276–1300: 13 semantiska poster granskades (9 rättades, 4 behölls); 12 tekniska namn, ankare och signaturer bevarades. Kumulativt skiljer sig **480 katalogposter** från originalfilen.
+Granskade **1 325 av 2 466** katalogposter i följd; **1 141 återstår**. Batch 53 omfattade posterna 1301–1325: 12 semantiska poster granskades (8 rättades, 4 behölls); 13 tekniska namn, ankare och signaturer bevarades. Kumulativt skiljer sig **488 katalogposter** från originalfilen.
 
 Källanmärkningar: Genius-källtexten för Im visar Re(3+4i) som imaginärdel (Re ger 3); raden om flyttal jämför 4.2 med 4.2; atan2-exemplet saknar en avslutande parentes; Planetmath-länken stavar LucasLhemer; PadicValuation kommenteras vara strikt en valuering endast om p är ett primtal; F_q-gruppens ordning anges felaktigt som q i dokumentationen. De är dokumenterade och kod/URL har bevarats exakt.
 
 Batch 10 rättar bland annat *komplext tal* och *l-värde* samt förbättrar förklaringar av exponentiering och matrisoperationer. Damned Lies aktivitetssida visar Anders Jonssons reservation (åtgärd 1583075) följd av uppladdning (1583076) en minut senare; den offentliga sidan bekräftar ingen aktiv reservation nu. Katalogen skickas ändå inte in eftersom radgranskningen inte är färdig. Batch 9 förbättrade förklaringar av funktionsoperationer, GEL:s avskiljaroperator och kommentarer samt modulär aritmetik. Batch 8 rättade beskrivningar av funktionsanrop, funktionsnamn, GEL:s bakåtcitattecken, variadiska argument och funktionsnoder. Källans syntax, identifierare, DocBook-markup och kodexempel bevaras. TM-träffarna bedömdes manuellt; en Genius-specifik TM-enhet lades till för rubriken ”Using Functions”. Se [terminologilistan](../../../TERMINOLOGI.md).
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
+
+## Batch 53
+
+- [Batchrapport](batch-2026-12-06/report-part-53.json) · [aktivitet före batch](batch-2026-12-06/activity-pre-batch-53.json) · [aktivitet efter batch](batch-2026-12-06/activity-post-batch-53.json) · [radgranskning](batch-2026-12-06/row-review-part-53.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-53.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-53.json) · [TM-uppdatering](batch-2026-12-06/tm-update-part-53.json) · [validering](batch-2026-12-06/format-validation-part-53.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-53.json) · [Gitleaks arkiv](batch-2026-12-06/gitleaks-archive-final-part-53.json) · [Gitleaks TMX](batch-2026-12-06/gitleaks-tmx-final-part-53.json) · [Hunspell-indata](batch-2026-12-06/hunspell-input-part-53.txt) · [Hunspell-okända ord](batch-2026-12-06/hunspell-part-53-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-53.po)
+
+Batch 53 verifierade 12 semantiska Genius-poster; 8 översättningar rättades. Tretton GEL-ankare/funktionssignaturer bevarades; metavariablerna vec och msize lokaliserades. TMX: 309980 TU och 163545 unika EN–SV-par. Gitleaks: 0 fynd. TM-push verifierad på main: [5ce8f31c9e03](https://github.com/yeager/swedish-tm/commit/5ce8f31c9e03d8ba5baa40fa9a547bb722352941). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-53.json).
 
 ## Batch 52
 

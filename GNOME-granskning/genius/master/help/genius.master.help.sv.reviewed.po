@@ -11487,7 +11487,7 @@ msgid ""
 "<varname>n</varname>. If <varname>n</varname> is zero, returns "
 "<constant>null</constant>."
 msgstr ""
-"Returnera identitetsmatris av given storlek, det vill säga "
+"Returnera en identitetsmatris av den angivna storleken, det vill säga "
 "<varname>n</varname>×<varname>n</varname>. Om <varname>n</varname> är noll "
 "returneras <constant>null</constant>."
 
@@ -11513,7 +11513,7 @@ msgstr "<anchor id=\"gel-function-IndexComplement\"/>IndexComplement"
 #: C/genius.xml:5609
 #, no-wrap
 msgid "IndexComplement (vec,msize)"
-msgstr "IndexComplement (vek,mstorl)"
+msgstr "IndexComplement (vektor,matrisstorlek)"
 
 #. (itstool) path: listitem/para
 #: C/genius.xml:5610
@@ -11523,10 +11523,10 @@ msgid ""
 "<userinput>5</userinput>, we return <userinput>[1,4,5]</userinput>. If "
 "<varname>msize</varname> is 0, we always return <constant>null</constant>."
 msgstr ""
-"Returnera indexkomplementet av en vektor med index. Allt är i basen ett. "
-"Till exempel för vektorn <userinput>[2,3]</userinput> och storlek "
-"<userinput>5</userinput> returnerar vi <userinput>[1,4,5]</userinput>. Om "
-"<varname>mstorl</varname> är 0, returnerar vi alltid "
+"Returnerar komplementet till en vektor med index. Indexeringen börjar på "
+"ett. Till exempel: för vektorn <userinput>[2,3]</userinput> och storleken "
+"<userinput>5</userinput> returneras <userinput>[1,4,5]</userinput>. Om "
+"<varname>matrisstorlek</varname> är 0 returneras alltid "
 "<constant>null</constant>."
 
 #. (itstool) path: varlistentry/term
@@ -11543,7 +11543,7 @@ msgstr "IsDiagonal (M)"
 #. (itstool) path: listitem/para
 #: C/genius.xml:5620
 msgid "Is a matrix diagonal."
-msgstr "Är en matris diagonal."
+msgstr "Kontrollerar om en matris är diagonal."
 
 #. (itstool) path: listitem/para
 #: C/genius.xml:5621 C/genius.xml:5771
@@ -11579,12 +11579,11 @@ msgid ""
 "as a 0 by 0 matrix), no error is generated and <constant>false</constant> is"
 " returned."
 msgstr ""
-"Kontrollera om en matris är identitetsmatrisen. Returnerar automatiskt "
-"<constant>false</constant> om matrisen inte är kvadratisk. Fungerar också på"
-" tal, i vilket fall den är ekvivalent med <userinput>x==1</userinput>. Då "
-"<varname>x</varname> är <constant>null</constant> (vi kan tänka oss detta "
-"som en 0×0-matris), genereras inget fel och <constant>false</constant> "
-"returneras."
+"Kontrollerar om en matris är en identitetsmatris. Om matrisen inte är "
+"kvadratisk returneras alltid <constant>false</constant>. Funktionen fungerar"
+" även på tal. Då motsvarar den <userinput>x==1</userinput>. Om "
+"<varname>x</varname> är <constant>null</constant> (vilket kan ses som en "
+"0×0-matris) genereras inget fel, utan <constant>false</constant> returneras."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:5642
@@ -11603,8 +11602,8 @@ msgid ""
 "Is a matrix lower triangular. That is, are all the entries above the "
 "diagonal zero."
 msgstr ""
-"Är en matris nedåt triangulär. Det vill säga, är alla poster ovanför "
-"diagonalen noll."
+"Kontrollerar om en matris är undre triangulär, det vill säga om alla element"
+" ovanför diagonalen är noll."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:5650
@@ -11620,7 +11619,7 @@ msgstr "IsMatrixInteger (M)"
 #. (itstool) path: listitem/para
 #: C/genius.xml:5653
 msgid "Check if a matrix is a matrix of integers (non-complex)."
-msgstr "Kontrollera om en matris är en matris med heltal (icke-komplex)."
+msgstr "Kontrollerar om matrisen bara innehåller heltal (inga komplexa tal)."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:5658
@@ -11639,7 +11638,7 @@ msgid ""
 "Check if a matrix is non-negative, that is if each element is non-negative. "
 "Do not confuse positive matrices with positive semi-definite matrices."
 msgstr ""
-"Kontrollera om en matris är icke-negativ, det vill säga om varje element är "
+"Kontrollerar om matrisen är icke-negativ, det vill säga om varje element är "
 "icke-negativt. Förväxla inte positiva matriser med positivt semidefinita "
 "matriser."
 
