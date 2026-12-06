@@ -1306,3 +1306,9 @@
 - Downloaded the full current PO and reviewed the next 24 entries on `#define`/`#undef` macro behavior. Added 5 Swedish translations and left directive/syntax-only entries untranslated.
 - Full catalog upload accepted 5 translations. Readback caught one missing emphasis on *concatenation*; translated as *sammanfogning*, restored emphasis, and uploaded again. Final full readback matches all 5 intended changes: 24,805/29,722 translated (83.4%), 0 fuzzy. Failing checks returned from 1,705 to 1,704.
 - `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization checks, `svlang skrivregler`, and the Swedish triple-letter scan passed. Hunspell flags reviewed as Godot terminology/compounds.
+
+## Batch 204
+
+- Downloaded the full current PO and reviewed the next 24 entries on `#if` directives and conditional compilation. Added 4 Swedish translations; left syntax labels/directives and parameter signatures untranslated.
+- Full catalog upload accepted 4 translations. A Weblate check identified a missing code literal (`condition`); added it, reuploaded the full catalog, and verified the final four changes. Status: 24,809/29,722 translated (83.4%), 0 fuzzy, 1,704 failing checks, unchanged from baseline.
+- `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization checks, `svlang skrivregler`, and the Swedish triple-letter scan passed. Hunspell flags reviewed as code-adjacent compounds and identifiers.
