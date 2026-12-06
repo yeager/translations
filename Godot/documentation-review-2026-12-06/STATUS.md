@@ -916,3 +916,9 @@
 - Downloaded the full current Documentation PO and reviewed 24 strings on C++ core types and GDExtension documentation generation. Preserved Godot API names, XML/code markup, commands and UI labels.
 - Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,340 translated, 6,382 empty, 0 fuzzy of 29,722 (78.5%) and 1,604 failing checks.
 - All three delta-only `l10n-lint` checks passed (one informational inline-code boundary note); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/code terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 139
+
+- Downloaded the full current Documentation PO and reviewed 24 strings on building a Sphinx-based documentation site and reading the Godot API reference. Used `kodförråd` for repository and `resurs` for Godot Resource objects; preserved class names and UI labels.
+- Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,364 translated, 6,358 empty, 0 fuzzy of 29,722 (78.6%) and 1,605 failing checks. The sole newly failing target is a standalone C++ reference whose target must match its source exactly.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/UI/file terms. Full-catalog `msgfmt --check` passed.
