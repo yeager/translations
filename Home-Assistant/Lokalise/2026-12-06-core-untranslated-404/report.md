@@ -18,7 +18,7 @@ Språk: svenska (`sv`)
 - `svlang` användes för svensk språkgranskning. Domännamn, API-termer och Home Assistant-nycklar i långa källtexter flaggas som ovanliga ord och har granskats i sitt sammanhang.
 - `hunspell-sv` användes. Flaggningar är samlade i `hunspell-unrecognized.txt`; många är produktnamn, protokoll, identifierare eller sammansättningar.
 - `swedish-foss-terminology` jämfördes. Kontextberoende avvikelser från termbankens generella träffar dokumenteras i `terminology-candidates.json`; bland annat gäller det Victron-laddlägen, fjärrkontrollsknappar och LIFX-parametrar.
-- 404 poster har lagts till i den kanoniska HA-TM-filen. Befintliga översättningar med andra nycklar har inte skrivits över eftersom de inte är dessa Lokalise-poster.
+- 404 par har lagts till eller uppdaterats i den kanoniska HA-TM-filen. Befintliga poster med samma Lokalise-nyckel ersattes med de granskade värdena.
 
 ## Lokalise-status
 
