@@ -488,3 +488,10 @@
 - Verified exact entry-by-entry changes: 21,893 translated, 7,829 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 73.7%; failing checks remain 1,564.
 - Preserved API identifiers, inline code, emphasis, RST references and class names; clarified mesh connection margins, exact vertex overlap and per-actor navigation maps.
 - `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
+
+## Batch 069
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on actor locomotion, area access and navigation performance topics; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,913 translated, 7,809 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 73.7%; failing checks remain 1,564.
+- Preserved API identifiers, inline code, RST references and class names; clarified per-state navigation maps, door access layers and performance categories.
+- `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
