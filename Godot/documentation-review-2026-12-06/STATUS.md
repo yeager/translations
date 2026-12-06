@@ -1252,3 +1252,9 @@
 - Reviewed the next 24 strings covering packing/unpacking floating-point values and integer representations. Preserved formats, bit ranges, API names, and signatures.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,660/29,722 translated (82.9%), 0 fuzzy. Weblate failing checks: 1,697.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as identifiers/numeric ranges and technical vocabulary. No triple-letter runs in this batch.
+
+## Batch 195
+
+- Reviewed the next 24 strings covering half-float unpacking and normalized signed/unsigned packing. Preserved bit widths, ranges, APIs, and signatures.
+- Full catalog upload accepted 24 translations; readback had zero mismatches: 24,684/29,722 translated (83.0%), 0 fuzzy. Weblate failing checks: 1,697.
+- `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as API names and technical terms. No triple-letter runs in this batch.
