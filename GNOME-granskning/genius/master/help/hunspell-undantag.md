@@ -161,3 +161,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `Riemanns` — genitivform av matematikern Riemanns namn.
 - `deltafunktion` — svensk matematisk term för delta function.
 - `onormaliserade`, `sinc-funktionen`, `zetafunktion` — svenska matematiska termer för den onormaliserade sinc-funktionen och zetafunktionen.
+- `ExpandMatrix`, `LinePlotDrawLine`, `LinePlotDrawPoints`, `RungeKutta`, `RungeKuttaFull` — GEL-funktionsnamn som behålls exakt i dokumentationen.
+- `bisektionsmetoden` — svensk matematisk term för bisection method.
+- `regula falsi-metoden` — benämning på den numeriska regula falsi-metoden; latinfrasen lämnas oförändrad.
