@@ -1,6 +1,6 @@
-# Svensk lokalisering i Flathubs 100 populäraste appar
+# Svensk l10n-status för Flathubs 100 populäraste appar
 
-Datum för uttag: 2026-12-06. Rangordningen hämtades från Flathubs publika `/api/v2/collection/popular`; API:t returnerar listan efter popularitet och visar `installs_last_month`. Antalet i tabellen är senaste månadens installationer, inte livstidsnedladdningar. Flathubs statistik omfattar hämtningar och uppdateringar, så installationstalet ska inte tolkas som unika användare. Alla appar i top 100 är med. Listan avser sorteringen “popular” (inte en officiell topplista efter nedladdningsantal); installationstalet är ett separat fält i API-svaret.
+Datum för uttag: 2026-12-06. Flathubs publika `/api/v2/collection/popular`-API gav listan `popular` och separata tal för `installs_last_month`. Antalet i tabellen är senaste månadens installationer, inte livstidsnedladdningar. Flathubs statistik omfattar hämtningar och uppdateringar, så talet ska inte tolkas som unika användare. Alla appar i top 100 är med. Listan avser sorteringen “popular” (inte en officiell topplista efter nedladdningsantal); installationstalet är ett separat fält i API-svaret.
 
 ## Resultat och metod
 
@@ -10,7 +10,7 @@ Läsdata från [Damned Lies](https://l10n.gnome.org/languages/sv/gnome-49/ui/): 
 
 ## Samtliga 100
 
-| # | App | App-ID | Installationer senaste månaden | Svensk l10n-status | Täckning / antal | Evidens / kommentar |
+| # | App | App-ID | `installs_last_month` (API) | Svensk l10n-status | Täckning / antal | Evidens / kommentar |
 |---:|---|---|---:|---|---:|---|
 | 1 | Firefox | `org.mozilla.firefox` | 211 319 | Ej bedömd | Ej verifierat | Kräver kontroll av aktuell svensk katalog/UI; AppStream saknar täckningsgrad. |
 | 2 | Sober | `org.vinegarhq.Sober` | 203 028 | Ej bedömd | Ej verifierat | Kräver kontroll av aktuell svensk katalog/UI; AppStream saknar täckningsgrad. |
