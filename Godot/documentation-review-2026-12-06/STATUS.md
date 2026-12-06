@@ -1576,3 +1576,10 @@
 - Added translations for UI anchors and container sizing/layout options, including the Expand/Shrink behaviors.
 - QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and editor terminology for manual review.
 - Weblate: 25,637 / 29,722 translated (86.3%), 0 fuzzy, 1,772 failing checks (unchanged).
+
+### Batch 244
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all 24 batch translations match).
+- Added translations for FlowContainer/CenterContainer descriptions and keyboard/controller focus navigation.
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and editor terminology for manual review.
+- Weblate: 25,661 / 29,722 translated (86.3%), 0 fuzzy, 1,773 failing checks (up by 1).
