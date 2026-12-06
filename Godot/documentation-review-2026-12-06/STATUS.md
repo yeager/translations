@@ -575,3 +575,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on shader baking and occlusion culling; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 22,173 translated, 7,549 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 74.6%; failing checks are 1,565 after correcting one RST cross-reference placement.
 - Preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 083
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on LOD, instancing, lighting and large worlds; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 22,193 translated, 7,509 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 74.6%; failing checks remain 1,565.
+- Applied `tillgång` to game content and retained `resurs` for Resource types; preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed (one punctuation note); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
