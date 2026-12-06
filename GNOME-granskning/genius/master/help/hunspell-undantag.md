@@ -59,3 +59,4 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `sekantfunktionen`, `sinusfunktionen`, `tangensfunktionen` — korrekta sammansättningar för de matematiska funktionerna; Hunspell saknar dessa böjningsformer.
 - `n:e` — ordinalform där GEL-variabeln `n` får svensk ordinalsuffix.
 - `Planetmath`, `Mathworld` — namnformer i källans länktext till matematiska uppslagsverk.
+- `moduli` — etablerad latinsk pluralform av modulus i matematiskt sammanhang.
