@@ -36040,7 +36040,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="2362" />
                   <source>File “%1” seems not corrupted</source>
-                  <translation>Filen ”%1” verkar inte vara trasig</translation>
+                  <translation>Filen ”%1” verkar vara oskadad</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="2363" />
@@ -36056,7 +36056,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="2368" />
                   <source>This file contains errors that could cause MuseScore Studio to malfunction. Please fix those at the earliest, to prevent crashes and further corruptions.</source>
-                  <translation>Filen innehåller fel som skulle kunna leda till att MuseScore Studio inte fungerar korrekt. Åtgärda dessa så fort som möjligt, för att förhindra krascher och att annat går sönder.</translation>
+                  <translation>Filen innehåller fel som kan få MuseScore Studio att sluta fungera. Åtgärda felen så snart som möjligt för att undvika programkrascher och ytterligare skador på filen.</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="113" />
@@ -36097,7 +36097,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1556" />
                   <source>This score has become corrupted and contains errors. You can fix the errors manually, or save the score to your computer and get help for this issue on MuseScore.org.</source>
-                  <translation>Det här partituret gick sönder och innehåller fel. Du kan laga felen manuellt, eller spara partituret till din dator och få hjälp på MuseScore.org.</translation>
+                  <translation>Partituret har skadats och innehåller fel. Du kan rätta felen manuellt eller spara partituret på datorn och be om hjälp på MuseScore.org.</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1564" />
@@ -36113,17 +36113,17 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1592" />
                   <source>This score has become corrupted and contains errors</source>
-                  <translation>Partituret är trasigt och innehåller fel</translation>
+                  <translation>Partituret har skadats och innehåller fel</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1596" />
                   <source>You can continue saving it locally, although the file may become unusable. You can try to fix the errors manually, or get help for this issue on MuseScore.org.</source>
-                  <translation>Du kan fortsätta att spara den lokalt, men filen kanske inte går att använda. Du kan försöka att åtgärda felen manuellt, eller få hjälp med problemet på MuseScore.org.</translation>
+                  <translation>Du kan fortsätta spara partituret lokalt, men filen kan bli oanvändbar. Du kan försöka rätta felen manuellt eller be om hjälp på MuseScore.org.</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1598" />
                   <source>You can continue saving it locally, although the file may become unusable. To preserve your score, revert to the last saved version, or fix the errors manually. You can also get help for this issue on MuseScore.org.</source>
-                  <translation>Du kan fortsätta att spara det lokalt, men filen kanske inte går att använda. För att bevara ditt partitur, återgå till den senast sparade versionen, eller åtgärda felen manuellt. Du kan också få hjälp med problemet på MuseScore.org.</translation>
+                  <translation>Du kan fortsätta spara partituret lokalt, men filen kan bli oanvändbar. Bevara partituret genom att återställa den senast sparade versionen eller rätta felen manuellt. Du kan också be om hjälp på MuseScore.org.</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1606" />
@@ -36138,7 +36138,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1648" />
                   <source>This score is corrupted. You can get help for this issue on MuseScore.org.</source>
-                  <translation>Det här partituret är trasigt. Du kan få hjälp på MuseScore.org.</translation>
+                  <translation>Partituret är skadat. Du kan få hjälp med problemet på MuseScore.org.</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1651" />
@@ -36522,7 +36522,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/DeleteCloudScoreDialog.qml" line="95" />
                   <source>I understand that deleting is permanent and can’t be undone.</source>
-                  <translation>Jag förstår att radering är permanent och att filen inte kan återskapas.</translation>
+                  <translation>Jag förstår att raderingen är permanent och inte går att ångra.</translation>
             </message>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/DeleteCloudScoreDialog.qml" line="130" />
@@ -36676,7 +36676,7 @@ misslyckades: %2</translation>
                   <source>You can convert up to %n image(s) at a time. Remove some images and try again.</source>
                   <translation>
                         <numerusform>Du kan konvertera upp till %n bild samtidigt. Ta bort några bilder och försök igen.</numerusform>
-                        <numerusform>Du kan konvertera upp till %n bild(er) samtidigt. Ta bort några bilder och försök igen.</numerusform>
+                        <numerusform>Du kan konvertera upp till %n bilder samtidigt. Ta bort några bilder och försök igen.</numerusform>
                   </translation>
             </message>
             <message>
@@ -36897,7 +36897,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="44" />
                   <source>We’ll notify you once the score is ready to open. You can check the status of the score in %1.</source>
-                  <translation>Vi kommer att meddela dig när partituret kan öppnas. Du kan kontrollera partiturets status i %1.</translation>
+                  <translation>Vi meddelar dig när partituret är klart att öppna. Du kan följa statusen i %1.</translation>
             </message>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="203" />
@@ -36911,7 +36911,7 @@ misslyckades: %2</translation>
             </message>
             <message>
                   <source>We’ll notify you once the score is ready to open. You can check the status of the score in Home &gt; Scores.</source>
-                  <translation>Vi kommer att meddela dig när partituret kan öppnas. Du kan kontrollera partiturets status i Hem &gt; Partitur.</translation>
+                  <translation>Vi meddelar dig när partituret är klart att öppna. Du kan följa statusen under Hem &gt; Partitur.</translation>
             </message>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="144" />
@@ -36973,7 +36973,7 @@ misslyckades: %2</translation>
                   <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityRatingPanel.qml" line="37" />
                   <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityRatingPanel.qml" line="72" />
                   <source>We’re always improving our score conversion accuracy. Let us know how we did with this one.</source>
-                  <translation>Vi förbättrar konstant vår process för att konvertera noter. Tala gärna om för oss hur det gick den här gången.</translation>
+                  <translation>Vi arbetar kontinuerligt med att förbättra resultatet från notkonverteringen. Berätta gärna vad du tycker om resultatet.</translation>
             </message>
             <message>
                   <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="62" />
@@ -37269,7 +37269,7 @@ misslyckades: %2</translation>
                   <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/TermsOfUseCheckBox.qml" line="35" />
                   <source>I agree to the %1 and confirm my use doesn’t infringe anyone’s copyright or other rights.</source>
                   <extracomment>%1 is the "Terms of Use" link</extracomment>
-                  <translation>Jag godkänner %1 och bekräftar att mitt bruk inte kommer att göra intrång på någons upphovsrätt eller andra rättigheter.</translation>
+                  <translation>Jag godkänner %1 och bekräftar att min användning inte gör intrång i någons upphovsrätt eller andra rättigheter.</translation>
             </message>
       </context>
       <context>
@@ -38612,7 +38612,7 @@ misslyckades: %2</translation>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="658" />
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="665" />
                   <source>Please try again later, or get help for this problem on Audio.com.</source>
-                  <translation>Försök igen senare, eller få hjälp med problemet på Audio.com.</translation>
+                  <translation>Försök igen senare eller få hjälp med problemet på Audio.com.</translation>
             </message>
             <message>
                   <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="661" />
