@@ -1,7 +1,7 @@
 {
   "project": "Python 3.14",
   "base_snapshot_reviewed_rows": 57,
-  "overlay_reviewed_rows": 191,
+  "overlay_reviewed_rows": 201,
   "readback_verified": true,
   "changes": [
     {
@@ -1170,7 +1170,7 @@
       "id": "o:python-doc:p:python-314:r:builtins--constants:s:aa59fa9535c05debbf51ac0c9f3a12ac:l:sv",
       "resource": "o:python-doc:p:python-314:r:builtins--constants",
       "source": "The same as the ellipsis literal \"``...``\", an object frequently used to indicate that something is omitted. Assignment to ``Ellipsis`` is possible, but assignment to  ``...`` raises a :exc:`SyntaxError`. ``Ellipsis`` is the sole instance of the :class:`types.EllipsisType` type.",
-      "target": "Samma objekt som ellipslitteralen \"``...``\", som ofta används för att visa att något har utelämnats. Det går att tilldela namnet ``Ellipsis``, men inte ``...``; det senare ger upphov till :exc:`SyntaxError`. ``Ellipsis`` är den enda instansen av typen :class:`types.EllipsisType`.",
+      "target": "Samma objekt som Python-uttrycket ``...`` representerar; det används ofta för att visa att något har utelämnats. Det går att tilldela namnet ``Ellipsis``, men inte ``...``; det senare ger upphov till :exc:`SyntaxError`. ``Ellipsis`` är den enda instansen av typen :class:`types.EllipsisType`.",
       "reviewed": true
     },
     {
@@ -1339,6 +1339,76 @@
       "resource": "o:python-doc:p:python-314:r:c-api--arg",
       "source": ":c:func:`PyArg_ParseTupleAndKeywords` only: Indicates that the remaining arguments in the Python argument list are keyword-only. They are optional if ``|`` was specified before ``$``, and required otherwise. ``|`` cannot be specified after ``$``. For example, the format string ``\"O|O$O\"`` corresponds to the Python signature ``f(a, b=None, *, c=None)``, and the format string ``\"OO$OO\"`` corresponds to ``f(a, b, *, c, d)``.",
       "target": ":c:func:`PyArg_ParseTupleAndKeywords` enbart: Markerar att de återstående argumenten i Pythons argumentlista endast kan anges med nyckelord. De är valfria om ``|`` anges före ``$`` och obligatoriska annars. ``|`` kan inte anges efter ``$``. Till exempel motsvarar formatsträngen ``\"O|O$O\"`` Python-signaturen ``f(a, b=None, *, c=None)``, medan formatsträngen ``\"OO$OO\"`` motsvarar ``f(a, b, *, c, d)``.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--function:s:1959c07f3369748142cf56f9b41dad63:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--function",
+      "source": "In the free-threaded build, direct access to mutable fields requires synchronization if another thread may modify the function. See :ref:`freethreading-extensions-howto`.",
+      "target": "I det fritt trådade bygget kräver direkt åtkomst till föränderliga fält synkronisering om en annan tråd kan ändra funktionen. Se :ref:`freethreading-extensions-howto`.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--function:s:0ec8e6dc945ee79336047aaf5ec78c83:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--function",
+      "source": "In the free-threaded build, if the attribute may be modified concurrently, convert the borrowed reference to a strong reference with :c:func:`Py_XNewRef` immediately, before calling any other Python API. The same applies to :c:func:`PyFunction_GET_MODULE`.",
+      "target": "Om attributet kan ändras samtidigt i det fritt trådade bygget ska du omedelbart, innan du anropar något annat Python-API, omvandla den lånade referensen till en stark referens med :c:func:`Py_XNewRef`. Detsamma gäller :c:func:`PyFunction_GET_MODULE`.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--function:s:f7796340c78e9d1e76231a5d2896b934:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--function",
+      "source": "Set the keyword-only argument default values of the function object *op*. *defaults* must be a dictionary of keyword-only arguments or ``Py_None``.",
+      "target": "Ställ in standardvärdena för nyckelordsargumenten i funktionsobjektet *op*. *defaults* måste vara en ordbok över nyckelordsargument eller ``Py_None``.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--function:s:1b8c72cc7660421981af0cea64d3cf1a:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--function",
+      "source": "This function returns ``0`` on success, and returns ``-1`` with an exception set on failure.",
+      "target": "Vid framgång returnerar funktionen ``0``. Vid fel returnerar den ``-1`` och anger ett undantag.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--function:s:b2abe61442ca2663a65d50159b9e9591:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--function",
+      "source": "Apply the macro *V* to each suffix of :c:type:`PyFunction_WatchEvent` constants. Currently expands to ``V(CREATE) V(DESTROY) V(MODIFY_CODE) V(MODIFY_DEFAULTS) V(MODIFY_KWDEFAULTS) V(MODIFY_QUALNAME)``. The macro *V* must accept one event name and supply any punctuation needed between expansions.",
+      "target": "Använd makrot *V* på varje suffix i konstanterna :c:type:`PyFunction_WatchEvent`. För närvarande expanderas det till ``V(CREATE) V(DESTROY) V(MODIFY_CODE) V(MODIFY_DEFAULTS) V(MODIFY_KWDEFAULTS) V(MODIFY_QUALNAME)``. Makrot *V* måste ta emot ett händelsenamn och lägga till eventuell interpunktion som behövs mellan expansionerna.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--gen:s:ad0e61290837e7dce03a4c10a20909e8:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--gen",
+      "source": "Generator objects are what Python uses to implement generator iterators. They are normally created by calling a generator function, rather than explicitly calling :c:func:`PyGen_New` or :c:func:`PyGen_NewWithQualName`.",
+      "target": "Generatorobjekt är det Python använder för att implementera iteratorer från generatorfunktioner. De skapas vanligtvis genom att anropa en generatorfunktion, i stället för att uttryckligen anropa :c:func:`PyGen_New` eller :c:func:`PyGen_NewWithQualName`.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--gen:s:a289a1a31611b34030d70baf6b302b51:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--gen",
+      "source": "Create and return a new generator object based on the *frame* object. A reference to *frame* is \":term:`stolen <steal>`\" by this function (even on error). The argument must not be ``NULL``.",
+      "target": "Skapa och returnera ett nytt generatorobjekt baserat på objektet *frame*. En referens till *frame* \":term:`stulen <steal>`\" av den här funktionen (även vid fel). Argumentet får inte vara ``NULL``.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--gen:s:8e5605aa8727842e63d8b84960d7aa86:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--gen",
+      "source": "Create and return a new generator object based on the *frame* object, with ``__name__`` and ``__qualname__`` set to *name* and *qualname*. A reference to *frame* is \":term:`stolen <steal>`\" by this function (even on error).  The *frame* argument must not be ``NULL``.",
+      "target": "Skapa och returnera ett nytt generatorobjekt baserat på objektet *frame*, med ``__name__`` och ``__qualname__`` satta till *name* respektive *qualname*. En referens till *frame* \":term:`stulen <steal>`\" av den här funktionen (även vid fel). Argumentet *frame* får inte vara ``NULL``.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--gen:s:1320ae0cccf0ef6e318fcbf03792507a:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--gen",
+      "source": "Create a new asynchronous generator wrapping *frame*, with ``__name__`` and ``__qualname__`` set to *name* and *qualname*. *frame* is \":term:`stolen <steal>`\" by this function (even on error) and must not be ``NULL``.",
+      "target": "Skapa en ny asynkron generator som omsluter *frame*, med ``__name__`` och ``__qualname__`` satta till *name* respektive *qualname*. Referensen till *frame* \":term:`stulen <steal>`\" av den här funktionen (även vid fel) och får inte vara ``NULL``.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--gen:s:f25f36608e0fa604125cdbc5b5ea4184:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--gen",
+      "source": "This is an API that was included in Python's C API by mistake.",
+      "target": "Det här API:et togs med i Pythons C API av misstag.",
       "reviewed": true
     }
   ],
