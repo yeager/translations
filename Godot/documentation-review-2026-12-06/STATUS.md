@@ -1758,3 +1758,9 @@
 - Downloaded the full current PO, reviewed 24 consecutive empty entries on splash-screen behavior, transparent windows, and always-on-top overlays, then uploaded the complete PO through the Weblate API.
 - Exact readback verified all 29,722 entries: the 24 intended changes match, and all other entries match the pre-upload file. Weblate now reports 26,309 translated (88.5%), 3,413 empty, 0 fuzzy, and 1,810 units with failing checks.
 - Preserved every ProjectSettings reference target, inline value, code token, and markup. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and Swedish triple-letter scan passed. Hunspell flags here are identifiers and reference markup, with `musinmatning` manually reviewed as a valid compound.
+
+## Batch 272
+
+- Downloaded the full current PO and translated 24 consecutive empty entries on window overlays, high-DPI scaling, screen readers, application integration, and reducing resource use; uploaded the full catalog using the Weblate API.
+- Exact readback confirmed precisely the 24 intended changes and no change to any other entry. Weblate reports 26,333 translated (88.6%), 3,389 empty, 0 fuzzy, and 1,810 units with failing checks.
+- Preserved Sphinx targets, exact project setting names, markup, code values, and external link destinations. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are Godot identifiers and technical terminology.

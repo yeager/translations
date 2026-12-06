@@ -561,3 +561,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | overlay window | överläggsfönster | Window shown over other application windows. |
 | borderless window | fönster utan kantlinjer | Window without a movable or visible border. |
 | keyboard input / mouse input | tangentbordsinmatning / musinmatning | Input received by a window. |
+| screen reader | skärmläsare | Assistive technology that reads UI content aloud. |
+| braille display | punktskriftsdisplay | Assistive output device. |
+| high-DPI display | bildskärm med hög pixeltäthet | Use for high-density displays; prefer readable prose over the acronym. |
+| hybrid GPU | hybridgrafik | System with integrated and discrete graphics processors. |
+| native icon | plattformsspecifik ikon | Icon styled and packaged for the operating system. |
+| mouse passthrough | vidarebefordran av musinmatning | Overlay window lets mouse input reach the background application. |
