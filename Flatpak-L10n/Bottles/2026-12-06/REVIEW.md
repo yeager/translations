@@ -12,7 +12,7 @@ Datum: 2026-12-06
 
 ## Ändringar
 
-Tre interpunktionsförbättringar föreslogs i Hosted Weblate:
+Tre interpunktionsförbättringar identifierades lokalt:
 
 | Källtext | Nuvarande svenska | Förslag |
 |---|---|---|
@@ -20,7 +20,7 @@ Tre interpunktionsförbättringar föreslogs i Hosted Weblate:
 | `States list retrieved successfully!` | `Tillståndslistan hämtades.` | `Tillståndslistan hämtades!` |
 | `State {0} restored successfully!` | `Tillståndet {0} återställdes.` | `Tillståndet {0} återställdes!` |
 
-Weblate visar förslagen, men översättningen är låst eftersom den automatiska arkivsammanslagningen misslyckas. De kan inte bli aktiv översättning förrän projektets Weblate-synkfel är åtgärdat. Den lokala `sv-reviewed.po` är en granskningskopia som innehåller just dessa tre förslag, inte en fil att skicka som separat PR.
+Weblate-gränssnittet tog emot förslagen men lade felaktigt in både punkt och utropstecken med extra mellanrum (`… . !`). Alla tre förslagen avvisades i Weblate med förklaring. Den aktiva översättningen är låst eftersom den automatiska arkivsammanslagningen misslyckas. Den lokala `sv-reviewed.po` är en granskningskopia med de tre korrekta rättelserna; den ska skickas via API när skrivbehörighet/synk åter fungerar.
 
 ## Kvalitetskontroller
 
@@ -33,6 +33,6 @@ Weblate visar förslagen, men översättningen är låst eftersom den automatisk
 
 ## Status
 
-- Weblate: 3 förslag inskickade; ingen aktiv post ändrades på grund av projektlås.
+- Weblate: gränssnittet sparade tre felaktigt formatterade förslag; alla tre avvisades. Inga förslag kvarstår och ingen aktiv post ändrades på grund av projektlås. API-token hittades inte i Secret Service eller miljön under den här körningen.
 - Upstream GitHub: ingen ny PR, eftersom fullgranskningen redan finns i sammanslagna PR #4944.
 - Lokal granskning: 3 förslag i `sv-reviewed.po`; inga andra källposter ändrade.
