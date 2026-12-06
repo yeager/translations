@@ -45,14 +45,14 @@
   },
   "review_progress": {
     "rows_reviewed_this_batch": 25,
-    "user_facing_strings_reviewed": 17,
-    "translations_changed_this_batch": 14,
-    "user_facing_strings_left_unchanged": 3,
-    "code_examples_reviewed_and_left_unchanged": 8,
-    "rows_reviewed_cumulative": 600,
+    "user_facing_strings_reviewed": 13,
+    "translations_changed_this_batch": 7,
+    "user_facing_strings_left_unchanged": 6,
+    "code_examples_reviewed_and_left_unchanged": 12,
+    "rows_reviewed_cumulative": 625,
     "catalog_entries": 2466,
-    "rows_remaining": 1866,
-    "translations_changed_cumulative": 285,
+    "rows_remaining": 1841,
+    "translations_changed_cumulative": 292,
     "submitted_to_damned_lies": false
   },
   "changed_entries": [
@@ -1765,6 +1765,48 @@
       "msgid": "Display a string and an expression with a colon to separate them.",
       "current": "Visa en sträng och ett uttryck med ett kolon mellan dem.",
       "proposed": "Visar en sträng och ett uttryck, åtskilda av ett kolon."
+    },
+    {
+      "po_entry": 602,
+      "msgid": "DisplayVariables (var1,var2,...)",
+      "current": "DisplayVariables (var1,var2,...)",
+      "proposed": "DisplayVariables (variabel1,variabel2,...)"
+    },
+    {
+      "po_entry": 606,
+      "msgid": "If called without arguments (must supply empty argument list) as <_:programlisting-1/> then all variables are printed including a stacktrace similar to <guilabel>Show user variables</guilabel> in the graphical version.",
+      "current": "Om anropad utan argument (måste skicka med tom argumentlista) som <_:programlisting-1/> så skrivs alla variabler ut inklusive ett stackspår liknande <guilabel>Visa användarvariabler</guilabel> i den grafiska versionen.",
+      "proposed": "Om funktionen anropas utan argument (du måste ändå ange en tom argumentlista), som i <_:programlisting-1/>, skrivs alla variabler ut tillsammans med ett stackspår, ungefär som i den grafiska versionens <guilabel>Visa användarvariabler</guilabel>."
+    },
+    {
+      "po_entry": 609,
+      "msgid": "error (str)",
+      "current": "error (str)",
+      "proposed": "error (sträng)"
+    },
+    {
+      "po_entry": 610,
+      "msgid": "Prints a string to the error stream (onto the console).",
+      "current": "Skriver ut en sträng till felflödet (till konsolen).",
+      "proposed": "Skriver ut en sträng till standardfelströmmen (konsolen)."
+    },
+    {
+      "po_entry": 621,
+      "msgid": "Displays the user manual.",
+      "current": "Visar användarmanualen.",
+      "proposed": "Visar användarhandboken."
+    },
+    {
+      "po_entry": 623,
+      "msgid": "print (str)",
+      "current": "print (str)",
+      "proposed": "print (sträng)"
+    },
+    {
+      "po_entry": 624,
+      "msgid": "Prints an expression and then print a newline. The argument <varname>str</varname> can be any expression. It is made into a string before being printed.",
+      "current": "Skriver ut ett uttryck och sedan en nyrad. Argumentet <varname>str</varname> kan vara ett godtyckligt uttryck. Det omvandlas till en sträng innan det skrivs ut.",
+      "proposed": "Skriver ut ett uttryck och avslutar med en radbrytning. Argumentet <varname>sträng</varname> kan vara vilket uttryck som helst. Innan uttrycket skrivs ut omvandlas det till en sträng."
     }
   ],
   "tm": {
@@ -1797,34 +1839,28 @@
     },
     "l10n_lint": {
       "errors": 0,
-      "warnings": 53,
-      "new_findings_vs_previous_batch": 0,
-      "removed_findings_vs_previous_batch": 0,
+      "warnings": 30,
+      "new_findings_vs_pre_batch_baseline": 0,
+      "removed_findings_vs_pre_batch_baseline": 0,
       "exit_status": 1,
-      "gtk_used": false
+      "gtk_used": false,
+      "option": "--allow-translated-varnames",
+      "source_commit": "d3e49d786794c69896bd372a3f1a3d511c408f6e"
     },
     "markup_and_placeholders": "passed",
-    "protected_inline_values": "passed; constant names, function identifiers, localized metavariables and DocBook markup validated",
+    "protected_inline_values": "passed; constant names, function identifiers and DocBook markup validated; the reviewed <varname>str</varname> metavariable is translated to <varname>sträng</varname>",
     "newline_check": "passed",
     "hunspell": {
       "dictionary": "sv_SE",
       "unknown_words": [
-        "CurrentTime",
-        "IsValue",
-        "Parse",
-        "SetFunctionFlags",
-        "SetHelp",
-        "SetHelpAlias",
-        "chdir"
+        "DisplayVariables",
+        "error",
+        "standardfelströmmen"
       ],
       "documented_exceptions": [
-        "CurrentTime",
-        "IsValue",
-        "Parse",
-        "SetFunctionFlags",
-        "SetHelp",
-        "SetHelpAlias",
-        "chdir"
+        "DisplayVariables",
+        "error",
+        "standardfelströmmen"
       ]
     },
     "gitleaks": {
@@ -1853,10 +1889,11 @@
     "Batch 21: posterna 501–525 granskades; 5 översättningar rättades, 10 översättningsbara poster behölls och 10 kod-/identifierarposter lämnades oförändrade. 525/2466 poster granskade i följd; 1941 återstår; 250 poster skiljer sig från originalfilen.",
     "Batch 22: posterna 526–550 granskades; 9 översättningar rättades, 4 användarsynliga poster behölls och 12 kod-/identifierarposter lämnades oförändrade. 550/2466 poster granskade i följd; 1916 återstår; 259 poster skiljer sig från originalfilen.",
     "Batch 23: posterna 551–575 granskades; 12 översättningar rättades, 5 användarsynliga poster behölls och 8 kod-/identifierarposter lämnades oförändrade. 575/2466 poster granskade i följd; 1891 återstår; 271 poster skiljer sig från originalfilen.",
-    "Batch 24: posterna 576–600 granskades; 14 översättningar rättades, 3 användarsynliga poster behölls och 8 GEL-ankare/funktionsidentifierare lämnades oförändrade. 600/2466 poster granskade i följd; 1866 återstår; 285 poster skiljer sig från originalfilen."
+    "Batch 24: posterna 576–600 granskades; 14 översättningar rättades, 3 användarsynliga poster behölls och 8 GEL-ankare/funktionsidentifierare lämnades oförändrade. 600/2466 poster granskade i följd; 1866 återstår; 285 poster skiljer sig från originalfilen.",
+    "Batch 25: posterna 601–625 granskades; 7 översättningar rättades, 6 användarsynliga poster behölls och 12 GEL-ankare/funktionsnamn/kodexempel lämnades oförändrade. 625/2466 poster granskade i följd; 1841 återstår; 292 poster skiljer sig från originalfilen."
   ],
-  "last_completed_batch": 24,
-  "last_batch_report": "report-part-24.json",
+  "last_completed_batch": 25,
+  "last_batch_report": "report-part-25.json",
   "batches": [
     1,
     2,
@@ -1881,45 +1918,39 @@
     21,
     22,
     23,
-    24
+    24,
+    25
   ],
   "tm_update": {
     "component": "genius/master/help",
-    "review_batch": 24,
-    "reviewed_semantic_pairs": 17,
-    "changed_pairs": 14,
-    "unchanged_semantic_pairs": 3,
-    "tm_project_pairs_verified": 17,
-    "tm_project_pairs_updated": 14,
+    "review_batch": 25,
+    "reviewed_semantic_pairs": 13,
+    "changed_pairs": 7,
+    "unchanged_semantic_pairs": 6,
+    "tm_project_pairs_verified": 13,
+    "tm_project_pairs_updated": 7,
     "new_pairs_added": 0,
     "missing_pairs": 0,
     "wrong_pairs": 0,
-    "code_examples_excluded": 8,
+    "code_examples_excluded": 12,
     "project": "gnome:reviewed/genius/master/help",
-    "tmx_sha256": "02ff59cdcdb0a68e3368193b4c5da1e9595335ededf66122569679b27f622413",
-    "tmx_bytes": 99456971,
+    "tmx_sha256": "3180eed2fa98ccfc094e3cebc8479c01f4b97e77fea782762516fe48b7fd6a25",
+    "tmx_bytes": 99457049,
     "tmx_total_units": 309975,
     "tmx_unique_en_sv_pairs": 163545,
     "existing_pair_count": {
-      "IsValue (arg)": 1,
-      "Parse (str)": 1,
-      "Parses but does not evaluate a string. Note that certain pre-computation is done during the parsing stage.": 1,
-      "SetFunctionFlags (id,flags...)": 1,
-      "Set flags for a function, currently <literal>\"PropagateMod\"</literal> and <literal>\"NoModuloArguments\"</literal>. If <literal>\"PropagateMod\"</literal> is set, then the body of the function is evaluated in modular arithmetic when the function is called inside a block that was evaluated using modular arithmetic (using <literal>mod</literal>). If <literal>\"NoModuloArguments\"</literal>, then the arguments of the function are never evaluated using modular arithmetic.": 1,
-      "SetHelp (id,category,desc)": 1,
-      "Set the category and help description line for a function.": 1,
-      "SetHelpAlias (id,alias)": 1,
-      "Sets up a help alias.": 1,
-      "chdir (dir)": 1,
-      "Changes current directory, same as the <command>cd</command>.": 1,
-      "Returns the current UNIX time with microsecond precision as a floating point number. That is, returns the number of seconds since January 1st 1970.": 1,
-      "display (str,expr)": 1,
-      "Display a string and an expression with a colon to separate them.": 1
+      "DisplayVariables (var1,var2,...)": 1,
+      "If called without arguments (must supply empty argument list) as <_:programlisting-1/> then all variables are printed including a stacktrace similar to <guilabel>Show user variables</guilabel> in the graphical version.": 1,
+      "error (str)": 1,
+      "Prints a string to the error stream (onto the console).": 1,
+      "Displays the user manual.": 1,
+      "print (str)": 1,
+      "Prints an expression and then print a newline. The argument <varname>str</varname> can be any expression. It is made into a string before being printed.": 1
     },
     "gitleaks_findings": 0,
-    "commit": "e2a5386f8cedd02b30d71eb5ba38cb529faee550",
+    "commit": "65d9ed530035439413c43e06dfbb62024b221e61",
     "pushed_to_main": true,
     "remote_main_verified": true,
-    "cumulative_reviewed_semantic_pairs": 405
+    "cumulative_reviewed_semantic_pairs": 418
   }
 }

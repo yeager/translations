@@ -25,3 +25,5 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `modulovärde`, `modulovärdet` — matematisk term för värdet som används vid modulär aritmetik.
 - `IsBoolean`, `IsDefined`, `IsFunction`, `IsFunctionOrIdentifier`, `IsFunctionRef`, `IsMatrix`, `IsNull`, `IsString` — GEL-funktionsidentifierare som ska behålla exakt stavning.
 - `CurrentTime`, `IsValue`, `Parse`, `SetFunctionFlags`, `SetHelp`, `SetHelpAlias`, `chdir` — GEL-funktionsnamn/kommandon som ska behålla källans exakta stavning.
+- `DisplayVariables`, `error` — GEL-funktionsnamn som behåller exakt källstavning.
+- `standardfelströmmen` — svensk sammansättning för standard error stream; följer GNOME-TM.
