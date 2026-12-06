@@ -1764,3 +1764,9 @@
 - Downloaded the full current PO and translated 24 consecutive empty entries on window overlays, high-DPI scaling, screen readers, application integration, and reducing resource use; uploaded the full catalog using the Weblate API.
 - Exact readback confirmed precisely the 24 intended changes and no change to any other entry. Weblate reports 26,333 translated (88.6%), 3,389 empty, 0 fuzzy, and 1,810 units with failing checks.
 - Preserved Sphinx targets, exact project setting names, markup, code values, and external link destinations. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are Godot identifiers and technical terminology.
+
+## Batch 273
+
+- Downloaded the full PO and completed 24 empty strings about performance and mobile support, unit testing, and portable/self-contained applications; also corrected one existing translation in the custom user directory section. Uploaded the complete catalog through the Weblate API.
+- Exact readback confirmed 25 intended changes (24 new translations and 1 correction) and no other catalog changes. Weblate reports 26,357 translated (88.7%), 3,365 empty, 0 fuzzy, and 1,810 units with failing checks.
+- Preserved project-setting references, markup, code values, product names, and links. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are source identifiers, formats, and technical compounds.

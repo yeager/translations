@@ -567,3 +567,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | hybrid GPU | hybridgrafik | System with integrated and discrete graphics processors. |
 | native icon | plattformsspecifik ikon | Icon styled and packaged for the operating system. |
 | mouse passthrough | vidarebefordran av musinmatning | Overlay window lets mouse input reach the background application. |
+| screen tearing | bildrivning | Visual artifact caused by unsynchronized frame updates. |
+| unit test / unit testing | enhetstest / enhetstestning | Use for software testing at unit level. |
+| portable application | portabelt program | Runs without installation and keeps configuration with its files. |
+| export template | exportmall | Godot build template used when exporting a project. |
+| V-Sync | V-Sync | Keep the established Godot capitalization and hyphenation. |
