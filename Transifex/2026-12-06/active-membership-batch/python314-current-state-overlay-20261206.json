@@ -1,7 +1,7 @@
 {
   "project": "Python 3.14",
   "base_snapshot_reviewed_rows": 57,
-  "overlay_reviewed_rows": 358,
+  "overlay_reviewed_rows": 369,
   "readback_verified": true,
   "changes": [
     {
@@ -2497,17 +2497,94 @@
       "reviewed": true
     },
     {
-      "id": "o:python-doc:p:python-314:r:c-api--index:s:a0d873ed176d6cfa4dd1aeeea248e7e7:l:sv",
-      "resource": "o:python-doc:p:python-314:r:c-api--index",
-      "source": "Python/C API reference manual",
-      "target": "Referenshandbok för Python/C API",
-      "reviewed": true
-    },
-    {
       "id": "o:python-doc:p:python-314:r:c-api--index:s:0f6fc18a7b267d2fe8c33436affd513f:l:sv",
       "resource": "o:python-doc:p:python-314:r:c-api--index",
       "source": "This manual documents the API used by C and C++ programmers who want to write extension modules or embed Python.  It is a companion to :ref:`extending-index`, which describes the general principles of extension writing but does not document the API functions in detail.",
       "target": "Referenshandboken beskriver API:et för C- och C++-programmerare som vill skriva tilläggsmoduler eller bädda in Python. Den kompletterar :ref:`extending-index`, som beskriver de allmänna principerna för att utveckla tillägg men inte dokumenterar API-funktionerna i detalj.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--cell:s:195e3ee7038494d4b5f965abe142097b:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--cell",
+      "source": "Cell Objects",
+      "target": "Cellobjekt",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--cell:s:dd937cc77968d9f78ea8408ba808fdb6:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--cell",
+      "source": "The C structure used for cell objects.",
+      "target": "Den C-struktur som används för cellobjekt.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--cell:s:eaa09f4d6de207f619fb6f1bd02d5fdc:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--cell",
+      "source": "The type object corresponding to cell objects.",
+      "target": "Typobjektet som motsvarar cellobjekt.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--cell:s:74bfe5e5de2955b05168248ed185661b:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--cell",
+      "source": "Return true if *ob* is a cell object; *ob* must not be ``NULL``.  This function always succeeds.",
+      "target": "Returnera sant om *ob* är ett cellobjekt. *ob* får inte vara ``NULL``. Funktionen lyckas alltid.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--cell:s:9b5e4002c61c1a0a2c7070c8c75e3316:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--cell",
+      "source": "Create and return a new cell object containing the value *ob*. The parameter may be ``NULL``.",
+      "target": "Skapar och returnerar ett nytt cellobjekt som innehåller värdet *ob*. Parametern kan vara ``NULL``.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--cell:s:7ce5a276a363f92db29de9db35d56d45:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--cell",
+      "source": "Return the contents of the cell *cell*, which can be ``NULL``. If *cell* is not a cell object, returns ``NULL`` with an exception set.",
+      "target": "Returnera innehållet i cellen *cell*. *cell* får vara ``NULL``. Om *cell* inte är ett cellobjekt returnerar funktionen ``NULL`` och utlöser ett undantag.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--cell:s:b884089caf35c4bedc14b7a6b3e02044:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--cell",
+      "source": "Return the contents of the cell *cell*, but without checking that *cell* is non-``NULL`` and a cell object.",
+      "target": "Returnera innehållet i cellen *cell* utan att kontrollera att *cell* är ett icke-``NULL``-cellobjekt.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--cell:s:02a67cf04a887038607aeac11b72a027:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--cell",
+      "source": "Set the contents of the cell object *cell* to *value*.  This releases the reference to any current content of the cell. *value* may be ``NULL``.  *cell* must be non-``NULL``.",
+      "target": "Ange att cellobjektet *cell* ska innehålla *value*. Den aktuella referensen i cellen frigörs. *value* får vara ``NULL``. *cell* får inte vara ``NULL``.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--cell:s:65a6944cecb2228e4f581252dee234fa:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--cell",
+      "source": "On success, return ``0``. If *cell* is not a cell object, set an exception and return ``-1``.",
+      "target": "Vid framgång returnerar funktionen ``0``. Om *cell* inte är ett cellobjekt utlöser den ett undantag och returnerar ``-1``.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--cell:s:ba854cb9ce30ac109a58fbaae2f3e768:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--cell",
+      "source": "Sets the value of the cell object *cell* to *value*.  No reference counts are adjusted, and no checks are made for safety; *cell* must be non-``NULL`` and must be a cell object.",
+      "target": "Ange värdet i cellobjektet *cell* till *value*. Referensräknarna justeras inte och inga säkerhetskontroller görs. *cell* får inte vara ``NULL`` och måste vara ett cellobjekt.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--objimpl:s:9c2005d3925d2d1c300397a1da9ebb6e:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--objimpl",
+      "source": "Object Implementation Support",
+      "target": "Stöd för implementering av objekt",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:c-api--objimpl:s:adb52430988fb03e88f0d28079759b8b:l:sv",
+      "resource": "o:python-doc:p:python-314:r:c-api--objimpl",
+      "source": "This chapter describes the functions, types, and macros used when defining new object types.",
+      "target": "I detta kapitel beskrivs de funktioner, typer och makron som används vid definition av nya objekttyper.",
       "reviewed": true
     }
   ],
