@@ -258,3 +258,11 @@
 - Verified exact entry-by-entry changes: 21,257 translated, 8,465 empty, 0 fuzzy of 29,722; 20 entries match the verified readback. Documentation is 71.5%; failing checks remain 1,563.
 - Preserved service-worker, DevTools and PowerShell control labels where they are literal UI values; reused Godot's localized project-setting labels. Kept all button directives, keyboard shortcuts, command lines, API refs, and code values exact.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, markup/URL/code checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10. Hunspell flags were reviewed as software names, UI labels, identifiers, and technical compounds.
+
+
+## Batch 038
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on macOS Gatekeeper and Android Gradle builds, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 21,277 translated, 8,445 empty, 0 fuzzy of 29,722; 20 changed records match the verified readback. Documentation is 71.6%; failing checks are 1,563.
+- Preserved macOS security caveats, commands, RST markup, Android build terminology, API references and links. Fixed a newly introduced inconsistent-reStructuredText check by retaining the source emphasis as `*inte*`.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish triple-letter scan and markup/code checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as software names, identifiers and technical terms.
