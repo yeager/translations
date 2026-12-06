@@ -721,3 +721,10 @@
 - Kept the Godot editor tab name `AssetLib` as a product/UI identifier, consistent with the existing Swedish Godot docs, while translating ordinary asset/library references elsewhere as `tillgång`/`tillgångsbibliotek`.
 - Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback. Weblate reports 22,640 translated, 7,082 empty, 0 fuzzy of 29,722 (76.1%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as technical terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 107
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on main-screen and import plugins. Used `resurs` for Godot resource objects and translated descriptions, import formats, parameters and UI prose while preserving API names and code.
+- Corrected the example lead-in punctuation to match the required colon; Weblate reports no failing checks in this batch.
+- Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback. Weblate reports 22,660 translated, 7,062 empty, 0 fuzzy of 29,722 (76.2%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as technical terms. Full-catalog `msgfmt --check` passed.
