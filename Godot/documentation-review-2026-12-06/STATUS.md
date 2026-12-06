@@ -1168,3 +1168,9 @@
 - Reviewed the next 24 strings covering integer/unsigned bit conversions, vector math functions, and matrix component multiplication. Preserved all API names, signatures, and inline references.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,324/29,722 translated (81.8%), 0 fuzzy. Weblate failing checks: 1,682.
 - `msgfmt --check`, delta terminology/general/capitalization lints, and `svlang skrivregler` passed. Hunspell candidates were API identifiers and accepted technical vocabulary. No triple-letter runs in this batch.
+
+## Batch 181
+
+- Reviewed 24 strings covering matrix functions and vector length/distance/dot/cross/normalize/reflection signatures. Preserved all identifiers, math expressions, and cross-references.
+- Full catalog upload accepted 24 translations; readback had zero mismatches: 24,348/29,722 translated (81.9%), 0 fuzzy. Weblate failing checks: 1,682.
+- `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as function names and accepted technical vocabulary. No triple-letter runs in this batch.
