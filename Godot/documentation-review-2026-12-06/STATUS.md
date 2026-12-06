@@ -1506,3 +1506,10 @@
 - Added translations for shader uniforms, terrain displacement, Fresnel approximation, and the VisualShader editor tutorial.
 - QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan (excluding URLs/code) passed. Hunspell flags code identifiers and editor terminology for manual review.
 - Weblate: 25,397 / 29,722 translated (85.4%), 0 fuzzy, 1,750 failing checks (unchanged).
+
+### Batch 234
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all 24 batch translations match).
+- Added translations for VisualShader editor controls, node ports, grouping, and type descriptions; UI labels were localized in their markup.
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Swedish-letter triple scan passed. Hunspell flags code identifiers and editor terminology for manual review.
+- Weblate: 25,421 / 29,722 translated (85.5%), 0 fuzzy, 1,753 failing checks (up by 3, mainly source-identical shader declarations).
