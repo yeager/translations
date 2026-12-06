@@ -557,3 +557,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on rendering performance, batching and shader compilation; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 22,113 translated, 7,609 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 74.3%; failing checks remain 1,565.
 - Applied `tillgång` to game assets; preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed (one informational boundary-character note); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 080
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on shader and pipeline compilation; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 22,133 translated, 7,589 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 74.4%; failing checks remain 1,565.
+- Preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed (one informational boundary note); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
