@@ -5010,7 +5010,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/widgets/transposedialog.ui" line="189" />
          <source>By interval</source>
-         <translation>Enligt intervall</translation>
+         <translation>Med intervall</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/widgets/transposedialog.ui" line="203" />
@@ -5125,12 +5125,12 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/widgets/transposedialog.ui" line="312" />
          <source>Minor seventh</source>
-         <translation>Liten septima</translation>
+         <translation>Liten septim</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/widgets/transposedialog.ui" line="317" />
          <source>Major seventh</source>
-         <translation>Stor septima</translation>
+         <translation>Stor septim</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/widgets/transposedialog.ui" line="322" />
@@ -25923,7 +25923,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="50" />
          <source>Interval above</source>
-         <translation>Intervall över</translation>
+         <translation>Intervall ovanför</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="57" />
@@ -25954,7 +25954,7 @@ upptakt</translation>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="68" />
          <source>Interval below</source>
-         <translation>Intervall under</translation>
+         <translation>Intervall nedanför</translation>
       </message>
       <message>
          <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="86" />
