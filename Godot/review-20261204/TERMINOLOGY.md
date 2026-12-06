@@ -344,6 +344,11 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | Body Type / Shape Type | Kroppstyp / Formtyp | Localized Godot physics import properties. |
 | Decompose Convex | konvex uppdelning | Import option that decomposes a mesh into convex shapes. |
 | Navigation mesh | navigeringsnät | Generic navigation geometry; keep the Godot identifier `NavMesh` unchanged. |
+| simplification distance | förenklingsavstånd | Distance parameter controlling occluder mesh simplification. |
+| normal merge angle | normal-sammanslagningsvinkel | Angle threshold for preserving mesh edges during LOD generation. |
+| occluder mesh | ockluderarnät | Geometry used for occlusion culling; follows `mesh` → `nät`. |
+| external material resource | extern materialresurs | Material resource saved outside the imported scene file. |
+| lightmap UV | ljuskarta‑UV | Exact Godot property label; retain its nonbreaking hyphen. |
 | skin data | skin-data | Godot importer data associated with the `Skin` resource; preserve the class identifier. |
 | bone influence | beninfluens / beninfluenser | Influence of a skeleton bone on mesh vertex deformation. |
 | punctual light | punktformig ljuskälla | glTF light category; the context may include point, spot, and directional lights. |

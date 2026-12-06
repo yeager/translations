@@ -97,3 +97,10 @@
 - Verified exact entry-by-index changes: 20,796 translated, 8,926 empty, 0 fuzzy of 29,722; 20 changed entries on readback. A Weblate RST check found that translated text inside `:button:` changes the directive markup. Preserved `:button:\`Advanced...\`` exactly from the source; the check cleared. Weblate now reports 1,563 failing checks, matching the prior baseline.
 - Reused localized Godot labels for `Advanced...`, `Scene`, `Materials`, `Skip Import`, `Generate`, `Physics`, `Body Type`, `Shape Type`, `Static`, `Dynamic`, `Advanced`, `Precision`, and `Occluder` where those labels were outside fixed RST directives. Used the project glossary for `mesh` → `nät` and `occlusion culling` → `ocklusionseliminering`.
 - `msgfmt --check` and default, terminology, and capitalization `l10n-lint` checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API identifiers and technical terms. No Swedish letter triplets.
+
+## Batch 015
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on per-mesh occlusion settings, mesh and material tabs, external Mesh resources, shadow meshes, lightmap UVs, LODs, and external materials. Uploaded the full catalog and downloaded it again.
+- Verified exact entry-by-index changes: 20,816 translated, 8,906 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Weblate reports 1,563 failing checks, unchanged.
+- Reused exact localized property labels for `Förenklingsavstånd`, `Spara till fil`, `Skapa skuggmesher`, `Ljuskarta‑UV`, `Normal‑sammanslagningsvinkel`, `Använd extern`, and Godot's `Mesher`/`Material` tabs. Preserved `Mesh` class links and external-resource terminology.
+- `msgfmt --check` and default, terminology, and capitalization `l10n-lint` checks passed. Link targets, code, emphasis and URLs were checked. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms. No Swedish letter triplets.
