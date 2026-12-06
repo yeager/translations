@@ -244,3 +244,10 @@
 - Verified exact entry-by-entry changes: 21,216 translated, 8,506 empty, 0 fuzzy of 29,722; 20 entries match the verified readback. Documentation is 71.3%; failing checks remain 1,563.
 - Reused exact Godot setting labels for playback type, stream, thread support, extension support, VRAM compression, resize policy, PWA and offline page. Preserved project-setting suffixes, class refs, service-worker terminology and browser support details. Replaced `HTTP` with `serverhuvuden` after Weblate flagged new acronym capitalization in two entries; both unit checks now pass.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, markup/URL/code checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10. Hunspell flags were reviewed as identifiers, service-worker terminology, and technical compounds.
+
+## Batch 036
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty source strings on browser audio policies, web export security/CORS, HTML file serving, compression, and local web-server testing. One source string also occurs in the Web compiling guide, so the complete-file upload updated both occurrences; Weblate accepted 21 units.
+- Verified all 21 changed unit records against the readback: 21,237 translated, 8,485 empty, 0 fuzzy of 29,722. Documentation is 71.4%; failing checks remain 1,563.
+- Reused Godot's localized `Use Threads`, `Progressive Web App`, and `Enable` settings. Preserved URLs, file names/extensions, code identifiers, class refs and the Shift key markup. Translated repository as `kodförråd` and kept service-worker terminology.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, markup/URL/code checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10. Hunspell flags were reviewed as identifiers, service-worker terminology, UI labels, and technical compounds.
