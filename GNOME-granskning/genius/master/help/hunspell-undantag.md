@@ -112,3 +112,7 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `Kroneckerprodukt`, `Kroneckerprodukten`, `skevhermitesk` — etablerade svenska matematiska termer för Kroneckerprodukten respektive skevhermiteska matriser; saknas i den installerade Hunspell-ordlistan.
 - `Crout-`, `Cholesky-reduktion`, `Doolittles` — namn på metoder för LU-faktorisering; `Crout-` är första ledet i den sammansatta formen ”Crout- och/eller Cholesky-reduktion”.
 - `minoren`, `pivotkolumner` — svenska linjäralgebraiska termer för matrisminor och pivotkolumner; saknas i den installerade Hunspell-ordlistan.
+- `kolonnrum`, `kolonnrummet` — svensk matematisk fackterm för column space, använd som Genius term efter kontroll mot KTH-material.
+- `QR-faktoriseringen`, `hermiteska`, `unitära`, `seskvilinjär` — etablerade termer för QR-faktorisering, hermiteska/ unitära matriser och seskvilinjära former; ordlistan flaggar vissa böjningar.
+- `Rayleigh`, `Rayleigh-kvoten`, `Rayleigh–Ritz-kvoten`, `Rayleigh-förhållandet`, `Rayleigh-kvotiterationsmetoden`, `Ritz-kvoten` — namn och facktermer för Rayleigh-kvoten och dess iterationsmetod.
+- `maxiter`, `vecref`, `RayleighQuotientIteration` — faktiska GEL-argument och funktionsnamn; bevaras exakt.
