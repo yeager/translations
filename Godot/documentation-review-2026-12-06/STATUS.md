@@ -111,3 +111,10 @@
 - Verified exact entry-by-entry changes: 20,836 translated, 8,886 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.1%; failing checks remain 1,563, unchanged.
 - Reused exact editor labels for `Actions…`, `Extract Materials`, `Use External`, `Materials`, `Save to File`, `Path`, and `Retarget`. Followed established Godot prose for `Bone Rest`, `Bone Pose`, bone poses, `mesh` → `nät`, and asset/resource distinction.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, markup/link checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
+
+## Batch 017
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on humanoid skeleton profiles and animation retargeting, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 20,856 translated, 8,866 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.1%; failing checks remain 1,563.
+- Applied `tillgång` to a game asset, retained code identifiers, class refs, and `Bone Rest` terminology, and used Godot's established `högerhänt` coordinate-system terminology.
+- `msgfmt --check`, default/terminology/capitalization lint, markup checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
