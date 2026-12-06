@@ -21366,7 +21366,7 @@
         <message>
             <location filename="../instruments/instrumentsxml.h" line="75" />
             <source>Common</source>
-            <translation>Vanlig</translation>
+            <translation>Vanliga instrument</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="76" />
@@ -21429,7 +21429,7 @@
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1854" />
             <source>Free Reed</source>
-            <translation>Fritunga</translation>
+            <translation>Fritungeinstrument</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="2124" />
@@ -21439,22 +21439,22 @@
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3457" />
             <source>Percussion - Pitched</source>
-            <translation>Slagverk – stämt</translation>
+            <translation>Stämt slagverk</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3874" />
             <source>Percussion - Unpitched</source>
-            <translation>Slagverk – ostämt</translation>
+            <translation>Ostämt slagverk</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4768" />
             <source>Percussion - Marching</source>
-            <translation>Slagverk – marsch</translation>
+            <translation>Marschslagverk</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4816" />
             <source>Percussion - Body</source>
-            <translation>Slagverk – kropp</translation>
+            <translation>Kroppsslagverk</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4855" />
@@ -21469,12 +21469,12 @@
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5193" />
             <source>Electronic</source>
-            <translation>Elektronisk</translation>
+            <translation>Elektroniska instrument</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5483" />
             <source>Strings - Plucked</source>
-            <translation>Stränginstrument – knäppta</translation>
+            <translation>Knäppta stränginstrument</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6450" />
