@@ -525,3 +525,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | color modulation | färgmodulering | BBCode image/rule tint applied by modulation. |
 | URL target | målwebbadress | Destination address used by the `url` BBCode tag. |
 | alternative units | alternativa enheter | Image dimensions may be expressed as percentages or `em`. |
+| sprite sheet | spriteark | Image containing multiple sprites or frames. |
+| region rect | områdesrektangel | Rectangle selecting a subregion of a texture. |
+| assistive app | hjälpmedelsapp | Screen reader and other accessibility software. |
+| glyph spacing | glyfavstånd | Extra spacing applied between each glyph. |
+| space spacing | blankstegsavstånd | Extra spacing applied to the space character. |
