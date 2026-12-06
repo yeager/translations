@@ -1318,3 +1318,9 @@
 - Downloaded the full current PO and reviewed the next 24 entries on `defined()` checks and runtime `if` statements. Added 4 translations; left syntax directives/headings untranslated.
 - Full catalog upload accepted 4 translations. Readback and `msgfmt --check` verified all 4 exact changes: 24,813/29,722 translated (83.5%), 0 fuzzy. Weblate failing checks remain 1,704.
 - `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the no-three-identical-letters scan passed. One informational boundary-character notice is due to the translated text beginning with an RST reference; markup and target were retained.
+
+## Batch 206
+
+- Downloaded the full current PO and reviewed the next 24 entries on shader runtime branches, static branching, and VGPR register pressure. Added 3 Swedish translations; left directive/syntax-only entries untranslated.
+- Full catalog upload accepted 3 translations. Complete readback and `msgfmt --check` verified all 3 exact changes: 24,816/29,722 translated (83.5%), 0 fuzzy. Weblate failing checks remain 1,704.
+- Delta `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the Swedish triple-letter scan passed. Hunspell flags were reviewed as shader/graphics terms and compound forms.
