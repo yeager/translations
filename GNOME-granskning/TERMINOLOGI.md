@@ -1502,3 +1502,11 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Run dialog | dialogrutan Kör | Dialogrutan för att starta ett kommando. |
 | `load` command | `load` | Kommandonamn i Genius/GEL; översätt inte identifieraren. |
 | Office (Applications menu category) | Kontor | GNOME-kategorin för kontorsprogram. |
+| line plot | linjegraf | Graf för en funktion med en variabel; Genius hjälp skiljer den från grafer över ytor i tre dimensioner. |
+| surface plot | graf över yta | Genius hjälp använder detta om tredimensionella grafer över ytor. |
+| legend | teckenförklaring | Etiketten i Genius-gränssnittet för ritning av en grafs förklaring. |
+| axis labels | axelrubriker | Etiketten i Genius-gränssnittet för texten vid grafens axlar. |
+| Function line plot | Linjegraf för funktion | Fliknamn i Genius grafritningsfönster, återgivet i hjälptexten. |
+| Parametric (plot tab) | Parametrisk | Fliknamn i Genius grafritningsfönster. |
+| Fit dependent axis | Passa till beroende axel | Matchar den svenska etiketten i Genius-gränssnittet. |
+| Encapsulated PostScript | EPS | Genius-gränssnittet visar åtgärden som “Exportera som EPS”. |
