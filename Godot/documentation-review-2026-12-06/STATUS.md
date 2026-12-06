@@ -51,3 +51,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on 3D asset orientation, materials, suffixes, and import conventions, uploaded the full catalog, and downloaded it again.
 - Verified exact entry-by-entry changes: 20,676 translated, 9,046 empty, 0 fuzzy of 29,722; Weblate reports 1,563 failing checks, unchanged.
 - All uses of “asset” in this batch are translated as “tillgång”. `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. reStructuredText targets, links, inline code, suffix identifiers and Blender UI labels were checked. `svlang` rated the reviewed prose 10/10; Hunspell flags were reviewed as software, formats, and identifiers. No Swedish letter triplets.
+
+## Batch 009
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on 3D collision imports, Blender empty-object draw types, occluders, vehicle/rigid suffixes, animation loops, and material alpha, then uploaded the complete catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 20,696 translated, 9,026 empty, 0 fuzzy of 29,722. The API accepted 20 entries; readback contained exactly those 20 deltas. Weblate failing-check count was not queried after this batch.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. Preserved reStructuredText class/constant references, markup, suffixes, and Blender menu paths. `svlang` rated the reviewed prose 10/10. Hunspell flags were reviewed as software names, class/API identifiers, and technical compounds. No Swedish letter triplets.
