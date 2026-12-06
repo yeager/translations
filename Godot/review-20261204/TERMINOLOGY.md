@@ -462,3 +462,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | environment blend mode | blandningsläge för miljön | XR composition mode for virtual and real-world content. |
 | play area mode | läge för spelzonen | XR runtime configuration for the physical play area. |
 | orientation data | orienteringsdata | Hand-joint orientation tracking values. |
+| haptic pulse | haptisk puls | Tactile feedback emitted by an XR device. |
+| foveated rendering | foveerad rendering | Rendering technique that varies detail toward the viewer's gaze. |
+| rasterization rate map | rasteriseringsfrekvenskarta | Metal map used for foveated rendering. |
+| XR origin | XR-origo | Node mapping the physical tracking origin into the virtual world. |
+| origin node | origo-nod | Godot node representing the XR tracking origin. |
+| pose name | posenamn | Name identifying an XR tracked pose or action. |
