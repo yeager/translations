@@ -57,3 +57,15 @@
 - Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on 3D collision imports, Blender empty-object draw types, occluders, vehicle/rigid suffixes, animation loops, and material alpha, then uploaded the complete catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 20,696 translated, 9,026 empty, 0 fuzzy of 29,722. The API accepted 20 entries; readback contained exactly those 20 deltas. Weblate failing-check count was not queried after this batch.
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. Preserved reStructuredText class/constant references, markup, suffixes, and Blender menu paths. `svlang` rated the reviewed prose 10/10. Hunspell flags were reviewed as software names, class/API identifiers, and technical compounds. No Swedish letter triplets.
+
+### Batch 009 correction
+
+- Removed added code formatting from the two plain-text headings. Reuploaded and read back the full catalog; Weblate returned to 1,563 failing checks, matching the prior baseline.
+
+## Batch 010
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on vertex color, 3D scene import workflows, root-node settings, tangents, LOD generation, and shadow meshes. Applied the Godot glossary (`mesh` → `nät`, `vertex color` → `hörnfärg`, `Import dock`/`FileSystem dock` → `importdocka`/`filsystemsdocka`) and corrected six terminology inconsistencies from batch 009.
+- Uploaded the complete catalog and downloaded it again. The API accepted six terminology corrections and 20 new entries; the readback has the same 29,722 entries and exactly 26 changed translations versus the batch 009 verified baseline. Current status: 20,716 translated, 9,006 empty, 0 fuzzy of 29,722; 1,563 failing checks, unchanged from baseline.
+- Two formatting checks were found on readback and corrected: removed added code markup from the `-vcol` heading and restored emphasis in the Import dock caption. Verified those units and all batch 010 units report no failing checks.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. `svlang` rated the reviewed text 10/10. Hunspell flags were reviewed as identifiers, code fragments and technical terms. No Swedish letter triplets.
+- Added `root scale`, `import hint`, `LOD level`, and `shadow mesh` to the Godot terminology list.

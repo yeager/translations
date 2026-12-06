@@ -332,4 +332,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | VRAM uncompressed | VRAM-okomprimerad | Texture storage mode complementary to VRAM-komprimerad. |
 | rate-distortion optimization (RDO) | optimering av bithastighet och distorsion (RDO) | Encoding optimization that trades bitrate against distortion. |
 | vertex tangent | tangentvektor per hörn | Tangent vector stored for each mesh vertex. |
+| root scale | rotskala / rotnodens skala | Scale applied to the root node or its imported child data; preserve editor labels as formatted in context. |
+| import hint | importtips | Special suffix on a 3D object name that changes import behavior. |
+| level of detail (LOD) / LOD level | detaljnivå (LOD) / LOD-nivå | Use `LOD-nivåer` for generated distance-based mesh variants. |
+| shadow mesh | skuggnät | Mesh generated to optimize shadow rendering; follows `mesh` → `nät`. |
 | kerning pair | kerningpar | Pair of glyphs whose spacing is adjusted by a font. |
