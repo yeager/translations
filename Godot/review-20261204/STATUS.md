@@ -3397,3 +3397,9 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Godot glossary: 355/355 translated, 0 fuzzy, 0 failing checks; one read-only duplicate `Asset` term still needs a maintainer to change `Resurs` to `Tillgång`.
 - Godot Class Reference: 24,344 translated, 351 empty, 0 fuzzy of 24,695; 191 failing checks.
 - Godot Documentation: 20,656 translated, 9,066 empty, 0 fuzzy of 29,722; 1,563 failing checks.
+
+## Batch 664 — 2026-12-06
+
+- Downloaded the full current Class Reference catalog, translated and reviewed the next 20 empty strings on XR body-tracker joints, uploaded the full PO, and downloaded it again.
+- Verified exact entry-by-entry changes: 24,364 translated, 331 empty, 0 fuzzy of 24,695; Weblate reports 191 failing checks.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. `svlang` rated the reviewed labels 10/10; Hunspell flags on `mellanhandsled` and `falangled` were reviewed as anatomical technical compounds. No Swedish letter triplets.
