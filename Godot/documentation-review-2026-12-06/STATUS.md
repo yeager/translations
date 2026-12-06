@@ -452,3 +452,10 @@
 - Verified exact entry-by-entry changes: 21,793 translated, 7,929 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback.
 - Removed extra reStructuredText code markup from `velocity_computed` after Weblate flagged it. All 20 units in this batch now report `has_failing_check=false`; the component statistics endpoint still reports 1,564 failing checks (baseline before this batch: 1,563), so its aggregate count is inconsistent with current unit-level status and is being monitored.
 - `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
+
+## Batch 064
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on avoidance behavior and NavigationObstacle baking; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,813 translated, 7,909 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 73.4%; failing checks remain 1,564.
+- Preserved API identifiers, inline code, RST references and class names; clarified RVO assumptions, obstacle roles and voxel-based geometry removal.
+- `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
