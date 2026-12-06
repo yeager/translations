@@ -7,3 +7,10 @@ Weblate component: `godot-engine/godot-class-reference/sv`.
 - Downloaded the full 24,695-entry catalog. Reviewed the first 24 empty XR hand joint names, reusing verified left-hand translations from the same catalog as translation memory, then uploaded the full catalog and verified the complete readback exactly.
 - Status after upload: 24,408 translated, 287 empty, 0 fuzzy; 98.8%. Failing checks remain 191, unchanged from before this batch.
 - Reused established `lillfinger`, `mellanhandsled` and `falangled` terminology. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review and Swedish triple-letter scan passed.
+
+## Batch 002
+
+- Downloaded the full current Class Reference PO, reviewed 24 consecutive empty XR body/hand tracking and controller strings; refreshed the full file before upload and found no concurrent changes. Uploaded and verified the complete readback exactly.
+- Status after upload: 24,432 translated, 263 empty, 0 fuzzy of 24,695; 98.9%. Failing checks remain 191, unchanged from batch 001.
+- Reused verified counterpart joint translations and Godot XR terminology (`handkontroll`, `kameraspårare`, `spårningsdata`, `åtgärdsuppsättning`, `åtgärdskarta`). Added the reviewed XR terms to the project glossary.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, protected BBCode/API-token parity, and Swedish triple-letter scan passed.

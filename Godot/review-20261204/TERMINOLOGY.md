@@ -407,3 +407,14 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | fingertip joint | led vid fingertoppen | Use “leden vid spetsen av [finger]” for named hand landmarks. |
 | pinky finger | lillfinger | FOSS term bank and Godot Class Reference usage. |
 | middle finger | långfinger | Established Swedish anatomical term. |
+
+| camera tracker | kameraspårare | XR tracker associated with a camera node. |
+| spatially-tracked controller | rumsligt spårad handkontroll | XR controller tracked in 3D space. |
+| tracking data | spårningsdata | Data supplied by an XR runtime or tracking device. |
+| grip sensor | greppsensor | XR controller input sensor for grip pressure/state. |
+| trigger (XR input) | avtryckare | Physical controller trigger input. |
+| mixed reality | blandad verklighet | Rendering combined with the view of a real environment. |
+| lower chest joint | led i nedre delen av bröstkorgen | XR body-tracking landmark. |
+| scapula joint | led vid skulderbladet | XR body-tracking landmark. |
+| wrist / foot twist joint | vridled för handled / fot | XR skeleton joint used for twist tracking. |
+| design time | utvecklingstillfälle | Use to distinguish editor/design time from runtime. |
