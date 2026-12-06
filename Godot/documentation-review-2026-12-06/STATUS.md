@@ -1951,3 +1951,9 @@
 - Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on spatial contexts, discovery and update snapshots, and spatial entity queries.
 - Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 27,053 translated, 2,669 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
 - `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API identifiers, technical XR terms and markup. Established terminology and code identifiers were preserved; no Swedish triple-letter sequence.
+
+## Batch 303
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on persistence scopes and persistent spatial anchors.
+- Weblate accepted 24 translations. Full-catalog readback verified that exactly those 24 entries changed: 27,077 translated, 2,645 empty, 0 fuzzy of 29,722; 1,829 units with failing checks.
+- `msgfmt --check`, terminology `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API/reference markup and OpenXR terminology. Code identifiers and reStructuredText targets were preserved; no Swedish triple-letter sequence.
