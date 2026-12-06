@@ -1703,3 +1703,9 @@
 - Downloaded the full current Godot documentation PO, reviewed 24 consecutive BBCode tag descriptions for tables, lists, escaping and Unicode direction controls, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
 - Status after upload: 26,093 translated, 3,629 empty, 0 fuzzy of 29,722; 87.7%. Failing checks: 1,783 (up from 1,782 before this batch).
 - Preserved BBCode tag names, role syntax, placeholders and external link target. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, token/reference parity and Swedish triple-letter scan passed.
+
+## Batch 263
+
+- Downloaded the full current Godot documentation PO, reviewed 24 consecutive RichTextLabel BBCode option descriptions for paragraph alignment, bidi behavior, justification, language and tab stops, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
+- Status after upload: 26,117 translated, 3,605 empty, 0 fuzzy of 29,722; 87.8%. Failing checks: 1,787 (up from 1,783 before this batch).
+- Preserved BBCode option identifiers and abbreviations, enum values, numeric examples, and API signal names. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review and token/reference parity passed. Source-equals-target notices are unchanged BBCode option identifiers.

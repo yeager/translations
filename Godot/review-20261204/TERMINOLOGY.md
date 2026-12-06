@@ -516,3 +516,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | left-to-right mark / right-to-left mark | markör för vänster till höger / markör för höger till vänster | Unicode bidirectional control characters. |
 | directional isolate | riktningsisolering | Unicode bidi isolate control behavior. |
 | faux bold / faux italic | simulerad fetstil / simulerad kursiv stil | Synthetic font styles generated when custom variants are unavailable. |
+| paragraph alignment | styckejustering | RichTextLabel paragraph layout option. |
+| structured text override | åsidosättning av strukturerad text | BBCode bidi override setting. |
+| justification flags | marginaljusteringsflaggor | TextServer fill-alignment options. |
+| tab stop | tabbstopp | Horizontal offset applied to tab characters. |
+| assistive app | hjälpmedelsapp | Screen readers and other accessibility tools. |
