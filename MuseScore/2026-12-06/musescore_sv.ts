@@ -9954,7 +9954,7 @@ This action will not delete any of your scores.</source>
         <message>
             <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="386" />
             <source>MuseScore Studio needs to be restarted for these changes to take effect.</source>
-            <translation>MuseScore Studio behöver startas om för att dessa ändringar skall få effekt.</translation>
+            <translation>MuseScore Studio behöver startas om för att dessa ändringar ska få effekt.</translation>
         </message>
         <message>
             <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="391" />
@@ -10569,7 +10569,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/framework/audio/main/platform/general/generalsoundfontcontroller.cpp" line="52" />
             <source>Do you want to add SoundFont %1?</source>
-            <translation>Vill du lägga till SOundFont %1?</translation>
+            <translation>Vill du lägga till SoundFont %1?</translation>
         </message>
         <message>
             <location filename="../../src/framework/audio/main/platform/general/generalsoundfontcontroller.cpp" line="72" />
