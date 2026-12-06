@@ -340,4 +340,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | Light Baking / Static Lightmaps | Ljusbakning / Statiska ljuskartor | Localized Godot import property and value. |
 | embedded texture handling | hantering av inbäddade texturer | Import option for textures stored inside glTF or FBX scenes. |
 | geometry helper node | geometrihjälpnod | Helper node created by the 3D scene importer. |
+| skin data | skin-data | Godot importer data associated with the `Skin` resource; preserve the class identifier. |
+| bone influence | beninfluens / beninfluenser | Influence of a skeleton bone on mesh vertex deformation. |
+| punctual light | punktformig ljuskälla | glTF light category; the context may include point, spot, and directional lights. |
+| UV coordinates | UV-koordinater | Translate generic `UVs` as UV coordinates; preserve identifiers such as `UV1` and `UV2`. |
 | kerning pair | kerningpar | Pair of glyphs whose spacing is adjusted by a font. |

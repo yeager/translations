@@ -76,3 +76,10 @@
 - Verified exact entry-by-entry changes: 20,736 translated, 8,986 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Weblate reports 1,563 failing checks, unchanged.
 - Reused exact localized editor terms for `Light Baking`, `Lightmap Texel Size`, `Use Named Skins`, `Trimming`, `Remove Immutable Tracks`, `Path`, and `Allow Geometry Helper Nodes`. `glTF` and `FBX` are preserved as product/file-format identifiers.
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. Link targets, inline code, markup, and URLs were checked. `svlang` rated the reviewed text 10/10; Hunspell flags were reviewed as API identifiers and technical terms. No Swedish letter triplets.
+
+## Batch 012
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on Blender glTF import settings: visibility, collections, lights, cameras, custom properties, modifiers, geometry nodes, GPU instances, skins, animation options, and embedded materials. Uploaded the full catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 20,756 translated, 8,966 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Weblate reports 1,563 failing checks, unchanged.
+- Reused relevant localized Blender UI labels and reviewed each match in context; ignored misleading same-word matches such as `UVs` → “UV-strålning” and “Punctual Lights” → “Punktliga lampor”. `glTF` and `FBX` are preserved as identifiers, which are the only source-equals-target lint notices.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. Link targets, inline code, markup, and URLs were checked. `svlang` rated the reviewed text 10/10; Hunspell flags were reviewed as identifiers and technical terms. No Swedish letter triplets.
