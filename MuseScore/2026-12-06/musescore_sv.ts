@@ -1153,7 +1153,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="132" />
             <source>Slurs &amp; ties</source>
-            <translation>Legato &amp; bindebågar</translation>
+            <translation>Legatobågar och bindebågar</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="137" />
@@ -3450,12 +3450,12 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="10434" />
             <source>Reset 'Min. space between lyrics' value</source>
-            <translation>Återställ 'Minsta mellanrum mellan sångtext'</translation>
+            <translation>Återställ 'Minsta avstånd mellan stavelser'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="10457" />
             <source>Min. space between lyrics:</source>
-            <translation>Minsta mellanrum mellan sångtext:</translation>
+            <translation>Minsta avstånd mellan stavelser:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="10483" />
