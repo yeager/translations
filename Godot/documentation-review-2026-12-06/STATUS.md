@@ -1373,3 +1373,10 @@
 - Added 24 translations for spatial shader stencil operations and descriptions.
 - QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Hunspell-SV passed; no Swedish triple-letter sequences.
 - Weblate: 24,940 / 29,722 translated (83.9%), 0 fuzzy, 1,713 failing checks. The failing-check count did not increase in this batch; remaining checks include technical/code entries.
+
+### Batch 215
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all changed translations match).
+- Added translations for shader built-ins, constants and spatial shader descriptions (25 catalog entries; one repeated source string occurs at two catalog locations).
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and triple-letter scan passed. Hunspell flags code identifiers, proper names and some technical compounds for manual review.
+- Weblate: 24,965 / 29,722 translated (84.0%), 0 fuzzy, 1,717 failing checks (up by 4, primarily source-identical shader type declarations).
