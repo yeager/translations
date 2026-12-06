@@ -34,3 +34,8 @@ API:t sparade alla 404 översättningar, men projektets behörighet avvisade `is
 - `untranslatable-rows.json` — 24 aktiva källfria poster och 9 borttagna nyckelreferenser.
 - `lint.json`, `svlang.json`, `hunspell-unrecognized.txt`, `terminology-candidates.json` — QA-underlag.
 - `sv-home-assistant-core-lokalise-verified-canonical-2026-12-06.tmx` — kanonisk TM-uppdatering, validerad för alla 404 nya par.
+
+## Publicering
+
+- Granskningsfil: [sv-home-assistant-core-404-reviewed.po](sv-home-assistant-core-404-reviewed.po)
+- Kanoniskt HA-termminne: [yeager/swedish-tm — root-TMX på main](https://github.com/yeager/swedish-tm/blob/main/sv-home-assistant-core-lokalise-verified-canonical.tmx)
