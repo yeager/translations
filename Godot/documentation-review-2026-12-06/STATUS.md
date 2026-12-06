@@ -1360,3 +1360,9 @@
 - Downloaded the full current PO and reviewed the next 24 entries across shader preprocessor settings, renderer constants, spatial shaders, and depth/scattering render modes. Marked unchanged code constants and render-mode identifiers as translated without altering their spelling; translated surrounding prose.
 - Full catalog upload accepted 24 entries. Exact full readback matched the uploaded values and passes `msgfmt --check`: 24,892/29,722 translated (83.8%), 0 fuzzy. Weblate failing checks are 1,711 (two added on unchanged technical strings).
 - Delta `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the Swedish triple-letter scan passed. Hunspell flags are source identifiers, proper names, and technical compounds.
+
+## Batch 213
+
+- Downloaded the full current PO and reviewed the next 24 entries on wireframe/debug modes, diffuse/specular models, fog, and stencil behavior. Added Swedish descriptions and preserved renderer mode/API identifiers.
+- Full catalog upload accepted 24 entries. Exact full readback matched the uploaded values and passes `msgfmt --check`: 24,916/29,722 translated (83.8%), 0 fuzzy. Weblate failing checks are 1,713 (two added on unchanged technical identifiers).
+- Delta `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the Swedish triple-letter scan passed. Hunspell flags reviewed as Godot rendering terms and retained identifiers.
