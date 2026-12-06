@@ -748,3 +748,9 @@
 - Matched the code example's colon and final period to the source structure; final API readback shows no new Weblate flags.
 - Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback. Weblate reports 22,720 translated, 7,002 empty, 0 fuzzy of 29,722 (76.4%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as technical terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 111
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on editor tool scripts, resource-change signals, node configuration warnings and one-off EditorScript workflows. Used `resurs` for Godot resources and kept API identifiers and code intact.
+- Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback, with no new Weblate flags. Weblate reports 22,740 translated, 6,982 empty, 0 fuzzy of 29,722 (76.5%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as technical terms. Full-catalog `msgfmt --check` passed.
