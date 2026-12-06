@@ -542,3 +542,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | pulse effect | pulserande effekt | Multiplies text opacity and color through a repeating pulse. |
 | wave effect | vågeffekt | Moves text glyphs up and down. |
 | ligature | ligatur | Connected glyph form produced by a font. |
+| custom text effect | egen texteffekt | User-defined RichTextEffect implementation. |
+| effect block | effektblock | A section of text affected by a custom effect. |
+| falloff | uttoning | Gradual reduction of an effect over text characters. |
+| pulse frequency | pulseringsfrekvens | Rate of a full or half pulse cycle. |
+| outline rendering | konturrendering | Drawing the outline of text glyphs. |
