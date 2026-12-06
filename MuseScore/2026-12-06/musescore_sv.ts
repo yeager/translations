@@ -1621,7 +1621,7 @@ space unit</extracomment>
       <message>
          <location filename="../../src/notationscene/widgets/editstyle.ui" line="475" />
          <source>Display in concert pitch</source>
-         <translation>Visa klingande notering</translation>
+         <translation>Visa klingande tonhöjd</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/widgets/editstyle.ui" line="482" />
@@ -4894,7 +4894,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/widgets/transposedialog.ui" line="35" />
          <source>Transpose to key (specified at concert pitch)</source>
-         <translation>Transponera till tonart (klingande)</translation>
+         <translation>Transponera till tonart (angiven i klingande tonhöjd)</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/widgets/transposedialog.ui" line="38" />
@@ -5005,7 +5005,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/widgets/transposedialog.ui" line="186" />
          <source>Transpose by interval</source>
-         <translation>Transponera enligt intervall</translation>
+         <translation>Transponera med intervall</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/widgets/transposedialog.ui" line="189" />
