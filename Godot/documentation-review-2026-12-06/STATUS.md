@@ -1896,3 +1896,9 @@
 - Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on XR hand tracking, controller tracking, rigged hand meshes, and skeleton modifiers.
 - Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 26,837 translated, 2,885 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
 - `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API/reference markup, Godot nodes, and XR terminology. API identifiers, settings labels and RST targets were preserved. No Swedish triple-letter sequence.
+
+## Batch 294
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on XR hand tracking settings, data sources, input actions, and pinch gestures.
+- Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 26,861 translated, 2,861 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
+- `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed after matching source punctuation. Hunspell flags were reviewed as API/reference markup, Godot nodes, and XR terminology. API identifiers, labels, and URL were preserved. No Swedish triple-letter sequence.
