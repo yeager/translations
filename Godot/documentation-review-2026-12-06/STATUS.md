@@ -1957,3 +1957,10 @@
 - Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on persistence scopes and persistent spatial anchors.
 - Weblate accepted 24 translations. Full-catalog readback verified that exactly those 24 entries changed: 27,077 translated, 2,645 empty, 0 fuzzy of 29,722; 1,829 units with failing checks.
 - `msgfmt --check`, terminology `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API/reference markup and OpenXR terminology. Code identifiers and reStructuredText targets were preserved; no Swedish triple-letter sequence.
+
+## Batch 304
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on persistence-state components, plane tracking, plane geometry and marker tracking.
+- Weblate accepted 24 translations. Full-catalog readback matches the upload exactly: 27,101 translated, 2,621 empty, 0 fuzzy of 29,722.
+- Six unchanged-translation warnings on code-only reStructuredText class references were inspected in Weblate and dismissed as valid identical code references. The component's failing-check count returned to its pre-batch baseline of 1,829.
+- Terminology and capitalization `l10n-lint`, `svlang skrivregler`, `msgfmt --check`, Hunspell review, and the no-triple-letter scan passed. API names and reStructuredText targets were preserved; no Swedish triple-letter sequence.
