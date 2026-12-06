@@ -13,6 +13,10 @@ Batch 10 rättar bland annat *komplext tal* och *l-värde* samt förbättrar fö
 
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
 
+## Batch 18
+
+- [Batchrapport](batch-2026-12-06/report-part-18.json) · [radgranskning](batch-2026-12-06/row-review-part-18.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-18.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-18.json) · [validering](batch-2026-12-06/format-validation-part-18.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-18.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-18.json) · [stavningsindata](batch-2026-12-06/hunspell-input-part-18.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-18-unknown.txt) · [baslinje före batch](batch-2026-12-06/review-baseline-part-18.po)
+
 ## Batch 17
 
 - [Batchrapport](batch-2026-12-06/report-part-17.json) · [radgranskning](batch-2026-12-06/row-review-part-17.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-17.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-17.json) · [validering](batch-2026-12-06/format-validation-part-17.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-17.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-17.json) · [stavningsindata](batch-2026-12-06/hunspell-input-part-17.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-17-unknown.txt) · [baslinje före batch](batch-2026-12-06/review-baseline-part-17.po)
@@ -62,14 +66,14 @@ Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. D
 
 - POT/PO-nycklar: alla 2 466 aktiva nycklar matchar. Lokal arbetsfil: 2 466 översatta, 0 fuzzy, 0 oöversatta.
 - Egen kontroll av markuptaggar och printf-platshållare i batchen: inga avvikelser.
-- `l10n-lint --language sv`: 0 fel, 53 varningar; inga nya eller borttagna fynd jämfört med föregående batch. `--gtk` användes inte.
-- Hunspell kördes med systemets svenska `sv_SE`-ordlista på de nya formuleringarna. Batch 11 flaggade `dubbelfakultetsoperatorn`, `elementvis`, `modulo`, `moduloläget`, `modulooperator` och `modulooperatorn`. Batch 12 flaggade `elementvis`, `konjugattransponatet`, `komplexkonjugat` och `transponat`; matematiktermerna har kontrollerats och dokumenterats i [undantagslistan](hunspell-undantag.md). Batch 13 gav inga okända ord efter att DocBook-kod och GEL-uttryck undantagits. Batch 14 flaggade `dereferering`, `exponentieringen`, `slingkropp` och `slingkroppen`; dessa tekniska termer har kontrollerats och dokumenterats i [undantagslistan](hunspell-undantag.md). Batch 15 flaggade endast `slingkropp` och `slingkroppen`, som också finns i undantagslistan. Batch 16 gav inga Hunspell-flaggningar. Batch 17 flaggade `Dereferering` med versal i början av meningen; grundtermen `dereferering` finns i undantagslistan.
+- `l10n-lint --language sv`: 0 fel, 54 varningar. Batch 18 tillförde en avsiktlig `source-equals-translation`-varning för kodexemplet i post 450, där filnamnet bevaras exakt; inga andra fynd tillkom eller togs bort. `--gtk` användes inte.
+- Hunspell kördes med systemets svenska `sv_SE`-ordlista på de nya formuleringarna. Batch 11 flaggade `dubbelfakultetsoperatorn`, `elementvis`, `modulo`, `moduloläget`, `modulooperator` och `modulooperatorn`. Batch 12 flaggade `elementvis`, `konjugattransponatet`, `komplexkonjugat` och `transponat`; matematiktermerna har kontrollerats och dokumenterats i [undantagslistan](hunspell-undantag.md). Batch 13 gav inga okända ord efter att DocBook-kod och GEL-uttryck undantagits. Batch 14 flaggade `dereferering`, `exponentieringen`, `slingkropp` och `slingkroppen`; dessa tekniska termer har kontrollerats och dokumenterats i [undantagslistan](hunspell-undantag.md). Batch 15 flaggade endast `slingkropp` och `slingkroppen`, som också finns i undantagslistan. Batch 16 gav inga Hunspell-flaggningar. Batch 17 flaggade `Dereferering` med versal i början av meningen; grundtermen `dereferering` finns i undantagslistan. Batch 18 gav inga Hunspell-flaggningar.
 - `msgfmt --check` körs först när hela katalogen är radgranskad, enligt instruktion. HTTP-svarens 14 `Set-Cookie`-rader har tagits bort från de 12 arkiverade headerfilerna; inga sessionskakor sparas i underlagen. Gitleaks-kontroll för batch 9 dokumenteras i batchrapporten. Tidigare gitleaks-körning fann inga hemligheter i Genius-underlagen eller TMX-filen; den fullständiga arkivskanningen flaggade två dokumenterade falska positiva i oförändrade äldre filer.
 
 ## GNOME-TM
 
 Batch 16 verifierade 16 Genius-specifika användarsynliga par, uppdaterade 13 och lade till den saknade rubrikposten ”References”. Nio kodexempel undantogs. TMX: 309972 TUs och 163545 unika EN–SV-par. Gitleaks: 0 fynd. TMX pushades och verifierades på `main`: [`9b4ac12e2654`](https://github.com/yeager/swedish-tm/commit/9b4ac12e265446ae1278792aea275bab8c906944). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-16.json).
-Batch 17 verifierade 17 Genius-specifika strängpar och uppdaterade 15. Åtta kodexempel exkluderades från TM. TMX: 309 972 TU och 163 545 unika EN–SV-par. Gitleaks: 0 fynd. TMX pushades och verifierades på `main`: [`f030bf87cf1d`](https://github.com/yeager/swedish-tm/commit/f030bf87cf1d09462857d224dd85207993137d90). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-17.json).
+Batch 18 verifierade 15 Genius-specifika strängpar och uppdaterade 12. Tio kodexempel exkluderades från TM. TMX: 309972 TU och 163545 unika EN–SV-par. Gitleaks: 0 fynd. TMX pushades och verifierades på `main`: [`003c4ee81ef2`](https://github.com/yeager/swedish-tm/commit/003c4ee81ef2414b7ef9f162a1c2abed36cad83a). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-18.json).
 
 ## Filer
 
