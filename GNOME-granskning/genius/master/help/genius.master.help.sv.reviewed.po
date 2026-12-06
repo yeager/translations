@@ -2957,11 +2957,11 @@ msgid ""
 "&lt; c</userinput> (they can also be combined with the less than or equal to"
 " operator)."
 msgstr ""
-"Mindre än-operator, returnerar <constant>true</constant> om "
-"<varname>a</varname> är mindre än <varname>b</varname>, returnerar annars "
-"<constant>false</constant>. Dessa kan kombineras som i <userinput>a &lt; b "
-"&lt; c</userinput> (kan också kombineras med mindre än eller lika med-"
-"operatorn)."
+"Mindre än-operatorn. Returnerar <constant>true</constant> om "
+"<varname>a</varname> är mindre än <varname>b</varname>, annars "
+"<constant>false</constant>. Villkoret kan kedjas enligt exemplet "
+"<userinput>a &lt; b &lt; c</userinput> (operatorn kan också kombineras med "
+"operatorn för mindre än eller lika med)."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1579
@@ -2977,11 +2977,11 @@ msgid ""
 "&gt; c</userinput> (they can also be combined with the greater than or equal"
 " to operator)."
 msgstr ""
-"Större än-operator, returnerar <constant>true</constant> om "
-"<varname>a</varname> är större än <varname>b</varname>, returnerar annars "
-"<constant>false</constant>. Dessa kan kombineras som i <userinput>a &gt; b "
-"&gt; c</userinput> (kan också kombineras med större än eller lika med-"
-"operatorn)."
+"Större än-operatorn. Returnerar <constant>true</constant> om "
+"<varname>a</varname> är större än <varname>b</varname>, annars "
+"<constant>false</constant>. Villkoret kan kedjas enligt exemplet "
+"<userinput>a &gt; b &gt; c</userinput> (operatorn kan också kombineras med "
+"operatorn för större än eller lika med)."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1594
@@ -2996,10 +2996,10 @@ msgid ""
 "<varname>b</varname> it returns -1 and if <varname>a</varname> is greater "
 "than <varname>b</varname> it returns 1."
 msgstr ""
-"Jämförelseoperator. Om <varname>a</varname> är lika med <varname>b</varname>"
-" returnerar den 0, om <varname>a</varname> är mindre än <varname>b</varname>"
-" returnerar den -1 och om <varname>a</varname> är större än "
-"<varname>b</varname> returnerar den 1."
+"Jämförelseoperatorn. Returnerar 0 om <varname>a</varname> är lika med "
+"<varname>b</varname>, -1 om <varname>a</varname> är mindre än "
+"<varname>b</varname> och 1 om <varname>a</varname> är större än "
+"<varname>b</varname>."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1608
@@ -3014,8 +3014,8 @@ msgid ""
 " numbers are treated as true."
 msgstr ""
 "Logiskt och. Returnerar true om både <varname>a</varname> och "
-"<varname>b</varname> är true, returnerar annars false. Om tal gives "
-"behandlas nollskilda tal som true."
+"<varname>b</varname> är true, annars false. När argumenten är tal räknas tal"
+" som inte är noll som true."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1621
@@ -3030,8 +3030,8 @@ msgid ""
 "numbers are treated as true."
 msgstr ""
 "Logiskt eller. Returnerar true om antingen <varname>a</varname> eller "
-"<varname>b</varname> är true, returnerar annars false. Om tal gives "
-"behandlas nollskilda tal som true."
+"<varname>b</varname> är true, annars false. När argumenten är tal räknas tal"
+" som inte är noll som true."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1635
@@ -3045,9 +3045,9 @@ msgid ""
 "<varname>b</varname> is true, else returns false. If given numbers, nonzero "
 "numbers are treated as true."
 msgstr ""
-"Logiskt uteslutande eller. Returnerar true om exakt en av "
-"<varname>a</varname> eller <varname>b</varname> är true, returnerar annars "
-"false. Om tal gives behandlas nollskilda tal som true."
+"Logiskt exklusivt eller. Returnerar true om exakt ett av "
+"<varname>a</varname> och <varname>b</varname> är true, annars false. När "
+"argumenten är tal räknas tal som inte är noll som true."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1649
@@ -3058,7 +3058,7 @@ msgstr "<userinput>not a</userinput>"
 #: C/genius.xml:1651
 msgid "Logical not. Returns the logical negation of <varname>a</varname>."
 msgstr ""
-"Logiskt inte. Returnerar den logiska negationen till <varname>a</varname>."
+"Logiskt inte. Returnerar den logiska negationen av <varname>a</varname>."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1659
@@ -3071,8 +3071,8 @@ msgid ""
 "Negation operator. Returns the negative of a number or a matrix (works "
 "element-wise on a matrix)."
 msgstr ""
-"Negationsoperator. Returnerar negativet av ett tal eller en matris (arbetar "
-"elementvis på en matris)."
+"Negationsoperatorn. Returnerar det negativa värdet av ett tal eller en "
+"matris (för en matris tillämpas operatorn elementvis)."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1669
@@ -3115,10 +3115,10 @@ msgid ""
 "<varname>a</varname> is x+iy, then the j,i element of "
 "<userinput>a'</userinput> is x-iy."
 msgstr ""
-"Konjugattransponatet för matris. Det vill säga rader och kolumner byter "
-"plats och vi tar komplexkonjugatet av alla poster. Det vill säga om "
-"i,j-elementet av <varname>a</varname> är x+iy så är j,i-elementet av "
-"<userinput>a'</userinput> då x-iy."
+"Konjugattransponatet av en matris. Rader och kolumner byter plats, och varje"
+" element ersätts med sitt komplexkonjugat. Om elementet <varname>a</varname>"
+" med index (i,j) är x+iy, är elementet <userinput>a'</userinput> med index "
+"(j,i) x-iy."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1702
@@ -3132,8 +3132,9 @@ msgid ""
 "of <varname>a</varname> becomes the j,i element of "
 "<userinput>a.'</userinput>."
 msgstr ""
-"Matristransponat, konjugerar inte posterna. Det vill säga i,j-elementet av "
-"<varname>a</varname> blir j,i-elementet av <userinput>a.'</userinput>."
+"Matrisens transponat utan komplexkonjugering. Indexen för rader och kolumner"
+" byter plats, utan att elementen konjugeras. Elementet <varname>a</varname> "
+"med index (i,j) blir elementet <userinput>a.'</userinput> med index (j,i)."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1713
@@ -3147,10 +3148,9 @@ msgid ""
 "<varname>c</varname>. If <varname>b</varname>, <varname>c</varname> are "
 "vectors, then this gets the corresponding rows, columns or submatrices."
 msgstr ""
-"Hämta element för en matris i rad <varname>b</varname> och kolumn "
-"<varname>c</varname>. Om <varname>b</varname>, <varname>c</varname> är "
-"vektorer så ger detta de motsvarande raderna, kolumnerna eller "
-"delmatriserna."
+"Hämta elementet på rad <varname>b</varname> och kolumn <varname>c</varname> "
+"i en matris. Om <varname>b</varname> och <varname>c</varname> är vektorer "
+"hämtas motsvarande rader, kolumner eller delmatriser."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:1726

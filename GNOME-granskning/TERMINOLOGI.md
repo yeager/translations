@@ -1546,3 +1546,6 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 - **inequality operator** → **olikhetsoperator**.
 - **less than or equal operator** → **operator för mindre än eller lika med**.
 - **greater than or equal operator** → **operator för större än eller lika med**.
+- **conjugate transpose** → **konjugattransponat**; verbfrasen *matrix conjugate transpose* återges som *konjugattransponatet av en matris*.
+- **complex conjugate** → **komplexkonjugat**.
+- **matrix transpose** → **transponat**; i förklarande text kan också användas *transponering*.
