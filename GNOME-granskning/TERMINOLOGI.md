@@ -1655,3 +1655,9 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | unit disk | enhetsdisk | Den öppna enhetsskivan i det komplexa planet. |
 | cross ratio | dubbelförhållande | Svensk matematisk term för det komplexa dubbelförhållandet. |
 | step size / increment argument | steg | MinimizeFunction-argumentet som anger steget i sökningen. |
+| root (of a function) | nollställe | Använd *nollställe* i numeriska metoder i stället för det vaga *rot*. |
+| secant method | sekantmetoden | Etablerad svensk benämning på root-finding-metoden. |
+| bisection method | bisektionsmetoden | Samma metodfamilj som sekantmetoden; skriv ihop sammansättningen. |
+| cubic formula | kubikformeln | Lösningsformeln för tredjegradspolynom. |
+| quadratic formula | andragradsekvationens lösningsformel | Håll isär formeln och polynomet som löses. |
+| quartic formula | fjärdegradsekvationens lösningsformel | Lösningsformeln för fjärdegradspolynom. |

@@ -164,3 +164,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `ExpandMatrix`, `LinePlotDrawLine`, `LinePlotDrawPoints`, `RungeKutta`, `RungeKuttaFull` — GEL-funktionsnamn som behålls exakt i dokumentationen.
 - `bisektionsmetoden` — svensk matematisk term för bisection method.
 - `regula falsi-metoden` — benämning på den numeriska regula falsi-metoden; latinfrasen lämnas oförändrad.
+- `CubicFormula`, `HalleysMethod`, `NewtonsMethod`, `QuadraticFormula`, `QuarticFormula` — GEL-funktionsnamn som behålls exakt.
+- `ddf`, `df`, `maxn` — tekniska funktionsargument i Genius; bevaras i dokumentationens variabelnamn.
+- `fjärdegradsekvationens`, `fjärdegradspolynom`, `sekantmetoden` — svenska matematiska sammansättningar.
