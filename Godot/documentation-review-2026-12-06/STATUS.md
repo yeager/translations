@@ -778,3 +778,9 @@
 - Downloaded the full current Documentation PO and reviewed 20 strings on renderer suitability, feature availability, hardware costs, lighting methods and OmniLights. Retained Godot renderer/API names and translated explanatory prose.
 - Uploaded the entire catalog and read it back; all 20 changed records match. Weblate reports 22,820 translated, 6,902 empty, 0 fuzzy of 29,722 (76.8%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API terms and warning glyphs. Full-catalog `msgfmt --check` passed.
+
+## Batch 116
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on per-mesh light limits, PCSS, baked lightmaps, fog, post-processing, SMAA and buffers. Preserved Godot rendering/API names.
+- Uploaded the entire catalog and read it back; all 20 changed records match. Weblate reports 22,840 translated, 6,882 empty, 0 fuzzy of 29,722 (76.8%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as Godot/API terms and warning glyphs. Full-catalog `msgfmt --check` passed.
