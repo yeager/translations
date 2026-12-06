@@ -1903,22 +1903,22 @@ space unit</extracomment>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1909" />
                   <source>Vertical frame top margin:</source>
-                  <translation>Vertikalram, övre marginal:</translation>
+                  <translation>Vertikalramens övre marginal:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1922" />
                   <source>Reset 'Vertical frame top margin' value</source>
-                  <translation>Återställ 'Vertikal rams övre marginal'</translation>
+                  <translation>Återställ ”Vertikalramens övre marginal”</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="1998" />
                   <source>Reset 'Vertical frame bottom margin' value</source>
-                  <translation>Återställ 'Vertikal rams nedre marginal'</translation>
+                  <translation>Återställ ”Vertikalramens nedre marginal”</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="2008" />
                   <source>Vertical frame bottom margin:</source>
-                  <translation>Vertikalram, nedre marginal:</translation>
+                  <translation>Vertikalramens nedre marginal:</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="2023" />
@@ -4012,7 +4012,7 @@ som följs av streck</translation>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.ui" line="13145" />
                   <source>Reset all styles to default</source>
-                  <translation>Återställ till standardstilar</translation>
+                  <translation>Återställ alla stilar till standard</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.cpp" line="814" />
@@ -24160,7 +24160,7 @@ upptakt</translation>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="135" />
                   <source>Reset property to default value</source>
-                  <translation>Återställ egenskap till standardvärde</translation>
+                  <translation>Återställ egenskapen till standardvärdet</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/common/InspectorPropertyView.qml" line="157" />
