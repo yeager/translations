@@ -2,17 +2,21 @@
 
 - GNOME-katalog: [Genius help](https://l10n.gnome.org/vertimus/genius/master/help/sv/)
 - Senaste POT hämtad på nytt 2026-12-06; 2 466 aktiva poster. Senast ändrad 2026-12-01 09:12:54 UTC. SHA-256: `ea3137043d39fea437c05785ea5525e18a56724716583482f0f04d610e3a71ae`.
-- Aktuell svensk PO enligt aktivitetssidan, verifierad 2026-12-06T12:05:05Z: 2 465 översatta · 1 fuzzy · 0 oöversatta. Senaste uppladdning: Anders Jonsson, 2026-12-01, åtgärd 1583076; den arkiverade sammanslagna förhandsvisningen var 2 466/0/0.
+- Aktuell svensk PO enligt aktivitetssidan, verifierad 2026-12-06T12:15:28Z: 2 465 översatta · 1 fuzzy · 0 oöversatta. Senaste uppladdning: Anders Jonsson, 2026-12-01, åtgärd 1583076; den arkiverade sammanslagna förhandsvisningen var 2 466/0/0.
 - Källgren `master`: commit [`cd4f69c499c3e5714b6d01a23403fbf4df912747`](https://gitlab.gnome.org/GNOME/genius/-/commit/cd4f69c499c3e5714b6d01a23403fbf4df912747). Källfilen `genius.xml` hämtades på nytt; SHA-256 matchar tidigare snapshot.
 
 ## Granskningsläge
 
-Granskade **950 av 2 466** katalogposter i följd; **1 516 återstår**. Batch 38 omfattade posterna 926–950: 13 semantiska texter granskades (10 rättades, 3 behölls); 12 GEL-identifierare/signaturer lämnades oförändrade. Kumulativt skiljer sig **395 katalogposter** från originalfilen.
+Granskade **975 av 2 466** katalogposter i följd; **1 491 återstår**. Batch 39 omfattade posterna 951–975: 14 semantiska poster granskades (5 rättades, 9 behölls); 11 GEL-identifierare/signaturer/exempel lämnades oförändrade. Kumulativt skiljer sig **400 katalogposter** från originalfilen.
 
-Källanmärkning: Genius-källtexten för Im visar Re(3+4i) och påstår att imaginärdelen är 4. Re ger 3; exemplet har bevarats exakt och felet är dokumenterat i batchrapporten.
+Källanmärkningar: Genius-källtexten för Im visar Re(3+4i) som imaginärdel (Re ger 3); raden om flyttal jämför 4.2 med 4.2. Båda är dokumenterade; kodexemplen har bevarats exakt.
 
 Batch 10 rättar bland annat *komplext tal* och *l-värde* samt förbättrar förklaringar av exponentiering och matrisoperationer. Damned Lies aktivitetssida visar Anders Jonssons reservation (åtgärd 1583075) följd av uppladdning (1583076) en minut senare; den offentliga sidan bekräftar ingen aktiv reservation nu. Katalogen skickas ändå inte in eftersom radgranskningen inte är färdig. Batch 9 förbättrade förklaringar av funktionsoperationer, GEL:s avskiljaroperator och kommentarer samt modulär aritmetik. Batch 8 rättade beskrivningar av funktionsanrop, funktionsnamn, GEL:s bakåtcitattecken, variadiska argument och funktionsnoder. Källans syntax, identifierare, DocBook-markup och kodexempel bevaras. TM-träffarna bedömdes manuellt; en Genius-specifik TM-enhet lades till för rubriken ”Using Functions”. Se [terminologilistan](../../../TERMINOLOGI.md).
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
+
+## Batch 39
+
+- [Batchrapport](batch-2026-12-06/report-part-39.json) · [aktivitet före batch](batch-2026-12-06/activity-pre-batch-39.json) · [aktivitet efter batch](batch-2026-12-06/activity-post-batch-39.json) · [radgranskning](batch-2026-12-06/row-review-part-39.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-39.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-39.json) · [validering](batch-2026-12-06/format-validation-part-39.json) · [källkontext](batch-2026-12-06/source-context-part-39.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-39.json) · [Gitleaks arkiv](batch-2026-12-06/gitleaks-archive-part-39.json) · [Gitleaks TMX](batch-2026-12-06/gitleaks-tmx-part-39.json) · [Hunspell](batch-2026-12-06/hunspell-part-39-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-39.po)
 
 ## Batch 38
 
