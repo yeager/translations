@@ -127,3 +127,7 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `Pivotraderna`, `pivotelementen` — svenska termer i Gausselimination och trappstegsform.
 - `NextCombination`, `RREF`, `ReducedRowEchelonForm`, `RowEchelonForm` — GEL-funktionsnamn och alias som bevaras oförändrade.
 - `Planetmath`, `Semifakultet` — webbplatsnamn respektive svensk matematisk benämning på double factorial.
+- `Fibonaccitalet` — svensk matematisk term verifierad i KTH:s svenska kurskompendium; Hunspell flaggar den sammansatta formen.
+- `Frobenius-talet` — svensk matematisk term verifierad i Umeå universitets material om numeriska semigrupper; bindestrecket markerar personnamnsleden.
+- `Galois-matris`, `GaloisMatrix`, `FrobeniusNumber`, `fib` — matematisk term respektive GEL-funktionsnamn och alias som bevaras i dokumentationens signaturer.
+- `kombinationsregel` — teknisk benämning på den linjära regel som specificeras med en summa av koefficienter och variabler.
