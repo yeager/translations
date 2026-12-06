@@ -132,3 +132,10 @@
 - Verified exact entry-by-entry changes: 20,896 translated, 8,826 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.3%; failing checks remain 1,563.
 - Reused the fixed `:button:` directive exactly, kept `:ui:` and `:menu:` directives intact, preserved filenames/flags and code identifiers, and applied the asset → `tillgång` and Resource → `resurs` distinction.
 - `msgfmt --check`, default/terminology/capitalization lint, markup/link checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
+
+## Batch 020
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on platform file extensions, PCK/ZIP resource packs, security, copyright, and packaging, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 20,916 translated, 8,806 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.3%; failing checks remain 1,563.
+- Preserved file extensions, links, code, API names, and the fixed `:menu:` / `:button:` text; followed the established asset → `tillgång` and Resource → `resurs` distinction.
+- `msgfmt --check`, default/terminology/capitalization lint, markup/link checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
