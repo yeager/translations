@@ -346,3 +346,11 @@
 - Verified exact entry-by-entry changes: 21,493 translated, 8,229 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 72.3%; failing checks remain 1,563.
 - Kept Godot class names, RID terminology, API properties and bitmask identifiers intact; translated resource as `resurs` for NavigationPolygon.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish prose triple-letter scan and markup/code checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names, identifiers and technical terms.
+
+
+## Batch 049
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on 2D avoidance helpers, navigation resources, and basic NavigationServer2D setup; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,513 translated, 8,209 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 72.4%; failing checks remain 1,563.
+- Distinguished pathfinding from avoidance, used `resurs` for NavigationPolygon and preserved API names, button labels and code identifiers. Kept the source spelling `Astar3D` where required by source markup; Godot's actual class name is `AStar3D`, so the capitalization issue originates upstream.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, Swedish prose triple-letter scan and markup/code checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names, UI labels and technical compounds.
