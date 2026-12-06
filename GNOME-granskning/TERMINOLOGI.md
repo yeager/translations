@@ -1652,3 +1652,6 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | Fejér kernel | Fejérkärna | Svensk matematisk term; behåll accenten i egennamnet. |
 | Lambert W function | Lambert W-funktion | Skriv Lambert W som funktionsnamn; använd huvudgren och grenen med index −1. |
 | injective | injektiv | Matematisk egenskap; på svenska kan uttryckas som ”injektiv”. |
+| unit disk | enhetsdisk | Den öppna enhetsskivan i det komplexa planet. |
+| cross ratio | dubbelförhållande | Svensk matematisk term för det komplexa dubbelförhållandet. |
+| step size / increment argument | steg | MinimizeFunction-argumentet som anger steget i sökningen. |

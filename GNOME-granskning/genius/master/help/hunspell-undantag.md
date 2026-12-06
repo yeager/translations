@@ -153,3 +153,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `Fejérkärnan` — svensk matematisk term för Fejér kernel; ordlistan saknar accenterad sammansättning.
 - `dt` — differentialnotation i integralformeln för felfunktionen, inte ett svenskt ord.
 - `injektivt` — matematisk term för en funktion som avbildar olika argument på olika värden.
+- `MinimizeFunction` — GEL-funktionsnamn som behålls exakt i den lokaliserade argumentsynopsisen.
+- `Poissonkärnan` — svensk matematisk term för Poisson kernel.
+- `enhetsdisken` — korrekt bestämd form av enhetsdisk i komplex analys.
