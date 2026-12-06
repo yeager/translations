@@ -7,12 +7,18 @@
 
 ## Granskningsläge
 
-Granskade **1 525 av 2 466** katalogposter i följd; **941 återstår**. Batch 61 omfattade posterna 1501–1525: 11 innehållssträngar granskades (4 rättades, 7 behölls); 13 tekniska poster bevarades och en tidigare felaktig signatur återställdes till källans c,r. Kumulativt skiljer sig **555 katalogposter** från originalfilen.
+Granskade **1 550 av 2 466** katalogposter i följd; **916 återstår**. Batch 62 omfattade posterna 1526–1550: 12 innehållssträngar granskades (8 rättades, 4 behölls); 13 tekniska poster bevarades. Rättade bland annat en felaktig funktionsformel i befintlig svenska. Kumulativt skiljer sig **563 katalogposter** från originalfilen.
 
 Källanmärkningar: Genius-källtexten för Im visar Re(3+4i) som imaginärdel (Re ger 3); raden om flyttal jämför 4.2 med 4.2; atan2-exemplet saknar en avslutande parentes; Planetmath-länken stavar LucasLhemer; PadicValuation kommenteras vara strikt en valuering endast om p är ett primtal; F_q-gruppens ordning anges felaktigt som q i dokumentationen. De är dokumenterade och kod/URL har bevarats exakt.
 
 Batch 10 rättar bland annat *komplext tal* och *l-värde* samt förbättrar förklaringar av exponentiering och matrisoperationer. Damned Lies aktivitetssida visar Anders Jonssons reservation (åtgärd 1583075) följd av uppladdning (1583076) en minut senare; den offentliga sidan bekräftar ingen aktiv reservation nu. Katalogen skickas ändå inte in eftersom radgranskningen inte är färdig. Batch 9 förbättrade förklaringar av funktionsoperationer, GEL:s avskiljaroperator och kommentarer samt modulär aritmetik. Batch 8 rättade beskrivningar av funktionsanrop, funktionsnamn, GEL:s bakåtcitattecken, variadiska argument och funktionsnoder. Källans syntax, identifierare, DocBook-markup och kodexempel bevaras. TM-träffarna bedömdes manuellt; en Genius-specifik TM-enhet lades till för rubriken ”Using Functions”. Se [terminologilistan](../../../TERMINOLOGI.md).
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
+
+## Batch 62
+
+- [Batchrapport](batch-2026-12-06/report-part-62.json) · [aktivitet efter batch](batch-2026-12-06/activity-post-batch-62.html) · [radgranskning](batch-2026-12-06/row-review-part-62.json) · [rättelser](batch-2026-12-06/review-changes-part-62.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-62.json) · [TM-uppdatering](batch-2026-12-06/tm-update-part-62.json) · [validering](batch-2026-12-06/format-validation-part-62.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-62.json) · [Hunspell-okända ord](batch-2026-12-06/hunspell-part-62-unknown.txt) · [diff](batch-2026-12-06/review-diff-part-62.patch) · [baslinje](batch-2026-12-06/review-baseline-part-62.po)
+
+Batch 62 granskade raderna 1526–1550: 8 innehållsöversättningar rättades, 4 behölls och 13 tekniska poster bevarades. Rättade en felaktig funktionsformel (`IsPositiveDefinite`) och gjorde matematiska förklaringar mer idiomatiska. Totalt 1550/2466 granskade, 916 återstår och 563 katalogposter har ändrats. Lint: 0 fel, 22 varningar, inga nya jämfört med baslinjen; exitkod 1 beror på befintliga varningar. Hunspell-undantagen `hermitesk`, `hermiteska` och `semidefinit` är dokumenterade. Källans XML, taggar, variabler, formler och identifierare verifierades; 25/25 specialkontroller godkända. TM uppdaterad och verifierad på main: [de7586b9bbe3](https://github.com/yeager/swedish-tm/commit/de7586b9bbe3448af21a8a78f8728d76f411c3c0). Aktivitetssidan visar 2465 översatta, 1 fuzzy, 0 oöversatta och ingen aktiv reservation. Ingen inlämning till Damned Lies.
 
 ## Batch 61
 
