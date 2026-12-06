@@ -1,7 +1,7 @@
 {
   "project": "Python 3.14",
   "base_snapshot_reviewed_rows": 57,
-  "overlay_reviewed_rows": 86,
+  "overlay_reviewed_rows": 99,
   "readback_verified": true,
   "changes": [
     {
@@ -604,6 +604,97 @@
       "resource": "o:python-doc:p:python-314:r:tutorial--controlflow",
       "source": ">>> def my_function():\n...     \"\"\"Do nothing, but document it.\n...\n...     No, really, it doesn't do anything:\n...\n...         >>> my_function()\n...         >>>\n...     \"\"\"\n...     pass\n...\n>>> print(my_function.__doc__)\nDo nothing, but document it.\n\nNo, really, it doesn't do anything:\n\n    >>> my_function()\n    >>>",
       "target": ">>> def my_function():\n...     \"\"\"Gör ingenting, men dokumenterar det.\n...\n...     Nej, den gör faktiskt ingenting:\n...\n...         >>> my_function()\n...         >>>\n...     \"\"\"\n...     pass\n...\n>>> print(my_function.__doc__)\nGör ingenting, men dokumenterar det.\n\nNej, den gör faktiskt ingenting:\n\n    >>> my_function()\n    >>>",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:tutorial--controlflow:s:3042960d11861d29028f96222883a342:l:sv",
+      "resource": "o:python-doc:p:python-314:r:tutorial--controlflow",
+      "source": "Now that you are about to write longer, more complex pieces of Python, it is a good time to talk about *coding style*.  Most languages can be written (or more concisely, *formatted*) in different styles; some are more readable than others. Making it easy for others to read your code is always a good idea, and adopting a nice coding style helps tremendously for that.",
+      "target": "Nu när du ska skriva längre och mer komplexa Pythonprogram är det dags att prata om *programmeringsstil*. De flesta språk kan skrivas (eller, mer precist, *formateras*) på olika sätt; vissa är lättare att läsa än andra. Det är alltid en god idé att göra koden lättläst för andra, och en bra programmeringsstil hjälper mycket.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:tutorial--index:s:850fd853f3451a4744e8bdd52ab040c6:l:sv",
+      "resource": "o:python-doc:p:python-314:r:tutorial--index",
+      "source": "The Python interpreter and the extensive standard library are freely available in source or binary form for all major platforms from the Python website, https://www.python.org/, and may be freely distributed. The same site also contains distributions of and pointers to many free third party Python modules, programs and tools, and additional documentation.",
+      "target": "Pythontolken och det omfattande standardbiblioteket finns fritt tillgängliga i källkodsform och binär form för alla större plattformar på Pythons webbplats, https://www.python.org/, och får distribueras fritt. Där finns också paket och länkar till många kostnadsfria Pythonmoduler, program och verktyg från tredje part samt ytterligare dokumentation.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:tutorial--stdlib2:s:bd1c2ddfb0dc861cc700f0bfec5c7168:l:sv",
+      "resource": "o:python-doc:p:python-314:r:tutorial--stdlib2",
+      "source": "Brief tour of the standard library --- part II",
+      "target": "Kort översikt över standardbiblioteket, del II",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:tutorial--stdlib2:s:034724748ce8b0433bf639c60a281159:l:sv",
+      "resource": "o:python-doc:p:python-314:r:tutorial--stdlib2",
+      "source": "Output formatting",
+      "target": "Formatering av utdata",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:tutorial--stdlib2:s:94087fcdebab2c38999db6ebdc126e71:l:sv",
+      "resource": "o:python-doc:p:python-314:r:tutorial--stdlib2",
+      "source": "Working with binary data record layouts",
+      "target": "Arbeta med layouter för binära dataposter",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:tutorial--stdlib2:s:383e32a54c424dadfbd08938ed7294f8:l:sv",
+      "resource": "o:python-doc:p:python-314:r:tutorial--stdlib2",
+      "source": "import threading, zipfile\n\nclass AsyncZip(threading.Thread):\n    def __init__(self, infile, outfile):\n        super().__init__()\n        self.infile = infile\n        self.outfile = outfile\n\n    def run(self):\n        with zipfile.ZipFile(self.outfile, 'w', zipfile.ZIP_DEFLATED) as f:\n            f.write(self.infile)\n        print('Finished background zip of:', self.infile)\n\nbackground = AsyncZip('mydata.txt', 'myarchive.zip')\nbackground.start()\nprint('The main program continues to run in foreground.')\n\nbackground.join()    # Wait for the background task to finish\nprint('Main program waited until background was done.')",
+      "target": "import threading, zipfile\n\nclass AsyncZip(threading.Thread):\n    def __init__(self, infile, outfile):\n        super().__init__()\n        self.infile = infile\n        self.outfile = outfile\n\n    def run(self):\n        with zipfile.ZipFile(self.outfile, 'w', zipfile.ZIP_DEFLATED) as f:\n            f.write(self.infile)\n        print('Bakgrundskomprimeringen av', self.infile, 'är klar.')\n\nbackground = AsyncZip('mydata.txt', 'myarchive.zip')\nbackground.start()\nprint('Huvudprogrammet fortsätter att köras i förgrunden.')\n\nbackground.join()    # Vänta tills bakgrundsuppgiften är klar\nprint('Huvudprogrammet väntade tills bakgrundsuppgiften var klar.')",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:tutorial--stdlib2:s:62d82804e3d11b1cf27b5537486aac04:l:sv",
+      "resource": "o:python-doc:p:python-314:r:tutorial--stdlib2",
+      "source": "Weak references",
+      "target": "Svaga referenser",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:tutorial--stdlib2:s:7367ce971c9679ed0a6903818fb2ce22:l:sv",
+      "resource": "o:python-doc:p:python-314:r:tutorial--stdlib2",
+      "source": "Tools for working with lists",
+      "target": "Verktyg för att arbeta med listor",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:tutorial--stdlib2:s:8992c99c4dce5b9f0ada095c9b7e741a:l:sv",
+      "resource": "o:python-doc:p:python-314:r:tutorial--stdlib2",
+      "source": "Decimal floating-point arithmetic",
+      "target": "Aritmetik med decimala flyttal",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:tutorial--whatnow:s:3b05ece0c6e817c06a69870dc0d5f616:l:sv",
+      "resource": "o:python-doc:p:python-314:r:tutorial--whatnow",
+      "source": "https://www.python.org:  The major Python website.  It contains code, documentation, and pointers to Python-related pages around the web.",
+      "target": "https://www.python.org: Pythons huvudsakliga webbplats. Där finns kod och dokumentation samt länkar till Pythonrelaterade webbsidor.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:tutorial--whatnow:s:5996de17c803dd9d691386c0ebde9e27:l:sv",
+      "resource": "o:python-doc:p:python-314:r:tutorial--whatnow",
+      "source": "\"Cheese Shop\" is a Monty Python sketch: a customer enters a cheese shop, but whatever cheese he asks for, the clerk says it's missing.",
+      "target": "”Cheese Shop” är en Monty Python-sketch: en kund går in i en ostbutik, men oavsett vilken ost kunden ber om säger expediten att den saknas.",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:whatsnew--3_13:s:bcb10152cf28b96ac5d7f23f5a5f88ee:l:sv",
+      "resource": "o:python-doc:p:python-314:r:whatsnew--3_13",
+      "source": "The non-standard and undocumented :class:`~decimal.Decimal` format specifier ``'N'``, which is only supported in the :mod:`!decimal` module's C implementation, has been deprecated since Python 3.13. (Contributed by Serhiy Storchaka in :gh:`89902`.)",
+      "target": "Den icke-standardiserade och odokumenterade formatspecificeraren ``'N'`` för :class:`~decimal.Decimal`, som bara stöds av C-implementationen av modulen :mod:`!decimal`, har varit föråldrad sedan Python 3.13. (Bidrag av Serhiy Storchaka i :gh:`89902`.)",
+      "reviewed": true
+    },
+    {
+      "id": "o:python-doc:p:python-314:r:whatsnew--3_14:s:bcb10152cf28b96ac5d7f23f5a5f88ee:l:sv",
+      "resource": "o:python-doc:p:python-314:r:whatsnew--3_14",
+      "source": "The non-standard and undocumented :class:`~decimal.Decimal` format specifier ``'N'``, which is only supported in the :mod:`!decimal` module's C implementation, has been deprecated since Python 3.13. (Contributed by Serhiy Storchaka in :gh:`89902`.)",
+      "target": "Den icke-standardiserade och odokumenterade formatspecificeraren ``'N'`` för :class:`~decimal.Decimal`, som bara stöds av C-implementationen av modulen :mod:`!decimal`, har varit föråldrad sedan Python 3.13. (Bidrag av Serhiy Storchaka i :gh:`89902`.)",
       "reviewed": true
     }
   ],
