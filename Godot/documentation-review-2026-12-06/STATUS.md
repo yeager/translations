@@ -495,3 +495,10 @@
 - Verified exact entry-by-entry changes: 21,913 translated, 7,809 empty, 0 fuzzy of 29,722; all 20 changed records match the verified readback. Documentation is 73.7%; failing checks remain 1,564.
 - Preserved API identifiers, inline code, RST references and class names; clarified per-state navigation maps, door access layers and performance categories.
 - `msgfmt --check` and delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API names and technical compounds.
+
+## Batch 070
+
+- Downloaded the full current Documentation PO, reviewed 20 empty performance guidance strings on navigation mesh baking and path queries; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 21,933 translated, 7,789 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation remains 73.7%; Weblate reports 1,564 failing checks.
+- Preserved API identifiers, inline code and class names; retained exact technical scale value `0.001`.
+- Delta-only `l10n-lint` terminology, capitalization and default checks passed. Swedish prose triple-letter scan passed. Hunspell flags were reviewed as API names and technical compounds. Full-catalog `msgfmt --check` passed.
