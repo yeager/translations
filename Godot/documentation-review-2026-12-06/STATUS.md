@@ -838,3 +838,9 @@
 - Downloaded the full current Documentation PO and reviewed 24 strings introducing the compositor and a custom post-processing shader effect. Used `resurs` for the Godot Compositor resource; retained exact class names, code identifiers and references.
 - Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,028 translated, 6,694 empty, 0 fuzzy of 29,722 (77.4%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed after matching source punctuation; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/code terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 126
+
+- Downloaded the full current Documentation PO and reviewed 24 strings covering shader recompilation, render callbacks, scene buffers, compute dispatch and adding the effect in the editor. Preserved Godot API names, code identifiers, references and UI labels.
+- Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,052 translated, 6,670 empty, 0 fuzzy of 29,722 (77.5%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed (the code identifier `PostProcessShader` contains the repeated letters); `svlang` rated it 10/10; Hunspell flags were reviewed as API/code terms. Full-catalog `msgfmt --check` passed.
