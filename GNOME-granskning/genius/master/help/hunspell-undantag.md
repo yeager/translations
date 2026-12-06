@@ -72,3 +72,7 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `GMP:s` — genitivform av biblioteket GNU Multiple Precision Arithmetic Library.
 - `p-adiska`, `valueringen` — p-adiska valueringen är svensk matematisk fackterm; `valuering` används även i svensk universitetsmatematik.
 - `probabilistiska` — korrekt böjningsform av probabilistisk i beskrivningen av ett probabilistiskt test; flaggas av den installerade ordlistan.
+- `Pseudoprimtalstestet` — svensk sammansättning av pseudoprimtal och test; används som beskrivande rubrik för PseudoprimeTest.
+- `gcd` — inbyggt GEL-funktionsnamn som visas i signaturen och ska behålla exakt källstavning.
+- `Pseudoprimtalstestet` — svensk sammansättning för testet av pseudoprimtal; teknisk term som saknas i ordlistan.
+- `gcd` — inbyggt GEL-funktionsnamn i signatur; ska behålla exakt källstavning.
