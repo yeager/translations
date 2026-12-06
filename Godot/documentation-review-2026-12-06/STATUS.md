@@ -1945,3 +1945,9 @@
 - Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on XR plane materials, marker tracking, and the spatial entity/plane-tracking APIs.
 - Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 27,029 translated, 2,693 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
 - `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API identifiers, technical XR terms and proper names. Asset is consistently translated as `tillgång`; code identifiers, RST targets and property names were preserved. No Swedish triple-letter sequence.
+
+## Batch 302
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on spatial contexts, discovery and update snapshots, and spatial entity queries.
+- Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 27,053 translated, 2,669 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
+- `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API identifiers, technical XR terms and markup. Established terminology and code identifiers were preserved; no Swedish triple-letter sequence.
