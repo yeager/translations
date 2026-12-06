@@ -156,3 +156,8 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `MinimizeFunction` — GEL-funktionsnamn som behålls exakt i den lokaliserade argumentsynopsisen.
 - `Poissonkärnan` — svensk matematisk term för Poisson kernel.
 - `enhetsdisken` — korrekt bestämd form av enhetsdisk i komplex analys.
+- `Enhetsstegfunktionen` — svensk matematisk term för unit step function.
+- `Heavisidefunktionen` — svensk bestämd form av Heavisidefunktion.
+- `Riemanns` — genitivform av matematikern Riemanns namn.
+- `deltafunktion` — svensk matematisk term för delta function.
+- `onormaliserade`, `sinc-funktionen`, `zetafunktion` — svenska matematiska termer för den onormaliserade sinc-funktionen och zetafunktionen.
