@@ -42,3 +42,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 
 - `Kronrod-metoden`, `Kronrod-regeln`, `MaxErrors`, `MixedFractions`, `NumericalIntegralFunction`, `NumericalIntegralSteps`, `OutputChopExponent`, `OutputChopWhenExponent`, `OutputStyle` — GEL-parameternamn och metodnamn; lämnas oförändrade.
 - `högerrektangelreglerna` — svensk matematisk fackterm för högerrektangelregeln i numerisk integrering.
+
+- `OutputStyle`, `ResultsAsFloats`, `ScientificNotation`, `SlopefieldTicks`, `SumProductNumberOfTries`, `SumProductSFS`, `SumProductTolerance`, `SurfacePlotDrawLegends` — GEL-parameternamn; lämnas oförändrade.
+- `riktningsfältsdiagram`, `ytgrafer` — tekniska termer för plot-typer i Genius.
