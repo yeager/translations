@@ -12,7 +12,7 @@ Katalogerna gäller MuseScore Studio 4.7.8 (källsnapshot 2026-12-03). Gransknin
 - `hammered dulcimer`: **hackbräde**; mountain/Appalachian dulcimer: **appalachiskt hackbräde**.
 - steel pan: **stålpanna**, plural **stålpannor**; instrumentnamn och varianter har granskats i sammanhang.
 
-Granskningen rättade bland annat felaktiga oljefatsöversättningar av stålpannor, engelska namn på flera varianter av appalachiskt hackbräde, en felaktig etikett för valthorn i basklav, ett kvarlämnat engelskt instrumentord, fel i tuplettexter, stavfel, citattecken och kortkommandon. Se fullständig ändringslista i `*-transifex-diff-latest.json` och kontrollnoteringar i `review-report.json`.
+Granskningen rättade bland annat felaktiga oljefatsöversättningar av stålpannor, engelska namn på flera varianter av appalachiskt hackbräde och det generiska hackbrädet, en felaktig etikett för valthorn i basklav, ett kvarlämnat engelskt instrumentord, fel i tuplettexter, stavfel, citattecken och kortkommandon. Se fullständig ändringslista i `*-transifex-diff-latest.json` och kontrollnoteringar i `review-report.json`.
 
 ## Validering
 
