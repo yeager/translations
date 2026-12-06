@@ -39,3 +39,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `GaussDistributionTolerance`, `IntegerOutputBase`, `IsPrimeMillerRabinReps`, `LinePlotDrawAxisLabels`, `LinePlotDrawLegends`, `LinePlotVariableNames`, `LinePlotWindow`, `MaxDigits` — GEL-parameternamn i signaturer; lämnas oförändrade.
 - `heltalsutdata` — etablerad teknisk sammansättning för integer output.
 - `ContinuousSFS`, `ContinuousTolerance`, `DerivativeNumberOfTries`, `DerivativeSFS`, `DerivativeTolerance`, `ErrorFunctionTolerance`, `FloatPrecision`, `FullExpressions` — GEL-parameternamn i signaturer; lämnas oförändrade.
+
+- `Kronrod-metoden`, `Kronrod-regeln`, `MaxErrors`, `MixedFractions`, `NumericalIntegralFunction`, `NumericalIntegralSteps`, `OutputChopExponent`, `OutputChopWhenExponent`, `OutputStyle` — GEL-parameternamn och metodnamn; lämnas oförändrade.
+- `högerrektangelreglerna` — svensk matematisk fackterm för högerrektangelregeln i numerisk integrering.

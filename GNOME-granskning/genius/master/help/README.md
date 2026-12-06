@@ -2,12 +2,12 @@
 
 - GNOME-katalog: [Genius help](https://l10n.gnome.org/vertimus/genius/master/help/sv/)
 - Senaste POT hämtad på nytt 2026-12-06; 2 466 aktiva poster. Senast ändrad 2026-12-01 09:12:54 UTC. SHA-256: `ea3137043d39fea437c05785ea5525e18a56724716583482f0f04d610e3a71ae`.
-- Aktuell svensk PO enligt aktivitetssidan: 2 465 översatta · 1 fuzzy · 0 oöversatta. Senaste uppladdning: Anders Jonsson, 2026-12-01, åtgärd 307052; den arkiverade sammanslagna förhandsvisningen var 2 466/0/0.
+- Aktuell svensk PO enligt aktivitetssidan, verifierad 2026-12-06T10:44:48Z: 2 465 översatta · 1 fuzzy · 0 oöversatta. Senaste uppladdning: Anders Jonsson, 2026-12-01, åtgärd 307052; den arkiverade sammanslagna förhandsvisningen var 2 466/0/0.
 - Källgren `master`: commit [`cd4f69c499c3e5714b6d01a23403fbf4df912747`](https://gitlab.gnome.org/GNOME/genius/-/commit/cd4f69c499c3e5714b6d01a23403fbf4df912747). Källfilen `genius.xml` hämtades på nytt; SHA-256 matchar tidigare snapshot.
 
 ## Granskningsläge
 
-Granskade **750 av 2 466** katalogposter i följd; **1 716 återstår**. Batch 30 omfattade posterna 726–750: 17 användarsynliga poster granskades (7 rättades, 10 behölls); 8 GEL-ankare lämnades oförändrade. Kumulativt skiljer sig **340 katalogposter** från originalfilen.
+Granskade **775 av 2 466** katalogposter i följd; **1 691 återstår**. Batch 31 omfattade posterna 751–775: 18 användarsynliga poster granskades (10 rättades, 8 behölls); 7 GEL-ankare lämnades oförändrade. Kumulativt skiljer sig **350 katalogposter** från originalfilen.
 
 Batch 10 rättar bland annat *komplext tal* och *l-värde* samt förbättrar förklaringar av exponentiering och matrisoperationer. Damned Lies aktivitetssida visar Anders Jonssons reservation (åtgärd 1583075) följd av uppladdning (1583076) en minut senare; den offentliga sidan bekräftar ingen aktiv reservation nu. Katalogen skickas ändå inte in eftersom radgranskningen inte är färdig. Batch 9 förbättrade förklaringar av funktionsoperationer, GEL:s avskiljaroperator och kommentarer samt modulär aritmetik. Batch 8 rättade beskrivningar av funktionsanrop, funktionsnamn, GEL:s bakåtcitattecken, variadiska argument och funktionsnoder. Källans syntax, identifierare, DocBook-markup och kodexempel bevaras. TM-träffarna bedömdes manuellt; en Genius-specifik TM-enhet lades till för rubriken ”Using Functions”. Se [terminologilistan](../../../TERMINOLOGI.md).
 
@@ -17,9 +17,22 @@ Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. D
 
 
 
-## Batch 23
 
-- [Batchrapport](batch-2026-12-06/report-part-23.json) · [radgranskning](batch-2026-12-06/row-review-part-23.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-23.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-23.json) · [validering](batch-2026-12-06/format-validation-part-23.json) · [l10n-lint-resultat](batch-2026-12-06/l10n-lint-reviewed-part-23.json) · [Gitleaks](batch-2026-12-06/gitleaks-genius-part-23.json) · [stavningsindata](batch-2026-12-06/hunspell-input-part-23.txt) · [stavningsflaggningar](batch-2026-12-06/hunspell-part-23-unknown.txt) · [baslinje före batch](batch-2026-12-06/review-baseline-part-23.po)
+## Batch 31
+
+- [Batchrapport](batch-2026-12-06/report-part-31.json) · [aktivitet verifierad efter batch](batch-2026-12-06/activity-post-batch-31.json) · [radgranskning](batch-2026-12-06/row-review-part-31.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-31.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-31.json) · [validering](batch-2026-12-06/format-validation-part-31.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-31.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-31.json) · [Hunspell](batch-2026-12-06/hunspell-part-31-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-31.po)
+
+## Batch 30
+
+- [Batchrapport](batch-2026-12-06/report-part-30.json) · [aktivitet verifierad efter batch](batch-2026-12-06/activity-post-batch-30.json) · [radgranskning](batch-2026-12-06/row-review-part-30.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-30.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-30.json) · [validering](batch-2026-12-06/format-validation-part-30.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-30.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-30.json) · [Hunspell](batch-2026-12-06/hunspell-part-30-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-30.po)
+
+## Batch 29
+
+- [Batchrapport](batch-2026-12-06/report-part-29.json) · [aktivitet verifierad efter batch](batch-2026-12-06/activity-post-batch-29.json) · [radgranskning](batch-2026-12-06/row-review-part-29.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-29.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-29.json) · [validering](batch-2026-12-06/format-validation-part-29.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-29.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-29.json) · [Hunspell](batch-2026-12-06/hunspell-part-29-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-29.po)
+
+## Batch 28
+
+- [Batchrapport](batch-2026-12-06/report-part-28.json) · [aktivitet verifierad efter batch](batch-2026-12-06/activity-post-batch-28.json) · [radgranskning](batch-2026-12-06/row-review-part-28.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-28.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-28.json) · [validering](batch-2026-12-06/format-validation-part-28.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-28.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-28.json) · [Hunspell](batch-2026-12-06/hunspell-part-28-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-28.po)
 
 ## Batch 22
 
@@ -90,8 +103,8 @@ Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. D
 
 - POT/PO-nycklar: alla 2 466 aktiva nycklar matchar. Lokal arbetsfil: 2 466 översatta, 0 fuzzy, 0 oöversatta.
 - Egen kontroll av markuptaggar och printf-platshållare i batchen: inga avvikelser.
-- `l10n-lint --language sv`: 0 fel, 53 varningar. Batch 19 tog bort varningen om talintervallet 1-9 genom att skriva 1–9. Batch 20, 21 och 22 gav inga nya eller borttagna fynd jämfört med föregående batch. `--gtk` användes inte.
-- Hunspell kördes med systemets svenska `sv_SE`-ordlista på de nya formuleringarna. Batch 11 flaggade `dubbelfakultetsoperatorn`, `elementvis`, `modulo`, `moduloläget`, `modulooperator` och `modulooperatorn`. Batch 12 flaggade `elementvis`, `konjugattransponatet`, `komplexkonjugat` och `transponat`; matematiktermerna har kontrollerats och dokumenterats i [undantagslistan](hunspell-undantag.md). Batch 13 gav inga okända ord efter att DocBook-kod och GEL-uttryck undantagits. Batch 14 flaggade `dereferering`, `exponentieringen`, `slingkropp` och `slingkroppen`; dessa tekniska termer har kontrollerats och dokumenterats i [undantagslistan](hunspell-undantag.md). Batch 15 flaggade endast `slingkropp` och `slingkroppen`, som också finns i undantagslistan. Batch 16 gav inga Hunspell-flaggningar. Batch 17 flaggade `Dereferering` med versal i början av meningen; grundtermen `dereferering` finns i undantagslistan. Batch 18 gav inga Hunspell-flaggningar. Batch 19 flaggade `Konjugattransponat`, `komplexkonjugerade`, `konjugattransponat` och `transponatoperator`; matematiktermerna är kontrollerade och dokumenterade i [undantagslistan](hunspell-undantag.md). Batch 20 gav inga Hunspell-flaggningar. Batch 21 flaggade AskButtons, help, insticksmodulnamn och load; dessa identifierare och metavariabler är dokumenterade i [undantagslistan](hunspell-undantag.md). Batch 22 flaggade AskButtons, AskString, Evaluate, IntegerFromBoolean, modulovärde och modulovärdet; dessa identifierare och termer dokumenteras i undantagslistan. Batch 22 flaggade AskButtons, AskString, Evaluate, IntegerFromBoolean, modulovärde och modulovärdet; dessa identifierare och termer dokumenteras i undantagslistan. Batch 23 flaggade åtta GEL-funktionsidentifierare; de finns i undantagslistan. Batch 24 flaggade sju GEL-funktionsidentifierare; de finns i undantagslistan. Batch 25 flaggade GEL-funktionsidentifierarna `DisplayVariables` och `error` samt sammansättningen `standardfelströmmen`; de är dokumenterade i undantagslistan. Batch 26 flaggade GEL-funktionsidentifierarna `PrintTable`, `SetElement`, `printn` och `protect`; de finns i undantagslistan. Batch 27 flaggade GEL-funktionsidentifieraren `SetElement` och kommandona `undefine` och `unprotect`; de finns i undantagslistan. Batch 28 flaggade `wait`, `ChopTolerance` och `ContinuousNumberOfTries`; de finns också i undantagslistan. Batch 30 flaggade åtta GEL-parameternamn, som finns i undantagslistan. Batch 30 flaggade åtta GEL-parameternamn, som finns i undantagslistan. Batch 29 flaggade åtta GEL-parameternamn, som finns i undantagslistan.
+- `l10n-lint --language sv --allow-translated-varnames`: 0 fel, 30 varningar. Batch 30 hade 0 nya och 0 borttagna fynd jämfört med batch 29; batch 31 hade 0 nya och 1 borttaget fynd jämfört med batch 30. `--gtk` användes inte.
+- Hunspell kördes med systemets svenska `sv_SE`-ordlista på de nya formuleringarna. Alla rimliga undantag för matematiktermer, GEL-funktions- och parameternamn samt tekniska sammansättningar dokumenteras i [undantagslistan](hunspell-undantag.md). Batch 28 flaggade `wait`, `ChopTolerance` och `ContinuousNumberOfTries`; batch 29 åtta GEL-parameternamn; batch 30 åtta GEL-parameternamn och `heltalsutdata`; batch 31 åtta GEL-parameternamn och `högerrektangelreglerna`.
 - `msgfmt --check` körs först när hela katalogen är radgranskad, enligt instruktion. HTTP-svarens 14 `Set-Cookie`-rader har tagits bort från de 12 arkiverade headerfilerna; inga sessionskakor sparas i underlagen. Gitleaks-kontroll för batch 9 dokumenteras i batchrapporten. Tidigare gitleaks-körning fann inga hemligheter i Genius-underlagen eller TMX-filen; den fullständiga arkivskanningen flaggade två dokumenterade falska positiva i oförändrade äldre filer.
 
 ## GNOME-TM
@@ -141,10 +154,12 @@ Batch 27 verifierade 14 Genius-strängpar; 11 befintliga översättningar uppdat
 - [Senaste POT/PO, aktivitetssida, upstream-status och källfil](batch-2026-12-06/live-check-006/)
 Batch 20 verifierade 17 Genius-specifika strängpar och uppdaterade 12. Åtta kodexempel exkluderades. TMX: 309973 TU och 163545 unika EN–SV-par. Gitleaks: 0 fynd. TMX pushades och verifierades på main: [250d4f7e8680](https://github.com/yeager/swedish-tm/commit/250d4f7e868081fd74f78e55b23ca699b3db5292). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-20.json).
 
-Batch 28 verifierade 13 Genius-strängpar; 8 befintliga översättningar uppdaterades och 1 TM-post lades till. Tolv GEL-ankare, funktionsnamn och tekniska parametrar exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-28.json).
 
-Batch 29 verifierade 17 Genius-strängpar; 8 befintliga översättningar uppdaterades. Åtta GEL-ankare exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-29.json).
 
-Batch 30 verifierade 17 Genius-strängpar; 7 befintliga översättningar uppdaterades. Åtta GEL-ankare exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-30.json).
 
-Batch 30 verifierade 17 Genius-strängpar; 7 befintliga översättningar uppdaterades. Åtta GEL-ankare exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-30.json).
+
+
+Batch 28 verifierade 13 Genius-strängpar; 8 befintliga översättningar uppdaterades och 1 TM-post lades till. Tolv GEL-ankare, funktionsnamn och tekniska parametrar exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Push verifierad på main: [fb314e5aefeb](https://github.com/yeager/swedish-tm/commit/fb314e5aefeb2a7d7a7d04afdc47119a2734c9dc). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-28.json).
+Batch 29 verifierade 17 Genius-strängpar; 8 befintliga översättningar uppdaterades. Åtta GEL-ankare exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Push verifierad på main: [e8e2eec4bbece6](https://github.com/yeager/swedish-tm/commit/e8e2eec4bbece6fbda0c75e351ff3439243523a5). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-29.json).
+Batch 30 verifierade 17 Genius-strängpar; 7 befintliga översättningar uppdaterades. Åtta GEL-ankare exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Push verifierad på main: [ddb5ffadd877](https://github.com/yeager/swedish-tm/commit/ddb5ffadd8773a39a3fc4e3fc61c450ef3b2c11e). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-30.json).
+Batch 31 verifierade 18 Genius-strängpar; 10 befintliga översättningar uppdaterades. Sju GEL-ankare exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-31.json).
