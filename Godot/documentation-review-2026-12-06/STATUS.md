@@ -754,3 +754,9 @@
 - Downloaded the full current Documentation PO and reviewed 20 strings on editor tool scripts, resource-change signals, node configuration warnings and one-off EditorScript workflows. Used `resurs` for Godot resources and kept API identifiers and code intact.
 - Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback, with no new Weblate flags. Weblate reports 22,740 translated, 6,982 empty, 0 fuzzy of 29,722 (76.5%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as technical terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 112
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on running EditorScripts, edited-scene safety and rendering layers. Kept Godot API names and markup intact and used established Godot terminology.
+- Restored the source's two line breaks in the rendering-layer description after lint flagged a mismatch; re-uploaded the entire catalog and read it back. All 20 changed records are in the verified catalog. Weblate reports 22,760 translated, 6,962 empty, 0 fuzzy of 29,722 (76.5%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as markup and technical/API terms. Full-catalog `msgfmt --check` passed.
