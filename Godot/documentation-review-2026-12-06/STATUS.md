@@ -1932,3 +1932,10 @@
 - Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on render model API methods and OpenXR spatial entities, anchors, plane detection and marker tracking.
 - Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 26,981 translated, 2,741 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
 - `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API terms and proper names. Chose consistent Swedish `rumsliga entiteter` / `rumsliga ankare`; no Swedish triple-letter sequence.
+
+## Batch 300
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on OpenXR spatial entities, anchors, asynchronous workflow, and plane tracking.
+- Weblate accepted 24 translations. Full-catalog review also aligned an existing translation with established terminology (`spatial capabilities` → `rumsliga funktioner`; `plane tracking` consistently uses `planspårning`). The final readback differs from the pre-batch catalog in exactly 25 entries: the 24 new translations and one terminology correction.
+- Four Weblate checks initially flagged `UUID:t` as extra reStructuredText role markup. Replaced that form with `UUID-värdet`; all four units now pass. Failing checks returned from 1,831 to the pre-batch baseline of 1,827. Final statistics: 27,005 translated, 2,717 empty, 0 fuzzy of 29,722.
+- `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` pass on the final delta. Hunspell flags were reviewed as API terms and proper names. No Swedish triple-letter sequence.

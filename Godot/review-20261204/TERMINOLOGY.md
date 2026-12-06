@@ -645,3 +645,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | sticky action | klistrig åtgärd | D-pad action stays pressed until another sector is entered. |
 | analog threshold | analogt tröskelvärde | Threshold for converting analog input into boolean press/release. |
 | released threshold | tröskel för släpp | Threshold under which the action is released. |
+| spatial entity | rumslig entitet | Godot/OpenXR entity representing a detected or created object or spatial feature. |
+| spatial anchor | rumsligt ankare | OpenXR anchor tracking a location in the real world. |
+| spatial capability | rumslig funktion | OpenXR extension capability such as anchor, plane, or marker tracking. |
+| plane tracking | planspårning | Established Godot Weblate UI term; distinguish from plane detection. |
+| plane detection | planigenkänning | Detecting planes/surfaces, distinct from tracking them over time. |
+| UUID value in reStructuredText prose | UUID-värde | Avoid Swedish colon suffixes such as `UUID:t`, which Weblate parses as extra reStructuredText role markup. |
