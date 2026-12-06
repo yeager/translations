@@ -83,3 +83,10 @@
 - Verified exact entry-by-entry changes: 20,756 translated, 8,966 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Weblate reports 1,563 failing checks, unchanged.
 - Reused relevant localized Blender UI labels and reviewed each match in context; ignored misleading same-word matches such as `UVs` → “UV-strålning” and “Punctual Lights” → “Punktliga lampor”. `glTF` and `FBX` are preserved as identifiers, which are the only source-equals-target lint notices.
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. Link targets, inline code, markup, and URLs were checked. `svlang` rated the reviewed text 10/10; Hunspell flags were reviewed as identifiers and technical terms. No Swedish letter triplets.
+
+## Batch 013
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on post-import scripts, animation-library imports and animation filters, imported scene inheritance, and subresources. Uploaded the full catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 20,776 translated, 8,946 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Weblate reports 1,563 failing checks, unchanged.
+- Reused exact Godot UI terms for `New`, `Script`, `Path`, `Import Script`, `Reimport`, `Scene`, `Open Scene...`, and `Quick Open Scene...`; all asset mentions are translated as `tillgång`/`tillgångsflöde`.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. Link targets, code, emphasis and URLs were checked. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms. No Swedish letter triplets.

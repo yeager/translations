@@ -344,4 +344,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | bone influence | beninfluens / beninfluenser | Influence of a skeleton bone on mesh vertex deformation. |
 | punctual light | punktformig ljuskälla | glTF light category; the context may include point, spot, and directional lights. |
 | UV coordinates | UV-koordinater | Translate generic `UVs` as UV coordinates; preserve identifiers such as `UV1` and `UV2`. |
+| scene inheritance | scenärvning | Local scene changes layered on an imported/base scene. |
+| post-import script | importskript / skript efter import | Script run after scene import to customize or process the imported scene. |
+| animation filter statement | animationsfiltersats | First statement in an animation filter script; preserve the `@` syntax. |
 | kerning pair | kerningpar | Pair of glyphs whose spacing is adjusted by a font. |
