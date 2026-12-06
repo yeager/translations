@@ -1890,3 +1890,9 @@
 - Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on XR pointer interaction, composition layer hole punching, and OpenXR hand tracking.
 - Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 26,813 translated, 2,909 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
 - `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API/reference markup and technical names. Godot node identifiers, property values and RST targets were preserved. No Swedish triple-letter sequence.
+
+## Batch 293
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on XR hand tracking, controller tracking, rigged hand meshes, and skeleton modifiers.
+- Weblate accepted 24 translations. Full catalog readback verified that exactly those 24 entries changed: 26,837 translated, 2,885 empty, 0 fuzzy of 29,722; 1,827 failing checks, unchanged.
+- `msgfmt --check`, terminology and capitalization `l10n-lint`, and `svlang skrivregler` passed. Hunspell flags were reviewed as API/reference markup, Godot nodes, and XR terminology. API identifiers, settings labels and RST targets were preserved. No Swedish triple-letter sequence.
