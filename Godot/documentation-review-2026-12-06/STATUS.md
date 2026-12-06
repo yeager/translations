@@ -1394,3 +1394,10 @@
 - Added translations for spatial shader vertex attributes and model transforms; code identifiers remain unchanged.
 - QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and triple-letter scan passed. Hunspell flags code identifiers and inflected graphics terms for manual review.
 - Weblate: 25,013 / 29,722 translated (84.2%), 0 fuzzy, 1,719 failing checks (up by 1).
+
+### Batch 218
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all 24 batch translations match).
+- Added translations for shader depth, fragment, and screen-space documentation; identifiers and shader type declarations remain unchanged.
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and triple-letter scan passed. Hunspell flags code identifiers and technical terms for manual review.
+- Weblate: 25,037 / 29,722 translated (84.2%), 0 fuzzy, 1,722 failing checks (up by 4, primarily unchanged shader declarations).
