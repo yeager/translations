@@ -4641,7 +4641,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/selectnotedialog.ui" line="103" />
             <source>Same duration:</source>
-            <translation>Samma längd:</translation>
+            <translation>Samma notvärde:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/selectnotedialog.ui" line="110" />
@@ -6078,7 +6078,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="166" />
             <source>Up note in chord</source>
-            <translation>Upp en not i ackord</translation>
+            <translation>Noten ovanför i ackordet</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="167" />
@@ -6088,7 +6088,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="172" />
             <source>Down note in chord</source>
-            <translation>Ned en not i ackord</translation>
+            <translation>Noten nedanför i ackordet</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="173" />
@@ -6310,7 +6310,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="312" />
             <source>Double duration</source>
-            <translation>Dubblera värde</translation>
+            <translation>Dubblera notvärde</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="313" />
@@ -6889,12 +6889,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="701" />
             <source>Insert measures before selection</source>
-            <translation>Infoga takter för markering</translation>
+            <translation>Infoga takter före markeringen</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="707" />
             <source>Insert measures after selection</source>
-            <translation>Infoga takter efter markering</translation>
+            <translation>Infoga takter efter markeringen</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="713" />
@@ -7888,7 +7888,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1598" />
             <source>Add staff above to selection</source>
-            <translation>Infoga notraden ovanför i markering</translation>
+            <translation>Lägg till notrad ovanför i markeringen</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1599" />
@@ -7898,7 +7898,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1604" />
             <source>Add staff below to selection</source>
-            <translation>Infoga notraden nedanför i markering</translation>
+            <translation>Lägg till notrad nedanför i markeringen</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1605" />
@@ -29080,12 +29080,12 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notation/internal/mscoreerrorscontroller.cpp" line="89" />
             <source>No note or rest or chord symbol selected</source>
-            <translation>Ingen not eller paus eller ackordsymbol är markerad</translation>
+            <translation>Ingen not, paus eller ackordsymbol är markerad</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/mscoreerrorscontroller.cpp" line="90" />
             <source>Please select a note or rest or chord symbol and retry</source>
-            <translation>Markera en not eller paus eller ackordsymbol och försök igen</translation>
+            <translation>Markera en not, paus eller ackordsymbol och försök igen</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/mscoreerrorscontroller.cpp" line="93" />
@@ -40175,7 +40175,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="8312" />
             <source>Transpose semitone</source>
-            <translation>Transponera halvton</translation>
+            <translation>Transponera en halvton</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="8319" />
@@ -40217,12 +40217,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notation/internal/notationnoteinput.cpp" line="975" />
             <source>Double note input duration</source>
-            <translation>Dubblera värde för inmatad not</translation>
+            <translation>Dubblera notvärde vid notinmatning</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationnoteinput.cpp" line="987" />
             <source>Halve note input duration</source>
-            <translation>Halvera värde för inmatad not</translation>
+            <translation>Halvera notvärde vid notinmatning</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationparts.cpp" line="251" />
@@ -40359,7 +40359,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationactioncontroller.cpp" line="2187" />
             <source>Display transposed</source>
-            <translation>Visa transponerad</translation>
+            <translation>Visa transponerad tonhöjd</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/elementpopups/dynamicpopupmodel.cpp" line="196" />
