@@ -1198,3 +1198,9 @@
 - Reviewed the next 24 strings covering equality/boolean-vector operations and shader texture-size/query signatures. Preserved all operators, API identifiers, and markup.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,444/29,722 translated (82.2%), 0 fuzzy. Weblate failing checks: 1,686.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were API identifiers/type fragments. No triple-letter runs in this batch.
+
+## Batch 186
+
+- Reviewed the next 24 strings covering texture LOD queries, texture sampler signatures, projected reads, and custom mipmap reads. Preserved all sampler signatures, identifiers, and API references.
+- Full catalog upload accepted 24 translations; readback had zero mismatches: 24,468/29,722 translated (82.3%), 0 fuzzy. Weblate failing checks: 1,686.
+- `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were API names and type fragments. No triple-letter runs in this batch.
