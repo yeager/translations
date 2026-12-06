@@ -1108,3 +1108,9 @@
 - Downloaded the full current Godot Documentation PO and reviewed 24 strings covering inverse hyperbolic tangent and exponential/math shader functions. Preserved all function names, identifiers and domain constraints.
 - Uploaded the complete catalog and verified the entire populated catalog against a full readback: 24,084/29,722 translated (81.0%), 0 fuzzy. All 24 entries were accepted and the full readback matched the submitted file. Weblate reports 1,644 failing checks overall; no new flagged unit in this batch was identified by its API search (which exposes only boolean flags).
 - Exact-match suggestions were checked in the translation memory; none matched. Delta-only terminology, capitalization and general `l10n-lint` checks passed; each string was checked individually with `svlang` (10/10, no flags); Hunspell flags were reviewed as identifiers and technical terms. Swedish prose triple-letter scan and full-catalog `msgfmt --check` passed.
+
+## Batch 171
+
+- Downloaded the full current Godot Documentation PO and reviewed 24 strings covering rounding, fractional, modulo, minimum and maximum shader functions. Preserved function names, signatures and formulas.
+- Uploaded the complete catalog and verified the entire populated catalog against a full readback: 24,108/29,722 translated (81.1%), 0 fuzzy. All 24 entries were accepted and the full readback matched the submitted file. Weblate reports 1,644 failing checks overall; no new flagged unit in this batch was identified by its API search (which exposes only boolean flags).
+- Exact-match suggestions were checked in the translation memory; none matched. Delta-only terminology, capitalization and general `l10n-lint` checks passed; each string was checked individually with `svlang` (10/10, no flags); Hunspell flags were reviewed as identifiers and technical terms. Swedish prose triple-letter scan and full-catalog `msgfmt --check` passed.
