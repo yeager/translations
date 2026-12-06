@@ -90,3 +90,10 @@
 - Verified exact entry-by-entry changes: 20,776 translated, 8,946 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Weblate reports 1,563 failing checks, unchanged.
 - Reused exact Godot UI terms for `New`, `Script`, `Path`, `Import Script`, `Reimport`, `Scene`, `Open Scene...`, and `Quick Open Scene...`; all asset mentions are translated as `tillgång`/`tillgångsflöde`.
 - `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. Link targets, code, emphasis and URLs were checked. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms. No Swedish letter triplets.
+
+## Batch 014
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on advanced 3D import settings, per-node physics/navigation/occlusion settings, and convex decomposition, uploaded the full catalog, and downloaded it again.
+- Verified exact entry-by-index changes: 20,796 translated, 8,926 empty, 0 fuzzy of 29,722; 20 changed entries on readback. A Weblate RST check found that translated text inside `:button:` changes the directive markup. Preserved `:button:\`Advanced...\`` exactly from the source; the check cleared. Weblate now reports 1,563 failing checks, matching the prior baseline.
+- Reused localized Godot labels for `Advanced...`, `Scene`, `Materials`, `Skip Import`, `Generate`, `Physics`, `Body Type`, `Shape Type`, `Static`, `Dynamic`, `Advanced`, `Precision`, and `Occluder` where those labels were outside fixed RST directives. Used the project glossary for `mesh` → `nät` and `occlusion culling` → `ocklusionseliminering`.
+- `msgfmt --check` and default, terminology, and capitalization `l10n-lint` checks passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as API identifiers and technical terms. No Swedish letter triplets.

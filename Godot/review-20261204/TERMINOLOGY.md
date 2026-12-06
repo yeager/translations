@@ -340,6 +340,10 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | Light Baking / Static Lightmaps | Ljusbakning / Statiska ljuskartor | Localized Godot import property and value. |
 | embedded texture handling | hantering av inbäddade texturer | Import option for textures stored inside glTF or FBX scenes. |
 | geometry helper node | geometrihjälpnod | Helper node created by the 3D scene importer. |
+| Advanced Import Settings | Avancerade importinställningar | Godot dialog title; use sentence case in running text. |
+| Body Type / Shape Type | Kroppstyp / Formtyp | Localized Godot physics import properties. |
+| Decompose Convex | konvex uppdelning | Import option that decomposes a mesh into convex shapes. |
+| Navigation mesh | navigeringsnät | Generic navigation geometry; keep the Godot identifier `NavMesh` unchanged. |
 | skin data | skin-data | Godot importer data associated with the `Skin` resource; preserve the class identifier. |
 | bone influence | beninfluens / beninfluenser | Influence of a skeleton bone on mesh vertex deformation. |
 | punctual light | punktformig ljuskälla | glTF light category; the context may include point, spot, and directional lights. |
