@@ -1782,3 +1782,9 @@
 - Downloaded the full PO and completed 24 empty strings defining VR and AR and explaining Godot's XR architecture; uploaded the entire catalog using the Weblate API.
 - Exact readback confirmed the 24 intended changes and no other catalog changes. Weblate reports 26,405 translated (88.8%), 3,317 empty, 0 fuzzy, and 1,814 units with failing checks.
 - Applied the Godot glossary terms for `XR`/`VR`/`AR`, `genomvisning`, `blandad verklighet`, and HMDs. Preserved XR class references, method identifiers, markup, and capitalization. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed.
+
+## Batch 276
+
+- Downloaded the full PO and completed 24 empty strings about Godot's XR nodes, renderer selection, OpenXR setup, and stereoscopic output; uploaded the entire catalog using the Weblate API.
+- Exact readback confirmed precisely the 24 intended changes. Weblate reports 26,429 translated (88.9%), 3,293 empty, 0 fuzzy, and 1,814 units with failing checks.
+- Preserved XR class/property/method identifiers, node names, code values, and fixed editor labels. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are identifiers, HMD/graphics terms, and markup.

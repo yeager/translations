@@ -576,3 +576,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | virtual reality (VR) | virtuell verklighet (VR) | Fully immersive virtual experiences. |
 | augmented reality (AR) | förstärkt verklighet (AR) | Virtual content layered onto the real world. |
 | installer | installationsprogram | Program that installs an application and configures the desktop environment. |
+| primary interface | primärt gränssnitt | XR interface that handles output to an XR device. |
+| play space | spelutrymme | Physical/virtual area used by a player in XR. |
+| head-mounted display (HMD) | HMD / headset | Preserve HMD acronym; `headset` is suitable in user-facing prose. |
+| six degrees of freedom (6DOF) | sex frihetsgrader (6DOF) | XR head/controller tracking axes. |
+| stereoscopic rendering | stereoskopisk rendering | Separate images rendered for each eye. |
+| XR interface | XR-gränssnitt | Godot platform interface implementing XR support. |
