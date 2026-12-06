@@ -582,3 +582,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | six degrees of freedom (6DOF) | sex frihetsgrader (6DOF) | XR head/controller tracking axes. |
 | stereoscopic rendering | stereoskopisk rendering | Separate images rendered for each eye. |
 | XR interface | XR-gränssnitt | Godot platform interface implementing XR support. |
+| video passthrough | videogenomvisning | Camera video used as the real-world background in an XR device. |
+| see-through display | genomskinlig bildskärm | Display that lets the user see the real-world environment. |
+| ambient light | omgivningsljus | Lighting applied uniformly around a 3D scene. |
+| environment blend mode | blandningsläge för miljön | XR mode combining virtual and real environments. |

@@ -1788,3 +1788,9 @@
 - Downloaded the full PO and completed 24 empty strings about Godot's XR nodes, renderer selection, OpenXR setup, and stereoscopic output; uploaded the entire catalog using the Weblate API.
 - Exact readback confirmed precisely the 24 intended changes. Weblate reports 26,429 translated (88.9%), 3,293 empty, 0 fuzzy, and 1,814 units with failing checks.
 - Preserved XR class/property/method identifiers, node names, code values, and fixed editor labels. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are identifiers, HMD/graphics terms, and markup.
+
+## Batch 277
+
+- Downloaded the full PO and completed 24 empty strings about XR scene setup, AR, passthrough, and environment blend modes; uploaded the complete catalog through the Weblate API.
+- Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,453 translated (89.0%), 3,269 empty, 0 fuzzy, and 1,814 units with failing checks.
+- Applied the glossary term `genomvisning` consistently and preserved XR API/property identifiers, footnote markup, links, and code. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. A numeric informational note on version `3.0.0` is documented; there are no l10n-lint errors or warnings.
