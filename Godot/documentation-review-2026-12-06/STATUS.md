@@ -910,3 +910,9 @@
 - Downloaded the full current Documentation PO and reviewed 24 strings on Windows, Emscripten and Android CMake configurations, then introduced godot-cpp API and core types. Used `kodförråd` for repository and preserved commands, platform identifiers and API names.
 - Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,316 translated, 6,406 empty, 0 fuzzy of 29,722 (78.4%) and 1,604 failing checks.
 - All three delta-only `l10n-lint` checks passed (one informational inline-code boundary note); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/command terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 138
+
+- Downloaded the full current Documentation PO and reviewed 24 strings on C++ core types and GDExtension documentation generation. Preserved Godot API names, XML/code markup, commands and UI labels.
+- Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,340 translated, 6,382 empty, 0 fuzzy of 29,722 (78.5%) and 1,604 failing checks.
+- All three delta-only `l10n-lint` checks passed (one informational inline-code boundary note); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/code terms. Full-catalog `msgfmt --check` passed.
