@@ -1162,3 +1162,9 @@
 - Reviewed the next 24 strings covering shader step/smoothstep functions, NaN/infinity checks, and float bit conversions. Kept all code identifiers, formulas, and signatures unchanged.
 - Full catalog upload accepted all 24 changes; full readback matched exactly: 24,300/29,722 translated (81.7%), 0 fuzzy. Weblate failing checks: 1,680.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were reviewed as API/type identifiers and domain terminology. Triple-identical-letter scan found none in this batch.
+
+## Batch 180
+
+- Reviewed the next 24 strings covering integer/unsigned bit conversions, vector math functions, and matrix component multiplication. Preserved all API names, signatures, and inline references.
+- Full catalog upload accepted 24 translations; readback had zero mismatches: 24,324/29,722 translated (81.8%), 0 fuzzy. Weblate failing checks: 1,682.
+- `msgfmt --check`, delta terminology/general/capitalization lints, and `svlang skrivregler` passed. Hunspell candidates were API identifiers and accepted technical vocabulary. No triple-letter runs in this batch.
