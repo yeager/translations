@@ -47,6 +47,8 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `riktningsfältsdiagram`, `ytgrafer` — tekniska termer för plot-typer i Genius.
 
 - `CatalanConstant`, `Catalans`, `EulerConstant`, `GoldenRatio`, `SurfacePlotVariableNames`, `SurfacePlotWindow`, `VectorfieldNormalized`, `VectorfieldTicks` — GEL-konstanter och parameternamn; ska behålla exakt källstavning.
-- `MathWorld`, `Mathworld`, `PlanetMath`, `Mascheronis` — namn på matematiska uppslagsverk.
+- `MathWorld`, `Mathworld`, `PlanetMath` — namn på matematiska uppslagsverk.
+- `Mascheronis` — genitivform av matematikern Lorenzo Mascheronis efternamn i termen Euler–Mascheronis konstant.
 - `Euler–Mascheronis` — namnform i den vedertagna svenska termen för Euler–Mascheroni-konstanten.
 - `vektorfältsdiagram`, `vektorfältsdiagrammet`, `ytgrafer` — svenska matematiska termer för plot-typer i Genius.
+- `gammakonstanten`, `komplexkonjugatet` — svenska matematiska sammansättningar för gamma-konstanten och det komplexa konjugatet.

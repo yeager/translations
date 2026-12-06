@@ -2,15 +2,19 @@
 
 - GNOME-katalog: [Genius help](https://l10n.gnome.org/vertimus/genius/master/help/sv/)
 - Senaste POT hämtad på nytt 2026-12-06; 2 466 aktiva poster. Senast ändrad 2026-12-01 09:12:54 UTC. SHA-256: `ea3137043d39fea437c05785ea5525e18a56724716583482f0f04d610e3a71ae`.
-- Aktuell svensk PO enligt aktivitetssidan, verifierad 2026-12-06T11:02:42Z: 2 465 översatta · 1 fuzzy · 0 oöversatta. Senaste uppladdning: Anders Jonsson, 2026-12-01, åtgärd 1583076; den arkiverade sammanslagna förhandsvisningen var 2 466/0/0.
+- Aktuell svensk PO enligt aktivitetssidan, verifierad 2026-12-06T11:16:03Z: 2 465 översatta · 1 fuzzy · 0 oöversatta. Senaste uppladdning: Anders Jonsson, 2026-12-01, åtgärd 1583076; den arkiverade sammanslagna förhandsvisningen var 2 466/0/0.
 - Källgren `master`: commit [`cd4f69c499c3e5714b6d01a23403fbf4df912747`](https://gitlab.gnome.org/GNOME/genius/-/commit/cd4f69c499c3e5714b6d01a23403fbf4df912747). Källfilen `genius.xml` hämtades på nytt; SHA-256 matchar tidigare snapshot.
 
 ## Granskningsläge
 
-Granskade **825 av 2 466** katalogposter i följd; **1 641 återstår**. Batch 33 omfattade posterna 801–825: 19 användarsynliga poster granskades (10 rättades, 9 behölls); 6 GEL-ankare/identifierare lämnades oförändrade. Kumulativt skiljer sig **370 katalogposter** från originalfilen.
+Granskade **850 av 2 466** katalogposter i följd; **1 616 återstår**. Batch 34 omfattade posterna 826–850: 13 användarsynliga poster granskades (7 rättades, 6 behölls); 12 GEL-identifierare/funktionssignaturer lämnades oförändrade. Kumulativt skiljer sig **377 katalogposter** från originalfilen.
 
 Batch 10 rättar bland annat *komplext tal* och *l-värde* samt förbättrar förklaringar av exponentiering och matrisoperationer. Damned Lies aktivitetssida visar Anders Jonssons reservation (åtgärd 1583075) följd av uppladdning (1583076) en minut senare; den offentliga sidan bekräftar ingen aktiv reservation nu. Katalogen skickas ändå inte in eftersom radgranskningen inte är färdig. Batch 9 förbättrade förklaringar av funktionsoperationer, GEL:s avskiljaroperator och kommentarer samt modulär aritmetik. Batch 8 rättade beskrivningar av funktionsanrop, funktionsnamn, GEL:s bakåtcitattecken, variadiska argument och funktionsnoder. Källans syntax, identifierare, DocBook-markup och kodexempel bevaras. TM-träffarna bedömdes manuellt; en Genius-specifik TM-enhet lades till för rubriken ”Using Functions”. Se [terminologilistan](../../../TERMINOLOGI.md).
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
+
+## Batch 34
+
+- [Batchrapport](batch-2026-12-06/report-part-34.json) · [aktivitet verifierad efter batch](batch-2026-12-06/activity-post-batch-34.json) · [radgranskning](batch-2026-12-06/row-review-part-34.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-34.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-34.json) · [validering](batch-2026-12-06/format-validation-part-34.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-34.json) · [Gitleaks](batch-2026-12-06/gitleaks-archive-part-34.json) · [Hunspell](batch-2026-12-06/hunspell-part-34-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-34.po)
 
 ## Batch 33
 
@@ -205,3 +209,4 @@ Batch 30 verifierade 17 Genius-strängpar; 7 befintliga översättningar uppdate
 Batch 31 verifierade 18 Genius-strängpar; 10 befintliga översättningar uppdaterades. Sju GEL-ankare exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Push verifierad på main: [19e3bf87d12c](https://github.com/yeager/swedish-tm/commit/19e3bf87d12c29a053a3e192a9c637c59c419f59). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-31.json).
 Batch 32 verifierade 17 Genius-strängpar; 10 befintliga översättningar uppdaterades. Åtta GEL-ankare exkluderades. TMX: 309976 TU och 163545 unika EN–SV-par. Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-32.json).
 Batch 33 verifierade 19 Genius-strängpar; 10 befintliga översättningar uppdaterades och 1 ny TM-post lades till. Sex GEL-ankare/identifierare exkluderades. TMX: 309977 TU och 163545 unika EN–SV-par. Gitleaks: 0 fynd. Push verifierad på main: [3c5403b3cbe0](https://github.com/yeager/swedish-tm/commit/3c5403b3cbe0c162ca1b3d1c2b53883daa15b2d9). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-33.json).
+Batch 34 verifierade 13 Genius-strängpar; 7 befintliga översättningar uppdaterades. Tolv GEL-identifierare/funktionssignaturer exkluderades. TMX: 309977 TU och 163545 unika EN–SV-par. Gitleaks: 0 fynd. Push verifierad på main: [bc8c1e579982](https://github.com/yeager/swedish-tm/commit/bc8c1e5799825fab9922f74a8eb5187d3df693b0). Se [TM-uppdateringsrapporten](batch-2026-12-06/tm-update-part-34.json).
