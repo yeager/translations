@@ -629,3 +629,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | haptic feedback | haptisk återkoppling | Tactile feedback such as controller vibration. |
 | discrete / analog input | diskret / analog indata | Button-like versus continuous input values. |
 | vector input | vektorindata | Input values represented as a vector. |
+| palm pose | handflatsposition | OpenXR controller pose at the center of the palm. |
+| interaction profile | interaktionsprofil | OpenXR set of controller/device bindings. |
+| action priority | åtgärdsprioritet | Priority used when action sets overlap. |
+| palm tracking | handflatsspårning | Tracking of the center of the user's hand palm. |

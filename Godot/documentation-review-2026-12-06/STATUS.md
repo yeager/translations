@@ -1848,3 +1848,9 @@
 - Downloaded the full PO and completed 24 empty strings about action-set creation, action types, and OpenXR poses; uploaded the entire catalog using the Weblate API.
 - Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,669 translated (89.7%), 3,053 empty, 0 fuzzy, and 1,820 units with failing checks.
 - Matched Godot TM terminology for Åtgärdskarta and Åtgärdsuppsättning, kept all code values and API identifiers, and localized the action-set example label. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed.
+
+## Batch 287
+
+- Downloaded the full PO and completed 24 empty strings about action mapping, button/trigger actions, and OpenXR interaction profiles; uploaded the entire catalog using the Weblate API.
+- Exact readback confirmed the intended 24 changes and no other catalog changes. Weblate reports 26,693 translated (89.8%), 3,029 empty, 0 fuzzy, and 1,820 units with failing checks.
+- Preserved action/data identifiers and API names. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are code values, XR API terms, and technical compounds.
