@@ -946,3 +946,9 @@
 - Downloaded the full current Godot Documentation PO and reviewed 24 strings covering GDScript and engine print methods, console output, BBCode, ANSI codes and debugger expression evaluation. Preserved method identifiers, markup and references.
 - Uploaded the complete catalog and verified the entire populated catalog against a full readback: 23,460/29,722 translated (78.9%), 0 fuzzy and 1,605 failing checks. All 24 new translations were accepted.
 - Exact-match suggestions were checked in the translation memory; none matched. Delta-only terminology, capitalization and general `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as identifiers, markup and technical compounds. Full-catalog `msgfmt --check` passed.
+
+## Batch 144
+
+- Downloaded the full current Godot Documentation PO and corrected 57 existing translations, including inconsistent uses of *asset* as **tillgång**, the distinction between **tillgångsbutik** and **tillgångsbibliotek**, and several clearly unrelated headings and link labels. Preserved Godot's `Resource` concept as **resurs**.
+- Uploaded the complete catalog and verified the entire populated catalog against a full readback: 23,460/29,722 translated (78.9%), 0 fuzzy and 1,604 failing checks. All 57 corrections were accepted; Weblate's failing count decreased by one.
+- The glossary confirmed Asset → tillgång and Resource → resurs. Exact-match suggestions were checked in the translation memory; none matched. Delta-only terminology, capitalization and general `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as identifiers, markup and technical compounds. Full-catalog `msgfmt --check` passed.
