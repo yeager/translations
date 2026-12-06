@@ -868,3 +868,9 @@
 - Downloaded the full current Documentation PO and reviewed 24 strings introducing godot-cpp, C++ modules and version compatibility. Used the preferred Swedish `kodförråd` for repository and `tillgång` for the Asset Store concept; retained exact API and product identifiers.
 - Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,148 translated, 6,574 empty, 0 fuzzy of 29,722 (77.8%) and 1,595 failing checks.
 - All three delta-only `l10n-lint` checks passed after resolving one capitalization advisory; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/product terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 131
+
+- Downloaded the full current Documentation PO and reviewed 24 strings in the godot-cpp build setup and C++ source example. Used the preferred `kodförråd` for repository; preserved filenames, identifiers, code and product names.
+- Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,172 translated, 6,550 empty, 0 fuzzy of 29,722 (77.9%) and 1,595 failing checks.
+- All three delta-only `l10n-lint` checks passed (source-equals-translation notices were file paths); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/code terms. Full-catalog `msgfmt --check` passed.
