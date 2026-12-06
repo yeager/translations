@@ -56,6 +56,8 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 
 - Batch 58: 1 av 40 kandidater saknade förslag och skickades in; förslaget verifierades via API. 39 hade redan förslag. `l10n-lint`: 0 fel och 0 varningar; Crowdin QA gav inga flaggor.
 
+- Batch 59: 3 av 40 kandidater saknade förslag och skickades in; alla verifierades via API. 37 hade redan förslag. `l10n-lint`: 0 fel och 0 varningar. Crowdin QA:s stavningsflaggor gällde produktnamnet JabRef och den korrekta sammansättningen temafil.
+
 ## Aktuell status
 
 - Crowdin har 6 033 källsträngar. Den aktuella språklistan innehåller **4 232 strängar med svenskt förslag** och **1 801 utan aktuellt förslag**. Listan kan utelämna väntande förslag.
