@@ -136,3 +136,6 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `Galois-stegning` — svensk fackterm i Genius-beskrivningen av beräkning av en linjärt rekursiv talföljd.
 - `multinomialkoefficienten` — svensk matematisk term för multinomial coefficient; saknas i den installerade ordlistan.
 - `A005185`, `OEIS` — sekvensidentifierare och namn på On-Line Encyclopedia of Integer Sequences.
+- `undertriangulär`, `undertriangulära` — svensk linjäralgebraterm för lower triangular matrix, verifierad mot KTH-material.
+- `Stirlingtal`, `Stirlingtalet` — etablerad svensk kombinatorisk term, styrkt av KTH:s kursmaterial.
+- `Derangemang` — svensk kombinatorisk term för permutation utan fixpunkter, verifierad i svenskt universitetsmaterial.
