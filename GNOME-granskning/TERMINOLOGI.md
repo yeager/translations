@@ -1636,3 +1636,7 @@ Bevara standardiserade namn och identifierare som `sRGB`, `Adobe RGB`, `D50`, `D
 | sine coefficient | sinuskoefficient | Koefficient för en sinuskomponent i Fourierserien. |
 | sine term | sinusterm | En term som innehåller sinusfunktionen i en trigonometrisk serie. |
 | cosine coefficient | cosinuskoefficient | Koefficient för en cosinuskomponent i Fourierserien. |
+| left derivative | vänsterderivata | Den numeriska derivatan från vänster. |
+| right derivative | högerderivata | Den numeriska derivatan från höger. |
+| odd periodic extension | udda periodisk utvidgning | Den periodiska utvidgning som ger en udda funktion på symmetriintervallet. |
+| five-point formula | fempunktsformel | Numerisk formel som använder fem funktionsvärden. |

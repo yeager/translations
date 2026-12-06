@@ -147,3 +147,5 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `func`, `inc` — oförändrade argumentnamn i GEL-signaturer.
 - `vänsterrektangelregeln` — svensk sammansättning för numerisk integrering; en vänsterändpunktsvariant av rektangelmetoden.
 - `sinuskoefficienter`, `sinustermer` — korrekta sammansättningar för koefficienter och termer i sinus-Fourierserier; Hunspell saknar dessa facktermer.
+- `EvenPeriodicExtension`, `PeriodicExtension`, `NumericalIntegralFunction` — GEL-funktions- och parameternamn; ska behålla exakt källstavning.
+- `fun` — funktionssymbol i uttrycket `f(step_fun(i))`; teknisk notation, inte svensk löptext.

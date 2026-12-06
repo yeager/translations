@@ -7,3 +7,8 @@ Verifierad uppladdning: **1 katalog**, **93 ändrade PO-poster**. Aktivitetssida
 | tau | master | po | 93 | [1584270](https://l10n.gnome.org/vertimus/tau/master/po/sv/#1584270) |
 
 Kommentar: ”Granskad och klar”.
+
+
+## Kontroll av färdiggranskade lokala kataloger
+
+Aktivitetssidorna för [gnome-control-center main](https://l10n.gnome.org/vertimus/gnome-control-center/main/po/sv/) och [gnome-control-center gnome-51](https://l10n.gnome.org/vertimus/gnome-control-center/gnome-51/po/sv/) kontrollerades 2026-12-06. Båda visar pågående aktivitet på den andra grenen och åtgärdslistan erbjuder endast reservation och kommentar; `UploadTranslation` saknas. `main` visar 2140 översatta, 27 fuzzy och 5 oöversatta poster. `gnome-51` visar 2149/0/0. Inga filer skickades upp eftersom DL inte erbjuder uppladdning i någon av grenarna.
