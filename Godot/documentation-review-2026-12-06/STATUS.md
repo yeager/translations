@@ -167,3 +167,10 @@
 - Verified exact entry-by-entry changes: 20,996 translated, 8,726 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.6%; failing checks remain 1,563.
 - Kept feature-tag identifiers unchanged and added `Funktionstaggen` descriptors to standalone tag labels. Preserved `\*BSD` escaping.
 - `msgfmt --check`, default/terminology/capitalization lint, markup checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
+
+## Batch 025
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on feature-tag behavior and Windows export architecture, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 21,016 translated, 8,706 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.7%; failing checks remain 1,563.
+- Preserved Godot API names, inline code, exact class-ref targets, and fixed editor menu/button directives. Applied the established `funktionstagg` and export terminology.
+- `msgfmt --check`, default/terminology/capitalization lint, markup/link checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
