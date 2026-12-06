@@ -94,6 +94,9 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 
 Termnoteringar: **Page settings = Sidinställningar**; **File** som toppmeny = **Arkiv**; **Edit** = **Redigera**.
 
+- Lokal JabRef 3.8.2-test: toppmenyns “File” översattes till “Arkiv” och “Edit” till “Redigera”; fem förekomster av “Editera” korrigerades i användarlokal resursöverlagring. API-kontrollen bekräftade att Crowdin redan har “Arkiv” och “Redigera” godkända och aktiva för motsvarande strängar; därför skickades inga dubblettförslag.
+
+
 ## Arkiv
 
 Lokala käll- och språkfiler, XLIFF, API-avläsningar, batchar, QA, lint och verifieringar finns i samma katalog.
