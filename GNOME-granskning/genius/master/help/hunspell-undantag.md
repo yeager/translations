@@ -35,3 +35,7 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `ChopTolerance`, `ContinuousNumberOfTries` — GEL-parameternamn i signaturer; lämnas oförändrade.
 
 - `ContinuousSFS`, `ContinuousTolerance`, `DerivativeNumberOfTries`, `DerivativeSFS`, `DerivativeTolerance`, `ErrorFunctionTolerance`, `FloatPrecision`, `FullExpressions` — GEL-parameternamn i signaturer; lämnas oförändrade.
+
+- `GaussDistributionTolerance`, `IntegerOutputBase`, `IsPrimeMillerRabinReps`, `LinePlotDrawAxisLabels`, `LinePlotDrawLegends`, `LinePlotVariableNames`, `LinePlotWindow`, `MaxDigits` — GEL-parameternamn i signaturer; lämnas oförändrade.
+- `heltalsutdata` — etablerad teknisk sammansättning för integer output.
+- `ContinuousSFS`, `ContinuousTolerance`, `DerivativeNumberOfTries`, `DerivativeSFS`, `DerivativeTolerance`, `ErrorFunctionTolerance`, `FloatPrecision`, `FullExpressions` — GEL-parameternamn i signaturer; lämnas oförändrade.
