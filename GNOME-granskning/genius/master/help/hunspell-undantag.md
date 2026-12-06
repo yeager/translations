@@ -89,3 +89,5 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `semidefinita` — korrekt svensk böjning i termen positivt semidefinit; saknas i den installerade ordlistan.
 
 - `IsVector`, `MakeDiagonal` — GEL-funktionsnamn som visas oförändrat i rubriker, signaturer eller kodexempel.
+
+- `NonzeroElements`, `RowsOf` — GEL-funktionsnamn som behåller exakt källstavning; `do` är GEL-nyckelord i kodexemplet.
