@@ -199,7 +199,7 @@
         <message>
             <location filename="../../src/palette/widgets/customizekitdialog.ui" line="337" />
             <source>Auto</source>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/customizekitdialog.ui" line="342" />
@@ -381,7 +381,7 @@
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="90" />
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="845" />
             <source>Auto</source>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="95" />
@@ -2831,7 +2831,7 @@ space unit</extracomment>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="6273" />
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="6550" />
             <source>Auto</source>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="6278" />
@@ -4276,7 +4276,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/measureproperties.ui" line="423" />
             <source>Auto</source>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/measureproperties.ui" line="428" />
@@ -5272,7 +5272,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/tupletdialog.ui" line="215" />
             <source>Auto</source>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/tupletdialog.ui" line="232" />
@@ -5313,7 +5313,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/voicing_select.ui" line="83" />
             <source>Auto</source>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/voicing_select.ui" line="88" />
@@ -10591,7 +10591,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
             <location filename="../../src/framework/audio/main/platform/general/generalsoundfontcontroller.cpp" line="90" />
             <location filename="../../src/framework/audio/main/platform/general/generalsoundfontcontroller.cpp" line="100" />
             <source>You can assign soundfonts to instruments using the mixer panel.</source>
-            <translation>Du kan tilldela soundfont till instrument via mixer-panelen.</translation>
+            <translation>Du kan tilldela ljudfonter till instrument via mixern.</translation>
         </message>
         <message>
             <location filename="../../src/framework/audioplugins/internal/registeraudiopluginsscenario.cpp" line="133" />
@@ -13965,7 +13965,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2256" />
             <location filename="../../src/engraving/types/typesconv.cpp" line="2292" />
             <source>Auto</source>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1236" />
@@ -24065,14 +24065,14 @@ upptakt</translation>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/playcounttext/PlayCountSettings.qml" line="69" />
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/stafftype/StaffTypeSettings.qml" line="190" />
             <source>Auto</source>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/common/DirectionSection.qml" line="45" />
             <location filename="../../src/inspector/qml/MuseScore/Inspector/common/DirectionSection.qml" line="59" />
             <source>Auto</source>
             <comment>direction</comment>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/common/DirectionSection.qml" line="46" />
@@ -25830,7 +25830,7 @@ upptakt</translation>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/noteheads/HeadSettings.qml" line="108" />
             <source>Auto</source>
             <comment>augmentation dot position</comment>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/noteheads/HeadSettings.qml" line="109" />
@@ -27069,7 +27069,7 @@ upptakt</translation>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="236" />
             <source>Auto</source>
             <comment>notehead scheme</comment>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/noteheads/noteheadsettingsmodel.cpp" line="237" />
@@ -27234,7 +27234,7 @@ upptakt</translation>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tuplets/tupletsettingsmodel.cpp" line="80" />
             <source>Auto</source>
             <comment>tuplet bracket type</comment>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tuplets/tupletsettingsmodel.cpp" line="81" />
@@ -27633,7 +27633,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="144" />
             <source>Auto</source>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="145" />
@@ -28927,7 +28927,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/TiesSection.qml" line="258" />
             <source>Auto</source>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/TiesSection.qml" line="265" />
@@ -35541,7 +35541,7 @@ misslyckades: %2</translation>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/braillepreferencesmodel.cpp" line="77" />
             <source>Auto</source>
             <extracomment>Braille chord interval direction: automatic (based on clef)</extracomment>
-            <translation>Auto</translation>
+            <translation>Automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/braillepreferencesmodel.cpp" line="82" />
