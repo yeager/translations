@@ -160,3 +160,10 @@
 - Verified exact entry-by-entry changes: 20,976 translated, 8,746 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.5%; failing checks remain 1,563.
 - Kept feature-tag identifiers unchanged and added `Funktionstaggen` descriptors so those standalone labels are translated without changing their literal values.
 - `msgfmt --check`, default/terminology/capitalization lint, markup checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
+
+## Batch 024
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on PowerPC/WebAssembly tags, threading flags, and browser host OS tags, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 20,996 translated, 8,726 empty, 0 fuzzy of 29,722; 20 changed entries on readback. Documentation is 70.6%; failing checks remain 1,563.
+- Kept feature-tag identifiers unchanged and added `Funktionstaggen` descriptors to standalone tag labels. Preserved `\*BSD` escaping.
+- `msgfmt --check`, default/terminology/capitalization lint, markup checks, and prose triple-letter scan passed. `svlang` rated the text 10/10; Hunspell flags were reviewed as identifiers and technical terms.
