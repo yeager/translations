@@ -1126,3 +1126,9 @@
 - Downloaded the full current Godot Documentation PO and reviewed 24 strings covering NaN/INF checks, bit reinterpretation and exponential functions. Preserved shader identifiers and distinguished bit copying from numeric conversion.
 - Uploaded the complete catalog and verified the entire populated catalog against a full readback: 24,156/29,722 translated (81.3%), 0 fuzzy. All 24 entries were accepted and the full readback matched the submitted file. Weblate reports 1,652 failing checks overall; no new flagged unit in this batch was identified by its API search (which exposes only boolean flags).
 - Exact-match suggestions were checked in the translation memory; none matched. Delta-only terminology, capitalization and general `l10n-lint` checks passed; each string was checked individually with `svlang` (10/10, no flags); Hunspell flags were reviewed as identifiers and technical terms. Swedish prose triple-letter scan and full-catalog `msgfmt --check` passed.
+
+## Batch 174
+
+- Downloaded the full current Godot Documentation PO and reviewed 24 strings covering logarithms, square roots, inverse square roots and absolute values. Preserved shader identifiers and documented numeric domains.
+- Uploaded the complete catalog and verified the entire populated catalog against a full readback: 24,180/29,722 translated (81.4%), 0 fuzzy. All 24 entries were accepted and the full readback matched the submitted file. Weblate reports 1,656 failing checks overall; no new flagged unit in this batch was identified by its API search (which exposes only boolean flags).
+- Exact-match suggestions were checked in the translation memory; none matched. Delta-only terminology, capitalization and general `l10n-lint` checks passed; each string was checked individually with `svlang` (10/10, no flags); Hunspell flags were reviewed as identifiers and technical terms. Swedish prose triple-letter scan and full-catalog `msgfmt --check` passed.
