@@ -80,3 +80,7 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `AppendElement`, `ApplyOverMatrix`, `lcm` — GEL-funktionsnamn som visas oförändrade i signaturer.
 - `SGD`, `MGM` — förkortningar för största gemensamma delaren respektive minsta gemensamma multipeln.
 - `elementvis` — korrekt svensk matematisk term för operationer som utförs på varje element för sig; saknas i Hunspell-ordlistan.
+
+- `DeleteColumn`, `HermitianProduct` — GEL-funktionsnamn som visas oförändrade i signaturer eller markup.
+- `hermiteska` — korrekt svensk böjning av hermitesk, bildat från matematikern Hermite.
+- `seskvilinjär` — etablerad svensk matematisk term för en seskvilinjär form; saknas i den installerade ordlistan.

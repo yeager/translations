@@ -9907,7 +9907,62 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5503
-@@ -11227,11 +11350,13 @@
+@@ -11150,7 +11273,7 @@
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:5506
+ msgid "Calculate the kth compound matrix of A."
+-msgstr "Beräkna den k:e compound-matrisen av A."
++msgstr "Beräkna A:s sammansatta matris av ordning k."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:5511
+@@ -11171,10 +11294,11 @@
+ "linkend=\"gel-function-cref\"><function>cref</function></link> and <link "
+ "linkend=\"gel-function-Nullity\"><function>Nullity</function></link>."
+ msgstr ""
+-"Räkna antalet nollkolumner i en matris. Till exempel då du kolumnreducerat "
+-"en matris kan du använda detta för att hitta nulliteten. Se <link "
+-"linkend=\"gel-function-cref\"><function>cref</function></link> och <link "
+-"linkend=\"gel-function-Nullity\"><function>Nullity</function></link>."
++"Räkna antalet kolumner som bara innehåller nollor i en matris. När du till "
++"exempel har kolumnreducerat en matris kan du använda funktionen för att "
++"bestämma nollrummets dimension. Se <link linkend=\"gel-function-"
++"cref\"><function>cref</function></link> och <link linkend=\"gel-function-"
++"Nullity\"><function>Nullity</function></link>."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:5524
+@@ -11185,12 +11309,12 @@
+ #: C/genius.xml:5526
+ #, no-wrap
+ msgid "DeleteColumn (M,col)"
+-msgstr "DeleteColumn (M,kol)"
++msgstr "DeleteColumn (M,kolumn)"
+ 
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:5527
+ msgid "Delete a column of a matrix."
+-msgstr "Ta bort en kolumn i en matris."
++msgstr "Ta bort en kolumn ur en matris."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:5532
+@@ -11206,7 +11330,7 @@
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:5535
+ msgid "Delete a row of a matrix."
+-msgstr "Ta bort en rad i en matris."
++msgstr "Ta bort en rad ur en matris."
+ 
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:5540
+@@ -11222,16 +11346,18 @@
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:5543
+ msgid "Gets the diagonal entries of a matrix as a column vector."
+-msgstr "Hämtar diagonalposterna i en matris som en kolumnvektor."
++msgstr "Returnerar matrisens diagonalelement som en kolumnvektor."
+ 
  #. (itstool) path: listitem/para
  #: C/genius.xml:5544
  msgid ""
@@ -9926,7 +9981,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5552
-@@ -11247,8 +11372,8 @@
+@@ -11247,30 +11373,32 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5555
  msgid ""
@@ -9937,7 +9992,19 @@
  "complex numbers; This is the bilinear scalar product not the sesquilinear "
  "scalar product. See <link linkend=\"gel-function-"
  "HermitianProduct\">HermitianProduct</link> for the standard sesquilinear "
-@@ -11264,13 +11389,15 @@
+ "inner product."
+ msgstr ""
+-"Hämta skalärprodukten av två vektorer. Vektorerna måste vara av samma "
+-"storlek. Inga konjugat tas så detta är en bilinjär form även om vi arbetar "
+-"över de komplexa talen; detta är den bilinjära skalärprodukten, inte den "
+-"seskvilinjära skalärprodukten. Se <link linkend=\"gel-function-"
++"Beräkna skalärprodukten av två vektorer. De måste ha samma storlek. Ingen "
++"komplexkonjugering görs, så produkten är bilinjär även för komplexa "
++"vektorer. Det här är en bilinjär skalärprodukt, inte en seskvilinjär "
++"skalärprodukt. Se <link linkend=\"gel-function-"
+ "HermitianProduct\">HermitianProduct</link> för den vanliga seskvilinjära "
+ "inre produkten."
+ 
  #. (itstool) path: listitem/para
  #: C/genius.xml:5557
  msgid ""
@@ -9960,7 +10027,7 @@
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5566
-@@ -11286,15 +11413,15 @@
+@@ -11286,15 +11414,15 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:5569
  msgid ""
@@ -9972,22 +10039,25 @@
 +" smaller ones and this is normally done automatically on input unless the "
  "matrix is quoted."
  msgstr ""
- "Expanderar en matris precis som vi gör med ociterade matrisindata. Det vill "
- "säga vi expanderar alla interna matriser som block. Detta är ett sätt att "
+-"Expanderar en matris precis som vi gör med ociterade matrisindata. Det vill "
+-"säga vi expanderar alla interna matriser som block. Detta är ett sätt att "
 -"konstruera matriser från mindre matriser och detta görs vanligen automatiskt "
 -"vid inmatning om inte matrisen är citerad."
-+"konstruera matriser från mindre matriser och detta görs vanligen automatiskt"
-+" vid inmatning om inte matrisen är citerad."
++"Expanderar en matris på samma sätt som när en inmatad matris inte har "
++"citerats. Det innebär att eventuella matriser inuti den expanderas till "
++"block. På så sätt kan du bygga matriser av mindre matriser. Detta sker "
++"normalt automatiskt vid inmatning, om inte matrisen har citerats."
  
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:5579
-@@ -11319,19 +11446,23 @@
+@@ -11318,20 +11446,23 @@
+ "Get the Hermitian product of two vectors. The vectors must be of the same "
  "size. This is a sesquilinear form using the identity matrix."
  msgstr ""
- "Hämta den hermiteska produkten av två vektorer. Vektorerna måste vara av "
+-"Hämta den hermiteska produkten av två vektorer. Vektorerna måste vara av "
 -"samma storlek. Detta är en seskvilinjär form som använder identitetsmatrisen."
-+"samma storlek. Detta är en seskvilinjär form som använder "
-+"identitetsmatrisen."
++"Beräkna den hermiteska produkten av två vektorer. De måste ha samma storlek."
++" Produkten är en seskvilinjär form med identitetsmatrisen."
  
  #. (itstool) path: listitem/para
  #: C/genius.xml:5584
