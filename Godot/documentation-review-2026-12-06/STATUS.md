@@ -701,3 +701,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on engine exit/debugger and Web export configuration. Translated six explanatory descriptions and retained 14 JavaScript property/type identifiers verbatim.
 - Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback. Weblate reports 22,580 translated, 7,142 empty, 0 fuzzy of 29,722 (75.9%) and 1,589 failing checks.
 - Reviewed Weblate's `ignore-same` quality-check flag for valid code/API strings, but the API token lacks permission to edit string flags (403). No flag changes were made. All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 104
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on Web export configuration, Godot splash placeholders and HTML templates. Translated 16 descriptions and retained four JavaScript callback properties verbatim.
+- Used established Godot Swedish UI labels `Projektinställningar > Applikation > Konfiguration` and `... > Startbild`. Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback. Weblate reports 22,600 translated, 7,122 empty, 0 fuzzy of 29,722 (76.0%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
