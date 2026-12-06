@@ -447,3 +447,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | Adam's apple | adamsäpple | Swedish anatomical term; lowercase in running text. |
 | eye lids | ögonlock | Use the compound `ögonlock`; plural `ögonlocken`. |
 | throat (inside mouth) | inre delen av munhålan | XR face-tracking region; prefer this clear description over a literal anatomical calque. |
+| brow | ögonbryn | Use the full Swedish anatomical term in XR tracking descriptions. |
+| press lips together horizontally | pressa ihop läpparna horisontellt | Facial tracking movement description. |
+| lips funnel | forma läpparna till en spets | XR facial tracking action; avoids a literal funnel calque. |
+| reveal teeth | tänderna syns | Natural description when the mouth opens. |

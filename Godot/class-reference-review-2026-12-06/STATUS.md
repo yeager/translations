@@ -49,3 +49,10 @@ Weblate component: `godot-engine/godot-class-reference/sv`.
 - Status after upload: 24,552 translated, 143 empty, 0 fuzzy of 24,695; 99.4%. Failing checks remain 191, unchanged from batch 006.
 - Used standard anatomical Swedish and localized movement descriptions for tongue, Adam's apple, neck, eyelids and pupils.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review and Swedish triple-letter scan passed.
+
+## Batch 008
+
+- Downloaded the full current Class Reference PO, reviewed 24 consecutive XR eyebrow, cheek, nose, lip and mouth descriptions, uploaded the complete PO, and compared the full Weblate readback against the fresh preupload snapshot plus all 24 reviewed translations.
+- Status after upload: 24,576 translated, 119 empty, 0 fuzzy of 24,695; 99.5%. Failing checks remain 191, unchanged from batch 007.
+- Maintained the glossary's consistent facial terms and natural descriptions of expression and movement.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review and Swedish triple-letter scan passed.
