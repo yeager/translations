@@ -1666,3 +1666,9 @@
 - Downloaded the full current Godot documentation PO, reviewed 24 consecutive strings in the system-font and font-prerendering tutorial, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
 - Status after upload: 25,949 translated, 3,773 empty, 0 fuzzy of 29,722; 87.3%. Failing checks: 1,777 (up from 1,775 before this batch).
 - Preserved font family names, Sphinx reference targets, UI capitalization and technical terms. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, reference-target parity and Swedish triple-letter scan passed.
+
+## Batch 257
+
+- Downloaded the full current Godot documentation PO, reviewed 24 consecutive strings covering font glyph sources/settings and RichTextLabel/BBCode tutorial prose, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all 24 reviewed translations.
+- Status after upload: 25,973 translated, 3,749 empty, 0 fuzzy of 29,722; 87.3%. Failing checks: 1,778 (up from 1,777 before this batch).
+- Preserved Sphinx reference targets, localized UI labels and maintained markup. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, reference-target parity and Swedish triple-letter scan passed.

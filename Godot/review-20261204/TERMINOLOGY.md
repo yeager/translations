@@ -484,3 +484,9 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | signed distance field (MSDF) | signerade avståndsfält (MSDF) | MSDF font texture representation; preserve acronym. |
 | glyph from translations | glyf från översättningar | Godot import dialog tab for translation-sourced glyphs. |
 | glyph shaping | formning av glyfer | Process of shaping translated strings into glyphs. |
+| glyphs from text | glyfer från text | Godot font-import sub-tab; localize the UI label. |
+| glyphs from character map | glyfer från teckentabellen | Godot font-import sub-tab. |
+| character set | teckenuppsättning | Set of characters enabled for font glyph rendering. |
+| Basic Latin / Latin-1 Supplement / Cyrillic | Grundläggande latinska / Tillägg till Latin-1 / kyrilliska | Unicode character set labels as shown in the font importer. |
+| RichTextLabel | RichTextLabel | Godot class name; preserve as written. |
+| Scroll Active | Rullning aktiv | RichTextLabel inspector property label. |
