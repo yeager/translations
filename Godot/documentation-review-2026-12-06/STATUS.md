@@ -1342,3 +1342,9 @@
 - Downloaded the full current PO and reviewed the next 24 entries on `#elifdef` limitations. Added one Swedish explanatory translation and left directive/syntax-only strings untranslated.
 - Full catalog upload accepted the translation. Readback and `msgfmt --check` verified its exact change: 24,820/29,722 translated (83.5%), 0 fuzzy. Weblate failing checks remain 1,704.
 - Delta `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the Swedish triple-letter scan passed.
+
+## Batch 210
+
+- Downloaded the full current PO and reviewed the next 24 entries: GLSL function signatures, directives, syntax examples, and parameter headings. Kept code/identifier content unchanged and translated the five `param` labels as `parametern`.
+- Full catalog upload accepted 24 entries. Exact full readback matched the uploaded values: 24,844/29,722 translated (83.6%), 0 fuzzy. Failing checks rose from 1,704 to 1,708 on source-identical code/syntax entries.
+- `msgfmt --check`, delta `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the Swedish triple-letter scan passed. Hunspell flags are source identifiers/API tokens retained in code signatures.
