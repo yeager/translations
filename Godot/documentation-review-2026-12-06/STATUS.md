@@ -707,3 +707,10 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on Web export configuration, Godot splash placeholders and HTML templates. Translated 16 descriptions and retained four JavaScript callback properties verbatim.
 - Used established Godot Swedish UI labels `Projektinställningar > Applikation > Konfiguration` and `... > Startbild`. Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback. Weblate reports 22,600 translated, 7,122 empty, 0 fuzzy of 29,722 (76.0%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 105
+
+- Downloaded the full current Documentation PO and reviewed the next 20 strings on splash-screen options, Web engine control, plugin installation and editor plugins; completed 21 records including a glossary-consistent correction of `webbeexport` to `webbexport`.
+- Preserved API identifiers, project settings names and required `:button:` role text; added a Swedish gloss for the button label. Fixed the Weblate reStructuredText flag by restoring the exact required role markup.
+- Uploaded the entire catalog and downloaded it again; all 21 changed records match the verified readback. Weblate reports 22,620 translated, 7,102 empty, 0 fuzzy of 29,722 (76.1%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
