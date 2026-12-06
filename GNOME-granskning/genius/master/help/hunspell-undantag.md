@@ -55,3 +55,7 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `cosekantfunktionen`, `Cosekantfunktionen`, `cosekant` — svensk matematisk fackterm för cosecant; Hunspell känner inte igen termen.
 - `sekantfunktionen`, `Sekantfunktionen` — svensk matematisk fackterm för secant; Hunspell känner inte igen termen.
 - `Planetmath` — namnform i länktexten till det matematiska uppslagsverket Planetmath.
+- `Bernoullitalet` — svensk matematisk term för Bernoulli number.
+- `sekantfunktionen`, `sinusfunktionen`, `tangensfunktionen` — korrekta sammansättningar för de matematiska funktionerna; Hunspell saknar dessa böjningsformer.
+- `n:e` — ordinalform där GEL-variabeln `n` får svensk ordinalsuffix.
+- `Planetmath`, `Mathworld` — namnformer i källans länktext till matematiska uppslagsverk.
