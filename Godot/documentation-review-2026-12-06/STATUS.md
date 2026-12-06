@@ -898,3 +898,9 @@
 - Downloaded the full current Documentation PO and reviewed 24 strings on custom C++ binding-generator hooks and CMake configuration. Preserved exact option names, identifiers and technical markup.
 - Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,268 translated, 6,454 empty, 0 fuzzy of 29,722 (78.2%) and 1,604 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/build terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 136
+
+- Downloaded the full current Documentation PO and reviewed 24 strings in the CMake walk-through, covering source/build directories, generators, options and Windows builds. Preserved command flags, identifiers and technical markup.
+- Uploaded the entire catalog and verified the complete populated catalog against the readback. Weblate reports 23,292 translated, 6,430 empty, 0 fuzzy of 29,722 (78.3%) and 1,604 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API/command terms. Full-catalog `msgfmt --check` passed.
