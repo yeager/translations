@@ -572,3 +572,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | portable application | portabelt program | Runs without installation and keeps configuration with its files. |
 | export template | exportmall | Godot build template used when exporting a project. |
 | V-Sync | V-Sync | Keep the established Godot capitalization and hyphenation. |
+| XR (Extended Reality) | XR (utökad verklighet) | Godot umbrella term for XR technologies. |
+| virtual reality (VR) | virtuell verklighet (VR) | Fully immersive virtual experiences. |
+| augmented reality (AR) | förstärkt verklighet (AR) | Virtual content layered onto the real world. |
+| installer | installationsprogram | Program that installs an application and configures the desktop environment. |

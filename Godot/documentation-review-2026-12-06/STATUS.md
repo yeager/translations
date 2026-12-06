@@ -1770,3 +1770,9 @@
 - Downloaded the full PO and completed 24 empty strings about performance and mobile support, unit testing, and portable/self-contained applications; also corrected one existing translation in the custom user directory section. Uploaded the complete catalog through the Weblate API.
 - Exact readback confirmed 25 intended changes (24 new translations and 1 correction) and no other catalog changes. Weblate reports 26,357 translated (88.7%), 3,365 empty, 0 fuzzy, and 1,810 units with failing checks.
 - Preserved project-setting references, markup, code values, product names, and links. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are source identifiers, formats, and technical compounds.
+
+## Batch 274
+
+- Downloaded the full PO and completed 24 empty strings about portable mode and installers, then began the XR terminology section; uploaded the entire catalog using the Weblate API.
+- Exact readback confirmed all 29,722 entries and exactly the 24 intended changes. Weblate reports 26,381 translated (88.8%), 3,341 empty, 0 fuzzy, and 1,814 units with failing checks.
+- Preserved API references, command names, links, code, markup, and capitalization of product names. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and triple-letter scan passed. Hunspell flags are software names, identifiers, and markup terms.
