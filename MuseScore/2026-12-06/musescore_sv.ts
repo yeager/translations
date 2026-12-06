@@ -966,12 +966,12 @@
             <message>
                   <location filename="../../src/notationscene/widgets/editstafftype.ui" line="1135" />
                   <source>Above</source>
-                  <translation>Över</translation>
+                  <translation>Ovanför</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstafftype.ui" line="1142" />
                   <source>Below</source>
-                  <translation>Under</translation>
+                  <translation>Nedanför</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstafftype.ui" line="1192" />
@@ -5795,12 +5795,12 @@ som följs av streck</translation>
             <message>
                   <location filename="../../src/framework/diagnostics/internal/diagnosticsactions.cpp" line="72" />
                   <source>&amp;Dump accessibility tree to console</source>
-                  <translation>&amp;Dumpa accessibility tree till konsolen</translation>
+                  <translation>&amp;Skriv ut tillgänglighetsträdet i konsolen</translation>
             </message>
             <message>
                   <location filename="../../src/framework/diagnostics/internal/diagnosticsactions.cpp" line="73" />
                   <source>Dump accessibility tree to console</source>
-                  <translation>Dumpa tillgänglighetsträd till konsol</translation>
+                  <translation>Skriv ut tillgänglighetsträdet i konsolen</translation>
             </message>
             <message>
                   <location filename="../../src/framework/diagnostics/internal/diagnosticsactions.cpp" line="78" />
@@ -24227,7 +24227,7 @@ upptakt</translation>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/lines/SlurAndTieSettings.qml" line="79" />
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="231" />
                   <source>Above</source>
-                  <translation>Över</translation>
+                  <translation>Ovanför</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/common/PlacementSection.qml" line="32" />
@@ -24240,7 +24240,7 @@ upptakt</translation>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/lines/SlurAndTieSettings.qml" line="80" />
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/ornaments/OrnamentSettings.qml" line="232" />
                   <source>Below</source>
-                  <translation>Under</translation>
+                  <translation>Nedanför</translation>
             </message>
             <message>
                   <location filename="../../src/inspector/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="47" />
@@ -29540,12 +29540,12 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/elementpopups/caposettingsmodel.cpp" line="139" />
                   <source>Above</source>
-                  <translation>Över</translation>
+                  <translation>Ovanför</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/elementpopups/caposettingsmodel.cpp" line="144" />
                   <source>Below</source>
-                  <translation>Under</translation>
+                  <translation>Nedanför</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/elementpopups/stringtuningssettingsmodel.cpp" line="36" />
@@ -29980,7 +29980,7 @@ Om problemet kvarstår, följ stegen på felsäkningslänken nedanför.</transla
                   <location filename="../../src/notationscene/widgets/editstyle.cpp" line="741" />
                   <location filename="../../src/notationscene/widgets/editstyle.cpp" line="1320" />
                   <source>Above</source>
-                  <translation>Över</translation>
+                  <translation>Ovanför</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/widgets/editstyle.cpp" line="222" />
@@ -38758,13 +38758,13 @@ misslyckades: %2</translation>
                   <location filename="../../src/framework/shortcuts/qml/Muse/Shortcuts/editshortcutmodel.cpp" line="223" />
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/editpercussionshortcutmodel.cpp" line="142" />
                   <source>This shortcut is already assigned to: &lt;b&gt;%1&lt;/b&gt;</source>
-                  <translation>Det här kortkommandot är redan tilldelat till: &lt;b&gt;%1&lt;/b&gt;</translation>
+                  <translation>Det här kortkommandot används redan för: &lt;b&gt;%1&lt;/b&gt;</translation>
             </message>
             <message>
                   <location filename="../../src/framework/shortcuts/qml/Muse/Shortcuts/editshortcutmodel.cpp" line="243" />
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/editpercussionshortcutmodel.cpp" line="191" />
                   <source>Are you sure you want to assign it to &lt;b&gt;%1&lt;/b&gt; instead?</source>
-                  <translation>Är du säker på att du vill tilldela den till &lt;b&gt;%1&lt;/b&gt; istället?</translation>
+                  <translation>Vill du ändå tilldela kortkommandot till &lt;b&gt;%1&lt;/b&gt;?</translation>
             </message>
             <message>
                   <location filename="../../src/framework/shortcuts/qml/Muse/Shortcuts/editshortcutmodel.cpp" line="248" />
@@ -38819,7 +38819,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/editpercussionshortcutmodel.cpp" line="186" />
                   <source>When this instrument is selected, &lt;b&gt;%1&lt;/b&gt; will no longer run &lt;b&gt;%2&lt;/b&gt;.</source>
-                  <translation>När detta instrument markeras kommer &lt;b&gt;%1&lt;/b&gt; inte längre att köra &lt;b&gt;%2&lt;/b&gt;.</translation>
+                  <translation>När det här instrumentet är markerat kommer &lt;b&gt;%1&lt;/b&gt; inte längre att utlösa &lt;b&gt;%2&lt;/b&gt;.</translation>
             </message>
             <message>
                   <location filename="../../src/notationscene/qml/MuseScore/NotationScene/percussionpanel/percussionpanelpadmodel.cpp" line="91" />
@@ -39248,7 +39248,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="151" />
                   <source>Discard</source>
-                  <translation>Kasta</translation>
+                  <translation>Förkasta</translation>
             </message>
             <message>
                   <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="152" />
@@ -39298,7 +39298,7 @@ misslyckades: %2</translation>
             <message>
                   <location filename="../../src/framework/uicomponents/qml/Muse/UiComponents/buttonboxmodel.h" line="161" />
                   <source>Done</source>
-                  <translation>Färdig</translation>
+                  <translation>Klar</translation>
             </message>
       </context>
       <context>
