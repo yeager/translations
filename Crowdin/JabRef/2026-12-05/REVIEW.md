@@ -5,7 +5,7 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 ## Utfört
 
 - Hämtade och granskade källsträngar och svensk Crowdin-export lokalt.
-- Skickade tidigare verifierade förslag och ytterligare **1 881 nya förslag** samt **13 rättningsförslag** i manuella och terminologigranskade batchar.
+- Skickade tidigare verifierade förslag och ytterligare **1 921 nya förslag** samt **13 rättningsförslag** i manuella och terminologigranskade batchar.
 - Batch 27: 40 nya strängar och två reviderade förslag. Alla 40 förslag och båda rättningarna verifierade med Crowdin Cloud API.
 - Kontrollerade batch 27 med Crowdin QA, `l10n-lint`, aktuell `hunspell-sv`, svensk översättningsminnesmatchning och svensk FOSS-terminologi. `l10n-lint`: 0 fel och 0 varningar. QA-flaggor bedömdes manuellt; vissa gäller produktnamn, BibTeX-termer och svensk pluralform.
 
@@ -73,6 +73,8 @@ Datum: 2026-12-06 · projekt 294858 · språk `sv-SE`.
 - Batch 66: alla 40 kandidaterna saknade förslag; alla 40 skickades in och verifierades via API. `l10n-lint`: 0 fel och 0 varningar. Termbanken gav “Show preview” → “Visa förhandsgranskning”. QA-flaggor för Zotero, CSL och Git-gränssnittstermer granskades manuellt.
 
 - Batch 67: alla 40 kandidaterna saknade förslag; alla 40 skickades in och verifierades via API. `l10n-lint`: 0 fel och 0 varningar (en informationsnotis för avvikande citattecken). TMX saknade exakta träffar; närträffar granskades. QA-flaggorna för preambel, personnamn och produktnamn granskades manuellt.
+
+- Batch 68: alla 40 kandidaterna saknade förslag; alla 40 skickades in och verifierades via API. `l10n-lint`: 0 fel och 0 varningar. Termbanken styrde “Edit API key” → “Redigera API-nyckel” och “External storages” → “Extern lagring”. QA-flaggorna för produktnamn, filformat och BibTeX-direktiv granskades manuellt.
 
 ## Aktuell status
 
