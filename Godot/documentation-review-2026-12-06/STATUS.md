@@ -741,3 +741,10 @@
 - Downloaded the full current Documentation PO and reviewed 20 strings on gizmo implementations, inspector plugins and Visual Shader integration. Kept Godot class names and Resource concepts intact; used the established Swedish `gizmo` term forms and `resurs` terminology.
 - Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback, with no new Weblate flags. Weblate reports 22,700 translated, 7,022 empty, 0 fuzzy of 29,722 (76.3%) and 1,589 failing checks.
 - All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as technical terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 110
+
+- Downloaded the full current Documentation PO and reviewed 20 strings on plugin translation domains and ``@tool`` scripts. Preserved Godot API labels and markup; added the safety warnings about editing scene trees from tool scripts.
+- Matched the code example's colon and final period to the source structure; final API readback shows no new Weblate flags.
+- Uploaded the entire catalog and downloaded it again; all 20 changed records match the verified readback. Weblate reports 22,720 translated, 7,002 empty, 0 fuzzy of 29,722 (76.4%) and 1,589 failing checks.
+- All three delta-only `l10n-lint` checks passed; Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as technical terms. Full-catalog `msgfmt --check` passed.
