@@ -7,12 +7,18 @@
 
 ## Granskningsläge
 
-Granskade **1 450 av 2 466** katalogposter i följd; **1 016 återstår**. Batch 58 omfattade posterna 1426–1450: 13 semantiska poster granskades (8 rättades, 5 behölls); 12 tekniska namn, ankare och signaturer bevarades. Kumulativt skiljer sig **533 katalogposter** från originalfilen.
+Granskade **1 475 av 2 466** katalogposter i följd; **991 återstår**. Batch 59 omfattade posterna 1451–1475: 14 semantiska poster granskades (11 rättades, 3 behölls); 11 tekniska namn, ankare och signaturer bevarades. Kumulativt skiljer sig **544 katalogposter** från originalfilen.
 
 Källanmärkningar: Genius-källtexten för Im visar Re(3+4i) som imaginärdel (Re ger 3); raden om flyttal jämför 4.2 med 4.2; atan2-exemplet saknar en avslutande parentes; Planetmath-länken stavar LucasLhemer; PadicValuation kommenteras vara strikt en valuering endast om p är ett primtal; F_q-gruppens ordning anges felaktigt som q i dokumentationen. De är dokumenterade och kod/URL har bevarats exakt.
 
 Batch 10 rättar bland annat *komplext tal* och *l-värde* samt förbättrar förklaringar av exponentiering och matrisoperationer. Damned Lies aktivitetssida visar Anders Jonssons reservation (åtgärd 1583075) följd av uppladdning (1583076) en minut senare; den offentliga sidan bekräftar ingen aktiv reservation nu. Katalogen skickas ändå inte in eftersom radgranskningen inte är färdig. Batch 9 förbättrade förklaringar av funktionsoperationer, GEL:s avskiljaroperator och kommentarer samt modulär aritmetik. Batch 8 rättade beskrivningar av funktionsanrop, funktionsnamn, GEL:s bakåtcitattecken, variadiska argument och funktionsnoder. Källans syntax, identifierare, DocBook-markup och kodexempel bevaras. TM-träffarna bedömdes manuellt; en Genius-specifik TM-enhet lades till för rubriken ”Using Functions”. Se [terminologilistan](../../../TERMINOLOGI.md).
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
+
+## Batch 59
+
+- [Batchrapport](batch-2026-12-06/report-part-59.json) · [aktivitet före batch](batch-2026-12-06/activity-pre-batch-59.json) · [aktivitet efter batch](batch-2026-12-06/activity-post-batch-59.json) · [radgranskning](batch-2026-12-06/row-review-part-59.json) · [rättelser](batch-2026-12-06/reviewed-changes-part-59.json) · [TM-hintar](batch-2026-12-06/tm-hints-part-59.json) · [TM-uppdatering](batch-2026-12-06/tm-update-part-59.json) · [validering](batch-2026-12-06/format-validation-part-59.json) · [l10n-lint](batch-2026-12-06/l10n-lint-reviewed-part-59.json) · [Hunspell-okända ord](batch-2026-12-06/hunspell-part-59-unknown.txt) · [baslinje](batch-2026-12-06/review-baseline-part-59.po)
+
+Batch 59 granskade raderna 1451–1475: 11 översättningar rättades, 3 semantiska par behölls och 11 tekniska poster bevarades. Totalt 1475/2466 granskade, 991 återstår och 544 katalogposter har ändrats. Lint: 0 fel, 57 varningar; en ny varning avser avsiktligt översatta metavariabler i kommutationsmatrisformeln. Hunspell-flaggor är dokumenterade för GEL-funktionsnamn, matematisk notation och termen konjugattransponat. Gitleaks: 0 fynd i arkivet och TMX. TM uppdaterad och verifierad på main: [b35fa4f03f8b](https://github.com/yeager/swedish-tm/commit/b35fa4f03f8bbe2da04e1a527f52432873151315). Ingen inlämning till Damned Lies.
 
 ## Batch 58
 

@@ -12521,10 +12521,10 @@ msgid ""
 "are the eigenvalues of <varname>M</varname>. See also <link linkend=\"gel-"
 "function-CharacteristicPolynomial\">CharacteristicPolynomial</link>."
 msgstr ""
-"Hämta det karakteristiska polynomet som en funktion. Detta är polynomet som "
-"definieras av <userinput>det(M-xI)</userinput>. Rötterna för detta polynom "
-"är egenvärdena för <varname>M</varname>. Se även <link linkend=\"gel-"
-"function-CharacteristicPolynomial\">CharacteristicPolynomial</link>."
+"Returnerar det karakteristiska polynomet som en funktion. Polynomet "
+"definieras av <userinput>det(M-xI)</userinput>. Rötterna till polynomet är "
+"egenvärdena till <varname>M</varname>. Se även <link linkend=\"gel-function-"
+"CharacteristicPolynomial\">CharacteristicPolynomial</link>."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:6084
@@ -12544,9 +12544,9 @@ msgid ""
 " whose columns are the basis for the column space of <varname>M</varname>. "
 "That is the space spanned by the columns of <varname>M</varname>."
 msgstr ""
-"Hämta en basmatris för kolumnrummet för en matris. Det vill säga returnera "
-"en matris vars kolumner är basen för kolumnrummet av <varname>M</varname>. "
-"Det vill säga rummet som spänns upp av kolumnerna i <varname>M</varname>."
+"Returnerar en basmatris för kolumnrummet till <varname>M</varname>. "
+"Matrisens kolumner bildar en bas för kolumnrummet, det vill säga det rum som"
+" spänns upp av kolumnerna i <varname>M</varname>."
 
 #. (itstool) path: listitem/para
 #: C/genius.xml:6091 C/genius.xml:6281
@@ -12568,7 +12568,7 @@ msgstr "<anchor id=\"gel-function-CommutationMatrix\"/>CommutationMatrix"
 #: C/genius.xml:6101
 #, no-wrap
 msgid "CommutationMatrix (m, n)"
-msgstr "CommutationMatrix (m, n)"
+msgstr "CommutationMatrix (rader,kolumner)"
 
 #. (itstool) path: listitem/para
 #: C/genius.xml:6102
@@ -12578,10 +12578,12 @@ msgid ""
 "that <userinput>K(m,n) * MakeVector(A) = MakeVector(A.')</userinput> for all"
 " <varname>m</varname> by <varname>n</varname> matrices <varname>A</varname>."
 msgstr ""
-"Returnera kommutationsmatrisen <userinput>K(m,n)</userinput> som är den "
-"unika <userinput>m*n</userinput>×<userinput>m*n</userinput>-matrisen så att "
-"<userinput>K(m,n) * MakeVector(A) = MakeVector(A.')</userinput> för alla "
-"<varname>m</varname>×<varname>n</varname>-matriser <varname>A</varname>."
+"Returnerar kommutationsmatrisen <userinput>K(rader,kolumner)</userinput>, "
+"den entydiga <userinput>rader*kolumner</userinput> × "
+"<userinput>rader*kolumner</userinput>-matrisen som uppfyller "
+"<userinput>K(rader,kolumner) * MakeVector(A) = MakeVector(A.')</userinput> "
+"för alla <varname>rader</varname>×<varname>kolumner</varname>-matriser "
+"<varname>A</varname>."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:6109
@@ -12592,12 +12594,13 @@ msgstr "<anchor id=\"gel-function-CompanionMatrix\"/>CompanionMatrix"
 #: C/genius.xml:6111
 #, no-wrap
 msgid "CompanionMatrix (p)"
-msgstr "CompanionMatrix (p)"
+msgstr "CompanionMatrix (polynom)"
 
 #. (itstool) path: listitem/para
 #: C/genius.xml:6112
 msgid "Companion matrix of a polynomial (as vector)."
-msgstr "Följeslagarmatris av ett polynom (som en vektor)."
+msgstr ""
+"Följeslagarmatris till ett polynom vars koefficienter anges som en vektor."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:6117
@@ -12616,8 +12619,8 @@ msgid ""
 "Conjugate transpose of a matrix (adjoint). This is the same as the "
 "<userinput>'</userinput> operator."
 msgstr ""
-"Konjugattransponatet av en matris (adjungerad matris). Detta är det samma "
-"som <userinput>.'</userinput>-operatorn."
+"Konjugattransponatet av en matris (adjungeringen). Det är samma sak som "
+"operatorn <userinput>'</userinput>."
 
 #. (itstool) path: listitem/para
 #: C/genius.xml:6122
@@ -12643,7 +12646,7 @@ msgstr "<anchor id=\"gel-function-Convolution\"/>Convolution"
 #: C/genius.xml:6133
 #, no-wrap
 msgid "Convolution (a,b)"
-msgstr "Convolution (a,b)"
+msgstr "Convolution (vektor1,vektor2)"
 
 #. (itstool) path: listitem/para
 #: C/genius.xml:6134
@@ -12653,7 +12656,7 @@ msgstr "Alias: <function>convol</function>"
 #. (itstool) path: listitem/para
 #: C/genius.xml:6135
 msgid "Calculate convolution of two horizontal vectors."
-msgstr "Beräkna faltningen av två horisontella vektorer."
+msgstr "Beräknar faltningen av två radvektorer."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:6140
@@ -12664,7 +12667,7 @@ msgstr "<anchor id=\"gel-function-ConvolutionVector\"/>ConvolutionVector"
 #: C/genius.xml:6142
 #, no-wrap
 msgid "ConvolutionVector (a,b)"
-msgstr "ConvolutionVector (a,b)"
+msgstr "ConvolutionVector (vektor1,vektor2)"
 
 #. (itstool) path: listitem/para
 #: C/genius.xml:6143
@@ -12672,8 +12675,8 @@ msgid ""
 "Calculate convolution of two horizontal vectors. Return result as a vector "
 "and not added together."
 msgstr ""
-"Beräkna faltning av två horisontella vektorer. Returnera resultatet som en "
-"vektor och inte adderade."
+"Beräknar faltningen av två radvektorer och returnerar resultaten som en "
+"vektor utan att summera dem."
 
 #. (itstool) path: varlistentry/term
 #: C/genius.xml:6149

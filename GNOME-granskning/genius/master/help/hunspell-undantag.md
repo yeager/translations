@@ -96,3 +96,7 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 
 - `AuxiliaryUnitMatrix`, `CharacteristicPolynomialFunction`, `M-xI` — GEL-funktionsnamn respektive matematisk formel som bevaras exakt.
 - `Jordanblock`, `bilinära` — etablerad svensk matematisk term respektive korrekt böjningsform; Hunspell saknar orden.
+
+- `CharacteristicPolynomial`, `CommutationMatrix`, `CompanionMatrix`, `Convolution`, `ConvolutionVector`, `MakeVector` — GEL-funktionsnamn som behåller exakt källstavning.
+- `Konjugattransponatet` — versal form av den matematiska termen konjugattransponat i början av en mening.
+- `M-xI` — uttryck i den karakteristiska polynomformeln; bevaras exakt.
