@@ -495,3 +495,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | unescaped user input | användarindata utan escapning | Raw user text that may contain BBCode injection. |
 | strip BBCode tags | ta bort BBCode-taggar | Remove markup tags from RichTextLabel text. |
 | append text | lägga till text | Add text using RichTextLabel's `append_text()` method. |
+| bold italics | fet kursiv stil | Combined bold and italic text style in RichTextLabel. |
+| monospaced font | teckensnitt med fast bredd | RichTextLabel code style font. |
+| underline / strikethrough | stryka under / genomstryka | BBCode text decoration operations. |
+| line break (BBCode) | radbrytning | Adds a line break without opening a new paragraph. |
+| horizontal rule | horisontell linje | BBCode separator between content blocks. |

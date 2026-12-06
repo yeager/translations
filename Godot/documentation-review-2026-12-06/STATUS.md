@@ -1678,3 +1678,10 @@
 - Downloaded the full current Godot documentation PO, reviewed 24 consecutive strings in the RichTextLabel/BBCode tutorial, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
 - Status after upload: 25,997 translated, 3,725 empty, 0 fuzzy of 29,722; 87.4%. Failing checks: 1,779 (up from 1,778 before this batch).
 - Preserved BBCode syntax examples, API calls and Sphinx reference targets; translated tutorial prose and UI labels. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, reference-target parity and Swedish triple-letter scan passed.
+
+## Batch 259
+
+- Downloaded the full current Godot documentation PO, reviewed 24 consecutive strings covering BBCode tag descriptions and class-reference tooltip guidance, uploaded the complete PO, and compared the full Weblate readback against a fresh preupload snapshot plus all reviewed translations.
+- Status after upload: 26,021 translated, 3,701 empty, 0 fuzzy of 29,722; 87.5%. Failing checks: 1,782 (up from 1,779 before this batch).
+- Preserved BBCode tag identifiers, placeholders and Sphinx reference targets; translated the explanatory prose and emphasis consistently.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, placeholder/reference parity and Swedish triple-letter scan passed.
