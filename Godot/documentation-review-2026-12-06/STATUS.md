@@ -617,3 +617,9 @@
 - Downloaded the full current Documentation PO, reviewed 20 empty strings on Android plugin manifests, migration and packaging; uploaded the entire catalog and downloaded it again.
 - Verified exact entry-by-entry changes: 22,313 translated, 7,409 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 75.0%; failing checks remain 1,567.
 - Preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed (three punctuation/boundary notes, one version-number decimal note); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
+
+## Batch 090
+
+- Downloaded the full current Documentation PO, reviewed 20 empty strings on EditorExportPlugin APIs and Android manifests; uploaded the entire catalog and downloaded it again.
+- Verified exact entry-by-entry changes: 22,333 translated, 7,389 empty, 0 fuzzy of 29,722. All 20 changed records match the verified readback. Documentation is 75.1%; failing checks are 1,567 after punctuation repairs and translated descriptions added to API-only labels.
+- Preserved API identifiers, inline code and references. All three delta-only `l10n-lint` checks passed (one boundary note); Swedish prose triple-letter scan passed; `svlang` rated it 10/10; Hunspell flags were reviewed as API terms. Full-catalog `msgfmt --check` passed.
