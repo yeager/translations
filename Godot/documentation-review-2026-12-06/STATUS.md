@@ -1186,3 +1186,9 @@
 - Reviewed the next 24 strings covering outer products, transpose/determinant/inverse, and vector comparison functions. Preserved identifiers, operators, and API references.
 - Full catalog upload accepted 24 translations; readback had zero mismatches: 24,396/29,722 translated (82.0%), 0 fuzzy. Weblate failing checks: 1,684.
 - `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell candidates were API names and technical compounds. No triple-letter runs in this batch.
+
+## Batch 184
+
+- Reviewed the next 24 strings covering vector comparison operators and boolean vector functions. Preserved shader identifiers, operators, and markup references.
+- Full catalog upload accepted 24 translations; readback had zero mismatches: 24,420/29,722 translated (82.1%), 0 fuzzy. Weblate failing checks: 1,684.
+- `msgfmt --check`, delta general/terminology/capitalization lints, and `svlang skrivregler` passed. Hunspell flags were API identifiers/type fragments. No triple-letter runs in this batch.
