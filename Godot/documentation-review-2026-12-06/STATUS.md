@@ -237,3 +237,10 @@
 - Verified exact entry-by-entry changes: 21,196 translated, 8,526 empty, 0 fuzzy of 29,722; 20 entries match the verified readback. Documentation is 71.3%; failing checks remain 1,563.
 - Applied the Godot glossary's `immersive mode` → `uppslukande läge`, retained exact keyboard shortcuts, code identifiers, class refs and links. Adapted Web export terminology and preserved the renderer names and platform casing.
 - `msgfmt --check`, terminology/capitalization/default `l10n-lint`, markup/URL/code checks, and Swedish triple-letter scan passed. `l10n-lint` reports two number-range warnings inside source blog URLs (`godot-4-2` and `in-4-3`); URLs remain unchanged. `svlang` rated the text 10/10. Hunspell flags were reviewed as identifiers, link text, and technical compounds.
+
+## Batch 035
+
+- Downloaded the full current Documentation PO, reviewed 20 consecutive empty entries on Web audio playback, export controls, threads/extensions, and Progressive Web Apps, uploaded the complete catalog, and downloaded it again.
+- Verified exact entry-by-entry changes: 21,216 translated, 8,506 empty, 0 fuzzy of 29,722; 20 entries match the verified readback. Documentation is 71.3%; failing checks remain 1,563.
+- Reused exact Godot setting labels for playback type, stream, thread support, extension support, VRAM compression, resize policy, PWA and offline page. Preserved project-setting suffixes, class refs, service-worker terminology and browser support details. Replaced `HTTP` with `serverhuvuden` after Weblate flagged new acronym capitalization in two entries; both unit checks now pass.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, markup/URL/code checks, and Swedish triple-letter scan passed. `svlang` rated the text 10/10. Hunspell flags were reviewed as identifiers, service-worker terminology, and technical compounds.
