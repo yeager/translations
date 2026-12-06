@@ -5910,7 +5910,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/instrumentsscene/internal/instrumentsuiactions.cpp" line="38" />
          <source>Add/remove instruments…</source>
-         <translation>Infoga/ta bort instrument…</translation>
+         <translation>Lägg till/ta bort instrument…</translation>
       </message>
       <message>
          <location filename="../../src/instrumentsscene/internal/instrumentsuiactions.cpp" line="39" />
@@ -6043,7 +6043,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="143" />
          <source>Select next chord / move text right</source>
-         <translation>Markera nästa ackord/flytta text höger</translation>
+         <translation>Markera nästa ackord/flytta text åt höger</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="148" />
@@ -6053,27 +6053,27 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="149" />
          <source>Select previous chord / move text left</source>
-         <translation>Markera föregående ackord/flytta text vänster</translation>
+         <translation>Markera föregående ackord/flytta text åt vänster</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="154" />
          <source>Next measure / Shift text right quickly</source>
-         <translation>Nästa takt / Flytta text till höger snabbt</translation>
+         <translation>Nästa takt / flytta text snabbt åt höger</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="155" />
          <source>Go to next measure / move text right quickly</source>
-         <translation>Gå till nästa takt/flytta text höger snabbt</translation>
+         <translation>Gå till nästa takt/flytta text snabbt åt höger</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="160" />
          <source>Previous measure / Shift text left quickly</source>
-         <translation>Föregående takt / Flytta text till vänster snabbt</translation>
+         <translation>Föregående takt / flytta text snabbt åt vänster</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="161" />
          <source>Go to previous measure / move text left quickly</source>
-         <translation>Gå till föregående takt / flytta text åt vänster snabbt</translation>
+         <translation>Gå till föregående takt/flytta text snabbt åt vänster</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="166" />
@@ -6098,22 +6098,22 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="178" />
          <source>Top note in chord</source>
-         <translation>Högsta not i ackord</translation>
+         <translation>Högsta noten i ackordet</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="179" />
          <source>Select top note in chord</source>
-         <translation>Markera högsta not i ackord</translation>
+         <translation>Markera högsta noten i ackordet</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="184" />
          <source>Bottom note in chord</source>
-         <translation>Lägsta not i ackord</translation>
+         <translation>Lägsta noten i ackordet</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="185" />
          <source>Select bottom note in chord</source>
-         <translation>Markera lägsta not i ackord</translation>
+         <translation>Markera lägsta noten i ackordet</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="190" />
@@ -6223,7 +6223,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="251" />
          <source>Add to selection: next note/rest</source>
-         <translation>Lägg till i markering: nästa not/paus</translation>
+         <translation>Lägg till i markeringen: nästa not/paus</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="256" />
@@ -6233,7 +6233,7 @@ som följs av streck</translation>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="257" />
          <source>Add to selection: previous note/rest</source>
-         <translation>Lägg till i markering: föregående not/paus</translation>
+         <translation>Lägg till i markeringen: föregående not/paus</translation>
       </message>
       <message>
          <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="262" />
