@@ -11866,8 +11866,8 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="233" />
             <source>stem slash(es)</source>
             <translation>
-                <numerusform>tvärbalk</numerusform>
-                <numerusform>tvärbalkar</numerusform>
+                <numerusform>snedstreck på notskaft</numerusform>
+                <numerusform>snedstreck på notskaft</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -19676,7 +19676,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3548" />
             <source>Enharmonically reinterpret accidental tilde</source>
-            <translation>Enharmonisk tolkning av tillfälligt tilde</translation>
+            <translation>Enharmonisk omtolkning av tildeförtecken</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3554" />
