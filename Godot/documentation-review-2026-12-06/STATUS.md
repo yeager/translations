@@ -1366,3 +1366,10 @@
 - Downloaded the full current PO and reviewed the next 24 entries on wireframe/debug modes, diffuse/specular models, fog, and stencil behavior. Added Swedish descriptions and preserved renderer mode/API identifiers.
 - Full catalog upload accepted 24 entries. Exact full readback matched the uploaded values and passes `msgfmt --check`: 24,916/29,722 translated (83.8%), 0 fuzzy. Weblate failing checks are 1,713 (two added on unchanged technical identifiers).
 - Delta `l10n-lint` general/terminology/capitalization, `svlang skrivregler`, Hunspell-SV, and the Swedish triple-letter scan passed. Hunspell flags reviewed as Godot rendering terms and retained identifiers.
+
+### Batch 214
+
+- Downloaded the full Weblate PO, edited locally, uploaded the full file, and verified the complete readback (29,722 entries; all 24 batch translations match).
+- Added 24 translations for spatial shader stencil operations and descriptions.
+- QA: `msgfmt --check`, `l10n-lint` basic/terminology/capitalization, `svlang skrivregler`, and Hunspell-SV passed; no Swedish triple-letter sequences.
+- Weblate: 24,940 / 29,722 translated (83.9%), 0 fuzzy, 1,713 failing checks. The failing-check count did not increase in this batch; remaining checks include technical/code entries.
