@@ -1752,3 +1752,9 @@
 - Exact full-catalog readback verified all 29,722 entries: exactly 24 intended translations changed, every other translation matched the pre-upload download; 0 fuzzy. Weblate now reports 26,285 translated (88.4%), 3,437 empty, and 1,804 units with failing checks.
 - Preserved all Sphinx reference targets, API identifiers, inline code, markup, and exact editor menu labels. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and Swedish three-identical-letter scan passed. Hunspell flags remaining after markup removal are documented Godot identifiers/UI names and technical compounds.
 - Reviewed Godot terminology and available Swedish TM/FOSS terminology resources; applied established terms `aktivitetsfält`, `Dock`, `fönsterdekorationer`, and `förloppsindikator`.
+
+## Batch 271
+
+- Downloaded the full current PO, reviewed 24 consecutive empty entries on splash-screen behavior, transparent windows, and always-on-top overlays, then uploaded the complete PO through the Weblate API.
+- Exact readback verified all 29,722 entries: the 24 intended changes match, and all other entries match the pre-upload file. Weblate now reports 26,309 translated (88.5%), 3,413 empty, 0 fuzzy, and 1,810 units with failing checks.
+- Preserved every ProjectSettings reference target, inline value, code token, and markup. `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review, and Swedish triple-letter scan passed. Hunspell flags here are identifiers and reference markup, with `musinmatning` manually reviewed as a valid compound.

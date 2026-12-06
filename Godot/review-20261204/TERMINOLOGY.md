@@ -557,3 +557,7 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | global menu / menu bar | global meny / menyrad | Use `menyrad` for the system bar; preserve Godot node and fixed UI identifiers. |
 | progress status / progress state | förloppsstatus / förloppstillstånd | Status reported by Godot to the operating system; translate taskbar and Dock as established. |
 | window title | fönstrets namn | Use for the visible window title text; `namnlist` denotes the title bar. |
+| splash screen | startbild | Godot startup screen; use `startbilden` in running prose. |
+| overlay window | överläggsfönster | Window shown over other application windows. |
+| borderless window | fönster utan kantlinjer | Window without a movable or visible border. |
+| keyboard input / mouse input | tangentbordsinmatning / musinmatning | Input received by a window. |
