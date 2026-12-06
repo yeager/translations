@@ -56,3 +56,10 @@ Weblate component: `godot-engine/godot-class-reference/sv`.
 - Status after upload: 24,576 translated, 119 empty, 0 fuzzy of 24,695; 99.5%. Failing checks remain 191, unchanged from batch 007.
 - Maintained the glossary's consistent facial terms and natural descriptions of expression and movement.
 - `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review and Swedish triple-letter scan passed.
+
+## Batch 009
+
+- Downloaded the full current Class Reference PO, reviewed 12 XR facial movement descriptions and 12 XR hand-tracking descriptions, uploaded the complete PO, and compared the full Weblate readback against the fresh preupload snapshot plus all 24 reviewed translations.
+- Status after upload: 24,600 translated, 95 empty, 0 fuzzy of 24,695; 99.6%. Failing checks remain 191, unchanged from batch 008.
+- Preserved every Godot BBCode/API token and used consistent terminology for hand meshes, hand tracking, and hand-joint data.
+- `msgfmt --check`, default/terminology/capitalization `l10n-lint`, `svlang skrivregler`, Hunspell review (API tag tokens excluded from spellcheck), BBCode-token parity and Swedish triple-letter scan passed.

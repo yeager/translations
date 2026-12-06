@@ -451,3 +451,8 @@ Project glossary used with the FOSS term bank, Swedish TM, Hunspell-sv, `l10n-li
 | press lips together horizontally | pressa ihop läpparna horisontellt | Facial tracking movement description. |
 | lips funnel | forma läpparna till en spets | XR facial tracking action; avoids a literal funnel calque. |
 | reveal teeth | tänderna syns | Natural description when the mouth opens. |
+| hand mesh | handnät | Godot mesh used to render a tracked hand. |
+| hand joint | led i handen | XR skeletal joint; avoid ambiguity with `handled` (wrist). |
+| position data | positionsdata | Positional data applied to the tracked hand skeleton. |
+| data gloves | sensorhandskar | Wearable gloves used for accurate hand tracking. |
+| hand tracking source | källa till handspårningsdata | Source category for XR hand tracking. |
