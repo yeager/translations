@@ -214,3 +214,10 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `omritningen` — korrekt bestämd form av omritning; Hunspell-ordlistan saknar formen.
 - `ritytan` — korrekt bestämd form av rityta i grafikdelen.
 - `xfunktion`, `yfunktion` — svenska metavariabler för funktionerna som beräknar x- respektive y-värden.
+
+## Batch 94 — 2026-12-07
+
+- `SlopefieldPlot`, `SurfacePlot` — Genius/GEL-funktionsnamn som behålls exakt.
+- `Kutta-standardmetoden`, `Runge` — Runge–Kutta-metoden är uppkallad efter matematikerna Runge och Kutta.
+- `maximi` — korrekt matematisk form i sammansättningen maximi- och minimivärden.
+- `riktningsfältsdiagram`, `ytgraf`, `ytgrafer` — svenska termer för slope-field plot och surface plot i Genius.
