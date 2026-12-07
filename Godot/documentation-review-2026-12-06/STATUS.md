@@ -2121,3 +2121,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on viewport/window transforms and C++ unit testing. Preserved command flags, code literals, URLs, and class/property refs.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,725/29,722 translated (93.2%), 1,997 empty, 0 fuzzy. Failing checks remain at 1,830.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as commands, API names, and technical compounds.
+
+## Batch 331
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on C++ test suites, test cases, doctest assertions, and test macros. Preserved macros, command flags, code literals, URLs, and refs.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,749/29,722 translated (93.3%), 1,973 empty, 0 fuzzy. Failing checks remain at 1,830.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as C++/doctest syntax and technical terms.
