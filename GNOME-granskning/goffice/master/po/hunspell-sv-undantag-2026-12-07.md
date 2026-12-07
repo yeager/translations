@@ -1,0 +1,37 @@
+# Hunspell-SV-undantag — GOffice, 2026-12-07
+
+- TRUE: boolesk konstant i GOffice-egenskapernas beskrivningar; behålls exakt.
+- URI: etablerad teknisk förkortning; behålls exakt.
+- plugin.xml: tekniskt filnamn; filnamnet behålls, medan det omgivande ordet skrivs plugin.xml-fil.
+- -1, ln och sign: numeriskt värde samt namn/operatorer i den logaritmiska formeln; formeln bevaras exakt.
+- Sierra Leone, leone: landsnamn och officiellt valutabenämningsnamn. Upprepningen av Leone/leone är källans korrekta sammansättning, inte ett skrivfel.
+
+Hunspell-SV kördes på granskad svensk löptext. De markerade tokens ovan är tekniska namn eller källstyrda benämningar, inte oåtgärdade stavfel.
+
+- Inläsartypen: korrekt böjning av den tekniska sammansättningen inläsartyp.
+- set_attributes, load_base: metodnamn i källkoden; Hunspell delar upp understrängarna attributes, load och base, som inte är svensk löptext.
+
+- null-beroende: källkoden beskriver en dependency-post vars pekare är `NULL`; formuleringen återger den tekniska situationen.
+- modulfilen/modulfil: giltiga svenska sammansättningar; Hunspell saknar dem i sitt ordförråd.
+- GObject-inläsare: tekniskt produkt-/API-namn med svensk efterled.
+- header, type: fältnamn/attributnamn i pluginformatet; tekniska identifierare.
+- PLUGIN_ALWAYS_LOAD: makro i källkoden; Hunspell delar upp det i ord.
+- exec-main-loop, xc, yc, xr: teknisk metod-/signalidentifierare och koordinatnamn; oförändrade i granskningen.
+- Startpil, Slutpil, Ritytans: korrekta sammansättningar; Hunspell saknar dem i ordförrådet.
+- GOComponent-objektet, GogGraph-objektet: klassnamn plus svensk efterled; klassnamnen är tekniska identifierare.
+- x-koordinat, y-koordinat, x-position, y-position, x-radie, y-radie: svenska matematiska/tekniska sammansättningar i beskrivningar av GOffice-canvasobjekt.
+- Startvinkel, Slutvinkel, cirkelsektor: GOffice-egenskapsetiketter och geometrisk term.
+
+- GogRenderer-objektet, GOImage-objektet: klassnamn med svenska efterleder.
+- Rityta, Ritytan: vanliga termer i GOffice-canvasgränssnittet; Hunspell saknar böjningarna.
+- x0, y0, x1, y1: koordinatidentifierare i källkoden; oförändrade.
+- vindningsregel: geometrisk term för fyllningsregeln i SVG/Cairo; motsvarar winding rule.
+- Pixbuf, GdkPixbuf: tekniska API-/klassnamn.
+- splinekurva: etablerad svensk sammansättning för kurva definierad av spline.
+- Bézierkurva: etablerad svensk grafisk term; TM återanvänder GNOME-formen Bézierkurva.
+- point: egenskapsnamn i GOffice-API:t; bevaras som identifierare.
+- Polylinjens: korrekt genitivform som Hunspell saknar.
+- GOStyle-objektet, PangoAttrList: klass-/API-namn med svensk efterled eller oförändrat tekniskt namn.
+- Horisontell hörnradie, Vertikal hörnradie: svensk terminologi för GOffice-egenskaperna rx och ry.
+
+- taltyp: korrekt svensk sammansättning för axelns numeriska typ; Hunspell saknar ordet.

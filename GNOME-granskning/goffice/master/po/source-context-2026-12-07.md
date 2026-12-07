@@ -1,7 +1,17 @@
 # GOffice source context, 2026-12-07
 
 - Branch: master
-- Upstream source commit: 3d9fd73c7b56652d5604c322d701b1f5e7f56e70
+- Upstream source commit: 3d9fd73c7b56652d5604c322d701b1f5e7f56e70 (master verifierad igen 2026-12-08; oförändrad)
 - goffice/canvas/goc-image.c, IMAGE_PROP_W and IMAGE_PROP_H: -1 selects the image's intrinsic dimensions; 0 makes the draw function return without drawing.
 - goffice/canvas/goc-pixbuf.c, PIXBUF_PROP_W and PIXBUF_PROP_H: 0 width or height makes drawing return without drawing.
 - plugins/reg_logfit/plugin.xml.in: “Log fit” names the logarithmic fitting curve; the formula in its longer label is unchanged.
+
+## Canvas och fyllningsregel
+
+GOffice-koden definierar gettext-etiketter separat från interna GObject-egenskapsnamn. De synliga etiketter som `xc`, `yc`, `xr`, `yr`, `ang1` och `ang2` lokaliserades; egenskapsnamnen i koden lämnades orörda. Bildens crop-värden används som andel av bildens bredd eller höjd, vilket bekräftas av `goc-image.c`. För GOC path/polygon anger källan winding respektive even/odd. W3C SVG 2 definierar detta som `fill-rule` och winding rule; svenska Adobe-material använder fyllningsregel och jämn–udda. Se [W3C SVG 2](https://www.w3.org/TR/SVG/latest/painting.html#WindingRule) och [Adobes svenska dokumentation](https://helpx.adobe.com/se/illustrator/desktop/manage-objects/reshape-transform-objects/create-compound-paths.html).
+
+## Axlar, skalning och polära vinklar — 2026-12-08
+
+POT och svensk live-PO hämtades på nytt den 8 december. POT-SHA-256 är oförändrad sedan den 7 december (d00c869b…); ingen ny eller ändrad sträng tillkom. Källkoden i gog-3d-box.c använder fov i grader som synfält för 3D-perspektivet. gog-axis.c definierar polar-enheten Grads med 400 enheter per varv; svensk måttenhetsbenämning är gon (singularformen används som menyetikett), enligt [EU-direktivets svenska bilaga om måttenheter](https://eur-lex.europa.eu/legal-content/SV/TXT/?uri=CELEX%3A01980L0181-20200613). Axelmappningen beskriver en matematisk avbildning från axelvärden till positionskoordinater; därför används avbildning i etiketterna.
+
+I axelinställningarna beskriver Metrics alternativen Default, Absolute, Relative length och Relative ticks distance, alltså Skalningssätt. AxisLine är den synliga objektrelationens namn och lokaliseras som Axellinje. MapName och dess beskrivning syftar på axelns skalningsavbildning, inte en geografisk karta; de översätts till Skalningsmetod och Namnet på skalningsmetoden. Axelgränser och skalstreck får svenska acceleratorer med latinska bokstäver (_Minimum, _Maximum, _Huvudskalstreck, _Mindre skalstreck).
