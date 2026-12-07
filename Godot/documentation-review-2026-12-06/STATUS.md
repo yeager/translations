@@ -2061,3 +2061,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on Object signals/bindings, ownership, manual and reference-counted memory management, and dynamic casting. Preserved all C++ identifiers, code, URLs, and RST targets.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,485/29,722 translated (92.4%), 2,237 empty, 0 fuzzy.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as Object/RTTI API identifiers and technical terms.
+
+## Batch 321
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on resource loading/saving and internal renderer architecture. Preserved `ResourceLoader`, renderer names, shader terminology, URLs, file IDs, code, and RST targets; followed the project term `resurs`.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,509/29,722 translated (92.5%), 2,213 empty, 0 fuzzy.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API/rendering names and technical terms.
