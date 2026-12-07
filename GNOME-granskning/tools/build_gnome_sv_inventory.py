@@ -5,6 +5,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from copy import deepcopy
+from functools import lru_cache
 from html import escape
 import fcntl
 import json
@@ -34,6 +35,12 @@ SUPPORTED_BRANCHES = {"main", "master", "gnome-51"}
 
 def number(text: str) -> int:
     return int("".join(character for character in text if character.isdigit()) or "0")
+
+
+@lru_cache(maxsize=2048)
+def cached_po(path: str) -> polib.POFile:
+    """Parse each reviewed PO/POT once while rendering the large inventory."""
+    return polib.pofile(path, encoding="utf-8")
 
 
 def is_supported_branch(branch: str, module: str = "") -> bool:
@@ -312,8 +319,8 @@ def review_change_count(review: dict[str, str] | None) -> int | None:
         return int(review["change_count"])
     try:
         base = REVIEW_ROOT / review["path"]
-        original = polib.pofile(str(base / review["original"]), encoding="utf-8")
-        reviewed = polib.pofile(str(base / review["reviewed"]), encoding="utf-8")
+        original = cached_po(str(base / review["original"]))
+        reviewed = cached_po(str(base / review["reviewed"]))
     except (OSError, KeyError):
         return None
     before = {(entry.msgctxt, entry.msgid): entry for entry in original if entry.msgid and not entry.obsolete}
@@ -357,9 +364,7 @@ def review_is_complete(
             )
         return complete
     try:
-        reviewed = polib.pofile(
-            str(REVIEW_ROOT / review["path"] / review["reviewed"]), encoding="utf-8"
-        )
+        reviewed = cached_po(str(REVIEW_ROOT / review["path"] / review["reviewed"]))
     except (OSError, KeyError):
         return False
     active = [entry for entry in reviewed if not entry.obsolete and entry.msgid]
@@ -373,7 +378,7 @@ def review_is_complete(
     pot_name = review.get("pot") or review.get("latest_pot")
     if pot_name:
         try:
-            pot = polib.pofile(str(REVIEW_ROOT / review["path"] / pot_name), encoding="utf-8")
+            pot = cached_po(str(REVIEW_ROOT / review["path"] / pot_name))
         except (OSError, KeyError):
             return False
         reviewed_keys = {(entry.msgctxt, entry.msgid) for entry in active}
