@@ -2067,3 +2067,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on resource loading/saving and internal renderer architecture. Preserved `ResourceLoader`, renderer names, shader terminology, URLs, file IDs, code, and RST targets; followed the project term `resurs`.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,509/29,722 translated (92.5%), 2,213 empty, 0 fuzzy.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API/rendering names and technical terms.
+
+## Batch 322
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on mobile/compatibility rendering and Vulkan/Direct3D 12 drivers. Preserved graphics formats, API names, class/settings targets, shader terminology, and URLs.
+- Full Weblate API upload/readback verified the exact 24-entry delta. A Weblate RST check required emphasis on the translation of source `*are*`; corrected it and verified that the unit check cleared. Documentation is 27,533/29,722 translated (92.6%), 2,189 empty, 0 fuzzy. Failing checks returned to 1,828 after the correction.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API/rendering names and technical terms.
