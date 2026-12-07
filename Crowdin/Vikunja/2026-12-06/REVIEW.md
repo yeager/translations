@@ -93,3 +93,9 @@ All 100 proposals are present exactly in the fresh full export. Crowdin QA repor
 Reviewed and submitted 100 further untranslated strings from a full Crowdin export. This batch covers following projects, upcoming-task date ranges, saved-filter states, task sorting, and board/list views. Local translation-memory search found no exact source matches; the relevant Swedish FOSS terminology was checked for tasks, projects, dates, filters, sorting, subtasks, assignees and view names. Swedish alphabetical sort labels use A–Ö/Ö–A; established product view names Gantt and Kanban remain unchanged.
 
 The full export after upload confirms all 100 suggestions exactly. Crowdin QA found no issues and no translations were approved. `l10n-lint` reports 0 errors and 0 warnings; `svlang skrivregler` and `svlang svengelska` report no findings. Hunspell's remaining candidates are ICU plural categories and the product view names Gantt/Kanban. Current project progress and the full export are preserved with this batch.
+
+## Round 11: mobile app batch 9, 2026-12-07
+
+Reviewed and submitted 100 further strings from a fresh full project export. This batch covers board-column configuration, link warnings, rich-text images, connection-required task details, and file attachments. Location metadata warnings were translated to make clear that image/video location information may remain visible to everyone who can view the task. The Swedish Crowdin TM had no exact source matches; relevant terms were checked against the FOSS term bank.
+
+The full export after upload confirms all 100 proposals exactly. Crowdin QA found no issues and no translations were approved. The batch passes `l10n-lint` with 0 errors and 0 warnings; `svlang skrivregler` and `svlang svengelska` report no findings. Hunspell's candidates are ICU plural categories only. Updated progress and the full export are preserved with this batch.
