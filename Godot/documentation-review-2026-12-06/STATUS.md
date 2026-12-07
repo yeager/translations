@@ -2163,3 +2163,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings about C++ module tests, editor icons, class inheritance, and Vendor Runtime Modules. Preserved macros, paths, command flags, refs, and literals.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,893/29,722 translated (93.8%), 1,829 empty, 0 fuzzy. Failing checks remain at 1,830.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API terms, code paths, and filenames.
+
+## Batch 338
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings about Vendor Runtime Modules, GDExtension architecture, and extension configuration. Preserved API identifiers, code, refs, URLs, and markup.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,917/29,722 translated (93.9%), 1,805 empty, 0 fuzzy. Failing checks remain at 1,830.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API terms, code tokens, and technical compounds.
