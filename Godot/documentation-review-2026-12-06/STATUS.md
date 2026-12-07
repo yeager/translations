@@ -2085,3 +2085,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on core GLSL shaders, material shader generation, VGPR/preprocessor performance, and 2D/3D render buffer separation. Preserved shader code, format tokens, abbreviations, class/settings targets, and code references.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,581/29,722 translated (92.7%), 2,141 empty, 0 fuzzy.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as shader/API terms and code tokens.
+
+## Batch 325
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on 2D light/buffer rendering, reverse Z, Forward+/Mobile/Compatibility lighting, shadow filtering, and temporal antialiasing. Preserved class names, code, URLs, abbreviations, and rendering API terms; used `nätresurs` for the Mesh resource limit.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,605/29,722 translated (92.8%), 2,117 empty, 0 fuzzy.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API/light names and graphics terminology.
