@@ -227,3 +227,17 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `SurfacePlotData`, `SurfacePlotDataGrid` — Genius/GEL-funktionsnamn som behålls exakt.
 - `graffönster` — svensk sammansättning för fönstret där en graf visas.
 - `polylinje` — etablerad svensk term för polyline.
+
+## Batch 96 — 2026-12-07
+
+- `SurfacePlotDrawLine`, `VectorfieldDrawSolution`, `VectorfieldPlot` — Genius/GEL-funktionsnamn som behålls exakt.
+- `dt`, `dx` — differentialnotation i vektorfältets x- respektive t-led; bevaras i formlerna.
+- `Kutta-standardmetoden`, `Runge` — Runge–Kutta-metoden är uppkallad efter Runge och Kutta.
+- `tintervallängd`, `tsteg` — svenska metavariabler för integrationsintervallets längd och steglängd.
+- `vektorfältsdiagram` — svensk benämning på diagram över ett vektorfält.
+- `xfunktion`, `yfunktion` — svenska metavariabler för funktionerna som ger vektorfältets x- och y-komponenter.
+
+## Batch 97 — 2026-12-07
+
+- `IsMatrix`, `IsValueOnly`, `MyOwnREF`, `bailout`, `columns`, `do`, `error`, `function`, `if`, `rows`, `then`, `while` — GEL-funktionsnamn och reserverade ord i kodexemplet; bevaras exakt som källkod.
+- `pivotelementet` — svensk matematisk sammansättning för pivot element.
