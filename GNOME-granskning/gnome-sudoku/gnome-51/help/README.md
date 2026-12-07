@@ -18,7 +18,7 @@
 
 ## Damned Lies-status
 
-**Granskningen är komplett men inskickningen är externt blockerad.** Aktivitetssidan visar Inaktiv och inga åtgärder för gnome-51/help, men varnar att en annan gren för samma modul har pågående aktivitet och anger main. Damned Lies säger att endast en gren ska ha aktivitet åt gången. Inget har skickats in från denna gren.
+**Granskningen är komplett och inskickad.** Efter att aktiviteten på `main` avslutades blev `UploadTranslation` tillgänglig. Filen skickades 2026-12-07 med kommentaren ”Granskad och klar” (åtgärd [1584315](https://l10n.gnome.org/vertimus/gnome-sudoku/gnome-51/help/sv/#1584315)). Färsk API-statistik och den sammanslagna filen bekräftar 118/0/0; sammanslagna översättningar matchar den granskade filen semantiskt.
 
 ## Filer
 
@@ -28,4 +28,5 @@
 - POT: [gnome-sudoku-help.gnome-51.latest.pot](gnome-sudoku-help.gnome-51.latest.pot)
 - Källmanifest och källfiler: [source-files.json](source-files.json), [source/C/](source/C/)
 - Validering: [msgfmt-check.txt](msgfmt-check.txt), [msgcmp-check.txt](msgcmp-check.txt), [structural-check.json](structural-check.json), [l10n-lint.json](l10n-lint.json), [hunspell-unknown.txt](hunspell-unknown.txt)
+- Inskickningskontroll: [API- och uppladdningsverifiering](pre-submit-2026-12-07/upload-verification.json), [aktivitetssida efter uppladdning](pre-submit-2026-12-07/activity-after-upload.html), [sammanslagen PO-fil](pre-submit-2026-12-07/merged-1584315.po)
 - Ändringssammanställning: [review-changes.json](review-changes.json)
