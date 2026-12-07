@@ -2559,3 +2559,861 @@ Validation: l10n-lint 0 issues; svlang 10/10; msgfmt passes; Hunspell-sv found n
 - Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
 - Re-downloaded the complete PO for verification: 24,695 total, 20,062 translated, 4,631 empty, 2 fuzzy.
 - Checks: l10n-lint clean; `msgfmt --check` clean; svlang 10.0/10; Hunspell output consisted of API identifiers; triple-identical-letter scan clean.
+
+### Batch 528 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,112 translated, 4,581 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; svlang flagged technical identifiers and one long but information-dense API list; Hunspell output was reviewed and primarily contained technical terms/identifiers; triple-identical-letter scan clean.
+
+### Batch 529 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,162 translated, 4,531 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; svlang/Hunspell flagged Godot API identifiers and technical terminology for manual review; triple-identical-letter scan clean.
+
+### Batch 530 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,212 translated, 4,481 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; markup tags matched; triple-identical-letter scan clean.
+
+### Batch 531 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,262 translated, 4,431 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; markup tags matched; triple-identical-letter scan clean.
+
+### Batch 532 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,312 translated, 4,381 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; markup tags matched; triple-identical-letter scan clean.
+
+### Batch 533 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,362 translated, 4,331 empty, 2 fuzzy.
+- Checks: `msgfmt --check` clean; markup tags matched; triple-identical-letter scan clean. l10n-lint reported one URL-preservation warning on the unchanged Blurbusters URL markup in the FPS setting (no errors); svlang and Hunspell outputs were reviewed for technical identifiers and terms.
+
+### Batch 534 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,412 translated, 4,281 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; markup tags matched; triple-identical-letter scan clean.
+
+### Batch 535 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,462 translated, 4,231 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; markup tags matched; triple-identical-letter scan clean; svlang/Hunspell output manually reviewed for technical identifiers and terms.
+
+### Batch 536 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,512 translated, 4,181 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors or warnings (one informational mixed-quote notice); `msgfmt --check` clean; markup tags matched; triple-identical-letter scan clean; svlang/Hunspell output manually reviewed for technical identifiers and terms.
+
+### Batch 537 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,562 translated, 4,131 empty, 2 fuzzy.
+- Checks: `msgfmt --check` clean; markup tags matched; triple-identical-letter scan clean. l10n-lint had no errors and one URL-preservation warning on the unchanged W3C link with translated anchor text; svlang/Hunspell output manually reviewed for technical identifiers and terms.
+
+### Batch 538 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,612 translated, 4,081 empty, 2 fuzzy.
+- Checks: `msgfmt --check` clean; markup tags matched; triple-identical-letter scan clean. l10n-lint had no errors and one URL-preservation warning on the unchanged Mozilla CA bundle URL with translated anchor text; svlang/Hunspell output manually reviewed for technical identifiers and terms.
+
+### Batch 539 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,662 translated, 4,031 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; markup tags matched; triple-identical-letter scan clean; svlang/Hunspell output manually reviewed for technical identifiers and terms.
+
+### Batch 540 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,712 translated, 3,981 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; markup tags matched; triple-identical-letter scan clean; svlang/Hunspell output manually reviewed for technical identifiers and terms.
+
+### Batch 541 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,762 translated, 3,931 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean on the changed batch and full file; protected markup/code/API references and line breaks manually checked; no triple-identical-letter words in Swedish prose. svlang found no writing-rule issues; Hunspell output manually reviewed for technical identifiers and terms.
+
+### Batch 542 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted. One terminology refinement was then accepted with `replace-translated`.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,812 translated, 3,881 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; three warnings were checked manually (two URL-anchor parser false positives and one false duplicate on the `[code]` markup). `msgfmt --check` clean; markup, API references, code blocks, URL targets, and newlines verified; no triple-identical-letter words in Swedish prose. svlang found no writing-rule issues; Hunspell output manually reviewed for technical identifiers and terms. Project terminology was checked against Godot's terminology list.
+
+### Batch 543 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,862 translated, 3,831 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; three URL-anchor parser warnings were checked manually and URL targets match source. `msgfmt --check` clean; markup, identifiers, code examples, URL targets, and newlines verified; no triple-identical-letter words in Swedish prose. svlang found no writing-rule issues; Hunspell output manually reviewed. Terminology checked against the Godot glossary.
+
+### Batch 544 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,912 translated, 3,781 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; protected markup, API identifiers, code blocks, URL targets, and newlines verified; no triple-identical-letter words in Swedish prose. svlang found no writing-rule issues; Hunspell output manually reviewed for technical terms.
+
+### Batch 545 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 20,962 translated, 3,731 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; two URL-anchor parser warnings were checked manually and URL targets match source. `msgfmt --check` clean; markup, identifiers, code examples, URL targets, and newlines verified; no triple-identical-letter words in Swedish prose. svlang found no writing-rule issues; Hunspell output manually reviewed.
+
+### Batch 546 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,012 translated, 3,681 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; protected markup, API identifiers, code examples, URL targets, and newlines verified; no triple-identical-letter words in Swedish prose. svlang found no writing-rule issues; Hunspell output manually reviewed.
+
+### Batch 547 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,062 translated, 3,631 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; one link-anchor parser warning was checked manually and the URL target matches source. `msgfmt --check` clean; protected markup, code fragments and examples, URL targets, and newlines verified; no triple-identical-letter words in Swedish prose. svlang found no writing-rule issues; Hunspell output manually reviewed.
+
+### Batch 548 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,112 translated, 3,581 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; one repeated-token warning was in the unchanged TLAS code example. `msgfmt --check` clean; protected markup, API identifiers, code examples, URL targets, and newlines verified; no triple-identical-letter words in Swedish prose. svlang found no writing-rule issues; Hunspell output manually reviewed.
+
+### Batch 549 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,162 translated, 3,531 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; protected markup, API identifiers, code examples, URL targets, and newlines verified; no triple-identical-letter words in Swedish prose. svlang found no writing-rule issues; Hunspell output manually reviewed.
+
+### Batch 550 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,212 translated, 3,481 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; protected markup, API identifiers, code examples, URL targets, and newlines verified; no triple-identical-letter words in Swedish prose. svlang found no writing-rule issues; Hunspell output manually reviewed.
+
+### Batch 551 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,262 translated, 3,431 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; one URL-anchor parser warning was checked manually and the URL target matches source. `msgfmt --check` clean; protected markup, API identifiers, code examples, URL targets, and newlines verified; no triple-identical-letter words in Swedish prose. svlang found no writing-rule issues; Hunspell output manually reviewed.
+
+### Batch 552 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,312 translated, 3,381 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; `msgfmt --check` clean; protected markup, API identifiers, code examples and newlines verified; no triple-identical-letter words in Swedish prose. svlang and Hunspell outputs manually reviewed for writing-rule issues and technical vocabulary.
+
+### Batch 553 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,362 translated, 3,331 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; markup, API identifiers, code examples and source newlines verified; no triple-identical-letter words in Swedish prose. svlang and Hunspell findings were manually reviewed; remaining flags are API identifiers, platform names or specialized rendering terms.
+
+### Batch 554 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,412 translated, 3,281 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; one URL-anchor parser warning was manually confirmed to preserve the Wikipedia destination. `msgfmt --check` clean; markup, identifiers, examples, variables and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed; remaining flags are technical terms, API/code identifiers or platform constants.
+
+### Batch 555 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,462 translated, 3,231 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; numeric notices were checked against spelled-out quantities and powers of two. `msgfmt --check` clean; markup, identifiers, examples, variables and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed; remaining flags are Godot terms, API/code identifiers or specialized rendering vocabulary.
+
+### Batch 556 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,512 translated, 3,181 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; one number-range warning referred to the preserved code value `[code]0-1[/code]`. `msgfmt --check` clean; protected markup, identifiers, numeric values and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed; remaining flags are Godot terms, identifiers or specialized rendering vocabulary.
+
+### Batch 557 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,562 translated, 3,131 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; protected markup, API names, constants, numeric values and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed; remaining flags are engine terms, identifiers or specialized rendering vocabulary.
+
+### Batch 558 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,612 translated, 3,081 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; dimension notices were checked against 2D/3D/4D type descriptions. `msgfmt --check` clean; protected markup, shader code, API names, constants, numeric values and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed.
+- Added reviewed rendering terms to `TERMINOLOGY.md` for consistent use in the remaining batches.
+
+### Batch 559 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,662 translated, 3,031 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; dimension notices for 2D/3D transform types were reviewed. `msgfmt --check` clean; protected markup, shader types, identifiers, numeric values and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed.
+
+### Batch 560 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,712 translated, 2,981 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; protected markup, code samples, identifiers, numeric values and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed; a svlang punctuation alert was caused by markup tokenization (`[code]true[/code]`) and not Swedish punctuation.
+
+### Batch 561 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,762 translated, 2,931 empty, 2 fuzzy.
+- Checks: l10n-lint clean; `msgfmt --check` clean; protected markup, URLs, GDScript/CSV examples, identifiers, numeric values and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang's long-sentence notice referred to an unchanged CSV example row; Hunspell findings were manually reviewed, including example text in several languages and technical terms.
+- Added reviewed bitmap-font and font-hinting terms to `TERMINOLOGY.md`.
+
+### Batch 562 — 2026-12-05
+- Reviewed and uploaded the full PO via Weblate API; 50 new strings accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,812 translated, 2,881 empty, 2 fuzzy.
+- Checks: l10n-lint had no errors; its number-range notice referred to unchanged numeric ranges in code, and 3D numeric notices were checked against “tredimensionell”. `msgfmt --check` clean; protected markup, URLs, code samples, identifiers, numeric values and source newlines verified; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell findings were manually reviewed.
+- Added reviewed font metrics, glyph, texel, VRAM and tangent terms to `TERMINOLOGY.md`.
+
+### Batch 563 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,862 translated, 2,831 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint clean; `msgfmt --check` clean; protected markup, URLs, code samples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or API paths.
+
+### Batch 564 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,912 translated, 2,781 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint reported no errors; its sole URL warning was a parser false positive on the preserved `[url=...]` tag. `msgfmt --check` passed; markup, URLs, code samples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 565 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 21,962 translated, 2,731 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint reported 0 errors and 0 warnings (one informational API-boundary notice); `msgfmt --check` passed; markup, URLs, code samples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or code examples.
+
+### Batch 566 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,012 translated, 2,681 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint clean; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 567 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,062 translated, 2,631 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint clean; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 568 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,112 translated, 2,581 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint clean; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 569 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,162 translated, 2,531 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint reported 0 errors; its sole URL warning was a parser false positive on the preserved iOS documentation URL tag. `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 570 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,212 translated, 2,481 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint reported 0 errors and 0 warnings; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 571 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,262 translated, 2,431 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint clean; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 572 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,312 translated, 2,381 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint clean; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 573 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,362 translated, 2,331 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint clean; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 574 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,412 translated, 2,281 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint clean; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 575 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,462 translated, 2,231 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint reported 0 errors; its percent-spacing warning was a false positive on literal format-string examples that must remain unchanged. `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 576 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,512 translated, 2,181 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint clean; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 577 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,562 translated, 2,131 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint clean; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 578 — 2026-12-05
+- Reviewed and uploaded the complete PO via Weblate API; 50 new strings were accepted.
+- Re-downloaded the complete PO for verification: 24,695 total, 22,612 translated, 2,081 empty, 2 fuzzy. All 50 batch entries were populated and exactly 50 entries changed from the verified baseline.
+- Checks: l10n-lint reported 0 errors and 0 warnings; `msgfmt --check` clean; BBCode tags, URLs, literal code examples, identifiers, numeric values and source newlines were preserved; no triple-identical-letter sequences in Swedish prose. svlang and Hunspell-sv were run and manually reviewed; remaining flags were technical terms, identifiers or markup.
+
+### Batch 579 — 2026-12-05
+- Translated the next 50 empty Class Reference entries (animation loop modes, physics bodies, status indicators, texture streaming, stream peers, and socket states).
+- Uploaded the complete PO through the Weblate API; 50 new strings were accepted. Re-downloaded the full catalog and verified exactly 50 changed entries.
+- Current component totals: 24,695 entries, 22,664 translated, 2,031 empty, 2 fuzzy.
+- `msgfmt --check` passes. `l10n-lint` on the correctly isolated 50-entry batch reports no issues. `msgfmt --check` passes on the full candidate. `svlang` returned 10/10 naturalness; punctuation flags stem from BBCode/API markup stripping. Hunspell signals are technical/API terms. Manually corrected an initial non-Swedish typo. No triple-identical Swedish letters found.
+
+### Batch 580 — 2026-12-05
+- Added 20 reviewed Class Reference translations for UNIX domain sockets and String methods.
+- Uploaded the complete PO through Weblate API; 20 entries were accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,684 translated, 2,011 empty, 2 fuzzy.
+- The isolated batch passes `msgfmt --check` on the full candidate and `l10n-lint` with 0 errors; one URL warning is a URL-label wording detection on a translated label, while the URL itself is retained. Code examples and markup were checked. Hunspell and svlang flags are technical terms/code and BBCode punctuation; no Swedish triple-identical letter sequence found.
+
+### Batch 581 — 2026-12-05
+- Added 20 reviewed Class Reference translations for String identifier validation, joining, comparisons, numeric formatting, and split/replace methods.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,704 translated, 1,991 empty, 2 fuzzy.
+- `msgfmt --check` passes. `l10n-lint` reports 0 errors; its sole warning is a URL-label heuristic for the translated Sørensen-Dice label. Code examples and markup are preserved. svlang punctuation signals stem from API markup/code formatting; Hunspell signals are technical vocabulary and identifiers. No triple-identical Swedish letters found.
+
+### Batch 582 — 2026-12-05
+- Added 20 reviewed Class Reference translations for String encoding, number conversion, URL decoding, and StringName behavior.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,724 translated, 1,971 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Tag/code examples were checked; no triple-identical Swedish letters found. svlang punctuation signals stem from API markup/code formatting; Hunspell signals are API terms and identifiers.
+
+### Batch 583 — 2026-12-05
+- Added 20 reviewed Class Reference translations for StringName comparison and StyleBox themes, margins, and variants.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,744 translated, 1,951 empty, 2 fuzzy.
+- `msgfmt --check` passes and isolated-batch `l10n-lint` reports 0 errors; remaining URL-label/punctuation signals are heuristic matches. Markup and code examples preserved. svlang and Hunspell signals reviewed as markup, identifiers, and technical terminology. No triple-identical Swedish letters found.
+
+### Batch 584 — 2026-12-05
+- Added 20 reviewed Class Reference translations about StyleBox texture tiling, SubViewport behavior, and SurfaceTool mesh creation.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,764 translated, 1,931 empty, 2 fuzzy.
+- `msgfmt --check` passes and isolated-batch `l10n-lint` reports 0 errors; warnings are translated URL-label and markup heuristics. Code examples and tags verified; no triple-identical Swedish letters found. svlang and Hunspell signals reviewed as markup and 3D-engine vocabulary.
+
+### Batch 585 — 2026-12-05
+- Added 20 reviewed Class Reference translations about SurfaceTool geometry and SyntaxHighlighter, SystemFont, and TabBar behavior.
+- Applied the Godot glossary preference for `vertex` as `hörnpunkt` in Swedish explanatory prose; retained API names.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,784 translated, 1,911 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. SyntaxHighlighter code samples and markup verified; no triple-identical Swedish letters found. svlang and Hunspell signals are API terms and identifiers reviewed in context.
+
+### Batch 586 — 2026-12-05
+- Added 20 reviewed Class Reference translations about TabBar properties, navigation, and signals.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,804 translated, 1,891 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup and code examples verified; no triple-identical Swedish letters found. svlang and Hunspell signals reviewed; remaining items are compounds and markup-related punctuation.
+
+### Batch 587 — 2026-12-05
+- Added 20 reviewed Class Reference translations for TabBar sizing, icon colors, and interaction sounds.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,824 translated, 1,871 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang and Hunspell signals reviewed; remaining items are technical compounds and the literal `true` value.
+
+### Batch 588 — 2026-12-05
+- Added 20 reviewed Class Reference translations about tab focus and TabContainer behavior.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,844 translated, 1,851 empty, 2 fuzzy.
+- `msgfmt --check` passes and isolated-batch `l10n-lint` reports 0 errors; a false-friend heuristic refers to source wording but Swedish target uses “valda”. Markup verified; no triple-identical Swedish letters found. svlang and Hunspell signals reviewed as markup and compounds.
+
+### Batch 589 — 2026-12-05
+- Added 20 reviewed Class Reference translations about text editing, multicaret editing, and text-position helpers.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,864 translated, 1,831 empty, 2 fuzzy.
+- `msgfmt --check` passes and isolated-batch `l10n-lint` reports 0 errors; a URL-label warning is heuristic because the linked Input Method label is translated. Markup and code examples verified; no triple-identical Swedish letters found. svlang and Hunspell signals reviewed as API terms, code and abbreviations.
+
+### Batch 590 — 2026-12-05
+- Added 20 reviewed Class Reference translations about TextEdit menu behavior, composite characters, and caret/selection helpers.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,884 translated, 1,811 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup and code samples verified; no triple-identical Swedish letters found. svlang returned 8.8/10 with noise from embedded code and examples; Hunspell signals are API identifiers and code.
+
+### Batch 591 — 2026-12-05
+- Added 20 reviewed Class Reference translations about TextEdit line counts, caret visibility, gutters, selections, and edit operations.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,904 translated, 1,791 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are mostly API names and literal code values.
+
+### Batch 592 — 2026-12-05
+- Added 20 reviewed Class Reference translations about TextEdit search, selection, caret movement, and gutter controls.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,924 translated, 1,771 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup and code examples verified; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell signals are API identifiers and literal code values.
+
+### Batch 593 — 2026-12-05
+- Added 20 reviewed Class Reference translations about TextEdit caret settings and gutter drawing.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,944 translated, 1,751 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Preserved literal punctuation in custom word-separator characters and checked markup; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are API names/keyboard labels and technical terms.
+
+### Batch 594 — 2026-12-05
+- Added 20 reviewed Class Reference translations about TextEdit sound/focus settings and TextLine/TextMesh rendering.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,964 translated, 1,731 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are rendering/API terminology reviewed in context.
+
+### Batch 595 — 2026-12-05
+- Added 20 reviewed Class Reference translations about text paragraphs, text drawing, and TextServer font/glyph cache APIs.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 22,984 translated, 1,711 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are rendering/API terminology reviewed in context.
+
+### Batch 596 — 2026-12-05
+- Added 20 reviewed Class Reference translations about font glyph outlines, cache settings, and Unicode identifiers.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,004 translated, 1,691 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell signals are graphics, font, API and Unicode terminology reviewed in context.
+
+### Batch 597 — 2026-12-05
+- Added 20 reviewed Class Reference translations about Unicode character properties, text buffer runs, and shaped text drawing.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,024 translated, 1,671 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are mainly identifiers, API terms, and preserved code examples.
+
+### Batch 598 — 2026-12-05
+- Added 20 reviewed Class Reference translations about text casing, justification, whitespace trimming, and ellipsis behavior.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,044 translated, 1,651 empty, 2 fuzzy.
+- `msgfmt --check` passes. Isolated-batch `l10n-lint` reports 0 errors; two duplicate-word warnings are false matches on repeated `[code]...[/code]` markup in examples. Literal flag sequence preserved. svlang returned 10/10; Hunspell flags are technical terms. No triple-identical Swedish letters found.
+
+### Batch 599 — 2026-12-05
+- Added 20 reviewed Class Reference translations about grapheme flags, bitmap scaling, TextServer variants, and custom text server interfaces.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,064 translated, 1,631 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup and code samples checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are API terms and preserved code identifiers.
+
+### Batch 600 — 2026-12-05
+- Added 20 reviewed Class Reference translations about glyph caches, font rendering parameters, and text server font support.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,084 translated, 1,611 empty, 2 fuzzy.
+- `msgfmt --check` passes. Isolated-batch `l10n-lint` reports 0 errors; the percent-spacing warning applies to literal code values `[code]50%[/code]` and `[code]200%[/code]`, which were preserved. svlang returned 10/10; no triple-identical Swedish letters found. Hunspell flags are graphics/font terms.
+
+### Batch 601 — 2026-12-05
+- Added 20 reviewed Class Reference translations about text server features, text buffer drawing, and shaping.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,104 translated, 1,591 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are API terminology and technical compounds.
+
+### Batch 602 — 2026-12-05
+- Added 20 reviewed Class Reference translations about text server fallback and 2D texture arrays.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,124 translated, 1,571 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass (one informational numeric mismatch on the translated term “tredimensionell”). Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are engine/rendering terminology reviewed in context.
+
+### Batch 603 — 2026-12-05
+- Added 20 reviewed Class Reference translations about TextureButton states, RenderingDevice textures, and radial progress texture settings.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,144 translated, 1,551 empty, 2 fuzzy.
+- `msgfmt --check` passes. Isolated-batch `l10n-lint` reports 0 errors; one duplicate-word warning is a markup false positive in code values. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are UI/graphics vocabulary.
+
+### Batch 604 — 2026-12-05
+- Added 20 reviewed Class Reference translations about NinePatch dimensions, texture controls, and dynamic texture streaming.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,164 translated, 1,531 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are GPU/texture terminology and literal code values.
+
+### Batch 605 — 2026-12-05
+- Added 20 reviewed Class Reference translations about themes, sound properties, threads, and tile occlusion.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,184 translated, 1,511 empty, 2 fuzzy.
+- `msgfmt --check` passes. Isolated-batch `l10n-lint` reports 0 errors; one informational boundary heuristic is expected for [TileData] at sentence start. Markup checked; no triple-identical Swedish letters found. svlang returned 9.9/10; Hunspell flags are engine terms and API identifiers.
+
+### Batch 606 — 2026-12-05
+- Added 20 reviewed Class Reference translations about TileData, TileMap runtime updates, and tile occlusion/navigation.
+- Uploaded the complete PO through Weblate API; 20 entries accepted. Re-downloaded the full catalog and verified exactly 20 newly populated entries.
+- Current component totals: 24,695 entries, 23,204 translated, 1,491 empty, 2 fuzzy.
+- `msgfmt --check` and isolated-batch `l10n-lint` pass. Markup checked; no triple-identical Swedish letters found. svlang returned 10/10; Hunspell flags are tile and navigation identifiers reviewed in context.
+
+
+## Batch 607 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,471 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, preserved the code sample verbatim, and reviewed Swedish prose with `svlang` and `hunspell-sv`.
+- Translation memory/tool warnings were reviewed; remaining dictionary hits are Godot identifiers and technical terminology.
+
+
+## Batch 608 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,451 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, the code sample was not present in this batch, and reviewed Swedish prose with `svlang` and `hunspell-sv`.
+- Dictionary and language-tool flags were reviewed; remaining flags are technical terms, engine names, identifiers, or checker artifacts.
+
+
+## Batch 609 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,431 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, kept the example code unchanged, and reviewed Swedish prose with `svlang` and `hunspell-sv`.
+- Remaining language-tool and dictionary flags were reviewed as technical words, identifiers, or checker artifacts.
+
+
+## Batch 610 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,411 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, kept literal code unchanged, and reviewed Swedish prose with `svlang` and `hunspell-sv`.
+- Reviewed a terminology/capitalization sample from the full catalog. Common `asset` wording is generally translated as `tillgång`; `resurs` is retained for Godot Resource objects.
+- Remaining dictionary and language-tool flags are identifiers, proper names, technical compounds, or checker artifacts.
+
+## Terminology and capitalization review — 2026-12-05
+
+- Added the reviewed Godot term `asset` → `tillgång` for game/content assets. Keep `resurs` for Godot `Resource` objects and resource files; use `Tillgångsbutik` for the localized editor tab label `Asset Store`.
+- Ran `l10n-lint --checks inconsistent-capitalization` on the complete verified Class Reference catalog (24,695 entries); no capitalization inconsistencies were flagged.
+
+
+## Batch 611 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,391 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, literal code preservation, and Swedish prose with `svlang` and `hunspell-sv`.
+- Remaining dictionary and language-tool flags were reviewed as technical terms, identifiers, compounds, or checker artifacts.
+
+
+## Batch 612 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,371 empty, 2 fuzzy.
+- `msgfmt --check` passed; `l10n-lint` found no errors (one duplicate `PackedScene` notice reflects preserved source code). Checked markup, exact code blocks, Swedish prose with `svlang` and `hunspell-sv`, and found no triple-letter sequences.
+- Added the preferred compound `rutidentifierare` to the Godot terminology list.
+
+
+## Batch 613 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API, then verified the complete downloaded catalog: exactly those 20 entries became translated; total 24,695 entries, 1,351 empty, 2 fuzzy.
+- Corrected two earlier tile-identifier strings from `ruttidentifierare` to `rutidentifierare` through Weblate unit API updates; re-downloaded and confirmed both fixes. The backup for batch 611 now reflects these corrections.
+- `msgfmt --check` passed; `l10n-lint` found no errors. Its two URL-preservation notices for Unix links were reviewed; link targets and markup are preserved exactly. The one boundary notice is the `[Timer]` class tag at the start of the translated description.
+- Markup counts were checked and both code samples are byte-for-byte unchanged. Swedish prose was checked with `svlang` and `hunspell-sv`; no triple repeated letters were found after excluding literal code and markup.
+
+
+## Batch 614 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,331 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, exact preservation of the TLS code sample, and Swedish prose with `svlang` and `hunspell-sv`.
+- Remaining dictionary and language-tool flags were reviewed as Godot/API identifiers, technical terms, or checker artifacts.
+
+
+## Batch 615 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,311 empty, 2 fuzzy.
+- `msgfmt --check` passed; `l10n-lint` found no errors. Its two URL-preservation notices for translated link labels were reviewed; both link targets and markup are preserved. Checked markup tag parity, exact shader preservation, and Swedish prose with `svlang` and `hunspell-sv`.
+- Remaining dictionary and language-tool flags are API identifiers, technical terms, or checker artifacts.
+
+
+## Batch 616 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,291 empty, 2 fuzzy.
+- `msgfmt --check` passed; `l10n-lint` found no errors. Its URL-preservation notice for a translated link label was reviewed; the link target and markup are preserved. Checked markup tag parity, exact code sample preservation, Swedish prose with `svlang` and `hunspell-sv`.
+- Remaining dictionary and language-tool flags are API identifiers, technical terms, or checker artifacts.
+
+
+## Batch 617 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,271 empty, 2 fuzzy.
+- `msgfmt --check` passed; `l10n-lint` found no errors. Its two URL-preservation notices for translated link labels were reviewed; link targets and markup are preserved. Checked markup tag parity, Swedish prose with `svlang` and `hunspell-sv`.
+- Remaining dictionary and language-tool flags are API identifiers, technical terms, or checker artifacts.
+
+
+## Batch 618 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,251 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, exact code sample preservation, Swedish prose with `svlang` and `hunspell-sv`.
+- Remaining dictionary and language-tool flags are API identifiers, technical terms, or checker artifacts.
+
+
+## Batch 619 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,231 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, exact code sample preservation, Swedish prose with `svlang` and `hunspell-sv`.
+- Remaining dictionary and language-tool flags are API identifiers, technical terms, or checker artifacts.
+
+
+## Batch 620 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,211 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, Swedish prose with `svlang` and `hunspell-sv`, and found no triple-letter sequences.
+- Remaining dictionary and language-tool flags are API identifiers, technical terms, or checker artifacts.
+
+
+## Batch 621 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,191 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, exact code sample preservation, Swedish prose with `svlang` and `hunspell-sv`.
+- Remaining dictionary and language-tool flags are API identifiers, technical terms, or checker artifacts.
+
+
+## Batch 622 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,171 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, Swedish prose with `svlang` and `hunspell-sv`, and found no triple-letter sequences.
+- Remaining dictionary and language-tool flags are API identifiers, technical terms, or checker artifacts.
+
+
+## Batch 623 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,151 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, Swedish prose with `svlang` and `hunspell-sv`, and found no triple-letter sequences.
+- Remaining dictionary and language-tool flags are API identifiers, technical terms, or checker artifacts.
+
+## Batch 624 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,131 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, Swedish prose with `svlang` and `hunspell-sv`, and found no triple-letter sequences.
+
+## Batch 625 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,111 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked capitalization, markup tag parity, Swedish prose with `svlang` and `hunspell-sv`; remaining flags are reviewed as technical words or checker artifacts.
+- Maintained the asset/resource distinction: game assets are “tillgångar”; Godot Resource objects remain “resurser”.
+
+## Batch 626 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,091 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup tag parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`, and found no triple-letter sequences.
+
+## Batch 627 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,071 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed with two reviewed warnings (URL inside a BBCode URL tag and duplicated source method across a code sample line break). Preserved all code blocks verbatim.
+- Reviewed capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining flags are technical terms/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 628 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,051 empty, 2 fuzzy.
+- `msgfmt --check` passed; `l10n-lint` reported no errors (only boundary-character advisories). Code examples were preserved verbatim.
+- Reviewed capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining flags are technical terms/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 629 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,031 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining flags are reviewed technical terms/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 630 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 1,011 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed with one reviewed URL-in-BBCode advisory. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 631 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 991 empty, 2 fuzzy.
+- `msgfmt --check` passed; `l10n-lint` reported no errors (reviewed URL-label advisories for linked Euclidean-distance illustrations).
+- Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are technical terms/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 632 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 971 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 633 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 951 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are technical terms/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 634 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 931 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical terms/checker artifacts, with no Swedish triple-letter sequence.
+- Followed the glossary: imported 3D assets translated as “3D-tillgångar”.
+
+## Batch 635 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 911 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 636 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 891 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 637 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 871 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 638 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 851 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 639 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 831 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed with a reviewed BBCode boundary advisory. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 640 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 811 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 641 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 791 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed with reviewed URL-label notices for linked MetalFX pages and numeric-range notice on a source code literal. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 642 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 771 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed with one reviewed BBCode-boundary advisory. Checked capitalization and Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are technical terms/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 643 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 751 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed with one reviewed BBCode-boundary advisory. Checked capitalization and Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are technical terms/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 644 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 731 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked capitalization and Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical terms/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 645 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 711 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed with a reviewed BBCode-boundary advisory. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 646 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 691 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 647 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 671 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed with two reviewed BBCode-boundary advisories. Checked capitalization and Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 648 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 651 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 649 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 631 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 650 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 611 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 651 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 591 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 652 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 571 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 653 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 551 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 654 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API.
+- Verified by downloading the complete catalog: exactly 20 formerly empty entries became translated; total 24,695 entries, 531 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint` passed. Checked markup/code sample parity, capitalization, Swedish prose with `svlang` and `hunspell-sv`; remaining spell flags are reviewed technical names/checker artifacts, with no Swedish triple-letter sequence.
+
+## Batch 655 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API; Weblate accepted exactly 20 entries.
+- Verified by downloading the complete catalog and comparing entries by index: exactly the first 20 formerly empty entries changed; total 24,695 entries, 511 empty, 2 fuzzy.
+- `msgfmt --check` passed. `l10n-lint --terminology` reported no errors; its three URL-preservation notices are parser false positives where WebXR occurs inside MDN link labels and the original URLs are preserved exactly. The capitalization rule reported no issues.
+- Checked BBCode and code sample parity, capitalization, Swedish prose with `svlang` (10/10) and `hunspell-sv`; remaining spell/frequency flags are technical identifiers/acronyms and reviewed compounds. No Swedish triple-letter sequence.
+
+## Batch 656 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API; Weblate accepted exactly 20 entries.
+- Verified by downloading the complete catalog and comparing entries by index: exactly the first 20 formerly empty entries changed; total 24,695 entries, 491 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint --terminology` passed. The capitalization rule reported no issues. Checked BBCode and code sample parity, Swedish prose with `svlang` (10/10) and `hunspell-sv`; remaining spell/frequency flags are API identifiers, technical names and reviewed technical compounds. No Swedish triple-letter sequence.
+
+## Batch 657 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API; Weblate accepted exactly 20 entries.
+- Verified by downloading the complete catalog and comparing entries by index: exactly the first 20 formerly empty entries changed; total 24,695 entries, 471 empty, 2 fuzzy.
+- `msgfmt --check` and `l10n-lint --terminology` passed. The capitalization rule reported no issues. One URL-preservation warning is a parser false positive for “Input” inside the translated MDN-style link label; the URL target itself is preserved. Checked markup/code parity, Swedish prose with `svlang` (10/10) and `hunspell-sv`; remaining flags are reviewed technical compounds and acronyms. No Swedish triple-letter sequence.
+
+## Batch 658 — 2026-12-05
+
+- Uploaded 20 locally reviewed translations to the Godot Class Reference Swedish catalog using Weblate API; Weblate accepted 20 new entries, and a later terminology correction replaced one existing translation.
+- Verified by downloading the complete catalog: total 24,695 entries, 451 empty, 2 fuzzy; all 20 batch strings match the local review file.
+- `msgfmt --check` and `l10n-lint --terminology` passed. The capitalization rule reported no issues. Checked markup and code sample parity, Swedish prose with `svlang` (10/10) and `hunspell-sv`; remaining flags are reviewed technical names and compounds. No Swedish triple-letter sequence.
+
+## Status update — 2026-12-06
+
+- Godot Editor (6,583/6,583) and Godot Properties (4,461/4,461) have been term-reviewed and readback-verified; see `editor-review-2026-12-06/STATUS.md`.
+- Godot Documentation: 20,576/29,722 translated; 9,146 empty, 0 fuzzy after reviewed batch 003.
+- Godot Class Reference: 24,244/24,695 translated; 451 empty, 2 fuzzy after batch 658. Project completion is still in progress.
+- Godot glossary TBX is 355/355 with 0 fuzzy. Review found one duplicate uncontextualized `Asset` entry translated as `Resurs`; local correction to `Tillgång` is prepared, but Weblate marks the unit read-only and rejects PATCH (403). See `editor-review-2026-12-06/` for the candidate and server readback.
+
+## Batch 659 — 2026-12-06
+
+- Downloaded the full current Class Reference PO, translated the first 20 empty window behavior strings, and corrected the two remaining fuzzy translations (including a mismatched pose-position description).
+- Uploaded the full catalog and verified the complete downloaded file entry by entry: exactly 22 entries changed. Status: 24,264 translated, 431 empty, 0 fuzzy of 24,695; Weblate reports 191 failing checks.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. BBCode/API identifiers were checked. `svlang` rated the reviewed text 10/10; Hunspell flags reviewed are platform and API names. No Swedish triple-letter sequence.
+
+## Current component counts — 2026-12-06
+
+- Godot Editor: 6,583/6,583 translated, 0 fuzzy, 0 failing checks.
+- Godot Properties: 4,461/4,461 translated, 0 fuzzy, 0 failing checks.
+- Godot glossary: 355/355 translated, 0 fuzzy, 0 failing checks; one read-only duplicate `Asset` term still needs a maintainer to change `Resurs` to `Tillgång`.
+- Godot Class Reference: 24,264/24,695 translated, 431 empty, 0 fuzzy, 191 failing checks.
+- Godot Documentation: 20,576/29,722 translated, 9,146 empty, 0 fuzzy, 1,563 failing checks.
+
+## Batch 660 — 2026-12-06
+
+- Downloaded the full current Class Reference catalog, translated and reviewed the next 20 empty entries (thread pool, 2D/3D worlds, and a 2D world boundary), then uploaded the complete PO and downloaded it again.
+- Verified exact entry-by-entry changes: 24,284 translated, 411 empty, 0 fuzzy of 24,695; Weblate reports 191 failing checks.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. Code sample and API markup were checked, `svlang` rated the reviewed prose 10/10, and no Swedish letter triplets were found. Hunspell flags were reviewed as Godot terminology, identifiers, and code tokens.
+
+## Batch 661 — 2026-12-06
+
+- Downloaded the full current Class Reference catalog, translated and reviewed the next 20 empty strings (2D/3D world boundary shapes, X.509 certificates, and XML parsing), uploaded the full PO, and downloaded it again.
+- Verified exact entry-by-entry changes: 24,304 translated, 391 empty, 0 fuzzy of 24,695; Weblate reports 191 failing checks.
+- `msgfmt --check` and capitalization checks passed. `l10n-lint --terminology` reported one URL-preservation warning because its parser treats the closing `]XML[/url]` in the preserved `https://en.wikipedia.org/wiki/XML` link as part of the URL; manual comparison confirmed the target URL is exact. BBCode/API markup and full GDScript/C# code sample were checked. `svlang` rated the reviewed text 10/10; Hunspell flags were reviewed as identifiers and technical terms. No Swedish letter triplets.
+
+## Batch 662 — 2026-12-06
+
+- Downloaded the full current Class Reference catalog, translated and reviewed the next 20 empty strings (XMLParser methods and XR anchor/body tracking), uploaded the full PO, and downloaded it again.
+- Verified exact entry-by-entry changes: 24,324 translated, 371 empty, 0 fuzzy of 24,695; Weblate reports 191 failing checks.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. XML markup and API identifiers were preserved. `svlang` rated the reviewed text 10/10; Hunspell flags were reviewed as identifiers, markup contents and technical terms. No Swedish letter triplets.
+
+## Batch 663 — 2026-12-06
+
+- Downloaded the full current Class Reference catalog, translated and reviewed the next 20 empty strings on XR body tracking and joint data, uploaded the complete PO, and downloaded it again.
+- Verified exact entry-by-entry changes: 24,344 translated, 351 empty, 0 fuzzy of 24,695; Weblate reports 191 failing checks.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. XR/API markup was preserved, `svlang` rated the reviewed prose 10/10, and no Swedish letter triplets were found. Hunspell flags were reviewed as API terms and specialized skeletal-joint names.
+
+## Current component counts — 2026-12-06 after batches 659–663 and docs 003–007
+
+- Godot Editor: 6,583/6,583 translated, 0 fuzzy, 0 failing checks.
+- Godot Properties: 4,461/4,461 translated, 0 fuzzy, 0 failing checks.
+- Godot glossary: 355/355 translated, 0 fuzzy, 0 failing checks; one read-only duplicate `Asset` term still needs a maintainer to change `Resurs` to `Tillgång`.
+- Godot Class Reference: 24,344 translated, 351 empty, 0 fuzzy of 24,695; 191 failing checks.
+- Godot Documentation: 20,656 translated, 9,066 empty, 0 fuzzy of 29,722; 1,563 failing checks.
+
+## Batch 664 — 2026-12-06
+
+- Downloaded the full current Class Reference catalog, translated and reviewed the next 20 empty strings on XR body-tracker joints, uploaded the full PO, and downloaded it again.
+- Verified exact entry-by-entry changes: 24,364 translated, 331 empty, 0 fuzzy of 24,695; Weblate reports 191 failing checks.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. `svlang` rated the reviewed labels 10/10; Hunspell flags on `mellanhandsled` and `falangled` were reviewed as anatomical technical compounds. No Swedish letter triplets.
+
+## Current component counts — 2026-12-06 after Class Reference batch 664 and Documentation batch 008
+
+- Godot Editor: 6,583/6,583 translated, 0 fuzzy, 0 failing checks.
+- Godot Properties: 4,461/4,461 translated, 0 fuzzy, 0 failing checks.
+- Godot glossary: 355/355 translated, 0 fuzzy, 0 failing checks; one read-only duplicate `Asset` term still needs a maintainer to change `Resurs` to `Tillgång`.
+- Godot Class Reference: 24,364 translated, 331 empty, 0 fuzzy of 24,695; 191 failing checks.
+- Godot Documentation: 20,676 translated, 9,046 empty, 0 fuzzy of 29,722; 1,563 failing checks.
+
+## Batch 665 — 2026-12-06
+
+- Downloaded the full current Class Reference catalog, translated and reviewed the next 20 empty finger-joint labels, uploaded the full PO, and downloaded it again.
+- Verified exact entry-by-entry changes: 24,384 translated, 311 empty, 0 fuzzy of 24,695; Weblate reports 191 failing checks.
+- `msgfmt --check`, `l10n-lint --terminology`, and capitalization checks passed. `svlang` rated the reviewed labels 10/10; Hunspell flags on `mellanhandsled` and `falangled` were reviewed as anatomical technical compounds. No Swedish letter triplets.
