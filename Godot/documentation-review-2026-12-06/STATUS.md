@@ -2229,3 +2229,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings about virtual-method callbacks, engine method binding, and custom sprite movement. Preserved method names, callbacks, code, refs, and UI labels.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 28,157/29,722 translated (94.7%), 1,565 empty, 0 fuzzy. Failing checks remain at 1,833.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API terms, code, and UI labels.
+
+## Batch 349
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings about signal registration/emission and Variant argument marshalling. Preserved method names, API identifiers, C types, literals, refs, and markup.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 28,181/29,722 translated (94.8%), 1,541 empty, 0 fuzzy. Failing checks remain at 1,833.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API/type terms and technical compounds.
