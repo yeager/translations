@@ -2199,3 +2199,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings about GDExtension setup, C struct/object integration, and wrapper APIs. Preserved signatures, code identifiers, paths, refs, and literals.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 28,037/29,722 translated (94.3%), 1,685 empty, 0 fuzzy. Failing checks: 1,833 (one newly flagged translated unit requires review).
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as C/GDExtension API names and code paths.
+
+## Batch 344
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings about GDExtension class registration, StringName storage, object instancing, and memory cleanup. Preserved C API identifiers, paths, function names, and literals.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 28,061/29,722 translated (94.4%), 1,661 empty, 0 fuzzy. Failing checks remain at 1,833.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as C/GDExtension identifiers and technical terms.
