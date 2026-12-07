@@ -2049,3 +2049,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on Variant behavior and Object/ClassDB registration. Preserved `null`, C++ macro names, inline code, and class/document targets; aligned container language with the project glossary.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,437/29,722 translated (92.3%), 2,285 empty, 0 fuzzy.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API and C++ identifiers.
+
+## Batch 319
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on Object binding registration and exported properties. Preserved method/macro names, property paths, RST roles, and code. Used Godot UI/editor terminology for `PropertyInfo` descriptions.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,461/29,722 translated (92.3%), 2,261 empty, 0 fuzzy.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as Object/API names and C++ identifiers.
