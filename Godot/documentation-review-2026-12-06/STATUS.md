@@ -2091,3 +2091,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on 2D light/buffer rendering, reverse Z, Forward+/Mobile/Compatibility lighting, shadow filtering, and temporal antialiasing. Preserved class names, code, URLs, abbreviations, and rendering API terms; used `nätresurs` for the Mesh resource limit.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,605/29,722 translated (92.8%), 2,117 empty, 0 fuzzy.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API/light names and graphics terminology.
+
+## Batch 326
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on motion vectors, FSR 2.2, GI/lightmap baking, DOF, and screen-space effects. Preserved shader/API names, acronyms, links, and class targets; retained the emphasis distinction for lightmap *bakning* and *rendering*.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,629/29,722 translated (92.9%), 2,093 empty, 0 fuzzy.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as GI/shadow/API names and technical terms.
