@@ -130,11 +130,11 @@ def format_timestamp(value: str) -> str:
         return "okänd tid"
 
 
-def load_tm_coverage_summary() -> tuple[int, int, str]:
+def load_tm_coverage_summary() -> tuple[int, int, str, str, str]:
     """Read the newest dated GNOME TM coverage report."""
     coverage_files = sorted(REVIEW_ROOT.glob("GNOME-TM-coverage-????-??-??.json"))
     if not coverage_files:
-        return 0, 0, ""
+        return 0, 0, "", "", ""
     coverage_path = coverage_files[-1]
     try:
         coverage = json.loads(coverage_path.read_text(encoding="utf-8"))
@@ -142,9 +142,11 @@ def load_tm_coverage_summary() -> tuple[int, int, str]:
             int(coverage["approved_catalogs"]),
             int(coverage["in_progress_catalogs"]),
             coverage_path.name,
+            str(coverage.get("catalog_coverage_snapshot_as_of", "okänt datum")),
+            str(coverage.get("tmx_totals_updated_on", "okänt datum")),
         )
     except (OSError, ValueError, KeyError, TypeError):
-        return 0, 0, coverage_path.name
+        return 0, 0, coverage_path.name, "okänt datum", "okänt datum"
 
 
 def cell(value: object, key: str) -> str:
@@ -649,7 +651,7 @@ def markdown_rows(
 
 def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     reviews = load_reviews()
-    tm_complete, tm_in_progress, tm_coverage_file = load_tm_coverage_summary()
+    tm_complete, tm_in_progress, tm_coverage_file, tm_snapshot, tmx_date = load_tm_coverage_summary()
     inventory_open = sum(1 for item in catalogs if item["status"] != "Klar")
     apply_verified_statistics(catalogs, reviews)
     submitted, unchanged, queued, blocked, needs_verification, unreviewed = split_catalogs(catalogs, reviews)
@@ -671,7 +673,7 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     lines = [
         "# GNOME – svensk översättningsinventering", "",
         f"Källa: [GNOME Damned Lies, svenska]({BASE}/languages/sv/). Inventering hämtad {format_timestamp(fetched_at)}; rapport uppdaterad {generated}. Inventeringen omfattar `main`, `master` och `gnome-51`; GIMP `gimp-3-2` visas separat med aktuell grenstatistik.", "",
-        f"Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport]({tm_coverage_file}) — {tm_complete} kompletta kataloger samt granskade rättelser i {tm_in_progress} pågående kataloger.", "",
+        f"Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport]({tm_coverage_file}) — {tm_complete} kompletta kataloger samt granskade rättelser i {tm_in_progress} pågående kataloger (full täckningsaudit {tm_snapshot}; aktuell TMX-statistik {tmx_date}).", "",
         f"## GNOME:s översättningsstatus", "",
         f"- Kataloger totalt: {len(catalogs)}", f"- Kataloger med öppna poster i den hämtade GNOME-inventeringen: {inventory_open}",
         f"- Kataloger med öppna poster efter verifierade inskickningar: {verified_open}",
@@ -709,7 +711,7 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
 
 def render(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     reviews = load_reviews()
-    tm_complete, tm_in_progress, tm_coverage_file = load_tm_coverage_summary()
+    tm_complete, tm_in_progress, tm_coverage_file, tm_snapshot, tmx_date = load_tm_coverage_summary()
     inventory_open = sum(1 for item in catalogs if item["status"] != "Klar")
     apply_verified_statistics(catalogs, reviews)
     submitted, unchanged, queued, blocked, needs_verification, unreviewed = split_catalogs(catalogs, reviews)
@@ -772,7 +774,7 @@ body{{font:15px system-ui,sans-serif;margin:1rem;color:#1f2937;background:#f8faf
 </style></head><body><main>
 <h1>GNOME – svensk översättningsinventering</h1>
 <p class="meta">Källa: <a href="{BASE}/languages/sv/">GNOME Damned Lies, svenska</a>. Inventering hämtad {format_timestamp(fetched_at)}; rapport uppdaterad {generated}. Inventeringen omfattar <code>main</code>, <code>master</code> och <code>gnome-51</code>; GIMP <code>gimp-3-2</code> visas separat med aktuell grenstatistik.</p>
-<p class="meta">Terminologistöd: <a href="TERMINOLOGI.md">Svenska GNOME-termer</a>. GNOME-TM: <a href="{tm_coverage_file}">täckningsrapport</a> — {tm_complete} kompletta kataloger samt granskade rättelser i {tm_in_progress} pågående kataloger.</p>
+<p class="meta">Terminologistöd: <a href="TERMINOLOGI.md">Svenska GNOME-termer</a>. GNOME-TM: <a href="{tm_coverage_file}">täckningsrapport</a> — {tm_complete} kompletta kataloger samt granskade rättelser i {tm_in_progress} pågående kataloger (full täckningsaudit {tm_snapshot}; aktuell TMX-statistik {tmx_date}).</p>
 <h2>GNOME:s översättningsstatus</h2>
 <div class="cards"><div class="card"><b>{total}</b>kataloger totalt</div><div class="card"><b>{len(unreviewed)}</b>lokal radgranskning återstår</div><div class="card"><b>{len(needs_verification)}</b>äldre granskningar behöver POT-verifiering</div><div class="card"><b>{inventory_open}</b>öppna enligt hämtad GNOME-inventering</div><div class="card"><b>{verified_open}</b>öppna efter verifierade inskickningar</div><div class="card"><b>{untranslated:,}</b>oöversatta strängar efter verifierade inskickningar</div><div class="card"><b>{fuzzy:,}</b>fuzzy-strängar efter verifierade inskickningar</div></div>
 <h2>Granskningsstatistik</h2>
