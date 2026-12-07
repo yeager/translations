@@ -35,7 +35,7 @@
             <source>Piccolo in E♭, sounding a minor third above the standard piccolo.</source>
             <comment>eb-piccolo description</comment>
             <extracomment>description for Piccolo; transposition: E♭; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>E♭-piccola, klingar en liten ters ovanför den vanliga piccolan.</translation>
+            <translation>Piccolaflöjt i E♭, som klingar en liten ters högre än den vanliga piccolaflöjten.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="226" />
@@ -70,7 +70,7 @@
             <source>Piccolo in D♭, sounding a semitone above the standard piccolo.</source>
             <comment>db-piccolo description</comment>
             <extracomment>description for Piccolo; transposition: D♭; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>D♭-piccola, klingar en liten sekund ovanför den vanliga piccolan.</translation>
+            <translation>Piccolaflöjt i D♭, som klingar en halvton högre än den vanliga piccolaflöjten.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="237" />
@@ -105,7 +105,7 @@
             <source>Standard concert piccolo in C.</source>
             <comment>piccolo description</comment>
             <extracomment>description for Piccolo; transposition: C; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Vanlig piccola i C.</translation>
+            <translation>Vanlig konsertpiccolaflöjt i C.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="248" />
@@ -168,7 +168,7 @@
             <source>Notched, end-blown vertical bamboo flute used in Korean folk music.</source>
             <comment>danso description</comment>
             <extracomment>description for Danso; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Skuren randblåst bambuflöjt, används i Koreansk folkmusik.</translation>
+            <translation>Lodrät, ändblåst bambuflöjt med skåra, som används i koreansk folkmusik.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="268" />
@@ -567,7 +567,7 @@
             <source>Chinese bamboo transverse flute, pitched in G. The most common variant.</source>
             <comment>g-dizi description</comment>
             <extracomment>description for Dizi; tuning: G; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Kinesisk traversflöjt av bambu, stämd i G. Den mest vanliga varianten.</translation>
+            <translation>Kinesisk tvärflöjt av bambu, stämd i G. Den vanligaste varianten.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="396" />
@@ -1106,7 +1106,7 @@
             <source>Also known as the descant recorder. Pitched in C.</source>
             <comment>soprano-recorder description</comment>
             <extracomment>description for Soprano Recorder; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Stämd i C.</translation>
+            <translation>Sopranblockflöjt, även kallad diskantblockflöjt, stämd i C.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="567" />
@@ -1876,7 +1876,7 @@
             <source>South American traditional flute pitched in G. The most common variant.</source>
             <comment>g-quena description</comment>
             <extracomment>description for Quena; tuning: G; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Traditionell Sydamerikansk flöjt stämd i G. Den mest vanliga varianten.</translation>
+            <translation>Traditionell sydamerikansk flöjt stämd i G. Den vanligaste varianten.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="812" />
@@ -2268,7 +2268,7 @@
             <source>Very rare instrument similar to the heckelphone, with slightly smaller bore and lower range.</source>
             <comment>lupophone description</comment>
             <extracomment>description for Lupophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Mycket ovanligt instrument liknande heckelfonen, med en aningen smalare borrning och lägre register.</translation>
+            <translation>Mycket ovanligt instrument som liknar heckelfonen, med något smalare borrning och lägre register.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="937" />
@@ -2352,7 +2352,7 @@
             <source>12th-century conical bore, double-reed instrument, pitched in F (a fifth below the soprano shawm).</source>
             <comment>alto-shawm description</comment>
             <extracomment>description for Alto Shawm; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Instrument från 1100-talet med konisk borrning och dubbelt rörblad, stämt i F (en oktav under sopranskalmejan).</translation>
+            <translation>Instrument från 1100-talet med koniskt lopp och dubbelt rörblad, stämt i F (en kvint under sopranskalmejan).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="964" />
@@ -3619,7 +3619,7 @@
             <source>Soprano clarinet in A. One of the standard orchestral clarinets.</source>
             <comment>a-clarinet description</comment>
             <extracomment>description for Clarinet; transposition: A; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Sopranklarinett i E♭. En av de vanliga orkesterklarinetterna.</translation>
+            <translation>Sopranklarinett i A. En av de vanliga orkesterklarinetterna.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1368" />
@@ -3745,7 +3745,7 @@
             <source>Member of the clarinet family with a larger bore and extended lower range.</source>
             <comment>basset-horn description</comment>
             <extracomment>description for Basset Horn; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Medlem i klarinettfamiljen med en grövre borrning och utökat lågt register.</translation>
+            <translation>Instrument i klarinettfamiljen med grövre borrning och större omfång i det lägre registret.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1408" />
@@ -4165,7 +4165,7 @@
             <source>Keyless single-reed instrument with a cylindrical bore and slightly flared bell, in D.</source>
             <comment>d-xaphoon description</comment>
             <extracomment>description for Pocket Sax; transposition: D; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk mensur och aningen utsvängd klocka. Stämt i D.</translation>
+            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk borrning och aningen utsvängd klocka. Stämt i D.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1542" />
@@ -4200,7 +4200,7 @@
             <source>Keyless single-reed instrument with a cylindrical bore and slightly flared bell, in C.</source>
             <comment>xaphoon description</comment>
             <extracomment>description for Pocket Sax; transposition: C; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk mensur och aningen utsvängd klocka. Stämt i C.</translation>
+            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk borrning och aningen utsvängd klocka. Stämt i C.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1553" />
@@ -4235,7 +4235,7 @@
             <source>Keyless single-reed instrument with a cylindrical bore and slightly flared bell, in B♭.</source>
             <comment>bb-xaphoon description</comment>
             <extracomment>description for Pocket Sax; transposition: B♭; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk mensur och aningen utsvängd klocka. Stämt i B♭.</translation>
+            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk borrning och aningen utsvängd klocka. Stämt i B♭.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1564" />
@@ -4270,7 +4270,7 @@
             <source>Keyless single-reed instrument with a cylindrical bore and slightly flared bell, in G.</source>
             <comment>g-xaphoon description</comment>
             <extracomment>description for Pocket Sax; transposition: G; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk mensur och aningen utsvängd klocka. Stämt i G.</translation>
+            <translation>Instrument utan klaffar, med enkelt rörblad, cylindrisk borrning och aningen utsvängd klocka. Stämt i G.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1575" />
@@ -4305,7 +4305,7 @@
             <source>Single-reed, conical bore instrument used in Hungarian and Romanian folk music.</source>
             <comment>tarogato description</comment>
             <extracomment>description for Tarogato; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Koniskt borrat instrument med enkelt rörblad. Används i ungersk och rumänsk folkmusik.</translation>
+            <translation>Instrument med enkelt rörblad och konisk borrning, använt i ungersk och rumänsk folkmusik.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1586" />
@@ -4333,7 +4333,7 @@
             <source>Very rare single-reed, conical bore woodwind instrument.</source>
             <comment>octavin description</comment>
             <extracomment>description for Octavin; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Mycket ovanligt träblåsinstrument, med enkelt rörblad och konisk borrning.</translation>
+            <translation>Mycket ovanligt träblåsinstrument med enkelt rörblad och konisk borrning.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1595" />
@@ -4501,7 +4501,7 @@
             <source>Rare wooden instrument with a wide conical bore, akin to a saxophone.</source>
             <comment>heckelphone-clarinet description</comment>
             <extracomment>description for Heckelphone-clarinet; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Ett ovanligt träinstrument med en vid konisk mensur, som liknar saxofonen.</translation>
+            <translation>Ett ovanligt träinstrument med en vid konisk borrning, som liknar saxofonen.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1649" />
@@ -4809,7 +4809,7 @@
             <source>Double-reed instrument with an unusually wide conical bore, normally made of metal.</source>
             <comment>reed-contrabass description</comment>
             <extracomment>description for Reed Contrabass; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Instrument med dubbelt rörblad med ovanligt vid konisk mensur. Vanligtvis tillverkat av metall.</translation>
+            <translation>Instrument med dubbelt rörblad och ovanligt vid konisk borrning, vanligtvis tillverkat av metall.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1748" />
@@ -4837,7 +4837,7 @@
             <source>Renaissance double-reed instrument with a folded conical bore.</source>
             <comment>dulcian description</comment>
             <extracomment>description for Dulcian; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Renässansinstrument med dubbelt rörblad och en svängd konisk mensur.</translation>
+            <translation>Renässansinstrument med dubbelt rörblad och en svängd konisk borrning.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1757" />
@@ -4893,7 +4893,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in B♭ (an octave above the soprano).</source>
             <comment>sopranino-sarrusophone description</comment>
             <extracomment>description for Sopranino Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i B♭ (en oktav ovanför sopransarussofonen).</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i B♭ (en oktav ovanför sopransarussofonen).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1775" />
@@ -4921,7 +4921,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in B♭.</source>
             <comment>sarrusophone description</comment>
             <extracomment>description for Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i E♭.</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och konisk borrning, stämt i B♭.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1784" />
@@ -4949,7 +4949,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in B♭.</source>
             <comment>soprano-sarrusophone description</comment>
             <extracomment>description for Soprano Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i B♭.</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i B♭.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1793" />
@@ -4977,7 +4977,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in E♭.</source>
             <comment>alto-sarrusophone description</comment>
             <extracomment>description for Alto Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i E♭.</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i E♭.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1802" />
@@ -5005,7 +5005,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in B♭ (an octave below the soprano).</source>
             <comment>tenor-sarrusophone description</comment>
             <extracomment>description for Tenor Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i B♭ (en oktav lägre än sopransarussofonen).</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i B♭ (en oktav lägre än sopransarussofonen).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1811" />
@@ -5033,7 +5033,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in E♭ (an octave below the alto).</source>
             <comment>baritone-sarrusophone description</comment>
             <extracomment>description for Baritone Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i E♭ (en oktav lägre än altsarussofonen).</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i E♭ (en oktav lägre än altsarussofonen).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1820" />
@@ -5061,7 +5061,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in B♭ (an octave below the tenor).</source>
             <comment>bass-sarrusophone description</comment>
             <extracomment>description for Bass Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i B♭ (en oktav lägre än tenorsarussofonen).</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i B♭ (en oktav lägre än tenorsarussofonen).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1829" />
@@ -5089,7 +5089,7 @@
             <source>Single- or double-reed metal instrument with a conical bore, in E♭ (an octave below the baritone).</source>
             <comment>contrabass-sarrusophone description</comment>
             <extracomment>description for Contrabass Sarrusophone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk mensur, stämt i E♭ (en oktav lägre än barytonsarrussofonen).</translation>
+            <translation>Metallinstrument med enkelt eller dubbelt rörblad och en konisk borrning, stämt i E♭ (en oktav lägre än barytonsarrussofonen).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1838" />
@@ -7245,7 +7245,7 @@
             <source>Valveless cylindrical horn with cupped mouthpiece.</source>
             <comment>posthorn description</comment>
             <extracomment>description for Posthorn; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Ventillöst cylindriskt brassinstrument med skålformat munstycke.</translation>
+            <translation>Ventillöst bleckblåsinstrument med cylindriskt tonrör och skålformat munstycke.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="2517" />
@@ -10073,7 +10073,7 @@
             <source>Type of conch shell used as a trumpet in Japan, fitted with a bronze or wooden mouthpiece.</source>
             <comment>horagai description</comment>
             <extracomment>description for Horagai; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Typ av snäckskal. Används som trumpet i Japan, utrustat med munstycke av brons eller trä.</translation>
+            <translation>Snäckskal av en typ som används som trumpet i Japan och som förses med munstycke av brons eller trä.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3401" />
@@ -10101,7 +10101,7 @@
             <source>Long wooden natural horn with conical bore and wooden cup-shaped mouthpiece, originating in the Alpine regions.</source>
             <comment>alphorn description</comment>
             <extracomment>description for Alphorn; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Långt naturhorn i trä med en konisk mensur och koppformat munstycke i trä, ursprungligen från alpregionerna.</translation>
+            <translation>Långt naturhorn i trä med en konisk borrning och koppformat munstycke i trä, ursprungligen från alpregionerna.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3410" />
@@ -10171,7 +10171,7 @@
             <source>Aboriginal Australian drone instrument.</source>
             <comment>didgeridoo description</comment>
             <extracomment>description for Didgeridoo; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Aboriginskt australiskt borduninstrument.</translation>
+            <translation>Australiskt borduninstrument med ursprung i Australiens urfolkskulturer.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3432" />
@@ -10199,7 +10199,7 @@
             <source>Typically made from a ram’s horn and used for Jewish religious purposes.</source>
             <comment>shofar description</comment>
             <extracomment>description for Shofar; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Vanligen tillverkat av bockhorn och använd i judiska religiösa sammanhang.</translation>
+            <translation>Vanligen tillverkat av bagghorn och använt i judiska religiösa sammanhang.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3441" />
@@ -10605,7 +10605,7 @@
             <source>Tuned aluminium bars arranged like piano keys, with resonator tubes and a sustain pedal. Some have variable-speed electric motors that rapidly open and close the resonators to create tremolo.</source>
             <comment>vibraphone description</comment>
             <extracomment>description for Vibraphone; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Stämda aluminiumstavar ordnade som pianotangenter med resonatorer och dämparpedal. Vissa instrument har elektriska motorer som kan ställas in på olika hastigheter som snabbt öppnar och stänger resonatorerna för att åstadkomma ett vibrato.</translation>
+            <translation>Stämda aluminiumstavar ordnade som pianotangenter, med resonatorrör och dämparpedal. Vissa vibrafoner har elektriska motorer med reglerbar hastighet som snabbt öppnar och stänger resonatorerna och skapar tremolo.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3622" />
@@ -10738,7 +10738,7 @@
             <source>Bell-piano. Essentially a key-operated glockenspiel with a sustain pedal. Sounds an octave higher than written.</source>
             <comment>celesta description</comment>
             <extracomment>description for Celesta; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Celesta. Ett slags klockspel med klaviatur och dämparpedal. Klingar en eller två oktaver högre än noterat.</translation>
+            <translation>Klockpiano, i princip ett klaviaturspelat klockspel med dämparpedal. Klingar en oktav högre än noterat.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5040" />
@@ -10766,7 +10766,7 @@
             <source>Small harpsichord with only one string per key, which limits the dynamic range and timbre.</source>
             <comment>virginal description</comment>
             <extracomment>description for Virginal; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Liten cembalo med endast en sträng per tangent, vilket begränsar dynamik och klang.</translation>
+            <translation>Litet cembalo med endast en sträng per tangent, vilket begränsar dynamikomfång och klang.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5076" />
@@ -11426,7 +11426,7 @@
             <source>Crotales, sometimes called antique cymbals.</source>
             <comment>crotales description</comment>
             <extracomment>description for Crotales; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Crotaler, kallas ibland antika cymbaler.</translation>
+            <translation>Crotaler, som ibland kallas antika cymbaler.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3660" />
@@ -11538,7 +11538,7 @@
             <source>Tuned gongs.</source>
             <comment>tuned-gongs description</comment>
             <extracomment>description for Tuned Gongs; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Stämd gong.</translation>
+            <translation>Stämda gongar.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3696" />
@@ -12462,7 +12462,7 @@
             <source>Small Japanese cylindrical drum with two oversized hoop heads. It is traditionally played in front of a kneeling performer.</source>
             <comment>kakko description</comment>
             <extracomment>description for Kakko; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Liten japansk cylindertrumma med två utstickande huvud med skinn spänt över ringar. Spelas i traditionella framträdanden framför en sittande dansare.</translation>
+            <translation>Liten japansk cylindertrumma med två stora skinn spända över ringar. Spelas traditionellt framför en knästående musiker.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4014" />
@@ -13162,7 +13162,7 @@
             <source>Inverted metal bowls nested on a vertical rod in order of pitch. The pitches are indefinite.</source>
             <comment>bell-tree description</comment>
             <extracomment>description for Bell Tree; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Upp-och-ned-vända metallskålar, ordnade på en vertikal stav efter tonhöjd. Det finns inga bestämda registeromfång.</translation>
+            <translation>Uppochnedvända metallskålar som sitter tätt på en lodrät stång, ordnade efter tonhöjd. Tonhöjderna är obestämda.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4257" />
@@ -13190,7 +13190,7 @@
             <source>Bowl gongs.</source>
             <comment>bowl-gongs description</comment>
             <extracomment>description for Bowl Gongs; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Sångskålar.</translation>
+            <translation>Klangskålar.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4266" />
@@ -13554,7 +13554,7 @@
             <source>Hand Cymbals.</source>
             <comment>cymbal description</comment>
             <extracomment>description for Hand Cymbals; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Hnd. cym.</translation>
+            <translation>Handcymbaler.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4383" />
@@ -13582,7 +13582,7 @@
             <source>Finger cymbals of unspecified pitch.</source>
             <comment>finger-cymbals description</comment>
             <extracomment>description for Finger Cymbals; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Fingercymbaler av ospecifik stämning.</translation>
+            <translation>Fingercymbaler med obestämd tonhöjd.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4392" />
@@ -13666,7 +13666,7 @@
             <source>Chimes hung from a horizontal bar in order of pitch. The pitches are indefinite.</source>
             <comment>mark-tree description</comment>
             <extracomment>description for Mark Tree; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Ett vindspel med rör som hänger från en vågrät stång i tonhöjdsordning. Tonerna har obestämd tonhöjd.</translation>
+            <translation>Metallstavar som hänger i tonhöjdsordning från en vågrät stång. De har obestämd tonhöjd.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4419" />
@@ -13750,7 +13750,7 @@
             <source>Ride cymbal.</source>
             <comment>ride-cymbal description</comment>
             <extracomment>description for Ride Cymbal; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Ride-cymbal.</translation>
+            <translation>Ridecymbal.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4446" />
@@ -13778,7 +13778,7 @@
             <source>Sleigh bells.</source>
             <comment>sleigh-bells description</comment>
             <extracomment>description for Sleigh Bells; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Sleigh bells (bjällror).</translation>
+            <translation>Slädbjällror.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4455" />
@@ -14030,7 +14030,7 @@
             <source>Chinese clappers.</source>
             <comment>ban description</comment>
             <extracomment>description for Ban; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Kinesisk klappa.</translation>
+            <translation>Kinesiska träkläppar.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4536" />
@@ -14310,7 +14310,7 @@
             <source>Dried donkey or horse jawbone, traditionally used as a rattle in some Latin American countries.</source>
             <comment>quijada description</comment>
             <extracomment>description for Quijada; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Torkad käke från åsna eller häst, används traditionellt som en skallra i vissa latinamerikanska länder.</translation>
+            <translation>Torkad käke från åsna eller häst som traditionellt används som skallra i vissa latinamerikanska länder.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4626" />
@@ -14702,7 +14702,7 @@
             <source>General MIDI percussion kit with Level 2 extensions.</source>
             <comment>percussion-synthesizer description</comment>
             <extracomment>description for General MIDI Percussion; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>General MIDI-slagverk med Level 2-utökningar.</translation>
+            <translation>General MIDI-slagverksuppsättning med tillägg för nivå 2.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4752" />
@@ -14730,7 +14730,7 @@
             <source>Orchestral percussion kit.</source>
             <comment>percussion description</comment>
             <extracomment>description for Mixed Percussion; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Orkestertrumset.</translation>
+            <translation>Orkesterslagverksuppsättning.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4761" />
@@ -14758,7 +14758,7 @@
             <source>Marching snare drum.</source>
             <comment>marching-snare description</comment>
             <extracomment>description for Marching Snare Drum; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Marsch-virveltrumma.</translation>
+            <translation>Marschvirveltrumma.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4773" />
@@ -14786,7 +14786,7 @@
             <source>Marching tenor drums.</source>
             <comment>marching-tenor-drums description</comment>
             <extracomment>description for Marching Tenor Drums; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Marsch-tenortummor.</translation>
+            <translation>Marschtenortummor.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4782" />
@@ -14842,7 +14842,7 @@
             <source>Marching bass drums.</source>
             <comment>marching-bass-drums description</comment>
             <extracomment>description for Marching Bass Drums; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Marsch-bastrummor.</translation>
+            <translation>Marschbastrummor.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4800" />
@@ -14954,7 +14954,7 @@
             <source>Hand slap.</source>
             <comment>slap description</comment>
             <extracomment>description for Slap; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Handslag.</translation>
+            <translation>Handsmäll.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4839" />
@@ -18565,7 +18565,7 @@
             <source>Also known as the Appalachian dulcimer, among other names. A fretted string instrument of the zither family. (Staff notation).</source>
             <comment>mtn-dulcimer-std description</comment>
             <extracomment>description for Mtn. Dulcimer; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Det kallas också appalachiskt hackbräde. Det är ett stränginstrument med greppband och tillhör cittrafamiljen. (Noterat på notrader).</translation>
+            <translation>Det appalachiska hackbrädet är ett stränginstrument med greppband i cittrafamiljen, även känt under andra namn. (Vanlig notation).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6034" />
@@ -18593,7 +18593,7 @@
             <source>Also known as the Appalachian dulcimer, among other names. A fretted string instrument of the zither family. (Tablature).</source>
             <comment>mtn-dulcimer-std-chrom-tab description</comment>
             <extracomment>description for Mtn. Dulcimer (tablature); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Det kallas också appalachiskt hackbräde. Det är ett stränginstrument med greppband och tillhör cittrafamiljen. (Tabulatur).</translation>
+            <translation>Det appalachiska hackbrädet är ett stränginstrument med greppband i cittrafamiljen, även känt under andra namn. (Tabulatur).</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6043" />
@@ -19258,7 +19258,7 @@
             <source>Greek lute, with 3 courses.</source>
             <comment>bouzouki-3-course description</comment>
             <extracomment>description for Bouzouki; course: 3-course; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Grekisk luta, med tre körer.</translation>
+            <translation>Grekisk luta med tre körer.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6256" />
@@ -19293,7 +19293,7 @@
             <source>Greek lute, with 4 courses.</source>
             <comment>bouzouki-4-course description</comment>
             <extracomment>description for Bouzouki; course: 4-course; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Grekiskt luta, med fyra körer.</translation>
+            <translation>Grekisk luta med fyra körer.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6267" />
@@ -19384,7 +19384,7 @@
             <source>Short-neck lute-type fretless stringed instrument, common in the Middle East and North Africa.</source>
             <comment>oud description</comment>
             <extracomment>description for Oud; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Korthalsat bandlöst stränginstrument av luttyp, vanlig i mellanöstern och norra Afrika.</translation>
+            <translation>Kortlutat bandlöst stränginstrument, vanligt i Mellanöstern och Nordafrika.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6332" />
@@ -19468,7 +19468,7 @@
             <source>The smallest tamburica, mostly used as a lead instrument.</source>
             <comment>prim description</comment>
             <extracomment>description for Prim; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Den minsta tamburican, mestadels använt som melodiinstrument.</translation>
+            <translation>Den minsta tamburican, främst använd som melodiförande instrument.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6359" />
@@ -19496,7 +19496,7 @@
             <source>A larger tamburica than the prim, played in a similar way.</source>
             <comment>brac description</comment>
             <extracomment>description for Brač; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>En större tamburica än prim-, och spelas på liknande sätt.</translation>
+            <translation>Större tamburica än prim, som spelas på liknande sätt.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6368" />
@@ -19524,7 +19524,7 @@
             <source>A tamburica mostly used as a harmony/rhythm instrument.</source>
             <comment>bugarija description</comment>
             <extracomment>description for Bugarija; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>En tamburica som oftast används till komp/rytm.</translation>
+            <translation>En tamburica som främst används för komp och rytm.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6377" />
@@ -19552,7 +19552,7 @@
             <source>The largest tamburica, used for playing bass lines.</source>
             <comment>berda description</comment>
             <extracomment>description for Berda; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Den största tamburican, används till att spela baslinjer.</translation>
+            <translation>Den största tamburican, som används för att spela basstämmor.</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6386" />
@@ -21366,7 +21366,7 @@
         <message>
             <location filename="../instruments/instrumentsxml.h" line="75" />
             <source>Common</source>
-            <translation>Vanlig</translation>
+            <translation>Vanliga instrument</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="76" />
@@ -21429,7 +21429,7 @@
         <message>
             <location filename="../instruments/instrumentsxml.h" line="1854" />
             <source>Free Reed</source>
-            <translation>Fritunga</translation>
+            <translation>Fritungeinstrument</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="2124" />
@@ -21439,22 +21439,22 @@
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3457" />
             <source>Percussion - Pitched</source>
-            <translation>Slagverk – stämt</translation>
+            <translation>Stämt slagverk</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="3874" />
             <source>Percussion - Unpitched</source>
-            <translation>Slagverk – ostämt</translation>
+            <translation>Ostämt slagverk</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4768" />
             <source>Percussion - Marching</source>
-            <translation>Slagverk – marsch</translation>
+            <translation>Marschslagverk</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4816" />
             <source>Percussion - Body</source>
-            <translation>Slagverk – kropp</translation>
+            <translation>Kroppsslagverk</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="4855" />
@@ -21469,12 +21469,12 @@
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5193" />
             <source>Electronic</source>
-            <translation>Elektronisk</translation>
+            <translation>Elektroniska instrument</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="5483" />
             <source>Strings - Plucked</source>
-            <translation>Stränginstrument – knäppta</translation>
+            <translation>Knäppta stränginstrument</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6450" />
