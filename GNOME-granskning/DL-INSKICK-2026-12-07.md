@@ -1,6 +1,6 @@
 # Damned Lies-inskickningar 2026-12-07
 
-Verifierade uppladdningar: **7 kataloger**, **1 938 ändrade PO-poster**. Varje uppladdning kommenterades `Granskad och klar`; aktivitetssidan och den sammanfogade PO-filen bekräftar fullständiga, fuzzy-fria kataloger.
+Verifierade uppladdningar: **8 kataloger**, **1 991 ändrade PO-poster**. Varje uppladdning kommenterades `Granskad och klar`; aktivitetssidan och den sammanfogade PO-filen bekräftar fullständiga, fuzzy-fria kataloger.
 
 | Modul | Gren | Katalog | Ändrade poster | Resultat | DL-åtgärd |
 |---|---|---|---:|---|---:|
@@ -11,9 +11,11 @@ Verifierade uppladdningar: **7 kataloger**, **1 938 ändrade PO-poster**. Varje 
 | GNOME Terminal | master | po | 225 | 506/0/0 | [1584303](https://l10n.gnome.org/vertimus/gnome-terminal/master/po/sv/#1584303) |
 | GNOME Maps | main | po | 121 | 566/0/0 | [1584305](https://l10n.gnome.org/vertimus/gnome-maps/main/po/sv/#1584305) |
 | Whisp | main | po | 50 | 238/0/0 | [1584307](https://l10n.gnome.org/vertimus/whisp/main/po/sv/#1584307) |
+| Five or More | main | help | 53 | 143/0/0 | [1584311](https://l10n.gnome.org/vertimus/five-or-more/main/help/sv/#1584311) |
+
 
 ## Efterkontroll
 
 Damned Lies API:t visar äldre statistik för GNOME Control Center main (2 140/27/5), GLib (1 269/13/10), GNOME Terminal (381/91/34), GNOME Maps (535/12/19) och Whisp (201/16/21). Aktivitetssidorna och sammanfogade PO-filer visar respektive uppladdade fullständiga resultat; Whisp är 238/0/0.
 
-Alla sju kataloger är verifierat inskickade. GNOME Control Center main och gnome-51: 1584297/1584299; Genius help: 1584295; GLib: 1584301; GNOME Terminal: 1584303; GNOME Maps: 1584305; Whisp: 1584307.
+Alla åtta kataloger är verifierat inskickade. GNOME Control Center main och gnome-51: 1584297/1584299; Genius help: 1584295; GLib: 1584301; GNOME Terminal: 1584303; GNOME Maps: 1584305; Whisp: 1584307; Five or More hjälp: 1584311.
