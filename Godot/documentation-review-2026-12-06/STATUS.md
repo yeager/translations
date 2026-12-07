@@ -2175,3 +2175,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings about GDExtension compatibility/reload flags, feature tags, and editor icons. Preserved setting names, code, refs, URLs, and UI option labels.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,941/29,722 translated (94.0%), 1,781 empty, 0 fuzzy. Failing checks: 1,832 (two new untranslated-label flags on preserved English UI option names).
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API terms, code, and UI labels.
+
+## Batch 340
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings about the GDExtension C interface and JSON schema. Preserved keys, identifiers, C types, literals, and markup.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,965/29,722 translated (94.0%), 1,757 empty, 0 fuzzy. Failing checks remain at 1,832.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API/schema terms and technical compounds.
