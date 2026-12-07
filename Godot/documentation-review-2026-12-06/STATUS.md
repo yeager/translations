@@ -2211,3 +2211,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings about GDExtension setup, property accessors, ptrcall wrappers, and instance callbacks. Preserved feature tags, API names, code, UI labels, and markup.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 28,085/29,722 translated (94.4%), 1,637 empty, 0 fuzzy. Failing checks remain at 1,833.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API/C terms and technical compounds.
+
+## Batch 346
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings about Variant calls, property metadata, and method binding. Preserved API identifiers, C types, code literals, refs, and markup.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 28,109/29,722 translated (94.5%), 1,613 empty, 0 fuzzy. Failing checks remain at 1,833.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API/type identifiers and technical compounds.
