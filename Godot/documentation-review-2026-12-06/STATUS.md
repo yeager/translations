@@ -2007,3 +2007,9 @@
 - Downloaded the full current Swedish Godot Documentation catalog and reviewed the next 24 empty strings on XR room-scale tracking and player-body movement. Preserved all class references and code identifiers in order; followed Godot TM for `inside-out-spårning` and added `rumsskala`, `spårningsutrymme`, and `inside-out-spårning` to the project glossary.
 - Uploaded the full PO with the Weblate API and verified the exact 24-entry delta on complete readback. Documentation: 27,269/29,722 translated (91.7%), 2,453 empty, 0 fuzzy.
 - Godot TM, project/FOSS terminology, l10n-lint, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, and no-triple-letter checks reviewed. Automated checks passed; Hunspell flags were reviewed as XR terms, code, and compounds.
+
+## Batch 312
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty XR room-scale units on body/origin synchronization, controller rotation and movement, collisions, and restricted areas. Preserved plain-text/code distinctions, exact inline code, class references, and Godot terminology.
+- Full-catalog API upload and readback verified all 24 changes exactly. Documentation is 27,293/29,722 translated (91.8%), 2,429 empty, 0 fuzzy.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed; added `demo repository` → `demoförråd` to the project glossary.
