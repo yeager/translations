@@ -99,3 +99,9 @@ The full export after upload confirms all 100 suggestions exactly. Crowdin QA fo
 Reviewed and submitted 100 further strings from a fresh full project export. This batch covers board-column configuration, link warnings, rich-text images, connection-required task details, and file attachments. Location metadata warnings were translated to make clear that image/video location information may remain visible to everyone who can view the task. The Swedish Crowdin TM had no exact source matches; relevant terms were checked against the FOSS term bank.
 
 The full export after upload confirms all 100 proposals exactly. Crowdin QA found no issues and no translations were approved. The batch passes `l10n-lint` with 0 errors and 0 warnings; `svlang skrivregler` and `svlang svengelska` report no findings. Hunspell's candidates are ICU plural categories only. Updated progress and the full export are preserved with this batch.
+
+## Round 12: mobile app batch 10, 2026-12-07
+
+Reviewed and submitted 100 further strings from a full local export. This batch covers attachment downloads, safe handling of web/XML/SVG files, Android sharing, sync errors, comments and reactions, deep links, and project creation/editing. Crowdin's spelling checker flagged `SVG-format` and `PROJ-12`; both are intentional technical tokens in a file-safety warning and the source's project-identifier example. Earlier flagged compounds were replaced with plain Swedish; no translation was approved.
+
+The full export confirms all 100 proposals exactly. The batch passes `l10n-lint` with 0 errors and 0 warnings; `svlang skrivregler` and `svlang svengelska` report no findings. The two Crowdin QA entries and Hunspell candidates are documented in the batch artifacts. Updated project progress and the full export are preserved.
