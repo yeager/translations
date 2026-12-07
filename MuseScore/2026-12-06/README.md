@@ -519,3 +519,5 @@ A source-led label pass restored the abbreviation period in eleven tab-staff typ
 The four ocarina families now use Hunspell-recognized Swedish compounds: **sopranokarina**, **altokarina**, **tenorokarina** and **basokarina**, with regular definite and plural forms. The accepted terms were removed from the instrument and combined spelling-candidate inventories. See `ocarina-family-hunspell-review-qa-20261207.json`.
 
 Etiketten **Alt. brevis** har blivit **Alternativ brevis** i nothuvudsgruppen. Den svenska handboken belägger *brevis* som notvärde; förkortningen har skrivits ut för att göra etiketten svensk och tydlig. Termen finns i MuseScore-ordlistan och hunspell-sv godkänner nu *brevis* i båda ordböckerna. l10n-lint: 0 fel och 32 befintliga varningar; Qt kompilerade 7 425 färdiga översättningar. Se `alt-brevis-label-review-qa-20261207.json`.
+
+En särskild kontroll av notnamnen bekräftade att `sv` använder modern svensk notering: **B** och **B♭** ska därför stå kvar. H/B-bytet hör till den separata valbara stilen *Tyska notnamn*. Ingen katalogsträng ändrades. Se `note-name-convention-review-qa-20261207.json`.
