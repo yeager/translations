@@ -1996,3 +1996,14 @@
 
 - Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on TiltFive, Godot XR Tools installation, hands, and locomotion. Preserved Godot capitalization, API names, inline code, links, and RST identifiers; translated GitHub **Assets** as **Tillgångar**.
 - Uploaded the full PO through the Weblate API and read it back in full. All 24 reviewed entries match exactly. Corrected RST emphasis around **inte** in the TiltFive introduction; Weblate now reports no failing check for that unit. Overall: 27,221/29,722 translated (91.5
+## Batch 310
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on XR locomotion setup: `PlayerBody`, floor/collision setup, direct and snap turning, teleportation, and advanced movement. Preserved Godot node identifiers, scene paths, RST references/directives, product names, and UI capitalization. Reused the Godot editor TM label `Instansiera barn-scen…`.
+- Uploaded the full PO with the Weblate API and verified an exact 24-entry delta on complete readback. Documentation: 27,245/29,722 translated (91.6%), 2,477 empty, 0 fuzzy.
+- Godot TM, project/FOSS terminology, l10n-lint, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, and the no-triple-letter check reviewed. Automated checks passed; Hunspell flags were reviewed as XR terms, node names, and code/path labels.
+
+## Batch 311
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed the next 24 empty strings on XR room-scale tracking and player-body movement. Preserved all class references and code identifiers in order; followed Godot TM for `inside-out-spårning` and added `rumsskala`, `spårningsutrymme`, and `inside-out-spårning` to the project glossary.
+- Uploaded the full PO with the Weblate API and verified the exact 24-entry delta on complete readback. Documentation: 27,269/29,722 translated (91.7%), 2,453 empty, 0 fuzzy.
+- Godot TM, project/FOSS terminology, l10n-lint, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, and no-triple-letter checks reviewed. Automated checks passed; Hunspell flags were reviewed as XR terms, code, and compounds.
