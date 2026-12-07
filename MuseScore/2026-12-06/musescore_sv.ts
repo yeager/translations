@@ -36067,7 +36067,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="114" />
             <source>Uncompressed MuseScore folder (experimental)</source>
-            <translation>Okomprimerad MuseScore-mapp (experimentell)</translation>
+            <translation>Okomprimerad MuseScore-mapp (med experimentellt stöd)</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="491" />
@@ -36234,7 +36234,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1929" />
             <source>MNX files (experimental)</source>
-            <translation>MNX-filer (experimentellt)</translation>
+            <translation>MNX-filer (med experimentellt stöd)</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1930" />
@@ -36249,17 +36249,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1932" />
             <source>BB files (experimental)</source>
-            <translation>BB-filer (experimentellt)</translation>
+            <translation>BB-filer (med experimentellt stöd)</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1933" />
             <source>Overture / Score Writer files (experimental)</source>
-            <translation>Overture / Score Writer-filer (experimentellt)</translation>
+            <translation>Overture / Score Writer-filer (med experimentellt stöd)</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1934" />
             <source>Bagpipe Music Writer files (experimental)</source>
-            <translation>Bagpipe Music Writer-filer (experimentellt)</translation>
+            <translation>Bagpipe Music Writer-filer (med experimentellt stöd)</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1935" />
@@ -36269,7 +36269,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1936" />
             <source>Power Tab Editor files (experimental)</source>
-            <translation>Power Tab Editor-filer (experimentellt)</translation>
+            <translation>Power Tab Editor-filer (med experimentellt stöd)</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1937" />
@@ -36279,12 +36279,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1938" />
             <source>TablEdit files (experimental)</source>
-            <translation>TablEdit-filer (experimentellt)</translation>
+            <translation>TablEdit-filer (med experimentellt stöd)</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1939" />
             <source>Uncompressed MuseScore folders (experimental)</source>
-            <translation>Okomprimerade MuseScore-mappar (experimentellt)</translation>
+            <translation>Okomprimerade MuseScore-mappar (med experimentellt stöd)</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectactionscontroller.cpp" line="1940" />
@@ -37683,7 +37683,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/exportdialogmodel.cpp" line="125" />
             <source>MNX files (experimental)</source>
-            <translation>MNX-filer (experimentellt)</translation>
+            <translation>MNX-filer (med experimentellt stöd)</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/exportdialogmodel.cpp" line="128" />
