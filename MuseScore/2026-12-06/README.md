@@ -389,7 +389,7 @@ En kontroll av sarrusofonfamiljens oktavbeskrivningar rättade fem felstavade fo
 En kontroll av instrumentfamiljen *Hichikiris* hittade en felstavning och engelsk pluralform i den svenska kategorietiketten. Den använder nu **Hichiriki**, den svenska föredragna termen i MIMO:s instrumenttesaurus. Se `hichiriki-family-label-review-qa.json`.
 
 
-`musescore-reviewed.tmx` innehåller 1 908 ändrade meddelanden (1 986 översättningsenheter) mot Transifex-snapshoten. Den bevarar katalog, Qt-kontext och kommentar. 78 meddelanden med pluralformer har separata TMX-poster för singular och plural; 12 oförändrade motparter ingår för att bevara kompletta pluralpar. Oförändrade meddelanden och `sv_SE` ingår inte. TMX-förslag ska alltid kontrolleras i den nya källkontexten. Se `musescore-reviewed-tmx-qa.json`.
+`musescore-reviewed.tmx` innehåller 1 909 ändrade meddelanden (1 987 översättningsenheter) mot Transifex-snapshoten. Den bevarar katalog, Qt-kontext och kommentar. 78 meddelanden med pluralformer har separata TMX-poster för singular och plural; 12 oförändrade motparter ingår för att bevara kompletta pluralpar. Oförändrade meddelanden och `sv_SE` ingår inte. TMX-förslag ska alltid kontrolleras i den nya källkontexten. Se `musescore-reviewed-tmx-qa.json`.
 
 
 En kontroll av relativa tonhöjdsbeskrivningar för chalumeaufamiljen rättade fem engelska registerhänvisningar till katalogens svenska namn: **altchalumeaun**, **tenorchalumeaun** och **sopranchalumeaun**. NE anger *chalumeau* som en-ord och belägger formen *chalumeaun*. Se `chalumeau-register-compounds-review-qa.json`.
