@@ -9,7 +9,7 @@
 - Validering: `msgfmt --check --check-format --statistics` och `msgcmp --use-fuzzy` passerar. Oberoende kontroll: 0 saknade, tomma eller fuzzy poster; 0 avvikelser i DocBook-taggar, platshållare, entiteter, `linkend`-attribut, radbrytningar eller bildreferenser. `l10n-lint`: 0 fel; två varningar gäller källförkortningen `Strength exp.`. Den svenska fullformen `Styrkeexponent` ska inte ha punkt. 59 informationsnotiser gäller att citerad markup flyttas naturligt i svensk ordföljd.
 - Stavningskontroll: Hunspell med svensk `sv_SE`-ordlista kördes. 36 unika okända token granskades manuellt; inga olösta stavfel återstår. Se `hunspell-accepted-2026-11-28.md` och `hunspell-unknown-2026-11-28.txt`.
 - Last-Translator: Daniel Nylander <gnome@danielnylander.se>.
-- Inskickning blockerad: API:t erbjuder endast `WriteAComment`; `UploadTranslation` och `ReserveForTranslation` saknas. Aktivitetssidan visar: “You need to be authenticated and member of the Swedish team.” Ingen PO-fil har skickats in.
+- Inskickning blockerad av aktiv reservering av Anders Jonsson. API:t erbjuder endast `WriteAComment`; ett uttryckligt uppladdningsförsök 2026-11-28 16:56 UTC avvisades med HTTP 403: “This action is not available for the moment.” Ingen fil skickades in eller ändrade serverstatusen.
 
 ## Arkivfiler
 

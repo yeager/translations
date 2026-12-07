@@ -14,4 +14,4 @@ Alla 68 aktiva poster radgranskades mot senaste POT. IRC-termer och Creative Com
 
 Hunspell kördes med `hunspell -d sv_SE`. Okända ord i `hunspell-unknown.txt` är personnamn, Polari och NickServ, IRC-/nätverksnamn, kanalnamn, Creative Commons-licensterm och ett tekniskt serverexempel. De är avsiktligt oförändrade.
 
-Ingen ändring har skickats till GNOME.
+Inskickad 2026-11-28 kl. 19:18 UTC med ”Granskad och klar”; API, aktivitet och sammanslagna aktiva poster bekräftar 68/0/0.

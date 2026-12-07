@@ -1,14 +1,13 @@
 # Hunspell-undantag för GNOME Maps
 
-`hunspell -d sv_SE -l` kontrollerade samtliga översatta singular- och pluralformer.
-Följande markerade ord är avsiktliga och har kontrollerats i sammanhang:
+`hunspell -d sv_SE -l` kördes på alla måltexter som ändrats i denna uppdatering. Okända ord har lästs i sina strängsammanhang:
 
-- **Produktnamn, tjänster och organisationer:** GNOME, OpenStreetMap, GraphHopper, Transitous, Planetiler, Red Hat, Inc.
-- **Protokoll, format och interna värden:** URI, Geo URI, Maps URI, `maps:`, OSM, XML, PNG, Plus Code, `metric`, `imperial`, `dark`, `1s`/`2s`/`3s`.
-- **Fackord och svenska sammansättningar:** geokodningssökningen, kartruteleverantör, kartdataleverantör, OpenMapTiles-profil, OSM-element, rullstolstillgänglighet, monorail.
-- **Tids- och måttenhetssymboler:** fm, em, h, min, s, mi. `mi` är symbolen för engelska miles och behålls som enhet, inte svensk mil.
-- **Etablerad boendekategori:** Bed & Breakfast.
-- **Egennamn:** Cao đai, Bahá’í, Shinto, Sikhism, Pastafarianism, Voodoo, Yazidism.
-- **Korrekt acceleratorplacering:** `S_pårvagnar`, `Fär_jor`, `Å_ngra`; understrecket markerar en ASCII-bokstav, inte Å/Ä/Ö. Hunspell delar därför upp orden vid acceleratorn.
+- **Produktnamn och organisationer:** GNOME, OpenStreetMap, Google Maps, Red Hat, Inc.
+- **Protokoll, URI-scheman och tekniska format:** URI/URI:n, Geo URI, Maps URI, `maps:`, XML, PNG, OSM, Plus Code.
+- **Inställningsvärden som är identifierare i programmet:** `metric`, `imperial`, `dark`, `light`, `system`.
+- **Transport och svenska sammansättningar:** `enskensbana` (svensk term; se NE-länk i modulrapporten), OpenStreetMap-data, OpenStreetMap-databasen.
+- **Enhetssymboler/förkortningar:** `tim`, `min`, `s`, `mi`. `mi` är symbolen för miles och ska inte förväxlas med svensk mil.
+- **Etablerad kategori och nätverksnamn:** Bed & Breakfast, Wi-Fi.
+- **Korrekt acceleratorplacering:** underscore markerar en ASCII-bokstav i GNOME-menyer; inga nordiska bokstäver används som acceleratorer.
 
-Inga okända ord bedömdes vara stavfel efter manuell kontroll.
+Ord som förekommer i kodidentifierare, brandnamn och oförändrade inställningsvärden räknas inte som stavfel. Inga faktiska stavfel hittades.

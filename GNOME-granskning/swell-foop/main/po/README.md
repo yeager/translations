@@ -1,7 +1,7 @@
 # Swell Foop — main/po (sv)
 
 - Aktivitet: <https://l10n.gnome.org/vertimus/swell-foop/main/po/sv/>
-- Käll-POT: `swell-foop.main.pot`, hämtad 2026-11-24
+- Käll-POT: `swell-foop.main.pot`, senaste kontroll 2026-11-28 (76 aktiva poster)
 - Utgångsstatistik: 76 översatta, 0 oöversatta, 0 fuzzy
 - Slutstatistik: 76 översatta, 0 oöversatta, 0 fuzzy
 - Ändrade befintliga strängar: 3

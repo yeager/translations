@@ -1,7 +1,7 @@
 # krb5-auth-dialog — main/help (sv)
 
 - Damned Lies-aktivitet: https://l10n.gnome.org/vertimus/krb5-auth-dialog/main/help/sv/
-- Senaste POT: `krb5-auth-dialog.main.help.pot`, skapad 2026-11-10 17:16 UTC
+- Senaste POT: hämtad på nytt 2026-11-28; SHA-256 `9df1b16d82348dbfeb6620e7443c5a29d0d487ca6d22fff201d0ce2d3410649f`
 - Status före granskning enligt Damned Lies: 61 översatta, 0 fuzzy, 0 oöversatta
 - Lokal status efter granskning: 61 översatta, 0 fuzzy, 0 oöversatta
 - Nya översättningar: 0
@@ -14,4 +14,4 @@ Alla 61 aktiva poster radgranskades mot senaste POT. Produktnamnet **Kerberos Ne
 
 Hunspell kördes med `hunspell -d sv_SE`. Okända ord i `hunspell-unknown.txt` är produktnamn, Kerberos-/PKINIT-/PKCS-termer, principal- och biljetttermer, utvecklarnamn, filnamn/sökvägar och GFDL-termer. De är dokumenterade facktermer eller egennamn.
 
-Ingen ändring har skickats till GNOME.
+Inskickad 2026-11-28 kl. 18:38 UTC med ”Granskad och klar”; API, aktivitet och sammanslagna aktiva poster bekräftar 61/0/0.
