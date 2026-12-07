@@ -36,6 +36,11 @@ def number(text: str) -> int:
     return int("".join(character for character in text if character.isdigit()) or "0")
 
 
+def number_text(value: int) -> str:
+    """Format thousands with a Swedish-style space separator."""
+    return f"{value:,}".replace(",", " ")
+
+
 def is_supported_branch(branch: str, module: str = "") -> bool:
     """Include only the current development and GNOME 51 branches."""
     branch = branch.strip().casefold()
@@ -123,11 +128,11 @@ def format_timestamp(value: str) -> str:
         return "okänd tid"
 
 
-def load_tm_coverage_summary() -> tuple[int, int, str]:
-    """Read the newest dated GNOME TM coverage report."""
+def load_tm_coverage_summary() -> tuple[int, int, str, str, int, int, int]:
+    """Read the dated full audit and latest archived-review TM verification."""
     coverage_files = sorted(REVIEW_ROOT.glob("GNOME-TM-coverage-????-??-??.json"))
     if not coverage_files:
-        return 0, 0, ""
+        return 0, 0, "", "", 0, 0, 0
     coverage_path = coverage_files[-1]
     try:
         coverage = json.loads(coverage_path.read_text(encoding="utf-8"))
@@ -135,9 +140,13 @@ def load_tm_coverage_summary() -> tuple[int, int, str]:
             int(coverage["approved_catalogs"]),
             int(coverage["in_progress_catalogs"]),
             coverage_path.name,
+            str(coverage.get("catalog_coverage_snapshot_as_of", "unknown")),
+            int(coverage.get("review_archive_complete_catalogs_current", 0)),
+            int(coverage.get("review_archive_expected_unique_reusable_pairs", 0)),
+            int(coverage.get("review_archive_missing_reusable_pairs", -1)),
         )
     except (OSError, ValueError, KeyError, TypeError):
-        return 0, 0, coverage_path.name
+        return 0, 0, coverage_path.name, "unknown", 0, 0, 0
 
 
 def cell(value: object, key: str) -> str:
@@ -220,13 +229,17 @@ def find_review(reviews: dict[tuple[str, str, str, str], dict[str, str]], item: 
     direct = reviews.get(key)
     if direct is not None:
         return direct
+    # Submission links can carry an action fragment (for example ``#1584316``)
+    # while the inventory URL identifies the same catalog without that anchor.
+    def catalog_url(url: str) -> str:
+        return url.split("#", 1)[0].casefold()
     # The inventory may decorate a module's display name (for example,
     # ``nostalgia — Set historic GNOME wallpapers``), while the review index
     # stores the repository module name.  The activity URL identifies the
     # exact catalog and is therefore the authoritative fallback.
     module, branch, kind, url = key
     for (review_module, review_branch, review_kind, review_url), review in reviews.items():
-        if (review_branch, review_kind, review_url.casefold()) == (branch, kind, url.casefold()):
+        if (review_branch, review_kind, catalog_url(review_url)) == (branch, kind, catalog_url(url)):
             return review
     # A handful of historical inventory rows only point to the module landing
     # page rather than an individual Vertimus catalog.  Use the module name in
@@ -241,8 +254,8 @@ def find_review(reviews: dict[tuple[str, str, str, str], dict[str, str]], item: 
     # inventory normalizes its link slug.  Match the catalog identity without
     # making a capitalization-only difference hide a completed review.
     for (review_module, review_branch, review_kind, review_url), review in reviews.items():
-        if (review_module.casefold(), review_branch, review_kind, review_url.casefold()) == (
-            module.casefold(), branch, kind, url.casefold()
+        if (review_module.casefold(), review_branch, review_kind, catalog_url(review_url)) == (
+            module.casefold(), branch, kind, catalog_url(url)
         ):
             return review
     return None
@@ -644,7 +657,7 @@ def markdown_rows(
 
 def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     reviews = load_reviews()
-    tm_complete, tm_in_progress, tm_coverage_file = load_tm_coverage_summary()
+    tm_complete, tm_in_progress, tm_coverage_file, tm_snapshot, reviewed_archive, reusable_pairs, missing_pairs = load_tm_coverage_summary()
     inventory_open = sum(1 for item in catalogs if item["status"] != "Klar")
     apply_verified_statistics(catalogs, reviews)
     submitted, unchanged, queued, blocked, needs_verification, unreviewed = split_catalogs(catalogs, reviews)
@@ -666,7 +679,7 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     lines = [
         "# GNOME – svensk översättningsinventering", "",
         f"Källa: [GNOME Damned Lies, svenska]({BASE}/languages/sv/). Inventering hämtad {format_timestamp(fetched_at)}; rapport uppdaterad {generated}. Endast grenarna `main`, `master` och `gnome-51` ingår.", "",
-        f"Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport]({tm_coverage_file}) — {tm_complete} kompletta kataloger samt granskade rättelser i {tm_in_progress} pågående kataloger.", "",
+        f"Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport]({tm_coverage_file}) — fullinventeringen från {tm_snapshot} omfattar {tm_complete} kompletta och {tm_in_progress} pågående kataloger; den senaste arkivkontrollen verifierade {reviewed_archive} kompletta, granskade kataloger och {number_text(reusable_pairs)} återanvändbara par ({missing_pairs} saknade).", "",
         f"## GNOME:s översättningsstatus", "",
         f"- Kataloger totalt: {len(catalogs)}", f"- Kataloger med öppna poster i den hämtade GNOME-inventeringen: {inventory_open}",
         f"- Kataloger med öppna poster efter verifierade inskickningar: {verified_open}",
@@ -704,7 +717,7 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
 
 def render(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     reviews = load_reviews()
-    tm_complete, tm_in_progress, tm_coverage_file = load_tm_coverage_summary()
+    tm_complete, tm_in_progress, tm_coverage_file, tm_snapshot, reviewed_archive, reusable_pairs, missing_pairs = load_tm_coverage_summary()
     inventory_open = sum(1 for item in catalogs if item["status"] != "Klar")
     apply_verified_statistics(catalogs, reviews)
     submitted, unchanged, queued, blocked, needs_verification, unreviewed = split_catalogs(catalogs, reviews)
@@ -767,7 +780,7 @@ body{{font:15px system-ui,sans-serif;margin:1rem;color:#1f2937;background:#f8faf
 </style></head><body><main>
 <h1>GNOME – svensk översättningsinventering</h1>
 <p class="meta">Källa: <a href="{BASE}/languages/sv/">GNOME Damned Lies, svenska</a>. Inventering hämtad {format_timestamp(fetched_at)}; rapport uppdaterad {generated}. Endast grenarna <code>main</code>, <code>master</code> och <code>gnome-51</code> ingår.</p>
-<p class="meta">Terminologistöd: <a href="TERMINOLOGI.md">Svenska GNOME-termer</a>. GNOME-TM: <a href="{tm_coverage_file}">täckningsrapport</a> — {tm_complete} kompletta kataloger samt granskade rättelser i {tm_in_progress} pågående kataloger.</p>
+<p class="meta">Terminologistöd: <a href="TERMINOLOGI.md">Svenska GNOME-termer</a>. GNOME-TM: <a href="{tm_coverage_file}">täckningsrapport</a> — fullinventeringen från {tm_snapshot} omfattar {tm_complete} kompletta och {tm_in_progress} pågående kataloger; senaste arkivkontrollen verifierade {reviewed_archive} kompletta, granskade kataloger och {number_text(reusable_pairs)} återanvändbara par ({missing_pairs} saknade).</p>
 <h2>GNOME:s översättningsstatus</h2>
 <div class="cards"><div class="card"><b>{total}</b>kataloger totalt</div><div class="card"><b>{len(unreviewed)}</b>lokal radgranskning återstår</div><div class="card"><b>{len(needs_verification)}</b>äldre granskningar behöver POT-verifiering</div><div class="card"><b>{inventory_open}</b>öppna enligt hämtad GNOME-inventering</div><div class="card"><b>{verified_open}</b>öppna efter verifierade inskickningar</div><div class="card"><b>{untranslated:,}</b>oöversatta strängar efter verifierade inskickningar</div><div class="card"><b>{fuzzy:,}</b>fuzzy-strängar efter verifierade inskickningar</div></div>
 <h2>Granskningsstatistik</h2>
