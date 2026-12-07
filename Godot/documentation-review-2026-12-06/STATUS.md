@@ -2031,3 +2031,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on error macros, memory allocation, containers, and core types. Followed project terminology `behållare` and preserved C/C++ macros, code tokens, variant badge, and RST targets.
 - Full Weblate API upload and readback verified all 24 changes exactly. Documentation is 27,365/29,722 translated (92.0%), 2,357 empty, 0 fuzzy.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, pipe-token, and three-letter-repeat checks passed. Hunspell flags were reviewed as API/macro names and C++ identifiers.
+
+## Batch 316
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on core string types, hash maps, arrays, vectors, sets, dictionaries, and spans. Preserved `|...|` type markers, C++ identifiers, code, and RST link targets; applied project term `behållare`.
+- Full Weblate API upload and readback verified all 24 changes exactly. Documentation is 27,389/29,722 translated (92.1%), 2,333 empty, 0 fuzzy.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, pipe-token, and three-letter-repeat checks passed. Hunspell flags were reviewed as API/type names and technical compounds.
