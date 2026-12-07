@@ -2145,3 +2145,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings about C++ modules, use cases, and creating/registering a module. Preserved code paths, filenames, refs, and build-system terms.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,821/29,722 translated (93.6%), 1,901 empty, 0 fuzzy. Failing checks remain at 1,830.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as filenames, build-system terms, and technical compounds.
+
+## Batch 335
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings about module configuration, compilation, export templates, and external custom modules. Preserved source paths, flags, code literals, and refs.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,845/29,722 translated (93.6%), 1,877 empty, 0 fuzzy. Failing checks remain at 1,830.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as filenames, code paths, and build-system terms.
