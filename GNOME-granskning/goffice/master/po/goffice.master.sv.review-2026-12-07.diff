@@ -1,0 +1,737 @@
+--- original
++++ reviewed
+@@ -26,7 +26,7 @@
+ "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/goffice/issues\n"
+ "POT-Creation-Date: 2026-12-07 02:41+0000\n"
+ "PO-Revision-Date: 2026-11-03 22:12+0100\n"
+-"Last-Translator: Anders Jonsson <anders.jonsson@norsjovallen.se>\n"
++"Last-Translator: Daniel Nylander <gnome@danielnylander.se>\n"
+ "Language-Team: Swedish <tp-sv@listor.tp-sv.se>\n"
+ "Language: sv\n"
+ "MIME-Version: 1.0\n"
+@@ -125,8 +125,8 @@
+ msgid ""
+ "You can turn this safety feature off by editing appropriate plugin.xml file."
+ msgstr ""
+-"Du kan stänga av denna säkerhetsdetalj genom att redigera lämplig plugin.xml-"
+-"fil."
++"Du kan stänga av denna säkerhetsdetalj genom att redigera lämplig "
++"plugin.xml-fil."
+
+ #: ../goffice/app/go-cmd-context.c:154
+ #, c-format
+@@ -284,16 +284,16 @@
+ #: ../goffice/app/go-plugin.c:1028
+ #, c-format
+ msgid "Error while activating plugin service #%d."
+-msgstr "Fel vid aktivering av instickstjänst #%d."
++msgstr "Fel vid aktivering av insticksmodulens tjänst #%d."
+
+ #: ../goffice/app/go-plugin.c:1084
+ #, c-format
+ msgid "Error while deactivating plugin service #%d."
+-msgstr "Fel vid inaktivering av instickstjänst #%d."
++msgstr "Fel vid inaktivering av insticksmodulens tjänst #%d."
+
+ #: ../goffice/app/go-plugin.c:1151 ../goffice/app/go-plugin.c:1172
+ msgid "Cannot load plugin loader."
+-msgstr "Kan inte läsa in insticksinläsare."
++msgstr "Kan inte läsa in inläsaren för insticksmoduler."
+
+ #: ../goffice/app/go-plugin.c:1179
+ #, c-format
+@@ -336,8 +336,7 @@
+ "%s.\n"
+ "You should restart this program now."
+ msgstr ""
+-"Följande insticksmoduler finns inte längre på hårddisken men är fortfarande "
+-"aktiva:\n"
++"Följande insticksmoduler finns inte längre på hårddisken men är fortfarande aktiva:\n"
+ "%s.\n"
+ "Du borde starta om programmet nu."
+
+@@ -716,7 +715,9 @@
+ msgid "The rotation around the ellipse center"
+ msgstr "Rotationen kring ellipsens centrum"
+
+-#. Note to translators: the following is a format string for a pair of coordinates.  If your locale uses decimal comma then you should probably translate the comma here to a semi-colon.
++#. Note to translators: the following is a format string for a pair of
++#. coordinates.  If your locale uses decimal comma then you should probably
++#. translate the comma here to a semi-colon.
+ #: ../goffice/canvas/goc-graph.c:391 ../goffice/canvas/goc-graph.c:523
+ #, c-format
+ msgid "(%s,%s)"
+@@ -767,16 +768,15 @@
+ msgstr "Bildens topposition"
+
+ #: ../goffice/canvas/goc-image.c:354 ../goffice/canvas/goc-pixbuf.c:284
+-#, fuzzy
+ #| msgid "The image width or -1 to use the image width"
+ msgid "The image width, -1 to use the image width, 0 for nothing"
+-msgstr "Bildbredden eller -1 för att använda bildbredden"
++msgstr ""
++"Bildens bredd, -1 använder bildens ursprungliga bredd, 0 döljer bilden"
+
+ #: ../goffice/canvas/goc-image.c:360 ../goffice/canvas/goc-pixbuf.c:290
+-#, fuzzy
+ #| msgid "The image height or -1 to use the image height"
+ msgid "The image height, -1 to use the image height, 0 for nothing"
+-msgstr "Bildhöjden eller -1 för att använda bildhöjden"
++msgstr "Bildens höjd, -1 använder bildens ursprungliga höjd, 0 döljer bilden"
+
+ #: ../goffice/canvas/goc-image.c:366 ../goffice/canvas/goc-rectangle.c:371
+ msgid "The rotation around top left position"
+@@ -792,7 +792,8 @@
+
+ #: ../goffice/canvas/goc-image.c:376
+ msgid "The cropped area at the image bottom as a fraction of the image height"
+-msgstr "Det beskurna området vid bildens nederdel som en bråkdel av bildhöjden"
++msgstr ""
++"Det beskurna området vid bildens nederdel som en bråkdel av bildhöjden"
+
+ #: ../goffice/canvas/goc-image.c:380
+ msgid "Cropped left"
+@@ -932,9 +933,9 @@
+
+ #: ../goffice/canvas/goc-polygon.c:401
+ msgid ""
+-"If set, the polygon will be split as several polygons according to the given "
+-"sizes. Each size must be at least 3. Values following an invalid value will "
+-"be discarded. Setting the \"point\" property will reset the sizes."
++"If set, the polygon will be split as several polygons according to the given"
++" sizes. Each size must be at least 3. Values following an invalid value will"
++" be discarded. Setting the \"point\" property will reset the sizes."
+ msgstr ""
+ "Om angett kommer polygonen att delas upp som flera polygoner efter de givna "
+ "storlekarna. Varje storlek måste vara minst 3. Värden efter ett ogiltigt "
+@@ -1291,8 +1292,8 @@
+
+ #: ../goffice/graph/gog-axis.c:3539
+ msgid ""
+-"Position of the plot area at which the axis effective area starts, expressed "
+-"as a percentage of the available position. Defaults to 0.0"
++"Position of the plot area at which the axis effective area starts, expressed"
++" as a percentage of the available position. Defaults to 0.0"
+ msgstr ""
+ "Positionen på ritytan där axelns effektiva area börjar, uttryckt som en "
+ "procentandel av den tillgängliga positionen. Standard är 0.0"
+@@ -1338,8 +1339,8 @@
+ "If an axis is used as reference, gives the ratio of the ticks distance, and "
+ "if the metrix is absolute, the ticks distance. Defaults to 1.0"
+ msgstr ""
+-"Om en axel används som referens, ges förhållandet för skalstrecksavstånd och "
+-"om mätvärdet är absolut, skalstrecksavståndet. Standard är 1.0"
++"Om en axel används som referens, ges förhållandet för skalstrecksavstånd och"
++" om mätvärdet är absolut, skalstrecksavståndet. Standard är 1.0"
+
+ #: ../goffice/graph/gog-axis.c:3570
+ msgid "Metrics Unit"
+@@ -1624,7 +1625,8 @@
+ msgid "Number of rows in graph grid"
+ msgstr "Antal rader i grafrutnät"
+
+-#. Note for translators: first string represent the new child object and second string is the parent object
++#. Note for translators: first string represent the new child object and
++#. second string is the parent object
+ #: ../goffice/graph/gog-child-button.c:492
+ #, c-format
+ msgid "%s to %s"
+@@ -1854,11 +1856,11 @@
+
+ #: ../goffice/graph/gog-label.c:344
+ msgid ""
+-"Interpret the text as an HTML like markup as described at http://"
+-"developer.gnome.org/pango/stable/PangoMarkupFormat.html"
++"Interpret the text as an HTML like markup as described at "
++"http://developer.gnome.org/pango/stable/PangoMarkupFormat.html"
+ msgstr ""
+-"Tolka texten som en HTML-lik markup, beskrivet på http://developer.gnome.org/"
+-"pango/stable/PangoMarkupFormat.html"
++"Tolka texten som en HTML-lik markup, beskrivet på "
++"http://developer.gnome.org/pango/stable/PangoMarkupFormat.html"
+
+ #: ../goffice/graph/gog-label.c:469
+ msgid "Text justification"
+@@ -2405,7 +2407,8 @@
+
+ #. Note to translators: a space might be needed before '%%' in some languages
+ #. FIXME: should the number of digits be customizable?
+-#. Note to translators: a space might be needed before '%%' in someo_is_finie languages
++#. Note to translators: a space might be needed before '%%' in someo_is_finie
++#. languages
+ #. FIXME: should the number of digits be customizable?
+ #: ../goffice/graph/gog-series-labels.c:854
+ #: ../goffice/graph/gog-series-labels.c:1349
+@@ -2510,7 +2513,8 @@
+ msgid "New theme"
+ msgstr "Nytt tema"
+
+-#: ../goffice/graph/gog-trend-line.c:90 ../plugins/plot_barcol/gog-barcol.c:165
++#: ../goffice/graph/gog-trend-line.c:90
++#: ../plugins/plot_barcol/gog-barcol.c:165
+ #: ../plugins/plot_barcol/gog-dropbar.c:101
+ #: ../plugins/plot_barcol/gog-line.c:612
+ #: ../plugins/plot_barcol/gog-minmax.c:195
+@@ -3207,8 +3211,8 @@
+
+ #: ../goffice/gtk/goffice-gtk.c:1212
+ msgid ""
+-"The given file extension does not match the chosen file type. Do you want to "
+-"use this name anyway?"
++"The given file extension does not match the chosen file type. Do you want to"
++" use this name anyway?"
+ msgstr ""
+ "Den givna ändelsen passar inte den valda filtypen. Vill du använda detta "
+ "namn i alla fall?"
+@@ -3246,12 +3250,10 @@
+ msgid "Faces"
+ msgstr "Typsnitt"
+
+-#.
+ #. * List of observed face names.  Translators: these represent
+ #. * attributes of a font face, i.e., how bold the letters are
+ #. * and whether it is an italic or regular face.  The four
+ #. * first here are the important ones.
+-#.
+ #: ../goffice/gtk/go-font-sel.c:394
+ msgctxt "FontFace"
+ msgid "Regular"
+@@ -4028,14 +4030,12 @@
+ msgid "Caribbean"
+ msgstr "Karibien"
+
+-#.
+ #. * The format here is "Country/Language (locale)" or just
+ #. * "Country (locale)" when there is only one choice or one
+ #. * very dominant language.
+ #. *
+ #. * Note: lots of people get very emotional over this.  Please
+ #. * err on the safe side, if any.
+-#.
+ #: ../goffice/gtk/go-locale-sel.c:108
+ msgid "United States/English (C)"
+ msgstr "Förenta Staterna/Engelska (C)"
+@@ -5059,27 +5059,27 @@
+ #: ../goffice/gtk/go-pattern-selector.c:68
+ #, no-c-format
+ msgid "75% background"
+-msgstr "75% bakgrund"
++msgstr "75 % bakgrund"
+
+ #: ../goffice/gtk/go-pattern-selector.c:70
+ #, no-c-format
+ msgid "50% background"
+-msgstr "50% bakgrund"
++msgstr "50 % bakgrund"
+
+ #: ../goffice/gtk/go-pattern-selector.c:72
+ #, no-c-format
+ msgid "25% background"
+-msgstr "25% bakgrund"
++msgstr "25 % bakgrund"
+
+ #: ../goffice/gtk/go-pattern-selector.c:74
+ #, no-c-format
+ msgid "12.5% background"
+-msgstr "12.5% bakgrund"
++msgstr "12,5 % bakgrund"
+
+ #: ../goffice/gtk/go-pattern-selector.c:76
+ #, no-c-format
+ msgid "6.25% background"
+-msgstr "6.25% bakgrund"
++msgstr "6,25 % bakgrund"
+
+ #: ../goffice/gtk/go-pattern-selector.c:77
+ msgid "Horizontal stripes"
+@@ -5188,7 +5188,6 @@
+ #. The first column has three letter acronyms
+ #. * for each currency.  They MUST start with '[$'
+ #. * The second column has the long names of the currencies.
+-#.
+ #. 2010/08/12 Updated to match iso 4217
+ #: ../goffice/utils/formats.c:389
+ msgid "United Arab Emirates, Dirhams"
+@@ -6212,27 +6211,27 @@
+ #: ../goffice/utils/go-pattern.c:88
+ #, no-c-format
+ msgid "75% Grey"
+-msgstr "75% grå"
++msgstr "75 % grå"
+
+ #: ../goffice/utils/go-pattern.c:95
+ #, no-c-format
+ msgid "50% Grey"
+-msgstr "50% grå"
++msgstr "50 % grå"
+
+ #: ../goffice/utils/go-pattern.c:102
+ #, no-c-format
+ msgid "25% Grey"
+-msgstr "25% grå"
++msgstr "25 % grå"
+
+ #: ../goffice/utils/go-pattern.c:109
+ #, no-c-format
+ msgid "12.5% Grey"
+-msgstr "12,5% grå"
++msgstr "12,5 % grå"
+
+ #: ../goffice/utils/go-pattern.c:116
+ #, no-c-format
+ msgid "6.25% Grey"
+-msgstr "6,25% grå"
++msgstr "6,25 % grå"
+
+ #: ../goffice/utils/go-pattern.c:122
+ msgid "Horizontal Stripe"
+@@ -6342,7 +6341,8 @@
+ msgid "Invalid pattern."
+ msgstr "Ogiltigt mönster."
+
+-# https://www.gnu.org/software/gnulib/manual/html_node/Collating-Elements-vs_002e-Characters.html
++# https://www.gnu.org/software/gnulib/manual/html_node/Collating-Elements-
++# vs_002e-Characters.html
+ #: ../goffice/utils/regutf8.c:82
+ msgid "Invalid collating element."
+ msgstr "Ogiltigt sorteringselement."
+@@ -6542,7 +6542,8 @@
+ msgid "Lines"
+ msgstr "Linjer"
+
+-#: ../plugins/plot_barcol/gog-1.5d.c:701 ../plugins/plot_radar/gog-radar.c:1357
++#: ../plugins/plot_barcol/gog-1.5d.c:701
++#: ../plugins/plot_radar/gog-radar.c:1357
+ #: ../plugins/plot_radar/gog-radar.c:1483 ../plugins/plot_xy/gog-xy.c:2181
+ #: ../plugins/plot_xy/gog-xy.c:2187
+ msgid "GogErrorBar *"
+@@ -6637,14 +6638,14 @@
+ #. xgettext : the base for how to name bar/col plot objects
+ #. * eg The 2nd line plot in a chart will be called
+ #. * 	PlotLine2
+-#.
+ #: ../plugins/plot_barcol/gog-line.c:430
+ msgid "PlotLine"
+ msgstr "Diagramlinje"
+
+ #: ../plugins/plot_barcol/gog-line.c:517
+ #: ../plugins/plot_barcol/gog-minmax.c:233
+-#: ../plugins/plot_radar/gog-radar.c:232 ../plugins/plot_xy/gog-xy-minmax.c:305
++#: ../plugins/plot_radar/gog-radar.c:232
++#: ../plugins/plot_xy/gog-xy-minmax.c:305
+ msgid "Default markers"
+ msgstr "Standardmarkörer"
+
+@@ -6658,7 +6659,6 @@
+ #. xgettext : the base for how to name bar/col plot objects
+ #. * eg The 2nd line plot in a chart will be called
+ #. * 	PlotArea2
+-#.
+ #: ../plugins/plot_barcol/gog-line.c:627
+ msgid "PlotArea"
+ msgstr "Diagramarea"
+@@ -6813,33 +6813,33 @@
+ #. No 3d yet
+ #. <Type _name="3D Adjacent Bars" row="2" col="1"
+ #. engine="GogBarColPlot" family="Bar"
+-#. _description="Adjacent horizontal 3D bars grouped by major and minor categories."
++#. _description="Adjacent horizontal 3D bars grouped by major and minor
++#. categories."
+ #. sample_image_file="res:go:plot_barcol/chart_bar_2_1.png">
+ #. <property name="horizontal">True</property>
+ #. <property name="type">normal</property>
+ #. <property name="in_3d"/>
+ #. </Type>
+-#.
+ #. <Type _name="3D Stacked Bars" row="2" col="2"
+ #. engine="GogBarColPlot" family="Bar"
+-#. _description="Minor categories stacked in horizontal 3D bars, grouped by major category."
++#. _description="Minor categories stacked in horizontal 3D bars, grouped by
++#. major category."
+ #. sample_image_file="res:go:plot_barcol/chart_bar_2_2.png">
+ #. <property name="horizontal">True</property>
+ #. <property name="type">stacked</property>
+ #. <property name="overlap_percentage">100</property>
+ #. <property name="in_3d"/>
+ #. </Type>
+-#.
+ #. <Type _name="3D Percentage Bars" row="2" col="3"
+ #. engine="GogBarColPlot" family="Bar"
+-#. _description="Minor categories stacked as percentages of the minor total, in 3D horizontal bars, grouped by major category."
++#. _description="Minor categories stacked as percentages of the minor total,
++#. in 3D horizontal bars, grouped by major category."
+ #. sample_image_file="res:go:plot_barcol/chart_bar_2_3.png">
+ #. <property name="horizontal">True</property>
+ #. <property name="type">as_percentage</property>
+ #. <property name="overlap_percentage">100</property>
+ #. <property name="in_3d"/>
+ #. </Type>
+-#.
+ #: ../plugins/plot_barcol/plot-types.xml.in.h:61
+ msgid "Adjacent Columns"
+ msgstr "Närliggande kolumner"
+@@ -6847,33 +6847,33 @@
+ #. No 3d yet
+ #. <Type _name="3D Adjacent Bars" row="2" col="1"
+ #. engine="GogBarColPlot" family="Bar"
+-#. _description="Adjacent horizontal 3D bars grouped by major and minor categories."
++#. _description="Adjacent horizontal 3D bars grouped by major and minor
++#. categories."
+ #. sample_image_file="res:go:plot_barcol/chart_bar_2_1.png">
+ #. <property name="horizontal">True</property>
+ #. <property name="type">normal</property>
+ #. <property name="in_3d"/>
+ #. </Type>
+-#.
+ #. <Type _name="3D Stacked Bars" row="2" col="2"
+ #. engine="GogBarColPlot" family="Bar"
+-#. _description="Minor categories stacked in horizontal 3D bars, grouped by major category."
++#. _description="Minor categories stacked in horizontal 3D bars, grouped by
++#. major category."
+ #. sample_image_file="res:go:plot_barcol/chart_bar_2_2.png">
+ #. <property name="horizontal">True</property>
+ #. <property name="type">stacked</property>
+ #. <property name="overlap_percentage">100</property>
+ #. <property name="in_3d"/>
+ #. </Type>
+-#.
+ #. <Type _name="3D Percentage Bars" row="2" col="3"
+ #. engine="GogBarColPlot" family="Bar"
+-#. _description="Minor categories stacked as percentages of the minor total, in 3D horizontal bars, grouped by major category."
++#. _description="Minor categories stacked as percentages of the minor total,
++#. in 3D horizontal bars, grouped by major category."
+ #. sample_image_file="res:go:plot_barcol/chart_bar_2_3.png">
+ #. <property name="horizontal">True</property>
+ #. <property name="type">as_percentage</property>
+ #. <property name="overlap_percentage">100</property>
+ #. <property name="in_3d"/>
+ #. </Type>
+-#.
+ #: ../plugins/plot_barcol/plot-types.xml.in.h:92
+ msgid "Adjacent vertical columns grouped by major and minor categories."
+ msgstr "Närliggande vertikala kolumner grupperade i huvud- och delkategorier."
+@@ -6883,7 +6883,8 @@
+ msgstr "Staplade kolumner"
+
+ #: ../plugins/plot_barcol/plot-types.xml.in.h:94
+-msgid "Minor categories stacked in vertical columns grouped by major category."
++msgid ""
++"Minor categories stacked in vertical columns grouped by major category."
+ msgstr ""
+ "Delkategorier staplade i vertikala kolumner, grupperade efter huvudkategori."
+
+@@ -6908,14 +6909,16 @@
+ msgstr "Vertikala rullgardinsstaplar."
+
+ #. Drop bars are bars goint from an initial position
+-#. to a final position; the fill color is inverted when final position is lower
++#. to a final position; the fill color is inverted when final position is
++#. lower
+ #. than the initial position; they may be used in stock plots.
+ #: ../plugins/plot_barcol/plot-types.xml.in.h:102
+ msgid "Horizontal Drop Bars"
+ msgstr "Horisontella rullgardinsstaplar"
+
+ #. Drop bars are bars goint from an initial position
+-#. to a final position; the fill color is inverted when final position is lower
++#. to a final position; the fill color is inverted when final position is
++#. lower
+ #. than the initial position; they may be used in stock plots.
+ #: ../plugins/plot_barcol/plot-types.xml.in.h:106
+ msgid "Horizontal drop bars."
+@@ -7033,8 +7036,8 @@
+
+ #: ../plugins/plot_distrib/gog-histogram.c:453
+ msgid ""
+-"Label for the second Y category. If not set or empty, \"Second values\" will "
+-"be used."
++"Label for the second Y category. If not set or empty, \"Second values\" will"
++" be used."
+ msgstr ""
+ "Etikett för den andra Y-kategorin. Om inte angivet eller tomt, kommer "
+ "”Andravärden” att användas."
+@@ -7339,7 +7342,6 @@
+ #. xgettext : the base for how to name bar/col plot objects
+ #. * eg The 2nd line plot in a chart will be called
+ #. * 	PlotRadarArea2
+-#.
+ #: ../plugins/plot_radar/gog-radar.c:438
+ msgid "PlotRadarArea"
+ msgstr "Radarareadiagram"
+@@ -7436,19 +7438,16 @@
+ msgstr "Polärdiagram med färgade markörer."
+
+ #. xgettext : the base for how to name contour plot objects
+-#.
+ #: ../plugins/plot_surface/gog-contour.c:136
+ msgid "PlotContour"
+ msgstr "Konturdiagram"
+
+ #. xgettext : the base for how to name matrix objects
+-#.
+ #: ../plugins/plot_surface/gog-matrix.c:70
+ msgid "PlotMatrix"
+ msgstr "Matrisdiagram"
+
+ #. xgettext : the base for how to name surface plot objects
+-#.
+ #: ../plugins/plot_surface/gog-surface.c:68
+ msgid "PlotSurface"
+ msgstr "Ytdiagram"
+@@ -7479,19 +7478,16 @@
+ msgstr "Y"
+
+ #. xgettext : the base for how to name contour plot objects with (x,y,z) data
+-#.
+ #: ../plugins/plot_surface/gog-xyz-surface.c:514
+ msgid "PlotXYZContour"
+ msgstr "KonturdiagramXYZ"
+
+ #. xgettext : the base for how to name matrix plot objects with (x,y,z) data
+-#.
+ #: ../plugins/plot_surface/gog-xyz-surface.c:522
+ msgid "PlotXYZMatrix"
+ msgstr "MatrisdiagramXYZ"
+
+ #. xgettext : the base for how to name surface plot objects with (x,y,z) data
+-#.
+ #: ../plugins/plot_surface/gog-xyz-surface.c:530
+ msgid "PlotXYZSurface"
+ msgstr "YtdiagramXYZ"
+@@ -7545,16 +7541,13 @@
+ msgstr "Visa data som densitet istället för rå data"
+
+ #. xgettext : the base for how to name contour plot objects with (x,y) data
+-#.
+ #. xgettext : the base for how to name matrix plot objects with (x,y) data
+-#.
+ #: ../plugins/plot_surface/gog-xyz-surface.c:938
+ #: ../plugins/plot_surface/gog-xyz-surface.c:994
+ msgid "PlotXYMatrix"
+ msgstr "MatrisdiagramXY"
+
+ #. xgettext : the base for how to name surface plots objects with (x,y) data
+-#.
+ #: ../plugins/plot_surface/gog-xyz-surface.c:1050
+ msgid "PlotXYSurface"
+ msgstr "YtdiagramXY"
+@@ -7801,7 +7794,8 @@
+
+ #: ../plugins/plot_xy/plot-types.xml.in.h:14
+ msgid "Interpolate between multi-dimensional points with Bezier splines."
+-msgstr "Interpolera mellan multidimensionella punkter med Bezier-splinekurvor."
++msgstr ""
++"Interpolera mellan multidimensionella punkter med Bezier-splinekurvor."
+
+ #: ../plugins/plot_xy/plot-types.xml.in.h:15
+ msgid "XY Steps Start"
+@@ -7850,14 +7844,16 @@
+ "Multidimensionella punkter, med databeroende färgmarkörer i varje punkt."
+
+ #. Drop bars are bars going from an initial position
+-#. to a final position; the fill color is inverted when final position is lower
++#. to a final position; the fill color is inverted when final position is
++#. lower
+ #. than the initial position; they may be used in stock plots.
+ #: ../plugins/plot_xy/plot-types.xml.in.h:29
+ msgid "Scattered Vertical Drop Bars"
+ msgstr "Spridda vertikala staplar"
+
+ #. Drop bars are bars going from an initial position
+-#. to a final position; the fill color is inverted when final position is lower
++#. to a final position; the fill color is inverted when final position is
++#. lower
+ #. than the initial position; they may be used in stock plots.
+ #: ../plugins/plot_xy/plot-types.xml.in.h:33
+ msgid "Vertical drop bars with continuous X-axis."
+@@ -7960,7 +7956,8 @@
+ msgid "Polynomial regression"
+ msgstr "Polynomisk regression"
+
+-# hittar inget bra svensk ord, eftersom en power regression är en typ av icke linjär
++# hittar inget bra svensk ord, eftersom en power regression är en typ av icke
++# linjär
+ # tar vi det tills vidare.
+ #. xgettext : the base for how to name scatter plot objects
+ #. * eg The 2nd plot in a chart will be called
+@@ -8010,11 +8007,11 @@
+ #. * 	Log fit2
+ #: ../plugins/reg_logfit/gog-logfit.c:147
+ msgid "Log fit"
+-msgstr "Log fit"
++msgstr "Logaritmisk passning"
+
+ #: ../plugins/reg_logfit/reg-types.xml.in.h:1
+ msgid "Log Fit (y=a+b*ln(sign*(x-c)))"
+-msgstr "Log Fit (y=a+b*ln(sign*(x-c)))"
++msgstr "Logaritmisk passning (y=a+b*ln(sign*(x-c)))"
+
+ #: ../plugins/reg_logfit/reg-types.xml.in.h:2
+ msgid "Logarithmic fitting curve"
+@@ -8028,12 +8025,10 @@
+ #: ../plugins/smoothing/gog-exp-smooth.c:72
+ msgid ""
+ "Default period is 10 * (xmax - xmin)/(nvalues - 1)\n"
+-"If no value or a negative (or null) value is provided, the default will be "
+-"used"
++"If no value or a negative (or null) value is provided, the default will be used"
+ msgstr ""
+ "Standardperioden är 10 * (xmax - xmin)/(nvalues - 1)\n"
+-"Om inget värde (eller ett negativt värde eller null) ges kommer "
+-"standardvärdet att användas"
++"Om inget värde (eller ett negativt värde eller null) ges kommer standardvärdet att användas"
+
+ #. xgettext : the base for how to name exponentially smoothed curves objects
+ #. * eg The 2nd one for a series will be called
+@@ -8084,7 +8079,7 @@
+
+ #, c-format
+ #~ msgid "Loading plugin '%s' that contains the object '%s'"
+-#~ msgstr "Läser in insticket ”%s” som innehåller objektet %s”"
++#~ msgstr "Läser in insticksmodulen ”%s” som innehåller objektet ”%s”"
+
+ #~ msgid "Euler angles"
+ #~ msgstr "Euler-vinklar"
+@@ -8323,25 +8318,20 @@
+ #~ msgid ""
+ #~ "None: the line will be displayed for the whole visible range.\n"
+ #~ "Absolute: the line will be displayed between the given limits.\n"
+-#~ "Relative: the line will be displayed between the data range expanded "
+-#~ "according to the values given below."
++#~ "Relative: the line will be displayed between the data range expanded according to the values given below."
+ #~ msgstr ""
+ #~ "None: linjen kommer att visas för hela det synliga intervallet.\n"
+ #~ "Absolute: linjen kommer att visas mellan de givna gränserna.\n"
+-#~ "Relative: linjen kommer att visas mellan dataintervallet utökat efter "
+-#~ "värdena givna nedan."
++#~ "Relative: linjen kommer att visas mellan dataintervallet utökat efter värdena givna nedan."
+
+ #~ msgid ""
+ #~ "None: the line will be displayed for the whole visible range.\n"
+ #~ "Absolute: the line will be displayed between the given limits.\n"
+-#~ "Relative: the line will be displayed between the data range expanded "
+-#~ "according to the values given below, with positive values enlarging the "
+-#~ "range."
++#~ "Relative: the line will be displayed between the data range expanded according to the values given below, with positive values enlarging the range."
+ #~ msgstr ""
+ #~ "None: linjen kommer att visas för hela det synliga intervallet.\n"
+ #~ "Absolute: linjen kommer att visas mellan de givna gränserna.\n"
+-#~ "Relative: linjen kommer att visas mellan dataintervallet utökat efter "
+-#~ "värdena givna nedan med positiva värden förstorandes intervallet."
++#~ "Relative: linjen kommer att visas mellan dataintervallet utökat efter värdena givna nedan med positiva värden förstorandes intervallet."
+
+ #~ msgid "Low limit:"
+ #~ msgstr "Nedre gräns:"
+@@ -8449,8 +8439,8 @@
+ #~ "Select whether the font should be modified for use as subscript or "
+ #~ "superscript"
+ #~ msgstr ""
+-#~ "Välj huruvida typsnittet ska ändras för användning som ett indexläge "
+-#~ "eller exponentläge"
++#~ "Välj huruvida typsnittet ska ändras för användning som ett indexläge eller "
++#~ "exponentläge"
+
+ #~ msgid "Script:"
+ #~ msgstr "Skript:"
+@@ -8522,11 +8512,11 @@
+ #~ msgstr "Visa _separat heltalsdel"
+
+ #~ msgid ""
+-#~ "Split fractions with absolute value larger than 1 into an integer part "
+-#~ "and a fractional part (e.g. 4 5/6)"
++#~ "Split fractions with absolute value larger than 1 into an integer part and a"
++#~ " fractional part (e.g. 4 5/6)"
+ #~ msgstr ""
+-#~ "Dela bråkdelar med absoluta heltalsvärden större än 1 till en heltalsdel "
+-#~ "och en bråkdel (d.v.s. 4 5/6)"
++#~ "Dela bråkdelar med absoluta heltalsvärden större än 1 till en heltalsdel och"
++#~ " en bråkdel (d.v.s. 4 5/6)"
+
+ #~ msgid "Minimum number of integer digits:"
+ #~ msgstr "Minsta antal heltalssiffror:"
+@@ -8808,7 +8798,7 @@
+ #~ msgstr "Göm data utanför färgaxelgränserna"
+
+ #~ msgid "Charting : Polar/Radar"
+-#~ msgstr "Diagram : Polär/Radar"
++#~ msgstr "Diagram: Polär/Radar"
+
+ #~ msgid "Polar and Radar plots"
+ #~ msgstr "Polär och radardiagram"
+@@ -8847,7 +8837,7 @@
+ #~ msgstr "Antal:"
+
+ #~ msgid "<b>_Rows:</b>"
+-#~ msgstr "<b>_Rader</b>"
++#~ msgstr "<b>_Rader:</b>"
+
+ #~ msgid "<b>Missing values as:</b>"
+ #~ msgstr "<b>Saknade värden som:</b>"
+@@ -8974,7 +8964,7 @@
+ #~ msgstr "Linjära regressionskurvstyper"
+
+ #~ msgid "Regression curve : logfit"
+-#~ msgstr "Regressionskurva : logfit"
++#~ msgstr "Regressionskurva: logfit"
+
+ #~ msgid "Logarithmic fitting curves"
+ #~ msgstr "Logaritmisk passningskurva"
+@@ -9133,12 +9123,12 @@
+ #~ "The default amount each slice is separated from the center measured as a "
+ #~ "percentage of the radius of the pie"
+ #~ msgstr ""
+-#~ "Standardavståndet som varje segment är flyttat från centrum mätt i "
+-#~ "procent av diagrammets radie"
++#~ "Standardavståndet som varje segment är flyttat från centrum mätt i procent "
++#~ "av diagrammets radie"
+
+ #~ msgid ""
+-#~ "The amount this slice is separated from the center measured as a "
+-#~ "percentage of the radius of the pie"
++#~ "The amount this slice is separated from the center measured as a percentage "
++#~ "of the radius of the pie"
+ #~ msgstr ""
+ #~ "Avståndet som detta segment är flyttat från centrum mätt i procent av "
+ #~ "diagrammets radie"
+@@ -9364,15 +9354,15 @@
+ #~ "Närliggande vertikala 3D-stolpar grupperade i huvud- och delkategorier."
+
+ #~ msgid ""
+-#~ "Minor categories stacked as percentages of the minor total, in 3D "
+-#~ "horizontal bars, grouped by major category."
++#~ "Minor categories stacked as percentages of the minor total, in 3D horizontal"
++#~ " bars, grouped by major category."
+ #~ msgstr ""
+-#~ "Delkategorier staplade som procent av delsumman, i horisontella 3D-"
+-#~ "stolpar, grupperade efter huvudkategori."
++#~ "Delkategorier staplade som procent av delsumman, i horisontella 3D-stolpar, "
++#~ "grupperade efter huvudkategori."
+
+ #~ msgid ""
+-#~ "Minor categories stacked as percentages of the minor total, in 3D "
+-#~ "vertical bars, grouped by major category."
++#~ "Minor categories stacked as percentages of the minor total, in 3D vertical "
++#~ "bars, grouped by major category."
+ #~ msgstr ""
+ #~ "Delkategorier staplade som procent av delsumman, i vertikala 3D-stolpar, "
+ #~ "grupperade efter huvudkategori."
+@@ -9384,8 +9374,7 @@
+ #~ "huvudkategori."
+
+ #~ msgid ""
+-#~ "Minor categories stacked in vertical 3D columns, grouped by major "
+-#~ "category."
++#~ "Minor categories stacked in vertical 3D columns, grouped by major category."
+ #~ msgstr ""
+ #~ "Delkategorier staplade i vertikala 3D-kolumner, grupperade efter "
+ #~ "huvudkategori."
+@@ -9397,8 +9386,7 @@
+ #~ msgstr "3D uppdelad cirkel"
+
+ #~ msgid ""
+-#~ "Major totals as percentages with each wedge subdivided into secondary "
+-#~ "pies."
++#~ "Major totals as percentages with each wedge subdivided into secondary pies."
+ #~ msgstr ""
+ #~ "Huvudresultat som procentsatser med varje tårtbit uppdelad i underordnade "
+ #~ "cirklar."
