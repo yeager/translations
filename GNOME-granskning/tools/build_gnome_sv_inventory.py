@@ -425,7 +425,26 @@ def review_is_complete(
 
 
 def display_status(item: dict[str, object], review: dict[str, str] | None) -> str:
-    """Show GNOME's current source-of-truth status, separate from local review."""
+    """Show GNOME status, honoring a verified complete uploaded merge.
+
+    Damned Lies' component API can lag behind a successful upload. If the
+    current review was verified against today's POT and the activity page's
+    merged PO matches it completely, show that effective uploaded status and
+    let the review note disclose any stale API counters.
+    """
+    if review and review.get("status") == "Klar och inskickad":
+        merged = review.get("verified_merged_stats")
+        if (
+            review.get("verified_current_pot") is True
+            and review.get("verified_activity_merge") is True
+            and review.get("verified_merged_matches_reviewed") is True
+            and isinstance(merged, dict)
+            and int(merged.get("fuzzy", -1)) == 0
+            and int(merged.get("untranslated", -1)) == 0
+            and sum(int(merged.get(key, 0)) for key in ("translated", "fuzzy", "untranslated"))
+                == int(item.get("total", -1))
+        ):
+            return "Klar"
     return str(item["status"])
 
 

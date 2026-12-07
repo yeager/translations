@@ -1,6 +1,6 @@
 # Damned Lies-inskickningar 2026-12-07
 
-Verifierade uppladdningar: **6 kataloger**, **1 888 ändrade PO-poster**. Varje uppladdning kommenterades `Granskad och klar`; aktivitetssidan och den sammanfogade PO-filen bekräftar fullständiga, fuzzy-fria kataloger.
+Verifierade uppladdningar: **7 kataloger**, **1 938 ändrade PO-poster**. Varje uppladdning kommenterades `Granskad och klar`; aktivitetssidan och den sammanfogade PO-filen bekräftar fullständiga, fuzzy-fria kataloger.
 
 | Modul | Gren | Katalog | Ändrade poster | Resultat | DL-åtgärd |
 |---|---|---|---:|---|---:|
@@ -10,9 +10,10 @@ Verifierade uppladdningar: **6 kataloger**, **1 888 ändrade PO-poster**. Varje 
 | GLib | main | po | 545 | 1 292/0/0 | [1584301](https://l10n.gnome.org/vertimus/glib/main/po/sv/#1584301) |
 | GNOME Terminal | master | po | 225 | 506/0/0 | [1584303](https://l10n.gnome.org/vertimus/gnome-terminal/master/po/sv/#1584303) |
 | GNOME Maps | main | po | 121 | 566/0/0 | [1584305](https://l10n.gnome.org/vertimus/gnome-maps/main/po/sv/#1584305) |
+| Whisp | main | po | 50 | 238/0/0 | [1584307](https://l10n.gnome.org/vertimus/whisp/main/po/sv/#1584307) |
 
 ## Efterkontroll
 
-Damned Lies API:t visar fortfarande cachad äldre statistik för GNOME Control Center main (2 140/27/5), GLib (1 269/13/10), GNOME Terminal (381/91/34) och GNOME Maps (535/12/19). Aktivitetssidorna och sammanfogade PO-filer visar de angivna fullständiga resultaten. `gnome-51` för GNOME Control Center och genius help visar direkt fullständig statistik.
+Damned Lies API:t visar äldre statistik för GNOME Control Center main (2 140/27/5), GLib (1 269/13/10), GNOME Terminal (381/91/34), GNOME Maps (535/12/19) och Whisp (201/16/21). Aktivitetssidorna och sammanfogade PO-filer visar respektive uppladdade fullständiga resultat; Whisp är 238/0/0.
 
-Efter dessa uppladdningar hittades ingen ytterligare komplett lokal katalog som både hade ändringar och kunde laddas upp. GNOME Control Center main och gnome-51 är redan inskickade (åtgärder 1584297 och 1584299). genius help är också redan inskickad (1584295); ingen av dessa är en väntande kandidat.
+Alla sju kataloger är verifierat inskickade. GNOME Control Center main och gnome-51: 1584297/1584299; Genius help: 1584295; GLib: 1584301; GNOME Terminal: 1584303; GNOME Maps: 1584305; Whisp: 1584307.
