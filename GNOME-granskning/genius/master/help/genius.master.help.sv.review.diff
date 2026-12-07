@@ -16717,7 +16717,7 @@
 
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9505
-@@ -19406,13 +19126,13 @@
+@@ -19406,30 +19126,21 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:9513
  msgid ""
@@ -16728,15 +16728,14 @@
 +" y and z coordinates. The data can also be simply a vector whose length is a"
 +" multiple of 3 and so contains the triples of x, y, z. The data should "
  "contain at least 3 points."
- msgstr ""
+-msgstr ""
 -"Rita en yta från data. Data är en n×3-matris vars rader är x-, y- och z-"
 -"koordinaterna. Data kan också helt enkelt vara en vektor vars längd är en "
-+"Rita en yta från data. Data är en n×3-matris vars rader är x-, y- och "
-+"z-koordinaterna. Data kan också helt enkelt vara en vektor vars längd är en "
- "multipel av 3 och därmed innehåller tripplarna av x, y, z. Data ska "
- "innehålla minst 3 punkter."
+-"multipel av 3 och därmed innehåller tripplarna av x, y, z. Data ska "
+-"innehålla minst 3 punkter."
++msgstr "Rita en yta utifrån data. Data anges som en n×3-matris där varje rad innehåller en x-, y- och z-koordinat. Data kan också anges som en vektor vars längd är delbar med 3 och som därmed innehåller tripplar av x-, y- och z-koordinater. Datamängden ska innehålla minst 3 punkter."
 
-@@ -19420,10 +19140,10 @@
+ #. (itstool) path: listitem/para
  #: C/genius.xml:9520
  msgid ""
  "Optionally we can give the label and also optionally the limits. If limits "
@@ -16744,14 +16743,32 @@
 -"SurfacePlotWindow\"><function>SurfacePlotWindow</function></link> is not "
 -"used, if you want to use it, pass it in explicitly. If label is not given "
 -"then empty label is used."
+-msgstr ""
+-"Valfritt kan vi ange etiketten och valfritt även gränserna. Om gränserna "
+-"inte anges beräknas de från data, <link linkend=\"gel-function-"
+-"SurfacePlotWindow\"><function>SurfacePlotWindow</function></link> används "
+-"inte, om du vill använda det, skicka med det explicit. Om ingen etikett "
+-"anges används en tom etikett."
 +"are not given, they are computed from the data, <link linkend=\"gel-"
 +"function-SurfacePlotWindow\"><function>SurfacePlotWindow</function></link> "
 +"is not used, if you want to use it, pass it in explicitly. If label is not "
 +"given then empty label is used."
- msgstr ""
- "Valfritt kan vi ange etiketten och valfritt även gränserna. Om gränserna "
- "inte anges beräknas de från data, <link linkend=\"gel-function-"
-@@ -19499,22 +19219,22 @@
++msgstr "Du kan också ange en etikett och, om du vill, gränserna. Om du inte anger gränser beräknas de utifrån data; då används inte inställningarna i <link linkend=\"gel-function-SurfacePlotWindow\"><function>SurfacePlotWindow</function></link>. Ange gränserna uttryckligen om du vill använda andra värden. Om du inte anger någon etikett används en tom etikett."
+
+ #. (itstool) path: para/screen
+ #: C/genius.xml:9529
+@@ -19460,9 +19171,7 @@
+ msgid ""
+ "Here's an example of how to plot in polar coordinates, in particular how to "
+ "plot the function <userinput>-r^2 * theta</userinput>: <_:screen-1/>"
+-msgstr ""
+-"Här är ett exempel på hur vi kan rita med polära koordinater, i synnerhet "
+-"hur funktionen <userinput>-r^2 * theta</userinput> ritas: <_:screen-1/>"
++msgstr "Här visas hur man ritar i polära koordinater, särskilt grafen för funktionen <userinput>-r^2 * theta</userinput>: <_:screen-1/>"
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:9548
+@@ -19499,30 +19208,20 @@
  "Plot a surface from regular rectangular data. The data is given in a n by m "
  "matrix where the rows are the x coordinate and the columns are the y "
  "coordinate. The x coordinate is divided into equal n-1 subintervals and y "
@@ -16761,15 +16778,9 @@
 -"interval on the y-axis that we use. If the limits <varname>z1</varname> and "
 -"<varname>z2</varname> are not given they are computed from the data (to be "
 -"the extreme values from the data)."
-+"coordinate is divided into equal m-1 subintervals. The limits "
-+"<varname>x1</varname> and <varname>x2</varname> give the interval on the "
-+"x-axis that we use, and the limits <varname>y1</varname> and "
-+"<varname>y2</varname> give the interval on the y-axis that we use. If the "
-+"limits <varname>z1</varname> and <varname>z2</varname> are not given they "
-+"are computed from the data (to be the extreme values from the data)."
- msgstr ""
- "Rita en yta från vanliga rektangulära data. Data ges i en n×m-matris där "
- "raderna är x-koordinaten och kolumnerna är y-koordinaten. x-koordinaten "
+-msgstr ""
+-"Rita en yta från vanliga rektangulära data. Data ges i en n×m-matris där "
+-"raderna är x-koordinaten och kolumnerna är y-koordinaten. x-koordinaten "
 -"delas in i n-1 lika stora delintervall och y-koordinaten delas in i m-1 lika "
 -"stora delintervall. Gränserna <varname>x1</varname> och <varname>x2</"
 -"varname> ger intervallet på x-axeln som vi använder, och gränserna "
@@ -16777,27 +16788,39 @@
 -"som vi använder. Om gränserna <varname>z1</varname> och <varname>z2</"
 -"varname> inte anges beräknas de från data (till att vara extremvärdena från "
 -"data)."
-+"delas in i n-1 lika stora delintervall och y-koordinaten delas in i m-1 lika"
-+" stora delintervall. Gränserna <varname>x1</varname> och "
-+"<varname>x2</varname> ger intervallet på x-axeln som vi använder, och "
-+"gränserna <varname>y1</varname> och <varname>y2</varname> ger intervallet på"
-+" y-axeln som vi använder. Om gränserna <varname>z1</varname> och "
-+"<varname>z2</varname> inte anges beräknas de från data (till att vara "
-+"extremvärdena från data)."
++"coordinate is divided into equal m-1 subintervals. The limits "
++"<varname>x1</varname> and <varname>x2</varname> give the interval on the "
++"x-axis that we use, and the limits <varname>y1</varname> and "
++"<varname>y2</varname> give the interval on the y-axis that we use. If the "
++"limits <varname>z1</varname> and <varname>z2</varname> are not given they "
++"are computed from the data (to be the extreme values from the data)."
++msgstr "Rita en yta utifrån data i ett regelbundet rektangulärt rutnät. Data anges som en n×m-matris där raderna motsvarar x-koordinater och kolumnerna y-koordinater. x-intervallet delas in i n−1 lika stora delintervall och y-intervallet i m−1 lika stora delintervall. Gränserna <varname>x1</varname> och <varname>x2</varname> anger intervallet på x-axeln; <varname>y1</varname> och <varname>y2</varname> anger intervallet på y-axeln. Om du inte anger gränserna <varname>z1</varname> och <varname>z2</varname> beräknas de från data och motsvarar dess minsta respektive största värde."
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:9568
-@@ -19522,7 +19242,8 @@
+ msgid ""
  "Optionally we can give the label, if label is not given then empty label is "
  "used."
- msgstr ""
+-msgstr ""
 -"Valfritt kan vi ange etiketten, om etikett inte anges används en tom etikett."
-+"Valfritt kan vi ange etiketten, om etikett inte anges används en tom "
-+"etikett."
++msgstr "Du kan också ange en etikett. Om ingen etikett anges används en tom etikett."
 
  #. (itstool) path: para/screen
  #: C/genius.xml:9574
-@@ -19558,47 +19279,50 @@
+@@ -19532,11 +19231,7 @@
+ "<prompt>genius&gt;</prompt> <userinput>SurfacePlotDataGrid(data,[-1,1,-1,1],\"My data\")</userinput>\n"
+ "<prompt>genius&gt;</prompt> <userinput>d:=null; for i=1 to 20 do for j=1 to 10 do d@(i,j) = (0.1*i-1)^2-(0.1*j)^2;</userinput>\n"
+ "<prompt>genius&gt;</prompt> <userinput>SurfacePlotDataGrid(d,[-1,1,0,1],\"half a saddle\")</userinput>\n"
+-msgstr ""
+-"<prompt>genius&gt;</prompt> <userinput>SurfacePlotDataGrid([1,2;3,4],[0,1,0,1])</userinput>\n"
+-"<prompt>genius&gt;</prompt> <userinput>SurfacePlotDataGrid(data,[-1,1,-1,1],\"Mina data\")</userinput>\n"
+-"<prompt>genius&gt;</prompt> <userinput>d:=null; for i=1 to 20 do for j=1 to 10 do d@(i,j) = (0.1*i-1)^2-(0.1*j)^2;</userinput>\n"
+-"<prompt>genius&gt;</prompt> <userinput>SurfacePlotDataGrid(d,[-1,1,0,1],\"halv sadel\")</userinput>\n"
++msgstr "<prompt>genius&gt;</prompt> <userinput>SurfacePlotDataGrid([1,2;3,4],[0,1,0,1])</userinput>\n<prompt>genius&gt;</prompt> <userinput>SurfacePlotDataGrid(data,[-1,1,-1,1],\"Mina data\")</userinput>\n<prompt>genius&gt;</prompt> <userinput>d:=null; for i=1 to 20 do for j=1 to 10 do d@(i,j) = (0.1*i-1)^2-(0.1*j)^2;</userinput>\n<prompt>genius&gt;</prompt> <userinput>SurfacePlotDataGrid(d,[-1,1,0,1],\"halv sadelyta\")</userinput>\n"
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:9585
+@@ -19558,47 +19253,34 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:9589
  msgid ""
@@ -16810,16 +16833,13 @@
 +"<varname>x1</varname>,<varname>y1</varname>,<varname>z1</varname>, "
  "<varname>x2</varname>,<varname>y2</varname>,<varname>z2</varname> can be "
  "replaced by an <varname>n</varname> by 3 matrix for a longer polyline."
- msgstr ""
+-msgstr ""
 -"Rita en linje från <varname>x1</varname>,<varname>y1</varname>,<varname>z1</"
 -"varname> till <varname>x2</varname>,<varname>y2</varname>,<varname>z2</"
 -"varname>. <varname>x1</varname>,<varname>y1</varname>,<varname>z1</varname>, "
-+"Rita en linje från "
-+"<varname>x1</varname>,<varname>y1</varname>,<varname>z1</varname> till "
-+"<varname>x2</varname>,<varname>y2</varname>,<varname>z2</varname>. "
-+"<varname>x1</varname>,<varname>y1</varname>,<varname>z1</varname>, "
- "<varname>x2</varname>,<varname>y2</varname>,<varname>z2</varname> kan "
- "ersättas med en <varname>n</varname>×3-matris för ett längre polygontåg."
+-"<varname>x2</varname>,<varname>y2</varname>,<varname>z2</varname> kan "
+-"ersättas med en <varname>n</varname>×3-matris för ett längre polygontåg."
++msgstr "Rita en linje från <varname>x1</varname>,<varname>y1</varname>,<varname>z1</varname> till <varname>x2</varname>,<varname>y2</varname>,<varname>z2</varname>. Koordinaterna <varname>x1</varname>,<varname>y1</varname>,<varname>z1</varname>, <varname>x2</varname>,<varname>y2</varname>,<varname>z2</varname> kan ersättas med en <varname>n</varname>×3-matris för en längre polylinje."
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:9596 C/genius.xml:9651
@@ -16834,17 +16854,14 @@
 +"<userinput>\"window\"</userinput>, or <userinput>\"legend\"</userinput>, and"
 +" after it specify the color, the thickness, the window as 6-vector, or the "
  "legend."
- msgstr ""
- "Extra parametrar kan läggas till för att ange linjefärg, tjocklek, "
- "graffönster eller förklaring. Du kan göra detta genom att lägga till en "
+-msgstr ""
+-"Extra parametrar kan läggas till för att ange linjefärg, tjocklek, "
+-"graffönster eller förklaring. Du kan göra detta genom att lägga till en "
 -"argumentsträng <userinput>\"color\"</userinput>, <userinput>\"thickness\"</"
 -"userinput>, <userinput>\"window\"</userinput> eller <userinput>\"legend\"</"
 -"userinput>, och efter detta ange färgen, tjockleken, fönstret som en 6-"
 -"vektor eller förklaringen."
-+"argumentsträng <userinput>\"color\"</userinput>, "
-+"<userinput>\"thickness\"</userinput>, <userinput>\"window\"</userinput> "
-+"eller <userinput>\"legend\"</userinput>, och efter detta ange färgen, "
-+"tjockleken, fönstret som en 6-vektor eller förklaringen."
++msgstr "Ytterligare parametrar kan ange linjefärg, tjocklek, graffönster eller teckenförklaring. Lägg till en argumentsträng: <userinput>\"color\"</userinput>, <userinput>\"thickness\"</userinput>, <userinput>\"window\"</userinput> eller <userinput>\"legend\"</userinput>. Ange sedan färgen, tjockleken, fönstret som en 6-vektor eller teckenförklaringen."
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:9617 C/genius.xml:9671
@@ -16863,15 +16880,11 @@
 +" a string <userinput>\"fit\"</userinput> in which case, the x range will be "
 +"set precisely and the y range will be set with five percent borders around "
 +"the line."
-+msgstr ""
-+"Fönstret ska som vanligt anges som "
-+"<userinput>[x1,x2,y1,y2,z1,z2]</userinput>, eller kan alternativt anges som "
-+"en sträng <userinput>\"fit\"</userinput> i vilket fall x-intervallet kommer "
-+"ställas in precis och y-intervallet med fem procents gränser kring linjen."
++msgstr "Fönstret anges som vanligt med <userinput>[x1,x2,y1,y2,z1,z2]</userinput>, eller med strängen <userinput>\"fit\"</userinput>. Då ställs x-intervallet in exakt, medan y-intervallet får fem procents marginal runt linjen."
 
  #. (itstool) path: para/screen
  #: C/genius.xml:9630
-@@ -19617,10 +19341,8 @@
+@@ -19617,10 +19299,8 @@
 
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9641
@@ -16884,7 +16897,7 @@
 
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:9643
-@@ -19637,16 +19359,17 @@
+@@ -19637,16 +19317,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:9645
  msgid ""
@@ -16911,7 +16924,7 @@
 
  # * TODO: Syntaxfel i första raden
  # 20220905: ser inget problem, fixat?
-@@ -19663,11 +19386,11 @@
+@@ -19663,11 +19344,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9695
  msgid ""
@@ -16927,7 +16940,7 @@
 
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:9697
-@@ -19679,12 +19402,12 @@
+@@ -19679,12 +19360,12 @@
  #: C/genius.xml:9698
  msgid ""
  "Clears the solutions drawn by the <link linkend=\"gel-function-"
@@ -16944,7 +16957,7 @@
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:9703 C/genius.xml:9722
-@@ -19712,18 +19435,18 @@
+@@ -19712,18 +19393,18 @@
  "<varname>dt</varname> for an interval of length <varname>tlen</varname>. "
  "Solutions stay on the graph until a different plot is shown or until you "
  "call <link linkend=\"gel-function-"
@@ -16972,7 +16985,7 @@
 
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9727
-@@ -19746,43 +19469,48 @@
+@@ -19746,43 +19427,48 @@
  #: C/genius.xml:9731
  msgid ""
  "Plot a two dimensional vector field. The function <varname>funcx</varname> "
@@ -17042,7 +17055,7 @@
 
  #. (itstool) path: chapter/title
  #: C/genius.xml:9771
-@@ -19840,11 +19568,11 @@
+@@ -19840,11 +19526,11 @@
  #. (itstool) path: chapter/para
  #: C/genius.xml:9788
  msgid ""
@@ -17059,7 +17072,7 @@
  msgstr ""
  "Detta är en direkt portering av fakultetsfunktionen från manualsidan för "
  "<application>bc</application>. Syntaxen verkar liknande som i "
-@@ -19862,8 +19590,8 @@
+@@ -19862,8 +19548,8 @@
  #: C/genius.xml:9797
  msgid ""
  "By far the easiest way to define a factorial function would be using the "
@@ -17070,7 +17083,7 @@
  msgstr ""
  "Det absolut enklaste sättet att definiera en fakultetsfunktion är att "
  "använda produktloopen enligt följande. Detta är inte bara kortast och "
-@@ -19963,16 +19691,16 @@
+@@ -19963,16 +19649,16 @@
  msgid ""
  "Here is a larger example, this basically redefines the internal <link "
  "linkend=\"gel-function-ref\"><function>ref</function></link> function to "
@@ -17095,7 +17108,7 @@
 
  #. (itstool) path: chapter/title
  #: C/genius.xml:9858
-@@ -19983,16 +19711,17 @@
+@@ -19983,16 +19669,17 @@
  #: C/genius.xml:9860
  msgid ""
  "To configure <application>Genius Mathematics Tool</application>, choose "
@@ -17123,7 +17136,7 @@
 
  #. (itstool) path: note/title
  #: C/genius.xml:9870
-@@ -20005,8 +19734,8 @@
+@@ -20005,8 +19692,8 @@
  "Many of the settings in Genius are simply global variables, and can be "
  "evaluated and assigned to in the same way as normal variables. See <xref "
  "linkend=\"genius-gel-variables\"/> about evaluating and assigning to "
@@ -17134,7 +17147,7 @@
  msgstr ""
  "Många av inställningarna i Genius är helt enkelt globala variabler, och kan "
  "evalueras och tilldelas till på samma sätt som vanliga variabler. Se <xref "
-@@ -20023,11 +19752,11 @@
+@@ -20023,11 +19710,11 @@
  #. (itstool) path: note/para
  #: C/genius.xml:9878
  msgid ""
@@ -17150,7 +17163,7 @@
 
  #. (itstool) path: sect1/title
  #: C/genius.xml:9886
-@@ -20088,8 +19817,8 @@
+@@ -20088,8 +19775,8 @@
  "than a line) (<link linkend=\"gel-function-"
  "FullExpressions\"><function>FullExpressions</function></link>)"
  msgstr ""
@@ -17161,7 +17174,7 @@
  "FullExpressions\"><function>FullExpressions</function></link>)"
 
  #. (itstool) path: varlistentry/term
-@@ -20111,10 +19840,11 @@
+@@ -20111,10 +19798,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9931
  msgid ""
@@ -17176,7 +17189,7 @@
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:9935
-@@ -20130,8 +19860,8 @@
+@@ -20130,8 +19818,8 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9942
  msgid ""
@@ -17187,7 +17200,7 @@
  msgstr ""
  "<guilabel>Klipp endast tal när ett annat tal är större än 10^-x</guilabel>"
 
-@@ -20139,14 +19869,16 @@
+@@ -20139,14 +19827,16 @@
  #: C/genius.xml:9946
  msgid ""
  "When to chop output. This is set by the parameter <link linkend=\"gel-"
@@ -17212,7 +17225,7 @@
 
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9953
-@@ -20160,9 +19892,9 @@
+@@ -20160,9 +19850,9 @@
  "options</guilabel> frame be remembered for next session. Does not apply to "
  "the <guilabel>Error/Info output options</guilabel> frame."
  msgstr ""
@@ -17225,7 +17238,7 @@
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:9959
-@@ -20170,7 +19902,8 @@
+@@ -20170,7 +19860,8 @@
  "If unchecked, either the default or any previously saved settings are used "
  "each time Genius starts up. Note that settings are saved at the end of the "
  "session, so if you wish to change the defaults check this box, restart "
@@ -17235,7 +17248,7 @@
  msgstr ""
  "Om ej ikryssad kommer antingen standardinställningen eller tidigare sparade "
  "inställningar användas varje gång Genius startas. Observera att "
-@@ -20257,20 +19990,21 @@
+@@ -20257,20 +19948,21 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:10029
  msgid ""
@@ -17271,7 +17284,7 @@
 
  #. (itstool) path: sect1/title
  #: C/genius.xml:10041
-@@ -20290,18 +20024,18 @@
+@@ -20290,18 +19982,18 @@
  "changing this only affects newly computed quantities. Old values stored in "
  "variables are obviously still in the old precision and if you want to have "
  "them more precise you will have to recompute them. Exceptions to this are "
@@ -17297,7 +17310,7 @@
 
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:10062
-@@ -20314,8 +20048,8 @@
+@@ -20314,8 +20006,8 @@
  "Should the precision setting be remembered for the next session. If "
  "unchecked, either the default or any previously saved setting is used each "
  "time Genius starts up. Note that settings are saved at the end of the "
@@ -17308,7 +17321,7 @@
  msgstr ""
  "Ska precisionsinställningen kommas ihåg för nästa session. Om ej ikryssad "
  "används antingen standardinställningen eller någon tidigare sparad "
-@@ -20392,9 +20126,9 @@
+@@ -20392,9 +20084,9 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:10129
  msgid ""
@@ -17321,7 +17334,7 @@
  "uses too much memory, such as a recursion without end. This could slow your "
  "computer and make it hard to even interrupt the program."
  msgstr ""
-@@ -20407,19 +20141,19 @@
+@@ -20407,19 +20099,19 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:10137
  msgid ""
@@ -17354,7 +17367,7 @@
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:10145
-@@ -20441,20 +20175,20 @@
+@@ -20441,20 +20133,20 @@
  "<application>Genius Mathematics Tool</application> was written by Jiří "
  "(George) Lebl (<email>jiri.lebl@gmail.com</email>). The history of "
  "<application>Genius Mathematics Tool</application> goes back to late 1997. "
@@ -17383,7 +17396,7 @@
 
  #. (itstool) path: chapter/para
  #: C/genius.xml:10168
-@@ -20480,17 +20214,18 @@
+@@ -20480,17 +20172,18 @@
  "Detta program distribueras under villkoren i GNU General Public License, "
  "publicerad av Free Software Foundation, antingen version 3 eller (om du så "
  "vill) någon senare version. En kopia av denna licens kan hittas på denna "
@@ -17407,7 +17420,7 @@
  msgstr ""
  "Jiří Lebl fick under diverse delar av utvecklingen stöd för arbetet av NSF-"
  "stipendierna DMS 0900885, DMS 1362337, the University of Illinois at Urbana-"
-@@ -20500,17 +20235,17 @@
+@@ -20500,17 +20193,17 @@
 
  #~ msgid ""
  #~ "The unitary minus operates in a different fashion depending on where it "
@@ -17433,7 +17446,7 @@
  #~ "<userinput>(-1)^k</userinput>, men <userinput>-foo(1)^k</userinput> är "
  #~ "verkligen <userinput>-(foo(1)^k)</userinput>. Så var aktsam över hur du "
  #~ "använder det, och om du är osäker, lägg till parenteser."
-@@ -20523,16 +20258,16 @@
+@@ -20523,16 +20216,16 @@
  #~ "NumericalIntegral\"><function>NumericalIntegral</function></link>."
 
  #~ msgid ""
@@ -17457,7 +17470,7 @@
  #~ msgstr ""
  #~ "Integration efter regel inställd i NumericalIntegralFunction av f från a "
  #~ "till b med NumericalIntegralSteps steg. Som standard är det "
-@@ -20605,33 +20340,25 @@
+@@ -20605,33 +20298,25 @@
  #~ msgstr "Hjälp"
 
  #~ msgid ""
@@ -17504,7 +17517,7 @@
  #~ "</screen>"
 
  #~ msgid "Shows the line plotting window."
-@@ -20653,17 +20380,13 @@
+@@ -20653,17 +20338,13 @@
  #~ msgstr "Absolutbelopp för den komplexa cosinusfunktionen."
 
  #~ msgid ""

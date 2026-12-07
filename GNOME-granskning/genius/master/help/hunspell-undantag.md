@@ -221,3 +221,9 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `Kutta-standardmetoden`, `Runge` — Runge–Kutta-metoden är uppkallad efter matematikerna Runge och Kutta.
 - `maximi` — korrekt matematisk form i sammansättningen maximi- och minimivärden.
 - `riktningsfältsdiagram`, `ytgraf`, `ytgrafer` — svenska termer för slope-field plot och surface plot i Genius.
+
+## Batch 95 — 2026-12-07
+
+- `SurfacePlotData`, `SurfacePlotDataGrid` — Genius/GEL-funktionsnamn som behålls exakt.
+- `graffönster` — svensk sammansättning för fönstret där en graf visas.
+- `polylinje` — etablerad svensk term för polyline.
