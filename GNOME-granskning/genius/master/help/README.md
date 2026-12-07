@@ -1,13 +1,13 @@
-# Genius hjälp — master — svenska (granskning pågår)
+# Genius hjälp — master — svenska (granskad och uppladdad)
 
 - GNOME-katalog: [Genius help](https://l10n.gnome.org/vertimus/genius/master/help/sv/)
 - Senaste POT hämtad på nytt 2026-12-07; 2 466 aktiva poster. Senast ändrad 2026-12-01 09:12:54 UTC. SHA-256: `ea3137043d39fea437c05785ea5525e18a56724716583482f0f04d610e3a71ae`.
-- Aktuell svensk PO enligt aktivitetssidan, verifierad 2026-12-06T23:29:29Z: 2 465 översatta · 1 fuzzy · 0 oöversatta. Damned Lies API state är `Translated`; senaste uppladdning är Anders Jonssons åtgärd 1583076 från 2026-12-01, som följde hans reservation en minut senare. Det finns ingen aktiv reservation nu; den äldre reserve-händelsen är historisk.
+- Damned Lies: uppladdningen 1584295 från 2026-12-07 har kommentaren ”Granskad och klar”. Den sammanslagna filen har 2 466 översatta · 0 fuzzy · 0 oöversatta och matchar granskningsfilen. API-statistiken visar fortfarande föregående repository-version (2 465/1/0); ingen aktiv reservation finns.
 - Källgren `master`: commit [`cd4f69c499c3e5714b6d01a23403fbf4df912747`](https://gitlab.gnome.org/GNOME/genius/-/commit/cd4f69c499c3e5714b6d01a23403fbf4df912747). Källfilen `genius.xml` hämtades på nytt; SHA-256 matchar tidigare snapshot.
 
 ## Granskningsläge
 
-Granskade **2 425 av 2 466** katalogposter i följd; **41 återstår**. Batch 97 omfattade posterna 2401–2425: 22 semantiska poster granskades (12 rättades, 10 behölls) och 3 tekniska poster kontrollerades och bevarades. Kumulativt skiljer sig **857 katalogposter** från originalfilen. Granskningen fortsätter lokalt; Damned Lies visar `Translated` och ingen aktiv reservation.
+Granskade **alla 2 466 katalogposter** mot aktuell POT; **0 återstår**. Batch 99 omfattade de sista 16 posterna: 10 översättningar rättades och 6 behölls. Kumulativt skiljer sig **885 katalogposter** från originalfilen. Hela filen validerades och laddades upp till Damned Lies; åtgärd 1584295, kommentar ”Granskad och klar”. Arbetet för denna katalog är färdigt och uppladdat till Damned Lies.
 
 Källanmärkningar: Genius-källtexten för Im visar Re(3+4i) som imaginärdel (Re ger 3); raden om flyttal jämför 4.2 med 4.2; atan2-exemplet saknar en avslutande parentes; Planetmath-länken stavar LucasLhemer; PadicValuation kommenteras vara strikt en valuering endast om p är ett primtal; F_q-gruppens ordning anges felaktigt som q i dokumentationen. Batch 73 fann att hjälpen vänder på `abstol` och `reltol` jämfört med implementationen. Batch 74 fann också att Fourieravsnittets beskrivning av vektorerna a och b inte stämmer med formlerna. Dessa källfel är noterade; tekniska namn, kod och URL:er bevaras exakt.
 
@@ -19,6 +19,18 @@ Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. D
 - [Batchrapport](batch-2026-12-07/report-part-95.json) · [radgranskning](batch-2026-12-07/row-review-part-95.json) · [rättelser](batch-2026-12-07/review-changes-part-95.json) · [TM-uppdatering](batch-2026-12-07/tm-update-part-95.json) · [validering](batch-2026-12-07/format-validation-part-95.json) · [l10n-lint](batch-2026-12-07/l10n-lint-reviewed-part-95.json) · [Hunspell-okända ord](batch-2026-12-07/hunspell-part-95-unknown.txt) · [Gitleaks TMX](batch-2026-12-07/gitleaks-tmx-part-95.json) · [radvis diff](batch-2026-12-07/review-diff-part-95.patch) · [baslinje](batch-2026-12-07/review-baseline-part-95.po)
 
 Batch 95 granskade posterna 2351–2375: nio texter rättades och sex semantiska översättningar behölls; tio tekniska poster bevarades. Rättelserna omfattade koordinater i ytdata, rektangulära rutnät, en sadelyta och teckenförklaring. Totalt 2 375/2 466 poster granskade, 91 återstår och 833 poster skiljer sig från originalet. `msgcmp` passerade; format och platshållare stämmer 25/25; l10n-lint gav 0 fel och 0 nya fynd. Hunspell-SV:s fyra flaggningar dokumenterades. TM uppdaterades med 15 granskade par, 9 ändrade och inga nya; XML-validerad, Gitleaks fann 0 fynd och ändringen pushades direkt till [main](https://github.com/yeager/swedish-tm/commit/2b5d09bf9e5081e16552db2f05b037f5175a2342). Ingen inlämning eftersom 91 poster återstår.
+
+## Batch 99 — katalogen klar och uppladdad
+
+- [Batchrapport](batch-2026-12-07/report-part-99.json) · [radgranskning](batch-2026-12-07/row-review-part-99.json) · [rättelser](batch-2026-12-07/review-changes-part-99.json) · [TM-uppdatering](batch-2026-12-07/tm-update-part-99.json) · [validering](batch-2026-12-07/format-validation-part-99.json) · [l10n-lint](batch-2026-12-07/l10n-lint-reviewed-part-99.json) · [Hunspell-okända ord](batch-2026-12-07/hunspell-part-99-unknown.txt) · [DL-aktivitet efter uppladdning](batch-2026-12-07/activity-status-after-upload-2026-12-07.json) · [DL-sammanslagen PO](batch-2026-12-07/upload-merged-action-1584295.po) · [radvis diff](batch-2026-12-07/review-diff-part-99.patch) · [baslinje](batch-2026-12-07/review-baseline-part-99.po)
+
+Batch 99 granskade de sista 16 posterna, rättade tio befintliga översättningar och behöll sex. Hela katalogen omfattar 2 466/2 466 granskade poster; inga strängar återstår. Samtliga format- och platshållarkontroller passerade, `msgcmp` och `msgfmt --check` passerade, l10n-lint gav 0 fel och 0 nya fynd. Hunspell-SV:s 12 flaggningar dokumenterades. TM uppdaterades med 16 par, 10 ändrade och 1 ny; Gitleaks fann 0 fynd. Damned Lies uppladdning 1584295 med kommentaren ”Granskad och klar” har en sammanslagen PO på 2466/0/0 som matchar granskningsfilen. GET-statistiken visar ännu föregående repository-fil 2465/1/0.
+
+## Batch 98
+
+- [Batchrapport](batch-2026-12-07/report-part-98.json) · [radgranskning](batch-2026-12-07/row-review-part-98.json) · [rättelser](batch-2026-12-07/review-changes-part-98.json) · [TM-uppdatering](batch-2026-12-07/tm-update-part-98.json) · [validering](batch-2026-12-07/format-validation-part-98.json) · [l10n-lint](batch-2026-12-07/l10n-lint-reviewed-part-98.json) · [Hunspell-okända ord](batch-2026-12-07/hunspell-part-98-unknown.txt) · [Gitleaks TMX](batch-2026-12-07/gitleaks-tmx-part-98.json) · [radvis diff](batch-2026-12-07/review-diff-part-98.patch) · [baslinje](batch-2026-12-07/review-baseline-part-98.po)
+
+Batch 98 granskade posterna 2426–2450: 18 befintliga texter rättades och fem semantiska texter behölls; två tekniska funktionsnamn bevarades. Rättelserna omfattade utdataformatering, sparade inställningar, felvisning, heltalsbas, formatbeskrivningar och flyttalsprecision. Totalt 2 450/2 466 poster granskade, 16 återstår och 875 poster skiljer sig från originalet. `msgcmp` passerade; format och platshållare stämmer 25/25; l10n-lint gav 0 fel och 0 nya fynd. Hunspell-SV:s två flaggningar dokumenterades. TM uppdaterades med 23 granskade par, 18 ändrade och 2 nya; XML-validerad, Gitleaks fann 0 fynd och ändringen pushades direkt till [main](https://github.com/yeager/swedish-tm/commit/9f1f267c). Ingen inlämning eftersom 16 poster återstår.
 
 ## Batch 97
 

@@ -241,3 +241,26 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 
 - `IsMatrix`, `IsValueOnly`, `MyOwnREF`, `bailout`, `columns`, `do`, `error`, `function`, `if`, `rows`, `then`, `while` — GEL-funktionsnamn och reserverade ord i kodexemplet; bevaras exakt som källkod.
 - `pivotelementet` — svensk matematisk sammansättning för pivot element.
+
+## Batch 98 — 2026-12-07
+
+- `MathML` — namn på XML-baserat märkspråk för matematiska uttryck.
+- `Troff` — namn på ett system för textsättning och dokumentformatering.
+
+## Batch 99 — 2026-12-07
+
+- `COPYING` — filnamn som behålls exakt.
+- `California`, `Lebl`, `Urbana-Champaign` — person- och ortnamn i författarens biografi och institutionsnamn.
+- `DMS` — NSF:s anslagskod.
+- `Free Software Foundation`, `GNU General Public License` — organisationens och licensens officiella namn.
+- `GNOMEs` — genitivform av produktnamnet GNOME.
+- `at`, `of` — engelska ord som ingår i de officiella namnen på universitet; institutionsnamnen översätts inte.
+
+## Batch 99 — 2026-12-07
+
+- `COPYING` — filnamn som behålls exakt.
+- `California`, `Lebl`, `Urbana-Champaign` — person- och ortnamn i författarens biografi och institutionsnamn.
+- `DMS` — NSF:s anslagskod.
+- `Free Software Foundation`, `GNU General Public License` — organisationens och licensens officiella namn.
+- `GNOMEs` — genitivform av produktnamnet GNOME.
+- `at`, `of` — engelska ord som ingår i de officiella namnen på universitet; institutionsnamnen översätts inte.

@@ -17298,7 +17298,7 @@
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:9935
-@@ -20122,16 +19704,13 @@
+@@ -20122,36 +19704,29 @@
  "How to chop output. But only when other numbers nearby are large. See the "
  "documentation of the parameter <link linkend=\"gel-function-"
  "OutputChopExponent\"><function>OutputChopExponent</function></link>."
@@ -17313,12 +17313,13 @@
  msgid ""
 -"<guilabel>Only chop numbers when another number is greater than 10^-x</"
 -"guilabel>"
+-msgstr ""
+-"<guilabel>Klipp endast tal när ett annat tal är större än 10^-x</guilabel>"
 +"<guilabel>Only chop numbers when another number is greater than "
 +"10^-x</guilabel>"
- msgstr ""
- "<guilabel>Klipp endast tal när ett annat tal är större än 10^-x</guilabel>"
++msgstr "<guilabel>Visa små tal som noll endast när ett annat tal är större än 10^-x</guilabel>"
 
-@@ -20139,14 +19718,16 @@
+ #. (itstool) path: listitem/para
  #: C/genius.xml:9946
  msgid ""
  "When to chop output. This is set by the parameter <link linkend=\"gel-"
@@ -17334,39 +17335,104 @@
 +"OutputChopWhenExponent\"><function>OutputChopWhenExponent</function></link>."
 +" See the documentation of the parameter <link linkend=\"gel-function-"
 +"OutputChopExponent\"><function>OutputChopExponent</function></link>."
-+msgstr ""
-+"När utmatning ska klippas. Detta ställs in av parametern <link "
-+"linkend=\"gel-function-"
-+"OutputChopWhenExponent\"><function>OutputChopWhenExponent</function></link>."
-+" Se dokumentationen för parametern <link linkend=\"gel-function-"
-+"OutputChopExponent\"><function>OutputChopExponent</function></link>."
++msgstr "Styr när små tal i utdata ska visas som noll. Alternativet ställs in med parametern <link linkend=\"gel-function-OutputChopWhenExponent\"><function>OutputChopWhenExponent</function></link>. Läs mer i dokumentationen för parametern <link linkend=\"gel-function-OutputChopExponent\"><function>OutputChopExponent</function></link>."
 
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9953
-@@ -20160,9 +19741,9 @@
+ msgid "<guilabel>Remember output settings across sessions</guilabel>"
+-msgstr "<guilabel>Kom ihåg utdatainställningar mellan sessioner</guilabel>"
++msgstr "<guilabel>Kom ihåg utdatainställningarna mellan sessioner</guilabel>"
+
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:9957
+@@ -20159,10 +19734,7 @@
+ "Should the output settings in the <guilabel>Number/Expression output "
  "options</guilabel> frame be remembered for next session. Does not apply to "
  "the <guilabel>Error/Info output options</guilabel> frame."
- msgstr ""
+-msgstr ""
 -"Ska utdatainställningar i ramen <guilabel>Utdatainställningar för tal/"
 -"uttryck</guilabel> kommas ihåg till nästa session. Gäller inte för ramen "
 -"<guilabel>Utdatainställningar för fel/information</guilabel>."
-+"Ska utdatainställningar i ramen <guilabel>Utdatainställningar för "
-+"tal/uttryck</guilabel> kommas ihåg till nästa session. Gäller inte för ramen"
-+" <guilabel>Utdatainställningar för fel/information</guilabel>."
++msgstr "Ska inställningarna i ramen <guilabel>Utdatainställningar för tal/uttryck</guilabel> sparas till nästa session? Detta gäller inte ramen <guilabel>Utdatainställningar för fel/information</guilabel>."
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:9959
-@@ -20170,7 +19751,8 @@
+@@ -20170,13 +19742,9 @@
  "If unchecked, either the default or any previously saved settings are used "
  "each time Genius starts up. Note that settings are saved at the end of the "
  "session, so if you wish to change the defaults check this box, restart "
 -"<application>Genius Mathematics Tool</application> and then uncheck it again."
+-msgstr ""
+-"Om ej ikryssad kommer antingen standardinställningen eller tidigare sparade "
+-"inställningar användas varje gång Genius startas. Observera att "
+-"inställningar sparas i slutet på sessionen, så om du vill ändra "
+-"standardinställningen kryssa i denna ruta, starta om <application>Genius "
+-"matematikverktyg</application> och kryssa sedan ur den igen."
 +"<application>Genius Mathematics Tool</application> and then uncheck it "
 +"again."
- msgstr ""
- "Om ej ikryssad kommer antingen standardinställningen eller tidigare sparade "
- "inställningar användas varje gång Genius startas. Observera att "
-@@ -20257,20 +19839,21 @@
++msgstr "Om rutan inte är markerad används standardinställningarna eller tidigare sparade inställningar varje gång Genius startar. Inställningarna sparas när sessionen avslutas. Om du vill ändra standardinställningarna markerar du rutan, startar om <application>Genius matematikverktyg</application> och avmarkerar den sedan igen."
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:9970
+@@ -20188,9 +19756,7 @@
+ msgid ""
+ "If set the errors will be displayed in a separate dialog, if unset the "
+ "errors will be printed on the console."
+-msgstr ""
+-"Om inställd kommer fel att visas i en separat dialog, om ej inställd kommer "
+-"felen att skrivas ut i konsolen."
++msgstr "Om alternativet är aktiverat visas felmeddelandena i en separat dialogruta. Annars skrivs de ut i konsolen."
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:9980
+@@ -20202,9 +19768,7 @@
+ msgid ""
+ "If set the information messages will be displayed in a separate dialog, if "
+ "unset the information messages will be printed on the console."
+-msgstr ""
+-"Om inställd kommer informationsmeddelandena att visas i en separat dialog, "
+-"om ej inställd kommer informationsmeddelandena att skrivas ut i konsolen."
++msgstr "Om alternativet är aktiverat visas informationsmeddelandena i en separat dialogruta. Annars skrivs de ut i konsolen."
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:9991
+@@ -20220,13 +19784,7 @@
+ "loop causes many errors, then it is unlikely that you will be able to make "
+ "sense out of more than a few of these, so seeing a long list of errors is "
+ "usually not helpful."
+-msgstr ""
+-"Det maximala antalet fel att returnera vid en evaluering (<link "
+-"linkend=\"gel-function-MaxErrors\"><function>MaxErrors</function></link>). "
+-"Om du ställer in detta till 0 kommer alla fel alltid att returneras. Om en "
+-"slinga orsakar många fel så är det vanligen osannolikt att du kommer att "
+-"kunna tolka mer än några få av dessa, så att se en lång lista av fel är "
+-"vanligen inte till någon större hjälp."
++msgstr "Det maximala antalet fel som returneras vid en beräkning (<link linkend=\"gel-function-MaxErrors\"><function>MaxErrors</function></link>). Om värdet är 0 returneras alltid alla fel. Om en loop orsakar många fel är det vanligtvis svårt att få en överblick över fler än några få. En lång fellista är därför sällan till hjälp."
+
+ #. (itstool) path: sect1/para
+ #: C/genius.xml:10007
+@@ -20234,10 +19792,7 @@
+ "In addition to these preferences, there are some preferences that can only "
+ "be changed by setting them in the workspace console. For others that may "
+ "affect the output see <xref linkend=\"genius-gel-function-parameters\"/>."
+-msgstr ""
+-"Utöver dessa inställningar finns det några inställningar som endast kan "
+-"ändras genom att ställa in dem i arbetsytans konsol. För andra som kan "
+-"påverka utmatningen se <xref linkend=\"genius-gel-function-parameters\"/>."
++msgstr "Utöver dessa inställningar finns det några som bara kan ändras i arbetsytans konsol. För andra inställningar som kan påverka utdata, se <xref linkend=\"genius-gel-function-parameters\"/>."
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:10016
+@@ -20247,7 +19802,7 @@
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:10020
+ msgid "The base that will be used to output integers"
+-msgstr "Basen som kommer användas för utskrift av heltal"
++msgstr "Basen som används när heltal skrivs ut"
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:10025
+@@ -20257,20 +19812,14 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:10029
  msgid ""
@@ -17391,55 +17457,115 @@
 +"the default human readable printing style of <application>Genius Mathematics"
 +" Tool</application>. The other styles are for typesetting in LaTeX, MathML "
 +"(XML), or in Troff."
-+msgstr ""
-+"En sträng, kan vara <literal>\"normal\"</literal>, "
-+"<literal>\"latex\"</literal>, <literal>\"mathml\"</literal> eller "
-+"<literal>\"troff\"</literal> och den kommer påverka hur matriser (och kanske"
-+" andra saker) skrivs ut, användbart då du vill klistra in i dokument. Normal"
-+" stil är den av människor läsbara utskriftsstilen som är standard för "
-+"<application>Genius matematikverktyg</application>. De andra stilarna är för"
-+" textsättning i LaTeX, MathML (XML) eller i Troff."
++msgstr "En sträng som kan vara <literal>\"normal\"</literal>, <literal>\"latex\"</literal>, <literal>\"mathml\"</literal> eller <literal>\"troff\"</literal>. Den styr hur matriser (och eventuellt annat) skrivs ut och är användbar när du vill klistra in resultat i dokument. Standardformatet Normal är läsbart för människor och används i <application>Genius matematikverktyg</application>. De andra formaten används för sättning med LaTeX, MathML (XML) eller Troff."
 
  #. (itstool) path: sect1/title
  #: C/genius.xml:10041
-@@ -20290,18 +19873,18 @@
+@@ -20280,7 +19829,7 @@
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:10044
+ msgid "<guilabel>Floating point precision</guilabel>"
+-msgstr "<guilabel>Flyttalsprecision</guilabel>"
++msgstr "<guilabel>Precision för flyttal</guilabel>"
+
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:10048
+@@ -20290,23 +19839,15 @@
  "changing this only affects newly computed quantities. Old values stored in "
  "variables are obviously still in the old precision and if you want to have "
  "them more precise you will have to recompute them. Exceptions to this are "
 -"the system constants such as <link linkend=\"gel-function-pi\"><function>pi</"
 -"function></link> or <link linkend=\"gel-function-e\"><function>e</function></"
 -"link>."
+-msgstr ""
+-"Flyttalsprecisionen i bitar (<link linkend=\"gel-function-"
+-"FloatPrecision\"><function>FloatPrecision</function></link>). Observera att "
+-"ändra denna endast påverkar nya beräknade kvantiteter. Gamla värden som är "
+-"lagrade i variabler är uppenbarligen fortfarande i den gamla precisionen och "
+-"om du vill ha dem mer exakta måste du räkna ut dem på nytt. Undantag till "
+-"detta är systemkonstanterna som <link linkend=\"gel-function-"
+-"pi\"><function>pi</function></link> eller <link linkend=\"gel-function-"
+-"e\"><function>e</function></link>."
 +"the system constants such as <link linkend=\"gel-function-"
 +"pi\"><function>pi</function></link> or <link linkend=\"gel-"
 +"function-e\"><function>e</function></link>."
- msgstr ""
- "Flyttalsprecisionen i bitar (<link linkend=\"gel-function-"
- "FloatPrecision\"><function>FloatPrecision</function></link>). Observera att "
- "ändra denna endast påverkar nya beräknade kvantiteter. Gamla värden som är "
--"lagrade i variabler är uppenbarligen fortfarande i den gamla precisionen och "
--"om du vill ha dem mer exakta måste du räkna ut dem på nytt. Undantag till "
-+"lagrade i variabler är uppenbarligen fortfarande i den gamla precisionen och"
-+" om du vill ha dem mer exakta måste du räkna ut dem på nytt. Undantag till "
- "detta är systemkonstanterna som <link linkend=\"gel-function-"
--"pi\"><function>pi</function></link> eller <link linkend=\"gel-function-"
--"e\"><function>e</function></link>."
-+"pi\"><function>pi</function></link> eller <link linkend=\"gel-"
-+"function-e\"><function>e</function></link>."
++msgstr "Precisionen för flyttal, angiven i bitar (<link linkend=\"gel-function-FloatPrecision\"><function>FloatPrecision</function></link>). Ändringen påverkar bara storheter som beräknas efteråt. Värden som redan har lagrats i variabler behåller sin tidigare precision. Om du vill ha högre precision måste du beräkna om dem. Systemkonstanter som <link linkend=\"gel-function-pi\"><function>pi</function></link> och <link linkend=\"gel-function-e\"><function>e</function></link> är undantag."
 
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:10062
-@@ -20314,8 +19897,8 @@
+ msgid "<guilabel>Remember precision setting across sessions</guilabel>"
+-msgstr "<guilabel>Kom ihåg precisionsinställning mellan sessioner</guilabel>"
++msgstr "<guilabel>Kom ihåg precisionsinställningen mellan sessioner</guilabel>"
+
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:10066
+@@ -20314,14 +19855,9 @@
  "Should the precision setting be remembered for the next session. If "
  "unchecked, either the default or any previously saved setting is used each "
  "time Genius starts up. Note that settings are saved at the end of the "
 -"session, so if you wish to change the default check this box, restart genius "
 -"and then uncheck it again."
+-msgstr ""
+-"Ska precisionsinställningen kommas ihåg för nästa session. Om ej ikryssad "
+-"används antingen standardinställningen eller någon tidigare sparad "
+-"inställning varje gång Genius startar. Observera att inställningar sparas i "
+-"slutet på varje session, så om du vill ändra standardinställningen kryssa i "
+-"denna ruta, starta om genius och kryssa sedan ur den igen."
 +"session, so if you wish to change the default check this box, restart genius"
 +" and then uncheck it again."
- msgstr ""
- "Ska precisionsinställningen kommas ihåg för nästa session. Om ej ikryssad "
- "används antingen standardinställningen eller någon tidigare sparad "
-@@ -20392,9 +19975,9 @@
++msgstr "Ska precisionsinställningen sparas till nästa session? Om rutan inte är markerad används standardinställningen eller en tidigare sparad inställning varje gång Genius startar. Inställningarna sparas när sessionen avslutas. Om du vill ändra standardinställningen markerar du rutan, startar om Genius och avmarkerar den sedan igen."
+
+ #. (itstool) path: sect1/title
+ #: C/genius.xml:10079
+@@ -20331,17 +19867,17 @@
+ #. (itstool) path: sect1/para
+ #: C/genius.xml:10081
+ msgid "Terminal refers to the console in the work area."
+-msgstr "Terminalen avser konsolen i arbetsytan."
++msgstr "Terminalen är konsolen i arbetsytan."
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:10087
+ msgid "<guilabel>Scrollback lines</guilabel>"
+-msgstr "<guilabel>Antal rader historik</guilabel>"
++msgstr "<guilabel>Antal rader i terminalens rullningshistorik</guilabel>"
+
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:10091
+ msgid "Lines of scrollback in the terminal."
+-msgstr "Rader historik i terminalen."
++msgstr "Antal rader som sparas i terminalens rullningshistorik."
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:10095
+@@ -20351,7 +19887,7 @@
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:10099
+ msgid "The font to use on the terminal."
+-msgstr "Typsnittet att använda i terminalen."
++msgstr "Typsnittet som används i terminalen."
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:10103
+@@ -20374,10 +19910,7 @@
+ "If the cursor in the terminal should blink when the terminal is in focus. "
+ "This can sometimes be annoying and it generates idle traffic if you are "
+ "using Genius remotely."
+-msgstr ""
+-"Om markören i terminalen ska blinka då terminalen är fokuserad. Detta kan "
+-"ibland vara irriterande och det genererar meningslös trafik om du "
+-"fjärranvänder Genius."
++msgstr "Om markören ska blinka när terminalen har fokus. Det kan vara störande och orsaka onödig nätverkstrafik när du använder Genius via en fjärranslutning."
+
+ #. (itstool) path: sect1/title
+ #: C/genius.xml:10122
+@@ -20387,48 +19920,35 @@
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:10125
+ msgid "<guilabel>Maximum number of nodes to allocate</guilabel>"
+-msgstr "<guilabel>Maximalt antal noder att allokera</guilabel>"
++msgstr "<guilabel>Maximalt antal noder som får allokeras</guilabel>"
+
  #. (itstool) path: listitem/para
  #: C/genius.xml:10129
  msgid ""
@@ -17451,8 +17577,14 @@
 +" the problem of running out of memory if you do something by mistake that "
  "uses too much memory, such as a recursion without end. This could slow your "
  "computer and make it hard to even interrupt the program."
- msgstr ""
-@@ -20407,19 +19990,19 @@
+-msgstr ""
+-"Internt stoppas alla data i små noder i minnet. Detta ger en gräns för det "
+-"största antalet noder som kan allokeras för beräkningar. Denna gräns "
+-"förhindrar problemet med att få slut minne om du av misstag gör något som "
+-"använder för mycket minne, som en rekursion utan slut. Detta skulle kunna "
+-"sakta ner din dator och göra det svårt att ens avbryta programmet."
++msgstr "Alla data lagras internt i små noder i minnet. Det sätter en övre gräns för hur många noder som kan allokeras vid beräkningar. Gränsen förhindrar att minnet tar slut om du av misstag startar en minneskrävande beräkning, till exempel en oändlig rekursion. Annars kan datorn bli långsam och programmet svårt att avbryta."
+
  #. (itstool) path: listitem/para
  #: C/genius.xml:10137
  msgid ""
@@ -17475,17 +17607,21 @@
 +"possible to run your computer out of memory. The limit will be applied again"
 +" next time you execute a program or an expression on the Console regardless "
 +"of how you answered the question."
-+msgstr ""
-+"Då gränsen har nåtts frågar <application>Genius "
-+"matematikverktyg</application> om du vill avbryta beräkningen eller om du "
-+"vill fortsätta. Om du fortsätter kommer ingen gräns att tillämpas och det "
-+"kommer vara möjligt att köra tills din dator få slut minne. Gränsen kommer "
-+"att tillämpas igen nästa gång du kör ett program eller uttryck på konsolen "
-+"oavsett hur du besvarade frågan."
++msgstr "När gränsen nås frågar <application>Genius matematikverktyg</application> om du vill avbryta beräkningen eller fortsätta. Om du fortsätter tillämpas ingen gräns, så datorns minne kan ta slut. Gränsen tillämpas igen nästa gång du kör ett program eller uttryck i konsolen, oavsett vilket svar du gav."
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:10145
-@@ -20441,20 +20024,20 @@
+ msgid ""
+ "Setting the limit to zero means there is no limit to the amount of memory "
+ "that genius uses."
+-msgstr ""
+-"Att ställa in gränsen till noll innebär att det inte finns någon gräns för "
+-"mängden minne som genius använder."
++msgstr "Om gränsen sätts till noll kan Genius använda obegränsat med minne."
+
+ #. (itstool) path: chapter/title
+ #: C/genius.xml:10159
+@@ -20441,20 +19961,12 @@
  "<application>Genius Mathematics Tool</application> was written by Jiří "
  "(George) Lebl (<email>jiri.lebl@gmail.com</email>). The history of "
  "<application>Genius Mathematics Tool</application> goes back to late 1997. "
@@ -17496,33 +17632,44 @@
  "<application>Genius Mathematics Tool</application>, please visit the <ulink "
 -"url=\"http://www.jirka.org/genius.html\" type=\"http\">Genius Web page</"
 -"ulink>."
-+"url=\"http://www.jirka.org/genius.html\" type=\"http\">Genius Web "
-+"page</ulink>."
- msgstr ""
- "<application>Genius matematikverktyg</application> skrevs av Jiří (George) "
+-msgstr ""
+-"<application>Genius matematikverktyg</application> skrevs av Jiří (George) "
 -"Lebl (<email>jiri.lebl@gmail.com</email>). Historien för <application>Genius "
 -"matematikverktyg</application> går tillbaka till sent i 1997. Det var det "
-+"Lebl (<email>jiri.lebl@gmail.com</email>). Historien för <application>Genius"
-+" matematikverktyg</application> går tillbaka till sent i 1997. Det var det "
- "första miniräknarprogrammet för GNOME, men sedan växte det bortom att bara "
- "vara en miniräknare för skrivbordet. För att hitta mer information om "
- "<application>Genius matematikverktyg</application>, besök <ulink "
+-"första miniräknarprogrammet för GNOME, men sedan växte det bortom att bara "
+-"vara en miniräknare för skrivbordet. För att hitta mer information om "
+-"<application>Genius matematikverktyg</application>, besök <ulink "
 -"url=\"http://www.jirka.org/genius.html\" type=\"http\">Genius webbsida</"
 -"ulink>."
-+"url=\"http://www.jirka.org/genius.html\" type=\"http\">Genius "
-+"webbsida</ulink>."
++"url=\"http://www.jirka.org/genius.html\" type=\"http\">Genius Web "
++"page</ulink>."
++msgstr "<application>Genius matematikverktyg</application> skrevs av Jiří (George) Lebl (<email>jiri.lebl@gmail.com</email>). Historien om <application>Genius matematikverktyg</application> går tillbaka till slutet av 1997. Det var GNOMEs första miniräknarprogram, men utvecklades sedan till mer än en skrivbordsminiräknare. Mer information om <application>Genius matematikverktyg</application> finns på <ulink url=\"http://www.jirka.org/genius.html\" type=\"http\">Genius webbplats</ulink>."
 
  #. (itstool) path: chapter/para
  #: C/genius.xml:10168
-@@ -20480,17 +20063,18 @@
- "Detta program distribueras under villkoren i GNU General Public License, "
- "publicerad av Free Software Foundation, antingen version 3 eller (om du så "
- "vill) någon senare version. En kopia av denna licens kan hittas på denna "
+@@ -20462,10 +19974,7 @@
+ "To report a bug or make a suggestion regarding this application or this "
+ "manual, send email to me (the author) or post to the mailing list (see the "
+ "web page)."
+-msgstr ""
+-"För att rapportera ett fel eller lämna ett förslag för detta program eller "
+-"denna handbok, skicka ett e-postmeddelande till mig (upphovsmannen) eller "
+-"skicka ett meddelande till sändlistan (se webbsidan)."
++msgstr "Om du vill rapportera ett fel eller lämna ett förslag om programmet eller handboken kan du skicka ett e-postmeddelande till mig (författaren) eller skriva till sändlistan (se webbplatsen)."
+
+ #. (itstool) path: chapter/para
+ #: C/genius.xml:10174
+@@ -20476,41 +19985,31 @@
+ "can be found at this <ulink url=\"http://www.gnu.org/copyleft/gpl.html\" "
+ "type=\"http\">link</ulink>, or in the file COPYING included with the source "
+ "code of this program."
+-msgstr ""
+-"Detta program distribueras under villkoren i GNU General Public License, "
+-"publicerad av Free Software Foundation, antingen version 3 eller (om du så "
+-"vill) någon senare version. En kopia av denna licens kan hittas på denna "
 -"<ulink url=\"http://www.gnu.org/copyleft/gpl.html\" type=\"http\">länk</"
 -"ulink> eller i filen COPYING inkluderad med källkoden i detta program."
-+"<ulink url=\"http://www.gnu.org/copyleft/gpl.html\" "
-+"type=\"http\">länk</ulink> eller i filen COPYING inkluderad med källkoden i "
-+"detta program."
++msgstr "Detta program distribueras enligt villkoren i GNU General Public License, som publicerats av Free Software Foundation, antingen version 3 av licensen eller (om du föredrar det) en senare version. En kopia av licensen finns på <ulink url=\"http://www.gnu.org/copyleft/gpl.html\" type=\"http\">den här länken</ulink> eller i filen COPYING som följer med programmets källkod."
 
  #. (itstool) path: chapter/para
  #: C/genius.xml:10181
@@ -17532,13 +17679,16 @@
 -"Illinois at Urbana-Champaign, the University of California at San Diego, the "
 -"University of Wisconsin-Madison, and Oklahoma State University. The software "
 -"has been used for both teaching and research."
+-msgstr ""
+-"Jiří Lebl fick under diverse delar av utvecklingen stöd för arbetet av NSF-"
+-"stipendierna DMS 0900885, DMS 1362337, the University of Illinois at Urbana-"
+-"Champaign, the University of California at San Diego, the University of "
+-"Wisconsin-Madison och Oklahoma State University. Programvaran har använts "
+-"både för undervisning och forskning."
 +"Illinois at Urbana-Champaign, the University of California at San Diego, the"
 +" University of Wisconsin-Madison, and Oklahoma State University. The "
 +"software has been used for both teaching and research."
- msgstr ""
- "Jiří Lebl fick under diverse delar av utvecklingen stöd för arbetet av NSF-"
- "stipendierna DMS 0900885, DMS 1362337, the University of Illinois at Urbana-"
-@@ -20500,17 +20084,17 @@
++msgstr "Under olika perioder av utvecklingen fick Jiří Lebl delvis stöd för arbetet genom NSF-anslagen DMS 0900885 och DMS 1362337 samt från University of Illinois at Urbana-Champaign, University of California at San Diego, University of Wisconsin-Madison och Oklahoma State University. Programvaran har använts både i undervisning och forskning."
 
  #~ msgid ""
  #~ "The unitary minus operates in a different fashion depending on where it "
@@ -17564,7 +17714,7 @@
  #~ "<userinput>(-1)^k</userinput>, men <userinput>-foo(1)^k</userinput> är "
  #~ "verkligen <userinput>-(foo(1)^k)</userinput>. Så var aktsam över hur du "
  #~ "använder det, och om du är osäker, lägg till parenteser."
-@@ -20523,16 +20107,16 @@
+@@ -20523,16 +20022,16 @@
  #~ "NumericalIntegral\"><function>NumericalIntegral</function></link>."
 
  #~ msgid ""
@@ -17588,7 +17738,7 @@
  #~ msgstr ""
  #~ "Integration efter regel inställd i NumericalIntegralFunction av f från a "
  #~ "till b med NumericalIntegralSteps steg. Som standard är det "
-@@ -20605,33 +20189,25 @@
+@@ -20605,33 +20104,25 @@
  #~ msgstr "Hjälp"
 
  #~ msgid ""
@@ -17635,7 +17785,7 @@
  #~ "</screen>"
 
  #~ msgid "Shows the line plotting window."
-@@ -20653,17 +20229,13 @@
+@@ -20653,17 +20144,13 @@
  #~ msgstr "Absolutbelopp för den komplexa cosinusfunktionen."
 
  #~ msgid ""
