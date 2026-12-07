@@ -350,7 +350,7 @@ def review_is_complete(
             and int(stats.get("fuzzy", -1)) == 0
             and int(stats.get("untranslated", -1)) == 0
         )
-        if current_stats is not None and review.get("status") != "Klar lokalt":
+        if current_stats is not None and review.get("status") not in {"Klar lokalt", "Externt blockerad"}:
             complete = complete and all(
                 int(stats.get(key, -1)) == int(current_stats.get(key, -2))
                 for key in ("translated", "fuzzy", "untranslated")
@@ -394,7 +394,7 @@ def review_is_complete(
             and review.get("verified_merged_matches_reviewed") is True
             and bool(review.get("activity_action_id"))
         )
-        if current_stats is not None and review.get("status") != "Klar lokalt" and not activity_merge_verified and any(
+        if current_stats is not None and review.get("status") not in {"Klar lokalt", "Externt blockerad"} and not activity_merge_verified and any(
             int(verified_stats.get(key, -1)) != int(current_stats.get(key, -2))
             for key in ("translated", "fuzzy", "untranslated")
         ):

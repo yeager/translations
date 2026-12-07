@@ -8,6 +8,6 @@
 - Validering: `msgcmp` godkänd; `msgfmt --check --check-format` godkänd; platshållare, markup och acceleratorer kontrollerade; inga nordiska acceleratorer.
 - `l10n-lint --language sv`: 0 fel, 0 varningar. Se [l10n-lint.json](l10n-lint.json) och branchrapporten för motiverade undantag.
 - Hunspell-sv (`hunspell -d sv_SE`): 18 unika okända ord i ändrade strängar; se [hunspell-unknown.txt](hunspell-unknown.txt). Produktnamn, filformat, kodtermer och identifierare är undantag.
-- Status: färdig lokalt; ingen uppladdning till Damned Lies har gjorts.
+- Status: komplett lokalt men externt blockerad från uppladdning. Damned Lies kräver inloggning och medlemskap i Svenska; GIMP master har pågående aktivitet för samma komponent.
 
 Filer: [original](original.sv.po), [granskad](reviewed.sv.po), [diff](review.diff), [POT](latest.pot).

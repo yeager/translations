@@ -1,6 +1,6 @@
 # GIMP 3.2 — svensk granskning
 
-Granskad mot GNOME Damned Lies senaste POT-filer från 2026-12-06. Grenen har åtta kataloger med sammanlagt 11 059 strängar. Samtliga är kompletta och fuzzy-fria efter granskning. Sju kataloger har ändringar och sparas här med originalfil, granskad fil, diff, POT och valideringsresultat. `po-tags` var redan komplett och oförändrad.
+Granskad mot GNOME Damned Lies senaste POT-filer från 2026-12-06. Grenen har åtta kataloger med sammanlagt 11 059 strängar. Samtliga är kompletta och fuzzy-fria efter granskning. Sju kataloger har ändringar och sparas här med originalfil, granskad fil, diff, POT och valideringsresultat. De är kompletta lokalt men blockerade från uppladdning: Damned Lies kräver inloggning och medlemskap i Svenska, och GNOME visar aktivt arbete på GIMP master för samma komponenter. `po-plug-ins` är dessutom reserverad av Anders Jonsson. `po-tags` var redan komplett och oförändrad.
 
 | Katalog | Strängar | Ändringar | Status |
 |---|---:|---:|---|
