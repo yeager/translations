@@ -12,6 +12,12 @@
 - Validering: `msgcmp` godkänd; `msgfmt --check --check-format` godkänd; `l10n-lint --language sv` gav 0 fel och 0 varningar (1 informationsnotering för interpunktion i juridisk GFDL-standardtext); egen PO/POT-, XML-tagg-, `xref`-, `userinput`-, kommando- och bildreferenskontroll godkänd. `hunspell -d sv_SE` granskad manuellt med dokumenterade undantag i `HUNSPELL-UNDANTAG.md`.
 - Metadata: `Last-Translator: Daniel Nylander <gnome@danielnylander.se>`.
 - GNOME-TM: uppdaterad i `yeager/swedish-tm` på `main` (commit `c957427d`); 109 nya manuellt granskade par tillagda, samtliga 131 unika katalogpar finns i TMX.
-- Inskickning: inte uppladdad till Damned Lies enligt arbetsinstruktionen.
+- Inskickad till Damned Lies 2026-12-07, åtgärd 1584424, kommentaren ”Granskad och klar”; sammanslagen fil matchar.
 
 Filer: original-PO (`mini-commander.master.sv.original.po`), granskad PO (`mini-commander.master.sv.reviewed.po`), unified diff (`mini-commander.master.sv.review.diff`), aktuell POT, aktuell aktivitetssida, lint-/egenvalidering och Hunspell-undantag.
+
+## Inskickningskontroll
+
+- [Aktivitetssida efter uppladdning](activity-after-upload.html)
+- [Sammanslagen PO-fil](uploaded-merged.sv.po)
+- [Verifiering](submission-verification.json)

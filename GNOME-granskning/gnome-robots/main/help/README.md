@@ -12,6 +12,12 @@
 - Validering: `msgcmp` godkänd; `msgfmt --check --check-format` godkänd; `l10n-lint --language sv` gav 0 fel och 0 varningar; egen kontroll av PO/POT-nycklar, markup, platshållare och acceleratorer gav 0 avvikelser; `hunspell -d sv_SE` kontrollerad med undantagen i `HUNSPELL-UNDANTAG.md`.
 - Metadata: `Last-Translator: Daniel Nylander <gnome@danielnylander.se>`.
 - GNOME-TM: uppdaterad i `yeager/swedish-tm` på `main` (commit `a437d362`); 130 nya par tillagda, samtliga 160 unika käll-/målpar från katalogen finns i TMX.
-- Inskickning: inte uppladdad till Damned Lies enligt arbetsinstruktionen.
+- Inskickad till Damned Lies 2026-12-07, åtgärd 1584424, kommentaren ”Granskad och klar”; sammanslagen fil matchar.
 
 Filer: original-PO (`gnome-robots-help.main.sv.original.po`), granskad PO (`gnome-robots.main.help.sv.reviewed.po`), diff (`gnome-robots.main.help.sv.review.diff`), aktuell POT, aktivitetssida och valideringsresultat.
+
+## Inskickningskontroll
+
+- [Aktivitetssida efter uppladdning](activity-after-upload.html)
+- [Sammanslagen PO-fil](uploaded-merged.sv.po)
+- [Verifiering](submission-verification.json)
