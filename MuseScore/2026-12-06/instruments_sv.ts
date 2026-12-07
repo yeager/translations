@@ -19811,7 +19811,7 @@
             <source>Vln.</source>
             <comment>violin shortName</comment>
             <extracomment>shortName for Violin; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Vln</translation>
+            <translation>Vl</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6485" />
@@ -19860,7 +19860,7 @@
             <source>Vlns.</source>
             <comment>violins shortName</comment>
             <extracomment>shortName for Violins (section); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Vln:er</translation>
+            <translation>Vl:er</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6500" />
@@ -19958,7 +19958,7 @@
             <source>Vlas.</source>
             <comment>violas shortName</comment>
             <extracomment>shortName for Violas (section); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Vl:or</translation>
+            <translation>Vla:or</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6530" />
@@ -20007,7 +20007,7 @@
             <source>Vc.</source>
             <comment>violoncello shortName</comment>
             <extracomment>shortName for Violoncello; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Vc.</translation>
+            <translation>Vlc</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6545" />
@@ -20056,7 +20056,7 @@
             <source>Vcs.</source>
             <comment>violoncellos shortName</comment>
             <extracomment>shortName for Violoncellos (section); Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Vc:i</translation>
+            <translation>Vlc:er</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6560" />
@@ -20104,7 +20104,7 @@
             <source>Cb.</source>
             <comment>contrabass shortName</comment>
             <extracomment>shortName for Contrabass; Please see https://github.com/musescore/MuseScore/wiki/Translating-instrument-names</extracomment>
-            <translation>Kb.</translation>
+            <translation>Kb</translation>
         </message>
         <message>
             <location filename="../instruments/instrumentsxml.h" line="6575" />
