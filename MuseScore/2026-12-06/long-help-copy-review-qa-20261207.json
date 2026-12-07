@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-07",
+  "scope": "Two source-led copy review findings from long user-facing MuseScore Studio help strings, sv only.",
+  "changes": [
+    {
+      "context": "musesounds",
+      "source": "To load MuseSounds, open MuseSounds Manager and check that you’re running the latest version. Update if needed and restart your machine.\n\nIf the issue persists, follow the steps at the troubleshooting link below.",
+      "previous": "För att ladda MuseSounds, öppna MuseSounds Manager och kontrollera att du kör den senaste versionen. Uppdatera vid behov och starta om din maskin.\n\nOm problemet kvarstår, följ stegen på felsökningslänken nedanför.",
+      "reviewed": "För att läsa in MuseSounds öppnar du MuseSounds Manager och kontrollerar att du har den senaste versionen. Uppdatera vid behov och starta om datorn.\n\nOm problemet kvarstår följer du felsökningsanvisningarna via länken nedan.",
+      "reason": "Removed a comma splice, used the established läsa in MuseSounds phrasing already present in the MuseHub variant, and replaced the unnatural maskin/nedanför wording with datorn/länken nedan."
+    },
+    {
+      "context": "notation/editstyle",
+      "source": "Type $:tag: into a field above, replacing the word ‘tag’ with one of the labels below. Its associated metadata will be shown on your score.",
+      "previous": "Skriv $:tag: i ett fält ovanför, men ersätt ordet 'tag' med en av etiketterna nedanför. Dess associerade metadata kommer att visas i ditt partitur.",
+      "reviewed": "Skriv $:tag: i fältet ovan. Ersätt ”tag” med någon av etiketterna nedan. Tillhörande metadata visas i partituret.",
+      "reason": "Made the instruction direct, retained the required $:tag: token, and replaced the calque associerade metadata with idiomatic Tillhörande metadata."
+    }
+  ],
+  "validation": "XML source fields and comments retained; TMX entries preserve context and placeholders; sv_SE untouched.",
+  "checks": {
+    "l10n_lint_main": "0 errors; 32 warnings, unchanged from prior audit.",
+    "svlang_anglicisms_main": "0 findings.",
+    "svlang_writing_rules_main": "10 false positives for musical dynamic notation tokens (ppp through pppppp, fff through ffffff, sfff and sfffz); 0 actionable writing-rule findings.",
+    "hunspell_sv_SE": [
+      "felsökningsanvisningarna",
+      "metadata",
+      "partituret"
+    ],
+    "catalogs": "0 empty/unfinished messages in each sv catalog; XML parsed."
+  }
+}

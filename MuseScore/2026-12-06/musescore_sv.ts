@@ -675,7 +675,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="819" />
             <source>Prefer sharps or flats for transposed key signatures:</source>
-            <translation>Föredra kors- eller b-förtecken för transponerade tonartsförtecken:</translation>
+            <translation>Föredra korsförtecken eller b-förtecken i transponerade tonartsförtecken:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="830" />
@@ -690,7 +690,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="840" />
             <source>Flats</source>
-            <translation>B♭-förtecken</translation>
+            <translation>B-förtecken</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="889" />
@@ -705,7 +705,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="913" />
             <source>Don’t reflect transposition in linked tablature staves</source>
-            <translation>Återspegla inte transponering i länkade tabulaturnotrader</translation>
+            <translation>Låt inte länkade tabulaturnotrader återspegla transponeringen</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstaff.ui" line="950" />
@@ -1030,7 +1030,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstringdata.ui" line="14" />
             <source>Default strings tuning:</source>
-            <translation>Vanlig stämning:</translation>
+            <translation>Förvald strängstämning:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstringdata.ui" line="51" />
@@ -1158,12 +1158,12 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="137" />
             <source>Dynamics &amp; hairpins</source>
-            <translation>Dynamikbeteckningar</translation>
+            <translation>Dynamikbeteckningar och crescendo-/diminuendopilar</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="142" />
             <source>Voltas</source>
-            <translation>Voltor</translation>
+            <translation>Voltas</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="147" />
@@ -1219,7 +1219,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="192" />
             <source>Hammer-ons, pull-offs &amp; tapping</source>
-            <translation>Hammer-ons, pull-offs &amp;amp; tapping</translation>
+            <translation>Hammer-ons, pull-offs och tapping</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="197" />
@@ -1739,7 +1739,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="831" />
             <source>Autoplace</source>
-            <translation>Autoplacera</translation>
+            <translation>Automatisk placering</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="837" />
@@ -1878,7 +1878,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1607" />
             <source>Disable vertical justification of staves</source>
-            <translation>Avaktivera vertikal justering för notrader</translation>
+            <translation>Inaktivera vertikal justering för notrader</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="1707" />
@@ -2424,7 +2424,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="4695" />
             <source>Barline at start of multiple staves</source>
-            <translation>Första taktstreck över flera notrader</translation>
+            <translation>Taktstreck vid början av flera notrader</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="4718" />
@@ -2464,7 +2464,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="4807" />
             <source>Reset 'Barline at start of multiple staves' value</source>
-            <translation>Återställ 'Första taktstreck över flera notrader'</translation>
+            <translation>Återställ 'Taktstreck vid början av flera notrader'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="4820" />
@@ -2686,7 +2686,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="5595" />
             <source>Use H-bar</source>
-            <translation>Använd H-balk</translation>
+            <translation>Använd H-streck</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="5605" />
@@ -2713,12 +2713,12 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="5676" />
             <source>Break H-bar if number overlaps</source>
-            <translation>Bryt H-balken om siffran överlappar</translation>
+            <translation>Bryt H-strecket om siffran överlappar</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="5686" />
             <source>Reset 'Break H-bar if number overlaps' value</source>
-            <translation>Återställ 'Bryt H-balken om siffran överlappar'</translation>
+            <translation>Återställ 'Bryt H-strecket om siffran överlappar'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="5712" />
@@ -2740,7 +2740,7 @@ space unit</extracomment>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="5806" />
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="5809" />
             <source>H-bar</source>
-            <translation>H-balk</translation>
+            <translation>H-streck</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="5815" />
@@ -3011,7 +3011,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="7090" />
             <source>Default positions of dynamics and hairpins</source>
-            <translation>Standardpositioner för dynamikbeteckningar</translation>
+            <translation>Standardpositioner för dynamikbeteckningar och crescendo-/diminuendopilar</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="7101" />
@@ -3054,7 +3054,7 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="7160" />
             <source>Center on grand staff instruments automatically</source>
-            <translation>Centrera automatiskt på ackoladinstrument</translation>
+            <translation>Centrera automatiskt på instrument med ackolad</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="7170" />
@@ -3069,7 +3069,7 @@ space unit</extracomment>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="10104" />
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="11423" />
             <source>Autoplace min. distance:</source>
-            <translation>Minsta avstånd för autoplacering:</translation>
+            <translation>Minsta avstånd för automatisk placering:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="7186" />
@@ -3122,7 +3122,7 @@ space unit</extracomment>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="10250" />
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="11544" />
             <source>Reset 'Autoplace min. distance' value</source>
-            <translation>Återställ 'Min. avstånd för autoplacering'</translation>
+            <translation>Återställ 'Minsta avstånd för automatisk placering'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="7245" />
@@ -3169,12 +3169,12 @@ space unit</extracomment>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="7389" />
             <source>Reset 'Autoplace, distance to dynamics' value</source>
-            <translation>Återställ 'Autoplacera, avstånd till dynamikbeteckningar'</translation>
+            <translation>Återställ 'Automatisk placering, avstånd till dynamikbeteckningar'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="7429" />
             <source>Autoplace, distance to dynamics:</source>
-            <translation>Autoplacera, avstånd till dynamikbeteckningar:</translation>
+            <translation>Automatisk placering, avstånd till dynamikbeteckningar:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="7467" />
@@ -3646,12 +3646,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="11364" />
             <source>Snap to dynamics</source>
-            <translation>Fäst till dynamik</translation>
+            <translation>Fäst till dynamikbeteckningar</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="11387" />
             <source>Reset 'Snap to dynamics' value</source>
-            <translation>Återställ värde för 'Fäst till dynamik'</translation>
+            <translation>Återställ värde för 'Fäst till dynamikbeteckningar'</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="11609" />
@@ -3825,7 +3825,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="12428" />
             <source>Always show parenthesized fret marks when articulation markings are present</source>
-            <translation>Visa alltid bandmarkeringar när det finns artikulationer</translation>
+            <translation>Visa alltid bandmarkeringar inom parentes när det finns artikulationsmarkeringar</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="12479" />
@@ -3871,7 +3871,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="12709" />
             <source>Reset 'Follow staff size' value</source>
-            <translation>Återställ 'Följ radstorlek'</translation>
+            <translation>Återställ värdet för ”Följ notradens storlek”</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="12673" />
@@ -4092,12 +4092,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/framework/dockwindow/thirdparty/KDDockWidgets/src/private/widgets/TitleBarWidget.cpp" line="265" />
             <source>Auto-hide</source>
-            <translation>Auto-dölj</translation>
+            <translation>Dölj automatiskt</translation>
         </message>
         <message>
             <location filename="../../src/framework/dockwindow/thirdparty/KDDockWidgets/src/private/widgets/TitleBarWidget.cpp" line="268" />
             <source>Disable auto-hide</source>
-            <translation>Avaktivera auto-dölj</translation>
+            <translation>Inaktivera automatisk döljning</translation>
         </message>
         <message>
             <location filename="../../src/framework/dockwindow/thirdparty/KDDockWidgets/src/private/widgets/TitleBarWidget.cpp" line="285" />
@@ -4231,7 +4231,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/measureproperties.ui" line="271" />
             <source>Other</source>
-            <translation>Annan</translation>
+            <translation>Övrigt</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/measureproperties.ui" line="280" />
@@ -4432,12 +4432,12 @@ som följs av streck</translation>
             <location filename="../../src/notationscene/widgets/pagesettings.ui" line="199" />
             <location filename="../../src/notationscene/widgets/pagesettings.ui" line="202" />
             <source>Distance between two lines on a standard 5-line staff</source>
-            <translation>Avstånd mellan två notlinjer på en 5-linjig notrad</translation>
+            <translation>Avstånd mellan notlinjerna på en standardnotrad med fem linjer</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/pagesettings.ui" line="205" />
             <source>Staff space (sp):</source>
-            <translation>Linjeavstånd (sp):</translation>
+            <translation>Notmellanrum (sp):</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/pagesettings.ui" line="246" />
@@ -4491,7 +4491,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/pagesettings.ui" line="492" />
             <source>First page number:</source>
-            <translation>Första sidnummer:</translation>
+            <translation>Första sidnumret:</translation>
         </message>
     </context>
     <context>
@@ -4499,7 +4499,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/realizeharmonydialog.ui" line="14" />
             <source>Realize chord symbols</source>
-            <translation>Realisera ackordsymboler</translation>
+            <translation>Konvertera ackordsymboler till noter</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/realizeharmonydialog.ui" line="17" />
@@ -4509,7 +4509,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/widgets/realizeharmonydialog.ui" line="41" />
             <source>Chord symbols to be realized:</source>
-            <translation>Ackordsymboler att realisera:</translation>
+            <translation>Ackordsymboler som ska konverteras:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/realizeharmonydialog.ui" line="95" />
@@ -4870,7 +4870,7 @@ som följs av streck</translation>
             <location filename="../../src/palette/view/widgets/timesignaturepropertiesdialog.ui" line="65" />
             <location filename="../../src/palette/widgets/timesignaturepropertiesdialog.ui" line="65" />
             <source>Other:</source>
-            <translation>Annan:</translation>
+            <translation>Annat:</translation>
         </message>
         <message>
             <location filename="../../src/palette/view/widgets/timesignaturepropertiesdialog.ui" line="75" />
@@ -6538,7 +6538,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="452" />
             <source>Realize chord symbols</source>
-            <translation>Realisera ackordsymboler</translation>
+            <translation>Konvertera ackordsymboler till noter</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="457" />
@@ -6589,22 +6589,22 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="488" />
             <source>Respell pitches with &amp;sharps</source>
-            <translation>Stava om tonhöjd med &amp;korsförtecken</translation>
+            <translation>Stava om tonhöjder med &amp;korsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="489" />
             <source>Respell pitches with sharps</source>
-            <translation>Stava om tonhöjd med korsförtecken</translation>
+            <translation>Stava om tonhöjder med korsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="494" />
             <source>Respell pitches with &amp;flats</source>
-            <translation>Stava om tonhöjd med &amp;b-förtecken</translation>
+            <translation>Stava om tonhöjder med &amp;b-förtecken</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="495" />
             <source>Respell pitches with flats</source>
-            <translation>Stava om tonhöjd med b-förtecken</translation>
+            <translation>Stava om tonhöjder med b-förtecken</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="500" />
@@ -7139,7 +7139,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="884" />
             <source>Feathered beam, decelerate</source>
-            <translation>Solfjäderbalk, decelererande</translation>
+            <translation>Solfjäderbalk, decelerera</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="885" />
@@ -7149,7 +7149,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="891" />
             <source>Feathered beam, accelerate</source>
-            <translation>Solfjäderbalk, accelererande</translation>
+            <translation>Solfjäderbalk, accelerera</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="892" />
@@ -7600,12 +7600,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1392" />
             <source>&amp;Nashville number</source>
-            <translation>&amp;Nashville-siffra</translation>
+            <translation>&amp;Nashville-notation</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1393" />
             <source>Add text: Nashville number</source>
-            <translation>Infoga text: Nashville-analys</translation>
+            <translation>Infoga text: Nashville-notation</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1398" />
@@ -8383,22 +8383,22 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1956" />
             <source>Toggle shake</source>
-            <translation>Shake på/av</translation>
+            <translation>Drill på/av</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1957" />
             <source>Add ornament: shake</source>
-            <translation>Lägg till ornament: shake</translation>
+            <translation>Lägg till ornament: drill</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1962" />
             <source>Toggle shake (Muffat)</source>
-            <translation>Shake (Muffat) på/av</translation>
+            <translation>Drill (Muffat) på/av</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1963" />
             <source>Add ornament: shake (Muffat)</source>
-            <translation>Lägg till ornament: shake (Muffat)</translation>
+            <translation>Lägg till ornament: drill (Muffat)</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="1968" />
@@ -8691,12 +8691,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2154" />
             <source>Real-time (metronome)</source>
-            <translation>Realtid (metronom)</translation>
+            <translation>Realtidsinmatning med metronom</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2155" />
             <source>Toggle note input mode: real-time (metronome)</source>
-            <translation>Växla notinmatningsläge: realtid (metronom)</translation>
+            <translation>Växla notinmatningsläge: realtidsinmatning med metronom</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2161" />
@@ -8924,7 +8924,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2385" />
             <source>Accessibility: Next segment element</source>
-            <translation>Tillgänglighet: Nästa del-element</translation>
+            <translation>Tillgänglighet: Nästa element i segmentet</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2386" />
@@ -8934,7 +8934,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2391" />
             <source>Accessibility: Previous segment element</source>
-            <translation>Tillgänglighet: Föregående del-element</translation>
+            <translation>Tillgänglighet: Föregående element i segmentet</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2392" />
@@ -9004,12 +9004,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2439" />
             <source>Laissez vibrer</source>
-            <translation>Laissez vibrer</translation>
+            <translation>Låt klinga</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2440" />
             <source>Add laissez vibrer</source>
-            <translation>Lägg till laissez vibrer</translation>
+            <translation>Infoga en låt klinga-linje</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2446" />
@@ -9114,7 +9114,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2521" />
             <source>All voices on instrument</source>
-            <translation>Alla stämmor i instrument</translation>
+            <translation>Alla stämmor i instrumentet</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2522" />
@@ -9145,7 +9145,7 @@ som följs av streck</translation>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2548" />
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2549" />
             <source>Standard bend</source>
-            <translation>Standardböjning</translation>
+            <translation>Standard-bend</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2555" />
@@ -9157,7 +9157,7 @@ som följs av streck</translation>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2562" />
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2563" />
             <source>Grace note bend</source>
-            <translation>Böjning med ornamentton</translation>
+            <translation>Bend på prydnadsnot</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2569" />
@@ -9170,14 +9170,14 @@ som följs av streck</translation>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2578" />
             <source>Dive</source>
             <extracomment>Standard guitar dive, i.e. a movement of the tremolo bar between two pitches</extracomment>
-            <translation>Dive</translation>
+            <translation>Dykning</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2585" />
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2586" />
             <source>Pre-dive</source>
             <extracomment>Pre-dive, i.e. a movement of the tremolo bar prepared before picking the note</extracomment>
-            <translation>Pre-dive</translation>
+            <translation>Förberedd dykning</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2593" />
@@ -9349,7 +9349,7 @@ som följs av streck</translation>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2747" />
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2748" />
             <source>Show gap rests</source>
-            <translation>Visa tomma notpositioner</translation>
+            <translation>Visa utfyllnadspauser</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2754" />
@@ -9463,12 +9463,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="84" />
             <source>Loop playback</source>
-            <translation>Spela slinga</translation>
+            <translation>Upprepa uppspelning</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="85" />
             <source>Toggle ‘Loop playback’</source>
-            <translation>Spela slinga på/av</translation>
+            <translation>Upprepa uppspelning på/av</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="92" />
@@ -9488,7 +9488,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="101" />
             <source>Open playback setup dialog</source>
-            <translation>Öppna uppspelningsalternativ</translation>
+            <translation>Öppna dialogrutan för uppspelningsinställningar</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="110" />
@@ -9573,12 +9573,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="200" />
             <source>Reload playback cache</source>
-            <translation>Läs om uppspelnings-cache</translation>
+            <translation>Läs in uppspelningscacheminnet igen</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/playbackuiactions.cpp" line="208" />
             <source>Clear online sounds cache for this score</source>
-            <translation>Rensa online-ljudcache för partituret</translation>
+            <translation>Rensa cacheminnet för partiturets onlineljud</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/playbacktoolbarmodel.cpp" line="117" />
@@ -9648,12 +9648,12 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/project/internal/projectuiactions.cpp" line="76" />
             <source>Save &amp;selection…</source>
-            <translation>Spa&amp;ra markering…</translation>
+            <translation>Spara &amp;utdrag…</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectuiactions.cpp" line="77" />
             <source>Save selection</source>
-            <translation>Spara markering</translation>
+            <translation>Spara utdrag</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/projectuiactions.cpp" line="82" />
@@ -9786,7 +9786,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/HomePage/HomeMenu.qml" line="94" />
             <source>Learn</source>
-            <translation>Lärande</translation>
+            <translation>Lär dig</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/HomePage/PluginsPage.qml" line="101" />
@@ -9828,7 +9828,7 @@ som följs av streck</translation>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="170" />
             <location filename="../../src/appshell/qml/MuseScore/AppShell/NotationReviewPage/NotationReviewPage.qml" line="106" />
             <source>Extensions toolbar</source>
-            <translation>Verktygsfält för utökningar</translation>
+            <translation>Verktygsfält för tillägg</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="198" />
@@ -9920,7 +9920,7 @@ som följs av streck</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/MidiDevicesSection.qml" line="79" />
             <source>Produce MIDI 2.0 output if supported by the receiver</source>
-            <translation>Producera MIDI 2.0-utdata om mottagaren stödjer det</translation>
+            <translation>Skapa MIDI 2.0-utdata om mottagaren har stöd för det</translation>
         </message>
         <message>
             <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="360" />
@@ -9932,9 +9932,9 @@ som följs av streck</translation>
             <source>This action will reset all your app preferences and delete all custom palettes and custom shortcuts. The list of recent scores will also be cleared.
 
 This action will not delete any of your scores.</source>
-            <translation>Åtgärden kommer att återställa alla dina programinställningar och radera alla anpassade paletter och egna kortkommandon. Listan över dina senaste noter kommer också att rensas.
+            <translation>Åtgärden kommer att återställa alla dina programinställningar och radera alla anpassade paletter och egna kortkommandon. Listan över dina senaste partitur kommer också att rensas.
 
-Åtgärden kommer inte att radera dina projekt.</translation>
+Partituren raderas inte.</translation>
         </message>
         <message>
             <location filename="../../src/appshell/internal/applicationactioncontroller.cpp" line="371" />
@@ -9989,7 +9989,7 @@ This action will not delete any of your scores.</source>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/maintoolbarmodel.cpp" line="110" />
             <source>DevTools</source>
-            <translation>UtvVerktyg</translation>
+            <translation>Utvecklarverktyg</translation>
         </message>
         <message>
             <location filename="../../src/appshell/widgets/splashscreen/loadingscreenview.cpp" line="93" />
@@ -10021,7 +10021,7 @@ This action will not delete any of your scores.</source>
             <source>This action will reset all your app preferences and delete all custom shortcuts. It will not delete any of your scores.
 
 This action cannot be undone.</source>
-            <translation>Alla programinställningar återställs och alla anpassade kortkommandon tas bort. Noterna tas inte bort.
+            <translation>Alla programinställningar återställs och alla anpassade kortkommandon tas bort. Partituren raderas inte.
 
 Åtgärden kan inte ångras.</translation>
         </message>
@@ -10046,7 +10046,7 @@ This action cannot be undone.</source>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="96" />
             <source>Revision:</source>
-            <translation>Revision:</translation>
+            <translation>Källkodsrevision:</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="116" />
@@ -10068,7 +10068,7 @@ This action cannot be undone.</source>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/AboutDialog.qml" line="141" />
             <source>Copyright © 1999-2026 MuseScore Limited and others.
 Published under the &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&gt;.</source>
-            <translation>Copyright © 1999-2026 MuseScore Limited med flera.
+            <translation>Copyright © 1999–2026 MuseScore Limited med flera.
 Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&gt;.</translation>
         </message>
         <message>
@@ -10084,7 +10084,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/AboutMusicXMLDialog.qml" line="72" />
             <source>Copyright © 2004-2021 the Contributors to the MusicXML Specification, published by the Music Notation Community Group under the W3C Community Final Specification Agreement (FSA):</source>
-            <translation>Copyright © 2004-2021 de som bidrog till MusicXML-specifikationen, publicerad av Music Notation Community Group under W3C Community Final Specification Agreement (FSA):</translation>
+            <translation>Copyright © 2004–2021 de som bidrog till MusicXML-specifikationen, publicerad av Music Notation Community Group under W3C Community Final Specification Agreement (FSA):</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/AboutMusicXMLDialog.qml" line="96" />
@@ -10176,13 +10176,13 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
             <location filename="../../src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/TutorialsPage.qml" line="33" />
             <source>Behind this dialog is the ‘Learn’ section, where you’ll find tutorials to get you started
 (Video tutorials require an internet connection)</source>
-            <translation>Bakom den här dialogen är 'Lärande'-avdelningen, där du hittar instruktioner för att hjälpa dig komma igång
-(Videoinstruktioner kräver internetanslutning)</translation>
+            <translation>Bakom dialogrutan finns avsnittet ”Lär dig”, där du hittar handledningar som hjälper dig att komma igång.
+(Videohandledningar kräver internetanslutning)</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/TutorialsPage.qml" line="76" />
             <source>In order to protect your privacy, MuseScore Studio does not collect any personal information. See our &lt;a href="%1"&gt;Privacy Policy&lt;/a&gt; for more info.</source>
-            <translation>För att skydda din integritet samlar MuseScore Studio inte in personlig information. Se vår &lt;a href="%1"&gt;Integritetspolicy&lt;/a&gt; för mer information.</translation>
+            <translation>För att skydda din integritet samlar MuseScore Studio inte in några personuppgifter. Se vår &lt;a href="%1"&gt;Integritetspolicy&lt;/a&gt; för mer information.</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/FirstLaunchSetup/firstlaunchsetupmodel.cpp" line="103" />
@@ -10346,7 +10346,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="208" />
             <source>Save o&amp;ther</source>
-            <translation>Spara &amp;andra</translation>
+            <translation>&amp;Fler sparalternativ</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/appmenumodel.cpp" line="209" />
@@ -10517,7 +10517,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="43" />
             <source>Includes essential new engraving tools, major improvements to playback, video export, dive notation for guitar, and features to speed up your workflow.</source>
-            <translation>Innehåller viktiga nya verktyg för notgravering, stora förbättringar av uppspelningen, videoexport, dive-notation för gitarr och funktioner som effektiviserar ditt arbetsflöde.</translation>
+            <translation>Innehåller viktiga nya verktyg för notgravering, stora förbättringar av uppspelningen, videoexport, notation av gitarrdykningar och funktioner som effektiviserar ditt arbetsflöde.</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="45" />
@@ -10547,7 +10547,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="68" />
             <source>We’ve put together a playlist of tutorials to help both beginners and experienced users get the most out of MuseScore Studio.</source>
-            <translation>Vi har framställt en spellista med handledningar för att hjälpa både nybörjare och erfarna användare att få ut det mesta av MuseScore Studio.</translation>
+            <translation>Vi har sammanställt en spellista med handledningar som hjälper både nybörjare och erfarna användare att få ut så mycket som möjligt av MuseScore Studio.</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/welcomedialogmodel.cpp" line="70" />
@@ -10591,7 +10591,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
             <location filename="../../src/framework/audio/main/platform/general/generalsoundfontcontroller.cpp" line="90" />
             <location filename="../../src/framework/audio/main/platform/general/generalsoundfontcontroller.cpp" line="100" />
             <source>You can assign soundfonts to instruments using the mixer panel.</source>
-            <translation>Du kan tilldela ljudfonter till instrument via mixern.</translation>
+            <translation>Du kan tilldela instrument ljudfonter i mixerpanelen.</translation>
         </message>
         <message>
             <location filename="../../src/framework/audioplugins/internal/registeraudiopluginsscenario.cpp" line="133" />
@@ -10701,7 +10701,7 @@ Publicerad under &lt;a href="%1"&gt;GNU General Public License version 3&lt;/a&g
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="8441" />
             <source>Toggle show gap rests</source>
-            <translation>Visa tomma notpositioner på/av</translation>
+            <translation>Visa utfyllnadspauser på/av</translation>
         </message>
     </context>
     <context>
@@ -11027,7 +11027,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/dom/harmony.cpp" line="1292" />
             <location filename="../../src/engraving/types/typesconv.cpp" line="1739" />
             <source>Nashville number</source>
-            <translation>Nashville-siffra</translation>
+            <translation>Nashville-notation</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/harmony.cpp" line="1342" />
@@ -11206,7 +11206,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/dom/spanner.cpp" line="1633" />
             <location filename="../../src/notation/internal/notationaccessibility.cpp" line="157" />
             <source>Start displayed measure: %1</source>
-            <translation>Starta visad takt: %1</translation>
+            <translation>Visad starttakt: %1</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/spanner.cpp" line="1636" />
@@ -11224,7 +11224,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/dom/spanner.cpp" line="1646" />
             <location filename="../../src/notation/internal/notationaccessibility.cpp" line="164" />
             <source>End displayed measure: %1</source>
-            <translation>Avsluta visad takt: %1</translation>
+            <translation>Visad sluttakt: %1</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/spanner.cpp" line="1649" />
@@ -11260,52 +11260,52 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1133" />
             <source>Tab. 6-str. simple</source>
-            <translation>Tab. 6-str enkel</translation>
+            <translation>Tab. 6-str. enkel</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1134" />
             <source>Tab. 6-str. common</source>
-            <translation>Tab. 6-str vanlig</translation>
+            <translation>Tab. 6-str. vanlig</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1135" />
             <source>Tab. 6-str. full</source>
-            <translation>Tab. 6-str fullständig</translation>
+            <translation>Tab. 6-str. fullständig</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1136" />
             <source>Tab. 4-str. simple</source>
-            <translation>Tab. 4-str enkel</translation>
+            <translation>Tab. 4-str. enkel</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1137" />
             <source>Tab. 4-str. common</source>
-            <translation>Tab. 4-str vanlig</translation>
+            <translation>Tab. 4-str. vanlig</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1138" />
             <source>Tab. 4-str. full</source>
-            <translation>Tab. 4-str fullständig</translation>
+            <translation>Tab. 4-str. fullständig</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1139" />
             <source>Tab. 5-str. simple</source>
-            <translation>Tab. 5-str enkel</translation>
+            <translation>Tab. 5-str. enkel</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1140" />
             <source>Tab. 5-str. common</source>
-            <translation>Tab. 5-str vanlig</translation>
+            <translation>Tab. 5-str. vanlig</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1141" />
             <source>Tab. 5-str. full</source>
-            <translation>Tab. 5-str fullständig</translation>
+            <translation>Tab. 5-str. fullständig</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1142" />
             <source>Tab. ukulele</source>
-            <translation>Tab. ukulele</translation>
+            <translation>Ukuleletabulatur</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1143" />
@@ -11320,12 +11320,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1145" />
             <source>Tab. 6-str. Italian</source>
-            <translation>Tab. 6-str italiensk</translation>
+            <translation>Tab. 6-str. italiensk</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1146" />
             <source>Tab. 6-str. French</source>
-            <translation>Tab. 6-str fransk</translation>
+            <translation>Tab. 6-str. fransk</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/stafftype.cpp" line="1147" />
@@ -11589,7 +11589,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="151" />
             <source>Desynchronized color</source>
-            <translation>Avsynkroniserad färg</translation>
+            <translation>Färg för osynkroniserade objekt</translation>
         </message>
         <message>
             <location filename="../../src/engraving/internal/engravingconfiguration.cpp" line="158" />
@@ -11601,7 +11601,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/rw/read410/measureread.cpp" line="91" />
             <location filename="../../src/engraving/rw/read460/measureread.cpp" line="92" />
             <source>MSCX error at byte offset %1: invalid measure length: %2</source>
-            <translation>MSCX-fel vid byte-offset %1: ogiltig taktlängd: %2</translation>
+            <translation>MSCX-fel vid byteförskjutning %1: ogiltig taktlängd: %2</translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="185" />
@@ -11730,7 +11730,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="207" />
             <source>Multimeasure rest range(s)</source>
             <translation>
-                <numerusform>Flertakspausintervall</numerusform>
+                <numerusform>Flertaktspausintervall</numerusform>
                 <numerusform>Flertaktspausintervall</numerusform>
             </translation>
         </message>
@@ -11786,32 +11786,32 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="218" />
             <source>laissez vibrer segment(s)</source>
             <translation>
-                <numerusform>laissez vibrer-segment</numerusform>
-                <numerusform>laissez vibrer-segment</numerusform>
+                <numerusform>segment av låt klinga-linje</numerusform>
+                <numerusform>segment av låt klinga-linje</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="219" />
             <source>Laissez vibrer segment(s)</source>
             <translation>
-                <numerusform>Laissez vibrer-segment</numerusform>
-                <numerusform>Laissez vibrer-segment</numerusform>
+                <numerusform>Segment av låt klinga-linje</numerusform>
+                <numerusform>Segment av låt klinga-linje</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="221" />
             <source>partial tie segment(s)</source>
             <translation>
-                <numerusform>delvis bindebågesegment</numerusform>
-                <numerusform>delvisa bindebågesegment</numerusform>
+                <numerusform>segment av partiell bindebåge</numerusform>
+                <numerusform>segment av partiell bindebåge</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="222" />
             <source>Partial tie segment(s)</source>
             <translation>
-                <numerusform>Delvis bindebågesegment</numerusform>
-                <numerusform>Delvisa bindebågesegment</numerusform>
+                <numerusform>Segment av partiell bindebåge</numerusform>
+                <numerusform>Segment av partiell bindebåge</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -11873,7 +11873,8 @@ Band %1 på strängar %2</translation>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="234" />
             <source>Stem slash(es)</source>
-            <translation>Snedstreck på notskaft<numerusform>Snedstreck på notskaft</numerusform>
+            <translation>
+                <numerusform>Snedstreck på notskaft</numerusform>
                 <numerusform>Snedstreck på notskaft</numerusform>
             </translation>
         </message>
@@ -12025,16 +12026,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="263" />
             <source>ambitus</source>
             <translation>
-                <numerusform>ambitus</numerusform>
-                <numerusform>ambiti</numerusform>
+                <numerusform>tonomfång</numerusform>
+                <numerusform>tonomfång</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="264" />
             <source>Ambitus</source>
             <translation>
-                <numerusform>Ambitus</numerusform>
-                <numerusform>Ambiti</numerusform>
+                <numerusform>Tonomfång</numerusform>
+                <numerusform>Tonomfång</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12121,16 +12122,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="281" />
             <source>breath(s)</source>
             <translation>
-                <numerusform>andning</numerusform>
-                <numerusform>andningar</numerusform>
+                <numerusform>andningstecken</numerusform>
+                <numerusform>andningstecken</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="282" />
             <source>Breath(s)</source>
             <translation>
-                <numerusform>Andning</numerusform>
-                <numerusform>Andningar</numerusform>
+                <numerusform>Andningstecken</numerusform>
+                <numerusform>Andningstecken</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12169,48 +12170,48 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="290" />
             <source>laissez vibrer(s)</source>
             <translation>
-                <numerusform>laissez vibrer(s)</numerusform>
-                <numerusform>laissez vibrer(s)</numerusform>
+                <numerusform>låt klinga</numerusform>
+                <numerusform>låt klinga</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="291" />
             <source>Laissez vibrer(s)</source>
             <translation>
-                <numerusform>Laissez vibrer(s)</numerusform>
-                <numerusform>Laissez vibrer(s)</numerusform>
+                <numerusform>Låt klinga</numerusform>
+                <numerusform>Låt klinga</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="293" />
             <source>partial tie(s)</source>
             <translation>
-                <numerusform>delvis bindebåge</numerusform>
-                <numerusform>delvisa bindebågar</numerusform>
+                <numerusform>partiell bindebåge</numerusform>
+                <numerusform>partiella bindebågar</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="294" />
             <source>Partial tie(s)</source>
             <translation>
-                <numerusform>Delvis bindebåge</numerusform>
-                <numerusform>Delvisa bindebågar</numerusform>
+                <numerusform>Partiell bindebåge</numerusform>
+                <numerusform>Partiella bindebågar</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="296" />
             <source>articulation(s)</source>
             <translation>
-                <numerusform>artikulering</numerusform>
-                <numerusform>artikuleringar</numerusform>
+                <numerusform>artikulation</numerusform>
+                <numerusform>artikulationer</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="297" />
             <source>Articulation(s)</source>
             <translation>
-                <numerusform>Artikulering</numerusform>
-                <numerusform>Artikuleringar</numerusform>
+                <numerusform>Artikulation</numerusform>
+                <numerusform>Artikulationer</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12265,16 +12266,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="308" />
             <source>dynamic(s)</source>
             <translation>
-                <numerusform>dynamik</numerusform>
-                <numerusform>dynamiker</numerusform>
+                <numerusform>dynamikbeteckning</numerusform>
+                <numerusform>dynamikbeteckningar</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="309" />
             <source>Dynamic(s)</source>
             <translation>
-                <numerusform>Dynamik</numerusform>
-                <numerusform>Dynamiker</numerusform>
+                <numerusform>Dynamikbeteckning</numerusform>
+                <numerusform>Dynamikbeteckningar</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12369,7 +12370,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="327" />
             <source>Marker(s)</source>
             <translation>
-                <numerusform>Markörer</numerusform>
+                <numerusform>Markör</numerusform>
                 <numerusform>Markörer</numerusform>
             </translation>
         </message>
@@ -12409,16 +12410,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="335" />
             <source>tuplet(s)</source>
             <translation>
-                <numerusform>N-oler</numerusform>
                 <numerusform>N-ol</numerusform>
+                <numerusform>N-oler</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="336" />
             <source>Tuplet(s)</source>
             <translation>
-                <numerusform>N-oler</numerusform>
                 <numerusform>N-ol</numerusform>
+                <numerusform>N-oler</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12458,7 +12459,7 @@ Band %1 på strängar %2</translation>
             <source>system text(s)</source>
             <translation>
                 <numerusform>systemtext</numerusform>
-                <numerusform>systemtext</numerusform>
+                <numerusform>systemtexter</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12466,7 +12467,7 @@ Band %1 på strängar %2</translation>
             <source>System text(s)</source>
             <translation>
                 <numerusform>Systemtext</numerusform>
-                <numerusform>Systemtext</numerusform>
+                <numerusform>Systemtexter</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12699,7 +12700,7 @@ Band %1 på strängar %2</translation>
             <source>volta(s)</source>
             <translation>
                 <numerusform>volta</numerusform>
-                <numerusform>voltor</numerusform>
+                <numerusform>voltas</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12707,7 +12708,7 @@ Band %1 på strängar %2</translation>
             <source>Volta(s)</source>
             <translation>
                 <numerusform>Volta</numerusform>
-                <numerusform>Voltor</numerusform>
+                <numerusform>Voltas</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12715,7 +12716,7 @@ Band %1 på strängar %2</translation>
             <source>hairpin segment(s)</source>
             <translation>
                 <numerusform>segment av crescendo-/diminuendopil</numerusform>
-                <numerusform>segment av crescendo-/diminuendopilar</numerusform>
+                <numerusform>segment av crescendo-/diminuendopil</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12723,7 +12724,7 @@ Band %1 på strängar %2</translation>
             <source>Hairpin segment(s)</source>
             <translation>
                 <numerusform>Segment av crescendo-/diminuendopil</numerusform>
-                <numerusform>Segment av crescendo-/diminuendopilar</numerusform>
+                <numerusform>Segment av crescendo-/diminuendopil</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12762,16 +12763,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="401" />
             <source>let ring segment(s)</source>
             <translation>
-                <numerusform>låt-klinga-segment</numerusform>
-                <numerusform>låt-klinga-segment</numerusform>
+                <numerusform>segment av låt klinga-linje</numerusform>
+                <numerusform>segment av låt klinga-linje</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="402" />
             <source>Let ring segment(s)</source>
             <translation>
-                <numerusform>Låt-klinga-segment</numerusform>
-                <numerusform>Låt-klinga-segment</numerusform>
+                <numerusform>Segment av låt klinga-linje</numerusform>
+                <numerusform>Segment av låt klinga-linje</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -12954,16 +12955,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="437" />
             <source>partial extension line segment(s)</source>
             <translation>
-                <numerusform>segment av förlängningslinjedel</numerusform>
-                <numerusform>segment av förlängningslinjedel</numerusform>
+                <numerusform>segment av partiell förlängningslinje</numerusform>
+                <numerusform>segment av partiell förlängningslinje</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="438" />
             <source>Partial extension line segment(s)</source>
             <translation>
-                <numerusform>Segment av förlängningslinjedel</numerusform>
-                <numerusform>Segment av förlängningslinjedel</numerusform>
+                <numerusform>Segment av partiell förlängningslinje</numerusform>
+                <numerusform>Segment av partiell förlängningslinje</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -13435,16 +13436,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="527" />
             <source>pick scrape out(s)</source>
             <translation>
-                <numerusform>plektrumskrapning ut</numerusform>
-                <numerusform>plektrumskrapningar ut</numerusform>
+                <numerusform>plektrumskrapning utåt</numerusform>
+                <numerusform>plektrumskrapningar utåt</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="528" />
             <source>Pick scrape out(s)</source>
             <translation>
-                <numerusform>Plektrumskrapning ut</numerusform>
-                <numerusform>Plektrumskrapningar ut</numerusform>
+                <numerusform>Plektrumskrapning utåt</numerusform>
+                <numerusform>Plektrumskrapningar utåt</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -13515,16 +13516,16 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="542" />
             <source>partial extension line(s)</source>
             <translation>
-                <numerusform>delvis förlängningslinje</numerusform>
-                <numerusform>delvisa förlängningslinjer</numerusform>
+                <numerusform>partiell förlängningslinje</numerusform>
+                <numerusform>partiella förlängningslinjer</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="543" />
             <source>Partial extension line(s)</source>
             <translation>
-                <numerusform>Delvis förlängningslinje</numerusform>
-                <numerusform>Delvisa förlängningslinjer</numerusform>
+                <numerusform>Partiell förlängningslinje</numerusform>
+                <numerusform>Partiella förlängningslinjer</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -13739,32 +13740,32 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="593" />
             <source>guitar bend hold(s)</source>
             <translation>
-                <numerusform>gitarrbend, håll</numerusform>
-                <numerusform>gitarrbends, håll</numerusform>
+                <numerusform>hållinje för gitarrbend</numerusform>
+                <numerusform>hållinjer för gitarrbend</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="594" />
             <source>Guitar bend hold(s)</source>
             <translation>
-                <numerusform>Gitarrbend, håll</numerusform>
-                <numerusform>Gitarrbends, håll</numerusform>
+                <numerusform>Hållinje för gitarrbend</numerusform>
+                <numerusform>Hållinjer för gitarrbend</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="596" />
             <source>guitar bend hold segment(s)</source>
             <translation>
-                <numerusform>gitarrbend, hållsegment</numerusform>
-                <numerusform>gitarrbends, hållsegment</numerusform>
+                <numerusform>segment av hållinje för gitarrbend</numerusform>
+                <numerusform>segment av hållinje för gitarrbend</numerusform>
             </translation>
         </message>
         <message numerus="yes">
             <location filename="../../src/engraving/types/typesconv.cpp" line="597" />
             <source>Guitar bend hold segment(s)</source>
             <translation>
-                <numerusform>Gitarrbend, hållsegment</numerusform>
-                <numerusform>Gitarrbends, hållsegment</numerusform>
+                <numerusform>Segment av hållinje för gitarrbend</numerusform>
+                <numerusform>Segment av hållinje för gitarrbend</numerusform>
             </translation>
         </message>
         <message numerus="yes">
@@ -14243,7 +14244,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1766" />
             <source>Bends &amp; Dives</source>
-            <translation>Böjningar och dyk</translation>
+            <translation>Böjningar och dykningar</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1768" />
@@ -14402,7 +14403,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2058" />
             <source>Quarter</source>
-            <translation>Fjärdedel</translation>
+            <translation>Fjärdedelsnot</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2059" />
@@ -14412,47 +14413,47 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2060" />
             <source>1024th</source>
-            <translation>1024-del</translation>
+            <translation>1024-delsnot</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2061" />
             <source>512th</source>
-            <translation>512-del</translation>
+            <translation>512-delsnot</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2062" />
             <source>256th</source>
-            <translation>256-del</translation>
+            <translation>256-delsnot</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2063" />
             <source>128th</source>
-            <translation>128-del</translation>
+            <translation>128-delsnot</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2064" />
             <source>64th</source>
-            <translation>64-del</translation>
+            <translation>64-delsnot</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2065" />
             <source>32nd</source>
-            <translation>32-del</translation>
+            <translation>32-delsnot</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2066" />
             <source>16th</source>
-            <translation>16-del</translation>
+            <translation>16-delsnot</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2067" />
             <source>Half</source>
-            <translation>Halv</translation>
+            <translation>Halvnot</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2068" />
             <source>Whole</source>
-            <translation>Hel</translation>
+            <translation>Helnot</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2069" />
@@ -15093,7 +15094,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2699" />
             <source>Double strike on B</source>
-            <translation>Double strike på B</translation>
+            <translation>Dubbelt slag på B</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2700" />
@@ -15191,7 +15192,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2730" />
             <location filename="../../src/engraving/types/typesconv.cpp" line="2787" />
             <source>Bubbly</source>
-            <translation>Bubbly</translation>
+            <translation>Darodo</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2731" />
@@ -15893,27 +15894,27 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2961" />
             <source>Slap</source>
-            <translation>Slap</translation>
+            <translation>Smäll</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2962" />
             <source>Scratch Push</source>
-            <translation>Skrapskjut</translation>
+            <translation>Skrap framåt</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2964" />
             <source>Scratch Pull</source>
-            <translation>Skrapdrag</translation>
+            <translation>Skrap bakåt</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2965" />
             <source>Sticks</source>
-            <translation>Stockar</translation>
+            <translation>Trumstocksklick</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2966" />
             <source>Square Click</source>
-            <translation>Kvadratklick</translation>
+            <translation>Klickljud med fyrkantsvåg</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2967" />
@@ -15958,7 +15959,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2976" />
             <source>Low Floor Tom</source>
-            <translation>Låg golv-tom</translation>
+            <translation>Låg golvtom</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2977" />
@@ -15968,7 +15969,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2978" />
             <source>High Floor Tom</source>
-            <translation>Hög golv-tom</translation>
+            <translation>Hög golvtom</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2979" />
@@ -15988,12 +15989,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2982" />
             <source>Low-Mid Tom</source>
-            <translation>Låg-mellan tom</translation>
+            <translation>Låg-mellantom</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2983" />
             <source>Hi-Mid Tom</source>
-            <translation>Hög-mellan tom</translation>
+            <translation>Hög-mellantom</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2984" />
@@ -16018,7 +16019,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2989" />
             <source>Ride Bell</source>
-            <translation>Ride-klocka</translation>
+            <translation>Klocka på ridecymbal</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2990" />
@@ -16108,12 +16109,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="3009" />
             <source>Short Whistle</source>
-            <translation>Kort vissla</translation>
+            <translation>Kort vissling</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="3010" />
             <source>Long Whistle</source>
-            <translation>Lång vissla</translation>
+            <translation>Lång vissling</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="3011" />
@@ -16203,12 +16204,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="3032" />
             <source>Cowbell Low</source>
-            <translation>Koskälla låg</translation>
+            <translation>Låg koskälla</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="3034" />
             <source>Cowbell High</source>
-            <translation>Koskälla hög</translation>
+            <translation>Hög koskälla</translation>
         </message>
     </context>
     <context>
@@ -16331,12 +16332,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1412" />
             <source>sfp (Sforzando-piano)</source>
-            <translation>sfp (Sforzandopiano)</translation>
+            <translation>sfp (Sforzando-piano)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1414" />
             <source>sfpp (Sforzando-pianissimo)</source>
-            <translation>sfpp (Sforzandopianissimo)</translation>
+            <translation>sfpp (Sforzando-pianissimo)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1417" />
@@ -16518,22 +16519,22 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1153" />
             <source>Triangle up</source>
-            <translation>Triangel upp</translation>
+            <translation>Uppåtriktad triangel</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1154" />
             <source>Triangle down</source>
-            <translation>Triangel ned</translation>
+            <translation>Nedåtriktad triangel</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1155" />
             <source>Slashed (forwards)</source>
-            <translation>Streckad (framåt)</translation>
+            <translation>Snedstreckad (framåt)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1156" />
             <source>Slashed (backwards)</source>
-            <translation>Streckad (bakåt)</translation>
+            <translation>Snedstreckad (bakåt)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1157" />
@@ -16553,7 +16554,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1160" />
             <source>Circled large</source>
-            <translation>Inringad stor</translation>
+            <translation>Stor inringad</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1161" />
@@ -16618,7 +16619,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1177" />
             <source>Ti</source>
-            <translation>Ti</translation>
+            <translation>Si</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1180" />
@@ -16633,7 +16634,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1182" />
             <source>Ti (Walker)</source>
-            <translation>Ti (Walker)</translation>
+            <translation>Si (Walker)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1183" />
@@ -16648,7 +16649,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1185" />
             <source>Ti (Funk)</source>
-            <translation>Ti (Funk)</translation>
+            <translation>Si (Funk)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1188" />
@@ -16728,7 +16729,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1203" />
             <source>Ti (Name)</source>
-            <translation>Ti (namn)</translation>
+            <translation>Si (namn)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1204" />
@@ -16934,7 +16935,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1096" />
             <source>Quarter</source>
-            <translation>Fjärdedel</translation>
+            <translation>Fjärdedelsnot</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1097" />
@@ -17042,17 +17043,17 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2107" />
             <source>Distortion</source>
-            <translation>Distortion</translation>
+            <translation>Distorsion</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2108" />
             <source>Overdrive</source>
-            <translation>Overdrive</translation>
+            <translation>Överstyrning</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2109" />
             <source>Harmonics</source>
-            <translation>Harmonik</translation>
+            <translation>Flageoletter</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2110" />
@@ -17093,7 +17094,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2121" />
             <source>Ring</source>
-            <translation>Ring</translation>
+            <translation>Låt klinga</translation>
         </message>
     </context>
     <context>
@@ -17385,12 +17386,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="120" />
             <source>bracket start offset</source>
-            <translation>klammer startförskjutning</translation>
+            <translation>klammerns startpunktsförskjutning</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="121" />
             <source>bracket end offset</source>
-            <translation>klammer slutförskjutning</translation>
+            <translation>klammerns slutpunktsförskjutning</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="122" />
@@ -17415,7 +17416,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="127" />
             <source>autosize frame</source>
-            <translation>autostorlek ram</translation>
+            <translation>automatisk ramstorlek</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="128" />
@@ -17612,7 +17613,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="174" />
             <source>numerator string</source>
-            <translation>numreringssträng</translation>
+            <translation>täljarsträng</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="175" />
@@ -18105,7 +18106,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="294" />
             <source>autoplace</source>
-            <translation>autoplacera</translation>
+            <translation>automatisk placering</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="295" />
@@ -18605,7 +18606,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="411" />
             <source>measures distance</source>
-            <translation>takter avstånd</translation>
+            <translation>avstånd i takter</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="412" />
@@ -18665,7 +18666,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="426" />
             <source>autoplace minimum distance</source>
-            <translation>minsta avstånd för autoplacering</translation>
+            <translation>minsta avstånd för automatisk placering</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="428" />
@@ -18735,27 +18736,27 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="445" />
             <source>bend vertex offset</source>
-            <translation>bend-toppsförskjutning</translation>
+            <translation>bendkurvans toppförskjutning</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="446" />
             <source>bend show hold line</source>
-            <translation>bend, visa hållningslinje</translation>
+            <translation>bend, visa hållinje</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="447" />
             <source>bend start time factor</source>
-            <translation>bend, inledande tidsfaktor</translation>
+            <translation>bend, tidsfaktor för början</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="448" />
             <source>bend target time factor</source>
-            <translation>bend, rikttidsfaktor</translation>
+            <translation>Bendens tidsfaktor för måltonen</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="449" />
             <source>bend end time factor</source>
-            <translation>bend, avslutande tidsfaktor</translation>
+            <translation>bend, tidsfaktor för slutet</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="450" />
@@ -18765,12 +18766,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="451" />
             <source>guitar bend amount</source>
-            <translation>gitarr-bend-storlek</translation>
+            <translation>gitarrbendens storlek</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="452" />
             <source>guitar dip tremolo line</source>
-            <translation>gitarr-dip tremololinje</translation>
+            <translation>gitarr-dipens tremololinje</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="453" />
@@ -18810,7 +18811,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="464" />
             <source>prefer sharps or flats</source>
-            <translation>föredra kors eller b-förtecken</translation>
+            <translation>föredra korsförtecken eller b-förtecken</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="466" />
@@ -18965,7 +18966,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="508" />
             <source>cutaway</source>
-            <translation>Dölj tomma notsystem</translation>
+            <translation>Dölj notraden i tomma takter</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="509" />
@@ -19070,42 +19071,42 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3187" />
             <source>11 large diesis down, 3° down [46 EDO]</source>
-            <translation>11 stor diesis ned, 3° ned [46 EDO]</translation>
+            <translation>11 stora diesis ned, 3° ned [46 EDO]</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3188" />
             <source>11 large diesis up, (11L), (sharp less 11M), 3° up [46 EDO]</source>
-            <translation>11 stor diesis upp, (11L), (höjd mindre 11M), 3° upp [46 EDO]</translation>
+            <translation>11 stora diesis upp, (11L), (höjd mindre 11M), 3° upp [46 EDO]</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3189" />
             <source>11 medium diesis down, 1°[17 31] 2°46 down, 1/4-tone down</source>
-            <translation>11 mellanstor diesis ned, 1°[17 31] 2°46 ned, 1/4-ton ned</translation>
+            <translation>11 mellanstora diesis ned, 1°[17 31] 2°46 ned, 1/4-ton ned</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3190" />
             <source>11 medium diesis up, (11M), 1°[17 31] 2°46 up, 1/4-tone up</source>
-            <translation>11 mellanstor diesis upp, (11M), 1°[17 31] 2°46 upp, 1/4-ton upp</translation>
+            <translation>11 mellanstora diesis upp, (11M), 1°[17 31] 2°46 upp, 1/4-ton upp</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3215" />
             <source>25 small diesis down, 2° down [53 EDO]</source>
-            <translation>25 liten diesis ned, 2° ned [53 EDO]</translation>
+            <translation>25 små diesis ned, 2° ned [53 EDO]</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3221" />
             <source>35 large diesis down, 2° down [50 EDO], 5/18-tone down</source>
-            <translation>35 stor diesis ned, 2° ned [50 EDO], 5/18-ton ned</translation>
+            <translation>35 stora diesis ned, 2° ned [50 EDO], 5/18-ton ned</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3222" />
             <source>35 large diesis up, (35L, ~13L, ~125L, sharp less 35M), 2°50 up</source>
-            <translation>35 stor diesis upp, (35L, ~13L, ~125L, höjd mindre 35M), 2°50 upp</translation>
+            <translation>35 stora diesis upp, (35L, ~13L, ~125L, höjd mindre 35M), 2°50 upp</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3223" />
             <source>35 medium diesis down, 1°[50] 2°[27] down, 2/9-tone down</source>
-            <translation>35 mellanstor diesis ned, 1°[50] 2°[27] ned, 2/9-ton ned</translation>
+            <translation>35 mellanstora diesis ned, 1°[50] 2°[27] ned, 2/9-ton ned</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3237" />
@@ -19125,12 +19126,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3216" />
             <source>25 small diesis up, (25S, ~5:13S, ~37S, 5C plus 5C), 2° up [53 EDO]</source>
-            <translation>25 liten diesis upp, (s5S, ~5:13S, ~37S, 5C plus 5C), 2° upp [53 EDO]</translation>
+            <translation>25 små diesis upp, (s5S, ~5:13S, ~37S, 5C plus 5C), 2° upp [53 EDO]</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3224" />
             <source>35 medium diesis up, (35M, ~13M, ~125M, 5C plus 7C), 2/9-tone up</source>
-            <translation>35 mellanstor diesis upp, (35M, ~13M, ~125M, 5C plus 7C), 2/9-ton upp</translation>
+            <translation>35 mellanstora diesis upp, (35M, ~13M, ~125M, 5C plus 7C), 2/9-ton upp</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3254" />
@@ -19150,52 +19151,52 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3314" />
             <source>Flat, (apotome down)[almost all EDOs], 1/2-tone down</source>
-            <translation>Sänkning, (apotom ned)[nästan alla EDO], 1/2-ton ned</translation>
+            <translation>B-förtecken, (apotom ned)[nästan alla EDO], 1/2-ton ned</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3336" />
             <source>Flat 25S-up, 3° down [53 EDO]</source>
-            <translation>Sänkning 25S-upp, 3° ned [53 EDO]</translation>
+            <translation>B-förtecken 25S-upp, 3° ned [53 EDO]</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3346" />
             <source>Flat 5C-up, 2°[22 29] 3°[27 34 41] 4°[39 46 53] 5°72 7°[96] down, 5/12-tone down</source>
-            <translation>Sänkning 5C-upp, 2°[22 29] 3°[27 34 41] 4°[39 46 53] 5°72 7°[96] ned, 5/12-ton ned</translation>
+            <translation>B-förtecken 5C-upp, 2°[22 29] 3°[27 34 41] 4°[39 46 53] 5°72 7°[96] ned, 5/12-ton ned</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3357" />
             <source>Flat 5:7k-up</source>
-            <translation>Sänkning 5:7k-upp</translation>
+            <translation>B-förtecken 5:7k-upp</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3359" />
             <source>Flat 7C-up, 2° down [43 EDO], 4° down [72 EDO], 1/3-tone down</source>
-            <translation>Sänkning 7C-upp, 2° ned [43 EDO], 4° ned [72 EDO], 1/3-ton ned</translation>
+            <translation>B-förtecken 7C-upp, 2° ned [43 EDO], 4° ned [72 EDO], 1/3-ton ned</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3371" />
             <source>Sharp, (apotome up)[almost all EDOs], 1/2-tone up</source>
-            <translation>Höjning, (apotom upp)[nästan alla EDO], 1/2-ton upp</translation>
+            <translation>Korsförtecken, (apotom upp)[nästan alla EDO], 1/2-ton upp</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3392" />
             <source>Sharp 25S-down, 3° up [53 EDO]</source>
-            <translation>Höjning 25S-ned, 3° upp [53 EDO]</translation>
+            <translation>Korsförtecken 25S-ned, 3° upp [53 EDO]</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3402" />
             <source>Sharp 5C-down, 2°[22 29] 3°[27 34 41] 4°[39 46 53] 5°[72] 7°[96] up, 5/12-tone up</source>
-            <translation>Höjning 5C-ned, 2°[22 29] 3°[27 34 41] 4°[39 46 53] 5°[72] 7°[96] upp, 5/12-ton upp</translation>
+            <translation>Korsförtecken 5C-ned, 2°[22 29] 3°[27 34 41] 4°[39 46 53] 5°[72] 7°[96] upp, 5/12-ton upp</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3413" />
             <source>Sharp 5:7k-down</source>
-            <translation>Höjning 5:7k-ned</translation>
+            <translation>Korsförtecken 5:7k-ned</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3415" />
             <source>Sharp 7C-down, 2° up [43 EDO], 4° up [72 EDO], 1/3-tone up</source>
-            <translation>Höjning 7C-ned, 2° upp [43 EDO], 4° upp [72 EDO], 1/3-ton upp</translation>
+            <translation>Korsförtecken 7C-ned, 2° upp [43 EDO], 4° upp [72 EDO], 1/3-ton upp</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3427" />
@@ -19205,22 +19206,22 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3428" />
             <source>Combining left hand, 2 ranks, empty</source>
-            <translation>Kombinerar vänster hand, 2 körer, tom</translation>
+            <translation>Kombinationstecken för vänster hand, 2 körer, tom</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3429" />
             <source>Combining left hand, 3 ranks, empty (square)</source>
-            <translation>Kombinerar vänster hand, 3 körer, tom (kvadrat)</translation>
+            <translation>Kombinationstecken för vänster hand, 3 körer, tom (kvadrat)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3430" />
             <source>Combining right hand, 3 ranks, empty</source>
-            <translation>Kombinerar höger hand, 3 körer, tom</translation>
+            <translation>Kombinationstecken för höger hand, 3 körer, tom</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3431" />
             <source>Combining right hand, 4 ranks, empty</source>
-            <translation>Kombinerar höger hand, 4 körer, tom</translation>
+            <translation>Kombinationstecken för höger hand, 4 körer, tom</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3432" />
@@ -19455,67 +19456,67 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3481" />
             <source>Combining ricochet for stem (2 tones)</source>
-            <translation>Kombinerar ricochet för notskaft (2 toner)</translation>
+            <translation>Kombinationstecken för ricochet på notskaft (2 toner)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3482" />
             <source>Combining ricochet for stem (3 tones)</source>
-            <translation>Kombinerar ricochet för notskaft (3 toner)</translation>
+            <translation>Kombinationstecken för ricochet på notskaft (3 toner)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3483" />
             <source>Combining ricochet for stem (4 tones)</source>
-            <translation>Kombinerar ricochet för notskaft (4 toner)</translation>
+            <translation>Kombinationstecken för ricochet på notskaft (4 toner)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3484" />
             <source>Combining ricochet for stem (5 tones)</source>
-            <translation>Kombinerar ricochet för notskaft (5 toner)</translation>
+            <translation>Kombinationstecken för ricochet på notskaft (5 toner)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3485" />
             <source>Combining ricochet for stem (6 tones)</source>
-            <translation>Kombinerar ricochet för notskaft (6 toner)</translation>
+            <translation>Kombinationstecken för ricochet på notskaft (6 toner)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3486" />
             <source>1-comma flat</source>
-            <translation>1-comma b-förtecken</translation>
+            <translation>1-komma-b-förtecken</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3487" />
             <source>1-comma sharp</source>
-            <translation>1-comma korsförtecken</translation>
+            <translation>1-komma-korsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3488" />
             <source>2-comma flat</source>
-            <translation>2-comma b-förtecken</translation>
+            <translation>2-komma-b-förtecken</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3489" />
             <source>2-comma sharp</source>
-            <translation>2-comma korsförtecken</translation>
+            <translation>2-komma-korsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3490" />
             <source>3-comma flat</source>
-            <translation>3-comma b-förtecken</translation>
+            <translation>3-komma-b-förtecken</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3491" />
             <source>3-comma sharp</source>
-            <translation>3-comma korsförtecken</translation>
+            <translation>3-komma-korsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3492" />
             <source>4-comma flat</source>
-            <translation>4-comma b-förtecken</translation>
+            <translation>4-komma-b-förtecken</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3493" />
             <source>5-comma sharp</source>
-            <translation>5-comma korsförtecken</translation>
+            <translation>5-komma-korsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3494" />
@@ -19545,52 +19546,52 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3503" />
             <source>Combining lower by one 17-limit schisma</source>
-            <translation>Kombinerar sänkning med en 17-limit schisma</translation>
+            <translation>Kombinationstecken för sänkning med ett 17-limit-schisma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3504" />
             <source>Combining lower by one 19-limit schisma</source>
-            <translation>Kombinerar sänkning med en 19-limit schisma</translation>
+            <translation>Kombinationstecken för sänkning med ett 19-limit-schisma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3505" />
             <source>Combining lower by one 23-limit comma</source>
-            <translation>Kombinerar sänkning med en 23-limit comma</translation>
+            <translation>Kombinationstecken för sänkning med ett 23-limit-komma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3507" />
             <source>Combining lower by one 31-limit schisma</source>
-            <translation>Kombinerar sänkning med en 31-limit schisma</translation>
+            <translation>Kombinationstecken för sänkning med ett 31-limit-schisma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3512" />
             <source>Combining lower by one 53-limit comma</source>
-            <translation>Kombinerar sänkning med en 53-limit comma</translation>
+            <translation>Kombinationstecken för sänkning med ett 53-limit-komma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3514" />
             <source>Combining raise by one 17-limit schisma</source>
-            <translation>Kombinerar höjning med en 17-limit schisma</translation>
+            <translation>Kombinationstecken för höjning med ett 17-limit-schisma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3515" />
             <source>Combining raise by one 19-limit schisma</source>
-            <translation>Kombinerar höjning med en 19-limit schisma</translation>
+            <translation>Kombinationstecken för höjning med ett 19-limit-schisma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3516" />
             <source>Combining raise by one 23-limit comma</source>
-            <translation>Kombinerar höjning med en 23-limit comma</translation>
+            <translation>Kombinationstecken för höjning med ett 23-limit-komma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3518" />
             <source>Combining raise by one 31-limit schisma</source>
-            <translation>Kombinerar höjning med en 31-limit schisma</translation>
+            <translation>Kombinationstecken för höjning med ett 31-limit-schisma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3523" />
             <source>Combining raise by one 53-limit comma</source>
-            <translation>Kombinerar höjning med en 53-limit comma</translation>
+            <translation>Kombinationstecken för höjning med ett 53-limit-komma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3526" />
@@ -19615,22 +19616,22 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3532" />
             <source>Double flat lowered by three syntonic commas</source>
-            <translation>Dubbelt b-förtecknad ton sänkt med tre syntoniska komma</translation>
+            <translation>Dubbelt b-förtecken sänkt med tre syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3533" />
             <source>Double flat raised by three syntonic commas</source>
-            <translation>Dubbelt b-förtecknad ton höjd med tre syntoniska komma</translation>
+            <translation>Dubbelt b-förtecken höjt med tre syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3535" />
             <source>Double flat lowered by two syntonic commas</source>
-            <translation>Dubbelt b-förtecknad ton sänkt med två syntoniska komma</translation>
+            <translation>Dubbelt b-förtecken sänkt med två syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3536" />
             <source>Double flat raised by two syntonic commas</source>
-            <translation>Dubbelt b-förtecknad ton höjd med två syntoniska komma</translation>
+            <translation>Dubbelt b-förtecken höjt med två syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3537" />
@@ -19640,37 +19641,37 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3539" />
             <source>Double sharp equal tempered semitone</source>
-            <translation>Dubbelt korsförtecknad ton motsvarande tempererad halvton</translation>
+            <translation>Dubbelt korsförtecken motsvarande tempererad halvton</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3540" />
             <source>Double sharp lowered by one syntonic comma</source>
-            <translation>Dubbelt korsförtecknad ton sänkt med ett syntoniskt komma</translation>
+            <translation>Dubbelt korsförtecken sänkt med ett syntoniskt komma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3541" />
             <source>Double sharp raised by one syntonic comma</source>
-            <translation>Dubbelt korsförtecknad ton höjd med ett syntoniskt komma</translation>
+            <translation>Dubbelt korsförtecken höjt med ett syntoniskt komma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3542" />
             <source>Double sharp lowered by three syntonic commas</source>
-            <translation>Dubbelt korsförtecknad ton sänkt med tre syntoniska komma</translation>
+            <translation>Dubbelt korsförtecken sänkt med tre syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3543" />
             <source>Double sharp raised by three syntonic commas</source>
-            <translation>Dubbelt korsförtecknad ton höjd med tre syntoniska komma</translation>
+            <translation>Dubbelt korsförtecken höjt med tre syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3544" />
             <source>Double sharp lowered by two syntonic commas</source>
-            <translation>Dubbelt korsförtecknad ton sänkt med två syntoniska komma</translation>
+            <translation>Dubbelt korsförtecken sänkt med två syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3545" />
             <source>Double sharp raised by two syntonic commas</source>
-            <translation>Dubbelt korsförtecknad ton höjd med två syntoniska komma</translation>
+            <translation>Dubbelt korsförtecken höjt med två syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3546" />
@@ -19690,7 +19691,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3554" />
             <source>Five-quarter-tones flat</source>
-            <translation>Fem kvartstoner lägre</translation>
+            <translation>Fem kvartstoners b-förtecken</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3555" />
@@ -19705,37 +19706,37 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3558" />
             <source>Flat equal tempered semitone</source>
-            <translation>B-förtecken motsvarande tempererad halvton</translation>
+            <translation>B-förtecken motsvarande en tempererad halvton</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3560" />
             <source>Flat lowered by one syntonic comma</source>
-            <translation>B-förtecknad ton sänkt med ett syntoniskt komma</translation>
+            <translation>B-förtecken sänkt med ett syntoniskt komma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3561" />
             <source>Flat raised by one syntonic comma</source>
-            <translation>B-förtecknad ton höjd med ett syntoniskt komma</translation>
+            <translation>B-förtecken höjt med ett syntoniskt komma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3565" />
             <source>Flat lowered by three syntonic commas</source>
-            <translation>B-förtecknad ton sänkt med tre syntoniska komma</translation>
+            <translation>B-förtecken sänkt med tre syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3566" />
             <source>Flat raised by three syntonic commas</source>
-            <translation>B-förtecknad ton höjd med tre syntoniska komma</translation>
+            <translation>B-förtecken höjt med tre syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3568" />
             <source>Flat lowered by two syntonic commas</source>
-            <translation>B-förtecknad ton sänkt med två syntoniska komma</translation>
+            <translation>B-förtecken sänkt med två syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3569" />
             <source>Flat raised by two syntonic commas</source>
-            <translation>B-förtecknad ton höjd med två syntoniska komma</translation>
+            <translation>B-förtecken höjt med två syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3588" />
@@ -19775,7 +19776,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3601" />
             <source>Natural equal tempered semitone</source>
-            <translation>Återställning motsvarande tempererad halvton</translation>
+            <translation>Återställningstecken motsvarande en tempererad halvton</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3602" />
@@ -19785,12 +19786,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3604" />
             <source>Natural lowered by one syntonic comma</source>
-            <translation>Återställd ton sänkt med ett syntoniskt komma</translation>
+            <translation>Återställningstecken sänkt med ett syntoniskt komma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3605" />
             <source>Natural raised by one syntonic comma</source>
-            <translation>Återställd ton höjd med ett syntoniskt komma</translation>
+            <translation>Återställningstecken höjt med ett syntoniskt komma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3608" />
@@ -19800,22 +19801,22 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3609" />
             <source>Natural lowered by three syntonic commas</source>
-            <translation>Återställd ton sänkt med tre syntoniska komma</translation>
+            <translation>Återställningstecken sänkt med tre syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3610" />
             <source>Natural raised by three syntonic commas</source>
-            <translation>Återställd ton höjd med tre syntoniska komma</translation>
+            <translation>Återställningstecken höjt med tre syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3611" />
             <source>Natural lowered by two syntonic commas</source>
-            <translation>Återställd ton sänkt med två syntoniska komma</translation>
+            <translation>Återställningstecken sänkt med två syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3612" />
             <source>Natural raised by two syntonic commas</source>
-            <translation>Återställd ton höjd med två syntoniska komma</translation>
+            <translation>Återställningstecken höjt med två syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3623" />
@@ -19867,7 +19868,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3643" />
             <source>Raise by two septimal commas</source>
-            <translation>Höj med två septimala komma</translation>
+            <translation>Höj med två septimala komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3649" />
@@ -19877,17 +19878,17 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3651" />
             <source>Sharp equal tempered semitone</source>
-            <translation>Korsförtecken motsvarande tempererad halvton</translation>
+            <translation>Korsförtecken motsvarande en tempererad halvton</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3653" />
             <source>Sharp lowered by one syntonic comma</source>
-            <translation>Korsförtecknad ton sänkt med ett syntoniskt komma</translation>
+            <translation>Korsförtecken sänkt med ett syntoniskt komma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3654" />
             <source>Sharp raised by one syntonic comma</source>
-            <translation>Korsförtecknad ton höjd med ett syntoniskt komma</translation>
+            <translation>Korsförtecken höjt med ett syntoniskt komma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3660" />
@@ -19897,22 +19898,22 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3661" />
             <source>Sharp lowered by three syntonic commas</source>
-            <translation>Korsförtecknad ton sänkt med tre syntoniska komma</translation>
+            <translation>Korsförtecken sänkt med tre syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3662" />
             <source>Sharp raised by three syntonic commas</source>
-            <translation>Korsförtecknad ton höjd med tre syntoniska komma</translation>
+            <translation>Korsförtecken höjt med tre syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3663" />
             <source>Sharp lowered by two syntonic commas</source>
-            <translation>Korsförtecknad ton sänkt med två syntoniska komma</translation>
+            <translation>Korsförtecken sänkt med två syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3664" />
             <source>Sharp raised by two syntonic commas</source>
-            <translation>Korsförtecknad ton höjd med två syntoniska komma</translation>
+            <translation>Korsförtecken höjt med två syntoniska komman</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3671" />
@@ -19934,7 +19935,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/types/symnames.cpp" line="3682" />
             <location filename="../../src/engraving/types/symnames.cpp" line="3683" />
             <source>Three-quarter-tones sharp</source>
-            <translation>Trekvartstoners korsförtecken</translation>
+            <translation>Tre kvartstoners korsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3685" />
@@ -20084,12 +20085,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3788" />
             <source>Laissez vibrer (l.v.) above</source>
-            <translation>Laissez vibrer (l.v.) ovanför</translation>
+            <translation>Låt klinga (l.v.) ovanför</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3789" />
             <source>Laissez vibrer (l.v.) below</source>
-            <translation>Laissez vibrer (l.v.) nedanför</translation>
+            <translation>Låt klinga (l.v.) nedanför</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="3790" />
@@ -20490,82 +20491,82 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4252" />
             <source>Combining flag 8 (1024th) below</source>
-            <translation>Kombinerande vimpel 8 (1024-del) under</translation>
+            <translation>Kombinerande notflagga 8 (1024-del) under</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4253" />
             <source>Combining flag 8 (1024th) above</source>
-            <translation>Kombinerande vimpel 8 (1024-del) över</translation>
+            <translation>Kombinerande notflagga 8 (1024-del) över</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4254" />
             <source>Combining flag 5 (128th) below</source>
-            <translation>Kombinerande vimpel 5 (128-del) under</translation>
+            <translation>Kombinerande notflagga 5 (128-del) under</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4255" />
             <source>Combining flag 5 (128th) above</source>
-            <translation>Kombinerande vimpel 5 (128-del) över</translation>
+            <translation>Kombinerande notflagga 5 (128-del) över</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4256" />
             <source>Combining flag 2 (16th) below</source>
-            <translation>Kombinerande vimpel 2 (16-del) under</translation>
+            <translation>Kombinerande notflagga 2 (16-del) under</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4257" />
             <source>Combining flag 2 (16th) above</source>
-            <translation>Kombinerande vimpel 2 (16-del) över</translation>
+            <translation>Kombinerande notflagga 2 (16-del) över</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4258" />
             <source>Combining flag 6 (256th) below</source>
-            <translation>Kombinerande vimpel 6 (256-del) under</translation>
+            <translation>Kombinerande notflagga 6 (256-del) under</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4259" />
             <source>Combining flag 6 (256th) above</source>
-            <translation>Kombinerande vimpel 6 (256-del) över</translation>
+            <translation>Kombinerande notflagga 6 (256-del) över</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4260" />
             <source>Combining flag 3 (32nd) below</source>
-            <translation>Kombinerande vimpel 3 (32-del) under</translation>
+            <translation>Kombinerande notflagga 3 (32-del) under</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4261" />
             <source>Combining flag 3 (32nd) above</source>
-            <translation>Kombinerande vimpel 3 (32-del) över</translation>
+            <translation>Kombinerande notflagga 3 (32-del) över</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4262" />
             <source>Combining flag 7 (512th) below</source>
-            <translation>Kombinerande vimpel 7 (512-del) under</translation>
+            <translation>Kombinerande notflagga 7 (512-del) under</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4263" />
             <source>Combining flag 7 (512th) above</source>
-            <translation>Kombinerande vimpel 7 (512-del) över</translation>
+            <translation>Kombinerande notflagga 7 (512-del) över</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4264" />
             <source>Combining flag 4 (64th) below</source>
-            <translation>Kombinerande vimpel 4 (64-del) under</translation>
+            <translation>Kombinerande notflagga 4 (64-del) under</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4265" />
             <source>Combining flag 4 (64th) above</source>
-            <translation>Kombinerande vimpel 4 (64-del) över</translation>
+            <translation>Kombinerande notflagga 4 (64-del) över</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4266" />
             <source>Combining flag 1 (8th) below</source>
-            <translation>Kombinerande vimpel 1 (8-del) under</translation>
+            <translation>Kombinerande notflagga 1 (8-del) under</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4267" />
             <source>Combining flag 1 (8th) above</source>
-            <translation>Kombinerande vimpel 1 (8-del) över</translation>
+            <translation>Kombinerande notflagga 1 (8-del) över</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="4333" />
@@ -20810,12 +20811,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="5390" />
             <source>Shake</source>
-            <translation>Shake</translation>
+            <translation>Drill</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="5391" />
             <source>Shake (Muffat)</source>
-            <translation>Shake (Muffat)</translation>
+            <translation>Drill (Muffat)</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="5394" />
@@ -21105,82 +21106,82 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6136" />
             <source>Combining flag 8 (1024th) below straight</source>
-            <translation>Kombinerande vimpel 8 (1024-del) under, rak</translation>
+            <translation>Kombinerande notflagga 8 (1024-del) under, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6137" />
             <source>Combining flag 8 (1024th) above straight</source>
-            <translation>Kombinerande vimpel 8 (1024-del) över, rak</translation>
+            <translation>Kombinerande notflagga 8 (1024-del) över, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6138" />
             <source>Combining flag 5 (128th) below straight</source>
-            <translation>Kombinerande vimpel 5 (128-del) under, rak</translation>
+            <translation>Kombinerande notflagga 5 (128-del) under, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6139" />
             <source>Combining flag 5 (128th) above straight</source>
-            <translation>Kombinerande vimpel 5 (128-del) över, rak</translation>
+            <translation>Kombinerande notflagga 5 (128-del) över, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6140" />
             <source>Combining flag 2 (16th) below straight</source>
-            <translation>Kombinerande vimpel 2 (16-del) under, rak</translation>
+            <translation>Kombinerande notflagga 2 (16-del) under, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6141" />
             <source>Combining flag 2 (16th) above straight</source>
-            <translation>Kombinerande vimpel 2 (16-del) över, rak</translation>
+            <translation>Kombinerande notflagga 2 (16-del) över, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6142" />
             <source>Combining flag 6 (256th) below straight</source>
-            <translation>Kombinerande vimpel 6 (256-del) under, rak</translation>
+            <translation>Kombinerande notflagga 6 (256-del) under, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6143" />
             <source>Combining flag 6 (256th) above straight</source>
-            <translation>Kombinerande vimpel 6 (256-del) över, rak</translation>
+            <translation>Kombinerande notflagga 6 (256-del) över, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6144" />
             <source>Combining flag 3 (32nd) below straight</source>
-            <translation>Kombinerande vimpel 3 (32-del) under, rak</translation>
+            <translation>Kombinerande notflagga 3 (32-del) under, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6145" />
             <source>Combining flag 3 (32nd) above straight</source>
-            <translation>Kombinerande vimpel 3 (32-del) över, rak</translation>
+            <translation>Kombinerande notflagga 3 (32-del) över, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6146" />
             <source>Combining flag 7 (512th) below straight</source>
-            <translation>Kombinerande vimpel 7 (512-del) under, rak</translation>
+            <translation>Kombinerande notflagga 7 (512-del) under, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6147" />
             <source>Combining flag 7 (512th) above straight</source>
-            <translation>Kombinerande vimpel 7 (512-del) över, rak</translation>
+            <translation>Kombinerande notflagga 7 (512-del) över, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6148" />
             <source>Combining flag 4 (64th) below straight</source>
-            <translation>Kombinerande vimpel 4 (64-del) under, rak</translation>
+            <translation>Kombinerande notflagga 4 (64-del) under, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6149" />
             <source>Combining flag 4 (64th) above straight</source>
-            <translation>Kombinerande vimpel 4 (64-del) över, rak</translation>
+            <translation>Kombinerande notflagga 4 (64-del) över, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6150" />
             <source>Combining flag 1 (8th) below straight</source>
-            <translation>Kombinerande vimpel 1 (8-del) under, rak</translation>
+            <translation>Kombinerande notflagga 1 (8-del) under, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6151" />
             <source>Combining flag 1 (8th) above straight</source>
-            <translation>Kombinerande vimpel 1 (8-del) över, rak</translation>
+            <translation>Kombinerande notflagga 1 (8-del) över, rak</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6238" />
@@ -21205,7 +21206,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6243" />
             <source>Down mordent</source>
-            <translation>Mordent ner</translation>
+            <translation>Mordent nedåt</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/symnames.cpp" line="6244" />
@@ -21245,7 +21246,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="3255" />
             <source>Ring touch</source>
-            <translation>Snuddringning</translation>
+            <translation>Ring touch</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="3256" />
@@ -21367,17 +21368,17 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="3170" />
             <source>Upprall line</source>
-            <translation>Uppåtprall linje</translation>
+            <translation>Stigande pralldrillinje</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="3171" />
             <source>Downprall line</source>
-            <translation>Nedåtprall, linje</translation>
+            <translation>Fallande pralldrillinje</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="3172" />
             <source>Prallprall line</source>
-            <translation>Prallprall linje</translation>
+            <translation>Prallprallinje</translation>
         </message>
     </context>
     <context>
@@ -21515,22 +21516,22 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/framework/extensions/internal/extensioninstaller.cpp" line="34" />
             <location filename="../../src/framework/extensions/internal/extensioninstaller.cpp" line="100" />
             <source>Failed to install extension</source>
-            <translation>Kunde inte installera utökning</translation>
+            <translation>Det gick inte att installera tillägget</translation>
         </message>
         <message>
             <location filename="../../src/framework/extensions/internal/extensioninstaller.cpp" line="35" />
             <source>The extension does not contain a valid manifest file.</source>
-            <translation>Utökningen innehåller inte en giltig manifest-fil.</translation>
+            <translation>Tillägget saknar en giltig manifestfil.</translation>
         </message>
         <message>
             <location filename="../../src/framework/extensions/internal/extensioninstaller.cpp" line="59" />
             <source>The extension is already installed.</source>
-            <translation>Utökningen är redan installerad.</translation>
+            <translation>Tillägget är redan installerat.</translation>
         </message>
         <message>
             <location filename="../../src/framework/extensions/internal/extensioninstaller.cpp" line="66" />
             <source>This extension cannot be updated.</source>
-            <translation>Utökningen kan inte uppdateras.</translation>
+            <translation>Tillägget kan inte uppdateras.</translation>
         </message>
         <message>
             <location filename="../../src/framework/extensions/internal/extensioninstaller.cpp" line="67" />
@@ -21540,12 +21541,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/framework/extensions/internal/extensioninstaller.cpp" line="73" />
             <source>Another version of the extension “%1” is already installed (version %2). Do you want to replace it with version %3?</source>
-            <translation>En annan version av utökningen ”%1” är redan installerad (version %2). Vill du ersätta den med version %3?</translation>
+            <translation>En annan version av tillägget ”%1” är redan installerad (version %2). Vill du ersätta den med version %3?</translation>
         </message>
         <message>
             <location filename="../../src/framework/extensions/internal/extensioninstaller.cpp" line="77" />
             <source>Update extension</source>
-            <translation>Uppdatera utökning</translation>
+            <translation>Uppdatera tillägget</translation>
         </message>
         <message>
             <location filename="../../src/framework/extensions/internal/extensioninstaller.cpp" line="102" />
@@ -22227,7 +22228,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/framework/global/dataformatter.cpp" line="53" />
             <source>%n day(s) ago</source>
             <translation>
-                <numerusform>%n dagar sedan</numerusform>
+                <numerusform>%n dag sedan</numerusform>
                 <numerusform>%n dagar sedan</numerusform>
             </translation>
         </message>
@@ -22240,7 +22241,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/framework/global/dataformatter.cpp" line="63" />
             <source>%n week(s) ago</source>
             <translation>
-                <numerusform>%n veckor sedan</numerusform>
+                <numerusform>%n vecka sedan</numerusform>
                 <numerusform>%n veckor sedan</numerusform>
             </translation>
         </message>
@@ -22253,7 +22254,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/framework/global/dataformatter.cpp" line="75" />
             <source>%n month(s) ago</source>
             <translation>
-                <numerusform>%n månader sedan</numerusform>
+                <numerusform>%n månad sedan</numerusform>
                 <numerusform>%n månader sedan</numerusform>
             </translation>
         </message>
@@ -23697,7 +23698,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/importexport/guitarpro/internal/gtp/gpconverter.cpp" line="483" />
             <source>Free time</source>
             <comment>time signature</comment>
-            <translation>Fri taktart</translation>
+            <translation>Fri rytm</translation>
         </message>
         <message>
             <location filename="../../src/importexport/guitarpro/internal/gtp/gpconverter.cpp" line="1044" />
@@ -24256,12 +24257,12 @@ upptakt</translation>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="76" />
             <location filename="../../src/inspector/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="108" />
             <source>All voices on instrument</source>
-            <translation>Alla stämmor i instrument</translation>
+            <translation>Alla stämmor i instrumentet</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="115" />
             <source>All voices on this staff only</source>
-            <translation>Alla stämmor endast på den här notraden</translation>
+            <translation>Alla stämmor på enbart den här notraden</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/common/VoicesAndPositionSection.qml" line="153" />
@@ -24386,7 +24387,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/general/GeneralInspectorView.qml" line="93" />
             <source>Auto-place</source>
-            <translation>Auto-placera</translation>
+            <translation>Automatisk placering</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/general/GeneralInspectorView.qml" line="106" />
@@ -24554,7 +24555,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/measures/MeasuresInspectorView.qml" line="171" />
             <source>Keep measures on the selected system(s) together and prevent them from reflowing to the next system</source>
-            <translation>Håll ihop takterna på valt system eller valda system och hindra dem från att flyttas till nästa system.</translation>
+            <translation>Håll ihop takterna i valda system så att de inte flyttas till nästa.</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/measures/MeasuresInspectorView.qml" line="194" />
@@ -24773,12 +24774,12 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="239" />
             <source>Tick 1</source>
-            <translation>Tick 1</translation>
+            <translation>Kort taktstreck 1</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="251" />
             <source>Tick 2</source>
-            <translation>Tick 2</translation>
+            <translation>Kort taktstreck 2</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/barlines/BarlineSettings.qml" line="268" />
@@ -24862,7 +24863,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/bends/BendSettings.qml" line="111" />
             <source>On staff</source>
-            <translation>På notrad</translation>
+            <translation>På notraden</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/bends/BendSettings.qml" line="112" />
@@ -24899,7 +24900,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/bends/BendSettings.qml" line="135" />
             <source>Customize dive</source>
-            <translation>Anpassa dive</translation>
+            <translation>Anpassa dykning</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/bends/BendSettings.qml" line="135" />
@@ -25357,7 +25358,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/images/ImageSettings.qml" line="121" />
             <source>Use staff space units</source>
-            <translation>Använd notradens avståndsenhet</translation>
+            <translation>Använd notmellanrum som måttenhet</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/instrumentname/InstrumentNameSettings.qml" line="53" />
@@ -25535,7 +25536,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/lines/internal/HairpinPositionSettingsTab.qml" line="62" />
             <source>Alignment with adjacent dynamics</source>
-            <translation>Justering mot intilliggande dynamik</translation>
+            <translation>Justering mot intilliggande dynamikbeteckningar</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/lines/internal/HairpinPositionSettingsTab.qml" line="67" />
@@ -25651,7 +25652,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/lines/SlurAndTieSettings.qml" line="91" />
             <source>Laissez vibrer placement</source>
-            <translation>Laissez vibrer-placering</translation>
+            <translation>Placering av låt klinga-linjen</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/lines/SlurAndTieSettings.qml" line="91" />
@@ -25784,12 +25785,12 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/internal/NoteheadTypeSelector.qml" line="40" />
             <source>Half</source>
-            <translation>Halv</translation>
+            <translation>Halvnot</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/internal/NoteheadTypeSelector.qml" line="41" />
             <source>Whole</source>
-            <translation>Hel</translation>
+            <translation>Helnot</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/notes/internal/NoteheadTypeSelector.qml" line="42" />
@@ -26265,7 +26266,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="66" />
             <source>Dive</source>
-            <translation>Dive</translation>
+            <translation>Dykning</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="67" />
@@ -26670,7 +26671,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/ambituses/ambitussettingsmodel.cpp" line="35" />
             <source>Ambitus</source>
-            <translation>Ambitus</translation>
+            <translation>Tonomfång</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/articulations/articulationsettingsmodel.cpp" line="38" />
@@ -26695,7 +26696,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/bends/bendsettingsmodel.cpp" line="58" />
             <source>Bend/dive</source>
-            <translation>Bend/dive</translation>
+            <translation>Bend/dykning</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/bends/bendsettingsmodel.cpp" line="283" />
@@ -26940,7 +26941,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/lines/slurandtiesettingsmodel.cpp" line="54" />
             <source>Laissez vibrer</source>
-            <translation>Laissez vibrer</translation>
+            <translation>Låt klinga-linje</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/lines/slurandtiesettingsmodel.cpp" line="60" />
@@ -27402,7 +27403,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/notation/internal/instrumentsrepository.cpp" line="43" />
             <source>Other</source>
-            <translation>Annan</translation>
+            <translation>Övriga</translation>
         </message>
     </context>
     <context>
@@ -27560,8 +27561,8 @@ upptakt</translation>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/layoutpaneltreemodel.cpp" line="1036" />
             <source>This will remove the instrument(s) from the full score and all part scores.</source>
             <translation>
-                <numerusform>Detta kommer att ta bort instrumentet från partituret och alla stämmor.</numerusform>
-                <numerusform>Detta kommer att ta bort instrumenten från partituret och alla stämmor.</numerusform>
+                <numerusform>Instrumentet tas bort från hela partituret och från alla stämmor.</numerusform>
+                <numerusform>Instrumenten tas bort från hela partituret och från alla stämmor.</numerusform>
             </translation>
         </message>
         <message>
@@ -27681,7 +27682,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="182" />
             <source>Hide all measures that do not contain notation (cutaway)</source>
-            <translation>Dölj alla takter som saknar notation (dölj tomma notsystem)</translation>
+            <translation>Dölj notraden i tomma takter (cutaway)</translation>
         </message>
         <message>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/StaffSettingsPopup.qml" line="200" />
@@ -27736,12 +27737,12 @@ upptakt</translation>
             <location filename="../../src/framework/learn/qml/Muse/Learn/LearnPage.qml" line="96" />
             <location filename="../../src/framework/learn/qml/Muse/Learn/LearnPage.qml" line="103" />
             <source>Learn</source>
-            <translation>Lärande</translation>
+            <translation>Lär dig</translation>
         </message>
         <message>
             <location filename="../../src/framework/learn/qml/Muse/Learn/LearnPage.qml" line="156" />
             <source>Learn tab bar</source>
-            <translation>Flikfält för lärande</translation>
+            <translation>Flikraden på sidan Lär dig</translation>
         </message>
         <message>
             <location filename="../../src/framework/learn/qml/Muse/Learn/LearnPage.qml" line="167" />
@@ -27784,13 +27785,13 @@ Whether you are just getting started with music notation software, or are a powe
 In addition, Mastering MuseScore features a supportive community of musicians, with discussion spaces, live streams, and other related courses and services to help you create your best music. Take advantage of this opportunity to learn MuseScore from one of its most recognized experts!
 
 (Note: Mastering MuseScore is available in English only)</source>
-            <translation>Välkommen till Mastering MuseScore – den mest omfattande resursen för att lära dig använda världens populäraste notskrivningsprogram! Jag heter Marc Sabatella och jag har hjälpt till att utveckla, stödja och marknadsföra MuseScore sedan dess första utgåva för över tio år sedan.
+            <translation>Välkommen till Mastering MuseScore – den mest omfattande resursen för dig som vill lära dig världens populäraste notskrivningsprogram! Jag heter Marc Sabatella och har hjälpt till att utveckla, ge support för och marknadsföra MuseScore sedan den första versionen släpptes för över tio år sedan.
 
-Vare sig du just har börjat med notskrift, eller är en van användare som vill utforska avancerad notgravering och uppspelning, omfattar min huvudkurs på nätet, Mastering MuseScore allt du behöver för att dra största nytta av MuseScore.
+Oavsett om du är nybörjare på notskrivningsprogram eller en erfaren användare som vill utforska avancerad notgravering och uppspelningsteknik, innehåller min huvudkurs på nätet, Mastering MuseScore, allt du behöver för att få ut så mycket som möjligt av MuseScore.
 
-Dessutom har Mastering MuseScore en stödjande gemenskap av musiker med diskussionsforum och direktsändningar och andra relaterade kurser och tjänster för att hjälpa dig skapa din allra bästa musik. Passa på att lära dig MuseScore från en av dess mest erkända experter!
+I Mastering MuseScore får du också tillgång till en gemenskap där musiker stöttar varandra, med diskussionsforum, direktsändningar och fler kurser och tjänster som hjälper dig att utvecklas och skapa din bästa musik. Ta chansen att lära dig MuseScore av en av programmets mest välkända experter!
 
-(Obs: Mastering MuseScore är endast tillgänglig på engelska)</translation>
+(Obs! Mastering MuseScore finns bara på engelska.)</translation>
         </message>
         <message>
             <location filename="../../src/framework/learn/qml/Muse/Learn/learnpagemodel.cpp" line="97" />
@@ -27866,9 +27867,9 @@ Dessutom har Mastering MuseScore en stödjande gemenskap av musiker med diskussi
             <source>To load MuseSounds, open MuseSounds Manager and check that you’re running the latest version. Update if needed and restart your machine.
 
 If the issue persists, follow the steps at the troubleshooting link below.</source>
-            <translation>För att ladda MuseSounds, öppna MuseSounds Manager och kontrollera att du kör den senaste versionen. Uppdatera vid behov och starta om din maskin.
+            <translation>För att läsa in MuseSounds öppnar du MuseSounds Manager och kontrollerar att du har den senaste versionen. Uppdatera vid behov och starta om datorn.
 
-Om problemet kvarstår, följ stegen på felsökningslänken nedanför.</translation>
+Om problemet kvarstår följer du felsökningsanvisningarna via länken nedan.</translation>
         </message>
         <message>
             <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="91" />
@@ -27925,7 +27926,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="158" />
             <source>To keep MuseSounds running smoothly, MuseScore Studio needs to close briefly so MuseSounds Manager can apply the update. You’ll need to restart MuseScore Studio when the update is complete.</source>
-            <translation>För att MuseSounds ska fortsätta att fungera väl behöver MuseScore Studio stängas tillfälligt så att MuseSounds Manager kan verkställa uppdateringen. Du kommer att behöva starta om MuseScore Studio när uppdateringen har slutförts.</translation>
+            <translation>För att MuseSounds ska fortsätta fungera måste MuseScore Studio stängas en kort stund så att MuseSounds Manager kan installera uppdateringen. Du behöver starta om MuseScore Studio när uppdateringen är klar.</translation>
         </message>
         <message>
             <location filename="../../src/musesounds/internal/musesamplercheckstatusscenario.cpp" line="165" />
@@ -27991,7 +27992,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/framework/extensions/qml/Muse/Extensions/ExtensionsToolBar.qml" line="32" />
             <source>Extensions toolbar</source>
-            <translation>Verktygsfält för utökningar</translation>
+            <translation>Verktygsfält för tillägg</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/measures/InsertMeasuresPopup.qml" line="83" />
@@ -29282,7 +29283,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notation/internal/notationaccessibility.cpp" line="123" />
             <source>List selection</source>
-            <translation>Listval</translation>
+            <translation>Listmarkering</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationaccessibility.cpp" line="168" />
@@ -30170,7 +30171,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.cpp" line="1415" />
             <source>Type $:tag: into a field above, replacing the word ‘tag’ with one of the labels below. Its associated metadata will be shown on your score.</source>
-            <translation>Skriv $:tag: i ett fält ovanför, men ersätt ordet 'tag' med en av etiketterna nedanför. Dess associerade metadata kommer att visas i ditt partitur.</translation>
+            <translation>Skriv $:tag: i fältet ovan. Ersätt ”tag” med någon av etiketterna nedan. Tillhörande metadata visas i partituret.</translation>
         </message>
     </context>
     <context>
@@ -30234,7 +30235,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="50" />
             <source>Bends</source>
-            <translation>Bends</translation>
+            <translation>Gitarrböjningar</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="58" />
@@ -30269,17 +30270,17 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="131" />
             <source>Label for full bends:</source>
-            <translation>Angivelse för fulla bends:</translation>
+            <translation>Benämning för heltonsbend:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="163" />
             <source>Dives</source>
-            <translation>Dives</translation>
+            <translation>Dykningar</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="198" />
             <source>Show dive lines</source>
-            <translation>Visa dive-linjer</translation>
+            <translation>Visa linjer för dykningar</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="205" />
@@ -30304,7 +30305,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="289" />
             <source>Grace note bends/dives on tablature</source>
-            <translation>Prydnadsnot bends/dives på tabulatur</translation>
+            <translation>Bends och dykningar på ornamentnoter i tabulatur</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="296" />
@@ -30314,7 +30315,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="307" />
             <source>Align pre-bends and pre-dives</source>
-            <translation>Justera pre-bends och pre-dives</translation>
+            <translation>Justera förberedda bends och dykningar</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/BendsPage.qml" line="314" />
@@ -30614,7 +30615,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/HammerOnPullOffTappingPage.qml" line="157" />
             <source>Consecutive hammer-ons/pull-offs</source>
-            <translation>Påföljande hammer-ons/pull-offs</translation>
+            <translation>På varandra följande hammer-ons/pull-offs</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/HammerOnPullOffTappingPage.qml" line="168" />
@@ -30629,7 +30630,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/HammerOnPullOffTappingPage.qml" line="191" />
             <source>Left-hand tapping</source>
-            <translation>Vänsterhänt tapping</translation>
+            <translation>Tapping med vänster hand</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/HammerOnPullOffTappingPage.qml" line="204" />
@@ -30669,7 +30670,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/HammerOnPullOffTappingPage.qml" line="395" />
             <source>Right-hand tapping</source>
-            <translation>Högerhänt tapping</translation>
+            <translation>Tapping med höger hand</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/HammerOnPullOffTappingPage.qml" line="405" />
@@ -30720,12 +30721,12 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/LaissezVibrSection.qml" line="36" />
             <source>Laissez vibrer</source>
-            <translation>Laissez vibrer</translation>
+            <translation>Låt klinga-linje</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/LaissezVibrSection.qml" line="47" />
             <source>Minimum laissez vibrer length:</source>
-            <translation>Minsta längd för laissez vibrer:</translation>
+            <translation>Minsta längd för låt klinga-linjen:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/LaissezVibrSection.qml" line="71" />
@@ -30759,7 +30760,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/SlursSection.qml" line="116" />
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/TiesSection.qml" line="115" />
             <source>Autoplace min. distance:</source>
-            <translation>Minsta avstånd för autoplacering:</translation>
+            <translation>Minsta avstånd för automatisk placering:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/SlursSection.qml" line="143" />
@@ -30828,12 +30829,12 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="121" />
             <source>Default TAB clef</source>
-            <translation>Standard för TAB-klav</translation>
+            <translation>Förvald TAB-klav</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="128" />
             <source>Standard TAB clef</source>
-            <translation>Vanlig TAB-klav</translation>
+            <translation>Standardklav för tabulatur</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="129" />
@@ -30863,7 +30864,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="169" />
             <source>Across staves</source>
-            <translation>Korsa notrader</translation>
+            <translation>Över flera notrader</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/ClefKeyTimeSigPage.qml" line="183" />
@@ -31059,7 +31060,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="72" />
             <source>Show initial measure number</source>
-            <translation>Visa första taktnummer</translation>
+            <translation>Visa taktnumret i första takten</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="82" />
@@ -31102,12 +31103,12 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="184" />
             <source>To the barline</source>
-            <translation>Mot taktstreck</translation>
+            <translation>Mot taktstrecket</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="190" />
             <source>To the measure</source>
-            <translation>Mot takt</translation>
+            <translation>Mot takten</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="194" />
@@ -31171,7 +31172,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="328" />
             <source>Show measure number ranges</source>
-            <translation>Visa taktnummer</translation>
+            <translation>Visa intervall för taktnummer</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/MeasureNumbersPage.qml" line="374" />
@@ -31201,7 +31202,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/VoltasPage.qml" line="47" />
             <source>Voltas</source>
-            <translation>Voltor</translation>
+            <translation>Voltas</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/VoltasPage.qml" line="56" />
@@ -31231,7 +31232,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/VoltasPage.qml" line="157" />
             <source>At start of system, start volta:</source>
-            <translation>I början av system, början av volta:</translation>
+            <translation>När voltan börjar vid systemets början:</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/VoltasPage.qml" line="162" />
@@ -31251,12 +31252,12 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/VoltasPage.qml" line="196" />
             <source>To right side of barlines</source>
-            <translation>Till höger om taktstreck</translation>
+            <translation>Till höger om taktstrecken</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/qml/MuseScore/NotationScene/styledialog/VoltasPage.qml" line="202" />
             <source>To left side of barlines</source>
-            <translation>Till vänster om taktstreck</translation>
+            <translation>Till vänster om taktstrecken</translation>
         </message>
     </context>
     <context>
@@ -31512,17 +31513,17 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/widgets/timeline.cpp" line="591" />
             <source>Move meta row down one</source>
-            <translation>Flytta metarad en nedåt</translation>
+            <translation>Flytta metaraden en plats nedåt</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/timeline.cpp" line="594" />
             <source>Move meta row up one</source>
-            <translation>Flytta metarad en uppåt</translation>
+            <translation>Flytta metaraden en plats uppåt</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/timeline.cpp" line="597" />
             <source>Move meta row up/down one</source>
-            <translation>Flytta metarad en uppåt/nedåt</translation>
+            <translation>Flytta metaraden en plats uppåt/nedåt</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/timeline.cpp" line="600" />
@@ -31603,7 +31604,7 @@ Om problemet kvarstår följer du stegen via felsökningslänken nedan.</transla
         <message>
             <location filename="../../src/notationscene/widgets/timeline.cpp" line="3069" />
             <source>Context menu</source>
-            <translation>Innehållsmeny</translation>
+            <translation>Snabbmeny</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/timeline.cpp" line="3071" />
@@ -31947,13 +31948,13 @@ misslyckades.</translation>
             <location filename="../../src/palette/internal/palettecompat.cpp" line="325" />
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1806" />
             <source>Left-hand tapping</source>
-            <translation>Vänsterhänt tapping</translation>
+            <translation>Tapping med vänster hand</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecompat.cpp" line="329" />
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1810" />
             <source>Right-hand tapping</source>
-            <translation>Högerhänt tapping</translation>
+            <translation>Tapping med höger hand</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecompat.cpp" line="335" />
@@ -32219,7 +32220,7 @@ misslyckades.</translation>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1306" />
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1961" />
             <source>Ambitus</source>
-            <translation>Ambitus</translation>
+            <translation>Tonomfång</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1309" />
@@ -32496,13 +32497,13 @@ misslyckades.</translation>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1562" />
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1843" />
             <source>overdrive</source>
-            <translation>overdrive</translation>
+            <translation>överstyrning</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1563" />
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1844" />
             <source>harmonics</source>
-            <translation>harmonik</translation>
+            <translation>flageoletter</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1564" />
@@ -32936,7 +32937,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="106" />
             <source>IPA Extensions</source>
-            <translation>IPA-utökningar</translation>
+            <translation>IPA-tillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="107" />
@@ -32981,7 +32982,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="115" />
             <source>Syriac</source>
-            <translation>Syrianska</translation>
+            <translation>Syriska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="116" />
@@ -32991,7 +32992,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="117" />
             <source>Thaana</source>
-            <translation>Thaana</translation>
+            <translation>Taana</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="118" />
@@ -33001,7 +33002,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="119" />
             <source>Samaritan</source>
-            <translation>Samariska</translation>
+            <translation>Samaritiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="120" />
@@ -33031,7 +33032,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="125" />
             <source>Gurmukhi</source>
-            <translation>Gurmukhi</translation>
+            <translation>Gurmukhiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="126" />
@@ -33046,7 +33047,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="128" />
             <source>Tamil</source>
-            <translation>Tamil</translation>
+            <translation>Tamilska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="129" />
@@ -33056,7 +33057,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="130" />
             <source>Kannada</source>
-            <translation>Kannada</translation>
+            <translation>Kanaresiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="131" />
@@ -33066,17 +33067,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="132" />
             <source>Sinhala</source>
-            <translation>Sinhala</translation>
+            <translation>Singalesiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="133" />
             <source>Thai</source>
-            <translation>Thai</translation>
+            <translation>Thailändska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="134" />
             <source>Lao</source>
-            <translation>Lao</translation>
+            <translation>Laotiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="135" />
@@ -33086,7 +33087,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="136" />
             <source>Myanmar</source>
-            <translation>Myanmar</translation>
+            <translation>Burmesiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="137" />
@@ -33116,7 +33117,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="142" />
             <source>Unified Canadian Aboriginal Syllabics</source>
-            <translation>Kanadensisk urfolksstavelseskrift</translation>
+            <translation>Kanadensiska stavelsetecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="143" />
@@ -33126,7 +33127,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="144" />
             <source>Runic</source>
-            <translation>Runskrift</translation>
+            <translation>Runor</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="145" />
@@ -33136,7 +33137,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="146" />
             <source>Hanunoo</source>
-            <translation>Hanunoo</translation>
+            <translation>Hanunó’o</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="147" />
@@ -33176,7 +33177,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="154" />
             <source>New Tai Lue</source>
-            <translation>Ny Tai Lue</translation>
+            <translation>Tai Lue</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="155" />
@@ -33186,7 +33187,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="156" />
             <source>Buginese</source>
-            <translation>Buginska</translation>
+            <translation>Buginesiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="157" />
@@ -33196,7 +33197,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="158" />
             <source>Combining Diacritical Marks Extended</source>
-            <translation>Kombinerande diakritiska tecken, utökad</translation>
+            <translation>Utökade kombinerande diakritiska tecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="159" />
@@ -33216,12 +33217,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="162" />
             <source>Lepcha</source>
-            <translation>Lepcha</translation>
+            <translation>Rong</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="163" />
             <source>Ol Chiki</source>
-            <translation>Ol Chiki</translation>
+            <translation>Ol-chiki</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="164" />
@@ -33241,17 +33242,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="167" />
             <source>Vedic Extensions</source>
-            <translation>Vediska utökningar</translation>
+            <translation>Vediska tillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="168" />
             <source>Phonetic Extensions</source>
-            <translation>Fonetiska utökningar</translation>
+            <translation>Fonetiska tillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="169" />
             <source>Phonetic Extensions Supplement</source>
-            <translation>Fonetiska utökningar, tillägg</translation>
+            <translation>Kompletterande fonetiska tillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="170" />
@@ -33361,7 +33362,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="191" />
             <source>Supplemental Arrows-A</source>
-            <translation>Tilläggspilar-A</translation>
+            <translation>Piltillägg-A</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="192" />
@@ -33371,7 +33372,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="193" />
             <source>Supplemental Arrows-B</source>
-            <translation>Tilläggspilar-B</translation>
+            <translation>Piltillägg-B</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="194" />
@@ -33381,7 +33382,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="195" />
             <source>Supplemental Mathematical Operators</source>
-            <translation>Tillägg till matematiska operatorer</translation>
+            <translation>Matematiska operatortillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="196" />
@@ -33411,12 +33412,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="201" />
             <source>Tifinagh</source>
-            <translation>Tifinagh</translation>
+            <translation>Tifinaghiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="202" />
             <source>Ethiopic Extended</source>
-            <translation>Etiopiska utökad</translation>
+            <translation>Utökade etiopiska tecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="203" />
@@ -33426,12 +33427,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="204" />
             <source>Supplemental Punctuation</source>
-            <translation>Tilläggspunktering</translation>
+            <translation>Tillägg till skiljetecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="205" />
             <source>CJK Radicals Supplement</source>
-            <translation>Tillägg till CJK-radikaler</translation>
+            <translation>CJK-ordstamstillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="206" />
@@ -33476,7 +33477,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="214" />
             <source>Bopomofo Extended</source>
-            <translation>Bopomofo utökad</translation>
+            <translation>Utökade Bopomofo-tecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="215" />
@@ -33486,7 +33487,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="216" />
             <source>Katakana Phonetic Extensions</source>
-            <translation>Katakana, fonetiska utökningar</translation>
+            <translation>Fonetiska katakana-tillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="217" />
@@ -33501,7 +33502,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="219" />
             <source>CJK Unified Ideographs Extension A</source>
-            <translation>Utökning A av förenade CJK-ideografer</translation>
+            <translation>Enhetliga CJK-ideograftillägg A</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="220" />
@@ -33531,17 +33532,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="225" />
             <source>Vai</source>
-            <translation>Vai</translation>
+            <translation>Vaj</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="226" />
             <source>Cyrillic Extended-B</source>
-            <translation>Kyrilliska utökad-B</translation>
+            <translation>Utökade kyrilliska tecken B</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="227" />
             <source>Bamum</source>
-            <translation>Bamum</translation>
+            <translation>Bamunska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="228" />
@@ -33556,7 +33557,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="230" />
             <source>Syloti Nagri</source>
-            <translation>Sylogi Nagri</translation>
+            <translation>Syloti Nagri</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="231" />
@@ -33576,12 +33577,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="234" />
             <source>Devanagari Extended</source>
-            <translation>Devanagari utökad</translation>
+            <translation>Utökade Devanagari-tecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="235" />
             <source>Kayah Li</source>
-            <translation>Kayan Li</translation>
+            <translation>Kaya Li</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="236" />
@@ -33591,17 +33592,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="237" />
             <source>Hangul Jamo Extended-A</source>
-            <translation>Hangul Jamo utökad-A</translation>
+            <translation>Utökade Hangul Jamo-tecken A</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="238" />
             <source>Javanese</source>
-            <translation>Javanesiska</translation>
+            <translation>Javanska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="239" />
             <source>Myanmar Extended-B</source>
-            <translation>Burmesiska, utökad-B</translation>
+            <translation>Utökade burmesiska tecken B</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="240" />
@@ -33611,22 +33612,22 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="241" />
             <source>Myanmar Extended-A</source>
-            <translation>Burmesiska utökad-A</translation>
+            <translation>Utökade burmesiska tecken A</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="242" />
             <source>Tai Viet</source>
-            <translation>Tai Vet</translation>
+            <translation>Tai Viet</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="243" />
             <source>Meetei Mayek Extensions</source>
-            <translation>Meetei Mayek, tillägg</translation>
+            <translation>Meetei Mayek-tillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="244" />
             <source>Ethiopic Extended-A</source>
-            <translation>Etiopiska utökad-A</translation>
+            <translation>Utökade etiopiska tecken A</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="245" />
@@ -33641,7 +33642,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="247" />
             <source>Meetei Mayek</source>
-            <translation>Meetei Mayek</translation>
+            <translation>Meitei Mayek</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="248" />
@@ -33651,7 +33652,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="249" />
             <source>Hangul Jamo Extended-B</source>
-            <translation>Hangul Jamo utökad-B</translation>
+            <translation>Utökade Hangul Jamo-tecken B</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="250" />
@@ -33691,7 +33692,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="257" />
             <source>Variation Selectors</source>
-            <translation>Variantväljare</translation>
+            <translation>Variationsväljare</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="258" />
@@ -33761,7 +33762,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="271" />
             <source>Lycian</source>
-            <translation>Lyciska</translation>
+            <translation>Lykiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="272" />
@@ -33781,17 +33782,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="275" />
             <source>Gothic</source>
-            <translation>Gotisk</translation>
+            <translation>Gotiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="276" />
             <source>Old Permic</source>
-            <translation>Fornpermisk</translation>
+            <translation>Fornpermiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="277" />
             <source>Ugaritic</source>
-            <translation>Ugaritisk</translation>
+            <translation>Ugaritiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="278" />
@@ -33806,12 +33807,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="280" />
             <source>Shavian</source>
-            <translation>Shavian</translation>
+            <translation>Shawiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="281" />
             <source>Osmanya</source>
-            <translation>Osmanya</translation>
+            <translation>Osmanja</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="282" />
@@ -33821,17 +33822,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="283" />
             <source>Elbasan</source>
-            <translation>Elbasan</translation>
+            <translation>Elbasiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="284" />
             <source>Caucasian Albanian</source>
-            <translation>Kaukasisk albanska</translation>
+            <translation>Kaukasiska albanska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="285" />
             <source>Linear A</source>
-            <translation>Linear A</translation>
+            <translation>Linjär A</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="286" />
@@ -33841,12 +33842,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="287" />
             <source>Imperial Aramaic</source>
-            <translation>Kejserlig arameiska</translation>
+            <translation>Imperisk arameiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="288" />
             <source>Palmyrene</source>
-            <translation>Palmyriska</translation>
+            <translation>Palmyreniska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="289" />
@@ -33876,27 +33877,27 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="294" />
             <source>Meroitic Cursive</source>
-            <translation>Meroitisk kursivskrift</translation>
+            <translation>Kursiv-meroitiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="295" />
             <source>Kharoshthi</source>
-            <translation>Kharoshthi</translation>
+            <translation>Kharoshti</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="296" />
             <source>Old South Arabian</source>
-            <translation>Gammal sydarabiska</translation>
+            <translation>Fornsydarabiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="297" />
             <source>Old North Arabian</source>
-            <translation>Gammal nordarabiska</translation>
+            <translation>Fornnordarabiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="298" />
             <source>Manichaean</source>
-            <translation>Manikeiska</translation>
+            <translation>Manikeanska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="299" />
@@ -33906,17 +33907,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="300" />
             <source>Inscriptional Parthian</source>
-            <translation>Inskriftspartiska</translation>
+            <translation>Tidig parthianska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="301" />
             <source>Inscriptional Pahlavi</source>
-            <translation>Inskriftpahlaviska</translation>
+            <translation>Tidig pahlavi</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="302" />
             <source>Psalter Pahlavi</source>
-            <translation>Psaltarpahlaviska</translation>
+            <translation>Psaltaren-pahlavi</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="303" />
@@ -33941,12 +33942,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="307" />
             <source>Yezidi</source>
-            <translation>Yezidi</translation>
+            <translation>Yazidiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="308" />
             <source>Old Sogdian</source>
-            <translation>Fornsogdiska</translation>
+            <translation>Gammalsogdiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="309" />
@@ -33956,7 +33957,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="310" />
             <source>Chorasmian</source>
-            <translation>Chorasmiska</translation>
+            <translation>Khwarezmiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="311" />
@@ -33966,12 +33967,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="312" />
             <source>Brahmi</source>
-            <translation>Brahmi</translation>
+            <translation>Brami</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="313" />
             <source>Kaithi</source>
-            <translation>Kaithi</translation>
+            <translation>Kaithiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="314" />
@@ -33986,7 +33987,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="316" />
             <source>Mahajani</source>
-            <translation>Mahajani</translation>
+            <translation>Mahajaniska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="317" />
@@ -34001,27 +34002,27 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="319" />
             <source>Khojki</source>
-            <translation>Khojki</translation>
+            <translation>Khojkiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="320" />
             <source>Multani</source>
-            <translation>Multani</translation>
+            <translation>Multaniska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="321" />
             <source>Khudawadi</source>
-            <translation>Khudawadi</translation>
+            <translation>Sindhiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="322" />
             <source>Grantha</source>
-            <translation>Grantha</translation>
+            <translation>Gammaltamilska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="323" />
             <source>Newa</source>
-            <translation>Newa</translation>
+            <translation>Newariska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="324" />
@@ -34031,12 +34032,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="325" />
             <source>Siddham</source>
-            <translation>Siddham</translation>
+            <translation>Siddhamska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="326" />
             <source>Modi</source>
-            <translation>Modi</translation>
+            <translation>Modiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="327" />
@@ -34046,7 +34047,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="328" />
             <source>Takri</source>
-            <translation>Takri</translation>
+            <translation>Takritiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="329" />
@@ -34056,12 +34057,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="330" />
             <source>Dogra</source>
-            <translation>Dogra</translation>
+            <translation>Dogriska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="331" />
             <source>Warang Citi</source>
-            <translation>Warang Citi</translation>
+            <translation>Varang Kshiti</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="332" />
@@ -34076,7 +34077,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="334" />
             <source>Zanabazer Square</source>
-            <translation>Zanabazer kantig</translation>
+            <translation>Zanabazar Square</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="335" />
@@ -34086,32 +34087,32 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="336" />
             <source>Pau Cin Hau</source>
-            <translation>Pau Cin Hau</translation>
+            <translation>Pau Cin Hau-skrift</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="337" />
             <source>Bhaiksuki</source>
-            <translation>Bhaiksuki</translation>
+            <translation>Bhaiksukiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="338" />
             <source>Marchen</source>
-            <translation>Marchen</translation>
+            <translation>Marchenska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="339" />
             <source>Masaram Gondi</source>
-            <translation>Masaram Gondi</translation>
+            <translation>Masaram-gondi</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="340" />
             <source>Gunjala Gondi</source>
-            <translation>Gunjala Gondi</translation>
+            <translation>Gunjalgondiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="341" />
             <source>Makasar</source>
-            <translation>Makasar</translation>
+            <translation>Makasariska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="342" />
@@ -34151,7 +34152,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="349" />
             <source>Anatolian Hieroglyphs</source>
-            <translation>Anatoliska hieroglyfer</translation>
+            <translation>Hittitiska hieroglyfer</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="350" />
@@ -34161,17 +34162,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="351" />
             <source>Mro</source>
-            <translation>Mro</translation>
+            <translation>Mru</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="352" />
             <source>Bassa Vah</source>
-            <translation>Bassa Vah</translation>
+            <translation>Bassaiska vah</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="353" />
             <source>Pahawh Hmong</source>
-            <translation>Pahawh Hmong</translation>
+            <translation>Pahaw mong</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="354" />
@@ -34206,17 +34207,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="360" />
             <source>Kana Supplement</source>
-            <translation>Kana, tillägg</translation>
+            <translation>Kana-tillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="361" />
             <source>Kana Extended-A</source>
-            <translation>Kana utökad-A</translation>
+            <translation>Utökade kana-tecken A</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="362" />
             <source>Small Kana Extension</source>
-            <translation>Små Kana, utökning</translation>
+            <translation>Små kana-tillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="363" />
@@ -34291,7 +34292,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="377" />
             <source>Adlam</source>
-            <translation>Adlam</translation>
+            <translation>Adlamiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="378" />
@@ -34366,12 +34367,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="392" />
             <source>Supplemental Arrows-C</source>
-            <translation>Tilläggspilar-C</translation>
+            <translation>Piltillägg-C</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="393" />
             <source>Supplemental Symbols and Pictographs</source>
-            <translation>Tilläggssymboler och piktogram</translation>
+            <translation>Symbol- och piktogramtillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="394" />
@@ -34391,22 +34392,22 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="397" />
             <source>CJK Unified Ideographs Extension B</source>
-            <translation>Utökning B av förenade CJK-ideografer</translation>
+            <translation>Enhetliga CJK-ideograftillägg B</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="398" />
             <source>CJK Unified Ideographs Extension C</source>
-            <translation>Utökning C av förenade CJK-ideografer</translation>
+            <translation>Enhetliga CJK-ideograftillägg C</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="399" />
             <source>CJK Unified Ideographs Extension D</source>
-            <translation>Utökning D av förenade CJK-ideografer</translation>
+            <translation>Enhetliga CJK-ideograftillägg D</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="400" />
             <source>CJK Compatibility Ideographs Supplement</source>
-            <translation>CJK-kompatibilitet ideogramtillägg</translation>
+            <translation>Tillägg till CJK-kompatibilitetsideografer</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="401" />
@@ -34416,7 +34417,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="402" />
             <source>Variation Selectors Supplement</source>
-            <translation>Tillägg till variantväljare</translation>
+            <translation>Variationsväljartillägg</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="403" />
@@ -34439,7 +34440,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="627" />
             <source>Audio is processed in the background while you work. To trigger processing yourself, turn off automatic processing in Preferences &gt; Audio &amp; MIDI &gt; Online sounds.</source>
-            <translation>Ljud behandlas i bakgrunden medan du arbetar. För att utlösa behandling manuellt, stäng av automatisk behandling i Inställningar &gt; Ljud &amp; MIDI &gt; Online-ljud.</translation>
+            <translation>Ljudet behandlas i bakgrunden medan du arbetar. Om du vill starta behandlingen manuellt stänger du av automatisk behandling under Inställningar &gt; Ljud &amp; MIDI &gt; Online-ljud.</translation>
         </message>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="641" />
@@ -34451,7 +34452,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/appshell/qml/MuseScore/AppShell/NotationPage/NotationPage.qml" line="642" />
             <source>Click to manually process online sounds.</source>
-            <translation>Klicka för att manuellt behandla online-ljud.</translation>
+            <translation>Klicka här för att behandla onlineljud manuellt.</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/internal/AudioResourceControl.qml" line="99" />
@@ -34554,17 +34555,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/OnlineSoundsStatusView.qml" line="109" />
             <source>Processing online sounds</source>
-            <translation>Behandlar online-ljud</translation>
+            <translation>Behandlar onlineljud</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/OnlineSoundsStatusView.qml" line="114" />
             <source>Process online sounds</source>
-            <translation>Behandla online-ljud</translation>
+            <translation>Behandla onlineljud</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/OnlineSoundsStatusView.qml" line="117" />
             <source>Online sounds processed</source>
-            <translation>Online-ljud har behandlats</translation>
+            <translation>Onlineljudet har behandlats</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/PlaybackToolBar.qml" line="40" />
@@ -34619,34 +34620,34 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/internal/onlinesoundscontroller.cpp" line="180" />
             <source>This may be due to a poor internet connection or server issue. Your score will still play, but some sounds may be missing. Please check your connection, and make sure MuseHub is running and you are logged in. &lt;a href="%1"&gt;Learn more here&lt;/a&gt;.</source>
-            <translation>Det kan bero på en dålig internetanslutning eller ett serverproblem. Partituret spelas ändå upp, men vissa ljud kan saknas. Kontrollera anslutningen och att MuseHub körs och att du är inloggad. &lt;a href="%1"&gt;Läs mer&lt;/a&gt;.</translation>
+            <translation>Det kan bero på problem med internetanslutningen eller servern. Partituret spelas ändå upp, men vissa ljud kan saknas. Kontrollera anslutningen och att MuseHub körs och att du är inloggad. &lt;a href="%1"&gt;Läs mer&lt;/a&gt;.</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/onlinesoundscontroller.cpp" line="186" />
             <location filename="../../src/playback/qml/MuseScore/Playback/onlinesoundsstatusmodel.cpp" line="117" />
             <source>Some online sounds aren’t ready yet</source>
-            <translation>Vissa online-ljud är inte klara än</translation>
+            <translation>Vissa onlineljud är inte klara än</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/onlinesoundscontroller.cpp" line="220" />
             <source>You’ve reached your current render limit for %1. You will be able to process online sounds again after your quota resets on %2. More info: &lt;a href="%3"&gt;%3&lt;/a&gt;.</source>
-            <translation>Du har uppnått din nuvarande renderingsgräns för %1. Du kommer att kunna behandla online-ljud igen efter att din kvot nollställs den %2. Mer info: &lt;a href="%3"&gt;%3&lt;/a&gt;.</translation>
+            <translation>Du har nått renderingsgränsen för %1. Du kan behandla onlineljud igen när kvoten återställs den %2. Mer information: &lt;a href="%3"&gt;%3&lt;/a&gt;.</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/onlinesoundscontroller.cpp" line="227" />
             <location filename="../../src/playback/qml/MuseScore/Playback/onlinesoundsstatusmodel.cpp" line="119" />
             <source>Unable to process online sounds</source>
-            <translation>Kan inte behandla online-ljud</translation>
+            <translation>Det går inte att behandla onlineljud</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/onlinesoundscontroller.cpp" line="244" />
             <source>Are you sure you want to clear online sounds cache?</source>
-            <translation>Är du säker på att du vill rensa cachen för online-ljud?</translation>
+            <translation>Vill du rensa cacheminnet för onlineljud?</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/onlinesoundscontroller.cpp" line="245" />
             <source>This will delete online sounds data stored on your computer for this score. Online sounds processing will try to restart immediately.</source>
-            <translation>Detta kommer att ta bort online-ljuddata som lagrats på din dator för det här partituret. Online-ljudbehandling kommer att börja om omedelbart.</translation>
+            <translation>Det här tar bort data för onlineljud från datorn för det här partituret. Behandlingen av onlineljud försöker starta om direkt.</translation>
         </message>
         <message>
             <location filename="../../src/playback/internal/playbackcontroller.cpp" line="93" />
@@ -34748,12 +34749,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/mixerpanelmodel.cpp" line="555" />
             <source>Master</source>
-            <translation>Master</translation>
+            <translation>Huvudutgång</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/onlinesoundsstatusmodel.cpp" line="47" />
             <source>You’ve reached your current render limit for %1. You will be able to process online sounds again after your quota resets on %2.</source>
-            <translation>Du har uppnått din nuvarande renderingsgräns för %1. Du kommer att kunna behandla online-ljud igen efter att din kvot nollställs den %2.</translation>
+            <translation>Du har nått renderingsgränsen för %1. Du kan behandla onlineljud igen när kvoten återställs den %2.</translation>
         </message>
         <message>
             <location filename="../../src/playback/qml/MuseScore/Playback/onlinesoundsstatusmodel.cpp" line="132" />
@@ -34913,7 +34914,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/BrailleSection.qml" line="31" />
             <source>Enable/disable</source>
-            <translation>Aktivera/avaktivera</translation>
+            <translation>Aktivera/inaktivera</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/BrailleSection.qml" line="40" />
@@ -35198,7 +35199,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NoteColorsSection.qml" line="58" />
             <source>Color guitar bends and hammer-ons/pull-offs outside of playable range</source>
-            <translation>Färgmarkera gitarr-bends och hammer-ons/pull-offs utanför spelbart register</translation>
+            <translation>Färgmarkera gitarrböjningar och hammer-ons/pull-offs utanför spelområdet</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NoteInputSection.qml" line="33" />
@@ -35239,7 +35240,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NoteInputSection.qml" line="89" />
             <source>On staff</source>
-            <translation>På notrad</translation>
+            <translation>På notraden</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NotePreviewSection.qml" line="53" />
@@ -35264,7 +35265,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NotePreviewSection.qml" line="113" />
             <source>Play chord symbols and Nashville numbers</source>
-            <translation>Spela ackordsymboler och Nashville-siffror</translation>
+            <translation>Spela ackordsymboler och Nashville-notation</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/NotePreviewSection.qml" line="130" />
@@ -35294,7 +35295,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/VoiceAssignmentSection.qml" line="39" />
             <source>When entered, dynamics and hairpins should affect</source>
-            <translation>När de används ska dynamiker påverka</translation>
+            <translation>När de infogas ska dynamikbeteckningar och crescendo-/diminuendopilar påverka</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/NoteInput/VoiceAssignmentSection.qml" line="46" />
@@ -35314,17 +35315,17 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/OnlineSoundsSection.qml" line="52" />
             <source>Show error dialog when online sounds cannot be processed</source>
-            <translation>Visa feldialog när online-ljud inte kan behandlas</translation>
+            <translation>Visa en feldialogruta om onlineljud inte kan behandlas</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/OnlineSoundsSection.qml" line="68" />
             <source>Automatically process online sounds in the background</source>
-            <translation>Behandla automatiskt online-ljud i bakgrunden</translation>
+            <translation>Behandla automatiskt onlineljud i bakgrunden</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/OnlineSoundsSection.qml" line="102" />
             <source>To process online sounds, press ‘Process online sounds’ in the status bar at the bottom of the app window</source>
-            <translation>För att behandla online-ljud, tryck 'Behandla online-ljud' i statusfältet längst ned i programfönstret</translation>
+            <translation>Om du vill behandla onlineljud klickar du på ”Behandla onlineljud” i statusfältet längst ned i programfönstret</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/OnlineSoundsSection.qml" line="113" />
@@ -35763,7 +35764,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/PlaybackQualitySection.qml" line="41" />
             <source>Use warmer instrument sound (MS Basic/SoundFont only)</source>
-            <translation>Använd varmare instrumentljud (endast MS Basic/SoundFont)</translation>
+            <translation>Använd ett varmare instrumentljud (endast MS Basic/SoundFont)</translation>
         </message>
     </context>
     <context>
@@ -35979,7 +35980,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="175" />
             <source>New &amp; recent</source>
-            <translation>Nya &amp; senaste</translation>
+            <translation>Nya och &amp;senast använda partitur</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="183" />
@@ -36030,7 +36031,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ScoresPage.qml" line="424" />
             <source>Open other…</source>
-            <translation>Öppna annat…</translation>
+            <translation>Öppna ett annat partitur…</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/UploadProgressDialog.qml" line="48" />
@@ -36541,7 +36542,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ConvertFileToScoreDialog.qml" line="35" />
             <source>Convert file to score</source>
-            <translation>Konvertera fil till noter</translation>
+            <translation>Konvertera fil till partitur</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ConvertFileToScoreDialog.qml" line="55" />
@@ -36562,7 +36563,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ConvertFileToScoreDialog.qml" line="69" />
             <source>Convert a file to score</source>
-            <translation>Konvertera en fil till noter</translation>
+            <translation>Konvertera en fil till partitur</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/FileRequirements.qml" line="66" />
@@ -36710,7 +36711,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/convertfiletoscorescenario.cpp" line="191" />
             <source>Continue converting</source>
-            <translation>Fortsätt konvertering</translation>
+            <translation>Fortsätt konvertera</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/convertfiletoscorescenario.cpp" line="198" />
@@ -36724,7 +36725,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/tests/convertfiletoscorescenario_tests.cpp" line="1465" />
             <location filename="../../src/project/tests/convertfiletoscorescenario_tests.cpp" line="1512" />
             <source>Processing will be canceled and this score will be removed from your scores.</source>
-            <translation>Behandling kommer att avbrytas och partituret kommer att tas bort från dina partitur.</translation>
+            <translation>Konverteringen avbryts och partituret tas bort från din lista över partitur.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/convertfiletoscorescenario.cpp" line="427" />
@@ -36869,7 +36870,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/internal/convertfiletoscorescenario.cpp" line="514" />
             <location filename="../../src/project/tests/convertfiletoscorescenario_tests.cpp" line="634" />
             <source>Too many files selected</source>
-            <translation>För många filer valda</translation>
+            <translation>För många filer har valts</translation>
         </message>
         <message>
             <source>You can convert up to %1 images at a time. Remove some images and try again.</source>
@@ -36879,7 +36880,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/internal/convertfiletoscorescenario.cpp" line="522" />
             <location filename="../../src/project/tests/convertfiletoscorescenario_tests.cpp" line="644" />
             <source>Too many images selected</source>
-            <translation>Du har valt för många bilder</translation>
+            <translation>För många bilder har valts</translation>
         </message>
         <message>
             <source>Upload more</source>
@@ -36902,7 +36903,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="203" />
             <source>Convert more</source>
-            <translation>Konvertera mer</translation>
+            <translation>Konvertera fler filer</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ConvertFileProcessingDialog.qml" line="212" />
@@ -36961,7 +36962,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityRatingPanel.qml" line="99" />
             <source>Bad</source>
             <extracomment>Button to rate the quality of a converted score as bad</extracomment>
-            <translation>Dåliga</translation>
+            <translation>Dålig</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/ScoreQualityRatingPanel.qml" line="36" />
@@ -36981,7 +36982,7 @@ misslyckades: %2</translation>
             <location filename="../../src/project/qml/MuseScore/Project/tests/convertfiletoscoremodel_tests.cpp" line="403" />
             <source>%1 max</source>
             <extracomment>%1 is a pre-formatted file size including units, e.g. "20 MB max"; shown as a short label/badge</extracomment>
-            <translation>%1 max</translation>
+            <translation>Max %1</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/ConvertFileToScore/convertfiletoscoremodel.cpp" line="69" />
@@ -37293,7 +37294,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="104" />
             <source>Clear selection</source>
-            <translation>Töm val</translation>
+            <translation>Avmarkera alla</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/ExportDialog.qml" line="123" />
@@ -37392,12 +37393,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MnxSettingsPage.qml" line="32" />
             <source>Disable to let the importing app choose beam groupings.</source>
-            <translation>Avaktivera för att låta importprogrammet välja balkgrupperingar.</translation>
+            <translation>Inaktivera för att låta importprogrammet välja balkgrupperingar.</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MnxSettingsPage.qml" line="34" />
             <source>Enable to export the staff line of every rest. Disable to let the importing app decide.</source>
-            <translation>Aktivera för att exportera vilken notlinje varje paus ligger på. Avaktivera för att låta importprogrammet avgöra placeringen.</translation>
+            <translation>Aktivera för att exportera vilken notlinje varje paus ligger på. Inaktivera för att låta importprogrammet avgöra placeringen.</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Export/MnxSettingsPage.qml" line="38" />
@@ -38441,7 +38442,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="364" />
             <source>We will need to generate a new MP3 for web playback.</source>
-            <translation>Vi kommer att behöva skapa en ny MP3 för webbuppspelning.</translation>
+            <translation>En ny MP3-fil måste skapas för webbuppspelning.</translation>
         </message>
         <message>
             <location filename="../../src/project/internal/opensaveprojectscenario.cpp" line="366" />
@@ -38671,7 +38672,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/framework/midiremote/qml/Muse/MidiRemote/internal/MidiMappingBottomPanel.qml" line="43" />
             <source>MIDI mapping bottom panel</source>
-            <translation>Nedre panelen för MIDI-mappning</translation>
+            <translation>Nedre MIDI-mappningspanel</translation>
         </message>
         <message>
             <location filename="../../src/framework/midiremote/qml/Muse/MidiRemote/internal/MidiMappingBottomPanel.qml" line="55" />
@@ -38867,7 +38868,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/framework/global/io/ioretcodes.h" line="61" />
             <source>An error occurred when making a path</source>
-            <translation>Ett fel uppstod när sökväg skapades</translation>
+            <translation>Ett fel uppstod när en sökväg skapades</translation>
         </message>
         <message>
             <location filename="../../src/framework/global/io/ioretcodes.h" line="62" />
@@ -39345,7 +39346,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/engraving/dom/playcounttext.cpp" line="53" />
             <source>Update play count text</source>
-            <translation>Uppdatera spelantalstext</translation>
+            <translation>Uppdatera texten för antal uppspelningar</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/unrollrepeats.cpp" line="101" />
@@ -39365,7 +39366,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/engraving/editing/edit.cpp" line="2301" />
             <source>Toggle laissez vibrer</source>
-            <translation>Laissez vibrer på/av</translation>
+            <translation>Låt klinga på/av</translation>
         </message>
         <message>
             <location filename="../../src/engraving/editing/edit.cpp" line="4590" />
@@ -39446,7 +39447,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/bends/bendsettingsmodel.cpp" line="455" />
             <source>Edit bend curve</source>
-            <translation>Redigera bend-kurva</translation>
+            <translation>Redigera bendkurva</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/frames/fretframe/fretframechordlistmodel.cpp" line="106" />
@@ -39980,7 +39981,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="6387" />
             <source>Realize chord symbols</source>
-            <translation>Realisera ackordsymboler</translation>
+            <translation>Konvertera ackordsymboler till noter</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="6398" />
@@ -40028,12 +40029,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="6505" />
             <source>Respell pitches with sharps</source>
-            <translation>Stava om tonhöjd med korsförtecken</translation>
+            <translation>Stava om tonhöjder med korsförtecken</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="6512" />
             <source>Respell pitches with flats</source>
-            <translation>Stava om tonhöjd med b-förtecken</translation>
+            <translation>Stava om tonhöjder med b-förtecken</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="6519" />
@@ -40134,7 +40135,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="7995" />
             <source>Enter guitar bend</source>
-            <translation>Mata in gitarr-bend</translation>
+            <translation>Infoga gitarrbend</translation>
         </message>
         <message>
             <location filename="../../src/notation/internal/notationinteraction.cpp" line="8064" />
@@ -40501,7 +40502,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/framework/update/internal/appupdatescenario.cpp" line="177" />
             <source>Sorry - please try again later</source>
-            <translation>Ledsen - prova igen senare</translation>
+            <translation>Tyvärr, försök igen senare</translation>
         </message>
         <message>
             <location filename="../../src/framework/update/internal/appupdatescenario.cpp" line="191" />
@@ -40582,7 +40583,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/framework/workspace/qml/Muse/Workspace/workspacelistmodel.cpp" line="225" />
             <source>This action will reset your workspace to its factory default layout and cannot be undone. Do you want to continue?</source>
-            <translation>Detta kommer att återställa din arbetsyta till standardlayouten och kan inte ångras. Vill du fortsätta?</translation>
+            <translation>Åtgärden återställer arbetsytan till standardlayouten och kan inte ångras. Vill du fortsätta?</translation>
         </message>
         <message>
             <location filename="../../src/framework/workspace/qml/Muse/Workspace/workspacelistmodel.cpp" line="228" />
