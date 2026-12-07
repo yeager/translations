@@ -16348,7 +16348,7 @@
 
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:9294
-@@ -18964,19 +18747,20 @@
+@@ -18964,20 +18747,13 @@
  "Returns a row vector of a point on the line plot corresponding to the "
  "current mouse location. If the line plot is not visible, then prints an "
  "error and returns <constant>null</constant>. In this case you should run "
@@ -16356,39 +16356,72 @@
 -"or <link linkend=\"gel-function-LinePlotClear\"><function>LinePlotClear</"
 -"function></link> to put the graphing window into the line plot mode. See "
 -"also <link linkend=\"gel-function-"
+-"LinePlotWaitForClick\"><function>LinePlotWaitForClick</function></link>."
+-msgstr ""
+-"Returnerar en radvektor för en punkt på linjegrafen som motsvarar den "
+-"aktuella positionen för musen. Om linjegrafen inte är synlig skrivs ett fel "
+-"ut och <constant>null</constant> returneras. I detta fall bör du köra <link "
+-"linkend=\"gel-function-LinePlot\"><function>LinePlot</function></link> eller "
+-"<link linkend=\"gel-function-LinePlotClear\"><function>LinePlotClear</"
+-"function></link> för att ställa graffönstret i linjegrafsläget. Se även "
+-"<link linkend=\"gel-function-"
 +"<link linkend=\"gel-function-LinePlot\"><function>LinePlot</function></link>"
 +" or <link linkend=\"gel-function-"
 +"LinePlotClear\"><function>LinePlotClear</function></link> to put the "
 +"graphing window into the line plot mode. See also <link linkend=\"gel-"
 +"function-"
  "LinePlotWaitForClick\"><function>LinePlotWaitForClick</function></link>."
- msgstr ""
- "Returnerar en radvektor för en punkt på linjegrafen som motsvarar den "
- "aktuella positionen för musen. Om linjegrafen inte är synlig skrivs ett fel "
- "ut och <constant>null</constant> returneras. I detta fall bör du köra <link "
--"linkend=\"gel-function-LinePlot\"><function>LinePlot</function></link> eller "
--"<link linkend=\"gel-function-LinePlotClear\"><function>LinePlotClear</"
--"function></link> för att ställa graffönstret i linjegrafsläget. Se även "
--"<link linkend=\"gel-function-"
-+"linkend=\"gel-function-LinePlot\"><function>LinePlot</function></link> eller"
-+" <link linkend=\"gel-function-"
-+"LinePlotClear\"><function>LinePlotClear</function></link> för att ställa "
-+"graffönstret i linjegrafsläget. Se även <link linkend=\"gel-function-"
- "LinePlotWaitForClick\"><function>LinePlotWaitForClick</function></link>."
++msgstr "Returnerar en radvektor med den punkt på linjegrafen som motsvarar muspekarens aktuella position. Om linjegrafen inte visas skrivs ett felmeddelande ut och <constant>null</constant> returneras. Kör i så fall <link linkend=\"gel-function-LinePlot\"><function>LinePlot</function></link> eller <link linkend=\"gel-function-LinePlotClear\"><function>LinePlotClear</function></link> för att växla graffönstret till linjegrafsläge. Se även <link linkend=\"gel-function-LinePlotWaitForClick\"><function>LinePlotWaitForClick</function></link>."
 
  #. (itstool) path: varlistentry/term
-@@ -19022,18 +18806,19 @@
+ #: C/genius.xml:9310
+@@ -18988,31 +18764,31 @@
+ #: C/genius.xml:9312
+ #, no-wrap
+ msgid "LinePlotParametric (xfunc,yfunc,...)"
+-msgstr "LinePlotParametric (xfunk,yfunk,...)"
++msgstr "LinePlotParametric (xfunktion,yfunktion,...)"
+
+ #. (itstool) path: listitem/synopsis
+ #: C/genius.xml:9313
+ #, no-wrap
+ msgid "LinePlotParametric (xfunc,yfunc,t1,t2,tinc)"
+-msgstr "LinePlotParametric (xfunk,yfunk,t1,t2,tinc)"
++msgstr "LinePlotParametric (xfunktion,yfunktion,t1,t2,tsteg)"
+
+ #. (itstool) path: listitem/synopsis
+ #: C/genius.xml:9314
+ #, no-wrap
+ msgid "LinePlotParametric (xfunc,yfunc,t1,t2,tinc,x1,x2,y1,y2)"
+-msgstr "LinePlotParametric (xfunk,yfunk,t1,t2,tinc,x1,x2,y1,y2)"
++msgstr "LinePlotParametric (xfunktion,yfunktion,t1,t2,tsteg,x1,x2,y1,y2)"
+
+ #. (itstool) path: listitem/synopsis
+ #: C/genius.xml:9315
+ #, no-wrap
+ msgid "LinePlotParametric (xfunc,yfunc,t1,t2,tinc,[x1,x2,y1,y2])"
+-msgstr "LinePlotParametric (xfunk,yfunk,t1,t2,tinc,[x1,x2,y1,y2])"
++msgstr "LinePlotParametric (xfunktion,yfunktion,t1,t2,tsteg,[x1,x2,y1,y2])"
+
+ #. (itstool) path: listitem/synopsis
+ #: C/genius.xml:9316
+ #, no-wrap
+ msgid "LinePlotParametric (xfunc,yfunc,t1,t2,tinc,\"fit\")"
+-msgstr "LinePlotParametric (xfunk,yfunk,t1,t2,tinc,\"fit\")"
++msgstr "LinePlotParametric (xfunktion,yfunktion,t1,t2,tsteg,\"fit\")"
+
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:9317
+@@ -19021,25 +18797,17 @@
+ "<varname>x</varname> and <varname>y</varname> then optionally the "
  "<varname>t</varname> limits as <userinput>t1,t2,tinc</userinput>, then "
  "optionally the limits as <userinput>x1,x2,y1,y2</userinput>."
- msgstr ""
+-msgstr ""
 -"Rita en parametrisk funktion med en linjegraf. Först kommer funktionerna för "
 -"<varname>x</varname> och <varname>y</varname>, sedan valfritt <varname>t</"
 -"varname>-gränserna som <userinput>t1,t2,tinc</userinput>, sedan valfritt "
 -"gränserna som <userinput>x1,x2,y1,y2</userinput>."
-+"Rita en parametrisk funktion med en linjegraf. Först kommer funktionerna för"
-+" <varname>x</varname> och <varname>y</varname>, sedan valfritt "
-+"<varname>t</varname>-gränserna som <userinput>t1,t2,tinc</userinput>, sedan "
-+"valfritt gränserna som <userinput>x1,x2,y1,y2</userinput>."
++msgstr "Rita en parametrisk funktion som en linjegraf. Ange först funktionerna för <varname>x</varname> och <varname>y</varname>. Därefter kan gränserna för <varname>t</varname> anges som <userinput>t1,t2,tsteg</userinput> och sedan, valfritt, gränserna som <userinput>x1,x2,y1,y2</userinput>."
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:9322
@@ -16397,31 +16430,96 @@
 -"(See <link linkend=\"gel-function-LinePlotWindow\"><function>LinePlotWindow</"
 -"function></link>). If instead the string \"fit\" is given for the x and y "
 -"limits, then the limits are the maximum extent of the graph"
+-msgstr ""
+-"Om x- och y-gränser inte anges kommer de aktuellt inställda gränserna att "
+-"användas (Se <link linkend=\"gel-function-"
+-"LinePlotWindow\"><function>LinePlotWindow</function></link>). Om i stället "
+-"strängen \"fit\" anges för x- och y-gränserna kommer gränserna vara den "
+-"största utsträckningen för grafen"
 +"(See <link linkend=\"gel-function-"
 +"LinePlotWindow\"><function>LinePlotWindow</function></link>). If instead the"
 +" string \"fit\" is given for the x and y limits, then the limits are the "
 +"maximum extent of the graph"
- msgstr ""
- "Om x- och y-gränser inte anges kommer de aktuellt inställda gränserna att "
- "användas (Se <link linkend=\"gel-function-"
-@@ -19086,12 +18871,12 @@
++msgstr "Om x- och y-gränserna inte anges används de aktuella gränserna (se <link linkend=\"gel-function-LinePlotWindow\"><function>LinePlotWindow</function></link>). Om strängen \"fit\" i stället anges för x- och y-gränserna anpassas gränserna till grafens yttersta utbredning"
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:9338
+@@ -19061,13 +18829,7 @@
+ "is not in line plot mode, it is put in it and shown if not shown. See also "
+ "<link linkend=\"gel-function-"
+ "LinePlotMouseLocation\"><function>LinePlotMouseLocation</function></link>."
+-msgstr ""
+-"Om i linjegrafsläge så inväntas ett klick på linjegrafsfönstret och platsen "
+-"för klicket returneras som en radvektor. Om fönstret är stängt returnerar "
+-"funktionen omedelbart <constant>null</constant>. Om fönstret inte är i "
+-"linjegrafsläge ställs det i det läget och visas om det inte visats. Se även "
+-"<link linkend=\"gel-function-"
+-"LinePlotMouseLocation\"><function>LinePlotMouseLocation</function></link>."
++msgstr "I linjegrafsläge väntar funktionen på ett klick i linjegrafsfönstret och returnerar klickets position som en radvektor. Om fönstret stängs returnerar funktionen omedelbart <constant>null</constant>. Om fönstret inte är i linjegrafsläge växlar det till det läget och visas om det inte redan visas. Se även <link linkend=\"gel-function-LinePlotMouseLocation\"><function>LinePlotMouseLocation</function></link>."
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:9355
+@@ -19086,13 +18848,9 @@
  "Freeze drawing of the canvas plot temporarily. Useful if you need to draw a "
  "bunch of elements and want to delay drawing everything to avoid flicker in "
  "an animation. After everything has been drawn you should call <link "
 -"linkend=\"gel-function-PlotCanvasThaw\"><function>PlotCanvasThaw</function></"
 -"link>."
-+"linkend=\"gel-function-"
-+"PlotCanvasThaw\"><function>PlotCanvasThaw</function></link>."
- msgstr ""
- "Frys tillfälligt ritande av grafens rityta. Användbart om du behöver rita "
+-msgstr ""
+-"Frys tillfälligt ritande av grafens rityta. Användbart om du behöver rita "
 -"ett gäng element och vill fördröja ritande av allt för att undvika flimmer i "
 -"en animering. Efter att allt har ritats bör du anropa <link linkend=\"gel-"
-+"ett gäng element och vill fördröja ritande av allt för att undvika flimmer i"
-+" en animering. Efter att allt har ritats bör du anropa <link linkend=\"gel-"
- "function-PlotCanvasThaw\"><function>PlotCanvasThaw</function></link>."
+-"function-PlotCanvasThaw\"><function>PlotCanvasThaw</function></link>."
++"linkend=\"gel-function-"
++"PlotCanvasThaw\"><function>PlotCanvasThaw</function></link>."
++msgstr "Pausa tillfälligt ritningen på ritytan. Det är användbart när du vill rita flera objekt och skjuta upp omritningen för att undvika flimmer i en animering. Anropa <link linkend=\"gel-function-PlotCanvasThaw\"><function>PlotCanvasThaw</function></link> när alla objekt har ritats."
 
  #. (itstool) path: listitem/para
-@@ -19165,11 +18950,11 @@
+ #: C/genius.xml:9363
+@@ -19101,11 +18859,7 @@
+ "remain frozen. The moment a new command line is shown for example the plot "
+ "canvas is thawed automatically. Also note that calls to freeze and thaw may "
+ "be safely nested."
+-msgstr ""
+-"Ritytan töas alltid upp efter att en exekvering avslutas. så den kommer "
+-"aldrig att förbli frusen. Till exempel töas ritytan automatiskt ögonblicket "
+-"då en ny kommandorad visas. Observera också att anrop för att frysa och töa "
+-"upp kan nästas på ett säkert sätt."
++msgstr "Ritningen på ritytan återupptas alltid när en körning avslutas, så den blir aldrig kvar i pausat läge. Till exempel återupptas ritningen automatiskt när en ny kommandorad visas. Anropen för att pausa och återuppta ritningen kan också nästlas."
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:9373
+@@ -19125,11 +18879,7 @@
+ "PlotCanvasFreeze\"><function>PlotCanvasFreeze</function></link> and redraw "
+ "the canvas immediately. The canvas is also always thawed after end of "
+ "execution of any program."
+-msgstr ""
+-"Töa upp ritytan för graf som frystes av <link linkend=\"gel-function-"
+-"PlotCanvasFreeze\"><function>PlotCanvasFreeze</function></link> och rita om "
+-"ritytan omedelbart. Ritytan töas också alltid upp efter att ett program "
+-"slutat exekvera."
++msgstr "Återuppta ritningen på ritytan som pausades med <link linkend=\"gel-function-PlotCanvasFreeze\"><function>PlotCanvasFreeze</function></link> och rita om ritytan direkt. Ritningen återupptas också alltid när en programkörning avslutas."
+
+ #. (itstool) path: varlistentry/term
+ #: C/genius.xml:9387
+@@ -19150,26 +18900,21 @@
+ "not always raised if it happens to be below other windows. So this function "
+ "is good to call in scripts where the plot window might have been created "
+ "before, and by now is hidden behind the console or other windows."
+-msgstr ""
+-"Visa och höj graffönstret, skapa det om nödvändigt. Normalt skapas fönstret "
+-"då en av graffunktionerna anropas, men det höjs inte alltid om det råkar "
+-"vara under andra fönster. Denna funktion är därför bra att anropa i skript "
+-"där graffönstret kan ha skapats tidigare, och nu är dolt bakom konsolen "
+-"eller andra fönster."
++msgstr "Visa graffönstret och placera det överst; skapa det om det behövs. Fönstret skapas normalt när en graffunktion anropas, men hamnar inte alltid överst om andra fönster ligger ovanpå. Funktionen är därför användbar i skript när graffönstret kan ha skapats tidigare men nu ligger dolt bakom konsolen eller andra fönster."
+
+ #. (itstool) path: listitem/para
+ #: C/genius.xml:9399
+ msgid "Version 1.0.19 onwards."
+-msgstr "Version 1.0.19 och framåt."
++msgstr "Från version 1.0.19."
+
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9404
  msgid ""
@@ -16437,7 +16535,7 @@
 
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:9406
-@@ -19185,13 +18970,12 @@
+@@ -19185,13 +18930,12 @@
  "function."
  msgstr ""
  "Rensar bort lösningarna som ritats av funktionen <link linkend=\"gel-"
@@ -16454,7 +16552,7 @@
  msgstr ""
  "<anchor id=\"gel-function-SlopefieldDrawSolution\"/>SlopefieldDrawSolution"
 
-@@ -19206,19 +18990,19 @@
+@@ -19206,19 +18950,19 @@
  msgid ""
  "When a slope field plot is active, draw a solution with the specified "
  "initial condition. The standard Runge-Kutta method is used with increment "
@@ -16482,7 +16580,7 @@
 
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9433
-@@ -19242,25 +19026,29 @@
+@@ -19242,25 +18986,29 @@
  msgid ""
  "Plot a slope field. The function <varname>func</varname> should take two "
  "real numbers <varname>x</varname> and <varname>y</varname>, or a single "
@@ -16522,7 +16620,7 @@
 
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9462
-@@ -19300,8 +19088,8 @@
+@@ -19300,8 +19048,8 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:9469
  msgid ""
@@ -16533,7 +16631,7 @@
  "<varname>x2</varname>, <varname>y1</varname>, <varname>y2</varname>, "
  "<varname>z1</varname>, <varname>z2</varname>. If limits are not specified, "
  "then the currently set limits apply (See <link linkend=\"gel-function-"
-@@ -19313,14 +19101,14 @@
+@@ -19313,14 +19061,14 @@
  "<varname>x2</varname>, <varname>y1</varname>, <varname>y2</varname>, "
  "<varname>z1</varname>, <varname>z2</varname>. Om gränser inte anges kommer "
  "de aktuellt inställda gränserna att användas (Se <link linkend=\"gel-"
@@ -16552,7 +16650,7 @@
  msgstr ""
  "Om z-gränserna inte är angivna kommer maximi- och minimivärdena för "
  "funktionen att användas."
-@@ -19406,13 +19194,13 @@
+@@ -19406,13 +19154,13 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:9513
  msgid ""
@@ -16571,7 +16669,7 @@
  "multipel av 3 och därmed innehåller tripplarna av x, y, z. Data ska "
  "innehålla minst 3 punkter."
 
-@@ -19420,10 +19208,10 @@
+@@ -19420,10 +19168,10 @@
  #: C/genius.xml:9520
  msgid ""
  "Optionally we can give the label and also optionally the limits. If limits "
@@ -16586,7 +16684,7 @@
  msgstr ""
  "Valfritt kan vi ange etiketten och valfritt även gränserna. Om gränserna "
  "inte anges beräknas de från data, <link linkend=\"gel-function-"
-@@ -19499,22 +19287,22 @@
+@@ -19499,22 +19247,22 @@
  "Plot a surface from regular rectangular data. The data is given in a n by m "
  "matrix where the rows are the x coordinate and the columns are the y "
  "coordinate. The x coordinate is divided into equal n-1 subintervals and y "
@@ -16622,7 +16720,7 @@
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:9568
-@@ -19522,7 +19310,8 @@
+@@ -19522,7 +19270,8 @@
  "Optionally we can give the label, if label is not given then empty label is "
  "used."
  msgstr ""
@@ -16632,7 +16730,7 @@
 
  #. (itstool) path: para/screen
  #: C/genius.xml:9574
-@@ -19558,47 +19347,50 @@
+@@ -19558,47 +19307,50 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:9589
  msgid ""
@@ -16706,7 +16804,7 @@
 
  #. (itstool) path: para/screen
  #: C/genius.xml:9630
-@@ -19617,10 +19409,8 @@
+@@ -19617,10 +19369,8 @@
 
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9641
@@ -16719,7 +16817,7 @@
 
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:9643
-@@ -19637,16 +19427,17 @@
+@@ -19637,16 +19387,17 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:9645
  msgid ""
@@ -16746,7 +16844,7 @@
 
  # * TODO: Syntaxfel i första raden
  # 20220905: ser inget problem, fixat?
-@@ -19663,11 +19454,11 @@
+@@ -19663,11 +19414,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9695
  msgid ""
@@ -16762,7 +16860,7 @@
 
  #. (itstool) path: listitem/synopsis
  #: C/genius.xml:9697
-@@ -19679,12 +19470,12 @@
+@@ -19679,12 +19430,12 @@
  #: C/genius.xml:9698
  msgid ""
  "Clears the solutions drawn by the <link linkend=\"gel-function-"
@@ -16779,7 +16877,7 @@
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:9703 C/genius.xml:9722
-@@ -19712,18 +19503,18 @@
+@@ -19712,18 +19463,18 @@
  "<varname>dt</varname> for an interval of length <varname>tlen</varname>. "
  "Solutions stay on the graph until a different plot is shown or until you "
  "call <link linkend=\"gel-function-"
@@ -16807,7 +16905,7 @@
 
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9727
-@@ -19746,43 +19537,48 @@
+@@ -19746,43 +19497,48 @@
  #: C/genius.xml:9731
  msgid ""
  "Plot a two dimensional vector field. The function <varname>funcx</varname> "
@@ -16877,7 +16975,7 @@
 
  #. (itstool) path: chapter/title
  #: C/genius.xml:9771
-@@ -19840,11 +19636,11 @@
+@@ -19840,11 +19596,11 @@
  #. (itstool) path: chapter/para
  #: C/genius.xml:9788
  msgid ""
@@ -16894,7 +16992,7 @@
  msgstr ""
  "Detta är en direkt portering av fakultetsfunktionen från manualsidan för "
  "<application>bc</application>. Syntaxen verkar liknande som i "
-@@ -19862,8 +19658,8 @@
+@@ -19862,8 +19618,8 @@
  #: C/genius.xml:9797
  msgid ""
  "By far the easiest way to define a factorial function would be using the "
@@ -16905,7 +17003,7 @@
  msgstr ""
  "Det absolut enklaste sättet att definiera en fakultetsfunktion är att "
  "använda produktloopen enligt följande. Detta är inte bara kortast och "
-@@ -19963,16 +19759,16 @@
+@@ -19963,16 +19719,16 @@
  msgid ""
  "Here is a larger example, this basically redefines the internal <link "
  "linkend=\"gel-function-ref\"><function>ref</function></link> function to "
@@ -16930,7 +17028,7 @@
 
  #. (itstool) path: chapter/title
  #: C/genius.xml:9858
-@@ -19983,16 +19779,17 @@
+@@ -19983,16 +19739,17 @@
  #: C/genius.xml:9860
  msgid ""
  "To configure <application>Genius Mathematics Tool</application>, choose "
@@ -16958,7 +17056,7 @@
 
  #. (itstool) path: note/title
  #: C/genius.xml:9870
-@@ -20005,8 +19802,8 @@
+@@ -20005,8 +19762,8 @@
  "Many of the settings in Genius are simply global variables, and can be "
  "evaluated and assigned to in the same way as normal variables. See <xref "
  "linkend=\"genius-gel-variables\"/> about evaluating and assigning to "
@@ -16969,7 +17067,7 @@
  msgstr ""
  "Många av inställningarna i Genius är helt enkelt globala variabler, och kan "
  "evalueras och tilldelas till på samma sätt som vanliga variabler. Se <xref "
-@@ -20023,11 +19820,11 @@
+@@ -20023,11 +19780,11 @@
  #. (itstool) path: note/para
  #: C/genius.xml:9878
  msgid ""
@@ -16985,7 +17083,7 @@
 
  #. (itstool) path: sect1/title
  #: C/genius.xml:9886
-@@ -20088,8 +19885,8 @@
+@@ -20088,8 +19845,8 @@
  "than a line) (<link linkend=\"gel-function-"
  "FullExpressions\"><function>FullExpressions</function></link>)"
  msgstr ""
@@ -16996,7 +17094,7 @@
  "FullExpressions\"><function>FullExpressions</function></link>)"
 
  #. (itstool) path: varlistentry/term
-@@ -20111,10 +19908,11 @@
+@@ -20111,10 +19868,11 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9931
  msgid ""
@@ -17011,7 +17109,7 @@
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:9935
-@@ -20130,8 +19928,8 @@
+@@ -20130,8 +19888,8 @@
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9942
  msgid ""
@@ -17022,7 +17120,7 @@
  msgstr ""
  "<guilabel>Klipp endast tal när ett annat tal är större än 10^-x</guilabel>"
 
-@@ -20139,14 +19937,16 @@
+@@ -20139,14 +19897,16 @@
  #: C/genius.xml:9946
  msgid ""
  "When to chop output. This is set by the parameter <link linkend=\"gel-"
@@ -17047,7 +17145,7 @@
 
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:9953
-@@ -20160,9 +19960,9 @@
+@@ -20160,9 +19920,9 @@
  "options</guilabel> frame be remembered for next session. Does not apply to "
  "the <guilabel>Error/Info output options</guilabel> frame."
  msgstr ""
@@ -17060,7 +17158,7 @@
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:9959
-@@ -20170,7 +19970,8 @@
+@@ -20170,7 +19930,8 @@
  "If unchecked, either the default or any previously saved settings are used "
  "each time Genius starts up. Note that settings are saved at the end of the "
  "session, so if you wish to change the defaults check this box, restart "
@@ -17070,7 +17168,7 @@
  msgstr ""
  "Om ej ikryssad kommer antingen standardinställningen eller tidigare sparade "
  "inställningar användas varje gång Genius startas. Observera att "
-@@ -20257,20 +20058,21 @@
+@@ -20257,20 +20018,21 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:10029
  msgid ""
@@ -17106,7 +17204,7 @@
 
  #. (itstool) path: sect1/title
  #: C/genius.xml:10041
-@@ -20290,18 +20092,18 @@
+@@ -20290,18 +20052,18 @@
  "changing this only affects newly computed quantities. Old values stored in "
  "variables are obviously still in the old precision and if you want to have "
  "them more precise you will have to recompute them. Exceptions to this are "
@@ -17132,7 +17230,7 @@
 
  #. (itstool) path: varlistentry/term
  #: C/genius.xml:10062
-@@ -20314,8 +20116,8 @@
+@@ -20314,8 +20076,8 @@
  "Should the precision setting be remembered for the next session. If "
  "unchecked, either the default or any previously saved setting is used each "
  "time Genius starts up. Note that settings are saved at the end of the "
@@ -17143,7 +17241,7 @@
  msgstr ""
  "Ska precisionsinställningen kommas ihåg för nästa session. Om ej ikryssad "
  "används antingen standardinställningen eller någon tidigare sparad "
-@@ -20392,9 +20194,9 @@
+@@ -20392,9 +20154,9 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:10129
  msgid ""
@@ -17156,7 +17254,7 @@
  "uses too much memory, such as a recursion without end. This could slow your "
  "computer and make it hard to even interrupt the program."
  msgstr ""
-@@ -20407,19 +20209,19 @@
+@@ -20407,19 +20169,19 @@
  #. (itstool) path: listitem/para
  #: C/genius.xml:10137
  msgid ""
@@ -17189,7 +17287,7 @@
 
  #. (itstool) path: listitem/para
  #: C/genius.xml:10145
-@@ -20441,20 +20243,20 @@
+@@ -20441,20 +20203,20 @@
  "<application>Genius Mathematics Tool</application> was written by Jiří "
  "(George) Lebl (<email>jiri.lebl@gmail.com</email>). The history of "
  "<application>Genius Mathematics Tool</application> goes back to late 1997. "
@@ -17218,7 +17316,7 @@
 
  #. (itstool) path: chapter/para
  #: C/genius.xml:10168
-@@ -20480,17 +20282,18 @@
+@@ -20480,17 +20242,18 @@
  "Detta program distribueras under villkoren i GNU General Public License, "
  "publicerad av Free Software Foundation, antingen version 3 eller (om du så "
  "vill) någon senare version. En kopia av denna licens kan hittas på denna "
@@ -17242,7 +17340,7 @@
  msgstr ""
  "Jiří Lebl fick under diverse delar av utvecklingen stöd för arbetet av NSF-"
  "stipendierna DMS 0900885, DMS 1362337, the University of Illinois at Urbana-"
-@@ -20500,17 +20303,17 @@
+@@ -20500,17 +20263,17 @@
 
  #~ msgid ""
  #~ "The unitary minus operates in a different fashion depending on where it "
@@ -17268,7 +17366,7 @@
  #~ "<userinput>(-1)^k</userinput>, men <userinput>-foo(1)^k</userinput> är "
  #~ "verkligen <userinput>-(foo(1)^k)</userinput>. Så var aktsam över hur du "
  #~ "använder det, och om du är osäker, lägg till parenteser."
-@@ -20523,16 +20326,16 @@
+@@ -20523,16 +20286,16 @@
  #~ "NumericalIntegral\"><function>NumericalIntegral</function></link>."
 
  #~ msgid ""
@@ -17292,7 +17390,7 @@
  #~ msgstr ""
  #~ "Integration efter regel inställd i NumericalIntegralFunction av f från a "
  #~ "till b med NumericalIntegralSteps steg. Som standard är det "
-@@ -20605,33 +20408,25 @@
+@@ -20605,33 +20368,25 @@
  #~ msgstr "Hjälp"
 
  #~ msgid ""
@@ -17339,7 +17437,7 @@
  #~ "</screen>"
 
  #~ msgid "Shows the line plotting window."
-@@ -20653,17 +20448,13 @@
+@@ -20653,17 +20408,13 @@
  #~ msgstr "Absolutbelopp för den komplexa cosinusfunktionen."
 
  #~ msgid ""

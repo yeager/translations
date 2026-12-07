@@ -205,3 +205,12 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `arrow`, `fit`, `window` — engelska strängvärden för ritfunktionernas argument; måste vara på engelska så att Genius och GTK känner igen dem.
 - `graffönster` — svensk sammansättning för fönstret där grafer ritas.
 - `polylinje` — etablerad svensk term för polyline.
+
+## Batch 93 — 2026-12-07
+
+- `LinePlotParametric` — Genius/GEL-funktionsnamn som behålls exakt.
+- `fit` — engelskt strängvärde som styr automatisk anpassning av grafens gränser.
+- `graffunktion`, `linjegrafsläge` — svenska sammansättningar för funktioner och visningsläge i Genius.
+- `omritningen` — korrekt bestämd form av omritning; Hunspell-ordlistan saknar formen.
+- `ritytan` — korrekt bestämd form av rityta i grafikdelen.
+- `xfunktion`, `yfunktion` — svenska metavariabler för funktionerna som beräknar x- respektive y-värden.
