@@ -1991,3 +1991,8 @@
 - Weblate accepted 24 translations. Full-catalog readback contains exactly those 24 changes in 29,722 entries: 27,197 translated, 2,525 empty, 0 fuzzy (91.5%).
 - The unchanged-translation check on the product name `TiltFive` was inspected and dismissed. Its unit no longer has a failing check; component total returned to 1,827.
 - Project/FOSS terminology and capitalization `l10n-lint`, current Godot catalog and editor TM consistency, `svlang skrivregler`, `msgfmt --check`, Hunspell-sv, and the no-triple-letter scan were reviewed. Automated checks passed. Hunspell flags are source identifiers, proper names, RST targets, and technical XR/graphics compounds.
+
+## Batch 309
+
+- Downloaded the full current Swedish Godot Documentation catalog and reviewed 24 consecutive empty entries on TiltFive, Godot XR Tools installation, hands, and locomotion. Preserved Godot capitalization, API names, inline code, links, and RST identifiers; translated GitHub **Assets** as **Tillgångar**.
+- Uploaded the full PO through the Weblate API and read it back in full. All 24 reviewed entries match exactly. Corrected RST emphasis around **inte** in the TiltFive introduction; Weblate now reports no failing check for that unit. Overall: 27,221/29,722 translated (91.5
