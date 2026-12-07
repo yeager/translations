@@ -1,0 +1,13 @@
+# GIMP 3.2 — po-libgimp
+
+- Gren: `gimp-3-2`
+- POT: [latest.pot](latest.pot), Damned Lies-grenen uppdaterad 2026-12-06
+- Källstatus före granskning: 673/0/0 av 673 (översatta/luddiga/oöversatta)
+- Slutstatus lokalt: 673/673 översatta, 0 luddiga, 0 oöversatta
+- Ändrade PO-poster: 5; nya översättningar: 0; luddiga poster lösta: 0; befintliga översättningar rättade: 5
+- Validering: `msgcmp` godkänd; `msgfmt --check --check-format` godkänd; platshållare, markup och acceleratorer kontrollerade; inga nordiska acceleratorer.
+- `l10n-lint --language sv`: 0 fel, 4 varningar. Se [l10n-lint.json](l10n-lint.json) och branchrapporten för motiverade undantag.
+- Hunspell-sv (`hunspell -d sv_SE`): 9 unika okända ord i ändrade strängar; se [hunspell-unknown.txt](hunspell-unknown.txt). Produktnamn, filformat, kodtermer och identifierare är undantag.
+- Status: färdig lokalt; ingen uppladdning till Damned Lies har gjorts.
+
+Filer: [original](original.sv.po), [granskad](reviewed.sv.po), [diff](review.diff), [POT](latest.pot).
