@@ -2013,3 +2013,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty XR room-scale units on body/origin synchronization, controller rotation and movement, collisions, and restricted areas. Preserved plain-text/code distinctions, exact inline code, class references, and Godot terminology.
 - Full-catalog API upload and readback verified all 24 changes exactly. Documentation is 27,293/29,722 translated (91.8%), 2,429 empty, 0 fuzzy.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed; added `demo repository` → `demoförråd` to the project glossary.
+
+## Batch 313
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on XR camera comfort/setup and Godot engine architecture. Preserved shader code, inline identifiers, URLs, API references, and class/document targets; translated visible reference labels where appropriate.
+- Full catalog uploaded through Weblate API; exact readback delta is 24. Documentation is 27,317/29,722 translated (91.9%), 2,405 empty, 0 fuzzy.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as identifiers, URLs, and technical terms.
