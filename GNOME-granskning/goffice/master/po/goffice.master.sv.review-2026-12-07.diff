@@ -1099,7 +1099,7 @@
  
  #: ../goffice/graph/gog-axis.c:3448 ../goffice/graph/gog-axis-line.c:2755
  #: ../goffice/graph/gog-series-labels.c:928
-@@ -1244,23 +1241,23 @@
+@@ -1244,27 +1241,27 @@
  
  #: ../goffice/graph/gog-axis.c:3486
  msgid "AxisLine"
@@ -1128,7 +1128,33 @@
  
  #: ../goffice/graph/gog-axis.c:3513
  msgid "The name of the map for scaling"
-@@ -1291,8 +1288,8 @@
+-msgstr "Namnet på kartan för skalning"
++msgstr "Namnet på skalningsmetoden"
+ 
+ #: ../goffice/graph/gog-axis.c:3518 ../goffice/graph/gog-axis-line.c:2839
+ msgid "Assigned XL format"
+@@ -1274,44 +1271,44 @@
+ msgid ""
+ "The user assigned format to use for non-discrete axis labels (XL format)"
+ msgstr ""
+-"Det användartilldelade formatet att använda för icke-diskreta axeletiketter "
++"Det format som användaren har angett för etiketter på icke-diskreta axlar "
+ "(XL-format)"
+ 
+ #: ../goffice/graph/gog-axis.c:3524 ../goffice/graph/gog-axis.c:3525
+ msgid "Rotation of circular axis"
+-msgstr "Rotation för cirkulär axel"
++msgstr "Den cirkulära axelns rotation"
+ 
+ #: ../goffice/graph/gog-axis.c:3532 ../goffice/graph/gog-axis.c:3533
+ msgid "Polar axis set unit"
+-msgstr "Enhet för polär axel"
++msgstr "Måttenhet för polär axel"
+ 
+ #: ../goffice/graph/gog-axis.c:3538
+ msgid "Axis start position"
+-msgstr "Startposition för axel"
++msgstr "Startposition för axeln"
  
  #: ../goffice/graph/gog-axis.c:3539
  msgid ""
@@ -1137,20 +1163,197 @@
 +"Position of the plot area at which the axis effective area starts, expressed"
 +" as a percentage of the available position. Defaults to 0.0"
  msgstr ""
- "Positionen på ritytan där axelns effektiva area börjar, uttryckt som en "
- "procentandel av den tillgängliga positionen. Standard är 0.0"
-@@ -1338,8 +1335,8 @@
+-"Positionen på ritytan där axelns effektiva area börjar, uttryckt som en "
+-"procentandel av den tillgängliga positionen. Standard är 0.0"
++"Positionen på ritytan där axelns aktiva område börjar, uttryckt som en "
++"procentandel av den tillgängliga ytan. Standardvärdet är 0.0"
+ 
+ #: ../goffice/graph/gog-axis.c:3544
+ msgid "Axis end position"
+-msgstr "Slutposition för axel"
++msgstr "Slutposition för axeln"
+ 
+ #: ../goffice/graph/gog-axis.c:3545
+ msgid ""
+ "Position of the plot area at which the axis effective area ends, expressed "
+ "as a percentage of the available position. Defaults to 1.0"
+ msgstr ""
+-"Position för ritytan där axelns effektiva område slutar, uttryckt som en "
+-"procentandel av tillgängliga positioner. Standard är 1.0"
++"Positionen på ritytan där axelns aktiva område slutar, uttryckt som en "
++"procentandel av den tillgängliga ytan. Standardvärdet är 1.0"
+ 
+ #: ../goffice/graph/gog-axis.c:3549
+ msgid "ColorMapName"
+-msgstr "FärgKartNamn"
++msgstr "Färgkarta"
+ 
+ #: ../goffice/graph/gog-axis.c:3550
+ msgid "The name of the color map"
+@@ -1319,39 +1316,40 @@
+ 
+ #: ../goffice/graph/gog-axis.c:3555
+ msgid "The way the axis ticks distance is evaluated"
+-msgstr "Sättet på vilket avståndet mellan axelskalstreck utvärderas"
++msgstr "Hur avståndet mellan axelns skalstreck beräknas"
+ 
+ #: ../goffice/graph/gog-axis.c:3559
+ msgid "AxisRef"
+-msgstr "AxelRef"
++msgstr "Referensaxel"
+ 
+ #: ../goffice/graph/gog-axis.c:3560
+ msgid "The name of the axis used as reference for ticks distance"
+-msgstr "Namnet på axeln använd som referens för skalstrecksavstånd"
++msgstr "Namnet på axeln som används som referens för skalstrecksavståndet"
+ 
+ #: ../goffice/graph/gog-axis.c:3565
+ msgid "Metrics ratio"
+-msgstr "Förhållande för mätvärden"
++msgstr "Skalningsförhållande"
+ 
+ #: ../goffice/graph/gog-axis.c:3566
+ msgid ""
  "If an axis is used as reference, gives the ratio of the ticks distance, and "
  "if the metrix is absolute, the ticks distance. Defaults to 1.0"
  msgstr ""
 -"Om en axel används som referens, ges förhållandet för skalstrecksavstånd och "
 -"om mätvärdet är absolut, skalstrecksavståndet. Standard är 1.0"
-+"Om en axel används som referens, ges förhållandet för skalstrecksavstånd och"
-+" om mätvärdet är absolut, skalstrecksavståndet. Standard är 1.0"
++"Om en axel används som referens anger värdet förhållandet mellan "
++"skalstrecksavstånden. Om skalningssättet är absolut anger det avståndet "
++"mellan skalstrecken. Standardvärdet är 1.0"
  
  #: ../goffice/graph/gog-axis.c:3570
  msgid "Metrics Unit"
-@@ -1624,7 +1621,8 @@
+-msgstr "Mätvärdesenhet"
++msgstr "Skalningsenhet"
+ 
+ #: ../goffice/graph/gog-axis.c:3571
+ msgid ""
+ "The unit symbol for the absolute distance unit between ticks. Might be "
+ "\"cm\" or \"in\""
+ msgstr ""
+-"Enhetssymbolen för den absoluta avståndsenheten mellan skalstreck. Kan vara "
+-"”cm” eller ”in”"
++"Enhetssymbolen för det absoluta avståndet mellan skalstrecken. Kan vara ”cm”"
++" eller ”in”"
+ 
+ #: ../goffice/graph/gog-axis.c:3576
+ msgid "Display factor"
+@@ -1359,7 +1357,9 @@
+ 
+ #: ../goffice/graph/gog-axis.c:3577
+ msgid "Real values are the displayed ones multiplied by the display factor."
+-msgstr "Verkliga värden är de som visas multiplicerat med visningsfaktorn."
++msgstr ""
++"De verkliga värdena fås genom att multiplicera de visade värdena med "
++"visningsfaktorn."
+ 
+ #: ../goffice/graph/gog-axis-color-map.c:143 ../goffice/graph/gog-theme.c:337
+ msgid "Resource type"
+@@ -1367,11 +1367,11 @@
+ 
+ #: ../goffice/graph/gog-axis-color-map.c:144
+ msgid "The resource type for the color map"
+-msgstr "Resurstypen för färgkartan"
++msgstr "Resurstyp för färgkartan"
+ 
+ #: ../goffice/graph/gog-axis-color-map.c:697
+ msgid "New map"
+-msgstr "Ny karta"
++msgstr "Ny färgkarta"
+ 
+ #: ../goffice/graph/gog-axis-line.c:703
+ msgid "Layout"
+@@ -1379,16 +1379,16 @@
+ 
+ #: ../goffice/graph/gog-axis-line.c:787
+ msgid "MajorGrid"
+-msgstr "GrovtRutnät"
++msgstr "Huvudrutnät"
+ 
+ #: ../goffice/graph/gog-axis-line.c:790
+ msgid "MinorGrid"
+-msgstr "FintRutnät"
++msgstr "Mindre rutnät"
+ 
+ #: ../goffice/graph/gog-axis-line.c:793 ../goffice/graph/gog-color-scale.c:328
+ #: ../goffice/graph/gog-theme.c:627
+ msgid "Label"
+-msgstr "Rubrik"
++msgstr "Etikett"
+ 
+ #: ../goffice/graph/gog-axis-line.c:808
+ msgid "Axis position"
+@@ -1396,7 +1396,9 @@
+ 
+ #: ../goffice/graph/gog-axis-line.c:809 ../goffice/graph/gog-axis-line.c:815
+ msgid "Where to position an axis low, high, or crossing"
+-msgstr "Var en axel ska positioneras, lågt, högt eller rakt över"
++msgstr ""
++"Var axeln ska korsa den andra: vid låga värden, höga värden eller vid ett "
++"angivet värde"
+ 
+ #: ../goffice/graph/gog-axis-line.c:814
+ msgid "Axis position (as a string)"
+@@ -1404,46 +1406,46 @@
+ 
+ #: ../goffice/graph/gog-axis-line.c:821
+ msgid "Major labels"
+-msgstr "Större etiketter"
++msgstr "Huvudetiketter"
+ 
+ #: ../goffice/graph/gog-axis-line.c:822
+ msgid "Show labels for major ticks"
+-msgstr "Visa etiketter för större skalstreck"
++msgstr "Visa etiketter för huvudskalstrecken"
+ 
+ # ZZZ
+ #: ../goffice/graph/gog-axis-line.c:827
+ msgid "Inside major ticks"
+-msgstr "Inuti stora skalstreck"
++msgstr "Huvudskalstreck innanför diagramområdet"
+ 
+ #: ../goffice/graph/gog-axis-line.c:828
+ msgid "Major tick marks inside the chart area"
+-msgstr "Större markeringar inom diagramområdet"
++msgstr "Markeringar för huvudskalstreck innanför diagramområdet"
+ 
+ # ZZZ
+ #: ../goffice/graph/gog-axis-line.c:833
+ msgid "Outside major ticks"
+-msgstr "Utanför stora skalstreck"
++msgstr "Huvudskalstreck utanför diagramområdet"
+ 
+ #: ../goffice/graph/gog-axis-line.c:834
+ msgid "Major tick marks outside the chart area"
+-msgstr "Större markeringar utanför diagramområdet"
++msgstr "Markeringar för huvudskalstreck utanför diagramområdet"
+ 
+ # ZZZ
+ #: ../goffice/graph/gog-axis-line.c:839
+ msgid "Major tick size"
+-msgstr "Storlek på stora skalstreck"
++msgstr "Storlek på huvudskalstrecken"
+ 
+ #: ../goffice/graph/gog-axis-line.c:840
+ msgid "Size of the major tick marks, in points"
+-msgstr "Storleken på större markeringar i punkter"
++msgstr "Storleken på huvudskalstreckens markeringar, i punkter"
+ 
+ #: ../goffice/graph/gog-axis-line.c:846
+ msgid "Inside minor ticks"
+-msgstr "Inuti små skalstreck"
++msgstr "Mindre skalstreck innanför diagramområdet"
+ 
+ #: ../goffice/graph/gog-axis-line.c:847
+ msgid "Minor tick marks inside the chart area"
+-msgstr "Mindre markeringar inom diagramområdet"
++msgstr "Markeringar för mindre skalstreck innanför diagramområdet"
+ 
+ #: ../goffice/graph/gog-axis-line.c:852
+ msgid "Outside minor ticks"
+@@ -1624,7 +1626,8 @@
  msgid "Number of rows in graph grid"
  msgstr "Antal rader i grafrutnät"
  
@@ -1160,7 +1363,7 @@
  #: ../goffice/graph/gog-child-button.c:492
  #, c-format
  msgid "%s to %s"
-@@ -1854,11 +1852,11 @@
+@@ -1854,11 +1857,11 @@
  
  #: ../goffice/graph/gog-label.c:344
  msgid ""
@@ -1176,7 +1379,7 @@
  
  #: ../goffice/graph/gog-label.c:469
  msgid "Text justification"
-@@ -2405,7 +2403,8 @@
+@@ -2405,7 +2408,8 @@
  
  #. Note to translators: a space might be needed before '%%' in some languages
  #. FIXME: should the number of digits be customizable?
@@ -1186,7 +1389,7 @@
  #. FIXME: should the number of digits be customizable?
  #: ../goffice/graph/gog-series-labels.c:854
  #: ../goffice/graph/gog-series-labels.c:1349
-@@ -2510,7 +2509,8 @@
+@@ -2510,7 +2514,8 @@
  msgid "New theme"
  msgstr "Nytt tema"
  
@@ -1196,7 +1399,7 @@
  #: ../plugins/plot_barcol/gog-dropbar.c:101
  #: ../plugins/plot_barcol/gog-line.c:612
  #: ../plugins/plot_barcol/gog-minmax.c:195
-@@ -3207,8 +3207,8 @@
+@@ -3207,8 +3212,8 @@
  
  #: ../goffice/gtk/goffice-gtk.c:1212
  msgid ""
@@ -1207,7 +1410,7 @@
  msgstr ""
  "Den givna ändelsen passar inte den valda filtypen. Vill du använda detta "
  "namn i alla fall?"
-@@ -3246,12 +3246,10 @@
+@@ -3246,12 +3251,10 @@
  msgid "Faces"
  msgstr "Typsnitt"
  
@@ -1220,7 +1423,7 @@
  #: ../goffice/gtk/go-font-sel.c:394
  msgctxt "FontFace"
  msgid "Regular"
-@@ -4028,14 +4026,12 @@
+@@ -4028,14 +4031,12 @@
  msgid "Caribbean"
  msgstr "Karibien"
  
@@ -1235,7 +1438,7 @@
  #: ../goffice/gtk/go-locale-sel.c:108
  msgid "United States/English (C)"
  msgstr "Förenta Staterna/Engelska (C)"
-@@ -5059,27 +5055,27 @@
+@@ -5059,27 +5060,27 @@
  #: ../goffice/gtk/go-pattern-selector.c:68
  #, no-c-format
  msgid "75% background"
@@ -1268,7 +1471,7 @@
  
  #: ../goffice/gtk/go-pattern-selector.c:77
  msgid "Horizontal stripes"
-@@ -5188,7 +5184,6 @@
+@@ -5188,7 +5189,6 @@
  #. The first column has three letter acronyms
  #. * for each currency.  They MUST start with '[$'
  #. * The second column has the long names of the currencies.
@@ -1276,7 +1479,7 @@
  #. 2010/08/12 Updated to match iso 4217
  #: ../goffice/utils/formats.c:389
  msgid "United Arab Emirates, Dirhams"
-@@ -6212,27 +6207,27 @@
+@@ -6212,27 +6212,27 @@
  #: ../goffice/utils/go-pattern.c:88
  #, no-c-format
  msgid "75% Grey"
@@ -1309,7 +1512,7 @@
  
  #: ../goffice/utils/go-pattern.c:122
  msgid "Horizontal Stripe"
-@@ -6342,7 +6337,8 @@
+@@ -6342,7 +6342,8 @@
  msgid "Invalid pattern."
  msgstr "Ogiltigt mönster."
  
@@ -1319,7 +1522,7 @@
  #: ../goffice/utils/regutf8.c:82
  msgid "Invalid collating element."
  msgstr "Ogiltigt sorteringselement."
-@@ -6542,7 +6538,8 @@
+@@ -6542,7 +6543,8 @@
  msgid "Lines"
  msgstr "Linjer"
  
@@ -1329,7 +1532,7 @@
  #: ../plugins/plot_radar/gog-radar.c:1483 ../plugins/plot_xy/gog-xy.c:2181
  #: ../plugins/plot_xy/gog-xy.c:2187
  msgid "GogErrorBar *"
-@@ -6637,14 +6634,14 @@
+@@ -6637,14 +6639,14 @@
  #. xgettext : the base for how to name bar/col plot objects
  #. * eg The 2nd line plot in a chart will be called
  #. * 	PlotLine2
@@ -1346,7 +1549,7 @@
  msgid "Default markers"
  msgstr "Standardmarkörer"
  
-@@ -6658,7 +6655,6 @@
+@@ -6658,7 +6660,6 @@
  #. xgettext : the base for how to name bar/col plot objects
  #. * eg The 2nd line plot in a chart will be called
  #. * 	PlotArea2
@@ -1354,7 +1557,7 @@
  #: ../plugins/plot_barcol/gog-line.c:627
  msgid "PlotArea"
  msgstr "Diagramarea"
-@@ -6813,33 +6809,33 @@
+@@ -6813,33 +6814,33 @@
  #. No 3d yet
  #. <Type _name="3D Adjacent Bars" row="2" col="1"
  #. engine="GogBarColPlot" family="Bar"
@@ -1394,7 +1597,7 @@
  #: ../plugins/plot_barcol/plot-types.xml.in.h:61
  msgid "Adjacent Columns"
  msgstr "Närliggande kolumner"
-@@ -6847,33 +6843,33 @@
+@@ -6847,33 +6848,33 @@
  #. No 3d yet
  #. <Type _name="3D Adjacent Bars" row="2" col="1"
  #. engine="GogBarColPlot" family="Bar"
@@ -1434,7 +1637,7 @@
  #: ../plugins/plot_barcol/plot-types.xml.in.h:92
  msgid "Adjacent vertical columns grouped by major and minor categories."
  msgstr "Närliggande vertikala kolumner grupperade i huvud- och delkategorier."
-@@ -6883,7 +6879,8 @@
+@@ -6883,7 +6884,8 @@
  msgstr "Staplade kolumner"
  
  #: ../plugins/plot_barcol/plot-types.xml.in.h:94
@@ -1444,7 +1647,7 @@
  msgstr ""
  "Delkategorier staplade i vertikala kolumner, grupperade efter huvudkategori."
  
-@@ -6908,14 +6905,16 @@
+@@ -6908,14 +6910,16 @@
  msgstr "Vertikala rullgardinsstaplar."
  
  #. Drop bars are bars goint from an initial position
@@ -1463,7 +1666,7 @@
  #. than the initial position; they may be used in stock plots.
  #: ../plugins/plot_barcol/plot-types.xml.in.h:106
  msgid "Horizontal drop bars."
-@@ -7033,8 +7032,8 @@
+@@ -7033,8 +7037,8 @@
  
  #: ../plugins/plot_distrib/gog-histogram.c:453
  msgid ""
@@ -1474,7 +1677,7 @@
  msgstr ""
  "Etikett för den andra Y-kategorin. Om inte angivet eller tomt, kommer "
  "”Andravärden” att användas."
-@@ -7339,7 +7338,6 @@
+@@ -7339,7 +7343,6 @@
  #. xgettext : the base for how to name bar/col plot objects
  #. * eg The 2nd line plot in a chart will be called
  #. * 	PlotRadarArea2
@@ -1482,7 +1685,7 @@
  #: ../plugins/plot_radar/gog-radar.c:438
  msgid "PlotRadarArea"
  msgstr "Radarareadiagram"
-@@ -7436,19 +7434,16 @@
+@@ -7436,19 +7439,16 @@
  msgstr "Polärdiagram med färgade markörer."
  
  #. xgettext : the base for how to name contour plot objects
@@ -1502,7 +1705,7 @@
  #: ../plugins/plot_surface/gog-surface.c:68
  msgid "PlotSurface"
  msgstr "Ytdiagram"
-@@ -7479,19 +7474,16 @@
+@@ -7479,19 +7479,16 @@
  msgstr "Y"
  
  #. xgettext : the base for how to name contour plot objects with (x,y,z) data
@@ -1522,7 +1725,7 @@
  #: ../plugins/plot_surface/gog-xyz-surface.c:530
  msgid "PlotXYZSurface"
  msgstr "YtdiagramXYZ"
-@@ -7545,16 +7537,13 @@
+@@ -7545,16 +7542,13 @@
  msgstr "Visa data som densitet istället för rå data"
  
  #. xgettext : the base for how to name contour plot objects with (x,y) data
@@ -1539,7 +1742,7 @@
  #: ../plugins/plot_surface/gog-xyz-surface.c:1050
  msgid "PlotXYSurface"
  msgstr "YtdiagramXY"
-@@ -7801,7 +7790,8 @@
+@@ -7801,7 +7795,8 @@
  
  #: ../plugins/plot_xy/plot-types.xml.in.h:14
  msgid "Interpolate between multi-dimensional points with Bezier splines."
@@ -1549,7 +1752,7 @@
  
  #: ../plugins/plot_xy/plot-types.xml.in.h:15
  msgid "XY Steps Start"
-@@ -7850,14 +7840,16 @@
+@@ -7850,14 +7845,16 @@
  "Multidimensionella punkter, med databeroende färgmarkörer i varje punkt."
  
  #. Drop bars are bars going from an initial position
@@ -1568,7 +1771,7 @@
  #. than the initial position; they may be used in stock plots.
  #: ../plugins/plot_xy/plot-types.xml.in.h:33
  msgid "Vertical drop bars with continuous X-axis."
-@@ -7960,7 +7952,8 @@
+@@ -7960,7 +7957,8 @@
  msgid "Polynomial regression"
  msgstr "Polynomisk regression"
  
@@ -1578,7 +1781,7 @@
  # tar vi det tills vidare.
  #. xgettext : the base for how to name scatter plot objects
  #. * eg The 2nd plot in a chart will be called
-@@ -8010,11 +8003,11 @@
+@@ -8010,11 +8008,11 @@
  #. * 	Log fit2
  #: ../plugins/reg_logfit/gog-logfit.c:147
  msgid "Log fit"
@@ -1592,7 +1795,7 @@
  
  #: ../plugins/reg_logfit/reg-types.xml.in.h:2
  msgid "Logarithmic fitting curve"
-@@ -8028,12 +8021,10 @@
+@@ -8028,12 +8026,10 @@
  #: ../plugins/smoothing/gog-exp-smooth.c:72
  msgid ""
  "Default period is 10 * (xmax - xmin)/(nvalues - 1)\n"
@@ -1607,7 +1810,7 @@
  
  #. xgettext : the base for how to name exponentially smoothed curves objects
  #. * eg The 2nd one for a series will be called
-@@ -8084,7 +8075,7 @@
+@@ -8084,7 +8080,7 @@
  
  #, c-format
  #~ msgid "Loading plugin '%s' that contains the object '%s'"
@@ -1616,7 +1819,7 @@
  
  #~ msgid "Euler angles"
  #~ msgstr "Euler-vinklar"
-@@ -8323,25 +8314,20 @@
+@@ -8323,25 +8319,20 @@
  #~ msgid ""
  #~ "None: the line will be displayed for the whole visible range.\n"
  #~ "Absolute: the line will be displayed between the given limits.\n"
@@ -1646,7 +1849,7 @@
  
  #~ msgid "Low limit:"
  #~ msgstr "Nedre gräns:"
-@@ -8449,8 +8435,8 @@
+@@ -8449,8 +8440,8 @@
  #~ "Select whether the font should be modified for use as subscript or "
  #~ "superscript"
  #~ msgstr ""
@@ -1657,7 +1860,7 @@
  
  #~ msgid "Script:"
  #~ msgstr "Skript:"
-@@ -8522,11 +8508,11 @@
+@@ -8522,11 +8513,11 @@
  #~ msgstr "Visa _separat heltalsdel"
  
  #~ msgid ""
@@ -1673,7 +1876,7 @@
  
  #~ msgid "Minimum number of integer digits:"
  #~ msgstr "Minsta antal heltalssiffror:"
-@@ -8808,7 +8794,7 @@
+@@ -8808,7 +8799,7 @@
  #~ msgstr "Göm data utanför färgaxelgränserna"
  
  #~ msgid "Charting : Polar/Radar"
@@ -1682,7 +1885,7 @@
  
  #~ msgid "Polar and Radar plots"
  #~ msgstr "Polär och radardiagram"
-@@ -8847,7 +8833,7 @@
+@@ -8847,7 +8838,7 @@
  #~ msgstr "Antal:"
  
  #~ msgid "<b>_Rows:</b>"
@@ -1691,7 +1894,7 @@
  
  #~ msgid "<b>Missing values as:</b>"
  #~ msgstr "<b>Saknade värden som:</b>"
-@@ -8974,7 +8960,7 @@
+@@ -8974,7 +8965,7 @@
  #~ msgstr "Linjära regressionskurvstyper"
  
  #~ msgid "Regression curve : logfit"
@@ -1700,7 +1903,7 @@
  
  #~ msgid "Logarithmic fitting curves"
  #~ msgstr "Logaritmisk passningskurva"
-@@ -9133,12 +9119,12 @@
+@@ -9133,12 +9124,12 @@
  #~ "The default amount each slice is separated from the center measured as a "
  #~ "percentage of the radius of the pie"
  #~ msgstr ""
@@ -1717,7 +1920,7 @@
  #~ msgstr ""
  #~ "Avståndet som detta segment är flyttat från centrum mätt i procent av "
  #~ "diagrammets radie"
-@@ -9364,15 +9350,15 @@
+@@ -9364,15 +9355,15 @@
  #~ "Närliggande vertikala 3D-stolpar grupperade i huvud- och delkategorier."
  
  #~ msgid ""
@@ -1739,7 +1942,7 @@
  #~ msgstr ""
  #~ "Delkategorier staplade som procent av delsumman, i vertikala 3D-stolpar, "
  #~ "grupperade efter huvudkategori."
-@@ -9384,8 +9370,7 @@
+@@ -9384,8 +9375,7 @@
  #~ "huvudkategori."
  
  #~ msgid ""
@@ -1749,7 +1952,7 @@
  #~ msgstr ""
  #~ "Delkategorier staplade i vertikala 3D-kolumner, grupperade efter "
  #~ "huvudkategori."
-@@ -9397,8 +9382,7 @@
+@@ -9397,8 +9387,7 @@
  #~ msgstr "3D uppdelad cirkel"
  
  #~ msgid ""

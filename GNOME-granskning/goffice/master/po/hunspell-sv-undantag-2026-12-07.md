@@ -35,3 +35,7 @@ Hunspell-SV kördes på granskad svensk löptext. De markerade tokens ovan är t
 - Horisontell hörnradie, Vertikal hörnradie: svensk terminologi för GOffice-egenskaperna rx och ry.
 
 - taltyp: korrekt svensk sammansättning för axelns numeriska typ; Hunspell saknar ordet.
+
+- XL-format: etablerad teknisk beteckning för GOffice-format som bygger på Excels formatkoder; Hunspell saknar termen.
+
+- ritytan: korrekt bestämd form av rityta i diagrammens axelbeskrivningar; Hunspell saknar termen.
