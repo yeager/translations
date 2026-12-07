@@ -16564,7 +16564,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1162" />
             <source>Alt. brevis</source>
-            <translation>Alt. brevis</translation>
+            <translation>Alternativ brevis</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="1164" />
