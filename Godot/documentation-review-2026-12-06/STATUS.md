@@ -2235,3 +2235,8 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings about signal registration/emission and Variant argument marshalling. Preserved method names, API identifiers, C types, literals, refs, and markup.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 28,181/29,722 translated (94.8%), 1,541 empty, 0 fuzzy. Failing checks remain at 1,833.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API/type terms and technical compounds.
+
+
+## Completion — 2026-12-07
+
+All five Godot Swedish Weblate components report 100% translation and zero fuzzy entries. `godot-docs` is 29,722/29,722. The final full PO was read back and matched entry-by-entry. Component statistics, QA output, reviewed batches, and the final PO are archived under `completion-2026-12-07/`. Weblate still reports 1,874 documentation checks and 196 class-reference checks; the remaining twelve checks within the new documentation work are listed in the completion archive. No branch or pull request was used.
