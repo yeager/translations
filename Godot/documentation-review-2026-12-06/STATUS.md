@@ -2115,3 +2115,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on CanvasItem, canvas, embedder, screen, and viewport coordinate transforms. Preserved Godot class names, property references/anchors, emphasis, and markup.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,701/29,722 translated (93.2%), 2,021 empty, 0 fuzzy. Failing checks: 1,830 (two new flags require review).
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup-anchor, and three-letter-repeat checks passed. Hunspell flags were reviewed as Godot/API terms and technical compounds.
+
+## Batch 330
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on viewport/window transforms and C++ unit testing. Preserved command flags, code literals, URLs, and class/property refs.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,725/29,722 translated (93.2%), 1,997 empty, 0 fuzzy. Failing checks remain at 1,830.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as commands, API names, and technical compounds.
