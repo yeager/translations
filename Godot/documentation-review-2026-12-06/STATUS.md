@@ -2019,3 +2019,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on XR camera comfort/setup and Godot engine architecture. Preserved shader code, inline identifiers, URLs, API references, and class/document targets; translated visible reference labels where appropriate.
 - Full catalog uploaded through Weblate API; exact readback delta is 24. Documentation is 27,317/29,722 translated (91.9%), 2,405 empty, 0 fuzzy.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as identifiers, URLs, and technical terms.
+
+## Batch 314
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on engine lifecycle, common C++ methods/macros, localization, and microbenchmarking. Preserved macro names, format strings, include paths, and code tokens.
+- Full Weblate API upload and readback verified all 24 changes exactly. Documentation is 27,341/29,722 translated (91.9%), 2,381 empty, 0 fuzzy.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as API/macro identifiers and C++ terminology.
