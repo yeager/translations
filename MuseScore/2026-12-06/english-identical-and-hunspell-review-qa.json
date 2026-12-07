@@ -6,7 +6,8 @@
     "Reviewed every multiword English-identical target in the main catalog and classified the instrument catalog matches as proper instrument names, note names, abbreviations, or established performance terms; kept this as a candidate inventory, not an error count.",
     "Reviewed prominent Hunspell candidates against source context and the MuseScore terminology glossary.",
     "Follow-up review of one-word candidate Shake in the engraving/sym glyph list found a direct Swedish equivalent, drill; the ongoing candidate inventory was updated.",
-    "Follow-up of exact symbol-name candidates found Shake as an older English synonym for trill; the two glyph names and four associated actions were localized consistently as drill."
+    "Follow-up of exact symbol-name candidates found Shake as an older English synonym for trill; the two glyph names and four associated actions were localized consistently as drill.",
+    "Verified source-identical B/C note labels against the locale metadata (sv = Svenska modern; sv_SE = Svenska traditionell), the pitchToString() source context, and the separate optional Tyska notnamn scheme in the MuseScore Swedish handbook; no translation change was warranted."
   ],
   "decisions": [
     {
@@ -39,6 +40,14 @@
       "term": "Shake / Shake (Muffat)",
       "decision": "Use Drill / Drill (Muffat) in glyph names and actions; Muffat remains the proper-name attribution.",
       "source": "https://www.ne.se/uppslagsverk/encyklopedi/enkel/drill-%28musik%29"
+    },
+    {
+      "term": "B / B♭ note labels in global/noteName and global/pitchName",
+      "decision": "Retain source-identical modern Swedish note labels. The saved locale metadata distinguishes sv (Svenska modern) from sv_SE (Svenska traditionell), and MuseScore describes Tyska notnamn as an optional separate notehead scheme.",
+      "sources": [
+        "https://musescore.org/sv/print/book/export/html/329209",
+        "https://github.com/musescore/MuseScore/blob/v4.7.8/src/framework/global/utils.cpp"
+      ]
     }
   ],
   "qa": {
