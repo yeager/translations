@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-07 00:10 UTC; rapport uppdaterad 2026-12-07 09:09 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-07 00:10 UTC; rapport uppdaterad 2026-12-07 09:40 UTC. Endast grenarna `main`, `master` och `gnome-51` ingår.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-07.json) — 398 kompletta kataloger samt granskade rättelser i 48 pågående kataloger.
 
@@ -17,15 +17,15 @@ Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsr
 
 Talet 107 på raden för Pika Backup Help är katalogens strängantal, inte antalet poster i inskickningskön. Den tidigare inskickningen är verifierad mot senaste POT och visas som inskickad; kataloger som saknar aktuell POT-verifiering ligger separat. Nuvarande kö: 0 komplett(e) katalog(er), varav 0 insändningsbara just nu.
 
-- Kataloger med granskningspost: 536
+- Kataloger med granskningspost: 535
 - Helt klara och inskickade: 183
 - Helt klara utan ändringar: 4
 - Granskade och klara i inskickningskö: 0
 - Insändningsbara ur kön just nu: 0
 - Kataloger blockerade eller arkiverade: 67
-- Kataloger med ändringar i granskningsarkivet: 450
+- Kataloger med ändringar i granskningsarkivet: 449
 - Tidigare granskade, statistik avviker från dagens inventering eller aktuell POT-verifiering saknas: 269
-- Ändrade PO-poster i granskningsarkivet: 42,454
+- Ändrade PO-poster i granskningsarkivet: 42,452
 - Kataloger där lokal radgranskning återstår: 56
 - Strängar totalt: 230,332
 
@@ -632,7 +632,7 @@ Rapportens bas är den dagliga GNOME-inventeringen vid den angivna hämtningstid
 | Dokumentation | Default (71% translated) | [papers](https://l10n.gnome.org/vertimus/papers/main/help/sv/) | main | 486 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [pitivi](https://l10n.gnome.org/vertimus/pitivi/master/help/sv/) | master | 477 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [pygobject-tutorial — Python GTK 3 Tutorial](https://l10n.gnome.org/vertimus/pygobject-tutorial/master/tutorial/sv/) | master | 587 | 0 | 0 | Klar |  | — | Ej granskad |
-| Gränssnitt | Default (99% translated) | [rhythmbox](https://l10n.gnome.org/vertimus/rhythmbox/master/po/sv/) | master | 982 | 0 | 0 | Klar |  | 2 | Behöver arbete (2026-11-23): Senaste POT hämtad 2026-12-01 innehåller 982 aktiva poster, men den arkiverade granskade filen har 971; `msgcmp` misslyckas mot aktuell POT. Aktuell Damned Lies-statistik: 971/5/6 (översatta/fuzzy/oöversatta). Lokal PO behöver synkas mot POT, granskas och valideras innan inskickning. Ingen fil skickad. [original](rhythmbox/master/po/rhythmbox.master.sv.original.po), [granskad](rhythmbox/master/po/rhythmbox.master.sv.reviewed.po), [diff](rhythmbox/master/po/rhythmbox.master.sv.review.diff), [notering](rhythmbox/master/po/README.md) |
+| Gränssnitt | Default (99% translated) | [rhythmbox](https://l10n.gnome.org/vertimus/rhythmbox/master/po/sv/) | master | 982 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [rhythmbox](https://l10n.gnome.org/vertimus/rhythmbox/master/help/sv/) | master | 374 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [seahorse](https://l10n.gnome.org/vertimus/seahorse/main/help/sv/) | main | 398 | 0 | 0 | Klar |  | — | Ej granskad |
 | Dokumentation | Default (71% translated) | [shotwell](https://l10n.gnome.org/vertimus/shotwell/master/help/sv/) | master | 636 | 0 | 0 | Klar |  | — | Ej granskad |
