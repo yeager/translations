@@ -28,3 +28,20 @@ Alla elva kataloger är verifierat inskickade. GNOME Control Center main och gno
 
 
 **Policy note:** Foundry hade en tidigare granskning 2026-11-30. Omgranskningen 2026-12-07 skedde inom den begärda 14-dagarsperioden och borde ha väntat; undvik ny granskning före 2026-12-22.
+
+## Korrigerad efterkontroll
+
+Den första tabellen ovan utelämnade två uppladdningar från samma körning och sex senare uppladdningar. Samtliga följande åtgärder är redan verifierade i Damned Lies med kommentaren `Granskad och klar`, fullständig katalog och matchande sammanfogad PO. De skickas inte in igen.
+
+| Modul | Gren | Katalog | Ändrade poster | Resultat | DL-åtgärd |
+|---|---|---|---:|---|---:|
+| GNOME Software | main | po | 374 | 1 181/0/0 | [1584309](https://l10n.gnome.org/vertimus/gnome-software/main/po/sv/#1584309) |
+| GNOME Applets – System Monitor | master | multiload | 38 | 124/0/0 | [1584310](https://l10n.gnome.org/vertimus/gnome-applets/master/multiload/sv/#1584310) |
+| NetworkManager-openconnect | main | po | 312 | 1 665/0/0 | [1584414](https://l10n.gnome.org/vertimus/NetworkManager-openconnect/main/po/sv/#1584414) |
+| Rhythmbox | master | po | 6 | 982/0/0 | [1584419](https://l10n.gnome.org/vertimus/rhythmbox/master/po/sv/#1584419) |
+| gtkmm Website | master | site | 134 | 365/0/0 | [1584421](https://l10n.gnome.org/vertimus/gnomemm-website/master/site/sv/#1584421) |
+| GNOME Applets – Mini Commander | master | mini-commander | 39 | 131/0/0 | [1584424](https://l10n.gnome.org/vertimus/gnome-applets/master/mini-commander/sv/#1584424) |
+| GNOME Robots | main | help | 40 | 163/0/0 | [1584425](https://l10n.gnome.org/vertimus/gnome-robots/main/help/sv/#1584425) |
+| GNOME Character Map | master | help | 67 | 130/0/0 | [1584426](https://l10n.gnome.org/vertimus/gucharmap/master/help/sv/#1584426) |
+
+Vid tidpunkten för kontrollen finns **0 kompletta, ändrade kataloger kvar att skicka** i granskningsregistret. Rhythmbox har två separata uppladdningsåtgärder samma dag (1584316 och 1584419); den senare innehåller uppföljande ändringar. Ändringssummor per uppladdning ska därför inte tolkas som unika strängar.
