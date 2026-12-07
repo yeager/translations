@@ -198,3 +198,10 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 - `eps`, `png` — oförändrade filformatnamn.
 - `graffönstrets` — korrekt genitivform av graffönster.
 - `true` — oförändrad boolesk GEL-konstant i beskrivningen av ExportPlot.
+
+## Batch 92 — 2026-12-07
+
+- `LinePlotCParametric`, `LinePlotDrawLine` — Genius/GEL-funktionsnamn som behålls exakt.
+- `arrow`, `fit`, `window` — engelska strängvärden för ritfunktionernas argument; måste vara på engelska så att Genius och GTK känner igen dem.
+- `graffönster` — svensk sammansättning för fönstret där grafer ritas.
+- `polylinje` — etablerad svensk term för polyline.
