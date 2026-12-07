@@ -7,12 +7,18 @@
 
 ## Granskningsläge
 
-Granskade **2 250 av 2 466** katalogposter i följd; **216 återstår**. Batch 90 omfattade posterna 2226–2250: 11 semantiska poster granskades (9 rättades, 2 behölls) och 14 tekniska poster kontrollerades och bevarades. Kumulativt skiljer sig **766 katalogposter** från originalfilen. Granskningen fortsätter lokalt; Damned Lies visar `Translated` och ingen aktiv reservation.
+Granskade **2 275 av 2 466** katalogposter i följd; **191 återstår**. Batch 91 omfattade posterna 2251–2275: 18 semantiska poster granskades (13 rättades, 5 behölls) och 7 tekniska poster kontrollerades och bevarades. Kumulativt skiljer sig **779 katalogposter** från originalfilen. Granskningen fortsätter lokalt; Damned Lies visar `Translated` och ingen aktiv reservation.
 
 Källanmärkningar: Genius-källtexten för Im visar Re(3+4i) som imaginärdel (Re ger 3); raden om flyttal jämför 4.2 med 4.2; atan2-exemplet saknar en avslutande parentes; Planetmath-länken stavar LucasLhemer; PadicValuation kommenteras vara strikt en valuering endast om p är ett primtal; F_q-gruppens ordning anges felaktigt som q i dokumentationen. Batch 73 fann att hjälpen vänder på `abstol` och `reltol` jämfört med implementationen. Batch 74 fann också att Fourieravsnittets beskrivning av vektorerna a och b inte stämmer med formlerna. Dessa källfel är noterade; tekniska namn, kod och URL:er bevaras exakt.
 
 Batch 10 rättar bland annat *komplext tal* och *l-värde* samt förbättrar förklaringar av exponentiering och matrisoperationer. Damned Lies aktivitetssida visar Anders Jonssons reservation (åtgärd 1583075) följd av uppladdning (1583076) en minut senare; den offentliga sidan bekräftar ingen aktiv reservation nu. Katalogen skickas ändå inte in eftersom radgranskningen inte är färdig. Batch 9 förbättrade förklaringar av funktionsoperationer, GEL:s avskiljaroperator och kommentarer samt modulär aritmetik. Batch 8 rättade beskrivningar av funktionsanrop, funktionsnamn, GEL:s bakåtcitattecken, variadiska argument och funktionsnoder. Källans syntax, identifierare, DocBook-markup och kodexempel bevaras. TM-träffarna bedömdes manuellt; en Genius-specifik TM-enhet lades till för rubriken ”Using Functions”. Se [terminologilistan](../../../TERMINOLOGI.md).
 Katalogen är **inte färdiggranskad** och har inte skickats till Damned Lies. Den får därför inget klar-X.
+
+## Batch 91
+
+- [Batchrapport](batch-2026-12-07/report-part-91.json) · [radgranskning](batch-2026-12-07/row-review-part-91.json) · [rättelser](batch-2026-12-07/review-changes-part-91.json) · [TM-uppdatering](batch-2026-12-07/tm-update-part-91.json) · [validering](batch-2026-12-07/format-validation-part-91.json) · [l10n-lint](batch-2026-12-07/l10n-lint-reviewed-part-91.json) · [Hunspell-okända ord](batch-2026-12-07/hunspell-part-91-unknown.txt) · [Gitleaks TMX](batch-2026-12-07/gitleaks-tmx-part-91.json) · [radvis diff](batch-2026-12-07/review-diff-part-91.patch) · [live-kontroll](batch-2026-12-07/live-check-003/manifest.json) · [baslinje](batch-2026-12-07/review-baseline-part-91.po)
+
+Batch 91 granskade posterna 2251–2275: tretton svenska texter rättades, fem semantiska poster behölls och sju tekniska poster bevarades. Rättelserna omfattade Taylorapproximation, ExportPlot-felhantering, svenska funktionsmetavariabler och teckenförklaringen för linjediagram. Totalt 2 275/2 466 poster granskade, 191 återstår och 779 poster skiljer sig från originalet. l10n-lint: 0 fel, 21 baslinjevarningar och 0 nya fynd. Hunspell-SV:s åtta flaggningar gäller funktionsnamn, filformat, konstant och tekniska sammansättningar; de är dokumenterade. TM uppdaterad med 18 granskade par, 13 justerade och 0 nya; XML-validerad, Gitleaks 0 fynd och pushad direkt till main: [24041599c738](https://github.com/yeager/swedish-tm/commit/24041599c738498dfec067764fb95906c7a3e8af). Ingen inlämning eftersom 191 poster återstår.
 
 ## Batch 90
 

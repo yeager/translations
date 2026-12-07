@@ -190,3 +190,11 @@ Systemordlista: `sv_SE`. Följande flaggningar har kontrollerats manuellt i kont
 ## Batch 90 — 2026-12-07
 
 - `StringToASCII`, `StringToAlphabet` — Genius-funktionsnamn som behålls exakt i signaturer och inte är löptext.
+
+## Batch 91 — 2026-12-07
+
+- `ExportPlot`, `LinePlot`, `LinePlotCParametric` — Genius-funktionsnamn som behålls exakt.
+- `Taylorapproximation` — matematisk term för approximationen som konstrueras med Taylors utveckling.
+- `eps`, `png` — oförändrade filformatnamn.
+- `graffönstrets` — korrekt genitivform av graffönster.
+- `true` — oförändrad boolesk GEL-konstant i beskrivningen av ExportPlot.
