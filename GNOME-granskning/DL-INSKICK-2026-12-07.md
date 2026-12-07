@@ -15,4 +15,4 @@ Verifierade uppladdningar: **6 kataloger**, **1 888 ändrade PO-poster**. Varje 
 
 Damned Lies API:t visar fortfarande cachad äldre statistik för GNOME Control Center main (2 140/27/5), GLib (1 269/13/10), GNOME Terminal (381/91/34) och GNOME Maps (535/12/19). Aktivitetssidorna och sammanfogade PO-filer visar de angivna fullständiga resultaten. `gnome-51` för GNOME Control Center och genius help visar direkt fullständig statistik.
 
-Efter dessa uppladdningar hittades ingen ytterligare komplett lokal katalog som både hade ändringar och kunde laddas upp. GNOME Control Center har två lokalt kompletta kandidater men Damned Lies erbjuder ingen `UploadTranslation`-åtgärd medan grenar har samtidig aktivitet. genius help är redan inskickad; den är inte en väntande kandidat.
+Efter dessa uppladdningar hittades ingen ytterligare komplett lokal katalog som både hade ändringar och kunde laddas upp. GNOME Control Center main och gnome-51 är redan inskickade (åtgärder 1584297 och 1584299). genius help är också redan inskickad (1584295); ingen av dessa är en väntande kandidat.
