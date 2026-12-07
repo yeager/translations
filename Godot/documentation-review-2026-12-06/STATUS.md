@@ -2103,3 +2103,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on screen-space shader labels, sky rendering, volumetric fog, and CPU occlusion culling. Preserved Godot class names, code, URLs, markup, and renderer/API terms.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,653/29,722 translated (93.0%), 2,069 empty, 0 fuzzy.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as Godot/API terms, technical compounds, and borrowed rendering terms.
+
+## Batch 328
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on occlusion culling, mesh LOD, and 2D coordinates/transforms. Preserved Godot class names, code, links, refs, and markup.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,677/29,722 translated (93.1%), 2,045 empty, 0 fuzzy.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as Godot/API terms, technical compounds, and borrowed rendering terms.
