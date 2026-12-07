@@ -35074,7 +35074,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/MidiDevicesSection.qml" line="47" />
             <source>MIDI input</source>
-            <translation>MIDI-inmatning</translation>
+            <translation>MIDI-ingång</translation>
         </message>
         <message>
             <location filename="../../src/preferences/qml/MuseScore/Preferences/internal/MidiDevicesSection.qml" line="63" />
