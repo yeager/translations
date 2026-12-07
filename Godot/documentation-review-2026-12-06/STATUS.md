@@ -2097,3 +2097,9 @@
 - Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on motion vectors, FSR 2.2, GI/lightmap baking, DOF, and screen-space effects. Preserved shader/API names, acronyms, links, and class targets; retained the emphasis distinction for lightmap *bakning* and *rendering*.
 - Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,629/29,722 translated (92.9%), 2,093 empty, 0 fuzzy.
 - Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as GI/shadow/API names and technical terms.
+
+## Batch 327
+
+- Downloaded the full Swedish Godot Documentation catalog and reviewed 24 empty strings on screen-space shader labels, sky rendering, volumetric fog, and CPU occlusion culling. Preserved Godot class names, code, URLs, markup, and renderer/API terms.
+- Full Weblate API upload/readback verified the exact 24-entry delta. Documentation is 27,653/29,722 translated (93.0%), 2,069 empty, 0 fuzzy.
+- Project/FOSS terminology, capitalization, `svlang`, `msgfmt --check`, Hunspell-sv, markup, and three-letter-repeat checks passed. Hunspell flags were reviewed as Godot/API terms, technical compounds, and borrowed rendering terms.
