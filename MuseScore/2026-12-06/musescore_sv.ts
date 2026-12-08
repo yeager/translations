@@ -17261,7 +17261,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="93" />
             <source>end of measure change</source>
-            <translation>ändring av taktslut</translation>
+            <translation>ändring i slutet av takten</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="94" />
@@ -17286,7 +17286,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="98" />
             <source>combine voice</source>
-            <translation>kombinera stämma</translation>
+            <translation>kombinera stämmor</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="99" />
@@ -17813,12 +17813,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="226" />
             <source>ease in</source>
-            <translation>långsamt in</translation>
+            <translation>infasning</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="227" />
             <source>ease out</source>
-            <translation>långsamt ut</translation>
+            <translation>utfasning</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="228" />
