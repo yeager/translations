@@ -183,3 +183,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - Uppdaterade även strängen `Reset selection` till ”Rensa markeringarna”; källkoden använder den som ångrahistorik när verktygen återställer alla fasettväljare.
 
 - `sv-gcode-tooltip-note-punctuation-review.po` — tog bort utropstecknet i översättningen ”Obs”, eftersom `DoubleSliderForLayers.cpp` själv lägger till `!` när verktygstipset byggs.
+
+- `sv-mesh-repair-plural-review.po` — radgranskade singular- och pluralformer för automatiskt reparerade nätfel, fasetter och kanter mot räknelogiken i `GUI_ObjectList.cpp`; inga översättningsändringar behövdes i den här delgranskningen.
