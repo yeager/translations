@@ -231,3 +231,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-zip-appupdater-review.po` — radgranskade ZIP-feltexter och appuppdaterarens hämtningsfel mot `miniz_extension.cpp` och `AppUpdater.cpp`; ändrade fyra ZIP-termer för korrekt svensk tekniktext. Fullkatalogen kompilerades igen (4 120 översatta poster); `msgfmt --check` passerade. l10n-lint gav 0 fel och sju falska procentvarningar för PrusaSlicers `%1%`-platshållare.
 
 - Uppdaterade `sv-sla-import-job-review.po`: ändrade felmeddelandet om saknat SLA-objekt från ”läsa in”/”lagerbilder” till ”återskapa”/”utskriftslagren”, verifierat mot `SLAImportJob.cpp` och `SL1.cpp`, där lagerkonturer används för att återskapa nätet.
+
+- `sv-wipe-tower-dialog-review.po` — radgranskade rensningstornets rensningsmatris och filamentpressningsdialog mot `WipeTowerDialog.cpp`; förtydligade riktningarna till ”Från extruder”/”Till extruder” och rättade beskrivningen av filament som extruderhjulet tuggar sönder vid felaktig inställning.
