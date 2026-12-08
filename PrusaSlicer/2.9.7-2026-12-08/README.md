@@ -137,3 +137,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-seam-terminology-review.po` — standardiserade sju aktiva söm/skarv-översättningar till ”skarv” för perimeterslingans start-/slutskarv; lade till termen i projektets ordlista efter kontroll av GUI-källan.
 
 - `sv-support-enforcer-terminology-review.po` — standardiserade en varning till ”stödtvingare”, i linje med modifierarens övriga UI-etiketter, och lade till termen i ordlistan.
+
+- `sv-plural-custom-seam-terminology-review.po` — standardiserade båda pluralformerna i meddelandet om objekt med anpassad skarv efter att helkatalogens ordlistekontroll hittade kvarvarande ”söm”.
