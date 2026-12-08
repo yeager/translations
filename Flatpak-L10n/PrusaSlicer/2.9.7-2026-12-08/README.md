@@ -283,3 +283,5 @@ SLA-materialets inställningssida fick den konsekventa benämningen **SLA-materi
 
 Vid lintgranskning justerades interpunktionen i ett två-radigt gallerifelmeddelande enligt källan. PrusaConnect-strängen som fogas ihop med ytterligare felinformation bevarar nu sitt källkodsstyrda avslutande blanksteg i samtliga PO-kopior.
 Lintvarningarna för interpunktion och felaktigt blanksteg i feltexterna har åtgärdats; antalet rapporterade varningar sjönk från 231 till 229. Kvarvarande konsistensnotis gäller avsiktligt olika avslut i två källsträngar som fogas ihop på olika sätt.
+
+Präglingsverktygets `Keep up`-knapp översattes om till **Håll texten upprätt**. Källkoden visar att knappen låser textens rotation vid förflyttning längs modellen och håller textens uppåtriktning längs skrivarens Y-axel.
