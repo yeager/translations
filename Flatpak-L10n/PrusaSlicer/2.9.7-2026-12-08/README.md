@@ -292,3 +292,5 @@ Präglingsverktygets `Keep up`-knapp översattes om till **Håll texten upprätt
 
 Resterande fuzzy-markeringar i fyra komponentgranskningar (`gcodeviewer`, GUI-konfigurationssubstitutioner, Plater och söm/kjol/temperatur) ersattes med de exakta, granskade översättningarna från huvudkatalogen: 41 poster totalt. Inga aktiva fuzzy-poster återstår i projektets PO-filer; obsolete poster har lämnats orörda.
 PrintConfig-granskningskopian bevarar nu även det avslutande blanksteget i tipstexten om hastighet för solid utfyllnad ovanför bryggor, i enlighet med källan och huvudkatalogen.
+
+Hjälptipset om skarvmålning använder nu **perimeterbana** för `perimeter loop`, i linje med termlistan.
