@@ -289,3 +289,5 @@ Präglingsverktygets `Keep up`-knapp översattes om till **Håll texten upprätt
 `Deretraction Speed` ändrades från “Återmatningshastighet” till **Återinmatningshastighet** så att inställningen använder samma term som övriga återinmatningssträngar.
 
 `Deretraction Speed` använder nu **Återinmatningshastighet** i hela gränssnittet. De 179 fuzzy-posterna och 127 tomma posterna i `sv-printconfig-review.po` kompletterades med exakt matchande, granskade översättningar från huvudkatalogen. Granskningsfilen har nu 0 fuzzy och 0 tomma aktiva poster; l10n-lint rapporterar 0 fel och 16 varningar.
+
+Resterande fuzzy-markeringar i fyra komponentgranskningar (`gcodeviewer`, GUI-konfigurationssubstitutioner, Plater och söm/kjol/temperatur) ersattes med de exakta, granskade översättningarna från huvudkatalogen: 41 poster totalt. Inga aktiva fuzzy-poster återstår i projektets PO-filer; obsolete poster har lämnats orörda.
