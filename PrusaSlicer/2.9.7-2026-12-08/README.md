@@ -229,3 +229,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-file-archive-reader-review.po` — radgranskade arkivförhandsvisningens knappar och modellfilernas feltexter mot `FileArchiveDialog.cpp` och `FileReader.cpp`; PO-strängarna är korrekta. Dokumenterade engelska kolumnrubriken `filename` som en upstream-kodfråga: den skickas som literal till `AppendTextColumn` och kan därför inte översättas från PO.
 
 - `sv-zip-appupdater-review.po` — radgranskade ZIP-feltexter och appuppdaterarens hämtningsfel mot `miniz_extension.cpp` och `AppUpdater.cpp`; ändrade fyra ZIP-termer för korrekt svensk tekniktext. Fullkatalogen kompilerades igen (4 120 översatta poster); `msgfmt --check` passerade. l10n-lint gav 0 fel och sju falska procentvarningar för PrusaSlicers `%1%`-platshållare.
+
+- Uppdaterade `sv-sla-import-job-review.po`: ändrade felmeddelandet om saknat SLA-objekt från ”läsa in”/”lagerbilder” till ”återskapa”/”utskriftslagren”, verifierat mot `SLAImportJob.cpp` och `SL1.cpp`, där lagerkonturer används för att återskapa nätet.
