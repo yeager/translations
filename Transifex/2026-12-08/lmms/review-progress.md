@@ -1,0 +1,14 @@
+# LMMS — Transifex review checkpoint (2026-12-08)
+
+## Scope and status
+
+- Main application resource (`lmms`): 3,048 Swedish translations; 19 were marked reviewed on initial inventory, 3,029 unreviewed.
+- Active website resource (`lmms.io`): 205 translations, all unreviewed.
+- Archived website resource (`lmms.io.pot`): 165 translations marked reviewed; 3 have empty targets.
+- Cataclysm is paused at the user's request and excluded from active work.
+
+## Completed in this pass
+
+Reviewed terminology instances where the English source contains “plugin”/“plug-in”. Replaced Swedish “tillägg”/“plugin” with “insticksmodul” and its inflections in 46 editable main-resource rows. Transifex API readback confirmed all 46 exact values. One matching row was already marked reviewed and the API returned permission denied when attempting to alter it; preserved for follow-up if reviewer permissions permit.
+
+The other LMMS rows have not yet received a full line-by-line linguistic review. The live snapshots and exact row receipts are stored beside this checkpoint.
