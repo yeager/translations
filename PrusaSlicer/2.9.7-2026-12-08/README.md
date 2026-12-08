@@ -197,3 +197,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-support-cubic-infill-review.po` — ändrade utfyllnadsmönstret `Support Cubic` från ”Kubiskt stöd” till ”Stödkubisk”; mönstret ger stöd åt topplager och är inte stödmaterial. Termlistan uppdaterades.
 
 - `sv-sla-add-support-point-review.po` — rättade pluralformen ”Lägg till stödpunkter” till singular ”Lägg till stödpunkt”; ett klick lägger till en punkt, medan den separata Delete-åtgärden tar bort markerade punkter. Termlistan kompletterades.
+
+- `sv-catalog-audit-review.po` — kompletterande kataloggranskning: verifierade att aktiva singular- och pluralposter är översatta, kontrollerade linterträffar för platshållare/procenttecken och bekräftade menytermerna ”Arkiv” och ”Redigera” samt svenska facktermer med engelsk identisk stavning. Ingen ytterligare ändring av huvudkatalogen behövdes i den här delgranskningen.
