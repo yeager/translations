@@ -777,60 +777,61 @@ msgid ""
 "exceeded, the subject is highlighted instead of being truncated. 0 means "
 "unlimited."
 msgstr ""
-"Maximalt antal tecken i incheckningsämnet (första raden). När det överskrids"
-" färgmarkeras ämnet i stället för att trunkeras. 0 betyder obegränsat."
+"Maximalt antal tecken i ämnesraden för incheckningen. Om gränsen överskrids "
+"markeras raden i stället för att kortas av. 0 betyder obegränsat."
 
 #: data/de.wwwtech.gitte.gschema.xml:386
 msgid "Commit body line length"
-msgstr "Radlängd för incheckningstext"
+msgstr "Maximal radlängd i incheckningens brödtext"
 
 #: data/de.wwwtech.gitte.gschema.xml:387
 msgid ""
 "Maximum characters per line in the commit body/details. Overlong portions "
 "are highlighted instead of being wrapped. 0 means unlimited."
 msgstr ""
-"Maximalt antal tecken per rad i incheckningens text/detaljer. Överdrivet "
-"långa delar färgmarkeras i stället för att radbrytas. 0 betyder obegränsat."
+"Maximalt antal tecken per rad i incheckningens brödtext eller detaljer. Text"
+" som överskrider gränsen markeras i stället för att radbrytas. 0 betyder "
+"obegränsat."
 
 #: data/de.wwwtech.gitte.gschema.xml:391
 msgid "Capitalize commit subject"
-msgstr "Versalisera incheckningsämne"
+msgstr "Skriv incheckningsämnet med stor begynnelsebokstav"
 
 #: data/de.wwwtech.gitte.gschema.xml:392
 msgid ""
 "When enabled, the first character of the commit subject is automatically "
 "capitalized as you type."
 msgstr ""
-"När aktiverat versaliseras automatiskt den första bokstaven i "
-"incheckningsämnet då du skriver."
+"När inställningen är aktiverad skrivs första bokstaven i incheckningsämnet "
+"automatiskt med versal medan du skriver."
 
 #: data/de.wwwtech.gitte.gschema.xml:396
 msgid "Sign off commits by default"
-msgstr "Sign-off på incheckningar som standard"
+msgstr "Lägg till sign-off som standard vid incheckning"
 
 #: data/de.wwwtech.gitte.gschema.xml:397
 msgid ""
 "Whether \"Sign Off Commit\" is enabled by default when opening this "
 "repository."
 msgstr ""
-"Huruvida ”Sign-off på incheckning” är aktiverat som standard vid öppnande av"
-" detta arkiv."
+"Anger om ”Sign-off på incheckning” är aktiverat som standard när arkivet "
+"öppnas."
 
 #: data/de.wwwtech.gitte.gschema.xml:401
 msgid "Enable commit trailers"
-msgstr "Aktivera incheckningssläprader"
+msgstr "Aktivera släprader för incheckning"
 
 #: data/de.wwwtech.gitte.gschema.xml:402
 msgid ""
 "Whether this repository shows commit trailer controls and inserts configured"
 " default trailers."
 msgstr ""
-"Huruvida detta arkiv visar kontroller för släprader och infogar "
-"konfigurerade standardsläprader."
+"Anger om kontroller för släprader visas i det här arkivet och om de förvalda"
+" släpraderna infogas."
 
 #: data/de.wwwtech.gitte.gschema.xml:406
 msgid "Default commit trailers"
-msgstr "Standardincheckningssläprader"
+msgstr "Standardsläprader för incheckningar"
 
 #: data/de.wwwtech.gitte.gschema.xml:407
 msgid ""
@@ -838,11 +839,11 @@ msgid ""
 "this repository."
 msgstr ""
 "Stabila ID:n för fördefinierade släprader som infogas i varje nytt "
-"incheckningsmeddelande i detta arkiv."
+"incheckningsmeddelande i det här arkivet."
 
 #: data/de.wwwtech.gitte.gschema.xml:411
 msgid "Mainline branch"
-msgstr "Huvudlinjesgren"
+msgstr "Huvudgren"
 
 #: data/de.wwwtech.gitte.gschema.xml:412
 msgid ""
@@ -850,20 +851,20 @@ msgid ""
 "display ahead/behind in the commit log). Empty string means auto-detect via "
 "heuristic (origin/HEAD, then main/master/develop/trunk)."
 msgstr ""
-"Namnet på grenen som agerar som huvudlinje för detta arkiv (används för att "
-"visa före/erfter i incheckningsloggen). Tom sträng betyder identifiera "
-"automatiskt med en heuristik (origin/HEAD, sedan main/master/develop/trunk)."
+"Namnet på grenen som fungerar som huvudgren för det här arkivet. Den används"
+" för att visa hur den aktuella grenen ligger före eller efter huvudgrenen i "
+"incheckningsloggen. Om strängen är tom identifieras huvudgrenen automatiskt "
+"enligt heuristiken: origin/HEAD, därefter main/master/develop/trunk."
 
 #: data/de.wwwtech.gitte.gschema.xml:420
 msgid "Mainline branch kind"
-msgstr "Grentyp för huvudlinje"
+msgstr "Typ av huvudgren"
 
 #: data/de.wwwtech.gitte.gschema.xml:421
 msgid ""
 "Whether the configured mainline-branch refers to a local or a remote branch."
 msgstr ""
-"Huruvida den konfigurerade huvudlinjesgrenen hänvisar till en lokal gren "
-"eller en fjärrgren."
+"Anger om den konfigurerade huvudgrenen är en lokal gren eller en fjärrgren."
 
 #: data/de.wwwtech.gitte.gschema.xml:434
 msgid "Forge type"
@@ -876,15 +877,15 @@ msgid ""
 "remote host; 'manual' ignores the remote and uses the custom URL templates "
 "below; 'none' disables bare-reference linking."
 msgstr ""
-"Vilken smedja som fjärren origin pekar på, används för att omvandla nakna "
-"referenser (#123, !123) i incheckningsmeddelanden till länkar. ”auto” "
-"identifierar smedjan från fjärrvärden; ”manual” ignorerar fjärren och "
-"använder de anpassade URL-mallarna nedan; ”none” inaktiverar länkning av "
-"nakna referenser."
+"Vilken smedja fjärren origin pekar på. Används för att göra fristående "
+"referenser (#123, !123) i incheckningsmeddelanden till länkar. \"auto\" "
+"identifierar smedjan utifrån fjärrvärden, \"manual\" ignorerar fjärren och "
+"använder de anpassade URL-mallarna nedan, och \"none\" inaktiverar länkning "
+"av fristående referenser."
 
 #: data/de.wwwtech.gitte.gschema.xml:439
 msgid "Custom issue/PR URL template"
-msgstr "Anpassad URL-mall för ärende/PR"
+msgstr "Anpassad URL-mall för ärenden/PR"
 
 #: data/de.wwwtech.gitte.gschema.xml:440
 msgid ""
@@ -893,14 +894,14 @@ msgid ""
 "\"https://tracker.example.com/issues/{id}\". Empty disables #-linking in "
 "manual mode."
 msgstr ""
-"URL-mall att använda för att länka #123-referenser i incheckningsmeddelanden"
-" när forge-type är ”manual”. Använd {id} som en platshållare för "
-"referensnumret, t.ex. ”https://tracker.exempel.se/issues/{id}”. Tom "
-"inaktivera #-länkande i manuellt läge."
+"URL-mall som används för att länka #123-referenser i incheckningsmeddelanden"
+" när forge-type är \"manual\". Använd {id} som platshållare för "
+"referensnumret, till exempel \"https://tracker.exempel.se/issues/{id}\". En "
+"tom mall inaktiverar länkning av #-referenser i manuellt läge."
 
 #: data/de.wwwtech.gitte.gschema.xml:444
 msgid "Custom merge-request URL template"
-msgstr "Anpassad URL-mall för merge-förfrågan"
+msgstr "Anpassad URL-mall för sammanslagningsförfrågan"
 
 #: data/de.wwwtech.gitte.gschema.xml:445
 msgid ""
@@ -909,15 +910,15 @@ msgid ""
 "\"https://tracker.example.com/merge_requests/{id}\". Empty disables "
 "!-linking in manual mode."
 msgstr ""
-"URL-mall att använda för att länka !123-referenser i incheckningsmeddelanden"
-" när forge-type är ”manual”. Använd {id} som en platshållare för "
-"referensnumret, t.ex. ”https://tracker.exempel.se/merge_requests/{id}”. En "
-"tom mall inaktiverar länkning av referenser med utropstecken i manuellt "
-"läge."
+"URL-mall som används för att länka !123-referenser i incheckningsmeddelanden"
+" när forge-type är \"manual\". Använd {id} som platshållare för "
+"referensnumret, till exempel "
+"\"https://tracker.exempel.se/merge_requests/{id}\". En tom mall inaktiverar "
+"länkning av referenser med inledande utropstecken i manuellt läge."
 
 #: data/de.wwwtech.gitte.gschema.xml:455
 msgid "Default view when opening this repository"
-msgstr "Standardvy när detta arkiv öppnas"
+msgstr "Standardvy när det här arkivet öppnas"
 
 #: data/de.wwwtech.gitte.gschema.xml:456
 msgid ""
@@ -925,9 +926,9 @@ msgid ""
 "default\" uses the global setting, otherwise \"changes\", \"current-"
 "branch\", or \"commit-graph\"."
 msgstr ""
-"Vilken arbetsytevy som visas när detta arkiv öppnas: ”global-default” "
-"använder den globala inställningen, annars ”changes”, ”current-branch” eller"
-" ”commit-graph”."
+"Vilken vy i arbetsytan som visas när det här arkivet öppnas: \"global-"
+"default\" använder den globala inställningen; annars används \"changes\", "
+"\"current-branch\" eller \"commit-graph\"."
 
 #: data/de.wwwtech.gitte.metainfo.xml.in:10
 msgid ""
@@ -936,10 +937,11 @@ msgid ""
 "every commit holds exactly the work you mean it to and nothing more. It "
 "opens straight into your current changes, ready to work."
 msgstr ""
-"Gitte är byggt runt att omsorgsfullt sätta ihop incheckningar. Köa eller "
-"förkasta dina ändringar rad för rad, i större block, eller en hel fil åt "
-"gången, så varje incheckning innehåller precis det arbete du tänkt och inget"
-" mer. Det öppnas rakt i dina aktuella ändringar, redo att arbeta."
+"Gitte hjälper dig att skapa incheckningar med omsorg. Köa eller kasta bort "
+"ändringar rad för rad, i större block eller en hel fil i taget, så att varje"
+" incheckning innehåller exakt de ändringar du vill ta med – och inget mer. "
+"Gitte öppnas direkt i vyn med dina aktuella ändringar, så att du kan börja "
+"arbeta."
 
 #: data/de.wwwtech.gitte.metainfo.xml.in:11
 msgid ""
@@ -947,10 +949,10 @@ msgid ""
 "visual graph, organize branches and tags, set work aside for later, and sync"
 " with the places your code is stored, all in a clean, native interface."
 msgstr ""
-"Bortom det kan du följa hur ditt projekts historik förgrenas och slås ihop i"
-" en visuell graf, organisera grenar och taggar, lägga arbete åt sidan för "
-"senare, och synkronisera med platserna där din kod finns lagrad, allt i ett "
-"rent, inhemskt gränssnitt."
+"Du kan också följa hur projektets historik förgrenas och slås samman i en "
+"visuell graf, organisera grenar och taggar, lägga undan ändringar till "
+"senare och synkronisera med fjärrarkiven där koden lagras – allt i ett rent,"
+" plattformsanpassat gränssnitt."
 
 #: data/de.wwwtech.gitte.metainfo.xml.in:20
 msgid "Git"
@@ -1008,11 +1010,11 @@ msgstr "Visare för incheckningslogg"
 
 #: data/de.wwwtech.gitte.metainfo.xml.in:54
 msgid "Split view of staged and unstaged changes"
-msgstr "Delad vy över köade och oköade ändringar"
+msgstr "Delad vy med köade och oköade ändringar"
 
 #: data/de.wwwtech.gitte.metainfo.xml.in:62
 msgid "Push dialog"
-msgstr "Sänddialog"
+msgstr "Dialogruta för att skicka upp"
 
 #: data/de.wwwtech.gitte.metainfo.xml.in:66
 msgid "Pull dialog"

@@ -119,3 +119,43 @@ Auto-fetch mode		Läge för automatisk hämtning	Radgranskad 2026-12-08; godkän
 Auto-fetch interval		Intervall för automatisk hämtning	Radgranskad 2026-12-08; godkänd
 "Interval in seconds between automatic fetches (used when auto-fetch-mode is ""enabled"")."		"Intervall i sekunder mellan automatiska hämtningar (används när ""auto-fetch-mode"" är ""enabled"")."	Radgranskad 2026-12-08; rättad
 Commit subject length		Maximal längd på incheckningsämnet	Radgranskad 2026-12-08; rättad
+Maximum number of characters in the commit subject (first line). When exceeded, the subject is highlighted instead of being truncated. 0 means unlimited.		Maximalt antal tecken i ämnesraden för incheckningen. Om gränsen överskrids markeras raden i stället för att kortas av. 0 betyder obegränsat.	Radgranskad 2026-12-08; rättad
+Commit body line length		Maximal radlängd i incheckningens brödtext	Radgranskad 2026-12-08; rättad
+Maximum characters per line in the commit body/details. Overlong portions are highlighted instead of being wrapped. 0 means unlimited.		Maximalt antal tecken per rad i incheckningens brödtext eller detaljer. Text som överskrider gränsen markeras i stället för att radbrytas. 0 betyder obegränsat.	Radgranskad 2026-12-08; rättad
+Capitalize commit subject		Skriv incheckningsämnet med stor begynnelsebokstav	Radgranskad 2026-12-08; rättad
+When enabled, the first character of the commit subject is automatically capitalized as you type.		När inställningen är aktiverad skrivs första bokstaven i incheckningsämnet automatiskt med versal medan du skriver.	Radgranskad 2026-12-08; rättad
+Sign off commits by default		Lägg till sign-off som standard vid incheckning	Radgranskad 2026-12-08; rättad
+"Whether ""Sign Off Commit"" is enabled by default when opening this repository."		Anger om ”Sign-off på incheckning” är aktiverat som standard när arkivet öppnas.	Radgranskad 2026-12-08; rättad
+Enable commit trailers		Aktivera släprader för incheckning	Radgranskad 2026-12-08; rättad
+Whether this repository shows commit trailer controls and inserts configured default trailers.		Anger om kontroller för släprader visas i det här arkivet och om de förvalda släpraderna infogas.	Radgranskad 2026-12-08; rättad
+Default commit trailers		Standardsläprader för incheckningar	Radgranskad 2026-12-08; rättad
+Stable IDs of predefined trailers inserted into every new commit message in this repository.		Stabila ID:n för fördefinierade släprader som infogas i varje nytt incheckningsmeddelande i det här arkivet.	Radgranskad 2026-12-08; rättad
+Mainline branch		Huvudgren	Radgranskad 2026-12-08; rättad
+Name of the branch acting as the mainline for this repository (used to display ahead/behind in the commit log). Empty string means auto-detect via heuristic (origin/HEAD, then main/master/develop/trunk).		Namnet på grenen som fungerar som huvudgren för det här arkivet. Den används för att visa hur den aktuella grenen ligger före eller efter huvudgrenen i incheckningsloggen. Om strängen är tom identifieras huvudgrenen automatiskt enligt heuristiken: origin/HEAD, därefter main/master/develop/trunk.	Radgranskad 2026-12-08; rättad
+Mainline branch kind		Typ av huvudgren	Radgranskad 2026-12-08; rättad
+Whether the configured mainline-branch refers to a local or a remote branch.		Anger om den konfigurerade huvudgrenen är en lokal gren eller en fjärrgren.	Radgranskad 2026-12-08; rättad
+Forge type		Smedjetyp	Radgranskad 2026-12-08; godkänd
+Which forge the origin remote points at, used to turn bare references (#123, !123) in commit messages into links. 'auto' detects the forge from the remote host; 'manual' ignores the remote and uses the custom URL templates below; 'none' disables bare-reference linking.		"Vilken smedja fjärren origin pekar på. Används för att göra fristående referenser (#123, !123) i incheckningsmeddelanden till länkar. ""auto"" identifierar smedjan utifrån fjärrvärden, ""manual"" ignorerar fjärren och använder de anpassade URL-mallarna nedan, och ""none"" inaktiverar länkning av fristående referenser."	Radgranskad 2026-12-08; rättad
+Custom issue/PR URL template		Anpassad URL-mall för ärenden/PR	Radgranskad 2026-12-08; rättad
+"URL template used to link #123 references in commit messages when forge-type is ""manual"". Use {id} as a placeholder for the reference number, e.g. ""https://tracker.example.com/issues/{id}"". Empty disables #-linking in manual mode."		"URL-mall som används för att länka #123-referenser i incheckningsmeddelanden när forge-type är ""manual"". Använd {id} som platshållare för referensnumret, till exempel ""https://tracker.exempel.se/issues/{id}"". En tom mall inaktiverar länkning av #-referenser i manuellt läge."	Radgranskad 2026-12-08; rättad
+Custom merge-request URL template		Anpassad URL-mall för sammanslagningsförfrågan	Radgranskad 2026-12-08; rättad
+"URL template used to link !123 references in commit messages when forge-type is ""manual"". Use {id} as a placeholder for the reference number, e.g. ""https://tracker.example.com/merge_requests/{id}"". Empty disables !-linking in manual mode."		"URL-mall som används för att länka !123-referenser i incheckningsmeddelanden när forge-type är ""manual"". Använd {id} som platshållare för referensnumret, till exempel ""https://tracker.exempel.se/merge_requests/{id}"". En tom mall inaktiverar länkning av referenser med inledande utropstecken i manuellt läge."	Radgranskad 2026-12-08; rättad
+Default view when opening this repository		Standardvy när det här arkivet öppnas	Radgranskad 2026-12-08; rättad
+"Which workspace view is shown when this repository is opened: ""global-default"" uses the global setting, otherwise ""changes"", ""current-branch"", or ""commit-graph""."		"Vilken vy i arbetsytan som visas när det här arkivet öppnas: ""global-default"" använder den globala inställningen; annars används ""changes"", ""current-branch"" eller ""commit-graph""."	Radgranskad 2026-12-08; rättad
+Gitte is built around putting commits together with care. Stage or discard your changes line by line, in larger blocks, or a whole file at a time, so every commit holds exactly the work you mean it to and nothing more. It opens straight into your current changes, ready to work.		Gitte hjälper dig att skapa incheckningar med omsorg. Köa eller kasta bort ändringar rad för rad, i större block eller en hel fil i taget, så att varje incheckning innehåller exakt de ändringar du vill ta med – och inget mer. Gitte öppnas direkt i vyn med dina aktuella ändringar, så att du kan börja arbeta.	Radgranskad 2026-12-08; rättad
+Beyond that, follow how your project's history branches and merges in a visual graph, organize branches and tags, set work aside for later, and sync with the places your code is stored, all in a clean, native interface.		Du kan också följa hur projektets historik förgrenas och slås samman i en visuell graf, organisera grenar och taggar, lägga undan ändringar till senare och synkronisera med fjärrarkiven där koden lagras – allt i ett rent, plattformsanpassat gränssnitt.	Radgranskad 2026-12-08; rättad
+Git		Git	Radgranskad 2026-12-08; godkänd
+version control		versionshantering	Radgranskad 2026-12-08; godkänd
+VCS		VCS	Radgranskad 2026-12-08; godkänd
+repository		arkiv	Radgranskad 2026-12-08; godkänd
+commit		incheckning	Radgranskad 2026-12-08; godkänd
+branch		gren	Radgranskad 2026-12-08; godkänd
+merge		sammanslagning	Radgranskad 2026-12-08; godkänd
+diff		diff	Radgranskad 2026-12-08; godkänd
+stash		stash	Radgranskad 2026-12-08; godkänd
+Christian Kruse		Christian Kruse	Radgranskad 2026-12-08; godkänd
+Working copy with staged and unstaged changes		Arbetskopia med köade och oköade ändringar	Radgranskad 2026-12-08; godkänd
+Commit Graph		Incheckningsgraf	Radgranskad 2026-12-08; godkänd
+Commit log viewer		Visare för incheckningslogg	Radgranskad 2026-12-08; godkänd
+Split view of staged and unstaged changes		Delad vy med köade och oköade ändringar	Radgranskad 2026-12-08; rättad
+Push dialog		Dialogruta för att skicka upp	Radgranskad 2026-12-08; rättad

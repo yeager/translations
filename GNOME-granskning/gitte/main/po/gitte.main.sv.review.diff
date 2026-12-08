@@ -890,29 +890,65 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:381
  msgid ""
-@@ -765,8 +777,8 @@
+@@ -765,60 +777,61 @@
  "exceeded, the subject is highlighted instead of being truncated. 0 means "
  "unlimited."
  msgstr ""
 -"Maximalt antal tecken i incheckningsämnet (första raden). När det överskrids "
 -"färgmarkeras ämnet i stället för att trunkeras. 0 betyder obegränsat."
-+"Maximalt antal tecken i incheckningsämnet (första raden). När det överskrids"
-+" färgmarkeras ämnet i stället för att trunkeras. 0 betyder obegränsat."
++"Maximalt antal tecken i ämnesraden för incheckningen. Om gränsen överskrids "
++"markeras raden i stället för att kortas av. 0 betyder obegränsat."
  
  #: data/de.wwwtech.gitte.gschema.xml:386
  msgid "Commit body line length"
-@@ -801,8 +813,8 @@
+-msgstr "Radlängd för incheckningstext"
++msgstr "Maximal radlängd i incheckningens brödtext"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:387
+ msgid ""
+ "Maximum characters per line in the commit body/details. Overlong portions "
+ "are highlighted instead of being wrapped. 0 means unlimited."
+ msgstr ""
+-"Maximalt antal tecken per rad i incheckningens text/detaljer. Överdrivet "
+-"långa delar färgmarkeras i stället för att radbrytas. 0 betyder obegränsat."
++"Maximalt antal tecken per rad i incheckningens brödtext eller detaljer. Text"
++" som överskrider gränsen markeras i stället för att radbrytas. 0 betyder "
++"obegränsat."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:391
+ msgid "Capitalize commit subject"
+-msgstr "Versalisera incheckningsämne"
++msgstr "Skriv incheckningsämnet med stor begynnelsebokstav"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:392
+ msgid ""
+ "When enabled, the first character of the commit subject is automatically "
+ "capitalized as you type."
+ msgstr ""
+-"När aktiverat versaliseras automatiskt den första bokstaven i "
+-"incheckningsämnet då du skriver."
++"När inställningen är aktiverad skrivs första bokstaven i incheckningsämnet "
++"automatiskt med versal medan du skriver."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:396
+ msgid "Sign off commits by default"
+-msgstr "Sign-off på incheckningar som standard"
++msgstr "Lägg till sign-off som standard vid incheckning"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:397
+ msgid ""
  "Whether \"Sign Off Commit\" is enabled by default when opening this "
  "repository."
  msgstr ""
 -"Huruvida ”Sign-off på incheckning” är aktiverat som standard vid öppnande av "
 -"detta arkiv."
-+"Huruvida ”Sign-off på incheckning” är aktiverat som standard vid öppnande av"
-+" detta arkiv."
++"Anger om ”Sign-off på incheckning” är aktiverat som standard när arkivet "
++"öppnas."
  
  #: data/de.wwwtech.gitte.gschema.xml:401
  msgid "Enable commit trailers"
-@@ -810,8 +822,8 @@
+-msgstr "Aktivera incheckningssläprader"
++msgstr "Aktivera släprader för incheckning"
  
  #: data/de.wwwtech.gitte.gschema.xml:402
  msgid ""
@@ -921,9 +957,60 @@
 +"Whether this repository shows commit trailer controls and inserts configured"
 +" default trailers."
  msgstr ""
- "Huruvida detta arkiv visar kontroller för släprader och infogar "
- "konfigurerade standardsläprader."
-@@ -859,10 +871,10 @@
+-"Huruvida detta arkiv visar kontroller för släprader och infogar "
+-"konfigurerade standardsläprader."
++"Anger om kontroller för släprader visas i det här arkivet och om de förvalda"
++" släpraderna infogas."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:406
+ msgid "Default commit trailers"
+-msgstr "Standardincheckningssläprader"
++msgstr "Standardsläprader för incheckningar"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:407
+ msgid ""
+@@ -826,11 +839,11 @@
+ "this repository."
+ msgstr ""
+ "Stabila ID:n för fördefinierade släprader som infogas i varje nytt "
+-"incheckningsmeddelande i detta arkiv."
++"incheckningsmeddelande i det här arkivet."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:411
+ msgid "Mainline branch"
+-msgstr "Huvudlinjesgren"
++msgstr "Huvudgren"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:412
+ msgid ""
+@@ -838,20 +851,20 @@
+ "display ahead/behind in the commit log). Empty string means auto-detect via "
+ "heuristic (origin/HEAD, then main/master/develop/trunk)."
+ msgstr ""
+-"Namnet på grenen som agerar som huvudlinje för detta arkiv (används för att "
+-"visa före/erfter i incheckningsloggen). Tom sträng betyder identifiera "
+-"automatiskt med en heuristik (origin/HEAD, sedan main/master/develop/trunk)."
++"Namnet på grenen som fungerar som huvudgren för det här arkivet. Den används"
++" för att visa hur den aktuella grenen ligger före eller efter huvudgrenen i "
++"incheckningsloggen. Om strängen är tom identifieras huvudgrenen automatiskt "
++"enligt heuristiken: origin/HEAD, därefter main/master/develop/trunk."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:420
+ msgid "Mainline branch kind"
+-msgstr "Grentyp för huvudlinje"
++msgstr "Typ av huvudgren"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:421
+ msgid ""
+ "Whether the configured mainline-branch refers to a local or a remote branch."
+ msgstr ""
+-"Huruvida den konfigurerade huvudlinjesgrenen hänvisar till en lokal gren "
+-"eller en fjärrgren."
++"Anger om den konfigurerade huvudgrenen är en lokal gren eller en fjärrgren."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:434
+ msgid "Forge type"
+@@ -859,52 +872,53 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:435
  msgid ""
@@ -931,14 +1018,27 @@
 -"(#123, !123) in commit messages into links. 'auto' detects the forge from "
 -"the remote host; 'manual' ignores the remote and uses the custom URL "
 -"templates below; 'none' disables bare-reference linking."
+-msgstr ""
+-"Vilken smedja som fjärren origin pekar på, används för att omvandla nakna "
+-"referenser (#123, !123) i incheckningsmeddelanden till länkar. ”auto” "
+-"identifierar smedjan från fjärrvärden; ”manual” ignorerar fjärren och "
+-"använder de anpassade URL-mallarna nedan; ”none” inaktiverar länkning av "
+-"nakna referenser."
 +"Which forge the origin remote points at, used to turn bare references (#123,"
 +" !123) in commit messages into links. 'auto' detects the forge from the "
 +"remote host; 'manual' ignores the remote and uses the custom URL templates "
 +"below; 'none' disables bare-reference linking."
- msgstr ""
- "Vilken smedja som fjärren origin pekar på, används för att omvandla nakna "
- "referenser (#123, !123) i incheckningsmeddelanden till länkar. ”auto” "
-@@ -876,14 +888,14 @@
++msgstr ""
++"Vilken smedja fjärren origin pekar på. Används för att göra fristående "
++"referenser (#123, !123) i incheckningsmeddelanden till länkar. \"auto\" "
++"identifierar smedjan utifrån fjärrvärden, \"manual\" ignorerar fjärren och "
++"använder de anpassade URL-mallarna nedan, och \"none\" inaktiverar länkning "
++"av fristående referenser."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:439
+ msgid "Custom issue/PR URL template"
+-msgstr "Anpassad URL-mall för ärende/PR"
++msgstr "Anpassad URL-mall för ärenden/PR"
  
  #: data/de.wwwtech.gitte.gschema.xml:440
  msgid ""
@@ -952,13 +1052,16 @@
 -"URL-mall att använda för att länka #123-referenser i incheckningsmeddelanden "
 -"när forge-type är ”manual”. Använd {id} som en platshållare för "
 -"referensnumret, t.ex. ”https://tracker.example.com/issues/{id}”. Tom "
-+"URL-mall att använda för att länka #123-referenser i incheckningsmeddelanden"
-+" när forge-type är ”manual”. Använd {id} som en platshållare för "
-+"referensnumret, t.ex. ”https://tracker.exempel.se/issues/{id}”. Tom "
- "inaktivera #-länkande i manuellt läge."
+-"inaktivera #-länkande i manuellt läge."
++"URL-mall som används för att länka #123-referenser i incheckningsmeddelanden"
++" när forge-type är \"manual\". Använd {id} som platshållare för "
++"referensnumret, till exempel \"https://tracker.exempel.se/issues/{id}\". En "
++"tom mall inaktiverar länkning av #-referenser i manuellt läge."
  
  #: data/de.wwwtech.gitte.gschema.xml:444
-@@ -892,15 +904,16 @@
+ msgid "Custom merge-request URL template"
+-msgstr "Anpassad URL-mall för merge-förfrågan"
++msgstr "Anpassad URL-mall för sammanslagningsförfrågan"
  
  #: data/de.wwwtech.gitte.gschema.xml:445
  msgid ""
@@ -976,33 +1079,45 @@
 +"\"https://tracker.example.com/merge_requests/{id}\". Empty disables "
 +"!-linking in manual mode."
 +msgstr ""
-+"URL-mall att använda för att länka !123-referenser i incheckningsmeddelanden"
-+" när forge-type är ”manual”. Använd {id} som en platshållare för "
-+"referensnumret, t.ex. ”https://tracker.exempel.se/merge_requests/{id}”. En "
-+"tom mall inaktiverar länkning av referenser med utropstecken i manuellt "
-+"läge."
++"URL-mall som används för att länka !123-referenser i incheckningsmeddelanden"
++" när forge-type är \"manual\". Använd {id} som platshållare för "
++"referensnumret, till exempel "
++"\"https://tracker.exempel.se/merge_requests/{id}\". En tom mall inaktiverar "
++"länkning av referenser med inledande utropstecken i manuellt läge."
  
  #: data/de.wwwtech.gitte.gschema.xml:455
  msgid "Default view when opening this repository"
-@@ -913,8 +926,8 @@
+-msgstr "Standardvy när detta arkiv öppnas"
++msgstr "Standardvy när det här arkivet öppnas"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:456
+ msgid ""
+@@ -912,9 +926,9 @@
+ "default\" uses the global setting, otherwise \"changes\", \"current-"
  "branch\", or \"commit-graph\"."
  msgstr ""
- "Vilken arbetsytevy som visas när detta arkiv öppnas: ”global-default” "
+-"Vilken arbetsytevy som visas när detta arkiv öppnas: ”global-default” "
 -"använder den globala inställningen, annars ”changes”, ”current-branch” eller "
 -"”commit-graph”."
-+"använder den globala inställningen, annars ”changes”, ”current-branch” eller"
-+" ”commit-graph”."
++"Vilken vy i arbetsytan som visas när det här arkivet öppnas: \"global-"
++"default\" använder den globala inställningen; annars används \"changes\", "
++"\"current-branch\" eller \"commit-graph\"."
  
  #: data/de.wwwtech.gitte.metainfo.xml.in:10
  msgid ""
-@@ -925,17 +938,17 @@
+@@ -923,21 +937,22 @@
+ "every commit holds exactly the work you mean it to and nothing more. It "
+ "opens straight into your current changes, ready to work."
  msgstr ""
- "Gitte är byggt runt att omsorgsfullt sätta ihop incheckningar. Köa eller "
- "förkasta dina ändringar rad för rad, i större block, eller en hel fil åt "
+-"Gitte är byggt runt att omsorgsfullt sätta ihop incheckningar. Köa eller "
+-"förkasta dina ändringar rad för rad, i större block, eller en hel fil åt "
 -"gången, så varje incheckning innehåller precis det arbete du tänkt och inget "
 -"mer. Det öppnas rakt i dina aktuella ändringar, redo att arbeta."
-+"gången, så varje incheckning innehåller precis det arbete du tänkt och inget"
-+" mer. Det öppnas rakt i dina aktuella ändringar, redo att arbeta."
++"Gitte hjälper dig att skapa incheckningar med omsorg. Köa eller kasta bort "
++"ändringar rad för rad, i större block eller en hel fil i taget, så att varje"
++" incheckning innehåller exakt de ändringar du vill ta med – och inget mer. "
++"Gitte öppnas direkt i vyn med dina aktuella ändringar, så att du kan börja "
++"arbeta."
  
  #: data/de.wwwtech.gitte.metainfo.xml.in:11
  msgid ""
@@ -1014,12 +1129,30 @@
  msgstr ""
 -"Bortom det kan du följa hur ditt projekts historik förgrenas och slås ihop i "
 -"en visuell graf, organisera grenar och taggar, lägga arbete åt sidan för "
-+"Bortom det kan du följa hur ditt projekts historik förgrenas och slås ihop i"
-+" en visuell graf, organisera grenar och taggar, lägga arbete åt sidan för "
- "senare, och synkronisera med platserna där din kod finns lagrad, allt i ett "
- "rent, inhemskt gränssnitt."
+-"senare, och synkronisera med platserna där din kod finns lagrad, allt i ett "
+-"rent, inhemskt gränssnitt."
++"Du kan också följa hur projektets historik förgrenas och slås samman i en "
++"visuell graf, organisera grenar och taggar, lägga undan ändringar till "
++"senare och synkronisera med fjärrarkiven där koden lagras – allt i ett rent,"
++" plattformsanpassat gränssnitt."
  
-@@ -1043,9 +1056,9 @@
+ #: data/de.wwwtech.gitte.metainfo.xml.in:20
+ msgid "Git"
+@@ -995,11 +1010,11 @@
+ 
+ #: data/de.wwwtech.gitte.metainfo.xml.in:54
+ msgid "Split view of staged and unstaged changes"
+-msgstr "Delad vy över köade och oköade ändringar"
++msgstr "Delad vy med köade och oköade ändringar"
+ 
+ #: data/de.wwwtech.gitte.metainfo.xml.in:62
+ msgid "Push dialog"
+-msgstr "Sänddialog"
++msgstr "Dialogruta för att skicka upp"
+ 
+ #: data/de.wwwtech.gitte.metainfo.xml.in:66
+ msgid "Pull dialog"
+@@ -1043,9 +1058,9 @@
  #: src/confirm_dirty_dialog.rs:76 src/create_branch_dialog.rs:122
  #: src/create_tag_dialog.rs:184 src/delete_remote_branch_dialog.rs:82
  #: src/merge_dialog.rs:271 src/pull_dialog.rs:148 src/push_dialog.rs:256
@@ -1032,7 +1165,7 @@
  #: src/text_prompt_dialog.rs:158
  msgid "Cancel"
  msgstr "Avbryt"
-@@ -1729,7 +1742,8 @@
+@@ -1729,7 +1744,8 @@
  msgstr "Ej incheckade ändringar"
  
  #: src/dirty_chooser.rs:83
@@ -1042,7 +1175,7 @@
  msgstr ""
  "Din arbetskopia har ej incheckade ändringar. Välj vad du ska göra med dem."
  
-@@ -1879,8 +1893,8 @@
+@@ -1879,8 +1895,8 @@
  "Register the Git LFS filters for this repository so large files are stored "
  "with Git LFS."
  msgstr ""
@@ -1053,7 +1186,7 @@
  
  #: src/lfs_dialog.rs:147
  msgid "Git LFS client"
-@@ -1925,7 +1939,8 @@
+@@ -1925,7 +1941,8 @@
  msgstr "Sluta spåra"
  
  #: src/lfs_status.rs:59
@@ -1063,7 +1196,7 @@
  msgstr ""
  "Detta arkiv använder Git LFS, men det finns problem. Klicka för detaljer"
  
-@@ -2564,8 +2579,8 @@
+@@ -2564,8 +2581,8 @@
  #: src/portal.rs:29
  msgid ""
  "Your system's xdg-desktop-portal doesn't support folder selection, so this "
@@ -1074,7 +1207,7 @@
  msgstr ""
  "Ditt systems xdg-desktop-portal stöder inte mappmarkering, så denna enklare "
  "textinmatning visas i stället. Skriv eller klistra in den absoluta sökvägen "
-@@ -2784,8 +2799,8 @@
+@@ -2784,8 +2801,8 @@
  "files show a placeholder instead of a diff, with a “Load anyway” button. "
  "Patterns match in any subdirectory."
  msgstr ""
@@ -1085,7 +1218,7 @@
  "alla fall”. Mönster matchas i alla underkataloger."
  
  #: src/preferences/defaults.rs:155 src/preferences/repo.rs:402
-@@ -2802,8 +2817,8 @@
+@@ -2802,8 +2819,8 @@
  msgstr ""
  "Släprader som erbjuds i incheckningsformuläret. Ange ”Token: Värde”. Använd "
  "{identity} för din Git-identitet ({name} och {email} finns också "
@@ -1096,7 +1229,7 @@
  
  #: src/preferences/defaults.rs:173
  msgid "Configured Trailers"
-@@ -2973,10 +2988,11 @@
+@@ -2973,10 +2990,11 @@
  "Choose “Manual” to set custom URL templates. Use {id} as a placeholder for "
  "the reference number, e.g. “https://example.com/forgejo/issues/{id}”."
  msgstr ""
@@ -1112,7 +1245,7 @@
  
  #: src/preferences/repo.rs:436
  msgid ""
-@@ -2984,9 +3000,9 @@
+@@ -2984,9 +3002,9 @@
  "bitbucket.org). For self-hosted instances, pick the forge type manually. "
  "Choose “Manual” to set custom URL templates."
  msgstr ""
@@ -1125,7 +1258,7 @@
  
  #: src/preferences/repo.rs:441
  msgid "Forge Type"
-@@ -3115,7 +3131,8 @@
+@@ -3115,7 +3133,8 @@
  
  #: src/preferences/repo.rs:844
  msgid "Configure which SSH private key to use for each remote"
@@ -1135,7 +1268,7 @@
  
  #: src/preferences/ssh_key_row.rs:81
  msgid "Browse…"
-@@ -3145,14 +3162,14 @@
+@@ -3145,14 +3164,14 @@
  msgid ""
  "Inside Flatpak the command runs in the sandbox. To launch an editor "
  "installed on the host, prefix it with \"flatpak-spawn --host\" (e.g. "
@@ -1154,7 +1287,7 @@
  "de.wwwtech.gitte”."
  
  #: src/preferences/system.rs:63
-@@ -3160,8 +3177,8 @@
+@@ -3160,8 +3179,8 @@
  msgid ""
  "Command used to open a terminal in the repository directory. Leave empty to "
  "auto-detect an installed terminal. Placeholder: {path} (absolute repository "
@@ -1165,7 +1298,7 @@
  msgstr ""
  "Kommando som används för att öppna en terminal i arkivkatalogen. Lämna tom "
  "för att automatiskt identifiera en installerad terminal. Platshållare: "
-@@ -3174,13 +3191,13 @@
+@@ -3174,13 +3193,13 @@
  "Inside Flatpak the command runs in the sandbox, so auto-detection cannot "
  "find a terminal. To launch a terminal installed on the host, prefix it with "
  "\"flatpak-spawn --host\" (e.g. \"flatpak-spawn --host kgx --working-"
@@ -1183,7 +1316,7 @@
  "”flatpak override --user --talk-name=org.freedesktop.Flatpak "
  "de.wwwtech.gitte”."
  
-@@ -3283,9 +3300,10 @@
+@@ -3283,9 +3302,10 @@
  #: src/preferences/system.rs:218
  msgid ""
  "Forces a software (Cairo) renderer instead of the default GPU renderer. Can "
@@ -1197,7 +1330,7 @@
  msgstr ""
  "Tvingar en programvarurenderare (Cairo) i stället för GPU-renderaren som är "
  "standard. Kan fixa renderingsproblem som skärmflimmer vid öppnande av "
-@@ -3543,7 +3561,8 @@
+@@ -3543,7 +3563,8 @@
  #: src/repo_view/branch/lifecycle.rs:103
  #, rust-format
  msgid "Branch “{}” has unmerged commits that will be lost!"
@@ -1207,7 +1340,7 @@
  
  #: src/repo_view/branch/lifecycle.rs:109
  msgid "Delete Branch?"
-@@ -3785,8 +3804,8 @@
+@@ -3785,8 +3806,8 @@
  
  #: src/repo_view/cherry_pick.rs:500
  msgid ""
@@ -1218,7 +1351,7 @@
  msgstr ""
  "Detta är en sammanslagningsincheckning. Välj huvudlinjesföräldern; "
  "ändringarna mot den föräldern kommer tillämpas som en ny incheckning."
-@@ -3842,8 +3861,8 @@
+@@ -3842,8 +3863,8 @@
  
  #: src/repo_view/drop.rs:191
  msgid ""
@@ -1229,7 +1362,7 @@
  msgid_plural ""
  "The selected commits will be removed from history. Subsequent commits will "
  "be replayed."
-@@ -4053,15 +4072,16 @@
+@@ -4053,15 +4074,16 @@
  msgstr "Bytte namn på fjärr"
  
  #: src/repo_view/remote.rs:317
@@ -1249,7 +1382,7 @@
  msgstr ""
  "Du har ej incheckade ändringar. De måste stashas innan ordningen på "
  "incheckningarna kan ändras."
-@@ -4189,8 +4209,8 @@
+@@ -4189,8 +4211,8 @@
  
  #: src/repo_view/sidebar_view.rs:500
  msgid ""
@@ -1260,7 +1393,7 @@
  msgstr ""
  "Automatisk uppdatering är partiell, vissa ädringar kanske inte kommer "
  "identifieras automatiskt. Använd åtgärden Uppdatera i huvudmenyn för att "
-@@ -4212,7 +4232,8 @@
+@@ -4212,7 +4234,8 @@
  msgid "Collapse Sidebar"
  msgstr "Fäll ihop sidopanel"
  
@@ -1270,7 +1403,7 @@
  #. set_visible: !cfg!(target_os = "macos"),
  #: src/repo_view/sidebar_view.rs:556 src/repo_view/sidebar_view.rs:1268
  #: src/start_screen.rs:217
-@@ -4394,7 +4415,8 @@
+@@ -4394,7 +4417,8 @@
  #: src/revert_dialog.rs:96
  msgid "Choose which parent to treat as the mainline for this revert"
  msgstr ""
@@ -1280,7 +1413,7 @@
  
  #: src/revert_dialog.rs:177
  msgid "Cryptographically sign the revert commit"
-@@ -4632,8 +4654,8 @@
+@@ -4632,8 +4656,8 @@
  
  #: src/signing_dialog.rs:295
  msgid ""
@@ -1291,7 +1424,7 @@
  msgstr ""
  "Inchecknings- och taggsignering är inte aktiverad för detta arkiv. "
  "Incheckningar och taggar kommer skrivas osignerade."
-@@ -4643,8 +4665,8 @@
+@@ -4643,8 +4667,8 @@
  "Set `user.signingkey` in your git config (e.g. `git config --global "
  "user.signingkey <KEY>`)."
  msgstr ""
@@ -1302,7 +1435,7 @@
  
  #: src/signing_dialog.rs:389
  #, rust-format
-@@ -4664,7 +4686,8 @@
+@@ -4664,7 +4688,8 @@
  #, rust-format
  msgid "Make sure `{program}` is installed on this system (Format: {format})."
  msgstr ""
@@ -1312,7 +1445,7 @@
  
  #: src/signing_dialog.rs:416
  #, rust-format
-@@ -5075,7 +5098,7 @@
+@@ -5075,7 +5100,7 @@
  
  #: src/submodules_dialog.rs:575 src/submodules_dialog.rs:678
  msgid "https://example.com/repo.git"
@@ -1321,7 +1454,7 @@
  
  #: src/submodules_dialog.rs:578 src/working_copy_view/gitignore.rs:58
  msgid "Save"
-@@ -5119,8 +5142,8 @@
+@@ -5119,8 +5144,8 @@
  "This will rebase your {commits} local commit on top of {mainline}. Mainline "
  "itself will not be modified; only your local branch tip moves."
  msgid_plural ""
@@ -1332,7 +1465,7 @@
  msgstr[0] ""
  "Detta kommer ombasera {commits} lokal incheckning ovanpå {mainline}. "
  "Huvudlinjen själv kommer inte ändras, endast toppen på din lokala gren "
-@@ -5302,8 +5325,8 @@
+@@ -5302,8 +5327,8 @@
  "The in-progress cherry-pick will be discarded and the working tree will be "
  "reset to its previous state."
  msgstr ""
@@ -1343,7 +1476,7 @@
  
  #: src/working_copy_view/cherry_pick.rs:60
  msgid "Abort Cherry-pick"
-@@ -5335,7 +5358,8 @@
+@@ -5335,7 +5360,8 @@
  "{} files will be removed from disk. Deletions of tracked files will be "
  "staged."
  msgstr ""
@@ -1353,7 +1486,7 @@
  
  #: src/working_copy_view/discard.rs:61 src/working_copy_view/discard.rs:67
  msgid "Discard Changes?"
-@@ -5407,8 +5431,8 @@
+@@ -5407,8 +5433,8 @@
  "All rebased commits will be discarded and the branch will be reset to its "
  "previous state."
  msgstr ""
@@ -1364,7 +1497,7 @@
  
  #: src/working_copy_view/rebase.rs:60
  msgid "Abort Rebase"
-@@ -5553,20 +5577,18 @@
+@@ -5553,20 +5579,18 @@
  #~ msgid "<tt>until:2024-06-01</tt>: commits before this date"
  #~ msgstr "<tt>until:2024-06-01</tt>: incheckningar före detta datum"
  
@@ -1394,7 +1527,7 @@
  
  #~ msgid "Searching"
  #~ msgstr "Söker"
-@@ -5652,23 +5674,23 @@
+@@ -5652,23 +5676,23 @@
  #~ msgstr "{} filer kommer att tas bort från disken och borttagningen köas."
  
  #~ msgid ""
