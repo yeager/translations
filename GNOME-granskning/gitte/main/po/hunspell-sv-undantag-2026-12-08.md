@@ -20,3 +20,15 @@ Samtliga ord förekommer i sammanhanget för inställningarna som granskats.
 - `Sign-off`, `Signed-off-by` — fast Git-trailer och dess protokollnyckel.
 - `incheckningsgrafindex` — svensk sammansättning för Git-indexet som snabbar upp historikgrafen.
 - `släpraden` — bestämd form av den granskade termen för Git trailer.
+
+## Batch 007
+
+- `author:` och `since:` — fasta sökoperatorer i Gittes sökfält; källkoden anger att de inte får ändras. De följande svenska exempelvärdena `namn` och `datum` är platshållande söktermer, inte gränssnittsetiketter.
+- `Git-identitet`, `user.name`, `user.email` — svensk sammansättning respektive fasta Git-konfigurationsnycklar.
+- `släpraden` — korrekt bestämd form av den svenska termen för Git trailer.
+
+## Batch 007
+
+- `author:` och `since:` — fasta sökoperatorer i Gittes sökfält; källkoden anger att de inte får ändras. De följande svenska exempelvärdena `namn` och `datum` är platshållande söktermer, inte gränssnittsetiketter.
+- `Git-identitet`, `user.name`, `user.email` — svensk sammansättning respektive fasta Git-konfigurationsnycklar.
+- `släpraden` — korrekt bestämd form av den svenska termen för Git trailer.
