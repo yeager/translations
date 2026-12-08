@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. The terminology pass has corrected 53 editable rows and their exact values were read back. One separate row that still uses “tillägg” is already reviewed and Transifex locks it. The main-resource line-by-line review has now covered rows 1–410; 2,638 sequential rows remain to review. An additional 18 matching LMMS rows in later contexts were reviewed and reconciled to avoid duplicate term work.
+- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. The terminology pass has corrected 53 editable rows and their exact values were read back. One separate row that still uses “tillägg” is already reviewed and Transifex locks it. The main-resource line-by-line review has now covered rows 1–610; 2,438 sequential rows remain to review. Matching LMMS rows in later contexts are reviewed and reconciled alongside each batch to avoid duplicate term work.
 - Active website (`lmms.io`): all 205 rows have now been reviewed line by line, including all 22 long strings. Attempting to set the Transifex `reviewed` flag returned HTTP 403 `permission_denied`; the API leaves those flags unset.
 - Archived website resource (`lmms.io.pot`): 165 rows were marked reviewed, but 3 translations are empty and remain to be checked.
 - Cataclysm is paused at the user's request.
@@ -97,3 +97,11 @@ The full API snapshots, row-level receipts, review scripts and progress files ar
 - Corrected the preset term, kept the proper filter algorithm name `Tripole`, corrected stale “Last note” as “Sista noten”, and clarified Kicker frequency, distortion and contour controls against their implementation.
 - `msgfmt`: 15 translated messages with a complete header. `l10n-lint`: 0 errors and 0 warnings; `svlang natural`: all 15 at 10/10; writing-rule and anglicism checks: 0 findings; placeholder check: 0 issues. Hunspell flags `2x`, `Tripole` and `CC-kontroll`, all manually reviewed as valid technical text.
 - Transifex API readback shows `reviewed=false`; these uploaded values are manually checked, while the platform flag remains separate.
+
+
+## Main LMMS application: rows 561–610
+
+- Reviewed all 50 rows in order against LOMM controls, source code and current Swedish targets. Changed 39 translations in the interval and 59 related LOMM dialog/help strings; all 98 values were uploaded and matched in a fresh full-resource readback (3,048 rows).
+- Clarified the three frequency bands as diskant, mellanregister and bas; distinguished crossover frequencies, per-band input/output volumes, downward thresholds/ratios and upward thresholds/ratios. Standardized compression terminology and mapped the side-band control to the M/S side channel.
+- `msgfmt`: 98 translated messages; placeholder check: 0 mismatches. `l10n-lint`: 0 errors and 0 warnings (two informational length notes for `Range`). `svlang` writing rules and anglicism checks: 0 findings; per-string naturalness: 98/98 scored 10/10. Hunspell candidates were manually reviewed as valid technical terms/acronyms. Six generic TM translations for `Range` were rejected in context because LOMM uses it for maximum gain increase.
+- Transifex readback shows `reviewed=false`; the strings are manually checked and uploaded, while the platform review flag remains separate. Full ledger and artifacts are in `main-rows-561-610-review.md` and the adjacent JSON/PO files.
