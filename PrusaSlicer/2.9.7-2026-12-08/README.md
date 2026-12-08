@@ -177,3 +177,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-template-filament-and-storage-warning-review.po` — rättade en felaktig notis om mallförinställningar för filament (anteckningshjälpen hade kopierats in av misstag), verifierade pluralformerna mot Plater.cpp och samordnade lagringsfeltexten för OctoPrint och Prusa Connect.
 
 - `sv-emboss-data-preservation-review.po` — tog bort ”ruggig yta” från varningen efter ändrad präglad text, eftersom källkoden endast nämner anpassade stöd, skarvar och målning av flera material; kontrollerat mot `GLGizmoEmboss.cpp`.
+
+- `sv-gizmo-clear-markings-review.po` — ändrade verktygsknappen från ”Avmarkera allt” till ”Rensa alla markeringar”; den nollställer fasettmarkeringar i verktygen för stöd, skarvar och ruggig yta, inte markeringen av objekt. Verifierat mot `GLGizmoFdmSupports.cpp`, `GLGizmoSeam.cpp` och `GLGizmoFuzzySkin.cpp`.
