@@ -149,3 +149,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-bed-temperature-extruder-review.po` — förtydligade att inställningen väljer extruderprofilen som styr bäddtemperaturen; verifierat mot G-kodsgenereringens temperaturval.
 
 - `sv-discard-choice-consistency-review.po` — standardiserade fyra val för att kasta bort ändringar till ”förkasta”, i linje med övriga ändringsdialoger.
+
+- `sv-printable-shortcut-review.po` — förenklade etiketten för kortkommandot P till ”Växla utskrivbarheten för markerade objekt”; bekräftade mot `KBShortcutsDialog.cpp` och `GUI_ObjectList.cpp` att genvägen ändrar utskrivbarheten för markerade objekt eller instanser.
