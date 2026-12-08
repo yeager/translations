@@ -354,3 +354,10 @@ l10n-lint på wxWidgets-katalogen gav 0 fel och 2 varningar; båda härrör frå
 Ytterligare källgranskning hittade engelska eller missvisande systemtermer. Flera POSIX-meddelanden kallade en fildeskriptor för en identifierare; de använder nu den etablerade termen fildeskriptor. Windows-meddelandet använder nu formaterat redigeringsfält och textfält. config file och map file blev konfigurationsfil respektive mappningsfil, och maximumhöjd rättades till maximal höjd. Terminologin finns i prusaslicer-terminology.csv och fynden i sv-wx-catalog-review.po.
 
 Katalogkontrollen omfattade 1 891 aktiva wxWidgets-poster: inga tomma singularöversättningar, ofullständiga pluralformer eller fuzzy-poster. Ett fält med ett blanksteg används avsiktligt som dialogmellanrum. Pluralöversättningen av byte-dataenheten är byte i både singular och plural enligt SAOL.
+
+
+## wxWidgets: byteordning i kodningslistan
+
+Fyra etiketter för UTF-16BE/LE och UTF-32BE/LE innehöll fortfarande engelska uttryck för byteordning. Källan i `src/common/fmapbase.cpp` bekräftar att de är filkodningar. De använder nu **rak byteordning** respektive **omvänd byteordning**, medan standardkoderna UTF-16BE/LE och UTF-32BE/LE behålls. Termerna är dokumenterade i `prusaslicer-terminology.csv` och samtliga fyra poster finns i `sv-wx-catalog-review.po`. Källa till svensk term: [Lotssons ordbok, byteordning](https://folkets-lexikon.csc.kth.se/Lotsson/ord/byteordning.html). Antalet källverifierade översättningsändringar i denna granskning är nu 33.
+
+Lokal omkompilering och installation verifierades efter ändringen: huvud-MO:n innehåller 5 902 poster och wx-MO:n 1 891. Samtliga översättningar i PO-filerna matchar respektive installerad MO; mismatch 0. `msgfmt --check-format` passerar för huvud-PO:n, wx-katalogen och gransknings-PO:n. l10n-lint: wx 0 fel/2 varningar, huvud-PO 0 fel/229 varningar. svlang hittar 0 anglicismer i wx-katalogen och de fyra nya etikettsträngarna får inga språkproblem. Säkerhetskopior av de tidigare installerade MO-filerna finns med suffixet `before-endian-2026-12-08`. Starta om PrusaSlicer för att läsa katalogerna.
