@@ -558,3 +558,6 @@ I gitarrnoteringens symbolnamn behölls *Slap* och *Pop*, som svensk bas- och gi
 
 
 Granskningen av handklockstekniken *Ring touch* bekräftade att det etablerade facknamnet ska behållas: ingen tillförlitlig svensk motsvarighet hittades. Strängen har tagits bort ur den aktuella exakt-engelska kön; katalogtext och befintlig ordlistepost behövde inte ändras. Se `ring-touch-handbell-term-review-20261208.json`.
+
+
+En genomgång av sex egenskapsnamn i notgraveringen rättade stavfelet **nummertp**, översatte *staves distance* som **notradsavstånd** och korrigerade svensk ordföljd och böjning i fem andra etiketter. Ordlistan, diffen och TMX-minnet uppdaterades. En tidigare granskad TMX-post för **Revision** lades också tillbaka. l10n-lint: 0 fel och 32 oförändrade varningar; svlang: 10/10. Se `property-name-inflection-review-20261208.json`.
