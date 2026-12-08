@@ -157,3 +157,4 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-login-topbar-label-review.po` — ersatte det vaga ”programmets överkant” med ”programmets övre verktygsfält” för inloggningsknappen efter kontroll av placeringen i `TopBar.cpp`.
 - `sv-file-association-labels-review.po` — ändrade filkopplingarnas fyra etiketter för .3mf, .stl, .gcode och .bgcode till att tydligt ange valet av standardprogram; verifierat mot Preferences.cpp och GUI_App.cpp.
 - `sv-auto-color-change-suggestion-review.po` — rättade inställningens innebörd: den visar ett förslag i en avisering och tillämpar inte färgbytet automatiskt; verifierat mot Preferences.cpp och GUI_Preview.cpp.
+- `sv-free-camera-rotation-review.po` — preciserade att inställningen styr fri respektive begränsad kamerarotation, inte förflyttning eller panorering; verifierat mot Preferences.cpp, GLCanvas3D.cpp och Plater.cpp.
