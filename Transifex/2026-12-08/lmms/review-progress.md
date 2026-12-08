@@ -83,3 +83,10 @@ The full API snapshots, row-level receipts, review scripts and progress files ar
 - All 36 targets were uploaded to Transifex in two successful PATCH requests (one row, then 35 rows) and confirmed by a fresh full-resource readback: 3,048/3,048 Swedish translations present and all 36 exact.
 - `l10n-lint`: 0 errors, 0 warnings; `svlang natural`: all 36 targets 10/10; writing rules and placeholder checks: 0 findings. Hunspell flags LFO-amplitud, SO1 and SO2, manually accepted as a standard audio abbreviation/term and chip output identifiers.
 - An attempt to set the Transifex `reviewed` flag returned HTTP 403 (permission denied); API readback confirms all 36 remain unreviewed server-side. Manual review is recorded separately.
+
+## Main LMMS application: rows 461–510
+
+- Reviewed all 50 rows against current English source, Swedish translations, UI contexts and LMMS source code. Corrected 11 values in the interval and one duplicate-context value (row 1655); all 12 uploaded values matched exactly in a fresh API readback of the complete 3,048-row resource.
+- Corrected the preset name that had translated Spray as pitch, clarified percentage values for Skip/Miss, normalized Swedish capitalization, fixed mode labels, improved stereo pitch-spread terminology, and corrected the Swedish plural “Envelopper”.
+- `msgfmt`: 12 translated messages with a complete header. `l10n-lint`: 0 errors and 0 warnings; `svlang natural`: 10/10 for all 12; writing rules and anglicism checks: 0 findings; placeholder check: 0 issues. Hunspell flags only `LFO:er`, manually accepted as the standard abbreviation with Swedish plural ending.
+- API readback reports `reviewed=false` for the updated rows; the values are uploaded, while server review status remains separate from the manual review.

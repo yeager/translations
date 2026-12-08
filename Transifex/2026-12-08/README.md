@@ -189,3 +189,11 @@ Totalt **11 411 rader** har kontrollerats manuellt: SuperTux 2 418; Zigbee Manag
 ## Avstämning av tidigare granskade projekt
 
 Se `prior-receipt-reconciliation.md` och `prior-receipt-reconciliation.json`. Där finns radvisa live-avläsningar, beslut och granskningsflaggor för 3 470 tidigare granskade rader. 22 måltexter uppdaterades; 17 avvikande måltexter granskades och behölls. Flaggning nekades av Transifex för rader utan granskarbehörighet.
+
+## LMMS – fortsatt radgranskning
+
+- LMMS huvudresurs, rader 411–460: 50 rader radgranskade, 36 översättningstexter förbättrade inklusive upprepade kontexter. Alla 36 uppladdade och verifierade genom API-återläsning. Transifex nekade granskningsflaggan med HTTP 403. Underlag, full resurskopia och verktygsrapporter finns i `lmms/`.
+
+## LMMS – radgranskning 461–510
+
+- Granskade 50 rader mot källkod och rättade 11 strängar samt en upprepad kontext. Alla 12 uppdateringar uppladdades och återlästes exakt från Transifex. Kvalitetskontroller: inga fel eller varningar i l10n-lint; fullständigt underlag finns i `lmms/`.
