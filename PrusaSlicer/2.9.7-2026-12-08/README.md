@@ -241,3 +241,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-connectivity-duet-flashair-review.po` — radgranskade anslutnings- och uppladdningstexter för Duet och FlashAir mot respektive skrivarvärdsklient; förtydligade Connect-begäran och att FlashAir-testet bekräftar uppladdning.
 
 - `sv-notifications-snapshot-ramming-review.po` — radgranskade notisstatusar, singular-/pluralmeddelanden om inlästa objekt, konfigurationsögonblicksbildens fel och filamentpressningsdiagrammet; standardiserade uppladdningsstatusarna till ”UPPLADDAT” och ”Avbryt uppladdning”. Ordlistan fick `upload` och `volumetric speed`.
+
+- `sv-final-catalog-gaps-review.po` — granskade kvarvarande poster för mesh, efterbehandling, SLA-stödbas, objektplacering och sökfilter mot källkoden; ändrade meshens antal sammanhängande komponenter, förtydligade att G-kodsskript ska skriva till samma fil och rättade övriga etiketter. Ordlistan kompletterades.
