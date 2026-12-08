@@ -39,3 +39,7 @@ Hunspell-SV kördes på granskad svensk löptext. De markerade tokens ovan är t
 - XL-format: etablerad teknisk beteckning för GOffice-format som bygger på Excels formatkoder; Hunspell saknar termen.
 
 - ritytan: korrekt bestämd form av rityta i diagrammens axelbeskrivningar; Hunspell saknar termen.
+
+- Pseudo-3D-axel: korrekt svensk sammansättning med GOffice-termen Pseudo-3D; Hunspell saknar formen.
+- XY-bakplan, YZ-bakplan, ZX-bakplan: riktningarnas beteckningar XY/YZ/ZX är tekniska koordinatplan; bakplan är den svenska termen i denna diagramroll.
+- rityta, ritytan, ritytans: korrekt term och böjningar för diagrammets plot area; Hunspell saknar ordformen.

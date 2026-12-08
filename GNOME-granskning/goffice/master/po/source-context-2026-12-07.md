@@ -21,3 +21,10 @@ I axelinställningarna beskriver Metrics alternativen Default, Absolute, Relativ
 `GogAxisPosition` i `gog-axis-line.c` dokumenterar att låg och hög betyder där axeln korsar den andra axeln vid låga respektive höga värden, medan `cross` betyder ett angivet värde. Därför översätts beskrivningen som att axeln korsar den andra vid låga, höga eller angivna värden. `MajorGrid` och `MinorGrid` är objektrelationer för huvudrutnät och mindre rutnät. `Label` är rollen för ett `GogLabel`-objekt kopplat till axeln, därför Etikett.
 
 `metrics-ratio` anger förhållandet mellan skalstrecksavstånd för en referensaxel, eller själva avståndet när skalningssättet är absolut. `metrics-unit` är symbolen för enheten mellan skalstrecken; de tekniska symbolerna `cm` och `in` behålls. `display-factor` anger faktorn som omvandlar visade värden till verkliga värden. Numeriska standardvärden (`0.0`, `1.0`) behålls exakt.
+
+
+## Mindre skalstreck, diagramroller och rutnät — batch 009
+
+`gog-axis-line.c` installerar egenskapen `minor-tick-out` med etiketten Outside minor ticks och beskrivningen Minor tick marks outside the axis; termen mindre skalstreck används konsekvent med tidigare GOffice-granskning. `cross-axis-id` väljer vilken axel den aktuella axeln korsar. `padding-pts` är avståndet mellan axellinjen och ritytan, därför Marginal vid axeln och beskrivningen Avstånd mellan axellinjen och ritytan, i punkter. Verktyget Set stop bound flyttar axelns slutgräns, därför slutgräns.
+
+`gog-chart.c` använder gettext-etiketterna `xpos`, `ypos`, `columns` och `rows` för synliga GObject-egenskapsetiketter, men identifikatorerna `xpos`/`ypos`/`columns`/`rows` förblir opåverkade i koden och UI-buildern. Därför lokaliseras etiketterna `xpos` och `ypos` till X-position respektive Y-position. GOffice-objektrollen Plot är av typen `GogPlot`; den lokala rollbeteckningen Diagram behålls. Kardinalitetens källkommentar beskriver antalet plottelement som kräver olika format och antalet synliga element i diagramförklaringen.
