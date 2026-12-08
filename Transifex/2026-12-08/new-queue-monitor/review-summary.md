@@ -8,3 +8,5 @@
 - `NEW` bevaras som namnet på Debians nya paketkö; det tidigare TM-förslaget för appnamnet var fel och ersattes.
 
 - TMX uppdaterad i `yeager/swedish-tm` på `main` (232 granskade enheter totalt; commit `be45e41`).
+
+- Kontextuella termer för NEW-kön lades till i `yeager/swedish-foss-terminology`, `main`, commit `e5d7642`.
