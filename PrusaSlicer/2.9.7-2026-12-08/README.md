@@ -129,3 +129,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-overhang-tooltip-terminology-review.po` — rättade två verktygstips där “floating extrusion” avser en extrudering utan stöd (brygga), inte något som flyter.
 
 - `sv-cli-loglevel-tooltip-review.po` — behöll källkodens fasta loggnivånamn och översatte den förklarande meningen om vilka meddelanden `loglevel=2` visar.
+
+- `sv-sla-separation-pad-tooltips-review.po` — förbättrade två SLA-verktygstips om lagerlossning och sugeffekt i stödbasens hålrum efter kontroll mot källkoden.
