@@ -191,3 +191,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-cut-gizmo-labels-review.po` — samordnade skärverktygets position, plan, resultat och åtgärdsval: ”Snittplanets position”, ”Delningsresultat”, ”Dela upp i” och ”Utför delning”; benämningar kontrollerade mot kodens val mellan objekt och delar. Termlistan kompletterades.
 
 - `sv-support-interface-term-review.po` — rättade ”gränssnitt för stöd” till ”stödmaterialets gränsskikt”; detta avser stödmaterialets interface-lager i en extruderingsbegränsning, inte ett programgränssnitt. Harmoniserat med befintliga inställningar och termlista.
+
+- `sv-support-interface-distance-review.po` — harmoniserade verktygstipsets ”kontaktyta” med ”stödmaterialets gränsskikt”, samma term som används för support material interface i inställningar och G-kodvisaren.
