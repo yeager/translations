@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. The terminology pass has corrected 53 editable rows and their exact values were read back. One separate row that still uses “tillägg” is already reviewed and Transifex locks it. The main-resource line-by-line review has now covered rows 1–310; 2,738 rows remain to review.
+- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. The terminology pass has corrected 53 editable rows and their exact values were read back. One separate row that still uses “tillägg” is already reviewed and Transifex locks it. The main-resource line-by-line review has now covered rows 1–360; 2,688 sequential rows remain to review. An additional 13 matching LMMS rows in later contexts were reviewed and reconciled to avoid duplicate term work.
 - Active website (`lmms.io`): all 205 rows have now been reviewed line by line, including all 22 long strings. Attempting to set the Transifex `reviewed` flag returned HTTP 403 `permission_denied`; the API leaves those flags unset.
 - Archived website resource (`lmms.io.pot`): 165 rows were marked reviewed, but 3 translations are empty and remain to be checked.
 - Cataclysm is paused at the user's request.
@@ -60,3 +60,10 @@ The full API snapshots, row-level receipts, review scripts and progress files ar
 - Reviewed all 50 rows in order. Seventeen editable translations were corrected and each final value was confirmed by exact Transifex API readback. The batch linter reported 0 errors and 0 warnings; `svlang` rated the corrected text 9/10 with no style-rule findings.
 - Used LMMS documentation to verify bitcrusher sample-rate/bit-depth controls and compressor parameters including attack, release, knee, lookahead and makeup gain. Hunspell flagged the valid technical phrase “RMS-fönstrets”; it remains understandable and was not added to the dictionary in this pass.
 - Manual progress is recorded independently. No Transifex `reviewed` flags were changed.
+
+
+## Main LMMS application: rows 311–360
+
+- Reviewed all 50 rows in order. Thirteen translations were corrected and read back through the Transifex API. Another 13 repeated LMMS terms in rows 428, 517–522, 525–528, 1401 and 2682 were checked in their matching contexts and updated in the same API batch. All 26 final values matched exactly; no review flags were changed.
+- Corrected the audio unit “samples” to “sampel”, clarified note detuning and DC-offset removal, and normalized RC/SV filter labels and octave units. The reviewed source tree confirms these are filter choices and audio controls.
+- The 26-row lint catalog reports 0 errors and 0 warnings. Hunspell flags the four technically valid SV-prefixed filter names; they are recorded for a later dictionary-tool update rather than obscured in this localization batch.
