@@ -75,3 +75,11 @@ The full API snapshots, row-level receipts, review scripts and progress files ar
 - Standardized envelope controls, clarified the wet/dry mix and EQ filter labels, expanded HP/LP abbreviations and corrected “Sample not found”.
 - `l10n-lint`: 46 entries, 0 errors and 0 warnings; `svlang natural`: 10/10 for all 46 targets; writing-rule and placeholder checks found no issues. Hunspell flags technically valid audio terms for consideration in the dictionary.
 - No Transifex review flags were changed.
+
+
+## Main LMMS application: rows 411–460
+
+- Reviewed all 50 rows against English source and UI context; corrected 26 strings in order and 10 repeated strings in matching contexts (36 distinct translations).
+- All 36 targets were uploaded to Transifex in two successful PATCH requests (one row, then 35 rows) and confirmed by a fresh full-resource readback: 3,048/3,048 Swedish translations present and all 36 exact.
+- `l10n-lint`: 0 errors, 0 warnings; `svlang natural`: all 36 targets 10/10; writing rules and placeholder checks: 0 findings. Hunspell flags LFO-amplitud, SO1 and SO2, manually accepted as a standard audio abbreviation/term and chip output identifiers.
+- An attempt to set the Transifex `reviewed` flag returned HTTP 403 (permission denied); API readback confirms all 36 remain unreviewed server-side. Manual review is recorded separately.
