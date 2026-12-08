@@ -261,3 +261,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - Korrigerade kongruensen i vindskyddsverktygstipset från ”vindskyddet är aktiv” till ”vindskyddet är aktivt” i huvud-PO:n och alla tre review-PO-kopior.
 
 - `sv-skirt-minimum-label-review.po` — ändrade ”Varv (minimum)” till ”Minsta antal varv” för att göra inställningsetiketten tydlig och naturlig svenska; verifierat mot `PrintConfig.cpp`.
+
+- `sv-color-change-data-wording-review.po` — förbättrade tre dialogtexter om sparade färgbyten: ”De sparade uppgifterna om färgbyten gäller …”. Verifierat mot lägeshanteringen i `TickCodesManager.cpp`; uppdaterade den befintliga reviewkopian.
