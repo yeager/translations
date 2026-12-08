@@ -9,3 +9,5 @@
 - TM/terminologi: ANPR Viewer → ANPR-visare bekräftat som exakt termbankspost; formatplatshållare bevarade.
 
 - Uppdaterad Transifex-TM på GitHub `yeager/swedish-tm`, `main`, commit `bb8cc81` (74 granskade enheter för ANPR Viewer och wifi-analyzer).
+
+- TMX uppdaterad i `yeager/swedish-tm` på `main` (74 poster för ANPR/Wi-Fi; commit `bb8cc81`; ytterligare 20 för Process Explorer i commit `e91ae21`).
