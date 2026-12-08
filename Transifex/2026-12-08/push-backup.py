@@ -15,6 +15,11 @@ try:
  run(['read-tree',parent],env=env)
  files=sorted(p for p in snapshot.rglob('*') if p.is_file() and not any(part in exclude for part in p.relative_to(snapshot).parts))
  if not files:raise SystemExit('no snapshot files found')
+ snapshot_rel=snapshot.relative_to(repo).as_posix()
+ local_paths={p.relative_to(repo).as_posix() for p in files}
+ tracked=run(['ls-files','--',snapshot_rel],env=env).stdout.splitlines()
+ stale=[name for name in tracked if name not in local_paths and not any(part in exclude for part in Path(name).relative_to(snapshot_rel).parts)]
+ for name in stale:run(['update-index','--force-remove','--',name],env=env)
  for path in files:
   blob=run(['hash-object','-w','--',str(path)]).stdout.strip()
   rel=path.relative_to(repo).as_posix()
@@ -25,6 +30,6 @@ try:
  run(['push','origin',f'{commit}:refs/heads/main'],capture=False)
  latest=run(['ls-remote','origin','refs/heads/main']).stdout.split()[0]
  if latest!=commit:raise SystemExit(f'push readback mismatch: expected {commit}, got {latest}')
- print(f'committed {len(files)} files; {sum(p.stat().st_size for p in files)} bytes; main={commit}')
+ print(f'committed {len(files)} files; removed {len(stale)} stale files; {sum(p.stat().st_size for p in files)} bytes; main={commit}')
 finally:
  if index.exists():index.unlink()
