@@ -68,3 +68,11 @@ Ytterligare två belägg av `desigblockets` rättades till `designblockets`. Sta
 ## KiCad follow-up: lånord och tekniska termer (2026-12-07)
 
 Använde svlang-anglicismkontrollen och verifierade termer mot KiCads ordlista och etablerad svensk terminologi. Den lokala TMX-exporten hade kodningsproblem i utdraget och användes inte som beslutsunderlag. Ersatte synliga lånord `gap`, `backup` och `plugin` med kontextpassande svenska termer; behöll kodidentifierare och exempelnamn. I master rättades även Git-meddelanden där `commit`, `stash` och `push` var felaktigt eller onödigt angliciserade. Se `anglicism-context-review.json`.
+
+## KiCad follow-up: svensk kvalitet och versionskonsistens (2026-12-08)
+
+Radgranskade ytterligare felaktiga och otydliga svenska formuleringar i de kompletta `sv`-katalogerna för `master-source`, v9 och v10. Rättade sammanlagt 21 poster: 13 i master och fyra gemensamma i vardera v9/v10. De fyra gemensamma strängarna är nu konsekventa mellan samtliga tre versioner. Bland korrigeringarna finns `felrapporteringstjänst` för bug tracker, stavfelet `bibliotektabell`, felaktig interpunktion, SI-mellanslag och förbättrad beskrivning av källagerkartor. Inga obsolete-poster ändrades.
+
+Alla tre filer har samma aktiva antal som före granskningen och 0 fuzzy eller tomma aktiva poster. `msgfmt --check-header --check-domain --statistics` passerar för alla tre. `l10n-lint` rapporterar 0 fel; varningarna är 124 för master, 43 för v9 och 101 för v10. Svenska skrivregler och anglicismkontroller kördes på master; kvarvarande fynd gäller andra befintliga katalogposter. Hunspell-flaggor i ändringarna gäller produktnamn, KiCad-sammansättningar, R-serievariabler och SI-enhetssymboler.
+
+`msgfmt --check-format` passerar master. För v9 och v10 finns två respektive ett tidigare fel i samma långa procenthjälptext; samma fel uppstår med de oförändrade föregående uppföljningsfilerna och ligger utanför dessa 21 ändringar. De behölls för separat kontroll mot källans formatmarkering. En färsk API-läsning av Hosted Weblate svarade HTTP 429; ingen filuppladdning gjordes. Fullständiga PO-filer, ändringslista och kontrollresultat finns i `master-source.sv-quality-reviewed-2026-12-08.po`, `v9.sv-quality-reviewed-2026-12-08.po`, `v10.sv-quality-reviewed-2026-12-08.po` och `quality-review-followup-2026-12-08.json`.
