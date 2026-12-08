@@ -15,4 +15,11 @@
 
 ## Inskickningsstatus
 
-Ingen uppladdning gjordes. Damned Lies-aktivitetssidan visar 100 % (88/0/0), men inga aktuella åtgärder och varnar: en annan gren är aktiv (`master`); det ska bara finnas aktivitet på en gren åt gången för att undvika dubblerat arbete och avvikelser. Jag lämnar därför `gnome-51` lokalt klar och blockerad för inskickning tills master-aktiviteten är avslutad.
+## Inskickning
+
+Damned Lies API kontrollerades igen 2026-12-08. Senaste POT är byte-identisk med POT-filen som granskades; nycklar, pluralformer och alla 88 aktiva poster matchar. API:t erbjöd `UploadTranslation` och den aktuella aktivitetssidan visade ingen aktiv reservation. Filen skickades 2026-12-08 med kommentaren `Granskad och klar`. Aktivitetssidan visar 88/0/0; den inskickade PO-filen och den sammanslagna filen matchar den granskade katalogen för samtliga 88 poster.
+
+- [API-svar](upload-response-2026-12-08.json) · [API-verifiering](api-postupload-verification-2026-12-08.json)
+- [aktivitetssida efter uppladdning](activity-after-upload-2026-12-08.html)
+- [inskickad PO](submitted-current-2026-12-08.po) · [sammanslagen PO](submitted-current-merged-2026-12-08.po)
+- [senaste POT](latest-api-2026-12-08.pot) · [granskad PO](evolution-data-server.gnome-51.sv.reviewed.po)

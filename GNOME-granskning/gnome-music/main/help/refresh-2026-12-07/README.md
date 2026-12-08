@@ -21,7 +21,7 @@ POT:en har 8 nycklar som tillkommit och 5 som tagits bort sedan förra gransknin
 - Icke översättbar upphovsmetadata återställd: **2**
 - Poster ändrade jämfört med aktuell PO: **12**
 - Slutlig fil: **76 översatta, 0 fuzzy, 0 oöversatta**
-- Inskickad till GNOME: **Nej**. Den tidigare versionen skickades 2026-11-23; den här uppdateringen har inte laddats upp.
+- Den uppdaterade filen skickades till Damned Lies API 2026-12-08 med kommentaren `Granskad och klar`. Aktivitetssidan visar den nya uppladdningen och 76/0/0. Inskickad fil och sammanslagen PO matchar den granskade filen för alla 76 aktiva poster. [API-svar](upload-response-2026-12-08.json) · [API-verifiering](api-postupload-verification-2026-12-08.json) · [aktivitetssida](activity-after-upload-2026-12-08.html) · [inskickad PO](submitted-current-2026-12-08.po) · [sammanslagen PO](submitted-current-merged-2026-12-08.po).
 
 ## GNOME-TM
 
@@ -53,4 +53,4 @@ TMX-gruppen `gnome:reviewed/gnome-music/main/help` synkades med samtliga 73 unik
 - [Uppdateringsstatistik](statistics-before-validation.json)
 - [Källfiler och commitmetadata](source/)
 
-**Ingen uppladdning eller kommentar har skickats till Damned Lies.**
+**Uppdateringen är inskickad och väntar på GNOME:s granskning.**

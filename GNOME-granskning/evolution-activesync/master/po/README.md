@@ -1,15 +1,15 @@
-# evolution-activesync — master/po
+# Evolution ActiveSync — `master/po`
 
-- GNOME-aktivitet: <https://l10n.gnome.org/vertimus/evolution-activesync/master/po/sv/>
-- Granskad: 2026-11-24
-- Aktuell POT: 60 aktiva strängar; 60 översatta, 0 fuzzy och 0 oöversatta efter granskning.
-- Nya översättningar: 0
-- Rättade befintliga översättningar: 4
+- GNOME-aktivitet: [evolution-activesync/master/po/sv](https://l10n.gnome.org/vertimus/evolution-activesync/master/po/sv/)
+- Senaste POT verifierad 2026-12-08: 60 aktiva poster; SHA-256 `8c44bae933443e20c2abf4a46cf200d0510b43018621be4f84839d00dcba83e5`.
+- Alla 60 strängar är radgranskade och fullständiga: 60/0/0. Fem PO-poster ändrades genom korrigering av acceleratorer; ingen synlig översättning ändrades.
+- `msgcmp --use-fuzzy`, `msgfmt --check --check-format`, `l10n-lint` och platshållarkontroll godkända.
 
-## Validering
+## Inskickning
 
-`msgfmt --check`, `msgcmp --use-fuzzy` och `l10n-lint` har körts utan fel eller varningar. Platshållarkontrollen är ren. Lintinformationen gäller avsiktliga acceleratorer och XML-element.
+Uppdateringen skickades via Damned Lies API 2026-12-08 med kommentaren `Granskad och klar`. Den inskickade PO-filen och den sammanslagna filen matchar den granskade filen för samtliga 60 aktiva poster. Aktivitetssidan visar 60/0/0.
 
-Ingen GNOME-inskickning har gjorts.
-
-- GNOME-inskick: 2026-11-26 via Damned Lies API; kommentaren `Granskad och klar` och aktivitetssidan verifierade; statistik 60/0/0.
+- [Aktivitetssida efter uppladdning](activity-after-upload-2026-12-08.html)
+- [API-svar](upload-response-2026-12-08.json) · [API-verifiering](api-postupload-verification-2026-12-08.json)
+- [Inskickad PO](submitted-current-2026-12-08.po) · [sammanslagen PO](submitted-current-merged-2026-12-08.po)
+- [Senaste POT](latest-api.pot) · [granskad PO](evolution-activesync.master.po.sv.reviewed.po) · [diff](evolution-activesync.master.po.sv.review.diff)

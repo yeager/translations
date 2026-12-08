@@ -18,7 +18,7 @@
 - Korrigerade befintliga PO-poster: **85 PO-poster** (83 unika källsträngar)
 - Fuzzy-poster lösta: **0**
 - Granskade aktiva PO-poster: **135 / 135**
-- Inskickad till GNOME: **Nej** (enligt aktuell instruktion)
+- Inskickad till Damned Lies: **2026-12-08** med kommentaren `Granskad och klar`. Aktivitetssidan visar 135/0/0; inskickad PO och sammanslagen PO matchar den granskade filen för samtliga 135 aktiva poster. [API-svar](upload-response-2026-12-08.json) · [API-verifiering](api-postupload-verification-2026-12-08.json) · [aktivitetssida](activity-after-upload-2026-12-08.html) · [inskickad PO](submitted-current-2026-12-08.po) · [sammanslagen PO](submitted-current-merged-2026-12-08.po).
 
 ## Validering
 
@@ -51,4 +51,4 @@ Hunspell-undantag och varför de är giltiga finns i [`hunspell-undantag.md`](hu
 - [Hunspell-indata](hunspell-input.txt) och [flaggade ord](hunspell-unknown.txt)
 - [TMX-uppdateringsrapport](tmx-update-report.json)
 
-**Ingen uppladdning eller kommentar har skickats till Damned Lies.**
+**Uppdateringen är inskickad och väntar på GNOME:s granskning.**
