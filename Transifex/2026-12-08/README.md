@@ -1,6 +1,6 @@
 # Transifex svenskgranskning – inventering 2026-12-08
 
-Inventering via Transifex API: 76 åtkomliga organisationer, 293 projekt, varav 241 har svenska aktiverat. Efter tillämpning av aktiva pauser ingår 228 projekt med 2 141 resurser och 788,619 strängar. API-statistiken visar 131,344 oöversatta strängar och 163,322 strängar markerade som granskade (efter att bareFTP färdiggranskades).
+Inventering via Transifex API: 76 åtkomliga organisationer, 293 projekt, varav 241 har svenska aktiverat. Efter tillämpning av aktiva pauser ingår 228 projekt med 2 141 resurser och 788,619 strängar. API-statistiken visar 131,344 oöversatta strängar och 163,326 strängar markerade som granskade (efter att bareFTP och waittimer färdiggranskades).
 
 Projekt som ska vänta eller hoppas över: Cataclysm-DDA; alla Python-dokumentationsprojekt; Shattered Pixel Dungeon; MATE; QGIS-dokumentationen. QGIS Desktop och QGIS Website är kvar i omfattningen. MuseScore Studio finns kvar; ingen separat handboksresurs ingår i denna inventering. GNOME L10n på Transifex ingår.
 
@@ -10,3 +10,5 @@ Transifex `reviewed`-statistik är bara serverns granskningsflagga, inte en full
 ## Genomförd granskning
 
 - **bareFTP:** 160/160 strängar översatta och markerade granskade. Av de 6 som saknade granskningsflagga rättades 5 och en behölls; exakt API-avläsning verifierade samtliga. Se `bareftp/review-summary.md` och `bareftp/bareftp-review-readback.json`.
+
+- **waittimer:** 4/4 strängar granskade och markerade granskade; en instruktion rättad. Se `waittimer/review-summary.md` och `waittimer/waittimer-review-readback.json`.
