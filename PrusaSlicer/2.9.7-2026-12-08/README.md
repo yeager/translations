@@ -259,3 +259,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-draft-shield-terminology-review.po` — ersatte ”draghuv” med ”vindskydd” för Draft shield. Källkoden anger att kjolen skyddar ABS/ASA-utskrifter från vinddrag; synkroniserade huvud-PO:n, två befintliga review-PO:er och termlistan.
 
 - Korrigerade kongruensen i vindskyddsverktygstipset från ”vindskyddet är aktiv” till ”vindskyddet är aktivt” i huvud-PO:n och alla tre review-PO-kopior.
+
+- `sv-skirt-minimum-label-review.po` — ändrade ”Varv (minimum)” till ”Minsta antal varv” för att göra inställningsetiketten tydlig och naturlig svenska; verifierat mot `PrintConfig.cpp`.
