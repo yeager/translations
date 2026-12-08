@@ -80,3 +80,13 @@ I axelinställningarna beskriver Metrics alternativen Default, Absolute, Relativ
 - `Resize object` is a chart-view tool; translate it as changing the object’s size. `GogView` and `GogObject` remain exact API type names.
 - The text-comparison property controls whether search/comparison is case-sensitive. The arrow selector’s `NULL` is a C constant, not a user-facing word.
 - `Arabic`, `Baltic`, `Central European`, and the other labels classify character encodings in `go-charmap-sel.c`; the entries such as `IBM-864` and `ISO-8859-6` are encoding identifiers and must stay exact. `Other` is also reused as a category in font and locale menus.
+
+### Batch 016 — 2026-12-08
+
+- These entries are display names for character encodings, not prose descriptions. Preserve every parenthesized encoding identifier exactly, including `ISO-8859-6-I`, `MacArabic`, `ARMSCII-8`, `GB18030`, `MacGujarati` and the other standard names.
+- “Chinese Simplified” and “Chinese Traditional” use Swedish word order: `Förenklad kinesiska` and `Traditionell kinesiska`. The translation memory confirms these forms in related GNOME charset labels.
+- “Farsi” is rendered as the Swedish language name `Persiska`; `MacFarsi` remains an exact encoding identifier. Gujarati and Gurmukhi are script/language names and retain their established spellings.
+
+## Teckenkodningsväljaren — batch 017, 2026-12-08
+
+`go-charmap-sel.c` grupperar teckenkodningar efter språk och anger TIS-620, `x-user-defined`, TCVN och ISO-8859-8 som kodningsidentifierare. De tekniska identifierarna i etiketterna bevarades; TCVN-rättningen gäller endast den svenska översättningen, inte ID:t. Källan bygger `Locale: ` ihop med aktuell lokalsystems-kodning, därför översattes etiketten som `Språkområdets teckenkodning: `. Källkoden beskriver ISO-8859-8 som visuell hebreisk ordning; strängen `Visual Hebrew` återges som `Hebreiska i visuell ordning`.

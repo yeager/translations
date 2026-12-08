@@ -76,3 +76,13 @@ Hunspell-SV kördes på granskad svensk löptext. De markerade tokens ovan är t
 - Guppi, Guppi-tema: namn på GOffice-temat och dess temaformat.
 - IBM-864, IBM-864-I, ISO-8859-6, ISO-8859-6-E: oförändrade teckenkodningsidentifierare.
 - NULL: C-konstant som uttryckligen förekommer i GOffice-källan.
+
+## Batch 016 — 2026-12-08
+
+- ARMSCII-8, Big5, Big5-HKSCS, EUC-TW, GB18030, GB2312, GBK, GEOSTD8, IBM-852, IBM-855, IBM-862, ISO-IR-111, KOI8-R, KOI8-U och Mac*-namnen: teckenkodnings- och plattformsspecifika identifierare, bevarade exakt.
+- ISO-8859-2, ISO-8859-4, ISO-8859-5, ISO-8859-6-I, ISO-8859-7, ISO-8859-8-E, ISO-8859-13 och ISO-8859-14: standardiserade identifierare för teckenkodningar, bevarade exakt.
+- Gurmukhi: etablerat namn på ett indiskt skriftsystem.
+
+## Batch 017 — 2026-12-08
+
+- `TIS-620`, `TCVN`, `ISO-8859-8`, `ISO-8859-8-I`, `MacHebrew`, `MacDevanagari`, `MacIcelandic`, `EUC-JP`, `ISO-2022-JP`, `Shift_JIS`, `EUC-KR`, `ISO-2022-KR`, `JOHAB`, `UHC`, `ISO-8859-10`, `MacRomanian`, `ISO-8859-16`, `ISO-8859-3`, `IBM-857`, `ISO-8859-9`, `MacTurkish`, `UTF-7`, `UTF-16BE`, `UTF-16LE`, `UTF-32BE`, `UTF-32LE`, `VISCII`, `VPS`, `IBM-850`, `ISO-8859-1`, `ISO-8859-15`, `MacRoman`: standardiserade teckenkodningsnamn i etiketter; kodnings-ID:n bevaras exakt. Hunspell delar dessutom `Shift_JIS` i tokenen `Shift` och `JIS`.
