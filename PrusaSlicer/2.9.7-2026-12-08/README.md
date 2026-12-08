@@ -203,3 +203,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-remaining-time-setting-review.po` — ändrade ”Stöder återstående tid” till ”Skriv återstående tid i G-koden”. Kryssrutan aktiverar export av M73-data, vilket verifierades mot `PrintConfig.cpp` och `GCodeProcessor.cpp`.
 
 - `sv-support-enforcer-only-review.po` — preciserade etiketten till ”Skapa stöd endast i framtvingade områden”; verifierat mot nyckeln `support_enforcers_only` och dess källhjälp i `PrintConfig.cpp`.
+
+- `sv-preset-comparison-button-review.po` — förtydligade knappverktygstipset i jämförelsen av förinställningar: ”Klicka här” blev ”Klicka på den här knappen” och valet beskrivs som samma förinställning på båda sidorna. Verifierat mot `UnsavedChangesDialog.cpp`.
