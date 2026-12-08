@@ -33932,7 +33932,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="305" />
             <source>Hanifi Rohingya</source>
-            <translation>Hanifi Rohingya</translation>
+            <translation>Hanifiska rohingya</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="306" />
@@ -34182,7 +34182,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="355" />
             <source>Miao</source>
-            <translation>Miao</translation>
+            <translation>Pollardtecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="356" />
@@ -34267,7 +34267,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="372" />
             <source>Sutton SignWriting</source>
-            <translation>Sutton SignWriting</translation>
+            <translation>Suttons teckningsskrift</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="373" />
