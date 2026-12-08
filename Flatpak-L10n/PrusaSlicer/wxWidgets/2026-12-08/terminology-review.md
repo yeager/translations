@@ -14,3 +14,5 @@ Termer och beslut:
 - Windows- och Mac-kodsidornas identiteter och kodnummer har bevarats; en felaktig CP 1251-märkning rättades till CP 866 enligt källan.
 
 Katalogen kompileras med formatkontroll. Alla platshållare i fuzzy posterna har matchats mot källtexten.
+
+Efterkontrollen rättade också `parenthesis` → `parentes`, `init` → `initiera` och `coercing` → `typkonvertering` enligt respektive källkontext.
