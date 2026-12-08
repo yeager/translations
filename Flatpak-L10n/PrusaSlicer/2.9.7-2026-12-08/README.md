@@ -298,3 +298,9 @@ PrintConfig-granskningskopian bevarar nu även det avslutande blanksteget i tips
 Hjälptipset om skarvmålning använder nu **perimeterbana** för `perimeter loop`, i linje med termlistan.
 
 Kongruensen i retraktionsdialogens första mening rättades: **Rensning är inte tillgänglig**.
+
+## wxWidgets-katalog för PrusaSlicer 2.9.7
+
+Granskade den wxWidgets-katalog som följer med PrusaSlicer 2.9.7 mot källkoden och installerade den lokalt i Flatpak-paketets `localization/wx_locale/sv.mo`. PO-filen har 1 891 aktiva poster; samtliga är översatta och inga fuzzy-markeringar eller tomma aktiva poster återstår. Alla 332 obsolete-poster är oförändrade. De tidigare 96 fuzzy och 123 tomma posterna kompletterades. Rättade även felaktiga översättningar, bland annat decimaltecken på numeriska tangentbordet, parenteser, minimibredd, dokumentationsförfattare, typkonvertering, tvärgående pappersformat och kodsidan CP 866.
+
+`msgfmt --check-format` godkändes (1 891 översatta meddelanden). `l10n-lint` rapporterar 0 fel och 2 varningar; båda avser att källans tangentsymbol `Num .` slutar med en punkt medan den svenska etiketten `Num decimaltecken` är en beskrivning av tangenten. `svlang` hittade inga anglicismer. Stavningskontrollen flaggar `xxxx`, vilket är en oförändrad källplatshållare för symbolfonten; övriga Hunspell-förslag är tekniska namn, kodsidetermer, acceleratorfragment eller ord som saknas i ordlistan.
