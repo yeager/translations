@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "scope": "Current sv catalogs: musescore_sv.ts and instruments_sv.ts",
   "tool": "l10n-lint",
   "results": {
@@ -67,14 +67,20 @@
       "catalog": "musescore_sv.ts",
       "rule": "inconsistent-punctuation/end-stop-mismatch",
       "count": 5,
-      "finding": "One is an abbreviated short label “At new meas.” → “Vid ny takt”; four full Swedish instructions use sentence punctuation appropriately."
+      "finding": "One is the abbreviated label “At new meas.” → “Vid ny takt”; among four full Swedish instructions, two source-meaning omissions were found and corrected (“better” in the font-style help and the destination “system” in the keep-measures inspector text). The resulting Swedish sentences use appropriate final punctuation; the remaining sentence also keeps its full-sentence punctuation."
     },
     {
       "catalog": "musescore_sv.ts",
       "rule": "duplicate-words",
       "count": 3,
       "finding": "All are metric-modulation equations where the note value intentionally appears on both sides of “=”."
+    },
+    {
+      "catalog": "musescore_sv.ts",
+      "rule": "source-meaning omissions found during warning recheck",
+      "count": 2,
+      "finding": "Both omissions were corrected in the active Swedish catalog, translation memory, snapshot diff, and QA archive. See lint-warning-content-fixes-20261208.json."
     }
   ],
-  "conclusion": "No actionable translation or grammar errors were found among the 273 current l10n-lint warnings after reviewing each warning class and its affected message contexts. This does not claim the full catalogs are error-free; manual source review continues."
+  "conclusion": "Two actionable content omissions were found during the 2026-12-08 recheck of previously classified l10n-lint warnings and corrected. The current main catalog still has 0 errors and 32 warnings; remaining warnings are abbreviation/punctuation differences, sentence punctuation, or intentionally repeated note values. The instrument catalog still has 0 errors and 241 warnings, mostly reviewed abbreviation punctuation and capitalization; manual review continues and this is not a claim that the full catalogs are error-free."
 }
