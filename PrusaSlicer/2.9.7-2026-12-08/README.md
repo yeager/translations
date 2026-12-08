@@ -251,3 +251,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - Rättade två Hunspell-flaggade men tekniskt verifierade sammansättningar: `Area fill` blev ”Yttäckningsgrad” (SLA-lagrets andel av byggytan) och `pillar base cone` blev ”konen vid pelarens bas”. Uppdaterade reviewkopior och termlista.
 
 - `sv-hunspell-followup-review.po` — dokumenterar två Hunspell-flaggade men källkodskontrollerade termer: ”Yttäckningsgrad” för SLA-lagrets andel av byggytan och ”konen vid pelarens bas” för stödgeometri.
+
+- Rättade `Skew ratio` från ”Skevvinkel” till ”Skevningskvot” efter kontroll av GLGizmoEmboss: värdet är en lutningskvot som styr kursivering, inte en vinkel. Termlistan uppdaterades.
