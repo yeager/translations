@@ -38181,7 +38181,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="90" />
             <source>Revision:</source>
-            <translation>Revision:</translation>
+            <translation>Källkodsrevision:</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="104" />
