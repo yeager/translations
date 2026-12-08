@@ -215,3 +215,7 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-preset-comparison-dialog-review.po` — radgranskade jämförelsedialogens texter och ersatte den onaturliga frasen ”nya ändrade förinställningarna” med ”de ändrade förinställningarna”. Kontrollerat mot `UnsavedChangesDialog.cpp`.
 
 - `sv-configuration-snapshot-terminology-review.po` — harmoniserade menykommandot ”Take Configuration Snapshot” till ”Skapa en ögonblicksbild av konfigurationen”; granskade även övriga aktiva snapshot-strängar och lade till snapshot/ögonblicksbild i ordlistan.
+
+- `sv-firmware-terminology-review.po` — harmoniserade firmware-relaterade texter med projektordlistans ”inbyggd programvara”; förtydligade dialogrubriken och etiketten för HEX-filen.
+
+- `sv-firmware-terminology-review.po` — harmoniserade firmwaredialogen med projektordlistans ”inbyggd programvara”; förtydligade dialogrubriken, filväljaren och installeringsknappen. Granskade övriga texter i dialogen mot källkoden.
