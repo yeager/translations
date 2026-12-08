@@ -185,3 +185,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-gcode-tooltip-note-punctuation-review.po` — tog bort utropstecknet i översättningen ”Obs”, eftersom `DoubleSliderForLayers.cpp` själv lägger till `!` när verktygstipset byggs.
 
 - `sv-mesh-repair-plural-review.po` — radgranskade singular- och pluralformer för automatiskt reparerade nätfel, fasetter och kanter mot räknelogiken i `GUI_ObjectList.cpp`; inga översättningsändringar behövdes i den här delgranskningen.
+
+- `sv-cut-connector-types-review.po` — skiljde `Dowel` (styrpinne, separat genererad pinne) från `Plug` (plugg, integrerad förbindare) och ändrade verktygs-/CLI-etiketten `Cut` från ”Klipp ut” till ”Skär”. Verifierat mot `GLGizmoCut.cpp` och `CutUtils.cpp`; ordlistan uppdaterades.
