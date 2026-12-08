@@ -90,3 +90,10 @@ The full API snapshots, row-level receipts, review scripts and progress files ar
 - Corrected the preset name that had translated Spray as pitch, clarified percentage values for Skip/Miss, normalized Swedish capitalization, fixed mode labels, improved stereo pitch-spread terminology, and corrected the Swedish plural “Envelopper”.
 - `msgfmt`: 12 translated messages with a complete header. `l10n-lint`: 0 errors and 0 warnings; `svlang natural`: 10/10 for all 12; writing rules and anglicism checks: 0 findings; placeholder check: 0 issues. Hunspell flags only `LFO:er`, manually accepted as the standard abbreviation with Swedish plural ending.
 - API readback reports `reviewed=false` for the updated rows; the values are uploaded, while server review status remains separate from the manual review.
+
+## Main LMMS application: rows 511–560
+
+- Reviewed all 50 rows against current source, UI contexts and LMMS code. Corrected 10 values in the interval and five repeated-context values, including the repeated filter names, Base note and Last note. All 15 were uploaded and matched exactly in a fresh full-resource readback (3,048 rows).
+- Corrected the preset term, kept the proper filter algorithm name `Tripole`, corrected stale “Last note” as “Sista noten”, and clarified Kicker frequency, distortion and contour controls against their implementation.
+- `msgfmt`: 15 translated messages with a complete header. `l10n-lint`: 0 errors and 0 warnings; `svlang natural`: all 15 at 10/10; writing-rule and anglicism checks: 0 findings; placeholder check: 0 issues. Hunspell flags `2x`, `Tripole` and `CC-kontroll`, all manually reviewed as valid technical text.
+- Transifex API readback shows `reviewed=false`; these uploaded values are manually checked, while the platform flag remains separate.

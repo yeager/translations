@@ -197,3 +197,7 @@ Se `prior-receipt-reconciliation.md` och `prior-receipt-reconciliation.json`. D�
 ## LMMS – radgranskning 461–510
 
 - Granskade 50 rader mot källkod och rättade 11 strängar samt en upprepad kontext. Alla 12 uppdateringar uppladdades och återlästes exakt från Transifex. Kvalitetskontroller: inga fel eller varningar i l10n-lint; fullständigt underlag finns i `lmms/`.
+
+## LMMS – radgranskning 511–560
+
+- Granskade 50 rader mot källkoden och rättade 10 strängar samt fem upprepade kontexter. Alla 15 uppladdningar bekräftades via full API-återläsning. Kvalitetskontrollerna gav inga fel eller varningar i l10n-lint. Fullständigt underlag finns i `lmms/`.
