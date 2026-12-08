@@ -1,0 +1,26 @@
+# LMMS — radgranskning 661–710
+
+Granskad mot aktuell engelska i Transifex, UI-kontext, LMMS-källkod, swedish-foss-terminology, swedish-tm och hunspell-sv. Hela huvudresursen hämtades från Transifex före redigering (3 048/3 048 översättningar).
+
+- **247 — JACK server down**: JACK-servern är nere → JACK-servern är inte igång. Terminologin synkroniserades med samma kontroll i annan UI-kontext.
+- **666 — unnamed_midi_controller**: unnamed_midi_controller → Namnlös MIDI-styrenhet. This is the default visible name for the MIDI controller object; translated the snake-case source into a Swedish display name.
+- **668 — You have not set up a default soundfont in the settings dialog (Edit->Settings). Therefore no sound will be played back after importing this MIDI file. You should download a General MIDI soundfont, specify it in settings dialog and try again.**: Du har inte angett någon standard-SoundFont i inställningsdialogrutan (Redigera->Inställningar). Därför spelas inget ljud upp efter import av den här MIDI-filen. Hämta en General MIDI-SoundFont, ange den i inställningarna och försök igen. → Du har inte angett någon standard-SoundFont i inställningsdialogrutan (Redigera > Inställningar). Därför spelas inget ljud upp när den här MIDI-filen importeras. Hämta en General MIDI-SoundFont, välj den i inställningsdialogrutan och försök igen.. Corrected menu-path typography and made the SoundFont selection instruction clear while preserving the original steps and product terminology.
+- **669 — You did not compile LMMS with support for SoundFont2 player, which is used to add default sound to imported MIDI files. Therefore no sound will be played back after importing this MIDI file.**: Du kompilerade inte LMMS med stöd för SoundFont2-spelaren, som används för att lägga till standardljud till importerade MIDI-filer. Därför spelas inget ljud upp efter att ha importerat denna MIDI-fil. → LMMS har inte kompilerats med stöd för SoundFont2-spelaren, som används för att ge importerade MIDI-filer ett standardljud. Därför spelas inget ljud upp när den här MIDI-filen importeras.. Rephrased the warning in natural Swedish without changing the build-support cause or playback consequence.
+- **670 — MIDI Time Signature Numerator**: MIDI-taktartsangivelse täljare → MIDI-taktartens täljare. Clarified that this is the numerator belonging to the MIDI time signature.
+- **671 — MIDI Time Signature Denominator**: MIDI-taktartsangivelse nämnare → MIDI-taktartens nämnare. Clarified that this is the denominator belonging to the MIDI time signature.
+- **676 — JACK server down**: JACK-servern är nere → JACK-servern är inte igång. Clarified server state in idiomatic Swedish and synchronized the identical JACK title elsewhere in LMMS.
+- **680 — Input controller**: Ingångskontroller → Ingångskontroll. Source code confirms this setting selects an incoming MIDI control-change number; replaced the misleading “regulator” wording.
+- **681 — Output controller**: Utgångskontroller → Utgångskontroll. Matched the incoming-control terminology for the output MIDI control-change setting.
+- **682 — Fixed input velocity**: Fast ingångsvelocitet → Fast anslagsstyrka för inkommande noter. Source code confirms this overrides incoming MIDI note velocity; used the established Swedish music term anslagsstyrka.
+- **683 — Fixed output velocity**: Fast utgångsvelocitet → Fast anslagsstyrka för utgående noter. Source code confirms this overrides outgoing MIDI note velocity; used the established Swedish music term anslagsstyrka.
+- **684 — Fixed output note**: Fast utgångsnot → Fast utgående MIDI-not. Clarified that the fixed note is an outgoing MIDI note.
+- **685 — Output MIDI program**: Utgång MIDI-program → Utgående MIDI-program. Reordered the phrase into natural Swedish for the outgoing MIDI program-change setting.
+- **686 — Base velocity**: Bas-velocitet → Grundanslagsstyrka. Replaced the literal and awkward “bas-velocitet” with the established music term anslagsstyrka.
+- **687 — Receive MIDI-events**: Ta emot MIDI-event → Ta emot MIDI-händelser. Translated MIDI events with the Swedish term händelser.
+- **688 — Send MIDI-events**: Skicka MIDI-event → Skicka MIDI-händelser. Translated MIDI events with the Swedish term händelser.
+- **694 — Amount to send from channel %1 to channel %2**: Mängd att skicka från kanal %1 till kanal %2 → Sändningsnivå från kanal %1 till kanal %2. The source describes a mixer send control; “sändningsnivå” names the audio level rather than an unspecified amount.
+- **702 — Osc 1 sync send on rise**: Osc. 1 synksändning vid stigning → Osc. 1 skickar synksignal vid stigande flank. Clarified that oscillator 1 sends a sync signal on the rising edge.
+- **703 — Osc 1 sync send on fall**: Osc. 1 synksändning vid fall → Osc. 1 skickar synksignal vid fallande flank. Clarified that oscillator 1 sends a sync signal on the falling edge.
+- **1348 — Input controller**: Ingångsregulator → Ingångskontroll. Terminologin synkroniserades med samma kontroll i annan UI-kontext.
+
+Alla 50 rader har fått ett separat beslut i `main-rows-661-710-review-ledger.json`. Upprepade etiketter som också ändrats i denna batch omfattar rad 247 (JACK) och rad 1348 (Input controller).

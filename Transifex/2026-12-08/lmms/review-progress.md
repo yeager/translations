@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. The terminology pass has corrected 53 editable rows and their exact values were read back. One separate row that still uses “tillägg” is already reviewed and Transifex locks it. The main-resource line-by-line review has now covered rows 1–660; 2,388 sequential rows remain to review. Matching LMMS rows in later contexts are reviewed and reconciled alongside each batch to avoid duplicate term work.
+- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. The terminology pass has corrected 53 editable rows and their exact values were read back. One separate row that still uses “tillägg” is already reviewed and Transifex locks it. The main-resource line-by-line review has now covered rows 1–710; 2,338 sequential rows remain to review. Matching LMMS rows in later contexts are reviewed and reconciled alongside each batch to avoid duplicate term work.
 - Active website (`lmms.io`): all 205 rows have now been reviewed line by line, including all 22 long strings. Attempting to set the Transifex `reviewed` flag returned HTTP 403 `permission_denied`; the API leaves those flags unset.
 - Archived website resource (`lmms.io.pot`): 165 rows were marked reviewed, but 3 translations are empty and remain to be checked.
 - Cataclysm is paused at the user's request.
@@ -113,3 +113,12 @@ The full API snapshots, row-level receipts, review scripts and progress files ar
 - Clarified the LB302 VCF envelope and glide-decay controls; corrected Mallets stick mix and mapped its bow controls to bow-specific terms. Instrument presets now distinguish beats, fixed modes, resonant clusters, tubular bells, uniform/tuned bars, glass harmonica and Tibetan sound bowl.
 - `l10n-lint`: 0 errors, 0 warnings and 0 info notes; `msgfmt`: 49 translated messages; `svlang natural`: all 49 scored 10/10; writing rules and anglicism checks: 0 findings; placeholder check: 0 mismatches. Hunspell flags were manually reviewed as valid technical terms.
 - The 49 edited Transifex values remain `reviewed=false`; the user account cannot set the platform review flag. Manual review was recorded separately.
+
+
+## Main LMMS application: rows 661–710
+
+- Radgranskade alla 50 rader i ordning mot en ny fullständig hämtning av Transifex-resursen (3 048/3 048) och LMMS-källkod. Korrigerade 18 översättningar i intervallet samt två upprepade kontroller på raderna 247 och 1348; totalt 20 unika målsträngar ändrades.
+- Rättade MIDI-velocity till anslagsstyrka, tydliggjorde inkommande och utgående MIDI-kontroller, förbättrade SoundFont-varningarna och beskrev MIDI-taktartens täljare/nämnare. Synkroniserade dessutom JACK-status och förtydligade Monstros stigande/fallande synkflanker.
+- Samtliga 20 målsträngar skickades till Transifex. En ny fullständig API-avläsning verifierade alla 3 048 poster mot den fullständiga PO-snapshoten; 20/20 mål matchar och inga granskningsflaggor ändrades.
+- `l10n-lint`: 20 poster, 0 fel och 0 varningar. `msgfmt --check`: ändrings-PO med 20 översättningar och fullständig katalog med 3 048. `svlang natural`: 20/20 fick 10/10; skrivregler och svengelska: 0 fynd; platshållare: 0 avvikelser. Hunspell markerade endast tekniska namn/termer (`SoundFont`, `SoundFont2`, `LMMS`, `Osc.`), manuellt kontrollerade mot produkten.
+- Transifex `reviewed` förblir separat från denna manuella granskning och kunde inte ändras med användarens behörighet. Radbeslut, PO-filer och fullständig API-readback finns bredvid denna logg.
