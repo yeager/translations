@@ -152,3 +152,4 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 
 - `sv-printable-shortcut-review.po` — förenklade etiketten för kortkommandot P till ”Växla utskrivbarheten för markerade objekt”; bekräftade mot `KBShortcutsDialog.cpp` och `GUI_ObjectList.cpp` att genvägen ändrar utskrivbarheten för markerade objekt eller instanser.
 - `sv-preferences-toolbar-sidebar-review.po` — radgranskade inställningarna för sidopanelens växlingsknapp och anpassad verktygsikonstorlek mot `Preferences.cpp`; förtydligade knappens båda lägen och rättade svensk meningsform i hjälptexten.
+- `sv-preferences-general-labels-review.po` — rättade rubriken ”General” till ”Allmänt” som fristående namn på en inställningsflik och kompletterade bestämd form i ”Kom ihåg utdatamappen”; kontrollerat mot `Preferences.cpp` och `Tab.cpp`.
