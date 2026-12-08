@@ -38,7 +38,7 @@ Se `review-report.json`, `musescore-terminology-audit.json`, `*-lint-latest*.jso
 
 ## Kvarvarande granskningsarbete
 
-`english-identical-current-review.json` listar strängar där måltexten fortfarande är identisk med engelska. Listan innehåller 1359 kandidater och har räknats om från de aktuella katalogerna genom exakt jämförelse mellan källa och minst en färdig svensk målform. Många är musiktermer, egennamn eller tonbeteckningar; listan är en granskningskö och inte en felräkning.
+`english-identical-current-review.json` listar strängar där måltexten fortfarande är identisk med engelska. Listan innehåller 1357 kandidater och har räknats om från de aktuella katalogerna genom exakt jämförelse mellan källa och minst en färdig svensk målform. Många är musiktermer, egennamn eller tonbeteckningar; listan är en granskningskö och inte en felräkning.
 
 En semantisk genomgång av instrumentbeskrivningarna rättade *simple-system* för den irländska flöjten till **enkelt klaffsystem**, så texten beskriver instrumentets mekanik i stället för att kalla flöjten enkel. De fem dizi-varianterna med **traversflöjt** har samordnats med den sjätte till **tvärflöjt**. G-dizi-texten anger redan den vanligaste varianten. Begreppet *simple system* avser flöjtsystemets hål och klaffar, enligt [Dayton C. Miller Flute Collection vid Library of Congress](https://findingaids.loc.gov/exist_collections/ead3pdf/music/2004/mu004001.pdf#page=14) och svensk benämning av dizi som tvärflöjt finns hos [FokusKina](https://fokuskina.se/artiklar-i-urval-traditioner-scenkonst-litteratur-konst/traditionella-kinesiska-musikinstrument). Instrumentkatalogen kompilerades med Qt: 3171 färdiga översättningar, 0 unfinished. l10n-lint gav 0 fel och 236 varningar; svlang gav 0 anglicismer och 0 skrivregelfel. Se `instrument-description-semantics-pass-3-qa.json`.
 
@@ -71,7 +71,7 @@ Inte uppladdat till MuseScore/Transifex. Denna katalog är en lokal granskningsk
 Den senaste föregående granskningen rättade nio GM-trumljudsetiketter: golvtom skrevs som sammansättning, Low-Mid/Hi-Mid Tom blev låg-/hög-mellantom, Short/Long Whistle översattes med substantivet vissling, Ride Bell blev Klocka på ridecymbal och Cowbell Low/High fick naturlig svensk ordföljd. ”Briljans” används för synthklangens brightness; ”atmosfär”, ”distorsion”, ”överstyrd” och ”science fiction” ersätter engelska kanalnamn. De uppdaterade måltexterna kontrollerades på nytt med l10n-lint, svlang och Hunspell svenska.
 
 
-I den fortsatta UI-granskningen blev Om-dialogens *Revision* **Källkodsrevision** och stilrubriken *Bends* **Tonböjningar**. *Voltas* behölls som **Voltas** enligt ordlistan och den angränsande stilkategorin; *Position*, *Version* och *Text* är redan naturliga svenska ord. Den fullständiga listan över exakt engelsk-svenska matchningar har räknats om direkt från båda katalogerna och innehåller nu 1359 poster. Den är en granskningskö, inte en felräkning.
+I den fortsatta UI-granskningen blev Om-dialogens *Revision* **Källkodsrevision** och stilrubriken *Bends* **Tonböjningar**. *Voltas* behölls som **Voltas** enligt ordlistan och den angränsande stilkategorin; *Position*, *Version* och *Text* är redan naturliga svenska ord. Den fullständiga listan över exakt engelsk-svenska matchningar har räknats om direkt från båda katalogerna och innehåller nu 1357 poster. Den är en granskningskö, inte en felräkning.
 
 En korsjämförelse mellan huvud- och instrumentkatalogen hittade den falska vännen *harmonics* → ”harmonik” i gitarrens uppspelningskanal och två speltekniksetiketter. Svensk gitarrterminologi använder **flageolett** för den här tekniken; alla tre förekomster har nu rättats till **flageolett/flageoletter**, och termen är tillagd i ordlistan. Båda katalogerna gav 0 l10n-lint-fel och 0 svlang-anglicismer; Hunspell svenska gav inga okända ord för de ändrade formerna.
 
@@ -553,3 +553,5 @@ De två *Dip*-etiketterna och de två *Scoop*-etiketterna för svajarmseffekter 
 Vid språkkontrollen ersattes den sällsynta formen *uppglidning* med **glidning uppåt**, som används i den svenska MuseScore-handboken och godkänns av svlang och Hunspell-sv.
 
 Vid varningsgranskningen rättades två saknade betydelsedelar: “better” i hjälpen om typsnittets stil och “system” i inspektörens text om att hålla takter ihop. Katalogen lintades om: 0 fel och 32 varningar. Se `lint-warning-content-fixes-20261208.json`.
+
+I gitarrnoteringens symbolnamn behölls *Slap* och *Pop*, som svensk bas- och gitarrfacktext använder. De redan befintliga ordlisteposterna utökades med notationskontexten utan att skapa dubbletter. Se `slap-pop-guitar-notation-review-20261208.json`.
