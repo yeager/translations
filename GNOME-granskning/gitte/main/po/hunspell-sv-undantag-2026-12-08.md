@@ -2,5 +2,7 @@
 
 - `diffinnehåll` — svensk sammansättning för innehållet i en diffvy.
 - `ombaseringsåtgärder` — svensk sammansättning för åtgärder vid Git-rebase (ombasering).
+- `ospårad`, `ospårade` — korrekta böjningsformer för filer och kataloger som Git inte spårar.
+- `släprad`, `släprader`, `Släprader`, `släpraden` — etablerad svensk Gitte/GNOME-term för Git commit trailer (en metadata-rad sist i ett incheckningsmeddelande).
 
-Båda orden är korrekta tekniska sammansättningar; Hunspell-SV flaggade dem i batch 001.
+Samtliga ord förekommer i sammanhanget för inställningarna som granskats.
