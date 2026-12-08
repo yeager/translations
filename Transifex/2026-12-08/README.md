@@ -7,6 +7,10 @@ Projekt som ska vänta eller hoppas över: Cataclysm-DDA; alla Python-dokumentat
 Transifex `reviewed`-statistik är bara serverns granskningsflagga, inte en fullständig kvalitetsbedömning. När en projektgranskning är färdig sparas radvisa kvitton och ändringar i respektive projektmapp. `project-scope.csv` listar projekt och pausstatus. Resursnivåns API-snapshot är uppdelad i `resource-status-01.csv` till `resource-status-06.csv`.
 
 
+## Tidigare granskade poster verifierade via API
+
+Dessa rader var redan markerade som granskade i Transifex och hade svenska översättningar. Live-API-data verifierades utan att upprepa granskningen: Azahar Emulator 2 488/2 488; l10n-lint 421/421; LinguaEdit 3 041/3 041; tp-lint 193/193. Totalt 6 143 rader, 0 tomma och 6 143 markerade granskade. Se `prior-reviewed-api-verification.json`.
+
 ## Genomförd granskning
 
 - **SuperTux:** 2 418/2 418 rader radgranskade i 25 resurser, 210 översättningar ändrade och verifierade via Transifex API. API-markering som granskad nekades med HTTP 403 på grund av saknad granskningsbehörighet. Full export och ändringskvitto finns i `github/yeager/translations/SuperTux/current-sv-20261208/`.
