@@ -1,6 +1,6 @@
 # Transifex svenskgranskning – inventering 2026-12-08
 
-Inventering via Transifex API: 76 åtkomliga organisationer, 293 projekt, varav 241 har svenska aktiverat. Efter tillämpning av aktiva pauser ingår 228 projekt med 2 141 resurser och 788,619 strängar. API-statistiken visar 131,344 oöversatta strängar och 163,786 strängar markerade som granskade (efter att tjugoen projekt markerats som granskade; Nextcloud-biblioteket är språkgranskat men inte flaggat).
+Inventering via Transifex API: 76 åtkomliga organisationer, 293 projekt, varav 241 har svenska aktiverat. Efter tillämpning av aktiva pauser ingår 228 projekt med 2 141 resurser och 788,619 strängar. API-statistiken visar 131,344 oöversatta strängar och 163,817 strängar markerade som granskade (efter att tjugotvå projekt markerats som granskade; Nextcloud-biblioteket är språkgranskat men inte flaggat).
 
 Projekt som ska vänta eller hoppas över: Cataclysm-DDA; alla Python-dokumentationsprojekt; Shattered Pixel Dungeon; MATE; QGIS-dokumentationen. QGIS Desktop och QGIS Website är kvar i omfattningen. MuseScore Studio finns kvar; ingen separat handboksresurs ingår i denna inventering. GNOME L10n på Transifex ingår.
 
@@ -20,7 +20,7 @@ Transifex `reviewed`-statistik är bara serverns granskningsflagga, inte en full
 
 ## Manuell radgranskat i denna arbetsperiod
 
-Totalt **843 rader** har kontrollerats manuellt: LMMS 365; bareFTP 6; waittimer 4; TransitBuddy 6; SignBridge 13; Nextcloud password confirmation library 8; ANPR Viewer 61; wifi-analyzer 13; Process Explorer 20; moodtracker 21; Log Viewer 23; Merge-o-Matic Viewer 21; Apt Changelog Viewer 24; Mentor Dashboard 24; NEW Queue Monitor 25; ReadAloud 25; MQTT Dashboard 24; Transition Tracker 25; Build Log Analyzer 26; Debian Installer Companion 29; Debian Policy Checker 31. `manual_reviewed_this_run` i `project-scope.csv` skiljer dessa granskningar från Transifex serverflaggor. Alla ändringar och radkvitton ligger i respektive projektmapp. Nextcloud-biblioteket är språkgranskat, men Transifex nekade flaggning med HTTP 403.
+Totalt **874 rader** har kontrollerats manuellt: LMMS 365; bareFTP 6; waittimer 4; TransitBuddy 6; SignBridge 13; Nextcloud password confirmation library 8; ANPR Viewer 61; wifi-analyzer 13; Process Explorer 20; moodtracker 21; Log Viewer 23; Merge-o-Matic Viewer 21; Apt Changelog Viewer 24; Mentor Dashboard 24; NEW Queue Monitor 25; ReadAloud 25; MQTT Dashboard 24; Transition Tracker 25; Build Log Analyzer 26; Debian Installer Companion 29; Debian Policy Checker 31; Release Notes Editor 31. `manual_reviewed_this_run` i `project-scope.csv` skiljer dessa granskningar från Transifex serverflaggor. Alla ändringar och radkvitton ligger i respektive projektmapp. Nextcloud-biblioteket är språkgranskat, men Transifex nekade flaggning med HTTP 403.
 
 - **ANPR Viewer:** 61/61 strängar radgranskade, 19 översättningar förbättrade. Exakt API-avläsning och samtliga granskningsflaggor bekräftade. Se `anpr-viewer/review-summary.md` och `anpr-viewer/readback.json`.
 
@@ -53,3 +53,5 @@ Totalt **843 rader** har kontrollerats manuellt: LMMS 365; bareFTP 6; waittimer 
 - **Debian Installer Companion:** 29/29 strängar radgranskade, 12 översättningar förbättrade. Exakt API-avläsning och samtliga granskningsflaggor bekräftade. Se `debian-installer-companion/review-summary.md` och `debian-installer-companion/readback.json`.
 
 - **Debian Policy Checker:** 31/31 strängar radgranskade, 10 översättningar förbättrade. Exakt API-avläsning och samtliga granskningsflaggor bekräftade. Se `debian-policy-checker/review-summary.md` och `debian-policy-checker/readback.json`.
+
+- **Release Notes Editor:** 31/31 strängar radgranskade, 8 översättningar förbättrade. Exakt API-avläsning och samtliga granskningsflaggor bekräftade. Se `release-notes-editor/review-summary.md` och `release-notes-editor/readback.json`.
