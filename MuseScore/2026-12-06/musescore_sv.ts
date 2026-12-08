@@ -33527,7 +33527,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="224" />
             <source>Lisu</source>
-            <translation>Fraser</translation>
+            <translation>Lisu</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="225" />
