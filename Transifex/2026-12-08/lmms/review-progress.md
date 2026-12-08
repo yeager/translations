@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. The terminology pass has corrected 53 editable rows and their exact values were read back. One separate row that still uses “tillägg” is already reviewed and Transifex locks it. The main-resource line-by-line review has now covered rows 1–360; 2,688 sequential rows remain to review. An additional 13 matching LMMS rows in later contexts were reviewed and reconciled to avoid duplicate term work.
+- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. The terminology pass has corrected 53 editable rows and their exact values were read back. One separate row that still uses “tillägg” is already reviewed and Transifex locks it. The main-resource line-by-line review has now covered rows 1–410; 2,638 sequential rows remain to review. An additional 18 matching LMMS rows in later contexts were reviewed and reconciled to avoid duplicate term work.
 - Active website (`lmms.io`): all 205 rows have now been reviewed line by line, including all 22 long strings. Attempting to set the Transifex `reviewed` flag returned HTTP 403 `permission_denied`; the API leaves those flags unset.
 - Archived website resource (`lmms.io.pot`): 165 rows were marked reviewed, but 3 translations are empty and remain to be checked.
 - Cataclysm is paused at the user's request.
@@ -67,3 +67,11 @@ The full API snapshots, row-level receipts, review scripts and progress files ar
 - Reviewed all 50 rows in order. Thirteen translations were corrected and read back through the Transifex API. Another 13 repeated LMMS terms in rows 428, 517–522, 525–528, 1401 and 2682 were checked in their matching contexts and updated in the same API batch. All 26 final values matched exactly; no review flags were changed.
 - Corrected the audio unit “samples” to “sampel”, clarified note detuning and DC-offset removal, and normalized RC/SV filter labels and octave units. The reviewed source tree confirms these are filter choices and audio controls.
 - The 26-row lint catalog reports 0 errors and 0 warnings. Hunspell flags the four technically valid SV-prefixed filter names; they are recorded for a later dictionary-tool update rather than obscured in this localization batch.
+
+
+## Main LMMS application: rows 361–410
+
+- Reviewed all 50 rows in order against the current English source, Swedish translation and context. Corrected 41 translations in the interval and five repeated terms in other contexts; all 46 values were confirmed by exact Transifex API readback. The repeated row 244 was already part of the sequential review, so it was not counted twice.
+- Standardized envelope controls, clarified the wet/dry mix and EQ filter labels, expanded HP/LP abbreviations and corrected “Sample not found”.
+- `l10n-lint`: 46 entries, 0 errors and 0 warnings; `svlang natural`: 10/10 for all 46 targets; writing-rule and placeholder checks found no issues. Hunspell flags technically valid audio terms for consideration in the dictionary.
+- No Transifex review flags were changed.
