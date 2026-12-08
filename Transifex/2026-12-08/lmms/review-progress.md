@@ -21,3 +21,12 @@
 - Checked the local TM snapshot for LMMS-specific TMX or prior LMMS review work; none was present. No unrelated TM was changed.
 
 The full API snapshots, row-level receipts, review scripts and progress files are stored in this directory. The reviewed changes and checkpoint are backed up under `yeager/translations/Transifex/2026-12-08/lmms/`.
+
+
+## Main LMMS application checkpoint
+
+- Fresh Transifex snapshot still contains 3,048 rows, with no added or removed IDs and no empty translations. Nineteen rows are marked reviewed/finalized by Transifex; 3,029 remain unreviewed.
+- Reviewed the first 80 source/translation rows in order. Corrected three unreviewed strings: the language-help message, the scale label “Enigmatic” → “Enigmatisk”, and “Jap in sen” → “Japansk In Sen”. All three exact values were read back through the API.
+- Found a clear issue in the already-reviewed “Contributors ordered by number of commits” row. The existing translation says “mängd bidrag”; the accurate suggestion is “antal incheckningar”. The API rejected the edit because the row is reviewed, so the existing text remains unchanged.
+- `sv-lang` rated the edited text 10/10 for naturalness. Hunspell flagged only the proper name LMMS. Chord symbols and named scales were checked in context; notation such as `sus2` and `Maj7` is intentionally preserved.
+- The full line-by-line review of the 3,048-row main resource is still in progress.
