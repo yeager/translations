@@ -1,3 +1,0 @@
-# Batch 192 — gimp-help/master/dialogs — 2026-11-30
-
-20 rader om PDF- och PostScript-import samt bilddialogen granskades mot aktuell POT och upstream-filerna `import-file-formats.xml` och `images-dialog.xml`. 16 befintliga översättningar rättades, 0 nya översättningar. Bland rättelserna finns PostScript-stavning, PDF-etiketter och instruktionen för begränsningsram. Buntens `l10n-lint`: 0 fel, 0 varningar och 0 info. Full katalog: 0 fel och 7 varningar (befintliga poster utanför bunten). Markupkontroll, `msgcmp` mot senaste POT och `msgfmt --check --check-format` passerar. Hunspell-SV flaggade endast PostScript-termer. Ingen inskickning till GNOME.

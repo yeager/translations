@@ -1,8 +1,0 @@
-Öppna filer
-I det här steget gör vi så att programmet visar innehållet i alla filer som anges på kommandoraden.
-Därför lägger vi till en datamedlem i programfönstret och sparar där en pekare till  Gtk::Stack . Vi hämtar pekaren genom att anropa  Gtk::Builder::get_widget()  i programfönstrets konstruktor.
-Nu går vi tillbaka till metoden  ExampleAppWindow::open_file_view() , som anropas för varje kommandoradsargument, och skapar en  Gtk::TextView  som vi sedan lägger till som en sida i stacken.
-Till sist lägger vi till en  Gtk::StackSwitcher  i rubrikraden i gränssnittsfilen och anger att den ska visa information om stacken.
-Stackväxlaren hämtar all information den behöver för att visa flikar från stacken den tillhör. Här skickar vi med etiketten som ska visas för varje fil som det sista argumentet till metoden  Gtk::Stack::add() .
-Programmet börjar ta form:
-Källkod

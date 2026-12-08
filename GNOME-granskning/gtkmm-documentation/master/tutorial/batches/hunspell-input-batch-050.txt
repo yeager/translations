@@ -1,7 +1,0 @@
-Fylla fönstret med innehåll
-I det här steget använder vi en instans av  Gtk::Builder  för att koppla en gränssnittsfil för  Gtk::Builder  till programmets fönsterklass.
-Vår enkla gränssnittsfil ger fönstret en titel och placerar en  Gtk::Stack -widget som huvudinnehåll.
-För att använda filen i programmet går vi tillbaka till vår underklass av  Gtk::ApplicationWindow  och anropar  Gtk::Builder::create_from_resource()  och  Gtk::Builder::get_widget_derived()  från metoden  ExampleAppWindow::create()  för att skapa en instans av vår härledda  Gtk::ApplicationWindow -klass. Se avsnittet  Använda härledda widgetar  för mer information om  get_widget_derived() .
-Du kanske har lagt märke till att vi använder varianten  _from_resource()  av metoden som läser gränssnittsfilen. Nu behöver vi använda resurshanteringen i  GLib  för att ta med gränssnittsfilen i den körbara filen. Vanligtvis listas alla resurser i en .gresource.xml-fil. Den filen måste omvandlas till en C-källfil som kompileras och länkas till programmet tillsammans med de övriga källfilerna. Till det använder vi verktyget  glib-compile-resources :   Avsnittet  Gio::Resource och glib-compile-resources  innehåller mer information om resursfiler. Om du bygger med Meson använder du funktionen  compile_resources()  i  Mesons GNOME-modul .
-Nu ser programmet ut så här:
-Källkod

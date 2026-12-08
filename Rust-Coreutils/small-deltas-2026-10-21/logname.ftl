@@ -1,1 +1,0 @@
-logname-usage = logname

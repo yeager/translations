@@ -1,3 +1,0 @@
-# Batch 194 — gimp-help/master/dialogs — 2026-11-30
-
-20 strängar vid slutet av histogramdialogen, i exportalternativ och i gradientredigeraren radgranskades mot senaste POT, GIMP:s svenska gränssnittskatalog och aktuella DocBook-källor. Tio befintliga felöversättningar rättades: histogramknappsetiketter, pixelformat-/metadataetiketter, förgrunds-/bakgrundsfärg och gradientkommandot. 0 nya översättningar. Buntens l10n-lint: 0 fel/0 varningar/0 info. Full katalog: 0 fel/7 befintliga varningar. `msgcmp` mot senaste POT och `msgfmt --check --check-format` passerar. Markup och platshållare matchar. Hunspell-SV flaggade endast `Exif` och `XMP`, standardiserade metadataformat som dokumenteras nedan. Ingen GNOME-inskickning.

@@ -1,5 +1,0 @@
-# Källkodsgranskning – batch 0323
-
-Bekräftad MQTT-källreferensbugg i [Home Assistant Core `strings.json`, revision `caed1d35c8939e89e5a4431cb4e0efb5429eefca`](https://github.com/home-assistant/core/blob/caed1d35c8939e89e5a4431cb4e0efb5429eefca/homeassistant/components/mqtt/strings.json#L532-L533): under `climate_preset_mode_settings.data_description` fälten `preset_mode_state_topic` och `preset_mode_value_template` refererar till `fan_preset_mode_settings.data_description` i stället för klimatets motsvarande texter. Ägartexterna säger därför att ämnet/mallen tar emot eller extraherar fläktens förinställda läge trots att användaren ställer in klimatet. Lokalise-rader 39285–39286 följer den felaktiga källreferensen och är markerade som uppföljning. Rapportera till Core-källkodens ägare och byt referenserna till klimatets avsedda källtexter; översättning kan därefter följa rätt källtext.
-
-En separat, snarlik generisk etikett för stöd av förinställda lägen bedömdes inte som fel: dess etikett/översättning är avsiktligt gemensam och semantiskt identisk.

@@ -1,6 +1,0 @@
-# Batch 062 review — Discourse Core release (branch 244)
-
-- Refreshed 18 current source strings and Swedish translation records from Crowdin immediately before review. This batch covers 18 pluralized byte/relative-time labels and 36 target forms. 21 proposed forms already existed in Crowdin; 15 corrections were submitted.
-- Corrected `Bytes` to `Byte` for the Swedish data unit (SAOL/SO: plural is `byte`), the truncated year abbreviation `å` to `år`, and added the natural Swedish past-time prefix `för` to the medium `... sedan` forms. Tiny forms keep the source's explicitly requested compact spacing and symbols. Preserved `%{count}`, inequalities, and one/other plural categories.
-- Exact-source lookup in the local Swedish Crowdin TM found no matches. `msgfmt --check --check-format`, `l10n-lint`, `svlang svengelska`, `svlang skrivregler`, Hunspell, and custom placeholder/markup/no-triple-letter/no-plugin checks completed. No errors. The two `same-plurals` warnings apply to Swedish `min`, which is invariant in the compact abbreviation. Hunspell only flags the technical placeholder `count`.
-- Crowdin QA preflight returned no flags. All 36 forms were read back successfully after upload. No approvals were added or changed (3,592 remain in the file). No approval operation was used.

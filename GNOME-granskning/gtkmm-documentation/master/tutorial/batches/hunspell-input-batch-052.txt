@@ -1,8 +1,0 @@
-En meny
-Menyn visas till höger i rubrikraden. Den är avsedd för åtgärder som används sällan och påverkar hela programmet.
-Precis som programfönstret anger vi menyn i en gränssnittsfil och lägger till den som en resurs i den körbara filen.
-För att visa menyn läser vi in gränssnittsfilen och kopplar den skapade menymodellen till menyknappen som vi har lagt till i rubrikraden. Eftersom menyer fungerar genom att aktivera  Gio::Action -objekt måste vi också lägga till lämpliga åtgärder i programmet.
-Åtgärderna läggs bäst till i standardhanteraren för signalen  on_startup() , som garanterat anropas en gång för varje primär programinstans.
-Menyobjektet Inställningar gör ännu ingenting, men menyobjektet Avsluta fungerar. Det kan också aktiveras med den vanliga genvägen Ctrl-Q. Genvägen läggs till med  Gtk::Application::set_accel_for_action() .
-Menyn ser ut så här:
-Källkod

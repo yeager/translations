@@ -1,1 +1,0 @@
-- `ikontema` – korrekt svensk sammansättning av `ikon` + `tema`; används som en konsekvent GIMP-term för icon theme. GNOME-TM innehåller samma term i `Välj ett ikontema`.

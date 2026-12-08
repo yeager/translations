@@ -1,7 +1,0 @@
-# Batch 042 review — Discourse release (branch 244)
-
-- Refreshed 35 current source strings and translations immediately before work; all 35 were untranslated. Nine nearby candidates already had machine pretranslations and were skipped, then replaced with 35 genuinely empty strings. The skipped IDs are recorded in `batch-042-skipped-existing.json`.
-- Reviewed 35 strings / 39 plural forms. Translations cover developer block diagnostics, notification settings, embed access, review-queue messages, user API permissions, and form validation.
-- Exact-source lookup in the local `swedish-tm` Crowdin TMX found no matches. Existing Discourse terminology was checked manually; English `plugin` was consistently rendered as `insticksmodul`. The technical identifier `head` remains in backticks.
-- `msgfmt --check --check-format`, `l10n-lint --language sv --terminology --glossary discourse-glossary.tsv`, `svlang svengelska`, `svlang skrivregler`, and custom placeholder, HTML, inline-code, no-triple-letter, and forbidden-plugin checks passed. Hunspell flags only technical identifiers/placeholders (`head`, `SMTP`, `level`, `site`, `name`, `username`, `count`, `class`, `className`) and the accepted compound `granskningskön`.
-- Crowdin QA warnings are limited to code identifier `head`, technical compound `SMTP-server`, and the established Swedish compound `granskningskön`; reviewed manually and retained. No approval state is changed by the API suggestion workflow.

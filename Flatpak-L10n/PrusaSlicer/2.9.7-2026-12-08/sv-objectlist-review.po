@@ -69,7 +69,7 @@ msgstr "Reparerar med Windows reparationsalgoritm"
 #: src/slic3r/GUI/Gizmos/GLGizmoSVG.cpp:2020
 #: src/slic3r/GUI/GUI_ObjectList.cpp:4325
 msgid "You can't change a type of the last solid part of the object."
-msgstr "Det går inte att ändra typen på objektets sista solida del."
+msgstr "Det går inte att ändra typen på objektets sista modelldel."
 
 #: src/slic3r/GUI/Gizmos/GLGizmoEmboss.cpp:1948
 #: src/slic3r/GUI/Gizmos/GLGizmoSVG.cpp:2033
@@ -91,7 +91,7 @@ msgstr "Text"
 #: src/slic3r/GUI/GUI_Factories.cpp:852 src/slic3r/GUI/GUI_ObjectList.cpp:2054
 #: src/slic3r/GUI/GUI_ObjectList.cpp:2548
 msgid "Invalidate cut info"
-msgstr "Ogiltigförklara snittinformation"
+msgstr "Ogiltigförklara delningsinformationen"
 
 #: src/slic3r/GUI/GUI_Factories.cpp:877 src/slic3r/GUI/GUI_ObjectList.cpp:4717
 msgid "Fix by Windows repair algorithm"
@@ -131,8 +131,8 @@ msgstr "Inga fel hittades"
 #, c-format, boost-format
 msgid "Auto-repaired %1$d error"
 msgid_plural "Auto-repaired %1$d errors"
-msgstr[0] "%1$d fel har reparerats automatiskt"
-msgstr[1] "%1$d fel har reparerats automatiskt"
+msgstr[0] "%1$d fel reparerades automatiskt"
+msgstr[1] "%1$d fel reparerades automatiskt"
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:481
 #, c-format, boost-format
@@ -166,8 +166,8 @@ msgstr[1] "%1$d fasetter har vänts"
 #, c-format, boost-format
 msgid "%1$d backward edge"
 msgid_plural "%1$d backward edges"
-msgstr[0] "%1$d bakvänd kant"
-msgstr[1] "%1$d bakvända kanter"
+msgstr[0] "%1$d felriktad kant"
+msgstr[1] "%1$d felriktade kanter"
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:492 src/slic3r/GUI/GUI_ObjectList.cpp:495
 #, c-format, boost-format
@@ -315,7 +315,7 @@ msgstr "Ta bort målad skarv"
 #: src/slic3r/GUI/GUI_ObjectList.cpp:1944
 #| msgid "Multimaterial painting"
 msgid "Remove Multi Material painting"
-msgstr "Ta bort flerfärgsmålning"
+msgstr "Ta bort målning av flera material"
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:1951
 #| msgid "Paint-on fuzzy skin"
@@ -335,12 +335,12 @@ msgstr "Ta bort variabel lagerhöjd"
 #: src/slic3r/GUI/GUI_ObjectList.cpp:1984
 #| msgid "Preset settings"
 msgid "Delete Settings"
-msgstr "Ta bort inställningar"
+msgstr "Återställ inställningar"
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:2008
 #| msgid "Selected instances to objects"
 msgid "Delete All Instances from Object"
-msgstr "Ta bort alla instanser från objektet"
+msgstr "Ta bort alla instanser utom en"
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:2024
 #| msgid "Delete a height range"
@@ -349,15 +349,15 @@ msgstr "Ta bort höjdintervall"
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:2042
 msgid "Delete connector from object which is a part of cut"
-msgstr "Ta bort förbindare från ett delat objekt"
+msgstr "Ta bort förbindare från objekt som ingår i en delning"
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:2043
 msgid "Delete solid part from object which is a part of cut"
-msgstr "Ta bort solid del från ett delat objekt"
+msgstr "Ta bort modelldel från objekt som ingår i en delning"
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:2044
 msgid "Delete negative volume from object which is a part of cut"
-msgstr "Ta bort negativ volym från ett delat objekt"
+msgstr "Ta bort negativ volym från objekt som ingår i en delning"
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:2046
 msgid ""
@@ -380,8 +380,8 @@ msgid ""
 "To manipulate with solid parts or negative volumes you have to invalidate "
 "cut information first."
 msgstr ""
-"Om du vill ändra solida delar eller negativa volymer måste du först "
-"ogiltigförklara informationen om delningen."
+"Om du vill ändra modelldelar eller negativa volymer måste du först "
+"ogiltigförklara delningsinformationen."
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:2056
 #: src/slic3r/GUI/GUI_ObjectList.cpp:2578
@@ -392,7 +392,7 @@ msgstr "Ta bort alla förbindare"
 #: src/slic3r/GUI/GUI_ObjectList.cpp:2087
 #| msgid "You can't change a type of the last solid part of the object."
 msgid "From Object List You can't delete the last solid part from object."
-msgstr "Du kan inte ta bort objektets sista solida del från objektlistan."
+msgstr "Du kan inte ta bort objektets sista modelldel via objektlistan."
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:2096
 #| msgid "Select objects"
@@ -432,8 +432,8 @@ msgid ""
 "Custom supports, seams, fuzzy skin and multi-material painting were removed "
 "after splitting the object."
 msgstr ""
-"Anpassade stöd, skarvar, ruggig yta och flerfärgsmålning togs bort när "
-"objektet delades upp."
+"Anpassade stöd, skarvar, ruggig yta och målning av flera material togs bort "
+"när objektet delades upp."
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:2281
 #| msgid "Merge"
@@ -630,8 +630,8 @@ msgid ""
 "Custom supports, seams, fuzzy skin and multimaterial painting were removed "
 "after repairing the mesh."
 msgstr ""
-"Anpassade stöd, skarvar, ruggig yta och flerfärgsmålning togs bort när nätet"
-" reparerades."
+"Anpassade stöd, skarvar, ruggig yta och målning av flera material togs bort "
+"när nätet reparerades."
 
 #: src/slic3r/GUI/GUI_ObjectList.cpp:4864
 #| msgid "Change extruder"

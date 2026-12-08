@@ -1,6 +1,0 @@
-# Batch 055 review — Discourse release (branch 244)
-
-- Fetched 35 current source strings and Swedish translations from Crowdin; all 35 were untranslated. Scope: keyboard shortcuts, tag groups, admin dashboard and reports.
-- Reviewed 35 strings / 41 plural and singular forms. `swedish-tm` exact-source lookup found no matches. Tag-group wording was revised after QA to avoid a Crowdin spelling flag and the prohibited triple-g sequence; the sentence now says the tag “ingår i gruppen”. `Data Explorer` remains an unchanged feature name per source context; the translation says “frågor i Data Explorer”.
-- `msgfmt --check --check-format`, `l10n-lint --language sv --terminology`, `svlang svengelska`, `svlang skrivregler`, Hunspell, and custom placeholder/plural/markup/whitespace/no-triple-letter/no-plugin checks completed. No blocking issues. Hunspell flags placeholders and markup tokens, which are preserved code/technical syntax. l10n-lint reports only informational consistency notices for singular/plural inflections of `uppflyttad/nedflyttad`, which are grammatically required.
-- Crowdin QA preflight found only the expected spellcheck flag on the proper feature name `Data Explorer`; documented as a product-name exception. Uploaded through Crowdin API and verified all 41 forms by readback. Approval records remained unchanged (3,592 rows across affected files).

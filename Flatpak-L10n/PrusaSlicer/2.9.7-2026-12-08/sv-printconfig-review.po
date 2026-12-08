@@ -645,7 +645,7 @@ msgstr ""
 
 #: src/libslic3r/PrintConfig.cpp:667
 msgid "Bed temperature by extruder"
-msgstr "Bäddtemperatur per extruder"
+msgstr "Extruder som styr bäddtemperaturen"
 
 #: src/libslic3r/PrintConfig.cpp:668 src/libslic3r/PrintConfig.cpp:1187
 #: src/libslic3r/PrintConfig.cpp:1995 src/libslic3r/PrintConfig.cpp:2596
@@ -662,8 +662,8 @@ msgid ""
 "temperatures based on the first printing extruder of the first and the "
 "second layers."
 msgstr ""
-"Extrudern som bestämmer bäddtemperaturen. Ange 0 för att bestämma "
-"temperaturen utifrån utskriftsextrudern i det första och andra lagret."
+"Anger vilken extruder som bestämmer bäddtemperaturen. Ange 0 för att använda"
+" den första extrudern som skriver ut i vart och ett av de två första lagren."
 
 #: src/libslic3r/PrintConfig.cpp:678
 #| msgid ""
@@ -830,8 +830,8 @@ msgid ""
 "infill pattern. Could be applied on topmost surface or all top surfaces."
 msgstr ""
 "Använd endast en perimeter på plana toppytor för att ge det övre "
-"fyllningsmönstret mer utrymme. Kan tillämpas på den översta ytan eller alla "
-"toppytor."
+"utfyllnadsmönstret mer utrymme. Kan tillämpas på den översta ytan eller alla"
+" toppytor."
 
 #: src/libslic3r/PrintConfig.cpp:762 src/libslic3r/PrintConfig.cpp:1099
 #: src/libslic3r/PrintConfig.cpp:1862 src/libslic3r/PrintConfig.cpp:3039
@@ -938,7 +938,7 @@ msgid ""
 msgstr ""
 "Överhängets storlek anges som procentuell överlappning mellan extruderingen "
 "och föregående lager: 100 % innebär full överlappning (inget överhäng), "
-"medan 0 % innebär ett helt överhäng (flytande extrudering, alltså en "
+"medan 0 % innebär ett helt överhäng (extrudering utan stöd, alltså en "
 "brygga). Hastigheter däremellan beräknas genom linjär interpolering. Om "
 "hastigheten anges i procent beräknas den utifrån hastigheten för yttre "
 "perimetrar. Hastigheten i G-koden överskrider aldrig den maximala "
@@ -978,7 +978,7 @@ msgid ""
 msgstr ""
 "Överhängets storlek anges som procentuell överlappning mellan extruderingen "
 "och föregående lager: 100 % innebär full överlappning (inget överhäng), "
-"medan 0 % innebär ett helt överhäng (flytande extrudering, alltså en "
+"medan 0 % innebär ett helt överhäng (extrudering utan stöd, alltså en "
 "brygga). Fläkthastigheter däremellan beräknas genom linjär interpolering."
 
 #: src/libslic3r/PrintConfig.cpp:894
@@ -1315,15 +1315,15 @@ msgstr "Aktiverad"
 
 #: src/libslic3r/PrintConfig.cpp:1108
 msgid "Top fill pattern"
-msgstr "Övre fyllningsmönster"
+msgstr "Övre utfyllnadsmönster"
 
 #: src/libslic3r/PrintConfig.cpp:1110
 msgid ""
 "Fill pattern for top infill. This only affects the top visible layer, and "
 "not its adjacent solid shells."
 msgstr ""
-"Fyllningsmönster för den övre utfyllnaden. Detta påverkar endast det synliga"
-" topplagret, inte de intilliggande solida skalen."
+"Utfyllnadsmönster för den övre utfyllnaden. Detta påverkar endast det "
+"synliga topplagret, inte de intilliggande solida skalen."
 
 #: src/libslic3r/PrintConfig.cpp:1113 src/libslic3r/PrintConfig.cpp:1647
 #: src/libslic3r/PrintConfig.cpp:3491 src/libslic3r/PrintConfig.cpp:3506
@@ -1373,7 +1373,7 @@ msgid ""
 "Fill pattern for bottom infill. This only affects the bottom external "
 "visible layer, and not its adjacent solid shells."
 msgstr ""
-"Fyllningsmönster för den undre utfyllnaden. Detta påverkar endast det "
+"Utfyllnadsmönster för den undre utfyllnaden. Detta påverkar endast det "
 "synliga yttre bottenlagret, inte de intilliggande solida skalen."
 
 #: src/libslic3r/PrintConfig.cpp:1137 src/libslic3r/PrintConfig.cpp:1149
@@ -2122,11 +2122,11 @@ msgstr "Densiteten för den inre utfyllnaden, angiven mellan 0 % och 100 %."
 
 #: src/libslic3r/PrintConfig.cpp:1643
 msgid "Fill pattern"
-msgstr "Fyllningsmönster"
+msgstr "Utfyllnadsmönster"
 
 #: src/libslic3r/PrintConfig.cpp:1645
 msgid "Fill pattern for general low-density infill."
-msgstr "Fyllningsmönster för vanlig utfyllnad med låg densitet."
+msgstr "Utfyllnadsmönster för vanlig utfyllnad med låg densitet."
 
 #: src/libslic3r/PrintConfig.cpp:1649 src/libslic3r/PrintConfig.cpp:3537
 msgid "Grid"
@@ -2897,7 +2897,7 @@ msgstr ""
 
 #: src/libslic3r/PrintConfig.cpp:2203
 msgid "Supports remaining times"
-msgstr "Stöder återstående tid"
+msgstr "Skriv återstående tid i G-koden"
 
 #: src/libslic3r/PrintConfig.cpp:2204
 msgid ""
@@ -3804,7 +3804,7 @@ msgstr ""
 
 #: src/libslic3r/PrintConfig.cpp:2870
 msgid "Deretraction extra length"
-msgstr "Extra längd vid återställning efter retraktion"
+msgstr "Extra längd vid återinmatning"
 
 #: src/libslic3r/PrintConfig.cpp:2871
 msgid ""
@@ -4958,7 +4958,7 @@ msgstr ""
 #| msgid "Top"
 msgctxt "Layers"
 msgid "Top"
-msgstr "Toppen"
+msgstr "Ovansida"
 
 #: src/libslic3r/PrintConfig.cpp:3761
 msgid "Number of solid layers to generate on top surfaces."
@@ -5694,7 +5694,7 @@ msgid ""
 msgstr ""
 "Värdet anges i procent av bäddens yta. Om ett lagers yta är mindre än "
 "”area_fill” används parametrarna ”Under fyllnadsgräns” för att bestämma hur "
-"lagret separeras (slits loss). Annars används parametrarna ”Över "
+"lagret ska separeras och slitas loss. Annars används parametrarna ”Över "
 "fyllnadsgräns”."
 
 #: src/libslic3r/PrintConfig.cpp:4440
@@ -5924,7 +5924,7 @@ msgstr "Förgrening (experimentellt)"
 
 #: src/libslic3r/PrintConfig.cpp:4727
 msgid "Support only in enforced regions"
-msgstr "Stöd endast i tvingade områden"
+msgstr "Skapa stöd endast i framtvingade områden"
 
 #: src/libslic3r/PrintConfig.cpp:4729
 msgid "Only create support if it lies in a support enforcer."
@@ -5979,8 +5979,8 @@ msgid ""
 "difficult."
 msgstr ""
 "Anger stödbasens hålrumsdjup. Ange noll för att inaktivera hålrummet. Vissa "
-"hartser kan skapa ett kraftigt vakuum där inne, vilket gör utskriften svår "
-"att lossa från behållarens film."
+"hartser kan skapa en kraftig sugeffekt i hålrummet, vilket gör det svårt att"
+" lossa utskriften från filmen i behållaren."
 
 #: src/libslic3r/PrintConfig.cpp:4773
 msgid "Pad brim size"
@@ -6056,7 +6056,7 @@ msgid ""
 "generated pad."
 msgstr ""
 "Avstånd mellan två förbindarstavar som kopplar ihop objektet och den "
-"genererade stödbasen."
+"stödbasen."
 
 #: src/libslic3r/PrintConfig.cpp:4851
 msgid "Pad object connector width"
@@ -6195,7 +6195,7 @@ msgstr ""
 
 #: src/libslic3r/PrintConfig.cpp:5009
 msgid "Tower hop height"
-msgstr "Tornets hoppningshöjd"
+msgstr "Lyfthöjd vid lagerseparation"
 
 #: src/libslic3r/PrintConfig.cpp:5010
 msgid ""
@@ -6211,11 +6211,11 @@ msgstr ""
 
 #: src/libslic3r/PrintConfig.cpp:5020
 msgid "Tower speed"
-msgstr "Tornets hastighet"
+msgstr "Plattformens lyfthastighet"
 
 #: src/libslic3r/PrintConfig.cpp:5021
 msgid "Tower speed used for tower raise."
-msgstr "Hastighet för att höja tornet."
+msgstr "Hastigheten för att höja plattformen."
 
 #: src/libslic3r/PrintConfig.cpp:5085 src/libslic3r/PrintConfig.cpp:5122
 msgid "Tilt down initial speed"
@@ -6578,7 +6578,7 @@ msgstr "Justera modellen så att den placeras vid den angivna punkten."
 #: src/libslic3r/PrintConfig.cpp:6120
 #: src/slic3r/GUI/Gizmos/GLGizmoCut.cpp:1252
 msgid "Cut"
-msgstr "Klipp ut"
+msgstr "Skär"
 
 #: src/libslic3r/PrintConfig.cpp:6121
 #| msgid "No folder path was given."

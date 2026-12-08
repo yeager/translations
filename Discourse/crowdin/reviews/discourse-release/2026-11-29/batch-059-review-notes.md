@@ -1,6 +1,0 @@
-# Batch 059 review — Discourse release (branch 244)
-
-- Refreshed 35 current source strings and Swedish translations from Crowdin; all 35 were untranslated. Scope: JavaScript string, number, array, and date method documentation in the workflow expression editor.
-- Reviewed 35 strings. Exact-source `swedish-tm` lookup found no hits. Terminology for `array` is retained as a Swedish developer-documentation term, consistent with reviewed Swedish TM entries; `ytlig kopia` for “shallow copy” follows the reviewed Blender TM. Boolean values `true` and `false` remain exact code literals as required by source context; `-1` and `ISO 8601` are preserved.
-- `msgfmt --check --check-format`, `l10n-lint --language sv --terminology`, `svlang svengelska`, `svlang skrivregler`, Hunspell, and custom code/placeholder/format/no-triple-letter/no-plugin checks passed. Hunspell and Crowdin QA flag code literals (`true`/`false`) and `array`/inflected forms; these are intentional JavaScript terminology and are documented. No accelerator markers or markup occur.
-- Uploaded suggestions through Crowdin API and verified all 35 by readback. Approval records remained unchanged (3,592 rows across the affected files).

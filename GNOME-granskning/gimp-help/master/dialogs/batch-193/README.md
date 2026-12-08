@@ -1,3 +1,0 @@
-# Batch 193 — gimp-help/master/dialogs — 2026-11-30
-
-20 strängar i bild- och histogramdialogerna granskades mot senaste POT, GIMP:s svenska gränssnittskatalog och upstream-filerna `images-dialog.xml` och `histogram-dialog.xml`. Nio befintliga översättningar rättades: huvudmenyvägarna, bilddialogens ny-vy-knapp och histogramdialogens etiketter. 0 nya översättningar. Buntens l10n-lint: 0 fel/0 varningar/0 info. Full katalog: 0 fel/7 befintliga varningar. `msgcmp` mot senaste POT och `msgfmt --check --check-format` passerar. Markup och platshållare matchar. Hunspell-SV flaggade `dockningsbar` och `flikmenyknappen`, dokumenterade som korrekta sammansättningar. Ingen GNOME-inskickning.

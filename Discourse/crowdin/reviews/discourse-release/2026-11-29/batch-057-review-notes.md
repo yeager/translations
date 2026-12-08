@@ -1,6 +1,0 @@
-# Batch 057 review — Discourse release (branch 244)
-
-- Fetched 35 current source strings and Swedish translations from Crowdin; all 35 were untranslated. Scope: site-traffic analytics, theme installation, staff action labels, API-key authorization screens, and access-control roles.
-- Reviewed and submitted 36 forms. `swedish-tm` exact-source lookup found no matches. Terminology was cross-checked against existing strings: `Trafik på webbplatsen`, `Sökrobotar`, `återställ ämne`, `program`, and bookmark/traffic terms.
-- `msgfmt --check --check-format`, `l10n-lint --language sv --terminology`, `svlang svengelska`, `svlang skrivregler`, Hunspell, and custom placeholder/plural/markup/no-triple-letter/no-plugin checks passed. Hunspell flags placeholders and `git-arkiv`; the source context explicitly requires `git` to remain lowercase and untranslated. Crowdin QA flags `git-arkiv` and `API-nyckel` as spelling candidates; both are preserved technical terminology (version-control repository and API credential). No accelerator markers occur.
-- Crowdin QA preflight had only those three documented spellcheck findings. Suggestions were uploaded via API; 36/36 forms were verified by readback and approvals remained unchanged (3,592 rows across the affected files).

@@ -1,1 +1,0 @@
-- `Snabbmaskens` – regelbunden genitivform av GIMP-termen `snabbmask`; samma fackterm och böjningar dokumenterades i batch 8.

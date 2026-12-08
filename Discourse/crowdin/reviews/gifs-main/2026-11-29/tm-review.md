@@ -1,3 +1,0 @@
-# Granskning med Swedish TM — Gifs
-
-Minneskatalogens 31 PO-filer genomsöktes. Två exakta, relevanta träffar för `Search GIFs` hade översättningen `Sök efter GIF-bilder`; den formuleringen granskades i komponentkontexten och används konsekvent för både modaltitel och verktygstips. En träff för `Term` gav `Period` i andra sammanhang; den avvisades eftersom den här etiketten avser ett sökord. Övriga exakta träffar gällde homonymer eller var orelaterade. Inga fuzzy- eller maskinträffar godkändes automatiskt. Komponentens administratörstexter granskades manuellt med Discourse-termerna och bevarade enum-värdena.

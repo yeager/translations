@@ -1,7 +1,0 @@
-# Batch 054 review — Discourse release (branch 244)
-
-- Refreshed 35 current source strings and translations from Crowdin before review. The batch contained 34 entirely untranslated strings and one existing machine suggestion for the `one` form of “Edit bookmark”; that existing form (`Redigera bokmärke`) was reviewed and left unchanged. Added only the missing `other` form (`Redigera bokmärken`).
-- Reviewed and submitted 36 forms for 35 strings across upcoming-change admin UI, file limits, debug labels, bookmarks, and keyboard shortcuts. Exact-source lookup in `swedish-tm` found no matches.
-- `msgfmt --check --check-format` and custom placeholder, HTML, ICU, code, newline, forbidden-term, and triple-letter checks passed. `l10n-lint --language sv --terminology` reported one warning: Swedish `inlägg` is identical for singular and plural although the English source forms differ. `svlang svengelska` and `svlang skrivregler` passed. Hunspell flagged only HTML tag names, preserved placeholders, `Markdown`, and ICU control words; these are technical syntax, not spelling errors. No accelerator markers occur in this batch.
-- Crowdin QA preflight returned no findings. Uploaded suggestions through the Crowdin API and verified 36/36 forms by readback; approval records remained unchanged (3,592 rows across affected files).
-- Branch progress after batches 053–054: 12,795/21,503 phrases translated (59.5% of phrases; Crowdin reports 52% by word count), 6,339 approved (30%); 540 QA failures remain elsewhere in the branch.

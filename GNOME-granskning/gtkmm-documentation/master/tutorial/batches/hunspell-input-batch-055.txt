@@ -1,9 +1,0 @@
-Lägga till en sidopanel
-Som ytterligare en funktion lägger vi till en sidopanel som visar hur  Gtk::Revealer  och  Gtk::ListBox  används. De nya widgetarna läggs till i filen  window.ui .
-Koden för att fylla sidopanelen med knappar för orden som hittas i varje fil är för omfattande för att gå igenom här. I stället tittar vi på hur en kryssruta för den nya funktionen läggs till i menyn. Menyobjektet läggs till i gränssnittsfilen  gears_menu.ui .
-För att koppla menyobjektet till den nya inställningen  show-words  använder vi en  Gio::Action  som motsvarar den aktuella nyckeln i  Gio::Settings . Detta görs i konstruktorn för  ExampleAppWindow :
-// Koppla menyn till menyknappen m_gears och bind inställningen show-words
-// till åtgärden win.show-words och menyobjektet "Ord".
-// (Kopplingen mellan åtgärden och menyobjektet anges i gears_menu.ui.)
-Så här ser programmet ut nu:
-Källkod

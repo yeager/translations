@@ -1,5 +1,0 @@
-# Hunspell-SV-undantag — GNOME Terminal
-
-Hunspell-SV gav 89 unika flaggningar i den granskade filen. Hela listan finns i [hunspell-unknown-2026-12-07.txt](hunspell-unknown-2026-12-07.txt). Granskningen identifierade fyra typer: kommandoradsflaggor och metavariabler (`--window`, `KATALOGNAMN`, `FILBESKRIVARE`); produkt-, bibliotek-, protokoll- och inställningsidentifierare (`GNOME Terminal`, `VTE`, `SIXEL`, `Solarized`, GSettings-nycklar och AppStream-ID:n); bokstavliga värden och kodtermer (`true`, `false`, `on`, `off`, `argv[0]`, `scrollback`); samt godtagbara svenska sammansättningar (`fliköversikten`, `terminalutdata`, `skalintegreringen`, `aktiveringsnamnservern`).
-
-Några flaggningar är fragment som uppstår när Hunspell delar ord vid GTK-acceleratorns understreck, till exempel `listra` i `K_listra in` och `rofiler` i `P_rofiler`; de fullständiga gränssnittstexterna är korrekta. Metadataorden `console`, `keyboard` och `pointing` har en källkommentar som uttryckligen säger att de inte ska översättas. Kod, licensnamn, URL:er och tekniska värden har bevarats.
