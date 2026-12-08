@@ -164,3 +164,4 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-default-font-size-button-review.po` — rättade verktygstipset för återställningsknappen från ”standardtypsnitt” till ”standardstorlek”; knappen återställer teckenstorleken till systemets standardvärde enligt Preferences.cpp.
 - `sv-object-volume-order-label-review.po` — förtydligade att inställningen ordnar volymerna inuti ett objekt, inte objektens volymer; verifierat mot Preferences.cpp och GUI_ObjectList.cpp.
 - `sv-manipulation-axis-color-label-review.po` — utökade etiketten till att omfatta både axelnamn och värden, som färgsätts i manipuleringspanelen; verifierat mot Preferences.cpp och GUI_ObjectManipulation.cpp.
+- `sv-windows-system-menu-review.po` — preciserade att systemmenyvalet gäller Windows och rättade varningens betydelse: vissa skärmskalningar kan göra menyn mindre snygg, inte felaktig; verifierat mot Preferences.cpp.
