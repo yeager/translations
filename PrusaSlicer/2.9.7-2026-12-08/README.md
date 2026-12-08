@@ -247,3 +247,7 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - Synkroniserade äldre reviewkopior för G-kodsinfill, gränssnittssökning och rensningstorn med huvudkatalogens nuvarande översättningar. En nyckel- och pluralformsjämförelse av alla aktiva poster mot samtliga review-PO:er visar 0 poster utan kopia och 0 kopior med inaktuell översättning. `svlang consistency` och `svlang skrivregler` passerade för hela PO-filen.
 
 - Rättade ett avslutande blanksteg i Prusa Connects uppladdningsfel; källan lägger direkt efteråt till två radbrytningar, och blanksteget skapade därför en onödig blank före tomraden. Synkroniserade tillhörande review-PO-kopior.
+
+- Rättade två Hunspell-flaggade men tekniskt verifierade sammansättningar: `Area fill` blev ”Yttäckningsgrad” (SLA-lagrets andel av byggytan) och `pillar base cone` blev ”konen vid pelarens bas”. Uppdaterade reviewkopior och termlista.
+
+- `sv-hunspell-followup-review.po` — dokumenterar två Hunspell-flaggade men källkodskontrollerade termer: ”Yttäckningsgrad” för SLA-lagrets andel av byggytan och ”konen vid pelarens bas” för stödgeometri.
