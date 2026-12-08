@@ -125,3 +125,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-infill-terminology-review.po` — termgranskning av mönster för utfyllnad; rättade sju aktiva översättningar från ”fyllningsmönster” till ”utfyllnadsmönster” enligt projektets termlista och kontrollerade mot PrusaSlicer 2.9.7-källmallen.
 
 - `sv-print-stability-alerts-review.po` — justerade tre varningstexter efter kontroll av källkommentarerna: två översättningar av “floating” och en beskrivning av lösa extruderingar.
+
+- `sv-overhang-tooltip-terminology-review.po` — rättade två verktygstips där “floating extrusion” avser en extrudering utan stöd (brygga), inte något som flyter.
