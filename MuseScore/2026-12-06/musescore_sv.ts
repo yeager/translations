@@ -33027,7 +33027,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="124" />
             <source>Bengali</source>
-            <translation>Bengali</translation>
+            <translation>Bengaliska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="125" />
@@ -33527,7 +33527,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="224" />
             <source>Lisu</source>
-            <translation>Lisu</translation>
+            <translation>Fraser</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="225" />
@@ -34222,12 +34222,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="363" />
             <source>Nushu</source>
-            <translation>Nushu</translation>
+            <translation>Nüshu</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="364" />
             <source>Duployan</source>
-            <translation>Duployan</translation>
+            <translation>Duployéstenografiska</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="365" />
