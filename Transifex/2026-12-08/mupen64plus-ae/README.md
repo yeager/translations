@@ -1,10 +1,12 @@
 # Mupen64Plus AE – svensk Transifex-granskning
 
 - Omfattning: Market Listing (26 strängar) och Menu Strings (442 strängar), totalt 468.
-- Kontrollerade: 1–400. Nya ändringar sparades för 399; raden `Custom profile` var redan granskad och slutgiltig och lämnades orörd.
-- Transifex API: samtliga 400 måltexter lästes tillbaka exakt.
-- L10n-lint: 0 fel. msgfmt godkände båda PO-utdragen. svlang hittade inga svengelska uttryck.
-- Skrivreglerna flaggar `www` i två URL:er i marknadsbeskrivningen som falska positiva.
-- Transifex nekar API-kontot att ändra granskningsflaggan (`403 permission_denied`). Översättningarna är sparade och kontrollerade; flaggan sattes inte.
+- Radgranskade: 468 av 468. Två strängar var redan granskade och slutgiltiga; de lämnades orörda.
+- Transifex API: samtliga 468 måltexter lästes tillbaka exakt.
+- Formatkontroller: platshållare, bokstavliga `\n`-sekvenser och HTML-taggar matchar källan.
+- L10n-lint: 0 fel. `msgfmt --check`: godkänt. svlang hittade inga svengelska uttryck.
+- svlang markerar `www` i två URL:er och den bokstavliga koden `????` som skrivregelfel; båda är avsiktliga källvärden.
+- Hunspell-flaggarna gäller främst produktnamn, kodidentifierare, filändelser och tekniska sammansättningar.
+- Transifex nekar API-kontot att sätta granskningsflaggan (`403 permission_denied`). Själva texterna sparades och verifierades.
 
-Arbetet fortsätter från rad 401.
+Katalogen är klar. Fortsätt med ett annat aktivt Transifex-projekt; QGIS-dokumentationen och Cataclysm-DDA är pausade.
