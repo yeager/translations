@@ -257,3 +257,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-connectivity-duet-flashair-review.po` — tog bort en avslutande punkt i ”Failed to parse a Connect reply”, eftersom källtexten saknar punkt. Bekräftat mot `Duet.cpp`.
 
 - `sv-draft-shield-terminology-review.po` — ersatte ”draghuv” med ”vindskydd” för Draft shield. Källkoden anger att kjolen skyddar ABS/ASA-utskrifter från vinddrag; synkroniserade huvud-PO:n, två befintliga review-PO:er och termlistan.
+
+- Korrigerade kongruensen i vindskyddsverktygstipset från ”vindskyddet är aktiv” till ”vindskyddet är aktivt” i huvud-PO:n och alla tre review-PO-kopior.
