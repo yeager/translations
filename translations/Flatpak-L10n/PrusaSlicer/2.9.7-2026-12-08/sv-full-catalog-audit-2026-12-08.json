@@ -10,7 +10,7 @@
   "main_po_msgfmt_check_format": "passed",
   "wx_po_active_entries": 1891,
   "wx_po_msgfmt_check_format": "passed",
-  "installed_main_mo_active_entries": 5902,
+  "installed_main_mo_active_entries": 5947,
   "installed_main_mo_translation_mismatches": 0,
   "review_po_active_translation_mismatches_against_main": 0,
   "style_checks": {
@@ -21,14 +21,14 @@
       "Edit": "Redigera"
     }
   },
-  "translation_changes_made": 2,
+  "translation_changes_made": 4,
   "review_file": "sv-full-catalog-audit-review.po",
-  "conclusion": "Two source-verified corrections: Swedish plural agreement in the wipe tower warning and the short label for minimum chamber temperature. Main PO, review copies, and installed MO match.",
+  "conclusion": "Four source-verified corrections: Swedish plural agreement in the wipe tower warning, the short label for minimum chamber temperature, and two uses of detect translated as upptäcka. Main catalog compiles and matches the installed merged MO.",
   "corrected_entry": "The Wipe Tower currently supports the non-soluble supports only if they are printed with the current extruder without triggering a tool change. (both support_material_extruder and support_material_interface_extruder need to be set to 0).",
   "corrected_translation": "Rensningstornet stöder för närvarande olösliga stöd endast om de skrivs ut med den aktiva extrudern utan verktygsbyte. (Både support_material_extruder och support_material_interface_extruder måste vara 0).",
   "full_directory_lint": {
-    "po_files_checked": 207,
-    "active_entries_checked": 12749,
+    "po_files_checked": 208,
+    "active_entries_checked": 12752,
     "errors": 0,
     "warnings": 528,
     "historical_before_review_file_excluded": "wx-locale-sv-before-review.po",
@@ -50,6 +50,16 @@
       "source": "Minimal",
       "translation": "Lägsta",
       "reason": "Short label for chamber_minimal_temperature, whose full label is “Chamber minimal temperature”. Verified against PrintConfig.cpp:655-656."
+    },
+    {
+      "source": "Default base angle for infill orientation. Cross-hatching will be applied to this. Bridges will be infilled using the best direction Slic3r can detect, so this setting does not affect them.",
+      "translation": "Standardvinkel för utfyllnadens riktning. Korslagda linjer utgår från den här vinkeln. Bryggor fylls i den bästa riktning som PrusaSlicer kan upptäcka, så inställningen påverkar inte dem.",
+      "reason": "Source uses detect in this context; replaced identifiera with upptäcka."
+    },
+    {
+      "source": "If enabled, PrusaSlicer detects obstacles along the travel path and makes the slope steeper in case an obstacle might be hit during the initial phase of the travel.",
+      "translation": "När det här är aktiverat upptäcker PrusaSlicer hinder längs förflyttningsvägen och gör lutningen brantare om det finns risk för kollision med ett hinder i början av förflyttningen.",
+      "reason": "Source uses detects for collision avoidance; replaced identifiera with upptäcka."
     }
   ],
   "plural_and_spellcheck_review": {
@@ -67,5 +77,41 @@
     "source": "Upload has failed. There is no suitable storage found at %1%",
     "review": "The two entries differ in trailing space because both are concatenated with error_msg in source code; PrusaConnect source preserves the trailing space. No translation correction required.",
     "review_file": "sv-full-catalog-audit-review.po"
+  },
+  "language_review_followup": {
+    "entries_reviewed": 3,
+    "translations_changed": 2,
+    "valid_swedish_unchanged": 1,
+    "trigger": "svlang flagged identifiera; source context reviewed",
+    "review_po": "sv-identifiera-source-review.po",
+    "catalog_active_entries": 4120,
+    "empty_translations": 0,
+    "fuzzy_translations": 0
+  },
+  "installed_mo_verification": {
+    "catalog_items": 5947,
+    "main_po_translation_forms_checked": 4161,
+    "mismatches": 0,
+    "compiled_from": "PrusaSlicer_sv.po and wx-locale-sv-review.po"
+  },
+  "validation_after_language_review": {
+    "msgfmt_check_format": "passed",
+    "l10n_lint_main_po": {
+      "files": 1,
+      "entries": 4120,
+      "errors": 0,
+      "warnings": 229,
+      "placeholder_percent_spacing_warnings": 227,
+      "valid_same_plural_warnings": 2
+    },
+    "svlang": {
+      "naturalness_score": 9.2,
+      "anglicism_count": 0,
+      "writing_rule_findings": 306,
+      "review_note": "Percent-spacing findings largely concern the literal %1% format placeholders; the identifiera suggestion was checked in source context."
+    },
+    "hunspell_sv_SE_reviewed_strings": [
+      "PrusaSlicer was the only unrecognized token in the two changed sentences; it is the product name."
+    ]
   }
 }
