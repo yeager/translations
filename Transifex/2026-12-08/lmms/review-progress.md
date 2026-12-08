@@ -22,4 +22,4 @@ The other LMMS rows have not yet received a full line-by-line linguistic review.
 
 ## Active website resource corrections
 
-Five clear language improvements were applied to `lmms.io` and read back exactly from Transifex: making the AppImage executable, clarifying the 32-/64-bit Windows download choice, using “skriva på e-postlistan”, and standardizing “betaversioner”. The website resource still has 200 rows without a full review.
+Five clear language improvements were applied to `lmms.io` and read back exactly from Transifex: making the AppImage executable, clarifying the 32-/64-bit Windows download choice, using “skriva på e-postlistan”, and standardizing “betaversioner”. I have now reviewed the first 100 shorter website strings line by line and applied 24 clear corrections across the examined rows. The remaining 105 website rows (83 shorter strings and 22 longer strings) still need review.
