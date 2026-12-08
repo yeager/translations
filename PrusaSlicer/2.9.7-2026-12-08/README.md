@@ -205,3 +205,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-support-enforcer-only-review.po` — preciserade etiketten till ”Skapa stöd endast i framtvingade områden”; verifierat mot nyckeln `support_enforcers_only` och dess källhjälp i `PrintConfig.cpp`.
 
 - `sv-preset-comparison-button-review.po` — förtydligade knappverktygstipset i jämförelsen av förinställningar: ”Klicka här” blev ”Klicka på den här knappen” och valet beskrivs som samma förinställning på båda sidorna. Verifierat mot `UnsavedChangesDialog.cpp`.
+
+- `sv-mesh-repair-terminology-review.po` — ändrade ”ogiltig fasett” till ”degenererad fasett” och ”bakvänd kant” till ”felriktad kant”, i singular och plural. Verifierat mot `GUI_ObjectList.cpp` och `TriangleMesh.hpp`; ordlistan uppdaterades.
