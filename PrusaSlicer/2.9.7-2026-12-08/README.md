@@ -209,3 +209,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-mesh-repair-terminology-review.po` — ändrade ”ogiltig fasett” till ”degenererad fasett” och ”bakvänd kant” till ”felriktad kant”, i singular och plural. Verifierat mot `GUI_ObjectList.cpp` och `TriangleMesh.hpp`; ordlistan uppdaterades.
 
 - `sv-measure-edit-to-scale-review.po` — ändrade verktygstipset ”Redigera skalning” till ”Ange nytt mått för att skala objektet”; verifierat mot måttfältet och skalningsåtgärden i `GLGizmoMeasure.cpp`.
+
+- `sv-measure-tool-terminology-review.po` — radgranskade mätverktygets etiketter för hörnpunkter, kanter, plan, cirklar, markeringar och avstånd mot `GLGizmoMeasure.cpp`. Inga ytterligare terminologiändringar behövdes i den gruppen.
