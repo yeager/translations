@@ -21,14 +21,14 @@
       "Edit": "Redigera"
     }
   },
-  "translation_changes_made": 8,
+  "translation_changes_made": 29,
   "review_file": "sv-full-catalog-audit-review.po",
-  "conclusion": "Eight source-verified corrections across PrusaSlicer and its wxWidgets catalog: the wipe tower plural, chamber-temperature label, two detect translations, and four wxWidgets terms.",
+  "conclusion": "Twenty-nine source-verified corrections across PrusaSlicer and its wxWidgets catalog, including font and keyboard labels, POSIX file-descriptor terminology, and Windows text-control wording.",
   "corrected_entry": "The Wipe Tower currently supports the non-soluble supports only if they are printed with the current extruder without triggering a tool change. (both support_material_extruder and support_material_interface_extruder need to be set to 0).",
   "corrected_translation": "Rensningstornet stöder för närvarande olösliga stöd endast om de skrivs ut med den aktiva extrudern utan verktygsbyte. (Både support_material_extruder och support_material_interface_extruder måste vara 0).",
   "full_directory_lint": {
     "po_files_checked": 209,
-    "active_entries_checked": 12762,
+    "active_entries_checked": 12787,
     "errors": 0,
     "warnings": 530,
     "historical_before_review_file_excluded": "wx-locale-sv-before-review.po",
@@ -80,6 +80,111 @@
       "source": "Modern",
       "translation": "Fast teckenbredd",
       "reason": "wxWidgets defines this family as fixed pitch."
+    },
+    {
+      "source": "Impossible to create a rich edit control, using simple text control instead. Please reinstall riched32.dll",
+      "translation": "Det går inte att skapa ett formaterat redigeringsfält. I stället används ett vanligt textfält. Installera om riched32.dll",
+      "reason": "Källan avser ett formaterat Windows-redigeringsfält och ett enkelt reservfält. Översättningen beskriver funktionen på svenska."
+    },
+    {
+      "source": "Invalid value %ld for a boolean key \"%s\" in config file.",
+      "translation": "Ogiltigt värde %ld för den booleska nyckeln \"%s\" i konfigurationsfilen.",
+      "reason": "config file ändrades till konfigurationsfil."
+    },
+    {
+      "source": "Line %lu of map file \"%s\" has invalid syntax, skipped.",
+      "translation": "Rad %lu i mappningsfilen \"%s\" har ogiltig syntax; raden hoppas över.",
+      "reason": "map file är en mappningsfil; den felaktiga raden hoppas över."
+    },
+    {
+      "source": "The object maximum height.",
+      "translation": "Objektets maximala höjd.",
+      "reason": "Rättade felaktig sammansättning maximumhöjd till objektets maximala höjd."
+    },
+    {
+      "source": "Units for the maximum object height.",
+      "translation": "Enheter för objektets maximala höjd.",
+      "reason": "Samma term korrigerades konsekvent till objektets maximala höjd."
+    },
+    {
+      "source": "EOF while reading from inotify descriptor",
+      "translation": "Filslut vid läsning från inotify-fildeskriptorn",
+      "reason": "Källan avser ett OS-fildeskriptorvärde. Använd etablerad term fildeskriptor."
+    },
+    {
+      "source": "Error closing epoll descriptor",
+      "translation": "Fel vid stängning av epoll-fildeskriptorn",
+      "reason": "epoll-descriptor är en fildeskriptor; använd etablerad svensk term."
+    },
+    {
+      "source": "Failed to add descriptor %d to epoll descriptor %d",
+      "translation": "Kunde inte lägga till fildeskriptor %d i epoll-fildeskriptorn %d",
+      "reason": "Båda descriptor-värdena är fildeskriptorer."
+    },
+    {
+      "source": "Failed to create epoll descriptor",
+      "translation": "Kunde inte skapa en epoll-fildeskriptor",
+      "reason": "epoll skapar en fildeskriptor."
+    },
+    {
+      "source": "Failed to modify descriptor %d in epoll descriptor %d",
+      "translation": "Kunde inte ändra fildeskriptor %d i epoll-fildeskriptorn %d",
+      "reason": "Båda descriptor-värdena är fildeskriptorer."
+    },
+    {
+      "source": "Failed to unregister descriptor %d from epoll descriptor %d",
+      "translation": "Kunde inte avregistrera fildeskriptor %d från epoll-fildeskriptorn %d",
+      "reason": "Båda descriptor-värdena är fildeskriptorer."
+    },
+    {
+      "source": "Unable to read from inotify descriptor",
+      "translation": "Kan inte läsa från inotify-fildeskriptorn",
+      "reason": "inotify använder en fildeskriptor."
+    },
+    {
+      "source": "Waiting for IO on epoll descriptor %d failed",
+      "translation": "Väntan på I/O på epoll-fildeskriptorn %d misslyckades",
+      "reason": "IO normaliserades till svensk teknisk skrivning I/O; epoll descriptor till epoll-fildeskriptor."
+    },
+    {
+      "source": "can't close file descriptor %d",
+      "translation": "kan inte stänga fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor."
+    },
+    {
+      "source": "can't determine if the end of file is reached on descriptor %d",
+      "translation": "kan inte avgöra om filslutet har nåtts på fildeskriptor %d",
+      "reason": "descriptor avser filens fildeskriptor."
+    },
+    {
+      "source": "can't find length of file on file descriptor %d",
+      "translation": "kan inte hitta filens längd via fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor."
+    },
+    {
+      "source": "can't flush file descriptor %d",
+      "translation": "kan inte tömma bufferten för fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor; flush översattes efter funktionen som tömning av buffert."
+    },
+    {
+      "source": "can't get seek position on file descriptor %d",
+      "translation": "kan inte hämta filpositionen för fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor; seek position återges som filposition."
+    },
+    {
+      "source": "can't read from file descriptor %d",
+      "translation": "kan inte läsa från fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor."
+    },
+    {
+      "source": "can't seek on file descriptor %d",
+      "translation": "kan inte ändra filpositionen för fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor; seek återges som ändring av filposition."
+    },
+    {
+      "source": "can't write to file descriptor %d",
+      "translation": "kan inte skriva till fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor."
     }
   ],
   "plural_and_spellcheck_review": {
@@ -171,11 +276,59 @@
       "naturalness_score": 10.0,
       "anglicism_count": 0,
       "one_spelling_flag": "xxxx is a glyph sample placeholder"
-    }
+    },
+    "translation_changes": 25,
+    "source_context_corrections": {
+      "Impossible to create a rich edit control, using simple text control instead. Please reinstall riched32.dll": "Det går inte att skapa ett formaterat redigeringsfält. I stället används ett vanligt textfält. Installera om riched32.dll",
+      "Invalid value %ld for a boolean key \"%s\" in config file.": "Ogiltigt värde %ld för den booleska nyckeln \"%s\" i konfigurationsfilen.",
+      "Line %lu of map file \"%s\" has invalid syntax, skipped.": "Rad %lu i mappningsfilen \"%s\" har ogiltig syntax; raden hoppas över.",
+      "The object maximum height.": "Objektets maximala höjd.",
+      "Units for the maximum object height.": "Enheter för objektets maximala höjd.",
+      "EOF while reading from inotify descriptor": "Filslut vid läsning från inotify-fildeskriptorn",
+      "Error closing epoll descriptor": "Fel vid stängning av epoll-fildeskriptorn",
+      "Failed to add descriptor %d to epoll descriptor %d": "Kunde inte lägga till fildeskriptor %d i epoll-fildeskriptorn %d",
+      "Failed to create epoll descriptor": "Kunde inte skapa en epoll-fildeskriptor",
+      "Failed to modify descriptor %d in epoll descriptor %d": "Kunde inte ändra fildeskriptor %d i epoll-fildeskriptorn %d",
+      "Failed to unregister descriptor %d from epoll descriptor %d": "Kunde inte avregistrera fildeskriptor %d från epoll-fildeskriptorn %d",
+      "Unable to read from inotify descriptor": "Kan inte läsa från inotify-fildeskriptorn",
+      "Waiting for IO on epoll descriptor %d failed": "Väntan på I/O på epoll-fildeskriptorn %d misslyckades",
+      "can't close file descriptor %d": "kan inte stänga fildeskriptor %d",
+      "can't determine if the end of file is reached on descriptor %d": "kan inte avgöra om filslutet har nåtts på fildeskriptor %d",
+      "can't find length of file on file descriptor %d": "kan inte hitta filens längd via fildeskriptor %d",
+      "can't flush file descriptor %d": "kan inte tömma bufferten för fildeskriptor %d",
+      "can't get seek position on file descriptor %d": "kan inte hämta filpositionen för fildeskriptor %d",
+      "can't read from file descriptor %d": "kan inte läsa från fildeskriptor %d",
+      "can't seek on file descriptor %d": "kan inte ändra filpositionen för fildeskriptor %d",
+      "can't write to file descriptor %d": "kan inte skriva till fildeskriptor %d"
+    },
+    "terminology_csv": "prusaslicer-terminology.csv",
+    "file_descriptor_term": "fildeskriptor; verified against Swedish technical usage and KTH material.",
+    "plural_review": {
+      "plural_entries_reviewed": 3,
+      "invariant_byte_plural": "byte",
+      "all_plural_forms_complete": true
+    },
+    "complete_catalog_check": {
+      "active_entries": 1891,
+      "missing_singular_translations": 0,
+      "missing_plural_forms": 0,
+      "fuzzy": 0,
+      "whitespace_only_layout_string": 1
+    },
+    "hunspell_findings": [
+      "riched32.dll is a filename",
+      "fildeskriptor is a Swedish technical term, checked against KTH course material and Swedish utility translations",
+      "epoll and inotify are technical identifiers"
+    ]
   },
   "installed_wx_mo_verification": {
     "catalog_items": 1895,
     "translation_forms_checked": 1894,
+    "mismatches": 0
+  },
+  "installed_main_mo_verification": {
+    "catalog_items": 5947,
+    "translation_forms_checked": 4161,
     "mismatches": 0
   }
 }
