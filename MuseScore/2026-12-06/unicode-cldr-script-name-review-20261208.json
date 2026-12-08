@@ -8,11 +8,6 @@
       "translation": "Bengaliska"
     },
     {
-      "source": "Lisu",
-      "previous": "Lisu",
-      "translation": "Fraser"
-    },
-    {
       "source": "Nushu",
       "previous": "Nushu",
       "translation": "Nüshu"
@@ -30,7 +25,7 @@
   ],
   "notes": [
     "The four strings were exact source-to-target matches but have Swedish CLDR display names.",
-    "Lisu is CLDR's English script label; the chart's Swedish value is Fraser. Unicode also notes Fraser/Fraser Lisu as alternate names while identifying Lisu as the preferred community name."
+    "The exact English match Lisu is intentionally retained as the community-preferred proper name."
   ],
   "validation": {
     "l10n_lint": {
@@ -50,6 +45,18 @@
       ],
       "disposition": "Both are verified proper script names in Swedish CLDR 48; retained."
     },
-    "remote_verification": "The four targets were fetched again from yeager/translations/main and are present in both TS and TMX."
-  }
+    "remote_verification": "The four targets were fetched again from yeager/translations/main and are present in both TS and TMX.",
+    "scopeNote": "Three script labels were localized; Lisu is retained based on Unicode's community-preferred name."
+  },
+  "decisions": [
+    {
+      "source": "Lisu",
+      "translation": "Lisu",
+      "rationale": "Unicode states Lisu is preferred by the user community and Fraser is an alternate name; keep the source's community-preferred proper name despite CLDR's Swedish form Fraser.",
+      "references": [
+        "https://unicode.org/Public/18.0.0/charts/nameslist/a4d0/",
+        "https://www.unicode.org/cldr/charts/48/by_type/locale_display_names.scripts.html"
+      ]
+    }
+  ]
 }
