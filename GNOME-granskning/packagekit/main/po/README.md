@@ -14,7 +14,7 @@ Validering: `msgfmt --check --check-format` godkänd med 418 översatta meddelan
 
 Efter användarens begäran skickades den granskade filens 91 matchande ändringar till hosted Weblate via API (`method=translate`, `conflicts=replace-translated`). Weblate accepterade 91 och hoppade över 325 oförändrade rader. Efter uppladdningen verifierade API:t 416/416 översatta, 0 fuzzy och 0 felande kontroller; den hämtade filen har samma 416 nycklar och översättningar som uppladdningsfilen.
 
-Uppladdningens diff, källfil, resulterande PO och lintresultat finns i `packagekit.weblate.sv.upload.diff`, `packagekit.weblate.sv.original.po`, `packagekit.weblate.sv.upload.po` och `weblate-upload-lint.json`. Vid jämförelsen 2026-12-01 saknades fem strängar i GNOME-katalogen från Weblates äldre källfil; tre äldre Weblate-strängar saknades i GNOME-POT och bevarades oförändrade. Damned Lies-uppladdningen gjordes senare, 2026-12-01 (åtgärd 1583117); se avsnittet nedan.
+Uppladdningens diff, källfil, resulterande PO och lintresultat finns i `packagekit.weblate.sv.upload.diff`, `packagekit.weblate.sv.original.po`, `packagekit.weblate.sv.upload.po` och `weblate-upload-lint.json`. Fem strängar i den senaste GNOME-katalogen saknas i Weblates äldre källfil och importerades därför inte. Tre äldre Weblate-strängar saknas i den senaste GNOME-POT-filen och bevarades oförändrade. Inget har skickats till Damned Lies.
 
 ## Validering inför inskickning (2026-12-01)
 
@@ -31,8 +31,6 @@ Inskickad via Damned Lies API med kommentaren **Granskad och klar** (åtgärd 15
 Statistik-API:t låg efter uppladdningen (413/1/4); aktivitetssidan och den hämtade sammanslagna PO-filen bekräftar slutresultatet.
 
 
-## Statuskontroll av Weblate och upstream (2026-12-05)
+## Aktuell statuskontroll (2026-12-08)
 
-PackageKit anger att översättningar hanteras i hosted Weblate. Weblate API visar komponenten `translations`, gren `main`: 416 översatta av 416, 0 fuzzy och 0 felande kontroller. Aktuell svensk PO har samma 416 källnycklar som upstreams POT från GitHub (`po/PackageKit.pot`); `msgcmp --use-fuzzy` godkändes. De 416 måltexterna matchar exakt den PO som skickades till Weblate 2026-12-01 (0 skillnader). Ingen ny översättning, ändring eller uppladdning gjordes vid denna kontroll.
-
-Weblate-statistiken (416) är separat från Damned Lies-spegelns katalog (418). Damned Lies-inskickningen från 2026-12-01 är redan sammanslagen och verifierad som 418/0/0.
+Damned Lies aktivitetssidan har samma senaste uppladdning från 2026-12-01 (åtgärd 1583117, ”Granskad och klar”). Sammanslagen aktuell POT-katalog visar 418/0/0; API-panelens 413/1/4 är inaktuell. Modulen är skrivskyddad i Damned Lies och översättningarna hanteras via Weblate. Ingen ny granskning före 2027-01-01 (31 dagar efter senaste uppladdningen). Inga strängar ändrades vid den här statuskontrollen.

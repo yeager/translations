@@ -10,7 +10,7 @@ Hela katalogens 99 strängar har radgranskats mot aktuell POT. Granskningen tog 
 
 `msgcmp`, `msgfmt --check --check-format`, l10n-lint (0 fel, 0 varningar) och egna kontroller av nycklar, printf-platshållare, markup och acceleratorunderstreck passerar. l10n-lint rapporterar tre informationsnotiser om korrekt omslutning av `%s` med svenska citattecken. Hunspell-SV kördes; undantagen är produktnamnet `gnome-keyring`, kryptografiska algoritmer/standarder `DSA`, `MD2`, `MD5`, `PKCS`, `RSA`, `SHA1` samt den korrekta sammansättningen `kodsignering` samt orddelen `Certifikat-` i konstruktionen `Certifikat- och nyckellagring`.
 
-Damned Lies visar 99/0/0 efter granskningen; ingen katalog skickades in. `main`-grenen granskades 2026-11-30 och lämnas orörd under 14-dagarsintervallet.
+Damned Lies visar 99/0/0 efter granskningen; ingen katalog skickades in. `main`-grenen granskades 2026-11-30 och lämnas orörd under 31-dagarsintervallet.
 
 ## Aktuell status 2026-12-02
 

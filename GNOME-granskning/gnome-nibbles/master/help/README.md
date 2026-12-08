@@ -3,7 +3,7 @@
 - Aktivitet: https://l10n.gnome.org/vertimus/gnome-nibbles/master/help/sv/
 - Senaste POT hämtad från Damned Lies API 2026-12-02; skapad 2026-12-01 11:20 UTC; 71 aktiva poster.
 - Daniel Nylander skickade in filen 2026-11-28 med kommentaren ”Granskad och klar” (åtgärd 1582191). Aktivitetssidan visar 71/0/0.
-- Uppladdningen ligger inom 14 dagar, så översättningarna har inte granskats om. Den uppladdade PO:n och den sammanslagna förhandsvisningen har samma 71 aktiva poster och samma översättningar. Båda matchar senaste POT exakt.
+- Uppladdningen ligger inom 31 dagar, så översättningarna har inte granskats om. Den uppladdade PO:n och den sammanslagna förhandsvisningen har samma 71 aktiva poster och samma översättningar. Båda matchar senaste POT exakt.
 - Aktuell statistik: 71 översatta, 0 fuzzy, 0 oöversatta. Föregående källfil är från commit `fe60719e97ff81d7528bf6d5de2ddab0310ab049`; jämförelsen visar 36 ändrade PO-poster och 0 nya nycklar.
 - `Last-Translator`: Daniel Nylander <gnome@danielnylander.se>.
 

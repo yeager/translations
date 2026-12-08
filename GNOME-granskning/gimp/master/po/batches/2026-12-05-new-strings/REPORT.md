@@ -26,4 +26,4 @@
 - Hunspell med svensk ordbok `sv_SE`: 0 okända ord i de fyra ändrade texterna. Kommandot `hunspell-sv` finns inte i denna körmiljö; `/usr/bin/hunspell -d sv_SE` använde den installerade svenska ordboken.
 - Egen kontroll: 6 146 PO-nycklar matchar POT; ändringarna ändrade inga platshållare, markup eller acceleratorer och bevarade den enda källradbrytningen exakt.
 - `msgfmt --check` körs först när hela filen är färdiggranskad, enligt arbetsinstruktionen.
-- Ingen uppladdning till Damned Lies: katalogen är inte komplett och den nyss granskade befintliga översättningen ligger inom 14 dagar.
+- Ingen uppladdning till Damned Lies: katalogen är inte komplett och den nyss granskade befintliga översättningen ligger inom 31 dagar.

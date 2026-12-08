@@ -6,7 +6,7 @@
 - Originalet är den svenska PO-filen från GNOME-källkodens commit `0983a18ad9a7`; den sammanslagna förhandsvisningen har samma 128 aktiva svenska översättningar som uppladdningen; DL har normaliserat radreferenser och radbrytningar i den genererade PO-filen.
 - Antal nya översättningar: 0
 - Rättade befintliga översättningar: 7
-- Status: klar och redan inskickad. Ingen ny radgranskning eller uppladdning görs nu; uppladdningen är yngre än 14 dagar och en annan gren (`main`) har samtidig aktivitet.
+- Status: klar och redan inskickad. Ingen ny radgranskning eller uppladdning görs nu; uppladdningen är yngre än 31 dagar och en annan gren (`main`) har samtidig aktivitet.
 - `Last-Translator`: Daniel Nylander <gnome@danielnylander.se>.
 
 ## Validering
