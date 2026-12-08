@@ -276,3 +276,5 @@ I filamentfliken ändrades gruppnamnet `Filament properties` från **Filamentege
 
 Tre aktiva texter om `printable state` skrevs om till verbfraser: ikontipsen säger nu att man ändrar om objektet ska skrivas ut, och kortkommandot att man växlar om markerade objekt ska skrivas ut.
 Även motsvarande hjälptips om samma funktion använder nu “Växla om objektet ska skrivas ut”.
+
+Vid granskning av `ramming` preciserades volymetiketterna: volymen som ska extruderas före verktygsbytet och den totala volym som redan extruderats benämns nu filamentvolym/extruderad filamentvolym. Processnamnet filamentpressning behölls där källan avser själva ramming-funktionen.
