@@ -141,3 +141,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-plural-custom-seam-terminology-review.po` — standardiserade båda pluralformerna i meddelandet om objekt med anpassad skarv efter att helkatalogens ordlistekontroll hittade kvarvarande ”söm”.
 
 - `sv-build-volume-height-warnings-review.po` — samordnade tre höjdvarningar till ”byggvolymens maximala höjd” och skilde begreppet från utskriftsvolym; verifierat mot `Print.cpp`.
+
+- `sv-upload-storage-error-consistency-review.po` — samordnade samma lagringsfel vid OctoPrint- och Prusa Connect-uppladdning; bevarade blanksteget som behövs före efterföljande feltext.
