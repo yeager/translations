@@ -16,3 +16,8 @@ Transifex `reviewed`-statistik är bara serverns granskningsflagga, inte en full
 - **TransitBuddy:** 6/6 strängar granskade och markerade granskade. Samtliga behölls; TM och högkonfidens termbank bekräftade termerna. Se `transitbuddy/review-summary.md` och `transitbuddy/transitbuddy-review-readback.json`.
 
 - **SignBridge:** 13/13 strängar granskade och markerade granskade. Fem formuleringar förbättrades efter granskning av teckenspråkstolkningskontexten. Se `signbridge/review-summary.md` och `signbridge/signbridge-review-readback.json`.
+
+
+## Manuell radgranskat i denna arbetsperiod
+
+Totalt **402 rader** har kontrollerats manuellt: LMMS 365, bareFTP 6, waittimer 4, TransitBuddy 6, SignBridge 13 och Nextcloud password confirmation library 8. `manual_reviewed_this_run` i `project-scope.csv` skiljer dessa granskningar från Transifex serverflaggor. Alla ändringar och radkvitton ligger i respektive projektmapp. Nextcloud-biblioteket är språkgranskat, men Transifex nekade flaggning med HTTP 403.
