@@ -1,6 +1,7 @@
 # Svenska översättningar
 ## Senaste Transifex-granskning
 
+- **PaintBrush**: 192/192 svenska strängar radgranskade och verifierade via Transifex API den 2026-12-08. 17 översättningar förbättrades. [Granskningsunderlag](Transifex/2026-12-08/paintbrush/review-summary.md).
 - **PacketLens**: 187/187 svenska strängar radgranskade och verifierade via Transifex API den 2026-12-08. 18 översättningar förbättrades; alla poster markerades som granskade. [Granskningsunderlag](Transifex/2026-12-08/packetlens/review-summary.md).
 
 
