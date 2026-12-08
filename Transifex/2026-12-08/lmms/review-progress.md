@@ -2,24 +2,22 @@
 
 ## Scope and status
 
-- Main application resource (`lmms`): 3,048 Swedish translations; 19 were marked reviewed on initial inventory, 3,029 unreviewed.
-- Active website resource (`lmms.io`): 205 translations, all unreviewed.
-- Archived website resource (`lmms.io.pot`): 165 translations marked reviewed; 3 have empty targets.
-- Cataclysm is paused at the user's request and excluded from active work.
+- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. A terminology pass corrected 46 editable rows; 1 additional row was locked because it is already reviewed. Full linguistic review of the main resource remains outstanding.
+- Active website (`lmms.io`): 205 rows. All 183 shorter rows have now been reviewed line by line; 22 longer rows remain.
+- Archived website resource (`lmms.io.pot`): 165 rows were marked reviewed, but 3 translations are empty and remain to be checked.
+- Cataclysm is paused at the user's request.
 
-## Completed in this pass
+## Changes saved to Transifex
 
-Reviewed terminology instances where the English source contains “plugin”/“plug-in”. Replaced Swedish “tillägg”/“plugin” with “insticksmodul” and its inflections in 46 editable main-resource rows. Transifex API readback confirmed all 46 exact values. One matching row was already marked reviewed and the API returned permission denied when attempting to alter it; preserved for follow-up if reviewer permissions permit.
-
-The other LMMS rows have not yet received a full line-by-line linguistic review. The live snapshots and exact row receipts are stored beside this checkpoint.
+- Updated 46 main-resource strings that translated English “plugin”/“plug-in” as “tillägg” or “plugin”, using the accepted term “insticksmodul” and its inflections. Exact API readback confirmed all 46. One already-reviewed row could not be edited: Transifex returned `permission_denied` because the row is reviewed.
+- Corrected 67 website strings for terminology, grammar, technical descriptions, consistency and meaning. Exact API readback confirmed each edited string.
+- The 2019 competition entry and 10 other long website instruction strings were reviewed; 5 were corrected and 6 needed no change. The remaining 11 long strings are mainly past competition descriptions and still need full review.
 
 ## Review tools and terminology
 
-- Applied the `swedish-foss-terminology` term rule: “insticksmodul” replaces the Swedish borrowing “plugin”; product identifiers remain untouched.
-- Added `insticksmodul` with noun inflection to both local `hunspell-sv` dictionaries and added its forms to `test-words.txt`, because the dictionary previously rejected the accepted term. Hunspell now accepts `insticksmodul`, `insticksmodulen`, `insticksmoduler` and `insticksmodulerna`.
-- Ran `sv-lang` on the edited translation set. It reports a naturalness score of 10/10; the automated writing-rule output includes spacing warnings from HTML/code-formatted strings and needs contextual review during the full row pass.
-- No LMMS-specific TMX exists in the checked local TM snapshot; no unrelated TM was changed.
+- Applied `swedish-foss-terminology` and the local Hunspell guidance that uses “insticksmodul” for *plugin*.
+- Added `insticksmodul` with noun inflection to both checked-in `hunspell-sv` dictionaries and added its forms to `test-words.txt`; Hunspell now accepts `insticksmodul`, `insticksmodulen`, `insticksmoduler` and `insticksmodulerna`.
+- Ran `sv-lang` on edited terminology rows. Its naturalness score was 10/10; the automated writing-rule output includes HTML/code spacing false positives that need contextual review.
+- Checked the local TM snapshot for LMMS-specific TMX or prior LMMS review work; none was present. No unrelated TM was changed.
 
-## Active website resource corrections
-
-Five clear language improvements were applied to `lmms.io` and read back exactly from Transifex: making the AppImage executable, clarifying the 32-/64-bit Windows download choice, using “skriva på e-postlistan”, and standardizing “betaversioner”. I have now reviewed the first 100 shorter website strings line by line and applied 24 clear corrections across the examined rows. The remaining 105 website rows (83 shorter strings and 22 longer strings) still need review.
+The full API snapshots, row-level receipts, review scripts and progress files are stored in this directory. The reviewed changes and checkpoint are backed up under `yeager/translations/Transifex/2026-12-08/lmms/`.
