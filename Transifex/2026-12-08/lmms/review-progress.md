@@ -2,14 +2,14 @@
 
 ## Scope and status
 
-- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. A terminology pass corrected 46 editable rows; 1 additional row was locked because it is already reviewed. Full linguistic review of the main resource remains outstanding.
+- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. The terminology pass has corrected 53 editable rows and their exact values were read back. One separate row that still uses “tillägg” is already reviewed and Transifex locks it. The main-resource line-by-line review has now covered rows 1–160; 2,888 rows remain to review.
 - Active website (`lmms.io`): all 205 rows have now been reviewed line by line, including all 22 long strings. Attempting to set the Transifex `reviewed` flag returned HTTP 403 `permission_denied`; the API leaves those flags unset.
 - Archived website resource (`lmms.io.pot`): 165 rows were marked reviewed, but 3 translations are empty and remain to be checked.
 - Cataclysm is paused at the user's request.
 
 ## Changes saved to Transifex
 
-- Updated 46 main-resource strings that translated English “plugin”/“plug-in” as “tillägg” or “plugin”, using the accepted term “insticksmodul” and its inflections. Exact API readback confirmed all 46. One already-reviewed row could not be edited: Transifex returned `permission_denied` because the row is reviewed.
+- Updated 53 main-resource strings that translated English “plugin”/“plug-in” with “tillägg” or used inconsistent inflections/capitalization, using “insticksmodul” and grammatical forms. Exact API readback confirmed every final value. A separate already-reviewed row could not be edited because Transifex locks reviewed entries. Two HTML descriptions were restored in full from the prior translation before exact readback.
 - Corrected 79 website strings for terminology, grammar, technical descriptions, consistency and meaning. Exact API readback confirmed each edited string.
 - Reviewed all 22 long website strings line by line; 12 were corrected and 10 needed no change. The competition entries preserve the dates, judge names, links, eligibility rules and outcomes.
 
@@ -29,4 +29,13 @@ The full API snapshots, row-level receipts, review scripts and progress files ar
 - Reviewed the first 80 source/translation rows in order. Corrected three unreviewed strings: the language-help message, the scale label “Enigmatic” → “Enigmatisk”, and “Jap in sen” → “Japansk In Sen”. All three exact values were read back through the API.
 - Found a clear issue in the already-reviewed “Contributors ordered by number of commits” row. The existing translation says “mängd bidrag”; the accurate suggestion is “antal incheckningar”. The API rejected the edit because the row is reviewed, so the existing text remains unchanged.
 - `sv-lang` rated the edited text 10/10 for naturalness. Hunspell flagged only the proper name LMMS. Chord symbols and named scales were checked in context; notation such as `sus2` and `Maj7` is intentionally preserved.
+- The full line-by-line review of the 3,048-row main resource is still in progress.
+
+
+## Main LMMS application: rows 81–160
+
+- Reviewed every row in order against the English source and live Swedish target. The 40 rows 81–120 cover chord symbols, scales and MIDI backend labels; 40 rows 121–160 cover interface text, instrument descriptions and plug-in terminology.
+- Corrected three strings in rows 121–160: the four-band crossover equalizer description, “dynamic range compressor”, and the sampler description. All three exact values were read back.
+- Hunspell identified `dynamikkompressor` and `sampler` as valid technical terms missing from its dictionaries; both were added to the main and expanded dictionaries and spelling regression list. “Four-band” was rephrased as “med fyra band” to avoid a needless compound.
+- Transifex does not permit setting its `reviewed` flag for these rows (`permission_denied` was confirmed earlier); this report and row-level ledger record manual review independently of the server flag.
 - The full line-by-line review of the 3,048-row main resource is still in progress.
