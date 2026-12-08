@@ -43,3 +43,6 @@ Hunspell-SV kördes på granskad svensk löptext. De markerade tokens ovan är t
 - Pseudo-3D-axel: korrekt svensk sammansättning med GOffice-termen Pseudo-3D; Hunspell saknar formen.
 - XY-bakplan, YZ-bakplan, ZX-bakplan: riktningarnas beteckningar XY/YZ/ZX är tekniska koordinatplan; bakplan är den svenska termen i denna diagramroll.
 - rityta, ritytan, ritytans: korrekt term och böjningar för diagrammets plot area; Hunspell saknar ordformen.
+
+- pseudo-3D-axeln: böjd form av den tekniska GOffice-termen pseudo-3D-axel; Hunspell saknar böjningen.
+- renderaren: bestämd form av renderare, etablerad svensk teknisk term för GOffice-klassen Renderer.
