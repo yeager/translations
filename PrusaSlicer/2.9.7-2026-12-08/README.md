@@ -131,3 +131,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-cli-loglevel-tooltip-review.po` — behöll källkodens fasta loggnivånamn och översatte den förklarande meningen om vilka meddelanden `loglevel=2` visar.
 
 - `sv-sla-separation-pad-tooltips-review.po` — förbättrade två SLA-verktygstips om lagerlossning och sugeffekt i stödbasens hålrum efter kontroll mot källkoden.
+
+- `sv-3mf-painting-compatibility-review.po` — förtydligade fyra versionsvarningar för målningsdata i 3MF-filer: stöd, skarvpositioner, ruggig yta och flera material; kontrollerade mot `Format/3mf.cpp`.
