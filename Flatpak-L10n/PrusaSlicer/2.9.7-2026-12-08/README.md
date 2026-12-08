@@ -271,3 +271,8 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 ## Senaste källkodsgranskning
 
 I PrusaSlicer 2.9.7:s SLA-inställningar korrigerades `connector sticks` till **förbindarstavar**. Avstånd, bredd och inträngning beskriver nu stavarna, och inträngningen anges korrekt i modellkroppen. Detta verifierades mot `PrintConfig.hpp`, `PrintConfig.cpp` och användningen i `SLAPrint.cpp`.
+
+I filamentfliken ändrades gruppnamnet `Filament properties` från **Filamentegenskaper** till **Filamentdata**, eftersom källkoden använder det för hela gruppen med filamentinställningar.
+
+Tre aktiva texter om `printable state` skrevs om till verbfraser: ikontipsen säger nu att man ändrar om objektet ska skrivas ut, och kortkommandot att man växlar om markerade objekt ska skrivas ut.
+Även motsvarande hjälptips om samma funktion använder nu “Växla om objektet ska skrivas ut”.
