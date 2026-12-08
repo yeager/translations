@@ -161,3 +161,4 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-mousewheel-zoom-tooltip-review.po` — ändrade mushjulets zoomhjälptext från en uppmaning till en beskrivning av kryssrutans effekt; kontrollerat mot Preferences.cpp och GLCanvas3D.cpp.
 - `sv-camera-type-label-review.po` — gjorde alternativen i kortkommandotexten grammatiskt parallella: perspektivisk eller ortografisk kameratyp; verifierat mot KBShortcutsDialog.cpp och Preferences.cpp.
 - `sv-view-settings-tooltips-review.po` — skrev om hjälptexterna för icke-manifolda kanter, omgivningskarta och mörkt läge till neutrala beskrivningar av kryssrutornas effekt; verifierat mot Preferences.cpp.
+- `sv-default-font-size-button-review.po` — rättade verktygstipset för återställningsknappen från ”standardtypsnitt” till ”standardstorlek”; knappen återställer teckenstorleken till systemets standardvärde enligt Preferences.cpp.
