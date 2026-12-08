@@ -17366,7 +17366,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="116" />
             <source>number type</source>
-            <translation>nummertp</translation>
+            <translation>nummertyp</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="117" />
@@ -18596,12 +18596,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="409" />
             <source>staves distance</source>
-            <translation>notrader avstånd</translation>
+            <translation>notradsavstånd</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="410" />
             <source>voices distance</source>
-            <translation>stämmor avstånd</translation>
+            <translation>avstånd mellan stämmor</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="411" />
@@ -18611,7 +18611,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="412" />
             <source>position distance</source>
-            <translation>position avstånd</translation>
+            <translation>positionsavstånd</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="413" />
@@ -18876,7 +18876,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="483" />
             <source>partial spanner direction</source>
-            <translation>riktning för delvist spann</translation>
+            <translation>riktning för partiellt spann</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="485" />
@@ -18906,7 +18906,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="491" />
             <source>strings preset</source>
-            <translation>förinställning strängar</translation>
+            <translation>förinställning för strängar</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="492" />
