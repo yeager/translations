@@ -17341,12 +17341,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="111" />
             <source>ghost</source>
-            <translation>spöke</translation>
+            <translation>spökton</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="112" />
             <source>dead</source>
-            <translation>stum</translation>
+            <translation>död not</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="113" />
@@ -18111,12 +18111,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="295" />
             <source>dash line length</source>
-            <translation>streck, linjelängd</translation>
+            <translation>strecklängd</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="296" />
             <source>dash gap length</source>
-            <translation>längd streckavstånd</translation>
+            <translation>streckavstånd</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="298" />
@@ -18541,7 +18541,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="393" />
             <source>note-anchored line placement</source>
-            <translation>notförankrad linjeplacering</translation>
+            <translation>linjeplacering förankrad i not</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="395" />
@@ -18741,22 +18741,22 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="446" />
             <source>bend show hold line</source>
-            <translation>bend, visa hållinje</translation>
+            <translation>visa hållinje vid bend</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="447" />
             <source>bend start time factor</source>
-            <translation>bend, tidsfaktor för början</translation>
+            <translation>tidsfaktor för bendens början</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="448" />
             <source>bend target time factor</source>
-            <translation>Bendens tidsfaktor för måltonen</translation>
+            <translation>tidsfaktor för bendens målton</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="449" />
             <source>bend end time factor</source>
-            <translation>bend, tidsfaktor för slutet</translation>
+            <translation>tidsfaktor för bendens slut</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="450" />
@@ -18936,7 +18936,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="499" />
             <source>is courtesy</source>
-            <translation>är påminnelse</translation>
+            <translation>är en påminnelse</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="500" />
