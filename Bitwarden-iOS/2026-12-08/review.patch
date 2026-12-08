@@ -1,16 +1,75 @@
 --- /home/yeager/Dokument/ChatGPT/Github/translations/Bitwarden-iOS/2026-12-08/sv-before-review.strings	2026-12-08 04:51:13.289645704 +0100
-+++ /home/yeager/Dokument/ChatGPT/Github/translations/Bitwarden-iOS/2026-12-08/Localizable.strings	2026-12-08 04:51:13.290055090 +0100
++++ /home/yeager/Dokument/ChatGPT/Github/translations/Bitwarden-iOS/2026-12-08/Localizable.strings	2026-12-08 04:54:49.811611851 +0100
 @@ -452,6 +452,10 @@
  "SendOptionsPolicyInEffect" = "En eller flera organisationsriktlinjer påverkar dina Send-inställningar.";
  "SendFilePremiumRequired" = "Gratiskonton är begränsade till att endast dela text. Ett premium-medlemskap krävs för att använda filer med Send.";
  "SendFileEmailVerificationRequired" = "Du måste verifiera din e-postadress för att använda filer med Send. Du kan verifiera din e-postadress i webbvalvet.";
 +/* Alert message shown when Send Controls policy restricts creation to File Sends only. */
-+"DueToAnEnterprisePolicyYouCanOnlyCreateFileSends" = "Enligt en företagspolicy kan du bara skapa filöverföringar med Send.";
++"DueToAnEnterprisePolicyYouCanOnlyCreateFileSends" = "Enligt en företagspolicy kan du bara skapa filöverföringar via Send.";
 +/* Alert message shown when Send Controls policy restricts creation to Text Sends only. */
-+"DueToAnEnterprisePolicyYouCanOnlyCreateTextSends" = "Enligt en företagspolicy kan du bara skapa textöverföringar med Send.";
++"DueToAnEnterprisePolicyYouCanOnlyCreateTextSends" = "Enligt en företagspolicy kan du bara skapa textöverföringar via Send.";
  /* Alert message shown when Send Controls policy restricts creation to one Send type. %1$@ is the allowed Send type, either "File" or "Text". */
  "DueToAnEnterprisePolicyYouCanOnlyCreateXSends" = "På grund av en företagspolicy kan du endast skapa %1$@ Send-objekt.";
  "OrganizationPolicyRestriction" = "Begränsning enligt organisationspolicy";
+@@ -612,9 +616,9 @@
+ "TurnOnFillAssist" = "Aktivera Fill Assist";
+ "TurnOnFillAssistDescriptionLong" = "Fill Assist förbättrar autofyllnadsnoggrannheten på webbplatser som stöds genom att använda webbplatsspecifika regler.";
+ "RememberThisDevice" = "Kom ihåg denna enhet";
+-"Passkey" = "Nyckel";
+-"Passkeys" = "Nycklar";
+-"PasskeyWillNotBeCopied" = "Inloggningsnyckeln kommer inte kopieras";
++"Passkey" = "Inloggningsnyckel";
++"Passkeys" = "Inloggningsnycklar";
++"PasskeyWillNotBeCopied" = "Inloggningsnyckeln kommer inte att kopieras";
+ "ThePasskeyWillNotBeCopiedToTheClonedItemDoYouWantToContinueCloningThisItem" = "Inloggningsnyckeln kommer inte att kopieras till det klonade objektet. Vill du fortsätta klona det här objektet?";
+ "MasterPasswordRePromptHelp" = "Återupprepa huvudlösenord hjälp";
+ "UnlockingMayFailDueToInsufficientMemoryDecreaseYourKDFMemorySettingsToResolve" = "Upplåsning kan misslyckas på grund av otillräckligt minne. Minska dina KDF-minnesinställningar för att lösa detta.";
+@@ -648,11 +652,11 @@
+ "CreatedX" = "Skapade %1$@";
+ "YourOrganizationPermissionsWereUpdatedRequeringYouToSetAMasterPassword" = "Din organisations behörigheter har uppdaterats, vilket kräver att du anger ett huvudlösenord.";
+ "YourOrganizationRequiresYouToSetAMasterPassword" = "Din organisation kräver att du anger ett huvudlösenord.";
+-"ChooseALoginToSaveThisPasskeyTo" = "Välj en inloggning för att spara denna inloggningsnyckel till";
+-"SavePasskeyAsNewLogin" = "Spara nyckel som ny inloggning";
++"ChooseALoginToSaveThisPasskeyTo" = "Välj en inloggning där du vill spara inloggningsnyckeln";
++"SavePasskeyAsNewLogin" = "Spara inloggningsnyckel som ny inloggning";
+ "PasskeysForX" = "Inloggningsnycklar för %1$@";
+ "PasswordsForX" = "Lösenord för %1$@";
+-"ThisItemAlreadyContainsAPasskeyAreYouSureYouWantToOverwriteTheCurrentPasskey" = "Detta objekt innehåller redan en inloggningsnyckel. Är du säker på att du vill skriva över nuvarande inloggningsnyckeln?";
++"ThisItemAlreadyContainsAPasskeyAreYouSureYouWantToOverwriteTheCurrentPasskey" = "Det här objektet innehåller redan en inloggningsnyckel. Är du säker på att du vill skriva över den?";
+ "FollowTheStepsFromDuoToFinishLoggingIn" = "Följ stegen från Duo för att slutföra inloggningen.";
+ "LaunchDuo" = "Starta Duo";
+ "Passwords" = "Lösenord";
+@@ -727,8 +731,8 @@
+ "Expired" = "Upphört";
+ "ExpiredLink" = "Utgången länk";
+ "PleaseRestartRegistrationOrTryLoggingInYouMayAlreadyHaveAnAccount" = "Starta om registreringen eller försök logga in. Du kanske redan har ett konto.";
+-"RemovePasskey" = "Ta bort nyckeln";
+-"PasskeyRemoved" = "Passkey borttagen";
++"RemovePasskey" = "Ta bort inloggningsnyckeln";
++"PasskeyRemoved" = "Inloggningsnyckeln har tagits bort";
+ "SSHKey" = "SSH-nyckel";
+ "PrivateKey" = "Privat nyckel";
+ "PublicKey" = "Offentlig nyckel";
+@@ -847,7 +851,7 @@
+ "FailedToAutofillItem" = "Misslyckades med att autofylla objekt %1$@";
+ "ExportingFailed" = "Exporteringen misslyckades";
+ "YouMayNeedToEnableDevicePasscodeOrBiometrics" = "Du kan behöva aktivera enhetens lösenkod eller biometri.";
+-"StartImportCXFDescriptionLong" = "Importera lösenord, lösenordsnycklar, kreditkort och annan personlig identitetsinformation från en annan lösenordshanterare.\n\nDina uppgifter kommer **inte** att raderas från din tidigare leverantör.";
++"StartImportCXFDescriptionLong" = "Importera lösenord, inloggningsnycklar, kreditkort och annan personlig identitetsinformation från en annan lösenordshanterare.\n\nDina uppgifter kommer **inte** att raderas från din tidigare leverantör.";
+ "ImportPasswords" = "Importera lösenord";
+ "ImportingEllipsis" = "Importerar…";
+ "AreYouSureYouWantToCancelTheImportProcessQuestionMark" = "Är du säker på att du vill avbryta importprocessen?";
+@@ -874,8 +878,8 @@
+ "CheckPasswordForDataBreaches" = "Kontrollera lösenord för dataintrång";
+ "PrivateNote" = "Privat notering";
+ "CannotDeleteUserSoleOwnerDescriptionLong" = "Det går inte att ta bort den här användaren eftersom den är ensam ägare till minst en organisation. Ta bort dessa organisationer eller uppgradera en annan användare.";
+-"APasskeyAlreadyExistsForThisApplication" = "Det finns redan en passerkod för den här applikationen.";
+-"APasskeyAlreadyExistsForThisApplicationButAnErrorOccurredWhileLoadingIt" = "Det finns redan en nyckel för den här applikationen, men ett fel uppstod när den laddades.";
++"APasskeyAlreadyExistsForThisApplication" = "Det finns redan en inloggningsnyckel för den här appen.";
++"APasskeyAlreadyExistsForThisApplicationButAnErrorOccurredWhileLoadingIt" = "Det finns redan en inloggningsnyckel för den här appen, men ett fel uppstod när den skulle läsas in.";
+ "ItemNameRequired" = "Artikelns namn (obligatoriskt)";
+ "AutofillOptions" = "Alternativ för automatisk ifyllning";
+ "WebsiteURI" = "Webbplats (URI)";
 @@ -1014,8 +1018,8 @@
  "ScanComplete" = "Skanningen är färdig";
  "ScanTheQRCodeInYourSettings" = "Skanna QR-koden i inställningarna för din tvåstegsverifiering för alla konton.";
