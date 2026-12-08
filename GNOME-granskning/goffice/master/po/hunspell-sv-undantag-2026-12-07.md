@@ -86,3 +86,9 @@ Hunspell-SV kördes på granskad svensk löptext. De markerade tokens ovan är t
 ## Batch 017 — 2026-12-08
 
 - `TIS-620`, `TCVN`, `ISO-8859-8`, `ISO-8859-8-I`, `MacHebrew`, `MacDevanagari`, `MacIcelandic`, `EUC-JP`, `ISO-2022-JP`, `Shift_JIS`, `EUC-KR`, `ISO-2022-KR`, `JOHAB`, `UHC`, `ISO-8859-10`, `MacRomanian`, `ISO-8859-16`, `ISO-8859-3`, `IBM-857`, `ISO-8859-9`, `MacTurkish`, `UTF-7`, `UTF-16BE`, `UTF-16LE`, `UTF-32BE`, `UTF-32LE`, `VISCII`, `VPS`, `IBM-850`, `ISO-8859-1`, `ISO-8859-15`, `MacRoman`: standardiserade teckenkodningsnamn i etiketter; kodnings-ID:n bevaras exakt. Hunspell delar dessutom `Shift_JIS` i tokenen `Shift` och `JIS`.
+
+## Batch 018 — 2026-12-08
+
+- `iconv-test`: tekniskt sammansatt namn i källtexten; `iconv` är verktygsnamn.
+- `dovblå`, `dovlila`, `dovgrön`: färgsammansättningar för dämpade palettnyanser.
+- `ljuscyan`: sammansatt färgnamn i paletten.

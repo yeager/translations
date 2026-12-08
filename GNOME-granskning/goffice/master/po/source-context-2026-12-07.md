@@ -90,3 +90,7 @@ I axelinställningarna beskriver Metrics alternativen Default, Absolute, Relativ
 ## Teckenkodningsväljaren — batch 017, 2026-12-08
 
 `go-charmap-sel.c` grupperar teckenkodningar efter språk och anger TIS-620, `x-user-defined`, TCVN och ISO-8859-8 som kodningsidentifierare. De tekniska identifierarna i etiketterna bevarades; TCVN-rättningen gäller endast den svenska översättningen, inte ID:t. Källan bygger `Locale: ` ihop med aktuell lokalsystems-kodning, därför översattes etiketten som `Språkområdets teckenkodning: `. Källkoden beskriver ISO-8859-8 som visuell hebreisk ordning; strängen `Visual Hebrew` återges som `Hebreiska i visuell ordning`.
+
+## Färgpalett och konverteringsriktning — batch 018, 2026-12-08
+
+`go-color-palette.c` bekräftar att färgorden betecknar olika palettrutor: bland annat dull blue `#008080`, dull purple `#666699`, dull green `#339966`, bright blue `#00CCFF`, light blue `#99CCFF`, bright orange `#FFCC00` och light orange `#FFCC99`. Därför översattes dull med `dov` och bright med `klar`, så att det skiljer sig från `ljus`. `very dark gray` blev `mycket mörkgrå`; `red-orange` skrevs som sammansättningen `rödorange`. I `go-charmap-sel.c` ändrades den ålderdomliga formen `skall` till `ska`; `iconv` behölls.
