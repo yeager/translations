@@ -195,3 +195,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-support-interface-distance-review.po` — harmoniserade verktygstipsets ”kontaktyta” med ”stödmaterialets gränsskikt”, samma term som används för support material interface i inställningar och G-kodvisaren.
 
 - `sv-support-cubic-infill-review.po` — ändrade utfyllnadsmönstret `Support Cubic` från ”Kubiskt stöd” till ”Stödkubisk”; mönstret ger stöd åt topplager och är inte stödmaterial. Termlistan uppdaterades.
+
+- `sv-sla-add-support-point-review.po` — rättade pluralformen ”Lägg till stödpunkter” till singular ”Lägg till stödpunkt”; ett klick lägger till en punkt, medan den separata Delete-åtgärden tar bort markerade punkter. Termlistan kompletterades.
