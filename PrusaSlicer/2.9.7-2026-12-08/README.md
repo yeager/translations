@@ -221,3 +221,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-firmware-terminology-review.po` — harmoniserade firmwaredialogen med projektordlistans ”inbyggd programvara”; förtydligade dialogrubriken, filväljaren och installeringsknappen. Granskade övriga texter i dialogen mot källkoden.
 
 - `sv-update-dialogs-review.po` — radgranskade uppdateringsdialogens texter; ändrade kryssrutan för nya versioner från ”Meddela inte … igen” till ”Visa inte aviseringar om nya versioner”. Verifierat mot `UpdateDialogs.cpp`.
+
+- `sv-preset-updater-review.po` — radgranskade status- och feltexter för `PresetUpdater` och `PresetUpdaterWrapper` mot koden för snapshot, validering, hämtning och installation. Inga ytterligare ändringar behövdes i den här delgranskningen.
