@@ -173,3 +173,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-reset-object-settings-review.po` — ändrade historiktexten till ”Återställ inställningar” eftersom borttagningsåtgärden anropar `m_config->reset()` och återställer värden; verifierat mot GUI_ObjectList.cpp.
 
 - `sv-multimaterial-painting-terminology-review.po` — ersatte den missvisande termen ”flerfärgsmålning” med ”målning av flera material” i verktygsnamn, historik och felmeddelanden; behöll åtgärdsnamnet ”Måla flera material”. Verifierat mot PrusaSlicers MMU-segmenteringsverktyg, som tilldelar målade ytor till extrudrar/material och även visar färgverktyg. Termlistan uppdaterades.
+
+- `sv-template-filament-and-storage-warning-review.po` — rättade en felaktig notis om mallförinställningar för filament (anteckningshjälpen hade kopierats in av misstag), verifierade pluralformerna mot Plater.cpp och samordnade lagringsfeltexten för OctoPrint och Prusa Connect.
