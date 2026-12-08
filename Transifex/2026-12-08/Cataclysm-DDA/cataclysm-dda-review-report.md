@@ -15,3 +15,8 @@ Rows 801–880 reviewed line by line. 154 values differ from the original baseli
 ## Progress through row 960
 
 Rows 881–960 reviewed line by line. Changes through this point: 168. Transifex upload succeeded and fresh export exactly matches all 960 reviewed rows.
+
+
+## Progress through row 1040
+
+Rows 961–1,040 reviewed line by line. Changes through this point: 182. Transifex upload succeeded and fresh export exactly matches all 1,040 reviewed rows.
