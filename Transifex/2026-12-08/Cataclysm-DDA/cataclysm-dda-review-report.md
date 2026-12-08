@@ -20,3 +20,8 @@ Rows 881–960 reviewed line by line. Changes through this point: 168. Transifex
 ## Progress through row 1040
 
 Rows 961–1,040 reviewed line by line. Changes through this point: 182. Transifex upload succeeded and fresh export exactly matches all 1,040 reviewed rows.
+
+
+## Progress through row 1120
+
+Rows 1,041–1,120 reviewed line by line. Changes through this point: 212. Transifex upload succeeded; fresh export matched every changed value among the 1,120 reviewed rows.
