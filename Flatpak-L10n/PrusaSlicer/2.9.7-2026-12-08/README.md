@@ -280,3 +280,6 @@ Tre aktiva texter om `printable state` skrevs om till verbfraser: ikontipsen sä
 Vid granskning av `ramming` preciserades volymetiketterna: volymen som ska extruderas före verktygsbytet och den totala volym som redan extruderats benämns nu filamentvolym/extruderad filamentvolym. Processnamnet filamentpressning behölls där källan avser själva ramming-funktionen.
 
 SLA-materialets inställningssida fick den konsekventa benämningen **SLA-materialprofil** i stället för “Materialutskriftsprofil”, i linje med innehållet och termlistan.
+
+Vid lintgranskning justerades interpunktionen i ett två-radigt gallerifelmeddelande enligt källan. PrusaConnect-strängen som fogas ihop med ytterligare felinformation bevarar nu sitt källkodsstyrda avslutande blanksteg i samtliga PO-kopior.
+Lintvarningarna för interpunktion och felaktigt blanksteg i feltexterna har åtgärdats; antalet rapporterade varningar sjönk från 231 till 229. Kvarvarande konsistensnotis gäller avsiktligt olika avslut i två källsträngar som fogas ihop på olika sätt.
