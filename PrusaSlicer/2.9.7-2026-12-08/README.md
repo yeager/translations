@@ -127,3 +127,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-print-stability-alerts-review.po` — justerade tre varningstexter efter kontroll av källkommentarerna: två översättningar av “floating” och en beskrivning av lösa extruderingar.
 
 - `sv-overhang-tooltip-terminology-review.po` — rättade två verktygstips där “floating extrusion” avser en extrudering utan stöd (brygga), inte något som flyter.
+
+- `sv-cli-loglevel-tooltip-review.po` — behöll källkodens fasta loggnivånamn och översatte den förklarande meningen om vilka meddelanden `loglevel=2` visar.
