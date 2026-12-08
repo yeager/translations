@@ -3,15 +3,15 @@
 ## Scope and status
 
 - Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. A terminology pass corrected 46 editable rows; 1 additional row was locked because it is already reviewed. Full linguistic review of the main resource remains outstanding.
-- Active website (`lmms.io`): 205 rows. All 183 shorter rows have now been reviewed line by line; 22 longer rows remain.
+- Active website (`lmms.io`): all 205 rows have now been reviewed line by line, including all 22 long strings.
 - Archived website resource (`lmms.io.pot`): 165 rows were marked reviewed, but 3 translations are empty and remain to be checked.
 - Cataclysm is paused at the user's request.
 
 ## Changes saved to Transifex
 
 - Updated 46 main-resource strings that translated English “plugin”/“plug-in” as “tillägg” or “plugin”, using the accepted term “insticksmodul” and its inflections. Exact API readback confirmed all 46. One already-reviewed row could not be edited: Transifex returned `permission_denied` because the row is reviewed.
-- Corrected 73 website strings for terminology, grammar, technical descriptions, consistency and meaning. Exact API readback confirmed each edited string.
-- Reviewed 13 of the 22 longer website strings line by line: 6 were corrected and 7 needed no change. Nine long strings remain; eight are past competition descriptions.
+- Corrected 79 website strings for terminology, grammar, technical descriptions, consistency and meaning. Exact API readback confirmed each edited string.
+- Reviewed all 22 long website strings line by line; 12 were corrected and 10 needed no change. The competition entries preserve the dates, judge names, links, eligibility rules and outcomes.
 
 ## Review tools and terminology
 
