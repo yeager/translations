@@ -9184,14 +9184,14 @@ som följs av streck</translation>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2594" />
             <source>Dip</source>
             <extracomment>Dip, i.e. a quick touch of the tremolo bar after the note is picked</extracomment>
-            <translation>Dip</translation>
+            <translation>Sänkning och återgång med svajarm</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2601" />
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2602" />
             <source>Scoop</source>
             <extracomment>Scoop, i.e. a quick movement of the tremolo bar at the start of the note</extracomment>
-            <translation>Scoop</translation>
+            <translation>Uppglidning med svajarm</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2608" />
@@ -14543,7 +14543,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2925" />
             <source>Scoop</source>
-            <translation>Scoop</translation>
+            <translation>Uppglidning med svajarm</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2927" />
@@ -26261,7 +26261,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="65" />
             <source>Dip</source>
-            <translation>Dip</translation>
+            <translation>Sänkning och återgång med svajarm</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="66" />
