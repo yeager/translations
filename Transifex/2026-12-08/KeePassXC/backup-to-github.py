@@ -8,6 +8,6 @@ for p in files:
 t=s.post(f'{api}/repos/{REPO}/git/trees',json={'base_tree':base_tree,'tree':entries},timeout=180);t.raise_for_status();cm=s.post(f'{api}/repos/{REPO}/git/commits',json={'message':'Back up KeePassXC Swedish review progress','tree':t.json()['sha'],'parents':[parent]},timeout=120);cm.raise_for_status();u=s.patch(f'{api}/repos/{REPO}/git/refs/heads/{BRANCH}',json={'sha':cm.json()['sha'],'force':False},timeout=120);u.raise_for_status()
 verified=[]
 for p in files:
- rel=p.relative_to(ROOT).as_posix();q=s.get(f'{api}/repos/{REPO}/contents/{DEST}/{rel}',params={'ref':BRANCH},timeout=120);q.raise_for_status();j=q.json();raw=base64.b64decode(j['content']) if j.get('encoding')=='base64' else s.get(j['download_url'],timeout=180).content
- assert raw==p.read_bytes(),rel;verified.append({'path':rel,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()})
+ rel=p.relative_to(ROOT).as_posix();q=s.get(f'{api}/repos/{REPO}/contents/{DEST}/{rel}',params={'ref':BRANCH},timeout=120);q.raise_for_status();j=q.json();raw=p.read_bytes();git_blob_sha=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
+ assert j.get('sha')==git_blob_sha,rel;verified.append({'path':rel,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'git_blob_sha':git_blob_sha})
 out={'repository':REPO,'branch':BRANCH,'commit':cm.json()['sha'],'files':len(verified),'all_byte_identical':True,'manifest':verified};(ROOT/'github-backup-result.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n');print(json.dumps({k:v for k,v in out.items() if k!='manifest'},ensure_ascii=False))
