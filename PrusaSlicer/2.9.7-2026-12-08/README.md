@@ -207,3 +207,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-preset-comparison-button-review.po` — förtydligade knappverktygstipset i jämförelsen av förinställningar: ”Klicka här” blev ”Klicka på den här knappen” och valet beskrivs som samma förinställning på båda sidorna. Verifierat mot `UnsavedChangesDialog.cpp`.
 
 - `sv-mesh-repair-terminology-review.po` — ändrade ”ogiltig fasett” till ”degenererad fasett” och ”bakvänd kant” till ”felriktad kant”, i singular och plural. Verifierat mot `GUI_ObjectList.cpp` och `TriangleMesh.hpp`; ordlistan uppdaterades.
+
+- `sv-measure-edit-to-scale-review.po` — ändrade verktygstipset ”Redigera skalning” till ”Ange nytt mått för att skala objektet”; verifierat mot måttfältet och skalningsåtgärden i `GLGizmoMeasure.cpp`.
