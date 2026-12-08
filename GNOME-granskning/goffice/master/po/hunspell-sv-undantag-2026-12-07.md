@@ -69,3 +69,10 @@ Hunspell-SV kördes på granskad svensk löptext. De markerade tokens ovan är t
 - ändderivator: korrekt sammansättning för derivatorna vid en kubisk splines ändpunkter.
 - Graftitel: korrekt sammansättning av graf och titel.
 - `.1f`: del av det oförändrade formatuttrycket `%.1f%%` i en etikettmall.
+
+## Batch 015 — 2026-12-08
+
+- GogObject-objekt, GogView-vyn: GOffice-typnamn med svensk böjning/efterled; typnamnen behålls.
+- Guppi, Guppi-tema: namn på GOffice-temat och dess temaformat.
+- IBM-864, IBM-864-I, ISO-8859-6, ISO-8859-6-E: oförändrade teckenkodningsidentifierare.
+- NULL: C-konstant som uttryckligen förekommer i GOffice-källan.

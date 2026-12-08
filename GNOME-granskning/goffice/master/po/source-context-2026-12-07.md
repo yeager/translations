@@ -72,3 +72,11 @@ I axelinställningarna beskriver Metrics alternativen Default, Absolute, Relativ
 - The series-label position list contains relative positions such as centered, outside, inside and near origin. Label offsets are added to that position. The label-format editor distinguishes available fields from fields already used in its format.
 - `Values as percent` names the percentage field offered by the label-format editor. `%.1f%%` is a format token and remains unchanged.
 - `Major grid` and `Minor grid` are separate chart-theme styles for primary and secondary grid lines; use distinct Swedish terms.
+
+### Batch 015 — 2026-12-08
+
+- In `gog-theme.c`, the built-in Guppi theme is named after Guppi and has a theme description modeled on MS Excel.
+- Trend-line properties control whether the trend line appears in the chart legend. The matching yes/no description is phrased as a Swedish question.
+- `Resize object` is a chart-view tool; translate it as changing the object’s size. `GogView` and `GogObject` remain exact API type names.
+- The text-comparison property controls whether search/comparison is case-sensitive. The arrow selector’s `NULL` is a C constant, not a user-facing word.
+- `Arabic`, `Baltic`, `Central European`, and the other labels classify character encodings in `go-charmap-sel.c`; the entries such as `IBM-864` and `ISO-8859-6` are encoding identifiers and must stay exact. `Other` is also reused as a category in font and locale menus.
