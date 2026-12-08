@@ -193,3 +193,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-support-interface-term-review.po` — rättade ”gränssnitt för stöd” till ”stödmaterialets gränsskikt”; detta avser stödmaterialets interface-lager i en extruderingsbegränsning, inte ett programgränssnitt. Harmoniserat med befintliga inställningar och termlista.
 
 - `sv-support-interface-distance-review.po` — harmoniserade verktygstipsets ”kontaktyta” med ”stödmaterialets gränsskikt”, samma term som används för support material interface i inställningar och G-kodvisaren.
+
+- `sv-support-cubic-infill-review.po` — ändrade utfyllnadsmönstret `Support Cubic` från ”Kubiskt stöd” till ”Stödkubisk”; mönstret ger stöd åt topplager och är inte stödmaterial. Termlistan uppdaterades.
