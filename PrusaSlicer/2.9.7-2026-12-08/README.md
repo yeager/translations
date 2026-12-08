@@ -159,3 +159,4 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-auto-color-change-suggestion-review.po` — rättade inställningens innebörd: den visar ett förslag i en avisering och tillämpar inte färgbytet automatiskt; verifierat mot Preferences.cpp och GUI_Preview.cpp.
 - `sv-free-camera-rotation-review.po` — preciserade att inställningen styr fri respektive begränsad kamerarotation, inte förflyttning eller panorering; verifierat mot Preferences.cpp, GLCanvas3D.cpp och Plater.cpp.
 - `sv-mousewheel-zoom-tooltip-review.po` — ändrade mushjulets zoomhjälptext från en uppmaning till en beskrivning av kryssrutans effekt; kontrollerat mot Preferences.cpp och GLCanvas3D.cpp.
+- `sv-camera-type-label-review.po` — gjorde alternativen i kortkommandotexten grammatiskt parallella: perspektivisk eller ortografisk kameratyp; verifierat mot KBShortcutsDialog.cpp och Preferences.cpp.
