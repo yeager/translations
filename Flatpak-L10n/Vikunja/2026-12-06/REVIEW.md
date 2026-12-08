@@ -37,9 +37,7 @@ All proposals remain unapproved. No existing translation was approved on the use
 
 ## Current coverage and remaining work
 
-At the last API check: 1,907 of 4,461 strings translated, 1,257 approved. This is 35% translation progress by words and 23% approval progress. The count rose by 184 uniquely translated strings in this round; other accepted proposals offer alternatives for strings that already had translations.
-
-There are still 2,738 strings with no Swedish translation and 466 translated but unapproved strings. Of the untranslated strings, 2,535 are in the mobile app file. This project is not complete. Vikunja's publishing guidance says a language is distributed with the frontend after at least 50% of strings are both translated and approved.
+Current API status after the sixth round: 2,481 of 4,461 unique strings have Swedish suggestions, 1,257 are approved, and 1,980 remain untranslated. All untranslated strings are in the mobile app file. A further 1,224 strings have suggestions but are not approved. Word totals from the API: 13,866/27,173 translated and 6,507 approved. This project is not complete.
 
 ## Review artifacts
 
@@ -50,3 +48,34 @@ There are still 2,738 strings with no Swedish translation and 466 translated but
 - `l10n-lint-reviewed-full.json`: full catalog lint report
 - `hunspell-sv-raw.txt` and `svlang-skrivregler.json`: Swedish language checks
 - `api-submission.json` and `api-corrections.json`: API submission and correction records
+
+
+## Second round: web frontend, 2026-12-07
+
+Downloaded a fresh complete XLIFF export for all four project files before editing. The export showed 171 frontend strings without Swedish text. Reviewed and translated all 171 locally, preserving every placeholder and plural alternative. `l10n-lint` reported 0 errors and 0 warnings on the proposal file; `svlang skrivregler` found no writing-rule errors. All three `svlang svengelska` matches were inside literal `{task}`/`{tasks}` placeholders. The Swedish Crowdin TM was searched: 34 exact source matches were found; 31 chosen texts match a TM candidate, while three context-specific choices were retained after review. Project terminology was checked against the Swedish FOSS term bank.
+
+Submitted 171 suggestions via the regular Crowdin API v2, including one single-string endpoint check. A new complete project export confirms all 171 texts match exactly. No translations were approved. The current API progress reports 2,078/4,461 unique strings with suggestions, 1,257 approved, and 2,383 untranslated, all in the mobile app file. Full-catalog lint now reports 0 errors and 666 warnings; most are the existing source-identical English mobile strings and earlier findings outside this round. See `frontend-review-notes-2026-12-07.md` for quality decisions and detailed artifact names.
+
+
+## Third round: mobile app batch 1, 2026-12-07
+
+Reviewed 103 previously untranslated mobile strings locally. Crowdin's first QA run flagged nine of my suggestions (10 issue records); the issues were limited to a source example domain, parentheses, spellcheck terms, and punctuation around Swedish API inflection. I removed only my own nine flagged suggestions by their translation IDs, rewrote the affected strings, validated the corrected texts with Crowdin's QA API before upload, and re-submitted. A fresh API check shows all 255 translated strings in the mobile component pass QA (0 failed); none of the 103 batch strings has a remaining issue. No approval was added.
+
+`l10n-lint` reports 0 errors and 0 warnings on all 103 proposals. `svlang skrivregler` and `svlang svengelska` report no findings. A fresh full export confirms all 103 texts exactly; there are now 2,280 untranslated strings, all in the mobile file. The unchanged product name and sample host in two strings were intentionally not sent as translations. Full-catalog lint: 4,461 entries, 0 errors, 638 warnings, mainly existing source-identical mobile strings and items outside this batch. Detailed decisions are in `mobile-batch1-review-notes-2026-12-07.md`.
+
+
+## Rounds 4–6: mobile app batches 2–4, 2026-12-07
+
+Reviewed and submitted three more batches of 100 strings each. The batches cover project moves, task dates and recurrence, reminders, account and session states, saved filters, favorites, themes, background sync, deletion and server-sync errors. Each batch passed `l10n-lint` with 0 errors and 0 warnings, `svlang skrivregler` with no findings, and Crowdin QA prevalidation with no issues. After each upload, a fresh full project export verified 100/100 exact strings; current QA issue list shows no issues for these 300 proposals. No approval was added. The mobile app now has 555 translated strings, all 555 with passed Crowdin QA; 1,980 remain untranslated. Full-catalog lint: 4,461 entries, 0 errors, 563 warnings. See `mobile-batch2-4-review-notes-2026-12-07.md`.
+
+## Round 7: mobile app batch 5, 2026-12-07
+
+Reviewed the next 100 mobile strings locally against a new full Crowdin export. The batch covers synchronization failures, offline task creation and editing, deletion confirmation, task dates, project selection, quick-add parsing, labels, assignees and reminders. Current source text was unchanged. One entry containing only `{date} · {relative}` was left as a formatting string; the other 99 proposals were sent through the regular Crowdin API as suggestions. The Swedish color name `Orange` is identical to English and was still submitted as a valid translation. No suggestions were approved.
+
+The full export after upload confirms all 99 submitted texts exactly. The API progress increased from 555 to 654 translated mobile phrases (2,580/4,461 project-wide); 1,881 phrases remain untranslated, all in the mobile component. Crowdin's current QA issue list contains no records for this batch. The full catalog lint reports 0 errors and 547 warnings; the batch itself has 0 errors and 0 warnings. `svlang skrivregler` and `svlang svengelska` report no findings. Hunspell candidates were reviewed as variable names, ICU categories, technical labels or words retained in product terminology. See `mobile-batch5-live-verification-2026-12-07.json`, `api-mobile-submission-batch5-2026-12-07.json` and the corresponding QA/lint files.
+
+
+## Round 8: mobile app batch 6, 2026-12-08
+
+Reviewed 120 previously untranslated strings covering account settings, security, date/time/language preferences, notifications, sessions and privacy. Before submission, all 120 IDs were confirmed untranslated through the regular Crowdin API v2. Submitted all 120 as suggestions and read back each exact translation from Crowdin (120/120). No suggestions were approved. Crowdin QA prevalidation returned one spelling signal for the product name `Todoist`, which was retained as a proper name; all other 119 suggestions passed QA. `l10n-lint` on 118 unique source strings reports 0 errors and 0 warnings; the two duplicate source pairs are distinct Crowdin IDs. `svlang skrivregler` and `svlang svengelska` report no findings. GNU gettext compiled the PO review extract successfully. Hunspell flags were reviewed as placeholders, date-format tokens, proper names or technical terms. The batch was checked against the reviewed Swedish TM (12 exact-source hits; context-specific forms reviewed) and the Swedish FOSS term bank. See `mobile-batch6-live-verification-2026-12-08.json`, `crowdin-qa-mobile-batch6-2026-12-08.json`, `mobile-batch6-reviewed-2026-12-08.tmx`, and the QA/lint/TM/terminology artifacts.
+
