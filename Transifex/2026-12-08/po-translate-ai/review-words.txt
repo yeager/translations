@@ -1,0 +1,189 @@
+   Läste in på {elapsed:.3f} s
+   Totalt antal översättningsposter i filen: {count}
+       Strängar: {count}, tecken: {chars}
+       API-svar: {elapsed:.2f}s ({speed:.0f} tecken/s)
+   Filen bearbetades på {elapsed:.2f} s (API-tid: {api:.2f} s)
+   Tecken: {source} källtext → {target} måltext
+positionsargument
+flaggor
+po-translate – massöversätt .po- och .ts-filer
+
+Exempel:
+  # Översätt med den kostnadsfria Lingva-tjänsten
+  po-translate --source en --target sv ./translations/
+
+  # Översätt med OpenAI
+  po-translate --service openai --api-key sk-exempelnyckel --source en --target de ./po/
+
+  # Provkör utan att spara
+  po-translate --dry-run --source en --target fr messages.po
+
+  # Översätt en enskild fil
+  po-translate --source en --target ja ./resources/strings.po
+
+Tjänster (kostnadsfria):
+  lingva        Gränssnitt till Google Översätt (standard)
+  mymemory      1 000 ord per dag kostnadsfritt
+  libretranslate  Egen drift eller offentliga instanser
+
+Tjänster (kräver API-nyckel):
+  deepl         DeepL Pro (bäst för europeiska språk)
+  deepl-free    DeepL Free API
+  google        Google Cloud Translation
+  openai        GPT-modeller (kontextmedvetna)
+  anthropic     Claude-modeller (kontextmedvetna)
+        
+Filer eller kataloger att översätta
+Källspråkskod (t.ex. en)
+Målspråkskod (t.ex. sv, de, fr). Standardvärdet hämtas från systemvariabeln LANG.
+Översättningstjänst (standard: lingva)
+API-nyckel för betaltjänster
+Anpassad URL för LibreTranslate
+Modell för AI-tjänster (t.ex. gpt-4o-mini, claude-3-haiku-20240307)
+Antal poster per API-anrop (standardvärde: 10)
+CSV-ordlista (källa, mål per rad) för anpassade termer
+Spara inte ändringarna
+Sök inte i underkataloger
+JSON-utdata
+Dölj mindre viktig utdata (visa endast fel)
+Visa detaljerat förlopp
+Visa detta hjälpmeddelande och avsluta
+Visa versionsnummer och avsluta
+Visa programinformation och avsluta
+🔧 po-translate {version} startar…
+   Källspråk: {lang}
+   Tjänst: {service}
+   Batchstorlek: {size}
+   Provkörning: {dry}
+❌ Fel: --target måste anges (kunde inte avgöras utifrån miljövariabeln LANG)
+ℹ️ Använder målspråket från LANG: {lang}
+❌ Fel: {error}
+   Målspråk: {lang}
+📂 Söker efter filer…
+❌ Inga .po-, .ts- eller .xliff-filer hittades
+   Hittade {count} filer att bearbeta
+   Läste in ordlista: {count} termer
+🌐 po-translate - {source} → {target}
+📦 Tjänst: {service}
+📂 Filer: {count}
+📄 [{current}/{total}] Bearbetar: {file}
+  ❌ {error}
+   Fel vid bearbetning av fil
+   Översatte {count} av {total} poster
+  ❌ Fel: {error}
+   Undantag: {type}
+📊 Sammanfattning:
+   Bearbetade filer: {count}
+   Översatta strängar: {count}
+   Totalt antal översättningsposter: {count}
+   Använd översättningstjänst: {service}
+   Total API-tid: {time:.2f} s
+   Total körtid: {time:.2f} s
+   Genomsnittlig hastighet: {speed:.0f} tecken/s
+✅ Klart! {count} strängar har översatts
+   (provkörning – inga filer ändrades)
+PO-TRANSLATE
+Februari 2026
+po-translate 1.5.4
+Användarkommandon
+NAMN
+po-translate – maskinöversätt PO-filer med flera översättningstjänster
+SYNOPSIS
+B<po-translate> B<-s> I<SOURCE> [B<-t> I<TARGET>] [I<OPTIONS>] I<PATHS>...
+BESKRIVNING
+B<po-translate> översätter oöversatta poster i PO-filer (gettext) med maskinöversättningstjänster. Det stöder flera översättningstjänster, bland annat kostnadsfria (Lingva, MyMemory), tjänster för egen drift (LibreTranslate) och kommersiella API:er (DeepL, Google, OpenAI, Anthropic).
+Endast tomma (oöversatta) msgstr-poster översätts. Befintliga översättningar skrivs aldrig över. Översatta poster markeras automatiskt som preliminära för manuell granskning.
+Avslutningskoder: 0 = lyckades, 1 = översättningsfel, 2 = användningsfel.
+POSITIONSARGUMENT
+I<SÖKVÄGAR>
+PO-filer eller kataloger som innehåller PO-filer. Kataloger söks rekursivt om inte B<--no-recursive> är inställt.
+NÖDVÄNDIGA FLAGGOR
+B<-s>, B<--source> I<SPRÅK>
+Källspråkskod (t.ex. B<en>, B<de>, B<fr>). Detta är språket i de ursprungliga msgid-strängarna. Obligatoriskt.
+FLAGGOR
+B<-t>, B<--target> I<SPRÅK>
+Målspråkskod (t.ex. B<sv>, B<de>, B<fr>). Om den utelämnas används systemets språkvariant (miljövariabeln LANG).
+B<--service> I<TJÄNST>
+Översättningstjänst. Alternativ:
+B<lingva> (standard)
+Kostnadsfri tjänst utan krav på API-nyckel. Använder offentliga instanser av Lingva Translate. Passar de flesta europeiska språk.
+B<mymemory>
+Kostnadsfri nivå (1 000 ord per dag). Använder MyMemorys API för översättningsminne.
+B<libretranslate>
+Egendriven eller offentlig LibreTranslate-instans. Använd B<--url> för att ange serverns URL.
+B<deepl>
+DeepL Pro API. Kräver B<--api-key>. Ger högkvalitativa översättningar till språk som stöds.
+B<deepl-free>
+DeepL Free API. Kräver B<--api-key>. Begränsat till 500 000 tecken per månad.
+B<google>
+Google Cloud Translation API. Kräver B<--api-key>.
+B<openai>
+OpenAI GPT-modeller. Kräver B<--api-key>. Använd B<--model> för att välja modell (standard: gpt-4o-mini).
+B<anthropic>
+Anthropic Claude-modeller. Kräver B<--api-key>. Använd B<--model> för att välja modell (standard: claude-3-haiku-20240307).
+B<--api-key> I<NYCKEL>
+API-nyckel för betaltjänster (DeepL, Google, OpenAI, Anthropic). Kan också ställas in via miljövariabler: DEEPL_API_KEY, GOOGLE_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY.
+B<--url> I<URL>
+Anpassad server-URL för LibreTranslate. Exempel: B<http://localhost:5000>
+B<--model> I<MODELL>
+Modellnamn för AI-tjänster. Exempel: B<gpt-4o-mini>, B<claude-3-haiku-20240307>.
+B<--batch-size> I<N>
+Antal poster per API-anrop. Högre värden ger snabbare översättning men kan överskrida API:ets anropsgränser. Standardvärde: 10.
+B<--glossary> I<FIL>
+CSV-ordlista för anpassad terminologi. Format: ett I<källa,mål>-par per rad. Ordlistans termer åsidosätter maskinöversättningar.
+B<--dry-run>
+Visa vad som skulle översättas utan att spara ändringarna. Användbart för att förhandsgranska översättningarna innan du sparar dem.
+B<--no-recursive>
+Sök inte efter PO-filer i underkataloger.
+B<-j>, B<--json>
+Skriv ut resultaten som JSON för användning i skript.
+B<-q>, B<--quiet>
+Dölj mindre viktig utdata. Visa endast fel.
+B<-V>, B<--verbose>
+Visa detaljerat förlopp inklusive varje post som översätts.
+B<--about>
+Visa programinformation (namn, version, upphovsperson, licens) och avsluta.
+B<-h>, B<--help>
+Visa hjälpmeddelande och avsluta.
+B<-v>, B<--version>
+Visa versionsnummer och avsluta.
+AVSLUTNINGSSTATUS
+B<0>
+Alla poster har översatts utan problem.
+B<1>
+Vissa poster kunde inte översättas, men en del av översättningen lyckades.
+B<2>
+Användningsfel (ogiltiga argument eller obligatoriska flaggor saknas).
+EXEMPEL
+Översätt alla PO-filer med hjälp av den kostnadsfria tjänsten Lingva:
+po-translate -s en -t sv po/
+
+Använd DeepL med en API-nyckel:
+po-translate -s en -t de --service deepl --api-key DIN_NYCKEL po/
+
+Översätt med en anpassad ordlista:
+po-translate -s en -t sv --glossary terms.csv myapp.po
+
+Provkörning med JSON-utdata:
+po-translate -s en -t sv --dry-run --json po/sv.po
+
+Använd OpenAI GPT-4 för högkvalitativa översättningar:
+po-translate -s en -t sv --service openai --model gpt-4o --api-key $OPENAI_API_KEY po/
+
+MILJÖ
+B<DEEPL_API_KEY>
+API-nyckel för DeepL-tjänsten.
+B<OPENAI_API_KEY>
+API-nyckel för OpenAI.
+B<ANTHROPIC_API_KEY>
+API-nyckel för Anthropic Claude.
+B<GOOGLE_API_KEY>
+API-nyckel för Google Cloud Translation.
+SE ÄVEN
+B<l10n-lint>(1), B<tp-lint>(1), B<po-diff>(1), B<msgmerge>(1)
+UPPHOVSPERSON
+Daniel Nylander E<lt>daniel@danielnylander.seE<gt>
+FEL
+Rapportera fel på: https://github.com/yeager/po-translate/issues
+UPPHOVSRÄTT
+Copyright \(co 2026 Daniel Nylander. Licens: GPL-3.0-or-later.
