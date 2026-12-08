@@ -187,3 +187,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-mesh-repair-plural-review.po` — radgranskade singular- och pluralformer för automatiskt reparerade nätfel, fasetter och kanter mot räknelogiken i `GUI_ObjectList.cpp`; inga översättningsändringar behövdes i den här delgranskningen.
 
 - `sv-cut-connector-types-review.po` — skiljde `Dowel` (styrpinne, separat genererad pinne) från `Plug` (plugg, integrerad förbindare) och ändrade verktygs-/CLI-etiketten `Cut` från ”Klipp ut” till ”Skär”. Verifierat mot `GLGizmoCut.cpp` och `CutUtils.cpp`; ordlistan uppdaterades.
+
+- `sv-cut-gizmo-labels-review.po` — samordnade skärverktygets position, plan, resultat och åtgärdsval: ”Snittplanets position”, ”Delningsresultat”, ”Dela upp i” och ”Utför delning”; benämningar kontrollerade mot kodens val mellan objekt och delar. Termlistan kompletterades.
