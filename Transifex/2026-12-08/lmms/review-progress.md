@@ -19,3 +19,7 @@ The other LMMS rows have not yet received a full line-by-line linguistic review.
 - Added `insticksmodul` with noun inflection to the local `hunspell-sv` dictionary and added its forms to `test-words.txt`, because the dictionary previously rejected the accepted term. Hunspell now accepts `insticksmodul`, `insticksmodulen`, `insticksmoduler` and `insticksmodulerna`.
 - Ran `sv-lang` on the edited translation set. It reports a naturalness score of 10/10; the automated writing-rule output includes spacing warnings from HTML/code-formatted strings and needs contextual review during the full row pass.
 - No LMMS-specific TMX exists in the checked local TM snapshot; no unrelated TM was changed.
+
+## Active website resource corrections
+
+Five clear language improvements were applied to `lmms.io` and read back exactly from Transifex: making the AppImage executable, clarifying the 32-/64-bit Windows download choice, using “skriva på e-postlistan”, and standardizing “betaversioner”. The website resource still has 200 rows without a full review.
