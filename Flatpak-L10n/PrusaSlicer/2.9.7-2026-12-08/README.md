@@ -309,3 +309,4 @@ Den granskade wxWidgets-PO:n sammanfogades även med projektets svenska huvud-PO
 
 Vid fortsatt helkatalogsgranskning skrevs hintet om skalens tjocklek om från den svårtolkade sammansättningen ”topp-/botten-skaltjocklek” till ”Tjockleken på topp- och bottenskalet kan inte visas eftersom lagerhöjden är ogiltig.” Källan är `PresetHints.cpp:274`; huvud-PO:n och dess befintliga review-PO är synkroniserade.
 PrusaSlicers `shell`-termer för de solida topp- och bottenlagren standardiserades till **skal**, **toppskal** och **bottenskal** i huvudkatalogen och PrintConfig-reviewkopian. Detta skiljer dem från väggar/perimetrar och från CAD-verktyget för urholkning; ordlistan dokumenterar kontexten.
+Helkatalogskontrollen hittade också interpunktionsskillnaden i hintet ovan; den nya formuleringen behåller nu källans kolon.
