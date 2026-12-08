@@ -151,3 +151,4 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-discard-choice-consistency-review.po` — standardiserade fyra val för att kasta bort ändringar till ”förkasta”, i linje med övriga ändringsdialoger.
 
 - `sv-printable-shortcut-review.po` — förenklade etiketten för kortkommandot P till ”Växla utskrivbarheten för markerade objekt”; bekräftade mot `KBShortcutsDialog.cpp` och `GUI_ObjectList.cpp` att genvägen ändrar utskrivbarheten för markerade objekt eller instanser.
+- `sv-preferences-toolbar-sidebar-review.po` — radgranskade inställningarna för sidopanelens växlingsknapp och anpassad verktygsikonstorlek mot `Preferences.cpp`; förtydligade knappens båda lägen och rättade svensk meningsform i hjälptexten.
