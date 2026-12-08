@@ -143,3 +143,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-build-volume-height-warnings-review.po` — samordnade tre höjdvarningar till ”byggvolymens maximala höjd” och skilde begreppet från utskriftsvolym; verifierat mot `Print.cpp`.
 
 - `sv-upload-storage-error-consistency-review.po` — samordnade samma lagringsfel vid OctoPrint- och Prusa Connect-uppladdning; bevarade blanksteget som behövs före efterföljande feltext.
+
+- `sv-filament-retraction-terminology-review.po` — standardiserade Retract/Unretract och deretraction-termer till ”retraktion/återinmatning” efter kontroll av G-kodvisarens rörelsetyper och filamentinställningarnas funktion.
