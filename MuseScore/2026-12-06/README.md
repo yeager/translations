@@ -551,3 +551,5 @@ De två identiska *Hammer-on/pull-off*-etiketterna i åtgärds- och inspektörsv
 De två *Dip*-etiketterna och de två *Scoop*-etiketterna för svajarmseffekter fick beskrivande svenska namn enligt källkommentarerna: **Sänkning och återgång med svajarm** respektive **Glidning uppåt med svajarm**. *Pre-bend* behölls eftersom svenska gitarrkällor saknar en etablerad svensk motsvarighet. Uppdaterade även ordlista, diff och TMX. Se `tremolo-bar-gestures-localization-review-20261208.json`.
 
 Vid språkkontrollen ersattes den sällsynta formen *uppglidning* med **glidning uppåt**, som används i den svenska MuseScore-handboken och godkänns av svlang och Hunspell-sv.
+
+Vid varningsgranskningen rättades två saknade betydelsedelar: “better” i hjälpen om typsnittets stil och “system” i inspektörens text om att hålla takter ihop. Katalogen lintades om: 0 fel och 32 varningar. Se `lint-warning-content-fixes-20261208.json`.
