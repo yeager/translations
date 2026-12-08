@@ -154,3 +154,4 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-preferences-toolbar-sidebar-review.po` — radgranskade inställningarna för sidopanelens växlingsknapp och anpassad verktygsikonstorlek mot `Preferences.cpp`; förtydligade knappens båda lägen och rättade svensk meningsform i hjälptexten.
 - `sv-preferences-general-labels-review.po` — rättade rubriken ”General” till ”Allmänt” som fristående namn på en inställningsflik och kompletterade bestämd form i ”Kom ihåg utdatamappen”; kontrollerat mot `Preferences.cpp` och `Tab.cpp`.
 - `sv-support-warning-terminology-review.po` — rättade engelskpåverkade ”extrusioner utan stöd” till ”extruderingar utan stöd” i hjälpen för stödvarningen; verifierat mot `Preferences.cpp` och katalogens etablerade terminologi.
+- `sv-login-topbar-label-review.po` — ersatte det vaga ”programmets överkant” med ”programmets övre verktygsfält” för inloggningsknappen efter kontroll av placeringen i `TopBar.cpp`.
