@@ -139,3 +139,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-support-enforcer-terminology-review.po` — standardiserade en varning till ”stödtvingare”, i linje med modifierarens övriga UI-etiketter, och lade till termen i ordlistan.
 
 - `sv-plural-custom-seam-terminology-review.po` — standardiserade båda pluralformerna i meddelandet om objekt med anpassad skarv efter att helkatalogens ordlistekontroll hittade kvarvarande ”söm”.
+
+- `sv-build-volume-height-warnings-review.po` — samordnade tre höjdvarningar till ”byggvolymens maximala höjd” och skilde begreppet från utskriftsvolym; verifierat mot `Print.cpp`.
