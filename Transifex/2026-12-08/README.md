@@ -15,6 +15,7 @@ Dessa rader var redan markerade som granskade i Transifex och hade svenska över
 
 - **Dwarf Fortress installer:** 39/39 aktuella API-rader matchar exakt poster i den tidigare granskade TMX-katalogen. Se `dfint-installer/review-summary.md`.
 - **DFint package-build:** 32/32 aktuella API-rader matchar exakt tidigare granskade poster. API-flaggning som granskad nekades med HTTP 403. Se `dfint-package-build/review-summary.md`.
+- **Deepin Boot Maker:** 93/93 live-API-rader matchar tidigare reviewed-and-read-back-TMX exakt. Granskningen återanvändes utan dubbelarbete. Se deepin-boot-maker/review-summary.md.
 - **Deepin Device Formatter:** 23/23 tidigare granskade rader matchade API:t; fyra kontextfel rättades och återlästes. Transifex-granskningsflaggan nekades med HTTP 403. TMX korrigerades i yeager/swedish-tm på main. Se deepin-device-formatter/review-summary.md.
 - **Deepin Voice Recorder:** 12/12 rader granskade lokalt; den tomma appbeskrivningen kompletterades och tre etiketter förbättrades. Transifex-projektet är arkiverat och API:t svarade 409 project_archived, så PO/TMX finns lokalt men är inte uppladdad. Se deepin-voice-recorder/review-summary.md.
 - **Deepin Feedback (deepin-feedback-1):** 13/13 saknade rader översattes och granskades lokalt. API:t bekräftar att projektet är arkiverat, så ingen fjärrskrivning är möjlig. PO/TMX finns i lokal backup och TM-posterna är märkta opublicerade. Se deepin-feedback-1/review-summary.md.
