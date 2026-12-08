@@ -9191,7 +9191,7 @@ som följs av streck</translation>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2602" />
             <source>Scoop</source>
             <extracomment>Scoop, i.e. a quick movement of the tremolo bar at the start of the note</extracomment>
-            <translation>Uppglidning med svajarm</translation>
+            <translation>Glidning uppåt med svajarm</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2608" />
@@ -14543,7 +14543,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2925" />
             <source>Scoop</source>
-            <translation>Uppglidning med svajarm</translation>
+            <translation>Glidning uppåt med svajarm</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2927" />
