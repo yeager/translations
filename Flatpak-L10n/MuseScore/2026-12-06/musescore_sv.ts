@@ -33352,7 +33352,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="189" />
             <source>Dingbats</source>
-            <translation>Dingbats</translation>
+            <translation>Dingbat-tecken</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="190" />

@@ -565,8 +565,10 @@ En genomgång av sex egenskapsnamn i notgraveringen rättade stavfelet **nummert
 
 ## Arkivuppdatering 2026-12-08
 
-Arkivkatalogerna uppdaterades mot de senaste svenska `sv`-katalogerna. PO-granskningen `musescore-recent-review-2026-12-08.po` innehåller 40 poster: 34 uppdaterade mål i huvudkatalogen och sex svenska violinfamiljs-/kontrabasförkortningar som stämts av mot termgranskningen. Termlistan och den aktuella översättningsminnesfilen uppdaterades.
+Arkivkatalogerna uppdaterades mot de svenska `sv`-katalogerna. PO-granskningen `musescore-recent-review-2026-12-08.po` innehåller 41 poster: 35 ändrade mål i huvudkatalogen och sex instrumentförkortningar som stämts av mot termgranskningen. Termlistan innehåller nu 365 termer.
 
-De två snapshotdiffarna räknades om från källtext, Qt-kontext och kommentar. De omfattar 1 964 ändrade meddelanden och 2 030 ändrade målformer. TMX-filen byggdes om med 2 042 unika ID:n, fullständig `en`→`sv`-parning och katalog-/kontextmetadata; tidigare dubblett-ID:n och kontextlösa poster finns inte kvar. Inga `sv_SE`-kataloger ändrades.
+Unicodeblocket `Dingbats` i specialteckenpaletten fick den svenska etiketten **Dingbat-tecken**, belagd i svensk CLDR 48. Den finns i ordlistan, PO-granskningen och TMX-minnet.
 
-Kontroll: l10n-lint 0 fel (32 varningar i huvudkatalogen och 241 i instrumentkatalogen); Qt kompilerade 7 425 respektive 3 171 färdiga översättningar; PO-granskningsfilen passerar `msgfmt --check`. Svlang flaggar tre kvarvarande egennamn/produktnamn i huvudkatalogen och inga anglicismer i instrumentkatalogen. Granskningsunderlaget finns i `musescore-review-refresh-2026-12-08.json`.
+De aktuella snapshotdiffarna innehåller 1 965 ändrade meddelanden och 2 031 ändrade målformer. TMX-filen har 2 043 unika enheter; 12 oförändrade pluralmotparter behölls för kompletta pluralpar. Exakt-matchningskön omfattar 1 371 kandidater (697 huvudkatalog, 674 instrumentkatalog); de är granskningskandidater, inte automatiskt fel.
+
+Kontroll: l10n-lint 0 fel (32 varningar i huvudkatalogen, 241 i instrumentkatalogen); Qt kompilerade 7 425 respektive 3 171 färdiga översättningar; PO-granskningsfilen passerar `msgfmt --check` och dess 41 poster matchar katalogerna. Svlang hittar tre egennamn/produktnamn i huvudkatalogen och inga anglicismer i instrumentkatalogen. Inga `sv_SE`- eller obsolete-strängar ändrades. Se `musescore-review-refresh-2026-12-08.json`.
