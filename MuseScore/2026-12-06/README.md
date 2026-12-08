@@ -26,6 +26,8 @@ En separat terminologikontroll granskade det engelska-identiska instrumentnamnet
 
 En samma kontroll granskades sex poster för *Oboe d’amore* och *Oboe da caccia*. MIMO anger båda som svenska föredragna instrumentnamn; *Jagdoboe* är den tyska termen, inte den svenska. Namnen och deras kortformer behålls, dokumenteras i ordlistan och tas bort ur granskningskön. Se `oboe-family-canonical-names-review-20261208.json`.
 
+Ordlistans struktur kontrollerades också: dubblettposterna för *key signature* och *harmonics* slogs ihop utan att tappa kontextreglerna. Den innehåller nu 341 unika termer, utan dubblettnycklar; kontrollen finns i `terminology-glossary-dedup-review-20261208.json`.
+
 ## Validering
 
 - `musescore_sv.ts`: 7,425 meddelanden, 0 tomma/unfinished; l10n-lint: 0 fel, 32 varningar. svlang: 0 anglicismträffar; dess 10 skrivregelträffar gäller avsiktliga dynamiksymboler som `ppp` och `fff`. Qt `lrelease` kompilerades om i den senaste uppföljningen: 7 425 färdiga översättningar.
@@ -36,7 +38,7 @@ Se `review-report.json`, `musescore-terminology-audit.json`, `*-lint-latest*.jso
 
 ## Kvarvarande granskningsarbete
 
-`english-identical-current-review.json` listar strängar där måltexten fortfarande är identisk med engelska. Listan innehåller 1372 kandidater och har räknats om från de aktuella katalogerna genom exakt jämförelse mellan källa och minst en färdig svensk målform. Många är musiktermer, egennamn eller tonbeteckningar; listan är en granskningskö och inte en felräkning.
+`english-identical-current-review.json` listar strängar där måltexten fortfarande är identisk med engelska. Listan innehåller 1382 kandidater och har räknats om från de aktuella katalogerna genom exakt jämförelse mellan källa och minst en färdig svensk målform. Många är musiktermer, egennamn eller tonbeteckningar; listan är en granskningskö och inte en felräkning.
 
 En semantisk genomgång av instrumentbeskrivningarna rättade *simple-system* för den irländska flöjten till **enkelt klaffsystem**, så texten beskriver instrumentets mekanik i stället för att kalla flöjten enkel. De fem dizi-varianterna med **traversflöjt** har samordnats med den sjätte till **tvärflöjt**. G-dizi-texten anger redan den vanligaste varianten. Begreppet *simple system* avser flöjtsystemets hål och klaffar, enligt [Dayton C. Miller Flute Collection vid Library of Congress](https://findingaids.loc.gov/exist_collections/ead3pdf/music/2004/mu004001.pdf#page=14) och svensk benämning av dizi som tvärflöjt finns hos [FokusKina](https://fokuskina.se/artiklar-i-urval-traditioner-scenkonst-litteratur-konst/traditionella-kinesiska-musikinstrument). Instrumentkatalogen kompilerades med Qt: 3171 färdiga översättningar, 0 unfinished. l10n-lint gav 0 fel och 236 varningar; svlang gav 0 anglicismer och 0 skrivregelfel. Se `instrument-description-semantics-pass-3-qa.json`.
 
