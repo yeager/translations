@@ -278,3 +278,5 @@ Tre aktiva texter om `printable state` skrevs om till verbfraser: ikontipsen sä
 Även motsvarande hjälptips om samma funktion använder nu “Växla om objektet ska skrivas ut”.
 
 Vid granskning av `ramming` preciserades volymetiketterna: volymen som ska extruderas före verktygsbytet och den totala volym som redan extruderats benämns nu filamentvolym/extruderad filamentvolym. Processnamnet filamentpressning behölls där källan avser själva ramming-funktionen.
+
+SLA-materialets inställningssida fick den konsekventa benämningen **SLA-materialprofil** i stället för “Materialutskriftsprofil”, i linje med innehållet och termlistan.
