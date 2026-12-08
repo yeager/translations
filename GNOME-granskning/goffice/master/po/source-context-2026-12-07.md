@@ -54,3 +54,13 @@ I axelinställningarna beskriver Metrics alternativen Default, Absolute, Relativ
 - The source wraps `TRUE` and `FALSE` in `_()` in both object XML and locale code; their Swedish `SANT`/`FALSKT` values are intentional.
 - Chart axis labels are declared in `gog-plot.c`. `Color axis:` had accidentally reused the circular-axis translation; pseudo-3D capitalization follows the technical term.
 - `Vary style by element` refers to applying a different style per data element in chart series.
+
+### Batch 013 — 2026-12-08
+
+- In `gog-plot.c`, a plot group is a diagram group; “Guru” is the GOffice diagram-creation wizard, so user-facing hints refer to the diagram guide. The interpolation properties describe the default line interpolation for series.
+- `Move plot area` and `Resize plot area` are interactive chart tools that move or resize the chart’s plot area.
+- `Plot Engine` and `Plot Type` are plugin service descriptions in `gog-plot-engine.c`; use diagram terminology consistently. Regression curve engines and types are separate services.
+- Regression drawing bounds select how a trend line is limited. The values `none`, `absolute` and `relative` are technical enum values and remain unchanged.
+- `GogGraph` and `GogView` are API type names; keep them intact in their Swedish descriptions.
+- `GogSeriesFillType` documents the choices: fill from an axis origin, plot origin, edge, the next series, or close and fill the series curve itself. Axis min/max choices refer to the plotted axis bounds.
+- The series-element `Index` is the index of the associated data element. `_Show in Legend` is the trend-line checkbox; the accelerator remains present.

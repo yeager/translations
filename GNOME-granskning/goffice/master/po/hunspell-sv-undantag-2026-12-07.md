@@ -57,3 +57,8 @@ Hunspell-SV kördes på granskad svensk löptext. De markerade tokens ovan är t
 ## Batch 012 — 2026-12-08
 
 - Pseudo-3D-axel, pseudo-3D-axeln: korrekt svensk teknisk sammansättning för GOffice-axeltypen; Hunspell saknar formerna.
+
+## Batch 013 — 2026-12-08
+
+- GogGraph-objekt, GogView-objekt: namn på GOffice-typer med svensk efterled; typenamnen bevaras oförändrade.
+- none: oförändrat enumvärde för hur regressionslinjen avgränsas.
