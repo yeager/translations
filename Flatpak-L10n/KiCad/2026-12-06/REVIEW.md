@@ -76,3 +76,11 @@ Radgranskade ytterligare felaktiga och otydliga svenska formuleringar i de kompl
 Alla tre filer har samma aktiva antal som före granskningen och 0 fuzzy eller tomma aktiva poster. `msgfmt --check-header --check-domain --statistics` passerar för alla tre. `l10n-lint` rapporterar 0 fel; varningarna är 124 för master, 43 för v9 och 101 för v10. Svenska skrivregler och anglicismkontroller kördes på master; kvarvarande fynd gäller andra befintliga katalogposter. Hunspell-flaggor i ändringarna gäller produktnamn, KiCad-sammansättningar, R-serievariabler och SI-enhetssymboler.
 
 `msgfmt --check-format` passerar master. För v9 och v10 finns två respektive ett tidigare fel i samma långa procenthjälptext; samma fel uppstår med de oförändrade föregående uppföljningsfilerna och ligger utanför dessa 21 ändringar. De behölls för separat kontroll mot källans formatmarkering. En färsk API-läsning av Hosted Weblate svarade HTTP 429; ingen filuppladdning gjordes. Fullständiga PO-filer, ändringslista och kontrollresultat finns i `master-source.sv-quality-reviewed-2026-12-08.po`, `v9.sv-quality-reviewed-2026-12-08.po`, `v10.sv-quality-reviewed-2026-12-08.po` och `quality-review-followup-2026-12-08.json`.
+
+## Weblate-uppladdning och återläsning (2026-12-08)
+
+De fullständiga granskade filerna skickades till Weblate via API. Importjobben slutfördes utan varningar: master-source accepterade 105 strängar, v9 accepterade 8 och v10 accepterade 9. Konfliktläget `replace-approved` avvisades eftersom översättningsgranskning är avstängd; `replace-translated` användes därefter.
+
+En ny PO-export från Weblate verifierades mot de lokala katalogerna. v9 och v10 matchar på alla aktiva målsträngar. Master-source har fortfarande nio aktiva målsträngar som inte matchar granskningsfilen. PATCH-anrop för de berörda enheterna gav tillfälligt de förväntade värdena men de syntes inte i den efterföljande PO-exporten. Hel filersättning är inte tillgänglig med kontots behörighet, och ett försök att köra Weblates repository-commit gav 403 (permission denied). Därför är master-source ännu inte fullständigt inskickad/verifierad.
+
+Se `weblate-upload-readback-2026-12-08.json` och `live-merge-quality-review-2026-12-08.json` för jobbutfall, revisions-id:n och återläsningsresultat.
