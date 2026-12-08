@@ -201,3 +201,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-catalog-audit-review.po` — kompletterande kataloggranskning: verifierade att aktiva singular- och pluralposter är översatta, kontrollerade linterträffar för platshållare/procenttecken och bekräftade menytermerna ”Arkiv” och ”Redigera” samt svenska facktermer med engelsk identisk stavning. Ingen ytterligare ändring av huvudkatalogen behövdes i den här delgranskningen.
 
 - `sv-remaining-time-setting-review.po` — ändrade ”Stöder återstående tid” till ”Skriv återstående tid i G-koden”. Kryssrutan aktiverar export av M73-data, vilket verifierades mot `PrintConfig.cpp` och `GCodeProcessor.cpp`.
+
+- `sv-support-enforcer-only-review.po` — preciserade etiketten till ”Skapa stöd endast i framtvingade områden”; verifierat mot nyckeln `support_enforcers_only` och dess källhjälp i `PrintConfig.cpp`.
