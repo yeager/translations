@@ -175,3 +175,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-multimaterial-painting-terminology-review.po` — ersatte den missvisande termen ”flerfärgsmålning” med ”målning av flera material” i verktygsnamn, historik och felmeddelanden; behöll åtgärdsnamnet ”Måla flera material”. Verifierat mot PrusaSlicers MMU-segmenteringsverktyg, som tilldelar målade ytor till extrudrar/material och även visar färgverktyg. Termlistan uppdaterades.
 
 - `sv-template-filament-and-storage-warning-review.po` — rättade en felaktig notis om mallförinställningar för filament (anteckningshjälpen hade kopierats in av misstag), verifierade pluralformerna mot Plater.cpp och samordnade lagringsfeltexten för OctoPrint och Prusa Connect.
+
+- `sv-emboss-data-preservation-review.po` — tog bort ”ruggig yta” från varningen efter ändrad präglad text, eftersom källkoden endast nämner anpassade stöd, skarvar och målning av flera material; kontrollerat mot `GLGizmoEmboss.cpp`.
