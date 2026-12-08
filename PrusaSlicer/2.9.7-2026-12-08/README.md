@@ -156,3 +156,4 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-support-warning-terminology-review.po` — rättade engelskpåverkade ”extrusioner utan stöd” till ”extruderingar utan stöd” i hjälpen för stödvarningen; verifierat mot `Preferences.cpp` och katalogens etablerade terminologi.
 - `sv-login-topbar-label-review.po` — ersatte det vaga ”programmets överkant” med ”programmets övre verktygsfält” för inloggningsknappen efter kontroll av placeringen i `TopBar.cpp`.
 - `sv-file-association-labels-review.po` — ändrade filkopplingarnas fyra etiketter för .3mf, .stl, .gcode och .bgcode till att tydligt ange valet av standardprogram; verifierat mot Preferences.cpp och GUI_App.cpp.
+- `sv-auto-color-change-suggestion-review.po` — rättade inställningens innebörd: den visar ett förslag i en avisering och tillämpar inte färgbytet automatiskt; verifierat mot Preferences.cpp och GUI_Preview.cpp.
