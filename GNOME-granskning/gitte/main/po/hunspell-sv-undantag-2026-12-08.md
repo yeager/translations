@@ -27,8 +27,17 @@ Samtliga ord förekommer i sammanhanget för inställningarna som granskats.
 - `Git-identitet`, `user.name`, `user.email` — svensk sammansättning respektive fasta Git-konfigurationsnycklar.
 - `släpraden` — korrekt bestämd form av den svenska termen för Git trailer.
 
-## Batch 007
 
-- `author:` och `since:` — fasta sökoperatorer i Gittes sökfält; källkoden anger att de inte får ändras. De följande svenska exempelvärdena `namn` och `datum` är platshållande söktermer, inte gränssnittsetiketter.
-- `Git-identitet`, `user.name`, `user.email` — svensk sammansättning respektive fasta Git-konfigurationsnycklar.
-- `släpraden` — korrekt bestämd form av den svenska termen för Git trailer.
+
+## Batch 008
+
+- `Taggmeddelande` — svensk sammansättning.
+- `blankteckenändringar` — teknisk sammansättning för ändringar av blanktecken.
+- `op`, `shown`, `total` — namn inuti oförändrade platshållare (`{op}`, `{shown}`, `{total}`).
+- `Git`, `LFS`, `Git-servern`, `Git LFS` — produktnamn och etablerade förkortningar.
+
+## Batch 009
+
+- `stashen` — Git-termen `stash` med svensk bestämd ändelse i två verktygstips.
+- `op`, `shown`, `total` — namn inuti oförändrade platshållare.
+- `Git`, `LFS`, `git-lfs`, `Git LFS-konfigurationen`, `Git LFS-filtren`, `Git LFS-klient` — produktnamn, paketnamn och tekniska sammansättningar.

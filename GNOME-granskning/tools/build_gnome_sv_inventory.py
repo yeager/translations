@@ -44,9 +44,9 @@ def cached_po(path: str) -> polib.POFile:
 
 
 def is_supported_branch(branch: str, module: str = "") -> bool:
-    """Include current development, GNOME 51, and reviewed GIMP 3.2 catalogs."""
+    """Include only current development branches and GNOME 51."""
     branch = branch.strip().casefold()
-    return branch in SUPPORTED_BRANCHES or (module.strip().casefold() == "gimp" and branch == "gimp-3-2")
+    return branch in SUPPORTED_BRANCHES
 
 
 def parse_catalogs(kind: str, url: str) -> list[dict[str, object]]:
@@ -672,7 +672,7 @@ def render_markdown(catalogs: list[dict[str, object]], fetched_at: str) -> str:
     table_rule = "|---|---|---|---|---:|---:|---:|---|:---:|---:|---|"
     lines = [
         "# GNOME – svensk översättningsinventering", "",
-        f"Källa: [GNOME Damned Lies, svenska]({BASE}/languages/sv/). Inventering hämtad {format_timestamp(fetched_at)}; rapport uppdaterad {generated}. Inventeringen omfattar `main`, `master` och `gnome-51`; GIMP `gimp-3-2` visas separat med aktuell grenstatistik.", "",
+        f"Källa: [GNOME Damned Lies, svenska]({BASE}/languages/sv/). Inventering hämtad {format_timestamp(fetched_at)}; rapport uppdaterad {generated}. Inventeringen omfattar `main`, `master` och `gnome-51`.", "",
         f"Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport]({tm_coverage_file}) — {tm_complete} kompletta kataloger samt granskade rättelser i {tm_in_progress} pågående kataloger (full täckningsaudit {tm_snapshot}; aktuell TMX-statistik {tmx_date}).", "",
         f"## GNOME:s översättningsstatus", "",
         f"- Kataloger totalt: {len(catalogs)}", f"- Kataloger med öppna poster i den hämtade GNOME-inventeringen: {inventory_open}",
@@ -773,7 +773,7 @@ def render(catalogs: list[dict[str, object]], fetched_at: str) -> str:
 body{{font:15px system-ui,sans-serif;margin:1rem;color:#1f2937;background:#f8fafc}}main{{width:100%;max-width:none;margin:0 auto}}h1{{margin-bottom:.25rem}}.meta{{color:#475569}}.cards{{display:flex;gap:1rem;flex-wrap:wrap;margin:1.5rem 0}}.card{{background:white;border:1px solid #cbd5e1;border-radius:.5rem;padding:.8rem 1rem;min-width:150px}}.card b{{display:block;font-size:1.4rem}}.review-cards{{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}}.review-cards .card{{min-width:0;overflow-wrap:anywhere}}.filters{{display:flex;gap:1rem;flex-wrap:wrap;align-items:end}}input,select{{min-width:16rem;padding:.65rem;border:1px solid #94a3b8;border-radius:.35rem;background:white}}.table-wrap{{overflow-x:auto;background:white;border:1px solid #cbd5e1}}table{{border-collapse:collapse;width:100%;table-layout:fixed}}th,td{{padding:.55rem .65rem;border-bottom:1px solid #e2e8f0;text-align:left;white-space:normal;overflow-wrap:anywhere;vertical-align:top}}th{{position:sticky;top:0;background:#e2e8f0;cursor:pointer}}th.num,td.num{{text-align:right}}th:nth-child(1){{width:6%}}th:nth-child(2){{width:9%}}th:nth-child(3){{width:8%}}th:nth-child(4){{width:5%}}th:nth-child(5),th:nth-child(6),th:nth-child(7),th:nth-child(8),th:nth-child(9),th:nth-child(11),th:nth-child(12){{width:4%}}th:nth-child(10){{width:8%}}th:nth-child(13){{width:26%}}.review-cell{{overflow-wrap:anywhere}}tr.needs-work{{background:#fff7ed}}tr.locally-ready{{background:#eff6ff}}tr.locally-queued{{background:#fef3c7}}tr.needs-verification{{background:#f3e8ff}}tr.fully-complete{{background:#00FF00}}tr.fully-complete-unchanged{{background:#dbeafe}}tr.upstream-complete{{background:#f8fafc}}a{{color:#075985}}.legend{{font-size:.9rem;color:#475569}}@media(max-width:900px){{.review-cards{{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}}}
 </style></head><body><main>
 <h1>GNOME – svensk översättningsinventering</h1>
-<p class="meta">Källa: <a href="{BASE}/languages/sv/">GNOME Damned Lies, svenska</a>. Inventering hämtad {format_timestamp(fetched_at)}; rapport uppdaterad {generated}. Inventeringen omfattar <code>main</code>, <code>master</code> och <code>gnome-51</code>; GIMP <code>gimp-3-2</code> visas separat med aktuell grenstatistik.</p>
+<p class="meta">Källa: <a href="{BASE}/languages/sv/">GNOME Damned Lies, svenska</a>. Inventering hämtad {format_timestamp(fetched_at)}; rapport uppdaterad {generated}. Inventeringen omfattar <code>main</code>, <code>master</code> och <code>gnome-51</code>.</p>
 <p class="meta">Terminologistöd: <a href="TERMINOLOGI.md">Svenska GNOME-termer</a>. GNOME-TM: <a href="{tm_coverage_file}">täckningsrapport</a> — {tm_complete} kompletta kataloger samt granskade rättelser i {tm_in_progress} pågående kataloger (full täckningsaudit {tm_snapshot}; aktuell TMX-statistik {tmx_date}).</p>
 <h2>GNOME:s översättningsstatus</h2>
 <div class="cards"><div class="card"><b>{total}</b>kataloger totalt</div><div class="card"><b>{len(unreviewed)}</b>lokal radgranskning återstår</div><div class="card"><b>{len(needs_verification)}</b>äldre granskningar behöver POT-verifiering</div><div class="card"><b>{inventory_open}</b>öppna enligt hämtad GNOME-inventering</div><div class="card"><b>{verified_open}</b>öppna efter verifierade inskickningar</div><div class="card"><b>{untranslated:,}</b>oöversatta strängar efter verifierade inskickningar</div><div class="card"><b>{fuzzy:,}</b>fuzzy-strängar efter verifierade inskickningar</div></div>
@@ -835,27 +835,6 @@ def main() -> None:
         fetched_live = catalogs is None
         if fetched_live:
             catalogs = [catalog for kind, url in SOURCES.items() for catalog in parse_catalogs(kind, url)]
-        # GIMP 3.2 was explicitly added as an exception to the daily branch
-        # inventory. Use its already-fetched branch statistics from the review
-        # index, so building this report never triggers another inventory fetch.
-        review_data = json.loads(REVIEW_INDEX.read_text(encoding="utf-8")) if REVIEW_INDEX.exists() else {"reviews": []}
-        for review in review_data.get("reviews", []):
-            if str(review.get("module", "")).casefold() != "gimp" or review.get("branch") != "gimp-3-2":
-                continue
-            stats = review.get("current_damned_lies_statistics") or {}
-            total = int(stats.get("total", 0))
-            translated = int(stats.get("translated", 0))
-            fuzzy = int(stats.get("fuzzy", 0))
-            untranslated = int(stats.get("untranslated", 0))
-            url = str(review.get("activity", ""))
-            catalogs.append({
-                "kind": "Gränssnitt", "category": "GIMP 3.2", "module": "gimp",
-                "branch": "gimp-3-2", "translated": translated, "fuzzy": fuzzy,
-                "untranslated": untranslated, "total": total,
-                "percent": (translated / total * 100) if total else 100.0,
-                "status": "Klar" if fuzzy == untranslated == 0 else "Behöver arbete",
-                "url": url,
-            })
         unique: dict[tuple[str, str, str, str], dict[str, object]] = {}
         for catalog in catalogs:
             key = (
@@ -866,6 +845,7 @@ def main() -> None:
         catalogs = list(unique.values())
         if fetched_live:
             save_inventory_cache(catalogs)
+        catalogs = [catalog for catalog in catalogs if is_supported_branch(str(catalog["branch"]), str(catalog["module"]))]
         cached = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
         fetched_at = str(cached.get("fetched_at", ""))
         atomic_write(OUTPUT, render(deepcopy(catalogs), fetched_at))
