@@ -225,3 +225,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-preset-updater-review.po` — radgranskade status- och feltexter för `PresetUpdater` och `PresetUpdaterWrapper` mot koden för snapshot, validering, hämtning och installation. Inga ytterligare ändringar behövdes i den här delgranskningen.
 
 - `sv-config-wizard-review.po` — radgranskade konfigurationsguidens texter mot `ConfigWizard.cpp`; ändrade ”Print Diameters” från ”Utskriftsmått” till ”Utskriftsdiametrar” för att behålla ämnesinformationen.
+
+- `sv-file-archive-reader-review.po` — radgranskade arkivförhandsvisningens knappar och modellfilernas feltexter mot `FileArchiveDialog.cpp` och `FileReader.cpp`; PO-strängarna är korrekta. Dokumenterade engelska kolumnrubriken `filename` som en upstream-kodfråga: den skickas som literal till `AppendTextColumn` och kan därför inte översättas från PO.
