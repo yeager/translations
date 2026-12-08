@@ -103,6 +103,7 @@ Arbetet började när PrusaSlicer 2.9.7 visade engelska etiketter i huvudfönstr
 - `sv-xy-compensation-review.po` — rättade två varningar om inkompatibel XY-storlekskompensation och målade yteffekter; l10n-lint gav 0 fel och 0 varningar.
 - `sv-final-fuzzy-completion-review.po` — rättade de sista åtta fuzzy och två tomma aktiva posterna, inklusive felaktiga platshållare för Prusa-kontots återförsök och tangentbordsgenvägar; l10n-lint gav 0 fel och 0 varningar.
 - `sv-l10n-lint-cleanup-review.po` — rättade de 10 varningarna från helkatalogens l10n-lint, främst saknad interpunktion och extra slutpunkter; den fullständiga lintkörningen ger nu 0 fel och 0 varningar.
+- `sv-msgdialog-information-review.po` — översatte informationsdialogens dynamiska titel från identisk engelska till `Information om %s`; platshållaren finns kvar och helkatalogens l10n-lint ger 0 fel och 0 varningar.
 - `sv-preset-updater-review.po` och `sv-preset-updater-wrapper-review.po` — radgranskade uppdateringsbekräftelser, nedladdningsstatus, versionskrav, käll- och profilfel samt fyllde i pluralmeddelandet om lokala källor; l10n-lint gav 0 fel och 0 varningar.
 - `PrusaSlicer.mo` — kompilerad lokal katalog som också installerats i Flatpak-paketets svenska katalog.
 - `sv-configwizard-review.po` — 112 verifierade konfigurationsguidetexter.
