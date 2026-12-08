@@ -41,3 +41,14 @@ Samtliga ord förekommer i sammanhanget för inställningarna som granskats.
 - `stashen` — Git-termen `stash` med svensk bestämd ändelse i två verktygstips.
 - `op`, `shown`, `total` — namn inuti oförändrade platshållare.
 - `Git`, `LFS`, `git-lfs`, `Git LFS-konfigurationen`, `Git LFS-filtren`, `Git LFS-klient` — produktnamn, paketnamn och tekniska sammansättningar.
+
+
+## Batch 010
+
+- `PATH` — miljövariabel som ska behålla exakt skiftläge.
+- `.psd` — filnamnstillägg i exemplet `*.psd`.
+
+
+## Batch 012
+
+- `Cherry-pick` — etablerad benämning på Git-åtgärden som tillämpar en vald incheckning på aktuell gren.
