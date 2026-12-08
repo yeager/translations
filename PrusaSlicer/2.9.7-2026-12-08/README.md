@@ -133,3 +133,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-sla-separation-pad-tooltips-review.po` — förbättrade två SLA-verktygstips om lagerlossning och sugeffekt i stödbasens hålrum efter kontroll mot källkoden.
 
 - `sv-3mf-painting-compatibility-review.po` — förtydligade fyra versionsvarningar för målningsdata i 3MF-filer: stöd, skarvpositioner, ruggig yta och flera material; kontrollerade mot `Format/3mf.cpp`.
+
+- `sv-seam-terminology-review.po` — standardiserade sju aktiva söm/skarv-översättningar till ”skarv” för perimeterslingans start-/slutskarv; lade till termen i projektets ordlista efter kontroll av GUI-källan.
