@@ -1,5 +1,5 @@
 # Plex Media Server
 
-Granskningen omfattar en resurs med 1 326 strängar. Kompletterade de 39 tomma översättningarna och rättade 57 befintliga strängar som flaggades vid den här genomgången, bland annat stavning, interpunktion, terminologi och några betydelsefel. Den svenska term ”insticksmodul” används för plugin.
+Granskningen omfattar samtliga 1,326 strängar i resursen och varje rad har granskats. Jag fyllde 39 tomma översättningar och ändrade 683 värden totalt. Rättelserna omfattar terminologi, språkbruk, stavning, interpunktion och betydelse. Bland annat används **insticksmodul** för *plugin*.
 
-Validering av hela PO-filen: GNU gettext godkänner alla 1 326 meddelanden; l10n-lint rapporterar 0 fel och 0 varningar; svlang rapporterar 0 skrivregelfel och 0 anglicismer. Kontroll av alla befintliga översättningar rad för rad fortsätter efter denna första korrigeringspass.
+Alla ändringar skrevs till Transifex. API-avläsningen verifierade exakt målvärde för samtliga 1326 rader. GNU gettext godkänner PO-filen; l10n-lint rapporterar inga fel eller varningar, och svlang hittar inga skrivregelfel eller anglicismer. Hunspell-utdata innehåller främst produktnamn, facktermer och böjningsformer att bedöma i sitt sammanhang. Transifex-kontot har översättarroll och kan därför inte sätta reviewer-markeringen.
