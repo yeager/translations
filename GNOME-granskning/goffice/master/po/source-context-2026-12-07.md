@@ -45,3 +45,12 @@ I axelinställningarna beskriver Metrics alternativen Default, Absolute, Relativ
 - `goffice/graph/gog-legend.c`: `Swatch` avser färgrutorna i förklaringen; `Padding` är mellanrummet mellan rutorna.
 - `goffice/graph/gog-object.c`: positionsalternativen är kompassplaceringar/ankare; `Fill` är utfyllnad av hela ytan.
 - `goffice/gtk/go-font-sel.c`: `None` med `msgctxt=underline` avser frånvaro av understrykning, därför `Ingen` (skilt från den allmänna strängen `None` → `Ingen`).
+
+### Batch 012 — 2026-12-08
+
+- `Object numerical ID` and the percentage position/size description were checked against `gog-object.c`; the Swedish now distinguishes the object’s numerical ID from a user-facing object number and makes the parent-size reference explicit.
+- `Compass auto position flags`, `Is position manual`, and `Should the object be hidden` describe object positioning/visibility properties; use natural Swedish questions and property wording.
+- `Padding Pts` is the spacing between charts in a grid (`gog-outlined-object.c`), so translate it as distance in points.
+- The source wraps `TRUE` and `FALSE` in `_()` in both object XML and locale code; their Swedish `SANT`/`FALSKT` values are intentional.
+- Chart axis labels are declared in `gog-plot.c`. `Color axis:` had accidentally reused the circular-axis translation; pseudo-3D capitalization follows the technical term.
+- `Vary style by element` refers to applying a different style per data element in chart series.

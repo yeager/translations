@@ -53,3 +53,7 @@ Hunspell-SV kördes på granskad svensk löptext. De markerade tokens ovan är t
 - Radbryt: korrekt imperativ av radbryta, använd som kort gränssnittsetikett.
 - markup: teknisk term i GOffice-egenskapen för Pango-formaterad text; används konsekvent i källan och befintlig GNOME-terminologi.
 - left, right: bokstavliga värden för textjustering; tekniska strängvärden bevaras exakt.
+
+## Batch 012 — 2026-12-08
+
+- Pseudo-3D-axel, pseudo-3D-axeln: korrekt svensk teknisk sammansättning för GOffice-axeltypen; Hunspell saknar formerna.
