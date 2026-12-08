@@ -25,3 +25,8 @@ Gitte skickades till Damned Lies 2026-11-23 med kommentaren `Granskad och klar`.
 - [Batch 003-rader](batch-003-reviewed-2026-12-08.tsv) · [validering](batch-003-validation-2026-12-08.json)
 - [Batch 004-rader](batch-004-reviewed-2026-12-08.tsv) · [validering](batch-004-validation-2026-12-08.json)
 - [Batch 005-rader](batch-005-reviewed-2026-12-08.tsv) · [validering](batch-005-validation-2026-12-08.json) · [batchrapport](batch-005-report.md)
+
+
+## Pågående radgranskning 2026-12-08
+
+POT och sammanslagen PO hämtades en gång 2026-12-08 och återanvänds. Källrevision: `d2e20e4f2fe1a78e659cbd1bfa33d9c71750cc6c`; POT har 1 133 aktiva poster. Rader 1–240 är radgranskade i sex batchar; 893 återstår. Den lokala filen har 1 133/0/0 (översatta/fuzzy/oöversatta; pluralformer kontrollerade). Batch 006 ändrade 15 strängar och godkände 25 utan ändring. Lint, placeholder/markup/pluralformskontroll och Hunspell-undantag finns i batchrapporten. GNOME-TM är uppdaterad och verifierad på GitHub `main`; inget har skickats till Damned Lies.

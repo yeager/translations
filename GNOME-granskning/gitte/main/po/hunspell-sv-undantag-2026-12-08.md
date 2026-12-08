@@ -12,3 +12,11 @@ Samtliga ord förekommer i sammanhanget för inställningarna som granskats.
 - `cherry`, `cherry-pick`, `cherry-pick-åtgärden`, `cherry-pickningen` — engelskt Git-kommandonamn och svenska sammansättningar med det behållna kommandot.
 - `commit`, `picked` — förekommer i den fasta Git-raden `(cherry picked from commit …)`, som Gitte uttryckligen lägger till i incheckningsmeddelandet.
 - `stashar` — svensk verbböjning av Git-termen `stash`, i knappen ”Stasha inte”.
+
+## Batch 006
+
+- `Git`, `Git-identitet`, `user.name`, `user.email` — produktnamn och fasta Git-konfigurationsnycklar.
+- `LFS-objekt` — Git LFS-protokollförkortning i svensk sammansättning.
+- `Sign-off`, `Signed-off-by` — fast Git-trailer och dess protokollnyckel.
+- `incheckningsgrafindex` — svensk sammansättning för Git-indexet som snabbar upp historikgrafen.
+- `släpraden` — bestämd form av den granskade termen för Git trailer.
