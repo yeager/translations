@@ -64,3 +64,11 @@ I axelinställningarna beskriver Metrics alternativen Default, Absolute, Relativ
 - `GogGraph` and `GogView` are API type names; keep them intact in their Swedish descriptions.
 - `GogSeriesFillType` documents the choices: fill from an axis origin, plot origin, edge, the next series, or close and fill the series curve itself. Axis min/max choices refer to the plotted axis bounds.
 - The series-element `Index` is the index of the associated data element. `_Show in Legend` is the trend-line checkbox; the accelerator remains present.
+
+### Batch 014 — 2026-12-08
+
+- In `gog-series.c`, clamped cubic-spline controls accept derivative values at the first and last sample; translate “clamped” descriptively as a spline with fixed endpoint derivatives.
+- Series and trend-line properties determine whether an item is shown in the chart legend. The interpolation properties select the line interpolation method and whether invalid input data are skipped.
+- The series-label position list contains relative positions such as centered, outside, inside and near origin. Label offsets are added to that position. The label-format editor distinguishes available fields from fields already used in its format.
+- `Values as percent` names the percentage field offered by the label-format editor. `%.1f%%` is a format token and remains unchanged.
+- `Major grid` and `Minor grid` are separate chart-theme styles for primary and secondary grid lines; use distinct Swedish terms.

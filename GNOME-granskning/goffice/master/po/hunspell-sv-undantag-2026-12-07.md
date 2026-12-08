@@ -62,3 +62,10 @@ Hunspell-SV kördes på granskad svensk löptext. De markerade tokens ovan är t
 
 - GogGraph-objekt, GogView-objekt: namn på GOffice-typer med svensk efterled; typenamnen bevaras oförändrade.
 - none: oförändrat enumvärde för hur regressionslinjen avgränsas.
+
+## Batch 014 — 2026-12-08
+
+- spline: etablerad matematisk term för interpoleringskurvan i GOffice.
+- ändderivator: korrekt sammansättning för derivatorna vid en kubisk splines ändpunkter.
+- Graftitel: korrekt sammansättning av graf och titel.
+- `.1f`: del av det oförändrade formatuttrycket `%.1f%%` i en etikettmall.
