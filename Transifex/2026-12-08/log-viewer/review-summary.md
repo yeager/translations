@@ -8,3 +8,5 @@
 - `Since:` är här ett starttidsfilter och översatt `Från:`; loggtailing uttrycks som `Visa nya loggrader i realtid`.
 
 - TMX uppdaterad i `yeager/swedish-tm` på `main` (138 granskade enheter totalt; commit `fece048`).
+
+- Contextuella termer för `Since:` och loggtailing lades till i `yeager/swedish-foss-terminology`, `main`, commit `d1330da`.
