@@ -21,7 +21,7 @@ Den separata `prusaslicer-terminology.csv` dokumenterar termer och kontext. Exem
 
 - `PrusaSlicer_sv.po` — komplett svensk appkatalog.
 - `PrusaSlicer.pot` — källmall från upstream.
-- `sv-wx_locale.po` — separat wxWidgets-beroendekatalog, arkiverad som referens och inte ändrad.
+- `sv-wx_locale.po` — den ursprungliga wxWidgets-referenskopian. Den granskade och kompletta katalogen finns i `wxWidgets/2026-12-08/`.
 - `progress.json`, `placeholder-check.json`, `l10n-lint.json`, `svlang-*.json`, `hunspell-sv-raw.txt` — QA-resultat.
 
 Upstream hade ingen svensk huvudkatalog när arbetet startade. Innan katalogen skickas till PrusaSlicer behöver underhållarnas process för att lägga till en ny locale följas, inklusive bygg- och runtime-registrering.
