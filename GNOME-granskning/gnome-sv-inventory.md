@@ -1,6 +1,6 @@
 # GNOME – svensk översättningsinventering
 
-Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-08 05:42 UTC; rapport uppdaterad 2026-12-08 09:20 UTC. Inventeringen omfattar `main`, `master` och `gnome-51`.
+Källa: [GNOME Damned Lies, svenska](https://l10n.gnome.org/languages/sv/). Inventering hämtad 2026-12-08 05:42 UTC; rapport uppdaterad 2026-12-08 09:48 UTC. Inventeringen omfattar `main`, `master` och `gnome-51`.
 [Arbetsregler](REVIEW_POLICY.md): ny fullständig granskning avvaktar 31 dagar från senaste granskning eller uppladdning. En pågående modulgranskning fortsätter framåt utan att tidigare granskade rader upprepas.
 
 Terminologistöd: [Svenska GNOME-termer](TERMINOLOGI.md). GNOME-TM: [täckningsrapport](GNOME-TM-coverage-2026-12-08.json) — 398 kompletta kataloger samt granskade rättelser i 48 pågående kataloger (full täckningsaudit 2026-12-05; aktuell TMX-statistik 2026-12-08).
