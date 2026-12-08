@@ -253,3 +253,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-hunspell-followup-review.po` — dokumenterar två Hunspell-flaggade men källkodskontrollerade termer: ”Yttäckningsgrad” för SLA-lagrets andel av byggytan och ”konen vid pelarens bas” för stödgeometri.
 
 - Rättade `Skew ratio` från ”Skevvinkel” till ”Skevningskvot” efter kontroll av GLGizmoEmboss: värdet är en lutningskvot som styr kursivering, inte en vinkel. Termlistan uppdaterades.
+
+- `sv-connectivity-duet-flashair-review.po` — tog bort en avslutande punkt i ”Failed to parse a Connect reply”, eftersom källtexten saknar punkt. Bekräftat mot `Duet.cpp`.
