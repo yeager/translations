@@ -243,3 +243,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-notifications-snapshot-ramming-review.po` — radgranskade notisstatusar, singular-/pluralmeddelanden om inlästa objekt, konfigurationsögonblicksbildens fel och filamentpressningsdiagrammet; standardiserade uppladdningsstatusarna till ”UPPLADDAT” och ”Avbryt uppladdning”. Ordlistan fick `upload` och `volumetric speed`.
 
 - `sv-final-catalog-gaps-review.po` — granskade kvarvarande poster för mesh, efterbehandling, SLA-stödbas, objektplacering och sökfilter mot källkoden; ändrade meshens antal sammanhängande komponenter, förtydligade att G-kodsskript ska skriva till samma fil och rättade övriga etiketter. Ordlistan kompletterades.
+
+- Synkroniserade äldre reviewkopior för G-kodsinfill, gränssnittssökning och rensningstorn med huvudkatalogens nuvarande översättningar. En nyckel- och pluralformsjämförelse av alla aktiva poster mot samtliga review-PO:er visar 0 poster utan kopia och 0 kopior med inaktuell översättning. `svlang consistency` och `svlang skrivregler` passerade för hela PO-filen.
