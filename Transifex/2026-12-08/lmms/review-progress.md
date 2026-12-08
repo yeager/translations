@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. The terminology pass has corrected 53 editable rows and their exact values were read back. One separate row that still uses “tillägg” is already reviewed and Transifex locks it. The main-resource line-by-line review has now covered rows 1–160; 2,888 rows remain to review.
+- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. The terminology pass has corrected 53 editable rows and their exact values were read back. One separate row that still uses “tillägg” is already reviewed and Transifex locks it. The main-resource line-by-line review has now covered rows 1–210; 2,838 rows remain to review.
 - Active website (`lmms.io`): all 205 rows have now been reviewed line by line, including all 22 long strings. Attempting to set the Transifex `reviewed` flag returned HTTP 403 `permission_denied`; the API leaves those flags unset.
 - Archived website resource (`lmms.io.pot`): 165 rows were marked reviewed, but 3 translations are empty and remain to be checked.
 - Cataclysm is paused at the user's request.
@@ -39,3 +39,10 @@ The full API snapshots, row-level receipts, review scripts and progress files ar
 - Hunspell identified `dynamikkompressor` and `sampler` as valid technical terms missing from its dictionaries; both were added to the main and expanded dictionaries and spelling regression list. “Four-band” was rephrased as “med fyra band” to avoid a needless compound.
 - Transifex does not permit setting its `reviewed` flag for these rows (`permission_denied` was confirmed earlier); this report and row-level ledger record manual review independently of the server flag.
 - The full line-by-line review of the 3,048-row main resource is still in progress.
+
+
+## Main LMMS application: rows 161–210
+
+- Reviewed all 50 rows in order against the current English source and live Swedish translation. Seven editable translations were corrected and all seven final values were confirmed by exact API readback.
+- One additional terminology issue was found in the already-reviewed row 189 (“Plugin not found.”). Transifex locks it for this account, so the existing text remains unchanged; the recommended Swedish is “Insticksmodulen hittades inte.”
+- The 3,048-row main resource still has 19 server-reviewed rows; no review flags were set by this account. Manual line-by-line progress is recorded separately from Transifex review status.
