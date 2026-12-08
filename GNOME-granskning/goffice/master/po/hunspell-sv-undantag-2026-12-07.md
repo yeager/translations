@@ -46,3 +46,10 @@ Hunspell-SV kördes på granskad svensk löptext. De markerade tokens ovan är t
 
 - pseudo-3D-axeln: böjd form av den tekniska GOffice-termen pseudo-3D-axel; Hunspell saknar böjningen.
 - renderaren: bestämd form av renderare, etablerad svensk teknisk term för GOffice-klassen Renderer.
+
+
+## Batch 011 — 2026-12-08
+
+- Radbryt: korrekt imperativ av radbryta, använd som kort gränssnittsetikett.
+- markup: teknisk term i GOffice-egenskapen för Pango-formaterad text; används konsekvent i källan och befintlig GNOME-terminologi.
+- left, right: bokstavliga värden för textjustering; tekniska strängvärden bevaras exakt.

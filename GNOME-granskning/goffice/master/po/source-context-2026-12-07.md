@@ -35,3 +35,13 @@ I axelinställningarna beskriver Metrics alternativen Default, Absolute, Relativ
 `gog-color-scale.c` bekräftar att Top/Bottom anger vilken kant av den vågräta färgskalan som axeln placeras vid; därför Överst/Nederst. Egenskapen `horizontal` beskriver riktningen, och hjälpen formuleras som Om skalan ska visas vågrätt. `width` är färgskalans tjocklek. Egenskapen `axis` är en referens till antingen färgaxeln eller pseudo-3D-axeln, därför skrivs alternativen ut så att båda axlarna framgår. `tick-size-pts` anger storleken på skalstrecken i punkter.
 
 `gog-graph.c` skiljer rollen Chart från objektet GogGraph. Därför översätts Chart som Diagram, medan Graph i befintliga etiketter som Graph/Graftitel förblir Graf. Grafens logiska bredd och höjd anges i punkter; dokument- och renderarbeskrivningarna syftar på objektet och vyn. `gog-grid-line.c` installerar en boolesk `is-minor`-egenskap för en mindre rutnätslinje; den synliga etiketten lokaliseras som Mindre rutnätslinje och beskrivningen som en fråga om den aktuella linjen. `gog-guru.c` visar steg 1/2, steg 2/2 och Infoga-knappen i diagramguiden.
+
+
+## Batch 011 — 2026-12-08
+
+- `goffice/graph/gog-guru.c`: `_Plot Type` visas som diagramtyp; acceleratorn bevaras.
+- `goffice/graph/gog-label.c`: egenskaper för markup, rotation, radbrytning och textjustering; `center`, `left`, `right` och `fill` är bokstavliga värden och bevaras exakt. PangoMarkupFormat-URL:en lämnas oförändrad.
+- `goffice/graph/gog-label.c`: regressionsetikettens R² är determinationskoefficienten.
+- `goffice/graph/gog-legend.c`: `Swatch` avser färgrutorna i förklaringen; `Padding` är mellanrummet mellan rutorna.
+- `goffice/graph/gog-object.c`: positionsalternativen är kompassplaceringar/ankare; `Fill` är utfyllnad av hela ytan.
+- `goffice/gtk/go-font-sel.c`: `None` med `msgctxt=underline` avser frånvaro av understrykning, därför `Ingen` (skilt från den allmänna strängen `None` → `Ingen`).
