@@ -147,3 +147,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-filament-retraction-terminology-review.po` — standardiserade Retract/Unretract och deretraction-termer till ”retraktion/återinmatning” efter kontroll av G-kodvisarens rörelsetyper och filamentinställningarnas funktion.
 
 - `sv-bed-temperature-extruder-review.po` — förtydligade att inställningen väljer extruderprofilen som styr bäddtemperaturen; verifierat mot G-kodsgenereringens temperaturval.
+
+- `sv-discard-choice-consistency-review.po` — standardiserade fyra val för att kasta bort ändringar till ”förkasta”, i linje med övriga ändringsdialoger.
