@@ -178,4 +178,4 @@ Totalt **10 477 rader** har kontrollerats manuellt: SuperTux 2 418; Zigbee Manag
 
 ## Avstämning av tidigare granskade projekt
 
-Se `prior-receipt-reconciliation.md` och `prior-receipt-reconciliation.json`. Där finns radvisa live-avläsningar, beslut och granskningsflaggor för 3 470 tidigare granskade rader. 21 måltexter uppdaterades; 18 avvikande måltexter granskades och behölls. Flaggning nekades av Transifex för rader utan granskarbehörighet.
+Se `prior-receipt-reconciliation.md` och `prior-receipt-reconciliation.json`. Där finns radvisa live-avläsningar, beslut och granskningsflaggor för 3 470 tidigare granskade rader. 22 måltexter uppdaterades; 17 avvikande måltexter granskades och behölls. Flaggning nekades av Transifex för rader utan granskarbehörighet.
