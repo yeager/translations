@@ -166,3 +166,4 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-manipulation-axis-color-label-review.po` — utökade etiketten till att omfatta både axelnamn och värden, som färgsätts i manipuleringspanelen; verifierat mot Preferences.cpp och GUI_ObjectManipulation.cpp.
 - `sv-windows-system-menu-review.po` — preciserade att systemmenyvalet gäller Windows och rättade varningens betydelse: vissa skärmskalningar kan göra menyn mindre snygg, inte felaktig; verifierat mot Preferences.cpp.
 - `sv-world-coordinate-labels-review.po` — standardiserade tre transformationsetiketter till ”världskoordinater” i stället för det otydliga ”värld”; verifierat mot GUI_ObjectManipulation.cpp och jämfört med koordinatvalet ”Världskoordinater”.
+- `sv-left-handed-mirror-tooltip-review.po` — förtydligade varningen för speglad orientering med termen ”vänsterhänt koordinatsystem”; verifierat mot GUI_ObjectManipulation.cpp och svensk 3D-terminologi.
