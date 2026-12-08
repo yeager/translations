@@ -1,30 +1,27 @@
-# KeePassXC Swedish review — progress
+# KeePassXC Swedish review — completed resource checkpoint
 
 Date: 2026-12-08
 Project: KeePassXC on Transifex
 
-## Scope and current state
+## Scope and completion
 
-The active `develop` and `stable-2.8` resources contain 2,506 and 2,502 Swedish rows. Their catalogs contain 2,207 distinct source texts across the two versions. All rows started unreviewed and none finalized. The current row-by-row pass has covered develop rows 1–2,250 and the matching 1,800 stable-2.8 rows. That is 2,250 reviewed source/context entries (some shared in the parallel resource), out of 2,506 develop rows; 256 develop rows remain.
-
-This is a progress checkpoint, not a declaration that the complete line-by-line review is finished. Existing local Swedish KeePassXC TS files were found and compared as reference material to avoid repeating past work. The Transifex resources are newer and differ in many places, so those files were not copied wholesale.
+The active `develop` and `stable-2.8` resources contain 2,506 and 2,502 Swedish rows. All rows in both resources have now been reviewed line by line, including all 55 plural entries in each resource and both `one` and `other` forms. Together, the two resources contain 2,207 distinct source texts. Existing local Swedish KeePassXC TS files were compared as references; they were not copied wholesale.
 
 ## Changes saved to Transifex
 
-- `develop`: 352 changed rows relative to the starting snapshot
-- `stable-2.8`: 325 changed rows relative to the starting snapshot
-- The 50-row batch 1,751–2,250 introduced 14 develop changes; stable-2.8 already contained those target forms.
-- Exact API readback is recorded in `verification-final.json` and each resource's `live-readback-final.json`; the plural entry is checked for both `one` and `other` forms.
-- Changes include Swedish web address terminology, corrected option labels, consistent database-key wording, corrected keyboard accelerators, spacing and formatting, and fixed punctuation/line wrapping.
+- `develop`: 382 targets changed relative to the starting snapshot.
+- `stable-2.8`: 355 targets changed relative to the starting snapshot.
+- Exact API readback is recorded in `verification-final.json` and each resource's `live-readback-final.json`, including plural forms.
+- Changes include terminology, grammar, UI labels, technical help text, URLs, plural forms, and consistency between versions.
 
 ## Review status limitation
 
-Attempting to set Transifex's `reviewed` flag returned HTTP 403 `permission_denied`: “You do not have the permission to review the resource translation.” Therefore, the content changes are saved, but Transifex still reports 0 rows reviewed and 0 finalized. No claim is made that the UI verification flag was set.
+Transifex returned HTTP 403 `permission_denied` when setting the `reviewed` flag: “You do not have the permission to review the resource translation.” Translation changes are saved, but Transifex reports 0 rows reviewed and 0 finalized.
 
 ## Checks
 
-`msgfmt --check --statistics` succeeds for both catalogs (2,506 and 2,502 translated messages). `l10n-lint` reports 0 errors for both; remaining warnings are mostly punctuation, markup, accelerator, and plural-label heuristics. `svlang` identifies retained product/security terms such as Challenge-Response and a GitHub URL path; these were checked in context. Hunspell flags many technical identifiers and product names that require continued manual triage.
+`msgfmt --check --statistics` passes for both catalogs. `l10n-lint` reports 0 errors and 27 heuristic warnings per resource. The warnings include punctuation and boundary heuristics that were reviewed in context.
 
 ## Next
 
-Continue with develop rows 2,251–2,506, reviewing matched stable-2.8 entries alongside them. Save changes in small API batches, keep the full plural readback current, and keep Cataclysm paused per user instruction.
+Continue with the next eligible Transifex project. Cataclysm remains paused per user instruction.
