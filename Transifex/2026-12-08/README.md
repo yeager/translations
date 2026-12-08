@@ -11,6 +11,11 @@ Transifex `reviewed`-statistik är bara serverns granskningsflagga, inte en full
 
 Dessa rader var redan markerade som granskade i Transifex och hade svenska översättningar. Live-API-data verifierades utan att upprepa granskningen: Azahar Emulator 2 488/2 488; l10n-lint 421/421; LinguaEdit 3 041/3 041; tp-lint 193/193. Totalt 6 143 rader, 0 tomma och 6 143 markerade granskade. Se `prior-reviewed-api-verification.json`.
 
+## Tidigare radgranskning återanvänd utan dubbelarbete
+
+- **Dwarf Fortress installer:** 39/39 aktuella API-rader matchar exakt poster i den tidigare granskade TMX-katalogen. Se `dfint-installer/review-summary.md`.
+- **DFint package-build:** 32/32 aktuella API-rader matchar exakt tidigare granskade poster. API-flaggning som granskad nekades med HTTP 403. Se `dfint-package-build/review-summary.md`.
+
 ## Genomförd granskning
 
 - **SuperTux:** 2 418/2 418 rader radgranskade i 25 resurser, 210 översättningar ändrade och verifierade via Transifex API. API-markering som granskad nekades med HTTP 403 på grund av saknad granskningsbehörighet. Full export och ändringskvitto finns i `github/yeager/translations/SuperTux/current-sv-20261208/`.
