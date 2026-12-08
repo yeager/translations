@@ -1,12 +1,13 @@
 # GIMP Help — master — dialogs — svenska
 
-## Status 2026-11-30: radgranskning slutförd
+## Aktuell status 2026-12-08: senaste POT färdiggranskad lokalt
 
-- Senaste POT har 3 407 aktiva poster, SHA-256 b0815a6c…; Damned Lies visar 271 översatta, 834 fuzzy och 2 302 oöversatta. Den fullständiga lokala arbetsfilen matchar POT: 3 407/0/0.
-- Uniknyckel-audit: **3 170 av 3 170** översättningsbara strängar är radgranskade; **0 återstår**. Dubbletter räknas en gång; bildmetadata och två no-wrap-kodposter undantas.
-- Totalt rättades **325 befintliga översättningar** och **337 nya svenska översättningar tillkom** i de dokumenterade granskningsbatcharna. Det är **662 manuella översättningsändringar**. Den sista batchen ändrade ytterligare nio befintliga översättningar.
-- Sista batchen är 235: samtliga 45 återstående unika strängar granskades; nio befintliga översättningar rättades och 36 verifierades utan textändring. 0 nya översättningar behövdes. Batch-l10n-lint 0 fel/0 varningar; full katalog 0 fel/5 varningar. `msgcmp` mot senaste POT passerar; `msgfmt --check --check-format` godkändes på hela katalogen.
-- Katalogen är komplett och radgranskad mot senaste POT. Inskickad via Damned Lies 2026-11-30 med kommentaren ”Granskad och klar” (aktivitet 1582603). Aktivitetssidan visar en sammanslagen fil med 3 407 översatta, 0 fuzzy och 0 oöversatta poster; den nedladdade filen matchar den granskade PO-filen semantiskt. Statistikpanelen visar ännu 271/834/2 302. Batchunderlag finns i in-progress/batch-235/.
+- Dagens POT har 3 411 aktiva och 3 411 unika källposter; SHA-256 `a625e198f9c7229bc59991d849f77a4268b029a21de707e48c789d0c8459d76c`. Den aktuella PO-filen från Damned Lies visar 271/834/2 306 (översatta/fuzzy/oöversatta). Den granskade filen matchar POT och är **3 411/0/0**.
+- 3 393 oförändrade källposter återanvändes från den tidigare radgranskningen. Endast 18 nya eller omformulerade källsträngar granskades på nytt: 16 översattes och två fuzzy-översättningar rättades. Fjorton äldre källposter har utgått. Ingen dubbelgranskning av de övriga raderna.
+- Den fullständiga granskade katalogen jämfört med dagens nedladdade PO ändrar 3 165 poster: 2 306 tidigare tomma, 834 fuzzy och 25 översatta poster. Batch 236 dokumenterar källskillnaderna och valideringen.
+- `msgcmp --use-fuzzy`, `msgfmt --check --check-format`, DocBook-XML och markup-/länk-/platshållarkontroller passerar. Batch-l10n-lint utan `--gtk`: 0 fel/0 varningar. Helkatalog-lint: 0 fel och fem dokumenterade befintliga varningar. Hunspell-SV-undantag finns i batchrapporten.
+- Den äldre 3 407-postersversionen har en uppladdningsaktivitet från 2026-11-30. Dagens 3 411-postersversion är **klar lokalt men ännu inte uppladdad**. GNOME-TM:n har alla 3 411 par verifierade; 18 nya poster pushades till `swedish-tm/main` (commit `70b6e197`).
+- Dagens original, granskad fil, diff, POT, aktivitetssida, upstream-XML, lintresultat och batchrapport finns i [`batch-236/`](batch-236/).
 
 ## Tidigare kataloggranskning
 
