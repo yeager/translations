@@ -270,6 +270,8 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 
 ## Senaste källkodsgranskning
 
+- `sv-cut-review.po` — översatte den kvarvarande engelska formetiketten ”Hexagon” till ”Sexhörning”. Källkoden visar att etiketten är ett val av förbindarform, parallellt med ”Triangel”, ”Kvadrat” och ”Cirkel”; synkroniserade huvud-PO:n och termlistan.
+
 I PrusaSlicer 2.9.7:s SLA-inställningar korrigerades `connector sticks` till **förbindarstavar**. Avstånd, bredd och inträngning beskriver nu stavarna, och inträngningen anges korrekt i modellkroppen. Detta verifierades mot `PrintConfig.hpp`, `PrintConfig.cpp` och användningen i `SLAPrint.cpp`.
 
 I filamentfliken ändrades gruppnamnet `Filament properties` från **Filamentegenskaper** till **Filamentdata**, eftersom källkoden använder det för hela gruppen med filamentinställningar.
