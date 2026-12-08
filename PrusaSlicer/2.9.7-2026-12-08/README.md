@@ -233,3 +233,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - Uppdaterade `sv-sla-import-job-review.po`: ändrade felmeddelandet om saknat SLA-objekt från ”läsa in”/”lagerbilder” till ”återskapa”/”utskriftslagren”, verifierat mot `SLAImportJob.cpp` och `SL1.cpp`, där lagerkonturer används för att återskapa nätet.
 
 - `sv-wipe-tower-dialog-review.po` — radgranskade rensningstornets rensningsmatris och filamentpressningsdialog mot `WipeTowerDialog.cpp`; förtydligade riktningarna till ”Från extruder”/”Till extruder” och rättade beskrivningen av filament som extruderhjulet tuggar sönder vid felaktig inställning.
+
+- `sv-buttons-msgdialogs-ticks-review.po` — radgranskade färgpalettbeskrivningar, fel-/varningsrubriker och G-kodmarkeringarnas varningar mot `ButtonsDescription.cpp`, `MsgDialog.cpp` och `TickCodesManager.cpp`; förbättrade rubrikerna till ”Fel i %s”, ”Varning från %s” och ”Beskrivning av knapp- och textfärger”.
