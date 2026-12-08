@@ -247,18 +247,19 @@ msgid ""
 "prefix with \"flatpak-spawn --host\" to run a host terminal, e.g. \"flatpak-"
 "spawn --host ghostty --working-directory={path}\"."
 msgstr ""
-"Kommando som används för att öppna en terminal i arkivkatalogen. En tom "
-"sträng identifierar automatiskt en installerad terminalemulator. Stöder "
-"platshållaren {path} (absolut arkivsökväg); kommandot startas också med "
-"arkivet som sin arbetskatalog, så {path} är valfri. Exempel: ”gnome-terminal"
-" --working-directory={path}”, ”ghostty --working-directory={path}”, ”open -a"
-" Terminal {path}”. Inuti en Flatpak-sandlåda, använd prefixet ”flatpak-spawn"
-" --host” för att köra en värdterminal, t.ex. ”flatpak-spawn --host ghostty "
-"--working-directory={path}”."
+"Kommando som används för att öppna en terminal i arkivets katalog. Om "
+"strängen är tom väljs en installerad terminalemulator automatiskt. Stöder "
+"platshållaren {path} (absolut sökväg till arkivet); kommandot startas också "
+"med arkivet som arbetskatalog, så {path} är valfri. Exempel: \"gnome-"
+"terminal --working-directory={path}\", \"ghostty --working-"
+"directory={path}\", \"open -a Terminal {path}\". I en Flatpak-sandlåda kan "
+"du lägga till prefixet \"flatpak-spawn --host\" för att köra en terminal på "
+"värdsystemet, till exempel \"flatpak-spawn --host ghostty --working-"
+"directory={path}\"."
 
 #: data/de.wwwtech.gitte.gschema.xml:112
 msgid "Bypass local git configuration for network operations"
-msgstr "Gå förbi lokal git-konfiguration för nätverksåtgärder"
+msgstr "Kringgå den lokala Git-konfigurationen för nätverksåtgärder"
 
 #: data/de.wwwtech.gitte.gschema.xml:113
 msgid ""
@@ -267,14 +268,16 @@ msgid ""
 "helpers like `gh` are unreachable. When unset by the user, this defaults to "
 "true inside Flatpak and false otherwise."
 msgstr ""
-"Inaktivera autentiseringshjälpare, krokar och sidvisare vid anrop till "
-"”fetch”, ”push” eller ”pull”. Användbart i sandlådemiljöer (Flatpak) där "
-"hjälpfunktioner på värden som `gh` inte kan nås. När det inte satts av "
-"användaren är detta som standard true inuti Flatpak och annars false."
+"Inaktivera hjälpprogram för autentiseringsuppgifter, krokar och sidvisaren "
+"när Git anropar fetch, push eller pull. Användbart i sandlådemiljöer "
+"(Flatpak) där hjälpprogram på värdsystemet, till exempel `gh`, inte går att "
+"nå. Om användaren inte har angett värdet är standardinställningen true i "
+"Flatpak och false annars."
 
 #: data/de.wwwtech.gitte.gschema.xml:117
 msgid "Force overwrite of probed environment variables from the login shell"
-msgstr "Tvinga överskrivning av avkända miljövariabler från inloggningsskalet"
+msgstr ""
+"Tvinga överskrivning av miljövariabler som hämtats från inloggningsskalet"
 
 #: data/de.wwwtech.gitte.gschema.xml:118
 msgid ""
@@ -284,15 +287,16 @@ msgid ""
 "empty value, the variable is set to the empty string. Takes effect on next "
 "startup."
 msgstr ""
-"När aktiverat tas SSH/GPG/proxy-relaterade miljövariabler alltid från "
-"användarens inloggningsskal vid uppstart och skriver över eventuella värden "
-"som ärvts av den aktuella processen — även om de redan satts. Om "
-"inloggningsskalet rapporterar ett tomt värde sätts variabeln till en tom "
-"sträng. Börjar gälla vid nästa uppstart."
+"När inställningen är aktiverad hämtas SSH-, GPG- och proxyrelaterade "
+"miljövariabler alltid från användarens inloggningsskal vid programstart och "
+"skriver över värden som den aktuella processen har ärvt, även om variablerna"
+" redan har ett värde. Om inloggningsskalet anger ett tomt värde sätts "
+"variabeln till en tom sträng. Ändringen börjar gälla nästa gång programmet "
+"startas."
 
 #: data/de.wwwtech.gitte.gschema.xml:122
 msgid "Last version for which the What's New dialog was shown"
-msgstr "Den senaste versionen som ”Vad är nytt”-dialogen visades för"
+msgstr "Senaste programversionen då dialogrutan ”Vad är nytt” visades"
 
 #: data/de.wwwtech.gitte.gschema.xml:123
 msgid ""
@@ -300,9 +304,10 @@ msgid ""
 " install). On startup, if this differs from the current app version, release"
 " notes are shown and this value is updated."
 msgstr ""
-"Tom sträng betyder att användaren aldrig har sett någon ”Vad är nytt”-dialog"
-" (t.ex ny installation). Om detta skiljer sig från aktuell programversion "
-"vid uppstart så visas utgåveanteckningar och detta värde uppdateras."
+"En tom sträng betyder att användaren aldrig har sett dialogrutan ”Vad är "
+"nytt”, till exempel efter en nyinstallation. Om värdet skiljer sig från den "
+"aktuella programversionen visas versionsinformationen vid programstart och "
+"värdet uppdateras."
 
 #: data/de.wwwtech.gitte.gschema.xml:127
 #: data/de.wwwtech.gitte.metainfo.xml.in:58
@@ -312,12 +317,12 @@ msgstr "Kompakt användargränssnittsläge"
 #: data/de.wwwtech.gitte.gschema.xml:128
 msgid "Reduces spacing and padding throughout the UI for a denser layout."
 msgstr ""
-"Reducerar utrymme och utfyllnad över användargränssnittet för en tätare "
-"layout."
+"Minskar mellanrum och utfyllnad i hela gränssnittet så att layouten blir "
+"tätare."
 
 #: data/de.wwwtech.gitte.gschema.xml:132
 msgid "Open repository in current directory"
-msgstr "Öppna arkiv i aktuell katalog"
+msgstr "Öppna arkivet i aktuell katalog"
 
 #: data/de.wwwtech.gitte.gschema.xml:133
 msgid ""
@@ -325,33 +330,33 @@ msgid ""
 " repository found in (or above) the current working directory. If no "
 "repository is found, the repository selection screen is shown as usual."
 msgstr ""
-"När Gitte körs från en tarminal utan ett sökvägsargument, öppna Git-arkivet "
-"som finns i (eller ovanför) aktuell arbetskatalog. Om inget arkiv hittas "
-"visas arkivvalsskärmen som vanligt."
+"När Gitte startas från en terminal utan sökvägsargument öppnas Git-arkivet i"
+" eller ovanför den aktuella arbetskatalogen. Om inget arkiv hittas visas som"
+" vanligt skärmen för att välja arkiv."
 
 #: data/de.wwwtech.gitte.gschema.xml:137
 msgid "Check out newly created branches"
-msgstr "Checka ut nyskapade grenar"
+msgstr "Växla till nyskapade grenar"
 
 #: data/de.wwwtech.gitte.gschema.xml:138
 msgid ""
 "Remembers the last state of the “Check out after creating” switch in the "
 "create-branch dialog."
 msgstr ""
-"Kommer ihåg det senaste tillståndet för växlingsknappen ”Checka ut efter "
-"delning” i dialogrutan för att skapa gren."
+"Kommer ihåg det senaste läget för reglaget ”Växla till den nya grenen efter "
+"skapandet” i dialogrutan för att skapa en gren."
 
 #: data/de.wwwtech.gitte.gschema.xml:142
 msgid "Last update-banner version dismissed by the user"
-msgstr "Senaste version av uppdateringsbanderoll som avfärdades av användaren"
+msgstr "Senaste versionen av uppdateringsbanderollen som användaren stängde"
 
 #: data/de.wwwtech.gitte.gschema.xml:143
 msgid ""
 "If this equals the latest version reported by Flathub, the update banner is "
 "suppressed."
 msgstr ""
-"Om detta är samma som den senaste versionen som rapporteras av Flathuv så "
-"undertrycks uppdateringsbanderollen."
+"Om detta matchar den senaste versionen från Flathub visas inte "
+"uppdateringsbanderollen."
 
 #: data/de.wwwtech.gitte.gschema.xml:147
 msgid "Unix timestamp of the last successful update check"
@@ -360,12 +365,12 @@ msgstr "Tidsstämpel för den senaste lyckade uppdateringskontrollen"
 #: data/de.wwwtech.gitte.gschema.xml:148
 msgid "Used to throttle update checks to at most once every 24 hours."
 msgstr ""
-"Används för att strypa uppdateringskontroller till högst en gång på 24 "
-"timmar."
+"Används för att begränsa uppdateringskontroller till högst en gång var 24:e "
+"timme."
 
 #: data/de.wwwtech.gitte.gschema.xml:152
 msgid "Additive line selection in diff view"
-msgstr "Additiv radmarkering i diffvy"
+msgstr "Lägg till rader i markeringen i diffvyn"
 
 #: data/de.wwwtech.gitte.gschema.xml:153
 msgid ""
@@ -374,14 +379,14 @@ msgid ""
 " behavior is used (click selects single, Ctrl-click toggles, Shift-click "
 "extends)."
 msgstr ""
-"När aktiverad markerar ett vänsterklick i diffvyn en (additivt) och att "
-"klicka och dra utökar markeringen. När inaktiverat används GTK:s "
-"standardbeteende (klick markerar en, Ctrl-klick växlar, Skift-klicka "
-"utökar)."
+"När det här är aktiverat växlar ett vänsterklick markeringen av en rad i "
+"diffvyn, och du kan markera flera rader genom att klicka och dra. När det är"
+" inaktiverat används GTK:s vanliga markeringsbeteende: ett klick markerar en"
+" rad, Ctrl-klick växlar markeringen och Skift-klick utökar den."
 
 #: data/de.wwwtech.gitte.gschema.xml:161
 msgid "History diff view layout"
-msgstr "Diffvylayout för historik"
+msgstr "Layout för diffvyn i historiken"
 
 #: data/de.wwwtech.gitte.gschema.xml:162
 msgid ""
@@ -391,13 +396,13 @@ msgid ""
 "the right."
 msgstr ""
 "Hur diffar visas i incheckningsloggen, incheckningsgrafen och stashar: "
-"”unified” visar en ensam kolumn med både tillägg och borttagningar, ”side-"
-"by-side” visar det gamla innehållet till vänster och det nya innehållet till"
-" höger."
+"\"unified\" visar en kolumn där tillägg och borttagningar varvas, medan "
+"\"side-by-side\" visar det gamla innehållet till vänster och det nya till "
+"höger."
 
 #: data/de.wwwtech.gitte.gschema.xml:170
 msgid "Working copy diff view layout"
-msgstr "Diffvylayout för arbetskopia"
+msgstr "Layout för diffvyn i arbetskopian"
 
 #: data/de.wwwtech.gitte.gschema.xml:171
 msgid ""
@@ -405,20 +410,20 @@ msgid ""
 "a single column with additions and deletions interleaved, \"side-by-side\" "
 "shows the old content on the left and the new content on the right."
 msgstr ""
-"Hur diffar visas i arbetskopians kövy: ”unified” visar en ensam kolumn med "
-"både tillägg och borttagningar, ”side-by-side” visar det gamla innehållet "
-"till vänster och det nya innehållet till höger."
+"Hur diffar visas i arbetskopians vy för att köa ändringar: \"unified\" visar"
+" en kolumn där tillägg och borttagningar varvas, medan \"side-by-side\" "
+"visar det gamla innehållet till vänster och det nya till höger."
 
 #: data/de.wwwtech.gitte.gschema.xml:175
 msgid "Show changes and stashes in commit graph"
-msgstr "Visa ändringar och stashar i incheckningsgraf"
+msgstr "Visa ändringar och stashar i incheckningsgrafen"
 
 #: data/de.wwwtech.gitte.gschema.xml:176
 msgid ""
 "Whether the commit graph shows uncommitted changes and stashes as rows at "
 "the top."
 msgstr ""
-"Huruvida incheckningsgrafen visar ej incheckade ändringar och stashar som "
+"Anger om incheckningsgrafen visar ej incheckade ändringar och stashar som "
 "rader högst upp."
 
 #: data/de.wwwtech.gitte.gschema.xml:185
@@ -434,12 +439,12 @@ msgid ""
 "than \"none\", staging individual hunks or lines in the working copy is "
 "disabled because the displayed diff no longer matches the on-disk bytes."
 msgstr ""
-"Styr huruvida ändringar bara i blanktecken döljs i diffar. ”none” visar alla"
-" ändringar, ”change” ignorerar ändringar i mängd blanktecken (git -b), ”all”"
-" ignorerar alla blanktecken (git -w). När detta satts till något annat än "
-"”none”, kommer köande av enskilda stycken eller rader i arbetskopian att "
-"inaktiveras för att den visade diffen inte längre matchar de byte som finns "
-"på disk."
+"Styr om skillnader som enbart gäller blanktecken visas i diffar. \"none\" "
+"visar alla ändringar, \"change\" ignorerar ändringar i mängden blanktecken "
+"(git -b) och \"all\" ignorerar alla blanktecken (git -w). Om värdet är något"
+" annat än \"none\" går det inte att köa enskilda stycken eller rader i "
+"arbetskopian, eftersom diffen då inte längre stämmer med bytena i filen på "
+"disk."
 
 #: data/de.wwwtech.gitte.gschema.xml:194
 msgid "Amount of context shown in diffs"
@@ -451,12 +456,12 @@ msgid ""
 "\"default\" shows the git default of three lines, \"whole\" shows the entire"
 " file."
 msgstr ""
-"Hur mycket omgivande sammanhang som visas runt varje ändring i diffar. "
-"”default” visar git-standarden med tre rader, ”whole” visar hela filen."
+"Hur många omgivande rader som visas runt varje ändring i diffar. \"default\""
+" visar Gits standardvärde på tre rader och \"whole\" visar hela filen."
 
 #: data/de.wwwtech.gitte.gschema.xml:199
 msgid "Treat matching files as binary"
-msgstr "Behandla matchande filer som binärer"
+msgstr "Behandla matchande filer som binärfiler"
 
 #: data/de.wwwtech.gitte.gschema.xml:200
 msgid ""
@@ -465,15 +470,14 @@ msgid ""
 "with a \"Load anyway\" button is displayed. Matching uses git pathspec "
 "semantics, so \"*.ext\" matches files in any subdirectory."
 msgstr ""
-"Kommaseparerade git-sökvägsangivelser/globmönster (t.ex. ”*.tscn, *.uid”). "
-"Filer vars sökväg matchar ett mönster visas inte som en diff, i stället "
-"visas en platshållare, och en knapp ”Läs in i alla fall” visas. Matchning "
-"använder gits semantik för sökvägsangivelser, så ”*.ext” matchar filer i "
-"alla underkataloger."
+"Kommaseparerade git pathspec- och globmönster (t.ex. \"*.tscn, *.uid\"). "
+"Filer vars sökväg matchar ett mönster visas inte som diff. I stället visas "
+"en platshållare med knappen \"Läs in ändå\". Matchningen följer gits "
+"pathspec-semantik, så \"*.ext\" matchar filer i alla underkataloger."
 
 #: data/de.wwwtech.gitte.gschema.xml:204
 msgid "Force the Cairo (software) renderer"
-msgstr "Tvinga Cairos (programvaru)renderare"
+msgstr "Tvinga användning av programvarurenderaren Cairo"
 
 #: data/de.wwwtech.gitte.gschema.xml:205
 msgid ""
@@ -485,29 +489,30 @@ msgid ""
 "application restart to take effect. An explicit GSK_RENDERER environment "
 "variable always takes precedence over this setting."
 msgstr ""
-"Speciallösning för renderingsproblem som skärmflimmer vid öppnande av "
-"dialoger på macOS. När aktiverad startar programmet med GSK_RENDERER=cairo, "
-"och faller tillbaka till programvarurendering på processorsidan. Inaktiverar"
-" GPU-acceleration, så rullning genom stora diffar eller långa "
-"incheckningsloggar kan bli mindre jämn, särskilt på skärmar med hög DPI. "
-"Kräver omstart av programmet för att börja gälla. En explicit GSK_RENDERER-"
-"miljövariabel har alltid företräde över denna inställning."
+"Tillfällig lösning för renderingsproblem, till exempel fönsterflimmer när "
+"dialogrutor öppnas i macOS. När inställningen är aktiverad startar "
+"programmet med GSK_RENDERER=cairo och använder processorns "
+"programvarurendering. GPU-acceleration inaktiveras, vilket kan göra rullning"
+" genom stora diffar eller långa incheckningsloggar mindre följsam, särskilt "
+"på skärmar med hög DPI. Starta om programmet för att ändringen ska börja "
+"gälla. Om GSK_RENDERER-miljövariabeln anges direkt har den alltid företräde "
+"framför den här inställningen."
 
 #: data/de.wwwtech.gitte.gschema.xml:213
 msgid "Working copy view layout"
-msgstr "Layout för arbetskopievy"
+msgstr "Layout för arbetskopievyn"
 
 #: data/de.wwwtech.gitte.gschema.xml:214
 msgid ""
 "How changed files are displayed: \"unified\" shows a single list, \"split\" "
 "shows staged and unstaged changes in separate sections."
 msgstr ""
-"Hur ändrade filer visas: ”unified” visar en ensam lista, ”split” visar köade"
-" och oköade ändringar i separata delar."
+"Hur ändrade filer visas: \"unified\" visar en enda lista, medan \"split\" "
+"visar köade och oköade ändringar i separata avsnitt."
 
 #: data/de.wwwtech.gitte.gschema.xml:222
 msgid "Order of sections in the split working copy view"
-msgstr "Ordning på delar i den delade arbetskopievyn"
+msgstr "Ordning på avsnitten i den delade arbetskopievyn"
 
 #: data/de.wwwtech.gitte.gschema.xml:223
 msgid ""
@@ -515,8 +520,8 @@ msgid ""
 "unstaged changes above staged changes, \"staged-first\" lists staged changes"
 " first."
 msgstr ""
-"Vilken del som visas först i den delade layouten: ”unstaged-first” listar "
-"oköade ändringar ovanför köade ändringar, ”staged-first” listar köade "
+"Vilket avsnitt som visas först i den delade layouten: \"unstaged-first\" "
+"visar oköade ändringar före köade, medan \"staged-first\" visar köade "
 "ändringar först."
 
 #: data/de.wwwtech.gitte.gschema.xml:232
@@ -529,13 +534,13 @@ msgid ""
 "only untracked files, \"modified\" shows only tracked changes (untracked "
 "files are hidden)."
 msgstr ""
-"Filtrerar vyn för ändrade filer: ”all” visar alla ändringar, ”new” visar "
-"endast ospårade filer, ”modified” visare endast spårade ändringar (ospårade "
-"filer döljs)."
+"Filtrerar listan över ändrade filer: \"all\" visar alla ändringar, \"new\" "
+"visar endast ospårade filer och \"modified\" visar endast spårade ändringar;"
+" ospårade filer döljs."
 
 #: data/de.wwwtech.gitte.gschema.xml:237
 msgid "Recurse into untracked directories"
-msgstr "Gå rekursivt in i ospårade kataloger"
+msgstr "Sök rekursivt i ospårade kataloger"
 
 #: data/de.wwwtech.gitte.gschema.xml:238
 msgid ""

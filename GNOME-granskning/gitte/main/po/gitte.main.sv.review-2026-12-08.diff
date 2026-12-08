@@ -220,7 +220,7 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:107
  msgid "External terminal command"
-@@ -236,23 +238,23 @@
+@@ -236,43 +238,46 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:108
  msgid ""
@@ -232,6 +232,15 @@
 -"-a Terminal {path}\". Inside a Flatpak sandbox, prefix with \"flatpak-spawn "
 -"--host\" to run a host terminal, e.g. \"flatpak-spawn --host ghostty --"
 -"working-directory={path}\"."
+-msgstr ""
+-"Kommando som används för att öppna en terminal i arkivkatalogen. En tom "
+-"sträng identifierar automatiskt en installerad terminalemulator. Stöder "
+-"platshållaren {path} (absolut arkivsökväg); kommandot startas också med "
+-"arkivet som sin arbetskatalog, så {path} är valfri. Exempel: ”gnome-terminal "
+-"--working-directory={path}”, ”ghostty --working-directory={path}”, ”open -a "
+-"Terminal {path}”. Inuti en Flatpak-sandlåda, använd prefixet ”flatpak-spawn "
+-"--host” för att köra en värdterminal, t.ex. ”flatpak-spawn --host ghostty --"
+-"working-directory={path}”."
 +"Command used to open a terminal in the repository directory. An empty string"
 +" auto-detects an installed terminal emulator. Supports the placeholder "
 +"{path} (absolute repository path); the command is also started with the "
@@ -240,24 +249,21 @@
 +"directory={path}\", \"open -a Terminal {path}\". Inside a Flatpak sandbox, "
 +"prefix with \"flatpak-spawn --host\" to run a host terminal, e.g. \"flatpak-"
 +"spawn --host ghostty --working-directory={path}\"."
- msgstr ""
- "Kommando som används för att öppna en terminal i arkivkatalogen. En tom "
- "sträng identifierar automatiskt en installerad terminalemulator. Stöder "
- "platshållaren {path} (absolut arkivsökväg); kommandot startas också med "
--"arkivet som sin arbetskatalog, så {path} är valfri. Exempel: ”gnome-terminal "
--"--working-directory={path}”, ”ghostty --working-directory={path}”, ”open -a "
--"Terminal {path}”. Inuti en Flatpak-sandlåda, använd prefixet ”flatpak-spawn "
--"--host” för att köra en värdterminal, t.ex. ”flatpak-spawn --host ghostty --"
--"working-directory={path}”."
-+"arkivet som sin arbetskatalog, så {path} är valfri. Exempel: ”gnome-terminal"
-+" --working-directory={path}”, ”ghostty --working-directory={path}”, ”open -a"
-+" Terminal {path}”. Inuti en Flatpak-sandlåda, använd prefixet ”flatpak-spawn"
-+" --host” för att köra en värdterminal, t.ex. ”flatpak-spawn --host ghostty "
-+"--working-directory={path}”."
++msgstr ""
++"Kommando som används för att öppna en terminal i arkivets katalog. Om "
++"strängen är tom väljs en installerad terminalemulator automatiskt. Stöder "
++"platshållaren {path} (absolut sökväg till arkivet); kommandot startas också "
++"med arkivet som arbetskatalog, så {path} är valfri. Exempel: \"gnome-"
++"terminal --working-directory={path}\", \"ghostty --working-"
++"directory={path}\", \"open -a Terminal {path}\". I en Flatpak-sandlåda kan "
++"du lägga till prefixet \"flatpak-spawn --host\" för att köra en terminal på "
++"värdsystemet, till exempel \"flatpak-spawn --host ghostty --working-"
++"directory={path}\"."
  
  #: data/de.wwwtech.gitte.gschema.xml:112
  msgid "Bypass local git configuration for network operations"
-@@ -260,8 +262,8 @@
+-msgstr "Gå förbi lokal git-konfiguration för nätverksåtgärder"
++msgstr "Kringgå den lokala Git-konfigurationen för nätverksåtgärder"
  
  #: data/de.wwwtech.gitte.gschema.xml:113
  msgid ""
@@ -268,7 +274,44 @@
  "helpers like `gh` are unreachable. When unset by the user, this defaults to "
  "true inside Flatpak and false otherwise."
  msgstr ""
-@@ -294,13 +296,13 @@
+-"Inaktivera autentiseringshjälpare, krokar och sidvisare vid anrop till "
+-"”fetch”, ”push” eller ”pull”. Användbart i sandlådemiljöer (Flatpak) där "
+-"hjälpfunktioner på värden som `gh` inte kan nås. När det inte satts av "
+-"användaren är detta som standard true inuti Flatpak och annars false."
++"Inaktivera hjälpprogram för autentiseringsuppgifter, krokar och sidvisaren "
++"när Git anropar fetch, push eller pull. Användbart i sandlådemiljöer "
++"(Flatpak) där hjälpprogram på värdsystemet, till exempel `gh`, inte går att "
++"nå. Om användaren inte har angett värdet är standardinställningen true i "
++"Flatpak och false annars."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:117
+ msgid "Force overwrite of probed environment variables from the login shell"
+-msgstr "Tvinga överskrivning av avkända miljövariabler från inloggningsskalet"
++msgstr ""
++"Tvinga överskrivning av miljövariabler som hämtats från inloggningsskalet"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:118
+ msgid ""
+@@ -282,25 +287,27 @@
+ "empty value, the variable is set to the empty string. Takes effect on next "
+ "startup."
+ msgstr ""
+-"När aktiverat tas SSH/GPG/proxy-relaterade miljövariabler alltid från "
+-"användarens inloggningsskal vid uppstart och skriver över eventuella värden "
+-"som ärvts av den aktuella processen — även om de redan satts. Om "
+-"inloggningsskalet rapporterar ett tomt värde sätts variabeln till en tom "
+-"sträng. Börjar gälla vid nästa uppstart."
++"När inställningen är aktiverad hämtas SSH-, GPG- och proxyrelaterade "
++"miljövariabler alltid från användarens inloggningsskal vid programstart och "
++"skriver över värden som den aktuella processen har ärvt, även om variablerna"
++" redan har ett värde. Om inloggningsskalet anger ett tomt värde sätts "
++"variabeln till en tom sträng. Ändringen börjar gälla nästa gång programmet "
++"startas."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:122
+ msgid "Last version for which the What's New dialog was shown"
+-msgstr "Den senaste versionen som ”Vad är nytt”-dialogen visades för"
++msgstr "Senaste programversionen då dialogrutan ”Vad är nytt” visades"
  
  #: data/de.wwwtech.gitte.gschema.xml:123
  msgid ""
@@ -283,13 +326,26 @@
 +" install). On startup, if this differs from the current app version, release"
 +" notes are shown and this value is updated."
 +msgstr ""
-+"Tom sträng betyder att användaren aldrig har sett någon ”Vad är nytt”-dialog"
-+" (t.ex ny installation). Om detta skiljer sig från aktuell programversion "
-+"vid uppstart så visas utgåveanteckningar och detta värde uppdateras."
++"En tom sträng betyder att användaren aldrig har sett dialogrutan ”Vad är "
++"nytt”, till exempel efter en nyinstallation. Om värdet skiljer sig från den "
++"aktuella programversionen visas versionsinformationen vid programstart och "
++"värdet uppdateras."
  
  #: data/de.wwwtech.gitte.gschema.xml:127
  #: data/de.wwwtech.gitte.metainfo.xml.in:58
-@@ -319,8 +321,8 @@
+@@ -310,46 +317,46 @@
+ #: data/de.wwwtech.gitte.gschema.xml:128
+ msgid "Reduces spacing and padding throughout the UI for a denser layout."
+ msgstr ""
+-"Reducerar utrymme och utfyllnad över användargränssnittet för en tätare "
+-"layout."
++"Minskar mellanrum och utfyllnad i hela gränssnittet så att layouten blir "
++"tätare."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:132
+ msgid "Open repository in current directory"
+-msgstr "Öppna arkiv i aktuell katalog"
++msgstr "Öppna arkivet i aktuell katalog"
  
  #: data/de.wwwtech.gitte.gschema.xml:133
  msgid ""
@@ -299,8 +355,58 @@
 +" repository found in (or above) the current working directory. If no "
  "repository is found, the repository selection screen is shown as usual."
  msgstr ""
- "När Gitte körs från en tarminal utan ett sökvägsargument, öppna Git-arkivet "
-@@ -367,14 +369,15 @@
+-"När Gitte körs från en tarminal utan ett sökvägsargument, öppna Git-arkivet "
+-"som finns i (eller ovanför) aktuell arbetskatalog. Om inget arkiv hittas "
+-"visas arkivvalsskärmen som vanligt."
++"När Gitte startas från en terminal utan sökvägsargument öppnas Git-arkivet i"
++" eller ovanför den aktuella arbetskatalogen. Om inget arkiv hittas visas som"
++" vanligt skärmen för att välja arkiv."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:137
+ msgid "Check out newly created branches"
+-msgstr "Checka ut nyskapade grenar"
++msgstr "Växla till nyskapade grenar"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:138
+ msgid ""
+ "Remembers the last state of the “Check out after creating” switch in the "
+ "create-branch dialog."
+ msgstr ""
+-"Kommer ihåg det senaste tillståndet för växlingsknappen ”Checka ut efter "
+-"delning” i dialogrutan för att skapa gren."
++"Kommer ihåg det senaste läget för reglaget ”Växla till den nya grenen efter "
++"skapandet” i dialogrutan för att skapa en gren."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:142
+ msgid "Last update-banner version dismissed by the user"
+-msgstr "Senaste version av uppdateringsbanderoll som avfärdades av användaren"
++msgstr "Senaste versionen av uppdateringsbanderollen som användaren stängde"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:143
+ msgid ""
+ "If this equals the latest version reported by Flathub, the update banner is "
+ "suppressed."
+ msgstr ""
+-"Om detta är samma som den senaste versionen som rapporteras av Flathuv så "
+-"undertrycks uppdateringsbanderollen."
++"Om detta matchar den senaste versionen från Flathub visas inte "
++"uppdateringsbanderollen."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:147
+ msgid "Unix timestamp of the last successful update check"
+@@ -358,27 +365,28 @@
+ #: data/de.wwwtech.gitte.gschema.xml:148
+ msgid "Used to throttle update checks to at most once every 24 hours."
+ msgstr ""
+-"Används för att strypa uppdateringskontroller till högst en gång på 24 "
+-"timmar."
++"Används för att begränsa uppdateringskontroller till högst en gång var 24:e "
++"timme."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:152
+ msgid "Additive line selection in diff view"
+-msgstr "Additiv radmarkering i diffvy"
++msgstr "Lägg till rader i markeringen i diffvyn"
  
  #: data/de.wwwtech.gitte.gschema.xml:153
  msgid ""
@@ -312,41 +418,84 @@
 +" behavior is used (click selects single, Ctrl-click toggles, Shift-click "
  "extends)."
  msgstr ""
- "När aktiverad markerar ett vänsterklick i diffvyn en (additivt) och att "
- "klicka och dra utökar markeringen. När inaktiverat används GTK:s "
+-"När aktiverad markerar ett vänsterklick i diffvyn en (additivt) och att "
+-"klicka och dra utökar markeringen. När inaktiverat används GTK:s "
 -"standardbeteende (klick markerar en, Ctrl-klick växlar, Skift-klicka utökar)."
-+"standardbeteende (klick markerar en, Ctrl-klick växlar, Skift-klicka "
-+"utökar)."
++"När det här är aktiverat växlar ett vänsterklick markeringen av en rad i "
++"diffvyn, och du kan markera flera rader genom att klicka och dra. När det är"
++" inaktiverat används GTK:s vanliga markeringsbeteende: ett klick markerar en"
++" rad, Ctrl-klick växlar markeringen och Skift-klick utökar den."
  
  #: data/de.wwwtech.gitte.gschema.xml:161
  msgid "History diff view layout"
-@@ -388,9 +391,9 @@
+-msgstr "Diffvylayout för historik"
++msgstr "Layout för diffvyn i historiken"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:162
+ msgid ""
+@@ -388,13 +396,13 @@
  "the right."
  msgstr ""
  "Hur diffar visas i incheckningsloggen, incheckningsgrafen och stashar: "
 -"”unified” visar en ensam kolumn med både tillägg och borttagningar, ”side-by-"
 -"side” visar det gamla innehållet till vänster och det nya innehållet till "
--"höger."
-+"”unified” visar en ensam kolumn med både tillägg och borttagningar, ”side-"
-+"by-side” visar det gamla innehållet till vänster och det nya innehållet till"
-+" höger."
++"\"unified\" visar en kolumn där tillägg och borttagningar varvas, medan "
++"\"side-by-side\" visar det gamla innehållet till vänster och det nya till "
+ "höger."
  
  #: data/de.wwwtech.gitte.gschema.xml:170
  msgid "Working copy diff view layout"
-@@ -431,9 +434,9 @@
+-msgstr "Diffvylayout för arbetskopia"
++msgstr "Layout för diffvyn i arbetskopian"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:171
+ msgid ""
+@@ -402,20 +410,20 @@
+ "a single column with additions and deletions interleaved, \"side-by-side\" "
+ "shows the old content on the left and the new content on the right."
+ msgstr ""
+-"Hur diffar visas i arbetskopians kövy: ”unified” visar en ensam kolumn med "
+-"både tillägg och borttagningar, ”side-by-side” visar det gamla innehållet "
+-"till vänster och det nya innehållet till höger."
++"Hur diffar visas i arbetskopians vy för att köa ändringar: \"unified\" visar"
++" en kolumn där tillägg och borttagningar varvas, medan \"side-by-side\" "
++"visar det gamla innehållet till vänster och det nya till höger."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:175
+ msgid "Show changes and stashes in commit graph"
+-msgstr "Visa ändringar och stashar i incheckningsgraf"
++msgstr "Visa ändringar och stashar i incheckningsgrafen"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:176
+ msgid ""
+ "Whether the commit graph shows uncommitted changes and stashes as rows at "
+ "the top."
+ msgstr ""
+-"Huruvida incheckningsgrafen visar ej incheckade ändringar och stashar som "
++"Anger om incheckningsgrafen visar ej incheckade ändringar och stashar som "
+ "rader högst upp."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:185
+@@ -431,12 +439,12 @@
  "than \"none\", staging individual hunks or lines in the working copy is "
  "disabled because the displayed diff no longer matches the on-disk bytes."
  msgstr ""
 -"Styr huruvida ändringar bara i blanktecken döljs i diffar. ”none” visar alla "
 -"ändringar, ”change” ignorerar ändringar i mängd blanktecken (git -b), ”all” "
 -"ignorerar alla blanktecken (git -w). När detta satts till något annat än "
-+"Styr huruvida ändringar bara i blanktecken döljs i diffar. ”none” visar alla"
-+" ändringar, ”change” ignorerar ändringar i mängd blanktecken (git -b), ”all”"
-+" ignorerar alla blanktecken (git -w). När detta satts till något annat än "
- "”none”, kommer köande av enskilda stycken eller rader i arbetskopian att "
- "inaktiveras för att den visade diffen inte längre matchar de byte som finns "
- "på disk."
-@@ -445,8 +448,8 @@
+-"”none”, kommer köande av enskilda stycken eller rader i arbetskopian att "
+-"inaktiveras för att den visade diffen inte längre matchar de byte som finns "
+-"på disk."
++"Styr om skillnader som enbart gäller blanktecken visas i diffar. \"none\" "
++"visar alla ändringar, \"change\" ignorerar ändringar i mängden blanktecken "
++"(git -b) och \"all\" ignorerar alla blanktecken (git -w). Om värdet är något"
++" annat än \"none\" går det inte att köa enskilda stycken eller rader i "
++"arbetskopian, eftersom diffen då inte längre stämmer med bytena i filen på "
++"disk."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:194
+ msgid "Amount of context shown in diffs"
+@@ -445,15 +453,15 @@
  #: data/de.wwwtech.gitte.gschema.xml:195
  msgid ""
  "How much surrounding context is shown around each change in diffs. "
@@ -355,31 +504,79 @@
 +"\"default\" shows the git default of three lines, \"whole\" shows the entire"
 +" file."
  msgstr ""
- "Hur mycket omgivande sammanhang som visas runt varje ändring i diffar. "
- "”default” visar git-standarden med tre rader, ”whole” visar hela filen."
-@@ -484,8 +487,8 @@
+-"Hur mycket omgivande sammanhang som visas runt varje ändring i diffar. "
+-"”default” visar git-standarden med tre rader, ”whole” visar hela filen."
++"Hur många omgivande rader som visas runt varje ändring i diffar. \"default\""
++" visar Gits standardvärde på tre rader och \"whole\" visar hela filen."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:199
+ msgid "Treat matching files as binary"
+-msgstr "Behandla matchande filer som binärer"
++msgstr "Behandla matchande filer som binärfiler"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:200
+ msgid ""
+@@ -462,15 +470,14 @@
+ "with a \"Load anyway\" button is displayed. Matching uses git pathspec "
+ "semantics, so \"*.ext\" matches files in any subdirectory."
  msgstr ""
- "Speciallösning för renderingsproblem som skärmflimmer vid öppnande av "
- "dialoger på macOS. När aktiverad startar programmet med GSK_RENDERER=cairo, "
+-"Kommaseparerade git-sökvägsangivelser/globmönster (t.ex. ”*.tscn, *.uid”). "
+-"Filer vars sökväg matchar ett mönster visas inte som en diff, i stället "
+-"visas en platshållare, och en knapp ”Läs in i alla fall” visas. Matchning "
+-"använder gits semantik för sökvägsangivelser, så ”*.ext” matchar filer i "
+-"alla underkataloger."
++"Kommaseparerade git pathspec- och globmönster (t.ex. \"*.tscn, *.uid\"). "
++"Filer vars sökväg matchar ett mönster visas inte som diff. I stället visas "
++"en platshållare med knappen \"Läs in ändå\". Matchningen följer gits "
++"pathspec-semantik, så \"*.ext\" matchar filer i alla underkataloger."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:204
+ msgid "Force the Cairo (software) renderer"
+-msgstr "Tvinga Cairos (programvaru)renderare"
++msgstr "Tvinga användning av programvarurenderaren Cairo"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:205
+ msgid ""
+@@ -482,38 +489,39 @@
+ "application restart to take effect. An explicit GSK_RENDERER environment "
+ "variable always takes precedence over this setting."
+ msgstr ""
+-"Speciallösning för renderingsproblem som skärmflimmer vid öppnande av "
+-"dialoger på macOS. När aktiverad startar programmet med GSK_RENDERER=cairo, "
 -"och faller tillbaka till programvarurendering på processorsidan. Inaktiverar "
 -"GPU-acceleration, så rullning genom stora diffar eller långa "
-+"och faller tillbaka till programvarurendering på processorsidan. Inaktiverar"
-+" GPU-acceleration, så rullning genom stora diffar eller långa "
- "incheckningsloggar kan bli mindre jämn, särskilt på skärmar med hög DPI. "
- "Kräver omstart av programmet för att börja gälla. En explicit GSK_RENDERER-"
- "miljövariabel har alltid företräde över denna inställning."
-@@ -499,8 +502,8 @@
+-"incheckningsloggar kan bli mindre jämn, särskilt på skärmar med hög DPI. "
+-"Kräver omstart av programmet för att börja gälla. En explicit GSK_RENDERER-"
+-"miljövariabel har alltid företräde över denna inställning."
++"Tillfällig lösning för renderingsproblem, till exempel fönsterflimmer när "
++"dialogrutor öppnas i macOS. När inställningen är aktiverad startar "
++"programmet med GSK_RENDERER=cairo och använder processorns "
++"programvarurendering. GPU-acceleration inaktiveras, vilket kan göra rullning"
++" genom stora diffar eller långa incheckningsloggar mindre följsam, särskilt "
++"på skärmar med hög DPI. Starta om programmet för att ändringen ska börja "
++"gälla. Om GSK_RENDERER-miljövariabeln anges direkt har den alltid företräde "
++"framför den här inställningen."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:213
+ msgid "Working copy view layout"
+-msgstr "Layout för arbetskopievy"
++msgstr "Layout för arbetskopievyn"
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:214
+ msgid ""
  "How changed files are displayed: \"unified\" shows a single list, \"split\" "
  "shows staged and unstaged changes in separate sections."
  msgstr ""
 -"Hur ändrade filer visas: ”unified” visar en ensam lista, ”split” visar köade "
 -"och oköade ändringar i separata delar."
-+"Hur ändrade filer visas: ”unified” visar en ensam lista, ”split” visar köade"
-+" och oköade ändringar i separata delar."
++"Hur ändrade filer visas: \"unified\" visar en enda lista, medan \"split\" "
++"visar köade och oköade ändringar i separata avsnitt."
  
  #: data/de.wwwtech.gitte.gschema.xml:222
  msgid "Order of sections in the split working copy view"
-@@ -509,8 +512,8 @@
+-msgstr "Ordning på delar i den delade arbetskopievyn"
++msgstr "Ordning på avsnitten i den delade arbetskopievyn"
+ 
  #: data/de.wwwtech.gitte.gschema.xml:223
  msgid ""
  "Which section is shown first in the split layout: \"unstaged-first\" lists "
@@ -388,9 +585,28 @@
 +"unstaged changes above staged changes, \"staged-first\" lists staged changes"
 +" first."
  msgstr ""
- "Vilken del som visas först i den delade layouten: ”unstaged-first” listar "
- "oköade ändringar ovanför köade ändringar, ”staged-first” listar köade "
-@@ -536,12 +539,12 @@
+-"Vilken del som visas först i den delade layouten: ”unstaged-first” listar "
+-"oköade ändringar ovanför köade ändringar, ”staged-first” listar köade "
++"Vilket avsnitt som visas först i den delade layouten: \"unstaged-first\" "
++"visar oköade ändringar före köade, medan \"staged-first\" visar köade "
+ "ändringar först."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:232
+@@ -526,22 +534,22 @@
+ "only untracked files, \"modified\" shows only tracked changes (untracked "
+ "files are hidden)."
+ msgstr ""
+-"Filtrerar vyn för ändrade filer: ”all” visar alla ändringar, ”new” visar "
+-"endast ospårade filer, ”modified” visare endast spårade ändringar (ospårade "
+-"filer döljs)."
++"Filtrerar listan över ändrade filer: \"all\" visar alla ändringar, \"new\" "
++"visar endast ospårade filer och \"modified\" visar endast spårade ändringar;"
++" ospårade filer döljs."
+ 
+ #: data/de.wwwtech.gitte.gschema.xml:237
+ msgid "Recurse into untracked directories"
+-msgstr "Gå rekursivt in i ospårade kataloger"
++msgstr "Sök rekursivt i ospårade kataloger"
  
  #: data/de.wwwtech.gitte.gschema.xml:238
  msgid ""
@@ -408,7 +624,7 @@
  "post."
  
  #: data/de.wwwtech.gitte.gschema.xml:242
-@@ -555,7 +558,8 @@
+@@ -555,7 +563,8 @@
  "have files."
  msgstr ""
  "När aktiverad fälls de köade och oköade delarna i den delade arbetskopievyn "
@@ -418,7 +634,7 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:252
  msgid "Default view when opening a repository (global default)"
-@@ -582,8 +586,8 @@
+@@ -582,8 +591,8 @@
  msgstr ""
  "Släprader som erbjuds i incheckningsformuläret som par av stabila ID:n och "
  "”Token: Värde”-strängar. ”{identity}”, ”{name}” och ”{email}” ersätts med "
@@ -429,7 +645,7 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:264
  msgid "Branches section expanded"
-@@ -615,9 +619,11 @@
+@@ -615,9 +624,11 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:280
  msgid ""
@@ -443,7 +659,7 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:284
  msgid "Staged changes section expanded"
-@@ -635,11 +641,11 @@
+@@ -635,11 +646,11 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:290
  msgid ""
@@ -459,7 +675,7 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:300
  msgid "Tag sorting method"
-@@ -765,8 +771,8 @@
+@@ -765,8 +776,8 @@
  "exceeded, the subject is highlighted instead of being truncated. 0 means "
  "unlimited."
  msgstr ""
@@ -470,7 +686,7 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:386
  msgid "Commit body line length"
-@@ -801,8 +807,8 @@
+@@ -801,8 +812,8 @@
  "Whether \"Sign Off Commit\" is enabled by default when opening this "
  "repository."
  msgstr ""
@@ -481,7 +697,7 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:401
  msgid "Enable commit trailers"
-@@ -810,8 +816,8 @@
+@@ -810,8 +821,8 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:402
  msgid ""
@@ -492,7 +708,7 @@
  msgstr ""
  "Huruvida detta arkiv visar kontroller för släprader och infogar "
  "konfigurerade standardsläprader."
-@@ -859,10 +865,10 @@
+@@ -859,10 +870,10 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:435
  msgid ""
@@ -507,7 +723,7 @@
  msgstr ""
  "Vilken smedja som fjärren origin pekar på, används för att omvandla nakna "
  "referenser (#123, !123) i incheckningsmeddelanden till länkar. ”auto” "
-@@ -876,14 +882,14 @@
+@@ -876,14 +887,14 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:440
  msgid ""
@@ -527,7 +743,7 @@
  "inaktivera #-länkande i manuellt läge."
  
  #: data/de.wwwtech.gitte.gschema.xml:444
-@@ -892,15 +898,16 @@
+@@ -892,15 +903,16 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:445
  msgid ""
@@ -553,7 +769,7 @@
  
  #: data/de.wwwtech.gitte.gschema.xml:455
  msgid "Default view when opening this repository"
-@@ -913,8 +920,8 @@
+@@ -913,8 +925,8 @@
  "branch\", or \"commit-graph\"."
  msgstr ""
  "Vilken arbetsytevy som visas när detta arkiv öppnas: ”global-default” "
@@ -564,7 +780,7 @@
  
  #: data/de.wwwtech.gitte.metainfo.xml.in:10
  msgid ""
-@@ -925,17 +932,17 @@
+@@ -925,17 +937,17 @@
  msgstr ""
  "Gitte är byggt runt att omsorgsfullt sätta ihop incheckningar. Köa eller "
  "förkasta dina ändringar rad för rad, i större block, eller en hel fil åt "
@@ -588,7 +804,7 @@
  "senare, och synkronisera med platserna där din kod finns lagrad, allt i ett "
  "rent, inhemskt gränssnitt."
  
-@@ -1043,9 +1050,9 @@
+@@ -1043,9 +1055,9 @@
  #: src/confirm_dirty_dialog.rs:76 src/create_branch_dialog.rs:122
  #: src/create_tag_dialog.rs:184 src/delete_remote_branch_dialog.rs:82
  #: src/merge_dialog.rs:271 src/pull_dialog.rs:148 src/push_dialog.rs:256
@@ -601,7 +817,7 @@
  #: src/text_prompt_dialog.rs:158
  msgid "Cancel"
  msgstr "Avbryt"
-@@ -1729,7 +1736,8 @@
+@@ -1729,7 +1741,8 @@
  msgstr "Ej incheckade ändringar"
  
  #: src/dirty_chooser.rs:83
@@ -611,7 +827,7 @@
  msgstr ""
  "Din arbetskopia har ej incheckade ändringar. Välj vad du ska göra med dem."
  
-@@ -1879,8 +1887,8 @@
+@@ -1879,8 +1892,8 @@
  "Register the Git LFS filters for this repository so large files are stored "
  "with Git LFS."
  msgstr ""
@@ -622,7 +838,7 @@
  
  #: src/lfs_dialog.rs:147
  msgid "Git LFS client"
-@@ -1925,7 +1933,8 @@
+@@ -1925,7 +1938,8 @@
  msgstr "Sluta spåra"
  
  #: src/lfs_status.rs:59
@@ -632,7 +848,7 @@
  msgstr ""
  "Detta arkiv använder Git LFS, men det finns problem. Klicka för detaljer"
  
-@@ -2564,8 +2573,8 @@
+@@ -2564,8 +2578,8 @@
  #: src/portal.rs:29
  msgid ""
  "Your system's xdg-desktop-portal doesn't support folder selection, so this "
@@ -643,7 +859,7 @@
  msgstr ""
  "Ditt systems xdg-desktop-portal stöder inte mappmarkering, så denna enklare "
  "textinmatning visas i stället. Skriv eller klistra in den absoluta sökvägen "
-@@ -2784,8 +2793,8 @@
+@@ -2784,8 +2798,8 @@
  "files show a placeholder instead of a diff, with a “Load anyway” button. "
  "Patterns match in any subdirectory."
  msgstr ""
@@ -654,7 +870,7 @@
  "alla fall”. Mönster matchas i alla underkataloger."
  
  #: src/preferences/defaults.rs:155 src/preferences/repo.rs:402
-@@ -2802,8 +2811,8 @@
+@@ -2802,8 +2816,8 @@
  msgstr ""
  "Släprader som erbjuds i incheckningsformuläret. Ange ”Token: Värde”. Använd "
  "{identity} för din Git-identitet ({name} och {email} finns också "
@@ -665,7 +881,7 @@
  
  #: src/preferences/defaults.rs:173
  msgid "Configured Trailers"
-@@ -2973,10 +2982,11 @@
+@@ -2973,10 +2987,11 @@
  "Choose “Manual” to set custom URL templates. Use {id} as a placeholder for "
  "the reference number, e.g. “https://example.com/forgejo/issues/{id}”."
  msgstr ""
@@ -681,7 +897,7 @@
  
  #: src/preferences/repo.rs:436
  msgid ""
-@@ -2984,9 +2994,9 @@
+@@ -2984,9 +2999,9 @@
  "bitbucket.org). For self-hosted instances, pick the forge type manually. "
  "Choose “Manual” to set custom URL templates."
  msgstr ""
@@ -694,7 +910,7 @@
  
  #: src/preferences/repo.rs:441
  msgid "Forge Type"
-@@ -3115,7 +3125,8 @@
+@@ -3115,7 +3130,8 @@
  
  #: src/preferences/repo.rs:844
  msgid "Configure which SSH private key to use for each remote"
@@ -704,7 +920,7 @@
  
  #: src/preferences/ssh_key_row.rs:81
  msgid "Browse…"
-@@ -3145,14 +3156,14 @@
+@@ -3145,14 +3161,14 @@
  msgid ""
  "Inside Flatpak the command runs in the sandbox. To launch an editor "
  "installed on the host, prefix it with \"flatpak-spawn --host\" (e.g. "
@@ -723,7 +939,7 @@
  "de.wwwtech.gitte”."
  
  #: src/preferences/system.rs:63
-@@ -3160,8 +3171,8 @@
+@@ -3160,8 +3176,8 @@
  msgid ""
  "Command used to open a terminal in the repository directory. Leave empty to "
  "auto-detect an installed terminal. Placeholder: {path} (absolute repository "
@@ -734,7 +950,7 @@
  msgstr ""
  "Kommando som används för att öppna en terminal i arkivkatalogen. Lämna tom "
  "för att automatiskt identifiera en installerad terminal. Platshållare: "
-@@ -3174,13 +3185,13 @@
+@@ -3174,13 +3190,13 @@
  "Inside Flatpak the command runs in the sandbox, so auto-detection cannot "
  "find a terminal. To launch a terminal installed on the host, prefix it with "
  "\"flatpak-spawn --host\" (e.g. \"flatpak-spawn --host kgx --working-"
@@ -752,7 +968,7 @@
  "”flatpak override --user --talk-name=org.freedesktop.Flatpak "
  "de.wwwtech.gitte”."
  
-@@ -3283,9 +3294,10 @@
+@@ -3283,9 +3299,10 @@
  #: src/preferences/system.rs:218
  msgid ""
  "Forces a software (Cairo) renderer instead of the default GPU renderer. Can "
@@ -766,7 +982,7 @@
  msgstr ""
  "Tvingar en programvarurenderare (Cairo) i stället för GPU-renderaren som är "
  "standard. Kan fixa renderingsproblem som skärmflimmer vid öppnande av "
-@@ -3543,7 +3555,8 @@
+@@ -3543,7 +3560,8 @@
  #: src/repo_view/branch/lifecycle.rs:103
  #, rust-format
  msgid "Branch “{}” has unmerged commits that will be lost!"
@@ -776,7 +992,7 @@
  
  #: src/repo_view/branch/lifecycle.rs:109
  msgid "Delete Branch?"
-@@ -3785,8 +3798,8 @@
+@@ -3785,8 +3803,8 @@
  
  #: src/repo_view/cherry_pick.rs:500
  msgid ""
@@ -787,7 +1003,7 @@
  msgstr ""
  "Detta är en sammanslagningsincheckning. Välj huvudlinjesföräldern; "
  "ändringarna mot den föräldern kommer tillämpas som en ny incheckning."
-@@ -3842,8 +3855,8 @@
+@@ -3842,8 +3860,8 @@
  
  #: src/repo_view/drop.rs:191
  msgid ""
@@ -798,7 +1014,7 @@
  msgid_plural ""
  "The selected commits will be removed from history. Subsequent commits will "
  "be replayed."
-@@ -4053,15 +4066,16 @@
+@@ -4053,15 +4071,16 @@
  msgstr "Bytte namn på fjärr"
  
  #: src/repo_view/remote.rs:317
@@ -818,7 +1034,7 @@
  msgstr ""
  "Du har ej incheckade ändringar. De måste stashas innan ordningen på "
  "incheckningarna kan ändras."
-@@ -4189,8 +4203,8 @@
+@@ -4189,8 +4208,8 @@
  
  #: src/repo_view/sidebar_view.rs:500
  msgid ""
@@ -829,7 +1045,7 @@
  msgstr ""
  "Automatisk uppdatering är partiell, vissa ädringar kanske inte kommer "
  "identifieras automatiskt. Använd åtgärden Uppdatera i huvudmenyn för att "
-@@ -4212,7 +4226,8 @@
+@@ -4212,7 +4231,8 @@
  msgid "Collapse Sidebar"
  msgstr "Fäll ihop sidopanel"
  
@@ -839,7 +1055,7 @@
  #. set_visible: !cfg!(target_os = "macos"),
  #: src/repo_view/sidebar_view.rs:556 src/repo_view/sidebar_view.rs:1268
  #: src/start_screen.rs:217
-@@ -4394,7 +4409,8 @@
+@@ -4394,7 +4414,8 @@
  #: src/revert_dialog.rs:96
  msgid "Choose which parent to treat as the mainline for this revert"
  msgstr ""
@@ -849,7 +1065,7 @@
  
  #: src/revert_dialog.rs:177
  msgid "Cryptographically sign the revert commit"
-@@ -4632,8 +4648,8 @@
+@@ -4632,8 +4653,8 @@
  
  #: src/signing_dialog.rs:295
  msgid ""
@@ -860,7 +1076,7 @@
  msgstr ""
  "Inchecknings- och taggsignering är inte aktiverad för detta arkiv. "
  "Incheckningar och taggar kommer skrivas osignerade."
-@@ -4643,8 +4659,8 @@
+@@ -4643,8 +4664,8 @@
  "Set `user.signingkey` in your git config (e.g. `git config --global "
  "user.signingkey <KEY>`)."
  msgstr ""
@@ -871,7 +1087,7 @@
  
  #: src/signing_dialog.rs:389
  #, rust-format
-@@ -4664,7 +4680,8 @@
+@@ -4664,7 +4685,8 @@
  #, rust-format
  msgid "Make sure `{program}` is installed on this system (Format: {format})."
  msgstr ""
@@ -881,7 +1097,7 @@
  
  #: src/signing_dialog.rs:416
  #, rust-format
-@@ -5075,7 +5092,7 @@
+@@ -5075,7 +5097,7 @@
  
  #: src/submodules_dialog.rs:575 src/submodules_dialog.rs:678
  msgid "https://example.com/repo.git"
@@ -890,7 +1106,7 @@
  
  #: src/submodules_dialog.rs:578 src/working_copy_view/gitignore.rs:58
  msgid "Save"
-@@ -5119,8 +5136,8 @@
+@@ -5119,8 +5141,8 @@
  "This will rebase your {commits} local commit on top of {mainline}. Mainline "
  "itself will not be modified; only your local branch tip moves."
  msgid_plural ""
@@ -901,7 +1117,7 @@
  msgstr[0] ""
  "Detta kommer ombasera {commits} lokal incheckning ovanpå {mainline}. "
  "Huvudlinjen själv kommer inte ändras, endast toppen på din lokala gren "
-@@ -5302,8 +5319,8 @@
+@@ -5302,8 +5324,8 @@
  "The in-progress cherry-pick will be discarded and the working tree will be "
  "reset to its previous state."
  msgstr ""
@@ -912,7 +1128,7 @@
  
  #: src/working_copy_view/cherry_pick.rs:60
  msgid "Abort Cherry-pick"
-@@ -5335,7 +5352,8 @@
+@@ -5335,7 +5357,8 @@
  "{} files will be removed from disk. Deletions of tracked files will be "
  "staged."
  msgstr ""
@@ -922,7 +1138,7 @@
  
  #: src/working_copy_view/discard.rs:61 src/working_copy_view/discard.rs:67
  msgid "Discard Changes?"
-@@ -5407,8 +5425,8 @@
+@@ -5407,8 +5430,8 @@
  "All rebased commits will be discarded and the branch will be reset to its "
  "previous state."
  msgstr ""
@@ -933,7 +1149,7 @@
  
  #: src/working_copy_view/rebase.rs:60
  msgid "Abort Rebase"
-@@ -5553,20 +5571,18 @@
+@@ -5553,20 +5576,18 @@
  #~ msgid "<tt>until:2024-06-01</tt>: commits before this date"
  #~ msgstr "<tt>until:2024-06-01</tt>: incheckningar före detta datum"
  
@@ -963,7 +1179,7 @@
  
  #~ msgid "Searching"
  #~ msgstr "Söker"
-@@ -5652,23 +5668,23 @@
+@@ -5652,23 +5673,23 @@
  #~ msgstr "{} filer kommer att tas bort från disken och borttagningen köas."
  
  #~ msgid ""
