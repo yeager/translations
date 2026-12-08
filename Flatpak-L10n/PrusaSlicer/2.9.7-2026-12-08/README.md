@@ -313,3 +313,6 @@ Helkatalogskontrollen hittade också interpunktionsskillnaden i hintet ovan; den
 
 
 Aktuell helkatalogsgranskning i l10n-lints standardläge omfattade alla 4 120 aktiva huvudposter: 0 fel och 229 varningar. Av dem gäller 227 regeln för mellanslag kring `%1%`-platshållare som inte är procenttal, och två gäller identiska svenska pluralformer av ”förbindare”. PrintConfig-reviewkopian har 0 fel och 12 varningar: tio heuristiska kolonflaggor i omskrivna exempel/fraser och två `%1%`-platshållarflaggor. Huvudkatalogen klarar `svlang` skrivregler, anglicismkontroll och konsistenskontroll.
+
+
+Helmappan kördes genom l10n-lint i standardläge: 203 PO-filer och 12 721 aktiva poster, 0 fel och 524 varningar. Granskningen fyllde 37 saknade poster och två pluralformer i `sv-plater-review.po`, synkroniserade en saknad radbrytning i `sv-ui-review.po` och 21 äldre reviewposter vars interpunktion eller översättning avvek från huvud-PO:n. Källkodskontrollen av Plater avslöjade även en inaktuell pluralöversättning i `sv-plater-review-batch2.po`: den felaktiga anteckningstexten ersattes med singular/plural-formerna för mallförinställningar. Ändringarna är sparade och obsolete-poster har inte rörts. Full lintdata finns i `l10n-lint-all-po.json`.
