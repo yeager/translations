@@ -16,7 +16,7 @@ The other LMMS rows have not yet received a full line-by-line linguistic review.
 ## Review tools and terminology
 
 - Applied the `swedish-foss-terminology` term rule: “insticksmodul” replaces the Swedish borrowing “plugin”; product identifiers remain untouched.
-- Added `insticksmodul` with noun inflection to the local `hunspell-sv` dictionary and added its forms to `test-words.txt`, because the dictionary previously rejected the accepted term. Hunspell now accepts `insticksmodul`, `insticksmodulen`, `insticksmoduler` and `insticksmodulerna`.
+- Added `insticksmodul` with noun inflection to both local `hunspell-sv` dictionaries and added its forms to `test-words.txt`, because the dictionary previously rejected the accepted term. Hunspell now accepts `insticksmodul`, `insticksmodulen`, `insticksmoduler` and `insticksmodulerna`.
 - Ran `sv-lang` on the edited translation set. It reports a naturalness score of 10/10; the automated writing-rule output includes spacing warnings from HTML/code-formatted strings and needs contextual review during the full row pass.
 - No LMMS-specific TMX exists in the checked local TM snapshot; no unrelated TM was changed.
 
