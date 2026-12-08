@@ -10,3 +10,8 @@ Granskningen fortsätter från rad 801. Transifex-kontot har översättarroll oc
 ## Progress through row 880
 
 Rows 801–880 reviewed line by line. 154 values differ from the original baseline within rows 1–880. QA reports zero errors and four expected plural-form warnings. A refreshed full-catalog upload is pending network availability; the previous successful upload through row 800 remains verified.
+
+
+## Progress through row 960
+
+Rows 881–960 reviewed line by line. Changes through this point: 168. Transifex upload succeeded and fresh export exactly matches all 960 reviewed rows.
