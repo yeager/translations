@@ -43,15 +43,36 @@
       "sha256": "7ea73f9dd13ef3a78c85b2a03714b9bb3bd2f37ac7a2479b03e790ce272d6a0d",
       "fresh_msgfmt_build_matches_installed": true
     },
-    "menu_strings_present_in_installed_application_catalog": true
+    "menu_strings_present_in_installed_application_catalog": true,
+    "runtime_environment": {
+      "LANG": "sv_SE.UTF-8",
+      "LANGUAGE": "sv_SE:sv",
+      "LC_ALL": "sv_SE.UTF-8"
+    },
+    "platform_locale_extension": {
+      "runtime": "org.gnome.Platform.Locale/x86_64/50",
+      "locale": "sv",
+      "available_locale_dirs": [
+        "sv_SE",
+        "sv_SE.utf8"
+      ],
+      "sv_SE_LC_CTYPE": true,
+      "sv_SE_LC_MESSAGES": true
+    }
   },
   "reproduction": {
     "running_process_at_check": false,
-    "headless_flatpak_launch": "Could not start: Flatpak failed while exporting BPF with “System failure beyond the control of libseccomp”.",
-    "result": "Static source and installed-catalog checks show the required Swedish labels are present; this check could not reproduce the live English menu."
+    "headless_flatpak_command": "entrypoint --help completed and printed the 2.9.7 command help.",
+    "locale_error_detected": false,
+    "locale_fallback_used": false,
+    "flatpak_locale_a": "sv_SE and sv_SE.utf8",
+    "flatpak_locale_charmap": "UTF-8 under LC_ALL=sv_SE.UTF-8",
+    "entrypoint_note": "The Flathub entrypoint only checks LANG against locale -a if prusa-slicer --help emits its locale error. Current startup printed no locale warning, so the exact-name comparison did not activate its fallback.",
+    "headless_ui_note": "The GUI itself was not opened or visually inspected. The headless entrypoint printed an unrelated GTK theme preference AttributeError from uses-dark-theme.py.",
+    "result": "Source, selected language, runtime locale data, application MO contents, and entrypoint language selection are consistent with Swedish. A visible GUI session is still needed to verify the reported menu appearance."
   },
   "upstream_issue": {
     "filed": false,
-    "reason": "No source or translation-catalog defect was verified. The reported UI symptom remains unconfirmed in a fresh running instance, so an upstream bug report would not yet have a reproducible cause."
+    "reason": "No missing translation, invalid Swedish locale, or activated English fallback was found in the current installation. The reported menu appearance has not been visually reproduced in a live window; no upstream issue was filed without a reproducible defect."
   }
 }
