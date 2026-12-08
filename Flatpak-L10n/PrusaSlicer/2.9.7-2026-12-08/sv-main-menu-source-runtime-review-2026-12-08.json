@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-08",
+  "project": "PrusaSlicer 2.9.7 (user Flatpak installation)",
+  "question": "Configuration wizard is Swedish while the main menu was reported as English.",
+  "source_verification": {
+    "tag": "version_2.9.7",
+    "main_menu": "MainFrame.cpp builds the File/Edit/Window/View/Configuration/Help labels with _L(...). GUI/I18N.hpp maps _L to wxGetTranslation, so these labels use the application gettext catalog.",
+    "catalog_loading": "GUI_App.cpp adds localization_dir() as a wx translation lookup prefix and calls m_wxLocale->AddCatalog(SLIC3R_APP_KEY) after setting the selected language.",
+    "catalog_build": "CMakeLists.txt merges the language-specific PrusaSlicer PO and wxWidgets PO with msgcat --use-first; the application loads the resulting PrusaSlicer catalog.",
+    "sources": [
+      "https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/src/slic3r/GUI/MainFrame.cpp#L1635",
+      "https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/src/slic3r/GUI/I18N.hpp#L8",
+      "https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/src/slic3r/GUI/GUI_App.cpp#L2310",
+      "https://github.com/prusa3d/PrusaSlicer/blob/version_2.9.7/CMakeLists.txt#L2290"
+    ]
+  },
+  "menu_translation": {
+    "&File": "&Arkiv",
+    "&Edit": "&Redigera",
+    "&Window": "&Fönster",
+    "&View": "&Visa",
+    "&Configuration": "&Konfiguration",
+    "&Help": "&Hjälp"
+  },
+  "installed_flatpak": {
+    "application_id": "com.prusa3d.PrusaSlicer",
+    "version": "2.9.7",
+    "deployment_commit": "22caa5995fef8170cbed1d404f993996e5552e47159391666a7b096a85d8f641",
+    "config_translation_language": "sv_SE",
+    "flatpak_overrides": {
+      "LANGUAGE": "sv_SE:sv",
+      "LC_ALL": "sv_SE.UTF-8"
+    },
+    "application_catalog": {
+      "path": "share/PrusaSlicer/localization/sv/PrusaSlicer.mo",
+      "entries": 6066,
+      "sha256": "ce4db6a83bf13b95c439cb6de7798c53c69b1293d95cd95ce7396d0a556fe7dc",
+      "fresh_msgfmt_build_matches_installed": true
+    },
+    "wx_catalog": {
+      "path": "share/PrusaSlicer/localization/wx_locale/sv.mo",
+      "entries": 2035,
+      "sha256": "7ea73f9dd13ef3a78c85b2a03714b9bb3bd2f37ac7a2479b03e790ce272d6a0d",
+      "fresh_msgfmt_build_matches_installed": true
+    },
+    "menu_strings_present_in_installed_application_catalog": true
+  },
+  "reproduction": {
+    "running_process_at_check": false,
+    "headless_flatpak_launch": "Could not start: Flatpak failed while exporting BPF with “System failure beyond the control of libseccomp”.",
+    "result": "Static source and installed-catalog checks show the required Swedish labels are present; this check could not reproduce the live English menu."
+  },
+  "upstream_issue": {
+    "filed": false,
+    "reason": "No source or translation-catalog defect was verified. The reported UI symptom remains unconfirmed in a fresh running instance, so an upstream bug report would not yet have a reproducible cause."
+  }
+}

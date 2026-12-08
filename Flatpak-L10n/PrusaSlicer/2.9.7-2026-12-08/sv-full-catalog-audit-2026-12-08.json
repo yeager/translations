@@ -8,9 +8,9 @@
   "main_po_empty_singular": 0,
   "main_po_plural_entries_with_filled_forms": 41,
   "main_po_msgfmt_check_format": "passed",
-  "wx_po_active_entries": 1891,
+  "wx_po_active_entries": 2035,
   "wx_po_msgfmt_check_format": "passed",
-  "installed_main_mo_active_entries": 5902,
+  "installed_main_mo_active_entries": 6066,
   "installed_main_mo_translation_mismatches": 0,
   "review_po_active_translation_mismatches_against_main": 0,
   "style_checks": {
@@ -21,19 +21,17 @@
       "Edit": "Redigera"
     }
   },
-  "translation_changes_made": 2,
+  "translation_changes_made": 34,
   "review_file": "sv-full-catalog-audit-review.po",
-  "conclusion": "Two source-verified corrections: Swedish plural agreement in the wipe tower warning and the short label for minimum chamber temperature. Main PO, review copies, and installed MO match.",
+  "conclusion": "Thirty-four source-verified lexical corrections plus 144 completed context-qualified wxWidgets translations across PrusaSlicer and its wxWidgets catalog.",
   "corrected_entry": "The Wipe Tower currently supports the non-soluble supports only if they are printed with the current extruder without triggering a tool change. (both support_material_extruder and support_material_interface_extruder need to be set to 0).",
   "corrected_translation": "Rensningstornet stöder för närvarande olösliga stöd endast om de skrivs ut med den aktiva extrudern utan verktygsbyte. (Både support_material_extruder och support_material_interface_extruder måste vara 0).",
   "full_directory_lint": {
-    "po_files_checked": 207,
-    "active_entries_checked": 12749,
+    "po_files_checked": 210,
+    "active_entries_checked": 19146,
     "errors": 0,
-    "warnings": 528,
-    "historical_before_review_file_excluded": "wx-locale-sv-before-review.po",
-    "additional_same_plurals_warnings_from_review_artifacts": 2,
-    "additional_placeholder_warnings_from_review_artifacts": 2
+    "warnings": 770,
+    "historical_before_review_file_excluded": "wx-locale-sv-before-review.po"
   },
   "additional_correction": {
     "source": "Minimal",
@@ -50,6 +48,166 @@
       "source": "Minimal",
       "translation": "Lägsta",
       "reason": "Short label for chamber_minimal_temperature, whose full label is “Chamber minimal temperature”. Verified against PrintConfig.cpp:655-656."
+    },
+    {
+      "source": "Default base angle for infill orientation. Cross-hatching will be applied to this. Bridges will be infilled using the best direction Slic3r can detect, so this setting does not affect them.",
+      "translation": "Standardvinkel för utfyllnadens riktning. Korslagda linjer utgår från den här vinkeln. Bryggor fylls i den bästa riktning som PrusaSlicer kan upptäcka, så inställningen påverkar inte dem.",
+      "reason": "Source uses detect in this context; replaced identifiera with upptäcka."
+    },
+    {
+      "source": "If enabled, PrusaSlicer detects obstacles along the travel path and makes the slope steeper in case an obstacle might be hit during the initial phase of the travel.",
+      "translation": "När det här är aktiverat upptäcker PrusaSlicer hinder längs förflyttningsvägen och gör lutningen brantare om det finns risk för kollision med ett hinder i början av förflyttningen.",
+      "reason": "Source uses detects for collision avoidance; replaced identifiera with upptäcka."
+    },
+    {
+      "source": "Decimal",
+      "translation": "Decimaltecken",
+      "reason": "wxWidgets keyboard-key context; consistent with Num decimaltecken."
+    },
+    {
+      "source": "Roman",
+      "translation": "Antikva",
+      "reason": "wxWidgets defines this as a formal serif font family; Swedish typographic terminology."
+    },
+    {
+      "source": "Swiss",
+      "translation": "Linjär",
+      "reason": "wxWidgets defines this as sans-serif; Swedish terminology uses linjär."
+    },
+    {
+      "source": "Modern",
+      "translation": "Fast teckenbredd",
+      "reason": "wxWidgets defines this family as fixed pitch."
+    },
+    {
+      "source": "Impossible to create a rich edit control, using simple text control instead. Please reinstall riched32.dll",
+      "translation": "Det går inte att skapa ett formaterat redigeringsfält. I stället används ett vanligt textfält. Installera om riched32.dll",
+      "reason": "Källan avser ett formaterat Windows-redigeringsfält och ett enkelt reservfält. Översättningen beskriver funktionen på svenska."
+    },
+    {
+      "source": "Invalid value %ld for a boolean key \"%s\" in config file.",
+      "translation": "Ogiltigt värde %ld för den booleska nyckeln \"%s\" i konfigurationsfilen.",
+      "reason": "config file ändrades till konfigurationsfil."
+    },
+    {
+      "source": "Line %lu of map file \"%s\" has invalid syntax, skipped.",
+      "translation": "Rad %lu i mappningsfilen \"%s\" har ogiltig syntax; raden hoppas över.",
+      "reason": "map file är en mappningsfil; den felaktiga raden hoppas över."
+    },
+    {
+      "source": "The object maximum height.",
+      "translation": "Objektets maximala höjd.",
+      "reason": "Rättade felaktig sammansättning maximumhöjd till objektets maximala höjd."
+    },
+    {
+      "source": "Units for the maximum object height.",
+      "translation": "Enheter för objektets maximala höjd.",
+      "reason": "Samma term korrigerades konsekvent till objektets maximala höjd."
+    },
+    {
+      "source": "EOF while reading from inotify descriptor",
+      "translation": "Filslut vid läsning från inotify-fildeskriptorn",
+      "reason": "Källan avser ett OS-fildeskriptorvärde. Använd etablerad term fildeskriptor."
+    },
+    {
+      "source": "Error closing epoll descriptor",
+      "translation": "Fel vid stängning av epoll-fildeskriptorn",
+      "reason": "epoll-descriptor är en fildeskriptor; använd etablerad svensk term."
+    },
+    {
+      "source": "Failed to add descriptor %d to epoll descriptor %d",
+      "translation": "Kunde inte lägga till fildeskriptor %d i epoll-fildeskriptorn %d",
+      "reason": "Båda descriptor-värdena är fildeskriptorer."
+    },
+    {
+      "source": "Failed to create epoll descriptor",
+      "translation": "Kunde inte skapa en epoll-fildeskriptor",
+      "reason": "epoll skapar en fildeskriptor."
+    },
+    {
+      "source": "Failed to modify descriptor %d in epoll descriptor %d",
+      "translation": "Kunde inte ändra fildeskriptor %d i epoll-fildeskriptorn %d",
+      "reason": "Båda descriptor-värdena är fildeskriptorer."
+    },
+    {
+      "source": "Failed to unregister descriptor %d from epoll descriptor %d",
+      "translation": "Kunde inte avregistrera fildeskriptor %d från epoll-fildeskriptorn %d",
+      "reason": "Båda descriptor-värdena är fildeskriptorer."
+    },
+    {
+      "source": "Unable to read from inotify descriptor",
+      "translation": "Kan inte läsa från inotify-fildeskriptorn",
+      "reason": "inotify använder en fildeskriptor."
+    },
+    {
+      "source": "Waiting for IO on epoll descriptor %d failed",
+      "translation": "Väntan på I/O på epoll-fildeskriptorn %d misslyckades",
+      "reason": "IO normaliserades till svensk teknisk skrivning I/O; epoll descriptor till epoll-fildeskriptor."
+    },
+    {
+      "source": "can't close file descriptor %d",
+      "translation": "kan inte stänga fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor."
+    },
+    {
+      "source": "can't determine if the end of file is reached on descriptor %d",
+      "translation": "kan inte avgöra om filslutet har nåtts på fildeskriptor %d",
+      "reason": "descriptor avser filens fildeskriptor."
+    },
+    {
+      "source": "can't find length of file on file descriptor %d",
+      "translation": "kan inte hitta filens längd via fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor."
+    },
+    {
+      "source": "can't flush file descriptor %d",
+      "translation": "kan inte tömma bufferten för fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor; flush översattes efter funktionen som tömning av buffert."
+    },
+    {
+      "source": "can't get seek position on file descriptor %d",
+      "translation": "kan inte hämta filpositionen för fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor; seek position återges som filposition."
+    },
+    {
+      "source": "can't read from file descriptor %d",
+      "translation": "kan inte läsa från fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor."
+    },
+    {
+      "source": "can't seek on file descriptor %d",
+      "translation": "kan inte ändra filpositionen för fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor; seek återges som ändring av filposition."
+    },
+    {
+      "source": "can't write to file descriptor %d",
+      "translation": "kan inte skriva till fildeskriptor %d",
+      "reason": "file descriptor är fildeskriptor."
+    },
+    {
+      "source": "Unicode 16 bit Big Endian (UTF-16BE)",
+      "translation": "Unicode, 16 bitar, rak byteordning (UTF-16BE)",
+      "reason": "wxWidgets file-encoding label; source callsite in fmapbase.cpp confirmed that this names byte order. Swedish byte-order terminology used, with standard UTF code retained."
+    },
+    {
+      "source": "Unicode 16 bit Little Endian (UTF-16LE)",
+      "translation": "Unicode, 16 bitar, omvänd byteordning (UTF-16LE)",
+      "reason": "wxWidgets file-encoding label; source callsite in fmapbase.cpp confirmed that this names byte order. Swedish byte-order terminology used, with standard UTF code retained."
+    },
+    {
+      "source": "Unicode 32 bit Big Endian (UTF-32BE)",
+      "translation": "Unicode, 32 bitar, rak byteordning (UTF-32BE)",
+      "reason": "wxWidgets file-encoding label; source callsite in fmapbase.cpp confirmed that this names byte order. Swedish byte-order terminology used, with standard UTF code retained."
+    },
+    {
+      "source": "Unicode 32 bit Little Endian (UTF-32LE)",
+      "translation": "Unicode, 32 bitar, omvänd byteordning (UTF-32LE)",
+      "reason": "wxWidgets file-encoding label; source callsite in fmapbase.cpp confirmed that this names byte order. Swedish byte-order terminology used, with standard UTF code retained."
+    },
+    {
+      "source": "Solid",
+      "translation": "Heldragen",
+      "reason": "wxWidgets rich-text border style; source lists it alongside Dotted and Dashed in richtextborderspage.cpp:611-613."
     }
   ],
   "plural_and_spellcheck_review": {
@@ -67,5 +225,146 @@
     "source": "Upload has failed. There is no suitable storage found at %1%",
     "review": "The two entries differ in trailing space because both are concatenated with error_msg in source code; PrusaConnect source preserves the trailing space. No translation correction required.",
     "review_file": "sv-full-catalog-audit-review.po"
+  },
+  "language_review_followup": {
+    "entries_reviewed": 3,
+    "translations_changed": 2,
+    "valid_swedish_unchanged": 1,
+    "trigger": "svlang flagged identifiera; source context reviewed",
+    "review_po": "sv-identifiera-source-review.po",
+    "catalog_active_entries": 4120,
+    "empty_translations": 0,
+    "fuzzy_translations": 0
+  },
+  "installed_mo_verification": {
+    "catalog_items": 6066,
+    "main_po_translation_forms_checked": 4161,
+    "mismatches": 0,
+    "compiled_from": "PrusaSlicer_sv.po and wx-locale-sv-review.po"
+  },
+  "validation_after_language_review": {
+    "msgfmt_check_format": "passed",
+    "l10n_lint_main_po": {
+      "files": 1,
+      "entries": 4120,
+      "errors": 0,
+      "warnings": 229,
+      "placeholder_percent_spacing_warnings": 227,
+      "valid_same_plural_warnings": 2
+    },
+    "svlang": {
+      "naturalness_score": 9.2,
+      "anglicism_count": 0,
+      "writing_rule_findings": 306,
+      "review_note": "Percent-spacing findings largely concern the literal %1% format placeholders; the identifiera suggestion was checked in source context."
+    },
+    "hunspell_sv_SE_reviewed_strings": [
+      "PrusaSlicer was the only unrecognized token in the two changed sentences; it is the product name."
+    ]
+  },
+  "wx_catalog_review": {
+    "source": "Prusa-pinned wxWidgets 5462e7d7cfac645926188443e842171e107b312c",
+    "active_entries": 2035,
+    "blank_only_entry": 1,
+    "blank_only_entry_reason": "The source and target contain exactly one space; richtextstyledlg.cpp uses it as a layout spacer. It is not a missing translation.",
+    "fuzzy": 0,
+    "translations_changed": 4,
+    "review_po": "sv-wx-catalog-review.po",
+    "corrections": {
+      "Decimal": "Decimaltecken",
+      "Roman": "Antikva",
+      "Swiss": "Linjär",
+      "Modern": "Fast teckenbredd"
+    },
+    "font_family_semantics": {
+      "Roman": "formal serif -> Antikva",
+      "Swiss": "sans-serif -> Linjär",
+      "Modern": "fixed pitch -> Fast teckenbredd"
+    },
+    "false_positive_findings": {
+      "strikethrough": "leading source space retained in concatenated description",
+      "Num .": "keyboard decimal key label, not sentence punctuation",
+      "xxxx": "sample glyph placeholder"
+    },
+    "swedish_terminology_source": "Myndigheternas skrivregler, avsnitt 11.3.1, for antikva and linjär.",
+    "l10n_lint": {
+      "files": 1,
+      "entries": 2035,
+      "errors": 0,
+      "warnings": 5,
+      "warning_context": "Four end-stop checks for the Num . keyboard key label and one intentional trailing space in the KP_ prefix; comments explain both cases.",
+      "installed_mo_match": "passed for 2035 catalog entries including contexts"
+    },
+    "svlang": {
+      "naturalness_score": 10.0,
+      "anglicism_count": 0,
+      "one_spelling_flag": "xxxx is a glyph sample placeholder"
+    },
+    "translation_changes": 25,
+    "source_context_corrections": {
+      "Impossible to create a rich edit control, using simple text control instead. Please reinstall riched32.dll": "Det går inte att skapa ett formaterat redigeringsfält. I stället används ett vanligt textfält. Installera om riched32.dll",
+      "Invalid value %ld for a boolean key \"%s\" in config file.": "Ogiltigt värde %ld för den booleska nyckeln \"%s\" i konfigurationsfilen.",
+      "Line %lu of map file \"%s\" has invalid syntax, skipped.": "Rad %lu i mappningsfilen \"%s\" har ogiltig syntax; raden hoppas över.",
+      "The object maximum height.": "Objektets maximala höjd.",
+      "Units for the maximum object height.": "Enheter för objektets maximala höjd.",
+      "EOF while reading from inotify descriptor": "Filslut vid läsning från inotify-fildeskriptorn",
+      "Error closing epoll descriptor": "Fel vid stängning av epoll-fildeskriptorn",
+      "Failed to add descriptor %d to epoll descriptor %d": "Kunde inte lägga till fildeskriptor %d i epoll-fildeskriptorn %d",
+      "Failed to create epoll descriptor": "Kunde inte skapa en epoll-fildeskriptor",
+      "Failed to modify descriptor %d in epoll descriptor %d": "Kunde inte ändra fildeskriptor %d i epoll-fildeskriptorn %d",
+      "Failed to unregister descriptor %d from epoll descriptor %d": "Kunde inte avregistrera fildeskriptor %d från epoll-fildeskriptorn %d",
+      "Unable to read from inotify descriptor": "Kan inte läsa från inotify-fildeskriptorn",
+      "Waiting for IO on epoll descriptor %d failed": "Väntan på I/O på epoll-fildeskriptorn %d misslyckades",
+      "can't close file descriptor %d": "kan inte stänga fildeskriptor %d",
+      "can't determine if the end of file is reached on descriptor %d": "kan inte avgöra om filslutet har nåtts på fildeskriptor %d",
+      "can't find length of file on file descriptor %d": "kan inte hitta filens längd via fildeskriptor %d",
+      "can't flush file descriptor %d": "kan inte tömma bufferten för fildeskriptor %d",
+      "can't get seek position on file descriptor %d": "kan inte hämta filpositionen för fildeskriptor %d",
+      "can't read from file descriptor %d": "kan inte läsa från fildeskriptor %d",
+      "can't seek on file descriptor %d": "kan inte ändra filpositionen för fildeskriptor %d",
+      "can't write to file descriptor %d": "kan inte skriva till fildeskriptor %d"
+    },
+    "terminology_csv": "prusaslicer-terminology.csv",
+    "file_descriptor_term": "fildeskriptor; verified against Swedish technical usage and KTH material.",
+    "plural_review": {
+      "plural_entries_reviewed": 3,
+      "invariant_byte_plural": "byte",
+      "all_plural_forms_complete": true
+    },
+    "complete_catalog_check": {
+      "active_entries": 2035,
+      "missing_singular_translations": 0,
+      "missing_plural_forms": 0,
+      "fuzzy": 0,
+      "whitespace_only_layout_string": 1
+    },
+    "hunspell_findings": [
+      "riched32.dll is a filename",
+      "fildeskriptor is a Swedish technical term, checked against KTH course material and Swedish utility translations",
+      "epoll and inotify are technical identifiers"
+    ],
+    "contextual_entries_completed": 144
+  },
+  "installed_wx_mo_verification": {
+    "catalog_items": 2035,
+    "translation_forms_checked": 2035,
+    "mismatches": 0
+  },
+  "installed_main_mo_verification": {
+    "catalog_items": 6066,
+    "translation_forms_checked": 6066,
+    "mismatches": 0
+  },
+  "review_copy_corrections": {
+    "wx_review_entries_synced": 25,
+    "reason": "The review PO contained stale proposed translations; entries were synchronized to final wx catalog values."
+  },
+  "wx_context_entries_completed": 144,
+  "full_wx_context_audit": {
+    "pinned_wx_context_entries": 144,
+    "missing_context_entries_before_review": 144,
+    "missing_context_entries_after_review": 0,
+    "review_entries_added": 144,
+    "obsolete_source_entries_modified": 0
   }
 }
