@@ -265,3 +265,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-color-change-data-wording-review.po` — förbättrade tre dialogtexter om sparade färgbyten: ”De sparade uppgifterna om färgbyten gäller …”. Verifierat mot lägeshanteringen i `TickCodesManager.cpp`; uppdaterade den befintliga reviewkopian.
 
 - Utökade `sv-hunspell-followup-review.po` och termlistan med källkontrollerade PrusaSlicer-termer: båganpassning, decimeringsgrad, glappfyllning, bikakemönster, enlagersläge, stifthuvud, perimetergenerator, spolvikt och överhängsperimeter.
+
+- `sv-hunspell-followup-review.po` — rättade ”knutavvikelse” enligt termlistans ”riktningsavvikelse”, ”icke-manifolda kanter” till den etablerade formen ”icke-manifoldkanter”, förtydligade perimeterbanan i lagret ovanför och skrev om ZIP-felet som ”Återanropet för skrivning misslyckades”. Kontrollerat mot källkod och svenska FOSS-termer.
