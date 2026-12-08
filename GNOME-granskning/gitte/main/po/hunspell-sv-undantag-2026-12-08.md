@@ -52,3 +52,20 @@ Samtliga ord förekommer i sammanhanget för inställningarna som granskats.
 ## Batch 012
 
 - `Cherry-pick` — etablerad benämning på Git-åtgärden som tillämpar en vald incheckning på aktuell gren.
+
+## Batch 013
+
+- `gitignore`, `.gitignore`, `Git`, `LFS`, `no-ff` — filnamn, produktnamn och fast Git-flagga.
+- `stashen`, `Stasha` — etablerad Gitte-term för Git-stash; stash-åtgärderna i denna batch följer samma term.
+- `Ombasera`, `ombasering` — svensk verbform och substantiv för Git-rebase.
+- `source`, `branch` — oförändrade identifierarnamn inuti `{source}` och `{branch}`.
+- `xdg-desktop-portal` — oförändrat systemkomponentnamn.
+
+
+## Batch 014
+
+- `ändringsvy` — svensk sammansättning för vyn med arbetskopians ändringar.
+- `stashar`, `stasharna` — svenska böjningsformer av Git-termen `stash`.
+- `Git-identitet` — sammansättning med produktnamnet Git.
+- `value` — oförändrat variabelnamn inne i platshållaren `{value}`.
+- `Standardvy` — sammansättning som används i inställningsetiketten för standardvyn.

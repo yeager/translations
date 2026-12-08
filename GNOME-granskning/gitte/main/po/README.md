@@ -4,11 +4,12 @@
 - Uppströmskälla: `https://codeberg.org/ckruse/Gitte`, gren `main`, hämtad 2026-12-08; källrevision `c2f0604c462d689528090d9a1412c9ed15212ffe`.
 - Aktuell POT: 1 133 poster; SHA-256 `bbcd3a91689b1d59b69fa85ffeb9f538fa111d631e2736d6aadb603219eb0c8b`.
 - Senaste sammanslagna uppladdning 1581410: 1 133 översatta, 0 fuzzy, 0 oöversatta. Damned Lies aktuella arbetsfil visar 0 översatta, 0 fuzzy och 1 133 oöversatta; det är arbetskopian, inte den tidigare inskickade filen.
-- Lokal radgranskning: 480/1 133 rader granskade; 653 återstår. Batch 008 är återställd ur verifierad TM och har inte granskats om. Batch 009 omfattar rader 321–360; batch 010 omfattar 361–400; batch 011 omfattar 401–440.
-- Batchar 001–012: rättelser/oförändrade — 001 21/19; 002 35/5; 003 36/4; 004 26/14; 005 16/24; 006 15/25; 007 4/36; 008 15/25; 009 15/25; 010 18/22; 011 8/32; 012 28/12. Inga nya översättningar behövdes.
-- Totalt 239 PO-poster skiljer sig från senaste sammanslagning 1581410.
-- Batch 010: l10n-lint 0 fel/varningar och 2 informativa längdnoter; Hunspell-SV:s `PATH` och `.psd` dokumenterade. Platshållare, kodformat, sökvägar, acceleratorer och radbrytningar godkända. `msgcmp --use-fuzzy` mot senaste POT godkänd. `msgfmt --check` väntar tills alla 1 133 rader är radgranskade.
-- GNOME-TM uppdaterad och verifierad på `yeager/swedish-tm/main` genom batch 012, commit `156e03f5233531b349799a8af751daf825417b80`; 480 rader från Gitte main finns i rotgruppen och de senaste 40 i komponentgruppen. [Kumulativ TM-rapport](tm-update-2026-12-08.json) · [batch 012](tm-update-batch-012-report-2026-12-08.json).
+- Lokal radgranskning: 560/1 133 rader granskade; 573 återstår. Batch 008 är återställd ur verifierad TM och har inte granskats om. Batch 009 omfattar rader 321–360; batch 010 omfattar 361–400; batch 011 omfattar 401–440; batch 012 omfattar 441–480; batch 013 omfattar 481–520; batch 014 omfattar 521–560.
+- Batchar 001–014: rättelser/oförändrade — 001 21/19; 002 35/5; 003 36/4; 004 26/14; 005 16/24; 006 15/25; 007 4/36; 008 15/25; 009 15/25; 010 18/22; 011 8/32; 012 28/12; 013 15/25; 014 19/21. Inga nya översättningar behövdes.
+- Totalt 273 aktiva PO-poster skiljer sig från senaste sammanslagning 1581410.
+- Batch 010: l10n-lint 0 fel/varningar och 2 informativa längdnoter; Hunspell-SV:s `PATH` och `.psd` dokumenterade. Platshållare, kodformat, sökvägar, acceleratorer och radbrytningar godkända.
+- Batch 014: l10n-lint 0 fel/varningar; `msgcmp --use-fuzzy` godkänd. Platshållare, markup, URL:er, radbrytningar och acceleratorer godkända. Hunspell-SV:s tekniska undantag dokumenteras. `msgfmt --check` väntar tills alla 1 133 rader är radgranskade.
+- GNOME-TM uppdaterad genom batch 014 (raderna 481–560) och verifierad på `yeager/swedish-tm/main`, commit `262d5d0d2017d289f3b762307b9456468e9c8a54`; SHA-256 `0b9f248c0801c8577d04a3b4bc09ea9fc3bbf273aebcc050a6bbc017690a3aa8`. Gitte main täcks t.o.m. rad 560 i rotgruppen och batch 013–014 i komponentgruppen. [Kumulativ TM-rapport](tm-update-2026-12-08.json) · [batch 014](tm-update-batch-014-report-2026-12-08.json).
 - Hunspell-SV kördes på batcharna; tekniska produktnamn, Git-termer, sammansättningar och variabelnamn dokumenteras i [undantagslistan](hunspell-sv-undantag-2026-12-08.md).
 - Ingen aktiv reservation enligt aktuell aktivitetssida. Inget har skickats in till GNOME.
 
@@ -24,7 +25,7 @@ Gitte skickades till Damned Lies 2026-11-23 med kommentaren `Granskad och klar`.
 
 - [Originalfil före omgranskning](gitte.main.sv.original-2026-12-08.po)
 - [Senaste sammanslagna PO](gitte.main.latest-merged-current-2026-12-08.po)
-- [Granskad PO, lokal, 400 rader granskade](gitte.main.sv.reviewed-2026-12-08.po)
+- [Granskad PO, lokal, 560 rader granskade](gitte.main.sv.reviewed-2026-12-08.po)
 - [Unified diff](gitte.main.sv.review-2026-12-08.diff)
 - [Samlad radlogg](reviewed-entries-2026-12-08.tsv)
 
@@ -42,3 +43,5 @@ Gitte skickades till Damned Lies 2026-11-23 med kommentaren `Granskad och klar`.
 - [Batch 010 TSV](batch-010-reviewed-2026-12-08.tsv) · [lint](batch-010-l10n-lint-2026-12-08.json) · [l10n-lint](batch-010-l10n-lint-2026-12-08.json) · [skyddat innehåll](batch-010-protected-content-2026-12-08.json)
 - [Batch 011 TSV](batch-011-reviewed-2026-12-08.tsv) · [rapport](batch-011-report.md) · [l10n-lint](batch-011-l10n-lint-2026-12-08.json) · [skyddat innehåll](batch-011-protected-content-2026-12-08.json)
 - [Batch 012 TSV](batch-012-reviewed-2026-12-08.tsv) · [rapport](batch-012-report.md) · [l10n-lint](batch-012-l10n-lint-2026-12-08.json) · [skyddat innehåll](batch-012-protected-content-2026-12-08.json)
+- [Batch 013 TSV](batch-013-reviewed-2026-12-08.tsv) · [rapport](batch-013-report.md) · [l10n-lint](batch-013-l10n-lint-2026-12-08.json) · [skyddat innehåll](batch-013-protected-content-2026-12-08.json)
+- [Batch 014 TSV](batch-014-reviewed-2026-12-08.tsv) · [rapport](batch-014-report.md) · [l10n-lint](batch-014-l10n-lint-2026-12-08.json) · [skyddat innehåll](batch-014-protected-content-2026-12-08.json)
