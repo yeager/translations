@@ -1,0 +1,42 @@
+{
+  "review_date": "2026-12-07",
+  "scope": "Verify unchanged pitch-name strings in the MuseScore Studio 4.7.8 Swedish (sv) main catalog.",
+  "locale_metadata": {
+    "source": "languages.json in the saved MuseScore 4.7.8 catalog snapshot",
+    "sv": "Svenska (modern)",
+    "sv_SE": "Svenska (traditionell)",
+    "scope_note": "Only sv is the target locale; sv_SE is not edited."
+  },
+  "method": [
+    "Read the sv catalog entries in global/noteName and global/pitchName and compared source and target text.",
+    "Checked src/framework/global/utils.cpp: pitchToString() selects the sharpNotes or flatNotes table and returns translations through global/noteName and global/pitchName.",
+    "Checked the Swedish MuseScore 4 handbook's separate optional notehead scheme named Tyska notnamn."
+  ],
+  "findings": [
+    {
+      "context": "global/noteName",
+      "messages": 17,
+      "source_equals_target": 17,
+      "review": "The current Swedish-modern forms B and B♭ are intentional; do not convert them to H and B."
+    },
+    {
+      "context": "global/pitchName",
+      "messages": 223,
+      "source_equals_target": 223,
+      "review": "Octave-labelled pitch names follow the same Swedish-modern convention; B, B♭ and enharmonic forms remain source-identical."
+    },
+    {
+      "context": "EditPitchBase",
+      "review": "The B key label identifies the selected pitch name and remains B for the modern sv locale."
+    }
+  ],
+  "decision": "No catalog strings changed. The identical note labels are correct for sv (Svenska (modern)); applying the H/B mapping would impose the traditional/German naming style. MuseScore documents Tyska notnamn as a separate optional notehead scheme, not a global replacement for the sv locale.",
+  "sources": [
+    "https://musescore.org/sv/print/book/export/html/329209",
+    "https://github.com/musescore/MuseScore/blob/v4.7.8/src/framework/global/utils.cpp"
+  ],
+  "qa": {
+    "catalog_xml": "valid",
+    "translation_changes": 0
+  }
+}

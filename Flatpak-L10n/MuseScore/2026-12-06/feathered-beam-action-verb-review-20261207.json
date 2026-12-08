@@ -1,0 +1,32 @@
+{
+  "date": "2026-12-07",
+  "context": "action",
+  "changes": [
+    {
+      "source": "Feathered beam, decelerate",
+      "previous": "Solfjäderbalk, decelererande",
+      "revised": "Solfjäderbalk, decelerera"
+    },
+    {
+      "source": "Feathered beam, accelerate",
+      "previous": "Solfjäderbalk, accelererande",
+      "revised": "Solfjäderbalk, accelerera"
+    }
+  ],
+  "review": "These are command/action labels in notationuiactions.cpp. The same action family already translates the imperative forms as “Infoga solfjäderbalk: accelerera/decelerera” and the Inspector labels as “Accelerera/Decelerera”. The participles were inconsistent with the source commands and established UI forms. Hunspell flags “decelerera”; it was retained after checking Bonniers Swedish Dictionary, which defines it as “minska hastigheten”.",
+  "terminology": "Kept solfjäderbalk and aligned the verbs to accelerera/decelerera.",
+  "reference": "MuseScore Studio Handbook, Feathered beams: https://handbook.musescore.org/notation/rhythm-meter-and-measures/beams; Bonniers Swedish Dictionary entry for decelerera: https://www.synonymer.se/sv-syn/decelerera",
+  "checks": {
+    "Hunspell sv_SE": "Follow-up: decelerera is now present and accepted by Hunspell. See decelerera-hunspell-verification-qa-20261207.json.",
+    "l10n_lint": "no new errors or warnings",
+    "source": "unchanged; both labels verified against action context and parallel controls",
+    "sv_SE": "untouched"
+  },
+  "hunspell_followup": {
+    "date": "2026-12-07",
+    "result": "The previously flagged word was added to Hunspell-sv. Current Hunspell 1.7.3 accepts “decelerera” as correctly spelled.",
+    "repository": "yeager/hunspell-sv, branch codex/add-decelerera; commit f0d151d7 (present on origin/codex/add-decelerera).",
+    "evidence": "The term is present in reviewed-custom-terms.txt, sv_SE.dic and sv_SE_expanded.dic. Interactive check with hunspell -d ./sv_SE -p /dev/null -a returns * for decelerera.",
+    "scope": "Verification of the base form requested for the MuseScore feathered-beam command."
+  }
+}
