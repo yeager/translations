@@ -548,4 +548,6 @@ I den svenska GM-trumljudskartan behölls även *Vibraslap*, *Cabasa*, *Maracas*
 
 De två identiska *Hammer-on/pull-off*-etiketterna i åtgärds- och inspektörsvyn behölls. Svenska gitarrkällor använder termerna och anger att etablerade svenska motsvarigheter saknas. Se `hammer-on-pull-off-swedish-usage-review-20261208.json`.
 
-De två *Dip*-etiketterna och de två *Scoop*-etiketterna för svajarmseffekter fick beskrivande svenska namn enligt källkommentarerna: **Sänkning och återgång med svajarm** respektive **Uppglidning med svajarm**. *Pre-bend* behölls eftersom svenska gitarrkällor saknar en etablerad svensk motsvarighet. Uppdaterade även ordlista, diff och TMX. Se `tremolo-bar-gestures-localization-review-20261208.json`.
+De två *Dip*-etiketterna och de två *Scoop*-etiketterna för svajarmseffekter fick beskrivande svenska namn enligt källkommentarerna: **Sänkning och återgång med svajarm** respektive **Glidning uppåt med svajarm**. *Pre-bend* behölls eftersom svenska gitarrkällor saknar en etablerad svensk motsvarighet. Uppdaterade även ordlista, diff och TMX. Se `tremolo-bar-gestures-localization-review-20261208.json`.
+
+Vid språkkontrollen ersattes den sällsynta formen *uppglidning* med **glidning uppåt**, som används i den svenska MuseScore-handboken och godkänns av svlang och Hunspell-sv.
