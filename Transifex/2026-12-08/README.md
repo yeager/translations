@@ -1,6 +1,6 @@
 # Transifex svenskgranskning – inventering 2026-12-08
 
-Inventering via Transifex API: 76 åtkomliga organisationer, 293 projekt, varav 241 har svenska aktiverat. Efter tillämpning av aktiva pauser ingår 228 projekt med 2 141 resurser och 788,619 strängar. API-statistiken visar 131,344 oöversatta strängar och 163,406 strängar markerade som granskade (efter att bareFTP, waittimer, TransitBuddy, SignBridge och ANPR Viewer färdiggranskades; Nextcloud-biblioteket är språkgranskat men inte flaggat).
+Inventering via Transifex API: 76 åtkomliga organisationer, 293 projekt, varav 241 har svenska aktiverat. Efter tillämpning av aktiva pauser ingår 228 projekt med 2 141 resurser och 788,619 strängar. API-statistiken visar 131,344 oöversatta strängar och 163,419 strängar markerade som granskade (efter att sex projekt markerats som granskade; Nextcloud-biblioteket är språkgranskat men inte flaggat).
 
 Projekt som ska vänta eller hoppas över: Cataclysm-DDA; alla Python-dokumentationsprojekt; Shattered Pixel Dungeon; MATE; QGIS-dokumentationen. QGIS Desktop och QGIS Website är kvar i omfattningen. MuseScore Studio finns kvar; ingen separat handboksresurs ingår i denna inventering. GNOME L10n på Transifex ingår.
 
@@ -20,6 +20,8 @@ Transifex `reviewed`-statistik är bara serverns granskningsflagga, inte en full
 
 ## Manuell radgranskat i denna arbetsperiod
 
-Totalt **463 rader** har kontrollerats manuellt: LMMS 365, bareFTP 6, waittimer 4, TransitBuddy 6, SignBridge 13, Nextcloud password confirmation library 8 och ANPR Viewer 61. `manual_reviewed_this_run` i `project-scope.csv` skiljer dessa granskningar från Transifex serverflaggor. Alla ändringar och radkvitton ligger i respektive projektmapp. Nextcloud-biblioteket är språkgranskat, men Transifex nekade flaggning med HTTP 403.
+Totalt **476 rader** har kontrollerats manuellt: LMMS 365, bareFTP 6, waittimer 4, TransitBuddy 6, SignBridge 13, Nextcloud password confirmation library 8 och ANPR Viewer 61, wifi-analyzer 13. `manual_reviewed_this_run` i `project-scope.csv` skiljer dessa granskningar från Transifex serverflaggor. Alla ändringar och radkvitton ligger i respektive projektmapp. Nextcloud-biblioteket är språkgranskat, men Transifex nekade flaggning med HTTP 403.
 
 - **ANPR Viewer:** 61/61 strängar radgranskade, 19 översättningar förbättrade. Exakt API-avläsning och samtliga granskningsflaggor bekräftade. Se `anpr-viewer/review-summary.md` och `anpr-viewer/readback.json`.
+
+- **wifi-analyzer:** 13/13 strängar radgranskade, 6 översättningar rättade. Exakt API-avläsning och samtliga granskningsflaggor bekräftade. Se `wifi-analyzer/review-summary.md` och `wifi-analyzer/readback.json`.
