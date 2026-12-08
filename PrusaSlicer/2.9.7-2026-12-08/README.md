@@ -235,3 +235,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-wipe-tower-dialog-review.po` — radgranskade rensningstornets rensningsmatris och filamentpressningsdialog mot `WipeTowerDialog.cpp`; förtydligade riktningarna till ”Från extruder”/”Till extruder” och rättade beskrivningen av filament som extruderhjulet tuggar sönder vid felaktig inställning.
 
 - `sv-buttons-msgdialogs-ticks-review.po` — radgranskade färgpalettbeskrivningar, fel-/varningsrubriker och G-kodmarkeringarnas varningar mot `ButtonsDescription.cpp`, `MsgDialog.cpp` och `TickCodesManager.cpp`; förbättrade rubrikerna till ”Fel i %s”, ”Varning från %s” och ”Beskrivning av knapp- och textfärger”.
+
+- `sv-desktop-integration-gallery-review.po` — radgranskade skrivbordsintegreringens feltexter och dialog samt formgalleriets filväljare och felmeddelanden mot `DesktopIntegrationDialog.cpp` och `GalleryDialog.cpp`; förtydligade AppImage-sökvägsfel, programmenyn och felaktiga bild-/modellfiler.
