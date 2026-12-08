@@ -21,16 +21,16 @@
       "Edit": "Redigera"
     }
   },
-  "translation_changes_made": 4,
+  "translation_changes_made": 8,
   "review_file": "sv-full-catalog-audit-review.po",
-  "conclusion": "Four source-verified corrections: Swedish plural agreement in the wipe tower warning, the short label for minimum chamber temperature, and two uses of detect translated as upptäcka. Main catalog compiles and matches the installed merged MO.",
+  "conclusion": "Eight source-verified corrections across PrusaSlicer and its wxWidgets catalog: the wipe tower plural, chamber-temperature label, two detect translations, and four wxWidgets terms.",
   "corrected_entry": "The Wipe Tower currently supports the non-soluble supports only if they are printed with the current extruder without triggering a tool change. (both support_material_extruder and support_material_interface_extruder need to be set to 0).",
   "corrected_translation": "Rensningstornet stöder för närvarande olösliga stöd endast om de skrivs ut med den aktiva extrudern utan verktygsbyte. (Både support_material_extruder och support_material_interface_extruder måste vara 0).",
   "full_directory_lint": {
-    "po_files_checked": 208,
-    "active_entries_checked": 12752,
+    "po_files_checked": 209,
+    "active_entries_checked": 12762,
     "errors": 0,
-    "warnings": 528,
+    "warnings": 530,
     "historical_before_review_file_excluded": "wx-locale-sv-before-review.po",
     "additional_same_plurals_warnings_from_review_artifacts": 2,
     "additional_placeholder_warnings_from_review_artifacts": 2
@@ -60,6 +60,26 @@
       "source": "If enabled, PrusaSlicer detects obstacles along the travel path and makes the slope steeper in case an obstacle might be hit during the initial phase of the travel.",
       "translation": "När det här är aktiverat upptäcker PrusaSlicer hinder längs förflyttningsvägen och gör lutningen brantare om det finns risk för kollision med ett hinder i början av förflyttningen.",
       "reason": "Source uses detects for collision avoidance; replaced identifiera with upptäcka."
+    },
+    {
+      "source": "Decimal",
+      "translation": "Decimaltecken",
+      "reason": "wxWidgets keyboard-key context; consistent with Num decimaltecken."
+    },
+    {
+      "source": "Roman",
+      "translation": "Antikva",
+      "reason": "wxWidgets defines this as a formal serif font family; Swedish typographic terminology."
+    },
+    {
+      "source": "Swiss",
+      "translation": "Linjär",
+      "reason": "wxWidgets defines this as sans-serif; Swedish terminology uses linjär."
+    },
+    {
+      "source": "Modern",
+      "translation": "Fast teckenbredd",
+      "reason": "wxWidgets defines this family as fixed pitch."
     }
   ],
   "plural_and_spellcheck_review": {
@@ -113,5 +133,49 @@
     "hunspell_sv_SE_reviewed_strings": [
       "PrusaSlicer was the only unrecognized token in the two changed sentences; it is the product name."
     ]
+  },
+  "wx_catalog_review": {
+    "source": "Prusa-pinned wxWidgets 5462e7d7cfac645926188443e842171e107b312c",
+    "active_entries": 1891,
+    "blank_only_entry": 1,
+    "blank_only_entry_reason": "The source and target contain exactly one space; richtextstyledlg.cpp uses it as a layout spacer. It is not a missing translation.",
+    "fuzzy": 0,
+    "translations_changed": 4,
+    "review_po": "sv-wx-catalog-review.po",
+    "corrections": {
+      "Decimal": "Decimaltecken",
+      "Roman": "Antikva",
+      "Swiss": "Linjär",
+      "Modern": "Fast teckenbredd"
+    },
+    "font_family_semantics": {
+      "Roman": "formal serif -> Antikva",
+      "Swiss": "sans-serif -> Linjär",
+      "Modern": "fixed pitch -> Fast teckenbredd"
+    },
+    "false_positive_findings": {
+      "strikethrough": "leading source space retained in concatenated description",
+      "Num .": "keyboard decimal key label, not sentence punctuation",
+      "xxxx": "sample glyph placeholder"
+    },
+    "swedish_terminology_source": "Myndigheternas skrivregler, avsnitt 11.3.1, for antikva and linjär.",
+    "l10n_lint": {
+      "files": 1,
+      "entries": 1891,
+      "errors": 0,
+      "warnings": 2,
+      "warning_context": "Num . is a keyboard-key label; punctuation checks do not apply to the key name",
+      "installed_mo_match": "passed for 1894 translation forms"
+    },
+    "svlang": {
+      "naturalness_score": 10.0,
+      "anglicism_count": 0,
+      "one_spelling_flag": "xxxx is a glyph sample placeholder"
+    }
+  },
+  "installed_wx_mo_verification": {
+    "catalog_items": 1895,
+    "translation_forms_checked": 1894,
+    "mismatches": 0
   }
 }
