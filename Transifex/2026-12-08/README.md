@@ -4,4 +4,4 @@ Inventering via Transifex API: 76 åtkomliga organisationer, 293 projekt, varav 
 
 Projekt som ska vänta eller hoppas över: Cataclysm-DDA; alla Python-dokumentationsprojekt; Shattered Pixel Dungeon; MATE; QGIS-dokumentationen. QGIS Desktop och QGIS Website är kvar i omfattningen. MuseScore Studio finns kvar; ingen separat handboksresurs ingår i denna inventering. GNOME L10n på Transifex ingår.
 
-Transifex `reviewed`-statistik är bara serverns granskningsflagga, inte en fullständig kvalitetsbedömning. När en projektgranskning är färdig sparas radvisa kvitton och ändringar i respektive projektmapp. `project-scope.csv` listar projekt och pausstatus; `resource-status.csv` listar resursstatus från API:t.
+Transifex `reviewed`-statistik är bara serverns granskningsflagga, inte en fullständig kvalitetsbedömning. När en projektgranskning är färdig sparas radvisa kvitton och ändringar i respektive projektmapp. `project-scope.csv` listar projekt och pausstatus. Resursnivåns API-snapshot är uppdelad i `resource-status-01.csv` till `resource-status-06.csv`.
