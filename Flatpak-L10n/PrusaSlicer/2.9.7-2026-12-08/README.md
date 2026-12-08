@@ -294,3 +294,5 @@ Resterande fuzzy-markeringar i fyra komponentgranskningar (`gcodeviewer`, GUI-ko
 PrintConfig-granskningskopian bevarar nu även det avslutande blanksteget i tipstexten om hastighet för solid utfyllnad ovanför bryggor, i enlighet med källan och huvudkatalogen.
 
 Hjälptipset om skarvmålning använder nu **perimeterbana** för `perimeter loop`, i linje med termlistan.
+
+Kongruensen i retraktionsdialogens första mening rättades: **Rensning är inte tillgänglig**.
