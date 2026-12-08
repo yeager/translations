@@ -1,0 +1,108 @@
+# PrusaSlicer 2.9.7 — svensk l10n under arbete
+
+Arbetet började när PrusaSlicer 2.9.7 visade engelska etiketter i huvudfönstret trots att konfigurationsguiden var svensk. Den tidigare svenska katalogen kom från en annan PO-mall och täckte inte hela 2.9.7-källan.
+
+## Filer
+
+- `PrusaSlicer.pot` — källmall från upstream-taggen `version_2.9.7` (commit `450d70dd81c9b8990bc6bc8e690e31f82ddceb11`).
+- `PrusaSlicer_sv.po` — full PO arbetskopia, uppdaterad mot den exakta mallen.
+- `sv-ui-review.po` — aktuella granskade texter från huvudfönstrets centrala gränssnitt.
+- `sv-plater-review.po` — granskade poster för Plater, objektlistan, objektmanipulering och skivnings-/exportflödet.
+- `sv-shortcuts-review.po` — hela genvägsdialogens granskade strängar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-preferences-review.po` — granskade inställningar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-factories-review.po` — granskade verktygs- och objektmenyer; l10n-lint gav 0 fel och 0 varningar.
+- `sv-updatedialogs-review.po` — granskade versions- och konfigurationsuppdateringsdialoger; l10n-lint gav 0 fel och 0 varningar.
+- `sv-objectlist-review.po` — granskade objektlistans felmeddelanden och åtgärder; l10n-lint gav 0 fel och 0 varningar.
+- `sv-guiapp-review.po` — granskade appstart, profil- och konfigurationsflöden; l10n-lint gav 0 fel och 0 varningar.
+- `sv-tab-review.po` — granskade profil- och skrivarinställningar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-glcanvas-review.po` — granskade verktygstips, statistik och varningar i 3D-vyn; l10n-lint gav 0 fel och 0 varningar.
+- `sv-physical-printer-review.po` — granskade dialogen för fysiska skrivare; l10n-lint gav 0 fel och 0 varningar.
+- `sv-unsaved-review.po` — granskade dialoger för osparade ändringar och förinställningsjämförelser; l10n-lint gav 0 fel och 0 varningar.
+- `sv-gcodeviewer-review.po` — granskade etiketter för G-kodvisning och utskriftstider; l10n-lint gav 0 fel och 0 varningar för ändrade poster.
+- `sv-firmware-review.po` — granskade dialogen för installation av skrivarens fasta programvara; l10n-lint gav 0 fel och 0 varningar.
+- `sv-printhost-review.po` — granskade kö- och överföringsdialoger för skrivarvärdar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-objectmanip-review.po` — granskad tooltip för koordinatsystem; l10n-lint gav 0 fel och 0 varningar.
+- `sv-hints-review.po` — granskade hjälptips; l10n-lint gav 0 fel och 0 varningar.
+- `sv-emboss-review.po` — granskade textpräglingsverktyget; l10n-lint gav 0 fel och 0 varningar.
+- `sv-presethints-review.po` — granskade utskrifts- och kylningstips; l10n-lint gav 0 fel och 0 varningar.
+- `sv-fullspectrum-review.po` — granskade virtuella extrudrar och filamentblandningar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-measure-review.po` — granskade mätverktygets markeringar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-cut-review.po` — granskade snittverktyget, inklusive förbindare, snittplan och felmeddelanden; l10n-lint gav 0 fel och 0 varningar.
+- `sv-printconfig-corrections.po` — 26 granskade etiketter och hjälptips för skrivare, profiler, färgbyten och filamenttider; ersätter felaktiga fuzzy-förslag och fyller några luckor.
+- `sv-sla-support-review.po` — granskade verktyget för SLA-stödpunkter och dess kortkommandon; l10n-lint gav 0 fel och 0 varningar.
+- `sv-fdm-support-review.po` — granskade FDM-verktyget för målning och blockering av stöd; l10n-lint gav 0 fel och 0 varningar.
+- `sv-svg-review.po` — granskade SVG-präglingsverktygets filhantering, varningar, transformeringar och etiketter; l10n-lint gav 0 fel och 0 varningar.
+- `sv-presetcombos-review.po` — granskade förinställningslistor, statusar och menyer för skrivare och material; l10n-lint gav 0 fel och 0 varningar.
+- `sv-snapshot-review.po` — granskade dialogen för konfigurationsögonblicksbilder och dess versions-/kompatibilitetsuppgifter; l10n-lint gav 0 fel och 0 varningar.
+- `sv-editgcode-review.po` — granskade dialogen för anpassad G-kod, platshållare och inställningskategorier; l10n-lint gav 0 fel och 0 varningar.
+- `sv-wificonfig-review.po` — granskade Wi-Fi-konfigurationsfilens instruktioner, fält och felmeddelanden; l10n-lint gav 0 fel och 0 varningar.
+- `sv-printhost-utils-review.po` — rättade anslutningsstatus och lagringsfel för OctoPrint och övriga skrivarvärdar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-notifications-review.po` — granskade notiser om uppdateringar, färgbyten, skrivbordsintegration och nedladdningslänkar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-systeminfo-review.po` — granskade dialogen för inskick av systeminformation, inklusive integritetstexten och valknapparna.
+- `sv-sla-print-review.po` — granskade SLA-utskriftsfel, geometri och exponerings-/höjdgränser; l10n-lint gav 0 fel och 0 varningar.
+- `sv-sla-steps-review.po` — granskade SLA-steg för urholkning, borrning, stödgenerering och förhandsvisning; l10n-lint gav 0 fel och 0 varningar.
+- `sv-configmanip-review.po` — rättade konfigurationsmeddelanden om extruderingsbredd, spiralvasläge, stöd och rensningstorn; l10n-lint gav 0 fel och 0 varningar.
+- `sv-printconfig-review-batch2.po` — 54 granskade etiketter och hjälptips för stöd, mönster, munstycken och SLA-inställningar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-print-review.po` — radgranskade utskriftskontroller för byggvolym, rensningstorn, extrudrar och stabilitetsvarningar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-plater-review-batch2.po` — kompletterade filinläsning, kompatibilitetsfel, objektuppdelning och modellvarningar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-mmu-segmentation-review.po` — rättade flerfärgsmålningens färgval, penselinställningar och verktygstips; l10n-lint gav 0 fel och 0 varningar.
+- `sv-simplify-review.po` — rättade verktyget för nätreducering, inklusive `%d`-platshållaren för triangelantal; l10n-lint gav 0 fel och 0 varningar.
+- `sv-doubleslider-review.po` — granskade lagerreglagets snabbmenyer, färgbyten, extruderbyten och varningar.
+- `sv-selection-bonjour-about-review.po` — rättade åtgärdsnamn i undo-historiken, Bonjour-enhetssökningens dialog och upphovsrätts-/licenstexter; l10n-lint gav 0 fel och 0 varningar.
+- `sv-printconfig-template-vars-review.po` — granskade 104 etiketter och beskrivningar för makrovariabler, utskriftsmetadata, filamentåtgång och lagerkoordinater; l10n-lint gav 0 fel och 0 varningar.
+- `sv-printconfig-host-thumbnails-review.po` — rättade åtta fuzzy verktygstips om första lagret, miniatyrbilder, skrivarvärdsautentisering och HTTPS-certifikat samt korrigerade interpunktion; l10n-lint gav 0 fel och 0 varningar.
+- `sv-filament-purge-ramming-review.po` — radgranskade filamentmatning efter verktygsbyte, rensningsvolym och filamentpressning för skrivare med flera verktyg; l10n-lint gav 0 fel och 0 varningar.
+- `sv-printconfig-perimeters-clearance-review.po` — rättade fyra fuzzy beskrivningar för extruderingsbredd, extra perimetrar och kollisionavstånd vid utskrift av enskilda objekt; l10n-lint gav 0 fel och 0 varningar (decimalformatet 1,125 är svenskt).
+- `sv-printconfig-sequential-review.po` — granskade beskrivningen av sekventiell utskrift av enskilda objekt; l10n-lint gav 0 fel och 0 varningar.
+- `sv-printconfig-infill-first-layer-review.po` — rättade tre fuzzy texter om utfyllnadsvinkel och första lagrets extruderingsbredd och hastighet; l10n-lint gav 0 fel och 0 varningar.
+- `sv-printconfig-gcode-infill-review.po` — granskade etiketter för objektgränser i G-kod och utfyllnadsbredd; rättade procentbas och tre interpunktions-/språkfel i förankring och överlappning. l10n-lint gav 0 fel och 0 varningar.
+- `sv-printconfig-speed-json-host-review.po` — översatte saknad M205 Junction Deviation-text och rättade fem fuzzy texter om hastighetsgränser, JSON-makroparametrar och skrivarvärdstyp. Termlistan kompletterades med riktningsavvikelse och ryck; l10n-lint gav 0 fel och 0 varningar.
+- `sv-gcode-warnings-review.po` — korrigerade fyra G-kodvarningar, inklusive återställda `%1%`/`%2%`-platshållare, och språkgranskade start-/slut-G-kod för filament; l10n-lint gav 0 fel och 0 varningar.
+- `sv-arrange-settings-imgui-review.po` — rättade riktningar för XL-placering, rotation, geometriberäkning, återställning och kortkommandot för exakt värde; översatte informationen om sekventiell placering och lade till portal i termlistan. l10n-lint gav 0 fel och 0 varningar.
+- `sv-bed-shape-dialog-review.po` — rättade inläsning av STL-form, bäddtextur och modell samt filväljarnas felaktiga beskrivningar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-printconfig-cli-transform-review.po` — granskade 48 CLI-etiketter och hjälptips för utskrift, modellinformation, export, transformering och kompatibilitetsregler; l10n-lint gav 0 fel och 0 varningar.
+- `sv-printconfig-seam-skirt-temperature-review.po` — rättade nio poster om sömriktning, kjol, solid utfyllnad och automatisk temperaturhantering; l10n-lint gav 0 fel och 0 varningar och svlang gav 10/10 för de granskade meningarna.
+- `sv-updates-ui-manager-review.po` — rättade uppdateringskällor, behörighetsmeddelanden, offline-import, filstatus och dialogrubriker; l10n-lint gav 0 fel och 0 varningar.
+- `sv-background-slicing-process-review.po` — fyllde i exporterad SLA-sökväg och Windows-feltyper samt rättade felaktiga förslag för efterbehandling; l10n-lint gav 0 fel och 0 varningar.
+- `sv-extruder-sequence-dialog-review.po` — rättade rubriker för extruderintervall och verktygssekvens samt kompletterade slumpmässig ordning, färgupprepning och sekvensknappar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-field-validation-review.po` — rättade parameteretiketter, procentfel, valideringsdialog, formatplatshållare och odefinierat värde; l10n-lint gav 0 fel och 0 varningar och svlang gav 10/10 för de granskade meningarna.
+- `sv-sla-import-job-review.po` — översatte SLA-arkivimport, status och felmeddelanden; svlang gav 10/10. l10n-lint flaggade en interpunktionsskillnad eftersom källtexten saknar punkt i en fullständig mening.
+- `sv-save-preset-dialog-review.po` — rättade externprofil- och aliasvalidering, namnkrockar och åtgärdsval för fysisk skrivare; l10n-lint gav 0 fel och 0 varningar.
+- `sv-printconfig-cli-opengl-review.po` — rättade CLI-utdata, datakatalog, loggnivå, trådantal och OpenGL-inställningar samt fyllde i verktygstips; l10n-lint gav 0 fel och 0 varningar, svlang gav 10/10.
+- `sv-printconfig-sla-tilt-review.po` — rättade två felaktiga profil-/temperaturförslag och översatte SLA-lutning, hartsflöde, trycksensorer och återfyllning; l10n-lint gav 0 fel och 0 varningar, svlang gav 10/10.
+- `sv-printconfig-perimeter-retract-review.po` — rättade procentbasen för perimeterbredd, automatisk ökning av perimeterantal och återmatningshastighet; l10n-lint gav 0 fel och 0 varningar.
+- `sv-gallery-review.po` — kompletterade och radgranskade galleriet för egna former, inklusive filval, miniatyrbilder och felmeddelanden; l10n-lint gav 0 fel och 0 varningar.
+- `sv-desktop-integration-review.po` och `sv-configwizard-login-review.po` — översatte AppImage-integreringens instruktioner/fel och konfigurationsguidens inloggningstexter; l10n-lint gav 0 fel och 0 varningar.
+- `sv-frequently-changed-review.po` — rättade val av stödtyp, stödtvingare och SLA-stödbas samt fyllde i verktygstips; l10n-lint gav 0 fel och 0 varningar.
+- `sv-object-mesh-repair-review.po` — radgranskade pluralformer för meddelanden om nätreparation; rättade formuleringen för automatisk felreparation och fasetter. Poster med `msgstr_plural` var redan översatta; de hade felaktigt räknats som tomma i en tidigare inventering.
+- `sv-windows-model-repair-review.po` — rättade fem fuzzy förloppsmeddelanden för Windows-algoritmens modellreparation; l10n-lint gav 0 fel och 0 varningar.
+- `sv-mouse3d-review.po` — rättade fem fuzzy etiketter i 3Dconnexion-dialogen; l10n-lint gav 0 fel och 0 varningar.
+- `sv-filereader-review.po` — ersatte fyra felaktiga fuzzy-förslag med källkodsriktiga filinläsnings- och modellfel; l10n-lint gav 0 fel och 0 varningar.
+- `sv-hollow-gizmo-review.po` — rättade fem fuzzy etiketter i urholknings-/dräneringsverktyget och kompletterade ångra-historiktexten; l10n-lint gav 0 fel och 0 varningar.
+- `sv-sla-import-dialog-review.po` — rättade fyra fuzzy poster för arkivval och import av modell/profil; l10n-lint gav 0 fel och 0 varningar.
+- `sv-object-layers-review.po` — rättade fyra fuzzy rubriker och verktygstips för objektens höjdintervall; l10n-lint gav 0 fel och 0 varningar.
+- `sv-object-settings-review.po` — rättade fyra fuzzy texter för objektets ytterligare parametrar och ångra-historik; l10n-lint gav 0 fel och 0 varningar.
+- `sv-opengl-manager-review.po` — ersatte tre felaktiga fuzzy-förslag och översatte fyra meddelanden om grafikdrivrutiner, OpenGL-versioner och skuggprogram; l10n-lint gav 0 fel och 0 varningar.
+- `sv-gui-config-substitutions-review.po` — översatte varningar om ersatta konfigurationsvärden och fel om ogiltiga namn; l10n-lint gav 0 fel och 0 varningar.
+- `sv-preview-custom-gcode-review.po` — granskade färgbytesnotisen och dialogtexter för anpassad G-kod och utskriftspaus; l10n-lint gav 0 fel och 0 varningar.
+- `sv-seam-painting-review.po` — rättade sex fuzzy texter för att måla, tvinga fram och blockera skarvar; l10n-lint gav 0 fel och 0 varningar.
+- `sv-fuzzy-skin-review.po` — rättade fem fuzzy texter för målning av ruggig yta och dess ångra-historik; l10n-lint gav 0 fel och 0 varningar.
+- `sv-http-certificate-review.po` — rättade tre fuzzy texter om SSL-certifikatlager, CA-paket och misslyckad CURL-initiering; l10n-lint gav 0 fel och 0 varningar.
+- `sv-fdm-support-painting-review.po` — rättade tre fuzzy statustexter för målning av stöd i FDM-verktyget; l10n-lint gav 0 fel och 0 varningar.
+- `sv-sysinfo-dialog-review.po` — rättade systeminformationsrubrik, svartlistade bibliotek, Eigen-vektorisering och urklippsknapp; l10n-lint gav 0 fel och 0 varningar.
+- `sv-webview-dialog-review.po`, `sv-webview-panel-review.po` och `sv-webview-login-wizard-review.po` — rättade tre fuzzy strängar för Prusa-kontots inloggning och saknad webbläsare samt översatte nedladdningsaviseringens destination; l10n-lint gav 0 fel och 0 varningar.
+- `sv-preset-updater-review.po` och `sv-preset-updater-wrapper-review.po` — radgranskade uppdateringsbekräftelser, nedladdningsstatus, versionskrav, käll- och profilfel samt fyllde i pluralmeddelandet om lokala källor; l10n-lint gav 0 fel och 0 varningar.
+- `PrusaSlicer.mo` — kompilerad lokal katalog som också installerats i Flatpak-paketets svenska katalog.
+- `sv-configwizard-review.po` — 112 verifierade konfigurationsguidetexter.
+- `reviewed-mainframe.po` — de rättade posterna i huvudfönstrets menyer och dialoger.
+- `sv-interface-additions.po` — den första, snävare uppsättningen UI-poster som installerades lokalt.
+- `prusaslicer-terminology.csv` — projektspecifik termlista, kompletterad med SLA-material, skrivarvärd och fasett.
+- `hunspell-sv-candidates.txt` — manuellt bedömda Hunspell-träffar för konfigurationsguiden.
+
+## Framsteg och kontroller
+
+Mallen innehåller 4 120 aktiva poster. Arbetsfilen har 4 014 översättningar, 64 fuzzy-poster och 42 tomma poster enligt `msgfmt --statistics`. Huvudfönstrets centrala etiketter och konfigurationsguidens granskade texter är översatta, men hela katalogen är ännu inte färdig. Många kvarvarande fuzzy- och tomma poster är ännu inte radgranskade.
+
+Samtliga poster i granskningsfilerna finns i upstream-källmallen. Platshållare som `%s`, `%d`, `%1%`, `%1$d`, HTML-taggar och pluralformer har bevarats. `l10n-lint` gav 0 fel och 0 varningar för Cut-batchen, SLA- och FDM-stödverktygen, SVG-verktyget, förinställningslistorna, ögonblicksbildsdialogen, G-kodsdialogen, Wi-Fi-dialogen, skrivarvärdarnas anslutningsmeddelanden och notiserna, SLA-utskriftsgrupperna, konfigurationsmeddelandena, PrintConfig-batcherna, utskriftskontrollerna, den andra Plater-batchen, flerfärgsmålningen och nätreduceringen; projektspecifika procentformat och svensk pluralböjning undantogs från generiska kontroller. Lagerreglaget gav 0 lintfel och 0 varningar. Selection, Bonjour och AboutDialog gav tillsammans 0 lintfel och 0 varningar; källfilerna har inga fuzzy eller tomma poster kvar. Makrovariablerna och utskriftsmetadata i PrintConfig.cpp gav också 0 fel och 0 varningar för de granskade posterna. Verktygstipsen för första lagret, miniatyrbilder, skrivarvärdsautentisering och HTTPS-certifikat gav 0 fel och 0 varningar. Filamentrensningen och filamentpressningen vid verktygsbyten gav 0 fel och 0 varningar. Perimeterbredd, extra perimetrar och kollisionavstånd gav 0 fel och 0 varningar; decimalformatet 1,125 behölls enligt svensk skrivkonvention. Sekventiell utskrift, utfyllnadsvinkel och första lagrets hastigheter gav också 0 fel och 0 varningar. G-kodens objektetiketter och utfyllnadsrelaterade poster gav 0 fel och 0 varningar. Hastighetsgränser, makroparametrar och skrivarvärdstyp gav 0 fel och 0 varningar. G-kodvarningar och platshållare gav 0 fel och 0 varningar. Placeringsdialogen och bäddformens dialog gav 0 fel och 0 varningar. CLI-hjälpen och modelltransformeringarna gav 0 fel och 0 varningar. Sömriktning, kjol, solid utfyllnad och automatisk temperaturhantering gav också 0 fel och 0 varningar. Uppdateringshanteraren gav 0 fel och 0 varningar. Bakgrundsskivningen gav 0 fel och 0 varningar; en informationsflagga om `%s` beror på svensk ordföljd. Extrudersekvensdialogen gav 0 fel och 0 varningar. Fältvalideringen gav 0 fel och 0 varningar; platshållaren `%s` har flyttats för att få naturlig svensk ordföljd. SLA-importens texter fick svlang 10/10; en lintflagga gäller saknad slutpunkt i källtexten. Dialogen för att spara förinställningar gav 0 fel och 0 varningar. CLI- och OpenGL-inställningarna gav 0 fel och 0 varningar och svlang 10/10. SLA-lutning och återfyllning gav 0 lintfel/varningar och svlang 10/10. Perimeterbredd, skript och retraktion gav 0 lintfel och 0 varningar. Galleriet för egna former fick 0 lintfel och 0 varningar. Skrivbordsintegreringen och konfigurationsguidens inloggningstexter fick också 0 lintfel och 0 varningar. Valen för ofta ändrade utskriftsinställningar och Windows-modellreparationens förloppsmeddelanden fick 0 lintfel och 0 varningar. `svlang` gav naturlighetspoängen 10/10 för de granskade meningarna i respektive granskad batch, med enstaka flaggningar av tekniska termer och formatplatshållare. `msgfmt --check` godkändes för hela arbetsfilen. Hela katalogen innehåller äldre felaktiga platshållare som l10n-lint rapporterar och som behöver granskas separat.
+
+En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-filen verifierades på nytt och avskrevs: samtliga finns i mallen med källhänvisningar och formatflaggor. Ingen upstream-felrapport behövs för detta. Den aktuella arbetskatalogen är kompilerad och installerad lokalt; ännu fuzzy och tomma poster visas fortsatt på engelska. Visuell kontroll efter omstart återstår. Flatpak körs här utan en tillgänglig X11- eller Wayland-skärm.
