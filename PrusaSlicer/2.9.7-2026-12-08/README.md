@@ -181,3 +181,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-gizmo-clear-markings-review.po` — ändrade verktygsknappen från ”Avmarkera allt” till ”Rensa alla markeringar”; den nollställer fasettmarkeringar i verktygen för stöd, skarvar och ruggig yta, inte markeringen av objekt. Verifierat mot `GLGizmoFdmSupports.cpp`, `GLGizmoSeam.cpp` och `GLGizmoFuzzySkin.cpp`.
 
 - Uppdaterade även strängen `Reset selection` till ”Rensa markeringarna”; källkoden använder den som ångrahistorik när verktygen återställer alla fasettväljare.
+
+- `sv-gcode-tooltip-note-punctuation-review.po` — tog bort utropstecknet i översättningen ”Obs”, eftersom `DoubleSliderForLayers.cpp` själv lägger till `!` när verktygstipset byggs.
