@@ -1,6 +1,6 @@
 # Transifex svenskgranskning – inventering 2026-12-08
 
-Inventering via Transifex API: 76 åtkomliga organisationer, 293 projekt, varav 241 har svenska aktiverat. Efter tillämpning av aktiva pauser ingår 228 projekt med 2 141 resurser och 788,619 strängar. API-statistiken visar 131,344 oöversatta strängar och 164,255 strängar markerade som granskade (efter att trettiotvå projekt markerats som granskade; Nextcloud-biblioteket är språkgranskat men inte flaggat).
+Inventering via Transifex API: 76 åtkomliga organisationer, 293 projekt, varav 241 har svenska aktiverat. Efter tillämpning av aktiva pauser ingår 228 projekt med 2 141 resurser och 788,619 strängar. API-statistiken visar 131,344 oöversatta strängar och 164,305 strängar markerade som granskade (efter att trettiotre projekt markerats som granskade; Nextcloud-biblioteket är språkgranskat men inte flaggat).
 
 Projekt som ska vänta eller hoppas över: Cataclysm-DDA; alla Python-dokumentationsprojekt; Shattered Pixel Dungeon; MATE; QGIS-dokumentationen. QGIS Desktop och QGIS Website är kvar i omfattningen. MuseScore Studio finns kvar; ingen separat handboksresurs ingår i denna inventering. GNOME L10n på Transifex ingår.
 
@@ -20,7 +20,7 @@ Transifex `reviewed`-statistik är bara serverns granskningsflagga, inte en full
 
 ## Manuell radgranskat i denna arbetsperiod
 
-Totalt **1 500 rader** har kontrollerats manuellt: LMMS 365; bareFTP 6; waittimer 4; TransitBuddy 6; SignBridge 13; Nextcloud password confirmation library 8; ANPR Viewer 61; wifi-analyzer 13; Process Explorer 20; moodtracker 21; Log Viewer 23; Merge-o-Matic Viewer 21; Apt Changelog Viewer 24; Mentor Dashboard 24; NEW Queue Monitor 25; ReadAloud 25; MQTT Dashboard 24; Transition Tracker 25; Build Log Analyzer 26; Debian Installer Companion 29; Debian Policy Checker 31; Release Notes Editor 31; Firewall Manager 33; SleepCoach 39; VSDView 39; Signal Lantern 42; MediRemind 47; ClipKeeper 48; AsTeRICS Board Editor 48; Font Preview 33; L10n Preview 23; Language Pack Inspector 25; Locale Tester 37; Snap L10n 34; GitHub L10n 36; Regex Tester 43; Fedora L10n 39; makeBread 60. `manual_reviewed_this_run` i `project-scope.csv` skiljer dessa granskningar från Transifex serverflaggor. Alla ändringar och radkvitton ligger i respektive projektmapp. Nextcloud-biblioteket är språkgranskat, men Transifex nekade flaggning med HTTP 403.
+Totalt **1 550 rader** har kontrollerats manuellt: LMMS 365; bareFTP 6; waittimer 4; TransitBuddy 6; SignBridge 13; Nextcloud password confirmation library 8; ANPR Viewer 61; wifi-analyzer 13; Process Explorer 20; moodtracker 21; Log Viewer 23; Merge-o-Matic Viewer 21; Apt Changelog Viewer 24; Mentor Dashboard 24; NEW Queue Monitor 25; ReadAloud 25; MQTT Dashboard 24; Transition Tracker 25; Build Log Analyzer 26; Debian Installer Companion 29; Debian Policy Checker 31; Release Notes Editor 31; Firewall Manager 33; SleepCoach 39; VSDView 39; Signal Lantern 42; MediRemind 47; ClipKeeper 48; AsTeRICS Board Editor 48; Font Preview 33; L10n Preview 23; Language Pack Inspector 25; Locale Tester 37; Snap L10n 34; GitHub L10n 36; Regex Tester 43; Fedora L10n 39; makeBread 60; PO Review Board 50. `manual_reviewed_this_run` i `project-scope.csv` skiljer dessa granskningar från Transifex serverflaggor. Alla ändringar och radkvitton ligger i respektive projektmapp. Nextcloud-biblioteket är språkgranskat, men Transifex nekade flaggning med HTTP 403.
 
 - **ANPR Viewer:** 61/61 strängar radgranskade, 19 översättningar förbättrade. Exakt API-avläsning och samtliga granskningsflaggor bekräftade. Se `anpr-viewer/review-summary.md` och `anpr-viewer/readback.json`.
 
@@ -87,3 +87,5 @@ Totalt **1 500 rader** har kontrollerats manuellt: LMMS 365; bareFTP 6; waittime
 - **Fedora L10n:** 39/39 strängar radgranskade, 6 översättningar förbättrade. Granskningsflaggorna var redan satta och bekräftades på nytt. Se `fedora-l10n/review-summary.md` och `fedora-l10n/readback.json`.
 
 - **makeBread:** 60/60 strängar radgranskade, 11 översättningar förbättrade. Exakt API-avläsning och samtliga granskningsflaggor bekräftade. Se `makebread/review-summary.md` och `makebread/readback.json`.
+
+- **PO Review Board:** 50/50 strängar radgranskade, 12 översättningar förbättrade. Exakt API-avläsning och samtliga granskningsflaggor bekräftade. Se `po-review-board/review-summary.md` och `po-review-board/readback.json`.
