@@ -389,3 +389,6 @@ PrusaSlicer kördes inte under kontrollen. Ett försök att starta ett huvudlös
 ### Ytterligare Flatpak-startkontroll
 
 I Flatpak körs `entrypoint --help` med `LANG=sv_SE.UTF-8`, `LANGUAGE=sv_SE:sv` och `LC_ALL=sv_SE.UTF-8`. Kommandot visar PrusaSlicer-hjälpen utan locale-varning; `locale charmap` ger UTF-8, och det installerade GNOME Platform 50-locale-tillägget innehåller `sv_SE` och `sv_SE.utf8`. Flathubs startskript jämför språksträngen exakt med `locale -a` bara om PrusaSlicer först skriver ut ett särskilt locale-fel. Det felet uppstod inte, så fallbacken till `en_US.UTF-8` aktiverades inte vid kontrollen. Den headless-starten gav däremot ett separat GTK-temainställningsfel från `uses-dark-theme.py`; inget GUI öppnades. Menyns utseende är därför fortfarande inte visuellt verifierat i en aktiv session, och ingen upstream-felrapport har skickats. Se `sv-main-menu-source-runtime-review-2026-12-08.json`.
+
+
+En ny start av den installerade Flatpak-appen bekräftade begränsningen: körmiljön saknar `DISPLAY`, och appens Flatpak-kontext deklarerar bara X11. Startskriptet avslutade därför med CLI-hjälp i stället för att öppna ett fönster. Menyn kan inte visuellt verifieras från den här körmiljön.
