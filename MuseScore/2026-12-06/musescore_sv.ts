@@ -32027,13 +32027,13 @@ misslyckades.</translation>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="492" />
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1186" />
             <source>Seconda volta, open</source>
-            <translation>Secunda volta, öppen</translation>
+            <translation>Seconda volta, öppen</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="500" />
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1169" />
             <source>Seconda volta</source>
-            <translation>Secunda volta</translation>
+            <translation>Seconda volta</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="508" />
