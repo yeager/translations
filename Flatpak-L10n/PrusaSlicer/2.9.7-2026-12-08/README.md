@@ -290,7 +290,7 @@ Präglingsverktygets `Keep up`-knapp översattes om till **Håll texten upprätt
 
 `Deretraction Speed` ändrades från “Återmatningshastighet” till **Återinmatningshastighet** så att inställningen använder samma term som övriga återinmatningssträngar.
 
-`Deretraction Speed` använder nu **Återinmatningshastighet** i hela gränssnittet. De 179 fuzzy-posterna och 127 tomma posterna i `sv-printconfig-review.po` kompletterades med exakt matchande, granskade översättningar från huvudkatalogen. Granskningsfilen har nu 0 fuzzy och 0 tomma aktiva poster; l10n-lint rapporterar 0 fel och 16 varningar.
+`Deretraction Speed` använder nu **Återinmatningshastighet** i hela gränssnittet. De 179 fuzzy-posterna och 127 tomma posterna i `sv-printconfig-review.po` kompletterades med exakt matchande, granskade översättningar från huvudkatalogen. Granskningsfilen har nu 0 fuzzy och 0 tomma aktiva poster; l10n-lint rapporterar 0 fel och 12 varningar efter interpunktionssynkningen med huvudkatalogen.
 
 Resterande fuzzy-markeringar i fyra komponentgranskningar (`gcodeviewer`, GUI-konfigurationssubstitutioner, Plater och söm/kjol/temperatur) ersattes med de exakta, granskade översättningarna från huvudkatalogen: 41 poster totalt. Inga aktiva fuzzy-poster återstår i projektets PO-filer; obsolete poster har lämnats orörda.
 PrintConfig-granskningskopian bevarar nu även det avslutande blanksteget i tipstexten om hastighet för solid utfyllnad ovanför bryggor, i enlighet med källan och huvudkatalogen.
@@ -310,3 +310,6 @@ Den granskade wxWidgets-PO:n sammanfogades även med projektets svenska huvud-PO
 Vid fortsatt helkatalogsgranskning skrevs hintet om skalens tjocklek om från den svårtolkade sammansättningen ”topp-/botten-skaltjocklek” till ”Tjockleken på topp- och bottenskalet kan inte visas eftersom lagerhöjden är ogiltig.” Källan är `PresetHints.cpp:274`; huvud-PO:n och dess befintliga review-PO är synkroniserade.
 PrusaSlicers `shell`-termer för de solida topp- och bottenlagren standardiserades till **skal**, **toppskal** och **bottenskal** i huvudkatalogen och PrintConfig-reviewkopian. Detta skiljer dem från väggar/perimetrar och från CAD-verktyget för urholkning; ordlistan dokumenterar kontexten.
 Helkatalogskontrollen hittade också interpunktionsskillnaden i hintet ovan; den nya formuleringen behåller nu källans kolon.
+
+
+Aktuell helkatalogsgranskning i l10n-lints standardläge omfattade alla 4 120 aktiva huvudposter: 0 fel och 229 varningar. Av dem gäller 227 regeln för mellanslag kring `%1%`-platshållare som inte är procenttal, och två gäller identiska svenska pluralformer av ”förbindare”. PrintConfig-reviewkopian har 0 fel och 12 varningar: tio heuristiska kolonflaggor i omskrivna exempel/fraser och två `%1%`-platshållarflaggor. Huvudkatalogen klarar `svlang` skrivregler, anglicismkontroll och konsistenskontroll.
