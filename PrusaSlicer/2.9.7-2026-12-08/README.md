@@ -73,7 +73,7 @@ Arbetet började när PrusaSlicer 2.9.7 visade engelska etiketter i huvudfönstr
 - `sv-printconfig-perimeter-retract-review.po` — rättade procentbasen för perimeterbredd, automatisk ökning av perimeterantal och återmatningshastighet; l10n-lint gav 0 fel och 0 varningar.
 - `sv-gallery-review.po` — kompletterade och radgranskade galleriet för egna former, inklusive filval, miniatyrbilder och felmeddelanden; l10n-lint gav 0 fel och 0 varningar.
 - `sv-desktop-integration-review.po` och `sv-configwizard-login-review.po` — översatte AppImage-integreringens instruktioner/fel och konfigurationsguidens inloggningstexter; l10n-lint gav 0 fel och 0 varningar.
-- `sv-frequently-changed-review.po` — rättade val av stödtyp, stödtvingare och SLA-stödbas samt fyllde i verktygstips; l10n-lint gav 0 fel och 0 varningar.
+- `sv-frequently-changed-review.po` — innehåller nu hela den radgranskade gruppen med ofta ändrade utskriftsinställningar; preciserade att stöd endast skapas i områden med stödtvingare.
 - `sv-object-mesh-repair-review.po` — radgranskade pluralformer för meddelanden om nätreparation; rättade formuleringen för automatisk felreparation och fasetter. Poster med `msgstr_plural` var redan översatta; de hade felaktigt räknats som tomma i en tidigare inventering.
 - `sv-windows-model-repair-review.po` — rättade fem fuzzy förloppsmeddelanden för Windows-algoritmens modellreparation; l10n-lint gav 0 fel och 0 varningar.
 - `sv-mouse3d-review.po` — rättade fem fuzzy etiketter i 3Dconnexion-dialogen; l10n-lint gav 0 fel och 0 varningar.
@@ -237,3 +237,5 @@ En tidigare misstanke om att sex felmeddelanden vid G-kodsexport saknades i POT-
 - `sv-buttons-msgdialogs-ticks-review.po` — radgranskade färgpalettbeskrivningar, fel-/varningsrubriker och G-kodmarkeringarnas varningar mot `ButtonsDescription.cpp`, `MsgDialog.cpp` och `TickCodesManager.cpp`; förbättrade rubrikerna till ”Fel i %s”, ”Varning från %s” och ”Beskrivning av knapp- och textfärger”.
 
 - `sv-desktop-integration-gallery-review.po` — radgranskade skrivbordsintegreringens feltexter och dialog samt formgalleriets filväljare och felmeddelanden mot `DesktopIntegrationDialog.cpp` och `GalleryDialog.cpp`; förtydligade AppImage-sökvägsfel, programmenyn och felaktiga bild-/modellfiler.
+
+- `sv-connectivity-duet-flashair-review.po` — radgranskade anslutnings- och uppladdningstexter för Duet och FlashAir mot respektive skrivarvärdsklient; förtydligade Connect-begäran och att FlashAir-testet bekräftar uppladdning.
