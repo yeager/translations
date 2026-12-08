@@ -285,3 +285,7 @@ Vid lintgranskning justerades interpunktionen i ett två-radigt gallerifelmeddel
 Lintvarningarna för interpunktion och felaktigt blanksteg i feltexterna har åtgärdats; antalet rapporterade varningar sjönk från 231 till 229. Kvarvarande konsistensnotis gäller avsiktligt olika avslut i två källsträngar som fogas ihop på olika sätt.
 
 Präglingsverktygets `Keep up`-knapp översattes om till **Håll texten upprätt**. Källkoden visar att knappen låser textens rotation vid förflyttning längs modellen och håller textens uppåtriktning längs skrivarens Y-axel.
+
+`Deretraction Speed` ändrades från “Återmatningshastighet” till **Återinmatningshastighet** så att inställningen använder samma term som övriga återinmatningssträngar.
+
+`Deretraction Speed` använder nu **Återinmatningshastighet** i hela gränssnittet. De 179 fuzzy-posterna och 127 tomma posterna i `sv-printconfig-review.po` kompletterades med exakt matchande, granskade översättningar från huvudkatalogen. Granskningsfilen har nu 0 fuzzy och 0 tomma aktiva poster; l10n-lint rapporterar 0 fel och 16 varningar.
