@@ -106,6 +106,7 @@ Arbetet började när PrusaSlicer 2.9.7 visade engelska etiketter i huvudfönstr
 - `sv-msgdialog-information-review.po` — översatte informationsdialogens dynamiska titel från identisk engelska till `Information om %s`; platshållaren finns kvar och helkatalogens l10n-lint ger 0 fel och 0 varningar.
 - `sv-windows-info-dialog-title-review.po` — lokaliserade den Windows-specifika titeln `%s info` till `Information om %s`; l10n-lint gav 0 fel och 0 varningar.
 - `sv-prusaslicer-branding-consistency-review.po` — ersatte det äldre produktnamnet Slic3r med PrusaSlicer i 12 aktiva verktygstips; historiska upphovsangivelser behåller Slic3r; l10n-lint gav 0 fel och 0 varningar.
+- `sv-gcode-viewer-file-associations-review.po` — översatte Windows-inställningarna för `.gcode`- och `.bgcode`-kopplingar med den svenska termen G-kodvisaren; l10n-lint gav 0 fel och 0 varningar.
 - `sv-preset-updater-review.po` och `sv-preset-updater-wrapper-review.po` — radgranskade uppdateringsbekräftelser, nedladdningsstatus, versionskrav, käll- och profilfel samt fyllde i pluralmeddelandet om lokala källor; l10n-lint gav 0 fel och 0 varningar.
 - `PrusaSlicer.mo` — kompilerad lokal katalog som också installerats i Flatpak-paketets svenska katalog.
 - `sv-configwizard-review.po` — 112 verifierade konfigurationsguidetexter.
