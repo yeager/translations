@@ -38,7 +38,7 @@ Se `review-report.json`, `musescore-terminology-audit.json`, `*-lint-latest*.jso
 
 ## Kvarvarande granskningsarbete
 
-`english-identical-current-review.json` listar strängar där måltexten fortfarande är identisk med engelska. Listan innehåller 1382 kandidater och har räknats om från de aktuella katalogerna genom exakt jämförelse mellan källa och minst en färdig svensk målform. Många är musiktermer, egennamn eller tonbeteckningar; listan är en granskningskö och inte en felräkning.
+`english-identical-current-review.json` listar strängar där måltexten fortfarande är identisk med engelska. Listan innehåller 1371 kandidater och har räknats om från de aktuella katalogerna genom exakt jämförelse mellan källa och minst en färdig svensk målform. Många är musiktermer, egennamn eller tonbeteckningar; listan är en granskningskö och inte en felräkning.
 
 En semantisk genomgång av instrumentbeskrivningarna rättade *simple-system* för den irländska flöjten till **enkelt klaffsystem**, så texten beskriver instrumentets mekanik i stället för att kalla flöjten enkel. De fem dizi-varianterna med **traversflöjt** har samordnats med den sjätte till **tvärflöjt**. G-dizi-texten anger redan den vanligaste varianten. Begreppet *simple system* avser flöjtsystemets hål och klaffar, enligt [Dayton C. Miller Flute Collection vid Library of Congress](https://findingaids.loc.gov/exist_collections/ead3pdf/music/2004/mu004001.pdf#page=14) och svensk benämning av dizi som tvärflöjt finns hos [FokusKina](https://fokuskina.se/artiklar-i-urval-traditioner-scenkonst-litteratur-konst/traditionella-kinesiska-musikinstrument). Instrumentkatalogen kompilerades med Qt: 3171 färdiga översättningar, 0 unfinished. l10n-lint gav 0 fel och 236 varningar; svlang gav 0 anglicismer och 0 skrivregelfel. Se `instrument-description-semantics-pass-3-qa.json`.
 
@@ -71,7 +71,7 @@ Inte uppladdat till MuseScore/Transifex. Denna katalog är en lokal granskningsk
 Den senaste föregående granskningen rättade nio GM-trumljudsetiketter: golvtom skrevs som sammansättning, Low-Mid/Hi-Mid Tom blev låg-/hög-mellantom, Short/Long Whistle översattes med substantivet vissling, Ride Bell blev Klocka på ridecymbal och Cowbell Low/High fick naturlig svensk ordföljd. ”Briljans” används för synthklangens brightness; ”atmosfär”, ”distorsion”, ”överstyrd” och ”science fiction” ersätter engelska kanalnamn. De uppdaterade måltexterna kontrollerades på nytt med l10n-lint, svlang och Hunspell svenska.
 
 
-I den fortsatta UI-granskningen blev Om-dialogens *Revision* **Källkodsrevision** och stilrubriken *Bends* **Tonböjningar**. *Voltas* behölls som **Voltas** enligt ordlistan och den angränsande stilkategorin; *Position*, *Version* och *Text* är redan naturliga svenska ord. Den fullständiga listan över exakt engelsk-svenska matchningar har räknats om direkt från båda katalogerna och innehåller nu 1372 poster. Den är en granskningskö, inte en felräkning.
+I den fortsatta UI-granskningen blev Om-dialogens *Revision* **Källkodsrevision** och stilrubriken *Bends* **Tonböjningar**. *Voltas* behölls som **Voltas** enligt ordlistan och den angränsande stilkategorin; *Position*, *Version* och *Text* är redan naturliga svenska ord. Den fullständiga listan över exakt engelsk-svenska matchningar har räknats om direkt från båda katalogerna och innehåller nu 1371 poster. Den är en granskningskö, inte en felräkning.
 
 En korsjämförelse mellan huvud- och instrumentkatalogen hittade den falska vännen *harmonics* → ”harmonik” i gitarrens uppspelningskanal och två speltekniksetiketter. Svensk gitarrterminologi använder **flageolett** för den här tekniken; alla tre förekomster har nu rättats till **flageolett/flageoletter**, och termen är tillagd i ordlistan. Båda katalogerna gav 0 l10n-lint-fel och 0 svlang-anglicismer; Hunspell svenska gav inga okända ord för de ändrade formerna.
 
@@ -540,3 +540,6 @@ En kontroll av import- och exportfiltrens experimentalmarkeringar tydliggjorde a
 
 
 En kontextkontroll av MIDI-enhetsinställningarna ändrade **MIDI input** till **MIDI-ingång**. Ordlistan skiljer nu mellan portarna **MIDI-ingång/MIDI-utgång** och dataåtgärderna **MIDI-inmatning/MIDI-utdata**. Se `midi-port-terminology-review-20261207.json`.
+
+
+Den engelskspråkiga trumetiketten *High Q* är ett standardnamn i General MIDI:s trumljudskarta för notnummer 27 och behålls därför. Den har tagits bort från granskningskön; se `high-q-general-midi-label-review-20261208.json`.
