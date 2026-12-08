@@ -1292,7 +1292,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="364" />
             <source>MuseScore Studio will change the style to suit the font better</source>
-            <translation>MuseScore Studio anpassar stilen efter typsnittet.</translation>
+            <translation>MuseScore Studio anpassar stilen så att den passar typsnittet bättre.</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="367" />
@@ -24555,7 +24555,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/measures/MeasuresInspectorView.qml" line="171" />
             <source>Keep measures on the selected system(s) together and prevent them from reflowing to the next system</source>
-            <translation>Håll ihop takterna i valda system så att de inte flyttas till nästa.</translation>
+            <translation>Håll ihop takterna i markerade system så att de inte flyttas till nästa system.</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/measures/MeasuresInspectorView.qml" line="194" />
