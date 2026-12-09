@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. The terminology pass has corrected 53 editable rows and their exact values were read back. One separate row that still uses “tillägg” is already reviewed and Transifex locks it. The main-resource line-by-line review has now covered rows 1–810; 2,238 sequential rows remain to review. Matching LMMS rows in later contexts are reviewed and reconciled alongside each batch to avoid duplicate term work.
+- Main application (`lmms`): 3,048 Swedish rows. At initial inventory 19 were marked reviewed on Transifex and 3,029 were unreviewed. The terminology pass has corrected 53 editable rows and their exact values were read back. One separate row that still uses “tillägg” is already reviewed and Transifex locks it. The main-resource line-by-line review has now covered rows 1–860; 2,188 sequential rows remain to review. Matching LMMS rows in later contexts are reviewed and reconciled alongside each batch to avoid duplicate term work.
 - Active website (`lmms.io`): all 205 rows have now been reviewed line by line, including all 22 long strings. Attempting to set the Transifex `reviewed` flag returned HTTP 403 `permission_denied`; the API leaves those flags unset.
 - Archived website resource (`lmms.io.pot`): 165 rows were marked reviewed, but 3 translations are empty and remain to be checked.
 - Cataclysm is paused at the user's request.
@@ -141,3 +141,13 @@ The full API snapshots, row-level receipts, review scripts and progress files ar
 - Alla 42 strängar skickades med Transifex API. Färsk fullständig återläsning verifierade exakt 3 048/3 048 katalogposter och 42/42 ändringar; inga käll- eller målkonflikter, granskarflaggor eller samtidiga ändringar hittades.
 - `l10n-lint`: 0 fel och 0 varningar; `msgfmt --check`: ändrings-PO med 42 översättningar och full katalog med 3 048. `svlang natural`: 42/42 fick 10/10; skrivregler och svengelska: 0 fynd; platshållare: 0 avvikelser. Hunspell flaggade endast ljudförkortningarna `Osc.` och `LFO`; båda kontrollerades i sammanhang.
 - Radledger, källnotering, API-förkontroll, uppladdningskvitto, fullständig återläsning och full PO finns i `Transifex/2026-12-09/lmms/`.
+
+
+## Main LMMS application: rows 811–860
+
+- Radgranskade alla 50 rader mot en färsk fullständig Transifex-hämtning (3 048 källor och mål), officiell manual för Monstro, NEScaline och OpulenZ, termbank och lokal TMX. Ändrade 40 måltexter.
+- Förtydligade Monstros slumpvågor, samordnade NEScalines kanal-/kontur-/svepreglage, benämnde kanal 4:s frekvenskvantisering som en åtgärd och skilde OpulenZ ADSR-faserna åt. `Feedback` blev `återkoppling`; KSR beskriver den tonhöjdsberoende konturhastigheten.
+- Skickade 40 måltexter via Transifex API. Ny fullständig API-avläsning verifierade exakt 3 048/3 048 översättningar, 3 048/3 048 källor och 50/50 mål i intervallet. Inga skillnader mot kandidatfilen.
+- Transifex avvisade uppdatering av granskarflaggor för samtliga 50 med HTTP 403 `permission_denied`; API-avläsningen visar att flaggorna förblir `false`. Den manuella granskningen och API-felet är dokumenterade separat.
+- `l10n-lint`: 0 fel/0 varningar; `msgfmt --check --check-format`: godkänt för ändrings-PO med 40 poster och full katalog med 3 048. Svlang hittade inga anglicismer eller skrivregelfel; alla 40 ändrade mål fick 10/10 i individuell naturlighetskontroll; platshållare: 0 avvikelser. Hunspell-kandidater granskades manuellt.
+- Full hämtning före ändring och fullständig återläsning, ändrings-PO, TMX, radledger, verktygsrapporter, källnoteringar och API-kvitton finns i `Transifex/2026-12-09/lmms/`.
