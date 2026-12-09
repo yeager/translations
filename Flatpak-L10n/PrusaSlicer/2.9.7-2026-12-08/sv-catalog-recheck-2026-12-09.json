@@ -1,6 +1,6 @@
 {
   "date": "2026-12-09",
-  "updated_at_local": "2026-12-09 06:35+0100",
+  "updated_at_local": "2026-12-09 06:46+0100",
   "project": "PrusaSlicer 2.9.7 Swedish localization",
   "scope": "Contextual recheck of source-identical targets, clearly wrong translations, and consistency between PrusaSlicer and wxWidgets catalogues.",
   "source": {
@@ -14,7 +14,7 @@
       "empty": 0,
       "source_identical_targets": 59,
       "source_identical_review": "Retained after checking contexts; these are Swedish cognates, technical units, placeholders, proper names, identifiers, and established technical labels.",
-      "changed_active_entries": 3
+      "changed_active_entries": 4
     },
     "wx-locale-sv-review.po": {
       "active_entries": 2035,
@@ -81,6 +81,13 @@
       "before": "Visa om-dialogruta",
       "after": "Visa dialogrutan Om",
       "reason": "Natural Swedish action description, consistent with the main catalogue."
+    },
+    {
+      "catalogue": "PrusaSlicer_sv.po",
+      "source": "N/A",
+      "before": "Ej tillgängligt",
+      "after": "Ej tillämpligt",
+      "reason": "Source-code references show the shared label is used for feature properties that do not apply and for optional configuration values with no value. “Ej tillämpligt” is more accurate in both contexts; see sv-na-label-review.po and sv-na-label-review-2026-12-09.json."
     }
   ],
   "remaining_cross_catalogue_differences": [
@@ -140,7 +147,7 @@
           "glossary": 1,
           "same_plurals": 2
         },
-        "review": "Percent-spacing warnings are driven by PrusaSlicer format placeholders and a machine-format example; the glossary warning matches the literal --no-ensure-on-bed option, not a Swedish translation; Swedish singular/plural forms of förbindare are identical."
+        "review": "227 percent-spacing warnings are driven by PrusaSlicer format placeholders and a machine-format example; one glossary warning matches the literal --no-ensure-on-bed option, not a Swedish translation; two same-plural warnings are valid for invariant Swedish förbindare. The N/A length-ratio info finding remains informational."
       },
       "wx": {
         "entries_checked": 2035,
@@ -167,7 +174,7 @@
       "unknown_words": []
     },
     "msgfmt": {
-      "main": "passed; 4120 translated messages",
+      "main": "passed; 4120 translated messages after N/A correction",
       "wx": "passed; 2035 translated messages"
     },
     "obsolete_entries_modified": false
