@@ -72,3 +72,7 @@ Projekt med paus/uteslutning följer den sparade omfattningslistan i `Transifex/
 ## Deepin Home
 
 - Alla 120 rader i tre resurser granskade och 120/120 återlästa via API. Fem översättningar korrigerades; QML-källan bekräftar att “Urge” är en gilla-/stödfunktion skild från favoriter. PO/TMX-format, l10n-lint, svengelska, svlang och Hunspell kontrollerade. Kolon i källans fullbreddstecken normaliserades till svensk kolon; inga ord lades till i Hunspell.
+
+## Deepin Calculator
+
+- Alla 112 poster i fyra resurser radgranskade/avstämda och 112/112 återlästa via API. De 50 gemensamma äldre posterna granskades mot de 58 aktuella huvudsträngarna; 14 måltexter korrigerades. Minnesåtgärder och rotation genom överföringsflaggan kontrollerades mot källkod. PO/TMX-format, l10n-lint (0 fel/varningar), svlang, skrivregler och Hunspell kontrollerade; endast produktnamnen `Calculator` och `Deepin` flaggades, inga ord lades till i Hunspell. Kvitto: `deepin-calculator/`.
