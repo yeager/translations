@@ -15,6 +15,6 @@
 - `svlang skrivregler`: inga skrivregelfel.
 - Platshållar-, radbrytnings- och blankstegskontroll: 0 avvikelser.
 - TM: exakta källtextmatchningar jämförda mot svenska Transifex-TM.
-- Hunspell: alla okända former manuellt bedömda; 0 olösta.
+- Hunspell: alla 5 okända former manuellt bedömda, inklusive meningsslutspunkten efter `okvantiserat`; 0 olösta.
 
 Källkodskontext och ellipsmotivering finns i `source-evidence-1201-1280.md`.
