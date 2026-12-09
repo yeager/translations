@@ -392,3 +392,10 @@ I Flatpak körs `entrypoint --help` med `LANG=sv_SE.UTF-8`, `LANGUAGE=sv_SE:sv` 
 
 
 En ny start av den installerade Flatpak-appen bekräftade begränsningen: körmiljön saknar `DISPLAY`, och appens Flatpak-kontext deklarerar bara X11. Startskriptet avslutade därför med CLI-hjälp i stället för att öppna ett fönster. Menyn kan inte visuellt verifieras från den här körmiljön.
+
+
+## Lokal återkontroll 2026-12-09
+
+En ny kontroll av användarens installerade Flatpak (`com.prusa3d.PrusaSlicer` 2.9.7, deployment `22caa5995fef8170cbed1d404f993996e5552e47159391666a7b096a85d8f641`) bekräftade `translation_language = sv_SE`. Inne i Flatpak-sandlådan rapporteras `LANG=sv_SE.UTF-8`, `LANGUAGE=sv_SE:sv` och `LC_ALL=sv_SE.UTF-8`; både huvudkatalogen och wxWidgets-katalogen är läsbara. SHA-256 för huvudkatalogen är fortfarande identisk med den arkiverade och nykompilerade filen. `msgunfmt` bekräftar bland annat `&File` → `&Arkiv` och `&Edit` → `&Redigera`.
+
+Ingen PrusaSlicer-process kördes under kontrollen och sandlådan saknar både `DISPLAY` och `WAYLAND_DISPLAY`, så menyutseendet kunde inte verifieras visuellt. Den befintliga källkodsrapporten om `filename` i arkivförhandsvisningen är separat; den engelska huvudmenyn kan inte rapporteras som upstream-fel förrän den går att reproducera med en aktiv GUI. Maskinläsbara detaljer finns i `sv-main-menu-source-runtime-review-2026-12-08.json`.
