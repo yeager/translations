@@ -2,7 +2,7 @@
 
 The live Transifex snapshot contains 1,474 rows. Batches `0500–0599`, `0600–0699`, and `0700–0761` have been reviewed line by line and all 200 main-resource rows were read back from the Transifex API. Batch 500–599 corrected eighteen current-resource translations and synchronized one exact source/context duplicate. Batch 600–699 corrected thirteen current-resource translations and synchronized five exact legacy duplicates. Batch 700–761 corrected one punctuation error in a feedback prompt. Technical CUPS and UPower field identifiers were retained as identifiers; user-facing labels and driver-manager messages were checked in context.
 
-The main resource is reviewed through rows 0–761 (762 of 762). Across all live resources, 762 of 1,187 distinct source/context pairs have review evidence; exact matching duplicates extend that to 951 covered rows, leaving 523 live rows uncovered. The project is still in progress.
+The main resource is reviewed through rows 0–761 (762 of 762). Legacy `DeviceBaseInfo` rows 13–112 are now also reviewed (100/700). Across all live resources, 862 of 1,186 distinct source/context pairs have review evidence; exact matching duplicates extend that to 1144 covered rows, leaving 330 live rows uncovered. The project is still in progress.
 
 The reviewed batches are API-readback verified. Batch 600–699 QA: `msgfmt --check` passes for 100 entries; l10n-lint reports 0 errors and 0 warnings; svlang reports a naturalness score of 10/10 and no issues; `skrivregler` reports 0 issues. Hunspell flags technical names, protocol identifiers, and several technical compounds; see `batches/0600-0699/hunspell.txt`.
 
@@ -11,3 +11,9 @@ Number spelling in batch 500–599 follows [ISOF's guidance](https://frageladan.
 Transifex reviewer flags remain unset: the account has translator-level access, and an earlier test received HTTP 403 `permission_denied`.
 
 Batch 700–761 QA: `msgfmt --check` passes for 62 entries; API readback verified all 62. One punctuation correction was saved.
+
+Retroactive correction: `ansiversion` is an `lshw` raw configuration key, so its target was restored from the erroneous `ANSI-version` to `ansiversion` in the main resource, evidence, and TMX.
+
+Legacy rows 13–112 were read back from Transifex. Twelve target corrections reused already reviewed terminology or clarified hardware field labels; technical keys were retained.
+
+Legacy batch 13–112 QA: 100 entries passed `msgfmt --check`; l10n-lint found 0 errors and 0 warnings; svlang score 10/10 with no issues; skrivregler reports 0 issues. One informational punctuation-boundary note concerns replacing “Core(s)” with the clearer Swedish “Processorkärnor”.
