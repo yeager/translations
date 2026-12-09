@@ -2,7 +2,7 @@
 
 ## Deepin Album
 
-- De första 240 av 399 unika huvudsträngar har radgranskats en gång och speglats till två identiska resurskopior. Elva strängar korrigerades totalt; alla 480 resursrader lästes tillbaka från API. PO/TMX-format, l10n-lint, svengelska, svlang och Hunspell kontrollerade. Formatsträngen `{0 ?}` samt blanksteg i källstyrda datumformat har bevarats. Hunspell-notiser `1-` och `2-` kommer från datumformat. Batchkvittton finns i `deepin-album/`.
+- De första 320 av 399 unika huvudsträngar har radgranskats en gång och speglats till två identiska resurskopior. Sjutton strängar korrigerades totalt; alla 640 resursrader lästes tillbaka från API. PO/TMX-format, l10n-lint, svengelska, svlang och Hunspell kontrollerade. Formatsträngen `{0 ?}` samt blanksteg i källstyrda datumformat har bevarats. Tidigare Hunspell-notiser `1-` och `2-` kom från datumformat. Batchkvittton finns i `deepin-album/`.
 
 ## Deepin OCR
 
