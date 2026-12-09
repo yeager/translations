@@ -1,5 +1,9 @@
 # Transifex radgranskning – 2026-12-09
 
+## Deepin Album
+
+- Mainresursens första 80 unika strängar har granskats en gång och speglats till båda identiska huvudresurserna. Tre översättningar korrigerades; alla 160 resursrader lästes tillbaka från API. PO/TMX-format, l10n-lint, svengelska och Hunspell kontrollerade. svlang markerar ett mellanslag i den oförändrade formatsträngen `{0 ?}`; det har behållits för att inte ändra källans platshållare. Kvitto: `deepin-album/`.
+
 ## Deepin OCR
 
 - Hela båda resurserna (36/36 rader) radgranskade, två korrigeringar synkroniserade mellan resurserna och 36/36 verifierade via API. PO/TMX-format kontrollerade. Kvitto: `deepin-ocr/`.
