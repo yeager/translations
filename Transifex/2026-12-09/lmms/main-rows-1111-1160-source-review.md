@@ -1,0 +1,5 @@
+# LMMS source context review — rows 1111–1160
+
+The reviewed groups cover Watsyn oscillator and envelope controls, WaveShaper gain, Xpressive modulation controls, ZynAddSubFx filters and MIDI forwarding, amplifier volume/panning, audio sample playback/loop points, and PortAudio device/backend setup. The upstream [AudioFileProcessor source](https://github.com/LMMS/lmms/blob/master/plugins/AudioFileProcessor/AudioFileProcessor.cpp) defines the loop point separately from the sample start/end, and the reverse control switches sample direction. The Swedish labels therefore describe a loop return point and reversed playback.
+
+The terminology memory and FOSS term bank were checked for exact source matches. Existing term-memory choices were retained where context supports them; general recommendations for input/output devices and “backend” were reviewed against the specific PortAudio settings context. Hunspell candidates were inspected manually; oscillator identifiers and established audio/music terms remain unchanged.
