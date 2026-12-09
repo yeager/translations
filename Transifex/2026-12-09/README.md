@@ -64,3 +64,7 @@ Projekt med paus/uteslutning följer den sparade omfattningslistan i `Transifex/
 ## Deepin LianLianKan
 
 - Alla 14 rader i båda resurserna radgranskade och återlästa via API. En översättning korrigerades: spelförlusten `FAIL` blev `FÖRLUST`. Appnamnet behölls. PO/TMX-format, l10n-lint, svengelska, svlang och Hunspell kontrollerade.
+
+## Deepin Manual
+
+- Alla 51 poster i fyra resurser radgranskade eller avstämda mot identiska källrader, och 51/51 återlästa från API. De 22 gemensamma appsträngarna och de tre skrivbordsraderna granskades en gång vardera; inga ändringar behövdes. PO/TMX-format, l10n-lint, svengelska, svlang och Hunspell kontrollerade.
