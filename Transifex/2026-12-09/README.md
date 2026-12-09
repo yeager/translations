@@ -1,5 +1,9 @@
 # Transifex radgranskning – 2026-12-09
 
+## Deepin OCR
+
+- Hela båda resurserna (36/36 rader) radgranskade, två korrigeringar synkroniserade mellan resurserna och 36/36 verifierade via API. PO/TMX-format kontrollerade. Kvitto: `deepin-ocr/`.
+
 ## Dwarf Fortress Translation – webbplats
 
 - Hela Markdown-resursen (21/21 rader) radgranskad, två strängar korrigerade och alla 21 avlästa tillbaka via API. PO/TMX-formatkontroller godkända. Kvitto: `dfint-github-io/`.
