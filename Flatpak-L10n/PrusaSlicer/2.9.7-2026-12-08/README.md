@@ -2,6 +2,10 @@
 
 Arbetet började när PrusaSlicer 2.9.7 visade engelska etiketter i huvudfönstret trots att konfigurationsguiden var svensk. Den tidigare svenska katalogen kom från en annan PO-mall och täckte inte hela 2.9.7-källan.
 
+## Senaste terminologigranskningen
+
+- `N/A` ändrades från `Ej tillgängligt` till `Ej tillämpligt`. I källkoden används etiketten både för egenskaper som inte gäller en G-kodsfunktion och för valfria konfigurationsvärden utan värde. `Ej tillämpligt` fungerar i båda fallen. Kontrollera `sv-na-label-review.po` för referenserna.
+
 ## Filer
 
 - `PrusaSlicer.pot` — källmall från upstream-taggen `version_2.9.7` (commit `450d70dd81c9b8990bc6bc8e690e31f82ddceb11`).
