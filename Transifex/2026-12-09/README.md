@@ -2,11 +2,12 @@
 
 ## LMMS
 
-LMMS huvudresurs (`o:lmms:p:lmms:r:lmms`) innehåller 3 048 svenska poster. Raderna **1–1 120 är nu radgranskade**; 1 928 återstår.
+LMMS huvudresurs (`o:lmms:p:lmms:r:lmms`) innehåller 3 048 svenska poster. Raderna **1–1 200 är nu radgranskade**; 1 848 återstår.
 
 - Raderna 321–400, 401–480 och 481–560 har separata radkvitton, API-avläsningar, QA och TMX i mapparna `lmms/main-rows-*`.
 - Raderna 961–1 040 är dokumenterade i `lmms/main-rows-961-1040/` med 80 radbeslut, API-readback, källkod, QA och TMX; nio måltexter korrigerades.
 - Raderna 1 041–1 120 är dokumenterade i `lmms/main-rows-1041-1120/` med 80 radbeslut, API-readback, källkodskontext, QA och TMX; tre måltexter korrigerades.
+- Raderna 1 121–1 200 är dokumenterade i `lmms/main-rows-1121-1200/` med 80 radbeslut, API-readback, källkodskontext, QA och TMX; en måltext korrigerades.
 - Raderna 881–960 är dokumenterade i `lmms/main-rows-881-960/` med 80 radbeslut, API-readback, källkod, QA och TMX; raderna 910 och 933 korrigerades.
 - Raderna 801–880 är dokumenterade i `lmms/main-rows-801-880/` med radbeslut, API-readback, källkodsreferenser, QA och TMX.
 - Raderna 721–800 är dokumenterade i `lmms/main-rows-721-800/` med radbeslut, API-readback, källkodsreferenser, QA och TMX.
