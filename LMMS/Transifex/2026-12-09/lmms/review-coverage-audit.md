@@ -1,9 +1,9 @@
 # LMMS row coverage audit
 
 - Current resource: 3,048 rows.
-- Manually reviewed: 3,048/3,048 unique row orders across 41 row-review manifests.
-- Missing rows: 0.
-- Duplicate manifest index: row 1040 appears twice; both records are identical.
-- API receipts contain 949 unique verified translation-update IDs across the reviewed blocks.
-- Four proposed changes to already reviewed and finalized rows could not be written. The first PATCH returned HTTP 403; the LMMS team membership is translator. These proposals remain in the row-review artifacts for an authorized reviewer.
-- No reviewer flag was claimed where the account lacked permission.
+- 41 row-review manifests contain 3,049 records and 3,047 unique resource string IDs.
+- One additional reviewed row, API order 801 (`Digital Saw wave`), is recorded in the existing 761–810 review ledger. A fresh Transifex API readback returned `Digital sågtandsvåg`. Effective coverage: 3,048/3,048 IDs.
+- Duplicate manifest IDs: API orders 161 and 1041; both pairs have identical source, context, and target text.
+- API verified receipt entries across reviewed blocks: 951 unique IDs, including two new readback-verified changes in rows 0–39.
+- Four corrections to entries already marked reviewed remain proposals. Transifex returned HTTP 403 for those entries; the account has translator permissions.
+- No reviewer or proofread flags were modified in order to bypass these permissions.
