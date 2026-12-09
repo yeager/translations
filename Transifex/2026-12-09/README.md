@@ -60,3 +60,7 @@ LMMS huvudresurs (`o:lmms:p:lmms:r:lmms`) innehåller 3 048 svenska poster. Rade
 - Övriga projekt som är med i dagens fortsatta granskning tillkommer här efter att aktuell Transifex-inventering och tidigare arbete har jämförts.
 
 Projekt med paus/uteslutning följer den sparade omfattningslistan i `Transifex/2026-12-08/project-scope.csv`.
+
+## Deepin LianLianKan
+
+- Alla 14 rader i båda resurserna radgranskade och återlästa via API. En översättning korrigerades: spelförlusten `FAIL` blev `FÖRLUST`. Appnamnet behölls. PO/TMX-format, l10n-lint, svengelska, svlang och Hunspell kontrollerade.
