@@ -1,0 +1,24 @@
+import json,re,urllib.request
+from pathlib import Path
+D=Path(__file__).parent;rows=json.loads((D/'live-units.json').read_text());T={1801:'Ljudutgången är inte tillgänglig',1802:'Inte tillgänglig',1803:'Under omslaget',1804:'Ångra',1805:'Okänd artist',1806:'Okänd webbläsare',1807:'Okänd skiva',1808:'Ta bort länk',1809:'Slå på ljudet',1810:'Ljudet är på',1811:'Ospelad',1812:'Till och med {year}',1813:'Namnlös',1814:'Intervall för uppdateringskontroll',1815:'Uppdatera',1816:'Rufin uppdaterades till {version}',1817:'Uppdaterar Rufin till {version} …',1818:'Ladda upp bildmaterial',1819:'Använd API-nyckel',1820:'Använd Rufins datamapp',1821:'Använd sparad inloggning',1822:'Använd den här källan',1823:'Använd ett tal över noll',1824:'Använd accentfärg',1825:'Använd åtkomsttoken i stället',1826:'Använd en befintlig anslutning?',1827:'Använd aktuellt bildmaterial',1828:'Använd standardmapp',1829:'Använd en annan layout under en viss bredd',1830:'Använd spårets eget omslag när det finns',1831:'Använd befintlig',1832:'Använd för den här ljudutgången',1833:'Använd lyssningsaktivitet',1834:'Använd lokala filer för uppspelning, låttexter och redigering av metadata som stöds',1835:'Använd sorteringstaggar',1836:'Använd källans inställning',1837:'Användarens Flatpak:',1838:'Användartoken',1839:'Användare',1840:'Användarnamn och lösenord',1841:'Användarnamn eller e-postadress',1842:'Användarnamn',1843:'Använder tillgängliga karaokelåttexter eller hämtar dem från internet',1844:'Verifieringskod',1845:'Verifiera servercertifikat',1846:'Versionshistorik',1847:'Via reläserver',1848:'Video vid den här positionen',1849:'Förhandsvisningar av video',1850:'Video',1851:'Videor',1852:'Visa alla',1853:'Visa',1854:'Synlig',1855:'Visualisering',1856:'Sänk volymen',1857:'Höj volymen',1858:'Volymskala',1859:'Volymsteg',1860:'Volym {}',1861:'Volym',1862:'Rösta om att hoppa över {votes} av {needed}',1863:'Väntar på anslutning',1864:'Väntar på enhet',1865:'Väntar på värden',1866:'Väntar på att den andra enheten ska godkänna',1867:'Bakgrundsbild',1868:'Varningar',1869:'Vågformsreglage',1870:'Vågform',1871:'Vågformer',1872:'WebDAV/Nextcloud',1873:'WebDAV',1874:'Webbplats',1875:'Onsdag',1876:'Veckodag',1877:'Varje vecka',1878:'Viktning',1879:'Välkommen till Rufin',1880:'Vad Automatisk DJ och radio väljer',1881:'Vad som spelas och vad som kommer härnäst',1882:'Var finns dina enheter?',1883:'När Rufin spelar upp ljud hörs inga andra appar via den här utgången.',1884:'Bred',1885:'Widgetstil',1886:'Widgetar och genvägar',1887:'Widgetar',1888:'Breddenhet',1889:'Bredd',1890:'Fönster',1891:'Utan genrer och beskrivningar',1892:'Ord',1893:'Skriv EBU R128-taggar till filer',1894:'Skriva betyg till filer?',1895:'Skriv betyg till filer',1896:'Skriv till filer',1897:'År',1898:'Varje år',1899:'År',1900:'Gul'}
+sel=[r for r in rows if 1801<=r['position']<=1900]
+if len(sel)!=100:raise ValueError('incomplete')
+for r in sel:
+ s=r['source'][0];t=T[r['position']];t0=t[0] if isinstance(t,list) else t;ph=lambda v:sorted(re.findall(r'\{[^{}]*\}|%(?:\d+\$)?[a-zA-Z]|%%',v))
+ if ph(s)!=ph(t0):raise ValueError((r['position'],ph(s),ph(t0)))
+cfg=Path('/home/yeager/.config/l10n/hosted-weblate.env').read_text().splitlines();token=next(x.split('=',1)[1].strip() for x in cfg if x.startswith('HOSTED_WEBLATE_TOKEN='))
+def call(method,url,payload=None):
+ data=None if payload is None else json.dumps(payload,ensure_ascii=False).encode();q=urllib.request.Request(url,data=data,method=method,headers={'Authorization':'Token '+token,'Accept':'application/json','Content-Type':'application/json'});return json.load(urllib.request.urlopen(q,timeout=60))
+for r in sel:
+ t=T[r['position']];forms=t if isinstance(t,list) else [t]
+ if len(forms)!=len(r['source']):raise ValueError(f'plural {r["position"]}')
+ call('PATCH',r['url'],{'target':forms,'state':20})
+print('SAVED',len(sel),flush=True)
+live=[];url='https://hosted.weblate.org/api/translations/rufin/app/sv/units/?page_size=100'
+while url:
+ p=call('GET',url);live.extend(p['results']);url=p['next']
+byid={u['id']:u for u in live};audit=[]
+for r in sel:
+ u=byid[r['id']];forms=T[r['position']] if isinstance(T[r['position']],list) else [T[r['position']]];ok=u['target']==forms and u['state']==20 and not u['fuzzy'];audit.append({'position':r['position'],'id':r['id'],'source':r['source'],'target':u['target'],'api_readback':ok})
+ if not ok:raise RuntimeError(f'readback {r["position"]}')
+(D/'batch-019-review.json').write_text(json.dumps({'project':'Rufin','component':'app','language':'sv','positions':'1801-1900','reviewed':100,'updated':100,'read_back':sum(a['api_readback'] for a in audit),'changes':audit},ensure_ascii=False,indent=2)+'\n');(D/'live-units-after-batch019.json').write_text(json.dumps(live,ensure_ascii=False,indent=2)+'\n');print('VERIFIED',len(audit),'TOTAL',len(live),'TRANSLATED',sum(u['translated'] for u in live),flush=True)

@@ -1,0 +1,24 @@
+import json,re,urllib.request
+from pathlib import Path
+D=Path(__file__).parent;rows=json.loads((D/'live-units.json').read_text());T={1301:'Skivbolag',1302:'Inspelning',1303:'Röd',1304:'Sök igen',1305:'Gör om',1306:'Minska rörelser',1307:'Uppdatera automatiskt',1308:'Uppdatera',1309:'Skapa en ny åtkomsttoken',1310:'Skapa en ny åtkomsttoken?',1311:'Skapa på nytt',1312:'Relaterade',1313:'Relativ',1314:'Reläserveradress',1315:'Reläserver',1316:'Utgivningsdatum',1317:'Utgåvegrupp',1318:'Utgivningsaviseringar',1319:'Utgåvetyp',1320:'Utgåva',1321:'Utgiven {year}',1322:'Läs in från fil igen',1323:'Läs in metadata igen för att granska de aktuella värdena.',1324:'Läs in teman igen',1325:'Läs in igen för att verkställa ändringarna',1326:'Läs in igen',1327:'Remix',1328:'Remixer',1329:'Fjärrmappar på en Windows-utdelning eller NAS',1330:'Fjärrmappar via WebDAV',1331:'Fjärrmappar',1332:'Fjärrlåtttexter',1333:'Ta bort alla nedladdningar',1334:'Ta bort nedladdning',1335:'Ta bort nedladdningar',1336:'Ta bort regel och radera nedladdningar',1337:'Ta bort regel och nedladdningar',1338:'Ta bort regel, behåll nedladdningar',1339:'Ta bort alla nedladdningar',1340:'Ta bort och radera',1341:'Ta bort band',1342:'Ta bort enhet',1343:'Ta bort enhet?',1344:'Ta bort mapp',1345:'Ta bort från favoriter',1346:'Ta bort från spellista',1347:'Ta bort från kön',1348:'Ta bort bland sparade',1349:'Ta bort från mapp',1350:'Ta bort från rummet',1351:'Ta bort från {playlist}',1352:'Ta bort grupp',1353:'Ta bort bild',1354:'Ta bort regel',1355:'Ta bort sökning',1356:'Ta bort server',1357:'Ta bort otillgängliga spår',1358:'Ta bort video',1359:'Ta bort',1360:'Borttagen från',1361:'Byt namn på fil',1362:'Byt namn på mapp',1363:'Byt namn på förinställning',1364:'Byt namn',1365:'Upprepa alla',1366:'Upprepa inte',1367:'Upprepa en',1368:'Upprepa',1369:'Ersätt filinnehåll',1370:'Ersätt sparade anpassade huvuden',1371:'Ersätter visualiseringen',1372:'ReplayGain-taggar',1373:'ReplayGain',1374:'Rapportera ett problem',1375:'Begäran misslyckades ({status})',1376:'Kräv SMB-kryptering',1377:'Omsamplad från {from} till {to} kHz',1378:'Återställ utseendet',1379:'Återställ visningen av låttext',1380:'Återställ standardvärden',1381:'Återställa standardvärden?',1382:'Återställ',1383:'Ändrar storlek från en stapel till kön',1384:'Svar',1385:'Starta om nu',1386:'Återställ användartillstånd',1387:'Återställ standardvärden utan att ta bort sparade förinställningar',1388:'Återställ spelarens layout',1389:'Återställ kön från servern',1390:'Återställ uttal, karaoke, teckensnitt och layout. Lagringen behålls.',1391:'Återställ',1392:'Resultat från radio-browser.info.',1393:'Resultat per avsnitt',1394:'Återuppta',1395:'Synkronisera om biblioteket',1396:'Försök igen',1397:'Band',1398:'Rich Presence är på',1399:'Höger sidopanel',1400:'Ökningshastighet (%)'}
+sel=[r for r in rows if 1301<=r['position']<=1400]
+if len(sel)!=100:raise ValueError('incomplete')
+for r in sel:
+ s=r['source'][0];t=T[r['position']];t0=t[0] if isinstance(t,list) else t;ph=lambda v:sorted(re.findall(r'\{[^{}]*\}|%(?:\d+\$)?[a-zA-Z]|%%',v))
+ if ph(s)!=ph(t0):raise ValueError((r['position'],ph(s),ph(t0)))
+cfg=Path('/home/yeager/.config/l10n/hosted-weblate.env').read_text().splitlines();token=next(x.split('=',1)[1].strip() for x in cfg if x.startswith('HOSTED_WEBLATE_TOKEN='))
+def call(method,url,payload=None):
+ data=None if payload is None else json.dumps(payload,ensure_ascii=False).encode();q=urllib.request.Request(url,data=data,method=method,headers={'Authorization':'Token '+token,'Accept':'application/json','Content-Type':'application/json'});return json.load(urllib.request.urlopen(q,timeout=60))
+for r in sel:
+ t=T[r['position']];forms=t if isinstance(t,list) else [t]
+ if len(forms)!=len(r['source']):raise ValueError(f'plural {r["position"]}')
+ call('PATCH',r['url'],{'target':forms,'state':20})
+print('SAVED',len(sel),flush=True)
+live=[];url='https://hosted.weblate.org/api/translations/rufin/app/sv/units/?page_size=100'
+while url:
+ p=call('GET',url);live.extend(p['results']);url=p['next']
+byid={u['id']:u for u in live};audit=[]
+for r in sel:
+ u=byid[r['id']];forms=T[r['position']] if isinstance(T[r['position']],list) else [T[r['position']]];ok=u['target']==forms and u['state']==20 and not u['fuzzy'];audit.append({'position':r['position'],'id':r['id'],'source':r['source'],'target':u['target'],'api_readback':ok})
+ if not ok:raise RuntimeError(f'readback {r["position"]}')
+(D/'batch-014-review.json').write_text(json.dumps({'project':'Rufin','component':'app','language':'sv','positions':'1301-1400','reviewed':100,'updated':100,'read_back':sum(a['api_readback'] for a in audit),'changes':audit},ensure_ascii=False,indent=2)+'\n');(D/'live-units-after-batch014.json').write_text(json.dumps(live,ensure_ascii=False,indent=2)+'\n');print('VERIFIED',len(audit),'TOTAL',len(live),'TRANSLATED',sum(u['translated'] for u in live),flush=True)

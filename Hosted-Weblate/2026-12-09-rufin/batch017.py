@@ -1,0 +1,24 @@
+import json,re,urllib.request
+from pathlib import Path
+D=Path(__file__).parent;rows=json.loads((D/'live-units.json').read_text());T={1601:'Hoppa över spår med lågt betyg',1602:'Hoppa över i det lokala nätverket',1603:'Hoppa över övertoning mellan spår från samma album',1604:'Hoppa över ospelbara spår',1605:'Hoppa över',1606:'Överhoppad genom omröstning',1607:'Skiffergrå',1608:'Insomningstimer',1609:'Liten',1610:'Smart spellista',1611:'Smarta spellistor',1612:'Spår i smarta spellistor',1613:'Smarta spellistor',1614:'Mjukt spektrum',1615:'Enfärgade staplar',1616:'Det gick inte att importera vissa spellisteposter',1617:'Några',1618:'Länkning av låtar och artister',1619:'Låttitel',1620:'Låt',1621:'Sortera artister och album efter sorteringstaggar i stället för namn',1622:'Sortera efter',1623:'Sorteringsnamn',1624:'Sorteringsordning',1625:'Sorteringstitel',1626:'Soundtrack',1627:'Soundtrackalbum',1628:'Källa efter position',1629:'Källan är inte längre tillgänglig',1630:'Källan kan inte konfigureras',1631:'Källtyp',1632:'Källa',1633:'Källor som endast stöder hela stjärnor avrundar betyget uppåt',1634:'Källor',1635:'Källor, inloggningar, spellistor, favoriter, historik och inställningar',1636:'Mellanrum',1637:'Spektrum 302267 dBFS',1638:'Spektrumlinje',1639:'Spektrum',1640:'Hastighet',1641:'Dela upp gästartister',1642:'Börja lyssna',1643:'Starta från',1644:'Starta minimerad',1645:'Börja spela upp automatiskt',1646:'Starta',1647:'Startsida',1648:'Startar …',1649:'Statisk',1650:'Stationer sparas i {saved_on}.',1651:'Stationer',1652:'Statusvisning',1653:'Status',1654:'Stereo för format med kvalitetsförlust',1655:'Stereo',1656:'Avsluta strömningen för att lyssna tillsammans',1657:'Stoppa',1658:'Lagring',1659:'Spara beräknad ljudstyrka i musikfiler som stöds',1660:'Strömningsadress',1661:'Strömningscache',1662:'Strömningskvalitet via mobildata',1663:'Strömningskvalitet',1664:'Strömning',1665:'Studio',1666:'Studior',1667:'Stil',1668:'Undertexter och ljud',1669:'Undertexter',1670:'Föreslagna stationer',1671:'Föreslagen',1672:'Söndag',1673:'Svep åt vänster',1674:'Svep på en rad',1675:'Svep åt höger',1676:'Växla mellan flikarna Sök och Favoriter',1677:'Växla mellan layouter',1678:'Växla panel',1679:'Byter bibliotek …',1680:'Symbolisk',1681:'Synkroniseringsmapp',1682:'Synkroniserade och vanliga låttexter',1683:'Synkroniserad låttext',1684:'Synkroniserad låttext, ibland ord för ord',1685:'Systemstandard',1686:'Systemets Flatpak:',1687:'Systemets nyckelring',1688:'System',1689:'Taggar',1690:'Ta tillbaka din röst {votes} av {needed}',1691:'Tryck på ett betyg för att utelämna det. Spår med det betyget konverteras',1692:'Tryck där de ska hamna',1693:'Målljudstyrka',1694:'Blågrön',1695:'Techno',1696:'Testa anslutningen',1697:'Testton',1698:'Text',1699:'API-token godkändes inte. Anslut igen.',1700:'Det fästa spåret har tagits bort'}
+sel=[r for r in rows if 1601<=r['position']<=1700]
+if len(sel)!=100:raise ValueError('incomplete')
+for r in sel:
+ s=r['source'][0];t=T[r['position']];t0=t[0] if isinstance(t,list) else t;ph=lambda v:sorted(re.findall(r'\{[^{}]*\}|%(?:\d+\$)?[a-zA-Z]|%%',v))
+ if ph(s)!=ph(t0):raise ValueError((r['position'],ph(s),ph(t0)))
+cfg=Path('/home/yeager/.config/l10n/hosted-weblate.env').read_text().splitlines();token=next(x.split('=',1)[1].strip() for x in cfg if x.startswith('HOSTED_WEBLATE_TOKEN='))
+def call(method,url,payload=None):
+ data=None if payload is None else json.dumps(payload,ensure_ascii=False).encode();q=urllib.request.Request(url,data=data,method=method,headers={'Authorization':'Token '+token,'Accept':'application/json','Content-Type':'application/json'});return json.load(urllib.request.urlopen(q,timeout=60))
+for r in sel:
+ t=T[r['position']];forms=t if isinstance(t,list) else [t]
+ if len(forms)!=len(r['source']):raise ValueError(f'plural {r["position"]}')
+ call('PATCH',r['url'],{'target':forms,'state':20})
+print('SAVED',len(sel),flush=True)
+live=[];url='https://hosted.weblate.org/api/translations/rufin/app/sv/units/?page_size=100'
+while url:
+ p=call('GET',url);live.extend(p['results']);url=p['next']
+byid={u['id']:u for u in live};audit=[]
+for r in sel:
+ u=byid[r['id']];forms=T[r['position']] if isinstance(T[r['position']],list) else [T[r['position']]];ok=u['target']==forms and u['state']==20 and not u['fuzzy'];audit.append({'position':r['position'],'id':r['id'],'source':r['source'],'target':u['target'],'api_readback':ok})
+ if not ok:raise RuntimeError(f'readback {r["position"]}')
+(D/'batch-017-review.json').write_text(json.dumps({'project':'Rufin','component':'app','language':'sv','positions':'1601-1700','reviewed':100,'updated':100,'read_back':sum(a['api_readback'] for a in audit),'changes':audit},ensure_ascii=False,indent=2)+'\n');(D/'live-units-after-batch017.json').write_text(json.dumps(live,ensure_ascii=False,indent=2)+'\n');print('VERIFIED',len(audit),'TOTAL',len(live),'TRANSLATED',sum(u['translated'] for u in live),flush=True)
