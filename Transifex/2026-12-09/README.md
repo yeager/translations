@@ -7,3 +7,5 @@ Of the 185 active projects, 168 currently expose Swedish resources. Together tho
 The `project-status.json` file records per-project/per-resource totals, reviewed flags, and API errors. Eleven matched projects had no Swedish language/resources and six project statistics requests returned 404; resolve those before declaring scope complete. The `organizations-projects.json`, membership, eligible, and excluded files preserve the full inventory for deduplication.
 
 Existing line-review evidence is stored per project under `Transifex/2026-12-09/`. Continue with the next uncovered rows, save corrected translations back to Transifex, verify by API readback, and keep a project-level manifest. Do not mark strings reviewed unless the user's membership grants reviewer permission. Keep user-paused projects out of the active queue.
+
+Progress checkpoint (2026-12-09 22:31 UTC): Deepin Device Manager has line-review evidence for 600/1,187 unique source/context pairs. Exact duplicate reuse covers 789/1,474 live rows, leaving 685 rows uncovered. The 100-row batch 0500–0599 passed API readback and QA; its project report is in `deepin-device-manager/README.md`.
