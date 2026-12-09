@@ -2,7 +2,7 @@
 
 ## Deepin Album
 
-- Huvudresursens samtliga 399 unika strängar har radgranskats en gång och speglats till två identiska resurskopior. Nitton strängar korrigerades; alla 798 resursrader lästes tillbaka från API. PO/TMX-format, l10n-lint, svengelska, svlang och Hunspell kontrollerade. Formatsträngen `{0 ?}` samt blanksteg i källstyrda datumformat har bevarats. Hunspell-notiser för `1-`, `2-` och `FPS` är datumformat respektive en standardförkortning. Äldre resursversioner återstår att jämföra. Batchkvittton finns i `deepin-album/`.
+- Samtliga 1 171 poster i de sju live-resurserna är radgranskade eller avstämda mot granskade källsträngar och lästa tillbaka från API. De 399 unika strängarna i de två identiska huvudresurserna granskades en gång och speglades; äldre versioner återanvände de besluten och fick 18 gamla måltexter korrigerade. Totalt 37 måltexter korrigerades. PO/TMX-format, l10n-lint, svengelska, svlang och Hunspell kontrollerade. Formatsträngen `{0 ?}` samt källstyrda blanksteg har bevarats. Hunspell-notiserna `1-`, `2-`, `Deepin` och `FPS` är datumformat, produktnamn och standardförkortning; inga ord lades till i Hunspell. Kvitton finns i `deepin-album/`.
 
 ## Deepin OCR
 
