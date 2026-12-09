@@ -1,0 +1,11 @@
+# Transifex radgranskning – 2026-12-09
+
+## LMMS
+
+LMMS huvudresurs (`o:lmms:p:lmms:r:lmms`) innehåller 3 048 svenska poster. Raderna **1–640 är nu radgranskade**; 2 408 återstår.
+
+- Raderna 321–400, 401–480 och 481–560 har separata radkvitton, API-avläsningar, QA och TMX i mapparna `lmms/main-rows-*`.
+- Raderna 561–640 är dokumenterade i [radrapporten](lmms/main-rows-561-640/review-summary-561-640.md), med ett beslut för varje rad och live API-readback.
+- Övriga projekt som är med i dagens fortsatta granskning tillkommer här efter att aktuell Transifex-inventering och tidigare arbete har jämförts.
+
+Projekt med paus/uteslutning följer den sparade omfattningslistan i `Transifex/2026-12-08/project-scope.csv`.
