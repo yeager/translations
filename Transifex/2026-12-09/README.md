@@ -2,7 +2,7 @@
 
 ## Deepin Album
 
-- Mainresursens första 80 unika strängar har granskats en gång och speglats till båda identiska huvudresurserna. Tre översättningar korrigerades; alla 160 resursrader lästes tillbaka från API. PO/TMX-format, l10n-lint, svengelska och Hunspell kontrollerade. svlang markerar ett mellanslag i den oförändrade formatsträngen `{0 ?}`; det har behållits för att inte ändra källans platshållare. Kvitto: `deepin-album/`.
+- De första 160 av 399 unika huvudsträngar har radgranskats en gång och speglats till två identiska resurskopior. Sju strängar korrigerades totalt; alla 320 resursrader lästes tillbaka från API. PO/TMX-format, l10n-lint, svengelska, svlang och Hunspell kontrollerade. För batch 0–79 behölls formatsträngen `{0 ?}` oförändrad trots en svlang-varning om blanksteg. Batchkvittton finns i `deepin-album/`.
 
 ## Deepin OCR
 
