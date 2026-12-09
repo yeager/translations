@@ -4,4 +4,4 @@ Rad 721–800 i resursen `o:lmms:p:lmms:r:lmms` har radgranskats manuellt med ko
 
 Granskningen rättade bland annat LFO-period (källkoden anger millisekunder per cykel), enveloppens ADSR-steg och fördröjning före attack, oscillatorernas modulation och synkronisering samt vågformsnamn. `Moog` behålls som varumärke.
 
-QA: `msgfmt --check` lyckades. `l10n-lint` rapporterade 0 fel och 0 varningar. svlang rapporterade inga stilregelbrott eller anglicismer. Hunspell flaggade kvarvarande specialtermer och förkortningar; de dokumenteras separat för lexikonuppdatering. Transifex-kontot kan spara översättningar men saknar granskarbehörighet, så granskad-status kan inte sättas via API.
+QA: `msgfmt --check` lyckades. `l10n-lint` rapporterade 0 fel och 0 varningar. svlang rapporterade inga stilregelbrott eller anglicismer. Hunspell-sv uppdaterades med `envelop`, ADSR- och kurvtermer, LFO, Moog och vågformssammansättningen. Kontroll mot den uppdaterade ordboken godkände samtliga dessa ord; endast förkortningarna `Osc.`/`osc.` återstår som lexikonmarkeringar. Transifex-kontot kan spara översättningar men saknar granskarbehörighet, så granskad-status kan inte sättas via API.
