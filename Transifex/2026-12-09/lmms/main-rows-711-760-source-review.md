@@ -1,8 +1,0 @@
-# LMMS source review — rows 711–760
-
-Checked against the current source, model labels and Monstro documentation.
-
-- [Monstro.cpp](https://github.com/LMMS/lmms/blob/master/plugins/Monstro/Monstro.cpp) declares the hard-sync, reverse-sync, LFO attack and envelope parameter labels. The modulation-matrix models `m_vol1env1` through the other oscillator volume/phase targets confirm that the row 746–760 labels name an oscillator target plus its modulator.
-- [Monstro user manual](https://docs.lmms.io/user-manual/instruments/monstro) specifies that hard sync resets oscillator phase at every sync signal; reverse sync inverts waveform polarity; LFO attack makes modulation start gradually; and the envelope controls are pre-delay, attack, hold, decay, sustain, release and slope. This supports “hård synkronisering”, “omvänd synkronisering”, “stegring” and the distinct “avklingning”/“släppfas” labels. Its matrix section names oscillator volume and phase as modulation targets, supporting the expanded Swedish target labels.
-- `swedish-foss-terminology` has exact Monstro entries for oscillator sync/detune/phase labels and `Env 1/2` ADSR-style controls. The batch keeps those established terms where accurate, corrects the `Osc. 3 stereofastposition` typo to match oscillator 1/2 `stereofasposition`, and expands `Knt` to `Kontur` for readability. `Release` is translated as `släppfas` to distinguish it from the decay phase, as the manual does.
-- The available saved LMMS TMX (rows 161–240) contained no exact source match for changed entries. The exact matches are recorded in `main-rows-711-760-tm-matches.json`; `Panning → Panorering` supports the unchanged oscillator panning labels.
