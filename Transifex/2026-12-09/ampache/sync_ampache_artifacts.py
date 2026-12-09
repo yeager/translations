@@ -3,7 +3,7 @@ from pathlib import Path
 base=Path(__file__).parent; folder=base/'ampache'
 rows=json.loads((base/'ampache-review.json').read_text()); rec=json.loads((base/'ampache-api-receipt.json').read_text())
 allrows=[]; allrec=[]
-for i in range(1,25):
+for i in range(1,27):
  for name,acc in [(f'ampache-batch{i}-review.json',allrows),(f'ampache-batch{i}-receipt.json',allrec)]:
   p=base/name
   if p.exists():acc.extend(json.loads(p.read_text()))
