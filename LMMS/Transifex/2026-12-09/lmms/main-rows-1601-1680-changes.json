@@ -1,0 +1,114 @@
+[
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:c6b16ebc4a1d7341972f286ccfce7c81:l:sv",
+    "order": 1604,
+    "source": "SO1 volume (Right):",
+    "original_translation": "SO1-volym (Höger):",
+    "translation": "SO1-volym (höger):"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:16d64b21e7ad2e73adccc7009c2634fc:l:sv",
+    "order": 1605,
+    "source": "SO1 volume (Right)",
+    "original_translation": "SO1 volym (Höger)",
+    "translation": "SO1-volym (höger)"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:a7c74d9634868a6c28bc34f0e335d15e:l:sv",
+    "order": 1606,
+    "source": "SO2 volume (Left):",
+    "original_translation": "SO2 volym (vänster):",
+    "translation": "SO2-volym (vänster):"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:3521e480ac6eee6d9987b086e64a3f1d:l:sv",
+    "order": 1607,
+    "source": "SO2 volume (Left)",
+    "original_translation": "SO2 volym (vänster):",
+    "translation": "SO2-volym (vänster)"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:ab8677a26da231139198df18b60f056a:l:sv",
+    "order": 1615,
+    "source": "Channel 1 to SO1 (Right)",
+    "original_translation": "Kanal 1 till SO1 (Höger)",
+    "translation": "Kanal 1 till SO1 (höger)"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:3870f3366bee14ed871ae3aab8d84990:l:sv",
+    "order": 1622,
+    "source": "Channel 4 to SO2 (Left)",
+    "original_translation": "Kanal 4 till SO2 (Vänster)",
+    "translation": "Kanal 4 till SO2 (vänster)"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:b4ced05529410d9a5da0bfe106deb6f5:l:sv",
+    "order": 1636,
+    "source": "<div style='text-align: center;'><b>Frequency Shifter</b><br><br>Plugin by Lost Robot<br>GUI by Haeleon<br></div><h3>Overview:</h3>Frequency Shifter is <b>not</b> a pitch shifter.<br><br>While &quot;frequency&quot; refers to Hz, &quot;pitch&quot; refers to octaves, semitones, cents, etc. <br>So, pitch shifting impacts all partials in the audio multiplicatively, while frequency shifting impacts it additively.<br>For example: If you have frequencies 100, 200, and 300 Hz, a pitch shift upward by 1.2x would result in 120, 240, and 360 Hz. Meanwhile, a frequency shift upward by 20 Hz would result in 120, 220, and 320 Hz.<br>Notice that a pitch shifter preserves the harmonic relationships between these frequencies, while frequency shifting destroys them entirely, resulting in an inharmonic timbre.<br><br>A frequency shifter can also be used as a &quot;barberpole phaser&quot;. This is similar to other phasers, but unlike those, it can audibly move upward or downward infinitely, similar to a Shepard tone.<br>To achieve this, simply set the frequency shift amount to your desired phaser rate, and set the Mix to 50%. The resulting phase cancellation will filter the audio.<br>You may also achieve this by simply increasing the delay feedback, and keeping the delay length very low.<br><br>This frequency shifter sports a unique &quot;anti-reflect&quot; algorithm which eliminates all frequencies aliasing through Nyquist and 0 Hz.<br><br>This plugin may also be used as a ring modulator via the RING parameter. Ring modulation is the result of frequency shifting the audio upward and downward by the same amount in parallel.<br><br><h3>Shifter:</h3><b>Mix</b> - Blends between the wet and dry signals.<br><b>Frequency Shift</b> - The amount of frequency shifting, in Hz.<br><b>Spread</b> - Offsets the frequency shift amount in opposite directions for the left and right channels.<br>Even very small amounts will add a lot of stereo width to the signal.<br><b>Phase</b> - Gives you manual control over the phase of the frequency shifter's internal oscillators.<br>When using the frequency shifter as a barberpole phaser, it is recommended to set the frequency shift amount to 0 and automate this Phase parameter.<br><b>Ring</b> - Blends in ring modulation, instead of just frequency shifting.<br><b>Harm</b> - Distorts the frequency shifter's internal sine oscillators. This brings them much closer to a smoothed square shape.<br><b>Tone</b> - A basic 1-pole lowpass on the frequency shifter's output, helpful for taming harsh high frequencies.<br><b>Glide</b> - Lowpass filters any frequency shift and phase parameter movements, so they move slowly over time rather than snapping to their target value instantly.<br><b>Reset</b> - Instantly resets the phases of the frequency shifter's internal oscillators. This is automatable.<br><b>Anti-reflect</b> - Magic.<br>It removes all aliased frequencies through Nyquist and through 0 Hz. This is done via clean and CPU-efficient math tricks, not oversampling.<br><br><h3>LFO:</h3>This modulates the frequency shift amount. Audio-rate modulation is fully supported.<br><br><b>Amount</b> - The amplitude of the LFO.<br><b>Rate</b> - LFO rate, in Hz.<br><b>Stereo Phase</b> - Offsets the phase of the LFO's right channel, making things stereo.<br><b>Reset</b> - Instantly resets the phases of the LFO's oscillators. This is automatable.<br><br><h3>Routing:</h3><b>Send</b> - Sends the frequency shifter output into the delay.<br><b>Pass</b> - The audio input bypasses the frequency shifter, and is sent to both the delay and the output. The frequency shifter is now located inside of the delay line. Use this if you want the frequency shifter to only impact the echoes.<br><b>Mute</b> - Like &quot;Pass&quot; routing, except the input signal isn't sent to the output, so all you hear is the output from the delay line.<br><br><h3>Delay:</h3><b>Length</b> - Delay time in milliseconds.<br><b>Fine</b> - Identical to delay Length, but with a smaller knob range. This is helpful when using the feedback to cause comb filtering, giving you access to a unique phaser/flanger hybrid.<br><b>Feedback</b> - Feeds the output of the delay back into the input of the frequency shifter.<br>The delay's feedback path has very gentle saturation at high amplitudes, so the plugin can't break from high feedback values.<br><b>Damping</b> - A 1-pole lowpass filter in the feedback loop, so high frequencies fade out sooner than low frequencies.<br><b>Glide</b> - Lowpass filters any delay length changes, so they move slowly over time rather than snapping to their target value instantly.<br><b>Help</b> - Instantly spawns a kiwano in a randomized location on the planet. 30 second cooldown.<br>",
+    "original_translation": "<div style='text-align: center;'><b>Frekvensförskjutare</b><br><br>Insticksmodul skapad av Lost Robot<br>Grafiskt gränssnitt av Haeleon<br></div><h3>Översikt:</h3>Frekvensförskjutaren är <b>inte</b> en tonhöjdsförskjutare.<br><br>Medan ”frekvens” avser Hz avser ”tonhöjd” oktaver, halvtoner, cent och liknande. <br>Tonhöjdsförskjutning påverkar därför alla deltoner multiplikativt, medan frekvensförskjutning påverkar dem additivt.<br>Om frekvenserna exempelvis är 100, 200 och 300 Hz ger en tonhöjdsökning med faktorn 1,2 frekvenserna 120, 240 och 360 Hz. En frekvensförskjutning uppåt med 20 Hz ger i stället 120, 220 och 320 Hz.<br>En tonhöjdsförskjutare bevarar det harmoniska förhållandet mellan frekvenserna, medan frekvensförskjutning förstör det helt och ger en inharmonisk klang.<br><br>En frekvensförskjutare kan också användas som en ”barber pole-faser”. Den liknar andra fasrar men kan till skillnad från dem upplevas röra sig oändligt uppåt eller nedåt, ungefär som en Shepard-ton.<br>Ställ frekvensförskjutningen på önskad faserhastighet och Mix på 50 procent. Den resulterande fasutsläckningen filtrerar ljudet.<br>Du kan också uppnå effekten genom att öka fördröjningens återkoppling och hålla fördröjningstiden mycket kort.<br><br>Frekvensförskjutaren har en unik ”anti-reflect”-algoritm som eliminerar alla frekvenser som aliaseras över Nyquistgränsen eller genom 0 Hz.<br><br>insticksmodulen kan även användas som ringmodulator via parametern RING. Ringmodulering uppstår när ljudet frekvensförskjuts parallellt uppåt och nedåt med samma mängd.<br><br><h3>Frekvensförskjutare:</h3><b>Mix</b> – Blandar effekt- och originalsignalen.<br><b>Frekvensförskjutning</b> – Frekvensförskjutningens storlek i Hz.<br><b>Spridning</b> – Förskjuter mängden frekvensförskjutning i motsatta riktningar för vänster och höger kanal.<br>Även mycket små värden ger signalen betydligt större stereobredd.<br><b>Fas</b> – Ger manuell kontroll över fasen hos frekvensförskjutarens interna oscillatorer.<br>När frekvensförskjutaren används som barber pole-faser rekommenderas att frekvensförskjutningen anges till 0 och att parametern Fas automatiseras.<br><b>Ring</b> – Blandar in ringmodulering i stället för enbart frekvensförskjutning.<br><b>Harm</b> – Förvränger frekvensförskjutarens interna sinusoscillatorer så att de närmar sig en utjämnad fyrkantsform.<br><b>Ton</b> – Ett enkelt enpoligt lågpassfilter på frekvensförskjutarens utgång som dämpar skarpa höga frekvenser.<br><b>Glidning</b> – Lågpassfiltrerar ändringar av frekvensförskjutning och fas så att de rör sig gradvis i stället för att omedelbart hoppa till målvärdet.<br><b>Återställ</b> – Återställer omedelbart fasen hos frekvensförskjutarens interna oscillatorer. Funktionen kan automatiseras.<br><b>Anti-reflect</b> – Magi.<br>Tar bort alla aliaserade frekvenser över Nyquistgränsen och genom 0 Hz. Det görs med rena och processoreffektiva matematiska metoder, inte med översampling.<br><br><h3>LFO:</h3>Modulerar frekvensförskjutningens storlek. Modulering med ljudfrekvens stöds fullt ut.<br><br><b>Mängd</b> – LFO:ns amplitud.<br><b>Frekvens</b> – LFO-frekvens i Hz.<br><b>Stereofas</b> – Förskjuter fasen i LFO:ns högra kanal och skapar en stereoeffekt.<br><b>Återställ</b> – Återställer omedelbart fasen hos LFO:ns oscillatorer. Funktionen kan automatiseras.<br><br><h3>Routning:</h3><b>Skicka</b> – Skickar frekvensförskjutarens utgång till fördröjningen.<br><b>Passera</b> – Ljudingången kringgår frekvensförskjutaren och skickas både till fördröjningen och utgången. Frekvensförskjutaren placeras då i fördröjningsslingan. Använd detta om frekvensförskjutningen endast ska påverka ekona.<br><b>Tysta</b> – Som routningen ”Passera”, men insignalen skickas inte till utgången. Endast fördröjningsslingans utgång hörs.<br><br><h3>Fördröjning:</h3><b>Längd</b> – Fördröjningstid i millisekunder.<br><b>Finjustering</b> – Motsvarar fördröjningens Längd men har ett mindre rattintervall. Det är användbart när återkopplingen används för att skapa kamfiltrering och ger tillgång till en unik kombination av faser och flanger.<br><b>Återkoppling</b> – Matar tillbaka fördröjningens utgång till frekvensförskjutarens ingång.<br>Fördröjningens återkopplingsväg har mycket mjuk mättnad vid hög amplitud, så insticksmodulen blir inte instabil vid höga återkopplingsvärden.<br><b>Dämpning</b> – Ett enpoligt lågpassfilter i återkopplingsslingan som gör att höga frekvenser klingar av snabbare än låga.<br><b>Glidning</b> – Lågpassfiltrerar ändringar av fördröjningstiden så att de sker gradvis i stället för att omedelbart hoppa till målvärdet.<br><b>Hjälp</b> – Skapar omedelbart en kiwano på en slumpmässig plats på planeten. 30 sekunders nedkylningstid.<br>",
+    "translation": "<div style='text-align: center;'><b>Frekvensförskjutare</b><br><br>Insticksmodul skapad av Lost Robot<br>Grafiskt gränssnitt av Haeleon<br></div><h3>Översikt:</h3>Frekvensförskjutaren är <b>inte</b> en tonhöjdsförskjutare.<br><br>Medan ”frekvens” avser Hz avser ”tonhöjd” oktaver, halvtoner, cent och liknande. <br>Tonhöjdsförskjutning påverkar därför alla deltoner multiplikativt, medan frekvensförskjutning påverkar dem additivt.<br>Om frekvenserna exempelvis är 100, 200 och 300 Hz ger en tonhöjdsökning med faktorn 1,2 frekvenserna 120, 240 och 360 Hz. En frekvensförskjutning uppåt med 20 Hz ger i stället 120, 220 och 320 Hz.<br>En tonhöjdsförskjutare bevarar det harmoniska förhållandet mellan frekvenserna, medan frekvensförskjutning förstör det helt och ger en inharmonisk klang.<br><br>En frekvensförskjutare kan också användas som en ”barberpole-fasare”. Den liknar andra fasare men kan till skillnad från dem upplevas röra sig oändligt uppåt eller nedåt, ungefär som en Shepard-ton.<br>Ställ frekvensförskjutningen på önskad fasarhastighet och Mix på 50 %. Den resulterande fasutsläckningen filtrerar ljudet.<br>Du kan också uppnå effekten genom att öka fördröjningens återkoppling och hålla fördröjningstiden mycket kort.<br><br>Frekvensförskjutaren har en unik ”anti-reflect”-algoritm som eliminerar alla frekvenser som aliaseras över Nyquistgränsen eller genom 0 Hz.<br><br>Insticksmodulen kan även användas som ringmodulator via parametern RING. Ringmodulering uppstår när ljudet frekvensförskjuts parallellt uppåt och nedåt med samma mängd.<br><br><h3>Frekvensförskjutare:</h3><b>Mix</b> – Blandar effekt- och originalsignalen.<br><b>Frekvensförskjutning</b> – Frekvensförskjutningens storlek i Hz.<br><b>Spridning</b> – Förskjuter mängden frekvensförskjutning i motsatta riktningar för vänster och höger kanal.<br>Även mycket små värden ger signalen betydligt större stereobredd.<br><b>Fas</b> – Ger manuell kontroll över fasen hos frekvensförskjutarens interna oscillatorer.<br>När frekvensförskjutaren används som barberpole-fasare rekommenderas att frekvensförskjutningen anges till 0 och att parametern Fas automatiseras.<br><b>Ring</b> – Blandar in ringmodulering i stället för enbart frekvensförskjutning.<br><b>Harm</b> – Förvränger frekvensförskjutarens interna sinusoscillatorer så att de närmar sig en utjämnad fyrkantsform.<br><b>Ton</b> – Ett enkelt enpoligt lågpassfilter på frekvensförskjutarens utgång som dämpar skarpa höga frekvenser.<br><b>Glidning</b> – Lågpassfiltrerar ändringar av frekvensförskjutning och fas så att de rör sig gradvis i stället för att omedelbart hoppa till målvärdet.<br><b>Återställ</b> – Återställer omedelbart fasen hos frekvensförskjutarens interna oscillatorer. Funktionen kan automatiseras.<br><b>Anti-reflect</b> – Magi.<br>Tar bort alla aliaserade frekvenser över Nyquistgränsen och genom 0 Hz. Det görs med rena och processoreffektiva matematiska metoder, inte med översampling.<br><br><h3>LFO:</h3>Modulerar frekvensförskjutningens storlek. Modulering med ljudfrekvens stöds fullt ut.<br><br><b>Mängd</b> – LFO:ns amplitud.<br><b>Frekvens</b> – LFO-frekvens i Hz.<br><b>Stereofas</b> – Förskjuter fasen i LFO:ns högra kanal och skapar en stereoeffekt.<br><b>Återställ</b> – Återställer omedelbart fasen hos LFO:ns oscillatorer. Funktionen kan automatiseras.<br><br><h3>Routning:</h3><b>Skicka</b> – Skickar frekvensförskjutarens utgång till fördröjningen.<br><b>Passera</b> – Ljudingången kringgår frekvensförskjutaren och skickas både till fördröjningen och utgången. Frekvensförskjutaren placeras då i fördröjningsslingan. Använd detta om frekvensförskjutningen endast ska påverka ekona.<br><b>Tysta</b> – Som routningen ”Passera”, men insignalen skickas inte till utgången. Endast fördröjningsslingans utgång hörs.<br><br><h3>Fördröjning:</h3><b>Längd</b> – Fördröjningstid i millisekunder.<br><b>Finjustering</b> – Motsvarar fördröjningens Längd men har ett mindre rattintervall. Det är användbart när återkopplingen används för att skapa kamfiltrering och ger tillgång till en unik kombination av faser och flanger.<br><b>Återkoppling</b> – Matar tillbaka fördröjningens utgång till frekvensförskjutarens ingång.<br>Fördröjningens återkopplingsväg har mycket mjuk mättnad vid hög amplitud, så insticksmodulen blir inte instabil vid höga återkopplingsvärden.<br><b>Dämpning</b> – Ett enpoligt lågpassfilter i återkopplingsslingan som gör att höga frekvenser klingar av snabbare än låga.<br><b>Glidning</b> – Lågpassfiltrerar ändringar av fördröjningstiden så att de sker gradvis i stället för att omedelbart hoppa till målvärdet.<br><b>Hjälp</b> – Skapar omedelbart en kiwano på en slumpmässig plats på planeten. 30 sekunders väntetid.<br>"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:65dc253769da49d4470ac187b5912125:l:sv",
+    "order": 1639,
+    "source": "Choose patch",
+    "original_translation": "Välj inställning",
+    "translation": "Välj ljudprogram"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:6ce431ecc27309396cba9d13bfefc92a:l:sv",
+    "order": 1643,
+    "source": "Spray:",
+    "original_translation": "Spridning:",
+    "translation": "Slumpförskjutning:"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:7ba3967ecf367629b74496ea6b903aea:l:sv",
+    "order": 1644,
+    "source": "Jitter:",
+    "original_translation": "Darr:",
+    "translation": "Hastighetsvariation:"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:a144ed10361fbaec92ff5c66f0a2b669:l:sv",
+    "order": 1645,
+    "source": "Twitch:",
+    "original_translation": "Ryck:",
+    "translation": "Tidsvariation:"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:0e6fc98f571e7c4e7796bff1a3fd0fea:l:sv",
+    "order": 1646,
+    "source": "Spray Stereo Spread:",
+    "original_translation": "Spridning i stereo:",
+    "translation": "Stereospridning för slumpförskjutning:"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:1400683375ab7a8feb78be390e7a2a0b:l:sv",
+    "order": 1662,
+    "source": "Preparing controller rack",
+    "original_translation": "Förbereder kontrollrack",
+    "translation": "Förbereder styrenhetsstället"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:71ae3171cc98499fddee91b5011ebbfa:l:sv",
+    "order": 1675,
+    "source": "GATE",
+    "original_translation": "GATE",
+    "translation": "Notlängd"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:e572215888cdfa4735d0722019fd6387:l:sv",
+    "order": 1676,
+    "source": "Arpeggio range:",
+    "original_translation": "Arpeggio-omfång:",
+    "translation": "Arpeggioomfång:"
+  },
+  {
+    "id": "o:lmms:p:lmms:r:lmms:s:88a25ae96baa7b34825fea83d21777c9:l:sv",
+    "order": 1678,
+    "source": "Note repeats:",
+    "original_translation": "Repetitioner av not:",
+    "translation": "Notrepetitioner:"
+  }
+]
