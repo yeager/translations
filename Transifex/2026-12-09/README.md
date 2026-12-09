@@ -89,3 +89,8 @@ Projekt med paus/uteslutning följer den sparade omfattningslistan i `Transifex/
 ## Deepin Camera
 
 - Alla 160 rader i tre resurser radgranskade och återlästa via API. Nio måltexter korrigerades. Källkoden bekräftar att `Flashlight` är kamerablixten och att `4 pcs`/`10 pcs` är antal bilder; `None` enhetliggjordes till `Ingen`. PO-exporterna är separerade per resurs (80, 77 respektive 3 poster) eftersom resurserna innehåller dubbla gettext-nycklar. Alla tre klarar `msgfmt`; l10n-lint har 0 fel och 4 kontextgranskade varningar. Kvitto: `deepin-camera/`.
+
+
+## Deepin ID
+
+- Alla 174 rader i backend- och frontendresurserna radgranskade. 103 översättningar rättades, bland annat lösenordslängden (8–24 → 8–64), det felaktiga fältet användarnamn/lösenord och veckodagen `Sun` (Sol → Sön). Transifex-projektet är arkiverat; ändringarna ligger därför enbart i lokala PO/TMX-förslag och är märkta opublicerade. `msgfmt`: godkänt; l10n-lint: 0 fel/55 varningar; svlang: 0 svengelska träffar/0 skrivregelfel. Kvitto: `deepin-id/`.
