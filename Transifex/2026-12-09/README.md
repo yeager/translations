@@ -76,3 +76,7 @@ Projekt med paus/uteslutning följer den sparade omfattningslistan i `Transifex/
 ## Deepin Calculator
 
 - Alla 112 poster i fyra resurser radgranskade/avstämda och 112/112 återlästa via API. De 50 gemensamma äldre posterna granskades mot de 58 aktuella huvudsträngarna; 14 måltexter korrigerades. Minnesåtgärder och rotation genom överföringsflaggan kontrollerades mot källkod. PO/TMX-format, l10n-lint (0 fel/varningar), svlang, skrivregler och Hunspell kontrollerade; endast produktnamnen `Calculator` och `Deepin` flaggades, inga ord lades till i Hunspell. Kvitto: `deepin-calculator/`.
+
+## Deepin Disk Utility
+
+- Alla 436 rader i huvudresursen radgranskade; 425 tomma mål fick svenska förslag och 11 befintliga mål granskades. `OK` rättades till versaler via API och återlästes. Transifex låser de 425 tomma posterna eftersom de redan har `reviewed=true`, `finalized=true` och `origin=TX:AUTOMATED`; PATCH returnerade 403. Förslagen finns i PO/TMX och är tydligt märkta som opublicerade. Platshållare kontrollerade; svlang inga träffar; l10n-lint 0 fel och 16 varningar (främst källstyrd interpunktion/blanksteg). Kvitto: `deepin-disk-utility/`.
