@@ -68,3 +68,7 @@ Projekt med paus/uteslutning följer den sparade omfattningslistan i `Transifex/
 ## Deepin Manual
 
 - Alla 51 poster i fyra resurser radgranskade eller avstämda mot identiska källrader, och 51/51 återlästa från API. De 22 gemensamma appsträngarna och de tre skrivbordsraderna granskades en gång vardera; inga ändringar behövdes. PO/TMX-format, l10n-lint, svengelska, svlang och Hunspell kontrollerade.
+
+## Deepin Home
+
+- Alla 120 rader i tre resurser granskade och 120/120 återlästa via API. Fem översättningar korrigerades; QML-källan bekräftar att “Urge” är en gilla-/stödfunktion skild från favoriter. PO/TMX-format, l10n-lint, svengelska, svlang och Hunspell kontrollerade. Kolon i källans fullbreddstecken normaliserades till svensk kolon; inga ord lades till i Hunspell.
