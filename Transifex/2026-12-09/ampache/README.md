@@ -1,9 +1,9 @@
 # Ampache Swedish review
 
 - Active resource `messagespot`: 2,623 strings; `DONOTUSE` is disabled.
-- Empty strings in current snapshot before review: 356.
-- Manually reviewed and completed: 277 unique rows; API readback verified: 277.
+- Empty strings in initial live snapshot: 356.
+- Manually reviewed and completed: 289 unique rows; API readback verified: 289.
 - Separate plural forms preserved in PO/TMX.
 - Account role is translator; reviewer flags remain unchanged.
-- Initially empty strings remaining: 79; 2,267 already translated strings still need line review.
+- Initially empty strings remaining: 67; 2,267 already translated strings still need line review.
 - Partial PO syntax passes; l10n-lint reports 0 errors.
