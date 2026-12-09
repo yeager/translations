@@ -2,8 +2,8 @@
 
 - Active resource `messagespot`: 2,623 strings; `DONOTUSE` is disabled.
 - Empty strings in initial live snapshot: 356.
-- Manually reviewed and completed: 213 unique rows; API readback verified: 213.
+- Manually reviewed and completed: 233 unique rows; API readback verified: 233.
 - Separate plural forms preserved in PO/TMX.
 - Account role is translator; reviewer flags remain unchanged.
-- Initial empty strings remaining: 143; 2,267 already translated strings still need line review.
+- Initial empty strings remaining: 123; 2,267 already translated strings still need line review.
 - Partial PO syntax passes; l10n-lint reports 0 errors.
