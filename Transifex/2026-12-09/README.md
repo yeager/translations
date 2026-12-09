@@ -1,5 +1,9 @@
 # Transifex radgranskning – 2026-12-09
 
+## Dwarf Fortress Translation – webbplats
+
+- Hela Markdown-resursen (21/21 rader) radgranskad, två strängar korrigerade och alla 21 avlästa tillbaka via API. PO/TMX-formatkontroller godkända. Kvitto: `dfint-github-io/`.
+
 ## ANPR Viewer
 
 - Hela resursen (61/61 rader) radgranskad; 14 korrigeringar sparade och alla 61 avlästa tillbaka via API. PO/TMX-format och platshållare godkända. Kvitto: `anpr-viewer/`.
