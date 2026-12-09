@@ -2,7 +2,11 @@
 
 ## LMMS
 
-LMMS huvudresurs (`o:lmms:p:lmms:r:lmms`) innehåller 3 048 svenska poster. Raderna **1–2 320 är nu radgranskade**; 728 återstår.
+- Raderna 2 561–2 640: 80/80 granskade, 11 korrigerade och samtliga 80 lästa tillbaka från Transifex API; PO- och TMX-formatkontroller godkända. Kvitto: `lmms/main-rows-2561-2640/`.
+- Raderna 2 481–2 560 har också ett separat livekvitto i `lmms/main-rows-2481-2560/` (80/80 readback; åtta korrigeringar inklusive en dubblett i annan kontext).
+- Raderna 2 401–2 480 har verifierats mot live API och fem äldre måltexter korrigerats i granskningsarkivet/TM.
+
+LMMS huvudresurs (`o:lmms:p:lmms:r:lmms`) innehåller 3 048 svenska poster. Raderna **1–2 640 är radgranskade i sparade batchar**. Uppdaterad rad-för-rad avstämning mot hela live-resursen pågår; äldre poster kontrolleras mot aktuell text innan de räknas som aktuellt verifierade.
 
 - Raderna 321–400, 401–480 och 481–560 har separata radkvitton, API-avläsningar, QA och TMX i mapparna `lmms/main-rows-*`.
 - Raderna 961–1 040 är dokumenterade i `lmms/main-rows-961-1040/` med 80 radbeslut, API-readback, källkod, QA och TMX; nio måltexter korrigerades.
