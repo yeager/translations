@@ -1,5 +1,9 @@
 # Transifex radgranskning – 2026-12-09
 
+## ANPR Viewer
+
+- Hela resursen (61/61 rader) radgranskad; 14 korrigeringar sparade och alla 61 avlästa tillbaka via API. PO/TMX-format och platshållare godkända. Kvitto: `anpr-viewer/`.
+
 ## LMMS
 
 - Raderna 2 961–3 048: 88/88 granskade, fem korrigerade och samtliga verifierade via live API. PO/TMX-formatkontroller godkända. Kvitto: `lmms/main-rows-2961-3048/`.
