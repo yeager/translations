@@ -120,6 +120,24 @@
     "submitted_via": "GitHub browser UI",
     "basis": "User-reported persistent mismatch between Swedish Configuration Wizard and English main menu, corroborated by the installed sv_SE setting, Swedish Flatpak locale environment, readable Swedish MO catalogs, and Swedish menu entries in the compiled application catalog.",
     "visual_reproduction": "Not possible in the current execution environment because DISPLAY and WAYLAND_DISPLAY are unset inside the Flatpak sandbox.",
-    "separate_issue": "https://github.com/prusa3d/PrusaSlicer/issues/16425"
+    "separate_issue": "https://github.com/prusa3d/PrusaSlicer/issues/16425",
+    "latest_update": "Commented on issue #16429 with the fresh Xvfb result; issue remains open pending confirmation from the regular desktop session."
+  },
+  "fresh_gui_verification_2026_12_09": {
+    "method": "Started the installed 2.9.7 Flatpak in an isolated Xvfb display with networking unshared, then captured the application window.",
+    "command": "xvfb-run -a sh -c \"flatpak run --unshare=network com.prusa3d.PrusaSlicer\"",
+    "deployment_commit": "22caa5995fef8170cbed1d404f993996e5552e47159391666a7b096a85d8f641",
+    "config_translation_language": "sv_SE",
+    "screenshot": "sv-main-menu-xvfb-2026-12-09.png",
+    "observed_menu": [
+      "Arkiv",
+      "Redigera",
+      "Fönster",
+      "Visa",
+      "Konfiguration",
+      "Hjälp"
+    ],
+    "network_note": "Networking was disabled deliberately. The application displayed its Swedish main menu and also an offline preset-download error dialog.",
+    "result": "The English main menu could not be reproduced in a fresh process. The installed Swedish catalogs work in this isolated GUI session; the user-reported behavior in the regular desktop remains to be confirmed."
   }
 }

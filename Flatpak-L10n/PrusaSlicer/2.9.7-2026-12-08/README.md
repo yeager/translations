@@ -404,3 +404,8 @@ Ingen PrusaSlicer-process kördes under kontrollen och sandlådan saknar både `
 ## Upstreamrapport 2026-12-09
 
 Den användarrapporterade skillnaden mellan svenskt konfigurationsflöde och engelsk huvudmeny rapporterades i [PrusaSlicer issue #16429](https://github.com/prusa3d/PrusaSlicer/issues/16429). Rapporten beskriver de verifierade språk- och kataloginställningarna samt skiljer dem från det visuella beteende som inte kunde kontrolleras i en aktiv GUI-session här. Den gäller huvudmenyns språkval/runtime; den separata issue [#16425](https://github.com/prusa3d/PrusaSlicer/issues/16425) gäller den hårdkodade rubriken `filename` i arkivförhandsvisningen.
+
+
+## Färsk GUI-kontroll i Xvfb 2026-12-09
+
+PrusaSlicer 2.9.7 startades i en isolerad Xvfb-session med nätverket avstängt. Huvudmenyn visades på svenska: **Arkiv, Redigera, Fönster, Visa, Konfiguration, Hjälp**. Den fullständiga skärmbilden finns i [`sv-main-menu-xvfb-2026-12-09.png`](sv-main-menu-xvfb-2026-12-09.png). Programmet visade även ett fel om att hämta onlineprofiler, förväntat när nätverket var avstängt. Den engelska huvudmenyn kunde inte reproduceras i en färsk process. Resultatet har lagts till som kommentar i [issue #16429](https://github.com/prusa3d/PrusaSlicer/issues/16429), som lämnas öppen tills beteendet kontrollerats i den vanliga skrivbordssessionen.
