@@ -3,19 +3,29 @@ from pathlib import Path
 base=Path(__file__).parent; folder=base/'ampache'
 rows=json.loads((base/'ampache-review.json').read_text()); rec=json.loads((base/'ampache-api-receipt.json').read_text())
 allrows=[]; allrec=[]
-for i in range(1,33):
+for i in range(1,34):
  for name,acc in [(f'ampache-batch{i}-review.json',allrows),(f'ampache-batch{i}-receipt.json',allrec)]:
   p=base/name
   if p.exists():acc.extend(json.loads(p.read_text()))
 # Preserve latest single row/receipt per resource appearance order.
 rows=sorted({x['order']:x for x in rows+allrows}.values(),key=lambda x:x['order'])
 source_by_order={x['attributes']['appearance_order']:x['attributes'] for x in json.loads((base/'ampache-live-strings.json').read_text())}
+historical_plural={}
+for i in range(1,34):
+ p=base/f'ampache-batch{i}-receipt.json'
+ if p.exists():
+  for item in json.loads(p.read_text()):
+   if item.get('order') in (862,863,868,953) and isinstance(item.get('readback',{}).get('attributes',{}).get('strings'),dict):
+    historical_plural[item['order']]=item['readback']['attributes']['strings']
 for row in rows:
  attrs=source_by_order[row['order']]
  if attrs.get('pluralized') and 'plural' not in row:
-  one,other=row['target_after'].split(':',1)
-  row['plural']={'source_one':attrs['strings']['one'],'source_other':attrs['strings']['other'],'target_one':one,'target_other':other}
-  row['target_after']=other
+  plural=historical_plural.get(row['order'])
+  if plural is None:
+   one,other=row['target_after'].split(':',1)
+   plural={'one':one,'other':other}
+  row['plural']={'source_one':attrs['strings']['one'],'source_other':attrs['strings']['other'],'target_one':plural['one'],'target_other':plural['other']}
+  row['target_after']=plural['other']
 byrec={}
 for x in rec+allrec:
  old=byrec.get(x['order'])
