@@ -1,0 +1,24 @@
+import json,re,urllib.request
+from pathlib import Path
+D=Path(__file__).parent;rows=json.loads((D/'live-units.json').read_text());T={901:'Sök efter artister som lyssnare spelar tillsammans med den aktuella artisten',902:'Sökning',903:'Sökningar',904:'Förlustfri',905:'Anslutningen till rummet bröts. Ansluter igen …',906:'Ljudstyrkenormalisering',907:'Lågpassfilter',908:'Låg hylla',909:'Låttext och visualisering under omslaget',910:'Låttext och visualisering',911:'Bakgrundens opacitet för låttext',912:'Låttexter från LRCLIB, NetEase, Genius och SimpMusic när ett spår saknar låttext',913:'Låttexten har lästs in',914:'Förskjutning av låttext (ms)',915:'Låttext ovanpå bilden',916:'Lagring av låttexter',917:'Låttext visas här.',918:'Låttexter som saknas i ditt bibliotek',919:'Låttext',920:'MP3',921:'Gör till värd',922:'Gör {name} till värd och lämna',923:'Hantera förinställningar',924:'Hantera',925:'Många',926:'Mappad lokal sökväg',927:'Mars {year}',928:'Matcha',929:'Matchad',930:'Matchar spår …',931:'Högsta frekvens (Hz)',932:'Högsta nivå (dB)',933:'Senaste år',934:'Högsta',935:'Maj {year}',936:'Medlemmar kan styra uppspelningen',937:'Meny',938:'Menyer',939:'Meddelande',940:'Metadata ändrades innan de sparades. Läs in dem igen innan du försöker på nytt.',941:'Det går inte längre att redigera metadata',942:'Åtkomst till lokala filer krävs för att redigera metadata',943:'Metadatasökningar',944:'Metadata har sparats',945:'Metadata sparades, men det gick inte att uppdatera källan.',946:'Metadata',947:'Minimera översikten',948:'Lägsta frekvens (Hz)',949:'Lägsta nivå (dB)',950:'Tidigaste år',951:'Lägsta',952:'Minuter',953:'Speglade staplar',954:'Speglad',955:'Blanda (spela upp senare)',956:'Blanda (spela upp härnäst)',957:'Blanda',958:'Kanalerna blandades från {from} till {to}',959:'Blandningar',960:'Läge',961:'Måndag',962:'Mono',963:'Månad',964:'Varje månad',965:'Spår efter stämning',966:'Stämning',967:'Stämningar',968:'Fler åtgärder',969:'Fler frekvenser, till exempel 44,1 kHz. Vissa telefoner måste då kopplas in igen.',970:'Fler',971:'Mest spelade',972:'Mest överhoppade',973:'Mest spelade',974:'Mest överhoppade',975:'Rörelse',976:'Flytta ned',977:'Flytta längst ned',978:'Flytta längst upp',979:'Flytta till …',980:'Flytta upp',981:'Flyttar uppspelningen mellan dem',982:'Flerval',983:'Musikmapp',984:'Åtkomst till musik nekades',985:'Musikmappen är inte tillgänglig: {folder}',986:'Musikmapp',987:'Musikmappar på Rufin-datorn',988:'Musik på den här enheten',989:'MusicBrainz-ID för albumartist',990:'MusicBrainz-ID för artist',991:'MusicBrainz eller Last.fm',992:'MusicBrainz-ID för inspelning',993:'MusicBrainz-ID för utgåva',994:'MusicBrainz-ID för utgåvegrupp',995:'MusicBrainz-ID för spår på utgåva',996:'MusicBrainz',997:'Tonart',998:'Ljud av',999:'Ljud av',1000:'Min musik'}
+sel=[r for r in rows if 901<=r['position']<=1000]
+if len(sel)!=100:raise ValueError('incomplete')
+for r in sel:
+ s=r['source'][0];t=T[r['position']];t0=t[0] if isinstance(t,list) else t;ph=lambda v:sorted(re.findall(r'\{[^{}]*\}|%(?:\d+\$)?[a-zA-Z]|%%',v))
+ if ph(s)!=ph(t0):raise ValueError((r['position'],ph(s),ph(t0)))
+cfg=Path('/home/yeager/.config/l10n/hosted-weblate.env').read_text().splitlines();token=next(x.split('=',1)[1].strip() for x in cfg if x.startswith('HOSTED_WEBLATE_TOKEN='))
+def call(method,url,payload=None):
+ data=None if payload is None else json.dumps(payload,ensure_ascii=False).encode();q=urllib.request.Request(url,data=data,method=method,headers={'Authorization':'Token '+token,'Accept':'application/json','Content-Type':'application/json'});return json.load(urllib.request.urlopen(q,timeout=60))
+for r in sel:
+ t=T[r['position']];forms=t if isinstance(t,list) else [t]
+ if len(forms)!=len(r['source']):raise ValueError(f'plural {r["position"]}')
+ call('PATCH',r['url'],{'target':forms,'state':20})
+print('SAVED',len(sel),flush=True)
+live=[];url='https://hosted.weblate.org/api/translations/rufin/app/sv/units/?page_size=100'
+while url:
+ p=call('GET',url);live.extend(p['results']);url=p['next']
+byid={u['id']:u for u in live};audit=[]
+for r in sel:
+ u=byid[r['id']];forms=T[r['position']] if isinstance(T[r['position']],list) else [T[r['position']]];ok=u['target']==forms and u['state']==20 and not u['fuzzy'];audit.append({'position':r['position'],'id':r['id'],'source':r['source'],'target':u['target'],'api_readback':ok})
+ if not ok:raise RuntimeError(f'readback {r["position"]}')
+(D/'batch-010-review.json').write_text(json.dumps({'project':'Rufin','component':'app','language':'sv','positions':'901-1000','reviewed':100,'updated':100,'read_back':sum(a['api_readback'] for a in audit),'changes':audit},ensure_ascii=False,indent=2)+'\n');(D/'live-units-after-batch010.json').write_text(json.dumps(live,ensure_ascii=False,indent=2)+'\n');print('VERIFIED',len(audit),'TOTAL',len(live),'TRANSLATED',sum(u['translated'] for u in live),flush=True)
