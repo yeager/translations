@@ -1,0 +1,177 @@
+{
+  "date": "2026-12-09",
+  "updated_at_local": "2026-12-09 06:35+0100",
+  "project": "PrusaSlicer 2.9.7 Swedish localization",
+  "scope": "Contextual recheck of source-identical targets, clearly wrong translations, and consistency between PrusaSlicer and wxWidgets catalogues.",
+  "source": {
+    "tag": "version_2.9.7",
+    "reference_template": "PrusaSlicer.pot"
+  },
+  "catalogues": {
+    "PrusaSlicer_sv.po": {
+      "active_entries": 4120,
+      "fuzzy": 0,
+      "empty": 0,
+      "source_identical_targets": 59,
+      "source_identical_review": "Retained after checking contexts; these are Swedish cognates, technical units, placeholders, proper names, identifiers, and established technical labels.",
+      "changed_active_entries": 3
+    },
+    "wx-locale-sv-review.po": {
+      "active_entries": 2035,
+      "fuzzy": 0,
+      "empty": 0,
+      "source_identical_targets": 105,
+      "source_identical_review": "Retained after checking contexts; these are codes, units, keyboard names, proper names, colour names, and Swedish cognates.",
+      "changed_active_entries": 5
+    }
+  },
+  "corrections": [
+    {
+      "catalogue": "PrusaSlicer_sv.po",
+      "source": "Custom",
+      "before": "Valfri storlek",
+      "after": "Anpassad",
+      "reason": "The source label is reused for a custom extrusion role, custom build-volume shape, G-code legend, and custom load step; “Valfri storlek” was incorrect in three of those contexts. The reviewed Swedish FOSS term bank also gives Anpassad for Custom."
+    },
+    {
+      "catalogue": "PrusaSlicer_sv.po",
+      "source": "Quit %s",
+      "before": "Avslutar %s",
+      "after": "Avsluta %s",
+      "reason": "Menu command needs the Swedish imperative; the wxWidgets macOS menu already used Avsluta."
+    },
+    {
+      "catalogue": "PrusaSlicer_sv.po",
+      "source": "Selects whether labels should be exported at object boundaries and in what format. ... Firmware = firmware specific G-code ...",
+      "before": "Firmware = G-kod som är specifik för den inbyggda programvaran ...",
+      "after": "Inbyggd programvara = G-kod för skrivaren som väljs efter programvarutyp (kan saknas).",
+      "reason": "Removed an English UI label and clarified the explanation against the selected firmware-specific G-code format. Project glossary retains the context-specific term inbyggd programvara."
+    },
+    {
+      "catalogue": "wx-locale-sv-review.po",
+      "source": "&Finish",
+      "before": "&Avsluta",
+      "after": "&Slutför",
+      "reason": "The control completes the wizard; it does not merely close it."
+    },
+    {
+      "catalogue": "wx-locale-sv-review.po",
+      "source": "&Redo",
+      "before": "&Upprepa",
+      "after": "&Gör om",
+      "reason": "Redo is the undo/redo operation, not repeat."
+    },
+    {
+      "catalogue": "wx-locale-sv-review.po",
+      "source": "Browse",
+      "before": "Bläddra",
+      "after": "Bläddra…",
+      "reason": "The control opens a chooser; the ellipsis marks the ensuing dialogue."
+    },
+    {
+      "catalogue": "wx-locale-sv-review.po",
+      "source": "General",
+      "before": "Allmän",
+      "after": "Allmänt",
+      "reason": "Correct Swedish neuter nominal form for the settings category."
+    },
+    {
+      "catalogue": "wx-locale-sv-review.po",
+      "source": "Show about dialog",
+      "before": "Visa om-dialogruta",
+      "after": "Visa dialogrutan Om",
+      "reason": "Natural Swedish action description, consistent with the main catalogue."
+    }
+  ],
+  "remaining_cross_catalogue_differences": [
+    {
+      "source": "&Copy",
+      "reason": "Mnemonic position differs between the app menu and wxWidgets menus."
+    },
+    {
+      "source": "&Paste",
+      "reason": "Mnemonic position differs between the app menu and wxWidgets menus."
+    },
+    {
+      "source": "&Undo",
+      "reason": "Mnemonic position differs between the app menu and wxWidgets menus."
+    },
+    {
+      "source": "Cross",
+      "reason": "Slicer infill pattern versus wxWidgets cursor name."
+    },
+    {
+      "source": "Cut",
+      "reason": "Slicing action versus clipboard action."
+    },
+    {
+      "source": "Groove",
+      "reason": "Cut-tool groove versus rich-text border style."
+    },
+    {
+      "source": "Info",
+      "reason": "Short stock-item label versus information panel label."
+    },
+    {
+      "source": "Notice",
+      "reason": "Confirmation-dialog title versus notification label."
+    },
+    {
+      "source": "Ready",
+      "reason": "Firmware status versus print-preview readiness."
+    },
+    {
+      "source": "Space",
+      "reason": "Geometric distance versus keyboard key name."
+    },
+    {
+      "source": "Standard",
+      "reason": "Standard printer nozzle versus rich-text list style."
+    }
+  ],
+  "quality_checks": {
+    "l10n_lint": {
+      "main": {
+        "entries_checked": 4120,
+        "errors": 0,
+        "warnings": 230,
+        "warning_breakdown": {
+          "percent_spacing": 227,
+          "glossary": 1,
+          "same_plurals": 2
+        },
+        "review": "Percent-spacing warnings are driven by PrusaSlicer format placeholders and a machine-format example; the glossary warning matches the literal --no-ensure-on-bed option, not a Swedish translation; Swedish singular/plural forms of förbindare are identical."
+      },
+      "wx": {
+        "entries_checked": 2035,
+        "errors": 0,
+        "warnings": 5,
+        "review": "Punctuation warnings are for the key-name string Num . rendered as Num decimaltecken; the whitespace warning is the intentional Num-space prefix for keypad key names."
+      }
+    },
+    "svlang_anglicisms": {
+      "main": 0,
+      "wx": 0
+    },
+    "hunspell_sv": {
+      "checked_changed_terms": [
+        "Anpassad",
+        "Avsluta",
+        "Slutför",
+        "Gör om",
+        "Bläddra",
+        "Allmänt",
+        "Inbyggd programvara",
+        "programvarutyp"
+      ],
+      "unknown_words": []
+    },
+    "msgfmt": {
+      "main": "passed; 4120 translated messages",
+      "wx": "passed; 2035 translated messages"
+    },
+    "obsolete_entries_modified": false
+  },
+  "upstream_submission": "These translation-file corrections remain in the local review/archive copy; no upstream translation upload was made in this review.",
+  "related_source_issue": "https://github.com/prusa3d/PrusaSlicer/issues/16430"
+}
