@@ -99,3 +99,8 @@ Projekt med paus/uteslutning följer den sparade omfattningslistan i `Transifex/
 ## Deepin Gomoku
 
 - Återanvände föregående radgranskning utan dubbelarbete: live-API:t matchar det tidigare kvittot exakt för 22/22 rader (källa och mål), inga ändringar behövdes. Kvitto: `deepin-gomoku-api-revalidation.json`.
+
+
+## Deepin Device Manager — pågående
+
+- Första 100 raderna i huvudresursen radgranskade och återlästa via live-API. `Stepping` rättades till `CPU-revision` och `KernelModeDriver` till `Drivrutin i kärnläge`; samma två rättningar synkades i historisk resurs. Totalt fyra API-mål uppdaterade och återlästa. Transifex nekade granskningsflaggan med 403 på en enda kontrollrad; inga fler flaggförsök gjordes. PO/TMX-format validerade; l10n-lint 0 fel/0 varningar, svlang 0 svengelska/0 skrivregelträffar. Kvitto: `deepin-device-manager/batches/0000-0099/`. Projektet omfattar 1 474 rader och granskningen fortsätter.
