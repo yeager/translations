@@ -1,0 +1,5 @@
+# LMMS source context review — rows 1061–1110
+
+Checked upstream LMMS code for the Vibed vibrating-string instrument, SID voice controls, VST preset file handling, and Watsyn oscillator controls. Vibed models per-string pickup location, panning, pitch detune, randomization, length and impulse state. SID parameters are the voice pulse width and ADSR envelope, coarse pitch shift, waveform, sync, ring modulation, filter routing and test toggle. Watsyn's A1/A2/B1/B2 oscillator controls include separate volume/panning/frequency multipliers and independent left/right pitch offsets in cents. Its A–B control blends oscillator streams, with an envelope amount, attack and hold.
+
+Repeated A-B Mix context entries were synchronized. Placeholders and file extensions are preserved. Swedish music terminology follows clear function labels while retaining standard technical names (VST, FXP/FXB, A1/A2/B1/B2). The Swedish music glossary describes the ADSR envelope and its phases, and local LMMS source confirms each parameter's function.
