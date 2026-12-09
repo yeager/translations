@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-09",
+  "project": "PrusaSlicer 2.9.7",
+  "scope": "Source and runtime review of English libcurl diagnostics shown in the Swedish UI during online archive manifest failures.",
+  "finding": "The archive status callback passes the raw HTTP error string directly to the user-facing UI. Http.cpp constructs the string with curl_easy_strerror() and libcurl's error buffer, so the diagnostic is not translatable through gettext.",
+  "source": {
+    "tag": "version_2.9.7",
+    "files": [
+      {
+        "path": "src/slic3r/GUI/PresetArchiveDatabase.cpp",
+        "lines": "217-220, 892-895",
+        "evidence": "on_error callback calls ui_status->set_error(error)."
+      },
+      {
+        "path": "src/slic3r/Utils/Http.cpp",
+        "lines": "342-348, 454",
+        "evidence": "curl_error formats curl_easy_strerror(curlcode), the libcurl error buffer, and numeric code; the callback receives this raw error."
+      }
+    ]
+  },
+  "runtime_evidence": "A fresh Swedish-locale PrusaSlicer 2.9.7 Flatpak launch with network access unavailable showed 'Couldn't resolve host name' and 'Could not resolve host: preset-repo-api.prusa3d.com' in the online archive error UI.",
+  "recommendation": "Show a localized, translatable summary and retain raw libcurl details in logs or a technical-details section. If a detailed reason is shown, map libcurl error codes to translatable messages.",
+  "duplicate_search": {
+    "queries": [
+      "repo:prusa3d/PrusaSlicer \"curl_error\"",
+      "repo:prusa3d/PrusaSlicer \"Archive Database Manifest\"",
+      "repo:prusa3d/PrusaSlicer \"untranslated\" network error"
+    ],
+    "result": "No matching existing issues found."
+  },
+  "upstream_issue": {
+    "url": "https://github.com/prusa3d/PrusaSlicer/issues/16430",
+    "title": "Localize raw libcurl errors shown by online archive status",
+    "submitted_via": "GitHub browser",
+    "status_at_submission": "Open"
+  }
+}
