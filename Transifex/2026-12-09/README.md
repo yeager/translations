@@ -2,6 +2,8 @@
 
 ## LMMS
 
+- Raderna 2 801–2 880: 80/80 granskade, tre korrigerade och samtliga verifierade via live API. PO/TMX-formatkontroller godkända. Kvitto: `lmms/main-rows-2801-2880/`.
+
 - Raderna 2 721–2 800: 80/80 granskade, sju korrigerade och samtliga verifierade via live API. PO/TMX-formatkontroller godkända. Kvitto: `lmms/main-rows-2721-2800/`.
 
 - Raderna 2 641–2 720: 80/80 granskade, fem korrigerade, 80/80 verifierade via live API. PO och TMX validerade; den långa HTML-hjälptexten behölls efter tagg- och innehållsgranskning. Kvitto: `lmms/main-rows-2641-2720/`.
@@ -10,7 +12,7 @@
 - Raderna 2 481–2 560 har också ett separat livekvitto i `lmms/main-rows-2481-2560/` (80/80 readback; åtta korrigeringar inklusive en dubblett i annan kontext).
 - Raderna 2 401–2 480 har verifierats mot live API och fem äldre måltexter korrigerats i granskningsarkivet/TM.
 
-LMMS huvudresurs (`o:lmms:p:lmms:r:lmms`) innehåller 3 048 svenska poster. Raderna **1–2 800 är radgranskade i sparade batchar**. Uppdaterad rad-för-rad avstämning mot hela live-resursen pågår; äldre poster kontrolleras mot aktuell text innan de räknas som aktuellt verifierade.
+LMMS huvudresurs (`o:lmms:p:lmms:r:lmms`) innehåller 3 048 svenska poster. Raderna **1–2 880 är radgranskade i sparade batchar**. Uppdaterad rad-för-rad avstämning mot hela live-resursen pågår; äldre poster kontrolleras mot aktuell text innan de räknas som aktuellt verifierade.
 
 - Raderna 321–400, 401–480 och 481–560 har separata radkvitton, API-avläsningar, QA och TMX i mapparna `lmms/main-rows-*`.
 - Raderna 961–1 040 är dokumenterade i `lmms/main-rows-961-1040/` med 80 radbeslut, API-readback, källkod, QA och TMX; nio måltexter korrigerades.
