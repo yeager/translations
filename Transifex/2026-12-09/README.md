@@ -94,3 +94,8 @@ Projekt med paus/uteslutning följer den sparade omfattningslistan i `Transifex/
 ## Deepin ID
 
 - Alla 174 rader i backend- och frontendresurserna radgranskade. 103 översättningar rättades, bland annat lösenordslängden (8–24 → 8–64), det felaktiga fältet användarnamn/lösenord och veckodagen `Sun` (Sol → Sön). Transifex-projektet är arkiverat; ändringarna ligger därför enbart i lokala PO/TMX-förslag och är märkta opublicerade. `msgfmt`: godkänt; l10n-lint: 0 fel/55 varningar; svlang: 0 svengelska träffar/0 skrivregelfel. Kvitto: `deepin-id/`.
+
+
+## Deepin Gomoku
+
+- Återanvände föregående radgranskning utan dubbelarbete: live-API:t matchar det tidigare kvittot exakt för 22/22 rader (källa och mål), inga ändringar behövdes. Kvitto: `deepin-gomoku-api-revalidation.json`.
