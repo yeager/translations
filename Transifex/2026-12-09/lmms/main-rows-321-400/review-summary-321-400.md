@@ -18,7 +18,7 @@
 - Hunspell flaggade ett antal produktnamn, algoritmbeteckningar och audiofacktermer (`LMMS`, `LFO`, `Moog`, `Tripole`, `csg`, `czpg`, `envelop`, m.fl.); dessa kontrollerades manuellt. Inga nya ord lades till utan separat språkbelägg.
 - LMMS-manualens Dual Filter-avsnitt beskriver `MIX` som en blandningskontroll mellan filterutgångar; `Mix` behålls som etablerad kort kontrollrubrik. `Notch` är en filtertyp och översätts därför `Bandspärr`. `Tripole` behålls som egennamn på filtertypen.
 - Swedish TM: matchningsrapport genererad före TMX-export. Kontrollera rapporten innan termen återanvänds i annan komponent.
-- Termbanken hade tre missvisande poster som rättats och exporter synkroniserats: `DC Offset Removal → Ta bort DC-förskjutning`, `Filter 1 type → Filtertyp 1` (samt ny parallell post för Filter 2), och stavfelet `Band-pass czpg → Bandpass czpg`.
+- Termbanken hade fyra felaktiga poster som rättats och exporter synkroniserats: `DC Offset Removal → Ta bort DC-förskjutning`, `Filter 1 type → Filtertyp 1`, `Filter 2 type → Filtertyp 2`, och stavfelet `Band-pass czpg → Bandpass czpg`.
 
 ## Underlag
 
@@ -27,5 +27,7 @@
 - `main-rows-321-400-api-receipt.json` och `main-rows-321-400-readback.json`: skrivkvittot och 80/80 verifierad API-avläsning.
 - `sv-transifex-lmms-rows-321-400.tmx`: 80 kontextmärkta översättningsminnen.
 - `dual-filter-manual.html`, `glossary.html`, `DualFilterControls.cpp`: lokala källkopior för kontextkontroll.
+
+Terminologiverktyget uppdaterades i commit `eb2e0df` på `yeager/swedish-foss-terminology/main`; granskningsloggen innehåller även LMMS-specifika förklaringar för tvetydiga termer.
 
 Huvudresursen omfattar 3 048 poster. Med raderna 1–400 manuellt genomgångna återstår 2 648.
