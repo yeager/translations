@@ -84,3 +84,8 @@ Projekt med paus/uteslutning följer den sparade omfattningslistan i `Transifex/
 ## Deepin Browser
 
 - Alla 181 poster i huvudresursen och skrivbordsmetadata radgranskade och återlästa via API. 14 översättningar förbättrades, bland annat kryptografiprotokoll, fönsterplacering, hämtningsterminologi och programnamn. De fyra oförändrade källsträngarna är URL, Baidu, Sogou och filändelserna `jpeg,jpg,png,svg`. PO/TMX-format passerar; l10n-lint 0 fel/7 varningar (statusfrasernas källstyrda slutinterpunktion), svlang inga svengelska träffar eller skrivregelfel. Kvitto: `deepin-browser/`.
+
+
+## Deepin Camera
+
+- Alla 160 rader i tre resurser radgranskade och återlästa via API. Nio måltexter korrigerades. Källkoden bekräftar att `Flashlight` är kamerablixten och att `4 pcs`/`10 pcs` är antal bilder; `None` enhetliggjordes till `Ingen`. PO-exporterna är separerade per resurs (80, 77 respektive 3 poster) eftersom resurserna innehåller dubbla gettext-nycklar. Alla tre klarar `msgfmt`; l10n-lint har 0 fel och 4 kontextgranskade varningar. Kvitto: `deepin-camera/`.
