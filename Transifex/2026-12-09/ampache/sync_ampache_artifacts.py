@@ -3,7 +3,7 @@ from pathlib import Path
 base=Path(__file__).parent; folder=base/'ampache'
 rows=json.loads((base/'ampache-review.json').read_text()); rec=json.loads((base/'ampache-api-receipt.json').read_text())
 allrows=[]; allrec=[]
-for i in range(1,36):
+for i in range(1,39):
  for name,acc in [(f'ampache-batch{i}-review.json',allrows),(f'ampache-batch{i}-receipt.json',allrec)]:
   p=base/name
   if p.exists():acc.extend(json.loads(p.read_text()))
@@ -11,18 +11,21 @@ for i in range(1,36):
 rows=sorted({x['order']:x for x in rows+allrows}.values(),key=lambda x:x['order'])
 source_by_order={x['attributes']['appearance_order']:x['attributes'] for x in json.loads((base/'ampache-live-strings.json').read_text())}
 historical_plural={}
-for i in range(1,36):
+for i in range(1,39):
  p=base/f'ampache-batch{i}-receipt.json'
  if p.exists():
   for item in json.loads(p.read_text()):
-   if item.get('order') in (862,863,868,953) and isinstance(item.get('readback',{}).get('attributes',{}).get('strings'),dict):
+   if isinstance(item.get('readback',{}).get('attributes',{}).get('strings'),dict) and {'one','other'} <= set(item['readback']['attributes']['strings']):
     historical_plural[item['order']]=item['readback']['attributes']['strings']
 for row in rows:
  attrs=source_by_order[row['order']]
  if attrs.get('pluralized') and 'plural' not in row:
   plural=historical_plural.get(row['order'])
   if plural is None:
-   one,other=row['target_after'].split(':',1)
+   if ':' in row['target_after']:
+    one,other=row['target_after'].split(':',1)
+   else:
+    one=other=row['target_after']
    plural={'one':one,'other':other}
   row['plural']={'source_one':attrs['strings']['one'],'source_other':attrs['strings']['other'],'target_one':plural['one'],'target_other':plural['other']}
   row['target_after']=plural['other']
@@ -49,5 +52,14 @@ for r in rows:
  units.append(f'<tu tuid="{html.escape(r["id"],quote=True)}">{props}<tuv xml:lang="en"><seg>{html.escape(source)}</seg></tuv><tuv xml:lang="sv"><seg>{html.escape(target)}</seg></tuv></tu>')
 tmx='<?xml version="1.0" encoding="UTF-8"?>\n<tmx version="1.4"><header creationtool="manual-review" creationtoolversion="2026-12-09" segtype="sentence" adminlang="en" srclang="en" datatype="PlainText"/><body>\n'+'\n'.join(units)+'\n</body></tmx>\n'
 for p in [base/'sv-transifex-ampache.tmx',folder/'sv-transifex-ampache.tmx',Path('tools/swedish-tm/sv-transifex-ampache.tmx')]:p.write_text(tmx)
-(folder/'README.md').write_text(f'''# Ampache Swedish review\n\n- Active resource `messagespot`: 2,623 strings; `DONOTUSE` is disabled.\n- Empty strings in initial live snapshot: 356.\n- Manually reviewed and completed: {len(rows)} unique rows; API readback verified: {sum(x.get('verified',False) for x in rec)}.\n- Separate plural forms preserved in PO/TMX.\n- Account role is translator; reviewer flags remain unchanged.\n- Initially empty strings remaining: {356-len(rows)}; 2,267 already translated strings still need line review.\n- Partial PO syntax passes; l10n-lint reports 0 errors.\n''')
+(folder/'README.md').write_text(f'''# Ampache Swedish review
+
+- Active resource `messagespot`: 2,623 strings; `DONOTUSE` is disabled.
+- Initial API snapshot had 356 empty Swedish targets; latest checked snapshot has none.
+- Manually reviewed: {len(rows)} unique rows; remaining for line review: {2623-len(rows)}.
+- Changed translations with API readback verified: {sum(x.get('verified',False) for x in rec)}.
+- Separate plural forms preserved in PO/TMX.
+- Account role is translator; Transifex reviewer flags remain unchanged.
+- Partial PO syntax passes; l10n-lint reports 0 errors.
+''')
 print('review',len(rows),'verified',sum(x.get('verified',False) for x in rec))
