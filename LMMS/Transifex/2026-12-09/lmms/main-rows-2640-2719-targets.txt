@@ -1,0 +1,81 @@
+Brytfrekvens:
+Högpassfilter 
+Bandpassfilter 
+Lågpassfilter 
+Stäng av röst 3 
+MOS6581 SID 
+MOS8580 SID 
+Anslagstid:
+Avklingningstid:
+Hållnivå:
+Släpptid:
+Pulsbredd:
+Grovjustering:
+Pulsvåg
+Triangelvåg
+Sågtandsvåg
+Brus
+Synkronisera
+Ringmodulering
+Filtrerad
+Test
+Pulsbredd:
+Stäng
+Stighastighet 1:
+Stighastighet 2:
+Fallhastighet 1:
+Fallhastighet 2:
+Formningströskel 1:
+Formningströskel 2:
+Krossning 1:
+Krossning 2:
+Anslagstid 1:
+Anslagstid 2:
+Släpptid 1:
+Släpptid 2:
+Dynamik 1:
+Dynamik 2:
+Dynamisk stighastighet 1:
+Dynamisk stighastighet 2:
+Länka stig- och fallhastighet 1
+Länka stig- och fallhastighet 2
+Ta bort DC-förskjutning
+Flerbandsläge
+Delningsfrekvens:
+Mix 1:
+Mix 2:
+Ingen översampling
+2x översampling
+4x översampling
+8x översampling
+16x översampling
+32x översampling
+Öppna hjälpfönstret
+<div style='text-align: center;'><b>Slew Distortion</b><br><br>Insticksmodulen är skapad av Lost Robot<br>Gränssnitt av thismoon<br></div><h3>Översikt:</h3>Slew Distortion är en flersbandsdistorsionseffekt som begränsar vågformens ändringshastighet.<br><br>Jag råkade uppfinna begränsning av vågformens ändringshastighet när jag försökte skapa ett lågpassfilter för första gången.<br>Kort sagt begränsar den hur snabbt vågformen kan ändras.<br>Effekten liknar ett lågpassfilter eftersom den dämpar de höga frekvenserna kraftigt.<br>Effektens styrka beror till stor del på insignalen, som samtidigt får en ganska unik distorsion.<br><br>I insticksmodulen följs begränsningen av vågformens ändringshastighet av vågformning.<br>Varje distorsionstyp använder en ren vågformningsfunktion utan filter eller fördröjningar.<br>Distorsionstyperna skapar övertoner vid exakta heltalsmultiplar av den inkommande ljudsignalens frekvenser.<br><br>Eftersom insticksmodulen har flera frekvensband kan du använda effekterna oberoende i olika frekvensområden.<br><br><h3>Typer av distorsion:</h3><b>Hård klippning</b> - Begränsar aggressivt ljudsignalen till 0 dBFS.<br>Ljudsignalen förblir orörd ända tills den passerar tröskelvärdet, där den klipps av helt och hållet.<br><b>Tanh</b> - En mycket mild sigmoiddistorsion.<br>Vågformen är matematiskt jämn och kontinuerlig för alla derivator.<br>Den kan pressas betydligt hårdare än de flesta andra distorsionstyper innan den börjar generera skarpa, höga frekvenser.<br><b>Snabb mjuk klippning 1</b> - En processorvänlig, mjuk klippningsfunktion.<br><b>Snabb mjuk klippning 2</b> - En processorvänlig, kubisk, mjuk klippningsfunktion.<br><b>Sinusformad</b> - Extremt mjuk distorsion med vågvikning.<br>Till skillnad från de föregående distorsionstyperna kapas inte starka signalnivåer helt. I stället viks vågformen tillbaka till lägre nivåer.<br><b>Vikning</b> - Ett alternativ med skarp vågvikning.<br>Signalvärdena förblir oförändrade i förhållande till närliggande värden,<br>utom vid gränserna där vågformen plötsligt byter riktning och skapar skarp distorsion.<br><b>Helvågslikriktning</b> - Vänder den negativa halvan av vågformen uppåt.<br>Ljudet får ofta en klang som liknar en förskjutning uppåt med en oktav.<br>Till skillnad från de föregående distorsionstyperna så är denna asymmetrisk som standard, vilket innebär att den även genererar övertoner för jämna multiplar.<br><b>Mjuk likriktning</b> - Ett alternativ till helvågslikriktning med ett mjukt hörn.<br><b>Halvvågslikriktning</b> - Ett alternativ till helvågslikriktning som klipper alla negativa värden istället för att spegelvända dem till positiva.<br><b>Bitcrush</b> - Reducerar bit-djup. Denna distorsion är ett undantagsfall då Drive ändrar vågformen istället för ingångsvolymen.<br><br><h3>Slew:</h3>Den här delen styr vågformens ändringshastighet, alltså hur snabbt den inkommande ljudvågformen kan ändras.<br><b>Upp</b> och <b>Ned</b> anger hur snabbt vågformen kan ändras i respektive riktning. <br>Knappen <b>Länka stighastighet</b> gör att stignings- och fallhastigheten får samma värde.<br><br><h3>Dynamik:</h3>Den här delen använder en enveloppföljare för att följa den inkommande ljudsignalens volym.<br><b>Mängd</b> - Återställer dynamiskt omfång som gått förlorat genom distorsion och begränsning av vågformens ändringshastighet genom att matcha utgångsvolymen med ingångsvolymen.<br><b>Slew</b> - Ändrar vågformens ändringshastighet dynamiskt utifrån ingångsvolymen.<br><b>Anslag</b> – Hur snabbt enveloppföljaren reagerar på ökad volym (t.ex. transienter).<br><b>Släpp</b> – Hur snabbt enveloppföljaren reagerar på minskad volym.<br><br><h3>Form:</h3>Här kan du forma distorsionen ytterligare.<br><b>Warp</b> - Ingångsvärden under tröskelvärdet påverkas inte av vågformningen.<br>Distorsionsformen skalas och förskjuts så att den förblir jämn och kontinuerlig.<br><b>Krossa</b> - Ökar volymen på ljud under formningströskeln.<br>Detta skapar en skarp brytpunkt i vågformningen och ger en kraftig distorsion.<br><br><h3>Övrigt:</h3><b>Mix</b> - Blandar den effektbehandlade och den torra signalen i det aktuella frekvensbandet.<br>Eftersom både den effektbehandlade och den torra signalen kommer efter delningsfiltret och översamplas,<br>påverkas parametern inte av fasproblem när signalerna blandas.<br><b>Bias</b> - Lägger till en DC-förskjutning i insignalen före distorsionen, vilket gör vågformningen asymmetrisk.<br>Detta gör att även symmetriska distorsionstyper kan skapa övertoner för jämna multiplar, inte bara udda.<br><b>DC-borttagning</b> - Tar bort DC-förskjutning (0 Hz) från utsignalen. Den här funktionen bör nästan alltid vara aktiverad.<br><b>Flerband</b> - Delar signalen i två frekvensband. Om detta är avstängt gäller det övre bandets parametrar för hela ljudsignalen.<br><b>Delning</b> - Frekvensen som delar det övre och lägre frekvensbandet i flerbandsläget.<br><br><h3>Översampling:</h3>En ljudsignal kan endast återge frekvenser under Nyquist, vilket är halva samplingsfrekvensen.<br>Om någon form av distorsion skapar frekvenser ovanför Nyquistfrekvensen kommer de att vikas ner (aliasing).<br>Om distorsionen t.ex. skapar en överton som är 5000 Hz över Nyquist så kommer den vikas ner till 5000 Hz under Nyquist.<br>Den här sortens vikningsdistorsion är oharmonisk, den låter ofta otrevlig, och den kan till och med dränka ut andra ljud i sången.<br><br>Översampling avhjälper problemet genom att tillfälligt öka signalens samplingsfrekvens<br>så betydligt högre frekvenser kan användas innan de börjar vikas ned i det hörbara omfånget.<br>De höga frekvenserna filtreras sedan ut innan samplingsfrekvensen återställs till sitt ursprungliga värde så att ingen vikningsdistorsion sker.<br><br>Insticksmodulen stöder upp till fem steg av översampling.<br>Varje steg ger två extra oktaver marginal innan frekvenser börjar vikas ned till det hörbara området.<br>Knappens siffra anger översamplingsfaktorn. Insticksmodulens processorbelastning ökar ungefär lika mycket.<br>Redan 2× översampling kan göra stor skillnad och räcker ofta, men det går att översampla upp till 32×.<br>
+Segmentfästning
+Ställ in segmentens fästning vid identifiering
+Synkronisera ljudfil
+Aktivera BPM-synkronisering
+Ta bort alla segment
+Ljudfilens ursprungliga BPM
+Tröskelvärde för segmentering
+Uttoning per ton i millisekunder
+Kopiera MIDI-mönstret till urklippet
+Öppna ljudfilsväljaren
+Återställ segment
+Tröskelvärde
+Tona ut
+Återställ
+MIDI
+BPM
+Rutnätsfästning
+Klicka för att läsa in ljudfil
+Det gick inte att öppna filen
+Det gick inte att öppna filen %1. Du saknar förmodligen behörighet att läsa filen.
+ Kontrollera att du har läsbehörighet till filen och försök igen.
+Åtgärden nekades
+Det finns redan en projektpaketsmapp med det namnet på den valda sökvägen. Projektpaketsmappar kan inte skrivas över. Välj ett annat namn.
+Fel
+Det gick inte att skapa projektpaketsmappen.
+Det gick inte att skapa resursmappen.
+Det gick inte att kopiera resurserna.
