@@ -80,3 +80,7 @@ Projekt med paus/uteslutning följer den sparade omfattningslistan i `Transifex/
 ## Deepin Disk Utility
 
 - Alla 436 rader i huvudresursen radgranskade; 425 tomma mål fick svenska förslag och 11 befintliga mål granskades. `OK` rättades till versaler via API och återlästes. Transifex låser de 425 tomma posterna eftersom de redan har `reviewed=true`, `finalized=true` och `origin=TX:AUTOMATED`; PATCH returnerade 403. Förslagen finns i PO/TMX och är tydligt märkta som opublicerade. Platshållare kontrollerade; svlang inga träffar; l10n-lint 0 fel och 16 varningar (främst källstyrd interpunktion/blanksteg). Kvitto: `deepin-disk-utility/`.
+
+## Deepin Browser
+
+- Alla 181 poster i huvudresursen och skrivbordsmetadata radgranskade och återlästa via API. 14 översättningar förbättrades, bland annat kryptografiprotokoll, fönsterplacering, hämtningsterminologi och programnamn. De fyra oförändrade källsträngarna är URL, Baidu, Sogou och filändelserna `jpeg,jpg,png,svg`. PO/TMX-format passerar; l10n-lint 0 fel/7 varningar (statusfrasernas källstyrda slutinterpunktion), svlang inga svengelska träffar eller skrivregelfel. Kvitto: `deepin-browser/`.
