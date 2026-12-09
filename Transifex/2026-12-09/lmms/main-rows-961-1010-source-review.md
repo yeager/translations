@@ -1,0 +1,5 @@
+# LMMS source context review — rows 961–1010
+
+Checked project source context for the SF2 reverb/chorus controls, SID chip controls, Sfxr waveform control, and Slew Distortion effect. Slew Distortion source/help defines Up/Down as slew-rate limits, Attack/Release as envelope follower response times, Bias as DC offset before distortion, Warp/Crush as waveshaping controls, Mix as wet/dry blend, Split as the multiband crossover frequency, and Oversample as oversampling stages. Slew Link connects the up/down values. Full source code and dialog terminology reviewed at LMMS master.
+
+Terminology choices: use Swedish `efterklang` for reverb per the earlier LMMS review, retain the established effect name `Chorus`, translate waveform as `vågform`, and replace ambiguous literal control labels with their function in context. Repeated `Multiband` and `Slew Link` context rows were synchronized. Cutoff frequency, Resonance, Filter type and Volume are repeated in other contexts and already share the same Swedish translations; no additional edits were needed.
