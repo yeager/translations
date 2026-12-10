@@ -1,0 +1,1 @@
+Source-copyedit finding reported in [upstream issue #5](https://github.com/hellrazor4223/hardmode-expansion/issues/5). It covers grammar and plural-apostrophe issues in `STR_SOLDIER_ARMOR_REPAIR_UFOPEDIA`, `STR_TANK_REPAIR_UFOPEDIA`, `STR_WALKERTANK_UFOPEDIA` and `STR_NEWS_4_UFOPEDIA`.
