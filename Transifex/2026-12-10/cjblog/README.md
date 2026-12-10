@@ -1,9 +1,38 @@
 # CjBlog svensk översättning
 
-Granskningsunderlag för Transifex-projektet CjBlog. Administrationsmenyn är radgranskad: 48 av 48 strängar; 22 översättningar rättades eller lades till. “Administration Language” är färdiggranskad: 469 av 469 rader. “Front-end Language” har nu 271 av 330 rader radgranskade.
+**Radgranskningen är klar.** Alla 847 strängar i de tre svenska Transifex-resurserna har granskats. Den färska API-avstämningen den 10 december 2026 bekräftar 847/847 översatta strängar, 0 tomma mål och exakt överensstämmelse mellan aktuella API-värden och den sammanslagna granskade PO-filen. Inga nya ID:n eller ologgade ändringar hittades.
 
-Färsk API-status: 847 rader totalt, 43 tomma mål. Alla 788 radgranskade översättningar har exakt API-readback. Inga ändrade mål utanför granskningskvittot hittades i den senaste API-snapshoten. 59 rader återstår att radgranska; 43 av dem har tomma mål.
+## Resurser
 
-Front-end-batch 008 granskade 50 rader; 33 mål fylldes i eller rättades. Batch 009 granskade nästa 50; 35 mål fylldes i eller rättades. Batch 010 granskade ytterligare 50; 44 mål fylldes i eller rättades. En identisk förekomst av `Not specified` upptäcktes och granskades separat; `Inte angivet` är korrekt i sammanhanget. Exakta TM-träffar i CjForum/CjLib jämfördes med sammanhanget. Termbanken granskades kontextuellt: `Points` blir `Poäng` för användarkarma och `Badge` blir `utmärkelse` i CjBlogs spelifiering. `Toolbar` översätts med `verktygsfält`, `Hits` med `visningar` i artikelstatistik, `thumbnail` med `miniatyrbild` och `plugin` med `insticksmodul`. Kvalitetskontrollerna `msgfmt --check`, `l10n-lint`, `svlang skrivregler`, `svlang svengelska` och `hunspell-sv` kördes. Ett PHP-datumformat anpassades till svensk ordning och 24-timmarsklocka. Linterkontrollen av PHP-escapes undantogs bara för den raden eftersom svenska literaltecken använder andra giltiga format-escapes. Källans dubbla punkter och kolon i sex strängar är rapporterade i [issue #30](https://github.com/shondalai/cjblog/issues/30).
+- Administration Language: 469/469
+- Administration Menu Language: 48/48
+- Front-end Language: 330/330
 
-Källfelet `Bagde` i `COM_CJBLOG_BADGE_LABEL` är rapporterat i [issue #25](https://github.com/shondalai/cjblog/issues/25). Stavfelen `orignal` och `displated` i engelska källsträngar är rapporterade i [issue #26](https://github.com/shondalai/cjblog/issues/26). Källans dubbla punkter i `Migration in progress..` är rapporterade i [issue #27](https://github.com/shondalai/cjblog/issues/27). Grammatikfelen `Select a Article` och `empty - if` är rapporterade i [issue #28](https://github.com/shondalai/cjblog/issues/28). Stavfelet `Recieved` och den felaktiga frasen `Edit An Articles Category` är rapporterade i [issue #29](https://github.com/shondalai/cjblog/issues/29). Granskade PO-block, radvisa JSON-kvitton, API-snapshot och kvalitetsresultat finns i denna katalog.
+API:t rapporterar `reviewed=false` och `proofread=false` för alla rader. Granskningsbesluten och readback-kvittona finns i backupen.
+
+## Kvalitetskontroller
+
+- `msgfmt --check` passerar för den sammanslagna katalogen.
+- Batch 011 omfattade de sista 59 front-end-raderna; API-readback verifierades.
+- `l10n-lint`: 0 fel och 0 varningar.
+- `svlang` skrivregler och svengelska: 0 träffar i batch 011.
+- `hunspell-sv`: 0 okända ord i batch 011.
+- Tidigare batchar kontrollerades också med `l10n-lint`, `svlang`, Hunspell och termbanken.
+
+## Rapporterade källfel
+
+- [Issue #25](https://github.com/shondalai/cjblog/issues/25): `Bagde` → `Badge`.
+- [Issue #26](https://github.com/shondalai/cjblog/issues/26): `orignal` och `displated`.
+- [Issue #27](https://github.com/shondalai/cjblog/issues/27): dubbla punkter i migrationsmeddelandet.
+- [Issue #28](https://github.com/shondalai/cjblog/issues/28): grammatikfel i kategoritexter.
+- [Issue #29](https://github.com/shondalai/cjblog/issues/29): `Recieved` och felaktig artikeltext.
+- [Issue #30](https://github.com/shondalai/cjblog/issues/30): upprepad interpunktion i sex källsträngar.
+- [Issue #31](https://github.com/shondalai/cjblog/issues/31): felaktig källtext för ogillande av artikel och dubblerat “with us”.
+
+## Backupfiler
+
+- `cjblog-reviewed-all-847.sv.po`: komplett granskad katalog.
+- `front-end-batch-011.json`: radbeslut och API-readback för de sista 59 raderna.
+- `final-audit.json` och `front-end-progress.json`: granskningsstatus.
+- `cjblog-live-source-translation-verification-20261210.json`: senaste API-data med källor och mål, jämförd mot PO-filen.
+- Övriga batch-JSON- och PO-filer: granskningsunderlag för tidigare batchar.
