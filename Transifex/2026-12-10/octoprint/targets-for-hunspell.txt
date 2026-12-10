@@ -1,0 +1,11 @@
+1 (1 färdiga)
+… och 1 dolda prestationer!
+Kommandoskalet är aktiverat, vilket är farligt!
+Hittade händelsehanterare för systemhändelser med aktiverat stöd för kommandoskal
+OctoPrint har hittat händelsehanterare med aktiverat stöd för shell i konfigurationen. Det innebär en säkerhetsrisk:
+1 händelsehanterare där shell inte alls har definierats, vilket innebär att stöd för shell fram till OctoPrint 2.1.0 aktiveras automatiskt som standard. Kontrollera om dessa hanterare verkligen behöver stöd för shell. Om inte, inaktivera stödet för shell uttryckligen.
+1 händelsehanterare som uttryckligen aktiverar läget shell. Kontrollera om dessa hanterare verkligen behöver stöd för shell. Om inte, inaktivera stödet för shell uttryckligen.
+Händelsehanterare för systemhändelser med aktiverat stöd för shell kan missbrukas, till exempel genom att någon laddar upp filer med särskilt utformade filnamn. Det kan till och med leda till att kod körs på din OctoPrint-server utan att du avsett det. OctoPrint gör sitt bästa för att sanera de genererade kommandona och förhindra sådana angrepp, men tidigare erfarenheter visar tyvärr att den här angreppsvägen inte går att säkra helt så länge stödet för shell är aktiverat. Därför bör läget med shell undvikas till varje pris. Använd det bara om du är helt säker på att endast personer du litar på kan komma åt din OctoPrint-instans på något sätt.
+Läs mer om detta i avsnittet med vanliga frågor
+Dina insticksmoduler för anslutning är inte kompatibla med OctoKlipper
+Det verkar som att OctoKlipper är installerat och aktivt. Observera att OctoKlipper inte är kompatibelt med några insticksmoduler för anslutning (till exempel Moonraker eller Bambu Connector), eftersom det ersätter anslutningsdialogrutan som insticksmoduler för anslutning behöver för att fungera.. Inaktivera OctoKlipper för att använda insticksmoduler för anslutning.

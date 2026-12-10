@@ -1,0 +1,21 @@
+%(prints)d (%(finished)d färdiga)
+.
+… och %(count)d dolda prestationer!
+.
+Kommandoskalet är aktiverat, vilket är farligt!
+.
+Hittade händelsehanterare för systemhändelser med aktiverat stöd för kommandoskal
+.
+OctoPrint har hittat händelsehanterare med aktiverat stöd för <code>shell</code> i konfigurationen. Det innebär en säkerhetsrisk:
+.
+<li>%(count)d händelsehanterare där <code>shell</code> inte alls har definierats, vilket innebär att stöd för <code>shell</code> fram till OctoPrint 2.1.0 aktiveras automatiskt som standard. Kontrollera om dessa hanterare verkligen behöver stöd för <code>shell</code>. Om inte, inaktivera stödet för <code>shell</code> uttryckligen.</li>
+.
+<li>%(count)d händelsehanterare som uttryckligen aktiverar läget <code>shell</code>. Kontrollera om dessa hanterare verkligen behöver stöd för <code>shell</code>. Om inte, inaktivera stödet för <code>shell</code> uttryckligen.</li>
+.
+Händelsehanterare för systemhändelser med aktiverat stöd för <code>shell</code> kan missbrukas, till exempel genom att någon laddar upp filer med särskilt utformade filnamn. Det kan till och med leda till att kod körs på din OctoPrint-server utan att du avsett det. OctoPrint gör sitt bästa för att sanera de genererade kommandona och förhindra sådana angrepp, men tidigare erfarenheter visar tyvärr att den här angreppsvägen inte går att säkra helt så länge stödet för <code>shell</code> är aktiverat. Därför bör läget med <code>shell</code> undvikas till varje pris. Använd det bara om du är <strong>helt</strong> säker på att endast personer du litar på kan komma åt din OctoPrint-instans på något sätt.
+.
+Läs mer om detta i avsnittet med vanliga frågor
+.
+Dina insticksmoduler för anslutning är inte kompatibla med OctoKlipper
+.
+<p>Det verkar som att OctoKlipper är installerat och aktivt. Observera att OctoKlipper inte är kompatibelt med några insticksmoduler för anslutning (till exempel Moonraker eller Bambu Connector), eftersom det ersätter anslutningsdialogrutan som insticksmoduler för anslutning behöver för att fungera.</p><p>Inaktivera OctoKlipper för att använda insticksmoduler för anslutning.</p>
