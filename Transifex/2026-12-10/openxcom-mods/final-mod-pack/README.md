@@ -1,12 +1,40 @@
 # OpenXcom Mods — Final Mod Pack svenskgranskning
 
-**Pågår:** resursen innehåller 1 487 strängar. Raderna 0–899 har granskats rad för rad, sparats i Transifex och lästs tillbaka från API:t. Vid senaste inventeringen hade 910 strängar svensk text och 577 tomma mål. En ny översättning upptäcktes på rad 1033 utanför granskade intervall; den återstår att granska.
+**Status: komplett för den aktuella resursen.** Alla 1 487 strängar har
+radgranskats, kompletterats eller behållits efter kontroll och lästs tillbaka
+från Transifex API. Senaste readback visar 1 487/1 487 ifyllda mål och inga
+tomma strängar. Inga nya översättningar utanför granskade intervall upptäcktes.
 
 - Resurs: `o:openxcom:p:openxcom-mods:r:final-mod-pack`
-- 143 mål var redan ifyllda när arbetet inleddes. Befintliga översättningar i granskade intervall har kontrollerats och rättats vid behov.
-- Alla 900 mål på raderna 0–899 lästes tillbaka från Transifex och matchar granskade mål. Inga tomma mål eller platshållaravvikelser finns i dessa intervall.
-- Blocken 700–799 och 800–899 har egna PO-, TMX-, API-readback- och QA-filer. TM-jämförelsen gav 0 kontextmatchningar i 700–799 och 1 i 800–899; den senare är `Machete` → `Machete`.
-- `msgfmt --check` passerade för varje block. `svlang` hittade inga skrivregelfel eller kvarvarande anglicismer i 700–899. `l10n-lint` rapporterade 0 fel och 0 varningar i 700–899. Hunspell-träffar granskades manuellt; speltermer och egennamn lades inte automatiskt till i ordlistan.
-- Transifex-kontot saknar behörighet att sätta granskarflaggan: API:t returnerade HTTP 403 `permission_denied`. Översättningarna är sparade och API-verifierade men flaggorna är inte satta.
+- Intervall: `0000–0099`, `0100–0199`, `0200–0299`, `0300–0399`, `0400–0499`,
+  `0500–0599`, `0600–0699`, `0700–0799`, `0800–0899`, `0900–0999`,
+  `1000–1099`, `1100–1199`, `1200–1299`, `1300–1399`, `1400–1486`.
+- 143 mål var redan ifyllda när granskningen inleddes. De kontrollerades också;
+  befintliga översättningar behölls eller rättades efter källtext och kontext.
+- Fem formuleringar finslipades efter naturlighetskontroll och skickades till
+  Transifex. Hela resursen verifierades därefter på nytt via API.
+- Full PO: `final-mod-pack-reviewed.sv.po`.
+- Full TMX: `sv-transifex-openxcom-mods-final-mod-pack.tmx`. Blockvisa PO-,
+  TMX- och readbackfiler finns också för granskning och återanvändning.
 
-Blockfiler och API-readback säkerhetskopieras till `yeager/translations` på `main`. Den nyupptäckta raden 1033 samt senare intervall ska granskas innan resursens slutliga TMX sammanställs.
+## Kontroller
+
+- Transifex API-readback: 1 487 mål matchar de lokala granskade strängarna;
+  0 tomma mål; inga nya poster utanför granskade block.
+- Platshållarkontroll: inga avvikelser.
+- `msgfmt --check`: godkänt för full PO och blockfiler.
+- `svlang`: naturlighetspoäng 10/10; inga skrivregelfel eller upptäckta
+  svengelskaord. De 402 frekvensvarningarna gäller främst ortnamn, egennamn,
+  speltermer och ovanliga sammansättningar; de behandlades inte automatiskt
+  som stavfel.
+- `l10n-lint`: 0 fel och 2 varningar. Båda varningarna gäller slutpunkt efter
+  källans förkortning `D.R.C.`; målet `KONGO-KINSHASA` är ett landsnamn och ska
+  inte ha någon slutpunkt.
+- Hunspell-träffar granskades manuellt. Projektspecifika speltermer och
+  egennamn lades inte automatiskt till i den allmänna ordlistan.
+
+Transifex-kontot saknar behörighet att sätta granskarflaggan: API:t svarade
+HTTP 403 `permission_denied`. Översättningarna är sparade och API-verifierade,
+men flaggorna är inte satta.
+
+Säkerhetskopian och TMX-filerna sparas i `yeager/translations` på `main`.
