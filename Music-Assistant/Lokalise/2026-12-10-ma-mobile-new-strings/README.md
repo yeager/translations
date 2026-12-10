@@ -7,6 +7,8 @@ Lokalise project: `695520566a0e9085a45b61.13739013`
 
 Downloaded the full English/Swedish Lokalise key set locally: 712 keys. Compared it with the previous archive from 2026-12-09, which covered 703 keys and the earlier two Android player-screen strings. This pass found nine new untranslated Android strings (53 source words) covering add-by-address dialogs and server volume control. All nine were translated against their English source and the app context.
 
+The source context was checked in `music-assistant/mobile-app` at commit `1e33163462396c8d6fe25f1b336dfce1fa4b1551`: `AddByUrlDialog.kt` selects the radio title for `MediaType.RADIO`, and the English `strings.xml` defines the source labels. This confirms the context for `radiokanal` and `spår`.
+
 The nine values were written through the Lokalise API and read back exactly. Their unverified flags were cleared after the source and Swedish QA checks. The separate reviewed flags were left unchanged because the project review permission is a distinct workflow status.
 
 ## Result and QA
