@@ -1,7 +1,5 @@
 # CjBlog svensk översättning
 
-Granskningsunderlag för Transifex-projektet CjBlog. Administrationsmenyn har radgranskats mot aktuell källa: 48 av 48 strängar. 21 översättningar rättades eller lades till och samtliga 48 måltexter verifierades genom Transifex API-readback.
+Granskningsunderlag för Transifex-projektet CjBlog. Administrationsmenyn är radgranskad: 48 av 48 strängar; 22 översättningar rättade eller tillagda. Resursen “Administration Language” har hittills 55 av 469 rader radgranskade i blocket med ordning 6–61.
 
-Kontroller: `msgfmt --check` godkänd, `l10n-lint` utan fel eller varningar, `svlang skrivregler` utan fel och `svlang svengelska` utan träffar. Hunspell flaggade endast källmarkup, identifierare och tekniska egennamn.
-
-`administration-menu.sv.po` innehåller den granskade resursen. `administration-menu-review.json` dokumenterar varje källrad, granskat mål, tidigare mål och API-verifiering. `live.json` och `resources.json` är API-snapshots. Övriga resurser i projektet återstår att granska.
+Alla ändrade värden verifierades via Transifex API-readback. Menytermer som upprepades i båda resurserna synkroniserades där källtext och nyckel var identiska. PO-filer och radvisa JSON-kvitton finns bredvid denna fil. Övriga administrationsrader och front-end-resursen återstår.
