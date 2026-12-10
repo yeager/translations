@@ -50,7 +50,7 @@ for tu in check:
 if duplicates_after:raise SystemExit('Duplicate TMX IDs remain')
 for tid in reviewed_ids:
  tu=found.get(tid);r=live_by_id[tid]
- if not tu:raise SystemExit('Missing TMU '+tid)
+ if tu is None:raise SystemExit('Missing TMU '+tid)
  if tu.find("tuv[@xml:lang='en']/seg",ns).text!=r['source']:raise SystemExit('TMX source mismatch '+tid)
  if tu.find("tuv[@xml:lang='sv']/seg",ns).text!=r['target']:raise SystemExit('TMX target mismatch '+tid)
 summary={'resource':'PCSX Redux / i18n/pcsx-redux.pot (main)','reviewed_ids':len(reviewed_ids),'tmx_units_matching_reviewed_ids':len(reviewed_ids),'added':added,'existing_updated_from_live':updated,'duplicates_removed':len(duplicates),'unmatched_tmx_ids':len(set(found)-reviewed_ids),'source_target_pairs_verified':len(reviewed_ids)}
