@@ -1,21 +1,26 @@
 # Merkaartor Swedish review — 2026-12-10
 
-Reviewed and uploaded 180 previously empty strings in three line-by-line batches. Every edited string was checked for emptiness in Transifex before upload and read back exactly afterward. The reviewed pairs are archived in `merkaartor-reviewed-batch-001-003.tmx`.
+Reviewed and uploaded 240 previously empty strings in four line-by-line batches. Every edited string was checked for emptiness in Transifex before upload and read back exactly afterward. The reviewed pairs are archived in `merkaartor-reviewed-batch-001-004.tmx`.
 
 ## Current Transifex status
 
 - Resource: `merkaartor_ents` (`o:merkaartor:p:merkaartor:r:merkaartor_ents`)
-- 992 / 1303 translated; 311 still empty
+- 1052 / 1303 translated; 251 still empty
 - 0 entries currently carry Transifex reviewed or proofread flags
-- 311 untranslated strings remain for row review
+- 251 untranslated strings remain for row review
 
 ## Quality checks
 
-- `l10n-lint`: batch 3 had 60 entries, 0 errors and 0 warnings; remaining notices are informational boundary differences for accelerators and quoted OSM terms
-- `svlang` writing rules: clean; PO naturalness score 10/10
+- `l10n-lint`: batch 4 had 60 entries, 0 errors and 0 warnings; notices are informational for moved accelerator markers, identical Swedish/English cognate `Polygon`, or terminal punctuation
+- `svlang` writing rules: clean; PO naturalness score 9/10. Long shortcut instructions were manually reviewed
 - Placeholder, HTML-tag, escaped-quote and Qt accelerator counts match
-- Hunspell exceptions are identifiers and source layer names (OSM, Track, Extract, GeoImage, OSB, WMS, TMS, `oneway`) and fragments caused by visible Qt accelerator markers (`Na&mn`, `Å&terställ`)
-- The report-only source typo `Exteriror` remains for upstream correction at context `PaintStyleEditor`; the Swedish translation should be `Exteriör`
+- Hunspell exceptions are brand/technology identifiers (OpenStreetBugs, Bing, GDAL, JOSM, SpatiaLite), HTML `head`, and the literal OSM tag `source`
+- Hunspell now recognizes the Swedish technical verb `extrudera` and its regular forms, attested in technical Swedish sources
+
+## Source issues to report
+
+- `Exteriror` in `PaintStyleEditor` should be `Exterior` in the English source
+- `SpatiLite` in `MainWindow` should be `SpatiaLite`; the Swedish target already uses the official spelling
 
 ## Terminology decisions
 
