@@ -1,20 +1,20 @@
 # Merkaartor Swedish review — 2026-12-10
 
-Filled and line-reviewed 491 previously empty strings across nine batches. Every edited string had an empty-target preflight and an exact Transifex readback. The reviewed pairs are archived in `merkaartor-reviewed-batch-001-009.tmx`.
+Line-reviewed 551 rows in ten batches. This filled the 491 strings that were blank at the start; batch 10 also reviewed 60 existing translations and corrected 31. Every edited translation had a preflight and exact readback. The reviewed pairs are archived in `merkaartor-reviewed-batch-001-010.tmx`.
 
 ## Current Transifex status
 
 - Resource: `merkaartor_ents` (`o:merkaartor:p:merkaartor:r:merkaartor_ents`)
 - 1303 / 1303 strings have Swedish text; no blanks remain
-- The 812 strings that already had translations before this review still need line-by-line review
+- 752 rows remain for line-by-line review
 - 0 entries carry the Transifex reviewed flag and 0 carry the proofread flag
 
-## Batches 7–9 quality checks
+## Batch 10 quality checks
 
-- `l10n-lint`: batch 7, 60 entries; batch 8, 60 entries; batch 9, 11 entries; zero errors and zero warnings
-- `svlang`: Swedish writing rules clean, no anglicisms detected
-- Hunspell exceptions are technical identifiers, acronyms, file formats, product names and OSM key names
-- HTML markup, line breaks, URLs, protocol names, placeholders and format identifiers were checked
+- `l10n-lint`: 60 entries, 0 errors, 0 warnings
+- `svlang`: writing rules clean, no anglicisms detected
+- Hunspell exceptions are technical identifiers and product names; detected typo `shema` was corrected to `schema`
+- Corrected the wrong term `Skräplager`, conflict typo `konfilkten`, and malformed `*.mss` filter; corrected 31 entries in total
 
 ## Source issues reported
 
