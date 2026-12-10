@@ -6,4 +6,4 @@ The API accepted and returned two verified corrections: “Cron Secret Key” �
 
 `reviewed-137.sv.po` and `sv-transifex-cjlib.tmx` hold the fully reviewed targets, including the 30 pending reviewer corrections. `live.json` is the latest Transifex API readback. `changes-audit.json` contains exact readbacks for writes.
 
-QA: `msgfmt --check` passes (137 translated messages); l10n-lint reports 0 errors and only triaged punctuation/informational findings; svlang mean naturalness is recorded in `qa-summary.json`, with no Swedish writing-rule findings. Hunspell flags a small set of proper names, technical tokens and abbreviations; these were not added to the dictionary without validation.
+QA: `msgfmt --check` passes (137 translated messages); l10n-lint reports 0 errors and only triaged punctuation/informational findings; svlang mean naturalness is recorded in `qa-summary.json`, with no Swedish writing-rule findings. Hunspell flags a small set of proper names, technical tokens and abbreviations. The missing valid verb lemma `avpublicera` was added to `yeager/hunspell-sv` on `main` and its six forms were verified; no package release was created. See `tool-change.json`.
