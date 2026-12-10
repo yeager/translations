@@ -1,5 +1,7 @@
-# Tuner Swedish localization follow-up (2026-12-10)
+# Tuner Swedish localization review (2026-12-10)
 
-The Hosted Weblate project has four Swedish components: `tuner-ui` (180 units), `glossary` (52), `countries-languages` (437), and `extra` (35). All are fully translated. Existing review records cover the 180 UI units and the extra component; this follow-up fixes one clear language-name error in the country/language catalog.
+All 704 rows across the four Swedish components were reviewed: `tuner-ui` (180), `glossary` (52), `countries-languages` (437), and `extra` (35). The component API readbacks and the 705-unit TMX (including plural forms) are saved with the review evidence. There are no untranslated rows.
 
-`Norwegian Bokmal` was translated as `Norska Bokmal`. It is now `norskt bokmål`, saved through the Weblate API and verified by reading the unit back. The root TMX contains the Tuner units and has been updated accordingly. The project still reports 4 failing checks in `tuner-ui` and 2 in `countries-languages`; no untranslated strings remain.
+During follow-up, `Norwegian Bokmal` was corrected from `Norska Bokmal` to `norskt bokmål`. The change was saved through Hosted Weblate's API, read back successfully, and synchronized to the PO and root TMX. There are 273 API writes with verified readback across the review artifacts.
+
+`MusicBrainz` is an empty, read-only Weblate unit; the Swedish TMX records the proposed brand name without claiming that the server unit was changed. Weblate currently reports four failing checks in `tuner-ui` and two in `countries-languages`; these counters do not indicate missing translations. The review records identify known capitalization, plural, and technical catalog cases.
