@@ -1,19 +1,20 @@
 # Merkaartor Swedish review — 2026-12-10
 
-Line-reviewed 731 rows in thirteen batches. The review filled all 491 strings that were blank at the start; batches 10–13 also reviewed 240 existing translations and corrected 133. Every edited translation had a preflight and exact readback. The reviewed pairs are archived in `merkaartor-reviewed-batch-001-013.tmx`.
+Line-reviewed 791 rows in fourteen batches. The review filled all 491 strings that were blank at the start; batches 10–14 also reviewed 300 existing translations and corrected 155. Every edited translation had a preflight and exact readback. The reviewed pairs are archived in `merkaartor-reviewed-batch-001-014.tmx`.
 
 ## Current Transifex status
 
 - Resource: `merkaartor_ents` (`o:merkaartor:p:merkaartor:r:merkaartor_ents`)
 - 1303 / 1303 strings have Swedish text; no blanks remain
-- 572 rows remain for line-by-line review
+- 512 rows remain for line-by-line review
 - 0 entries carry the Transifex reviewed flag and 0 carry the proofread flag
 
-## Batch 13 quality checks
+## Batch 14 quality checks
 
 - `l10n-lint`: 60 entries, 0 errors, 0 warnings
 - `svlang`: Swedish writing rules clean, no anglicisms detected
-- Corrected OSM feature terminology and clarified CSV import settings; format names, extensions and placeholders preserved
+- Corrected layer opacity terms, OSM object terminology, the broken accelerator in “Break apart”, and a wrong main-toolbar label
+- Menu accelerator marks were checked; all target strings retain usable shortcuts
 
 ## Source issues reported
 
