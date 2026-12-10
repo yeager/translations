@@ -1,8 +1,8 @@
 # CjBlog svensk översättning
 
-Granskningsunderlag för Transifex-projektet CjBlog. Administrationsmenyn är radgranskad: 48 av 48 strängar; 22 översättningar rättades eller lades till. “Administration Language” är färdiggranskad: 469 av 469 rader. “Front-end Language” har 20 av 330 rader radgranskade.
+Granskningsunderlag för Transifex-projektet CjBlog. Administrationsmenyn är radgranskad: 48 av 48 strängar; 22 översättningar rättades eller lades till. “Administration Language” är färdiggranskad: 469 av 469 rader. “Front-end Language” har 70 av 330 rader radgranskade.
 
-Färsk API-status: 847 rader totalt, 170 tomma mål. Alla 537 radgranskade översättningar har exakt API-readback. Inga ändrade mål utanför granskningskvittot hittades jämfört med föregående live-snapshot. 310 rader är ännu inte radgranskade; 170 av dem har tomma mål.
+Färsk API-status: 847 rader totalt, 144 tomma mål. Alla 587 radgranskade översättningar har exakt API-readback. Inga ändrade mål utanför granskningskvittot hittades jämfört med föregående live-snapshot. 260 rader är ännu inte radgranskade; 144 av dem har tomma mål.
 
 Swedish TM jämfördes; exakta träffar granskades mot sammanhanget. Termbanken granskades kontextuellt: `Points` blir `Poäng` för användarkarma och `Badge` blir `utmärkelse` i CjBlogs spelifiering. `Toolbar` översätts med `verktygsfält`, `Hits` med `visningar` i artikelstatistik, `thumbnail` med `miniatyrbild` och `plugin` med `insticksmodul`. Kvalitetskontrollerna `msgfmt --check`, `l10n-lint`, `svlang skrivregler`, `svlang svengelska` och `hunspell-sv` kördes. Källans dubbla punkter i en engelsk sträng ger två dokumenterade lintvarningar; rättelsen är rapporterad i [issue #27](https://github.com/shondalai/cjblog/issues/27).
 
