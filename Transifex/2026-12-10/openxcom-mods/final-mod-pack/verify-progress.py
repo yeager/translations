@@ -16,8 +16,8 @@ ss=all('resource_strings',{'filter[resource]':RID});tt=all('resource_translation
 assert len(ss)==len(tt)==1487,(len(ss),len(tt))
 sm={x['id']:x for x in ss}; tm={x['relationships']['resource_string']['data']['id']:x for x in tt}
 verified=[]
-for start in (0,100,200,300,400):
- end=min(start+100,500)
+for start in (0,100,200,300,400,500):
+ end=min(start+100,600)
  props=json.loads((D/f'review-proposal-{start:04d}-{end-1:04d}.json').read_text()); batch=json.loads((D/f'batch-{start:04d}-{end-1:04d}.json').read_text()); b={e['i']:e['t'] for e in batch}
  for p in props:
   i=p['i']; assert i in b
@@ -27,15 +27,15 @@ for start in (0,100,200,300,400):
   verified.append({'appearance_order':i,'string_id':p['string_id'],'translation_id':p['translation_id'],'key':p['key'],'source':src,'target':{'other':target},'reviewed':tr['attributes'].get('reviewed'),'proofread':tr['attributes'].get('proofread')})
 count=sum(bool((x['attributes'].get('strings') or {}).get('other','').strip()) for x in tt)
 review_true=sum(bool(x['attributes'].get('reviewed')) for x in tt)
-assert len(verified)==500
+assert len(verified)==600
 initial=json.loads((D/'live.json').read_text())
 concurrent=[]
 for old in initial:
- if old['appearance_order']>=500 and not (old.get('target') or {}).get('other'):
+ if old['appearance_order']>=600 and not (old.get('target') or {}).get('other'):
   now=(tm[old['string_id']]['attributes'].get('strings') or {}).get('other','')
   if now.strip(): concurrent.append({'appearance_order':old['appearance_order'],'key':old['key'],'target':now})
-(D/'readback-0000-0499-current-verified.json').write_text(json.dumps(verified,ensure_ascii=False,indent=2)+'\n')
-inv={'resource':RID,'total':len(ss),'translated':count,'untranslated':len(ss)-count,'reviewed_batches':['0000-0099','0100-0199','0200-0299','0300-0399','0400-0499'],'api_verified_targets':len(verified),'review_flags_true':review_true,'review_flag_error':'403 permission_denied; account lacks permission'}
+(D/'readback-0000-0599-current-verified.json').write_text(json.dumps(verified,ensure_ascii=False,indent=2)+'\n')
+inv={'resource':RID,'total':len(ss),'translated':count,'untranslated':len(ss)-count,'reviewed_batches':['0000-0099','0100-0199','0200-0299','0300-0399','0400-0499','0500-0599'],'api_verified_targets':len(verified),'review_flags_true':review_true,'review_flag_error':'403 permission_denied; account lacks permission'}
 (D/'inventory.json').write_text(json.dumps(inv,ensure_ascii=False,indent=2)+'\n')
 (D/'api-status-2026-12-10.json').write_text(json.dumps({'resource':RID,'total_strings':len(ss),'total_translations':len(tt),'translated':count,'untranslated':len(ss)-count,'reviewed_targets_api_verified':len(verified),'review_flags_true':review_true},ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({'inventory':inv,'newly_translated_outside_reviewed_blocks':concurrent},ensure_ascii=False))
