@@ -23,17 +23,18 @@ Resurs-ID: `o:openxcom:p:openxcom-mods:r:xcf`.
 | 0015 | 40 | 40 | 0 |
 | 0016 | 40 | 40 | 0 |
 | 0017 | 40 | 40 | 0 |
-| **Totalt** | **680** | **560** | **26** |
+| 0018 | 40 | 40 | 0 |
+| **Totalt** | **720** | **600** | **26** |
 
-Alla 680 rader har granskats mot källtext och spelkontext. API:t läste tillbaka samtliga måltexter. Platshållarna stämmer; `l10n-lint` gav 0 fel och 0 varningar, `msgfmt --check` passerade, och `svlang` hittade inga anglicismer eller skrivregelfel. Okända Hunspell-token har dokumenterad disposition; inga obekräftade ord har lagts till i den allmänna ordlistan. Terminologibanken och tidigare OpenXcom-TM användes där de gav relevanta träffar.
+Alla 720 rader har granskats mot källtext och spelkontext. API:t läste tillbaka samtliga måltexter. Platshållarna stämmer; `l10n-lint` gav 0 fel och 0 varningar, `msgfmt --check` passerade, och `svlang` hittade inga anglicismer eller skrivregelfel. Okända Hunspell-token har dokumenterad disposition; inga obekräftade ord har lagts till i den allmänna ordlistan. Terminologibanken och tidigare OpenXcom-TM användes där de gav relevanta träffar.
 
 ## Transifex granskningsstatus
 
-Transifex API:t kunde inte sätta `reviewed=true` (batch 9–17 gav HTTP 500). Browsereditorn visar filtret ”Inte granskade” och erbjuder översättningskontroller, men ingen granskningsåtgärd för kontot. De manuellt granskade måltexterna är sparade och API-verifierade; Transifex räknar dem fortfarande som ogranskade. API-inventeringen efter batch 17 visar 10 012 strängar: 8 191 utan översättning, 1 821 översatta utan granskningsflagga och 0 med granskningsflagga. XCF-arbetet är inte klart.
+Transifex API:t kunde inte sätta `reviewed=true` (batch 9–18 gav HTTP 500). Browsereditorn visar filtret ”Inte granskade” och erbjuder översättningskontroller, men ingen granskningsåtgärd för kontot. De manuellt granskade måltexterna är sparade och API-verifierade; Transifex räknar dem fortfarande som ogranskade. API-inventeringen efter batch 18 visar 10 012 strängar: 8 151 utan översättning, 1 861 översatta utan granskningsflagga och 0 med granskningsflagga. XCF-arbetet är inte klart.
 
 ## Underlag och TM
 
-PO-filer, radvisa granskningskommentarer, API-readback, Hunspell-dispositioner, `svlang`-resultat och QA finns per batch i den här katalogen. Alla 680 granskade sträng-ID:n från batch 0001–0017 finns i resurs-TMX:en och master-TMX:en i rotkatalogen på [`yeager/swedish-tm`](https://github.com/yeager/swedish-tm). TMX-filerna har byggts om från samtliga granskade batchar; tidigare version av XCF-TMX innehöll felaktigt bara senaste batchen. Rapporter sparas i [`yeager/translations`](https://github.com/yeager/translations), inte i TM-repositoriet.
+PO-filer, radvisa granskningskommentarer, API-readback, Hunspell-dispositioner, `svlang`-resultat och QA finns per batch i den här katalogen. Alla 720 granskade sträng-ID:n från batch 0001–0018 finns i resurs-TMX:en och master-TMX:en i rotkatalogen på [`yeager/swedish-tm`](https://github.com/yeager/swedish-tm). TMX-filerna har byggts om från samtliga granskade batchar; tidigare version av XCF-TMX innehöll felaktigt bara senaste batchen. Rapporter sparas i [`yeager/translations`](https://github.com/yeager/translations), inte i TM-repositoriet.
 
 Batch 0009: 40/40 måltexter lästes tillbaka från API:t. En lång beskrivning kortades för tydlighet. QA passerade: 0 lintfel/varningar, inga platshållarmissar, anglicismer eller skrivregelfel.
 
@@ -52,3 +53,5 @@ Batch 0015: 40/40 måltexter lästes tillbaka från API:t. Medaljnamn för lycko
 Batch 0016: 40/40 måltexter lästes tillbaka från API:t. ”Flygaress” verifierades som svensk term; Lucky Shot lokaliserades med stöd av källnyckeln. QA passerade: 0 lintfel/varningar, inga platshållarmissar, anglicismer eller skrivregelfel.
 
 Batch 0017: 40/40 måltexter lästes tillbaka från API:t. QA passerade: 0 lintfel/varningar, inga platshållarmissar, anglicismer eller skrivregelfel.
+
+Batch 0018: 40/40 nya måltexter uppladdade och API-readback-verifierade. Medaljnamn följer enhetliga svenska termer och XCF-TM. QA: 0 lintfel/varningar, 0 platshållarmissar, inga anglicismer eller skrivregelfel. Transifex API returnerade HTTP 500 när granskningsflaggan sattes.
