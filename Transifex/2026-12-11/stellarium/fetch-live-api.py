@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fetch every current Swedish Stellarium translation and resource statistic from Transifex."""
+import gzip
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -58,7 +59,7 @@ with ThreadPoolExecutor(max_workers=5) as pool:
     for future in as_completed(futures):
         rows, stats = future.result()
         all_rows.extend(rows)
-        all_stats.extend(stats)
+        all_stats.extend(stats if isinstance(stats, list) else [stats])
 all_rows.sort(key=lambda r: (r['resource'], r['translation_id']))
 ids = [r['translation_id'] for r in all_rows]
 if len(ids) != len(set(ids)):
@@ -69,4 +70,8 @@ for name, data in [('live-rows.json', all_rows), ('stats-live-current.json', all
     tmp = ROOT / (name + '.tmp')
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
     tmp.replace(ROOT / name)
+tmp = ROOT / 'live-rows.json.gz.tmp'
+with gzip.open(tmp, 'wt', encoding='utf-8') as stream:
+    json.dump(all_rows, stream, ensure_ascii=False, separators=(',', ':'))
+tmp.replace(ROOT / 'live-rows.json.gz')
 print(f'Fetched {len(all_rows):,} current translations across {len(RESOURCES)} resources; reviewed={sum(r["reviewed"] is True for r in all_rows):,}, unreviewed={sum(r["reviewed"] is False for r in all_rows):,}.')

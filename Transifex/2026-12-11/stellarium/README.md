@@ -14,7 +14,7 @@ A fresh API readback of all 13 Swedish resource statistics reports 48,390 transl
 | Stellarium | 7,966 | 6,742 | 1,224 |
 | Sky-culture descriptions | 1,435 | 41 | 1,394 |
 
-`stats-live-after-planetary-batch-001.json` contains the newest API statistics; `stats-live-after-final-website.json` is the earlier checkpoint. `live-rows.json.gz` and `live-rows-after.json.gz` are earlier full-project snapshots. The planetary-features resource has a fresh full-row snapshot in `planetary-features-live-2026-12-11.json.gz`; the final website batch is recorded in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
+`stats-live-current.json` contains the newest 13 resource statistics; `stats-live-after-planetary-batch-001.json` and `stats-live-after-final-website.json` are earlier checkpoints. `live-rows.json.gz` is the latest full-row API snapshot, and `live-rows-after.json.gz` is an earlier snapshot. The planetary-features resource has a fresh full-row snapshot in `planetary-features-live-2026-12-11.json.gz`; the final website batch is recorded in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
 
 ## Completed website review
 
@@ -38,8 +38,10 @@ An earlier pass independently reviewed 28 strings. This continuation reviewed 14
 
 Several other targeted Almagest and Al-Sufi corrections were uploaded but deliberately left unreviewed pending a full entry review. Proposals and exact API readbacks are stored here. Three earlier website batches covering 115 strings are recorded separately.
 
+A later continuation corrected the Siberian sky-culture description for the Pleiades and Orion: it now uses `Anknäste`, `Stora björnen`, `Älg`, `tröskarna` and `tröskare`. The source and target were checked and the exact target was read back from Transifex. The long description remains unreviewed because its other sections still need full review; this correction is not included in the reviewed TMX. `l10n-lint` reported 0 errors and 26 warnings on the fresh unreviewed catalogs.
+
 ## QA
 
-The latest l10n-lint run checked 31,296 strings across 5 currently unreviewed catalogs: 0 errors and 205 warnings remain. Warnings include duplicate msgid strings and punctuation differences that still need human review. The remaining 31,296 strings have not all been line-reviewed.
+The repository version of `yeager/l10n-lint` checked 31,246 strings across 5 currently unreviewed catalogs: 0 errors and 26 warnings remain. Warnings are primarily end punctuation, punctuation, and spacing differences that still need human review. A system-installed older linter falsely flagged the Markdown italics in `_Ödlan_` as a Nordic keyboard accelerator; the repository version handles Markdown italics correctly. The remaining 31,246 strings have not all been line-reviewed.
 
 QA used `yeager/l10n-lint`, `yeager/hunspell-sv`, and `yeager/swedish-foss-terminology`. The linter was updated to ignore structural Markdown headings and HTML/table boundaries in duplicate-word checks. The terms `cubit`/`cubits` were added to the shared terminology exports as `aln`/`alnar`; the Hunspell dictionary accepts `aln`, `alnar`, `alnen`, `alnarna` and `alnars`.
