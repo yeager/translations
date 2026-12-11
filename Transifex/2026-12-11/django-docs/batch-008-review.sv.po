@@ -1,0 +1,386 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Django Software Foundation and contributors
+# This file is distributed under the same license as the Django package.
+#
+# Translators:
+# Daniel Nylander <po@danielnylander.se>, 2025
+msgid ""
+msgstr ""
+"Project-Id-Version: django-docs\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 07:42-0600\n"
+"PO-Revision-Date: 2013-04-02 20:02+0000\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>, 2025\n"
+"Language-Team: Swedish (http://app.transifex.com/django/django-docs/language/sv/)\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../../../../sources/6.1/docs/releases/2.0.txt:282
+msgid ""
+"The new :meth:`connection.execute_wrapper() "
+"<django.db.connection.execute_wrapper>` method allows :doc:`installing "
+"wrappers around execution of database queries </topics/db/instrumentation>`."
+msgstr ""
+"Med den nya metoden :meth:`connection.execute_wrapper() "
+"<django.db.connection.execute_wrapper>` går det att installera omslutare "
+"runt körningen av databasfrågor. Se :doc:`hur du installerar omslutare runt "
+"körningen av databasfrågor </topics/db/instrumentation>`."
+
+#: ../../../../sources/6.1/docs/releases/5.2.15.txt:17
+#: ../../../../sources/6.1/docs/releases/6.0.6.txt:18
+msgid ""
+"Cookies are now signed with an unambiguous salt derivation. For backwards "
+"compatibility, cookies signed by older Django versions are accepted until "
+"Django 2028. Projects affected by the above ambiguity should set "
+":setting:`SIGNED_COOKIE_LEGACY_SALT_FALLBACK` to ``False`` to reject older "
+"cookies immediately."
+msgstr ""
+"Kakor signeras nu med en entydig härledning av saltvärdet. Av "
+"bakåtkompatibilitetsskäl godtas kakor som signerats med äldre Django-"
+"versioner fram till Django 2028. Projekt som påverkas av den tidigare "
+"tvetydigheten bör sätta :setting:`SIGNED_COOKIE_LEGACY_SALT_FALLBACK` till "
+"``False`` för att omedelbart avvisa äldre kakor."
+
+#: ../../../../sources/6.1/docs/releases/6.0.txt:533
+msgid ""
+"The default protocol in :tfilter:`urlize` and :tfilter:`urlizetrunc` will "
+"change from HTTP to HTTPS in Django 2028. Set the transitional setting "
+":setting:`URLIZE_ASSUME_HTTPS` to ``True`` to opt into assuming HTTPS during"
+" the Django 6.x release cycle."
+msgstr ""
+"Standardprotokollet i :tfilter:`urlize` och :tfilter:`urlizetrunc` ändras "
+"från HTTP till HTTPS i Django 2028. Ange den tillfälliga inställningen "
+":setting:`URLIZE_ASSUME_HTTPS` till ``True`` för att välja att HTTPS antas "
+"under Django 6.x-serien."
+
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:3
+msgid "Django 6.0.10 release notes"
+msgstr "Versionsinformation för Django 6.0.10"
+
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:7
+msgid ""
+"Django 6.0.10 fixes five security issues with severity \"low\" and one "
+"security issue with severity \"moderate\" in 6.0.9."
+msgstr ""
+"Django 6.0.10 åtgärdar fem säkerhetsproblem med låg allvarlighetsgrad och "
+"ett med måttlig allvarlighetsgrad i 6.0.9."
+
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:75
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:76
+msgid ""
+"CVE-2026-113733: Password hash disclosure to \"view only\" admin users with "
+"custom user models"
+msgstr ""
+"CVE-2026-113733: Lösenordshash röjs för adminanvändare med enbart "
+"visningsbehörighet i anpassade användarmodeller"
+
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:77
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:78
+msgid ""
+"Admin users with the view (but not change) permission to a user model were "
+"displayed the entire password hash when the model was not "
+":setting:`AUTH_USER_MODEL`, or when :setting:`AUTH_USER_MODEL` inherited its"
+" ``password`` field from a concrete parent model through multi-table "
+"inheritance."
+msgstr ""
+"Administratörer med visningsbehörighet, men utan ändringsbehörighet, till en"
+" användarmodell fick se hela lösenordshashen i två fall. Det gällde när "
+"modellen inte var :setting:`AUTH_USER_MODEL` eller när "
+":setting:`AUTH_USER_MODEL` ärvde fältet ``password`` från en konkret "
+"föräldramodell genom arv över flera tabeller."
+
+#: ../../../../sources/6.1/docs/releases/6.0.11.txt:3
+msgid "Django 6.0.11 release notes"
+msgstr "Versionsinformation för Django 6.0.11"
+
+#: ../../../../sources/6.1/docs/releases/6.0.11.txt:7
+msgid ""
+"Django 6.0.11 fixes two security issues with severity \"high\", one security"
+" issue with severity \"moderate\", four security issues with severity "
+"\"low\", and one bug in 6.0.10."
+msgstr ""
+"Django 6.0.11 åtgärdar två säkerhetsproblem med hög allvarlighetsgrad, ett "
+"med måttlig allvarlighetsgrad, fyra med låg allvarlighetsgrad och ett fel i "
+"6.0.10."
+
+#: ../../../../sources/6.1/docs/releases/6.0.11.txt:133
+msgid ""
+"Fixed a regression in Django 6.0.10 where a :exc:`RecursionError` from a "
+"GeoJSON value was not reraised as a "
+":exc:`~django.core.exceptions.ValidationError` by the "
+":class:`~django.contrib.gis.forms.GeometryField` form field "
+"(:ticket:`37491`)."
+msgstr ""
+"Åtgärdade en regression i Django 6.0.10 där ett :exc:`RecursionError` från "
+"ett GeoJSON-värde inte omvandlades till "
+":exc:`~django.core.exceptions.ValidationError` av formulärfältet "
+":class:`~django.contrib.gis.forms.GeometryField` (:ticket:`37491`)."
+
+#: ../../../../sources/6.1/docs/releases/6.0.4.txt:7
+msgid ""
+"Django 6.0.4 fixes one security issue with severity \"moderate\", four "
+"security issues with severity \"low\", and several bugs in 6.0.3. Also, the "
+"latest string translations from Transifex are incorporated."
+msgstr ""
+"Django 6.0.4 åtgärdar ett säkerhetsproblem med måttlig allvarlighetsgrad, "
+"fyra med låg allvarlighetsgrad och flera fel i 6.0.3. Versionen innehåller "
+"också de senaste strängöversättningarna från Transifex."
+
+#: ../../../../sources/6.1/docs/releases/6.0.6.txt:7
+msgid ""
+"Django 6.0.6 fixes five security issues with severity \"low\" and one bug in"
+" 6.0.5. Also, the latest string translations from Transifex are "
+"incorporated."
+msgstr ""
+"Django 6.0.6 åtgärdar fem säkerhetsproblem med låg allvarlighetsgrad och ett"
+" fel i 6.0.5. Versionen innehåller också de senaste strängöversättningarna "
+"från Transifex."
+
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:3
+msgid "Django 6.0.9 release notes"
+msgstr "Versionsinformation för Django 6.0.9"
+
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:7
+msgid ""
+"Django 6.0.9 fixes one security issue with severity \"low\", three security "
+"issues with severity \"moderate\", and provides a fix for an insufficient "
+"security mitigation in 6.0.8. It also fixes one data loss issue in 4.0."
+msgstr ""
+"Django 6.0.9 åtgärdar ett säkerhetsproblem med låg allvarlighetsgrad och tre"
+" med måttlig allvarlighetsgrad. Den förbättrar också en otillräcklig "
+"säkerhetsåtgärd i 6.0.8 samt åtgärdar ett problem med dataförlust i 4.0."
+
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:85
+msgid ""
+"Fixed a class of bugs in Django 6.0.8 that allowed bypassing the depth "
+"limiter for deeply nested geometry collections (:cve:`2026-15830`). The new "
+"algorithm treats WKB and WKT inputs more consistently and also fixes a rare "
+"case where a valid geometry could have been rejected."
+msgstr ""
+"Åtgärdade en grupp fel i Django 6.0.8 som gjorde det möjligt att kringgå "
+"djupbegränsningen för djupt nästlade geometrisamlingar (:cve:`2026-15830`). "
+"Den nya algoritmen hanterar WKB- och WKT-indata mer enhetligt och åtgärdar "
+"även ett ovanligt fall där en giltig geometri kunde avvisas."
+
+#: ../../../../sources/6.1/docs/releases/6.1.txt:24
+msgid ""
+"Django 6.1 supports Python 3.12, 3.13, 3.14, and 3.15 (as of 6.1.3). We "
+"**highly recommend**, and only officially support, the latest release of "
+"each series."
+msgstr ""
+"Django 6.1 stöder Python 3.12, 3.13, 3.14 och 3.15 (från och med 6.1.3). Vi "
+"rekommenderar starkt den senaste versionen i varje serie och ger endast "
+"officiellt stöd för den."
+
+#: ../../../../sources/6.1/docs/releases/6.1.txt:122
+msgid ""
+"You can opt into the new feature at any time before Django 2028; see "
+":ref:`migrating-to-mailers`. To ease the transition, "
+":data:`mail.mailers[\"default\"] <django.core.mail.mailers.default>` works "
+"with either :setting:`MAILERS` or the deprecated :setting:`EMAIL_BACKEND` "
+"setting defined. The deprecated :func:`~django.core.mail.get_connection` "
+"function will also return an instance of the default mailer when "
+":setting:`MAILERS` is defined."
+msgstr ""
+"Du kan börja använda den nya funktionen när som helst före Django 2028; se "
+":ref:`migrating-to-mailers`. För att underlätta övergången fungerar "
+":data:`mail.mailers[\"default\"] <django.core.mail.mailers.default>` när "
+"antingen :setting:`MAILERS` eller den föråldrade inställningen "
+":setting:`EMAIL_BACKEND` har angetts. Den föråldrade funktionen "
+":func:`~django.core.mail.get_connection` returnerar också en instans av "
+"standardmotorn för e-postutskick när :setting:`MAILERS` har angetts."
+
+#: ../../../../sources/6.1/docs/releases/6.1.txt:131
+msgid "Adopting calendar versioning"
+msgstr "Övergång till kalenderbaserad versionshantering"
+
+#: ../../../../sources/6.1/docs/releases/6.1.txt:133
+msgid ""
+"Following `DEP 20`_, the releases previously planned as Django 7.0 and 7.1 "
+"are now Django 2028 and 2029. Accordingly, the deprecation warning classes "
+"are renamed to match the calendar version in which the features they mark "
+"are removed: ``RemovedInDjango70Warning`` becomes "
+"``RemovedInDjango2028Warning``."
+msgstr ""
+"I enlighet med `DEP 20`_ får versionerna som tidigare planerades som Django "
+"7.0 och 7.1 nu namnen Django 2028 respektive Django 2029. Därför byter "
+"utfasningsvarningsklasserna namn så att de motsvarar kalenderåret då "
+"funktionerna de varnar för tas bort: ``RemovedInDjango70Warning`` blir "
+"``RemovedInDjango2028Warning``."
+
+#: ../../../../sources/6.1/docs/releases/6.1.txt:458
+msgid ""
+"In order to improve accessibility, the admin's breadcrumbs are now rendered "
+"as ``<li>`` elements within an ``<ol>`` instead of ``<div>`` elements. The "
+"breadcrumb for the current page is now marked with ``aria-"
+"current=\"page\"``."
+msgstr ""
+"För bättre tillgänglighet återges adminsidans brödsmulenavigering nu som "
+"``<li>``-element i ett ``<ol>`` i stället för som ``<div>``-element. Den "
+"aktuella sidan markeras nu med ``aria-current=\"page\"``."
+
+#: ../../../../sources/6.1/docs/releases/6.1.txt:617
+msgid ""
+"The undocumented methods ``get_success_url_allowed_hosts()`` and "
+"``get_redirect_url()`` (from ``django.contrib.auth.views.RedirectURLMixin``)"
+" now accept an optional ``request`` argument."
+msgstr ""
+"De odokumenterade metoderna ``get_success_url_allowed_hosts()`` och "
+"``get_redirect_url()`` (från ``django.contrib.auth.views.RedirectURLMixin``)"
+" godtar nu ett valfritt ``request``-argument."
+
+#: ../../../../sources/6.1/docs/releases/6.1.txt:662
+msgid ""
+"The ``BaseEmailBackend.__init__()`` constructor no longer silently ignores "
+"unknown keyword arguments. Custom email backend subclasses should ensure "
+"they have consumed all supported ``**kwargs`` before forwarding the "
+"remainder to superclass init. The base class now issues a deprecation "
+"warning for unknown arguments, and it will treat them as errors starting in "
+"Django 2028. See :ref:`migrating-to-mailers-email-backends`."
+msgstr ""
+"Konstruktorn ``BaseEmailBackend.__init__()`` ignorerar inte längre okända "
+"namngivna argument i tysthet. Anpassade underklasser för e-postbackend bör "
+"kontrollera att de har hanterat alla argument i ``**kwargs`` som stöds innan"
+" återstående argument skickas vidare till basklassens konstruktor. "
+"Basklassen utfärdar nu en utfasningsvarning för okända argument och "
+"behandlar dem som fel från och med Django 2028. Se :ref:`migrating-to-"
+"mailers-email-backends`."
+
+#: ../../../../sources/6.1/docs/releases/6.1.txt:736
+msgid ""
+"The default value of the ``algorithm`` argument for "
+"``django.utils.crypto.salted_hmac()`` and "
+"``django.core.signing.base64_hmac()`` is deprecated and will change from "
+"``\"sha1\"`` to ``\"sha256\"`` in Django 2028. Pass an explicit "
+"``algorithm`` to silence the deprecation warning."
+msgstr ""
+"Standardvärdet för argumentet ``algorithm`` i "
+"``django.utils.crypto.salted_hmac()`` och "
+"``django.core.signing.base64_hmac()`` är föråldrat och ändras från "
+"``\"sha1\"`` till ``\"sha256\"`` i Django 2028. Ange ``algorithm`` "
+"uttryckligen för att slippa utfasningsvarningen."
+
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:7
+msgid ""
+"Django 6.1.2 fixes one security issue with severity \"low\", three security "
+"issues with severity \"moderate\", and provides a fix for an insufficient "
+"security mitigation in 6.1. It also fixes one data loss issue in 4.0, one "
+"infinite loop in 5.2, and several bugs in 6.1.1."
+msgstr ""
+"Django 6.1.2 åtgärdar ett säkerhetsproblem med låg allvarlighetsgrad och tre"
+" med måttlig allvarlighetsgrad samt förbättrar en otillräcklig "
+"säkerhetsåtgärd i 6.1. Versionen åtgärdar även dataförlust i 4.0, en oändlig"
+" loop i 5.2 och flera fel i 6.1.1."
+
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:86
+msgid ""
+"Fixed a class of bugs in Django 6.1 that allowed bypassing the depth limiter"
+" for deeply nested geometry collections (:cve:`2026-15830`). The new "
+"algorithm treats WKB and WKT inputs more consistently and also fixes a rare "
+"case where a valid geometry could have been rejected."
+msgstr ""
+"Åtgärdade en grupp fel i Django 6.1 som gjorde det möjligt att kringgå "
+"djupbegränsningen för djupt nästlade geometrisamlingar (:cve:`2026-15830`). "
+"Den nya algoritmen hanterar WKB- och WKT-indata mer enhetligt och åtgärdar "
+"även ett ovanligt fall där en giltig geometri kunde avvisas."
+
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:94
+msgid ""
+"Fixed an infinite loop in Django 5.2 in tuple lookups (e.g. ``TupleIn``) "
+"when an ``F()`` expression was used as the left-hand side (:ticket:`37291`)."
+msgstr ""
+"Åtgärdade en oändlig loop i Django 5.2 vid tupeluppslagningar (till exempel "
+"``TupleIn``) när ett ``F()``-uttryck användes på vänster sida "
+"(:ticket:`37291`)."
+
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:97
+msgid ""
+"Fixed a regression in Django 6.1 where saving spatial values to a field with"
+" an invalid configuration of ``srid=None`` could silently persist ``NULL`` "
+"on some databases instead of raising an error (:ticket:`37322`)."
+msgstr ""
+"Åtgärdade en regression i Django 6.1 där lagring av geografiska värden i ett"
+" fält med den ogiltiga konfigurationen ``srid=None`` kunde spara ``NULL`` i "
+"vissa databaser utan att utlösa ett fel (:ticket:`37322`)."
+
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:101
+msgid ""
+"Fixed a bug in Django 6.1 where the ``fields.W225`` system check incorrectly"
+" warned that ``null`` has no effect on ``GeneratedField`` (:ticket:`37348`)."
+msgstr ""
+"Åtgärdade ett fel i Django 6.1 där systemkontrollen ``fields.W225`` "
+"felaktigt varnade för att ``null`` inte påverkar ``GeneratedField`` "
+"(:ticket:`37348`)."
+
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:104
+msgid ""
+"Fixed a bug in Django 6.1 where the "
+":class:`~django.db.models.functions.UUID4` function persisted uppercase "
+"values on Oracle. Any data already created using this function on Oracle "
+"should be migrated to lowercase so that it can be queried correctly "
+"(:ticket:`37376`)."
+msgstr ""
+"Åtgärdade ett fel i Django 6.1 där funktionen "
+":class:`~django.db.models.functions.UUID4` sparade värden med versaler i "
+"Oracle. Befintliga data som skapats med funktionen i Oracle bör migreras "
+"till gemener för att kunna frågas ut korrekt (:ticket:`37376`)."
+
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:110
+msgid ""
+"Fixed a bug in Django 6.1 where the admin still displayed objects in inline "
+"error messages and on the delete confirmation pages when setting "
+":attr:`~django.contrib.admin.ModelAdmin.delete_confirmation_max_display` to "
+"0 (:ticket:`37386`)."
+msgstr ""
+"Åtgärdade ett fel i Django 6.1 där admin fortfarande visade objekt i "
+"felmeddelanden för inlines och på bekräftelsesidor för borttagning när "
+":attr:`~django.contrib.admin.ModelAdmin.delete_confirmation_max_display` "
+"sattes till 0 (:ticket:`37386`)."
+
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:115
+msgid ""
+"Fixed a bug in Django 6.1 where ``FETCH_PEERS`` did not batch instances "
+"loaded by ``select_related()``, causing unnecessary queries "
+"(:ticket:`37344`)."
+msgstr ""
+"Åtgärdade ett fel i Django 6.1 där ``FETCH_PEERS`` inte grupperade instanser"
+" som lästes in med ``select_related()``, vilket orsakade onödiga frågor "
+"(:ticket:`37344`)."
+
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:119
+msgid ""
+"Fixed a bug in Django 6.1 where permissions were not renamed for chained "
+":class:`~django.db.migrations.operations.RenameModel` operations, and where "
+"permissions with matching codenames on other models in the same app were "
+"also renamed (:ticket:`37361`)."
+msgstr ""
+"Åtgärdade ett fel i Django 6.1 där behörigheter inte fick nya namn vid "
+"kedjade :class:`~django.db.migrations.operations.RenameModel`-åtgärder och "
+"där behörigheter med samma kodnamn för andra modeller i samma app också fick"
+" nya namn (:ticket:`37361`)."
+
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:124
+msgid ""
+"Fixed a visual regression in Django 6.1 where an extra empty breadcrumb was "
+"rendered on the admindocs model index page (:ticket:`37378`)."
+msgstr ""
+"Åtgärdade en visuell regression i Django 6.1 där en extra tom post i "
+"brödsmulenavigeringen visades på admindocs-modellens indexsida "
+"(:ticket:`37378`)."
+
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:127
+msgid ""
+"Fixed a regression in Django 6.1 where a :class:`~django.db.models.Value` "
+"expression without an explicit ``JSONField`` output field crashed or "
+"returned an incorrect result when used in a top-level "
+":class:`~django.db.models.JSONField` :lookup:`in` lookup on databases "
+"without native JSON support (:ticket:`37377`)."
+msgstr ""
+"Åtgärdade en regression i Django 6.1 där ett "
+":class:`~django.db.models.Value`-uttryck utan uttryckligt utdatafält av "
+"typen ``JSONField`` kraschade eller gav fel resultat när det användes i en "
+"överordnad :lookup:`in`-uppslagning för :class:`~django.db.models.JSONField`"
+" i databaser utan inbyggt JSON-stöd (:ticket:`37377`)."
