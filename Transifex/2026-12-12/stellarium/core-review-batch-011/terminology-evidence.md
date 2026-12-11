@@ -1,0 +1,6 @@
+# Terminology and source notes, batch 011
+
+- Reviewed the selected core strings against the Stellarium source in `src/core/StelUtils.cpp`, `src/core/StelObject.cpp`, `src/core/modules/StarWrapper.hpp`, `src/core/modules/Planet.cpp`, and `src/core/modules/Comet.cpp`. In particular, `d` is the duration abbreviation for days; the rising-time fraction describes the brightening segment of a variable star's light curve; the extinction phrase is appended to apparent magnitude; and comet size/length fragments are emitted as separate sentences with punctuation supplied by code.
+- Standardized the calendar term to **Metons cykel**. Stockholms observatorium's Swedish astronomy glossary uses that form for the 19-year/235-synodic-month period: https://ttt.astro.su.se/utbildning/astronom_termer.html
+- Checked comet terminology against Swedish astronomical usage: comet descriptions use **koma** and **gassvans** (Svensk AmatörAstronomisk Förening: https://maia.saaf.se/startsida/sektioner/solsystemssektionen/kometer/kometobservationer/). NE gives **blazar** as the Swedish headword: https://www.ne.se/uppslagsverk/skola/avancerad/blazar
+- Kept Sky Cultures, Planetary Features and constellation-origin/nakshatra-specific strings out of this batch.

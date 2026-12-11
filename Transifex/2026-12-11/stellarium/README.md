@@ -293,3 +293,7 @@ Reviewed 46 planet-narration strings and three emphasis-stage strings together w
 QA passed for the focused PO, l10n-lint with terminology, Swedish writing rules, and anglicism scan. Hunspell flagged only astronomical terms, checked manually. The complete PO retains one unrelated existing format-flag error at src/ui_viewDialog.h:4484, documented in core-review-batch-010/qa-full-msgfmt.txt.
 
 The core resource now has 7125/7966 strings marked reviewed (841 remaining); the project snapshot has 19186/48390 reviewed. Batches 006–010 have full PO exports, focused review POs, API evidence, and QA in this archive. Sky Cultures, Planetary Features, and constellation names are excluded. No Stellarium report, issue, or pull request was opened.
+
+## Latest snapshot
+
+Batch 011 is archived in [the 2026-12-12 Stellarium snapshot](../2026-12-12/stellarium/README.md). It reviewed 89 additional core strings and corrected 20 targets. The core resource is now 7,214/7,966 reviewed.
