@@ -36,3 +36,14 @@ Filerna `apply-receipt.json`, `live-rows.json`, `stats.json`, PO-underlaget, QA-
 - Ändrade fraktionsnamnet `Africans` till `Afrikanska folk` för att undvika sammanblandning med den särskilda gruppbeteckningen *Afrikaner*, enligt [ISOF:s svar](https://frageladan.isof.se/faqs/48780). Spelets modbeskrivning bekräftar att African och Aztec är fraktioner i packen och att Muziwenkosi är ett egennamn: [Vbro’s Pack 5](https://www.moddb.com/mods/vbros/downloads/vbros-pack-5).
 
 Aktuell helhetsstatus efter båda batcherna: 9 509 översatta av 11 579, med 2 070 tomma kvar och 0 Transifex-granskningsflaggor. Alla ändrade rader har kontrollerats mot live-API och sparats i TMX-minnet.
+
+## VBros Pack 4-batchen
+
+- Granskade 204 tomma källrader i `vbros_pack_4`; återanvände bara identiska nyckel- och källtextpar och översatte totalt 221 tomma rader i 9 resurser.
+- Sökte i alla 130 TMX-filer före arbetet; inga av de 204 paren fanns redan där.
+- Läste tillbaka alla 221 ändringar från Transifex API:t. TMX-filen `sv-transifex-meglest-techtrees-vbros-pack-4-20261211.tmx` har 221 unika ID:n, validerats och lagts till i den globala TMX-filen.
+- Terminologikontrollen följde den befintliga termbanken för `överklockning`, `PCI-fack`, `USB-enhet` och närliggande IT-termer. Källstavfel som `compresed`, `martain`, `lanucher` och `univerasl` återges med korrekt svensk översättning; fiktiva enhetsnamn behålls.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint` utan problem, inga anglicismer och inga skrivregelfel. `svlang` ger 10/10 i naturlighet och flaggar ovanliga namn/sammansättningar; Hunspell rapporterar 22 namn eller facktermer som inte lagts till ordlistan utan verifiering.
+- [VBros-paketen](https://glest.fandom.com/wiki/VBros_packs) bekräftar att Pack 4 innehåller USA-, Moon-, Martian- och PC-fraktionerna, vilket stödjer terminologivalen i respektive resurs.
+
+Senaste helhetsläsningen av API:t visar 9 733 översatta av 11 579, 1 846 tomma och 0 markerade som granskade. Tre ytterligare strängar blev översatta mellan batchens förhandskontroll och helhetsläsningen. De tomma raderna återstår att granska.
