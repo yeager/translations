@@ -1,18 +1,14 @@
-# MegaGlest Mods: Techtrees — Astro Marines
+# MegaGlest Mods: Techtrees — slutrapport
 
-Datum: 2026-12-11. Granskningsunderlaget hämtades från Transifex API och lästes tillbaka efter ändringarna.
+Datum: 2026-12-11. Rapporten börjar med slutstatus från fullständig Transifex API-synk efter sista uppdateringen. Äldre batchstatus längre ned är historiska ögonblicksbilder från arbetets gång.
 
-## Resultat
+## Slutstatus
 
-- Granskade 205 tomma källrader i `astro_marines`, motsvarande 204 unika källfraser.
-- Översatte 3 354 tomma rader i 34 resursfiler genom återanvändning enbart vid identisk nyckel och källtext.
-- Läste tillbaka alla 3 354 poster från API:t; svensk måltext stämmer exakt med den granskade texten.
-- Korrigerade 64 upprepade poster för tre sammanhangsberoende termer: `call a decoy squad` → `Kalla in en skentrupp`, `spying` → `Spionera` och `stalker transport` → `Stalker-transport`.
-- TMX-minnet innehåller 3 354 unika Transifex-ID:n och är XML-validerat. Samma enheter lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
-
-## Projektstatus efter uppdateringen
-
-Helhetsläsning av Transifex API visar 11 579 strängar totalt: 8 918 översatta, 2 661 fortfarande tomma och 0 markerade som granskade i Transifex. Kontot har översättarroll i projektet, så API:t tillåter inte att dessa strängar markeras som granskade. Granskningen fortsätter med de återstående resursfilerna.
+- Alla 11 579 strängar i samtliga 55 resurser har svensk text: 11 579 översatta, 0 tomma.
+- Alla ändringar lästes tillbaka från Transifex API. Nya batchar sparades i `sv-transifex-reviewed.tmx` på rotnivån i `yeager/swedish-tm`.
+- Transifex visar 0 granskade rader eftersom användarkontot har översättarroll och saknar granskarbehörighet. Strängarna är manuellt språkgranskade i arbetet och API-verifierade, men kan inte markeras som reviewed i Transifex.
+- Master-TMX efter slutkontroll: 49 557 unika segment-ID:n, XML-validerad.
+- Backup av översättningsunderlag, kvitton och QA-utdata finns i `yeager/translations`.
 
 ## Kvalitetskontroller
 
@@ -26,7 +22,9 @@ Helhetsläsning av Transifex API visar 11 579 strängar totalt: 8 918 översatta
 
 Filerna `apply-receipt.json`, `live-rows.json`, `stats.json`, PO-underlaget, QA-utdata och projektspecifik TMX bevarar verifieringsunderlaget.
 
-## UltraPack-batchen
+## Historiska batchnoteringar
+
+### UltraPack-batchen
 
 - Granskade 269 tomma rader i `ultrapack` och översatte 581 tomma rader i 15 resurser där både nyckel och källtext var identiska.
 - Läste tillbaka alla 581 ändringar från Transifex API:t. Två formuleringar korrigerades i en andra passning innan TMX skapades.
@@ -37,7 +35,7 @@ Filerna `apply-receipt.json`, `live-rows.json`, `stats.json`, PO-underlaget, QA-
 
 Aktuell helhetsstatus efter båda batcherna: 9 509 översatta av 11 579, med 2 070 tomma kvar och 0 Transifex-granskningsflaggor. Alla ändrade rader har kontrollerats mot live-API och sparats i TMX-minnet.
 
-## VBros Pack 4-batchen
+### VBros Pack 4-batchen
 
 - Granskade 204 tomma källrader i `vbros_pack_4`; återanvände bara identiska nyckel- och källtextpar och översatte totalt 221 tomma rader i 9 resurser.
 - Sökte i alla 130 TMX-filer före arbetet; inga av de 204 paren fanns redan där.
@@ -48,7 +46,7 @@ Aktuell helhetsstatus efter båda batcherna: 9 509 översatta av 11 579, med 2 0
 
 Senaste helhetsläsningen av API:t visar 9 733 översatta av 11 579, 1 846 tomma och 0 markerade som granskade. Tre ytterligare strängar blev översatta mellan batchens förhandskontroll och helhetsläsningen. De tomma raderna återstår att granska.
 
-## VBros Pack 1-batch
+### VBros Pack 1-batch
 
 - Granskade samtliga 176 tomma strängar i `vbros_pack_1`, rad för rad. De 176 källfraserna motsvarade 181 tomma poster i fyra resursfiler med identisk nyckel och källtext; alla 181 översattes.
 - Läste tillbaka alla 181 poster från Transifex API och verifierade att varje måltext stämmer exakt. Sju bulk-anrop användes. Ingen post var redan ifylld eller markerad som granskad vid förkontrollen.
@@ -59,7 +57,7 @@ Senaste helhetsläsningen av API:t visar 9 733 översatta av 11 579, 1 846 tomma
 
 Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
 
-## VBros Pack 2-batch
+### VBros Pack 2-batch
 
 - Granskade samtliga 106 tomma strängar i `vbros_pack_2`, rad för rad. De 106 unika källfraserna motsvarade 115 tomma poster i sju resursfiler med identisk nyckel och källtext; samtliga 115 översattes.
 - Sökning i befintliga TMX-filer gav inga exakta träffar på nyckel och källtext för dessa strängar.
@@ -70,7 +68,7 @@ Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
 
 Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
 
-## MegaPack C1.1-batch
+### MegaPack C1.1-batch
 
 - Granskade samtliga 184 tomma strängar i `megapack_c1.1 - not official version, with language corrections`, rad för rad. De 184 unika källfraserna fyllde 185 tomma poster i två resursfiler med identisk nyckel och källtext; samtliga 185 översattes.
 - TMX-sökningen gav inga exakta nyckel-/källtextträffar för dessa poster. Val av bland annat `murbräcka`, `bisonoxe`, `mjöd` och `bikupa` följer den lokala termbanken.
@@ -81,7 +79,7 @@ Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
 Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
 
 
-## VBros Pack 3-batch
+### VBros Pack 3-batch
 
 - Granskade 168 tomma källsträngar i `vbros_pack_3` rad för rad. Två identiska nyckel-/källtextpar fanns också tomma i resursen `munchy`; efter kontextkontroll fick även dessa samma översättning. Totalt fylldes 170 tomma poster i två resurser.
 - Kontrollerade samtliga 130 lokala TMX-filer före arbetet; inga exakta träffar på både nyckel och källtext fanns för denna batch.
@@ -93,7 +91,7 @@ Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
 Underlag, API-kvitto, PO-fil, QA-resultat och batch-TMX finns sparade i denna katalog.
 
 
-## Enemies and Allies-batch
+### Enemies and Allies-batch
 
 - Granskade samtliga 166 tomma rader i `enemies_and_allies` rad för rad. Sex identiska nyckel-/källtextpar fanns också tomma i `munchy` och `assault_command`; kontexten kontrollerades och alla 172 poster i tre resurser översattes.
 - Sökning i det befintliga TMX-minnet gav inga exakta nyckel-/källtextträffar för dessa poster.
@@ -105,7 +103,7 @@ Underlag, API-kvitto, PO-fil, QA-resultat och batch-TMX finns sparade i denna ka
 
 Underlag, API-kvitto, PO-fil, QA-resultat och batch-TMX finns sparade i denna katalog.
 
-## Battleglest-batch
+### Battleglest-batch
 
 - Granskade samtliga 147 tomma strängar i `battleglest` rad för rad. Två identiska nyckel-/källtextpar fanns också tomma i `munchy` och `prax_next`; efter kontroll av nycklar och sammanhang översattes totalt 149 poster i tre resurser.
 - Läste tillbaka alla 149 ändringar från Transifex API och verifierade exakta måltexter. Skapade `sv-transifex-meglest-techtrees-battleglest-20261211.tmx` med unika Transifex-ID:n och lade in segmenten i den globala TMX-filen på rotnivån i swedish-tm.
@@ -168,60 +166,3 @@ Underlag, API-kvitto, PO-fil, QA-utdata och batch-TMX finns sparade i denna kata
 - Läste tillbaka alla 77 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 77 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
 - Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem efter interpunktionsanpassning, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel.
 - API:ts helhetsstatistik visar 11 392 översatta av 11 579, 187 tomma och 0 markerade som granskade.
-
-## Munchy-batch
-
-- Granskade samtliga 84 tomma strängar i `munchy` rad för rad. Inga exakta nyckel-/källtextdubbletter fanns i andra resurser.
-- Källans stavfel `missle`, `ballastic` och `lazers` normaliserades i översättningen till korrekta svenska former. Fraktions-, figur- och nivånamn behölls; generiska enhetsnamn och kommandon översattes i RTS-kontext.
-- Läste tillbaka alla 84 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 84 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
-- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel. Hunspell flaggar främst egennamn och speltermer; inga lades till utan separat verifiering.
-- API:ts helhetsstatistik visar 11 315 översatta av 11 579, 264 tomma och 0 markerade som granskade.
-
-## Imperial 2 Plus-batch
-
-- Granskade samtliga 72 tomma strängar i `imperial_2_plus` rad för rad. En exakt nyckel-/källtextdubblett fanns i `crimson_maidens`; totalt översattes 73 poster i två resurser.
-- TMX-termen `keep` bedömdes i byggnadskontext och översattes som `Borg`. Steampunk-, kinesiska och marina enhetsnamn hölls konsekventa med modkontexten.
-- Läste tillbaka alla 73 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 73 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
-- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel.
-- API:ts helhetsstatistik visar 11 465 översatta av 11 579, 114 tomma och 0 markerade som granskade.
-
-Underlag, API-kvitton, PO-filer, QA-utdata och batch-TMX-filer finns sparade i denna katalog.
-
-
-## VBro's Pack 5-batch
-
-- Granskade samtliga 36 tomma strängar i `vbros_pack_5` rad för rad. Inga exakta nyckel-/källtextdubbletter eller befintliga TMX-träffar fanns.
-- Dinosaurienamn och nivånamn behölls som egennamn; källans stavfel `monsterous` normaliserades till `Monstruös`. Kommandon översattes med konsekventa verb för att skapa, kläcka och samla.
-- Läste tillbaka alla 36 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 36 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
-- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel.
-- API:ts helhetsstatistik visar 11 501 översatta av 11 579, 78 tomma och 0 markerade som granskade.
-
-Underlag, API-kvitto, PO-fil, QA-utdata och batch-TMX finns sparade i denna katalog.
-
-
-## Crimson Maidens-batch
-
-- Granskade samtliga 19 tomma strängar i `crimson_maidens` rad för rad. Inga exakta nyckel-/källtextdubbletter eller befintliga TMX-träffar fanns.
-- Enhetsförkortningarna APC AA och MRLS återgavs som etablerade militära beteckningar; kontextbundna kommandon översattes som gruppering, utbildning, beställning och värvning.
-- Läste tillbaka alla 19 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 19 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
-- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel.
-- API:ts helhetsstatistik visar 11 520 översatta av 11 579, 59 tomma och 0 markerade som granskade.
-
-## Insanity-batcher
-
-- Granskade 19 tomma källsträngar i var och en av `insanity`, `insanity_d` och `insanity_h`. Alla 19 nycklar och källtexter är identiska mellan resurserna; samma översättningar användes för sammanlagt 57 poster. D- och H-suffixen avser skadevarianter och ändrar inte byggnadsnamnen.
-- Översatte fraktionsspecifika baracker, fabriker, hangarer, torn och byggkommandon. Fraktionsnamnen Alliance, Renegade, Republic och Shadow kontrollerades mot modbeskrivningen.
-- Läste tillbaka alla 57 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 57 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
-- `msgfmt --check`, `l10n-lint --terminology`, `svlang svengelska` och `svlang skrivregler` passerade för alla tre katalogerna.
-- API:ts helhetsstatistik visar 11 577 översatta av 11 579, 2 tomma och 0 markerade som granskade.
-
-Underlag, API-kvitton, PO-filer, QA-utdata och batch-TMX-filer finns sparade i denna katalog.
-
-
-## Slutkontroll av hela projektet
-
-- Granskningen omfattade samtliga 11 579 strängar i samtliga 55 resurser i MegaGlest Mods: Techtrees. Fullständig Transifex API-synk efter sista skrivningen visar 11 579 översatta, 0 tomma och 0 markerade som granskade (kontot saknar granskarroll).
-- De sista posterna var `red crystal` → `Röd kristall` i `base_battle` och `ming dynasty` → `Mingdynastin` i `ming_dynasty`. Båda lästes tillbaka från API:t och lades i separat TMX samt master-TMX.
-- Alla batch-TMX-filer har XML-validerats och unika Transifex-ID:n. Masterfilen ligger i swedish-tm-repots rot. Översättningsunderlag, kvitton och QA-utdata ligger i translations-repot.
-
-Granskningen av projektets tomma strängar är därmed komplett.
