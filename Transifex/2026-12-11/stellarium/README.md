@@ -4,11 +4,11 @@ Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellar
 
 ## Current Transifex status
 
-The latest full API snapshot in this copy reports 48,390 translated strings: 17,204 reviewed and 31,186 still unreviewed. A newer API snapshot on `main` recorded 17,254 reviewed and 31,136 unreviewed after batch 3; counts can shift as others review concurrently. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
+The latest full API readback on 2026-12-11 reports 48,390 translated strings: 17,329 reviewed and 31,061 unreviewed. Planetary Features has 281 of 23,227 strings reviewed and 22,946 remaining; the fresh snapshots and 13-resource statistics are in `planetary-features-live-after-batch-004-2026-12-11.json.gz`, `planetary-features-unreviewed-after-batch-004-2026-12-11.json.gz`, and `stats-live-current.json`. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
 
 | Resource | Translated | Reviewed | Remaining |
 | --- | ---: | ---: | ---: |
-| Planetary features | 23,227 | 156 | 23,071 |
+| Planetary features | 23,227 | 281 | 22,946 |
 | Sky cultures | 11,938 | 8,589 | 3,349 |
 | Sky | 2,148 | 0 | 2,148 |
 | Stellarium | 7,966 | 6,742 | 1,224 |
@@ -42,6 +42,19 @@ QA: `l10n-lint --language sv --terminology` reports no issues; `svlang svengelsk
 
 The next 50 unreviewed entries were reviewed against their source and context, then uploaded with the reviewed flag. 22 Swedish targets were corrected; all 50 translations and review flags were read back exactly from Transifex. Targeted QA reports no l10n-lint issues, no svengelska or skrivregler findings, and `msgfmt --check --check-format` succeeds.
 
+
+## Planetary-features review, batch 4
+
+The next 50 entries were reviewed against their source and context, then uploaded with the reviewed flag. The API readback confirmed all 50 translations and review flags exactly. Origin descriptions were improved where needed; unchanged crater names were also individually checked.
+
+QA: `l10n-lint`, `svlang svengelska`, `svlang skrivregler`, and `msgfmt --check --check-format` completed without issues. Hunspell flagged proper names and uncommon forms, which were checked manually. The source text for Höldr refers to “Rigdismal”; the likely intended poem title is *Rígsþula* / *Rígsmál*. This was reported in [issue #5240](https://github.com/Stellarium/stellarium/issues/5240).
+
+## Concurrently reviewed planetary features
+
+A live API comparison found 25 additional rows marked reviewed while this work was in progress. All 25 were checked against the source, context, and current translation. Three translations were improved (the Swedish ethnonym `jukagirer`, the Kennewick discovery description and the description of an astrogeologist); all 25 exact current targets and reviewed flags were read back. The Kennewick date is expressed as 9,300 years before present. The same 25 entries and review results are recorded in `planetary-features-concurrent-25.sv.po` and `planetary-features-concurrent-25-api-readback.json`.
+
+The live 13-resource snapshot reports 17,329 reviewed strings and 31,061 unreviewed project strings. All 13 resources are fully translated. Eight are fully reviewed; five still need review. The Planetary Features resource now has 281/23,227 reviewed, with 22,946 remaining.
+
 ## Concurrent reviews reconciled
 
 A fresh full API snapshot showed 10 more entries had been marked reviewed since the preceding snapshot. Their translations were checked and preserved in `planetary-features-concurrent-reviewed-10.sv.po` and `reviewed-planetary-features-concurrent-10.json`; they were not re-uploaded. The exact API targets and review flags were checked, and all 10 IDs and targets were added to both Stellarium TMX files. `l10n-lint` reports 10 expected end-stop warnings where source punctuation falls inside English quotes and Swedish punctuation correctly falls outside the closing quote; there are no errors.
@@ -61,3 +74,5 @@ Ten short planetary-features entries were fully reviewed and corrected against s
 The latest full lint snapshot before the newer batch-3 API count checked 31,186 strings: 0 errors and 15 warnings (7 end-punctuation, 7 punctuation, and 1 spacing warning). Batch 3 and concurrent reviews reduced the remaining count by a further 50. On the 23,071 planetary-feature rows in this copy's snapshot, the current focused run reports 0 errors and informational punctuation notices for quote formatting; those rows remain unreviewed. A system-installed older linter falsely flagged the Markdown italics in `_Ödlan_` as a Nordic keyboard accelerator; the repository version handles Markdown italics correctly. The repository linter compares sentence-ending punctuation inside matching quote pairs and exempts the valid contextual pair `in the year` → `år`. Remaining entries still need line-by-line review.
 
 QA used `yeager/l10n-lint`, `yeager/hunspell-sv`, and `yeager/swedish-foss-terminology`. The linter was updated to ignore structural Markdown headings and HTML/table boundaries in duplicate-word checks and to normalize closing quotes when checking end punctuation. The shared termbank now maps `Threshers` to `tröskare`. The Hunspell dictionary accepts `anknäste`, `tröskare` and `tröskarna`, as well as `aln`, `alnar`, `alnen`, `alnarna` and `alnars`.
+
+Hunspell-sv was updated with the established Swedish terms `astrometri`, `jukagirer` and `jukagirernas` after the review tool falsely flagged them. Their NE source notes are in `yeager/hunspell-sv`.
