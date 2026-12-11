@@ -4,17 +4,17 @@ Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellar
 
 ## Current Transifex status
 
-The latest full API readback on 2026-12-11 reports 48,390 translated strings: 17,629 reviewed and 30,761 unreviewed. Planetary Features has 581 of 23,227 strings reviewed and 22,646 remaining; fresh snapshots are in `planetary-features-live-after-batch-009.json.gz`, `planetary-features-reviewed-after-batch-009.json.gz`, and `planetary-features-unreviewed-after-batch-009.json.gz`, with current 13-resource statistics in `stats-live-current.json`. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
+The latest full API readback on 2026-12-11 reports 48,390 translated strings: 17,554 reviewed and 30,836 unreviewed. Planetary Features has 506 of 23,227 strings reviewed and 22,721 remaining; the fresh snapshots and 13-resource statistics are in `planetary-features-live-after-batch-008-2026-12-11.json.gz`, `planetary-features-unreviewed-after-batch-008-2026-12-11.json.gz`, and `stats-live-current.json`. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
 
 | Resource | Translated | Reviewed | Remaining |
 | --- | ---: | ---: | ---: |
-| Planetary features | 23,227 | 581 | 22,646 |
+| Planetary features | 23,227 | 506 | 22,721 |
 | Sky cultures | 11,938 | 8,589 | 3,349 |
 | Sky | 2,148 | 0 | 2,148 |
 | Stellarium | 7,966 | 6,742 | 1,224 |
 | Sky-culture descriptions | 1,435 | 41 | 1,394 |
 
-`stats-live-current.json` contains the latest full 13-resource API statistics; the batch 1 and 2 files are earlier checkpoints. `live-rows.json.gz` and `live-rows-after.json.gz` are earlier full-project snapshots. The current planetary-features full-row, reviewed, and unreviewed snapshots are the batch 9 `.json.gz` files listed above. Earlier snapshots are retained as dated checkpoints. The final website batch is recorded in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
+`stats-live-current.json` contains the latest full 13-resource API statistics; the batch 1 and 2 files are earlier checkpoints. `live-rows.json.gz` and `live-rows-after.json.gz` are earlier full-project snapshots. The newest planetary-features full-row snapshot is `planetary-features-live-after-batch-008-2026-12-11.json.gz`; the remaining unreviewed rows are isolated in `planetary-features-unreviewed-after-batch-008-2026-12-11.json.gz`. The final website batch is recorded in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
 
 ## Completed website review
 
@@ -110,25 +110,31 @@ QA used `yeager/l10n-lint`, `yeager/hunspell-sv`, and `yeager/swedish-foss-termi
 Hunspell-sv was updated with the established Swedish terms `astrometri`, `jukagirer` and `jukagirernas` after the review tool falsely flagged them. Their NE source notes are in `yeager/hunspell-sv`.
 
 
-## Follow-up to batch 7 concurrent reviews
+## Planetary-features review, batch 8
 
-A follow-up pass rechecked the same 25 origin-description IDs that had been reviewed concurrently during batch 7. Thirteen targets were improved and read back with `reviewed=true`. These are refinements of the existing 25 IDs, not additional reviewed rows; their separate audit files use the `planetary-features-concurrent-refinement-batch-007-25-*` names.
+An additional 25 origin descriptions were reviewed after batch 7. Thirteen targets were improved; all 25 were submitted through the Transifex API and independently read back with exact text and `reviewed=true`. This batch is disjoint from batch 7; its translation IDs are preserved in `planetary-features-batch-008-api-readback.json`.
 
-QA: `msgfmt --check --check-format`, `l10n-lint`, Swedish anglicism and writing-rule checks, consistency checks, and focused Hunspell coverage passed. All three Stellarium TMX files were updated with the current read-back targets. The reviewed glossary covers `geokemist`, `moirerna`, and `Minotauros` with NE references, plus `mångudom` with USGS/IAU source context.
+QA: `msgfmt --check --check-format`, `l10n-lint`, Swedish anglicism and writing-rule checks, consistency checks, and focused Hunspell coverage passed. The three Stellarium TMX files were updated with all 25 exact API-readback entries. The reviewed glossary covers `geokemist`, `moirerna`, and `Minotauros` with NE references, plus `mångudom` with USGS/IAU source context.
 
-## Batch 8 independent re-review
+## Planetary-features review, concurrent batch after batch 8
 
 The same 50 translation IDs recorded in batch 8 were independently revisited in Transifex. All were checked against their English descriptions; 49 were retained and one mistranslation was corrected: `Komi wood spirit` had become `komisk` (“comic”). It now reads `Skogsande i komiernas folktro`, using the Swedish ethnonym attested by NE. The API readback confirms the exact corrected target and `reviewed=true`. This is a refinement of batch 8, not 50 additional reviewed strings.
 
 Checks passed: `msgfmt --check --check-format`, l10n-lint (0 errors, 0 warnings), svlang anglicism and writing-rule checks, consistency check against batch 8, and focused Hunspell coverage. The reviewed rows and correction readback are in the adjacent PO and JSON files. The TMX files include the 50 current targets; the corrected Komi pair overwrites the stale reviewed target. This re-review adds no new reviewed IDs.
 
-At this checkpoint, the live API snapshot reported 48,390 strings across 13 resources, 17,554 reviewed and 30,836 unreviewed. Planetary Features had 506 reviewed and 22,721 unreviewed out of 23,227. The concurrent set shares all 50 IDs with batch 8 and does not add to that count.
-
+At this earlier checkpoint, the live API snapshot reported 48,390 strings across 13 resources, 17,554 reviewed and 30,836 unreviewed. Planetary Features had 506 reviewed and 22,721 unreviewed out of 23,227. The concurrent set shares all 50 IDs with batch 8 and does not add to that count. Its one correction changes the false friend `komisk` to `komiernas` in the Komi description.
 
 ## Planetary-features review, batch 9
 
-The next 50 unreviewed rows were reviewed by source and context, then submitted through the Transifex API with `reviewed=true`. Twenty-three targets were improved, including the mistaken translation of the official feature name `Austri` as “Österrike”, several Estonian and Norse descriptions, and modern Swedish wording for IAU origin labels. Feature names were preserved when they are proper names. All 50 IDs and targets were independently fetched from the API after submission and match exactly.
+Reviewed the next 25 origin entries. Corrected three targets: `Ball C` and `Very` had been mistranslated as common words; an outdated ethnonym in the Unuk Dorsa description was replaced with the neutral location-based `Nattjungfru i Tjuktjien`. Transifex preflight confirmed all 25 were still unreviewed and unchanged; a bulk API response and independent GETs confirmed every exact target with `reviewed=true`.
 
-The original IAU descriptions and feature names were checked against the live USGS Gazetteer; NE confirms the Swedish spelling *burjater*, and SAOB records *skaldisk*. References are in `references-batch-009.md`. QA passed `msgfmt --check --check-format`, l10n-lint (zero issues), svlang anglicism and writing-rule checks, and consistency comparison with batch 8. `svlang check` and Hunspell flagged only rare feature names, inflected proper names, and domain compounds; these were reviewed in context.
+`msgfmt`, l10n-lint (0 errors, 0 warnings; one informational unchanged proper name), svlang checks, consistency and focused Hunspell coverage passed. Added reviewed terminology for `Chukotka → Tjuktjien`; updated all three Stellarium TMX files. Latest API snapshot: 48,390 strings, 17,579 reviewed and 30,811 unreviewed; Planetary Features has 531 reviewed and 22,696 unreviewed out of 23,227.
 
-All 50 exact readbacks were written into `sv-stellarium.tmx`, `sv-transifex-reviewed.tmx`, and `sv-transifex-stellarium-20261211.tmx`; existing reviewed targets were replaced where the new review corrected them. The updated 13-resource API snapshot reports 17,629/48,390 reviewed project strings. Planetary Features now has 581/23,227 reviewed, with 22,646 remaining.
+
+## Concurrent planetary-features review after batch 9
+
+Fifty rows marked reviewed by other contributors since the prior snapshot were checked line by line against source and context. They were not resubmitted. Exact targets and `reviewed=true` were verified against the fresh full Transifex API snapshot and saved in `planetary-features-concurrent-after-batch-009.sv.po`, `planetary-features-concurrent-after-batch-009-api-readback.json`, and the dated TMX files. This is a review snapshot, not 50 new uploads.
+
+The row `Russian (Buriat) world mountain.` uses `Världsberg i burjatisk mytologi`, following TT-språket's `burjatisk`. The row `Eskimo; the sun.` uses the neutral `Inuitisk benämning på solen`. References are in `references-concurrent-after-batch-009.md`.
+
+QA on the 50-row PO passed `msgfmt --check --check-format`, l10n-lint (no issues), svlang anglicism scan, and svlang writing rules. The latest full API snapshot reports 48,390 strings across 13 resources: 17,629 reviewed and 30,761 unreviewed. Planetary Features has 581 reviewed and 22,646 remaining out of 23,227.
