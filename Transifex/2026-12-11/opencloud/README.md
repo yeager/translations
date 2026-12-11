@@ -11,9 +11,9 @@ This archive records a continuing project review; it does not mark the whole Ope
 
 ## Current project census
 
-The latest complete API refresh found 5,201 records across 48 resources: 5,201 translated, 0 empty, 137 pluralized records with all forms present, and 0 marked reviewed. There were 317 records uploaded as new translations (334 target forms, including plural forms); the additional 147 writes corrected existing translations. Fifteen source rows appeared during the review and were also handled.
+The latest complete API refresh found 5,201 records across 48 resources: 5,201 translated, 0 empty, 137 pluralized records with all forms present, and 0 marked reviewed. There were 317 records uploaded as new translations (334 target forms, including plural forms); the additional 155 writes corrected existing translations. Fifteen source rows appeared during the review and were also handled.
 
-The full source snapshot, reviewed proposals, API preflight/readbacks and QA artifacts are included here. `opencloud-all-5201.sv.po` contains the current Swedish snapshot. A separate line-by-line audit is ongoing: 1,037 of 5,201 current rows have been manually audited so far; 4,164 remain. One of the 358 legacy audited IDs is no longer present in the current snapshot. The Transifex reviewer flag is still 0 because the API returns HTTP 500 when this account attempts to set reviewed=true. The final placeholder/format check found no mismatches, and `msgfmt --check` passes. The l10n-lint placeholder check has one known false positive on Qt positional tokens `%1`–`%8`; the tokens match between source and target. Three same-plural warnings are valid Swedish translations where the forms are naturally identical. `svlang` checks and the Hunspell output are retained for audit.
+The full source snapshot, reviewed proposals, API preflight/readbacks and QA artifacts are included here. `opencloud-all-5201.sv.po` contains the current Swedish snapshot. A separate line-by-line audit is ongoing: 1,077 of 5,201 current rows have been manually audited so far; 4,124 remain. One of the 358 legacy audited IDs is no longer present in the current snapshot. The Transifex reviewer flag is still 0 because the API returns HTTP 500 when this account attempts to set reviewed=true. The final placeholder/format check found no mismatches, and `msgfmt --check` passes. The l10n-lint placeholder check has one known false positive on Qt positional tokens `%1`–`%8`; the tokens match between source and target. Three same-plural warnings are valid Swedish translations where the forms are naturally identical. `svlang` checks and the Hunspell output are retained for audit.
 
 Verified translations and all correction pairs were also saved to the root of `yeager/swedish-tm` in `sv-transifex-reviewed.tmx` and resource-specific `sv-transifex-opencloud-*.tmx` files.
 
@@ -155,3 +155,13 @@ Verified translations and all correction pairs were also saved to the root of `y
 - `msgfmt --check` passes; l10n-lint reports 0 errors and 0 warnings; svlang reports no anglicisms or writing-rule issues; Hunspell flagged no words.
 - Reviewer flag request returned HTTP 500; translations were saved and verified.
 - Manual audit coverage is now 1,037/5,201 current records; 4,164 remain.
+
+
+## Existing translations audit, batch 018
+
+- Manually reviewed 40 additional Android rows, excluding IDs already present in the TM and prior audit batches.
+- Corrected eight translations, including the User Light role description, offline-availability feedback, and password-length labels. All 40 rows were read back exactly through the Transifex API.
+- Updated `opencloud-all-5201.sv.po`, `live-rows.json.gz`, and the root standalone/master TMX files in `yeager/swedish-tm`.
+- `msgfmt --check` passes; l10n-lint reports 0 errors and 0 warnings; svlang reports no anglicisms or writing-rule issues; Hunspell flagged no words.
+- Reviewer flag request returned HTTP 500; translations were saved and verified.
+- Manual audit coverage is now 1,077/5,201 current records; 4,124 remain.
