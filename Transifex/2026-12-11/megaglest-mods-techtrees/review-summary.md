@@ -104,3 +104,13 @@ Underlag, API-kvitto, PO-fil, QA-resultat och batch-TMX finns sparade i denna ka
 - Senaste helhetsläsningen av Transifex API visar 10 564 översatta av 11 579, 1 015 tomma och 0 markerade som granskade.
 
 Underlag, API-kvitto, PO-fil, QA-resultat och batch-TMX finns sparade i denna katalog.
+
+## Battleglest-batch
+
+- Granskade samtliga 147 tomma strängar i `battleglest` rad för rad. Två identiska nyckel-/källtextpar fanns också tomma i `munchy` och `prax_next`; efter kontroll av nycklar och sammanhang översattes totalt 149 poster i tre resurser.
+- Läste tillbaka alla 149 ändringar från Transifex API och verifierade exakta måltexter. Skapade `sv-transifex-meglest-techtrees-battleglest-20261211.tmx` med unika Transifex-ID:n och lade in segmenten i den globala TMX-filen på rotnivån i swedish-tm.
+- Matchande generiska TM-källfraser (`back`, `previous`, `next`, `rain`) granskades i sitt sammanhang; `rain` blev `Frammana regn` eftersom detta är en kommandotyp, medan de övriga fick den etablerade svenska UI-formen.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan fel eller varningar efter att källnycklarnas understreck/acceleratorheuristik och längdheuristik undantagits, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel. Hunspell flaggar främst egennamn och spelsammansättningar; de lades inte till i ordlistan utan separat verifiering.
+- Helhetsläsning av Transifex API efter uppdateringen visar 10 713 översatta av 11 579, 866 tomma och 0 markerade som granskade. Kontot saknar granskarroll i projektet, men samtliga översättningar i batchen är API-verifierade.
+
+Underlag, API-kvitto, PO-fil, QA-resultat och batch-TMX finns sparade i denna katalog.
