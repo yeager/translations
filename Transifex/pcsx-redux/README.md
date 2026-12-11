@@ -31,3 +31,10 @@ Transifex visar ännu `reviewed=false` för samtliga strängar. Inga granskarfla
 - Hunspell-resultat sparat separat; identifierare, varumärken och källkodstermer har inte lagts till som svenska ord utan belägg
 
 Terminologin för PSYQo-profileraren utgår från projektets dokumentation om profileringsscopes som tidsatta kodavsnitt: https://github.com/pcsx-redux/nugget/blob/main/psyqo/GETTING_STARTED.md
+
+
+## Update 2026-12-11
+
+A current full API refresh found one newly added, untranslated LibCrypt/SBI warning. The source ID was absent from the complete 2026-12-10 inventory. Its Swedish translation was submitted and read back exactly. The live resource now contains 1,267 translated strings and no empty strings. The account remains translator-only, so the platform `reviewed` flag stays false; the human review and readback are recorded in `Transifex/2026-12-11/pcsx-redux/`.
+
+The full current catalog is `pcsx-redux-sv-reviewed-20261211.po`. `live-rows.json.gz`, `stats-after.json`, the one-string API response/readback, QA results, and terminology references preserve the current state. The new pair was added to the general Transifex TMX and a dated PCSX-Redux TMX. No issue, pull request, or report was opened.
