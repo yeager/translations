@@ -69,3 +69,13 @@ Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
 - API:ts senaste helhetsstatistik visar 10 034 översatta av 11 579, 1 545 tomma och 0 markerade som granskade.
 
 Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
+
+## MegaPack C1.1-batch
+
+- Granskade samtliga 184 tomma strängar i `megapack_c1.1 - not official version, with language corrections`, rad för rad. De 184 unika källfraserna fyllde 185 tomma poster i två resursfiler med identisk nyckel och källtext; samtliga 185 översattes.
+- TMX-sökningen gav inga exakta nyckel-/källtextträffar för dessa poster. Val av bland annat `murbräcka`, `bisonoxe`, `mjöd` och `bikupa` följer den lokala termbanken.
+- Läste tillbaka alla 185 poster från Transifex API och verifierade exakta måltexter. Skapade en projektspecifik TMX med 185 unika ID:n och uppdaterade den globala TMX-filen.
+- Kvalitetskontroller: `msgfmt --check` godkänd, inga anglicismer och inga skrivregelfel. `svlang check` ger naturlighet 10/10 och flaggar ovanliga fantasytermer, sammansättningar och egennamn. `l10n-lint` rapporterar 0 fel och 4 varningar: två källrader med understreck misstolkade som kortkommandon, den källförkortade `b.` samt en avsiktligt längre fraktionsbenämning; dessa granskades manuellt.
+- API:ts senaste helhetsstatistik visar 10 219 översatta av 11 579, 1 360 tomma och 0 markerade som granskade.
+
+Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
