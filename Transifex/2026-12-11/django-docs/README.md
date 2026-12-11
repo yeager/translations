@@ -8,7 +8,7 @@ Språk: `l:sv`
 
 Hämtade alla 12 aktuella svenska PO-filer från Transifex och arbetade lokalt med dem. Tre batcher med säkerhetsnotiser i resursen `releases` är nu granskade, översatta och inskickade via API:t. Batch 1 omfattar 18 strängar i Django 5.2.18, batch 2 omfattar 18 strängar i Django 5.2.19 och batch 3 omfattar 23 strängar i Django 5.2.20. Oberoende API-readback bekräftade exakt måltext för samtliga 59 strängar.
 
-Efter batch 2 visar API-statistiken 33 495/33 777 översatta strängar och 282 tomma. Kvarvarande tomma mål finns i `releases` (145), `reference` (77) och `internals` (60). Övriga resurser är helt översatta.
+Efter batch 3 visar API-statistiken 33 495/33 777 översatta strängar och 282 tomma. Kvarvarande tomma mål finns i `releases` (145), `reference` (77) och `internals` (60). Övriga resurser är helt översatta.
 
 Kontot har rollen `translator`. Transifex `reviewed`-flaggan är därför fortsatt avstängd för de 59 strängarna; den manuella radgranskningen och API-readbacken är dokumenterade lokalt.
 
