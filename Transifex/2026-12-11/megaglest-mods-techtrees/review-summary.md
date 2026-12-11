@@ -166,3 +166,11 @@ Underlag, API-kvitto, PO-fil, QA-utdata och batch-TMX finns sparade i denna kata
 - Läste tillbaka alla 77 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 77 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
 - Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem efter interpunktionsanpassning, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel.
 - API:ts helhetsstatistik visar 11 392 översatta av 11 579, 187 tomma och 0 markerade som granskade.
+
+## Granskning av befintliga översättningar, batch 001
+
+- Radgranskade de första 40 ännu ej lokalt granskade, redan översatta raderna i `assault_command` och `astro_marines`; 4 befintliga måltexter korrigerades och samtliga 40 lästes tillbaka från API:t.
+- Rättade `UnitTypeName_attack` till `Anfall`, kommandona `stop`/`attack` till `Stanna`/`Anfall` och förkortningen `W.A.S.P.` till `WASP`.
+- QA: `msgfmt --check` passerade, `l10n-lint` gav 0 fel och 0 varningar, inga platshållarmissar, inga svengelska träffar eller skrivregelfel. Hunspell-flaggarna `Titanraket`, `Vulcan` och `WASP` är egennamn/sammansättningar och lades inte till i ordlistan utan verifiering.
+- API-inventeringen bekräftar 11 579/11 579 översatta, 0 tomma och 0 med plattformsgranskningsflagga. Transifex returnerade HTTP 500 vid försök att sätta flaggan.
+- Arbetet pausades efter denna batch när projekturvalet begränsades till projekt med release senaste 24 månaderna. MegaGlest-version 3.13 är från 2017; inga fler MegaGlest-rader behandlas under den nya gränsen.
