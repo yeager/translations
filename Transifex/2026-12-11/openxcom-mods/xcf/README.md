@@ -1,22 +1,28 @@
-# OpenXcom Mods — XCF svensk radgranskning
+# OpenXcom Mods — X-Com Files, svensk radgranskning
 
-- Resurs: `o:openxcom:p:openxcom-mods:r:xcf` (Transifex visar resursnamnet X-Com Files).
-- Batch 0001: 40 strängar manuellt granskade rad för rad; åtta måltexter korrigerades.
-- Batch 0002: ytterligare 40 översatta strängar radgranskade; åtta befintliga måltexter korrigerades.
-- Batch 0003: 40 tidigare tomma strängar översattes och granskades rad för rad. Batch 0004: ytterligare 40 översatta strängar radgranskade; tio befintliga måltexter korrigerades. Totalt 160 rader granskade, 40 nya översättningar och 26 rättade befintliga måltexter.
-- Alla 40 måltexter lästes oberoende tillbaka från Transifex API och stämmer med granskningsfilen.
-- API:t nekade granskningsflaggorna med HTTP 403 (`permission_denied`); kontot saknar granskarbehörighet för denna resurs. Ändrade måltexter är sparade; serverflaggan står kvar som ogranskad.
-- Webbvyn bekräftade resursen och visade endast översättningskontrollen. Den gav ingen granskningskontroll för kontot.
-- Swedish TM innehöll exakta återanvändbara matchningar för befintliga termer. Dessa användes utan att duplicera identiska poster. TMX-uppdateringen sparades i `yeager/swedish-tm` (commit `7abd9f76`): nya unika käll-/målpar i `sv-transifex-reviewed.tmx` och hela resursens 40 rader i `sv-transifex-openxcom-mods-xcf.tmx`.
-- Terminologibanken bekräftade `Alien → Utomjording`. Spelkontexten följer tidigare OpenXcom TM för `Armor → pansar` och `Flashbang Grenade → Chockgranat`.
-- Hunspell flaggade 17 namn, science fiction-termer och sammansättningar. De granskades manuellt; ingen produkt- eller påhittad spelterm lades till i den allmänna ordlistan.
-- Batch 0002: `svlang` hittade inga anglicismer eller skrivregelfel. Hunspell-okända namn och böjningar granskades manuellt. `l10n-lint`: 0 fel och 0 varningar; `msgfmt --check`: 40 meddelanden, inga fel. Inga platshållarmissar.
-- QA och readback för batch 0002 finns i `batch-0002-readback.json`, `qa-batch-0002.json`, `l10n-lint-batch-0002.json` och `hunspell-disposition-batch-0002.json`.
-- Batch 0003: 40 nya måltexter lästes tillbaka från API:t. `svlang` hittade inga anglicismer eller skrivregelfel; `l10n-lint` gav 0 fel/varningar; `msgfmt --check` passerade; inga platshållare saknas. Hunspell-okända format- och projekttoken dispositionerades utan ordlisteändring.
-- Återanvändning och QA finns i `tm-reuse.json`, `terminology-check.json`, `hunspell-disposition.json`, `svlang-*.txt` och `final-audit.json`.
+Resurs-ID: `o:openxcom:p:openxcom-mods:r:xcf`.
 
-## Resource status at API snapshot
+## Genomförda batchar
 
-The API reported 8,758 untranslated strings and 1,254 translated but unreviewed strings. The current batch reviews 40 of the latter locally; Transifex cannot record the reviewer flags for this account. The remaining strings still need work.
+| Batch | Rader | Nya översättningar | Rättade måltexter |
+|---|---:|---:|---:|
+| 0001 | 40 | 0 | 8 |
+| 0002 | 40 | 0 | 8 |
+| 0003 | 40 | 40 | 0 |
+| 0004 | 40 | 0 | 10 |
+| 0005 | 40 | 40 | 0 |
+| **Totalt** | **200** | **80** | **26** |
 
-- Batch 0004: API:t läste tillbaka 40/40 måltexter. `svlang` rapporterade inga anglicismer eller skrivregelfel; `l10n-lint` gav 0 fel/varningar; `msgfmt --check` passerade; inga platshållarmissar. TMX-filerna uppdaterades med resursrader och unika allmänna termpar.
+Alla 200 rader har granskats manuellt mot källtext och spelkontext. API:t läste tillbaka samtliga sparade måltexter. Platshållarna stämmer i alla batchar. `svlang` hittade inga anglicismer eller skrivregelfel. `l10n-lint` gav 0 fel och 0 varningar, och `msgfmt --check` passerade för varje PO-fil. Hunspell-okända namn, speltermer och platshållare granskades och dokumenterades utan att obekräftade ord lades till i den allmänna ordlistan. Termbanken och tidigare OpenXcom-TM användes där de gav relevanta träffar.
+
+## Transifex granskningsstatus
+
+Transifex-API:t avvisar `reviewed=true` med HTTP 403 (`permission_denied`). Browsereditorn för samma resurs visar översättningskontroller men ingen granskningsåtgärd för kontot. Måltexterna är sparade och API-verifierade; Transifex räknar dem fortfarande som ogranskade. Kontot behöver granskarbehörighet för att sätta serverflaggorna.
+
+Senaste API-inventeringen efter batch 0005 omfattade 10 012 strängar: 8 673 tomma och 1 339 översatta utan granskningsflagga. De manuellt granskade raderna ingår i serverns senare grupp eftersom API:t inte accepterade flaggan. XCF-arbetet är alltså inte klart.
+
+## Underlag och TM
+
+PO-filer, radvisa granskningskommentarer, API-readback, Hunspell-dispositioner, `svlang`-resultat och QA finns per batch i den här katalogen.
+
+Alla fem batchar har lagts till i `sv-transifex-openxcom-mods-xcf.tmx` och nya unika käll-/målpar har lagts till i `sv-transifex-reviewed.tmx` i rotkatalogen på [`yeager/swedish-tm`](https://github.com/yeager/swedish-tm). Rapporter ligger i [`yeager/translations`](https://github.com/yeager/translations), inte i TM-repositoriet.
