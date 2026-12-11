@@ -275,3 +275,13 @@ Verified translations and all correction pairs were also saved to the root of `y
 - `msgfmt --check` passes; l10n-lint reports 0 errors and 0 warnings. Placeholder/markup checks pass; per-string svlang checks show no anglicisms, writing-rule issues, or naturalness issues. Hunspell flags one technical `Content-Length` compound.
 - Transifex reviewer-flag request returned HTTP 500; translations were saved and verified.
 - Manually covered unique records: 2,070/5,201; 3,131 remain.
+
+
+## Existing translations audit, batch 030
+
+- Manually reviewed 40 new unique desktop rows after deduplicating against the full OpenCloud TM and prior audit archive.
+- Corrected 16 translations, including upload permission errors, ETag handling, filters, and selective-sync instructions. All 40 rows were read back exactly through the Transifex API.
+- Updated `opencloud-all-5201.sv.po`, `live-rows.json.gz`, and the root TMX files in `yeager/swedish-tm`.
+- `msgfmt --check` passes; l10n-lint reports 0 errors and 0 warnings. Placeholder/markup checks pass; per-string svlang checks show no anglicisms, writing-rule issues, or naturalness issues. Hunspell flags technical identifiers only.
+- Transifex reviewer-flag request returned HTTP 500; translations were saved and verified.
+- Manually covered unique records: 2,110/5,201; 3,091 remain.
