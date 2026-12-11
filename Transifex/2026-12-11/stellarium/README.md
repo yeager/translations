@@ -177,3 +177,7 @@ QA: `msgfmt --check --check-format`, l10n-lint with terminology, Swedish anglici
 ## Planetary-features browser review, batch 15
 
 Because the Transifex API returned rate limits, the browser editor was used as the fallback. Ten entries were reconciled to exact translation IDs from the latest local API snapshot, inspected in the editor, and visibly marked reviewed. Five names were retained; four descriptions were corrected for clearer Swedish, including Bateg/Batek and the Isis and Lono descriptions. The batch readback is `planetary-features-browser-batch-015-api-readback.json`; the confirmed rows were added to all three Stellarium TMX files. The browser showed 22,310 unreviewed Planetary Features strings after this batch; this live count includes concurrent project activity and is not inferred from the API snapshot.
+
+## Planetary-features browser review, batch 16
+
+Continued in the browser while the API was rate-limited. Seventeen entries were checked in context and the editor showed each as reviewed. Twelve proper names were retained; five descriptions were corrected for clarity, including Seto, the Zapotec ceremony, the Canelos Quichua spirit, and the Pohnpei location. Their stable translation IDs were matched by exact source against the local resource snapshot and added to all three Stellarium TMX files. The browser's live unreviewed count reached 22,243 before a route reload disrupted the editor.
