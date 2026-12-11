@@ -4,17 +4,17 @@ Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellar
 
 ## Current Transifex status
 
-The latest full API readback on 2026-12-11 reports 48,390 translated strings: 17,554 reviewed and 30,836 unreviewed. Planetary Features has 506 of 23,227 strings reviewed and 22,721 remaining; the fresh snapshots and 13-resource statistics are in `planetary-features-live-after-batch-008-2026-12-11.json.gz`, `planetary-features-unreviewed-after-batch-008-2026-12-11.json.gz`, and `stats-live-current.json`. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
+The latest full API readback on 2026-12-11 reports 48,390 strings, all translated: 17,903 reviewed and 30,487 unreviewed. Planetary Features has 855 of 23,227 strings reviewed and 22,372 remaining. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
 
 | Resource | Translated | Reviewed | Remaining |
 | --- | ---: | ---: | ---: |
-| Planetary features | 23,227 | 506 | 22,721 |
+| Planetary features | 23,227 | 855 | 22,372 |
 | Sky cultures | 11,938 | 8,589 | 3,349 |
 | Sky | 2,148 | 0 | 2,148 |
 | Stellarium | 7,966 | 6,742 | 1,224 |
 | Sky-culture descriptions | 1,435 | 41 | 1,394 |
 
-`stats-live-current.json` contains the latest full 13-resource API statistics; the batch 1 and 2 files are earlier checkpoints. `live-rows.json.gz` and `live-rows-after.json.gz` are earlier full-project snapshots. The newest planetary-features full-row snapshot is `planetary-features-live-after-batch-008-2026-12-11.json.gz`; the remaining unreviewed rows are isolated in `planetary-features-unreviewed-after-batch-008-2026-12-11.json.gz`. The final website batch is recorded in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
+`stats-live-current.json` contains the latest full 13-resource API statistics; the batch 1 and 2 files are earlier checkpoints. `live-rows.json.gz` is the current full-project API snapshot; `live-rows-after.json.gz` is an earlier snapshot. The newest planetary-features full-row snapshot is `planetary-features-live-after-batch-008-2026-12-11.json.gz`; the remaining unreviewed rows are isolated in `planetary-features-unreviewed-after-batch-008-2026-12-11.json.gz`. The final website batch is recorded in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
 
 ## Completed website review
 
@@ -22,7 +22,7 @@ The GitHub website resource is 248/248 reviewed, confirmed by live API statistic
 
 The 29-row batch passed `l10n-lint --language sv --terminology`, `svlang svengelska`, `svlang skrivregler`, and `msgfmt --check --check-format`. `svlang check` reported only low-frequency technical identifiers and filenames. The curated Hunspell dictionary likewise flagged only technical identifiers and filenames, not Swedish words.
 
-The source string “If you have a 3D scenery of culture astronomical interest…” is grammatically incorrect and ambiguous. It has been reported upstream in [issue #89](https://github.com/Stellarium/stellarium.github.io/issues/89). The two inaccurate book titles in `data/nomenclature.fab` have also been reported in [Stellarium issue #5236](https://github.com/Stellarium/stellarium/issues/5236). A malformed English origin description (“the temperaments man”) has been reported in [Stellarium issue #5237](https://github.com/Stellarium/stellarium/issues/5237). The Alice book title and a potentially incorrect name for a Norse sea deity are flagged for verification in [Stellarium issue #5239](https://github.com/Stellarium/stellarium/issues/5239).
+Some upstream source strings contain grammar, spelling, or factual questions. These are recorded as local review notes only; this project is not opening issues or pull requests.
 
 ## Planetary-features review, batch 1
 
@@ -36,7 +36,7 @@ The reviewed translation `Pan` is a crater name. The older source-only Stellariu
 
 The next 50 unreviewed entries were reviewed against their source and context, then uploaded with the reviewed flag. 22 Swedish targets were corrected; all 50 translations and review flags were read back exactly from Transifex. The resource now has 146/23,227 reviewed strings. The full API snapshot and remaining-unreviewed snapshot were refreshed after upload. The Bagobo origin translation preserves the source parenthesis identifying the people and location.
 
-QA: `l10n-lint --language sv --terminology` reports no issues; `svlang svengelska` and `svlang skrivregler` report no issues; `msgfmt --check --check-format` succeeds. Hunspell flags proper names and low-frequency ethnonyms only. The source typo in the British air-spirits description is tracked in issue #5237. The IAU descriptor in `Tlanuwa Regio` is preserved with the official capitalization; see the [USGS Gazetteer rules](https://planetarynames.wr.usgs.gov/Page/Rules).
+QA: `l10n-lint --language sv --terminology` reports no issues; `svlang svengelska` and `svlang skrivregler` report no issues; `msgfmt --check --check-format` succeeds. Hunspell flags proper names and low-frequency ethnonyms only. The IAU descriptor in `Tlanuwa Regio` is preserved with the official capitalization; see the [USGS Gazetteer rules](https://planetarynames.wr.usgs.gov/Page/Rules).
 
 ## Planetary-features review, batch 3
 
@@ -47,7 +47,7 @@ The next 50 unreviewed entries were reviewed against their source and context, t
 
 The next 50 entries were reviewed against their source and context, then uploaded with the reviewed flag. The API readback confirmed all 50 translations and review flags exactly. Origin descriptions were improved where needed; unchanged crater names were also individually checked.
 
-QA: `l10n-lint`, `svlang svengelska`, `svlang skrivregler`, and `msgfmt --check --check-format` completed without issues. Hunspell flagged proper names and uncommon forms, which were checked manually. The source text for Höldr refers to “Rigdismal”; the likely intended poem title is *Rígsþula* / *Rígsmál*. This was reported in [issue #5240](https://github.com/Stellarium/stellarium/issues/5240).
+QA: `l10n-lint`, `svlang svengelska`, `svlang skrivregler`, and `msgfmt --check --check-format` completed without issues. Hunspell flagged proper names and uncommon forms, which were checked manually. The source text for Höldr refers to “Rigdismal”; the likely intended poem title is *Rígsþula* / *Rígsmál*.
 
 ## Concurrently reviewed planetary features
 
@@ -62,7 +62,7 @@ The next 50 unreviewed entries were checked against their source and context, th
 
 QA: `l10n-lint`, `svlang svengelska`, `svlang skrivregler` and `msgfmt --check --check-format` found no issues. The one source-equals-target lint notice is the official feature name “Vasco da Gama T”, which must remain unchanged. Hunspell flags feature names and proper names only.
 
-The source for Chimon-mana Tessera says “Hopi (SW USA) goddess of insane.” This is ungrammatical and was reported in [issue #5241](https://github.com/Stellarium/stellarium/issues/5241). The translation preserves the likely intended meaning pending upstream clarification.
+The source for Chimon-mana Tessera says “Hopi (SW USA) goddess of insane.” This is ungrammatical. The translation preserves the likely intended meaning pending upstream clarification.
 
 
 ## Planetary-features review, batch 6
@@ -138,3 +138,12 @@ Fifty rows marked reviewed by other contributors since the prior snapshot were c
 The row `Russian (Buriat) world mountain.` uses `Världsberg i burjatisk mytologi`, following TT-språket's `burjatisk`. The row `Eskimo; the sun.` uses the neutral `Inuitisk benämning på solen`. References are in `references-concurrent-after-batch-009.md`.
 
 QA on the 50-row PO passed `msgfmt --check --check-format`, l10n-lint (no issues), svlang anglicism scan, and svlang writing rules. The latest full API snapshot reports 48,390 strings across 13 resources: 17,629 reviewed and 30,761 unreviewed. Planetary Features has 581 reviewed and 22,646 remaining out of 23,227.
+
+
+## Current API refresh, 2026-12-11
+
+The full Transifex API readback contains 48,390 strings, all translated: 17,903 reviewed and 30,487 unreviewed. Planetary Features has 855 reviewed and 22,372 remaining of 23,227. Eight resources are fully reviewed; the other five still need line-by-line review.
+
+Six missing strings were completed in Planetary Features and Scenery3D descriptions; two more were completed in the website component. All eight were uploaded, marked reviewed after line review, and verified by independent API reads. Their PO files and exact readbacks are stored in this directory. The two website translations retain source HTML tags and linked titles.
+
+The current review set contains 287 translation IDs newly marked reviewed since the committed API baseline. All were synchronized and verified against live source and target values in the three Stellarium TMX files. QA for the eight newly completed strings: `msgfmt --check --check-format`, l10n-lint (no issues), svlang anglicism and writing-rule checks all passed. Hunspell flagged only proper names in the long Scenery3D text. No upstream reports or pull requests are being opened.
