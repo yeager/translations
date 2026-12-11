@@ -107,3 +107,11 @@ Hunspell-sv was updated with the established Swedish terms `astrometri`, `jukagi
 An additional 25 origin descriptions were reviewed after batch 7. Thirteen targets were improved; all 25 were submitted through the Transifex API and independently read back with exact text and `reviewed=true`. This batch is disjoint from batch 7; its translation IDs are preserved in `planetary-features-batch-008-api-readback.json`.
 
 QA: `msgfmt --check --check-format`, `l10n-lint`, Swedish anglicism and writing-rule checks, consistency checks, and focused Hunspell coverage passed. The three Stellarium TMX files were updated with all 25 exact API-readback entries. The reviewed glossary covers `geokemist`, `moirerna`, and `Minotauros` with NE references, plus `mångudom` with USGS/IAU source context.
+
+## Planetary-features review, concurrent batch after batch 8
+
+A separate group of 50 rows had been reviewed concurrently in Transifex after the batch-7 snapshot. All 50 were checked against their English descriptions; 49 were retained and one mistranslation was corrected: `Komi wood spirit` had become `komisk` (“comic”). It now reads `Skogsande i komiernas folktro`, using the Swedish ethnonym attested by NE. The API readback confirms the exact corrected target and `reviewed=true`. This batch is disjoint from batches 7 and 8.
+
+Checks passed: `msgfmt --check --check-format`, l10n-lint (0 errors, 0 warnings), svlang anglicism and writing-rule checks, consistency check against batch 8, and focused Hunspell coverage. The reviewed rows and correction readback are in the adjacent PO and JSON files. All three Stellarium TMX files in `yeager/swedish-tm` now include the 50 current reviewed rows.
+
+Latest live API snapshot: 48,390 strings across 13 resources, 17,554 reviewed and 30,836 unreviewed. Planetary Features has 506 reviewed and 22,721 unreviewed out of 23,227.

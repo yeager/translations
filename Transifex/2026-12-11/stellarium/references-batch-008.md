@@ -6,3 +6,8 @@
 - **moon deity → mångudom**: [USGS/IAU Gazetteer, Geyaguga Chasma](https://planetarynames.wr.usgs.gov/Feature/2152) records the source phrase “Cherokee moon deity.”
 
 All references support the specific Stellarium origin or biography context. Translation IDs and exact API readbacks are recorded in `planetary-features-batch-008-api-readback.json` and `reviewed/data/stellarium.jsonl`.
+
+## Concurrent reviewed batch after batch 8
+
+- **Komi → komierna; genitive komiernas**: [NE, “komer”](https://www.ne.se/uppslagsverk/skola/avancerad/komer) documents the Swedish ethnonym and its plural. This supports correcting the false-friend form “komisk” in the Swedish description.
+- The 50 planetary feature names and their short cultural descriptions were checked against Stellarium's current source strings and the [USGS/IAU Gazetteer of Planetary Nomenclature](https://planetarynames.wr.usgs.gov/), which supplies the descriptions used by the source data. Historical source wording such as “Eskimo” is rendered with contemporary neutral Swedish wording (“inuitisk”).
