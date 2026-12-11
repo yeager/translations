@@ -79,3 +79,15 @@ Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
 - API:ts senaste helhetsstatistik visar 10 219 översatta av 11 579, 1 360 tomma och 0 markerade som granskade.
 
 Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
+
+
+## VBros Pack 3-batch
+
+- Granskade 168 tomma källsträngar i `vbros_pack_3` rad för rad. Två identiska nyckel-/källtextpar fanns också tomma i resursen `munchy`; efter kontextkontroll fick även dessa samma översättning. Totalt fylldes 170 tomma poster i två resurser.
+- Kontrollerade samtliga 130 lokala TMX-filer före arbetet; inga exakta träffar på både nyckel och källtext fanns för denna batch.
+- Läste tillbaka alla 170 ändringar från Transifex API och verifierade exakta måltexter. Skapade en projektspecifik TMX med 170 unika ID:n och uppdaterade den globala TMX-filen i swedish-tm.
+- Termerna `rockad` och `spagat` kontrollerades mot termbanken respektive svensk språkbrukskälla. Mario- och MegaGlest-namn behölls som egennamn. Hunspell rapporterar 14 former, huvudsakligen namn och avsiktliga sammansättningar; inga lades till utan separat verifiering.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem, inga svengelska träffar och inga skrivregelfel. `svlang check` ger naturlighet 10/10 och flaggar ovanliga namn och spelsammansättningar.
+- Senaste helhetsläsningen av Transifex API visar 10 390 översatta av 11 579, 1 189 tomma och 0 markerade som granskade.
+
+Underlag, API-kvitto, PO-fil, QA-resultat och batch-TMX finns sparade i denna katalog.
