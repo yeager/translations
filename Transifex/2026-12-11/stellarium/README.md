@@ -4,11 +4,11 @@ Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellar
 
 ## Current Transifex status
 
-The combined API statistics for all 13 Swedish resources report 48,390 translated strings: 17,254 reviewed and 31,136 still unreviewed. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review. All 13 Swedish resource counts were refreshed from Transifex after batch 3:
+The latest full API snapshot in this copy reports 48,390 translated strings: 17,204 reviewed and 31,186 still unreviewed. A newer API snapshot on `main` recorded 17,254 reviewed and 31,136 unreviewed after batch 3; counts can shift as others review concurrently. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
 
 | Resource | Translated | Reviewed | Remaining |
 | --- | ---: | ---: | ---: |
-| Planetary features | 23,227 | 206 | 23,021 |
+| Planetary features | 23,227 | 156 | 23,071 |
 | Sky cultures | 11,938 | 8,589 | 3,349 |
 | Sky | 2,148 | 0 | 2,148 |
 | Stellarium | 7,966 | 6,742 | 1,224 |
@@ -26,7 +26,7 @@ The source string “If you have a 3D scenery of culture astronomical interest�
 
 ## Planetary-features review, batch 1
 
-The first 50 entries (25 feature names and their origin descriptions) were reviewed and uploaded. 23 translations were corrected; all 50 values and review flags were read back exactly from Transifex. The resource now has 96/23,227 reviewed strings. `planetary-features-live-2026-12-11.json.gz` was refreshed with the API readback so the remaining work can resume without repeating this batch.
+The first 50 entries (25 feature names and their origin descriptions) were reviewed and uploaded. 23 translations were corrected; all 50 values and review flags were read back exactly from Transifex. The resource now has 156/23,227 reviewed strings after a further 50 entries were reviewed in parallel and ten short entries were independently checked here. `planetary-features-live-2026-12-11.json.gz` was refreshed with the API readback so the remaining work can resume without repeating this batch.
 
 QA: `l10n-lint --language sv --terminology` reports zero errors and three known end-stop warnings for titles inside source quotes. The translations use Swedish punctuation and put the sentence-ending period after the closing Swedish quote. `svlang svengelska` and `svlang skrivregler` report no issues; curated `hunspell-sv` flags only proper names; `msgfmt --check --check-format` succeeds.
 
@@ -48,14 +48,16 @@ A fresh full API snapshot showed 10 more entries had been marked reviewed since 
 
 ## Focused review and TMX
 
-An earlier pass independently reviewed 28 strings. This continuation reviewed 14 more (nine strings in the second batch and five short entries corrected against source), for 42 independently reviewed rows in total. `stellarium-reviewed-20261211.sv.po` and `sv-transifex-stellarium-20261211.tmx` contain only these 42 rows, with exact source and current targets verified through API readback. The cumulative reviewed TMX in `yeager/swedish-tm` was updated with these 42 entries without replacing existing reviewed data.
+An earlier pass independently reviewed 28 strings. This continuation reviewed 14 more (nine strings in the second batch and five short entries corrected against source), then added ten fully reviewed planetary-features descriptions, for 52 independently reviewed rows in total. `stellarium-reviewed-20261211.sv.po` and `sv-transifex-stellarium-20261211.tmx` contain only these 52 rows, with exact source and current targets verified through API readback. The cumulative reviewed TMX in `yeager/swedish-tm` was updated with these 52 entries without replacing existing reviewed data. The focused PO now passes `msgfmt --check --check-format` and l10n-lint with zero errors and zero warnings. It includes the corrected Almagest paragraph (matching HTML markup and all 15 source line breaks) and refreshed targets for four earlier reviewed entries.
 
 Several other targeted Almagest and Al-Sufi corrections were uploaded but deliberately left unreviewed pending a full entry review. Proposals and exact API readbacks are stored here. Three earlier website batches covering 115 strings are recorded separately.
 
-A later continuation corrected the Siberian sky-culture description for the Pleiades and Orion: it now uses `Anknäste`, `Stora björnen`, `Älg`, `tröskarna` and `tröskare`. The source and target were checked and the exact target was read back from Transifex. The long description remains unreviewed because its other sections still need full review; this correction is not included in the reviewed TMX. `l10n-lint` reported 0 errors and 26 warnings on the fresh unreviewed catalogs.
+A later continuation corrected the Siberian sky-culture description for the Pleiades and Orion: it now uses `Anknäste`, `Stora björnen`, `Älg`, `tröskarna` and `tröskare`. The source and target were checked and the exact target was read back from Transifex. The long description remains unreviewed because its other sections still need full review; this correction is not included in the reviewed TMX.
+
+Ten short planetary-features entries were fully reviewed and corrected against source, including false-direction “derived from” wording and incomplete language labels. They were marked reviewed only after exact API readback. A further 129 quote-ending punctuation corrections were uploaded but kept unreviewed; those rows remain outside TMX until their full descriptions are checked.
 
 ## QA
 
-Before batch 2, the repository version of `yeager/l10n-lint` checked 31,246 strings across the 5 unreviewed catalogs: 0 errors and 26 warnings. Batches 2 and 3 cleared 100 additional strings; 10 concurrently reviewed strings were reconciled without re-upload. Targeted lint checks passed for batches 2 and 3; 31,136 strings remain unreviewed. Warnings are primarily end punctuation, punctuation, and spacing differences that still need human review. A system-installed older linter falsely flagged the Markdown italics in `_Ödlan_` as a Nordic keyboard accelerator; the repository version handles Markdown italics correctly. The remaining 31,136 strings have not all been line-reviewed.
+The latest full lint snapshot before the newer batch-3 API count checked 31,186 strings: 0 errors and 15 warnings (7 end-punctuation, 7 punctuation, and 1 spacing warning). Batch 3 and concurrent reviews reduced the remaining count by a further 50. On the 23,071 planetary-feature rows in this copy's snapshot, the current focused run reports 0 errors and informational punctuation notices for quote formatting; those rows remain unreviewed. A system-installed older linter falsely flagged the Markdown italics in `_Ödlan_` as a Nordic keyboard accelerator; the repository version handles Markdown italics correctly. The repository linter compares sentence-ending punctuation inside matching quote pairs and exempts the valid contextual pair `in the year` → `år`. Remaining entries still need line-by-line review.
 
-QA used `yeager/l10n-lint`, `yeager/hunspell-sv`, and `yeager/swedish-foss-terminology`. The linter was updated to ignore structural Markdown headings and HTML/table boundaries in duplicate-word checks. The terms `cubit`/`cubits` were added to the shared terminology exports as `aln`/`alnar`; the Hunspell dictionary accepts `aln`, `alnar`, `alnen`, `alnarna` and `alnars`.
+QA used `yeager/l10n-lint`, `yeager/hunspell-sv`, and `yeager/swedish-foss-terminology`. The linter was updated to ignore structural Markdown headings and HTML/table boundaries in duplicate-word checks and to normalize closing quotes when checking end punctuation. The shared termbank now maps `Threshers` to `tröskare`. The Hunspell dictionary accepts `anknäste`, `tröskare` and `tröskarna`, as well as `aln`, `alnar`, `alnen`, `alnarna` and `alnars`.
