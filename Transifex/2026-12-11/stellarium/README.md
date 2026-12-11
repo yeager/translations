@@ -1,11 +1,9 @@
-# Stellarium Swedish Transifex review
+# Stellarium Swedish localization review
 
-Date: 2026-12-11. Current official release checked: Stellarium 26.3 (released 2026-09-28).
+Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellarium-next` at `58a6295f85d4fbac3900ac4f77a63f0eb7c4ce30`. The live project contains 13 resources and 48,390 strings. Transifex statistics report all strings translated, 16,490 reviewed, and 31,900 not reviewed.
 
-This batch reviewed and completed 118 previously empty entries in the core Stellarium and Remote Control resources, plus planetary feature descriptions and sky culture labels. All 118 were submitted through the Transifex API, marked reviewed using the coordinator role, and fetched back with exact text and `reviewed: true`.
+This pass independently reviewed and marked 28 strings reviewed: 26 short catalog entries, the long Xingguan sky-culture description, and a bibliography entry. A separate set of 2,640 numeric-range typography changes was uploaded but deliberately left unreviewed; full proposal and API readback are included. Eleven affected identifiers (URLs/ISBNs) were restored from source and verified. Twelve additional targeted corrections and six number-format corrections were uploaded; review flags were preserved. All affected values were read back through the API.
 
-Project snapshot after this batch, checked against all 13 live resource-stat records: 47,922 of 48,390 strings translated, 468 still empty. 15,905 are reviewed; 32,017 translated entries remain unreviewed.
+`stellarium-reviewed-20261211.sv.po` and `sv-transifex-stellarium-20261211.tmx` contain only those 28 independently reviewed strings. Older TMX entries are excluded because they were not independently reviewed in this pass. `live-rows.json.gz` is the full API snapshot; `stats-live-final.json` is the live resource statistics. The `*-unreviewed.po` files and `l10n-lint-current.json` support follow-up review.
 
-QA: `msgfmt --check` passes for both batches; `l10n-lint` reports no errors or warnings; `svlang svengelska` finds no anglicisms; `svlang skrivregler --enable-interpunktion` finds no writing-rule issues. Placeholders and escaped line breaks were checked. Hunspell flags proper names, protocol/API names and specialist astronomical vocabulary, which were checked manually. Established Swedish terms were cross-checked against Stellarium's Swedish PO files: *stjärnbild*, *asterism*, and *månstation/månhus*.
-
-Artifacts: `live-rows.json` and `stats.json` are the initial snapshots of the five resources with blanks. `live-rows-after.json.gz` shows those same resource records with exact readbacks for this batch. `stats-live-after.json` contains the live stats for all 13 resources. The reviewed PO and TMX files contain the 118 additions.
+QA used the current `yeager/l10n-lint` code plus `yeager/hunspell-sv` and `yeager/swedish-foss-terminology`. The linter checked nine resource catalogs (31,900 entries): zero errors and 252 warnings remain. These warnings include duplicate-entry notices and still require human review; the whole unreviewed set has not been line-reviewed. The reviewed spelling `dörrregel` and its forms were added to Hunspell.
