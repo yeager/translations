@@ -1,9 +1,31 @@
 # Stellarium Swedish localization review
 
-Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellarium-next` at `58a6295f85d4fbac3900ac4f77a63f0eb7c4ce30`. The live project contains 13 resources and 48,390 strings. Transifex statistics report all strings translated, 16,490 reviewed, and 31,900 not reviewed.
+Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellarium-next` at `58a6295f85d4fbac3900ac4f77a63f0eb7c4ce30`.
 
-This pass independently reviewed and marked 28 strings reviewed: 26 short catalog entries, the long Xingguan sky-culture description, and a bibliography entry. A separate set of 2,640 numeric-range typography changes was uploaded but deliberately left unreviewed; full proposal and API readback are included. Eleven affected identifiers (URLs/ISBNs) were restored from source and verified. Twelve additional targeted corrections and six number-format corrections were uploaded; review flags were preserved. All affected values were read back through the API.
+## Current Transifex status
 
-`stellarium-reviewed-20261211.sv.po` and `sv-transifex-stellarium-20261211.tmx` contain only those 28 independently reviewed strings. Older TMX entries are excluded because they were not independently reviewed in this pass. `live-rows.json.gz` is the full API snapshot; `stats-live-final.json` is the live resource statistics. The `*-unreviewed.po` files and `l10n-lint-current.json` support follow-up review.
+A fresh API readback of all 13 Swedish resource statistics reports 48,390 translated strings: 17,089 reviewed and 31,301 still unreviewed. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review:
 
-QA used the current `yeager/l10n-lint` code plus `yeager/hunspell-sv` and `yeager/swedish-foss-terminology`. The linter checked nine resource catalogs (31,900 entries): zero errors and 252 warnings remain. These warnings include duplicate-entry notices and still require human review; the whole unreviewed set has not been line-reviewed. The reviewed spelling `dörrregel` and its forms were added to Hunspell.
+| Resource | Translated | Reviewed | Remaining |
+| --- | ---: | ---: | ---: |
+| Planetary features | 23,227 | 44 | 23,183 |
+| Sky cultures | 11,938 | 8,589 | 3,349 |
+| Sky | 2,148 | 0 | 2,148 |
+| Stellarium | 7,966 | 6,741 | 1,225 |
+| Sky-culture descriptions | 1,435 | 39 | 1,396 |
+
+`stats-live-after-final-website.json` contains the fresh API statistics. `live-rows.json.gz` and `live-rows-after.json.gz` are earlier full-row snapshots; the final website batch is recorded separately in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
+
+## Completed website review
+
+The GitHub website resource is now 248/248 reviewed, confirmed by live API statistics. This batch reviewed the final 29 rows, corrected 26 translations, and read every row back from Transifex (`reviewed-github-io-final.json`). The PO file preserves the translation IDs and records the line-review notes.
+
+The 29-row batch passed `l10n-lint --language sv --terminology`, `svlang svengelska`, `svlang skrivregler`, and `msgfmt --check --check-format`. `svlang check` reported only low-frequency technical identifiers and filenames. The curated `hunspell-sv` dictionary likewise flagged only technical identifiers and filenames, not Swedish words.
+
+The source string “If you have a 3D scenery of culture astronomical interest…” is grammatically incorrect and ambiguous. It has been reported upstream in [issue #90](https://github.com/Stellarium/stellarium.github.io/issues/90).
+
+## Earlier review work
+
+A separately recorded pass independently reviewed 28 strings: 26 short catalog entries, the long Xingguan sky-culture description, and a bibliography entry. A set of 2,640 numeric-range typography changes was uploaded but deliberately left unreviewed. Eleven affected identifiers (URLs/ISBNs) were restored from source and verified. Twelve additional targeted corrections and six number-format corrections were uploaded with their review flags preserved; affected values were read back through the API. Details and API readbacks are stored in the other files in this directory.
+
+QA for an earlier nine-catalog snapshot found zero errors and 252 warnings, including duplicate-entry notices. That result applies only to that snapshot; the current unreviewed set has not yet been line-reviewed.
