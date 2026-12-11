@@ -4,11 +4,11 @@ Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellar
 
 ## Current Transifex status
 
-The latest full API readback on 2026-12-11 contains 48,390 translated strings. Counting each string record gives 18,050 marked reviewed and 30,340 unreviewed. Planetary Features has 1,002 of 23,227 records marked reviewed and 22,225 unreviewed. Eight resources are fully reviewed; five still need line-by-line review. The aggregate statistics endpoint is currently ahead by four (18,054 reviewed overall; 1,006 in Planetary Features), so these figures use the row-level records.
+Full row-level API snapshot fetched 2026-12-11: 48,390 translated records; 18,113 marked reviewed and 30,277 unreviewed. All 13 resources are fully translated. The aggregate statistics endpoint differs by one reviewed record from the row-level readback; counts below use row records.
 
 | Resource | Translated | Reviewed | Remaining |
 | --- | ---: | ---: | ---: |
-| Planetary features | 23,227 | 1,002 | 22,225 |
+| Planetary features | 23,227 | 1,065 | 22,162 |
 | Sky cultures | 11,938 | 8,589 | 3,349 |
 | Sky | 2,148 | 0 | 2,148 |
 | Stellarium | 7,966 | 6,742 | 1,224 |
@@ -21,7 +21,8 @@ The latest full API readback on 2026-12-11 contains 48,390 translated strings. C
 | Remote control | 876 | 876 | 0 |
 | Scripts | 411 | 411 | 0 |
 | Web GUI | 56 | 56 | 0 |
-`stats-live-current.json` contains the latest full 13-resource API statistics; the batch 1 and 2 files are earlier checkpoints. `live-rows.json.gz` is the current full-project API snapshot; `live-rows-after.json.gz` is an earlier snapshot. The newest planetary-features full-row snapshot is `planetary-features-live-after-batch-008-2026-12-11.json.gz`; the remaining unreviewed rows are isolated in `planetary-features-unreviewed-after-batch-008-2026-12-11.json.gz`. The final website batch is recorded in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
+
+`live-rows.json.gz` contains the full API snapshot. `stats-live-current.json` contains the matching resource-level endpoint responses.
 
 ## Completed website review
 
@@ -196,3 +197,9 @@ Five more entries were reviewed in the browser: Mexican coal fields, Maryam Mirz
 Reviewed 25 origin descriptions. Improved 15 translations, including descriptions of the Germanic gods' smith, the Rosetta comet mission, Georg von Békésy's research, a Roman vestal, and Idem-Kuva's harvest-spirit description. `Ramayala` follows the spelling in the USGS/IAU source record. Exact targets and `reviewed=true` were independently read back through the Transifex API (`planetary-features-batch-019-api-readback.json`). A later complete API snapshot confirms all 25 remain exact and reviewed.
 
 QA: `msgfmt --check --check-format`, l10n-lint with terminology, Swedish anglicism and writing-rule checks, translation consistency and focused Hunspell review passed. Hunspell flags proper names and technical compounds; `skördeande` is attested by SAOB and cryopedology terminology was checked against a specialist glossary. All 25 entries were synchronized with the three local Stellarium TMX files. Those TMX files contain the 10 entries from browser batch 15, 17 from batch 16, four from batch 17, five from browser batch 18 and these 25; all 61 unique records were checked for exact source-target matches. References are in `references-batch-019.md`. No report, issue or pull request was opened.
+
+## Planetary-features review, batch 22
+
+Reviewed 24 origin descriptions from the current unreviewed list. All 24 were uploaded and independently read back with exact text and `reviewed=true`. The Syrian agriculture string is documented in the concurrent browser batch 20 and omitted here to avoid duplicate work. Source research corrected false-friend wording, Swedish demonyms, a Malekula origin sentence, and several awkward or incomplete phrases. The Ambat description received a final clarification from “islands from” giant shellfish to Swedish wording that preserves the source's material relationship.
+
+QA: `msgfmt --check --check-format`, l10n-lint with the terminology database, svlang anglicism and writing-rule checks, consistency review, and focused Hunspell review passed. All 24 pairs match the three local Stellarium TMX files. The batch PO, API candidate, response/readback JSON, QA results, and source references are stored alongside this README. No issue, pull request, or external report was opened.
