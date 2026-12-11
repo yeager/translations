@@ -114,3 +114,15 @@ Underlag, API-kvitto, PO-fil, QA-resultat och batch-TMX finns sparade i denna ka
 - Helhetsläsning av Transifex API efter uppdateringen visar 10 713 översatta av 11 579, 866 tomma och 0 markerade som granskade. Kontot saknar granskarroll i projektet, men samtliga översättningar i batchen är API-verifierade.
 
 Underlag, API-kvitto, PO-fil, QA-resultat och batch-TMX finns sparade i denna katalog.
+
+
+## East vs Mega-batch
+
+- Granskade samtliga 142 tomma källsträngar i `east_vs_mega` rad för rad. De 142 källparen matchade exakt ytterligare 152 tomma poster i sju resurser; totalt översattes 294 poster i åtta resurser.
+- Före arbetet genomsöktes det befintliga TMX-minnet; ingen av källfraserna hade en befintlig TM-träff.
+- Läste tillbaka alla 294 poster från Transifex API och verifierade källtext, nyckel och måltext. Batch-TMX har 294 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
+- Granskningen tog hänsyn till japanska och Great Ming-fraktionernas enheter och byggnader. Terminologin för arkebus, ashigaru-kyrass, eldslans, eldvagn, hillebardssoldat och fanbärare kontrollerades mot termbank och källprojektets data. Egennamn och pinyinformer behölls där lämpligt.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel. Hunspell flaggar främst egennamn, pinyin och sammansättningar; inga ord lades till utan separat verifiering.
+- API:ts helhetsstatistik visar 11 010 översatta av 11 579, 569 tomma och 0 markerade som granskade.
+
+Underlag, API-kvitto, PO-fil, QA-utdata och batch-TMX finns sparade i denna katalog.
