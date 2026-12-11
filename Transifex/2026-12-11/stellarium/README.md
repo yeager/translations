@@ -4,16 +4,15 @@ Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellar
 
 ## Current Transifex status
 
-The latest full API readback on 2026-12-11 reports 48,390 strings, all translated: 17,903 reviewed and 30,487 unreviewed. Planetary Features has 855 of 23,227 strings reviewed and 22,372 remaining. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
+The latest full API readback on 2026-12-11 reports 48,390 strings, all translated: 17,928 reviewed and 30,462 unreviewed. Planetary Features has 880 of 23,227 strings reviewed and 22,347 remaining. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
 
 | Resource | Translated | Reviewed | Remaining |
 | --- | ---: | ---: | ---: |
-| Planetary features | 23,227 | 855 | 22,372 |
+| Planetary features | 23,227 | 880 | 22,347 |
 | Sky cultures | 11,938 | 8,589 | 3,349 |
 | Sky | 2,148 | 0 | 2,148 |
 | Stellarium | 7,966 | 6,742 | 1,224 |
 | Sky-culture descriptions | 1,435 | 41 | 1,394 |
-
 `stats-live-current.json` contains the latest full 13-resource API statistics; the batch 1 and 2 files are earlier checkpoints. `live-rows.json.gz` is the current full-project API snapshot; `live-rows-after.json.gz` is an earlier snapshot. The newest planetary-features full-row snapshot is `planetary-features-live-after-batch-008-2026-12-11.json.gz`; the remaining unreviewed rows are isolated in `planetary-features-unreviewed-after-batch-008-2026-12-11.json.gz`. The final website batch is recorded in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
 
 ## Completed website review
@@ -142,8 +141,14 @@ QA on the 50-row PO passed `msgfmt --check --check-format`, l10n-lint (no issues
 
 ## Current API refresh, 2026-12-11
 
-The full Transifex API readback contains 48,390 strings, all translated: 17,903 reviewed and 30,487 unreviewed. Planetary Features has 855 reviewed and 22,372 remaining of 23,227. Eight resources are fully reviewed; the other five still need line-by-line review.
+The full Transifex API readback contains 48,390 strings, all translated: 17,928 reviewed and 30,462 unreviewed. Planetary Features has 880 reviewed and 22,347 remaining of 23,227. Eight resources are fully reviewed; the other five still need line-by-line review.
 
 Six missing strings were completed in Planetary Features and Scenery3D descriptions; two more were completed in the website component. All eight were uploaded, marked reviewed after line review, and verified by independent API reads. Their PO files and exact readbacks are stored in this directory. The two website translations retain source HTML tags and linked titles.
 
-The current review set contains 287 translation IDs newly marked reviewed since the committed API baseline. All were synchronized and verified against live source and target values in the three Stellarium TMX files. QA for the eight newly completed strings: `msgfmt --check --check-format`, l10n-lint (no issues), svlang anglicism and writing-rule checks all passed. Hunspell flagged only proper names in the long Scenery3D text. No upstream reports or pull requests are being opened.
+Batch 12 adds 25 newly reviewed translation IDs since the previous committed snapshot. These, as well as the earlier 287-ID reconciliation, were synchronized and verified against live source and target values in the three Stellarium TMX files. QA for the eight newly completed strings: `msgfmt --check --check-format`, l10n-lint (no issues), svlang anglicism and writing-rule checks all passed. Hunspell flagged only proper names in the long Scenery3D text. No upstream reports or pull requests are being opened.
+
+## Planetary-features review, batch 12
+
+Reviewed the next 25 unreviewed origin descriptions. Corrections include `Io` mistranslated as “I” (now the mythological name), the Swedish form `Kadmos`, the phrase “E. Slavic” expanded to `östslavisk`, and grammatical repairs for the Semang, Phoenician, Sre/Ma, and Valentine's Day entries. Coordinates now use Swedish `V` for west; the Māori adjective follows Swedish `maorisk` terminology. Exact targets and `reviewed=true` were independently read back from Transifex in `planetary-features-batch-012-api-readback.json`.
+
+QA: `msgfmt --check --check-format`, l10n-lint with terminology, svlang anglicism and writing-rule checks, and translation consistency all passed. svlang naturalness scored 10/10; its rare-word notices are names and technical terms. Hunspell's unknown words were manually checked and recorded with notes. Updated all three Stellarium TMX files from the exact API readback. References are in `references-batch-012.md`.
