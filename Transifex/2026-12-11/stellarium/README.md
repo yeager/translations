@@ -258,3 +258,14 @@ All 30 exact targets and `reviewed=true` were independently read back through th
 The review used Stellarium source context, Swedish TM, the FOSS termbank, `l10n-lint --terminology`, `svlang svengelska`, `svlang skrivregler`, `hunspell -d sv_SE`, and `msgfmt --check --check-format`. The termbank was updated with 14 terms (11 corrections and three additions). QA found no lint errors or warnings; l10n-lint reports one informational boundary-character difference because the translation parenthesizes “Blend”. Hunspell flagged only technical identifiers and terms, manually checked. References are in `core-review-batch-005/terminology-evidence.md`.
 
 This batch was limited to Stellarium core SIMBAD labels. It excluded Sky Cultures, Planetary Features, constellations, asterisms and zodiac entries. No Stellarium report, issue or pull request was opened. The full post-upload PO export, focused PO, before/after targets, API preflight/readback, QA results, TMX copy and current row-level stats are in `core-review-batch-005/`.
+
+
+## Stellarium core review, batch 6 (2026-12-12)
+
+Reviewed the remaining 43 unreviewed SIMBAD object-type labels. Corrected 17 Swedish targets, including **(Micro)Lensing Event** → **(Mikro)linsningshändelse**, **Extra-solar Planet** → **Extrasolär planet**, **Red Giant Branch star** → **Stjärna på den röda jättegrenen**, **beta Cep Variable** → **β Cep-variabel**, and several wavelength and galaxy-classification terms. The other 26 translations were retained after source and context review. All 43 targets and reviewed flags were independently verified through the API. QA passed: `msgfmt`, `l10n-lint`, Swedish anglicism and writing-rule checks; Hunspell findings were manually checked technical or astronomical terms.
+
+## Stellarium core review, batch 7 (2026-12-12)
+
+Reviewed all 37 previously unreviewed Nebula narration strings. Corrected six targets, including joining **emissionslinjestjärna**, repairing **en del av en galax**, and rendering spoken “H two” as the astronomical notation **H II**. The other 31 translations were checked and retained. API readback confirmed all 37 strings and reviewed flags. `msgfmt`, l10n-lint, svlang anglicism and writing-rule checks passed; Hunspell findings were manually checked terminology and technical forms.
+
+The full core resource now has 6974/7966 strings marked reviewed (992 remaining); the full project row-level snapshot has 19035/48390 reviewed. Batches 006 and 007, full PO exports, QA, and API readbacks are stored in `core-review-batch-006/` and `core-review-batch-007/`. All relevant TMX files were updated. Sky Cultures, Planetary Features, and constellation names remain outside this work. No Stellarium report, issue, or pull request was opened.
