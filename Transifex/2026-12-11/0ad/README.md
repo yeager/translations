@@ -1,7 +1,23 @@
-# 0 A.D. Transifex status verification — 2026-12-11
+# 0 A.D. – svensk l10n-status
 
-No new translation work was performed because the live Transifex API reports all 7,486/7,486 strings translated and reviewed, with zero blanks or unreviewed rows. The account inventory confirms the Swedish account role is reviewer.
+Datum: 2026-12-11
+Transifex-projekt: `o:wildfire-games:p:0ad`
 
-The current API snapshot was compared with the 0 A.D. records in the reviewed TM. All 98 TM entries match the current source and target by translation ID. No translations, reviewer flags, or TM entries were changed.
+## Resultat
 
-The live-rows.json, resources.json, stats.json, and status-verification.json files preserve the evidence. Recheck if the source changes or a new unreviewed resource appears.
+Den tidigare statuskontrollen från samma dag var inaktuell. En ny API-kontroll hittade 48 tomma strängar i `public-templates-other`. Samtliga 48 beskrevs, kvalitetssäkrades, skickades till Transifex, lästes tillbaka och markerades granskade via granskarrollen.
+
+Efter uppdateringen visar hela projektet 7 486 av 7 486 strängar översatta och granskade, 0 tomma.
+
+## QA
+
+- `msgfmt --check`: godkänd.
+- `l10n-lint --terminology`: inga problem.
+- `svlang svengelska`: inga träffar.
+- `svlang skrivregler`: inga skrivregelfel.
+- Bevarade den källtextinterna radbrytningen i den enda sträng som innehöll en sådan.
+- Granskade forntida grekiska, egyptiska, kushitiska och romerska referenser; TMX-sökningen gav inga exakta källträffar för dessa poster.
+
+## Filer
+
+`public-templates-other.json`, `public-templates-proposal.json`, `public-templates-review.sv.po`, `public-templates-readback.json`, `stats-after.json`, QA-utdata, uppladdningsskript och `public-templates-reviewed-20261211.tmx` bevarar underlaget.
