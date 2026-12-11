@@ -4,15 +4,23 @@ Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellar
 
 ## Current Transifex status
 
-The latest full API readback on 2026-12-11 reports 48,390 strings, all translated: 17,953 reviewed and 30,437 unreviewed. Planetary Features has 905 of 23,227 strings reviewed and 22,322 remaining. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
+The latest full API readback on 2026-12-11 contains 48,390 translated strings. Counting each string record gives 17,980 marked reviewed and 30,410 unreviewed. Planetary Features has 932 of 23,227 records marked reviewed and 22,295 unreviewed. Eight resources are fully reviewed; five still need line-by-line review. The separate aggregate statistics endpoint differs by one (17,981 total reviewed; 933 for Planetary Features), so the row-level translation records are used for these counts.
 
 | Resource | Translated | Reviewed | Remaining |
 | --- | ---: | ---: | ---: |
-| Planetary features | 23,227 | 905 | 22,322 |
+| Planetary features | 23,227 | 932 | 22,295 |
 | Sky cultures | 11,938 | 8,589 | 3,349 |
 | Sky | 2,148 | 0 | 2,148 |
 | Stellarium | 7,966 | 6,742 | 1,224 |
 | Sky-culture descriptions | 1,435 | 41 | 1,394 |
+| Desktop | 8 | 8 | 0 |
+| Metainfo | 11 | 11 | 0 |
+| Landscape descriptions | 31 | 31 | 0 |
+| Website | 248 | 248 | 0 |
+| Scenery3D descriptions | 35 | 35 | 0 |
+| Remote control | 876 | 876 | 0 |
+| Scripts | 411 | 411 | 0 |
+| Web GUI | 56 | 56 | 0 |
 `stats-live-current.json` contains the latest full 13-resource API statistics; the batch 1 and 2 files are earlier checkpoints. `live-rows.json.gz` is the current full-project API snapshot; `live-rows-after.json.gz` is an earlier snapshot. The newest planetary-features full-row snapshot is `planetary-features-live-after-batch-008-2026-12-11.json.gz`; the remaining unreviewed rows are isolated in `planetary-features-unreviewed-after-batch-008-2026-12-11.json.gz`. The final website batch is recorded in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
 
 ## Completed website review
@@ -158,3 +166,10 @@ QA: `msgfmt --check --check-format`, l10n-lint with terminology, svlang anglicis
 Reviewed the next 25 origin descriptions. Corrected stale glossary suggestions for the Arthurian and Welsh descriptions, fixed the untranslated demonym in the Assyro-Babylonian entry, replaced `Māoris` with the Swedish adjective `maorisk`, and used the Swedish forms `Azovska sjön` and `tjuvasjisk`. Every target and `reviewed=true` were independently verified through the API in `planetary-features-batch-013-api-readback.json`.
 
 QA: `msgfmt --check --check-format`, l10n-lint with terminology, svlang anglicism and writing-rule checks, translation consistency, and focused Hunspell review were completed. Naturalness scored 10/10; the flagged rare words are proper names, transliterations and place-name forms. References are in `references-batch-013.md`.
+
+
+## Planetary-features review, batch 14
+
+Reviewed 25 consecutive origin, crater, satellite-feature, patera, and vallis entries. Nine Swedish targets were corrected, including mistranslated or awkward descriptions involving Tegid, Azizah, Zulu mythology, Friedrich August Ukert, Koryak and Nenets terms, and the Greek shore in the Europa myth. Other targets in the batch were retained after source review. Exact targets and `reviewed=true` were independently read back through the Transifex API (`planetary-features-batch-014-api-readback.json`).
+
+QA: `msgfmt --check --check-format`, l10n-lint with terminology, Swedish anglicism and writing-rule checks, and translation consistency passed. Hunspell flagged only names, transliterations, and compounds absent from its dictionary. All 25 exact pairs were verified in the three local Stellarium TMX files. Swedish name forms were checked against SAOB and NE; references are in `references-batch-014.md`.
