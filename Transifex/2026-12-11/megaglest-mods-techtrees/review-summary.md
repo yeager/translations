@@ -47,3 +47,14 @@ Aktuell helhetsstatus efter båda batcherna: 9 509 översatta av 11 579, med 2 0
 - [VBros-paketen](https://glest.fandom.com/wiki/VBros_packs) bekräftar att Pack 4 innehåller USA-, Moon-, Martian- och PC-fraktionerna, vilket stödjer terminologivalen i respektive resurs.
 
 Senaste helhetsläsningen av API:t visar 9 733 översatta av 11 579, 1 846 tomma och 0 markerade som granskade. Tre ytterligare strängar blev översatta mellan batchens förhandskontroll och helhetsläsningen. De tomma raderna återstår att granska.
+
+## VBros Pack 1-batch
+
+- Granskade samtliga 176 tomma strängar i `vbros_pack_1`, rad för rad. De 176 källfraserna motsvarade 181 tomma poster i fyra resursfiler med identisk nyckel och källtext; alla 181 översattes.
+- Läste tillbaka alla 181 poster från Transifex API och verifierade att varje måltext stämmer exakt. Sju bulk-anrop användes. Ingen post var redan ifylld eller markerad som granskad vid förkontrollen.
+- Jämförde källfraserna mot TMX-minnet. Matchande fraser från andra projekt bedömdes i sina respektive sammanhang och användes inte slentrianmässigt.
+- Skapade `sv-transifex-meglest-techtrees-vbros-pack-1-20261211.tmx` med 181 unika Transifex-ID:n och lade in segmenten i den globala TMX-filen.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint` utan problem, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel. `svlang check` ger naturlighet 10/10 och flaggar ovanliga namn och sammansättningar; Hunspell rapporterar sammansättningar/egennamn som inte lades till i ordlistan utan separat verifiering.
+- API:ts senaste helhetsstatistik visar 9 917 översatta av 11 579, 1 662 tomma och 0 markerade som granskade. Kontot saknar granskarroll, så dessa strängar kan inte markeras granskade via API:t.
+
+Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
