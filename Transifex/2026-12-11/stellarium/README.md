@@ -4,11 +4,11 @@ Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellar
 
 ## Current Transifex status
 
-The latest full API readback on 2026-12-11 contains 48,390 translated strings. Counting each string record gives 17,980 marked reviewed and 30,410 unreviewed. Planetary Features has 932 of 23,227 records marked reviewed and 22,295 unreviewed. Eight resources are fully reviewed; five still need line-by-line review. The separate aggregate statistics endpoint differs by one (17,981 total reviewed; 933 for Planetary Features), so the row-level translation records are used for these counts.
+The latest full API readback on 2026-12-11 contains 48,390 translated strings. Counting each string record gives 18,050 marked reviewed and 30,340 unreviewed. Planetary Features has 1,002 of 23,227 records marked reviewed and 22,225 unreviewed. Eight resources are fully reviewed; five still need line-by-line review. The aggregate statistics endpoint is currently ahead by four (18,054 reviewed overall; 1,006 in Planetary Features), so these figures use the row-level records.
 
 | Resource | Translated | Reviewed | Remaining |
 | --- | ---: | ---: | ---: |
-| Planetary features | 23,227 | 932 | 22,295 |
+| Planetary features | 23,227 | 1,002 | 22,225 |
 | Sky cultures | 11,938 | 8,589 | 3,349 |
 | Sky | 2,148 | 0 | 2,148 |
 | Stellarium | 7,966 | 6,742 | 1,224 |
@@ -149,7 +149,7 @@ QA on the 50-row PO passed `msgfmt --check --check-format`, l10n-lint (no issues
 
 ## Current API refresh, 2026-12-11
 
-The full Transifex API readback contains 48,390 strings, all translated: 17,953 reviewed and 30,437 unreviewed. Planetary Features has 905 reviewed and 22,322 remaining of 23,227. Eight resources are fully reviewed; the other five still need line-by-line review.
+The latest full Transifex API readback contains 48,390 translated strings: 18,050 records marked reviewed and 30,340 unreviewed. Planetary Features has 1,002 of 23,227 records marked reviewed and 22,225 remaining. The aggregate statistics endpoint reports four more reviewed records than the translation-level readback.
 
 Six missing strings were completed in Planetary Features and Scenery3D descriptions; two more were completed in the website component. All eight were uploaded, marked reviewed after line review, and verified by independent API reads. Their PO files and exact readbacks are stored in this directory. The two website translations retain source HTML tags and linked titles.
 
@@ -176,8 +176,23 @@ QA: `msgfmt --check --check-format`, l10n-lint with terminology, Swedish anglici
 
 ## Planetary-features browser review, batch 15
 
-Because the Transifex API returned rate limits, the browser editor was used as the fallback. Ten entries were reconciled to exact translation IDs from the latest local API snapshot, inspected in the editor, and visibly marked reviewed. Five names were retained; four descriptions were corrected for clearer Swedish, including Bateg/Batek and the Isis and Lono descriptions. The batch readback is `planetary-features-browser-batch-015-api-readback.json`; the confirmed rows were added to all three Stellarium TMX files. The browser showed 22,310 unreviewed Planetary Features strings after this batch; this live count includes concurrent project activity and is not inferred from the API snapshot.
+Because the Transifex API returned rate limits, the browser editor was used as the fallback. Ten entries were reconciled to exact translation IDs from the latest local API snapshot, inspected in the editor, and visibly marked reviewed. Five names were retained; four descriptions were corrected for clearer Swedish, including Bateg/Batek and the Isis and Lono descriptions. The batch readback is `planetary-features-browser-batch-015-api-readback.json`; the confirmed rows were added to all three Stellarium TMX files. A later API check found that one row retained its correct text but was not actually marked reviewed; its review flag was set and independently verified. An API-verified PO copy is `planetary-features-browser-batch-015.sv.po`. The browser showed 22,310 unreviewed Planetary Features strings after this batch; this live count includes concurrent project activity.
 
 ## Planetary-features browser review, batch 16
 
-Continued in the browser while the API was rate-limited. Seventeen entries were checked in context and the editor showed each as reviewed. Twelve proper names were retained; five descriptions were corrected for clarity, including Seto, the Zapotec ceremony, the Canelos Quichua spirit, and the Pohnpei location. Their stable translation IDs were matched by exact source against the local resource snapshot and added to all three Stellarium TMX files. The browser's live unreviewed count reached 22,243 before a route reload disrupted the editor.
+Continued in the browser while the API was rate-limited. Seventeen entries were checked in context and the editor showed each as reviewed. Twelve proper names were retained; five descriptions were corrected for clarity, including Seto, the Zapotec ceremony, the Canelos Quichua spirit, and the Pohnpei location. Their stable translation IDs were matched by exact source against the local resource snapshot and added to all three Stellarium TMX files. The browser's live unreviewed count reached 22,243 before a route reload disrupted the editor. A fresh API snapshot later confirmed all 17 exact targets with `reviewed=true`; the readback and PO copy are `planetary-features-browser-batch-016-confirmed.json` and `planetary-features-browser-batch-016.sv.po`.
+
+
+## Planetary-features browser review, batch 17
+
+Four additional descriptions were reviewed in the browser and verified directly through the current API. The targets cover the Polish field god, an Assyro-Babylonian field and war god, a Latvian field spirit, and the Yap Islands harvest guardian. Exact current targets and `reviewed=true` are recorded in `planetary-features-browser-batch-017-api-readback.json`; the PO copy is `planetary-features-browser-batch-017.sv.po`. All four were also added to the three local Stellarium TMX files.
+
+## Planetary-features browser review, batch 18
+
+Five more entries were reviewed in the browser: Mexican coal fields, Maryam Mirzakhani, a Laotian mythical ruler, a Russian rye-field goddess, and an East Slavic cornfield deity. Current API targets and `reviewed=true` were verified in `planetary-features-browser-batch-018-api-readback.json`; the PO copy is `planetary-features-browser-batch-018.sv.po`. All five were added to the three local Stellarium TMX files.
+
+## Planetary-features API review, batch 19
+
+Reviewed 25 origin descriptions. Improved 15 translations, including descriptions of the Germanic gods' smith, the Rosetta comet mission, Georg von Békésy's research, a Roman vestal, and Idem-Kuva's harvest-spirit description. `Ramayala` follows the spelling in the USGS/IAU source record. Exact targets and `reviewed=true` were independently read back through the Transifex API (`planetary-features-batch-019-api-readback.json`). A later complete API snapshot confirms all 25 remain exact and reviewed.
+
+QA: `msgfmt --check --check-format`, l10n-lint with terminology, Swedish anglicism and writing-rule checks, translation consistency and focused Hunspell review passed. Hunspell flags proper names and technical compounds; `skördeande` is attested by SAOB and cryopedology terminology was checked against a specialist glossary. All 25 entries were synchronized with the three local Stellarium TMX files. Those TMX files contain the 10 entries from browser batch 15, 17 from batch 16, four from batch 17, five from browser batch 18 and these 25; all 61 unique records were checked for exact source-target matches. References are in `references-batch-019.md`. No report, issue or pull request was opened.
