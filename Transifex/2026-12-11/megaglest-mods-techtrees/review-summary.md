@@ -137,3 +137,14 @@ Underlag, API-kvitto, PO-fil, QA-utdata och batch-TMX finns sparade i denna kata
 - API:ts helhetsstatistik visar 11 134 översatta av 11 579, 445 tomma och 0 markerade som granskade.
 
 Underlag, API-kvitto, PO-fil, QA-utdata och batch-TMX finns sparade i denna katalog.
+
+
+## Prax Next-batch
+
+- Granskade samtliga 94 kvarvarande tomma källsträngar i `prax_next` rad för rad. Tre identiska nyckel-/källtextpar fanns också tomma i `prax`; totalt översattes 97 poster i två resurser. Två strängar fylldes av en annan översättare mellan första hämtningen och API-skrivningen och lämnades orörda.
+- TMX-minnet innehöll generiska träffar för `fire cannon` och `watchtower`; dessa bedömdes om i Prax-modens enhetskontext och översattes som `Eldkanon` respektive `Vakttorn`.
+- Läste tillbaka alla 97 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 97 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel. Hunspell flaggar fem egennamn/sammansättningar; inga lades till utan separat verifiering.
+- API:ts helhetsstatistik visar 11 231 översatta av 11 579, 348 tomma och 0 markerade som granskade.
+
+Underlag, API-kvitto, PO-fil, QA-utdata och batch-TMX finns sparade i denna katalog.
