@@ -4,11 +4,11 @@ Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellar
 
 ## Current Transifex status
 
-The latest full API readback on 2026-12-11 reports 48,390 translated strings: 17,329 reviewed and 31,061 unreviewed. Planetary Features has 281 of 23,227 strings reviewed and 22,946 remaining; the fresh snapshots and 13-resource statistics are in `planetary-features-live-after-batch-004-2026-12-11.json.gz`, `planetary-features-unreviewed-after-batch-004-2026-12-11.json.gz`, and `stats-live-current.json`. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
+The latest full API readback on 2026-12-11 reports 48,390 translated strings: 17,379 reviewed and 31,011 unreviewed. Planetary Features has 331 of 23,227 strings reviewed and 22,896 remaining; the fresh snapshots and 13-resource statistics are in `planetary-features-live-after-batch-005-2026-12-11.json.gz`, `planetary-features-unreviewed-after-batch-005-2026-12-11.json.gz`, and `stats-live-current.json`. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
 
 | Resource | Translated | Reviewed | Remaining |
 | --- | ---: | ---: | ---: |
-| Planetary features | 23,227 | 281 | 22,946 |
+| Planetary features | 23,227 | 331 | 22,896 |
 | Sky cultures | 11,938 | 8,589 | 3,349 |
 | Sky | 2,148 | 0 | 2,148 |
 | Stellarium | 7,966 | 6,742 | 1,224 |
@@ -53,7 +53,16 @@ QA: `l10n-lint`, `svlang svengelska`, `svlang skrivregler`, and `msgfmt --check 
 
 A live API comparison found 25 additional rows marked reviewed while this work was in progress. All 25 were checked against the source, context, and current translation. Three translations were improved (the Swedish ethnonym `jukagirer`, the Kennewick discovery description and the description of an astrogeologist); all 25 exact current targets and reviewed flags were read back. The Kennewick date is expressed as 9,300 years before present. The same 25 entries and review results are recorded in `planetary-features-concurrent-25.sv.po` and `planetary-features-concurrent-25-api-readback.json`.
 
-The live 13-resource snapshot reports 17,329 reviewed strings and 31,061 unreviewed project strings. All 13 resources are fully translated. Eight are fully reviewed; five still need review. The Planetary Features resource now has 281/23,227 reviewed, with 22,946 remaining.
+The live 13-resource snapshot reports 17,379 reviewed strings and 31,011 unreviewed project strings. All 13 resources are fully translated. Eight are fully reviewed; five still need review. The Planetary Features resource now has 331/23,227 reviewed, with 22,896 remaining.
+
+
+## Planetary-features review, batch 5
+
+The next 50 unreviewed entries were checked against their source and context, then marked reviewed. One translation was improved: “Norse battle maidens” is rendered as “Fornnordiska valkyrior”. Exact values and reviewed flags were confirmed by API readback. The existing generic TM entry for that phrase was corrected.
+
+QA: `l10n-lint`, `svlang svengelska`, `svlang skrivregler` and `msgfmt --check --check-format` found no issues. The one source-equals-target lint notice is the official feature name “Vasco da Gama T”, which must remain unchanged. Hunspell flags feature names and proper names only.
+
+The source for Chimon-mana Tessera says “Hopi (SW USA) goddess of insane.” This is ungrammatical and was reported in [issue #5241](https://github.com/Stellarium/stellarium/issues/5241). The translation preserves the likely intended meaning pending upstream clarification.
 
 ## Concurrent reviews reconciled
 
