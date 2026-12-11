@@ -1,0 +1,232 @@
+[
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e88cd8076841e689d7a6f165372e979f:l:sv",
+    "type": "resource_translations",
+    "source": "*December 2, 2026*",
+    "target": "*2 december 2026*",
+    "target_forms": {
+      "other": "*2 december 2026*"
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:34017ed74eec90eecc9d2de80168e94c:l:sv",
+    "type": "resource_translations",
+    "source": "Django 5.2.20 fixes two security issues with severity \"high\", one security issue with severity \"moderate\", four security issues with severity \"low\", and one bug in 5.2.19.",
+    "target": "Django 5.2.20 åtgärdar två säkerhetsproblem med allvarlighetsgraden ”hög”, ett med allvarlighetsgraden ”måttlig” och fyra med allvarlighetsgraden ”låg”. Dessutom åtgärdas ett fel i 5.2.19.",
+    "target_forms": {
+      "other": "Django 5.2.20 åtgärdar två säkerhetsproblem med allvarlighetsgraden ”hög”, ett med allvarlighetsgraden ”måttlig” och fyra med allvarlighetsgraden ”låg”. Dessutom åtgärdas ett fel i 5.2.19."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:75f7ef81eb5634e21fd58257383ec4a1:l:sv",
+    "type": "resource_translations",
+    "source": "CVE-2026-124827: Server-side file-write via ``RasterField`` assignment",
+    "target": "CVE-2026-124827: Skrivning av filer på serversidan vid tilldelning till ``RasterField``",
+    "target_forms": {
+      "other": "CVE-2026-124827: Skrivning av filer på serversidan vid tilldelning till ``RasterField``"
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b378458ec81ffec083c71ac720fcd13b:l:sv",
+    "type": "resource_translations",
+    "source": "Assigning a raster :ref:`data definition <gdal-raster-ds-input>` to :class:`~django.contrib.gis.db.models.RasterField` with a user-controlled ``name`` parameter and a non-default ``driver`` could cause GDAL to write a file to an attacker-controlled location. Depending on the raster driver, this could enable remote code execution. Because ``RasterField`` falls back to the :class:`~django.forms.CharField` form field, the flaw was reachable by default on models with ``RasterField`` registered in the admin or using :class:`~django.forms.ModelForm`\\s or writable model serializers.",
+    "target": "När en raster-:ref:`datadefinition <gdal-raster-ds-input>` tilldelades :class:`~django.contrib.gis.db.models.RasterField` med en användarstyrd ``name``-parameter och en icke-standardiserad ``driver`` kunde GDAL skriva en fil till en plats som angriparen kontrollerade. Beroende på rasterdrivrutinen kunde detta möjliggöra fjärrkodskörning. Eftersom ``RasterField`` använder formulärfältet :class:`~django.forms.CharField` som reserv kunde sårbarheten utnyttjas som standard i modeller där ``RasterField`` registrerats i admin eller användes i :class:`~django.forms.ModelForm`\\s eller skrivbara modellserialiserare.",
+    "target_forms": {
+      "other": "När en raster-:ref:`datadefinition <gdal-raster-ds-input>` tilldelades :class:`~django.contrib.gis.db.models.RasterField` med en användarstyrd ``name``-parameter och en icke-standardiserad ``driver`` kunde GDAL skriva en fil till en plats som angriparen kontrollerade. Beroende på rasterdrivrutinen kunde detta möjliggöra fjärrkodskörning. Eftersom ``RasterField`` använder formulärfältet :class:`~django.forms.CharField` som reserv kunde sårbarheten utnyttjas som standard i modeller där ``RasterField`` registrerats i admin eller användes i :class:`~django.forms.ModelForm`\\s eller skrivbara modellserialiserare."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:db16baaaca9655aa923901ae6aaafcbb:l:sv",
+    "type": "resource_translations",
+    "source": "``RasterField`` now defaults :attr:`~django.db.models.Field.editable` to ``False``, excluding it from a :class:`~django.forms.ModelForm` unless explicitly included. ``RasterField`` also now raises ``GDALException`` when assigning a ``dict`` or JSON string specifying a non-default driver. To use other drivers, wrap the definition in :class:`~django.contrib.gis.gdal.GDALRaster` to signify the value is trusted. This exception only limits server-side file writes. Server-side request forgery is still possible if untrusted input is assigned to ``RasterField``. See :ref:`raster security considerations <raster-security>` and implement validation before accepting untrusted input.",
+    "target": "``RasterField`` har nu :attr:`~django.db.models.Field.editable` satt till ``False`` som standard och utesluts därför från :class:`~django.forms.ModelForm` om det inte läggs till uttryckligen. ``RasterField`` utlöser nu också ``GDALException`` när en ``dict`` eller JSON-sträng som anger en icke-standardiserad drivrutin tilldelas. Om andra drivrutiner ska användas omsluter du definitionen med :class:`~django.contrib.gis.gdal.GDALRaster` för att ange att värdet är betrott. Detta undantag begränsar bara filskrivning på serversidan. Förfalskning av begäranden från serversidan är fortfarande möjlig om otillförlitlig indata tilldelas ``RasterField``. Läs :ref:`säkerhetsaspekter för raster <raster-security>` och validera indata innan du tar emot otillförlitliga värden.",
+    "target_forms": {
+      "other": "``RasterField`` har nu :attr:`~django.db.models.Field.editable` satt till ``False`` som standard och utesluts därför från :class:`~django.forms.ModelForm` om det inte läggs till uttryckligen. ``RasterField`` utlöser nu också ``GDALException`` när en ``dict`` eller JSON-sträng som anger en icke-standardiserad drivrutin tilldelas. Om andra drivrutiner ska användas omsluter du definitionen med :class:`~django.contrib.gis.gdal.GDALRaster` för att ange att värdet är betrott. Detta undantag begränsar bara filskrivning på serversidan. Förfalskning av begäranden från serversidan är fortfarande möjlig om otillförlitlig indata tilldelas ``RasterField``. Läs :ref:`säkerhetsaspekter för raster <raster-security>` och validera indata innan du tar emot otillförlitliga värden."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ab894eeae47c1d1d280f8d33f5a50a61:l:sv",
+    "type": "resource_translations",
+    "source": "Geometry fields were not affected. :class:`~django.contrib.gis.db.models.RasterField` is only implemented on PostGIS.",
+    "target": "Geometrifält påverkades inte. :class:`~django.contrib.gis.db.models.RasterField` är bara implementerat i PostGIS.",
+    "target_forms": {
+      "other": "Geometrifält påverkades inte. :class:`~django.contrib.gis.db.models.RasterField` är bara implementerat i PostGIS."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e7be8be7ea601a9fd79a6649279dc0b0:l:sv",
+    "type": "resource_translations",
+    "source": "CVE-2026-132092: Potential SQL injection in ``range`` and ``in`` lookups",
+    "target": "CVE-2026-132092: Möjlig SQL-injektion i uppslagen ``range`` och ``in``",
+    "target_forms": {
+      "other": "CVE-2026-132092: Möjlig SQL-injektion i uppslagen ``range`` och ``in``"
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:95888818518c24ccebb84912eef16a47:l:sv",
+    "type": "resource_translations",
+    "source": "The :lookup:`range` and :lookup:`in` lookups were subject to SQL injection in queries involving aliases or key transforms containing percent signs. The ``__range`` flaw required incorrectly using more than two right-hand side values. The ``__in`` flaw required a :attr:`bilateral transform <django.db.models.Transform.bilateral>`.",
+    "target": "Uppslagen :lookup:`range` och :lookup:`in` var sårbara för SQL-injektion i frågor med alias eller nyckeltransformeringar som innehöll procenttecken. Felet i ``__range`` krävde att fler än två värden felaktigt angavs på höger sida. Felet i ``__in`` krävde en :attr:`bilateral transformering <django.db.models.Transform.bilateral>`.",
+    "target_forms": {
+      "other": "Uppslagen :lookup:`range` och :lookup:`in` var sårbara för SQL-injektion i frågor med alias eller nyckeltransformeringar som innehöll procenttecken. Felet i ``__range`` krävde att fler än två värden felaktigt angavs på höger sida. Felet i ``__in`` krävde en :attr:`bilateral transformering <django.db.models.Transform.bilateral>`."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:abe1b79434d2f73b66ce392978f4f33e:l:sv",
+    "type": "resource_translations",
+    "source": "The :lookup:`range` lookup now requires exactly two right-hand side values.",
+    "target": "Uppslaget :lookup:`range` kräver nu exakt två värden på höger sida.",
+    "target_forms": {
+      "other": "Uppslaget :lookup:`range` kräver nu exakt två värden på höger sida."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:51f403cc8857d68b534526172b1269ee:l:sv",
+    "type": "resource_translations",
+    "source": "Note that using percent signs in column aliases and key transforms was deprecated in Django 6.0 and is scheduled for removal in Django 2028.",
+    "target": "Observera att användning av procenttecken i kolumnalias och nyckeltransformeringar fasades ut i Django 6.0 och planeras tas bort i Django 2028.",
+    "target_forms": {
+      "other": "Observera att användning av procenttecken i kolumnalias och nyckeltransformeringar fasades ut i Django 6.0 och planeras tas bort i Django 2028."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:22b8d3cb622fc72e674fbb95e7235cb6:l:sv",
+    "type": "resource_translations",
+    "source": "CVE-2026-115868: Potential cross-site scripting vulnerability in ``truncatechars_html``",
+    "target": "CVE-2026-115868: Möjlig skriptövergripande sårbarhet i ``truncatechars_html``",
+    "target_forms": {
+      "other": "CVE-2026-115868: Möjlig skriptövergripande sårbarhet i ``truncatechars_html``"
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:79859033f8755f4782c6881776597b24:l:sv",
+    "type": "resource_translations",
+    "source": "The :tfilter:`truncatechars_html` template filter and the ``django.utils.text.Truncator.chars()`` method (with ``html=True``) were subject to a potential cross-site scripting (XSS) attack when certain inputs whose text length matched the truncation length were processed and rendered in an HTML attribute.",
+    "target": "Mallfiltret :tfilter:`truncatechars_html` och metoden ``django.utils.text.Truncator.chars()`` (med ``html=True``) kunde utsättas för ett skriptangrepp mellan webbplatser (XSS) när vissa indata vars textlängd motsvarade trunkeringslängden bearbetades och återgavs i ett HTML-attribut.",
+    "target_forms": {
+      "other": "Mallfiltret :tfilter:`truncatechars_html` och metoden ``django.utils.text.Truncator.chars()`` (med ``html=True``) kunde utsättas för ett skriptangrepp mellan webbplatser (XSS) när vissa indata vars textlängd motsvarade trunkeringslängden bearbetades och återgavs i ett HTML-attribut."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1a6941610fd72a1ef1ce0cfc89fa6c96:l:sv",
+    "type": "resource_translations",
+    "source": "CVE-2026-125673: Potential cache poisoning via dot segments in request paths",
+    "target": "CVE-2026-125673: Möjlig cacheförgiftning via punktsegment i sökvägar för begäranden",
+    "target_forms": {
+      "other": "CVE-2026-125673: Möjlig cacheförgiftning via punktsegment i sökvägar för begäranden"
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:94438dd17b750aee39c6dcff27447250:l:sv",
+    "type": "resource_translations",
+    "source": ":class:`~django.middleware.cache.UpdateCacheMiddleware` and :func:`~django.views.decorators.cache.cache_page` were affected by a bug in :meth:`~django.http.HttpRequest.build_absolute_uri`, which incorrectly normalized request paths containing ``.`` or ``..`` segments. Under certain deployment and URL configurations, this could allow an unauthenticated attacker to cause cached responses to be served for unintended URLs.",
+    "target": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.views.decorators.cache.cache_page` påverkades av ett fel i :meth:`~django.http.HttpRequest.build_absolute_uri`, som normaliserade sökvägar med segmenten ``.`` eller ``..`` felaktigt. Vissa drifts- och URL-konfigurationer kunde då låta en angripare utan autentisering få cachelagrade svar levererade för oavsedda URL:er.",
+    "target_forms": {
+      "other": ":class:`~django.middleware.cache.UpdateCacheMiddleware` och :func:`~django.views.decorators.cache.cache_page` påverkades av ett fel i :meth:`~django.http.HttpRequest.build_absolute_uri`, som normaliserade sökvägar med segmenten ``.`` eller ``..`` felaktigt. Vissa drifts- och URL-konfigurationer kunde då låta en angripare utan autentisering få cachelagrade svar levererade för oavsedda URL:er."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:928150db2ef32030e40e1259e6c3c0b4:l:sv",
+    "type": "resource_translations",
+    "source": ":meth:`~django.http.HttpRequest.build_absolute_uri` now preserves dot segments in the request path when called without a location. Existing cached responses are not invalidated, so users should clear any potentially affected caches after upgrading.",
+    "target": ":meth:`~django.http.HttpRequest.build_absolute_uri` bevarar nu punktsegment i begärans sökväg när metoden anropas utan ett angivet mål. Befintliga cachelagrade svar ogiltigförklaras inte, så användare bör rensa eventuella berörda cacher efter uppgradering.",
+    "target_forms": {
+      "other": ":meth:`~django.http.HttpRequest.build_absolute_uri` bevarar nu punktsegment i begärans sökväg när metoden anropas utan ett angivet mål. Befintliga cachelagrade svar ogiltigförklaras inte, så användare bör rensa eventuella berörda cacher efter uppgradering."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6ba45851c72c26172bf3f0d8092a5433:l:sv",
+    "type": "resource_translations",
+    "source": "CVE-2026-119642: Information leakage in admin changelist via \"pk\" alias for ``OneToOneField``",
+    "target": "CVE-2026-119642: Informationsläcka i admins ändringslista via aliaset ”pk” för ``OneToOneField``",
+    "target_forms": {
+      "other": "CVE-2026-119642: Informationsläcka i admins ändringslista via aliaset ”pk” för ``OneToOneField``"
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4a89338fff4a3f2cd00411a5613e7e0a:l:sv",
+    "type": "resource_translations",
+    "source": "The admin changelist allowed staff users with view permissions on a registered model with a custom :class:`~django.db.models.OneToOneField` primary key to enumerate data from those models by including the ``pk`` alias in the querystring and performing repeated lookup searches. This requires sufficient knowledge of the fields on the related model. It is a special case of :cve:`2010-4534`.",
+    "target": "Admins ändringslista lät personal med visningsbehörighet till en registrerad modell med en anpassad primärnyckel av typen :class:`~django.db.models.OneToOneField` räkna upp modellens data genom att lägga till aliaset ``pk`` i frågesträngen och upprepa uppslagningar. Detta krävde tillräcklig kännedom om fälten i den relaterade modellen. Det är ett specialfall av :cve:`2010-4534`.",
+    "target_forms": {
+      "other": "Admins ändringslista lät personal med visningsbehörighet till en registrerad modell med en anpassad primärnyckel av typen :class:`~django.db.models.OneToOneField` räkna upp modellens data genom att lägga till aliaset ``pk`` i frågesträngen och upprepa uppslagningar. Detta krävde tillräcklig kännedom om fälten i den relaterade modellen. Det är ett specialfall av :cve:`2010-4534`."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:af4b1a97d788216ecb188f250dfccc08:l:sv",
+    "type": "resource_translations",
+    "source": "Models using multi-table inheritance were affected by default, as the implicit primary key field created by Django is a ``OneToOneField``.",
+    "target": "Modeller med arv över flera tabeller påverkades som standard, eftersom Django skapar ett implicit primärnyckelfält av typen ``OneToOneField``.",
+    "target_forms": {
+      "other": "Modeller med arv över flera tabeller påverkades som standard, eftersom Django skapar ett implicit primärnyckelfält av typen ``OneToOneField``."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6b07f7f76849a4d101eb012a92aaf2d4:l:sv",
+    "type": "resource_translations",
+    "source": "CVE-2026-127929: Information leakage in admin changelist via reverse relations",
+    "target": "CVE-2026-127929: Informationsläcka i admins ändringslista via bakåtrelationer",
+    "target_forms": {
+      "other": "CVE-2026-127929: Informationsläcka i admins ändringslista via bakåtrelationer"
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6bcf4d276a4f203cc9e1a7d234d70b13:l:sv",
+    "type": "resource_translations",
+    "source": "The admin changelist allowed staff users with view permissions on a registered model to enumerate values on those models via manipulating the querystring to perform repeated lookup searches. This requires knowledge of the related model names or :attr:`~django.db.models.ForeignKey.related_query_name` overrides. It is a special case of :cve:`2010-4534` that regressed in Django 5.0.3.",
+    "target": "Admins ändringslista lät personal med visningsbehörighet till en registrerad modell räkna upp dess värden genom att manipulera frågesträngen och upprepa uppslagningar. Detta krävde kännedom om namnen på relaterade modeller eller åsidosättningar av :attr:`~django.db.models.ForeignKey.related_query_name`. Det är ett specialfall av :cve:`2010-4534`, där felet återkom i Django 5.0.3.",
+    "target_forms": {
+      "other": "Admins ändringslista lät personal med visningsbehörighet till en registrerad modell räkna upp dess värden genom att manipulera frågesträngen och upprepa uppslagningar. Detta krävde kännedom om namnen på relaterade modeller eller åsidosättningar av :attr:`~django.db.models.ForeignKey.related_query_name`. Det är ett specialfall av :cve:`2010-4534`, där felet återkom i Django 5.0.3."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3c6622a0cb9cb66e5e5c5df1577e9029:l:sv",
+    "type": "resource_translations",
+    "source": "CVE-2026-132809: Heap buffer overflow in ``OGRGeometry.wkb``",
+    "target": "CVE-2026-132809: Överskridning av heapbuffert i ``OGRGeometry.wkb``",
+    "target_forms": {
+      "other": "CVE-2026-132809: Överskridning av heapbuffert i ``OGRGeometry.wkb``"
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a6d965bf6ef5dd7bd89ef0888cd355db:l:sv",
+    "type": "resource_translations",
+    "source": "The :attr:`OGRGeometry.wkb <django.contrib.gis.gdal.OGRGeometry.wkb>` property allocated an undersized buffer for geometries larger than 4GB on 64-bit platforms. This could result in segmentation faults or undefined behavior. The :attr:`~django.contrib.gis.gdal.OGRGeometry.hex` and :attr:`~django.contrib.gis.gdal.OGRGeometry.geos` properties of :class:`~django.contrib.gis.gdal.OGRGeometry` and its pickling were also affected.",
+    "target": ":attr:`OGRGeometry.wkb <django.contrib.gis.gdal.OGRGeometry.wkb>`-egenskapen allokerade en för liten buffert för geometrier större än 4 GB på 64-bitarsplattformar. Detta kunde orsaka segmenteringsfel eller odefinierat beteende. Även egenskaperna :attr:`~django.contrib.gis.gdal.OGRGeometry.hex` och :attr:`~django.contrib.gis.gdal.OGRGeometry.geos` i :class:`~django.contrib.gis.gdal.OGRGeometry` samt serialisering med pickle påverkades.",
+    "target_forms": {
+      "other": ":attr:`OGRGeometry.wkb <django.contrib.gis.gdal.OGRGeometry.wkb>`-egenskapen allokerade en för liten buffert för geometrier större än 4 GB på 64-bitarsplattformar. Detta kunde orsaka segmenteringsfel eller odefinierat beteende. Även egenskaperna :attr:`~django.contrib.gis.gdal.OGRGeometry.hex` och :attr:`~django.contrib.gis.gdal.OGRGeometry.geos` i :class:`~django.contrib.gis.gdal.OGRGeometry` samt serialisering med pickle påverkades."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:da10fd486b1f63ee7392e8a6629ebd7a:l:sv",
+    "type": "resource_translations",
+    "source": "Fixed a regression in Django 5.2.19 where a :exc:`RecursionError` from a GeoJSON value was not reraised as a :exc:`~django.core.exceptions.ValidationError` by the :class:`~django.contrib.gis.forms.GeometryField` form field (:ticket:`37491`).",
+    "target": "Åtgärdade en regression i Django 5.2.19 där ett :exc:`RecursionError` från ett GeoJSON-värde inte omvandlades till :exc:`~django.core.exceptions.ValidationError` av formulärfältet :class:`~django.contrib.gis.forms.GeometryField` (:ticket:`37491`).",
+    "target_forms": {
+      "other": "Åtgärdade en regression i Django 5.2.19 där ett :exc:`RecursionError` från ett GeoJSON-värde inte omvandlades till :exc:`~django.core.exceptions.ValidationError` av formulärfältet :class:`~django.contrib.gis.forms.GeometryField` (:ticket:`37491`)."
+    },
+    "resource_id": "o:django:p:django-docs:r:releases"
+  }
+]
