@@ -2,17 +2,13 @@ import json, pathlib, subprocess, xml.etree.ElementTree as ET
 TM=pathlib.Path('/home/yeager/Dokument/ChatGPT/l10n/.work-swedish-tm-main-20261208')
 TP=pathlib.Path('/home/yeager/Dokument/ChatGPT/l10n/.work-translations-main-20261208/Transifex/2026-12-11/openxcom-mods/xcf')
 rows=[]
-for i in range(1,9):
+for i in range(1,14):
  raw=subprocess.check_output(['git','-C','/home/yeager/Dokument/ChatGPT/l10n/.work-translations-main-20261208','show',f'HEAD:Transifex/2026-12-11/openxcom-mods/xcf/batch-{i:04d}-review.json'],text=True)
  rows.extend(json.loads(raw))
-rows.extend(json.loads((TP/'batch-0009-review.json').read_text()))
-rows.extend(json.loads((TP/'batch-0010-review.json').read_text()))
-rows.extend(json.loads((TP/'batch-0011-review.json').read_text()))
-rows.extend(json.loads((TP/'batch-0012-review.json').read_text()))
-rows.extend(json.loads((TP/'batch-0013-review.json').read_text()))
+rows.extend(json.loads((TP/'batch-0014-review.json').read_text()))
 for r in rows:
  if 'reviewed_target' not in r and 'target' in r:r['reviewed_target']=r['target']
-assert len(rows)==len({r['translation_id'] for r in rows})==520
+assert len(rows)==len({r['translation_id'] for r in rows})==560
 
 def prop(tu,key):return [e for e in tu.findall('prop') if e.get('type')==key]
 def segs(tu):
