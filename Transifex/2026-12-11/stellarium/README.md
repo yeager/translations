@@ -4,17 +4,17 @@ Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellar
 
 ## Current Transifex status
 
-A fresh API readback of all 13 Swedish resource statistics reports 48,390 translated strings: 17,089 reviewed and 31,301 still unreviewed. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review:
+A fresh API readback of all 13 Swedish resource statistics reports 48,390 translated strings: 17,094 reviewed and 31,296 still unreviewed. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review:
 
 | Resource | Translated | Reviewed | Remaining |
 | --- | ---: | ---: | ---: |
-| Planetary features | 23,227 | 44 | 23,183 |
+| Planetary features | 23,227 | 46 | 23,181 |
 | Sky cultures | 11,938 | 8,589 | 3,349 |
 | Sky | 2,148 | 0 | 2,148 |
-| Stellarium | 7,966 | 6,741 | 1,225 |
-| Sky-culture descriptions | 1,435 | 39 | 1,396 |
+| Stellarium | 7,966 | 6,742 | 1,224 |
+| Sky-culture descriptions | 1,435 | 41 | 1,394 |
 
-`stats-live-after-final-website.json` contains the fresh API statistics. `live-rows.json.gz` and `live-rows-after.json.gz` are earlier full-row snapshots; the final website batch is recorded separately in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
+`stats-live-after-final-website.json` contains the fresh API statistics. `live-rows.json.gz` and `live-rows-after.json.gz` are earlier full-project snapshots. The planetary-features resource has a fresh full-row snapshot in `planetary-features-live-2026-12-11.json.gz`; the final website batch is recorded in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
 
 ## Completed website review
 
