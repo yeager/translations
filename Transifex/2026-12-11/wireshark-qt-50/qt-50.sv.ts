@@ -21281,48 +21281,48 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
         <location filename="theme_designer_dialog.cpp" line="1440"/>
         <location filename="theme_designer_dialog.cpp" line="1508"/>
         <source>Theme files (*.jsonc *.json)</source>
-        <translation type="unfinished"/>
+        <translation>Temafiler (*.jsonc *.json)</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1450"/>
         <location filename="theme_designer_dialog.cpp" line="1456"/>
         <source>The file is larger than 1 MiB.</source>
-        <translation type="unfinished"/>
+        <translation>Filen är större än 1 MiB.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1452"/>
         <source>The file could not be read: %1</source>
-        <translation type="unfinished"/>
+        <translation>Filen kunde inte läsas: %1</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1467"/>
         <source>The file is not a theme.</source>
-        <translation type="unfinished"/>
+        <translation>Filen är inte en temafil.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1492"/>
         <source>Imported.</source>
-        <translation type="unfinished"/>
+        <translation>Importerad.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1494"/>
         <source>Imported with 1 note.</source>
-        <translation type="unfinished"/>
+        <translation>Importerad med 1 anmärkning.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1496"/>
         <source>Imported with %1 notes.</source>
-        <translation type="unfinished"/>
+        <translation>Importerad med %1 anmärkningar.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1506"/>
         <source>Export Theme</source>
-        <translation type="unfinished"/>
+        <translation>Exportera tema</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1515"/>
         <source>The theme could not be exported to %1: %2</source>
-        <translation type="unfinished"/>
+        <translation>Temat kunde inte exporteras till %1: %2</translation>
     </message>
 </context>
 <context>
@@ -21330,7 +21330,7 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="theme_import_error_dialog.ui" line="40"/>
         <source>Nothing was copied to your personal themes. Imported files are limited in size and may only contain meta data, colors and fonts.</source>
-        <translation type="unfinished"/>
+        <translation>Inga filer kopierades till dina personliga teman. Importerade filer har en storleksgräns och får bara innehålla metadata, färger och teckensnitt.</translation>
     </message>
 </context>
 <context>
@@ -21338,7 +21338,7 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="widgets/theme_lua_code_preview.cpp" line="318"/>
         <source>Save Image As…</source>
-        <translation type="unfinished"/>
+        <translation>Spara bild som…</translation>
     </message>
 </context>
 <context>
@@ -21346,7 +21346,7 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="utils/theme_manager.cpp" line="834"/>
         <source>Theme &quot;%1&quot; not found.</source>
-        <translation type="unfinished"/>
+        <translation>Temat ”%1” hittades inte.</translation>
     </message>
 </context>
 <context>
@@ -21354,27 +21354,27 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="theme_name_dialog.ui" line="22"/>
         <source>Copy of:</source>
-        <translation type="unfinished"/>
+        <translation>Kopia av:</translation>
     </message>
     <message>
         <location filename="theme_name_dialog.ui" line="36"/>
         <source>Name:</source>
-        <translation type="unfinished"/>
+        <translation>Namn:</translation>
     </message>
     <message>
         <location filename="theme_name_dialog.ui" line="49"/>
         <source>File name:</source>
-        <translation type="unfinished"/>
+        <translation>Filnamn:</translation>
     </message>
     <message>
         <location filename="theme_name_dialog.ui" line="66"/>
         <source>Folder:</source>
-        <translation type="unfinished"/>
+        <translation>Mapp:</translation>
     </message>
     <message>
         <location filename="theme_name_dialog.ui" line="92"/>
         <source>The file name is made from the name. A name already used by a bundled or personal theme gets a number appended.</source>
-        <translation type="unfinished"/>
+        <translation>Filnamnet skapas utifrån namnet. Om ett inbyggt eller personligt tema redan har samma namn läggs ett nummer till.</translation>
     </message>
 </context>
 <context>
@@ -21382,52 +21382,52 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="utils/themes/theme_parser.cpp" line="48"/>
         <source>Could not open &quot;%1&quot;.</source>
-        <translation type="unfinished"/>
+        <translation>Det gick inte att öppna ”%1”.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_parser.cpp" line="68"/>
         <source>Line %1, column %2: %3</source>
-        <translation type="unfinished"/>
+        <translation>Rad %1, kolumn %2: %3</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_parser.cpp" line="105"/>
         <source>missing required section &quot;%1&quot;</source>
-        <translation type="unfinished"/>
+        <translation>saknar obligatoriskt avsnitt ”%1”</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_parser.cpp" line="132"/>
         <source>unknown section &quot;%1&quot;.</source>
-        <translation type="unfinished"/>
+        <translation>okänt avsnitt ”%1”.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_parser.cpp" line="141"/>
         <source>Line %1: %2</source>
-        <translation type="unfinished"/>
+        <translation>Rad %1: %2</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_parser.cpp" line="164"/>
         <source>%1.%2: &quot;%3&quot; is not a color.</source>
-        <translation type="unfinished"/>
+        <translation>%1.%2: ”%3” är inte en färg.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_parser.cpp" line="170"/>
         <source>%1: only one side set, the other side uses the same value.</source>
-        <translation type="unfinished"/>
+        <translation>%1: endast den ena sidan är angiven; den andra får samma värde.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_parser.cpp" line="230"/>
         <source>%1.%2: not a color pair.</source>
-        <translation type="unfinished"/>
+        <translation>%1.%2: inte ett färgpar.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_parser.cpp" line="239"/>
         <source>%1.%2: unknown color, skipped.</source>
-        <translation type="unfinished"/>
+        <translation>%1.%2: okänd färg, ignoreras.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_parser.cpp" line="261"/>
         <source>%1: missing required color &quot;%2&quot;.</source>
-        <translation type="unfinished"/>
+        <translation>%1: den obligatoriska färgen ”%2” saknas.</translation>
     </message>
 </context>
 <context>
@@ -21435,38 +21435,38 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="widgets/theme_preview_pick.cpp" line="501"/>
         <source>Link text</source>
-        <translation type="unfinished"/>
+        <translation>Länktext</translation>
     </message>
     <message>
         <location filename="widgets/theme_preview_pick.cpp" line="504"/>
         <source>Text</source>
-        <translation type="unfinished"/>
+        <translation>Text</translation>
     </message>
     <message>
         <location filename="widgets/theme_preview_pick.cpp" line="506"/>
         <source>Border</source>
-        <translation type="unfinished"/>
+        <translation>Kant</translation>
     </message>
     <message>
         <location filename="widgets/theme_preview_pick.cpp" line="510"/>
         <source>Background</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrund</translation>
     </message>
     <message>
         <location filename="widgets/theme_preview_pick.cpp" line="517"/>
         <location filename="widgets/theme_preview_pick.cpp" line="534"/>
         <source>Save Theme Preview</source>
-        <translation type="unfinished"/>
+        <translation>Spara temaförhandsvisning</translation>
     </message>
     <message>
         <location filename="widgets/theme_preview_pick.cpp" line="519"/>
         <source>PNG Image (*.png)</source>
-        <translation type="unfinished"/>
+        <translation>PNG-bild (*.png)</translation>
     </message>
     <message>
         <location filename="widgets/theme_preview_pick.cpp" line="535"/>
         <source>Could not write the image to &quot;%1&quot;.</source>
-        <translation type="unfinished"/>
+        <translation>Det gick inte att skriva bilden till ”%1”.</translation>
     </message>
 </context>
 <context>
@@ -21544,156 +21544,156 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
         <location filename="utils/themes/theme_token_handler.cpp" line="155"/>
         <location filename="utils/themes/theme_token_handler.cpp" line="157"/>
         <source>accent.info at 40% opacity</source>
-        <translation type="unfinished"/>
+        <translation>accent.info med 40 % opacitet</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="153"/>
         <source>accent.success at 40% opacity</source>
-        <translation type="unfinished"/>
+        <translation>accent.success med 40 % opacitet</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="159"/>
         <source>accent.warning at 40% opacity</source>
-        <translation type="unfinished"/>
+        <translation>accent.warning med 40 % opacitet</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="161"/>
         <source>accent.error at 40% opacity</source>
-        <translation type="unfinished"/>
+        <translation>accent.error med 40 % opacitet</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="166"/>
         <source>black or white on expert.comment</source>
-        <translation type="unfinished"/>
+        <translation>svart eller vitt på expert.comment</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="198"/>
         <source>palette.base 30% toward brand.primary</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 30 % mot brand.primary</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="200"/>
         <source>palette.window 40% toward brand.primary</source>
-        <translation type="unfinished"/>
+        <translation>palette.window 40 % mot brand.primary</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="201"/>
         <source>brand.primary 65% darker</source>
-        <translation type="unfinished"/>
+        <translation>brand.primary 65 % mörkare</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="208"/>
         <source>palette.base 50% toward palette.windowText</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 50 % mot palette.windowText</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="210"/>
         <source>palette.base 40% toward palette.windowText</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 40 % mot palette.windowText</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="231"/>
         <source>black or white on packets.selection, kept readable on it</source>
-        <translation type="unfinished"/>
+        <translation>svart eller vitt på packets.selection med bibehållen läsbarhet</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="233"/>
         <source>black or white on packets.inactive, kept readable on it</source>
-        <translation type="unfinished"/>
+        <translation>svart eller vitt på packets.inactive med bibehållen läsbarhet</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="235"/>
         <source>black or white on packets.marked, kept readable on it</source>
-        <translation type="unfinished"/>
+        <translation>svart eller vitt på packets.marked med bibehållen läsbarhet</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="255"/>
         <source>palette.base 40% toward accent.error</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 40 % mot accent.error</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="257"/>
         <source>palette.base 40% toward brand.primary</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 40 % mot brand.primary</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="263"/>
         <source>accent.error 30% darker (light) / 50% lighter (dark)</source>
-        <translation type="unfinished"/>
+        <translation>accent.error 30 % mörkare (ljust tema) / 50 % ljusare (mörkt tema)</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="266"/>
         <source>brand.primary 30% darker (light) / 50% lighter (dark)</source>
-        <translation type="unfinished"/>
+        <translation>brand.primary 30 % mörkare (ljust tema) / 50 % ljusare (mörkt tema)</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="288"/>
         <source>palette.base 33% toward accent.success</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 33 % mot accent.success</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="289"/>
         <source>palette.base 33% toward accent.success, moved until black or white text is readable on it</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 33 % mot accent.success, justerad tills svart eller vit text är läsbar mot den</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="291"/>
         <source>palette.base 33% toward accent.error</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 33 % mot accent.error</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="292"/>
         <source>palette.base 33% toward accent.error, moved until black or white text is readable on it</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 33 % mot accent.error, justerad tills svart eller vit text är läsbar mot den</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="294"/>
         <source>palette.base 33% toward accent.warning</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 33 % mot accent.warning</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="295"/>
         <source>palette.base 33% toward accent.warning, moved until black or white text is readable on it</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 33 % mot accent.warning, justerad tills svart eller vit text är läsbar mot den</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="321"/>
         <source>palette.base</source>
-        <translation type="unfinished"/>
+        <translation>palette.base</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="325"/>
         <source>palette.text 50% toward palette.base, lifted to the large text ratio on filter.busy</source>
-        <translation type="unfinished"/>
+        <translation>palette.text 50 % mot palette.base, justerad för att nå kontrastförhållandet för stor text på filter.busy</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="343"/>
         <location filename="utils/themes/theme_token_handler.cpp" line="347"/>
         <source>accent.info</source>
-        <translation type="unfinished"/>
+        <translation>accent.info</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="344"/>
         <location filename="utils/themes/theme_token_handler.cpp" line="640"/>
         <location filename="utils/themes/theme_token_handler.cpp" line="693"/>
         <source>accent.success</source>
-        <translation type="unfinished"/>
+        <translation>accent.success</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="345"/>
         <location filename="utils/themes/theme_token_handler.cpp" line="692"/>
         <source>accent.warning</source>
-        <translation type="unfinished"/>
+        <translation>accent.warning</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="346"/>
         <source>accent.error</source>
-        <translation type="unfinished"/>
+        <translation>accent.error</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="356"/>
         <source>palette.mid</source>
-        <translation type="unfinished"/>
+        <translation>palette.mid</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="365"/>
@@ -21710,48 +21710,48 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
         <location filename="utils/themes/theme_token_handler.cpp" line="388"/>
         <location filename="utils/themes/theme_token_handler.cpp" line="390"/>
         <source>fixed code editor default</source>
-        <translation type="unfinished"/>
+        <translation>Fast standardfärg för kodredigeraren</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="404"/>
         <location filename="utils/themes/theme_token_handler.cpp" line="464"/>
         <source>palette.mid, kept readable on palette.base</source>
-        <translation type="unfinished"/>
+        <translation>palette.mid med läsbar kontrast mot palette.base</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="407"/>
         <source>accent.success 30% darker (light) / lighter (dark)</source>
-        <translation type="unfinished"/>
+        <translation>accent.success 30 % mörkare (ljust tema) / ljusare (mörkt tema)</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="410"/>
         <source>accent.info 30% darker (light) / lighter (dark)</source>
-        <translation type="unfinished"/>
+        <translation>accent.info 30 % mörkare (ljust tema) / ljusare (mörkt tema)</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="447"/>
         <source>palette.highlight 40% darker, kept apart from palette.window and readable under HeaderText</source>
-        <translation type="unfinished"/>
+        <translation>palette.highlight 40 % mörkare, tillräckligt åtskild från palette.window och läsbar mot HeaderText</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="449"/>
         <source>palette.highlightedText if readable on HeaderBackground, else black or white</source>
-        <translation type="unfinished"/>
+        <translation>palette.highlightedText om den är läsbar mot HeaderBackground, annars svart eller vitt</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="451"/>
         <source>HeaderText 25% toward HeaderBackground, kept at the large text ratio (readable text ratio in high contrast)</source>
-        <translation type="unfinished"/>
+        <translation>HeaderText 25 % mot HeaderBackground, med kontrast för stor text (läsbar kontrast i högkontrastläge)</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="466"/>
         <source>brand.primary, kept readable on palette.base</source>
-        <translation type="unfinished"/>
+        <translation>brand.primary med läsbar kontrast mot palette.base</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="482"/>
         <source>palette.mid, kept at the non-text ratio to palette.base</source>
-        <translation type="unfinished"/>
+        <translation>palette.mid med kontrastförhållandet för grafik mot palette.base</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="484"/>
@@ -21761,52 +21761,52 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="486"/>
         <source>palette.base 53% toward palette.mid, kept at the divider ratio to palette.base</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 53 % mot palette.mid, med kontrastförhållandet för avdelare mot palette.base</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="493"/>
         <source>palette.text 40% toward palette.base, kept readable on palette.base</source>
-        <translation type="unfinished"/>
+        <translation>palette.text 40 % mot palette.base, med läsbar kontrast mot palette.base</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="502"/>
         <source>palette.base 16% (light) / 22% (dark) toward accent.success</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 16 % (ljust tema) / 22 % (mörkt tema) mot accent.success</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="503"/>
         <source>palette.base 16% (light) / 30% (dark) toward accent.info</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 16 % (ljust tema) / 30 % (mörkt tema) mot accent.info</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="504"/>
         <source>palette.base 10% (light) / 22% (dark) toward accent.error</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 10 % (ljust tema) / 22 % (mörkt tema) mot accent.error</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="505"/>
         <source>palette.base 10% (light) / 22% (dark) toward accent.info</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 10 % (ljust tema) / 22 % (mörkt tema) mot accent.info</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="506"/>
         <source>palette.base 45% toward accent.info</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 45 % mot accent.info</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="507"/>
         <source>palette.base 8% (light) / 22% (dark) toward accent.error</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 8 % (ljust tema) / 22 % (mörkt tema) mot accent.error</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="508"/>
         <source>palette.base 50% toward accent.error</source>
-        <translation type="unfinished"/>
+        <translation>palette.base 50 % mot accent.error</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="591"/>
         <source>palette.alternateBase when set, else palette.base; in dark mode kept at the dark card surface ratio to palette.base</source>
-        <translation type="unfinished"/>
+        <translation>palette.alternateBase om angivet, annars palette.base; i mörkt läge justerad till kontrastförhållandet för mörka kortytor mot palette.base</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="593"/>
@@ -21821,143 +21821,143 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="595"/>
         <source>SectionHeader, kept readable on CardBackground</source>
-        <translation type="unfinished"/>
+        <translation>SectionHeader med läsbar kontrast mot CardBackground</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="597"/>
         <source>SectionHeaderHover, kept readable on CardBackground</source>
-        <translation type="unfinished"/>
+        <translation>SectionHeaderHover med läsbar kontrast mot CardBackground</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="599"/>
         <source>the palette link color, kept readable on CardBackground and on CardLinkHover</source>
-        <translation type="unfinished"/>
+        <translation>palettens länkfärg med läsbar kontrast mot CardBackground och CardLinkHover</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="601"/>
         <source>hover fill of palette.highlight on CardBackground, moved until CardLink reads on it</source>
-        <translation type="unfinished"/>
+        <translation>fyllningsfärg vid hovring med palette.highlight mot CardBackground, justerad tills CardLink är läsbar mot den</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="603"/>
         <source>palette.highlight, kept readable on CardBackground</source>
-        <translation type="unfinished"/>
+        <translation>palette.highlight med läsbar kontrast mot CardBackground</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="605"/>
         <source>the lighter of palette.base and CardBackground</source>
-        <translation type="unfinished"/>
+        <translation>den ljusare av palette.base och CardBackground</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="616"/>
         <source>black or white on accent.success</source>
-        <translation type="unfinished"/>
+        <translation>svart eller vitt med läsbar kontrast mot accent.success</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="618"/>
         <source>black or white on accent.warning</source>
-        <translation type="unfinished"/>
+        <translation>svart eller vitt med läsbar kontrast mot accent.warning</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="620"/>
         <source>black or white on accent.error</source>
-        <translation type="unfinished"/>
+        <translation>svart eller vitt med läsbar kontrast mot accent.error</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="622"/>
         <source>black or white on accent.info</source>
-        <translation type="unfinished"/>
+        <translation>svart eller vitt med läsbar kontrast mot accent.info</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="626"/>
         <source>black or white on filter.valid</source>
-        <translation type="unfinished"/>
+        <translation>svart eller vitt med läsbar kontrast mot filter.valid</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="628"/>
         <source>black or white on filter.invalid</source>
-        <translation type="unfinished"/>
+        <translation>svart eller vitt med läsbar kontrast mot filter.invalid</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="630"/>
         <source>black or white on filter.deprecated</source>
-        <translation type="unfinished"/>
+        <translation>svart eller vitt med läsbar kontrast mot filter.deprecated</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="633"/>
         <source>accent.success 60% darker</source>
-        <translation type="unfinished"/>
+        <translation>accent.success 60 % mörkare</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="634"/>
         <source>accent.success at 20% opacity</source>
-        <translation type="unfinished"/>
+        <translation>accent.success med 20 % opacitet</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="635"/>
         <location filename="utils/themes/theme_token_handler.cpp" line="638"/>
         <source>accent.success 50% lighter</source>
-        <translation type="unfinished"/>
+        <translation>accent.success 50 % ljusare</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="636"/>
         <source>accent.success 70% lighter</source>
-        <translation type="unfinished"/>
+        <translation>accent.success 70 % ljusare</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="637"/>
         <source>accent.success 30% lighter</source>
-        <translation type="unfinished"/>
+        <translation>accent.success 30 % ljusare</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="639"/>
         <source>accent.success 20% darker</source>
-        <translation type="unfinished"/>
+        <translation>accent.success 20 % mörkare</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="641"/>
         <source>accent.success 8% darker</source>
-        <translation type="unfinished"/>
+        <translation>accent.success 8 % mörkare</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="642"/>
         <source>accent.success 16% darker</source>
-        <translation type="unfinished"/>
+        <translation>accent.success 16 % mörkare</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="643"/>
         <source>accent.success 40% darker</source>
-        <translation type="unfinished"/>
+        <translation>accent.success 40 % mörkare</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="647"/>
         <source>black or white faded toward UpdateButtonDisabledBg</source>
-        <translation type="unfinished"/>
+        <translation>svart eller vitt tonat mot UpdateButtonDisabledBg</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="650"/>
         <source>hover tint on the update bar</source>
-        <translation type="unfinished"/>
+        <translation>färgton vid hovring på uppdateringsfältet</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="653"/>
         <source>pressed tint on the update bar</source>
-        <translation type="unfinished"/>
+        <translation>färgton vid nedtryckning på uppdateringsfältet</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_token_handler.cpp" line="655"/>
         <source>accent.success, kept at the non-text ratio to UpdateBackground in high contrast</source>
-        <translation type="unfinished"/>
+        <translation>accent.success med kontrastförhållandet för grafik mot UpdateBackground i högkontrastläge</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_palette_builder.cpp" line="264"/>
         <source>packets.selection when set, else brand.primary</source>
-        <translation type="unfinished"/>
+        <translation>packets.selection om angivet, annars brand.primary</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_palette_builder.cpp" line="289"/>
         <source>packets.selectionText when palette.highlight is packets.selection, else black or white on palette.highlight, kept readable on it</source>
-        <translation type="unfinished"/>
+        <translation>packets.selectionText när palette.highlight är packets.selection, annars svart eller vitt med läsbar kontrast mot palette.highlight</translation>
     </message>
 </context>
 <context>
@@ -21965,47 +21965,47 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="widgets/theme_welcome_preview.ui" line="106"/>
         <source>Release Notes</source>
-        <translation type="unfinished"/>
+        <translation>Versionsinformation</translation>
     </message>
     <message>
         <location filename="widgets/theme_welcome_preview.ui" line="116"/>
         <source>Download Update</source>
-        <translation type="unfinished"/>
+        <translation>Ladda ned uppdateringen</translation>
     </message>
     <message>
         <location filename="widgets/theme_welcome_preview.ui" line="153"/>
         <source>Open</source>
-        <translation type="unfinished"/>
+        <translation>Öppna</translation>
     </message>
     <message>
         <location filename="widgets/theme_welcome_preview.ui" line="183"/>
         <source>Capture</source>
-        <translation type="unfinished"/>
+        <translation>Starta paketfångst</translation>
     </message>
     <message>
         <location filename="widgets/theme_welcome_preview.ui" line="195"/>
         <source>…using this filter:</source>
-        <translation type="unfinished"/>
+        <translation>…med det här filtret:</translation>
     </message>
     <message>
         <location filename="widgets/theme_welcome_preview.ui" line="202"/>
         <source>tcp port 443</source>
-        <translation type="unfinished"/>
+        <translation>tcp port 443</translation>
     </message>
     <message>
         <location filename="widgets/theme_welcome_preview.ui" line="215"/>
         <source>5 interfaces</source>
-        <translation type="unfinished"/>
+        <translation>5 nätverksgränssnitt</translation>
     </message>
     <message>
         <location filename="widgets/theme_welcome_preview.cpp" line="199"/>
         <source>Update available: %1 &lt;b&gt;&lt;span style=&quot;color:%2&quot;&gt;%3&lt;/span&gt;&lt;/b&gt;</source>
-        <translation type="unfinished"/>
+        <translation>Uppdatering tillgänglig: %1 &lt;b&gt;&lt;span style=&quot;color:%2&quot;&gt;%3&lt;/span&gt;&lt;/b&gt;</translation>
     </message>
     <message>
         <location filename="widgets/theme_welcome_preview.cpp" line="308"/>
         <source>Save Image As…</source>
-        <translation type="unfinished"/>
+        <translation>Spara bild som…</translation>
     </message>
 </context>
 <context>
@@ -22013,297 +22013,297 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="101"/>
         <source>Main brand hue: section header hover, link fallback, last selection fallback.</source>
-        <translation type="unfinished"/>
+        <translation>Huvudfärgton: färg vid hovring över avsnittsrubriker, reservfärg för länkar och sista reserv för markering.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="102"/>
         <source>Update bar, valid filter tint fallback, capture bookmark glyph.</source>
-        <translation type="unfinished"/>
+        <translation>Uppdateringsfältet, reservfärg för giltigt filter och bokmärkesikon i fångstfiltret.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="103"/>
         <source>Development Build badge, deprecated filter tint fallback.</source>
-        <translation type="unfinished"/>
+        <translation>Märke för utvecklingsversion, reservfärg för utfasat filter.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="104"/>
         <source>Invalid filter tint fallback, clear glyph, client stream text fallback.</source>
-        <translation type="unfinished"/>
+        <translation>Reservfärg för ogiltigt filter, rensningsikon och reservtext för klientströmmen.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="105"/>
         <source>Bookmark and apply glyphs, expert chat and note fallback.</source>
-        <translation type="unfinished"/>
+        <translation>Reservfärg för bokmärkesikoner, ikonen för att tillämpa filter samt expertchatt och expertanteckningar.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="106"/>
         <source>Expert item background without severity.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrundsfärg för expertpost utan allvarlighetsgrad.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="107"/>
         <source>Expert comment background.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrundsfärg för expertkommentarer.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="108"/>
         <source>Expert chat background.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrundsfärg för expertchatt.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="109"/>
         <source>Expert note background.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrundsfärg för expertanteckningar.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="110"/>
         <source>Expert warning background.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrundsfärg för expertvarningar.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="111"/>
         <source>Expert error background.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrundsfärg för expertposter med allvarlighetsgrad Fel.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="112"/>
         <source>Text on expert backgrounds.</source>
-        <translation type="unfinished"/>
+        <translation>Text på expertbakgrunder.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="113"/>
         <source>Selected packet row background; selection in other lists when palette.highlight is not set.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrund för markerat paket; markering i andra listor när palette.highlight inte är angivet.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="114"/>
         <source>Selected packet row text.</source>
-        <translation type="unfinished"/>
+        <translation>Text i markerad paketpost.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="115"/>
         <source>Selection background when the view has no focus.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrund för markering när vyn inte har fokus.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="116"/>
         <source>Inactive selection text.</source>
-        <translation type="unfinished"/>
+        <translation>Text för inaktiv markering.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="117"/>
         <source>Marked packet background.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrund för markerade paket.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="118"/>
         <source>Marked packet text.</source>
-        <translation type="unfinished"/>
+        <translation>Text för markerade paket.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="119"/>
         <source>Ignored packet background. Auto: the normal row background.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrund för ignorerade paket. Automatisk: radens vanliga bakgrund.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="120"/>
         <source>Ignored packet text.</source>
-        <translation type="unfinished"/>
+        <translation>Text för ignorerade paket.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="121"/>
         <source>Dimmed text for hidden items.</source>
-        <translation type="unfinished"/>
+        <translation>Dämpad text för dolda objekt.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="122"/>
         <source>Display filter background, valid expression.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrund för visningsfilter med giltigt uttryck.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="123"/>
         <source>Display filter background, invalid expression.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrund för visningsfilter med ogiltigt uttryck.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="124"/>
         <source>Display filter background, deprecated syntax.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrund för visningsfilter med utfasad syntax.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="125"/>
         <source>Capture filter background while compiling.</source>
-        <translation type="unfinished"/>
+        <translation>Bakgrund för fångstfilter medan det kompileras.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="126"/>
         <source>Capture filter text while compiling.</source>
-        <translation type="unfinished"/>
+        <translation>Text i fångstfilter medan det kompileras.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="127"/>
         <source>Bookmark glyph in the display filter.</source>
-        <translation type="unfinished"/>
+        <translation>Bokmärkesikon i visningsfiltret.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="128"/>
         <source>Bookmark glyph in the capture filter.</source>
-        <translation type="unfinished"/>
+        <translation>Bokmärkesikon i fångstfiltret.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="129"/>
         <source>Bookmark glyph when the filter matches a saved one.</source>
-        <translation type="unfinished"/>
+        <translation>Bokmärkesikon när filtret matchar ett sparat filter.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="130"/>
         <source>Clear glyph.</source>
-        <translation type="unfinished"/>
+        <translation>Rensningsikon.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="131"/>
         <source>Apply glyph.</source>
-        <translation type="unfinished"/>
+        <translation>Ikon för att tillämpa filtret.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="132"/>
         <source>Recent filters arrow at rest.</source>
-        <translation type="unfinished"/>
+        <translation>Pilen för filterhistoriken i normalläge.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="133"/>
         <source>Lua Debugger editor: background.</source>
-        <translation type="unfinished"/>
+        <translation>Lua-felsökarens redigerare: bakgrund.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="134"/>
         <source>Lua Debugger editor: plain text.</source>
-        <translation type="unfinished"/>
+        <translation>Lua-felsökarens redigerare: vanlig text.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="135"/>
         <source>Lua Debugger editor: selection background.</source>
-        <translation type="unfinished"/>
+        <translation>Lua-felsökarens redigerare: markeringsbakgrund.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="136"/>
         <source>Lua Debugger editor: selected text.</source>
-        <translation type="unfinished"/>
+        <translation>Lua-felsökarens redigerare: markerad text.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="137"/>
         <source>Lua Debugger editor: line number gutter and current line background.</source>
-        <translation type="unfinished"/>
+        <translation>Lua-felsökarens redigerare: radnummerfält och bakgrund för aktuell rad.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="138"/>
         <source>Lua Debugger editor: line numbers.</source>
-        <translation type="unfinished"/>
+        <translation>Lua-felsökarens redigerare: radnummer.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="139"/>
         <source>Lua Debugger editor: line the debugger is paused on; may be translucent.</source>
-        <translation type="unfinished"/>
+        <translation>Lua-felsökarens redigerare: raden där felsökaren har pausats; kan vara halvgenomskinlig.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="140"/>
         <source>Lua Debugger editor: string literals.</source>
-        <translation type="unfinished"/>
+        <translation>Lua-felsökarens redigerare: strängliteraler.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="141"/>
         <source>Lua Debugger editor: keywords (drawn bold).</source>
-        <translation type="unfinished"/>
+        <translation>Lua-felsökarens redigerare: nyckelord (visas i fetstil).</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="142"/>
         <source>Lua Debugger editor: numbers.</source>
-        <translation type="unfinished"/>
+        <translation>Lua-felsökarens redigerare: tal.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="143"/>
         <source>Lua Debugger editor: built-in names such as self.</source>
-        <translation type="unfinished"/>
+        <translation>Lua-felsökarens redigerare: inbyggda namn, till exempel self.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="144"/>
         <source>Lua Debugger editor: names of called functions.</source>
-        <translation type="unfinished"/>
+        <translation>Lua-felsökarens redigerare: namn på anropade funktioner.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="145"/>
         <source>Lua Debugger editor: comments.</source>
-        <translation type="unfinished"/>
+        <translation>Lua-felsökarens redigerare: kommentarer.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="146"/>
         <source>Follow Stream client background.</source>
-        <translation type="unfinished"/>
+        <translation>Klientens bakgrund i Följ ström.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="147"/>
         <source>Follow Stream client text.</source>
-        <translation type="unfinished"/>
+        <translation>Klientens text i Följ ström.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="148"/>
         <source>Follow Stream server background.</source>
-        <translation type="unfinished"/>
+        <translation>Serverns bakgrund i Följ ström.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="149"/>
         <source>Follow Stream server text.</source>
-        <translation type="unfinished"/>
+        <translation>Serverns text i Följ ström.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="150"/>
         <source>Window background (QPalette::Window).</source>
-        <translation type="unfinished"/>
+        <translation>Fönsterbakgrund (QPalette::Window).</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="151"/>
         <source>View background (lists, editors).</source>
-        <translation type="unfinished"/>
+        <translation>Vyernas bakgrund (listor och redigerare).</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="152"/>
         <source>View text.</source>
-        <translation type="unfinished"/>
+        <translation>Text i vyer.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="153"/>
         <source>Window text.</source>
-        <translation type="unfinished"/>
+        <translation>Fönstertext.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="154"/>
         <source>Alternate rows in lists and tables.</source>
-        <translation type="unfinished"/>
+        <translation>Varannan rad i listor och tabeller.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="155"/>
         <source>Mid gray: borders, section headers, separators.</source>
-        <translation type="unfinished"/>
+        <translation>Mellangrå: kanter, avsnittsrubriker och avdelare.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="156"/>
         <source>Light bevel shade (QPalette::Midlight).</source>
-        <translation type="unfinished"/>
+        <translation>Ljusare reliefskugga (QPalette::Midlight).</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="157"/>
         <source>Selection in all lists except the packet list; the welcome header and hover fills derive from it. Auto: packets.selection, else brand.primary.</source>
-        <translation type="unfinished"/>
+        <translation>Markering i alla listor utom paketlistan; välkomstsidans rubrik och fyllningsfärger vid hovring härleds från den. Automatisk: packets.selection, annars brand.primary.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="158"/>
         <source>Text on highlight, kept readable on it.</source>
-        <translation type="unfinished"/>
+        <translation>Text på markering, med läsbar kontrast mot den.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="160"/>
         <source>QPalette::Accent (Qt 6.6 and later). Auto: brand.primary.</source>
-        <translation type="unfinished"/>
+        <translation>QPalette::Accent (Qt 6.6 och senare). Automatisk: brand.primary.</translation>
     </message>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="162"/>
@@ -22318,7 +22318,7 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="utils/themes/theme_writer.cpp" line="372"/>
         <source>Could not create &quot;%1&quot;.</source>
-        <translation type="unfinished"/>
+        <translation>Kunde inte skapa ”%1”.</translation>
     </message>
 </context>
 <context>
@@ -22358,7 +22358,7 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="time_shift_dialog.ui" line="100"/>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:small; font-style:italic;&quot;&gt;[YYYY-MM-DD] hh:mm:ss[.ddd] &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation type="unfinished"/>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-size:small; font-style:italic;&quot;&gt;[YYYY-MM-DD] hh:mm:ss[.ddd] &lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <location filename="time_shift_dialog.ui" line="107"/>
@@ -25549,12 +25549,12 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="wireshark_main_window.ui" line="2788"/>
         <source>Theme D&amp;esigner…</source>
-        <translation type="unfinished"/>
+        <translation>Tema&amp;redigerare…</translation>
     </message>
     <message>
         <location filename="wireshark_main_window.ui" line="2791"/>
         <source>Create, copy, edit, import and export personal themes</source>
-        <translation type="unfinished"/>
+        <translation>Skapa, kopiera, redigera, importera och exportera personliga teman</translation>
     </message>
     <message>
         <location filename="wireshark_main_window.ui" line="2796"/>
@@ -25651,12 +25651,12 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="wireshark_main_window.ui" line="3248"/>
         <source>Appearance Mode</source>
-        <translation type="unfinished"/>
+        <translation>Utseendeläge</translation>
     </message>
     <message>
         <location filename="wireshark_main_window.ui" line="3251"/>
         <source>Switch between the System, Light and Dark appearance modes</source>
-        <translation type="unfinished"/>
+        <translation>Växla mellan utseendelägena System, Ljust och Mörkt</translation>
     </message>
     <message>
         <location filename="wireshark_main_window.ui" line="3266"/>
@@ -26129,17 +26129,17 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="wireshark_main_window.cpp" line="2269"/>
         <source>Appearance mode: Light. Click to switch to Dark.</source>
-        <translation type="unfinished"/>
+        <translation>Utseendeläge: Ljust. Klicka för att växla till Mörkt.</translation>
     </message>
     <message>
         <location filename="wireshark_main_window.cpp" line="2273"/>
         <source>Appearance mode: Dark. Click to switch to System.</source>
-        <translation type="unfinished"/>
+        <translation>Utseendeläge: Mörkt. Klicka för att växla till System.</translation>
     </message>
     <message>
         <location filename="wireshark_main_window.cpp" line="2278"/>
         <source>Appearance mode: System. Click to switch to Light.</source>
-        <translation type="unfinished"/>
+        <translation>Utseendeläge: System. Klicka för att växla till Ljust.</translation>
     </message>
     <message>
         <location filename="wireshark_main_window.cpp" line="2534"/>
