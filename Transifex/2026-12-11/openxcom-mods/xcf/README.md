@@ -20,17 +20,18 @@ Resurs-ID: `o:openxcom:p:openxcom-mods:r:xcf`.
 | 0012 | 40 | 40 | 0 |
 | 0013 | 40 | 40 | 0 |
 | 0014 | 40 | 40 | 0 |
-| **Totalt** | **560** | **440** | **26** |
+| 0015 | 40 | 40 | 0 |
+| **Totalt** | **600** | **480** | **26** |
 
-Alla 560 rader har granskats mot källtext och spelkontext. API:t läste tillbaka samtliga måltexter. Platshållarna stämmer; `l10n-lint` gav 0 fel och 0 varningar, `msgfmt --check` passerade, och `svlang` hittade inga anglicismer eller skrivregelfel. Okända Hunspell-token har dokumenterad disposition; inga obekräftade ord har lagts till i den allmänna ordlistan. Terminologibanken och tidigare OpenXcom-TM användes där de gav relevanta träffar.
+Alla 600 rader har granskats mot källtext och spelkontext. API:t läste tillbaka samtliga måltexter. Platshållarna stämmer; `l10n-lint` gav 0 fel och 0 varningar, `msgfmt --check` passerade, och `svlang` hittade inga anglicismer eller skrivregelfel. Okända Hunspell-token har dokumenterad disposition; inga obekräftade ord har lagts till i den allmänna ordlistan. Terminologibanken och tidigare OpenXcom-TM användes där de gav relevanta träffar.
 
 ## Transifex granskningsstatus
 
-Transifex API:t kunde inte sätta `reviewed=true` (batch 9–14 gav HTTP 500). Browsereditorn visar filtret ”Inte granskade” och erbjuder översättningskontroller, men ingen granskningsåtgärd för kontot. De manuellt granskade måltexterna är sparade och API-verifierade; Transifex räknar dem fortfarande som ogranskade. API-inventeringen efter batch 14 visar 10 012 strängar: 8 311 utan översättning, 1 701 översatta utan granskningsflagga och 0 med granskningsflagga. XCF-arbetet är inte klart.
+Transifex API:t kunde inte sätta `reviewed=true` (batch 9–15 gav HTTP 500). Browsereditorn visar filtret ”Inte granskade” och erbjuder översättningskontroller, men ingen granskningsåtgärd för kontot. De manuellt granskade måltexterna är sparade och API-verifierade; Transifex räknar dem fortfarande som ogranskade. API-inventeringen efter batch 15 visar 10 012 strängar: 8 271 utan översättning, 1 741 översatta utan granskningsflagga och 0 med granskningsflagga. XCF-arbetet är inte klart.
 
 ## Underlag och TM
 
-PO-filer, radvisa granskningskommentarer, API-readback, Hunspell-dispositioner, `svlang`-resultat och QA finns per batch i den här katalogen. Alla 560 granskade sträng-ID:n från batch 0001–0014 finns i resurs-TMX:en och master-TMX:en i rotkatalogen på [`yeager/swedish-tm`](https://github.com/yeager/swedish-tm). TMX-filerna har byggts om från samtliga granskade batchar; tidigare version av XCF-TMX innehöll felaktigt bara senaste batchen. Rapporter sparas i [`yeager/translations`](https://github.com/yeager/translations), inte i TM-repositoriet.
+PO-filer, radvisa granskningskommentarer, API-readback, Hunspell-dispositioner, `svlang`-resultat och QA finns per batch i den här katalogen. Alla 600 granskade sträng-ID:n från batch 0001–0015 finns i resurs-TMX:en och master-TMX:en i rotkatalogen på [`yeager/swedish-tm`](https://github.com/yeager/swedish-tm). TMX-filerna har byggts om från samtliga granskade batchar; tidigare version av XCF-TMX innehöll felaktigt bara senaste batchen. Rapporter sparas i [`yeager/translations`](https://github.com/yeager/translations), inte i TM-repositoriet.
 
 Batch 0009: 40/40 måltexter lästes tillbaka från API:t. En lång beskrivning kortades för tydlighet. QA passerade: 0 lintfel/varningar, inga platshållarmissar, anglicismer eller skrivregelfel.
 
@@ -43,3 +44,5 @@ Batch 0012: 40/40 måltexter lästes tillbaka från API:t. Prosan analyserades s
 Batch 0013: 40/40 måltexter lästes tillbaka från API:t. Yrkes- och vapenroller valdes efter X-Com-kontext. QA passerade: 0 lintfel/varningar, inga platshållarmissar, anglicismer eller skrivregelfel.
 
 Batch 0014: 40/40 måltexter lästes tillbaka från API:t. Medaljenamn och vapenroller följer X-Com-kontext och tidigare stattermer. QA passerade: 0 lintfel/varningar, inga platshållarmissar, anglicismer eller skrivregelfel.
+
+Batch 0015: 40/40 måltexter lästes tillbaka från API:t. Medaljnamn för lyckoträffar valdes med stöd av källnyckel och XCF-TM. QA passerade: 0 lintfel/varningar, inga platshållarmissar, anglicismer eller skrivregelfel.
