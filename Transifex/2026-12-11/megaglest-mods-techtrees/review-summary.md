@@ -86,8 +86,21 @@ Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
 - Granskade 168 tomma källsträngar i `vbros_pack_3` rad för rad. Två identiska nyckel-/källtextpar fanns också tomma i resursen `munchy`; efter kontextkontroll fick även dessa samma översättning. Totalt fylldes 170 tomma poster i två resurser.
 - Kontrollerade samtliga 130 lokala TMX-filer före arbetet; inga exakta träffar på både nyckel och källtext fanns för denna batch.
 - Läste tillbaka alla 170 ändringar från Transifex API och verifierade exakta måltexter. Skapade en projektspecifik TMX med 170 unika ID:n och uppdaterade den globala TMX-filen i swedish-tm.
-- Termerna `rockad` och `spagat` kontrollerades mot termbanken respektive svensk språkbrukskälla. Mario- och MegaGlest-namn behölls som egennamn. Hunspell rapporterar 14 former, huvudsakligen namn och avsiktliga sammansättningar; inga lades till utan separat verifiering.
+- Termerna `rockad` och `spagat` kontrollerades mot termbanken respektive svensk språkbrukskälla. Mario- och MegaGlest-namn behölls som egennamn. Hunspell rapporterar 15 former, huvudsakligen namn och avsiktliga sammansättningar; inga lades till utan separat verifiering.
 - Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem, inga svengelska träffar och inga skrivregelfel. `svlang check` ger naturlighet 10/10 och flaggar ovanliga namn och spelsammansättningar.
 - Senaste helhetsläsningen av Transifex API visar 10 390 översatta av 11 579, 1 189 tomma och 0 markerade som granskade.
+
+Underlag, API-kvitto, PO-fil, QA-resultat och batch-TMX finns sparade i denna katalog.
+
+
+## Enemies and Allies-batch
+
+- Granskade samtliga 166 tomma rader i `enemies_and_allies` rad för rad. Sex identiska nyckel-/källtextpar fanns också tomma i `munchy` och `assault_command`; kontexten kontrollerades och alla 172 poster i tre resurser översattes.
+- Sökning i det befintliga TMX-minnet gav inga exakta nyckel-/källtextträffar för dessa poster.
+- Läs tillbaka alla 172 poster från Transifex API och verifierade att varje måltext stämmer exakt. Batch-TMX har 172 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
+- Använde `eldkastare` och `kulspruteskytt` enligt svensk terminologi. AVGP Cougar och BM-27 Uragan behandlas som modell-/systemnamn; Uragan är ett raketartillerifordon. Källans `M-109` normaliseras till standardformen `M109`; l10n-lint markerar den normaliseringen som två informationsnotiser om sifferavvikelse, inte fel eller varning.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan fel eller varningar, inga svengelska träffar och inga skrivregelfel. `svlang check` ger naturlighet 10/10; frekvenslistan och Hunspell flaggar främst modellnamn, förkortningar och facktermer. Inga ord lades till i Hunspell.
+- Referenser för modellval: [AVGP Cougar](https://weaponsystems.net/system/108-AVGP%20Cougar), [BM-27 Uragan](https://www.army-guide.com/eng/product.php?printmode=1&prodID=1808) och [Försvarsmaktens beskrivning av haubits](https://www.forsvarsmakten.se/varnplikt-och-karriar/jobba-i-forsvarsmakten/befattningsguiden/befattningar/artilleriofficer/).
+- Senaste helhetsläsningen av Transifex API visar 10 564 översatta av 11 579, 1 015 tomma och 0 markerade som granskade.
 
 Underlag, API-kvitto, PO-fil, QA-resultat och batch-TMX finns sparade i denna katalog.
