@@ -32,6 +32,6 @@ Several other targeted Almagest and Al-Sufi corrections were uploaded but delibe
 
 ## QA
 
-The latest l10n-lint run checked 31,296 strings across 5 currently unreviewed catalogs: 0 errors and 205 warnings remain. Warnings include duplicate source IDs and punctuation differences that still need human review. The remaining 31,296 strings have not all been line-reviewed.
+The latest l10n-lint run checked 31,296 strings across 5 currently unreviewed catalogs: 0 errors and 205 warnings remain. Warnings include duplicate msgid strings and punctuation differences that still need human review. The remaining 31,296 strings have not all been line-reviewed.
 
 QA used `yeager/l10n-lint`, `yeager/hunspell-sv`, and `yeager/swedish-foss-terminology`. The linter was updated to ignore structural Markdown headings and HTML/table boundaries in duplicate-word checks. The terms `cubit`/`cubits` were added to the shared terminology exports as `aln`/`alnar`; the Hunspell dictionary accepts `aln`, `alnar`, `alnen`, `alnarna` and `alnars`.
