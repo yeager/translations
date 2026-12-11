@@ -4,23 +4,23 @@ Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellar
 
 ## Current Transifex status
 
-Full row-level API snapshot fetched 2026-12-11: 48,390 translated records; 18,113 marked reviewed and 30,277 unreviewed. All 13 resources are fully translated. The aggregate statistics endpoint differs by one reviewed record from the row-level readback; counts below use row records.
+Full row-level API snapshot fetched 2026-12-11: 48,390 translated records; 18,894 marked reviewed and 29,496 unreviewed. All 13 resources have a Swedish target for every listed record. Counts below use exact row-level readback; Transifex resource aggregates may differ by one.
 
 | Resource | Translated | Reviewed | Remaining |
 | --- | ---: | ---: | ---: |
-| Planetary features | 23,227 | 1,065 | 22,162 |
-| Sky cultures | 11,938 | 8,589 | 3,349 |
-| Sky | 2,148 | 0 | 2,148 |
-| Stellarium | 7,966 | 6,742 | 1,224 |
-| Sky-culture descriptions | 1,435 | 41 | 1,394 |
 | Desktop | 8 | 8 | 0 |
-| Metainfo | 11 | 11 | 0 |
 | Landscape descriptions | 31 | 31 | 0 |
-| Website | 248 | 248 | 0 |
-| Scenery3D descriptions | 35 | 35 | 0 |
+| Metainfo | 11 | 11 | 0 |
+| Planetary Features | 23,227 | 1,755 | 21,472 |
 | Remote control | 876 | 876 | 0 |
+| Scenery3D descriptions | 35 | 35 | 0 |
 | Scripts | 411 | 411 | 0 |
+| Sky | 2,148 | 0 | 2,148 |
+| Sky Cultures | 11,938 | 8,589 | 3,349 |
+| Sky-culture descriptions | 1,435 | 41 | 1,394 |
+| Stellarium | 7,966 | 6,833 | 1,133 |
 | Web GUI | 56 | 56 | 0 |
+| Website | 248 | 248 | 0 |
 
 `live-rows.json.gz` contains the full API snapshot. `stats-live-current.json` contains the matching resource-level endpoint responses.
 
@@ -225,3 +225,14 @@ The batch excludes all constellation-name, asterism, zodiac, sky-culture, naksha
 The full post-upload PO export, focused batch PO, API preflight, upload/readback records, updated stats, terminology decisions, and QA output are in `core-review-batch-002/`. The resource now reports 6,802 reviewed strings out of 7,966; 1,164 remain unreviewed. Project and global TMX copies were updated in `yeager/swedish-tm` (commit `d813cc51`).
 
 A terminology follow-up corrected four additional blazar-related core strings discovered during TM/termbank validation: the singular and plural forms, the `a Blazar` narration phrase, and the marker-color label. The corrected Swedish FOSS termbank and four-row API/PO/QA evidence are archived in `core-review-batch-002/terminology-followup/`. Three of these strings were already reviewed; one was newly marked reviewed. The core resource now reports 6,803 reviewed strings out of 7,966; 1,163 remain unreviewed.
+
+
+## Stellarium core review, batch 3 (2026-12-11)
+
+Reviewed 30 more previously unreviewed SIMBAD object-type labels in the core resource. Corrected 11 targets, including **Association of Stars** → **Stjärnassociation**, **HII Region** → **H II-region**, **Double or Multiple Star** → **Dubbel- eller multipelstjärna**, Greek-letter variable-star designations, **X-ray Binary** → **Röntgendubbelstjärna**, and several other compound labels. The other 19 were retained after line-by-line review against the English source and its SIMBAD object-type context.
+
+All 30 exact targets and `reviewed=true` were independently read back through the Transifex API. A fresh complete Swedish PO export confirms every source-target pair. The core resource now has 7,966 translated strings, 6,833 reviewed and 1,133 remaining. Across the project, the row-level snapshot reports 18,894 reviewed and 29,496 unreviewed strings.
+
+The review used the Stellarium source, the Swedish translation memory, the shared FOSS termbank, `l10n-lint --terminology`, `svlang svengelska`, `svlang skrivregler`, `hunspell -d sv_SE`, and `msgfmt --check --check-format`. The shared termbank was corrected for 11 entries: eight outdated forms, two variable-star designations normalized to Greek notation, and the erroneous alternative for *Starburst Galaxy*. QA found no lint, anglicism, or Swedish writing-rule issues; Hunspell flagged only names and technical forms for manual review. The SIMBAD terminology notes and source links are in `core-review-batch-003/terminology-evidence.md`.
+
+This batch was limited to the Stellarium core UI. It excluded Sky Cultures, Planetary Features, constellations, asterisms and zodiac entries. No Stellarium report, issue or pull request was opened. The full post-upload PO export, focused PO, before/after targets, API preflight/readback, QA results, and row-level stats are in `core-review-batch-003/`. The dated archive TMX and all three working TMX memories were updated.
