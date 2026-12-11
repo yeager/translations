@@ -20416,113 +20416,113 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="282"/>
         <source>color %1</source>
-        <translation type="unfinished"/>
+        <translation>färg %1</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="290"/>
         <source>No graph colors</source>
-        <translation type="unfinished"/>
+        <translation>Inga diagramfärger</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="296"/>
         <source>Derived (read-only)</source>
-        <translation type="unfinished"/>
+        <translation>Härledda (skrivskyddade)</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="369"/>
         <source>Value (Dark)</source>
-        <translation type="unfinished"/>
+        <translation>Värde (mörkt tema)</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="418"/>
         <location filename="widgets/theme_color_editor.cpp" line="1047"/>
         <source>edited</source>
-        <translation type="unfinished"/>
+        <translation>redigerad</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="423"/>
         <source>changed</source>
-        <translation type="unfinished"/>
+        <translation>ändrad</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="427"/>
         <source>required</source>
-        <translation type="unfinished"/>
+        <translation>obligatorisk</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="477"/>
         <source>Derived, read-only. Source: %1. Not stored in theme files.</source>
-        <translation type="unfinished"/>
+        <translation>Härlett och skrivskyddat. Källa: %1. Sparas inte i temafiler.</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="480"/>
         <source> Right-click the row to go to a source color.</source>
-        <translation type="unfinished"/>
+        <translation> Högerklicka på raden för att gå till en källfärg.</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="494"/>
         <source>changed by another color</source>
-        <translation type="unfinished"/>
+        <translation>Ändrad av en annan färg</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="502"/>
         <source>Affects: %1.</source>
-        <translation type="unfinished"/>
+        <translation>Påverkar: %1.</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="520"/>
         <source>&quot;%1&quot; is not a color. Use #rrggbb.</source>
-        <translation type="unfinished"/>
+        <translation>”%1” är inte ett färgvärde. Använd #rrggbb.</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="540"/>
         <source>Revert to the saved value</source>
-        <translation type="unfinished"/>
+        <translation>Återställ det sparade värdet</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="541"/>
         <source>Remove this color; the saved theme does not set it</source>
-        <translation type="unfinished"/>
+        <translation>Ta bort den här färgen; det sparade temat anger ingen färg för den</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="910"/>
         <source>No source color</source>
-        <translation type="unfinished"/>
+        <translation>Ingen källfärg</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="917"/>
         <source>%1 (derived)</source>
-        <translation type="unfinished"/>
+        <translation>%1 (härlett)</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="919"/>
         <source>Go to %1</source>
-        <translation type="unfinished"/>
+        <translation>Gå till %1</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="919"/>
         <source>Also uses %1</source>
-        <translation type="unfinished"/>
+        <translation>Används även av %1</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="926"/>
         <source>Revert Color</source>
-        <translation type="unfinished"/>
+        <translation>Återställ färgen</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="1058"/>
         <source>auto %1</source>
-        <translation type="unfinished"/>
+        <translation>automatiskt värde: %1</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="1058"/>
         <source>auto row background</source>
-        <translation type="unfinished"/>
+        <translation>automatisk radbakgrund</translation>
     </message>
     <message>
         <location filename="widgets/theme_color_editor.cpp" line="1063"/>
         <source>Choose %1 (%2)</source>
-        <translation type="unfinished"/>
+        <translation>Välj %1 (%2)</translation>
     </message>
 </context>
 <context>
@@ -20778,251 +20778,251 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
         <location filename="theme_designer_dialog.ui" line="14"/>
         <location filename="theme_designer_dialog.cpp" line="217"/>
         <source>Theme Designer</source>
-        <translation type="unfinished"/>
+        <translation>Temaredigerare</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="47"/>
         <source>Themes</source>
-        <translation type="unfinished"/>
+        <translation>Teman</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="75"/>
         <source>Bundled themes cannot be modified. Changes are saved as a new personal theme.</source>
-        <translation type="unfinished"/>
+        <translation>Inbyggda teman kan inte ändras. Ändringar sparas som ett nytt personligt tema.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="87"/>
         <source>New…</source>
-        <translation type="unfinished"/>
+        <translation>Ny…</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="97"/>
         <source>Copy…</source>
-        <translation type="unfinished"/>
+        <translation>Kopiera…</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="107"/>
         <source>Rename…</source>
-        <translation type="unfinished"/>
+        <translation>Byt namn…</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="117"/>
         <location filename="theme_designer_dialog.cpp" line="1404"/>
         <source>Delete</source>
-        <translation type="unfinished"/>
+        <translation>Ta bort</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="127"/>
         <source>Import…</source>
-        <translation type="unfinished"/>
+        <translation>Importera…</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="137"/>
         <source>Export…</source>
-        <translation type="unfinished"/>
+        <translation>Exportera…</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="162"/>
         <source>Personal themes folder:</source>
-        <translation type="unfinished"/>
+        <translation>Mapp för personliga teman:</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="172"/>
         <source>Open the folder in the file manager</source>
-        <translation type="unfinished"/>
+        <translation>Öppna mappen i filhanteraren</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="209"/>
         <source>Name:</source>
-        <translation type="unfinished"/>
+        <translation>Namn:</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="222"/>
         <source>Author:</source>
-        <translation type="unfinished"/>
+        <translation>Författare:</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="235"/>
         <source>Description:</source>
-        <translation type="unfinished"/>
+        <translation>Beskrivning:</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="255"/>
         <source>Appearance:</source>
-        <translation type="unfinished"/>
+        <translation>Utseende:</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="264"/>
         <source>Light</source>
-        <translation type="unfinished"/>
+        <translation>Ljust</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="271"/>
         <source>Dark</source>
-        <translation type="unfinished"/>
+        <translation>Mörkt</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="281"/>
         <source>side to edit and preview</source>
-        <translation type="unfinished"/>
+        <translation>sida att redigera och förhandsgranska</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="315"/>
         <source>Colors</source>
-        <translation type="unfinished"/>
+        <translation>Färger</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="325"/>
         <source>Fonts</source>
-        <translation type="unfinished"/>
+        <translation>Teckensnitt</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="334"/>
         <source>Default values use the platform fonts and are not written to the file, so the theme stays portable.</source>
-        <translation type="unfinished"/>
+        <translation>Standardvärden använder plattformens teckensnitt och sparas inte i filen, så temat förblir portabelt.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="360"/>
         <location filename="theme_designer_dialog.ui" line="443"/>
         <source>Family:</source>
-        <translation type="unfinished"/>
+        <translation>Teckensnittsfamilj:</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="380"/>
         <location filename="theme_designer_dialog.ui" line="463"/>
         <source>Size:</source>
-        <translation type="unfinished"/>
+        <translation>Storlek:</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="410"/>
         <location filename="theme_designer_dialog.ui" line="493"/>
         <source>Sample:</source>
-        <translation type="unfinished"/>
+        <translation>Exempel:</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="417"/>
         <source>Packets: 9 · Displayed: 9 (100.0%)</source>
-        <translation type="unfinished"/>
+        <translation>Paket: 9 · Visade: 9 (100,0 %)</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="500"/>
         <source>Example GIF query packets have jumbo window sizes 0123456789</source>
-        <translation type="unfinished"/>
+        <translation>Exempelförfrågningspaket för GIF har mycket stora fönsterstorlekar 0123456789</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="531"/>
         <source>Code</source>
-        <translation type="unfinished"/>
+        <translation>Kod</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="539"/>
         <source>Compare with:</source>
-        <translation type="unfinished"/>
+        <translation>Jämför med:</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="593"/>
         <source>Previous Change</source>
-        <translation type="unfinished"/>
+        <translation>Föregående ändring</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="603"/>
         <source>Next Change</source>
-        <translation type="unfinished"/>
+        <translation>Nästa ändring</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="626"/>
         <source>Copy to Clipboard</source>
-        <translation type="unfinished"/>
+        <translation>Kopiera till urklipp</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="662"/>
         <source>Welcome Page</source>
-        <translation type="unfinished"/>
+        <translation>Välkomstsida</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="695"/>
         <source>Packet List</source>
-        <translation type="unfinished"/>
+        <translation>Paketlista</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="733"/>
         <source>Help</source>
-        <translation type="unfinished"/>
+        <translation>Hjälp</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="759"/>
         <source>Revert</source>
-        <translation type="unfinished"/>
+        <translation>Återställ</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="769"/>
         <source>Use Theme</source>
-        <translation type="unfinished"/>
+        <translation>Använd tema</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="779"/>
         <location filename="theme_designer_dialog.cpp" line="127"/>
         <location filename="theme_designer_dialog.cpp" line="1053"/>
         <source>Save</source>
-        <translation type="unfinished"/>
+        <translation>Spara</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.ui" line="789"/>
         <source>Close</source>
-        <translation type="unfinished"/>
+        <translation>Stäng</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="94"/>
         <source>%1 Copy</source>
-        <translation type="unfinished"/>
+        <translation>%1 kopia</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="122"/>
         <source>Copy Theme</source>
-        <translation type="unfinished"/>
+        <translation>Kopiera tema</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="123"/>
         <source>Copy</source>
-        <translation type="unfinished"/>
+        <translation>Kopiera</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="126"/>
         <source>Save Theme As</source>
-        <translation type="unfinished"/>
+        <translation>Spara tema som</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="130"/>
         <location filename="theme_designer_dialog.cpp" line="1315"/>
         <source>New Theme</source>
-        <translation type="unfinished"/>
+        <translation>Nytt tema</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="131"/>
         <source>Create</source>
-        <translation type="unfinished"/>
+        <translation>Skapa</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="134"/>
         <source>Rename Theme</source>
-        <translation type="unfinished"/>
+        <translation>Byt namn på tema</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="135"/>
         <source>Rename</source>
-        <translation type="unfinished"/>
+        <translation>Byt namn</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="145"/>
         <location filename="theme_designer_dialog.cpp" line="878"/>
         <source>%1 (bundled)</source>
-        <translation type="unfinished"/>
+        <translation>%1 (inbyggt)</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="183"/>
         <location filename="theme_designer_dialog.cpp" line="1439"/>
         <source>Import Theme</source>
-        <translation type="unfinished"/>
+        <translation>Importera tema</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="185"/>

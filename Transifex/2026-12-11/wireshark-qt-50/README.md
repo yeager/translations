@@ -4,9 +4,9 @@ Radgranskning och komplettering utförd 2026-12-11 för Transifex-resursen `o:wi
 
 ## Omfattning och resultat
 
-En färsk Transifex-inventering före arbetet räknade 4 923 strängar: 4 426 översatta och 497 tomma. Efter uppladdning visar resursens API-statistik 4 615 översatta och 308 tomma. Samtliga 189 uppdaterade måltexter lästes tillbaka en och en med exakt text och verifierades även i en ny nedladdning av hela Qt TS-filen.
+En färsk Transifex-inventering före arbetet räknade 4 923 strängar: 4 426 översatta och 497 tomma. Efter uppladdning visar resursens API-statistik 4 685 översatta och 238 tomma. Samtliga 259 uppdaterade måltexter lästes tillbaka en och en med exakt text och verifierades även i en ny nedladdning av hela Qt TS-filen.
 
-Av de 189 raderna återanvändes 108 tidigare radgranskade texter från Wiresharks `qt-master`; källtext och sammanhang matchade exakt. Ytterligare 81 rader radgranskades och kompletterades i två block: 31 fördelnings- och statistiktexter samt 50 fältfilter-, inställnings-, import- och tematexter. Sex rader är pluraliserade och skickades upp med både singular- och pluralform. 308 tomma rader återstår i resursen.
+Av de 189 raderna återanvändes 108 tidigare radgranskade texter från Wiresharks `qt-master`; källtext och sammanhang matchade exakt. Ytterligare 151 rader radgranskades och kompletterades i tre block: 31 fördelnings- och statistiktexter, 50 fältfilter-, inställnings-, import- och tematexter samt 70 temaeditor- och temadesignertexter. Sex rader är pluraliserade och skickades upp med både singular- och pluralform. 238 tomma rader återstår i resursen.
 
 ## Terminologi
 
@@ -29,4 +29,11 @@ Av de 189 raderna återanvändes 108 tidigare radgranskade texter från Wireshar
 
 API-statistiken visar fortfarande `reviewed_strings: 0` och `proofread_strings: 0`; uppladdningen ändrade måltexterna och dokumenterar den lokala radgranskningen. Den nya fullständiga Qt TS-exporten verifierades mot samtliga 189 målformer. Se `qt-50-stats-after.json`, API-kvittona och `full-export-verification.txt`.
 
-Den fristående `qt-50-reviewed-189.tmx` har 195 käll-/målformer eftersom pluralraderna lagras separat. De 35 exakta par som redan fanns i den gemensamma TMX-filen återanvändes där; 160 nya par lades till utan dubletter.
+Den fristående `qt-50-reviewed-259.tmx` har 248 unika käll-/målpar (259 inskickade rader, inklusive upprepade käll-/målpar) eftersom pluralraderna lagras separat. De 35 exakta par som redan fanns i den gemensamma TMX-filen återanvändes där; 160 nya par lades till utan dubletter.
+
+
+## Senaste komplettering
+
+Den tredje kompletteringen lade till 70 nya strängar i temaredigeraren och temadesignern. Varje sträng kontrollerades mot förekomstplatsen i källkoden och API:ts läsning efter uppladdning. En ny fullständig TS-export innehåller samtliga 259 granskade rader med exakt svensk måltext. Kvalitetskontrollerna godkändes: `msgfmt`, `l10n-lint`, `svlang svengelska` och `svlang skrivregler`. Hunspell markerade endast tekniska namn/formateringsvärdet `Exempelförfrågningspaket` och färgformatet `rrggbb`; de granskades manuellt.
+
+Den aktuella TM-kopian finns i `central-swedish-tm-after-review.tmx`; 51 nya unika käll-/målpar lades till i den centrala TMX-filen.
