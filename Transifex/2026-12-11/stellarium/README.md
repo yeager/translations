@@ -277,3 +277,11 @@ Reviewed 50 object-narration strings against the source, full Stellarium source-
 All 50 translations and reviewed flags were independently read back through the API. QA passed msgfmt --check --check-format, l10n-lint (zero errors/warnings; one informational source-equals-translation message for the Swedish phrase “plus minus”), and svlang anglicism and writing-rule checks. Hunspell flagged only names and technical astronomy words, which were checked manually. The complete PO export, focused PO, source/target changes, API responses, references and QA are in core-review-batch-008/.
 
 The full core resource now has 7024/7966 strings marked reviewed (942 remaining); the project snapshot has 19085/48390 reviewed. Batches 006–008 are archived with full PO exports and independent API readbacks. Sky Cultures, Planetary Features, and constellation names are excluded from this work. No Stellarium report, issue, or pull request was opened.
+
+## Stellarium core review, batch 9 (2026-12-12)
+
+Reviewed the 52 remaining non-sky-culture object-narration strings. Corrected 14 Swedish targets, including “parallaxvinkeln” → “den parallaktiska vinkeln”, **Polar Distance** → **Polavstånd**, the J2000 coordinate label, the light-minimum phrase, and object-discovery/position descriptions. The other 38 translations were retained after checking the exact source and its code context.
+
+All 52 translation targets and reviewed flags were read back independently through the API. QA passed msgfmt for the focused PO, l10n-lint with terminology, and svlang spelling/style checks. Hunspell flagged only technical astronomy terms and names, reviewed manually. The entire core PO still has the one pre-existing c-format mismatch documented in qa-full-msgfmt.txt. The sky-culture-specific narration key was excluded.
+
+The full core resource now has 7076/7966 strings marked reviewed (890 remaining); the full project row-level snapshot has 19137/48390 reviewed. Batch evidence and complete PO export are in core-review-batch-009/. Sky Cultures, Planetary Features, and constellation names are excluded. No Stellarium report, issue, or pull request was opened.
