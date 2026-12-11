@@ -285,3 +285,11 @@ Reviewed the 52 remaining non-sky-culture object-narration strings. Corrected 14
 All 52 translation targets and reviewed flags were read back independently through the API. QA passed msgfmt for the focused PO, l10n-lint with terminology, and svlang spelling/style checks. Hunspell flagged only technical astronomy terms and names, reviewed manually. The entire core PO still has the one pre-existing c-format mismatch documented in qa-full-msgfmt.txt. The sky-culture-specific narration key was excluded.
 
 The full core resource now has 7076/7966 strings marked reviewed (890 remaining); the full project row-level snapshot has 19137/48390 reviewed. Batch evidence and complete PO export are in core-review-batch-009/. Sky Cultures, Planetary Features, and constellation names are excluded. No Stellarium report, issue, or pull request was opened.
+
+## Stellarium core review, batch 10 (2026-12-12)
+
+Reviewed 46 planet-narration strings and three emphasis-stage strings together with their libration sentence. Corrected 21 Swedish targets, including lunar eclipse terminology, the solar-eclipse diameter ratio, Swedish date order for discovery dates, and the awkward libration phrasing. All 49 strings and review flags were independently verified through the API.
+
+QA passed for the focused PO, l10n-lint with terminology, Swedish writing rules, and anglicism scan. Hunspell flagged only astronomical terms, checked manually. The complete PO retains one unrelated existing format-flag error at src/ui_viewDialog.h:4484, documented in core-review-batch-010/qa-full-msgfmt.txt.
+
+The core resource now has 7125/7966 strings marked reviewed (841 remaining); the project snapshot has 19186/48390 reviewed. Batches 006–010 have full PO exports, focused review POs, API evidence, and QA in this archive. Sky Cultures, Planetary Features, and constellation names are excluded. No Stellarium report, issue, or pull request was opened.
