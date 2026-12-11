@@ -1,4 +1,4 @@
-import concurrent.futures,json
+import concurrent.futures,json,time
 from pathlib import Path
 import requests
 D=Path(__file__).parent
@@ -8,7 +8,15 @@ resources=json.loads((D/'resources.json').read_text())
 def all_(endpoint,params):
  u=BASE+endpoint;out=[]
  while u:
-  x=requests.get(u,headers=H,params=params,timeout=60);x.raise_for_status();b=x.json();out.extend(b['data']);u=b.get('links',{}).get('next');params={}
+  for attempt in range(6):
+   try:
+    x=requests.get(u,headers=H,params=params,timeout=60)
+    if x.status_code in {429,500,502,503,504}: raise requests.HTTPError(f'retryable {x.status_code}',response=x)
+    x.raise_for_status();b=x.json();break
+   except requests.RequestException:
+    if attempt==5: raise
+    time.sleep(min(2**attempt,30))
+  out.extend(b['data']);u=b.get('links',{}).get('next');params={}
  return out
 def one(res):
  rid=res['id'];strings=all_('resource_strings',{'filter[resource]':rid});translations=all_('resource_translations',{'filter[resource]':rid,'filter[language]':'l:sv'});tm={x['relationships']['resource_string']['data']['id']:x for x in translations};out=[]
