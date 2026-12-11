@@ -4,7 +4,7 @@ Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellar
 
 ## Current Transifex status
 
-Full row-level API snapshot fetched 2026-12-11: 48,390 translated records; 18,925 marked reviewed and 29,465 unreviewed. All 13 resources have a Swedish target for every listed record. Counts below use exact row-level readback; Transifex resource aggregates may differ by one.
+Full row-level API snapshot fetched 2026-12-11: 48,390 translated records; 18,955 marked reviewed and 29,435 unreviewed. All 13 resources have a Swedish target for every listed record. Counts below use exact row-level readback; Transifex resource aggregates may differ by one.
 
 | Resource | Translated | Reviewed | Remaining |
 | --- | ---: | ---: | ---: |
@@ -18,7 +18,7 @@ Full row-level API snapshot fetched 2026-12-11: 48,390 translated records; 18,92
 | Sky | 2,148 | 0 | 2,148 |
 | Sky Cultures | 11,938 | 8,589 | 3,349 |
 | Sky-culture descriptions | 1,435 | 41 | 1,394 |
-| Stellarium | 7,966 | 6,864 | 1,102 |
+| Stellarium | 7,966 | 6,894 | 1,072 |
 | Web GUI | 56 | 56 | 0 |
 | Website | 248 | 248 | 0 |
 
@@ -247,3 +247,14 @@ All 31 exact targets and `reviewed=true` were independently read back through th
 The review used the Stellarium source, Swedish TM, the shared FOSS termbank, `l10n-lint --terminology`, `svlang svengelska`, `svlang skrivregler`, `hunspell -d sv_SE`, and `msgfmt --check --check-format`. The termbank was updated for 10 entries, including the new **Globul** term and the harmonized binary-star pair. QA found no lint, anglicism, or Swedish writing-rule issues; Hunspell flagged only proper names and technical forms, which were checked manually. References are in `core-review-batch-004/terminology-evidence.md`.
 
 This batch was limited to Stellarium core SIMBAD labels. It excluded Sky Cultures, Planetary Features, constellations, asterisms and zodiac entries. No Stellarium report, issue or pull request was opened. The full post-upload PO export, focused PO, before/after targets, API preflight/readback, QA results and row-level stats are in `core-review-batch-004/`. The dated archive TMX and all three working TMX memories were updated.
+
+
+## Stellarium core review, batch 5 (2026-12-11)
+
+Reviewed 30 more previously unreviewed SIMBAD object-type labels. Corrected 14 Swedish targets, including **Part of a Galaxy** → **Del av en galax**, **O-rich AGB Star** → **Syrerik AGB-stjärna**, **Near-IR Source** → **Nära-infraröd källa**, **Chemically Peculiar Star** → **Stjärna med avvikande kemisk sammansättning**, and **Brightest Galaxy in a Cluster** → **Ljusstarkaste galaxen i en galaxhop**. The gamma Doradus type now uses γ notation. The other 16 labels were retained after line-by-line source and context review.
+
+All 30 exact targets and `reviewed=true` were independently read back through the Transifex API. A fresh complete Swedish PO export confirms every source-target pair. The core resource now has 7,966 strings, 6,894 reviewed and 1,072 remaining.
+
+The review used Stellarium source context, Swedish TM, the FOSS termbank, `l10n-lint --terminology`, `svlang svengelska`, `svlang skrivregler`, `hunspell -d sv_SE`, and `msgfmt --check --check-format`. The termbank was updated with 14 terms (11 corrections and three additions). QA found no lint errors or warnings; l10n-lint reports one informational boundary-character difference because the translation parenthesizes “Blend”. Hunspell flagged only technical identifiers and terms, manually checked. References are in `core-review-batch-005/terminology-evidence.md`.
+
+This batch was limited to Stellarium core SIMBAD labels. It excluded Sky Cultures, Planetary Features, constellations, asterisms and zodiac entries. No Stellarium report, issue or pull request was opened. The full post-upload PO export, focused PO, before/after targets, API preflight/readback, QA results, TMX copy and current row-level stats are in `core-review-batch-005/`.
