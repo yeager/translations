@@ -17,20 +17,23 @@ Resurs-ID: `o:openxcom:p:openxcom-mods:r:xcf`.
 | 0009 | 40 | 40 | 0 |
 | 0010 | 40 | 40 | 0 |
 | 0011 | 40 | 40 | 0 |
-| **Totalt** | **440** | **320** | **26** |
+| 0012 | 40 | 40 | 0 |
+| **Totalt** | **480** | **360** | **26** |
 
-Alla 440 rader har granskats mot källtext och spelkontext. API:t läste tillbaka samtliga måltexter. Platshållarna stämmer; `l10n-lint` gav 0 fel och 0 varningar, `msgfmt --check` passerade, och `svlang` hittade inga anglicismer eller skrivregelfel. Hunspell-okända token har dokumenterad disposition; inga obekräftade ord har lagts till i den allmänna ordlistan. Terminologibanken och tidigare OpenXcom-TM användes där de gav relevanta träffar.
+Alla 480 rader har granskats mot källtext och spelkontext. API:t läste tillbaka samtliga måltexter. Platshållarna stämmer; `l10n-lint` gav 0 fel och 0 varningar, `msgfmt --check` passerade, och `svlang` hittade inga anglicismer eller skrivregelfel. Löptexten fick 10/10 i naturlighetskontrollen; okända Hunspell-token har dokumenterad disposition och inga obekräftade ord har lagts till i allmän ordlista. Terminologibanken och tidigare OpenXcom-TM användes där de gav relevanta träffar.
 
 ## Transifex granskningsstatus
 
-Transifex API:t kunde inte sätta `reviewed=true` (batch 9–11 gav HTTP 500). Browsereditorn visar filtret ”Inte granskade” och erbjuder översättningskontroller, men ingen granskningsåtgärd för kontot. De manuellt granskade måltexterna är sparade och API-verifierade; Transifex räknar dem fortfarande som ogranskade. API-inventeringen efter batch 11 visar 10 012 strängar: 8 431 utan översättning, 1 581 översatta utan granskningsflagga och 0 med granskningsflagga. XCF-arbetet är inte klart.
+Transifex API:t kunde inte sätta `reviewed=true` (batch 9–12 gav HTTP 500). Browsereditorn visar filtret ”Inte granskade” och erbjuder översättningskontroller, men ingen granskningsåtgärd för kontot. De manuellt granskade måltexterna är sparade och API-verifierade; Transifex räknar dem fortfarande som ogranskade. API-inventeringen efter batch 12 visar 10 012 strängar: 8 391 utan översättning, 1 621 översatta utan granskningsflagga och 0 med granskningsflagga. XCF-arbetet är inte klart.
 
 ## Underlag och TM
 
-PO-filer, radvisa granskningskommentarer, API-readback, Hunspell-dispositioner, `svlang`-resultat och QA finns per batch i den här katalogen. Alla 440 granskade sträng-ID:n från batch 0001–0011 finns i resurs-TMX:en och master-TMX:en i rotkatalogen på [`yeager/swedish-tm`](https://github.com/yeager/swedish-tm). TMX-filerna har byggts om från samtliga granskade batchar; tidigare version av XCF-TMX innehöll felaktigt bara senaste batchen. Rapporter sparas i [`yeager/translations`](https://github.com/yeager/translations), inte i TM-repositoriet.
+PO-filer, radvisa granskningskommentarer, API-readback, Hunspell-dispositioner, `svlang`-resultat och QA finns per batch i den här katalogen. Alla 480 granskade sträng-ID:n från batch 0001–0012 finns i resurs-TMX:en och master-TMX:en i rotkatalogen på [`yeager/swedish-tm`](https://github.com/yeager/swedish-tm). TMX-filerna har byggts om från samtliga granskade batchar; tidigare version av XCF-TMX innehöll felaktigt bara senaste batchen. Rapporter sparas i [`yeager/translations`](https://github.com/yeager/translations), inte i TM-repositoriet.
 
 Batch 0009: 40/40 måltexter lästes tillbaka från API:t. En lång beskrivning kortades för tydlighet. QA passerade: 0 lintfel/varningar, inga platshållarmissar, anglicismer eller skrivregelfel.
 
 Batch 0010: 40/40 måltexter lästes tillbaka från API:t. Terminologi och meningsbyggnad granskades manuellt. QA passerade: 0 lintfel/varningar, inga platshållarmissar, anglicismer eller skrivregelfel.
 
 Batch 0011: 40/40 måltexter lästes tillbaka från API:t. Ett kolon behölls i svensk text efter lintkontroll. QA passerade: 0 lintfel/varningar, inga platshållarmissar, anglicismer eller skrivregelfel.
+
+Batch 0012: 40/40 måltexter lästes tillbaka från API:t. Prosan analyserades separat från medaljenamnslistan. QA passerade: 0 lintfel/varningar, inga platshållarmissar, anglicismer eller skrivregelfel.
