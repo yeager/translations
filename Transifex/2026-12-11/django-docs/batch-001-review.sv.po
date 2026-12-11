@@ -1,0 +1,233 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-docs\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 07:42-0600\n"
+"PO-Revision-Date: 2026-12-11 18:44+0100\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>, 2025\n"
+"Language-Team: Swedish (http://app.transifex.com/django/django-docs/language/sv/)\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:3
+msgid "Django 5.2.18 release notes"
+msgstr "Versionsinformation för Django 5.2.18"
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:5
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:5
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:5
+msgid "*October 6, 2026*"
+msgstr "*6 oktober 2026*"
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:7
+msgid ""
+"Django 5.2.18 fixes one security issue with severity \"low\", three security"
+" issues with severity \"moderate\", and provides a fix for an insufficient "
+"security mitigation in 5.2.17. It also fixes one data loss issue in 4.0."
+msgstr ""
+"Django 5.2.18 åtgärdar ett säkerhetsproblem med allvarlighetsgraden ”låg”, "
+"tre säkerhetsproblem med allvarlighetsgraden ”måttlig” och förbättrar en "
+"otillräcklig säkerhetsåtgärd i 5.2.17. Dessutom åtgärdas ett problem med "
+"dataförlust i 4.0."
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:12
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:12
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:13
+msgid ""
+"CVE-2026-77050: Potential denial-of-service vulnerability in "
+"``get_supported_language_variant()``"
+msgstr ""
+"CVE-2026-77050: Möjlig överbelastningssårbarhet i "
+"``get_supported_language_variant()``"
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:14
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:14
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:15
+msgid ""
+":func:`~django.utils.translation.get_supported_language_variant` was subject"
+" to a potential denial-of-service attack when processing many distinct, very"
+" long language codes. Language codes were used as keys in an in-memory cache"
+" before their length was limited, potentially consuming excessive process "
+"memory."
+msgstr ""
+":func:`~django.utils.translation.get_supported_language_variant` kunde "
+"utsättas för en överbelastningsattack när många olika och mycket långa "
+"språkkoder behandlades. Språkkoderna användes som nycklar i en cache i "
+"minnet innan deras längd begränsades, vilket kunde förbruka orimligt mycket "
+"processminne."
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:19
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:19
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:20
+msgid ""
+"To mitigate this vulnerability, language codes longer than 500 characters "
+"are now rejected or truncated before the cached lookup."
+msgstr ""
+"För att begränsa sårbarheten avvisas eller trunkeras språkkoder som är "
+"längre än 500 tecken nu innan de används i cacheuppslaget."
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:26
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:26
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:27
+msgid ""
+"CVE-2026-84429: Potential denial-of-service vulnerability in HTTP header "
+"parsing"
+msgstr ""
+"CVE-2026-84429: Möjlig överbelastningssårbarhet vid tolkning av HTTP-"
+"rubriker"
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:28
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:28
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:29
+msgid ""
+"``django.utils.http.parse_header_parameters()`` was subject to a potential "
+"denial-of-service attack due to quadratic time complexity when parsing a "
+"value with many separators inside a quoted parameter. An unauthenticated "
+"request could reach this parsing through headers such as ``Accept`` or "
+"``Content-Type``, for instance via the content negotiation performed by "
+"``HttpRequest.accepts()``. The per-call length limit does not bound the "
+"combined size of repeated headers."
+msgstr ""
+"``django.utils.http.parse_header_parameters()`` kunde utsättas för en "
+"överbelastningsattack på grund av kvadratisk tidskomplexitet när ett värde "
+"med många avgränsare i en citerad parameter tolkades. En begäran utan "
+"autentisering kunde nå den här kodvägen via rubriker som ``Accept`` eller "
+"``Content-Type``, till exempel genom innehållsförhandlingen i "
+"``HttpRequest.accepts()``. Längdgränsen per anrop begränsar inte den "
+"sammanlagda storleken på upprepade rubriker."
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:36
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:36
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:37
+msgid ""
+"The undocumented ``django.utils.http.parse_header_parameters()`` function "
+"now uses Python's :class:`email.message.Message` for parsing. As a result, "
+"parsing of some malformed or unusual header values may differ, for example, "
+":rfc:`2231` values with a missing encoding are now decoded."
+msgstr ""
+"Den odokumenterade funktionen "
+"``django.utils.http.parse_header_parameters()`` använder nu Pythons "
+":class:`email.message.Message` för tolkningen. Därför kan vissa felaktiga "
+"eller ovanliga rubrikvärden tolkas annorlunda. Till exempel avkodas nu "
+":rfc:`2231`-värden som saknar teckenkodning."
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:45
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:45
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:46
+msgid ""
+"CVE-2026-87890: Potential request forgery via spatial lookup byte values"
+msgstr ""
+"CVE-2026-87890: Möjlig förfalskning av begäranden via bytevärden i "
+"geospatiala uppslag"
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:47
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:47
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:48
+msgid ""
+"Spatial lookups accepted raster values provided as ``bytes`` without "
+"requiring them to be explicitly wrapped in "
+":class:`~django.contrib.gis.gdal.GDALRaster`. Although these values were "
+"opened through GDAL's in-memory virtual filesystem, they could contain a VRT"
+" document referencing an external raster source. This could cause GDAL to "
+"issue network requests as the Django process user while preparing the "
+"lookup."
+msgstr ""
+"Geospatiala uppslag accepterade rastervärden av typen ``bytes`` utan att "
+"kräva att de uttryckligen omslöts av "
+":class:`~django.contrib.gis.gdal.GDALRaster`. Även om värdena öppnades via "
+"GDAL:s virtuella filsystem i minnet kunde de innehålla ett VRT-dokument som "
+"hänvisade till en extern rasterkälla. Då kunde GDAL göra nätverksanrop som "
+"Django-processens användare när uppslaget förbereddes."
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:54
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:54
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:55
+msgid ""
+"This issue could be exploited by applications that passed attacker-"
+"controlled bytes directly to a spatial lookup. It was overlooked in the fix "
+"for CVE-2026-15307."
+msgstr ""
+"Sårbarheten kunde utnyttjas i program som skickade bytevärden under "
+"angriparens kontroll direkt till ett geospatialt uppslag. Problemet missades"
+" i åtgärden för CVE-2026-15307."
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:58
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:58
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:59
+msgid ""
+"To mitigate this issue, raster values provided as ``bytes`` must now be "
+"wrapped in :class:`~django.contrib.gis.gdal.GDALRaster` before being used in"
+" spatial lookups. Byte values representing valid hexadecimal geometries "
+"remain accepted."
+msgstr ""
+"För att åtgärda problemet måste rastervärden av typen ``bytes`` nu omslutas "
+"av :class:`~django.contrib.gis.gdal.GDALRaster` innan de används i "
+"geospatiala uppslag. Bytevärden som motsvarar giltiga hexadecimala "
+"geometrier accepteras fortfarande."
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:62
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:62
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:63
+msgid ""
+"This is a backward incompatible change. As a reminder, all untrusted user "
+"input should be validated before use."
+msgstr ""
+"Detta är en bakåtinkompatibel ändring. Kom ihåg att validera all "
+"användarindata som inte går att lita på innan den används."
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:69
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:69
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:70
+msgid ""
+"CVE-2026-87975: Privilege abuse in model formsets with editable primary keys"
+msgstr ""
+"CVE-2026-87975: Behörighetsmissbruk i formulärsatser med redigerbara "
+"primärnycklar"
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:71
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:71
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:72
+msgid ""
+"Model formsets incorrectly allowed forged ``POST`` data to either delete "
+"instances outside the limiting queryset or create instances via :ref:`edit-"
+"only <model-formsets-edit-only>` formsets when the model's primary key could"
+" be set through the form, such as with: a ``OneToOneField`` (or parent link "
+"used as the primary key of an inline formset's model), or a natural or UUID "
+"primary key included in the form's fields. Models using the default "
+"``BigAutoField`` primary key were not affected."
+msgstr ""
+"Formulärsatser tillät felaktigt manipulerade ``POST``-data att antingen ta "
+"bort instanser utanför den queryset som begränsar resultaten eller skapa "
+"instanser genom :ref:`formulärsatser som endast tillåter redigering <model-"
+"formsets-edit-only>`. Detta kunde ske när formuläret lät användaren ange "
+"modellens primärnyckel, till exempel en ``OneToOneField`` (eller en "
+"överordnad länk som används som primärnyckel i modellen för en inbäddad "
+"formulärsats), en naturlig primärnyckel eller en UUID-primärnyckel bland "
+"formulärfälten. Modeller med standardprimärnyckeln ``BigAutoField`` "
+"påverkades inte."
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:85
+msgid ""
+"Fixed a class of bugs in Django 5.2.17 that allowed bypassing the depth "
+"limiter for deeply nested geometry collections (:cve:`2026-15830`). The new "
+"algorithm treats WKB and WKT inputs more consistently and also fixes a rare "
+"case where a valid geometry could have been rejected."
+msgstr ""
+"Åtgärdade en typ av fel i Django 5.2.17 som gjorde det möjligt att kringgå "
+"djupbegränsaren för djupt nästlade geometrisamlingar (:cve:`2026-15830`). "
+"Den nya algoritmen hanterar WKB- och WKT-indata mer konsekvent och åtgärdar "
+"även ett ovanligt fall där en giltig geometri kunde avvisas."
+
+#: ../../../../sources/6.1/docs/releases/5.2.18.txt:90
+#: ../../../../sources/6.1/docs/releases/6.0.9.txt:90
+#: ../../../../sources/6.1/docs/releases/6.1.2.txt:91
+msgid ""
+"Fixed a data loss issue in Django 4.0 where :ref:`network rasters <gdal-"
+"raster-network>` were deleted by GeoDjango when closed."
+msgstr ""
+"Åtgärdade ett problem med dataförlust i Django 4.0 där GeoDjango tog bort "
+":ref:`nätverksrastrar <gdal-raster-network>` när de stängdes."
