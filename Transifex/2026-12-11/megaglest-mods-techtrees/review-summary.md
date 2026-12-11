@@ -58,3 +58,14 @@ Senaste helhetsläsningen av API:t visar 9 733 översatta av 11 579, 1 846 tomma
 - API:ts senaste helhetsstatistik visar 9 917 översatta av 11 579, 1 662 tomma och 0 markerade som granskade. Kontot saknar granskarroll, så dessa strängar kan inte markeras granskade via API:t.
 
 Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
+
+## VBros Pack 2-batch
+
+- Granskade samtliga 106 tomma strängar i `vbros_pack_2`, rad för rad. De 106 unika källfraserna motsvarade 115 tomma poster i sju resursfiler med identisk nyckel och källtext; samtliga 115 översattes.
+- Sökning i befintliga TMX-filer gav inga exakta träffar på nyckel och källtext för dessa strängar.
+- Läste tillbaka alla 115 ändringar från Transifex API och verifierade exakta måltexter. Skapade en projektspecifik TMX med 115 unika ID:n och uppdaterade den globala TMX-filen.
+- Den svenska Asterix-karaktärens etablerade namn `Troubadix` används för källans `Cacofonix`; [namnlistan för Asterix på svenska](https://ifarm.nl/asterix/names.html) bekräftar namnformen.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint` utan problem, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel. `svlang check` ger naturlighet 10/10 och flaggar ovanliga namn och fackord; Hunspell rapporterar namn, sammansättningar och historiska termer som inte lades till utan ordlisteverifiering.
+- API:ts senaste helhetsstatistik visar 10 034 översatta av 11 579, 1 545 tomma och 0 markerade som granskade.
+
+Underlag, API-kvitto, PO-fil, QA-resultat och TMX finns sparade i denna katalog.
