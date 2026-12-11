@@ -7,9 +7,10 @@ for i in range(1,9):
  rows.extend(json.loads(raw))
 rows.extend(json.loads((TP/'batch-0009-review.json').read_text()))
 rows.extend(json.loads((TP/'batch-0010-review.json').read_text()))
+rows.extend(json.loads((TP/'batch-0011-review.json').read_text()))
 for r in rows:
  if 'reviewed_target' not in r and 'target' in r:r['reviewed_target']=r['target']
-assert len(rows)==len({r['translation_id'] for r in rows})==400
+assert len(rows)==len({r['translation_id'] for r in rows})==440
 
 def prop(tu,key):return [e for e in tu.findall('prop') if e.get('type')==key]
 def segs(tu):
