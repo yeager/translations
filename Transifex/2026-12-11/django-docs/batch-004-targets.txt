@@ -1,0 +1,23 @@
+Versionsinformation för Django 5.2.20
+Versionsinformation för Django 6.1.3
+Django 6.1.3 åtgärdar fem säkerhetsproblem med låg allvarlighetsgrad, ett med måttlig allvarlighetsgrad och flera fel i 6.1.2. Versionen har också fått stöd för Python 3.15.
+Åtgärdade ett fel i Django 6.1 där åtkomst till ett uppskjutet fält med hämtningsläget :attr:`~django.db.models.FETCH_PEERS` skrev över värden som relaterade instanser redan hade ändrat lokalt eller läst in med :meth:`~django.db.models.Model.refresh_from_db` och ett uttryckligt ``fields``-argument. Korrigeringen åtgärdar också ett ``KeyError`` när raden för en relaterad instans hade tagits bort (:ticket:`37436`).
+Åtgärdade en regression i Django 6.1 som fick YAML-serialiseraren att krascha när den fick alternativet ``sort_keys`` (:ticket:`37405`).
+Åtgärdade en regression i Django 6.1 som fick ett :class:`~django.db.models.Value`-uttryck med värdet ``None`` och ett annat utdatafält än :class:`~django.db.models.JSONField` att krascha i SQLite när det användes i en överordnad :lookup:`in`-uppslagning för :class:`~django.db.models.JSONField` (:ticket:`37403`). Det är troligen oavsiktligt att använda ett sådant uttryck i en ``IN``-uppslagning, eftersom SQL-värdet ``NULL`` inte kan matcha något värde.
+Åtgärdade en regression i Django 6.1 där :meth:`~django.forms.BoundField.legend_tag` med anpassade ``attrs`` kunde lägga till :attr:`~django.forms.Form.required_css_class` mer än en gång (:ticket:`37463`).
+La till stöd för ``oracledb`` 26.0.0 och senare (:ticket:`37411`).
+Åtgärdade en krasch i :djadmin:`makemessages` i Windows när filer med namn som innehåller tecken utanför ASCII bearbetades i Python 3.15 eller senare, eller när :ref:`UTF-8-läge <python:utf8-mode>` var aktiverat i äldre Python-versioner (:ticket:`37447`).
+Versionsinformation för Django 6.1.4
+Django 6.1.4 åtgärdar två säkerhetsproblem med hög allvarlighetsgrad, ett med måttlig allvarlighetsgrad, fyra med låg allvarlighetsgrad och flera fel i 6.1.3. Versionen innehåller också de senaste strängöversättningarna från Transifex.
+Åtgärdade ett fel i Django 6.1 där systemkontrollen ``models.E050`` inte upptäckte blandade varianter av ``on_delete`` för modeller med en :class:`~django.contrib.contenttypes.fields.GenericRelation` (:ticket:`37471`).
+Åtgärdade ett fel i Django 6.1 där åtkomst till en icke-nullbar :class:`~django.db.models.ForeignKey` med hämtningsläget :attr:`~django.db.models.FETCH_PEERS` kunde returnera ``None`` i stället för att utlösa :exc:`~django.core.exceptions.ObjectDoesNotExist` när det relaterade objektet hade tagits bort (:ticket:`37513`).
+Åtgärdade en regression i Django 6.1.3 där ett :exc:`RecursionError` från ett GeoJSON-värde inte omvandlades till :exc:`~django.core.exceptions.ValidationError` av formulärfältet :class:`~django.contrib.gis.forms.GeometryField` (:ticket:`37491`).
+Åtgärdade en regression i Django 6.1.3 som fick ``executemany()`` i Oracle att krascha om vissa, men inte alla, strängparametrar var längre än 4 000 tecken (:ticket:`37506`).
+Åtgärdade en regression i Django 6.1 där sammanslagning av frågeuppsättningar med :meth:`.QuerySet.union`, :meth:`.QuerySet.intersection` eller :meth:`.QuerySet.difference` kunde orsaka en krasch när modellens :attr:`.Options.ordering` hänvisade till relaterade fält (:ticket:`37505`).
+La till stöd för :pypi:`pylibmc` 1.8.0 (:ticket:`37529`).
+Åtgärdade en regression i Django 6.1 för SQLite där negation av ett nullbart :class:`~django.db.models.BooleanField` med ``~F()`` returnerade ``False`` i stället för ``None`` för ``NULL``-värden (:ticket:`37520`). Samma sedan länge kända fel fanns i MySQL och Oracle 23 och senare, och har nu också åtgärdats där.
+Versionsinformation för Django 6.1.5
+*Förväntas den 5 januari 2027*
+Django 6.1.5 åtgärdar flera fel i 6.1.4.
+Åtgärdade ett fel där ogiltiga teckenkodningar i flerdelade formulärinlämningar fick CSRF-skyddade vyer att krascha i stället för att svara med felaktig begäran (:ticket:`37555`).
+Åtgärdade en regression i Django 6.1 där tillägg och borttagning av ``unique_together`` i migreringen som skapade modellen kunde orsaka en krasch eller lämna felaktiga index och begränsningar (:ticket:`37519`).
