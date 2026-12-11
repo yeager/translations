@@ -3,7 +3,7 @@
 - Resurs: `o:openxcom:p:openxcom-mods:r:xcf` (Transifex visar resursnamnet X-Com Files).
 - Batch 0001: 40 strängar manuellt granskade rad för rad; åtta måltexter korrigerades.
 - Batch 0002: ytterligare 40 översatta strängar radgranskade; åtta befintliga måltexter korrigerades.
-- Batch 0003: 40 tidigare tomma strängar översattes och granskades rad för rad. Totalt 120 rader granskade och 40 nya översättningar, utöver 16 rättade befintliga måltexter.
+- Batch 0003: 40 tidigare tomma strängar översattes och granskades rad för rad. Batch 0004: ytterligare 40 översatta strängar radgranskade; tio befintliga måltexter korrigerades. Totalt 160 rader granskade, 40 nya översättningar och 26 rättade befintliga måltexter.
 - Alla 40 måltexter lästes oberoende tillbaka från Transifex API och stämmer med granskningsfilen.
 - API:t nekade granskningsflaggorna med HTTP 403 (`permission_denied`); kontot saknar granskarbehörighet för denna resurs. Ändrade måltexter är sparade; serverflaggan står kvar som ogranskad.
 - Webbvyn bekräftade resursen och visade endast översättningskontrollen. Den gav ingen granskningskontroll för kontot.
@@ -18,3 +18,5 @@
 ## Resource status at API snapshot
 
 The API reported 8,758 untranslated strings and 1,254 translated but unreviewed strings. The current batch reviews 40 of the latter locally; Transifex cannot record the reviewer flags for this account. The remaining strings still need work.
+
+- Batch 0004: API:t läste tillbaka 40/40 måltexter. `svlang` rapporterade inga anglicismer eller skrivregelfel; `l10n-lint` gav 0 fel/varningar; `msgfmt --check` passerade; inga platshållarmissar. TMX-filerna uppdaterades med resursrader och unika allmänna termpar.
