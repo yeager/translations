@@ -126,3 +126,14 @@ Underlag, API-kvitto, PO-fil, QA-resultat och batch-TMX finns sparade i denna ka
 - API:ts helhetsstatistik visar 11 010 översatta av 11 579, 569 tomma och 0 markerade som granskade.
 
 Underlag, API-kvitto, PO-fil, QA-utdata och batch-TMX finns sparade i denna katalog.
+
+
+## Assault Command-batch
+
+- Granskade samtliga 123 tomma källsträngar i `assault_command` rad för rad. En exakt nyckel- och källtextmatchning fanns också tom i `imperial_2_plus`; totalt översattes 124 poster i två resurser.
+- Kontrollerade TMX-minnet och återanvände generiska träffar endast efter kontextbedömning. Enhets- och kommandoterminologi anpassades till RTS-sammanhang, inklusive fotsoldat, spanare, räckvidd, oljeborrplattform, infanteristridsfordon och robotmålsökning.
+- Läste tillbaka alla 124 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 124 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan fel eller varningar (en informationsnotis för normaliserad C4-beteckning), `svlang svengelska` utan träffar och `svlang skrivregler` utan fel. Hunspell flaggar främst spel-egennamn och sammansättningar; de lades inte till utan separat verifiering.
+- API:ts helhetsstatistik visar 11 134 översatta av 11 579, 445 tomma och 0 markerade som granskade.
+
+Underlag, API-kvitto, PO-fil, QA-utdata och batch-TMX finns sparade i denna katalog.
