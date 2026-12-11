@@ -53,7 +53,7 @@ QA: `l10n-lint`, `svlang svengelska`, `svlang skrivregler`, and `msgfmt --check 
 
 A live API comparison found 25 additional rows marked reviewed while this work was in progress. All 25 were checked against the source, context, and current translation. Three translations were improved (the Swedish ethnonym `jukagirer`, the Kennewick discovery description and the description of an astrogeologist); all 25 exact current targets and reviewed flags were read back. The Kennewick date is expressed as 9,300 years before present. The same 25 entries and review results are recorded in `planetary-features-concurrent-25.sv.po` and `planetary-features-concurrent-25-api-readback.json`.
 
-The live 13-resource snapshot reports 17,429 reviewed strings and 30,961 unreviewed project strings. All 13 resources are fully translated. Eight are fully reviewed; five still need review. The Planetary Features resource now has 381/23,227 reviewed, with 22,846 remaining.
+The live 13-resource snapshot reports 17,504 reviewed strings and 30,886 unreviewed project strings. All 13 resources are fully translated. Eight are fully reviewed; five still need review. The Planetary Features resource now has 456/23,227 reviewed, with 22,771 remaining.
 
 
 ## Planetary-features review, batch 5
@@ -108,3 +108,10 @@ The latest full lint snapshot before the newer batch-3 API count checked 31,186 
 QA used `yeager/l10n-lint`, `yeager/hunspell-sv`, and `yeager/swedish-foss-terminology`. The linter was updated to ignore structural Markdown headings and HTML/table boundaries in duplicate-word checks and to normalize closing quotes when checking end punctuation. The shared termbank now maps `Threshers` to `tröskare`. The Hunspell dictionary accepts `anknäste`, `tröskare` and `tröskarna`, as well as `aln`, `alnar`, `alnen`, `alnarna` and `alnars`.
 
 Hunspell-sv was updated with the established Swedish terms `astrometri`, `jukagirer` and `jukagirernas` after the review tool falsely flagged them. Their NE source notes are in `yeager/hunspell-sv`.
+
+
+## Planetary-features review, batch 8
+
+An additional 25 origin descriptions were reviewed after batch 7. Thirteen targets were improved; all 25 were submitted through the Transifex API and independently read back with exact text and `reviewed=true`. This batch is disjoint from batch 7; its translation IDs are preserved in `planetary-features-batch-008-api-readback.json`.
+
+QA: `msgfmt --check --check-format`, `l10n-lint`, Swedish anglicism and writing-rule checks, consistency checks, and focused Hunspell coverage passed. The three Stellarium TMX files were updated with all 25 exact API-readback entries. The reviewed glossary covers `geokemist`, `moirerna`, and `Minotauros` with NE references, plus `mångudom` with USGS/IAU source context.
