@@ -118,8 +118,8 @@ QA: `msgfmt --check --check-format`, `l10n-lint`, Swedish anglicism and writing-
 
 ## Planetary-features review, concurrent batch after batch 8
 
-A separate group of 50 rows had been reviewed concurrently in Transifex after the batch-7 snapshot. All 50 were checked against their English descriptions; 49 were retained and one mistranslation was corrected: `Komi wood spirit` had become `komisk` (“comic”). It now reads `Skogsande i komiernas folktro`, using the Swedish ethnonym attested by NE. The API readback confirms the exact corrected target and `reviewed=true`. This batch is disjoint from batches 7 and 8.
+The same 50 translation IDs recorded in batch 8 were independently revisited in Transifex. All were checked against their English descriptions; 49 were retained and one mistranslation was corrected: `Komi wood spirit` had become `komisk` (“comic”). It now reads `Skogsande i komiernas folktro`, using the Swedish ethnonym attested by NE. The API readback confirms the exact corrected target and `reviewed=true`. This is a refinement of batch 8, not 50 additional reviewed strings.
 
-Checks passed: `msgfmt --check --check-format`, l10n-lint (0 errors, 0 warnings), svlang anglicism and writing-rule checks, consistency check against batch 8, and focused Hunspell coverage. The reviewed rows and correction readback are in the adjacent PO and JSON files. All three Stellarium TMX files in `yeager/swedish-tm` now include the 50 current reviewed rows.
+Checks passed: `msgfmt --check --check-format`, l10n-lint (0 errors, 0 warnings), svlang anglicism and writing-rule checks, consistency check against batch 8, and focused Hunspell coverage. The reviewed rows and correction readback are in the adjacent PO and JSON files. The TMX files include the 50 current targets; the corrected Komi pair overwrites the stale reviewed target. This re-review adds no new reviewed IDs.
 
-Latest live API snapshot: 48,390 strings across 13 resources, 17,554 reviewed and 30,836 unreviewed. Planetary Features has 506 reviewed and 22,721 unreviewed out of 23,227.
+At this checkpoint, the live API snapshot reported 48,390 strings across 13 resources, 17,554 reviewed and 30,836 unreviewed. Planetary Features had 506 reviewed and 22,721 unreviewed out of 23,227. The concurrent set shares all 50 IDs with batch 8 and does not add to that count.
