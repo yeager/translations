@@ -21027,255 +21027,255 @@ Inställningar → Protokoll → TCP för att använda tabellen.</translation>
     <message>
         <location filename="theme_designer_dialog.cpp" line="185"/>
         <source>&quot;%1&quot; could not be imported.</source>
-        <translation type="unfinished"/>
+        <translation>”%1” kunde inte importeras.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="257"/>
         <source>Your monospace font preference on the Fonts page (%1) overrides the theme&apos;s monospace font, so this setting only applies where that preference is not set. The Packet List sample shows the theme&apos;s font, the Lua Code sample your preference.</source>
-        <translation type="unfinished"/>
+        <translation>Inställningen för teckensnittet med fast breddsteg på sidan Teckensnitt (%1) åsidosätter temats teckensnitt med fast breddsteg. Temats teckensnitt används därför bara där inställningen saknas. Exemplet Paketlista visar temats teckensnitt, medan Lua-kod visar ditt val.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="296"/>
         <source>Lua Code</source>
-        <translation type="unfinished"/>
+        <translation>Lua-kod</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="375"/>
         <source>Save the theme (%1)</source>
-        <translation type="unfinished"/>
+        <translation>Spara temat (%1)</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="466"/>
         <source>Bundled</source>
-        <translation type="unfinished"/>
+        <translation>Inbyggt</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="467"/>
         <source>Personal</source>
-        <translation type="unfinished"/>
+        <translation>Personligt</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="482"/>
         <source>No personal themes yet</source>
-        <translation type="unfinished"/>
+        <translation>Inga personliga teman ännu</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="548"/>
         <location filename="theme_designer_dialog.cpp" line="1323"/>
         <source>The theme &quot;%1&quot; could not be loaded.</source>
-        <translation type="unfinished"/>
+        <translation>Temat ”%1” kunde inte läsas in.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="575"/>
         <source>Bundled with Wireshark, read-only</source>
-        <translation type="unfinished"/>
+        <translation>Inbyggt med Wireshark, skrivskyddat</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="576"/>
         <source>Personal theme, %1.jsonc</source>
-        <translation type="unfinished"/>
+        <translation>Personligt tema, %1.jsonc</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="627"/>
         <source>The theme &quot;%1&quot; has unsaved changes.</source>
-        <translation type="unfinished"/>
+        <translation>Temat ”%1” har osparade ändringar.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="772"/>
         <source>Platform default</source>
-        <translation type="unfinished"/>
+        <translation>Plattformens standardvärde</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="783"/>
         <source>%1 (not installed)</source>
-        <translation type="unfinished"/>
+        <translation>%1 (inte installerat)</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="794"/>
         <source>Default</source>
-        <translation type="unfinished"/>
+        <translation>Standard</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="802"/>
         <source>%1 pt</source>
-        <translation type="unfinished"/>
+        <translation>%1 pt</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="832"/>
         <source>Revert Font</source>
-        <translation type="unfinished"/>
+        <translation>Återställ teckensnittet</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="849"/>
         <source>Regular font</source>
-        <translation type="unfinished"/>
+        <translation>Normalt teckensnitt</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="852"/>
         <source>Monospace font</source>
-        <translation type="unfinished"/>
+        <translation>Teckensnitt med fast breddsteg</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="875"/>
         <source>Saved file</source>
-        <translation type="unfinished"/>
+        <translation>Sparad fil</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="923"/>
         <source>%1 changed, %2 added, %3 removed</source>
-        <translation type="unfinished"/>
+        <translation>%1 ändrade, %2 tillagda, %3 borttagna</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="938"/>
         <source>Not valid: %1 is not a color. The theme cannot be saved.</source>
-        <translation type="unfinished"/>
+        <translation>Ogiltigt: %1 är inte en färg. Temat kan inte sparas.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="945"/>
         <source>Not valid: %1 is required. The theme cannot be saved.</source>
-        <translation type="unfinished"/>
+        <translation>Ogiltigt: %1 är obligatoriskt. Temat kan inte sparas.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="951"/>
         <source>Not valid: the file does not read back unchanged. The theme cannot be saved.</source>
-        <translation type="unfinished"/>
+        <translation>Ogiltigt: filen kunde inte läsas tillbaka oförändrad. Temat kan inte sparas.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="970"/>
         <source>Valid. Parses with the theme parser and reads back unchanged.</source>
-        <translation type="unfinished"/>
+        <translation>Giltigt. Temat kan tolkas och läsas tillbaka oförändrat.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1019"/>
         <source>1 color is not valid. Fix it to save.</source>
-        <translation type="unfinished"/>
+        <translation>En färg är ogiltig. Korrigera den för att spara.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1020"/>
         <source>%1 colors are not valid. Fix them to save.</source>
-        <translation type="unfinished"/>
+        <translation>%1 färger är ogiltiga. Korrigera dem för att spara.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1023"/>
         <source>%1 edited, %2 changed as a consequence. Not saved.</source>
-        <translation type="unfinished"/>
+        <translation>%1 redigerades, %2 ändrades som följd. Inte sparat.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1026"/>
         <source>Loaded with problems. Saving rewrites the file without the invalid entries.</source>
-        <translation type="unfinished"/>
+        <translation>Inläst med problem. Vid en ny sparning skrivs filen om utan de ogiltiga posterna.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1029"/>
         <source>Bundled theme, no changes.</source>
-        <translation type="unfinished"/>
+        <translation>Inbyggt tema, inga ändringar.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1031"/>
         <source>No unsaved changes.</source>
-        <translation type="unfinished"/>
+        <translation>Inga osparade ändringar.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1053"/>
         <source>Save As…</source>
-        <translation type="unfinished"/>
+        <translation>Spara som…</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1059"/>
         <source>Save the theme first.</source>
-        <translation type="unfinished"/>
+        <translation>Spara temat först.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1096"/>
         <source>Not a theme color.</source>
-        <translation type="unfinished"/>
+        <translation>Inte en temafärg.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1108"/>
         <source>Links have no color of their own; they follow %1.</source>
-        <translation type="unfinished"/>
+        <translation>Länkar har ingen egen färg; de följer %1.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1110"/>
         <source>Cleared the color filter to show %1.</source>
-        <translation type="unfinished"/>
+        <translation>Färgfiltret rensades för att visa %1.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1122"/>
         <source>Not a theme color</source>
-        <translation type="unfinished"/>
+        <translation>Inte en temafärg</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1132"/>
         <source>%1  %2</source>
         <extracomment>Theme Designer sample context menu entry: the part a color paints (Text, Background, Border, Link text), then the color name.</extracomment>
-        <translation type="unfinished"/>
+        <translation>%1  %2</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1184"/>
         <source>&lt;b&gt;%1&lt;/b&gt; (links follow it) · %2</source>
         <extracomment>Tooltip over a Theme Designer sample: color name, then the part it paints.</extracomment>
-        <translation type="unfinished"/>
+        <translation>&lt;b&gt;%1&lt;/b&gt; (länkar följer den) · %2</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1185"/>
         <source>&lt;b&gt;%1&lt;/b&gt; · %2</source>
-        <translation type="unfinished"/>
+        <translation>&lt;b&gt;%1&lt;/b&gt; · %2</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1187"/>
         <source>Click to select it in Colors. Right-click for all colors here.</source>
-        <translation type="unfinished"/>
+        <translation>Klicka för att markera den under Färger. Högerklicka för att visa alla färger här.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1212"/>
         <source>The personal themes folder is not available, so the theme cannot be saved.</source>
-        <translation type="unfinished"/>
+        <translation>Mappen för personliga teman är inte tillgänglig, så temat kan inte sparas.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1219"/>
         <source>&quot;%1&quot; is the name of a bundled theme, so the theme cannot be saved under it.</source>
-        <translation type="unfinished"/>
+        <translation>”%1” är namnet på ett inbyggt tema, så temat kan inte sparas med det namnet.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1226"/>
         <source>The theme does not read back unchanged, so it was not saved.</source>
-        <translation type="unfinished"/>
+        <translation>Temat kan inte läsas tillbaka oförändrat, så det sparades inte.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1233"/>
         <source>The theme could not be saved to %1: %2</source>
-        <translation type="unfinished"/>
+        <translation>Temat kunde inte sparas i %1: %2</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1238"/>
         <source>The saved file %1 does not load as a theme.</source>
-        <translation type="unfinished"/>
+        <translation>Den sparade filen %1 läses inte in som ett tema.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1360"/>
         <source>The theme has changes that cannot be saved. Fix or revert them before renaming it.</source>
-        <translation type="unfinished"/>
+        <translation>Temat har ändringar som inte kan sparas. Åtgärda eller återställ dem innan du byter namn på det.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1382"/>
         <source>The theme was saved as %1, but the old file %2 could not be removed.</source>
-        <translation type="unfinished"/>
+        <translation>Temat sparades som %1, men den gamla filen %2 kunde inte tas bort.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1400"/>
         <source>Delete the theme &quot;%1&quot;?</source>
-        <translation type="unfinished"/>
+        <translation>Ta bort temat ”%1”?</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1402"/>
         <source>The file %1 is removed. This cannot be undone.</source>
-        <translation type="unfinished"/>
+        <translation>Filen %1 tas bort. Det går inte att ångra.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1410"/>
         <source>The file %1 could not be removed.</source>
-        <translation type="unfinished"/>
+        <translation>Filen %1 kunde inte tas bort.</translation>
     </message>
     <message>
         <location filename="theme_designer_dialog.cpp" line="1440"/>
