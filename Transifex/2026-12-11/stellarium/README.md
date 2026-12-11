@@ -4,17 +4,17 @@ Review snapshot: 2026-12-11. Source checkout: Stellarium 26.3, upstream `stellar
 
 ## Current Transifex status
 
-The latest full API readback on 2026-12-11 reports 48,390 translated strings: 17,429 reviewed and 30,961 unreviewed. Planetary Features has 381 of 23,227 strings reviewed and 22,846 remaining; the fresh snapshots and 13-resource statistics are in `planetary-features-live-after-batch-006-2026-12-11.json.gz`, `planetary-features-unreviewed-after-batch-006-2026-12-11.json.gz`, and `stats-live-current.json`. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
+The latest full API readback on 2026-12-11 reports 48,390 translated strings: 17,504 reviewed and 30,886 unreviewed. Planetary Features has 456 of 23,227 strings reviewed and 22,771 remaining; the fresh snapshots and 13-resource statistics are in `planetary-features-live-after-batch-007-2026-12-11.json.gz`, `planetary-features-unreviewed-after-batch-007-2026-12-11.json.gz`, and `stats-live-current.json`. All strings are translated. Eight resources are fully reviewed; five still need line-by-line review. Resource counts were refreshed from Transifex:
 
 | Resource | Translated | Reviewed | Remaining |
 | --- | ---: | ---: | ---: |
-| Planetary features | 23,227 | 381 | 22,846 |
+| Planetary features | 23,227 | 456 | 22,771 |
 | Sky cultures | 11,938 | 8,589 | 3,349 |
 | Sky | 2,148 | 0 | 2,148 |
 | Stellarium | 7,966 | 6,742 | 1,224 |
 | Sky-culture descriptions | 1,435 | 41 | 1,394 |
 
-`stats-live-after-planetary-batch-003.json` contains the latest full 13-resource API statistics; the batch 1 and 2 files are earlier checkpoints. `live-rows.json.gz` and `live-rows-after.json.gz` are earlier full-project snapshots. The newest planetary-features full-row snapshot is `planetary-features-live-after-batch-003-2026-12-11.json.gz`; the remaining unreviewed rows are isolated in `planetary-features-unreviewed-after-batch-003-2026-12-11.json.gz`. The final website batch is recorded in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
+`stats-live-current.json` contains the latest full 13-resource API statistics; the batch 1 and 2 files are earlier checkpoints. `live-rows.json.gz` and `live-rows-after.json.gz` are earlier full-project snapshots. The newest planetary-features full-row snapshot is `planetary-features-live-after-batch-007-2026-12-11.json.gz`; the remaining unreviewed rows are isolated in `planetary-features-unreviewed-after-batch-007-2026-12-11.json.gz`. The final website batch is recorded in `reviewed-github-io-final.json` and `github-io-final.sv.po`.
 
 ## Completed website review
 
@@ -70,6 +70,14 @@ The source for Chimon-mana Tessera says “Hopi (SW USA) goddess of insane.” T
 The next 50 unreviewed rows were checked against source and context, marked reviewed, and read back exactly from Transifex. Five translations were improved: the underground deity description, the Earth-science occupation, the tanka poet description, Turnus’s soldier, and the Swedish title for Shakespeare’s *All's Well That Ends Well*. Their current targets are recorded in the batch PO and API readback.
 
 QA: `svlang svengelska`, `svlang skrivregler` and `msgfmt --check --check-format` completed without issues. `l10n-lint` reported one punctuation warning for the Swedish placement of the final period outside the quotation marks around the play title; the remaining two notices are unchanged official feature names. Reference notes are in `references-batch-006.md`.
+
+## Planetary-features review, batch 7
+
+The next 50 entries were reviewed against their source and feature context, updated where needed, marked reviewed, and individually read back from Transifex. Two descriptions were improved: the unknown Roman writer's lifespan now uses the Swedish form “levnadsår okända–ca 50 f.Kr.”, and the Norse deity is described as a “listig gud” rather than with the English-derived “trickstergud”. The remaining official feature names and accepted translations were checked and retained.
+
+A live snapshot also showed 25 further entries newly marked reviewed by other contributors during this batch. Their translations were inspected against source and context, recorded in `planetary-features-concurrent-after-batch-007.sv.po`, and added to TMX without re-uploading. The fresh resource count is 456/23,227 reviewed, with 22,771 remaining. The full project API count is 17,504 reviewed and 30,886 unreviewed across 13 resources.
+
+QA for the 50-row batch: `msgfmt --check --check-format`, `l10n-lint --language sv --terminology`, `svlang svengelska` and `svlang skrivregler` pass. The four source-identical entries are official feature names. Batch 7's exact API readback is in `planetary-features-batch-007-api-readback.json`; the separate current snapshot contains the 25 concurrent reviews.
 
 ## Concurrent reviews reconciled
 
