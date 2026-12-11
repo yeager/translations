@@ -148,3 +148,80 @@ Underlag, API-kvitto, PO-fil, QA-utdata och batch-TMX finns sparade i denna kata
 - API:ts helhetsstatistik visar 11 231 översatta av 11 579, 348 tomma och 0 markerade som granskade.
 
 Underlag, API-kvitto, PO-fil, QA-utdata och batch-TMX finns sparade i denna katalog.
+
+
+## Munchy-batch
+
+- Granskade samtliga 84 tomma strängar i `munchy` rad för rad. Inga exakta nyckel-/källtextdubbletter fanns i andra resurser.
+- Källans stavfel `missle`, `ballastic` och `lazers` normaliserades i översättningen till korrekta svenska former. Fraktions-, figur- och nivånamn behölls; generiska enhetsnamn och kommandon översattes i RTS-kontext.
+- Läste tillbaka alla 84 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 84 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel. Hunspell flaggar främst egennamn och speltermer; inga lades till utan separat verifiering.
+- API:ts helhetsstatistik visar 11 315 översatta av 11 579, 264 tomma och 0 markerade som granskade.
+
+Underlag, API-kvitto, PO-fil, QA-utdata och batch-TMX finns sparade i denna katalog.
+
+
+## Prax-batch
+
+- Granskade samtliga 77 tomma strängar i `prax` rad för rad; inga exakta nyckel-/källtextdubbletter fanns.
+- Matchande TMX-termer för `wyvern` och `grand master` bedömdes i fantasykontext och översattes som `wyvern` respektive `Stormästare`. Fem källsträngar med kolon i attackkommandon fick motsvarande svenska menyprefix.
+- Läste tillbaka alla 77 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 77 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem efter interpunktionsanpassning, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel.
+- API:ts helhetsstatistik visar 11 392 översatta av 11 579, 187 tomma och 0 markerade som granskade.
+
+## Munchy-batch
+
+- Granskade samtliga 84 tomma strängar i `munchy` rad för rad. Inga exakta nyckel-/källtextdubbletter fanns i andra resurser.
+- Källans stavfel `missle`, `ballastic` och `lazers` normaliserades i översättningen till korrekta svenska former. Fraktions-, figur- och nivånamn behölls; generiska enhetsnamn och kommandon översattes i RTS-kontext.
+- Läste tillbaka alla 84 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 84 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel. Hunspell flaggar främst egennamn och speltermer; inga lades till utan separat verifiering.
+- API:ts helhetsstatistik visar 11 315 översatta av 11 579, 264 tomma och 0 markerade som granskade.
+
+## Imperial 2 Plus-batch
+
+- Granskade samtliga 72 tomma strängar i `imperial_2_plus` rad för rad. En exakt nyckel-/källtextdubblett fanns i `crimson_maidens`; totalt översattes 73 poster i två resurser.
+- TMX-termen `keep` bedömdes i byggnadskontext och översattes som `Borg`. Steampunk-, kinesiska och marina enhetsnamn hölls konsekventa med modkontexten.
+- Läste tillbaka alla 73 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 73 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel.
+- API:ts helhetsstatistik visar 11 465 översatta av 11 579, 114 tomma och 0 markerade som granskade.
+
+Underlag, API-kvitton, PO-filer, QA-utdata och batch-TMX-filer finns sparade i denna katalog.
+
+
+## VBro's Pack 5-batch
+
+- Granskade samtliga 36 tomma strängar i `vbros_pack_5` rad för rad. Inga exakta nyckel-/källtextdubbletter eller befintliga TMX-träffar fanns.
+- Dinosaurienamn och nivånamn behölls som egennamn; källans stavfel `monsterous` normaliserades till `Monstruös`. Kommandon översattes med konsekventa verb för att skapa, kläcka och samla.
+- Läste tillbaka alla 36 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 36 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel.
+- API:ts helhetsstatistik visar 11 501 översatta av 11 579, 78 tomma och 0 markerade som granskade.
+
+Underlag, API-kvitto, PO-fil, QA-utdata och batch-TMX finns sparade i denna katalog.
+
+
+## Crimson Maidens-batch
+
+- Granskade samtliga 19 tomma strängar i `crimson_maidens` rad för rad. Inga exakta nyckel-/källtextdubbletter eller befintliga TMX-träffar fanns.
+- Enhetsförkortningarna APC AA och MRLS återgavs som etablerade militära beteckningar; kontextbundna kommandon översattes som gruppering, utbildning, beställning och värvning.
+- Läste tillbaka alla 19 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 19 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
+- Kvalitetskontroller: `msgfmt --check` godkänd, `l10n-lint --terminology` utan problem, `svlang svengelska` utan träffar och `svlang skrivregler` utan fel.
+- API:ts helhetsstatistik visar 11 520 översatta av 11 579, 59 tomma och 0 markerade som granskade.
+
+## Insanity-batcher
+
+- Granskade 19 tomma källsträngar i var och en av `insanity`, `insanity_d` och `insanity_h`. Alla 19 nycklar och källtexter är identiska mellan resurserna; samma översättningar användes för sammanlagt 57 poster. D- och H-suffixen avser skadevarianter och ändrar inte byggnadsnamnen.
+- Översatte fraktionsspecifika baracker, fabriker, hangarer, torn och byggkommandon. Fraktionsnamnen Alliance, Renegade, Republic och Shadow kontrollerades mot modbeskrivningen.
+- Läste tillbaka alla 57 poster från Transifex API och verifierade exakta måltexter. Batch-TMX har 57 unika ID:n, XML-validerades och lades till i `sv-transifex-reviewed.tmx` på rotnivån i swedish-tm.
+- `msgfmt --check`, `l10n-lint --terminology`, `svlang svengelska` och `svlang skrivregler` passerade för alla tre katalogerna.
+- API:ts helhetsstatistik visar 11 577 översatta av 11 579, 2 tomma och 0 markerade som granskade.
+
+Underlag, API-kvitton, PO-filer, QA-utdata och batch-TMX-filer finns sparade i denna katalog.
+
+
+## Slutkontroll av hela projektet
+
+- Granskningen omfattade samtliga 11 579 strängar i samtliga 55 resurser i MegaGlest Mods: Techtrees. Fullständig Transifex API-synk efter sista skrivningen visar 11 579 översatta, 0 tomma och 0 markerade som granskade (kontot saknar granskarroll).
+- De sista posterna var `red crystal` → `Röd kristall` i `base_battle` och `ming dynasty` → `Mingdynastin` i `ming_dynasty`. Båda lästes tillbaka från API:t och lades i separat TMX samt master-TMX.
+- Alla batch-TMX-filer har XML-validerats och unika Transifex-ID:n. Masterfilen ligger i swedish-tm-repots rot. Översättningsunderlag, kvitton och QA-utdata ligger i translations-repot.
+
+Granskningen av projektets tomma strängar är därmed komplett.
