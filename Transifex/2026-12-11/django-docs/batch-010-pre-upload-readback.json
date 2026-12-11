@@ -1,0 +1,212 @@
+[
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a1d98d592d02437ac83c43a618c5f2a0:l:sv",
+    "source": "Instantiating :class:`GDALRaster` from untrusted input allows an attacker to write a file or make a network request.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f0ee5de3e8ff82b5862c95e05a08ca40:l:sv",
+    "source": "To mitigate this, :ref:`spatial lookups <spatial-lookups-intro>` prevent ``bytes``, ``str``, :class:`pathlib.Path`, and ``dict`` values from reaching :class:`GDALRaster` altogether. To use these types with lookups, wrap them explicitly with :class:`GDALRaster`, indicating that the value is trusted.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:87aba40878bdb16d14888beedfaa1019:l:sv",
+    "source": ":class:`~django.contrib.gis.db.models.RasterField` accepts these input types and implicitly converts them into :class:`GDALRaster` objects. However, ``dict`` objects and JSON strings must use the default ``\"MEM\"`` driver. This restriction prevents file writes, but does not prevent network requests. Do not assign untrusted input to :class:`~django.contrib.gis.db.models.RasterField` without custom validation. To use another driver with trusted input, explicitly wrap the value in :class:`GDALRaster`.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9b709425368bfdfd560d8f8a0892a502:l:sv",
+    "source": "When validating geometry inputs, the :class:`~django.contrib.gis.forms.GeometryField` form field will reject raster values.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fa9653a4cc050afc1cac4e25bbbaf416:l:sv",
+    "source": "Rejecting non-default drivers when assigning ``ds_input`` dictionaries (or their JSON string equivalents) to ``RasterField`` was added.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:afad81b86c7a5af55dadd931bdebf9d2:l:sv",
+    "source": "maximum number of nested geometry collections accepted before parsing is refused",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a1328328c2ba01e1dbcf23de7da253d5:l:sv",
+    "source": "For the GeoJSON format, the SRID is set based on the ``crs`` member. If ``crs`` isn't provided, the SRID defaults to 4326. (The ``crs`` member was :rfc:`removed <7946#section-4>` from the GeoJSON spec, and some clients consider it invalid.)",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f05bfc7e80a5a30424a44cff0ec59768:l:sv",
+    "source": "References to external ``crs`` definitions not allowed",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e0acea4b297a2850fafe7b91c06dc960:l:sv",
+    "source": "A ``SuspiciousOperation`` is raised before forwarding inputs to GDAL when a CRS reference to an external resource is found.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d282d8d0e9c376fb3ec83d839b26b6d1:l:sv",
+    "source": "Raising ``SuspiciousOperation`` for external coordinate reference systems was added.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b450504bedc67f9b088d6a53a0298db4:l:sv",
+    "source": "By default, ``RasterField`` sets :attr:`~django.db.models.Field.editable` to ``False``, in which case it can't be included in a :class:`~django.forms.ModelForm`. Before including it in a form, see :ref:`raster security considerations <raster-security>` and implement custom validation.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:83ea8559a78a5a88c7130b59f2e7fa9c:l:sv",
+    "source": "Defaulting ``editable`` to ``False`` was added.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e87c12e1a444cfd340a25a5c143a200c:l:sv",
+    "source": "Setting the SRID to ``-1`` disables automatic SRID transformations when saving geometries. The assigned geometry's SRID is set to ``-1``, discarding any explicit SRID it had.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a0bdc911bde7c95af4996900c55e64c7:l:sv",
+    "source": "This option is forwarded to the :attr:`form field <django.contrib.gis.forms.Field.max_geom_collections>` generated for this model field, bounding the geometry collection nesting depth in submitted WKB/WKT inputs before raising :exc:`ValueError`. Since spatial field assignments are lazy, it is also checked when values are accessed, e.g. when saving an instance, but not when read from a database. It defaults to ``198``.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a752882ca242929f6a9ebae5dc923fa7:l:sv",
+    "source": "Connection pooling allows connections to be reused across threads, reducing connection setup overhead. When enabled, Django maintains a separate pool for each database alias in each process. Closing a Django database connection returns it to the pool for reuse.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7755d93e42250a3809da329e09d8b79a:l:sv",
+    "source": "Connection pooling is supported only with `psycopg`_ and requires ``psycopg[pool]`` (which installs :pypi:`psycopg-pool`).",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1311bc89e1f44c125f083de0eb7740b4:l:sv",
+    "source": "To enable connection pooling, set ``\"pool\"`` in the :setting:`OPTIONS` part of your database configuration in :setting:`DATABASES` to a dictionary of options to pass to :class:`~psycopg:psycopg_pool.ConnectionPool`, or to ``True`` to use the :class:`~psycopg:psycopg_pool.ConnectionPool` defaults::",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:38adae17885f9d1482df23a759248b3c:l:sv",
+    "source": "The :setting:`CONN_MAX_AGE` setting must be ``0`` when connection pooling is enabled. Configure connection lifetime with the ``max_lifetime`` pool option instead.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b1637a7e5eae63c6aab8dc4ab5ca3ac3:l:sv",
+    "source": "Unless a ``check`` callback is provided in the pool options, :setting:`CONN_HEALTH_CHECKS` determines whether connections are checked when retrieved from the pool.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c2a9dde2d467457c2141ad0eafd18e80:l:sv",
+    "source": "Changing an object's primary key and saving it does not change the original object in the database. If another object already has the new primary key, that object is updated. Otherwise, a new object is created.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7c913299f46f8775e55942c73aca779d:l:sv",
+    "source": "Inherits all attributes and methods from :class:`FileField`, and also provides ``height`` and ``width`` attributes. No additional image-specific validation is performed at the model field level.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8bcd2613b99bbac692c37d3f672e1bd8:l:sv",
+    "source": "To facilitate querying on ``height`` and ``width``, :class:`ImageField` has the following optional arguments:",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:74f63808994152ec35bcc50280c41207:l:sv",
+    "source": "Object key order is not guaranteed to be preserved",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3c2275e84aa6db940f97bb4a017c99ca:l:sv",
+    "source": "JSON objects are unordered collections of key/value pairs (:rfc:`8259`). Although Python's :class:`dict` preserves insertion order, you should not rely on ``JSONField`` preserving that order when storing and retrieving data.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:97ebb3706ff4148a696eafc3fa50dfa2:l:sv",
+    "source": "PostgreSQL has two native JSON based data types: ``json`` and ``jsonb``. The main difference between them is how they are stored and how they can be queried. PostgreSQL's ``json`` field is stored as the original string representation of the JSON and must be decoded on the fly when queried based on keys. The ``jsonb`` field is stored based on the actual structure of the JSON, which allows indexing but doesn't preserve the order of object keys. The trade-off is a small additional cost on writing to the ``jsonb`` field. ``JSONField`` uses ``jsonb``.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8fe07c61f1d7bb8078ff61b8a4da1411:l:sv",
+    "source": "For more details, see PostgreSQL's `documentation on JSON types <https://www.postgresql.org/docs/current/datatype-json.html>`_.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:90a518ed1dc8296987b9b344a8e02884:l:sv",
+    "source": "Support for ``from_db()`` methods that do not accept the ``fetch_mode`` keyword argument is deprecated and will be removed in Django 2028.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f00fd4a9a818db46faebfab936d02f44:l:sv",
+    "source": "``NULL`` values and three-valued logic",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d48a0e54dbacb059c0aded5b33a614d2:l:sv",
+    "source": "When passing a ``QuerySet`` to the :lookup:`in` lookup, ensure the subquery does not return ``NULL`` values. See :ref:`this note <null-and-three-valued-logic>` for details.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d6ea35d14de8a292528c37d4a8eb94c1:l:sv",
+    "source": "Calling ``select_related()`` with no arguments is deprecated, and support for it will be removed in Django 2028. Specify the fields to fetch instead.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  }
+]

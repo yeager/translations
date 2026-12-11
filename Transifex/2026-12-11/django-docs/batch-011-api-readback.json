@@ -1,0 +1,156 @@
+[
+  {
+    "id": "o:django:p:django-docs:r:reference:s:22649504547d02b60b8f3bffd7a46468:l:sv",
+    "source": "When using a subquery (a ``QuerySet``) on the right-hand side of an ``__in`` lookup, if the subquery returns any ``NULL`` values, it can produce unexpected results due to SQL's three-valued logic.",
+    "target": "Om en underfråga (en ``QuerySet``) på högersidan av en ``__in``-uppslagning returnerar något ``NULL``-värde kan resultatet bli oväntat på grund av SQL:s trevärda logik.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f4487681b1787ef06c262805a010d742:l:sv",
+    "source": "For example, when using ``exclude(field__in=subquery)``, if the subquery returns even a single ``NULL`` value, the SQL ``NOT IN`` comparison evaluates to ``UNKNOWN`` for all rows, resulting in an empty queryset.",
+    "target": "Om du till exempel använder ``exclude(field__in=subquery)`` och underfrågan returnerar ett enda ``NULL``-värde utvärderas SQL-jämförelsen ``NOT IN`` till ``UNKNOWN`` för alla rader, vilket ger en tom frågeuppsättning.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ab61bb641cd7808db8b653fb5e3eedad:l:sv",
+    "source": "To avoid this, filter out ``NULL`` values from the subquery::",
+    "target": "Undvik detta genom att filtrera bort ``NULL``-värden från underfrågan::",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d1b179bfb35661419fdfbe260c6cceac:l:sv",
+    "source": "Alternatively, rewrite the query to use a NULL-safe :class:`~django.db.models.Exists` subquery.",
+    "target": "Du kan också skriva om frågan så att den använder en NULL-säker :class:`~django.db.models.Exists`-underfråga.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:45fd77f41f40883473f505271f1e7b6e:l:sv",
+    "source": "The maximum size in bytes that a request body may be before a :exc:`~django.core.exceptions.SuspiciousOperation` (``RequestDataTooBig``) is raised. The size check occurs when you access ``request.body`` or ``request.POST``. For ``request.POST``, the size check uses the total request size without the file upload data (``request.FILES``). For ``request.body``, the size check uses the total raw request payload. The payload includes the file upload data. You can set this to ``None`` to disable the check. Applications that are expected to receive unusually large form posts should tune this setting.",
+    "target": "Den största storlek i byte som en begäranskropp får ha innan :exc:`~django.core.exceptions.SuspiciousOperation` (``RequestDataTooBig``) utlöses. Storleken kontrolleras när du använder ``request.body`` eller ``request.POST``. För ``request.POST`` räknas den totala begärans storlek utan filuppladdningsdata (``request.FILES``). För ``request.body`` räknas den totala råa nyttolasten, inklusive filuppladdningsdata. Sätt värdet till ``None`` för att inaktivera kontrollen. Program som väntas ta emot ovanligt stora formulärinlägg bör justera den här inställningen.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9e81638a62913b1c01dbcac22ec9bca8:l:sv",
+    "source": "This setting is deprecated and will be removed in Django 2028. Its replacement is :setting:`BACKEND <MAILERS-BACKEND>` in the :setting:`MAILERS` ``\"default\"`` configuration. See :ref:`migrating-to-mailers`.",
+    "target": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med :setting:`BACKEND <MAILERS-BACKEND>` i konfigurationen ``\"default\"`` för :setting:`MAILERS`. Se :ref:`migrating-to-mailers`.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:00744b1eb75f4a85320524cc25fb4e31:l:sv",
+    "source": "This setting is deprecated and will be removed in Django 2028. Its replacement is ``\"file_path\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` in a :setting:`MAILERS` definition that uses the file email backend. See :ref:`migrating-to-mailers`.",
+    "target": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"file_path\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder filbackend för e-post. Se :ref:`migrating-to-mailers`.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c65ba69e17768eee985dd2f1ac819401:l:sv",
+    "source": "This setting is deprecated and will be removed in Django 2028. Its replacement is ``\"host\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` in a :setting:`MAILERS` definition that uses the SMTP email backend. See :ref:`migrating-to-mailers`.",
+    "target": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"host\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-backend för e-post. Se :ref:`migrating-to-mailers`.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2bc3f35aafd911a5eec23301966721ab:l:sv",
+    "source": "This setting is deprecated and will be removed in Django 2028. Its replacement is ``\"password\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` in a :setting:`MAILERS` definition that uses the SMTP email backend. See :ref:`migrating-to-mailers`.",
+    "target": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"password\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-backend för e-post. Se :ref:`migrating-to-mailers`.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e15c594b886a8681ff876e26f8383133:l:sv",
+    "source": "This setting is deprecated and will be removed in Django 2028. Its replacement is ``\"username\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` in a :setting:`MAILERS` definition that uses the SMTP email backend. See :ref:`migrating-to-mailers`.",
+    "target": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"username\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-backend för e-post. Se :ref:`migrating-to-mailers`.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d842bcfdb759df13e2060af245f7705b:l:sv",
+    "source": "This setting is deprecated and will be removed in Django 2028. Its replacement is ``\"port\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` in a :setting:`MAILERS` definition that uses the SMTP email backend. See :ref:`migrating-to-mailers`.",
+    "target": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"port\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-backend för e-post. Se :ref:`migrating-to-mailers`.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:19a17bf3827d8dc4bf1d132269e59c71:l:sv",
+    "source": "This setting is deprecated and will be removed in Django 2028. Its replacement is ``\"use_tls\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` in a :setting:`MAILERS` definition that uses the SMTP email backend. See :ref:`migrating-to-mailers`.",
+    "target": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"use_tls\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-backend för e-post. Se :ref:`migrating-to-mailers`.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4956e24b1b73979e2ea6427f9d62bc7c:l:sv",
+    "source": "This setting is deprecated and will be removed in Django 2028. Its replacement is ``\"use_ssl\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` in a :setting:`MAILERS` definition that uses the SMTP email backend. See :ref:`migrating-to-mailers`.",
+    "target": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"use_ssl\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-backend för e-post. Se :ref:`migrating-to-mailers`.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:07eaff4c1a7fac8f0ea68722e0465a5f:l:sv",
+    "source": "This setting is deprecated and will be removed in Django 2028. Its replacement is ``\"ssl_certfile\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` in a :setting:`MAILERS` definition that uses the SMTP email backend. See :ref:`migrating-to-mailers`.",
+    "target": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"ssl_certfile\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-backend för e-post. Se :ref:`migrating-to-mailers`.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ed6cdac7f472ca5ba714ce8c51e6f007:l:sv",
+    "source": "This setting is deprecated and will be removed in Django 2028. Its replacement is ``\"ssl_keyfile\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` in a :setting:`MAILERS` definition that uses the SMTP email backend. See :ref:`migrating-to-mailers`.",
+    "target": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"ssl_keyfile\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-backend för e-post. Se :ref:`migrating-to-mailers`.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bb7f869edea28d3647a571a9b43ead40:l:sv",
+    "source": "This setting is deprecated and will be removed in Django 2028. Its replacement is ``\"timeout\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` in a :setting:`MAILERS` definition that uses the SMTP email backend. See :ref:`migrating-to-mailers`.",
+    "target": "Den här inställningen är föråldrad och tas bort i Django 2028. Ersätt den med ``\"timeout\"`` under :setting:`OPTIONS <MAILERS-OPTIONS>` i en :setting:`MAILERS`-definition som använder SMTP-backend för e-post. Se :ref:`migrating-to-mailers`.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:73a8adb2a688806b3fd05cbf5dbf4670:l:sv",
+    "source": "In Django 2028, the default value will change from \"Not defined\" to ``{}``. Until then, if ``MAILERS`` is not defined in the project's settings, Django will create a ``\"default\"`` mailer using the :setting:`EMAIL_BACKEND` setting. Projects can opt into the Django 2028 behavior at any time by adding ``MAILERS`` and removing ``EMAIL_BACKEND`` from their settings. See :ref:`migrating-to-mailers-settings`.",
+    "target": "I Django 2028 ändras standardvärdet från ”Not defined” till ``{}``. Fram till dess skapar Django en ``\"default\"``-motor för e-postutskick som använder inställningen :setting:`EMAIL_BACKEND` om ``MAILERS`` inte har angetts i projektets inställningar. Projekt kan när som helst välja beteendet i Django 2028 genom att lägga till ``MAILERS`` och ta bort ``EMAIL_BACKEND`` från inställningarna. Se :ref:`migrating-to-mailers-settings`.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f9338f3e2b0a51c893cd0036b9881033:l:sv",
+    "source": "This transitional setting will be removed in Django 2028, when legacy signed cookies will no longer be accepted.",
+    "target": "Den här övergångsinställningen tas bort i Django 2028, då äldre signerade kakor inte längre godtas.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d8f22cbf087f477e6761989018e6f244:l:sv",
+    "source": "This setting will be removed in Django 2028. To use a custom default blank choice label, override ``django.db.models.fields.BLANK_CHOICE_LABEL`` in the app's ``ready()`` method.",
+    "target": "Den här inställningen tas bort i Django 2028. Om du vill använda en egen standardetikett för ett tomt val åsidosätter du ``django.db.models.fields.BLANK_CHOICE_LABEL`` i appens metod ``ready()``.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d9ef05d4bc713fd0f365c9d1523bd1c2:l:sv",
+    "source": "The earliest time the ``Task`` will be executed. This can be a timezone-aware :class:`datetime <datetime.datetime>`, or ``None`` if not constrained. Defaults to ``None``.",
+    "target": "Tidigaste tidpunkt då ``Task`` körs. Värdet kan vara ett tidszonsmedvetet :class:`datetime <datetime.datetime>` eller ``None`` om ingen begränsning finns. Standardvärdet är ``None``.",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:578f0d5866645910bc17ab091bc3335a:l:sv",
+    "source": "The default protocol when none is provided will change from HTTP to HTTPS in Django 2028. Hence, the output will become:",
+    "target": "Standardprotokollet ändras från HTTP till HTTPS i Django 2028 när inget protokoll anges. Resultatet blir då:",
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:792ec0260ad339bd43b92540cc691c34:l:sv",
+    "source": "UTC offsets aren't supported; if ``value`` describes one, the offset is ignored and a naive :class:`datetime.time` is returned.",
+    "target": "UTC-offset stöds inte. Om ``value`` anger en sådan ignoreras offseten och ett naivt :class:`datetime.time` returneras.",
+    "reviewed": false,
+    "fuzzy": null
+  }
+]

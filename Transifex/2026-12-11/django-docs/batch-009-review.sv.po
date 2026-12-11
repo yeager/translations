@@ -1,0 +1,257 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Django Software Foundation and contributors
+# This file is distributed under the same license as the Django package.
+#
+# Translators:
+# Daniel Nylander <po@danielnylander.se>, 2025
+msgid ""
+msgstr ""
+"Project-Id-Version: django-docs\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 07:42-0600\n"
+"PO-Revision-Date: 2013-04-02 20:01+0000\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>, 2025\n"
+"Language-Team: Swedish (http://app.transifex.com/django/django-docs/language/sv/)\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../../../../sources/6.1/docs/ref/checks.txt:87
+msgid "``gis``: Checks :mod:`django.contrib.gis` configuration."
+msgstr "``gis``: Kontrollerar konfigurationen för :mod:`django.contrib.gis`."
+
+#: ../../../../sources/6.1/docs/ref/checks.txt:102
+msgid "The ``gis`` tag was added."
+msgstr "Taggen ``gis`` lades till."
+
+#: ../../../../sources/6.1/docs/ref/checks.txt:242
+msgid ""
+"**fields.W225**: ``null`` has no effect on ``GeneratedField``. *This check "
+"is removed in Django 6.1.2.*"
+msgstr ""
+"**fields.W225**: ``null`` påverkar inte ``GeneratedField``. *Den här "
+"kontrollen tas bort i Django 6.1.2.*"
+
+#: ../../../../sources/6.1/docs/ref/checks.txt:967
+msgid ""
+"The following checks are performed when using :mod:`django.contrib.gis`:"
+msgstr "Följande kontroller utförs när :mod:`django.contrib.gis` används:"
+
+#: ../../../../sources/6.1/docs/ref/checks.txt:969
+msgid ""
+"**gis.W001**: The installed version of GDAL does not allow blocking file and"
+" network access. Upgrade to GDAL 3.9 or higher to receive protection against"
+" malicious spatial references."
+msgstr ""
+"**gis.W001**: Den installerade GDAL-versionen kan inte blockera fil- och "
+"nätverksåtkomst. Uppgradera till GDAL 3.9 eller senare för att skydda dig "
+"mot skadliga geografiska referenser."
+
+#: ../../../../sources/6.1/docs/ref/contrib/auth.txt:780
+msgid ""
+"It checks if the authentication backend stored in the session is present in "
+":setting:`AUTHENTICATION_BACKENDS`. If so, it uses the backend's "
+"``get_user()`` method to retrieve the user model instance and then verifies "
+"the session by calling the user model's "
+":meth:`~django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash` "
+"method. If the verification fails and :setting:`SECRET_KEY_FALLBACKS` are "
+"provided, it verifies the session against each fallback key using "
+":meth:`~django.contrib.auth.models.AbstractBaseUser. "
+"get_session_auth_fallback_hash`."
+msgstr ""
+"Kontrollerar om autentiseringsbackend som lagrats i sessionen finns i "
+":setting:`AUTHENTICATION_BACKENDS`. I så fall hämtar den användarmodellens "
+"instans med backendens metod ``get_user()`` och verifierar sedan sessionen "
+"genom att anropa användarmodellens metod "
+":meth:`~django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash`. "
+"Om verifieringen misslyckas och :setting:`SECRET_KEY_FALLBACKS` har angetts "
+"verifieras sessionen mot varje reservnyckel med "
+":meth:`~django.contrib.auth.models.AbstractBaseUser. "
+"get_session_auth_fallback_hash`."
+
+#: ../../../../sources/6.1/docs/ref/contrib/contenttypes.txt:119
+msgid ""
+"Returns the model class represented by this "
+":class:`~django.contrib.contenttypes.models.ContentType` instance, or "
+"``None`` in case of a stale content type for a deleted model."
+msgstr ""
+"Returnerar modellklassen som representeras av den här instansen av "
+":class:`~django.contrib.contenttypes.models.ContentType`, eller ``None`` om "
+"innehållstypen är inaktuell eftersom modellen har tagits bort."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/db-api.txt:90
+msgid ""
+"When creating raster models, the raster field will implicitly convert the "
+"input into a :class:`~django.contrib.gis.gdal.GDALRaster` using lazy-"
+"evaluation. The raster field will therefore accept almost any input that is "
+"accepted by the :class:`~django.contrib.gis.gdal.GDALRaster` constructor."
+msgstr ""
+"När rastermodeller skapas konverterar rasterfältet automatiskt indata till "
+":class:`~django.contrib.gis.gdal.GDALRaster` vid behov. Därför godtar "
+"rasterfältet nästan all indata som konstruktorn för "
+":class:`~django.contrib.gis.gdal.GDALRaster` godtar."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/db-api.txt:139
+msgid ""
+"The only inputs :class:`~django.contrib.gis.db.models.RasterField` rejects "
+"that :class:`~django.contrib.gis.gdal.GDALRaster` would otherwise accept are"
+" ``dict`` objects or JSON strings that do not use the default ``\"MEM\"`` "
+"driver:"
+msgstr ""
+"Den enda indata som :class:`~django.contrib.gis.db.models.RasterField` "
+"avvisar, men som :class:`~django.contrib.gis.gdal.GDALRaster` annars skulle "
+"godta, är ``dict``-objekt eller JSON-strängar som inte använder "
+"standarddrivrutinen ``\"MEM\"``:"
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/db-api.txt:163
+msgid ""
+"This precaution makes it harder to mishandle user-supplied ``dict`` objects "
+"and JSON strings, but it does not prevent every possible security concern. "
+"See :ref:`raster security considerations <raster-security>` before accepting"
+" untrusted input."
+msgstr ""
+"Den här försiktighetsåtgärden minskar risken för felaktig hantering av "
+"användarstyrda ``dict``-objekt och JSON-strängar, men den förebygger inte "
+"alla tänkbara säkerhetsproblem. Läs :ref:`säkerhetsaspekter för raster "
+"<raster-security>` innan du godtar otillförlitlig indata."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/db-api.txt:170
+msgid ""
+"``dict`` objects and JSON strings were restricted to the ``\"MEM\"`` driver."
+msgstr ""
+"Användningen av ``dict``-objekt och JSON-strängar begränsades till "
+"drivrutinen ``\"MEM\"``."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/db-api.txt:181
+msgid ""
+"Filters on 'normal' fields (e.g. :class:`~django.db.models.CharField`) may "
+"be chained with those on geographic fields. Geographic lookups accept "
+"geometry and raster input on both sides, and input types can be mixed freely"
+" in most cases. However, unlike assignments to model fields, with lookups, "
+"types such as ``bytes``, ``str``, :class:`pathlib.Path`, and ``dict`` must "
+"be wrapped by :class:`~django.contrib.gis.gdal.GDALRaster` to signify that "
+"the potential for file writing or network fetching is acceptable. For the "
+"rationale, see :ref:`raster security considerations <raster-security>`."
+msgstr ""
+"Filter på vanliga fält (t.ex. :class:`~django.db.models.CharField`) kan "
+"kedjas ihop med filter på geografiska fält. Geografiska uppslagningar tar "
+"emot geometri- och rasterindata på båda sidor, och i de flesta fall kan "
+"indatatyper blandas fritt. Till skillnad från tilldelning till modellfält "
+"måste dock datatyper som ``bytes``, ``str``, :class:`pathlib.Path` och "
+"``dict`` omslutas av :class:`~django.contrib.gis.gdal.GDALRaster` vid "
+"uppslagningar. Detta markerar att eventuell filskrivning eller hämtning via "
+"nätverket är tillåten. Läs om bakgrunden i :ref:`säkerhetsaspekter för "
+"raster <raster-security>`."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/forms-api.txt:50
+msgid ""
+"The limit bounds the nesting depth for well-known text (WKT), well-known "
+"binary (WKB), and hex-encoded WKB. For GeoJSON, the limit is not applied at "
+"all, since GDAL parses that input type instead."
+msgstr ""
+"Gränsen begränsar nästlingsdjupet för well-known text (WKT), well-known "
+"binary (WKB) och hex-kodad WKB. Den tillämpas inte alls på GeoJSON, eftersom"
+" GDAL hanterar parsningen av den indatatypen."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/functions.txt:459
+msgid ""
+"Set this to ``True`` if you want the coordinate reference system to be "
+"included in the returned GeoJSON. Ignored on MySQL < 9.5, MariaDB, and "
+"Oracle."
+msgstr ""
+"Sätt detta till ``True`` om koordinatreferenssystemet ska tas med i GeoJSON-"
+"resultatet. Ignoreras i MySQL < 9.5, MariaDB och Oracle."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:97
+msgid "**Use with trusted data only**"
+msgstr "**Använd endast med betrodda data**"
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:99
+msgid ""
+"The ``DataSource`` utility is intended for loading trusted data only. For "
+"instance, unlike :class:`~django.contrib.gis.geos.GEOSGeometry`, it does not"
+" raise ``SuspiciousOperation`` before forwarding to GDAL any GeoJSON "
+"geometries using the legacy ``crs`` member to specify a URL-based coordinate"
+" reference system. Do not use it with untrusted inputs."
+msgstr ""
+"Verktyget ``DataSource`` är endast avsett för inläsning av betrodda data. "
+"Till skillnad från :class:`~django.contrib.gis.geos.GEOSGeometry` utlöser "
+"det till exempel inte ``SuspiciousOperation`` innan GeoJSON-geometrier som "
+"använder den äldre medlemmen ``crs`` för att ange ett URL-baserat "
+"koordinatreferenssystem skickas vidare till GDAL. Använd det inte med "
+"otillförlitlig indata."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:1099
+msgid "**URLs and file paths resolved below GDAL 3.9**"
+msgstr "**URL:er och filsökvägar tolkas i versioner före GDAL 3.9**"
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:1101
+msgid ""
+"If a URL or file path is provided to ``SpatialReference``, versions of GDAL "
+"below 3.9 will resolve it. Compare user-supplied strings to an allow list "
+"first, or use an integer."
+msgstr ""
+"Om en URL eller filsökväg anges till ``SpatialReference`` kommer GDAL-"
+"versioner före 3.9 att slå upp den. Jämför först användarstyrda strängar med"
+" en tillåtelselista eller använd ett heltal."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:1107
+msgid ""
+"Blocking file and network access when forwarding inputs to GDAL 3.9+ was "
+"added."
+msgstr ""
+"Stöd för att blockera fil- och nätverksåtkomst när indata skickas vidare "
+"till GDAL 3.9 eller senare lades till."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:1708
+msgid ""
+"A ``bytes`` representation of this raster. Returns ``None`` for rasters that"
+" are not stored in GDAL's in-memory virtual filesystem."
+msgstr ""
+"En ``bytes``-representation av rastret. Returnerar ``None`` för raster som "
+"inte lagras i GDAL:s virtuella minnesfilsystem."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:1944
+msgid "String representing the driver (default: ``\"MEM\"``)."
+msgstr "Sträng som anger drivrutinen (standard: ``\"MEM\"``)."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:1946
+msgid "Non-default drivers and ``RasterField``"
+msgstr "Icke-standardiserade drivrutiner och ``RasterField``"
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:1948
+msgid ""
+":class:`~django.contrib.gis.db.models.RasterField` does not accept a "
+"``ds_input`` dictionary specifying a driver other than ``\"MEM\"``. To use "
+"other drivers, explicitly wrap the value in "
+":class:`~django.contrib.gis.gdal.GDALRaster` to signify that the potential "
+"for file writing is acceptable."
+msgstr ""
+":class:`~django.contrib.gis.db.models.RasterField` godtar inte en "
+"``ds_input``-ordbok som anger en annan drivrutin än ``\"MEM\"``. Om du vill "
+"använda andra drivrutiner omsluter du värdet uttryckligen med "
+":class:`~django.contrib.gis.gdal.GDALRaster` för att markera att "
+"filskrivning är tillåten."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:1956
+msgid ""
+"Rejecting non-default drivers when assigning ``ds_input`` dictionaries to "
+"``RasterField`` was added."
+msgstr ""
+"Stöd för att avvisa icke-standardiserade drivrutiner när "
+"``ds_input``-ordböcker tilldelas ``RasterField`` lades till."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:2129
+msgid ""
+"The memory-based virtual filesystem doesn't make untrusted raster data safe."
+" Raster data may reference local or remote resources, for example through a "
+"VRT source, causing GDAL to access files or make network requests. Only "
+"instantiate :class:`GDALRaster` from trusted input."
+msgstr ""
+"Det minnesbaserade virtuella filsystemet gör inte otillförlitliga rasterdata"
+" säkra. Rasterdata kan hänvisa till lokala eller fjärranslutna resurser, "
+"till exempel via en VRT-källa, vilket kan få GDAL att komma åt filer eller "
+"skicka nätverksbegäranden. Skapa endast instanser av :class:`GDALRaster` "
+"från betrodd indata."

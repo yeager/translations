@@ -1,0 +1,322 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) Django Software Foundation and contributors
+# This file is distributed under the same license as the Django package.
+#
+# Translators:
+# Daniel Nylander <po@danielnylander.se>, 2025
+msgid ""
+msgstr ""
+"Project-Id-Version: django-docs\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 07:42-0600\n"
+"PO-Revision-Date: 2026-12-11 19:35+0100\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>, 2025\n"
+"Language-Team: Swedish (http://app.transifex.com/django/django-docs/language/sv/)\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:2190
+msgid ""
+"Instantiating :class:`GDALRaster` from untrusted input allows an attacker to"
+" write a file or make a network request."
+msgstr ""
+"Om :class:`GDALRaster` skapas från otillförlitlig indata kan en angripare "
+"skriva en fil eller skicka en nätverksbegäran."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:2193
+msgid ""
+"To mitigate this, :ref:`spatial lookups <spatial-lookups-intro>` prevent "
+"``bytes``, ``str``, :class:`pathlib.Path`, and ``dict`` values from reaching"
+" :class:`GDALRaster` altogether. To use these types with lookups, wrap them "
+"explicitly with :class:`GDALRaster`, indicating that the value is trusted."
+msgstr ""
+"För att motverka detta hindrar :ref:`geografiska uppslagningar <spatial-"
+"lookups-intro>` värden av typen ``bytes``, ``str``, :class:`pathlib.Path` "
+"och ``dict`` från att nå :class:`GDALRaster`. Om typerna ska användas i "
+"uppslagningar måste du uttryckligen omsluta dem med :class:`GDALRaster`, "
+"vilket anger att värdet är betrott."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:2198
+msgid ""
+":class:`~django.contrib.gis.db.models.RasterField` accepts these input types"
+" and implicitly converts them into :class:`GDALRaster` objects. However, "
+"``dict`` objects and JSON strings must use the default ``\"MEM\"`` driver. "
+"This restriction prevents file writes, but does not prevent network "
+"requests. Do not assign untrusted input to "
+":class:`~django.contrib.gis.db.models.RasterField` without custom "
+"validation. To use another driver with trusted input, explicitly wrap the "
+"value in :class:`GDALRaster`."
+msgstr ""
+":class:`~django.contrib.gis.db.models.RasterField` godtar de här "
+"indatatyperna och konverterar dem automatiskt till "
+":class:`GDALRaster`-objekt. ``dict``-objekt och JSON-strängar måste dock "
+"använda standarddrivrutinen ``\"MEM\"``. Begränsningen förhindrar "
+"filskrivning men inte nätverksbegäranden. Tilldela inte otillförlitlig "
+"indata till :class:`~django.contrib.gis.db.models.RasterField` utan egen "
+"validering. Om en annan drivrutin ska användas med betrodd indata omsluter "
+"du värdet uttryckligen med :class:`GDALRaster`."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:2206
+msgid ""
+"When validating geometry inputs, the "
+":class:`~django.contrib.gis.forms.GeometryField` form field will reject "
+"raster values."
+msgstr ""
+"När geometrindata valideras avvisar formulärfältet "
+":class:`~django.contrib.gis.forms.GeometryField` rastervärden."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/gdal.txt:2215
+msgid ""
+"Rejecting non-default drivers when assigning ``ds_input`` dictionaries (or "
+"their JSON string equivalents) to ``RasterField`` was added."
+msgstr ""
+"Stöd för att avvisa icke-standardiserade drivrutiner när "
+"``ds_input``-ordböcker (eller motsvarande JSON-strängar) tilldelas "
+"``RasterField`` lades till."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/geos.txt:215
+msgid ""
+"maximum number of nested geometry collections accepted before parsing is "
+"refused"
+msgstr ""
+"högsta antalet nästlade geometrisamlingar som godtas innan parsningen "
+"avbryts"
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/geos.txt:251
+msgid ""
+"For the GeoJSON format, the SRID is set based on the ``crs`` member. If "
+"``crs`` isn't provided, the SRID defaults to 4326. (The ``crs`` member was "
+":rfc:`removed <7946#section-4>` from the GeoJSON spec, and some clients "
+"consider it invalid.)"
+msgstr ""
+"För GeoJSON-formatet sätts SRID utifrån medlemmen ``crs``. Om ``crs`` inte "
+"anges är standardvärdet för SRID 4326. (Medlemmen ``crs`` togs bort ur "
+"GeoJSON-specifikationen :rfc:`removed <7946#section-4>`, och vissa klienter "
+"betraktar den som ogiltig.)"
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/geos.txt:256
+msgid "References to external ``crs`` definitions not allowed"
+msgstr "Referenser till externa ``crs``-definitioner tillåts inte"
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/geos.txt:258
+msgid ""
+"A ``SuspiciousOperation`` is raised before forwarding inputs to GDAL when a "
+"CRS reference to an external resource is found."
+msgstr ""
+"Ett ``SuspiciousOperation``-fel utlöses innan indata skickas vidare till "
+"GDAL om en CRS-referens till en extern resurs hittas."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/geos.txt:263
+msgid ""
+"Raising ``SuspiciousOperation`` for external coordinate reference systems "
+"was added."
+msgstr ""
+"Stöd för att utlösa ``SuspiciousOperation`` för externa "
+"koordinatreferenssystem lades till."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/model-api.txt:99
+msgid ""
+"By default, ``RasterField`` sets :attr:`~django.db.models.Field.editable` to"
+" ``False``, in which case it can't be included in a "
+":class:`~django.forms.ModelForm`. Before including it in a form, see "
+":ref:`raster security considerations <raster-security>` and implement custom"
+" validation."
+msgstr ""
+"Som standard sätter ``RasterField`` :attr:`~django.db.models.Field.editable`"
+" till ``False``, vilket innebär att fältet inte kan ingå i en "
+":class:`~django.forms.ModelForm`. Läs :ref:`säkerhetsaspekter för raster "
+"<raster-security>` och inför egen validering innan du tar med fältet i ett "
+"formulär."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/model-api.txt:107
+msgid "Defaulting ``editable`` to ``False`` was added."
+msgstr ""
+"Stöd för att sätta ``editable`` till ``False`` som standard lades till."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/model-api.txt:125
+msgid ""
+"Setting the SRID to ``-1`` disables automatic SRID transformations when "
+"saving geometries. The assigned geometry's SRID is set to ``-1``, discarding"
+" any explicit SRID it had."
+msgstr ""
+"Om SRID sätts till ``-1`` inaktiveras automatiska SRID-transformeringar när "
+"geometrier sparas. Den tilldelade geometrins SRID sätts till ``-1``, och "
+"dess eventuella uttryckliga SRID tas bort."
+
+#: ../../../../sources/6.1/docs/ref/contrib/gis/model-api.txt:245
+msgid ""
+"This option is forwarded to the :attr:`form field "
+"<django.contrib.gis.forms.Field.max_geom_collections>` generated for this "
+"model field, bounding the geometry collection nesting depth in submitted "
+"WKB/WKT inputs before raising :exc:`ValueError`. Since spatial field "
+"assignments are lazy, it is also checked when values are accessed, e.g. when"
+" saving an instance, but not when read from a database. It defaults to "
+"``198``."
+msgstr ""
+"Alternativet skickas vidare till :attr:`formulärfältet "
+"<django.contrib.gis.forms.Field.max_geom_collections>` som genereras för "
+"modellfältet. Det begränsar nästlingsdjupet för geometrisamlingar i "
+"inskickad WKB/WKT-indata och utlöser :exc:`ValueError` om gränsen "
+"överskrids. Eftersom tilldelningar till geografiska fält utvärderas först "
+"senare kontrolleras värdet även när det används, till exempel när en instans"
+" sparas, men inte när det läses från databasen. Standardvärdet är ``198``."
+
+#: ../../../../sources/6.1/docs/ref/databases.txt:257
+msgid ""
+"Connection pooling allows connections to be reused across threads, reducing "
+"connection setup overhead. When enabled, Django maintains a separate pool "
+"for each database alias in each process. Closing a Django database "
+"connection returns it to the pool for reuse."
+msgstr ""
+"Med anslutningspoolning kan anslutningar återanvändas mellan trådar, vilket "
+"minskar kostnaden för att upprätta anslutningar. När funktionen är aktiverad"
+" har Django en separat pool för varje databasalias i varje process. När en "
+"Django-databasanslutning stängs återförs den till poolen för återanvändning."
+
+#: ../../../../sources/6.1/docs/ref/databases.txt:262
+msgid ""
+"Connection pooling is supported only with `psycopg`_ and requires "
+"``psycopg[pool]`` (which installs :pypi:`psycopg-pool`)."
+msgstr ""
+"Anslutningspoolning stöds endast med `psycopg`_ och kräver ``psycopg[pool]``"
+" (som installerar :pypi:`psycopg-pool`)."
+
+#: ../../../../sources/6.1/docs/ref/databases.txt:265
+msgid ""
+"To enable connection pooling, set ``\"pool\"`` in the :setting:`OPTIONS` "
+"part of your database configuration in :setting:`DATABASES` to a dictionary "
+"of options to pass to :class:`~psycopg:psycopg_pool.ConnectionPool`, or to "
+"``True`` to use the :class:`~psycopg:psycopg_pool.ConnectionPool` defaults::"
+msgstr ""
+"Aktivera anslutningspoolning genom att sätta ``\"pool\"`` i delen "
+":setting:`OPTIONS` av databaskonfigurationen i :setting:`DATABASES` till en "
+"ordlista med alternativ som ska skickas till "
+":class:`~psycopg:psycopg_pool.ConnectionPool`, eller till ``True`` för att "
+"använda standardvärdena för :class:`~psycopg:psycopg_pool.ConnectionPool`::"
+
+#: ../../../../sources/6.1/docs/ref/databases.txt:280
+msgid ""
+"The :setting:`CONN_MAX_AGE` setting must be ``0`` when connection pooling is"
+" enabled. Configure connection lifetime with the ``max_lifetime`` pool "
+"option instead."
+msgstr ""
+"När anslutningspoolning är aktiverad måste inställningen "
+":setting:`CONN_MAX_AGE` vara ``0``. Ange i stället anslutningens livslängd "
+"med poolalternativet ``max_lifetime``."
+
+#: ../../../../sources/6.1/docs/ref/databases.txt:284
+msgid ""
+"Unless a ``check`` callback is provided in the pool options, "
+":setting:`CONN_HEALTH_CHECKS` determines whether connections are checked "
+"when retrieved from the pool."
+msgstr ""
+"Om inget ``check``-återanrop har angetts bland poolalternativen avgör "
+":setting:`CONN_HEALTH_CHECKS` om anslutningar kontrolleras när de hämtas ur "
+"poolen."
+
+#: ../../../../sources/6.1/docs/ref/models/fields.txt:555
+msgid ""
+"Changing an object's primary key and saving it does not change the original "
+"object in the database. If another object already has the new primary key, "
+"that object is updated. Otherwise, a new object is created."
+msgstr ""
+"Om du ändrar ett objekts primärnyckel och sparar det ändras inte det "
+"ursprungliga objektet i databasen. Om ett annat objekt redan har den nya "
+"primärnyckeln uppdateras det objektet. Annars skapas ett nytt objekt."
+
+#: ../../../../sources/6.1/docs/ref/models/fields.txt:1411
+msgid ""
+"Inherits all attributes and methods from :class:`FileField`, and also "
+"provides ``height`` and ``width`` attributes. No additional image-specific "
+"validation is performed at the model field level."
+msgstr ""
+"Ärver alla attribut och metoder från :class:`FileField` och tillhandahåller "
+"dessutom attributen ``height`` och ``width``. Ingen ytterligare bildspecifik"
+" validering utförs på modellfältsnivå."
+
+#: ../../../../sources/6.1/docs/ref/models/fields.txt:1415
+msgid ""
+"To facilitate querying on ``height`` and ``width``, :class:`ImageField` has "
+"the following optional arguments:"
+msgstr ""
+"För att underlätta frågor på ``height`` och ``width`` har "
+":class:`ImageField` följande valfria argument:"
+
+#: ../../../../sources/6.1/docs/ref/models/fields.txt:1497
+msgid "Object key order is not guaranteed to be preserved"
+msgstr "Det går inte att garantera att objektens nyckelordning bevaras"
+
+#: ../../../../sources/6.1/docs/ref/models/fields.txt:1499
+msgid ""
+"JSON objects are unordered collections of key/value pairs (:rfc:`8259`). "
+"Although Python's :class:`dict` preserves insertion order, you should not "
+"rely on ``JSONField`` preserving that order when storing and retrieving "
+"data."
+msgstr ""
+"JSON-objekt är oordnade samlingar av nyckel/värde-par (:rfc:`8259`). Även om"
+" Pythons :class:`dict` bevarar insättningsordningen bör du inte räkna med "
+"att ``JSONField`` bevarar den ordningen när data sparas och läses in."
+
+#: ../../../../sources/6.1/docs/ref/models/fields.txt:1513
+msgid ""
+"PostgreSQL has two native JSON based data types: ``json`` and ``jsonb``. The"
+" main difference between them is how they are stored and how they can be "
+"queried. PostgreSQL's ``json`` field is stored as the original string "
+"representation of the JSON and must be decoded on the fly when queried based"
+" on keys. The ``jsonb`` field is stored based on the actual structure of the"
+" JSON, which allows indexing but doesn't preserve the order of object keys. "
+"The trade-off is a small additional cost on writing to the ``jsonb`` field. "
+"``JSONField`` uses ``jsonb``."
+msgstr ""
+"PostgreSQL har två inbyggda JSON-datatyper: ``json`` och ``jsonb``. Den "
+"största skillnaden mellan dem är hur de lagras och kan efterfrågas. "
+"PostgreSQL-fältet ``json`` lagras som JSON-dokumentets ursprungliga "
+"strängrepresentation och måste avkodas vid varje nyckelbaserad fråga. Fältet"
+" ``jsonb`` lagras utifrån JSON-dokumentets faktiska struktur, vilket "
+"möjliggör indexering men inte bevarar objektens nyckelordning. Nackdelen är "
+"en något högre kostnad när data skrivs till ``jsonb``-fältet. ``JSONField`` "
+"använder ``jsonb``."
+
+#: ../../../../sources/6.1/docs/ref/models/fields.txt:1522
+msgid ""
+"For more details, see PostgreSQL's `documentation on JSON types "
+"<https://www.postgresql.org/docs/current/datatype-json.html>`_."
+msgstr ""
+"Mer information finns i PostgreSQLs `dokumentation om JSON-typer "
+"<https://www.postgresql.org/docs/current/datatype-json.html>`_."
+
+#: ../../../../sources/6.1/docs/ref/models/instances.txt:155
+msgid ""
+"Support for ``from_db()`` methods that do not accept the ``fetch_mode`` "
+"keyword argument is deprecated and will be removed in Django 2028."
+msgstr ""
+"Stöd för ``from_db()``-metoder som inte godtar det namngivna argumentet "
+"``fetch_mode`` är föråldrat och tas bort i Django 2028."
+
+#: ../../../../sources/6.1/docs/ref/models/querysets.txt:226
+#: ../../../../sources/6.1/docs/ref/models/querysets.txt:274
+#: ../../../../sources/6.1/docs/ref/models/querysets.txt:3379
+msgid "``NULL`` values and three-valued logic"
+msgstr "``NULL``-värden och trevärd logik"
+
+#: ../../../../sources/6.1/docs/ref/models/querysets.txt:228
+#: ../../../../sources/6.1/docs/ref/models/querysets.txt:276
+msgid ""
+"When passing a ``QuerySet`` to the :lookup:`in` lookup, ensure the subquery "
+"does not return ``NULL`` values. See :ref:`this note <null-and-three-valued-"
+"logic>` for details."
+msgstr ""
+"När du skickar en ``QuerySet`` till uppslagningen :lookup:`in` ska du se "
+"till att underfrågan inte returnerar ``NULL``-värden. Mer information finns "
+"i :ref:`den här anmärkningen <null-and-three-valued-logic>`."
+
+#: ../../../../sources/6.1/docs/ref/models/querysets.txt:1171
+msgid ""
+"Calling ``select_related()`` with no arguments is deprecated, and support "
+"for it will be removed in Django 2028. Specify the fields to fetch instead."
+msgstr ""
+"Det är föråldrat att anropa ``select_related()`` utan argument; stödet tas "
+"bort i Django 2028. Ange i stället vilka fält som ska hämtas."

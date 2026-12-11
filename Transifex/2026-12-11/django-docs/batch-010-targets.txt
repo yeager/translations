@@ -1,0 +1,30 @@
+Om :class:`GDALRaster` skapas från otillförlitlig indata kan en angripare skriva en fil eller skicka en nätverksbegäran.
+För att motverka detta hindrar :ref:`geografiska uppslagningar <spatial-lookups-intro>` värden av typen ``bytes``, ``str``, :class:`pathlib.Path` och ``dict`` från att nå :class:`GDALRaster`. Om typerna ska användas i uppslagningar måste du uttryckligen omsluta dem med :class:`GDALRaster`, vilket anger att värdet är betrott.
+:class:`~django.contrib.gis.db.models.RasterField` godtar de här indatatyperna och konverterar dem automatiskt till :class:`GDALRaster`-objekt. ``dict``-objekt och JSON-strängar måste dock använda standarddrivrutinen ``"MEM"``. Begränsningen förhindrar filskrivning men inte nätverksbegäranden. Tilldela inte otillförlitlig indata till :class:`~django.contrib.gis.db.models.RasterField` utan egen validering. Om en annan drivrutin ska användas med betrodd indata omsluter du värdet uttryckligen med :class:`GDALRaster`.
+När geometrindata valideras avvisar formulärfältet :class:`~django.contrib.gis.forms.GeometryField` rastervärden.
+Stöd för att avvisa icke-standardiserade drivrutiner när ``ds_input``-ordböcker (eller motsvarande JSON-strängar) tilldelas ``RasterField`` lades till.
+högsta antalet nästlade geometrisamlingar som godtas innan parsningen avbryts
+För GeoJSON-formatet sätts SRID utifrån medlemmen ``crs``. Om ``crs`` inte anges är standardvärdet för SRID 4326. (Medlemmen ``crs`` togs bort ur GeoJSON-specifikationen :rfc:`removed <7946#section-4>`, och vissa klienter betraktar den som ogiltig.)
+Referenser till externa ``crs``-definitioner tillåts inte
+Ett ``SuspiciousOperation``-fel utlöses innan indata skickas vidare till GDAL om en CRS-referens till en extern resurs hittas.
+Stöd för att utlösa ``SuspiciousOperation`` för externa koordinatreferenssystem lades till.
+Som standard sätter ``RasterField`` :attr:`~django.db.models.Field.editable` till ``False``, vilket innebär att fältet inte kan ingå i en :class:`~django.forms.ModelForm`. Läs :ref:`säkerhetsaspekter för raster <raster-security>` och inför egen validering innan du tar med fältet i ett formulär.
+Stöd för att sätta ``editable`` till ``False`` som standard lades till.
+Om SRID sätts till ``-1`` inaktiveras automatiska SRID-transformeringar när geometrier sparas. Den tilldelade geometrins SRID sätts till ``-1``, och dess eventuella uttryckliga SRID tas bort.
+Alternativet skickas vidare till :attr:`formulärfältet <django.contrib.gis.forms.Field.max_geom_collections>` som genereras för modellfältet. Det begränsar nästlingsdjupet för geometrisamlingar i inskickad WKB/WKT-indata och utlöser :exc:`ValueError` om gränsen överskrids. Eftersom tilldelningar till geografiska fält utvärderas först senare kontrolleras värdet även när det används, till exempel när en instans sparas, men inte när det läses från databasen. Standardvärdet är ``198``.
+Med anslutningspoolning kan anslutningar återanvändas mellan trådar, vilket minskar kostnaden för att upprätta anslutningar. När funktionen är aktiverad har Django en separat pool för varje databasalias i varje process. När en Django-databasanslutning stängs återförs den till poolen för återanvändning.
+Anslutningspoolning stöds endast med `psycopg`_ och kräver ``psycopg[pool]`` (som installerar :pypi:`psycopg-pool`).
+Aktivera anslutningspoolning genom att sätta ``"pool"`` i delen :setting:`OPTIONS` av databaskonfigurationen i :setting:`DATABASES` till en ordlista med alternativ som ska skickas till :class:`~psycopg:psycopg_pool.ConnectionPool`, eller till ``True`` för att använda standardvärdena för :class:`~psycopg:psycopg_pool.ConnectionPool`::
+När anslutningspoolning är aktiverad måste inställningen :setting:`CONN_MAX_AGE` vara ``0``. Ange i stället anslutningens livslängd med poolalternativet ``max_lifetime``.
+Om inget ``check``-återanrop har angetts bland poolalternativen avgör :setting:`CONN_HEALTH_CHECKS` om anslutningar kontrolleras när de hämtas ur poolen.
+Om du ändrar ett objekts primärnyckel och sparar det ändras inte det ursprungliga objektet i databasen. Om ett annat objekt redan har den nya primärnyckeln uppdateras det objektet. Annars skapas ett nytt objekt.
+Ärver alla attribut och metoder från :class:`FileField` och tillhandahåller dessutom attributen ``height`` och ``width``. Ingen ytterligare bildspecifik validering utförs på modellfältsnivå.
+För att underlätta frågor på ``height`` och ``width`` har :class:`ImageField` följande valfria argument:
+Det går inte att garantera att objektens nyckelordning bevaras
+JSON-objekt är oordnade samlingar av nyckel/värde-par (:rfc:`8259`). Även om Pythons :class:`dict` bevarar insättningsordningen bör du inte räkna med att ``JSONField`` bevarar den ordningen när data sparas och läses in.
+PostgreSQL har två inbyggda JSON-datatyper: ``json`` och ``jsonb``. Den största skillnaden mellan dem är hur de lagras och kan efterfrågas. PostgreSQL-fältet ``json`` lagras som JSON-dokumentets ursprungliga strängrepresentation och måste avkodas vid varje nyckelbaserad fråga. Fältet ``jsonb`` lagras utifrån JSON-dokumentets faktiska struktur, vilket möjliggör indexering men inte bevarar objektens nyckelordning. Nackdelen är en något högre kostnad när data skrivs till ``jsonb``-fältet. ``JSONField`` använder ``jsonb``.
+Mer information finns i PostgreSQLs `dokumentation om JSON-typer <https://www.postgresql.org/docs/current/datatype-json.html>`_.
+Stöd för ``from_db()``-metoder som inte godtar det namngivna argumentet ``fetch_mode`` är föråldrat och tas bort i Django 2028.
+``NULL``-värden och trevärd logik
+När du skickar en ``QuerySet`` till uppslagningen :lookup:`in` ska du se till att underfrågan inte returnerar ``NULL``-värden. Mer information finns i :ref:`den här anmärkningen <null-and-three-valued-logic>`.
+Det är föråldrat att anropa ``select_related()`` utan argument; stödet tas bort i Django 2028. Ange i stället vilka fält som ska hämtas.

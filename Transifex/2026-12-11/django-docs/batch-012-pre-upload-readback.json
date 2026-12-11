@@ -1,0 +1,177 @@
+[
+  {
+    "id": "o:django:p:django-docs:r:internals:s:60050f8e1eb7d0333356421bf3c678e9:l:sv",
+    "source": "Run ``SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct) python -m build`` to generate the release packages. This will create the release artifacts (tarball and wheel) in a ``dist/`` directory.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:f3c8c9e4dce6445b63f5c4bebce532d3:l:sv",
+    "source": "Feature releases contain new features, improvements to existing features, and other enhancements. Each version will be mostly backwards compatible with the previous release. Exceptions to this rule will be listed in the release notes.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:7dc5ab74d15e2d2182f90725f6c514f7:l:sv",
+    "source": "A release containing bug fixes and/or security fixes, issued as needed.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:7b14f28919a7457f7e271c9691aeb283:l:sv",
+    "source": "These releases will be 100% compatible with the associated feature release, unless this is impossible for security reasons or to prevent data loss, in which case the release notes will provide detailed upgrade instructions. Generally, you should always upgrade to the latest patch release. Each patch release supersedes earlier patch releases in its series, which may contain known security vulnerabilities.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:0cf4640229efc1c4fa823531a5fac295:l:sv",
+    "source": "Under the ``A.B`` versioning scheme, certain feature releases are designated as long-term support (LTS) releases. These releases receive security and data loss fixes for three years.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:7ac5b1973e6721d6aa7a909295fb0cbe:l:sv",
+    "source": "Starting with Django 2028, there are no separate LTS releases. All feature releases receive security and data loss fixes for three years: one year of mainstream support followed by two years of extended support. See the :ref:`annual release cycle <annual-supported-versions>` for more details.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:4bb9c858b943a116362e7aea1ca00ad5:l:sv",
+    "source": "See `the download page`_ for the ``A.B`` releases that have been designated for long-term support.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:aafcf41389ef2200ecf9dca269d54c5c:l:sv",
+    "source": "Since version 1.0, and ending with Django 6.2, Django's release numbering works as follows:",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:e2d22e198f9b17342a3b7a616e0b41a7:l:sv",
+    "source": "``A.B`` is the :term:`feature release` version number.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:6d6e8a91cdb647d4748847c3a2a8a874:l:sv",
+    "source": "``C`` is the :term:`patch release` version number.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:d2175c793799321ce67a528d42cb4c12:l:sv",
+    "source": "Django 6.2 is the last release using this numbering scheme and release cadence. Please see :ref:`the annual release cycle <annual-release-cycle>` for details on the new release process.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:3c26e96fd8264f56f08ca70007c20789:l:sv",
+    "source": "From Django 2.0, and ending with Django 6.2, version numbers use a loose form of `semantic versioning <https://semver.org/>`_ such that each version following a :term:`long-term support release` will bump to the next \"dot zero\" version. For example: 2.0, 2.1, 2.2 (LTS), 3.0, 3.1, 3.2 (LTS), etc.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:7d40d6d98e9cc3706f8ff3ad11bd0f39:l:sv",
+    "source": "SemVer makes it easier to see at a glance how compatible releases are with each other. It also helps to anticipate when compatibility shims will be removed. It's not a pure form of SemVer as each feature release will continue to have a few documented backwards incompatibilities where a deprecation path isn't possible or not worth the cost. Also, deprecations started in an LTS release (``X.2``) will be dropped in a non-dot-zero release (``Y.1``) to accommodate our policy of keeping deprecation shims for at least two feature releases. Read on to the next section for an example.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:987b19ff3c98aecb8b93199abe063c9e:l:sv",
+    "source": "A feature release may deprecate certain features from previous releases. If a feature is deprecated in feature release ``A.x``, it will continue to work in all ``A.x`` versions (for all versions of ``x``) but raise warnings. Deprecated features will be removed in the ``B.0`` release, or ``B.1`` for features deprecated in the last ``A.x`` feature release to ensure deprecations are done over at least 2 feature releases.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:45910b84b8260c231030de601d15769e:l:sv",
+    "source": "``X.0``",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:deb0e4673d16f1afb70c6d2f5456facb:l:sv",
+    "source": "``X.1``",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:cf4fe64c2eafd2970261e4ed927ce65a:l:sv",
+    "source": "``X.2`` LTS",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:a1549f606c7d69824e074e51c681387d:l:sv",
+    "source": "``Y.0``: Drop deprecation shims added in ``X.0`` and ``X.1``.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:cf40f1679c8bdcdecdf7836314ed8881:l:sv",
+    "source": "``Y.1``: Drop deprecation shims added in ``X.2``.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:234553fd9a06a0eae2bada7274ca855f:l:sv",
+    "source": "``Y.2`` LTS: No deprecation shims dropped (while ``Y.0`` is no longer supported, third-party apps need to maintain compatibility back to ``X.2`` LTS to ease LTS to LTS upgrades).",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:127bdd3c093a882dbfdb34ecdbcf65a9:l:sv",
+    "source": "``Z.0``: Drop deprecation shims added in ``Y.0`` and ``Y.1``.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:140f79080f0ad0be4cfafe66af33a3c7:l:sv",
+    "source": "Features deprecated in Django 6.0, 6.1, or 6.2 are removed following the same rules, with Django 2028 taking the place of 7.0 and Django 2029 taking the place of 7.1. Features deprecated in Django 2028 or later follow the :ref:`annual release cycle deprecation policy <annual-deprecation-policy>`.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:0600716e718e3de99b64b5f7e0da93ad:l:sv",
+    "source": "Patches applied to the ``main`` branch must also be applied to the last feature release branch, to be released in the next patch release of that feature series, when they fix critical problems:",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:f834690fa26a62d81edb95694715932e:l:sv",
+    "source": "Security fixes and data loss bugs will be applied to the current ``main`` branch and all supported feature release branches.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:6311d327c641cdf47c5f41a5c2d299f9:l:sv",
+    "source": "Features will be added to the development ``main`` branch, to be released as Django 5.2.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  }
+]

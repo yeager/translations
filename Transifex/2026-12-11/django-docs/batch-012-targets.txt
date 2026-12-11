@@ -1,0 +1,25 @@
+Kör ``SOURCE_DATE_EPOCH=$(git log -1 --pretty=%ct) python -m build`` för att skapa utgåvepaketen. Då skapas utgåveartefakterna (tarball och wheel) i katalogen ``dist/``.
+Funktionsversioner innehåller nya funktioner, förbättringar av befintliga funktioner och andra utökningar. Varje version är i huvudsak bakåtkompatibel med den föregående. Undantag från den regeln anges i versionsinformationen.
+En version med felrättningar och/eller säkerhetsrättningar, som ges ut vid behov.
+Dessa versioner är till 100 % kompatibla med motsvarande funktionsversion, utom när det inte går av säkerhetsskäl eller för att förhindra dataförlust. I sådana fall innehåller versionsinformationen detaljerade uppgraderingsanvisningar. Uppgradera i regel alltid till den senaste patchversionen. Varje patchversion ersätter tidigare patchversioner i samma serie, vilka kan innehålla kända säkerhetsbrister.
+Enligt versionsschemat ``A.B`` utses vissa funktionsversioner till långtidsversioner (LTS). De får säkerhetsrättningar och rättningar mot dataförlust i tre år.
+Från och med Django 2028 finns inga separata LTS-versioner. Alla funktionsversioner får säkerhetsrättningar och rättningar mot dataförlust i tre år: ett år med ordinarie support följt av två år med utökad support. Mer information finns i :ref:`den årliga versionscykeln <annual-supported-versions>`.
+Se `nedladdningssidan <the download page>`_ för ``A.B``-versionerna som har utsetts till långtidsversioner.
+Från version 1.0 till och med Django 6.2 fungerar Djangos versionsnumrering så här:
+``A.B`` är versionsnumret för en funktionsversion (:term:`feature release`).
+``C`` är versionsnumret för en patchversion (:term:`patch release`).
+Django 6.2 är den sista versionen med det här numreringsschemat och den här utgivningstakten. Mer information om den nya utgivningsprocessen finns i :ref:`den årliga versionscykeln <annual-release-cycle>`.
+Från Django 2.0 till och med Django 6.2 följer versionsnumren en förenklad variant av `semantisk versionshantering <https://semver.org/>`_. Varje version efter en :term:`långtidsversion <long-term support release>` höjs då till nästa version med noll som sista siffra. Exempel: 2.0, 2.1, 2.2 (LTS), 3.0, 3.1, 3.2 (LTS) och så vidare.
+SemVer gör det lättare att snabbt se hur kompatibla versionerna är med varandra. Det hjälper också till att förutse när kompatibilitetskoden tas bort. Det är inte en helt renodlad SemVer-modell, eftersom varje funktionsversion fortfarande kan innehålla några dokumenterade bakåtinkompatibiliteter när en utfasningsväg inte är möjlig eller inte motiverar kostnaden. Utfasningar som inleds i en LTS-version (``X.2``) tas dessutom bort i en version som inte slutar på noll (``Y.1``), så att kompatibilitetskoden behålls i minst två funktionsversioner. Se nästa avsnitt för ett exempel.
+En funktionsversion kan fasa ut funktioner från tidigare versioner. Om en funktion fasas ut i funktionsversionen ``A.x`` fortsätter den att fungera i alla versioner av ``A.x`` (oavsett värdet på ``x``), men varningar visas. Utfasade funktioner tas bort i version ``B.0`` eller, om de fasades ut i den sista funktionsversionen ``A.x``, i ``B.1``. På så sätt fördelas utfasningarna över minst två funktionsversioner.
+``X.0``
+``X.1``
+``X.2`` LTS
+``Y.0``: Ta bort kompatibilitetskoden som lades till i ``X.0`` och ``X.1``.
+``Y.1``: Ta bort kompatibilitetskoden som lades till i ``X.2``.
+``Y.2`` LTS: Ingen kompatibilitetskod tas bort (även om ``Y.0`` inte längre stöds måste tredjepartsappar behålla kompatibilitet tillbaka till ``X.2`` LTS för att underlätta uppgraderingar mellan LTS-versioner).
+``Z.0``: Ta bort kompatibilitetskoden som lades till i ``Y.0`` och ``Y.1``.
+Funktioner som fasas ut i Django 6.0, 6.1 eller 6.2 tas bort enligt samma regler, där Django 2028 ersätter 7.0 och Django 2029 ersätter 7.1. Funktioner som fasas ut i Django 2028 eller senare följer :ref:`utfasningspolicyn för den årliga versionscykeln <annual-deprecation-policy>`.
+När en rättning åtgärdar ett kritiskt problem måste den föras över från grenen ``main`` till den senaste grenen för en funktionsversion. Där ges den ut i nästa patchversion i serien:
+Säkerhetsrättningar och fel som orsakar dataförlust förs över till den aktuella grenen ``main`` och alla grenar för funktionsversioner som fortfarande stöds.
+Funktioner läggs till i utvecklingsgrenen ``main`` och ges ut i Django 5.2.

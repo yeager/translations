@@ -1,0 +1,25 @@
+``gis``: Kontrollerar konfigurationen för :mod:`django.contrib.gis`.
+Taggen ``gis`` lades till.
+**fields.W225**: ``null`` påverkar inte ``GeneratedField``. *Den här kontrollen tas bort i Django 6.1.2.*
+Följande kontroller utförs när :mod:`django.contrib.gis` används:
+**gis.W001**: Den installerade GDAL-versionen kan inte blockera fil- och nätverksåtkomst. Uppgradera till GDAL 3.9 eller senare för att skydda dig mot skadliga geografiska referenser.
+Kontrollerar om autentiseringsbackend som lagrats i sessionen finns i :setting:`AUTHENTICATION_BACKENDS`. I så fall hämtar den användarmodellens instans med backendens metod ``get_user()`` och verifierar sedan sessionen genom att anropa användarmodellens metod :meth:`~django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash`. Om verifieringen misslyckas och :setting:`SECRET_KEY_FALLBACKS` har angetts verifieras sessionen mot varje reservnyckel med :meth:`~django.contrib.auth.models.AbstractBaseUser. get_session_auth_fallback_hash`.
+Returnerar modellklassen som representeras av den här instansen av :class:`~django.contrib.contenttypes.models.ContentType`, eller ``None`` om innehållstypen är inaktuell eftersom modellen har tagits bort.
+När rastermodeller skapas konverterar rasterfältet automatiskt indata till :class:`~django.contrib.gis.gdal.GDALRaster` vid behov. Därför godtar rasterfältet nästan all indata som konstruktorn för :class:`~django.contrib.gis.gdal.GDALRaster` godtar.
+Den enda indata som :class:`~django.contrib.gis.db.models.RasterField` avvisar, men som :class:`~django.contrib.gis.gdal.GDALRaster` annars skulle godta, är ``dict``-objekt eller JSON-strängar som inte använder standarddrivrutinen ``"MEM"``:
+Den här försiktighetsåtgärden minskar risken för felaktig hantering av användarstyrda ``dict``-objekt och JSON-strängar, men den förebygger inte alla tänkbara säkerhetsproblem. Läs :ref:`säkerhetsaspekter för raster <raster-security>` innan du godtar otillförlitlig indata.
+Användningen av ``dict``-objekt och JSON-strängar begränsades till drivrutinen ``"MEM"``.
+Filter på vanliga fält (t.ex. :class:`~django.db.models.CharField`) kan kedjas ihop med filter på geografiska fält. Geografiska uppslagningar tar emot geometri- och rasterindata på båda sidor, och i de flesta fall kan indatatyper blandas fritt. Till skillnad från tilldelning till modellfält måste dock datatyper som ``bytes``, ``str``, :class:`pathlib.Path` och ``dict`` omslutas av :class:`~django.contrib.gis.gdal.GDALRaster` vid uppslagningar. Detta markerar att eventuell filskrivning eller hämtning via nätverket är tillåten. Läs om bakgrunden i :ref:`säkerhetsaspekter för raster <raster-security>`.
+Gränsen begränsar nästlingsdjupet för well-known text (WKT), well-known binary (WKB) och hex-kodad WKB. Den tillämpas inte alls på GeoJSON, eftersom GDAL hanterar parsningen av den indatatypen.
+Sätt detta till ``True`` om koordinatreferenssystemet ska tas med i GeoJSON-resultatet. Ignoreras i MySQL < 9.5, MariaDB och Oracle.
+**Använd endast med betrodda data**
+Verktyget ``DataSource`` är endast avsett för inläsning av betrodda data. Till skillnad från :class:`~django.contrib.gis.geos.GEOSGeometry` utlöser det till exempel inte ``SuspiciousOperation`` innan GeoJSON-geometrier som använder den äldre medlemmen ``crs`` för att ange ett URL-baserat koordinatreferenssystem skickas vidare till GDAL. Använd det inte med otillförlitlig indata.
+**URL:er och filsökvägar tolkas i versioner före GDAL 3.9**
+Om en URL eller filsökväg anges till ``SpatialReference`` kommer GDAL-versioner före 3.9 att slå upp den. Jämför först användarstyrda strängar med en tillåtelselista eller använd ett heltal.
+Stöd för att blockera fil- och nätverksåtkomst när indata skickas vidare till GDAL 3.9 eller senare lades till.
+En ``bytes``-representation av rastret. Returnerar ``None`` för raster som inte lagras i GDAL:s virtuella minnesfilsystem.
+Sträng som anger drivrutinen (standard: ``"MEM"``).
+Icke-standardiserade drivrutiner och ``RasterField``
+:class:`~django.contrib.gis.db.models.RasterField` godtar inte en ``ds_input``-ordbok som anger en annan drivrutin än ``"MEM"``. Om du vill använda andra drivrutiner omsluter du värdet uttryckligen med :class:`~django.contrib.gis.gdal.GDALRaster` för att markera att filskrivning är tillåten.
+Stöd för att avvisa icke-standardiserade drivrutiner när ``ds_input``-ordböcker tilldelas ``RasterField`` lades till.
+Det minnesbaserade virtuella filsystemet gör inte otillförlitliga rasterdata säkra. Rasterdata kan hänvisa till lokala eller fjärranslutna resurser, till exempel via en VRT-källa, vilket kan få GDAL att komma åt filer eller skicka nätverksbegäranden. Skapa endast instanser av :class:`GDALRaster` från betrodd indata.
