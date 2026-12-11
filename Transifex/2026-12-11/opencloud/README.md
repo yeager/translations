@@ -295,3 +295,13 @@ Verified translations and all correction pairs were also saved to the root of `y
 - `msgfmt --check` passes; l10n-lint reports 0 errors and 0 warnings. Placeholder/markup checks pass; per-string svlang checks show no anglicisms, writing-rule issues, or naturalness issues. Hunspell flags no words.
 - Transifex reviewer-flag request returned HTTP 500; translations were saved and verified.
 - Manually covered unique records: 2,150/5,201; 3,051 remain.
+
+
+## Existing translations audit, batch 032
+
+- Manually reviewed 40 new unique desktop rows after deduplicating against the full OpenCloud TM and prior audit archive.
+- Corrected 14 translations, including synchronization commands, connection security, update dialogs, checksum feedback, and download terminology. All 40 rows were read back exactly through the Transifex API.
+- Updated `opencloud-all-5201.sv.po`, `live-rows.json.gz`, and the root TMX files in `yeager/swedish-tm`.
+- `msgfmt --check` passes; l10n-lint reports 0 errors and 0 warnings. Placeholder and markup checks pass. Per-row svlang reports no anglicisms or writing-rule issues; one structured HTML certificate detail block triggers the long-text heuristic. Hunspell flags technical identifiers, product names, and literal HTML tags.
+- Transifex reviewer-flag request returned HTTP 500; translations were saved and verified.
+- Manually covered unique records: 2,190/5,201; 3,011 remain.
