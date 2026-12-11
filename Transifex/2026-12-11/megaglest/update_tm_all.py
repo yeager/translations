@@ -1,14 +1,14 @@
 import json,xml.etree.ElementTree as ET
 from pathlib import Path
 D=Path(__file__).parent;TM=Path('/home/yeager/.codex/worktrees/swedish-tm-publish-20261210')
-files=['tm-exact','main-first-160','main-next-160'];rows=[]
+files=['tm-exact','main-first-160','main-next-160','main-third-160'];rows=[]
 for base in files:
  p=json.loads((D/(base+'-proposal.json')).read_text());q=json.loads((D/(base+'-readback.json')).read_text())
  if len(p)!=len(q):raise SystemExit('Count mismatch: '+base)
  for x,y in zip(p,q):
   if x['id']!=y['id'] or x['target_forms']!=y['readback']:raise SystemExit('API readback mismatch '+x['id'])
  rows.extend(p)
-if len(rows)!=390:raise SystemExit(f'Expected 390 unique rows, got {len(rows)}')
+if len(rows)!=550:raise SystemExit(f'Expected 550 unique rows, got {len(rows)}')
 if len({x['id'] for x in rows})!=len(rows):raise SystemExit('Duplicate translation ids')
 XML='{http://www.w3.org/XML/1998/namespace}lang'
 def setseg(tu,l,v):
