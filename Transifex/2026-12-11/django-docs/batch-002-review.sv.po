@@ -1,0 +1,265 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: django-docs\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-11 07:42-0600\n"
+"PO-Revision-Date: 2026-12-11 18:50+0100\n"
+"Last-Translator: Daniel Nylander <po@danielnylander.se>, 2025\n"
+"Language-Team: Swedish (http://app.transifex.com/django/django-docs/language/sv/)\n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:3
+msgid "Django 5.2.19 release notes"
+msgstr "Versionsinformation för Django 5.2.19"
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:5
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:5
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:5
+msgid "*November 3, 2026*"
+msgstr "*3 november 2026*"
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:7
+msgid ""
+"Django 5.2.19 fixes four security issues with severity \"low\" and one "
+"security issue with severity \"moderate\" in 5.2.18."
+msgstr ""
+"Django 5.2.19 åtgärdar fyra säkerhetsproblem med allvarlighetsgraden ”låg” "
+"och ett säkerhetsproblem med allvarlighetsgraden ”måttlig” i 5.2.18."
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:11
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:11
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:12
+msgid ""
+"CVE-2026-108147: Potential memory exhaustion in ``MultiPartParser`` via "
+"base64-encoded file upload"
+msgstr ""
+"CVE-2026-108147: Möjlig minnesöverbelastning i ``MultiPartParser`` via "
+"base64-kodad filuppladdning"
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:13
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:13
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:14
+msgid ""
+"When using ``django.http.multipartparser.MultiPartParser``, multipart "
+"uploads with ``Content-Transfer-Encoding: base64`` could be buffered "
+"entirely in memory, regardless of :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE`, "
+"before being passed to upload handlers, potentially consuming excessive "
+"memory."
+msgstr ""
+"Vid användning av ``django.http.multipartparser.MultiPartParser`` kunde "
+"multipart-uppladdningar med ``Content-Transfer-Encoding: base64`` buffras "
+"helt i minnet innan de skickades vidare till uppladdningshanterare, "
+"oberoende av inställningen :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE`. Det kunde"
+" leda till orimligt hög minnesförbrukning."
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:22
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:22
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:23
+msgid ""
+"CVE-2026-111211: Potential log injection via unescaped geometry form values"
+msgstr ""
+"CVE-2026-111211: Möjlig logginjektion via geometrivärden från formulär utan "
+"teckenhantering"
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:24
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:24
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:25
+msgid ""
+":class:`~django.contrib.gis.forms.GeometryField` and its widgets logged "
+"invalid submitted values directly, allowing control characters (e.g. "
+"newlines or ANSI escape sequences) to be written unescaped into logs. This "
+"could enable log injection or forgery, letting attackers manipulate log "
+"appearance or structure, especially in logs processed by external systems or"
+" viewed in terminals."
+msgstr ""
+":class:`~django.contrib.gis.forms.GeometryField` och dess widgets loggade "
+"felaktiga inskickade värden direkt. Därmed kunde kontrolltecken, till "
+"exempel radbrytningar eller ANSI-styrsekvenser, skrivas in i loggarna utan "
+"att först neutraliseras. Det kunde göra det möjligt att injicera eller "
+"förfalska loggposter och manipulera loggarnas utseende eller struktur, "
+"särskilt när de bearbetades av externa system eller visades i terminaler."
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:35
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:35
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:36
+msgid ""
+"CVE-2026-111362: Server-side request forgery via ``crs`` member of GeoJSON "
+"geometries"
+msgstr ""
+"CVE-2026-111362: Möjlig förfalskning av begäranden från serversidan via "
+"medlemmen ``crs`` i GeoJSON-geometrier"
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:37
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:37
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:38
+msgid ""
+"Earlier versions of the :rfc:`GeoJSON spec <7946#section-4>` allowed "
+"specifying a coordinate reference system (CRS) by URL. Since GDAL still "
+"resolves these URLs, any validation, save, or query path where a geometry is"
+" instantiated from user input allowed an attacker to submit a malicious CRS "
+"that would make a network request as the Django process user, or read a "
+"file, or both."
+msgstr ""
+"Tidigare versioner av :rfc:`GeoJSON-specifikationen <7946#section-4>` tillät"
+" att ett koordinatreferenssystem (CRS) angavs med en URL. Eftersom GDAL "
+"fortfarande slår upp dessa URL:er kunde en angripare skicka in ett skadligt "
+"CRS i flöden för validering, lagring eller sökning där en geometri skapades "
+"från användarindata. Det kunde få GDAL att göra nätverksanrop med Django-"
+"processens behörigheter, läsa en fil eller både och."
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:43
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:43
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:44
+msgid ""
+":ref:`Lookups against spatial fields <spatial-lookups-intro>`, the "
+":class:`~django.contrib.gis.forms.GeometryField` form field, and "
+":class:`~django.contrib.gis.geos.GEOSGeometry` now reject GeoJSON geometries"
+" with CRS references to external resources. The "
+":class:`~django.contrib.gis.gdal.DataSource` and "
+":class:`~django.contrib.gis.utils.LayerMapping` utilities for loading "
+"trusted data continue to accept these values."
+msgstr ""
+":ref:`Uppslag mot spatiala fält <spatial-lookups-intro>`, formulärfältet "
+":class:`~django.contrib.gis.forms.GeometryField` och "
+":class:`~django.contrib.gis.geos.GEOSGeometry` avvisar nu GeoJSON-geometrier"
+" med CRS-referenser till externa resurser. Verktygen "
+":class:`~django.contrib.gis.gdal.DataSource` och "
+":class:`~django.contrib.gis.utils.LayerMapping`, som läser in betrodda data,"
+" accepterar fortfarande dessa värden."
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:55
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:55
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:56
+msgid ""
+"CVE-2026-113593: Potential exposure of private data via empty and missing "
+"``Vary`` headers"
+msgstr ""
+"CVE-2026-113593: Möjligt röjande av privat information via tomma eller "
+"saknade ``Vary``-rubriker"
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:57
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:57
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:58
+msgid ""
+":class:`~django.middleware.cache.UpdateCacheMiddleware` and "
+":func:`~django.views.decorators.cache.cache_page` generated the same cache "
+"key for a request that omitted a header listed in the response's ``Vary`` "
+"header and a request that sent that header with an empty value. As a result,"
+" a response cached for one of these requests could be served to the other, "
+"which could lead to the exposure of private data."
+msgstr ""
+":class:`~django.middleware.cache.UpdateCacheMiddleware` och "
+":func:`~django.views.decorators.cache.cache_page` skapade samma cache-nyckel"
+" för en begäran som saknade en rubrik angiven i svarets ``Vary``-rubrik och "
+"en begäran där rubriken fanns men hade ett tomt värde. Därför kunde ett svar"
+" som cachelagrats för den ena begäran skickas till den andra, vilket kunde "
+"röja privat information."
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:64
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:64
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:65
+msgid ""
+"Cache keys now distinguish between absent and empty header values, as "
+"required by :rfc:`9111#section-4.1`."
+msgstr ""
+"Cache-nycklar skiljer nu mellan saknade och tomma rubrikvärden, i enlighet "
+"med :rfc:`9111#section-4.1`."
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:67
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:67
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:68
+msgid ""
+"Responses previously cached for requests that omitted a header listed in "
+"``Vary`` will no longer be matched, and will be cached again on the next "
+"request."
+msgstr ""
+"Svar som tidigare cachelagrats för begäranden utan en rubrik som anges i "
+"``Vary`` matchas inte längre. De cachelagras på nytt när nästa begäran "
+"kommer."
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:75
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:87
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:88
+msgid ""
+"CVE-2026-114582: Server-side request forgery via ``SpatialReference`` string"
+" input"
+msgstr ""
+"CVE-2026-114582: Möjlig förfalskning av begäranden från serversidan via "
+"strängindata till ``SpatialReference``"
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:77
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:89
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:90
+msgid ""
+":class:`~django.contrib.gis.gdal.SpatialReference` passed string input to "
+"GDAL, which by default resolves URLs and reads files. This behavior was not "
+"documented by Django. Other affected methods included "
+":meth:`GEOSGeometry.transform() "
+"<django.contrib.gis.geos.GEOSGeometry.transform>`, "
+":meth:`OGRGeometry.transform() "
+"<django.contrib.gis.gdal.OGRGeometry.transform>`, "
+":meth:`GDALRaster.transform() "
+"<django.contrib.gis.gdal.GDALRaster.transform>`, the "
+":attr:`~django.contrib.gis.gdal.OGRGeometry.srs` setter of "
+":class:`~django.contrib.gis.gdal.OGRGeometry`, and the "
+":attr:`~django.contrib.gis.gdal.GDALRaster.srs` and "
+":attr:`~django.contrib.gis.gdal.GDALRaster.srid` setters of "
+":class:`~django.contrib.gis.gdal.GDALRaster`. A URL or file path reaching "
+"any of these would issue an outbound request or read a file as the Django "
+"process user. The attack vectors could be combined to reveal local file "
+"contents by observing outbound requests."
+msgstr ""
+":class:`~django.contrib.gis.gdal.SpatialReference` skickade strängindata "
+"till GDAL, vars standardbeteende är att slå upp URL:er och läsa filer. Detta"
+" beteende var inte dokumenterat i Django. Även metoderna "
+":meth:`GEOSGeometry.transform() "
+"<django.contrib.gis.geos.GEOSGeometry.transform>`, "
+":meth:`OGRGeometry.transform() "
+"<django.contrib.gis.gdal.OGRGeometry.transform>` och "
+":meth:`GDALRaster.transform() "
+"<django.contrib.gis.gdal.GDALRaster.transform>` var berörda, liksom sättaren"
+" :attr:`~django.contrib.gis.gdal.OGRGeometry.srs` i "
+":class:`~django.contrib.gis.gdal.OGRGeometry` och sättarna "
+":attr:`~django.contrib.gis.gdal.GDALRaster.srs` och "
+":attr:`~django.contrib.gis.gdal.GDALRaster.srid` i "
+":class:`~django.contrib.gis.gdal.GDALRaster`. En URL eller filsökväg som "
+"nådde någon av dessa kunde utlösa ett utgående nätverksanrop eller läsa en "
+"fil med Django-processens behörigheter. Angreppsvägarna kunde kombineras för"
+" att avslöja lokalt filinnehåll genom att observera utgående nätverksanrop."
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:94
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:106
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:107
+msgid ""
+"``SpatialReference`` now disables network and file access when parsing "
+"string input on GDAL 3.9 and later. As a consequence, file paths and URLs "
+"are no longer accepted as ``SpatialReference`` inputs. Dictionary references"
+" using the ``DICT:`` prefix, including those prefixed with ``ESRI::``, are "
+"rejected on all GDAL versions."
+msgstr ""
+"``SpatialReference`` inaktiverar nu nätverks- och filåtkomst när "
+"strängindata tolkas med GDAL 3.9 eller senare. Därför accepteras filsökvägar"
+" och URL:er inte längre som indata till ``SpatialReference``. "
+"Ordboksreferenser med prefixet ``DICT:``, även sådana som har prefixet "
+"``ESRI::``, avvisas i alla GDAL-versioner."
+
+#: ../../../../sources/6.1/docs/releases/5.2.19.txt:100
+#: ../../../../sources/6.1/docs/releases/6.0.10.txt:112
+#: ../../../../sources/6.1/docs/releases/6.1.3.txt:113
+msgid ""
+"Full protection requires GDAL 3.9 or later. Integer SRIDs are looked up "
+"directly in the EPSG database, so prefer them when the input is untrusted. "
+"Or, if strings must be used on lower GDAL versions, compare to an allow "
+"list. The new ``gis.W001`` system check warns when the installed version of "
+"GDAL is not at least 3.9."
+msgstr ""
+"Fullständigt skydd kräver GDAL 3.9 eller senare. Heltalsbaserade SRID-värden"
+" slås upp direkt i EPSG-databasen, så använd helst dem när indata inte går "
+"att lita på. Om strängar måste användas med äldre GDAL-versioner bör de "
+"jämföras med en tillåtelselista. Den nya systemkontrollen ``gis.W001`` "
+"varnar om den installerade GDAL-versionen är äldre än 3.9."

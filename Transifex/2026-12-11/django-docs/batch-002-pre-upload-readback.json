@@ -1,0 +1,128 @@
+[
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1e559fd56386e77010aa1ca5dff863f0:l:sv",
+    "source": "Django 5.2.19 release notes",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41856826346dc55969ba0099a5d1e6cd:l:sv",
+    "source": "*November 3, 2026*",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1473f7787e107905a46bca35915d7bb3:l:sv",
+    "source": "Django 5.2.19 fixes four security issues with severity \"low\" and one security issue with severity \"moderate\" in 5.2.18.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ec602f68e19a74acaa1eca443a88c7fb:l:sv",
+    "source": "CVE-2026-108147: Potential memory exhaustion in ``MultiPartParser`` via base64-encoded file upload",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bbba3b88d564ea0ed6ed4bd4b36fb2a7:l:sv",
+    "source": "When using ``django.http.multipartparser.MultiPartParser``, multipart uploads with ``Content-Transfer-Encoding: base64`` could be buffered entirely in memory, regardless of :setting:`FILE_UPLOAD_MAX_MEMORY_SIZE`, before being passed to upload handlers, potentially consuming excessive memory.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:19816952dfca7f30aefe71d6f4a0fa15:l:sv",
+    "source": "CVE-2026-111211: Potential log injection via unescaped geometry form values",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3ce44f8dea7817edde8f455b0b952df0:l:sv",
+    "source": ":class:`~django.contrib.gis.forms.GeometryField` and its widgets logged invalid submitted values directly, allowing control characters (e.g. newlines or ANSI escape sequences) to be written unescaped into logs. This could enable log injection or forgery, letting attackers manipulate log appearance or structure, especially in logs processed by external systems or viewed in terminals.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6c7f7403ad163a49d323cf0e7f0d4cf6:l:sv",
+    "source": "CVE-2026-111362: Server-side request forgery via ``crs`` member of GeoJSON geometries",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:06b3735be6e43cfb624347366838ef4a:l:sv",
+    "source": "Earlier versions of the :rfc:`GeoJSON spec <7946#section-4>` allowed specifying a coordinate reference system (CRS) by URL. Since GDAL still resolves these URLs, any validation, save, or query path where a geometry is instantiated from user input allowed an attacker to submit a malicious CRS that would make a network request as the Django process user, or read a file, or both.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c6f55f28249da2097c404c4739a0cd96:l:sv",
+    "source": ":ref:`Lookups against spatial fields <spatial-lookups-intro>`, the :class:`~django.contrib.gis.forms.GeometryField` form field, and :class:`~django.contrib.gis.geos.GEOSGeometry` now reject GeoJSON geometries with CRS references to external resources. The :class:`~django.contrib.gis.gdal.DataSource` and :class:`~django.contrib.gis.utils.LayerMapping` utilities for loading trusted data continue to accept these values.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8b0182994c87fa1bc1114099a2179443:l:sv",
+    "source": "CVE-2026-113593: Potential exposure of private data via empty and missing ``Vary`` headers",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:14b5e7587c174fa25fc7a6337f9d3322:l:sv",
+    "source": ":class:`~django.middleware.cache.UpdateCacheMiddleware` and :func:`~django.views.decorators.cache.cache_page` generated the same cache key for a request that omitted a header listed in the response's ``Vary`` header and a request that sent that header with an empty value. As a result, a response cached for one of these requests could be served to the other, which could lead to the exposure of private data.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ef9c10368addea667533eebbe1640678:l:sv",
+    "source": "Cache keys now distinguish between absent and empty header values, as required by :rfc:`9111#section-4.1`.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:936d2f0645ba5ec292344bb0c3d7d3d2:l:sv",
+    "source": "Responses previously cached for requests that omitted a header listed in ``Vary`` will no longer be matched, and will be cached again on the next request.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:39fa2f72b9203ddc76bf99c3877a7ea7:l:sv",
+    "source": "CVE-2026-114582: Server-side request forgery via ``SpatialReference`` string input",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:eb17bcb517c3cac79e603e0a3fe25fa6:l:sv",
+    "source": ":class:`~django.contrib.gis.gdal.SpatialReference` passed string input to GDAL, which by default resolves URLs and reads files. This behavior was not documented by Django. Other affected methods included :meth:`GEOSGeometry.transform() <django.contrib.gis.geos.GEOSGeometry.transform>`, :meth:`OGRGeometry.transform() <django.contrib.gis.gdal.OGRGeometry.transform>`, :meth:`GDALRaster.transform() <django.contrib.gis.gdal.GDALRaster.transform>`, the :attr:`~django.contrib.gis.gdal.OGRGeometry.srs` setter of :class:`~django.contrib.gis.gdal.OGRGeometry`, and the :attr:`~django.contrib.gis.gdal.GDALRaster.srs` and :attr:`~django.contrib.gis.gdal.GDALRaster.srid` setters of :class:`~django.contrib.gis.gdal.GDALRaster`. A URL or file path reaching any of these would issue an outbound request or read a file as the Django process user. The attack vectors could be combined to reveal local file contents by observing outbound requests.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:12fc3b845d8604720c930d9d8172bb78:l:sv",
+    "source": "``SpatialReference`` now disables network and file access when parsing string input on GDAL 3.9 and later. As a consequence, file paths and URLs are no longer accepted as ``SpatialReference`` inputs. Dictionary references using the ``DICT:`` prefix, including those prefixed with ``ESRI::``, are rejected on all GDAL versions.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:962009e3b3472d91fb9723e421999090:l:sv",
+    "source": "Full protection requires GDAL 3.9 or later. Integer SRIDs are looked up directly in the EPSG database, so prefer them when the input is untrusted. Or, if strings must be used on lower GDAL versions, compare to an allow list. The new ``gis.W001`` system check warns when the installed version of GDAL is not at least 3.9.",
+    "target": {},
+    "reviewed": false,
+    "fuzzy": null
+  }
+]

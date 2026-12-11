@@ -4,24 +4,24 @@ Datum: 2026-12-11
 Projekt: `o:django:p:django-docs`
 Språk: `l:sv`
 
-## Första kompletteringsbatchen
+## Resultat hittills
 
-Hämtade alla 12 aktuella svenska PO-filer från Transifex och arbetade lokalt med dem. Före ändringen hade projektet 33 436 översatta strängar av 33 777; 341 saknade svensk text. Den första batchen fyller i 18 strängar i resursen `releases`, från Django 5.2.18:s säkerhetsnotiser. De lokala översättningarna skickades via Transifex API och lästes sedan tillbaka oberoende. Alla 18 måltexter matchar exakt.
+Hämtade alla 12 aktuella svenska PO-filer från Transifex och arbetade lokalt med dem. Två batcher med säkerhetsnotiser i resursen `releases` är nu granskade, översatta och inskickade via API:t. Batch 1 omfattar 18 strängar i Django 5.2.18; batch 2 omfattar 18 strängar i Django 5.2.19. Oberoende API-readback bekräftade exakt måltext för samtliga 36.
 
-Efter batchen visar API-statistiken 33 454/33 777 översatta strängar och 323 tomma. Kvarvarande tomma mål finns i `releases` (186), `reference` (77) och `internals` (60). Samtliga andra resurser är helt översatta.
+Efter batch 2 visar API-statistiken 33 472/33 777 översatta strängar och 305 tomma. Kvarvarande tomma mål finns i `releases` (168), `reference` (77) och `internals` (60). Övriga resurser är helt översatta.
 
-Kontot har rollen `translator`. Därför är Transifex `reviewed`-flaggan fortsatt avstängd för de 18 strängarna; den manuella radgranskningen och API-readbacken är dokumenterade lokalt.
+Kontot har rollen `translator`. Transifex `reviewed`-flaggan är därför fortsatt avstängd för de 36 strängarna; den manuella radgranskningen och API-readbacken är dokumenterade lokalt.
 
 ## Kvalitetskontroller
 
-- `msgfmt --check --check-format`: godkänt för alla 12 fullständiga PO-filer och den separata batchfilen. Två andra, oförändrade PO-filer ger varningar om befintliga headerfält.
-- `l10n-lint --language sv --terminology`: 0 fel. Sex varningar gäller CVE-nummer och versionsnummer med bindestreck; dessa identifierare måste bevaras oförändrade.
-- `svlang svengelska` och `svlang skrivregler --enable-interpunktion`: inga träffar.
-- `svlang check`: naturlighet 10/10. Ovanliga ord och stavningsverktygets träffar är Django-/Python-identifierare, CVE-id:n och tekniska termer; de granskades manuellt.
+- `msgfmt --check --check-format`: godkänt för alla 12 fullständiga PO-filer och båda batchfilerna. Två andra, oförändrade PO-filer ger varningar om befintliga headerfält.
+- `l10n-lint --language sv --terminology`: 0 fel. Batch 1 har sex och batch 2 fem varningar om CVE-/versionsnummer med bindestreck; dessa identifierare måste bevaras. Batch 2 har också en informationsnotis för att en teknisk identifierare står sist i översättningen.
+- `svlang svengelska` och `svlang skrivregler --enable-interpunktion`: inga träffar i någon av batcherna.
+- `svlang check`: naturlighet 10/10 för båda batcherna. Ovanliga ord och Hunspell-träffar är Django-/Python-identifierare, CVE-id:n och tekniska termer; de granskades manuellt.
 - Sphinx-roller, korsreferensmål, inline-kod och escaped radbrytningar verifierades mot källtexten.
 
 ## Underlag
 
-De 12 resursfilerna (`contents.sv.po`, `faq.sv.po`, `glossary-1.sv.po`, `howto.sv.po`, `index.sv.po`, `internals.sv.po`, `intro.sv.po`, `misc.sv.po`, `reference.sv.po`, `releases.sv.po`, `topics.sv.po` och `website-strings.sv.po`) är fullständiga lokala nedladdningar från Transifex. `releases.sv.po` har uppdaterad revisionsdatumstämpel och innehåller de 18 inskickade texterna. `batch-001-review.sv.po` är den isolerade radgranskade delmängden. API-förslaget, preflight, PATCH-svar, oberoende readback, full aktuell lista över 323 återstående tomma mål och resursstatistiken sparas bredvid.
+De 12 resursfilerna (`contents.sv.po`, `faq.sv.po`, `glossary-1.sv.po`, `howto.sv.po`, `index.sv.po`, `internals.sv.po`, `intro.sv.po`, `misc.sv.po`, `reference.sv.po`, `releases.sv.po`, `topics.sv.po` och `website-strings.sv.po`) är fullständiga lokala nedladdningar från Transifex. `releases.sv.po` har uppdaterad revisionsdatumstämpel och innehåller de 36 inskickade texterna. `batch-001-review.sv.po` och `batch-002-review.sv.po` innehåller radgranskningarna. API-förslagen, preflight, PATCH-svar, oberoende readbacks, aktuella listor över tomma mål och resursstatistiken sparas bredvid.
 
-Batchens 18 granskade käll-/målpar lades även till i `yeager/swedish-tm` i den generella Transifex-TMX-filen och i en daterad Django-TMX-fil.
+Båda batchernas käll-/målpar lades även till i `yeager/swedish-tm` i den generella Transifex-TMX-filen och i separata daterade Django-TMX-filer.
