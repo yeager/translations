@@ -13,6 +13,13 @@ This archive records a continuing project review; it does not mark the whole Ope
 
 The latest complete API refresh found 5,201 records across 48 resources: 5,201 translated, 0 empty, 137 pluralized records with all forms present, and 0 marked reviewed. There were 317 records uploaded as new translations (334 target forms, including plural forms); the additional 41 writes corrected existing translations. Fifteen source rows appeared during the review and were also handled.
 
-The full source snapshot, reviewed proposals, API preflight/readbacks and QA artifacts are included here. `opencloud-all-5201.sv.po` contains the complete reviewed Swedish snapshot. The final placeholder/format check found no mismatches, and `msgfmt --check` passes. The l10n-lint placeholder check has one known false positive on Qt positional tokens `%1`–`%8`; the tokens match between source and target. Three same-plural warnings are valid Swedish translations where the forms are naturally identical. `svlang` checks and the Hunspell output are retained for audit.
+The full source snapshot, reviewed proposals, API preflight/readbacks and QA artifacts are included here. `opencloud-all-5201.sv.po` contains the current Swedish snapshot. A separate line-by-line audit is ongoing: 398 of 5,201 rows have been manually audited so far; 4,803 remain. The Transifex reviewer flag is still 0 because the API returns HTTP 500 when this account attempts to set reviewed=true. The final placeholder/format check found no mismatches, and `msgfmt --check` passes. The l10n-lint placeholder check has one known false positive on Qt positional tokens `%1`–`%8`; the tokens match between source and target. Three same-plural warnings are valid Swedish translations where the forms are naturally identical. `svlang` checks and the Hunspell output are retained for audit.
 
 Verified translations and all correction pairs were also saved to the root of `yeager/swedish-tm` in `sv-transifex-reviewed.tmx` and resource-specific `sv-transifex-opencloud-*.tmx` files.
+
+## Existing translations audit, batch 001
+
+- OpenCloud v9.3.0 was released on 2026-12-08, so the project meets the 24-month release limit.
+- Manually reviewed 40 previously unaudited Android strings. Corrected three translations: Open → Öppna, Available offline → Tillgängliga offline, and Shared by link → Delade via länk.
+- API readback matched all 40 rows. msgfmt --check passed, l10n-lint found no errors or warnings, placeholder checks found no mismatch, and svlang found no anglicisms or writing-rule errors. Hunspell flagged only the branded name Discussions.
+- The complete Swedish PO snapshot and live-rows.json.gz were updated with the three corrections; the 40 audited source/target pairs were added to root TMX files in yeager/swedish-tm.
