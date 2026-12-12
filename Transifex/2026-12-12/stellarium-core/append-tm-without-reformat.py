@@ -1,0 +1,33 @@
+import json,html,re
+from pathlib import Path
+D=Path(__file__).parent;tm=Path('/home/yeager/Dokument/ChatGPT/l10n/.work-swedish-tm-main-20261208')
+core={x['translation_id']:x for x in json.loads((D/'stellarium-core-review-batch-20261212-api-readback.json').read_text())};corec={x['translation_id']:x for x in json.loads((D/'reviewed-core-candidates.json').read_text())}
+pf={x['translation_id']:x for x in json.loads((D/'planetary-features-batch-021-api-readback.json').read_text())};pfc={x['id']:x for x in json.loads((D/'planetary-features-batch-021-candidates.json').read_text())}
+def esc(x):return html.escape(x or '',quote=False)
+def unit(tuid,project,resource,source,target,context=''):
+ out=[f'    <tu tuid="{esc(tuid)}">',f'      <prop type="project">{esc(project)}</prop>',f'      <prop type="resource">{esc(resource)}</prop>']
+ if context:out.append(f'      <prop type="context">{esc(context)}</prop>')
+ out += [f'      <prop type="key">{esc(source)}</prop>','      <prop type="verification-status">reviewed-and-read-back</prop>','      <prop type="verified-date">2026-12-12</prop>',f'      <tuv xml:lang="en"><seg>{esc(source)}</seg></tuv>',f'      <tuv xml:lang="sv"><seg>{esc(target)}</seg></tuv>','    </tu>']
+ return '\n'.join(out)+'\n'
+new={}
+for rid,a in corec.items():new[rid]=unit(rid,'Stellarium','stellarium (master)',a['source_forms'].get('other',''),core[rid]['target_forms'].get('other',''),a.get('context',''))
+for rid,a in pfc.items():new[rid]=unit(rid,'Stellarium','planetary-features (master)',a['source'],pf[rid]['target_forms'].get('other',''),a.get('context',''))
+for name in ['sv-transifex-stellarium-20261212.tmx','sv-transifex-reviewed.tmx']:
+ p=tm/name;text=p.read_text();existing=set(re.findall(r'<tu tuid="([^"]+)"',text));added=0;updated=0
+ for k,v in new.items():
+  if k not in existing:
+   text=text.replace('  </body>',v+'  </body>',1);added+=1;continue
+  pattern=r'(<tu tuid="'+re.escape(k)+r'">)(.*?)(</tu>)'
+  def upd(m):
+   nonlocal_dummy=None
+   block=m.group(2)
+   x=re.search(r'<tuv xml:lang="sv">.*?</tuv>',block,re.S)
+   newblock=re.search(r'<tuv xml:lang="sv">.*?</tuv>',v,re.S).group(0)
+   if x:block=block[:x.start()]+newblock+block[x.end():]
+   else:block+='\n'+newblock
+   block=re.sub(r'<prop type="verified-date">.*?</prop>','<prop type="verified-date">2026-12-12</prop>',block)
+   if '<prop type="verification-status">' in block:block=re.sub(r'<prop type="verification-status">.*?</prop>','<prop type="verification-status">reviewed-and-read-back</prop>',block)
+   return m.group(1)+block+m.group(3)
+  text,n=re.subn(pattern,upd,text,count=1,flags=re.S)
+  if n:updated+=1
+ p.write_text(text);print(name,'new units',added,'upserted existing units',updated,'preserved original formatting')

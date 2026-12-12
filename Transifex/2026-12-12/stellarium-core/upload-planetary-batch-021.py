@@ -1,0 +1,31 @@
+import json,time
+from pathlib import Path
+import requests
+D=Path(__file__).parent;rows=json.loads((D/'planetary-features-batch-021-candidates.json').read_text());token=next(x.split('=',1)[1].strip().strip('"\'') for x in Path.home().joinpath('.config/l10n/transifex.env').read_text().splitlines() if x.startswith('TRANSIFEX_TOKEN='));base='https://rest.api.transifex.com';h={'Authorization':'Bearer '+token,'Accept':'application/vnd.api+json','Content-Type':'application/vnd.api+json'};s=requests.Session()
+for i,x in enumerate(rows,1):
+ r=s.get(base+'/resource_translations/'+x['id'],headers=h,timeout=60)
+ if r.status_code==429:time.sleep(2);r=s.get(base+'/resource_translations/'+x['id'],headers=h,timeout=60)
+ r.raise_for_status();a=r.json()['data']['attributes']
+ if a.get('reviewed') is not False or (a.get('strings') or {})!=x['target_forms']:raise SystemExit(f'Concurrent modification {x["source"]!r}, reviewed={a.get("reviewed")}')
+print('Preflight passed:',len(rows),flush=True)
+for i,x in enumerate(rows,1):
+ body={'data':{'id':x['id'],'type':'resource_translations','attributes':{'strings':x['reviewed_target_forms'],'reviewed':True}}}
+ for n in range(8):
+  r=s.patch(base+'/resource_translations/'+x['id'],headers=h,json=body,timeout=60)
+  if r.status_code==429 or r.status_code>=500:time.sleep(min(2**n,20));continue
+  r.raise_for_status();break
+ else:raise RuntimeError('PATCH retry exhausted')
+ if i%10==0:print('patched',i,flush=True)
+read=[]
+for i,x in enumerate(rows,1):
+ for n in range(8):
+  r=s.get(base+'/resource_translations/'+x['id'],headers=h,timeout=60)
+  if r.status_code==429 or r.status_code>=500:time.sleep(min(2**n,20));continue
+  r.raise_for_status();break
+ else:raise RuntimeError('GET retry exhausted')
+ a=r.json()['data']['attributes'];got=a.get('strings') or {};exact=got==x['reviewed_target_forms'] and a.get('reviewed') is True
+ read.append({'translation_id':x['id'],'source':x['source'],'target_forms':got,'reviewed':a.get('reviewed'),'exact':exact})
+ if not exact:raise RuntimeError('Readback mismatch '+x['source'])
+ if i%10==0:print('readback',i,flush=True)
+(D/'planetary-features-batch-021-api-readback.json').write_text(json.dumps(read,ensure_ascii=False,indent=2)+'\n')
+print('Readback verified',len(read),'changed',sum(x['target_forms']!=x['reviewed_target_forms'] for x in rows),flush=True)
