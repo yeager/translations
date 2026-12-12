@@ -1,0 +1,3 @@
+### Planetary Features source descriptions: community labels
+
+Could the sources for Altjira, Mbali, Tupan, the Mordvinian thunder god, and the Semangan thunder god be checked for specific community/language names? The Altjira source currently says only “Australian sky god”; scholarship ties the term to Arrernte/Arandic contexts and notes that its meaning is complex. The Mbali source says “Pygmy word” and the gazetteer uses “Pygmy” as the ethnicity, without naming a specific language/community. The Tupan source uses “Tupi-Guarani Indians,” and “Semangan” may need checking against “Semang.” Please retain historical labels only when needed by the cited source and provide specificity where possible.
