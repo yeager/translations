@@ -15,3 +15,6 @@ Full Swedish PO export and Transifex API row snapshot for Stellarium core.
 - Batch 019: 176 Calendars-plugin rows reviewed; transliterated Hindu, Tibetan and Roman calendar names retained after source-context verification.
 - Batch 020: one generic Planet/Nebula narration fragment reviewed (`is` → `är`, already correct).
 - Remaining unreviewed strings are excluded Sky Culture/Sky Culture Maker, Planetary Features, constellation, or skyculture narration entries. `Current time` was source-checked and belongs to the Sky Culture Maker time slider.
+- Batch 021: reviewed 2,060 common celestial-object catalog entries in the separate `stellarium-sky` resource and corrected 30 Swedish targets. The other 88 entries are constellation genitives; confirmed live unchanged and left unreviewed. Full PO and exact API readback are archived under `sky-review-batch-021/`.
+- Project-wide resource inventory after batch 021: eight other resources are fully reviewed; remaining unreviewed entries are in core (206), constellation names, Sky Cultures and Planetary Features. The `stellarium-sky` resource has 2,060/2,148 reviewed.
+- Batch 021 did not modify Sky Cultures, Planetary Features, constellation-name/genitive entries, or the remaining core entries. See the batch scope and API audit artifacts for exact counts.
