@@ -1,0 +1,31 @@
+Demoner med Docker Socket Proxy stöds inte längre. Använd i stället en HaRP-demon.
+Demoner med Docker Socket Proxy stöds inte längre. Flytta ExAppen genom att avinstallera den utan att ta bort dess data och installera den på en HaRP-demon på samma Docker-värd enligt beskrivningen i %s
+Standarddemonen för driftsättning använder Docker Socket Proxy, som inte längre stöds. Ange en HaRP-demon som standard.
+AppAPI-demoner med Docker Socket Proxy
+Demoner med Docker Socket Proxy stöds inte längre: %s. Avinstallera deras ExAppar utan att ta bort data, installera dem på en HaRP-demon på samma Docker-värd och ta sedan bort dessa demoner.
+### Vad är AppAPI?
+
+AppAPI är Nextcloud-komponenten som gör **externa appar (ExApps)** möjliga.
+ExApps är appar vars serverdel körs **utanför** Nextclouds PHP-process (vanligtvis i en Docker-container), samtidigt som de integreras med Nextclouds användare och behörigheter och visas i webbgränssnittet.
+
+### Behövs AppAPI?
+
+Nej. Om du inte planerar att installera externa appar kan du inaktivera AppAPI.
+
+Om AppAPI är aktiverat utan en konfigurerad driftsättningsdemon visas informationsmeddelandet:
+
+> "AppAPI:s standarddemon för driftsättning har inte angetts …"
+
+Varningen betyder: "Externa appar har inte konfigurerats ännu".
+
+Du kan antingen inaktivera AppAPI eller konfigurera en driftsättningsdemon (se nedan).
+
+### Hur driftsätts externa appar?
+
+En **driftsättningsdemon** är tjänsten som Nextcloud kommunicerar med för att installera, starta, stoppa och nå ExApps.
+
+Docker-driftsättningar använder **HaRP**, en högpresterande omvänd proxy med FRP-tunnel.
+
+Se [administratörsdokumentationen](https://docs.nextcloud.com/server/latest/admin_manual/exapps_management/DeployConfigurations.html) för installationsanvisningar.
+Demoner med Docker Socket Proxy stöds inte längre. Flytta ExAppen från den här demonen genom att avinstallera den utan att ta bort dess data och installera den på en HaRP-demon på samma Docker-värd. Ta sedan bort den här demonen.
+HaRP:s delade nyckel måste innehålla minst 12 tecken
