@@ -5,13 +5,15 @@ Eligibility: Stellarium v26.3 was released on 2026-09-28, inside the requested 2
 ## Completed in this checkpoint
 
 - Reviewed all 118 currently unreviewed non-constellation-name rows in the Core resource. Corrected 42 Swedish translations, marked all rows reviewed, and independently read back all 118 text values and review flags through the Transifex API.
-- Reviewed Planetary Features batch 021 (50 consecutive live, unreviewed rows). Corrected 18 targets, marked every row reviewed, and independently read back all 50 text values and review flags.
+- Reviewed Planetary Features batches 021 and 022 (100 consecutive live, unreviewed rows). Corrected 34 targets, marked every row reviewed, and independently read back all 100 text values and review flags.
 - Core now reports 7,878/7,966 reviewed. The remaining 88 rows are constellation names, deferred under the existing Stellarium constellation-name instruction.
-- Planetary Features now reports 1,805/23,227 reviewed, with 21,422 remaining.
-- Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batch 021 also has its own TMX audit file.
+- Planetary Features now reports 1,855/23,227 reviewed, with 21,372 remaining.
+- Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021 and 022 also have their own TMX audit files.
 
 ## QA
 
-For Core and Planetary Features batch 021: `msgfmt --check` passes, l10n-lint reports zero errors and warnings, and svlang anglicism and writing-rule checks report zero findings. Hunspell unknowns for planetary batch 021 were manually checked; remaining hits are proper place/person/feature names and names from mythology.
+For Core and Planetary Features batches 021–022: `msgfmt --check` passes, l10n-lint reports zero errors and warnings, and svlang anglicism and writing-rule checks report zero findings. Hunspell unknowns for planetary batch 021 were manually checked; remaining hits are proper place/person/feature names and names from mythology.
 
-The mythology wording was checked against Swedish references, including [NE's entry on Kadmos](https://www.ne.se/uppslagsverk/skola/avancerad/kadmos), [NE's entry on Thebe](https://www.ne.se/uppslagsverk/encyklopedi/l%C3%A5ng/thebe), and [Unga Faktas account of Kadmos](https://ungafakta.se/grekiskmytologi/manniskorna/kadmos/kadmos.asp). `Tyre` is the mythic place name, so it is rendered with the Swedish exonym `Tyrus`, not the unrelated common noun “däck”.
+The mythology wording was checked against Swedish references, including [NE's entry on Kadmos](https://www.ne.se/uppslagsverk/skola/avancerad/kadmos), [NE's entry on Thebe](https://www.ne.se/uppslagsverk/encyklopedi/l%C3%A5ng/thebe), and [Unga Faktas account of Kadmos](https://ungafakta.se/grekiskmytologi/manniskorna/kadmos/kadmos.asp). `Tyre` is the mythic place name, so it is rendered with the Swedish exonym `Tyrus`, not the unrelated common noun “däck”. Transifex was corrected from `Däck` to `Tyros`, the preferred Swedish spelling per [NE](https://www.ne.se/uppslagsverk/skola/avancerad/tyros).
+
+Batch 022 spelling choices use standard Swedish mythological forms, including Kadmos, Atena, Foinix and Thebe; see [NE on Kadmos](https://www.ne.se/uppslagsverk/skola/avancerad/kadmos), [NE on Thebe](https://www.ne.se/uppslagsverk/encyklopedi/l%C3%A5ng/thebe), and [Nordisk familjebok on Foinix](https://runeberg.org/nf/foinix).

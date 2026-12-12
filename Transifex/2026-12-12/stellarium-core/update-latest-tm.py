@@ -2,6 +2,7 @@ import json,html,re,xml.etree.ElementTree as ET
 from pathlib import Path
 D=Path(__file__).parent;tm=Path('/home/yeager/Dokument/ChatGPT/l10n/.work-swedish-tm-main-20261208')
 core={x['translation_id']:x for x in json.loads((D/'stellarium-core-review-batch-20261212-api-readback.json').read_text())};cc={x['translation_id']:x for x in json.loads((D/'reviewed-core-candidates.json').read_text())};pf={x['translation_id']:x for x in json.loads((D/'planetary-features-batch-021-api-readback.json').read_text())};pc={x['id']:x for x in json.loads((D/'planetary-features-batch-021-candidates.json').read_text())}
+pf22={x['translation_id']:x for x in json.loads((D/'planetary-features-batch-022-api-readback.json').read_text())};pc22={x['id']:x for x in json.loads((D/'planetary-features-batch-022-candidates.json').read_text())}
 def esc(x):return html.escape(x or '',quote=False)
 def unit(tuid,resource,source,target,context=''):
  out=[f'    <tu tuid="{esc(tuid)}">','      <prop type="project">Stellarium</prop>',f'      <prop type="resource">{esc(resource)}</prop>']
@@ -11,6 +12,7 @@ def unit(tuid,resource,source,target,context=''):
 new={}
 for rid,a in cc.items():new[rid]=unit(rid,'stellarium (master)',a['source_forms'].get('other',''),core[rid]['target_forms'].get('other',''),a.get('context',''))
 for rid,a in pc.items():new[rid]=unit(rid,'planetary-features (master)',a['source'],pf[rid]['target_forms'].get('other',''),a.get('context',''))
+for rid,a in pc22.items():new[rid]=unit(rid,'planetary-features (master)',a['source'],pf22[rid]['target_forms'].get('other',''),a.get('context',''))
 for name in ['sv-transifex-stellarium-20261212.tmx','sv-transifex-reviewed.tmx']:
  p=tm/name;text=p.read_text();assert text.count('</body>')==1
  existing=set(re.findall(r'<tu tuid="([^"]+)"',text));added=updated=0
