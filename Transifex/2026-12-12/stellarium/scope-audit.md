@@ -20,4 +20,4 @@ No unreviewed rows remain in the requested scope. The 100 additional reviewed ro
 | IAU constellation names in core | — | — | 88 |
 | Constellation genitives in sky catalog | — | — | 88 |
 
-These exclusions account for all 25,991 unreviewed rows in the current API snapshot. The refreshed API statistics are in `stats-live-current.json`; the resource-level overview is in `live-status-summary.json`. The full local readback is preserved as `live-rows-current.json`. No upstream issues, pull requests or reports were opened.
+These exclusions account for all 25,991 unreviewed rows in the current API snapshot. The refreshed API statistics are in `stats-live-current.json`; the resource-level overview is in `live-status-summary.json`. The compressed full API readback is archived as `live-rows-current.json.gz`. No upstream issues, pull requests or reports were opened.

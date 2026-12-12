@@ -30,3 +30,5 @@ The full-row archive predates this refresh. Since it was captured, 118 core revi
 ## Scope refresh — 2026-12-12
 
 A fresh full API readback reports 48,390 translated rows: 22,399 reviewed and 25,991 unreviewed. The 100-row increase in reviewed status since the previous snapshot occurred entirely in excluded Planetary Features. No in-scope unreviewed rows remain: outstanding items are Sky Cultures, Planetary Features and constellation names/genitives, all left untouched. See `scope-audit.md` and `live-status-summary.json`.
+
+The complete fresh row readback is archived as `live-rows-current.json.gz`.
