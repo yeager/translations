@@ -6,6 +6,7 @@ pf22={x['translation_id']:x for x in json.loads((D/'planetary-features-batch-022
 pf23={x['translation_id']:x for x in json.loads((D/'planetary-features-batch-023-api-readback.json').read_text())};pc23={x['id']:x for x in json.loads((D/'planetary-features-batch-023-candidates.json').read_text())}
 pf24={x['translation_id']:x for x in json.loads((D/'planetary-features-batch-024-api-readback.json').read_text())};pc24={x['id']:x for x in json.loads((D/'planetary-features-batch-024-candidates.json').read_text())}
 pf25={x['translation_id']:x for x in json.loads((D/'planetary-features-batch-025-api-readback.json').read_text())};pc25={x['id']:x for x in json.loads((D/'planetary-features-batch-025-candidates.json').read_text())}
+pf26={x['translation_id']:x for x in json.loads((D/'planetary-features-batch-026-api-readback.json').read_text())};pc26={x['id']:x for x in json.loads((D/'planetary-features-batch-026-candidates.json').read_text())}
 def esc(x):return html.escape(x or '',quote=False)
 def unit(tuid,resource,source,target,context=''):
  out=[f'    <tu tuid="{esc(tuid)}">','      <prop type="project">Stellarium</prop>',f'      <prop type="resource">{esc(resource)}</prop>']
@@ -19,6 +20,7 @@ for rid,a in pc22.items():new[rid]=unit(rid,'planetary-features (master)',a['sou
 for rid,a in pc23.items():new[rid]=unit(rid,'planetary-features (master)',a['source'],pf23[rid]['target_forms'].get('other',''),a.get('context',''))
 for rid,a in pc24.items():new[rid]=unit(rid,'planetary-features (master)',a['source'],pf24[rid]['target_forms'].get('other',''),a.get('context',''))
 for rid,a in pc25.items():new[rid]=unit(rid,'planetary-features (master)',a['source'],pf25[rid]['target_forms'].get('other',''),a.get('context',''))
+for rid,a in pc26.items():new[rid]=unit(rid,'planetary-features (master)',a['source'],pf26[rid]['target_forms'].get('other',''),a.get('context',''))
 for name in ['sv-transifex-stellarium-20261212.tmx','sv-transifex-reviewed.tmx']:
  p=tm/name;text=p.read_text();assert text.count('</body>')==1
  existing=set(re.findall(r'<tu tuid="([^"]+)"',text));added=updated=0
