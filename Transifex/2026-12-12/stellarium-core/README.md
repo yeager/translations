@@ -5,15 +5,15 @@ Eligibility: Stellarium v26.3 was released on 2026-09-28, inside the requested 2
 ## Completed in this checkpoint
 
 - Reviewed all 118 currently unreviewed non-constellation-name rows in the Core resource. Corrected 42 Swedish translations, marked all rows reviewed, and independently read back all 118 text values and review flags through the Transifex API.
-- Reviewed Planetary Features batches 021–051 (1,550 live, unreviewed rows in total). Corrected 501 targets, marked every row reviewed, and independently read back all 1,550 text values and review flags.
+- Reviewed Planetary Features batches 021–052 (1,600 live, unreviewed rows in total). Corrected 502 targets, marked every row reviewed, and independently read back all 1,600 text values and review flags.
 - Core now reports 7,878/7,966 reviewed. The remaining 88 rows are constellation names, deferred under the existing Stellarium constellation-name instruction.
-- Planetary Features now reports 3,305/23,227 reviewed, with 19,922 remaining.
-- Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021–051 also have their own TMX audit files.
+- Planetary Features now reports 3,355/23,227 reviewed, with 19,872 remaining.
+- Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021–052 also have their own TMX audit files.
 - Corrected the live API snapshot fetcher to follow Transifex cursor URLs without duplicating query parameters, and verified the complete 23,227-row resource after upload.
 
 ## QA
 
-For Core and Planetary Features batches 021–051: `msgfmt --check` passes, l10n-lint reports zero errors and warnings, and svlang anglicism and writing-rule checks report zero findings. Hunspell unknowns were reviewed; batch 035 hits include proper feature/place/person names and valid compounds or inflections such as `lavatunnel` and `saracenske`.
+For Core and Planetary Features batches 021–052: `msgfmt --check` passes, l10n-lint reports zero errors and warnings, and svlang anglicism and writing-rule checks report zero findings. Hunspell unknowns were reviewed; batch 035 hits include proper feature/place/person names and valid compounds or inflections such as `lavatunnel` and `saracenske`.
 
 The mythology wording was checked against Swedish references, including [NE's entry on Kadmos](https://www.ne.se/uppslagsverk/skola/avancerad/kadmos), [NE's entry on Thebe](https://www.ne.se/uppslagsverk/encyklopedi/l%C3%A5ng/thebe), and [Unga Faktas account of Kadmos](https://ungafakta.se/grekiskmytologi/manniskorna/kadmos/kadmos.asp). `Tyre` is the mythic place name. Transifex was corrected from the unrelated common-noun translation `Däck` to the preferred Swedish exonym `Tyros`, per [NE](https://www.ne.se/uppslagsverk/skola/avancerad/tyros).
 
@@ -59,3 +59,5 @@ Batch 049 reviewed 50 further lines and corrected 4 targets, including the mistr
 Batch 050 reviewed 50 further lines and corrected 3 targets, including the literal mistranslation of the proper name “Goldstone” and the wrong sense of “tracking site.”
 
 Batch 051 reviewed 50 further lines and corrected 9 targets, including a corrupted value (“ByggLead”), wrong terminology for tracking stations, and an English term left untranslated.
+
+Batch 052 reviewed 50 further lines and corrected one punctuation error in an English name suffix.
