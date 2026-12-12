@@ -1,20 +1,25 @@
-# Stellarium Swedish localization — 2026-12-12
+# Stellarium: svensk granskning — 2026-12-12
 
-## Current status
+## Omfattning och status
 
-Fresh Transifex API data and per-row readbacks report 48,390 translated rows: 22,575 reviewed and 25,815 unreviewed. All 11,790 rows in the selected scope are reviewed. Sky Cultures, Sky-culture descriptions and Planetary Features remain excluded. See [scope-audit.md](scope-audit.md) and [live-status-summary.json](live-status-summary.json).
+Den aktuella Transifex-snapshoten innehåller 48 390 översatta rader: 22 575 markerade som granskade och 25 815 ogranskade. Alla 11 790 rader i den valda omfattningen är granskade. Kopior av de tio PO-resurserna finns i `full-scope-qa/`.
 
-## Batch 030: constellation names and genitives
+Sky Cultures, Sky-culture descriptions och Planetary Features är uttryckligen undantagna. De har 3 349, 1 394 respektive 21 072 ogranskade rader. De resurserna lästes eller ändrades inte i denna genomgång.
 
-Reviewed 88 IAU constellation labels and 88 catalog genitives. Each Swedish constellation label matches the Swedish name list at [Namnen.se](https://namnen.se/stjarnbilder-alla-88-med-svenska-namn/); Latin genitives are retained as standard catalog forms. No target text changed. All 176 rows were marked reviewed via the Transifex API and then read back successfully.
+## Granskningar och ändringar
 
-Quality checks: `l10n-lint` found 0 errors and 0 warnings; `svlang` found no anglicisms, writing-rule issues or per-entry naturalness issues. Hunspell flags `Eridanus` and `Berenikes`, both proper forms. The terminology glossary contains no applicable core or sky-catalog entries. TM reconciliation added all 176 IDs to the project and aggregate Stellarium TMX files.
+Batch 030 verifierade 88 svenska stjärnbildsnamn och 88 genitivformer mot källan; texten ändrades inte. Batch 031–037 rättade 109 strängar i den tillåtna omfattningen. Varje ändring kontrollerades mot aktuell Transifex-rad, skickades via API, markerades granskad och lästes tillbaka. API-bevis finns i `full-scope-qa/proposal-batch-*-api-readback.json`.
 
-Artifacts include the two reviewed PO files, proposal and API readback JSON, QA outputs, TMX batch and refreshed full API snapshot. The refreshed statistics show 100 additional reviews in excluded Planetary Features during the status refresh; no excluded rows were inspected or changed.
+Arbetet rättade bland annat felaktig HTML, stavfel, osvenska formuleringar, fel i tekniska beskrivningar, saknade snabbtangenter och inkonsekvent terminologi. `plugin`/`plug-in` standardiserades till `insticksprogram`. Referenstitlar inne i `<em>` behölls på originalspråket.
 
-Historical batches 011–021 and earlier API reconciliation artifacts are retained in this archive. Their counts describe those earlier checkpoints; the current totals are in the scope audit and live summary. No upstream issue, pull request or report was opened.
+## Kvalitetskontroller
 
+- `msgfmt --check --check-format`: godkänd för alla 17 PO-filer (10 kompletta resursfiler och 7 ändringsfiler).
+- `l10n-lint`: 10 kompletta PO-filer, 11 790 poster, 1 fel och 55 varningar. Det enda felet orsakas av felaktig HTML i den engelska källan för meteorbeskrivningen; svenska använder korrekt `</dd>`.
+- `svlang`: 2 träffar för stjärnnamnen `Meshir` och `Merga`, samt 4 skrivregelträffar för IP-exemplet `aaa.bbb.ccc.ddd` och kodidentifieraren `deleteAllLabels`.
+- Konsistenskontroll mellan Stellariums webbtext och programtext: inga avvikelser.
+- Hunspell okända ord granskades i varje ändringsbatch; kvarvarande träffar är främst namn, referenstitlar, produktnamn och format-/kodtoken.
 
-## Batch 031
+Se `full-scope-qa/known-lint-exceptions.md` för källbelagda undantag och falska positiva resultat. De fullständiga ändringsfilerna finns i PO- och TMX-format.
 
-17 in-scope strings corrected, marked reviewed, and verified by fresh Transifex API readback. The PO patch and TMX batch are included. Scope exclusions remain Sky Cultures and Planetary Features.
+Inga issues, pull requests eller rapporter skickades till Stellarium.
