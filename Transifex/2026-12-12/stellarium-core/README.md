@@ -5,10 +5,10 @@ Eligibility: Stellarium v26.3 was released on 2026-09-28, inside the requested 2
 ## Completed in this checkpoint
 
 - Reviewed all 118 currently unreviewed non-constellation-name rows in the Core resource. Corrected 42 Swedish translations, marked all rows reviewed, and independently read back all 118 text values and review flags through the Transifex API.
-- Reviewed Planetary Features batches 021–079 (2,950 rows in total). Corrected 624 targets, marked every row reviewed, and independently read back all 2,950 text values and review flags.
+- Reviewed Planetary Features batches 021–080 (3,000 rows in total). Corrected 637 targets, marked every row reviewed, and independently read back all 3,000 text values and review flags.
 - Core now reports 7,878/7,966 reviewed. The remaining 88 rows are constellation names, deferred under the existing Stellarium constellation-name instruction.
-- Planetary Features now reports 4,705/23,227 reviewed, with 18,522 remaining.
-- Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021–057 and 079 have their own TMX audit files.
+- Planetary Features now reports 4,755/23,227 reviewed, with 18,472 remaining.
+- Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021–057 and 079–080 have their own TMX audit files.
 - Corrected the live API snapshot fetcher to follow Transifex cursor URLs without duplicating query parameters, and verified the complete 23,227-row resource after upload.
 
 ## QA
@@ -73,3 +73,5 @@ Batch 056 reviewed 50 further lines and corrected three errors: two translated p
 Batch 057 reviewed 50 further lines and corrected three targets: two missing French diacritics in proper names and a mistranslated place name.
 
 Batch 079 reviewed the next 50 Planetary Features rows and corrected three issues: the untranslated word “Town,” the English occupational term “geodesist,” and the phrasing for Mars’s zero longitude. Transifex readback verified all 50 translations and review flags.
+
+Batch 080 reviewed the next 50 rows and corrected 13 translations, including the awkward Comoros name, an English place name left in a location description, incorrect capitalization, and mistranslations of a proper name and impact-cratering terminology. `msgfmt`, l10n-lint, svlang, Hunspell review and exact Transifex readback are recorded with the batch artifacts; see `references-batch-080.md` for the Swedish geographic and planetary-science terminology sources.
