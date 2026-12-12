@@ -1,8 +1,8 @@
 # Stellarium Swedish localization snapshot — 2026-12-12
 
-This archive records a full Swedish PO export for the Stellarium core resource and the API readback for review batch 011. The project-wide live row snapshot is included as JSON and gzip.
+Full Swedish PO export and Transifex API row snapshot for Stellarium core are included here.
 
-- Core resource: 7214/7966 strings reviewed.
-- Batch 011: 89 rows reviewed, 20 translations corrected.
-- Excluded by scope: Sky Cultures, Planetary Features, IAU constellation names, constellation-origin and nakshatra-specific strings.
-- Batch evidence: [`core-review-batch-011/summary.md`](core-review-batch-011/summary.md).
+- Core resource: 7292/7966 strings reviewed.
+- Batch 011: 89 rows reviewed, 20 target translations corrected.
+- Batch 012: 78 rows reviewed, 32 target translations corrected.
+- Excluded by scope: Sky Cultures, Planetary Features, IAU constellation names, and constellation-origin/nakshatra-specific strings.
