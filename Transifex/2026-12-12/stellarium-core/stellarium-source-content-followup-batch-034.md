@@ -1,0 +1,1 @@
+Follow-up for Stellarium issue #5246: the Charlemagne crater origin description says “Emperor of France and Germanic nations.” Charlemagne was king of the Franks and became emperor of the Romans in 800; “emperor of France” is anachronistic. See https://www.britannica.com/biography/Charlemagne. The Swedish translation follows the current source wording pending correction.
