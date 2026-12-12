@@ -375,3 +375,13 @@ Verified translations and all correction pairs were also saved to the root of `y
 - `msgfmt --check` passes for both batch and full-catalog PO; l10n-lint has 0 errors and 0 warnings, with an informational boundary note because Swedish typographic quotation marks replace straight source quotes. Placeholders match. svlang found no anglicisms, writing-rule issues, or naturalness flags. Hunspell flags only template variables and a printf token.
 - Transifex reviewer-flag request returned HTTP 500; translations were saved and verified.
 - Manually covered unique records in the current snapshot: 2,401/5,201; 2,800 remain.
+
+
+## Existing translations audit, batch 040
+
+- Manually reviewed 40 new unique iOS rows after deduplicating against the full OpenCloud TM and prior audit archive.
+- Corrected 3 translations: changed the “Duplicate” action to “Duplicera”, clarified the multiple-selection action, and shortened a long security notice while retaining its warning. All 40 rows were read back exactly through the Transifex API.
+- Updated `opencloud-all-5201.sv.po`, `live-rows.json.gz`, and the root TMX files in `yeager/swedish-tm`.
+- `msgfmt --check` passes for the batch and full-catalog PO; l10n-lint reports 0 errors and 0 warnings. Placeholders match. svlang found no anglicisms, writing-rule issues, or naturalness flags. Hunspell flags only “QA” and the `%ld` formatting token.
+- Transifex reviewer-flag request returned HTTP 500; translations were saved and verified.
+- Manually covered unique records in the current snapshot: 2,441/5,201; 2,760 remain.
