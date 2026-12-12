@@ -1,0 +1,602 @@
+[
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:687fee0c26dfdf1e98018d2fc0b95cb4:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:687fee0c26dfdf1e98018d2fc0b95cb4",
+    "source": "<p>It looks like you have OctoKlipper installed and active. Be advised that OctoKlipper is incompatible to any Connector plugins (such as Moonraker or Bambu Connector), as it replaces the connection dialog, which Connector plugins need to function.</p><p>Disable OctoKlipper to use any Connector plugins.</p>",
+    "target": "<p>Det verkar som att OctoKlipper är installerat och aktivt. Observera att OctoKlipper inte är kompatibelt med några insticksmoduler för anslutning (till exempel Moonraker eller Bambu Connector), eftersom det ersätter anslutningsdialogrutan som insticksmoduler för anslutning behöver för att fungera.</p><p>Inaktivera OctoKlipper för att använda insticksmoduler för anslutning.</p>"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:df52829e16f242486c30719112337466:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:df52829e16f242486c30719112337466",
+    "source": "Your Connector plugins are incompatible to OctoKlipper",
+    "target": "Dina insticksmoduler för anslutning är inte kompatibla med OctoKlipper"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:5a61be5d13ca0e6a546140f58497eb90:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:5a61be5d13ca0e6a546140f58497eb90",
+    "source": "Read more about this in the FAQ",
+    "target": "Läs mer om detta i avsnittet med vanliga frågor"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:1147e4dfc2f18506d3b0b449173f210e:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:1147e4dfc2f18506d3b0b449173f210e",
+    "source": "System event handlers with enabled <code>shell</code> support can get abused, e.g. by uploading files with specially crafted file names. This can even lead to code getting executed on your OctoPrint server that you didn't intend to execute. While OctoPrint does its best to sanitize the generated commands to prevent something like this from happening, the past has shown that it is sadly impossible to fully secure this vector as long as <code>shell</code> support stays enabled. Thus <code>shell</code> mode should be avoided at all costs. Only use it if you are <strong>absolutely</strong> sure that only trustworthy people can access your OctoPrint instance in any way.",
+    "target": "Händelsehanterare för systemhändelser med aktiverat stöd för <code>shell</code> kan missbrukas, till exempel genom att någon laddar upp filer med särskilt utformade filnamn. Det kan till och med leda till att kod körs på din OctoPrint-server utan att du avsett det. OctoPrint gör sitt bästa för att sanera de genererade kommandona och förhindra sådana angrepp, men tidigare erfarenheter visar tyvärr att den här angreppsvägen inte går att säkra helt så länge stödet för <code>shell</code> är aktiverat. Därför bör läget med <code>shell</code> undvikas till varje pris. Använd det bara om du är <strong>helt</strong> säker på att endast personer du litar på kan komma åt din OctoPrint-instans på något sätt."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:335d11909fb0f1e8d84f8b080068b451:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:335d11909fb0f1e8d84f8b080068b451",
+    "source": "<li>%(count)d handlers that explicitly enable <code>shell</code> mode. Check whether you really need <code>shell</code> support for these handlers and if not, explicitly disable <code>shell</code> support.</li>",
+    "target": "<li>%(count)d händelsehanterare som uttryckligen aktiverar läget <code>shell</code>. Kontrollera om dessa hanterare verkligen behöver stöd för <code>shell</code>. Om inte, inaktivera stödet för <code>shell</code> uttryckligen.</li>"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:247d86aace01083be9e03f0c36accb73:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:247d86aace01083be9e03f0c36accb73",
+    "source": "<li>%(count)d handlers that have not defined <code>shell</code> at all, which up until OctoPrint 2.1.0 will implicitly default to enabling <code>shell</code> support. Check whether you really need <code>shell</code> support for these handlers and if not, explicitly disable <code>shell</code> support.</li>",
+    "target": "<li>%(count)d händelsehanterare där <code>shell</code> inte alls har definierats, vilket innebär att stöd för <code>shell</code> fram till OctoPrint 2.1.0 aktiveras automatiskt som standard. Kontrollera om dessa hanterare verkligen behöver stöd för <code>shell</code>. Om inte, inaktivera stödet för <code>shell</code> uttryckligen.</li>"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:bbb34b2c92ed29ddf12f6008e4b3af22:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:bbb34b2c92ed29ddf12f6008e4b3af22",
+    "source": "OctoPrint has detected handlers with enabled <code>shell</code> support in your event handler configuration, which are a security risk:",
+    "target": "OctoPrint har hittat händelsehanterare med aktiverat stöd för <code>shell</code> i konfigurationen. Det innebär en säkerhetsrisk:"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:5d0a2352596969f63de334c149a8194d:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:5d0a2352596969f63de334c149a8194d",
+    "source": "Shell mode enabled, this is dangerous!",
+    "target": "Kommandoskalet är aktiverat, vilket är farligt!"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:2ec850eb007f7fcc76b75e385450fe4b:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:2ec850eb007f7fcc76b75e385450fe4b",
+    "source": "System Event Handlers with enabled shell support found",
+    "target": "Hittade händelsehanterare för systemhändelser med aktiverat stöd för kommandoskal"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:2c1e775a5a9a9d2120fef3c4827272cd:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:2c1e775a5a9a9d2120fef3c4827272cd",
+    "source": "... and %(count)d hidden achievements!",
+    "target": "… och %(count)d dolda prestationer!"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:84f8350c46b7bbb07f876a4b35687feb:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:84f8350c46b7bbb07f876a4b35687feb",
+    "source": "%(prints)d (%(finished)d finished)",
+    "target": "%(prints)d (%(finished)d färdiga)"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:2f07e78c3f1e8820e2a5bc25def2a85e:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:2f07e78c3f1e8820e2a5bc25def2a85e",
+    "source": "\n<p>\n    You can always restore from a backup at a later time, but you will first have to run\n    through the whole wizard in that case.\n</p>\n",
+    "target": "\n<p>\n    Du kan alltid återställa från en säkerhetskopia senare, men först måste du\n    gå igenom hela guiden igen.\n</p>\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:4d096d638d860fe9b51b8fc26539d087:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:4d096d638d860fe9b51b8fc26539d087",
+    "source": "\n<p>\n    You have already proceeded with the wizard beyond the initial restore point. Please finish the wizard first, then restore\n    afterwards.\n</p>\n",
+    "target": "\n<p>\n    Du har redan gått vidare i guiden förbi den ursprungliga återställningspunkten. Slutför guiden först\n    och återställ sedan.\n</p>\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:358a0b0d2848a49757840d18c17c2995:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:358a0b0d2848a49757840d18c17c2995",
+    "source": "SD card file names are case sensitive",
+    "target": "Filnamn på SD-kort är skiftlägeskänsliga"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:d2b5471e4da75f434394da89655136e7:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:d2b5471e4da75f434394da89655136e7",
+    "source": "Allows to retrieve a list of all uploaded files and folders, including their metadata (e.g. date, file size, analysis results, ...)",
+    "target": "Gör det möjligt att hämta en lista över alla uppladdade filer och mappar med metadata (till exempel datum, filstorlek och analysresultat)"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:062d688faa5a09537e1b0f4ac9acfd1b:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:062d688faa5a09537e1b0f4ac9acfd1b",
+    "source": "Allows access to the GCODE viewer if the \"File Download\" permission is also set.",
+    "target": "Ger åtkomst till G-code-visaren om behörigheten ”Filhämtning” också har beviljats."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:0d9828aec28611a1cd771f693955e4be:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:0d9828aec28611a1cd771f693955e4be",
+    "source": "Allows to control of the printer by using the temperature controls, the control tab or sending commands through the terminal.",
+    "target": "Gör det möjligt att styra skrivaren med temperaturreglagen, kontrollfliken eller kommandon som skickas via terminalen."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:ad0de0d6b182a7624ef62f65c59f6914:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:ad0de0d6b182a7624ef62f65c59f6914",
+    "source": "Without this plugin you will no longer be able to earn achievements and track stats about your OctoPrint instance.",
+    "target": "Utan den här insticksmodulen kan du inte längre låsa upp prestationer eller följa statistiken för din OctoPrint-instans."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:421e64c730ea24cad4d7cdbd844ddd14:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:421e64c730ea24cad4d7cdbd844ddd14",
+    "source": "%(total)s (%(finished)s finished)",
+    "target": "%(total)s (%(finished)s färdiga)"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:769c7ca08f0dc6726d94e17629dd8434:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:769c7ca08f0dc6726d94e17629dd8434",
+    "source": "%(duration)s (finished on %(date)s, %(timeSince)s)",
+    "target": "%(duration)s (slutförd den %(date)s, %(timeSince)s)"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:5e9baceba3757bca1d80dffef3c37080:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:5e9baceba3757bca1d80dffef3c37080",
+    "source": "Enjoying OctoPrint? Looks like it! <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener noreferrer\">It might be time to give something back then</a> - thank you!",
+    "target": "Har du glädje av OctoPrint? Det verkar så! <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener noreferrer\">Då kanske det är dags att ge något tillbaka</a> – tack!"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:e34e96d696ab411414a52888a2b2425e:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:e34e96d696ab411414a52888a2b2425e",
+    "source": "Getting value from OctoPrint? <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener noreferrer\">Then please consider supporting its sole maintainer with a donation</a> - thank you!",
+    "target": "Har OctoPrint varit till nytta för dig? <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener noreferrer\">Överväg gärna att stödja den enda underhållaren med en donation</a> – tack!"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:da2cf59f5c3b916ee0609525a654f150:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:da2cf59f5c3b916ee0609525a654f150",
+    "source": "Has OctoPrint helped you enjoy your printer more? <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener noreferrer\">Then please consider supporting its continued development</a> - thank you!",
+    "target": "Har OctoPrint gjort det roligare att använda skrivaren? <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener noreferrer\">Överväg gärna att stödja den fortsatta utvecklingen</a> – tack!"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:ef2fbdb124bd2c0a640cb7f7a0b3036a:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:ef2fbdb124bd2c0a640cb7f7a0b3036a",
+    "source": "Achievement unlocked!",
+    "target": "Prestationen är upplåst!"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:3fff79064295699f18241122a9901768:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:3fff79064295699f18241122a9901768",
+    "source": "Don't like achievements? No problem! Just disable the Achievements plugin!",
+    "target": "Gillar du inte prestationer? Inga problem! Inaktivera bara insticksmodulen Achievements!"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:94c9dce97864005394164dc2532ef7de:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:94c9dce97864005394164dc2532ef7de",
+    "source": "Collecting since",
+    "target": "Insamling sedan"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:cc152c4dd60d4e78feaef70a45a308eb:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:cc152c4dd60d4e78feaef70a45a308eb",
+    "source": "Versions seen",
+    "target": "Upptäckta versioner"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:d7c32863ea9c3da5bf1ca5f8b9d86f94:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:d7c32863ea9c3da5bf1ca5f8b9d86f94",
+    "source": "Total print duration",
+    "target": "Total utskriftstid"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:f708570bee2c04acaea4d064a8bbaa7e:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:f708570bee2c04acaea4d064a8bbaa7e",
+    "source": "Files uploaded",
+    "target": "Uppladdade filer"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:acdaeb65414ac00e87ea795212c65288:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:acdaeb65414ac00e87ea795212c65288",
+    "source": "Plugins installed",
+    "target": "Installerade insticksmoduler"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:9e1a01f7920e3099e714d4331b0c8945:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:9e1a01f7920e3099e714d4331b0c8945",
+    "source": "Reset stats of current year",
+    "target": "Återställ årets statistik"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:37ea6e5200269968f9cb6f224fc1adff:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:37ea6e5200269968f9cb6f224fc1adff",
+    "source": "Reset the stats of the current year",
+    "target": "Återställ statistiken för innevarande år"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:574036f2155f3ba4a667ed45bb303a77:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:574036f2155f3ba4a667ed45bb303a77",
+    "source": "Filtering Regex",
+    "target": "Filter med reguljärt uttryck"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:c9c96745c0f3fb5ed254dffb9b122640:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:c9c96745c0f3fb5ed254dffb9b122640",
+    "source": "\n                Use this to write a valid <em>regular expression</em> to hide notifications having the pattern defined in it. Chain multiple filters using \"|\".\n                For more information, please see <a href=\"%(tut_url)s\" target=\"_blank\" rel=\"noopener noreferrer\">the Python docs on regular expressions</a>.\n            ",
+    "target": "\nAnvänd det här fältet för att skriva ett giltigt <em>reguljärt uttryck</em> som döljer meddelanden som matchar mönstret. Kedja flera filter med ”|”.\nMer information finns i <a href=\"%(tut_url)s\" target=\"_blank\" rel=\"noopener noreferrer\">Pythons dokumentation om reguljära uttryck</a>.\n            "
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:5ff2ec1f85e4d5567a61b58aceec5d16:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:5ff2ec1f85e4d5567a61b58aceec5d16",
+    "source": "No unread announcements!",
+    "target": "Inga olästa tillkännagivanden!"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:51279a9d6be7bf58cb73a02d6d859c53:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:51279a9d6be7bf58cb73a02d6d859c53",
+    "source": "Allows to grant app access",
+    "target": "Tillåter att appåtkomst beviljas"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:e63b0e4c0c92719335be2af5b4abfd64:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:e63b0e4c0c92719335be2af5b4abfd64",
+    "source": "A client identifying itself as \"<strong>%(app)s</strong>\" has requested access to control OctoPrint through the API. The request originates from <code>%(remote_address)s</code>.",
+    "target": "En klient som identifierar sig som \"<strong>%(app)s</strong>\" har begärt åtkomst för att styra OctoPrint via API:t. Begäran kommer från <code>%(remote_address)s</code>."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:cd5faaaeea3195632a251e6a7a93d512:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:cd5faaaeea3195632a251e6a7a93d512",
+    "source": "Do you want to give this client access with your user account?",
+    "target": "Vill du tillåta åtkomst till den här applikationen med ditt användarkonto?"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:a3990bd52f93f5c443ed99b1e89fc6ac:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:a3990bd52f93f5c443ed99b1e89fc6ac",
+    "source": "This will allow this client to fully act on your behalf! Make absolutely sure you trust this client and understand why it requested access!",
+    "target": "Det här ger klienten full behörighet att agera i ditt namn! Kontrollera noga att du litar på klienten och förstår varför den begär åtkomst!"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:a3d1a3f509d7dc4d52c62a7a3247d8bb:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:a3d1a3f509d7dc4d52c62a7a3247d8bb",
+    "source": "Revocation of %(app)s for user %(user)s failed, continuing...",
+    "target": "Det gick inte att återkalla åtkomsten för %(app)s för användaren %(user)s. Fortsätter …"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:ec244573f4b7b798efce1256645f4e72:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:ec244573f4b7b798efce1256645f4e72",
+    "source": "\n                    Do you want to give this client access with your user account?\n                ",
+    "target": "\n                Vill du tillåta åtkomst till den här applikationen med ditt användarkonto?\n            "
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:a19508e1390975ed09c1c6ee8ae92fad:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:a19508e1390975ed09c1c6ee8ae92fad",
+    "source": "\n                    This will allow this client to fully act on your behalf! Make absolutely sure you trust this client and understand why it requested access!\n                ",
+    "target": "\n                    Detta ger klienten full behörighet att agera å dina vägnar! Säkerställ noggrant att du litar på klienten och förstår varför den begär åtkomst!\n                "
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:1af66cbf12f77f177db83d962f57bdf5:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:1af66cbf12f77f177db83d962f57bdf5",
+    "source": "\n            Something went wrong while processing the access request. You may now close this tab.\n        ",
+    "target": "\n                Något gick fel under behandlingen av åtkomstbegäran. Du kan nu stänga den här fliken.\n            "
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:1fae1610ed3f47433541fa66325a2b6e:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:1fae1610ed3f47433541fa66325a2b6e",
+    "source": "\n        The server has gone offline. You may now close this tab.\n    ",
+    "target": "\n                Servern har gått offline. Du kan nu stänga den här fliken.\n            "
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:547ebcd28e501a7a5beb8ffd2efd0c18:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:547ebcd28e501a7a5beb8ffd2efd0c18",
+    "source": "Without this plugin you will no longer be able to backup & restore your OctoPrint settings and data.",
+    "target": "Utan den här insticksmodulen kan du inte längre säkerhetskopiera eller återställa OctoPrints inställningar och data."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:1e0b5c02e33d1d63c4ae43cee216956d:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:1e0b5c02e33d1d63c4ae43cee216956d",
+    "source": "Deletion of %(filename)s failed, continuing...",
+    "target": "Det gick inte att ta bort %(filename)s. Fortsätter …"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:a72d3e90f4de1418c5de4f344181b505:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:a72d3e90f4de1418c5de4f344181b505",
+    "source": "Deletion of %(filename)s failed: %(error)s",
+    "target": "Det gick inte att ta bort %(filename)s: %(error)s"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:5a1d43cefba4c56e53afe8042b5b0b54:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:5a1d43cefba4c56e53afe8042b5b0b54",
+    "source": "\n    Some plugins during the last restore could not be identified and hence not automatically installed.\n    Please install them manually, they are listed below including their stated homepages:\n",
+    "target": "\n    Några insticksmoduler kunde inte identifieras vid den senaste återställningen och installerades därför inte automatiskt.\n    Installera dem manuellt. De listas nedan tillsammans med sina angivna webbplatser:\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:803090f66c5fde0fbeda13ff211a8ea7:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:803090f66c5fde0fbeda13ff211a8ea7",
+    "source": "\n        OctoPrint currently only allows uploading backups of a maximum size of\n        %(plugin_backup_max_upload_size_str)s via the UI. Backups larger than this can only be restored by command line,\n        or by adjusting the size by removing large contents (like timelapses) from the\n        zip prior to uploading. Backups exceeding this size limit are marked with a\n        %(marker)s up there.\n    ",
+    "target": "\n        OctoPrint tillåter för närvarande bara att säkerhetskopior på högst\n        %(plugin_backup_max_upload_size_str)s laddas upp via gränssnittet. Större säkerhetskopior kan bara återställas via kommandoraden,\n        eller genom att minska filstorleken genom att ta bort stora filer (till exempel timelapse-videor) ur\n        zip-filen innan den laddas upp. Säkerhetskopior som överskrider storleksgränsen markeras med\n        %(marker)s ovan.\n    "
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:f308671359ddb08f3bc514ed43368ad4:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:f308671359ddb08f3bc514ed43368ad4",
+    "source": "Path where to store backups (server side)",
+    "target": "Sökväg där säkerhetskopior lagras (på servern)"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:441e2292eb5a8db3fd9169ccbe6493d4:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:441e2292eb5a8db3fd9169ccbe6493d4",
+    "source": "\n<p>If you would like to restore OctoPrint configuration from a backup now is the time.</p>\n",
+    "target": "\n<p>Vill du återställa OctoPrints konfiguration från en säkerhetskopia är det dags att göra det nu.</p>\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:1a7dbf2c94da59fc458469a18fb6ff4a:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:1a7dbf2c94da59fc458469a18fb6ff4a",
+    "source": "\n                        It might not be configured correctly or require authentication. You can change the URL of the stream under \"Settings\" > \"Classic Webcam\" > \"Stream URL\". If you don't have a webcam you can also just disable webcam support there.\n                    ",
+    "target": "\nDen kanske inte är rätt konfigurerad eller kräver autentisering. Du kan ändra strömmens URL under ”Inställningar” > ”Klassisk webbkamera” > ”URL för ström”. Om du inte har någon webbkamera kan du stänga av webbkamerastödet där.\n                    "
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:569aa0eb9620f420c643d892121ab33f:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:569aa0eb9620f420c643d892121ab33f",
+    "source": "\n<p>If you have a webcam, you may now configure it here.</p>\n",
+    "target": "\n<p>Om du har en webbkamera kan du konfigurera den här.</p>\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:dc46d242240867c81aa588a6dd479ae7:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:dc46d242240867c81aa588a6dd479ae7",
+    "source": "\n<p>\n    The <strong>Stream URL</strong> is the URL OctoPrint uses to embed the\n    actual webcam stream (which should be an MJPG stream) into the web\n    interface. This needs to be reachable <strong>from your browser</strong>.\n</p>\n<p>\n    It may be\n    <ul>\n        <li>\n            a fully qualified URL (<code>http://host:port/path</code>),\n        </li>\n        <li>\n            a URL defaulting to the protocol used for accessing the web\n            interface (e.g. <code>//host:port/path</code>),\n        </li>\n        <li>\n            an absolute path on the same host as OctoPrint (e.g. <code>/absolute/path</code>) or\n        </li>\n        <li>\n            a relative path on the same host as OctoPrint (e.g. <code>relative/path</code>)\n        </li>\n    </ul>\n</p>\n<p>\n    The <strong>Snapshot URL</strong> is the URL OctoPrint uses to fetch single\n    images from the webcam for creating timelapse recordings. This needs to be\n    a fully qualified URL reachable <strong>from the OctoPrint server</strong>.\n</p>\n",
+    "target": "\n<p>\n    <strong>URL för ström</strong> är adressen som OctoPrint använder för att bädda in den\n    faktiska webbkameraströmmen (som bör vara en MJPG-ström) i webbgränssnittet. Adressen måste kunna nås\n    <strong>från din webbläsare</strong>.\n</p>\n<p>\n    Den kan vara\n    <ul>\n        <li>\n            en fullständig URL (<code>http://host:port/path</code>),\n        </li>\n        <li>\n            en URL som använder samma protokoll som webbgränssnittet (till exempel <code>//host:port/path</code>),\n        </li>\n        <li>\n            en absolut sökväg på samma värd som OctoPrint (till exempel <code>/absolute/path</code>), eller\n        </li>\n        <li>\n            en relativ sökväg på samma värd som OctoPrint (till exempel <code>relative/path</code>).\n        </li>\n\n    </ul>\n</p>\n<p>\n    <strong>URL för ögonblicksbild</strong> är adressen som OctoPrint använder för att hämta enstaka\n    bilder från webbkameran när timelapse-videor skapas. Den måste vara en fullständig URL som kan nås\n    <strong>från OctoPrint-servern</strong>.\n</p>\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:e235a7ea8806ce015ed774d9383f8aab:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:e235a7ea8806ce015ed774d9383f8aab",
+    "source": "What kind of authentication is needed for accessing the snapshot endpoint",
+    "target": "Vilken typ av autentisering krävs för åtkomst till ändpunkten för ögonblicksbilden"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:84a6baf4a2e9d15ad257d7b81f6cc342:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:84a6baf4a2e9d15ad257d7b81f6cc342",
+    "source": "Bearer Token",
+    "target": "Bearer-token"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:d9581fd030fefcad7ab9c620fc87454d:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:d9581fd030fefcad7ab9c620fc87454d",
+    "source": "Username needed for accessing the snapshot URL",
+    "target": "Användarnamn krävs för åtkomst till URL:en för ögonblicksbilden"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:b8c712f845c33a938ed0e8da23aa72aa:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:b8c712f845c33a938ed0e8da23aa72aa",
+    "source": "Password needed for accessing the snapshot URL",
+    "target": "Lösenord krävs för åtkomst till URL:en för ögonblicksbilden"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:8f46a2418f3f7c036b6c0442639ba366:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:8f46a2418f3f7c036b6c0442639ba366",
+    "source": "Snapshot bearer token",
+    "target": "Bearer-token för ögonblicksbilden"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:2b3c7e0ab9ff6f664adc98fffd54ad9a:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:2b3c7e0ab9ff6f664adc98fffd54ad9a",
+    "source": "\n                Fully qualified URL, needs to be reachable by OctoPrint's server.\n            ",
+    "target": "\nFullständig URL som OctoPrint-servern måste kunna nå.\n            "
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:bfe822e89b6e2f72fc4753fb9f7a8016:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:bfe822e89b6e2f72fc4753fb9f7a8016",
+    "source": "\n            <strong>Heads-up!</strong> The URL you entered contains credentials. Providing credentials through the URL is deprecated according to RFC3986\n            and unsupported by OctoPrint. Please use the authentication settings under the advanced snapshot options instead.\n        ",
+    "target": "\n               <strong>Se upp!</strong> Den URL du angav innehåller autentiseringsuppgifter. Att tillhandahålla autentiseringsuppgifter via URL är föråldrat enligt RFC3986\n                och stöds inte av OctoPrint. Använd autentiseringsinställningarna under de avancerade snapshotalternativen istället.\n            "
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:81de5521e4d62e2ffd642ffe57c64dfc:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:81de5521e4d62e2ffd642ffe57c64dfc",
+    "source": "WebRTC ICE endpoint",
+    "target": "WebRTC ICE-ändpunkt"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:44ef9658637f7b47a6aa1cabea2e15ee:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:44ef9658637f7b47a6aa1cabea2e15ee",
+    "source": "Only used for WebRTC streams. Optionally specify the ICE server(s) (STUN and/or TURN) to use for WebRTC. Multiple servers should be separated by a comma. If unsure, leave at the default of <code>stun:stun.l.google.com:19302</code>.",
+    "target": "Används bara för WebRTC-strömmar. Du kan ange en eller flera ICE-servrar (STUN och/eller TURN) för WebRTC. Skilj flera servrar åt med kommatecken. Låt standardvärdet <code>stun:stun.l.google.com:19302</code> stå kvar om du är osäker."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:5f041cd4278b83dc7a6ef7c3ff5d931c:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:5f041cd4278b83dc7a6ef7c3ff5d931c",
+    "source": "Plugin Blocklist",
+    "target": "Spärrlista för insticksmoduler"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:43eb88b743cd30c7b10d5a104f5a2b04:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:43eb88b743cd30c7b10d5a104f5a2b04",
+    "source": "Please set up the plugin blocklist processing",
+    "target": "Konfigurera hanteringen av spärrlistan för insticksmoduler"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:b2c155275cba3940d0b4a308145a762d:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:b2c155275cba3940d0b4a308145a762d",
+    "source": "You haven't yet decided on whether to enable or disable the plugin blocklist processing. You need to either enable or disable it before continuing.",
+    "target": "Du har inte bestämt om hanteringen av insticksmodulernas spärrlista ska aktiveras eller inaktiveras. Du måste välja ett av alternativen innan du fortsätter."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:2aeed3f0865256585c6a017dd625ea34:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:2aeed3f0865256585c6a017dd625ea34",
+    "source": "\n<p>\n    It looks like you haven't configured access control yet, which is now mandatory.\n    Please <strong>set up a username and password</strong> for the\n    initial administrator account who will have full access to both the printer and\n    OctoPrint's settings:\n</p>\n",
+    "target": "\n<p>\n    Det verkar som om du inte har konfigurerat åtkomstkontroll än, som nu är obligatoriskt.\n    <strong>Ställ in ett användarnamn och lösenord</strong> för det initiala\n    administratörskontot som ska ha full åtkomst till både skrivare och\n    OctoPrints inställningar:\n</p>\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:1394f5f837e0f188ffc606cfb846d5a4:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:1394f5f837e0f188ffc606cfb846d5a4",
+    "source": "\n    Connectivity check is <strong class=\"text-danger\">disabled</strong>.\n",
+    "target": "\nAnslutningskontrollen är <strong class=\"text-danger\">inaktiverad</strong>.\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:c449983d4b30ccbf28b9eb4562f1ffe1:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:c449983d4b30ccbf28b9eb4562f1ffe1",
+    "source": "Configure plugin blocklist processing",
+    "target": "Konfigurera hanteringen av spärrlistan för insticksmoduler"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:fb1c069b1dbf5704f6d2eda72691c32f:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:fb1c069b1dbf5704f6d2eda72691c32f",
+    "source": "\n    To protect against known severe issues with certain versions of third party plugins, OctoPrint supports the use\n    of a centralized plugin version blocklist to automatically disable such plugin versions before they can interfere with\n    normal operation, allowing you to uninstall or update them to a newer version.\n",
+    "target": "\nFör att skydda mot allvarliga kända problem i vissa versioner av insticksmoduler från tredje part kan OctoPrint använda\n    en centraliserad spärrlista över insticksmodulversioner. Den inaktiverar automatiskt berörda versioner innan de stör\n    normal drift, så att du kan avinstallera dem eller uppdatera till en nyare version.\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:2317f69e208f0e4423162a33a70cc084:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:2317f69e208f0e4423162a33a70cc084",
+    "source": "\n    By default, OctoPrint will use the blocklist hosted at <code>plugins.octoprint.org/blocklist.json</code> which you\n    can also take a look at in a more human readable format <a href=\"%(url)s\" target=\"_blank\">here</a>.\n",
+    "target": "\n    Som standard använder OctoPrint spärrlistan på <code>plugins.octoprint.org/blocklist.json</code>. Du\n    kan också läsa den i ett mer lättläst format <a href=\"%(url)s\" target=\"_blank\">här</a>.\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:d4903e82ed348b12202278843e6a1eef:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:d4903e82ed348b12202278843e6a1eef",
+    "source": "\n    Please decide whether to allow fetch and use of this centralized blocklist starting with the next server start.\n    You may also change your decision at any time through Settings > Server right from within OctoPrint.\n",
+    "target": "\n    Välj om OctoPrint ska få hämta och använda den centraliserade spärrlistan från och med nästa serverstart.\n    Du kan när som helst ändra valet under Inställningar > Server i OctoPrint.\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:26d9a7a3b627986f366b94b51136fcdb:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:26d9a7a3b627986f366b94b51136fcdb",
+    "source": "Disable Plugin Blocklist Processing",
+    "target": "Inaktivera hanteringen av spärrlistan för insticksmoduler"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:caa228c8d4b89f602e44d0d44349a949:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:caa228c8d4b89f602e44d0d44349a949",
+    "source": "Enable Plugin Blocklist Processing",
+    "target": "Aktivera hanteringen av spärrlistan för insticksmoduler"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:a8c5ba82e5430ea3c7b9ff11522d62f9:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:a8c5ba82e5430ea3c7b9ff11522d62f9",
+    "source": "\n        Plugin blocklist processing is <strong class=\"text-success\">enabled</strong>.\n    ",
+    "target": "\n    Hanteringen av spärrlistan för insticksmoduler är <strong class=\"text-success\">aktiverad</strong>.\n    "
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:b1d857dea5fa7e3952911a824234dfa2:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:b1d857dea5fa7e3952911a824234dfa2",
+    "source": "\n    Plugin blocklist processing is <strong class=\"text-danger\">disabled</strong>.\n",
+    "target": "\n    Hanteringen av spärrlistan för insticksmoduler är <strong class=\"text-danger\">inaktiverad</strong>.\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:2b47d1ab9f699cf8289d31f904cb5a9f:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:2b47d1ab9f699cf8289d31f904cb5a9f",
+    "source": "Please make sure the settings below match your printer. If you plan on connecting more than one printer\n    to OctoPrint, you can also configure additional printer profiles under Settings > Printer Profiles",
+    "target": "Se till att inställningarna nedan matchar din skrivare. Om du planerar att ansluta fler än en skrivare\ntill OctoPrint kan du också konfigurera ytterligare skrivarprofiler under Inställningar > Skrivarprofiler"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:48b9ecc052f2b03ce769f197798ea5a8:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:48b9ecc052f2b03ce769f197798ea5a8",
+    "source": "\n<p>\n    OctoPrint supports calling external commands in order to restart itself or restarting and/or shutting\n    down the system it is running on. You may configure those here.\n</p>\n",
+    "target": "\n<p>\n    OctoPrint kan anropa externa kommandon för att starta om sig självt eller starta om och/eller stänga av\n    systemet det körs på. Du kan konfigurera kommandona här.\n</p>\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:55ce12c4870bf39e11a17260dbae18cb:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:55ce12c4870bf39e11a17260dbae18cb",
+    "source": "output goes here...",
+    "target": "Utdata visas här..."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:750f8734dbff85367532054525c206e6:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:750f8734dbff85367532054525c206e6",
+    "source": "Control type",
+    "target": "Kontrolltyp"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:0084811d402e76ebd6ec211f6b80bd58:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:0084811d402e76ebd6ec211f6b80bd58",
+    "source": "\n<p>\n    Error tracking will cause any logged exceptions in the server and the browser interface to be sent\n    to OctoPrint's <a href=\"https://sentry.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Sentry instance</a>.\n</p>\n<p>\n    By enabling it you help to gather detailed information on the cause of bugs or other issues. This is especially valuable\n    on release candidates, which is why this plugin will also prompt you to enable error tracking if it detects that\n    you are subscribed to an RC release channel.\n</p>\n<p>\n    Please enable this if you are running a release candidate, or are prompted to do so while debugging an issue that you reported.\n</p>\n",
+    "target": "\n<p>\n    Felspårning skickar loggade undantag från servern och webbläsargränssnittet till OctoPrints\n    <a href=\"https://sentry.io/\" target=\"_blank\" rel=\"noopener noreferrer\">Sentry-instans</a>.\n</p>\n<p>\n    När du aktiverar funktionen hjälper du till att samla in detaljerad information om orsaken till programfel och andra problem. Det är särskilt värdefullt\n    för utgåvekandidater. Därför uppmanar insticksmodulen dig också att aktivera felspårning om den upptäcker att\n    du prenumererar på en RC-kanal.\n</p>\n<p>\n    Aktivera funktionen om du använder en utgåvekandidat eller om du blir ombedd att göra det när du felsöker ett problem som du har rapporterat.\n</p>\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:d6cf183d3dc3ffb5170785dae56e450d:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:d6cf183d3dc3ffb5170785dae56e450d",
+    "source": "\n<p>\n    The Error Tracking plugin is using a Sentry instance kindly provided by\n    <a href=\"https://sentry.io/\" target=\"_blank\" rel=\"noopener noreferrer\">sentry.io</a>. For information on their service\n    please refer to their <a href=\"https://sentry.io/security/\"\n    target=\"_blank\"\n    rel=\"noopener noreferrer\">Security & Compliance documentation</a>\n    and their <a href=\"https://sentry.io/privacy/\"\n    target=\"_blank\"\n    rel=\"noopener noreferrer\">Privacy Policy</a>.\n</p>\n",
+    "target": "\n<p>\n    Insticksmodulen Error Tracking använder en Sentry-instans som tillhandahålls av\n\n    <a href=\"https://sentry.io/\" target=\"_blank\" rel=\"noopener noreferrer\">sentry.io</a>.\n\n    Mer information om tjänsten finns i\n\n    <a href=\"https://sentry.io/security/\" target=\"_blank\" rel=\"noopener noreferrer\">dokumentationen om säkerhet och efterlevnad</a>\n    och <a href=\"https://sentry.io/privacy/\" target=\"_blank\" rel=\"noopener noreferrer\">integritetspolicyn</a>.\n</p>\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:d7f2e2a2ab20635ba39adc0c946becf5:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:d7f2e2a2ab20635ba39adc0c946becf5",
+    "source": "For additional information on OctoPrint events please see <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener noreferrer\">the official documentation</a>.",
+    "target": "För mer information om OctoPrint-händelser, se <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener noreferrer\">den officiella dokumentationen</a>."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:8e5314f8d7e60d92d7e7a5deff6bf40f:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:8e5314f8d7e60d92d7e7a5deff6bf40f",
+    "source": "Send <strong>GCODE</strong> commands to the printer",
+    "target": "Skicka <strong>G-code</strong>-kommandon till skrivaren"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:d5845729894a88f5e15bb32247a6363c:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:d5845729894a88f5e15bb32247a6363c",
+    "source": "Only check this if you absolutely need full shell access by your command, e.g. if you need access to the <code>PATH</code> or other environment variables, or if you need to chain multiple commands directly together.",
+    "target": "Markera bara det här om kommandot behöver full åtkomst till kommandoskalet, till exempel för att komma åt <code>PATH</code> eller andra miljövariabler eller för att kedja flera kommandon direkt efter varandra."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:aac2b95cf363a069496553cd5e98798d:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:aac2b95cf363a069496553cd5e98798d",
+    "source": "If this is checked, OctoPrint will log the full command as it is executed to the log file. That might leak any included credentials if you then share the logs.",
+    "target": "Om detta markeras loggar OctoPrint hela kommandot i loggfilen när det körs. Då kan eventuella inloggningsuppgifter läcka om du sedan delar loggarna."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:17853bc96dfa085069126584849ba5f7:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:17853bc96dfa085069126584849ba5f7",
+    "source": "\n    <p>\n        You've selected <strong data-bind=\"text: selectedFile.path\"></strong> for printing which has a size of\n        <strong data-bind=\"text: formatSize(selectedFile.size())\"></strong>. Depending on your machine this\n        might be too large for rendering and cause your browser to become unresponsive or crash.\n    </p>\n\n    <p>Are you sure you want to visualize this file nevertheless?</p>\n",
+    "target": "\n<p>        Du har valt <strong data-bind=\"text: selectedFile.path\"></strong> för utskrift. Filens storlek är\n        <strong data-bind=\"text: formatSize(selectedFile.size())\"></strong>. Beroende på din maskin kan filen\n        vara för stor för att renderas och få din webbläsare att sluta svara eller krascha.\n    </p>\n\n    <p>        Är du säker på att du vill visualisera den här filen ändå?\n    </p>\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:1f3480f941e3ef57c7a4fd38ed18e8c7:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:1f3480f941e3ef57c7a4fd38ed18e8c7",
+    "source": "\n    <p>\n        You may want to turn on in-memory compression to keep the memory usage of this page to a reasonable\n        level. You can change the main settings for compression in the plugin settings or you can force\n        compression for just this file here. It may also help if this file would normally make your browser\n        unresponsive or crash. Loading the file will become considerably slower.\n    </p>\n",
+    "target": "\n<p>\n            Du kanske vill aktivera minneskomprimering för att hålla minnesanvändningen för den här sidan på en rimlig\n            nivå. Du kan ändra huvudinställningarna för komprimering i insticksmodulens inställningar eller tvinga\n            komprimering för endast den här filen. Det kan också hjälpa om filen normalt skulle få din webbläsare\n            att sluta svara eller krascha. Filen läses då in betydligt långsammare.\n        </p>\n"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:d5e5c39a4f9fd61d08c56aec973e2fdf:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:d5e5c39a4f9fd61d08c56aec973e2fdf",
+    "source": "Force compression",
+    "target": "Tvinga komprimering"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:6d2df294a3de98605a1663a587a91c38:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:6d2df294a3de98605a1663a587a91c38",
+    "source": "Without this plugin you might miss problematic issues with your OctoPrint installation.",
+    "target": "Utan den här insticksmodulen kan du missa problem med OctoPrint-installationen."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:511e4fe318f53a65b0ac5c36292d5634:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:511e4fe318f53a65b0ac5c36292d5634",
+    "source": "Soon to be outdated Python",
+    "target": "Python som snart blir föråldrad"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:37c36d0eb946b7f34cc9a3ed4d2ee971:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:37c36d0eb946b7f34cc9a3ed4d2ee971",
+    "source": "Storage close to running out",
+    "target": "Lagringsutrymmet håller på att ta slut"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:5250d8581a6f0e0aedd120b787530a11:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:5250d8581a6f0e0aedd120b787530a11",
+    "source": "Your OctoPrint instance has only Admin accounts registered & active.",
+    "target": "Din OctoPrint-instans har bara registrerade och aktiva administratörskonton."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:e49c0a78708392fa4cb0ebbfb164fc5b:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:e49c0a78708392fa4cb0ebbfb164fc5b",
+    "source": "For security reasons you might want to create an Operator account to use for your daily workflows like file uploads, printing and so on.",
+    "target": "Av säkerhetsskäl kan du vilja skapa ett operatörskonto för vardagliga uppgifter som filuppladdning och utskrift."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:0c9a7269dfcf8f1d6b140d62d9d8a306:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:0c9a7269dfcf8f1d6b140d62d9d8a306",
+    "source": "Also think about using a specific user account with minimal permissions for third party clients, e.g. your slicer. It has happened in the past that due to a slicer bug configured OctoPrint API keys were leaked into generated GCODE, and something like that can happen again.",
+    "target": "Överväg också att använda ett särskilt användarkonto med minsta möjliga behörighet för tredjepartsklienter, till exempel ditt skivningsprogram. Tidigare har ett fel i ett sådant program gjort att OctoPrints API-nycklar läckt in i skapade G-code-filer. Det kan hända igen."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:bd707970ccd2408c4ac8d4947551bbac:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:bd707970ccd2408c4ac8d4947551bbac",
+    "source": "While the likelihood of anyone being able to abuse your account or a leaked API key is pretty small as long as you don't make OctoPrint accessible on the public internet or another hostile network, it's always a good idea to follow best security practices and shrink the attack surface as much as possible, even in local setups.",
+    "target": "Även om sannolikheten för att någon kan missbruka kontot eller en läckt API-nyckel är liten så länge OctoPrint inte är åtkomligt från internet eller ett annat fientligt nätverk, är det alltid klokt att följa god praxis för säkerhet och minska attackytan så mycket som möjligt, även i lokala installationer."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:f0c56627abd146215d4b33c0c44274f7:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:f0c56627abd146215d4b33c0c44274f7",
+    "source": "GCODE Thumbnail Tool unavailable",
+    "target": "GCODE Thumbnail Tool är inte tillgängligt"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:e92de6af8faaf6b7c6c1b04d8fbbb69e:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:e92de6af8faaf6b7c6c1b04d8fbbb69e",
+    "source": "The GCODE Thumbnail Tool, which is used for the native thumbnail support on the local storage, cannot be loaded.",
+    "target": "GCODE Thumbnail Tool, som används för det inbyggda stödet för miniatyrbilder på lokal lagring, kan inte läsas in."
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:2e49cb811d59c5556bf9ca08f51ab74f:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:2e49cb811d59c5556bf9ca08f51ab74f",
+    "source": "The most likely cause for this are one or more missing OS dependencies for the used image library \"Pillow\". If you want to fix this, please see the following FAQ entry:",
+    "target": "Den troligaste orsaken är att ett eller flera OS-beroenden saknas för bildbiblioteket ”Pillow”. Läs följande FAQ-post om du vill åtgärda problemet:"
+  },
+  {
+    "id": "o:octoprint:p:octoprint:r:messages:s:c8a0d2663e54ae1a2dea85cf611e23bc:l:sv",
+    "key_id": "o:octoprint:p:octoprint:r:messages:s:c8a0d2663e54ae1a2dea85cf611e23bc",
+    "source": "\n                The following warnings were found with your OctoPrint installation. You should look into them sooner rather than later.\n            ",
+    "target": "\n    Följande varningar hittades i OctoPrint-installationen. Du bör åtgärda dem så snart som möjligt.\n            "
+  }
+]
