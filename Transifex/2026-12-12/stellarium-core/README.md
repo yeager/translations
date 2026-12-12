@@ -5,14 +5,14 @@ Eligibility: Stellarium v26.3 was released on 2026-09-28, inside the requested 2
 ## Completed in this checkpoint
 
 - Reviewed all 118 currently unreviewed non-constellation-name rows in the Core resource. Corrected 42 Swedish translations, marked all rows reviewed, and independently read back all 118 text values and review flags through the Transifex API.
-- Reviewed Planetary Features batches 021–024 (200 consecutive live, unreviewed rows). Corrected 77 targets, marked every row reviewed, and independently read back all 200 text values and review flags.
+- Reviewed Planetary Features batches 021–025 (250 consecutive live, unreviewed rows). Corrected 98 targets, marked every row reviewed, and independently read back all 250 text values and review flags.
 - Core now reports 7,878/7,966 reviewed. The remaining 88 rows are constellation names, deferred under the existing Stellarium constellation-name instruction.
-- Planetary Features now reports 1,955/23,227 reviewed, with 21,272 remaining.
-- Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021–024 also have their own TMX audit files.
+- Planetary Features now reports 2,005/23,227 reviewed, with 21,222 remaining.
+- Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021–025 also have their own TMX audit files.
 
 ## QA
 
-For Core and Planetary Features batches 021–024: `msgfmt --check` passes, l10n-lint reports zero errors and warnings, and svlang anglicism and writing-rule checks report zero findings. Hunspell unknowns for planetary batch 021 were manually checked; remaining hits are proper place/person/feature names and names from mythology.
+For Core and Planetary Features batches 021–025: `msgfmt --check` passes, l10n-lint reports zero errors and warnings, and svlang anglicism and writing-rule checks report zero findings. Hunspell unknowns for planetary batch 021 were manually checked; remaining hits are proper place/person/feature names and names from mythology.
 
 The mythology wording was checked against Swedish references, including [NE's entry on Kadmos](https://www.ne.se/uppslagsverk/skola/avancerad/kadmos), [NE's entry on Thebe](https://www.ne.se/uppslagsverk/encyklopedi/l%C3%A5ng/thebe), and [Unga Faktas account of Kadmos](https://ungafakta.se/grekiskmytologi/manniskorna/kadmos/kadmos.asp). `Tyre` is the mythic place name. Transifex was corrected from the unrelated common-noun translation `Däck` to the preferred Swedish exonym `Tyros`, per [NE](https://www.ne.se/uppslagsverk/skola/avancerad/tyros).
 
@@ -21,3 +21,5 @@ Batch 022 spelling choices use standard Swedish mythological forms, including Ka
 Batch 023 also uses the Swedish established forms `Boiotien`, `Trakien`, `Kastalia`, `Apollon` and `Atena`. The group names `Tuatha Dé Danann` and `Fir Bolg` are preserved as proper names.
 
 Batch 024 uses the Swedish adjective `assyrisk-babylonisk` for descriptions labelled Assyro-Babylonian, consistent with [NE’s Ishtar entry](https://www.ne.se/uppslagsverk/skola/avancerad/ishtar).
+
+Batch 025 translates the Transifex source claim for Teshub as written, but that source description calls Teshub Elamite. Reference literature identifies Teshub as Hurrian (see [SOAS research on ancient Near Eastern storm gods](https://soas-repository.worktribe.com/OutputFile/371555) and [Encyclopedia.com](https://www.encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/teshub)). This is recorded as a source-content discrepancy for maintainer follow-up; the translation remains faithful to the current source text.
