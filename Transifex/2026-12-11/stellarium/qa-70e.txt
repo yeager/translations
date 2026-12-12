@@ -1,0 +1,70 @@
+4. Navigera
+Zoomnivån när du klickar på en stjärna. Lägre värden passar bättre för närbilder av enskilda stjärnor.
+5. Metadata i det skapade skriptet
+När synlighetsfiltret är aktivt innehåller det skapade rundtursskriptet extra information så att det förklarar sig självt:
+Ett avsnitt med rubriken ”SYNLIGHETSFILTER AKTIVT” som anger antalet objekt som ingår (till exempel 408/660).
+Observatörens plats (namn, latitud, longitud och planet) när skriptet skapades.
+Ögonblicksbildens UTC-tid och julianska datum.
+Ett valfritt block med rubriken ”OBSERVATÖRENS PLATS OCH TID LÅSTA” som låser skriptet till den exakta platsen och tidpunkten. Då visas samma himmel när skriptet körs senare eller på en annan plats. Inaktivera blocket genom att kommentera bort de två anropen till core.set….
+Ett valfritt par kommenterade block, ”SPARA/ÅTERSTÄLL URSPRUNGSLIG PLATS”, som återställer Stellarium till din ursprungliga plats och tid efter rundturen om du tar bort kommentarerna.
+Låt låsningsblocket vara aktiverat om du tänker dela skriptet eller köra det på en annan dator. Kommentera bort blocket om skriptet i stället ska använda den plats och tid som gäller när det körs.
+Skapa ett Stellarium-skript som tar dig genom stjärnbilder. Det finns två varianter.
+Dynamisk eller statisk
+Dynamisk
+Använder ConstellationMgr.getConstellationsEnglishNames() när skriptet körs. Fungerar med alla himmelskulturer, är portabelt och följer alltid den aktuella himmelskulturen.
+Obs! Den här varianten tar alltid med ALLA stjärnbilder i den aktuella himmelskulturen. Den ignorerar Flerval.
+Statisk
+Bäddar in stjärnbildsnamnen som en lista. Skriptet är fristående och passar för delning eller stora himmelskulturer där dynamisk sökning går långsamt.
+Obs! Den här varianten tar hänsyn till Flerval. När Flerval är aktivt tas bara de valda stjärnbilderna med, i aktuell visningsordning.
+När Flerval är aktivt på fliken Stjärnbilder inaktiveras knappen Dynamisk för att undvika förvirring, eftersom det dynamiska skriptet skulle ignorera ditt urval. Inaktivera Flerval för att använda den dynamiska varianten, eller behåll det aktivt och välj Statisk lista.
+Spara tillstånd
+”Använd save_state.inc” ändrar HUR skriptet sparar och återställer Stellariums visningstillstånd (vilka stjärnbilder som visas, vilka rutnät som är aktiva, vyernas riktning med mera).
+Markerad
+Skriptet inkluderar standardfilen save_state.inc i Stellarium och använder funktionerna saveState() och restoreState(). De bevarar fler visningsinställningar, bland annat rutnät, nebulosor, landskap, projektion, nattläge och observatörens plats – allt i ett enda anrop. Använd detta om du ska dela skriptet eller köra det på en annan dator där du inte känner till utgångsläget.
+Inte markerad
+Skriptet sparar och återställer bara inställningar för stjärnbildslinjer, etiketter, gränser, ytor och illustrationer. Det är fristående (utan externa inkluderingsfiler) och ändrar mindre i din Stellarium-konfiguration. Använd detta om du kör skriptet på din egen dator och vill minimera bieffekterna.
+Obs! save_state.inc måste finnas i Stellariums skriptmapp. Filen följer med Stellarium, så det är normalt inget problem.
+Ytterligare alternativ
+Nedan kan du anpassa varaktighet, synfält, linjetjocklek, färger, illustrationsintensitet och toning. Ändringarna visas i det skapade skriptet.
+Samspel med synlighetsfiltret
+Om filtret ”Endast synliga ovanför horisonten” är aktivt när du skapar skriptet låses observatörens plats och tid till den aktuella ögonblicksbilden, så att samma himmel visas igen. Mer information finns i ”Hjälp för kontrollerna” och en fullständig beskrivning av metadata i ”Hjälp för rundtursskaparen för stjärnor”.
+Skapa ett Stellarium-skript som tar dig genom asterismer i den aktuella himmelskulturen.
+Vissa asterismer har hjälplinjer som strålar utåt för att visa deras utsträckning. Det skapade skriptet kan visa eller dölja dem.
+Om Flerval är aktivt tas bara de valda asterismerna med. Annars används alla asterismer i himmelskulturen.
+”Använd save_state.inc” använder Stellariums standardfil för att spara och återställa fler visningsinställningar (rutnät, nebulosor, landskap, projektion, nattläge och observatörens plats). Om alternativet inte är markerat återställs bara inställningar som rör asterismer. En fullständig jämförelse finns i hjälpen för rundtursskaparen för stjärnbilder.
+Nedan kan du anpassa varaktighet, zoomsynfält, färger, linjetjocklek och toning.
+Skapa ett Stellarium-skript som tar dig genom månhusen (månstationerna) i den aktuella himmelskulturen.
+Månhus delar in månens bana över himlen. Olika kulturer använder olika system: arabiska (28 månhus), kinesiska (28 Xiu) och indiska (28 nakshatras).
+Om Flerval är aktivt tas bara de valda månhusen med. Annars används alla månhus i himmelskulturen.
+Nedan kan du anpassa varaktighet, zoomsynfält, linjefärg, skärmtexter och toning.
+Skapa ett Stellarium-skript som tar dig genom utvalda stjärnor och himlakroppar i den aktuella himmelskulturen.
+Objekttyper
+Skriptet kan innehålla: stjärnor (HIP), dubbelstjärnor, variabla stjärnor, planeter och djuprymdsobjekt (M, NGC med flera), beroende på vad den aktuella himmelskulturen definierar.
+Skript filtrerade efter synlighet
+När filtret ”Endast synliga ovanför horisonten” är aktivt innehåller skriptet:
+Ett rubrikavsnitt med texten ”Objekt som ingår: N/M”.
+Observatörens plats, UTC-tid och julianska datum när skriptet skapades.
+Ett block med rubriken ”OBSERVATÖRENS PLATS OCH TID LÅSTA” som låser skriptet till den ögonblicksbilden.
+Valfria kommenterade block för att spara och återställa din ursprungliga plats och tid.
+Detta gör skriptet reproducerbart: när det körs senare eller på en annan dator visas samma himmel. Se avsnitt 5 i ”Hjälp för stjärnkontroller” för mer information.
+Använd Flerval tillsammans med andra alternativ
+Kombinera Flerval med filter och sortering för att styra urvalet exakt:
+Filtrera efter synlighet för att begränsa urvalet till kvällens himmel.
+Sortera efter stjärnbild och använd sedan ”Markera alla” för grupper.
+Eller välj enskilda stjärnor efter att ha sorterat efter magnitud.
+Se ”Hjälp för kontrollerna” för hela arbetsflödet.
+”Använd save_state.inc” sparar och återställer alla visningsinställningar. Om alternativet inte är markerat hanterar skriptet tillståndet manuellt.
+Kontroller för zodiaken
+Zodiakens tecken är de tolv stjärnbilderna längs ekliptikan – solens skenbara bana över himlen.
+Navigera
+Klicka på ett zodiaktecken för att centrera vyn på dess stjärnbild. Synfältet är fast på 40° för en balanserad vy av tecknet.
+Zodiakdata
+Zodiaktecknen läses direkt från himmelskulturens index.json-fil. Alla kulturer har inte zodiakdata. Om fliken är tom innehåller den aktuella himmelskulturen inga sådana data.
+Kontroller för skriptgeneratorn
+Med de här kontrollerna kan du filtrera och ordna objekten som Stellarium har läst in för den valda objekttypen.
+1. Filtrera objekt
+Visar endast objekt som just nu befinner sig ovanför horisonten. När filtret aktiveras visas genast en räknare i flikens rubrik med ”synliga/totalt”.
+Sorterar objekten efter namn, stjärnbild, ljusstyrka (magnitud) eller objekttyp. Klicka på ”Verkställ” för att visa listan i den nya ordningen.
+Stigande eller fallande ordning.
+2. Arbetsflöde för flerval
+Med Flerval kan du skapa en egen lista över objekt till en rundtur:

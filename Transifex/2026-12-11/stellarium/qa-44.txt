@@ -1,0 +1,44 @@
+Klicka på objekt för att lägga till eller ta bort dem. Räknaren visar hur många som är valda. Använd ”Markera alla” eller ”Rensa” för snabbval.
+Klicka på ”Skapa skript”. Endast de valda objekten tas med, i den ordning de visas på skärmen.
+Obs! Om Flerval är AV tas alla synliga objekt (efter filtrering) med i det skapade skriptet.
+Hjälp för rundtursgeneratorn
+Rundtursgeneratorn skapar ett Stellarium-skript (.ssc) som automatiserar en guidad rundtur bland objekt av den valda typen. Skriptet infogas på fliken Skripteditor, där du kan granska, ändra och köra det.
+1. Var skriptet hamnar
+När du klickar på ”Skapa skript” visas SSC-koden i förhandsvisningen nedanför knapparna. Där kan du:
+Kopierar hela skriptet till urklipp.
+Öppnar skriptet på fliken Skripteditor. Därefter kan du köra det med knappen Kör eller fortsätta redigera det manuellt.
+Obs! Det skapade skriptet använder Stellariums standard-API för skript (core.*, LabelMgr.*, MarkerMgr.*, StelMovementMgr.* med flera). Det kan sparas, delas och köras i alla Stellarium-installationer som stöder samma API-version.
+2. Markera objekt (markör och etikett)
+I avsnittet ”Objektmarkering” under Skriptalternativ kan du aktivera två valfria hjälpmedel som visas vid varje objekt under rundturen:
+En figur som ritas runt objektet. Välj bland 12 former (cirkel, kors, måltavla, kugghjul med flera), en färg och en storlek. Markören ritas med MarkerMgr.markerObject().
+En textetikett som fästs vid objektet. Välj färg, storlek, placering (N/S/E/W/…) och om en förbindelselinje ska ritas. Etiketten ritas med LabelMgr.labelObject().
+För båda hjälpmedlen kan du välja om de ska vara kvar när rundturen går vidare till nästa objekt. Om ”Behåll … när du lämnar objektet” är markerat ligger markören eller etiketten kvar på skärmen under resten av rundturen. Annars tas den bort så snart nästa objekt visas. Detta styrs av rensningsflaggor för varje objekt i det skapade skriptet.
+3. Rensning när rundturen avslutas
+Två extra kryssrutor styr om skriptet anropar MarkerMgr.deleteAllMarkers() och LabelMgr.deleteAllLabels() när rundturen avslutas. Det är användbart om du har valt att behålla markörer eller etiketter under rundturen men vill börja nästa presentation med en tom skärm.
+4. Alternativ för djuprymdsobjekt (endast för DSO-typer)
+Om den valda objekttypen tillhör djuprymden (till exempel Messierkatalogen, nebulosor eller supernovor) visas avsnittet ”Alternativ för djuprymdsobjekt”. Där kan du styra:
+Om markörer för djuprymdsobjekt ska visas (markörer av MarkerMgr-typ som ritas av NebulaMgr.setFlagHints).
+Antalet markörer och etiketter (0–10).
+Om konturer ska visas kring stora djuprymdsobjekt (NebulaMgr.setFlagOutlines).
+Om bakgrunden från Digitized Sky Survey ska aktiveras (ToastMgr.setFlagShow). DSS-visningstiden anger hur länge skriptet väntar på att undersökningsbilden ska läsas in innan det går vidare.
+Katalogfilter: ”Visa endast Messierobjekt” (NebulaMgr.setCatalogFilters(4)) eller ”Standardkataloger (M, NGC, IC)” (NebulaMgr.selectStandardCatalogs()).
+Tips: Alternativen för djuprymdsobjekt ignoreras för andra objekttyper (stjärnor, stjärnbilder, planeter med mera) och tas inte med i det skapade skriptet.
+5. Gemensamma alternativ
+De allmänna skriptalternativen styr:
+Varaktighet per objekt, zoomsynfält, översiktssynfält och teckenstorlek.
+Om etiketter och markeringssymboler ska visas på skärmen (core.selectObjectByName).
+Om observatörens aktuella plats och tid ska låsas (core.setObserverLocation/core.setJDay).
+Om hela visningstillståndet ska sparas och återställas med save_state.inc.
+Om landskapet och horisonten ska visas när rundturen börjar (LandscapeMgr.setFlagLandscape).
+6. Anpassning efter objekttyp
+Skriptet anpassas automatiskt efter den valda typen:
+core.clear('deepspace'), NebulaMgr.setFlagShow(true), markörer och etiketter.
+core.clear('deepspace').
+core.clear('starchart').
+core.clear('natural'), LandscapeMgr.setFlagLandscape(true).
+Detta beteende motsvarar förinställningarna som dokumenteras i StelMainScriptAPI.hpp och ger en naturlig startpunkt för varje typ av astronomiskt innehåll.
+Visa endast stjärnbilder som just nu är ovanför horisonten
+Visa endast asterismer som just nu är ovanför horisonten
+Visa endast månhus som just nu är ovanför horisonten
+Namn (alfabetisk ordning)
+Ljusstyrka (magnitud)

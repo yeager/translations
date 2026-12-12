@@ -1,0 +1,947 @@
+--- before-main/messages.json
++++ reviewed/messages.json
+@@ -3331,6 +3331,9 @@
+   "copySex": {
+     "message": "Kopiera kön"
+   },
++  "copyShareLink": {
++    "message": "Kopiera delningslänk"
++  },
+   "copySsoExternalId": {
+     "description": "Copy SSO external ID to clipboard",
+     "message": "Kopiera externt SSO-ID"
+@@ -4030,6 +4033,9 @@
+   "deleteItemDesc": {
+     "message": "Detta objekt skickas till papperskorgen. Efter 30 dagar där tas det bort permanent."
+   },
++  "deleteItemError": {
++    "message": "Det gick inte att ta bort objektet."
++  },
+   "deleteItemPermanently": {
+     "message": "Ta bort objektet permanent"
+   },
+@@ -5497,6 +5503,9 @@
+   "emptyFavoritesDesc": {
+     "message": "Lägg till ofta använda objekt till favoriter för snabb åtkomst."
+   },
++  "emptyFolderDescription": {
++    "message": "Lägg till objekt i den här mappen. Du kan sedan snabbt komma åt dem med valvfilter."
++  },
+   "emptyFoldersDescriptionV2": {
+     "message": "Använd mappar för att ordna objekten i valvet. De är bara för dig. Ingen annan ser eller använder dem."
+   },
+@@ -6410,6 +6419,9 @@
+       }
+     }
+   },
++  "folderCount": {
++    "message": "$COUNT$ mappar"
++  },
+   "folderEdited": {
+     "message": "Mapp redigerades"
+   },
+@@ -6429,6 +6441,9 @@
+       }
+     }
+   },
++  "folderSingular": {
++    "message": "$COUNT$ mapp"
++  },
+   "folderSubtitle": {
+     "message": "Ordna dina objekt"
+   },
+@@ -6450,6 +6465,9 @@
+   },
+   "foldersFilterTooltip": {
+     "message": "Lägg till mappar i objekten för att filtrera dem här."
++  },
++  "foldersInParent": {
++    "message": "Mappar i $NAME$"
+   },
+   "followTheLinkInTheEmailSentTo": {
+     "message": "Följ länken i e-postmeddelandet som skickats till"
+@@ -10077,6 +10095,12 @@
+     "description": "VFO1 terminology feature flag variant of nestCollectionUnder",
+     "message": "Placera delad mapp under"
+   },
++  "nestedFolderCount": {
++    "message": "$COUNT$ kapslade mappar"
++  },
++  "nestedFolderSingular": {
++    "message": "1 kapslad mapp"
++  },
+   "nestedSharedFolderCount": {
+     "description": "Subtitle under a shared folder's name, counting the shared folders directly inside it.",
+     "message": "$COUNT$ underordnade delade mappar",
+@@ -10443,6 +10467,9 @@
+   },
+   "noItemsInArchiveDesc": {
+     "message": "Arkiverade objekt visas här och undantas från allmänna sökresultat och autofyllförslag."
++  },
++  "noItemsInFolder": {
++    "message": "Det finns inga objekt i $FOLDER_NAME$."
+   },
+   "noItemsInList": {
+     "message": "Det finns inga objekt att visa."
+@@ -11342,6 +11369,90 @@
+   "pam": {
+     "message": "PAM"
+   },
++  "pamAccessBadgeEnded": {
++    "message": "Sessionen har avslutats"
++  },
++  "pamAccessBadgeEndingSoon": {
++    "message": "Avslutas snart • $DURATION$ kvar"
++  },
++  "pamAccessBadgePending": {
++    "message": "Väntar på godkännande"
++  },
++  "pamAccessBadgePrivileged": {
++    "message": "Privilegierad"
++  },
++  "pamAccessBadgeReady": {
++    "message": "Klar att användas"
++  },
++  "pamAccessBadgeTimeLeft": {
++    "message": "$DURATION$ kvar"
++  },
++  "pamAccessBadgeUnavailable": {
++    "message": "Inte tillgänglig"
++  },
++  "pamAccessConnectorAssignGoToTargetSystems": {
++    "message": "Gå till Målsystem"
++  },
++  "pamAccessConnectorAssignNoTargetSystems": {
++    "message": "Det finns inga automatiska målsystem att tilldela. Skapa ett på fliken Målsystem."
++  },
++  "pamAccessConnectorAssignSelectHint": {
++    "message": "Endast målsystem som är inställda på automatisk rotering kan tilldelas."
++  },
++  "pamAccessConnectorAssignSelectLabel": {
++    "message": "Tilldela målsystem"
++  },
++  "pamAccessConnectorAssignTargetDisabled": {
++    "message": "Målsystem kan bara tilldelas när åtkomstanslutningen är aktiv."
++  },
++  "pamAccessConnectorAssignTargetLabel": {
++    "message": "Målsystem"
++  },
++  "pamAccessConnectorAssignments": {
++    "message": "Tilldelade målsystem"
++  },
++  "pamAccessConnectorAssignmentsEmpty": {
++    "message": "Inga målsystem har tilldelats."
++  },
++  "pamAccessConnectorConnected": {
++    "message": "Ansluten"
++  },
++  "pamAccessConnectorConnection": {
++    "message": "Anslutning"
++  },
++  "pamAccessConnectorDeactivate": {
++    "message": "Inaktivera"
++  },
++  "pamAccessConnectorDeactivateConfirmContent": {
++    "message": "Inaktivera $NAME$? Den slutar ta emot nya rotationsjobb och alla jobb den kör just nu släpps. Du kan aktivera den igen senare."
++  },
++  "pamAccessConnectorDeactivateConfirmTitle": {
++    "message": "Inaktivera åtkomstanslutning?"
++  },
++  "pamAccessConnectorDeleteConfirmContent": {
++    "message": "Att ta bort $NAME$ är permanent och ogiltigförklarar dess inloggningsuppgifter. Åtkomstanslutningen har haft organisationsnyckeln i minnet. Om du misstänker en kompromettering ska du rotera organisationsnyckeln som skyddsåtgärd. Pågående rotationsjobb släpps. Registrera en ny åtkomstanslutning för att återuppta roteringen."
++  },
++  "pamAccessConnectorDeleteConfirmTitle": {
++    "message": "Ta bort åtkomstanslutning?"
++  },
++  "pamAccessConnectorDisconnected": {
++    "message": "Frånkopplad"
++  },
++  "pamAccessConnectorTargetSystemsLoadError": {
++    "message": "Det gick inte att läsa in målsystemen. Uppdatera sidan och försök igen."
++  },
++  "pamAccessConnectorUnassign": {
++    "message": "Ta bort $NAME$"
++  },
++  "pamAccessRequestDetailsTitle": {
++    "message": "Information om begäran"
++  },
++  "pamAccessRequestedLabel": {
++    "message": "Åtkomst begärd"
++  },
++  "pamAccessRequestsSearchPlaceholder": {
++    "message": "Sök autentiseringsuppgift, samling eller begärare"
++  },
+   "pamAccessRequestsTitle": {
+     "message": "Åtkomstbegäranden"
+   },
+@@ -11716,6 +11827,69 @@
+   "pamAccessWindow": {
+     "message": "Åtkomstfönster"
+   },
++  "pamActivateWithin": {
++    "message": "Aktivera inom $REMAINING$"
++  },
++  "pamCancelRequestApprovedConfirm": {
++    "message": "Du avsäger dig den åtkomst som redan har godkänts. Du kan lämna in en ny begäran, men den måste godkännas på nytt."
++  },
++  "pamCancelRequestCanceledToast": {
++    "message": "Begäran avbröts"
++  },
++  "pamCancelRequestPendingConfirm": {
++    "message": "Det här återkallar din begäran innan någon har fattat beslut om den. Du kan lämna in en ny begäran när som helst."
++  },
++  "pamCancelRequestTitle": {
++    "message": "Avbryt åtkomstbegäran"
++  },
++  "pamCollectionFilter": {
++    "message": "Samling"
++  },
++  "pamColumnActions": {
++    "message": "Åtgärder"
++  },
++  "pamColumnItem": {
++    "message": "Objekt"
++  },
++  "pamColumnRequestedWindow": {
++    "message": "Begärt tidsfönster"
++  },
++  "pamColumnStatus": {
++    "message": "Status"
++  },
++  "pamColumnSubmitted": {
++    "message": "Skickad"
++  },
++  "pamColumnWindow": {
++    "message": "Tidsfönster"
++  },
++  "pamEndLeaseButton": {
++    "message": "Avsluta åtkomst"
++  },
++  "pamEndLeaseConfirm": {
++    "message": "Detta återkallar omedelbart din åtkomst. Åtgärden kan inte ångras."
++  },
++  "pamEndLeaseSuccess": {
++    "message": "Åtkomsten har avslutats."
++  },
++  "pamEndLeaseTitle": {
++    "message": "Avsluta åtkomst?"
++  },
++  "pamExtendLeaseButton": {
++    "message": "Förläng"
++  },
++  "pamExtendLeaseDialogTitle": {
++    "message": "Förläng åtkomst"
++  },
++  "pamExtendLeaseDurationLabel": {
++    "message": "Förlängningens längd"
++  },
++  "pamExtendLeaseReasonLabel": {
++    "message": "Anledning"
++  },
++  "pamExtendedBadge": {
++    "message": "Förlängd +$DURATION$ · till $DATE$"
++  },
+   "pamInboxDuration1Hour": {
+     "message": "1 timme"
+   },
+@@ -11767,6 +11941,18 @@
+       }
+     }
+   },
++  "pamInboxInCollection": {
++    "message": "i $COLLECTION$"
++  },
++  "pamInboxReasonMissing": {
++    "message": "Ingen anledning angavs"
++  },
++  "pamInboxRequestReasonLabel": {
++    "message": "Anledning till begäran"
++  },
++  "pamInboxRequester": {
++    "message": "Begärare"
++  },
+   "pamInboxStartAsap": {
+     "message": "från och med nu"
+   },
+@@ -11784,20 +11970,527 @@
+   },
+   "pamInboxStartTomorrow": {
+     "message": "i morgon"
++  },
++  "pamKeepRequest": {
++    "message": "Behåll begäran"
+   },
+   "pamLeaseErrorUnlicensed": {
+     "description": "Toast shown when starting or extending privileged access fails because the member has no Privileged Controls license. 'Privileged Controls' is a product name and should not be translated.",
+     "message": "En Privileged Controls-licens krävs. Be administratören att aktivera din licens."
+   },
++  "pamManagedCredentialsLoaded": {
++    "message": "Hanterade inloggningsuppgifter har lästs in"
++  },
++  "pamMyRequestsActiveAccessEmpty": {
++    "message": "Ingen aktiv åtkomst"
++  },
++  "pamMyRequestsActiveAccessSection": {
++    "message": "Aktiv åtkomst"
++  },
++  "pamMyRequestsCancelError": {
++    "message": "Det gick inte att avbryta begäran"
++  },
++  "pamMyRequestsCanceledToast": {
++    "message": "Begäran avbröts"
++  },
++  "pamMyRequestsGroupExtensions": {
++    "message": "Begäranden om förlängning"
++  },
++  "pamMyRequestsLoadError": {
++    "message": "Det gick inte att läsa in dina begäranden"
++  },
++  "pamMyRequestsPendingEmpty": {
++    "message": "Inga väntande begäranden"
++  },
++  "pamMyRequestsPendingSection": {
++    "message": "Väntande"
++  },
+   "pamNoAccessRulesYetDescription": {
+     "message": "Skapa en regel för att ge känsliga samlingar ett extra skydd."
+   },
+   "pamNoAccessRulesYetTitle": {
+     "message": "Inga åtkomstregler ännu"
+   },
++  "pamNoTargetSystemsYetTitle": {
++    "message": "Inga målsystem ännu"
++  },
++  "pamResolverAccessRule": {
++    "message": "Åtkomstregel"
++  },
++  "pamResolverRequester": {
++    "message": "Begärare"
++  },
++  "pamResolverUnknown": {
++    "message": "Okänd användare"
++  },
++  "pamRotation": {
++    "message": "Rotering"
++  },
++  "pamRotationAttemptInProgress": {
++    "message": "Pågår"
++  },
++  "pamRotationAttemptStarted": {
++    "message": "Startad"
++  },
++  "pamRotationAttemptStatusAbandoned": {
++    "message": "Avbruten"
++  },
++  "pamRotationAttemptStatusErrored": {
++    "message": "Fel uppstod"
++  },
++  "pamRotationAttemptStatusExecuting": {
++    "message": "Körs"
++  },
++  "pamRotationAttemptStatusRotated": {
++    "message": "Roterad"
++  },
++  "pamRotationAttemptStatusUnknown": {
++    "message": "Okänd"
++  },
++  "pamRotationConfigAccountHeading": {
++    "message": "Konto"
++  },
++  "pamRotationConfigAccountIdentity": {
++    "message": "Kontoidentitet"
++  },
++  "pamRotationConfigAccountIdentityHintConnector": {
++    "message": "Kontot som ska roteras i målsystemet, till exempel en UPN, SQL-inloggning eller ett skriptargument. Skickas oförändrat till åtkomstanslutningen."
++  },
++  "pamRotationConfigAccountLockedContent": {
++    "message": "Ändringar kan inte sparas medan ett rotationsjobb pågår. Du kan spara igen när jobbet är klart eller tidsgränsen går ut."
++  },
++  "pamRotationConfigAccountLockedTitle": {
++    "message": "Inställningarna är inte tillgängliga"
++  },
++  "pamRotationConfigCipher": {
++    "message": "Inloggningsuppgift"
++  },
++  "pamRotationConfigCipherHint": {
++    "message": "Välj objektet i valvet vars lösenord ska roteras."
++  },
++  "pamRotationConfigCipherPlaceholder": {
++    "message": "Välj en inloggningsuppgift"
++  },
++  "pamRotationConfigColumnCredential": {
++    "message": "Inloggningsuppgift"
++  },
++  "pamRotationConfigColumnItem": {
++    "message": "Objekt"
++  },
++  "pamRotationConfigColumnLastRotated": {
++    "message": "Senast roterad"
++  },
++  "pamRotationConfigColumnLastRotation": {
++    "message": "Senaste rotering"
++  },
++  "pamRotationConfigColumnNextRotation": {
++    "message": "Nästa rotering"
++  },
++  "pamRotationConfigColumnRotateOnAccessEnd": {
++    "message": "Rotera när åtkomsten avslutas"
++  },
++  "pamRotationConfigColumnSchedule": {
++    "message": "Schema"
++  },
++  "pamRotationConfigColumnTargetSystem": {
++    "message": "Målsystem"
++  },
++  "pamRotationConfigCreateHeading": {
++    "message": "Information om inloggningsuppgiften"
++  },
++  "pamRotationConfigCreateTitle": {
++    "message": "Lägg till hanterad inloggningsuppgift"
++  },
++  "pamRotationConfigCreated": {
++    "message": "Hanterad inloggningsuppgift har skapats."
++  },
++  "pamRotationConfigDeleteConfirmContent": {
++    "message": "Det här tar bort rotationshanteringen för inloggningsuppgiften. Objektet finns kvar i ditt valv och rotationshistoriken finns kvar i granskningsloggen."
++  },
++  "pamRotationConfigDeleteConfirmTitle": {
++    "message": "Ta bort hanterad inloggningsuppgift"
++  },
++  "pamRotationConfigDeleteLockedTitle": {
++    "message": "Det går inte att ta bort medan en rotering pågår. Det här försvinner när det aktuella jobbet är klart eller tidsgränsen går ut."
++  },
++  "pamRotationConfigDeleteSuccess": {
++    "message": "Hanterad inloggningsuppgift har tagits bort."
++  },
++  "pamRotationConfigDetailsHeading": {
++    "message": "Information"
++  },
++  "pamRotationConfigEditCredential": {
++    "message": "Redigera inloggningsuppgift"
++  },
++  "pamRotationConfigEditTitle": {
++    "message": "Redigera hanterad inloggningsuppgift"
++  },
++  "pamRotationConfigEmptyState": {
++    "message": "Inga hanterade inloggningsuppgifter har konfigurerats"
++  },
++  "pamRotationConfigEmptyStateDescription": {
++    "message": "Lägg till en hanterad inloggningsuppgift för att börja rotera den automatiskt."
++  },
++  "pamRotationConfigHistoryEmpty": {
++    "message": "Inga roteringar har körts ännu."
++  },
++  "pamRotationConfigImmutableFieldMismatch": {
++    "message": "Det gick inte att bekräfta att den hanterade inloggningsuppgiftens objekt eller målsystem stämmer överens. Läs in sidan på nytt och försök igen."
++  },
++  "pamRotationConfigIntegrityCheckFailedContent": {
++    "message": "Det gick inte att verifiera den hanterade inloggningsuppgiftens inställningar. Spara för att åter säkra den."
++  },
++  "pamRotationConfigIntegrityCheckFailedTitle": {
++    "message": "Integritetskontrollen misslyckades"
++  },
++  "pamRotationConfigMarkRotated": {
++    "message": "Markera som roterad"
++  },
++  "pamRotationConfigMarkRotatedTitle": {
++    "message": "Markera som roterad"
++  },
++  "pamRotationConfigNeverRotated": {
++    "message": "Aldrig"
++  },
++  "pamRotationConfigNew": {
++    "message": "Ny hanterad inloggningsuppgift"
++  },
++  "pamRotationConfigNoActiveTargetSystems": {
++    "message": "Det finns inga aktiva målsystem att välja bland."
++  },
++  "pamRotationConfigNoResultsFiltered": {
++    "message": "Inga hanterade inloggningsuppgifter matchar dina filter."
++  },
++  "pamRotationConfigNoTargetSystems": {
++    "message": "Konfigurera ett målsystem innan du kan rotera inloggningsuppgifter. Ett målsystem anger var en inloggningsuppgift används och hur Bitwarden roterar den."
++  },
++  "pamRotationConfigPauseRotation": {
++    "message": "Pausa rotering"
++  },
++  "pamRotationConfigPauseSuccess": {
++    "message": "Roteringen har pausats."
++  },
++  "pamRotationConfigRecordManualConfirm": {
++    "message": "Registrera rotering"
++  },
++  "pamRotationConfigRecordManualContent": {
++    "message": "Det här registrerar att inloggningsuppgiften roterades utanför Bitwarden och återställer schemat. Granskningsloggen visar den manuella roteringen."
++  },
++  "pamRotationConfigRecordManualDisabledTitle": {
++    "message": "Det finns ännu inget att markera. Det här blir tillgängligt när nästa manuella rotering ska göras."
++  },
++  "pamRotationConfigRecordManualSuccess": {
++    "message": "Manuell rotering har registrerats."
++  },
++  "pamRotationConfigRemoveFromRotation": {
++    "message": "Ta bort från rotering"
++  },
++  "pamRotationConfigRemoveLockedContentConnector": {
++    "message": "Ett rotationsjobb pågår. Du kan ta bort inloggningsuppgiften från rotering när åtkomstanslutningen har slutfört det eller tidsgränsen går ut. En paus stoppar bara nya jobb och avbryter inte det som redan körs."
++  },
++  "pamRotationConfigResumeRotation": {
++    "message": "Återuppta rotering"
++  },
++  "pamRotationConfigResumeSuccess": {
++    "message": "Roteringen har återupptagits."
++  },
++  "pamRotationConfigRotateNow": {
++    "message": "Rotera nu"
++  },
++  "pamRotationConfigRotateNowSuccess": {
++    "message": "Roteringen har skickats."
++  },
++  "pamRotationConfigRotateNowUnavailableTitle": {
++    "message": "Det går inte att rotera nu. Målsystemet är inaktivt eller roteringen är pausad eller redan pågår."
++  },
++  "pamRotationConfigRotateOnAccessEnd": {
++    "message": "Rotera när åtkomsten avslutas"
++  },
++  "pamRotationConfigRotateWhenAccessEndsHint": {
++    "message": "Rotera automatiskt inloggningsuppgiften när PAM-åtkomsten till den avslutas."
++  },
++  "pamRotationConfigRotatingBadge": {
++    "message": "Roterar"
++  },
++  "pamRotationConfigRotationDueBadge": {
++    "message": "Dags för rotering"
++  },
++  "pamRotationConfigSaved": {
++    "message": "Hanterad inloggningsuppgift har sparats."
++  },
++  "pamRotationConfigSearch": {
++    "message": "Sök hanterade inloggningsuppgifter"
++  },
++  "pamRotationConfigSetUpTargetSystem": {
++    "message": "Konfigurera ett målsystem"
++  },
++  "pamRotationConfigSettingsHeading": {
++    "message": "Rotationsinställningar"
++  },
++  "pamRotationConfigStatusPaused": {
++    "message": "Pausad"
++  },
++  "pamRotationConfigTabConfiguration": {
++    "message": "Konfiguration"
++  },
++  "pamRotationConfigTabHistory": {
++    "message": "Historik"
++  },
++  "pamRotationConfigTargetSealInvalid": {
++    "message": "Det gick inte att verifiera det valda målsystemets inställningar. Åtgärda målsystemet innan du sparar."
++  },
++  "pamRotationConfigTargetSystem": {
++    "message": "Målsystem"
++  },
++  "pamRotationConfigTargetSystemPlaceholder": {
++    "message": "Välj ett målsystem"
++  },
++  "pamRotationConfigTerminateSessions": {
++    "message": "Avsluta aktiva sessioner efter rotering"
++  },
++  "pamRotationConfigTerminateSessionsHint": {
++    "message": "Kräver att målsystemet har stöd för att avsluta sessioner."
++  },
++  "pamRotationConfigTerminationUnknownHint": {
++    "message": "Det gick inte att verifiera om målsystemet har stöd för att avsluta sessioner."
++  },
++  "pamRotationConfigTerminationUnsupported": {
++    "message": "Målsystemet bekräftar inte stöd för att avsluta sessioner. Avmarkera alternativet för sessionsavslutning eller uppdatera målsystemet först."
++  },
++  "pamRotationDurationHours": {
++    "message": "$HOURS$ h $MINUTES$ min"
++  },
++  "pamRotationDurationMinutes": {
++    "message": "$MINUTES$ min $SECONDS$ s"
++  },
++  "pamRotationDurationSeconds": {
++    "message": "$SECONDS$ s"
++  },
++  "pamRotationFailureCauseAccountNotFound": {
++    "message": "Målsystemet hittade inte kontot som ska roteras. Kontrollera kontoidentiteten för den här hanterade inloggningsuppgiften och rotera sedan igen."
++  },
++  "pamRotationFailureCauseDirectoryRefused": {
++    "message": "Målsystemet avvisade ändringen. Det betyder ofta att det nya lösenordet bröt mot en lösenordsregel eller att anslutningen till målsystemet inte var krypterad."
++  },
++  "pamRotationFailureCauseInsufficientRights": {
++    "message": "Åtkomstanslutningens konto får inte ändra lösenordet. Ge det behörighet att återställa målkontots lösenord och rotera sedan igen."
++  },
++  "pamRotationFailureCauseInvalidCredentials": {
++    "message": "Målsystemet avvisade åtkomstanslutningens inloggning. Kontrollera inloggningsuppgifterna som anslutningen använder för målsystemet och rotera sedan igen."
++  },
++  "pamRotationFailureCausePasswordRejected": {
++    "message": "Målsystemet avvisade det nya lösenordet. Kontrollera att den här inloggningsuppgiftens lösenordspolicy uppfyller målsystemets egna lösenordsregler och rotera sedan igen."
++  },
++  "pamRotationFailureCauseTargetUnreachable": {
++    "message": "Åtkomstanslutningen kunde inte nå målsystemet. Kontrollera målsystemets adress och att anslutningen kan nå det via nätverket och rotera sedan igen."
++  },
++  "pamRotationFailureReportedDetail": {
++    "message": "Rapporterat av åtkomstanslutningen: $REASON$"
++  },
++  "pamRotationHistoryAttemptsAllAlike": {
++    "message": "Alla försök slutade på samma sätt."
++  },
++  "pamRotationHistoryAttemptsCaption": {
++    "message": "Försök, äldsta först"
++  },
++  "pamRotationHistoryCaption": {
++    "message": "Rotationsjobb, senaste först"
++  },
++  "pamRotationHistoryColumnAttempt": {
++    "message": "Försök"
++  },
++  "pamRotationHistoryColumnAttempts": {
++    "message": "Försök"
++  },
++  "pamRotationHistoryColumnResult": {
++    "message": "Resultat"
++  },
++  "pamRotationHistoryColumnSource": {
++    "message": "Källa"
++  },
++  "pamRotationHistoryDurationLabel": {
++    "message": "Varaktighet"
++  },
++  "pamRotationHistoryEmpty": {
++    "message": "Inga rotationsjobb har registrerats ännu."
++  },
++  "pamRotationHistoryFailureHeading": {
++    "message": "Varför det misslyckades"
++  },
++  "pamRotationJobDrawerTitle": {
++    "message": "Rotationsjobb"
++  },
++  "pamRotationJobStatusClaimed": {
++    "message": "Hämtat"
++  },
++  "pamRotationJobStatusFailed": {
++    "message": "Misslyckades"
++  },
++  "pamRotationJobStatusPending": {
++    "message": "Väntande"
++  },
++  "pamRotationJobStatusSucceeded": {
++    "message": "Lyckades"
++  },
++  "pamRotationJobStatusTimedOut": {
++    "message": "Tidsgränsen överskreds"
++  },
++  "pamRotationJobStatusUnknown": {
++    "message": "Okänd"
++  },
++  "pamRotationListLoadErrorDescription": {
++    "message": "Kontrollera anslutningen och försök igen. Uppdatera sidan om problemet kvarstår."
++  },
++  "pamRotationListLoadErrorTitle": {
++    "message": "Det gick inte att läsa in"
++  },
++  "pamRotationPageLoaded": {
++    "message": "Sidan har lästs in"
++  },
++  "pamRotationScheduleCustom": {
++    "message": "Anpassat"
++  },
++  "pamRotationScheduleCustomHint": {
++    "message": "Ange ett Quartz-cron-uttryck med sex fält, till exempel 0 0 */4 * * ?. Servern tillämpar ett minimiintervall på 15 minuter."
++  },
++  "pamRotationScheduleCustomLabel": {
++    "message": "Anpassat cron-uttryck"
++  },
++  "pamRotationScheduleDaily": {
++    "message": "Dagligen"
++  },
++  "pamRotationScheduleEchoCustom": {
++    "message": "Anpassat Quartz-schema: $CRON$"
++  },
++  "pamRotationScheduleEchoDaily": {
++    "message": "Roteras en gång om dagen vid midnatt."
++  },
++  "pamRotationScheduleEchoEvery6Hours": {
++    "message": "Roteras var sjätte timme, på hel timme."
++  },
++  "pamRotationScheduleEchoHourly": {
++    "message": "Roteras en gång i timmen, på hel timme."
++  },
++  "pamRotationScheduleEchoIntervalDay": {
++    "message": "Roteras varje dag kl. $TIME$."
++  },
++  "pamRotationScheduleEchoIntervalDays": {
++    "message": "Roteras var $COUNT$:e dag kl. $TIME$."
++  },
++  "pamRotationScheduleEchoIntervalMonth": {
++    "message": "Roteras varje månad kl. $TIME$."
++  },
++  "pamRotationScheduleEchoIntervalMonths": {
++    "message": "Roteras var $COUNT$:e månad kl. $TIME$."
++  },
++  "pamRotationScheduleEchoMonthly": {
++    "message": "Roteras en gång i månaden, vid midnatt den första."
++  },
++  "pamRotationScheduleEchoNone": {
++    "message": "Ingen schemalagd rotering. Inloggningsuppgiften roteras bara när du startar en, eller när åtkomsten avslutas om det alternativet är aktiverat."
++  },
++  "pamRotationScheduleEchoWeekly": {
++    "message": "Roteras en gång i veckan, vid midnatt på söndagar."
++  },
++  "pamRotationScheduleEvery6Hours": {
++    "message": "Var sjätte timme"
++  },
++  "pamRotationScheduleHourly": {
++    "message": "Varje timme"
++  },
++  "pamRotationScheduleInterval": {
++    "message": "Intervall"
++  },
++  "pamRotationScheduleIntervalCountLabel": {
++    "message": "Upprepa var"
++  },
++  "pamRotationScheduleIntervalCountWholeNumber": {
++    "message": "Ange ett heltal."
++  },
++  "pamRotationScheduleIntervalHint": {
++    "message": "Intervaller följer kalendern. Dagsintervall börjar om den första varje månad och månadsintervall körs den första och börjar om i januari."
++  },
++  "pamRotationScheduleIntervalTimeLabel": {
++    "message": "Tid på dygnet (UTC)"
++  },
++  "pamRotationScheduleIntervalUnitDays": {
++    "message": "Dagar"
++  },
++  "pamRotationScheduleIntervalUnitLabel": {
++    "message": "Enhet"
++  },
++  "pamRotationScheduleIntervalUnitMonths": {
++    "message": "Månader"
++  },
++  "pamRotationScheduleInvalidCron": {
++    "message": "Ange ett giltigt Quartz-cron-uttryck med sex eller sju blankstegsseparerade fält."
++  },
++  "pamRotationScheduleInvalidInterval": {
++    "message": "Ange hur ofta roteringen upprepas och tid på dygnet."
++  },
++  "pamRotationScheduleLabel": {
++    "message": "Rotationsschema"
++  },
++  "pamRotationScheduleMonthly": {
++    "message": "Månadsvis"
++  },
++  "pamRotationScheduleNone": {
++    "message": "Ingen"
++  },
++  "pamRotationScheduleTimezoneHint": {
++    "message": "Scheman körs i UTC, inte i din lokala tidszon."
++  },
++  "pamRotationScheduleWeekly": {
++    "message": "Veckovis"
++  },
++  "pamRotationSessionTerminationNotRequested": {
++    "message": "Avslutning av sessioner har inte begärts"
++  },
++  "pamRotationSessionTerminationTermFailed": {
++    "message": "Det gick inte att avsluta sessionerna"
++  },
++  "pamRotationSessionTerminationTerminated": {
++    "message": "Sessioner har avslutats"
++  },
++  "pamRotationSessionTerminationUnknown": {
++    "message": "Okänd"
++  },
++  "pamRotationSourceAccessEnd": {
++    "message": "Åtkomsten avslutades"
++  },
++  "pamRotationSourceOnDemand": {
++    "message": "På begäran"
++  },
++  "pamRotationSourceScheduled": {
++    "message": "Schemalagd"
++  },
++  "pamRotationSourceUnknown": {
++    "message": "Okänd"
++  },
++  "pamRotationSubtitle": {
++    "message": "Lägg till hanterade inloggningsuppgifter och de målsystem där de används. Registrera sedan åtkomstanslutningar som körs i ditt nätverk och utför rotering. När de har konfigurerats kan inloggningsuppgifter roteras automatiskt i målsystemen."
++  },
++  "pamRotationSyncStateIndeterminate": {
++    "message": "Kan inte fastställas"
++  },
++  "pamRotationSyncStateTargetUnchanged": {
++    "message": "Målet är oförändrat"
++  },
++  "pamRotationSyncStateTargetUpdated": {
++    "message": "Målet har uppdaterats"
++  },
++  "pamRotationSyncStateUnknown": {
++    "message": "Okänd"
++  },
++  "pamRotationTabManagedCredentials": {
++    "message": "Hanterade inloggningsuppgifter"
++  },
+   "pamSearchRules": {
+     "message": "Sök regler"
+   },
++  "pamStartLeaseButton": {
++    "message": "Starta åtkomst"
++  },
+   "pamStartLeaseError": {
+     "message": "Det gick inte att starta åtkomsten."
+   },
+@@ -11828,6 +12521,81 @@
+   "pamStartLeaseErrorWindowNotStarted": {
+     "message": "Det godkända åtkomstfönstret har inte börjat ännu."
+   },
++  "pamStartLeaseSuccess": {
++    "message": "Åtkomst har startats."
++  },
++  "pamStatusActivated": {
++    "message": "Aktiv"
++  },
++  "pamStatusApproved": {
++    "message": "Godkänd"
++  },
++  "pamStatusCanceled": {
++    "message": "Avbruten"
++  },
++  "pamStatusDenied": {
++    "message": "Avslagen"
++  },
++  "pamStatusExpired": {
++    "message": "Utgången"
++  },
++  "pamStatusRevoked": {
++    "message": "Återkallad"
++  },
++  "pamStatusUnknown": {
++    "message": "Okänd"
++  },
++  "pamTabMyRequests": {
++    "message": "Mina begäranden"
++  },
++  "pamTargetSystemAssignConnectorManual": {
++    "message": "Åtkomstanslutningar kan bara tilldelas målsystem som är inställda på automatisk rotering."
++  },
++  "pamTargetSystemAssignConnectorNone": {
++    "message": "Det finns inga aktiva åtkomstanslutningar att tilldela. Registrera en på fliken Åtkomstanslutningar eller aktivera en befintlig."
++  },
++  "pamTargetSystemAssignConnectorSelectHint": {
++    "message": "Endast aktiva åtkomstanslutningar kan tilldelas det här målsystemet."
++  },
++  "pamTargetSystemAssignConnectors": {
++    "message": "Tilldela åtkomstanslutningar"
++  },
++  "pamTargetSystemConnectorAssignments": {
++    "message": "Tilldelade åtkomstanslutningar"
++  },
++  "pamTargetSystemConnectorAssignmentsEmpty": {
++    "message": "Inga åtkomstanslutningar är tilldelade det här målsystemet."
++  },
++  "pamTargetSystemConnectorAssignmentsLoadError": {
++    "message": "Åtkomstanslutningarna för det här målsystemet kunde inte läsas in."
++  },
++  "pamTargetSystemCreateTitle": {
++    "message": "Lägg till målsystem"
++  },
++  "pamTargetSystemImmutableFieldMismatch": {
++    "message": "Det gick inte att bekräfta att målsystemets teknik stämmer överens. Läs in sidan på nytt och försök igen."
++  },
++  "pamTargetSystemMethodAutomatic": {
++    "message": "Automatisk"
++  },
++  "pamTargetSystemMethodManual": {
++    "message": "Manuell"
++  },
++  "pamTargetSystemNameWithDetail": {
++    "message": "$NAME$ ($DETAIL$)"
++  },
++  "pamTargetSystemPolicyBelowStrengthFloor": {
++    "message": "Den här principen är för svag. Öka längden eller inkludera fler teckentyper."
++  },
++  "pamTargetSystemTypeColumn": {
++    "message": "Typ"
++  },
++  "pamTargetSystemTypeCustomScript": {
++    "message": "Anpassat skript"
++  },
++  "pamTargetSystemTypeEntra": {
++    "message": "Entra"
++  },
+   "pamTemplateApprovalRequiredName": {
+     "message": "Godkännande krävs"
+   },
+@@ -11863,6 +12631,9 @@
+   },
+   "pamTemplateJustInTimeTitle": {
+     "message": "Vid behov"
++  },
++  "pamWindowUntil": {
++    "message": "Till $DATE$"
+   },
+   "passcode": {
+     "message": "Åtkomstkod"
+@@ -12200,6 +12971,12 @@
+   },
+   "pendingDeletion": {
+     "message": "Väntar på radering"
++  },
++  "pendingStateCancelError": {
++    "message": "Det gick inte att avbryta begäran."
++  },
++  "pendingStateCancelRequest": {
++    "message": "Avbryt begäran"
+   },
+   "pendingVerification": {
+     "message": "Väntande verifiering"
+@@ -13732,6 +14509,9 @@
+   "restartSubscription": {
+     "message": "Starta om din prenumeration"
+   },
++  "restartSubscriptionBillingAddressLoadError": {
++    "message": "Det gick inte att läsa in dina faktureringsuppgifter. Stäng dialogrutan och försök igen."
++  },
+   "restore": {
+     "message": "Återställ"
+   },
+@@ -13865,6 +14645,9 @@
+   "restrictedGroupAccessDesc": {
+     "message": "Du kan inte lägga till dig själv i en grupp."
+   },
++  "restrictedItemChangeRefused": {
++    "message": "Det här objektet är begränsat. Ändringen sparades inte."
++  },
+   "restrictedItemTypePolicy": {
+     "message": "Ta bort kortets artikeltyp"
+   },
+@@ -16898,7 +17681,7 @@
+     "message": "En av mina nycklar stödjer NFC."
+   },
+   "twoFactorYubikeySupportsNfcDesc": {
+-    "message": "Om en av dina YubiKeys stöder NFC (till exempel en YubiKey NEO), kommer du tillfrågas på på mobila enheter när NFC är tillgängligt."
++    "message": "Om en av dina YubiKeys stöder NFC (till exempel en YubiKey NEO), får du en uppmaning på mobila enheter när NFC är tillgängligt."
+   },
+   "twoFactorYubikeyTouchButton": {
+     "message": "Tryck på YubiKey:ns knapp."
+@@ -17099,6 +17882,9 @@
+   },
+   "unableToCompleteLogin": {
+     "message": "Det går inte att slutföra inloggningen"
++  },
++  "unableToDetermineItemId": {
++    "message": "Det gick inte att fastställa objekt-ID"
+   },
+   "unableToJoinOrganizationName": {
+     "message": "Det går inte att gå med i $ORGANIZATIONNAME$",
+@@ -18276,6 +19062,9 @@
+       }
+     }
+   },
++  "viewSharedItem": {
++    "message": "Visa delat objekt"
++  },
+   "viewTextSendHeader": {
+     "message": "Visa text"
+   },

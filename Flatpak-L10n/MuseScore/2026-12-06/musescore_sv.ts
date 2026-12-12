@@ -1292,7 +1292,7 @@
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="364" />
             <source>MuseScore Studio will change the style to suit the font better</source>
-            <translation>MuseScore Studio anpassar stilen så att den passar typsnittet bättre.</translation>
+            <translation>MuseScore Studio anpassar stilen efter typsnittet.</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/widgets/editstyle.ui" line="367" />
@@ -9184,14 +9184,14 @@ som följs av streck</translation>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2594" />
             <source>Dip</source>
             <extracomment>Dip, i.e. a quick touch of the tremolo bar after the note is picked</extracomment>
-            <translation>Sänkning och återgång med svajarm</translation>
+            <translation>Dip</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2601" />
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2602" />
             <source>Scoop</source>
             <extracomment>Scoop, i.e. a quick movement of the tremolo bar at the start of the note</extracomment>
-            <translation>Glidning uppåt med svajarm</translation>
+            <translation>Scoop</translation>
         </message>
         <message>
             <location filename="../../src/notationscene/internal/notationuiactions.cpp" line="2608" />
@@ -14543,7 +14543,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2925" />
             <source>Scoop</source>
-            <translation>Glidning uppåt med svajarm</translation>
+            <translation>Scoop</translation>
         </message>
         <message>
             <location filename="../../src/engraving/types/typesconv.cpp" line="2927" />
@@ -17246,7 +17246,7 @@ Band %1 på strängar %2</translation>
             <location filename="../../src/engraving/dom/property.cpp" line="90" />
             <location filename="../../src/engraving/dom/property.cpp" line="311" />
             <source>stemless</source>
-            <translation>skaftlös</translation>
+            <translation>Skaftlös</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="91" />
@@ -17261,7 +17261,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="93" />
             <source>end of measure change</source>
-            <translation>ändring i slutet av takten</translation>
+            <translation>ändring av taktslut</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="94" />
@@ -17286,7 +17286,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="98" />
             <source>combine voice</source>
-            <translation>kombinera stämmor</translation>
+            <translation>kombinera stämma</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="99" />
@@ -17341,12 +17341,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="111" />
             <source>ghost</source>
-            <translation>spökton</translation>
+            <translation>spöke</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="112" />
             <source>dead</source>
-            <translation>död not</translation>
+            <translation>stum</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="113" />
@@ -17366,7 +17366,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="116" />
             <source>number type</source>
-            <translation>nummertyp</translation>
+            <translation>nummertp</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="117" />
@@ -17396,12 +17396,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="122" />
             <source>grow left</source>
-            <translation>solfjädring åt vänster</translation>
+            <translation>expandera vänster</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="123" />
             <source>grow right</source>
-            <translation>solfjädring åt höger</translation>
+            <translation>expandera höger</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="125" />
@@ -17588,7 +17588,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="168" />
             <source>following text</source>
-            <translation>följ texten</translation>
+            <translation>följer text</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="169" />
@@ -17813,12 +17813,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="226" />
             <source>ease in</source>
-            <translation>infasning</translation>
+            <translation>långsamt in</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="227" />
             <source>ease out</source>
-            <translation>utfasning</translation>
+            <translation>långsamt ut</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="228" />
@@ -18111,12 +18111,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="295" />
             <source>dash line length</source>
-            <translation>strecklängd</translation>
+            <translation>streck, linjelängd</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="296" />
             <source>dash gap length</source>
-            <translation>streckavstånd</translation>
+            <translation>längd streckavstånd</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="298" />
@@ -18541,7 +18541,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="393" />
             <source>note-anchored line placement</source>
-            <translation>linjeplacering förankrad i not</translation>
+            <translation>notförankrad linjeplacering</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="395" />
@@ -18596,12 +18596,12 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="409" />
             <source>staves distance</source>
-            <translation>notradsavstånd</translation>
+            <translation>notrader avstånd</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="410" />
             <source>voices distance</source>
-            <translation>avstånd mellan stämmor</translation>
+            <translation>stämmor avstånd</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="411" />
@@ -18611,7 +18611,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="412" />
             <source>position distance</source>
-            <translation>positionsavstånd</translation>
+            <translation>position avstånd</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="413" />
@@ -18651,7 +18651,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="422" />
             <source>is header</source>
-            <translation>är rubrik</translation>
+            <translation>är huvud</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="423" />
@@ -18741,22 +18741,22 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="446" />
             <source>bend show hold line</source>
-            <translation>visa hållinje vid bend</translation>
+            <translation>bend, visa hållinje</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="447" />
             <source>bend start time factor</source>
-            <translation>tidsfaktor för bendens början</translation>
+            <translation>bend, tidsfaktor för början</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="448" />
             <source>bend target time factor</source>
-            <translation>tidsfaktor för bendens målton</translation>
+            <translation>Bendens tidsfaktor för måltonen</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="449" />
             <source>bend end time factor</source>
-            <translation>tidsfaktor för bendens slut</translation>
+            <translation>bend, tidsfaktor för slutet</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="450" />
@@ -18871,27 +18871,27 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="482" />
             <source>minimum length</source>
-            <translation>minsta längd</translation>
+            <translation>Minsta längd</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="483" />
             <source>partial spanner direction</source>
-            <translation>riktning för partiellt spann</translation>
+            <translation>riktning för delvist spann</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="485" />
             <source>position linked to main score</source>
-            <translation>placering länkad till huvudpartituret</translation>
+            <translation>placering länkad till partitur</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="486" />
             <source>appearance linked to main score</source>
-            <translation>utseende länkat till huvudpartituret</translation>
+            <translation>utseende länkat till partitur</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="487" />
             <source>text linked to main score</source>
-            <translation>text länkad till huvudpartituret</translation>
+            <translation>text länkad till partitur</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="488" />
@@ -18906,7 +18906,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="491" />
             <source>strings preset</source>
-            <translation>förinställning för strängar</translation>
+            <translation>förinställning strängar</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="492" />
@@ -18936,7 +18936,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="499" />
             <source>is courtesy</source>
-            <translation>är en påminnelse</translation>
+            <translation>är påminnelse</translation>
         </message>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="500" />
@@ -18981,7 +18981,7 @@ Band %1 på strängar %2</translation>
         <message>
             <location filename="../../src/engraving/dom/property.cpp" line="511" />
             <source>reflect transposition</source>
-            <translation>återspegla transponering</translation>
+            <translation>visa transponering</translation>
         </message>
     </context>
     <context>
@@ -24555,7 +24555,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/measures/MeasuresInspectorView.qml" line="171" />
             <source>Keep measures on the selected system(s) together and prevent them from reflowing to the next system</source>
-            <translation>Håll ihop takterna i markerade system så att de inte flyttas till nästa system.</translation>
+            <translation>Håll ihop takterna i valda system så att de inte flyttas till nästa.</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/measures/MeasuresInspectorView.qml" line="194" />
@@ -26261,7 +26261,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="65" />
             <source>Dip</source>
-            <translation>Sänkning och återgång med svajarm</translation>
+            <translation>Dip</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/notation/tremolobars/TremoloBarSettings.qml" line="66" />
@@ -26321,7 +26321,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/parts/PartsSettings.qml" line="57" />
             <source>Synchronize with main score</source>
-            <translation>Synkronisera med huvudpartituret</translation>
+            <translation>Synkronisera med partitur</translation>
         </message>
         <message>
             <location filename="../../src/inspector/qml/MuseScore/Inspector/parts/PartsSettings.qml" line="82" />
@@ -27614,7 +27614,7 @@ upptakt</translation>
         <message>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="75" />
             <source>Name on main score</source>
-            <translation>Namn i huvudpartituret</translation>
+            <translation>Namn i partituret</translation>
         </message>
         <message>
             <location filename="../../src/instrumentsscene/qml/MuseScore/InstrumentsScene/internal/InstrumentSettingsPopup.qml" line="76" />
@@ -32027,13 +32027,13 @@ misslyckades.</translation>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="492" />
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1186" />
             <source>Seconda volta, open</source>
-            <translation>Seconda volta, öppen</translation>
+            <translation>Secunda volta, öppen</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="500" />
             <location filename="../../src/palette/internal/palettecreator.cpp" line="1169" />
             <source>Seconda volta</source>
-            <translation>Seconda volta</translation>
+            <translation>Secunda volta</translation>
         </message>
         <message>
             <location filename="../../src/palette/internal/palettecreator.cpp" line="508" />
@@ -33027,7 +33027,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="124" />
             <source>Bengali</source>
-            <translation>Bengaliska</translation>
+            <translation>Bengali</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="125" />
@@ -33352,7 +33352,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="189" />
             <source>Dingbats</source>
-            <translation>Dingbat-tecken</translation>
+            <translation>Dingbats</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="190" />
@@ -33932,7 +33932,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="305" />
             <source>Hanifi Rohingya</source>
-            <translation>Hanifiska rohingya</translation>
+            <translation>Hanifi Rohingya</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="306" />
@@ -34182,7 +34182,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="355" />
             <source>Miao</source>
-            <translation>Pollardtecken</translation>
+            <translation>Miao</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="356" />
@@ -34222,12 +34222,12 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="363" />
             <source>Nushu</source>
-            <translation>Nüshu</translation>
+            <translation>Nushu</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="364" />
             <source>Duployan</source>
-            <translation>Duployéstenografiska</translation>
+            <translation>Duployan</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="365" />
@@ -34267,7 +34267,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="372" />
             <source>Sutton SignWriting</source>
-            <translation>Suttons teckningsskrift</translation>
+            <translation>Sutton SignWriting</translation>
         </message>
         <message>
             <location filename="../../src/palette/widgets/specialcharactersdialog.cpp" line="373" />
@@ -38181,7 +38181,7 @@ misslyckades: %2</translation>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="90" />
             <source>Revision:</source>
-            <translation>Källkodsrevision:</translation>
+            <translation>Revision:</translation>
         </message>
         <message>
             <location filename="../../src/project/qml/MuseScore/Project/internal/Properties/ProjectPropertiesFileInfoPanel.qml" line="104" />

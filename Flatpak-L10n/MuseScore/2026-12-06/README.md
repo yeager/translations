@@ -16,29 +16,21 @@ Granskningen rättade bland annat felöversatta stålpannor, engelska eller fela
 
 Kontextgranskningen rättade också falsk-vän-översättningen av *engraving* som ”tryck” och flera fel där *score* hade blivit ”stycke” eller ”notblad”; termerna rättades till **notbild**, **partitur** eller **noter** efter sammanhang. En felaktig justeringsöversättning samt palett-, klammer-, systemtext- och notnamnstermer rättades också. Layoutinställningarna skiljer nu korrekt mellan notsystem och notrader. Bindebåge och legatobåge används konsekvent för tie och slur, även i partiella bågar och åtgärdsnamn. Ett notskaftsstreck hade felaktigt blivit en tvärbalk och rättades till snedstreck på notskaft. Tonartsförtecken, systemhuvud, avstånd mellan notrader och minsta avstånd mellan sångtextens stavelser har också korrigerats i stilinställningarna. Stavfel i högkontrast- och tenutoetiketter samt MIDI- och säkerhetskopieringstexter har rättats. Export- och inställningsgenomgången rättade även statusen för ljudbearbetning, molnsynkronisering, ljudbitdjup och notposition vid MNX-export. MIDI-velocity heter nu anslagsstyrka även i note properties och inspektorn. Filflödet skiljer tydligare mellan lokal sparning, molnsynkronisering och återställning till senast sparade version. Notinmatning och redigering använder nu konsekventa etiketter för notvärden och transponerad tonhöjd. Repetitionsbokstäver benämns enligt den svenska handboken, och layout-/tillgänglighetsetiketter har språkgranskats. Dragspelssymbolernas etiketter har också fått svensk terminologi. Gitarrens tremolo bar-notationsobjekt benämns enligt handboken som tremolo-linje, och ytterligare egenskaps- och balketiketter har förtydligats. Gitarrglidningar benämns enligt handbokens Glid in/Glid ut, och egenskapsnamn för ornament och gitarrdykningar har korrigerats. Stavfel och en kvarlämnad engelsk menyrad har också rättats. Tydliga interpunktionsfel i etiketter och beskrivningar har också rättats. Notinmatningens snabbkommandon har språkgranskats för tydligare riktning och markering. Bracket-objekt kallas klamrar, brace skiljs ut som svängd klammer när formen är relevant, medan balk används för beam; även den versala etiketten för skaftstreck har rättats. Tonart och tonartsförtecken skiljs åt i objektetiketter och felmeddelanden. Klingande tonhöjd används enligt handbokens term och transponeringsdialogens val har förtydligats. Avståndsinställningar skiljer klav från tonartsförtecken. Septim och intervallriktningarna ovanför/nedanför är nu konsekventa mellan menyer och egenskaper. Punkterade notvärden och nothuvudets notvärde anges tydligare. Intervallnamnet unison har ersatts med den svenska termen prim; intervallriktningar skrivs konsekvent som ovanför/nedanför. Ackordsymbolernas basnotskala och tilläggsinställningar har förtydligats. MIDI-importfraser, bildformatet Bitmapp, notpunktens position, synlighet för tillfälliga förtecken och klammeretiketter, radavstånd och noternas sidmarginaler och importfelmeddelanden, diagnostikkommandot för tillgänglighetsträdet, kortkommandobekräftelser, konsekventa positionsval och felaktiga pronomen i partiturfelmeddelanden, integritetspolicy, notpunkter och korta svenska åtgärdsnamn har språkgranskats. Korrigerade även en felöversatt gitarrdykningsposition i tabulatur, pluralhanteringen för valda system, avståndet mellan notrader i ackolad och svensk hjälptext för tabulatur och typsnitt; MNX-felmeddelandets skiljetecken och formulering förbättrades.
 
-Den fortsatta genomgången har bland annat rättat ytterligare 37 meddelandemål i huvudkatalogen. Den hittade bland annat en felaktig pluralform för ambitus, en missvisande plural för dynamikmarkeringar, engelska gitarrdykningsetiketter och den onaturliga formen ”autoplacera”. Snapshotdiffen har uppdaterats från käll-/kontextnycklar och Qt-pluralformer, utan XML-indrag. En omräkning direkt mot snapshotfilerna visar nu 1416 ändrade meddelandemål i huvudkatalogen och 548 i instrumentkatalogen (1964 tillsammans), motsvarande 2030 ändrade målformer.
+Den fortsatta genomgången har bland annat rättat ytterligare 37 meddelandemål i huvudkatalogen. Den hittade bland annat en felaktig pluralform för ambitus, en missvisande plural för dynamikmarkeringar, engelska gitarrdykningsetiketter och den onaturliga formen ”autoplacera”. Snapshotdiffen har uppdaterats från käll-/kontextnycklar och Qt-pluralformer, utan XML-indrag. En omräkning direkt mot snapshotfilerna visar nu 1377 ändrade meddelandemål i huvudkatalogen och 548 i instrumentkatalogen (1925 tillsammans), motsvarande 1991 ändrade målformer.
 
 Se `*-transifex-diff-latest.json` för ändringslistan och `review-report.json` för kontrollresultaten.
-
-En oberoende kontroll av engelska-identiska metadataetiketter hittade **Revision:** i panelen Projektinformation. Källan visar MuseScores revisionsidentifierare för programversionen som senast sparade partituret; den heter nu **Källkodsrevision:** i linje med Om-dialogen. Termen är tillagd i ordlistan, och granskningskön med exakta engelska/svenska träffar har räknats ned till 1372. Se `project-properties-revision-label-review-20261208.json`.
-
-En separat terminologikontroll granskade det engelska-identiska instrumentnamnet *Pardessus de viole* och kortnamnet *Pds. v.*. Den svenska instrumenttesaurusen och NE använder det franska namnet; ingen separat svensk motsvarighet hittades. Namnet behålls därför i spårnamn, fullständigt namn och kortnamn. De tre kandidaterna är borttagna ur granskningskön. Se `pardessus-de-viole-terminology-review-20261208.json`.
-
-En samma kontroll granskades sex poster för *Oboe d’amore* och *Oboe da caccia*. MIMO anger båda som svenska föredragna instrumentnamn; *Jagdoboe* är den tyska termen, inte den svenska. Namnen och deras kortformer behålls, dokumenteras i ordlistan och tas bort ur granskningskön. Se `oboe-family-canonical-names-review-20261208.json`.
-
-Ordlistans struktur kontrollerades också: dubblettposterna för *key signature* och *harmonics* slogs ihop utan att tappa kontextreglerna. Den innehåller nu 341 unika termer, utan dubblettnycklar; kontrollen finns i `terminology-glossary-dedup-review-20261208.json`.
 
 ## Validering
 
 - `musescore_sv.ts`: 7,425 meddelanden, 0 tomma/unfinished; l10n-lint: 0 fel, 32 varningar. svlang: 0 anglicismträffar; dess 10 skrivregelträffar gäller avsiktliga dynamiksymboler som `ppp` och `fff`. Qt `lrelease` kompilerades om i den senaste uppföljningen: 7 425 färdiga översättningar.
 - `instruments_sv.ts`: 3,171 meddelanden, 0 tomma/unfinished; l10n-lint: 0 fel, 241 varningar. svlang: 0 anglicismträffar och 0 skrivregelfel. Qt `lrelease` kompilerades om i den senaste uppföljningen: 3 171 färdiga översättningar.
-- Sedan de sparade Transifex-snapshotsen har 1964 meddelanden ändrats (1416 i huvudkatalogen och 548 i instrumentkatalogen), motsvarande 2030 ändrade målformer (1482 respektive 548). XML-indrag i pluralformer normaliseras före jämförelsen. Källfälten matchar originalen i båda katalogerna. De 273 l10n-lint-varningarna är åtskilda från felräkningen och granskas i JSON-rapporterna.
+- Sedan de sparade Transifex-snapshotsen har 1925 meddelanden ändrats (1377 i huvudkatalogen och 548 i instrumentkatalogen), motsvarande 1991 ändrade målformer (1443 respektive 548). XML-indrag i pluralformer normaliseras före jämförelsen. Källfälten matchar originalen i båda katalogerna. De 273 l10n-lint-varningarna är åtskilda från felräkningen och granskas i JSON-rapporterna.
 
 Se `review-report.json`, `musescore-terminology-audit.json`, `*-lint-latest*.json` och `*-svlang-latest.json` för resultat.
 
 ## Kvarvarande granskningsarbete
 
-`english-identical-current-review.json` listar strängar där måltexten fortfarande är identisk med engelska. Listan innehåller 1372 kandidater och har räknats om från de aktuella katalogerna genom exakt jämförelse mellan källa och minst en färdig svensk målform. Många är musiktermer, egennamn eller tonbeteckningar; listan är en granskningskö och inte en felräkning.
+`english-identical-current-review.json` listar strängar där måltexten fortfarande är identisk med engelska. Listan innehåller 1382 kandidater och har räknats om från de aktuella katalogerna genom exakt jämförelse mellan källa och minst en färdig svensk målform. Många är musiktermer, egennamn eller tonbeteckningar; listan är en granskningskö och inte en felräkning.
 
 En semantisk genomgång av instrumentbeskrivningarna rättade *simple-system* för den irländska flöjten till **enkelt klaffsystem**, så texten beskriver instrumentets mekanik i stället för att kalla flöjten enkel. De fem dizi-varianterna med **traversflöjt** har samordnats med den sjätte till **tvärflöjt**. G-dizi-texten anger redan den vanligaste varianten. Begreppet *simple system* avser flöjtsystemets hål och klaffar, enligt [Dayton C. Miller Flute Collection vid Library of Congress](https://findingaids.loc.gov/exist_collections/ead3pdf/music/2004/mu004001.pdf#page=14) och svensk benämning av dizi som tvärflöjt finns hos [FokusKina](https://fokuskina.se/artiklar-i-urval-traditioner-scenkonst-litteratur-konst/traditionella-kinesiska-musikinstrument). Instrumentkatalogen kompilerades med Qt: 3171 färdiga översättningar, 0 unfinished. l10n-lint gav 0 fel och 236 varningar; svlang gav 0 anglicismer och 0 skrivregelfel. Se `instrument-description-semantics-pass-3-qa.json`.
 
@@ -71,7 +63,7 @@ Inte uppladdat till MuseScore/Transifex. Denna katalog är en lokal granskningsk
 Den senaste föregående granskningen rättade nio GM-trumljudsetiketter: golvtom skrevs som sammansättning, Low-Mid/Hi-Mid Tom blev låg-/hög-mellantom, Short/Long Whistle översattes med substantivet vissling, Ride Bell blev Klocka på ridecymbal och Cowbell Low/High fick naturlig svensk ordföljd. ”Briljans” används för synthklangens brightness; ”atmosfär”, ”distorsion”, ”överstyrd” och ”science fiction” ersätter engelska kanalnamn. De uppdaterade måltexterna kontrollerades på nytt med l10n-lint, svlang och Hunspell svenska.
 
 
-I den fortsatta UI-granskningen blev Om-dialogens *Revision* **Källkodsrevision** och stilrubriken *Bends* **Tonböjningar**. *Voltas* behölls som **Voltas** enligt ordlistan och den angränsande stilkategorin; *Position*, *Version* och *Text* är redan naturliga svenska ord. Den fullständiga listan över exakt engelsk-svenska matchningar har räknats om direkt från båda katalogerna och innehåller nu 1372 poster. Den är en granskningskö, inte en felräkning.
+I den fortsatta UI-granskningen blev Om-dialogens *Revision* **Källkodsrevision** och stilrubriken *Bends* **Tonböjningar**. *Voltas* behölls som **Voltas** enligt ordlistan och den angränsande stilkategorin; *Position*, *Version* och *Text* är redan naturliga svenska ord. Den fullständiga listan över exakt engelsk-svenska matchningar har räknats om direkt från båda katalogerna och innehåller nu 1382 poster. Den är en granskningskö, inte en felräkning.
 
 En korsjämförelse mellan huvud- och instrumentkatalogen hittade den falska vännen *harmonics* → ”harmonik” i gitarrens uppspelningskanal och två speltekniksetiketter. Svensk gitarrterminologi använder **flageolett** för den här tekniken; alla tre förekomster har nu rättats till **flageolett/flageoletter**, och termen är tillagd i ordlistan. Båda katalogerna gav 0 l10n-lint-fel och 0 svlang-anglicismer; Hunspell svenska gav inga okända ord för de ändrade formerna.
 
@@ -397,7 +389,7 @@ En kontroll av sarrusofonfamiljens oktavbeskrivningar rättade fem felstavade fo
 En kontroll av instrumentfamiljen *Hichikiris* hittade en felstavning och engelsk pluralform i den svenska kategorietiketten. Den använder nu **Hichiriki**, den svenska föredragna termen i MIMO:s instrumenttesaurus. Se `hichiriki-family-label-review-qa.json`.
 
 
-`musescore-reviewed.tmx` innehåller 1 964 ändrade meddelanden (2 042 översättningsenheter) mot Transifex-snapshoten. Den bevarar katalog, Qt-kontext och kommentar. 78 meddelanden med pluralformer har separata TMX-poster för singular och plural; 12 oförändrade motparter ingår för att bevara kompletta pluralpar. Oförändrade meddelanden och `sv_SE` ingår inte. TMX-förslag ska alltid kontrolleras i den nya källkontexten. Se `musescore-reviewed-tmx-qa.json`.
+`musescore-reviewed.tmx` innehåller 1 909 ändrade meddelanden (1 987 översättningsenheter) mot Transifex-snapshoten. Den bevarar katalog, Qt-kontext och kommentar. 78 meddelanden med pluralformer har separata TMX-poster för singular och plural; 12 oförändrade motparter ingår för att bevara kompletta pluralpar. Oförändrade meddelanden och `sv_SE` ingår inte. TMX-förslag ska alltid kontrolleras i den nya källkontexten. Se `musescore-reviewed-tmx-qa.json`.
 
 
 En kontroll av relativa tonhöjdsbeskrivningar för chalumeaufamiljen rättade fem engelska registerhänvisningar till katalogens svenska namn: **altchalumeaun**, **tenorchalumeaun** och **sopranchalumeaun**. NE anger *chalumeau* som en-ord och belägger formen *chalumeaun*. Se `chalumeau-register-compounds-review-qa.json`.
@@ -540,35 +532,3 @@ En kontroll av import- och exportfiltrens experimentalmarkeringar tydliggjorde a
 
 
 En kontextkontroll av MIDI-enhetsinställningarna ändrade **MIDI input** till **MIDI-ingång**. Ordlistan skiljer nu mellan portarna **MIDI-ingång/MIDI-utgång** och dataåtgärderna **MIDI-inmatning/MIDI-utdata**. Se `midi-port-terminology-review-20261207.json`.
-
-
-Den engelskspråkiga trumetiketten *High Q* är ett standardnamn i General MIDI:s trumljudskarta för notnummer 27 och behålls därför. Den har tagits bort från granskningskön; se `high-q-general-midi-label-review-20261208.json`.
-
-I den svenska GM-trumljudskartan behölls även *Vibraslap*, *Cabasa*, *Maracas*, *Claves* och *Shaker*: svenska fack-, referens- och tillverkarkällor använder dessa etablerade instrumentnamn. De finns nu i ordlistan och har tagits bort från granskningskön. Se `swedish-percussion-standard-names-review-20261208.json`.
-
-De två identiska *Hammer-on/pull-off*-etiketterna i åtgärds- och inspektörsvyn behölls. Svenska gitarrkällor använder termerna och anger att etablerade svenska motsvarigheter saknas. Se `hammer-on-pull-off-swedish-usage-review-20261208.json`.
-
-De två *Dip*-etiketterna och de två *Scoop*-etiketterna för svajarmseffekter fick beskrivande svenska namn enligt källkommentarerna: **Sänkning och återgång med svajarm** respektive **Glidning uppåt med svajarm**. *Pre-bend* behölls eftersom svenska gitarrkällor saknar en etablerad svensk motsvarighet. Uppdaterade även ordlista, diff och TMX. Se `tremolo-bar-gestures-localization-review-20261208.json`.
-
-Vid språkkontrollen ersattes den sällsynta formen *uppglidning* med **glidning uppåt**, som används i den svenska MuseScore-handboken och godkänns av svlang och Hunspell-sv.
-
-Vid varningsgranskningen rättades två saknade betydelsedelar: “better” i hjälpen om typsnittets stil och “system” i inspektörens text om att hålla takter ihop. Katalogen lintades om: 0 fel och 32 varningar. Se `lint-warning-content-fixes-20261208.json`.
-
-I gitarrnoteringens symbolnamn behölls *Slap* och *Pop*, som svensk bas- och gitarrfacktext använder. De redan befintliga ordlisteposterna utökades med notationskontexten utan att skapa dubbletter. Se `slap-pop-guitar-notation-review-20261208.json`.
-
-
-Granskningen av handklockstekniken *Ring touch* bekräftade att det etablerade facknamnet ska behållas: ingen tillförlitlig svensk motsvarighet hittades. Strängen har tagits bort ur den aktuella exakt-engelska kön; katalogtext och befintlig ordlistepost behövde inte ändras. Se `ring-touch-handbell-term-review-20261208.json`.
-
-
-En genomgång av sex egenskapsnamn i notgraveringen rättade stavfelet **nummertp**, översatte *staves distance* som **notradsavstånd** och korrigerade svensk ordföljd och böjning i fem andra etiketter. Ordlistan, diffen och TMX-minnet uppdaterades. En tidigare granskad TMX-post för **Revision** lades också tillbaka. l10n-lint: 0 fel och 32 oförändrade varningar; svlang: 10/10. Se `property-name-inflection-review-20261208.json`.
-
-
-## Arkivuppdatering 2026-12-08
-
-Arkivkatalogerna uppdaterades mot de svenska `sv`-katalogerna. PO-granskningen `musescore-recent-review-2026-12-08.po` innehåller 41 poster: 35 ändrade mål i huvudkatalogen och sex instrumentförkortningar som stämts av mot termgranskningen. Termlistan innehåller nu 365 termer.
-
-Unicodeblocket `Dingbats` i specialteckenpaletten fick den svenska etiketten **Dingbat-tecken**, belagd i svensk CLDR 48. Den finns i ordlistan, PO-granskningen och TMX-minnet.
-
-De aktuella snapshotdiffarna innehåller 1 965 ändrade meddelanden och 2 031 ändrade målformer. TMX-filen har 2 043 unika enheter; 12 oförändrade pluralmotparter behölls för kompletta pluralpar. Exakt-matchningskön omfattar 1 371 kandidater (697 huvudkatalog, 674 instrumentkatalog); de är granskningskandidater, inte automatiskt fel.
-
-Kontroll: l10n-lint 0 fel (32 varningar i huvudkatalogen, 241 i instrumentkatalogen); Qt kompilerade 7 425 respektive 3 171 färdiga översättningar; PO-granskningsfilen passerar `msgfmt --check` och dess 41 poster matchar katalogerna. Svlang hittar tre egennamn/produktnamn i huvudkatalogen och inga anglicismer i instrumentkatalogen. Inga `sv_SE`- eller obsolete-strängar ändrades. Se `musescore-review-refresh-2026-12-08.json`.

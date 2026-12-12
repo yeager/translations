@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-07",
+  "scope": "Continuation audit of unchanged multiword entries and current l10n-lint warnings in MuseScore sv catalogs.",
+  "catalogs": [
+    "musescore_sv.ts",
+    "instruments_sv.ts"
+  ],
+  "findings": [
+    {
+      "catalog": "musescore_sv.ts",
+      "context": "engraving/sym",
+      "source": "Tempus perfectum cum prolatione perfecta (9/8)",
+      "decision": "Retain Latin notation name.",
+      "basis": "Unicode Musical Symbols names this notational symbol using the Latin designation “Tempus perfectum cum prolatione perfecta”; this is a formal symbol name, not untranslated UI prose.",
+      "reference": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1d100/"
+    },
+    {
+      "catalog": "musescore_sv.ts",
+      "context": "engraving/sym",
+      "source": "Tempus perfectum cum prolatione imperfecta (3/4)",
+      "decision": "Retain Latin notation name.",
+      "basis": "Unicode Musical Symbols names this notational symbol using the Latin designation “Tempus perfectum cum prolatione perfecta”; this is a formal symbol name, not untranslated UI prose.",
+      "reference": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1d100/"
+    },
+    {
+      "catalog": "musescore_sv.ts",
+      "context": "engraving/sym",
+      "source": "Tempus imperfectum cum prolatione perfecta (6/8)",
+      "decision": "Retain Latin notation name.",
+      "basis": "Unicode lists the corresponding imperfectum/prolatio forms among the established names for historical mensuration symbols; this is a formal symbol name, not untranslated UI prose.",
+      "reference": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1d100/"
+    },
+    {
+      "catalog": "musescore_sv.ts",
+      "context": "engraving/sym",
+      "source": "Tempus imperfectum cum prolatione imperfecta (2/4)",
+      "decision": "Retain Latin notation name.",
+      "basis": "Unicode lists the corresponding imperfectum/prolatio forms among the established names for historical mensuration symbols; this is a formal symbol name, not untranslated UI prose.",
+      "reference": "https://www.unicode.org/Public/UCD/latest/charts/nameslist/1d100/"
+    },
+    {
+      "catalog": "musescore_sv.ts",
+      "context": "engraving/sym",
+      "source": "Tremblement appuyé (Couperin)",
+      "decision": "Retain French ornament name.",
+      "basis": "SMuFL identifies the symbol as “Tremblement appuyé (Couperin)” and notes that baroque ornament naming/meaning is not consistently agreed; avoid inventing a Swedish equivalent that might misidentify the ornament.",
+      "reference": "https://www.w3.org/2019/03/smufl13/tables/other-baroque-ornaments.html"
+    },
+    {
+      "catalog": "musescore_sv.ts",
+      "context": "palette/unicodeRanges",
+      "source": "Nyiakeng Puachue Hmong",
+      "decision": "Retain official script name.",
+      "basis": "Unicode uses this as the proper name of the script.",
+      "reference": "https://www.unicode.org/versions/Unicode17.0.0/core-spec/chapter-16/"
+    }
+  ],
+  "lint_review": {
+    "main": {
+      "errors": 0,
+      "warnings": 32
+    },
+    "instruments": {
+      "errors": 0,
+      "warnings": 239
+    },
+    "classification": "The full warning set remains classified in lint-warning-audit.json. This pass rechecked the three duplicate-word warnings (metric-modulation equations) and main punctuation examples; sentence punctuation, expanded abbreviations, and notation formulas are valid in context.",
+    "full_warning_audit": "See lint-warning-audit.json for the prior entry-by-entry warning classification; this continuation regenerated the reports and confirmed unchanged counts (32 main, 239 instruments), then rechecked main-catalog duplicate/punctuation warnings against current source/context."
+  },
+  "unfinished_or_empty": {
+    "main": 0,
+    "instruments": 0
+  },
+  "translation_changes_this_audit": 0,
+  "locale_scope": "sv only; sv_SE untouched",
+  "placeholder_review": {
+    "entries": [
+      "%1 & %2",
+      "%1 %2 %3",
+      "%1 (%2) %3"
+    ],
+    "decision": "Retain format placeholders and punctuation; these are templates, not user-facing English phrases."
+  }
+}

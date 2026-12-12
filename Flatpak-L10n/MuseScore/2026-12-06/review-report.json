@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-07",
   "upstream_release": "MuseScore Studio 4.7.8 (catalog snapshot 2026-12-03)",
   "scope": "sv catalogs only; sv_SE catalogs not edited",
   "review_method": [
@@ -146,11 +146,7 @@
     "Cross-checked the Ugaritic script label against Unicode CLDR Swedish; changed the malformed adjective Ugaritisk to the locale-standard name Ugaritiska and reran l10n-lint, svlang, Hunspell, XML and TMX checks.",
     "Cross-checked the Old Permic script label against Unicode CLDR Swedish and the FOSS term bank/TM; corrected Fornpermisk to Fornpermiska. Reran l10n-lint, svlang, Hunspell spot checks, XML parsing and TMX uniqueness checks.",
     "Reviewed three short instrument descriptions against their English source construction and MIMO Swedish terminology; corrected participle agreement, refreshed Hunspell sv_SE with two verified terms, rebuilt snapshot diffs and regenerated unique TMX units.",
-    "Reviewed the Hunspell candidate ackolad against Swedish music-notation usage and added its attested forms to base and expanded Hunspell dictionaries; refreshed all three candidate inventories.",
-    "After localizing the guitar tremolo-bar Dip and Scoop actions, reran l10n-lint on the complete main TS catalog (0 errors, 32 warnings), svlang on both changed labels (10/10, no issues), and Hunspell sv_SE (no misspellings).",
-    "Regenerated both snapshot diffs from current sv catalogs; rebuilt the curated TMX from exact diffs with unique IDs, valid en→sv pairs, catalog/context properties, and complete plural forms.",
-    "Regenerated both snapshot diffs from current sv catalogs; rebuilt the curated TMX from exact diffs with unique IDs, valid en→sv pairs, catalog/context properties, and complete plural forms.",
-    "Cross-checked the Swedish Unicode block label Dingbats against CLDR 48, localized it as Dingbat-tecken, and regenerated exact-match inventory, snapshot diff, and TMX directly from the current sv catalogs."
+    "Reviewed the Hunspell candidate ackolad against Swedish music-notation usage and added its attested forms to base and expanded Hunspell dictionaries; refreshed all three candidate inventories."
   ],
   "catalogs": {
     "musescore_sv.ts": {
@@ -178,9 +174,9 @@
     }
   },
   "total_translation_changes_vs_snapshot": {
-    "main_catalog_forms": 1453,
+    "main_catalog_forms": 1443,
     "instrument_catalog_forms": 548,
-    "total_forms": 2001
+    "total_forms": 1991
   },
   "confirmed_fixes": [
     "Corrected metric modulation typo, number-range typography, quote style, and chord-symbol mnemonic.",
@@ -365,16 +361,15 @@
     "Corrected participle agreement in the Fiscorn, Kuhlohorn, and musical-saw descriptions; standardized the Swedish bass flugelhorn term as basflygelhorn.",
     "Added the attested Swedish notation term ackolad and its standard forms to Hunspell-sv; removed the valid term from spelling-error candidate reports.",
     "Added the regular Swedish instrument compounds sopranokarina, altokarina, tenorokarina and basokarina with standard noun inflections to Hunspell-sv; removed their now-accepted tokens from the instrument and combined candidate reports.",
-    "Added the Swedish ocarina family compounds altokarina, basokarina, sopranokarina and tenorokarina with standard noun inflections to Hunspell-sv; removed the accepted forms from current instrument and combined candidate reports.",
-    "Corrected six malformed or calqued engraving/propertyName labels: nummertp, notrader avstånd, stämmor avstånd, position avstånd, delvist spann, and förinställning strängar."
+    "Added the Swedish ocarina family compounds altokarina, basokarina, sopranokarina and tenorokarina with standard noun inflections to Hunspell-sv; removed the accepted forms from current instrument and combined candidate reports."
   ],
   "known_remaining_lint_warnings": "273 total (32 main catalog, 241 instrument catalog); all warning classes reviewed and documented in lint-warning-audit.json; 0 l10n-lint errors.",
   "english_identical_candidate_inventory": {
     "file": "english-identical-current-review.json",
-    "entries": 1356,
-    "interpretation": "Current review queue. Exact source/target matches can be standardized names, notation labels, instrument names, or untranslated UI; not an error count."
+    "entries": 1382,
+    "interpretation": "Freshly regenerated from current TS catalogs by exact equality between source text and at least one finished Swedish target form. Candidate inventory, not an error count; includes names, notation labels, instrument names, and technical categories."
   },
-  "terminology_audit": "musescore-terminology-audit.json; includes six corrected engraving/propertyName labels and updated glossary validation.",
+  "terminology_audit": "musescore-terminology-audit.json; includes updated Orff Schulwerk and slit drum checks, plus harmonics/flageolett consistency.",
   "files": [
     "diesis-adjective-agreement-review-qa.json",
     "copyright-year-range-review-qa.json",
@@ -480,28 +475,19 @@
     "instrument-description-participle-review-qa-20261207.json",
     "hunspell-candidate-refresh-followup-20261207.json",
     "ackolad-hunspell-review-qa-20261207.json",
-    "alt-brevis-label-review-qa-20261207.json",
-    "project-properties-revision-label-review-20261208.json",
-    "pardessus-de-viole-terminology-review-20261208.json",
-    "oboe-family-canonical-names-review-20261208.json",
-    "terminology-glossary-dedup-review-20261208.json",
-    "tremolo-bar-gestures-localization-review-20261208.json",
-    "lint-warning-content-fixes-20261208.json",
-    "slap-pop-guitar-notation-review-20261208.json",
-    "ring-touch-handbell-term-review-20261208.json",
-    "property-name-inflection-review-20261208.json"
+    "alt-brevis-label-review-qa-20261207.json"
   ],
   "translation_changes_this_review": {
-    "musescore_sv.ts": 1417,
+    "musescore_sv.ts": 1377,
     "instruments_sv.ts": 548,
-    "total": 1965
+    "total": 1925
   },
   "count_correction_note": "Counts compare translated target text by context/source/comment keys against the saved Transifex snapshot; XML formatting is ignored, and plural form texts are counted separately. Added/removed source keys are excluded. The summary and per-catalog counters are reconciled from the latest saved diff JSON files.",
   "current_batch": {
-    "main_catalog_message_targets_updated": 27,
+    "main_catalog_message_targets_updated": 21,
     "instrument_catalog_message_targets_updated": 7,
-    "target_texts_updated_since_previous_archive": 34,
-    "snapshot_target_texts_newly_changed": 31,
+    "target_texts_updated_since_previous_archive": 28,
+    "snapshot_target_texts_newly_changed": 25,
     "findings": [
       "Reviewed ackolad as a valid Swedish music-notation term; added it and its inflections to Hunspell-sv and removed the false positive from all current MuseScore Hunspell candidate lists.",
       "Added the attested Swedish compound gambafamilj to Hunspell-sv and removed the false positive from instrument and combined MuseScore candidate inventories.",
@@ -517,8 +503,7 @@
       "Standardized six violin-family and contrabass short names to Swedish music-catalog abbreviations; refreshed the TMX memory, glossary, normalized snapshot diff, and lint audit.",
       "Clarified nine experimental import/export file and folder filter labels as “med experimentellt stöd”; added the term to the glossary and both reviewed TMX memories.",
       "Changed the MIDI Devices input-port label from “MIDI-inmatning” to “MIDI-ingång”; clarified MIDI-ingång/utgång for device ports versus MIDI-inmatning/utdata for actions/data, using the Swedish FOSS termbank.",
-      "Cross-checked the MIDI port distinction against yeager/swedish-foss-terminology and reran hunspell-sv candidates with the repository dictionary.",
-      "Corrected six generic engraving/propertyName labels and added six new property-name TMX units; also restored one previously missing, already-reviewed Revision: TMX unit."
+      "Cross-checked the MIDI port distinction against yeager/swedish-foss-terminology and reran hunspell-sv candidates with the repository dictionary."
     ],
     "qa": {
       "evidence": "Swedish music usage and Bonniers Swedish dictionary entry confirm ackolad and plural ackolader.",
@@ -526,11 +511,9 @@
       "candidate_reports": "Instrument and combined candidate reports refreshed; arco removed.",
       "TMX": "Updated 11 tab-label memory units and seven bass-label targets across the MuseScore and Transifex reviewed TMX files.",
       "Hunspell": "Both dictionaries accept the syntonic adjective forms and seven numeric note labels; bare delsnot remains rejected.",
-      "l10n_lint": "0 errors; main catalog 32 warnings, unchanged after the six label corrections.",
-      "svlang": "Naturalness 10/10; no anglicisms in the six changed labels.",
-      "hunspell": "Only notradsavstånd is flagged; it is the documented, source-consistent Swedish compound for staff distance. The Hunspell dictionary was not changed."
+      "l10n_lint": "0 errors; main catalog 32 warnings, instrument catalog 241 warnings (273 total)."
     },
-    "translation_memory_target_texts_updated": 8,
+    "translation_memory_target_texts_updated": 2,
     "hunspell_terms_added": 4,
     "explicit_inflected_forms_added": 1,
     "source_attested_numeric_forms_added": 7,
@@ -546,9 +529,9 @@
     }
   },
   "translation_form_changes_vs_snapshot": {
-    "main_catalog_forms": 1483,
+    "main_catalog_forms": 1443,
     "instrument_catalog_forms": 548,
-    "total_forms": 2031
+    "total_forms": 1991
   },
   "recent_review_files": [
     "hunspell-sv-review-qa-20261207.json",
@@ -625,26 +608,22 @@
     "string-abbreviation-and-bass-label-review-qa-20261207.json",
     "report-count-reconciliation-review-qa-20261207.json",
     "decelerera-hunspell-verification-qa-20261207.json",
-    "ocarina-family-hunspell-review-qa-20261207.json",
-    "tremolo-bar-gestures-localization-review-20261208.json",
-    "lint-warning-content-fixes-20261208.json",
-    "slap-pop-guitar-notation-review-20261208.json",
-    "ring-touch-handbell-term-review-20261208.json",
-    "property-name-inflection-review-20261208.json"
+    "ocarina-family-hunspell-review-qa-20261207.json"
   ],
   "translation_message_changes_vs_snapshot": {
-    "main_catalog_messages": 1417,
+    "main_catalog_messages": 1377,
     "instrument_catalog_messages": 548,
-    "total_messages": 1965
+    "total_messages": 1925
   },
   "source_field_mismatches_vs_snapshot": {
     "main_catalog": 0,
     "instrument_catalog": 0
   },
   "terminology_csv_validation": {
-    "file": "musescore-terminology.csv",
-    "entries": 365,
-    "columns": 4,
+    "terms": 340,
+    "columns": [
+      4
+    ],
     "all_rows_four_columns": true
   },
   "latest_continuation_audits": [
@@ -688,59 +667,23 @@
     "dizi-hunspell-review-qa-20261207.json",
     "arco-hunspell-review-qa-20261207.json",
     "duduk-apricot-wording-consistency-review-qa-20261207.json",
-    "ocarina-family-hunspell-review-qa-20261207.json",
-    "project-properties-revision-label-review-20261208.json",
-    "pardessus-de-viole-terminology-review-20261208.json",
-    "oboe-family-canonical-names-review-20261208.json",
-    "terminology-glossary-dedup-review-20261208.json",
-    "high-q-general-midi-label-review-20261208.json",
-    "swedish-percussion-standard-names-review-20261208.json",
-    "hammer-on-pull-off-swedish-usage-review-20261208.json",
-    "tremolo-bar-gestures-localization-review-20261208.json",
-    "lint-warning-content-fixes-20261208.json",
-    "slap-pop-guitar-notation-review-20261208.json",
-    "property-name-inflection-review-20261208.json"
+    "ocarina-family-hunspell-review-qa-20261207.json"
   ],
   "latest_lint_status": {
     "main_catalog": {
       "errors": 0,
       "warnings": 32,
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-07"
     },
     "instrument_catalog": {
       "errors": 0,
       "warnings": 241,
-      "reviewed": "2026-12-08"
+      "reviewed": "2026-12-07"
     },
-    "reviewed": "2026-12-08; both catalogs linted after the Dingbats localization."
+    "reviewed": "2026-12-07; warnings classified against source and context, including Swedish instrument abbreviations"
   },
-  "main_catalog_message_targets": 1388,
-  "total_message_targets": 1936,
-  "main_catalog_translation_forms": 1453,
-  "total_translation_forms": 2001,
-  "latest_review_notes": [
-    "Checked engraving/drumset “High Q” against the General MIDI percussion map; it is the standardized name for note 27, so it remains unchanged and is excluded from the exact-match review queue.",
-    "Checked five drumset labels against Swedish sources: Vibraslap, Cabasa, Maracas, Claves, and Shaker are established instrument names; retained and removed from the exact-match review queue.",
-    "Checked the two Hammer-on/pull-off UI labels against Swedish guitar references; both are established specialist terms without settled Swedish equivalents, so retained them and removed them from the review queue.",
-    "Localized MuseScore’s guitar tremolo-bar Dip and Scoop actions from their source comments as Sänkning och återgång med svajarm and Glidning uppåt med svajarm; kept Pre-bend as the established Swedish guitar term. Updated reviewed TMX and snapshot diff.",
-    "Replaced the rare word Uppglidning with Glidning uppåt after svlang/Hunspell review; the Swedish MuseScore handbook uses glidning and both tools accept the revised phrase.",
-    "Corrected two actionable meanings found during warning review: restored “better” in the font-style help and the omitted destination “system” in the keep-measures inspector message. Reran l10n-lint (0 errors, 32 warnings); svlang score 10/10 and Hunspell accepted the Swedish wording (MuseScore is a product-name dictionary exception).",
-    "Reviewed guitar notation labels Slap and Pop against Swedish bass/guitar usage; retained both established terms, extended their existing glossary entries without adding duplicates, and cleared the two exact-match candidates.",
-    "Reviewed the handbell notation label Ring touch against the cited handbell technique reference. Retained the standard technique name because no verified Swedish equivalent was found; confirmed it is absent from the current exact-match review queue. Catalog text unchanged; no duplicate glossary row added.",
-    "Reviewed six generic engraving/propertyName labels against the source context and current Swedish terminology. Corrected the typo nummertp and fixed Swedish compounds, agreement, and word order; updated the glossary, snapshot diff, and curated TMX. Repaired the previously missing Revision: TMX unit.",
-    "Localized the Unicode block label Dingbats as Dingbat-tecken in the special-characters palette, following Swedish CLDR 48 terminology; recorded it in the glossary, PO review, exact-match queue, and regenerated TMX. No sv_SE or obsolete entry changed."
-  ],
-  "reviewed_tmx": {
-    "file": "musescore-reviewed.tmx",
-    "messages": 1965,
-    "units": 2043,
-    "unique_tuid": 2043,
-    "retained_unchanged_plural_forms": 12
-  },
-  "current_english_identical_candidates": {
-    "musescore_sv.ts": 697,
-    "instruments_sv.ts": 674,
-    "total": 1371,
-    "note": "Review queue only; identical source/target forms are not automatically errors."
-  }
+  "main_catalog_message_targets": 1377,
+  "total_message_targets": 1925,
+  "main_catalog_translation_forms": 1443,
+  "total_translation_forms": 1991
 }
