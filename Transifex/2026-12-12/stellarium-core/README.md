@@ -7,7 +7,7 @@ Eligibility: Stellarium v26.3 was released on 2026-09-28, inside the requested 2
 - Reviewed all 118 currently unreviewed non-constellation-name rows in the Core resource. Corrected 42 Swedish translations, marked all rows reviewed, and independently read back all 118 text values and review flags through the Transifex API.
 - Reviewed Planetary Features batches 021–084 (3,200 rows in total). Corrected 647 targets, marked every row reviewed, and independently read back all 3,200 text values and review flags.
 - Core now reports 7,878/7,966 reviewed. The remaining 88 rows are constellation names, deferred under the existing Stellarium constellation-name instruction.
-- Planetary Features now reports 4,905/23,227 reviewed, with 18,322 remaining.
+- Planetary Features now reports 4,955/23,227 reviewed, with 18,272 remaining.
 - Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021–057 and 079–080 have their own TMX audit files.
 - Corrected the live API snapshot fetcher to follow Transifex cursor URLs without duplicating query parameters, and verified the complete 23,227-row resource after upload.
 
