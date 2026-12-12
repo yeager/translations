@@ -1,49 +1,44 @@
-# Transifex Swedish review plan
+# Transifex: plan för svensk radgranskning
 
-Updated: 2026-12-12  
-Goal: review every in-scope Swedish Transifex row without repeating work already evidenced in prior reviews.
+Uppdaterad: 2026-12-12  
+Mål: radgranska samtliga svenska strängar i alla Transifex-projekt där Daniel deltar, utan dubbelarbete.
 
-## Fixed scope rules
+## Avgränsning
 
-A project is eligible only when both conditions are verified:
+Ta med ett projekt endast när båda punkterna är verifierade:
 
-1. Daniel has an actual translator/reviewer role or documented contribution to the Transifex project. API visibility by itself is not proof of participation.
-2. The project has an official release dated within the previous 24 months (2024-12-12 through 2026-12-12). Record the release date and authoritative source in the inventory.
+1. Transifex visar en svensk teamroll för `u:yeager` (translator/reviewer) eller det finns dokumenterad egen medverkan.
+2. Projektet har en officiell release mellan 2024-12-12 och 2026-12-12. Spara releasedatum och primärkälla i projektregistret.
 
-Respect explicit holds: Python documentation, Shattered Pixel Dungeon, MuseScore handbook, QGIS Documentation, Cataclysm-DDA, Dwarf Fortress, XCF, Stellarium constellations (later), and Stellarium Sky Cultures, Sky-culture descriptions, and Planetary Features. Skip MATE. GNOME projects hosted on Transifex are allowed; projects hosted on gnome.org are out of scope. Do not open upstream issues, pull requests, or reports unless explicitly requested. For translation changes, use the platform API first and the browser only when the API cannot do the required operation.
+Transifex-synlighet räcker inte som belägg för medverkan. Skippa MATE. GNOME-projekt på Transifex ingår; projekt på gnome.org gör det inte. Respektera uttryckliga väntelägen: Python-dokumentation, Shattered Pixel Dungeon, MuseScore handbook, QGIS Documentation, Cataclysm-DDA, Dwarf Fortress och XCF. I Stellarium skjuts stjärnbilder upp; Sky Cultures, Sky-culture descriptions och Planetary Features är pausade. Använd API först och browser endast om API saknar en nödvändig funktion. Öppna inga issues, PR:er eller rapporter utan uttrycklig begäran.
 
-## One authoritative queue
+## En kö, ett aktivt projekt
 
-Maintain a single project/resource ledger in this directory. Before starting a project:
+`transifex-sv-project-ledger.json` är enda arbetskön. För varje projekt ska registret skilja på verifierad behörighet, releasebevis, resursinventering, tidigare täckning, återstående rader och pausorsak. Håll statusvärdena tydliga: `queue`, `active`, `complete`, `held`, `ineligible` eller `blocked`.
 
-- Refresh the live Transifex project, resource, and Swedish language-stat data.
-- Verify participation and the release cutoff.
-- Compare resource and source IDs with `yeager/translations`, existing review manifests, local prior work, and TMX records. Match by stable IDs and source hashes, not display names alone.
-- Reuse prior row-level evidence when the source ID/hash and reviewed Swedish target still match. A platform `reviewed` flag or a prior export alone is not proof that we manually reviewed a row.
-- Put projects with no eligible remaining rows in the completed column; put held, inactive, inaccessible, or role-blocked projects in the corresponding separate column. Do not send them back into the work queue.
+Arbetsordning:
 
-Select one project from the top of the verified queue and keep working through all its eligible resources before switching projects. Within a resource, use Transifex appearance order and cover every eligible row. Reorder only for a newly added urgent delta or a user-specified priority, and record why.
+1. Börja med projektet högst i den verifierade kön. Håll dig till det tills alla resurser är klara eller varje hinder är dokumenterat.
+2. Inom projektet, arbeta resurs för resurs i Transifex ordning. Avstäm stabila resurs-/källsträngs-ID:n och källhashar mot tidigare granskningar, `yeager/translations`, lokal historik och `yeager/swedish-tm`.
+3. Räkna tidigare arbete som klart endast när ID/källhash och den granskade svenska måltexten fortfarande matchar. Plattformens reviewed-flagga eller en äldre export räcker inte som bevis för manuell språkgranskning.
+4. Gå vidare först när varje aktuell rad är bokförd som tidigare verifierad oförändrad, nygranskad (behåll/ändra), eller konkret blockerad. Lägg nytillkomna rader i samma aktiva projekt; hoppa inte till ett annat projekt för att det är mindre.
 
-## Row review and publishing loop
+## Radgranskningsloop
 
-For each resource, create a current API snapshot and reconcile it against the last reviewed snapshot. For every new or changed row:
+För varje rad kontrolleras källtext, sammanhang, kommentarer, grannar, böjning, versalisering, typografi, platshållare, markup och pluralformer. Använd `swedish-tm` och `swedish-foss-terminology` som evidens, `svlang` och `hunspell-sv` för språkformen och `l10n-lint` för struktur/format. Verktygsförslag får inte ersätta kontextuell bedömning; logga och lös relevanta träffar.
 
-1. Inspect source, context, translator note, markup, placeholders, plural forms, and neighboring strings.
-2. Search `swedish-tm` and `swedish-foss-terminology`; treat matches as evidence, not automatic answers. Apply `svlang` and `hunspell-sv` to Swedish wording, and `l10n-lint` to catalog structure, markup, placeholders, and formatting. Resolve or explain every finding; never add a name, identifier, or product token to the dictionary merely to silence a finding.
-3. Record a keep/change decision for every row in the review manifest. Do not skip lines because they look repeated; deduplicate only when stable IDs/source/context prove they are the same unit.
-4. Submit each finished batch through the Transifex API immediately. Read every changed row back. Set `reviewed=true` only when the action is permitted and the row was actually reviewed; record permission failures separately.
-5. Update the relevant TMX in `yeager/swedish-tm` and store the review artifacts (snapshot/delta, decisions, API readback, PO/TMX, and QA summary) in `yeager/translations` during the same batch. Reconcile or replace bad prior TM targets when the new review establishes a better translation.
+Spara ett beslut per rad, även när befintlig text behålls. Skicka färdig granskad batch direkt via Transifex API, läs tillbaka och verifiera varje ändring. Markera som reviewed endast rader som faktiskt granskats och när API-behörigheten tillåter det. Uppdatera samtidigt TMX i roten på `yeager/swedish-tm`, inklusive ersättning av felaktiga äldre måltexter, och spara snapshot, beslut, readback och QA-underlag i `yeager/translations/Transifex/`.
 
-A resource is complete only when every in-scope live row is accounted for as a verified unchanged prior review, a newly reviewed keep/change, or a clearly documented platform/access blocker. Re-fetch the live resource and stats after publishing; confirm there are no unaccounted new IDs, blank targets, or failed readbacks. Then mark that resource and project complete in the ledger and move to the next queued project. Keep the goal open until every eligible project has this evidence.
+Efter varje resurs: hämta om live-data, kontrollera nya ID:n, tomma måltexter och misslyckad readback; uppdatera ledgern och säkerhetskopian direkt. Avsluta inte projektet förrän samtliga aktuella rader är avstämda.
 
-## Current verified starting point
+## Startläge och nästa arbete
 
-- The API inventory found 292 visible projects across 76 organizations; Swedish stats were available for 238. These are discovery counts, **not** counts of Daniel's eligible projects. Participation, releases, prior work, and holds still need reconciliation before the queue is treated as authoritative.
-- **0 A.D.**: six newly empty privacy-policy rows were translated, reviewed, and read back. Live stats then showed 7,486/7,486 translated and reviewed across 18 resources. This six-row delta is archived in `Transifex/2026-12-12/0ad/` and its TMX is in the root of `yeager/swedish-tm`. This does not claim that the 7,480 pre-existing rows were manually re-reviewed in this delta.
-- **Stellarium**: live stats showed 48,395 rows. The only nine blanks are in held resources (six Sky Cultures rows and three Sky-culture descriptions rows). The permitted resources totaled 11,790 rows and had zero blanks or unreviewed rows in the live API stats. Do not revisit the held rows; retain the correction from `insticksprogram` to the preferred `insticksmodul` in the current review record and TM.
-- **Nextcloud**: substantial Oct–Nov local review artifacts exist. Do not start a new Nextcloud batch until they have been matched against the current live source IDs and the `yeager/translations` backup to identify only the true live delta.
-- Recent live-delta work also exists for Azahar and PCSX-Redux. Reconcile their current IDs against those artifacts before putting either back in the queue.
+- API-inventeringen hittade 76 organisationer, 89 svenska teammedlemskap och 217 projekt med matchande svensk teamroll. Dessa är kandidater, inte färdigverifierad kö: releasefönster, tidigare radbevis och väntelägen ska verifieras var för sig.
+- 0 A.D.: sex nya tomma rader granskades, översattes och verifierades via readback. Det betyder inte att alla äldre 7 480 rader granskats på nytt.
+- Stellarium: 9 tomma rader ligger i pausade resurser. Tillåtna resurser har enligt senaste live-data inga tomma eller ej reviewed rader; fortsätt inte med pausade resurser.
+- Azahar och PCSX-Redux: nyligen hanterade delta finns; kontrollera nya ID:n innan nytt arbete.
+- Nextcloud är aktivt eftersom det finns betydande tidigare arbete och en stor ny live-delta. Senaste verifierade API-snapshot för `settings-1` (2026-12-12) innehåller 1 134 rader: 32 tomma mål och 1 134 rader utan reviewed-flagga. Börja med att matcha snapshoten mot de tidigare Nextcloud-manifesten och GitHub-backupen; granska bara det som saknar giltigt radbevis. Fortsätt därefter resurs för resurs i samma Nextcloud-projekt tills alla rader är täckta.
 
-## Immediate next action
+## Avslutskriterium
 
-Build and save the authoritative ledger from current API data, checking participation, release date, held scope, prior review coverage, and current remaining rows in that order. Choose the next project only from its eligible, de-duplicated work queue; then complete that project before switching again.
+Målet är öppet tills hela verifierade projektkön är klar. Summera endast antal rader med radbevis, ändrade/skickade/readback-verifierade rader, kvarvarande rader och blockerade/pausade resurser. Stats om översättningsgrad är inte samma sak som radgranskning.
