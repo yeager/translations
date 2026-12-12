@@ -1,5 +1,29 @@
-Den aktuella API-inventeringen omfattar 261 resurser i `o:nextcloud:p:nextcloud`, svenska `l:sv`. Den visar 82 oöversatta strängar och 48 732 översatta strängar. Full resource-language-statistik finns i `core-project-live-stats-2026-12-12.json`.
+# Nextcloud – svensk översättningsstatus (2026-12-12)
 
-Alla 429 tomma strängar i `Gestion` har granskats, översatts, skickats via API och verifierats. Därutöver är den tomma raden i SharePoint, fem enradiga resurser, fyra rader i `twofactor_nextcloud_notification`/`integration_zulip`, fyra i `integration_mattermost`/`integration_openai`, tre vardera i `files_photospheres`, `sociallogin` och `twofactor_webauthn`, fyra i `collectives`, fyra i `user_ldap`, fem i `bbb` och fem i `workspace`, sex vardera i `twofactor_totp`, `android-deck` och `client`, samt sju i `workflowengine`, sex i `recognize`, fjorton i `dav`, tio i `lib` fjorton i `cookbook` och tolv i `end_to_end_encryption` åtta i `richdocuments` fyrtiotre i `news` femtio i `spreed` femtiosex i `appstore` fjorton i `twofactor_gateway` och trettiofem i `ios` samt 295 i `tables` och 151 i `assistant` och 93 i `pantry` samt 87 i `souvenirs` och åtta i `app_api` och åtta i `contacts` och tio i `agora` och elva i `calendar` och fjorton i `integration_zammad` och 21 i `photos` och 60 i `mail` och 77 i `libresign` kompletterade och verifierade. Totalt finns 1 678 radgranskade rader dokumenterade, inklusive 86 tidigare rader i `core`, `android-talk`, `settings-1`, `files`, `memories`, `preferred_providers`, `twofactor_backupcodes`, `passman` och `integration_gitlab`.
+## API-inventering
 
-Nextcloud-projektet som helhet är ännu inte färdiggranskat. Översättningarna skickades utan att sätta reviewer-status: kontot har rollen `translator` i projektet. Plattformens granskningsstatus lämnades orörd.
+Svenska finns i samtliga 261 resurser: 48 814 av 48 814 strängar är översatta och inga tomma strängar återstår. Den fullständiga, aktuella statistiken finns i `core-project-live-stats-2026-12-12.json`.
+
+## Arbete dokumenterat i denna backup
+
+Tidigare batchar innehåller 1 382 dokumenterade rader. Därefter kompletterades 378 tomma strängar i följande resurser:
+
+| Resurs | Strängar |
+| --- | ---: |
+| `souvenirs` | 87 |
+| `app_api` | 8 |
+| `contacts` | 8 |
+| `agora` | 10 |
+| `calendar` | 11 |
+| `integration_zammad` | 14 |
+| `photos` | 21 |
+| `mail` | 60 |
+| `libresign` | 77 |
+| `attendance` | 82 |
+| **Nya rader totalt** | **378** |
+
+Totalt finns nu 1 760 radgranskade rader dokumenterade i backupen.
+
+## Granskningsstatus
+
+Raderna i de dokumenterade batcharna har granskats och verifierats via Transifex API. Redan översatta strängar utanför dessa batchar har inte omgranskats. Kontot har rollen `translator`; reviewer- och proofreader-status lämnades därför orörda.
