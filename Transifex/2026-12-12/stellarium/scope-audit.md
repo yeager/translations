@@ -1,6 +1,6 @@
 # Stellarium Swedish localization: scope audit
 
-Fresh full Transifex API row readback checked on 2026-12-12. The project inventory has 13 resources and 48,390 translated rows: 22,199 are marked reviewed and 26,191 are unreviewed.
+Fresh full Transifex API row readback checked on 2026-12-12. The project inventory has 13 resources and 48,390 translated rows: 22,249 are marked reviewed and 26,141 are unreviewed.
 
 ## In-scope status
 
@@ -16,12 +16,12 @@ Since the previous full-row archive, 118 core rows changed from `reviewed=false`
 
 | Resource or entries | Reviewed | Total | Unreviewed |
 | --- | ---: | ---: | ---: |
-| Planetary Features | 1,955 | 23,227 | 21,272 |
+| Planetary Features | 2,005 | 23,227 | 21,222 |
 | Sky Cultures | 8,589 | 11,938 | 3,349 |
 | Sky-culture descriptions | 41 | 1,435 | 1,394 |
 | IAU constellation names in core | — | — | 88 |
 | Constellation genitives in sky catalog | — | — | 88 |
 
-Those exclusions account for all 26,191 unreviewed rows in the fresh API snapshot. Planetary Features' reviewed count changed during this status check; no entries from that resource were inspected or edited. No excluded translations were edited or newly marked reviewed in this pass.
+Those exclusions account for all 26,141 unreviewed rows in the fresh API snapshot. Planetary Features' reviewed count changed during this status check; no entries from that resource were inspected or edited. No excluded translations were edited or newly marked reviewed in this pass.
 
 Per-resource API statistics are archived in `stats-live-current.json`. No upstream issues, pull requests or reports were opened.
