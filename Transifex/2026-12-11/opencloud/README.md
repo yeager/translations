@@ -395,3 +395,13 @@ Verified translations and all correction pairs were also saved to the root of `y
 - `msgfmt --check` passes for the batch and full-catalog PO; l10n-lint reports 0 errors and 0 warnings, with one informational note for spelling out the literal backslash in a filename explanation. Placeholders match. svlang found no anglicisms, writing-rule issues, or naturalness flags. Hunspell flags EXIF/Face ID terms, valid compounds, template variables, and identifiers.
 - Transifex reviewer-flag request returned HTTP 500; translations were saved and verified.
 - Manually covered unique records in the current snapshot: 2,481/5,201; 2,720 remain.
+
+
+## Existing translations audit, batch 042
+
+- Manually reviewed 40 new unique iOS rows after deduplicating against the full OpenCloud TM and prior audit archive.
+- Corrected “Free on %@” to “Gratis på %@” to express cost rather than availability. All 40 rows were read back exactly through the Transifex API.
+- Updated `opencloud-all-5201.sv.po`, `live-rows.json.gz`, and the root TMX files in `yeager/swedish-tm`.
+- `msgfmt --check` passes for the batch and full-catalog PO; l10n-lint reports 0 errors and 0 warnings. Placeholders match. svlang found no anglicisms, writing-rule issues, or naturalness flags. Hunspell flags “Bildmetadata”, template variables and a printf token.
+- Transifex reviewer-flag request returned HTTP 500; translations were saved and verified.
+- Manually covered unique records in the current snapshot: 2,521/5,201; 2,680 remain.
