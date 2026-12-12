@@ -5,9 +5,9 @@ Eligibility: Stellarium v26.3 was released on 2026-09-28, inside the requested 2
 ## Completed in this checkpoint
 
 - Reviewed all 118 currently unreviewed non-constellation-name rows in the Core resource. Corrected 42 Swedish translations, marked all rows reviewed, and independently read back all 118 text values and review flags through the Transifex API.
-- Reviewed Planetary Features batches 021–085 (3,250 rows in total). Corrected 650 targets, marked every row reviewed, and independently read back all 3,250 text values and review flags.
+- Reviewed Planetary Features batches 021–086 (3,300 rows in total). Corrected 657 targets, marked every row reviewed, and independently read back all 3,300 text values and review flags.
 - Core now reports 7,878/7,966 reviewed. The remaining 88 rows are constellation names, deferred under the existing Stellarium constellation-name instruction.
-- Planetary Features now reports 5,005/23,227 reviewed, with 18,222 remaining.
+- Planetary Features now reports 5,055/23,227 reviewed, with 18,172 remaining.
 - Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021–057 and 079–080 have their own TMX audit files.
 - Corrected the live API snapshot fetcher to follow Transifex cursor URLs without duplicating query parameters, and verified the complete 23,227-row resource after upload.
 
@@ -85,3 +85,5 @@ Batch 083 reviewed 50 further Planetary Features rows and corrected two translat
 Batch 084 reviewed 50 further Planetary Features rows and corrected four translations: English administrative terms in two Chinese location descriptions, an untranslated “Village”, and the preposition for the Canary Islands. Exact targets and reviewed flags for all 50 rows were read back from Transifex. Row-level details are in `planetary-features-batch-084-reviewed.json`.
 
 Batch 085 reviewed 50 further Planetary Features rows and corrected three targets: a translated town name (“Piscinas”), the wording of a Jiangsu location, and the official spelling of Güímar. All 50 final targets and review flags were read back from Transifex. Row-level details are in `planetary-features-batch-085-reviewed.json`. The source key `Güimar` is also documented as a source spelling error in the language review report.
+
+Batch 086 reviewed 50 further Planetary Features rows and corrected seven targets: the crater name “Airy”, the regional name “Amazonis”, a geological-feature term, the Deucalion and Aruncii descriptions, and wording for Nepenthes and the Aonides/Muses. All 50 final targets and review flags were read back from Transifex. Row-level details are in `planetary-features-batch-086-reviewed.json`.
