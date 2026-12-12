@@ -25,3 +25,8 @@ Full Swedish PO export and Transifex API row snapshot for Stellarium core.
 A fresh full API readback now reports 48,390 translated rows: 22,299 reviewed and 26,091 unreviewed. The core resource is 7,878/7,966 reviewed; the 88 remaining entries are all IAU constellation names. The common sky-object catalog is 2,060/2,148 reviewed; its 88 remaining entries are all constellation genitives. Eight smaller non-excluded resources are fully reviewed. See [`scope-audit.md`](scope-audit.md) for the current scope breakdown and [`core-api-tmx-reconciliation.json`](core-api-tmx-reconciliation.json) for the exact API/TMX crosswalk.
 
 The full-row archive predates this refresh. Since it was captured, 118 core review flags changed to reviewed; all 118 current source/target pairs are already present exactly in the project TMX. This reconciliation made no translation or review-flag changes.
+
+
+## Scope refresh — 2026-12-12
+
+A fresh full API readback reports 48,390 translated rows: 22,399 reviewed and 25,991 unreviewed. The 100-row increase in reviewed status since the previous snapshot occurred entirely in excluded Planetary Features. No in-scope unreviewed rows remain: outstanding items are Sky Cultures, Planetary Features and constellation names/genitives, all left untouched. See `scope-audit.md` and `live-status-summary.json`.
