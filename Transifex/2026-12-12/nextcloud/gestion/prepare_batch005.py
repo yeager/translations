@@ -1,0 +1,97 @@
+import json, polib
+from pathlib import Path
+base=Path(__file__).parent
+rows=json.load(open('/home/yeager/Dokument/ChatGPT/l10n/.transifex-nextcloud-gestion-live-20261212.json'))[320:400]
+targets=[
+'Personer som omfattas av mikroföretagarregimen måste deklarera sin omsättning varje kvartal. Deklarationen kan skickas per post eller lämnas online via den officiella portalen för mikroföretagare.',
+'Urssafs portal för mikroföretagare',
+'Deklarera omsättningen och betala socialavgifterna',
+'Det är obligatoriskt att deklarera online när omsättningen överstiger hälften av det lagstadgade taket (72 600 € exklusive moms för tjänster och 176 200 € exklusive moms för kommersiell verksamhet). Mikroföretagare måste också betala socialavgifter. Vägledningen beskriver kvartalsbetalning i samband med omsättningsdeklarationen eller årsbetalning för den som har valt systemet med schablonmässig slutlig inkomstskatt. ACRE-systemet kan befria mikroföretagare från socialavgifter.',
+'Mikroföretagarregimen gäller så länge den årliga omsättningen före skatt, beräknad på faktiskt mottagna belopp från den 1 januari till den 31 december, håller sig inom följande gränser.',
+'För handel och logiverksamhet, bland annat hotell, rum för uthyrning, klassificerade möblerade semesterboenden på landsbygden och möblerade turistboenden, är gränsen 176 200 €.',
+'För tjänsteleverantörer och självständiga yrkesutövare är gränsen 72 600 €.',
+'För verksamhet som startas under året justeras gränserna i förhållande till verksamhetsperiodens längd, utom för säsongsverksamhet. Överskrids gränserna kan mikroföretagarregimen inte längre användas.',
+'3.2. Deklarera enskilda näringsidkares inkomster på den kompletterande inkomstskatteblanketten',
+'När de lämnar sin årliga inkomstdeklaration måste enskilda näringsidkare fylla i den kompletterande blanketten 2042 C Pro för att deklarera inkomster från näringsverksamheten.',
+'3.3. Momsdeklarationer för vissa försäljningar och tjänster inom och utanför EU',
+'En enskild näringsidkare eller självständig yrkesutövare har ett momsregistreringsnummer för transaktioner inom EU.',
+'Mikroföretagare som omfattas av momsundantaget behöver i regel inte lämna momsdeklarationer. De måste dock begära ett momsregistreringsnummer för transaktioner inom EU från sitt företags skattekontor om de säljer eller köper följande.',
+'Varor inom EU från en beskattningsbar person etablerad i en annan EU-medlemsstat, till ett värde över 10 000 € per år.',
+'Tjänster inom EU till valfritt belopp.',
+'I den här situationen måste fakturor för varor eller tjänster som levereras till ett företag i en EU-medlemsstat innehålla formuleringen ”Exonération de TVA, article ter 262 du CGI”.',
+'En mikroföretagare blir momspliktig i tre situationer.',
+'De kan avstå från momsundantaget och ändå behålla sin status som mikroföretagare, samt välja moms från verksamhetens start för att behålla rätten att dra av ingående moms. Valet kan göras när som helst och gäller från den första dagen i den månaden. Det gäller i två år och förnyas automatiskt med ytterligare två år.',
+'De kan avstå både från den förenklade mikroföretagarregimen och från momsundantaget och välja den förenklade eller normala vinstberäkningsregimen. Då kan de ta ut moms och dra av moms som leverantörerna har fakturerat. Skicka ett brev med uppgift om valet till skattekontoret som ansvarar för verksamheten.',
+'De kan förlora sin status som mikroföretagare om de överskrider omsättningsgränserna.',
+'3.3.1. Deklarera försäljning och tjänster inom EU',
+'Vid försäljning och tjänster inom EU måste både leverantörens och kundens momsregistreringsnummer för transaktioner inom EU stå på fakturan vid omvänd betalningsskyldighet.',
+'Om moms tas ut ska momssatsen, momsbeloppet, belopp som inte omfattas av moms, till exempel utlägg, och totalbeloppet inklusive moms (nettobeloppet att betala) anges. Se franska skattelagen, bilaga II, artikel 242 nonies A, 11°.',
+'För en kund utanför EU ska du använda ”TVA non applicable – articles 259 et s. du CGI”.',
+'Lämna en europeisk tjänstedeklaration (DES) på den franska tullmyndighetens webbplats (https://www.douane.gouv.fr/professionnels) senast den tionde dagen i månaden efter fakturadatumet. Utebliven deklaration kan leda till betydande påföljder.',
+'Besök den här webbplatsen',
+'3.3.2. Deklarera vissa tjänster som tillhandahålls utanför EU',
+'Vid försäljning och tjänster till kunder utanför EU ska fakturan inte visa någon moms. Företaget, även ett mikroföretag, kan ändå behöva deklarera moms på tjänster som tillhandahålls utanför EU på den franska tullmyndighetens webbplats (https://www.douane.gouv.fr/professionnels). Det beror på om kunden är ett företag eller en privatperson samt på tjänstens plats och typ.',
+'Om fransk moms ska tas ut beror på verksamheten, platsen där tjänsten tillhandahålls och typen av tjänst från företaget som är etablerat i Frankrike.',
+'Kulturella, konstnärliga, idrottsliga, vetenskapliga, utbildningsrelaterade och nöjesrelaterade tjänster utanför EU: om tjänsten äger rum i Frankrike ska fransk moms tas ut på entréavgifter. Övriga tjänster omfattas av moms i köparens land.',
+'Persontransporter utanför EU: moms ska tas ut i det land där den största delen av resan ägde rum. Om mer än halva sträckan tillryggalades i Frankrike ska fransk moms tas ut.',
+'Tjänster som rör fast egendom utanför EU: om egendomen ligger i Frankrike ska fransk moms tas ut.',
+'Korttidsuthyrning av transportmedel utanför EU: om fordonet görs tillgängligt i Frankrike när hyresperioden börjar ska fransk moms tas ut.',
+'Mat och dryck för förtäring på plats utanför EU: vilken moms som gäller beror på landet där försäljningen faktiskt sker.',
+'Arbete på lös materiell egendom utanför EU: vilken moms som gäller beror på var egendomen finns. Om den finns i Frankrike ska fransk moms tas ut.',
+'3.4. Övriga juridiska skyldigheter och bokföringskrav för mikroföretagare och företagare',
+'3.4.1. Kassasystemprogram',
+'Gestion är inte ett kassasystemprogram som har certifierats av franska staten och kan inte heller få ett säkerhetsintyg från programutgivaren.',
+'Enligt artikel 286-I-3° bis i den franska skattelagen måste momspliktiga personer som använder kassasystemprogram eller kassaregister uppfylla krav på oföränderlighet, säkerhet, lagring och arkivering, så att skattemyndigheten kan genomföra kontroller. Att samtliga fyra krav är uppfyllda kan styrkas med ett intyg från ett ackrediterat organ eller ett individuellt intyg från programutgivaren. Kravet gäller fysiska och juridiska personer som är momspliktiga, oavsett bransch, och använder kassasystemprogram eller kassaregister för att sälja varor eller tjänster till privatkunder utan att utfärda fakturor.',
+'Följande är undantagna från kravet på kassasystemprogram.',
+'Momspliktiga personer vars transaktioner enbart gäller andra företag (B2B), där fakturering är obligatorisk.',
+'Momspliktiga personer som omfattas av det grundläggande momsundantaget i artikel 293 B i den franska skattelagen, däribland kvalificerade mikroföretagare.',
+'Momspliktiga personer som omfattas av det schablonmässiga systemet för återbetalning av jordbruksmoms enligt artiklarna 298 quater och 298 quinquies i den franska skattelagen.',
+'Momspliktiga personer vars transaktioner enbart är undantagna från moms, inom eller utanför EU.',
+'Den franska staten har ett onlineverktyg som hjälper dig att avgöra om företaget måste använda kassasystemprogram.',
+'Beslutsträd för kassasystem',
+'Besök myndighetens webbplats',
+'3.4.2. Försäkring',
+'Företagare, även mikroföretagare, måste också teckna en ansvarsförsäkring för yrkesverksamheten som täcker skador som förlust av kunddata eller tekniska fel. Inom hantverk och byggverksamhet måste de även teckna en tioårig ansvarsförsäkring för skador som uppstår inom tio år efter att arbetet har lämnats över. Beroende på bransch kan andra yrkesförsäkringar vara obligatoriska eller frivilliga.',
+'3.4.3. Separat bankkonto',
+'Mikroföretagare vars årliga omsättning överstiger 10 000 € under två kalenderår i följd måste öppna ett bankkonto som är avsett för verksamheten.',
+'Bolagsrätt, arbetsrätt och digital rätt',
+'Våra verksamhetsområden finns på vår webbplats',
+'Licens: AGPL v3',
+'Ställ in ditt företag',
+'Använd Global när du utfärdar vanliga PDF-fakturor och anger egna skattesatser. Ställ in valuta och standardskatt under My company. Ange sedan företagsnamn, adress och de identifieringsuppgifter som krävs där du bedriver verksamhet.',
+'Innan du utfärdar en faktura',
+'Kontrollera kunduppgifterna, fakturadatum och fakturanummer, betalningsvillkoren samt skatten på varje rad. Ta med eventuell formulering som lokala skattemyndigheter kräver i dokumentet.',
+'Global överlåter skattebesluten åt dig. Om en försäljning omfattas av det franska kravet på elektronisk fakturering bör du läsa Frankrike-guiden innan du utfärdar fakturan.',
+'Ange företagets juridiska namn, adress och momsregistreringsnummer där det behövs. Fälten för företagsidentifiering godtar fritext. För Factur-X anger du ditt 14-siffriga SIRET-nummer och 9-siffriga SIREN-nummer om du har dem.',
+'Kontrollera säljarens och köparens identiteter, faktura- och leveransdatum, belopp, momshantering och betalningsvillkor. Ge varje faktura ett unikt nummer i en obruten kronologisk serie.',
+'Frankrike-läget kan skapa en Factur-X-PDF med inbäddade fakturauppgifter. Om transaktionen omfattas av kravet på elektronisk fakturering ska den skickas via en godkänd plattform. Det räcker inte att bara mejla PDF-filen.',
+'Officiella källor',
+'Obligatoriska fakturauppgifter · Entreprendre Service Public',
+'Elektronisk fakturering och godkända plattformar · DGFiP',
+'Kanada-läget gäller vanliga fakturor i Québec. Ange dina GST- och QST-registreringsnummer i de två fälten för juridiska uppgifter om du är registrerad. Ange standardmässig skattehantering och kontrollera den för varje försäljning.',
+'Vid försäljning som omfattas av båda skatterna beräknar Gestion GST med 5 %% och QST med 9,975 %% på priset före skatt. En skattepliktig försäljning på 1 000,00 CAD ger 50,00 CAD i GST, 99,75 CAD i QST och ett totalbelopp på 1 149,75 CAD.',
+'Vad en faktura i Québec ska innehålla',
+'För kunder som begär avdrag eller återbetalning av ingående skatt anger Revenu Québec vilka uppgifter som krävs utifrån försäljningens totalbelopp inklusive skatt. Ange leverantör, datum och totalbelopp. För QST ska även varorna eller tjänsterna beskrivas och tillämplig skatt anges, även vid belopp under 100 CAD.',
+'Från 100 CAD ska tillämpliga skattebelopp och leverantörens registreringsnummer anges. Från 500 CAD ska även köparen identifieras och betalningsvillkoren anges. Se den officiella tabellen för GST- och QST-krav vid respektive beloppsgräns.',
+'Obligatorisk fakturering i vissa branscher',
+'Restauranger och taxiföretag som omfattas av obligatorisk fakturering måste använda det försäljningsregistreringssystem som Revenu Québec kräver. Det här läget skapar vanliga fakturor.',
+'Förbereda fakturor · Revenu Québec',
+'GST-registreringsnummer',
+'QST-registreringsnummer',
+'De här två fälten godtar fritext och kan lämnas tomma.',
+'Fakturanummerprefix',
+'Det går fortfarande att skapa och hämta Factur-X-fakturor utan Qonto.',
+'Qonto API-inloggning',
+'Organisationens API-nyckel'
+]
+assert len(rows)==len(targets)==80
+po=polib.POFile(); po.metadata={'Project-Id-Version':'Nextcloud Gestion','Report-Msgid-Bugs-To':'','POT-Creation-Date':'2026-12-12 00:00+0000','PO-Revision-Date':'2026-12-12 00:00+0000','Last-Translator':'Jonatan Nyberg','Language-Team':'Swedish','Language':'sv','MIME-Version':'1.0','Content-Type':'text/plain; charset=UTF-8','Content-Transfer-Encoding':'8bit','Plural-Forms':'nplurals=2; plural=(n != 1);'}
+changes=[]
+for i,(row,target) in enumerate(zip(rows,targets),320):
+ src=row['source_forms']['other']; tid=row['translation_id']
+ po.append(polib.POEntry(msgctxt='Transifex ID: '+tid,msgid=src,msgstr=target))
+ changes.append({'translation_id':tid,'key':src,'source_forms':{'other':src},'target_forms':{'other':target},'reviewed_by_assistant':True,'submitted_to_transifex':False,'transifex_reviewed':False,'exact_tm_match':False,'notes':None,'api_verified':False})
+po.save(str(base/'gestion-batch-005.sv.po'))
+(base/'gestion-batch-005-targets.txt').write_text('\n'.join(targets)+'\n')
+(base/'gestion-reviewed-batch-005.json').write_text(json.dumps({'project':'Nextcloud','resource':'Gestion','resource_id':'o:nextcloud:p:nextcloud:r:gestion','batch':5,'row_range':[320,399],'reviewed_count':80,'changes':changes},ensure_ascii=False,indent=2)+'\n')
+print('prepared',len(changes),'rows')
