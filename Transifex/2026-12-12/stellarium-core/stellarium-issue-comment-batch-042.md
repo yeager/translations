@@ -1,0 +1,3 @@
+### Planetary Features source specificity: Päive and Namarrkun
+
+Two descriptions could use more precise cultural attribution. Päive is called a “Saami-Lapp sun god”; please use Sámi/Saami rather than the redundant and dated “Saami-Lapp,” and confirm the deity description with a Sámi source. Namarrkun is described only as an “Australian lightning man.” The Kunwinjku community arts organisation Injalak Arts identifies Namarrkun as an ancestral being of the Kunwinjku people of western Arnhem Land; please update the gazetteer’s broad label and check that its cited Gagudju reference supports the specific details about axes attached to elbows and knees.
