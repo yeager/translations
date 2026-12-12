@@ -5,7 +5,7 @@ Full reviewed Swedish catalogs are included for the components changed in this r
 ## Result
 
 - 142 units uploaded across eight non-documentation components.
-- 465 Documentation units reviewed and submitted; 464 are marked translated in Hosted Weblate. Unit 233460698 remains “needs rewriting” because both enforced reStructuredText checks report “The reStructuredText is too long to check.” The reviewed Swedish target is included in the local PO and TMX.
+- 465 Documentation units reviewed and submitted; 464 are marked translated in Hosted Weblate. Unit 233460698 remains “needs rewriting” because both enforced reStructuredText checks report “The reStructuredText is too long to check.” Its reviewed Swedish target is included in the PO but excluded from the translation memory until Hosted Weblate marks it translated.
 - No strings were approved.
 
 ## Quality checks
