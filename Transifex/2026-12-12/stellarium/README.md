@@ -2,7 +2,7 @@
 
 Full Swedish PO export and Transifex API row snapshot for Stellarium core.
 
-- Core resource: 7471/7966 strings reviewed.
+- Core resource: 7508/7966 strings reviewed.
 - Batch 011: 89 rows reviewed, 20 target translations corrected.
 - Batch 012: 78 Object Visibility rows reviewed, 32 target translations corrected.
 - Batch 013: 77 Time Navigator rows reviewed, 35 target translations corrected.
@@ -10,3 +10,4 @@ Full Swedish PO export and Transifex API row snapshot for Stellarium core.
 - Batch 015: 26 general GUI/AstroCalc rows reviewed, 15 target translations corrected.
 - Batch 016: 46 general core astronomy rows reviewed, 12 target translations corrected.
 - Excluded: Sky Cultures, Planetary Features, IAU constellation names and constellation-origin/nakshatra-specific strings.
+- Batch 017: 37 general plugin UI rows reviewed, 23 target translations corrected; constellation-context collision restored to unreviewed and excluded.
