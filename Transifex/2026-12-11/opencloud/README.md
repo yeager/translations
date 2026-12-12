@@ -445,3 +445,33 @@ Verified translations and all correction pairs were also saved to the root of `y
 - `msgfmt --check` passes for batch and full-catalog POs; l10n-lint reports 0 errors or warnings. svlang found no anglicisms or writing-rule issues.
 - Transifex reviewer-flag request returned HTTP 500; translations were saved and read back.
 - Deduplicated coverage: 5,094/5,201; 107 plural rows remain.
+
+## Existing translations audit, batch 054
+
+- Manually reviewed 40 plural rows (80 singular/plural forms), corrected 17, and confirmed exact API readback for all 40.
+- Updated `opencloud-all-5201.sv.po`, `live-rows.json.gz`, and the root TMX files in `yeager/swedish-tm`.
+- `msgfmt --check` passes for batch and full-catalog POs; l10n-lint reports 0 errors or warnings. svlang found no anglicisms or writing-rule issues; all 80 placeholder sets match.
+- Transifex reviewer-flag request returned HTTP 500; translations were saved and read back.
+- Deduplicated coverage: 5,134/5,201; 67 plural rows remain.
+
+## Existing translations audit, batch 055
+
+- Manually reviewed 40 plural rows (80 singular/plural forms), corrected 11, and confirmed exact API readback for all 40.
+- Updated `opencloud-all-5201.sv.po`, `live-rows.json.gz`, and the root TMX files in `yeager/swedish-tm`.
+- `msgfmt --check` passes for batch and full-catalog POs; l10n-lint reports 0 errors and 1 documented informational warning about valid plural forms. svlang found no anglicisms or writing-rule issues; all 80 placeholder sets match.
+- Transifex reviewer-flag request returned HTTP 500; translations were saved and read back.
+- Recomputed ID-level coverage corrected the previous estimate by finding five more already covered plural IDs: coverage is 5,179/5,201; 22 plural rows remain.
+
+## Existing translations audit, batch 056
+
+- Manually reviewed the final 22 plural rows (44 singular/plural forms), corrected 5, and confirmed exact API readback for all 22.
+- Updated `opencloud-all-5201.sv.po`, `live-rows.json.gz`, and the root TMX files in `yeager/swedish-tm`.
+- `msgfmt --check` passes for batch and full-catalog POs; batch l10n-lint reports 0 errors or warnings. The full catalog has 0 errors and 5 documented warnings: three valid same-form Swedish plurals, Swedish unit capitalization, and punctuation adapted to an awkward source sentence. svlang found no anglicisms or writing-rule issues; all 44 placeholder sets match.
+- Transifex reviewer-flag request returned HTTP 500; translations were saved and read back.
+- ID-level reconciliation now covers all 5,201/5,201 records, including both forms of all 137 plural rows.
+
+### TM reconciliation
+
+- Added explicit `one` and `other` units for nine previously reviewed desktop plural strings that were present only as the default form in the standalone TMX.
+- Rechecked the root TMX against all 137 current plural IDs and both live forms; there are no mismatches.
+- Added the Qt format flag for the desktop Qt-placeholder entry so l10n-lint checks it with the correct placeholder syntax.
