@@ -1,25 +1,19 @@
-# Stellarium Swedish localization: scope audit
+# Stellarium — omfattningskontroll 2026-12-12
 
-Fresh full-row API snapshot and per-row readback checked on 2026-12-12. The project has 13 resources and 48,390 translated rows: 22,575 reviewed and 25,815 unreviewed.
+Live-snapshot från Transifex innehåller 13 resurser och 48 390 översatta rader: 22 575 granskade och 25 815 ogranskade. Alla 11 790 rader i den valda omfattningen är granskade. Batch 031–037 rättade 109 måltexter; samtliga API-sparningar lästes tillbaka och bekräftades som granskade.
 
-## In-scope status
+## Inom omfattningen
 
-- `stellarium (master)`: 7,966/7,966 reviewed. The 88 IAU constellation names were compared with the Swedish name list; all current Swedish forms match.
-- `stellarium-sky (master)`: 2,148/2,148 reviewed. The 88 constellation genitives retain their standard Latin astronomical forms.
-- Eight smaller resources are fully reviewed: desktop, landscape descriptions, metainfo, Remote Control, Scenery3D descriptions, scripts, website and web GUI (1,676 rows).
+- `stellarium (master)`: 7 966/7 966 granskade.
+- `stellarium-sky (master)`: 2 148/2 148 granskade.
+- Övriga åtta resurser: 1 676/1 676 granskade (desktop, webbplats, landskapsbeskrivningar, metainfo, Remote Control, Scenery3D-beskrivningar, scripts och web GUI).
 
-The requested in-scope area now has 11,790/11,790 reviewed rows. Batch 030 reviewed 176 constellation entries through the Transifex API. Readback confirmed all 176 rows marked reviewed with their target text unchanged.
+## Utanför omfattningen
 
-## Explicitly excluded resources
-
-| Resource | Reviewed | Total | Unreviewed |
+| Resurs | Granskade | Totalt | Ogranskade |
 | --- | ---: | ---: | ---: |
-| Planetary Features | 2,155 | 23,227 | 21,072 |
-| Sky Cultures | 8,589 | 11,938 | 3,349 |
-| Sky-culture descriptions | 41 | 1,435 | 1,394 |
+| Planetary Features | 2 155 | 23 227 | 21 072 |
+| Sky Cultures | 8 589 | 11 938 | 3 349 |
+| Sky-culture descriptions | 41 | 1 435 | 1 394 |
 
-All 25,815 remaining unreviewed rows are in these three excluded resources. None were inspected or changed in this pass.
-
-The full local API row snapshot is archived as `live-rows-current.json.gz`, with live resource statistics in `stats-live-current.json` and a compact summary in `live-status-summary.json`. The reviewed PO files and TMX batch are also archived alongside this report.
-
-No upstream issues, pull requests or reports were opened.
+Dessa tre resurser lästes eller ändrades inte i denna genomgång. Se `live-status-summary.json` och `full-scope-qa/batch-031-to-037-summary.json` för summering och batchbevis.
