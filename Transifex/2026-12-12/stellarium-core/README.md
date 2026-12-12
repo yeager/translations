@@ -5,15 +5,15 @@ Eligibility: Stellarium v26.3 was released on 2026-09-28, inside the requested 2
 ## Completed in this checkpoint
 
 - Reviewed all 118 currently unreviewed non-constellation-name rows in the Core resource. Corrected 42 Swedish translations, marked all rows reviewed, and independently read back all 118 text values and review flags through the Transifex API.
-- Reviewed Planetary Features batches 021–037 (850 live, unreviewed rows in total). Corrected 323 targets, marked every row reviewed, and independently read back all 750 text values and review flags.
+- Reviewed Planetary Features batches 021–038 (900 live, unreviewed rows in total). Corrected 337 targets, marked every row reviewed, and independently read back all 750 text values and review flags.
 - Core now reports 7,878/7,966 reviewed. The remaining 88 rows are constellation names, deferred under the existing Stellarium constellation-name instruction.
-- Planetary Features now reports 2,605/23,227 reviewed, with 20,622 remaining.
-- Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021–037 also have their own TMX audit files.
+- Planetary Features now reports 2,655/23,227 reviewed, with 20,572 remaining.
+- Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021–038 also have their own TMX audit files.
 - Corrected the live API snapshot fetcher to follow Transifex cursor URLs without duplicating query parameters, and verified the complete 23,227-row resource after upload.
 
 ## QA
 
-For Core and Planetary Features batches 021–037: `msgfmt --check` passes, l10n-lint reports zero errors and warnings, and svlang anglicism and writing-rule checks report zero findings. Hunspell unknowns were reviewed; batch 035 hits include proper feature/place/person names and valid compounds or inflections such as `lavatunnel` and `saracenske`.
+For Core and Planetary Features batches 021–038: `msgfmt --check` passes, l10n-lint reports zero errors and warnings, and svlang anglicism and writing-rule checks report zero findings. Hunspell unknowns were reviewed; batch 035 hits include proper feature/place/person names and valid compounds or inflections such as `lavatunnel` and `saracenske`.
 
 The mythology wording was checked against Swedish references, including [NE's entry on Kadmos](https://www.ne.se/uppslagsverk/skola/avancerad/kadmos), [NE's entry on Thebe](https://www.ne.se/uppslagsverk/encyklopedi/l%C3%A5ng/thebe), and [Unga Faktas account of Kadmos](https://ungafakta.se/grekiskmytologi/manniskorna/kadmos/kadmos.asp). `Tyre` is the mythic place name. Transifex was corrected from the unrelated common-noun translation `Däck` to the preferred Swedish exonym `Tyros`, per [NE](https://www.ne.se/uppslagsverk/skola/avancerad/tyros).
 
@@ -31,3 +31,5 @@ Batch 035 corrected the cave names `Mammoth` and `Peacock`, which had been trans
 Batch 036 preserves the USGS spellings of feature names, fixes `Palisa region` to `Palisa Regio`, localizes `Vienna` as `Wien`, and replaces the ambiguous translation `majs` with `spannmål` for the older English sense of `corn`. The source descriptions for Surt and Maui were flagged for source-owner review in [the issue follow-up](https://github.com/Stellarium/stellarium/issues/5246#issuecomment-7644638497) and are documented in `stellarium-source-content-followup-batch-036.md`.
 
 Batch 037 updates the Guarani description, fixes Swedish mythological forms and punctuation, replaces obsolete `Hottentot` with `Khoikhoi` in Swedish, and was read back row by row. Possible source-description issues for Tsũi Goab and Fjorgynn are documented in `stellarium-source-content-followup-batch-037.md` and [reported upstream](https://github.com/Stellarium/stellarium/issues/5246#issuecomment-7644733647).
+
+Batch 038 was independently checked against all 50 current Transifex records. Another reviewer had already marked the batch reviewed during the pass, so no duplicate write was made. Corrections include `Māori` → `maorisk`, `Nile` → `Nilen`, and the account of Io giving birth to Epaphus. Potential source issues for Gish Bar and terminology for Pillan are documented in `stellarium-source-content-followup-batch-038.md` and reported [upstream](https://github.com/Stellarium/stellarium/issues/5246#issuecomment-7644846054).
