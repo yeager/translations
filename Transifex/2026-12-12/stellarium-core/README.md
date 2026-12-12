@@ -79,3 +79,5 @@ Batch 080 reviewed the next 50 rows and corrected 13 translations, including the
 Batch 081 reviewed the next 50 Planetary Features rows and corrected three targets: the occupational noun for James J. Papike, the wording for Marjorie Townsend’s NASA launch role, and the Northwest Territories location phrase. All 50 final targets and review flags were read back from Transifex. Row-level details are in `planetary-features-batch-081-reviewed.json`.
 
 Batch 082 reviewed 50 further Planetary Features rows and corrected one translated crater proper name (“Badwater” had become “Badvatten”). Exact targets and reviewed flags for all 50 rows were read back from Transifex. Row-level details are in `planetary-features-batch-082-reviewed.json`.
+
+Batch 083 reviewed 50 further Planetary Features rows and corrected two translations: the proper name “Banes” and the Chinese administrative geography in the Daiyang description. Exact targets and reviewed flags for all 50 rows were read back from Transifex. Row-level details are in `planetary-features-batch-083-reviewed.json`.
