@@ -5,9 +5,9 @@ Eligibility: Stellarium v26.3 was released on 2026-09-28, inside the requested 2
 ## Completed in this checkpoint
 
 - Reviewed all 118 currently unreviewed non-constellation-name rows in the Core resource. Corrected 42 Swedish translations, marked all rows reviewed, and independently read back all 118 text values and review flags through the Transifex API.
-- Reviewed Planetary Features batches 021–087 (3,350 rows in total). Corrected 679 targets, marked every row reviewed, and independently read back all 3,350 text values and review flags.
+- Reviewed Planetary Features batches 021–088 (3,400 rows in total). Corrected 695 targets, marked every row reviewed, and independently read back all 3,400 text values and review flags.
 - Core now reports 7,878/7,966 reviewed. The remaining 88 rows are constellation names, deferred under the existing Stellarium constellation-name instruction.
-- Planetary Features now reports 5,105/23,227 reviewed, with 18,122 remaining.
+- Planetary Features now reports 5,155/23,227 reviewed, with 18,072 remaining.
 - Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021–057 and 079–080 have their own TMX audit files.
 - Corrected the live API snapshot fetcher to follow Transifex cursor URLs without duplicating query parameters, and verified the complete 23,227-row resource after upload.
 
@@ -89,3 +89,5 @@ Batch 085 reviewed 50 further Planetary Features rows and corrected three target
 Batch 086 reviewed 50 further Planetary Features rows and corrected seven targets: the crater name “Airy”, the regional name “Amazonis”, a geological-feature term, the Deucalion and Aruncii descriptions, and wording for Nepenthes and the Aonides/Muses. All 50 final targets and review flags were read back from Transifex. Row-level details are in `planetary-features-batch-086-reviewed.json`.
 
 Batch 087 reviewed 50 further Planetary Features rows and corrected 22 descriptions. All 50 final targets and review flags were read back exactly from Transifex. `svlang` found no anglicisms or writing-rule issues; Hunspell unknowns were reviewed manually as proper names, ancient geographic names and compounds. Row-level readback is in `planetary-features-batch-087-reviewed.json`.
+
+Batch 088 reviewed 50 further Planetary Features rows and corrected 16 descriptions. All 50 final targets and review flags were read back exactly from Transifex. `svlang` found no anglicisms or writing-rule issues; Hunspell hits were manually inspected as proper names, ancient geographic names and compounds. The Hesperia source description contains the truncated phrase “The Occiden”; this source-text issue is documented in the language review report. Row-level readback is in `planetary-features-batch-088-reviewed.json`.
