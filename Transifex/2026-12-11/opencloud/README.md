@@ -365,3 +365,13 @@ Verified translations and all correction pairs were also saved to the root of `y
 - `msgfmt --check` passes; l10n-lint reports 0 errors and 0 warnings. Placeholders match. Per-row svlang reports no anglicisms or writing-rule issues; two short camera flash labels trigger its passive-voice heuristic but accurately describe forced-flash modes. Hunspell flags only technical terms and template variables.
 - Transifex reviewer-flag request returned HTTP 500; translations were saved and verified.
 - Manually covered unique records in the current snapshot: 2,361/5,201; 2,840 remain.
+
+
+## Existing translations audit, batch 039
+
+- Manually reviewed 40 new unique iOS rows after deduplicating against the full OpenCloud TM and prior audit archive.
+- Corrected 3 translations: clarified two private-link error messages and changed “Avböj delning” to “Avböj delningen”. All 40 rows were read back exactly through the Transifex API.
+- Updated `opencloud-all-5201.sv.po`, `live-rows.json.gz`, and the root TMX files in `yeager/swedish-tm`.
+- `msgfmt --check` passes for both batch and full-catalog PO; l10n-lint has 0 errors and 0 warnings, with an informational boundary note because Swedish typographic quotation marks replace straight source quotes. Placeholders match. svlang found no anglicisms, writing-rule issues, or naturalness flags. Hunspell flags only template variables and a printf token.
+- Transifex reviewer-flag request returned HTTP 500; translations were saved and verified.
+- Manually covered unique records in the current snapshot: 2,401/5,201; 2,800 remain.
