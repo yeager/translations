@@ -1,7 +1,8 @@
 # LMMS live reconciliation checkpoint — 2026-12-12
 
-- Fresh Transifex API inventory: 3,048 main-resource translations, zero empty targets, 19 already flagged reviewed, and zero proofread flags.
-- Historical line-by-line records cover all 3,048 current IDs after reviewing the previously missing row at API order 801, `Digital Saw wave` → `Digital sågtandsvåg`.
-- 261 live targets initially differed from the recorded reviewed targets. Two hundred fifty-four editable entries have now been manually re-reviewed against source/component context (orders 579–605, 657–669, 910, 933, 965–987, 1060–1111, 1198–1357, 1361–1424, 1481–1519, 1536–1600 and 1601–1680, and 1681–1760, and 1761–1840, and 1841–1920, and 1921–2000, and 2001–2080, and 2081–2160, and 2161–2240, and 2241–2320, and 2321–2400, and 2401–2480, and 2481–2560, and 2561–2640, and 2641–2720, and 2721–2800, and 2801–2880, and 2881–2960, and 2961–3040). Sixteen live targets have been corrected in the Transifex API and read back exactly (SoundFont2 description and the low/high shelf filter labels). 7 differences remain: 3 editable and 4 locked already-reviewed entries.
-- Current reconciliation queue is saved at `Transifex/2026-12-12/lmms-live-reconciliation/current-live-reconciliation-queue.json` in yeager/translations.
-- Archived `lmmsio_old` resource: its three blank rows have manually reviewed translation proposals, but Transifex marks the resource as archived and non-accepting. They are backed up separately; they are not reported as uploaded.
+- Transifex API inventory contains 3,048 main-resource translations.
+- Historical line-by-line records cover all 3,048 current IDs.
+- All 261 live target differences have now been manually re-reviewed. Two editable targets were improved and read back from Transifex; the third editable difference (order 3044) was reviewed and retained.
+- Four differences remain locked because the translations are already marked reviewed in Transifex. Manual review found three recommended corrections (orders 3, 8, 10); API PATCH returned 403 because reviewed translations cannot be altered with this account. Order 7's Swedish-language URL parameter was reviewed and retained. These require someone with reviewer/edit permission to apply the three corrections.
+- Archived `lmmsio_old` resource: its three blank rows have reviewed proposals but Transifex does not accept updates to the archived resource.
+- Final row audit and PO are in `final-open-items-2026-12-12/`; TMX is saved at the root of `swedish-tm`.
