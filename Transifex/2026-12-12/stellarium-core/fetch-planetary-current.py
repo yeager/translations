@@ -24,4 +24,4 @@ for name,rows in [('planetary-features-unreviewed-live-20261212.json.gz',unrevie
  tmp=Path(str(ROOT/name)+'.tmp')
  with gzip.open(tmp,'wt',encoding='utf-8') as f:json.dump(rows,f,ensure_ascii=False,separators=(',',':'))
  tmp.replace(ROOT/name)
-print('API translated rows after batch 22: reviewed',len(reviewed),'unreviewed',len(unreviewed),'total',len(reviewed)+len(unreviewed),'untranslated',23227-len(unreviewed)-len(reviewed))
+print('API translated rows after batch 24: reviewed',len(reviewed),'unreviewed',len(unreviewed),'total',len(reviewed)+len(unreviewed),'untranslated',23227-len(unreviewed)-len(reviewed))
