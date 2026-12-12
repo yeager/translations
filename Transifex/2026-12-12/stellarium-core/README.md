@@ -5,15 +5,15 @@ Eligibility: Stellarium v26.3 was released on 2026-09-28, inside the requested 2
 ## Completed in this checkpoint
 
 - Reviewed all 118 currently unreviewed non-constellation-name rows in the Core resource. Corrected 42 Swedish translations, marked all rows reviewed, and independently read back all 118 text values and review flags through the Transifex API.
-- Reviewed Planetary Features batches 021–042 (1,100 live, unreviewed rows in total). Corrected 404 targets, marked every row reviewed, and independently read back all 1,100 text values and review flags.
+- Reviewed Planetary Features batches 021–043 (1,150 live, unreviewed rows in total). Corrected 420 targets, marked every row reviewed, and independently read back all 1,150 text values and review flags.
 - Core now reports 7,878/7,966 reviewed. The remaining 88 rows are constellation names, deferred under the existing Stellarium constellation-name instruction.
-- Planetary Features now reports 2,855/23,227 reviewed, with 20,372 remaining.
-- Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021–042 also have their own TMX audit files.
+- Planetary Features now reports 2,905/23,227 reviewed, with 20,322 remaining.
+- Both review sets are stored as PO/API snapshots. The TM entries were upserted into `sv-transifex-stellarium-20261212.tmx` and `sv-transifex-reviewed.tmx`; batches 021–043 also have their own TMX audit files.
 - Corrected the live API snapshot fetcher to follow Transifex cursor URLs without duplicating query parameters, and verified the complete 23,227-row resource after upload.
 
 ## QA
 
-For Core and Planetary Features batches 021–042: `msgfmt --check` passes, l10n-lint reports zero errors and warnings, and svlang anglicism and writing-rule checks report zero findings. Hunspell unknowns were reviewed; batch 035 hits include proper feature/place/person names and valid compounds or inflections such as `lavatunnel` and `saracenske`.
+For Core and Planetary Features batches 021–043: `msgfmt --check` passes, l10n-lint reports zero errors and warnings, and svlang anglicism and writing-rule checks report zero findings. Hunspell unknowns were reviewed; batch 035 hits include proper feature/place/person names and valid compounds or inflections such as `lavatunnel` and `saracenske`.
 
 The mythology wording was checked against Swedish references, including [NE's entry on Kadmos](https://www.ne.se/uppslagsverk/skola/avancerad/kadmos), [NE's entry on Thebe](https://www.ne.se/uppslagsverk/encyklopedi/l%C3%A5ng/thebe), and [Unga Faktas account of Kadmos](https://ungafakta.se/grekiskmytologi/manniskorna/kadmos/kadmos.asp). `Tyre` is the mythic place name. Transifex was corrected from the unrelated common-noun translation `Däck` to the preferred Swedish exonym `Tyros`, per [NE](https://www.ne.se/uppslagsverk/skola/avancerad/tyros).
 
@@ -41,3 +41,5 @@ Batch 040 reviews 50 further descriptions and corrects 18 Swedish targets, inclu
 Batch 041 reviewed 50 further lines and corrected 18 targets (including the typo “smithgud” and a number of cultural-community names). Source terminology and underspecified community labels are documented and [reported upstream](https://github.com/Stellarium/stellarium/issues/5246#issuecomment-7645153629).
 
 Batch 042 reviewed 50 further lines and corrected 14 targets. The “Saami-Lapp” label for Päive and the broad attribution of Namarrkun as merely “Australian” were reported for source clarification [upstream](https://github.com/Stellarium/stellarium/issues/5246#issuecomment-7645210256).
+
+Batch 043 reviewed 50 further lines and corrected 16 targets. A likely source-data conflict in “Yaroro (Slavic)” and several broad ethnonyms were reported [upstream](https://github.com/Stellarium/stellarium/issues/5246#issuecomment-7645255200).
