@@ -1,23 +1,27 @@
 # Stellarium Swedish localization: scope audit
 
-Checked against a fresh Transifex API export on 2026-12-12. No translation values or review flags were changed in this audit.
+Fresh full Transifex API row readback checked on 2026-12-12. The project inventory has 13 resources and 48,390 translated rows: 22,099 are marked reviewed and 26,291 are unreviewed.
 
 ## In-scope status
 
-All current strings outside the excluded astronomy name catalogs are marked reviewed: 9,554 strings across the main Stellarium interface, desktop metadata, landscape and scenery descriptions, RemoteControl, scripts, website, and web GUI.
+- `stellarium (master)`: 7,878 of 7,966 rows are marked reviewed. The remaining 88 all have context `IAU constellation name` and are excluded.
+- `stellarium-sky (master)`: 2,060 of 2,148 common celestial-catalog rows are marked reviewed. The remaining 88 all have context `Genitive name of constellation` and are excluded. This is the common object catalog, separate from the Sky Cultures resource.
+- The eight smaller non-excluded resources are fully reviewed: desktop, landscape descriptions, metainfo, Remote Control, Scenery3D descriptions, scripts, website and web GUI (1,676 rows total).
 
-The main `stellarium (master)` resource has 7,878 of 7,966 strings reviewed. Its remaining 88 entries all have the context `IAU constellation name`. The `stellarium-sky (master)` resource has 2,060 of 2,148 strings reviewed; its remaining 88 entries all have the context `Genitive name of constellation`. These are left untouched per the instruction to skip constellations.
+That leaves 11,614 reviewed rows in the main interface, common sky catalog and smaller non-excluded resources. No unreviewed rows remain in those areas except the two sets of 88 constellation names noted above.
 
-## Explicitly excluded resources
+Since the previous full-row archive, 118 core rows changed from `reviewed=false` to `reviewed=true`; 42 of their target values also changed. All 118 current source/target pairs match the project TMX exactly. The API/TMX crosswalk and IDs are in `core-api-tmx-reconciliation.json`; the current project TMX is [yeager/swedish-tm](https://github.com/yeager/swedish-tm/blob/main/sv-transifex-stellarium-20261212.tmx). This pass made no translation or review-flag changes, so no TMX edit was needed.
 
-| Resource | Reviewed | Total | Unreviewed |
+## Explicit exclusions and remaining counts
+
+| Resource or entries | Reviewed | Total | Unreviewed |
 | --- | ---: | ---: | ---: |
-| Planetary features | 1,805 | 23,227 | 21,422 |
-| Sky cultures | 8,589 | 11,938 | 3,349 |
+| Planetary Features | 1,855 | 23,227 | 21,372 |
+| Sky Cultures | 8,589 | 11,938 | 3,349 |
 | Sky-culture descriptions | 41 | 1,435 | 1,394 |
+| IAU constellation names in core | — | — | 88 |
+| Constellation genitives in sky catalog | — | — | 88 |
 
-No entries in these excluded resources were edited or newly marked reviewed during this pass. Together with the 176 constellation-name entries above, they account for all 26,341 currently unreviewed strings reported by the project API.
+Those exclusions account for all 26,291 unreviewed rows in the fresh API snapshot. No excluded translations were edited or newly marked reviewed in this pass.
 
-## Evidence
-
-The full API snapshot is `live-rows.json` in the local review workspace; per-resource API statistics are in `stats-live-current.json`. The API returned 48,390 translated strings across 13 resources, with 22,049 marked reviewed.
+Per-resource API statistics are archived in `stats-live-current.json`. No upstream issues, pull requests or reports were opened.
