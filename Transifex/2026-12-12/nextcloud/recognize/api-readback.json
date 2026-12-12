@@ -1,0 +1,41 @@
+{
+  "verified": 6,
+  "rows": [
+    {
+      "id": "o:nextcloud:p:nextcloud:r:recognize:s:463e1c95111ae1a4b4ef1b39fcfe8c56:l:sv",
+      "target": "Smart märkning av medier och ansiktsigenkänning med maskininlärningsmodeller som körs lokalt.\nDen här appen går igenom din mediesamling och lägger till lämpliga taggar så att dina foton och din musik kategoriseras automatiskt.\n\n* 📷 👪 Känner igen ansikten på kontaktfoton\n* 📷 🏔 Känner igen djur, landskap, mat, fordon, byggnader och andra objekt\n* 📷 🗼 Känner igen landmärken och monument\n* 👂 🎵 Känner igen musikgenrer\n* 🎥 🤸 Känner igen mänskliga handlingar i videor\n\n⚡ Taggningen använder Nextclouds app för gemensamma taggar\n  * 👂 Lyssna på musik som du har märkt upp med musikspelaren Audioplayer\n  * 📷 Visa foton och videor som du har märkt upp med appen Foton\n\nModellstorlekar:\n\n * Objektigenkänning: 1 GB\n * Igenkänning av landmärken: 300 MB\n * Igenkänning av handlingar i videor: 50 MB\n * Igenkänning av musikgenrer: 50 MB\n\n## Bedömning av etisk AI\n### Objektigenkänning i foton: 🟢\n\nFördelar:\n* programvaran för träning och inferens av modellen är öppen källkod\n* den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n* träningsdata är fritt tillgängliga, vilket gör det möjligt att kontrollera och korrigera snedvridningar samt optimera prestanda och koldioxidutsläpp\n\n### Ansiktsigenkänning i foton: 🟢\n\nFördelar:\n* programvaran för träning och inferens av modellen är öppen källkod\n* den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n* träningsdata är fritt tillgängliga, vilket gör det möjligt att kontrollera och korrigera snedvridningar samt optimera prestanda och koldioxidutsläpp\n\n### Igenkänning av handlingar i videor: 🟢\n\nFördelar:\n* programvaran för träning och inferens av modellen är öppen källkod\n* den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n* träningsdata är fritt tillgängliga, vilket gör det möjligt att kontrollera och korrigera snedvridningar samt optimera prestanda och koldioxidutsläpp\n\n## Bedömning av etisk AI\n### Igenkänning av musikgenrer: 🟡\n\nFördelar:\n* programvaran för träning och inferens av modellen är öppen källkod\n* den tränade modellen är fritt tillgänglig och kan därför köras lokalt\n\nNackdelar:\n* träningsdata är inte fritt tillgängliga, vilket begränsar utomståendes möjligheter att kontrollera och korrigera snedvridningar samt optimera modellens prestanda och koldioxidutsläpp\n\nLäs mer om Nextclouds bedömning av etisk AI [i vår blogg](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/).\n\nEfter installationen kan du aktivera taggning i administratörsinställningarna.\n\nKrav:\n- PHP 7.4 eller senare\n- Appen \"collaborative tags\" måste vara aktiverad\n- För inbyggd körning:\n  - Processor: x86 64-bitars med stöd för AVX-instruktioner\n  - System med glibc (vanligtvis standard i Linux; FreeBSD, Alpine Linux och därmed även den officiella Docker-containern för Nextcloud och Nextcloud AIO använder inte sådana system)\n- För körning med lägre prestanda (WASM-läge):\n  - Processor: x86 64-bitars, arm64 eller armv7l (AVX krävs inte)\n  - System med glibc eller musl (bland annat Alpine Linux, den officiella Docker-containern för Nextcloud och Nextcloud AIO)\n- Cirka 4 GB ledigt RAM (om minnet knappt räcker bör du se till att det finns växlingsutrymme)\n\nAppen skickar inga känsliga uppgifter till molntjänster eller liknande. All bearbetning sker på din Nextcloud-server med TensorFlow.js som körs i Node.js.",
+      "reviewed": false,
+      "proofread": false
+    },
+    {
+      "id": "o:nextcloud:p:nextcloud:r:recognize:s:468f4e467d2fc9f3b50bd470ea2a02e3:l:sv",
+      "target": "TensorFlow-läge med WASM",
+      "reviewed": false,
+      "proofread": false
+    },
+    {
+      "id": "o:nextcloud:p:nextcloud:r:recognize:s:3c80f3aa1ee99b340d4b2de398710bc2:l:sv",
+      "target": "Recognize använder TensorFlow för att köra maskininlärningsmodellerna. Alla installationer stöder inte TensorFlow. Det kan bero på att processorn saknar stöd för AVX-instruktioner, att plattformen inte är x86 (till exempel Raspberry Pi, som använder ARM) eller att operativsystemet som Nextcloud körs på saknar GNU libc. När Nextcloud körs i Docker är det operativsystemet i avbildningen som avses. Alpine Linux, som även används av Nextcloud AIO, är ett exempel på ett sådant system. I de flesta fall går det ändå att köra TensorFlow med WebAssembly (WASM) i Node.js, även om installationen inte stöder TensorFlows inbyggda körning. Det går något långsammare, men fungerar fortfarande.",
+      "reviewed": false,
+      "proofread": false
+    },
+    {
+      "id": "o:nextcloud:p:nextcloud:r:recognize:s:3aca411838f94b1920ba1327e9ab2a4a:l:sv",
+      "target": "TensorFlow-läge med GPU",
+      "reviewed": false,
+      "proofread": false
+    },
+    {
+      "id": "o:nextcloud:p:nextcloud:r:recognize:s:80ab022c5ce28f428157381e4228e61b:l:sv",
+      "target": "Det gick inte att läsa in TensorFlow WASM i Node.js. Något är fel i konfigurationen.",
+      "reviewed": false,
+      "proofread": false
+    },
+    {
+      "id": "o:nextcloud:p:nextcloud:r:recognize:s:5a5b3d16a9ed87b578e37a8a0d26552b:l:sv",
+      "target": "TensorFlow WASM lästes in i Node.js.",
+      "reviewed": false,
+      "proofread": false
+    }
+  ]
+}
