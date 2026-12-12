@@ -1,0 +1,80 @@
+Vågformskanalens volym:
+Vågformskanalens volym
+Volym för bruskanal:
+Volym för bruskanal
+SO1-volym (höger):
+SO1-volym (höger)
+SO2-volym (vänster):
+SO2-volym (vänster)
+Diskant:
+Diskant
+Bas:
+Bas
+Frekvenssvepets riktning
+Volymsvepets riktning
+Skiftregisterbredd
+Kanal 1 till SO1 (höger)
+Kanal 2 till SO1 (höger)
+Kanal 3 till SO1 (höger)
+Kanal 4 till SO1 (höger)
+Kanal 1 till SO2 (vänster)
+Kanal 2 till SO2 (vänster)
+Kanal 3 till SO2 (vänster)
+Kanal 4 till SO2 (vänster)
+Vågformsgraf
+Frekvensförskjutning
+Skicka
+Routning: Skicka
+Passera
+Routning: Passera
+Tysta
+Routning: Tysta
+Återställ frekvensförskjutaren
+Återställ frekvensförskjutarens oscillatorfaser till 0 (kan automatiseras)
+Återställ LFO:n
+Återställ LFO-fasen till 0 (kan automatiseras)
+Öppna hjälpfönstret
+<div style='text-align: center;'><b>Frekvensförskjutare</b><br><br>Insticksmodul skapad av Lost Robot<br>Grafiskt gränssnitt av Haeleon<br></div><h3>Översikt:</h3>Frekvensförskjutaren är <b>inte</b> en tonhöjdsförskjutare.<br><br>Medan ”frekvens” avser Hz avser ”tonhöjd” oktaver, halvtoner, cent och liknande. <br>Tonhöjdsförskjutning påverkar därför alla deltoner multiplikativt, medan frekvensförskjutning påverkar dem additivt.<br>Om frekvenserna exempelvis är 100, 200 och 300 Hz ger en tonhöjdsökning med faktorn 1,2 frekvenserna 120, 240 och 360 Hz. En frekvensförskjutning uppåt med 20 Hz ger i stället 120, 220 och 320 Hz.<br>En tonhöjdsförskjutare bevarar det harmoniska förhållandet mellan frekvenserna, medan frekvensförskjutning förstör det helt och ger en inharmonisk klang.<br><br>En frekvensförskjutare kan också användas som en ”barberpole-fasare”. Den liknar andra fasare men kan till skillnad från dem upplevas röra sig oändligt uppåt eller nedåt, ungefär som en Shepard-ton.<br>Ställ frekvensförskjutningen på önskad fasarhastighet och Mix på 50 %. Den resulterande fasutsläckningen filtrerar ljudet.<br>Du kan också uppnå effekten genom att öka fördröjningens återkoppling och hålla fördröjningstiden mycket kort.<br><br>Frekvensförskjutaren har en unik ”anti-reflect”-algoritm som eliminerar alla frekvenser som aliaseras över Nyquistgränsen eller genom 0 Hz.<br><br>Insticksmodulen kan även användas som ringmodulator via parametern RING. Ringmodulering uppstår när ljudet frekvensförskjuts parallellt uppåt och nedåt med samma mängd.<br><br><h3>Frekvensförskjutare:</h3><b>Mix</b> – Blandar effekt- och originalsignalen.<br><b>Frekvensförskjutning</b> – Frekvensförskjutningens storlek i Hz.<br><b>Spridning</b> – Förskjuter mängden frekvensförskjutning i motsatta riktningar för vänster och höger kanal.<br>Även mycket små värden ger signalen betydligt större stereobredd.<br><b>Fas</b> – Ger manuell kontroll över fasen hos frekvensförskjutarens interna oscillatorer.<br>När frekvensförskjutaren används som barberpole-fasare rekommenderas att frekvensförskjutningen anges till 0 och att parametern Fas automatiseras.<br><b>Ring</b> – Blandar in ringmodulering i stället för enbart frekvensförskjutning.<br><b>Harm</b> – Förvränger frekvensförskjutarens interna sinusoscillatorer så att de närmar sig en utjämnad fyrkantsform.<br><b>Ton</b> – Ett enkelt enpoligt lågpassfilter på frekvensförskjutarens utgång som dämpar skarpa höga frekvenser.<br><b>Glidning</b> – Lågpassfiltrerar ändringar av frekvensförskjutning och fas så att de rör sig gradvis i stället för att omedelbart hoppa till målvärdet.<br><b>Återställ</b> – Återställer omedelbart fasen hos frekvensförskjutarens interna oscillatorer. Funktionen kan automatiseras.<br><b>Anti-reflect</b> – Magi.<br>Tar bort alla aliaserade frekvenser över Nyquistgränsen och genom 0 Hz. Det görs med rena och processoreffektiva matematiska metoder, inte med översampling.<br><br><h3>LFO:</h3>Modulerar frekvensförskjutningens storlek. Modulering med ljudfrekvens stöds fullt ut.<br><br><b>Mängd</b> – LFO:ns amplitud.<br><b>Frekvens</b> – LFO-frekvens i Hz.<br><b>Stereofas</b> – Förskjuter fasen i LFO:ns högra kanal och skapar en stereoeffekt.<br><b>Återställ</b> – Återställer omedelbart fasen hos LFO:ns oscillatorer. Funktionen kan automatiseras.<br><br><h3>Routning:</h3><b>Skicka</b> – Skickar frekvensförskjutarens utgång till fördröjningen.<br><b>Passera</b> – Ljudingången kringgår frekvensförskjutaren och skickas både till fördröjningen och utgången. Frekvensförskjutaren placeras då i fördröjningsslingan. Använd detta om frekvensförskjutningen endast ska påverka ekona.<br><b>Tysta</b> – Som routningen ”Passera”, men insignalen skickas inte till utgången. Endast fördröjningsslingans utgång hörs.<br><br><h3>Fördröjning:</h3><b>Längd</b> – Fördröjningstid i millisekunder.<br><b>Finjustering</b> – Motsvarar fördröjningens Längd men har ett mindre rattintervall. Det är användbart när återkopplingen används för att skapa kamfiltrering och ger tillgång till en unik kombination av faser och flanger.<br><b>Återkoppling</b> – Matar tillbaka fördröjningens utgång till frekvensförskjutarens ingång.<br>Fördröjningens återkopplingsväg har mycket mjuk mättnad vid hög amplitud, så insticksmodulen blir inte instabil vid höga återkopplingsvärden.<br><b>Dämpning</b> – Ett enpoligt lågpassfilter i återkopplingsslingan som gör att höga frekvenser klingar av snabbare än låga.<br><b>Glidning</b> – Lågpassfiltrerar ändringar av fördröjningstiden så att de sker gradvis i stället för att omedelbart hoppa till målvärdet.<br><b>Hjälp</b> – Skapar omedelbart en kiwano på en slumpmässig plats på planeten. 30 sekunders väntetid.<br>
+Hjälp för frekvensförskjutaren
+Öppna GIG-fil
+Välj ljudprogram
+Förstärkning:
+GIG-filer (*.gig)
+Kornstorlek:
+Kornspridning:
+Tonhöjdsvariation:
+Tidsvariation:
+Stereospridning för slumpförskjutning:
+Kornform:
+Toningslängd:
+Återkoppling:
+Minsta tillåtna latens:
+Korntäthet:
+Glidning:
+Tonhöjd
+Tonhöjdsspridning i stereo
+Öppna hjälpfönstret
+Förfilter
+Arbetsmapp
+Arbetsmappen %1 för LMMS finns inte. Skapa den nu? Du kan ändra mappen senare via Redigera -> Inställningar.
+Förbereder användargränssnitt
+Förbereder låtredigeraren
+Förbereder mixer
+Förbereder styrenhetsracket
+Förbereder projektanteckningar
+Förbereder mikrostämmare
+Förbereder mönsterredigeraren
+Förbereder pianorullen
+Förbereder automationsredigeraren
+ARPEGGIO
+OMFÅNG
+REP
+CYKEL
+HOPP
+BORTFALL
+TID
+Notlängd
+Arpeggioomfång:
+oktav(er)
+Notrepetitioner:
+gång(er)
