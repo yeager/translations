@@ -6,15 +6,15 @@ En färsk Transifex API-snapshot innehåller 764 strängar i en resurs. Inga öv
 
 Två luckor färdigställdes i arbetet 2026-12-12 och återanvändes här. En ytterligare sträng matchade exakt granskad TM. De 761 återstående strängarna ligger i `manual-review-queue.json`.
 
-Batch 0001 radgranskade position 1–40 i kön. Femton ändrade översättningar skickades via Transifex API och lästes tillbaka. Alla 40 översättningar finns i batchens beslutspost och QA-underlag. Granskningsflaggor lämnades oförändrade.
+Batch 0001–0002 radgranskade position 1–80 i kön. Trettiotre ändrade översättningar skickades via Transifex API och lästes tillbaka. Alla 80 översättningar finns i batchernas beslutsposter och QA-underlag. Granskningsflaggor lämnades oförändrade.
 
 ## Läget efter batch 0001
 
-- 43 av 764 rader täckta: två tidigare färdigställda, en exakt granskad TM-träff och 40 manuellt radgranskade.
-- 721 manuella rader återstår.
-- 15 rättelser är sparade och API-verifierade.
-- TMX innehåller de 40 manuella besluten, TM-träffen och de två tidigare ändringarna.
-- `msgfmt`, `l10n-lint`, `svlang` skrivregler, svengelska och konsekvenskontroll kördes. Inga lintfel eller varningar, inga skrivregelsfel eller anglicismer, och översättningarna är konsekventa.
+- 83 av 764 rader täckta: två tidigare färdigställda, en exakt granskad TM-träff och 80 manuellt radgranskade.
+- 681 manuella rader återstår.
+- 33 rättelser är sparade och API-verifierade.
+- TMX innehåller de 80 manuella besluten, TM-träffen och de två tidigare ändringarna.
+- `msgfmt`, `l10n-lint`, `svlang` skrivregler, svengelska och konsekvenskontroll kördes. Båda batcherna passerar `msgfmt`, `l10n-lint` utan fel eller varningar, `svlang` skrivregler utan fel, svengelska utan fynd och konsekvenskontroll.
 
 ## Releasekontroll
 
