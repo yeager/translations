@@ -279,3 +279,5 @@ Nästa Nextcloud-resurs enligt API-inventeringen är `forum`; tidigare radbevis 
 Nästa Nextcloud-resurs enligt API-inventeringen är `fulltextsearch`; tidigare radbevis saknas lokalt. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
 
 `fulltextsearch` (Nextcloud) granskad 2026-12-13: 27/27 rader beslutade, 6 korrigeringar skickade och verifierade genom API-readback; 0 tomma mål eller avstämningsskillnader. `msgfmt`, `l10n-lint` och `svlang skrivregler` passerade. TMX uppdaterad. Nästa resurs i Transifex API-ordning: `fulltextsearch_elasticsearch`. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
+
+`fulltextsearch_elasticsearch` (Nextcloud) granskad 2026-12-13: 17/17 rader inklusive båda pluralformerna; 8 korrigeringar skickades och verifierades via API-readback. 0 tomma mål eller avstämningsskillnader. `msgfmt`, `l10n-lint` och `svlang skrivregler` passerade. Termen `ingest pipeline` återges konsekvent som `inläsningspipeline`. TMX uppdaterad. Nästa resurs enligt API-ordningen: `geoblocker`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
