@@ -51,3 +51,5 @@ Nextcloud Server har verifierad officiell release inom 24-månadersfönstret (35
 `comments` granskades också 2026-12-13: 32/32 rader, 0 ändringar, 0 tomma mål; `msgfmt`, `l10n-lint` och `svlang skrivregler` passerade. Projektet är fortsatt aktivt; total Nextcloud-granskning är inte klar.
 
 `federatedfilesharing` radgranskades 2026-12-13: 68/68 rader, 4 korrigeringar skickade och lästa tillbaka, inga tomma mål; `msgfmt`, `l10n-lint` och `svlang skrivregler` passerade.
+
+`federatedfilesharing` radgranskades 2026-12-13: 68/68 rader, 4 korrigeringar skickade och lästa tillbaka, inga tomma mål; `msgfmt`, `l10n-lint` och `svlang skrivregler` passerade.
