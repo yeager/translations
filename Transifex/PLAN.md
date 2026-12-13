@@ -198,3 +198,5 @@ Nästa Nextcloud-resurs enligt färsk API-inventering (261 resurser): `dicomview
 Nästa i resursordningen är `files`, men den har redan full lokal dokumentation för 436 rader (80 befintliga TM-matchningar och 356 manuellt granskade). Gör först en färsk API-avstämning mot ID, källa och verifierad måltext; granska bara delta/drift.
 
 `files` slutförd 2026-12-13 efter återavstämning: 436/436 tidigare granskade rader finns kvar med oförändrade källor och mål i `other`; inga tomma, nya eller saknade ID:n. Transifex hade lagt till 10 `one`-former i pluraliserade strängar; dessa granskades separat och behölls. 83 tidigare ändringar är oförändrade och verifierade. TMX har uppdaterats med 446 TU-former (10 singular plus 436 befintliga former). Nästa resurs i Transifex-ordning: `files_accesscontrol`.
+
+`files_accesscontrol` slutförd 2026-12-13: 7/7 rader granskade, 2 korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_antivirus`.
