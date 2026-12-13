@@ -63,3 +63,6 @@ Nästa Nextcloud-resurs enligt API-ordningen är `core`. Snapshoten hade 624 rad
 `core`-avstämning 2026-12-13: 34/37 tidigare radbeslut matchade live, 3 driftposter reviderades. Av de 587 rader utan tidigare radbevis granskades första batchen på 40; 1 ändring skrevs och lästes tillbaka, 2 förbättringar blockerades av Transifex eftersom raderna redan är markerade reviewed. Kvar i `core`: 547 rader utan radbevis, plus de 2 dokumenterade skrivlåsta posterna. Core-TMX ingår nu i Nextclouds samlade TMX.
 
 `core`-avstämning 2026-12-13: 34/37 tidigare radbeslut matchade live, 3 driftposter reviderades. Av de 587 rader utan tidigare radbevis granskades första batchen på 40; 1 ändring skrevs och lästes tillbaka, 2 förbättringar blockerades av Transifex eftersom raderna redan är markerade reviewed. Kvar i `core`: 547 rader utan radbevis, plus de 2 dokumenterade skrivlåsta posterna. Core-TMX ingår nu i Nextclouds samlade TMX.
+
+
+`core`-batch 2 (2026-12-13): ytterligare 40/40 live-rader har radbeslut med käll-ID och occurrences. Fyra ändringar föreslogs, tre API-skrivningar lästes tillbaka; en förbättring av den redan reviewed-låsta kontogränssträngen nekades (403) och dokumenterades. Ingen radmarkeringsflagga ändrades. Kvar i core: 507 rader utan per-rad granskningsbevis efter batch 2 (624 totalt, 37 äldre verifierade, 80 nygranskade).
