@@ -1,0 +1,144 @@
+201: Output stickers => Utdatadekaler [reviewed; retained]
+202: The generated sticker => Den skapade dekalen [reviewed; retained]
+203: Process and transform text => Bearbeta och omvandla text [reviewed; retained]
+204: This app brings a user interface to use the Nextcloud text processing feature.
+
+It allows users to launch AI tasks, be notified when they finish and see the results.
+The assistant also appears in others apps like Text to easily process parts of a document.
+
+More details on the assistant OCS API and frontend integration possibilities in the
+[developer doc](https://github.com/nextcloud/assistant/raw/main/docs/developer)
+
+### How to use it
+
+A new right header menu entry appears. Once clicked, the assistant is displayed and you can select and task type and
+set the input you want to process.
+
+The task might run immediately or be scheduled depending on the time estimation given by the AI provider.
+Once a task is scheduled, it will run as a background job. When it is finished, you will receive a notification
+from which the results can be displayed.
+
+Other apps can integrate with the assistant. For example, Text will display an inline button besides every paragraph
+to directly select a task type to process this paragraph. Selecting a task this way will open the assistant with the task
+being pre-selected and the input text set.
+
+More details and screenshots in the [user doc](https://github.com/nextcloud/assistant/raw/main/docs/user).
+
+## Features
+
+In the assistant, the list of available tasks depends on the available providers installed via other apps.
+This means you have complete freedom over which service/software will actually run your AI tasks.
+
+### Text processing providers
+
+So far, the [Local Large language model](https://github.com/nextcloud/llm2#readme)
+and the [OpenAi/LocalAI integration](https://apps.nextcloud.com/apps/integration_openai) apps
+include text processing providers to:
+* Summarize
+* Extract topics
+* Generate a headline
+* Get an answer from a free prompt
+* Reformulate (OpenAi/LocalAi only)
+* Context writer: Generate text with a specified style. The style can be described or provided via an example text.
+
+### Text to image (Image generation)
+
+Known providers:
+* [OpenAi/LocalAI integration](https://apps.nextcloud.com/apps/integration_openai)
+* [Text2Image Stable Diffusion](https://apps.nextcloud.com/apps/text2image_stablediffusion)
+
+### Speech to text (Audio transcription)
+
+Known providers:
+* [OpenAi/LocalAI integration](https://apps.nextcloud.com/apps/integration_openai)
+* [Local Whisper Speech-To-Text](https://apps.nextcloud.com/apps/stt_whisper)
+
+More details on how to set this up in the [admin docs](https://docs.nextcloud.com/server/latest/admin_manual/ai/index.html) => Appen ger ett gränssnitt för Nextclouds textbearbetningsfunktion.
+
+Användare kan starta AI-uppgifter, få en avisering när de är klara och se resultaten.
+Assistenten finns även i andra appar, till exempel Text, så att du enkelt kan bearbeta delar av ett dokument.
+
+Mer information om assistentens OCS-API och möjligheterna att integrera gränssnittet finns i
+[utvecklardokumentationen](https://github.com/nextcloud/assistant/raw/main/docs/developer)
+
+### Så använder du assistenten
+
+Ett nytt alternativ visas i menyn till höger i sidhuvudet. När du klickar på det öppnas assistenten, där du kan välja en uppgiftstyp och
+ange vilka indata som ska bearbetas.
+
+Uppgiften kan köras direkt eller schemaläggas beroende på AI-leverantörens uppskattade bearbetningstid.
+När en uppgift schemaläggs körs den som ett bakgrundsjobb. När den är klar får du en avisering
+som du kan öppna för att visa resultatet.
+
+Andra appar kan integreras med assistenten. Text kan till exempel visa en knapp bredvid varje stycke
+så att du direkt kan välja en uppgiftstyp för att bearbeta stycket. När du väljer uppgift på det här sättet öppnas assistenten med uppgiften
+förvald och texten angiven som indata.
+
+Mer information och skärmbilder finns i [användardokumentationen](https://github.com/nextcloud/assistant/raw/main/docs/user).
+
+## Funktioner
+
+Listan över tillgängliga uppgifter i assistenten beror på vilka leverantörer som installerats via andra appar.
+Det innebär att du själv kan välja vilken tjänst eller programvara som faktiskt ska köra dina AI-uppgifter.
+
+### Leverantörer för textbearbetning
+
+Hittills har apparna [Lokal stor språkmodell](https://github.com/nextcloud/llm2#readme)
+och [integreringen med OpenAI/LocalAI](https://apps.nextcloud.com/apps/integration_openai)
+textbearbetningsleverantörer som kan:
+* Sammanfatta
+* Extrahera ämnen
+* Skapa rubriker
+* Besvara valfria instruktioner
+* Omformulera (endast OpenAI/LocalAI)
+* Skriva kontext: skapa text i en viss stil. Stilen kan beskrivas eller anges med en exempeltext.
+
+### Text till bild (bildgenerering)
+
+Kända leverantörer:
+* [OpenAI/LocalAI-integrering](https://apps.nextcloud.com/apps/integration_openai)
+* [Text2Image Stable Diffusion](https://apps.nextcloud.com/apps/text2image_stablediffusion)
+
+### Tal till text (ljudtranskribering)
+
+Kända leverantörer:
+* [OpenAI/LocalAI-integrering](https://apps.nextcloud.com/apps/integration_openai)
+* [Lokal Whisper Speech-To-Text](https://apps.nextcloud.com/apps/stt_whisper)
+
+Mer information om hur du konfigurerar detta finns i [administratörsdokumentationen](https://docs.nextcloud.com/server/latest/admin_manual/ai/index.html) [corrected]
+205: Select global skills folder => Välj global mapp för färdigheter [reviewed; retained]
+206: No folder selected => Ingen mapp har valts [reviewed; retained]
+207: Global skills folder updated => Den globala mappen för färdigheter har uppdaterats [reviewed; retained]
+208: Failed to set global skills folder => Det gick inte att ange den globala mappen för färdigheter [reviewed; retained]
+209: Assistant admin options saved => Administratörsalternativen för Assistant har sparats [reviewed; retained]
+210: Failed to save assistant admin options => Det gick inte att spara administratörsalternativen för Assistant [reviewed; retained]
+211: Find more details on how to set up Assistant and recommended backends in the Administration documentation. => Mer information om hur Assistant konfigureras och vilka serverlösningar som rekommenderas finns i administratörsdokumentationen. [corrected]
+212: Administration documentation => Administratörsdokumentation [reviewed; retained]
+213: The sticker generation feature won`t work without being able to generate images. Please install and enable a "Generate image" provider or disable the "Generate sticker" task type. => Funktionen för att skapa dekaler fungerar inte utan stöd för bildgenerering. Installera och aktivera en leverantör för ”Skapa bild” eller inaktivera uppgiftstypen ”Skapa dekal”. [corrected]
+214: Select which features you want to enable => Välj vilka funktioner du vill aktivera [reviewed; retained]
+215: Nextcloud Assistant in header => Nextcloud Assistant i sidhuvudet [reviewed; retained]
+216: AI text generation in the smart picker => AI-textgenerering i smartväljaren [reviewed; retained]
+217: Text-to-image in the smart picker => Text-till-bild i smartväljaren [reviewed; retained]
+218: Text-to-sticker in the smart picker => Text-till-dekal i smartväljaren [reviewed; retained]
+219: Speech-to-text in the smart picker => Tal-till-text i smartväljaren [reviewed; retained]
+220: To be able to use the Assistant, please install at least one AI task processing provider. => Installera minst en leverantör för bearbetning av AI-uppgifter för att kunna använda Assistant. [reviewed; retained]
+221: To enable text generation in the smart picker, please install an AI task processing provider for the "Free text to text prompt" task type: => Installera en leverantör för bearbetning av AI-uppgifter av typen ”Fritextinstruktion för textgenerering” för att aktivera textgenerering i smartväljaren: [corrected]
+222: To enable the sticker generation picker or the image generation picker, please install and enable a "Generate image" provider: => Installera och aktivera en leverantör av typen ”Skapa bild” för att aktivera väljaren för dekal- eller bildgenerering: [corrected]
+223: To enable speech-to-text in the smart picker, please install and enable a "Transcribe audio" provider: => Installera och aktivera en leverantör av typen ”Transkribera ljud” för att aktivera tal-till-text i smartväljaren: [corrected]
+224: Data folder => Datamapp [reviewed; retained]
+225: Name of the folder the assistant creates in the files of each user to store generated content. Users can override this in their personal settings. Changing it does not rename folders that already exist. => Namnet på den mapp som assistenten skapar i varje användares filer för att lagra genererat innehåll. Användarna kan åsidosätta detta i sina personliga inställningar. Om du ändrar det byts inte namn på mappar som redan finns. [reviewed; retained]
+226: Default data folder name => Standardnamn på datamapp [reviewed; retained]
+227: "{user}" is a placeholder for the user's display name. => "{user}" är en platshållare för användarens visningsnamn. [reviewed; retained]
+228: Chat User Instructions for Chat Completions => Användarinstruktioner för chattgenerering [corrected]
+229: It is passed on to the LLM for it to better understand the context. => De skickas till språkmodellen så att den bättre kan förstå sammanhanget. [corrected]
+230: "{user}" is a placeholder for the user's display name here as well. => "{user}" är även här en platshållare för användarens visningsnamn. [reviewed; retained]
+231: When chatting through the Context Agent, these instructions are added to the agent's own instructions (requires Context Agent 2.10.0 or later). => När du chattar via Context Agent läggs dessa instruktioner till i agentens egna instruktioner (kräver Context Agent 2.10.0 eller senare). [reviewed; retained]
+232: Chat User Instructions for Title Generation => Användarinstruktioner för generering av chattrubriker [corrected]
+233: It is passed on to the LLMs to better generate a chat title => De skickas till språkmodellerna för att skapa en bättre chattrubrik [corrected]
+234: Last N messages to consider for chat completions => De senaste N meddelandena som ska beaktas vid chattgenerering [corrected]
+235: This includes the user instructions and the LLM's messages => Detta omfattar användarinstruktionerna och språkmodellens meddelanden [corrected]
+236: Number of messages to consider for chat completions (excluding the user instructions, which is always considered) => Antal meddelanden som ska beaktas vid chattgenerering (användarinstruktionerna räknas inte in, eftersom de alltid beaktas) [corrected]
+237: Global Agent Skills => Globala agentfärdigheter [reviewed; retained]
+238: Select a folder containing skills (sub-folders, each holding a SKILL.md file). These will be available to all users in addition to their personal skills in "Chat with AI". The folder is resolved from the filesystem of the admin who set it. => Välj en mapp som innehåller färdigheter (undermappar som var och en innehåller en SKILL.md-fil). Dessa blir tillgängliga för alla användare utöver deras personliga färdigheter i ”Chatta med AI”. Mappsökvägen tolkas utifrån filsystemet hos den administratör som valde den. [corrected]
+239: Selected folder => Vald mapp [reviewed; retained]
+240: Set by => Angiven av [reviewed; retained]
