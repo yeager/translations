@@ -120,3 +120,6 @@ Nästa Nextcloud-resurs enligt API-ordningen är `core`. Snapshoten hade 624 rad
 
 
 `dav`-batch 3 (2026-12-13): rader 81–120, 40/40 beslut dokumenterade. Trettio ändringar av återkommande kalenderregler skickades och readback-verifierades; 0 låsta. Kvar i DAV: 282 rader.
+
+
+`dav`-batch 4 (2026-12-13): rader 121–160, 40/40 beslut dokumenterade. Tio korrigeringar skickades och readback-verifierades; 0 låsta. Kvar i DAV: 242 rader.
