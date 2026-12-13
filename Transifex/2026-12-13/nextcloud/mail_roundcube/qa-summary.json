@@ -1,0 +1,41 @@
+{
+  "review_date": "2026-12-14",
+  "tools": {
+    "svlang": "0.3.4",
+    "hunspell": "1.7.3, sv_SE dictionary",
+    "l10n-lint": "1.23.35",
+    "msgfmt": "gettext"
+  },
+  "results": {
+    "row_decisions": 127,
+    "api_readback_rows": 127,
+    "net_target_changes": 44,
+    "empty_targets": 0,
+    "placeholder_mismatches": 0,
+    "l10n_lint_errors": 0,
+    "msgfmt_structure_errors": 0,
+    "tmx_xml_parse": "pass"
+  },
+  "accepted_findings": [
+    {
+      "tool": "svlang skrivregler / l10n-lint",
+      "finding": "space-before-punctuation near .%3$s",
+      "disposition": "False positive caused by the literal dot that introduces a file-extension placeholder; source and target both require the dot."
+    },
+    {
+      "tool": "l10n-lint",
+      "finding": "boundary-character-mismatch at the start of a status message",
+      "disposition": "Intentional Swedish quotation marks around the setting key placeholder."
+    },
+    {
+      "tool": "svlang check",
+      "finding": "long-text notices and identifiera anglicism suggestion",
+      "disposition": "Long notices faithfully translate similarly long technical source text; identifiera is appropriate for detected archive format."
+    },
+    {
+      "tool": "Hunspell sv_SE",
+      "finding": "unknown tokens",
+      "disposition": "Names, protocol/technical terms, source identifiers, placeholders and valid Swedish compounds; raw tokens are retained in hunspell-sv-unknown-final.txt for audit."
+    }
+  ]
+}
