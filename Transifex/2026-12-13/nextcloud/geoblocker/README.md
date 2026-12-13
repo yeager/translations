@@ -1,0 +1,7 @@
+# Nextcloud GeoBlocker
+
+334/334 rader radgranskade den 2026-12-13. 37 korrigeringar skickades till Transifex och verifierades genom återläsning från API:t. Färsk avstämning visar 0 tomma mål, 0 saknade/stale rader och 0 skillnader i källa eller mål. Inga granskningsflaggor ändrades.
+
+Granskningen omfattade felmeddelanden, geolokaliseringsinställningar, beskrivningstext, plural-/fragmentform, platshållare och alla landsnamn. Landsnamn har stämts av mot [Skatteverkets landskoder](https://www.skatteverket.se/foretag/skatterochavdrag/kontrolluppgifter/kontrolluppgifterinternationellt/landskoder.4.361dc8c15312eff6fd147ce.html), bland annat Storbritannien och Nordirland, Saint-namnen, Macao, Palestina och Sint Maarten. TMX-posterna är infogade i den samlade Nextcloud-TMX-filen.
+
+QA: `msgfmt --check` passerade och `svlang skrivregler` gav 0 träffar. `l10n-lint` gav 0 fel och 3 varningar för de etablerade kortnamnen Iran, Laos och USA. Övriga informationsnotiser gäller landsnamn där den svenska officiella formen avviker i längd från den engelska källformen. Hunspell flaggade 33 produktnamn, främmande ortnamn och tekniska sammansättningar; inga ord lades till i ordlistan. Termval kontrollerades även mot [Swedish FOSS Terminology](https://github.com/yeager/swedish-foss-terminology/blob/main/termbank-flat.csv): `Access Rights` → `åtkomsträttigheter`, `Allowlist` → `tillåtelselista`, `Blocklist` → `blocklista`, `Credentials` → `autentiseringsuppgifter` och `Country not found` → `landet kunde inte hittas`.

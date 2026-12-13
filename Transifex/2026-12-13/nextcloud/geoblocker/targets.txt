@@ -1,0 +1,347 @@
+Uppdateringen kan inte genomföras. 
+Uppdateringen kan genomföras. 
+Uppdatering pågår. 
+Uppdateringsstatusen är okänd. 
+Det gick inte att fastställa tjänstens status.
+Inget databasdatum är tillgängligt.
+Databasfilens plats är inte tillgänglig!
+Uppdateringsstatusen är inte tillgänglig!
+Ditt inloggningsförsök från landet ”%s” blockeras av Nextcloud-appen GeoBlocker. Kontakta administratören om detta orsakar problem.
+OK. Den här tjänsten returnerar alltid ”%s” för ”Landet kunde inte hittas”.
+OK.
+FEL: Tjänsten verkar inte vara installerad på värden där Nextcloud-servern körs, inte vara åtkomlig för webbservern eller vara felaktigt konfigurerad (är databasen tillgänglig för både IPv4 och IPv6?). Funktionen exec() kan också vara inaktiverad i php.ini.
+Det gick inte att fastställa databasens datum!
+lokal
+standard
+FEL: Ett okänt problem har uppstått med tjänsten.
+FEL: Landet kan inte hittas.
+FEL: Databasen är ogiltig, har fel åtkomsträttigheter eller ligger inte på %s.
+FEL: Ogiltigt argument.
+FEL: ”geoip2.phar” verkar inte ligga på rätt plats eller ha rätt åtkomsträttigheter.
+Databasen innehåller inga poster. Kör en uppdatering.
+FEL:
+OK
+IPv6 fungerar bara på system med 64 bitar eller mer. Kom ihåg att uppdatera databasen igen när systemet uppgraderas till 64 bitar.
+Databasen uppdateras för närvarande. Under uppdateringen kan tjänsten användas med de senast giltiga uppgifterna.
+Det senaste uppdateringsförsöket slutade med ett fel, men tjänsten kan användas med de senast giltiga uppgifterna.
+Senaste felmeddelandet:
+PHP-tillägget GMP måste installeras.
+Databasen har inte initierats. Kör en uppdatering.
+Databasen initieras. Vänta tills uppdateringen är klar. Det kan ta flera minuter.
+Databasen är skadad. Kör uppdateringen igen.
+Något saknas.
+Ingen databas är tillgänglig!
+Inga giltiga poster kunde läsas för regionen ”%s”. RIR-organisationen kan ha ändrat filformatet.
+Fel antal IPv4-poster lästes för regionen ”%s”. Antalet skulle ha varit %d men var %d.
+Fel antal IPv6-poster lästes för regionen ”%s”. Antalet skulle ha varit %d men var %d.
+Ett undantag inträffade under uppdateringen av regionen ”%s”: %s
+Ogiltigt filhandtag för regionen ”%s”. Internetanslutningen förlorades troligen under uppdateringen.
+"allow_url_fopen" måste vara tillåtet i php.ini.
+En internetanslutning måste vara tillgänglig.
+IPv6 ingår inte på system med mindre än 64 bitar.
+Aktuellt antal poster:
+Uppdateringen har ett odefinierat tillstånd. Kontakta utvecklaren.
+GeoBlocker
+Blockerar användare utifrån vilket land deras IP-adress uppskattas höra till.
+Det här är ett gränssnitt till tjänster för geografisk lokalisering som gör det möjligt att blockera (beta), fördröja (beta) och logga inloggningsförsök från angivna länder.
+Inloggningsförsök från IP-adresser i det lokala nätverket blockeras, fördröjs eller loggas aldrig.
+I den nuvarande versionen visas inloggningssidan normalt för alla, oavsett land. Inloggningsförsök med ett användarnamn som inte finns misslyckas också som vanligt, oavsett land.
+En felaktig Nextcloud-konfiguration, särskilt i en container, kan göra att all åtkomst verkar komma från en IP-adress i det lokala nätverket.
+Hur korrekt ett land kan fastställas utifrån en IP-adress beror helt på vilken tjänst som används.
+
+Länder kan anges med en tillåtelselista eller en blocklista.
+
+Tillgängliga tjänster för geografisk lokalisering:
+- Geoiplookup (lokalt program på värden)
+- MaxMind GeoLite2 (lokal databas som nås via PHP-API)
+- Data från regionala internetregister (en Nextcloud-SQL-databas som byggs upp med data som laddas ned från RIR-servrarnas FTP-servrar)
+
+I README-filen i kodförrådet på GitHub (hemsida till höger) finns hjälp med att konfigurera tjänsterna för geografisk lokalisering.
+Läser in
+Det här är ett gränssnitt till tjänster för geografisk lokalisering som gör det möjligt att blockera (beta), fördröja (beta) och logga inloggningsförsök från angivna länder. 
+Inloggningsförsök från IP-adresser i det lokala nätverket blockeras, fördröjs eller loggas aldrig.
+I den nuvarande implementeringen visas inloggningssidan normalt för alla oavsett land. Inloggningsförsök med en användare som inte finns misslyckas också som vanligt oavsett land.
+En felaktig Nextcloud-konfiguration, särskilt i en container, kan göra att all åtkomst ser ut att komma från en IP-adress i det lokala nätverket.
+Om du ansluter från ett externt nätverk ska detta vara en extern IP-adress:
+är lokal.
+är extern.
+Hur korrekt ett land kan fastställas utifrån en IP-adress beror helt på vilken tjänst som används.
+Hjälp med att konfigurera tjänsterna för geografisk lokalisering finns i README-filen i
+kodförråd
+Tjänst
+Välj den tjänst som ska användas för att fastställa landet utifrån IP-adressen:
+Status för den valda tjänsten: 
+Databasens datum: 
+Konfiguration av den valda tjänsten: 
+Databasens plats (fullständig sökväg inklusive filnamn):
+Uppdatera databasen
+Val av länder
+Välj urvalsläge
+Endast de valda länderna blockeras (blocklista)
+Alla länder utom de valda blockeras (tillåtelselista)
+Välj länder från listan
+Följande länder valdes i listan ovan: 
+Åtgärd
+Om ett inloggningsförsök upptäcks från något av de valda länderna loggas försöket med följande information
+(tänk på dataskyddsfrågor beroende på din loggningsstrategi)
+med IP-adress
+med landskod
+med användarnamn
+Dessutom kan inloggningsförsöket fördröjas och blockeras.
+(betaversion)
+Aktivera fördröjning av inloggningsförsök från IP-adresser i de angivna länderna.
+(30 sekunder)
+Aktivera blockering av inloggningsförsök från IP-adresser i de angivna länderna.
+Test
+Alternativ för att testa om GeoBlocker fungerar som förväntat:
+Nästa inloggningsförsök för användaren ”%s” simuleras som om det kom från följande IP-adress:
+LANDET KUNDE INTE HITTAS
+Andorra
+Förenade Arabemiraten
+Afghanistan
+Antigua och Barbuda
+Anguilla
+Albanien
+Armenien
+Angola
+Antarktis
+Argentina
+Amerikanska Samoa
+Österrike
+Australien
+Aruba
+Åland
+Azerbajdzjan
+Bosnien och Hercegovina
+Barbados
+Bangladesh
+Belgien
+Burkina Faso
+Bulgarien
+Bahrain
+Burundi
+Benin
+Saint Barthélemy
+Bermuda
+Brunei
+Bolivia
+Karibiska Nederländerna
+Brasilien
+Bahamas
+Bhutan
+Bouvetön
+Botswana
+Belarus
+Belize
+Kanada
+Kokosöarna
+Demokratiska republiken Kongo
+Centralafrikanska republiken
+Republiken Kongo
+Schweiz
+Elfenbenskusten
+Cooköarna
+Chile
+Kamerun
+Kina
+Colombia
+Costa Rica
+Kuba
+Kap Verde
+Curaçao
+Julön
+Cypern
+Tjeckien
+Tyskland
+Djibouti
+Danmark
+Dominica
+Dominikanska republiken
+Algeriet
+Ecuador
+Estland
+Egypten
+Västsahara
+Eritrea
+Spanien
+Etiopien
+Finland
+Fiji
+Falklandsöarna
+Mikronesien
+Färöarna
+Frankrike
+Gabon
+Storbritannien och Nordirland
+Grenada
+Georgien
+Franska Guyana
+Guernsey
+Ghana
+Gibraltar
+Grönland
+Gambia
+Guinea
+Guadeloupe
+Ekvatorialguinea
+Grekland
+Sydgeorgien och Sydsandwichöarna
+Guatemala
+Guam
+Guinea-Bissau
+Guyana
+Hongkong
+Heardön och McDonaldöarna
+Honduras
+Kroatien
+Haiti
+Ungern
+Indonesien
+Irland
+Israel
+Isle of Man
+Indien
+Brittiska territoriet i Indiska oceanen
+Irak
+Iran
+Island
+Italien
+Jersey
+Jamaica
+Jordanien
+Japan
+Kenya
+Kirgizistan
+Kambodja
+Kiribati
+Komorerna
+Saint Kitts och Nevis
+Nordkorea
+Sydkorea
+Kuwait
+Caymanöarna
+Kazakstan
+Laos
+Libanon
+Saint Lucia
+Liechtenstein
+Sri Lanka
+Liberia
+Lesotho
+Litauen
+Luxemburg
+Lettland
+Libyen
+Marocko
+Monaco
+Moldavien
+Montenegro
+Saint Martin (Frankrike)
+Madagaskar
+Marshallöarna
+Nordmakedonien
+Mali
+Myanmar
+Mongoliet
+Macao
+Nordmarianerna
+Martinique
+Mauretanien
+Montserrat
+Malta
+Mauritius
+Maldiverna
+Malawi
+Mexiko
+Malaysia
+Moçambique
+Namibia
+Nya Kaledonien
+Niger
+Norfolkön
+Nigeria
+Nicaragua
+Nederländerna
+Norge
+Nepal
+Nauru
+Niue
+Nya Zeeland
+Oman
+Panama
+Peru
+Franska Polynesien
+Papua Nya Guinea
+Filippinerna
+Pakistan
+Polen
+Saint Pierre och Miquelon
+Pitcairnöarna
+Puerto Rico
+Palestina
+Portugal
+Palau
+Paraguay
+Qatar
+Réunion
+Rumänien
+Serbien
+Ryssland
+Rwanda
+Saudiarabien
+Salomonöarna
+Seychellerna
+Sudan
+Sverige
+Singapore
+Saint Helena
+Slovenien
+Svalbard och Jan Mayen
+Slovakien
+Sierra Leone
+San Marino
+Senegal
+Somalia
+Surinam
+Sydsudan
+São Tomé och Príncipe
+El Salvador
+Sint Maarten (Nederländerna)
+Syrien
+Eswatini
+Turks och Caicosöarna
+Tchad
+Franska sydterritorierna
+Togo
+Thailand
+Tadzjikistan
+Tokelau
+Östtimor
+Turkmenistan
+Tunisien
+Tonga
+Turkiet
+Trinidad och Tobago
+Tuvalu
+Taiwan
+Tanzania
+Ukraina
+Uganda
+Små avlägset belägna öar (USA)
+USA
+Uruguay
+Uzbekistan
+Vatikanstaten
+S:t Vincent och Grenadinerna
+Venezuela
+Brittiska Jungfruöarna
+Amerikanska Jungfruöarna
+Vietnam
+Vanuatu
+Wallis och Futunaöarna
+Samoa
+Jemen
+Mayotte
+Sydafrika
+Zambia
+Zimbabwe
