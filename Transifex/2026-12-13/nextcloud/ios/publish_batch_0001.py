@@ -10,7 +10,7 @@ def gh(endpoint,method='GET',body=None):
  if p.returncode:raise RuntimeError('gh api failed: '+p.stderr[-1000:])
  return json.loads(p.stdout) if p.stdout.strip() else None
 repo='yeager/translations';planpath='Transifex/PLAN.md';plan=gh(f'repos/{repo}/contents/{planpath}?ref=main');text=base64.b64decode(plan['content']).decode()
-note='`ios` (Nextcloud) pågående 2026-12-13: 35 tidigare tomma rader granskades och skickades 2026-12-12; batch 1–4 granskade ytterligare 400 rader och skickade 92 korrigeringar med API-readback. Sammanlagt 435/817 rader radgranskade, 127 mål tillagda eller korrigerade, 0 tomma live-mål. TMX uppdaterad i roten på `yeager/swedish-tm`. Fortsätt med batch 5. `integration_zulip` saknar GitHub-releaser; `integration_reddit`, `integration_replicate` och `integration_zammad` har senaste releaser äldre än 24 månader och `integration_tmdb`/`integration_watsonx` saknar releaser; dessa resurser lämnades orörda. Shattered Pixel Dungeon förblir pausat.'
+note='`ios` (Nextcloud) pågående 2026-12-13: 35 tidigare tomma rader granskades och skickades 2026-12-12; batch 1–5 granskade ytterligare 500 rader och skickade 121 korrigeringar med API-readback. Sammanlagt 535/817 rader radgranskade, 156 mål tillagda eller korrigerade, 0 tomma live-mål. TMX uppdaterad i roten på `yeager/swedish-tm`. Fortsätt med batch 6. `integration_zulip` saknar GitHub-releaser; `integration_reddit`, `integration_replicate` och `integration_zammad` har senaste releaser äldre än 24 månader och `integration_tmdb`/`integration_watsonx` saknar releaser; dessa resurser lämnades orörda. Shattered Pixel Dungeon förblir pausat.'
 text=re.sub(r'`ios` \(Nextcloud\) pågående 2026-12-13:[^\n]*',note,text)
 changes={planpath:text.encode()}
 for f in sorted(D.iterdir()):
