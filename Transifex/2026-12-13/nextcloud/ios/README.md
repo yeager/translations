@@ -1,7 +1,7 @@
-# Nextcloud iOS — pågående radgranskning
+# Nextcloud iOS — granskningen slutförd
 
-- Totalt 817 strängar. 35 tidigare tomma rader granskades och skickades 2026-12-12; underlag finns i `../2026-12-12/nextcloud/ios/`.
-- Batch 1–6 har radgranskat 600 ytterligare strängar och skickat 127 rättningar. Sammanlagt 635/817 rader granskade och 162 mål tillagda eller korrigerade.
-- Färsk API-avstämning av hela resursen: 0 tomma mål; de 635 granskade raderna har inga ID-, käll- eller målskillnader. Reviewer- och proofread-flaggor ändras inte.
-- `msgfmt`, `svlang` och `l10n-lint` genomförs per batch. TMX uppdateras löpande i roten på `yeager/swedish-tm`.
-- Fortsätt med resterande rader i `ios-to-review.json` från position 601.
+- Alla 817/817 strängar har granskats rad för rad. De första 35 tomma målen granskades och skickades 2026-12-12; resterande 782 granskades 2026-12-13 i åtta batchar.
+- Dagens granskning korrigerade 165 översättningar. Tre engelska mål som tidigare hade markerats som översatta lokaliserades. De två tomma mål som hittades fylldes. Sammanlagt har 200 mål lagts till eller korrigerats.
+- Färsk API-avstämning: 0 tomma mål, saknade ID:n eller skillnader mellan granskade källor och mål. Reviewer- och proofread-flaggor ändrades inte.
+- `msgfmt`: godkänd; `svlang`: 0 problem; `l10n-lint`: 0 fel och 0 varningar. Hunspell flaggade 45 produktnamn, filnamnsmallar och giltiga sammansättningar; inga ordboksändringar behövdes.
+- TMX för iOS innehåller 817 enheter och 1634 segment, korrekt nästlade. Den aggregerade Nextcloud-TMX-filen innehåller 9644 enheter; samtliga valideras. Filerna ligger i roten på `yeager/swedish-tm`.
