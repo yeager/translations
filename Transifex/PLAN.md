@@ -129,3 +129,6 @@ Nästa Nextcloud-resurs enligt API-ordningen är `core`. Snapshoten hade 624 rad
 
 
 `dav`-batch 6 (2026-12-13): rader 201–240, 40/40 beslut dokumenterade. Översättningarna och platshållarna kontrollerades mot live-data; inga ändringar behövdes. Kvar i DAV: 162 rader.
+
+
+TMX-metadata QA 2026-12-13: rättade `x-resource` från `core` till `dav` i DAV-batcherna 2–4 och i sammanfogad Nextcloud-TMX.
