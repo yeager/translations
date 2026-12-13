@@ -147,3 +147,6 @@ TMX-metadata QA 2026-12-13: rättade `x-resource` från `core` till `dav` i DAV-
 
 
 `dav` slutförd 2026-12-13 efter full live-avstämning: 402/402 källrader har unika radbeslut och svensk måltext. 0 rader saknar beslut eller mål; 0 saknar readback/matchning; 0 tomma mål; 0 nya ID:n. 12 rader var redan markerade reviewed i Transifex, 390 inte. Inga reviewed-flaggor ändrades. Slutrapport: `Transifex/2026-12-13/nextcloud/dav/dav-final-reconciliation.json`. Nästa Nextcloud-resurs i API-ordning: `deck` (450 rader).
+
+
+`deck` aktiv 2026-12-13: 40/450 rader granskade (batch 1); 8 korrigeringar skickades, alla 40 readback-verifierade. `msgfmt` och `svlang skrivregler` passerade. Kvar i Deck: 410 rader.
