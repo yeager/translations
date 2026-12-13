@@ -224,3 +224,5 @@ Nästa i resursordningen är `files`, men den har redan full lokal dokumentation
 `files_libreofficeedit` (Nextcloud) slutförd 2026-12-13: 4/4 rader radgranskade, en korrigering skickad och verifierad. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_linkeditor`.
 
 `files_linkeditor` (Nextcloud) slutförd 2026-12-13: 31/31 rader radgranskade, fyra korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_lock`.
+
+`files_lock` (Nextcloud) slutförd 2026-12-13: 21/21 rader radgranskade, sju korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_mindmap`.
