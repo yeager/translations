@@ -59,3 +59,5 @@ Dagens Nextcloud-underlag omfattar 210 rader i fyra resurser (`settings-1` 32, `
 Nästa Nextcloud-resurs enligt API-ordningen är `core`. Snapshoten hade 624 rader: 37 tomma mål fylldes och readback-verifierades 2026-12-12; 587 befintligt översatta rader saknar fortfarande per-rad granskningsbevis. Avstäm de 37 tidigare ID/källhasharna först och fortsätt sedan med de återstående raderna.
 
 Nästa Nextcloud-resurs enligt API-ordningen är `core`. Snapshoten hade 624 rader: 37 tomma mål fylldes och readback-verifierades 2026-12-12; 587 befintligt översatta rader saknar fortfarande per-rad granskningsbevis. Avstäm de 37 tidigare ID/källhasharna först och fortsätt sedan med de återstående raderna.
+
+`core`-avstämning 2026-12-13: 34/37 tidigare radbeslut matchade live, 3 driftposter reviderades. Av de 587 rader utan tidigare radbevis granskades första batchen på 40; 1 ändring skrevs och lästes tillbaka, 2 förbättringar blockerades av Transifex eftersom raderna redan är markerade reviewed. Kvar i `core`: 547 rader utan radbevis, plus de 2 dokumenterade skrivlåsta posterna. Core-TMX ingår nu i Nextclouds samlade TMX.
