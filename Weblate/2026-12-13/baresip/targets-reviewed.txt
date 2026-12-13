@@ -1,0 +1,160 @@
+- Åtgärdade en krasch som kan inträffa när ett SMS tas emot medan appen baresip inte körs
+- Kontrollera att det finns en UA för AoR för att undvika en eventuell krasch
+- Rättade visningen av utgående samtal när kontaktens samtalsåtgärd är ”Visa”
+- Åtgärdade flera problem med mobilsamtal som rings från en extern uppringare
+- Ring direkt till angiven destination om inget kontaktförslag har valts
+- Avkoda inte %23 till # i användardelen av en SIP-URI
+- Nya översättningar (tjeckiska)
+- Förhindra möjliga krascher när du navigerar till skärmar utan konto
+- Förhindra krascher på grund av kapplöpningsvillkor vid inläsning av konfigurationen
+- Undvik att appen kraschar när en extern app skickar SMS/MMS via baresip
+- Anropa StartForeground utan fördröjning för att undvika krascher kopplade till aviseringar om inkommande samtal eller meddelanden
+- Hantera avslutningen av appen baresip korrekt för att undvika krascher och förlorade konton
+- Använd standardiserad förgrundsavisering för att undvika eventuell krasch
+- Kontrollera att samtalet fortfarande är aktivt innan du skickar en DTMF-siffra
+- Lade till kontroller av NULL-värden i åtgärder som rör kontaktnamn
+- Undvik en möjlig krasch genom att anropa ua_hangup från CoroutineScope
+- Undvik en möjlig krasch genom att ta bort anropen till bitmap.recycle()
+- Ta inte bort mobilkontot om SIM-kortet finns men ännu inte är redo
+- Skapa inte UserAgent två gånger när du lägger till ett nytt konto
+- Lade till en behörighetskontroll i funktionen loadAndroidContacts
+- Åtgärdade en krasch som orsakades av kontots STUN-URI
+- Lade till alternativet Konferenssamtal för konton
+- Lade till behörigheten ACCESS_LOCAL_NETWORK för API 37
+- Åtgärdade problem vid uppgradering av baresip-appen genom att byta namn på PSTN-kontots identifierare
+- Uppdaterade den fullständiga beskrivningen
+- Översatt med Weblate (svenska och kinesiska)
+- Kopiera samtal från systemets samtalslogg till baresips samtalshistorik när inställningen Standardtelefonapp är aktiverad
+- Lade till en indikator som visar när ett utgående SMS har skickats
+- Lade till säkerhetskontroller för att säkerställa att användaragenten fortfarande är aktiv och förebygga potentiella krascher
+- Rättade statusuppdateringen för skickade SIP-meddelanden
+- Lade till skyddsåtgärder i nätverksrelaterade API-funktioner
+- Nya översättningar (svenska)
+- Undvik potentiella krascher genom att använda aviseringar om kontostatus som följer standarderna
+- Undvik krascher kopplade till aviseringar om kontostatus
+- Lade till en ringsignalsinställning för konton och förbättrade den globala ljudinställningen för ringsignaler
+- Lade till en ljudrelaterad korrigering från uppströmsprojektet
+- Höjde API-nivån för mål-SDK:n till 37 (Android 17)
+- Nya översättningar (kinesiska och svenska)
+- Lade till skyddsåtgärder för samtal, nätverk och DNS för att förebygga möjliga krascher
+- Fler skyddsåtgärder infördes för att förhindra krascher till följd av kapplöpningsvillkor
+- Nya översättningar (svenska)
+Baresip är en säkerhetsinriktad kommunikationsapp med öppen källkod för Android. Från början hade appen bara stöd för SIP-baserade VoIP-samtal och meddelanden. Nu kan baresip även väljas som Androids standardapp för mobilsamtal och meddelanden. Appen har också integrerade kontakter. Vid VoIP-samtal finns konferenssamtal, avisering om röstmeddelanden samt obevakad och assisterad samtalskoppling.
+
+Vid VoIP-samtal kan ljudet kodas med AMR-, Codec2-, G.729-, G.722-, G.722.1-, iLBC-, Opus- eller PCMU/PCMA-kodekar. Säkerheten bygger på SIP-signalering via TLS eller WSS och mediekapsling med ZRTP eller (DTLS) SRTP.
+
+Baresip-appen kan installeras på Android-enheter med Android 9 eller senare men ljudbuggar i Android-versioner före 11 kan orsaka krascher. Mobilsamtal och meddelanden kräver Android 10 eller senare. Om du behöver videosamtal kan du i stället installera systerappen baresip+.
+
+Källkoden finns på <a href="https://github.com/juha-h/baresip-studio">GitHub</a>, där du även kan rapportera problem.
+<h1>App för SIP-samtal, mobilsamtal och meddelanden, baserad på
+<a href="https://github.com/baresip/baresip">baresip</a>-biblioteket</h1>
+<br>
+<p>Juha Heinanen &lt;jh@tutpro.com&gt;</p>
+<p>Version %1$s</p>
+<br>
+<h2>Användningstips</h2>
+<ul>
+<li>Kontrollera att standardvärdena i inställningarna för baresip uppfyller
+dina behov (tryck på objektrubrikerna för hjälp).</li>
+<li>Om enheten har SIM-kort och du vill använda baresip för mobilsamtal aktiverar du inställningen
+Standardapp för telefoni. Då skapas ett mobilkonto för mobilsamtal.</li>
+<li>Skapa sedan ett eller flera SIP-konton under Konton (tryck återigen på objektrubrikerna för hjälp).</li>
+<li>Registreringsstatus för ett konto visas med en färgad punkt: grön
+(registreringen lyckades), gul (registrering pågår),
+röd (registreringen misslyckades), vit (registreringen har inte aktiverats).</li>
+<li>Tryck på statuspunkten för att gå direkt till kontokonfigurationen.</li>
+<li>Ett långt tryck på ikonerna i baresips fält visar information om ikonerna.</li>
+<li>Ett svep nedåt omregistrerar det konto som visas.</li>
+<li>Ett långt tryck på kontot som visas aktiverar eller inaktiverar kontots registrering.</li>
+<li>Svep åt vänster eller höger för att växla mellan kontona.</li>
+<li>Den tidigare samtalspartnern kan väljas igen genom att trycka på samtalsikonen när Mottagare är tom.</li>
+<li>Samtals- och meddelandemotparter kan läggas till bland kontakterna med långa tryck.</li>
+<li>Du kan också använda långa tryck för att ta bort samtal, chattar, meddelanden och kontakter.</li>
+<li>Tryck eller långt tryck på kontaktikonen kan användas för att
+installera eller ta bort en bildavatar.</li>
+<li>Ett långt tryck på en ljudkodek kan användas för att aktivera eller inaktivera kodeken.</li>
+<li>Se <a href="https://github.com/juha-h/baresip-studio/wiki">wikin</a> för mer information.</li>
+</ul>
+<h2>Integritetspolicy</h2>
+<p>Integritetspolicyn finns
+<a href="https://raw.githubusercontent.com/juha-h/baresip-studio/master/PrivacyPolicy.txt">här</a>.</p>
+<br>
+<h2>Källkod</h2>
+<p>Källkoden finns på <a href="https://github.com/juha-h/baresip-studio">GitHub</a>,
+där problem också kan rapporteras.</p>
+<br>
+<h2>Översättningar</h2>
+<p>Översättningarna sköts via baresips projekt på
+<a href="https://hosted.weblate.org/projects/baresip/">Weblate</a>.</p>
+<br>
+<h2>Licenser</h2>
+<ul>
+<li><b>BSD-3-Clause</b> med undantag för följande:</li>
+<li><b>Apache 2.0</b> för AMR-kodekar, MMS och TLS-säkerhet</li>
+<li><b>AGPLv4</b> för ZRTP-mediekryptering</li>
+<li><b>GNU LGPL 2.1</b> för Codec2-kodeken</li>
+<li><b>Free</b> för G.722-kodeken</li>
+<li><b>GNU GPLv3</b> för G.729-kodeken</li>
+</ul>
+<h1>App för SIP-samtal, mobilsamtal och meddelanden, baserad på
+<a href="https://github.com/baresip/baresip">baresip</a>-biblioteket</h1>
+<br>
+<p>Juha Heinanen &lt;jh@tutpro.com&gt;</p>
+<p>Version %1$s</p>
+<br>
+<h2>Användningstips</h2>
+<ul>
+<li>Kontrollera att standardvärdena i inställningarna för baresip+ uppfyller
+dina behov (tryck på objektrubrikerna för hjälp).</li>
+<li>Om enheten har SIM-kort och du vill använda baresip+ för mobilsamtal aktiverar du inställningen
+Standardapp för telefoni. Då skapas ett mobilkonto för mobilsamtal.</li>
+<li>Skapa sedan ett eller flera SIP-konton under Konton (tryck återigen på objektrubrikerna för hjälp).</li>
+<li>Registreringsstatus för ett konto visas med en färgad punkt: grön
+(registreringen lyckades), gul (registrering pågår),
+röd (registreringen misslyckades), vit (registreringen har inte aktiverats).</li>
+<li>Tryck på statuspunkten för att gå direkt till kontokonfigurationen.</li>
+<li>Ett långt tryck på ikonerna i baresip+s fält visar information om ikonerna.</li>
+<li>Ett svep nedåt omregistrerar det konto som visas.</li>
+<li>Ett långt tryck på kontot som visas aktiverar eller inaktiverar kontots registrering.</li>
+<li>Svep åt vänster eller höger för att växla mellan kontona.</li>
+<li>Den tidigare samtalspartnern kan väljas igen genom att trycka
+på samtalsikonen när Mottagare är tom.</li>
+<li>Samtals- och meddelandemotparter kan läggas till bland kontakterna med långa tryck.</li>
+<li>Du kan också använda långa tryck för att ta bort samtal, chattar, meddelanden och kontakter.</li>
+<li>Tryck eller långt tryck på kontaktikonen kan användas för att
+installera eller ta bort en bildavatar.</li>
+<li>Ett långt tryck på en ljud- eller videokodek kan användas för att aktivera eller inaktivera kodeken.</li>
+<li>Se <a href="https://github.com/juha-h/baresip-studio/wiki">wikin</a> för mer information.</li>
+</ul>
+<h2>Kända problem</h2>
+<ul>
+<li>Självbilden visas inte korrekt när videoströmmen är sendonly.</li>
+</ul>
+<h2>Integritetspolicy</h2>
+<p>Integritetspolicyn finns
+<a href="https://raw.githubusercontent.com/juha-h/baresip-studio/video/PrivacyPolicy.txt">här</a>.</p>
+<br>
+<h2>Källkod</h2>
+<p>Källkoden finns på <a href="https://github.com/juha-h/baresip-studio">GitHub</a>,
+där problem också kan rapporteras.</p>
+<br>
+<h2>Översättningar</h2>
+<p>Översättningarna sköts via baresips projekt på
+<a href="https://hosted.weblate.org/projects/baresip/">Weblate</a>.</p>
+<br>
+<h2>Licenser</h2>
+<ul>
+<li><b>BSD-3-Clause</b> med undantag för följande:</li>
+<li><b>Apache 2.0</b> för AMR-kodekar, MMS och TLS-säkerhet</li>
+<li><b>AGPLv4</b> för ZRTP-mediekryptering</li>
+<li><b>GNU LGPL 2.1</b> för Codec2-kodeken</li>
+<li><b>Free</b> för G.722-kodeken</li>
+<li><b>GNU GPLv3</b> för G.729-kodeken</li>
+<li><b>GNU GPLv2</b> för H.264- och H.265-kodekar</li>
+<li><b>AOMedia</b> för AV1-kodeken</li>
+</ul>
+För röstsamtal behöver baresip behörighet till ”Mikrofon”. Behörighet till ”Enheter i närheten” krävs för att hitta Bluetooth-mikrofoner och högtalare samt komma åt det lokala nätverket. Behörighet till ”Aviseringar” krävs för att visa aviseringar, och i Android 9 krävs behörighet till ”Lagring” för säkerhetskopiering och återställning.
+För röstsamtal behöver baresip+ behörighet till ”Mikrofon” och för videosamtal till ”Kamera”. Behörighet till ”Enheter i närheten” krävs för att hitta Bluetooth-mikrofoner och högtalare samt komma åt det lokala nätverket. Behörighet till ”Aviseringar” krävs för att visa aviseringar, och i Android 9 krävs behörighet till ”Lagring” för säkerhetskopiering och återställning.
+Om alternativet är markerat visas ikonen för konferenssamtal på huvudskärmen.
+Konferenssamtal
+Bildrutor per sekund
