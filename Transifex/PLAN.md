@@ -93,3 +93,6 @@ Nästa Nextcloud-resurs enligt API-ordningen är `core`. Snapshoten hade 624 rad
 
 
 `core`-batch 11 (2026-12-13): 40/40 nya rader granskade (uppdateringsflöde, lösenordsstyrka och installation). Tolv korrigeringar skickades och readback-verifierades. Kvar i core: 147 rader utan per-rad granskningsbevis efter batch 11 (37 äldre verifierade, 440 nya granskade).
+
+
+`core`-batch 12 (2026-12-13): 40/40 nya rader granskade (installation, databasanslutning och dialoger). Sju förbättringar föreslogs; fem skrevs och readback-verifierades, två nekades eftersom raderna redan är reviewed-låsta. Kvar i core: 107 rader utan per-rad granskningsbevis efter batch 12 (37 äldre verifierade, 480 nya granskade).
