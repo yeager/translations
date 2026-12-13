@@ -138,3 +138,6 @@ TMX-metadata QA 2026-12-13: rättade `x-resource` från `core` till `dav` i DAV-
 
 
 `dav`-batch 8 (2026-12-13): rader 281–320, 40/40 beslut dokumenterade. 12 korrigeringar skickades och alla 40 readback-verifierades; platshållare bevarade. Kvar i DAV: 82 rader.
+
+
+`dav`-batch 9 (2026-12-13): rader 321–360, 40/40 beslut dokumenterade. 7 korrigeringar skickades och alla 40 readback-verifierades; `msgfmt` och `svlang skrivregler` passerade. Kvar i DAV: 42 rader.
