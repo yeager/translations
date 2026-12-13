@@ -181,3 +181,5 @@ TMX-metadata QA 2026-12-13: rättade `x-resource` från `core` till `dav` i DAV-
 Nästa Nextcloud-resurs enligt färsk API-inventering (261 resurser): `dicomviewer`.
 
 `dicomviewer` slutförd 2026-12-13: 13/13 rader radgranskade, 3 korrigeringar skickade och verifierade. Färsk API-avstämning visar 0 tomma mål, 0 saknade/stale ID:n och 0 målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs i Transifex-ordning: `dokuwiki`.
+
+`dokuwiki` slutförd 2026-12-13: 47/47 rader radgranskade, 19 korrigeringar skickade och verifierade. Färsk API-avstämning visar 0 tomma mål, 0 saknade/stale ID:n och 0 målskillnader. Reviewerflaggor orörda. `msgfmt` och `svlang` passerade; `l10n-lint` flaggar endast det avsiktliga blanksteget före filändelseplatshållaren. Nästa resurs i Transifex-ordning: `end_to_end_encryption`.
