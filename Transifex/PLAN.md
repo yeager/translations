@@ -168,3 +168,6 @@ TMX-metadata QA 2026-12-13: rättade `x-resource` från `core` till `dav` i DAV-
 
 
 `deck` batch 7 (2026-12-13): rader 241–280, 40/40 beslut dokumenterade. 11 korrigeringar skickades, alla 40 readback-verifierade; `msgfmt` och `svlang skrivregler` passerade. Kvar i Deck: 170 rader.
+
+
+`deck` batch 8 (2026-12-13): rader 281–320, 40/40 beslut dokumenterade. 11 korrigeringar skickades, alla 40 readback-verifierade; `msgfmt` och `svlang skrivregler` passerade. Kvar i Deck: 130 rader.
