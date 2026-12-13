@@ -1,0 +1,38 @@
+Ogiltiga IP-intervall har angetts. Kontrollera att alla intervall använder giltig CIDR-notation.
+Begränsa inloggning till IP-adresser
+Administratörer kan begränsa vilka IP-intervall som får logga in på deras instans.
+Appen låter administratörer begränsa inloggning på sin
+Nextcloud-server till vissa IP-intervall. Observera att befintliga sessioner förblir
+öppna.
+
+De tillåtna IP-intervallen kan hanteras med OCC:s kommandoradsgränssnitt
+eller via administratörsinställningarna. Om du vill använda OCC anger du ett av
+följande kommandon.
+
+Så här tillåter du `127.0.0.0/24`:
+
+- `occ config:app:set limit_login_to_ip whitelisted.ranges --value 127.0.0.0/24`
+
+Så här tillåter du både `127.0.0.0/24` och `192.168.0.0/24`:
+
+- `occ config:app:set limit_login_to_ip whitelisted.ranges --value 127.0.0.0/24,192.168.0.0/24`
+Kunde inte uppdatera de tillåtna IP-intervallen
+Ange en IP-adress
+Ange en giltig IPv4- eller IPv6-adress
+Ange en nätmask
+Ange en nätmask mellan 0 och {max}
+Begränsa inloggning till IP-intervall
+Som standard tillåter {entity} inloggning från alla IP-adresser. Du kan begränsa inloggningar till vissa IP-intervall genom att ange dem nedan.
+Din aktuella IP-adress identifieras som ”{ip}”.
+Tillåtna IP-intervall
+Tar bort {range}
+Ta bort {range}
+Ta bort
+Lägg till nytt IP-intervall
+IP-adress
+2001:db8::
+Nätmask
+64
+Lägg till
+(läser in)
+Obehörig
