@@ -267,3 +267,8 @@ Nästa Nextcloud-resurs enligt API-inventeringen är `flow_notifications`; tidig
 `flow_notifications` (Nextcloud, 2026-12-13): 7/7 rader radgranskade; två korrigeringar skickade och readback-verifierade; inga tomma mål eller API-avvikelser. `msgfmt`, `l10n-lint` och `svlang` passerade. Appnamnen följer svensk titeltext; Nextcloud Flow behålls som produktnamn.
 
 Nästa Nextcloud-resurs enligt API-inventeringen är `forms`; tidigare radbevis saknas lokalt. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
+
+
+`forms` (Nextcloud, 2026-12-13): 625/625 rader radgranskade; 87 korrigeringar skickade och readback-verifierade; inga tomma mål, saknade beslut eller API-avvikelser. TMX-samlingen innehåller 654 textformer inklusive pluraler. NPS-kategorierna följer etablerad svensk terminologi. Den enda l10n-lint-varningen är den användargodkända URL-anpassningen `example.com` → `exempel.se`.
+
+Nästa Nextcloud-resurs enligt API-inventeringen är `forum`; tidigare radbevis saknas lokalt. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
