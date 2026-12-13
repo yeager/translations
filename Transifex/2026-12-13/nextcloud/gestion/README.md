@@ -1,7 +1,7 @@
-# Nextcloud Gestion — batch 1
+# Nextcloud Gestion — pågående radgranskning
 
-Rad 1–60 av 1 039 har radgranskats den 2026-12-13. 5 korrigeringar skickades till Transifex och verifierades genom återläsning. Färsk avstämning av hela resursen visar oförändrat antal rader, 0 tomma mål och 0 skillnader i de 60 granskade källorna eller målen. Reviewerflaggor ändrades inte.
+120/1 039 rader radgranskade den 2026-12-13 i två batcher; 9 korrigeringar skickades till Transifex och verifierades genom återläsning. Senaste färska avstämning av hela resursen visar oförändrat antal rader, 0 tomma mål och 0 skillnader i de 120 granskade källorna eller målen. Reviewerflaggor ändrades inte.
 
-Batchen omfattar företagsbehörighet, mallar, avsändarprofiler, företagsbeskrivning och kontaktimport. Granskningen fortsätter från rad 61; resursen är inte färdig.
+Batch 1 täckte företagsbehörighet, mallar, avsändarprofiler, företagsbeskrivning och kontaktimport. Batch 2 täckte fakturor, produktordning, låsstatus, skatteregler och grundläggande navigering. Fortsätt från rad 121; resursen är inte färdig.
 
-QA: `msgfmt --check` passerade, `svlang skrivregler` gav 0 träffar och `l10n-lint` gav 0 fel/varningar (en informationsnotis för EUR). Hunspell flaggade 25 produktnamn, ekonomiförkortningar, formatnamn och platshållare; inga ord lades till i ordlistan.
+`msgfmt --check` och `svlang skrivregler` passerade batchvis. `l10n-lint` gav 0 fel; notiserna gäller valutakoden EUR och en avsiktlig meningsdelning i felmeddelandet på rad 76. Hunspell flaggade namn och tekniska termer men inga nya ord lades till.
