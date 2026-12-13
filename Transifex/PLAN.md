@@ -361,3 +361,5 @@ TMX-formatkontroll 2026-12-13: 45 Nextcloud-TMX-filer reparerade (7 876 segment 
 `llm` (Nextcloud) slutförd 2026-12-13: 28/28 rader granskade; 6 mål korrigerade och verifierade genom API-readback. Den långa modelldokumentationen kontrollerades i sin helhet. Inga tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända. Nästa resurs: `logreader`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
 
 `logreader` (Nextcloud) slutförd 2026-12-13: 76/76 rader granskade; 15 rättelser verifierade via API-readback. 0 tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända (0 fel/varningar). Nästa resurs enligt inventeringen: `lookup_server_connector`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
+
+`lookup_server_connector` (Nextcloud) slutförd 2026-12-13: 2/2 rader granskade; båda befintliga översättningarna behölls. 0 tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända. Nästa resurs enligt inventeringen: `mail`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
