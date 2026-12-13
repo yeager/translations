@@ -1,3 +1,3 @@
 # Nextcloud `comments` — svensk radgranskning
 
-Granskade samtliga 32 rader. Befintliga översättningar behålls; inga tomma mål eller ändringar hittades. Termen **insticksmodul** följer fastställd terminologi. Reviewer-flaggor lämnades orörda (translator-roll). Stabilt ID och beslut finns för varje rad i `reviewed-2026-12-13.json`.
+Granskade samtliga 32 rader. Befintliga översättningar behålls; inga tomma mål eller ändringar hittades. Termen **insticksmodul** följer fastställd terminologi. Reviewer-flaggor lämnades orörda (translator-roll). Stabilt ID och beslut finns för varje rad i `reviewed-2026-12-13.json`. Hunspell flaggade två förekomster vardera av platshållarnamnen `author` och `user`, en förekomst av `unread`, samt `smartväljaren`. De tre första är tekniska platshållare; `smartväljaren` är en etablerad term i Nextclouds svenska översättningar, men saknas i den installerade ordlistan.
