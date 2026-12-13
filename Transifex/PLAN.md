@@ -255,3 +255,10 @@ Nästa i resursordningen är `files`, men den har redan full lokal dokumentation
 `dav`-TMX-avstämning (2026-12-13): återställde den samlade filen så den innehåller endast mål som matchar aktuell Transifex-live-data. Alla 402 rader har per-rad granskningsbevis; 89 historiska förslag som inte motsvarade live-mål behöll live-texten (de omfattar reviewed-låsta förslag och skrivningar som verifierats innan senare live-drift). Full sammanfogad TMX är avstämd mot samtliga 402 mål.
 
 Nästa Nextcloud-resurs efter `deck` är ännu inte verifierad mot den aktuella API-inventeringen; fortsätt genom att läsa ordningen i resurslistan och kontrollera att tidigare batcher täcker alla aktuella ID:n. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
+
+
+`files` (Nextcloud, 2026-12-13): 436/436 rader radgranskade, 12 korrigeringar skickade och readback-verifierade; inga tomma mål, saknade beslut eller API-avvikelser. En tidigare reviewer-markering lämnades orörd.
+
+`federatedfilesharing` färsk API-avstämning (2026-12-13): 68/68 äldre radbeslut matchar nuvarande stabila ID:n, källor och mål. Noll tomma mål eller avvikelser; tidigare arbete räknas utan omgranskning. TMX-målen är synkroniserade mot live-data.
+
+Nästa Nextcloud-resurs enligt API-inventeringen är `flow_notifications`; tidigare radbevis saknas lokalt. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
