@@ -240,3 +240,5 @@ Nästa i resursordningen är `files`, men den har redan full lokal dokumentation
 `files_rightclick` (Nextcloud) slutförd 2026-12-13: 8/8 rader radgranskade, två korrigeringar skickade och verifierade. Två tidigare reviewed-flaggor lämnades orörda. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_scripts`.
 
 `files_scripts` (Nextcloud) slutförd 2026-12-13: 66/66 rader radgranskade, tolv korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_sharing` (kontrollera exakt API-ID enligt inventeringen).
+
+`files_sharing` (Nextcloud) slutförd 2026-12-13: 425/425 rader radgranskade, 39 korrigeringar skickade och verifierade. Färsk API-avstämning visar inga tomma mål eller ID-, käll-, mål- eller platshållarskillnader. En tidigare reviewed-flagga lämnades orörd. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_trashbin`.
