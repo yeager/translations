@@ -228,3 +228,7 @@ Nästa i resursordningen är `files`, men den har redan full lokal dokumentation
 `files_lock` (Nextcloud) slutförd 2026-12-13: 21/21 rader radgranskade, sju korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_mindmap`.
 
 `files_mindmap` (Nextcloud) slutförd 2026-12-13: 46/46 rader radgranskade, sex korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_pdfviewer`.
+
+`files_pdfviewer` (Nextcloud) slutförd 2026-12-13: 11/11 rader radgranskade, åtta korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_photospheres`.
+
+`files_photospheres` (Nextcloud) slutförd 2026-12-13: 9/9 rader radgranskade, fyra korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_reminders`.
