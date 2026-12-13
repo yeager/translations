@@ -185,3 +185,5 @@ Nästa Nextcloud-resurs enligt färsk API-inventering (261 resurser): `dicomview
 `dokuwiki` slutförd 2026-12-13: 47/47 rader radgranskade, 19 korrigeringar skickade och verifierade. Färsk API-avstämning visar 0 tomma mål, 0 saknade/stale ID:n och 0 målskillnader. Reviewerflaggor orörda. `msgfmt` och `svlang` passerade; `l10n-lint` flaggar endast det avsiktliga blanksteget före filändelseplatshållaren. Nästa resurs i Transifex-ordning: `end_to_end_encryption`.
 
 `end_to_end_encryption` slutförd 2026-12-13: 224/224 rader radgranskade, 32 korrigeringar skickade och verifierade. Färsk API-avstämning visar 0 tomma mål, saknade/stale ID:n eller målskillnader. Reviewerflaggor orörda. `msgfmt` och `svlang` passerade. `l10n-lint`-notiser om naturligt ändrad interpunktion dokumenterade i resursens README. Nästa resurs i Transifex-ordning: `event_update_notification`.
+
+`event_update_notification` slutförd 2026-12-13: 8/8 rader radgranskade och oförändrade efter API-läsback. Färsk avstämning visar inga tomma mål eller ID-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs i Transifex-ordning: `external`.
