@@ -7,13 +7,13 @@ Granskningen görs mot aktuell Transifex-API-export. Ingen sträng markeras som 
 - Aktuell resurs: 624 strängar; 0 tomma.
 - 65 strängar var redan markerade som granskade i Transifex.
 - 62 ytterligare strängar matchade exakt granskad svensk TM.
-- 280 av de återstående strängarna har radgranskats manuellt i sju block.
-- 31 översättningar korrigerades och lästes tillbaka via API.
-- Kvar att radgranska manuellt enligt den sparade ögonblicksbilden: 217 strängar.
+- 360 av de återstående strängarna har radgranskats manuellt i nio block.
+- 41 översättningar korrigerades och lästes tillbaka via API.
+- Kvar att radgranska manuellt enligt den sparade ögonblicksbilden: 137 strängar.
 
 `*-live.json` och `*-after.json` dokumenterar den hämtade resursen. `*-tm-match.json` samt `*-unmatched-for-review.json` visar TM-avstämningen. Varje batch innehåller granskningsbeslut, PO-underlag, verktygsresultat och API-avläsning efter ändring.
 
-Batch 6 omfattade 40 rader. Alla befintliga översättningar bedömdes som korrekta; inga API-ändringar behövdes. Batch 7 omfattade 40 rader; fyra formuleringar förbättrades och lästes tillbaka via API.
+Batch 6 omfattade 40 rader. Alla befintliga översättningar bedömdes som korrekta; inga API-ändringar behövdes. Batch 7 omfattade 40 rader; fyra formuleringar förbättrades och lästes tillbaka via API. Batch 8 omfattade 40 rader; två formuleringar korrigerades. Batch 9 omfattade 40 rader; åtta formuleringar korrigerades, inklusive webbplatsens IP-varning och åtkomst-/lösenordstexter.
 
 ## Kvalitetskontroll batch 5
 
