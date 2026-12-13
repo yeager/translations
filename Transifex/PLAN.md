@@ -249,121 +249,16 @@ Nästa i resursordningen är `files`, men den har redan full lokal dokumentation
 
 `files_zip` (Nextcloud) slutförd 2026-12-13: 19/19 rader radgranskade, tre korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `firstrunwizard`.
 
-
-`firstrunwizard` (2026-12-13): 123/123 rader radgranskade; 24 korrigeringar skickade och readback-verifierade; 0 tomma mål eller ID-/käll-/målskillnader. Fyra redan reviewed-markerade rader lämnades orörda.
-
-`dav`-TMX-avstämning (2026-12-13): återställde den samlade filen så den innehåller endast mål som matchar aktuell Transifex-live-data. Alla 402 rader har per-rad granskningsbevis; 89 historiska förslag som inte motsvarade live-mål behöll live-texten (de omfattar reviewed-låsta förslag och skrivningar som verifierats innan senare live-drift). Full sammanfogad TMX är avstämd mot samtliga 402 mål.
-
-Nästa Nextcloud-resurs efter `deck` är ännu inte verifierad mot den aktuella API-inventeringen; fortsätt genom att läsa ordningen i resurslistan och kontrollera att tidigare batcher täcker alla aktuella ID:n. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
-
-
-`files` (Nextcloud, 2026-12-13): 436/436 rader radgranskade, 12 korrigeringar skickade och readback-verifierade; inga tomma mål, saknade beslut eller API-avvikelser. En tidigare reviewer-markering lämnades orörd.
-
-`federatedfilesharing` färsk API-avstämning (2026-12-13): 68/68 äldre radbeslut matchar nuvarande stabila ID:n, källor och mål. Noll tomma mål eller avvikelser; tidigare arbete räknas utan omgranskning. TMX-målen är synkroniserade mot live-data.
-
-Nästa Nextcloud-resurs enligt API-inventeringen är `flow_notifications`; tidigare radbevis saknas lokalt. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
-
-
-`flow_notifications` (Nextcloud, 2026-12-13): 7/7 rader radgranskade; två korrigeringar skickade och readback-verifierade; inga tomma mål eller API-avvikelser. `msgfmt`, `l10n-lint` och `svlang` passerade. Appnamnen följer svensk titeltext; Nextcloud Flow behålls som produktnamn.
-
-Nästa Nextcloud-resurs enligt API-inventeringen är `forms`; tidigare radbevis saknas lokalt. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
-
-
-`forms` (Nextcloud, 2026-12-13): 625/625 rader radgranskade; 87 korrigeringar skickade och readback-verifierade; inga tomma mål, saknade beslut eller API-avvikelser. TMX-samlingen innehåller 654 textformer inklusive pluraler. NPS-kategorierna följer etablerad svensk terminologi. Den enda l10n-lint-varningen är den användargodkända URL-anpassningen `example.com` → `exempel.se`.
-
-Nästa Nextcloud-resurs enligt API-inventeringen är `forum`; tidigare radbevis saknas lokalt. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
-
-
-`forum` (Nextcloud, 2026-12-13): 693/693 rader radgranskade; 65 korrigeringar skickade och readback-verifierade; inga tomma mål eller API-avvikelser. TMX-samlingen innehåller 717 textformer inklusive pluraler. `msgfmt`, `l10n-lint` och `svlang` passerade. Nextcloud Teams behålls som produktnamn.
-
-Nästa Nextcloud-resurs enligt API-inventeringen är `fulltextsearch`; tidigare radbevis saknas lokalt. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
-
 `fulltextsearch` (Nextcloud) granskad 2026-12-13: 27/27 rader beslutade, 6 korrigeringar skickade och verifierade genom API-readback; 0 tomma mål eller avstämningsskillnader. `msgfmt`, `l10n-lint` och `svlang skrivregler` passerade. TMX uppdaterad. Nästa resurs i Transifex API-ordning: `fulltextsearch_elasticsearch`. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
 
 `fulltextsearch_elasticsearch` (Nextcloud) granskad 2026-12-13: 17/17 rader inklusive båda pluralformerna; 8 korrigeringar skickades och verifierades via API-readback. 0 tomma mål eller avstämningsskillnader. `msgfmt`, `l10n-lint` och `svlang skrivregler` passerade. Termen `ingest pipeline` återges konsekvent som `inläsningspipeline`. TMX uppdaterad. Nästa resurs enligt API-ordningen: `geoblocker`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
 
-`geoblocker` (Nextcloud) granskad 2026-12-13: 334/334 rader beslutade, 37 rättade mål skickades och verifierades via API-readback; 0 tomma mål eller avstämningsskillnader. Landsnamn kontrollerades mot Skatteverkets landskoder och FOSS-termordlistan användes. `msgfmt` och `svlang skrivregler` passerade; `l10n-lint` gav 0 fel och 3 varningar för de etablerade kortnamnen Iran, Laos och USA. TMX uppdaterad. Nästa resurs: `gestion`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
+`geoblocker` (Nextcloud) granskad 2026-12-13: 334/334 rader beslutade, 37 rättade mål skickades och verifierades via API-readback; 0 tomma mål eller avstämningsskillnader. Landsnamn kontrollerades mot Skatteverkets landskoder och ordlistan för FOSS-termer användes för åtkomsträttigheter, tillåtelselista, blocklista och land ej hittat. `msgfmt` och `svlang skrivregler` passerade; `l10n-lint` rapporterar 0 fel och 3 varningar om officiellt korta landsnamn. TMX uppdaterad. Nästa resurs i API-ordningen: `gestion`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
 
 `gestion` (Nextcloud) aktiv från 2026-12-13: 60/1 039 rader radgranskade i batch 1; 5 korrigeringar skickades och verifierades via API-readback. 0 tomma mål eller avvikelser i de 60 granskade källorna och målen. `msgfmt`, `l10n-lint` och `svlang skrivregler` passerade; TMX uppdaterad. Fortsätt från rad 61 i samma resurs. Shattered Pixel Dungeon förblir pausat och lämnas orört.
 
-`gestion` batch 2 (rader 61–120): 60/60 beslut dokumenterade, 4 korrigeringar skickade och verifierade. Sammanlagt 120/1 039 rader granskade och 9 ändringar readback-verifierade; fortsatt 0 tomma live-mål och inga avvikelser i granskade rader. `msgfmt` och `svlang` passerade; `l10n-lint` gav 0 fel med en notis om korrekt meningsdelning. Fortsätt från rad 121 i samma resurs. Shattered Pixel Dungeon förblir pausat och lämnas orört.
+`gestion` batch 2 (rader 61–120): 60/60 beslut dokumenterade, 4 korrigeringar skickade och verifierade. Sammanlagt 120/1 039 rader granskade och 9 ändringar readback-verifierade; fortsatt 0 tomma live-mål och inga avvikelser i granskade rader. `msgfmt` och `svlang` passerade; `l10n-lint` gav 0 fel med en notis om korrekt meningsdelning. Fortsätt från rad 121 i samma resurs.
 
-`gestion` batch 3 (rader 121–180): 60/60 beslut dokumenterade, 1 korrigering skickades och verifierades. Sammanlagt 180/1 039 rader granskade och 10 ändringar readback-verifierade; fortsatt 0 tomma live-mål och inga avvikelser i granskade rader. `msgfmt`, `svlang` och `l10n-lint` gav 0 fel. Fortsätt från rad 181. Shattered Pixel Dungeon förblir pausat och lämnas orört.
+`gestion` batch 3 (rader 121–180): 60/60 beslut dokumenterade, 1 korrigering skickades och verifierades. Sammanlagt 180/1 039 rader granskade och 10 ändringar readback-verifierade; fortsatt 0 tomma live-mål och inga avvikelser i granskade rader. `msgfmt`, `svlang` och `l10n-lint` passerade utan fel; verktygsnotiserna gäller oförändrade namn på chilenska valutabenämningar. Fortsätt från rad 181.
 
-`gestion` batch 4 (rader 181–240): 60/60 beslut dokumenterade, 2 korrigeringar skickades och verifierades. Sammanlagt 240/1 039 rader granskade och 12 ändringar readback-verifierade; fortsatt 0 tomma live-mål och inga avvikelser i granskade rader. `msgfmt`, `svlang` och `l10n-lint` gav 0 fel. Fortsätt från rad 241. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`gestion` batch 5 (rader 241–300): 60/60 rader beslutade, 4 valutatermer korrigerade och readback-verifierade. Totalt 300/1 039 rader granskade i fem batcher och 16 korrigeringar verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller skillnader i granskade källor/mål. `msgfmt`, `l10n-lint` och `svlang` passerade. Fortsätt från rad 301. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`groupfolders` (Nextcloud) batch 1: 60/139 rader radgranskade, 6 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller avvikelser i granskade källor och mål. `msgfmt`, `l10n-lint` och `svlang` passerade. TMX uppdaterad. Fortsätt från rad 61. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`guests` (Nextcloud) batch 1: 60/101 rader radgranskade; 8 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller avvikelser i granskade källor och mål. `msgfmt` och `svlang` passerade; `l10n-lint` gav 0 fel och en falsk tangentbordsgenvägsvarning på specialnyckeln `__language_name__`. TMX uppdaterad. Fortsätt från rad 61. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`impersonate` (Nextcloud) slutförd: 22/22 rader radgranskade; 16 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller avvikelser i granskade källor och mål. `msgfmt`, `l10n-lint` och `svlang` passerade. Funktionsnamnet återges som ”logga in som en annan användare”. TMX uppdaterad. Nästa resurs enligt Transifex API: `integration_davc`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_davc` (Nextcloud) batch 1: 60/121 rader radgranskade; 4 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller avvikelser i granskade källor och mål. `msgfmt`, `l10n-lint` och `svlang` passerade. Den godkända exempeladressen `example.com` återges som `exempel.se`. TMX uppdaterad. Fortsätt från rad 61. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_discourse` (Nextcloud) slutförd: 48/48 rader radgranskade; 9 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller avvikelser i granskade källor och mål. `msgfmt`, `l10n-lint` och `svlang` passerade utan fel. `nonce` behålls som etablerad säkerhetsterm. TMX uppdaterad. Nästa resurs enligt Transifex API: `integration_documenso`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_documenso` (Nextcloud) slutförd: 44/44 rader radgranskade; 6 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller avvikelser i granskade källor och mål. `msgfmt`, `l10n-lint` och `svlang` passerade utan fel. TMX uppdaterad. API-inventeringen placerar `integration_docusign` före `integration_dropbox`. DocuSign och Dropbox är nu båda granskade; fortsätt med Excalidraw. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_dropbox` (Nextcloud) granskad i förväg: 52/52 rader, 7 korrigeringar skickade och readback-verifierade; 0 tomma mål eller API-avvikelser. `msgfmt`, `l10n-lint` och `svlang` passerade. API-inventeringen placerar `integration_docusign` före Dropbox, så granska DocuSign härnäst; därefter fortsätter man med `integration_excalidraw` utan att granska Dropbox en gång till. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_docusign` (Nextcloud) slutförd: 41/41 rader radgranskade; 15 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_excalidraw`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_excalidraw` (Nextcloud) slutförd: 46/46 rader radgranskade; 10 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_giphy`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_giphy` (Nextcloud) slutförd: 37/37 rader radgranskade; 16 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_github`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_github` (Nextcloud) slutförd: 98/98 rader radgranskade; 29 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_gitlab`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_gitlab` (Nextcloud) slutförd: 88/88 rader radgranskade; 31 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_giphy`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_google` (Nextcloud) slutförd: 100/100 rader radgranskade; 36 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_grist`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_grist` (Nextcloud) slutförd: 14/14 rader radgranskade; 3 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_giphy`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_jira` (Nextcloud) slutförd: 73/73 rader radgranskade; 29 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_giphy`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_mastodon` (Nextcloud) slutförd: 57/57 rader radgranskade; 12 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_giphy`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_matrix` (Nextcloud) slutförd: 90/90 rader radgranskade; 17 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_giphy`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_mattermost` (Nextcloud) slutförd: 97/97 rader radgranskade; 24 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_giphy`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_notion` (Nextcloud) slutförd: 52/52 rader radgranskade; 13 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_giphy`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_nuiteq` (Nextcloud) slutförd: 73/73 rader radgranskade; 21 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_giphy`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_onedrive` (Nextcloud) slutförd: 72/72 rader radgranskade; 18 korrigeringar skickade och readback-verifierade. Färsk avstämning: 0 tomma mål, saknade ID:n eller käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. API-ordningen är nu rättad: Dropbox är redan granskat; fortsätt med `integration_giphy`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`integration_openai` (Nextcloud) slutförd 2026-12-13: 346/346 rader radgranskade i fyra batchar; 51 korrigeringar skickade och verifierade genom API-readback. 0 tomma mål, saknade ID:n eller käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `svlang` och `l10n-lint` passerade. TMX uppdaterad i roten på `yeager/swedish-tm`. Nästa resurs enligt API-inventeringen: `integration_openproject`. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
-
-`ios` (Nextcloud) granskad 2026-12-13: 817/817 rader radgranskade. 35 tomma mål rättades 2026-12-12; 165 ändringar skickades under denna granskning, inklusive 3 engelska mål som hade markerats översatta. Slutkontroll: 0 tomma mål, saknade ID:n eller skillnader. Reviewer-/proofread-flaggor orörda. `msgfmt`, `svlang` och `l10n-lint` godkända. Nästa resurs i API-inventeringen: `ios-info`. Shattered Pixel Dungeon förblir pausat.
-
-TMX-formatkontroll 2026-12-13: 45 Nextcloud-TMX-filer reparerade (7 876 segment flyttade in i sina TU-enheter); 124 filer och den aggregerade filen valideras utan fel.
-
-`ios-info` (Nextcloud) slutförd 2026-12-13: 8/8 rader granskade; 4 rättelser skickade och verifierade genom API-readback. 0 tomma mål; reviewed-/proofread-flaggor orörda. Nästa resurs enligt API-inventeringen: `ios-plurals`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`ios-plurals` (Nextcloud) slutförd 2026-12-13: 9/9 strängar och 18 pluralformer granskade; 1 kvottext korrigerad och verifierad via API-readback. 0 tomma mål; inga lintfel eller varningar. Nästa resurs enligt API-inventeringen: `jitsi`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`jitsi` (Nextcloud) slutförd 2026-12-13: 76/76 rader granskade; 17 rader rättade, 22 skrivningar verifierade via API-readback. Inga tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända (0 fel/varningar). Nästa resurs enligt API-inventeringen: `ldap_contacts_backend`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`ldap_contacts_backend` (Nextcloud) slutförd 2026-12-13: 4/4 rader granskade; 3 rättelser skickade och verifierade genom API-readback. 0 tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända. Nästa resurs enligt API-inventeringen: `ldap_write_support`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`ldap_write_support` (Nextcloud) slutförd 2026-12-13: 22/22 rader granskade; 8 mål korrigerade och verifierade genom API-readback. Inga tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända. Nästa resurs enligt API-inventeringen: `lib`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`lib` (Nextcloud) slutförd 2026-12-13: 150/150 rader granskade; 46 mål korrigerade och verifierade genom API-readback. 0 tomma mål; `msgfmt` och `svlang` godkända. l10n-lint: 0 fel; varningarna gäller godtagbara lika svenska pluralformer och den särskilda systemnyckeln `__language_name__`. Nästa resurs: `libresign`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`libresign` (Nextcloud) slutförd 2026-12-13: 150/150 rader granskade; 45 rättelser verifierade via API-readback efter timeoutåterhämtning. Inga tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända (0 fel/varningar). Nästa resurs: `limit_login_to_ip`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`limit_login_to_ip` (Nextcloud) slutförd 2026-12-13: 24/24 rader granskade; 3 korrigeringar verifierade genom API-readback. Inga tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända (0 fel/varningar). Nästa resurs enligt den kontrollerade API-inventeringen är `llm`; en 404 på felaktigt antaget slug `local` ändrade inga data. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`llm` (Nextcloud) slutförd 2026-12-13: 28/28 rader granskade; 6 mål korrigerade och verifierade genom API-readback. Den långa modelldokumentationen kontrollerades i sin helhet. Inga tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända. Nästa resurs: `logreader`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`logreader` (Nextcloud) slutförd 2026-12-13: 76/76 rader granskade; 15 rättelser verifierade via API-readback. 0 tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända (0 fel/varningar). Nästa resurs enligt inventeringen: `lookup_server_connector`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`lookup_server_connector` (Nextcloud) slutförd 2026-12-13: 2/2 rader granskade; båda befintliga översättningarna behölls. 0 tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända. Nästa resurs enligt inventeringen: `mail`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`mail` (Nextcloud) slutförd 2026-12-13: 150/150 rader granskade; 61 rättelser verifierade via API-readback. 0 tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända (0 fel/varningar). Nästa resurs enligt inventeringen: `mail_roundcube`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
-
-`android-common` och `auto_groups` (Nextcloud) radgranskade 2026-12-13: 22/22 rader och 24 plural-/textformer kontrollerade. Sju strängar korrigerades (åtta former) och verifierades genom Transifex-API-readback. 0 tomma mål. `l10n-lint`, `svlang skrivregler` och `svlang svengelska` passerade. Hunspell-träffarna är egennamn i produktnamn/länkar; naturalness-heuristiken flaggar en strukturerad Markdown-lista som lång. Nextcloud TMX uppdaterad. Shattered Pixel Dungeon förblir pausat och lämnas orört.
+`gestion` batch 4 (rader 181–240): 60/60 beslut dokumenterade, 2 korrigeringar skickades och verifierades. Sammanlagt 240/1 039 rader granskade och 12 ändringar readback-verifierade; fortsatt 0 tomma live-mål och inga avvikelser i granskade rader. `msgfmt`, `svlang` och `l10n-lint` passerade utan fel. Fortsätt från rad 241.
