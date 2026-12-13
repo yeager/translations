@@ -365,3 +365,5 @@ TMX-formatkontroll 2026-12-13: 45 Nextcloud-TMX-filer reparerade (7 876 segment 
 `lookup_server_connector` (Nextcloud) slutförd 2026-12-13: 2/2 rader granskade; båda befintliga översättningarna behölls. 0 tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända. Nästa resurs enligt inventeringen: `mail`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
 
 `mail` (Nextcloud) slutförd 2026-12-13: 150/150 rader granskade; 61 rättelser verifierade via API-readback. 0 tomma mål; `msgfmt`, `svlang` och `l10n-lint` godkända (0 fel/varningar). Nästa resurs enligt inventeringen: `mail_roundcube`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
+
+`android-common` och `auto_groups` (Nextcloud) radgranskade 2026-12-13: 22/22 rader och 24 plural-/textformer kontrollerade. Sju strängar korrigerades (åtta former) och verifierades genom Transifex-API-readback. 0 tomma mål. `l10n-lint`, `svlang skrivregler` och `svlang svengelska` passerade. Hunspell-träffarna är egennamn i produktnamn/länkar; naturalness-heuristiken flaggar en strukturerad Markdown-lista som lång. Nextcloud TMX uppdaterad. Shattered Pixel Dungeon förblir pausat och lämnas orört.
