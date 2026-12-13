@@ -1,0 +1,121 @@
+Prusa firmware
+Skicka en kontrollsumma med kommandot
+Stöd för automatisk positionsrapportering från den fasta programvaran, om funktionen upptäcks
+Skicka <code>M20 L</code> i stället för <code>M20</code> för att använda utökade fillistor på SD-kortet, om den fasta programvaran stöder det
+Kommandon som alltid måste skickas med radnummer och kontrollsumma.
+Börja spåra begäranden om omsändning efter det här antalet överförda rader.
+Versionsinformation
+Läs alla länkade versionsanteckningar, särskilt de för OctoPrint. De kan innehålla viktig information som du behöver känna till <strong>innan</strong> du uppgraderar.
+Versionsanteckningar:
+Om alternativet är aktiverat blir en extra serieport <code>VIRTUAL</code> tillgänglig. Den ansluter till en simulerad skrivare och är användbar vid utveckling.
+Den här användaren får inte ha farliga behörigheter.
+Denna grupp får inte ha farliga behörigheter eller undergrupper.
+Inloggning med Authorization-huvud
+OctoPrint saknar internetanslutning. Om det inte är avsiktligt kontrollerar du nätverksinställningarna och inställningarna för anslutningskontrollen. Uppdateringar, insticksmodulsförrådet och andra funktioner som kräver åtkomst till det publika internet fungerar då inte.
+Ignorerat kommando
+Systeminformationspaket
+Hämta systeminformationspaket
+Onlineåterställning stöds inte på ditt system.
+Visa internt filnamn i sidofältet för filer (om tillgängligt)
+Bekräfta innan en fil skrivs över vid uppladdning
+Visa aviseringar för undertryckta kommandon
+Visa aviseringar för allvarlighetsgrad "info" och "varning"
+Visa aviseringar för allvarlighetsgrad "varning"
+OctoPrints standardskript för avbrytning finns <a href="%(url)s" target="_blank">här</a> om du behöver det.
+Efter att serieanslutningen till skrivaren har upprättats
+Innan serieanslutningen till skrivaren stängs
+Det du anger här körs bara när serieanslutningen stängs aktivt. Om anslutningen till skrivaren bryts plötsligt skickas ingenting.
+
+                    En ny serverversion är nu aktiv. En omladdning av
+                    användargränssnittet krävs. Den avbryter inte
+                    eventuella pågående utskrifter. Ladda om
+                    webbgränssnittet genom att klicka på knappen nedan.
+                
+
+                Ange ett kontrollintervall, en värd och en port att kontrollera. Om du inte vet vad du ska ange fungerar
+                standardvärdena (med Cloudflares DNS-server) troligen. Om du inte vill använda den servern anger du
+                IP-adressen och porten till en annan pålitlig server med hög
+                tillgänglighet.
+            
+Matningshastigheten kan bara anges. Begränsningar i kommunikationsprotokollet gör att värdet inte kan läsas från den fasta programvaran, så det går inte att visa den aktuella inställningen.
+Det valda verktyget kan bara anges. Begränsningar i kommunikationsprotokollet gör att värdet inte kan läsas från den fasta programvaran, så det går inte att visa den aktuella inställningen.
+Flödeshastigheten kan bara anges. Begränsningar i kommunikationsprotokollet gör att värdet inte kan läsas från den fasta programvaran, så det går inte att visa den aktuella inställningen.
+Du har valt för många filer för att hämta på en gång. Markera färre filer för att aktivera hämtningsknappen.
+
+    Om du också vill kontrollera att namnuppslagningen fungerar, vilket starkt rekommenderas, anger du ett värdnamn
+    att kontrollera uppslagningen mot. Om du inte vet vad du ska ange här bör standardvärdet
+    (OctoPrints domän) fungera. Lämna fältet tomt om du inte vill göra regelbundna kontroller av namnuppslagningen
+    samtidigt som anslutningen kontrolleras.
+
+Insticksmodul för att konfigurera händelseprenumerationer i config.yaml.
+För att ändringarna ska börja gälla måste du starta om OctoPrint när du har sparat.
+Utan den här insticksmodulen blir GCode Viewer i OctoPrint inte längre tillgänglig.
+Hoppa över/dölj GCode fram till den här strängen
+Hoppa till detta
+Maximal filstorlek för automatisk inläsning i GCode Viewer vid förhandsgranskning
+Visa felsökningsbågar
+Tillämpa bågkorrigering
+Det kan försämra utskriftsprestandan och ta mycket lagringsutrymme om funktionen är aktiverad länge. Använd den därför bara för felsökning.
+Ange kommandon som ska ignoreras utan avisering och aldrig skickas till skrivaren. Ange endast G- eller M-koder, separerade med kommatecken. Till skillnad från blockerade kommandon ovan visas ingen varning när dessa kommandon påträffas.
+Gör det möjligt att konfigurera programuppdateringar
+Observera att uppdateringsloggen bara innehåller uppdateringar som har genomförts med OctoPrints insticksmodul för programuppdatering.
+Minsta lediga diskutrymme som måste finnas på de angivna platserna för att OctoPrint ska tillåta uppdateringar. Värdet bör inte vara 0.
+
+                            OctoPrint tillåter för närvarande bara att säkerhetskopior på högst
+                            %(plugin_backup_max_upload_size_str)s laddas upp via användargränssnittet. Större säkerhetskopior kan bara återställas från kommandoraden,
+                            eller göras mindre genom att ta bort stora filer (till exempel tidsförloppsvideor) ur
+                            ZIP-arkivet före uppladdningen. Säkerhetskopior som överskrider storleksgränsen markeras med
+                            %(marker)s ovanför.
+                        
+Gör det möjligt att köra systemkommandon, till exempel starta om OctoPrint, stänga av eller starta om systemet samt hämta system- och användningsinformation
+Gör det möjligt för användare att ladda upp filer, skapa mappar och kopiera befintliga. Om behörigheten för filborttagning också har tilldelats får uppladdningsbehörigheten även flytta filer och mappar.
+Gör det möjligt för användare att ta bort filer och mappar. Om behörigheten för filuppladdning också har tilldelats får borttagningsbehörigheten även flytta filer och mappar.
+Rensa aviseringar
+Alla filer i uppladdningsmappen och dess undermappar. Det omfattar filerna i fillistan och metadata som har skapats för dem.
+Ta inte med uppladdade filer och tillhörande metadata i säkerhetskopian
+Glöm inte att spara ändringarna i huvudinställningarna.
+Kräver omstart
+Du har inte konfigurerat åtkomstkontroll än. Skapa ett användarnamn och lösenord och klicka på ”Skapa konto” innan du fortsätter.
+Du hittar mer information om problemet bland de vanliga frågorna: %(url)s
+Inställningar för OctoPrint
+Utan den här insticksmodulen kan tredjepartsklienter inte längre hämta en API-nyckel utan att du kopierar och klistrar in den manuellt.
+Åtkomstbegäran
+Återkalla programnycklar
+Programidentifierare
+API-nyckel
+Kopiera API-nyckeln till urklipp
+Markera allt på denna sida
+Markera allt
+Markera alla för användaren …
+Markera alla för programmet …
+Rensa markering
+Tidsgräns för att ta en ögonblicksbild
+Tidsgräns för ögonblicksbild
+Alternativ för rendering
+Synkronisera med jobbförlopp
+Centrera visningsområdet kring modellen
+Återställ visningsområdet
+Visa lagrets avgränsningsruta
+Dölj tomma lager
+Kräver omladdning
+Återställ alternativ
+Logglagring:
+Välj loggkategori …
+Läs octoprint.log för mer information
+Sortera efter senaste utgivningsdatum
+Skickar filen till SD-kortet
+Tidsgräns för anslutning
+Tidsgräns för automatisk identifiering
+Maximalt antal överskridna tidsgränser för kommunikation i följd när skrivaren är inaktiv. Om antalet överskrids räknas skrivaren som frånkopplad. Ange 0 för att inaktivera funktionen.
+Maximalt antal överskridna tidsgränser för kommunikation i följd när skrivaren är inaktiv
+Ange 0 för att inaktivera identifiering och hantering av upprepade tidsgränsöverskridanden.
+Maximalt antal överskridna tidsgränser för kommunikation i följd under utskrift. Om antalet överskrids räknas skrivaren som frånkopplad. Ange 0 för att inaktivera funktionen.
+Maximalt antal överskridna tidsgränser för kommunikation i följd medan ett långvarigt kommando körs. Om antalet överskrids räknas skrivaren som frånkopplad. Ange 0 för att inaktivera funktionen.
+Maximalt antal överskridna tidsgränser i följd under långvariga kommandon
+De flesta Marlin-avknoppningar som bygger på versioner &lt; v1.1.0 skickar ingen bekräftelse i form av <code>ok</code> för ett <code>M29</code>. Markera det här om kommunikationen låser sig efter att en fil har skickats till skrivarens SD-kort.
+Ange kommandon som kan ta lång tid att slutföra utan svar från skrivaren och därför kan orsaka tidsgränsfel. Ange endast G- eller M-koder, separerade med kommatecken.
+Installationsmapp för Python-paket
+Lokal arbetskopia
+Det finns inte tillräckligt mycket ledigt diskutrymme för en direktuppdatering.
+Uppdatering pågår. Vänta.
+Uppdateringen slutfördes. Starta om OctoPrint nu.
