@@ -214,3 +214,5 @@ Nästa i resursordningen är `files`, men den har redan full lokal dokumentation
 `files_emailviewer` (Nextcloud) slutförd 2026-12-13: 14/14 rader radgranskade, fyra korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_encryption`.
 
 `files_encryption` färsk API-kontrollerad igen 2026-12-13: 78/78 stabila ID:n, källor och mål överensstämmer med den tidigare fullständiga granskningen; inga tomma mål eller drift. Inget dubbelarbete utfördes. Underlag: `files_encryption/fresh-api-reconciliation-2026-12-13.json`. Nästa resurs: `files_external`.
+
+`files_external` (Nextcloud External Storage) slutförd 2026-12-13: 185/185 rader radgranskade, 20 korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Lintervarningen om `example.com` gäller godkänd översättning till `exempel.se`. Nästa resurs: `files_fulltextsearch`.
