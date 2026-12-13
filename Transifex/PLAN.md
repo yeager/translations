@@ -179,3 +179,5 @@ TMX-metadata QA 2026-12-13: rättade `x-resource` från `core` till `dav` i DAV-
 
 `deck` slutförd 2026-12-13 efter full färsk live-avstämning: 450/450 aktuella rader har radbeslut och verifierad måltext; 0 tomma, 0 nya eller saknade ID:n och 0 målskillnader. 126 korrigeringar över 11 batcher lästes tillbaka. Reviewerflaggor lämnades orörda. `msgfmt` och `svlang` passerade batchvis; `l10n-lint` gav enbart informationsnotis om ändrad meningsgräns för filstorleksfelet. Slutrapport: `Transifex/2026-12-13/nextcloud/deck/deck-final-reconciliation.json`.
 Nästa Nextcloud-resurs enligt färsk API-inventering (261 resurser): `dicomviewer`.
+
+`dicomviewer` slutförd 2026-12-13: 13/13 rader radgranskade, 3 korrigeringar skickade och verifierade. Färsk API-avstämning visar 0 tomma mål, 0 saknade/stale ID:n och 0 målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs i Transifex-ordning: `dokuwiki`.
