@@ -114,3 +114,6 @@ Nästa Nextcloud-resurs enligt API-ordningen är `core`. Snapshoten hade 624 rad
 
 
 `dav` (Nextcloud) aktiv från 2026-12-13: 40/402 rader radgranskade i batch 1. Tio korrigeringar föreslogs, två skrevs/readback-verifierades och åtta nekades av reviewed-lås; inga reviewerflaggor ändrades. Fortsätt med nästa 40 ID:n i samma resurs.
+
+
+`dav`-batch 2 (2026-12-13): rader 41–80, 40/40 beslut dokumenterade. Tre ändringar skickades och verifierades; 0 låsta. Kvar i DAV: 322 rader.
