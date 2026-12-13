@@ -1,4 +1,4 @@
-import base64,json,subprocess
+import base64,json,subprocess,re
 from pathlib import Path
 ROOT=Path('/home/yeager/Dokument/ChatGPT/Github/translations');D=ROOT/'Transifex/2026-12-13/nextcloud/ios'
 def gh(endpoint,method='GET',body=None):
@@ -10,8 +10,8 @@ def gh(endpoint,method='GET',body=None):
  if p.returncode:raise RuntimeError('gh api failed: '+p.stderr[-1000:])
  return json.loads(p.stdout) if p.stdout.strip() else None
 repo='yeager/translations';planpath='Transifex/PLAN.md';plan=gh(f'repos/{repo}/contents/{planpath}?ref=main');text=base64.b64decode(plan['content']).decode()
-note='\n\n`ios` (Nextcloud) pågående 2026-12-13: 35 tidigare tomma rader granskades och skickades 2026-12-12; ytterligare batch 1 granskade 100 rader och skickade 13 korrigeringar med API-readback. Sammanlagt 135/817 rader radgranskade, 48 översättningar inskickade eller korrigerade, 0 tomma live-mål. TMX uppdaterad i roten på `yeager/swedish-tm`. Fortsätt med batch 2. `integration_zulip` saknar GitHub-releaser; `integration_reddit`, `integration_replicate` och `integration_zammad` har senaste releaser äldre än 24 månader och lämnades orörda. Shattered Pixel Dungeon förblir pausat.\n'
-if '`ios` (Nextcloud) pågående 2026-12-13:' not in text:text=text.rstrip()+note
+note='`ios` (Nextcloud) pågående 2026-12-13: 35 tidigare tomma rader granskades och skickades 2026-12-12; batch 1–3 granskade ytterligare 300 rader och skickade 65 korrigeringar med API-readback. Sammanlagt 335/817 rader radgranskade, 100 mål tillagda eller korrigerade, 0 tomma live-mål. TMX uppdaterad i roten på `yeager/swedish-tm`. Fortsätt med batch 4. `integration_zulip` saknar GitHub-releaser; `integration_reddit`, `integration_replicate` och `integration_zammad` har senaste releaser äldre än 24 månader och `integration_tmdb`/`integration_watsonx` saknar releaser; dessa resurser lämnades orörda. Shattered Pixel Dungeon förblir pausat.'
+text=re.sub(r'`ios` \(Nextcloud\) pågående 2026-12-13:[^\n]*',note,text)
 changes={planpath:text.encode()}
 for f in sorted(D.iterdir()):
  if f.is_file():changes[f.relative_to(ROOT).as_posix()]=f.read_bytes()
