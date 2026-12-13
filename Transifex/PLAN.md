@@ -341,3 +341,5 @@ Nästa Nextcloud-resurs enligt API-inventeringen är `fulltextsearch`; tidigare 
 `ios` (Nextcloud) granskad 2026-12-13: 817/817 rader radgranskade. 35 tomma mål rättades 2026-12-12; 165 ändringar skickades under denna granskning, inklusive 3 engelska mål som hade markerats översatta. Slutkontroll: 0 tomma mål, saknade ID:n eller skillnader. Reviewer-/proofread-flaggor orörda. `msgfmt`, `svlang` och `l10n-lint` godkända. Nästa resurs i API-inventeringen: `ios-info`. Shattered Pixel Dungeon förblir pausat.
 
 TMX-formatkontroll 2026-12-13: 45 Nextcloud-TMX-filer reparerade (7 876 segment flyttade in i sina TU-enheter); 124 filer och den aggregerade filen valideras utan fel.
+
+`ios-info` (Nextcloud) slutförd 2026-12-13: 8/8 rader granskade; 4 rättelser skickade och verifierade genom API-readback. 0 tomma mål; reviewed-/proofread-flaggor orörda. Nästa resurs enligt API-inventeringen: `ios-plurals`. Shattered Pixel Dungeon förblir pausat och lämnas orört.
