@@ -277,3 +277,5 @@ Nästa Nextcloud-resurs enligt API-inventeringen är `forum`; tidigare radbevis 
 `forum` (Nextcloud, 2026-12-13): 693/693 rader radgranskade; 65 korrigeringar skickade och readback-verifierade; inga tomma mål eller API-avvikelser. TMX-samlingen innehåller 717 textformer inklusive pluraler. `msgfmt`, `l10n-lint` och `svlang` passerade. Nextcloud Teams behålls som produktnamn.
 
 Nästa Nextcloud-resurs enligt API-inventeringen är `fulltextsearch`; tidigare radbevis saknas lokalt. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
+
+`fulltextsearch` (Nextcloud) granskad 2026-12-13: 27/27 rader beslutade, 6 korrigeringar skickade och verifierade genom API-readback; 0 tomma mål eller avstämningsskillnader. `msgfmt`, `l10n-lint` och `svlang skrivregler` passerade. TMX uppdaterad. Nästa resurs i Transifex API-ordning: `fulltextsearch_elasticsearch`. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
