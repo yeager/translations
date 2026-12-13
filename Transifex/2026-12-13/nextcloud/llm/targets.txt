@@ -1,0 +1,75 @@
+Formalisera
+Formulera om texten så att den blir mer formell och artig i stället för vardaglig.
+Förenkla
+Gör texten lättare att förstå.
+Lokal stor språkmodell
+TextProcessing-leverantör som använder en stor språkmodell som körs lokalt på processorn
+En TextProcessing-leverantör med en stor språkmodell som körs lokalt på processorn
+
+Modellerna körs helt på din dator. Inga privata data lämnar dina servrar.
+
+När du har installerat appen måste du köra
+
+    occ llm:download-model
+
+Modeller:
+
+* Llama 2 från Meta
+  * Språk: engelska
+  * [LLAMA 2 Community License](https://download.nextcloud.com/server/apps/llm/llama-2-7b-chat-ggml/LICENSE)
+* GPT4All Falcon från Nomic AI
+  * Språk: engelska
+  * [Apache License 2.0](https://download.nextcloud.com/server/apps/llm/LICENSE)
+* Leo HessianAI från LAION LeoLM
+  * Språk: engelska/tyska
+  * [LLAMA 2 Community License](https://download.nextcloud.com/server/apps/llm/leo-hessianai-13B-chat-bilingual-GGUF/LICENSE)
+Krav:
+
+* x86-processor (med stöd för AVX-instruktioner)
+* GNU libc (musl stöds inte)
+* Python 3.10+ (inklusive python-venv)
+
+#### Nextcloud All-in-One:
+Med Nextcloud AIO fungerar inte den här appen eftersom AIO använder musl. Du kan i stället använda [den här community-containern](https://github.com/nextcloud/all-in-one/tree/main/community-containers/local-ai) som ersättning för appen.
+
+## Etisk AI-bedömning av modellen ”Llama 2”
+### Bedömning: 🟡
+
+Positivt:
+* Programvaran för att träna och köra modellen har öppen källkod.
+* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.
+
+Negativt:
+
+* Träningsdata är inte fritt tillgängliga, vilket begränsar externa parters möjligheter att granska och korrigera snedvridningar eller optimera modellens prestanda och minska dess koldioxidavtryck.
+
+## Etisk AI-bedömning av modellen ”GPT4All Falcon”
+### Bedömning: 🟢
+
+Positivt:
+* Programvaran för att träna och köra modellen har öppen källkod.
+* Den tränade modellen är fritt tillgänglig och kan därför köras på egna servrar.
+* Träningsdata är fritt tillgängliga, så att snedvridningar kan granskas och korrigeras och modellens prestanda och koldioxidavtryck kan optimeras.
+
+Läs mer om Nextclouds etiska AI-bedömning [i vår blogg](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/).
+Status
+Maskininlärningsmodellen har hämtats.
+Maskininlärningsmodellen måste fortfarande hämtas (se nedan).
+Kunde inte köra Python. Du kan behöva ange sökvägen till en fungerande Python-tolk manuellt. (Se nedan.)
+Bakgrundsjobb körs inte via cron. Den här appen kräver att bakgrundsjobb körs via cron.
+Appen installerades utan problem. På begäran kör den instruktioner i bakgrundsprocesser.
+Modellinställningar
+Välj vilken maskininlärningsmodell som ska användas.
+Rekommenderad
+Tvåspråkig: engelska/tyska
+Utökad kontextlängd på 8 000 token
+För att hämta maskininlärningsmodellen måste du köra Nextclouds kommandoradsgränssnitt occ i serverterminalen med följande kommando:
+Inferensinställningar
+Antalet trådar som ska användas för inferens (fler är snabbare)
+Python
+Kontrollerar Python
+Kunde inte köra Python. Du kan behöva ange sökvägen till en fungerande Python-tolk manuellt.
+Python-tolken kunde köras och konfigurationen fungerar.
+Om Python av någon anledning inte hittas automatiskt på systemet kan du ange sökvägen till Python-tolken här. Om du ändrar värdet måste du köra occ maintenance:repair efteråt.
+Det gick inte att läsa in inställningarna
+Det gick inte att spara inställningarna
