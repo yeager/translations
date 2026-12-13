@@ -248,3 +248,10 @@ Nästa i resursordningen är `files`, men den har redan full lokal dokumentation
 `files_versions` (Nextcloud) slutförd 2026-12-13: 28/28 rader radgranskade, åtta korrigeringar skickade och verifierade. En tidigare reviewed-flagga lämnades orörd. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_zip`.
 
 `files_zip` (Nextcloud) slutförd 2026-12-13: 19/19 rader radgranskade, tre korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `firstrunwizard`.
+
+
+`firstrunwizard` (2026-12-13): 123/123 rader radgranskade; 24 korrigeringar skickade och readback-verifierade; 0 tomma mål eller ID-/käll-/målskillnader. Fyra redan reviewed-markerade rader lämnades orörda.
+
+`dav`-TMX-avstämning (2026-12-13): återställde den samlade filen så den innehåller endast mål som matchar aktuell Transifex-live-data. Alla 402 rader har per-rad granskningsbevis; 89 historiska förslag som inte motsvarade live-mål behöll live-texten (de omfattar reviewed-låsta förslag och skrivningar som verifierats innan senare live-drift). Full sammanfogad TMX är avstämd mot samtliga 402 mål.
+
+Nästa Nextcloud-resurs efter `deck` är ännu inte verifierad mot den aktuella API-inventeringen; fortsätt genom att läsa ordningen i resurslistan och kontrollera att tidigare batcher täcker alla aktuella ID:n. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
