@@ -55,3 +55,5 @@ Nextcloud Server har verifierad officiell release inom 24-månadersfönstret (35
 `federatedfilesharing` radgranskades 2026-12-13: 68/68 rader, 4 korrigeringar skickade och lästa tillbaka, inga tomma mål; `msgfmt`, `l10n-lint` och `svlang skrivregler` passerade.
 
 Dagens Nextcloud-underlag omfattar 210 rader i fyra resurser (`settings-1` 32, `files_encryption` 78, `comments` 32, `federatedfilesharing` 68). 18 API-ändringar/restaureringar har readback-verifierats. Sammanfogad TMX i `yeager/swedish-tm` innehåller 212 unika TU-former (pluralformer redovisas separat). Detta är endast delmängden hittills; övriga Nextcloud-resurser återstår.
+
+Nästa Nextcloud-resurs enligt API-ordningen är `core`. Snapshoten hade 624 rader: 37 tomma mål fylldes och readback-verifierades 2026-12-12; 587 befintligt översatta rader saknar fortfarande per-rad granskningsbevis. Avstäm de 37 tidigare ID/källhasharna först och fortsätt sedan med de återstående raderna.
