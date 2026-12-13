@@ -218,3 +218,5 @@ Nästa i resursordningen är `files`, men den har redan full lokal dokumentation
 `files_external` (Nextcloud External Storage) slutförd 2026-12-13: 185/185 rader radgranskade, 20 korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Lintervarningen om `example.com` gäller godkänd översättning till `exempel.se`. Nästa resurs: `files_fulltextsearch`.
 
 `files_fulltextsearch` (Nextcloud) slutförd 2026-12-13: 43/43 rader radgranskade, fyra korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `fileslibreofficeedit`.
+
+`fileslibreofficeedit` (Nextcloud) slutförd 2026-12-13: 4/4 rader radgranskade, en korrigering skickad och verifierad. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_libreofficeedit` (separat resurs-ID).
