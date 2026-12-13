@@ -69,3 +69,9 @@ Nästa Nextcloud-resurs enligt API-ordningen är `core`. Snapshoten hade 624 rad
 
 
 `core`-batch 3 (2026-12-13): 40/40 nya rader har per-rad beslut. Åtta korrigeringar föreslogs, sex skrevs och readback-verifierades; två förbättringar stoppades av reviewed-lås. Kvar i core: 467 rader utan per-rad granskningsbevis efter batch 3 (37 äldre verifierade, 120 nya granskade).
+
+
+`core`-batch 4 (2026-12-13): 40/40 nya rader granskade. Fyra formatnamn korrigerades från ”platt XML” till det officiella formatnamnet ”Flat XML”; samtliga fyra API-skrivningar verifierades. Kvar i core: 427 rader utan per-rad granskningsbevis efter batch 4 (37 äldre verifierade, 160 nya granskade).
+
+
+`core`-batch 5 (2026-12-13): 40/40 rader manuellt granskade (Office, arkiv, ljud och bildformat); befintliga måltexter behölls. Inga ändringar skickades. Kvar i core: 387 rader utan per-rad granskningsbevis efter batch 5 (37 äldre verifierade, 200 nya granskade).
