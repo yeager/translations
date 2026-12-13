@@ -210,3 +210,5 @@ Nästa i resursordningen är `files`, men den har redan full lokal dokumentation
 `files_confidential` (Nextcloud) slutförd 2026-12-13: 38/38 rader radgranskade, 10 korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `svlang` och `l10n-lint` passerade; linter noterar endast att produktnamnet `Business Authorization Framework` är oöversatt. Nästa resurs: `files_downloadlimit`.
 
 `files_downloadlimit` (Nextcloud) slutförd 2026-12-13: 21/21 rader radgranskade, fem korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_emailviewer`.
+
+`files_emailviewer` (Nextcloud) slutförd 2026-12-13: 14/14 rader radgranskade, fyra korrigeringar skickade och verifierade. Färsk avstämning visar inga tomma mål eller ID-/käll-/målskillnader. Reviewerflaggor orörda. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `files_encryption`.
