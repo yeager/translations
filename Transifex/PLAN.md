@@ -191,3 +191,8 @@ Nästa Nextcloud-resurs enligt färsk API-inventering (261 resurser): `dicomview
 `external` (Nextcloud External Sites) slutförd 2026-12-13: 60/60 rader radgranskade, 7 korrigeringar skickade och verifierade. Färsk API-avstämning visar 0 tomma mål, saknade/stale ID:n eller målskillnader. `msgfmt` och `svlang` passerade; `l10n-lint`-notiser om korrekt variabel `__language_name__`, idiomatisk interpunktion och etikettlängd dokumenterade. Nästa resurs: `extract`.
 
 `extract` (Nextcloud) slutförd 2026-12-13: 44/44 rader radgranskade, 9 korrigeringar skickade och verifierade. Färsk API-avstämning visar 0 tomma mål, saknade/stale ID:n eller målskillnader. `msgfmt`, `l10n-lint` och `svlang` passerade. Nästa resurs: `federatedfilesharing`.
+
+`federatedfilesharing` redan radgranskad tidigare 2026-12-13: färsk jämförelse bekräftade 68/68 ID:n, källtexter och måltexter oförändrade, inga tomma mål; inget dubbelarbete gjordes.
+
+`federation` slutförd 2026-12-13: 27/27 rader radgranskade, 10 ändringar skickade och verifierade. Fyra rader är Transifex-reviewed-låsta; inga reviewed-flaggor ändrades. Färsk API-avstämning visar 0 tomma mål eller ID-/målskillnader. `msgfmt` och `svlang` passerade. `l10n-lint` visar en slutpunktsnotis i kort beskrivning. Nästa resurs: `files`.
+Nästa i resursordningen är `files`, men den har redan full lokal dokumentation för 436 rader (80 befintliga TM-matchningar och 356 manuellt granskade). Gör först en färsk API-avstämning mot ID, källa och verifierad måltext; granska bara delta/drift.
