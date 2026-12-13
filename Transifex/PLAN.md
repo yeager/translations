@@ -49,3 +49,5 @@ Målet är öppet tills hela verifierade projektkön är klar. Summera endast an
 Nextcloud Server har verifierad officiell release inom 24-månadersfönstret (35.0.4 släppt 2026-12-10; [officiella utgåvor](https://github.com/nextcloud/server/releases), [releasekalender](https://github.com/nextcloud/server/wiki/Maintenance-and-Release-Schedule)). `settings-1` snapshoten innehöll 1 134 strängar; 32 tomma mål kompletterades 2026-12-12. De tidigare 32 radbesluten stämmer mot live-ID:n och måltexter, med ett återfall i pluralformen återställt 2026-12-13. `files_encryption` (78 rader) radgranskades 2026-12-13; 13 korrigeringar skickades och lästes tillbaka, QA-underlag sparat. Nextcloud fortsätter vara aktivt projekt. Shattered Pixel Dungeon är fortsatt pausat och lämnas orört.
 
 `comments` granskades också 2026-12-13: 32/32 rader, 0 ändringar, 0 tomma mål; `msgfmt`, `l10n-lint` och `svlang skrivregler` passerade. Projektet är fortsatt aktivt; total Nextcloud-granskning är inte klar.
+
+`federatedfilesharing` radgranskades 2026-12-13: 68/68 rader, 4 korrigeringar skickade och lästa tillbaka, inga tomma mål; `msgfmt`, `l10n-lint` och `svlang skrivregler` passerade.
