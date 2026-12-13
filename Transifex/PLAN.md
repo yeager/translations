@@ -105,3 +105,9 @@ Nästa Nextcloud-resurs enligt API-ordningen är `core`. Snapshoten hade 624 rad
 
 
 `core` slutförd 2026-12-13: live-avstämning visar 624 källrader och 624 svenska mål, samtliga med per-rad granskningsbevis (37 historiska verifierade + 587 nygranskade). 0 tomma mål, 0 nya rader och 0 saknade evidens-ID:n. Tre historiska target-driftposter jämfördes mot snapshots; de hade redan reconcilerats tidigare samma dag och de korrigerade live-värdena godtas. Slutrapport: `Transifex/2026-12-13/nextcloud/core-final-reconciliation.json`. Nästa resurs i Transifex API-ordning: `dashboard-shipped-with-server` (23 rader); fortsätt Nextcloud-resurserna i ordning.
+
+
+`dashboard-shipped-with-server` (Nextcloud) granskad 2026-12-13: 23/23 rader, två korrigeringar skickade och readback-verifierade; 0 tomma mål. Nästa resurs i API-ordning: `data_request` (17 rader).
+
+
+`data_request` (Nextcloud) granskad 2026-12-13: 17/17 rader; tre korrigeringar skickade och verifierade; 0 tomma. Nästa resurs i API-ordning: `dav` (402 rader).
