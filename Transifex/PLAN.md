@@ -394,4 +394,6 @@ TMX-formatkontroll 2026-12-13: 45 Nextcloud-TMX-filer reparerade (7 876 segment 
 
 ## Senaste verifierade läge 2026-12-14
 
-Nextcloud `mail_roundcube` är färdig: 127/127 rader har radbeslut, 44 korrigeringar har skickats och lästs tillbaka, inga mål eller platshållare avviker. TMX i roten på `yeager/swedish-tm` är uppdaterad till samma live-mål (senaste commit `50f1298d`). Underlag: `Transifex/2026-12-13/nextcloud/mail_roundcube/`. Föregående `mail`-resurs är också färdig och har separat slutrapport. Fortsätt med `maps`, först efter att ha hämtat aktuell API-data och jämfört ID:n mot tidigare granskning.
+Nextcloud `mail_roundcube` är färdig: 127/127 rader har radbeslut, 44 korrigeringar har skickats och lästs tillbaka, inga mål eller platshållare avviker. TMX i roten på `yeager/swedish-tm` är uppdaterad till samma live-mål (senaste commit `50f1298d`). Underlag: `Transifex/2026-12-13/nextcloud/mail_roundcube/`. Föregående `mail`-resurs är också färdig och har separat slutrapport. `maps` har nu färsk fullständig avstämning; fortsätt med `memegen` efter API-hämtning och ID-jämförelse.
+
+`maps` (Nextcloud) slutförd 2026-12-14: 389/389 rader radgranskade med kontext, occurrences och utvecklarkommentarer; 35 mål korrigerade och readback-verifierade; 397 former synkade till TMX. 0 tomma mål, ID-drift, målskillnader eller platshållarfel. Reviewerflaggor ändrades inte. Slutrapport: `Transifex/2026-12-14/nextcloud/maps/maps-final-reconciliation.json`. Nästa resurs enligt aktuell API-ordning: `memegen`.
