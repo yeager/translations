@@ -3,7 +3,7 @@ p=pathlib.Path('/home/yeager/.codex/worktrees/nextcloud/swedish-tm/sv-transifex-
 existing={tu.get('tuid') for tu in body.findall('tu')}
 outdir=pathlib.Path(__file__).parent
 old=json.load(open('/home/yeager/.codex/worktrees/translations-review-publish/Transifex/2026-12-12/nextcloud/pantry/api-readback.json'))
-new=json.load(open(outdir/'pantry-reviewed-batch-001.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-002.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-003.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-004.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-005.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-006.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-007.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-008.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-009.json'))['rows']
+new=json.load(open(outdir/'pantry-reviewed-batch-001.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-002.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-003.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-004.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-005.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-006.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-007.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-008.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-009.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-010.json'))['rows']
 retro=json.load(open(outdir/'pantry-retroactive-terminology-fixes.json'))['changes']
 retro_plural=json.load(open(outdir/'pantry-retroactive-plural-form-fixes.json'))['changes']
 overrides={}
@@ -18,7 +18,7 @@ for row in old:
         entries.append((tid+':'+form,src[form],tgt[form],'2026-12-12'))
 for row in new:
     for form,source in row['source'].items(): entries.append((row['translation_id']+':'+form,source,row['target'][form],'2026-12-14'))
-assert len(entries)==466,len(entries)
+assert len(entries)==507,len(entries)
 for tuid,source,target,day in entries:
     if tuid in existing:
         if tuid in override_tu:
