@@ -4,4 +4,4 @@ Reviewed all 9 entries in `o:nextcloud:p:nextcloud:r:android-common` on 2026-12-
 
 All 9 rows were read back from Transifex. `msgfmt --check` passes, l10n-lint reports 0 errors and 0 warnings, and svlang reports no anglicisms or writing-rule findings. The live API reports 0 reviewed flags because the connected membership has translator access.
 
-Release eligibility checked against the official `nextcloud/android` releases: stable 35.1.0 was released on 2026-11-18, and the app store reports an update on the same date.
+Release eligibility checked against the official Nextcloud Android releases: stable 35.1.0 was released on 2026-11-18, and 35.1.1 RC1 was published on 2026-12-10.
