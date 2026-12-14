@@ -85,3 +85,12 @@ Efter batch 4 korrigerades `No expiration date set`: `Inget utgångsdatum satt` 
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar, 0 svlang-anglicismer/skrivregelproblem och 0 platshållaravvikelser.
 - Färsk API-avstämning verifierar samtliga 360 granskade källor och slutmål; Nextcloud-TMX matchar också alla 360 former (inklusive den dokumenterade retroaktiva fixen).
 - Totalt: 360/382 rader, 73 batchkorrigeringar samt 1 retroaktiv målfix. Kvar: 22 rader; fortsätt från rad 361.
+
+
+## Batch 10 och slutavstämning
+
+- De sista 22/382 raderna (361–382) har radgranskats. 11 måltexter korrigerades; alla 22 verifierades via API-readback. Två texter finjusterades efter QA och lästes tillbaka igen.
+- Rättelserna omfattar terminologi i kontoflytt och borttagningsbegäranden, en dubblerad orddel, tydligare statusmeddelanden och en korrekt stängningsåtgärd. En källrad med radbrytning/tabbar behåller exakt samma kontrolltecken i översättningen.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar, 0 svlang-anglicismer/skrivregelproblem och 0 platshållaravvikelser.
+- Full avstämning: 382/382 live-ID:n och målformer har granskats. 0 tomma mål, saknade ID:n, käll-/målskillnader eller TMX-avvikelser. Samtliga 382 former finns i kanonisk Nextcloud-TMX. Två retroaktiva singularrättelser uppdaterades också i Transifex och TMX.
+- Slutresultat: 382/382 rader, 84 batchkorrigeringar samt 2 retroaktiva korrigeringar. API:ts reviewerflaggor kunde inte ändras med behörigheten för denna token. Maskinläsbar slutavstämning: `passman-final-reconciliation.json`.
