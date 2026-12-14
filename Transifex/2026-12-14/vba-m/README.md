@@ -6,14 +6,14 @@ Release eligibility: official v2.2.3, dated 2025-10-25; see `release-evidence.js
 ## Progress
 
 - Resource size: 1,253 source strings and 1,253 Swedish translation rows.
-- Manually reviewed in source order: rows 1–300 (300 rows).
+- Manually reviewed in source order: rows 1–500 (500 rows).
 - 12 previously empty translations completed.
-- 29 existing translations corrected; 5 emulator save-state translations were subsequently revised to follow the Swedish translation memory.
-- All 41 changed entries were read back from Transifex and matched the submitted text.
-- Remaining manual review: rows 301–1,253 (953 rows).
+- 40 existing translations corrected, including 5 emulator save-state translations revised to follow the Swedish translation memory.
+- All 52 changed entries were read back from Transifex and matched the submitted text.
+- Remaining manual review: rows 501–1,253 (753 rows).
 - Transifex currently reports zero untranslated strings. No entries are marked reviewed/proofread; this audit does not claim reviewer status.
 
-`row-review-001-300.tsv` records each reviewed row with its prior and current translation. `translations-before.json` and `translations-final-current.json` preserve the API snapshots. The PO export is `vba-m-sv-review.po`.
+`row-review-001-500.tsv` records each reviewed row with its prior and current translation. `translations-before.json` and `translations-final-current.json` preserve the API snapshots. The PO export is `vba-m-sv-review.po`.
 
 ## Checks
 
