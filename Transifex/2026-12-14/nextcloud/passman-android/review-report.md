@@ -31,3 +31,12 @@
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar och 0 platshållaravvikelser.
 - Färsk API-avstämning verifierar 90/90 nygranskade rad-ID:n och målformer; TMX matchar samtliga 91 batchformer. Med 9 tidigare granskade poster har 100 granskade former nu lagrats i TMX.
 - Totalt för resursen: 99/118 rader täckta (9 tidigare + 90 nya). 19 återstår.
+
+
+## Batch 4 och slutavstämning
+
+- De sista 19 nya raderna har radgranskats; 8 måltexter korrigerades och samtliga 19 API-readback-verifierades. Batchen innehåller inga pluralformer.
+- Rättelserna ger konsekvent termen inloggningsuppgifter, förtydligar autofyllens reservläge och installation, rättar sorteringsbeskrivningar och gör fel vid QR-avläsning mer användarvänligt.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om att FAQ expanderas till ”Vanliga frågor” är avsiktlig. 0 platshållaravvikelser.
+- Slutavstämning: 118/118 API-rader täckta, inklusive de 9 historiskt granskade stabila ID:n som inte gjordes om. 109 nya rader granskade, 21 korrigeringar sparade och API-readback-verifierade; 0 tomma live-mål, tidigare historikavvikelser eller TMX-missar. TMX innehåller samtliga 119 former (109 nya former och 9 tidigare granskade poster, en ny rad är pluraliserad).
+- Reviewerflaggor ändrades inte eftersom token saknar den behörigheten. Slutavstämning: `passman-android-final-reconciliation.json`.
