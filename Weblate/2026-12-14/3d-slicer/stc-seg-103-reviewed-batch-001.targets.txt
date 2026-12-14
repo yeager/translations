@@ -1,0 +1,61 @@
+AI-baserad segmentering i 3D Slicer
+Sonia Pujol, PhD
+Brigham and Women’s Hospital
+Harvard Medical School
+Boston, MA
+Slicer-workshop i Ribeirão Preto
+30 juni 2025
+Manuell segmentering jämfört med AI-driven segmentering
+Medicinska bilder har traditionellt segmenterats manuellt. Det är en tidskrävande process som kräver stora arbetsinsatser av radiologer, och resultaten kan variera mellan olika bedömare.
+Under det senaste decenniet har utvecklingen av algoritmer för djupinlärning drivit på bildsegmenteringen, till exempel nnU-Net från tyska cancerforskningscentret (DKFZ)/Helmholtz Research.
+
+
+AI-baserade segmenteringsverktyg kan korta ner segmenteringstiden och ge mer reproducerbara resultat.
+AI-terminologi
+En modell är en AI-algoritm som tränats för en viss uppgift, till exempel att segmentera hjärntumörer.
+
+Vikterna i en AI-modell är små tal som anger hur stor betydelse modellen tillmäter olika bildegenskaper.
+
+Under träningsfasen lär sig modellen mönster från data som experter har märkt upp och justerar vikterna för att förbättra sina prediktioner.
+
+Under validerings- och testfasen utvärderas modellen på en separat datamängd som inte användes under träningen.
+
+Under inferensfasen tillämpas modellen på nya datamängder för att utföra den uppgift den tränats för.
+AI-handledning för 3D Slicer
+Den här handledningen visar hur du kör inferens med olika förtränade AI-modeller för automatisk segmentering av anatomiska strukturer och sjukliga förändringar.
+MONAIAuto3DSeg-insticksmodulen för Slicer
+Den här handledningen använder de förtränade modellerna i MONAIAuto3DSeg-insticksmodulen för Slicer.
+
+
+Verktyget är utformat för att fungera på bärbara datorer och vanliga stationära datorer utan grafikkort.
+Stöd för flera bildmodaliteter (DT, MR).
+
+
+Flera anatomiska områden (huvud, bröstkorg, buk, bäcken med mera).
+
+
+Flera sjukliga förändringar (tumör, blödning, ödem).
+Slicer AI-handledning: segmenteringsuppgifter
+Segmenteringsuppgift 1: prostata
+
+
+Segmenteringsuppgift 2: gliom i hjärnan
+
+
+Segmenteringsuppgift 3: helkroppssegmentering
+AI-segmenteringsuppgift 1: prostata
+AI-baserad segmentering av prostatans perifera zon (PZ) och övergångszon (TZ) i T2-viktade MR-bilder.
+
+
+Datamängd:
+msd_prostate_01-t2
+msd_prostate_01-adc
+Klicka på ”Lägg till data” i modulen ”Välkommen till Slicer”.
+
+Klicka på ”Välj katalog att lägga till” och bläddra till katalogen med Slicers datamängder.
+
+Välj datamängden ”dataset3_ProstateMRI” och klicka på ”Öppna”
+Slicer läser in MR-datamängden för prostata
+Öppna modullistan i Slicer och gå till kategorin ”Segmentering”.
+
+Välj modulen MONAIAuto3DSeg

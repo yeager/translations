@@ -1,0 +1,53 @@
+Ange modellnamnet ”Prostate” i menyn ”Segmenteringsmodell”
+Välj modellen Prostate - Multisequence
+Ange indatavolymen T2 msd-prostate-01-t2 och indatavolymen ADC msd-prostate-01-adc
+Klicka på ”Skapa ny segmentering” under ”Tillämpa”
+Slicer startar inferensen
+Slicer visar resultaten av AI-segmenteringen av prostatan
+AI-segmenteringsuppgift 2: gliom i hjärnan
+AI-baserad segmentering av tumörer, nekros och ödem i MR-bilder av hjärnan.
+
+
+Datamängder:
+1) BraTS-GLI_00005-000-t1n (T1-viktad)
+2) BraTS-GLI_00005-000-t1c (T1-viktad efter gadolinium)
+3) BraTS-GLI_00005-000-t2w (T2-viktad)
+4) BraTS-GLI_00005-000-t2f (T2-FLAIR)
+Klicka på ”Lägg till data” i modulen ”Välkommen till Slicer”
+
+Klicka på ”Välj fil(er) att lägga till” och bläddra till katalogen med Slicers datamängder
+
+I underkatalogen dataset4_BrainMRI_Glioma väljer du de fyra datamängderna BraTS-GLI-00006-t1c.nii.gz, BraTS-GLI-00006-t1n.nii.gz, BraTS-GLI-00006-t2f.nii.gz och BraTS-GLI-00006-t2w.nii.gz
+
+Klicka på ”Öppna”
+Välj modulen MONAIAuto3DSeg och ange modellnamnet ”Brain Tumor Segmentation” i menyn ”Segmenteringsmodell”
+Välj modellen Brain Tumor Segmentation (BRATS) GLI
+Ange indata enligt följande:
+
+Indatavolym T2F: BraTS-GLI_00005-000-t2f
+Indatavolym T1C: BraTS-GLI_00005-000-t1c
+Indatavolym T1N: BraTS-GLI_00005-000-t1n
+Indatavolym T2W: BraTS-GLI_00005-000-t2w
+
+
+Klicka på ”Skapa ny segmentering” under ”Tillämpa”
+
+Klicka på ”Tillämpa” för att starta segmenteringen
+Slicer startar inferensen.
+
+När segmenteringen är klar visas ”Bearbetningen är klar” i Slicers användargränssnitt
+Klicka på ”Visa 3D” för att visa 3D-segmenten i 3D-visaren
+AI-segmenteringsuppgift 3: helkroppssegmentering
+AI-baserad helkroppssegmentering.
+
+
+Datamängd:
+CT_ThoraxAbdomen
+I modulen ”Lägg till DICOM-data” väljer du patienten patient1 och dubbelklickar på bilden CT_Thorax_Abdomen för att läsa in den i Slicer
+Välj modulen MONAIAuto3DSeg och ange modellnamnet ”Whole Body Segmentation” i menyn ”Segmenteringsmodell”
+Välj modellen Whole Body Segmentation TS1-quick
+Välj indatavolymen Volume 6:CT_Thorax_Abdomen
+
+Klicka på ”Skapa ny segmentering” under ”Tillämpa”
+
+Klicka på ”Tillämpa” för att starta segmenteringen

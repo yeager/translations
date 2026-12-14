@@ -9,7 +9,7 @@ A live API refresh found 374 fuzzy units in four components:
 | Component | Fuzzy units at refresh | Reviewed and saved in this pass |
 |---|---:|---:|
 | MONAILabel | 180 | 180 |
-| STC-SEG-103 | 44 | 0 |
+| STC-SEG-103 | 44 | 44 |
 | STC-VIS-101 | 68 | 0 |
 | SlicerElastix | 82 | 0 |
 
@@ -27,8 +27,10 @@ Because these components do not have suggestion voting enabled, reviewed changes
 
 ## Remaining at the initial refresh
 
-MONAILabel has been completed and verified. The remaining baseline scope is 44 STC-SEG-103 + 68 STC-VIS-101 + 82 SlicerElastix = 194 fuzzy units. Continue against a fresh API read before each batch; skip anything already reviewed or changed upstream.
+MONAILabel has been completed and verified. STC-SEG-103 has been completed and verified. The remaining baseline scope is 68 STC-VIS-101 + 82 SlicerElastix = 150 fuzzy units. Continue against a fresh API read before each batch; skip anything already reviewed or changed upstream.
 
 ## Progress note
 
 The count above is the initial-refresh baseline. The final API snapshot confirms MONAILabel is fully translated with no fuzzy units remaining. Always refresh current component state before proceeding.
+
+The STC-SEG-103 review is recorded in `stc-seg-103-reviewed-batch-001.json` through `stc-seg-103-reviewed-batch-003.json`, each with QA and API readback artifacts. Final API statistics are in `stc-seg-103-final-stats.json`.
