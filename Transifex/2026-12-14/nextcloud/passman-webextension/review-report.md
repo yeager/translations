@@ -40,3 +40,12 @@
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om att `OTP` expanderas till ”Engångslösenord” är avsiktlig. 0 platshållaravvikelser.
 - Färsk API-avstämning verifierar samtliga 160 nya granskade ID:n och mål; TMX matchar samtliga 160 former.
 - Totalt: 162/491 rader/former täckta, varav 19 mål korrigerade och 2 tidigare granskade poster återanvända. 329 återstår.
+
+
+## Batch 5
+
+- Ytterligare 40/489 nya rader radgranskade (appearance order 161–200); 6 måltexter korrigerade och samtliga 40 API-readback-verifierade. Några mål finjusterades efter QA och lästes tillbaka igen.
+- Rättelserna klargjorde låst tillägg, URL-filter för flikar, Nextcloud-serverkonfiguration och framtida stöd för sökvägsregler. Aviseringen om hittade inloggningsuppgifter fick naturlig aktiv ordföljd.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar och 0 platshållaravvikelser.
+- Färsk API-avstämning verifierar samtliga 200 nya granskade ID:n och mål; TMX matchar samtliga 200 former.
+- Totalt: 202/491 rader/former täckta, varav 25 mål korrigerade och 2 tidigare granskade poster återanvända. 289 återstår.
