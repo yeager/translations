@@ -3,7 +3,10 @@ p=pathlib.Path('/home/yeager/.codex/worktrees/nextcloud/swedish-tm/sv-transifex-
 existing={tu.get('tuid') for tu in body.findall('tu')}
 outdir=pathlib.Path(__file__).parent
 old=json.load(open('/home/yeager/.codex/worktrees/translations-review-publish/Transifex/2026-12-12/nextcloud/pantry/api-readback.json'))
-new=json.load(open(outdir/'pantry-reviewed-batch-001.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-002.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-003.json'))['rows']
+new=json.load(open(outdir/'pantry-reviewed-batch-001.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-002.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-003.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-004.json'))['rows']
+retro=json.load(open(outdir/'pantry-retroactive-terminology-fixes.json'))['changes']; overrides={x['source_id']:x['new']['other'] for x in retro}
+for row in new:
+    if row['source_id'] in overrides: row['target']['other']=overrides[row['source_id']]
 entries=[]
 for row in old:
     sid=row['key_id']; tid=row['id']; src=row['source_forms']; tgt=row['target_forms']
@@ -11,9 +14,14 @@ for row in old:
         entries.append((tid+':'+form,src[form],tgt[form],'2026-12-12'))
 for row in new:
     for form,source in row['source'].items(): entries.append((row['translation_id']+':'+form,source,row['target'][form],'2026-12-14'))
-assert len(entries)==220,len(entries)
+assert len(entries)==263,len(entries)
 for tuid,source,target,day in entries:
-    if tuid in existing: continue
+    if tuid in existing:
+        if tuid in {x['translation_id']+':other' for x in retro}:
+            tu=next(tu for tu in body.findall('tu') if tu.get('tuid')==tuid)
+            tuv=next(tuv for tuv in tu.findall('tuv') if tuv.get('{http://www.w3.org/XML/1998/namespace}lang')=='sv')
+            tuv.find('seg').text=target
+        continue
     tu=ET.SubElement(body,'tu',tuid=tuid)
     for k,v in [('x-project','Nextcloud'),('x-resource','pantry'),('x-review-date',day),('x-reviewed','true')]: ET.SubElement(tu,'prop',type=k).text=v
     for lang,text in [('en',source),('sv',target)]:
