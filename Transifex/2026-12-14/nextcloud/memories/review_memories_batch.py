@@ -1,5 +1,6 @@
 import json
 import pathlib
+import sys
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -28,16 +29,78 @@ def patch(row, strings):
 
 
 snapshot = json.loads((OUT / 'memories-live-fresh.json').read_text())
-rows = snapshot['rows'][:40]
-changes = {
-    rows[3]['source_id']: {'other': 'Snabb, modern och avancerad lösning för fotohantering'},
-    rows[33]['source_id']: {'other': 'Öppna administrationspanelen och kontrollera att appen Memories är rätt konfigurerad.'},
-}
-notes = {
-    rows[3]['source_id']: 'Ersätter det felaktiga särskrivningsbindestrecket i fotohanterings-svit och gör produktbeskrivningen idiomatisk på svenska.',
-    rows[33]['source_id']: 'Rättar den onaturliga frasen försäkra dig om och gör appens syftning tydlig.',
-}
-for index, row in enumerate(rows, 1):
+batch = int(sys.argv[1]) if len(sys.argv) > 1 else 1
+start = (batch - 1) * 40
+rows = snapshot['rows'][start:start + 40]
+if not rows:
+    raise RuntimeError('No rows for batch ' + str(batch))
+changes = {}
+notes = {}
+if batch == 1:
+    changes = {
+        rows[3]['source_id']: {'other': 'Snabb, modern och avancerad lösning för fotohantering'},
+        rows[33]['source_id']: {'other': 'Öppna administrationspanelen och kontrollera att appen Memories är rätt konfigurerad.'},
+    }
+    notes = {
+        rows[3]['source_id']: 'Ersätter det felaktiga särskrivningsbindestrecket i fotohanterings-svit och gör produktbeskrivningen idiomatisk på svenska.',
+        rows[33]['source_id']: 'Rättar den onaturliga frasen försäkra dig om och gör appens syftning tydlig.',
+    }
+elif batch == 2:
+    changes = {
+        rows[0]['source_id']: {'other': 'Om du precis har installerat Memories bör du först besöka administrationspanelen.'},
+        rows[29]['source_id']: {'other': 'Du måste aktivera ”Markera person i förhandsgranskning” för att använda den här funktionen'},
+        rows[30]['source_id']: {'other': 'Endast användaren ”{user}” kan uppdatera den här personen'},
+    }
+    notes = {
+        rows[0]['source_id']: 'Lägger till hjälpverbet har och gör instruktionen idiomatisk.',
+        rows[29]['source_id']: 'Följer svensk citatteckenstandard och idiomatisk demonstrativform; den citerade inställningstexten matchar den separata inställningssträngen.',
+        rows[30]['source_id']: 'Följer svensk typografi runt användarplatshållaren; platshållaren och satsens betydelse bevaras.',
+    }
+elif batch == 3:
+    changes = {
+        rows[6]['source_id']: {'other': 'Kvadratiskt rutnätsläge'},
+        rows[10]['source_id']: {'other': 'Visa bildägarens namn på tidslinjen'},
+        rows[18]['source_id']: {'other': 'Visa metadata i bildspelet'},
+        rows[19]['source_id']: {'other': 'Hoppa över bekräftelse vid borttagning i visaren'},
+        rows[21]['source_id']: {'other': 'Beteende för inläsning av högupplösta bilder'},
+        rows[34]['source_id']: {'other': 'Sortera mappar från äldst till nyast'},
+        rows[35]['source_id']: {'other': 'Sortera album från äldst till nyast'},
+        rows[38]['source_id']: {'other': 'Server för kartplattor'},
+    }
+    notes = {
+        rows[6]['source_id']: 'Lägger till den utelämnade betydelsen mode; källan är en omkopplare i inställningarna.',
+        rows[10]['source_id']: 'Återställer betydelseledet name; källan är en inställning som visar ägarens namn.',
+        rows[18]['source_id']: 'Rättar prepositionen så att metadata visas i bildspelet.',
+        rows[19]['source_id']: 'Gör relationen mellan bekräftelsen och borttagningen idiomatisk och tydlig.',
+        rows[21]['source_id']: 'Återger hela innebörden av behavior för gruppen med tre alternativ för inläsning.',
+        rows[34]['source_id']: 'Gör datumordningen äldst-först tydlig och idiomatisk.',
+        rows[35]['source_id']: 'Gör datumordningen äldst-först tydlig och idiomatisk.',
+        rows[38]['source_id']: 'Översätter den tekniska termen utan det oidiomatiska sammansättningsledet kartplatt-; källkontexten är serverval för kartlager.',
+    }
+elif batch == 4:
+    changes = {
+        rows[10]['source_id']: {'other': 'Albumstödet är inaktiverat eftersom appen Photos inte är tillgänglig.'},
+        rows[17]['source_id']: {'other': 'Extrahering av EXIF-data'},
+        rows[25]['source_id']: {'other': 'Videor (FFmpeg)'},
+        rows[28]['source_id']: {'other': 'VIPS rekommenderas eftersom det stöder Ultra-HDR och ICC-profiler.'},
+        rows[32]['source_id']: {'other': 'Förhandsvisningar av RAW-bilder (VIPS)'},
+        rows[33]['source_id']: {'other': 'Sökväg till den medföljande VIPS-binärfilen'},
+        rows[34]['source_id']: {'other': 'PHP-Imagick finns tillgängligt [{version}].'},
+        rows[35]['source_id']: {'other': 'PHP-Imagick finns inte tillgängligt.'},
+        rows[36]['source_id']: {'other': 'Bildredigering kommer inte att fungera korrekt.'},
+    }
+    notes = {
+        rows[10]['source_id']: 'Förtydligar att det är albumstödet som inaktiveras och undviker tvetydigt numerus.',
+        rows[17]['source_id']: 'Uttrycker EXIF-extrahering idiomatiskt och tydliggör att metadata extraheras.',
+        rows[25]['source_id']: 'Korrigerar produktens officiella versalisering till FFmpeg.',
+        rows[28]['source_id']: 'Gör den tekniska rekommendationen naturlig och explicit.',
+        rows[32]['source_id']: 'Tar bort det onaturliga uttrycket kamerans RAW-bilder men behåller formatbetydelsen.',
+        rows[33]['source_id']: 'Följer samma officiella VIPS-versalisering som intilliggande strängar.',
+        rows[34]['source_id']: 'Undviker oklar genuskongruens i en teknisk statussträng.',
+        rows[35]['source_id']: 'Undviker oklar genuskongruens i en teknisk statussträng.',
+        rows[36]['source_id']: 'Lägger till hjälpverbet att enligt standardkonstruktionen kommer att.',
+    }
+for index, row in enumerate(rows, start + 1):
     row['review_position'] = index
     row['target_before'] = row['target']
     row['target_after'] = changes.get(row['source_id'], row['target'])
@@ -67,8 +130,14 @@ for row in rows:
         if tokens(source) != tokens(row['target_after'].get(form, '')):
             raise RuntimeError('Placeholder mismatch at row %d form %s' % (row['review_position'], form))
 
-result = {'project': 'Nextcloud', 'resource': 'memories', 'date': '2026-12-14', 'batch': 1, 'start_position': 1, 'end_position': len(rows), 'row_count': len(rows), 'changes': len(changes), 'review_decisions': len(rows), 'api_readbacks': sum(row['api_readback'] for row in rows), 'placeholder_mismatches': 0, 'rows': rows}
-(OUT / 'memories-batch-0001-reviewed.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
+result = {'project': 'Nextcloud', 'resource': 'memories', 'date': '2026-12-14', 'batch': batch, 'start_position': start + 1, 'end_position': start + len(rows), 'row_count': len(rows), 'changes': len(changes), 'review_decisions': len(rows), 'api_readbacks': sum(row['api_readback'] for row in rows), 'placeholder_mismatches': 0, 'rows': rows}
+(OUT / ('memories-batch-%04d-reviewed.json' % batch)).write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
 # Keep a cumulative row-level ledger for completed batches.
-(OUT / 'memories-reviewed.json').write_text(json.dumps({'project': 'Nextcloud', 'resource': 'memories', 'date': '2026-12-14', 'row_count': len(rows), 'rows': rows}, ensure_ascii=False, indent=2) + '\n')
+all_rows = {}
+ledger = OUT / 'memories-reviewed.json'
+if ledger.exists():
+    all_rows.update({row['source_id']: row for row in json.loads(ledger.read_text()).get('rows', [])})
+all_rows.update({row['source_id']: row for row in rows})
+ordered = sorted(all_rows.values(), key=lambda row: row['review_position'])
+ledger.write_text(json.dumps({'project': 'Nextcloud', 'resource': 'memories', 'date': '2026-12-14', 'row_count': len(ordered), 'rows': ordered}, ensure_ascii=False, indent=2) + '\n')
 print(json.dumps({key: result[key] for key in ('batch', 'start_position', 'end_position', 'row_count', 'changes', 'api_readbacks', 'placeholder_mismatches')}, ensure_ascii=False))
