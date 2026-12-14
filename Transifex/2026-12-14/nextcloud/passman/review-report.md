@@ -58,3 +58,12 @@ Efter batch 4 korrigerades `No expiration date set`: `Inget utgångsdatum satt` 
 - `msgfmt`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om svenska citattecken är avsiktlig. Svlang-träffarna `l33t` och `versalvarianter` är en teknisk källterm respektive korrekt sammansättning; inga anglicismer eller skrivregelfel. Hunspell-träffarna är platshållare. Inga platshållaravvikelser.
 - 40 former tillagda i Nextcloud-TMX. Färsk API-avstämning verifierar samtliga 240 granskade ID:n, källor och slutmål samt TMX-matchning utan avvikelser.
 - Totalt: 240/382 rader, 47 batchkorrigeringar samt 1 retroaktiv målfix. Kvar: 142 rader; fortsätt från rad 241.
+
+
+## Batch 7
+
+- Ytterligare 40/382 rader radgranskade (rad 241–280); 5 måltexter korrigerade och samtliga 40 API-readback-verifierade.
+- Rättelserna tog bort upprepade delar i `inloggningsuppgifter`, korrigerade `Share` från felaktiga `Resurs` till `Dela`, och gjorde tidsfiltret `Beginning` till `Hela tiden` enligt källkodens nyckel `alltime`. `Expiry time` rättades till idiomatiska `Förfallotid`.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om `OTP` gäller den korta fältetiketten. svlang gav 0 anglicismer och skrivregelsfel; Hunspell-träffarna är platshållarnamn. Inga platshållaravvikelser.
+- Färsk API-avstämning verifierar samtliga 280 granskade källor och slutmål; Nextcloud-TMX matchar också alla 280 former (inklusive den dokumenterade retroaktiva fixen).
+- Totalt: 280/382 rader, 52 batchkorrigeringar samt 1 retroaktiv målfix. Kvar: 102 rader; fortsätt från rad 281.
