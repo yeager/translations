@@ -1,0 +1,33 @@
+import json,pathlib,xml.etree.ElementTree as ET
+p=pathlib.Path('/home/yeager/.codex/worktrees/nextcloud/swedish-tm/sv-transifex-nextcloud.tmx'); root=ET.parse(p).getroot(); body=root.find('body'); assert body is not None
+existing={tu.get('tuid') for tu in body.findall('tu')}
+outdir=pathlib.Path(__file__).parent
+old=json.load(open('/home/yeager/.codex/worktrees/translations-review-publish/Transifex/2026-12-12/nextcloud/pantry/api-readback.json'))
+new=json.load(open(outdir/'pantry-reviewed-batch-001.json'))['rows']
+entries=[]
+for row in old:
+    sid=row['key_id']; tid=row['id']; src=row['source_forms']; tgt=row['target_forms']
+    for form in src:
+        entries.append((tid+':'+form,src[form],tgt[form],'2026-12-12'))
+for row in new:
+    for form,source in row['source'].items(): entries.append((row['translation_id']+':'+form,source,row['target'][form],'2026-12-14'))
+assert len(entries)==138,len(entries)
+for tuid,source,target,day in entries:
+    if tuid in existing: continue
+    tu=ET.SubElement(body,'tu',tuid=tuid)
+    for k,v in [('x-project','Nextcloud'),('x-resource','pantry'),('x-review-date',day),('x-reviewed','true')]: ET.SubElement(tu,'prop',type=k).text=v
+    for lang,text in [('en',source),('sv',target)]:
+        tuv=ET.SubElement(tu,'tuv',{'{http://www.w3.org/XML/1998/namespace}lang':lang}); ET.SubElement(tuv,'seg').text=text
+ET.indent(root,space='  '); ET.ElementTree(root).write(p,encoding='utf-8',xml_declaration=True)
+# Project-only TMX contains the previously reviewed 93 rows plus this verified batch.
+tmx=ET.Element('tmx',version='1.4'); ET.SubElement(tmx,'header',creationtool='yeager-l10n-review',creationtoolversion='1',segtype='sentence',o_tmf='PlainText',adminlang='en',srclang='en',datatype='PlainText'); b=ET.SubElement(tmx,'body')
+for tuid,source,target,day in entries:
+    tu=ET.SubElement(b,'tu',tuid=tuid)
+    for k,v in [('x-project','Nextcloud'),('x-resource','pantry'),('x-review-date',day),('x-reviewed','true')]: ET.SubElement(tu,'prop',type=k).text=v
+    for lang,text in [('en',source),('sv',target)]:
+        tuv=ET.SubElement(tu,'tuv',{'{http://www.w3.org/XML/1998/namespace}lang':lang}); ET.SubElement(tuv,'seg').text=text
+ET.indent(tmx,space='  '); ET.ElementTree(tmx).write(outdir/'pantry-reviewed-through-2026-12-14.tmx',encoding='utf-8',xml_declaration=True)
+# Verify root TMX entries are unique and all expected records exist.
+ids=[tu.get('tuid') for tu in ET.parse(p).getroot().find('body').findall('tu')]; assert len(ids)==len(set(ids))
+assert all(x[0] in set(ids) for x in entries)
+print('reviewed Pantry forms added to canonical TMX:',sum(x[0] not in existing for x in entries),'canonical total',len(ids),'Pantry reviewed forms',len(entries))
