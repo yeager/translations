@@ -30,8 +30,24 @@ def patch(row, strings):
 
 snapshot = json.loads((OUT / 'memories-live-fresh.json').read_text())
 batch = int(sys.argv[1]) if len(sys.argv) > 1 else 1
-start = (batch - 1) * 40
-rows = snapshot['rows'][start:start + 40]
+ledger = OUT / 'memories-reviewed.json'
+known_rows = json.loads(ledger.read_text()).get('rows', []) if ledger.exists() else []
+known_ids = {row['source_id'] for row in known_rows}
+by_id = {row['source_id']: row for row in snapshot['rows']}
+plan_path = OUT / ('memories-batch-%04d-plan.json' % batch)
+if plan_path.exists():
+    planned_ids = json.loads(plan_path.read_text())['source_ids']
+    missing = [sid for sid in planned_ids if sid not in by_id]
+    if missing:
+        raise RuntimeError('Planned source IDs absent from fresh snapshot: ' + ', '.join(missing))
+    rows = [by_id[sid] for sid in planned_ids]
+    start = json.loads(plan_path.read_text())['start_position'] - 1
+else:
+    rows = [row for row in snapshot['rows'] if row['source_id'] not in known_ids][:40]
+    if not rows:
+        raise RuntimeError('No unreviewed rows remain')
+    start = len(known_rows)
+    plan_path.write_text(json.dumps({'batch': batch, 'start_position': start + 1, 'source_ids': [row['source_id'] for row in rows]}, ensure_ascii=False, indent=2) + '\n')
 if not rows:
     raise RuntimeError('No rows for batch ' + str(batch))
 changes = {}
@@ -140,6 +156,280 @@ elif batch == 6:
         rows[26]['source_id']: 'Bevarar den viktiga innebörden offline utan att kalla lokal bearbetning för samma sak.',
         rows[32]['source_id']: 'Återger live som realtid i den tekniska videokontexten.',
     }
+elif batch == 17:
+    def row_for_key(key):
+        matches = [row for row in rows if row['key'] == key]
+        if len(matches) != 1:
+            raise RuntimeError('Expected one row for key ' + key + ', found ' + str(len(matches)))
+        return matches[0]['source_id']
+    changes = {
+        row_for_key('Could not move {fileName}, target exists.'): {'other': 'Det gick inte att flytta {fileName} eftersom målfilen redan finns.'},
+        row_for_key('Failed to remove {filename} from face.'): {'other': 'Det gick inte att ta bort {filename} från ansiktsgruppen.'},
+        row_for_key('Failed to move {filename} from face.'): {'other': 'Det gick inte att flytta {filename} från ansiktsgruppen.'},
+        row_for_key('This will not delete your original files.'): {'other': 'Dina originalfiler tas inte bort.'},
+        row_for_key('Memories has been updated to {version}. Reload to get the new version.'): {'other': 'Memories har uppdaterats till {version}. Ladda om sidan för att använda den nya versionen.'},
+    }
+    notes = {
+        row_for_key('Could not move {fileName}, target exists.'): 'Förtydligar att målfilen redan finns, inte att målkatalogen existerar.',
+        row_for_key('Failed to remove {filename} from face.'): 'Avser att ta bort en fil från ansiktsgruppen; grupp är tydligare än från ansiktet.',
+        row_for_key('Failed to move {filename} from face.'): 'Avser att flytta en fil från ansiktsgruppen; grupp är tydligare än från ansiktet.',
+        row_for_key('This will not delete your original files.'): 'Gör den varaktiga uppgiften kort och naturlig på svenska.',
+        row_for_key('Memories has been updated to {version}. Reload to get the new version.'): 'Återger reload som att ladda om sidan och bevarar versionsplatshållaren.',
+    }
+elif batch == 16:
+    def row_for_key(key):
+        matches = [row for row in rows if row['key'] == key]
+        if len(matches) != 1:
+            raise RuntimeError('Expected one row for key ' + key + ', found ' + str(len(matches)))
+        return matches[0]['source_id']
+    changes = {
+        row_for_key('Bold'): {'other': 'Kraftfull'},
+        row_for_key('Cool'): {'other': 'Sval'},
+        row_for_key('Vivid Cool'): {'other': 'Livfull och sval'},
+        row_for_key('Bold Cool'): {'other': 'Kraftfull och sval'},
+        row_for_key('Fade'): {'other': 'Blekt'},
+        row_for_key('Free'): {'other': 'Fri'},
+        row_for_key('Shared by {user}'): {'other': 'Delat av {user}'},
+        row_for_key('Could not copy {fileName}, target exists.'): {'other': 'Det gick inte att kopiera {fileName} eftersom målfilen redan finns.'},
+    }
+    notes = {
+        row_for_key('Bold'): 'Bildpreseten hör ihop med Bold Warm och Bold Cool; kraftfull är samma svenska grundterm.',
+        row_for_key('Cool'): 'Avser sval färgton i bildpreseten, inte låg fysisk temperatur.',
+        row_for_key('Vivid Cool'): 'Återger färgtemperaturspresetet idiomatiskt och konsekvent.',
+        row_for_key('Bold Cool'): 'Återger färgtemperaturspresetet idiomatiskt och konsekvent.',
+        row_for_key('Fade'): 'Återger presetnamnet som en blekt bildstil, inte som en infinitiv uppmaning.',
+        row_for_key('Free'): 'Fri är den etablerade etiketten för fri beskärning.',
+        row_for_key('Shared by {user}'): 'Album är neutrum; platshållaren bevaras.',
+        row_for_key('You can change this later in the device setup.'): 'Gör hänvisningen till enhetsinställningarna idiomatisk och följer tidigare termval.',
+        row_for_key('Could not copy {fileName}, target exists.'): 'Förtydligar att målfilen redan finns, inte att målkatalogen existerar.',
+    }
+elif batch == 15:
+    def row_for_key(key):
+        matches = [row for row in rows if row['key'] == key]
+        if len(matches) != 1:
+            raise RuntimeError('Expected one row for key ' + key + ', found ' + str(len(matches)))
+        return matches[0]['source_id']
+    changes = {
+        row_for_key('You are now logged in to the server!'): {'other': 'Du är nu inloggad på servern!'},
+        row_for_key('Grant permissions'): {'other': 'Ge behörighet'},
+        row_for_key('Choose the folders on this device to show on your timeline.'): {'other': 'Välj vilka mappar på den här enheten som ska visas i tidslinjen.'},
+        row_for_key('Memories can manage media on this device.'): {'other': 'Memories kan hantera mediefiler på den här enheten.'},
+        row_for_key('You can always change this in settings. Note that this does not affect automatic uploading.'): {'other': 'Du kan alltid ändra det här i inställningarna. Observera att det inte påverkar automatisk uppladdning.'},
+        row_for_key('Synchronizing local files ({n} done).'): {'other': 'Synkroniserar lokala filer ({n} klara).'},
+        row_for_key('This may take a while. Do not close this window.'): {'other': 'Det kan ta en stund. Stäng inte det här fönstret.'},
+        row_for_key('Highlights'): {'other': 'Högdagrar'},
+        row_for_key('Vibrance'): {'other': 'Lyster'},
+        row_for_key('Temperature'): {'other': 'Färgtemperatur'},
+    }
+    notes = {
+        row_for_key('You are now logged in to the server!'): 'Återställer den utelämnade uppgiften om servern.',
+        row_for_key('Grant permissions'): 'Använder en naturlig svensk knappuppmaning.',
+        row_for_key('Choose the folders on this device to show on your timeline.'): 'Gör mappvalet idiomatiskt och följer den etablerade formen den här enheten.',
+        row_for_key('Memories can manage media on this device.'): 'Använder mediefiler konsekvent med de intilliggande behörighetstexterna.',
+        row_for_key('You can always change this in settings. Note that this does not affect automatic uploading.'): 'Följer naturlig svensk deiktisk form och undviker det stela detta.',
+        row_for_key('Synchronizing local files ({n} done).'): 'Återger done som klara i det löpande statusmeddelandet; platshållaren bevaras.',
+        row_for_key('This may take a while. Do not close this window.'): 'Använder idiomatisk hänvisning till det aktuella fönstret.',
+        row_for_key('Highlights'): 'Använder etablerad fototerm för bildens ljusaste toner.',
+        row_for_key('Vibrance'): 'Följer termbankens granskade motsvarighet Lyster.',
+        row_for_key('Temperature'): 'Förtydligar att reglaget avser bildens färgtemperatur.',
+    }
+elif batch == 14:
+    def row_for_key(key):
+        matches = [row for row in rows if row['key'] == key]
+        if len(matches) != 1:
+            raise RuntimeError('Expected one row for key ' + key + ', found ' + str(len(matches)))
+        return matches[0]['source_id']
+    changes = {
+        row_for_key('Mobile editor controls'): {'other': 'Verktygsfält för mobilredigeraren'},
+        row_for_key('Reset adjustment'): {'other': 'Återställ justeringen'},
+        row_for_key('Crop ratios'): {'other': 'Beskärningsproportioner'},
+        row_for_key('Flip H'): {'other': 'Vänd vågrätt'},
+        row_for_key('Flip V'): {'other': 'Vänd lodrätt'},
+        row_for_key('Ratio'): {'other': 'Bildförhållande'},
+        row_for_key('Editor sections'): {'other': 'Avsnitt i redigeraren'},
+        row_for_key('Light'): {'other': 'Ljus'},
+        row_for_key('Exit picture-in-picture'): {'other': 'Avsluta bild-i-bild-läget'},
+        row_for_key('Enter picture-in-picture'): {'other': 'Aktivera bild-i-bild-läget'},
+    }
+    notes = {
+        row_for_key('Mobile editor controls'): 'Komponentkontexten är EditorMobileBar; verktygsfält beskriver funktionen tydligare än reglage.',
+        row_for_key('Reset adjustment'): 'Lägger till bestämd form för den aktuella justeringen.',
+        row_for_key('Crop ratios'): 'Återger de tillgängliga beskärningsformatens sidförhållanden.',
+        row_for_key('Flip H'): 'Skriver ut H som vågrät vändning i stället för en oklar bokstav.',
+        row_for_key('Flip V'): 'Skriver ut V som lodrät vändning i stället för en oklar bokstav.',
+        row_for_key('Ratio'): 'Samordnas med den intilliggande etiketten Aspect ratio.',
+        row_for_key('Editor sections'): 'Ersätter det oidiomatiska sammansatta ordet med en tydlig fras.',
+        row_for_key('Light'): 'Ljus är det naturliga substantivet för bildjusteringen.',
+        row_for_key('Exit picture-in-picture'): 'Gör tydligt att knappen avslutar bild-i-bild-läget.',
+        row_for_key('Enter picture-in-picture'): 'Gör tydligt att knappen aktiverar bild-i-bild-läget.',
+    }
+elif batch == 13:
+    changes = {
+        rows[3]['source_id']: {'other': 'Flytta åt vänster'},
+        rows[4]['source_id']: {'other': 'Flytta åt höger'},
+        rows[5]['source_id']: {'other': 'Okänd plats'},
+        rows[13]['source_id']: {'other': 'Uppladdningen misslyckades'},
+        rows[30]['source_id']: {'other': 'Utrymmesbesparande'},
+    }
+    notes = {
+        rows[3]['source_id']: 'Svenskt riktningsuttryck kräver prepositionen åt.',
+        rows[4]['source_id']: 'Svenskt riktningsuttryck kräver prepositionen åt.',
+        rows[5]['source_id']: 'Använder idiomatisk svensk kartetikett för en plats som inte identifierats.',
+        rows[13]['source_id']: 'Gör felstatusen naturlig som självständig etikett.',
+        rows[30]['source_id']: 'Återger egenskapen space saving idiomatiskt i menyn över sparformat.',
+    }
+elif batch == 12:
+    changes = {
+        rows[20]['source_id']: {'other': 'Ladda upp några bilder och kontrollera att tidslinjens sökväg är konfigurerad'},
+        rows[21]['source_id']: {'other': 'Markera bilder som favoriter så att du enkelt hittar dem'},
+        rows[23]['source_id']: {'other': 'Recognize bearbetar fortfarande dina foton'},
+        rows[24]['source_id']: {'other': 'Dina vänner kommer snart att visas här. Ha tålamod'},
+        rows[30]['source_id']: {'other': 'Arkivera bilder som du inte vill se på tidslinjen'},
+        rows[32]['source_id']: {'other': 'Lägg till taggar på bilderna så att du enkelt hittar dem'},
+        rows[37]['source_id']: {'other': 'Markera personen i förhandsvisningen'},
+    }
+    notes = {
+        rows[20]['source_id']: 'Återger timeline path som en sökväg och tar bort den obelagda termen källmapp.',
+        rows[21]['source_id']: 'Gör innebörden av att märka som favorit tydlig och naturlig.',
+        rows[23]['source_id']: 'Återger pågående bildbehandling utan att lägga till en obelagd specifik metod.',
+        rows[24]['source_id']: 'Bevarar den inre meningsgränsen men tar bort slutpunkt som saknas i källan.',
+        rows[30]['source_id']: 'Gör den possessiva tidslinjefrasen idiomatisk.',
+        rows[32]['source_id']: 'Använder den tydliga svenska frasen lägga till taggar.',
+        rows[37]['source_id']: 'Lägger till bestämd form för den aktuella personen och förhandsvisningen.',
+    }
+elif batch == 11:
+    changes = {
+        rows[22]['source_id']: {'other': 'Du har inte behörighet att dela filen: {name}'},
+    }
+    notes = {
+        rows[22]['source_id']: 'Bevarar källans kolon före filnamnet och tar bort den obefogade avslutande punkten.',
+    }
+elif batch == 10:
+    changes = {
+        rows[23]['source_id']: {'other': 'Recognize bearbetar fortfarande dina foton'},
+        rows[24]['source_id']: {'other': 'Dina vänner kommer snart att visas här. Ha tålamod'},
+        rows[32]['source_id']: {'other': 'Lägg till taggar på bilder så att du enkelt hittar dem'},
+        rows[35]['source_id']: {'other': 'Ansikten som inte har tilldelats'},
+        rows[37]['source_id']: {'other': 'Markera personen i förhandsvisningen'},
+    }
+    notes = {
+        rows[23]['source_id']: 'Gör systemets pågående bildbehandling naturlig utan att lägga till en obelagd specifik analysmetod.',
+        rows[32]['source_id']: 'Återger tag photos med den tydliga svenska frasen lägga till taggar på bilder.',
+        rows[35]['source_id']: 'Gör den korta listetiketten tydlig och naturlig.',
+        rows[37]['source_id']: 'Lägger till bestämd form för person och förhandsvisning i det aktuella arbetsflödet.',
+    }
+elif batch == 9:
+    changes = {
+        rows[2]['source_id']: {'other': 'Ogiltigt albumnamn. Namnet får inte innehålla några snedstreck.'},
+        rows[13]['source_id']: {'one': 'Togs bort från {n} album', 'other': 'Togs bort från {n} album totalt'},
+        rows[14]['source_id']: {'other': 'Det gick inte att läsa in albuminformationen för {name}:'},
+        rows[15]['source_id']: {'other': 'Dela albumet'},
+        rows[16]['source_id']: {'other': 'Albumets namn'},
+        rows[17]['source_id']: {'other': 'Spara medarbetarna för albumet.'},
+        rows[19]['source_id']: {'other': 'Det senaste datumet är äldre än det tidigaste'},
+        rows[38]['source_id']: {'other': 'Ta bort platsen'},
+        rows[39]['source_id']: {'other': 'Sök efter en plats eller ett landmärke'},
+    }
+    notes = {
+        rows[2]['source_id']: 'Gör listan över otillåtna tecken uttrycklig och grammatisk.',
+        rows[13]['source_id']: 'Skiljer antal-albumens pluraltext från singular utan att hitta på den felaktiga böjningen albumer.',
+        rows[14]['source_id']: 'Gör albuminfo idiomatiskt, placerar namnplatshållaren före kolon och bevarar källans kolon som inledning till felorsak.',
+        rows[15]['source_id']: 'Lägger till bestämd form eftersom det gäller det aktuella albumet.',
+        rows[16]['source_id']: 'Gör etiketten naturligare som fältetikett.',
+        rows[17]['source_id']: 'Tydliggör att albumets medarbetare sparas.',
+        rows[19]['source_id']: 'Tar bort upprepning och följer källans interpunktion utan avslutande punkt.',
+        rows[38]['source_id']: 'Källan avser att ta bort själva platsuppgiften ur metadata; platsdata var otydligt.',
+        rows[39]['source_id']: 'Lägger till artikel och gör sökfältets alternativ idiomatiska.',
+    }
+elif batch == 8:
+    changes = {
+        rows[19]['source_id']: {'other': 'Det gick inte att kopiera länken till urklipp'},
+        rows[0]['source_id']: {'other': 'Ladda alltid in bilder i hög upplösning (rekommenderas inte för HEIC/TIFF)'},
+        rows[1]['source_id']: {'other': 'Standardbeteende för automatisk videouppspelning i fotovisaren.'},
+        rows[2]['source_id']: {'other': 'Användare kan åsidosätta den här inställningen om det inte har förbjudits.'},
+        rows[5]['source_id']: {'other': 'Tillåt inte automatisk videouppspelning'},
+        rows[7]['source_id']: {'other': 'Delat'},
+                rows[20]['source_id']: {'other': 'Lägg till personer eller grupper som kan redigera albumet'},
+        rows[22]['source_id']: {'other': 'Sök efter personer eller grupper'},
+        rows[24]['source_id']: {'other': 'Inga medarbetare tillgängliga'},
+        rows[28]['source_id']: {'other': 'Kopiera den offentliga länken'},
+        rows[30]['source_id']: {'other': 'Dela via en offentlig länk'},
+        rows[33]['source_id']: {'other': 'Redigera albumets uppgifter'},
+        rows[36]['source_id']: {'other': 'Ta bort albumet'},
+        rows[37]['source_id']: {'other': 'Lämna albumet'},
+        rows[38]['source_id']: {'other': 'Är du säker på att du vill ta bort albumet ”{name}” permanent?'},
+        rows[39]['source_id']: {'other': 'Är du säker på att du vill lämna det delade albumet ”{name}”?'},
+    }
+    notes = {
+        rows[0]['source_id']: 'Gör uppmaningen idiomatisk och anger tydligt att bilderna läses in i hög upplösning.',
+        rows[1]['source_id']: 'Återger behavior som beteende och använder den granskade termen fotovisare.',
+        rows[2]['source_id']: 'Återger unless disallowed utan att hitta på att den automatiska uppspelningen specifikt förbjudits.',
+        rows[5]['source_id']: 'Återger den negativa inställningsetiketten tydligt och naturligt.',
+        rows[7]['source_id']: 'Använder neutrumformen som motsvarar underförstått delat album i albumväljaren.',
+        rows[19]['source_id']: 'Tar bort punkt som källsträngen saknar; interpunktionskontrollen flaggade avvikelsen.',
+        rows[20]['source_id']: 'Återger can edit som kan redigera, inte får redigera.',
+        rows[22]['source_id']: 'Gör sökverbets mål tydligt med preposition.',
+        rows[24]['source_id']: 'Kort och naturlig tomstatusfras i listan över möjliga medarbetare.',
+        rows[28]['source_id']: 'Samordnar med de andra knapparna som använder den offentliga länken.',
+        rows[30]['source_id']: 'Lägger till obestämd artikel som krävs i svensk fras.',
+        rows[33]['source_id']: 'Återger details som uppgifter i redigeringsdialogen.',
+        rows[36]['source_id']: 'Handlingen i dialogen gäller borttagning av det specifika albumet.',
+        rows[37]['source_id']: 'Handlingen i dialogen gäller att lämna det specifika albumet.',
+        rows[38]['source_id']: 'Naturlig frågeform med svenska typografiska citattecken; platshållaren bevaras.',
+        rows[39]['source_id']: 'Naturlig frågeform med svenska typografiska citattecken; platshållaren bevaras.',
+    }
+elif batch == 7:
+    changes = {
+        rows[0]['source_id']: {'other': 'Hårdvaruaccelerering'},
+        rows[5]['source_id']: {'other': 'Du måste först se till att rätt drivrutiner är installerade innan du konfigurerar hårdvaruaccelerering.'},
+        rows[6]['source_id']: {'other': 'Testa hårdvaruaccelereringen med olika alternativ när den har aktiverats.'},
+        rows[7]['source_id']: {'other': 'Aktivera inte flera typer av hårdvaruaccelerering samtidigt.'},
+        rows[8]['source_id']: {'other': 'Intel-processorer med stöd för Quick Sync Video (QSV) samt vissa AMD-grafikprocessorer kan användas för omkodning med VA-API-accelerering.'},
+        rows[10]['source_id']: {'other': 'Aktivera hårdvaruaccelerering med VA-API'},
+        rows[14]['source_id']: {'other': 'Beroende på vilka versioner av SDK:t och ffmpeg som är installerade måste du ange vilken skalare som ska användas'},
+        rows[21]['source_id']: {'other': 'På grund av ett fel i vissa hårdvarudrivrutiner kan videor visas med fel orientering vid strömning. I vissa fall kan problemet lösas genom att låta acceleratorn rotera videon.'},
+        rows[22]['source_id']: {'other': 'Vissa drivrutiner, till exempel för AMD och äldre Intel, stöder inte hårdvaruaccelererad rotation. I sådana fall kan du försöka tvinga fram programvarubaserad transponering.'},
+        rows[24]['source_id']: {'other': 'Aktivera transponeringslösningen för strömning'},
+        rows[25]['source_id']: {'other': 'Tvinga fram transponering i programvara'},
+        rows[30]['source_id']: {'other': 'Memories använder omkodaren go-vod. Du kan köra go-vod externt (till exempel i en separat Docker-behållare för hårdvaruaccelerering) eller använda den inbyggda omkodaren. Om du vill använda en extern omkodare aktiverar du följande alternativ och följer anvisningarna i dokumentationen:'},
+        rows[37]['source_id']: {'other': 'Standardbeteende för inläsning av högupplösta bilder i fotovisaren.'},
+        rows[38]['source_id']: {'other': 'Konfigurationen här gäller även för delningar med offentliga länkar.'},
+        rows[39]['source_id']: {'other': 'Användare kan åsidosätta den här inställningen.'},
+    }
+    notes = {
+        rows[0]['source_id']: 'Använder termbankens föredragna hårdvaruaccelerering konsekvent i hela inställningsavsnittet.',
+        rows[5]['source_id']: 'Gör den obligatoriska förberedelsen tydlig utan dubbel konstruktion med först och innan.',
+        rows[6]['source_id']: 'Följer samma hårdvaruaccelereringsterm som inställningsrubriken.',
+        rows[7]['source_id']: 'Följer samma hårdvaruaccelereringsterm som inställningsrubriken.',
+        rows[8]['source_id']: 'Följer termbanken för VA-API-accelerering; behåller produktnamn och betydelse.',
+        rows[10]['source_id']: 'Gör det tydligt att VA-API används för hårdvaruaccelerering.',
+        rows[14]['source_id']: 'Rättar svensk nominalfras och kongruens för versionspluralen.',
+        rows[21]['source_id']: 'Följer samma terminologi och uttrycker att acceleratorn utför rotationen.',
+        rows[22]['source_id']: 'Följer samma maskinvaruterminologi och gör force idiomatiskt.',
+        rows[24]['source_id']: 'Gör etiketten kompakt och idiomatisk för en inställningsväxel.',
+        rows[25]['source_id']: 'Återger force som tvinga fram och bevarar programvaruformen.',
+        rows[30]['source_id']: 'Använder omkodare/omkodning konsekvent och samma svenska term för hardware acceleration.',
+        rows[37]['source_id']: 'Samordnas med den tidigare granskade terminologin för inläsning och beteende.',
+        rows[38]['source_id']: 'Gör public link shares tydligt som delningar med offentliga länkar.',
+        rows[39]['source_id']: 'Följer svensk skrivpolicy för deiktiska uttryck och naturlig stil.',
+    }
+# If a proposed correction already matches the freshly fetched live value, record it as a keep.
+for row in rows:
+    desired = changes.get(row['source_id'])
+    if desired is not None and row['target'] == desired:
+        changes.pop(row['source_id'])
+        notes.pop(row['source_id'], None)
+
+# Validate all placeholder forms before making any API writes.
+import re
+placeholder = re.compile(r'%(?:\d+\$)?[a-zA-Z]|\{[^{}]+\}')
+def tokens(value):
+    return Counter(placeholder.findall(value))
+for row in rows:
+    for form, source in row['source'].items():
+        if tokens(source) != tokens(changes.get(row['source_id'], row['target']).get(form, '')):
+            raise RuntimeError('Placeholder mismatch at row %d form %s' % (start + rows.index(row) + 1, form))
+
 for index, row in enumerate(rows, start + 1):
     row['review_position'] = index
     row['target_before'] = row['target']
@@ -159,16 +449,6 @@ for index, row in enumerate(rows, start + 1):
         row['proofread_after'] = current.get('proofread')
     else:
         row['api_readback'] = False
-
-# Check source and target placeholder sets in each reviewed row.
-import re
-placeholder = re.compile(r'%(?:\d+\$)?[a-zA-Z]|\{[^{}]+\}')
-def tokens(value):
-    return Counter(placeholder.findall(value))
-for row in rows:
-    for form, source in row['source'].items():
-        if tokens(source) != tokens(row['target_after'].get(form, '')):
-            raise RuntimeError('Placeholder mismatch at row %d form %s' % (row['review_position'], form))
 
 result = {'project': 'Nextcloud', 'resource': 'memories', 'date': '2026-12-14', 'batch': batch, 'start_position': start + 1, 'end_position': start + len(rows), 'row_count': len(rows), 'changes': len(changes), 'review_decisions': len(rows), 'api_readbacks': sum(row['api_readback'] for row in rows), 'placeholder_mismatches': 0, 'rows': rows}
 (OUT / ('memories-batch-%04d-reviewed.json' % batch)).write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')

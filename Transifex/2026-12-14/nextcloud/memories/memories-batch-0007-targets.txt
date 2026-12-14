@@ -1,0 +1,40 @@
+Hårdvaruaccelerering
+VA-API-enheten ({dev}) är läsbar
+VA-API-enheten ({dev}) hittades inte
+VA-API-enheten ({dev}) har felaktiga behörigheter
+VA-API-enhetens status: {status}
+Du måste först se till att rätt drivrutiner är installerade innan du konfigurerar hårdvaruaccelerering.
+Testa hårdvaruaccelereringen med olika alternativ när den har aktiverats.
+Aktivera inte flera typer av hårdvaruaccelerering samtidigt.
+Intel-processorer med stöd för Quick Sync Video (QSV) samt vissa AMD-grafikprocessorer kan användas för omkodning med VA-API-accelerering.
+Mer information om installation av drivrutiner finns i dokumentationen:
+Aktivera hårdvaruaccelerering med VA-API
+Aktivera lågenergiläge (endast QSV)
+Sökväg till VA-API-enhet
+NVIDIA-grafikprocessorer kan användas för omkodning med NVENC-kodaren och rätt drivrutiner.
+Beroende på vilka versioner av SDK:t och ffmpeg som är installerade måste du ange vilken skalare som ska användas
+Det finns inga automatiska tester för NVIDIA-acceleration.
+Aktivera acceleration med NVENC
+Aktivera NVENC Temporal AQ
+Aktivera HDR tonemap_cuda (Jellyfin FFmpeg)
+CUDA-skalare
+NPP-skalare
+På grund av ett fel i vissa hårdvarudrivrutiner kan videor visas med fel orientering vid strömning. I vissa fall kan problemet lösas genom att låta acceleratorn rotera videon.
+Vissa drivrutiner, till exempel för AMD och äldre Intel, stöder inte hårdvaruaccelererad rotation. I sådana fall kan du försöka tvinga fram programvarubaserad transponering.
+Prova endast det här alternativet om videor visas med fel orientering vid uppspelning.
+Aktivera transponeringslösningen för strömning
+Tvinga fram transponering i programvara
+Vissa NVENC-enheter har problem med force_key_frames.
+Prova endast det här alternativet om du använder NVENC och har problem med videouppspelning.
+Aktivera lösning för GOP-storlek vid strömning
+Omkodare
+Memories använder omkodaren go-vod. Du kan köra go-vod externt (till exempel i en separat Docker-behållare för hårdvaruaccelerering) eller använda den inbyggda omkodaren. Om du vill använda en extern omkodare aktiverar du följande alternativ och följer anvisningarna i dokumentationen:
+Aktivera extern omkodare
+Sökväg till binärfil (endast lokalt)
+Bindningsadress (endast lokalt)
+Nextcloud-URL för omkodaren (endast lokalt)
+Anslutningsadresser (kommaseparerade)
+Kvalitetsfaktor (15–45, standardvärde 25)
+Standardbeteende för inläsning av högupplösta bilder i fotovisaren.
+Konfigurationen här gäller även för delningar med offentliga länkar.
+Användare kan åsidosätta den här inställningen.
