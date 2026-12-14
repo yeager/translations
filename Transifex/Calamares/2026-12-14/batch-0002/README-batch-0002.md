@@ -1,9 +1,9 @@
 # Calamares — huvudresursen, batch 2
 
-Granskade rader 51–100 av 882. Alla 50 rader är översatta och API-kontrollerade. Tio måltexter korrigerades; värdena har sparats och verifierats via Transifex API.
+Radgranskade 50 sträng-ID:n. Åtta måltexter korrigerades och alla 50 återlästes från Transifex.
 
-Viktig terminologisk korrigering: OEM-läget skiljer konfiguration från installation. Därför översätts `Setup` i dess sammanhang som *konfiguration/konfigurera*, medan `Installation` behåller *installation*. Även frågerubrikerna har fått infinitivform. Andra korrigeringar omfattar `Läser in…`, en naturligare formulering för publicerad installationslogg och bättre ordföljd i bekräftelsemeddelandet om diskändringar.
+Pluralgranskning kompletterad: de två strängarna med `%n` granskades separat i singular och plural. ”Waiting for %n modules…” använder *modul/moduler* och ”(%n seconds)” använder *sekund/sekunder*. Samtliga fyra former stämmer med Transifex API; livevärdena behövde inte ändras. PO-filen återges nu med korrekta pluralformer.
 
-Kontroller: 33 exakta källtermträffar i Swedish FOSS Terminology bedömdes i kontext; l10n-lint 0 fel/0 varningar; svlang 10/10 med 0 anglicismer och 0 skrivregelfel. Hunspell flaggar tekniska namn och facktermer; inga osäkra ord lades till i ordlistan.
+Kontroller: l10n-lint 0 fel/0 varningar; msgfmt 50 översatta meddelanden. Övriga svlang- och Hunspell-rapporter finns bredvid underlaget.
 
-Transifex-teamrollen är översättare. Ändringarna är sparade men reviewer-flaggan kan inte sättas med den behörigheten.
+Transifex-rollen är översättare. Reviewer-flaggan kan inte sättas med den behörigheten.
