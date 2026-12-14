@@ -1,6 +1,6 @@
 # Transifex: plan för svensk radgranskning
 
-Uppdaterad: 2026-12-13  
+Uppdaterad: 2026-12-14  
 Mål: radgranska samtliga svenska strängar i alla Transifex-projekt där Daniel deltar, utan dubbelarbete.
 
 ## Avgränsning
@@ -397,3 +397,7 @@ TMX-formatkontroll 2026-12-13: 45 Nextcloud-TMX-filer reparerade (7 876 segment 
 Nextcloud `mail_roundcube` är färdig: 127/127 rader har radbeslut, 44 korrigeringar har skickats och lästs tillbaka, inga mål eller platshållare avviker. TMX i roten på `yeager/swedish-tm` är uppdaterad till samma live-mål (senaste commit `50f1298d`). Underlag: `Transifex/2026-12-13/nextcloud/mail_roundcube/`. Föregående `mail`-resurs är också färdig och har separat slutrapport. `maps` har nu färsk fullständig avstämning; fortsätt med `memegen` efter API-hämtning och ID-jämförelse.
 
 `maps` (Nextcloud) slutförd 2026-12-14: 389/389 rader radgranskade med kontext, occurrences och utvecklarkommentarer; 35 mål korrigerade och readback-verifierade; 397 former synkade till TMX. 0 tomma mål, ID-drift, målskillnader eller platshållarfel. Reviewerflaggor ändrades inte. Slutrapport: `Transifex/2026-12-14/nextcloud/maps/maps-final-reconciliation.json`. Nästa resurs enligt aktuell API-ordning: `memegen`.
+
+`memegen` (Nextcloud) slutförd 2026-12-14: 16/16 rader har individuella beslut; 7 mål korrigerades och verifierades med API-readback. 0 tomma mål, ID-/käll-/målskillnader eller platshållarfel. Reviewed-/proofread-flaggor lämnades orörda. Termen följer Isofs rekommendation `mem`; giltig plural `memer` behölls. Kanonisk Nextcloud-TMX i roten på `yeager/swedish-tm` uppdaterad. Underlag: `Transifex/2026-12-14/nextcloud/memegen/`. Nästa resurs enligt API-ordningen: `memories`.
+
+`memories` har 674 live-rader. Avstämning mot tidigare resursunderlag och kanonisk TMX visade inga tidigare radbeslut att återanvända. Batch 1 (rader 1–40) är granskad: två korrigeringar skickades och API-readback-verifierades; övriga 38 behölls. Platshållare, `msgfmt`, `l10n-lint` och `svlang` passerade. Hunspell-signaler om egennamn, kod och sammansättningen `videoomkodning` bedömdes i sammanhang. Resursen är fortfarande aktiv; 634 rader återstår. Underlag: `Transifex/2026-12-14/nextcloud/memories/`.
