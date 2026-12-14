@@ -15,6 +15,8 @@ En terminologigranskning identifierade 85 accepterade enheter där engelska `tra
 
 ## Weblates röstning
 
+Terminologi i Actual Budget: använd **röstning** för *polling* i betydelsen att användare röstar på översättningsförslag.
+
 Komponenten har förslagsröstning aktiverad och autoaccept-gränsen är två röster. Förslagen finns därför kvar som förslag och påverkar inte de accepterade målen förrän röstningskravet uppfylls. Ingen andra röst har lagts från förslagsställarens konto. Aktuell komponentstatistik är fortfarande 2 962 översatta, 147 tomma och 6 fuzzy.
 
 ## Kvalitetskontroller
