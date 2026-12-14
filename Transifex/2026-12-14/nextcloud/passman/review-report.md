@@ -22,3 +22,11 @@
 - `msgfmt`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel; en varning är den avsiktliga slutpunkten efter en fullständig svensk mening. Svlang gav 0 träffar; Hunspell-träffarna är engelska platshållarnamn (`credential`, `line`, `num`, `rows`). Inga platshållaravvikelser.
 - 40 former tillagda i Nextcloud-TMX. Färsk API-avstämning verifierar 80/80 granskade ID:n, källor och mål samt TMX-matchning utan avvikelser.
 - Totalt: 80/382 rader, 17 korrigeringar. Kvar: 302 rader; fortsätt från rad 81.
+
+## Batch 3
+
+- Ytterligare 40/382 rader radgranskade (rad 81–120); 4 mål korrigerade och samtliga 40 API-readback-verifierade.
+- Rättelserna återställde singularformen för en inloggningsuppgift och ersatte den tekniska knapplabeln ”Växla synlighet” med den tydliga funktionen ”Visa eller dölj”.
+- `msgfmt`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel; en varning är den avsiktliga slutpunkten efter fullständig svensk mening. Svlang gav 0 träffar; inga Hunspell-träffar eller platshållaravvikelser.
+- 40 former tillagda i Nextcloud-TMX. Färsk API-avstämning verifierar 120/120 granskade ID:n, källor och mål samt TMX-matchning utan avvikelser.
+- Totalt: 120/382 rader, 21 korrigeringar. Kvar: 262 rader; fortsätt från rad 121.
