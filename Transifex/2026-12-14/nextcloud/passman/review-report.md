@@ -38,3 +38,15 @@
 - `msgfmt`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om `Year(s)` → `År` gäller att svensk singular och plural har samma form. svlang markerar bara domänförkortningen `OTP` som ovanlig; ingen anglicism eller skrivregelsavvikelse. Inga Hunspell-träffar eller platshållaravvikelser.
 - 40 former tillagda i Nextcloud-TMX. Färsk API-avstämning verifierar 160/160 granskade ID:n, källor och mål samt TMX-matchning utan avvikelser.
 - Totalt: 160/382 rader, 27 korrigeringar. Kvar: 222 rader; fortsätt från rad 161.
+
+## Retroaktiv korrigering
+
+Efter batch 4 korrigerades `No expiration date set`: `Inget utgångsdatum satt` → `Inget utgångsdatum har angetts`. Den tidigare formuleringen var onaturlig i sammanhanget. API-readback verifierades och Nextcloud-TMX skrevs över med den granskade måltexten.
+
+## Batch 5
+
+- Ytterligare 40/382 rader radgranskade (rad 161–200); 8 måltexter korrigerade och samtliga 40 readback-verifierade. Två slutmål finjusterades efter UI-kontextgranskning och verifierades på nytt.
+- Rättelserna omfattar `Bookmarklet` → `Bokmärkeslänk`, importens inläsningsförlopp, lösenordsgranskningens genomsökning, delningsbehörigheterna och statusen för en väntande inbjudan.
+- `msgfmt`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om korta behörighetsrubriker löses genom `Läsa`/`Skriva`. Svlang gav 0 träffar; Hunspell-träffarna `password`, `scan` och `result` finns i bevarade platshållare. Inga platshållaravvikelser.
+- 40 former tillagda i Nextcloud-TMX. Färsk API-avstämning verifierar samtliga 200 granskade ID:n, källor och slutmål samt TMX-matchning utan avvikelser.
+- Totalt: 200/382 rader, 35 batchkorrigeringar samt 1 retroaktiv målfix. Kvar: 182 rader; fortsätt från rad 201.
