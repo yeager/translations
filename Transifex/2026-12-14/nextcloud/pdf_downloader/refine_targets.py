@@ -1,0 +1,15 @@
+import json,pathlib,requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
+p=pathlib.Path(__file__).parent;x=json.load(open(p/'pdf_downloader-reviewed.json'));srcs={'Installation problem; the required resource "%1$s" of type "%2$s" is not installed on the server, please contact the system administrator!','Unable to parse memory size limit "%s"','If unsure keep this disabled. Enabling this option leads to an additional directory scan prior to scheduling a background operation. If the scan detects a mount point in the directory which has been mounted with the "authenticated" mount option then your login credentials will be temporarily promoted to the background job. This is primarily used to handle special cases which should only concern the author of this package. Keep the option disabled unless you really know what it means and you really known that you need it.','When converting many or large files to PDF you will encounter timeouts because the request just lasts too long and the web server bails out. If this happens you can schedule offline generation of the PDF. This will not make things faster for you, but the execution time is not constrained by the web server limits. You will be notified when it is ready. If you chose to store the PDF in the cloud file system, then it will just show up there. If you chose to download to you local computer then the download will show up here (and in the notification). The download links have a configurable expiration time.'};token=next(z.split('=',1)[1] for z in (pathlib.Path.home()/'.config/l10n/transifex.env').read_text().splitlines() if z.startswith('TRANSIFEX_TOKEN='));h={'Authorization':'Bearer '+token,'Accept':'application/vnd.api+json','Content-Type':'application/vnd.api+json'};s=requests.Session();s.mount('https://',HTTPAdapter(max_retries=Retry(total=6,connect=6,read=6,status=6,backoff_factor=1,status_forcelist=[429,500,502,503,504],allowed_methods=frozenset(['GET','PATCH']),respect_retry_after_header=True)));updates=[]
+for r in x['rows']:
+ if r['source'].get('other') not in srcs:continue
+ u='https://rest.api.transifex.com/resource_translations/'+r['translation_id'];q=s.get(u,headers=h,timeout=60);q.raise_for_status();attrs=q.json()['data']['attributes']
+ if attrs['strings']!=r['target']:
+  q=s.patch(u,headers=h,json={'data':{'type':'resource_translations','id':r['translation_id'],'attributes':{'strings':r['target']}}},timeout=60);q.raise_for_status()
+ q=s.get(u,headers=h,timeout=60);q.raise_for_status();actual=q.json()['data']['attributes']['strings']
+ if actual!=r['target']:raise RuntimeError('readback mismatch '+r['source_id'])
+ updates.append({'source_id':r['source_id'],'source':r['source'],'target':actual,'verified_readback':True})
+rb=json.load(open(p/'pdf_downloader-readback.json'));mp={a['source_id']:a for a in rb}
+for a in updates:mp[a['source_id']].update(a)
+(p/'pdf_downloader-readback.json').write_text(json.dumps(list(mp.values()),ensure_ascii=False,indent=2)+'\n');(p/'refinements-readback.json').write_text(json.dumps(updates,ensure_ascii=False,indent=2)+'\n');print('refined and readback-verified',len(updates),'strings')
