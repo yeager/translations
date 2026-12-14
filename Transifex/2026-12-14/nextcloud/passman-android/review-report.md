@@ -1,0 +1,15 @@
+# Nextcloud Passman Android – radgranskning
+
+## Dubblettavstämning
+
+- Aktuell resurs: `o:nextcloud:p:nextcloud:r:passman-android`, 118 strängar.
+- Äldre fil `translations-ha164/Nextcloud/nextcloud-passman-android-sv-20261030.json` innehåller 9 rader. Samtliga 9 stabila ID:n matchar den aktuella resursen och deras källor/mål är oförändrade i API:t; de har inte granskats igen.
+- De 9 tidigare granskade översättningarna har lagts till i kanonisk Nextcloud-TMX, som saknade deras resurs-ID:n.
+
+## Batch 1
+
+- 30 nya rader radgranskade (appearance order 0–29); 3 måltexter korrigerade och samtliga 30 API-readback-verifierade.
+- Rättelser: förtydligad Nextcloud-serveradress i anslutningsfel, idiomatisk urklippsstatus och `Senast använd` för senaste åtkomst.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållar-/escape-kontroll körda. 0 linterfel/varningar och 0 platshållaravvikelser.
+- 30 nya former och de 9 tidigare granskade formerna har synkats till Nextcloud-TMX; de 30 nya formerna matchar readback.
+- Totalt för resursen: 39/118 redan granskade rader (9 historiska + 30 nya). 79 återstår; fortsätt med nästa 30 icke-historiska rader.
