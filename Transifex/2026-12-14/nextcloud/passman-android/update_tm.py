@@ -1,7 +1,8 @@
 import json,pathlib,xml.etree.ElementTree as ET
-p=pathlib.Path(__file__).parent;prior=json.load(open(p/'passman-android-prior-review-reconciliation.json'));priorrows=json.load(open('/home/yeager/Dokument/ChatGPT/l10n/translations-ha164/Nextcloud/nextcloud-passman-android-sv-20261030.json'));batch=json.load(open(p/'passman-android-reviewed-batch-001.json'))['rows'];reviewed=[]
-for row in batch:
- reviewed.append((row['translation_id']+':other',row['source']['other'],row['target']['other']))
+p=pathlib.Path(__file__).parent;prior=json.load(open(p/'passman-android-prior-review-reconciliation.json'));priorrows=json.load(open('/home/yeager/Dokument/ChatGPT/l10n/translations-ha164/Nextcloud/nextcloud-passman-android-sv-20261030.json'));batches=[json.load(open(p/f'passman-android-reviewed-batch-{n:03}.json'))['rows'] for n in (1,2)];reviewed=[]
+for batch in batches:
+ for row in batch:
+  reviewed.append((row['translation_id']+':other',row['source']['other'],row['target']['other']))
 # Include previously reviewed strings, keyed by their current stable Transifex IDs.
 live=json.load(open(p/'passman-android-live-joined.json'));byhash={r['source_id'].rsplit(':',1)[-1]:r for r in live}
 for row in priorrows:
@@ -26,4 +27,4 @@ for tuid,src,tgt in reviewed:
  for k,v in [('x-project','Nextcloud'),('x-resource','passman-android'),('x-review-date','2026-12-14'),('x-reviewed','true')]:ET.SubElement(tu,'prop',type=k).text=v
  for lang,text in [('en',src),('sv',tgt)]:
   tuv=ET.SubElement(tu,'tuv',{'{http://www.w3.org/XML/1998/namespace}lang':lang});ET.SubElement(tuv,'seg').text=text
-ET.indent(tmx,space='  ');ET.ElementTree(tmx).write(p/'passman-android-reviewed-through-batch-001.tmx',encoding='utf-8',xml_declaration=True);print('synced',len(reviewed),'Passman Android forms to TM')
+ET.indent(tmx,space='  ');ET.ElementTree(tmx).write(p/'passman-android-reviewed-through-batch-002.tmx',encoding='utf-8',xml_declaration=True);print('synced',len(reviewed),'Passman Android forms to TM')

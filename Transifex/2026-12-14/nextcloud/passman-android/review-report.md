@@ -13,3 +13,12 @@
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållar-/escape-kontroll körda. 0 linterfel/varningar och 0 platshållaravvikelser.
 - 30 nya former och de 9 tidigare granskade formerna har synkats till Nextcloud-TMX; de 30 nya formerna matchar readback.
 - Totalt för resursen: 39/118 redan granskade rader (9 historiska + 30 nya). 79 återstår; fortsätt med nästa 30 icke-historiska rader.
+
+
+## Batch 2
+
+- Ytterligare 30/109 nya rader radgranskade (appearance order 30–61, historiska ID:n undantagna); 1 måltext korrigerad och samtliga 30 API-readback-verifierade.
+- Korrigerade bekräftelserutan för att ta bort en enskild inloggningsuppgift från felaktig plural till singular.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar och 0 platshållaravvikelser.
+- Färsk API-avstämning verifierar 60/60 nya granskade rader; alla 60 mål lästes tillbaka. Samtliga 69 nya/historiska granskade former finns i TMX.
+- Totalt för resursen: 69/118 rader täckta (9 tidigare granskade + 60 nygranskade). 49 återstår.

@@ -448,4 +448,4 @@ Terminologinotis för Actual Budget: använd **röstning** för produktens votin
 Blender: korrelera svensk programöversättning mot den svenska manualens UI-termer och rätta inkonsekvenser innan resursen markeras klar.
 
 
-`passman` slutförd 2026-12-14: 382/382 rader, 84 batchkorrigeringar och 2 retroaktiva fixar; 0 API/TMX-avvikelser. Nästa resurs `passman-android` (118 rader): 9 äldre granskade ID:n hittades och lades till TMX utan omgranskning; 30 nya rader granskade, 3 rättelser API-verifierade. Kvar 79. Underlag: `Transifex/2026-12-14/nextcloud/passman-android/`.
+`passman` slutförd 2026-12-14: 382/382 rader, 84 batchkorrigeringar och 2 retroaktiva fixar; 0 API/TMX-avvikelser. Nästa resurs `passman-android` (118 rader): 9 äldre granskade ID:n hittades och lades till TMX utan omgranskning; 60 nya rader granskade i två batcher, 4 rättelser API-verifierade. Tillsammans med de 9 historiska raderna finns 69/118 former granskade i TMX; 49 återstår. Underlag: `Transifex/2026-12-14/nextcloud/passman-android/`.
