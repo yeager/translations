@@ -452,3 +452,6 @@ Blender: korrelera svensk programöversättning mot den svenska manualens UI-ter
 
 
 `passman-webextension` aktiv: release v3.2.0 (2026-08-07) uppfyller 24-månadersvillkoret. Resursen har 491 rader. Två tidigare granskade ID:n verifierades mot live-API och återanvändes; 40 nya rader granskade, 3 rättelser API-verifierade. 42 former finns i TMX; 449 återstår. Underlag: `Transifex/2026-12-14/nextcloud/passman-webextension/`.
+
+
+`passman-webextension` aktiv: release v3.2.0 (2026-08-07) uppfyller 24-månadersvillkoret. Resursen har 491 rader. Två tidigare granskade ID:n verifierades mot live-API och återanvändes; 40 nya rader granskade, 3 rättelser API-verifierade. 42 former finns i TMX; 449 återstår. Underlag: `Transifex/2026-12-14/nextcloud/passman-webextension/`.
