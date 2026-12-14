@@ -3,7 +3,7 @@ p=pathlib.Path('/home/yeager/.codex/worktrees/nextcloud/swedish-tm/sv-transifex-
 existing={tu.get('tuid') for tu in body.findall('tu')}
 outdir=pathlib.Path(__file__).parent
 old=json.load(open('/home/yeager/.codex/worktrees/translations-review-publish/Transifex/2026-12-12/nextcloud/pantry/api-readback.json'))
-new=json.load(open(outdir/'pantry-reviewed-batch-001.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-002.json'))['rows']
+new=json.load(open(outdir/'pantry-reviewed-batch-001.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-002.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-003.json'))['rows']
 entries=[]
 for row in old:
     sid=row['key_id']; tid=row['id']; src=row['source_forms']; tgt=row['target_forms']
@@ -11,7 +11,7 @@ for row in old:
         entries.append((tid+':'+form,src[form],tgt[form],'2026-12-12'))
 for row in new:
     for form,source in row['source'].items(): entries.append((row['translation_id']+':'+form,source,row['target'][form],'2026-12-14'))
-assert len(entries)==180,len(entries)
+assert len(entries)==220,len(entries)
 for tuid,source,target,day in entries:
     if tuid in existing: continue
     tu=ET.SubElement(body,'tu',tuid=tuid)
