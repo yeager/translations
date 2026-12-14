@@ -1,0 +1,4 @@
+find src/frontend ( -name '*.cpp' -o -name '*.ipp' ) | xgettext --from-code=UTF-8 --language=C++ -k_:1,1t -k_:1c,2,2t -kN_ -kN_p:1c,2
+Repeat with -j for src/devices, src/emu, src/lib, src/mame, src/osd, and src/tools.
+find plugins -name '*.lua' | xgettext --from-code=UTF-8 --language=Lua -k_:1 -k_p:1c,2 -kN_ -kN_p:1c,2 -j
+The commands used NUL-safe find/xargs invocation as in MAME's makefile.
