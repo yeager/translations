@@ -58,3 +58,30 @@
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; två informationsnotiser om naturligt omflyttade parenteser. 0 platshållaravvikelser.
 - Färsk API-avstämning verifierar samtliga 240 nya granskade ID:n och mål; TMX matchar samtliga 240 former.
 - Totalt: 242/491 rader/former täckta, varav 31 mål korrigerade och 2 tidigare granskade poster återanvända. 249 återstår.
+
+
+## Batch 7
+
+- Ytterligare 40/489 nya rader radgranskade (appearance order 241–280); 6 måltexter korrigerade och samtliga 40 API-readback-verifierade.
+- Rättelserna förtydligar formuläridentifiering och sessionslagring samt gör serverbyte och utvecklingsvarningen idiomatiska. Alla platshållare bevarades.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotiser om naturlig gränsändring och valutasyntax dokumenterade. 0 platshållaravvikelser.
+- Färsk API-avstämning verifierar samtliga 280 nya granskade ID:n och mål; TMX matchar samtliga former. De två historiskt granskade posterna matchar också.
+- Totalt: 282/491 täckta, varav 37 mål korrigerade och 2 tidigare granskade poster återanvända. 209 återstår.
+
+
+## Batch 8
+
+- Ytterligare 40/489 nya rader radgranskade (appearance order 281–320); en måltext korrigerades och samtliga 40 API-readback-verifierades.
+- Ändringen placerar mängdangivelsen naturligt i importmeddelandet och bevarar `$COUNT$`. Övriga översättningar i batchen behölls efter radgranskning.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 platshållaravvikelser; PO-katalogen skiljer identiska källtexter med stabila sträng-ID:n.
+- Färsk API-avstämning verifierar samtliga 320 nya granskade ID:n och mål; TMX matchar alla former. De två historiskt granskade posterna matchar också.
+- Totalt: 322/491 täckta, varav 38 mål korrigerade och 2 tidigare granskade poster återanvända. 169 återstår.
+
+
+## Batch 9
+
+- Ytterligare 40/489 nya rader radgranskade (appearance order 321–360); 3 måltexter korrigerades och samtliga 40 API-readback-verifierades.
+- Felmeddelandet om uppdatering av inloggningsuppgifter gjordes begripligt utan intern funktionsidentifierare. OTP-etiketter skrevs ut som ”engångslösenord” enligt projektets svenska terminologi.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 platshållaravvikelser.
+- Färsk API-avstämning verifierar samtliga 360 nya granskade ID:n och mål; TMX matchar alla former. De två historiska posterna matchar också.
+- Totalt: 362/491 täckta, varav 41 mål korrigerade och 2 tidigare granskade poster återanvända. 129 återstår.
