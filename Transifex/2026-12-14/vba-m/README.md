@@ -18,6 +18,6 @@ Release eligibility: official v2.2.3, dated 2025-10-25; see `release-evidence.js
 ## Checks
 
 - `msgfmt --check`: passed.
-- `l10n-lint`: 0 errors, 3 warnings. Warnings are retained for review; see `l10n-lint.txt`.
+- `l10n-lint`: 0 errors, 0 warnings; see `l10n-lint.txt`.
 - `svlang` and the project Hunspell-SV dictionary were run on reviewed text. Most flags are technical names, acronyms, or code identifiers; details are in the corresponding output files.
 - Swedish TM consulted for emulator state terminology; the FOSS term bank was queried for network and plugin terminology.

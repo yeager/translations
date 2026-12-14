@@ -535,29 +535,29 @@ Använd SDL-filtret för pixelgrafik med en SDL-renderare
 Helskärmsfilter att tillämpa
 Bibliotek med filterinsticksmoduler
 Kör det neurala DLSS NR-filtret tillsammans med visningsfiltret
-Om DLSS NR körs före eller efter visningsfiltret, eller vid visningsstorlek
-Blandning av DLSS NR-bilden och källbilden i procent; värden över 100 innebär extrapolering
-DLSS NR-profil: 0 standard, 1 naturlig, 2 filmisk, 3 neutral, 4 leverantör
-Bildrutor som är högre än det här värdet skalas ned innan DLSS NR körs och upp igen efteråt
-Mata tillbaka föregående DLSS NR-utdata till modellen
-Kör DLSS NR mer sällan när bildfrekvensen understiger begränsningen
-Lägg DLSS NR:s korrigering vid den skalade höjden i stället för bildrutans
-DLSS NR-stilindex; -1 behåller profilens värde
-DLSS NR-ton; ett negativt värde behåller profilens ton
-DLSS NR-struktur; ett negativt värde behåller profilens struktur
-DLSS NR-struktur på hud med den automatiska masken; ett negativt värde stänger av funktionen
-DLSS NR-struktur utanför huden med den automatiska masken; ett negativt värde stänger av funktionen
-Högfrekvensvikt för DLSS NR-ändringen
-Lågfrekvensvikt för DLSS NR-ändringen
-Radie för gränsen mellan DLSS NR-detalj och färg, i pixlar
-Initierar modellens bruskanaler i DLSS NR
-PNG-styrmask för DLSS NR: rött skalar blandningen, grönt tonen, blått strukturen
-Katalog som innehåller RPI-filterinsticksmoduler
-Mellanbildsblandningsfunktion
+Om DLSS-NR körs före eller efter visningsfiltret eller i visningsstorlek
+Blandning av DLSS-NR-bilden med källbilden, i procent. Värden över 100 innebär extrapolering.
+DLSS-NR-profil: 0 standard, 1 naturlig, 2 filmisk, 3 neutral, 4 leverantör
+Bildrutor som är högre än det här värdet skalas ned innan DLSS-NR körs och upp igen efteråt
+Mata tillbaka föregående DLSS-NR-utdata till modellen
+Kör DLSS-NR mer sällan när bildfrekvensen understiger hastighetsbegränsningen
+Lägg DLSS-NR-korrigeringen vid den skalade höjden i stället för bildrutans
+DLSS-NR-stilindex; -1 behåller profilens värde
+DLSS-NR:s lokala ton; ett negativt värde behåller profilens
+DLSS-NR:s lokala struktur; ett negativt värde behåller profilens
+DLSS-NR-struktur på huden via den automatiska masken; ett negativt värde inaktiverar funktionen
+DLSS-NR-struktur utanför huden via den automatiska masken; ett negativt värde inaktiverar funktionen
+Vikt för högfrekventa detaljer i DLSS-NR-ändringen
+Vikt för lågfrekventa färger i DLSS-NR-ändringen
+Radie i pixlar för DLSS-NR-gränsen mellan detaljer och färg
+Anger startvärden för DLSS-NR-modellens bruskanaler
+PNG-styrmask för DLSS-NR: den röda kanalen styr blandningen, den gröna tonen och den blå strukturen
+Katalog med RPi-filterinsticksmoduler
+Funktion för blandning mellan bildrutor
 Bitdjup
 Behåll fönstret överst
-Maximalt antal trådar för att köra filter i
-Renderingsmetod; om den inte stöds används en enkel metod
+Maximalt antal trådar som filtren körs i
+Renderingsmetod; om den inte stöds används den enkla metoden
 Standardskalningsfaktor
 Behåll bildförhållandet vid storleksändring
 SDL-renderare
@@ -571,20 +571,20 @@ HDR-skuggkontrast som gammavärde i procent (100 = neutralt; högre värden ger 
 Använd 10-bitars SDR-färgdjup i OpenGL (X11; minskar färgbandning)
 BIOS-fil som används för Game Boy när funktionen är aktiverad
 Aktivera DX Colorization Hacks
-Tillämpa LCD-filter, om aktiverad
+Tillämpa LCD-filtret om det är aktiverat
 LCD-panel som GBC-färgkorrigeringen efterliknar (0 = GBC, 1 = NSO)
 BIOS-fil som ska användas för Game Boy Color, om aktiverad
-Standardpaletten, som 8 kommateckenavskilda 4-siffriga hexadecimala heltal (rgb555).
-Den första användarpaletten, som 8 kommateckenavskilda 4-siffriga hexadecimala heltal (rgb555).
-Den andra användarpaletten, som 8 kommateckenavskilda 4-siffriga hexadecimala heltal (rgb555).
-Samla automatiskt en hel sida innan utskrift
+Standardpaletten, som åtta kommaseparerade hexadecimala heltal med fyra siffror (RGB555).
+Den första användarpaletten, som åtta kommaseparerade hexadecimala heltal med fyra siffror (RGB555).
+Den andra användarpaletten, som åtta kommaseparerade hexadecimala heltal med fyra siffror (RGB555).
+Samla automatiskt ihop en hel sida innan den skrivs ut
 Spara automatiskt utskrifter som skärmbilder med suffixet -print
-Katalog att leta i efter ROM-filer
-Katalog att leta i efter Game Boy Color ROM-filer
+Katalog där ROM-filer söks
+Katalog där Game Boy Color-ROM-filer söks
 Faktor för färgljusstyrka
-BIOS-fil att använda, om aktiverad
-LCD-panel som GBA-färgkorrigeringen efterliknar (0 = GBA, 1 = GBASP bakgrundsbelyst, 2 = Micro, 3 = DS, 4 = DS Lite, 5 = NSO)
-Aktivera länk vid uppstart
+BIOS-fil som används när funktionen är aktiverad
+LCD-panel som GBA-färgkorrigeringen efterliknar (0 = GBA, 1 = GBASP med bakgrundsbelysning, 2 = Micro, 3 = DS, 4 = DS Lite, 5 = NSO)
+Aktivera länken vid start
 Aktivera snabbare nätverksprotokoll som standard
 Standardvärd för nätverkslänkens klient
 Standard-IP-adress att binda nätverkslänkservern till
@@ -593,7 +593,7 @@ Standardnätverksprotokoll
 Länkens kabeltyp
 Vidarebefordra länkserverns port på routern med UPnP
 Faktor för färgmörkhet
-Läs automatiskt in senaste sparade tillstånd
+Läs automatiskt in det senast sparade tillståndet
 Katalog för spelens sparfiler (relativa sökvägar utgår från programfilens katalog; tomt fält innebär ROM-katalogen)
 Lås listan över de senast inlästa filerna
 Katalog för ljud-, video- och spelinspelningar (relativa sökvägar utgår från programfilens katalog; tomt fält innebär ROM-katalogen)
@@ -602,8 +602,8 @@ Katalog för skärmbilder (relativa sökvägar utgår från programfilens katalo
 Katalog för sparade tillståndsfiler (relativa sökvägar utgår från programfilens katalog; tomt fält innebär ROM-katalogen)
 Aktivera statusrad
 INI-filversion (FÅR INTE ÄNDRAS)
-Parametern Joypad/<n>/<button> innehåller en kommaseparerad lista med tangentnamn som kopplas till knapp <button> på handkontroll nr <n>. Knappen kan vara Upp, Ned, Vänster, Höger, A, B, L, R, Select, Start, MotionUp, MotionDown, MotionLeft, MotionRight, AutoA, AutoB, Speed, Capture eller GS
-Växlingsperiod för autofire, i bildrutor (1/60 s)
+Parametern Joypad/<n>/<button> innehåller en kommaseparerad lista med tangentnamn som kopplas till knapp <button> på handkontroll nr <n>. Knappnamnet är ett av följande: Up, Down, Left, Right, A, B, L, R, Select, Start, MotionUp, MotionDown, MotionLeft, MotionRight, AutoA, AutoB, Speed, Capture eller GS
+Växlingsperiod för automatisk avfyrning, i bildrutor (1/60 s)
 Numret för spaken att använda i enspelarläge
 Om SDL GameController-läget ska aktiveras
 Parametern Keyboard/<cmd> innehåller en kommaseparerad lista med tangentnamn (t.ex. Alt-Shift-F1). När den namngivna tangenten trycks ned, utförs kommandot <cmd>.
@@ -621,17 +621,17 @@ Flash-storlek 0 = 64 KB 1 = 128 KB
 Hoppa över bildrutor. Värdena är 0–9 eller -1 för att hoppa över automatiskt baserat på tid.
 Paletten att använda
 Aktivera skrivaremulering
-Gå in i GDB efter att spelet har lästs in.
+Pausa körningen i GDB efter att spelet har lästs in.
 Port att ansluta GDB till
 Antal spelare i nätverksspel
 Maximal skalfaktor (0 = ingen gräns)
 Pausa spel när huvudfönstret förlorar fokus
 Aktivera RTC (åsidosättning av vba-over.ini är rtcEnabled
-Inbyggd sparfil (maskinvarutypen ”batteri”)
+Typ av inbyggt sparminne (”batteri”)
 Visa hastighetsindikator
 Hoppa över BIOS-initiering
 Skriv inte över fusklistan när tillståndet läses in
-Skriv inte över inbyggd sparning (batteri) vid inläsning av tillstånd
+Skriv inte över det inbyggda sparminnet (”batteriet”) när tillståndet läses in
 Begränsa spelhastigheten även vid acceleration (0–450 %, 0 = ingen begränsning)
 Ställ in hastighetsbegränsningen för snabbspolningsknappen (0–3000 %, 0 = ingen begränsning)
 Antal bildrutor att hoppa över vid snabbspolning i stället för att använda hastighetsbegränsning
