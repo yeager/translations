@@ -7,14 +7,14 @@ Komponent: [Actual Budget / actual / Svenska](https://hosted.weblate.org/project
 
 Weblate-API:t har 3 115 enheter: 2 962 översatta, 147 tomma och 6 fuzzy. Jämförelse av faktiska engelska källformer mot den tidigare källexporten från 2026-11-16 visar 147 nya källformer och 50 gamla former som inte längre förekommer. De 147 nytillkomna raderna har samtliga ett befintligt förslag.
 
-De första 40 av de 147 nya raderna har granskats rad för rad i komponentordning. Granskningen kontrollerade källa, kontext, terminologi, singular/plural, svenska formuleringar, platshållare och markup. Tolv förbättrade förslag i batch 1 och sju i batch 2 skickades genom Weblates förslags-API. De övriga 21 raderna behöll ett befintligt förslag efter granskning. Samtliga 40 källor och förslag lästes tillbaka från API:t.
+De första 60 av de 147 nya raderna har granskats rad för rad i komponentordning. Granskningen kontrollerade källa, kontext, terminologi, singular/plural, svenska formuleringar, platshållare och markup. Tolv förbättrade förslag i batch 1, sju i batch 2 och fyra i batch 3 skickades genom Weblates förslags-API. De övriga 37 raderna behöll ett befintligt förslag efter granskning. Samtliga 60 källor och förslag lästes tillbaka från API:t. En post är pluralformad med två tomma målsträngar; förslaget behåller båda pluralpositionerna.
 
 Förslagen är fortfarande oöversatta i huvudmålet tills de godkänns i Weblates röstningsflöde. Den aktuella komponentinställningen kräver två röster. De nytillagda förslagen har en röst från förslagsställaren; ingen röst har lagts av samma konto en andra gång.
 
 ## QA
 
-- `msgfmt --check`: båda PO-batcherna kompilerar, 20 poster vardera.
-- `l10n-lint`: 0 fel och 0 varningar för båda batcherna.
+- `msgfmt --check`: de tre förenklade PO-batcherna kompilerar (20 poster per batch; pluralposter visas en gång i PO-kontrollen).
+- `l10n-lint`: 0 fel och 0 varningar i batch 3; batch 1–2 redovisas i respektive rapportfil.
 - `svlang skrivregler`: inga skrivregelfel i någon batch.
 - `svlang svengelska`: inga anglicismer i någon batch.
 - `hunspell-sv` expanded-ordlista användes. Okända former i QA-filerna är kontrollerade platshållare, produkt-/tekniknamn eller tekniska sammansättningar; de är loggade i respektive fil.
@@ -24,8 +24,8 @@ Förslagen är fortfarande oöversatta i huvudmålet tills de godkänns i Weblat
 
 - `actual-sv-units-live.json`, `actual-sv-live.po`, `actual-sv-stats.json`: färsk komponentexport.
 - `actual-sv-new-untranslated-147.json` och `actual-sv-delta-suggestions.json`: radvis lista över nytillkomna tomma rader samt befintliga förslag.
-- `actual-sv-reviewed-batch-001.*` och `actual-sv-reviewed-batch-002.*`: beslut, PO och verktygsrapporter för de första 40 raderna.
-- `actual-sv-reviewed-40-live-readback.json`: färsk API-readback för samtliga 40.
+- `actual-sv-reviewed-batch-001.*`, `actual-sv-reviewed-batch-002.*` och `actual-sv-reviewed-batch-003.*`: beslut, PO och verktygsrapporter för de första 40 raderna.
+- `actual-sv-reviewed-40-live-readback.json` och `actual-sv-reviewed-batch-003-live-readback.json`: färsk API-readback för samtliga 60.
 - `actual-component-config.json`: verifierad röstningsinställning.
 
-Återstående av den tomma nysträngsdelan: **107/147**. Fortsätt med nästa 20 rader i Weblate-komponentordning. Därutöver ska befintliga översatta rader granskas mot terminologin; en systematisk kontroll har identifierat poster där `transaction` felaktigt blivit `överföring` i stället för `transaktion`. Dessa rättelser ska också skickas som förslag och godkännas genom röstning.
+Återstående av den tomma nysträngsdelen: **87/147**. Fortsätt med raderna 61–80 i Weblate-komponentordning. Därutöver ska befintliga översatta rader granskas mot terminologin; en systematisk kontroll har identifierat poster där `transaction` felaktigt blivit `överföring` i stället för `transaktion`. Dessa rättelser ska också skickas som förslag och godkännas genom röstning.
