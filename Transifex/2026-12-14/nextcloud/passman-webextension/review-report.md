@@ -13,3 +13,12 @@
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om att `Password (repeat)` omformulerats till ”Upprepa lösenordet” är avsiktlig. 0 platshållaravvikelser.
 - Färsk API-avstämning verifierar samtliga 40 mål; TMX matchar batchens alla former. De två historiskt granskade posterna har också lagts i kanonisk TMX.
 - Totalt: 42/491 rader/former täckta (2 historiska + 40 nya). 449 återstår.
+
+
+## Batch 2
+
+- Ytterligare 40/489 nya rader radgranskade (appearance order 41–80); 5 måltexter korrigerade och samtliga 40 API-readback-verifierade.
+- Rättelserna förbättrade ändrat lösenord-statusen, webbplatsmatchningens avsnittsrubrik, den viktiga HTTP-varningen, lösenordsväljarens överlägg och navigeringen efter träff.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om att Retur motsvarar källans ↵ är avsiktlig. 0 platshållaravvikelser.
+- Färsk API-avstämning verifierar samtliga 80 nya granskade ID:n och mål; TMX matchar samtliga 80 former. De två historiska posterna finns också kvar i kanonisk TMX.
+- Totalt: 82/491 rader/former täckta, varav 8 mål korrigerade och 2 tidigare granskade poster återanvända. 409 återstår.
