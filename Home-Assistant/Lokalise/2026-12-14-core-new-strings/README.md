@@ -11,8 +11,8 @@ Reviewed and completed 425 new empty Swedish segments that appeared after the 20
 - `l10n-lint --language sv --terminology`: 0 errors; 14 end punctuation warnings (English sources have no final punctuation, while natural Swedish sentences do). No source/target placeholder or inline code/newline parity mismatches.
 - `svlang svengelska`: no anglicisms found.
 - `svlang skrivregler`: no writing-rule findings.
-- Hunspell Swedish (`sv_SE`): remaining 48 unique tokens manually checked; product names, API/protocol terms, identifiers, and valid compounds. No unreviewed spelling errors.
-- Exact-match check against the prior reviewed HA Core snapshot: 90 unique exact source/target matches reused; 41 sources had ambiguous historical variants and were reviewed in current integration context; 294 had no prior exact match.
+- Hunspell Swedish (`sv_SE`): remaining 49 unique tokens manually checked; product names, API/protocol terms, identifiers, and valid compounds. No unreviewed spelling errors.
+- Exact-match check against the prior reviewed HA Core snapshot: 90 unique exact source/target matches reused; 41 sources had ambiguous historical variants and were reviewed in current integration context; 294 had no prior exact match. Key semantics for Kostal energy yield, own-consumption rate, battery threshold, and self-sufficiency were checked against current Home Assistant integration documentation.
 - TMX parses as valid XML and contains 425 reviewed source/target pairs.
 
 See `terminology-review.md` for term decisions, `l10n-lint.json`, `placeholder-markup-check.json`, `hunspell-unknown.txt`, `svlang-*.txt`, `api-readbacks.json`, and the complete pre-update key/source snapshots.
