@@ -2,13 +2,13 @@
 
 - Färsk API-inventering: 1 103 strängar, samtliga har svensk måltext.
 - Tidigare granskning från 2026-12-12 återanvänd och liveavstämd: 93/93 rader (96 former); källor och mål är oförändrade sedan readback.
-- Ny radgranskning 2026-12-14: 640/640 rader i sexton batcher (660 former); 159 rättelser sparade och API-readback-verifierade.
+- Ny radgranskning 2026-12-14: 680/680 rader i sjutton batcher (700 former); 169 rättelser sparade och API-readback-verifierade.
 - Två tidigare granskade terminologirader (Inventory → Lager) samt fyra pluralsträngar (åtta former) korrigerades retroaktivt; API-readback verifierad.
-- Totalt granskade: 733/1 103 rader (756 former); 370 rader återstår.
-- Batch 1–16 genomgick l10n-lint (0 fel/varningar per batch), svlang, Hunspell och platshållarkontroll. svlang skrivregler passerade, anglicismträffar var endast platshållarnamn; Hunspell-träffar är platshållare eller produktnamn. De fyra retroaktiva pluralposterna validerades också med `msgfmt`, l10n-lint och platshållarkontroll (0 fel/varningar).
+- Totalt granskade: 773/1 103 rader (796 former); 330 rader återstår.
+- Batch 1–17 genomgick l10n-lint (0 fel/varningar per batch), svlang, Hunspell och platshållarkontroll. svlang skrivregler passerade, anglicismträffar var endast platshållarnamn; Hunspell-träffar är platshållare eller produktnamn. De fyra retroaktiva pluralposterna validerades också med `msgfmt`, l10n-lint och platshållarkontroll (0 fel/varningar).
 - Terminologikontroll: termbanken stödjer `Markera` för Select/selected; inga Pantry-specifika poster hittades.
 - Transifex granskningsflagga kan inte sättas med kontots behörighet; varje måltext i nya batcher och retroaktiva fixar har hämtats tillbaka från API.
-- Backup och TMX innehåller 733 granskade rader / 756 former. Fullständig resursgranskning pågår.
+- Backup och TMX innehåller 773 granskade rader / 796 former. Fullständig resursgranskning pågår.
 
 - Batch 11: 40 rader, 42 former, 16 rättelser; samtliga poster API-readback-verifierade. Verktyg: `msgfmt`, `l10n-lint`, svlang anglicismer och skrivregler passerade. Hunspell-träffar är platshållarnamn (`amount`, `level`, `onHand`, `target`).
 
@@ -21,3 +21,5 @@
 - Batch 15: 40 rader, 40 former, 5 rättelser; samtliga poster API-readback-verifierade. `msgfmt`, svlang anglicismer och skrivregler passerade. `l10n-lint` noterade endast att ”Every 2 weeks” översattes betydelsemässigt som ”Varannan vecka”.
 
 - Batch 16: 40 rader, 40 former, 13 rättelser; samtliga poster API-readback-verifierade. `msgfmt`, l10n-lint och svlang skrivregler passerade. En svlang-träff gäller den bokstavliga undermappens namn ”Checklist items”, som återges ordagrant enligt källan; variabel-/produktnamn förklarar Hunspell-träffarna.
+
+- Batch 17: 40 rader, 40 former, 10 rättelser; samtliga poster API-readback-verifierade. `msgfmt`, l10n-lint, svlang anglicismer och skrivregler passerade.
