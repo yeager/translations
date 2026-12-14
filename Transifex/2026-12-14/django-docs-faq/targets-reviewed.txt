@@ -1,0 +1,223 @@
+Frågor och svar: Admin
+Jag kan inte logga in. När jag anger ett giltigt användarnamn och lösenord visas inloggningssidan igen, utan något felmeddelande.
+Inloggningskakan sätts inte korrekt eftersom domänen för kakan som Django skickar inte stämmer med domänen i webbläsaren. Prova att ställa in :setting:`SESSION_COOKIE_DOMAIN` så att den motsvarar din domän. Om du till exempel öppnar "https://www.example.com/admin/" i webbläsaren anger du ``SESSION_COOKIE_DOMAIN = 'www.example.com'``.
+Jag kan inte logga in. När jag anger ett giltigt användarnamn och lösenord visas inloggningssidan igen tillsammans med felmeddelandet "Ange ett giltigt användarnamn och lösenord".
+Om du är säker på att användarnamnet och lösenordet stämmer kontrollerar du att användarkontot har :attr:`~django.contrib.auth.models.User.is_active` och :attr:`~django.contrib.auth.models.User.is_staff` satta till True. Administratörsgränssnittet är bara tillgängligt för användare där båda fälten är satta till True.
+Hur ställer jag automatiskt in ett fält så att det får värdet för den användare som senast redigerade objektet i administratörsgränssnittet?
+Klassen :class:`~django.contrib.admin.ModelAdmin` tillhandahåller anpassningskrokar som gör att du kan ändra ett objekt när det sparas, med hjälp av information från begäran. Genom att hämta den aktuella användaren från begäran och anpassa kroken :meth:`~django.contrib.admin.ModelAdmin.save_model` kan du uppdatera objektet så att det återspeglar vem som redigerade det. Se :ref:`dokumentationen om ModelAdmin-metoder <model-admin-methods>` för ett exempel.
+Hur begränsar jag åtkomsten till administratörsgränssnittet så att bara användarna som skapade objekten kan redigera dem?
+Klassen :class:`~django.contrib.admin.ModelAdmin` tillhandahåller också anpassningskrokar som låter dig styra vilka objekt i administratörsgränssnittet som visas och kan redigeras. Genom att hämta användaren från begäran, på samma sätt som ovan, kan du använda :meth:`~django.contrib.admin.ModelAdmin.get_queryset` och :meth:`~django.contrib.admin.ModelAdmin.has_change_permission` för att styra detta.
+CSS och bilder på administratörssidan visades som de skulle med utvecklingsservern, men visas inte när jag använder mod_wsgi.
+Se :ref:`serving the admin files <serving-the-admin-files>` i dokumentationen "Så använder du Django med mod_wsgi".
+Mitt ``list_filter`` innehåller ett ``ManyToManyField``, men filtret visas inte.
+Django visar inte filtret för ett ``ManyToManyField`` om det inte finns några relaterade objekt.
+Om ditt :attr:`~django.contrib.admin.ModelAdmin.list_filter` till exempel innehåller :doc:`sites </ref/contrib/sites>` och databasen saknar webbplatser visas inget filter för "Site". Då skulle det sakna mening att filtrera efter webbplats.
+Vissa objekt visas inte på adminsidan.
+Olika radantal kan bero på saknade värden för främmande nycklar eller på att ett fält för främmande nyckel felaktigt har inställningen :attr:`null=False <django.db.models.Field.null>`. Om en post har en :class:`~django.db.models.ForeignKey` som pekar på ett objekt som inte finns och fältet ingår i :attr:`~django.contrib.admin.ModelAdmin.list_display`, visas posten inte i ändringslistan i administratörsgränssnittet. Django-modellen deklarerar då en integritetsbegränsning som inte upprätthålls på databasnivå.
+Hur kan jag anpassa funktionerna i administratörsgränssnittet?
+Du har flera alternativ. Om du vill bygga vidare på ett formulär för att lägga till eller ändra objekt som Django genererar automatiskt kan du koppla valfria JavaScript-moduler till sidan med modellklassens :ref:`js-parameter <modeladmin-asset-definitions>`. Parametern är en lista med webbadresser som pekar på JavaScript-moduler. De inkluderas i administratörsformuläret med en ``<script>``-tagg.
+Om du behöver större flexibilitet än de automatiskt genererade formulären medger kan du skriva egna vyer för administratörsgränssnittet. Django använder själv gränssnittet, och du kan skriva egna vyer som kopplas till autentiseringssystemet, kontrollerar behörigheter och utför andra uppgifter.
+Läs nästa fråga om du vill anpassa administratörsgränssnittets utseende.
+Administratörsgränssnittet som genereras dynamiskt är fult! Hur kan jag ändra det?
+Vi tycker om det, men om du inte håller med kan du ändra administratörsgränssnittets utseende genom att redigera CSS-formatmallen och tillhörande bildfiler. Sidan använder semantisk HTML och många CSS-krokar, så du bör kunna göra önskade ändringar genom att redigera formatmallen.
+Vilka webbläsare stöds i administratörsgränssnittet?
+Administratörsgränssnittet fungerar fullt ut i de senaste versionerna av moderna webbläsare som följer webbstandarder. På datorer gäller det bland annat Chrome, Edge, Firefox, Opera och Safari.
+På mobiler och surfplattor anpassar sig administratörsgränssnittet till webbläsare som följer webbstandarder. Det gäller de vanligaste webbläsarna för både Android och iOS.
+Beroende på vilket stöd funktionerna har kan det finnas mindre skillnader i utseende mellan webbläsarna. Sådana skillnader i återgivning är godtagbara.
+Vilka hjälpmedel fungerar med administratörsgränssnittet?
+Administratörsgränssnittet är avsett att fungera med många olika hjälpmedel, men det finns fortfarande flera hinder. Målet är stöd för de senaste versionerna av de viktigaste hjälpmedlen, däribland Dragon, JAWS, NVDA, Orca, TalkBack, Voice Control, VoiceOver för iOS, VoiceOver för macOS, Windows Contrast Themes, ZoomText och skärmförstorare.
+Vanliga frågor: Bidra med kod
+Hur kan jag komma igång med att bidra med kod till Django?
+Tack för att du frågar! Vi har skrivit ett helt dokument som ägnas åt denna fråga. Det har titeln :doc:`Bidra till Django </internals/contributing/index>`.
+Jag skickade in en buggfix för flera veckor sedan. Varför ignorerar ni mitt bidrag?
+Oroa dig inte: Vi ignorerar dig inte!
+Det är viktigt att förstå skillnaden mellan att ett ärende ignoreras och att det ännu inte har hanterats. Djangos ärendehanteringssystem har hundratals öppna ärenden med olika stor påverkan på slutanvändarnas funktioner, och utvecklarna måste granska och prioritera dem.
+Dessutom arbetar alla som utvecklar Django ideellt. Därför är tiden de kan lägga på ramverket begränsad och varierar från vecka till vecka beroende på hur mycket tid de har. När de har mycket att göra kan de inte alltid ägna Django så mycket tid som de skulle vilja.
+Det bästa sättet att undvika att ärenden fastnar före incheckning är att göra det mycket enkelt även för någon som inte känner till just det kodområdet att förstå problemet och kontrollera att lösningen fungerar:
+Finns det tydliga instruktioner för hur felet återskapas? Om det berör ett beroende (till exempel Pillow), en contrib-modul eller en viss databas, är instruktionerna då tydliga även för någon som inte känner till den?
+Om det finns flera grenar kopplade till ärendet, är det tydligt vad var och en gör, vilka som kan ignoreras och vilka som är viktiga?
+Innehåller ändringen ett enhetstest? Om inte, finns det en tydlig förklaring till varför? Ett test sammanfattar problemet och visar att grenen faktiskt löser det.
+Om ditt bidrag inte passar i Django kommer vi inte att ignorera det, utan stänga ärendet. Att ditt ärende fortfarande är öppet betyder alltså inte att vi ignorerar dig; vi har bara inte hunnit granska det än.
+När och hur kan jag påminna teamet om en ändring som är viktig för mig?
+Ett vänligt meddelande vid rätt tillfälle i forumet eller på kodgrenen kan göra att du blir uppmärksammad. Håll koll på tidsplanen för att välja rätt tillfälle. Om du skriver precis före en releasefrist får du sannolikt inte den uppmärksamhet du behöver.
+Vänliga påminnelser i kanalen ``#contributing-getting-started`` på `Django Discord-servern <Django Discord server>`_ kan fungera.
+Ett annat sätt att få gehör är att samla flera relaterade ärenden. När någon ska granska ett fel i ett kodområde som hen inte har arbetat med på ett tag kan det ta några minuter att åter sätta sig in i detaljerna. Om du samlar flera mindre felrättningar med liknande tema blir gruppen mer lockande att ta sig an, eftersom tiden för att sätta sig in i området då kan fördelas över flera ärenden.
+Undvik att skicka e-post direkt till någon eller att ta upp samma fråga om och om igen. Sådant beteende gör inte att du får mer uppmärksamhet, särskilt inte den uppmärksamhet som behövs för att frågan ska hanteras.
+Men jag har påmint dig flera gånger och du fortsätter att ignorera mitt bidrag!
+Allvarligt talat, vi ignorerar dig inte. Om ditt bidrag inte passar i Django stänger vi ärendet. För övriga ärenden måste vi prioritera arbetet, så vissa hanteras före andra.
+Ett kriterium för att prioritera felrättningar är hur många som sannolikt påverkas av ett visst fel. Fel som kan påverka många får i allmänhet högre prioritet än specialfall.
+Ett fel kan också lämnas utan åtgärd ett tag om det är ett symptom på ett större problem. Ibland är det bättre att bygga om än att lägga tid på att skriva, testa och införa många små ändringar. Om en ombyggnad eller omstrukturering av en komponent har föreslagits eller pågår kan fel i den komponenten därför få lägre prioritet. Det handlar återigen om att prioritera begränsade resurser. Genom att fokusera på ombyggnaden kan vi åtgärda alla småfel på en gång och förhoppningsvis förebygga nya.
+Oavsett anledning bör du komma ihåg att även om du ofta stöter på ett visst fel, behöver inte alla Django-användare stöta på samma fel. Olika användare använder Django på olika sätt och belastar olika delar av koden under olika förhållanden. När vi prioriterar försöker vi ta hänsyn till hela gemenskapens behov i stället för att fokusera på hur ett enskilt fel påverkar en viss användare. Det betyder inte att vi tycker att ditt problem är oviktigt. Med den begränsade tid vi har väljer vi hellre en lösning som gör tio personer nöjda än en som gör en enda person nöjd.
+Jag är säker på att mitt ärende är 100 % perfekt. Kan jag själv markera det som "Ready For Checkin"?
+Tyvärr. Det är alltid bra att låta någon annan granska ett ärende. Om du har svårt att få någon att göra det kan du läsa frågorna ovan.
+FRÅGOR OCH SVAR: Allmänt
+Varför finns det här projektet?
+Django växte fram ur ett mycket konkret behov: World Online, en tidnings webbverksamhet, behövde bygga omfattande webbapplikationer med korta journalistiska tidsfrister. På den snabbrörliga nyhetsredaktionen hade World Online ofta bara några timmar på sig att ta en komplicerad webbapplikation från idé till lansering.
+Samtidigt var World Onlines webbutvecklare konsekvent noga med att följa bästa metoder för webbutveckling.
+Hösten 2003 övergav World Online-utvecklarna (Adrian Holovaty och Simon Willison) PHP och började använda Python för webbplatserna. När de byggde omfattande, interaktiva webbplatser som Lawrence.com började de ta fram ett generellt webbutvecklingsramverk som gjorde det möjligt att bygga webbapplikationer allt snabbare. Under två år vidareutvecklade de ramverket och lade till förbättringar.
+Sommaren 2005 beslutade World Online att publicera den resulterande programvaran Django som öppen källkod. Django hade inte varit möjligt utan många projekt med öppen källkod, däribland `Apache`_, `Python`_ och `PostgreSQL`_. Vi är glada att kunna ge något tillbaka till gemenskapen för öppen källkod.
+Vad betyder "Django" och hur uttalar man det?
+Django är uppkallat efter `Django Reinhardt`_, en gitarrist inom jazzmanouche från 1930-talet till början av 1950-talet. Än i dag räknas han som en av tidernas främsta gitarrister.
+Lyssna på hans musik. Du kommer att gilla den.
+Django uttalas **JANG-oh**. Det rimmar på **FANG-oh**. D:et uttalas inte.
+Vi har också spelat in ett `ljudklipp med uttalet <audio clip of the pronunciation>`_.
+Är Django stabilt?
+Ja, Django är mycket stabilt. Företag som Disqus, Instagram, Pinterest och Mozilla har använt Django i många år. Webbplatser byggda med Django har hanterat trafiktoppar på över 50 000 förfrågningar per sekund.
+Är Django skalbart?
+Ja. Hårdvara är billig jämfört med utvecklingstid, så Django är utformat för att kunna dra nytta av den hårdvara du tillför.
+Django använder en arkitektur av typen "shared-nothing", vilket innebär att du kan lägga till hårdvara på alla nivåer: databasservrar, cacheservrar samt webb- och programservrar.
+Ramverket skiljer tydligt mellan komponenter som databaslagret och applikationslagret. Det innehåller också ett enkelt men kraftfullt :doc:`cache-ramverk </topics/cache>`.
+Vem ligger bakom det här?
+Django utvecklades ursprungligen på World Online, en tidnings webbavdelning i Lawrence i Kansas, USA. Nu drivs Django av ett internationellt `team av volontärer <https://www.djangoproject.com/foundation/teams/>`_.
+Hur är Django licensierat?
+Django distribueras under :source:`BSD-licensen med tre klausuler <LICENSE>`. Det är en licens för öppen källkod som ger omfattande rätt att ändra och vidaredistribuera Django.
+Varför inkluderar Django Pythons licensfil?
+Django innehåller kod från Pythons standardbibliotek. Python distribueras under en tillåtande licens för öppen källkod. :source:`En kopia av Python-licensen <LICENSE.python>` ingår i Django för att överensstämma med Pythons villkor.
+Vilka webbplatser använder Django?
+`BuiltWithDjango.com`_ har en växande lista över webbplatser som använder Django.
+Django verkar vara ett MVC-ramverk, men ni kallar controllern för "vy" och vyn för "mall". Varför använder ni inte de vanliga benämningarna?
+Tja, standardnamnen är diskutabla.
+I vår tolkning av MVC beskriver en ”vy” vilken information som visas för användaren. Den beskriver inte nödvändigtvis hur informationen ser ut, utan vilken information som visas. En vy talar om vilken information du ser, inte hur du ser den. Det är en subtil skillnad.
+I vår tolkning är en "vy" alltså Pythons återanropsfunktion för en viss URL, eftersom funktionen beskriver vilka data som visas.
+Dessutom är det klokt att separera innehåll från presentation - och det är här mallar kommer in i bilden. I Django beskriver en "vy" vilka data som presenteras, men en vy delegerar normalt till en mall, som beskriver *hur* data presenteras.
+Var passar då "controllern" in? I Djangos fall är det förmodligen själva ramverket: den mekanism som skickar en begäran till rätt vy utifrån Djangos URL-konfiguration.
+Om du gillar akronymer kan du säga att Django är ett "MTV"-ramverk, det vill säga "model", "template" och "view". Den uppdelningen är mer logisk.
+I slutänden handlar det om att få saker gjorda. Oavsett vad vi kallar dem uppfyller Django våra behov på det sätt som känns mest logiskt för oss.
+<Ramverk X> har <funktion Y> – varför har inte Django det?
+Vi vet att det finns andra utmärkta webbramverk och lånar gärna idéer när det passar. Django utvecklades dock just för att vi var missnöjda med nuläget. Att "<Ramverk X> har <funktion Y>" är därför inte i sig ett tillräckligt skäl för att lägga till funktionen i Django.
+Varför skrev ni Django från grunden i stället för att använda andra Python-bibliotek?
+När Django ursprungligen skrevs ägnade Adrian och Simon en hel del tid åt att utforska de olika Python-webbramverken som fanns tillgängliga.
+Enligt vår mening var ingen av dem helt i toppklass.
+Vi är kräsna. Du kan till och med kalla oss perfektionister, trots tidsfristerna.
+Med tiden hittade vi bibliotek med öppen källkod som gjorde sådant som vi redan hade implementerat. Det var betryggande att se andra lösa liknande problem på liknande sätt, men då var det för sent att integrera extern kod: vi hade redan skrivit, testat och infört våra egna delar av ramverket i flera produktionsmiljöer, och de fungerade utmärkt för våra behov.
+I de flesta fall upptäckte vi dock att befintliga ramverk och verktyg hade någon grundläggande och allvarlig brist som gjorde oss tveksamma. Inget verktyg stämde helt med våra principer.
+Som vi sa: Vi är kräsna.
+Vi har dokumenterat våra principer på sidan :doc:`designfilosofier </misc/design-philosophies>`.
+Är Django ett system för innehållshantering (CMS)?
+Nej, Django är inte ett CMS eller någon annan sorts "nyckelfärdig produkt". Det är ett webbramverk och ett programmeringsverktyg för att bygga webbplatser.
+Det är till exempel inte särskilt meningsfullt att jämföra Django med något som Drupal_, eftersom Django är något du använder för att *skapa* saker som Drupal.
+Ja, Djangos automatiska administratörsgränssnitt är utmärkt och sparar tid, men det är bara en modul i Django-ramverket. Django innehåller också bekvämligheter för att bygga CMS-liknande appar, men passar lika bra för appar som inte är CMS-liknande (vad det nu innebär!).
+Hur hämtar jag Djangos dokumentation så att jag kan läsa den utan internetanslutning?
+Djangos dokumentation finns i katalogen ``docs`` i varje utgåvas tar-arkiv. Dokumentationen är skriven i reST (reStructuredText), och varje textfil motsvarar en webbsida på Djangos officiella webbplats.
+Eftersom dokumentationen :source:`lagras i versionshantering <docs>` kan du granska ändringar i dokumentationen på samma sätt som kodändringar.
+Tekniskt sett genereras dokumenten på Djangos webbplats från de senaste utvecklingsversionerna av dessa reST-dokument, så dokumenten på Djangos webbplats kan innehålla mer information än de dokument som följer med den senaste Django-versionen.
+Hur citerar jag Django?
+Det är svårt att ange ett officiellt citeringsformat av två skäl: formatet varierar mycket mellan publikationer, och standarder för hur programvara ska citeras är fortfarande omdiskuterade.
+Enligt `APA:s stilguide <APA style>`_ skulle formatet till exempel kunna se ut så här:
+Det är dock förlagets riktlinjer som avgör. Skaffa därför en kopia av dem och fyll i uppgifterna så gott du kan.
+Om referensstilen kräver ett förlagsnamn anger du "Django Software Foundation".
+Om du behöver en publiceringsplats använder du "Lawrence, Kansas".
+Om du behöver en webbadress använder du https://www.djangoproject.com/.
+Om du behöver ett namn använder du bara "Django", utan någon slogan.
+Om du behöver ett publiceringsdatum använder du utgivningsåret för versionen du hänvisar till (t.ex. 2013 för v1.5).
+Var hittar jag fler resurser om Django?
+Djangos styrgrupp har samlat tredjepartspaket, organisationer och resurser på https://www.djangoproject.com/community/ecosystem/.
+Sidan kommer att uppdateras med länkar till olika typer av Django-material, till exempel poddar, videor, konferenser, bloggar, böcker och utbildningsresurser. Där finns också populära och stabila paket som underhålls av gemenskapen.
+Vanliga frågor: Få hjälp
+Hur gör jag X? Varför fungerar inte Y? Vart kan jag vända mig för att få hjälp?
+Kontrollera först om svaret finns i :doc:`vanliga frågor </faq/index>`. Sök också med din favoritsökmotor och i `forumet <the forum>`_.
+Om du inte hittar svaret bör du ägna några minuter åt att formulera frågan tydligt. En tydlig beskrivning av problemet gör det lättare för andra att hjälpa dig. Se StackOverflows guide om att `ställa bra frågor <asking good questions>`_.
+Publicera sedan frågan i någon av följande kanaler:
+Avsnittet `Använda Django <"Using Django">`_ i Django-forumet. Där förs diskussioner på webben.
+`Djangos Discord-server <Django Discord server>`_ för diskussioner i chatt.
+Följ `Djangos uppförandekod <Django Code of Conduct>`_ i alla dessa kanaler. Kort sagt: var vänlig, tålmodig, omtänksam och respektfull, och välj dina ord med omsorg.
+Ingen har svarat på min fråga! Vad ska jag göra?
+Försök att göra din fråga mer specifik, eller ge ett bättre exempel på ditt problem.
+Precis som i de flesta projekt med öppen källkod är deltagarna i de här kanalerna volontärer. Om ingen har svarat kan det bero på att ingen känner till svaret, att frågan är svår att förstå eller att alla som kan hjälpa till är upptagna.
+Du kan också fråga i en annan kanal, men publicera inte frågan i alla tre kanalerna tätt efter varandra.
+Jag tror att jag har hittat ett fel! Vad ska jag göra?
+I vår :ref:`guide för att bidra till Django <reporting-bugs>` finns detaljerade instruktioner om hur du hanterar ett möjligt fel.
+Jag tror att jag har hittat ett säkerhetsproblem! Vad ska jag göra?
+Om du tror att du har hittat ett säkerhetsproblem i Django skickar du ett meddelande till ``security@djangoproject.com``. Det är en privat e-postlista som bara är öppen för långvariga och särskilt betrodda Django-utvecklare. Arkivet är inte offentligt.
+Eftersom säkerhetsproblem är känsliga ber vi dig att *inte* skriva om ett misstänkt problem i forumet, på Discord-servern, på IRC eller på någon offentlig e-postlista. Django har en :ref:`policy för hantering av säkerhetsproblem <reporting-security-issues>`. Så länge problemet inte är åtgärdat vill vi begränsa skadan som kan uppstå om informationen blir offentlig.
+Vanliga frågor om Django
+FRÅGOR OCH SVAR: Installation
+Hur kommer jag igång?
+`Hämta koden <Download the code>`_.
+Installera Django (läs :doc:`installationsguide </intro/install>`).
+Gå igenom :doc:`handledningen </intro/tutorial01>`.
+Läs resten av :doc:`dokumentationen </index>` och `ställ frågor <ask questions>`_ om du stöter på problem.
+Vilka förkunskaper krävs för Django?
+Django kräver Python. Se tabellen i nästa fråga för de versioner av Python som fungerar med varje version av Django. Andra Python-bibliotek kan krävas för vissa användningsfall, men du får ett felmeddelande om dem när de behövs.
+För utveckling – om du bara vill prova Django – behöver du varken en separat webbserver eller en databasserver.
+Django levereras med en egen lättviktig utvecklingsserver (:djadmin:`runserver`). För en produktionsmiljö följer Django WSGI-specifikationen, :pep:`3333`, vilket innebär att det kan köras på en rad olika webbservrar. Mer information finns i :doc:`/howto/deployment/index`.
+Django använder `SQLite`_ som standard, och SQLite ingår i Python-installationer. För produktionsmiljöer rekommenderar vi PostgreSQL_, men Django stöder också officiellt MariaDB_, MySQL_, `SQLite`_ och Oracle_. Läs mer i :doc:`Databaser med stöd </ref/databases>`.
+Vilken version av Python kan jag använda med Django?
+Django-version
+Python-versioner
+4.2
+3.8, 3.9, 3.10, 3.11, 3.12 (tillagd i 4.2.8)
+5.0
+3.10, 3.11, 3.12
+5.1
+3.10, 3.11, 3.12, 3.13 (tillagd i 5.1.3)
+5.2
+3.10, 3.11, 3.12, 3.13, 3.14 (tillkom i 5.2.8)
+6.0
+3.12, 3.13, 3.14
+6.1
+3.12, 3.13, 3.14 och 3.15 (tillkom i 6.1.3)
+För varje version av Python är det endast den senaste mikroversionen (A.B.C) som stöds officiellt. Python-versioner som har nått slutet av livscykeln underhålls inte längre av Python-projektet och bör därför inte användas med Django.
+Den senaste mikroutgåvan som stöds för varje serie finns på `Pythons nedladdningssida <https://www.python.org/downloads/>`_.
+Vi kommer att stödja en Python-version upp till och inklusive den första Django LTS-versionen vars säkerhetsstöd upphör efter att säkerhetsstödet för den versionen av Python upphör. Till exempel slutar säkerhetsstödet för Python 3.9 i oktober 2025 och säkerhetsstödet för Django 4.2 LTS slutar i april 2026. Därför är Django 4.2 den sista versionen som stöder Python 3.9.
+Vilken Python-version ska jag använda med Django?
+Eftersom nyare versioner av Python ofta är snabbare, har fler funktioner och bättre stöd, rekommenderas den senaste versionen av Python 3.
+Du förlorar inget i Django genom att använda en äldre utgåva, men går miste om förbättringarna och optimeringarna i nyare Python-versioner. Tredjepartsprogram för Django får själva ange sina versionskrav.
+Ska jag använda den stabila versionen eller utvecklingsversionen?
+Om du använder kod i produktion bör du i allmänhet använda en stabil utgåva. Django-projektet publicerar en stabil huvudutgåva ungefär var åttonde månad och mindre felrättningar däremellan. De stabila utgåvorna har ett API som omfattas av våra garantier för bakåtkompatibilitet. Om du skriver kod för en stabil utgåva bör det därför gå bra att uppgradera när nästa officiella version släpps.
+FRÅGOR OCH SVAR: Databaser och modeller
+Hur kan jag se de SQL-frågor i råformat som Django kör?
+Se till att din Django :setting:`DEBUG`-inställning är inställd på ``True``. Gör sedan så här:
+``connection.queries`` är bara tillgänglig när :setting:`DEBUG` är ``True``. Det är en lista med ordlistor i den ordning frågorna kördes. Varje ordlista innehåller följande:
+``sql`` – SQL-satsen i råformat
+``time`` – hur lång tid det tog att köra satsen, i sekunder.
+``connection.queries`` innehåller alla SQL-satser – INSERT, UPDATE, SELECT och så vidare. Varje gång appen använder databasen registreras frågan.
+Om du använder :doc:`flera databaser</topics/db/multi-db>` kan du använda samma gränssnitt för varje medlem i ordlistan ``connections``:
+Om du behöver rensa frågelistan manuellt i någon funktion anropar du ``reset_queries()`` så här:
+Kan jag använda Django med en redan befintlig databas?
+Ja, se :doc:`Integrering med en äldre databas </howto/legacy-databases>`.
+Om jag gör ändringar i en modell, hur uppdaterar jag då databasen?
+Ta en titt på Djangos stöd för :mod:`schemamigreringar <django.db.migrations>`.
+Om du kan tänka dig att rensa data har projektets ``manage.py``-verktyg alternativet :djadmin:`flush`, som återställer databasen till läget direkt efter att :djadmin:`migrate` kördes.
+Har Django-modeller stöd för primärnycklar med flera kolumner?
+Delvis. Se :doc:`/topics/composite-primary-key`.
+Har Django stöd för NoSQL-databaser?
+Django har inte officiellt stöd för NoSQL-databaser. Det finns dock sidoprojekt och avknoppningar som lägger till NoSQL-funktioner i Django.
+Du kan också läsa `wikisidan <the wiki page>`_, där några projekt diskuteras.
+Hur lägger jag till databasspecifika alternativ till mina CREATE TABLE-satser, till exempel att ange MyISAM som tabelltyp?
+Vi försöker undvika specialfall i Django-koden för databasspecifika alternativ som tabelltyp. Om du behöver ett sådant alternativ skapar du en migrering med åtgärden :class:`~django.db.migrations.operations.RunSQL`, som innehåller de ``ALTER TABLE``-satser som behövs.
+Om du till exempel använder MySQL och vill att tabellerna ska ha tabelltypen MyISAM använder du följande SQL:
+Felsökning
+Den här sidan innehåller råd om fel och problem som ofta uppstår när du utvecklar Django-applikationer.
+Problem med att köra ``django-admin``
+``command not found: django-admin``
+:doc:`django-admin </ref/django-admin>` ska finnas i systemets sökväg om du installerade Django med ``pip``. Om kommandot inte finns där kontrollerar du att den virtuella miljön är aktiverad. Du kan också köra motsvarande kommando ``python -m django``.
+macOS-behörigheter
+Om du använder macOS kan meddelandet "permission denied" visas när du försöker köra ``django-admin``. På Unix-baserade system som macOS måste en fil markeras som körbar innan den kan startas som ett program. Öppna Terminal.app, gå (med kommandot ``cd``) till katalogen där :doc:`django-admin </ref/django-admin>` är installerat och kör sedan ``sudo chmod +x django-admin``.
+Diverse
+Jag får ett ``UnicodeDecodeError``. Vad gör jag för fel?
+Den här typen av fel uppstår när en byteföljd med tecken utanför ASCII omvandlas till en Unicode-sträng med fel teckenkodning. Utdata ser vanligtvis ut så här:
+Lösningen beror oftast på sammanhanget, men här är två vanliga fallgropar som ger upphov till detta fel:
+Systemets språkinställning kan vara en ASCII-standardinställning, till exempel språkinställningen "C" på Unix-liknande system (kontrollera med kommandot ``locale``). Läs systemdokumentationen om hur du ändrar den till en språkinställning med UTF-8 om så är fallet.
+Relaterade resurser:
+:doc:`Unicode i Django </ref/unicode>`
+https://wiki.python.org/moin/UnicodeDecodeError
+FRÅGOR OCH SVAR: Att använda Django
+Varför får jag ett felmeddelande om att jag importerar :envvar:`DJANGO_SETTINGS_MODULE`?
+Se till att:
+Miljövariabeln :envvar:`DJANGO_SETTINGS_MODULE` är inställd på en fullständigt kvalificerad Python-modul (till exempel ``mysite.settings``).
+Modulen finns på ``sys.path`` (``import mysite.settings`` ska fungera).
+Modulen innehåller inga syntaxfel.
+Jag står inte ut med ert mallspråk. Måste jag använda det?
+Vi tycker att vår mallmotor är det bästa sedan baconbitar, men inser att valet av mallspråk nästan är en trosfråga. Django kräver inte att du använder dess mallspråk, så om du föredrar Jinja2, Mako eller något annat får du gärna använda det.
+Måste jag använda ert modell- och databaslager?
+Nej. Precis som mallsystemet är modell- och databaslagret frikopplat från resten av ramverket.
+Det enda undantaget är att du inte kan använda Djangos automatiskt genererade administratörsgränssnitt om du väljer ett annat databibliotek. Gränssnittet är kopplat till Djangos databaslager.
+Hur använder jag bild- och filfält?
+Det krävs några steg för att använda :class:`~django.db.models.FileField` eller :class:`~django.db.models.ImageField` i en modell:
+I inställningsfilen anger du :setting:`MEDIA_ROOT` som den fullständiga sökvägen till katalogen där Django ska lagra uppladdade filer. (Av prestandaskäl lagras filerna inte i databasen.) Ange :setting:`MEDIA_URL` som katalogens offentliga bas-URL:en. Se till att webbserverns användarkonto kan skriva till katalogen.
+Lägg till :class:`~django.db.models.FileField` eller :class:`~django.db.models.ImageField` i din modell och definiera alternativet :attr:`~django.db.models.FileField.upload_to` för att ange en underkatalog i :setting:`MEDIA_ROOT` som ska användas för uppladdade filer.
+Det enda som lagras i databasen är en sökväg till filen (relativ till :setting:`MEDIA_ROOT`). Du vill troligen använda attributet :attr:`~django.db.models.fields.files.FieldFile.url` som Django tillhandahåller. Om din :class:`~django.db.models.ImageField` till exempel heter ``mug_shot`` kan du använda ``{{ object.mug_shot.url }}`` i en mall för att få bildens absoluta sökväg.
+Hur gör jag en variabel tillgänglig för alla mina mallar?
+Ibland behöver alla mallar samma sak, till exempel en dynamiskt genererad meny. Vid första anblicken kan det verka logiskt att lägga en gemensam ordlista i mallkontexten.
+I Django gör du det bäst med ``RequestContext``. Här finns mer information: :ref:`subclassing-context-requestcontext`.
