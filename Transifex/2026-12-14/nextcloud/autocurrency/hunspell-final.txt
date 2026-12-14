@@ -1,0 +1,75 @@
+Auto Currency
+Auto Currency för Cospend
+Uppdaterar automatiskt växelkurserna för dina Cospend-projekt varje dag.
+Den här Nextcloud-appen hämtar automatiskt valutainformation till dina Cospend-projekt och fyller i växelkurserna utifrån huvudvalutan.
+Du slipper uppdatera dem manuellt!
+
+
+Du kan också visa historiken över tidigare hämtade växelkurser och se hur de har förändrats över tid.
+
+
+Som standard körs appen automatiskt en gång om dagen och använder valutanamnen för att hämta rätt
+växelkurs.
+
+
+Hämtningsintervallet kan ändras under avsnittet "Auto Currency" i administratörsinställningarna.
+
+
+> **Observera**: Det här är en kompletterande app till [Cospend](https://apps.nextcloud.com/apps/cospend).
+>
+> Appen fungerar inte utan Cospend.
+Varje timme
+Med %n timmars intervall
+Med %n timmars intervall (standard)
+Information
+Anpassade valutor
+Definiera anpassade valutor med egna API-slutpunkter.{br}Använd {cStart}{base}{cEnd} i slutpunktens webbadress eller JSON-sökväg för att ersätta det med projektets basvaluta.{br}API:et ska returnera en växelkurs uttryckt i basvalutan, eller i USD om {cStart}{base}{cEnd} inte används.{br}Om en API-nyckel anges skickas den i rubriken {cStart}Authorization{cEnd} som {cStart}Bearer{cEnd}.
+Valutakod
+t.ex. BTC
+Symbol (valfritt)
+t.ex. ₿
+API-slutpunkt
+t.ex. https://api.example.com/rates/{base}
+API-nyckel (valfritt)
+Lämna tomt om den inte behövs
+JSON-sökväg
+t.ex. $.rates.{base} eller data[0].rate
+Lägg till valuta
+Ta bort valuta
+Cron-inställningar
+Uppdateringsintervall
+I {aStart}Personliga inställningar{aEnd} finns anvisningar om hur du ställer in valutor.
+Hämta kurser nu
+Kurser hämtades senast:
+Läser in…
+Aldrig
+Spara
+Lagringstid för historik (dagar)
+Antal dagar som valutahistoriken ska sparas. Ange 0 för obegränsad lagringstid (standard: 30)
+För att växelkurserna ska kunna uppdateras måste valutorna ha namn som går att känna igen.
+Valutans namn måste innehålla {bStart}minst ett av följande{bEnd}:
+Valutasymbolen – t.ex. {cStart}${cEnd}, {cStart}€{cEnd}, {cStart}£{cEnd}
+Valutakoden – t.ex. {cStart}USD{cEnd}, {cStart}EUR{cEnd}, {cStart}GBP{cEnd} (oavsett stora och små bokstäver)
+Namngivningsreglerna gäller både huvudvalutan och tilläggsvalutor.
+Exempel på namn:
+Valutor som stöds
+Fiatvalutor som stöds ({count}):
+Kryptovalutor som stöds ({count}):
+t.ex. BTC, Bitcoin
+Sök
+t.ex. $, USD, US-dollar
+Symbol
+Kod
+Namn
+Växelkurshistorik
+Projekt
+Valuta
+Från
+Till
+Vänd på omräkningen
+Tid
+-
+Kurs ({dir})
+{label}: {value}
+1 {from} = {value} {to}
+{from} per {to}
