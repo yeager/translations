@@ -50,3 +50,11 @@ Efter batch 4 korrigerades `No expiration date set`: `Inget utgångsdatum satt` 
 - `msgfmt`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om korta behörighetsrubriker löses genom `Läsa`/`Skriva`. Svlang gav 0 träffar; Hunspell-träffarna `password`, `scan` och `result` finns i bevarade platshållare. Inga platshållaravvikelser.
 - 40 former tillagda i Nextcloud-TMX. Färsk API-avstämning verifierar samtliga 200 granskade ID:n, källor och slutmål samt TMX-matchning utan avvikelser.
 - Totalt: 200/382 rader, 35 batchkorrigeringar samt 1 retroaktiv målfix. Kvar: 182 rader; fortsätt från rad 201.
+
+## Batch 6
+
+- Ytterligare 40/382 rader radgranskade (rad 201–240); 12 måltexter korrigerade och samtliga 40 API-readback-verifierade.
+- Rättelserna täcker delningsdatum och knapphänvisning, lösenordsgissningarnas hastigheter, attacktyper, matchningsdetaljer och singularformen för credentials. Rate labels anger nu uttryckligen gissningar per tidsenhet; `10k` och `10B` har lokaliserats till `10 000` respektive `10 miljarder`.
+- `msgfmt`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om svenska citattecken är avsiktlig. Svlang-träffarna `l33t` och `versalvarianter` är en teknisk källterm respektive korrekt sammansättning; inga anglicismer eller skrivregelfel. Hunspell-träffarna är platshållare. Inga platshållaravvikelser.
+- 40 former tillagda i Nextcloud-TMX. Färsk API-avstämning verifierar samtliga 240 granskade ID:n, källor och slutmål samt TMX-matchning utan avvikelser.
+- Totalt: 240/382 rader, 47 batchkorrigeringar samt 1 retroaktiv målfix. Kvar: 142 rader; fortsätt från rad 241.
