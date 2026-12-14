@@ -4,9 +4,13 @@ existing={tu.get('tuid') for tu in body.findall('tu')}
 outdir=pathlib.Path(__file__).parent
 old=json.load(open('/home/yeager/.codex/worktrees/translations-review-publish/Transifex/2026-12-12/nextcloud/pantry/api-readback.json'))
 new=json.load(open(outdir/'pantry-reviewed-batch-001.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-002.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-003.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-004.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-005.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-006.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-007.json'))['rows'] + json.load(open(outdir/'pantry-reviewed-batch-008.json'))['rows']
-retro=json.load(open(outdir/'pantry-retroactive-terminology-fixes.json'))['changes']; overrides={x['source_id']:x['new']['other'] for x in retro}
+retro=json.load(open(outdir/'pantry-retroactive-terminology-fixes.json'))['changes']
+retro_plural=json.load(open(outdir/'pantry-retroactive-plural-form-fixes.json'))['changes']
+overrides={}
+for item in retro+retro_plural: overrides.setdefault(item['source_id'],{}).update(item['new'])
+override_tu={item['translation_id']+':'+form:text for item in retro+retro_plural for form,text in item['new'].items()}
 for row in new:
-    if row['source_id'] in overrides: row['target']['other']=overrides[row['source_id']]
+    if row['source_id'] in overrides: row['target'].update(overrides[row['source_id']])
 entries=[]
 for row in old:
     sid=row['key_id']; tid=row['id']; src=row['source_forms']; tgt=row['target_forms']
@@ -17,10 +21,10 @@ for row in new:
 assert len(entries)==425,len(entries)
 for tuid,source,target,day in entries:
     if tuid in existing:
-        if tuid in {x['translation_id']+':other' for x in retro}:
+        if tuid in override_tu:
             tu=next(tu for tu in body.findall('tu') if tu.get('tuid')==tuid)
             tuv=next(tuv for tuv in tu.findall('tuv') if tuv.get('{http://www.w3.org/XML/1998/namespace}lang')=='sv')
-            tuv.find('seg').text=target
+            tuv.find('seg').text=override_tu[tuid]
         continue
     tu=ET.SubElement(body,'tu',tuid=tuid)
     for k,v in [('x-project','Nextcloud'),('x-resource','pantry'),('x-review-date',day),('x-reviewed','true')]: ET.SubElement(tu,'prop',type=k).text=v
