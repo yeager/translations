@@ -424,3 +424,5 @@ Terminologinotis för Actual Budget: använd **röstning** för produktens votin
 `notes-ios-main-iphone` (Nextcloud) slutförd 2026-12-14: 3/3 strängar granskade; `Title` korrigerad till `Titel` och API-readback-verifierad. 0 tomma mål; reviewerflaggor orörda. `msgfmt`, svlang, l10n-lint och hunspell-sv godkända. 3 former tillagda i TMX. Nästa resurs enligt API-ordningen: `notes-ios-settings`.
 
 `notes-ios-settings` (Nextcloud) slutförd 2026-12-14: 24/24 strängar radgranskade; 3 rättelser sparade och API-readback-verifierade. 0 tomma mål; reviewerflaggor orörda. `msgfmt`, svlang skrivregler/svengelska, l10n-lint och hunspell-sv kontrollerade. 24 former tillagda i TMX. Nästa resurs enligt API-ordningen: `notes-ios-settings-root`.
+
+`notes-ios-settings-root` (Nextcloud) slutförd 2026-12-14: 7/7 rader radgranskade; 2 rättelser sparade och API-readback-verifierade. 0 tomma mål; reviewerflaggor orörda. `msgfmt`, svlang skrivregler/svengelska, l10n-lint och hunspell-sv godkända. 7 former tillagda i TMX. Nästa resurs enligt API-ordningen: `notifications`.
