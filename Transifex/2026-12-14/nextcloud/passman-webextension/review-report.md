@@ -49,3 +49,12 @@
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar och 0 platshållaravvikelser.
 - Färsk API-avstämning verifierar samtliga 200 nya granskade ID:n och mål; TMX matchar samtliga 200 former.
 - Totalt: 202/491 rader/former täckta, varav 25 mål korrigerade och 2 tidigare granskade poster återanvända. 289 återstår.
+
+
+## Batch 6
+
+- Ytterligare 40/489 nya rader radgranskade (appearance order 201–240); 6 måltexter korrigerade och samtliga 40 API-readback-verifierade.
+- Rättelserna använder den godkända svenska exempeladressen `exempel.se`, förbättrar val för sidregler, preciserar autofyllens reservmappning och gör SPA-beskrivningen fullständig.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; två informationsnotiser om naturligt omflyttade parenteser. 0 platshållaravvikelser.
+- Färsk API-avstämning verifierar samtliga 240 nya granskade ID:n och mål; TMX matchar samtliga 240 former.
+- Totalt: 242/491 rader/former täckta, varav 31 mål korrigerade och 2 tidigare granskade poster återanvända. 249 återstår.
