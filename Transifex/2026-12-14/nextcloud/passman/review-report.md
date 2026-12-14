@@ -14,3 +14,11 @@
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar, 0 svlang-träffar och 0 platshållaravvikelser.
 - 40 granskade former tillagda i Nextcloud-TMX. Transifex-kontot kan inte sätta `reviewed`-flaggan.
 - Kvar i resursen: 342 rader. Fortsätt från rad 41.
+
+## Batch 2
+
+- Ytterligare 40/382 rader radgranskade (rad 41–80); 6 mål korrigerade och samtliga 40 API-readback-verifierade.
+- Rättelserna tog bort en tredubblad sammansättningsdel, återställde singularformen för en inloggningsuppgift och ersatte felaktigt importerarterminologi med `importfunktion`.
+- `msgfmt`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel; en varning är den avsiktliga slutpunkten efter en fullständig svensk mening. Svlang gav 0 träffar; Hunspell-träffarna är engelska platshållarnamn (`credential`, `line`, `num`, `rows`). Inga platshållaravvikelser.
+- 40 former tillagda i Nextcloud-TMX. Färsk API-avstämning verifierar 80/80 granskade ID:n, källor och mål samt TMX-matchning utan avvikelser.
+- Totalt: 80/382 rader, 17 korrigeringar. Kvar: 302 rader; fortsätt från rad 81.
