@@ -30,3 +30,11 @@
 - `msgfmt`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel; en varning är den avsiktliga slutpunkten efter fullständig svensk mening. Svlang gav 0 träffar; inga Hunspell-träffar eller platshållaravvikelser.
 - 40 former tillagda i Nextcloud-TMX. Färsk API-avstämning verifierar 120/120 granskade ID:n, källor och mål samt TMX-matchning utan avvikelser.
 - Totalt: 120/382 rader, 21 korrigeringar. Kvar: 262 rader; fortsätt från rad 121.
+
+## Batch 4
+
+- Ytterligare 40/382 rader radgranskade (rad 121–160); 6 mål korrigerade och samtliga 40 API-readback-verifierade.
+- Korrigeringarna förbättrade OTP-fält, instruktionen för generering vid skapande, teckenkravet i lösenordsgeneratorn, valvlösenordsetiketten och översättningen av total progress.
+- `msgfmt`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om `Year(s)` → `År` gäller att svensk singular och plural har samma form. svlang markerar bara domänförkortningen `OTP` som ovanlig; ingen anglicism eller skrivregelsavvikelse. Inga Hunspell-träffar eller platshållaravvikelser.
+- 40 former tillagda i Nextcloud-TMX. Färsk API-avstämning verifierar 160/160 granskade ID:n, källor och mål samt TMX-matchning utan avvikelser.
+- Totalt: 160/382 rader, 27 korrigeringar. Kvar: 222 rader; fortsätt från rad 161.
