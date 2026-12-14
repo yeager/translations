@@ -2,10 +2,10 @@
 
 - Färsk API-inventering: 1 103 strängar, samtliga har svensk måltext.
 - Tidigare granskning från 2026-12-12 återanvänd och liveavstämd: 93/93 rader (96 former); källor och mål är oförändrade sedan readback.
-- Ny radgranskning 2026-12-14: 280/280 rader i sju batcher (288 former); 75 rättelser sparade och API-readback-verifierade.
+- Ny radgranskning 2026-12-14: 320/320 rader i åtta batcher (329 former); 87 rättelser sparade och API-readback-verifierade.
 - Två tidigare granskade måltexter korrigerades retroaktivt för terminologisk enhetlighet (Inventory → Lager); readback verifierad.
-- Totalt granskade: 373/1 103 rader (384 former); 730 rader återstår.
+- Totalt granskade: 413/1 103 rader (425 former); 690 rader återstår.
 - Alla batcher genomgick l10n-lint (0 fel/varningar per batch), svlang, Hunspell och platshållarkontroll. svlang skrivregler passerade, anglicismträffar var endast platshållarnamn; Hunspell-träffar är platshållare eller produktnamn.
 - Terminologikontroll: termbanken stödjer `Markera` för Select/selected; inga Pantry-specifika poster hittades.
 - Transifex granskningsflagga kan inte sättas med kontots behörighet; varje måltext i nya batcher och retroaktiva fixar har hämtats tillbaka från API.
-- Backup och TMX innehåller 373 granskade rader / 384 former. Fullständig resursgranskning pågår.
+- Backup och TMX innehåller 413 granskade rader / 425 former. Fullständig resursgranskning pågår.
