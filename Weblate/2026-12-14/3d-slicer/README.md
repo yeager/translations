@@ -10,7 +10,7 @@ A live API refresh found 374 fuzzy units in four components:
 |---|---:|---:|
 | MONAILabel | 180 | 180 |
 | STC-SEG-103 | 44 | 44 |
-| STC-VIS-101 | 68 | 0 |
+| STC-VIS-101 | 68 | 67 reviewed from fresh fuzzy snapshot |
 | SlicerElastix | 82 | 0 |
 
 All 180 baseline fuzzy MONAILabel units have been reviewed in nine 20-row batches, including corrections to source placeholder errors and medical segmentation terminology. Each was checked against source, context and location, existing 3D Slicer translation memory, Swedish writing rules, anglicism and naturalness checks, and Hunspell (using both the primary and supplementary Swedish dictionaries). API updates were followed by live readback: all 40 have the reviewed target and state 20 (translated, not fuzzy).
@@ -27,10 +27,12 @@ Because these components do not have suggestion voting enabled, reviewed changes
 
 ## Remaining at the initial refresh
 
-MONAILabel has been completed and verified. STC-SEG-103 has been completed and verified. The remaining baseline scope is 68 STC-VIS-101 + 82 SlicerElastix = 150 fuzzy units. Continue against a fresh API read before each batch; skip anything already reviewed or changed upstream.
+MONAILabel has been completed and verified. STC-SEG-103 and STC-VIS-101 have been completed and verified. The fresh STC-VIS-101 snapshot contained 67 fuzzy rows (one of the earlier 68 had already changed upstream); all 67 were reviewed. The remaining baseline scope is 82 SlicerElastix fuzzy units. Continue against a fresh API read before each batch; skip anything already reviewed or changed upstream.
 
 ## Progress note
 
 The count above is the initial-refresh baseline. The final API snapshot confirms MONAILabel is fully translated with no fuzzy units remaining. Always refresh current component state before proceeding.
 
 The STC-SEG-103 review is recorded in `stc-seg-103-reviewed-batch-001.json` through `stc-seg-103-reviewed-batch-003.json`, each with QA and API readback artifacts. Final API statistics are in `stc-seg-103-final-stats.json`.
+
+The STC-VIS-101 review is recorded in `stc-vis-101-reviewed-batch-001.json` through `stc-vis-101-reviewed-batch-004.json`, each with QA and API readback artifacts. Final API statistics are in `stc-vis-101-final-stats.json`.
