@@ -22,3 +22,12 @@
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om att Retur motsvarar källans ↵ är avsiktlig. 0 platshållaravvikelser.
 - Färsk API-avstämning verifierar samtliga 80 nya granskade ID:n och mål; TMX matchar samtliga 80 former. De två historiska posterna finns också kvar i kanonisk TMX.
 - Totalt: 82/491 rader/former täckta, varav 8 mål korrigerade och 2 tidigare granskade poster återanvända. 409 återstår.
+
+
+## Batch 3
+
+- Ytterligare 40/489 nya rader radgranskade (appearance order 81–120); 3 måltexter korrigerade och samtliga 40 API-readback-verifierade.
+- Rättelserna gav konsekvent serveradress, naturligare instruktion för valvsynkronisering och korrekt interpunktion i säkerhetsvarningen för huvudlösenordet.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar och 0 platshållaravvikelser.
+- Färsk API-avstämning verifierar samtliga 120 nya granskade ID:n och mål; TMX matchar samtliga 120 former. De två historiska posterna matchar också.
+- Totalt: 122/491 rader/former täckta, varav 9 mål korrigerade och 2 tidigare granskade poster återanvända. 369 återstår.
