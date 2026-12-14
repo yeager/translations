@@ -22,3 +22,12 @@
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar och 0 platshållaravvikelser.
 - Färsk API-avstämning verifierar 60/60 nya granskade rader; alla 60 mål lästes tillbaka. Samtliga 69 nya/historiska granskade former finns i TMX.
 - Totalt för resursen: 69/118 rader täckta (9 tidigare granskade + 60 nygranskade). 49 återstår.
+
+
+## Batch 3
+
+- Ytterligare 30/109 nya rader radgranskade (appearance order 62–97, historiska ID:n undantagna); 9 måltexter korrigerade och samtliga 30 API-readback-verifierade. Raden med singular/plural har 2 översättningsformer; totalt 31 former i batchen.
+- Korrigeringarna återställde singularformen för en credential-ikon, täckte alla skyddssituationer i skärminnehållsinställningen, lade tillbaka inaktivitetsorsaken i valvnotisen, skilde Android-appgenväg från tangentbordskommando och gjorde valvets säkerhetskanal tydlig. Tidsenheter och formatplatshållare förblev intakta.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar och 0 platshållaravvikelser.
+- Färsk API-avstämning verifierar 90/90 nygranskade rad-ID:n och målformer; TMX matchar samtliga 91 batchformer. Med 9 tidigare granskade poster har 100 granskade former nu lagrats i TMX.
+- Totalt för resursen: 99/118 rader täckta (9 tidigare + 90 nya). 19 återstår.
