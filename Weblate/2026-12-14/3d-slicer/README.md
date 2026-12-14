@@ -8,12 +8,12 @@ A live API refresh found 374 fuzzy units in four components:
 
 | Component | Fuzzy units at refresh | Reviewed and saved in this pass |
 |---|---:|---:|
-| MONAILabel | 180 | 120 |
+| MONAILabel | 180 | 140 |
 | STC-SEG-103 | 44 | 0 |
 | STC-VIS-101 | 68 | 0 |
 | SlicerElastix | 82 | 0 |
 
-The 120 MONAILabel units are six 20-row batches, including corrections to source placeholder errors and medical segmentation terminology. Each was checked against source, context and location, existing 3D Slicer translation memory, Swedish writing rules, anglicism and naturalness checks, and Hunspell (using both the primary and supplementary Swedish dictionaries). API updates were followed by live readback: all 40 have the reviewed target and state 20 (translated, not fuzzy).
+The 140 MONAILabel units are seven 20-row batches, including corrections to source placeholder errors and medical segmentation terminology. Each was checked against source, context and location, existing 3D Slicer translation memory, Swedish writing rules, anglicism and naturalness checks, and Hunspell (using both the primary and supplementary Swedish dictionaries). API updates were followed by live readback: all 40 have the reviewed target and state 20 (translated, not fuzzy).
 
 Because these components do not have suggestion voting enabled, reviewed changes were written directly to their translations via the Hosted Weblate API. The API snapshots and per-batch review, QA, action, and readback records are retained here. The Hunspell unknown-word lists contain technical/product terms and are diagnostic rather than instructions to add those terms to the dictionary.
 
@@ -31,4 +31,4 @@ Because these components do not have suggestion voting enabled, reviewed changes
 
 ## Progress note
 
-The count above is the initial-refresh baseline. After the first 120 MONAILabel rows were saved and read back, **254** of those baseline fuzzy rows remained. Always refresh current component state before proceeding.
+The count above is the initial-refresh baseline. After the first 140 MONAILabel rows were saved and read back, **234** of those baseline fuzzy rows remained. Always refresh current component state before proceeding.
