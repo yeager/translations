@@ -100,6 +100,46 @@ elif batch == 4:
         rows[35]['source_id']: 'Undviker oklar genuskongruens i en teknisk statussträng.',
         rows[36]['source_id']: 'Lägger till hjälpverbet att enligt standardkonstruktionen kommer att.',
     }
+elif batch == 5:
+    changes = {
+        rows[2]['source_id']: {'other': 'Maximal storlek på förhandsvisningar (avvägning mellan kvalitet och lagringsbehov).'},
+        rows[3]['source_id']: {'other': 'Maximalt minne för att generera förhandsvisningar (MB)'},
+        rows[4]['source_id']: {'other': 'Maximal filstorlek för att generera förhandsvisningar (MB)'},
+        rows[8]['source_id']: {'other': 'Läs guiden för att komma igång om du precis har installerat Memories:'},
+        rows[10]['source_id']: {'other': 'Om det uppstår problem eller fel kan du få hjälp via flera kanaler.'},
+        rows[13]['source_id']: {'other': 'Medieindexering'},
+        rows[18]['source_id']: {'other': 'Du kan manuellt göra ett nytt försök att indexera filerna som misslyckades.'},
+        rows[37]['source_id']: {'other': 'Tvinga fram omindexering av alla filer:'},
+    }
+    notes = {
+        rows[2]['source_id']: 'Korrigerar syntaxen och bevarar källans avslutande punkt.',
+        rows[3]['source_id']: 'Gör etiketten tydligare och mer idiomatisk för ett inställningsfält.',
+        rows[4]['source_id']: 'Gör etiketten tydligare och mer idiomatisk för ett inställningsfält.',
+        rows[8]['source_id']: 'Återger getting started guide idiomatiskt och bevarar länkinledande kolon.',
+        rows[10]['source_id']: 'Rättar den oidiomatiska frasen stöter på programfel och återställer källans punkt före listan.',
+        rows[13]['source_id']: 'Använder det svenska sammansättningsledet medie- för Media Indexing.',
+        rows[18]['source_id']: 'Gör manuell retry av misslyckad indexering idiomatisk och entydig.',
+        rows[37]['source_id']: 'Gör uttrycket force re-indexing naturligare på svenska.',
+    }
+elif batch == 6:
+    changes = {
+        rows[5]['source_id']: {'other': 'HTTP/2 eller HTTP/3 rekommenderas starkt (upptäckt: {httpVer})'},
+        rows[10]['source_id']: {'other': 'innodb_buffer_pool_size är inställt på {size} GiB (rekommenderad lägstanivå: {minimum} GiB).'},
+        rows[11]['source_id']: {'other': 'PHP-FPM har nått gränsen pm.max_children {count} gång(er) sedan den senaste omstarten. Höj gränsen (rekommenderad lägstanivå: {minimum}).'},
+        rows[8]['source_id']: {'other': 'Se dokumentationen för hur problemet löses.'},
+        rows[20]['source_id']: {'other': 'Hämta planetdatabasen'},
+        rows[26]['source_id']: {'other': 'Memories stöder omvänd geokodning utan internetanslutning med hjälp av OpenStreetMap-data i MySQL och Postgres.'},
+        rows[32]['source_id']: {'other': 'Omkodning i realtid möjliggör adaptiv videoströmning med HLS.'},
+    }
+    notes = {
+        rows[5]['source_id']: 'Flyttar versionsplatshållaren efter en tydlig upptäcktsmarkör för naturlig svenska.',
+        rows[10]['source_id']: 'Översätter minimum recommended idiomatiskt och undviker upprepning med det oförändrade {minimum}-platshållarnamnet.',
+        rows[11]['source_id']: 'Översätter minimum recommended idiomatiskt och undviker upprepning med det oförändrade {minimum}-platshållarnamnet.',
+        rows[8]['source_id']: 'Tar bort den redundanta frasen information om hur och behåller den verkliga problemlösningsbetydelsen.',
+        rows[20]['source_id']: 'Lägger till bestämd form eftersom knappen hämtar den planetdatabas som beskrivits i föregående text.',
+        rows[26]['source_id']: 'Bevarar den viktiga innebörden offline utan att kalla lokal bearbetning för samma sak.',
+        rows[32]['source_id']: 'Återger live som realtid i den tekniska videokontexten.',
+    }
 for index, row in enumerate(rows, start + 1):
     row['review_position'] = index
     row['target_before'] = row['target']
