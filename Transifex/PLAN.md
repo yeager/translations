@@ -426,3 +426,5 @@ Terminologinotis för Actual Budget: använd **röstning** för produktens votin
 `notes-ios-settings` (Nextcloud) slutförd 2026-12-14: 24/24 strängar radgranskade; 3 rättelser sparade och API-readback-verifierade. 0 tomma mål; reviewerflaggor orörda. `msgfmt`, svlang skrivregler/svengelska, l10n-lint och hunspell-sv kontrollerade. 24 former tillagda i TMX. Nästa resurs enligt API-ordningen: `notes-ios-settings-root`.
 
 `notes-ios-settings-root` (Nextcloud) slutförd 2026-12-14: 7/7 rader radgranskade; 2 rättelser sparade och API-readback-verifierade. 0 tomma mål; reviewerflaggor orörda. `msgfmt`, svlang skrivregler/svengelska, l10n-lint och hunspell-sv godkända. 7 former tillagda i TMX. Nästa resurs enligt API-ordningen: `notifications`.
+
+`notifications` (Nextcloud) slutförd 2026-12-14: 49/49 rader och 51 former radgranskade; 7 rättelser sparade och API-readback-verifierade. 0 tomma mål; reviewerflaggor orörda. `msgfmt`, svlang skrivregler/svengelska och l10n-lint godkända. Pushaviseringsterminologin verifierades mot svensk användning och lades till i båda Hunspell-ordlistorna med böjningar. 51 former tillagda i TMX. Nästa resurs enligt API-ordningen: `oauth2`.
