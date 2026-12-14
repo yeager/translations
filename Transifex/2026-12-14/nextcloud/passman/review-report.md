@@ -76,3 +76,12 @@ Efter batch 4 korrigerades `No expiration date set`: `Inget utgångsdatum satt` 
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar, 0 svlang-anglicismer/skrivregelproblem och 0 platshållaravvikelser. Hunspell-träffarna är platshållarnamn.
 - Färsk API-avstämning verifierar samtliga 320 granskade källor och slutmål; Nextcloud-TMX matchar också alla 320 former (inklusive den dokumenterade retroaktiva fixen).
 - Totalt: 320/382 rader, 67 batchkorrigeringar samt 1 retroaktiv målfix. Kvar: 62 rader; fortsätt från rad 321.
+
+
+## Batch 9
+
+- Ytterligare 40/382 rader radgranskade (rad 321–360); 6 måltexter korrigerade och samtliga 40 API-readback-verifierade. En text finjusterades efter QA och lästes tillbaka igen.
+- Rättelserna tog bort en fyrdubblad orddel, förbättrade notifieringar för delning och bearbetade Passmans informationsrika markdown-beskrivning med idiomatisk svenska och korrekt teknisk terminologi. Kontrollfunktionen för nya versioner fick en tydligare etikett.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar, 0 svlang-anglicismer/skrivregelproblem och 0 platshållaravvikelser.
+- Färsk API-avstämning verifierar samtliga 360 granskade källor och slutmål; Nextcloud-TMX matchar också alla 360 former (inklusive den dokumenterade retroaktiva fixen).
+- Totalt: 360/382 rader, 73 batchkorrigeringar samt 1 retroaktiv målfix. Kvar: 22 rader; fortsätt från rad 361.

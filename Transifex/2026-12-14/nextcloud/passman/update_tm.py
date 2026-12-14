@@ -1,6 +1,6 @@
 import json,pathlib,xml.etree.ElementTree as ET
 p=pathlib.Path(__file__).parent
-rows=[r for batch in range(1,9) for r in json.load(open(p/f'passman-reviewed-batch-{batch:03}.json'))['rows']]
+rows=[r for batch in range(1,10) for r in json.load(open(p/f'passman-reviewed-batch-{batch:03}.json'))['rows']]
 rootpath=pathlib.Path('/home/yeager/.codex/worktrees/nextcloud/swedish-tm/sv-transifex-nextcloud.tmx')
 tree=ET.parse(rootpath);root=tree.getroot();body=root.find('body');ids={tu.get('tuid') for tu in body.findall('tu')}
 entries=[]
@@ -27,5 +27,5 @@ for tuid,source,target in entries:
  for k,v in [('x-project','Nextcloud'),('x-resource','passman'),('x-review-date','2026-12-14'),('x-reviewed','true')]:ET.SubElement(tu,'prop',type=k).text=v
  for lang,text in [('en',source),('sv',target)]:
   tuv=ET.SubElement(tu,'tuv',{'{http://www.w3.org/XML/1998/namespace}lang':lang});ET.SubElement(tuv,'seg').text=text
-ET.indent(tmx,space='  ');ET.ElementTree(tmx).write(p/'passman-reviewed-through-batch-008.tmx',encoding='utf-8',xml_declaration=True)
+ET.indent(tmx,space='  ');ET.ElementTree(tmx).write(p/'passman-reviewed-through-batch-009.tmx',encoding='utf-8',xml_declaration=True)
 allids=[tu.get('tuid') for tu in body.findall('tu')];assert len(allids)==len(set(allids));print('added/updated',len(entries),'Passman forms; canonical TU total',len(allids))
