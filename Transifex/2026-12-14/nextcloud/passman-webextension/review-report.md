@@ -31,3 +31,12 @@
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar och 0 platshållaravvikelser.
 - Färsk API-avstämning verifierar samtliga 120 nya granskade ID:n och mål; TMX matchar samtliga 120 former. De två historiska posterna matchar också.
 - Totalt: 122/491 rader/former täckta, varav 9 mål korrigerade och 2 tidigare granskade poster återanvända. 369 återstår.
+
+
+## Batch 4
+
+- Ytterligare 40/489 nya rader radgranskade (appearance order 121–160); 8 måltexter korrigerade och samtliga 40 API-readback-verifierade.
+- Rättelserna klargjorde sid-/webbplatsspecifik inaktivering, serveradress, OTP-tidsintervall, destinationsvyn för lösenordsväljaren, återställningsvarningen och avslutande interpunktion.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om att `OTP` expanderas till ”Engångslösenord” är avsiktlig. 0 platshållaravvikelser.
+- Färsk API-avstämning verifierar samtliga 160 nya granskade ID:n och mål; TMX matchar samtliga 160 former.
+- Totalt: 162/491 rader/former täckta, varav 19 mål korrigerade och 2 tidigare granskade poster återanvända. 329 återstår.
