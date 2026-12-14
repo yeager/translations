@@ -1,0 +1,296 @@
+{
+  "source": "yeager/swedish-foss-terminology reviewed/data/home-assistant-terminology.jsonl",
+  "matched_relevant_terms": [
+    {
+      "id": "vicare-inverter-20261125",
+      "source": "Inverter",
+      "canonical": "växelriktare",
+      "project": "Home Assistant",
+      "component": "ViCare",
+      "context": "Electrical inverter in ViCare energy/solar sensor names; not the verb “invert”.",
+      "note": "Använd växelriktare för ViCare-sensorer som mäter inverterns ström, effekt och temperatur. Svensk Viessmann-terminologi använder växelriktare för enheten som omvandlar likström från solceller till växelström.",
+      "evidence": {
+        "artifact": "https://www.viessmann.se/sv/information/teknik-och-system/solceller.html",
+        "sha256": "ee129b973439ff46719475c38615a8e7193c1dd4cd019e75bf680cbe7074fd3c"
+      },
+      "review_id": "home-assistant-vicare-inverter-review-20261125",
+      "scope": "project-context",
+      "publication_status": "reviewed-local-amendment",
+      "source_evidence": {
+        "home_assistant_core_commit": "86a2eabe7e43f526db5821ef068087ce8404ae07",
+        "home_assistant_core_path": "homeassistant/components/vicare/strings.json",
+        "home_assistant_core_source": [
+          "Inverter current",
+          "Inverter power",
+          "Inverter temperature"
+        ],
+        "viessmann_swedish_excerpt": "Energiomvandling: Den likström som genereras av solgeneratorn omvandlas sedan av växelriktaren (vanligen även kallad solinverter eller nätinmatningsenhet) till växelström som är lämplig för nätet."
+      }
+    },
+    {
+      "id": "ha-hdfury-issue-hotplug-20261125",
+      "source": "Issue hotplug",
+      "canonical": "Skicka hotplug-signal",
+      "project": "Home Assistant",
+      "component": "HDFury button",
+      "context": "Button sends a hotplug command to attached TX and RX devices.",
+      "note": "Använd Skicka hotplug-signal som knappnamn; hotplug behålls som teknisk protokollterm.",
+      "evidence": {
+        "artifact": "https://github.com/yeager/translations/blob/main/Home-Assistant/Lokalise/2026-11-25-tool-terminology-context.md",
+        "sha256": "de3186355081aee1ad26120c855bf1de1be6318da8441f41cd38267f9d0682fb"
+      },
+      "source_evidence": {
+        "source_revision": "86a2eabe7e43f526db5821ef068087ce8404ae07",
+        "core_path": "homeassistant/components/hdfury/button.py",
+        "manufacturer_documentation": "https://www.home-assistant.io/integrations/hdfury/",
+        "documented_function": "Issue hotplug sends a command to hotplug connected TX and RX devices."
+      },
+      "review_id": "ha-hdfury-issue-hotplug-20261125",
+      "scope": "project-context",
+      "publication_status": "reviewed-local-amendment"
+    },
+    {
+      "id": "ha-victron-batterylife-brand-20261127",
+      "source": "BatteryLife",
+      "canonical": "BatteryLife",
+      "project": "Home Assistant",
+      "component": "Victron GX",
+      "context": "Victron ESS battery management feature and schedule settings",
+      "note": "Bevara Victrons funktionsnamn BatteryLife. Översätt det inte som ett generiskt batteriliv eller batterilivslängd när texten syftar på algoritmen/funktionen.",
+      "evidence": {
+        "artifact": "https://www.victronenergy.com/media/pg/Energy_Storage_System/en/configuration.html",
+        "sha256": "2a20006be47c1d04b274007938b5660699bb565c42a6d632d013067fac036228"
+      },
+      "source_evidence": {
+        "home_assistant_core_revision": "1d07105b760c73093145526a51758938e87cc658",
+        "source_path": "homeassistant/components/victron_gx/strings.json",
+        "translation_keys": [
+          "component::victron_gx::entity::switch::system_ess_schedule_charge_slot_enabled::name",
+          "component::victron_gx::entity::select::system_ess_schedule_charge_slot_days::name"
+        ],
+        "manufacturer_documentation_excerpt": "Victron labels the ESS setting “BatteryLife state” and refers to the named BatteryLife feature.",
+        "interpretation": "BatteryLife is a branded Victron feature name."
+      },
+      "review_id": "ha-victron-batterylife-brand-20261127",
+      "scope": "project-context",
+      "publication_status": "reviewed-local-amendment"
+    },
+    {
+      "id": "ha-victron-powerassist-brand-20261127",
+      "source": "PowerAssist",
+      "canonical": "PowerAssist",
+      "project": "Home Assistant",
+      "component": "Victron GX",
+      "context": "Victron inverter/charger assistance feature and switch setting",
+      "note": "Bevara Victrons funktionsnamn PowerAssist med oförändrad stavning.",
+      "evidence": {
+        "artifact": "https://www.victronenergy.com/media/pg/VictronConnect_configuration_guide_for_VE.Bus_products/en/description-of-settings.html",
+        "sha256": "423b0adffb158de49b4ebd8bd28e488f0b0ee9ab694ab9e512d960525940af31"
+      },
+      "source_evidence": {
+        "home_assistant_core_revision": "1d07105b760c73093145526a51758938e87cc658",
+        "source_path": "homeassistant/components/victron_gx/strings.json",
+        "translation_keys": [
+          "component::victron_gx::entity::switch::vebus_device_device_number_power_assist_enabled::name"
+        ],
+        "manufacturer_documentation_excerpt": "Victron uses “PowerAssist” as the name of the inverter/charger feature.",
+        "interpretation": "PowerAssist is a branded Victron feature name."
+      },
+      "review_id": "ha-victron-powerassist-brand-20261127",
+      "scope": "project-context",
+      "publication_status": "reviewed-local-amendment"
+    },
+    {
+      "id": "electrolux-okopower-20261128",
+      "source": "OKOPower",
+      "canonical": "ÖKOPower",
+      "project": "Home Assistant",
+      "component": "Electrolux laundry program",
+      "context": "Electrolux-branded laundry program.",
+      "note": "Use the spelling from Electrolux Sweden’s product copy, which writes ÖKOPower.",
+      "evidence": {
+        "artifact": "https://github.com/home-assistant/core/blob/1d07105b760c73093145526a51758938e87cc658/homeassistant/components/electrolux/strings.json",
+        "sha256": "9fdb8b196cc6aac817178397b9981be0d0b28b315afcdb46e89e44a0f063abe2"
+      },
+      "source_evidence": {
+        "home_assistant_core_revision": "1d07105b760c73093145526a51758938e87cc658",
+        "source_path": "homeassistant/components/electrolux/strings.json",
+        "source_key": "component::electrolux::entity::select::care_program::state::oko_power",
+        "manufacturer_source": "https://shop.electrolux.se/model/m/L8FBK966E2"
+      },
+      "review_id": "electrolux-okopower-20261128",
+      "scope": "project-context",
+      "publication_status": "reviewed-local-amendment"
+    },
+    {
+      "id": "ha-victron-battery-safe-mode-20261128",
+      "source": "Battery Safe",
+      "canonical": "BatterySafe-läge",
+      "project": "Home Assistant",
+      "component": "Victron GX",
+      "context": "Charging state reported by alternator, charger, DC/DC, inverter and system sensors.",
+      "note": "Använd BatterySafe-läge enligt Victrons svenska manual. BatterySafe är namnet på laddningsfunktionen; skriv inte den missvisande bokstavliga formen ”Batteri säkert”.",
+      "evidence": {
+        "artifact": "https://www.victronenergy.com/media/pg/Quattro-II_2x_120V/sv/configuration.html",
+        "sha256": "1dca6465e4813d880d097d29bbdfd462a4e5797c40af036c772754e67204a1ec"
+      },
+      "source_evidence": {
+        "home_assistant_core_revision": "1d07105b760c73093145526a51758938e87cc658",
+        "source_path": "homeassistant/components/victron_gx/strings.json",
+        "translation_keys": [
+          "component::victron_gx::common::battery_safe",
+          "component::victron_gx::entity::sensor::alternator_state::state::battery_safe",
+          "component::victron_gx::entity::sensor::charger_state::state::battery_safe",
+          "component::victron_gx::entity::sensor::dcdc_state::state::battery_safe",
+          "component::victron_gx::entity::sensor::inverter_state::state::battery_safe",
+          "component::victron_gx::entity::sensor::multi_state::state::battery_safe",
+          "component::victron_gx::entity::sensor::solarcharger_state::state::battery_safe",
+          "component::victron_gx::entity::sensor::system_state::state::battery_safe",
+          "component::victron_gx::entity::sensor::vebus_inverter_state::state::battery_safe"
+        ],
+        "manufacturer_documentation_excerpt": "BatterySafe-läge"
+      },
+      "review_id": "ha-victron-battery-safe-mode-20261128",
+      "scope": "project-context",
+      "publication_status": "reviewed-local-amendment"
+    },
+    {
+      "id": "ha-tuya-indicator-inverted-state-20261129",
+      "source": "Indicate inverted switch state",
+      "canonical": "Visa inverterat brytarläge",
+      "project": "Home Assistant",
+      "component": "Tuya indicator light mode",
+      "context": "Option controlling whether the indicator light displays the inverted switch state.",
+      "note": "Använd Visa inverterat brytarläge för indikatorljusets visningsläge; Visa beskriver inställningens funktion naturligare än Indikera.",
+      "evidence": {
+        "artifact": "https://github.com/home-assistant/core/blob/d196f8e1c81f381e13aff5c16173a065e4d63d8a/homeassistant/components/tuya/strings.json",
+        "sha256": "4eab1c79e28955cc22af0eada30d93a705e967a313273b19ef433742cdee1d29"
+      },
+      "source_evidence": {
+        "home_assistant_core_revision": "d196f8e1c81f381e13aff5c16173a065e4d63d8a",
+        "translation_key": "component::tuya::entity::select::light_mode::state::pos",
+        "lokalise_translation_id": "1980698402",
+        "source_text": "Indicate inverted switch state",
+        "saved_swedish": "Visa inverterat brytarläge"
+      },
+      "review_id": "ha-tuya-indicator-inverted-state-20261129",
+      "scope": "project-context",
+      "publication_status": "reviewed-and-saved-lokalise"
+    },
+    {
+      "id": "ha-e3dc-dc-power-20261129",
+      "source": "DC power",
+      "canonical": "DC-effekt",
+      "project": "Home Assistant",
+      "component": "E3/DC electrical sensor",
+      "context": "component::e3dc::entity::sensor::dc_power::name; current Home Assistant Core source revision d196f8e1c81f381e13aff5c16173a065e4d63d8a.",
+      "note": "Skriv DC-effekt med bindestreck; mätvärdet identifieras med {tracker}.",
+      "evidence": {
+        "artifact": "https://github.com/home-assistant/core/blob/d196f8e1c81f381e13aff5c16173a065e4d63d8a/homeassistant/components/e3dc/strings.json",
+        "sha256": "c21a73668e48f85c5c6bffdc38bc3a09640c7e67a3c42f1036b0c7ef4145bc0c"
+      },
+      "source_evidence": {
+        "home_assistant_core_revision": "d196f8e1c81f381e13aff5c16173a065e4d63d8a",
+        "translation_key": "component::e3dc::entity::sensor::dc_power::name",
+        "lokalise_key_id": "989047039",
+        "lokalise_translation_id": "10476859417",
+        "source_text": "DC power {tracker}",
+        "saved_swedish": "DC-effekt {tracker}"
+      },
+      "review_id": "ha-e3dc-dc-power-20261129",
+      "scope": "project-context",
+      "publication_status": "reviewed-and-saved-lokalise"
+    },
+    {
+      "id": "ha-upb-blink-duration-20261129",
+      "source": "Rate",
+      "canonical": "Blinkningstid",
+      "project": "Home Assistant",
+      "component": "UPB light blink service",
+      "context": "The `blink_rate` argument to `light_blink`; the field controls how long the link flashes on.",
+      "note": "Använd Blinkningstid i UPB light_blink-fältet. Källbeskrivningen anger på-tiden per blinkning, inte antal blinkningar per sekund.",
+      "evidence": {
+        "artifact": "https://github.com/home-assistant/core/blob/d196f8e1c81f381e13aff5c16173a065e4d63d8a/homeassistant/components/upb/strings.json",
+        "sha256": "101b210c5b7076d41769a2f2fa36727e98a06a3466edcf2484c48a2c436888a2"
+      },
+      "source_evidence": {
+        "home_assistant_core_revision": "d196f8e1c81f381e13aff5c16173a065e4d63d8a",
+        "strings_path": "homeassistant/components/upb/strings.json",
+        "implementation_path": "homeassistant/components/upb/services.py",
+        "argument": "blink_rate",
+        "source_description": "Amount of time that the link flashes on."
+      },
+      "review_id": "ha-upb-blink-duration-20261129",
+      "scope": "project-context",
+      "publication_status": "reviewed-local-amendment"
+    },
+    {
+      "id": "ha-teslemetry-powerwall-host-20261129",
+      "source": "Host (Powerwall local network address)",
+      "canonical": "Värdnamn eller IP-adress",
+      "project": "Home Assistant",
+      "component": "Teslemetry Powerwall local credentials",
+      "context": "Legacy credentials configuration for a Powerwall local network host.",
+      "note": "Översätt Host med Värdnamn eller IP-adress. Fältet tar en nätverksadress; Värd ensamt kan betyda en person eller dator men säger inte vilken indata som krävs.",
+      "evidence": {
+        "artifact": "https://github.com/home-assistant/core/blob/d196f8e1c81f381e13aff5c16173a065e4d63d8a/homeassistant/components/teslemetry/strings.json",
+        "sha256": "cd7ebfe892284e30a2911eaf9d9b62c0d5704ae87fccfaebefd760a0de2fa5e9"
+      },
+      "source_evidence": {
+        "home_assistant_core_revision": "d196f8e1c81f381e13aff5c16173a065e4d63d8a",
+        "source_path": "homeassistant/components/teslemetry/strings.json",
+        "translation_key": "component::teslemetry::config_subentries::energy_site::step::legacy_credentials::data::host",
+        "saved_swedish": "Värdnamn eller IP-adress"
+      },
+      "review_id": "ha-teslemetry-powerwall-host-20261129",
+      "scope": "project-context",
+      "publication_status": "reviewed-and-saved-lokalise"
+    },
+    {
+      "id": "ha-solaredge-site-id-20261129",
+      "source": "SolarEdge site ID",
+      "canonical": "SolarEdge-anläggnings-ID",
+      "project": "Home Assistant",
+      "component": "SolarEdge configuration",
+      "context": "Identifier for the user’s SolarEdge installation.",
+      "note": "Use the Swedish compound anläggnings-ID for the installation-specific site identifier; preserve SolarEdge branding.",
+      "evidence": {
+        "artifact": "https://github.com/home-assistant/core/blob/d196f8e1c81f381e13aff5c16173a065e4d63d8a/homeassistant/components/solaredge/strings.json",
+        "sha256": "28c030ddb6d9c7cbc586f9e5b5d151fc762fceebb6000c9e76925fe3ec74a6f3"
+      },
+      "source_evidence": {
+        "home_assistant_core_revision": "d196f8e1c81f381e13aff5c16173a065e4d63d8a",
+        "source_path": "homeassistant/components/solaredge/strings.json",
+        "translation_key": "component::solaredge::config::step::user::data::site_id",
+        "lokalise_translation_id": "156936900",
+        "saved_swedish": "SolarEdge-anläggnings-ID"
+      },
+      "review_id": "ha-solaredge-site-id-20261129",
+      "scope": "project-context",
+      "publication_status": "reviewed-and-saved-lokalise"
+    },
+    {
+      "id": "ha-zha-squawk-action-20261129",
+      "source": "Squawk",
+      "canonical": "Avge kort varningssignal",
+      "project": "Home Assistant",
+      "component": "ZHA device action",
+      "context": "IAS Warning Device squawk action; the ZCL command emits a quick audible or visible warning pulse.",
+      "note": "Translate by the action’s actual warning-pulse function, not as a retained English command name.",
+      "evidence": {
+        "artifact": "https://github.com/home-assistant/core/blob/d196f8e1c81f381e13aff5c16173a065e4d63d8a/homeassistant/components/zha/strings.json",
+        "sha256": "44bfc637adb724cd64589ba970994983a09e01f0c4b3c06b5b80c6e15234e9d9"
+      },
+      "source_evidence": {
+        "home_assistant_core_revision": "d196f8e1c81f381e13aff5c16173a065e4d63d8a",
+        "source_path": "homeassistant/components/zha/strings.json",
+        "translation_key": "component::zha::device_automation::action_type::squawk",
+        "lokalise_translation_id": "163453937",
+        "saved_swedish": "Avge kort varningssignal"
+      },
+      "review_id": "ha-zha-squawk-action-20261129",
+      "scope": "project-context",
+      "publication_status": "reviewed-and-saved-lokalise"
+    }
+  ]
+}
