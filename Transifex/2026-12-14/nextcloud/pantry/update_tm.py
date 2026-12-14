@@ -3,7 +3,7 @@ p=pathlib.Path('/home/yeager/.codex/worktrees/nextcloud/swedish-tm/sv-transifex-
 existing={tu.get('tuid') for tu in body.findall('tu')}
 outdir=pathlib.Path(__file__).parent
 old=json.load(open('/home/yeager/.codex/worktrees/translations-review-publish/Transifex/2026-12-12/nextcloud/pantry/api-readback.json'))
-new=[row for n in range(1,16) for row in json.load(open(outdir/f'pantry-reviewed-batch-{n:03}.json'))['rows']]
+new=[row for n in range(1,17) for row in json.load(open(outdir/f'pantry-reviewed-batch-{n:03}.json'))['rows']]
 retro=json.load(open(outdir/'pantry-retroactive-terminology-fixes.json'))['changes']
 retro_plural=json.load(open(outdir/'pantry-retroactive-plural-form-fixes.json'))['changes']
 overrides={}
@@ -18,13 +18,14 @@ for row in old:
         entries.append((tid+':'+form,src[form],tgt[form],'2026-12-12'))
 for row in new:
     for form,source in row['source'].items(): entries.append((row['translation_id']+':'+form,source,row['target'][form],'2026-12-14'))
-assert len(entries)==716,len(entries)
+assert len(entries)==756,len(entries)
 for tuid,source,target,day in entries:
     if tuid in existing:
-        if tuid in override_tu:
+        if tuid in override_tu or any(row['translation_id']+':'+form==tuid for row in new for form in row['source']):
             tu=next(tu for tu in body.findall('tu') if tu.get('tuid')==tuid)
             tuv=next(tuv for tuv in tu.findall('tuv') if tuv.get('{http://www.w3.org/XML/1998/namespace}lang')=='sv')
-            tuv.find('seg').text=override_tu[tuid]
+            final_target=override_tu.get(tuid,target)
+            tuv.find('seg').text=final_target
         continue
     tu=ET.SubElement(body,'tu',tuid=tuid)
     for k,v in [('x-project','Nextcloud'),('x-resource','pantry'),('x-review-date',day),('x-reviewed','true')]: ET.SubElement(tu,'prop',type=k).text=v
