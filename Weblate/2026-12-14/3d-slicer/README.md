@@ -11,7 +11,7 @@ A live API refresh found 374 fuzzy units in four components:
 | MONAILabel | 180 | 180 |
 | STC-SEG-103 | 44 | 44 |
 | STC-VIS-101 | 68 | 67 reviewed from fresh fuzzy snapshot |
-| SlicerElastix | 82 | 0 |
+| SlicerElastix | 82 | 82 |
 
 All 180 baseline fuzzy MONAILabel units have been reviewed in nine 20-row batches, including corrections to source placeholder errors and medical segmentation terminology. Each was checked against source, context and location, existing 3D Slicer translation memory, Swedish writing rules, anglicism and naturalness checks, and Hunspell (using both the primary and supplementary Swedish dictionaries). API updates were followed by live readback: all 40 have the reviewed target and state 20 (translated, not fuzzy).
 
@@ -36,3 +36,5 @@ The count above is the initial-refresh baseline. The final API snapshot confirms
 The STC-SEG-103 review is recorded in `stc-seg-103-reviewed-batch-001.json` through `stc-seg-103-reviewed-batch-003.json`, each with QA and API readback artifacts. Final API statistics are in `stc-seg-103-final-stats.json`.
 
 The STC-VIS-101 review is recorded in `stc-vis-101-reviewed-batch-001.json` through `stc-vis-101-reviewed-batch-004.json`, each with QA and API readback artifacts. Final API statistics are in `stc-vis-101-final-stats.json`.
+
+The SlicerElastix review is recorded in `slicerelastix-reviewed-all.json`, with API actions, live readback, and final statistics in the matching files.
