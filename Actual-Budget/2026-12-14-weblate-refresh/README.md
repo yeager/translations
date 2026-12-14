@@ -3,29 +3,30 @@
 Datum: 2026-12-14  
 Komponent: [Actual Budget / actual / Svenska](https://hosted.weblate.org/projects/actualbudget/actual/sv/)
 
-## Aktuellt läge
+## Resultat: nya strängar
 
-Weblate-API:t har 3 115 enheter: 2 962 översatta, 147 tomma och 6 fuzzy. Jämförelse av faktiska engelska källformer mot den tidigare källexporten från 2026-11-16 visar 147 nya källformer och 50 gamla former som inte längre förekommer. De 147 nytillkomna raderna har samtliga ett befintligt förslag.
+Den färska Weblate-exporten innehöll 3 115 enheter: 2 962 översatta, 147 tomma och 6 fuzzy. Jämförelse av engelska källformer mot exporten från 2026-11-16 visade 147 nytillkomna källformer och 50 äldre källformer som inte längre förekommer.
 
-De första 120 av de 147 nya raderna har granskats rad för rad i komponentordning. Granskningen kontrollerade källa, kontext, terminologi, singular/plural, svenska formuleringar, platshållare och markup. Tolv förbättrade förslag i batch 1, sju i batch 2, fyra i batch 3, sju i batch 4 och fem i batch 5 och två i batch 6 skickades genom Weblates förslags-API. De övriga 83 raderna behöll ett befintligt förslag efter granskning. Samtliga 120 källor och förslag lästes tillbaka från API:t. En post är pluralformad med två tomma målsträngar; förslaget behåller båda pluralpositionerna.
+Samtliga 147 nytillkomna tomma enheter har nu granskats rad för rad mot källa, sammanhang, terminologi, singular/plural, svenska formuleringar, platshållare och markup. För varje enhet finns ett granskat förslag i Weblate och API-readback. 42 förslag har förbättrats och skickats in via Weblates förslags-API; 105 redan befintliga förslag har granskats och behållits. Singular- och pluralformer har kontrollerats var för sig.
 
-Förslagen är fortfarande oöversatta i huvudmålet tills de godkänns i Weblates röstningsflöde. Den aktuella komponentinställningen kräver två röster. De nytillagda förslagen har en röst från förslagsställaren; ingen röst har lagts av samma konto en andra gång.
+Förslagen är fortfarande tomma i huvudmålet tills de godkänns i Weblates röstningsflöde. Den aktuella komponentinställningen kräver två röster. Förslagen har en röst från förslagsställaren. Jag har inte lagt en andra röst från samma konto.
 
-## QA
+## Kvalitetskontroller
 
-- `msgfmt --check`: de sex förenklade PO-batcherna kompilerar (20 poster per batch; pluralposter visas en gång i PO-kontrollen).
-- `l10n-lint`: 0 fel och 0 varningar i batch 3–6; batch 1–2 redovisas i respektive rapportfil.
-- `svlang skrivregler`: inga skrivregelfel i någon batch.
-- `svlang svengelska`: inga anglicismer i någon batch.
-- `hunspell-sv` expanded-ordlista användes. Okända former i QA-filerna är kontrollerade platshållare, produkt-/tekniknamn eller tekniska sammansättningar; de är loggade i respektive fil.
-- Källor, markup och variabler jämfördes före API-inlämning.
+- `msgfmt --check`: samtliga åtta PO-diagnostikbatcher kompilerar.
+- `l10n-lint`: kontrollerat per batch; eventuella informationsnotiser om platshållare, längd och markup finns i respektive rapport.
+- `svlang skrivregler` och `svlang svengelska`: körda per batch.
+- `hunspell-sv` expanded-ordlista användes på översättningstexterna. Okända former verifierades som platshållare, produkt-/tekniknamn eller sammansättningar; listorna finns per batch.
+- API-readback verifierar samtliga 147 tomma målrader och att varje granskat förslag finns i Weblate.
 
 ## Underlag
 
-- `actual-sv-units-live.json`, `actual-sv-live.po`, `actual-sv-stats.json`: färsk komponentexport.
-- `actual-sv-new-untranslated-147.json` och `actual-sv-delta-suggestions.json`: radvis lista över nytillkomna tomma rader samt befintliga förslag.
-- `actual-sv-reviewed-batch-001.*`, `actual-sv-reviewed-batch-002.*` , `actual-sv-reviewed-batch-003.*` , `actual-sv-reviewed-batch-004.*` , `actual-sv-reviewed-batch-005.*` och `actual-sv-reviewed-batch-006.*`: beslut, PO och verktygsrapporter för de första 40 raderna.
-- `actual-sv-reviewed-40-live-readback.json` och `actual-sv-reviewed-batch-003-live-readback.json`: färsk API-readback `actual-sv-reviewed-batch-004-live-readback.json` och `actual-sv-reviewed-batch-005-live-readback.json` och `actual-sv-reviewed-batch-006-live-readback.json`: färsk API-readback för samtliga 120.
+- `actual-sv-units-live.json`, `actual-sv-live.po`, `actual-sv-stats.json`: komponentexport och statistik.
+- `actual-sv-new-untranslated-147.json` och `actual-sv-delta-suggestions.json`: nya tomma strängar och tidigare förslag.
+- `actual-sv-reviewed-batch-001.*` till `actual-sv-reviewed-batch-008.*`: granskning, QA, förslagsåtgärder och readback.
+- `actual-sv-reviewed-40-live-readback.json`: tidigare readback för de första 40; batch-readbacks finns separat för batch 3–8.
 - `actual-component-config.json`: verifierad röstningsinställning.
 
-Återstående av den tomma nysträngsdelen: **27/147**. Fortsätt med raderna 121–140 i Weblate-komponentordning. Därutöver ska befintliga översatta rader granskas mot terminologin; en systematisk kontroll har identifierat poster där `transaction` felaktigt blivit `överföring` i stället för `transaktion`. Dessa rättelser ska också skickas som förslag och godkännas genom röstning.
+## Fortsatt granskning
+
+En separat kontroll av redan översatta rader identifierade 85 fall där `transaction` verkar ha översatts som `överföring` i stället för `transaktion`. Dessa rader återstår att kontextgranska och vid behov föreslå rättelser för, liksom övriga befintliga översatta och fuzzy enheter.
