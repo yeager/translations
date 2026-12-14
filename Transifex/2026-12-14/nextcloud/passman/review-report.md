@@ -67,3 +67,12 @@ Efter batch 4 korrigerades `No expiration date set`: `Inget utgångsdatum satt` 
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar; informationsnotisen om `OTP` gäller den korta fältetiketten. svlang gav 0 anglicismer och skrivregelsfel; Hunspell-träffarna är platshållarnamn. Inga platshållaravvikelser.
 - Färsk API-avstämning verifierar samtliga 280 granskade källor och slutmål; Nextcloud-TMX matchar också alla 280 former (inklusive den dokumenterade retroaktiva fixen).
 - Totalt: 280/382 rader, 52 batchkorrigeringar samt 1 retroaktiv målfix. Kvar: 102 rader; fortsätt från rad 281.
+
+
+## Batch 8
+
+- Ytterligare 40/382 rader radgranskade (rad 281–320); 15 måltexter korrigerade och samtliga 40 API-readback-verifierade. Två texter finjusterades efter QA; samtliga slutmål lästes tillbaka igen.
+- Rättelserna omfattar valvlistans etiketter, naturligare lösenordsinstruktioner, enhetsskrivning och svenska citattecken, konsekventa formuleringar för valvborttagning, borttagning av en dubblerad orddel samt filteretiketten `Starka`.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 linterfel/varningar, 0 svlang-anglicismer/skrivregelproblem och 0 platshållaravvikelser. Hunspell-träffarna är platshållarnamn.
+- Färsk API-avstämning verifierar samtliga 320 granskade källor och slutmål; Nextcloud-TMX matchar också alla 320 former (inklusive den dokumenterade retroaktiva fixen).
+- Totalt: 320/382 rader, 67 batchkorrigeringar samt 1 retroaktiv målfix. Kvar: 62 rader; fortsätt från rad 321.
