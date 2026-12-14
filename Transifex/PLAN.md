@@ -416,3 +416,5 @@ Terminologinotis för Actual Budget: använd **röstning** för produktens votin
 `nextcloud_announcements` granskad 2026-12-14: 6/6 rader, 1 rättning inskickad och readback-verifierad; inga tomma mål. Nästa resurs i Transifex API-ordningen ska verifieras från den färska resursinventeringen.
 
 `notes` (Nextcloud) slutförd 2026-12-14: 162/162 rader och 166 plural-/textformer radgranskade; 13 rättelser sparade och API-readback-verifierade. 0 tomma mål; reviewerflaggor orörda. `msgfmt`, svlang skrivregler/svengelska, l10n-lint och hunspell-sv kontrollerade. 166 former tillagda i Nextcloud-TMX med kanoniska TU-ID:n och språk-ID `sv-SE`; även fem nyligen granskade Nextcloud-resurser normaliserades i TMX efter en identifierad formatavvikelse. Slutrapport: `Transifex/2026-12-14/nextcloud/notes/notes-final-reconciliation.json`.
+
+`notes-ios-categories` (Nextcloud) slutförd 2026-12-14: 2/2 rader radgranskade, 1 rättelse (`Title` → `Titel`) inskickad och readback-verifierad; inga tomma mål. Nästa resurs enligt färsk API-ordning: `notes-ios-localizable`.
