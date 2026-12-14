@@ -85,3 +85,26 @@
 - `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 platshållaravvikelser.
 - Färsk API-avstämning verifierar samtliga 360 nya granskade ID:n och mål; TMX matchar alla former. De två historiska posterna matchar också.
 - Totalt: 362/491 täckta, varav 41 mål korrigerade och 2 tidigare granskade poster återanvända. 129 återstår.
+
+
+## Batch 10
+
+- Ytterligare 40/489 nya rader radgranskade (appearance order 361–400); 5 måltexter korrigerades och samtliga 40 API-readback-verifierades.
+- ”Doorhanger” översattes konsekvent som ”frågeruta”. Förklaringen av valvnyckelreparationen och loggnivån Fel gjordes tydligare.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 platshållaravvikelser.
+- Färsk API-avstämning verifierar samtliga 400 nya granskade ID:n och mål; TMX matchar alla former. De två historiskt granskade posterna matchar också.
+- Totalt: 402/491 täckta, varav 46 mål korrigerade och 2 tidigare granskade poster återanvända. 89 återstår.
+
+
+## Batch 11
+
+- Ytterligare 40/489 nya rader radgranskade (appearance order 401–440); 5 måltexter korrigerades och samtliga 40 API-readback-verifierades.
+- Statusöversikten fick idiomatisk svenska, ”Delad med dig” översatte den sista engelska måltexten i batchen, och ej utvärderade uppgifter märks nu ”Ej kontrollerad”.
+- `msgfmt --check --check-format`, `l10n-lint`, svlang `check`, `svengelska`, `skrivregler`, Hunspell-sv och platshållarkontroll körda. 0 platshållaravvikelser.
+- Färsk API-avstämning verifierar samtliga 440 nya granskade ID:n och mål; TMX matchar alla former. De två historiskt granskade posterna matchar också.
+- Totalt: 442/491 täckta, varav 51 mål korrigerade och 2 tidigare granskade poster återanvända. 49 återstår.
+
+
+## Slutavstämning
+
+Alla 491 strängar i den aktuella resursen är täckta: 489 nygranskade och 2 tidigare granskade återanvända via stabila ID:n. Totalt 58 ändringar verifierades i Transifex API. Färsk avstämning: 0 tomma mål, 0 API-avvikelser och 0 TMX-saknade eller avvikande former. `passman-webextension-final-reconciliation.json` innehåller full kontrollsummering. Reviewerflaggor ändrades inte.
