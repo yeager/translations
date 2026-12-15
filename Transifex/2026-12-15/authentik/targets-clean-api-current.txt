@@ -1004,39 +1004,39 @@ Fält som innehåller en unik identifierare.
 Uppdatera authentiks interna lösenord när inloggning med LDAP lyckas
 Synkronisera lösenordet tillbaka till LDAP när en användare ändrar det. Detta kan endast aktiveras för en LDAP-källa.
 Synkronisera gruppers överordning och hierarki från LDAP-kataloger.
-Slå upp gruppmedlemskap utifrån ett användarattribut i stället för ett gruppattribut. Detta möjliggör upplösning av nästlade grupper i system som FreeIPA och Active Directory
-Ta bort authentik-användare och -grupper som tidigare tillhandahållits av den här källan men nu saknas där.
+Slå upp gruppmedlemskap utifrån ett användarattribut i stället för ett gruppattribut. Detta gör det möjligt att slå upp nästlade grupper i system som FreeIPA och Active Directory.
+Ta bort authentik-användare och -grupper som tidigare tillhandahölls av den här källan men som nu saknas där.
 Ej tillämpligt
 LDAP-källa
 LDAP-källor
-LDAP-källegenskapsmappning
-LDAP-källegenskapsmappningar
+Egenskapsmappning för LDAP-källa
+Egenskapsmappningar för LDAP-källa
 Unikt ID som används för att kontrollera om objektet fortfarande finns i katalogen.
 Användaranslutning för LDAP-källa
 Användaranslutningar för LDAP-källa
 Gruppanslutning för LDAP-källa
-Gruppanslutningar för LDAP-källor
+Gruppanslutningar för LDAP-källa
 Lösenordet uppfyller inte Active Directorys komplexitetskrav.
 Kontrollera anslutningen till LDAP-källan.
-Synkronisera LDAP-källa.
-Synkronisera sida för LDAP-källa.
+Synkronisera LDAP-källan.
+Synkronisera en sida i LDAP-källan.
 Ingen token togs emot.
 HTTP Basic-autentisering
-Inkludera klient-id och hemlighet som begärandeparametrar
+Inkludera klient-ID och klienthemlighet som parametrar i begäran
 Ingen PKCE
 Oformaterad
 S256
 URL för tokenbegäran
 URL som används för att begära den ursprungliga token. Den här webbadressen krävs bara för OAuth 1.
 Auktoriserings-URL
-URL som användaren omdirigeras till för att avsluta flödet.
+URL som användaren omdirigeras till för att lämna sitt samtycke till flödet.
 URL för åtkomsttoken
-URL som används av authentik för att hämta tokens.
+URL som authentik använder för att hämta token.
 Profil-URL
-URL som används av authentik för att få användarinformation.
-Ytterligare omfattningar
+URL som authentik använder för att hämta användarinformation.
+Ytterligare behörighetsomfång
 PKCE
-Hur autentisering utförs under ett authorization_code-tokenbegärandeflöde
+Så utförs autentiseringen i ett flöde för begäran om authorization_code-token
 OAuth-källa
 OAuth-källor
 GitHub OAuth-källa
@@ -1077,10 +1077,10 @@ Användaranslutning för OAuth-källa
 Användaranslutningar för OAuth-källa
 Gruppanslutning för OAuth-källa
 Gruppanslutningar för OAuth-källa
-Uppdatera OAuth-källornas konfiguration från well_known och JWKS-information från den angivna URL:en.
+Uppdatera OAuth-källornas konfiguration från well-known-konfigurationen och JWKS-informationen från den angivna URL:en.
 Autentiseringen misslyckades: {reason}
 Klientidentifierare som används för kommunikation med Plex.
-Vilka servrar en användare måste vara medlem i för att få åtkomst. En tom lista tillåter alla servrar.
+Vilka servrar en användare måste tillhöra för att få åtkomst. En tom lista tillåter åtkomst till alla servrar.
 Tillåt vänner att autentisera även om ni inte delar en server.
 Plex-token som används för att kontrollera vänner
 Plex-källa
@@ -1092,7 +1092,7 @@ Användaranslutningar för Plex-källor
 Gruppanslutning för Plex-källa
 Gruppanslutningar för Plex-källor
 Kontrollera giltigheten för en Plex-källa.
-När ett verifieringscertifikat har valts måste minst ett av ”Verifiera assertionssignatur” eller ”Verifiera svarssignatur” väljas.
+Om ett verifieringscertifikat har valts måste minst ett av alternativen ”Verifiera intygets signatur” och ”Verifiera svarets signatur” vara valt.
 Omdirigeringsbindning
 POST-bindning
 POST-bindning med automatisk bekräftelse
@@ -1102,27 +1102,27 @@ SSO-URL
 URL som den första inloggningsbegäran skickas till.
 SLO-URL
 Valfri URL om din IdP stöder enkel utloggning.
-Tillåter autentiseringsflöden som initieras av IdP:n. Detta kan vara en säkerhetsrisk eftersom begärande-ID:t inte valideras.
+Tillåter autentiseringsflöden som initieras av IdP:n. Detta kan utgöra en säkerhetsrisk eftersom begärans-ID inte valideras.
 När funktionen är aktiverad autentiserar IdP:n användaren på nytt även om en session finns.
-Format för den NameID-policy som skickas till IdP:n. Välj ”Ospecificerad” för att låta IdP:n bestämma formatet på det NameID som den returnerar.
+Format för NameID-policyn som skickas till IdP:n. Välj ”Ospecificerat” för att låta IdP:n välja format för det NameID som returneras.
 Ta bort tillfälliga användare efter
-Tidsförskjutning för när tillfälliga användare ska tas bort. Detta gäller endast om din IdP använder NameID-formatet ”transient” och användaren inte loggar ut manuellt. (Format: hours=1;minutes=2;seconds=3).
+Tidsintervall efter vilket tillfälliga användare ska tas bort. Detta gäller bara om IdP:n använder NameID-formatet ”transient” och användaren inte loggar ut manuellt (format: hours=1;minutes=2;seconds=3).
 Nyckelpar som används för att signera utgående svar till identitetsleverantören.
 SAML-källa
 SAML-källor
-SAML-källegenskapsmappning
-SAML-källegenskapsmappningar
+Egenskapsmappning för SAML-källa
+Egenskapsmappningar för SAML-källa
 Användaranslutning för SAML-källa
 Användaranslutningar för SAML-källa
 Gruppanslutning för SAML-källa
 Gruppanslutningar för SAML-källa
-Det gick inte att skapa SAML-förfrågan.
+Det gick inte att skapa SAML-begäran.
 Fortsätt till {source_name}
 Det gick inte att bearbeta SAML-svaret.
 SCIM-källa
 SCIM-källor
 Egenskapsmappning för SCIM-källa
-Egenskapsmappningar för SCIM-källor
+Egenskapsmappningar för SCIM-källa
 Det här Telegram-kontot är redan kopplat till en annan användare.
 Användarnamn för Telegram-bot
 Telegram-bottoken
