@@ -1257,23 +1257,23 @@ Kontobekräftelse
 Engångslösenord via e-post
 Händelseavisering
 Inbjudan
-Tidsfönstret som används för att räkna nyliga försök att återställa kontot. Om antalet försök överstiger recovery_max_attempts under perioden hastighetsbegränsas fler försök. (Format: hours=1;minutes=2;seconds=3).
+Tidsperiod som används för att räkna nyliga kontåterställningsförsök. Om antalet försök under perioden överstiger recovery_max_attempts begränsas ytterligare försök (format: hours=1;minutes=2;seconds=3).
 Aktivera användare när fasen är slutförd.
 E-postfas
 E-postfaser
 E-postadressen har verifierats.
 Ingen väntande användare.
-E-postmeddelande har skickats.
+E-postmeddelandet har skickats.
 För många försök att verifiera kontot. Försök igen om {minutes} minuter.
-E-postmeddelandet skickades.
+E-postmeddelandet har skickats.
 Skicka e-post.
 Välkommen!
-Vi är glada att du vill komma i gång. Först behöver du bekräfta ditt konto. Klicka bara på knappen nedan.
+Välkommen! Bekräfta först kontot genom att klicka på knappen nedan.
 Bekräfta konto
 
     Om det inte fungerar kopierar och klistrar du in följande länk i webbläsaren: %(url)s
     
-Vi är glada att du vill komma i gång. Först behöver du bekräfta ditt konto. Öppna bara länken nedan.
+Välkommen! Bekräfta först kontot genom att öppna länken nedan.
 
     Detta e-postmeddelande skickades från meddelandetransporten %(name)s.
     
@@ -1298,8 +1298,8 @@ Acceptera inbjudan
     
 Du har blivit inbjuden!
 Du har bjudits in till %(host)s. Använd länken nedan för att komma i gång.
-Denna inbjudan upphör att gälla %(expires)s.
-Om du inte kan klicka på länken ovan kopierar och klistrar du in följande URL i webbläsaren:
+Inbjudan upphör att gälla %(expires)s.
+Om du inte kan klicka på länken ovan kopierar du följande URL och klistrar in den i webbläsaren:
 
           Du har nyligen begärt att ändra lösenordet för ditt authentik-konto. Använd knappen nedan för att ange ett nytt lösenord.
           
@@ -1325,35 +1325,35 @@ När alternativet är aktiverat matchas användarfält oavsett skiftläge.
 När ett giltigt användarnamn eller en giltig e-postadress har angetts och alternativet är aktiverat visas användarens namn och avatar. Annars visas texten som användaren angav.
 När alternativet är aktiverat lyckas steget och fortsätter även om felaktiga användaruppgifter anges.
 Visa användaren växlingsknappen ”Kom ihåg mig på den här enheten”, så att återkommande användare kan gå direkt till att ange lösenordet.
-Valfritt registreringsflöde, som är länkat på bottnen av sidan.
-Valfritt återställningsflöde, som är länkat längst ner på sidan.
+Valfritt registreringsflöde som länkas längst ned på sidan.
+Valfritt återställningsflöde som länkas längst ned på sidan.
 Valfritt lösenordslöst flöde som länkas längst ned på sidan.
 Ange vilka källor som ska visas.
 Identifieringsfas
 Identifieringsfaser
-Källa för identifieringssteg
-Källor för identifieringssteg
+Källa för identifieringsfas
+Källor för identifieringsfas
 Inga identifieringsuppgifter angavs.
 Autentiseringen misslyckades.
 Logga in
-Om denna flagga är angiven går steget vidare till nästa steg när ingen inbjudan anges. Som standard avbryter steget flödet när ingen inbjudan anges.
+Om flaggan aktiveras går fasen vidare till nästa fas när ingen inbjudan har angetts. Som standard avbryter fasen flödet om ingen inbjudan har angetts.
 Inbjudningsfas
 Inbjudningsfaser
 När detta är angivet kan endast det konfigurerade flödet använda inbjudan.
-När aktiverad kommer inbjudan att raderas efter användning.
-Valfria fasta uppgifter som ska tvingas vid användarregistrering.
+När alternativet är aktiverat tas inbjudan bort efter användning.
+Valfria fasta uppgifter som måste anges när användaren registrerar sig.
 Inbjudningar
 Ogiltig inbjudan eller inbjudan hittades inte
 Användardatabas + standardlösenord
 Användardatabas + applösenord
 Användardatabas + LDAP-lösenord
 Användardatabas + Kerberos-lösenord
-Urval av bakändar som lösenordet ska kontrolleras mot.
-Hur många försök en användare har på sig innan flödet avbryts. Detta avbryter endast flödet, det låser inte användarens lösenord.
-Hur många misslyckade försök i rad som krävs för att användarens lösenord ska låsas, fram till dess att en administratör låser upp det. Ange 0 för att aldrig låsa.
-Varning visas när användaren har ett lösenordsförsök kvar. Lämna tomt för att inte visa någon varning.
-Meddelande som visas när användarens lösenord har låsts. Lämna tomt för att visa ett generiskt autentiseringsfel.
-När alternativet är aktiverat visas en knapp för att visa lösenordet vid lösenordsfältet.
+Välj vilka lösenordssystem lösenordet ska kontrolleras mot.
+Hur många försök användaren får innan flödet avbryts. Detta avbryter bara flödet och låser inte användarens lösenord.
+Efter hur många misslyckade försök i rad användarens lösenord låses tills en administratör låser upp det. Ange 0 om det aldrig ska låsas.
+Varning som visas när användaren bara har ett lösenordsförsök kvar. Lämna tomt om ingen varning ska visas.
+Meddelande som visas när användarens lösenord har låsts. Lämna tomt om ett allmänt autentiseringsfel ska visas.
+När alternativet är aktiverat visas en knapp för att visa lösenordet bredvid lösenordsfältet.
 Lösenordsfas
 Lösenordsfaser
 Lösenordsenhet
@@ -1363,71 +1363,71 @@ Text: enkel textinmatning
 Textområde: textinmatning på flera rader.
 Text (skrivskyddad): enkel textinmatning som inte kan redigeras.
 Textområde (skrivskyddat): textinmatning på flera rader som inte kan redigeras.
-Användarnamn: Samma som Textinmatning, men söker efter och förhindrar dubletter av användarnamn.
+Användarnamn: som textinmatning, men kontrollerar och förhindrar dubbletter av användarnamn.
 E-post: textfält med e-posttyp.
-Lösenord: maskerad inmatning; flera inmatningar av denna typ i samma prompt måste vara identiska.
-Lösenord med visningsknapp: Maskerad inmatning med visningsknapp, om flera sådana fält förekommer i samma formulär måste de vara identiska.
+Lösenord: maskerad inmatning. Flera inmatningsfält av den här typen i samma formulär måste innehålla samma värde.
+Lösenord med visningsknapp: maskerad inmatning med en knapp för att visa lösenordet. Flera sådana fält i samma formulär måste innehålla samma värde.
 Fast valfält som visas som en grupp alternativknappar.
 Fast valfält som visas som en listruta.
 Fil: filuppladdning för godtyckliga filer. Filinnehållet blir tillgängligt som data-URI i flödets kontext.
-Separator: Statisk Separatorlinje
+Avdelare: statisk avdelarlinje
 Dold: dolt fält som kan användas för att infoga data i formuläret.
-Statisk: statiskt värde som visas som det är.
-Varning (information): statisk varningsruta med informationsformat
-Varning: statisk varningsruta med varningsformat
-Varning (fara): statisk varningsruta med faroformat
+Statiskt värde: visas som det är.
+Informationsruta: statisk ruta med informationsformat
+Varningsruta: statisk ruta med varningsformat
+Felruta: statisk ruta med felmeddelandeformat
 authentik: urval av språkversioner som authentik stöder
 Formulärfältets namn, används även för att lagra värdet
 Ange vid behov en kort ledtext som beskriver det förväntade inmatningsvärdet. När ett fast valfält skapas kan tolkning som uttryck aktiveras och en lista returneras för flera val.
-Fyll vid behov i inmatningen med ett initialt värde. När ett fast valfält skapas kan tolkning som uttryck aktiveras och en lista returneras för flera standardval.
-Prompt
-Promptar
-Promptsteg
-Promptsteg
-Fält för promptsteg
-Fält för promptsteg
-Valideringspolicy för promptsteg
-Valideringspolicyer för promptsteg
+Fyll vid behov i ett startvärde. Om du skapar ett fält med fasta val kan du aktivera tolkning som uttryck och returnera en lista för att ange flera standardval.
+Fråga
+Frågor
+Frågefas
+Frågefaser
+Fält för frågefas
+Fält för frågefas
+Valideringspolicy för frågefas
+Valideringspolicyer för frågefas
 Lösenorden matchar inte.
 Mål-URL måste anges när läget är statiskt.
 Målflöde måste anges när läget är flöde.
-Omdirigeringssteg
-Omdirigeringssteg
+Omdirigeringsfas
+Omdirigeringsfaser
 Fas för att ta bort användare
 Faser för att ta bort användare
 Det finns ingen väntande användare.
-Bind sessioner som skapas av denna fas till det konfigurerade nätverket
-Bind sessioner som skapas av denna fas till den konfigurerade GeoIP-platsen
+Knyt sessioner som skapas i den här fasen till det konfigurerade nätverket.
+Knyt sessioner som skapas i den här fasen till den konfigurerade GeoIP-platsen.
 Avsluta alla andra sessioner för användaren som loggar in.
-Tid som sessionen förlängs med när användaren väljer Kom ihåg mig. Standardvärdet 0 innebär att alternativet Kom ihåg mig inte visas (format: hours=-1;minutes=-2;seconds=-3).
-När ett värde som inte är noll anges sparar authentik en kaka med längre giltighetstid för att komma ihåg enheten som användaren loggar in från (format: hours=-1;minutes=-2;seconds=-3).
+Tidsperiod som sessionen förlängs med när användaren väljer ”Kom ihåg mig”. Standardvärdet 0 innebär att alternativet inte visas (format: hours=-1;minutes=-2;seconds=-3).
+Om ett värde skilt från 0 anges sparar authentik en kaka med längre giltighetstid för att komma ihåg enheten som användaren loggar in från (format: hours=-1;minutes=-2;seconds=-3).
 Användarinloggningsfas
 Användarinloggningsfaser
 Det finns ingen väntande användare att logga in.
 Den valda sessionen är inte längre tillgänglig. Försök igen.
-Endast interna användare kan läggas till för användarbyte.
+Endast interna användare kan läggas till vid användarbyte.
 Användarutloggningsfas
 Användarutloggningsfaser
-När detta är angivet är nyss skapade användare inaktiva och kan inte logga in.
-Lägg valfritt till nyss skapade användare i den här gruppen.
-Fas för att skriva användare
-Faser för att skriva användare
-Det finns inga väntande uppgifter.
+Om alternativet aktiveras är nya användare inaktiva och kan inte logga in.
+Lägg vid behov till nya användare i den här gruppen.
+Fas för att skriva användardata
+Faser för att skriva användardata
+Det finns inga väntande data.
 Ingen användare hittades och det går inte att skapa en ny användare.
 Det gick inte att uppdatera användaren. Försök igen senare.
-Uppgifter som måste slutföras för att denna uppgift ska köras.
-Försök köra misslyckad uppgift igen
+Uppgifter som måste slutföras innan den här uppgiften kan köras.
+Försök köra den misslyckade uppgiften igen
 Uppgiftsberoende
 Uppgiftsberoenden
 Uppgiftslogg
 Uppgiftsloggar
 Arbetarstatus
 Arbetarstatusar
-Unik schemaidentifierare
-Användarschemaidentifierare
-Utlös ett schema manuellt
+Unik schemaläggningsidentifierare
+Användarens schemaläggningsidentifierare
+Starta ett schema manuellt
 Ta bort gamla arbetarstatusar.
-objekt-id
+Objekt-ID
 Gruppkanal
 Gruppkanaler
 Meddelande
@@ -1437,19 +1437,19 @@ Dramatiq-aktörsnamn
 Meddelandetext
 Uppgiftsstatus
 Tidpunkt då uppgiften senast ändrades
-Antal nya försök
+Antal återförsök
 Planerad körningstid
 Uppgiftsresultat
-Tid då resultatet upphör att gälla
+Tidpunkt då resultatet upphör att gälla
 Uppgift
 Uppgifter
-%(value)s är inte en giltig crontab
+%(value)s är inte ett giltigt crontab-uttryck
 Dramatiq-aktör att anropa
-Argument att skicka till aktören
-Nyckelordsargument att skicka till aktören
+Argument som ska skickas till aktören
+Nyckelordsargument som ska skickas till aktören
 Alternativ att skicka till aktören
 När uppgifter ska schemaläggas
-Pausa detta schema
+Pausa schemat
 Schema
 Scheman
 Engelska
