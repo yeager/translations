@@ -760,78 +760,78 @@ Längsta tillåtna giltighetstid för åtkomsttoken för registrerade klienter (
 Uppdateringstokenens giltighetstid
 Längsta tillåtna giltighetstid för uppdateringstoken för registrerade klienter (format: hours=1;minutes=2;seconds=3).
 Tillåtna auktoriseringstyper
-Om fältet lämnas tomt är alla beviljandetyper tillåtna.
+Om fältet lämnas tomt tillåts alla auktoriseringstyper.
 Dynamisk OAuth2-klientregistrering
 Dynamiska OAuth2-klientregistreringar
 Egenskapsmappning för dynamisk klientregistrering
 Egenskapsmappningar för dynamisk klientregistrering
 Skicka en backchannel-utloggningsbegäran till den registrerade klienten
-Hantera backchannel-utloggningsmeddelanden som skickas via signal
+Hantera aviseringar om utloggning via backchannel som skickas med signal.
 Omdirigerar …
 Din webbläsare saknar stöd för JavaScript. Klicka nedan för att fortsätta.
 Fortsätt
 Ogiltig kod
 GitHub-kompatibilitet: Åtkomst till din användarinformation
-GitHub-kompatibilitet: Åtkomst till dina e-postadresser
+GitHub-kompatibilitet: få åtkomst till dina e-postadresser
 GitHub-kompatibilitet: Åtkomst till dina grupper
 Användar- och lösenordsattribut måste anges när grundautentisering är aktiverad.
-Intern värd får inte vara tom när forward auth är inaktiverat.
+Den interna värden får inte vara tom när vidarebefordrad autentisering är inaktiverad.
 Proxysession
 Proxysessioner
 Validera SSL-certifikat för uppströmsservrar
-Intern värd SSL-validering
+SSL-validering av intern värd
 Aktivera stöd för forwardAuth i Traefik och nginx auth_request. Kan inte användas tillsammans med internal_host.
 Reguljära uttryck som inte kräver autentisering. Varje ny rad tolkas som ett nytt reguljärt uttryck.
 När alternativet är aktiverat fångar leverantören upp auktoriseringshuvudet och autentiserar begäranden utifrån dess värde.
 Ange HTTP Basic-autentisering
-Ställ in en anpassad HTTP-Basic Authentication-header baserat på värden från authentik.
-HTTP-Basic Användarnamnsnyckel
-Användar- eller gruppattribut som används för användardelen i HTTP-Basic-huvudet. Om det inte anges används användarens e-postadress.
-HTTP-Basic Lösenordsnyckel
-Användare/Grupp Attribut som används för lösenordsdelen av HTTP-Basic Headern.
+Ange ett anpassat HTTP Basic-autentiseringshuvud baserat på värden från authentik.
+Nyckel för användarnamn i HTTP Basic
+Användar- eller gruppattribut som används som användarnamn i HTTP Basic-huvudet. Om det inte anges används användarens e-postadress.
+Nyckel för lösenord i HTTP Basic
+Användar- eller gruppattribut som används som lösenord i HTTP Basic-huvudet.
 Proxyleverantör
 Proxyleverantörer
-Endast enheter i denna åtkomstgrupp kan nås via denna leverantör. Om fältet lämnas tomt kan alla enheter som användaren har åtkomst till nås.
+Endast enheter i den här åtkomstgruppen kan nås via leverantören. Om fältet lämnas tomt kan användaren nå alla enheter som hen har åtkomst till.
 Maximalt antal samtidiga anslutningar till en enskild enhet. Kan ställas in på -1 för att inaktivera begränsningen.
 Avgör hur länge en session varar. Standardvärdet 0 innebär att sessionen varar tills webbläsaren stängs (format: hours=-1;minutes=-2;seconds=-3).
 När värdet är true tas anslutningstoken bort vid frånkoppling.
 RAC-leverantör
 RAC-leverantörer
 Egenskapsmappning för RAC-leverantör
-Egenskapsmappningar för RAC-leverantörer
-Värdnamn/IP-adress att ansluta till. Ange port om du vill.
-Åsidosättande av RAC-anslutning
-Åsidosättande av RAC-anslutningar
+Egenskapsmappningar för RAC-leverantör
+Värdnamn eller IP-adress att ansluta till. Port kan anges.
+Åsidosättning av RAC-anslutning
+Åsidosättningar av RAC-anslutning
 RAC-anslutningstoken
 RAC-anslutningstoken
 Maximalt antal anslutningar har uppnåtts.
 (Du är redan ansluten i en annan flik eller ett annat fönster)
-Delad hemlighet mellan klienter och server för att hasha paket.
-Lista över CIDR:er (kommaseparerade) som klienter kan ansluta från. En mer specifik CIDR matchar före en mindre specifik. Klienter från en ej angiven CIDR avvisas.
+Delad hemlighet mellan klienterna och servern som används för att skapa kontrollsummor för paketen.
+Kommaseparerad lista över CIDR-nät som klienter får ansluta från. Ett mer specifikt CIDR-nät prioriteras framför ett mindre specifikt. Anslutningar från nät som inte anges avvisas.
 RADIUS-leverantör
 RADIUS-leverantörer
 Egenskapsmappning för RADIUS-leverantör
-Egenskapsmappningar för RADIUS-leverantörer
-När ett signeringsnyckelpar har valts måste minst ett av ”Signera intyg” och ”Signera svar” vara valt.
+Egenskapsmappningar för RADIUS-leverantör
+Om ett signeringsnyckelpar har valts måste minst ett av alternativen ”Signera intyg” och ”Signera svar” vara valt.
 Ogiltig XML-syntax
 Det gick inte att importera metadata: {messages}
 ACS-URL
 Tjänsteleverantörsbindning
-Detta avgör hur authentik skickar svaret tillbaka till tjänsteleverantören.
+Detta avgör hur authentik skickar svaret till tjänsteleverantören.
 Värdet för intygets fält för målgruppsbegränsning. När fältet lämnas tomt läggs ingen målgruppsbegränsning till.
-Kallas även EntityID. Om ett värde anges åsidosätts standardutfärdaren som skapas av authentik.
+Kallas även EntityID. Om ett värde anges åsidosätts standardutfärdaren som genereras av authentik.
 SLS-URL
-Single Logout Service-URL dit utloggningssvaret ska skickas.
+URL till Single Logout Service dit utloggningssvaret ska skickas.
 SLS-bindning
-Detta avgör hur authentik skickar utloggningssvaret tillbaka till tjänsteleverantören.
-Metod för utloggning. Frontchannel iframe läser in alla utloggnings-URL:er samtidigt i dolda iframes. Frontchannel native använder den aktiva webbläsarfliken för att skicka POST-begäranden och omdirigera till leverantörer. Backchannel skickar utloggningsbegäranden direkt från servern utan användarinteraktion (kräver POST SLS-bindning).
+Detta avgör hur authentik skickar utloggningssvaret till tjänsteleverantören.
+Utloggningsmetod. Frontchannel-iframe läser in alla utloggnings-URL:er samtidigt i dolda iframes. Inbyggd frontchannel-utloggning använder den aktiva webbläsarfliken för att skicka POST-begäranden och omdirigera till leverantörer. Backchannel skickar utloggningsbegäranden direkt från servern utan användarinteraktion (kräver POST-bindning för SLS).
 NameID-egenskapsmappning
-Ställ in hur NameID-värdet ska skapas. När fältet lämnas tomt beaktas den inkommande begärans NameIDPolicy.
+Ange hur NameID-värdet ska skapas. Om fältet lämnas tomt används NameIDPolicy från den inkommande begäran.
 AuthnContextClassRef-egenskapsmappning
-Ställ in hur AuthnContextClassRef-värdet ska skapas. När fältet lämnas tomt ställs AuthnContextClassRef in utifrån vilka autentiseringsmetoder användaren använde.
-Intyget är giltigt tidigast vid aktuell tid plus detta värde (format: hours=-1;minutes=-2;seconds=-3).
-Påstående inte giltigt på eller efter aktuell tid + detta värde (Format: hours=1;minutes=2;seconds=3).
-Sessionen är inte giltig från och med aktuell tid plus detta värde (format: hours=1;minutes=2;seconds=3).
+Ange hur AuthnContextClassRef-värdet ska skapas. Om fältet lämnas tomt sätts AuthnContextClassRef utifrån vilka autentiseringsmetoder användaren använde.
+Intyget är giltigt från och med den aktuella tiden plus detta värde (format: hours=-1;minutes=-2;seconds=-3).
+Intyget upphör att gälla vid den aktuella tiden plus detta värde (format: hours=1;minutes=2;seconds=3).
+Sessionen upphör att gälla vid den aktuella tiden plus detta värde (format: hours=1;minutes=2;seconds=3).
 SHA1
 SHA256
 SHA384
@@ -855,29 +855,29 @@ AES128-CBC
 AES256-CBC
 AES128-GCM
 AES256-GCM
-Blockchiffer som används för att kryptera påståendet.
+Blockchiffer som används för att kryptera intyget.
 Standardvärde för relay_state vid IDP-initierade inloggningar
-När funktionen är aktiverad ignoreras attributet ForceAuthn – som angetts av tjänsteleverantören i en AuthnRequest – och en befintlig session används. När den är inaktiverad innebär ForceAuthn att användaren måste autentisera sig på nytt.
+När alternativet är aktiverat ignoreras attributet ForceAuthn i tjänsteleverantörens AuthnRequest och en befintlig session används. När det är inaktiverat kräver ForceAuthn att användaren autentiserar sig på nytt.
 OAuth2-leverantörer som kan växla sina JWT:er mot ett SAML-svar från denna leverantör via tokenutbyte.
 SAML-leverantör
 SAML-leverantörer
-SAML-leverantör, JWT-federationsleverantör
-SAML-leverantör – JWT-federationsleverantörer
+JWT-federationsleverantör för SAML-leverantör
+JWT-federationsleverantörer för SAML-leverantörer
 Egenskapsmappning för SAML-leverantör
 Egenskapsmappningar för SAML-leverantörer
 SAML-leverantör från metadata
 SAML-leverantörer från metadata
 Länk till användarens autentiserade session
-SAML-SessionIndex för denna session
-SAML-NameID-värde för denna session
+SAML-SessionIndex för sessionen
+SAML-NameID-värde för sessionen
 SAML-NameID-format
-SAML-utfärdare som används för denna session
+SAML-utfärdare för sessionen
 SAML-session
 SAML-sessioner
-ACS-URL:en {request_acs_url} stämmer inte överens med leverantörens ACS-URL {provider_acs_url}.
+ACS-URL:en {request_acs_url} stämmer inte med leverantörens ACS-URL {provider_acs_url}.
 SAML-förfrågans nyttolast saknas.
-Kunde inte bearbeta SAML-påståendet.
-Ogiltig sp_binding angiven
+Det gick inte att bearbeta SAML-intyget.
+Ogiltig sp_binding har angetts
 SAML-meddelandetyp som inte stöds: {message_type}
 Grundläggande
 OAuth (tyst)
@@ -897,29 +897,29 @@ OAuth-källa som används för autentisering
 Ytterligare OAuth-parametrar, såsom grant_type
 SCIM-kompatibilitetsläge
 Ändra authentiks beteende för leverantörsspecifika SCIM-implementationer.
-Cachevaraktighet för ServiceProviderConfig-svar. Ange minutes=0 för att inaktivera.
+Giltighetstid för cachning av ServiceProviderConfig-svar. Ange minutes=0 för att inaktivera cachningen.
 SCIM-leverantör
 SCIM-leverantörer
 SCIM-leverantörsgruppfilter
-SCIM-leverantörsgruppfilter
-Egenskapsmappning för grupp i SCIM-leverantör
-Egenskapsmappningar för grupper i SCIM-leverantör
+Gruppfilter för SCIM-leverantör
+Gruppegenskapsmappning för SCIM-leverantör
+Gruppegenskapsmappningar för SCIM-leverantör
 SCIM-leverantörsmappning
-SCIM-leverantörsmappningar
+Mappningar för SCIM-leverantör
 Synkronisera SCIM-leverantörsobjekt.
 Fullständig synkronisering för SCIM-leverantören.
 Synkronisera ett direkt objekt (användare, grupp) för SCIM-leverantör.
-Skicka ut synkroniseringar för ett direkt objekt (användare, grupp) till SCIM-leverantörer.
+Köa synkronisering av ett direkt objekt (användare eller grupp) för SCIM-leverantörer.
 Ta bort ett objekt (användare, grupp) för SCIM-leverantören.
-Skicka ut borttagningar för ett objekt (användare, grupp) till SCIM-leverantörer.
+Köa borttagning av ett objekt (användare eller grupp) för SCIM-leverantörer.
 Synkronisera ett relaterat objekt (medlemskap) för SCIM-leverantör.
-Skicka ut synkroniseringar för ett relaterat objekt (medlemskap) till SCIM-leverantörer.
+Köa synkronisering av ett relaterat objekt (medlemskap) för SCIM-leverantörer.
 Okänd modell.
 Detta kan inte ändras.
 Börja med custom_, följt av gemener, siffror och understreck.
 Definiera minst en av {functions}.
 Okänd slutpunkt {id}.
-Redan kopplad till en annan kontroll: {ids}.
+Har redan kopplats till en annan kontroll: {ids}.
 {id} kör inga funktioner som har definierats för den.
 Okänd behörighet {name}
 Låt behörighetskontroller styra åtkomsten till API:et. När detta är aktiverat medför varje API-anrop en extra databasfråga.

@@ -8,12 +8,12 @@ API-snapshoten innehåller 1 412 Backend-rader och 3 648 Frontend-rader, totalt 
 
 ## Radgranskning
 
-Backend-raderna 1–760 har dokumenterad rad-för-rad-granskning i coverage-filerna. Coverage är deduplicerad med översättnings-ID vid beräkning. Samtliga ändringar har skickats via Transifex API och lästs tillbaka. Granskningen av Frontend och resterande Backend fortsätter.
+Backend-raderna 1–920 har dokumenterad rad-för-rad-granskning i coverage-filerna. Coverage räknas på unika översättnings-ID:n. Ändringar har skickats via Transifex API och lästs tillbaka. Granskningen av Frontend och resterande Backend fortsätter.
 
-Se `progress-summary.json` för aktuella unika räknare och `reviewed-batch-*.json` med motsvarande `*-readback.json` för ändringshistorik. Alla ändringar hålls även i `current-rows.json` och `api-current.xliff`.
+Se `progress-summary.json` för aktuella unika räknare och `reviewed-batch-*.json` med motsvarande `*-readback.json` för ändringshistorik. `current-rows.json` och `api-current.xliff` innehåller sammanställda aktuella måltexter.
 
 ## Kvalitetskontroller
 
-Den fullständiga XLIFF-katalogen innehåller 5 102 pluralformsposter. `l10n-lint` rapporterar 0 fel och 0 varningar. `svlang` rapporterar inga anglicismer eller skrivregelfel efter genomförda korrigeringar. Hunspell hittar 766 unika ord som inte finns i ordlistan; de är inte automatiskt fel och ska bedömas i sammanhang.
+Den fullständiga XLIFF-katalogen innehåller 5 102 pluralformsposter. `l10n-lint` rapporterar 0 fel och 0 varningar. `svlang` rapporterar inga anglicismer eller skrivregelfel. Hunspell hittar 766 unika ord som inte finns i ordlistan; de är inte automatiskt fel och ska bedömas i sammanhang.
 
 Den senaste fullständiga API-hämtningen av Frontend-resursen nådde timeout. Ändringar i Frontend är därför sammanställda från individuellt verifierade readbacks där fullhämtning saknas.
