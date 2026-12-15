@@ -1,7 +1,5 @@
-# authentik — svensk Transifex-granskning (pågår)
+# authentik — svensk Transifex-granskning
 
-Projekt `o:authentik:p:authentik`, språk `sv_SE`. API-snapshot: 1 412 Backend och 3 648 Frontend.
+Backend 1 412/1 412 och Frontend 3 648/3 648 radgranskade, totalt 5 102 former. 904 befintliga rader korrigerade och återlästa, 3 tomma mål fyllda. Färsk API-avstämning visar inga nya, borttagna, avvikande eller tomma rader. Kontot är translator och kan inte sätta reviewed-flaggan. TMX finns i swedish-tm-roten.
 
-Dokumenterat radgranskade: 1412 Backend och 3648 Frontend. Ändringar skickas via API och verifieras med readback. Kontot har rollen translator; reviewer-flaggor är inte satta.
-
-Se `progress-summary.json`, `line-review-coverage-*.json` och `reviewed-*-batch-*.json` samt readbacks. Snapshoten har sammanställts från tidigare API-hämtning och verifierade ändringar; en fullständig Frontend-hämtning nådde tidigare timeout.
+Se granskningsbeslut, API-readbacks och final-live-reconciliation.json.
