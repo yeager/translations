@@ -947,21 +947,21 @@ Behörighetskontroll
 Behörighetskontroller
 Ta bort behörigheter på objektnivå vars objekt inte längre finns.
 Skapa en administratörsgrupp om standardgruppen tas bort.
-Skapa en nyckel som kan användas för att återställa åtkomst till authentik.
-Använde återställningslänk för att autentisera.
-Kerberos-realm
-Anpassad krb5.conf att använda. Systemets används som standard.
-KAdmin-servertyp
+Skapa en nyckel som kan användas för att återställa åtkomsten till authentik.
+Använde återställningslänken för att autentisera sig.
+Kerberos-sfär
+Anpassad krb5.conf-fil. Systemets fil används som standard.
+Typ av KAdmin-server
 Synkronisera användare från Kerberos till authentik
 Synkronisera lösenordet tillbaka till Kerberos när en användare ändrar det
-Principal för autentisering till kadmin för synkronisering.
-Lösenord för autentisering till kadmin för synkronisering
+Principal för autentisering mot kadmin vid synkronisering.
+Lösenord för autentisering mot kadmin vid synkronisering
 Keytab för autentisering mot kadmin vid synkronisering. Måste vara base64-kodad eller ha formen TYPE:residual.
-Autentiseringscache för autentisering mot kadmin vid synkronisering. Måste ha formen TYPE:residual.
+Autentiseringscache för kadmin-synkronisering. Måste ha formatet TYPE:residual.
 Tvinga användning av ett visst servernamn för SPNEGO. Måste ha formen HTTP@hostname.
-SPNEGO-keytab base64-kodad eller sökväg till keytab i formen FILE:path
-Autentiseringscache för SPNEGO i formen type:residual
-När alternativet är aktiverat uppdateras lösenordet som lagras i authentik vid inloggning med Kerberos-lösenordsbackend.
+SPNEGO-nyckelfliken ska vara base64-kodad eller anges med sökvägen FILE:path.
+Autentiseringscache för SPNEGO med formatet type:residual.
+När alternativet är aktiverat uppdateras lösenordet som lagras i authentik vid inloggning via Kerberos-lösenordsbackend.
 Kerberos-källa
 Kerberos-källor
 Egenskapsmappning för Kerberos-källa
@@ -971,7 +971,7 @@ Användaranslutningar för Kerberos-källor
 Gruppanslutning för Kerberos-källa
 Gruppanslutningar för Kerberos-källor
 Kontrollera anslutningen till Kerberos-källor.
-Synkronisera Kerberos-källa.
+Synkronisera Kerberos-källan.
 SPNEGO-autentisering krävs
 
                     Kontrollera att du har giltiga biljetter (kan hämtas med kinit)
@@ -980,30 +980,30 @@ SPNEGO-autentisering krävs
                 
 Endast en LDAP-källa med lösenordssynkronisering tillåts
 När ”Synkronisera {type}er” är aktiverat får ”egenskapsmappningar för {type}er” inte vara tomma.
-EXTERN SASL kräver ett klientcertifikat med en privat nyckel.
-EXTERN SASL kräver ldap:// med StartTLS eller ldaps:// utan StartTLS.
+SASL EXTERNAL kräver ett klientcertifikat med en privat nyckel.
+SASL EXTERNAL kräver ldap:// med StartTLS eller ldaps:// utan StartTLS.
 Enkel eller anonym bindning
 EXTERN SASL
 Server-URI
-Verifiera valfritt LDAP-serverns certifikat mot CA-kedjan i det här nyckelparet.
-Klientcertifikat för autentisering mot LDAP-serverns certifikat.
+Verifiera vid behov LDAP-serverns certifikat mot CA-kedjan i det här nyckelparet.
+Klientcertifikat som används för autentisering mot LDAP-servern.
 Bindnings-CN
-Autentiseringsmetod som används för LDAP-synkronisering och återskrivning.
+Autentiseringsmetod för LDAP-synkronisering och återföring av ändringar.
 Aktivera StartTLS
 Använd server-URI för SNI-verifiering
 Bas-DN
-Läggs före bas-DN för användarfrågor.
-Ytterligare användar-DN
-Läggs före bas-DN för gruppfrågor.
-Ytterligare grupp-DN
-Betrakta objekt som matchar detta filter som användare.
+Läggs till före bas-DN vid användarsökningar.
+Tillägg för användar-DN
+Läggs till före bas-DN vid gruppsökningar.
+Tillägg för grupp-DN
+Betrakta objekt som matchar det här filtret som användare.
 Attribut som matchar värdet för `group_membership_field`.
-Fält som innehåller medlemmar av en grupp.
-Betrakta objekt som matchar detta filter som grupper.
+Fält som innehåller gruppens medlemmar.
+Betrakta objekt som matchar det här filtret som grupper.
 Fält som innehåller en unik identifierare.
 Uppdatera authentiks interna lösenord när inloggning med LDAP lyckas
 Synkronisera lösenordet tillbaka till LDAP när en användare ändrar det. Detta kan endast aktiveras för en LDAP-källa.
-Synkronisera grupphärkomst/-hierarki från LDAP-kataloger.
+Synkronisera gruppers överordning och hierarki från LDAP-kataloger.
 Slå upp gruppmedlemskap utifrån ett användarattribut i stället för ett gruppattribut. Detta möjliggör upplösning av nästlade grupper i system som FreeIPA och Active Directory
 Ta bort authentik-användare och -grupper som tidigare tillhandahållits av den här källan men nu saknas där.
 Ej tillämpligt

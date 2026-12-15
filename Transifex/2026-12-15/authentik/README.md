@@ -2,18 +2,10 @@
 
 Officiellt projekt `goauthentik/authentik`; Transifex project `o:authentik:p:authentik`; locale `sv_SE`.
 
-## API-inventering
+API-snapshoten innehåller 1 412 Backend-rader och 3 648 Frontend-rader, totalt 5 060. Tre tomma mål har kompletterats. Backend-raderna 1–1 000 har radgranskats och dokumenterats. Ändringar skickas via API och verifieras med readback. Transifex-kontot har rollen `translator`, så reviewer-flaggorna är inte satta.
 
-API-snapshoten innehåller 1 412 Backend-rader och 3 648 Frontend-rader, totalt 5 060. Tre tomma mål kompletterades och verifierades genom API-readback. Inga tomma mål återstår i snapshoten. Transifex-kontot har rollen `translator`; API:ts reviewer-flaggor är därför inte satta.
+Sammanställning och verifieringsunderlag finns i `progress-summary.json`, `line-review-coverage-*.json` och `reviewed-batch-*.json` med readbacks. Granskningen av Backend-raderna 1 001–1 412 och hela Frontend-resursen återstår.
 
-## Radgranskning
+`l10n-lint` granskar 5 102 pluralformsposter; `svlang` granskar hela den sanerade måltexten. Hunspell hittar ord som inte automatiskt kan klassas som fel.
 
-Backend-raderna 1–920 har dokumenterad rad-för-rad-granskning i coverage-filerna. Coverage räknas på unika översättnings-ID:n. Ändringar har skickats via Transifex API och lästs tillbaka. Granskningen av Frontend och resterande Backend fortsätter.
-
-Se `progress-summary.json` för aktuella unika räknare och `reviewed-batch-*.json` med motsvarande `*-readback.json` för ändringshistorik. `current-rows.json` och `api-current.xliff` innehåller sammanställda aktuella måltexter.
-
-## Kvalitetskontroller
-
-Den fullständiga XLIFF-katalogen innehåller 5 102 pluralformsposter. `l10n-lint` rapporterar 0 fel och 0 varningar. `svlang` rapporterar inga anglicismer eller skrivregelfel. Hunspell hittar 766 unika ord som inte finns i ordlistan; de är inte automatiskt fel och ska bedömas i sammanhang.
-
-Den senaste fullständiga API-hämtningen av Frontend-resursen nådde timeout. Ändringar i Frontend är därför sammanställda från individuellt verifierade readbacks där fullhämtning saknas.
+Den senaste fullständiga API-hämtningen av Frontend-resursen nådde timeout. Ändrade Frontend-poster har lästs tillbaka individuellt.
