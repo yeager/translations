@@ -30698,5 +30698,869 @@
     "readback": {
       "other": "Den här algoritmen analyserar ett nätverksvektorlager för att identifiera data- och topologifel som kan påverka verktyg för nätverksanalys (till exempel kortaste väg).\n\nValfria kontroller omfattar:\n\n1. Validering av fältet ”Direction” för att säkerställa att alla riktningsvärden i indatalagret matchar de konfigurerade värdena för framåt/bakåt/båda. Fel rapporteras om riktvärdet är icke‑null och inte motsvarar något av de konfigurerade värdena.\n2. Kontroll av nod‑till‑nod‑separation. Denna kontroll identifierar noder i nätverksgrafen som ligger närmare andra noder än det angivna toleransavståndet. Detta indikerar ofta bristande snappning eller väldigt korta segment i indatalagret. Om en nod bryter mot detta villkor för flera andra noder rapporteras endast den närmaste avvikelsen.\n3. Kontroll av nod‑till‑segment‑separation: Denna kontroll identifierar noder som ligger närmare ett linjesegment (t.ex. en grafkant) än det angivna toleransavståndet utan att vara kopplade till det. Om en nod bryter mot detta villkor för flera kanter rapporteras endast den närmaste avvikelsen.\n\nTopologikontrollerna (nod‑till‑nod och nod‑till‑segment) kan valfritt begränsas till att endast utvärdera noder som är topologiska återvändsgränder (anslutna till endast en annan distinkt nod). Detta är användbart för att specifikt identifiera hängande eller för korta segment.\n\nAlgoritmen producerar två lager:\n1. Ett lager som innehåller objekt från det ursprungliga nätverkslagret som misslyckades vid validering av riktningsfältet.\n2. Ett lager som representerar problematiska nodpositioner med ett fält ”error” som beskriver felet. Detta är ett linjelager där utdataobjekten kopplar den problematiska noden till den nod eller det segment som bröt mot toleransvillkoren."
     }
+  },
+  {
+    "row": 10898,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b2dff3392dbe56b2733937bd71f3fe00:l:sv",
+    "source": {
+      "other": "Node too close to non-noded segment (%1 < %2)"
+    },
+    "old": {
+      "other": "Nod för nära ej nodanknutet segment(%1 < %2)"
+    },
+    "new": {
+      "other": "Nod för nära ett segment utan anslutande nod (%1 < %2)"
+    },
+    "readback": {
+      "other": "Nod för nära ett segment utan anslutande nod (%1 < %2)"
+    }
+  },
+  {
+    "row": 82279,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:b2dff3392dbe56b2733937bd71f3fe00:l:sv",
+    "source": {
+      "other": "Node too close to non-noded segment (%1 < %2)"
+    },
+    "old": {
+      "other": "Nod för nära ej nodanknutet segment(%1 < %2)"
+    },
+    "new": {
+      "other": "Nod för nära ett segment utan anslutande nod (%1 < %2)"
+    },
+    "readback": {
+      "other": "Nod för nära ett segment utan anslutande nod (%1 < %2)"
+    }
+  },
+  {
+    "row": 10900,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:a1dbe8277386cca6fbbbe875545a190d:l:sv",
+    "source": {
+      "other": "Network request to get XML schema failed for url %1: %2"
+    },
+    "old": {
+      "other": "Nätverksförfrågan för att få XML-schema misslyckades för url %1: %2"
+    },
+    "new": {
+      "other": "Nätverksanropet för att hämta XML-schemat misslyckades för URL %1: %2"
+    },
+    "readback": {
+      "other": "Nätverksanropet för att hämta XML-schemat misslyckades för URL %1: %2"
+    }
+  },
+  {
+    "row": 82615,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:a1dbe8277386cca6fbbbe875545a190d:l:sv",
+    "source": {
+      "other": "Network request to get XML schema failed for url %1: %2"
+    },
+    "old": {
+      "other": "Nätverksförfrågan för att få XML-schema misslyckades för url %1: %2"
+    },
+    "new": {
+      "other": "Nätverksanropet för att hämta XML-schemat misslyckades för URL %1: %2"
+    },
+    "readback": {
+      "other": "Nätverksanropet för att hämta XML-schemat misslyckades för URL %1: %2"
+    }
+  },
+  {
+    "row": 10903,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:6f42b16ec64416058fa754c59e5bd905:l:sv",
+    "source": {
+      "other": "Analysis of XML schema failed for url %1: %2"
+    },
+    "old": {
+      "other": "Analys av XML-schema misslyckades för url %1: %2"
+    },
+    "new": {
+      "other": "Analysen av XML-schemat misslyckades för URL %1: %2"
+    },
+    "readback": {
+      "other": "Analysen av XML-schemat misslyckades för URL %1: %2"
+    }
+  },
+  {
+    "row": 82618,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:6f42b16ec64416058fa754c59e5bd905:l:sv",
+    "source": {
+      "other": "Analysis of XML schema failed for url %1: %2"
+    },
+    "old": {
+      "other": "Analys av XML-schema misslyckades för url %1: %2"
+    },
+    "new": {
+      "other": "Analysen av XML-schemat misslyckades för URL %1: %2"
+    },
+    "readback": {
+      "other": "Analysen av XML-schemat misslyckades för URL %1: %2"
+    }
+  },
+  {
+    "row": 10907,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ee7363f85571b6efc0ffcb541f3411e6:l:sv",
+    "source": {
+      "other": "For each point, the algorithm computes the mean distance to its K nearest neighbors. Points whose mean distance exceeds a threshold (mean distance + multiplier × standard deviation) are classified as noise."
+    },
+    "old": {
+      "other": "För varje punkt beräknar algoritmen medelavståndet till dess K närmsta grannar. Punkter vars medelavstånd överstiger ett tröskelvärde (medelavstånd + multiplikator × standardavvikelse) klassificeras som brus. "
+    },
+    "new": {
+      "other": "För varje punkt beräknar algoritmen medelavståndet till dess K närmaste grannar. Punkter vars medelavstånd överstiger ett tröskelvärde (medelavstånd + multiplikator × standardavvikelse) klassificeras som brus."
+    },
+    "readback": {
+      "other": "För varje punkt beräknar algoritmen medelavståndet till dess K närmaste grannar. Punkter vars medelavstånd överstiger ett tröskelvärde (medelavstånd + multiplikator × standardavvikelse) klassificeras som brus."
+    }
+  },
+  {
+    "row": 81440,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:ee7363f85571b6efc0ffcb541f3411e6:l:sv",
+    "source": {
+      "other": "For each point, the algorithm computes the mean distance to its K nearest neighbors. Points whose mean distance exceeds a threshold (mean distance + multiplier × standard deviation) are classified as noise."
+    },
+    "old": {
+      "other": "För varje punkt beräknar algoritmen medelavståndet till dess K närmsta grannar. Punkter vars medelavstånd överstiger ett tröskelvärde (medelavstånd + multiplikator × standardavvikelse) klassificeras som brus. "
+    },
+    "new": {
+      "other": "För varje punkt beräknar algoritmen medelavståndet till dess K närmaste grannar. Punkter vars medelavstånd överstiger ett tröskelvärde (medelavstånd + multiplikator × standardavvikelse) klassificeras som brus."
+    },
+    "readback": {
+      "other": "För varje punkt beräknar algoritmen medelavståndet till dess K närmaste grannar. Punkter vars medelavstånd överstiger ett tröskelvärde (medelavstånd + multiplikator × standardavvikelse) klassificeras som brus."
+    }
+  },
+  {
+    "row": 10913,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ed52fe4f3cd3288d31a73e500ccf2e70:l:sv",
+    "source": {
+      "other": "This algorithm calculates the height of points above the ground surface in a point cloud using a nearest neighbor algorithm."
+    },
+    "old": {
+      "other": "Denna algoritm beräknar höjden för punkter över markytan i ett punktmoln genom att använda algoritmen närmsta granne."
+    },
+    "new": {
+      "other": "Den här algoritmen beräknar höjden för punkter över markytan i ett punktmoln med en närmaste-granne-algoritm."
+    },
+    "readback": {
+      "other": "Den här algoritmen beräknar höjden för punkter över markytan i ett punktmoln med en närmaste-granne-algoritm."
+    }
+  },
+  {
+    "row": 81446,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:ed52fe4f3cd3288d31a73e500ccf2e70:l:sv",
+    "source": {
+      "other": "This algorithm calculates the height of points above the ground surface in a point cloud using a nearest neighbor algorithm."
+    },
+    "old": {
+      "other": "Denna algoritm beräknar höjden för punkter över markytan i ett punktmoln genom att använda algoritmen närmsta granne."
+    },
+    "new": {
+      "other": "Den här algoritmen beräknar höjden för punkter över markytan i ett punktmoln med en närmaste-granne-algoritm."
+    },
+    "readback": {
+      "other": "Den här algoritmen beräknar höjden för punkter över markytan i ett punktmoln med en närmaste-granne-algoritm."
+    }
+  },
+  {
+    "row": 10914,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ce5cef100694717c43b603f1d9ffbd86:l:sv",
+    "source": {
+      "other": "For each point, the algorithm finds the specified number of nearest ground-classified points (classification value 2) and interpolates the ground elevation from them using inverse distance weighting."
+    },
+    "old": {
+      "other": "För varje punkt hittar algoritmen det angivna antalet närmast mark-klassificerade punkter (klassifikationsvärde 2) och interpolerar marknivån från dem genom att använda viktning med omvänt avstånd."
+    },
+    "new": {
+      "other": "För varje punkt hittar algoritmen det angivna antalet närmaste markklassificerade punkter (klassificeringsvärde 2) och interpolerar markhöjden från dem med invers avståndsviktning."
+    },
+    "readback": {
+      "other": "För varje punkt hittar algoritmen det angivna antalet närmaste markklassificerade punkter (klassificeringsvärde 2) och interpolerar markhöjden från dem med invers avståndsviktning."
+    }
+  },
+  {
+    "row": 81447,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:ce5cef100694717c43b603f1d9ffbd86:l:sv",
+    "source": {
+      "other": "For each point, the algorithm finds the specified number of nearest ground-classified points (classification value 2) and interpolates the ground elevation from them using inverse distance weighting."
+    },
+    "old": {
+      "other": "För varje punkt hittar algoritmen det angivna antalet närmast mark-klassificerade punkter (klassifikationsvärde 2) och interpolerar marknivån från dem genom att använda viktning med omvänt avstånd."
+    },
+    "new": {
+      "other": "För varje punkt hittar algoritmen det angivna antalet närmaste markklassificerade punkter (klassificeringsvärde 2) och interpolerar markhöjden från dem med invers avståndsviktning."
+    },
+    "readback": {
+      "other": "För varje punkt hittar algoritmen det angivna antalet närmaste markklassificerade punkter (klassificeringsvärde 2) och interpolerar markhöjden från dem med invers avståndsviktning."
+    }
+  },
+  {
+    "row": 10917,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:38cc938944511e0848dd8b53061efc78:l:sv",
+    "source": {
+      "other": "Calculates the height of points above the ground surface in a point cloud using a nearest neighbor algorithm."
+    },
+    "old": {
+      "other": "Beräknar höjden för punkter över markytan i ett punktmoln genom att använda algoritmen närmsta granne."
+    },
+    "new": {
+      "other": "Beräknar höjden för punkter över markytan i ett punktmoln med en närmaste-granne-algoritm."
+    },
+    "readback": {
+      "other": "Beräknar höjden för punkter över markytan i ett punktmoln med en närmaste-granne-algoritm."
+    }
+  },
+  {
+    "row": 81450,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:38cc938944511e0848dd8b53061efc78:l:sv",
+    "source": {
+      "other": "Calculates the height of points above the ground surface in a point cloud using a nearest neighbor algorithm."
+    },
+    "old": {
+      "other": "Beräknar höjden för punkter över markytan i ett punktmoln genom att använda algoritmen närmsta granne."
+    },
+    "new": {
+      "other": "Beräknar höjden för punkter över markytan i ett punktmoln med en närmaste-granne-algoritm."
+    },
+    "readback": {
+      "other": "Beräknar höjden för punkter över markytan i ett punktmoln med en närmaste-granne-algoritm."
+    }
+  },
+  {
+    "row": 10922,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:043ca5bd3ed2a435b916f24c2d74dc56:l:sv",
+    "source": {
+      "other": "pdal,lidar,height above ground,delaunay,triangulation,elevation"
+    },
+    "old": {
+      "other": "pdal,lidar,höjd över mark,delaunay,triangulering,ekvation"
+    },
+    "new": {
+      "other": "pdal,lidar,höjd över mark,delaunay,triangulering,höjd"
+    },
+    "readback": {
+      "other": "pdal,lidar,höjd över mark,delaunay,triangulering,höjd"
+    }
+  },
+  {
+    "row": 81455,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:043ca5bd3ed2a435b916f24c2d74dc56:l:sv",
+    "source": {
+      "other": "pdal,lidar,height above ground,delaunay,triangulation,elevation"
+    },
+    "old": {
+      "other": "pdal,lidar,höjd över mark,delaunay,triangulering,ekvation"
+    },
+    "new": {
+      "other": "pdal,lidar,höjd över mark,delaunay,triangulering,höjd"
+    },
+    "readback": {
+      "other": "pdal,lidar,höjd över mark,delaunay,triangulering,höjd"
+    }
+  },
+  {
+    "row": 10924,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:4e0abcc6c670e01178971141b0adcc1e:l:sv",
+    "source": {
+      "other": "The algorithm uses ground-classified points (classification value 2) to create a triangulated irregular network (TIN) from specified number of neighbors, then computes the height above this surface for all points."
+    },
+    "old": {
+      "other": "Denna algoritm använder markklassificerade punkter (klassifikationsvärde 2) för att skapa ett triangulärt oregelbundet nätverk (TIN) från angivet antal grannar för att sen beräkna höjden över denna yta för alla punkter. "
+    },
+    "new": {
+      "other": "Algoritmen använder markklassificerade punkter (klassificeringsvärde 2) för att skapa ett oregelbundet triangelnät (TIN) från angivet antal grannar och beräknar sedan höjden över denna yta för alla punkter."
+    },
+    "readback": {
+      "other": "Algoritmen använder markklassificerade punkter (klassificeringsvärde 2) för att skapa ett oregelbundet triangelnät (TIN) från angivet antal grannar och beräknar sedan höjden över denna yta för alla punkter."
+    }
+  },
+  {
+    "row": 81457,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:4e0abcc6c670e01178971141b0adcc1e:l:sv",
+    "source": {
+      "other": "The algorithm uses ground-classified points (classification value 2) to create a triangulated irregular network (TIN) from specified number of neighbors, then computes the height above this surface for all points."
+    },
+    "old": {
+      "other": "Denna algoritm använder markklassificerade punkter (klassifikationsvärde 2) för att skapa ett triangulärt oregelbundet nätverk (TIN) från angivet antal grannar för att sen beräkna höjden över denna yta för alla punkter. "
+    },
+    "new": {
+      "other": "Algoritmen använder markklassificerade punkter (klassificeringsvärde 2) för att skapa ett oregelbundet triangelnät (TIN) från angivet antal grannar och beräknar sedan höjden över denna yta för alla punkter."
+    },
+    "readback": {
+      "other": "Algoritmen använder markklassificerade punkter (klassificeringsvärde 2) för att skapa ett oregelbundet triangelnät (TIN) från angivet antal grannar och beräknar sedan höjden över denna yta för alla punkter."
+    }
+  },
+  {
+    "row": 10926,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:8883f4c4c1c8a0bf4466ea7e12377b85:l:sv",
+    "source": {
+      "other": "Number of ground neighbors for terrain construction"
+    },
+    "old": {
+      "other": "Antalet markgrannar för terrängkonstruktion"
+    },
+    "new": {
+      "other": "Antal markgrannar för att skapa terrängytan"
+    },
+    "readback": {
+      "other": "Antal markgrannar för att skapa terrängytan"
+    }
+  },
+  {
+    "row": 81459,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:8883f4c4c1c8a0bf4466ea7e12377b85:l:sv",
+    "source": {
+      "other": "Number of ground neighbors for terrain construction"
+    },
+    "old": {
+      "other": "Antalet markgrannar för terrängkonstruktion"
+    },
+    "new": {
+      "other": "Antal markgrannar för att skapa terrängytan"
+    },
+    "readback": {
+      "other": "Antal markgrannar för att skapa terrängytan"
+    }
+  },
+  {
+    "row": 10937,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b27b6f2563173c2070e37fd8a1ccf110:l:sv",
+    "source": {
+      "other": "concave,hull,bounds,bounding,convex,multipolygons,boundary,fill,holes,between,space,tight,strict"
+    },
+    "old": {
+      "other": "konkav,skal,gräns,begränsar,konvex,multipolygoner,gräns,fyll,hål,mellan,rum,tight,strikt"
+    },
+    "new": {
+      "other": "konkav,hölje,gräns,begränsning,konvex,multipolygoner,fyll,hål,mellanrum,tät,strikt"
+    },
+    "readback": {
+      "other": "konkav,hölje,gräns,begränsning,konvex,multipolygoner,fyll,hål,mellanrum,tät,strikt"
+    }
+  },
+  {
+    "row": 81719,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:b27b6f2563173c2070e37fd8a1ccf110:l:sv",
+    "source": {
+      "other": "concave,hull,bounds,bounding,convex,multipolygons,boundary,fill,holes,between,space,tight,strict"
+    },
+    "old": {
+      "other": "konkav,skal,gräns,begränsar,konvex,multipolygoner,gräns,fyll,hål,mellan,rum,tight,strikt"
+    },
+    "new": {
+      "other": "konkav,hölje,gräns,begränsning,konvex,multipolygoner,fyll,hål,mellanrum,tät,strikt"
+    },
+    "readback": {
+      "other": "konkav,hölje,gräns,begränsning,konvex,multipolygoner,fyll,hål,mellanrum,tät,strikt"
+    }
+  },
+  {
+    "row": 10938,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:751dc38c78a41d1e796c93cae99054e9:l:sv",
+    "source": {
+      "other": "Tight concave hulls"
+    },
+    "old": {
+      "other": "Tighta uteslutande polygoner"
+    },
+    "new": {
+      "other": "Täta konkava höljen"
+    },
+    "readback": {
+      "other": "Täta konkava höljen"
+    }
+  },
+  {
+    "row": 81720,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:751dc38c78a41d1e796c93cae99054e9:l:sv",
+    "source": {
+      "other": "Tight concave hulls"
+    },
+    "old": {
+      "other": "Tighta uteslutande polygoner"
+    },
+    "new": {
+      "other": "Täta konkava höljen"
+    },
+    "readback": {
+      "other": "Täta konkava höljen"
+    }
+  },
+  {
+    "row": 10939,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:287118b59b88e88a3b6f7021933af170:l:sv",
+    "source": {
+      "other": "This algorithm calculates a concave hull for each multi-polygon feature in an input layer."
+    },
+    "old": {
+      "other": "Denna algoritm skapar ett konkavt skal för varje flerdelad polygon i ett indatalager."
+    },
+    "new": {
+      "other": "Den här algoritmen beräknar ett konkavt hölje för varje multipolygonobjekt i ett indatalager."
+    },
+    "readback": {
+      "other": "Den här algoritmen beräknar ett konkavt hölje för varje multipolygonobjekt i ett indatalager."
+    }
+  },
+  {
+    "row": 81721,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:287118b59b88e88a3b6f7021933af170:l:sv",
+    "source": {
+      "other": "This algorithm calculates a concave hull for each multi-polygon feature in an input layer."
+    },
+    "old": {
+      "other": "Denna algoritm skapar ett konkavt skal för varje flerdelad polygon i ett indatalager."
+    },
+    "new": {
+      "other": "Den här algoritmen beräknar ett konkavt hölje för varje multipolygonobjekt i ett indatalager."
+    },
+    "readback": {
+      "other": "Den här algoritmen beräknar ett konkavt hölje för varje multipolygonobjekt i ett indatalager."
+    }
+  },
+  {
+    "row": 10940,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:db916792726052d1b7d8b35228a02fdf:l:sv",
+    "source": {
+      "other": "Unlike the standard Concave Hull algorithm, a tight concave hull is a (possibly) non-convex polygon containing all the input polygons. The computed hull fills the gaps between the polygons without intersecting their interiors. It strictly follows the outer boundaries of the input polygons, allowing you to fill gaps between them without distorting their original shapes."
+    },
+    "old": {
+      "other": "Till skillnad från standardalgoritmen för uteslutande polygon är en tight en (möjligen) icke-konvex polygon som innehåller alla indatapolygoner. Det beräknade skalet fyller mellanrummet mellan polygoner utan att skära dess inre. Det följer strikt de yttre begränsningslinjerna av indatapolygoner och tillåter dig att fylla mellanrummen utan att förvränga deras ursprungliga former."
+    },
+    "new": {
+      "other": "Till skillnad från standardalgoritmen för konkava höljen är ett tätt konkavt hölje en eventuellt icke-konvex polygon som innehåller alla indatapolygoner. Höljet fyller mellanrummen mellan polygonerna utan att skära deras inre. Det följer indatapolygonernas yttre gränser och fyller mellanrummen utan att förvränga deras ursprungliga former."
+    },
+    "readback": {
+      "other": "Till skillnad från standardalgoritmen för konkava höljen är ett tätt konkavt hölje en eventuellt icke-konvex polygon som innehåller alla indatapolygoner. Höljet fyller mellanrummen mellan polygonerna utan att skära deras inre. Det följer indatapolygonernas yttre gränser och fyller mellanrummen utan att förvränga deras ursprungliga former."
+    }
+  },
+  {
+    "row": 81722,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:db916792726052d1b7d8b35228a02fdf:l:sv",
+    "source": {
+      "other": "Unlike the standard Concave Hull algorithm, a tight concave hull is a (possibly) non-convex polygon containing all the input polygons. The computed hull fills the gaps between the polygons without intersecting their interiors. It strictly follows the outer boundaries of the input polygons, allowing you to fill gaps between them without distorting their original shapes."
+    },
+    "old": {
+      "other": "Till skillnad från standardalgoritmen för uteslutande polygon är en tight en (möjligen) icke-konvex polygon som innehåller alla indatapolygoner. Det beräknade skalet fyller mellanrummet mellan polygoner utan att skära dess inre. Det följer strikt de yttre begränsningslinjerna av indatapolygoner och tillåter dig att fylla mellanrummen utan att förvränga deras ursprungliga former."
+    },
+    "new": {
+      "other": "Till skillnad från standardalgoritmen för konkava höljen är ett tätt konkavt hölje en eventuellt icke-konvex polygon som innehåller alla indatapolygoner. Höljet fyller mellanrummen mellan polygonerna utan att skära deras inre. Det följer indatapolygonernas yttre gränser och fyller mellanrummen utan att förvränga deras ursprungliga former."
+    },
+    "readback": {
+      "other": "Till skillnad från standardalgoritmen för konkava höljen är ett tätt konkavt hölje en eventuellt icke-konvex polygon som innehåller alla indatapolygoner. Höljet fyller mellanrummen mellan polygonerna utan att skära deras inre. Det följer indatapolygonernas yttre gränser och fyller mellanrummen utan att förvränga deras ursprungliga former."
+    }
+  },
+  {
+    "row": 10942,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:aef564d03e2caa596d00382782b4918f:l:sv",
+    "source": {
+      "other": "The algorithm works by creating a constrained Delaunay Triangulation of the space between the polygons and removing the longest outer edges until a target criterion is reached."
+    },
+    "old": {
+      "other": "Algoritmen fungerar genom att skapa tvingad Delaunay-triangulering av mellanrummet mellan polygonerna och tar bort de längsta ytterkanterna tills ett målkriterium är nått."
+    },
+    "new": {
+      "other": "Algoritmen skapar en begränsad Delaunay-triangulering av utrymmet mellan polygonerna och tar bort de längsta ytterkanterna tills ett målkriterium uppfylls."
+    },
+    "readback": {
+      "other": "Algoritmen skapar en begränsad Delaunay-triangulering av utrymmet mellan polygonerna och tar bort de längsta ytterkanterna tills ett målkriterium uppfylls."
+    }
+  },
+  {
+    "row": 81724,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:aef564d03e2caa596d00382782b4918f:l:sv",
+    "source": {
+      "other": "The algorithm works by creating a constrained Delaunay Triangulation of the space between the polygons and removing the longest outer edges until a target criterion is reached."
+    },
+    "old": {
+      "other": "Algoritmen fungerar genom att skapa tvingad Delaunay-triangulering av mellanrummet mellan polygonerna och tar bort de längsta ytterkanterna tills ett målkriterium är nått."
+    },
+    "new": {
+      "other": "Algoritmen skapar en begränsad Delaunay-triangulering av utrymmet mellan polygonerna och tar bort de längsta ytterkanterna tills ett målkriterium uppfylls."
+    },
+    "readback": {
+      "other": "Algoritmen skapar en begränsad Delaunay-triangulering av utrymmet mellan polygonerna och tar bort de längsta ytterkanterna tills ett målkriterium uppfylls."
+    }
+  },
+  {
+    "row": 10943,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:ce7da446048b996034fb73ee223be4a2:l:sv",
+    "source": {
+      "other": "The input geometry must be a valid Polygon or MultiPolygon (i.e., the individual polygons must not overlap)."
+    },
+    "old": {
+      "other": "Indata-geometrier måste vara giltiga polygon eller flerdelad polygon (d.v.s. enskilda polygoner får inte överlappa)."
+    },
+    "new": {
+      "other": "Indatageometrin måste vara en giltig Polygon eller MultiPolygon (de enskilda polygonerna får alltså inte överlappa)."
+    },
+    "readback": {
+      "other": "Indatageometrin måste vara en giltig Polygon eller MultiPolygon (de enskilda polygonerna får alltså inte överlappa)."
+    }
+  },
+  {
+    "row": 81725,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:ce7da446048b996034fb73ee223be4a2:l:sv",
+    "source": {
+      "other": "The input geometry must be a valid Polygon or MultiPolygon (i.e., the individual polygons must not overlap)."
+    },
+    "old": {
+      "other": "Indata-geometrier måste vara giltiga polygon eller flerdelad polygon (d.v.s. enskilda polygoner får inte överlappa)."
+    },
+    "new": {
+      "other": "Indatageometrin måste vara en giltig Polygon eller MultiPolygon (de enskilda polygonerna får alltså inte överlappa)."
+    },
+    "readback": {
+      "other": "Indatageometrin måste vara en giltig Polygon eller MultiPolygon (de enskilda polygonerna får alltså inte överlappa)."
+    }
+  },
+  {
+    "row": 10944,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:c4871e3585d5b4d04f0d7176c3b7bc66:l:sv",
+    "source": {
+      "other": "Constructs a tight concave hull for a set of polygons, filling gaps between them while strictly preserving their original outer boundaries."
+    },
+    "old": {
+      "other": "Skapar ett tight konkavt skal för en uppsättning av polygoner, fyller mellanrum mellan dem samtidigt som deras ursprungliga konturer bevaras."
+    },
+    "new": {
+      "other": "Skapar ett tätt konkavt hölje för en uppsättning polygoner genom att fylla mellanrummen mellan dem och bevara deras ursprungliga yttergränser."
+    },
+    "readback": {
+      "other": "Skapar ett tätt konkavt hölje för en uppsättning polygoner genom att fylla mellanrummen mellan dem och bevara deras ursprungliga yttergränser."
+    }
+  },
+  {
+    "row": 81726,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:c4871e3585d5b4d04f0d7176c3b7bc66:l:sv",
+    "source": {
+      "other": "Constructs a tight concave hull for a set of polygons, filling gaps between them while strictly preserving their original outer boundaries."
+    },
+    "old": {
+      "other": "Skapar ett tight konkavt skal för en uppsättning av polygoner, fyller mellanrum mellan dem samtidigt som deras ursprungliga konturer bevaras."
+    },
+    "new": {
+      "other": "Skapar ett tätt konkavt hölje för en uppsättning polygoner genom att fylla mellanrummen mellan dem och bevara deras ursprungliga yttergränser."
+    },
+    "readback": {
+      "other": "Skapar ett tätt konkavt hölje för en uppsättning polygoner genom att fylla mellanrummen mellan dem och bevara deras ursprungliga yttergränser."
+    }
+  },
+  {
+    "row": 10945,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b3506fc9022290ac20b553f03d1319b7:l:sv",
+    "source": {
+      "other": "Ratio (0-1, where 1 is equivalent with Convex Hull)"
+    },
+    "old": {
+      "other": "Förhållande (0-1, där 1 är lika med Omslutande/konvex Polygon)"
+    },
+    "new": {
+      "other": "Förhållande (0–1, där 1 motsvarar det konvexa höljet)"
+    },
+    "readback": {
+      "other": "Förhållande (0–1, där 1 motsvarar det konvexa höljet)"
+    }
+  },
+  {
+    "row": 81727,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:b3506fc9022290ac20b553f03d1319b7:l:sv",
+    "source": {
+      "other": "Ratio (0-1, where 1 is equivalent with Convex Hull)"
+    },
+    "old": {
+      "other": "Förhållande (0-1, där 1 är lika med Omslutande/konvex Polygon)"
+    },
+    "new": {
+      "other": "Förhållande (0–1, där 1 motsvarar det konvexa höljet)"
+    },
+    "readback": {
+      "other": "Förhållande (0–1, där 1 motsvarar det konvexa höljet)"
+    }
+  },
+  {
+    "row": 10946,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:8da4ff07a6c3f5771168340218d5d114:l:sv",
+    "source": {
+      "other": "Specifies the maximum edge length as a fraction of the difference between the longest and shortest edge lengths between the polygons. This normalizes the maximum edge length to be scale-free. A value of 1 produces the convex hull; a value of 0 produces the original polygons."
+    },
+    "old": {
+      "other": "Anger den största kantlängden som en andel av skillnaden mellan den längsta och kortaste kantlinjen mellan polygonerna. Detta normaliserar den största kantlängden till att bli skalfri. Ett värde på 1 skapar ett konvext skal; ett värde på 0 skapar de ursprungliga polygonerna."
+    },
+    "new": {
+      "other": "Anger den största kantlängden som en andel av skillnaden mellan den längsta och kortaste kanten mellan polygonerna. Därmed blir kantlängden skaloberoende. Värdet 1 ger det konvexa höljet och 0 ger de ursprungliga polygonerna."
+    },
+    "readback": {
+      "other": "Anger den största kantlängden som en andel av skillnaden mellan den längsta och kortaste kanten mellan polygonerna. Därmed blir kantlängden skaloberoende. Värdet 1 ger det konvexa höljet och 0 ger de ursprungliga polygonerna."
+    }
+  },
+  {
+    "row": 81728,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:8da4ff07a6c3f5771168340218d5d114:l:sv",
+    "source": {
+      "other": "Specifies the maximum edge length as a fraction of the difference between the longest and shortest edge lengths between the polygons. This normalizes the maximum edge length to be scale-free. A value of 1 produces the convex hull; a value of 0 produces the original polygons."
+    },
+    "old": {
+      "other": "Anger den största kantlängden som en andel av skillnaden mellan den längsta och kortaste kantlinjen mellan polygonerna. Detta normaliserar den största kantlängden till att bli skalfri. Ett värde på 1 skapar ett konvext skal; ett värde på 0 skapar de ursprungliga polygonerna."
+    },
+    "new": {
+      "other": "Anger den största kantlängden som en andel av skillnaden mellan den längsta och kortaste kanten mellan polygonerna. Därmed blir kantlängden skaloberoende. Värdet 1 ger det konvexa höljet och 0 ger de ursprungliga polygonerna."
+    },
+    "readback": {
+      "other": "Anger den största kantlängden som en andel av skillnaden mellan den längsta och kortaste kanten mellan polygonerna. Därmed blir kantlängden skaloberoende. Värdet 1 ger det konvexa höljet och 0 ger de ursprungliga polygonerna."
+    }
+  },
+  {
+    "row": 10949,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:47abaeeae8f6a895d675a0062ef014ac:l:sv",
+    "source": {
+      "other": "The optional form name field parameter emulates a filled-in form in which a user has pressed the submit button. This enables uploading of binary files when url end point requires a form name key"
+    },
+    "old": {
+      "other": "Den frivilliga fältparametern för formulärnamn emulerar ett ifyllt formulär i vilken en användare har tryckt på \"submit\"-knappen. Detta möjliggör uppladdning av binära filer när url:ens endpoint kräver en nyckel för formulärnamn."
+    },
+    "new": {
+      "other": "Den valfria parametern för formulärnamnsfältet efterliknar ett ifyllt formulär där användaren har tryckt på skicka-knappen. Det gör det möjligt att ladda upp binärfiler när URL-slutpunkten kräver en nyckel för formulärnamnet."
+    },
+    "readback": {
+      "other": "Den valfria parametern för formulärnamnsfältet efterliknar ett ifyllt formulär där användaren har tryckt på skicka-knappen. Det gör det möjligt att ladda upp binärfiler när URL-slutpunkten kräver en nyckel för formulärnamnet."
+    }
+  },
+  {
+    "row": 81802,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:47abaeeae8f6a895d675a0062ef014ac:l:sv",
+    "source": {
+      "other": "The optional form name field parameter emulates a filled-in form in which a user has pressed the submit button. This enables uploading of binary files when url end point requires a form name key"
+    },
+    "old": {
+      "other": "Den frivilliga fältparametern för formulärnamn emulerar ett ifyllt formulär i vilken en användare har tryckt på \"submit\"-knappen. Detta möjliggör uppladdning av binära filer när url:ens endpoint kräver en nyckel för formulärnamn."
+    },
+    "new": {
+      "other": "Den valfria parametern för formulärnamnsfältet efterliknar ett ifyllt formulär där användaren har tryckt på skicka-knappen. Det gör det möjligt att ladda upp binärfiler när URL-slutpunkten kräver en nyckel för formulärnamnet."
+    },
+    "readback": {
+      "other": "Den valfria parametern för formulärnamnsfältet efterliknar ett ifyllt formulär där användaren har tryckt på skicka-knappen. Det gör det möjligt att ladda upp binärfiler när URL-slutpunkten kräver en nyckel för formulärnamnet."
+    }
+  },
+  {
+    "row": 10957,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:0f0c8cc047760e83be90779029f814a8:l:sv",
+    "source": {
+      "other": "Generates a new vector layer that contains only a subset of the features in the input layer."
+    },
+    "old": {
+      "other": "Skapar ett nytt vektorlager som bara innehåller en delmängd  av objekten i indatalageret."
+    },
+    "new": {
+      "other": "Skapar ett nytt vektorlager som bara innehåller en delmängd av objekten i indatalagret."
+    },
+    "readback": {
+      "other": "Skapar ett nytt vektorlager som bara innehåller en delmängd av objekten i indatalagret."
+    }
+  },
+  {
+    "row": 82019,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:0f0c8cc047760e83be90779029f814a8:l:sv",
+    "source": {
+      "other": "Generates a new vector layer that contains only a subset of the features in the input layer."
+    },
+    "old": {
+      "other": "Skapar ett nytt vektorlager som bara innehåller en delmängd  av objekten i indatalageret."
+    },
+    "new": {
+      "other": "Skapar ett nytt vektorlager som bara innehåller en delmängd av objekten i indatalagret."
+    },
+    "readback": {
+      "other": "Skapar ett nytt vektorlager som bara innehåller en delmängd av objekten i indatalagret."
+    }
+  },
+  {
+    "row": 10971,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:d10eebc39b6e684aae233e873befc5ad:l:sv",
+    "source": {
+      "other": "select,filter,expression,field"
+    },
+    "old": {
+      "other": "völj,filtrera,uttryck,fält"
+    },
+    "new": {
+      "other": "välj,filtrera,uttryck,fält"
+    },
+    "readback": {
+      "other": "välj,filtrera,uttryck,fält"
+    }
+  },
+  {
+    "row": 82130,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:d10eebc39b6e684aae233e873befc5ad:l:sv",
+    "source": {
+      "other": "select,filter,expression,field"
+    },
+    "old": {
+      "other": "völj,filtrera,uttryck,fält"
+    },
+    "new": {
+      "other": "välj,filtrera,uttryck,fält"
+    },
+    "readback": {
+      "other": "välj,filtrera,uttryck,fält"
+    }
+  },
+  {
+    "row": 10981,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:1539e21c1c39a360e90d8d6316bb730f:l:sv",
+    "source": {
+      "other": "Error parsing QML content: %1"
+    },
+    "old": {
+      "other": "Fel vid tolkning QML-innehållet: %1"
+    },
+    "new": {
+      "other": "Fel vid tolkning av QML-innehållet: %1"
+    },
+    "readback": {
+      "other": "Fel vid tolkning av QML-innehållet: %1"
+    }
+  },
+  {
+    "row": 82519,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:1539e21c1c39a360e90d8d6316bb730f:l:sv",
+    "source": {
+      "other": "Error parsing QML content: %1"
+    },
+    "old": {
+      "other": "Fel vid tolkning QML-innehållet: %1"
+    },
+    "new": {
+      "other": "Fel vid tolkning av QML-innehållet: %1"
+    },
+    "readback": {
+      "other": "Fel vid tolkning av QML-innehållet: %1"
+    }
+  },
+  {
+    "row": 10985,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:b2b11c7dc8cf819e724fbb77a80a8e3e:l:sv",
+    "source": {
+      "other": "Error parsing SLD content: no Rule elements found"
+    },
+    "old": {
+      "other": "Fel vid tolkning av SLD-innehåll: inga regel-element hittades"
+    },
+    "new": {
+      "other": "Fel vid tolkning av SLD-innehållet: inga Rule-element hittades"
+    },
+    "readback": {
+      "other": "Fel vid tolkning av SLD-innehållet: inga Rule-element hittades"
+    }
+  },
+  {
+    "row": 82523,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:b2b11c7dc8cf819e724fbb77a80a8e3e:l:sv",
+    "source": {
+      "other": "Error parsing SLD content: no Rule elements found"
+    },
+    "old": {
+      "other": "Fel vid tolkning av SLD-innehåll: inga regel-element hittades"
+    },
+    "new": {
+      "other": "Fel vid tolkning av SLD-innehållet: inga Rule-element hittades"
+    },
+    "readback": {
+      "other": "Fel vid tolkning av SLD-innehållet: inga Rule-element hittades"
+    }
+  },
+  {
+    "row": 10987,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2936eefa75a2be2edf3f437dc86bc7a7:l:sv",
+    "source": {
+      "other": "Whether to highlight/flash features in the feature list view"
+    },
+    "old": {
+      "other": "Om objekt ska blinkas i objektlistan"
+    },
+    "new": {
+      "other": "Om objekt ska markeras eller blinka i objektlistan"
+    },
+    "readback": {
+      "other": "Om objekt ska markeras eller blinka i objektlistan"
+    }
+  },
+  {
+    "row": 82574,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:2936eefa75a2be2edf3f437dc86bc7a7:l:sv",
+    "source": {
+      "other": "Whether to highlight/flash features in the feature list view"
+    },
+    "old": {
+      "other": "Om objekt ska blinkas i objektlistan"
+    },
+    "new": {
+      "other": "Om objekt ska markeras eller blinka i objektlistan"
+    },
+    "readback": {
+      "other": "Om objekt ska markeras eller blinka i objektlistan"
+    }
+  },
+  {
+    "row": 10988,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:2bbf52b6fb8f40579da4fd5bf45dc04f:l:sv",
+    "source": {
+      "other": "Maximum number of rows to cache in the attribute table (0 means cache all rows)"
+    },
+    "old": {
+      "other": "Största antal rader att cacha i attributtabellen (0 betyder cacha alla rader)"
+    },
+    "new": {
+      "other": "Största antal rader att mellanlagra i attributtabellen (0 innebär att alla rader mellanlagras)"
+    },
+    "readback": {
+      "other": "Största antal rader att mellanlagra i attributtabellen (0 innebär att alla rader mellanlagras)"
+    }
+  },
+  {
+    "row": 82575,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:2bbf52b6fb8f40579da4fd5bf45dc04f:l:sv",
+    "source": {
+      "other": "Maximum number of rows to cache in the attribute table (0 means cache all rows)"
+    },
+    "old": {
+      "other": "Största antal rader att cacha i attributtabellen (0 betyder cacha alla rader)"
+    },
+    "new": {
+      "other": "Största antal rader att mellanlagra i attributtabellen (0 innebär att alla rader mellanlagras)"
+    },
+    "readback": {
+      "other": "Största antal rader att mellanlagra i attributtabellen (0 innebär att alla rader mellanlagras)"
+    }
+  },
+  {
+    "row": 10993,
+    "id": "o:qgis:p:QGIS:r:qgis-application:s:5c0bfa4133432c5fde9040537954c70b:l:sv",
+    "source": {
+      "other": "This algorithm generates 3D geometries by extruding 2D polygon features along a specified direction.\n\nEach feature is displaced according to the X, Y, and Z extrusion parameters: X and Y control the horizontal displacement, while Z controls the vertical elevation. Setting only the Z parameter produces vertical extrusions, whereas combining X, Y, and Z allows the creation of non-vertical extrusions. Negative values are supported, enabling extrusions in the opposite direction.\n\nIf the input features already carry Z values, those values are preserved and used as the base elevation of the extruded geometry.\n\nFor MultiPolygon geometries, each part is extruded separately, producing one output feature per part.\n\nOutput geometries are of type PolyhedralSurfaceZ, representing the extruded surface of each input feature."
+    },
+    "old": {
+      "other": "Denna algoritm skapar 3D geometrier genom att extrudera 2D-polygoner i en speciell riktning.\n\nVarje objekt förskjuts enligt parametrarna för X, Y och Z: X och Y styr den horisontella förskjutningen medan Z styr den vertikala höjden. Att sätt bara Z-parametern skapar vertikala extruderingar medan en kombination av X, Y och Z tillåter skapandet av icke vertikala extruderingar. Negativa värden stöds och tillåter extruderingar i motsatt riktning.\n\nOm indatageometrier redan har Z-värden bevaras dessa används som bashöjd för den extruderade geometrin. \n\nFör multipolygoner extruderas varde del separat vilket skapar ett utdataobjekt per del.\n\nUtdatageometrier är av typen  PolyhedralSurfaceZ som representerar den extruderade ytan av varje indataobjekt. "
+    },
+    "new": {
+      "other": "Den här algoritmen skapar 3D-geometrier genom att extrudera 2D-polygonobjekt i en angiven riktning.\n\nVarje objekt förskjuts enligt parametrarna för X, Y och Z. X och Y styr den horisontella förskjutningen, medan Z styr den vertikala höjden. Enbart Z ger vertikal extrudering, medan en kombination av X, Y och Z gör det möjligt att extrudera i andra riktningar. Negativa värden stöds och ger extrudering i motsatt riktning.\n\nOm indatageometrierna redan har Z-värden bevaras de och används som bashöjd för den extruderade geometrin.\n\nFör multipolygoner extruderas varje del separat, vilket ger ett utdataobjekt per del.\n\nUtdatageometrierna är av typen PolyhedralSurfaceZ och representerar den extruderade ytan för varje indataobjekt."
+    },
+    "readback": {
+      "other": "Den här algoritmen skapar 3D-geometrier genom att extrudera 2D-polygonobjekt i en angiven riktning.\n\nVarje objekt förskjuts enligt parametrarna för X, Y och Z. X och Y styr den horisontella förskjutningen, medan Z styr den vertikala höjden. Enbart Z ger vertikal extrudering, medan en kombination av X, Y och Z gör det möjligt att extrudera i andra riktningar. Negativa värden stöds och ger extrudering i motsatt riktning.\n\nOm indatageometrierna redan har Z-värden bevaras de och används som bashöjd för den extruderade geometrin.\n\nFör multipolygoner extruderas varje del separat, vilket ger ett utdataobjekt per del.\n\nUtdatageometrierna är av typen PolyhedralSurfaceZ och representerar den extruderade ytan för varje indataobjekt."
+    }
+  },
+  {
+    "row": 81793,
+    "id": "o:qgis:p:QGIS:r:release-4_4-qgis-application:s:5c0bfa4133432c5fde9040537954c70b:l:sv",
+    "source": {
+      "other": "This algorithm generates 3D geometries by extruding 2D polygon features along a specified direction.\n\nEach feature is displaced according to the X, Y, and Z extrusion parameters: X and Y control the horizontal displacement, while Z controls the vertical elevation. Setting only the Z parameter produces vertical extrusions, whereas combining X, Y, and Z allows the creation of non-vertical extrusions. Negative values are supported, enabling extrusions in the opposite direction.\n\nIf the input features already carry Z values, those values are preserved and used as the base elevation of the extruded geometry.\n\nFor MultiPolygon geometries, each part is extruded separately, producing one output feature per part.\n\nOutput geometries are of type PolyhedralSurfaceZ, representing the extruded surface of each input feature."
+    },
+    "old": {
+      "other": "Denna algoritm skapar 3D geometrier genom att extrudera 2D-polygoner i en speciell riktning.\n\nVarje objekt förskjuts enligt parametrarna för X, Y och Z: X och Y styr den horisontella förskjutningen medan Z styr den vertikala höjden. Att sätt bara Z-parametern skapar vertikala extruderingar medan en kombination av X, Y och Z tillåter skapandet av icke vertikala extruderingar. Negativa värden stöds och tillåter extruderingar i motsatt riktning.\n\nOm indatageometrier redan har Z-värden bevaras dessa används som bashöjd för den extruderade geometrin. \n\nFör multipolygoner extruderas varde del separat vilket skapar ett utdataobjekt per del.\n\nUtdatageometrier är av typen  PolyhedralSurfaceZ som representerar den extruderade ytan av varje indataobjekt. "
+    },
+    "new": {
+      "other": "Den här algoritmen skapar 3D-geometrier genom att extrudera 2D-polygonobjekt i en angiven riktning.\n\nVarje objekt förskjuts enligt parametrarna för X, Y och Z. X och Y styr den horisontella förskjutningen, medan Z styr den vertikala höjden. Enbart Z ger vertikal extrudering, medan en kombination av X, Y och Z gör det möjligt att extrudera i andra riktningar. Negativa värden stöds och ger extrudering i motsatt riktning.\n\nOm indatageometrierna redan har Z-värden bevaras de och används som bashöjd för den extruderade geometrin.\n\nFör multipolygoner extruderas varje del separat, vilket ger ett utdataobjekt per del.\n\nUtdatageometrierna är av typen PolyhedralSurfaceZ och representerar den extruderade ytan för varje indataobjekt."
+    },
+    "readback": {
+      "other": "Den här algoritmen skapar 3D-geometrier genom att extrudera 2D-polygonobjekt i en angiven riktning.\n\nVarje objekt förskjuts enligt parametrarna för X, Y och Z. X och Y styr den horisontella förskjutningen, medan Z styr den vertikala höjden. Enbart Z ger vertikal extrudering, medan en kombination av X, Y och Z gör det möjligt att extrudera i andra riktningar. Negativa värden stöds och ger extrudering i motsatt riktning.\n\nOm indatageometrierna redan har Z-värden bevaras de och används som bashöjd för den extruderade geometrin.\n\nFör multipolygoner extruderas varje del separat, vilket ger ett utdataobjekt per del.\n\nUtdatageometrierna är av typen PolyhedralSurfaceZ och representerar den extruderade ytan för varje indataobjekt."
+    }
   }
 ]
