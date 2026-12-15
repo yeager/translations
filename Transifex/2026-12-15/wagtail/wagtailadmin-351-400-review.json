@@ -55,17 +55,25 @@
       "other": "Detta tar även bort %(descendant_count)s ytterligare underordnade sidor. Om sidan tas bort tas även %(translation_count)s översättningar av sidan bort."
     },
     "after_forms": {
-      "one": "Det här tar också bort ytterligare %(descendant_count)s undersida. Sidöversättningarna tas också bort (antal: %(translation_count)s).",
+      "one": "När sidan tas bort raderas också %(translation_count)s översättning av den.",
       "other": "Det här tar också bort ytterligare %(descendant_count)s undersidor. Sidöversättningarna tas också bort (antal: %(translation_count)s)."
     },
     "changed": true,
     "reviewed_manually": true,
-    "review_comment": "Pluralformer anpassade separat till svensk singular och plural.",
+    "review_comment": "Tar bort en platshållare som saknas i singularformen och bevarar translation_count.",
     "readback_forms": {
-      "one": "Det här tar också bort ytterligare %(descendant_count)s undersida. Sidöversättningarna tas också bort (antal: %(translation_count)s).",
+      "one": "När sidan tas bort raderas också %(translation_count)s översättning av den.",
       "other": "Det här tar också bort ytterligare %(descendant_count)s undersidor. Sidöversättningarna tas också bort (antal: %(translation_count)s)."
     },
-    "readback_verified": true
+    "readback_verified": true,
+    "retroactive_fixes": [
+      {
+        "form": "one",
+        "before": "Det här tar också bort ytterligare %(descendant_count)s undersida. Sidöversättningarna tas också bort (antal: %(translation_count)s).",
+        "after": "När sidan tas bort raderas också %(translation_count)s översättning av den.",
+        "reason": "Tar bort en platshållare som saknas i singularformen och bevarar translation_count."
+      }
+    ]
   },
   {
     "resource": "o:torchbox:p:wagtail:r:wagtailadmin",
@@ -423,17 +431,25 @@
       "other": "Den här sidan har %(live_descendant_count)s underordnade sidor och dess översättningar har sammanlagt %(translation_descendant_count)s översatta underordnade sidor. Avpublicera även dessa"
     },
     "after_forms": {
-      "one": "Den här sidan har %(live_descendant_count)s undersida och dess översättningar har sammanlagt %(translation_descendant_count)s översatta undersidor. Vill du avpublicera även dem?",
+      "one": "Den här sidan har en undersida och dess översättningar har sammanlagt %(translation_descendant_count)s översatta undersidor. Vill du avpublicera även dem?",
       "other": "Den här sidan har %(live_descendant_count)s undersidor och dess översättningar har sammanlagt %(translation_descendant_count)s översatta undersidor. Vill du avpublicera även dem?"
     },
     "changed": true,
     "reviewed_manually": true,
-    "review_comment": "Pluralformer anpassade separat till svensk singular och plural.",
+    "review_comment": "Källans singularform använder ordet ”one” för undersidan; bevarar endast dess dynamiska räknare.",
     "readback_forms": {
-      "one": "Den här sidan har %(live_descendant_count)s undersida och dess översättningar har sammanlagt %(translation_descendant_count)s översatta undersidor. Vill du avpublicera även dem?",
+      "one": "Den här sidan har en undersida och dess översättningar har sammanlagt %(translation_descendant_count)s översatta undersidor. Vill du avpublicera även dem?",
       "other": "Den här sidan har %(live_descendant_count)s undersidor och dess översättningar har sammanlagt %(translation_descendant_count)s översatta undersidor. Vill du avpublicera även dem?"
     },
-    "readback_verified": true
+    "readback_verified": true,
+    "retroactive_fixes": [
+      {
+        "form": "one",
+        "before": "Den här sidan har %(live_descendant_count)s undersida och dess översättningar har sammanlagt %(translation_descendant_count)s översatta undersidor. Vill du avpublicera även dem?",
+        "after": "Den här sidan har en undersida och dess översättningar har sammanlagt %(translation_descendant_count)s översatta undersidor. Vill du avpublicera även dem?",
+        "reason": "Källans singularform använder ordet ”one” för undersidan; bevarar endast dess dynamiska räknare."
+      }
+    ]
   },
   {
     "resource": "o:torchbox:p:wagtail:r:wagtailadmin",
@@ -457,17 +473,25 @@
       "other": "Denna sida har%(live_descendant_count)s undersidor. Avpublicera även dessa"
     },
     "after_forms": {
-      "one": "Den här sidan har %(live_descendant_count)s undersida. Vill du avpublicera även den?",
+      "one": "Den här sidan har en undersida. Vill du avpublicera även den?",
       "other": "Den här sidan har %(live_descendant_count)s undersidor. Vill du avpublicera även dem?"
     },
     "changed": true,
     "reviewed_manually": true,
-    "review_comment": "Pluralformer anpassade separat till svensk singular och plural.",
+    "review_comment": "Källans singularform använder ordet ”one”, inte räknarplatshållaren.",
     "readback_forms": {
-      "one": "Den här sidan har %(live_descendant_count)s undersida. Vill du avpublicera även den?",
+      "one": "Den här sidan har en undersida. Vill du avpublicera även den?",
       "other": "Den här sidan har %(live_descendant_count)s undersidor. Vill du avpublicera även dem?"
     },
-    "readback_verified": true
+    "readback_verified": true,
+    "retroactive_fixes": [
+      {
+        "form": "one",
+        "before": "Den här sidan har %(live_descendant_count)s undersida. Vill du avpublicera även den?",
+        "after": "Den här sidan har en undersida. Vill du avpublicera även den?",
+        "reason": "Källans singularform använder ordet ”one”, inte räknarplatshållaren."
+      }
+    ]
   },
   {
     "resource": "o:torchbox:p:wagtail:r:wagtailadmin",
