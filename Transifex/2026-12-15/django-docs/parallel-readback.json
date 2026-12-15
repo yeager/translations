@@ -1,50 +1,418 @@
 [
   {
-    "row": 4994,
-    "id": "o:django:p:django-docs:r:reference:s:3945aa09d36e527ca104837972711989:l:sv",
+    "row": 726,
+    "id": "o:django:p:django-docs:r:howto:s:a0e9da56daeb6a06cab2b8cfdc8d0f35:l:sv",
     "source": {
-      "other": "Projects and applications"
+      "other": "This flag tells Django that if a \"safe\" string is passed into your filter, the result will still be \"safe\" and if a non-safe string is passed in, Django will automatically escape it, if necessary."
     },
     "old": {
-      "other": "Projekt och tillämpningar"
+      "other": "Denna flagga talar om för Django att om en \"säker\" sträng skickas in i ditt filter, kommer resultatet fortfarande att vara \"säkert\" och om en icke-säker sträng skickas in, kommer Django automatiskt att undkomma den, om det behövs."
     },
     "new": {
-      "other": "Projekt och appar"
+      "other": "Denna flagga talar om för Django att om en \"säker\" sträng skickas in i ditt filter, kommer resultatet fortfarande att vara \"säkert\" och om en icke-säker sträng skickas in, kommer Django automatiskt att escapa den, om det behövs."
     },
     "readback": {
-      "other": "Projekt och appar"
+      "other": "Denna flagga talar om för Django att om en \"säker\" sträng skickas in i ditt filter, kommer resultatet fortfarande att vara \"säkert\" och om en icke-säker sträng skickas in, kommer Django automatiskt att escapa den, om det behövs."
     }
   },
   {
-    "row": 15536,
-    "id": "o:django:p:django-docs:r:reference:s:c71c328cbbeb9b11221ab437d447c7da:l:sv",
+    "row": 1185,
+    "id": "o:django:p:django-docs:r:howto:s:5a899a686d8c513087ad98b23fa82977:l:sv",
     "source": {
-      "other": "a package containing an application."
+      "other": "(Note that these are regular expressions, so we put a backslash in front of periods to escape them.)"
     },
     "old": {
-      "other": "ett paket som innehåller en ansökan."
+      "other": "(Observera att detta är reguljära uttryck, så vi sätter en backslash framför punkterna för att undkomma dem)"
     },
     "new": {
-      "other": "ett paket som innehåller en app."
+      "other": "(Observera att detta är reguljära uttryck, så vi sätter en backslash framför punkterna för att escapa dem)"
     },
     "readback": {
-      "other": "ett paket som innehåller en app."
+      "other": "(Observera att detta är reguljära uttryck, så vi sätter en backslash framför punkterna för att escapa dem)"
     }
   },
   {
-    "row": 21308,
-    "id": "o:django:p:django-docs:r:releases:s:2c32150e1aac32bd1fdebb2f4002f804:l:sv",
+    "row": 1449,
+    "id": "o:django:p:django-docs:r:howto:s:47b055c36d38d52372edcd86ab8ad98c:l:sv",
     "source": {
-      "other": "Introspecting applications"
+      "other": "The CSV module takes care of quoting for you, so you don't have to worry about escaping strings with quotes or commas in them. Pass ``writerow()`` your raw strings, and it'll do the right thing."
     },
     "old": {
-      "other": "Introspekterande tillämpningar"
+      "other": "CSV-modulen tar hand om citering åt dig, så du behöver inte oroa dig för att undkomma strängar med citattecken eller kommatecken i dem. Skicka dina råa strängar till ``writerow()`` så gör den det rätta."
     },
     "new": {
-      "other": "Inspektera appar"
+      "other": "CSV-modulen tar hand om citering åt dig, så du behöver inte oroa dig för att escapa strängar med citattecken eller kommatecken i dem. Skicka dina råa strängar till ``writerow()`` så gör den det rätta."
     },
     "readback": {
-      "other": "Inspektera appar"
+      "other": "CSV-modulen tar hand om citering åt dig, så du behöver inte oroa dig för att escapa strängar med citattecken eller kommatecken i dem. Skicka dina råa strängar till ``writerow()`` så gör den det rätta."
+    }
+  },
+  {
+    "row": 6313,
+    "id": "o:django:p:django-docs:r:reference:s:eaf28cbbcf0cc3c30c231346fed8e14c:l:sv",
+    "source": {
+      "other": "Note that this value is *not* HTML-escaped when it's displayed in the admin interface. This lets you include HTML if you so desire. Alternatively you can use plain text and :func:`django.utils.html.escape` to escape any HTML special characters."
+    },
+    "old": {
+      "other": "Observera att detta värde *inte* är HTML-escaped när det visas i admin-gränssnittet. Detta gör att du kan inkludera HTML om du så önskar. Alternativt kan du använda vanlig text och :func:`django.utils.html.escape` för att undkomma eventuella HTML-specialtecken."
+    },
+    "new": {
+      "other": "Observera att detta värde *inte* är HTML-escaped när det visas i admin-gränssnittet. Detta gör att du kan inkludera HTML om du så önskar. Alternativt kan du använda vanlig text och :func:`django.utils.html.escape` för att escapa eventuella HTML-specialtecken."
+    },
+    "readback": {
+      "other": "Observera att detta värde *inte* är HTML-escaped när det visas i admin-gränssnittet. Detta gör att du kan inkludera HTML om du så önskar. Alternativt kan du använda vanlig text och :func:`django.utils.html.escape` för att escapa eventuella HTML-specialtecken."
+    }
+  },
+  {
+    "row": 6345,
+    "id": "o:django:p:django-docs:r:reference:s:de4966cadad0c9ef6d65c26f9539c0f0:l:sv",
+    "source": {
+      "other": "If the string given is a method of the model, ``ModelAdmin`` or a callable, Django will HTML-escape the output by default. To escape user input and allow your own unescaped tags, use :func:`~django.utils.html.format_html`."
+    },
+    "old": {
+      "other": "Om den angivna strängen är en metod för modellen, ``ModelAdmin`` eller en anropsbar, kommer Django att HTML-escape utdata som standard. Använd :func:`~django.utils.html.format_html` för att undkomma användarens inmatning och tillåta dina egna taggar som inte är escapade."
+    },
+    "new": {
+      "other": "Om den angivna strängen är en metod för modellen, ``ModelAdmin`` eller en anropsbar, kommer Django att HTML-escape utdata som standard. Använd :func:`~django.utils.html.format_html` för att escapa användarens inmatning och tillåta dina egna taggar som inte är escapade."
+    },
+    "readback": {
+      "other": "Om den angivna strängen är en metod för modellen, ``ModelAdmin`` eller en anropsbar, kommer Django att HTML-escape utdata som standard. Använd :func:`~django.utils.html.format_html` för att escapa användarens inmatning och tillåta dina egna taggar som inte är escapade."
+    }
+  },
+  {
+    "row": 10801,
+    "id": "o:django:p:django-docs:r:reference:s:34c09699bc14cc0b7ca3db61e50c84f3:l:sv",
+    "source": {
+      "other": "To work around this problem, you can use the :ttag:`templatetag` template tag to \"escape\" the various parts of the template syntax."
+    },
+    "old": {
+      "other": "För att komma runt detta problem kan du använda :ttag:`templatetag` malltaggen för att \"undkomma\" de olika delarna av mallsyntaxen."
+    },
+    "new": {
+      "other": "För att komma runt detta problem kan du använda :ttag:`templatetag` malltaggen för att \"escapa\" de olika delarna av mallsyntaxen."
+    },
+    "readback": {
+      "other": "För att komma runt detta problem kan du använda :ttag:`templatetag` malltaggen för att \"escapa\" de olika delarna av mallsyntaxen."
+    }
+  },
+  {
+    "row": 11253,
+    "id": "o:django:p:django-docs:r:reference:s:5f940ecfe896c3eba7354e87b7a34cb9:l:sv",
+    "source": {
+      "other": "By default, ``as_json()`` does not escape its output. If you are using it for something like AJAX requests to a form view where the client interprets the response and inserts errors into the page, you'll want to be sure to escape the results on the client-side to avoid the possibility of a cross-site scripting attack. You can do this in JavaScript with ``element.textContent = errorText`` or with jQuery's ``$(el).text(errorText)`` (rather than its ``.html()`` function)."
+    },
+    "old": {
+      "other": "Som standard escapar inte ``as_json()`` sin utdata. Om du använder den för något som AJAX-förfrågningar till en formulärvy där klienten tolkar svaret och infogar fel på sidan, vill du vara säker på att undkomma resultaten på klientsidan för att undvika risken för en cross-site scripting-attack. Du kan göra detta i JavaScript med ``element.textContent = errorText`` eller med jQuerys ``$(el).text(errorText)`` (snarare än dess ``.html()``-funktion)."
+    },
+    "new": {
+      "other": "Som standard escapar inte ``as_json()`` sin utdata. Om du använder den för något som AJAX-förfrågningar till en formulärvy där klienten tolkar svaret och infogar fel på sidan, vill du vara säker på att escapa resultaten på klientsidan för att undvika risken för en cross-site scripting-attack. Du kan göra detta i JavaScript med ``element.textContent = errorText`` eller med jQuerys ``$(el).text(errorText)`` (snarare än dess ``.html()``-funktion)."
+    },
+    "readback": {
+      "other": "Som standard escapar inte ``as_json()`` sin utdata. Om du använder den för något som AJAX-förfrågningar till en formulärvy där klienten tolkar svaret och infogar fel på sidan, vill du vara säker på att escapa resultaten på klientsidan för att undvika risken för en cross-site scripting-attack. Du kan göra detta i JavaScript med ``element.textContent = errorText`` eller med jQuerys ``$(el).text(errorText)`` (snarare än dess ``.html()``-funktion)."
+    }
+  },
+  {
+    "row": 12988,
+    "id": "o:django:p:django-docs:r:reference:s:4d22b0bb066b1056789bdd524730a98d:l:sv",
+    "source": {
+      "other": "To avoid an SQL injection vulnerability, ``extra_context`` :ref:`must not contain untrusted user input <avoiding-sql-injection-in-query-expressions>` as these values are interpolated into the SQL string rather than passed as query parameters, where the database driver would escape them."
+    },
+    "old": {
+      "other": "För att undvika en SQL-injektionssårbarhet får ``extra_context`` :ref:`inte innehålla otillförlitlig användarinmatning <avoiding-sql-injection-in-query-expressions>` eftersom dessa värden interpoleras in i SQL-strängen i stället för att skickas som frågeparametrar, där databasdrivrutinen skulle undkomma dem."
+    },
+    "new": {
+      "other": "För att undvika en SQL-injektionssårbarhet får ``extra_context`` :ref:`inte innehålla otillförlitlig användarinmatning <avoiding-sql-injection-in-query-expressions>` eftersom dessa värden interpoleras in i SQL-strängen i stället för att skickas som frågeparametrar, där databasdrivrutinen skulle escapa dem."
+    },
+    "readback": {
+      "other": "För att undvika en SQL-injektionssårbarhet får ``extra_context`` :ref:`inte innehålla otillförlitlig användarinmatning <avoiding-sql-injection-in-query-expressions>` eftersom dessa värden interpoleras in i SQL-strängen i stället för att skickas som frågeparametrar, där databasdrivrutinen skulle escapa dem."
+    }
+  },
+  {
+    "row": 12991,
+    "id": "o:django:p:django-docs:r:reference:s:32d522587b539ac62d3609c950de0956:l:sv",
+    "source": {
+      "other": "The ``**extra`` kwargs are ``key=value`` pairs that can be interpolated into the ``template`` attribute. To avoid an SQL injection vulnerability, ``extra`` :ref:`must not contain untrusted user input <avoiding-sql-injection-in-query-expressions>` as these values are interpolated into the SQL string rather than passed as query parameters, where the database driver would escape them."
+    },
+    "old": {
+      "other": "De ``**extra`` kwargs är ``key=value`` par som kan interpoleras in i ``template`` attributet. För att undvika en SQL-injektionssårbarhet, ``extra`` :ref:`får inte innehålla otillförlitlig användarinmatning <avoiding-sql-injection-in-query-expressions>` eftersom dessa värden interpoleras in i SQL-strängen i stället för att skickas som frågeparametrar, där databasdrivrutinen skulle undkomma dem."
+    },
+    "new": {
+      "other": "De ``**extra`` kwargs är ``key=value`` par som kan interpoleras in i ``template`` attributet. För att undvika en SQL-injektionssårbarhet, ``extra`` :ref:`får inte innehålla otillförlitlig användarinmatning <avoiding-sql-injection-in-query-expressions>` eftersom dessa värden interpoleras in i SQL-strängen i stället för att skickas som frågeparametrar, där databasdrivrutinen skulle escapa dem."
+    },
+    "readback": {
+      "other": "De ``**extra`` kwargs är ``key=value`` par som kan interpoleras in i ``template`` attributet. För att undvika en SQL-injektionssårbarhet, ``extra`` :ref:`får inte innehålla otillförlitlig användarinmatning <avoiding-sql-injection-in-query-expressions>` eftersom dessa värden interpoleras in i SQL-strängen i stället för att skickas som frågeparametrar, där databasdrivrutinen skulle escapa dem."
+    }
+  },
+  {
+    "row": 13060,
+    "id": "o:django:p:django-docs:r:reference:s:1ba56caf8d789ec7f145f9b936b84a48:l:sv",
+    "source": {
+      "other": "To protect against `SQL injection attacks <https://en.wikipedia.org/wiki/SQL_injection>`_, you must escape any parameters that the user can control by using ``params``. ``params`` is a required argument to force you to acknowledge that you're not interpolating your SQL with user-provided data."
+    },
+    "old": {
+      "other": "För att skydda mot `SQL injection attacks <https://en.wikipedia.org/wiki/SQL_injection>`_, måste du undkomma alla parametrar som användaren kan kontrollera genom att använda ``params``. ``params`` är ett obligatoriskt argument för att tvinga dig att erkänna att du inte interpolerar din SQL med användartillhandahållna data."
+    },
+    "new": {
+      "other": "För att skydda mot `SQL injection attacks <https://en.wikipedia.org/wiki/SQL_injection>`_, måste du escapa alla parametrar som användaren kan kontrollera genom att använda ``params``. ``params`` är ett obligatoriskt argument för att tvinga dig att erkänna att du inte interpolerar din SQL med användartillhandahållna data."
+    },
+    "readback": {
+      "other": "För att skydda mot `SQL injection attacks <https://en.wikipedia.org/wiki/SQL_injection>`_, måste du escapa alla parametrar som användaren kan kontrollera genom att använda ``params``. ``params`` är ett obligatoriskt argument för att tvinga dig att erkänna att du inte interpolerar din SQL med användartillhandahållna data."
+    }
+  },
+  {
+    "row": 13135,
+    "id": "o:django:p:django-docs:r:reference:s:daac0537f6f738b6cf99f0fd8617d2d4:l:sv",
+    "source": {
+      "other": "Since a ``Func``'s keyword arguments for ``__init__()``  (``**extra``) and ``as_sql()`` (``**extra_context``) are interpolated into the SQL string rather than passed as query parameters (where the database driver would escape them), they must not contain untrusted user input."
+    },
+    "old": {
+      "other": "Eftersom nyckelordsargumenten i en ``Func`` för ``__init__()`` (``**extra``) och ``as_sql()`` (``**extra_context``) interpoleras in i SQL-strängen i stället för att skickas som frågeparametrar (där databasdrivrutinen skulle undkomma dem), får de inte innehålla otillförlitlig användarinmatning."
+    },
+    "new": {
+      "other": "Eftersom nyckelordsargumenten i en ``Func`` för ``__init__()`` (``**extra``) och ``as_sql()`` (``**extra_context``) interpoleras in i SQL-strängen i stället för att skickas som frågeparametrar (där databasdrivrutinen skulle escapa dem), får de inte innehålla otillförlitlig användarinmatning."
+    },
+    "readback": {
+      "other": "Eftersom nyckelordsargumenten i en ``Func`` för ``__init__()`` (``**extra``) och ``as_sql()`` (``**extra_context``) interpoleras in i SQL-strängen i stället för att skickas som frågeparametrar (där databasdrivrutinen skulle escapa dem), får de inte innehålla otillförlitlig användarinmatning."
+    }
+  },
+  {
+    "row": 13227,
+    "id": "o:django:p:django-docs:r:reference:s:a745b1b2048932eecaf34820ff9a0431:l:sv",
+    "source": {
+      "other": "Alternatively you can use plain text and :func:`django.utils.html.escape` to escape any HTML special characters. Ensure that you escape any help text that may come from untrusted users to avoid a cross-site scripting attack."
+    },
+    "old": {
+      "other": "Alternativt kan du använda vanlig text och :func:`django.utils.html.escape` för att undkomma alla HTML-specialtecken. Se till att du undandrar all hjälptext som kan komma från icke betrodda användare för att undvika en cross-site scripting-attack."
+    },
+    "new": {
+      "other": "Alternativt kan du använda vanlig text och :func:`django.utils.html.escape` för att escapa alla HTML-specialtecken. Se till att du undandrar all hjälptext som kan komma från icke betrodda användare för att undvika en cross-site scripting-attack."
+    },
+    "readback": {
+      "other": "Alternativt kan du använda vanlig text och :func:`django.utils.html.escape` för att escapa alla HTML-specialtecken. Se till att du undandrar all hjälptext som kan komma från icke betrodda användare för att undvika en cross-site scripting-attack."
+    }
+  },
+  {
+    "row": 14242,
+    "id": "o:django:p:django-docs:r:reference:s:29c11f374efc5cf9122d77f637e521ed:l:sv",
+    "source": {
+      "other": "You should be very careful whenever you use ``extra()``. Every time you use it, you should escape any parameters that the user can control by using ``params`` in order to protect against SQL injection attacks."
+    },
+    "old": {
+      "other": "Du bör vara mycket försiktig när du använder ``extra()``. Varje gång du använder den bör du undkomma alla parametrar som användaren kan kontrollera med hjälp av ``params`` för att skydda mot SQL-injektionsattacker."
+    },
+    "new": {
+      "other": "Du bör vara mycket försiktig när du använder ``extra()``. Varje gång du använder den bör du escapa alla parametrar som användaren kan kontrollera med hjälp av ``params`` för att skydda mot SQL-injektionsattacker."
+    },
+    "readback": {
+      "other": "Du bör vara mycket försiktig när du använder ``extra()``. Varje gång du använder den bör du escapa alla parametrar som användaren kan kontrollera med hjälp av ``params`` för att skydda mot SQL-injektionsattacker."
+    }
+  },
+  {
+    "row": 16530,
+    "id": "o:django:p:django-docs:r:reference:s:b6367ff0260659f0393a6e8949fbe819:l:sv",
+    "source": {
+      "other": "Django's template language has no way to escape the characters used for its own syntax. For example, the :ttag:`templatetag` tag is required if you need to output character sequences like ``{%`` and ``%}``."
+    },
+    "old": {
+      "other": "Djangos mallspråk har inget sätt att undkomma de tecken som används för dess egen syntax. Till exempel: krävs taggen :ttag:`templatetag` om du behöver skriva ut teckensekvenser som ``{%`` och ``%}``."
+    },
+    "new": {
+      "other": "Djangos mallspråk har inget sätt att escapa de tecken som används för dess egen syntax. Till exempel: krävs taggen :ttag:`templatetag` om du behöver skriva ut teckensekvenser som ``{%`` och ``%}``."
+    },
+    "readback": {
+      "other": "Djangos mallspråk har inget sätt att escapa de tecken som används för dess egen syntax. Till exempel: krävs taggen :ttag:`templatetag` om du behöver skriva ut teckensekvenser som ``{%`` och ``%}``."
+    }
+  },
+  {
+    "row": 16661,
+    "id": "o:django:p:django-docs:r:reference:s:6d201412842c07d72d73ed6cdc3cb229:l:sv",
+    "source": {
+      "other": "In order to properly escape every element in a sequence, use the :tfilter:`escapeseq` filter:"
+    },
+    "old": {
+      "other": "För att på rätt sätt undkomma varje element i en sekvens, använd filtret :tfilter:`escapeseq`:"
+    },
+    "new": {
+      "other": "För att på rätt sätt escapa varje element i en sekvens, använd filtret :tfilter:`escapeseq`:"
+    },
+    "readback": {
+      "other": "För att på rätt sätt escapa varje element i en sekvens, använd filtret :tfilter:`escapeseq`:"
+    }
+  },
+  {
+    "row": 16896,
+    "id": "o:django:p:django-docs:r:reference:s:4c15a8db898616d4a63f9b1384181eeb:l:sv",
+    "source": {
+      "other": "The template system has no concept of \"escaping\" individual characters. However, you can use the ``{% templatetag %}`` tag to display one of the template tag character combinations."
+    },
+    "old": {
+      "other": "Mallsystemet har inget koncept för att \"undkomma\" enskilda tecken. Du kan dock använda taggen ``{% templatetag %}`` för att visa en av malltaggens teckenkombinationer."
+    },
+    "new": {
+      "other": "Mallsystemet har inget koncept för att \"escapa\" enskilda tecken. Du kan dock använda taggen ``{% templatetag %}`` för att visa en av malltaggens teckenkombinationer."
+    },
+    "readback": {
+      "other": "Mallsystemet har inget koncept för att \"escapa\" enskilda tecken. Du kan dock använda taggen ``{% templatetag %}`` för att visa en av malltaggens teckenkombinationer."
+    }
+  },
+  {
+    "row": 16954,
+    "id": "o:django:p:django-docs:r:reference:s:8a9746b1e3086e5934777037098e107d:l:sv",
+    "source": {
+      "other": "Adds slashes before quotes. Useful for escaping strings in CSV, for example."
+    },
+    "old": {
+      "other": "Lägger till snedstreck före citattecken. Användbart för att undkomma strängar i CSV, till exempel."
+    },
+    "new": {
+      "other": "Lägger till snedstreck före citattecken. Användbart för att escapa strängar i CSV, till exempel."
+    },
+    "readback": {
+      "other": "Lägger till snedstreck före citattecken. Användbart för att escapa strängar i CSV, till exempel."
+    }
+  },
+  {
+    "row": 17495,
+    "id": "o:django:p:django-docs:r:reference:s:45a72d4ea9f757849828b64f5d194e84:l:sv",
+    "source": {
+      "other": "One, you can make sure to run each untrusted variable through the :tfilter:`escape` filter (documented below), which converts potentially harmful HTML characters to unharmful ones. This was the default solution in Django for its first few years, but the problem is that it puts the onus on *you*, the developer / template author, to ensure you're escaping everything. It's easy to forget to escape data."
+    },
+    "old": {
+      "other": "Ett, du kan se till att köra varje opålitlig variabel genom :tfilter:`escape`-filtret (dokumenterat nedan), som konverterar potentiellt skadliga HTML-tecken till oskadliga. Detta var standardlösningen i Django under de första åren, men problemet är att det lägger ansvaret på * dig*, utvecklaren / mallförfattaren, att se till att du escapar allt. Det är lätt att glömma att undkomma data."
+    },
+    "new": {
+      "other": "Ett, du kan se till att köra varje opålitlig variabel genom :tfilter:`escape`-filtret (dokumenterat nedan), som konverterar potentiellt skadliga HTML-tecken till oskadliga. Detta var standardlösningen i Django under de första åren, men problemet är att det lägger ansvaret på * dig*, utvecklaren / mallförfattaren, att se till att du escapar allt. Det är lätt att glömma att escapa data."
+    },
+    "readback": {
+      "other": "Ett, du kan se till att köra varje opålitlig variabel genom :tfilter:`escape`-filtret (dokumenterat nedan), som konverterar potentiellt skadliga HTML-tecken till oskadliga. Detta var standardlösningen i Django under de första åren, men problemet är att det lägger ansvaret på * dig*, utvecklaren / mallförfattaren, att se till att du escapar allt. Det är lätt att glömma att escapa data."
+    }
+  },
+  {
+    "row": 20112,
+    "id": "o:django:p:django-docs:r:releases:s:7c971366b3a13ba327aca2dfe92b0c7c:l:sv",
+    "source": {
+      "other": "But now it needs to also escape ``e`` and ``o``::"
+    },
+    "old": {
+      "other": "Men nu måste den också kunna undkomma ``e`` och ``o``::"
+    },
+    "new": {
+      "other": "Men nu måste den också kunna escapa ``e`` och ``o``::"
+    },
+    "readback": {
+      "other": "Men nu måste den också kunna escapa ``e`` och ``o``::"
+    }
+  },
+  {
+    "row": 20211,
+    "id": "o:django:p:django-docs:r:releases:s:674da5d241210a8dcf03b5e366dd47e5:l:sv",
+    "source": {
+      "other": "Don't forget to escape characters that have a special meaning in a regular expression, such as periods."
+    },
+    "old": {
+      "other": "Glöm inte att undkomma tecken som har en speciell betydelse i ett reguljärt uttryck, t.ex. punkter."
+    },
+    "new": {
+      "other": "Glöm inte att escapa tecken som har en speciell betydelse i ett reguljärt uttryck, t.ex. punkter."
+    },
+    "readback": {
+      "other": "Glöm inte att escapa tecken som har en speciell betydelse i ett reguljärt uttryck, t.ex. punkter."
+    }
+  },
+  {
+    "row": 21747,
+    "id": "o:django:p:django-docs:r:releases:s:0a4481497a678caf0f82e8b986b7241a:l:sv",
+    "source": {
+      "other": "``extra(select={...})`` now allows you to escape a literal ``%s`` sequence using ``%%s``."
+    },
+    "old": {
+      "other": "med ``extra(select={...})`` kan du nu undkomma en bokstavlig ``%s``-sekvens med hjälp av ``%%s``."
+    },
+    "new": {
+      "other": "med ``extra(select={...})`` kan du nu escapa en bokstavlig ``%s``-sekvens med hjälp av ``%%s``."
+    },
+    "readback": {
+      "other": "med ``extra(select={...})`` kan du nu escapa en bokstavlig ``%s``-sekvens med hjälp av ``%%s``."
+    }
+  },
+  {
+    "row": 21857,
+    "id": "o:django:p:django-docs:r:releases:s:2880787a4cfd7d05ec2303c4b79eacf8:l:sv",
+    "source": {
+      "other": "In order to make built-in template filters that output HTML \"safe by default\" when calling them in Python code, the following functions in ``django.template.defaultfilters`` have been changed to automatically escape their input value:"
+    },
+    "old": {
+      "other": "För att göra inbyggda mallfilter som matar ut HTML \"säkra som standard\" när de anropas i Python-kod, har följande funktioner i ``django.template.defaultfilters`` ändrats för att automatiskt undkomma deras ingångsvärde:"
+    },
+    "new": {
+      "other": "För att göra inbyggda mallfilter som matar ut HTML \"säkra som standard\" när de anropas i Python-kod, har följande funktioner i ``django.template.defaultfilters`` ändrats för att automatiskt escapa deras ingångsvärde:"
+    },
+    "readback": {
+      "other": "För att göra inbyggda mallfilter som matar ut HTML \"säkra som standard\" när de anropas i Python-kod, har följande funktioner i ``django.template.defaultfilters`` ändrats för att automatiskt escapa deras ingångsvärde:"
+    }
+  },
+  {
+    "row": 29502,
+    "id": "o:django:p:django-docs:r:topics:s:2cf88db53917794761fcc78bc818660c:l:sv",
+    "source": {
+      "other": "The field lookups that equate to ``LIKE`` SQL statements (``iexact``, ``contains``, ``icontains``, ``startswith``, ``istartswith``, ``endswith`` and ``iendswith``) will automatically escape the two special characters used in ``LIKE`` statements -- the percent sign and the underscore. (In a ``LIKE`` statement, the percent sign signifies a multiple-character wildcard and the underscore signifies a single-character wildcard.)"
+    },
+    "old": {
+      "other": "De fältuppslagningar som motsvarar ``LIKE`` SQL-satser (``iexact``, ``contains``, ``icontains``, ``startswith``, ``istartswith``, ``endswith`` och ``iendswith``) kommer automatiskt att undkomma de två specialtecken som används i ``LIKE``-satser - procenttecknet och understrecket. (I en ``LIKE``-sats betyder procenttecknet ett jokertecken med flera tecken och understreckaren ett jokertecken med ett tecken)"
+    },
+    "new": {
+      "other": "De fältuppslagningar som motsvarar ``LIKE`` SQL-satser (``iexact``, ``contains``, ``icontains``, ``startswith``, ``istartswith``, ``endswith`` och ``iendswith``) kommer automatiskt att escapa de två specialtecken som används i ``LIKE``-satser - procenttecknet och understrecket. (I en ``LIKE``-sats betyder procenttecknet ett jokertecken med flera tecken och understreckaren ett jokertecken med ett tecken)"
+    },
+    "readback": {
+      "other": "De fältuppslagningar som motsvarar ``LIKE`` SQL-satser (``iexact``, ``contains``, ``icontains``, ``startswith``, ``istartswith``, ``endswith`` och ``iendswith``) kommer automatiskt att escapa de två specialtecken som används i ``LIKE``-satser - procenttecknet och understrecket. (I en ``LIKE``-sats betyder procenttecknet ett jokertecken med flera tecken och understreckaren ett jokertecken med ett tecken)"
+    }
+  },
+  {
+    "row": 29734,
+    "id": "o:django:p:django-docs:r:topics:s:75070ce3ab6cf7ab6a393e395314d8fa:l:sv",
+    "source": {
+      "other": "You should be very careful whenever you write raw SQL. Every time you use it, you should properly escape any parameters that the user can control by using ``params`` in order to protect against SQL injection attacks. Please read more about :ref:`SQL injection protection <sql-injection-protection>`."
+    },
+    "old": {
+      "other": "Du bör vara mycket försiktig när du skriver rå SQL. Varje gång du använder det bör du på rätt sätt undkomma alla parametrar som användaren kan kontrollera genom att använda ``params`` för att skydda mot SQL-injektionsattacker. Läs gärna mer om :ref:`SQL injection protection <sql-injection-protection>`."
+    },
+    "new": {
+      "other": "Du bör vara mycket försiktig när du skriver rå SQL. Varje gång du använder det bör du på rätt sätt escapa alla parametrar som användaren kan kontrollera genom att använda ``params`` för att skydda mot SQL-injektionsattacker. Läs gärna mer om :ref:`SQL injection protection <sql-injection-protection>`."
+    },
+    "readback": {
+      "other": "Du bör vara mycket försiktig när du skriver rå SQL. Varje gång du använder det bör du på rätt sätt escapa alla parametrar som användaren kan kontrollera genom att använda ``params`` för att skydda mot SQL-injektionsattacker. Läs gärna mer om :ref:`SQL injection protection <sql-injection-protection>`."
+    }
+  },
+  {
+    "row": 31933,
+    "id": "o:django:p:django-docs:r:topics:s:e7a8840895cd4d6edb84fe99c615b00c:l:sv",
+    "source": {
+      "other": "To workaround this, you can escape percent signs by adding a second percent sign::"
+    },
+    "old": {
+      "other": "För att kringgå detta kan du undkomma procenttecken genom att lägga till ett andra procenttecken::"
+    },
+    "new": {
+      "other": "För att kringgå detta kan du escapa procenttecken genom att lägga till ett andra procenttecken::"
+    },
+    "readback": {
+      "other": "För att kringgå detta kan du escapa procenttecken genom att lägga till ett andra procenttecken::"
+    }
+  },
+  {
+    "row": 3339,
+    "id": "o:django:p:django-docs:r:internals:s:b55a14e1bae2f8d8d186e0f6385ea26e:l:sv",
+    "source": {
+      "other": "The :ttag:`cycle` and :ttag:`firstof` template tags will auto-escape their arguments. In 1.6 and 1.7, this behavior is provided by the version of these tags in the ``future`` template tag library."
+    },
+    "old": {
+      "other": "Malltaggarna :ttag:`cycle` och :ttag:`firstof` kommer automatiskt att utläsa sina argument. I 1.6 och 1.7 tillhandahålls detta beteende av versionen av dessa taggar i malltaggbiblioteket ``future``."
+    },
+    "new": {
+      "other": "Malltaggarna :ttag:`cycle` och :ttag:`firstof` kommer automatiskt att escapa sina argument. I 1.6 och 1.7 tillhandahålls detta beteende av versionen av dessa taggar i malltaggbiblioteket ``future``."
+    },
+    "readback": {
+      "other": "Malltaggarna :ttag:`cycle` och :ttag:`firstof` kommer automatiskt att escapa sina argument. I 1.6 och 1.7 tillhandahålls detta beteende av versionen av dessa taggar i malltaggbiblioteket ``future``."
     }
   }
 ]
