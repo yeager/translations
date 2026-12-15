@@ -159258,7 +159258,9 @@
     "source_forms": {
       "other": "This directive influences only the LaTeX output, and only for the next table in source.  The mandatory argument is a column specification (known as an \"alignment preamble\" in LaTeX idiom).  Please refer to a LaTeX documentation, such as the `wiki page`_, for basics of such a column specification."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Direktivet påverkar bara LaTeX-utdata och endast nästa tabell i källan. Det obligatoriska argumentet är en kolumnspecifikation, på LaTeX-språk en ”alignment preamble”. Se exempelvis `wikisidan`_ för grunderna i en sådan specifikation."
+    },
     "reviewed_flag": false
   },
   {
@@ -159269,7 +159271,9 @@
     "source_forms": {
       "other": "Sphinx renders tables with at most 30 rows using ``tabulary`` (or ``tabular`` if at least one cell contains either a code-block or a nested table), and those with more rows with ``longtable``.  The advantage of using ``tabulary`` is that it tries to compute automatically (internally to LaTeX) suitable column widths."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Sphinx återger tabeller med högst 30 rader med ``tabulary`` eller ``tabular`` om minst en cell innehåller ett kodblock eller en nästlad tabell. Tabeller med fler rader återges med ``longtable``. Fördelen med ``tabulary`` är att det försöker beräkna lämpliga kolumnbredder automatiskt i LaTeX."
+    },
     "reviewed_flag": false
   },
   {
@@ -159280,7 +159284,9 @@
     "source_forms": {
       "other": "The ``tabulary`` algorithm often works well, but in some cases when a cell contains long paragraphs, the column will be given a large width and other columns whose cells contain only single words may end up too narrow.  The :rst:dir:`tabularcolumns` can help solve this via providing to LaTeX a custom \"alignment preamble\" (aka \"colspec\").  For example ``lJJ`` will be suitable for a three-columns table whose first column contains only single words and the other two have cells with long paragraphs."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Algoritmen i ``tabulary`` fungerar ofta bra, men en cell med långa stycken kan ge en bred kolumn och göra andra kolumner med enstaka ord för smala. Med :rst:dir:`tabularcolumns` kan du ange en egen kolumnspecifikation för LaTeX. Exempelvis passar ``lJJ`` för en tabell med tre kolumner där den första bara innehåller enstaka ord och de andra två har långa stycken."
+    },
     "reviewed_flag": false
   },
   {
@@ -159291,7 +159297,9 @@
     "source_forms": {
       "other": "Of course, a fully automated solution would be better, and it is still hoped for, but it is an intrinsic aspect of ``tabulary``, and the latter is in use by Sphinx ever since ``0.3``...  It looks as if solving the problem of squeezed columns could require substantial changes to that LaTeX package.  And no good alternative appears to exist, as of 2025."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "En helt automatisk lösning vore förstås bättre och är fortfarande önskvärd, men problemet är inneboende i ``tabulary``, som Sphinx har använt sedan version ``0.3``. Att lösa problemet med hoppressade kolumner kan kräva stora ändringar i LaTeX-paketet. Från och med 2025 verkar det inte finnas något bra alternativ."
+    },
     "reviewed_flag": false
   },
   {
@@ -159302,7 +159310,9 @@
     "source_forms": {
       "other": "A way to solve the issue for all tables at once, is to inject in the LaTeX preamble (see :confval:`latex_elements`) a command such as ``\\setlength{\\tymin}{1cm}`` which causes all columns to be at least ``1cm`` wide (not counting inter-column whitespace).  Currently, Sphinx configures ``\\tymin`` to allow room for three characters at least."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Ett sätt att lösa problemet för alla tabeller samtidigt är att lägga in ett kommando som ``\\setlength{\\tymin}{1cm}`` i LaTeX-preambeln (se :confval:`latex_elements`). Då blir alla kolumner minst ``1cm`` breda, utan att mellanrummen räknas in. För närvarande ställer Sphinx in ``\\tymin`` så att minst tre tecken får plats."
+    },
     "reviewed_flag": false
   },
   {
@@ -159324,7 +159334,9 @@
     "source_forms": {
       "other": "This is used in Sphinx own PDF docs at :ref:`dev-deprecated-apis`. Regarding column widths, this \"colspec\" achieves the same as would ``:widths:`` option set to ``40 10 12 38`` but it injects extra effects."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Detta används i Sphinx egen PDF-dokumentation på :ref:`dev-deprecated-apis`. För kolumnbredderna ger denna specifikation samma resultat som alternativet ``:widths:`` med värdet ``40 10 12 38``, men den har ytterligare effekter."
+    },
     "reviewed_flag": false
   },
   {
@@ -159335,7 +159347,9 @@
     "source_forms": {
       "other": "In case both :rst:dir:`tabularcolumns` and ``:widths:`` option of table directives are used, ``:widths:`` option will be ignored by the LaTeX builder.  Of course it is obeyed by other builders."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Om både :rst:dir:`tabularcolumns` och alternativet ``:widths:`` för tabelldirektiven används ignorerar LaTeX-byggaren ``:widths:``. Övriga byggare följer alternativet."
+    },
     "reviewed_flag": false
   },
   {
@@ -159346,7 +159360,9 @@
     "source_forms": {
       "other": "Literal blocks do not work at all with ``tabulary`` and Sphinx will then fall back to ``tabular`` LaTeX environment.  It will employ the :rst:dir:`tabularcolumns` specification in that case only if it contains no usage of the ``tabulary`` specific column types (which are ``L``, ``R``, ``C`` and ``J``)."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Bokstavliga block fungerar inte alls med ``tabulary`` och Sphinx använder då LaTeX-miljön ``tabular`` i stället. Specifikationen från :rst:dir:`tabularcolumns` används då bara om den inte innehåller några kolumntyper som är specifika för ``tabulary``, det vill säga ``L``, ``R``, ``C`` och ``J``."
+    },
     "reviewed_flag": false
   },
   {
@@ -159357,7 +159373,9 @@
     "source_forms": {
       "other": "Besides the LaTeX ``l``, ``r``, ``c`` and ``p{width}`` column specifiers, and the ``tabulary`` specific ``L``, ``R``, ``C`` and ``J``, one can also use (with all table types) ``\\X{a}{b}`` which configures the column width to be a fraction ``a/b`` of the total line width and ``\\Y{f}`` where ``f`` is a decimal: for example ``\\Y{0.2}`` means that the column will occupy ``0.2`` times the line width."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Utöver LaTeX kolumnspecifikationer ``l``, ``r``, ``c`` och ``p{width}`` och de ``tabulary``-specifika ``L``, ``R``, ``C`` och ``J`` kan du för alla tabelltyper använda ``\\X{a}{b}``, som anger kolumnbredden som andelen ``a/b`` av hela radbredden, och ``\\Y{f}``, där ``f`` är ett decimaltal. Exempelvis ger ``\\Y{0.2}`` kolumnen ``0.2`` gånger radbredden."
+    },
     "reviewed_flag": false
   },
   {
@@ -159368,7 +159386,9 @@
     "source_forms": {
       "other": "Sphinx uses ``J`` (justified) by default with ``tabulary``, not ``L`` (flushed-left).  To revert, include ``\\newcolumntype{T}{L}`` in the LaTeX preamble, as in fact Sphinx uses ``T`` and sets it by default to be an alias of ``J``."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Sphinx använder som standard ``J`` (marginaljustering) med ``tabulary``, inte ``L`` (vänsterjustering). För att återgå till vänsterjustering lägger du till ``\\newcolumntype{T}{L}`` i LaTeX-preambeln. Sphinx använder faktiskt ``T`` och anger det som ett alias för ``J`` som standard."
+    },
     "reviewed_flag": false
   },
   {
@@ -159379,7 +159399,9 @@
     "source_forms": {
       "other": "Formerly, Sphinx did not use ``tabulary`` if the table had at least one cell containing \"problematic\" elements such as lists, object descriptions, blockquotes (etc...) because such contents are not out-of-the-box compatible with ``tabulary``.  At ``9.0`` a technique, which was already in use for merged cells, was extended to such cases, and the sole \"problematic\" contents are code-blocks and nested tables.  So tables containing (only) cells with multiple paragraphs, bullet or enumerated lists, or line blocks, will now better fit to their contents (if not rendered by ``longtable``).  Cells with object descriptions or admonitions will still have a tendency to induce the table to fill the full text area width, but columns in that table with no such contents will be tighter."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Tidigare använde Sphinx inte ``tabulary`` om minst en cell innehöll ”problematiska” element som listor, objektbeskrivningar eller blockcitat, eftersom sådant innehåll inte stöds direkt av ``tabulary``. I version ``9.0`` utökades en teknik som redan användes för sammanslagna celler till sådana fall. Nu är bara kodblock och nästlade tabeller problematiska. Tabeller med enbart celler som innehåller flera stycken, punktlistor, numrerade listor eller radblock anpassas därför bättre efter innehållet om de inte återges med ``longtable``. Celler med objektbeskrivningar eller anmärkningar får fortfarande ofta tabellen att fylla hela textbredden, men kolumner utan sådant innehåll blir smalare."
+    },
     "reviewed_flag": false
   },
   {
@@ -159390,7 +159412,9 @@
     "source_forms": {
       "other": "To force usage of the LaTeX ``longtable`` environment pass ``longtable`` as a ``:class:`` option to :dudir:`table`, :dudir:`csv-table`, or :dudir:`list-table`.  Use :ref:`rst-class <rstclass>` for other tables."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "För att tvinga fram LaTeX-miljön ``longtable`` anger du ``longtable`` som alternativet ``:class:`` för :dudir:`table`, :dudir:`csv-table` eller :dudir:`list-table`. Se :ref:`rst-class <rstclass>` för andra tabeller."
+    },
     "reviewed_flag": false
   },
   {
@@ -159414,7 +159438,9 @@
     "source_forms": {
       "other": "The input language for mathematics is LaTeX markup.  This is the de-facto standard for plain-text math notation and has the added advantage that no further translation is necessary when building LaTeX output."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Matematik anges med LaTeX-markering. Det är den etablerade standarden för matematisk notation i ren text och har fördelen att ingen ytterligare konvertering behövs när LaTeX-utdata byggs."
+    },
     "reviewed_flag": false
   },
   {
@@ -159425,7 +159451,9 @@
     "source_forms": {
       "other": "Keep in mind that when you put math markup in **Python docstrings** read by :mod:`autodoc <sphinx.ext.autodoc>`, you either have to double all backslashes, or use Python raw strings (``r\"raw\"``)."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Om du skriver matematik i **Python-dokumentationssträngar** som läses av :mod:`autodoc <sphinx.ext.autodoc>` måste du antingen dubblera alla omvända snedstreck eller använda råa Python-strängar (``r\"raw\"``)."
+    },
     "reviewed_flag": false
   },
   {
@@ -159447,7 +159475,9 @@
     "source_forms": {
       "other": "The directive supports multiple equations, which should be separated by a blank line::"
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Direktivet stöder flera ekvationer som bör skiljas åt med en tom rad::"
+    },
     "reviewed_flag": false
   },
   {
@@ -159458,7 +159488,9 @@
     "source_forms": {
       "other": "In addition, each single equation is set within a ``split`` environment, which means that you can have multiple aligned lines in an equation, aligned at ``&`` and separated by ``\\\\``::"
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Dessutom placeras varje enskild ekvation i en ``split``-miljö. Det innebär att en ekvation kan ha flera justerade rader som anpassas vid ``&`` och skiljs åt med ``\\\\``::"
+    },
     "reviewed_flag": false
   },
   {
@@ -159480,7 +159512,9 @@
     "source_forms": {
       "other": "When the math is only one line of text, it can also be given as a directive argument::"
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "När matematiken bara består av en textrad kan den också anges som direktivargument::"
+    },
     "reviewed_flag": false
   },
   {
@@ -159491,7 +159525,9 @@
     "source_forms": {
       "other": "Normally, equations are not numbered.  If you want your equation to get a number, use the ``label`` option.  When given, it selects an internal label for the equation, by which it can be cross-referenced, and causes an equation number to be issued.  See :rst:role:`eq` for an example.  The numbering style depends on the output format."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Ekvationer numreras normalt inte. Om du vill numrera en ekvation använder du alternativet ``label``. Det anger en intern etikett som kan användas för korsreferenser och gör att ekvationen får ett nummer. Se :rst:role:`eq` för ett exempel. Numreringsstilen beror på utdataformatet."
+    },
     "reviewed_flag": false
   },
   {
@@ -159502,7 +159538,9 @@
     "source_forms": {
       "other": "Prevent wrapping of the given math in a math environment. When you give this option, you must make sure yourself that the math is properly set up. For example::"
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Förhindra att matematiken omsluts av en matematikmiljö. Om du anger detta alternativ måste du själv se till att matematiken är korrekt uppställd. Exempelvis::"
+    },
     "reviewed_flag": false
   },
   {
@@ -159524,7 +159562,9 @@
     "source_forms": {
       "other": "The previous name has been retained as an alias, but will be deprecated and removed in a future version of Sphinx."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Det tidigare namnet finns kvar som alias men kommer att fasas ut och tas bort i en framtida Sphinx-version."
+    },
     "reviewed_flag": false
   },
   {
@@ -159568,7 +159608,9 @@
     "source_forms": {
       "other": "Explains how to configure LaTeX builder to support Unicode literals in math mark-up."
     },
-    "target_forms": {},
+    "target_forms": {
+      "other": "Förklarar hur LaTeX-byggaren konfigureras för att stödja bokstavliga Unicode-tecken i matematisk formatering."
+    },
     "reviewed_flag": false
   },
   {

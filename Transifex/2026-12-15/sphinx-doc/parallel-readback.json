@@ -1,338 +1,296 @@
 [
   {
-    "row": 12244,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:d4676aef45f4db78953d8a1ea2154bde:l:sv",
+    "row": 12292,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:f50e9539bce1589d406fd66374f13188:l:sv",
     "source": {
-      "other": "This directive contains five entries, which will be converted to entries in the generated index which link to the exact location of the index statement (or, in case of offline media, the corresponding page number)."
+      "other": "This directive influences only the LaTeX output, and only for the next table in source.  The mandatory argument is a column specification (known as an \"alignment preamble\" in LaTeX idiom).  Please refer to a LaTeX documentation, such as the `wiki page`_, for basics of such a column specification."
     },
     "old": {},
     "new": {
-      "other": "Direktivet innehåller fem poster som konverteras till poster i det genererade indexet. De länkar till den exakta platsen för indexangivelsen eller motsvarande sidnummer i material för offlinebruk."
+      "other": "Direktivet påverkar bara LaTeX-utdata och endast nästa tabell i källan. Det obligatoriska argumentet är en kolumnspecifikation, på LaTeX-språk en ”alignment preamble”. Se exempelvis `wikisidan`_ för grunderna i en sådan specifikation."
     },
     "readback": {
-      "other": "Direktivet innehåller fem poster som konverteras till poster i det genererade indexet. De länkar till den exakta platsen för indexangivelsen eller motsvarande sidnummer i material för offlinebruk."
+      "other": "Direktivet påverkar bara LaTeX-utdata och endast nästa tabell i källan. Det obligatoriska argumentet är en kolumnspecifikation, på LaTeX-språk en ”alignment preamble”. Se exempelvis `wikisidan`_ för grunderna i en sådan specifikation."
     }
   },
   {
-    "row": 12245,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:015dd0c57e717488cbf8f17c328d538e:l:sv",
+    "row": 12293,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:5ef096d0aed638539e2de53281e40f5d:l:sv",
     "source": {
-      "other": "Since index directives generate cross-reference targets at their location in the source, it makes sense to put them *before* the thing they refer to -- e.g. a heading, as in the example above."
+      "other": "Sphinx renders tables with at most 30 rows using ``tabulary`` (or ``tabular`` if at least one cell contains either a code-block or a nested table), and those with more rows with ``longtable``.  The advantage of using ``tabulary`` is that it tries to compute automatically (internally to LaTeX) suitable column widths."
     },
     "old": {},
     "new": {
-      "other": "Eftersom indexdirektiven skapar korsreferensmål där de står i källan är det lämpligt att placera dem *före* det de refererar till, exempelvis en rubrik som i exemplet ovan."
+      "other": "Sphinx återger tabeller med högst 30 rader med ``tabulary`` eller ``tabular`` om minst en cell innehåller ett kodblock eller en nästlad tabell. Tabeller med fler rader återges med ``longtable``. Fördelen med ``tabulary`` är att det försöker beräkna lämpliga kolumnbredder automatiskt i LaTeX."
     },
     "readback": {
-      "other": "Eftersom indexdirektiven skapar korsreferensmål där de står i källan är det lämpligt att placera dem *före* det de refererar till, exempelvis en rubrik som i exemplet ovan."
+      "other": "Sphinx återger tabeller med högst 30 rader med ``tabulary`` eller ``tabular`` om minst en cell innehåller ett kodblock eller en nästlad tabell. Tabeller med fler rader återges med ``longtable``. Fördelen med ``tabulary`` är att det försöker beräkna lämpliga kolumnbredder automatiskt i LaTeX."
     }
   },
   {
-    "row": 12248,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:944ab721c55ff91f1e92e443a2ea35da:l:sv",
+    "row": 12294,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:842880202bf9711126f5a3b9c14d527a:l:sv",
     "source": {
-      "other": "Creates a single index entry. Can be made a sub-entry by separating the sub-entry text with a semicolon (this notation is also used below to describe what entries are created). Examples:"
+      "other": "The ``tabulary`` algorithm often works well, but in some cases when a cell contains long paragraphs, the column will be given a large width and other columns whose cells contain only single words may end up too narrow.  The :rst:dir:`tabularcolumns` can help solve this via providing to LaTeX a custom \"alignment preamble\" (aka \"colspec\").  For example ``lJJ`` will be suitable for a three-columns table whose first column contains only single words and the other two have cells with long paragraphs."
     },
     "old": {},
     "new": {
-      "other": "Skapar en enda indexpost. Den kan göras till en underpost genom att avskilja underpostens text med ett semikolon. Samma notation används nedan för att beskriva vilka poster som skapas. Exempel:"
+      "other": "Algoritmen i ``tabulary`` fungerar ofta bra, men en cell med långa stycken kan ge en bred kolumn och göra andra kolumner med enstaka ord för smala. Med :rst:dir:`tabularcolumns` kan du ange en egen kolumnspecifikation för LaTeX. Exempelvis passar ``lJJ`` för en tabell med tre kolumner där den första bara innehåller enstaka ord och de andra två har långa stycken."
     },
     "readback": {
-      "other": "Skapar en enda indexpost. Den kan göras till en underpost genom att avskilja underpostens text med ett semikolon. Samma notation används nedan för att beskriva vilka poster som skapas. Exempel:"
+      "other": "Algoritmen i ``tabulary`` fungerar ofta bra, men en cell med långa stycken kan ge en bred kolumn och göra andra kolumner med enstaka ord för smala. Med :rst:dir:`tabularcolumns` kan du ange en egen kolumnspecifikation för LaTeX. Exempelvis passar ``lJJ`` för en tabell med tre kolumner där den första bara innehåller enstaka ord och de andra två har långa stycken."
     }
   },
   {
-    "row": 12250,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:cbe5b116335dfe1d3a6b89f95a631048:l:sv",
+    "row": 12295,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:8aa5c4697ce0f50704c2cc1a1b2659ea:l:sv",
     "source": {
-      "other": "``single: execution; context`` creates an sub-entry of ``execution`` labelled ``context``."
+      "other": "Of course, a fully automated solution would be better, and it is still hoped for, but it is an intrinsic aspect of ``tabulary``, and the latter is in use by Sphinx ever since ``0.3``...  It looks as if solving the problem of squeezed columns could require substantial changes to that LaTeX package.  And no good alternative appears to exist, as of 2025."
     },
     "old": {},
     "new": {
-      "other": "``single: execution; context`` skapar en underpost till ``execution`` med namnet ``context``."
+      "other": "En helt automatisk lösning vore förstås bättre och är fortfarande önskvärd, men problemet är inneboende i ``tabulary``, som Sphinx har använt sedan version ``0.3``. Att lösa problemet med hoppressade kolumner kan kräva stora ändringar i LaTeX-paketet. Från och med 2025 verkar det inte finnas något bra alternativ."
     },
     "readback": {
-      "other": "``single: execution; context`` skapar en underpost till ``execution`` med namnet ``context``."
+      "other": "En helt automatisk lösning vore förstås bättre och är fortfarande önskvärd, men problemet är inneboende i ``tabulary``, som Sphinx har använt sedan version ``0.3``. Att lösa problemet med hoppressade kolumner kan kräva stora ändringar i LaTeX-paketet. Från och med 2025 verkar det inte finnas något bra alternativ."
     }
   },
   {
-    "row": 12252,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:0ffaa968732cee20adff9bf0afe624f8:l:sv",
+    "row": 12296,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:f66dc076e07493c75500426311a633c4:l:sv",
     "source": {
-      "other": "A shortcut to create two index entries. The pair of values must be separated by a semicolon. Example:"
+      "other": "A way to solve the issue for all tables at once, is to inject in the LaTeX preamble (see :confval:`latex_elements`) a command such as ``\\setlength{\\tymin}{1cm}`` which causes all columns to be at least ``1cm`` wide (not counting inter-column whitespace).  Currently, Sphinx configures ``\\tymin`` to allow room for three characters at least."
     },
     "old": {},
     "new": {
-      "other": "En genväg för att skapa två indexposter. De två värdena måste skiljas åt med semikolon. Exempel:"
+      "other": "Ett sätt att lösa problemet för alla tabeller samtidigt är att lägga in ett kommando som ``\\setlength{\\tymin}{1cm}`` i LaTeX-preambeln (se :confval:`latex_elements`). Då blir alla kolumner minst ``1cm`` breda, utan att mellanrummen räknas in. För närvarande ställer Sphinx in ``\\tymin`` så att minst tre tecken får plats."
     },
     "readback": {
-      "other": "En genväg för att skapa två indexposter. De två värdena måste skiljas åt med semikolon. Exempel:"
+      "other": "Ett sätt att lösa problemet för alla tabeller samtidigt är att lägga in ett kommando som ``\\setlength{\\tymin}{1cm}`` i LaTeX-preambeln (se :confval:`latex_elements`). Då blir alla kolumner minst ``1cm`` breda, utan att mellanrummen räknas in. För närvarande ställer Sphinx in ``\\tymin`` så att minst tre tecken får plats."
     }
   },
   {
-    "row": 12253,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:fc41c5cae865ca077d9c623807455a9f:l:sv",
+    "row": 12298,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:e68dea742ec6528ee93d090b65e59645:l:sv",
     "source": {
-      "other": "This would create two index entries; ``loop; statement`` and ``statement; loop``."
+      "other": "This is used in Sphinx own PDF docs at :ref:`dev-deprecated-apis`. Regarding column widths, this \"colspec\" achieves the same as would ``:widths:`` option set to ``40 10 12 38`` but it injects extra effects."
     },
     "old": {},
     "new": {
-      "other": "Detta skulle skapa två indexposter, ``loop; statement`` och ``statement; loop``."
+      "other": "Detta används i Sphinx egen PDF-dokumentation på :ref:`dev-deprecated-apis`. För kolumnbredderna ger denna specifikation samma resultat som alternativet ``:widths:`` med värdet ``40 10 12 38``, men den har ytterligare effekter."
     },
     "readback": {
-      "other": "Detta skulle skapa två indexposter, ``loop; statement`` och ``statement; loop``."
+      "other": "Detta används i Sphinx egen PDF-dokumentation på :ref:`dev-deprecated-apis`. För kolumnbredderna ger denna specifikation samma resultat som alternativet ``:widths:`` med värdet ``40 10 12 38``, men den har ytterligare effekter."
     }
   },
   {
-    "row": 12255,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:ac43ad5104f146b673f73cfca976bd1f:l:sv",
+    "row": 12299,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:7b1bf4d14226e3443d0f8137f6f35a88:l:sv",
     "source": {
-      "other": "A shortcut to create three index entries. All three values must be separated by a semicolon. Example:"
+      "other": "In case both :rst:dir:`tabularcolumns` and ``:widths:`` option of table directives are used, ``:widths:`` option will be ignored by the LaTeX builder.  Of course it is obeyed by other builders."
     },
     "old": {},
     "new": {
-      "other": "En genväg för att skapa tre indexposter. Alla tre värden måste skiljas åt med semikolon. Exempel:"
+      "other": "Om både :rst:dir:`tabularcolumns` och alternativet ``:widths:`` för tabelldirektiven används ignorerar LaTeX-byggaren ``:widths:``. Övriga byggare följer alternativet."
     },
     "readback": {
-      "other": "En genväg för att skapa tre indexposter. Alla tre värden måste skiljas åt med semikolon. Exempel:"
+      "other": "Om både :rst:dir:`tabularcolumns` och alternativet ``:widths:`` för tabelldirektiven används ignorerar LaTeX-byggaren ``:widths:``. Övriga byggare följer alternativet."
     }
   },
   {
-    "row": 12256,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:961b2fff00b590218db61832abc450c6:l:sv",
+    "row": 12300,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:4b599ac6619fb6e78ff9adfde4fe0e52:l:sv",
     "source": {
-      "other": "This would create three index entries; ``module; search path``, ``search; path, module``, and ``path; module search``."
+      "other": "Literal blocks do not work at all with ``tabulary`` and Sphinx will then fall back to ``tabular`` LaTeX environment.  It will employ the :rst:dir:`tabularcolumns` specification in that case only if it contains no usage of the ``tabulary`` specific column types (which are ``L``, ``R``, ``C`` and ``J``)."
     },
     "old": {},
     "new": {
-      "other": "Detta skulle skapa tre indexposter, ``module; search path``, ``search; path, module`` och ``path; module search``."
+      "other": "Bokstavliga block fungerar inte alls med ``tabulary`` och Sphinx använder då LaTeX-miljön ``tabular`` i stället. Specifikationen från :rst:dir:`tabularcolumns` används då bara om den inte innehåller några kolumntyper som är specifika för ``tabulary``, det vill säga ``L``, ``R``, ``C`` och ``J``."
     },
     "readback": {
-      "other": "Detta skulle skapa tre indexposter, ``module; search path``, ``search; path, module`` och ``path; module search``."
+      "other": "Bokstavliga block fungerar inte alls med ``tabulary`` och Sphinx använder då LaTeX-miljön ``tabular`` i stället. Specifikationen från :rst:dir:`tabularcolumns` används då bara om den inte innehåller några kolumntyper som är specifika för ``tabulary``, det vill säga ``L``, ``R``, ``C`` och ``J``."
     }
   },
   {
-    "row": 12259,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:01e153163af39c0f414cd75d19d9fdb8:l:sv",
+    "row": 12301,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:bcf3f955b1c4270a38c2d768b7c969fb:l:sv",
     "source": {
-      "other": "This would create an index entry referring from ``entry`` to ``other`` (i.e. 'entry': See 'other')."
+      "other": "Besides the LaTeX ``l``, ``r``, ``c`` and ``p{width}`` column specifiers, and the ``tabulary`` specific ``L``, ``R``, ``C`` and ``J``, one can also use (with all table types) ``\\X{a}{b}`` which configures the column width to be a fraction ``a/b`` of the total line width and ``\\Y{f}`` where ``f`` is a decimal: for example ``\\Y{0.2}`` means that the column will occupy ``0.2`` times the line width."
     },
     "old": {},
     "new": {
-      "other": "Detta skulle skapa en indexpost som hänvisar från ``entry`` till ``other``, alltså ”entry”: Se ”other”."
+      "other": "Utöver LaTeX kolumnspecifikationer ``l``, ``r``, ``c`` och ``p{width}`` och de ``tabulary``-specifika ``L``, ``R``, ``C`` och ``J`` kan du för alla tabelltyper använda ``\\X{a}{b}``, som anger kolumnbredden som andelen ``a/b`` av hela radbredden, och ``\\Y{f}``, där ``f`` är ett decimaltal. Exempelvis ger ``\\Y{0.2}`` kolumnen ``0.2`` gånger radbredden."
     },
     "readback": {
-      "other": "Detta skulle skapa en indexpost som hänvisar från ``entry`` till ``other``, alltså ”entry”: Se ”other”."
+      "other": "Utöver LaTeX kolumnspecifikationer ``l``, ``r``, ``c`` och ``p{width}`` och de ``tabulary``-specifika ``L``, ``R``, ``C`` och ``J`` kan du för alla tabelltyper använda ``\\X{a}{b}``, som anger kolumnbredden som andelen ``a/b`` av hela radbredden, och ``\\Y{f}``, där ``f`` är ett decimaltal. Exempelvis ger ``\\Y{0.2}`` kolumnen ``0.2`` gånger radbredden."
     }
   },
   {
-    "row": 12263,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:8af286b8bd6659491c46cf5fc28f759e:l:sv",
+    "row": 12302,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:84944b9e1df34853ce4268ed08c0c38e:l:sv",
     "source": {
-      "other": "These **deprecated** shortcuts all create two index entries. For example, ``module: hashlib`` creates the entries ``module; hashlib`` and ``hashlib; module``."
+      "other": "Sphinx uses ``J`` (justified) by default with ``tabulary``, not ``L`` (flushed-left).  To revert, include ``\\newcolumntype{T}{L}`` in the LaTeX preamble, as in fact Sphinx uses ``T`` and sets it by default to be an alias of ``J``."
     },
     "old": {},
     "new": {
-      "other": "Dessa **utfasade** genvägar skapar alla två indexposter. Exempelvis skapar ``module: hashlib`` posterna ``module; hashlib`` och ``hashlib; module``."
+      "other": "Sphinx använder som standard ``J`` (marginaljustering) med ``tabulary``, inte ``L`` (vänsterjustering). För att återgå till vänsterjustering lägger du till ``\\newcolumntype{T}{L}`` i LaTeX-preambeln. Sphinx använder faktiskt ``T`` och anger det som ett alias för ``J`` som standard."
     },
     "readback": {
-      "other": "Dessa **utfasade** genvägar skapar alla två indexposter. Exempelvis skapar ``module: hashlib`` posterna ``module; hashlib`` och ``hashlib; module``."
+      "other": "Sphinx använder som standard ``J`` (marginaljustering) med ``tabulary``, inte ``L`` (vänsterjustering). För att återgå till vänsterjustering lägger du till ``\\newcolumntype{T}{L}`` i LaTeX-preambeln. Sphinx använder faktiskt ``T`` och anger det som ett alias för ``J`` som standard."
     }
   },
   {
-    "row": 12265,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:25019192dbfdd68774ec76bdb1bcce48:l:sv",
+    "row": 12303,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:19f531fe6caa14612eb3b3808c577aa0:l:sv",
     "source": {
-      "other": "Removal version set to Sphinx 9.0. Using these entry types will now emit warnings with the ``index`` category."
+      "other": "Formerly, Sphinx did not use ``tabulary`` if the table had at least one cell containing \"problematic\" elements such as lists, object descriptions, blockquotes (etc...) because such contents are not out-of-the-box compatible with ``tabulary``.  At ``9.0`` a technique, which was already in use for merged cells, was extended to such cases, and the sole \"problematic\" contents are code-blocks and nested tables.  So tables containing (only) cells with multiple paragraphs, bullet or enumerated lists, or line blocks, will now better fit to their contents (if not rendered by ``longtable``).  Cells with object descriptions or admonitions will still have a tendency to induce the table to fill the full text area width, but columns in that table with no such contents will be tighter."
     },
     "old": {},
     "new": {
-      "other": "Versionen för borttagning har satts till Sphinx 9.0. Dessa posttyper ger nu varningar i kategorin ``index``."
+      "other": "Tidigare använde Sphinx inte ``tabulary`` om minst en cell innehöll ”problematiska” element som listor, objektbeskrivningar eller blockcitat, eftersom sådant innehåll inte stöds direkt av ``tabulary``. I version ``9.0`` utökades en teknik som redan användes för sammanslagna celler till sådana fall. Nu är bara kodblock och nästlade tabeller problematiska. Tabeller med enbart celler som innehåller flera stycken, punktlistor, numrerade listor eller radblock anpassas därför bättre efter innehållet om de inte återges med ``longtable``. Celler med objektbeskrivningar eller anmärkningar får fortfarande ofta tabellen att fylla hela textbredden, men kolumner utan sådant innehåll blir smalare."
     },
     "readback": {
-      "other": "Versionen för borttagning har satts till Sphinx 9.0. Dessa posttyper ger nu varningar i kategorin ``index``."
+      "other": "Tidigare använde Sphinx inte ``tabulary`` om minst en cell innehöll ”problematiska” element som listor, objektbeskrivningar eller blockcitat, eftersom sådant innehåll inte stöds direkt av ``tabulary``. I version ``9.0`` utökades en teknik som redan användes för sammanslagna celler till sådana fall. Nu är bara kodblock och nästlade tabeller problematiska. Tabeller med enbart celler som innehåller flera stycken, punktlistor, numrerade listor eller radblock anpassas därför bättre efter innehållet om de inte återges med ``longtable``. Celler med objektbeskrivningar eller anmärkningar får fortfarande ofta tabellen att fylla hela textbredden, men kolumner utan sådant innehåll blir smalare."
     }
   },
   {
-    "row": 12266,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:cc2864e7bd8f794e993353c3e66aba30:l:sv",
+    "row": 12304,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:de2cdd20795d4b37885ceabe24a7c361:l:sv",
     "source": {
-      "other": "You can mark up \"main\" index entries by prefixing them with an exclamation mark.  The references to \"main\" entries are emphasized in the generated index.  For example, if two pages contain ::"
+      "other": "To force usage of the LaTeX ``longtable`` environment pass ``longtable`` as a ``:class:`` option to :dudir:`table`, :dudir:`csv-table`, or :dudir:`list-table`.  Use :ref:`rst-class <rstclass>` for other tables."
     },
     "old": {},
     "new": {
-      "other": "Du kan markera ”huvudposter” i indexet genom att sätta ett utropstecken framför dem. Hänvisningar till huvudposter framhävs i det genererade indexet. Om exempelvis två sidor innehåller::"
+      "other": "För att tvinga fram LaTeX-miljön ``longtable`` anger du ``longtable`` som alternativet ``:class:`` för :dudir:`table`, :dudir:`csv-table` eller :dudir:`list-table`. Se :ref:`rst-class <rstclass>` för andra tabeller."
     },
     "readback": {
-      "other": "Du kan markera ”huvudposter” i indexet genom att sätta ett utropstecken framför dem. Hänvisningar till huvudposter framhävs i det genererade indexet. Om exempelvis två sidor innehåller::"
+      "other": "För att tvinga fram LaTeX-miljön ``longtable`` anger du ``longtable`` som alternativet ``:class:`` för :dudir:`table`, :dudir:`csv-table` eller :dudir:`list-table`. Se :ref:`rst-class <rstclass>` för andra tabeller."
     }
   },
   {
-    "row": 12269,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:f2685b23f3bf7eea95f6ac399266560e:l:sv",
+    "row": 12306,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:2926524cda87149eb3935cc67a92e0fd:l:sv",
     "source": {
-      "other": "For index directives containing only \"single\" entries, there is a shorthand notation::"
+      "other": "The input language for mathematics is LaTeX markup.  This is the de-facto standard for plain-text math notation and has the added advantage that no further translation is necessary when building LaTeX output."
     },
     "old": {},
     "new": {
-      "other": "För indexdirektiv som bara innehåller poster av typen ”single” finns en kortare notation::"
+      "other": "Matematik anges med LaTeX-markering. Det är den etablerade standarden för matematisk notation i ren text och har fördelen att ingen ytterligare konvertering behövs när LaTeX-utdata byggs."
     },
     "readback": {
-      "other": "För indexdirektiv som bara innehåller poster av typen ”single” finns en kortare notation::"
+      "other": "Matematik anges med LaTeX-markering. Det är den etablerade standarden för matematisk notation i ren text och har fördelen att ingen ytterligare konvertering behövs när LaTeX-utdata byggs."
     }
   },
   {
-    "row": 12272,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:07eca592a55a03bdc95d665e361b3e89:l:sv",
+    "row": 12307,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:9805834cd70750cdf9acfd743255f249:l:sv",
     "source": {
-      "other": "While the :rst:dir:`index` directive is a block-level markup and links to the beginning of the next paragraph, there is also a corresponding role that sets the link target directly where it is used."
+      "other": "Keep in mind that when you put math markup in **Python docstrings** read by :mod:`autodoc <sphinx.ext.autodoc>`, you either have to double all backslashes, or use Python raw strings (``r\"raw\"``)."
     },
     "old": {},
     "new": {
-      "other": "Direktivet :rst:dir:`index` är blockformatering och länkar till början av nästa stycke. Det finns också en motsvarande roll som anger länkmålet direkt där den används."
+      "other": "Om du skriver matematik i **Python-dokumentationssträngar** som läses av :mod:`autodoc <sphinx.ext.autodoc>` måste du antingen dubblera alla omvända snedstreck eller använda råa Python-strängar (``r\"raw\"``)."
     },
     "readback": {
-      "other": "Direktivet :rst:dir:`index` är blockformatering och länkar till början av nästa stycke. Det finns också en motsvarande roll som anger länkmålet direkt där den används."
+      "other": "Om du skriver matematik i **Python-dokumentationssträngar** som läses av :mod:`autodoc <sphinx.ext.autodoc>` måste du antingen dubblera alla omvända snedstreck eller använda råa Python-strängar (``r\"raw\"``)."
     }
   },
   {
-    "row": 12273,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:c9ae4e3f37cc3edfe5304a428c2bf130:l:sv",
+    "row": 12309,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:874b1ee0b66f759cc4f46541db5cb47c:l:sv",
     "source": {
-      "other": "The content of the role can be a simple phrase, which is then kept in the text and used as an index entry.  It can also be a combination of text and index entry, styled like with explicit targets of cross-references.  In that case, the \"target\" part can be a full entry as described for the directive above.  For example::"
+      "other": "The directive supports multiple equations, which should be separated by a blank line::"
     },
     "old": {},
     "new": {
-      "other": "Rollens innehåll kan vara en enkel fras som behålls i texten och används som indexpost. Det kan också vara en kombination av text och indexpost, med samma stil som uttryckliga korsreferensmål. Måldelen kan då vara en fullständig post enligt beskrivningen av direktivet ovan. Exempelvis::"
+      "other": "Direktivet stöder flera ekvationer som bör skiljas åt med en tom rad::"
     },
     "readback": {
-      "other": "Rollens innehåll kan vara en enkel fras som behålls i texten och används som indexpost. Det kan också vara en kombination av text och indexpost, med samma stil som uttryckliga korsreferensmål. Måldelen kan då vara en fullständig post enligt beskrivningen av direktivet ovan. Exempelvis::"
+      "other": "Direktivet stöder flera ekvationer som bör skiljas åt med en tom rad::"
     }
   },
   {
-    "row": 12275,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:3e54d589f0ad67f9bd757d414c1e96fa:l:sv",
+    "row": 12310,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:18a183354859f6f1ff5eb71ec3373f2e:l:sv",
     "source": {
-      "other": "Include the content of the directive only if the *expression* is true.  The expression should consist of tags, like this::"
+      "other": "In addition, each single equation is set within a ``split`` environment, which means that you can have multiple aligned lines in an equation, aligned at ``&`` and separated by ``\\\\``::"
     },
     "old": {},
     "new": {
-      "other": "Inkludera direktivets innehåll bara om *expression* är sant. Uttrycket bör bestå av taggar, så här::"
+      "other": "Dessutom placeras varje enskild ekvation i en ``split``-miljö. Det innebär att en ekvation kan ha flera justerade rader som anpassas vid ``&`` och skiljs åt med ``\\\\``::"
     },
     "readback": {
-      "other": "Inkludera direktivets innehåll bara om *expression* är sant. Uttrycket bör bestå av taggar, så här::"
+      "other": "Dessutom placeras varje enskild ekvation i en ``split``-miljö. Det innebär att en ekvation kan ha flera justerade rader som anpassas vid ``&`` och skiljs åt med ``\\\\``::"
     }
   },
   {
-    "row": 12276,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:002873b7fcf86eb7292ca8835360eea2:l:sv",
+    "row": 12312,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:47b858806fc83b5e32150661faef90a1:l:sv",
     "source": {
-      "other": "Undefined tags are false, defined tags are true (tags can be defined via the :option:`--tag <sphinx-build --tag>` command-line option or within :file:`conf.py`, see :ref:`here <conf-tags>`). Boolean expressions (like ``(latex or html) and draft``) are supported and may use parentheses."
+      "other": "When the math is only one line of text, it can also be given as a directive argument::"
     },
     "old": {},
     "new": {
-      "other": "Odefinierade taggar är falska och definierade taggar sanna. Taggar kan definieras med kommandoradsalternativet :option:`--tag <sphinx-build --tag>` eller i :file:`conf.py`, se :ref:`här <conf-tags>`. Booleska uttryck som ``(latex or html) and draft`` stöds och kan använda parenteser."
+      "other": "När matematiken bara består av en textrad kan den också anges som direktivargument::"
     },
     "readback": {
-      "other": "Odefinierade taggar är falska och definierade taggar sanna. Taggar kan definieras med kommandoradsalternativet :option:`--tag <sphinx-build --tag>` eller i :file:`conf.py`, se :ref:`här <conf-tags>`. Booleska uttryck som ``(latex or html) and draft`` stöds och kan använda parenteser."
+      "other": "När matematiken bara består av en textrad kan den också anges som direktivargument::"
     }
   },
   {
-    "row": 12277,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:843c5e1ddef7909fa15b2b8fe6176489:l:sv",
+    "row": 12313,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:fdfada2dedf6858a2ecc5a03ec70c0af:l:sv",
     "source": {
-      "other": "The *format* and the *name* of the current builder (``html``, ``latex`` or ``text``) are always set as a tag [#]_.  To make the distinction between format and name explicit, they are also added with the prefix ``format_`` and ``builder_``, e.g. the epub builder defines the tags  ``html``, ``epub``, ``format_html`` and ``builder_epub``."
+      "other": "Normally, equations are not numbered.  If you want your equation to get a number, use the ``label`` option.  When given, it selects an internal label for the equation, by which it can be cross-referenced, and causes an equation number to be issued.  See :rst:role:`eq` for an example.  The numbering style depends on the output format."
     },
     "old": {},
     "new": {
-      "other": "Den aktuella byggarens *format* och *namn* (``html``, ``latex`` eller ``text``) anges alltid som taggar. [#]_ För att tydliggöra skillnaden läggs de också till med prefixen ``format_`` och ``builder_``. Epub-byggaren anger exempelvis taggarna ``html``, ``epub``, ``format_html`` och ``builder_epub``."
+      "other": "Ekvationer numreras normalt inte. Om du vill numrera en ekvation använder du alternativet ``label``. Det anger en intern etikett som kan användas för korsreferenser och gör att ekvationen får ett nummer. Se :rst:role:`eq` för ett exempel. Numreringsstilen beror på utdataformatet."
     },
     "readback": {
-      "other": "Den aktuella byggarens *format* och *namn* (``html``, ``latex`` eller ``text``) anges alltid som taggar. [#]_ För att tydliggöra skillnaden läggs de också till med prefixen ``format_`` och ``builder_``. Epub-byggaren anger exempelvis taggarna ``html``, ``epub``, ``format_html`` och ``builder_epub``."
+      "other": "Ekvationer numreras normalt inte. Om du vill numrera en ekvation använder du alternativet ``label``. Det anger en intern etikett som kan användas för korsreferenser och gör att ekvationen får ett nummer. Se :rst:role:`eq` för ett exempel. Numreringsstilen beror på utdataformatet."
     }
   },
   {
-    "row": 12278,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:ffad68f6794d886897e6344f41023a69:l:sv",
+    "row": 12314,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:bf0464ce7d53f170a95e7484e5e3288b:l:sv",
     "source": {
-      "other": "These standard tags are set *after* the configuration file is read, so they are not available there."
+      "other": "Prevent wrapping of the given math in a math environment. When you give this option, you must make sure yourself that the math is properly set up. For example::"
     },
     "old": {},
     "new": {
-      "other": "Dessa standardtaggar anges *efter* att konfigurationsfilen lästs in och är därför inte tillgängliga där."
+      "other": "Förhindra att matematiken omsluts av en matematikmiljö. Om du anger detta alternativ måste du själv se till att matematiken är korrekt uppställd. Exempelvis::"
     },
     "readback": {
-      "other": "Dessa standardtaggar anges *efter* att konfigurationsfilen lästs in och är därför inte tillgängliga där."
+      "other": "Förhindra att matematiken omsluts av en matematikmiljö. Om du anger detta alternativ måste du själv se till att matematiken är korrekt uppställd. Exempelvis::"
     }
   },
   {
-    "row": 12279,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:075c4d0b1a395e449c81610ef51022b2:l:sv",
+    "row": 12316,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:1562a345cb2dc3abe66c5013c58e1a2d:l:sv",
     "source": {
-      "other": "All tags must follow the standard Python identifier syntax as set out in the `Identifiers and keywords <https://docs.python.org/3/reference/lexical_analysis.html#identifiers>`_ documentation.  That is, a tag expression may only consist of tags that conform to the syntax of Python variables.  In ASCII, this consists of the uppercase and lowercase letters ``A`` through ``Z``, the underscore ``_`` and, except for the first character, the digits ``0`` through ``9``."
+      "other": "The previous name has been retained as an alias, but will be deprecated and removed in a future version of Sphinx."
     },
     "old": {},
     "new": {
-      "other": "Alla taggar måste följa standardsyntaxen för Python-identifierare enligt dokumentationen om `identifierare och nyckelord <https://docs.python.org/3/reference/lexical_analysis.html#identifiers>`_. Ett tagguttryck får alltså bara innehålla taggar som följer syntaxen för Python-variabler. I ASCII omfattar den stora och små bokstäver från ``A`` till ``Z``, understrecket ``_`` och, utom som första tecken, siffrorna ``0`` till ``9``."
+      "other": "Det tidigare namnet finns kvar som alias men kommer att fasas ut och tas bort i en framtida Sphinx-version."
     },
     "readback": {
-      "other": "Alla taggar måste följa standardsyntaxen för Python-identifierare enligt dokumentationen om `identifierare och nyckelord <https://docs.python.org/3/reference/lexical_analysis.html#identifiers>`_. Ett tagguttryck får alltså bara innehålla taggar som följer syntaxen för Python-variabler. I ASCII omfattar den stora och små bokstäver från ``A`` till ``Z``, understrecket ``_`` och, utom som första tecken, siffrorna ``0`` till ``9``."
+      "other": "Det tidigare namnet finns kvar som alias men kommer att fasas ut och tas bort i en framtida Sphinx-version."
     }
   },
   {
-    "row": 12288,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:0cf25fe56be8ddf94910b86838e69c72:l:sv",
+    "row": 12320,
+    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:05227803ad7be19d6517131d80dfcf09:l:sv",
     "source": {
-      "other": "The :dudir:`table` directive serves as optional wrapper of the *grid* and *simple* syntaxes."
+      "other": "Explains how to configure LaTeX builder to support Unicode literals in math mark-up."
     },
     "old": {},
     "new": {
-      "other": "Direktivet :dudir:`table` fungerar som ett valfritt hölje för syntaxerna för *rutnätstabeller* och *enkla tabeller*."
+      "other": "Förklarar hur LaTeX-byggaren konfigureras för att stödja bokstavliga Unicode-tecken i matematisk formatering."
     },
     "readback": {
-      "other": "Direktivet :dudir:`table` fungerar som ett valfritt hölje för syntaxerna för *rutnätstabeller* och *enkla tabeller*."
-    }
-  },
-  {
-    "row": 12289,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:2b61b224158620660c776c58e409f24a:l:sv",
-    "source": {
-      "other": "They work fine in HTML output, but rendering tables to LaTeX is complex. Check the :confval:`latex_table_style`."
-    },
-    "old": {},
-    "new": {
-      "other": "De fungerar bra i HTML-utdata, men att återge tabeller i LaTeX är komplicerat. Kontrollera :confval:`latex_table_style`."
-    },
-    "readback": {
-      "other": "De fungerar bra i HTML-utdata, men att återge tabeller i LaTeX är komplicerat. Kontrollera :confval:`latex_table_style`."
-    }
-  },
-  {
-    "row": 12290,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:06358e628345bfc95f1c8d348926dff7:l:sv",
-    "source": {
-      "other": "Merged cells (multi-row, multi-column, both) from grid tables containing complex contents such as multiple paragraphs, blockquotes, lists, literal blocks, will render correctly to LaTeX output."
-    },
-    "old": {},
-    "new": {
-      "other": "Sammanslagna celler i rutnätstabeller med komplext innehåll, som flera stycken, blockcitat, listor och kodblock, återges korrekt i LaTeX. Det gäller sammanslagning över rader, kolumner eller båda."
-    },
-    "readback": {
-      "other": "Sammanslagna celler i rutnätstabeller med komplext innehåll, som flera stycken, blockcitat, listor och kodblock, återges korrekt i LaTeX. Det gäller sammanslagning över rader, kolumner eller båda."
-    }
-  },
-  {
-    "row": 12291,
-    "id": "o:sphinx-doc:p:sphinx-doc:r:usage--restructuredtext--directives:s:682a41a71541ed241a1daaab51da2189:l:sv",
-    "source": {
-      "other": "The partial support of the LaTeX builder for nesting a table in another has been extended. Formerly Sphinx would raise an error if ``longtable`` class was specified for a table containing a nested table, and some cases would not raise an error at Sphinx level but fail at LaTeX level during PDF build.  This is a complex topic in LaTeX rendering and the output can sometimes be improved via the :rst:dir:`tabularcolumns` directive."
-    },
-    "old": {},
-    "new": {
-      "other": "Det partiella stödet i LaTeX-byggaren för att nästla tabeller har utökats. Tidigare gav Sphinx ett fel om klassen ``longtable`` angavs för en tabell med en nästlad tabell. I vissa fall uppstod felet först vid LaTeX-bygget av PDF-filen. Ämnet är komplext och resultatet kan ibland förbättras med direktivet :rst:dir:`tabularcolumns`."
-    },
-    "readback": {
-      "other": "Det partiella stödet i LaTeX-byggaren för att nästla tabeller har utökats. Tidigare gav Sphinx ett fel om klassen ``longtable`` angavs för en tabell med en nästlad tabell. I vissa fall uppstod felet först vid LaTeX-bygget av PDF-filen. Ämnet är komplext och resultatet kan ibland förbättras med direktivet :rst:dir:`tabularcolumns`."
+      "other": "Förklarar hur LaTeX-byggaren konfigureras för att stödja bokstavliga Unicode-tecken i matematisk formatering."
     }
   }
 ]
