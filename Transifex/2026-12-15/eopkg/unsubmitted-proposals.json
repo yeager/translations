@@ -211,5 +211,914 @@
   },
   "855": {
     "other": "Installerade paket visas i den här färgen"
+  },
+  "762": {
+    "other": "Information om paketets ansvariga och utgåva\n\nAnvändning: blame <package> ... <package>\n\n"
+  },
+  "789": {
+    "other": "Rengör inaktuella lås\n\nAnvändning: clean\n\neopkg använder filsystemlås för att hantera databasåtkomst.\nDetta kommando tar bort oanvända lås från databaskatalogen."
+  },
+  "810": {
+    "other": "Konfigurera väntande paket\n\nOm COMAR-konfigurationen av vissa paket inte var det\ngörs vid installationen läggs de till i en lista\nav paket som väntar på att konfigureras. Detta kommando\nkonfigurerar dessa paket.\n"
+  },
+  "812": {
+    "other": "Ta bort cachefiler\n\nAnvändning: delete-cache\n\nKällor, paket och temporära filer lagras\nunder katalogen /var. Eftersom dessa ackumuleras kan de\nförbrukar mycket diskutrymme."
+  },
+  "820": {
+    "other": "Inaktivera arkivet\n\nAnvändning: disable-repo [<repo1> <repo2> ... <repon>]\n\n<repoi>: förrådets namn\n\nInaktiverade förråd beaktas inte i verksamheten\n"
+  },
+  "821": {
+    "other": "Aktivera förråd\n\nAnvändning: enable-repo [<repo1> <repo2> ... <repon>]\n\n<repoi>: förrådets namn\n\nInaktiverade förråd beaktas inte i verksamheten\n"
+  },
+  "822": {
+    "other": "Hämta ett paket\n\nAnvändning: fetch [<package1> <package2> ... <packagen>]\n\n<packagei>: paketnamn\n\nLaddar ner de givna pisi-paketen till arbetskatalogen\n"
+  },
+  "826": {
+    "other": "Skriver ut hjälp för givna kommandon\n\nAnvändning: help [ <command1> <command2> ... <commandn> ]\n\nOm den körs utan parametrar, skrivs den allmänna hjälpen ut."
+  },
+  "827": {
+    "other": "%prog [alternativ] <command> [argument]\n\ndär <command> är ett av följande:\n\n"
+  },
+  "836": {
+    "other": "Historik över pisi-operationer\n\nAnvändning: history\n\nVisar tidigare åtgärder."
+  },
+  "850": {
+    "other": "Lista tillgängliga paket i arkiven\n\nAnvändning: list-available [ <repo1> <repo2> ... repon ]\n\nGer en kort lista över eopkg-paket publicerade i det angivna\nförråd. Om inget förråd anges listar vi paket i\nalla förråd.\n"
+  },
+  "857": {
+    "other": "Lista tillgängliga komponenter\n\nAnvändning: list-components\n\nGer en kort lista över eopkg-komponenter publicerade i\nförråd.\n"
+  },
+  "859": {
+    "other": "Namn på käll- eller paketförrådet"
+  },
+  "860": {
+    "other": "Lista de senaste paketen i arkiven\n\nAnvändning: list-newest [ <repo1> <repo2> ... repon ]\n\nGer en lista över eopkg nyligen publicerade paket i det angivna\nförråd. Om inget förråd anges listar vi det nya\npaket från alla förråd.\n"
+  },
+  "862": {
+    "other": "Lista nya paket som lagts till i förrådet efter det angivna datumet i formatet yyyy-mm-dd"
+  },
+  "863": {
+    "other": "Lista nya paket som lagts till i förrådet efter den n:te senaste uppdateringen av förrådet"
+  },
+  "864": {
+    "other": "Paket tillagda i %s sedan %s: \n"
+  },
+  "865": {
+    "other": "Paket tillagda i %s:"
+  },
+  "866": {
+    "other": "Lista väntande paket\n\nListar paket som väntar på att konfigureras.\n"
+  },
+  "868": {
+    "other": "Lista förråd\n\nAnvändning: list-repo\n\nVisar förråden som för närvarande bevakas.\n"
+  },
+  "872": {
+    "other": "Lista paket som ska uppgraderas\n\nAnvändning: list-upgrades\n\nListar de paket som kommer att uppgraderas.\n"
+  },
+  "874": {
+    "other": "Visa uppgraderingsbara paket i den angivna komponenten"
+  },
+  "878": {
+    "other": "Alternativ måste anges före övriga argument"
+  },
+  "880": {
+    "other": "Fel vid tolkning av kommandoraden"
+  },
+  "881": {
+    "other": "Bygg om databaser\n\nAnvändning: rebuilddb [ <package1> <package2> ... <packagen> ]\n\nBygger om eopkg-databaserna\n\nOm paketspecifikationer anges ska de vara namnen på paketet\ndirs under /var/lib/eopkg\n"
+  },
+  "883": {
+    "other": "Bygg om fildatabasen"
+  },
+  "884": {
+    "other": "Vill du bygga om eopkg-databaserna?"
+  },
+  "885": {
+    "other": "Ta bort eopkg-paket\n\nAnvändning: remove <package1> <package2> ... <packagen>\n\nTa bort paket från ditt system. Ge bara paketnamnen som ska tas bort.\n\nDu kan också ange komponenter istället för paketnamn, vilket kommer att vara\nutökas till paketnamn.\n"
+  },
+  "887": {
+    "other": "Ta bort komponentens och rekursiva komponenters paket"
+  },
+  "889": {
+    "other": "Alternativ för remove-orphans"
+  },
+  "890": {
+    "other": "Ta bort förråd\n\nAnvändning: remove-repo <repo1> <repo2> ... <repon>\n\nTa bort all förvarsinformation från systemet.\n"
+  },
+  "891": {
+    "other": "Ställ in ett förvars prioritet\n\nAnvändning: repo-priority <repo> <priority>\n\n<repo>: Namn på arkivet för att justera prioritet\n<priority>: Ställ in förvarets prioritet vid given position (0 är först)\n"
+  },
+  "892": {
+    "other": "Prioritet behöver vara ett nummer"
+  },
+  "893": {
+    "other": "Det gick inte att hitta förvarsfilen, förväntat: %s"
+  },
+  "894": {
+    "other": "Förrådet %s finns inte. Kan inte ändra ordningen."
+  },
+  "895": {
+    "other": "Det gick inte att skriva till förrådsfilen"
+  },
+  "896": {
+    "other": "Förrådet %s flyttades till position %s."
+  },
+  "899": {
+    "other": "Språk för sammanfattning och beskrivning"
+  },
+  "900": {
+    "other": "Sök i installdb"
+  },
+  "901": {
+    "other": "Sök i paketnamnet"
+  },
+  "902": {
+    "other": "Sök i paketsammanfattningen"
+  },
+  "903": {
+    "other": "Sök i paketbeskrivningen"
+  },
+  "904": {
+    "other": "Sök efter en fil\n\nAnvändning: search-file <path1> <path2> ... <pathn>\n\nHittar det installerade paketet som innehåller den angivna filen.\n"
+  },
+  "906": {
+    "other": "Visa endast paketnamn"
+  },
+  "907": {
+    "other": "Paketet %s har filen /%s"
+  },
+  "908": {
+    "other": "Sökvägen '%s' tillhör inte ett installerat paket"
+  },
+  "910": {
+    "other": "Uppdatera arkivdatabaser\n\nAnvändning: update-repo [<repo1> <repo2> ... <repon>]\n\n<repoi>: förrådets namn\n\nSynkroniserar eopkg-databaserna med det aktuella arkivet.\nOm inget arkiv anges uppdateras alla arkiv.\n"
+  },
+  "912": {
+    "other": "Uppdatera databasen under alla omständigheter"
+  },
+  "915": {
+    "other": "Endast säkerhetsrelaterade paketuppgraderingar"
+  },
+  "916": {
+    "other": "Uppdatera inte förråd"
+  },
+  "919": {
+    "other": "Uppgradera paketen för komponenten och dess rekursiva komponenter"
+  },
+  "920": {
+    "other": "Namn på förrådet för paketen som ska uppgraderas"
+  },
+  "921": {
+    "other": "Ladda ner uppdateringar men installera inte"
+  },
+  "922": {
+    "other": "Ignorera paket och komponenter vars basnamn matchar mönstret när systemet uppgraderas."
+  },
+  "923": {
+    "other": "Ignorera paket och komponenter vars basnamn matchar något mönster i filen när systemet uppgraderas."
+  },
+  "925": {
+    "other": "Uppdaterar inte förråden"
+  },
+  "926": {
+    "other": "Lägg till ett arkiv\n\nAnvändning: add-repo <repo> <indexuri>\n\n<repo>: namnet på arkivet som ska läggas till\n<indexuri>: URI för indexfil\n\nOBS: Vi stöder endast lokala filer (t.ex. /a/b/c) och http:// URI:er för tillfället\n"
+  },
+  "927": {
+    "other": "alternativ för add-repo"
+  },
+  "928": {
+    "other": "Ignorera kontrollen av förrådets distribution"
+  },
+  "929": {
+    "other": "Hämtar inte förvarsindex och kontrollerar inte distributionsmatchning"
+  },
+  "930": {
+    "other": "Lägg till förråd vid given position (0 är först)"
+  },
+  "931": {
+    "other": "Lägg till %s-förråd utan att uppdatera databasen?\nGenom att bekräfta detta lägger du också till arkivet till ditt system utan att kontrollera distributionen av arkivet.\nVill du fortsätta?"
+  },
+  "932": {
+    "other": "Visa paketinformation\n\nAnvändning: info <package1> <package2> ... <packagen>\n\n<packagei> är antingen ett paketnamn eller en .pisi-fil,\n"
+  },
+  "934": {
+    "other": "Visa en lista över paketfiler."
+  },
+  "935": {
+    "other": "Information om den angivna komponenten"
+  },
+  "936": {
+    "other": "Visa endast sökvägar."
+  },
+  "937": {
+    "other": "Slå upp paketet i det angivna förrådet"
+  },
+  "938": {
+    "other": "Visa inte detaljer"
+  },
+  "939": {
+    "other": "Ge utdata i XML-format"
+  },
+  "940": {
+    "other": "Det gick inte att slå upp förrådet: %s"
+  },
+  "948": {
+    "other": "Paketet %s finns inte i binärförråden"
+  },
+  "950": {
+    "other": "alternativ för build"
+  },
+  "951": {
+    "other": "Bygg med pisi utan att skriva ut extra felsökningsinformation"
+  },
+  "952": {
+    "other": "Utdatakatalog för skapade paket"
+  },
+  "953": {
+    "other": "Kringgå fel från ActionsAPI"
+  },
+  "954": {
+    "other": "Hoppa över teststeget"
+  },
+  "955": {
+    "other": "Skapa ett statiskt paket med ar-filer"
+  },
+  "956": {
+    "other": "Använd quilt i stället för GNU patch för hantering av korrigeringar"
+  },
+  "957": {
+    "other": "Begränsa inte byggprocessen till byggkatalogen"
+  },
+  "958": {
+    "other": "byggsteg"
+  },
+  "959": {
+    "other": "Avbryt bygget efter hämtning av källarkivet"
+  },
+  "960": {
+    "other": "Avbryt bygget efter uppackning av källarkivet, kontroll av sha1sum och tillämpning av korrigeringar"
+  },
+  "961": {
+    "other": "Avbryt bygget efter konfigurationssteget"
+  },
+  "962": {
+    "other": "Avbryt bygget efter kompileringssteget"
+  },
+  "963": {
+    "other": "Avbryt bygget efter kontrollsteget"
+  },
+  "964": {
+    "other": "Avbryt bygget efter installationssteget"
+  },
+  "966": {
+    "other": "Paketbygge stöds inte när eopkg har kompilerats med Nuitka. Använd eopkg.py i stället."
+  },
+  "969": {
+    "other": "Installera om redan installerade paket"
+  },
+  "970": {
+    "other": "Hoppa över kontroll av distributionsutgåva och arkitektur"
+  },
+  "971": {
+    "other": "Kontrollera inte efter uppdateringar av körberoendenas omvända beroenden när uppdateringar finns"
+  },
+  "972": {
+    "other": "Installera paketen för komponenten och dess rekursiva komponenter"
+  },
+  "973": {
+    "other": "Namn på komponentens förråd"
+  },
+  "974": {
+    "other": "Ignorera paket och komponenter vars basnamn matchar mönstret vid installation."
+  },
+  "975": {
+    "other": "Ignorera paket och komponenter vars basnamn matchar något mönster i filen vid installation."
+  },
+  "976": {
+    "other": "Det finns ingen komponent med namnet %s"
+  },
+  "977": {
+    "other": "Uppdateringar finns. Kontrollerar omvända beroenden för körberoenden för säkerhets skull."
+  },
+  "978": {
+    "other": "Visa alla installerade paket\n\nAnvändning: list-installed\n"
+  },
+  "980": {
+    "other": "Visa automatiskt installerade paket och deras överordnade beroende"
+  },
+  "981": {
+    "other": "Visa installerade paket som var installerade av en användare"
+  },
+  "982": {
+    "other": "Visa endast installerade paket som byggts av den angivna värden"
+  },
+  "983": {
+    "other": "Visa installerade paket i den angivna komponenten"
+  },
+  "984": {
+    "other": "Du kan inte ange både --explicit och --automatic"
+  },
+  "985": {
+    "other": "Övergivet paket"
+  },
+  "986": {
+    "other": "Grupp %s hittades inte"
+  },
+  "987": {
+    "other": "Komponent %s hittades inte"
+  },
+  "989": {
+    "other": "installerade i väntan på konfigurering"
+  },
+  "992": {
+    "other": "Installationsinformation för paketet '%s' är trasig. Installera om det för att åtgärda problemet."
+  },
+  "994": {
+    "other": "Förrådet %s hittades inte."
+  },
+  "995": {
+    "other": "Paket %s hittades inte."
+  },
+  "997": {
+    "other": "Fel vid analys av förvarsindexinformation. Indexfilen finns inte eller är felaktig."
+  },
+  "998": {
+    "other": "Förvaret '%s' är inte kompatibelt med din distribution. Lagret är inaktiverat."
+  },
+  "999": {
+    "other": "%s hittades inte i något förråd."
+  },
+  "1001": {
+    "other": "Förrådet %s finns inte."
+  },
+  "1011": {
+    "other": "Övergår till långsam och oprecis XML-sökning..."
+  },
+  "1012": {
+    "other": "Återskapar FilesDB..."
+  },
+  "1015": {
+    "other": "Lägger till \"%s\" ..."
+  },
+  "1016": {
+    "other": "Okej."
+  },
+  "1017": {
+    "other": "Tillagt hittills: %s"
+  },
+  "1018": {
+    "other": "\n%(num)d paket tillagda totalt."
+  },
+  "1020": {
+    "other": "Filen '%s' tillhör ett annat paket än '%s'. Hoppa över det..."
+  },
+  "1021": {
+    "other": "Paketet '%s' har samma releasenummer som det nya paketet. Hoppa över det..."
+  },
+  "1023": {
+    "other": "Alla filer i paketet '%s' skiljer sig från filerna i det nya paketet. Hoppa över det..."
+  },
+  "1024": {
+    "other": "Nytt paket '%s' finns i listan över gamla paket. Hoppa över det..."
+  },
+  "1028": {
+    "other": "Valda paket [%s] är i konflikt med varandra."
+  },
+  "1031": {
+    "other": "Ta bort följande motstridiga paket?"
+  },
+  "1032": {
+    "other": "Motstridiga paket bör tas bort för att fortsätta"
+  },
+  "1040": {
+    "other": "Inaktiverar tangentbordsavbrott vid filoperationer."
+  },
+  "1043": {
+    "other": "Överflödigförklarade paket återstår"
+  },
+  "1044": {
+    "other": "Det ersatta paketet finns kvar"
+  },
+  "1045": {
+    "other": "Sökvägen %s tillhör flera paket"
+  },
+  "1046": {
+    "other": "pspec.xml förhindrar att paketet byggs för '%s'"
+  },
+  "1048": {
+    "other": "ccache upptäcktes..."
+  },
+  "1049": {
+    "other": "IceCream upptäckt. Se till att din demon är igång..."
+  },
+  "1050": {
+    "other": "Bygger om för %s"
+  },
+  "1051": {
+    "other": "Kan inte hitta component.xml i fjärrkatalogen, Source är nu en del av okänd komponent"
+  },
+  "1052": {
+    "other": "Kan inte hitta component.xml i övre katalogen, Source är nu en del av okänd komponent"
+  },
+  "1055": {
+    "other": "Konfigurerar källa..."
+  },
+  "1056": {
+    "other": "Bygger källpaket..."
+  },
+  "1059": {
+    "other": "Det går inte att läsa Actions Script (%s): %s"
+  },
+  "1060": {
+    "other": "SyntaxError i Actions Script (%s): %s"
+  },
+  "1061": {
+    "other": "Kan inte läsa COMAR-skript (%s): %s"
+  },
+  "1062": {
+    "other": "SyntaxError i COMAR-filen (%s): %s"
+  },
+  "1063": {
+    "other": "Överträdelse av sandlådans regler: %s (%s -> %s)"
+  },
+  "1064": {
+    "other": "FEL: WorkDir (%s) finns inte\n"
+  },
+  "1065": {
+    "other": "Bygger med sandlåda..."
+  },
+  "1066": {
+    "other": "Resultat av överträdelsen av sandlådans regler:"
+  },
+  "1067": {
+    "other": "Överträdelser av sandlådans regler!"
+  },
+  "1068": {
+    "other": "kan inte anropa funktionen från actions: %s"
+  },
+  "1069": {
+    "other": "Källpaketet '%s' definierar ett relativt 'Path'-element: %s"
+  },
+  "1070": {
+    "other": "Källpaketet '%s' definierar flera 'Path'-taggar för %s"
+  },
+  "1074": {
+    "other": "Byggberoenden som inte är uppfyllda:"
+  },
+  "1075": {
+    "other": "Paketet kan inte byggas eftersom byggberoenden saknas"
+  },
+  "1076": {
+    "other": "Byggberoende %s kan inte uppfyllas"
+  },
+  "1077": {
+    "other": "Vill du installera de byggberoenden som inte är uppfyllda"
+  },
+  "1078": {
+    "other": "Installerar byggberoenden."
+  },
+  "1079": {
+    "other": "Ignorerar byggberoenden."
+  },
+  "1080": {
+    "other": "Patchfilen saknas: %s\n"
+  },
+  "1081": {
+    "other": "Patchfilen är tom: %s"
+  },
+  "1082": {
+    "other": "Tillämpar korrigering: %s"
+  },
+  "1083": {
+    "other": "pkg-config hittades inte men paketet tillhandahåller .pc-filer - hoppar över export av pkgconfig-information"
+  },
+  "1084": {
+    "other": "Det gick inte att hämta versionen av pkgconfig-modulen för %s"
+  },
+  "1085": {
+    "other": "Lägger till %s till den tillhandahållna pkgconfig32-listan"
+  },
+  "1086": {
+    "other": "Lägger till %s i listan över tillhandahållna pkgconfig-moduler"
+  },
+  "1087": {
+    "other": "/%s har suid-biten satt"
+  },
+  "1088": {
+    "other": "Ingen användare med namnet '%s' hittades på systemet"
+  },
+  "1089": {
+    "other": "Ingen grupp med namnet '%s' hittades i systemet"
+  },
+  "1090": {
+    "other": "Det finns övergivna filer under installationskatalogen (%s):"
+  },
+  "1095": {
+    "other": "Ett fel i åtgärdsskriptet fångades upp."
+  },
+  "1097": {
+    "other": "Senaste tillståndet var '%s'"
+  },
+  "1104": {
+    "other": "\nFöljande paket hittades inte i förråden och finns inte heller i cachen:\n"
+  },
+  "1105": {
+    "other": "Följande paket är redan installerade och kommer inte att installeras igen:"
+  },
+  "1107": {
+    "other": "Följande paket kommer att laddas ner:"
+  },
+  "1108": {
+    "other": "Följande paket kommer att installeras:"
+  },
+  "1111": {
+    "other": "Har laddat ner paketen."
+  },
+  "1113": {
+    "other": "Blandning av filnamn och paketnamn stöds inte ännu."
+  },
+  "1114": {
+    "other": "Paketet %s är inte kompatibelt med din distributionsversion %s %s."
+  },
+  "1115": {
+    "other": "Paketet %s (%s) är inte kompatibelt med din %s-arkitektur."
+  },
+  "1116": {
+    "other": "Externa beroenden är inte uppfyllda: %s"
+  },
+  "1118": {
+    "other": "Externa beroenden är inte uppfyllda"
+  },
+  "1120": {
+    "other": "Beroendet %s för paketet %s är inte uppfyllt"
+  },
+  "1121": {
+    "other": "topological_sort() ordning: %s"
+  },
+  "1122": {
+    "other": "deterministisk ordning: %s"
+  },
+  "1123": {
+    "other": "final order.reverse(): %s"
+  },
+  "1125": {
+    "other": "Varning: paketets *name* slutar med '.pisi'"
+  },
+  "1127": {
+    "other": "Paketet %s är inte tillgängligt i förråd."
+  },
+  "1128": {
+    "other": "Paketet %s finns redan i den senaste versionen %s."
+  },
+  "1130": {
+    "other": "Har laddat ner paketuppgraderingar."
+  },
+  "1131": {
+    "other": "Beroendet %s för %s är inte uppfyllt"
+  },
+  "1135": {
+    "other": "installationer och uppgraderingar (utan inbördes ordning): %s"
+  },
+  "1136": {
+    "other": "installationer och uppgraderingar (deterministisk ordning): %s"
+  },
+  "1137": {
+    "other": "getNodeText: Förväntad textnod, fick något annat!"
+  },
+  "1138": {
+    "other": "Strängen '%s' har ogiltig XML"
+  },
+  "1139": {
+    "other": "Det går inte att läsa filen (%s): %s"
+  },
+  "1140": {
+    "other": "Filen '%s' innehåller ogiltig XML"
+  },
+  "1141": {
+    "other": "Minst en '{}'-tagg bör ha lokal text."
+  },
+  "1142": {
+    "other": "Språket '{0}' för taggen '{1}' är tomt."
+  },
+  "1143": {
+    "other": "LocalText: kan varken hämta aktuellt språk eller standardspråk."
+  },
+  "1144": {
+    "other": "Taggen bör ha åtminstone den aktuella språkversionen, eller om det inte finns en engelsk eller turkisk version."
+  },
+  "1145": {
+    "other": "autoxml.check: '{}'-fel."
+  },
+  "1146": {
+    "other": "autoxml.parse: Strängen '{}' har fel."
+  },
+  "1147": {
+    "other": "autoxml.read: Filen '{}' har fel."
+  },
+  "1148": {
+    "other": "autoxml.write: objektvalideringen misslyckades."
+  },
+  "1149": {
+    "other": "autoxml.write: Filkodningen '{}' har fel."
+  },
+  "1150": {
+    "other": "gen_tag: okänd taggtyp {} i spec."
+  },
+  "1151": {
+    "other": "Den obligatoriska variabeln {} saknas."
+  },
+  "1152": {
+    "other": "Typen matchar inte: läst text kan inte avkodas."
+  },
+  "1153": {
+    "other": "Den obligatoriska tokenen {} saknas."
+  },
+  "1154": {
+    "other": "Typen matchar inte. Förväntade {0}, fick {1}"
+  },
+  "1155": {
+    "other": "Typen matchar inte: DOM kan inte avkodas."
+  },
+  "1156": {
+    "other": "Ett obligatoriskt argument saknas."
+  },
+  "1157": {
+    "other": "Objekt kan inte kodas."
+  },
+  "1159": {
+    "other": "Listtyp får endast innehålla ett element."
+  },
+  "1160": {
+    "other": "Den obligatoriska listan \"{0}\" under noden \"{1}\" är tom."
+  },
+  "1161": {
+    "other": "Inget pisi-paket som matchar %s* hittades."
+  },
+  "1162": {
+    "other": "Förrådet har redan ett paket med namnet %s."
+  },
+  "1163": {
+    "other": "Förrådet har inget paket med namnet %s."
+  },
+  "1166": {
+    "other": "En cyklisk beroendekedja upptäcktes. Följande paket kan inte installeras:"
+  },
+  "1167": {
+    "other": "Det här är ett paketeringsfel."
+  },
+  "1173": {
+    "other": "comar-api-paketet är inte helt installerat"
+  },
+  "1176": {
+    "other": "COMAR-paketet uppdaterat. Från och med nu, använder den nya COMAR-demonen."
+  },
+  "1177": {
+    "other": "Registrerar comar-skriptet %s"
+  },
+  "1179": {
+    "other": "Anropar hanterarna efter installation"
+  },
+  "1180": {
+    "other": "Kör paketets efterinstallationsskript"
+  },
+  "1182": {
+    "other": "Kör paketets preremove-skript"
+  },
+  "1183": {
+    "other": "Anropar hanterarna före borttagning"
+  },
+  "1185": {
+    "other": "Kör paketets postremove-skript"
+  },
+  "1186": {
+    "other": "Anropar hanterarna efter borttagning"
+  },
+  "1187": {
+    "other": "Avregistrerar comar-skript"
+  },
+  "1188": {
+    "other": "Destinationskatalogen %s finns inte. Skapar den."
+  },
+  "1189": {
+    "other": "Inget avsnitt med namnet '%s'"
+  },
+  "1196": {
+    "other": "Kan inte binda om konstanten: %s"
+  },
+  "1197": {
+    "other": "Kan inte lösa bindningen för konstanten: %s"
+  },
+  "1198": {
+    "other": "usysconf är inte installerat. Uppgradera först!"
+  },
+  "1199": {
+    "other": "Det gick inte att konfigurera systemet"
+  },
+  "1200": {
+    "other": "Cykeln %s påträffades"
+  },
+  "1201": {
+    "other": "Lägger till paket i indexet:"
+  },
+  "1202": {
+    "other": "Lägger till paket i indexet: %s"
+  },
+  "1203": {
+    "other": "Paket %s: metadata korrupt, hoppar över..."
+  },
+  "1204": {
+    "other": "Lägger till groups.xml i indexet"
+  },
+  "1205": {
+    "other": "Lägger till components.xml i indexet"
+  },
+  "1206": {
+    "other": "Lägger till %s i källindexet"
+  },
+  "1210": {
+    "other": "Spegelfilen %s finns inte. Det gick inte att slå upp mirrors://"
+  },
+  "1212": {
+    "other": "Paketformat som inte stöds: %s"
+  },
+  "1214": {
+    "other": "URI: %s, typ: %s, sha1sum: %s"
+  },
+  "1218": {
+    "other": "Licenser: %s\n"
+  },
+  "1222": {
+    "other": "Filen translations.xml är felaktigt formaterad."
+  },
+  "1223": {
+    "other": "Byggberoenden: "
+  },
+  "1225": {
+    "other": "%s uppgraderas från %s till %s med delta."
+  },
+  "1226": {
+    "other": "%s uppgraderas från %s till %s."
+  },
+  "1227": {
+    "other": "%s %s tas bort."
+  },
+  "1228": {
+    "other": "%s %s är installerad."
+  },
+  "1229": {
+    "other": "%s %s installeras om."
+  },
+  "1230": {
+    "other": "%s nedgraderas från %s till %s."
+  },
+  "1231": {
+    "other": "Okänd paketoperation"
+  },
+  "1232": {
+    "other": "Ignorerar okänd fil i arkivet: %s"
+  },
+  "1233": {
+    "other": "Hoppa över sammanslagen fil %s"
+  },
+  "1237": {
+    "other": "Inkluderar den externa länken '%s'"
+  },
+  "1238": {
+    "other": "Inkluderar katalogen '%s'"
+  },
+  "1239": {
+    "other": "Du saknar nödvändig läsbehörighet"
+  },
+  "1240": {
+    "other": "Filen %s hittades inte"
+  },
+  "1241": {
+    "other": "Kan inte beräkna SHA1-hash för %s"
+  },
+  "1242": {
+    "other": "Kompressionstypen är ogiltig: '%s'"
+  },
+  "1243": {
+    "other": "Fel vid dekomprimering av %s: %s"
+  },
+  "1246": {
+    "other": "strip-kommandot misslyckades för filen '%s'!"
+  },
+  "1247": {
+    "other": "chrpath-kommandot misslyckades för filen '%s'!"
+  },
+  "1248": {
+    "other": "objcopy (keep-debug) kommandot misslyckades för filen '%s'!"
+  },
+  "1249": {
+    "other": "objcopy (add-debuglink) kommandot misslyckades för filen '%s'!"
+  },
+  "1251": {
+    "other": "Ogiltigt deltapaketnamn: %s"
+  },
+  "1252": {
+    "other": "Det gick inte att ta spärrlåset: %s"
+  },
+  "1253": {
+    "other": "D-Bus-anrop misslyckades: %s"
+  },
+  "1264": {
+    "other": "Hämtar källa från: %s"
+  },
+  "1265": {
+    "other": "Källarkivet har sparats: %s/%s"
+  },
+  "1266": {
+    "other": "Inga speglar har definierats för %s."
+  },
+  "1267": {
+    "other": "Hämtar källa från spegeln: %s"
+  },
+  "1269": {
+    "other": "uppackning: check_file_hash misslyckades"
+  },
+  "1270": {
+    "other": "Okänd arkivtyp '%s' anges för '%s'."
+  },
+  "1271": {
+    "other": "Pisi behöver %s för att packa upp det här arkivet men det är inte installerat."
+  },
+  "1272": {
+    "other": "En annan instans av eopkg körs. Endast en instans är tillåten."
+  },
+  "1275": {
+    "other": "Rensar paketcachen %s..."
+  },
+  "1276": {
+    "other": "Rensar källarkivets cache %s..."
+  },
+  "1277": {
+    "other": "Rensar den tillfälliga katalogen %s..."
+  },
+  "1278": {
+    "other": "Tar bort cachefil %s..."
+  },
+  "1281": {
+    "other": "Bygger index över eopkg-filer under %s"
+  },
+  "1282": {
+    "other": "Indexfilen har skrivits"
+  },
+  "1284": {
+    "other": "Ett förråd med namnet %s och samma URL finns redan. Tar bort det först."
+  },
+  "1286": {
+    "other": "Förrådet %s har tagits bort från systemet."
+  },
+  "1287": {
+    "other": "Förrådet %s finns inte. Kan inte ta bort det."
+  },
+  "1290": {
+    "other": "Uppdaterar databasen ändå enligt begäran"
+  },
+  "1291": {
+    "other": "Paketdatabas uppdaterad."
+  },
+  "1301": {
+    "other": "Installera om samma distributionsversion av paketet?"
+  },
+  "1305": {
+    "other": "Paketnedgradering avvisades"
+  },
+  "1306": {
+    "other": "Det gick inte att flytta följande filer. Ominstallation av detta paket rekommenderas starkt."
+  },
+  "1312": {
+    "other": "Installerad konfigurationsfil %s finns inte på systemet [Förmodligen raderade du manuellt]"
+  },
+  "1313": {
+    "other": "Den installerade filen %s finns inte i systemet [Du har troligen tagit bort den manuellt]"
+  },
+  "1314": {
+    "other": "URL %s har redan laddats ned som %s"
+  },
+  "1315": {
+    "other": "Ingen signatur hittades för %s"
+  },
+  "1316": {
+    "other": "ogiltig för %s"
+  },
+  "1317": {
+    "other": "uri måste vara av typen URI eller sträng"
+  },
+  "1319": {
+    "other": "Kopierar %s till överföringskatalogen"
+  },
+  "1321": {
+    "other": "Filintegriteten för %s har äventyrats."
+  },
+  "1322": {
+    "other": "Filläget måste vara antingen File.read eller File.write"
+  },
+  "1323": {
+    "other": "Fjärrskrivning inte implementerad"
+  },
+  "1324": {
+    "other": "FEL: gpg --detach-sig %s misslyckades"
   }
 }
