@@ -1,0 +1,26 @@
+Egenskap som används för att skapa beständiga ID:n för nätverksobjekt
+Som standard skapar Veyon unika interna ID:n för varje nätverksobjekt utifrån flera egenskaper, till exempel värdnamn och datornamn. ID:na används när datorernas anpassade positioner sparas och läses in i Veyon Master. Om du vill att datorernas positioner ska förbli desamma utifrån värdnamnet eller datornamnet väljer du motsvarande alternativ. Det kan vara användbart om datornamnet till exempel är inställt på användarens namn. Om du använder datornamn måste de vara unika på alla platser. Om samma datornamn förekommer flera gånger används i stället värdadressen.
+Från och med Veyon Add-ons 4.11.6 skapas beständiga ID:n på ett nytt sätt för att undvika dubbletter. Därför kan du behöva placera om datorer vars positioner sparats med en tidigare version.
+Tidsgräns för datahämtning
+Inställningen anger hur länge Network Discovery som längst väntar på att hämta datornamnet via DNS eller få vissa sessionsuppgifter från en fjärrdator.
+Kommandoradsmodulen ``networkdiscovery`` söker efter datorer från kommandoraden:
+Kommandot söker igenom antingen alla subnät på den lokala datorn eller ett angivet subnät (med CIDR-notation, till exempel ``192.168.1.0/24``) efter datorer som kör Veyon Server. Med argumentet ``details`` visas namn, adress, port och plats för alla datorer som hittas. Du kan ange argumenten i valfri ordning.
+Kommandot ``scan`` kräver en giltig licens. Om du inte anger något subnät skannas den lokala datorns subnät oavsett vilket läge som har konfigurerats.
+Utan en giltig licens körs Network Discovery i demoläge. Fem minuter efter att Veyon Master har startats tas datorerna som hittats bort, inga fler skanningar görs och ett meddelande visas. Med en giltig licens visas högst så många datorer som licensen omfattar.
+Med tillägget Veyon Screen Recorder kan du spela in skärmarna på elevdatorerna till videofiler på lärardatorn. En videofil skapas för varje dator som spelas in. Du kan till exempel dokumentera prov eller granska elevernas arbete i efterhand.
+Inspelningarna bygger på det skärminnehåll som Veyon Master tar emot för övervakningsvyn. Därför överförs inga ytterligare data via nätverket och inget lagras på elevdatorerna. Videorna kodas i H.264-format med FFmpeg och kodaren x264, eller i Windows valfritt med kodaren Media Foundation.
+Tillägget behöver bara installeras på lärardatorerna. På elevdatorerna räcker en vanlig Veyon-installation.
+När installationen är klar visas nya konfigurationssidor i Veyon Configurator. En av dem heter :guilabel:`Skärminspelare` och används för att konfigurera tillägget. I de flesta fall kan du börja med standardinställningarna.
+Katalogen där videofilerna sparas. Variabler som ``%APPDATA%`` byts ut mot sina värden (se :ref:`RefPathVariables`). Katalogen skapas automatiskt om den inte redan finns.
+Spara i datorspecifika underkataloger
+Om det här alternativet är aktiverat sparas varje dators videofiler i en underkatalog med datorns namn i utdatakatalogen.
+Som standard spelas videorna in med respektive dators skärmupplösning, dock högst 3 840 pixlar i bredd. Om alternativet är aktiverat skalas alla videor till den angivna upplösningen (från 640×480 till 3840×2160 pixlar). Om :guilabel:`Behåll bildförhållandet` är aktiverat används bara den angivna bredden och höjden beräknas utifrån skärmens bildförhållande.
+Som standard bestäms bildfrekvensen av :guilabel:`Uppdateringsintervall för miniatyrbilder` i Veyon Master (se :ref:`RefMaster`). Med standardintervallet 1 000 ms blir det en bildruta per sekund. Om alternativet är aktiverat används i stället den angivna bildfrekvensen (1–10 bildrutor per sekund).
+Kodningsinställningar
+Videofilernas behållarformat:
+:guilabel:`Fragmenterad MP4` (``.mp4``) – filen skrivs i små delar. Om Veyon Master eller datorn stängs oväntat går inspelningen ändå att spela upp fram till den sista delen som skrevs.
+H.264-kodaren som ska användas. Med :guilabel:`auto` används FFmpegs standardkodare för H.264. Du kan också välja :guilabel:`x264` direkt. I Windows går det även att använda operativsystemets kodare :guilabel:`Media Foundation H.264`.
+Förinställning för x264
+Förinställningen styr avvägningen mellan kodningshastighet och komprimeringseffektivitet (:guilabel:`ultrafast` till :guilabel:`veryslow`). Långsammare förinställningar ger mindre filer med samma bildkvalitet, men ökar processorbelastningen på lärardatorn.
+Önskad bitfrekvens per video (100–4 000 kbit/s).
+**Förval:** *1 000 kbit/s*

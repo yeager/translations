@@ -4597,7 +4597,7 @@
       "other": "Property for generating persistent network object IDs"
     },
     "target_forms": {
-      "other": "Egenskap för att generera beständiga ID:n för nätverksobjekt"
+      "other": "Egenskap som används för att skapa beständiga ID:n för nätverksobjekt"
     },
     "reviewed_flag": false
   },
@@ -4610,7 +4610,7 @@
       "other": "Per default Veyon calculates unique internal IDs for each network object based on multiple information such as hostname, computer name etc. These IDs are used when saving and loading custom computer positions in Veyon Master. In order to use fixed positions for computers based on their host or computer name (especially if the computer name is configured to equal e.g. the user name), you can choose the corresponding option. When using the computer name, the computer names have to be unique across all locations, otherwise the host address is used for duplicate names."
     },
     "target_forms": {
-      "other": "Som standard beräknar Veyon unika interna ID:n för varje nätverksobjekt baserat på flera olika uppgifter, t.ex. värdnamn, datornamn osv. Dessa ID:n används när du sparar och laddar anpassade datorpositioner i Veyon Master. Om du vill använda fasta positioner för datorer baserat på deras värd- eller datornamn (särskilt om datornamnet är konfigurerat att vara lika med t.ex. användarnamnet) kan du välja motsvarande alternativ. När datornamnet används måste datornamnen vara unika på alla platser, annars används värdadressen för dubblettnamn."
+      "other": "Som standard skapar Veyon unika interna ID:n för varje nätverksobjekt utifrån flera egenskaper, till exempel värdnamn och datornamn. ID:na används när datorernas anpassade positioner sparas och läses in i Veyon Master. Om du vill att datorernas positioner ska förbli desamma utifrån värdnamnet eller datornamnet väljer du motsvarande alternativ. Det kan vara användbart om datornamnet till exempel är inställt på användarens namn. Om du använder datornamn måste de vara unika på alla platser. Om samma datornamn förekommer flera gånger används i stället värdadressen."
     },
     "reviewed_flag": false
   },
@@ -4623,7 +4623,7 @@
       "other": "Since Veyon Add-ons 4.11.6 the persistent IDs are generated differently to avoid duplicate IDs. Custom computer positions saved with previous versions may therefore have to be arranged again."
     },
     "target_forms": {
-      "other": "Sedan Veyon Add-ons 4.11.6 genereras de beständiga ID:na på ett annat sätt för att undvika dubbletter. Anpassade datorpositioner som sparats med tidigare versioner kan därför behöva ordnas på nytt."
+      "other": "Från och med Veyon Add-ons 4.11.6 skapas beständiga ID:n på ett nytt sätt för att undvika dubbletter. Därför kan du behöva placera om datorer vars positioner sparats med en tidigare version."
     },
     "reviewed_flag": false
   },
@@ -4636,7 +4636,7 @@
       "other": "Data retrieval timeout"
     },
     "target_forms": {
-      "other": "Timeout för hämtning av data"
+      "other": "Tidsgräns för datahämtning"
     },
     "reviewed_flag": false
   },
@@ -4649,7 +4649,7 @@
       "other": "This setting influences the maximum time Network Discovery waits to obtain the computer name via DNS or to query certain session-related characteristics from a remote computer."
     },
     "target_forms": {
-      "other": "Den här inställningen påverkar den maximala tid som Network Discovery väntar på att få datornamnet via DNS eller på att fråga efter vissa sessionsrelaterade egenskaper från en fjärrdator."
+      "other": "Inställningen anger hur länge Network Discovery som längst väntar på att hämta datornamnet via DNS eller få vissa sessionsuppgifter från en fjärrdator."
     },
     "reviewed_flag": false
   },
@@ -4675,7 +4675,7 @@
       "other": "The CLI module ``networkdiscovery`` allows scanning for computers at the command line:"
     },
     "target_forms": {
-      "other": "Med CLI-modulen ``networkdiscovery`` kan du söka efter datorer på kommandoraden:"
+      "other": "Kommandoradsmodulen ``networkdiscovery`` söker efter datorer från kommandoraden:"
     },
     "reviewed_flag": false
   },
@@ -4688,7 +4688,7 @@
       "other": "This command scans either all subnets of the local host or the specified subnet (in CIDR notation, e.g. ``192.168.1.0/24``) for computers running the Veyon Server. With the ``details`` argument, name, address, port and locations of all discovered computers are printed. The arguments can be specified in any order."
     },
     "target_forms": {
-      "other": "Detta kommando skannar antingen alla subnät på den lokala värden eller det angivna subnätet (i CIDR-notation, t.ex. ``192.168.1.0/24``) efter datorer som kör Veyon Server. Med argumentet ``details`` skrivs namn, adress, port och platser för alla upptäckta datorer ut. Argumenten kan anges i valfri ordning."
+      "other": "Kommandot söker igenom antingen alla subnät på den lokala datorn eller ett angivet subnät (med CIDR-notation, till exempel ``192.168.1.0/24``) efter datorer som kör Veyon Server. Med argumentet ``details`` visas namn, adress, port och plats för alla datorer som hittas. Du kan ange argumenten i valfri ordning."
     },
     "reviewed_flag": false
   },
@@ -4701,7 +4701,7 @@
       "other": "The ``scan`` command requires a valid license. Without a subnet argument, the subnets of the local host are scanned independent of the configured mode."
     },
     "target_forms": {
-      "other": "Kommandot ``scan`` kräver en giltig licens. Utan ett subnätsargument skannas den lokala värdens subnät oberoende av det konfigurerade läget."
+      "other": "Kommandot ``scan`` kräver en giltig licens. Om du inte anger något subnät skannas den lokala datorns subnät oavsett vilket läge som har konfigurerats."
     },
     "reviewed_flag": false
   },
@@ -4714,7 +4714,7 @@
       "other": "Without a valid license, Network Discovery works in demo mode: 5 minutes after Veyon Master has been started, the discovered computers are removed, no more scans are performed and a corresponding message is shown. With a valid license, at most the number of computers covered by the license is shown."
     },
     "target_forms": {
-      "other": "Utan en giltig licens arbetar Network Discovery i demoläge: 5 minuter efter att Veyon Master har startats tas de upptäckta datorerna bort, inga fler skanningar utförs och ett motsvarande meddelande visas. Med en giltig licens visas högst det antal datorer som omfattas av licensen."
+      "other": "Utan en giltig licens körs Network Discovery i demoläge. Fem minuter efter att Veyon Master har startats tas datorerna som hittats bort, inga fler skanningar görs och ett meddelande visas. Med en giltig licens visas högst så många datorer som licensen omfattar."
     },
     "reviewed_flag": false
   },
@@ -4740,7 +4740,7 @@
       "other": "The Veyon Screen Recorder add-on allows recording the screens of the student computers into video files on the teacher computer. One video file is created for each recorded computer. This can be used e.g. for documenting exams or for reviewing the work of the students afterwards."
     },
     "target_forms": {
-      "other": "Med tillägget Veyon Screen Recorder kan du spela in studentdatorernas skärmar till videofiler på lärardatorn. En videofil skapas för varje inspelad dator. Detta kan t.ex. användas för att dokumentera prov eller för att i efterhand granska studenternas arbete."
+      "other": "Med tillägget Veyon Screen Recorder kan du spela in skärmarna på elevdatorerna till videofiler på lärardatorn. En videofil skapas för varje dator som spelas in. Du kan till exempel dokumentera prov eller granska elevernas arbete i efterhand."
     },
     "reviewed_flag": false
   },
@@ -4753,7 +4753,7 @@
       "other": "The recordings are based on the screen contents Veyon Master receives for the monitoring view. Therefore no additional data is transferred over the network and nothing is stored on the student computers. The videos are encoded in H.264 format via FFmpeg using the x264 encoder or, on Windows, optionally the Media Foundation encoder."
     },
     "target_forms": {
-      "other": "Inspelningarna baseras på det skärminnehåll som Veyon Master tar emot för övervakningsvyn. Därför överförs inga ytterligare data över nätverket och ingenting lagras på studentdatorerna. Videorna kodas i H.264-format via FFmpeg med kodaren x264 eller, i Windows, valfritt med kodaren Media Foundation."
+      "other": "Inspelningarna bygger på det skärminnehåll som Veyon Master tar emot för övervakningsvyn. Därför överförs inga ytterligare data via nätverket och inget lagras på elevdatorerna. Videorna kodas i H.264-format med FFmpeg och kodaren x264, eller i Windows valfritt med kodaren Media Foundation."
     },
     "reviewed_flag": false
   },
@@ -4766,7 +4766,7 @@
       "other": "The add-on only has to be installed on the teacher computers. The student computers only require a regular Veyon installation."
     },
     "target_forms": {
-      "other": "Tillägget behöver endast installeras på lärardatorerna. Studentdatorerna kräver endast en vanlig Veyon-installation."
+      "other": "Tillägget behöver bara installeras på lärardatorerna. På elevdatorerna räcker en vanlig Veyon-installation."
     },
     "reviewed_flag": false
   },
@@ -4779,7 +4779,7 @@
       "other": "After the installation has completed, you'll see some new configuration pages in the Veyon Configurator program. One of them is called :guilabel:`Screen recorder` and allows to set up the add-on. In most cases you can start with the default settings."
     },
     "target_forms": {
-      "other": "När installationen har slutförts kommer du att se några nya konfigurationssidor i Veyon Configurator-programmet. En av dem heter :guilabel:`Skärminspelare` och gör det möjligt att konfigurera tillägget. I de flesta fall kan du börja med standardinställningarna."
+      "other": "När installationen är klar visas nya konfigurationssidor i Veyon Configurator. En av dem heter :guilabel:`Skärminspelare` och används för att konfigurera tillägget. I de flesta fall kan du börja med standardinställningarna."
     },
     "reviewed_flag": false
   },
@@ -4818,7 +4818,7 @@
       "other": "The directory in which the video files are saved. Variables such as ``%APPDATA%`` are expanded (see :ref:`RefPathVariables`). The directory is created automatically if it does not exist."
     },
     "target_forms": {
-      "other": "Katalogen där videofilerna sparas. Variabler som ``%APPDATA%`` expanderas (se :ref:`RefPathVariables`). Katalogen skapas automatiskt om den inte finns."
+      "other": "Katalogen där videofilerna sparas. Variabler som ``%APPDATA%`` byts ut mot sina värden (se :ref:`RefPathVariables`). Katalogen skapas automatiskt om den inte redan finns."
     },
     "reviewed_flag": false
   },
@@ -4844,7 +4844,7 @@
       "other": "Save to computer-specific subdirectories"
     },
     "target_forms": {
-      "other": "Spara till datorspecifika underkataloger"
+      "other": "Spara i datorspecifika underkataloger"
     },
     "reviewed_flag": false
   },
@@ -4857,7 +4857,7 @@
       "other": "If this option is enabled, the video files of each computer are saved in a subdirectory of the output directory named after the computer."
     },
     "target_forms": {
-      "other": "Om detta alternativ är aktiverat sparas videofilerna för varje dator i en underkatalog till utdatakatalogen som har fått namn efter datorn."
+      "other": "Om det här alternativet är aktiverat sparas varje dators videofiler i en underkatalog med datorns namn i utdatakatalogen."
     },
     "reviewed_flag": false
   },
@@ -4883,7 +4883,7 @@
       "other": "Per default the videos are recorded in the screen resolution of the respective computer, limited to a width of 3840 pixels. If this option is enabled, all videos are scaled to the configured resolution (640×480 up to 3840×2160 pixels). With :guilabel:`Keep aspect ratio` enabled only the configured width is used and the height is calculated based on the aspect ratio of the screen."
     },
     "target_forms": {
-      "other": "Som standard spelas videorna in i respektive dators skärmupplösning, begränsat till en bredd på 3840 pixlar. Om detta alternativ är aktiverat skalas alla videor till den konfigurerade upplösningen (640×480 upp till 3840×2160 pixlar). När :guilabel:`Behåll bildförhållandet` är aktiverat används endast den konfigurerade bredden och höjden beräknas utifrån skärmens bildförhållande."
+      "other": "Som standard spelas videorna in med respektive dators skärmupplösning, dock högst 3 840 pixlar i bredd. Om alternativet är aktiverat skalas alla videor till den angivna upplösningen (från 640×480 till 3840×2160 pixlar). Om :guilabel:`Behåll bildförhållandet` är aktiverat används bara den angivna bredden och höjden beräknas utifrån skärmens bildförhållande."
     },
     "reviewed_flag": false
   },
@@ -4922,7 +4922,7 @@
       "other": "Per default the frame rate is derived from the :guilabel:`Thumbnail update interval` of Veyon Master (see :ref:`RefMaster`), i.e. one frame per second with the default interval of 1000 ms. If this option is enabled, the configured frame rate (1–10 frames per second) is used instead."
     },
     "target_forms": {
-      "other": "Som standard härleds bildfrekvensen från :guilabel:`Uppdateringsintervall för miniatyrbilder` i Veyon Master (se :ref:`RefMaster`), dvs. en bildruta per sekund med standardintervallet 1000 ms. Om detta alternativ är aktiverat används i stället den konfigurerade bildfrekvensen (1–10 bildrutor per sekund)."
+      "other": "Som standard bestäms bildfrekvensen av :guilabel:`Uppdateringsintervall för miniatyrbilder` i Veyon Master (se :ref:`RefMaster`). Med standardintervallet 1 000 ms blir det en bildruta per sekund. Om alternativet är aktiverat används i stället den angivna bildfrekvensen (1–10 bildrutor per sekund)."
     },
     "reviewed_flag": false
   },
@@ -4948,7 +4948,7 @@
       "other": "Encoding settings"
     },
     "target_forms": {
-      "other": "Inställningar för kodning"
+      "other": "Kodningsinställningar"
     },
     "reviewed_flag": false
   },
@@ -4974,7 +4974,7 @@
       "other": "The container format of the video files:"
     },
     "target_forms": {
-      "other": "Videofilernas containerformat:"
+      "other": "Videofilernas behållarformat:"
     },
     "reviewed_flag": false
   },
@@ -5000,7 +5000,7 @@
       "other": ":guilabel:`Fragmented MP4` (``.mp4``) – the file is written in small fragments, so the recording remains playable up to the last written fragment if Veyon Master or the computer is terminated unexpectedly."
     },
     "target_forms": {
-      "other": ":guilabel:`Fragmenterad MP4` (``.mp4``) – filen skrivs i små fragment, så att inspelningen förblir spelbar fram till det senast skrivna fragmentet om Veyon Master eller datorn avslutas oväntat."
+      "other": ":guilabel:`Fragmenterad MP4` (``.mp4``) – filen skrivs i små delar. Om Veyon Master eller datorn stängs oväntat går inspelningen ändå att spela upp fram till den sista delen som skrevs."
     },
     "reviewed_flag": false
   },
@@ -5065,7 +5065,7 @@
       "other": "The H.264 encoder to use. With :guilabel:`auto` the default H.264 encoder of FFmpeg is used. Alternatively :guilabel:`x264` can be selected explicitly. On Windows the :guilabel:`Media Foundation H.264` encoder of the operating system is available as well."
     },
     "target_forms": {
-      "other": "Den H.264-kodare som ska användas. Med :guilabel:`auto` används FFmpegs standardkodare för H.264. Alternativt kan :guilabel:`x264` väljas uttryckligen. I Windows finns även operativsystemets kodare :guilabel:`Media Foundation H.264`."
+      "other": "H.264-kodaren som ska användas. Med :guilabel:`auto` används FFmpegs standardkodare för H.264. Du kan också välja :guilabel:`x264` direkt. I Windows går det även att använda operativsystemets kodare :guilabel:`Media Foundation H.264`."
     },
     "reviewed_flag": false
   },
@@ -5130,7 +5130,7 @@
       "other": "x264 preset"
     },
     "target_forms": {
-      "other": "x264 förinställning"
+      "other": "Förinställning för x264"
     },
     "reviewed_flag": false
   },
@@ -5143,7 +5143,7 @@
       "other": "The preset controls the trade-off between encoding speed and compression efficiency (:guilabel:`ultrafast` up to :guilabel:`veryslow`). Slower presets result in smaller files at the same quality but increase the CPU load of the teacher computer."
     },
     "target_forms": {
-      "other": "Förinställningen styr avvägningen mellan kodningshastighet och komprimeringseffektivitet (:guilabel:`ultrafast` upp till :guilabel:`veryslow`). Långsammare förinställningar ger mindre filer med samma kvalitet men ökar CPU-belastningen på lärardatorn."
+      "other": "Förinställningen styr avvägningen mellan kodningshastighet och komprimeringseffektivitet (:guilabel:`ultrafast` till :guilabel:`veryslow`). Långsammare förinställningar ger mindre filer med samma bildkvalitet, men ökar processorbelastningen på lärardatorn."
     },
     "reviewed_flag": false
   },
@@ -5182,7 +5182,7 @@
       "other": "The target bitrate of each video (100–4000 kbps)."
     },
     "target_forms": {
-      "other": "Målbitfrekvensen för varje video (100–4000 kbps)."
+      "other": "Önskad bitfrekvens per video (100–4 000 kbit/s)."
     },
     "reviewed_flag": false
   },
@@ -5195,7 +5195,7 @@
       "other": "**Default:** *1000 kbps*"
     },
     "target_forms": {
-      "other": "**Förval:** *1000 kbps*"
+      "other": "**Förval:** *1 000 kbit/s*"
     },
     "reviewed_flag": false
   },
