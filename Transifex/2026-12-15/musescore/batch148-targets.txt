@@ -1,0 +1,43 @@
+I takt 6 är <strong>Reprislista</strong> inställd på <code>6</code> och <strong>Inledande text</strong> på <code>6.</code>.
+{% hint style="info" %}
+Information om hur du ignorerar alla repriser vid uppspelning finns under <a href="%1">#ignoring-repeat-signs-during-playback</a>.
+{% endhint %}
+Voltorna: egenskaper
+I panelen <strong>Egenskaper</strong> finns två flikar för voltor: <strong>Stil</strong> och <strong>Text</strong>.
+Det enda alternativet som är specifikt för voltor är <strong>Stil -> Reprislista</strong>, som anger vilka repriser voltan gäller. Se <a href="%1">#changing-playback-of-voltas</a> ovan.
+Information om övriga alternativ under <strong>Stil</strong> finns under <a href="%1">#line-properties</a>. Information om alternativen under Text finns i <a href="%2">Ange och redigera text</a> och <a href="%3">Formatera text</a>.
+Voltor: stil
+Stilar för voltor finns under <strong>Format -> Stil -> Voltor</strong>.
+<strong>Vertikal position:</strong> voltans horisontella linjes standardplacering.
+<strong>Höjd på hake:</strong> höjden på den lodräta haken. Om värdet ligger nära eller överstiger <strong>Vertikal position</strong> avgör det placeringen av hela objektet, eftersom det automatiskt flyttas upp för att undvika krock med notraden.
+<strong>Linjetjocklek:</strong> linjens tjocklek.
+<strong>Linjestil:</strong> heldragen, streckad eller prickad.
+Det finns två alternativ för att justera voltans början:
+<strong>Börja volta vid systemstart:</strong> anger om den lodräta haken ska börja efter eller vid tonartsförteckningen. Inställningen påverkar även fortsättningen av en voltalinje som går över till ett nytt system.
+<strong>Justera inledande hake:</strong> anger om den lodräta haken ska linjera med vänster eller höger sida av det tjocka taktstrecket i en repris.
+Textstilar för voltor finns under <strong>Format -> Stil -> Textstilar</strong> och sedan <strong>Volta</strong>.
+Hopp och markörer används för att skapa repriser i ett partitur. De finns i paletten <strong>Repriser &#x26; hopp</strong>.
+Typer av hopp och markörer
+Hopp
+Hopp är objekt som anger att uppspelningen ska flyttas från en punkt i partituret till en annan.
+Markörer
+Markörer är namngivna positioner i partituret. Markörerna <strong>Coda</strong> och <strong>segno</strong> anger målet för ett hopp:
+<strong>Fine</strong> och <strong>To Coda</strong> anger vad som ska ske <em>efter</em> att ett hopp har gjorts:
+{% hint style="info" %}
+Objektet <strong>To Coda</strong> fungerar både som markör <em>och</em> som hopp, men behandlas internt som en markör och har motsvarande egenskaper. Målet för hoppet till codan anges i objektet ”D.C. al Coda” eller ”D.S. al Coda” (se <a href="%1">#jump-properties</a> nedan).
+{% endhint %}
+Lägga till ett hopp eller en markör
+Så här lägger du till ett hopp eller en markör i partituret:
+Markera en takt eller ett objekt i takten.
+Klicka på önskat objekt i paletten <strong>Repriser &#x26; hopp</strong>.
+Du kan också dra ett objekt från paletten och släppa det på takten.
+Coda och segno placeras i början av takten. Övriga hopp och markörer placeras i slutet.
+Ändra utseendet på hopp och markörer
+Hopp och markörer är textobjekt och redigeras därför som annan text.
+Markörer innehåller ofta musikaliska symboler (till exempel segno och coda) från partiturets <a href="%1">musiktexttypsnitt</a>. Du kan justera symbolernas storlek och placering separat från den övriga texten under deras <a href="%2">egenskaper</a>.
+Om du vill infoga musikaliska symboler i dessa objekt använder du dialogrutan <a href="%1"><strong>Specialtecken</strong></a> (<strong>Egenskaper -> Text -> Infoga specialtecken</strong>).
+Ändra uppspelningen av hopp och markörer
+Styra uppspelningen med etiketter
+Hopp och markörer kopplas ihop med <strong>etiketter</strong>, det vill säga enkla textidentifierare som styr uppspelningens förlopp. I de flesta partitur behöver du inte ändra standardetiketterna för hopp och markörer som läggs till från paletterna. Se <a href="%1">#example-of-how-labels-control-playback-flow</a>.
+För att ange början eller slutet på partituret måste du använda följande syntax:
+<code>start</code> anger början av partituret eller avsnittet.
