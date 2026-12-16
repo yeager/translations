@@ -1,0 +1,1 @@
+Nextcloud Server v35.0.4 was released on 2026-12-10, within the project release window. Primary evidence: https://github.com/nextcloud/server/releases/tag/v35.0.4 and https://github.com/nextcloud/server/wiki/Maintenance-and-Release-Schedule.
