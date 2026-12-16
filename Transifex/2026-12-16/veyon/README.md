@@ -1,7 +1,7 @@
 # Veyon Swedish review (2026-12-16)
 
-Fresh Transifex API inventory: 6,332 current rows across nine resources. The Add-ons manual (431 rows), Add-ons 4.10 (334 rows), and Add-ons 4.11 (364 rows) are fully reviewed. The admin manual is reviewed through row 600 of 1,400. Overall coverage is 1,729 of 6,332 rows, with 4,603 remaining; see `review-progress.json` for the current resource breakdown.
+The current Transifex API inventory contains 6,332 rows across nine resources. Row-by-row review has covered all three Add-ons resources (431 rows, 334 rows and 364 rows) and the first 1,200 of 1,400 rows in the admin manual. In total, 2,329 rows have been reviewed and 4,003 remain. The progress file records the resource-by-resource coverage.
 
-Shared source strings were compared and reused where their current translation matched. Corrections were submitted to Transifex and confirmed by API readback. Admin-manual batches 032 and 033 contain 21 and 31 confirmed corrections, respectively. Their row-by-row records, candidate text, QA output, and readback receipts are saved alongside the progress file.
+Verified corrections are submitted to Transifex and confirmed by API readback. Across the review batches, 1,034 distinct translation entries have confirmed changes. The batch files, readback receipts, row-by-row records and Swedish QA output are saved here.
 
-Verified Veyon translations are maintained in the root TMX file `sv-transifex-veyon-4-11-20261210.tmx` in `yeager/swedish-tm`.
+Verified translation memory is maintained in the root TMX `sv-transifex-veyon-4-11-20261210.tmx` in `yeager/swedish-tm`.
