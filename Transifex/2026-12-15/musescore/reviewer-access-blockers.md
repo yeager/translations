@@ -11,3 +11,4 @@ API:t nekar uppdatering med 403 eftersom strängarna redan är markerade som gra
 | 2086 | Toggle duration dot | Punktering på/av | Växla mellan punkterat och opunkterat notvärde. |
 | 2100 | Add tied note | Infoga överbunden not | Lägg till en bunden not. |
 | 2679 | Staff type change | Ändra notradstyp | Ändring av notradstyp. |
+| 2918 | Beam groups | Balkindelningar | Balkgrupper. |
