@@ -12,3 +12,4 @@ API:t nekar uppdatering med 403 eftersom strängarna redan är markerade som gra
 | 2100 | Add tied note | Infoga överbunden not | Lägg till en bunden not. |
 | 2679 | Staff type change | Ändra notradstyp | Ändring av notradstyp. |
 | 2918 | Beam groups | Balkindelningar | Balkgrupper. |
+| 3015 | Beam groups | Balkindelningar | Balkgrupper. |
