@@ -1,0 +1,41 @@
+<code>end</code> anger slutet av partituret eller avsnittet.
+I övrigt kan etiketterna vara valfria, så länge de matchar varandra. Om du vill skapa mer avancerade strukturer än standardalternativen medger kan du anpassa etiketterna i egenskaperna.
+{% hint style="info" %}
+Etiketterna visas inte i partituret och har ingen direkt koppling till texten som objektet eventuellt innehåller.
+{% endhint %}
+Ignorera hopp och markörer vid uppspelning
+Så här ignorerar du repriser, hopp och markörer vid uppspelning:
+Öppna kugghjulsmenyn i <a href="%1">verktygsfältet för uppspelning</a>.
+Avmarkera <strong>Spela repriser</strong>.
+Hoppets egenskaper
+<strong>Hoppa till:</strong> Etiketten för markören som uppspelningen ska hoppa till när den når det här hoppet.
+<strong>Spela till:</strong> Etiketten för markören fram till vilken uppspelningen ska fortsätta.
+<strong>Fortsätt vid:</strong> Etiketten för markören som uppspelningen ska hoppa till när den når etiketten i <strong>Spela till</strong>. Om fältet är tomt stannar uppspelningen vid markören som anges under <strong>Spela till</strong>.
+<strong>Spela repriser:</strong> Anger om repriser ska spelas efter hoppet.
+Exempel på hur etiketter styr uppspelningen
+Bilden ovan visar standardinställningarna för ”D.S. al Coda”. När uppspelningen når hoppet sker följande:
+Uppspelningen hoppar till markören med etiketten <code>segno</code>, som är standardetiketten för segno-objektet i paletten.
+Därifrån spelas musiken fram till markören med etiketten <code>coda</code>, som är standardetiketten för ”To Coda”-objektet i paletten.
+Sedan hoppar uppspelningen till markören med etiketten <code>codab</code>, som är standardetiketten för coda-objektet i paletten.
+Eftersom <strong>Spela repriser</strong> är avmarkerat ignoreras repriser efter det första hoppet.
+Markörens egenskaper
+<strong>Markörtyp:</strong> Markörens typ (kan inte redigeras).
+<strong>Etikett:</strong> Markörens etikett. Den bör motsvara en av etiketterna som ett hopp hänvisar till, beroende på markörens syfte.
+<strong>Symbolstorlek:</strong> Storleken i punkter på eventuella musikaliska symboler (coda, segno osv.) i partiturets text.
+<strong>Justera symbol mot taktstreck:</strong> Om alternativet är markerat och objektet innehåller en symbol placeras hela objektet så att symbolen centreras över taktstrecket. Om alternativet är avmarkerat aktiveras justeringsknapparna nedan, där du kan välja önskad justering.
+Stil för hopp och markörer
+Textstilar för repriser och hopp ställs in under <strong>Format -> Stil -> Textstilar -> Represetext vänster</strong> och <strong>Represetext höger</strong>. Stilen <strong>Represetext vänster</strong> används för markörer i början av takten (coda och segno), och <strong>Represetext höger</strong> används för markörer i slutet (alla övriga).
+Musiktexttypsnittet som används för symbolerna kan ändras under <strong>Format -> Stil -> Partitur -> Musiktexttypsnitt</strong>.
+Objekt som sträcker sig över repriser och hopp
+Vissa objekt kan sträcka sig över flera noter och ibland behöva börja före en repris eller ett hopp och sluta på andra sidan. Då kan slutet i partituret komma före början (till exempel vid återgång till reprisens början eller vid D.C. eller D.S.), eller efter början med annat material emellan (till exempel vid hopp över ett förstgångsavsnitt eller till en coda).
+MuseScore Studio stöder detta beteende för vissa typer av objekt, nämligen bindebågar, legatobågar och lyriklinjer. De läggs till på lite olika sätt.
+Anvisningarna nedan utgår från det här korta exemplet:
+Bindebågar
+Så här lägger du till en bindebåge som korsar en repris eller ett hopp:
+Markera noten där bindebågen ska börja.
+Tryck på <kbd>T</kbd> eller klicka på bindebågsikonen i verktygsfältet.
+Bindebågen ritas till alla giltiga platser där det finns en not med samma tonhöjd att förbinda med. Den kan ha flera slutpunkter, så flera segment kan visas.
+I exemplet skapar en bindebåge på a i förstgångstakten ett segment från noten till det avslutande repristecknet och ett från det inledande repristecknet till a i den första takten.
+En bindebåge på f i den första takten skapar en vanlig bindebåge till nästa not och även ett segment till f i andragångstakten. Bindebågen har då flera slutpunkter. När du markerar den visas ett popupfönster med de platser som bindebågen förbinder:
+Du kan markera eller avmarkera objekt i listan för att visa eller dölja motsvarande segment. Du kan också markera och ta bort ett segment vid valfri slutpunkt.
+Legatobågar kan omfatta flera noter, inte bara förbinda intilliggande noter. Därför kan MuseScore inte skapa dem automatiskt på det här sättet; du måste lägga till varje segment manuellt.
