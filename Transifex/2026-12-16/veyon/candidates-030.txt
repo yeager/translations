@@ -1,0 +1,33 @@
+Beroende på LDAP-serverns miljö och konfiguration kan du skicka LDAP-förfrågningar anonymt eller med giltigt användarnamn och lösenord. Om servern kräver inloggningsuppgifter väljer du :guilabel:`Använd inloggningsuppgifter för bindning` och anger dem i fälten nedan. Annars kan du använda :guilabel:`Anonym bindning`.
+Bindnings-DN
+Bindnings-DN är användarnamnet som används för att logga in på servern och utföra LDAP-åtgärder. Formatet beror i hög grad på LDAP-servern och dess konfiguration. Exempel på format är ``User``, ``DOMAIN\User`` och ``cn=User,…,dc=example,dc=org``.
+Bindningslösenord
+Ange även lösenordet som hör till bindnings-DN.
+Tidsgräns för LDAP-förfrågningar
+Värdet anger hur många millisekunder programmet ska vänta på svar på en LDAP-förfrågan. Öka värdet om förfrågningar misslyckas eller ger ofullständiga resultat när LDAP-servern är långsam eller katalogen stor.
+Klicka på :guilabel:`Testa` för att kontrollera att servern går att nå med de angivna parametrarna.
+Veyon behöver bara läsbehörighet till LDAP-katalogen. Som en extra säkerhetsåtgärd kan du skapa ett särskilt konto på LDAP-servern med enbart läsbehörighet till katalogen, till exempel "Veyon-LDAP-RO". Du kan begränsa kontots åtkomst till relevanta attribut ytterligare.
+Veyon kan upprätta krypterade anslutningar till LDAP-servern. Du hittar inställningarna under :guilabel:`Anslutningssäkerhet`.
+Du kan välja mellan krypteringsprotokollen *Ingen*, *TLS* och *SSL*. Vi rekommenderar det moderna TLS-protokollet.
+Den här inställningen avgör hur LDAP-serverns certifikat kontrolleras när en krypterad anslutning upprättas. Med standardinställningen *Systemets standardvärden* försöker programmet, beroende på operativsystem, verifiera certifikatet med de rotcertifikat som installerats för hela systemet. Windows certifikatarkiv används inte, så du kan behöva ange en separat CA-certifikatfil. Om du väljer *Aldrig (osäkert!)* verifieras servercertifikatet inte alls. Det medför risk för man-in-the-middle-attacker och bör bara användas i undantagsfall. Med *Användardefinierad CA-certifikatfil* verifieras certifikatet med den CA-certifikatfil du anger.
+**Standardvärde:** *Systemets standardvärden*
+Om du använder en egen certifikatutfärdare (CA) kan du behöva spara certifikatutfärdarens certifikat i en PEM-fil, så att Veyon kan verifiera LDAP-serverns certifikat.
+Bas-DN
+Bas-DN anger sökvägen till katalogens rotobjekt. Alla objekt i katalogen finns under bas-DN. Vanligtvis hämtas bas-DN från DNS- eller AD-domänen (se även `RFC 2247 <https://www.ietf.org/rfc/rfc2247.txt>`_).
+I de flesta fall används en fast bas-DN. Välj då :guilabel:`Fast bas-DN`. Ange sedan bas-DN i motsvarande fält eller välj den på servern med knappen :guilabel:`Bläddra`. Klicka på :guilabel:`Testa` för att kontrollera att inställningarna är korrekta och att poster hittas.
+Om du vill använda samma Veyon-konfiguration på flera platser med olika bas-DN kan du ställa in Veyon så att bas-DN hämtas dynamiskt via LDAP:s namngivningskontexter. Välj :guilabel:`Identifiera bas-DN via namngivningskontext` och ange attributet för namngivningskontexten. Klicka på :guilabel:`Testa` för att kontrollera om en bas-DN kan fastställas.
+När du har importerat en generell Veyon-konfiguration utan fast bas-DN kan du också ta reda på bas-DN via :ref:`LDAPCLI` och spara den i den lokala konfigurationen.
+När du har konfigurerat och testat grundinställningarna kan du ange miljöspecifika inställningar. De anger vilka träd som innehåller olika objekttyper och namnen på vissa objektattribut. Med dessa parametrar kan Veyon hämta all information som behövs från LDAP-katalogen.
+Objektträd är organisatoriska eller strukturella enheter där vissa typer av objekt, till exempel användare, grupper och datorer, lagras. Ange respektive CN (Common Name) eller OU (Organizational Unit) i motsvarande fält **utan bas-DN-delen**. Bredvid varje fält finns knappar för att öppna en bläddringsdialogruta och testa inställningen.
+Datorträd
+Träd för datorgrupper
+Om datorgrupperna finns i ett annat träd än de vanliga användargrupperna, eller i ett underträd, kan du ange motsvarande LDAP-träd här. Annars används gruppträdet för att söka efter datorgrupper och vid behov filtrera dem med ett :ref:`objektfilter <LDAPObjectFilters>`.
+Med det här alternativet anger du om objekten ska sökas igenom rekursivt. Då söker programmet inte bara i det angivna trädet utan även i alla underträd.
+**Standardvärde:** *Inaktiverat*
+Om objekt av samma typ finns i olika objektträd, till exempel användare i både ``CN=Teachers`` och ``CN=Students``, kan du lämna inställningen för objektträdet tom och aktivera :guilabel:`Utför rekursiva sökningar i objektträd`. Då söker Veyon rekursivt i hela LDAP-katalogen från bas-DN och nedåt. Vi rekommenderar starkt att du i så fall anger :ref:`objektfilter <LDAPObjectFilters>` för respektive objekttyp.
+Objektattribut
+För att Veyon ska kunna hämta den information som behövs från de genomsökta objekten måste du ange namnen på vissa objektattribut. Namnen varierar mycket mellan olika miljöer och LDAP-servrar. Bredvid varje fält finns knappar för att bläddra bland attributen i ett befintligt objekt och testa attributnamnet.
+Attribut för användarens inloggningsnamn
+Gruppmedlemsattribut
+Det här attributet listar gruppens medlemmar i gruppobjekten. Veyon använder det för att avgöra vilka grupper en viss användare tillhör. Beroende på konfigurationen kan attributet också användas för att koppla datorer till platser. I OpenLDAP används ofta ``memberUid`` eller ``member``. I Active Directory används vanligtvis ``member``.
+Det valfria attributet anger vilket namn på datorn som visas i Veyon Master. Om fältet lämnas tomt används det gemensamma namnet (``cn``) i stället.
