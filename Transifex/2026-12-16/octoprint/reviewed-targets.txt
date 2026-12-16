@@ -1957,7 +1957,8 @@ Det smidiga webbgränssnittet för din 3D-skrivare
 Systeminformation
 Att dela ett systeminformationspaket när du begär support på forumet eller
     när du öppnar en felrapport är <strong>obligatoriskt!</strong>
-Ladda ner paketet och dela det precis som det är. Byt inte namn på det, packa inte upp eller packa om det och ändra det inte på något annat sätt. Tillhandahåll det <em>exakt</em> som det laddades ner.
+Ladda ner paketet och dela det i befintligt skick. Byt inte namn på det, packa inte upp,
+    packa inte om eller ändra det på något annat sätt. Dela det <em>exakt</em> som det laddades ner.
 Du kan visa systeminformationspaket på <a href="https://bundleviewer.octoprint.org"
     target="_blank"
     rel="noopener noreferrer">bundleviewer.octoprint.org</a>
@@ -2087,8 +2088,177 @@ Standardinställningar för anslutning
 
     Följande inställningar är de aktuella standardvärdena för anslutningen:
 
+Anslutningstyp
+Anslutningsparametrar
+
+    Markera följande kryssruta om du vill att OctoPrint ska försöka ansluta automatiskt med dessa inställningar när servern startar:
+
+Försök ansluta automatiskt vid start med dessa inställningar
+Lägg till profil…
+
+        Om du ändrar ett kommando kan du behöva ange lösenordet igen.
+    
+Anslutningskontroll
+Hantering av spärrlista för insticksmoduler
+Säkerhetsrelaterade inställningar
+Felsökningsalternativ
+Diagram
+Diagramgräns
+OctoPrint måste startas om för att ändringen ska börja gälla.
+Finjusteringar
+Skicka temperaturfinjusteringar automatiskt
+Aktivera det här alternativet om finjusteringar av temperaturen som du gör med knapparna + eller − ska skickas till skrivaren automatiskt.
+Fördröjning före sändning
+OctoPrint använder den här fördröjningen för att begränsa antalet temperaturkommandon som skickas om du gör flera finjusteringar på kort tid.
+Förval
+Extruder
+Reguljärt uttryck
+Ta bort filter
+Återställ filter till standardvärdet
+Lägg till filter
+Återställ alla filter till standardvärden
+Säkerhetsråd: 
 
         Observera att OctoPrint bara bäddar in en webbkameraström och hämtar stillbilder från en URL.
         OctoPrint kör ingen egen server för webbkameran och kommunicerar inte direkt med kameran.
         Därför kan OctoPrint inte begränsa åtkomsten till kameran eller slå på eller av strömmen åt dig. Strömmen kan vara tillgänglig för alla som kan ansluta till din OctoPrint-instans, även utan autentisering.
     
+Se <a href="%(url)s" target="_blank">det här avsnittet med vanliga frågor</a> för mer information.
+
+    Och som alltid: Gör inte din OctoPrint-instans direkt åtkomlig från det publika internet eller andra osäkra nätverk!
+
+Strömning från webbkamera
+Tidsförloppsvideor
+Reservwebbkamera
+
+<p>
+    Välj vilken webbkamera som ska användas som reserv för att fylla i URL:erna för ström och stillbilder i inställnings-
+    API:et för äldre klienter som ännu inte använder systemet med webbkamerans insticksmodul,
+    som infördes i OctoPrint 1.9.0. Om den valda webbkameran inte
+    tillhandahåller en URL för stillbilder eller ström blir den inte tillgänglig via inställnings-API:et och därmed inte heller
+    för äldre klienter.
+</p>
+<p>
+    Detta påverkar inte alternativen för webbkameraström i OctoPrints kärngränssnitt eller kameran för stillbilder som används vid tidsförloppsinspelningar.
+    Det gäller bara kompatibilitetslagret i inställnings-API:et.
+</p>
+
+Om du inte vill byta lösenord, lämna följande fält tomma.
+Nuvarande lösenord
+Nytt lösenord
+Upprepa lösenord
+
+            Observera att du <strong>loggas ut omedelbart</strong> när du byter lösenord och måste logga in igen.
+        
+Aktuell API-nyckel
+Observera att ändringar av API-nyckeln börjar gälla omedelbart, utan att du först behöver välja ”Bekräfta”.
+Språk
+Ändringar av gränssnittsspråket börjar gälla när sidan har laddats om.
+Klart!
+
+    OctoPrint är nu konfigurerat och klart att användas.
+
+Läs detta för din och skrivarens säkerhet!
+
+            Även med OctoPrint bör du <strong class="text-error">aldrig lämna
+            skrivaren igång utan uppsikt</strong>. Elektroniken i vanliga skrivare kan fatta eld,
+            och det händer tyvärr. Stanna eller låt någon annan stanna i närheten så att ni kan ingripa
+            vid ett allvarligt fel.
+        
+Jag har läst och förstått detta
+
+            Du bör heller <strong class="text-error">aldrig exponera OctoPrint direkt på det publika internet</strong>,
+            till exempel med vidarebefordran av portar. Det kommer att upptäckas, och angripare
+            kommer att försöka missbruka det. Utsätt inte dig själv för risk: använd ett säkert sätt att nå din instans på distans, till exempel
+            någon av de tillgängliga <strong><a href="%(url)s" target="_blank" rel="noopener noreferrer">insticksmodulerna för fjärråtkomst!</a></strong>
+        
+Stöd OctoPrints pågående utveckling!
+
+            OctoPrints utveckling är beroende av fortsatt ekonomiskt stöd från människor som du!
+            Om du uppskattar OctoPrint kan du <strong><a href="%(url)s" target="_blank">läsa här hur du kan bidra till finansieringen</a></strong> –
+            varje bidrag hjälper!
+            <br>
+            <strong>Tack!</strong>
+        
+
+    Med det sagt: <strong>lycka till med utskrifterna och skriv ut säkert</strong>!
+
+Hej!
+
+    Tack för att du installerade OctoPrint!
+
+
+    Den här guiden leder dig genom de sista stegen för att konfigurera OctoPrint-instansen och göra den klar att användas. Vi hjälper
+    dig att komma igång med utskriften på nolltid!
+
+Logga ut
+Ingen internetanslutning
+Inställningar
+Försök återansluta
+Ladda om sidan
+
+                    En ny serverversion är nu aktiv. En omladdning av
+                    användargränssnittet krävs. Den avbryter inte
+                    eventuella pågående utskrifter. Ladda om
+                    webbgränssnittet genom att klicka på knappen nedan.
+                
+Aktuell skrivarstatus
+Beräknas utifrån överföringsfel i förhållande till den totala mängden överförd data
+Felandel
+Fel
+överföringar
+felandel
+Namnet på den fil som har valts för utskrift
+Fil
+Uppladdningsdatum för den fil som är markerad eller skrivs ut
+Användaren som valde filen för utskrift
+Aktuella inställningar för tidsförloppsvideor
+Beräknad total utskriftstid enligt filanalys eller tidigare utskrifter
+Ungefärlig total utskriftstid
+Miniatyrbild av utskriftsjobb
+Total utskriftstid hittills
+Utskriftstid
+Beräknad tid tills utskriftsjobbet är klart. Det här är bara en uppskattning och träffsäkerheten beror i hög grad på många olika faktorer!
+Återstående utskriftstid
+Utskrivna byte jämfört med filens totala antal byte
+Utskrivet
+Starta om
+Skriv ut
+Avbryter utskriftsjobbet
+Ange som standardinställningar för anslutning
+Anslut automatiskt när servern startar
+Läs in anslutningsalternativen igen
+Ytterligare data
+Intern
+Uppdaterad
+Flytta eller byt namn
+Ledigt
+Skapa mapp …
+Tips: Du kan även dra och släppa filer på den här sidan för att ladda upp dem till den valda lagringen, om uppladdning stöds.
+Inställningar för fillistan
+Filtrera sökresultaten
+Sortera efter uppladdningsdatum
+Sortera efter datum för senaste utskrift
+Uppdatera miniatyrbilder i aktuell mapp
+Uppdatera miniatyrbilder i aktuell mapp (rekursivt)
+Uppdatera fillistan
+Åtgärder för skrivarens lagring
+Initiera skrivarens lagring
+Avmontera skrivarens lagring
+Fasta grupper kan inte läggas till eller tas bort från användare.
+Fast
+Standardgrupp
+Behörigheter
+Undergrupper
+Uppdatera grupp
+Ta bort grupp
+Lägg till grupp…
+Beskrivning
+Om en grupp anges som standardgrupp förväljs den när nya användare skapas.
+Insticksmodul
+Aktiv
+Uppdatera användaren
+Byt lösenord
+Lägg till användare…
+Ytterligare behörigheter
+Byt lösenord för användaren ”%(user)s”
