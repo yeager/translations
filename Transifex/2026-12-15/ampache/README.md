@@ -1,3 +1,5 @@
 # Ampache
 
-Aktiva messagespot: 2 755 rader, 2 787 former. 2 702 tidigare TMX-beslut matchade källtext och mål. 53 rader avstämdes, 52 skickades och återlästes. DONOTUSE är uttryckligen undantagen. Ny API-hämtning gav 0 avvikelser.
+`messagespot` contains 2,755 rows; all have existing row-level review decisions checked against live source/target values. One correction was submitted and read back on 2026-12-16.
+
+`DONOTUSE` contains a separate 2,312-row resource. It is not marked complete: sampled API updates returned source-locked 409 responses. The review still needs to reconcile each row and identify proposals that cannot be applied.
