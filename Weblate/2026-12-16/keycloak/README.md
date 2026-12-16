@@ -13,7 +13,7 @@ Reviewed all 110 candidate strings added since the previous saved review, row by
 
 ## Review tools used
 
-- `svlang check`, `svlang svengelska`, and `svlang skrivregler` were run over all 5,736 translated units; findings were triaged, confirmed defects were corrected, and contextual warnings remain recorded for follow-up.
+- `svlang check`, `svlang svengelska`, and `svlang skrivregler` were run over all 5,736 translated units. Their output exposed 14 clear defects that were corrected; remaining diagnostic findings are logged for contextual follow-up.
 - Hunspell Swedish (`sv_SE`); flags were manually inspected and technical names/API identifiers were not treated as Swedish misspellings
 - Swedish FOSS term bank, exact term lookup
 - Keycloak Swedish TBX glossary
