@@ -1,0 +1,27 @@
+Importera konfiguration
+Läs in inställningar
+Vanliga frågor och svar (FAQ)
+Kan Veyon köras på ChromeOS (Chromebook) eller macOS?
+För närvarande finns Veyon bara för Linux- och Windowsmiljöer. Arbetet med stöd för fler plattformar pågår. Veyon-projektet behöver hjälp av erfarna programvaruutvecklare, särskilt för att anpassa Veyon för macOS och Android.
+Hur lägger jag till datorer så att jag kan ansluta till dem?
+Om den inbyggda nätverksobjektkatalogen används behöver du bara lägga till platser och datorer på konfigurationssidan :ref:`ConfLocationsAndComputers`. Därefter visas de tillagda platserna och datorerna i Veyon Master.
+Om LDAP är konfigurerat måste du ändra nätverksobjektkatalogen så att den använder rätt LDAP-backend. Då visas datorerna från katalogen i Veyon Master.
+Även om iTALC och Veyon liknar varandra i stora drag behöver du installera och konfigurera Veyon från grunden. Konfigurationen, filformaten och sökvägarna har ändrats och är inte kompatibla med iTALC. Avinstallera först iTALC helt. Vi rekommenderar att du sedan startar om datorn. Därefter kan du installera och konfigurera Veyon på samma sätt som iTALC.
+Autentiseringsmetoderna konfigureras på ungefär samma sätt, men platser och datorer konfigureras i Veyon Configurator i stället för i Veyon Master. Kontrollera också om den nya :ref:`LDAP`-lösningen kan göra platser och datorer tillgängliga automatiskt i Veyon.
+Du kan använda Veyon Master på flera datorer utan begränsningar. För att det ska fungera måste alla datorer som kör Veyon ha samma konfiguration, precis som klientdatorerna. Om du använder inloggningsautentisering behövs inga fler åtgärder. Om du använder nyckelautentisering måste samma privata nyckel distribueras till alla datorer som kör Veyon Master.
+I vissa miljöer finns redan en VNC-server installerad, till exempel UltraVNC, eller så tillhandahålls den av systemet, till exempel för VNC-baserad åtkomst till virtuella skrivbord i VDI-miljöer. Det kan försämra prestandan eller orsaka konflikter med Veyons inbyggda VNC-server. I sådana fall rekommenderar vi att du konfigurerar Veyon att använda den befintliga, externa VNC-servern i stället för att starta den inbyggda. Gör inställningen i Veyon Configurator på konfigurationssidan :ref:`RefService`, under :ref:`RefVNCServer`.
+Från och med Veyon 4.11.0 stöds Wayland-sessioner via insticksmodulen för VNC-servern :guilabel:`Wayland VNC-server (PipeWire/XDG Desktop Portal)`. Du måste godkänna skärmdelningen i användarsessionen första gången den används. Mer information finns i avsnittet :ref:`PlatformWayland`.
+Kan jag importera eller använda en befintlig eller genererad fil med uppgifter om platser och datorer?
+Från och med Veyon 4.1 finns en ny :ref:`modul för kommandoradsgränssnittet <CLINetworkObjectDirectory>`. Med modulen kan du importera platser och datorer från olika typer av textfiler, bland annat CSV-filer, till den inbyggda nätverksobjektkatalogen.
+I Windows kan Veyon som standard komma åt alla bildskärmar på en dator. Om bara den primära bildskärmen visas kontrollerar du inställningarna för :ref:`RefVNCServer`. Välj insticksmodulen :guilabel:`Inbyggd VNC-server (UltraVNC)` och kontrollera att alternativet :guilabel:`Aktivera stöd för flera bildskärmar` är aktiverat. I Linux med Wayland går det för närvarande bara att komma åt en bildskärm (se :ref:`PlatformWayland`).
+Valet av datorer som visas sparas i den personliga :ref:`användarkonfigurationen <RefUserConfiguration>`. Du kan dela konfigurationen med flera användare på två sätt. Antingen kopierar du användarkonfigurationsfilen till användarens profil, till exempel med inloggningsskript. Eller så lagrar du användarkonfigurationen i en delad katalog, till exempel på en nätverksenhet, och ändrar :ref:`inställningen för användarkonfiguration <RefUserConfiguration>` så att konfigurationen läses in från den katalogen. Du kan behöva justera behörigheterna så att användarnas ändringar inte skrivs tillbaka till den globala användarkonfigurationen.
+Se även funktionen :ref:`Automatisk växling till aktuellt klassrum <RefAutoSelectLocation>`, som gör det möjligt att uppnå det önskade beteendet direkt.
+Hur döljer jag huvuddatorn i listan över datorer på platserna?
+Aktivera alternativet :ref:`Dölj den lokala datorn <RefAutoHideLocalComputer>` på konfigurationssidan för Veyon Master.
+Om ingen åtkomstregel har alla sina aktiverade villkor uppfyllda nekas åtkomst och anslutningen stängs. Det skyddar mot att en angripare av misstag får åtkomst på grund av ofullständiga regler.
+Klient
+en maskinvaru- eller programvarukomponent som använder en tjänst som en server tillhandahåller.
+Vanliga frågor och svar (FAQ)
+en lista med vanliga frågor och svar om ett visst ämne.
+Värddator
+en dator eller annan enhet som är ansluten till ett datornätverk. En nätverksvärd kan erbjuda information, tjänster och program till användare eller andra noder i nätverket. En nätverksvärd är en nätverksnod som har tilldelats en nätverksadress.
