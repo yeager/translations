@@ -20554,9 +20554,9 @@
       "other": "This attribute must hold the DNS name of the computer. It is used to determine the LDAP computer object associated with a particular computer hostname. In an OpenLDAP environment often the attribute name ``name`` is used while the name ``dNSHostName`` is common in Active Directories."
     },
     "target_forms": {
-      "other": "Detta attribut måste innehålla datorns DNS-namn. Det används för att bestämma det LDAP-datorobjekt som är associerat med ett visst datorvärdnamn. I en OpenLDAP-miljö används ofta attributnamnet ``name`` medan namnet ``dNSHostName`` är vanligt i Active Directories."
+      "other": "Det här attributet ska innehålla datorns DNS-namn. Med det avgör Veyon vilket LDAP-datorobjekt som hör till ett visst värdnamn. I OpenLDAP används ofta attributet ``name``. I Active Directory är ``dNSHostName`` vanligt."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20580,9 +20580,9 @@
       "other": "This option specifies whether to use the `fully qualified domain name (FQDN) <https://en.wikipedia.org/wiki/Fully_qualified_domain_name>`_ for mapping computer names to LDAP computer objects. If the computer names are stored without the domain part in the LDAP directory, this option has to be left disabled, otherwise it must be enabled."
     },
     "target_forms": {
-      "other": "Det här alternativet anger om det `fullständigt kvalificerade domännamnet (FQDN) <https://en.wikipedia.org/wiki/Fully_qualified_domain_name>`_ ska användas för att mappa datornamn till LDAP-datorobjekt. Om datornamnen lagras utan domändelen i LDAP-katalogen måste det här alternativet vara avaktiverat, annars måste det vara aktiverat."
+      "other": "Det här alternativet anger om datornamn ska kopplas till LDAP-datorobjekt med hjälp av det `fullständigt kvalificerade domännamnet (FQDN) <https://en.wikipedia.org/wiki/Fully_qualified_domain_name>`_. Om datornamnen i LDAP-katalogen saknar domändel ska alternativet vara inaktiverat. Annars ska det vara aktiverat."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20619,9 +20619,9 @@
       "other": "In a standard Active Directory there is no attribute which stores MAC addresses. You must therefore populate MAC addresses manually in an existing unused attribute such as ``wwwHomepage`` or extend the AD schema. Additionally you can grant computers group write access to ``SELF`` and use a PowerShell script to make each computer automatically store the MAC address of its first physical LAN adapter when booting."
     },
     "target_forms": {
-      "other": "I en standard Active Directory finns det inget attribut som lagrar MAC-adresser. Du måste därför fylla i MAC-adresser manuellt i ett befintligt oanvänt attribut som t.ex. ``wwwHomepage`` eller utöka AD-schemat. Dessutom kan du ge datorer gruppskrivbehörighet till ``SELF`` och använda ett PowerShell-skript för att få varje dator att automatiskt lagra MAC-adressen för dess första fysiska LAN-adapter när den startas."
+      "other": "I en standardinstallation av Active Directory finns inget attribut för MAC-adresser. Du måste därför lägga in MAC-adresser manuellt i ett oanvänt attribut, till exempel ``wwwHomepage``, eller utöka AD-schemat. Du kan också ge datorgruppen skrivbehörighet till ``SELF`` och använda ett PowerShell-skript som sparar MAC-adressen för varje dators första fysiska nätverksadapter när datorn startar."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20645,9 +20645,9 @@
       "other": "If the LDAP schema for computer objects provides a special attribute for the mapping to a location, this attribute name can be entered here. The :guilabel:`Test` button can be used to verify whether the computers at a location can be queried correctly using the configured attribute. In the advanced settings, you can then specify in section :ref:`LDAPComputerLocations` that the computer location attribute is used."
     },
     "target_forms": {
-      "other": "Om LDAP-schemat för datorobjekt innehåller ett särskilt attribut för mappning till en plats kan detta attributnamn anges här. Knappen :guilabel:`Testa` kan användas för att verifiera om datorerna på en plats kan efterfrågas korrekt med hjälp av det konfigurerade attributet. I de avancerade inställningarna kan du sedan ange i avsnitt :ref:`LDAPComputerLocations` att attributet för datorplats ska användas."
+      "other": "Om LDAP-schemat för datorobjekt har ett särskilt attribut som kopplar objekten till platser kan du ange attributnamnet här. Klicka på :guilabel:`Testa` för att kontrollera att Veyon hittar datorerna på en plats med det angivna attributet. Aktivera sedan alternativet i avsnittet :ref:`LDAPComputerLocations` under de avancerade inställningarna."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20671,9 +20671,9 @@
       "other": "When identifying computer locations via computer groups or computer containers, the value of a certain attribute can be displayed as the location name instead of the *Common Names* of these groups or objects. If, for example, computer groups have an attribute called ``name`` or ``description``, a meaningful location name can be stored in this attribute and the attribute name can be entered here."
     },
     "target_forms": {
-      "other": "Vid identifiering av datorplatser via datorgrupper eller datorcontainrar kan värdet för ett visst attribut visas som platsens namn i stället för *Common Names* för dessa grupper eller objekt. Om t.ex. datorgrupper har ett attribut som heter ``name`` eller ``description``, kan ett meningsfullt platsnamn lagras i detta attribut och attributnamnet kan anges här."
+      "other": "När du identifierar datorplatser med datorgrupper eller datorcontainrar kan du visa värdet för ett visst attribut som platsnamn i stället för gruppernas eller objektens gemensamma namn. Om datorgrupperna till exempel har attributet ``name`` eller ``description`` kan du ange ett beskrivande platsnamn i attributet och skriva attributnamnet här."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20697,9 +20697,9 @@
       "other": "With the advanced settings the LDAP integration and the use of the information from the LDAP directory can be customized to individual needs."
     },
     "target_forms": {
-      "other": "Med de avancerade inställningarna kan LDAP-integrationen och användningen av informationen från LDAP-katalogen anpassas till individuella behov."
+      "other": "Med de avancerade inställningarna kan du anpassa LDAP-integreringen och användningen av informationen i LDAP-katalogen efter dina behov."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20723,9 +20723,9 @@
       "other": "With LDAP filters, the LDAP objects used by Veyon can be narrowed down if, for example, computer objects such as printers are not to be displayed in the Veyon Master. Next to each input field there is a button for checking the respective object filter."
     },
     "target_forms": {
-      "other": "Med LDAP-filter kan de LDAP-objekt som används av Veyon begränsas om t.ex. datorobjekt som skrivare inte ska visas i Veyon Master. Bredvid varje inmatningsfält finns en knapp för att kontrollera respektive objektfilter."
+      "other": "Med LDAP-filter kan du begränsa vilka LDAP-objekt Veyon använder. Du kan till exempel filtrera bort datorobjekt som skrivare så att de inte visas i Veyon Master. Bredvid varje fält finns en knapp för att kontrollera filtret."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20736,9 +20736,9 @@
       "other": "As of Veyon 4.1 the optional filters follow the well-known scheme for LDAP filters (see for example `RFC 2254 <https://www.ietf.org/rfc/rfc2254.txt>`_ or `Active Directory: LDAP Syntax Filters <https://social.technet.microsoft.com/wiki/contents/articles/5392.active-directory-ldap-syntax-filters.aspx>`_) such as ``(objectClass=XYZ)``."
     },
     "target_forms": {
-      "other": "Från och med Veyon 4.1 följer de valfria filtren det välkända schemat för LDAP-filter (se t.ex. `RFC 2254 <https://www.ietf.org/rfc/rfc2254.txt>`_ eller `Active Directory: LDAP Syntax Filters <https://social.technet.microsoft.com/wiki/contents/articles/5392.active-directory-ldap-syntax-filters.aspx>`_) som till exempel ``(objectClass=XYZ)``."
+      "other": "Från och med Veyon 4.1 följer de valfria filtren standardsyntaxen för LDAP-filter. Se till exempel `RFC 2254 <https://www.ietf.org/rfc/rfc2254.txt>`_ och `Active Directory: LDAP Syntax Filters <https://social.technet.microsoft.com/wiki/contents/articles/5392.active-directory-ldap-syntax-filters.aspx>`_. Ett filter kan till exempel se ut så här: [[c:(objectClass=XYZ)]."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20866,9 +20866,9 @@
       "other": "You can define an LDAP filter for computer containers here, e.g. ``(objectClass=container)`` or ``(objectClass=organizationalUnit)``. If containers/OUs are used as locations, you can filter the displayed locations this way."
     },
     "target_forms": {
-      "other": "Här kan du definiera ett LDAP-filter för datorcontainrar, t.ex. ``(objectClass=container)`` eller ``(objectClass=organizationalUnit)``. Om containrar/OU:s används som platser kan du filtrera de visade platserna på detta sätt."
+      "other": "Här kan du ange ett LDAP-filter för datorbehållare, till exempel ``(objectClass=container)`` eller ``(objectClass=organizationalUnit)``. Om behållare eller OU:er används som platser kan du filtrera vilka platser som visas."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20892,9 +20892,9 @@
       "other": "Query nested user groups (supported by AD only)"
     },
     "target_forms": {
-      "other": "Fråga efter nästlade användargrupper (stöds endast av AD)"
+      "other": "Hämta nästlade användargrupper (stöds endast av AD)"
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20905,9 +20905,9 @@
       "other": "If you have nested user groups (currently supported by Active Directory only), you can enable this option to make Veyon query all (even indirect) groups of a user. When enabled, you could for example create a group ``Veyon Users`` with the existing user groups ``Teachers`` and ``IT Staff`` as members. The ``Veyon Users`` group can then be used for :ref:`ConfAccessControl` purposes."
     },
     "target_forms": {
-      "other": "Om du har nästlade användargrupper (stöds för närvarande endast av Active Directory) kan du aktivera det här alternativet så att Veyon frågar efter alla (även indirekta) grupper för en användare. När detta är aktiverat kan du till exempel skapa en grupp ``Veyon Users`` med de befintliga användargrupperna ``Teachers`` (lärare) och ``IT Staff`` (IT-personal) som medlemmar. Gruppen ``Veyon Users`` kan sedan användas för :ref:`ConfAccessControl`-ändamål."
+      "other": "Om du har nästlade användargrupper, en funktion som för närvarande bara stöds av Active Directory, kan du aktivera det här alternativet så att Veyon hämtar alla grupper som en användare tillhör, även indirekt. Du kan till exempel skapa gruppen ``Veyon Users`` och lägga till de befintliga grupperna ``Teachers`` och ``IT Staff`` i den. Sedan kan du använda ``Veyon Users`` för :ref:`åtkomstkontroll <ConfAccessControl>`."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20931,9 +20931,9 @@
       "other": "Starting with Veyon 4.11.4 the groups of a user can alternatively be read from an attribute of the user object (e.g. ``memberOf``) instead of querying the member attributes of the group objects. If this option is enabled, the name of the attribute has to be entered in the input field next to it. The values of this attribute are then used as user groups."
     },
     "target_forms": {
-      "other": "Från och med Veyon 4.11.4 kan en användares grupper alternativt läsas från ett attribut i användarobjektet (t.ex. ``memberOf``) i stället för att fråga efter medlemsattributen i gruppobjekten. Om detta alternativ är aktiverat måste attributets namn anges i inmatningsfältet bredvid. Värdena för detta attribut används sedan som användargrupper."
+      "other": "Från och med Veyon 4.11.4 kan Veyon hämta en användares grupptillhörigheter från ett attribut i användarobjektet, till exempel ``memberOf``, i stället för att läsa medlemsattributen i gruppobjekten. Om du aktiverar alternativet anger du attributnamnet i fältet bredvid. Värdena i attributet används sedan som användargrupper."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20944,9 +20944,9 @@
       "other": "Map container/OU structure 1:1 to locations"
     },
     "target_forms": {
-      "other": "Mappa container-/OU-struktur 1:1 till platser"
+      "other": "Visa behållar- och OU-strukturen som platsstruktur (1:1)"
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20957,9 +20957,9 @@
       "other": "When using the :ref:`LDAPComputerLocations` option *Computer containers or OUs*, all containers/OUs are shown in a flat list per default. If instead the original container/OU structure should be displayed, simply enable this option."
     },
     "target_forms": {
-      "other": "När du använder alternativet :ref:`LDAPComputerLocations` *Datorbehållare eller OU:er* visas alla behållare/OU:er som standard i en platt lista. Om du i stället vill visa den ursprungliga behållar-/OU-strukturen aktiverar du helt enkelt detta alternativ."
+      "other": "När du använder alternativet :ref:`Datorbehållare eller OU:er <LDAPComputerLocations>` visas alla behållare och OU:er som standard i en enda lista utan hierarki. Aktivera det här alternativet om du vill visa den ursprungliga strukturen."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20970,9 +20970,9 @@
       "other": "Group member identification"
     },
     "target_forms": {
-      "other": "Identifiering av gruppmedlem"
+      "other": "Identifiering av gruppmedlemmar"
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -20983,9 +20983,9 @@
       "other": "The content of the group membership attributes varies across different LDAP implementations. While in Active Directory the *distinguished name (DN)* of an object is stored in the member attribute, OpenLDAP usually stores the user login name (``uid`` or similar) or the computer name. In order for Veyon to use the correct value for querying groups of a user or computer, the appropriate setting must be chosen here."
     },
     "target_forms": {
-      "other": "Innehållet i attributen för gruppmedlemskap varierar mellan olika LDAP-implementeringar. I Active Directory lagras *distinguished name (DN)* för ett objekt i medlemsattributet, medan OpenLDAP vanligtvis lagrar användarens inloggningsnamn (``uid`` eller liknande) eller datornamnet. För att Veyon ska kunna använda rätt värde för att fråga efter grupper för en användare eller dator måste rätt inställning väljas här."
+      "other": "Innehållet i attribut för gruppmedlemskap varierar mellan LDAP-implementationer. I Active Directory lagras objektets särskiljande namn (DN) i medlemsattributet. OpenLDAP lagrar vanligtvis användarens inloggningsnamn (``uid`` eller liknande) eller datornamnet. Välj rätt inställning här så att Veyon kan hämta rätt gruppmedlemskap för en användare eller dator."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -21009,9 +21009,9 @@
       "other": "This option has to be chosen, if the distinguished name (DN) of an object is stored in a member attribute of the group. Usually Samba and AD server use this scheme."
     },
     "target_forms": {
-      "other": "Det här alternativet måste väljas om ett objekts DN (distinguished name) lagras i ett medlemsattribut i gruppen. Vanligtvis använder Samba och AD-servern det här schemat."
+      "other": "Välj det här alternativet om gruppens medlemsattribut innehåller objektets särskiljande namn (DN). Samba- och AD-servrar använder vanligtvis det här formatet."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -21022,9 +21022,9 @@
       "other": "Configured attribute for user login name or computer hostname (OpenLDAP)"
     },
     "target_forms": {
-      "other": "Konfigurerat attribut för användarens inloggningsnamn eller datorns värdnamn (OpenLDAP)"
+      "other": "Attribut för användarnamn eller datorvärdnamn (OpenLDAP)"
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -21035,9 +21035,9 @@
       "other": "This option has to be chosen, if the login name of a user (username) or the hostname of a computer is stored in the member attributes of a group. Usually OpenLDAP server use this scheme."
     },
     "target_forms": {
-      "other": "Detta alternativ måste väljas om inloggningsnamnet för en användare (användarnamn) eller värdnamnet för en dator lagras i medlemsattributen för en grupp. Vanligtvis använder OpenLDAP-servern detta schema."
+      "other": "Välj det här alternativet om gruppens medlemsattribut innehåller användarens inloggningsnamn eller datorns värdnamn. OpenLDAP-servrar använder vanligtvis det här formatet."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -21061,9 +21061,9 @@
       "other": "Veyon offers several methods to represent computer locations in an LDAP directory. In the simple case there is one computer group for every location (e.g. room). All computers at a specific location are members of the corresponding group. If computers instead are organized in containers or organizational units (OUs), these parent objects can be used as locations. Both procedures do not require any adaptation of the LDAP schema. As a third possibility, the location name can also be stored as a special attribute in each computer object."
     },
     "target_forms": {
-      "other": "Veyon erbjuder flera metoder för att representera datorplatser i en LDAP-katalog. I det enkla fallet finns det en datorgrupp för varje plats (t.ex. ett rum). Alla datorer på en viss plats är medlemmar i motsvarande grupp. Om datorerna i stället är organiserade i behållare eller organisationsenheter (OU) kan dessa överordnade objekt användas som platser. Båda procedurerna kräver ingen anpassning av LDAP-schemat. Som en tredje möjlighet kan platsnamnet också lagras som ett särskilt attribut i varje datorobjekt."
+      "other": "Veyon har flera sätt att visa datorplatser från en LDAP-katalog. Vanligtvis finns en datorgrupp för varje plats, till exempel ett rum. Alla datorer på platsen tillhör motsvarande grupp. Om datorerna i stället är organiserade i behållare eller organisationsenheter (OU:er) kan de överordnade objekten användas som platser. Ingen av metoderna kräver att LDAP-schemat ändras. Du kan också lagra platsnamnet i ett särskilt attribut för varje datorobjekt."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -21087,9 +21087,9 @@
       "other": "This option specifies that computer locations are identified through computer groups. All computer groups are then displayed as locations in the Veyon Master. For each location all computers that are members of the corresponding group are displayed. If not all LDAP groups are to be displayed as locations, either a dedicated :ref:`computer group tree <LDAPComputerGroupTree>` must be configured or the computer groups must be restricted using a :ref:`computer group filter <LDAPComputerGroupsFilter>`."
     },
     "target_forms": {
-      "other": "Det här alternativet anger att datorplatser identifieras genom datorgrupper. Alla datorgrupper visas sedan som platser i Veyon Master. För varje plats visas alla datorer som är medlemmar i motsvarande grupp. Om inte alla LDAP-grupper ska visas som platser måste antingen ett särskilt :ref:`datorgruppsträd <LDAPComputerGroupTree>` konfigureras eller så måste datorgrupperna begränsas med hjälp av ett :ref:`datorgruppsfilter <LDAPComputerGroupsFilter>`."
+      "other": "Det här alternativet anger att datorgrupper används för att identifiera platser. Veyon Master visar då datorgrupperna som platser och datorerna i respektive grupp under varje plats. Om bara vissa LDAP-grupper ska visas som platser konfigurerar du ett särskilt :ref:`datorgruppsträd <LDAPComputerGroupTree>` eller filtrerar grupperna med ett :ref:`datorgruppsfilter <LDAPComputerGroupsFilter>`."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -21126,9 +21126,9 @@
       "other": "This option specifies that the containers/OUs containing computer objects are used as computer locations. Containers are objects that are parents to computer objects in the LDAP tree. If not all containers are to be displayed as locations, a corresponding :ref:`computer container filter <LDAPComputerContainersFilter>` can be set up."
     },
     "target_forms": {
-      "other": "Detta alternativ anger att de behållare/OU som innehåller datorobjekt används som datorplatser. Containers är objekt som är föräldrar till datorobjekt i LDAP-trädet. Om inte alla behållare ska visas som platser kan ett motsvarande :ref:`filter för datorbehållare <LDAPComputerContainersFilter>` ställas in."
+      "other": "Det här alternativet anger att behållare eller OU:er med datorobjekt används som datorplatser. I LDAP-trädet är behållare överordnade objekt till datorobjekt. Om bara vissa behållare ska visas som platser kan du ange ett :ref:`filter för datorbehållare <LDAPComputerContainersFilter>`."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -21152,9 +21152,9 @@
       "other": "If the LDAP schema for computer objects provides a special attribute for mapping computer objects to locations, this option can be enabled and the attribute name can be entered. The :guilabel:`Test` button can be used to check whether the members of a computer location can be queried correctly using the configured attribute."
     },
     "target_forms": {
-      "other": "Om LDAP-schemat för datorobjekt innehåller ett speciellt attribut för mappning av datorobjekt till platser, kan detta alternativ aktiveras och attributnamnet anges. Knappen :guilabel:`Testa` kan användas för att kontrollera om medlemmarna i en datorplats kan efterfrågas korrekt med hjälp av det konfigurerade attributet."
+      "other": "Om LDAP-schemat för datorobjekt har ett särskilt attribut som kopplar objekten till platser kan du aktivera det här alternativet och ange attributnamnet. Klicka på :guilabel:`Testa` för att kontrollera att Veyon hittar datorerna på platsen med det angivna attributet."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -21165,9 +21165,9 @@
       "other": "Integration tests"
     },
     "target_forms": {
-      "other": "Integrationstest"
+      "other": "Integrationstester"
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
@@ -21178,9 +21178,9 @@
       "other": "The integration tests can be used to check the LDAP integration as a whole. The buttons allow various tests to be performed, e.g. :guilabel:`List all user groups`, :guilabel:`List all groups of a user`, :guilabel:`List all locations`, :guilabel:`List all computers at a specific location`, :guilabel:`Get computer object by IP address` and :guilabel:`List all groups of a computer`. All tests should be successful and provide valid results before the LDAP connection is used in production."
     },
     "target_forms": {
-      "other": "Integrationstesterna kan användas för att kontrollera LDAP-integrationen som helhet. Med hjälp av knapparna kan olika tester utföras, t.ex. :guilabel:`Lista alla användargrupper`, :guilabel:`Lista alla grupper för en användare`, :guilabel:`Lista alla platser`, :guilabel:`Lista alla datorer på en angiven plats`, :guilabel:`Hämta datorobjekt via IP-adress` och :guilabel:`Lista alla grupper i en dator`. Alla tester ska vara framgångsrika och ge giltiga resultat innan LDAP-anslutningen används i produktionen."
+      "other": "Med integrationstesterna kan du kontrollera LDAP-integreringen som helhet. Knapparna kör tester som :guilabel:`Lista alla användargrupper`, :guilabel:`Lista alla grupper för en användare`, :guilabel:`Lista alla platser`, :guilabel:`Lista alla datorer på en viss plats`, :guilabel:`Hämta datorobjekt via IP-adress` och :guilabel:`Lista alla grupper för en dator`. Alla tester ska ge godkänt resultat innan du använder LDAP-anslutningen i skarp drift."
     },
-    "reviewed_flag": false
+    "reviewed_flag": true
   },
   {
     "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
