@@ -1,9 +1,7 @@
-Keycloak Swedish Weblate QA sweep — 2026-12-16
+Keycloak Swedish full-catalog review — 2026-12-16
 
-Coverage: fresh Weblate API snapshots of all 9 Swedish components, 5,736 units; all units translated, zero empty, zero fuzzy. Full-catalog extraction was checked with svlang (svengelska, skrivregler, check), Hunspell sv_SE, Swedish FOSS term bank, project glossary, Weblate TM, placeholders/source and HTML structure, and l10n-lint.
+Fresh API status: 9 components, 5,736/5,736 translated, 0 empty, 0 fuzzy. Ten accepted technical/product-term Weblate checks remain.
 
-Results: svlang writing rules found no issues. svlang language diagnostics and Hunspell reported candidate terms for manual screening (many are Keycloak UI terminology, API names, protocols, URLs, and technical compounds). l10n-lint initially reported one false-positive Python placeholder error on Java MessageFormat numeric `choice` syntax. The l10n-lint matcher was fixed on yeager/l10n-lint main (commits f31572030049884e44cd23789aa0b81bd684819b and 4db616611be01f28b7d45ea27ffb7fd029465824); rerunning reports 0 errors and 17 warnings.
+All review tools used: svlang svengelska, skrivregler, and check; Hunspell sv_SE; Swedish FOSS term bank; Keycloak TBX glossary; Weblate TMX; l10n-lint; and manual source, placeholder, HTML, and context review. svlang writing rules: no issues. Full-catalog l10n-lint: 0 errors and 0 warnings (informational boundary/consistency findings retained for contextual review). The changed-unit linter likewise reports 0 errors and 0 warnings.
 
-Fourteen additional confirmed target defects were corrected in Weblate and read back: two `pusha-auktorisering` anglicisms; one untranslated `value`; one awkward timestamp label; three `Update credential` mistranslations as `referenser`; and three `Remove credential` mistranslations as `referenser`/`intyg`; two untranslated GSS delegation credential labels; one over-English, clipped scope help string; and one missing colon before an error placeholder. (Total 14 units.)
-
-Remaining l10n-lint warnings are diagnostic items to assess in context; they include intended identifier/URL examples and boundary or consistency heuristics. Ten existing Weblate checks remain for established Swedish/technical terms and protocol/product identifiers as documented in README.md.
+The full-catalog term sweep corrected 54 client-scope strings to use klientomfång while retaining OAuth parameter scope. Five context errors and 10 terminal-punctuation mismatches were also corrected. Three final placeholder/boundary edits were read back. Temporary unmatched-endpoint Weblate flags cleared; the check queue returned to 10 accepted technical/product-term items.
