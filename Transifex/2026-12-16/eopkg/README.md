@@ -1,7 +1,7 @@
-# eopkg Swedish review (2026-12-16)
+# eopkg
 
-- 532 unique Swedish translation corrections are confirmed by Transifex API readback and included in `verified-translations.tmx`.
-- The same TMX is saved in `yeager/swedish-tm` at the repository root as `sv-transifex-eopkg-row-review-20261216.tmx`.
-- 534 additional proposals could not be submitted because Transifex rejects the source-locked strings. They are kept in `blocked-proposals.json`, separate from the verified TM.
-- The live inventory contained 1,325 rows, including 412 untranslated rows.
-- `reviewed-rows.json`, `reviewed-fixes.json`, and `review-completion.json` preserve the row-by-row audit trail and API readback results.
+Granskad färsk API-inventering: 1325 rader i två pass. Alla rader lästes mot engelsk källtext och svensk måltext. 533 unika strängar har korrigeringar bekräftade genom API-återläsning. 534 rader har sparade förslag men Transifex avvisar ändringar med HTTP 409 eftersom källsträngen är låst.
+
+Det finns 412 tomma svenska målsträngar i den aktuella inventeringen; förslag för de låsta raderna finns i `locked-proposals.json`. Hunspell hittar två stavfel i låsta live-rader (`Namm`, `uppfylda`); föreslagna former (`Namn`, `uppfyllda`) är sparade men kan inte skickas in.
+
+QA: svlang hittar inga anglicismer och inga skrivfel i förslagen. Upprepade blanksteg i CLI-hjälpens formaterade exempel behålls. Förråd används för repository enligt granskad svensk FOSS-terminologi.
