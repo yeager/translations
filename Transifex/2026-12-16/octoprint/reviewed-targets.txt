@@ -2262,3 +2262,219 @@ Byt lösenord
 Lägg till användare…
 Ytterligare behörigheter
 Byt lösenord för användaren ”%(user)s”
+Ange högsta hastighet/matningshastighet för varje axel och om rörelseriktningen ska inverteras.
+X
+Invertera styrningen
+Y
+Z
+E
+Den här informationen används för manuell styrning via fliken ”Kontroll”.
+Formfaktor
+Rektangulär
+Cirkulär
+Origo
+Uppvärmd byggplatta
+Uppvärmd kammare
+Ange utskriftsvolymen.
+Bredd (X)
+Djup (Y)
+Diameter (X/Y)
+Höjd (Z)
+
+            Om skrivarhuvudet kan röra sig något utanför utskriftsvolymen (till exempel vid rengöring av munstycket)
+            kan du ange en egen säker begränsningsruta för skrivarhuvudets rörelser.
+        
+Anpassad begränsningsruta
+X-koordinater
+Y-koordinater
+Z-koordinater
+Den här informationen används på temperaturfliken, vid kontroll av skrivarens begränsningsruta, i GCode Viewer och/eller när du skivar i OctoPrint.
+Munstyckets diameter
+Antal extrudrar
+Ange hur många extrudrar skrivaren har, annars kan problem uppstå
+Delat munstycke
+Markera det här om skrivaren har ett enda munstycke och en enda värmare som delas av alla extrudrar, i stället för ett munstycke och en värmare per extruder
+Ange munstyckenas förskjutning i förhållande till det första munstycket T0 om <strong>du inte redan har ställt in detta i den fasta programvaran</strong>. Låt annars värdena vara (0,0).
+Standardlängd för extrudering
+Den här informationen används för diagrammet och reglagen på fliken ”Temperatur”, i GCode Viewer, vid skivning i OctoPrint och för att avgöra vilka verktygsbyteskommandon som är säkra att skicka till skrivaren.
+Namn måste anges
+Modell
+Ange som standardprofil
+Redigera profil
+Ta bort profil
+Tillåt att webbgränssnittet bäddas in i en ram eller iframe
+Kommando för att starta om OctoPrint-servern
+Kommando för att starta om systemet där OctoPrint körs
+Starta om systemet
+Kommando för att stänga av systemet som OctoPrint körs på
+
+                Ange ett kontrollintervall, en värd och en port att kontrollera. Om du inte vet vad du ska ange fungerar
+                standardvärdena (med Cloudflares DNS-server) troligen. Om du inte vill använda den servern anger du
+                IP-adressen och porten till en annan pålitlig server med hög
+                tillgänglighet.
+            
+
+Om du också vill kontrollera att namnupplösningen fungerar, vilket starkt rekommenderas, anger du ett värdnamn
+att kontrollera namnupplösningen mot. Om du inte vet vad du ska ange här bör standardvärdet
+(OctoPrints domän) fungera. Lämna fältet tomt om du inte vill utföra regelbundna kontroller av namnupplösningen
+tillsammans med den allmänna anslutningskontrollen.
+        
+
+        Om anslutningskontrollen är aktiverad kontrollerar OctoPrint regelbundet om det finns en internetanslutning.
+        Det är <strong>bra för att undvika resurskrävande åtgärder</strong> (till exempel att söka efter uppdateringar) när det redan
+        är tydligt att de ändå inte kommer att lyckas.
+
+Aktivera regelbunden kontroll av internetanslutningen
+Värd som internetanslutningen ska kontrolleras mot
+Värdens IP-adress
+Intervall för kontroll av internetanslutningen
+Kontrollintervall
+Värdnamn som ska slås upp vid kontroll av internetanslutningen
+Värdnamn
+Port för kontroll av internetanslutning
+Testa värd och port
+Testa namnuppslagning
+
+<strong>För att skydda mot kända allvarliga problem i vissa versioner av insticksmoduler från tredje part</strong> stöder OctoPrint
+en centraliserad spärrlista över insticksmodulsversioner, som automatiskt inaktiverar sådana insticksmoduler innan de kan störa
+normal drift.
+
+Aktivera hantering av spärrlistan för insticksmoduler vid start
+Ändringarna börjar gälla nästa gång servern startas.
+Hur länge spärrlistan ska mellanlagras, i minuter. Normalt behöver du inte ändra detta.
+TTL för spärrlistans cache
+URL till spärrlistan för insticksmoduler. Du behöver normalt inte ändra detta.
+URL till spärrlistan
+Aktivera <code>plugintimings.log</code>
+Även om detta kan påverka prestandan negativt kan loggen <code>plugintimings.log</code> vara mycket användbar vid felsökning av prestandaproblem som uppstår utanför felsäkert läge.
+Hur länge OctoPrint ska vänta efter senaste lösenordsautentiseringen innan återautentisering krävs för säkerhetskritiska ändringar.
+Standardtidsgräns för återautentisering
+Här anger du hur länge OctoPrint ska vänta efter senaste lösenordsautentiseringen innan lösenordsautentisering krävs igen vid säkerhetskritiska ändringar. Om värdet sätts till 0 inaktiveras återautentisering helt. <strong>Det rekommenderas inte!</strong> Välj i stället ett högt värde, till exempel 30 minuter eller mer, om du störs av att återautentisering annars begärs för ofta.
+MJPEG-ström
+Stöds inte
+
+            <p>Du kan ändra webbkamerans konfiguration i insticksmodulens inställningar, om sådana finns.</p>
+        
+Bithastighet för kodning av tidsförloppsvideon
+Bithastighet för tidsförloppsvideo
+FFmpeg-kommandorad som ska användas
+FFMPEG-kommandorad
+
+            Här kan du anpassa hela FFmpeg-kommandoraden som används för att skapa tidsförloppsvideor. Lägg till fler kommandoradsparametrar vid behov.
+            Följande platshållare stöds:
+            <code>{ffmpeg}</code> (sökväg till ffmpeg), <code>{fps}</code> (bildfrekvens),
+            <code>{input}</code> (indatafiler), <code>{videocodec}</code> (videokodek),
+            <code>{threads}</code> (antal trådar), <code>{bitrate}</code> (bithastighet),
+            <code>{containerformat}</code> (videoformat), <code>{filters}</code> (filterkedja för vändning, rotation och vattenstämpel),
+            <code>{output}</code> (utdatafil).
+        
+Fullständig sökväg till FFmpeg-programmet
+Sökväg till FFmpeg
+Om du ändrar detta kan du behöva ange lösenordet igen.
+Antal FFmpeg-kodningstrådar
+FFmpeg-trådar
+Videokodek för kodning
+Videokodek
+Renderingsfördröjning efter utskrift
+Ange väntetiden innan tidsförloppsvideon renderas efter utskriften. Renderingsjobbet läggs i kö och körs när väntetiden har passerat, förutsatt att ingen ny utskrift pågår. Annars skjuts renderingen upp ytterligare.
+Webbkamera för ögonblicksbilder
+Stöds
+
+            <p>Väljer vilken webbkamera som ska användas för att ta ögonblicksbilder till tidsförloppsvideon.</p>
+            <p>Du kan ändra webbkamerans konfiguration i insticksmodulens inställningar, om sådana finns.</p>
+        
+Aktivera stöd för tidsförloppsvideo
+Lägg till OctoPrint-vattenstämpel i tidsförloppsvideor
+Aktivera stöd för webbkamera
+Uppdatera webbkamerans vy
+Tangentbordsläget är aktivt
+X-axel
+Y-axel
+Sida&uarr;
+Sida&darr;
+Z-axel
+Kör hem X/Y
+Kör hem Z
+Steglängd
+Tips: För muspekaren över bilden för att aktivera tangentbordsläget.
+Flytta fram
+Flytta till vänster
+Kör hem
+Flytta till höger
+Flytta tillbaka
+Flytta upp
+Flytta ner
+Ändring av matningshastighet:
+Observera!
+Matningshastigheten kan bara anges. Begränsningar i kommunikationsprotokollet gör att värdet inte kan läsas från den fasta programvaran, så det går inte att visa den aktuella inställningen.
+Extrudera
+Dra tillbaka
+Byt verktyg …
+Det valda verktyget kan bara anges. Begränsningar i kommunikationsprotokollet gör att värdet inte kan läsas från den fasta programvaran, så det går inte att visa den aktuella inställningen.
+Ändring av flödeshastighet:
+Flödeshastigheten kan bara anges. Begränsningar i kommunikationsprotokollet gör att värdet inte kan läsas från den fasta programvaran, så det går inte att visa den aktuella inställningen.
+Stäng av motorerna
+Slå på fläkten
+Stäng av fläkten
+Visa statusmarkeringar
+Visa statusmarkeringar som inte är standard
+Uppmätt temperatur enligt skrivaren
+Börtemperatur enligt skrivaren
+Ställ in temperaturprofil
+Förskjutning för temperaturkommandon från filer
+Finjustering: −1 °C
+Finjustering: +1 °C
+Ange
+Ändra förskjutning
+Skicka
+Automatisk rullning
+Rulla längst ned
+Kopiera allt
+Rensa loggfönstret
+Rensa allt
+Av prestandaskäl är bara vissa terminalfunktioner aktiverade just nu.
+Simulerad kvittens
+Om kvittenser (”ok”) från den fasta programvaran går förlorade på grund av problem med seriekommunikationen med skrivaren kan kommunikationen mellan OctoPrint och skrivaren låsa sig. Den här inställningen kan hjälpa om det händer. Sådana problem tyder dock på allmänna kommunikationsproblem med skrivaren, vilket sannolikt försämrar utskriftsresultatet. Du bör därför försöka åtgärda dem!
+Tvinga fram utökade funktioner
+Tvinga fram terminalutdata under utskrift
+Vissa funktioner i terminalen inaktiveras om OctoPrint upptäcker att webbläsaren är för långsam. Du kan tvinga fram dem här, men då kan webbläsaren sluta svara.
+Observera att inställningarna för tidsförloppsvideo är inaktiverade medan skrivaren skriver ut.
+Inställningar för tidsförloppsvideo
+Tidsförloppsläge
+Obs
+Funktionen fungerar inte vid utskrift från skrivarens SD-kort, eftersom Z-förändringar inte kan identifieras tillförlitligt. Använd läget ”Tidstyrd” för sådana utskrifter.
+Minimiintervall
+OctoPrint begränsar frekvensen för ögonblicksbilder till det här minimiintervallet. Det motverkar prestandaproblem vid utskrift i vasläge eller med kontinuerlig Z-rörelse.
+Intervall för ögonblicksbilder
+Bildfrekvens för tidsförloppsvideo
+bilder/s
+Efterinspelningstid för tidsförloppsvideo
+OctoPrint visar den sista bilden så här många sekunder i slutet av tidsförloppsvideon.
+Z-hopp vid tillbakadragning
+Ange Z-lyftet vid tillbakadragning som används i den fasta programvaran eller G-kodsfilen. Då tar tidsförloppsvideon bara en bild när lagret faktiskt ändras. Z-lyftet vid tillbakadragning måste ha ett annat värde än lagerhöjden för att det ska fungera!
+Skapa tidsförloppsvideo efter utskrift
+Vid lyckad utskrift
+Vid misslyckad utskrift
+Spara som standard
+Markera det här alternativet om det valda tidsförloppsläget och dess inställningar ska finnas kvar efter omstart.
+Du har osparade ändringar. Glöm inte att spara dem.
+Spara ändringar
+Återställ till aktiv konfiguration
+Inställningarna för tidsförloppsvideo är inte fullständiga
+En fungerande inställning för ögonblicksbilder och/eller sökvägen till FFmpeg saknas. Kontakta administratören för den här OctoPrint-instansen för att åtgärda det.
+En fungerande inställning för ögonblicksbilder och/eller sökvägen till FFmpeg saknas. Du kan ändra båda under ”Inställningar” > ”Webbkamera och tidsförloppsvideo” och i inställningarna för den valda webbkamerans insticksmodul. Om du saknar webbkamera eller inte vill aktivera stöd för tidsförloppsvideo kan du inaktivera det där.
+Aktuell stillbild (från standardwebbkameran)
+Standardwebbkameran stöder ögonblicksbilder
+Den konfigurerade standardwebbkameran kan inte ta ögonblicksbilder
+Sökvägen till FFmpeg är konfigurerad
+Sökvägen till FFmpeg är inte konfigurerad
+Förlopp för rendering av tidsförloppsvideo
+Färdiga tidsförloppsvideor
+Sortera efter datum
+Inspelad:
+Storlek:
+För många filer har markerats för att hämtas samtidigt. Markera färre filer för att aktivera hämtningsknappen.
+Tidsförloppsvideor som inte har renderats
+Bildrutor
+Ta bort orenderad tidsförloppsvideo
+Rendera tidsförloppsvideo

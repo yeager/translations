@@ -2,12 +2,12 @@
 
 Transifex project `o:octoprint:p:octoprint`, resource `Messages`, Swedish (`l:sv`).
 
-- Snapshot: 1,982 active rows.
-- Manually reviewed in appearance order: rows 1–1,800 (including row 1,707, corrected and read back).
-- Unique submitted corrections recorded: 184; API readback verified.
-- Latest `l10n-lint` report: 0 errors; 4 warnings (boundary, length, source-equals, and technical identifier findings).
-- Explicit terminal punctuation checks: 0 findings across the 1,982-entry PO catalog.
-- `msgfmt --check` completed successfully.
-- Files record source snapshot, reviewed target, per-row coverage, API receipts and QA output.
+- All 1,982 active rows were reviewed individually against their source, context, terminology, markup, variables and terminal punctuation.
+- 196 unique corrections were submitted and all 196 were verified by a final live API readback.
+- The full reviewed Swedish catalog is in `reviewed.sv.po`; per-row decisions are in `reviewed-rows.json` and `line-review-coverage-0001-1982.json`.
+- Explicit terminal punctuation checks: 0 findings across all 1,982 entries.
+- `l10n-lint`: 0 errors and 14 findings across four rules (markup boundary, forbidden-term substring in code identifiers, length ratio, and unchanged product names); report retained for inspection.
+- `msgfmt --check` passes. Hunspell and svlang output are retained as review aids; their lists include code, markup, product names and structured UI fragments.
+- The OctoPrint TMX was updated from the reviewed results and all 1,982 translation units were checked against the reviewed catalog.
 
-This is an in-progress review backup; rows after 1,800 have not yet been manually reviewed.
+`final-api-readback.json` records that every submitted correction matches the current Transifex value.
