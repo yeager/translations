@@ -3934,7 +3934,7 @@
       "other": "The Veyon Network Discovery add-on extends Veyon Master to scan configured networks for computers running one or multiple Veyon Server instances. All discovered computers and RDP sessions show up instantly in the Locations & computers panel. Once set up, computers and locations no longer have to be maintained in the builtin network object directory nor does the LDAP/ActiveDirectory integration have to be configured. Last but not least, the add-on is perfectly suited for DHCP-based networks where the IP addresses of the computers are constantly changing."
     },
     "target_forms": {
-      "other": "Tillägget Veyon Network Discovery utökar Veyon Master så att det kan skanna konfigurerade nätverk efter datorer som kör en eller flera Veyon Server-instanser. Alla upptäckta datorer och RDP-sessioner visas direkt i panelen Platser och datorer. När de väl har konfigurerats behöver datorer och platser inte längre underhållas i den inbyggda nätverksobjektkatalogen och inte heller behöver LDAP/ActiveDirectory-integrationen konfigureras. Sist men inte minst är tillägget perfekt lämpat för DHCP-baserade nätverk där datorernas IP-adresser ständigt ändras."
+      "other": "Tillägget Veyon Network Discovery utökar Veyon Master så att det kan söka igenom konfigurerade nätverk efter datorer som kör en eller flera Veyon Server-instanser. Alla datorer och RDP-sessioner som hittas visas direkt i panelen Platser och datorer. När tillägget har konfigurerats behöver du varken underhålla datorer och platser i den inbyggda nätverksobjektkatalogen eller konfigurera LDAP-/Active Directory-integreringen. Tillägget passar särskilt bra i DHCP-nätverk där datorernas IP-adresser ändras ofta."
     },
     "reviewed_flag": false
   },
@@ -3947,7 +3947,7 @@
       "other": "After the installation has completed, you'll see some new configuration pages in the Veyon Configurator program. One of them is called :guilabel:`Network discovery` and allows to set up the add-on:"
     },
     "target_forms": {
-      "other": "När installationen har slutförts kommer du att se några nya konfigurationssidor i Veyon Configurator-programmet. En av dem heter :guilabel:`Upptäckt av nätverk` och gör det möjligt att konfigurera tillägget:"
+      "other": "När installationen är klar visas nya konfigurationssidor i Veyon Configurator. En av dem heter :guilabel:`Nätverksidentifiering` och används för att konfigurera tillägget:"
     },
     "reviewed_flag": false
   },
@@ -3973,7 +3973,7 @@
       "other": "You can start with the default settings if the subnet of the computer is small enough, i.e. the IPv4 prefix is ``/24`` or the subnet mask is ``255.255.255.0``. For larger subnets it's recommended to change the mode to :guilabel:`Scan network ranges` and add a group with a network range for testing (adopt the IP addresses to your environment):"
     },
     "target_forms": {
-      "other": "Du kan börja med standardinställningarna om datorns subnät är tillräckligt litet, dvs. om IPv4-prefixet är ``/24`` eller subnätmasken är ``255.255.255.0``. För större subnät rekommenderas att du ändrar läget till :guilabel:`Skanna nätverkets räckvidd` och lägger till en grupp med ett nätverksintervall för testning (anpassa IP-adresserna till din miljö):"
+      "other": "Du kan börja med standardinställningarna om datorns subnät är tillräckligt litet, det vill säga om IPv4-prefixet är ``/24`` eller nätmasken är ``255.255.255.0``. För större subnät rekommenderas läget :guilabel:`Skanna nätverksintervall`. Lägg till en grupp med ett nätverksintervall för att testa (anpassa IP-adresserna till din miljö):"
     },
     "reviewed_flag": false
   },
@@ -3999,7 +3999,7 @@
       "other": "Enter the first and last address of each network range. Alternatively you can enter a subnet in CIDR notation (e.g. ``192.168.1.0/24``) as first address. Network ranges with more than 65536 addresses (i.e. larger than ``/16``) are skipped. In the mode :guilabel:`Scan custom subnet`, subnets larger than ``/16`` are limited to the ``/16`` subnet of the given address."
     },
     "target_forms": {
-      "other": "Ange den första och sista adressen för varje nätverksområde. Alternativt kan du ange ett subnät i CIDR-notation (t.ex. ``192.168.1.0/24``) som första adress. Nätverksområden med fler än 65536 adresser (dvs. större än ``/16``) hoppas över. I läget :guilabel:`Skanna anpassat subnät` begränsas subnät som är större än ``/16`` till ``/16``-subnätet för den angivna adressen."
+      "other": "Ange start- och slutadress för varje nätverksintervall. Du kan också ange ett subnät med CIDR-notation (till exempel ``192.168.1.0/24``) som startadress. Nätverksintervall med fler än 65 536 adresser (det vill säga större än ``/16``) hoppas över. I läget :guilabel:`Skanna anpassat subnät` begränsas subnät större än ``/16`` till ``/16``-subnätet som innehåller den angivna adressen."
     },
     "reviewed_flag": false
   },
@@ -4012,7 +4012,7 @@
       "other": "When scanning the subnets of the local computer, the option :guilabel:`Exclude network interfaces of virtual machines and containers` skips the subnets of virtual network interfaces (e.g. Docker, libvirt, VirtualBox, VMware, Hyper-V default switch or WSL). Loopback, link-local and IPv6 addresses are never scanned."
     },
     "target_forms": {
-      "other": "När den lokala datorns subnät skannas hoppar alternativet :guilabel:`Exkludera nätverksgränssnitt för virtuella maskiner och containrar` över subnäten för virtuella nätverksgränssnitt (t.ex. Docker, libvirt, VirtualBox, VMware, Hyper-V Default Switch eller WSL). Loopback-, link-local- och IPv6-adresser skannas aldrig."
+      "other": "När du skannar den lokala datorns subnät kan alternativet :guilabel:`Uteslut nätverksgränssnitt för virtuella maskiner och behållare` hoppa över subnäten för virtuella nätverksgränssnitt (till exempel Docker, libvirt, VirtualBox, VMware, Hyper-V:s standardväxel eller WSL). Loopback- och länklokala adresser samt IPv6-adresser skannas aldrig."
     },
     "reviewed_flag": false
   },
@@ -4025,7 +4025,7 @@
       "other": "Besides :guilabel:`Scan all subnets of computer` (default) and :guilabel:`Scan network ranges`, the mode :guilabel:`Scan custom subnet` allows scanning a single subnet entered in CIDR notation. The option :guilabel:`Exclude network interfaces of virtual machines and containers` is available since Veyon Add-ons 4.11.6, disabled by default and only effective in the mode :guilabel:`Scan all subnets of computer`."
     },
     "target_forms": {
-      "other": "Förutom :guilabel:`Skanna alla subnät på datorn` (standard) och :guilabel:`Skanna nätverkets räckvidd` kan du med läget :guilabel:`Skanna anpassat subnät` skanna ett enda subnät som anges i CIDR-notation. Alternativet :guilabel:`Exkludera nätverksgränssnitt för virtuella maskiner och containrar` finns sedan Veyon Add-ons 4.11.6, är inaktiverat som standard och har endast effekt i läget :guilabel:`Skanna alla subnät på datorn`."
+      "other": "Utöver :guilabel:`Skanna alla subnät på datorn` (standard) och :guilabel:`Skanna nätverksintervall` finns läget :guilabel:`Skanna anpassat subnät`, där du kan skanna ett enskilt subnät angivet med CIDR-notation. Alternativet :guilabel:`Uteslut nätverksgränssnitt för virtuella maskiner och behållare` finns från och med Veyon Add-ons 4.11.6. Det är inaktiverat som standard och fungerar bara i läget :guilabel:`Skanna alla subnät på datorn`."
     },
     "reviewed_flag": false
   },
@@ -4038,7 +4038,7 @@
       "other": "Starting with Veyon Add-ons 4.11.6 a network range may contain at most 65536 addresses. Invalid or too large network ranges are highlighted in the table and skipped when scanning (log message ``skipping invalid network range``). If no addresses are left to scan, the log message ``no addresses to scan - please check the network discovery configuration`` is written."
     },
     "target_forms": {
-      "other": "Från och med Veyon Add-ons 4.11.6 får ett nätverksområde innehålla högst 65536 adresser. Ogiltiga eller för stora nätverksområden markeras i tabellen och hoppas över vid skanningen (loggmeddelandet ``skipping invalid network range``). Om inga adresser finns kvar att skanna skrivs loggmeddelandet ``no addresses to scan - please check the network discovery configuration``."
+      "other": "Från och med Veyon Add-ons 4.11.6 får ett nätverksintervall innehålla högst 65 536 adresser. Ogiltiga eller för stora nätverksintervall markeras i tabellen och hoppas över vid skanningen (loggmeddelandet ``skipping invalid network range``). Om det inte finns några adresser kvar att skanna skrivs loggmeddelandet ``no addresses to scan - please check the network discovery configuration``."
     },
     "reviewed_flag": false
   },
@@ -4051,7 +4051,7 @@
       "other": "Finally, the network object directory backend needs to be changed to *Network discovery* so that Veyon Master actually uses the Network Discovery add-on."
     },
     "target_forms": {
-      "other": "Slutligen måste backend för Network Object Directory ändras till *Network discovery* så att Veyon Master faktiskt använder tillägget Network Discovery."
+      "other": "Ändra slutligen bakänden för nätverksobjektkatalogen till *Network discovery*, så att Veyon Master använder tillägget Network Discovery."
     },
     "reviewed_flag": false
   },
@@ -4064,7 +4064,7 @@
       "other": "Change network object directory backend to Network Discovery"
     },
     "target_forms": {
-      "other": "Ändra backend för nätverksobjektkatalog till Network Discovery"
+      "other": "Ändra bakänden för nätverksobjektkatalogen till Network Discovery"
     },
     "reviewed_flag": false
   },
@@ -4077,7 +4077,7 @@
       "other": "Now you can start Veyon Master and should see the computers in your network running a Veyon Server. Only computers actually responding with the Veyon protocol are shown, i.e. other services listening on the same port are ignored. Depending on the size of the subnet or network range(s), the initial scan process might take a while (up to 1-2 minutes in the worst case)."
     },
     "target_forms": {
-      "other": "Nu kan du starta Veyon Master och bör se de datorer i ditt nätverk som kör en Veyon Server. Endast datorer som faktiskt svarar med Veyon-protokollet visas, dvs. andra tjänster som lyssnar på samma port ignoreras. Beroende på storleken på subnätet eller nätverksområdet kan den inledande skanningsprocessen ta en stund (upp till 1-2 minuter i värsta fall)."
+      "other": "Starta Veyon Master. Då bör du se datorerna i nätverket som kör Veyon Server. Endast datorer som svarar via Veyon-protokollet visas; andra tjänster som lyssnar på samma port ignoreras. Den första skanningen kan ta en stund beroende på subnätets eller nätverksintervallens storlek (i värsta fall 1–2 minuter)."
     },
     "reviewed_flag": false
   },
@@ -4103,7 +4103,7 @@
       "other": "After you have configured the desired subnets or network ranges, you can start tweaking the options for scanning computers to decrease the initial scan duration."
     },
     "target_forms": {
-      "other": "När du har konfigurerat de önskade undernäten eller nätverksintervallen kan du börja justera alternativen för att skanna datorer för att minska den inledande skanningstiden."
+      "other": "När du har angett de subnät eller nätverksintervall du vill skanna kan du justera alternativen för att korta den första skanningen."
     },
     "reviewed_flag": false
   },
@@ -4116,7 +4116,7 @@
       "other": "In most cases you can increase the number of :guilabel:`parallel scans` up to the maximum of 100. Veyon Master opens the specified number of TCP connections in parallel so make sure to not exhaust the resources of the computer or per-process resource limits set by the operating system."
     },
     "target_forms": {
-      "other": "I de flesta fall kan du öka antalet :guilabel:`parallella skanningar` upp till maximalt 100. Veyon Master öppnar det angivna antalet TCP-anslutningar parallellt, så se till att inte överskrida datorns resurser eller de resursgränser per process som operativsystemet har ställt in."
+      "other": "I de flesta fall kan du öka antalet :guilabel:`parallella skanningar` till högst 100. Veyon Master öppnar så många TCP-anslutningar samtidigt. Se till att datorns resurser räcker och att operativsystemets resursgränser per process inte överskrids."
     },
     "reviewed_flag": false
   },
@@ -4129,7 +4129,7 @@
       "other": "If all computers are on the same LAN (i.e. ping times of usually less than 1 ms) you can also decrease the :guilabel:`scan timeout` down to the minimum of 100 ms. The timeout applies to establishing the connection as well as to receiving the response of the Veyon Server. Each computer responding within that timeout is shown in Veyon Master."
     },
     "target_forms": {
-      "other": "Om alla datorer är på samma LAN (dvs. pingtiderna är vanligtvis mindre än 1 ms) kan du också minska :guilabel:`timeout för skanning` ner till minimivärdet 100 ms. Tidsgränsen gäller både för att upprätta anslutningen och för att ta emot svaret från Veyon Server. Varje dator som svarar inom den tidsgränsen visas i Veyon Master."
+      "other": "Om alla datorer finns i samma lokala nätverk (LAN) och pingtiderna vanligtvis är under 1 ms kan du också sänka :guilabel:`Tidsgräns för skanning` till minimivärdet 100 ms. Tidsgränsen gäller både när anslutningen upprättas och när svaret från Veyon Server tas emot. Alla datorer som svarar inom tidsgränsen visas i Veyon Master."
     },
     "reviewed_flag": false
   },
@@ -4142,7 +4142,7 @@
       "other": "With a scan timeout of 100 ms and 100 parallel scans Veyon is able to scan up to ``100/0.1s=1000`` computers per second (parallel scans divided by scan timeout in seconds), i.e. a ``/22`` network range with about 1000 addresses is scanned in roughly one second. Using this formula you can easily calculate the ideal settings for your environment such that Veyon Master does not require too long for scanning while still detecting all computers reliably."
     },
     "target_forms": {
-      "other": "Med en timeout för skanning på 100 ms och 100 parallella skanningar kan Veyon skanna upp till ``100/0.1s=1000`` datorer per sekund (parallella skanningar dividerat med timeout för skanning i sekunder), dvs. ett ``/22``-nätverksområde med cirka 1000 adresser skannas på ungefär en sekund. Med hjälp av denna formel kan du enkelt beräkna de perfekta inställningarna för din miljö så att Veyon Master inte behöver för lång tid för att skanna samtidigt som alla datorer upptäcks på ett tillförlitligt sätt."
+      "other": "Med en tidsgräns på 100 ms och 100 parallella skanningar kan Veyon söka igenom upp till ``100/0.1s=1000`` datorer per sekund (antalet parallella skanningar delat med tidsgränsen i sekunder). Ett nätverksintervall på ``/22`` med omkring 1 000 adresser skannas alltså på ungefär en sekund. Med formeln kan du räkna ut lämpliga inställningar för din miljö, så att Veyon Master hinner skanna nätverket och samtidigt hittar alla datorer tillförlitligt."
     },
     "reviewed_flag": false
   },
@@ -4155,7 +4155,7 @@
       "other": "The default values are 25 parallel scans and a scan timeout of 1000 ms."
     },
     "target_forms": {
-      "other": "Standardvärdena är 25 parallella skanningar och en timeout för skanning på 1000 ms."
+      "other": "Standardvärdena är 25 parallella skanningar och en tidsgräns på 1 000 ms."
     },
     "reviewed_flag": false
   },
@@ -4168,7 +4168,7 @@
       "other": "With the :guilabel:`Retain time` setting, computers which are no longer found by a scan (e.g. because of a temporary network problem) remain visible in Veyon Master for the specified time. The default value of *0 s* removes them immediately."
     },
     "target_forms": {
-      "other": "Med inställningen :guilabel:`Behåll tiden` förblir datorer som inte längre hittas vid en skanning (t.ex. på grund av ett tillfälligt nätverksproblem) synliga i Veyon Master under den angivna tiden. Standardvärdet *0 s* tar bort dem omedelbart."
+      "other": "Med inställningen :guilabel:`Kvarhållningstid` kan datorer som inte längre hittas vid en skanning (till exempel på grund av ett tillfälligt nätverksproblem) fortsätta visas i Veyon Master under den angivna tiden. Standardvärdet *0 s* tar bort dem direkt."
     },
     "reviewed_flag": false
   },
@@ -4194,7 +4194,7 @@
       "other": "One typical use case of the Network Discovery add-on are environments with remote desktop servers running sessions which should be monitored using Veyon. Since these sessions are dynamic, it's hard to use statically configured hosts (even though optional port numbers can be specified). Instead you can simply enable the option :guilabel:`Scan (e.g. remote desktop) sessions on all computers` and specify a limit – typically the maximum number of concurrent sessions on the server. Optionally it's possible to exclude the first session since often it's the local console session of the server at which only administrators log in or the primary login screen is visible."
     },
     "target_forms": {
-      "other": "Ett typiskt användningsområde för tillägget Network Discovery är miljöer med fjärrskrivbordsservrar som kör sessioner som bör övervakas med Veyon. Eftersom dessa sessioner är dynamiska är det svårt att använda statiskt konfigurerade värdar (även om valfria portnummer kan anges). Istället kan du helt enkelt aktivera alternativet :guilabel:`Scan-sessioner (t.ex. fjärrskrivbord) på alla datorer` och ange en gräns - vanligtvis det maximala antalet samtidiga sessioner på servern. Det går också att utesluta den första sessionen eftersom det ofta är den lokala konsolsessionen på servern där endast administratörer loggar in eller den primära inloggningsskärmen är synlig."
+      "other": "Ett vanligt användningsområde för tillägget Network Discovery är miljöer med fjärrskrivbordsservrar som kör sessioner som ska övervakas med Veyon. Eftersom sessionerna ändras över tid är det svårt att använda statiskt konfigurerade värdar, även om du kan ange portnummer. Aktivera i stället :guilabel:`Skanna sessioner (till exempel fjärrskrivbord) på alla datorer` och ange en gräns, vanligtvis det högsta antalet samtidiga sessioner på servern. Du kan också utesluta den första sessionen, som ofta är serverns lokala konsolsession där endast administratörer loggar in eller där den primära inloggningsskärmen visas."
     },
     "reviewed_flag": false
   },
@@ -4207,7 +4207,7 @@
       "other": "In the Veyon Configurator these options are labeled :guilabel:`Scan (e.g. remote desktop) sessions on all computers`, :guilabel:`Session scan limit` (default: 32, maximum: 99) and :guilabel:`Exclude first (e.g. console) session`. For each discovered computer, the ports following the Veyon Server port (one per session) are scanned additionally. The discovered sessions inherit the address and location of the server."
     },
     "target_forms": {
-      "other": "I Veyon Configurator heter dessa alternativ :guilabel:`Scan-sessioner (t.ex. fjärrskrivbord) på alla datorer`, :guilabel:`Gräns för sessionsskanning` (standard: 32, max: 99) och :guilabel:`Exkludera första sessionen (t.ex. konsol)`. För varje upptäckt dator skannas dessutom de portar som följer efter Veyon Server-porten (en per session). De upptäckta sessionerna ärver serverns adress och plats."
+      "other": "I Veyon Configurator heter alternativen :guilabel:`Skanna sessioner (till exempel fjärrskrivbord) på alla datorer`, :guilabel:`Gräns för sessionsskanning` (standardvärde: 32, högst: 99) och :guilabel:`Uteslut den första sessionen (till exempel konsolen)`. För varje dator som hittas skannas även portarna efter Veyon Server-porten, en port per session. De hittade sessionerna får samma adress och plats som servern."
     },
     "reviewed_flag": false
   },
@@ -4220,7 +4220,7 @@
       "other": "Computer names"
     },
     "target_forms": {
-      "other": "Namn på datorer"
+      "other": "Datornamn"
     },
     "reviewed_flag": false
   },
@@ -4233,7 +4233,7 @@
       "other": "On Windows, legacy WINS resolution via NetBIOS should be disabled to prevent issues where the NetBIOS hostname does not exactly match the DNS hostname (especially since NetBIOS hostnames always consist of uppercase letters only while the actual DNS hostnames usually do not). If NetBIOS is enabled, Network Discovery may obtain randomly changing hostname types (for a certain IP address) from the operating system on each scan/update. This causes constant reconnects to the computers since from the view of Veyon, a different computer has been discovered each time."
     },
     "target_forms": {
-      "other": "I Windows bör äldre WINS-upplösning via NetBIOS inaktiveras för att förhindra problem där NetBIOS-värdnamnet inte exakt matchar DNS-värdnamnet (särskilt eftersom NetBIOS-värdnamn alltid bara består av versaler medan de faktiska DNS-värdnamnen vanligtvis inte gör det). Om NetBIOS är aktiverat kan Network Discovery få slumpmässigt ändrade värdnamnstyper (för en viss IP-adress) från operativsystemet vid varje skanning/uppdatering. Detta orsakar ständiga återanslutningar till datorerna eftersom Veyon ser det som att en ny dator har upptäckts varje gång."
+      "other": "I Windows bör äldre WINS-namnuppslagning via NetBIOS inaktiveras. Annars kan NetBIOS-värdnamnet skilja sig från DNS-värdnamnet. NetBIOS-värdnamn består alltid av versaler, medan DNS-värdnamn vanligtvis inte gör det. Om NetBIOS är aktiverat kan operativsystemet lämna olika typer av värdnamn för samma IP-adress vid varje skanning eller uppdatering. Då återansluter Veyon hela tiden till datorerna, eftersom det ser varje ny upptäckt som en annan dator."
     },
     "reviewed_flag": false
   },
@@ -4246,7 +4246,7 @@
       "other": "Per default Network Discovery tries to perform DNS reverse lookups to determine the hostnames corresponding to the discovered IP addresses. If computers are not known to your DNS servers there are several other ways to achieve human-readable computer names, especially in remote desktop scenarios:"
     },
     "target_forms": {
-      "other": "Som standard försöker Network Discovery utföra omvända DNS-uppslagningar för att fastställa vilka värdnamn som motsvarar de upptäckta IP-adresserna. Om DNS-servrarna inte känner till datorerna finns det flera andra sätt att få fram läsbara datornamn, särskilt i fjärrskrivbordsscenarier:"
+      "other": "Som standard gör Network Discovery omvända DNS-uppslagningar för att hitta värdnamnen till de IP-adresser som upptäcks. Om DNS-servrarna saknar namn för datorerna finns det flera andra sätt att visa lättlästa datornamn, särskilt i fjärrskrivbordsmiljöer:"
     },
     "reviewed_flag": false
   },
@@ -4259,7 +4259,7 @@
       "other": "User login name / Full name of user"
     },
     "target_forms": {
-      "other": "Användarens inloggningsnamn / Användarens fullständiga namn"
+      "other": "Användarens inloggningsnamn / fullständiga namn"
     },
     "reviewed_flag": false
   },
@@ -4272,7 +4272,7 @@
       "other": "Select one of these options to use the login or full name of the logged in user as computer name."
     },
     "target_forms": {
-      "other": "Välj ett av dessa alternativ för att använda inloggningen eller det fullständiga namnet på den inloggade användaren som datornamn."
+      "other": "Välj ett av alternativen om du vill använda den inloggade användarens inloggningsnamn eller fullständiga namn som datornamn."
     },
     "reviewed_flag": false
   },
@@ -4285,7 +4285,7 @@
       "other": "Session client name / Session client address"
     },
     "target_forms": {
-      "other": "Sessionsklientens namn / Sessionsklientens adress"
+      "other": "Fjärrsessionens klientnamn / fjärrsessionens klientadress"
     },
     "reviewed_flag": false
   },
@@ -4298,7 +4298,7 @@
       "other": "Select one of these options to use the name or address of the client (i.e. the workstation or thin client connected to the discovered remote desktop session) as computer name."
     },
     "target_forms": {
-      "other": "Välj ett av dessa alternativ om du vill använda klientens namn eller adress (dvs. den arbetsstation eller tunna klient som är ansluten till den upptäckta fjärrskrivbordssessionen) som datornamn."
+      "other": "Välj ett av alternativen om du vill använda klientens namn eller adress som datornamn. Klienten kan vara en arbetsstation eller en tunn klient som är ansluten till den upptäckta fjärrskrivbordssessionen."
     },
     "reviewed_flag": false
   },
@@ -4311,7 +4311,7 @@
       "other": "Hostname of session host"
     },
     "target_forms": {
-      "other": "Värdnamn för sessionens värd"
+      "other": "Fjärrskrivbordsserverns värdnamn"
     },
     "reviewed_flag": false
   },
@@ -4324,7 +4324,7 @@
       "other": "Select this option to use the hostname of the remote desktop server (which is hosting the discovered remote desktop session) as computer name."
     },
     "target_forms": {
-      "other": "Välj det här alternativet om du vill använda värdnamnet på fjärrskrivbordsservern (som är värd för den upptäckta fjärrskrivbordssessionen) som datornamn."
+      "other": "Välj det här alternativet om du vill använda värdnamnet för fjärrskrivbordsservern som kör den upptäckta sessionen som datornamn."
     },
     "reviewed_flag": false
   },
@@ -4376,7 +4376,7 @@
       "other": "Select this option to use the value of a registry key as computer name. The registry is read in the context of the logged in user so either a key in ``HKEY_CURRENT_USER`` or any other globally readable key can be read from."
     },
     "target_forms": {
-      "other": "Välj detta alternativ om du vill använda värdet på en registernyckel som datornamn. Registret läses i kontexten för den inloggade användaren, så antingen en nyckel i ``HKEY_CURRENT_USER`` eller någon annan globalt läsbar nyckel kan läsas från."
+      "other": "Välj det här alternativet om du vill använda värdet från en registernyckel som datornamn. Registret läses i den inloggade användarens kontext, så du kan använda en nyckel i ``HKEY_CURRENT_USER`` eller någon annan nyckel som är läsbar för alla användare."
     },
     "reviewed_flag": false
   },
@@ -4389,7 +4389,7 @@
       "other": "For all data sources except for :guilabel:`IP address` and :guilabel:`DNS name (reverse lookup)` Network Discovery establishes temporary connections to all discovered computers to obtain the configured property. This slows down the scanning process and slightly increases CPU load on the hosts while being scanned."
     },
     "target_forms": {
-      "other": "För alla datakällor utom :guilabel:`IP-adress` och :guilabel:`DNS-namn (omvänd uppslagning)` upprättar Network Discovery tillfälliga anslutningar till alla upptäckta datorer för att hämta den konfigurerade egenskapen. Detta saktar ned genomsökningsprocessen och ökar något CPU-belastningen på de värddatorer som genomsöks."
+      "other": "För alla datakällor utom :guilabel:`IP-adress` och :guilabel:`DNS-namn (omvänd uppslagning)` upprättar Network Discovery tillfälliga anslutningar till alla datorer som hittas för att hämta den valda egenskapen. Det gör skanningen långsammare och ökar processorbelastningen något på datorerna som skannas."
     },
     "reviewed_flag": false
   },
@@ -4402,7 +4402,7 @@
       "other": "Computers whose names can't be resolved are shown with their IP address. Optionally these computers can be excluded from being shown in Veyon Master."
     },
     "target_forms": {
-      "other": "Datorer vars namn inte kan lösas visas med sin IP-adress. Som tillval kan dessa datorer uteslutas från att visas i Veyon Master."
+      "other": "Datorer vars namn inte kan slås upp visas med sin IP-adress. Du kan också utesluta dem från Veyon Master."
     },
     "reviewed_flag": false
   },
@@ -4415,7 +4415,7 @@
       "other": "Depending on the mode, discovered computers are shown in the *Discovered computers* location or in locations named like the configured network ranges groups. However it's possible to use other information to model locations and map discovered computers to them. For this several alternative data sources are available:"
     },
     "target_forms": {
-      "other": "Beroende på läge visas upptäckta datorer på platsen *Discovered computers* eller på platser som har samma namn som de konfigurerade nätverksintervallgrupperna. Det är dock möjligt att använda annan information för att modellera platser och mappa upptäckta datorer till dem. För detta finns flera alternativa datakällor tillgängliga:"
+      "other": "Beroende på läge visas datorerna som hittas antingen på platsen *Upptäckta datorer* eller på platser som fått namn efter grupperna för de konfigurerade nätverksintervallen. Du kan också använda annan information för att skapa platser och koppla datorerna till dem. Följande alternativa datakällor finns:"
     },
     "reviewed_flag": false
   },
@@ -4428,7 +4428,7 @@
       "other": "Extract from computer names"
     },
     "target_forms": {
-      "other": "Extrahera från datornamn"
+      "other": "Extrahera ur datornamn"
     },
     "reviewed_flag": false
   },
@@ -4441,7 +4441,7 @@
       "other": "See section :ref:`ExtractNamesViaRegEx` for details."
     },
     "target_forms": {
-      "other": "Se avsnitt :ref:`ExtractNamesViaRegEx` för detaljer."
+      "other": "Mer information finns i avsnittet :ref:`ExtractNamesViaRegEx`."
     },
     "reviewed_flag": false
   },
@@ -4454,7 +4454,7 @@
       "other": "Groups of logged-in users"
     },
     "target_forms": {
-      "other": "Grupper av inloggade användare"
+      "other": "Grupper för inloggade användare"
     },
     "reviewed_flag": false
   },
@@ -4467,7 +4467,7 @@
       "other": "Select this option if users are organized in classes/courses and are members of corresponding class/course groups. Then these class/course groups will be used as locations. To only use these specific user groups (and filter out unrelated user groups), you can configure a filter expression. Only groups matching this filter expressions will be displayed as locations."
     },
     "target_forms": {
-      "other": "Välj det här alternativet om användarna är organiserade i klasser/kurser och är medlemmar i motsvarande klass-/kursgrupper. Då kommer dessa klass-/kursgrupper att användas som platser. Om du bara vill använda dessa specifika användargrupper (och filtrera bort orelaterade användargrupper) kan du konfigurera ett filteruttryck. Endast grupper som matchar detta filteruttryck kommer att visas som platser."
+      "other": "Välj det här alternativet om användarna är ordnade i klasser eller kurser och ingår i motsvarande klass- eller kursgrupper. Då används dessa grupper som platser. Om du bara vill använda de här grupperna och filtrera bort andra användargrupper kan du ange ett filteruttryck. Endast grupper som matchar uttrycket visas som platser."
     },
     "reviewed_flag": false
   },
@@ -4493,7 +4493,7 @@
       "other": "Select this option to use the value of a registry key as location name. The registry is read in the context of the logged in user so either a key in ``HKEY_CURRENT_USER`` or any other globally readable key can be read from."
     },
     "target_forms": {
-      "other": "Välj detta alternativ om du vill använda värdet på en registernyckel som platsnamn. Registret läses i kontexten för den inloggade användaren, så antingen en nyckel i ``HKEY_CURRENT_USER`` eller någon annan globalt läsbar nyckel kan läsas från."
+      "other": "Välj det här alternativet om du vill använda värdet från en registernyckel som platsnamn. Registret läses i den inloggade användarens kontext, så du kan använda en nyckel i ``HKEY_CURRENT_USER`` eller någon annan nyckel som är läsbar för alla användare."
     },
     "reviewed_flag": false
   },
@@ -4506,7 +4506,7 @@
       "other": "Extracting computer and location names via regular expressions"
     },
     "target_forms": {
-      "other": "Extrahera dator- och platsnamn med hjälp av reguljära uttryck"
+      "other": "Extrahera dator- och platsnamn med reguljära uttryck"
     },
     "reviewed_flag": false
   },
@@ -4519,7 +4519,7 @@
       "other": "Depending on the mode, discovered computers are shown in the *Discovered computers* location or in locations named like the configured network ranges groups. However if the hostnames also contain the room or location name, you can let Network Discovery extract the location name and optionally also the displayed computer name from the hostname. This is done by applying a regular expression on the hostnames. The first capture group of the regular expression is then used as location/computer name."
     },
     "target_forms": {
-      "other": "Beroende på läge visas upptäckta datorer på platsen *Discovered computers* eller på platser som har samma namn som de konfigurerade nätverksintervallgrupperna. Men om värdnamnen också innehåller rummets eller platsens namn kan du låta Network Discovery extrahera platsnamnet och eventuellt också det visade datornamnet från värdnamnet. Detta görs genom att tillämpa ett reguljärt uttryck på värdnamnen. Den första fångstgruppen i det reguljära uttrycket används sedan som plats-/datornamn."
+      "other": "Beroende på läge visas datorerna som hittas antingen på platsen *Upptäckta datorer* eller på platser som fått namn efter grupperna för de konfigurerade nätverksintervallen. Om värdnamnen också innehåller rummets eller platsens namn kan Network Discovery hämta platsnamnet och eventuellt även datornamnet som ska visas. Det görs genom att använda ett reguljärt uttryck på värdnamnen. Den första fångstgruppen i uttrycket används sedan som platsnamn eller datornamn."
     },
     "reviewed_flag": false
   },
@@ -4532,7 +4532,7 @@
       "other": "For example, if the hostnames have the format ``r<ROOM-NUMBER>-c<COMPUTER-NUMBER>`` (e.g. ``r101-c01.example.org``), you can change the location data source to :guilabel:`Extract from computer names` and use the following regular expression to extract the location name:"
     },
     "target_forms": {
-      "other": "Om värdnamnen t.ex. har formatet ``r<ROOM-NUMBER>-c<COMPUTER-NUMBER>`` (t.ex. ``r101-c01.example.org``) kan du ändra platsdatakällan till :guilabel:`Extrahera från datornamn` och använda följande reguljära uttryck för att extrahera platsnamnet:"
+      "other": "Om värdnamnen till exempel följer formatet ``r<ROOM-NUMBER>-c<COMPUTER-NUMBER>`` (till exempel ``r101-c01.example.org``) kan du ändra platsdatakällan till :guilabel:`Extrahera ur datornamn` och använda följande reguljära uttryck för att hämta platsnamnet:"
     },
     "reviewed_flag": false
   },
@@ -4545,7 +4545,7 @@
       "other": "The same substring extraction is possible for computer names as well (except for :guilabel:`Data source` is set to :guilabel:`IP address`). For the example hostname scheme, a regular expression to extract the computer name (i.e. strip location and domain name) would be:"
     },
     "target_forms": {
-      "other": "Samma extrahering av delsträngar är möjlig även för datornamn (förutom när :guilabel:`Datakälla` är inställd på :guilabel:`IP-adress`). För värdnamnsschemat i exemplet skulle ett reguljärt uttryck för att extrahera datornamnet (dvs. strip-plats och domännamn) vara:"
+      "other": "Du kan extrahera en delsträng även ur datornamnen, utom när :guilabel:`Datakälla` är inställd på :guilabel:`IP-adress`. I exemplet med värdnamnsschemat skulle följande reguljära uttryck hämta datornamnet, det vill säga ta bort plats- och domändelen:"
     },
     "reviewed_flag": false
   },
