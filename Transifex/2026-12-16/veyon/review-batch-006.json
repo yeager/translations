@@ -1,0 +1,118 @@
+[
+  {
+    "row": 251,
+    "target": "Bakändar"
+  },
+  {
+    "row": 252,
+    "target": "Det finns för närvarande tre bakändar som använder olika metoder för att blockera internetåtkomst. De beskrivs i följande underavsnitt."
+  },
+  {
+    "row": 254,
+    "target": "Det här är standardbakänden och den rekommenderas eftersom den är flexibel och tillförlitlig. När den används ändrar Veyon Service systemets brandvägg för att blockera internetåtkomsten. Det fungerar på olika sätt beroende på plattform:"
+  },
+  {
+    "row": 256,
+    "target": "I Linux använder Veyon *nftables* och anropar kommandoradsverktyget ``nft`` för att tillfälligt lägga till regler som blockerar internetåtkomsten."
+  },
+  {
+    "row": 257,
+    "target": "Reglerna sparas inte och försvinner därför vid omstart, även om datorn fortfarande anses vara begränsad. Återställ i så fall internetåtkomsten i Veyon Master innan du blockerar den igen."
+  },
+  {
+    "row": 258,
+    "target": "Konfigurationen av bakänden är likadan i båda operativsystemen. Det finns flera lägen att välja mellan. Välj läge utifrån nätverksmiljön och hur du vill blockera åtkomsten."
+  },
+  {
+    "row": 259,
+    "target": "Blockera all utgående trafik på angivna TCP- och UDP-portar"
+  },
+  {
+    "row": 261,
+    "target": "I Windows heter reglerna ``VeyonBlockRemoteTcpPorts`` och ``VeyonBlockRemoteUdpPorts``. Du kan blockera port :guilabel:`80/443 (HTTP/HTTPS)`, anpassade portar med :guilabel:`Anpassad` samt port :guilabel:`21 (FTP)`. I alla fält i den här bakänden kan flera portar, nätverk, värddatorer eller serveradresser avgränsas med mellanslag, kommatecken, semikolon eller radbrytningar. Till och med Veyon Add-ons 4.11.5 behövde poster avgränsas antingen enbart med mellanslag eller enbart med kommatecken. Listor som ``8080, 8443`` (kommatecken följt av mellanslag) fungerade alltså inte korrekt."
+  },
+  {
+    "row": 262,
+    "target": "Blockera all utgående trafik till nät utanför de lokala näten"
+  },
+  {
+    "row": 263,
+    "target": "I det här läget blockeras all nätverkstrafik till nät utanför de lokala näten. I Windows ändrar Veyon Service tillfälligt inställningen för alla brandväggsprofiler (domän, privat och offentlig) till ”Utgående anslutningar som inte matchar någon regel blockeras”. Om du har angett :guilabel:`Undantag` läggs regler till som tillåter åtkomst till de angivna näten, värddatorerna eller portarna. Det kan till exempel användas för att behålla åtkomsten till intranät och andra interna plattformar. Under vissa förutsättningar kan även externa webbplatser anges som undantag. Då måste du också ange adresserna till alla servrar och CDN:er som webbplatsen hämtar material från."
+  },
+  {
+    "row": 264,
+    "target": "Från och med Veyon Add-ons 4.11.6 fungerar portundantag i Windows även för UDP, inte bara TCP. Ett undantag för port ``53`` tillåter till exempel DNS-förfrågningar."
+  },
+  {
+    "row": 266,
+    "target": "Om elevdatorerna ansluter till internet via en proxyserver kan du välja det här alternativet. Då läggs en brandväggsregel till som blockerar all trafik till proxyserverns adress. Du kan också blockera åtkomst till vissa DNS-servrar, men det leder ofta till problem med åtkomst till interna resurser som nätverksenheter."
+  },
+  {
+    "row": 268,
+    "target": "Om inget av de tre lägena ovan passar nätverket kan du konfigurera en egen regel i Windows-brandväggen. Regeln bör vara inaktiverad som standard. Veyon Service aktiverar den när internetåtkomsten ska blockeras. I Linux anropar Veyon Service ``nft`` för att läsa in nftables-regler från filen ``/etc/veyon/iac/firewall/rules.d/<RULENAME>``. Du kan ange vilka nftables-regler som helst i filen."
+  },
+  {
+    "row": 270,
+    "target": "Om brandväggens bakände inte kan användas, till exempel för att en brandvägg från tredje part ersätter Windows-brandväggen, kan du använda den här bakänden som reservlösning. Den fungerar genom att tillfälligt ta bort standardrutten ur routningstabellen och/eller lägga till en användardefinierad rutt, som vid behov kan vara avsiktligt ogiltig. Var noga med inställningarna så att åtkomsten till det interna nätverket fortsätter att fungera. I större nätverk som delats upp i segment bör du kombinera alternativen: ta bort standardrutten och lägg till en rutt till det interna nätverket."
+  },
+  {
+    "row": 271,
+    "target": "Ta bort standardrutter för att blockera internetåtkomst"
+  },
+  {
+    "row": 272,
+    "target": "Standardrutterna tas bort medan internetåtkomsten är blockerad och läggs tillbaka när den återställs. Det här alternativet är aktiverat som standard."
+  },
+  {
+    "row": 273,
+    "target": "Lägg till anpassade rutter för att blockera internetåtkomst"
+  },
+  {
+    "row": 274,
+    "target": "De rutter som anges i tabellen (:guilabel:`Namn`, :guilabel:`Destination` och :guilabel:`Gateway`) läggs till medan internetåtkomsten är blockerad. Du kan ange flera rutter."
+  },
+  {
+    "row": 276,
+    "target": "I Windows kan Veyon också tillfälligt ändra de lokala internetinställningarna så att anslutningen går via en icke-existerande proxyserver (:guilabel:`Omdirigerad proxyadress`, till exempel ``127.0.0.1:8000``). Det fungerar med alla webbläsare som följer operativsystemets proxyinställningar. Du kan ange fasta :guilabel:`Undantag`, till exempel för intranät och lärplattformar. Till skillnad från de två andra bakändarna stöder undantagen även jokertecken (till exempel ``*.wikipedia.org``), så att alla underdomäner eller servrar i en domän tillåts."
+  },
+  {
+    "row": 278,
+    "target": "Den här bakänden fungerar bara i Windows. I Linux använder du i stället systemets brandvägg eller routningstabell."
+  },
+  {
+    "row": 280,
+    "target": "Alla kommersiella tillägg för Veyon kräver en giltig licens. Licensen gäller för ett visst tillägg och ett visst installations-ID. Det unika installations-ID:t skapas när Veyon installeras första gången och ingår i programkonfigurationen. Ändra aldrig installations-ID:t, till exempel genom att redigera JSON-filen med konfigurationen, eftersom de licensierade tilläggen då slutar fungera."
+  },
+  {
+    "row": 281,
+    "target": "Installations-ID:t visas under :guilabel:`Information` på konfigurationssidan :guilabel:`Licens`, tillsammans med :guilabel:`Tillägg som kan licensieras`. Från och med Veyon 4.11 kan du ändra installations-ID:t (konfigurationsnyckeln ``Core/InstallationID``) med knappen :guilabel:`Ändra`, till exempel för att använda licenser som utfärdats för en tidigare installation. ID:t måste vara ett giltigt UUID. Annars behålls det nuvarande installations-ID:t. Klicka på :guilabel:`Verkställ` för att spara ändringen permanent."
+  },
+  {
+    "row": 283,
+    "target": "När du har fått en eller flera licensfiler kan du installera dem på konfigurationssidan :guilabel:`Licens` i Veyon Configurator. Klicka på knappen :guilabel:`+` (:guilabel:`Lägg till licens från fil`), välj licensfilen (``*.vlf``) och importera den. När importen har lyckats visas licenserna och tillhörande information i tabellen: :guilabel:`ID`, :guilabel:`Tillägg`, :guilabel:`Giltig till`, :guilabel:`Webbplatser`, :guilabel:`Datorer` och :guilabel:`Licenstagare`. Klicka på :guilabel:`Verkställ` för att spara de importerade licenserna permanent."
+  },
+  {
+    "row": 291,
+    "target": "Meddelandet *inte giltig för den här installationen* betyder att licensen har utfärdats för ett annat installations-ID."
+  },
+  {
+    "row": 292,
+    "target": "Starta om alla programkomponenter i Veyon för att få tillgång till de licensierade tilläggen. Licenserna läses bara in när programmet startar. Vanligtvis räcker det att starta om Veyon Configurator, eftersom du ändå måste konfigurera de nya tilläggen först."
+  },
+  {
+    "row": 295,
+    "target": "Utan en giltig licens kan du prova tilläggen i demoläge i fem minuter. Från och med Veyon Add-ons 4.11.6 är tidsgränsen densamma för alla tillägg och börjar räknas när respektive funktion används första gången. Om du aktiverar funktionen igen förlängs inte tiden. För tillägg som tillhandahåller en nätverksobjektkatalog, till exempel Network Discovery och Entra ID Connector, börjar tiden räknas när Veyon Master startas. För Screen Recorder börjar den räknas när den första inspelningen startas."
+  },
+  {
+    "row": 297,
+    "target": "Om du vill använda Veyon Master med tilläggen på andra datorer måste du överföra licenserna dit. Exportera konfigurationen på datorn där du importerade licenserna. Den exporterade konfigurationen innehåller både installations-ID:t och de importerade licenserna och kan importeras på klientdatorerna. Mer information finns i kapitel :ref:`ConfImportExport` i administratörshandboken."
+  },
+  {
+    "row": 298,
+    "target": "Kommandoradsmodulen ``licensing`` används för att hantera licenser från kommandoraden:"
+  },
+  {
+    "row": 299,
+    "target": "Kommandot importerar licensen från den angivna filen till den lokala konfigurationen. Om importen misslyckas visas samma felmeddelanden som i Veyon Configurator."
+  }
+]
