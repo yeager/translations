@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–1,650 in thirty-three batches. Three hundred sixty-six unique corrections were submitted and individually read back; all 1,650 rows were live-verified. 6,673 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–1,700 in thirty-four batches. Three hundred eighty unique corrections were submitted and individually read back; all 1,700 rows were live-verified. 6,623 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -39,3 +39,5 @@ Batch 1,501–1,550: 9 corrections were read back, with zero l10n-lint errors or
 Batch 1,551–1,600: 9 corrections were read back, with no l10n-lint findings; `msgfmt`, Swedish writing-rule and anglicism checks passed.
 
 Batch 1,601–1,650: 14 corrections were read back, with zero l10n-lint errors or warnings; one placeholder-boundary note from a natural count rephrase was reviewed. `msgfmt`, Swedish writing-rule and anglicism checks passed.
+
+Batch 1,651–1,700: 14 corrections were read back, with zero l10n-lint errors or warnings; one placeholder-boundary finding from natural page-binding wording was reviewed. `msgfmt`, Swedish writing-rule and anglicism checks passed.
