@@ -1,0 +1,20 @@
+Ämne: Förslag efter granskning av svenska Parted 3.8.14
+
+Hej Luna,
+
+Jag har gått igenom den svenska katalogen rad för rad mot källtexten. Här är några förslag där betydelsen eller svenskan kan förbättras:
+
+• Hjälptexten för --dry-run säger nu ”testa med informera inte operativsystemet”. Förslagsvis ”kör utan att informera operativsystemet”.
+• I partprobe-hjälpen står ”ändringar i partitionstabell” och torrkörningsbeskrivningen behöver formuleras om. Jag föreslår ”ändringar i partitionstabellen” respektive ”kör utan att informera operativsystemet”.
+• I Hurd-varningen har ”translator” översatts som ”översättaren”. Här avses Hurd:s tekniska translatorprocess. Förslagsvis ”Hurd-translatorn”.
+• ”Kunde inte ta status på enheten” för Could not stat device blir missvisande. Förslagsvis ”Kunde inte läsa statusinformation om enheten”.
+• Några GPT-meddelanden har grammatikfel eller otydlig syftning, till exempel ”fortsätta med de aktuella inställningar” och ”flytta säkerhetskopia till slutet”.
+• Helptexten för mkpart säger att FS-TYPE ”måste anges”, men källtexten säger att den kan anges. Förslagsvis ”FS-TYP kan anges för att ställa in ett lämpligt partitions-ID”.
+• I ”FLAGGAn” har variabelnamnet böjts. Behåll platshållaren oförändrad som ”FLAGGA”.
+• Raderna för kontroll av justering kan tydligare ange att numret avser partitionen, till exempel ”Partition %d är korrekt justerad”.
+• Flera signalbeskrivningar är kvar på engelska, exempelvis ”Address not mapped to object” och ”Integer: divide by zero”. Jag har föreslagit svenska formuleringar och behållit signalnamnen.
+• De två strängar som används som citattecken för argument har båda översatts till ett avslutande citattecken. Förslagsvis används öppningstecknet “ och sluttecknet ” på respektive plats.
+
+Jag har lämnat en fullständig diff och radlista så att förslagen går att granska i sitt sammanhang. Stavnings- och språkverktygen hittade inga automatiska språkfel, men de ersätter inte den här kontextgranskningen. l10n-lint flaggar fyra befintliga radbrytelseavvikelser i hjälprader där extra kontaktuppgifter eller en svensk licensnot har lagts till. Jag har lämnat dessa tillägg orörda i förslaget eftersom de kan vara avsiktliga.
+
+Vänliga hälsningar

@@ -1,0 +1,3 @@
+# Source context reviewed
+
+The PO references identify GNU Parted source files and line locations. Related English source snippets were checked from the public GNU mirror on GitHub in `parted/parted.c`, `libparted/arch/gnu.c`, and `libparted/arch/linux.c`. In particular, `libparted/arch/gnu.c` uses “translator” for a GNU Hurd translator, while `parted/parted.c` uses “aligned” for the selected partition number. The release archive itself was not downloaded because the GNU FTP connection timed out. These source snippets corroborate the examples, but the live-source mirror was not pinned to a release tag.
