@@ -30,6 +30,8 @@ företräde framför en generell termträff.
 | Gather Rates | Insamlingshastighet | Avser hur snabbt resurser samlas in. |
 | Number of builders | Antal byggare | Kort rubrikform. |
 | %(splashShape)s Splash | %(splashShape)s stänkskada | Skada som träffar ett område kring projektilen. |
+| Mapping (hotkey picker) | tangentkombination | Visar en tangentkombination som kopplas till en snabbtangentfunktion. |
+| Hotkey | snabbtangent | Använd konsekvent i snabbtangentinställningarna. |
 | Walk (movement type) | Gång | Substantiv för enhetens rörelseläge. |
 | Run (movement type) | Löpning | Substantiv för enhetens rörelseläge. |
 | Dulcimer | hackbräde | Svenskt namn på stränginstrumentet; inte *cymbal*. |
