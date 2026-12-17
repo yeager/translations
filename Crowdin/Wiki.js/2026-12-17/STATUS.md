@@ -1,0 +1,12 @@
+# Wiki.js Swedish localization – 2026-12-17
+
+- Release checked: Wiki.js 3.10.1, published 2026-12-16. Source tag commit `9418902116980d4ec2441252327c965c2be11f4c`.
+- Crowdin project 921805, active `/app.json` file 2; no workflow (`workflowId: null`).
+- Before batch 4: 5,042/6,395 translated (79%), 1,353 missing, 0 approved. After batch 6: 5,267/6,395 (83%), 1,128 missing, 0 approved.
+- Batches 4–6 added 225 strings. Batch 5 also corrected four newly submitted strings after QA; all four updates and all new entries were verified by direct API readback.
+- Batch 4: `msgfmt` passed; l10n-lint 0 errors/warnings; structure 75/75; TBX 11 terms/0 misses; svlang 75/75 at least 10/10.
+- Batch 5: `msgfmt` passed; l10n-lint 0 errors and one documented false warning for CSS syntax `hsl(210 79% 46%)`; structure 75/75; TBX 10/0 misses; svlang 75/75 at least 10/10. Four QA-driven corrections are documented.
+- Batch 6: `msgfmt` passed; l10n-lint 0 errors/warnings; structure 75/75; TBX 10/0 misses; svlang 75/75 at least 10/10. Crowdin's pre-upload QA and post-upload issue list contain only documented spelling flags for technical names/terms.
+- Exact TM matches were reviewed manually; none were accepted automatically.
+- Direct source-file and translated-build downloads returned HTTP 403. The full source-string and Swedish translation catalogs were retrieved through paginated API calls once today. The 6,395-row review catalog is reconstructed from those snapshots and exact batch receipts, not presented as a native export. See `day-snapshot/download-and-reconstruction-manifest.json`.
+- The component remains in progress; 1,128 strings are still untranslated. The API string catalog remains accessible.
