@@ -109,3 +109,26 @@
 - Projektstatus: 11 100/12 261 → 11 101/12 261; 1 161 → 1 160 saknade; 39 → 38 ofärdiga filer (144 totalt).
 - Native Crowdin-nedladdning gav HTTP 403. Kompletta engelska och svenska filer hämtades en gång från officiell `dev`-commit. Två dolda/duplicerade poster ingick inte i de 30 synliga strängarna och ändrades inte.
 - Arkiv: `Crowdin/OpenProject/2026-12-17/OneString-GridsDev/` i `github/yeager/translations`.
+
+
+### OpenProject – `/dev/webhooks/config/locales/en.yml` (2026-12-17)
+
+- Senaste stabila release: v18.0.2 (2026-12-09), kontrollerad mot GitHub Releases. Fil 7719 var aktiv utan särskilt arbetsflöde. Före: 42/43 fraser och 217/219 ord; efter: 43/43 och 219/219.
+- Radgranskade alla 43 synliga strängar och 45 former. 1 ny sträng (`%{count} event` → `%{count} händelse`) och 15 rättningar, 17 former totalt. Ändrade bland annat `Webbhookar`, oöversatta `payload`-termer, `POST begäran`, APIv3-beskrivningen och felaktigt böjda sammansättningar.
+- Alla 17 Crowdin-former lästes tillbaka direkt och från aktuell översättningslista. En oberoende API-rekonstruktion av hela filen verifierade 43/43 synliga strängar och 45/45 former mot granskad YAML; endast YAML:s slutrad i blockskalärer normaliserades i jämförelsen.
+- Validering: YAML, `msgfmt`, l10n-lint utan `--gtk` (fullfil/delta 0 fel och varningar), Hunspell `sv_SE` (undantag dokumenterade), svlang (10/10, inga naturlighets-/skrivflaggor), TBX (0 missar), platshållare, pluraler, markup/länkar, URL:er, acceleratorer och radbrytningar passerade. Crowdin förhands-QA gav endast 14 stavningsflaggor för kontrollerade tekniska termer och produktnamn. Efteråt återstår 6 äldre dubblettförslag och 7 stavningsflaggor; QA-status 32 godkända/11 flaggade.
+- Projektstatus: 11 101/12 261 → 11 102/12 261 översatta; 1 160 → 1 159 saknade; 38 → 37 ofärdiga filer (144 totalt).
+- Crowdin nekade native filhämtning med HTTP 403. Kompletta engelska och svenska referensfiler hämtades en gång från officiell `dev`-commit `32a02a5965f71f08641c94e085887c1a0fdf9e61`; serverfilen verifierades via API. Inga blockerare.
+- Arkiv: `Crowdin/OpenProject/2026-12-17/OneString-WebhooksDev/` i `github/yeager/translations`.
+
+### OpenProject – `/dev/github_integration/config/locales/en.yml` (2026-12-17)
+
+- Senaste stabila release: OpenProject v18.0.2 (2026-12-09), kontrollerad mot GitHub Releases. Fil 7749 var aktiv utan arbetsflöde.
+- Före: 33/34 fraser, 198/200 ord; efter: 34/34 fraser och 200/200 ord (100 %).
+- 1 ny sträng (`GitHub identifier`), 7 rättade sträng-ID:n och 9 former totalt. 4 dolda duplicate-strängar granskades mot sina masterposter men ändrades inte.
+- Alla 9 former skickades upp via API med `addToTm: false`; både direktläsning och aktiv språklista matchade. Hela filens 34 synliga strängar och 39 former lästes tillbaka; 0 avvikelser från granskad fil.
+- Projektstatus: 11102/12261 → 11103/12261 fraser, 1159 → 1158 saknade, ofärdiga filer 37 → 36 av 144.
+- QA före uppladdning markerade bara stavnings-/versalförslag för `GitHub-ID`, `Kodförråd`, `GitHub-användarnamn`, `pull-begäran`, API-/produktnamn och den exakta protokollheadern. Efteråt: 16 godkända/18 flaggade; de kvarvarande 18 inkluderar befintliga dubblett- och stavningsflaggor. Alla undantag dokumenteras i `spelling-exceptions.md`.
+- Validering: YAML, `msgfmt`, l10n-lint utan `--gtk` (0 fel/varningar; en informationsnotis för tekniska värdet `256`), svlang (10/10, 0 skrivregelfel), Hunspell med dokumenterade undantag, TBX (8 termer/0 missar), samt struktur, platshållare, pluraler, markup, länkar, URL:er, acceleratorer och radbrytningar passerade. TM-kandidater granskades manuellt; ingen accepterades automatiskt.
+- Komplett aktuell svensk fil återlästes från API och jämfördes. Crowdin native filhämtning hade tidigare gett HTTP 403; komplett officiell engelsk fil är sparad från OpenProject dev-commit `32a02a5965f71f08641c94e085887c1a0fdf9e61`, svensk katalog från paginerade API-poster.
+- Arkiv: `Crowdin/OpenProject/2026-12-17/OneString-GitHubIntegrationDev/`.
