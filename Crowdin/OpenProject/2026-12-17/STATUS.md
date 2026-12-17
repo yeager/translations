@@ -1,0 +1,75 @@
+
+## OpenProject – masterrättningar (2026-12-17)
+
+- Releasekontroll: OpenProject 18.0.2, publicerad 2026-12-09 ([officiella versionsanteckningar](https://www.openproject.org/docs/release-notes/18-0-2/)).
+- API-förkontroll: projekt 36223, språk sv-SE, aktiv fil `/dev/en.yml` (7747). Före/efter 4 939/6 038 översatta fraser (77 %); `/release/en.yml` (8673) är komplett 396/396. Projektet har fortfarande 1 099 saknade fraser i dev-filen.
+- Dagens fullständiga svenska YAML-export hämtades en gång och parserkontrollerades. Direkt engelsk filhämtning nekades med HTTP 403; komplett källsnapshot sparades från paginerade strängsvar i API:t. API:ts filbaserade översättningslista saknar sträng-ID:n, så översättningar granskades och verifierades per sträng-ID.
+- 11 nya översättningar publicerades till aktiva mastersträngar. De hade tidigare endast TM-förslag och fanns som dolda dubbletter i releasefilen. Alla 11 direkta och indexerade API-återläsningar matchade exakt. Ingen tidigare publicerad översättning ersattes.
+- Validering: `msgfmt --check --check-format`, l10n-lint utan `--gtk` (0 fel/0 varningar), TBX giltig (9 termer, inga missar), 11/11 egna kontroller av platshållare, radbrytningar, URL:er, markup och acceleratorer. svlang: 10/10. Hunspell flaggade endast Git, Subversion, OpenProject, Tabb och OpenProject-användare; undantagen dokumenterade. Crowdin QA gav 0 nya poster för dessa ID:n.
+- Underlag: `openproject-master-corrections.{json,po,diff}`, full käll-API-snapshot, komplett svensk YAML, API-förkontroll, uppladdningskvitton, QA- och valideringsrapporter.
+- GitHub-arkiv: `Crowdin/OpenProject/2026-12-17/master-corrections`.
+
+### OpenProject `/dev/en.yml`, batch 2 (2026-12-17)
+
+- 100 strängar / 102 pluralformulär översatta. Före/efter: 999 → 899 saknade fraser; filen 5 039 → 5 139 av 6 038 översatta. Alla 102 mål verifierades exakt via Crowdin API.
+- `msgfmt --check --check-format` passerade. l10n-lint utan `--gtk`: 0 fel, 1 dokumenterad `same-plurals`-varning eftersom svenska `formulär` har identisk singular- och pluralform. TBX/XML giltig; terminologikontroll körd. Pluraler, platshållare, markup, URL:er, acceleratorer och formatvärden jämfördes. Hunspell flaggade endast produktnamnet OpenProject. svlang per sträng: min 6,5/10 (en korrekt, kort passiv rubrik: `%{work_packages} har skapats`), medel 9,96/10; verktygets varning om `identifiera` dokumenterad som korrekt svensk stavning. TM-granskning skannade 572 filer / 1 500 205 enheter; kandidater granskades men inget accepterades automatiskt.
+- Underlag: `openproject-dev-batch002-reviewed.{json,po}`, `.diff`, fullständiga API-kvitton, preflight, TM-, linter-, TBX-, svlang- och stavningsrapporter.
+
+### OpenProject `/dev/en.yml`, batch 3 (2026-12-17)
+
+- 100 strängar / 104 pluralformulär översatta. Före/efter: 899 → 799 saknade; filen 5 139 → 5 239 av 6 038 översatta. Alla 104 former verifierade exakt via Crowdin API.
+- `msgfmt --check --check-format` passerade. l10n-lint utan `--gtk`: 0 fel, 1 dokumenterad `same-plurals`-varning för korrekt svensk identisk plural `jobb`. Pluraler, platshållare, markup, URL:er, acceleratorer, formatvärden och radbrytningar kontrollerade. TBX-termkontroll passerade. Hunspellundantag och svlangresultat dokumenterade. TM-granskning skannade 572 filer / 1 500 205 enheter; kandidater granskade, inget godtaget automatiskt.
+- Underlag arkiverat i `Crowdin/OpenProject/2026-12-17/dev-batch003`.
+
+### OpenProject `/dev/en.yml`, batch 4 (2026-12-17)
+
+- 100 strängar / 173 pluralformulär. En exakt `other`-form fanns redan; den lästes tillbaka och återanvändes i stället för att skickas dubbelt. Alla 173 former verifierade exakt. Efter batchen: 5 339/6 038 översatta, 699 saknade.
+- `msgfmt --check --check-format` passerade. l10n-lint utan `--gtk`: 0 fel; 16 dokumenterade `same-plurals`-varningar där svenska former är identiska. TBX-termkontroll passerade. Hunspellflaggar `arbetspaketidentifierare` och `tim` är dokumenterade. TM-granskning skannade 572 filer / 1 500 205 enheter; inga kandidater accepterades automatiskt.
+- Crowdin QA hittade först två skiljeteckenavvikelser i omfattningsbeskrivning och parenteser i reserveringsvarning. De rättades lokalt och samtliga fyra påverkade pluralformer uppdaterades via API och verifierades på nytt. Efter rättningen återstår endast tre stavningsflaggor för de dokumenterade orden.
+- Underlag arkiverat i `Crowdin/OpenProject/2026-12-17/dev-batch004`.
+
+### OpenProject `/dev/en.yml`, batch 5 (2026-12-17)
+
+- 100 strängar / 108 pluralformulär översatta. Före/efter: 699 → 599 saknade; filen 5 339 → 5 439 av 6 038 översatta (90 %). Samtliga former verifierades exakt via Crowdin API.
+- `msgfmt --check --check-format` passerade. l10n-lint utan `--gtk`: 0 fel/0 varningar. TBX-termkontroll passerade; strukturkontroll för platshållare, markup, länkmål, URL:er, acceleratorer, formatvärden och radbrytningar passerade. Hunspellundantag för produkt-/protokollnamn dokumenterade; svlang-poäng 8,0/10 med en falsk långmeningsflagga då UI-poster sammanfogades. TM-granskning skannade 572 filer / 1 500 205 enheter; inget godtaget automatiskt.
+- Underlag arkiverat i `Crowdin/OpenProject/2026-12-17/dev-batch005`.
+
+### OpenProject `/dev/en.yml`, batch 6 (2026-12-17)
+
+- 100 strängar / 100 former översatta. Före/efter: 599 → 499 saknade; filen 5 439 → 5 539 av 6 038. Alla 100 former lästes tillbaka exakt.
+- `msgfmt --check --check-format` passerade. l10n-lint utan `--gtk`: 0 fel/varningar. TBX och egna kontroller av platshållare, markup, URL:er, acceleratorer, formatvärden och radbrytningar passerade. Hunspellundantag för Jira, PAT, produktnamn och tekniska värden dokumenterade. Crowdin QA flaggade endast dessa stavningsundantag.
+
+### OpenProject `/dev/en.yml`, batch 7 (2026-12-17)
+
+- 100 strängar / 101 former översatta. Före/efter: 499 → 399 saknade; filen 5 539 → 5 639 av 6 038. Alla former verifierade exakt.
+- `msgfmt` passerade; l10n-lint 0 fel/varningar; TBX och format-/platshållarkontroller passerade. Crowdin QA:s skiljeteckensflaggor för `URL:er`/`PWA:n` ledde till omformulering. En VAPID-beskrivning kompletterades med första meningen som saknades; parentesen återställdes. Fem uppdaterade strängar verifierades via API. Kvarvarande stavnings-/förkortningsflaggor dokumenterade.
+
+### OpenProject `/dev/en.yml`, batch 8 (2026-12-17)
+
+- 100 strängar / 102 former översatta. Före/efter: 399 → 299 saknade; filen 5 639 → 5 739 av 6 038. Alla former verifierade exakt.
+- `msgfmt` passerade; l10n-lint 0 fel och en dokumenterad `same-plurals`-varning för korrekt identiska svenska former av `formulär`. TBX passerade. Crowdin QA flaggade endast två dokumenterade stavningsformer (`Ursprungsvärd`, `sprinttilldelningar`). TM-förslag granskades utan automatisk acceptans.
+
+### OpenProject `/dev/en.yml`, batch 9 (2026-12-17)
+
+- 100 strängar / 102 former översatta. Före/efter: 299 → 199 saknade; filen 5 739 → 5 839 av 6 038. Alla former verifierade exakt.
+- `msgfmt` passerade. l10n-lint: 0 fel och en dokumenterad identisk pluralform för `arbetspaket`. TBX och format-/platshållarkontroller passerade. QA:s 15 stavningsflaggor gäller dokumenterade produktnamn, API-värden och facktermer. TM-förslag granskades utan automatisk acceptans.
+
+### OpenProject `/dev/en.yml`, batch 10 (2026-12-17)
+
+- 100 strängar / 111 former översatta. Före/efter: 199 → 99 saknade; filen 5 839 → 5 939 av 6 038. Alla former verifierades exakt.
+- `msgfmt` passerade; l10n-lint 0 fel och en giltig `same-plurals`-varning för identiska svenska pluraler. TBX och format-/platshållarkontroller passerade. Crowdin QA:s enda icke-stavningsfynd var överflödiga parenteser runt ”valfritt”; texten skrevs om, publicerades på nytt och verifierades. Kvarvarande flaggor är dokumenterade stavningsundantag.
+
+### OpenProject `/dev/en.yml`, batch 11 (2026-12-17)
+
+- 99 strängar / 99 former granskades och skickades in. Alla 99 lästes tillbaka exakt via Crowdin API. Före batchen saknades 99 strängar; efter batchen 0 av 6 038.
+- `msgfmt` passerade, l10n-lint utan `--gtk` passerade utan fel, TBX-termer och strukturkontroller passerade. Crowdin QA-resultat och rimliga stavningsundantag finns i batchunderlaget.
+
+
+### OpenProject `/dev/en.yml`, helfilsgranskning (2026-12-17)
+
+- Förnyad releasekontroll: OpenProject 18.0.2, publicerad 2026-12-09 ([officiella versionsanteckningar](https://www.openproject.org/docs/release-notes/18-0-2/)).
+- API-status efter uppladdning: aktiv `/dev/en.yml`, 6 038/6 038 översatta (100 %), 1 412/6 038 godkända (18 %). QA-status: 5 095 godkända kontroller och 960 misslyckade kontroller; QA-resultaten innehåller bland annat stavningsflaggor och dubblettkontroller. Detta är inte samma sak som antal översatta strängar.
+- Helsvenskan har gåtts igenom där tydliga kvalitetsfel hittades. Samtliga 6 038 synliga poster mappades i den lokala exportkontrollen, inklusive 13 nollformer och 2 numeriska inställningsvärden. 185 korrigeringssträngar med 197 former finns i underlaget. 142 former matchade en redan befintlig exakt Crowdin-översättning; 55 former skickades som nya bidrag. Alla 197 former verifierades genom direkt API-återläsning.
+- Full granskning: `msgfmt --check --check-format` passerade utan varningar. l10n-lint utan `--gtk`: 0 fel, 58 varningar (49 är giltiga identiska svenska pluralformer). TBX: 15 termer, 0 missar. Egen kontroll av samtliga 6 038 synliga strängar: platshållare, markup, länkmål, URL:er, acceleratorer, formatvärden och radbrytningar passerade. `hunspell-sv` flaggade 894 ordträffar / 485 unika; produktnamn, API-värden och korrekta sammansättningar dokumenterades. Ett verkligt språkfel i CSV-hjälpen rättades.
+- Blockerare: Crowdin API avvisar en föreslagen ändring av `time.formats.default` med en platshållarkonflikt. Strängen lämnades orörd.
+- Bloggutkast: `OpenProject-bloggpost-sv.md`. Fullständiga rapporter, API-kvitton, PO/YAML och diff arkiveras i `Crowdin/OpenProject/2026-12-17/full-file-review`.

@@ -1,0 +1,11 @@
+# OpenProject `/dev/en.yml` – helfilsgranskning 2026-12-17
+
+- Senaste release kontrollerad mot OpenProjects officiella releaseanteckningar: **18.0.2**, publicerad 2026-12-09.
+- Crowdin-projekt 36223, fil 7747 (`/dev/en.yml`), svenska `sv-SE`, aktiv arbetsfil.
+- De 1 099 saknade strängarna färdigställdes i 11 batcher. Crowdin visar 6 038/6 038 översatta strängar (100 %). Godkännandegrad är 1 412/6 038 (18 %); translation completeness betyder alltså inte att alla strängar är godkända.
+- Helfilsgranskningen tog upp befintlig svenska där tydliga kvalitetsfel hittades. Samtliga 6 038 synliga poster mappades i den lokala exportkontrollen, inklusive 13 särskilda nollformer och 2 numeriska inställningsvärden. 185 strängar med sammanlagt 187 former finns i korrigeringsunderlaget. Samtliga API-former har kvitton och direkta exakta återläsningar; vissa värden fanns redan exakt i Crowdin och återanvändes.
+- En ändring av `time.formats.default` avvisades av Crowdin eftersom dess platshållarkontroll kräver ett annat format än källans tekniska datum-/tidskoder. Den raden lämnades därför orörd och är dokumenterad blockerare.
+- Full filkontroll: `msgfmt --check --check-format` passerade utan varningar. l10n-lint kördes utan `--gtk`: 0 fel och 58 varningar; 49 gäller identiska svenska pluralformer. Övriga varningar är dokumenterade gräns-/skiljeteckenskillnader, enhetsförkortningar eller den blockerade formatsträngen. TBX: 15 termer, 0 missar. Egen kontroll av samtliga 6 038 synliga strängar: platshållare, markup, länkmål, URL:er, acceleratorer, formatvärden och radbrytningar passerade.
+- Hunspellflaggor och rimliga undantag finns i `spelling-exceptions.md`. Crowdin QA-resultat finns i `openproject-final-api-status.json`; stavningsflaggor för produktnamn, protokoll och kodvärden är dokumenterade. Övriga QA-fynd ska bedömas med hänsyn till att korrigeringsförslag i Crowdin inte automatiskt godkänns.
+
+Originalets svenska YAML-export och API-källsnapshot finns i `../master-corrections/`. Arbetskopian `openproject-full-projected-sv.yml` samlar originalfilen med batcherna och granskade korrigeringar. `openproject-full-corrections-upload-receipts.json` innehåller sträng-ID:n, former och serveråterläsningar; `reviewed-strings.diff` visar källtext, tidigare svenska och granskad text.
