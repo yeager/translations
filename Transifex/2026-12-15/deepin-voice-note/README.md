@@ -1,3 +1,9 @@
-# deepin-voice-note
+# deepin-voice-note — svensk Transifex-granskning
 
-Delgranskning. 39 API-ändringar återlästa. Äldre resurser och återstående rader behöver fortsatt granskning.
+- Senaste utgåva kontrollerad: 6.5.66, 31 augusti 2026 ([paketindex](https://mirrors.edge.kernel.org/deepin/beige/pool/main/d/deepin-voice-note/)).
+- API-inventering: 340 strängar.
+- 101 rader granskade (51 tidigare API-readback-verifierade och 50 radgranskade i batch 001); 239 återstår.
+- Totalt 42 korrigeringar är API-readback-verifierade, varav 3 i batch 001.
+- QA för batch 001: l10n-lint utan fel/varningar; svlang skrivregler och svengelska utan träffar. Hunspell-träffar gäller egennamn och tekniska termer.
+
+Se `review-progress.json`, `reviewed-rows.json`, `review-batch-001-readback.json` och batchens QA-filer.
