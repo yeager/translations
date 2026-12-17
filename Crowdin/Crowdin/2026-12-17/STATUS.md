@@ -6,3 +6,7 @@ Latest official Crowdin product update: November 2026, published 2026-12-02; the
 - Snapshot before file 31123 showed file 31090 `backend.en_US.csv` with 7 untranslated and file 32209 `scopes.php` with 2. Refresh project list, Swedish stats, source strings and workflow before starting either.
 - No project workflow is configured; translations remain unapproved by workflow.
 - Native file download/build endpoints return HTTP 403. Complete string and translation catalogs are retained from paginated API responses, not mislabeled as native file exports.
+
+## Crowdin Backend (`backend.en_US.csv`, file 31090)
+
+Completed 2026-12-17: Swedish progress 4,526/4,533 (99%) → 4,533/4,533 (100%); 7 new strings and 9 corrective translation replacements during QA review. Final API readbacks matched all 7 reviewed entries; zero untranslated strings and zero remaining QA issues for changed strings. Local validation passed: msgfmt, l10n-lint (0 warnings/errors), structure checks (7/7), TBX (14 applicable uses, 0 misses), Hunspell (no unknown words), svlang (min 6.5/10). Native complete download returned 403; paginated API snapshots archived. See `component-31090-backend-en-US/REPORT.md`.
