@@ -1,0 +1,101 @@
+Som standard är alla värden tillgängliga för alla projekt, men du kan inaktivera enskilda värden manuellt för vissa projekt.
+Blockera filter: Välj manuellt vilka värden som ska inaktiveras för varje projekt
+Alla värden är tillgängliga i alla projekt.
+Inga värden är tillgängliga för något projekt förrän du aktiverar dem manuellt i varje projekt.
+Alla värden är tillgängliga i alla projekt om du inte inaktiverar dem manuellt i enskilda projekt.
+får inte kombineras med ett arbetspaket.
+får inte kombineras med en åtgärd eller inmatning.
+måste anges tillsammans med ett projekt.
+måste vara större än  .
+får inte vara längre än   tecken.
+måste vara ett UUID (version 4).
+Hantera typvarianter
+Välj vilken variant projektet använder och skapa, om typen tillåter det, projektspecifika varianter som bara är tillgängliga i projektet.
+Välj vilka arbetspaketstyper som är tillgängliga i projektet.
+Bild:  
+Följande projekt använder redan andra varianter av  . Vill du ersätta dem med ” ”? Det påverkar formulär och arbetsflöden i alla dessa projekt.
+Ersätta varianter?
+Användarnamn eller e-postadress
+får inte innehålla fler än   nya etiketter.
+Redigera det här arbetsflödet
+Från och med version 18.0 är arbetsflöden återanvändbara objekt som kan användas av flera typer och varianter. De kan inte längre redigeras direkt i en typ. Om du vill göra ändringar redigerar du originalarbetsflödet eller klickar på  +    ovan för att skapa ett nytt.
+Viktiga ändringar
+Redigera det här formuläret
+Från och med version 18.0 är formulär återanvändbara objekt som kan användas av flera typer och varianter. De kan inte längre redigeras direkt i en typ. Om du vill göra ändringar redigerar du originalformuläret eller klickar på  + Formulär  ovan för att skapa ett nytt.
+Viktiga ändringar
+Den här filtypen stöds inte.
+Grundläggande uppgifter
+Valfritt användar-ID som klienter ska agera som när de använder flödet för klientautentisering för att hämta en åtkomsttoken. Lämna fältet tomt om endast flödet för auktoriseringskod ska tillåtas.
+Ange om appen kan hålla en klienthemlighet skyddad. Inbyggda mobilappar och ensidesappar kan vanligtvis inte göra det, men webbappar kan.
+Aktivera appen så att den kan hämta åtkomsttoken.
+Appens namn. Det visas för användarna när de godkänner åtkomst.
+OAuth gör det möjligt för andra appar att integrera med OpenProject och hämta åtkomsttoken för dina användares räkning.
+Tillåtna URL-adresser som användare kan omdirigeras till efter auktorisering. Ange en adress per rad. Om appen inte behöver en omdirigeringsadress kan du använda följande adress:
+Välj vilka behörighetsomfång appen ska få använda. Om inget omfång väljs används api_v3.
+Som standard tillhandahåller OpenProject OAuth 2.0-auktorisering via [flödet för auktoriseringskod](authorization_code). Du kan även aktivera [flödet för klientautentisering](client_credentials), men då måste du ange en användare för vars räkning begäranden ska utföras.
+Åtkomst till APIv3
+Appen får fullständig läs- och skrivåtkomst till OpenProjects API v3 och kan utföra åtgärder för användarens räkning.
+Åtkomst till Model Context Protocol
+Åtgärder för arbetspaket
+Överordnad
+Dold
+Skapa etiketter
+Skapa tidsregistreringar för ” ”
+Med bilagor och registrerad tid
+Registrerad tid
+Ej visat – budgeten är dold eftersom du saknar behörighet.
+genom att ändra värden i det underordnade arbetspaketet  
+Uppdaterades automatiskt
+Texten är för lång för AI-modellen. Korta ned den och försök igen.
+AI-tjänsten är upptagen. Försök igen om en stund.
+Kommentaren har återkallats
+Slutpunkt
+Session
+Kontrollerar…
+Användare kan välja att installera OpenProject som en progressiv webbapp (PWA) i moderna webbläsare. Då kan de också få aviseringar på operativsystemnivå om aktivitet i OpenProject.
+OpenProject skickar pushaviseringar via den push-tjänst som varje användares webbläsare prenumererar på. Kontrollen nedan kontaktar de största webbläsarnas push-tjänster och alla tjänster som används av en befintlig prenumeration:
+HTTP-status  
+Signeringsnyckeln för pushaviseringar tillhandahålls via miljövariabeln OPENPROJECT_WEB__PUSH__VAPID__PRIVATE__KEY. Ändra variabeln om du vill förnya nyckeln.
+Signeringsnyckeln för pushaviseringar har förnyats. Webbläsaraviseringar måste aktiveras igen på varje enhet.
+Det gick inte att läsa signeringsnyckeln för pushaviseringar. Förnya den för att återställa aviseringarna; därefter måste de aktiveras igen på varje enhet.
+Tillgänglig
+Anslutningen misslyckades
+Begäran blockerades av SSRF-skyddet
+Värdnamnet är ogiltigt
+Värdnamnet pekade på en privat IP-adress
+Det gick inte att slå upp exempelvärden; resultatet är inte entydigt
+Inget svar inom   sekunder
+TLS-handskakningen misslyckades
+Det gick inte att slå upp värdnamnet
+Förnya nycklar
+Förnya nyckel
+Jag förstår att webbläsaraviseringar måste aktiveras igen på varje enhet.
+OpenProject signerar varje webbläsaravisering med den här nyckeln (VAPID), så att varje webbläsares push-tjänst kan lita på den. En ny nyckel kopplar bort alla enheter: den befintliga prenumerationen tas bort, och alla användare måste aktivera webbläsaraviseringar igen på varje enhet.
+OpenProject signerar varje webbläsaravisering med den här nyckeln (VAPID), så att varje webbläsares push-tjänst kan lita på den. En ny nyckel kopplar bort alla enheter:   prenumerationer tas bort, och alla användare måste aktivera webbläsaraviseringar igen på varje enhet.
+OpenProject signerar varje webbläsaravisering med den här nyckeln (VAPID), så att varje webbläsares push-tjänst kan lita på den. En ny nyckel kopplar bort alla enheter: Det finns inga prenumerationer ännu, men alla användare måste aktivera webbläsaraviseringar igen på varje enhet.
+Förnya signeringsnyckeln?
+Förnya nycklar
+Inte tillgänglig
+Kontrollera nåbarhet
+För att kontrollera aviseringar skickar OpenProject en innehållslös väckningspush. Den installerade progressiva webbappen hämtar sedan antalet olästa aviseringar via användarens session. Push-tjänsterna nedan får se prenumerationens slutpunkt, instansens adress och publika nyckel samt tidpunkten för varje push.
+Webbläsaraviseringar
+Webbläsaraviseringar
+Användare som har installerat OpenProject som en progressiv webbapp kan få aviseringar i operativsystemet när de har olästa aviseringar i OpenProject.
+Tillåt inte webbläsaraviseringar
+Användare kan inte aktivera webbläsaraviseringar i kontoinställningarna, inte ens om de har installerat den progressiva webbappen
+Tillåt webbläsaraviseringar
+Användare kan aktivera webbläsaraviseringar i kontoinställningarna om de har installerat den progressiva webbappen
+Hämta bilagor till arbetspaket för ” ”
+Etiketten   har tagits bort
+Etiketterna   har tagits bort
+Etikett borttagen:
+Bilden ska vara 180x180px i PNG-format och ha en färgad bakgrund för att undvika kontrastproblem.
+Redigerbar
+Nya omnämningar i AI-förslaget omvandlades till vanlig text så att ingen får en avisering av misstag. När du har ersatt texten kan du omnämna dem igen i redigeraren.
+Begäran misslyckades. Stäng resultatet och försök igen.
+Användarsamtycke
+Tillåt användare att själva redigera fältet.
+Kopiera formuläret  
+Spara formulär
+Inställningar för användarsamtycke
+Lägg till wikisidor
