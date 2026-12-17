@@ -173,7 +173,7 @@ Håll knappen nedtryckt för att läsa in placeringen från en fil eller spara d
 <message><source>CSV files (*.csv)</source><translation>CSV-filer (*.csv)</translation></message>
 <message><source>To reclaim all user's full attention you can lock their computers using this button. In this mode all input devices are locked while the desktop is still visible.</source><translation>För att få alla användares odelade uppmärksamhet kan du låsa deras datorer med den här knappen. Då låses alla inmatningsenheter medan skrivbordet fortfarande är synligt.</translation></message>
 <message><source>Hostname could not be resolved</source><translation>Det gick inte att slå upp värdnamnet</translation></message>
-<message><source>Computer group tree</source><translation>Träd för datorgrupper</translation></message>
+<message><source>Computer group tree</source><translation>LDAP-träd för datorgrupper</translation></message>
 <message><source>Unsaved settings</source><translation>Osparade inställningar</translation></message>
 <message><source>Advanced settings</source><translation>Avancerade inställningar</translation></message>
 <message><source>Enable if a single Veyon Server instance should be launched for the currently active session, no matter if local or remote.</source><translation>Aktivera om en enda Veyon-serverinstans ska startas för den aktiva sessionen, oavsett om den är lokal eller fjärransluten.</translation></message>
@@ -258,7 +258,7 @@ Typically this is required to support terminal servers.</source><translation>Om 
 Det krävs vanligtvis för att terminalservrar ska fungera.</translation></message>
 <message><source>Anonymous bind</source><translation>Anonym bindning</translation></message>
 <message><source>Connected.</source><translation>Ansluten.</translation></message>
-<message><source>User tree</source><translation>Användarträd</translation></message>
+<message><source>User tree</source><translation>LDAP-träd för användare</translation></message>
 <message><source>Program start</source><translation>Programstart</translation></message>
 <message><source>No write access</source><translation>Ingen skrivbehörighet</translation></message>
 <message><source>Enable Desktop Duplication Engine on Windows 8 and newer</source><translation>Aktivera Desktop Duplication Engine i Windows 8 och senare</translation></message>
@@ -550,7 +550,7 @@ Exempel: [^-]*-(PC[0-9]*)</translation></message>
 <message><source>Do you really want to log off &lt;b&gt;ALL&lt;/b&gt; users?</source><translation>Vill du verkligen logga ut &lt;b&gt;ALLA&lt;/b&gt; användare?</translation></message>
 <message><source>VNC server</source><translation>VNC-server</translation></message>
 <message><source>Feature on computer double click:</source><translation>Funktion vid dubbelklick på en dator:</translation></message>
-<message><source>Computer tree</source><translation>Datorträd</translation></message>
+<message><source>Computer tree</source><translation>LDAP-träd för datorer</translation></message>
 <message><source>There is no matching rule with a valid action. The access is therefore denied.</source><translation>Ingen matchande regel anger en giltig åtgärd. Därför nekas åtkomst.</translation></message>
 <message><source>Missing network object directory plugin</source><translation>Det saknas en insticksmodul för nätverksobjektkatalogen</translation></message>
 <message><source>Unlock</source><translation>Lås upp</translation></message>
@@ -849,7 +849,7 @@ Spara ditt arbete och stäng alla program.</translation></message>
 <message><source>Medium</source><translation>Medel</translation></message>
 <message><source>Options</source><translation>Alternativ</translation></message>
 <message><source>Accessing user</source><translation>Användare som begär åtkomst</translation></message>
-<message><source>Group tree</source><translation>Gruppträd</translation></message>
+<message><source>Group tree</source><translation>LDAP-träd för grupper</translation></message>
 <message><source>Log file directory</source><translation>Mapp för loggfiler</translation></message>
 <message><source>Custom x11vnc parameters:</source><translation>Anpassade x11vnc-parametrar:</translation></message>
 <message><source>Configure and control Veyon service</source><translation>Konfigurera och styra Veyon-tjänsten</translation></message>
