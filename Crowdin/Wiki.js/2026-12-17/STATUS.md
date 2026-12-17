@@ -2,11 +2,12 @@
 
 - Release checked: Wiki.js 3.10.1, published 2026-12-16. Source tag commit `9418902116980d4ec2441252327c965c2be11f4c`.
 - Crowdin project 921805, active `/app.json` file 2; no workflow (`workflowId: null`).
-- Before batch 4: 5,042/6,395 translated (79%), 1,353 missing, 0 approved. After batch 6: 5,267/6,395 (83%), 1,128 missing, 0 approved.
-- Batches 4–6 added 225 strings. Batch 5 also corrected four newly submitted strings after QA; all four updates and all new entries were verified by direct API readback.
+- Before batch 4: 5,042/6,395 translated (79%), 1,353 missing, 0 approved. After batch 8: 5,417/6,395 (85%), 978 missing, 0 approved.
+- Batches 4–8 add 375 strings. Batch 5 also corrected four entries after QA; all four updates and all new entries were verified by direct API readback.
 - Batch 4: `msgfmt` passed; l10n-lint 0 errors/warnings; structure 75/75; TBX 11 terms/0 misses; svlang 75/75 at least 10/10.
 - Batch 5: `msgfmt` passed; l10n-lint 0 errors and one documented false warning for CSS syntax `hsl(210 79% 46%)`; structure 75/75; TBX 10/0 misses; svlang 75/75 at least 10/10. Four QA-driven corrections are documented.
-- Batch 6: `msgfmt` passed; l10n-lint 0 errors/warnings; structure 75/75; TBX 10/0 misses; svlang 75/75 at least 10/10. Crowdin's pre-upload QA and post-upload issue list contain only documented spelling flags for technical names/terms.
-- Exact TM matches were reviewed manually; none were accepted automatically.
+- Batch 6: `msgfmt` passed; l10n-lint 0 errors/warnings; structure 75/75; TBX 10/0 misses; svlang 75/75 at least 10/10. Only documented spelling flags remained.
+- Batch 7: `msgfmt` passed; l10n-lint 0 errors/warnings; structure 75/75; TBX 10/0 misses; svlang 75/75 at least 10/10. After-upload QA had 24 spelling flags only, all documented.
+- Batch 8: `msgfmt` passed; l10n-lint 0 errors/warnings; structure 75/75; TBX 18/0 misses; svlang 75/75, minimum 8.8/10. After-upload QA had 30 spelling flags only, all documented. Five exact TM matches were manually reviewed; none were accepted automatically.
 - Direct source-file and translated-build downloads returned HTTP 403. The full source-string and Swedish translation catalogs were retrieved through paginated API calls once today. The 6,395-row review catalog is reconstructed from those snapshots and exact batch receipts, not presented as a native export. See `day-snapshot/download-and-reconstruction-manifest.json`.
-- The component remains in progress; 1,128 strings are still untranslated. The API string catalog remains accessible.
+- The component remains in progress; 978 strings are still untranslated. The API string catalog remains accessible.

@@ -1,0 +1,75 @@
+Algoritm
+Avslappnad
+Strikt
+Dela upp långa TXT-värden i strängar, kontrollera SPF- och DMARC-poster, skapa en DMARC-post och beräkna DS-poster från en DNSKEY.
+Skapa en DMARC-post
+Postnamn
+TXT-värde
+DKIM-domänmatchning
+SPF-domänmatchning
+Alternativ för felrapportering
+Policy
+Andel e-post som policyn gäller
+Format för felrapporter
+Intervall för aggregerade rapporter i sekunder
+Adress för aggregerade rapporter
+Adress för felrapporter
+Policy för underdomäner
+Inte definierad i RFC 7489 och ignoreras av mottagare
+Version
+DNSKEY
+Postdata (flaggor, protokoll, algoritm och nyckel) eller hela posten. Parenteser, radbrytningar och kommentarer går bra.
+Domän
+Publicera posten med SHA-256. SHA-1 får inte användas för nya delegeringar (RFC 8624); SHA-384 är valfritt.
+DS, hashningstyp {type} ({name})
+Flaggor
+0: rapportera när varje kontroll misslyckas
+1: rapportera när någon kontroll misslyckas
+d: rapportera när DKIM misslyckas
+s: rapportera när SPF misslyckas
+Det här är inte ett giltigt domännamn.
+Nyckeln är inte giltigt Base64-kodad.
+Värdet "{term}" är inte tillåtet för den här taggen.
+"{term}": taggen förekommer mer än en gång.
+Taggen p saknas, så mottagare ignorerar posten.
+En policy med värdet none och utan rua-adress gör ingenting: ingen får veta vad som misslyckas.
+"{term}": mottagare skickar bara rapporter till mailto-adresser.
+"{term}" är inte ett tagg=värde-par.
+"{term}" är inte en tagg som definieras i RFC 7489 och ignoreras därför.
+En DMARC-post måste börja med v=DMARC1.
+Ange ägarnamnet som nyckeln hör till.
+Inga citerade strängar hittades.
+Nyckeln saknar SEP-flaggan och är därför troligen en ZSK. En DS-post pekar vanligtvis på KSK.
+Zonnyckelflaggan är inte aktiverad, så ingen DS-post får peka på den här nyckeln.
+Protokollfältet måste vara 3.
+"{term}" står efter all och utvärderas därför aldrig.
+"{term}" är felaktig. Mottagare svarar med ett permanent fel.
+"{term}" förekommer mer än en gång.
+Längre än 255 byte: publicera värdet som flera strängar (se TXT-strängar).
+"{term}" måste ha en domän.
+"{term}": redirect och exp får bara förekomma en gång vardera.
+Ingen all-mekanism och ingen redirect: e-post som inte matchar något får ett neutralt resultat.
+"{term}" tillåter alla servrar att skicka e-post för den här domänen.
+"{term}": ptr-mekanismen bör inte användas (RFC 7208, avsnitt 5.5).
+Omdirigeringen ignoreras eftersom posten innehåller mekanismen all.
+Fler än {limit} DNS-uppslagningar. Mottagare svarar med ett permanent fel.
+"{term}" är inte en SPF-mekanism. Mottagare svarar med ett permanent fel.
+"{term}" är inte en modifierare som definieras i SPF och ignoreras.
+En SPF-post måste börja med v=spf1.
+Det här är inte DNSKEY-postdata: flaggor, protokoll och algoritm ska vara tal, följda av nyckeln.
+Det här algoritmnumret finns inte i IANA-registret.
+Posten börjar varken med v=spf1 eller v=DMARC1.
+En citerad sträng saknar avslutande citattecken.
+Nyckeltagg
+Uppslagning
+Betydelse
+Verktyg
+DS från DNSKEY
+SPF och DMARC
+TXT-strängar
+Ägarnamn
+Zonen som nyckeln signerar. Hämtas från posten om en fullständig DNSKEY-post klistras in.
+Använt ägarnamn
+Ingen (endast övervakning)
+Sätt i karantän
+Avvisa
