@@ -35,9 +35,10 @@ for x in changes:
  url='https://rest.api.transifex.com/resource_translations/'+x['translation_id']
  g=s.get(url,timeout=60);g.raise_for_status();live=g.json()['data']['attributes'].get('strings') or {}
  if live.get('other','')!=x['before']:raise RuntimeError('Preflight conflict at row '+str(x['row']))
- p=s.patch(url,json={'data':{'type':'resource_translations','id':x['translation_id'],'attributes':{'strings':{'other':x['after']}}}},timeout=60);p.raise_for_status()
+ p=s.patch(url,json={'data':{'type':'resource_translations','id':x['translation_id'],'attributes':{'strings':{'other':x['after']},'reviewed':True}}},timeout=60);p.raise_for_status()
  g=s.get(url,timeout=60);g.raise_for_status();a=g.json()['data']['attributes'];got=(a.get('strings') or {}).get('other','')
  if got!=x['after']:raise RuntimeError('Readback mismatch at row '+str(x['row']))
+ if attrs.get('reviewed') is not True:raise RuntimeError('Reviewed status mismatch at row '+str(x['row']))
  readback.append({'row':x['row'],'translation_id':x['translation_id'],'after':x['after'],'readback':got,'verified':True,'reviewed_flag':a.get('reviewed')})
 for x in readback:rows[x['row']-1]['target']={'other':x['readback']}
 (root/'current-rows.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')

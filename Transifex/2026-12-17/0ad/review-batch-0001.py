@@ -68,7 +68,7 @@ for change in changes:
     live = response.json()['data']['attributes'].get('strings') or {}
     if live.get('other', '') != change['before']:
         raise RuntimeError(f"Preflight conflict for row {change['row']}: {live!r}")
-    patch = s.patch(url, json={'data': {'type': 'resource_translations', 'id': change['translation_id'], 'attributes': {'strings': {'other': change['after']}}}}, timeout=60)
+    patch = s.patch(url, json={'data': {'type': 'resource_translations', 'id': change['translation_id'], 'attributes': {'strings': {'other': change['after']}, 'reviewed': True}}}, timeout=60)
     patch.raise_for_status()
     reread = s.get(url, timeout=60)
     reread.raise_for_status()

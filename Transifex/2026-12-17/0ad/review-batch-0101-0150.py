@@ -36,12 +36,14 @@ for x in changes:
  url='https://rest.api.transifex.com/resource_translations/'+x['translation_id']
  g=s.get(url,timeout=60);g.raise_for_status();attrs=g.json()['data']['attributes'];live=attrs.get('strings') or {};live_text=live.get('other','')
  if live_text==x['after']:
-  pass # row 112 was corrected in the preceding source-context probe and is now documented here.
+  if attrs.get('reviewed') is not True:
+   p=s.patch(url,json={'data':{'type':'resource_translations','id':x['translation_id'],'attributes':{'reviewed':True}}},timeout=60);p.raise_for_status();patches+=1
  elif live_text==x['before']:
-  p=s.patch(url,json={'data':{'type':'resource_translations','id':x['translation_id'],'attributes':{'strings':{'other':x['after']}}}},timeout=60);p.raise_for_status();patches+=1
+  p=s.patch(url,json={'data':{'type':'resource_translations','id':x['translation_id'],'attributes':{'strings':{'other':x['after']},'reviewed':True}}},timeout=60);p.raise_for_status();patches+=1
  else:raise RuntimeError('Preflight conflict at row '+str(x['row']))
  g=s.get(url,timeout=60);g.raise_for_status();attrs=g.json()['data']['attributes'];got=(attrs.get('strings') or {}).get('other','')
  if got!=x['after']:raise RuntimeError('Readback mismatch at row '+str(x['row']))
+ if attrs.get('reviewed') is not True:raise RuntimeError('Reviewed status mismatch at row '+str(x['row']))
  rows[x['row']-1]['target']={'other':got}
  readback.append({'row':x['row'],'translation_id':x['translation_id'],'before':x['before'],'after':x['after'],'readback':got,'verified':True,'patch_sent_this_script':got!=x['before'],'reviewed_flag':attrs.get('reviewed'),'rationale':x['rationale']})
 (root/'current-rows.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')

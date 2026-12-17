@@ -15,7 +15,7 @@ for i,(new,old) in changes.items():
  r=rows[i-1]; tid=r['translation_id']; url='https://rest.api.transifex.com/resource_translations/'+tid
  g=s.get(url,timeout=60);g.raise_for_status(); live=g.json()['data']['attributes'].get('strings') or {}
  if live.get('other')!=old: raise RuntimeError(f'Preflight conflict {i}: {live!r}')
- p=s.patch(url,json={'data':{'type':'resource_translations','id':tid,'attributes':{'strings':{'other':new}}}},timeout=60);p.raise_for_status()
+ p=s.patch(url,json={'data':{'type':'resource_translations','id':tid,'attributes':{'strings':{'other':new},'reviewed':True}}},timeout=60);p.raise_for_status()
  g=s.get(url,timeout=60);g.raise_for_status(); a=g.json()['data']['attributes'];back=(a.get('strings') or {}).get('other')
  if back!=new: raise RuntimeError(f'Readback mismatch {i}')
  r['target']={'other':back}; verified.append({'row':i,'translation_id':tid,'before':old,'after':new,'readback':back,'readback_verified':True,'reviewed_flag':a.get('reviewed'),'reason':'Restored the source final period, as required by the terminal-punctuation rule.'})
