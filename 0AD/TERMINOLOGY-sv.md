@@ -40,6 +40,9 @@ företräde framför en generell termträff.
 | Attack Move | anfall under förflyttning | Orderläge där enheter anfaller under rörelse mot en punkt. |
 | Turret Point | tornplats | Position där en enhet kan besätta eller lämna ett torn. |
 | garrisoned unit | stationerad enhet | Enhet som befinner sig i en byggnad eller mekanisk enhet. |
+| Civilian unit | medborgarenhet | Följer spelets enhetsnamn “Medborgare”. |
+| Champion Unit | mästarenhet | Etablerad term för enhetstypen Champion. |
+| Mobile Dropsite | mobil avlämningsplats | Mobil resursplats; inte *avlastningsplats*. |
 | screenshot (PNG/BMP) | skärmdump | Ange filformatet separat: *skärmdump i PNG-format*. |
 | Hotkey | snabbtangent | Använd konsekvent i snabbtangentinställningarna. |
 | Walk (movement type) | Gång | Substantiv för enhetens rörelseläge. |
