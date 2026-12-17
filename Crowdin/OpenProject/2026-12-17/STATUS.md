@@ -88,3 +88,12 @@
 - Projektstatus: 11 098/12 261 → 11 099/12 261 översatta; 1 163 → 1 162 saknade; 41 → 40 ofärdiga filer (144 filposter). Inga blockerare för API-uppladdningen.
 - Crowdin nekade den inbyggda källhämtningen med HTTP 403. Engelska källan och befintlig engelskspråkig svenska referens hämtades från officiell `dev`-commit; detta anges i arkivet.
 - Arkiv: `Crowdin/OpenProject/2026-12-17/OneString-BlockNote-Hocuspocus/` i `github/yeager/translations`.
+
+### OpenProject – `/dev/repositories/config/locales/js-en.yml` (2026-12-17)
+
+- OpenProject 18.0.2 (2026-12-09) är senaste stabila release; `dev`-källan kontrollerades vid commit `32a02a5965f71f08641c94e085887c1a0fdf9e61`. Fil 21651 var aktiv utan arbetsflöde. Före: 0/1 fraser och ord. Efter: 1/1 (100 %), QA 1 godkänd/0 fel.
+- 1 ny sträng: `Code` → `Kod` (`js.work_packages.tabs.repositories`). OpenProjects dokumentation identifierar den som fliken Code i ett arbetspaket. Komplett svensk referens hade ännu den engelska texten.
+- Crowdin API-återläsning och aktiv svenska post matchar exakt. Validering: YAML, l10n-lint (PO-projektion, full och delta 0 fel/varningar), Hunspell (0 okända ord), svlang (10/10), skrivregler, TBX (1 kontextterm/0 missar), QA-förkontroll (0 problem) och formatjämförelser passerade. 93 exakta TM-träffar i 23 filer granskades som råd; inget godkändes automatiskt.
+- Projektstatus: 11 099/12 261 → 11 100/12 261 översatta; 1 162 → 1 161 saknade; 40 → 39 ofärdiga filer (144 filposter). Inga blockerare för uppladdningen.
+- Crowdin nekar native filhämtning med HTTP 403. Kompletta engelska och svenska referensfiler hämtades från officiell `dev`-commit.
+- Arkiv: `Crowdin/OpenProject/2026-12-17/OneString-RepositoriesJS/` i `github/yeager/translations`.
