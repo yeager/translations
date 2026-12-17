@@ -1,0 +1,39 @@
+import json
+from pathlib import Path
+import polib, requests
+root=Path(__file__).parent
+rows=json.loads((root/'current-rows.json').read_text())
+fixes={
+2701:('Markera torn','Använder “Markera” konsekvent för snabbtangenten som väljer en enhet eller byggnad.'),2702:('Markera ett färdigbyggt torn på kartan.','Samma urvalsverb och byggnadsform som övriga snabbtangenter.'),2703:('Markera vakttorn','Följer den etablerade byggnadstermen “vakttorn”.'),2704:('Markera ett färdigbyggt vakttorn på kartan.','Följer byggnadstermen och klargör färdigbyggt objekt.'),2705:('Markera marknad','Konsekvent urvalsverb.'),2706:('Markera en färdigbyggd marknad.','Konsekvent urvalsverb och naturlig svensk böjning.'),2707:('Markera hamn','Konsekvent urvalsverb.'),2708:('Markera en färdigbyggd hamn.','Konsekvent urvalsverb och naturlig svensk böjning.'),2709:('Markera underverk','Konsekvent urvalsverb.'),2710:('Markera ett färdigbyggt underverk.','Konsekvent urvalsverb och svenska sammansättningar.'),2711:('Markera elefantstall','Konsekvent urvalsverb.'),2712:('Markera ett färdigbyggt elefantstall.','Konsekvent urvalsverb.'),2713:('Markera fyr','Konsekvent urvalsverb.'),2714:('Markera en färdigbyggd fyr.','Konsekvent urvalsverb och naturlig svensk böjning.'),2715:('Markera bibliotek','Konsekvent urvalsverb.'),2716:('Markera ett färdigbyggt bibliotek.','Konsekvent urvalsverb.'),2717:('Markera teater','Konsekvent urvalsverb.'),2718:('Markera en färdigbyggd teater.','Konsekvent urvalsverb.'),2719:('Markera gymnasium','Konsekvent urvalsverb.'),2720:('Markera ett färdigbyggt gymnasium.','Konsekvent urvalsverb.'),2721:('Markera crannóg','Etablerad svensk form för den irländska forntida pålbyggnaden.'),2722:('Markera en färdigbyggd crannóg.','Använder svensk benämning på byggnadstypen.'),2723:('Markera kennel','Konsekvent urvalsverb.'),2724:('Markera en färdigbyggd kennel.','Konsekvent urvalsverb.'),2725:('Markera flerbostadshus','Följer den tidigare granskade byggnadstermen; detta är en byggnad i spelet.'),2726:('Markera ett färdigbyggt flerbostadshus.','Följer den etablerade byggnadstermen.'),2727:('Markera storhamn','Konsekvent urvalsverb och tidigare byggnadsterm.'),2728:('Markera en färdigbyggd storhamn.','Följer den tidigare granskade termen.'),2729:('Markera keltisk ambassad','Konsekvent urvalsverb.'),2730:('Markera iberisk ambassad','Konsekvent urvalsverb.'),2731:('Markera en iberisk ambassad på kartan.','Naturlig svenska och konsekvent urvalsverb.'),2732:('Markera italisk ambassad','Konsekvent urvalsverb.'),2733:('Markera en italisk ambassad på kartan.','Naturlig svenska och konsekvent urvalsverb.'),2734:('Markera ministerium','Konsekvent urvalsverb.'),2735:('Markera ett färdigbyggt ministerium.','Konsekvent urvalsverb.'),2736:('Markera akademi','Konsekvent urvalsverb.'),2737:('Markera en färdigbyggd akademi.','Konsekvent urvalsverb.'),2738:('Markera monument','Konsekvent urvalsverb.'),2739:('Markera ett färdigbyggt monument.','Konsekvent urvalsverb.'),2740:('Markera liten pyramid','Samma snabbtangentsterminologi som övriga namn.'),2741:('Markera en liten pyramid','Följer samma urvalsverb som kortformen.'),2742:('Markera stor pyramid','Samma snabbtangentsterminologi som övriga namn.'),2743:('Markera en stor pyramid','Följer samma urvalsverb som kortformen.'),2744:('Markera Amuns tempel','Använder tidigare etablerat byggnadsnamn.'),2745:('Markera ett färdigbyggt Amuns tempel.','Grammatiskt korrekt svensk konstruktion.'),2746:('Markera Vestatemplet','Följer etablerad svensk byggnadsterm.'),2747:('Markera det färdigbyggda Vestatemplet.','Följer den etablerade termen och korrekt genus/böjning.'),2748:('Markera palats','Konsekvent urvalsverb.'),2749:('Markera ett färdigbyggt palats.','Konsekvent urvalsverb.'),2750:('Markera Ashokas pelare','Använder tidigare etablerat namn med svensk genitiv.')}
+old=polib.pofile('/home/yeager/.codex/worktrees/0ad-review/translations/0AD/0ad-gui-other-sv-review-pass1-20261011.po')
+review=[];changes=[];targets=[]
+for i,r in enumerate(rows[2700:2750],2701):
+ src=r['source'];before=r['target'];after=dict(before);note='Radgranskad mot källtext, tidigare svensk 0 A.D.-översättning och TM.'
+ if i in fixes: after['other'],note=fixes[i]
+ ctx=r.get('context') or '';m=[e for e in old if e.msgid==src.get('other','') and (e.msgctxt or '')==ctx]
+ if not m:m=[e for e in old if e.msgid==src.get('other','')]
+ prev={'other':m[0].msgstr} if m and m[0].msgstr else before
+ x={'row':i,'resource':r['resource'],'resource_string_id':r['resource_string_id'],'translation_id':r['translation_id'],'source_forms':src,'before_forms':before,'previous_review_forms':prev,'after_forms':after,'decision':'change' if after!=before else 'keep','rationale':note,'previous_work_check':'Compared against archived github/yeager/translations reviewed PO and current root TM.'}
+ review.append(x);targets.extend(after.values())
+ if after!=before:changes.append(x)
+(root/'line-review-2701-2750.json').write_text(json.dumps({'project':'0 A.D.','project_id':'o:wildfire-games:p:0ad','source_order':[2701,2750],'rows_reviewed':50,'previous_work_check':'Compared against archived reviewed PO and root TM.','changes_proposed':len(changes),'rows':review},ensure_ascii=False,indent=2)+'\n')
+po=polib.POFile();po.metadata={'Project-Id-Version':'0 A.D.','Language':'sv_SE','Plural-Forms':'nplurals=2; plural=(n != 1);','PO-Revision-Date':'2026-12-17 00:00+0000','Last-Translator':'Swedish review team','Language-Team':'Swedish <sv@li.org>','MIME-Version':'1.0','Content-Type':'text/plain; charset=UTF-8','Content-Transfer-Encoding':'8bit'}
+for x in review: po.append(polib.POEntry(msgctxt=x['resource_string_id'],msgid=x['source_forms'].get('other',''),msgstr=x['after_forms'].get('other','')))
+po.save(str(root/'batch-2701-2750.sv.po'));(root/'batch-2701-targets.txt').write_text('\n'.join(targets)+'\n')
+env={ln.split('=',1)[0]:ln.split('=',1)[1].strip().strip('"\'') for ln in (Path.home()/'.config/l10n/transifex.env').read_text().splitlines() if '=' in ln and not ln.startswith('#')};s=requests.Session();s.headers.update({'Authorization':'Bearer '+env['TRANSIFEX_TOKEN'],'Accept':'application/vnd.api+json','Content-Type':'application/vnd.api+json'});base='https://rest.api.transifex.com/resource_translations/'
+for x in changes:
+ g=s.get(base+x['translation_id'],timeout=60);g.raise_for_status();live=g.json()['data']['attributes'].get('strings') or {}
+ if live!=x['before_forms']: raise RuntimeError(f"Snapshot conflict row {x['row']}")
+for x in changes:
+ p=s.patch(base+x['translation_id'],json={'data':{'type':'resource_translations','id':x['translation_id'],'attributes':{'strings':x['after_forms'],'reviewed':True}}},timeout=60);p.raise_for_status()
+ g=s.get(base+x['translation_id'],timeout=60);g.raise_for_status();a=g.json()['data']['attributes']
+ if (a.get('strings') or {})!=x['after_forms'] or a.get('reviewed') is not True:raise RuntimeError(f"Readback mismatch row {x['row']}")
+ rows[x['row']-1]['target']=a.get('strings') or {};rows[x['row']-1]['reviewed_flag']=True
+(root/'current-rows.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
+read=[]
+for i,r in enumerate(rows[2700:2750],2701):
+ g=s.get(base+r['translation_id'],timeout=60);g.raise_for_status();a=g.json()['data']['attributes'];got=a.get('strings') or {}
+ if got!=r['target'] or a.get('reviewed') is not True:raise RuntimeError(f'Live verification failed row {i}')
+ read.append({'row':i,'translation_id':r['translation_id'],'live_forms':got,'target_matches_snapshot':True,'reviewed':True})
+(root/'batch-2701-2750-live-verification.json').write_text(json.dumps({'project':'0 A.D.','rows_checked':50,'live_translation_matches_snapshot':50,'reviewed_true':50,'rows':read},ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({'rows_reviewed':50,'changes':len(changes),'live_verified':len(read),'reviewed_true':len(read)},ensure_ascii=False))
