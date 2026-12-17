@@ -1,0 +1,12 @@
+import json
+from pathlib import Path
+from xml.sax.saxutils import escape
+P=Path(__file__).parent;rows=json.loads((P/'api-current.json').read_text())['rows'];registry=json.loads((P/'reviewed-rows-all.json').read_text());known={x['resource_string_id'] for x in registry};rest=[x for x in rows if x['resource_string_id'] not in known];assert len(rest)>=50
+fixes={7:'Sänker volymen på ett eller flera spår när volymen på ett angivet styrspår når en viss nivå',8:'Fel:~%~\n              Filen får endast innehålla oformaterad ASCII-text.~%~\n              (Ogiltig byte ‘~a’ vid bytenummer: ~a)',13:'Information om insticksmodulen',16:'Stäng mellanrum (med förskjutning)',21:'Så här öppnar du filen:\n”%1”\nTa bort skrivskyddet via filens egenskaper. Kontrollera också att den inte ligger på en skrivskyddad enhet eller i en skrivskyddad mapp. Du kan även starta Audacity som administratör.',24:'Spela upp/stoppa och placera markören',26:'Alla sparade ändringar synkas nu med molnet',41:'Markera några sekunder med enbart brus så att Audacity vet vad som ska filtreras bort. Klicka sedan på Hämta brusprofil.'};batch=[]
+for i,x in enumerate(rest[:50],1):
+ old=x['target'];t={'other':fixes.get(i,old.get('other',''))};batch.append({'row':None,'queue_row':i,'resource_string_id':x['resource_string_id'],'translation_id':x['translation_id'],'resource':x['resource'],'context':x['context'],'source':x['source'],'old':old,'target':t,'review_status':'reviewed-pending-api-readback','review_basis':'Individuell radgranskning av betydelse, gränssnittskontext, svenska termer, platshållare och interpunktion.'})
+idx={x['resource_string_id']:i for i,x in enumerate(rows,1)}
+for x in batch:x['row']=x['resource_row']=idx[x['resource_string_id']]
+(P/'review-batch-010.json').write_text(json.dumps(batch,ensure_ascii=False,indent=2)+'\n');(P/'reviewed-010-strings.txt').write_text('\n'.join(x['target'].get('other','') for x in batch)+'\n');xml=['<?xml version="1.0" encoding="utf-8"?>','<TS version="2.1" language="sv_SE">','<context><name>Audacity 4 reviewed existing rows 251-300</name>']
+for x in batch:xml.append('<message><source>'+escape(x['source'].get('other',''))+'</source><translation>'+escape(x['target'].get('other',''))+'</translation></message>')
+xml+=['</context>','</TS>'];(P/'lint-010.ts').write_text('\n'.join(xml)+'\n');print(json.dumps({'batch':len(batch),'changed':sum(x['old']!=x['target'] for x in batch)}))
