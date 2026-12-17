@@ -1,86 +1,64 @@
+# Crowdin-arbete – 2026-12-17
 
-## OpenProject – masterrättningar (2026-12-17)
+## Wiki.js – `/app.json` (pågående)
 
-- Releasekontroll: OpenProject 18.0.2, publicerad 2026-12-09 ([officiella versionsanteckningar](https://www.openproject.org/docs/release-notes/18-0-2/)).
-- API-förkontroll: projekt 36223, språk sv-SE, aktiv fil `/dev/en.yml` (7747). Före/efter 4 939/6 038 översatta fraser (77 %); `/release/en.yml` (8673) är komplett 396/396. Projektet har fortfarande 1 099 saknade fraser i dev-filen.
-- Dagens fullständiga svenska YAML-export hämtades en gång och parserkontrollerades. Direkt engelsk filhämtning nekades med HTTP 403; komplett källsnapshot sparades från paginerade strängsvar i API:t. API:ts filbaserade översättningslista saknar sträng-ID:n, så översättningar granskades och verifierades per sträng-ID.
-- 11 nya översättningar publicerades till aktiva mastersträngar. De hade tidigare endast TM-förslag och fanns som dolda dubbletter i releasefilen. Alla 11 direkta och indexerade API-återläsningar matchade exakt. Ingen tidigare publicerad översättning ersattes.
-- Validering: `msgfmt --check --check-format`, l10n-lint utan `--gtk` (0 fel/0 varningar), TBX giltig (9 termer, inga missar), 11/11 egna kontroller av platshållare, radbrytningar, URL:er, markup och acceleratorer. svlang: 10/10. Hunspell flaggade endast Git, Subversion, OpenProject, Tabb och OpenProject-användare; undantagen dokumenterade. Crowdin QA gav 0 nya poster för dessa ID:n.
-- Underlag: `openproject-master-corrections.{json,po,diff}`, full käll-API-snapshot, komplett svensk YAML, API-förkontroll, uppladdningskvitton, QA- och valideringsrapporter.
-- GitHub-arkiv: `Crowdin/OpenProject/2026-12-17/master-corrections`.
+- **Senaste release:** Wiki.js 3.10.1, publicerad 2026-12-16. Källkoden granskades från den officiella taggen, commit `9418902116980d4ec2441252327c965c2be11f4c`.
+- **Komponentstatus:** projekt 921805, fil 2 `/app.json`, aktiv, arbetsflöde saknas (`workflowId: null`). Före batch 4: 5 042/6 395 översatta (79 %), 1 353 saknade, 0 godkända. Nu efter batch 12: 5 717/6 395 (90 %), 678 saknade, 0 godkända. CroQL-listan visar högst 500 saknade åt gången; den fullständiga saknadmängden räknas från filens progress/API-katalog.
+- **Batch 4:** 75 nya översättningar; 5 042 → 5 117. Alla källrevisioner (154) matchade och alla poster var oöversatta i förkontrollen. Alla 75 serveråterläsningar matchade exakt. `msgfmt` passerade, l10n-lint hade 0 fel/0 varningar, strukturkontroll 75/75, TBX 11 termer/0 missar, svlang 75/75 minst 10/10. Hunspellflaggor för tekniska värden och svenska facktermer finns dokumenterade. TM granskade 85 399 enheter; inga träffar godkändes automatiskt.
+- **Batch 5:** 75 nya översättningar; 5 117 → 5 192. Efter Crowdin-QA rättades fyra poster (URI-adresser/formatprefixet `xn--`, `Hashalgoritm för signatur`, `Rättigheter`, cron-intervall). De fyra ändringarna skickades via batch-API och direktåterlästes exakt. `msgfmt` passerade, l10n-lint 0 fel och en dokumenterad falsk varning om blanksteg i det oförändrade CSS-exemplet `hsl(210 79% 46%)`, strukturkontroll 75/75, TBX 10/0 missar, svlang 75/75 minst 10/10. Efter korrigeringar återstod endast stavningsflaggor för facktermer och korrekta sammansättningar.
+- **Batch 6:** 75 nya översättningar; 5 192 → 5 267. Crowdins förhands-QA gav 8 stavningsflaggor för cron-/API-termer och inga nummer-, skiljeteckens- eller formatproblem. `msgfmt` passerade, l10n-lint 0 fel/varningar, strukturkontroll 75/75, TBX 10/0 missar, svlang 75/75 minst 10/10. Efter uppladdning kvarstod samma 8 dokumenterade stavningsflaggor.
+- **Batch 7:** 75 nya DNS-/SPF-/DMARC-/DNSKEY-strängar; 5 267 → 5 342. Källrevision 154 och saknad status verifierades för samtliga före uppladdning. Alla 75 Crowdin-återläsningar matchade exakt. `msgfmt`, l10n-lint (0 fel/0 varningar), strukturkontroll (75/75), TBX (10 termer/0 missar) och svlang (75/75 minst 10/10) passerade. Crowdin-QA efter uppladdning gav 24 stavningsflaggor för tekniska DNS-värden och svenska facktermer; ingen format- eller symbolflagga kvarstod i den uppdaterade QA-snapshoten. Undantagen är dokumenterade.
+- **Batch 8:** 75 nya strängar om DNS-resultat, hashkontroller och IPv4-format; 5 342 → 5 417. Källrevision 154 och översättningsstatus verifierades för samtliga före uppladdning. Alla 75 Crowdin-återläsningar matchade exakt. `msgfmt` passerade, l10n-lint hade 0 fel/0 varningar, strukturkontroll 75/75, TBX 18 termer/0 missar, svlang 75/75 minst 8,8/10. Crowdin-QA efter uppladdning gav 30 stavningsflaggor för tekniska värden och facktermer, inga andra flaggor. TM-kandidater granskades manuellt; 5 exakta träffar, ingen godkänd automatiskt. Stavningsundantag är dokumenterade.
+- **Batch 9:** 75 nya IPv4- och IPv6-strängar; 5 417 → 5 492. Källrevision 154 och saknad status verifierades för samtliga före uppladdning. Alla 75 Crowdin-återläsningar matchade exakt. `msgfmt` passerade, l10n-lint hade 0 fel och en dokumenterad falsk varning för indatasyntaxen `192.168.1-3.*`, strukturkontroll 75/75, TBX 22 termer/0 missar, svlang 75/75 minst 8,6/10. Crowdin-QA efter uppladdning gav 24 stavningsflaggor och inga andra flaggor. TM granskade en exakt träff; ingen accepterades automatiskt. Stavnings- och lintundantag är dokumenterade.
+- **Batch 10:** 75 nya IPv6- och JSON-verktygssträngar; 5 492 → 5 567. Källrevision 154 och saknad status verifierades för samtliga före uppladdning. Alla 75 Crowdin-återläsningar matchade exakt. `msgfmt` passerade, l10n-lint hade 0 fel/0 varningar, strukturkontroll 75/75, TBX 23 termer/0 missar, svlang 75/75 minst 8,8/10. Crowdin-QA efter uppladdning gav 17 stavningsflaggor och inga andra flaggor. TM-kandidater granskades manuellt; 9 exakta matchningar var endast kandidater, inga accepterades automatiskt. Stavningsundantag är dokumenterade.
+- **Batch 11:** 75 nya JWT-/nyckelhärledningssträngar; 5 567 → 5 642 av 6 395 (87 % → 88 %), 753 kvar, 0 godkända. Källrevision 154 och saknad svensk översättning verifierades före varje uppladdning. Alla 75 API-svar lästes direkt tillbaka och matchade granskad text. `msgfmt` passerade, l10n-lint 0 fel/0 varningar, strukturkontroll 75/75 (platshållare, markup, tekniska värden, radbrytningar och pluralavskiljare), TBX 44 termer/93 tillämpningar/0 missar, svlang 75/75 minst 8,0/10. Crowdin-QA efter uppladdning: 30 stavningsflaggor för granskade facktermer/tekniska värden, inga andra kategorier. Hunspellundantag och TM-kandidater granskade manuellt; 9 exakta TM-träffar, 0 automatiskt godtagna.
+- **Batch 12:** 75 nya KDF-/nyckelverktygssträngar; 5 642 → 5 717 av 6 395 (88 % → 90 %), 678 kvar, 0 godkända. Källrevision 154 och saknad svensk översättning verifierades för samtliga före uppladdning. Alla 75 Crowdin-API-återläsningar matchade exakt. `msgfmt` passerade, l10n-lint 0 fel/0 varningar (1 informativ notis för oförändrat formatnamn `PKCS #8 PEM`), strukturkontroll 75/75 inklusive kommandon, TBX 65 termer/148 tillämpningar/0 missar, svlang 75/75 minst 9,0/10. Crowdin-QA efter uppladdning gav 30 stavningsflaggor och inga flaggor i andra kategorier; undantag är dokumenterade. Hunspellundantag och fyra exakta TM-träffar granskades manuellt; ingen TM-sträng godtogs automatiskt.
+- **TM:** varje kandidat granskades manuellt. Batch 5 hade 11 exakta träffar och batch 6 hade 2; ingen TM-sträng accepterades automatiskt.
+- **Fullständig fil:** Crowdin nekade den direkta källfilsnedladdningen och språkbygget med HTTP 403. Fullständiga paginerade sträng- och översättningskataloger hämtades via API en gång i dag. En lokal komplett granskningskatalog på 6 395 poster sammanställdes av källsnapshoten, svenska originalet med 5 042 poster och exakta API-kvitton. Den märks uttryckligen som en API-sammanställning, inte som en nedladdad PO/JSON-export.
+- **Arkiv:** `github/yeager/translations/Crowdin/Wiki.js/2026-12-17/` innehåller batch 4–12, käll- och översättningssnapshot, fullständig granskningskatalog, förkontroller, validering, QA, kvitton och release-/nedladdningsmanifest.
+- **Kvar:** komponenten är inte färdig; 678 strängar saknas. Ingen blockerare hindrar fortsatt arbete via sträng-API:t.
 
-### OpenProject `/dev/en.yml`, batch 2 (2026-12-17)
+## OpenProject – `/dev/en.yml`
 
-- 100 strängar / 102 pluralformulär översatta. Före/efter: 999 → 899 saknade fraser; filen 5 039 → 5 139 av 6 038 översatta. Alla 102 mål verifierades exakt via Crowdin API.
-- `msgfmt --check --check-format` passerade. l10n-lint utan `--gtk`: 0 fel, 1 dokumenterad `same-plurals`-varning eftersom svenska `formulär` har identisk singular- och pluralform. TBX/XML giltig; terminologikontroll körd. Pluraler, platshållare, markup, URL:er, acceleratorer och formatvärden jämfördes. Hunspell flaggade endast produktnamnet OpenProject. svlang per sträng: min 6,5/10 (en korrekt, kort passiv rubrik: `%{work_packages} har skapats`), medel 9,96/10; verktygets varning om `identifiera` dokumenterad som korrekt svensk stavning. TM-granskning skannade 572 filer / 1 500 205 enheter; kandidater granskades men inget accepterades automatiskt.
-- Underlag: `openproject-dev-batch002-reviewed.{json,po}`, `.diff`, fullständiga API-kvitton, preflight, TM-, linter-, TBX-, svlang- och stavningsrapporter.
+### OpenProject – `/dev/budgets/config/locales/en.yml` (2026-12-17)
 
-### OpenProject `/dev/en.yml`, batch 3 (2026-12-17)
+- Filen var aktiv utan arbetsflöde (`workflowId: null`). Före: 61/62 fraser, 180/199 ord (90 %), 26 QA-fel och 9 godkända fraser. Efter: 62/62 fraser och 199/199 ord (100 %), QA 38 godkända/25 fel, 9 godkända fraser. En ny sträng och en befintlig rättning lades till; båda aktiva måltexterna lästes tillbaka exakt.
+- Rättningen `Budgettotaler` → `Budgetens totalsummor` ligger som aktuell aktiv svensk text och har QA-status godkänd. Den tidigare posten finns kvar i historiken; borttagning nekades eftersom posten tillhör en annan användare. Inga godkännanden fanns på den gamla posten.
+- Validering av komplett lokal YAML och ändringsmängd: YAML-struktur korrekt; l10n-lint 0 fel/0 varningar; Hunspell sv_SE 0 okända ord; svlang 79/79 strängar kontrollerade, medel 10/10 och 0 flaggor; skrivregler 0 fel; TBX 5 termer/0 missar; Crowdin QA 0 fel för de två ändrade formerna; platshållare `%n`, `%u`, pluraler, markup och radbrytningar bevarade. TM-kandidater granskade, inga automatiskt godtagna.
+- Crowdin nekade native filhämtning och språkbygge med HTTP 403. Komplett engelsk originalfil hämtades en gång från officiella OpenProject GitHub `dev`-branch, och komplett svensk granskningskatalog återskapades från samtliga paginerade Crowdin-API-poster; ingen rekonstruerad fil märks som native export.
+- Arkiv: `Crowdin/OpenProject/2026-12-17/Budgets/` i `github/yeager/translations`. Nästa färska projektstatus efter uppdateringen: 1 172 saknade fraser i 43 ofärdiga filer (av 144).
 
-- 100 strängar / 104 pluralformulär översatta. Före/efter: 899 → 799 saknade; filen 5 139 → 5 239 av 6 038 översatta. Alla 104 former verifierade exakt via Crowdin API.
-- `msgfmt --check --check-format` passerade. l10n-lint utan `--gtk`: 0 fel, 1 dokumenterad `same-plurals`-varning för korrekt svensk identisk plural `jobb`. Pluraler, platshållare, markup, URL:er, acceleratorer, formatvärden och radbrytningar kontrollerade. TBX-termkontroll passerade. Hunspellundantag och svlangresultat dokumenterade. TM-granskning skannade 572 filer / 1 500 205 enheter; kandidater granskade, inget godtaget automatiskt.
-- Underlag arkiverat i `Crowdin/OpenProject/2026-12-17/dev-batch003`.
+- **Senaste release:** 18.0.2 (2026-12-09). Komponentens svenska strängar kompletterades till 6 038/6 038 (100 %); en fullständig granskning och 55 rättade/nya former är dokumenterade separat.
+- **Arkiv:** `Crowdin/OpenProject/2026-12-17/` i samma GitHub-repo.
+- **Batch 13:** 75 nya nyckelfingeravtrycks-, mötesplanerar-, OTP- och pakethuvudssträngar; 5 717 → 5 792 av 6 395 (90 % → 91 %), 678 → 603 saknade, 0 godkända. Senaste release verifierades igen: Wiki.js 3.10.1 (2026-12-16), taggcommit `9418902116980d4ec2441252327c965c2be11f4c`. Källrevision 154, aktiv fil och avsaknad av workflow kontrollerades. Alla 75 målkällor var oöversatta före uppladdning. Alla 75 API-återläsningar matchade exakt. `msgfmt` passerade, l10n-lint 0 fel/0 varningar (1 info-notis), strukturkontroll 75/75, TBX 49 termer/109 tillämpningar/0 missar, svlang 75/75 minst 10/10. Hunspell och Crowdins efterkontroll gav endast dokumenterade protokollnamn och korrekta sammansättningar; 16 stavningsflaggor, inga andra QA-kategorier. TM granskade 85 399 enheter och 13 exakta kandidater; ingen accepterades automatiskt. 603 strängar återstår; inga blockerare.
+- **Batch 14:** 75 nya paketdiagram-, sidgraf- och lösenordsgeneratorsträngar; 5 792 → 5 867 av 6 395 (91 % → 92 %), 603 → 528 saknade, 0 godkända. Senaste release kontrollerades igen: Wiki.js 3.10.1 (2026-12-16), taggcommit `9418902116980d4ec2441252327c965c2be11f4c`. Källrevision 154, aktiv fil och avsaknad av workflow kontrollerades. Alla 75 målkällor var oöversatta före uppladdning. Alla 75 API-återläsningar matchade exakt. `msgfmt` passerade, l10n-lint 0 fel/0 varningar (1 info-notis), strukturkontroll 75/75, TBX 47 termer/46 tillämpningar/0 missar, svlang 75/75 minst 9/10. QA efter uppladdning gav 7 dokumenterade stavningsflaggor och inga andra kategorier. TM granskade 85 399 enheter och en exakt kandidat; ingen TM-sträng godtogs automatiskt. 528 strängar återstår; inga blockerare.
+- **Batch 15:** 75 nya Punycode-/IDNA-, QR-kods- och regexsträngar; 5 867 → 5 942 av 6 395 (92 % → 93 %), 528 → 453 saknade, 0 godkända. Senaste release verifierades igen: Wiki.js 3.10.1 (2026-12-16), taggcommit `9418902116980d4ec2441252327c965c2be11f4c`. Källrevision 154, aktiv fil och avsaknad av workflow kontrollerades. Alla 75 målkällor var oöversatta före uppladdning. Alla 75 API-återläsningar matchade exakt. `msgfmt` passerade, l10n-lint 0 fel/0 varningar (1 info-notis), strukturkontroll 75/75, TBX 51 termer/93 tillämpningar/0 missar, svlang 75/75 minst 8,5/10. QA efter uppladdning gav 21 dokumenterade stavningsflaggor och inga andra kategorier. TM granskade 85 399 enheter och två exakta kandidater; ingen TM-sträng godtogs automatiskt. 453 strängar återstår; inga blockerare.
 
-### OpenProject `/dev/en.yml`, batch 4 (2026-12-17)
+## GitLab – `/master/locale/gitlab.pot`
 
-- 100 strängar / 173 pluralformulär. En exakt `other`-form fanns redan; den lästes tillbaka och återanvändes i stället för att skickas dubbelt. Alla 173 former verifierade exakt. Efter batchen: 5 339/6 038 översatta, 699 saknade.
-- `msgfmt --check --check-format` passerade. l10n-lint utan `--gtk`: 0 fel; 16 dokumenterade `same-plurals`-varningar där svenska former är identiska. TBX-termkontroll passerade. Hunspellflaggar `arbetspaketidentifierare` och `tim` är dokumenterade. TM-granskning skannade 572 filer / 1 500 205 enheter; inga kandidater accepterades automatiskt.
-- Crowdin QA hittade först två skiljeteckenavvikelser i omfattningsbeskrivning och parenteser i reserveringsvarning. De rättades lokalt och samtliga fyra påverkade pluralformer uppdaterades via API och verifierades på nytt. Efter rättningen återstår endast tre stavningsflaggor för de dokumenterade orden.
-- Underlag arkiverat i `Crowdin/OpenProject/2026-12-17/dev-batch004`.
+- **Senaste release:** GitLab 19.6.4, publicerad 2026-12-15. GitLabs officiella versionssida listar 19.7 som kommande, inte stabil.
+- **Komponentstatus före:** projekt 288872, fil 16 `gitlab.pot`, aktiv, arbetsflöde saknas (`workflowId: null`), 37 741/37 782 översatta (99 %), 41 saknade, 428 befintliga QA-fel i hela filen.
+- **Efter:** 37 782/37 782 översatta (100 %), inga saknade. 41 nya strängar, 0 rättningar av befintlig svenska; 43 former skickades in eftersom två poster har pluralformer.
+- Alla 41 källrevisioner och saknadstatus kontrollerades omedelbart före uppladdning. Crowdin-QA före uppladdning gav 0 fel för 43 former. Alla 43 uppladdningar lästes tillbaka från servern och matchade granskad text exakt. `msgfmt --check --check-format` passerade för delta och källreferens; l10n-lint hade 0 fel och 1 dokumenterad varning för GitLabs `!%{iid}`-ID-syntax; Hunspell svenska gav inga okända ord efter borttagning av maskinplatshållare; svlang gav 10/10 i naturlighet och 0 skrivregelfel; TBX 12 termer, 0 missar. Pluraler, platshållare, tekniska värden, markup, radbrytningar och ampersander jämfördes.
+- TM granskade `sv-crowdin.tmx` (1 918 enheter). Två exakta kandidater fanns för singularformen av offentlig nyckel; pluralöversättningarna granskades separat och godkändes inte automatiskt.
+- **Begränsning:** API-anrop för fullständig källfil och språkbygge gav HTTP 403. Webbredigeraren startade en fullständig export, men den gick inte att hitta i Hämtningar och browserpolicyn blockerade nedladdningssidan. Därför arkiveras den kompletta 41-raderskällsnapshoten och samtliga kvitton, men ingen fullständig käll-/målkatalog.
+- **Arkiv:** `github/yeager/translations/Crowdin/GitLab/2026-12-17/gitlab.pot/` innehåller releasekontroll, komponentstatus, de saknade källraderna, granskad delta-PO, payload, TBX, validering, stavningsundantag, serverkvitton och rapport.
 
-### OpenProject `/dev/en.yml`, batch 5 (2026-12-17)
+## Vikunja – `/en.json`
 
-- 100 strängar / 108 pluralformulär översatta. Före/efter: 699 → 599 saknade; filen 5 339 → 5 439 av 6 038 översatta (90 %). Samtliga former verifierades exakt via Crowdin API.
-- `msgfmt --check --check-format` passerade. l10n-lint utan `--gtk`: 0 fel/0 varningar. TBX-termkontroll passerade; strukturkontroll för platshållare, markup, länkmål, URL:er, acceleratorer, formatvärden och radbrytningar passerade. Hunspellundantag för produkt-/protokollnamn dokumenterade; svlang-poäng 8,0/10 med en falsk långmeningsflagga då UI-poster sammanfogades. TM-granskning skannade 572 filer / 1 500 205 enheter; inget godtaget automatiskt.
-- Underlag arkiverat i `Crowdin/OpenProject/2026-12-17/dev-batch005`.
+- **Senaste release:** Vikunja 2.8.0, publicerad 2026-11-05 ([release](https://github.com/go-vikunja/vikunja/releases/tag/v2.8.0), [changelog](https://vikunja.io/changelog/vikunja-2.8.0-was-released/)). Källa/UI-kontext granskad från `main` commit `2a7aaef8ae9b3379c3a4be3e720f8ab5733f268a`.
+- **Filer:** `en.json` (ID 4) aktiv, 1 641/1 669 före; `en-api.json` (ID 16) 113/113; `app_en.arb` (ID 29) 2 541/2 541. `workflowId: null`.
+- **Efter:** `en.json` 1 669/1 669 fraser (100 %) och 9 175/9 175 ord (100 %), inga saknade. 28 nya strängar, 0 rättningar av befintlig svenska. Alla 28 API-uppladdningar lästes tillbaka och matchade exakt. Översättningsgodkännande är fortsatt 996/1 669 (55 %). Före var ordstatistiken 8 945/9 175.
+- **Validering:** JSON och formatjämförelser godkända; l10n-lint på ändringsmängd 0 fel/0 varningar (1 informativ notis för grammatisk skillnad i singularformen); Hunspell `sv_SE` 0 okända ord med ett dokumenterat undantag `webhookar`; svlang 8,1/10 med samma frekvensflagga; skrivregler 0 fel; TBX 7 termer/0 missar; TM 1 918 enheter, 0 exakta kandidater godtagna. Crowdin förhands-QA gav 6 stavningsflaggor enbart för etablerade former `webhooks`, `webhookar`, `webhooken`, dokumenterade i rapporten.
+- **Begränsning:** Crowdin nekade filhämtning och översättningsbygge med HTTP 403. Fullständiga upstream `en.json` och `sv-SE.json` hämtades en gång från GitHub. Svenskfilen där innehåller 996 strängar, mot 1 641 översatta fraser live i Crowdin. Endast 28 verifierade ändringar skickades in. Fullfils-lint på GitHub-snapshoten rapporterar 645 saknade katalogposter på grund av skillnaden; delta-lint är ren.
+- **Arkiv:** `Crowdin/Vikunja/2026-12-17/` i `github/yeager/translations`, efter gitleaks-kontroll och push.
 
-### OpenProject `/dev/en.yml`, batch 6 (2026-12-17)
+## Ny statuskontroll av projekten från skärmbilderna – 2026-12-17
 
-- 100 strängar / 100 former översatta. Före/efter: 599 → 499 saknade; filen 5 439 → 5 539 av 6 038. Alla 100 former lästes tillbaka exakt.
-- `msgfmt --check --check-format` passerade. l10n-lint utan `--gtk`: 0 fel/varningar. TBX och egna kontroller av platshållare, markup, URL:er, acceleratorer, formatvärden och radbrytningar passerade. Hunspellundantag för Jira, PAT, produktnamn och tekniska värden dokumenterade. Crowdin QA flaggade endast dessa stavningsundantag.
-
-### OpenProject `/dev/en.yml`, batch 7 (2026-12-17)
-
-- 100 strängar / 101 former översatta. Före/efter: 499 → 399 saknade; filen 5 539 → 5 639 av 6 038. Alla former verifierade exakt.
-- `msgfmt` passerade; l10n-lint 0 fel/varningar; TBX och format-/platshållarkontroller passerade. Crowdin QA:s skiljeteckensflaggor för `URL:er`/`PWA:n` ledde till omformulering. En VAPID-beskrivning kompletterades med första meningen som saknades; parentesen återställdes. Fem uppdaterade strängar verifierades via API. Kvarvarande stavnings-/förkortningsflaggor dokumenterade.
-
-### OpenProject `/dev/en.yml`, batch 8 (2026-12-17)
-
-- 100 strängar / 102 former översatta. Före/efter: 399 → 299 saknade; filen 5 639 → 5 739 av 6 038. Alla former verifierade exakt.
-- `msgfmt` passerade; l10n-lint 0 fel och en dokumenterad `same-plurals`-varning för korrekt identiska svenska former av `formulär`. TBX passerade. Crowdin QA flaggade endast två dokumenterade stavningsformer (`Ursprungsvärd`, `sprinttilldelningar`). TM-förslag granskades utan automatisk acceptans.
-
-### OpenProject `/dev/en.yml`, batch 9 (2026-12-17)
-
-- 100 strängar / 102 former översatta. Före/efter: 299 → 199 saknade; filen 5 739 → 5 839 av 6 038. Alla former verifierade exakt.
-- `msgfmt` passerade. l10n-lint: 0 fel och en dokumenterad identisk pluralform för `arbetspaket`. TBX och format-/platshållarkontroller passerade. QA:s 15 stavningsflaggor gäller dokumenterade produktnamn, API-värden och facktermer. TM-förslag granskades utan automatisk acceptans.
-
-### OpenProject `/dev/en.yml`, batch 10 (2026-12-17)
-
-- 100 strängar / 111 former översatta. Före/efter: 199 → 99 saknade; filen 5 839 → 5 939 av 6 038. Alla former verifierades exakt.
-- `msgfmt` passerade; l10n-lint 0 fel och en giltig `same-plurals`-varning för identiska svenska pluraler. TBX och format-/platshållarkontroller passerade. Crowdin QA:s enda icke-stavningsfynd var överflödiga parenteser runt ”valfritt”; texten skrevs om, publicerades på nytt och verifierades. Kvarvarande flaggor är dokumenterade stavningsundantag.
-
-### OpenProject `/dev/en.yml`, batch 11 (2026-12-17)
-
-- 99 strängar / 99 former granskades och skickades in. Alla 99 lästes tillbaka exakt via Crowdin API. Före batchen saknades 99 strängar; efter batchen 0 av 6 038.
-- `msgfmt` passerade, l10n-lint utan `--gtk` passerade utan fel, TBX-termer och strukturkontroller passerade. Crowdin QA-resultat och rimliga stavningsundantag finns i batchunderlaget.
-
-
-### OpenProject `/dev/en.yml`, helfilsgranskning (2026-12-17)
-
-- Förnyad releasekontroll: OpenProject 18.0.2, publicerad 2026-12-09 ([officiella versionsanteckningar](https://www.openproject.org/docs/release-notes/18-0-2/)).
-- API-status efter uppladdning: aktiv `/dev/en.yml`, 6 038/6 038 översatta (100 %), 1 412/6 038 godkända (18 %). QA-status: 5 095 godkända kontroller och 960 misslyckade kontroller; QA-resultaten innehåller bland annat stavningsflaggor och dubblettkontroller. Detta är inte samma sak som antal översatta strängar.
-- Helsvenskan har gåtts igenom där tydliga kvalitetsfel hittades. Samtliga 6 038 synliga poster mappades i den lokala exportkontrollen, inklusive 13 nollformer och 2 numeriska inställningsvärden. 185 korrigeringssträngar med 197 former finns i underlaget. 142 former matchade en redan befintlig exakt Crowdin-översättning; 55 former skickades som nya bidrag. Alla 197 former verifierades genom direkt API-återläsning.
-- Full granskning: `msgfmt --check --check-format` passerade utan varningar. l10n-lint utan `--gtk`: 0 fel, 58 varningar (49 är giltiga identiska svenska pluralformer). TBX: 15 termer, 0 missar. Egen kontroll av samtliga 6 038 synliga strängar: platshållare, markup, länkmål, URL:er, acceleratorer, formatvärden och radbrytningar passerade. `hunspell-sv` flaggade 894 ordträffar / 485 unika; produktnamn, API-värden och korrekta sammansättningar dokumenterades. Ett verkligt språkfel i CSV-hjälpen rättades.
-- Blockerare: Crowdin API avvisar en föreslagen ändring av `time.formats.default` med en platshållarkonflikt. Strängen lämnades orörd.
-- Bloggutkast: `OpenProject-bloggpost-sv.md`. Fullständiga rapporter, API-kvitton, PO/YAML och diff arkiveras i `Crowdin/OpenProject/2026-12-17/full-file-review`.
-
-### OpenProject `/dev/budgets/config/locales/en.yml` (2026-12-17)
-
-- OpenProject 18.0.2 (2026-12-09) remains latest stable; file 7641 was active, with no workflow. Before: 61/62 phrases, 180/199 words, 90% translated, 26 failed QA checks, 9/62 approvals. After: 62/62 phrases and 199/199 words (100%), 25 failed QA checks, 38 passed, 9/62 approvals.
-- Added one new string and one corrected active translation. Both direct reads and the current Swedish language listing match exactly. `Budgettotaler` is now active as `Budgetens totalsummor`, with zero Crowdin QA issues; the former record remains as an alternate because Crowdin denied deletion of another user’s contribution (`permissionDenied`). No approvals were present on that record.
-- Local complete YAML parses and preserves the source key structure. l10n-lint (no `--gtk`): 0 errors/0 warnings; Hunspell `sv_SE`: 0 unknown words; svlang: 79/79 strings, average 10.0/10, 0 flags; writing rules: 0 errors; TBX: 5 terms, 0 misses; Crowdin preflight QA: 0 issues on changed forms. Placeholder, plural, markup, and newline comparisons passed; no TM candidates were accepted automatically.
-- Crowdin native source download and language build returned HTTP 403. Full English source was fetched once from the official OpenProject `dev` branch; the full Swedish review catalog was reconstructed from all paginated Crowdin API records and is labeled accordingly. It is not a native target export.
-- Current project inventory after this component: 1,172 missing phrases across 43 incomplete files (144 total), no workflow. Exact archived pre/post state, full files, QA results, receipts, and the denied deletion response are under `Budgets/dev-2026-12-17/`.
+- Crowdin, Firefly III, JabRef, Mastodon, ARASAAC admin, Wiki.js, Paperless-ngx och RetroArch rapporterade inga ofärdiga svenska filer.
+- GitLab `gitlab.pot` är nu 100 %.
+- Vikunja `en.json` är nu 100 % översatt; inga svenska strängar återstår i de tre aktiva filerna.
+- OpenProject hade 1 173 saknade strängar över 44 ofärdiga filer före budgetfilen; efter dev-filen Documents återstår 1 163 fraser i 41 ofärdiga filer.
 
 
 ### OpenProject `/release/documents/config/locales/en.yml` (2026-12-17)
@@ -101,3 +79,12 @@
 - Post-upload QA: 70 passed/18 failed; remaining failures consist of duplicate suggestions for correct reused labels, documented spelling exceptions, and one temporary spellcheck service error.
 - Native Crowdin file download returned HTTP 403. The official complete English `dev` file is preserved. The Swedish original raw download was overwritten during assembly; the locally reconstructed baseline restores values from saved API/catalog records but is not byte-identical. This limitation and hashes are documented in the component archive.
 - Project status after this file: 11,098/12,261 translated; 1,163 phrases missing in 41 incomplete files (144 file records).
+
+### OpenProject – `/dev/op-blocknote-hocuspocus/lib/locales/en.ts` (2026-12-17)
+
+- OpenProject 18.0.2 (2026-12-09) är senaste stabila release; `dev`-källan kontrollerades vid commit `32a02a5965f71f08641c94e085887c1a0fdf9e61`. Crowdin-fil 21515 var aktiv utan arbetsflöde. Före: 0/1 fraser och ord. Efter: 1/1 och 1/1 (100 %), QA 1 godkänd/0 fel.
+- 1 ny sträng: `Placeholder` → `Platshållare`. Serverns direkta API-post och aktuella svenska lista matchar granskad text exakt.
+- Validering: `tsc --noEmit`, l10n-lint på PO-valideringsprojektion (0 fel/varningar), Hunspell (0 okända ord), svlang (10/10), skrivregler, TBX (1 term/0 missar), Crowdin QA (0 förhandsflaggor) och jämförelser av TypeScript-struktur, platshållare, markup och radbrytningar passerade. l10n-lint kan inte läsa vanlig TypeScript-modul direkt.
+- Projektstatus: 11 098/12 261 → 11 099/12 261 översatta; 1 163 → 1 162 saknade; 41 → 40 ofärdiga filer (144 filposter). Inga blockerare för API-uppladdningen.
+- Crowdin nekade den inbyggda källhämtningen med HTTP 403. Engelska källan och befintlig engelskspråkig svenska referens hämtades från officiell `dev`-commit; detta anges i arkivet.
+- Arkiv: `Crowdin/OpenProject/2026-12-17/OneString-BlockNote-Hocuspocus/` i `github/yeager/translations`.
