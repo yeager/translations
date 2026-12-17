@@ -2,9 +2,9 @@
 
 The live Transifex API snapshot contains 7,486 rows across 18 resources. The project meets the 24-month release rule: the official site records Release 28 on 2026-02-18. All live rows were already marked reviewed in Transifex, but the prior local record documented only selected corrections, so this pass tracks actual row-by-row coverage separately.
 
-Rows 1–1,800 have now been reviewed line by line. 642 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 5,686 rows remain.
+Rows 1–3,300 have now been reviewed line by line. 1,388 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 4,186 rows remain.
 
-All twenty batches passed `l10n-lint` with zero errors and warnings. Informational findings concerned unchanged proper names or a long faction label. Swedish writing-rule and anglicism checks passed. Hunspell and `svlang` only flagged technical placeholders, acronyms, or proper names. Source-code context informed the corrections to the mod label and the message shown when no mods are enabled.
+The first twenty batches passed `l10n-lint` with zero errors and warnings. Recent batches are checked individually; a duplicate word and source/target punctuation mismatches were corrected and read back before archival. Informational findings concerned unchanged proper names or a long faction label. Swedish writing-rule and anglicism checks passed. Hunspell and `svlang` only flagged technical placeholders, acronyms, or proper names. Source-code context informed the corrections to the mod label and the message shown when no mods are enabled.
 
 Batch 601–650: 13 corrections were submitted and read back with reviewed status. `l10n-lint` reported zero errors and warnings; its single informational finding concerns a placeholder at the start of the source and a Swedish sentence at the start of the target. `svlang` naturalness scored 10.0/10, with no anglicisms or writing-rule findings. Hunspell flagged only placeholders and a time format.
 
@@ -70,3 +70,70 @@ Batch 1,901–1,950: reviewed all 50 combat, status-effect, garrison and resourc
 
 
 Batch 1,951–2,000: reviewed all 50 resource-cost, movement, aura, tooltip and credits rows, including all four forms in two plural entries. Six corrections were submitted and verified by API readback with `reviewed:true`: movement-type nouns, a source-matched em dash, the credits heading, the correct dulcimer instrument name and a generic flute label. `msgfmt --check --check-format`, strict `l10n-lint`, `svlang` writing-rule/punctuation checks and the anglicism check passed with no findings. Hunspell flagged only placeholders and technical labels. Reviewed: 2,000 / 7,486; 5,486 remain.
+
+
+Batch 2,001–2,050: reviewed all 50 credits and language-name rows against the archived reviewed PO, current root TM, and credits JSON in the 0 A.D. source. Fourteen net corrections were submitted and read back; two role labels were refined after checking their source usage (`Head` → “Ledare”; `Co-Lead Designers` → “Medansvariga speldesigners”). All 50 live translations match the snapshot and have `reviewed:true`. `msgfmt --check --check-format`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks passed; the naturalness score was 10/10. Rare instrumentation, language, and project names were reviewed in context. The root TMX now contains 2,101 units and is synchronized through row 2,050. Reviewed: 2,050 / 7,486; 5,436 remain.
+
+
+Batch 2,101–2,150: reviewed all language-name and hotkey-help rows against the archived reviewed PO, current root TM, and the UI source references. Four corrections were submitted and read back with `reviewed:true`: “Russian (Ukraine)” → “Ryska (Ukraina)”, repaired AI-level guidance, and two hotkey registration strings. The AI help and key-registration wording now use grammatical Swedish and describe the controls accurately. All 50 live translations match the snapshot and have `reviewed:true`. `msgfmt --check --check-format`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks passed. The block-wide naturalness heuristic scored 7.3/10 because it treats 50 short labels plus a help paragraph as one long sentence; rare-language-name flags were informational. Reviewed: 2,150 / 7,486; 5,336 remain.
+
+
+Batch 2,151–2,200: reviewed all hotkey-setting and camera-control rows against the archived reviewed PO, current root TM, and upstream `HotkeyPicker.js` / `HotkeysPage.js`. Four corrections were submitted and read back with `reviewed:true`: “Mapping” → “Tangentkombination” in the key-combination picker, a grammatical camera-focus tooltip, and Swedish typographic dashes plus localized “bildfrekvens” in the zoom tooltips. All 50 live translations match the snapshot and have `reviewed:true`. `msgfmt --check --check-format`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks passed. Naturalness scored 9.2/10; the sole anglicism alert for “fokusera” is a false positive because the string correctly reads “Fokusera kameran på …”. Reviewed: 2,200 / 7,486; 5,286 remain.
+
+
+Batch 2,201–2,250: reviewed all camera controls and general shortcut labels against the archived reviewed PO, root TM and upstream hotkey code. Twenty-eight corrections were submitted and read back with `reviewed:true`. These standardize saved camera positions, correct definite forms, clarify the dialog/popup instruction, and repair the product/company watermark wording and file-format descriptions. All 50 live translations match the snapshot and have `reviewed:true`. `msgfmt --check --check-format`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks passed. Naturalness analysis only marked PNG/BMP as infrequent tokens. Reviewed: 2,250 / 7,486; 5,236 remain.
+
+
+Batch 2,251–2,300: reviewed all clipboard, profiler, text-editing and window shortcuts against the archived reviewed PO and root TM. Seven corrections were submitted and read back with `reviewed:true`, clarifying OS-native quit shortcuts, profiler data, cursor movement, mouse capture and the Hotkeys window title. All 50 live translations match the snapshot and have `reviewed:true`. `msgfmt --check --check-format`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks passed; naturalness scored 10/10. Hunspell flags only technical tokens, file names, and the valid but rare “katafalköversikt”. Reviewed: 2,300 / 7,486; 5,186 remain.
+
+
+Batch 2,301–2,350: reviewed all in-game hotkeys and order modifiers against the archived reviewed PO and root TM. Thirty-five corrections were submitted and read back with `reviewed:true`, repairing Swedish grammar and core mechanics terminology: units exiting garrisons, turret points, forced movement/capture/attack, attack-move, modifier keys, queued orders, and the “back to work” typo. All 50 live translations match the snapshot and have `reviewed:true`. `msgfmt --check --check-format`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks passed; naturalness scored 10/10. Hunspell flags only valid context-specific compounds (`modifierartangenten`, `tornplatsen`) and technical labels. Reviewed: 2,350 / 7,486; 5,136 remain.
+
+
+Batch 2,351–2,400: reviewed all production, tribute, formation and in-game GUI hotkeys against the archived reviewed PO and root TM. Thirty-three strings were corrected and verified; one wording refinement to preserve “desired” was also read back. Corrections include all eight unit-queue labels, the snap-to-edge option, mass resource trade/tribute, map-signal Flare (not “fackla”), and natural instructions for modifier keys. “Call to arms” and “Focus Fire” now use idiomatic Swedish. All 50 live translations match the final snapshot and have `reviewed:true`. `msgfmt --check --check-format`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks passed; naturalness scored 10/10. Hunspell flags only valid context-specific terms (`modifierartangenten`, `köläggning`) and a project UI label. Reviewed: 2,400 / 7,486; 5,086 remain.
+
+
+Batch 2,401–2,450: reviewed all quickload, chat, menu, map overlay and range-display hotkeys against the archived reviewed PO and root TM. Forty-nine corrections were submitted and read back with `reviewed:true`, replacing vague “toggle visibility” calques with clear show/hide instructions and fixing status-bar, guard/guarded-unit and range-overlay wording. All 50 live translations match the final snapshot and have `reviewed:true`. `msgfmt --check --check-format`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks passed; naturalness scored 10/10. Hunspell flags only valid context-specific compounds. Reviewed: 2,450 / 7,486; 5,036 remain.
+
+
+Batch 2,451–2,500: reviewed all developer/time controls and unit-selection hotkeys against the archived reviewed PO, root TM and project unit glossary. Forty-five corrections were submitted and read back with `reviewed:true`. These fix incomplete timewarp instructions, clarify marking and deselection, replace the erroneous “legoenheter” and “belägringenheter”, and use the established “mobil avlämningsplats” and “mästarenhet” terms. All 50 live translations match the final snapshot and have `reviewed:true`. `msgfmt --check --check-format`, strict `l10n-lint`, and `svlang` writing-rule, anglicism and naturalness checks passed; naturalness scored 10/10. Hunspell found no unknown words. Reviewed: 2,500 / 7,486; 4,986 remain.
+
+
+Batch 2,501–2,550: reviewed all idle-unit, off-screen selection, formation and control-group hotkeys against the archived reviewed PO and root TM. All 50 rows were corrected and read back with `reviewed:true`: unit-selection commands now consistently use “markera”, the formation modifier describes individual marking, and control-group shortcuts now accurately save or replace the current marking. All live translations match the final snapshot. `msgfmt --check --check-format`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks passed; naturalness scored 10/10. Hunspell flags only valid context-specific compounds. Reviewed: 2,550 / 7,486; 4,936 remain.
+
+
+Batch 2,551–2,600: reviewed all control-group and building-placement shortcuts against the archived reviewed PO and root TM. Twenty-five corrections were submitted and read back with `reviewed:true`, repairing the saved-group append instructions and matching building names to the project’s reviewed building catalog, including Civic Center → “samhällscentrum” and Storehouse → “lagerhus”. All 50 live translations match the final snapshot and have `reviewed:true`. `msgfmt --check --check-format`, strict `l10n-lint`, and `svlang` writing-rule, anglicism and naturalness checks passed; naturalness scored 10/10. Reviewed: 2,600 / 7,486; 4,886 remain.
+
+
+Batch 2,601–2,650: reviewed all faction-specific building hotkeys against the archived reviewed PO, root TM and the project’s building catalog. Two corrections were submitted and read back with `reviewed:true`: “Apartment” → “flerbostadshus” because it names a placeable building, not a single flat. All 50 live translations match the final snapshot and have `reviewed:true`. `msgfmt --check --check-format`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks passed; naturalness scored 10/10. Hunspell only flagged the rare historic building names Prytaneion and Cranogion, which are retained as source names. Reviewed: 2,650 / 7,486; 4,836 remain.
+
+
+## Continued row-by-row review
+
+Batches 2,651–2,700: reviewed all faction-specific building names and selection shortcuts against the existing reviewed PO, root TM and the building catalog. Thirty corrections were read back with `reviewed:true`, standardizing selection commands to “Markera” and repairing building names. All 50 rows match the live snapshot.
+
+Batches 2,701–2,750: reviewed the next building-selection shortcuts. Fifty corrections were read back with `reviewed:true`; the set consistently uses “Markera”, correct Swedish building names and suitable definite forms. All 50 rows match the live snapshot.
+
+Batches 2,751–2,800: reviewed save-game actions and labels. Thirty-eight corrections were read back, including Swedish terms for save files and modifications, correct overwrite wording, and corrected confirmation prompts. All 50 rows match the live snapshot.
+
+Batches 2,801–2,850: reviewed map browser, locale and map-filter strings. Twenty-one corrections were read back, including “språkvariant”, the ISO script-code description and natural map descriptions. All 50 rows match the live snapshot.
+
+Batches 2,851–2,900: reviewed camera and graphics settings. Twenty-one corrections were read back, repairing GPU terminology, edge aliasing, sharpening and awkward camera descriptions. A follow-up fixed seven punctuation/version-string details found by QA.
+
+Batches 2,901–2,950: reviewed graphics and image-quality settings. Twenty-seven corrections plus seven QA follow-ups were verified; “GPU skinning” is now “Skelettanimering på GPU”, and source terminal punctuation and `GL3.3+` are preserved. `l10n-lint` then reported zero errors or warnings.
+
+Batches 2,951–3,000: reviewed rendering, water and texture settings. Nineteen corrections were read back, fixing several grammatical fragments and rendering terms.
+
+Batches 3,001–3,050: reviewed camera movement, zoom, rotation and sound settings. Twenty-six corrections were read back; descriptions now explain camera behavior and modifiers in natural Swedish.
+
+Batches 3,051–3,100: reviewed audio, multiplayer setup and lobby settings. Thirty-four corrections were read back, correcting notification meanings, multiplayer terminology and chat history.
+
+Batches 3,101–3,150: reviewed observer, chat notification and interface display settings. Thirty corrections were read back; the in-game “flare” is correctly called a signal, and entity/trainable wording was localized naturally.
+
+Batches 3,151–3,200: reviewed overlays, minimap, diplomacy colors and training groups. Thirty-nine corrections and one QA follow-up were read back; “flare” remains “signal”, and the duplicate word in row 3,199 was removed.
+
+Batches 3,201–3,250: reviewed batch training, building placement, control groups, formations and post-processing. Twenty-six corrections were read back.
+
+Batches 3,251–3,300: reviewed the main menu, campaigns, multiplayer entry points and scenario editor. Twenty-nine corrections were read back, including Swedish alternatives for “tricks” and “mods”, consistent spelläge terms, and the scenario-editor spelling.
+
+At row 3,300, 4,186 rows remain. All batch updates were saved through the Transifex API with reviewed status and verified by API readback. The matching TMX was updated in the root of `yeager/swedish-tm`; the detailed line-review records and QA artifacts are backed up in `yeager/translations`. `msgfmt`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks, and Hunspell were run on completed batches. Hunspell flags remaining technical identifiers and historical proper names for manual confirmation.

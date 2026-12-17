@@ -1,0 +1,39 @@
+import json
+from pathlib import Path
+import polib, requests
+root=Path(__file__).parent
+rows=json.loads((root/'current-rows.json').read_text())
+fixes={
+2900:('Minska processorbelastningen genom att begränsa bildfrekvensen i menyerna. Ställ in maxvärdet för att inaktivera begränsningen.','Svensk term i stället för CPU och naturligare meningsbyggnad.'),2902:('Minska processorbelastningen genom att begränsa bildfrekvensen under spel. Ställ in maxvärdet för att inaktivera begränsningen.','Översätter “CPU workload” och gör inställningens effekt tydlig.'),2905:('Draggräns för musen','Namnet avser tröskeln för när en rörelse räknas som drag, inte all musrörelse.'),2906:('Antal bildpunkter som musen kan flyttas innan åtgärden räknas som ett drag.','Översätter “drag” konsekvent med rubriken.'),2907:('Inverterad muspanorering','Kompakt inställningsrubrik; behålls.'),2908:('Invertera panoreringsriktningen när du drar med musens mittknapp.','Tydliggör att mittenknappen hålls och att man drar.'),2909:('Musens panoreringshastighet','Rättar sammansättningen.'),2910:('Hastigheten för kartpanorering när du håller musens mittknapp nedtryckt och drar.','Rättar svensk ordföljd och uttryck.'),2912:('Begränsa muspekaren till fönstrets gränser i helskärmsläge. Det förhindrar att pekaren hamnar utanför skärmen när du använder flera skärmar.','Förtydligar “mouse” som muspekare och delar upp meningen.'),2914:('Begränsa muspekaren till fönstrets gränser i fönsterläge.','Klargör vad som begränsas.'),2916:('Minska GPU-belastningen genom att inaktivera återgivningen när spelfönstret inte är aktivt.','Översätter workload och använder begripligt UI-språk.'),2919:('Renderingssystem','Ersätter det oidiomatiska “renderingsbakände”.'),2920:('Välj renderingssystem. Vulkan rekommenderas om det stöds. Kräver omstart av spelet.','Gör texten idiomatisk och behåller den tydliga omstartsinformationen.'),2922:('Standardrenderingssystem med OpenGL och GLSL. Kräver omstart av spelet.','Naturligare teknisk svenska.'),2924:('Modernt API som kräver aktuella drivrutiner. Kräver omstart av spelet.','Svensk term för up-to-date och konsekvent meningsbyggnad.'),2925:('Skelettanimering på GPU','“Skinning” är beräkning av animerad modells geometri, inte skalning.'),2926:('Använd GPU:n för att uppdatera geometrin i animerade modeller. Det minskar processorbelastningen vid återgivning, särskilt på modern hårdvara.','Rättar GPU-skalning och översätter CPU-load med svensk term.'),2928:('Minska trappsteg på kanter.','Förklarar aliasing korrekt; den tidigare översättningen vände betydelsen.'),2931:('Snabb men enkel kantutjämning.','Tar bort felaktigt kommatecken.'),2933:('Långsam men högkvalitativ kantutjämning med två prov per bildpunkt. Stöds med GL 3.3 och senare.','Översätter samples och skriver versionskravet naturligt.'),2935:('Långsam men högkvalitativ kantutjämning med fyra prov per bildpunkt. Stöds med GL 3.3 och senare.','Översätter samples och skriver versionskravet naturligt.'),2937:('Långsam men högkvalitativ kantutjämning med åtta prov per bildpunkt. Stöds med GL 3.3 och senare.','Översätter samples och skriver versionskravet naturligt.'),2939:('Långsam men högkvalitativ kantutjämning med sexton prov per bildpunkt. Stöds med GL 3.3 och senare.','Översätter samples och skriver versionskravet naturligt.'),2940:('Skärpning','Ersätter den oidiomatiska termen “uppskärpning”.'),2941:('Minska oskärpan.','Naturligare formulering.'),2942:('Använd inte skärpning.','Följer rättad funktionsbenämning.'),2944:('Kontrastadaptiv skärpning, en snabb skärpningspassering som anpassas efter kontrasten.','Översätter den engelska förklaringen och behåller CAS-begreppet.'),2945:('Skärpningsgrad','Naturligare namn på inställningsvärdet.'),2946:('Skärpan i den valda passeringen.','Översätter “pass” i bildbehandlingskontext.')}
+old=polib.pofile('/home/yeager/.codex/worktrees/0ad-review/translations/0AD/0ad-gui-other-sv-review-pass1-20261011.po')
+review=[];changes=[];targets=[]
+for i,r in enumerate(rows[2900:2950],2901):
+ src=r['source'];before=r['target'];after=dict(before);note='Radgranskad mot källtext, tidigare svensk 0 A.D.-översättning och TM.'
+ if i in fixes: after['other'],note=fixes[i]
+ ctx=r.get('context') or '';m=[e for e in old if e.msgid==src.get('other','') and (e.msgctxt or '')==ctx]
+ if not m:m=[e for e in old if e.msgid==src.get('other','')]
+ prev={'other':m[0].msgstr} if m and m[0].msgstr else before
+ x={'row':i,'resource':r['resource'],'resource_string_id':r['resource_string_id'],'translation_id':r['translation_id'],'source_forms':src,'before_forms':before,'previous_review_forms':prev,'after_forms':after,'decision':'change' if after!=before else 'keep','rationale':note,'previous_work_check':'Compared against archived github/yeager/translations reviewed PO and current root TM.'}
+ review.append(x);targets.extend(after.values())
+ if after!=before:changes.append(x)
+(root/'line-review-2901-2950.json').write_text(json.dumps({'project':'0 A.D.','project_id':'o:wildfire-games:p:0ad','source_order':[2901,2950],'rows_reviewed':50,'previous_work_check':'Compared against archived reviewed PO and root TM.','changes_proposed':len(changes),'rows':review},ensure_ascii=False,indent=2)+'\n')
+po=polib.POFile();po.metadata={'Project-Id-Version':'0 A.D.','Language':'sv_SE','Plural-Forms':'nplurals=2; plural=(n != 1);','PO-Revision-Date':'2026-12-17 00:00+0000','Last-Translator':'Swedish review team','Language-Team':'Swedish <sv@li.org>','MIME-Version':'1.0','Content-Type':'text/plain; charset=UTF-8','Content-Transfer-Encoding':'8bit'}
+for x in review: po.append(polib.POEntry(msgctxt=x['resource_string_id'],msgid=x['source_forms'].get('other',''),msgstr=x['after_forms'].get('other','')))
+po.save(str(root/'batch-2901-2950.sv.po'));(root/'batch-2901-targets.txt').write_text('\n'.join(targets)+'\n')
+env={ln.split('=',1)[0]:ln.split('=',1)[1].strip().strip('"\'') for ln in (Path.home()/'.config/l10n/transifex.env').read_text().splitlines() if '=' in ln and not ln.startswith('#')};s=requests.Session();s.headers.update({'Authorization':'Bearer '+env['TRANSIFEX_TOKEN'],'Accept':'application/vnd.api+json','Content-Type':'application/vnd.api+json'});base='https://rest.api.transifex.com/resource_translations/'
+for x in changes:
+ g=s.get(base+x['translation_id'],timeout=60);g.raise_for_status();live=g.json()['data']['attributes'].get('strings') or {}
+ if live!=x['before_forms']: raise RuntimeError(f"Snapshot conflict row {x['row']}")
+for x in changes:
+ p=s.patch(base+x['translation_id'],json={'data':{'type':'resource_translations','id':x['translation_id'],'attributes':{'strings':x['after_forms'],'reviewed':True}}},timeout=60);p.raise_for_status()
+ g=s.get(base+x['translation_id'],timeout=60);g.raise_for_status();a=g.json()['data']['attributes']
+ if (a.get('strings') or {})!=x['after_forms'] or a.get('reviewed') is not True:raise RuntimeError(f"Readback mismatch row {x['row']}")
+ rows[x['row']-1]['target']=a.get('strings') or {};rows[x['row']-1]['reviewed_flag']=True
+(root/'current-rows.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
+read=[]
+for i,r in enumerate(rows[2900:2950],2901):
+ g=s.get(base+r['translation_id'],timeout=60);g.raise_for_status();a=g.json()['data']['attributes'];got=a.get('strings') or {}
+ if got!=r['target'] or a.get('reviewed') is not True:raise RuntimeError(f'Live verification failed row {i}')
+ read.append({'row':i,'translation_id':r['translation_id'],'live_forms':got,'target_matches_snapshot':True,'reviewed':True})
+(root/'batch-2901-2950-live-verification.json').write_text(json.dumps({'project':'0 A.D.','rows_checked':50,'live_translation_matches_snapshot':50,'reviewed_true':50,'rows':read},ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({'rows_reviewed':50,'changes':len(changes),'live_verified':len(read),'reviewed_true':len(read)},ensure_ascii=False))
