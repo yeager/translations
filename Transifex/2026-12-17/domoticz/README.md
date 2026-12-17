@@ -4,8 +4,8 @@ Domoticz 2026.4 släpptes 1 oktober 2026, inom användarens 24-månadersgräns.
 
 - Aktuell Transifex-resurs: 1 326 rader, inga tomma måltexter.
 - 27 tidigare rättade rader återanvändes efter ny API-jämförelse.
-- 838 nya rader har granskats rad för rad. Totalt 865/1 326 täcks; 461 återstår.
-- 313 unika översättningar rättades hittills; alla API-skrivningar lästes tillbaka.
+- 908 nya rader har granskats rad för rad. Totalt 935/1 326 täcks; 391 återstår.
+- 348 unika översättningar rättades hittills; alla API-skrivningar lästes tillbaka.
 - l10n-lint, svlang, Hunspell-SV, Swedish FOSS Terminology och Swedish TM används per batch.
 - Batch 3: 70 rader, 0 fel. Två skiljeteckenvarningar beror på avsiktlig svensk normalisering från `!!` till `!`; dessa undantag är dokumenterade. svlang hittade inga skrivregelfel eller anglicismer.
 - Helkatalogens l10n-lint visar 3 fel och 71 varningar; posterna fortsätter att granskas.
@@ -24,3 +24,5 @@ Domoticz 2026.4 släpptes 1 oktober 2026, inom användarens 24-månadersgräns.
 - Batch 10: 70 rader, 34 unika översättningar rättade. 0 l10n-lint-fel/varningar; svlang och msgfmt passerade. Alla 70 måltexter lästes tillbaka från Transifex-API.\n
 - Batch 11: 70 rader, 38 unika översättningar rättade. 0 l10n-lint-fel/varningar; svlang och msgfmt passerade. Alla 70 måltexter lästes tillbaka från Transifex-API.\n
 - Batch 12: 70 rader, 4 översättningar rättades. 0 l10n-lint-fel/varningar; svlang och msgfmt passerade. Alla 70 måltexter jämfördes och ändringar lästes tillbaka från Transifex-API.
+
+- Batch 13: 70 rader, 35 översättningar rättades. 0 l10n-lint-fel/varningar efter skiljeteckenskorrigering; svlang och msgfmt passerade. Alla 70 måltexter lästes tillbaka från Transifex-API.
