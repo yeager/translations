@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–1,100 in twenty-two batches. Two hundred thirty-seven unique corrections were submitted and individually read back; all 1,100 rows were live-verified. 7,223 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–1,150 in twenty-three batches. Two hundred fifty-four unique corrections were submitted and individually read back; all 1,150 rows were live-verified. 7,173 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -17,3 +17,5 @@ Batch 951–1,000: 10 unique corrections were read back, with no l10n-lint findi
 Batch 1,001–1,050: 11 corrections were read back, with zero l10n-lint errors or warnings; `msgfmt`, Swedish writing-rule and anglicism checks passed.
 
 Batch 1,051–1,100: 12 corrections were read back, with zero l10n-lint errors or warnings; `msgfmt`, Swedish writing-rule and anglicism checks passed.
+
+Batch 1,101–1,150: 17 corrections were read back, with zero l10n-lint errors, warnings or info findings; `msgfmt`, Swedish writing-rule and anglicism checks passed. Verified the PicSearch `Alt+P` shortcut against the Scribus UI source and restored the exact shortcut.
