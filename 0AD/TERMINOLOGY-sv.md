@@ -22,6 +22,14 @@ företräde framför en generell termträff.
 | biome (map setting) | biom | Naturtypen omfattar mer än växtlighet; *vegetationszon* är snävare. |
 | rated game (player-ranking context) | rankat spel | Matchen påverkar spelarens ranking/rating; undvik *värderat spel*. |
 | Victorious (player status) | vinnare | Naturlig svensk statusetikett i spelarlistan. |
+| Attack (unit-stat label) | Anfall | Svensk rubrik för enhetens attackvärden. |
+| Capture (damage type) | Erövring | Substantiv, inte imperativet *erövra*. |
+| Duration (status effect) | varaktighet | Hur länge effekten gäller; inte allmän *längd*. |
+| (stacks) (status effect) | (läggs ihop) | Beskriver att effekter ackumuleras. |
+| Heal (unit-stat label) | Läkning | Rubrik för läkningsvärde; inte verbformen *läka*. |
+| Gather Rates | Insamlingshastighet | Avser hur snabbt resurser samlas in. |
+| Number of builders | Antal byggare | Kort rubrikform. |
+| %(splashShape)s Splash | %(splashShape)s stänkskada | Skada som träffar ett område kring projektilen. |
 | Giza Plateau | Giza-platån | Historiskt geografiskt namn. |
 | Athenian | atensk | Till exempel *Atens gymnasion*. |
 | support | support | Avser hjälpkanal på webbplatsen; undvik tekniskt tvetydiga omskrivningar. |
