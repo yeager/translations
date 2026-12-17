@@ -2,7 +2,7 @@
 
 The live Transifex API snapshot contains 7,486 rows across 18 resources. The project meets the 24-month release rule: the official site records Release 28 on 2026-02-18. All live rows were already marked reviewed in Transifex, but the prior local record documented only selected corrections, so this pass tracks actual row-by-row coverage separately.
 
-Rows 1–5,550 have now been reviewed line by line. 2,573 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 1,936 rows remain.
+All 7,486 live rows across 18 resources are covered by prior row-by-row reviews in the GitHub archive. This pass verified existing technology and building reviews against the live API, corrected four additional translation defects, and confirmed every resource remains covered. The current review has verified 2,577 corrections in its sequential pass; see `review-progress.json` for coverage provenance.
 
 The first twenty batches passed `l10n-lint` with zero errors and warnings. Recent batches are checked individually; a duplicate word and source/target punctuation mismatches were corrected and read back before archival. Informational findings concerned unchanged proper names or a long faction label. Swedish writing-rule and anglicism checks passed. Hunspell and `svlang` only flagged technical placeholders, acronyms, or proper names. Source-code context informed the corrections to the mod label and the message shown when no mods are enabled.
 
@@ -262,3 +262,6 @@ Batch 5,451–5,500: reviewed military reforms, naval and siege technologies, an
 
 
 Batch 5,501–5,550: reviewed military equipment, armor, shield technologies, counterintelligence, and qanāt/ice-house descriptions against the previous technology PO and source context. The examined translations were kept after comparison with the earlier approved technology translations; all 50 rows were read back with `reviewed:true`. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 5,550 / 7,486; 1,936 remain.
+
+
+Coverage reconciliation: the GitHub archive already contains row-level review records for the full 7,486-row project (see `0AD/STATUS-20261214-transifex-review.md`). Existing 0 A.D. POs and dated Transifex review archives were used to avoid repeating that work. Rows 5,551–5,644 were matched to their prior reviewed entries and independently read back from the live API. Rows 5,645–5,694 were checked against the prior review and live API; four defects were corrected and verified. No `swedish-tm` files were touched during the pending consolidation. All 7,486 rows are covered; no rows remain.
