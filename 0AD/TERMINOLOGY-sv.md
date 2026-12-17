@@ -44,6 +44,9 @@ företräde framför en generell termträff.
 | Control Group | kontrollgrupp | Sparad grupp av markerade enheter. |
 | Civic Center | samhällscentrum | Följer byggnadskatalogens etablerade svenska term. |
 | Storehouse | lagerhus | Följer byggnadskatalogens etablerade svenska term. |
+| Apartment (placeable building) | flerbostadshus | Byggnad på kartan; skilj från en enskild lägenhet. |
+| Prytaneion | Prytaneion | Antik grekisk byggnadstyp; behåll den etablerade translittereringen. |
+| Cranogion | Cranogion | Historisk/kulturell byggnadstyp; behåll spelets namn. |
 | Champion Unit | mästarenhet | Etablerad term för enhetstypen Champion. |
 | Mobile Dropsite | mobil avlämningsplats | Mobil resursplats; inte *avlastningsplats*. |
 | screenshot (PNG/BMP) | skärmdump | Ange filformatet separat: *skärmdump i PNG-format*. |
