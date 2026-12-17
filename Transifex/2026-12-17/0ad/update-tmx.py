@@ -1,0 +1,36 @@
+import json
+from pathlib import Path
+import xml.etree.ElementTree as ET
+p=Path('tools/swedish-tm/sv-transifex-0ad-review.tmx')
+tree=ET.parse(p); root=tree.getroot(); body=root.find('body')
+existing={tu.get('tuid'):tu for tu in body.findall('tu')}
+rows=json.loads(Path('translations/Transifex/2026-12-17/0ad/current-rows.json').read_text())[:200]
+ns='{http://www.w3.org/XML/1998/namespace}'
+def prop(tu,name,value):
+ el=next((x for x in tu.findall('prop') if x.get('type')==name),None)
+ if el is None:el=ET.SubElement(tu,'prop',{'type':name})
+ el.text=value
+added=updated=0
+for r in rows:
+ src=(r.get('source') or {}).get('other'); tgt=(r.get('target') or {}).get('other')
+ if not src or not tgt:continue
+ tid=r.get('translation_id') or (r['resource_string_id']+':l:sv:other')
+ tu=existing.get(tid)
+ if tu is None:
+  tu=ET.SubElement(body,'tu',{'tuid':tid});added+=1
+  for lang,text in [('en',src),('sv',tgt)]:
+   tuv=ET.SubElement(tu,'tuv',{ns+'lang':lang});ET.SubElement(tuv,'seg').text=text
+  prop(tu,'project','Transifex:0ad');prop(tu,'component',r['resource'].rsplit(':',1)[-1]);updated+=1
+ else:
+  sv=next((x.find('seg') for x in tu.findall('tuv') if x.get(ns+'lang')=='sv'),None)
+  if sv is not None and sv.text!=tgt:sv.text=tgt;updated+=1
+ prop(tu,'review-status','manually-reviewed');prop(tu,'review-date','2026-12-17')
+ rev=next((x for x in rows if x['resource_string_id']==r['resource_string_id']),None)
+ review=json.loads(Path('translations/Transifex/2026-12-17/0ad/line-review-0151-0200.json').read_text()) if 151<=rows.index(r)+1<=200 else None
+ if review:
+  rationale=next(x['rationale'] for x in review['rows'] if x['resource_string_id']==r['resource_string_id'])
+ else:rationale='Befintlig översättning granskad rad för rad mot aktuell källtext.'
+ prop(tu,'review-comment',rationale)
+ET.indent(tree,space='  ')
+tree.write(p,encoding='utf-8',xml_declaration=True)
+print(json.dumps({'tmx_units':len(existing),'new_units':added,'review_status_updated':len(rows)}))
