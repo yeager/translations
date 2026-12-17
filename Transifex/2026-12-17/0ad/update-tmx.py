@@ -4,7 +4,7 @@ import xml.etree.ElementTree as ET
 p=Path('tools/swedish-tm/sv-transifex-0ad-review.tmx')
 tree=ET.parse(p); root=tree.getroot(); body=root.find('body')
 existing={tu.get('tuid'):tu for tu in body.findall('tu')}
-rows=json.loads(Path('translations/Transifex/2026-12-17/0ad/current-rows.json').read_text())[:450]
+rows=json.loads(Path('translations/Transifex/2026-12-17/0ad/current-rows.json').read_text())[:500]
 ns='{http://www.w3.org/XML/1998/namespace}'
 def prop(tu,name,value):
  el=next((x for x in tu.findall('prop') if x.get('type')==name),None)
@@ -33,6 +33,7 @@ for r in rows:
  elif 301<=row_num<=350: review=json.loads(Path('translations/Transifex/2026-12-17/0ad/line-review-0301-0350.json').read_text())
  elif 351<=row_num<=400: review=json.loads(Path('translations/Transifex/2026-12-17/0ad/line-review-0351-0400.json').read_text())
  elif 401<=row_num<=450: review=json.loads(Path('translations/Transifex/2026-12-17/0ad/line-review-0401-0450.json').read_text())
+ elif 451<=row_num<=500: review=json.loads(Path('translations/Transifex/2026-12-17/0ad/line-review-0451-0500.json').read_text())
  else: review=None
  if review:
   rationale=next(x['rationale'] for x in review['rows'] if x['resource_string_id']==r['resource_string_id'])
