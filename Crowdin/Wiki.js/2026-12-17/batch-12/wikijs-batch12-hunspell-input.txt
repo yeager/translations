@@ -1,0 +1,75 @@
+Från {min} till {max}.
+Härledd nyckel
+Salt
+{bytes} byte. Använd ett nytt slumpmässigt salt för varje lösenord.
+Kostnad (N)
+Parallellism (p)
+Blockstorlek (r)
+De här inställningarna kräver {mib} MiB minne. Minska N eller r för att hålla dig inom 1 GiB.
+Text
+Nyckelhärledning
+Variant
+Kontrollera
+Det här är inte en Argon2-hash i PHC-format.
+Den här hashen kräver mer minne, fler iterationer eller fler banor än verktyget tillåter.
+Lösenordet stämmer.
+Lösenordet stämmer inte.
+Kontrollera ett lösenord mot en Argon2-hash
+Konvertera en publik eller privat nyckel mellan PEM, JWK och OpenSSH, granska en publik SSH-nyckel och visa dess fingeravtryck.
+Nyckel
+PEM (SPKI, PKCS #8, krypterad PKCS #8, PKCS #1, SEC 1), ett certifikat eller en CSR, DER i Base64- eller hexadecimalform, en JWK eller en rad med en publik OpenSSH-nyckel.
+Nyckelkonverterare
+OpenSSH-kommentar
+Läggs till sist på raden med den publika OpenSSH-nyckeln, vanligtvis för att ange vem nyckeln tillhör.
+Generera ett nyckelpar av typen RSA, ECDSA, Ed25519 eller X25519 och visa nycklarna som PEM, JWK och en publik OpenSSH-nyckel med tillhörande fingeravtryck.
+Generera
+Genererar. En RSA-nyckel på 4096 bitar kan ta flera sekunder.
+Nyckelparsgenerator
+Typ av nyckel
+ECDSA {curve}
+Ed25519 (signering, rekommenderas)
+RSA på {bits} bit
+X25519 (nyckelutbyte)
+Dekryptera
+Kryptera
+Det gick inte att kryptera den privata nyckeln.
+Krypterar den privata nyckeln på samma sätt som OpenSSL gör: PBKDF2-HMAC-SHA256 med {iterations} iterationer och AES-256-CBC.
+Krypterad PKCS #8 PEM
+En X25519-nyckel kan bara användas för nyckelutbyte och inte för signering.
+Klistra in en nyckel.
+Nyckeln är krypterad med en metod som webbläsare inte kan dekryptera ({scheme}). Kryptera om den med: openssl pkcs8 -topk8 -v2 aes-256-cbc
+Nyckeln är felaktigt formaterad och kan inte läsas.
+Nyckeln anger {iterations} PBKDF2-iterationer, vilket är för många för att beräkna i en webbläsarflik.
+Det här ser ut som JSON, men är inte en JWK: en JWK är ett objekt med fältet kty.
+Den här nyckeln använder OpenSSL:s äldre PEM-kryptering, som webbläsare inte kan dekryptera. Konvertera den först med: openssl pkcs8 -topk8 -in key.pem -out key-pkcs8.pem
+Signering kräver en privat nyckel. Det här är en publik nyckel.
+OpenSSH-privatnycklar läses inte här. Konvertera först en RSA- eller ECDSA-nyckel med: ssh-keygen -p -m PKCS8 -f keyfile
+Fel lösenfras eller skadad nyckel.
+PEM-blocket med etiketten "{label}" innehåller ingen nyckeltyp som verktyget kan läsa.
+Webbläsaren kunde inte importera nyckeln. Den kan vara skadad eller använda parametrar som WebCrypto inte stöder.
+Den här privata EC-nyckeln anger inte sin kurva.
+Det här är ingen ECDSA-signatur för nyckelns kurva, varken i råformat eller DER-format.
+Det här är inte en nyckel i något av formaten som verktyget kan läsa: PEM, DER i Base64- eller hexadecimalform, JWK eller publik OpenSSH-nyckel.
+{algorithm}-nycklar stöds inte av webbläsarens WebCrypto, så verktyget kan inte använda dem.
+Fingeravtryck
+JWK-fingeravtryck (RFC 7638)
+ECDSA {curve}
+RSA på {bits} bit
+Läses i webbläsaren med WebCrypto. Inget du klistrar in skickas någonstans.
+Ingen: SSH har ingen nyckeltyp för X25519.
+Lösenfras
+Den här privata nyckeln är krypterad. Ange lösenfrasen för att läsa den.
+Privat JWK
+Privat nyckel
+Skapas och sparas i webbläsaren: den privata nyckeln skickas aldrig någonstans och försvinner när överlägget stängs, om du inte kopierar den. Den som har nyckeln kan agera i ditt namn.
+PKCS #8 PEM
+Publik JWK
+Publik nyckel
+SPKI PEM
+DER
+Krypterad PKCS #8
+Genererad
+JWK
+OpenSSH
+PEM
+SSH2 (RFC 4716)
