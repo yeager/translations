@@ -1,8 +1,8 @@
 # Audacity 4 Swedish row review
 
-Fresh Transifex API inventory for `o:audacity:p:audacity:r:audacity4` contains 4418 Swedish rows. 4072 have been reviewed and API-readback verified; 346 remain. This includes 1670 rows whose exact source and current target match the reviewed Audacity 3 PO, plus 2402 individually reviewed rows.
+Fresh Transifex API inventory for `o:audacity:p:audacity:r:audacity4` contains 4418 Swedish rows. 4122 have been reviewed and API-readback verified; 296 remain. This includes 1670 rows whose exact source and current target match the reviewed Audacity 3 PO, plus 2452 individually reviewed rows.
 
-All 0 currently empty targets have been filled and read back. Batches 001–048 are archived with source, context, previous target, reviewed target, tool outputs, and API readback. Each reviewed batch is checked with `l10n-lint` including `inconsistent-punctuation`, plus svlang and the reviewed Hunspell-SV dictionary. Batch 048 reviewed 50 rows and corrected 10 translations; all 50 were confirmed by API readback.
+All 0 currently empty targets have been filled and read back. Batches 001–049 are archived with source, context, previous target, reviewed target, tool outputs, and API readback. Each reviewed batch is checked with `l10n-lint` including `inconsistent-punctuation`, plus svlang and the reviewed Hunspell-SV dictionary. Batch 048 reviewed 50 rows and corrected 10 translations; batch 049 reviewed 50 rows and corrected 7. All 100 rows were confirmed by API readback.
 
 The terminal punctuation check compares the actual ending mark, not only whether a string has any punctuation. It allows known typographic equivalents such as `...` and `…`, matching terminal quote style, and explicitly recognized abbreviations. Findings require review; they are not blindly auto-corrected.
 
