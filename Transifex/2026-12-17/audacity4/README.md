@@ -6,4 +6,4 @@ All 0 currently empty targets have been filled and read back. Batches 001–055 
 
 The terminal punctuation check compares the actual ending mark, not only whether a string has any punctuation. It allows known typographic equivalents such as `...` and `…`, matching terminal quote style, and explicitly recognized abbreviations. Findings require review; they are not blindly auto-corrected.
 
-`reviewed-rows-all.json` and `review-progress.json` track row coverage. The Audacity Transifex TMX is kept at the root of `yeager/swedish-tm`.
+`reviewed-rows-all.json` and `review-progress.json` track row coverage. A full live API reconciliation on 2026-12-17 verified every source and target. Two targets were corrected retroactively and read back. `review-progress.json` marks all 4,418 rows complete. The Audacity Transifex TMX is kept at the root of `yeager/swedish-tm`.
