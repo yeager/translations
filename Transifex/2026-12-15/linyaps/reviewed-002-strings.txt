@@ -1,0 +1,98 @@
+Kör programmet med gdbserver
+Ange gdbserverns lyssningsadress
+Ange debuginfod-URL:er för felsökning
+Ange katalogen som gdb använder för att läsa in felsökningssymboler
+Användning: ll-cli ps [ALTERNATIV]
+Gå in i namnrymden där programmet körs
+Ange arbetskatalog
+Användning: ll-cli kill [ALTERNATIV] APP
+Ange signalen som ska skickas till programmet
+Ange det körande programmet
+Användning: ll-cli install [ALTERNATIV] APP
+
+Exempel:
+# installera program med program-ID
+ll-cli install org.deepin.demo
+# installera program med ett Linyaps-lagerpaket
+ll-cli install ./demo_0.0.0.1_x86_64_binary.layer
+# installera program med ett Linyaps-uab-paket
+ll-cli install ./demo_x86_64_0.0.0.1_main.uab
+# installera angiven modul för program-ID
+ll-cli install org.deepin.demo --module=binary
+# installera angiven version av program-ID
+ll-cli install org.deepin.demo/0.0.0.1
+# installera program med detaljerad referens
+ll-cli install stable:org.deepin.demo/0.0.0.1/x86_64
+    
+Ange program-ID. Det kan även vara en .uab- eller .layer-fil
+Installera en angiven modul
+Installera från ett visst förråd
+Tvinga installation av programmet
+Svara ja automatiskt på alla frågor
+Ta inte bort oanvända beroenden automatiskt
+Användning: ll-cli uninstall [ALTERNATIV] APP
+Ange program-ID
+Avinstallera en angiven modul
+Ta bort alla oanvända moduler
+Avinstallera alla moduler
+Användning: ll-cli upgrade [ALTERNATIV] [APP]
+Ange program-ID. Om det inte anges uppgraderas alla program
+Uppgradera endast programmets beroenden
+Användning: ll-cli search [ALTERNATIV] NYCKELORD
+
+Exempel:
+# sök efter program, baser eller körmiljöer i fjärrförrådet med nyckelord
+ll-cli search org.deepin.demo
+# sök efter alla program i fjärrförrådet
+ll-cli search .
+# sök efter alla baser i fjärrförrådet
+ll-cli search . --type=base
+# sök efter alla körmiljöer i fjärrförrådet
+ll-cli search . --type=runtime
+Ange nyckelorden
+Filtrera resultat efter angiven typ: ”runtime”, ”base”, ”app” eller ”all”
+Inkludera utvecklingsprogram i resultatet
+Visa alla versioner av program, baser eller körmiljöer
+Lista installerade program, baser eller körmiljöer
+Användning: ll-cli list [ALTERNATIV]
+
+Exempel:
+# visa installerade program, baser eller körmiljöer
+ll-cli list
+# visa installerade baser
+ll-cli list --type=base
+# visa installerade körmiljöer
+ll-cli list --type=runtime
+# visa senaste versionen av installerade program
+ll-cli list --upgradable
+
+Visa de senaste tillgängliga versionerna av installerade program, baser eller körmiljöer
+Visa installerade modulstorlekar och förrådets verkliga storlek
+Användning: ll-cli analyze size [ALTERNATIV]
+
+Exempel:
+# visa installerade modulstorlekar
+ll-cli analyze size
+
+Sortera resultat efter angivet fält: ”actual”, ”logical”, ”exclusive”, ”shared” eller ”id”
+Sortera i stigande ordning
+Analysera installerade program
+Användning: ll-cli analyze DELKOMMANDO [ALTERNATIV]
+Visa beroendeträd för installerade program
+Användning: ll-cli analyze depends [APP]
+
+Exempel:
+# visa beroendeträdet för alla installerade program
+ll-cli analyze depends
+# visa beroendeträdet för ett installerat program
+ll-cli analyze depends org.deepin.demo
+
+Ange installerat program-ID
+Visa information om installerade program eller körmiljöer
+Användning: ll-cli info [ALTERNATIV] APP
+Ange program-ID. Det kan även vara en .layer-fil
+Visa exporterade filer för installerat program
+Användning: ll-cli content [ALTERNATIV] APP
+Användning: ll-cli prune [ALTERNATIV]
+Användning: ll-cli inspect DELKOMMANDO [ALTERNATIV]
+Användning: ll-cli inspect dir [ALTERNATIV] APP
