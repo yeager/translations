@@ -61,3 +61,6 @@ Batch 1,751–1,800: reviewed all 50 map-selection, match-status and network row
 
 
 Batch 1,801–1,850: reviewed all 50 connection-error, lobby, AI-difficulty and map-type rows against the archived reviewed GUI-other PO and root TM. Fifteen corrections were submitted and verified by API readback with `reviewed:true`, repairing an adjective typo, “mods” terminology, FAQ references, connection messages and missing Swedish grammar. `msgfmt --check --check-format` passed; `l10n-lint` reported no issues; `svlang` writing-rule and anglicism checks passed. Hunspell flagged only placeholders and technical labels. Reviewed: 1,850 / 7,486; 5,636 remain.
+
+
+Batch 1,851–1,900: reviewed all 50 combat-stat and projectile rows and all 10 forms across five plural entries. Six corrections were submitted and verified by API readback with `reviewed:true`, repairing verb agreement, the capture-damage label, duration terminology, Swedish number-range typography and the splash-damage term. `msgfmt --check --check-format` passed; `l10n-lint` found no errors. Its sole warning is expected: Swedish `meter` has the same spelling in singular and plural. The strict lint pass excluding only this known false positive found no issues. `svlang` writing-rule and anglicism checks passed. Hunspell flagged only placeholders and technical labels. Reviewed: 1,900 / 7,486; 5,586 remain.
