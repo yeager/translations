@@ -33,6 +33,10 @@ företräde framför en generell termträff.
 | Mapping (hotkey picker) | tangentkombination | Visar en tangentkombination som kopplas till en snabbtangentfunktion. |
 | Camera jump position | kameraposition | Sparad vy som en snabbtangent kan återställa. |
 | modifier key (hotkey modifier) | modifierartangent | Tangent som hålls ned för att ändra hur en order utförs. |
+| Mass barter | storskalig byteshandel | Byte av flera resurser på en gång. |
+| Mass tribute | ge flera resurser i tribut | Tributorder som omfattar flera resurser. |
+| Flare (map hotkey) | signal | Markör/signal på kartan; översätt inte som *fackla*. |
+| Auto-Queue | automatisk köläggning | Automatisk hantering av träningskön. |
 | Attack Move | anfall under förflyttning | Orderläge där enheter anfaller under rörelse mot en punkt. |
 | Turret Point | tornplats | Position där en enhet kan besätta eller lämna ett torn. |
 | garrisoned unit | stationerad enhet | Enhet som befinner sig i en byggnad eller mekanisk enhet. |
