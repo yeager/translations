@@ -1,0 +1,61 @@
+import json
+from pathlib import Path
+from xml.sax.saxutils import escape
+P=Path(__file__).parent;rows=json.loads((P/'api-current.json').read_text())['rows'];pending=[x for x in rows if not isinstance(x.get('target'),dict) or not any(x['target'].values())]
+translations={
+1:'Utdata har en ogiltig sökväg. Ange en fullständig sökväg till en mapp. Om projektet har sparats kan sökvägen börja med {ProjectDir}.',
+2:'Ersätter saknat ljud med tystnad av samma längd',
+3:'Markera nästa klipp',
+4:'Brusgolv',
+5:'Öka höjden på fokuserade eller markerade spår',
+6:'GODKÄNT',
+7:'Exportera som WAV med inställningar',
+8:'Ta bort intoning',
+9:'Minska höjden på alla spår',
+10:'Start (sekunder)',
+11:'Kompensationsförstärkning till 0 dB efter komprimering',
+12:'%1 - %2 s',
+13:'Markera klippet efter det markerade klippet i spårordningen',
+14:'Projektet är öppet i Audacity. Stäng det och försök igen.',
+15:'Stereospår mixades ned till mono',
+16:'Lägg till %1',
+17:'Läge',
+18:'Fördröjningstid',
+19:'Samplingsfrekvens i Hz',
+20:'Markera ett tidsintervall i förhållande till projektet eller den aktuella markeringen',
+21:'Databasåterställning',
+22:'S-kurva',
+23:'Anpassa fokuserade eller markerade spår till vyhöjden och fäll ihop övriga spår',
+24:'Komprimera utifrån toppvärden',
+25:'Återställ alla spårhöjder',
+26:'Exportera projektets ljud som en Ogg Vorbis-fil',
+27:'Läge',
+28:'Verktyget kan ännu inte reparera den här skadan',
+29:'Data för automatisk sparning:',
+30:'det anpassade makrosteget saknar ID',
+31:'Kontrollerar databasens integritet och söker igenom block…',
+32:'Öppna verktyget för projektåterställning',
+33:'En nyare version av Audacity har sparat det här projektet',
+34:'”%1” är skadat: %2',
+35:'Bevara tonhöjden vid uppspelning med ändrad hastighet',
+36:'Återställt',
+37:'Wah-frekvensförskjutning',
+38:'Exportera projektets ljud som en WAV-fil',
+39:'Samplingsblock',
+40:'Spelar upp i %1 %',
+41:'Återställning av &projekt…',
+42:'Exportera som OGG med inställningar',
+43:'Anpassa spårhöjden till vyn',
+44:'Återställningen är klar',
+45:'Återkoppling',
+46:'Hela projektet',
+47:'Återställning med kvalitetsförlust',
+48:'Välj ett projekt att återställa',
+49:'Projektstatus',
+50:'Minska höjden på alla spår',
+}
+assert len(pending)>=50 and set(translations)==set(range(1,51))
+review=[]
+for n,t in translations.items():
+ x=pending[n-1];review.append({'row':n,'resource_string_id':x['resource_string_id'],'translation_id':x['translation_id'],'resource':x['resource'],'context':x['context'],'source':x['source'],'old':x.get('target') or {},'target':{'other':t},'review_status':'reviewed-pending-api-readback','review_basis':'Individuell granskning av UI-kontext, Audacity-termer, platshållare och svensk grammatik.'})
+(P/'review-batch-001.json').write_text(json.dumps(review,ensure_ascii=False,indent=2)+'\n');(P/'reviewed-001-strings.txt').write_text('\n'.join(x['target']['other'] for x in review)+'\n');(P/'lint-001.ts').write_text('<?xml version="1.0" encoding="utf-8"?>\n<TS version="2.1" language="sv_SE">\n<context><name>Audacity 4 blank targets 1-50</name>\n'+''.join('<message><source>'+escape(x['source'].get('other',''))+'</source><translation>'+escape(x['target']['other'])+'</translation></message>\n' for x in review)+'</context></TS>\n');print(json.dumps({'pending_total':len(pending),'batch':len(review)}))
