@@ -32,6 +32,10 @@ företräde framför en generell termträff.
 | %(splashShape)s Splash | %(splashShape)s stänkskada | Skada som träffar ett område kring projektilen. |
 | Mapping (hotkey picker) | tangentkombination | Visar en tangentkombination som kopplas till en snabbtangentfunktion. |
 | Camera jump position | kameraposition | Sparad vy som en snabbtangent kan återställa. |
+| modifier key (hotkey modifier) | modifierartangent | Tangent som hålls ned för att ändra hur en order utförs. |
+| Attack Move | anfall under förflyttning | Orderläge där enheter anfaller under rörelse mot en punkt. |
+| Turret Point | tornplats | Position där en enhet kan besätta eller lämna ett torn. |
+| garrisoned unit | stationerad enhet | Enhet som befinner sig i en byggnad eller mekanisk enhet. |
 | screenshot (PNG/BMP) | skärmdump | Ange filformatet separat: *skärmdump i PNG-format*. |
 | Hotkey | snabbtangent | Använd konsekvent i snabbtangentinställningarna. |
 | Walk (movement type) | Gång | Substantiv för enhetens rörelseläge. |
