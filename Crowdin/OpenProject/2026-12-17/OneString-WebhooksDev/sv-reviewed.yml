@@ -1,0 +1,80 @@
+---
+sv:
+  activerecord:
+    attributes:
+      webhooks/log:
+        event_name: Händelsenamn
+        response_body: Svar
+        response_code: Svarskod
+        url: Nyttolastens URL
+      webhooks/webhook:
+        enabled: Aktiverad
+        events: Händelser
+        projects: Aktiverade projekt
+        secret: Signeringshemlighet
+        url: Nyttolastens URL
+    models:
+      webhooks/log:
+        one: Webhooklogg
+        other: Webhookloggar
+      webhooks/webhook:
+        one: Webhook
+        other: Webhookar
+  plugin_openproject_webhooks:
+    description: Tillhandahåller ett plug-in API för att stödja OpenProject webhooks för bättre integration med tredje part.
+    name: Webhooks för OpenProject
+  webhooks:
+    outgoing:
+      deliveries:
+        no_results_table: Inga leveranser har gjorts för denna webhook under de senaste dagarna.
+        time: Leveranstid
+        title: Senaste leveranserna
+      events:
+        comment: Kommentar
+        created: Skapad
+        internal_comment: Intern kommentar
+        updated: Uppdaterad
+      explanation_html: 'När en händelse inträffar, till exempel när ett arbetspaket skapas eller ett projekt uppdateras, skickar OpenProject en POST-begäran till de konfigurerade webbslutpunkterna. Händelsen skickas ofta efter att den [konfigurerade aggregeringsperioden](aggregation_path) har löpt ut.
+
+        '
+      form:
+        apiv3_doc_url: För mer information, besök API-dokumentationen
+        description:
+          placeholder: Valfri beskrivning av webhooken.
+        enabled:
+          description: 'Webhooken utlöses för de valda händelserna när rutan är markerad. Avmarkera rutan om du vill inaktivera webhooken.
+
+            '
+        events:
+          title: Aktiverade händelser
+        introduction: 'Skicka en POST-begäran till nyttolastens URL nedan för varje händelse i projektet du prenumererar på. Nyttolasten motsvarar hur det ändrade objektet representeras i APIv3.
+
+          '
+        project_ids:
+          all: Alla projekt
+          description: Välj vilka projekt webhooken ska gälla för.
+          selected: Endast utvalda projekt
+          title: Aktiverade projekt
+        secret:
+          description: 'Om ett hemligt värde anges använder OpenProject det för att signera webhookens nyttolast.
+
+            '
+        selected_project_ids:
+          title: Valda projekt
+      label_add_new: Lägg till ny webhook
+      label_edit: Redigera webhook
+      label_x_events:
+        one: "%{count} händelse"
+        other: "%{count} händelser"
+        zero: Inga händelser
+      no_results_table: Inga webhookar har definierats ännu.
+      status:
+        disabled: Webhooken är inaktiverad
+        disabled_text: Klicka på redigeringsknappen för att aktivera webhooken.
+        enabled: Webhooken är aktiverad
+        enabled_text: Webhooken skickar nyttolaster för händelserna som anges nedan.
+    plural: Webhookar
+    resources:
+      time_entry:
+        name: Tidspost
+    singular: Webhook
