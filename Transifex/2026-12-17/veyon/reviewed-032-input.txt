@@ -1,0 +1,21 @@
+Använda LDAP-bakändar
+När LDAP-integreringen har konfigurerats och testats kan LDAP-bakändarna aktiveras. Då behöver du anpassa :ref:`katalogen över nätverksobjekt <RefNetworkObjectDirectory>` och användargruppsbakänden för :ref:`datoråtkomstkontrollen <ComputerAccessControl>`. Plats- och datorinformationen från LDAP-katalogen används i Veyon Master först när katalogen över nätverksobjekt har växlats till *LDAP*.
+När du har bytt bakände för datoråtkomstkontrollen bör du kontrollera alla tidigare konfigurerade åtkomstregler noggrant. Grupp- och platsinformationen ändras, vilket innebär att reglerna i många fall inte längre gäller eller inte tillämpas korrekt.
+Veyons :ref:`kommandoradsgränssnitt <CommandLineInterface>` har flera LDAP-specifika funktioner. Alla funktionerna finns i modulen ``ldap``. Du kan visa en lista över alla kommandon med ``veyon-cli ldap help`` och hjälptexten för ett visst kommando med ``veyon-cli ldap help <command>``.
+Med det här kommandot kan du automatiskt fastställa bas-DN:et och spara det permanent i konfigurationen. Ange URL:en till en LDAP-server och eventuellt ett attribut för namnkontext som parametrar:
+Specialtecken som ``@`` och ``:`` – särskilt i lösenord – kan anges med URL-kodning (`percent-encoding <https://en.wikipedia.org/wiki/Percent-encoding>`_).
+Med det här kommandot kan du söka efter LDAP-objekt (``locations``, ``computers``, ``groups``, ``users``). Det används främst för testning, men kan även användas när du utvecklar skript för systemintegrering.
+LDAP-organisationsenheter
+Rekursiva sökningar
+Fullständiga domännamn (FQDN)
+Datorns plats
+Objektfilter
+LDAP-objektfilter
+LDAP-filter
+LDAP-bakände
+På Windows kan program som standard inte generera *Secure Attention Sequence* (Ctrl+Alt+Del) för att simulera en tangenttryckning på dessa tangenter. När du aktiverar det här alternativet skrivs en princip till Windows-registret som ändrar beteendet. Vi rekommenderar att du låter alternativet vara aktiverat så att du kan skicka Ctrl+Alt+Del när du fjärrstyr en dator. Annars kan det bli omöjligt att låsa upp en fjärrstyrd dator eller logga in som användare, eftersom du i de flesta fall först måste trycka på Ctrl+Alt+Del.
+Program (eller särskilda verktyg) kan ibland, avsiktligt eller oavsiktligt, störa Veyons mekanismer för skärmbildstagning. Då visar Veyon en svart skärm trots att användaren kan se och använda skrivbordet som vanligt. Veyon kan då korrigera egenskaperna för det problematiska fönstret, avsluta processen som hör till fönstret eller logga ut användaren. Välj åtgärd utifrån önskat beteende:
+Program (eller särskilda verktyg) kan ibland, avsiktligt eller oavsiktligt, störa Veyons mekanismer för skärmbildstagning. Då visar Veyon en svart skärm trots att användaren kan se och använda skrivbordet som vanligt. Veyon kan då korrigera egenskaperna för det problematiska fönstret, avsluta processen som hör till fönstret eller logga ut användaren. Välj åtgärd utifrån önskat beteende:
+:guilabel:`Korrigera fönsteregenskaper`: egenskaperna för det problematiska fönstret korrigeras.
+:guilabel:`Stäng session`: användaren loggas ut.
+Om standardmekanismen inte fungerar i din miljö kan du prova en alternativ reservmekanism. Den använder en funktion på hög nivå i operativsystemet för att internt logga in nätverksanvändaren och verifiera användaruppgifterna. Inloggningen kan ta längre tid än autentiseringen med standardmekanismen. Använd därför reservmekanismen endast i sista hand.

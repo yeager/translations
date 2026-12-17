@@ -1,0 +1,28 @@
+Veyon har också ett kommandoradsgränssnitt (CLI) som du kan använda för att ändra konfigurationen, automatisera Veyon-relaterade uppgifter och använda eller styra vissa programfunktioner. Alla moduler och kommandon i kommandoradsverktyget beskrivs i kapitel :ref:`CommandLineInterface`.
+Om problem uppstår när du installerar eller konfigurerar Veyon finns förslag på åtgärder i kapitel :ref:`Felsökning <Troubleshooting>`. Vanliga frågor besvaras i kapitel :ref:`FAQ`.
+Innan du uppgraderar till en ny versionsserie av Veyon rekommenderar vi att du noggrant läser :ref:`ReleaseNotes` för den aktuella versionen.
+Veyon är fri programvara med öppen källkod för att övervaka och styra datorer på flera plattformar. Programmet hjälper dig att undervisa i digitala lärmiljöer, hålla virtuella utbildningar och ge fjärrsupport. Veyon har följande funktioner:
+Övervakning: få en översikt över ett klassrum där datorernas skärmbilder visas som miniatyrbilder
+Visa lärarens skärm i realtid på alla andra datorer (helskärms- eller fönsterdemonstration)
+Lås datorer för att styra uppmärksamheten
+Skicka dokument och andra filer till eleverna och samla in filer från dem
+Skicka textmeddelanden till elever
+Fjärrstarta, starta om och stänga av datorer
+Veyon består i huvudsak av en masterkomponent och en tjänstekomponent som gör det möjligt för lärarens och elevernas datorer att samverka. Datorerna kallas också *huvuddator* respektive *klientdator*:
+Veyon består av flera programvarukomponenter som samverkar på olika sätt:
+Ett program för att övervaka och styra andra datorer och använda fler av Veyons funktioner. Vanligtvis startar slutanvändaren programmet, som ansluter till andra datorer via Veyon Service.
+Ett tjänsteprogram utan grafiskt gränssnitt som övervakar användarsessioner på datorn och startar instanser av Veyon Server i sessionerna. Tjänsten och dess underprocesser måste köras på alla datorer, även lärardatorer. Om du startar instanser av Veyon Server manuellt behövs inte Veyon Service.
+Ett serverprogram som ger åtkomst till datorn och innehåller funktioner för styrning och programstart. Vid normal drift startar Veyon Service programmet automatiskt med förhöjd behörighet, så att användarna inte kan avsluta det.
+Ett hjälpprogram som servern startar för att tillhandahålla vissa funktioner i en isolerad miljö eller i den aktuella användarens session. Funktionerna omfattar ikonen i systemfältet, demoservern på lärardatorn och demoklienten på elevdatorerna.
+Ett kommandoradsverktyg som kompletterar Veyon Configurator med inställningar, automatiserade uppgifter och vissa Veyon-funktioner som kan användas utan grafiskt gränssnitt. Du kan köra programmet interaktivt i kommandoraden eller låta ett skript styra det, vanligtvis med administratörsbehörighet.
+Ett litet hjälpprogram i Linux som verifierar användarnamn och lösenord via PAM när :ref:`inloggningsautentisering <ConfLogonAuthentication>` används. Från och med Veyon 4.11.5 körs det som en D-Bus-aktiverad systemtjänst (se :ref:`PlatformLinux`).
+Ur nätverkssynpunkt berörs följande komponenter och TCP-portar:
+Lärardator
+Elevdator
+Huvuddator
+Klientdator
+Konfigurationsverktyg
+I det här kapitlet beskrivs hur du konfigurerar Veyon för anslutning till LDAP-kompatibla servrar. Här används den generella termen *LDAP* för alla LDAP-kompatibla produkter och tekniker, till exempel *OpenLDAP*, *Samba* och *Active Directory*. Med LDAP-integrering kan du använda uppgifter om användare, användargrupper, datorer och platser som redan finns i de flesta miljöer, i stället för att kopiera in dem manuellt i Veyon-konfigurationen. När LDAP är konfigurerat kan Veyon Master hämta platser och datorer direkt från katalogtjänsten och visa dem. LDAP-användare och användargrupper kan också användas som underlag för :ref:`ComputerAccessControl`.
+Grundinställningar
+Här anger du de grundläggande parametrarna för åtkomst till en LDAP-server. De måste anges för att LDAP-integreringen ska fungera.
+Ange LDAP-serverns adress (värdnamn eller IP-adress). Om servern använder en annan port än LDAP:s standardport 389 måste du ändra portinställningen.

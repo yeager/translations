@@ -1,0 +1,18 @@
+I avsnittet :guilabel:`Datoråtkomstkontroll` kan du testa den konfigurerade regeluppsättningen med olika scenarier genom att klicka på :guilabel:`Test`. I testdialogrutan kan du ange parametrar för att simulera ett scenario: :guilabel:`Användaren som begär åtkomst`, :guilabel:`Datorn som begär åtkomst`, :guilabel:`Lokal användare`, :guilabel:`Lokal dator` och :guilabel:`Anslutna användare`. Flera anslutna användare kan anges, åtskilda med kommatecken. De används för villkoren *Användaren som begär åtkomst är redan ansluten* och *Åtkomst till den lokala datorn pågår redan*. Klicka på :guilabel:`OK` för att behandla reglerna med de angivna parametrarna och visa ett meddelande med testresultatet.
+Datoråtkomstkontroll
+Regeluppsättning
+Reservregel för åtkomst
+Villkor för åtkomstkontrollregel
+Åtgärd för åtkomstkontrollregel
+Inverterad regel
+Inverterat villkor
+För administrativa uppgifter finns Veyon Configurator och kommandoradsverktyget Veyon CLI. Starta programmet från kommandoraden med kommandot ``veyon-cli``. I Windows finns också en version utan konsolfönster, ``veyon-wcli``, som gör det möjligt att automatisera uppgifter utan störande konsolfönster. Om installationskatalogen för Veyon inte finns i miljövariabeln :envvar:`$PATH` (Linux) eller :envvar:`%PATH%` (Windows) måste du först byta till installationskatalogen eller lägga till katalogsökvägen före programnamnet.
+Det här kommandot extraherar den offentliga delen av den privata nyckeln <KEY> och sparar den som motsvarande offentliga nyckel. När du konfigurerar ytterligare en dator som kör Veyon Master räcker det därför att överföra den privata nyckeln. Därefter kan den offentliga nyckeln extraheras.
+Funktionsstyrning
+Modulen ``feature`` innehåller kommandon för att hämta information om tillgängliga funktioner och styra dem på fjärrdatorer.
+Visar en tabell med detaljerad information om alla tillgängliga funktioner. Informationen omfattar en beskrivning, UID, namnet på insticksmodulen som tillhandahåller funktionen och andra uppgifter om implementationen.
+Startar den angivna funktionen på den angivna värddatorn genom att ansluta till Veyon Server på fjärrdatorn. Funktionen kan anges med namn eller UID. Använd kommandot ``show`` för att se alla tillgängliga funktioner. Beroende på funktionen kan du behöva ange ytterligare argument, till exempel textmeddelandet som ska visas, kodade som en enda JSON-sträng. Mer information finns i utvecklardokumentationen.
+Stoppar den angivna funktionen på den angivna värddatorn genom att ansluta till Veyon Server på fjärrdatorn. Funktionen kan anges med namn eller UID. Använd kommandot ``show`` för att se alla tillgängliga funktioner.
+Nätverksobjektkatalog
+Som beskrivs i avsnittet :ref:`ConfLocationsAndComputers` har Veyon en inbyggd nätverksobjektkatalog som kan användas när ingen LDAP-server finns tillgänglig. Katalogen kan hanteras både i Veyon Configurator och på kommandoraden. Vissa åtgärder, till exempel CSV-import, är för närvarande bara tillgängliga på kommandoraden. De flesta kommandon har en detaljerad beskrivning med exempel i den kommandospecifika hjälpen. Följande kommandon kan användas i modulen ``networkobjects``:
+Det här kommandot lägger till ett objekt. ``<TYPE>`` kan vara ``location`` (plats) eller ``computer`` (dator). ``<PARENT>`` kan anges med namn eller UUID.

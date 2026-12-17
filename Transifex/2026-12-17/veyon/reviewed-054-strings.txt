@@ -1,0 +1,20 @@
+I :ref:`regeluppsättningen för åtkomstkontroll <AccessControlRules>` finns det ingen regel som hindrar läraren från att ansluta till sin egen dator, till exempel en regel som nekar åtkomst när en lärare är inloggad. Skapa i så fall en regel med villkoret :ref:`Åtkomst till datorn är localhost <AccessingComputerIsLocalhost>` aktiverat och placera den så högt upp i regellistan som möjligt. Annars kan demoservern inte komma åt lärardatorns skärminnehåll och distribuera det till klientdatorerna.
+på konfigurationssidan :guilabel:`Tjänst`, under :ref:`nätverksportnummer <RefNetworkPortNumbers>`, är demoserverns port inställd på standardvärdet ``11400``
+på konfigurationssidan :guilabel:`Tjänst` är brandväggsundantaget aktiverat på huvuddatorn, eller så är en brandvägg från tredje part konfigurerad för att tillåta inkommande anslutningar till TCP-port ``11400``
+Svart skärm på Linux med Wayland
+I Wayland hämtas skärminnehållet via XDG Desktop Portal (se :ref:`PlatformWayland`). Fram tills begäran om skärmdelning har godkänts i användarsessionen visas bara en svart skärm i Veyon Master. Kontrollera att begäran godkänns på klientdatorn, att PipeWire och en lämplig portalbakände är installerade och att insticksmodulen för VNC-servern :guilabel:`Wayland VNC-server (PipeWire/XDG Desktop Portal)` är tillgänglig. Om du vill slippa dialogrutan efter varje omstart aktiverar du alternativet :guilabel:`Kom ihåg godkännandet av skärmdelning mellan omstarter` (Veyon 4.11.4 eller senare) eller förhandsgodkänner Veyon Server i KDE Plasma 6.3 eller senare.
+Veyon Server kraschar med XIO- eller XCB-fel under Linux
+Vissa versioner av KDE och Qt i Linux har kända problem som kan få Veyon Server att krascha. Problemen påverkar även flera andra VNC-serverimplementationer. Om du drabbas bör du överväga att uppgradera KDE eller Qt. Som en sista utväg kan du inaktivera X Damage-tillägget i VNC-serverns inställningar. Det minskar dock prestandan och ökar processorbelastningen.
+Vissa funktioner, t.ex. att starta appar eller öppna webbplatser, fungerar inte
+Det har rapporterats att problem kan uppstå om användarnamnet och datornamnet är identiska. Om du loggar in som ``student`` på en dator med värdnamnet ``student`` kan vissa funktioner misslyckas när användarsessionen styrs via Veyon Master.
+Tillägg eller insticksmoduler läses inte in efter en uppdatering
+Från och med Veyon 4.11.5 läses tillägg och insticksmoduler bara in om de har byggts för exakt samma Veyon-version som den installerade (till exempel 4.11.6). Annars innehåller loggfilerna meddelanden som *”insticksmodul … är inkompatibel med den här Veyon-versionen och lästes inte in”*, och motsvarande funktioner eller konfigurationssidor saknas. Uppdatera därför alltid tilläggen tillsammans med Veyon till samma version.
+Veyon CLI kraschar vid avslut i Windows
+I Veyon 4.11.5 kraschar ``veyon-cli`` och ``veyon-wcli`` vid avslut (slutkod ``0xC0000005``) i Windows. Detta kan göra att skript och verktyg för programvarudistribution rapporterar fel trots att själva kommandot utfördes korrekt. Problemet är åtgärdat i Veyon 4.11.6.
+Felsökning
+Felanalys
+Felrättning
+Problem med anslutningen
+telnet
+netstat
+Platsidentifieringen misslyckades

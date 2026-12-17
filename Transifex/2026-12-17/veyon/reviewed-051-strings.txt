@@ -1,0 +1,20 @@
+Datorer och platser kan nu importeras från CSV- och textfiler.
+Det går nu att konfigurera fördefinierade program och webbplatser för funktionerna ”Kör program” och ”Öppna webbplats”.
+Stöd för krypterade SSL/TLS-anslutningar har lagts till.
+Fullständigt stöd för systemd-tjänster
+Mekanismerna för avstängning, omstart och utloggning har skrivits om och använder nu DBus-anrop.
+Alla byggnationer baseras på en uppdaterad verktygskedja med GCC 7.3, Qt 5.9 LTS och OpenSSL 1.1.
+Som en del av förändringarna för systemd-stöd på Linux har Veyon 4.1-komponenten Veyon Service delats upp i två separata komponenter. Veyon Service innehåller inte längre de faktiska funktionerna för att ge åtkomst till en dator. Dessa funktioner har flyttats till den nya komponenten Veyon Server som körs som en fristående process i användarsessioner. Veyon Service övervakar nu bara användarsessioner på en dator och startar Veyon Server-instanser inom dessa sessioner.
+Insticksmodulen ``LocalData`` har delats upp i insticksmodulerna ``BuiltinDirectory`` och ``SystemUserGroups``. Detta gör det möjligt att använda olika datakällor för åtkomstkontroll, till exempel datorer från en LDAP-katalog tillsammans med lokala användargrupper. Efter uppgraderingen bör du kontrollera att rätt katalog för nätverksobjekt och rätt backend för användargrupper i åtkomstkontrollen har valts.
+Följande konfigurationsnycklar har ändrats i Veyon 4.1:
+I Veyon 4.0 innehöll den här nyckeln det okrypterade lösenordet för en extern VNC-server. Från och med Veyon 4.1 lagras detta lösenord alltid krypterat. Det krypteras automatiskt när konfigurationen uppgraderas till 4.1. Det finns inget sätt att kryptera lösenordet manuellt. Vid nedgradering till 4.0 måste lösenordet anges explicit igen.
+I Veyon 4.0 innehöll denna nyckel det okrypterade lösenordet för LDAP-bindning. Från och med Veyon 4.1 lagras detta lösenord alltid krypterat. Det kommer att krypteras automatiskt när konfigurationen uppgraderas till 4.1. Det finns inget sätt att kryptera lösenordet manuellt. Vid nedgradering till 4.0 måste lösenordet anges explicit igen.
+Veyon 4.0 använde en syntax som inte var standard för LDAP-filter. Detta har åtgärdats i Veyon 4.1 där alla filteruttryck måste placeras inom parentes. Uttrycken kommer att justeras automatiskt när konfigurationen uppgraderas till 4.1.
+I Veyon 4.0 tillhandahölls den inbyggda katalogen för nätverksobjekt av en annan insticksmodul. Från och med Veyon 4.1 lagras platser och datorer i ``BuiltinDirectory/NetworkObjects`` i stället för ``LocalData/NetworkObjects``.
+Veyon 4.0
+Veyon 4.0 var den första utgåvan av Veyon 4, efterföljaren till iTALC. Den har en modulär arkitektur, ett omskrivet Master-program och LDAP/AD-stöd. Från och med december 2018 är Veyon 4.0.x-serien markerad som avslutad och får inga fler uppdateringar.
+Felsökning
+Om du stöter på interaktions- eller anslutningsproblem mellan master- och klientdatorer bör du alltid se till att en identisk Veyon-konfiguration används på alla datorer. För att undvika problem i allmänhet rekommenderas att du automatiserar överföringen av konfigurationen under :ref:`installation <AutoInstall>` eller via :ref:`CommandLineInterface` i stället för att importera konfigurationen manuellt med hjälp av Veyon Configurator. Konfigurationen måste också överföras till alla berörda datorer varje gång en ändring görs under felsökning.
+Det går inte att komma åt datorer
+Det finns flera orsaker som kan förhindra åtkomst till en dator som använder Veyon Master.
+Problem med nätverk

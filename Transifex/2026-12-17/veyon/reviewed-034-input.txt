@@ -1,0 +1,19 @@
+Den här inställningen anger hur många sekunder Veyon Server ska vänta innan en instans startas i en ny session. Öka värdet om Veyon Server-instansen eller ikonen i systemfältet inte initieras korrekt.
+Om standardsekvensen för användarinloggning inte fungerar kan du konfigurera en alternativ sekvens. Den ska alltid innehålla platshållarna ``%username%`` och ``%password%`` och kan omges av valfria tecken eller tangentsymboler. Du kan använda alla tangentsymboler som stöds av ``XStringToKeysym()``, men utelämna prefixet ``XK_``.
+Det här värdet anger hur många millisekunder Veyon ska vänta innan det första tecknet i användarnamnet skickas. Öka värdet på långsamma datorer så att fältet för användarnamn hinner bli klart.
+Intervall mellan tangenttryckningar vid textinmatning
+Intervall mellan tangenttryckningar för att styra inmatningsfält
+Det här värdet anger hur många millisekunder Veyon ska vänta efter simulerade tangenttryckningar som ändrar vilket inmatningsfält som är valt, till exempel :guilabel:`Tab` eller :guilabel:`Return`. Öka värdet om inloggningen misslyckas för att fokus hamnar i fel inmatningsfält.
+På Linux använder Veyon en inbyggd version av x11vnc (VNC-serverns insticksmodul :guilabel:`Inbyggd VNC-server (x11vnc)`) i X11-sessioner.
+Från och med Veyon 4.11.0 stöds Wayland-sessioner via VNC-serverns insticksmodul :guilabel:`Wayland VNC-server (PipeWire/XDG Desktop Portal)`. Wayland har inte stöd för skärmfångst med X11 (x11vnc). I stället begärs skärminnehållet via gränssnittet *RemoteDesktop* i `XDG Desktop Portal <https://flatpak.github.io/xdg-desktop-portal/>`_ och tas emot via PipeWire. Tangentbords- och musinmatning skickas också via portalen. Veyon Server väljer automatiskt en VNC-serverinsticksmodul som stöder användarsessionens typ: x11vnc i X11-sessioner och PipeWire-VNC-servern i Wayland-sessioner.
+PipeWire och ``xdg-desktop-portal`` med en serverdel som implementerar RemoteDesktop-portalen (till exempel ``xdg-desktop-portal-kde`` eller ``xdg-desktop-portal-gnome``) är installerade och körs i användarsessionen.
+Från och med Veyon 4.11.4 kan godkännandet sparas, så att dialogrutan inte visas igen när Veyon Server eller datorn startas om, om portalen har stöd för det. En godkännandetoken sparas i användarens tillståndskatalog. Alla program som körs med samma användarkonto kan läsa token och dela skärmen utan att fråga användaren.
+I KDE Plasma 6.3 och senare kan Veyon Server förhandsgodkännas, så att ingen dialogruta visas. Kör skriptet :file:`/usr/share/veyon/veyon-preauth-kde.sh` en gång som den användare vars skrivbord ska nås, inte som root. Exempel:
+PipeWire-VNC-servern fångar för närvarande bara en bildskärm. Med skalning i bråktal i GNOME kan muspekaren inte nå skärmens högra och nedre delar vid fjärrstyrning. Det beror på en begränsning i portalen.
+I stället för den inbyggda VNC-servern kan du använda en redan installerad VNC-server på alla plattformar. Välj VNC-serverns insticksmodul :guilabel:`Extern VNC-server` (se även :ref:`RefVNCServer`). Veyon Server vidarebefordrar då alla anslutningar till den VNC-servern.
+Generering av SAS
+Sekvens för säker uppmärksamhet
+Konfigurationsreferens
+I det här kapitlet beskrivs alla konfigurationssidor i Veyon Configurator och alla konfigurationsalternativ med tillhörande betydelser. Kapitlet fungerar främst som referens när du vill slå upp detaljer om ett alternativ. En genomgång och installationstips finns i kapitlet :ref:`Konfiguration <Configuration>`.
+Du kan välja språk för de grafiska gränssnitten och kommandoradsverktygen bland de språk som har översatts. Språkbytet börjar gälla när programmet startas om. Som standard använder Veyon operativsystemets språk om det finns en översättning. Annars används engelska.
+Med den här inställningen kan du byta stil på kontrollerna i användargränssnittet. Fusion-stilen har ett rent och behagligt utseende. Du kan också välja operativsystemets eller skrivbordsmiljöns ursprungliga stil.

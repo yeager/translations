@@ -1,0 +1,37 @@
+Se `Wikipediaartikeln om reguljära uttryck <https://en.wikipedia.org/wiki/Regular_expression>`_ för mer information om begreppet, syntaxen och tillgängliga mönsteralternativ.
+I det här läget används grupper som motsvarar klasser eller kurser i stället för enhetsgrupper. Veyon hämtar alla användargrupper enligt det konfigurerade :guilabel:`Filter för användargrupper` och använder dem som platser. För varje grupp hämtas sedan alla medlemmar enligt :guilabel:`Filter för användare` samt respektive användares huvudnamn (UPN). Slutligen kopplas alla Intune-hanterade enheter som är knutna till respektive UPN till den plats som motsvarar kursen eller klassen.
+Från och med Veyon Add-ons 4.11.6 visas enheter utan plats (till exempel om attributet är tomt eller om det reguljära uttrycket inte ger någon träff) under platsen *Okänd plats* i lägena :guilabel:`Använd enhetens platsattribut` och :guilabel:`Extrahera från värdnamn via reguljärt uttryck`.
+Om du hämtar medlemmar i användargrupper med egenskapen ``HiddenMembership`` (gäller alla *Class teams* och *Class groups*) måste behörigheten ``Member.Read.Hidden`` ingå i programregistreringen.
+Slutförande
+Ändra slutligen bakänden för nätverksobjektkatalogen till *Entra ID (read devices from Entra ID directory)*, så att Veyon Master använder tillägget Entra ID Connector.
+Ändra bakänden för nätverksobjektkatalogen till Entra ID Connector
+Nu kan du starta Veyon Master. Då bör du se platserna och datorerna från din Entra ID-katalog.
+Du kan också ändra bakänden för användargrupper till *Entra ID (read users and groups from Entra ID directory)* för att använda grupper från Entra ID, till exempel för åtkomstkontroll.
+Utan en giltig licens körs Entra ID Connector i demoläge. Fem minuter efter att Veyon Master har startats visas inga fler datorer, och ett meddelande informerar om detta. Bakänden för användargrupper slutar fungera fem minuter efter första användningen.
+På grund av begränsningar i Windows SSP-autentiserings-API:t går det **inte** att använda Veyons *inloggningsautentisering* med Entra ID-konton som bara finns i molnet. Använd i stället *nyckelfilautentisering* eller se till att kontona och deras lösenordshashar synkroniseras till en lokal Active Directory-miljö.
+Integrationshandbok för Veyon Add-ons
+Med tillägget Internet Access Control från Veyon kan du blockera internetåtkomsten för hela klassen eller enskilda datorer, till exempel under prov. Du kan också begränsa åtkomsten till en lista över tillåtna webbplatser. Åtkomsten blockeras på klientsidan med de mekanismer som respektive bakände tillhandahåller.
+Efter installationen visas nya konfigurationssidor i Veyon Configurator. En av dem heter :guilabel:`Kontroll av internetåtkomst` och används för att konfigurera tillägget:
+I de flesta fall kan du behålla standardinställningarna och sedan distribuera tillägget till elevdatorerna.
+Om du ändrar konfigurationen ska du alltid distribuera den uppdaterade konfigurationen till elevdatorerna. Endast inställningarna på klientsidan påverkar hur internetåtkomsten blockeras på klienterna.
+Starta Veyon Master och klicka på knappen :guilabel:`Internetåtkomst` för att öppna menyn med följande alternativ:
+Öppnar dialogrutan :guilabel:`Tillåtna webbplatser`. När du har bekräftat listan kan användarna på de valda datorerna bara besöka webbplatserna i den. Mer information finns i :ref:`IACRestrict`.
+Blockerar internetåtkomsten helt. Därefter ska användarna på de valda datorerna inte längre kunna öppna webbplatser på internet. Om åtkomsten ändå fungerar kontrollerar du inställningarna och provar vid behov ett annat blockeringsläge eller en annan bakände.
+Tar bort alla blockeringar och begränsningar, så att internetåtkomsten återställs.
+Internetåtkomsten kan alltid återställas, även om licensen har upphört att gälla eller omfattar färre datorer än de som för tillfället är begränsade.
+Blockering eller begränsning av internetåtkomsten avvisas med ett meddelande om Veyon Master visar fler datorer än licensen omfattar. Alla datorer som visas i Veyon Master räknas, inte bara de markerade.
+Menyalternativet :guilabel:`Begränsa internetåtkomst` är bara tillgängligt om den konfigurerade bakänden stöder begränsningar:
+Brandväggens och routningstabellens bakändar översätter domännamnen till IP-adresser när begränsningen aktiveras. Routningstabellens bakände lägger automatiskt till rutter till de konfigurerade DNS-servrarna, så att namnuppslagningen fortsätter att fungera. Eftersom endast de angivna värdnamnen slås upp stöds inte jokertecken som ``*.example.org``. Webbplatser som hämtar resurser från andra servrar eller CDN:er kan därför kräva att även dessa servrar anges.
+Vilka menyalternativ som är tillgängliga beror på bakänden som har konfigurerats på lärardatorn (det vill säga i konfigurationen som används av Veyon Master). Själva begränsningen tillämpas med konfigurationen på elevdatorerna. Därför bör lärar- och elevdatorerna använda samma bakände och läge. Om brandväggens bakände används måste DNS-servrar utanför de lokala näten läggas till under :guilabel:`Undantag` (till exempel port ``53`` eller DNS-serverns adress).
+I de allmänna inställningarna på konfigurationssidan :guilabel:`Kontroll av internetåtkomst` anger :guilabel:`Startbeteende` vilket tillstånd som tillämpas när Veyon Service startar, till exempel efter en omstart:
+Behåll föregående tillstånd för blockering av internetåtkomst
+Den blockering eller begränsning som var aktiv före omstarten återställs. Det här är standardinställningen.
+Internetåtkomsten blockeras alltid när Veyon Service startar.
+Internetåtkomsten återställs alltid när Veyon Service startar.
+Utan en giltig licens kan internetåtkomsten blockeras eller begränsas i demoläge under en fast 5-minutersperiod. Den återstående tiden visas och kan inte förlängas. Därefter återställs internetåtkomsten automatiskt.
+Demoperioden börjar när internetåtkomsten blockeras eller begränsas första gången. Om du aktiverar funktionen igen förlängs inte perioden.
+Med modulen ``internet`` i kommandoradsverktyget kan du styra den lokala datorns internetåtkomst från kommandoraden, till exempel i skript:
+Kommandot begränsar internetåtkomsten till de angivna domänerna. Om du inte anger några domäner blockeras internetåtkomsten helt.
+Kommandot återställer internetåtkomsten.
+Kommandona kräver en giltig licens på datorn där de körs. Till och med Veyon Add-ons 4.10 hette kommandona ``block`` och ``unblock``.
+Om du vill styra internetåtkomsten på fjärrdatorer kan du använda funktionerna ``BlockInternetAccess`` och ``UnblockInternetAccess`` med modulen ``feature`` i :ref:`CommandLineInterface`, till exempel ``veyon-cli feature start 192.168.1.2 BlockInternetAccess``.

@@ -1,0 +1,28 @@
+import json,re,html
+from pathlib import Path
+P=Path(__file__).parent
+rows=json.loads((P/'live-rows.json').read_text()); addons=[r for r in rows if r['resource'].endswith(':addons')]
+fixes=json.loads((P/'review-batch-004-readback.json').read_text())['confirmed'];fmap={f['id']:f for f in fixes}
+for r in rows:
+ if r['translation_id'] in fmap:r['target_forms']=fmap[r['translation_id']]['readback']
+(P/'live-rows.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
+out=[]
+for i,r in enumerate(addons[150:200],151):
+ f=fmap.get(r['translation_id']); current=r['target_forms']
+ item={'project':'veyon','resource':r['resource'],'global_row':50+i,'resource_row':i,'resource_string_id':r['resource_string_id'],'translation_id':r['translation_id'],'source':r['source_forms'],'old_target':f['old'] if f else current,'reviewed_target':f['new'] if f else current,'review_status':'readback-confirmed' if f else 'reviewed-unchanged','row_by_row_reviewed':True,'review_note':'Manual English-to-Swedish review with Veyon Entra ID terminology, Microsoft UI terminology, technical identifiers and markup checked.'}
+ if f:item['api_readback']=f['readback']
+ out.append(item)
+(P/'reviewed-rows-004.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+(P/'review-progress.json').write_text(json.dumps({'project':'Veyon','language':'sv','total_rows':6332,'reviewed_rows':200,'remaining_rows':6132,'row_by_row_review_complete':False,'resources_reviewed':{'o:veyon-solutions:p:veyon:r:addons':200},'api_readback_confirmed_corrections':80,'last_updated':'2026-12-16'},ensure_ascii=False,indent=2)+'\n')
+(P/'verified-targets-004.txt').write_text('\n'.join(f"{f['row']}: {f['new']['other']}" for f in fixes)+'\n')
+tmx=Path('/home/yeager/.codex/worktrees/swedish-tm-review-publish-full/sv-transifex-veyon.tmx'); text=tmx.read_text()
+for f in fixes:
+ pat=r'(<tu\s+tuid="'+re.escape(f['id'])+r'">)(.*?)(</tu>)';m=re.search(pat,text,re.S)
+ if not m:raise SystemExit('TMX TU missing: '+f['id'])
+ body=m.group(2); target=html.escape(f['new']['other']).replace('\n','&#10;')
+ body,n=re.subn(r'(<tuv\s+xml:lang="sv"><seg>)(.*?)(</seg></tuv>)',lambda mm:mm.group(1)+target+mm.group(3),body,count=1,flags=re.S)
+ if n!=1:raise SystemExit('Swedish TU segment missing: '+f['id'])
+ text=text[:m.start(2)]+body+text[m.end(2):]
+tmx.write_text(text)
+(P/'README.md').write_text('''# Veyon Swedish review (2026-12-16)\n\nFresh API inventory confirms 6,332 current rows across nine resources, unchanged since the previous API snapshot. Row-by-row review has covered the first 200 rows of the 431-row Add-ons manual. 80 distinct targets were corrected, submitted and confirmed by API readback. A same-value API no-op on row 66 is recorded as unchanged and excluded from the count. The remaining 6,132 rows are pending this row-by-row pass.\n\nReview records are in `reviewed-rows-001.json` through `reviewed-rows-004.json`; coverage is in `review-progress.json`. Verified corrections are maintained in the root TMX `sv-transifex-veyon.tmx` and backed up to `yeager/translations`.\n''')
+print('review ledger rows',len(out),'confirmed corrections',len(fixes),'total',80)

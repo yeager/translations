@@ -1,0 +1,24 @@
+Alla bildfiler som skapas med skärmbildsfunktionen sparas i den här katalogen. Om du vill samla filerna i en central katalog kan du ange en annan sökväg här.
+I den här katalogen kan du lägga en konfigurationsmall för den användarspecifika Veyon Master-konfigurationen. Mallen kan till exempel ange samma placering av datorerna för alla användare. Kopiera :file:`VeyonMaster.json` från en referensanvändares konfigurationskatalog hit om du vill fördefiniera alla inställningar. Du kan också öppna menyn för knappen :guilabel:`Använd anpassad datorplacering` i Veyon Master och välja :guilabel:`Spara datorernas positioner`. Den sparade filen innehåller endast den anpassade datorplaceringen och kan användas som konfigurationsmall.
+Den här inställningen anger hur ofta miniatyrbilderna av datorerna uppdateras i Veyon Master. Ju kortare intervall, desto högre blir processorbelastningen på Veyon Master-datorn och den totala belastningen på nätverket.
+Från och med Veyon 4.8 kan du anpassa kvaliteten på bilddata som överförs mellan klient- och masterdatorer i övervakningsläget för att begränsa bandbreddsanvändningen. Alternativet *Högsta* använder förlustfri bildkodning, vilket var standard före Veyon 4.8. Alternativet *Lägsta* använder JPEG-kodning. Det minskar bandbreddsanvändningen betydligt, men ger tydligt synliga bildartefakter.
+**Förval:** *Medel*
+Välj ett av de tillgängliga bildförhållandena om skärmarna på de övervakade datorerna har olika bildförhållanden och du vill att miniatyrbilderna ska visas på ett enhetligt sätt.
+**Förval:** *Automatiskt*
+Med den här inställningen kan du ange det vågräta och lodräta avståndet mellan miniatyrbilderna.
+Från och med Veyon 4.11.4 anger den här inställningen hur långa dator- och användarnamn under miniatyrbilderna hanteras. Med :guilabel:`Fullständiga namn (förminskar alla miniatyrbilder)` visas hela namnen, vilket kan göra alla miniatyrbilder mindre. Med :guilabel:`Största miniatyrbilder (förkortade namn)` behåller miniatyrbilderna sin storlek och långa namn förkortas med en ellips.
+**Förval:** *Fullständiga namn (förminskar alla miniatyrbilder)*
+Från och med Veyon 4.11.3 kan du dölja skärminnehållet från de övervakade datorerna i övervakningsvyn, till exempel av integritetsskäl. Med :guilabel:`Oskärpa` visas miniatyrbilderna oskarpa. Med :guilabel:`Dold` visas bara en datorikon i stället för skärminnehållet. Inställningen påverkar inte fjärrstyrningsfönster.
+Text under miniatyrbild
+Ange vilken text som ska visas under datorernas miniatyrbilder i övervakningsvyn. Om datornamnet inte är viktigt för användarna kan du i stället visa enbart användarnamnet. Välj mellan :guilabel:`Användar- och datornamn`, :guilabel:`Endast användarnamn`, :guilabel:`Endast datornamn` och :guilabel:`Dator- och användarnamn`.
+**Förval:** *Användar- och datornamn*
+Ange hur datorerna ska sorteras i övervakningsvyn. Om du bara visar användarnamn kan det vara lämpligt att också välja *Endast användarnamn* som sorteringsordning. Med :guilabel:`Endast efternamn` sorteras datorerna efter det sista ordet i den inloggade användarens fullständiga namn (vanligtvis efternamnet) eller efter inloggningsnamnet om fullständigt namn saknas.
+**Förval:** *Dator- och användarnamn*
+Ange bakgrundsfärg för övervakningsvyn.
+Ange färgen på texten som visas under datorernas miniatyrbilder i övervakningsvyn.
+Precis som i övervakningsläget kan du ändra bildkvaliteten i fjärranslutningsfönster för att vid behov begränsa bandbreddsanvändningen.
+**Förval:** *Högsta*
+Det här avsnittet visas bara i den avancerade vyn.
+Källa för datornamn
+Som standard använder Veyon Master datornamnet från den konfigurerade nätverksobjektkatalogen och visar det under miniatyrbilderna, beroende på inställningarna i användargränssnittet. Om datorn saknar ett särskilt datornamn används värdadressen (värdnamnet eller IP-adressen) i stället. Du kan ändra detta genom att välja en annan källa för datornamnet: :guilabel:`Värdadress`, :guilabel:`Klientadress för sessionen`, :guilabel:`Klientnamn för sessionen`, :guilabel:`Värdnamn för sessionen`, :guilabel:`Sessionsmetadata` (se :ref:`RefSessionMetadata`), :guilabel:`Användarens fullständiga namn` eller :guilabel:`Användarens inloggningsnamn`. Klientadressen och klientnamnet avser klientdatorn i en fjärrsession, till exempel en tunn klient.
+Datorns UID-roll

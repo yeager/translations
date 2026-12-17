@@ -1,0 +1,249 @@
+[
+  {
+    "row": 1051,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:f8035c5f524aaab56756dfd6650e28a2:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "Use the :ref:`CommandLineInterface` to upgrade the configuration through the :ref:`upgrade command of the config module <CLIConfigUpgrade>`."
+    },
+    "old": {
+      "other": "Använd :ref:`CommandLineInterface` för att uppgradera konfigurationen genom :ref:`upgrade-kommandot i konfigurationsmodulen <CLIConfigUpgrade>`."
+    },
+    "target": "Använd :ref:`kommandoradsgränssnittet <CommandLineInterface>` för att uppgradera konfigurationen med :ref:`uppgraderingskommandot i config-modulen <CLIConfigUpgrade>`.",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1053,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:62b08615d4018dcb3c29d8164b222971:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "If configuration keys are renamed, the old keys are always kept for compatibility reasons allowing to switch back to a previous version more easily. There'll be a clean up mechanism in a future release which will remove all legacy configuration keys."
+    },
+    "old": {
+      "other": "Om konfigurationsnycklar byter namn sparas alltid de gamla nycklarna av kompatibilitetsskäl, vilket gör det lättare att växla tillbaka till en tidigare version. Det kommer att finnas en uppstädningsmekanism i en framtida version som tar bort alla äldre konfigurationsnycklar."
+    },
+    "target": "Om konfigurationsnycklar byter namn behålls de gamla av kompatibilitetsskäl. Det gör det enklare att återgå till en tidigare version. En framtida version får en rensningsfunktion som tar bort alla föråldrade konfigurationsnycklar.",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1055,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:74fd5559ac4d953d1b014a884bbdbd60:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "Veyon 4.11 adds support for Wayland sessions on Linux through the new PipeWire VNC server plugin. Besides that, the 4.11 series contains numerous improvements for Veyon Master and the file transfer feature as well as extensive security hardening. The most notable changes up to Veyon 4.11.6 are:"
+    },
+    "old": {
+      "other": "Veyon 4.11 lägger till stöd för Wayland-sessioner på Linux genom det nya VNC-serverpluginet för PipeWire. Utöver det innehåller 4.11-serien många förbättringar för Veyon Master och filöverföringsfunktionen samt omfattande säkerhetshärdning. De viktigaste ändringarna till och med Veyon 4.11.6 är:"
+    },
+    "target": "Veyon 4.11 ger Linux stöd för Wayland-sessioner via en ny PipeWire-insticksmodul för VNC-servern. Version 4.11 innehåller också många förbättringar av Veyon Master och filöverföringen samt omfattande säkerhetsförstärkningar. De viktigaste ändringarna till och med Veyon 4.11.6 är:",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1056,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:d2061e83a133c58264b75d38082a22aa:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "Wayland sessions are supported through the new VNC server plugin :guilabel:`Wayland VNC server (PipeWire/XDG Desktop Portal)` (4.11.0). Veyon Server automatically uses the VNC server plugin matching the session type (x11vnc for X11 sessions, PipeWire for Wayland sessions). The user's approval for sharing the screen can optionally be remembered across restarts (4.11.4). On KDE Plasma 6.3 or newer the approval can be granted in advance with the script ``/usr/share/veyon/veyon-preauth-kde.sh``."
+    },
+    "old": {
+      "other": "Wayland-sessioner stöds genom det nya VNC-serverpluginet :guilabel:`Wayland VNC-server (PipeWire/XDG Desktop Portal)` (4.11.0). Veyon Server använder automatiskt det VNC-serverplugin som matchar sessionstypen (x11vnc för X11-sessioner, PipeWire för Wayland-sessioner). Användarens godkännande av skärmdelningen kan valfritt sparas mellan omstarter (4.11.4). På KDE Plasma 6.3 eller senare kan godkännandet ges i förväg med skriptet ``/usr/share/veyon/veyon-preauth-kde.sh``."
+    },
+    "target": "Wayland-sessioner stöds via den nya VNC-serverinsticksmodulen :guilabel:`Wayland VNC-server (PipeWire/XDG Desktop Portal)` (4.11.0). Veyon Server väljer automatiskt en VNC-serverinsticksmodul som passar sessionstypen: x11vnc för X11-sessioner och PipeWire för Wayland-sessioner. Användarens godkännande av skärmdelning kan sparas mellan omstarter (4.11.4). I KDE Plasma 6.3 och senare kan du ge godkännandet i förväg genom att köra skriptet ``/usr/share/veyon/veyon-preauth-kde.sh``.",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1058,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:7cc7e598da4fab680a01dd4975a0754d:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "The authentication of users (logon authentication) no longer uses a setuid helper program. Instead Veyon Server sends the request to Veyon Service via D-Bus, which passes it to the D-Bus-activated systemd service ``veyon-auth-helper.service`` (4.11.5). Since Veyon 4.11.6 authentication requests are limited per calling user."
+    },
+    "old": {
+      "other": "Autentiseringen av användare (inloggningsautentisering) använder inte längre ett setuid-hjälpprogram. Istället skickar Veyon Server förfrågan till Veyon Service via D-Bus, som vidarebefordrar den till den D-Bus-aktiverade systemd-tjänsten ``veyon-auth-helper.service`` (4.11.5). Sedan Veyon 4.11.6 är autentiseringsförfrågningar begränsade per anropande användare."
+    },
+    "target": "Användarautentiseringen (inloggningsautentiseringen) använder inte längre ett setuid-hjälpprogram. I stället skickar Veyon Server begäran till Veyon Service via D-Bus. Tjänsten vidarebefordrar den till den D-Bus-aktiverade systemd-tjänsten ``veyon-auth-helper.service`` (4.11.5). Från och med Veyon 4.11.6 begränsas antalet autentiseringsbegäranden per användare som anropar tjänsten.",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1060,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:bcca9f207587da38f28f31140dbc74fc:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "The new :guilabel:`Grid sizing mode` setting allows choosing between full-length labels and maximized thumbnails with truncated labels (4.11.4)."
+    },
+    "old": {
+      "other": "Den nya inställningen :guilabel:`Storleksläge för rutnät` gör det möjligt att välja mellan etiketter i full längd och maximerade miniatyrbilder med avkortade etiketter (4.11.4)."
+    },
+    "target": "Den nya inställningen :guilabel:`Rutnätsstorlek` låter dig välja mellan att visa fullständiga namn, vilket förminskar miniatyrbilderna, och att visa största möjliga miniatyrbilder med förkortade namn (4.11.4).",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1061,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:2d7275e2f2da75759e507dc826117b77:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "The new display label :guilabel:`Computer and user name` is available (4.11.5)."
+    },
+    "old": {
+      "other": "Den nya visningsetiketten :guilabel:`Dator och användarnamn` finns tillgänglig (4.11.5)."
+    },
+    "target": "Från och med Veyon 4.11.5 kan texten :guilabel:`Dator- och användarnamn` visas under miniatyrbilden.",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1062,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:c2a4e89ac63dc230a626e6f83f80a870:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "The identity entered by a user in a guest session is cached by Veyon Server until the session ends or the server is restarted. The new action :guilabel:`Identify users` asks users in guest sessions to identify themselves again (4.11.5)."
+    },
+    "old": {
+      "other": "Den identitet som en användare anger i en gästsession cachas av Veyon Server tills sessionen avslutas eller servern startas om. Den nya åtgärden :guilabel:`Identifiera användare` ber användare i gästsessioner att identifiera sig igen (4.11.5)."
+    },
+    "target": "Veyon Server lagrar tillfälligt den identitet som en användare anger i en gästsession. Identiteten behålls tills sessionen avslutas eller servern startas om. Den nya åtgärden :guilabel:`Identifiera användare` ber användare i gästsessioner att identifiera sig igen (4.11.5).",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1063,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:92c80666799e26ebd10c377acc15d401:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "Source and destination directories can be chosen at runtime in the file transfer and file collect dialogs (4.11.0). The new option :guilabel:`Allow master to choose the destination directory` allows disabling this for distributed files (4.11.5)."
+    },
+    "old": {
+      "other": "Käll- och målkataloger kan väljas vid körning i dialogrutorna för filöverföring och filinsamling (4.11.0). Det nya alternativet :guilabel:`Tillåt Veyon Master att välja målkatalog` gör det möjligt att inaktivera detta för distribuerade filer (4.11.5)."
+    },
+    "target": "I dialogrutorna för filöverföring och filinsamling kan du välja käll- och målkatalog vid körning (4.11.0). Med det nya alternativet :guilabel:`Tillåt Veyon Master att välja målkatalog` kan du inaktivera valet av målkatalog för distribuerade filer (4.11.5).",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1067,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:060f1b4ff44d706315731bb5f0ae3cbc:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "The synchronization of demo clients has been reworked and the default framebuffer update interval of the demo server has been reduced to 50 ms (4.11.1)."
+    },
+    "old": {
+      "other": "Synkroniseringen av demoklienter har omarbetats och demoserverns standardintervall för uppdatering av bildbufferten har minskats till 50 ms (4.11.1)."
+    },
+    "target": "Synkroniseringen av demoklienterna har gjorts om, och demoserverns standardintervall för uppdatering av bildrutebufferten har kortats till 50 ms (4.11.1).",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1070,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:db8bf229a49af7429588a68d887619f7:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "Rich text is sanitized before it is displayed: only allowed tags, only http(s) and mailto links and a limited length are accepted (4.11.6)."
+    },
+    "old": {
+      "other": "Formaterad text rensas innan den visas: endast tillåtna taggar, endast http(s)- och mailto-länkar och en begränsad längd accepteras (4.11.6)."
+    },
+    "target": "Formaterad text saneras innan den visas. Endast tillåtna taggar och länkar av typen http(s) eller mailto godtas, och textlängden är begränsad (4.11.6).",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1074,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:0320e98f55e6e399e97b5df0ad88fd82:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "The installer no longer blocks silent installations with message boxes and returns exit code 1 if importing the configuration via ``/ApplyConfig`` failed and 740 if it is run without administrator privileges (4.11.6)."
+    },
+    "old": {
+      "other": "Installationsprogrammet blockerar inte längre tysta installationer med meddelanderutor och returnerar slutkoden 1 om importen av konfigurationen via ``/ApplyConfig`` misslyckades och 740 om det körs utan administratörsbehörighet (4.11.6)."
+    },
+    "target": "Installationsprogrammet blockerar inte längre tysta installationer med meddelanderutor. Det returnerar avslutningskod 1 om konfigurationen inte kunde importeras via ``/ApplyConfig`` och kod 740 om installationsprogrammet körs utan administratörsbehörighet (4.11.6).",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1078,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:872e230400c739aeb03721e8f7801beb:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "HTTPS with Qt 6.8 or newer has been fixed. TLS 1.3 is enforced and the full certificate chain is loaded (4.11.6)."
+    },
+    "old": {
+      "other": "HTTPS med Qt 6.8 eller senare har åtgärdats. TLS 1.3 krävs och hela certifikatkedjan läses in (4.11.6)."
+    },
+    "target": "HTTPS-stödet för Qt 6.8 och senare har rättats. TLS 1.3 används alltid och hela certifikatkedjan läses in (4.11.6).",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1082,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:4359fa1e7c2c104baf8301e94a604c7e:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "The VNC and Veyon protocol handling has been hardened, e.g. through size limits for authentication messages."
+    },
+    "old": {
+      "other": "Hanteringen av VNC- och Veyon-protokollen har härdats, t.ex. genom storleksgränser för autentiseringsmeddelanden."
+    },
+    "target": "Säkerheten i hanteringen av VNC- och Veyon-protokollen har stärkts, till exempel med storleksgränser för autentiseringsmeddelanden.",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1083,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:c4c53dbc89cd2e8543661b119981f3e7:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "Feature workers have to authenticate when connecting to Veyon Server."
+    },
+    "old": {
+      "other": "Funktionsprocesser (feature workers) måste autentisera sig när de ansluter till Veyon Server."
+    },
+    "target": "Funktionsprocesser måste autentisera sig när de ansluter till Veyon Server.",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1085,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:8c2ce6cb1fb2bcf624ebefe794b1034a:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "Path traversal in file transfers and unsafe truncation of files via symbolic links or reparse points are prevented (4.11.5)."
+    },
+    "old": {
+      "other": "Katalogtraversering (path traversal) vid filöverföringar och osäker trunkering av filer via symboliska länkar eller reparse points förhindras (4.11.5)."
+    },
+    "target": "Katalogtraversering vid filöverföring förhindras, liksom osäker trunkering av filer via symboliska länkar eller omdirigeringspunkter (4.11.5).",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1092,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:777acae194fe7b608ef5280fd91c45f6:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "Since Veyon 4.11.5 plugins and add-ons are only loaded if they have been built for exactly the same Veyon version (major, minor and patch version). Otherwise the message \"plugin … is incompatible with this Veyon version and was not loaded\" is logged. Therefore always upgrade add-ons together with Veyon."
+    },
+    "old": {
+      "other": "Sedan Veyon 4.11.5 läses insticksmoduler och tillägg endast in om de har byggts för exakt samma Veyon-version (major-, minor- och patchversion). Annars loggas meddelandet \"insticksmodul … is incompatible with this Veyon version and was not loaded\". Uppgradera därför alltid tilläggen tillsammans med Veyon."
+    },
+    "target": "Från och med Veyon 4.11.5 läses insticksmoduler och tillägg bara in om de har byggts för exakt samma Veyon-version, inklusive huvud-, del- och korrigeringsversion. Annars loggas meddelandet \"plugin … is incompatible with this Veyon version and was not loaded\". Uppgradera därför alltid tilläggen samtidigt med Veyon.",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1094,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:998aa005cd6f91e9b392453ba7bc1902:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "Since Veyon 4.11.1 all configuration migration steps are executed when upgrading across several minor versions. Previously only the first step was executed."
+    },
+    "old": {
+      "other": "Sedan Veyon 4.11.1 utförs alla migreringssteg för konfigurationen vid uppgradering över flera minor-versioner. Tidigare utfördes endast det första steget."
+    },
+    "target": "Från och med Veyon 4.11.1 utförs alla konfigurationsmigreringar när du uppgraderar över flera delversioner. Tidigare utfördes bara det första migreringssteget.",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  },
+  {
+    "row": 1099,
+    "translation_id": "o:veyon-solutions:p:veyon:r:admin-manual:s:7645a9990df8daced92bfbbd59d4d3e9:l:sv",
+    "resource": "o:veyon-solutions:p:veyon:r:admin-manual",
+    "source": {
+      "other": "Since"
+    },
+    "old": {
+      "other": "Sedan"
+    },
+    "target": "Från",
+    "basis": "Manual row-by-row review of Veyon 4.11 release notes; preserve command/log literals, use Swedish UI and plugin terminology, and check technical accuracy."
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "row": 152,
+    "target": "Därefter måste du ange vilken klienthemlighet eller vilket certifikat Entra ID Connector ska använda för att autentisera sig mot Azure-molnet. Öppna sidan :guilabel:`Certifikat och hemligheter` och klicka på :guilabel:`Ny klienthemlighet`. Ge hemligheten ett namn och ange när den ska upphöra att gälla. Välj inte en alltför kort giltighetstid, eftersom du då måste skapa en ny hemlighet och konfigurera om Veyon varje gång en klienthemlighet löper ut:"
+  },
+  {
+    "row": 153,
+    "target": "Skapa en klienthemlighet för Veyon Entra ID Connector – steg 1"
+  },
+  {
+    "row": 157,
+    "target": "Du kan nu kontrollera att klientorganisations-ID:t, program-ID:t och klienthemligheten är korrekta genom att klicka på knappen :guilabel:`Testa åtkomst`."
+  },
+  {
+    "row": 159,
+    "target": "Klientcertifikat är ett bra alternativ till klienthemligheter. Då kan du lagra hemligheten på en viss plats och själv ange åtkomstbehörigheterna där. Annars lagras klienthemligheten krypterad i Veyon-konfigurationen."
+  },
+  {
+    "row": 160,
+    "target": "Om du vill använda ett klientcertifikat laddar du upp det på sidan :guilabel:`Certifikat och hemligheter` för programregistreringen. Ändra :guilabel:`Typ av klientautentiseringsuppgift` till :guilabel:`Klientcertifikat med privat nyckel i fil` och ange :guilabel:`Sökväg till klientcertifikatet`. Filen måste vara i PEM-format och innehålla både certifikatet och den okrypterade privata nyckeln."
+  },
+  {
+    "row": 162,
+    "target": "Följande ytterligare inställningar finns i avsnittet :guilabel:`Grundläggande inställningar`:"
+  },
+  {
+    "row": 165,
+    "target": "Tidsgräns för svar"
+  },
+  {
+    "row": 169,
+    "target": "Det högsta antalet objekt som returneras per resultatsida. Från och med Veyon Add-ons 4.11.6 hämtas alla resultatsidor, så alla objekt läses in oavsett den här inställningen. Till och med Veyon Add-ons 4.11.5 returnerade varje fråga högst 300 objekt (standardvärdet), vilket gjorde att större kataloger visades ofullständigt. Inställningen visas endast i visningsläget :guilabel:`Avancerat`."
+  },
+  {
+    "row": 171,
+    "target": "Knappen :guilabel:`Öppna frågekonsolen` öppnar en dialogruta där du kan köra valfria frågor mot Microsoft Graph med de konfigurerade autentiseringsuppgifterna. Det underlättar när du utvecklar filter och kontrollerar attribut."
+  },
+  {
+    "row": 172,
+    "target": "Åtkomsttoken hämtas med den första frågan. Från och med Veyon Add-ons 4.11.6 förnyas den automatiskt innan den löper ut, så att Veyon Master kan köras länge utan att åtkomsten till Entra ID går förlorad."
+  },
+  {
+    "row": 174,
+    "target": "Det sista viktiga steget är att ställa in behörigheter för det registrerade programmet, så att Entra ID Connector kan läsa nödvändig information från Entra ID. Gå till sidan :guilabel:`API-behörigheter`, klicka på knappen :guilabel:`Lägg till en behörighet` och välj :guilabel:`Microsoft Graph`:"
+  },
+  {
+    "row": 176,
+    "target": "Nu väljer du de behörigheter som behövs. Välj :guilabel:`Programbehörigheter`, sök efter behörigheten ``Device.Read.All`` och markera den:"
+  },
+  {
+    "row": 178,
+    "target": "Upprepa steget för behörigheterna ``Group.Read.All``, ``GroupMember.Read.All`` och ``User.Read.All``. Om enheterna hanteras med Microsoft Intune och MAC-adresserna ska hämtas därifrån lägger du också till behörigheten ``DeviceManagementManagedDevices.Read.All``. Om du vill använda *Class teams* eller *Class groups* som platser (platsmappningsläget :guilabel:`Använd grupper av användare med tillhörande Intune-enheter`) behöver du även behörigheten ``Member.Read.Hidden``. När du har markerat alla behörigheter klickar du på :guilabel:`Lägg till behörigheter`."
+  },
+  {
+    "row": 179,
+    "target": "Bevilja slutligen administratörsmedgivande för behörigheterna genom att klicka på :guilabel:`Bevilja administratörsmedgivande för <YOUR-ORGANIZATION>`."
+  },
+  {
+    "row": 182,
+    "target": "Med filter kan du välja vilka objekt (enheter, användare och grupper) som ska hämtas och göras tillgängliga i Veyon. Vilka filter du behöver beror främst på hur objekten är ordnade i din Entra ID-instans och vilka objekt Veyon behöver. Om du till exempel använder säkerhetsgrupper som platser (rum) kan du anpassa :guilabel:`Filter för enhetsgrupper` så att bara grupper vars namn börjar med ``Room`` används som platser. Ett lämpligt filter är då ``startsWith(displayName, 'Room')``."
+  },
+  {
+    "row": 185,
+    "target": "I det här avsnittet kan du konfigurera hur vissa enhetsegenskaper hämtas. Visningsnamnet används alltid som datornamn, medan värdnamnet och MAC-adressen kan hämtas på olika sätt."
+  },
+  {
+    "row": 188,
+    "target": "MAC-adresskälla"
+  },
+  {
+    "row": 189,
+    "target": "Veyon använder MAC-adresser för att starta datorer med `Wake-on-LAN <https://en.wikipedia.org/wiki/Wake-on-LAN>`_. Om du vill använda funktionen kan du lagra varje enhets MAC-adress i ett lämpligt attribut (till exempel ett utökat attribut) och ange attributets namn i fältet :guilabel:`MAC-adressattribut`. Om enheterna hanteras med Microsoft Intune kan du i stället välja att använda Ethernet- eller Wi-Fi-adresserna som lagras där. Beroende på inställningen hämtas bara Ethernet-adressen, bara Wi-Fi-adressen eller båda. Om båda hämtas prioriteras den första; den andra används endast om den första saknas. Glöm inte att lägga till API-behörigheten ``DeviceManagementManagedDevices.Read.All``."
+  },
+  {
+    "row": 191,
+    "target": "I Veyon grupperas alla datorer efter plats (rum). Välj ett lämpligt mappningsläge för att gruppera enheterna som hämtas från Entra ID:"
+  },
+  {
+    "row": 193,
+    "target": "Välj det här läget om enheterna tillhör grupper (till exempel säkerhetsgrupper) som motsvarar olika platser. Det här är standardläget och det rekommenderade tillvägagångssättet, eftersom det är enkelt att skapa en grupp för varje rum i Entra ID och lägga till motsvarande enheter i grupperna. Du behöver troligen anpassa :guilabel:`Filter för enhetsgrupper` i avsnittet :guilabel:`Filter`, så att bara dessa grupper (till exempel de vars namn börjar med ``Room``) visas som platser. Du kan också ange vilket :guilabel:`Gruppattribut som ska användas som platsnamn`. Som standard används gruppens visningsnamn."
+  },
+  {
+    "row": 195,
+    "target": "I stället för platsbaserade grupper kan du lagra varje dators plats i ett attribut, till exempel ett utökat attribut. Ange i så fall attributets namn i :guilabel:`Enhetens platsattribut`."
+  },
+  {
+    "row": 197,
+    "target": "Om värdnamnen innehåller rummets eller platsens namn kan Entra ID Connector hämta platsnamnet ur dem. Det görs genom att använda ett reguljärt uttryck på värdnamnen. Den första fångstgruppen i uttrycket används sedan som platsnamn eller datornamn."
+  },
+  {
+    "row": 198,
+    "target": "Om värdnamnen till exempel har formatet ``r<ROOM-NUMBER>-c<COMPUTER-NUMBER>`` (t.ex. ``r101-c01.example.org``) kan du använda följande reguljära uttryck för att hämta platsnamnet:"
+  },
+  {
+    "row": 200,
+    "target": "Den första fångstgruppen (inom parentes) fångar allt fram till det första bindestrecket. Platsen som visas i Veyon Master blir då ``r101``."
+  }
+]

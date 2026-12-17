@@ -1,0 +1,20 @@
+Anslutningsgränsen har nåtts
+Från och med Veyon 4.11.1 är antalet samtidiga anslutningar till en Veyon Server begränsat (inställningen :guilabel:`Maximalt antal samtidiga serveranslutningar` i avsnittet :ref:`RefServiceGeneral`, standardvärde *128*). Om gränsen nås kan du höja den vid behov. Om du vill tillåta ett obegränsat antal anslutningar anger du *0*.
+Problem med tidssynkronisering
+Vid :ref:`inloggningsautentisering <ConfLogonAuthentication>` måste operativsystemet kunna autentisera användare tillförlitligt på alla fjärrdatorer. Särskilt i AD-/Kerberos-baserade miljöer kan autentiseringen bli opålitlig om systemklockan inte är synkroniserad med domänkontrollanten eller autentiseringsservern och avviker mycket. Kontrollera därför att tidssynkroniseringen är rätt konfigurerad och fungerar om Veyon ibland inte kan ansluta.
+Inställningar sparas/laddas inte korrekt
+Efter en uppgradering av Veyon kan vissa konfigurationsnycklar i sällsynta fall bli felaktiga och behöva återskapas. Då kan inställningar sluta sparas eller läsas in korrekt. Öppna den berörda konfigurationssidan i Veyon Configurator, ändra en inställning på sidan och klicka på :guilabel:`Verkställ`. Då återskapas de saknade nycklarna.
+Platser och datorer från LDAP-katalogen visas inte i Veyon Master
+Försäkra dig om att:
+:ref:`nätverksobjektkatalogen <RefNetworkObjectDirectory>` på konfigurationssidan :guilabel:`Allmänt` är inställd på *LDAP*
+LDAP-integreringstesterna :guilabel:`Lista alla datorer på en viss plats` och :guilabel:`Lista alla platser` fungerar och returnerar rätt objekt
+på konfigurationssidan :guilabel:`Master` är alla alternativ för att finjustera beteendet inställda på sina standardvärden
+Det går inte att välja aktuell plats automatiskt
+Om :ref:`alternativet för automatiskt val av aktuell plats <RefAutoSelectLocation>` är aktiverat men inte fungerar när Veyon Master startas, kontrollerar du först att huvuddatorn också finns med som dator för den aktuella platsen i :ref:`nätverksobjektkatalogen <RefNetworkObjectDirectory>`.
+Om problemet kvarstår trots att alla poster i nätverksobjektkatalogen är korrekta beror det oftast på DNS-konfigurationen i nätverket. Kontrollera att datornamnen kan slås upp till IP-adresser och att omvända uppslagningar av IP-adresser ger motsvarande datornamn. De flesta operativsystem har DNS-verktyget ``nslookup`` för detta. Kör det med den lokala datorns namn som argument; då ska en giltig IP-adress visas. Kör sedan verktyget igen med IP-adressen som argument. Då ska datornamnet visas.
+Om funktionen fortfarande inte fungerar trots att DNS är korrekt konfigurerat, kan du i nästa steg ställa in :ref:`loggnivån <RefLoglevel>` på den högsta nivån (*felsökningsmeddelanden och allt annat*). Starta sedan om Veyon Master och sök efter fler felorsaker i loggfilen ``VeyonMaster.log`` i :ref:`loggfilskatalogen <RefLogFileDirectory>`. Raderna med meddelandena *”initializing locations”* och *”found locations”* visar vilka värddatornamn och IP-adresser som användes för att fastställa platsen och vilka platser som sedan identifierades utifrån dessa uppgifter.
+Om alternativet :ref:`Visa endast aktuell plats <RefShowCurrentLocationOnly>` är aktiverat och huvuddatorns plats inte kan fastställas, visas meddelandet *Location detection failed* när Veyon Master startas. Från och med Veyon 4.10 visas då inga platser eller datorer. Orsakerna är desamma som ovan.
+Skärmlåset kan förbikopplas via Ctrl+Alt+Del
+För att helt blockera alla tangenttryckningar och kortkommandon i skärmlåsläget måste du starta om datorn efter att du har installerat Veyon i Windows. Utan en omstart är den Veyon-specifika drivrutinen för inmatningsenheter ännu inte aktiv och tangenttryckningar kan inte fångas upp.
+I demoläget visas bara en svart skärm eller ett fönster med en blå laddningsindikator på klientdatorerna
+användaren av Veyon Master har åtkomst till sin egen dator (det vill säga den lokala Veyon Service). Om du använder :ref:`nyckelfilsautentisering <ConfKeyFileAuthentication>` ska du se till att den publika nyckeln har installerats på både elev- **och** lärardatorerna.

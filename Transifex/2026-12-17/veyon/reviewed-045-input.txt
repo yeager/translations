@@ -1,0 +1,41 @@
+Meddelanden i loggfiler, särskilt felsökningsmeddelanden, är nu mycket mer begripliga.
+Demo: Skärmarna i Demo-menyn visas nu med faktiska hårdvarunamn och uppgifter om anslutningstyp och anslutningsindex.
+LDAP: Hämtning av gruppmedlemmar fungerar nu även när alternativet för nästlade grupper är aktiverat.
+TextMessage: Eleverna kan nu markera och kopiera hela textmeddelandet eller delar av det.
+TextMessage: Eleverna kan nu skriva och skicka formaterad text, till exempel text med hyperlänkar.
+RemoteAccess: För fjärrdatorer med flera skärmar har en knapp med en meny för skärmval lagts till.
+RemoteAccess (fjärråtkomst): Fjärranvändarens inloggningsnamn visas i fönstrets namnlist om det fullständiga namnet inte är tillgängligt.
+Webb-API: Sökning efter rubrikfält, till exempel anslutningens UID, tar nu inte hänsyn till skillnaden mellan stora och små bokstäver.
+Ordningen på parametrarna för verktyget ``ping`` har förbättrats.
+Ett regressionsfel i Veyon 4.6.0 har åtgärdats, så att sökning efter datorer och användare åter är skiftlägesokänslig.
+Styrmeddelanden mellan datorer skickas nu asynkront. Det förbättrar prestandan och gör programmet snabbare att reagera, samtidigt som processorbelastningen minskar.
+När programmet stängs stoppas nu alla funktioner på elevdatorerna. Programmet väntar sedan tills alla tillhörande styrmeddelanden har skickats.
+En ny filterknapp visar endast datorer där användare är inloggade.
+I dialogrutor där du bekräftar åtgärder, till exempel att stänga av datorer, framhävs *ALLA* datorer bara om samtliga datorer är valda.
+Om användarens fullständiga namn finns tillgängligt visas det i verktygstipset i första hand.
+Styrning av bildrutebuffertens uppdateringsfrekvens på serversidan har lagts till, vilket förbättrar prestandan och gör programmet snabbare att reagera.
+Ett uttryckligt initieringssteg för WinSock har lagts till för att förhindra nätverksproblem.
+Servicehanteringen har gjorts robustare.
+Windows ICMP-API:t används nu för att skicka ping till datorer i stället för att anropa det externa verktyget ``ping``.
+Flera tredjepartsbibliotek har uppdaterats (ögonblicksversionen av Qt 5.12.12, TurboJPEG 2.1.2 och ögonblicksversionen av OpenLDAP 2.5.10).
+Även om kärnan och nätverkslagret har ändrats är regressionsrisken liten till måttlig, eftersom de flesta funktionerna inte har berörts. För att få del av prestandaförbättringarna bör både lärar- och elevdatorer uppgraderas till Veyon 4.7.
+Eftersom det underliggande LDAP-biblioteket har uppdaterats bör du kontrollera att Veyon 4.7 fortfarande kan hämta all relevant information från din LDAP- eller AD-server.
+Den största nyheten i Veyon 4.6 är att modulen för fjärråtkomst har gjorts om så att den återanvänder datoranslutningen från huvudfönstret. Då får användaren direkt åtkomst till datorn när fjärrstyrning eller visning startas, utan att behöva vänta på att anslutningen upprättas, vilket tidigare kunde ta flera sekunder. Användaren kan också hålla ned vänster musknapp på en dator för att visa dess skärm i helskärmsläge och i realtid tills knappen släpps. Veyon CLI har fått två nya moduler för att hantera insticksmoduler och funktioner. Därmed kan Veyon-funktioner startas och stoppas via kommandoraden, till exempel i skript och automatiseringsuppgifter. I Linux har Veyon Service förbättrats avsevärt så att Veyon Server-instanser startas och stoppas tillförlitligare när sessioner ändras, till exempel vid in- och utloggning. Windows har, utöver lägena *enkel session* och *flera sessioner*, fått läget *aktiv session*, som startar en enda Veyon Server-instans för den aktiva lokala sessionen eller fjärrsessionen. Det är användbart när vissa elever är inloggade lokalt medan andra ansluter hemifrån via RDP till datorer som inte används.
+Eftersom bara några få specifika moduler har ändrats eller förbättrats är den allmänna regressionsrisken ganska låg. Linux-användare rekommenderas särskilt att uppgradera snart för att lösa problem med Veyon Service.
+Protokollfel under den inledande autentiseringen hanteras nu tillförlitligare. Det löser problem som kan uppstå vid oavsiktlig anslutning till inkompatibla servrar.
+Modulerna ``plugin`` och ``feature`` har lagts till.
+Insticksmodulerna ``config`` och ``shell`` har integrerats som statiska moduler.
+Skrivbordstjänster: Funktionen *Kör program* har bytt namn till *Starta program*.
+Fjärråtkomst: Fjärrpekaren används inte längre i visningsläget, vilket förebygger återkommande bildartefakter.
+Kontroll av användarsessioner: Sessioner utan användare, till exempel sessioner för skärmhanteraren eller inloggningsskärmen, avslutas inte längre när användare loggar ut.
+Webb-API: En felkod har lagts till för att rapportera protokollfel som uppstår vid anslutning till Veyon Server.
+Webb-API: Anslutningsgränsen upprätthålls redan på HTTP-servernivå, så att felet om nådd anslutningsgräns rapporteras korrekt i stället för att tidsgränsen löper ut.
+Webb-API: Ping hoppas över för värdar som det inte gick att upprätta någon anslutning till. Det gör att en högre anslutningsgräns kan användas i Linux när antalet öppna filbeskrivare är begränsat.
+Stöd för delat minne (SHM) identifieras nu tillförlitligare.
+Utloggning av användare initieras nu korrekt via den sessionshanterare som gäller för skrivbordsmiljön. ``systemd-logind`` används endast som reserv. Det löser problemet där skärmhanteraren, särskilt GDM3, inte visades igen efter utloggning.
+Omstart och avstängning via ``systemd-logind`` har förbättrats. Den sessionshanterare som gäller för skrivbordsmiljön används nu endast som reserv. Programmen för omstart och avstängning används inte längre.
+Datorns visningsnamn visas nu tillsammans med värdnamnet i datorns verktygstips.
+När du håller ned vänster musknapp på en dator visas dess skärm i helskärmsläge och i realtid.
+För Linux-klienter visas *[ingen användare]* som användarnamn i stället för skärmhanterarens användarnamn.
+Värdnamn för anslutna datorer, som visas i verktygstipset för ikonen i systemfältet, slås nu upp med omvänd DNS i bakgrunden så att anslutningarna fortsätter att reagera snabbt.
+Det nya *aktiva sessionsläget* har implementerats.
