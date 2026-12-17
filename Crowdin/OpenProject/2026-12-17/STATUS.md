@@ -81,3 +81,13 @@
 - Local complete YAML parses and preserves the source key structure. l10n-lint (no `--gtk`): 0 errors/0 warnings; Hunspell `sv_SE`: 0 unknown words; svlang: 79/79 strings, average 10.0/10, 0 flags; writing rules: 0 errors; TBX: 5 terms, 0 misses; Crowdin preflight QA: 0 issues on changed forms. Placeholder, plural, markup, and newline comparisons passed; no TM candidates were accepted automatically.
 - Crowdin native source download and language build returned HTTP 403. Full English source was fetched once from the official OpenProject `dev` branch; the full Swedish review catalog was reconstructed from all paginated Crowdin API records and is labeled accordingly. It is not a native target export.
 - Current project inventory after this component: 1,172 missing phrases across 43 incomplete files (144 total), no workflow. Exact archived pre/post state, full files, QA results, receipts, and the denied deletion response are under `Budgets/dev-2026-12-17/`.
+
+
+### OpenProject `/release/documents/config/locales/en.yml` (2026-12-17)
+
+- Senaste stabila release: OpenProject 18.0.2 (2026-12-09), verifierad mot officiell release/tagg. Fil 8757 var aktiv utan arbetsflöde. Före: 2/6 fraser, 12/51 ord (23 %), 2 QA-fel. Efter: 6/6 fraser, 51/51 ord (100 %), QA 4 godkända kontroller och 2 dokumenterade stavningsflaggor.
+- 4 nya strängar och 2 rättningar av befintlig svenska skickades. Alla 6 direkta API-återläsningar och aktuella svenska poster matchar den granskade texten exakt. Inga godkännanden finns ännu.
+- Validering: YAML och nyckelstruktur passerade; l10n-lint utan `--gtk` 0 fel/varningar; svlang 6/6 utan flaggor; skrivregler passerade; TBX 7 termer/0 missar; platshållare, pluraler, markup och radbrytningar passerade. Crowdin/Hunspell markerade endast `OpenProject` (produktnamn) och `tokenen` (korrekt böjning), dokumenterade i komponentrapporten. TM-kandidater granskade, inga automatiskt godtagna.
+- Native Crowdin-filhämtning returnerade HTTP 403. Kompletta engelska och svenska referensfiler hämtades från officiell tagg; hela granskad `sv.yml` finns med, och ändringsdiffen omfattar sex rader.
+- Projektstatus efteråt: 11 093/12 261 fraser översatta; 1 168 saknade över 42 ofärdiga filer (144 filposter).
+- Underlag: `Crowdin/OpenProject/2026-12-17/DocumentsRelease/`.
