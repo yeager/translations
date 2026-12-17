@@ -97,3 +97,15 @@
 - Projektstatus: 11 099/12 261 → 11 100/12 261 översatta; 1 162 → 1 161 saknade; 40 → 39 ofärdiga filer (144 filposter). Inga blockerare för uppladdningen.
 - Crowdin nekar native filhämtning med HTTP 403. Kompletta engelska och svenska referensfiler hämtades från officiell `dev`-commit.
 - Arkiv: `Crowdin/OpenProject/2026-12-17/OneString-RepositoriesJS/` i `github/yeager/translations`.
+
+
+### OpenProject – `/dev/grids/config/locales/en.yml` (2026-12-17)
+
+- Senaste stabila release: OpenProject 18.0.2 (2026-12-09), kontrollerad mot GitHub releases API. Källgren `dev`, commit `32a02a5965f71f08641c94e085887c1a0fdf9e61`. Fil 7673 aktiv utan arbetsflöde. Före: 29/30 fraser, 85/89 ord; efter: 30/30, 89/89 (100 %).
+- Radgranskade alla 30 synliga källsträngar och 33 översättningsformer. 1 ny pluralsträng (2 former) och 8 rättningar av befintlig svenska. Ändringarna omfattar felöversättningen `nätet` → `rutnätet`, oöversatta `Widgets`, terminologin för underobjekt och ett bättre Gantt-schema-namn.
+- Alla 10 API-former lästes tillbaka direkt och stämde exakt. En separat kontroll av hela den synliga filen verifierade 30/30 aktuella Crowdin-värden mot den granskade filen.
+- Validering: YAML och nyckelstruktur passerade; l10n-lint (33 fullformulär, 10 deltaformer) 0 fel/varningar; svlang 33 former, skrivregler passerade; TBX 4 kontexttermer/0 missar; variabler `%{grid_name}` och `%{count}`, pluralformer, markup, URL:er och radbrytningar bevarade. Hunspell/Kvalitetsundantag för `Gantt-schema` dokumenterat. TM granskade 23 filer; 0 träffar accepterades automatiskt.
+- Crowdin QA efteråt: 28 godkända/2 fel av 30 kontroller. De två bestående posterna är en äldre dubbelpost för `Omfattning` (texten korrekt) och stavningsflaggan för korrekt svensk term `Gantt-schema`; båda dokumenterade. QA-förkontroll före uppladdningen hade inga andra problem.
+- Projektstatus: 11 100/12 261 → 11 101/12 261; 1 161 → 1 160 saknade; 39 → 38 ofärdiga filer (144 totalt).
+- Native Crowdin-nedladdning gav HTTP 403. Kompletta engelska och svenska filer hämtades en gång från officiell `dev`-commit. Två dolda/duplicerade poster ingick inte i de 30 synliga strängarna och ändrades inte.
+- Arkiv: `Crowdin/OpenProject/2026-12-17/OneString-GridsDev/` i `github/yeager/translations`.
