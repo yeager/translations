@@ -1,9 +1,9 @@
 # Wiki.js Swedish localization review – 2026-12-17
 
-Wiki.js 3.10.1 was released 2026-12-16. The reviewed source is the corresponding upstream tag, commit `9418902116980d4ec2441252327c965c2be11f4c`; latest release was checked again through GitHub's `/repos/Requarks/wiki/releases/latest` API.
+Wiki.js 3.10.1 was released 2026-12-16. The reviewed source is the corresponding upstream tag, commit `9418902116980d4ec2441252327c965c2be11f4c`; latest release was checked through GitHub's `/repos/Requarks/wiki/releases/latest` API.
 
-Crowdin project 921805 has an active `/app.json` file 2 with no workflow. Batches 04–13 add 750 new Swedish translations and correct four entries in batch 05. Progress rose from 5,042/6,395 to 5,792/6,395; 603 strings remain untranslated and none are approved.
+Crowdin project 921805 has an active `/app.json` file 2 with no workflow. Batches 04–14 add 825 new Swedish translations and correct four entries in batch 05. Progress rose from 5,042/6,395 to 5,867/6,395; 528 strings remain untranslated and none are approved.
 
 Each batch directory contains reviewed strings, PO/diff, API preflight and receipts, validation, QA, terminology checks and spelling exceptions. `day-snapshot` contains original paginated API source and Swedish translation snapshots plus versioned complete review catalogs. Crowdin denied direct source-file and build downloads with HTTP 403, so the complete catalog is explicitly marked as reconstructed from API snapshots and exact upload receipts, not as a native export.
 
-The project remains in progress; ten batches are archived.
+The project remains in progress; eleven batches are archived.
