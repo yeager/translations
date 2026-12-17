@@ -1,7 +1,7 @@
 # Audacity 4 Swedish row review
 
-Fresh Transifex API inventory for `o:audacity:p:audacity:r:audacity4` contains 4418 Swedish rows. 1870 have been reviewed and API-readback verified; 2548 remain. This includes 1670 rows whose exact source and current target match the reviewed Audacity 3 PO, plus 200 individually reviewed rows from the new untranslated queue.
+Fresh Transifex API inventory for `o:audacity:p:audacity:r:audacity4` contains 4418 Swedish rows. 1922 have been reviewed and API-readback verified; 2496 remain. This includes 1670 rows whose exact source and current target match the reviewed Audacity 3 PO, plus 252 individually reviewed rows.
 
-The Audacity 4.0.2 release is current. The latest full API snapshot has 42 empty targets. Batches 001–004 were submitted and read back; their terminal-punctuation checks are clean. The batches have no svlang writing-rule or anglicism findings. Batch 001 has a documented internal punctuation exception in a long Nyquist error and a translator-credit length warning; no terminal-stop mismatch.
+All 0 untranslated targets have been filled and read back. Batches 001–005 have clean `inconsistent-punctuation` checks; exact terminal punctuation is compared, with `...` and `…` treated as equivalent. l10n-lint, svlang, Hunspell and placeholder checks are archived alongside each batch.
 
-`reviewed-rows-all.json` and `review-progress.json` track coverage. Batch artifacts include source, context, old target, reviewed target, API actions and readback. The Audacity Transifex TMX is kept at the root of `yeager/swedish-tm`.
+`reviewed-rows-all.json` and `review-progress.json` track row coverage. Batch artifacts include source, context, old target, reviewed target, API actions and readback. The Audacity Transifex TMX is kept at the root of `yeager/swedish-tm`.
