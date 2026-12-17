@@ -31,6 +31,8 @@ företräde framför en generell termträff.
 | Number of builders | Antal byggare | Kort rubrikform. |
 | %(splashShape)s Splash | %(splashShape)s stänkskada | Skada som träffar ett område kring projektilen. |
 | Mapping (hotkey picker) | tangentkombination | Visar en tangentkombination som kopplas till en snabbtangentfunktion. |
+| Camera jump position | kameraposition | Sparad vy som en snabbtangent kan återställa. |
+| screenshot (PNG/BMP) | skärmdump | Ange filformatet separat: *skärmdump i PNG-format*. |
 | Hotkey | snabbtangent | Använd konsekvent i snabbtangentinställningarna. |
 | Walk (movement type) | Gång | Substantiv för enhetens rörelseläge. |
 | Run (movement type) | Löpning | Substantiv för enhetens rörelseläge. |
