@@ -1,0 +1,75 @@
+Målgrupp
+Utgångstid
+Utfärdandetid
+Utfärdare
+Token-ID
+Giltig från
+Subjekt
+Registrerade anspråk
+Signaturverifiering
+Avkoda en JSON-webbtoken eller valfri JWS i kompakt serialisering, läs dess anspråk och datum och verifiera signaturen med en nyckel som du klistrar in.
+En signatur som skapats med {alg} kan inte verifieras här.
+Den här tokenen är osignerad (alg är none): det finns ingen signatur att verifiera.
+Headern är inte JSON i base64url-format.
+Det gick inte att läsa nyckeln för den här tokenens algoritm.
+Klistra in en publik nyckel eller ett certifikat. Privata nycklar i PEM-format godtas inte.
+JWK-nyckeltypen stämmer inte med tokenens algoritm.
+Webbläsaren kan inte verifiera signaturer på den här sidan. Se meddelandet ovan.
+En token har tre delar åtskilda av punkter, eller fem om den är krypterad.
+Innehållet är inte giltigt i base64url-format.
+Signaturen är inte giltig i base64url-format.
+Header
+Det här är en krypterad token (JWE). Utan dekrypteringsnyckeln går det bara att läsa headern.
+Nyckel
+En delad hemlighet för HS256, HS384 och HS512. Annars en publik nyckel: en JWK, en publik PEM-nyckel eller ett PEM-certifikat.
+Signatur och nyckel
+Avkodningen och verifieringen görs i webbläsaren. Varken token eller nyckel skickas någonstans.
+Innehållet saknar alla registrerade anspråk.
+Signaturen stämmer inte
+Innehåll
+Innehållet är inte JSON och visas därför som det är.
+Innehållet är inte kodat i base64url (b64 är false) och visas därför som det skickades.
+Signatur (hexadecimal)
+Utgången
+Inte giltig ännu
+Inom giltighetstiden
+JWK-fingeravtryck (RFC 7638, SHA-256)
+Klistra in en JWK som nyckel för att visa dess fingeravtryck
+JWT-avkodare
+Token
+En JWT eller JWS i kompakt form: base64url-delar åtskilda av punkter.
+Signaturen är giltig
+Verifiera signatur
+Argon2 (RFC 9106): den rekommenderade algoritmen för lösenordshashning. Välj Argon2id om du inte har särskilda skäl att välja en annan variant.
+HKDF (RFC 5869): omvandlar redan starkt nyckelmaterial till en eller flera nycklar. Den är snabb och är inte avsedd för lösenord.
+PBKDF2 (RFC 8018): en lösenordshash som görs långsam genom upprepade HMAC-beräkningar. Den stöds brett, men Argon2 och scrypt står bättre emot attacker med specialiserad maskinvara.
+scrypt (RFC 7914): en lösenordshash som kräver mycket minne och tid, vilket gör specialbyggd maskinvara dyr.
+Funktion
+Argon2 kräver minst 8 KiB minne per bana: {min} KiB för den här graden av parallellism.
+Ange ett lösenord: Argon2 godtar inte tomma lösenord.
+Argon2 kräver ett salt på minst 8 byte.
+{field}: ”{char}” är inte en hexadecimal siffra.
+{field}: det hexadecimala värdet slutar mitt i en byte.
+Begränsat till det tillåtna intervallet: {fields}. Härledningen använder närmaste tillåtna värde.
+Härled
+Härleder…
+Härled nycklar och lösenordshashar med PBKDF2, HKDF, scrypt eller Argon2 och kontrollera ett lösenord mot en Argon2-hash.
+Tog {ms} ms
+Det gick inte att härleda en nyckel: {message}
+Format
+Hash
+Hex
+Nyckelmaterial
+Info
+Sammanhang som skiljer nycklar åt, till exempel en protokoll- eller ändamålsetikett. Kan lämnas tomt.
+Iterationer
+Utdatalängd (byte)
+Minne (KiB)
+{mib} MiB. Högst {max} KiB (1 GiB).
+Parallellism
+Lösenord
+PHC-sträng
+En lagrad Argon2-hash i PHC-format, som i lösenordsdatabaser.
+{variant}: {memory} KiB, {iterations} iterationer, {parallelism} banor, ett salt på {salt} byte och en hash på {hash} byte.
+Pseudoslumpmässig nyckel (extraktionssteget)
+Slumpa salt

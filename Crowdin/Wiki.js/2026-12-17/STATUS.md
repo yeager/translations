@@ -1,15 +1,11 @@
-# Wiki.js Swedish localization – 2026-12-17
+# Wiki.js Swedish localization status — 2026-12-17
 
-- Release checked: Wiki.js 3.10.1, published 2026-12-16. Source tag commit `9418902116980d4ec2441252327c965c2be11f4c`.
-- Crowdin project 921805, active `/app.json` file 2; no workflow (`workflowId: null`).
-- Before batch 4: 5,042/6,395 translated (79%), 1,353 missing, 0 approved. After batch 10: 5,567/6,395 (87%), 828 missing, 0 approved.
-- Batches 4–10 add 525 strings. Batch 5 also corrected four entries after QA; all four updates and all new entries were verified by direct API readback.
-- Batch 4: `msgfmt` passed; l10n-lint 0 errors/warnings; structure 75/75; TBX 11 terms/0 misses; svlang 75/75 at least 10/10.
-- Batch 5: `msgfmt` passed; l10n-lint 0 errors and one documented false warning for CSS syntax `hsl(210 79% 46%)`; structure 75/75; TBX 10/0 misses; svlang 75/75 at least 10/10. Four QA-driven corrections are documented.
-- Batch 6: `msgfmt` passed; l10n-lint 0 errors/warnings; structure 75/75; TBX 10/0 misses; svlang 75/75 at least 10/10. Only documented spelling flags remained.
-- Batch 7: `msgfmt` passed; l10n-lint 0 errors/warnings; structure 75/75; TBX 10/0 misses; svlang 75/75 at least 10/10. After-upload QA had 24 spelling flags only, all documented.
-- Batch 8: `msgfmt` passed; l10n-lint 0 errors/warnings; structure 75/75; TBX 18/0 misses; svlang 75/75, minimum 8.8/10. After-upload QA had 30 spelling flags only, all documented. Five exact TM matches were manually reviewed; none were accepted automatically.
-- Batch 9: `msgfmt` passed; l10n-lint 0 errors and one documented false warning for the valid IPv4 input pattern `192.168.1-3.*`; structure 75/75; TBX 22/0 misses; svlang 75/75, minimum 8.6/10. After-upload QA had 24 spelling flags only. One exact TM candidate was reviewed and no match was accepted automatically.
-- Batch 10: `msgfmt` passed; l10n-lint 0 errors/warnings; structure 75/75; TBX 23/0 misses; svlang 75/75, minimum 8.8/10. After-upload QA had 17 spelling flags only. Nine exact TM matches were manually reviewed; none were accepted automatically.
-- Direct source-file and translated-build downloads returned HTTP 403. The full source-string and Swedish translation catalogs were retrieved through paginated API calls once today. The 6,395-row review catalog is reconstructed from those snapshots and exact batch receipts, not presented as a native export. See `day-snapshot/download-and-reconstruction-manifest.json`.
-- The component remains in progress; 828 strings are still untranslated. The API string catalog remains accessible.
+- Latest upstream release checked via GitHub API: **3.10.1**, published 2026-12-16; source commit `9418902116980d4ec2441252327c965c2be11f4c`.
+- Crowdin project 921805, active file 2 `/app.json`; no workflow configured.
+- Before batch 4: 5,042/6,395 translated (79%), 1,353 missing, 0 approved.
+- After batch 11: 5,642/6,395 translated (88%), 753 missing, 0 approved.
+- Batches 4–11: 600 new strings; 4 existing strings corrected in batch 5. All 75 batch 11 entries matched their API readbacks exactly.
+- Batch 11 checks: `msgfmt` pass; `l10n-lint` 0 errors/0 warnings; placeholders, markup, technical values, line breaks and plural separators 75/75; TBX 44 entries, 93 uses, 0 misses; `svlang` 75/75 with 8.0/10 minimum. Crowdin QA after upload reports 30 spelling flags only, all documented as valid terminology, technical values or placeholders.
+- TM: 85,399 units scanned; 9 exact records manually reviewed; none accepted automatically.
+- Blocker/limitation: Crowdin denied native source and translation build downloads with HTTP 403. The archive labels the complete catalog accurately as an API reconstruction from the source snapshot, pre-batch Swedish snapshot and verified receipts. String-level API upload/readback continues to work.
+- Next: continue through the remaining 753 strings in batches of 75.
