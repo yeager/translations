@@ -41,6 +41,9 @@ företräde framför en generell termträff.
 | Turret Point | tornplats | Position där en enhet kan besätta eller lämna ett torn. |
 | garrisoned unit | stationerad enhet | Enhet som befinner sig i en byggnad eller mekanisk enhet. |
 | Civilian unit | medborgarenhet | Följer spelets enhetsnamn “Medborgare”. |
+| Control Group | kontrollgrupp | Sparad grupp av markerade enheter. |
+| Civic Center | samhällscentrum | Följer byggnadskatalogens etablerade svenska term. |
+| Storehouse | lagerhus | Följer byggnadskatalogens etablerade svenska term. |
 | Champion Unit | mästarenhet | Etablerad term för enhetstypen Champion. |
 | Mobile Dropsite | mobil avlämningsplats | Mobil resursplats; inte *avlastningsplats*. |
 | screenshot (PNG/BMP) | skärmdump | Ange filformatet separat: *skärmdump i PNG-format*. |
