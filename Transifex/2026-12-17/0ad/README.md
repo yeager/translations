@@ -2,7 +2,7 @@
 
 The live Transifex API snapshot contains 7,486 rows across 18 resources. The project meets the 24-month release rule: the official site records Release 28 on 2026-02-18. All live rows were already marked reviewed in Transifex, but the prior local record documented only selected corrections, so this pass tracks actual row-by-row coverage separately.
 
-Rows 1–3,300 have now been reviewed line by line. 1,388 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 4,186 rows remain.
+Rows 1–5,550 have now been reviewed line by line. 2,573 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 1,936 rows remain.
 
 The first twenty batches passed `l10n-lint` with zero errors and warnings. Recent batches are checked individually; a duplicate word and source/target punctuation mismatches were corrected and read back before archival. Informational findings concerned unchanged proper names or a long faction label. Swedish writing-rule and anglicism checks passed. Hunspell and `svlang` only flagged technical placeholders, acronyms, or proper names. Source-code context informed the corrections to the mod label and the message shown when no mods are enabled.
 
@@ -136,4 +136,129 @@ Batches 3,201–3,250: reviewed batch training, building placement, control grou
 
 Batches 3,251–3,300: reviewed the main menu, campaigns, multiplayer entry points and scenario editor. Twenty-nine corrections were read back, including Swedish alternatives for “tricks” and “mods”, consistent spelläge terms, and the scenario-editor spelling.
 
-At row 3,300, 4,186 rows remain. All batch updates were saved through the Transifex API with reviewed status and verified by API readback. The matching TMX was updated in the root of `yeager/swedish-tm`; the detailed line-review records and QA artifacts are backed up in `yeager/translations`. `msgfmt`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks, and Hunspell were run on completed batches. Hunspell flags remaining technical identifiers and historical proper names for manual confirmation.
+Batches 3,301–3,350: reviewed the next graphical settings and remaining interface strings; 14 corrections were read back.
+
+Batches 3,351–3,400: reviewed gameplay help and interface descriptions; 32 corrections were read back.
+
+Batches 3,401–3,450: reviewed control groups, building descriptions and menu help; 38 corrections were read back.
+
+Batches 3,451–3,500: reviewed formations, buildings and civilization descriptions; 31 corrections were read back. QA restored the source colon in the standard-formation instruction.
+
+Batches 3,501–3,550: reviewed resource gathering and gameplay tips; 31 corrections were read back. QA restored the source terminal full stop in the fishing warning.
+
+Batches 3,551–3,600: reviewed additional gameplay guidance and interface strings; 31 corrections were read back.
+
+Batches 3,601–3,650: reviewed status and descriptive text; 31 corrections were read back.
+
+Batches 3,651–3,700: reviewed further interface descriptions and help text; 31 corrections were read back.
+
+Batches 3,701–3,750: reviewed version, settings and technical UI messages; 37 corrections were read back.
+
+Batches 3,751–3,800: reviewed project information and help text; 25 corrections were read back. QA restored the source colon in the free-software description.
+
+Batches 3,801–3,850: reviewed the next interface and help section; 15 corrections were read back.
+
+Batches 3,851–3,900: reviewed developer-facing and technical descriptions; 18 corrections were read back.
+
+At row 3,900, 3,586 rows remain. All batch updates and three punctuation refinements were saved through the Transifex API, read back and confirmed as reviewed. The matching TMX was updated in the root of `yeager/swedish-tm`; detailed line-review records and QA artifacts are backed up in `yeager/translations`. `msgfmt`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks, and Hunspell were run on completed batches. Hunspell flags remaining technical identifiers and historical proper names for manual confirmation.
+
+
+Batch 3,901–3,950: reviewed UserReporter privacy and GDPR text. Thirty corrections were read back, standardizing data-protection terminology, repairing unclear legal phrasing, and preserving product names, legal references and formatting. All 50 rows match the live API snapshot and are marked reviewed. `msgfmt`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks passed. Hunspell flags technical names, legal references and compounds for manual confirmation. Reviewed: 3,950 / 7,486; 3,536 remain.
+
+
+Batch 3,951–4,000: reviewed map names and descriptions from Aegean Sea through Night. Twenty-seven corrections were read back, repairing serious grammar, typos and factual mistranslations in the map descriptions. QA corrected a source-mismatched Englishing of “semi-arid” and normalized the thousands separator while retaining the 1,000-meter height. All 50 rows match the API snapshot and are marked reviewed. `msgfmt`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks passed. Reviewed: 4,000 / 7,486; 3,486 remain.
+
+
+Batch 4,001–4,050: reviewed the remaining map descriptions from Night through India. Thirty-four corrections were verified in the live API, correcting typos, misleading geography, historical descriptions, and Swedish grammar. `msgfmt`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks passed; the sole lint information item is expected punctuation at the beginning of the Meroë quotation. Reviewed: 4,050 / 7,486; 3,436 remain.
+
+
+Batch 4,051–4,100: reviewed map names and descriptions from Island Stronghold through Pompeii. Twenty-eight corrections were verified in the live API, including map-name localization and repairs to geographical, historical, and gameplay descriptions. All 50 rows match the API snapshot and are marked reviewed. `msgfmt`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks passed. Reviewed: 4,100 / 7,486; 3,386 remain.
+
+
+Batch 4,101–4,150: reviewed map names and descriptions from Pyrenean Sierra through Saharan Oases. 31 corrections were verified in the live API; all 50 rows match the API snapshot and are marked reviewed. Corrections address map names, geography, historical prose, climate and gameplay descriptions. `msgfmt`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks passed. Reviewed: 4,150 / 7,486; 3,336 remain.
+
+
+Batch 4,151–4,200: reviewed terrain, climate, and naval-map strings. 35 corrections plus one punctuation QA fix were read back, with all 50 rows verified against the live API and marked reviewed. `msgfmt`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks passed after restoring the final period on “The unknown.” Reviewed: 4,200 / 7,486; 3,286 remain.
+
+
+Batch 4,201–4,250: reviewed map-editor documentation, map names, and campaign labels. 17 corrections and two punctuation refinements were read back, with all 50 rows verified in the live API and marked reviewed. `msgfmt`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks passed after punctuation corrections. Reviewed: 4,250 / 7,486; 3,236 remain.
+
+
+Batch 4,251–4,300: reviewed scenario and demo map descriptions. 30 corrections and one QA punctuation refinement were verified in the live API; all 50 rows match and are marked reviewed. `msgfmt`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks passed after restoring the colon before a contributor list. Reviewed: 4,300 / 7,486; 3,186 remain.
+
+
+Batch 4,301–4,350: reviewed demo-map and civilization names and descriptions. 32 corrections were verified in the live API; all 50 rows match and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. One informational lint item is an unchanged Latin personal name. Reviewed: 4,350 / 7,486; 3,136 remain.
+
+
+Batch 4,351–4,400: reviewed civilization sandboxes, campaign names, and battle messages. 27 corrections were verified in the live API; all 50 rows match and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. One informational finding is an unchanged proper name. Reviewed: 4,400 / 7,486; 3,086 remain.
+
+
+Batch 4,401–4,450: reviewed treasure victory messages, test maps, and relic announcements. 32 corrections were verified in the live API; all 50 rows match and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 4,450 / 7,486; 3,036 remain.
+
+
+Batch 4,451–4,500: reviewed victory-state messages and map descriptions. 25 corrections were verified in the live API; all 50 rows match and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 4,500 / 7,486; 2,986 remain.
+
+
+Batch 4,501–4,550: reviewed map names and descriptions from Corinthian Isthmus through Libyan Oases. Corrections repaired history, geography, terminology and prose; QA also aligned source punctuation, trailing spaces, and a year reference. All 50 rows match the live API and are marked reviewed.
+
+Batch 4,551–4,600: reviewed map descriptions and titles from Libyan Oasis through Island maps. Corrections repaired river and terrain descriptions, climate and unit terms, and inconsistent map-label wording. Two source trailing-space boundaries found by lint were corrected and read back. All 50 rows match the live API and are marked reviewed. `msgfmt`, strict `l10n-lint`, `svlang` writing-rule and anglicism checks passed. Reviewed: 4,600 / 7,486; 2,886 remain.
+
+
+Batch 4,601–4,650: reviewed maps from the Sporades through the Zagros Mountains and related technology labels. Thirty-one corrections plus two QA refinements were read back, with every row verified in Transifex and marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks after terminology and source-boundary refinements. Reviewed: 4,650 / 7,486; 2,836 remain.
+
+
+Batch 4,651–4,700: reviewed technology and civilization-effect labels. 29 corrections were verified in the live API; all 50 rows match and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 4,700 / 7,486; 2,786 remain.
+
+
+Batch 4,701–4,750: reviewed civilization technologies and historical descriptions. 25 corrections were verified in the live API; all 50 rows match and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 4,750 / 7,486; 2,736 remain.
+
+
+Batch 4,751–4,800: reviewed technology and historical-description strings. 28 corrections were verified in the live API; all 50 rows match and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 4,800 / 7,486; 2,686 remain.
+
+
+Batch 4,801–4,850: reviewed technology and civilization-effect labels against source and the prior reviewed 0 A.D. aura PO. Twenty-five translation corrections and two punctuation refinements were submitted and read back; all 50 rows match the live API and are marked reviewed. `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks passed after aligning terminal punctuation with the source. Hunspell flagged only proper names and established technical compounds. Reviewed: 4,850 / 7,486; 2,636 remain.
+
+
+Batch 4,851–4,900: reviewed civilization effects and technology labels against source and the prior reviewed 0 A.D. aura PO. Twenty-four corrections were submitted and read back; all 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Hunspell flagged only proper names and established technical compounds. Reviewed: 4,900 / 7,486; 2,586 remain.
+
+
+Batch 4,901–4,950: reviewed technology effects, unit descriptions, and diplomatic messages. Twenty-nine corrections were submitted and read back; all 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Hunspell flagged only proper names, one established game term, and placeholder names. Reviewed: 4,950 / 7,486; 2,536 remain.
+
+
+Batch 4,951–5,000: reviewed diplomatic messages, Petra AI help, and building-placement errors against the previous simulation PO and source context. Thirty-five rows received corrections and two punctuation refinements were verified; all 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 5,000 / 7,486; 2,486 remain.
+
+
+Batch 5,001–5,050: reviewed game-state messages, production limits, speed settings, and map-size descriptions against the earlier reviewed simulation PO. Thirteen rows were corrected, with three punctuation refinements; all 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Replaced a compound that triggered the three-identical-consonant writing rule. Reviewed: 5,050 / 7,486; 2,436 remain.
+
+
+Batch 5,051–5,100: reviewed player placement, population limits, difficulty descriptions, and victory conditions against the archived simulation PO. Twenty-one corrections were verified; all 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 5,100 / 7,486; 2,386 remain.
+
+
+Batch 5,101–5,150: reviewed game messages and technology descriptions against the previous Swedish technology PO and terminology. Twenty-one corrections and two punctuation refinements were read back; all 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 5,150 / 7,486; 2,336 remain.
+
+
+Batch 5,151–5,200: reviewed cavalry, historical technology and civilization descriptions against the earlier reviewed PO. Twenty-eight corrections were read back, including repairs to historical prose, Swedish terminology, grammar, and a mistranslation that overstated certainty. All 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 5,200 / 7,486; 2,286 remain.
+
+
+Batch 5,151–5,200: reviewed cavalry, historical technology and civilization descriptions against the earlier reviewed PO. Twenty-nine corrections were read back, including repairs to historical prose, Swedish terminology, grammar, and the distinction between Hellenic and Hellenistic. All 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 5,200 / 7,486; 2,286 remain.
+
+
+Batch 5,201–5,250: reviewed construction technologies, historical descriptions, and naval upgrades against the previous technology PO. Twenty-seven corrections were read back, fixing several grammar and terminology issues and clarifying cost, building, and research effects. All 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 5,250 / 7,486; 2,236 remain.
+
+
+Batch 5,251–5,300: reviewed garrison healing, animal husbandry, farming, and mining technologies against the previous technology PO. Twenty-seven corrections were read back, fixing several grammar errors and clarifying resource-carrying capacity and gathering effects. All 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 5,300 / 7,486; 2,186 remain.
+
+
+Batch 5,301–5,350: reviewed mining, healing, and historical technology descriptions against the previous technology PO. Twenty-seven corrections were read back, including repairs to Swedish grammar, terminology, and two historical unit/technology labels. All 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 5,350 / 7,486; 2,136 remain.
+
+
+Batch 5,351–5,400: reviewed historical texts and city-phase technologies against the prior technology PO. Twenty-two corrections and one punctuation refinement were verified, including the Swedish term `ostrakism`, the outpost vision label, and terminology for city-phase effects. All 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 5,400 / 7,486; 2,086 remain.
+
+
+Batch 5,401–5,450: reviewed town-phase descriptions, historical writing, and army technologies against the earlier reviewed technology PO. Eighteen corrections were verified, improving the phase bonuses, Fidias description, unit labels, and Swedish grammar. All 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 5,450 / 7,486; 2,036 remain.
+
+
+Batch 5,451–5,500: reviewed military reforms, naval and siege technologies, and historical descriptions against the prior technology PO and source context. Thirty-two corrections and one punctuation refinement were verified, including the translation of “Bolt Shooter” as ballista and several game mechanic descriptions. All 50 rows match the live API and are marked reviewed. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 5,500 / 7,486; 1,986 remain.
+
+
+Batch 5,501–5,550: reviewed military equipment, armor, shield technologies, counterintelligence, and qanāt/ice-house descriptions against the previous technology PO and source context. The examined translations were kept after comparison with the earlier approved technology translations; all 50 rows were read back with `reviewed:true`. QA passed `msgfmt`, strict `l10n-lint`, and `svlang` writing-rule and anglicism checks. Reviewed: 5,550 / 7,486; 1,936 remain.
