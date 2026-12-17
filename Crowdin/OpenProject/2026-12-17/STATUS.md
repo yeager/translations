@@ -91,3 +91,13 @@
 - Native Crowdin-filhämtning returnerade HTTP 403. Kompletta engelska och svenska referensfiler hämtades från officiell tagg; hela granskad `sv.yml` finns med, och ändringsdiffen omfattar sex rader.
 - Projektstatus efteråt: 11 093/12 261 fraser översatta; 1 168 saknade över 42 ofärdiga filer (144 filposter).
 - Underlag: `Crowdin/OpenProject/2026-12-17/DocumentsRelease/`.
+
+
+### OpenProject `/dev/documents/config/locales/en.yml` (2026-12-17)
+
+- OpenProject 18.0.2 (2026-12-09) remains latest stable; the component source was checked at current `dev` commit `32a02a5965f71f08641c94e085887c1a0fdf9e61`. File 7665 was active with no workflow. Before: 83/88 phrases and 478/508 words (94%). After: 88/88 and 508/508 (100%).
+- 5 new phrases and 24 corrected strings (31 translation forms) were submitted. All direct translation-ID reads and language-listing values match the reviewed text; no blockers. Approvals remain 9/88.
+- Validation: complete YAML/key structure, l10n-lint (0 errors/0 warnings full and delta), svlang (92 forms, 0 flags), writing rules, TBX (7/0), placeholders, plurals, markup, Markdown links, protocol URLs and line breaks passed. Hunspell and Crowdin QA spelling exceptions are documented. 39,334 TM units reviewed, none accepted automatically.
+- Post-upload QA: 70 passed/18 failed; remaining failures consist of duplicate suggestions for correct reused labels, documented spelling exceptions, and one temporary spellcheck service error.
+- Native Crowdin file download returned HTTP 403. The official complete English `dev` file is preserved. The Swedish original raw download was overwritten during assembly; the locally reconstructed baseline restores values from saved API/catalog records but is not byte-identical. This limitation and hashes are documented in the component archive.
+- Project status after this file: 11,098/12,261 translated; 1,163 phrases missing in 41 incomplete files (144 file records).
