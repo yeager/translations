@@ -2,7 +2,7 @@
 
 The live Transifex API snapshot contains 7,486 rows across 18 resources. The project meets the 24-month release rule: the official site records Release 28 on 2026-02-18. All live rows were already marked reviewed in Transifex, but the prior local record documented only selected corrections, so this pass tracks actual row-by-row coverage separately.
 
-Rows 1–4,800 have now been reviewed line by line. 1,535 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 2,686 rows remain.
+Rows 1–4,850 have now been reviewed line by line. 1,550 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 2,636 rows remain.
 
 The first twenty batches passed `l10n-lint` with zero errors and warnings. Recent batches are checked individually; a duplicate word and source/target punctuation mismatches were corrected and read back before archival. Informational findings concerned unchanged proper names or a long faction label. Swedish writing-rule and anglicism checks passed. Hunspell and `svlang` only flagged technical placeholders, acronyms, or proper names. Source-code context informed the corrections to the mod label and the message shown when no mods are enabled.
 
@@ -231,3 +231,6 @@ Batch 4701–4750: all 50 live strings were reviewed and verified with reviewed 
 
 
 Batch 4751–4800: all 50 live strings were reviewed and verified with reviewed status. Five corrections fix the champion-spearman unit label, centuria term, a negative-experience phrase and two ability labels. `msgfmt` passed; `l10n-lint` reported no errors; Swedish writing-rule and anglicism checks passed. The root TM and archived unit terminology were consulted read-only.
+
+
+Batch 4801–4850: all 50 live strings were reviewed and verified with reviewed status. Fifteen corrections standardize unit classes and combat effects, replace false friends, clarify garrison bonuses, and use synradie for vision range. `msgfmt` passed; `l10n-lint` reported no errors; Swedish writing-rule and anglicism checks passed. The root TM and archived ability translations were consulted read-only.
