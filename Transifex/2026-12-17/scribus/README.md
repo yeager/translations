@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–6,000 in 120 batches. 1,205 unique corrections have been submitted and individually read back; all 6,000 rows were live-verified. 2,323 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–6,050 in 121 batches. 1,213 unique corrections have been submitted and individually read back; all 6,050 rows were live-verified. 2,273 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -250,3 +250,5 @@ Batch 5,851–5,900: 10 corrections were read back from Transifex. `msgfmt`, l10
 Batch 5,901–5,950: 17 corrections were submitted and individually read back. `msgfmt`, Swedish writing-rule and anglicism checks passed; l10n-lint reported no errors or warnings and two reviewed informational notes for accelerator placement and the UCR expansion. Corrected a wrong Patch Mesh translation, page orientation, print options, terminology and long PDF help text. Hunspell candidates were manually classified.
 
 Batch 5,951–6,000: 11 corrections were submitted and read back. `msgfmt`, Swedish writing-rule and anglicism checks passed; l10n-lint reported no errors or warnings and two reviewed informational notes for an unchanged RGB placeholder and the moved language-label accelerator. Corrected the Ghostscript help, PDF password and paper-size labels, and improved technical terminology. Hunspell candidates were manually classified.
+
+Batch 6,001–6,050: 8 corrections were read back from Transifex. `msgfmt`, l10n-lint, Swedish writing-rule and anglicism checks passed without findings. Corrected the Executive paper size mistranslation, improved technical diagnostics and clarified several actions. Hunspell candidates were manually classified.
