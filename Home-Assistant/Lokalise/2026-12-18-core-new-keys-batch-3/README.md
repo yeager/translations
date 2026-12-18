@@ -17,6 +17,6 @@ Alla 203 fick en svensk kandidat. HA:s `[%key:…%]`-källreferenser expanderade
 
 ## Publiceringsstatus
 
-Lokalise API avvisade skapandet av nycklar med HTTP 403 Forbidden. Lokalise anger att `POST /projects/{project_id}/keys` kräver administratörsrättigheten **Manage keys** ([Create keys API](https://developers.lokalise.com/reference/create-keys)). Inga poster skapades och ingen readback kan därför rapporteras. Batchen är redo för uppladdning när rättigheten tilldelats eller Home Assistant-källnycklarna importerats till Lokalise.
+Lokalise API avvisade skapandet av nycklar med HTTP 403 Forbidden. En separat kontroll av projektredigerarens behörigheter 2026-12-18 visade även `upload=0`, `manage_keys=0` och `review=0` för det aktiva kontot; se `lokalise-permissions.json`. Lokalise anger att `POST /projects/{project_id}/keys` kräver administratörsrättigheten **Manage keys** ([Create keys API](https://developers.lokalise.com/reference/create-keys)). Inga poster skapades och ingen readback kan därför rapporteras. Batchen är redo för uppladdning när rättigheten tilldelats eller Home Assistant-källnycklarna importerats till Lokalise.
 
 Den fulla före-snapshoten finns i `active-keys-before.json.gz`; inga hemligheter eller API-tokenar arkiveras.
