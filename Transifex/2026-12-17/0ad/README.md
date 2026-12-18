@@ -2,7 +2,7 @@
 
 The live Transifex API snapshot contains 7,486 rows across 18 resources. The project meets the 24-month release rule: the official site records Release 28 on 2026-02-18. All live rows were already marked reviewed in Transifex, but the prior local record documented only selected corrections, so this pass tracks actual row-by-row coverage separately.
 
-Rows 1–4,750 have now been reviewed line by line. 1,530 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 2,736 rows remain.
+Rows 1–4,800 have now been reviewed line by line. 1,535 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 2,686 rows remain.
 
 The first twenty batches passed `l10n-lint` with zero errors and warnings. Recent batches are checked individually; a duplicate word and source/target punctuation mismatches were corrected and read back before archival. Informational findings concerned unchanged proper names or a long faction label. Swedish writing-rule and anglicism checks passed. Hunspell and `svlang` only flagged technical placeholders, acronyms, or proper names. Source-code context informed the corrections to the mod label and the message shown when no mods are enabled.
 
@@ -228,3 +228,6 @@ Batch 4651–4700: all 50 live strings were reviewed and verified with reviewed 
 
 
 Batch 4701–4750: all 50 live strings were reviewed and verified with reviewed status. Seven corrections refine father/son wording, vision-range terminology, a historic reluctance/force distinction, priesthood meaning and several ability descriptions. `msgfmt` passed; `l10n-lint` reported no errors; Swedish writing-rule and anglicism checks passed. The root TM and archived ability translations were consulted read-only.
+
+
+Batch 4751–4800: all 50 live strings were reviewed and verified with reviewed status. Five corrections fix the champion-spearman unit label, centuria term, a negative-experience phrase and two ability labels. `msgfmt` passed; `l10n-lint` reported no errors; Swedish writing-rule and anglicism checks passed. The root TM and archived unit terminology were consulted read-only.
