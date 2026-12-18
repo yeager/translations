@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–2,200 in forty-four batches. Four hundred eighty-three unique corrections were submitted and individually read back; all 2,200 rows were live-verified. 5,673 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–2,200 in forty-four batches. Four hundred eighty-three unique corrections were submitted and individually read back; all 2,200 rows were live-verified. 5,623 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -81,3 +81,5 @@ Batch 2,551–2,600: 5 corrections read back with no l10n-lint findings; `msgfmt
 Batch 2,601–2,650: 11 corrections read back, including a shortcut correction preserving `Alt+I` and removal of a final period absent from the source. No l10n-lint errors or warnings; one reviewed accelerator-position note. `msgfmt`, Swedish writing-rule and anglicism checks passed.
 
 Follow-up in batch 2,351–2,400: restored the actual `Alt+S` shortcut in row 2373; all 50 rows were read back again.
+
+Batch 2,651–2,700: 8 corrections read back; zero l10n-lint errors or warnings and three reviewed accelerator/name notes. `msgfmt`, Swedish writing-rule and anglicism checks passed.
