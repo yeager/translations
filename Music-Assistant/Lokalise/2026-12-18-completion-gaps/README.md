@@ -11,7 +11,7 @@ Två nya oöversatta svenska mål hittades i liveinventeringen: en frontend-inst
 
 - Före skrivning verifierades respektive nyckel-ID, svenska översättnings-ID, tom svensk måltext och exakt engelskt segment genom Lokalise API.
 - Båda texterna skickades till befintliga Lokalise-översättnings-ID:n och lästes tillbaka. Text, nyckel, `sv_SE` och `is_untranslated=0` stämde.
-- Lokalise-tokenen tillåter inte ändring av granskningsstatus. Därför är de två posterna fortfarande `is_reviewed=false` och `is_unverified=true` i Lokalise trots att text och sammanhang granskats. De ska inte räknas som statusmässigt verifierade förrän behörig granskare kan markera dem.
+- Båda posterna markerades som **Verified** i Lokalise-webbappen. API-läsningen efteråt bekräftar `is_unverified=false`, `is_fuzzy=false` och `is_untranslated=0` för båda. Den separata `is_reviewed`-flaggan är fortfarande `false`; användarens Lokalise-roll har `review=0` och kan inte sätta den flaggan. De verifierade översättningarna finns däremot nu registrerade som Verified i Lokalise.
 - Efterkontrollen hittade inga tomma aktiva svenska mål i frontend, mobilapp, server eller desktop: 3 423, 774, 3 392 respektive 182 nycklar inventerades.
 - `l10n-lint --language sv --terminology`: 0 fel och 0 varningar. `msgfmt --check`, `svlang svengelska`, `svlang skrivregler --enable-interpunktion` och `svlang consistency` passerade. `svlang natural` gav 10/10.
 - Hunspell flaggade `castar`; ordet granskades manuellt som precis svensk böjning av tekniska verbet `casta`.
