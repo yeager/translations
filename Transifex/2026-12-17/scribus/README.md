@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–5,700 in 114 batches. 1,126 unique corrections have been submitted and individually read back; all 5,700 rows were live-verified. 2,623 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–5,750 in 115 batches. 1,141 unique corrections have been submitted and individually read back; all 5,750 rows were live-verified. 2,573 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -238,3 +238,5 @@ Batch 5,551–5,600: 16 corrections read back; zero l10n-lint errors or warnings
 Batch 5,601–5,650: 15 corrections read back; zero l10n-lint errors or warnings; two reviewed informational notes for accelerator placement and the unchanged “pt” unit. Clarified color-wheel replacement, print finishing, PDF font and type settings, and localized “Franco-Provençal” as “frankoprovensalska”. `msgfmt`, Swedish writing-rule and anglicism checks passed. Hunspell candidates were manually classified.
 
 Batch 5,651–5,700: 12 corrections were submitted and read back. `msgfmt`, Swedish writing-rule and anglicism checks passed. The linter reported one reviewed informational match for `&Rotation:` and a percent-spacing warning for the compact Scribus zoom preset `200%`, retained to match the UI convention. Hunspell candidates were manually classified as language names, proper names, compounds or technical labels. Preserved the source accelerator on “Smart Text Selection”.
+
+Batch 5,701–5,750: 15 corrections were submitted and read back, including QA refinements. `msgfmt`, Swedish writing-rule and anglicism checks passed; l10n-lint reported no errors or warnings and one reviewed accelerator-position note. Corrected the bounds messages and terminal punctuation, updated Belarusian and compression terminology, clarified the PDF preview checkbox, and fixed several labels. Hunspell candidates were manually classified.
