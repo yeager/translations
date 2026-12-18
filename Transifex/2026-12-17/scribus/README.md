@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–3,350 in sixty-seven batches. 645 unique corrections have been submitted and individually read back; all 3,350 rows were live-verified. 4,973 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–3,400 in sixty-eight batches. 650 unique corrections have been submitted and individually read back; all 3,400 rows were live-verified. 4,923 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -109,3 +109,5 @@ Batch 3,201–3,250: all 50 rows read back from Transifex; six intended translat
 Batch 3,251–3,300: 7 corrections read back, including a follow-up that restored the source colon after QA. Fixed the plugin terminology, a missing XML quote and the verified `Alt+C` shortcut. No l10n-lint errors or warnings; two accelerator/code-boundary notes were reviewed. `msgfmt`, Swedish writing-rule and anglicism checks passed.
 
 Batch 3,301–3,350: 4 corrections read back, including clearer layer/printability and font-path text, cleaned rich-text list spacing, and “Märk bilder” in place of the svlang-flagged anglicism. No l10n-lint errors or warnings; six informational accelerator/code-boundary notes were reviewed. `msgfmt`, Swedish writing-rule and anglicism checks passed.
+
+Batch 3,351–3,400: 5 corrections read back. Improved the config-file error punctuation, localized “Scalable Vector Graphics,” refined text-shadow terminology, and corrected the update-checker sentence. No l10n-lint errors or warnings; three informational format/accelerator notes were reviewed. `msgfmt`, Swedish writing-rule and anglicism checks passed.
