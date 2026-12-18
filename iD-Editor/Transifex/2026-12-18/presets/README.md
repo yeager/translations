@@ -2,7 +2,7 @@
 
 Transifex-resurs `o:openstreetmap:p:id-editor:r:presets`, svenska. Granskningen är pågående.
 
-Senaste fullständiga API-avläsning visar 6,225 av 6,225 poster med svensk översättning och 0 tomma mål. Rad 1–4,200 har granskats i 84 block om 50 rader. 41 poster fanns i tidigare granskningsbackup; 29 överlappar de nya blocken. Totalt är 4,212 unika poster granskade och 2,013 återstår. Av 1776 ändrade poster har 1776 lästs tillbaka från API utan avvikelse; avvikelser: 0.
+Senaste fullständiga API-avläsning visar 6,225 av 6,225 poster med svensk översättning och 0 tomma mål. Rad 1–4,250 har granskats i 85 block om 50 rader. 41 poster fanns i tidigare granskningsbackup; 29 överlappar de nya blocken. Totalt är 4,262 unika poster granskade och 1,963 återstår. Av 1814 ändrade poster har 1814 lästs tillbaka från API utan avvikelse; avvikelser: 0.
 
 `review-*.json` redovisar varje rad, `changes-*.json` dokumenterar ändringar och `api-receipt-*.json` sparar skrivning och API-avläsning. `current-rows.json` är aktuell full export. Kontroller körs med svlang, Hunspell svenska, l10n-lint och `msgfmt`; verktygsflaggor bedöms manuellt i kontext. Transifex-flaggorna för granskad/slutgranskad kunde inte sättas med tillgänglig API-roll.
 
