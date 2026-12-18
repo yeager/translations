@@ -26,7 +26,9 @@ De 636 översättningarna täcker 503 unika engelska källsträngar. Kandidatern
 
 Fullinventeringen täcker alla 80 125 nycklar i Lokalise (49 500 på sidorna 1–99 och ytterligare 30 625 på sidorna 100–161). Den exakta HA-källrevisionen `a36d4bdb5db9c5d3130114b85d53c4310f5d300d` har 70 375 bladsträngar i integrationsfilerna; 19 987 är källreferenser. 186 aktuella icke-referensnycklar saknar Lokalise-nyckel. Alla 186 har redan svensk kandidat och källgranskning i syskonbatchen `2026-12-18-core-new-keys-batch-3`; 17 andra kandidater i den tidigare 203-strängsgranskningen är referensnycklar.
 
-Lokalise nekade skapande av dessa poster med HTTP 403 (`Manage keys`). De är därför inte inräknade som oöversatta segment och kan inte levereras förrän behörighet finns eller källnycklarna importerats. Ingen nyckel skapades.
+Lokalise nekade skapande av dessa poster med HTTP 403 (`Manage keys`). En ny livekontroll 2026-12-18 mot HA Core `dev` `ae3a2bc009bd3ad8d01518df2c0fe58efbecca53` fann samtliga 186 nycklar fortsatt frånvarande. En ny batchbegäran avvisades med HTTP 403; noll nycklar skapades. Se `live-key-create-recheck.json`.
+
+Kontrollen av projektredigerarens behörigheter 2026-12-18 visade även `upload=0`, `manage_keys=0` och `review=0` för det aktiva kontot; se `../2026-12-18-core-new-keys-batch-3/lokalise-permissions.json`. Lokalise kräver **Manage keys** för `POST /projects/{project_id}/keys`. Nycklarna räknas därför inte som oöversatta segment och kan inte levereras förrän behörighet finns eller Home Assistant-källnycklarna importerats. Inga nycklar skapades.
 
 ## Filer
 
