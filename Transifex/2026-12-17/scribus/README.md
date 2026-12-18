@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–5,250 in 105 batches. 1,000 unique corrections have been submitted and individually read back; all 5,250 rows were live-verified. 3,073 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–5,300 in 106 batches. 1,016 unique corrections have been submitted and individually read back; all 5,300 rows were live-verified. 3,023 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -220,3 +220,5 @@ Batch 5,101–5,150: 11 corrections read back; zero l10n-lint errors, warnings o
 Batch 5,151–5,200: 15 corrections read back; zero l10n-lint errors or warnings; one reviewed info finding for the unchanged `fontconfig` identifier. Corrected PDF font-subsetting wording, Swedish percent spacing and the accelerator. `msgfmt`, Swedish writing-rule and anglicism checks passed. Hunspell candidates were manually classified.
 
 Batch 5,201–5,250: 7 corrections read back; zero l10n-lint errors or warnings; three reviewed informational notes for unchanged technical names/identifiers and filename-filter notation. `msgfmt`, Swedish writing-rule and anglicism checks passed. Verified and localized the language name “Lak” as “lakiska”. Hunspell candidates were manually classified.
+
+Batch 5,251–5,300: 16 corrections read back; zero l10n-lint errors or warnings; one reviewed info note for the natural “0 sidor” plural. Fixed the missing menu accelerator and localized the 3D annotation label. `msgfmt`, Swedish writing-rule and anglicism checks passed. Hunspell candidates were manually classified.
