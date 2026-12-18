@@ -270,3 +270,6 @@ Batch 5,351–5,400: all 50 live strings were reviewed and verified with reviewe
 
 
 Batch 5,401–5,450: all 50 live strings were reviewed and verified with reviewed status. Thirteen corrections standardize Town Phase, clarify the town-phase bonuses, restore the civic-center influence radius and per-unit capture-point regeneration, and improve historical and unit wording. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags only proper names. The root TM was consulted read-only.
+
+
+Batch 5,451–5,500: all 50 live strings were reviewed and verified with reviewed status. Five corrections clarify territory decay as ownership retention, standardize synradie, improve the ship-lookout phrasing, and restore the Silver Shields’ heavy-infantry role. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags names and valid historical terms. The root TM was consulted read-only; territory-decay behavior was checked against official 0 A.D. documentation.
