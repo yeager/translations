@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–4,950 in ninety-nine batches. 931 unique corrections have been submitted and individually read back; all 4,950 rows were live-verified. 3,373 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–5,000 in one hundred batches. 943 unique corrections have been submitted and individually read back; all 5,000 rows were live-verified. 3,323 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -208,3 +208,5 @@ Rader 4 801–4 900 granskades rad för rad. 13 översättningar rättades och l
 Rader 4 851–4 900 granskades rad för rad. 11 översättningar rättades och lästes tillbaka från Transifex. Den långa färgvarningen har nu samtliga källans styckeindelningar. Alla kvalitetskontroller passerade.
 
 Batch 4,901–4,950: 6 corrections read back; zero l10n-lint findings; `msgfmt`, Swedish writing-rule and anglicism checks passed. Hunspell candidates were manually classified. Replaced an incorrect ASCII approximation of the left guillemet with a Swedish description of the actual Unicode quotation mark.
+
+Batch 4,951–5,000: 12 unique corrections were submitted and read back; four follow-up patches corrected a context mix-up in the underscore label, refined the low quotation-mark name, aligned source whitespace, and moved a menu accelerator to an accepted Latin letter. Zero l10n-lint errors or warnings; three informational accelerator notes reviewed. `msgfmt`, Swedish writing-rule and anglicism checks passed.
