@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–5,400 in 108 batches. 1,044 unique corrections have been submitted and individually read back; all 5,400 rows were live-verified. 2,923 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–5,450 in 109 batches. 1,058 unique corrections have been submitted and individually read back; all 5,450 rows were live-verified. 2,873 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -226,3 +226,5 @@ Batch 5,251–5,300: 16 corrections read back; zero l10n-lint errors or warnings
 Batch 5,301–5,350: 15 unique corrections read back; zero l10n-lint errors or warnings; one reviewed accelerator-position note. Corrected the source typo “no-numeric” according to its intended “non-numeric” meaning, and clarified PDF blending, embedded paths and spell-dictionary downloads. `msgfmt`, Swedish writing-rule and anglicism checks passed. Hunspell candidates were manually classified.
 
 Batch 5,351–5,400: 13 corrections read back; zero l10n-lint findings; `msgfmt`, Swedish writing-rule and anglicism checks passed. Harmonized paragraph-style, gradient, annotation and path terminology, and preserved the literal ampersand and four-line technical warning. Hunspell candidates were manually classified.
+
+Batch 5,401–5,450: 14 unique corrections read back; zero l10n-lint errors or warnings; one reviewed length-ratio note for a clearer font-subsetting label. Localized the Abaza and Hiri Motu language names, clarified the PDF viewer and font subsetting options, and removed “inline” from an SVG export setting. `msgfmt`, Swedish writing-rule and anglicism checks passed. Hunspell candidates were manually classified.
