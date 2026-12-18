@@ -252,3 +252,6 @@ Batch 5,051–5,100: all 50 live strings were reviewed and verified with reviewe
 
 
 Batch 5,101–5,150: all 50 live strings were reviewed and verified with reviewed status. Six corrections clarify Wonder victory conditions, technical requirements, Spartan training, established Achaemenid terminology and the promotion-experience bonus. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed. Hunspell flags placeholders, proper names and valid unit/phase compounds. The root TM was consulted read-only.
+
+
+Batch 5,151–5,200: all 50 live strings were reviewed and verified with reviewed status. Six corrections fix the fixed food-cost amount, clarify resource loot, distinguish breached walls from a storming, and improve construction/history terms. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed. Hunspell flags historical names and valid historical/technical terms. The root TM was consulted read-only.
