@@ -1,9 +1,9 @@
 # iD Editor — community, svensk granskning
 
-Transifex-resurs `o:openstreetmap:p:id-editor:r:community` har 1 116 rader. Backupen från 2026-11-12 omfattade 19 granskade poster. Batch 1–20 täcker raderna 1–1 000; rad 7 överlappar äldre arbete. Totalt är 1 018 unika rader granskade och 98 återstår.
+Transifex-resurs `o:openstreetmap:p:id-editor:r:community` har 1 116 rader. Hela resursen är nu radgranskad på svenska. 19 rader var granskade sedan tidigare; de ingick också i helhetskontrollen. Inga poster återstår och inga översättningar är tomma.
 
-466 mål har korrigerats och lästs tillbaka från Transifex API utan avvikelser. Ändringarna rör svenska namn, idiomatiska formuleringar, Matrix/XMPP-communitytexter och flera längre beskrivningar. Officiella organisations-, orts- och produktnamn har behållits. Upprepade identiska texter har granskats rad för rad och korrigerats konsekvent.
+543 ändringar har skickats till Transifex och lästs tillbaka från API utan avvikelser. De gäller bland annat inkonsekventa översättningar av YouthMappers-grupper, felaktiga direktöversättningar, grammatik och långa gruppbeskrivningar. Officiella organisations-, orts- och produktnamn har behållits där de ska stå kvar.
 
-QA: `l10n-lint` utan fel; den enda varningen gäller ett oförändrat officiellt namn. `svlang skrivregler` utan fynd; anglicismmarkeringar gäller bevarade organisations- och institutionsnamn. Hunspellflaggor kontrollerades manuellt som namn eller identifierare. `msgfmt --check` utan syntaxfel. Platshållare och avslutande skiljetecken kontrollerades. Termbankens exakta källtextträffar har kontrollerats i kontext. Ingen iD/OSM-TMX hittades i `swedish-tm`; den katalogen lämnas orörd medan en annan agent slår ihop TM-filerna.
+Kvalitetskontroll: alla batchar passerar `msgfmt --check`; `l10n-lint` visar inga olösta fel eller varningar. `svlang` skrivregler och svengelska kontrollerades. Hunspellmarkeringar granskades manuellt som namn, akronymer eller URL:er. Avslutande skiljetecken och platshållare kontrollerades. Exakta träffar i den svenska FOSS-termbanken kontrollerades i sitt sammanhang. Ingen iD/OSM-TMX hittades i `swedish-tm`, som lämnades orört under pågående konsolidering.
 
-`review-0001.json`–`review-0020.json` innehåller beslut per rad. `changes-*.json` och `api-receipt-*.json` dokumenterar ändringar och återläsning. `current-rows.json` är aktuell snapshot.
+`review-0001.json`–`review-0022.json` innehåller beslut och kommentarer per rad. `changes-*.json` och `api-receipt-*.json` dokumenterar ändringar och API-återläsning. `current-rows.json` är slutlig snapshot.
