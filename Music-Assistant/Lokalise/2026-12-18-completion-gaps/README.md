@@ -23,3 +23,8 @@ Två nya oöversatta svenska mål hittades i liveinventeringen: en frontend-inst
 - MA server: `2a1cd21adb375c980206e879523b2a8bcb23b9fd`
 
 API-kvittona innehåller inga användaridentiteter eller autentiseringsuppgifter. `live-status-after.json` redovisar befintliga Lokalise-statusflaggor efter uppdateringen.
+
+
+## Ny livekontroll (2026-12-18)
+
+Lokalises inbyggda filter för oöversatta poster visade **Nothing found** i MA Frontend, Server, Mobile App och Desktop App. Kontrollens projektreferenser och källrevisionerna för Frontend/Server finns i `live-untranslated-filter-check.json`. Det verifierar bara att filtret inte hittade tomma svenska mål vid kontrolltillfället; det är ingen gransknings- eller releaseattest.
