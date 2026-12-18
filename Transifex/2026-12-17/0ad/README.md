@@ -279,3 +279,6 @@ Batch 5,501–5,550: all 50 live strings were reviewed and verified with reviewe
 
 
 Batch 5,551–5,600: all 50 live strings were reviewed and verified with reviewed status. Twenty corrections clarify fortification, arrow bonuses, international trade, Macedonian army terminology and champion units; the arrow-range title and description are stored in their correct rows. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; remaining Hunspell matches are proper names, unit terms and productive compounds. The root TM was consulted read-only.
+
+
+Batch 5,601–5,650: all 50 live strings were reviewed and verified with reviewed status. Twenty-five corrections fix trade-diaspora wording, unit training labels, the visibility-sharing mechanic, resource dropsites, ship-mounted weapon names, projectile bonuses and ship speeds. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags proper names and historical weapon/unit terms. The root TM was consulted read-only.
