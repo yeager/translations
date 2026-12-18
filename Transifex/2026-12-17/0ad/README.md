@@ -161,3 +161,6 @@ Batch 3,601–3,650: samtliga 50 rader radgranskades; 31 livevärden skilde sig 
 
 
 Batch 3,651–3,700: alla 50 rader radgranskades. 37 livevärden skilde sig från snapshoten och granskades på nytt. Inga nya rättelser behövdes efter jämförelse med liveversionen. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 3 700 av 7 486; 3 786 återstår.
+
+
+Batch 3,701–3,750: alla 50 rader radgranskades; 25 livevärden skilde sig från föregående snapshot. Fem rättelser skickades och lästes tillbaka, bland annat återuppspelningsetiketter och filtertext. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 3 750 av 7 486; 3 736 återstår.
