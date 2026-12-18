@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–3,600 in seventy-two batches. 675 unique corrections have been submitted and individually read back; all 3,600 rows were live-verified. 4,723 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–3,650 in seventy-three batches. 676 unique corrections have been submitted and individually read back; all 3,650 rows were live-verified. 4,673 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -119,3 +119,5 @@ Batch 3,451–3,500: 3 corrections read back. Clarified the mesh-gradient End la
 Batch 3,501–3,550: 10 corrections read back. Improved settings labels and errors, localized copyright and file-format names, clarified the page-token list, and replaced an abbreviation in the image bit-depth message. No l10n-lint errors or warnings; three reviewed length/accelerator notes. `msgfmt`, Swedish writing-rule and anglicism checks passed.
 
 Batch 3,551–3,600: 5 corrections read back. Refined style/scaling labels, harmonized “slagskugga,” localized a file-write error, and improved the skew property label. No l10n-lint errors or warnings; one reviewed accelerator note. `msgfmt`, Swedish writing-rule and anglicism checks passed.
+
+Batch 3,601–3,650: 11 corrections read back. Reworded hyphenation, typography and licensing messages; fixed the line-marker term and keyboard-shortcut label; preserved the `blendmode` code identifier and clarified “preferred sizes”. No l10n-lint errors or warnings; one reviewed accelerator note. `msgfmt`, Swedish writing-rule and anglicism checks passed.
