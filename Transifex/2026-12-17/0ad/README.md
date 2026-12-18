@@ -167,3 +167,6 @@ Batch 3,701–3,750: alla 50 rader radgranskades; 25 livevärden skilde sig frå
 
 
 Batch 3,751–3,800: samtliga 50 rader radgranskades; 20 livevärden avvek från snapshoten och granskades på nytt. En statistiketikett ändrades till idiomatisk svenska (”Insamlade skatter”) och verifierades. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 3 800 av 7 486; 3 686 återstår.
+
+
+Batch 3,801–3,850: samtliga 50 rader radgranskades; 15 livevärden hade ändrats sedan snapshoten. En verklig sakrättelse gjordes i ”Civilianization” (övergång till civilt liv), skickades och lästes tillbaka. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 3 850 av 7 486; 3 636 återstår.
