@@ -246,3 +246,6 @@ Batch 4,951–5,000: all 50 live strings were reviewed and verified with reviewe
 
 
 Batch 5,001–5,050: all 50 live strings were reviewed and verified with reviewed status. Seven corrections refine auto-queue feedback, map descriptions and map-size terms. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed. Hunspell flags only placeholders/proper names and valid productive compounds (“byggtaket”, “produktionskön”). The root TM was consulted read-only.
+
+
+Batch 5,051–5,100: all 50 live strings were reviewed and verified with reviewed status. Seven corrections fix mode labels and descriptions, including descriptive tense, population-cap wording and difficulty copy. `msgfmt`, terminology lint, Swedish writing rules, anglicism and Hunspell checks passed; the only Hunspell matches are the product name 0 A.D. The root TM was consulted read-only.
