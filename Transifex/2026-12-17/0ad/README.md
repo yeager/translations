@@ -2,7 +2,7 @@
 
 The live Transifex API snapshot contains 7,486 rows across 18 resources. The project meets the 24-month release rule: the official site records Release 28 on 2026-02-18. All live rows were already marked reviewed in Transifex, but the prior local record documented only selected corrections, so this pass tracks actual row-by-row coverage separately.
 
-Rows 1–3,300 have now been reviewed line by line. 1,388 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 4,186 rows remain.
+Rows 1–4,350 have now been reviewed line by line. 1,491 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 3,136 rows remain.
 
 The first twenty batches passed `l10n-lint` with zero errors and warnings. Recent batches are checked individually; a duplicate word and source/target punctuation mismatches were corrected and read back before archival. Informational findings concerned unchanged proper names or a long faction label. Swedish writing-rule and anglicism checks passed. Hunspell and `svlang` only flagged technical placeholders, acronyms, or proper names. Source-code context informed the corrections to the mod label and the message shown when no mods are enabled.
 
@@ -198,3 +198,6 @@ QA-rättelse: den tillagda punkten i sträng 4 250 togs bort för att matcha kä
 
 
 Batch 4,251–4,300: alla 50 rader radgranskades; 30 livevärden skilde sig från snapshoten. Två rättelser skickades och lästes tillbaka, bland annat en begripligare svensk formulering för kartans prestandakrav och ”Fiskedemonstration”. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 4 300 av 7 486; 3 186 återstår.
+
+
+Batch 4301–4350: reviewed each live string against archived work, the read-only 0 A.D. TM and source context. Seven corrections were submitted and verified in Transifex, including correcting “Creeps” to “Monster” for the neutral faction, water terminology and Mauryan/Ptolemaic forms. All 50 rows read back with reviewed status. `msgfmt` passed; `l10n-lint` reported zero errors and warnings; Swedish writing-rule and anglicism checks passed. Hunspell flagged only proper names and demonyms.
