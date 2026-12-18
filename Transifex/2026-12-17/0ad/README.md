@@ -240,3 +240,6 @@ Batch 4851–4900: all 50 live strings were reviewed and verified with reviewed 
 
 
 Batch 4,901–4,950: all 50 live strings were reviewed and verified with reviewed status. Twenty-eight corrections improve ability labels, combat effects, diplomacy messages and idiomatic phrasing. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed. Hunspell flagged only Greek proper names, placeholders and the historically correct term “heloterna”. The root TM and archived ability translations were consulted read-only.
+
+
+Batch 4,951–5,000: all 50 live strings were reviewed and verified with reviewed status. Twelve corrections improve diplomacy messages, territorial labels and construction feedback. The source punctuation was preserved after lint review. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; remaining lint notes are placeholder boundary differences. Hunspell flags only placeholders and proper names. The root TM was consulted read-only.
