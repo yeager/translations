@@ -152,3 +152,6 @@ Batch 3,451–3,500: samtliga 50 rader granskades mot liveversionen; 31 stränga
 
 
 Batch 3,501–3,550: samtliga 50 rader radgranskades. 31 livevärden hade hunnit ändras sedan snapshoten och granskades på nytt. En typografisk rättelse i ellipsen skickades och lästes tillbaka. API-verifieringen bekräftar 50/50 matchningar och `reviewed:true`. `msgfmt --check --check-format` passerade. Nu granskade rader: 3 550 av 7 486; 3 936 återstår.
+
+
+Batch 3,551–3,600: samtliga 50 rader radgranskades mot liveversionen; 31 strängar avvek från snapshoten och granskades på nytt. Två rättelser skickades och lästes tillbaka, bland annat karttypen ”Slumpmässig” och idiomatisk lösenordsvarning. API-kontrollen bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 3 600 av 7 486; 3 886 återstår.
