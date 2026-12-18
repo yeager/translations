@@ -29,7 +29,7 @@ API-skrivningen av den första korrigeringen avvisades med HTTP 409: källsträn
 - `reviewed-rows.json` – aktuell katalog med föreslagna ändringar.
 - `line-review-331.json` – beslut och motiv för varje rad.
 - `corrections.json` – de 50 ändringsförslagen.
-- `readback.json` – API-läsning av nuvarande Transifex-innehåll.
+- `live-rows.json` – fullständig API-snapshot av nuvarande Transifex-innehåll.
 - `transifex-write-result.json` – låsningsfelet från API.
 - `terminology-review.csv`, `terminology-hits.json` – termbankkontroll.
 - `l10n-lint-reviewed.json`, `svlang-writing-reviewed.txt`, `svlang-anglicisms-reviewed.txt`, `hunspell-review.json`, `msgfmt-reviewed.txt` – kvalitetskontroller.
