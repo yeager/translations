@@ -249,3 +249,6 @@ Batch 5,001–5,050: all 50 live strings were reviewed and verified with reviewe
 
 
 Batch 5,051–5,100: all 50 live strings were reviewed and verified with reviewed status. Seven corrections fix mode labels and descriptions, including descriptive tense, population-cap wording and difficulty copy. `msgfmt`, terminology lint, Swedish writing rules, anglicism and Hunspell checks passed; the only Hunspell matches are the product name 0 A.D. The root TM was consulted read-only.
+
+
+Batch 5,101–5,150: all 50 live strings were reviewed and verified with reviewed status. Six corrections clarify Wonder victory conditions, technical requirements, Spartan training, established Achaemenid terminology and the promotion-experience bonus. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed. Hunspell flags placeholders, proper names and valid unit/phase compounds. The root TM was consulted read-only.
