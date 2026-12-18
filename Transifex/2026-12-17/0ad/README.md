@@ -273,3 +273,6 @@ Batch 5,401–5,450: all 50 live strings were reviewed and verified with reviewe
 
 
 Batch 5,451–5,500: all 50 live strings were reviewed and verified with reviewed status. Five corrections clarify territory decay as ownership retention, standardize synradie, improve the ship-lookout phrasing, and restore the Silver Shields’ heavy-infantry role. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags names and valid historical terms. The root TM was consulted read-only; territory-decay behavior was checked against official 0 A.D. documentation.
+
+
+Batch 5,501–5,550: all 50 live strings were reviewed and verified with reviewed status. Four corrections standardize pierce resistance as stick and translate crenellations as tinnar and skottgluggar, matching the Swedish architectural definition and the defensive function. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags proper names and valid metallurgy/architecture compounds. The root TM was consulted read-only; crenellation was checked against NE/SAOB.
