@@ -261,3 +261,6 @@ Batch 5,201–5,250: all 50 live strings were reviewed and verified with reviewe
 
 
 Batch 5,251–5,300: all 50 live strings were reviewed and verified with reviewed status. Twelve corrections clarify garrison healing, Ahimsa, animal husbandry, carrying capacity, field work and water-weed removal. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed. Hunspell flags proper names and diacritics in historical terms. The root TM was consulted read-only.
+
+
+Batch 5,301–5,350: all 50 live strings were reviewed and verified with reviewed status. Eight corrections clarify precious silver, sacrifice rites, the seeress aura, healing vision radius and idle unit regeneration; unit bonuses use consistent Swedish labels. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed. Hunspell flags proper names and valid compounds. The root TM was consulted read-only.
