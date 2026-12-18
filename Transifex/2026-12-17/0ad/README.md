@@ -267,3 +267,6 @@ Batch 5,301–5,350: all 50 live strings were reviewed and verified with reviewe
 
 
 Batch 5,351–5,400: all 50 live strings were reviewed and verified with reviewed status. Fourteen corrections (including three follow-up refinements) standardize City Phase as “storstadsfas”, use synradie, restore historical wording, and precisely state territory influence radius and capture-point regeneration per second and per garrisoned unit. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed. Hunspell flags proper names and valid historical/game terms. The root TM was consulted read-only; game mechanics were checked against Wildfire Games entity documentation.
+
+
+Batch 5,401–5,450: all 50 live strings were reviewed and verified with reviewed status. Thirteen corrections standardize Town Phase, clarify the town-phase bonuses, restore the civic-center influence radius and per-unit capture-point regeneration, and improve historical and unit wording. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags only proper names. The root TM was consulted read-only.
