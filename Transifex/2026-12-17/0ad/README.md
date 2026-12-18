@@ -149,3 +149,6 @@ Batch 3,401–3,450: alla 50 rader radgranskades mot aktuell Transifex-text. Fyr
 
 
 Batch 3,451–3,500: samtliga 50 rader granskades mot liveversionen; 31 strängar hade ändrats sedan snapshoten och granskades på nytt. En terminologisk rättelse (britter → britanner) skickades och lästes tillbaka. Alla 50 rader matchar API-snapshoten och har `reviewed:true`. `msgfmt --check --check-format` passerade. Nu granskade rader: 3 500 av 7 486; 3 986 återstår.
+
+
+Batch 3,501–3,550: samtliga 50 rader radgranskades. 31 livevärden hade hunnit ändras sedan snapshoten och granskades på nytt. En typografisk rättelse i ellipsen skickades och lästes tillbaka. API-verifieringen bekräftar 50/50 matchningar och `reviewed:true`. `msgfmt --check --check-format` passerade. Nu granskade rader: 3 550 av 7 486; 3 936 återstår.
