@@ -187,3 +187,6 @@ Batch 4,051–4,100: alla 50 rader radgranskades; 28 livevärden skilde sig frå
 
 
 Batch 4,101–4,150: alla 50 rader radgranskades mot aktuell liveversion; snapshoten var uppdaterad. Trettio språk- och termrättelser skickades och lästes tillbaka, bland annat korrigering av direktöversatta uttryck, väderbeskrivningar och kartgeografi. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 4 150 av 7 486; 3 336 återstår.
+
+
+Batch 4,151–4,200: alla 50 rader radgranskades; 34 livevärden skilde sig från snapshoten och granskades på nytt. Fyra rättelser skickades och lästes tillbaka, bland annat ”civil enhet” och konsekventa etiketter för sjökartor. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 4 200 av 7 486; 3 286 återstår.
