@@ -2,7 +2,7 @@
 
 The live Transifex API snapshot contains 7,486 rows across 18 resources. The project meets the 24-month release rule: the official site records Release 28 on 2026-02-18. All live rows were already marked reviewed in Transifex, but the prior local record documented only selected corrections, so this pass tracks actual row-by-row coverage separately.
 
-Rows 1–4,400 have now been reviewed line by line. 1,496 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 3,086 rows remain.
+Rows 1–4,450 have now been reviewed line by line. 1,497 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 3,036 rows remain.
 
 The first twenty batches passed `l10n-lint` with zero errors and warnings. Recent batches are checked individually; a duplicate word and source/target punctuation mismatches were corrected and read back before archival. Informational findings concerned unchanged proper names or a long faction label. Swedish writing-rule and anglicism checks passed. Hunspell and `svlang` only flagged technical placeholders, acronyms, or proper names. Source-code context informed the corrections to the mod label and the message shown when no mods are enabled.
 
@@ -204,3 +204,6 @@ Batch 4301–4350: reviewed each live string against archived work, the read-onl
 
 
 Batch 4351–4400: all 50 live strings were reviewed and verified with reviewed status. Five corrections restore the Serengeti place name, imperative forms, clear terminology, historical meaning and the Roman-war-machine metaphor. `msgfmt` passed; `l10n-lint` reported zero errors and warnings; Swedish writing-rule and anglicism checks passed. The root TM was consulted read-only.
+
+
+Batch 4401–4450: all 50 live strings were reviewed and verified with reviewed status. One correction clarifies the description of the integrated unit movement test map. `msgfmt` passed; `l10n-lint` reported zero errors and warnings; Swedish writing-rule and anglicism checks passed. The root TM was consulted read-only.
