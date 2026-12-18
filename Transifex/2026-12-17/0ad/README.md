@@ -265,3 +265,6 @@ Batch 5,501–5,550: reviewed military equipment, armor, shield technologies, co
 
 
 Coverage reconciliation: the GitHub archive already contains row-level review records for the full 7,486-row project (see `0AD/STATUS-20261214-transifex-review.md`). Existing 0 A.D. POs and dated Transifex review archives were used to avoid repeating that work. Rows 5,551–5,644 were matched to their prior reviewed entries and independently read back from the live API. Rows 5,645–5,694 were checked against the prior review and live API; four defects were corrected and verified. No `swedish-tm` files were touched during the pending consolidation. All 7,486 rows are covered; no rows remain. On 2026-12-17, I fetched all 18 resources from the live API: all 7,486 IDs, sources and targets matched the current local snapshot, and all 7,486 rows remain marked reviewed. The GitHub snapshot had drifted on 1,189 targets, so I refreshed it from the live API. No translation or TMX changes were needed; see `api-reconciliation-2026-12-17.json`.
+
+
+Fresh live API reconciliation on 2026-12-18: all 18 resources and 7,486 Swedish translations match the row-reviewed snapshot by ID, source, target, context and reviewer flag. No additions, removals or changes were found. Existing GitHub line-review backup was checked; no duplicate review or translation edit was needed.
