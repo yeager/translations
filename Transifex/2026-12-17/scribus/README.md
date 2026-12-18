@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–5,800 in 116 batches. 1,155 unique corrections have been submitted and individually read back; all 5,800 rows were live-verified. 2,523 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–5,850 in 117 batches. 1,167 unique corrections have been submitted and individually read back; all 5,850 rows were live-verified. 2,473 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -242,3 +242,5 @@ Batch 5,651–5,700: 12 corrections were submitted and read back. `msgfmt`, Swed
 Batch 5,701–5,750: 15 corrections were submitted and read back, including QA refinements. `msgfmt`, Swedish writing-rule and anglicism checks passed; l10n-lint reported no errors or warnings and one reviewed accelerator-position note. Corrected the bounds messages and terminal punctuation, updated Belarusian and compression terminology, clarified the PDF preview checkbox, and fixed several labels. Hunspell candidates were manually classified.
 
 Batch 5,751–5,800: 14 corrections were live-verified. `msgfmt`, Swedish writing-rule and anglicism checks passed; l10n-lint reported no errors or warnings and two reviewed informational accelerator-position notes. Improved table borders, solid outlines, print and cache settings, plus selected labels and help text. Hunspell candidates were manually classified.
+
+Batch 5,801–5,850: 12 corrections were submitted and read back. `msgfmt`, l10n-lint, Swedish writing-rule and anglicism checks passed without findings. Improved the PDF page-layout description, table diagnostics, terminology for solid fills and paragraph styles, and related help text. Hunspell candidates were manually classified.
