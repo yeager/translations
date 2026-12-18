@@ -1,9 +1,9 @@
 # iD Editor — community, svensk granskning
 
-Transifex-resurs `o:openstreetmap:p:id-editor:r:community` har 1 116 rader. En tidigare granskning i `github/yeager/translations/iD-Editor/Transifex/2026-11-12/community/` täckte 19 rader. Det här blocket täcker raderna 1–50, varav en överlappar den äldre granskningen. Totalt är 68 unika rader granskade och 1048 återstår.
+Transifex-resurs `o:openstreetmap:p:id-editor:r:community` har 1 116 rader. Den tidigare backupen från 2026-11-12 omfattade 19 granskade poster. De nya blocken täcker raderna 1–100; 99 är nya och en överlappar tidigare arbete. Totalt är 118 unika rader granskade och 998 återstår.
 
-Fyra mål korrigerades och lästes tillbaka från Transifex API utan avvikelser. Officiella organisations- och ortnamn behölls där de ska vara egennamn; felaktiga direktöversättningar rättades.
+Fem mål korrigerades och lästes tillbaka från Transifex API utan avvikelser. Officiella organisations-, orts- och produktnamn behölls. Land- och regionnamn lokaliserades där det passar.
 
-QA: `l10n-lint` 0 fel och en informationsnotis för det officiella organisationsnamnet Open Source San José; svlang skrivregler och svengelska utan fynd; Hunspell-flaggor bedömda manuellt som namn/identifierare; `msgfmt --check` utan syntaxfel. Platshållare och avslutande skiljetecken kontrollerades. Ingen OSM/iD TMX hittades i `swedish-tm`; där görs ingen ändring medan filerna slås ihop.
+QA: `l10n-lint` utan fel; informationsnotiser för oförändrade officiella namn är förväntade. `svlang skrivregler` och `svlang svengelska` utan fynd. Hunspellflaggor granskades manuellt som namn. `msgfmt --check` utan syntaxfel. Platshållare och avslutande skiljetecken kontrollerades. Ingen iD/OSM-TMX hittades i `swedish-tm`, som lämnas orört under sammanslagningen.
 
-`review-0001.json` innehåller beslut per rad, `changes-0001.json` och `api-receipt-0001.json` dokumenterar ändringar och återläsning, `current-rows.json` är aktuell snapshot och `qa-0001.po` är blockets PO-underlag.
+`review-0001.json` och `review-0002.json` innehåller beslut per rad. Termbankkontrollen hittade inga exakta träffar i de två blocken. `changes-*.json` och `api-receipt-*.json` dokumenterar ändringar och återläsning. `current-rows.json` är aktuell snapshot.
