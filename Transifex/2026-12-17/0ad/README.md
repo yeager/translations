@@ -276,3 +276,6 @@ Batch 5,451–5,500: all 50 live strings were reviewed and verified with reviewe
 
 
 Batch 5,501–5,550: all 50 live strings were reviewed and verified with reviewed status. Four corrections standardize pierce resistance as stick and translate crenellations as tinnar and skottgluggar, matching the Swedish architectural definition and the defensive function. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags proper names and valid metallurgy/architecture compounds. The root TM was consulted read-only; crenellation was checked against NE/SAOB.
+
+
+Batch 5,551–5,600: all 50 live strings were reviewed and verified with reviewed status. Twenty corrections clarify fortification, arrow bonuses, international trade, Macedonian army terminology and champion units; the arrow-range title and description are stored in their correct rows. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; remaining Hunspell matches are proper names, unit terms and productive compounds. The root TM was consulted read-only.
