@@ -287,3 +287,5 @@ Batch 6,801–6,850: 9 corrections were submitted and individually read back. `m
 
 Batch 6,851–6,900: 18 corrections were submitted and individually read back. `msgfmt`, Swedish writing-rule and anglicism checks passed; l10n-lint reported four reviewed language-name capitalization warnings and the compact Scribus zoom preset `200%`, plus three accelerator-position notes. Corrected the form/shade labels, PageMaker terminology, quote punctuation, import descriptions and output-file wording. Verified Morisyen as “mauritansk kreol” and CUPS “Bale” as bundling printed output. Hunspell candidates were manually classified.
 
+
+Batch 6,901–6,950: 15 corrections were submitted and individually read back. `msgfmt`, Swedish writing-rule and anglicism checks passed; l10n-lint reported nine reviewed warnings for correct Swedish lower-case language names and three informational findings for a proper file-format name, dialect wording and accelerator movement. Corrected the inch unit (verified in `units.cpp`), harmonized PDF quality and color-management terms, and improved several language labels. Hunspell candidates were manually classified.
