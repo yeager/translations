@@ -2,7 +2,7 @@
 
 The live Transifex API snapshot contains 7,486 rows across 18 resources. The project meets the 24-month release rule: the official site records Release 28 on 2026-02-18. All live rows were already marked reviewed in Transifex, but the prior local record documented only selected corrections, so this pass tracks actual row-by-row coverage separately.
 
-Rows 1–4,500 have now been reviewed line by line. 1,503 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 2,986 rows remain.
+Rows 1–4,550 have now been reviewed line by line. 1,510 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 2,936 rows remain.
 
 The first twenty batches passed `l10n-lint` with zero errors and warnings. Recent batches are checked individually; a duplicate word and source/target punctuation mismatches were corrected and read back before archival. Informational findings concerned unchanged proper names or a long faction label. Swedish writing-rule and anglicism checks passed. Hunspell and `svlang` only flagged technical placeholders, acronyms, or proper names. Source-code context informed the corrections to the mod label and the message shown when no mods are enabled.
 
@@ -203,10 +203,13 @@ Batch 4,251–4,300: alla 50 rader radgranskades; 30 livevärden skilde sig frå
 Batch 4301–4350: reviewed each live string against archived work, the read-only 0 A.D. TM and source context. Seven corrections were submitted and verified in Transifex, including correcting “Creeps” to “Monster” for the neutral faction, water terminology and Mauryan/Ptolemaic forms. All 50 rows read back with reviewed status. `msgfmt` passed; `l10n-lint` reported zero errors and warnings; Swedish writing-rule and anglicism checks passed. Hunspell flagged only proper names and demonyms.
 
 
-Batch 4351–4400: all 50 live strings were reviewed and verified with reviewed status. Five corrections restore the Serengeti place name, imperative forms, clear terminology, historical meaning and the Roman-war-machine metaphor. `msgfmt` passed; `l10n-lint` reported zero errors and warnings; Swedish writing-rule and anglicism checks passed. The root TM was consulted read-only.
+Batch 4351–4400: all 50 live strings were reviewed and verified with reviewed status. Five corrections restore the Serengeti place name, imperative forms, clear terminology, historical meaning and the Roman-war-machine metaphor. `msgfmt` passed; `l10n-lint` reported zero errors and four boundary warnings caused by source quote/trailing-space artifacts and a source double period corrected in Swedish. Swedish writing-rule and anglicism checks passed. The root TM was consulted read-only.
 
 
-Batch 4401–4450: all 50 live strings were reviewed and verified with reviewed status. One correction clarifies the description of the integrated unit movement test map. `msgfmt` passed; `l10n-lint` reported zero errors and warnings; Swedish writing-rule and anglicism checks passed. The root TM was consulted read-only.
+Batch 4401–4450: all 50 live strings were reviewed and verified with reviewed status. One correction clarifies the description of the integrated unit movement test map. `msgfmt` passed; `l10n-lint` reported zero errors and four boundary warnings caused by source quote/trailing-space artifacts and a source double period corrected in Swedish. Swedish writing-rule and anglicism checks passed. The root TM was consulted read-only.
 
 
-Batch 4451–4500: all 50 live strings were reviewed and verified with reviewed status. Six corrections fix inflection, distinguish unclaimed from uninhabited, translate forage as food, remove repetition and clarify a hardware warning. `msgfmt` passed; `l10n-lint` reported zero errors and warnings; Swedish writing-rule and anglicism checks passed. The root TM was consulted read-only.
+Batch 4451–4500: all 50 live strings were reviewed and verified with reviewed status. Six corrections fix inflection, distinguish unclaimed from uninhabited, translate forage as food, remove repetition and clarify a hardware warning. `msgfmt` passed; `l10n-lint` reported zero errors and four boundary warnings caused by source quote/trailing-space artifacts and a source double period corrected in Swedish. Swedish writing-rule and anglicism checks passed. The root TM was consulted read-only.
+
+
+Batch 4501–4550: all 50 live strings were reviewed and verified with reviewed status. Seven corrections refine map descriptions, correct historical and game terminology, and fix a source double period in the target. `msgfmt` passed; `l10n-lint` reported zero errors and four boundary warnings caused by source quote/trailing-space artifacts and a source double period corrected in Swedish. Swedish writing-rule and anglicism checks passed. The root TM was consulted read-only.
