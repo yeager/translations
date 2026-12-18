@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–6,250 in 125 batches. 1,258 unique corrections have been submitted and individually read back; all 6,250 rows were live-verified. 2,073 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–6,300 in 126 batches. 1,271 unique corrections have been submitted and individually read back; all 6,300 rows were live-verified. 2,023 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -260,3 +260,5 @@ Batch 6,101–6,150: 7 corrections were submitted and read back. `msgfmt`, Swedi
 Batch 6,151–6,200: 14 corrections were submitted and individually read back. `msgfmt`, l10n-lint, Swedish writing-rule and anglicism checks passed without findings after refining the web URL and image-tag labels. Corrected the table shade setting and improved guide, hyphenation, and PDF effect terminology. Hunspell candidates were manually classified.
 
 Batch 6,201–6,250: 12 corrections were submitted and individually read back. `msgfmt`, Swedish writing-rule and anglicism checks passed; l10n-lint reported no errors or warnings and one reviewed info finding for the valid Swedish word “Text”. Harmonized paragraph-style and word-spacing terminology, fixed PDF font subsetting, and clarified the PDF/X label. Hunspell candidates were manually classified.
+
+Batch 6,251–6,300: 13 corrections were submitted and read back. `msgfmt`, l10n-lint, Swedish writing-rule and anglicism checks passed without findings after punctuation corrections. Improved menu wording, product-name spelling, Duotone terminology, and a technical Qt error. Hunspell candidates were manually classified.
