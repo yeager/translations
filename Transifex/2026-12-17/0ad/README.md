@@ -195,3 +195,6 @@ Batch 4,151–4,200: alla 50 rader radgranskades; 34 livevärden skilde sig frå
 Batch 4,201–4,250: alla 50 rader radgranskades; 17 livevärden hade ändrats sedan snapshoten. Två rättelser skickades och lästes tillbaka, bland annat meningen om invånarna i Massalia och den engelska UI-termen ”Cutscene”. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 4 250 av 7 486; 3 236 återstår.
 
 QA-rättelse: den tillagda punkten i sträng 4 250 togs bort för att matcha källans slutpunktuation; ändringen lästes tillbaka och kontrollerna passerade.
+
+
+Batch 4,251–4,300: alla 50 rader radgranskades; 30 livevärden skilde sig från snapshoten. Två rättelser skickades och lästes tillbaka, bland annat en begripligare svensk formulering för kartans prestandakrav och ”Fiskedemonstration”. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 4 300 av 7 486; 3 186 återstår.
