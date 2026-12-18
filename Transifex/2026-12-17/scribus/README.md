@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–3,500 in seventy batches. 660 unique corrections have been submitted and individually read back; all 3,500 rows were live-verified. 4,823 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–3,550 in seventy-one batches. 670 unique corrections have been submitted and individually read back; all 3,550 rows were live-verified. 4,773 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -115,3 +115,5 @@ Batch 3,351–3,400: 5 corrections read back. Improved the config-file error pun
 Batch 3,401–3,450: 7 corrections read back. Corrected the forced-justification label (and flagged its terminology-bank entry for correction), localized Kasjubiska/Chhattisgarhi appropriately, and refined PDF/quiet-zone wording. No l10n-lint errors or warnings; one reviewed length-ratio note. `msgfmt`, Swedish writing-rule and anglicism checks passed.
 
 Batch 3,451–3,500: 3 corrections read back. Clarified the mesh-gradient End label, corrected the CJK left-corner-bracket name, and made the image bit-depth unit unambiguous. No l10n-lint errors or warnings; one reviewed accelerator note. `msgfmt`, Swedish writing-rule and anglicism checks passed.
+
+Batch 3,501–3,550: 10 corrections read back. Improved settings labels and errors, localized copyright and file-format names, clarified the page-token list, and replaced an abbreviation in the image bit-depth message. No l10n-lint errors or warnings; three reviewed length/accelerator notes. `msgfmt`, Swedish writing-rule and anglicism checks passed.
