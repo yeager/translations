@@ -140,3 +140,6 @@ At row 3,300, 4,186 rows remain. All batch updates were saved through the Transi
 
 
 Batch 3,301–3,350: radgranskade huvudmenytexter, felrapportering, UserReporter-statusar och civilisationsöversikt. Sex förbättringar skickades till Transifex och lästes tillbaka med `reviewed:true`. En aktuell API-kontroll hittade 14 rader där live-texten hade ändrats sedan föregående snapshot. De nya texterna granskades och sparades i snapshoten; sex onödiga versaländringar återställdes till den redan idiomatiska live-formuleringen. Slutkontrollen läste tillbaka samtliga 50 rader: alla matchar snapshoten och har `reviewed:true`. `l10n-lint`, `svlang` skrivregler och svengelska samt `msgfmt --check --check-format` passerade. Hunspell markerade endast egennamn, tekniska identifierare och akronymer. Nu granskade rader: 3 350 av 7 486; 4 136 återstår.
+
+
+Batch 3,351–3,400: alla 50 rader radgranskades på nytt. API-förkontrollen visade 32 liveändringar sedan snapshoten; de granskades och synkroniserades. Ingen av de 50 raderna behövde ny översättning. Samtliga 50 har `reviewed:true` och matchar live-API efter kontroll. `l10n-lint`, `svlang` skrivregler och svengelska samt `msgfmt --check --check-format` passerade. Hunspellflaggor bedömdes som källplatshållare eller giltiga spelsammansättningar. Nu granskade rader: 3 400 av 7 486; 4 086 återstår.
