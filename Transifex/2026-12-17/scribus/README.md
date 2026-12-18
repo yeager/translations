@@ -289,3 +289,5 @@ Batch 6,851–6,900: 18 corrections were submitted and individually read back. `
 
 
 Batch 6,901–6,950: 15 corrections were submitted and individually read back. `msgfmt`, Swedish writing-rule and anglicism checks passed; l10n-lint reported nine reviewed warnings for correct Swedish lower-case language names and three informational findings for a proper file-format name, dialect wording and accelerator movement. Corrected the inch unit (verified in `units.cpp`), harmonized PDF quality and color-management terms, and improved several language labels. Hunspell candidates were manually classified.
+
+Batch 6,951–7,000: 12 corrections were submitted and individually read back. `msgfmt`, Swedish writing-rule and anglicism checks passed; l10n-lint reported two reviewed capitalization warnings for correctly lower-case language names and two informational notes for accelerator movement and the page-count label. Improved path-tool, color-wheel, language and page-transition wording. Hunspell candidates were manually classified.
