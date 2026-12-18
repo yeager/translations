@@ -285,3 +285,6 @@ Batch 5,601–5,650: all 50 live strings were reviewed and verified with reviewe
 
 
 Batch 5,651–5,700: all 50 live strings were reviewed and verified with reviewed status. Five corrections make the tribute descriptions parallel and repair the false friend “varuhus” for a resource warehouse. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; the sole lint note is the untranslated Greek proper building name “Stratopedon tōn Psilōn”. Hunspell flags proper names. The root TM was consulted read-only.
+
+
+Batch 5,701–5,750: all 50 live strings were reviewed and verified with reviewed status. Three corrections improve the long civic-center description, clarify the additional-arrow mechanic and use the established Swedish building term “flerbostadshus”. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags only historical/place names. The root TM was consulted read-only.
