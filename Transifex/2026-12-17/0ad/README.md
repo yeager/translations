@@ -2,7 +2,7 @@
 
 The live Transifex API snapshot contains 7,486 rows across 18 resources. The project meets the 24-month release rule: the official site records Release 28 on 2026-02-18. All live rows were already marked reviewed in Transifex, but the prior local record documented only selected corrections, so this pass tracks actual row-by-row coverage separately.
 
-Rows 1–4,600 have now been reviewed line by line. 1,515 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 2,886 rows remain.
+Rows 1–4,650 have now been reviewed line by line. 1,520 unique corrections are verified in Transifex, including reviewed status. `review-progress.json` is the authoritative coverage count; 2,836 rows remain.
 
 The first twenty batches passed `l10n-lint` with zero errors and warnings. Recent batches are checked individually; a duplicate word and source/target punctuation mismatches were corrected and read back before archival. Informational findings concerned unchanged proper names or a long faction label. Swedish writing-rule and anglicism checks passed. Hunspell and `svlang` only flagged technical placeholders, acronyms, or proper names. Source-code context informed the corrections to the mod label and the message shown when no mods are enabled.
 
@@ -219,3 +219,6 @@ Batch 4551–4600: all 50 live strings were reviewed and verified with reviewed 
 
 
 Batch 4551–4600: all 50 live strings were reviewed and verified with reviewed status. Five corrections clarify an unclaimed acropolis, the Persian Highlands title, tree-count comparison, island-map title and trailing whitespace. `msgfmt` passed; `l10n-lint` found no errors and two source trailing-space warnings; Swedish writing-rule and anglicism checks passed. The root TM was consulted read-only.
+
+
+Batch 4601–4650: all 50 live strings were reviewed and verified with reviewed status. Five corrections fix a malformed verb form, clarify the Yangtze name and unclaimed state, correct the siege-engine term, and remove an unsupported watermill reading. `msgfmt` passed; `l10n-lint` reported no errors and one source trailing-space warning; Swedish writing-rule and anglicism checks passed. The root TM was consulted read-only.
