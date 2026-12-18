@@ -9,11 +9,7 @@ De 636 översättningarna täcker 503 unika engelska källsträngar. Kandidatern
 - Före skrivning hämtades samtliga 636 nycklar på nytt. Nyckelnamn, engelskt källsegment och tom svensk måltext stämde för alla.
 - Alla 636 svenska texter skickades till befintliga Lokalise-översättnings-ID:n och lästes tillbaka en och en. Text och segment kopplades rätt och `is_untranslated=0` för samtliga.
 - Tokenen tillät textändringar men Lokalise avvisade statusändring med HTTP 403 (`No permission to update translation status`). Poster är därför ännu `is_reviewed=false` och `is_unverified=true` i Lokalise. De har verifierats i denna granskning och kan granskningsmarkeras i Lokalise när behörighet finns.
-<<<<<<< HEAD
-- Efter skrivning visar live-API:t 34 oöversatta segment; ingen av de 636 batchposterna finns kvar i kön. De återstående posterna är tomma käll-/pluralposter och segment utan användbar källtext.
-=======
 - Efter skrivning visar live-API:t 34 oöversatta segment totalt: 20 tillhör aktiva nycklar och 14 tillhör arkiverade nycklar. De aktiva segmenten omfattar 11 tomma pluralsegment och 9 segment utan engelsk källtext. Fem tomma beskrivningsnycklar är föråldrade: fyra har aktuella motsvarande `title`-nycklar som redan är översatta, och Roborock `y_coord` refererar till `x_coord`. Två andra tomma beskrivningsnycklar saknar motsvarighet i aktuell HA-källkod. Segment och nycklar kontrollerades via Lokalise API.
->>>>>>> e2a7e52 (Archive Music Assistant completion and HA source audit)
 
 ## Kvalitetssäkring
 
