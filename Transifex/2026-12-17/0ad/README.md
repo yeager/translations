@@ -282,3 +282,6 @@ Batch 5,551–5,600: all 50 live strings were reviewed and verified with reviewe
 
 
 Batch 5,601–5,650: all 50 live strings were reviewed and verified with reviewed status. Twenty-five corrections fix trade-diaspora wording, unit training labels, the visibility-sharing mechanic, resource dropsites, ship-mounted weapon names, projectile bonuses and ship speeds. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags proper names and historical weapon/unit terms. The root TM was consulted read-only.
+
+
+Batch 5,651–5,700: all 50 live strings were reviewed and verified with reviewed status. Five corrections make the tribute descriptions parallel and repair the false friend “varuhus” for a resource warehouse. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; the sole lint note is the untranslated Greek proper building name “Stratopedon tōn Psilōn”. Hunspell flags proper names. The root TM was consulted read-only.
