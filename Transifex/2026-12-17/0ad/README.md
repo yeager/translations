@@ -170,3 +170,8 @@ Batch 3,751–3,800: samtliga 50 rader radgranskades; 20 livevärden avvek från
 
 
 Batch 3,801–3,850: samtliga 50 rader radgranskades; 15 livevärden hade ändrats sedan snapshoten. En verklig sakrättelse gjordes i ”Civilianization” (övergång till civilt liv), skickades och lästes tillbaka. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 3 850 av 7 486; 3 636 återstår.
+
+
+Batch 3,851–3,900: alla 50 rader radgranskades; 18 livevärden hade ändrats sedan snapshoten. Åtta ändringar skickades och lästes tillbaka, inklusive bättre terminologi för matinsamling och en språklig/juridisk genomgång av UserReporter-texten. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 3 900 av 7 486; 3 586 återstår.
+
+Efter QA lades spelets namn ”0 A.D.” tillbaka i rad 3 891; ändringen lästes tillbaka och lint passerade utan anmärkning.
