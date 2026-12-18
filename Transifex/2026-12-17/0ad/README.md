@@ -146,3 +146,6 @@ Batch 3,351–3,400: alla 50 rader radgranskades på nytt. API-förkontrollen vi
 
 
 Batch 3,401–3,450: alla 50 rader radgranskades mot aktuell Transifex-text. Fyra rättelser skickades och lästes tillbaka med `reviewed:true`, bland annat grammatiken i en motfras, folkbenämningen britanner, mästarenheter och skeppsvarv. Samtliga 50 rader matchar live-API och är markerade granskade. `l10n-lint`, `svlang` skrivregler och svengelska samt `msgfmt --check --check-format` passerade. Nu granskade rader: 3 450 av 7 486; 4 036 återstår.
+
+
+Batch 3,451–3,500: samtliga 50 rader granskades mot liveversionen; 31 strängar hade ändrats sedan snapshoten och granskades på nytt. En terminologisk rättelse (britter → britanner) skickades och lästes tillbaka. Alla 50 rader matchar API-snapshoten och har `reviewed:true`. `msgfmt --check --check-format` passerade. Nu granskade rader: 3 500 av 7 486; 3 986 återstår.
