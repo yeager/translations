@@ -258,3 +258,6 @@ Batch 5,151–5,200: all 50 live strings were reviewed and verified with reviewe
 
 
 Batch 5,201–5,250: all 50 live strings were reviewed and verified with reviewed status. Eight corrections fix Mauryan terminology, identify mud bricks, remove a redundant soil description, restore omitted historical scope, and use the established vision-range term synradie. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed. Hunspell flags valid compounds and historical names. The root TM was consulted read-only.
+
+
+Batch 5,251–5,300: all 50 live strings were reviewed and verified with reviewed status. Twelve corrections clarify garrison healing, Ahimsa, animal husbandry, carrying capacity, field work and water-weed removal. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed. Hunspell flags proper names and diacritics in historical terms. The root TM was consulted read-only.
