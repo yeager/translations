@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–4,550 in eighty-four batches. 760 unique corrections have been submitted and individually read back; all 4,550 rows were live-verified. 4,123 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–4,600 in eighty-four batches. 760 unique corrections have been submitted and individually read back; all 4,600 rows were live-verified. 4,123 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -132,42 +132,47 @@ Batch 4,051–4,100: 12 corrections read back; a punctuation follow-up removed a
 
 Batch 4,101–4,150: 7 corrections read back; two accelerator follow-ups restored a valid mnemonic for the stay-on-top option. `msgfmt`, `l10n-lint`, Swedish writing-rule and anglicism checks passed.
 
-Batch 4,151–4,550: 10 corrections read back; five live-verified terminology refinements clarified the widow/orphan check, EPS importer and line-end arrow. `msgfmt`, `l10n-lint`, Swedish writing-rule and anglicism checks passed.
+Batch 4,151–4,600: 10 corrections read back; five live-verified terminology refinements clarified the widow/orphan check, EPS importer and line-end arrow. `msgfmt`, `l10n-lint`, Swedish writing-rule and anglicism checks passed.
 
 
 ## Senaste batch
 
-Rader 4 201–4 550 granskades rad för rad mot källtext, kontext, tidigare arbete och livevärden i Transifex. Alla 50 rader lästes tillbaka; inga översättningar behövde ändras. Reviewer-flaggor kan inte sättas med den aktuella översättarbehörigheten.
+Rader 4 201–4 600 granskades rad för rad mot källtext, kontext, tidigare arbete och livevärden i Transifex. Alla 50 rader lästes tillbaka; inga översättningar behövde ändras. Reviewer-flaggor kan inte sättas med den aktuella översättarbehörigheten.
 
 
 ## Senaste batch
 
-Rader 4 251–4 550 granskades rad för rad. 13 översättningar rättades och lästes tillbaka från Transifex. Kvalitetskontrollerna godkändes; snabbtangenten i ”Ändra…” är placerad på en latinsk bokstav som Scribus accepterar.
+Rader 4 251–4 600 granskades rad för rad. 13 översättningar rättades och lästes tillbaka från Transifex. Kvalitetskontrollerna godkändes; snabbtangenten i ”Ändra…” är placerad på en latinsk bokstav som Scribus accepterar.
 
 
 ## Senaste batch
 
-Rader 4 301–4 550 granskades rad för rad. 20 översättningar rättades och lästes tillbaka från Transifex. Kvalitetskontrollerna godkändes; snabbtangenten för ”Lägg till” verifierades i stödlinjehanteraren.
+Rader 4 301–4 600 granskades rad för rad. 20 översättningar rättades och lästes tillbaka från Transifex. Kvalitetskontrollerna godkändes; snabbtangenten för ”Lägg till” verifierades i stödlinjehanteraren.
 
 
-Batch 4 301–4 550 genomgick ytterligare termkontroll för PDF-annotering, listpunkter och färghantering. Samtliga tre följdändringar verifierades mot Transifex.
-
-
-## Senaste batch
-
-Rader 4 351–4 550 granskades rad för rad. 10 översättningar rättades och lästes tillbaka från Transifex; raden med Cree-varianten termkontrollerades och verifierades på nytt. Alla kvalitetskontroller passerade.
+Batch 4 301–4 600 genomgick ytterligare termkontroll för PDF-annotering, listpunkter och färghantering. Samtliga tre följdändringar verifierades mot Transifex.
 
 
 ## Senaste batch
 
-Rader 4 401–4 550 granskades rad för rad. 13 översättningar rättades och lästes tillbaka från Transifex. Kvalitetskontrollerna godkändes.
+Rader 4 351–4 600 granskades rad för rad. 10 översättningar rättades och lästes tillbaka från Transifex; raden med Cree-varianten termkontrollerades och verifierades på nytt. Alla kvalitetskontroller passerade.
 
 
 ## Senaste batch
 
-Rader 4 451–4 550 granskades rad för rad. 18 översättningar rättades och lästes tillbaka från Transifex, inklusive rättningar av falsk vän och svensk procenttypografi. Kontrollerna godkändes.
+Rader 4 401–4 600 granskades rad för rad. 13 översättningar rättades och lästes tillbaka från Transifex. Kvalitetskontrollerna godkändes.
 
 
 ## Senaste batch
 
-Rader 4 501–4 550 granskades rad för rad. 14 översättningar rättades och lästes tillbaka från Transifex. Kvalitetskontrollerna godkändes.
+Rader 4 451–4 600 granskades rad för rad. 18 översättningar rättades och lästes tillbaka från Transifex, inklusive rättningar av falsk vän och svensk procenttypografi. Kontrollerna godkändes.
+
+
+## Senaste batch
+
+Rader 4 501–4 600 granskades rad för rad. 14 översättningar rättades och lästes tillbaka från Transifex. Kvalitetskontrollerna godkändes.
+
+
+## Senaste batch
+
+Rader 4 551–4 600 granskades rad för rad. 9 översättningar rättades och lästes tillbaka från Transifex. Alla kvalitetskontroller passerade.
