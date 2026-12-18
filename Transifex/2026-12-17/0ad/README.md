@@ -143,3 +143,6 @@ Batch 3,301–3,350: radgranskade huvudmenytexter, felrapportering, UserReporter
 
 
 Batch 3,351–3,400: alla 50 rader radgranskades på nytt. API-förkontrollen visade 32 liveändringar sedan snapshoten; de granskades och synkroniserades. Ingen av de 50 raderna behövde ny översättning. Samtliga 50 har `reviewed:true` och matchar live-API efter kontroll. `l10n-lint`, `svlang` skrivregler och svengelska samt `msgfmt --check --check-format` passerade. Hunspellflaggor bedömdes som källplatshållare eller giltiga spelsammansättningar. Nu granskade rader: 3 400 av 7 486; 4 086 återstår.
+
+
+Batch 3,401–3,450: alla 50 rader radgranskades mot aktuell Transifex-text. Fyra rättelser skickades och lästes tillbaka med `reviewed:true`, bland annat grammatiken i en motfras, folkbenämningen britanner, mästarenheter och skeppsvarv. Samtliga 50 rader matchar live-API och är markerade granskade. `l10n-lint`, `svlang` skrivregler och svengelska samt `msgfmt --check --check-format` passerade. Nu granskade rader: 3 450 av 7 486; 4 036 återstår.
