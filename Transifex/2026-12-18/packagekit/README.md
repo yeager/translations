@@ -12,7 +12,7 @@ Samtliga 331 strängar har granskats rad för rad mot aktuell källkod, utveckla
 
 ## Transifex-status
 
-API-skrivningen av den första korrigeringen avvisades med HTTP 409: källsträngen är låst. Ingen översättningsändring kunde sparas. Förslagen och den granskade PO-filen ligger i backupen för inskick när resursen låses upp.
+API-skrivningen av den första korrigeringen avvisades med HTTP 409: källsträngen är låst. Ett separat försök att sätta `reviewed=true` utan att ändra texten avvisades med samma svar. Ingen översättningsändring eller granskningsflagga kunde sparas. Förslagen och den granskade PO-filen ligger i backupen för inskick när resursen låses upp.
 
 ## Kvalitetskontroller
 
