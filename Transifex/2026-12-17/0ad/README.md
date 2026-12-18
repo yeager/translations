@@ -243,3 +243,6 @@ Batch 4,901–4,950: all 50 live strings were reviewed and verified with reviewe
 
 
 Batch 4,951–5,000: all 50 live strings were reviewed and verified with reviewed status. Twelve corrections improve diplomacy messages, territorial labels and construction feedback. The source punctuation was preserved after lint review. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; remaining lint notes are placeholder boundary differences. Hunspell flags only placeholders and proper names. The root TM was consulted read-only.
+
+
+Batch 5,001–5,050: all 50 live strings were reviewed and verified with reviewed status. Seven corrections refine auto-queue feedback, map descriptions and map-size terms. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed. Hunspell flags only placeholders/proper names and valid productive compounds (“byggtaket”, “produktionskön”). The root TM was consulted read-only.
