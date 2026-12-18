@@ -178,3 +178,6 @@ Efter QA lades spelets namn ”0 A.D.” tillbaka i rad 3 891; ändringen läste
 
 
 Batch 3,901–3,950: alla 50 rader radgranskades i UserReporter-villkoren; 30 livevärden skilde sig från snapshoten. 24 rättelser skickades och lästes tillbaka, med fokus på GDPR-rättigheter, personuppgiftsbehandling, ansvar och idiomatisk svenska. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 3 950 av 7 486; 3 536 återstår.
+
+
+Batch 4,001–4,050: alla 50 kart- och miljösträngar radgranskades; 34 livevärden skilde sig från snapshoten och granskades på nytt. Inga ytterligare rättelser behövdes efter direkt jämförelse med liveversionen, där de tidigare identifierade språkfelen redan var korrigerade. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 4 050 av 7 486; 3 436 återstår.
