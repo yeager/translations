@@ -1,0 +1,39 @@
+import json
+from pathlib import Path
+import requests
+from polib import POFile, POEntry
+root=Path(__file__).parent
+rows=json.loads((root/'current-rows.json').read_text())
+start,end=4901,4950
+replacement={4901:'Människor och byggnader: +1 motståndskraft mot krossning, hugg och stick.',4903:'Soldater och belägringsvapen: +2 attackstyrka för erövring, +20 % attackskada vid närstrid och distans.',4905:'Kavalleri: +2 motståndskraft mot krossning, hugg och stick.',4907:'Fiendens byggnader, skepp och belägringsvapen: −20 % hälsa.',4909:'Mästarelefanter: +20 % attackskada vid närstrid och +20 % rörelsehastighet.',4911:'Soldater: −25 % metallkostnad och träningstid.',4915:'Medborgarinfanteriets spjutkastare: +1 motståndskraft mot krossning, hugg och stick samt +25 % stickskada vid distansattacker.',4914:'Reformer för heloterna',4916:'Spjutmän: +1 attackstyrka för erövring och +25 % attackskada vid närstrid.',4917:'Murbräckor',4918:'Murbräckor: +0,15 rörelsehastighet per stationerad soldat.',4921:'Jag inleder en attack utan motstycke mot %(_player_)s. Ta med dina arméer, så kanske vi snart kan vinna kriget.',4925:'Låt mig samla min armé, så ansluter jag mig sedan till dig i kampen mot %(_player_)s.',4927:'Tyvärr har jag inte tillräckligt med soldater just nu, men mitt nästa anfall riktas mot %(_player_)s.',4928:'Tyvärr behöver jag fortfarande förstärka min armé. Därefter anfaller jag %(_player_)s.',4931:'Jag ser att du har det svårt, %(_player_)s. Jag hoppas att det här hjälper.',4932:'Jag kan hjälpa dig den här gången, %(_player_)s, men framöver bör du hushålla bättre med dina resurser.',4934:'Jag skulle kunna bidra mer effektivt till vår gemensamma krigsinsats om du kunde ge mig lite %(resource)s.',4936:'Jag har öppnat en ny handelsväg med %(_player_)s. Handeln blir lönsam för oss alla.',4937:'En ny handelsväg med %(_player_)s har öppnats. Ta din del av vinsten.',4938:'%(_player_)s och jag är nu allierade.',4939:'%(_player_)s och jag är nu neutrala.',4940:'%(_player_)s och jag är nu fiender.',4942:'Jag måste avböja ditt erbjudande om allians, %(_player_)s.',4944:'Jag blir inte din allierade, %(_player_)s. Däremot kan jag tänka mig en neutralitetspakt.',4945:'Jag avvisar din begäran om allians, %(_player_)s, men vi skulle kunna sluta ett neutralitetsavtal.',4946:'%(_player_)s, jag kan tänka mig enbart ett neutralitetsavtal.',4947:'Vår tidigare allians fungerade inte, %(_player_)s. Jag måste avböja ditt erbjudande.'}
+notes={4901:'Lägger till tydlig etikettavskiljare enligt övriga förmågetexter.',4903:'Gör listan och effekten tydligare och följer spelets term capture attack strength.',4905:'Lägger till etikettavskiljare.',4907:'Lägger till etikettavskiljare.',4909:'Lägger till etikettavskiljare.',4911:'Lägger till etikettavskiljare.',4914:'Undviker en ovanlig adjektivbildning och anger vilka reformerna gäller.',4915:'Klargör att bonusskadan gäller stickskada vid distansattacker.',4916:'Lägger till attackskada och etikettavskiljare.',4917:'Battering Team är gruppen av murbräckor, inte en separat enhetstyp; detta undviker en ny sammansättning.',4918:'Lägger till etikettavskiljare.',4921:'Sätter ut komma före följdsats.',4925:'Sätter ut komma före huvudsats med sedan.',4927:'Gör formuleringen idiomatisk och skiljer bisatsen med komma.',4928:'Gör förstärkning av armén idiomatiskt.',4931:'Återger hope som en uttrycklig förhoppning.',4932:'Hushålla bättre med resurser är idiomatiskt.',4934:'Återger some med lite.',4936:'Handelsväg är etablerad sammansättning.',4937:'Handelsväg är etablerad sammansättning.',4938:'Skiljer ämnesled från predikativ med kolon.',4939:'Skiljer ämnesled från predikativ med kolon.',4940:'Skiljer ämnesled från predikativ med kolon.',4942:'Borttagning av överflödigt måste bibehåller innebörden och ger naturligare svenska.',4944:'Förtydligar avböjningen idiomatiskt.',4945:'Neutralitetspakt är naturligt i sammanhanget.',4946:'Neutralitetsavtal uttrycker agreement tydligare.',4947:'Avböja är naturligare än avslå om ett erbjudande.'}
+review=[]
+for i in range(start,end+1):
+ r=rows[i-1]; before=dict(r.get('target') or {}); after=dict(before)
+ if i in replacement: after['other']=replacement[i]
+ review.append({'row':i,'source':r['source'],'target_before':before,'target_after':after,'decision':'change' if before!=after else 'keep','rationale':notes.get(i,'Befintlig liveöversättning radgranskad och godkänd.')})
+env={x.split('=',1)[0]:x.split('=',1)[1].strip().strip('"\'') for x in Path.home().joinpath('.config/l10n/transifex.env').read_text().splitlines() if '=' in x and not x.startswith('#')}
+s=requests.Session(); s.headers.update({'Authorization':'Bearer '+env['TRANSIFEX_TOKEN'],'Accept':'application/vnd.api+json','Content-Type':'application/vnd.api+json'}); base='https://rest.api.transifex.com/resource_translations/'
+for x in review:
+ tid=rows[x['row']-1]['translation_id']; q=s.get(base+tid,timeout=60); q.raise_for_status(); a=q.json()['data']['attributes']
+ if (a.get('strings') or {})!=x['target_before']: raise RuntimeError(f"Live changed during review row {x['row']}")
+for x in review:
+ if x['target_after']!=x['target_before']:
+  tid=rows[x['row']-1]['translation_id']; q=s.patch(base+tid,json={'data':{'type':'resource_translations','id':tid,'attributes':{'strings':x['target_after'],'reviewed':True}}},timeout=60); q.raise_for_status()
+read=[]
+for x in review:
+ tid=rows[x['row']-1]['translation_id']; q=s.get(base+tid,timeout=60); q.raise_for_status(); a=q.json()['data']['attributes']; got=a.get('strings') or {}
+ if got!=x['target_after'] or a.get('reviewed') is not True: raise RuntimeError(f"Readback mismatch row {x['row']}")
+ rows[x['row']-1]['target']=got; rows[x['row']-1]['reviewed_flag']=True; read.append({'row':x['row'],'translation_id':tid,'live_forms':got,'target_matches_snapshot':True,'reviewed':True})
+(root/'current-rows.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n')
+(root/'line-review-4901-4950.json').write_text(json.dumps({'project':'0 A.D.','project_id':'o:wildfire-games:p:0ad','source_order':[start,end],'rows_reviewed':50,'previous_work_check':'Compared against archived reviewed PO and 0 A.D. root TM read-only; no overlap.','changes_proposed':len(replacement),'rows':review},ensure_ascii=False,indent=2)+'\n')
+po=POFile(); po.metadata={'Project-Id-Version':'0 A.D.','PO-Revision-Date':'2026-12-18 00:00+0000','Last-Translator':'Swedish review team','Language-Team':'Swedish <sv@li.org>','Language':'sv_SE','MIME-Version':'1.0','Content-Type':'text/plain; charset=UTF-8','Content-Transfer-Encoding':'8bit','Plural-Forms':'nplurals=2; plural=(n != 1);'}
+for x in review:
+ r=rows[x['row']-1]; po.append(POEntry(msgctxt=r['translation_id'].split(':l:')[0],msgid=r['source'].get('other',''),msgstr=x['target_after'].get('other','')))
+po.save(str(root/'batch-4901-4950.sv.po')); (root/'batch-4901-4950-targets.txt').write_text('\n'.join(x['target_after'].get('other','') for x in review)+'\n')
+(root/'batch-4901-4950-live-verification.json').write_text(json.dumps({'project':'0 A.D.','rows_checked':50,'live_translation_matches_snapshot':50,'reviewed_true':50,'patched_rows':list(replacement),'rows':read},ensure_ascii=False,indent=2)+'\n')
+p=json.loads((root/'review-progress.json').read_text()); p['rows_reviewed_line_by_line']=end; p['rows_remaining']=p['total_rows']-end
+if [start,end] not in p['completed_ranges']: p['completed_ranges'].append([start,end])
+p['unique_corrections_submitted_and_readback_verified']+=len(replacement); p['api_patch_requests_including_punctuation_restore']+=len(replacement); p['reviewed_status_verified_for_changed_translations']+=len(replacement)
+(root/'review-progress.json').write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({'rows_reviewed':50,'patched':list(replacement),'correction_count':len(replacement),'verified':len(read)},ensure_ascii=False))

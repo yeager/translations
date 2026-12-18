@@ -237,3 +237,6 @@ Batch 4801–4850: all 50 live strings were reviewed and verified with reviewed 
 
 
 Batch 4851–4900: all 50 live strings were reviewed and verified with reviewed status. Ten corrections standardize combat damage, vision radius, capture-point regeneration and resource loot terminology. `msgfmt` passed; `l10n-lint` reported no errors; Swedish writing-rule and anglicism checks passed. The root TM was consulted read-only.
+
+
+Batch 4,901–4,950: all 50 live strings were reviewed and verified with reviewed status. Twenty-eight corrections improve ability labels, combat effects, diplomacy messages and idiomatic phrasing. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed. Hunspell flagged only Greek proper names, placeholders and the historically correct term “heloterna”. The root TM and archived ability translations were consulted read-only.
