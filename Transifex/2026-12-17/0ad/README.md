@@ -158,3 +158,6 @@ Batch 3,551–3,600: samtliga 50 rader radgranskades mot liveversionen; 31 strä
 
 
 Batch 3,601–3,650: samtliga 50 rader radgranskades; 31 livevärden skilde sig från föregående snapshot. Två rättelser skickades och lästes tillbaka, däribland ”KANTJUSTERING” för placeringsfunktionen och en naturligare placeringsangivelse i UI-beskrivningen. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 3 650 av 7 486; 3 836 återstår.
+
+
+Batch 3,651–3,700: alla 50 rader radgranskades. 37 livevärden skilde sig från snapshoten och granskades på nytt. Inga nya rättelser behövdes efter jämförelse med liveversionen. API:t bekräftar 50/50 matchningar och `reviewed:true`; `msgfmt --check --check-format` passerade. Nu granskade rader: 3 700 av 7 486; 3 786 återstår.
