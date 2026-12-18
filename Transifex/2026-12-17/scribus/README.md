@@ -2,7 +2,7 @@
 
 Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–4,100 in eighty-two batches. 743 unique corrections have been submitted and individually read back; all 4,100 rows were live-verified. 4,223 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–4,150 in eighty-three batches. 750 unique corrections have been submitted and individually read back; all 4,150 rows were live-verified. 4,173 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -129,3 +129,5 @@ Batch 3,951–4,000: 9 corrections read back; no l10n-lint errors or warnings an
 Batch 4,001–4,050: 9 corrections read back; a punctuation follow-up removed a final period absent from the source. `msgfmt`, Swedish writing-rule and anglicism checks passed. The sole linter warning is the compact 100% zoom-value label matching the UI source.
 
 Batch 4,051–4,100: 12 corrections read back; a punctuation follow-up removed an added final period. `msgfmt`, `l10n-lint`, Swedish writing-rule and anglicism checks passed.
+
+Batch 4,101–4,150: 7 corrections read back; two accelerator follow-ups restored a valid mnemonic for the stay-on-top option. `msgfmt`, `l10n-lint`, Swedish writing-rule and anglicism checks passed.
