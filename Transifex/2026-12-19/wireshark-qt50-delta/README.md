@@ -103,3 +103,7 @@ Manually reviewed `qt-50` rows 701–750 on 2026-12-19. Nine existing translatio
 ## Row review batch 0016
 
 Manually reviewed `qt-50` rows 751–800 on 2026-12-19. Thirteen existing translations were corrected; all 50 live source/target pairs were checked and changed translations read back. Forty-eight rows were new to the project TMX; rows 751–752 had already been reviewed and were confirmed in place. The TMX now has 1,315 unique TUIDs. QA: l10n-lint 0 errors/0 warnings; `msgfmt --check --check-format` passed; `svlang` writing rules, punctuation and anglicism checks passed; exact-source TM and terminology matches were reviewed; Hunspell only flagged the valid compounds listed in `batch-0016-hunspell-exceptions.txt`. The HTML emphasis markup in row 757 and trailing spaces were preserved. Review flags remain unset because the Transifex role is translator.
+
+## Row review batch 0017
+
+Manually reviewed `qt-50` rows 801–850 on 2026-12-19. Fourteen translations were corrected; all 50 live source/target pairs were checked and changed targets read back. All 50 rows were new to the project TMX, which now has 1,365 unique TUIDs. QA: l10n-lint 0 errors/0 warnings; `msgfmt --check --check-format` passed; `svlang` writing rules, punctuation, anglicism and cross-batch consistency checks passed; terminal punctuation audit had 0 mismatches; Hunspell-sv only flagged the `.txt` filename extension. Exact-source TM and terminology matches were reviewed. Review flags remain unset because the Transifex role is translator.
