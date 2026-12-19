@@ -83,3 +83,8 @@ Manually reviewed `qt-50` rows 551–600 on 2026-12-19. Twenty-six existing tran
 ## Row review batch 0012
 
 Manually reviewed `qt-50` rows 551–600 on 2026-12-19. Twenty-three existing translations were corrected; all 50 live source/target pairs were checked and changed translations read back. Forty-nine rows were new to the project TMX; row 580 already existed and was updated in place. The TMX now has 1,141 unique TUIDs. QA: l10n-lint 0 errors/0 warnings; `msgfmt --check --check-format` passed; `svlang` writing rules, punctuation and anglicism checks reported no findings; consistency check against the previous batch passed; exact-source termbank matches and existing TM entries were inspected. Hunspell-sv only flagged technical tokens documented in `batch-0012-hunspell-exceptions.txt`. Review flags remain unset because the Transifex role is translator.
+
+
+## Row review batch 0013
+
+Manually reviewed `qt-50` rows 601–650 on 2026-12-19. Eight existing translations were corrected; all 50 live source/target pairs were checked and changed translations read back. All 50 rows were new to the project TMX, which now has 1,191 unique TUIDs. QA: l10n-lint 0 errors/0 warnings; `msgfmt --check --check-format` passed; `svlang` writing rules, punctuation and anglicism checks reported no findings; Hunspell-sv only flagged the valid protocol abbreviation `Tx`; consistency and exact-source terminology checks passed. `Jitter` was aligned with the reviewed termbank as `spridning`; DIS loss columns were clarified as packet counts. Review flags remain unset because the Transifex role is translator.
