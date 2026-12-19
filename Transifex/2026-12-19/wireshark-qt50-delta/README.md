@@ -198,3 +198,7 @@ Reviewed rows 1701–1750. 41 translations corrected and all 50 targets read bac
 ## Row review batch 0036
 
 Reviewed rows 1751–1800. 17 translations corrected and all 50 targets read back from Transifex. TMX has 2,275 unique units.
+
+## Row review batch 0037
+
+Reviewed rows 1801–1850. 7 translations corrected and all 50 targets read back from Transifex. TMX has 2,312 unique units.
