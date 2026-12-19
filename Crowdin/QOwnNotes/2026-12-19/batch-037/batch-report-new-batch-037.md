@@ -27,3 +27,5 @@ Submitted **50 new strings (50 forms)** through the Crowdin API with two-second 
 ## Remaining work / blockers
 
 There are 332 live untranslated strings and existing fuzzy/QA-failed translations still to review. Crowdin currently reports 491 failed QA checks at file level, including inherited checks and this batch's repeated-phrase notices. **No blocker for batch 037.**
+
+Archive: `yeager/translations` `main`, commit `e9d5105a3036045af3641ace32965ea5023e888a`; exact readback verified all 77 files. No branch or pull request was created.
