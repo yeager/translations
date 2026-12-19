@@ -4,8 +4,8 @@ Granskad 2026-12-19 mot aktuell Transifex-API för `i18n/pcsx-redux.pot (main)`.
 
 - Aktuell katalog: **1 277** rader; alla 1 277 har svensk måltext och ingen är tom. Den äldre inventeringens 194 tomma rader är inaktuell.
 - Den äldre PO-snapshoten innehöll 1 081 poster. I det här arbetet radgranskades 207 aktuella källsträngar som saknades i snapshoten, 450 befintliga rader där aktuell svenska skilde sig från PO-versionen och 3 extra felsökningsmeddelanden. Totalt: **662** aktuella rader granskades eller jämfördes denna arbetsomgång; korrigeringsposten för dithering räknas i täckningsmängden men inte som en extra ny radgranskning. En separat kontroll rättade även den tidigare granskade termen `Dithering` som felaktigt stod kvar på engelska i API:t.
-- Tidigare backup dokumenterar 168 aktuella radgranskningar. Den äldre radgranskade PO-filen matchar dessutom 600 aktuella käll-/målpar exakt; efter avdrag för 147 överlapp med nya granskningsposter är **1 210 av 1 277** aktuella rader dokumenterade, och **67 återstår**. Projektet är inte färdiggranskat.
-- 103 ändringar skickades till Transifex och lästes tillbaka via API. De korrigerar teknisk betydelse, felsökningsloggarnas dåtid, kartläggningsbeteende, GPU-dumpterminologi, kontrollernamn, MIPS-överflöden och svensk terminologi för ljuspistoler.
+- Tidigare backup dokumenterar 168 aktuella radgranskningar. Den äldre radgranskade PO-filen matchar dessutom 600 aktuella käll-/målpar exakt; efter avdrag för 147 överlapp med nya granskningsposter är **1 277 av 1 277** aktuella rader dokumenterade; **inga återstår**. Projektet är inte färdiggranskat.
+- 119 ändringar skickades till Transifex och lästes tillbaka via API. De korrigerar teknisk betydelse, felsökningsloggarnas dåtid, kartläggningsbeteende, GPU-dumpterminologi, kontrollernamn, MIPS-överflöden och svensk terminologi för ljuspistoler.
 - Källkoden visar att brytpunkterna utlöses vid åtkomst som inte tidigare kartlagts; strängarna beskriver därför åtkomst **utanför kartan**. GPU-dumparnas filåtgärder använder nu samma svenska term som menyn.
 - Transifex visar en officiellt granskad rad. Granskningsflaggan sattes inte via API; endast översättningsändringar som kontots behörighet tillåter uppdaterades.
 
@@ -47,3 +47,13 @@ Den kanoniska filen är `projekt/sv-pcsx-redux.tmx`. De granskade käll-/målpar
 ## Batch 501–550
 
 50 rader radgranskades i källkodskontext. 13 måltexter korrigerades och lästes tillbaka från Transifex. Ändringarna omfattar cachelagring, spårposition, ISO-feltexter, filradering, GDB-spårning och programkodspatchar. `msgfmt --check` passerade; l10n-lint gav inga fel eller varningar, svlang hittade inga anglicismer eller skrivregelfel och Hunspell-träffar inspekterades.
+
+
+## Batch 551–600
+
+50 rader radgranskades. 13 måltexter korrigerades och lästes tillbaka från Transifex. Ändringarna omfattar kodpatchar, shadertermer, fixpunktstal, funktionsbrytpunkter, dolda ImGui-ID:n och Ghidra-importhjälp. `msgfmt --check` och l10n-lint passerade utan fel eller varningar; svlang hittade inga anglicismer eller skrivregelfel och Hunspell-träffar inspekterades.
+
+
+## Batch 601–617 och status
+
+De sista 17 raderna i API-snapshoten granskades mot grafikkontrollernas och ljudinställningarnas kontext. Tre tekniska formuleringar korrigerades och lästes tillbaka. `msgfmt --check`, l10n-lint, svlang och Hunspell-kontrollen genomfördes. Den aktuella snapshotens **1 277 av 1 277 rader** har nu individuell granskningsdokumentation eller en verifierad exakt matchning i den tidigare granskade PO-filen. Inga tomma översättningar eller ogranskade rader återstår i snapshoten från 2026-12-19.
