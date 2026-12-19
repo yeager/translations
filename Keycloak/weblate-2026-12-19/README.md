@@ -8,4 +8,4 @@ The 10 remaining Admin UI checks cover reviewed protocol identifiers, product na
 
 Quality checks on the two refreshed strings: `msgfmt --check` passes; `l10n-lint --terminology` reports no issues; `svlang` reports no anglicisms or writing-rule errors. Hunspell flags only `Identity`, `Brokering`, and `JWT-auktoriseringsbidraget`, retained as an API name/acronym and a technically correct compound. Placeholders and terminal punctuation match the source.
 
-See `status.json`, `changed-units-2026-12-19.po`, `review-write-readback.json`, and `qa-summary.json` for the live status, resulting translations, verified writes, and focused QA.
+See `status.json`, `live-admin-ui-checks.json`, `changed-units-2026-12-19.po`, `review-write-readback.json`, and `qa-summary.json` for the live status, the current ten checks, resulting translations, verified writes, and focused QA.
