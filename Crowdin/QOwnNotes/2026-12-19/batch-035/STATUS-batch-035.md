@@ -4,7 +4,8 @@ Checked the component list, Swedish progress, workflow status, active source str
 
 | Measure | Before | After | Change |
 |---|---:|---:|---:|
-| Translated strings | 2405 / 2887 (78%) | 2455 / 2887 (81%) | +50 |
+| Translated strings | 2405 / 2887 | 2455 / 2887 | +50 |
+| Crowdin translation progress | 78% | 81% | +3 pp |
 | Translated words | 12284 / 15562 | 12743 / 15562 | +459 |
 | Approved strings | 389 | 389 | 0 |
 | QA passed / failed | 1947 / 458 | 1982 / 473 | +35 / +15 |
