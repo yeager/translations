@@ -123,3 +123,8 @@ Manually reviewed `qt-50` rows 951–1000 on 2026-12-19. Sixteen translations we
 ## Row review batch 0021
 
 Manually reviewed `qt-50` rows 1001–1050 on 2026-12-19. Fifteen translations were corrected; all 50 live source/target pairs were checked and changed targets read back. Five plural strings were reviewed in both forms. All 55 units were new to the project TMX; it now has 1,546 unique TUIDs. QA: `msgfmt --check --check-format` passed; `svlang` anglicism and cross-batch consistency checks passed; terminal punctuation, placeholder and boundary-whitespace audits had 0 mismatches. l10n-lint reported 4 valid invariant-plural warnings for “paket”; svlang's 4 double-space findings are expected trailing spaces in concatenated status fragments. Hunspell hits are documented in the batch exception file. Exact-source TM and terminology matches were reviewed. Review flags remain unset because the Transifex role is translator.
+
+
+## Row review batch 0022
+
+Manually reviewed `qt-50` rows 1051–1100 on 2026-12-19. Fourteen translations were corrected; all 50 live source/target pairs were checked and the 14 changed targets were read back through the API. The batch includes two plural entries. TM consistency matches were checked against earlier Wireshark reviews; exact existing forms were retained. QA: l10n-lint 0 errors/0 warnings (one informational note for natural `%1` word order); `msgfmt` passed; `svlang` writing rules and anglicism checks passed; terminal punctuation, placeholder, and boundary whitespace audits had 0 mismatches. Hunspell-sv only flagged Qt placeholders and UI compounds that were checked in context. The 50 rows are being added to the single Wireshark TMX. Review flags remain unset because the Transifex role is translator.
