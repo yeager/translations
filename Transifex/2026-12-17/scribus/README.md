@@ -1,12 +1,12 @@
 # Scribus Swedish Transifex review
 
-Fresh Transifex API inventory on 2026-12-17 contains 8,323 rows in resource `scribus`; all targets are non-empty. Every row still has `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status. No reviewer flags were changed.
+The full Transifex API inventory fetched on 2026-12-17 contained 8,323 rows in resource `scribus`, all with non-empty Swedish targets at that snapshot. Rows still show `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status; no reviewer flags were changed.
 
-The GitHub backup already held a 2026-12-15 API snapshot and selected-row readbacks, but no full row-by-row review. This pass verified the snapshot has not drifted (0 added/removed/changed rows) and reviewed rows 1–6,400 in 128 batches. 1,298 unique corrections have been submitted and individually read back; all 6,400 rows were live-verified. 1,923 rows remain. All batches passed their recorded format and language checks. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup had a 2026-12-15 API snapshot and selected-row readbacks. The review has now covered rows 1–7,050 in 141 batches, with 1,443 unique corrections submitted and read back and all 7,050 rows live-verified. 1,273 rows remain. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
-See `line-review-0001-0050.json`, `batch-0001-0050.sv.po`, and `qa-0001-0050.md` for decisions and checks. `current-rows.json` is the current API snapshot. The TMX on GitHub was checked read-only; `swedish-tm` files were not edited during the ongoing consolidation.
+See each `line-review-*.json`, `batch-*.sv.po`, and `qa-batch-*.md` for row decisions and checks. `current-rows.json` records the initial full inventory; live per-batch API snapshots and readbacks document later edits. The TMX was checked read-only; `swedish-tm` files were not edited during consolidation.
 
 Batch 851–900: 10 corrections were read back, with no l10n-lint errors or warnings; `msgfmt`, Swedish writing-rule and anglicism checks passed.
 
@@ -291,3 +291,6 @@ Batch 6,851–6,900: 18 corrections were submitted and individually read back. `
 Batch 6,901–6,950: 15 corrections were submitted and individually read back. `msgfmt`, Swedish writing-rule and anglicism checks passed; l10n-lint reported nine reviewed warnings for correct Swedish lower-case language names and three informational findings for a proper file-format name, dialect wording and accelerator movement. Corrected the inch unit (verified in `units.cpp`), harmonized PDF quality and color-management terms, and improved several language labels. Hunspell candidates were manually classified.
 
 Batch 6,951–7,000: 12 corrections were submitted and individually read back. `msgfmt`, Swedish writing-rule and anglicism checks passed; l10n-lint reported two reviewed capitalization warnings for correctly lower-case language names and two informational notes for accelerator movement and the page-count label. Improved path-tool, color-wheel, language and page-transition wording. Hunspell candidates were manually classified.
+
+
+Batch 7,001–7,050: reviewed against live Transifex API data with no source or target drift from the saved row snapshot. Nine translations were improved and all 50 rows were read back. `msgfmt`, `l10n-lint` (0 errors, 0 warnings, 1 reviewed accelerator note), `svlang` writing rules and anglicism checks passed. Hunspell flags were reviewed as the translated mnemonic split, language/product/format names, and version labels. Checked Scribus source context for the “Story” numbering scope and table-column distribution.
