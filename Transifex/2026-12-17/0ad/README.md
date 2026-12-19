@@ -358,3 +358,9 @@ Batch 7,351–7,400: all 50 live strings were reviewed and verified with `review
 Batch 7,401–7,450: all 50 live strings were reviewed and verified with `reviewed=true`. Twenty-six corrections improve tutorial instructions, distinguish training from building units, standardize resource and building terms, clarify rally point mechanics, and fix errors in the population and technology descriptions. A punctuation warning on the resource instructions was corrected to preserve the source colon. `msgfmt`, terminology lint, Swedish writing rules, anglicism checks, source punctuation, and placeholder checks passed; Hunspell flags game terms and hotkey placeholder names.
 
 Batch 7,451–7,486: the last 36 contiguous rows were reviewed and verified with `reviewed=true`. Thirty-three corrections repair tutorial instructions about queues and farming, standardize Farmstead, clarify rally point and research mechanics, and replace literal or awkward phrasing with clear Swedish. Source colons, line breaks, hotkeys, punctuation, and placeholders were checked. `msgfmt`, terminology lint, Swedish writing rules, and anglicism checks passed; Hunspell flags hotkey names.
+
+Gap audit 2,051–2,100: the missing row-by-row record was completed. All 50 Swedish language labels were reviewed, capitalized as standalone language menu options, patched through the API, and readback-verified with `reviewed=true`. `msgfmt`, terminology lint, Swedish writing rules, and anglicism checks passed; Hunspell flags only the specialist names Klingonska, Lojban, Mapuche, and Marathiska.
+
+Gap audit 3,951–4,000: all 50 rows match the existing line-by-line review and were confirmed live with `reviewed=true`. The archived row 3,987 review record was updated to preserve the final newline present in both source and live translation.
+
+Coverage audit: all 7,486 catalog rows are now covered by contiguous completed ranges from 1 through 7,486; zero rows remain unreviewed.
