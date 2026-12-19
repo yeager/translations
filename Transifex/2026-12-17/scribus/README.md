@@ -2,7 +2,7 @@
 
 The full Transifex API inventory fetched on 2026-12-17 contained 8,323 rows in resource `scribus`, all with non-empty Swedish targets at that snapshot. Rows still show `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status; no reviewer flags were changed.
 
-The GitHub backup had a 2026-12-15 API snapshot and selected-row readbacks. The review has now covered rows 1–7,050 in 141 batches, with 1,443 unique corrections submitted and read back and all 7,050 rows live-verified. 1,273 rows remain. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup had a 2026-12-15 API snapshot and selected-row readbacks. The review has now covered rows 1–7,100 in 142 batches, with 1,452 corrections submitted and read back and all 7,100 rows live-verified. 1,223 rows remain. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -294,3 +294,5 @@ Batch 6,951–7,000: 12 corrections were submitted and individually read back. `
 
 
 Batch 7,001–7,050: reviewed against live Transifex API data with no source or target drift from the saved row snapshot. Nine translations were improved and all 50 rows were read back. `msgfmt`, `l10n-lint` (0 errors, 0 warnings, 1 reviewed accelerator note), `svlang` writing rules and anglicism checks passed. Hunspell flags were reviewed as the translated mnemonic split, language/product/format names, and version labels. Checked Scribus source context for the “Story” numbering scope and table-column distribution.
+
+Batch 7,051–7,100: nine corrections were saved and all 50 rows were live-verified. `msgfmt` passed; `l10n-lint` reported 0 errors and 0 warnings (two reviewed informational notes); Swedish writing-rule and anglicism checks passed.
