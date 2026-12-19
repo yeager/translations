@@ -1,0 +1,50 @@
+Om filen innehåller information som anger om paketet är inkommande eller utgående.
+ASCII-identifiering
+Omvänd byteordning
+Riktningsmarkering:
+ExportPDU
+IP-version:
+Gränssnittsnamn:
+Namnet på gränssnittet som ska anges i den importerade fångstfilen
+Falskt gränssnitt, import från hexdump
+Maximal ramlängd:
+Inkapsling
+Textfilen saknar förskjutningsvärden
+Ingen
+<html><head/><body><p>Om flera bytegrupper ska tolkas med omvänd byteordning (little-endian) i stället för nätverkets standardordning (big-endian).</p></body></html>
+<html><head/><body><p>Ett Perl-kompatibelt reguljärt uttryck som fångar ett enskilt paket i filen med namngivna grupper som identifierar data som ska importeras. Ankaren ^ och $ matchar även före respektive efter radbrytningar </p><p>Den enda obligatoriska gruppen är data, men även time, dir och seqno stöds.</p><p>Flaggor för reguljära uttryck: DUPNAMES, MULTILINE och NOEMPTY</p></body></html>
+<small><i>rekommenderat reguljärt uttryck:</small></i>
+Formatet som används för att tolka tidsstämplar i textfilen (t.ex. %H:%M:%S.). Formatspecifikationerna baseras på strptime(3)
+<html><head/><body><p>Formatet som används för att tolka tidsstämplar i textfilen (t.ex. %H:%M:%S.%f).</p><p>Formatspecifikationerna baseras på strptime(3), med tillägget %f för bråkdelar av sekunder. Precisionen hos %f beror på hur många siffror formatkoden innehåller.</p></body></html>
+%H:%M:%S.%f
+Exempel på tidsstämpel
+Inkapslingstyp:
+Inkapslingstypen för ramarna i den importerade fångstfilen
+Lägg till ett Ethernet-huvud och ett IP-huvud före varje ram
+IP
+Lägg till ett Ethernet-huvud, ett IP-huvud och ett UDP-huvud före varje ram
+Lägg till ett Ethernet-huvud, ett IP-huvud och ett TCP-huvud före varje ram
+Lägg till ett Ethernet-huvud, ett IP-huvud och ett SCTP-huvud före varje ram
+Lägg till ett Ethernet-huvud, ett IP-huvud och ett SCTP-huvud (DATA) före varje ram
+Källadress:
+Destinationsadress:
+Protokollavkodare
+IP-protokoll-ID för varje ram
+IP-källadressen i varje ram
+IP-destinationsadressen i varje ram
+Källporten för UDP, TCP eller SCTP i varje ram
+Protokollidentifieraren för SCTP DATA-nyttolasten i varje ram
+Destinationsporten för UDP, TCP eller SCTP i varje ram
+Lägg till ett Ethernet-huvud före varje ram
+Ethernet
+SCTP
+PPI:
+Protokoll (dec):
+Lämna ramarna oförändrade
+Inget extra huvud
+Tagg:
+UDP
+Källport:
+EtherType-värdet för varje ram
+TCP
+Verifieringstaggen för SCTP i varje ram
