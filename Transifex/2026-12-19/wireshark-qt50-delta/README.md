@@ -40,3 +40,7 @@ Manually reviewed `qt-50` rows 51–100 on 2026-12-19. Fifteen existing translat
 ## Row review batch 0003
 
 Manually reviewed `qt-50` rows 101–150 on 2026-12-19. Twelve existing translations were corrected and all 50 source/target pairs were checked and added to the TMX. API readback verified all changes. QA: l10n-lint 0 errors/0 warnings; `msgfmt` passed; `svlang` writing rules, anglicism and consistency checks passed; terminal punctuation audit had 0 mismatches. Remaining Hunspell hits are protocol identifiers, numeric codes, `.png`, and valid technical compounds, manually checked in context. Review flags remain unset because the Transifex role is translator.
+
+## Row review batch 0004
+
+Manually reviewed `qt-50` rows 151–200 on 2026-12-19. Eleven target entries were corrected (including both plural forms in the interface-count string) and all 50 source/target pairs were reviewed and added to the single Wireshark TMX. API readback verified all changes. The l10n-lint parser false positive for literal `{ and }` was fixed and pushed to `yeager/l10n-lint` main at `6be5b09`. QA: l10n-lint 0 errors; its remaining warning is the valid identical Swedish plural `gränssnitt`; `msgfmt` passed; `svlang` writing rules, anglicism and consistency checks passed; terminal punctuation audit had 0 mismatches. Hunspell-sv hits are product/format identifiers and technical terms reviewed in context. Review flags remain unset because the Transifex role is translator.
