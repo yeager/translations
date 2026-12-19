@@ -37,7 +37,7 @@ Efter varje resurs: hämta om live-data, kontrollera nya ID:n, tomma måltexter 
 - 0 A.D.: sex nya tomma rader granskades, översattes och verifierades via readback. Det betyder inte att alla äldre 7 480 rader granskats på nytt.
 - Stellarium: 9 tomma rader ligger i pausade resurser. Tillåtna resurser har enligt senaste live-data inga tomma eller ej reviewed rader; fortsätt inte med pausade resurser.
 - Azahar och PCSX-Redux: nyligen hanterade delta finns; kontrollera nya ID:n innan nytt arbete.
-- Nextcloud är aktivt. `polls` har 791 live-rader; 300 har nu individuella beslut och verifierade API-readbacks, 491 återstår. API-rollen är translator och kan inte sätta reviewer/proofreader-flagga. Fortsätt i samma resurs innan projektkön går vidare.
+- Nextcloud är aktivt. `polls` har 791 live-rader; 350 har individuella beslut och verifierade API-readbacks, 441 återstår. API-rollen är translator och kan inte sätta reviewer/proofreader-flagga. Fortsätt i samma resurs innan projektkön går vidare.
 
 ## Avslutskriterium
 
