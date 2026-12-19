@@ -326,3 +326,5 @@ Batch 6,551–6,600: all 50 live strings were reviewed and verified with reviewe
 Batch 6,601–6,650: all 50 live strings were reviewed and verified with reviewed status. Sixteen corrections repair mounted and foot-unit names, the butchering instructions, hero-unit terminology, cavalry-effect labels, and fire-ship mechanics. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags game terms and proper names.
 
 Batch 6,651–6,700: all 50 live strings were reviewed and verified with reviewed status. Twenty corrections clarify trader bonuses, arrow/scout/ramming ship names, transport and siege wording, and laborer/market descriptions. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags game terms and proper names.
+
+Batch 6,701–6,750: all 50 live strings were reviewed and verified with reviewed status. Seven corrections improve unit-tier labels, heavy cavalry archer and scythed chariot names, weapon-change commands, skirmisher role, and siege-ram terminology. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags proper names.
