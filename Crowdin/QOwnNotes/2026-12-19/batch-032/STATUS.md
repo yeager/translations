@@ -565,4 +565,4 @@ See `batch-report-new-batch-024.md` for the detailed blocker and component repor
 - Uploaded through API at 2-second spacing; exact readback 50/50. QA after: 1,886 passed / 419 failed. Reviewed 50 duplicate-use notices, six technical spelling flags, and one optional column(s) parentheses flag; no unresolved issue.
 - `msgfmt` passed delta and full PO. Delta l10n-lint 0/0; full file 750 errors / 119 warnings (50 fewer errors than after batch 031). Full structural audit 2,277 forms / 0 issues. TBX delta 4 checks / 0 mismatches; full scan 583 checks with 37 inherited mismatches, none from this batch.
 - Hunspell and svlang candidates reviewed; 50 individual naturalness checks passed.
-- Archive package: `archive-package-new-batch-032/`; report: `batch-report-new-batch-032.md`. GitHub archive push pending.
+- Archive package: `archive-package-new-batch-032/`; report: `batch-report-new-batch-032.md`. GitHub archive pushed directly to `main` as commit 6554b1556dc04ee1e059d676ce3539cbe67d9d5c; exact readback 62/62. No branch or PR.
