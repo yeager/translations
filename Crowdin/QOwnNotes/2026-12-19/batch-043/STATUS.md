@@ -904,4 +904,4 @@ Uploaded **50 new strings (60 Swedish forms)** using Crowdin API with two-second
 There are **32 untranslated strings** plus fuzzy translations still requiring row review. Crowdin reports 545 failed QA checks at file level; 81 notices from this batch were individually reviewed. **No blocker for batch 043.**
 
 
-Archive: `yeager/translations` `main`; pending this batch’s archive/readback commit. No branch or pull request is used.
+Archive: `yeager/translations` `main`; commit `17296f8d4def1201fd9088c4c39f1f9d05c0b7c0`; 474 archive blobs verified exact on `main`. No branch or pull request was created.
