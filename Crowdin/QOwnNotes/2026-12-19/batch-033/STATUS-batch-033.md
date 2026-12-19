@@ -30,3 +30,7 @@ Date: 2026-12-19
 - `new-batch-033-delta.po`: only the 50 changed strings.
 - `existing-reviewed-with-corrections-new-batch-033.po`: full reviewed catalog, with entries replaced in place.
 - Source context, exact readback, QA results, component snapshots, latest release check, TM audit, and validation outputs are archived alongside this report.
+
+## Archive
+
+- Review archive pushed directly to `yeager/translations` `main` as commit f98b6765fd53d4ba5578ca2a867564f32fb1a9d7; all 64 file blobs matched on exact readback. No branch or PR.
