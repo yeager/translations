@@ -555,4 +555,4 @@ See `batch-report-new-batch-024.md` for the detailed blocker and component repor
 - `msgfmt` passed delta and full PO. Delta l10n-lint 0/0; full file 800 errors / 119 warnings (50 fewer errors than after batch 030). Full structural audit 2,227 forms / 0 issues. TBX delta 4 checks / 0 mismatches; full scan 581 checks, 37 inherited mismatches, none from this batch.
 - Hunspell candidates (LSP/Nextcloud Deck names, valid compounds, `marksman`, `rumdl`) reviewed. All 53 individual svlang naturalness checks passed.
 - Source confirms bookmark `slot` is a numbered location; translated as `plats`.
-- Archive package: `archive-package-new-batch-031/`; report: `batch-report-new-batch-031.md`. GitHub archive push pending.
+- Archive package: `archive-package-new-batch-031/`; report: `batch-report-new-batch-031.md`. GitHub archive pushed directly to `main` as commit d53b681b93227422cca4321149199717be12a255; exact readback 60/60. No branch or PR.
