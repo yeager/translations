@@ -107,3 +107,7 @@ Manually reviewed `qt-50` rows 751–800 on 2026-12-19. Thirteen existing transl
 ## Row review batch 0017
 
 Manually reviewed `qt-50` rows 801–850 on 2026-12-19. Fourteen translations were corrected; all 50 live source/target pairs were checked and changed targets read back. All 50 rows were new to the project TMX, which now has 1,365 unique TUIDs. QA: l10n-lint 0 errors/0 warnings; `msgfmt --check --check-format` passed; `svlang` writing rules, punctuation, anglicism and cross-batch consistency checks passed; terminal punctuation audit had 0 mismatches; Hunspell-sv only flagged the `.txt` filename extension. Exact-source TM and terminology matches were reviewed. Review flags remain unset because the Transifex role is translator.
+
+## Row review batch 0018
+
+Manually reviewed `qt-50` rows 851–900 on 2026-12-19. Sixteen translations were corrected; all 50 live source/target pairs were checked and changed targets read back. Forty-six rows were new to the project TMX; four existing TUIDs were updated in place. The single Wireshark TMX now has 1,411 unique TUIDs. QA: l10n-lint 0 errors/warnings; `msgfmt --check --check-format` passed; `svlang` writing rules, punctuation, anglicism and cross-batch consistency checks passed; terminal punctuation and placeholder audits had 0 mismatches; Hunspell-sv only flagged technical names, abbreviations and filename extensions documented in `batch-0018-hunspell-exceptions.txt`. Exact-source TM and terminology matches were reviewed. Review flags remain unset because the Transifex role is translator.
