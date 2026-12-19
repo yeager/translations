@@ -458,3 +458,7 @@ Reviewed rows 4801–4850. 13 translations corrected and all 50 targets read bac
 ## Row review batch 0098
 
 Reviewed rows 4851–4900. 3 translations corrected and all 50 targets read back from Transifex.
+
+## Row review batch 0099
+
+Reviewed rows 4901–4925. 9 translations corrected and all 25 targets read back from Transifex.
