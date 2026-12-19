@@ -33,3 +33,7 @@ Date: 2026-12-19
 - new-batch-034-delta.po contains only the 50 changed strings.
 - existing-reviewed-with-corrections-new-batch-034.po has the new entries merged in place.
 - Exact readback, Crowdin QA, release and component snapshots, source context, TM audit, and validation outputs are archived alongside this report.
+
+## Archive
+
+- Review archive pushed directly to yeager/translations main as commit 032e07a09ab3fd28ee33ca164da2524d4d7781ac; all 69 file blobs matched on exact readback. No branch or PR.
