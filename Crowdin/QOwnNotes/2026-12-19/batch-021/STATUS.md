@@ -1,0 +1,420 @@
+# QOwnNotes Swedish localization — 2026-12-18
+
+## Current component
+
+- Project: QOwnNotes (Crowdin project 158883)
+- File: `QOwnNotes_en.ts` (file 1), active; project and file workflow IDs are null.
+- Latest upstream release checked 2026-12-18 22:56 UTC: **v26.12.10**, published 2026-12-17.
+- Source snapshot: `src/languages/QOwnNotes_en.ts`, downloaded once today from the release; 713,608 bytes, SHA-256 `334f2bf1e7fb2ffea9bcb04e0a4967984e989cb1027e452f8a5781fa663d48d1`.
+
+## Batch 002 result
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated phrases | 1,018 / 2,887 (24%) | 1,073 / 2,887 (26%) | +55 |
+| Translated words | 3,813 / 15,562 | 4,185 / 15,562 | +372 |
+| Approved phrases | 389 | 389 | 0 |
+| Approved words | 1,266 | 1,266 | 0 |
+| Crowdin QA passed / failed | 882 / 136 | 925 / 148 | +43 / +12 |
+
+Submitted 55 new phrases (56 translation forms, including both Swedish plural forms for one phrase). Exact API readback verified all 56 forms. No approvals were created.
+
+## Validation
+
+- `msgfmt --check --check-format`: passed on batch delta and current complete PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): batch delta 55 entries, 0 errors, 0 warnings, 3 informational findings. The current full PO also reports 1,869 missing phrases and empty plural forms as expected while work is ongoing, plus 140 fuzzy flags and older QA findings.
+- `hunspell -d sv_SE`: batch delta had 7 candidates; all were checked and documented, with no remaining spelling errors. Whole active PO check recorded 116 candidates for review.
+- TBX: 19 terms in the supplied terminology set validated; 17 term occurrences checked against the batch, 0 misses.
+- Custom structural comparison: placeholders (`%v`, `%m`, `%n`, numbered Qt placeholders), plural forms, markup, accelerators, line breaks, and boundary whitespace: 0 issues.
+- Crowdin QA preflight: 13 flags manually reviewed; all are source notation, literal external folder names, product names, a technical unit/version token, or Swedish capitalization. Details are saved in `review-report-batch-002.json`.
+- TM suggestions reviewed manually; none auto-accepted. Four exact matches were examined; `Due date`, `Import metadata`, and contextually relevant UI terms confirmed.
+
+## Existing translation corrections and blockers
+
+Twenty-one existing strings (24 forms) with clear defects were submitted earlier as suggestions. They are not active translations yet because Crowdin requires proofreader approval to replace existing approved translations. No proofreader notification was sent. Receipts and exact reads are preserved locally.
+
+The component is not complete: 1,869 phrases remain untranslated. The QOwnNotes API markdown source is absent from the current upstream release and remains a separate source blocker. More active-file strings and fuzzy/QA-failed rows still need review.
+
+## Archive
+
+Review copy is saved under this review date in `Crowdin/QOwnNotes/2026-12-18/` on `main` in `yeager/translations`. No branch or PR is used.
+
+## New-string batch 008 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated phrases | 1,128 / 2,887 (29%) | 1,163 / 2,887 (30%) | +35 |
+| Translated words | 4,545 / 15,562 | 4,747 / 15,562 | +202 |
+| Approved phrases | 389 | 389 | 0 |
+| Approved words | 1,266 | 1,266 | 0 |
+| Crowdin QA passed / failed | 986 / 142 | 1,019 / 144 | +33 / +2 |
+
+Submitted 35 new strings (37 translation forms, including both Swedish plural forms for two strings) through the Crowdin API. Exact server readback verified all 37 forms. The initial local readback verifier assumed one API record per plural form; Crowdin returns plural forms grouped in `plurals[]`. The verifier was corrected, and the authoritative grouped-form readback confirms all 37 exact matches. No approvals were created.
+
+The six Crowdin QA flags are documented false positives: its parentheses check expects the English `(s)` marker in Swedish plural forms, and its spellchecker does not recognize the correct compound `anteckningsfil` / `anteckningsfiler`. Both forms pass local hunspell-sv and follow the TBX entry `note file` → `anteckningsfil`. No unresolved QA issue remains for this batch.
+
+### Batch 008 validation
+
+- `msgfmt --check --check-format`: passed on the delta and full reviewed PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): batch 35 entries, 0 errors, 0 warnings; 4 informational plural/boundary findings reviewed and documented.
+- Full-file `l10n-lint`: remaining 1,724 untranslated strings and 124 fuzzy flags are still outstanding; these are not treated as validation success.
+- Local hunspell-sv: 0 misspellings in the delta. Whole-file 83 candidates were reviewed against their source and Swedish usage; they are product/language names, code values, technical names, or valid compounds, including `verk&tygsfält` where the accelerator splits the visible word `verktygsfält`.
+- TBX structure/term checks: 32 TBX entries parsed; required note, note-folder, note-subfolder, and note-file terms match; 0 term errors.
+- Custom comparison: 35 strings / 37 forms; 0 placeholder, plural, markup, accelerator, newline, or boundary-whitespace errors.
+- `svlang` checks: no anglicisms, no writing-rule errors, consistent translations; two passive-voice heuristics on the previous wording were addressed with active `hör till` phrasing.
+- TM audit: 10 exact candidates found among 33 singular strings in four Swedish TM exports; all were checked against context (including headings, backlinks, and language names); no candidate was accepted automatically.
+
+The current component is still incomplete: 1,724 strings are untranslated and 286 have fuzzy or QA-failed status. There are also existing correction suggestions awaiting proofreader approval; the suggestions have not changed approved source translations. See the per-batch correction receipts for those blockers.
+
+## New-string batch 009 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated phrases | 1,163 / 2,887 (30%) | 1,198 / 2,887 (32%) | +35 |
+| Translated words | 4,747 / 15,562 | 5,020 / 15,562 | +273 |
+| Approved phrases | 389 | 389 | 0 |
+| Approved words | 1,266 | 1,266 | 0 |
+| Crowdin QA passed / failed | 1,019 / 144 | 1,042 / 156 | +23 / +12 |
+
+Submitted 35 new strings (37 translation forms, including both Swedish plural forms for two strings) through the Crowdin API. Exact server readback verified all 37 forms. The API groups plural records under `plurals[]`; the corrected verifier checked each category and exact text. No approvals were created.
+
+Crowdin returned 14 spelling flags. All were reviewed and are false positives: QOwnNotes, Git, and Nextcloud Deck names; valid Swedish compounds such as `Git-versioner`, `Git-arkiv`, and `Nextcloud-konfiguration`; and the valid Qt accelerator `Ö&ppna` (visible label: “Öppna”). Local hunspell-sv accepts the visible strings after accelerator markup is stripped. No unresolved batch QA issue remains.
+
+### Batch 009 validation
+
+- `msgfmt --check --check-format`: passed on the delta and full reviewed PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): 35 entries, 0 errors, 0 warnings; two informational plural-consistency findings and one expected accelerator-boundary finding were reviewed.
+- `svlang` target-by-target check: 37 forms, 0 flags; no anglicisms or writing-rule findings; consistency check passed.
+- Local hunspell-sv delta: 7 dictionary candidates, all valid product names or Swedish compounds. Full reviewed file: 85 candidates manually checked; Qt accelerator markers were removed before spell checking.
+- TBX: 32 entries parsed; note, note-folder, and note-file concepts match; 0 term errors.
+- Custom comparison: 35 strings / 37 forms; 0 placeholder, plural, markup, accelerator, newline, or boundary-whitespace errors.
+- TM audit: 14 exact candidates were reviewed contextually; no candidate was accepted automatically. “Archive” was translated as the verb “Arkivera” for the action button, and the Deck due-date field uses “Inget förfallodatum”.
+
+After batch 009, 1,689 strings remain untranslated and 298 existing translations have fuzzy or QA-failed status. Proofreader approval remains pending for previously submitted correction suggestions. The source snapshot is still release v26.12.10; no source file was downloaded again today.
+
+## New-string batch 010 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated phrases | 1,198 / 2,887 (32%) | 1,233 / 2,887 (33%) | +35 |
+| Translated words | 5,020 / 15,562 | 5,262 / 15,562 | +242 |
+| Approved phrases | 389 | 389 | 0 |
+| Approved words | 1,266 | 1,266 | 0 |
+| Crowdin QA passed / failed | 1,042 / 156 | 1,072 / 161 | +30 / +5 |
+
+Submitted 35 new strings (35 translation forms) through the Crowdin API. Exact server readback verified all 35 forms. No approvals were created.
+
+The five Crowdin QA spellcheck flags are false positives: `Anteckningsfilen` is the correct inflection of the TBX term `note file` → `anteckningsfil`; `AI-autokomplettering` is the chosen Swedish setting term; and `Tab` and `Escape` are literal key names retained from the source. Local hunspell-sv found no real spelling errors in the batch.
+
+### Batch 010 validation
+
+- `msgfmt --check --check-format`: passed on the delta and full reviewed PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): 35 entries, 0 errors, 0 warnings, 0 informational findings.
+- `svlang` target-by-target check: 35 strings, 0 flags; no anglicisms or writing-rule findings; consistency check passed.
+- Local hunspell-sv: 3 candidates, all valid technical terms or key names; full reviewed file: 88 candidates reviewed against source context, including the keyboard-key names and product terms.
+- TBX: 32 entries parsed; required note/folder/file terms match; 0 term errors.
+- Custom comparison: 35 strings / 35 forms; 0 placeholder, plural, markup, accelerator, newline, or boundary-whitespace errors.
+- TM audit: 6 exact candidates reviewed contextually; no automatic acceptance.
+
+The component remains in progress: 1,654 strings are untranslated and 303 have fuzzy or QA-failed status. Existing correction suggestions still await proofreader approval. The source remains release v26.12.10 and was not downloaded again today.
+
+## New-string batch 011 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated phrases | 1,233 / 2,887 (33%) | 1,275 / 2,887 (34%) | +42 |
+| Translated words | 5,262 / 15,562 | 5,445 / 15,562 | +183 |
+| Approved phrases | 389 | 389 | 0 |
+| Approved words | 1,266 | 1,266 | 0 |
+| Crowdin QA passed / failed | 1,072 / 161 | 1,106 / 169 | +34 / +8 |
+
+Submitted 42 new strings (44 translation forms, including both Swedish plural forms for two strings) through the Crowdin API. The uploader and a separate verifier both confirmed exact readback for all 44 forms. The server file remained active with no workflow assigned. No approvals were created.
+
+Crowdin reported 10 QA flags; all are documented false positives: five spelling flags for valid `Anteckningsfilens` / `LSP-servern`, four parentheses flags because Swedish uses natural plural forms instead of the source’s editorial `(s)`, and one punctuation flag because `API:t` uses the Swedish colon suffix for an initialism. No unresolved QA issue remains.
+
+### Batch 011 validation
+
+- `msgfmt --check --check-format`: passed on the delta and reviewed full PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): 42 entries, 0 errors, 0 warnings; two informational plural-form consistency findings reviewed. Full file reports 1,770 errors and 124 warnings from still-untranslated and fuzzy strings; this is outstanding work, not a clean-file claim.
+- `svlang` target-by-target check: 44 forms; four low-frequency warnings for the proper format name Markdown and technical acronym LSP; no grammar or naturalness errors. Anglicism scan, writing rules, and consistency checks passed.
+- `hunspell-sv`: four delta candidates were `LSP` / `LSP-servern`, documented as technical terminology. The 100 unique candidates from the reviewed full PO were checked; new candidates since batch 010 are documented as proper names, literals, valid compounds, language names, or punctuation artifacts.
+- TBX: 32 entries parsed; `note folder` → `anteckningsmapp` and `note subfolder` → `undermapp för anteckningar` checked in the batch; 0 term errors.
+- Structural checks: 42 strings / 44 forms; 0 placeholder, plural, markup, accelerator, newline, or boundary-whitespace errors.
+- TM suggestions were checked contextually; ambiguous and malformed-encoding candidates were rejected. No automatic TM acceptance.
+
+After batch 011, 1,612 strings remain untranslated; 303 have fuzzy or QA-failed status. Existing correction suggestions still await proofreader approval. Source remains v26.12.10 and was not downloaded again today.
+
+Review copy archived directly on `main` at `Crowdin/QOwnNotes/2026-12-19/batch-011/`; no branch or PR was created.
+
+## New-string batch 012 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated phrases | 1,275 / 2,887 (34%) | 1,320 / 2,887 (36%) | +45 |
+| Translated words | 5,445 / 15,562 | 5,710 / 15,562 | +265 |
+| Approved phrases | 389 | 389 | 0 |
+| Approved words | 1,266 | 1,266 | 0 |
+| Crowdin QA passed / failed | 1,106 / 169 | 1,144 / 176 | +38 / +7 |
+
+Submitted 45 new strings (49 translation forms, including all forms for four plural strings) through the Crowdin API. The uploader and a separate verifier both confirmed exact readback for all 49 forms. The server file remained active with no workflow assigned. No approvals were created.
+
+Crowdin reported 17 QA flags; all are documented false positives: three punctuation flags for the correct Swedish `API:t` initialism and technical `%1:%2` address:port, eight parentheses flags for English editorial `(s)` plural notation, and six dictionary flags for the glossary term `anteckningsfil` / `anteckningsfiler`. Local Hunspell accepts every batch string; no unresolved QA issue remains.
+
+### Batch 012 validation
+
+- `msgfmt --check --check-format`: passed on the delta and reviewed full PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): 45 entries, 0 errors, 0 warnings; four informational plural-form consistency findings and two mnemonic-boundary findings reviewed. The Swedish accelerator uses `f`, avoiding Nordic letters as keyboard mnemonics. Full file reports 1,717 errors and 124 warnings from still-untranslated and fuzzy strings.
+- `svlang` target-by-target check: 49 forms, 0 flags; anglicism scan, writing rules, and consistency checks passed.
+- Local Hunspell-sv: 0 delta candidates and 0 spelling errors. Whole reviewed PO still has 100 previously checked valid proper-name, code, language-name, and compound candidates; no new candidate appeared.
+- TBX: 36 entries, XML well-formed; `media file` → `mediefil`, `attachment` → `bilaga`, `AI backend` → `AI-tjänst`, and `AI model` → `AI-modell` checked; 0 term errors. The three new concepts were added to the local TSV/TBX glossary.
+- Structural checks: 45 strings / 49 forms; 0 placeholder, plural, markup, accelerator, newline, or boundary-whitespace errors.
+- TM suggestions were checked in context; generic or competing suggestions were not accepted automatically. Paper size value `Letter` remains the technical format name.
+
+After batch 012, 1,567 strings remain untranslated; 303 have fuzzy or QA-failed status. Existing correction suggestions still await proofreader approval. Latest release checked: v26.12.10, published 2026-12-17. The source remains the complete snapshot downloaded on 2026-12-18 and was not downloaded again today.
+
+Review copy archived directly on `main` at `Crowdin/QOwnNotes/2026-12-19/batch-012/`; no branch or PR was created.
+
+## New-string batch 013 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated phrases | 1,320 / 2,887 (36%) | 1,365 / 2,887 (38%) | +45 |
+| Translated words | 5,710 / 15,562 | 6,013 / 15,562 | +303 |
+| Approved phrases | 389 | 389 | 0 |
+| Approved words | 1,266 | 1,266 | 0 |
+| Crowdin QA passed / failed | 1,144 / 176 | 1,180 / 185 | +36 / +9 |
+
+Submitted 45 new strings (51 translation forms, including all forms for six plural strings) through the Crowdin API. The uploader and a separate verifier both confirmed exact readback for all 51 forms. The server file remained active with no workflow assigned. No approvals were created.
+
+Crowdin reported 16 QA flags; all are documented false positives: ten parentheses flags caused by the source’s editorial `(s)` plural notation and six dictionary flags for LanguageTool, Markdown, and QOwnNotes names/compounds. Local sv_SE Hunspell found no spelling errors; all candidates are documented.
+
+### Batch 013 validation
+
+- `msgfmt --check --check-format`: passed on the delta and reviewed full PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): 45 entries, 0 errors, 0 warnings; ten informational plural and boundary findings reviewed. Full file reports 1,660 errors and 124 warnings from still-untranslated and fuzzy strings.
+- `svlang` target-by-target check: 51 forms; eight low-frequency warnings were only for the proper names LanguageTool, Markdown, and QOwnNotes. Anglicism scan, writing rules, and consistency checks passed.
+- Local Hunspell-sv: 0 misspellings in the batch; four candidates are documented technical/product names and compounds. Whole reviewed PO: 102 candidates; two new LanguageTool entries are documented, with no genuine misspelling found.
+- TBX: 37 entries, XML well-formed; `backlink` → `bakåtlänk`, `note` → `anteckning`, and `note folder` → `anteckningsmapp` checked; 0 term errors.
+- Structural checks: 45 strings / 51 forms; 0 placeholder, plural, markup, accelerator, newline, or boundary-whitespace errors.
+- TM suggestions were checked in context; no automatic acceptance.
+
+After batch 013, 1,522 strings remain untranslated; 309 have fuzzy or QA-failed status. Existing correction suggestions still await proofreader approval. Latest release checked: v26.12.10, published 2026-12-17. The source remains the complete snapshot downloaded on 2026-12-18 and was not downloaded again today.
+
+Review copy archived directly on `main` at `Crowdin/QOwnNotes/2026-12-19/batch-013/`; no branch or PR was created.
+
+
+## New-string batch 014 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated phrases | 1,365 / 2,887 (38%) | 1,410 / 2,887 (40%) | +45 |
+| Translated words | 6,013 / 15,562 | 6,292 / 15,562 | +279 |
+| Approved phrases | 389 | 389 | 0 |
+| Approved words | 1,266 | 1,266 | 0 |
+| Crowdin QA passed / failed | 1,180 / 185 | 1,216 / 194 | +36 / +9 |
+
+Submitted 45 new strings (55 translation forms, including all one/other forms for ten plural strings) through the Crowdin API at two-second intervals. The API uploader and a separate verifier both confirmed exact readback for all 55 forms. The file remains active with no workflow assigned. No approvals were created.
+
+The 18 Crowdin QA flags are all the known false positive for English source strings using the editorial `(s)` plural notation. Swedish singular and plural forms were translated separately; placeholders and markup are preserved. No unresolved QA issue remains for this batch.
+
+### Batch 014 validation
+
+- `msgfmt --check --check-format`: passed on the delta and reviewed full PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): 45 entries, 0 errors, 0 warnings; plural consistency notices reviewed. Full file reports 1,595 missing/fuzzy-related errors and 124 warnings from remaining incomplete work.
+- `svlang`: all 55 forms checked individually; no anglicisms, no rare-word findings after markup/placeholders were normalized, naturalness scores 10/10. Writing-rule scan passed; markup-aware punctuation heuristics were checked against raw translations.
+- Local Hunspell-sv: 0 candidates in the delta. Whole-file candidate list has no new distinct terms compared with batch 013; all prior dictionary exceptions remain documented.
+- TBX: 37 entries, XML well-formed; `note` → `anteckning`, `note folder` → `anteckningsmapp`, and `note subfolder` → `undermapp för anteckningar` checked, including the definite form used in sentences; 0 term errors.
+- Structural checks: 45 strings / 55 forms; 0 placeholder, plural-category, markup, accelerator, newline, or boundary-whitespace errors. Full translated catalog structure: 1,457 forms checked, 0 issues.
+- TMX suggestions were checked in context. `Done` → `Klart` and `Note` → `Anteckning` fit these UI contexts; competing variants were not accepted automatically.
+- Upstream release check: v26.12.10, published 2026-12-17. The complete English source was downloaded on 2026-12-18 and was not downloaded again today.
+
+After batch 014, 1,477 strings remain untranslated; 194 have Crowdin QA failures. Existing correction suggestions still await proofreader approval. The API reports 2,890 source records while language progress tracks 2,887 phrases; this three-record difference is retained as a monitoring note.
+
+Review copy is saved under `Crowdin/QOwnNotes/2026-12-19/batch-014/` on `main`; no branch or PR is used.
+
+## New-string batch 015 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated phrases | 1,410 / 2,887 (40%) | 1,455 / 2,887 (41%) | +45 |
+| Translated words | 6,292 / 15,562 | 6,478 / 15,562 | +186 |
+| Approved phrases | 389 | 389 | 0 |
+| Approved words | 1,266 | 1,266 | 0 |
+| Crowdin QA passed / failed | 1,216 / 194 | 1,255 / 200 | +39 / +6 |
+
+Submitted 45 new strings (47 translation forms, including both Swedish plural forms for two strings) through the Crowdin API at two-second intervals. The uploader and a separate verifier both confirmed exact readback for all 47 forms. The file remains active with no workflow assigned. No approvals were created. There are now 1,432 untranslated strings; Crowdin still reports 124 fuzzy matches and 200 QA failures, so component work continues.
+
+### Batch 015 validation
+
+- `msgfmt --check --check-format`: passed on delta and reviewed full PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): delta 45 entries, 0 errors, 0 warnings; four informational notices (two relocated accelerator markers and two plural consistency notices) reviewed. Full catalog reports 1,546 errors and 124 warnings from the remaining untranslated and fuzzy content; this is outstanding work.
+- `svlang` checked 47 forms individually: average naturalness 9.98/10, minimum 9.2; no writing-rule errors. It flagged “Tagga” as an anglicism and “Identifiera” as potentially uncommon; both are valid Swedish in context. `tagga` follows TBX `tagg`, and `identifiera automatiskt` labels spell-check auto-detection.
+- Hunspell-sv: delta candidates are `Git-versioner`, `LanguageTool`, `Notes`, and `QOwnNotes`; these are a valid Swedish compound or official names. The full catalog has 103 distinct candidates, one more than the archived batch-014 snapshot: “Notes”, the product name Nextcloud Notes. No misspelling found.
+- TBX: 37 entries, valid XML, 0 terminology errors; `note`, `tag`, `note folder`, and `todo list` checked in context.
+- Structural comparison: 45 strings / 47 forms; 0 placeholder, plural-category, markup, accelerator-count, newline, or boundary-whitespace errors. Full translated catalog structure: 1,504 forms checked, 0 issues.
+- `swedish-tm`: three exact matches were reviewed contextually; no automatic acceptance.
+- Crowdin pre-upload QA returned eight flags. All are documented in `qa-review-new-batch-015.json`: four parentheses flags are false positives for English editorial `(s)` notation because Swedish singular/plural forms are properly separate; the other flags are official `Nextcloud Files`, `Nextcloud Notes`, `QOwnNotes`, and the correct compound `Git-versioner`.
+
+Latest upstream release checked on 2026-12-19: v26.12.10, published 2026-12-17. The complete English source was downloaded on 2026-12-18 and was not downloaded again today. Review copy is saved under `Crowdin/QOwnNotes/2026-12-19/batch-015/` directly on `main` at commit `0a0abc15720505c82c25b4da4cc26bfc9c2eeb1a`; all 54 archived file blobs were verified on GitHub. No branch or PR was created.
+
+## New-string batch 016 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated phrases | 1,455 / 2,887 (41%) | 1,505 / 2,887 (43%) | +50 |
+| Translated words | 6,478 / 15,562 | 6,762 / 15,562 | +284 |
+| Approved phrases | 389 | 389 | 0 |
+| Approved words | 1,266 | 1,266 | 0 |
+| Crowdin QA passed / failed | 1,255 / 200 | 1,297 / 208 | +42 / +8 |
+
+Submitted 50 new strings (58 translation forms, including all one/other forms for eight plural strings) through the Crowdin API at two-second intervals. The uploader and a separate verifier both confirmed exact readback for all 58 forms. The file remains active with no workflow assigned. No approvals were created. There are now 1,382 untranslated strings; Crowdin still reports 124 fuzzy matches and 208 QA failures, so component work continues.
+
+### Batch 016 validation
+
+- `msgfmt --check --check-format`: passed on delta and reviewed full PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): delta 50 entries, 0 errors, 0 warnings; 12 informational plural/boundary notices reviewed. Full catalog reports 1,480 errors and 124 warnings from the remaining untranslated and fuzzy content; this is outstanding work.
+- `svlang` checked 58 forms individually: average naturalness 10/10; no individual warnings and no writing-rule errors. The anglicism scan flags “Tagga/Taggade” as derived from `tagg`; these are valid Swedish forms and match the project glossary. Consistency check passed.
+- Hunspell-sv: 0 delta candidates. The reviewed full catalog has 103 distinct candidates, unchanged from batch 015. `Markdown-länk` is a valid Swedish compound with the format name Markdown; Crowdin’s spelling flag is documented as a false positive.
+- TBX: 37 entries, valid XML, 0 terminology errors; `note` → `anteckning` and `tag` → `tagg` checked in context.
+- Structural comparison: 50 strings / 58 forms; 0 placeholder, plural-category, markup, accelerator-count, newline, or boundary-whitespace errors. Full translated catalog structure: 1,562 forms checked, 0 issues.
+- `swedish-tm`: exact candidates for `Color modes`, `Dark mode`, `Done`, `Icons`, and `Name:` were reviewed contextually. Four fit their context; for `Done`, competing `Färdig`/`Klar` candidates were not accepted and the neutral dialog title `Klart` was chosen.
+- Crowdin pre-upload QA returned 15 flags. Fourteen are false positives for English editorial `(s)` plural notation because Swedish singular/plural forms are properly separate. The remaining flag is the valid compound `Markdown-länk`. All are documented in `qa-review-new-batch-016.json`.
+
+Latest upstream release checked on 2026-12-19: v26.12.10, published 2026-12-17. The complete English source was downloaded on 2026-12-18 and was not downloaded again today. Archive path: `Crowdin/QOwnNotes/2026-12-19/batch-016/` on `main`; no branch or PR is used.
+
+## New-string batch 017 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated phrases | 1,505 / 2,887 (43%) | 1,555 / 2,887 (45%) | +50 |
+| Translated words | 6,762 / 15,562 | 7,118 / 15,562 | +356 |
+| Approved phrases | 389 | 389 | 0 |
+| Approved words | 1,266 | 1,266 | 0 |
+| Crowdin QA passed / failed | 1,297 / 208 | 1,334 / 221 | +37 / +13 |
+
+Submitted 50 new strings (56 forms: 44 singular and 6 plural strings with both Swedish forms) through the Crowdin API at two-second intervals. The uploader and a separate verifier confirmed exact readback for all 56 forms. The file stayed active with no workflow. No approvals were created. Two existing translation defects were submitted separately as correction suggestions and exact-readback verified; the approved string's current translation was preserved.
+
+### Batch 017 validation
+
+- Latest release: v26.12.10, published 2026-12-17. Checked 2026-12-19; full 713,608-byte English TS downloaded once today, SHA-256 `334f2bf1e7fb2ffea9bcb04e0a4967984e989cb1027e452f8a5781fa663d48d1`. XML parses, and all 50 new batch sources occur in the release file.
+- `msgfmt --check --check-format`: passed on batch delta, correction delta, and reviewed full PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): batch delta 50 strings, 0 errors, 0 warnings; 8 informational plural/ending-boundary consistency notices reviewed. Both correction proposals lint clean (0 errors/warnings). Full reviewed PO still has 1,332 missing strings and 86 empty plural forms; 118 fuzzy flags remain, plus 4 unrelated punctuation/style warnings. Full-file errors are the known incomplete catalog, not failures in this delta.
+- `svlang` checked 56 forms independently with markup removed and Qt placeholders preserved: average/minimum naturalness 10/10; 0 writing-rule issues and 0 anglicisms. The aggregate text scan's punctuation findings arose from stripping placeholders from status-code strings and were discarded in favor of the per-form check.
+- Hunspell-sv: one new candidate, `ikontemat`, validated by svlang compound decomposition (`ikon + temat`). It is a valid compound used for QOwnNotes' icon-theme control. Whole reviewed PO has 103 distinct candidates; no unreviewed new spelling candidate.
+- TBX: 37 entries, valid XML, 0 term errors; `note`, `attachment`, and `backlink` checked.
+- Structural checks: 50 strings / 56 forms and 1,618 translated forms in full PO; 0 placeholder, plural-category, markup, accelerator, newline, or boundary-whitespace errors. Two existing correction proposals also pass structure checks.
+- TM audit covered 388 source matches; 6 relevant candidates were inspected and confirmed in context; no automatic acceptance.
+- Crowdin pre-upload QA returned 22 flags: 15 parenthesis flags and 7 spellcheck flags. All are individually reviewed false positives, with no unresolved batch issue. Correction suggestions returned no QA flags.
+- Existing line review caught `tabelllayout` and fixed it locally to `tabellayout`; verified against Swedish UI usage. The `%1%2%` format string's source code shows `%1` line position, `%2` percentage, and literal `%`; a suggestion `%1%2 %` was submitted. Both suggestions have exact readback; approvals remain unchanged (none for the typo row, one existing approval retained for the percent row).
+
+After batch 017, Crowdin reports 1,332 untranslated strings and 221 failed QA checks; work continues. The two correction suggestions are pending proofreader approval.
+
+Review copy is saved under `Crowdin/QOwnNotes/2026-12-19/batch-017/` directly on `main`; no branch or PR was created.
+
+GitHub archive verified on `main` at `489239b82e3f9cf5542f9f23f67647078e6b0be7`; all 65 archived files match their local Git blob hashes. The archive commit is `b37cba909539746a4c1c36889570025611cde474`; no branch or PR was created.
+
+## New-string batch 018 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated phrases | 1,555 / 2,887 (45%) | 1,605 / 2,887 (48%) | +50 |
+| Translated words | 7,118 / 15,562 | 7,521 / 15,562 | +403 |
+| Approved phrases | 389 | 389 | 0 |
+| Approved words | 1,266 | 1,266 | 0 |
+| Crowdin QA passed / failed | 1,334 / 221 | 1,371 / 234 | +37 / +13 |
+
+Submitted 50 new strings (52 forms, including both Swedish plural forms for each of two plural strings) through the Crowdin API with two-second intervals. The upload script and an independent verifier confirmed exact readback for all 52 forms. No existing translation was overwritten and no approval was created. File 1 (`QOwnNotes_en.ts`) remains active with no workflow.
+
+### Batch 018 validation
+
+- Latest release rechecked via GitHub API: v26.12.10, published 2026-12-17. Full English TS source was downloaded once on 2026-12-19 and reused; all batch sources were reviewed against the release source and relevant C++/UI context.
+- `msgfmt --check --check-format`: passed on the delta and updated full reviewed PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): delta 50 strings, 0 errors and 0 warnings; two informational consistency notices are the intentionally different Swedish one/other plural forms. Full catalog reports 1,282 untranslated strings, 82 empty plural forms, and 118 fuzzy flags, plus 2 punctuation and 2 sentence-ending warnings; these are remaining catalog work, not delta defects.
+- `svlang` per form: 52 forms, minimum naturalness 9/10, average 9.96/10, no anglicisms or writing-rule findings after preserving placeholder context.
+- Hunspell `sv_SE`: 3 new delta candidates (`Groq`, `aiComplete`, `openAiBackendsHook`), all documented product/program identifiers. Full PO has 106 candidates, four new since the previous review; these are the two code identifiers, provider name `Groq`, and `Rusinska`, the TBX language name for Rusyn. No spelling errors remain unresolved.
+- TBX: 37 entries and valid structure; 11 matching source-term occurrences checked, 0 mismatches. Inflected/compound forms of `anteckning` and `tagg` were checked in context; `AI backend` uses the required `AI-tjänst` term.
+- Structural checks: all 50 strings / 52 forms and all 1,670 translated forms in the updated full PO pass placeholder, plural, markup, accelerator, newline, and boundary-whitespace checks.
+- TM audit found four relevant exact-source candidates (`API key`, `Layout`, `sec`, `Test`); each was reviewed in context. `API key` → `API-nyckel` used; `Layout` retained for the menu; `sec` rendered as the SI unit symbol `s`; `Test` translated as the verb `Testa`. No TM suggestion was accepted automatically.
+- Crowdin QA returned 15 flags, all individually reviewed as false positives: English optional-plural `(s)` notation, preserved code identifiers, the provider name, and valid Swedish API compounds. No unresolved batch QA issue remains.
+
+After batch 018, Crowdin reports 1,282 untranslated strings and 234 failed QA checks. The two correction suggestions from batch 017 remain pending proofreader approval. No existing Swedish strings needed correction in batch 018.
+
+Review copy is saved under `Crowdin/QOwnNotes/2026-12-19/batch-018/` directly on `main`; no branch or PR was created.
+
+GitHub archive verified directly on `main` at `f14a1c653abadfd410faede98c7addfd298f768f`. All 59 file blobs match the reviewed local package. No branch or pull request was created.
+
+## New-string batch 019 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated phrases | 1,605 / 2,887 (48%) | 1,655 / 2,887 (50%) | +50 |
+| Translated words | 7,521 / 15,562 | 7,916 / 15,562 | +395 |
+| Approved phrases | 389 | 389 | 0 |
+| Approved words | 1,266 | 1,266 | 0 |
+| Crowdin QA passed / failed | 1,371 / 234 | 1,410 / 245 | +39 / +11 |
+
+Submitted 50 new strings / 50 forms through the Crowdin API at two-second intervals. The upload script and an independent verifier confirmed exact readback for all 50 forms. No existing translation was overwritten and no approval was created. File 1 (`QOwnNotes_en.ts`) remains active with no workflow.
+
+### Batch 019 validation
+
+- Latest release rechecked for this component: v26.12.10, published 2026-12-17. Its full English TS was downloaded once earlier on 2026-12-19 and reused. The batch's UI text, HTML markup, and editor behavior were checked against C++/UI files from that release.
+- `msgfmt --check --check-format`: passed on the delta and updated full reviewed PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): delta 50 strings, 0 errors and 0 warnings. Full catalog reports 1,232 untranslated strings, 82 empty plural forms, and 118 fuzzy flags, plus 2 punctuation and 2 sentence-ending warnings; those are remaining catalog work, not delta defects.
+- `svlang` per form: 50 forms, minimum/average naturalness 10/10, 0 anglicisms and 0 writing-rule issues.
+- Hunspell `sv_SE`: 6 delta candidates, all valid product names, compounds, or sentence punctuation (`QOwnNotes`, `QOwnNotes-ärenden`, `kodteckensnitt`, `Vim-läge`). Full reviewed PO has 111 candidates, five new since batch 018; all were checked and no misspelling remains unresolved.
+- TBX: 37 entries, valid structure; three term uses checked with no mismatch. The source-initial “Note that” is a discourse marker, not the QOwnNotes term `note`.
+- Structural checks: all 50 strings / 50 forms and all 1,720 translated forms in the updated full PO pass placeholder, plural, markup, accelerator, newline, and boundary-whitespace checks.
+- TM audit found four relevant exact-source candidates (`Editor options`, `Fonts`, `Highlight the current line`, `Markdown files`); each was reviewed against the UI context. All accepted decisions are recorded; no TM suggestion was accepted automatically.
+- Crowdin QA returned 11 spellcheck flags, all individually reviewed false positives for product names, valid compounds, and Markdown terms. No unresolved batch QA issue remains.
+
+After batch 019, Crowdin reports 1,232 untranslated strings and 245 failed QA checks. The two correction suggestions from batch 017 remain pending proofreader approval. No existing Swedish strings needed correction in batch 019.
+
+Review copy is saved under `Crowdin/QOwnNotes/2026-12-19/batch-019/` on `yeager/translations/main`; commit `41ca9224e1999f19f964c4031ba0e6bbca97d375`. All 55 file blobs match the reviewed local archive. No branch or pull request was created.
+
+## New-string batch 020 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated strings | 1,655 / 2,887 (57.3%) | 1,705 / 2,887 (59.1%) | +50 |
+| Translated words | 7,916 / 15,562 | 8,314 / 15,562 | +398 |
+| Approved strings / words | 389 / 1,266 | 389 / 1,266 | 0 |
+| Crowdin QA passed / failed | 1,410 / 245 | 1,452 / 253 | +42 / +8 |
+
+Uploaded 50 new strings (50 forms) from the active `QOwnNotes_en.ts` component through the Crowdin API. The uploader and a separate verifier confirmed exact readback for all 50 translations. No existing translation was overwritten and no approval was created. API translation progress rose from 50% to 53% (word-based). Latest release checked at 2026-12-19 04:21 UTC: [v26.12.10](https://github.com/pbek/QOwnNotes/releases/tag/v26.12.10), published 2026-12-17. The source TS was downloaded once earlier today and reused; component remains active with no workflow.
+
+### Batch 020 validation
+
+- `msgfmt --check --check-format`: passed on delta and full reviewed PO.
+- `l10n-lint --language sv` without `--gtk`: 50 delta entries, 0 errors and 0 warnings. Full 2,887-entry reviewed catalog reports 1,264 errors and 122 warnings from remaining untranslated/plural-empty and fuzzy entries; these remain outstanding work, not a clean-file claim.
+- Structural comparison of full reviewed catalog: 1,770 translated forms checked; 0 placeholder, plural, markup, accelerator, newline, or boundary-whitespace issues.
+- `svlang`: 50 forms; minimum/average naturalness 10/10; 0 anglicism, writing-rule, or naturalness flags.
+- `hunspell-sv`: 4 batch candidates were reviewed and documented (`QOwnNotes`, date/time format literals, and `standardradbrytningar`, a valid Swedish compound). Full reviewed catalog scan produced 133 candidates; 111 were reviewed in prior batch and the 22 newly surfaced candidates were assessed as technical literals, markup, placeholders, accelerator fragments, or untranslated existing entries.
+- TBX: 37 entries loaded; 23 term occurrences checked, 0 mismatches.
+- Crowdin QA preflight reported 8 flags; all were manually reviewed and documented as false positives (wiki-link syntax, Markdown proper name/compound, literal date/time formats, UI capitalization, a valid compound, and product name). 0 unresolved flags.
+- TM audit found one exact candidate (`Notes` → `Anteckningar`); context confirms the section heading meaning. No suggestions were accepted automatically.
+
+Archive: `archive-package-new-batch-020/`; source original is the once-daily v26.12.10 snapshot retained from batch 019. `gitleaks` scanned the archive before commit and found 0 secrets.
+
+## New-string batch 021 (2026-12-19)
+
+| Measure | Before | After | Change |
+|---|---:|---:|---:|
+| Translated strings | 1,705 / 2,887 (59.1%) | 1,755 / 2,887 (60.8%) | +50 |
+| Translated words | 8,314 / 15,562 | 8,727 / 15,562 | +413 |
+| Approved strings / words | 389 / 1,266 | 389 / 1,266 | 0 |
+| Crowdin QA passed / failed | 1,452 / 253 | 1,485 / 270 | +33 / +17 |
+
+Uploaded 50 new strings (50 forms) from active component `QOwnNotes_en.ts` through the Crowdin API. The uploader and a separate verifier confirmed exact readback for all 50 translations; no existing translation was overwritten and no approval was created. API translation progress increased from 53% to 56% (word-based). The live component check at 2026-12-19 04:30 UTC confirmed the file remained active with no workflow. Latest upstream release rechecked at 04:21 UTC remains [v26.12.10](https://github.com/pbek/QOwnNotes/releases/tag/v26.12.10), published 2026-12-17. The source TS was not downloaded again today.
+
+### Batch 021 validation
+
+- `msgfmt --check --check-format`: passed on delta and full reviewed PO.
+- `l10n-lint --language sv --glossary terminology.tsv` (without `--gtk`): 50 delta entries, 0 errors and 0 warnings. Full 2,887-entry reviewed catalog reports 1,214 errors and 122 warnings, from remaining untranslated/plural-empty and fuzzy entries; these remain outstanding catalog work.
+- Full structural comparison: 1,820 translated forms checked; 0 placeholder, plural, markup, accelerator, newline, or boundary-whitespace issues.
+- `svlang`: 50 forms; minimum/average naturalness 10/10; 0 anglicism, writing-rule, or naturalness flags. Low-frequency findings were only product/technical names (`QOwnNotes`, `Git`, `gitk`, `libgit2`, `Markdown`).
+- `hunspell-sv`: 15 delta candidates checked; all are Git technical compounds, proper names, command examples, or HTML attributes. Whole reviewed PO scan produced 144 candidates; 11 newly surfaced words since batch 020 are valid Git compounds, command `gitk`, or library name `libgit2`.
+- TBX: 37 entries loaded; 8 contextual term occurrences checked, 0 mismatches. The three “note file extension” phrases were excluded because they mean extensions for note files, not a file that contains a note.
+- Crowdin QA preflight reported 18 flags; all were manually reviewed and documented as false positives for Git terminology, product/library names, UI capitalization, and literal command examples. No unresolved flags.
+- TM audit found 16 exact candidates; 13 were accepted in context, while 3 were rejected (a mismatched noun/action, mojibake, and the nonstandard unit abbreviation `sek`). No automatic TM acceptance.
+
+Archive: `archive-package-new-batch-021/`; it contains the reviewed batch, current full PO, source context, once-daily upstream source snapshot, all checks, QA decisions, exact readback, and status. `gitleaks` scanned the archive before commit and found 0 secrets.
