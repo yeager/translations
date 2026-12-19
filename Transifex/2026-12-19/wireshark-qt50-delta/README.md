@@ -174,3 +174,7 @@ Forty-eight new translation units were added to the single Wireshark TMX; two ex
 Manually reviewed `qt-50` rows 1451–1500 on 2026-12-19. Sixteen translations were corrected and all 50 final source/target pairs were checked live through the Transifex API. This batch covers import text protocol fields, IMSI list wording, saved-profile options, link types, and interface types. The dialog source was checked for the IMSI action hint; the UI presents filter preparation and double-click filtering.
 
 Forty-one new translation units were added to the single Wireshark TMX; nine existing units were updated, bringing it to 1,977 unique TUIDs. QA: l10n-lint 0 errors/0 warnings; `msgfmt --check --check-format` passed; `svlang` writing-rule and anglicism checks found no issues; punctuation, placeholders, HTML tags, boundary whitespace, and doubled spaces all pass. One informational linter boundary note is caused by markup surrounding a leading `%1` placeholder and is documented in the audit. Hunspell hits are documented in `batch-0030-hunspell-exceptions.txt`. Review flags remain unset because the Transifex role is translator.
+
+## Row review batch 0031
+
+Reviewed rows 1501–1550. Twelve translations corrected and all 50 targets read back from Transifex. TMX has 2,026 unique units. QA and technical spelling exceptions are recorded in the batch files.
