@@ -2,7 +2,7 @@
 
 The full Transifex API inventory fetched on 2026-12-17 contained 8,323 rows in resource `scribus`, all with non-empty Swedish targets at that snapshot. Rows still show `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status; no reviewer flags were changed.
 
-The GitHub backup had a 2026-12-15 API snapshot and selected-row readbacks. The review has now covered rows 1–7,700 in 154 batches, with 1,589 corrections submitted and read back and all 7,700 rows live-verified. 623 rows remain. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup had a 2026-12-15 API snapshot and selected-row readbacks. The review has now covered rows 1–7,750 in 155 batches, with 1,598 corrections submitted and read back and all 7,750 rows live-verified. 573 rows remain. A retroactive correction changed the Swedish language name “Svan” to “Svanetiska” and was read back from the API. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -320,3 +320,5 @@ Batch 7,551–7,600: 14 corrections were submitted and all 50 source/target pair
 Batch 7,601–7,650: nine corrections were submitted and all 50 source/target pairs were read back. `msgfmt`, `svlang` writing rules, anglicism scan, Hunspell review and structural checks passed. `l10n-lint` reported zero errors and one reviewed punctuation warning: source abbreviation “equiv.” was expanded to “ekvivalent”, so its abbreviation period is omitted. Corrected PDF annotation terminology, document-size wording, font metrics, spelling completion, column spacing, PDF transition, automatic mode, em dash and text flow.
 
 Batch 7,651–7,700: nine corrections were submitted and all 50 source/target pairs were read back. `msgfmt`, `l10n-lint` (zero errors/warnings; five reviewed accelerator/format notes), `svlang` writing rules, anglicism scan, Hunspell review and structural checks passed. Corrected the PDF annotation term, Ladakhi language name, selection and rotation labels, duplicate-layer action, text-distance error and bookmark-opening instruction; harmonized Story Editor to “textredigeraren”.
+
+Batch 7,701–7,750: eight corrections were submitted and read back. `msgfmt`, Swedish writing rules and anglicism checks passed; l10n-lint reported no errors or warnings and two reviewed accelerator notes. A newline mismatch caught during QA was corrected before the final batch snapshot.
