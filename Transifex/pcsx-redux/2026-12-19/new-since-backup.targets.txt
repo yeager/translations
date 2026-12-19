@@ -1,0 +1,271 @@
+Okänt format för SBI-post %u i %s; resten av filen ignoreras.
+
+Avflätning
+I 480i ritas alla rader. När ritning till visningsområdet är avstängd hoppar konsolen över raderna i det fält som visas. Därmed uppstår kamning i rörliga bilder. Tidsförloppet påverkas inte.
+%.9s har LibCrypt-skydd, men ingen SBI-fil har lästs in. Lägg motsvarande .sbi-fil från redump.org i samma mapp som diskavbildningen och ge den samma basnamn. Annars misslyckas spelets skyddskontroll.
+
+GDB-server: omvänd körning kräver felsökaren (använd -debugger)
+
+GDB-server: omvänd körning kräver tolken (använd -interpreter)
+
+GDB-server: omvänd körning spelas upp från återspolningsbufferten, som är avstängd (RewindInterval är 0)
+
+GDB-server: uppspelningen från ögonblicksbild %zu (cykel %llu) pausades i förtid vid PC %08x
+
+GDB-server: uppspelningen avvek. Den förväntades stanna vid cykel %llu men stannade vid %llu
+
+Färg
+Blandning
+  Avkodas till en tom fyllning: inget skrivs
+Övre banken stängd
+Övre banken öppen
+GPU-typ
+Värden saknar entropi för gästens begäran om slumptal: %s
+
+Det gick inte att skapa rapportfilen %s
+
+Det gick inte att skriva rapportfilen %s
+
+Det gick inte att stänga rapportfilen %s
+
+PocketStation: det gick inte att öppna kärnavbildningen %s; enheten startades inte.
+
+PocketStation: kärnavbildningen %s är %zu byte, men det förväntade värdet är 16384; enheten startades inte.
+
+PocketStation: tillståndsfilen anger en enhet i kortplats %i, men där finns ingen.
+
+PocketStation: enhetens tillstånd i den här tillståndsfilen kan inte läsas av den här versionen.
+
+Det gick inte att läsa in minneskortet %s: %s
+
+Det gick inte att läsa in minneskortet %s: ofullständig läsning (%zu av %zu byte)
+
+När det här är aktiverat kan du slå på och av rå musinmatning med CTRL+ALT.
+Databussfel från 0x%08x
+
+%s vid 0x%08x läser GTE-registret %s %u som 0x%08x, innan skrivningen som sätter det till 0x%08x har hunnit fram
+
+Stacken %s: instruktionen vid 0x%08x flyttade $sp till 0x%08x, utanför [0x%08x, 0x%08x]
+
+stacköverspill
+stackunderflöde
+Heapminne överlappar stacken: minnet vid [0x%08x, 0x%08x] har allokerats inom stackens gränser [0x%08x, 0x%08x]; upptäcktes när instruktionen vid 0x%08x flyttade $sp
+
+Aktivera PCdrv
+Baskatalog för PCdrv
+Visa maskinvaruhändelser
+Visa profileraren
+Visa frikamera
+Visa SPU-rösternas oscilloskop
+Visa PSYQo-profileraren för kodavsnitt
+Visa PocketStation-skärmen
+Profilerare
+Maskinvaruhändelser
+PSYQo-profilerare för kodavsnitt
+PocketStation-skärm
+Okänd handkontroll
+Handkontroll ansluten: {} (port {})
+Handkontroll frånkopplad: {} (port {})
+Handkontroll ansluten: {}
+Handkontroll frånkopplad: {}
+Skärmbilden sparades i {}
+Gå till redigeraren för parallellporten
+Gå till snabbminnesredigeraren
+Gå till redigeraren för maskinvaruregister
+Gå till BIOS-redigeraren
+Kopiera markeringen som text
+Profileraren kräver tolken. Stäng av dynarec under Konfiguration → Emulering och starta om.
+Stoppa
+%llu instruktioner, %llu anrop
+Spara pprof-data
+Det gick inte att skapa {}
+Det gick inte att skriva {}
+Skrev {}
+Spara Callgrind-rapport
+Funktion
+Egen
+Egen %
+Inkluderande
+Anrop
+Välj mapp för skärmbilder
+Välj mapp för tillståndsfiler
+Huvudminnet och ljudminnet fylls med
+det här värdet vid start och vid en hård återställning.
+På riktig maskinvara avtar minnesinnehållet med tiden,
+och det behöver inte vara 0 vid kallstart.
+Inställningen kan användas vid felsökning för att upptäcka
+läsningar från oinitierat minne, vilket i vissa fall
+kan orsaka problem.
+
+GPU:ns rittid
+Håller bit 26 i GPUSTAT (redo för ett kommando) nollställd
+under den uppmätta rittiden för varje primitiv, i stället för att
+GPU:n slutför varje ritoperation direkt. Vissa spel,
+som Hot Wheels Turbo Racing, behöver det. Det kan
+påverka tidsförloppet i andra spel.
+Emulerar en konsol med 2 MB VRAM
+i stället för standardmässiga 1 MB och gör den övre minnesbanken tillgänglig via
+GP1(09h). Funktionen finns i vissa modifierade konsoler och
+på vissa arkadkort. En ändring av den här inställningen
+kräver omstart.
+Strikt maskinvara
+Gör så att emulatorn misslyckas på samma sätt som en riktig konsol
+så att spelets felhantering kan testas.
+Av som standard; alternativen nedan
+används bara när detta är aktiverat.
+Frekvens för läsfel från CD-ROM (1 av N sektorer; 0 = av)
+Simulerar att varje datasektor som enheten läser
+är oläsbar med sannolikheten 1 på N, som om skivan vore repad eller dåligt bränd.
+0 stänger av funktionen.
+Startvärde för CD-ROM-läsfel
+Samma startvärde och samma lässekvens
+väljer samma sektorer, så en felaktig körning kan upprepas.
+(inställningsmapp)
+Återställ
+Mapp för skärmbilder
+Mapp för tillståndsfiler
+Fånga inaktuella GTE-läsningar
+Loggar en MFC2, CFC2 eller SWC2 som läser ett GTE-register
+för snart efter att registret skrivits till. Konsolen ger då tillbaka det gamla värdet.
+Pausas när felsökaren är aktiverad.
+Kräver tolken.
+Frikamera
+Lägger till en extra kameratransformation för varje RTPS och RTPT. Spelet filtrerar fortfarande bort och sorterar objekt med sin egen kamera, så stora förflyttningar kan få objekt att dyka upp eller försvinna tvärt, eller ritas i fel ordning.
+Girning
+Tippning
+Rullning
+X-förskjutning
+Y-förskjutning
+Z-förskjutning
+Omloppsavstånd
+Rensa bildrutan före ritning
+Rensningsfärg
+När alternativet är aktiverat visas bara kommandon som berör den angivna pixeln. Ange pixelns position i fälten nedan. Du kan ställa in positionen med knappen [VRAM-sond] genom att hålla pekaren över pixeln och klicka i VRAM-visaren eller utdatafönstret.
+När alternativet är aktiverat anger du pixelns position för filtreringen genom att hålla pekaren över den och klicka i VRAM-visaren eller utdatafönstret.
+Konturer i utdatafönstret:
+Listade
+Markerad
+Ritar konturerna för de loggade kommandona ovanpå utdatafönstret. Läget Listade ritar konturer runt alla kommandon som visas i loggarvyn nedan; markerade kommandon visas i gult. Läget Markerade ritar bara konturer runt de valda kommandona och, om hovringsmarkering är aktiverad, kommandot under pekaren. Intensiva bildrutor kan innehålla tusentals kommandon.
+Ritområde
+Utdata motsvarar
+Vilken del av VRAM som utdatafönstret representerar vid sondering och konturvisning. Visningsområdet är bufferten som visas. Ett dubbelbuffrat spel visar en buffert medan nästa bildruta ritas i den andra, så den loggade bildrutan är vanligtvis inte den som syns på skärmen: ritområdet placerar utdatafönstret över samma del av bufferten som bildrutan ritades i. Automatiskt väljer ritområdet om det inte överlappar bufferten som visas.
+Överritningsstatistik
+Räknar hur många gånger varje VRAM-pixel skrevs till under föregående bildruta, med samma buffertar som värmekartan för överritning. Att läsa tillbaka värdena får GPU:n att stanna en gång per bildruta.
+%u pixlar, %llu skrivningar, medelvärde %.2f, max %u
+1×: %u  2×: %u  3–4×: %u  5–8×: %u  9×+: %u
+Återställ
+Spara maskinvaruhändelser
+Läs in maskinvaruhändelser
+Inspelning:
+Gränsen har nåtts, inspelningen har stoppats.
+Det här är ingen fil med maskinvaruhändelser.
+Visa:
+Tom lagring.
+Inga händelser har spelats in. Markera en källa och kör.
+CRC: det gick inte att läsa sektor %u.
+
+EDC/ECC: det gick inte att läsa sektor %u.
+
+Reparation: det gick inte att skriva till målfilen.
+
+Verifiera EDC/ECC
+Verifierar EDC och ECC för varje sektor i läge 2
+på skivan och listar sektorer där värdena inte
+stämmer med data i skivavbildningen.
+
+Beräkningen kan ta tid och går betydligt snabbare
+om filerna cachelagras i förväg.
+Inga skadade sektorer hittades.
+Räkna om EDC/ECC
+Skriver dataspåret (spår 1) till en ny fil,
+med synkroniseringsfältet, MSF, EDC och ECC för varje skadad sektor
+omräknade.
+Reparera sektorer
+Skriver dataspåret (spår 1) till en ny fil,
+med synkroniseringsfältet och MSF-värdena för varje skadad sektor
+omräknade. Försöker även reparera data och ECC
+med en felkorrigeringskod.
+Synkronisera om sektorer
+Skriver dataspåret (spår 1) till en ny fil,
+med synkroniseringsfältet och MSF-värdena för varje skadad sektor
+omräknade.
+Skadade sektorer: %d
+Reparation: målfilen är samma som källfilen.
+
+Reparationen misslyckades: det gick inte att öppna målfilen.
+
+Aktiverar PocketStation-emulering för det här minneskortet. Om en BIOS-avbildning anges nedan startar emulatorn en PocketStation med originalkärnan och kommunicerar med den via kortanslutningen. Annars används fördefinierade kommandosvar. Ange BIOS-filen innan du aktiverar emuleringen. Experimentell funktion.
+Multitap-plats B ansluten till port 1
+Multitap-plats C ansluten till port 1
+Multitap-plats D ansluten till port 1
+Multitap-plats B ansluten till port 2
+Multitap-plats C ansluten till port 2
+Multitap-plats D ansluten till port 2
+BIOS för PocketStation
+En 16 KiB stor avbild av PocketStation BIOS (kärnan). Om ingen anges används den medföljande OpenPSK-kärnan. Om även den saknas använder kortet fördefinierade svar.
+Välj PocketStation-BIOS
+Sökningen gjordes som {}, och Nästa fortsätter att använda samma typ. Värdetypen ovan används nästa gång du startar en ny sökning.
+Ingen PocketStation-enhet.
+Aktivera PocketStation-läget för en minneskortplats
+och ange sökvägen till PocketStation-BIOS i inställningarna för att skapa en enhet.
+Plats %u: %s
+ansluten till PlayStation
+bortkopplad
+Docka
+Koppla loss
+(manuell)
+, roterad
+LCD-läge: %08X (%s%s)
+Ingen profilerare har registrerats. Ett psyqo-program registrerar en genom att anropa psyqo::Profiler::install().
+Visade VSync-signaler
+Tillbaka
+%zu mätningar sparade, %llu förlorades vid buffertöverspill, %u cykler per 16 rader
+Väntar på VSync-signaler...
+%llu cykler, %.1f µs
+Djup %u, anropsstackens djup %u
+Zon
+Cykler
+Per VSync-signal
+Medelvärde
+Min
+Max
+Exportera SPD...
+Det gick inte att skapa SPD-filen.
+Det gick inte att skriva hela SPD-filen.
+Exporterade {} byte.
+Exportera SPU-dump
+Exportera SoundFont
+Läs in ersättande SoundFont
+Samplingarna vid {:05x} ({}) och {:05x} ({}) har samma signatur, {:016x}, men olika loopar. En SoundFont kan bara ersätta dem båda med en och samma sampling.
+De {} samplingarna kräver fler SPU-samplingsrader än vad en SoundFont-kommentar rymmer. Rensa SPU-loggaren och spela in ett kortare intervall.
+Exportera SoundFont...
+Grundtonen för varje sampel hämtas från dess grundfrekvens vid tonhöjden 1000h (44 100 Hz), där ton 69 = 440 Hz = A4. Kontrollkolumnen jämför den med tonhöjden som spelet använder för sampeln. Om värdena skiljer sig åt behöver du lyssna och bedöma.
+Läs in ersättningar...
+Rensa ersättningar
+Läs in en SoundFont där samplingarnas namn är signaturer, till exempel en redigerad export. När en sampling med matchande signatur startas spelas ersättningssamplingen i stället; originalet fortsätter att köras i bakgrunden men hörs inte. Ersättningssamplingen stäms utifrån grundton och tonhöjdskorrigering så att den låter som originalet. Originalets tonhöjd mäts på samma sätt som vid exporten.
+Signatur
+Grundton
+Kontroll
+Ersatt
+ (register)
+inget slut
+utan tonhöjd
+key-on-händelser tappades, innehållet ändrades
+ingen tonhöjd loggad
+stämmer ({:+.0f} cent)
+stämmer inte ({:+.0f} cent)
+Det här är ingen SoundFont-fil.
+{} ersättningar lästes in, {} samplingar hoppades över eftersom deras namn inte motsvarar någon signatur eller SPU-samplingsrad.
+Det finns inga fullständiga samplingar att exportera.
+SPU-röstoscilloskop
+Signal
+Avkodat före amplitudenveloppen
+Efter enveloppen
+Efter volymen
+Dela vänster/höger
+Utlös vid stigande flank
+Automatiskt fönster
+%d sampel
+Fönster
+Automatiska kolumner
+Förstärkning
