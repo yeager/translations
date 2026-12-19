@@ -3,9 +3,9 @@
 Granskad 2026-12-19 mot aktuell Transifex-API för `i18n/pcsx-redux.pot (main)`.
 
 - Aktuell katalog: **1 277** rader; alla 1 277 har svensk måltext och ingen är tom. Den äldre inventeringens 194 tomma rader är inaktuell.
-- Den äldre PO-snapshoten innehöll 1 081 poster. I det här arbetet radgranskades 207 aktuella källsträngar som saknades i snapshoten, 300 befintliga rader där aktuell svenska skilde sig från PO-versionen och 3 extra felsökningsmeddelanden. Totalt: **510** nya radgranskningar. En separat kontroll rättade även den tidigare granskade termen `Dithering` som felaktigt stod kvar på engelska i API:t.
-- Tidigare backup dokumenterar 168 aktuella radgranskningar. Sammanlagt är 678 av 1 277 rader dokumenterat radgranskade; **599 återstår**. Projektet är inte färdiggranskat.
-- 67 ändringar skickades till Transifex och lästes tillbaka via API. De korrigerar teknisk betydelse, felsökningsloggarnas dåtid, kartläggningsbeteende, GPU-dumpterminologi, kontrollernamn, MIPS-överflöden och svensk terminologi för ljuspistoler.
+- Den äldre PO-snapshoten innehöll 1 081 poster. I det här arbetet radgranskades 207 aktuella källsträngar som saknades i snapshoten, 450 befintliga rader där aktuell svenska skilde sig från PO-versionen och 3 extra felsökningsmeddelanden. Totalt: **662** aktuella rader granskades eller jämfördes denna arbetsomgång; korrigeringsposten för dithering räknas i täckningsmängden men inte som en extra ny radgranskning. En separat kontroll rättade även den tidigare granskade termen `Dithering` som felaktigt stod kvar på engelska i API:t.
+- Tidigare backup dokumenterar 168 aktuella radgranskningar. Den äldre radgranskade PO-filen matchar dessutom 479 aktuella käll-/målpar exakt; efter avdrag för 130 överlapp med nya granskningsposter är **1 163 av 1 277** aktuella rader dokumenterade, och **114 återstår**. Projektet är inte färdiggranskat.
+- 90 ändringar skickades till Transifex och lästes tillbaka via API. De korrigerar teknisk betydelse, felsökningsloggarnas dåtid, kartläggningsbeteende, GPU-dumpterminologi, kontrollernamn, MIPS-överflöden och svensk terminologi för ljuspistoler.
 - Källkoden visar att brytpunkterna utlöses vid åtkomst som inte tidigare kartlagts; strängarna beskriver därför åtkomst **utanför kartan**. GPU-dumparnas filåtgärder använder nu samma svenska term som menyn.
 - Transifex visar en officiellt granskad rad. Granskningsflaggan sattes inte via API; endast översättningsändringar som kontots behörighet tillåter uppdaterades.
 
@@ -21,4 +21,24 @@ Den kanoniska filen är `projekt/sv-pcsx-redux.tmx`. De granskade käll-/målpar
 
 ## Underlag
 
-`live-rows-reviewed.json` innehåller aktuell API-återläsning av hela resursen. Granskningsraderna finns i `line-review-new-207.json`, `line-review-catalog-50.json`, `review-batch-051-100.json`, `review-batch-101-150.json`, `review-batch-151-200.json`, `review-batch-201-250.json`, `review-batch-251-300.json`, `review-batch-151-200.json` och rättelsefilerna. `api-write-readback.json`, QA-resultat och `tmx-update.json` innehåller verifieringsunderlag.
+`live-rows-reviewed.json` innehåller aktuell API-återläsning av hela resursen. Granskningsraderna finns i `line-review-new-207.json`, `line-review-catalog-50.json`, `review-batch-051-100.json`, `review-batch-101-150.json`, `review-batch-151-200.json`, `review-batch-201-250.json`, `review-batch-251-300.json`, `review-batch-301-350.json`, `review-batch-351-400.json`, `review-batch-401-450.json`, `review-batch-451-500.json` och rättelsefilerna. `api-write-readback.json`, QA-resultat och `tmx-update.json` innehåller verifieringsunderlag.
+
+
+## Batch 301–350
+
+50 rader jämfördes med den tidigare granskade PO-filen och verifierades mot Transifex-API. 48 rader matchade tidigare granskad källa och måltext exakt. Två måltexter hade ändrats sedan dess; båda granskades på nytt och livevärdena behölls. Inga API-skrivningar behövdes. Kvalitetskontrollerna gav inga fel eller skrivregelsträffar.
+
+
+## Batch 351–400
+
+50 rader radgranskades. 15 måltexter korrigerades och skickades till Transifex; alla 15 lästes tillbaka via API. Kontrollerna godkände PO-format, skrivregler och terminologikontroll utan fel eller varningar. Ett informativt lintresultat gäller att en ljudbuffertsträng börjar med en formateringskod medan den svenska versionen börjar med ordet ”Ljudbuffert”; platsmarkörerna stämmer. Källans avslutande skiljetecken och platshållare verifierades separat.
+
+
+## Batch 401–450
+
+50 äldre rader vars liveöversättning hade ändrats sedan den tidigare granskningen kontrollerades på nytt. Två formuleringar korrigerades och båda lästes tillbaka från Transifex. Kvalitetskontrollerna gav inga fel eller varningar. Skiljetecknet `…` används som typografisk motsvarighet till källans tre punkter i två menytexter.
+
+
+## Batch 451–500
+
+50 rader radgranskades mot aktuell POT och dokumentationen för SPU-samples. Sex fel eller svaga översättningar korrigerades och lästes tillbaka från Transifex. Korrigeringarna gäller avfrysning av minnesvärden, MIPS-fördröjningsplats, SPU-tonanslag/sample och etiketten för vytyp. `msgfmt --check` passerade; l10n-lint gav inga fel eller varningar, svlang hittade inga anglicismer eller skrivregelfel och Hunspell-träffar inspekterades. TMX-filen uppdaterades med de 50 granskade raderna utan nya dubbletter.
