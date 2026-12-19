@@ -1,0 +1,33 @@
+import json
+from pathlib import Path
+import requests
+from polib import POFile, POEntry
+root=Path(__file__).parent; rows=json.loads((root/'current-rows.json').read_text()); pre=json.loads((root/'preflight-6651-6700.json').read_text()); start,end=6651,6700
+replacement={6651:'Fiska i vattnet för att få mat.',6654:'Handla mellan hamnar. Ta ombord handlare för extra vinst (+20 % per handlare). Samla in lönsamma skatter från havet. Förbättra sjöhandeln på marknaden.',6656:'Handlare',6658:'Bågskytteskepp',6659:'Bågskytteskepp',6660:'Effektivitet: 3× mot skepp. Ta ombord enheter för att transportera dem över vatten.',6661:'Rammningsskepp',6662:'Rammningsskepp',6663:'Ta ombord enheter för att transportera dem över vatten.',6664:'Rammningsskepp',6666:'Spanarskepp',6667:'Effektivitet: 3× mot skepp. Spana längs kusterna. Ta ombord enheter för att transportera dem över vatten.',6670:'Ta ombord enheter för att transportera dem över vatten. Effektivt mot skepp och byggnader.',6673:'Belägringsvapen',6680:'Murbräcka',6682:'Kan inte attackera åkrar eller levande enheter.',6683:'Murbräcka',6688:'Ta ombord enheter för att transportera dem och öka eldkraften.',6695:'Samlare med begränsad livslängd. Får bonus vid gruvdrift och skogsarbete.',6696:'Handla med resurser mellan dina marknader och dina allierades.'}
+notes={6651:'Fiska är det idiomatiska svenska verbet.',6654:'Garnisonera ombord förtydligas som att ta ombord; ersätter den oidiomatiska placerade.',6656:'Handlare är könsneutralt och naturligt för Trader.',6658:'Arrow Ship beskriver ett skepp med bågskyttar; bågskytteskepp är tydligare.',6659:'Samma svenska enhetsnamn i intern etikett.',6660:'Tydliggör effektivitetsmultiplikatorn och ombordtagning.',6661:'Naval Ram är ett rammningsskepp, inte själva rammningen.',6662:'Ramming Ship benämns konsekvent rammningsskepp.',6663:'Ombordtagning är naturligt för transportfartyg.',6664:'Samma svenska fartygsnamn som labeln Naval Ram.',6666:'Scout Ship benämns som spanarskepp.',6667:'Kusterna spanas av längs med; effekt och transport uttrycks tydligt.',6670:'Tydliggör ombordtagning och att skeppet är effektivt mot mål.',6673:'Siege är en klass av belägringsvapen, inte verbet belägra.',6680:'Ram avser här en murbräcka, vilket framgår av beskrivningen och enhetstypen.',6682:'Organic units syftar på levande enheter, inte en abstrakt organisk kategori.',6683:'Samma murbräcketerm som raden ovan.',6688:'Förtydligar transport ombord och eldkraftsbonus.',6695:'Lumbering uttrycks som skogsarbete; förbättrar meningen.',6696:'Tar bort tvetydigheten i egna och dina allierades marknader.'}
+review=[]
+for j,i in enumerate(range(start,end+1)):
+ r=rows[i-1]; before=dict(pre[j]['live']); after=dict(before)
+ if i in replacement: after['other']=replacement[i]
+ review.append({'row':i,'source':r['source'],'target_before':before,'target_after':after,'decision':'change' if before!=after else 'keep','rationale':notes.get(i,'Befintlig liveöversättning radgranskad och godkänd.')})
+env={x.split('=',1)[0]:x.split('=',1)[1].strip().strip('"\'') for x in Path.home().joinpath('.config/l10n/transifex.env').read_text().splitlines() if '=' in x and not x.startswith('#')}; s=requests.Session(); s.headers.update({'Authorization':'Bearer '+env['TRANSIFEX_TOKEN'],'Accept':'application/vnd.api+json','Content-Type':'application/vnd.api+json'}); base='https://rest.api.transifex.com/resource_translations/'
+for x in review:
+ tid=rows[x['row']-1]['translation_id']; q=s.get(base+tid,timeout=60); q.raise_for_status(); a=q.json()['data']['attributes']
+ if (a.get('strings') or {})!=x['target_before']: raise RuntimeError(f"Live changed during review row {x['row']}")
+for x in review:
+ if x['target_after']!=x['target_before']:
+  tid=rows[x['row']-1]['translation_id']; q=s.patch(base+tid,json={'data':{'type':'resource_translations','id':tid,'attributes':{'strings':x['target_after'],'reviewed':True}}},timeout=60); q.raise_for_status()
+read=[]
+for x in review:
+ tid=rows[x['row']-1]['translation_id']; q=s.get(base+tid,timeout=60); q.raise_for_status(); a=q.json()['data']['attributes']; got=a.get('strings') or {}
+ if got!=x['target_after'] or a.get('reviewed') is not True: raise RuntimeError(f"Readback mismatch row {x['row']}")
+ rows[x['row']-1]['target']=got; rows[x['row']-1]['reviewed_flag']=True; read.append({'row':x['row'],'translation_id':tid,'live_forms':got,'target_matches_snapshot':True,'reviewed':True})
+(root/'current-rows.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n'); (root/'line-review-6651-6700.json').write_text(json.dumps({'project':'0 A.D.','project_id':'o:wildfire-games:p:0ad','source_order':[start,end],'rows_reviewed':50,'previous_work_check':'Compared against archived reviewed PO and 0 A.D. root TM read-only; ship, siege and unit-category terms compared across related rows.','changes_proposed':sum(x['target_after']!=x['target_before'] for x in review),'rows':review},ensure_ascii=False,indent=2)+'\n')
+po=POFile(); po.metadata={'Project-Id-Version':'0 A.D.','PO-Revision-Date':'2026-12-18 00:00+0000','Last-Translator':'Swedish review team','Language-Team':'Swedish <sv@li.org>','Language':'sv_SE','MIME-Version':'1.0','Content-Type':'text/plain; charset=UTF-8','Content-Transfer-Encoding':'8bit','Plural-Forms':'nplurals=2; plural=(n != 1);'}
+for x in review:
+ r=rows[x['row']-1]; po.append(POEntry(msgctxt=r['translation_id'].split(':l:')[0],msgid=r['source'].get('other',''),msgstr=x['target_after'].get('other','')))
+po.save(str(root/'batch-6651-6700.sv.po')); (root/'batch-6651-6700-targets.txt').write_text('\n'.join(x['target_after'].get('other','') for x in review)+'\n')
+(root/'batch-6651-6700-live-verification.json').write_text(json.dumps({'project':'0 A.D.','rows_checked':50,'live_translation_matches_snapshot':50,'reviewed_true':50,'patched_rows':[x['row'] for x in review if x['target_after']!=x['target_before']],'rows':read},ensure_ascii=False,indent=2)+'\n')
+p=json.loads((root/'review-progress.json').read_text()); p['rows_reviewed_line_by_line']=end; p['rows_remaining']=p['total_rows']-end
+if [start,end] not in p['completed_ranges']: p['completed_ranges'].append([start,end])
+n=sum(x['target_after']!=x['target_before'] for x in review); p['unique_corrections_submitted_and_readback_verified']+=n; p['api_patch_requests_including_punctuation_restore']+=n; p['reviewed_status_verified_for_changed_translations']+=n; (root/'review-progress.json').write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n'); print(json.dumps({'reviewed':50,'patched':[x['row'] for x in review if x['target_after']!=x['target_before']],'corrections':n},ensure_ascii=False))
