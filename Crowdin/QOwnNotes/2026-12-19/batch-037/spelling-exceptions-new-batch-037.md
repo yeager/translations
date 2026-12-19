@@ -1,0 +1,5 @@
+# Batch 037 spelling and QA exceptions
+
+Hunspell-sv and Crowdin spellcheck candidates were reviewed against the source context. `Markdown-LSP` is the name of the Markdown Language Server Protocol completion provider. `molnanslutning` is a correctly formed Swedish compound (“cloud connection”), and `Serverappens` is the correct definite/genitive form of “server app” in the status message. `ownCloud`, markup tag `br`, and `1-` from the exact `%1-%2` placeholder range are technical/source tokens. No genuine spelling error remains.
+
+Crowdin returned 50 duplicate-suggestion notices for repeated UI phrases and three spellcheck flags (the technical identifier and two valid Swedish words). All 53 were manually checked; none is a real defect. No colon-inflection flag occurred in this batch. Per the standing Swedish QA policy, warnings caused only by a correct Swedish inflection attached to a name or abbreviation with `:` are accepted false positives and do not trigger edits; independent QA failures are still investigated.
