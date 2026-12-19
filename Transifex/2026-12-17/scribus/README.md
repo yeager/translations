@@ -2,7 +2,7 @@
 
 The full Transifex API inventory fetched on 2026-12-17 contained 8,323 rows in resource `scribus`, all with non-empty Swedish targets at that snapshot. Rows still show `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status; no reviewer flags were changed.
 
-The GitHub backup had a 2026-12-15 API snapshot and selected-row readbacks. The review has now covered rows 1–7,400 in 148 batches, with 1,520 corrections submitted and read back and all 7,400 rows live-verified. 923 rows remain. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup had a 2026-12-15 API snapshot and selected-row readbacks. The review has now covered rows 1–7,450 in 149 batches, with 1,535 corrections submitted and read back and all 7,450 rows live-verified. 873 rows remain. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -308,3 +308,5 @@ Batch 7,251–7,300: six corrections were submitted and all 50 source/target pai
 Batch 7,301–7,350: 11 corrections were submitted and all 50 source/target pairs were read back. `msgfmt`, `l10n-lint` (zero errors/warnings, two reviewed information notes), `svlang` writing rules, anglicism scan, Hunspell review and structural checks passed. Harmonized Story Editor with Textredigeraren; corrected tuple and UI terminology, the split-complementary color scheme, guide removal, strikethrough, language labels and typography.
 
 Batch 7,351–7,400: nine corrections were submitted and all 50 source/target pairs were read back. `msgfmt`, `l10n-lint` (zero errors/warnings, two reviewed accelerator notes), `svlang` writing rules, anglicism scan, Hunspell review and structural checks passed. Corrected CGM import wording, opacity, long PDF resolution guidance, gradient-stop error text, PDF annotation terminology, OpenType lining figures, regional settings and literal Boolean values; “Small Form Variants” was fixed to “Små formvarianter”.
+
+Batch 7,401–7,450: 15 corrections were submitted and all 50 source/target pairs were read back. `msgfmt`, `svlang` writing rules, anglicism scan, Hunspell review and structural checks passed; `l10n-lint` reported zero errors/warnings and one reviewed accelerator note. Corrected line-style wording, navigation help, unlink error, brightness, PDF push-button labels, barcode wording, justified text, swatches, and the Edit accelerator (moved off Nordic Ä).
