@@ -2,7 +2,7 @@
 
 The full Transifex API inventory fetched on 2026-12-17 contained 8,323 rows in resource `scribus`, all with non-empty Swedish targets at that snapshot. Rows still show `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status; no reviewer flags were changed.
 
-The GitHub backup had a 2026-12-15 API snapshot and selected-row readbacks. The review has now covered rows 1–7,300 in 146 batches, with 1,500 corrections submitted and read back and all 7,300 rows live-verified. 1,023 rows remain. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup had a 2026-12-15 API snapshot and selected-row readbacks. The review has now covered rows 1–7,350 in 147 batches, with 1,511 corrections submitted and read back and all 7,350 rows live-verified. 973 rows remain. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -304,3 +304,5 @@ Batch 7,151–7,200: 18 corrections were submitted and all 50 source/target pair
 Batch 7,201–7,250: 13 corrections were submitted and all 50 source/target pairs were read back. `msgfmt`, `svlang` writing rules, anglicism scan, Hunspell review and structure checks passed; `l10n-lint` reported zero errors and warnings, with four reviewed information notes (the unchanged proper language name and three relocated accelerators). Corrected font-cache status, PDF viewer/menu wording, fit-width behavior, edit reset, outside placement, color-separation marks, image fitting, text overflow, Draw format naming, IDML capitalization and image offset.
 
 Batch 7,251–7,300: six corrections were submitted and all 50 source/target pairs were read back. `msgfmt`, `l10n-lint`, `svlang` writing rules, anglicism scan, Hunspell review and structure checks passed without findings. Corrected PDF font-subsetting wording, page interval, vertical guide instruction, image preview quality, export margin preposition and folder terminology.
+
+Batch 7,301–7,350: 11 corrections were submitted and all 50 source/target pairs were read back. `msgfmt`, `l10n-lint` (zero errors/warnings, two reviewed information notes), `svlang` writing rules, anglicism scan, Hunspell review and structural checks passed. Harmonized Story Editor with Textredigeraren; corrected tuple and UI terminology, the split-complementary color scheme, guide removal, strikethrough, language labels and typography.
