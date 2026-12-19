@@ -1,0 +1,116 @@
+{
+  "automaticAcceptance": false,
+  "reviewSources": [
+    "OpenProject full reviewed Swedish catalog",
+    "GitLab Swedish Crowdin catalog",
+    "Swedish FOSS term bank CSV/TBX"
+  ],
+  "exactMatchSearch": [
+    {
+      "query": "Webhook user",
+      "exactMatches": []
+    },
+    {
+      "query": "Snippet",
+      "exactMatches": [
+        {
+          "source": "Snippet",
+          "target": "Urklipp",
+          "context": "69724"
+        },
+        {
+          "source": "snippet",
+          "target": "kodsnutt",
+          "context": "117591"
+        }
+      ]
+    },
+    {
+      "query": "work package",
+      "exactMatches": [
+        {
+          "source": "Work package",
+          "target": "Arbetspaket",
+          "context": "attributes.issue [Crowdin:495821]"
+        },
+        {
+          "source": "Work package",
+          "target": "Arbetspaket",
+          "context": "attributes.work_package [Crowdin:495865]"
+        },
+        {
+          "source": "Work package",
+          "target": "Arbetspaket",
+          "context": "label_work_package [Crowdin:497857]"
+        },
+        {
+          "source": "Work package",
+          "target": "Arbetspaket",
+          "context": "attributes.work_package_id [Crowdin:1304160]"
+        },
+        {
+          "source": "Work package",
+          "target": "Arbetspaket",
+          "context": "activerecord.attributes.work_package_semantic_alias.work_package [Crowdin:1446200]"
+        },
+        {
+          "source": "Work package",
+          "target": "Arbetspaket",
+          "context": "types.edit.defaults.token.context.work_package [Crowdin:1481655]"
+        }
+      ]
+    },
+    {
+      "query": "Repository",
+      "exactMatches": [
+        {
+          "source": "Repository",
+          "target": "Versionsarkiv",
+          "context": "activerecord.attributes.changeset.repository [Crowdin:495157]"
+        },
+        {
+          "source": "Repository",
+          "target": "Versionsarkiv",
+          "context": "label_repository [Crowdin:497617]"
+        },
+        {
+          "source": "Repository",
+          "target": "Filförråd",
+          "context": "67466"
+        }
+      ]
+    },
+    {
+      "query": "referenced this WP",
+      "exactMatches": []
+    }
+  ],
+  "termBankCandidates": {
+    "repository": [
+      {
+        "canonical": "Arkiv",
+        "confidence": "0.273"
+      },
+      {
+        "canonical": "förråd",
+        "confidence": "0.667"
+      }
+    ],
+    "snippet": [
+      {
+        "canonical": "Textsnutt",
+        "confidence": "1.0"
+      }
+    ]
+  },
+  "decisions": {
+    "Snippet": "kodsnutt, domain override based on GitLab code-snippet context and GitLab catalog usage",
+    "repository": "arkiv, consistent with OpenProject translations of Repository/Repository type",
+    "work package": "arbetspaket",
+    "Webhook": "webhook, preserved per OpenProject usage",
+    "Webhook user": "Användare i GitLab; code context shows this is the optional GitLab user account linked to the webhook setup, and the settings page already identifies the GitLab integration."
+  },
+  "QAExceptions": [
+    "GitLab is a product name that the local sv_SE Hunspell dictionary does not recognize; Crowdin QA has no issue for the string."
+  ]
+}
