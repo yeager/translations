@@ -37,7 +37,7 @@ Efter varje resurs: hämta om live-data, kontrollera nya ID:n, tomma måltexter 
 - 0 A.D.: sex nya tomma rader granskades, översattes och verifierades via readback. Det betyder inte att alla äldre 7 480 rader granskats på nytt.
 - Stellarium: 9 tomma rader ligger i pausade resurser. Tillåtna resurser har enligt senaste live-data inga tomma eller ej reviewed rader; fortsätt inte med pausade resurser.
 - Azahar och PCSX-Redux: nyligen hanterade delta finns; kontrollera nya ID:n innan nytt arbete.
-- Nextcloud är aktivt. `polls` har 791 live-rader; 200 har nu individuella beslut och verifierade API-readbacks, 591 återstår. API-rollen är translator och kan inte sätta reviewer/proofreader-flagga. Fortsätt i samma resurs innan projektkön går vidare.
+- Nextcloud är aktivt. `polls` har 791 live-rader; 250 har nu individuella beslut och verifierade API-readbacks, 541 återstår. API-rollen är translator och kan inte sätta reviewer/proofreader-flagga. Fortsätt i samma resurs innan projektkön går vidare.
 
 ## Avslutskriterium
 
@@ -467,4 +467,4 @@ Blender: korrelera svensk programöversättning mot den svenska manualens UI-ter
 
 ## Senaste verifierade läge 2026-12-19
 
-Nextcloud Polls: GitHub REST API bekräftar officiell release v9.3.0 från 2026-09-18. Live Transifex-resurs `polls` innehåller 791 rader och 0 tomma svenska mål. Rader 1–200 har individuella beslut och API-readbacks; 56 unika översättningsenheter korrigerades. Batch 4 rättade två enheter; alla 50 rader lästes tillbaka. `msgfmt`, l10n-lint (0 fel/varningar), svlang (0 skrivregelfel/anglicismer, naturlighet 10/10 per rad), consistency, Hunspell, placeholders, slutskiljetecken och terminologi kontrollerades. 201 formbaserade enheter finns i den enda Nextcloud-TMX-filen eftersom en tidigare rad har två pluralformer. Kvar i Polls: 591 rader. Kontot har translator-roll; reviewer/proofreader-flagga lämnades orörd. Underlag: `Transifex/2026-12-19/nextcloud/polls/`.
+Nextcloud Polls: GitHub REST API bekräftar officiell release v9.3.0 från 2026-09-18. Live Transifex-resurs `polls` innehåller 791 rader och 0 tomma svenska mål. Rader 1–250 har individuella beslut och API-readbacks; 59 unika översättningsenheter korrigerades. Batch 5 granskade 50 rader/51 pluralformer och rättade tre enheter; alla lästes tillbaka. `msgfmt`, l10n-lint (0 fel/varningar), svlang (0 skrivregelfel/anglicismer, naturalitet 9,84/10 med två korrekta passiva UI-meningar), consistency, Hunspell, placeholders, slutskiljetecken och terminologi kontrollerades. 252 formbaserade enheter finns i den enda Nextcloud-TMX-filen. Kvar i Polls: 541 rader. Kontot har translator-roll; reviewer/proofreader-flagga lämnades orörd. Underlag: `Transifex/2026-12-19/nextcloud/polls/`.
