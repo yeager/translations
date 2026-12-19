@@ -28,3 +28,7 @@ Reviewed and completed the seven previously blank Swedish translations in `qt-50
 | %n match / %n matches | %n träff / %n träffar |
 
 Only the blank delta was completed. This is not a claim that every existing Wireshark translation has undergone a new full row-by-row review. The Transifex role is translator, so the entries were not marked reviewed/approved.
+
+## Row review batch 0001
+
+On 2026-12-19, manually reviewed the first 50 `qt-50` rows in resource order. Nine target strings were corrected, every source/target pair was read back from Transifex, and the 50 reviewed rows were added to the single Wireshark TMX (including plural forms). The corrections preserve the source markup and terminal punctuation. QA: l10n-lint 0 errors/0 warnings; `msgfmt --check --check-format` passed; `svlang` writing rules, anglicism and consistency checks passed; terminal punctuation audit had 0 mismatches. Hunspell-sv only flags `Wireshark` and the literal HTML attributes `bold`, `size`, `weight`, `x-large`. Transifex review flags were not set because the account role is translator. The platform therefore continues to show these rows as unreviewed, though the manual review and API readback are recorded here.
