@@ -36,3 +36,7 @@ On 2026-12-19, manually reviewed the first 50 `qt-50` rows in resource order. Ni
 ## Row review batch 0002
 
 Manually reviewed `qt-50` rows 51–100 on 2026-12-19. Fifteen existing translations were improved; all 50 live source/target pairs were checked and saved in the project TMX. API readback verified all changes. QA: l10n-lint 0 errors/0 warnings; `msgfmt` passed; `svlang` writing rules, anglicism and consistency checks passed; terminal punctuation audit had 0 mismatches. Hunspell-sv only flags technical Bluetooth abbreviations, the `.png` filename extension, and `ihopparning` (valid Swedish compound). Review flags remain unset because the Transifex role is translator.
+
+## Row review batch 0003
+
+Manually reviewed `qt-50` rows 101–150 on 2026-12-19. Twelve existing translations were corrected and all 50 source/target pairs were checked and added to the TMX. API readback verified all changes. QA: l10n-lint 0 errors/0 warnings; `msgfmt` passed; `svlang` writing rules, anglicism and consistency checks passed; terminal punctuation audit had 0 mismatches. Remaining Hunspell hits are protocol identifiers, numeric codes, `.png`, and valid technical compounds, manually checked in context. Review flags remain unset because the Transifex role is translator.
