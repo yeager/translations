@@ -1,10 +1,11 @@
-# Keycloak Swedish Weblate status — 2026-12-19
+# Keycloak Swedish Weblate review — 2026-12-19
 
-Refreshed the nine Swedish components through the Weblate API and compared unit IDs, source text, and targets with the 2026-12-16 full-catalog snapshot. All 5,730 current units are translated; there are no empty or fuzzy units. Ten admin-ui checks remain, matching the previously reviewed product-name, protocol, and technical-term exceptions.
+The full Swedish catalog was reviewed row by row on December 16 (5,736 units at that snapshot). I refreshed it through the Weblate API on December 19: the current catalog has 5,730 units, all translated, with no empty or fuzzy translations. Six upstream-removed source units were excluded; no new units were added.
 
-No new units were added. Six source units were removed upstream. Three target changes were reviewed (the same Verifiable Credential Offer appears in two components); the current translations are complete and accurate, so no additional edits were needed. All nine components are still 100% translated with no empty or fuzzy units. Live review-state statistics show 5,641 approved, 75 awaiting approval, and 14 read-only glossary entries. The 10 admin-ui checks remain the same accepted product and technical terms documented in the December 16 audit. The current Keycloak work remains on Weblate; this repository entry is an audit backup.
+The source refresh changed four existing targets across the catalog, including the same `Verifiable Credential Offer` string in two components. Those two use the accurate singular translation `Erbjudande om verifierbart intyg`. I refined two refreshed Admin UI help texts for Swedish syntax, precise boolean wording, and completeness. Both were saved through the Weblate API and verified by read-back. The full row-by-row review and tool evidence from December 16 were reused without repeating unchanged rows.
 
-Review tools and full-catalog QA evidence are recorded in the local 2026-12-16 review archive.
+The 10 remaining Admin UI checks cover reviewed protocol identifiers, product names, cryptographic terms, and other accepted technical wording. They were checked against context and remain unchanged. Overall, all nine components are still 100% translated; no untranslated or fuzzy units remain.
 
+Quality checks on the two refreshed strings: `msgfmt --check` passes; `l10n-lint --terminology` reports no issues; `svlang` reports no anglicisms or writing-rule errors. Hunspell flags only `Identity`, `Brokering`, and `JWT-auktoriseringsbidraget`, retained as an API name/acronym and a technically correct compound. Placeholders and terminal punctuation match the source.
 
-The full-catalog review and tool evidence from December 16 are reused; no previously reviewed rows were repeated. API statistics were refreshed on December 19 and saved in `status.json`.
+See `status.json`, `changed-units-2026-12-19.po`, `review-write-readback.json`, and `qa-summary.json` for the live status, resulting translations, verified writes, and focused QA.
