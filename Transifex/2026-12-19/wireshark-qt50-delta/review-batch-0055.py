@@ -2,7 +2,7 @@ import json, requests
 from pathlib import Path
 D = Path(__file__).parent
 rows = json.loads((D / 'batch-0055-current.json').read_text())
-fixes = {2701: {'other': 'DL CRC-kontroll misslyckades'}, 2735: {'other': 'UE-ID'}, 2742: {'other': 'Filteruttrycket ”%1” är inte ett giltigt visningsfilter.\n(%2).'}}
+fixes = {2751: {'other': 'Lucka i protokollavkodningen'}, 2768: {'other': 'Tur- och returtid'}, 2773: {'other': 'Obekräftade (utestående) byte'}, 2774: {'other': 'Protokollavkodare'}, 2778: {'other': 'Lyssnare för uttag'}, 2797: {'other': 'Öppna källkoden'}}
 
 T = next(x.split('=', 1)[1].strip().strip('"\'') for x in Path.home().joinpath('.config/l10n/transifex.env').read_text().splitlines() if x.startswith('TRANSIFEX_TOKEN='))
 s = requests.Session(); s.headers.update({'Authorization': 'Bearer ' + T, 'Accept': 'application/vnd.api+json', 'Content-Type': 'application/vnd.api+json'})
@@ -13,7 +13,9 @@ for row in rows:
  src=r.json()['data']['attributes'].get('strings') or {}
  if src != row['source']: raise RuntimeError(f"Source changed at {row['order']}")
  before=row['target']; wanted=fixes.get(row['order'],before)
- if wanted!=before:
+ r=s.get(base+'resource_translations/'+tid,timeout=45);r.raise_for_status();live=r.json()['data']['attributes'].get('strings') or {}
+ if live not in (before,wanted): raise RuntimeError(f'Concurrent translation change at {row["order"]}')
+ if wanted!=live:
   r=s.patch(base+'resource_translations/'+tid,json={'data':{'type':'resource_translations','id':tid,'attributes':{'strings':wanted}}},timeout=60);r.raise_for_status();writes+=1
  r=s.get(base+'resource_translations/'+tid,timeout=45);r.raise_for_status();target=r.json()['data']['attributes'].get('strings') or {}
  if target!=wanted:raise RuntimeError(f"Readback mismatch at {row['order']}: {target!r}")
