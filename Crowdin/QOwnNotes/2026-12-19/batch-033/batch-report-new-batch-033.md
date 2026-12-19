@@ -33,4 +33,5 @@ Date: 2026-12-19
 
 ## Archive
 
-- Review archive pushed directly to `yeager/translations` `main` as commit f98b6765fd53d4ba5578ca2a867564f32fb1a9d7; all 64 file blobs matched on exact readback. No branch or PR.
+- Review archive pushed directly to `yeager/translations` `main` as commit f98b6765fd53d4ba5578ca2a867564f32fb1a9d7; all 64 file blobs matched on exact readback.
+- Archive readback and six-file status/report finalization verified in commit f2525226b0d72fca45e4b714d19883d16b001d39; all 6 changed blobs matched. No branch or PR.
