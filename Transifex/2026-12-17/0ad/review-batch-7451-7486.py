@@ -1,0 +1,66 @@
+import json,time
+from pathlib import Path
+import requests
+from polib import POFile,POEntry
+root=Path(__file__).parent;rows=json.loads((root/'current-rows.json').read_text());pre=json.loads((root/'preflight-7451-7486.json').read_text());start,end=7451,7486
+replacement={
+7452:'Du har nästan nått befolkningsgränsen. Om du vill träna fler enheter måste du öka gränsen genom att bygga fler byggnader. Huset är den mest kostnadseffektiva byggnaden för att öka befolkningsgränsen.',
+7453:'Nu när enheterna är klara ska vi se hur du kan bygga flera hus i följd.',
+7454:'Markera två av dina nytränade civila och beordra dem att bygga husen på den tomma ytan öster om samhällscentrumet. Klicka på husikonen i panelen längst ned till höger. Håll ned %(hotkey1)s och klicka på kartan där husen ska byggas. De civila börjar sedan bygga husen i tur och ordning. (Om du ger en order medan du håller ned %(hotkey1)s läggs den i en kö. När en enhet har utfört sin nuvarande order går den automatiskt vidare till nästa order i kön.) Tryck på Escape för att stänga husverktyget så att du inte råkar placera hus över hela kartan.\n',
+7455:'Påminnelse: Markera bara två civila genom att klicka på den första, hålla ned %(hotkey2)s och klicka på den andra.',
+7456:'Du kanske märker att bären är en begränsad matresurs. Vi behöver en mer varaktig matkälla. Åkrar ger obegränsat med mat, men det går långsammare att samla in den än att plocka vilda frukter.',
+7457:'För att minska avståndet mellan åkern och närmaste avlämningsplats för mat bygger vi först en bondgård.',
+7458:'Välj de tre återstående lediga civila och beordra dem att bygga en bondgård mitt på den stora öppna ytan väster om samhällscentrumet.\n',
+7459:'Det behövs gott om plats runt bondgården för att bygga åkrar. Dessutom finns getter västerut som vi kan jaga för att få in mer mat.\n',
+7460:'Om du försöker markera de tre lediga civila genom att klicka och dra en markeringsruta runt dem kan du råka markera fler enheter. Håll ned %(hotkey)s medan du markerar, så väljs bara lediga enheter. Om du råkar markera en kavallerienhet håller du ned Ctrl och klickar på dess ikon i markeringspanelen längst ned på skärmen för att ta bort den från markeringen.',
+7461:'När bondgården är färdigbyggd börjar byggarna automatiskt leta efter mat. Här går de till getterna i närheten.\n',
+7462:'De som bygger huset letar däremot bara efter något annat att bygga. Om de inte hittar något blir de overksamma.',
+7464:'Markera dina två civila och beordra dem att bygga en åker så nära bondgården som möjligt. Bondgården är en avlämningsplats för alla slags mat.',
+7465:'När åkern är färdig börjar byggarna automatiskt samla in mat från den.',
+7466:'Kavallerienheten borde ha slaktat alla kycklingar vid det här laget. Markera den och utforska området söder om samhällscentrumet. Där finns en sjö med kameler i närheten. Flytta kavallerienheten genom att högerklicka där du vill att den ska gå. När du hittar en flock kameler högerklickar du på en av dem för att börja jaga och samla mat.',
+7467:'Upp till fem arbetare kan samla in mat från en åker. Om du vill lägga till fler markerar du samhällscentrumet och ställer in en samlingspunkt på åkern genom att högerklicka på den. Om åkern inte är färdig hjälper nya arbetare som skickas dit till att färdigställa den. Därefter börjar de samla in mat.',
+7468:'Markera samhällscentrumet och högerklicka på åkern.',
+7469:'Klicka nu tre gånger på medborgarikonen i panelen längst ned till höger för att träna tre extra bönder.',
+7470:'Klicka utan att hålla ned någon snabbtangent för att träna en enhet i taget.',
+7472:'Du kan öka arbetarnas insamlingstakt genom att forska om nya teknologier i vissa byggnader.',
+7473:'Odlingstakten kan till exempel förbättras genom en teknologi i bondgården. Markera bondgården och titta på produktionspanelen längst ned till höger. Där visas flera teknologier som går att forska om. För markören över dem för att se kostnader och effekter. Klicka sedan på den teknologi du vill forska om.',
+7474:'Vi bör börja förbereda oss på att gå vidare till stadsfasen, som låser upp många fler enheter och byggnader. Markera samhällscentrumet och för markören över ikonen för stadsfasen för att se vad som fortfarande behövs.',
+7475:'Vi har nu tillräckligt med resurser, men en byggnad saknas. Även om det här är en ekonomihandledning är det bra att förbereda sig för ett eventuellt anfall. Bygg därför en kasern.\n',
+7476:'Markera fyra av dina soldater och beordra dem att bygga en kasern. Börja med att markera soldaterna och klicka på kasernikonen i produktionspanelen. Placera sedan grunden inte alltför långt från samhällscentrumet, där du vill bygga kasernen.',
+7477:'En kasern tar lång tid att bygga, men du kan få arbetet att gå snabbare genom att skicka dit två soldater till. Markera samhällscentrumet och ställ in en samlingspunkt på kasernens grund genom att högerklicka där (du bör se en hammarikon). Träna sedan två byggare till genom att klicka två gånger på hoplitikonen.',
+7478:'Du bör nu kunna forska om stadsfasen. Markera samhällscentrumet och klicka på teknologiikonen.\n',
+7479:'Om någon resurs fortfarande visas med en röd markering väntar du tills arbetarna har samlat in tillräckligt.',
+7480:'I senare faser behöver du vanligtvis sten och metall för att bygga större byggnader och träna bättre soldater. Medan du väntar på att forskningen ska bli klar skickar du därför hälften av de lediga medborgarsoldater som byggde kasernen till stenbrottet för att samla in sten. Skicka den andra hälften till metallgruvan för att samla in metall.',
+7481:'Vi kan välja tre medborgarsoldater och högerklicka på stenbrottet väster om samhällscentrumet. Pekaren ändras när du för den över stenbrottet med soldaterna markerade. De samlade dock tidigare virke och kan fortfarande bära på en del; det går förlorat om de börjar samla in en annan resurs innan de har lämnat in virket.',
+7482:'Beordra dem därför att lämna in virket vid samhällscentrumet på vägen. Håll ned %(hotkey)s medan du ger order i kö: markera soldaterna, håll ned %(hotkey)s och högerklicka på samhällscentrumet så att de lämnar in virket. Håll sedan ned %(hotkey)s och högerklicka på stenbrottet så att de börjar samla in sten.\n',
+7483:'Gör samma sak med de återstående soldaterna och metallgruvan i väster.',
+7484:'Det här var genomgången. Nu har du fått en grundläggande förståelse för hur du bygger upp din ekonomi.',
+7485:'Den här kartan visar i grova drag hur du kommer i gång på ett bra sätt. I början är det viktigaste att samla in resurser så snabbt som möjligt, så att du senare kan träna tillräckligt många trupper.',
+7486:'Kom igång med ekonomin'}
+notes={7452:'Rättar upprepningen och gör sambandet mellan befolkningsgräns och byggnader tydligt.',7453:'Tar bort den engelska konstruktionen låt oss se hur man och använder direkt tilltal.',7454:'Förtydligar orderkö, husplacering och den Escape-tangentens funktion; bevarar hotkey och avslutande radbrytning.',7455:'Gör påminnelsen direkt och naturlig.',7456:'Forageable fruits är vilda frukter som kan plockas; uttrycker jämförelsen naturligt.',7457:'Tar bort onödigt så kommer och gör avståndsmålet tydligt.',7458:'Idle betyder ledig; standardiserar building and Farmstead terminology.',7459:'Rättar singular/plural och den kalkerade matinsamlingseffektivitet.',7460:'Gör instruktionen kortare utan att tappa Ctrl- och markeringsdetaljerna.',7461:'Färdigbyggd är naturligare om en byggnad; makes automatic food search and nearby goats clear.',7462:'Klargör följden när byggarna inte hittar något att bygga.',7464:'Rättar inkonsekvent lantgård till etablerade bondgård.',7465:'Samlar in mat från åkern uttrycker objektet tydligt.',7466:'Gör instruktionen mer direkt och naturlig utan att tappa jakt- och högerklicksmekaniken.',7467:'Rättar fler arbetare and clarifies samlingspunkt/rally-point flow.',7468:'Field är åker i den här handledningen; inte fält.',7469:'Tränar enheter i spelets UI; använder en sammansatt ikonbenämning.',7470:'Snabbtangent är utrum; formulerar villkoret idiomatiskt.',7472:'Forskning gäller teknologier; forskningsbara är en onaturlig direktöversättning.',7473:'Bondgårdsdelen var fel ord; technology is researched and should be described as available in the Farmstead.',7474:'Fasnamn och markörinstruktion uttrycks konsekvent.',7475:'Gör förklaringen naturlig och tar bort upprepade så.',7476:'Rättar imperativ och använder lägga/placera grunden i stället för fundament.',7477:'Träna enheter, inte skapa dem; förtydligar samlingspunkten för de nya byggarna.',7478:'Forskning görs om teknologin; rättar teknologi-symbolen.',7479:'Förklarar red overlay som en röd markering på resursen.',7480:'Gör instruktionen begriplig och använder samla in sten/metall.',7481:'Rättar sväva över, väster om, och förklarar att tidigare insamlat virke annars går förlorat.',7482:'Deponera är missvisande om att lämna in resurser; förklarar orderkön tydligt.',7483:'Ersätter det oidiomatiska utför en orderkö med gör samma sak.',7484:'Mer idiomatisk svensk avslutning.',7485:'Grov guide är en direktöversättning; träna trupper är korrekt handling i spelet.',7486:'Kort och naturlig tutorialrubrik.'}
+review=[]
+for j,i in enumerate(range(start,end+1)):
+ r=rows[i-1];before=dict(pre[j]['live']);after=dict(before)
+ if i in replacement:after['other']=replacement[i]
+ review.append({'row':i,'translation_id':r['translation_id'],'source':r['source'],'target_before':before,'target_after':after,'decision':'change' if before!=after else 'keep','rationale':notes.get(i,'Källtext och svensk måltext granskades rad för rad; korrekt befintlig formulering behålls.')})
+env={x.split('=',1)[0]:x.split('=',1)[1].strip().strip('"\'') for x in Path.home().joinpath('.config/l10n/transifex.env').read_text().splitlines() if '=' in x and not x.startswith('#')};s=requests.Session();s.headers.update({'Authorization':'Bearer '+env['TRANSIFEX_TOKEN'],'Accept':'application/vnd.api+json','Content-Type':'application/vnd.api+json'});base='https://rest.api.transifex.com/resource_translations/'
+for x in review:
+ q=s.get(base+x['translation_id'],timeout=60);q.raise_for_status();a=q.json()['data']['attributes']
+ if (a.get('strings') or {})!=x['target_before']:raise RuntimeError('Live changed before patch at row '+str(x['row']))
+ time.sleep(.06)
+for x in review:
+ if x['target_after']!=x['target_before']:
+  q=s.patch(base+x['translation_id'],json={'data':{'type':'resource_translations','id':x['translation_id'],'attributes':{'strings':x['target_after'],'reviewed':True}}},timeout=60);q.raise_for_status();time.sleep(.12)
+read=[]
+for x in review:
+ q=s.get(base+x['translation_id'],timeout=60);q.raise_for_status();a=q.json()['data']['attributes'];got=a.get('strings') or {}
+ if got!=x['target_after'] or a.get('reviewed') is not True:raise RuntimeError('Readback mismatch row '+str(x['row']))
+ rows[x['row']-1]['target']=got;rows[x['row']-1]['reviewed_flag']=True;read.append({'row':x['row'],'translation_id':x['translation_id'],'live_forms':got,'target_matches_review':True,'reviewed':True});time.sleep(.06)
+(root/'current-rows.json').write_text(json.dumps(rows,ensure_ascii=False,indent=2)+'\n');(root/'line-review-7451-7486.json').write_text(json.dumps({'project':'0 A.D.','project_id':'o:wildfire-games:p:0ad','source_order':[start,end],'rows_reviewed':36,'previous_work_check':'Compared against archived reviewed PO, previous translation backup, and the 0 A.D. terminology decisions. Tutorial UI and mechanics checked against reviewed preceding tutorial strings.','changes_proposed':sum(x['target_after']!=x['target_before'] for x in review),'rows':review},ensure_ascii=False,indent=2)+'\n')
+po=POFile();po.metadata={'Project-Id-Version':'0 A.D.','PO-Revision-Date':'2026-12-19 00:00+0000','Last-Translator':'Swedish review team','Language-Team':'Swedish <sv@li.org>','Language':'sv_SE','MIME-Version':'1.0','Content-Type':'text/plain; charset=UTF-8','Content-Transfer-Encoding':'8bit','Plural-Forms':'nplurals=2; plural=(n != 1);'}
+for x in review:
+ r=rows[x['row']-1];po.append(POEntry(msgctxt=x['translation_id'].split(':l:')[0],msgid=r['source'].get('other',''),msgstr=x['target_after'].get('other','')))
+po.save(str(root/'batch-7451-7486.sv.po'));(root/'batch-7451-7486-targets.txt').write_text('\n'.join(e.msgstr for e in po)+'\n');(root/'batch-7451-7486-live-verification.json').write_text(json.dumps({'project':'0 A.D.','rows_checked':36,'live_translation_matches_review':36,'reviewed_true':36,'patched_rows':[x['row'] for x in review if x['target_after']!=x['target_before']],'rows':read},ensure_ascii=False,indent=2)+'\n')
+p=json.loads((root/'review-progress.json').read_text());p['rows_reviewed_line_by_line']=end;p['rows_remaining']=p['total_rows']-end
+if [start,end] not in p['completed_ranges']:p['completed_ranges'].append([start,end])
+n=sum(x['target_after']!=x['target_before'] for x in review);p['unique_corrections_submitted_and_readback_verified']+=n;p['api_patch_requests_including_punctuation_restore']+=n;p['reviewed_status_verified_for_changed_translations']+=n;(root/'review-progress.json').write_text(json.dumps(p,ensure_ascii=False,indent=2)+'\n');print(json.dumps({'reviewed':36,'patched':[x['row'] for x in review if x['target_after']!=x['target_before']],'corrections':n},ensure_ascii=False))
