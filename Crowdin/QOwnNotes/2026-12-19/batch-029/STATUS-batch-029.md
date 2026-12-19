@@ -29,3 +29,7 @@ Date: 2026-12-19
 - `new-batch-029-delta.po`: only the 50 changed strings.
 - `existing-reviewed-with-corrections-new-batch-029.po`: complete reviewed catalog with entries replaced in place.
 - `readback-new-batch-029.json`, component snapshots, QA, release check, source context, TM audit, and tool outputs are retained with this report.
+
+## Archive
+
+- Review archive pushed directly to `yeager/translations` `main` as commit 5769636c75787e18f04d07abf71dcd43f3fc5c96. All 53 blobs matched the local files on readback. No branch or PR.
