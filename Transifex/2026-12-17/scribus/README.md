@@ -2,7 +2,7 @@
 
 The full Transifex API inventory fetched on 2026-12-17 contained 8,323 rows in resource `scribus`, all with non-empty Swedish targets at that snapshot. Rows still show `reviewed:false` because the authenticated account has translator permissions and cannot set reviewer status; no reviewer flags were changed.
 
-The GitHub backup had a 2026-12-15 API snapshot and selected-row readbacks. The review has now covered rows 1–7,500 in 150 batches, with 1,547 corrections submitted and read back and all 7,500 rows live-verified. 823 rows remain. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
+The GitHub backup had a 2026-12-15 API snapshot and selected-row readbacks. The review has now covered rows 1–7,550 in 151 batches, with 1,557 corrections submitted and read back and all 7,550 rows live-verified. 773 rows remain. Batch 3 added eight source-verified word forms to hunspell-sv. Formal Transifex reviewer flags remain unavailable to the translator account.
 
 Scribus has recent stable and development releases (1.6.7 and 1.7.4 in October 2026), so it meets the 24-month scope.
 
@@ -312,3 +312,5 @@ Batch 7,351–7,400: nine corrections were submitted and all 50 source/target pa
 Batch 7,401–7,450: 15 corrections were submitted and all 50 source/target pairs were read back. `msgfmt`, `svlang` writing rules, anglicism scan, Hunspell review and structural checks passed; `l10n-lint` reported zero errors/warnings and one reviewed accelerator note. Corrected line-style wording, navigation help, unlink error, brightness, PDF push-button labels, barcode wording, justified text, swatches, and the Edit accelerator (moved off Nordic Ä).
 
 Batch 7,451–7,500: 12 corrections were submitted and all 50 source/target pairs were read back. `msgfmt`, `svlang` writing rules, anglicism scan, Hunspell review and structural checks passed; `l10n-lint` reported zero errors/warnings and two reviewed information notes. Corrected startup-script selection, PDF layer wording, language name, paragraph keep-together option, margin guide description, paragraph-style terminology, collection action, cell-style wording, PDF field/hairline labels and filter instructions.
+
+Batch 7,501–7,550: ten corrections were submitted and all 50 source/target pairs were read back. `msgfmt`, `svlang` writing rules, anglicism scan, Hunspell review and structural checks passed; `l10n-lint` reported zero errors/warnings and two reviewed information notes. Corrected path sizing, PDF annotation terminology, application wording, selection instructions, marker swapping, font feature label, null-node error, note markers, language initialization and PDF preview help.
