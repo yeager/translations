@@ -26,3 +26,5 @@ Submitted **50 new strings (50 forms)** through the Crowdin API with two-second 
 ## Remaining work / blockers
 
 The active file has **382 untranslated strings** remaining. Crowdin reports **488 failed QA checks** across the component, including inherited checks and these 50 duplicate-suggestion notices. **1,266 words / 389 strings are approved**; this batch did not change approvals. No source or workflow blocker for this batch.
+
+Archive: `yeager/translations` main, initial commit `2115b029e5263b79e4c81bb35232da9b37191764`; exact readback verified 73 files.
