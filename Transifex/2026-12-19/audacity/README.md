@@ -4,7 +4,7 @@ Full current scope: Audacity 3 (4,521 rows) and Audacity 4 (4,476 rows), 8,997 r
 
 A complete API readback found 8,997 current rows, no empty targets, no missing/new IDs relative to the export, and no differences from the saved targets.
 
-The full PO export has 8,996 unique gettext entries because two resource rows share an identical source/context/target key. The full TMX retains all 8,997 Transifex rows as 9,025 language units, including plural forms.
+The full PO export has 8,996 unique gettext entries because two resource rows share an identical source/context/target key. The canonical TMX in swedish-tm contains all 8,997 current Transifex rows as 9,025 language units, plus 522 older reviewed units whose IDs are no longer live. Existing active IDs were replaced with the latest API readback; older inactive IDs remain as historical memory. Total: 9,547 units.
 
 QA: `msgfmt --check` passes; full-catalog `l10n-lint` reports zero errors and zero warnings; 101 new rows pass per-row svlang, placeholders, terminal punctuation, repeated-letter and whitespace checks. Hunspell accepts `spektrogram` after the verified dictionary update.
 
