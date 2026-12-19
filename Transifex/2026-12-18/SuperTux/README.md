@@ -2,16 +2,16 @@
 
 ## Scope and progress
 
-The project contains 2,418 strings in 25 resources. This session reviewed 307 rows across eight resources (`bonus-1` 41, `bonus-2` 33, `bonus-3` 50, `bonus-4` 40, `community-island-2016` 17, `credits` 108, `halloween-2014` 8, and `levels-of-wolfs` 10). Thirty-one translations were improved and submitted through the Transifex API; all thirty-one were read back successfully. The remaining 276 targets were reviewed and kept.
+The project contains 2,418 strings in 25 resources. This session reviewed 347 rows across nine resources (`bonus-1` 41, `bonus-2` 33, `bonus-3` 50, `bonus-4` 40, `community-island-2016` 17, `credits` 108, `halloween-2014` 8, `levels-of-wolfs` 10, and `incubator` 40). Thirty-five translations were improved and submitted through the Transifex API; all thirty-five were read back successfully. The remaining 312 targets were reviewed and kept.
 
 The account has translator permission for SuperTux, not reviewer permission, so the review did not set Transifex's reviewer-only `reviewed` flag. The records here document line review; they do not claim that the UI marks these rows reviewed.
 
 ## Checks
 
-`msgfmt --check`, `l10n-lint --language sv --terminology`, `svlang skrivregler`, and `svlang svengelska` passed on all reviewed bonus, credits, Halloween, and levels-of-wolfs catalogs. The community island catalog has one documented punctuation warning: its source title is an incomplete question, and the complete Swedish question needs a question mark. Hunspell flags only names, technical identifiers, project terminology, and untranslated proper song titles; each was checked in context. Hunspell flags only names, game identifiers, a smiley, and game title fragments. All were checked in context.
+`msgfmt --check`, `l10n-lint --language sv --terminology`, `svlang skrivregler`, and `svlang svengelska` passed on all reviewed bonus, credits, Halloween, and levels-of-wolfs, and incubator catalogs. The community island catalog has one documented punctuation warning: its source title is an incomplete question, and the complete Swedish question needs a question mark. Hunspell flags only names, technical identifiers, project terminology, and untranslated proper song titles; each was checked in context. Hunspell flags only names, game identifiers, a smiley, and game title fragments. All were checked in context.
 
 ## Files
 
-- `bonus-1-line-review.json`, `bonus-2-line-review.json`, `bonus-3-line-review.json`, `bonus-4-line-review.json`, `community-island-2016-line-review.json`, `credits-line-review.json`, `halloween-2014-line-review.json`, and `levels-of-wolfs-line-review.json`: decisions, rationale, and proposed target for each row.
-- `bonus-1-reviewed.sv.po`, `bonus-2-reviewed.sv.po`, `bonus-3-reviewed.sv.po`, `bonus-4-reviewed.sv.po`, `community-island-2016-reviewed.sv.po`, `credits-reviewed.sv.po`, `halloween-2014-reviewed.sv.po`, and `levels-of-wolfs-reviewed.sv.po`: reviewed catalogs.
-- `api-write-readback.json`, `bonus-2-api-write-readback.json`, `bonus-3-api-write-readback.json`, `bonus-4-api-write-readback.json`, `community-island-2016-api-write-readback.json`, `credits-api-write-readback.json`, `halloween-2014-api-write-readback.json`, and `levels-of-wolfs-api-write-readback.json`: submitted corrections and API readback verification.
+- `bonus-1-line-review.json`, `bonus-2-line-review.json`, `bonus-3-line-review.json`, `bonus-4-line-review.json`, `community-island-2016-line-review.json`, `credits-line-review.json`, `halloween-2014-line-review.json`, `levels-of-wolfs-line-review.json`, and `incubator-line-review.json`: decisions, rationale, and proposed target for each row.
+- `bonus-1-reviewed.sv.po`, `bonus-2-reviewed.sv.po`, `bonus-3-reviewed.sv.po`, `bonus-4-reviewed.sv.po`, `community-island-2016-reviewed.sv.po`, `credits-reviewed.sv.po`, `halloween-2014-reviewed.sv.po`, `levels-of-wolfs-reviewed.sv.po`, and `incubator-reviewed.sv.po`: reviewed catalogs.
+- `api-write-readback.json`, `bonus-2-api-write-readback.json`, `bonus-3-api-write-readback.json`, `bonus-4-api-write-readback.json`, `community-island-2016-api-write-readback.json`, `credits-api-write-readback.json`, `halloween-2014-api-write-readback.json`, `levels-of-wolfs-api-write-readback.json`, and `incubator-api-write-readback.json`: submitted corrections and API readback verification.
