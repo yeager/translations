@@ -2,20 +2,22 @@
 
 Granskad 2026-12-19 mot aktuell Transifex-API för `i18n/pcsx-redux.pot (main)`.
 
-- Aktuell katalog: **1277** rader; alla 1 277 har svensk måltext och ingen är tom. Den äldre inventeringens 194 tomma rader är inaktuell.
-- Den tidigare fullständiga PO-snapshoten innehöll 1 081 poster. Jämförelse med den visade 207 aktuella källsträngar som inte fanns i snapshoten; samtliga 207 radgranskades i detta arbete.
-- Av de äldre, individuellt dokumenterade granskningarna finns 168 källsträngar kvar i den aktuella katalogen. I detta arbete granskades dessutom 50 befintliga rader där den aktuella översättningen skiljer sig från äldre PO-underlag. Sammanlagt finns nu dokumenterad radgranskning för 425 av 1 277 aktuella rader; **852 återstår**. Projektet är alltså inte färdiggranskat.
-- Av de 257 rader som granskades i detta arbete var 207 nytillkomna sedan PO-snapshoten och 50 redan översatta. Fyra korrigeringar skickades till Transifex och lästes tillbaka via API. De gällde GPU-profilerarens radbrytningar, sökdialogens formulering, exporterat antal byte och översättningen av `underflow` till `stackunderflöde`.
-- Transifex visar en officiellt granskad rad. Granskningens flagga sattes inte via API; endast översättningsändringar som kunde skickas med kontots behörighet uppdaterades.
+- Aktuell katalog: **1 277** rader; alla 1 277 har svensk måltext och ingen är tom. Den äldre inventeringens 194 tomma rader är inaktuell.
+- Den äldre PO-snapshoten innehöll 1 081 poster. I det här arbetet granskades 207 aktuella källsträngar som saknades i snapshoten, 100 befintliga rader där översättningen skilde sig från PO-versionen och ytterligare 3 felsökningsmeddelanden. Totalt: **310** radgranskade rader.
+- Tidigare backup dokumenterar 168 aktuella radgranskningar. Tillsammans är 478 av 1 277 rader dokumenterat radgranskade; **799 återstår**. Projektet är inte färdiggranskat.
+- Nio rättelser skickades till Transifex och lästes tillbaka via API. De korrigerar teknisk betydelse, meningsbyggnad eller loggarnas dåtid.
+- Transifex visar en officiellt granskad rad. Granskningsflaggan sattes inte via API; endast översättningsändringar som kontots behörighet tillåter uppdaterades.
 
 ## Kvalitetskontroller
 
-`msgfmt --check` godkändes. `l10n-lint --terminology` rapporterade inga fel eller varningar för de två granskade omgångarna. `svlang svengelska` hittade inga anglicismer; skrivreglerna godkändes för omgången med 50 rader och flaggade endast källbevarade justeringsmellanslag i omgången med 207 rader. `svlang skrivregler` flaggade enbart avsiktliga dubbla blanksteg som bevarar indragning respektive kolumnjustering från källan. Hunspell-träffarna granskades mot filformat, kod, produktnamn och teknisk terminologi. Swedish FOSS Terminology och befintligt PCSX-Redux TMX användes som stöd.
+`msgfmt --check` passerade för granskade PO-filer. `l10n-lint --terminology` rapporterade inga fel eller varningar. `svlang svengelska` hittade inga anglicismer. Skrivregelkontrollen godkände 100-radersomgångarna; de fyra dubbelmellanslagen i 207-radersomgången bevarar avsiktlig kolumnjustering från källans GPU-statistik. Hunspell-träffar granskades som produktnamn, formatkoder, identifierare eller facktermer. Swedish FOSS Terminology och PCSX-Redux-TMX användes som stöd.
+
+I grafikdialogen betyder dithering ett finkornigt mönster av bildpunkter; därför används **gitter** i denna kontext, inte generell färgutjämning.
 
 ## TMX
 
-Den kanoniska filen är `projekt/sv-pcsx-redux.tmx`. De 207 granskade paren fanns redan där, till största delen som poster utan `tuid`; posterna återanvändes och fick identifierare i stället för att dupliceras. Fem målsegment korrigerades. XML parsades och unika identifierare verifierades.
+Den kanoniska filen är `projekt/sv-pcsx-redux.tmx`. De granskade käll-/målparen fanns redan där som poster utan ID eller med etablerade ID. De återanvändes i stället för att dupliceras; ID tilldelades där de saknades och fem målsegment uppdaterades. XML parsades och unika ID verifierades.
 
 ## Underlag
 
-`live-rows-reviewed.json` innehåller aktuell API-återläsning av hela resursen. `line-review-new-207.json` dokumenterar raderna från granskningen. `api-write-readback.json`, QA-resultat och `tmx-update.json` innehåller verifieringsunderlag.
+`live-rows-reviewed.json` innehåller aktuell API-återläsning av hela resursen. `line-review-new-207.json`, `line-review-catalog-50.json`, `review-batch-051-100.json` och `line-review-corrections-3.json` dokumenterar radgranskningarna. `api-write-readback.json`, QA-resultat och `tmx-update.json` innehåller verifieringsunderlag.
