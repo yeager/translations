@@ -1,0 +1,30 @@
+# Wireshark qt-50 delta review
+
+Reviewed and completed the seven previously blank Swedish translations in `qt-50`. The resource now reports 4,925/4,925 translated strings (100%) through the Transifex API.
+
+## Review evidence
+
+- Source text was checked against the live Transifex resource before each write.
+- Existing Wireshark terminology and matching translations were reused from the project TMX for preview dialogs, “Not found”, and the `%n` plural.
+- `l10n-lint`: 0 errors, 0 warnings.
+- `svlang skrivregler`: no findings.
+- `svlang svengelska`: no findings.
+- Hunspell-sv expanded dictionary: no unknown words.
+- `msgfmt --check --check-format`: passed (only standard missing optional PO header fields).
+- All seven target forms were fetched back from Transifex and matched exactly, including both plural forms.
+- The current `qt-50` resource stats were read back as 4,925/4,925.
+- Release eligibility: Wireshark 5.0.1 was released 2026-12-16, within the 24-month scope.
+
+## Completed strings
+
+| Source | Swedish |
+|---|---|
+| Objects with this content (%1) can't be previewed. Save the object to open it. | Objekt med det här innehållet (%1) kan inte förhandsvisas. Spara objektet för att öppna det. |
+| Unable to create a temporary directory for the preview. | Det gick inte att skapa en tillfällig katalog för förhandsvisningen. |
+| Unable to write the preview file: %1 | Det gick inte att skriva förhandsvisningsfilen: %1 |
+| Not found (InPacketFindBar) | Hittades inte |
+| Not found (SearchFrame) | Hittades inte |
+| %1 of %2 | %1 av %2 |
+| %n match / %n matches | %n träff / %n träffar |
+
+Only the blank delta was completed. This is not a claim that every existing Wireshark translation has undergone a new full row-by-row review. The Transifex role is translator, so the entries were not marked reviewed/approved.
