@@ -3,9 +3,9 @@
 Granskad 2026-12-19 mot aktuell Transifex-API för `i18n/pcsx-redux.pot (main)`.
 
 - Aktuell katalog: **1 277** rader; alla 1 277 har svensk måltext och ingen är tom. Den äldre inventeringens 194 tomma rader är inaktuell.
-- Den äldre PO-snapshoten innehöll 1 081 poster. I det här arbetet radgranskades 207 aktuella källsträngar som saknades i snapshoten, 250 befintliga rader där aktuell svenska skilde sig från PO-versionen och 3 extra felsökningsmeddelanden. Totalt: **460** nya radgranskningar. En separat kontroll rättade även den tidigare granskade termen `Dithering` som felaktigt stod kvar på engelska i API:t.
-- Tidigare backup dokumenterar 168 aktuella radgranskningar. Sammanlagt är 628 av 1 277 rader dokumenterat radgranskade; **649 återstår**. Projektet är inte färdiggranskat.
-- 53 ändringar skickades till Transifex och lästes tillbaka via API. De korrigerar teknisk betydelse, felsökningsloggarnas dåtid, kartläggningsbeteende, GPU-dumpterminologi, kontrollernamn, MIPS-överflöden och svensk terminologi för ljuspistoler.
+- Den äldre PO-snapshoten innehöll 1 081 poster. I det här arbetet radgranskades 207 aktuella källsträngar som saknades i snapshoten, 300 befintliga rader där aktuell svenska skilde sig från PO-versionen och 3 extra felsökningsmeddelanden. Totalt: **510** nya radgranskningar. En separat kontroll rättade även den tidigare granskade termen `Dithering` som felaktigt stod kvar på engelska i API:t.
+- Tidigare backup dokumenterar 168 aktuella radgranskningar. Sammanlagt är 678 av 1 277 rader dokumenterat radgranskade; **599 återstår**. Projektet är inte färdiggranskat.
+- 67 ändringar skickades till Transifex och lästes tillbaka via API. De korrigerar teknisk betydelse, felsökningsloggarnas dåtid, kartläggningsbeteende, GPU-dumpterminologi, kontrollernamn, MIPS-överflöden och svensk terminologi för ljuspistoler.
 - Källkoden visar att brytpunkterna utlöses vid åtkomst som inte tidigare kartlagts; strängarna beskriver därför åtkomst **utanför kartan**. GPU-dumparnas filåtgärder använder nu samma svenska term som menyn.
 - Transifex visar en officiellt granskad rad. Granskningsflaggan sattes inte via API; endast översättningsändringar som kontots behörighet tillåter uppdaterades.
 
@@ -21,4 +21,4 @@ Den kanoniska filen är `projekt/sv-pcsx-redux.tmx`. De granskade käll-/målpar
 
 ## Underlag
 
-`live-rows-reviewed.json` innehåller aktuell API-återläsning av hela resursen. Granskningsraderna finns i `line-review-new-207.json`, `line-review-catalog-50.json`, `review-batch-051-100.json`, `review-batch-101-150.json`, `review-batch-151-200.json`, `review-batch-201-250.json`, `review-batch-151-200.json` och rättelsefilerna. `api-write-readback.json`, QA-resultat och `tmx-update.json` innehåller verifieringsunderlag.
+`live-rows-reviewed.json` innehåller aktuell API-återläsning av hela resursen. Granskningsraderna finns i `line-review-new-207.json`, `line-review-catalog-50.json`, `review-batch-051-100.json`, `review-batch-101-150.json`, `review-batch-151-200.json`, `review-batch-201-250.json`, `review-batch-251-300.json`, `review-batch-151-200.json` och rättelsefilerna. `api-write-readback.json`, QA-resultat och `tmx-update.json` innehåller verifieringsunderlag.

@@ -2,7 +2,7 @@ import json,pathlib,subprocess,xml.etree.ElementTree as ET,collections
 base=pathlib.Path(__file__).parent
 repo='/home/yeager/Dokument/ChatGPT/l10n/tools/swedish-tm'
 raw=subprocess.check_output(['git','-C',repo,'show','origin/main:projekt/sv-pcsx-redux.tmx'])
-root=ET.fromstring(raw); body=root.find('body'); _all=json.loads((base/'line-review-new-207.json').read_text())+json.loads((base/'line-review-catalog-50.json').read_text())+json.loads((base/'review-batch-051-100.json').read_text())+json.loads((base/'line-review-corrections-3.json').read_text())+json.loads((base/'review-batch-101-150.json').read_text())+json.loads((base/'line-review-map-gpu-fixes-23.json').read_text())+json.loads((base/'review-batch-151-200.json').read_text())+json.loads((base/'review-batch-prior-tmx-correction.json').read_text())+json.loads((base/'review-batch-201-250.json').read_text())
+root=ET.fromstring(raw); body=root.find('body'); _all=json.loads((base/'line-review-new-207.json').read_text())+json.loads((base/'line-review-catalog-50.json').read_text())+json.loads((base/'review-batch-051-100.json').read_text())+json.loads((base/'line-review-corrections-3.json').read_text())+json.loads((base/'review-batch-101-150.json').read_text())+json.loads((base/'line-review-map-gpu-fixes-23.json').read_text())+json.loads((base/'review-batch-151-200.json').read_text())+json.loads((base/'review-batch-prior-tmx-correction.json').read_text())+json.loads((base/'review-batch-201-250.json').read_text())+json.loads((base/'review-batch-251-300.json').read_text())
 review=list({r['translation_id']:r for r in _all}.values())
 xml='{http://www.w3.org/XML/1998/namespace}lang'
 tus=root.findall('.//tu'); by_tuid={t.get('tuid'):t for t in tus if t.get('tuid') is not None}
@@ -21,7 +21,8 @@ for r in review:
    sv=next((v.findtext('seg','') for v in candidate.findall('tuv') if v.get(xml)=='sv'),'')
    if sv==target: exact.append(candidate)
   # Prefer a matching unit already carrying an ID, then an exact anonymous match.
-  tu=next((x for x in exact if x.get('tuid') is not None),None) or next((x for x in exact if x.get('tuid') is None),None)
+  tu=next((x for x in exact if x.get('tuid') is not None),None)
+  if tu is None: tu=next((x for x in exact if x.get('tuid') is None),None)
   if tu is None and len(candidates)==1: tu=candidates[0]
   if tu is None:
    tu=ET.SubElement(body,'tu',{'tuid':tid}); tus.append(tu); added+=1
