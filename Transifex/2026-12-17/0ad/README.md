@@ -330,3 +330,5 @@ Batch 6,651–6,700: all 50 live strings were reviewed and verified with reviewe
 Batch 6,701–6,750: all 50 live strings were reviewed and verified with reviewed status. Seven corrections improve unit-tier labels, heavy cavalry archer and scythed chariot names, weapon-change commands, skirmisher role, and siege-ram terminology. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags proper names.
 
 Batch 6,751–6,800: all 50 live strings were reviewed and verified with reviewed status. Eight corrections improve the Median Magus as “medisk mager”, standardize Aramean merchant and Athenian marine/artisan terms, correct the Themistocles name, and clarify Cretan archer and peltast labels. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags proper names.
+
+Batch 6,801–6,850: all 50 live strings were reviewed and verified with reviewed status. Nine corrections distinguish Briton from Brythonic, improve raiding cavalry and chariot labels, and repair cavalry and Sacred Band names. `msgfmt`, terminology lint, Swedish writing rules and anglicism checks passed; Hunspell flags proper names.
