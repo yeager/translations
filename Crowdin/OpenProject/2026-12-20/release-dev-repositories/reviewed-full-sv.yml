@@ -1,0 +1,167 @@
+---
+sv:
+  activerecord:
+    attributes:
+      repositories/gitlab_provider:
+        url: "GitLab-URL"
+        webhook_secret: "Webkrokens hemlighet"
+      repositories/provider:
+        created_at: "Skapad"
+        name: "Namn"
+        webhook_user: "Webbkrokens användare"
+    errors:
+      models: { }
+    models:
+      repositories/gitlab_provider:
+        {"one":"GitLab-leverantör","other":"GitLab-leverantörer"}
+      repositories/provider:
+        {"one":"Versionsarkivleverantör","other":"Versionsarkivleverantörer"}
+  permission_show_repository_content: "Visa innehåll i versionsarkiv"
+  project_module_repositories: "Versionsarkiv"
+  repositories:
+    admin:
+      buttons:
+        save_and_continue: Spara och fortsätt
+      destroy_confirmation_dialog_component:
+        delete_result:
+          branches_and_commits: "Alla grenar och incheckningar som tagits emot från leverantören och deras länkar till arbetspaket."
+          issues: "Alla ärenden som tagits emot från leverantören och deras länkar till arbetspaket."
+          merge_requests: "Alla sammanslagningsbegäranden och pipelines samt deras länkar till arbetspaket."
+        description_html: "Versionsarkivleverantören %{provider} tas bort tillsammans med alla data som OpenProject har tagit emot från den. Detta omfattar följande:"
+        heading: "Ta bort den här versionsarkivleverantören permanent?"
+        title: "Ta bort versionsarkivleverantör"
+      gitlab_integration:
+        go_to_repositories: "Gå till Versionsarkiv"
+        moved_notice: "GitLab konfigureras nu som versionsarkivleverantör i den nya sektionen Versionsarkiv i administrationen."
+      index_description: "Anslut versionsarkivleverantörer för att visa ärenden, sammanslagningsbegäranden, grenar och incheckningar i de arbetspaket som de hänvisar till."
+      label_add_new: "Lägg till ny versionsarkivleverantör"
+      label_new_provider: "Ny %{provider_type}-leverantör"
+      label_provider: "Versionsarkivleverantör"
+      menu: "Versionsarkiv"
+      open_provider: Öppna
+      regenerate_webhook_secret_dialog_component:
+        confirm_button: "Generera ny hemlighet"
+        description: "Den nuvarande hemligheten för webbkroken slutar fungera omedelbart. Du måste ange den nya hemligheten i alla webbkrokar för den här leverantören."
+        heading: "Generera en ny hemlighet för webbkroken?"
+        title: "Generera ny hemlighet för webbkroken"
+      sections:
+        general_information: "Allmän information"
+        webhook: "Webbkrok"
+      steps:
+        general_information:
+          edit: "Redigera leverantörens konfiguration"
+          name_caption: "Ge leverantören ett namn så att användarna kan skilja mellan flera leverantörer."
+          title: "Leverantörskonfiguration"
+          url_caption: "Adressen till din GitLab-instans, inklusive https://. Webbkrokar godtas för alla projekt under den här adressen."
+        webhook:
+          description_configured: "Hemligheten för webbkroken är konfigurerad."
+          description_pending: "Ingen hemlighet för webbkroken har konfigurerats. Förfrågningar till webbkroken godtas utan verifiering, vilket kan låta obehöriga förfalska händelser."
+          edit: "Visa konfiguration för webbkroken"
+          form_description: "Skapa en webbkrok i dina GitLab-projekt eller grupper med följande URL och hemliga token."
+          regenerate_secret: "Generera ny hemlighet"
+          secret: "Hemlig token"
+          secret_caption: "Kopiera det här värdet till fältet ”Secret token” för GitLab-webbkroken."
+          title: "Konfiguration av webbkrok"
+          url: "URL"
+          url_caption: "Ersätt %{placeholder} med en API-nyckel för webbkrokens användare."
+        webhook_user:
+          caption: "När detta är angivet avvisas förfrågningar till webbkroken som autentiserats med någon annan användares API-nyckel."
+          description_any_user: "Webbkrokar får skickas med valfri användares API-nyckel."
+          description_pending: "Ingen användare för webbkroken har valts ännu."
+          description_user: "Webbkrokar måste skickas med API-nyckeln för %{name}."
+          edit: "Redigera webbkrokens användare"
+          form_description: "OpenProject-användaren vars API-nyckel autentiserar förfrågningar till webbkroken. Användaren skriver också automatiska kommentarer i arbetspaket och behöver behörighet att visa och kommentera dem."
+          title: "Webbkrokens användare"
+      table:
+        blank_description: "Lägg till en versionsarkivleverantör för att se dess aktivitet i arbetspaket."
+        blank_title: "Inga versionsarkivleverantörer har konfigurerats ännu"
+        provider_type: "Leverantörstyp"
+    branch_component:
+      copy_name: "Kopiera grenens namn"
+      create_merge_request: "Skapa sammanslagningsbegäran"
+      updated_at: "Uppdaterad %{date_time}."
+      updated_by: "Senast uppdaterad av %{name}."
+    commit_component:
+      authored_at: "Författad %{date_time}."
+      copy_sha: "Kopiera SHA till urklipp"
+      created_by: "Skapad av %{name}."
+      empty_message: "Tomt incheckningsmeddelande"
+    git_snippets_dialog_component:
+      branch_name: "Grennamn"
+      commit_message: "Incheckningsmeddelande"
+      copy_branch_name: "Kopiera grenens namn"
+      copy_commit_message: "Kopiera incheckningsmeddelande"
+      copy_create_branch_command: "Kopiera kommandot för att skapa en gren med en tom incheckning"
+      create_branch_with_empty_commit: "Skapa gren med en tom incheckning"
+      title: "Snabbkommandon för Git"
+    gitlab:
+      issue_closed_referenced_comment: "**Ärende stängt:** Ärende %{issue_number} [%{issue_title}](%{issue_url}) för [%{repository}](%{repository_url}) stängdes av [%{gitlab_user}](%{gitlab_user_url})."
+      issue_opened_referenced_comment: "**Ärende öppnat:** Ärende %{issue_number} [%{issue_title}](%{issue_url}) för [%{repository}](%{repository_url}) öppnades av [%{gitlab_user}](%{gitlab_user_url})."
+      issue_reopened_referenced_comment: "**Ärende återöppnat:** Ärende %{issue_number} [%{issue_title}](%{issue_url}) för [%{repository}](%{repository_url}) återöppnades av [%{gitlab_user}](%{gitlab_user_url})."
+      merge_request_closed_comment: "**Sammanslagningsbegäran stängd:** Sammanslagningsbegäran %{mr_number} [%{mr_title}](%{mr_url}) för [%{repository}](%{repository_url}) stängdes av [%{gitlab_user}](%{gitlab_user_url})."
+      merge_request_merged_comment: "**Sammanslagningsbegäran sammanslagen:** Sammanslagningsbegäran %{mr_number} [%{mr_title}](%{mr_url}) för [%{repository}](%{repository_url}) slogs samman av [%{gitlab_user}](%{gitlab_user_url})."
+      merge_request_opened_comment: "**Sammanslagningsbegäran öppnad:** Sammanslagningsbegäran %{mr_number} [%{mr_title}](%{mr_url}) för [%{repository}](%{repository_url}) öppnades av [%{gitlab_user}](%{gitlab_user_url})."
+      merge_request_reopened_comment: "**Sammanslagningsbegäran återöppnad:** Sammanslagningsbegäran %{mr_number} [%{mr_title}](%{mr_url}) för [%{repository}](%{repository_url}) återöppnades av [%{gitlab_user}](%{gitlab_user_url})."
+      note_commit_referenced_comment: "**Referens i incheckning:** [%{gitlab_user}](%{gitlab_user_url}) hänvisade till detta arbetspaket i en incheckningskommentar [%{commit_id}](%{commit_url}) i [%{repository}](%{repository_url}):\n%{commit_note}"
+      note_issue_commented_comment: "**Kommentar i ärende:** [%{gitlab_user}](%{gitlab_user_url}) kommenterade detta arbetspaket i ärende %{issue_number} [%{issue_title}](%{issue_url}) i [%{repository}](%{repository_url}):\n%{issue_note}"
+      note_issue_referenced_comment: "**Referens i ärende:** [%{gitlab_user}](%{gitlab_user_url}) hänvisade till detta arbetspaket i ärende %{issue_number} [%{issue_title}](%{issue_url}) i [%{repository}](%{repository_url}):\n%{issue_note}"
+      note_mr_commented_comment: "**Kommentar i sammanslagningsbegäran:** [%{gitlab_user}](%{gitlab_user_url}) kommenterade detta arbetspaket i sammanslagningsbegäran %{mr_number} [%{mr_title}](%{mr_url}) i [%{repository}](%{repository_url}):\n%{mr_note}"
+      note_mr_referenced_comment: "**Referens i sammanslagningsbegäran:** [%{gitlab_user}](%{gitlab_user_url}) hänvisade till detta arbetspaket i sammanslagningsbegäran %{mr_number} [%{mr_title}](%{mr_url}) i [%{repository}](%{repository_url}):\n%{mr_note}"
+      note_snippet_referenced_comment: >
+        **Hänvisning i kodsnutt:** [%{gitlab_user}](%{gitlab_user_url}) hänvisade till det här arbetspaketet i kodsnutten [%{snippet_title}](%{snippet_url}) med nummer %{snippet_number} i arkivet [%{repository}](%{repository_url}):
+        %{snippet_note}
+      push_single_commit_comment_with_ref: "**Incheckat i %{reference}:** [%{gitlab_user}](%{gitlab_user_url}) checkade in [%{commit_number}](%{commit_url}) till [%{repository}](%{repository_url}) vid %{commit_timestamp}:\n%{commit_note}"
+    issue_component:
+      states:
+        closed: "Stängt"
+        opened: Öppna
+      updated_at: "Uppdaterad %{date_time}."
+      updated_by: "Senast uppdaterad av %{name}."
+    merge_request_component:
+      job_list_title: "Jobb i körningen"
+      pipeline_statuses:
+        canceled: "Avbruten"
+        canceling: "Avbryts"
+        created: "Skapad"
+        failed: "Misslyckades"
+        manual: "Manuell"
+        pending: "Väntar"
+        preparing: "Förbereds"
+        running: "Körs"
+        scheduled: "Schemalagd"
+        skipped: "Överhoppad"
+        success: "Lyckades"
+        waiting_for_callback: "Väntar på återanrop"
+        waiting_for_resource: "Väntar på resurs"
+      show_pipeline_details: "Visa körningsdetaljer"
+      states:
+        closed: "Stängd"
+        locked: "Låst"
+        merged: "Sammanslagen"
+        opened: Öppna
+      updated_at: "Uppdaterad %{date_time}."
+      updated_by: "Senast uppdaterad av %{name}."
+    provider_types:
+      gitlab:
+        name: "GitLab"
+    work_package_tab_component:
+      blank_slates:
+        branches:
+          description_html: "Länka en gren genom att låta grenens namn börja med %{code} eller enbart %{identifier}."
+          title: "Inga grenar"
+        commits:
+          description_html: "Länka en incheckning genom att lägga till koden %{code} eller URL:en %{url} i incheckningsmeddelandet."
+          title: "Inga incheckningar"
+        issues:
+          description_html: "Länka ett ärende genom att lägga till koden %{code} i titeln eller beskrivningen."
+          title: "Inga ärenden"
+        merge_requests:
+          description_html: "Länka en sammanslagningsbegäran genom att lägga till koden %{code} i titeln eller beskrivningen."
+          title: "Inga sammanslagningsbegäranden"
+      branches: "Grenar"
+      commits: "Incheckningar"
+      description_html: "Länka ett befintligt GitLab-objekt genom att lägga till koden %{code} i titeln eller beskrivningen."
+      git_snippets: "Snabbkommandon för Git"
+      issues: "Ärenden"
+      merge_requests: "Sammanslagningsbegäranden"
+      snippets_button_label: "Snabbkommandon för Git"
