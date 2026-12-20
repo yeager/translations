@@ -144,3 +144,7 @@ Addons: 5886/5907 → 5907/5907, 21 nya och 1 befintlig rättad. PO, msgfmt, lin
 ## LibreTube
 
 LibreTube: 519/561 → 560/561, 41 nya. En tom källsträng saknar synlig text. XML, lint, stavning, TBX och pluralformer kontrollerade. Server verifierad. Release v32.1 (2026-08-20).
+
+## Apple2ts
+
+Browser Emulator: 715/747 → 747/747, 32 nya. PO, msgfmt, lint, stavning och TBX kontrollerade. Server verifierad. Release v3.0 (2025-05-07).
