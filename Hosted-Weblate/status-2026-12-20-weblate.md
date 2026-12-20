@@ -286,3 +286,7 @@ Extension UI: 4/137, 133 lokalt granskade ändringar. Weblate avvisar uppladdnin
 ## oss-document-scanner
 
 App: 509/654 → 654/654, 145 nya. Lint, stavning, TBX och formatplatshållare kontrollerade. Server verifierad. Android-release 2.00.3/169 (2026-12-08).
+
+## storii
+
+App: 436/573 → 573/573, 137 kompletterade och 5 efterrättade. Lint, stavning, TBX och ICU kontrollerade. Server verifierad trots tillfälliga 503-svar. Release v0.14.3 (2026-12-19).
