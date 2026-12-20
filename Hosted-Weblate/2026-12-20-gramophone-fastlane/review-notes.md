@@ -1,0 +1,1 @@
+Gramophone fastlane. Latest GitHub release 1.1.2 (2026-08-20). Twelve entries reviewed; the app XML has no pending strings. HTML, links and line breaks checked. Spelling exceptions include file extensions, product names, technical terms and usernames. Server targets verified.
