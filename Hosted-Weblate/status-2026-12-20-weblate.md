@@ -374,3 +374,7 @@ FitoTrack: 49 poster verifierade via API. Lint, struktur, TBX och stavning kontr
 ## lissen
 
 Lissen: 171 poster inklusive fyra pluralposter verifierade via API. Lint, struktur, TBX och stavning kontrollerade.
+
+## boomaga
+
+Boomaga: 201 poster verifierade via API. Qt-formatfält, filfilter och acceleratorer kontrollerade med lint, struktur, TBX och stavning.
