@@ -170,3 +170,7 @@ En i18n JSON: 0/37 → 37/37, 37 nya. JSON, lint, stavning och TBX kontrollerade
 ## Mumla
 
 App: 182/186 → 186/186, 4 nya. Inställningar: 94/98 → 98/98, 4 nya. Butikstexter: 14/38 → 38/38, 24 nya. XML/butikstext, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Senaste tagg 3.7.3, ingen publicerad release.
+
+## Thorium Reader
+
+Web: 72/83 → 83/83, 11 nya. Mobile: 178/210 → 210/210, 32 nya. JSON, lint, stavning, TBX och pluraler kontrollerade. Server verifierad. Web v1.8.1 (2026-12-15). Desktop är låst och övriga komponenter saknar svensk översättning.
