@@ -1,0 +1,1 @@
+Clapgrep. Latest GitHub release v26.09 (2026-09-02). Reviewed and verified 58 entries. Search keywords, placeholders and technical names preserved. Spelling exceptions include application names and identifiers.
