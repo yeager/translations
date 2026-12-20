@@ -2608,7 +2608,7 @@
       "other": "Sortering medför en kostnad. Varje fält du lägger till i sorteringen medför en kostnad för databasen. För varje främmande nyckel du lägger till ingår även alla dess standardsorteringar implicit."
     },
     "previous_target": {
-      "other": "Beställning är inte en gratis operation. Varje fält som du lägger till i beställningen medför en kostnad för din databas. Varje främmande nyckel som du lägger till kommer implicit att inkludera alla sina standardbeställningar också."
+      "other": "Sortering medför en kostnad. Varje fält du lägger till i sorteringen medför en kostnad för databasen. För varje främmande nyckel du lägger till ingår även alla dess standardsorteringar implicit."
     },
     "readback_verified": true
   },
@@ -2621,7 +2621,7 @@
       "other": "Alla fält som används i ett :meth:`order_by`-anrop ingår i SQL-kolumnerna ``SELECT``. Detta kan ibland ge oväntade resultat när du använder det tillsammans med ``distinct()``. Om du sorterar efter fält från en relaterad modell läggs dessa fält till bland de valda kolumnerna och kan få annars identiska rader att framstå som olika. Eftersom extrakolumnerna inte visas i de returnerade resultaten, de finns där för att stödja sorteringen, kan det ibland se ut som om resultat med dubbletter returneras."
     },
     "previous_target": {
-      "other": "Alla fält som används i ett :meth:`order_by`-anrop ingår i SQL-kolumnerna ``SELECT``. Detta kan ibland leda till oväntade resultat när det används tillsammans med ``distinct()``. Om du beställer efter fält från en relaterad modell kommer dessa fält att läggas till i de valda kolumnerna och de kan göra att annars duplicerade rader verkar vara distinkta. Eftersom de extra kolumnerna inte visas i de returnerade resultaten (de finns bara där för att stödja beställningen) ser det ibland ut som om icke-distinkta resultat returneras."
+      "other": "Alla fält som används i ett :meth:`order_by`-anrop ingår i SQL-kolumnerna ``SELECT``. Detta kan ibland ge oväntade resultat när du använder det tillsammans med ``distinct()``. Om du sorterar efter fält från en relaterad modell läggs dessa fält till bland de valda kolumnerna och kan få annars identiska rader att framstå som olika. Eftersom extrakolumnerna inte visas i de returnerade resultaten, de finns där för att stödja sorteringen, kan det ibland se ut som om resultat med dubbletter returneras."
     },
     "readback_verified": true
   },
@@ -2634,7 +2634,7 @@
       "other": "Eftersom sorteringen delegeras till databasen kan resultat för fält som tillåter null-värden sorteras olika i olika databaser. PostgreSQL och MySQL behandlar exempelvis null-värden som högre än andra värden, medan SQLite gör tvärtom."
     },
     "previous_target": {
-      "other": "Eftersom beställningen delegeras till databasen kan resultat på fält som tillåter nollvärden beställas på olika sätt om du använder olika databaser. Till exempel: sorterar PostgreSQL och MySQL null-värden som om de är högre än icke-null-värden, medan SQLite gör motsatsen."
+      "other": "Eftersom sorteringen delegeras till databasen kan resultat för fält som tillåter null-värden sorteras olika i olika databaser. PostgreSQL och MySQL behandlar exempelvis null-värden som högre än andra värden, medan SQLite gör tvärtom."
     },
     "readback_verified": true
   },
@@ -2647,7 +2647,7 @@
       "other": "Åtgärdade en regression i Django 2.2 där sortering av en ``QuerySet.union()``, ``intersection()`` eller ``difference()`` efter en fälttyp som förekommer flera gånger gav fel sorteringsordning (:ticket:`30628`)."
     },
     "previous_target": {
-      "other": "Åtgärdade en regression i Django 2.2 när beställning av en ``QuerySet.union()``, ``intersection()`` eller ``difference()`` av en fälttyp som finns mer än en gång resulterar i att fel beställning används (:ticket:`30628`)."
+      "other": "Åtgärdade en regression i Django 2.2 där sortering av en ``QuerySet.union()``, ``intersection()`` eller ``difference()`` efter en fälttyp som förekommer flera gånger gav fel sorteringsordning (:ticket:`30628`)."
     },
     "readback_verified": true
   },
@@ -2752,6 +2752,474 @@
     },
     "previous_target": {
       "other": "``'builtins'``: En lista med Python-sökvägar till moduler med malltaggar som ska läggas till i :doc:`built-ins </ref/templates/builtins>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:internals:s:9bfc2766c6e83aa89f36240f8a5765ed",
+    "source": {
+      "other": "The included settings module (``tests/test_sqlite.py``) allows you to run the test suite using SQLite. If you want to run the tests using a different database, you'll need to define your own settings file. Some tests, such as those for ``contrib.postgres``, are specific to a particular database backend and will be skipped if run with a different backend. Some tests are skipped or expected failures on a particular database backend (see ``DatabaseFeatures.django_test_skips`` and ``DatabaseFeatures.django_test_expected_failures`` on each backend)."
+    },
+    "target": {
+      "other": "Den medföljande inställningsmodulen (``tests/test_sqlite.py``) gör att du kan köra testsviten med SQLite. Om du vill köra testerna med en annan databas måste du definiera din egen inställningsfil. Vissa tester, t.ex. de för ``contrib.postgres``, är specifika för en viss databasbackend och kommer att hoppas över om de körs med en annan backend. Vissa tester hoppas över eller förväntade misslyckanden på en viss databasens backend (se ``DatabaseFeatures.django_test_skips`` och ``DatabaseFeatures.django_test_expected_failures`` på varje backend)."
+    },
+    "previous_target": {
+      "other": "Den medföljande inställningsmodulen (``tests/test_sqlite.py``) gör att du kan köra testsviten med SQLite. Om du vill köra testerna med en annan databas måste du definiera din egen inställningsfil. Vissa tester, t.ex. de för ``contrib.postgres``, är specifika för en viss databasbackend och kommer att hoppas över om de körs med en annan backend. Vissa tester hoppas över eller förväntade misslyckanden på en viss databas backend (se ``DatabaseFeatures.django_test_skips`` och ``DatabaseFeatures.django_test_expected_failures`` på varje backend)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a54868ce98d0411592f09dee2e8a0a1e",
+    "source": {
+      "other": "**fields.E004**: ``choices`` must be a mapping (e.g. a dictionary) or an ordered iterable (e.g. a list or tuple, but not a set)."
+    },
+    "target": {
+      "other": "**fields.E004**: ``choices`` måste vara en mappning (t.ex. en ordbok) eller en ordnad itererbar (t.ex. en lista eller tupel, men inte en mängd)."
+    },
+    "previous_target": {
+      "other": "**fields.E004**: ``choices`` måste vara en mappning (t.ex. en ordbok) eller en ordnad itererbar (t.ex. en lista eller tuppel, men inte en mängd)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:987230d9c55235e9c5130aced24a2fcd",
+    "source": {
+      "other": "**models.E014**: ``ordering`` must be a tuple or list (even if you want to order by only one field)."
+    },
+    "target": {
+      "other": "**models.E014**: ``ordering`` måste vara en tupel eller lista (även om du bara vill sortera efter ett fält)."
+    },
+    "previous_target": {
+      "other": "**models.E014**: ``ordering`` måste vara en tupel eller lista (även om du bara vill beställa efter ett fält)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c367f688c7ef7963e169372de6b9f253",
+    "source": {
+      "other": "Tests if the geometry field is spatially related to the lookup geometry by the values given in the given pattern. This lookup requires a tuple parameter, ``(geom, pattern)``; the form of ``pattern`` will depend on the spatial backend:"
+    },
+    "target": {
+      "other": "Testar om geometrifältet har en spatial relation till uppslagsgeometrin utifrån värdena i det angivna mönstret. Detta uppslag kräver en tupelparameter, ``(geom, pattern)``; formen för ``pattern`` beror på den spatiala backend som används:"
+    },
+    "previous_target": {
+      "other": "Testar om geometrifältet har en spatial relation till uppslagsgeometrin utifrån värdena i det angivna mönstret. Detta uppslag kräver en tuppelparameter, ``(geom, pattern)``; formen för ``pattern`` beror på den spatiala backend som används:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5d545f669cfb84eccafb3fe4a7bf5613",
+    "source": {
+      "other": "Returns a ``LineString`` constructed from the point field geometries in the ``QuerySet``. Currently, ordering the queryset has no effect."
+    },
+    "target": {
+      "other": "Returnerar en ``LineString`` som konstruerats från punktfältsgeometrierna i ``QuerySet``. För närvarande har det ingen effekt att sortera frågeuppsättningen."
+    },
+    "previous_target": {
+      "other": "Returnerar en ``LineString`` som konstruerats från punktfältsgeometrierna i ``QuerySet``. För närvarande har det ingen effekt att beställa frågeuppsättningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:23664b2644e09a4af9d6ce8cc24a03a4",
+    "source": {
+      "other": "May be set with a slice or tuple of (begin, end) feature ID's to map from the data source. In other words, this keyword enables the user to selectively import a subset range of features in the geographic data source."
+    },
+    "target": {
+      "other": "Kan anges med ett snitt eller en tupel av objekt-ID:n ``(begin, end)`` som ska mappas från datakällan. Med andra ord låter detta nyckelord användaren selektivt importera ett delintervall av objekt i den geografiska datakällan."
+    },
+    "previous_target": {
+      "other": "Kan anges med ett snitt eller en tuppel av objekt-ID:n ``(begin, end)`` som ska mappas från datakällan. Med andra ord låter detta nyckelord användaren selektivt importera ett delintervall av objekt i den geografiska datakällan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:07bb0726048e487afe14c56dc12a6d07",
+    "source": {
+      "other": "Range fields support the standard lookups: :lookup:`lt`, :lookup:`gt`, :lookup:`lte` and :lookup:`gte`. These are not particularly helpful - they compare the lower bounds first and then the upper bounds only if necessary. This is also the strategy used to order by a range field. It is better to use the specific range comparison operators."
+    },
+    "target": {
+      "other": "Range-fält stöder standarduppslagningar: :lookup:`lt`, :lookup:`gt`, :lookup:`lte` och :lookup:`gte`. Dessa är inte särskilt användbara - de jämför de nedre gränserna först och sedan de övre gränserna endast om det behövs. Detta är också den strategi som används för att sortera efter ett intervallfält. Det är bättre att använda de specifika operatörerna för jämförelse av intervall."
+    },
+    "previous_target": {
+      "other": "Range-fält stöder standarduppslagningar: :lookup:`lt`, :lookup:`gt`, :lookup:`lte` och :lookup:`gte`. Dessa är inte särskilt användbara - de jämför de nedre gränserna först och sedan de övre gränserna endast om det behövs. Detta är också den strategi som används för att beställa efter ett intervallfält. Det är bättre att använda de specifika operatörerna för jämförelse av intervall."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5f610aab21a846d1ca8026dae7f6c33e",
+    "source": {
+      "other": "If you need to filter or order a column using a particular collation that your operating system provides but PostgreSQL does not, you can manage collations in your database using a migration file. These collations can then be used with the ``db_collation`` parameter on :class:`~django.db.models.CharField`, :class:`~django.db.models.TextField`, and their subclasses."
+    },
+    "target": {
+      "other": "Om du behöver filtrera eller sortera en kolumn med en viss kollationering som ditt operativsystem tillhandahåller men PostgreSQL inte gör det, kan du hantera kollationer i din databas med hjälp av en migreringsfil. Dessa kollationer kan sedan användas med parametern ``db_collation`` på :class:`~django.db.models.CharField`, :class:`~django.db.models.TextField`, och deras underklasser."
+    },
+    "previous_target": {
+      "other": "Om du behöver filtrera eller beställa en kolumn med en viss kollationering som ditt operativsystem tillhandahåller men PostgreSQL inte gör det, kan du hantera kollationer i din databas med hjälp av en migreringsfil. Dessa kollationer kan sedan användas med parametern ``db_collation`` på :class:`~django.db.models.CharField`, :class:`~django.db.models.TextField`, och deras underklasser."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4f41acbad741c7c246b3d526934daa4a",
+    "source": {
+      "other": "So far, we've returned the results for which any match between the vector and the query are possible. It's likely you may wish to order the results by some sort of relevancy. PostgreSQL provides a ranking function which takes into account how often the query terms appear in the document, how close together the terms are in the document, and how important the part of the document is where they occur. The better the match, the higher the value of the rank. To order by relevancy:"
+    },
+    "target": {
+      "other": "Hittills har vi returnerat de resultat för vilka någon matchning mellan vektorn och frågan är möjlig. Det är troligt att du kanske vill ordna resultaten efter någon form av relevans. PostgreSQL tillhandahåller en rankningsfunktion som tar hänsyn till hur ofta frågetermerna visas i dokumentet, hur nära varandra termerna är i dokumentet och hur viktig den del av dokumentet är där de förekommer. Ju bättre matchning, desto högre värde på rankningen. För att sortera efter relevans:"
+    },
+    "previous_target": {
+      "other": "Hittills har vi returnerat de resultat för vilka någon matchning mellan vektorn och frågan är möjlig. Det är troligt att du kanske vill ordna resultaten efter någon form av relevans. PostgreSQL tillhandahåller en rankningsfunktion som tar hänsyn till hur ofta frågetermerna visas i dokumentet, hur nära varandra termerna är i dokumentet och hur viktig den del av dokumentet är där de förekommer. Ju bättre matchning, desto högre värde på rankningen. För att beställa efter relevans:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cdeff834ab00eff4c0e193c9f0b5a669",
+    "source": {
+      "other": "An infinite loop is caused by ordering"
+    },
+    "target": {
+      "other": "En oändlig loop orsakas av att man sorterar"
+    },
+    "previous_target": {
+      "other": "En oändlig loop orsakas av att man beställer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5b93c8f08c9d2378f261f7a75e5828ff",
+    "source": {
+      "other": "The ``order_by`` argument behaves similarly to the ``field_names`` input of the :meth:`~.QuerySet.order_by` function, accepting a field name (with an optional ``\"-\"`` prefix which indicates descending order) or an expression (or a tuple or list of strings and/or expressions) that specifies the ordering of the elements in the result."
+    },
+    "target": {
+      "other": "Argumentet ``order_by`` fungerar på liknande sätt som indata ``field_names`` för funktionen :meth:`~.QuerySet.order_by`: det accepterar ett fältnamn (med ett valfritt prefix ``\"-\"`` som anger fallande ordning) eller ett uttryck (eller en tupel eller lista av strängar och/eller uttryck) som anger ordningen för elementen i resultatet."
+    },
+    "previous_target": {
+      "other": "Argumentet ``order_by`` fungerar på liknande sätt som indata ``field_names`` för funktionen :meth:`~.QuerySet.order_by`: det accepterar ett fältnamn (med ett valfritt prefix ``\"-\"`` som anger fallande ordning) eller ett uttryck (eller en tuppel eller lista av strängar och/eller uttryck) som anger ordningen för elementen i resultatet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:38ad0fcfc233b2c2c43a67bf93859422",
+    "source": {
+      "other": "Unless :attr:`blank=False<Field.blank>` is set on the field along with a :attr:`~Field.default` then a label containing ``\"- Select an option -\"`` will be rendered with the select box. To override this behavior, add a tuple to ``choices`` containing ``None``; e.g. ``(None, 'Your String For Display')``. Alternatively, you can use an empty string instead of ``None`` where this makes sense - such as on a :class:`~django.db.models.CharField`."
+    },
+    "target": {
+      "other": "Om inte :attr:`blank=False<Field.blank>` anges för fältet tillsammans med en :attr:`~Field.default` renderas en etikett som innehåller ``\"- Select an option -\"`` med vallistan. Om du vill åsidosätta detta beteende lägger du till en tupel i ``choices`` som innehåller ``None``; t.ex. ``(None, 'Your String For Display')``. Alternativt kan du använda en tom sträng i stället för ``None`` när det är lämpligt - till exempel i ett :class:`~django.db.models.CharField`."
+    },
+    "previous_target": {
+      "other": "Om inte :attr:`blank=False<Field.blank>` anges för fältet tillsammans med en :attr:`~Field.default` renderas en etikett som innehåller ``\"- Select an option -\"`` med vallistan. Om du vill åsidosätta detta beteende lägger du till en tuppel i ``choices`` som innehåller ``None``; t.ex. ``(None, 'Your String For Display')``. Alternativt kan du använda en tom sträng i stället för ``None`` när det är lämpligt - till exempel i ett :class:`~django.db.models.CharField`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f5e55b57c161a9a8d1b8a1994e6f2dae",
+    "source": {
+      "other": "To order by ``pub_date`` descending, use this::"
+    },
+    "target": {
+      "other": "För att sortera efter ``pub_date`` i fallande ordning, använd detta::"
+    },
+    "previous_target": {
+      "other": "För att beställa efter ``pub_date`` i fallande ordning, använd detta::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f9a0c1c2b0c648bc3cc6e7ffd625d0e1",
+    "source": {
+      "other": "To order by ``pub_date`` descending, then by ``author`` ascending, use this::"
+    },
+    "target": {
+      "other": "För att sortera efter ``pub_date`` i fallande ordning, sedan efter ``author`` i stigande ordning, använd detta::"
+    },
+    "previous_target": {
+      "other": "För att beställa efter ``pub_date`` i fallande ordning, sedan efter ``author`` i stigande ordning, använd detta::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0be463d1a038781fef634d6d67340fb1",
+    "source": {
+      "other": "If a query doesn't have an ordering specified, results are returned from the database in an unspecified order. A particular ordering is guaranteed only when ordering by a set of fields that uniquely identify each object in the results. For example, if a ``name`` field isn't unique, ordering by it won't guarantee objects with the same name always appear in the same order."
+    },
+    "target": {
+      "other": "Om en fråga inte har någon angiven ordning returneras resultaten från databasen i en ospecificerad ordning. En viss ordning garanteras endast när ordningen görs med hjälp av en uppsättning fält som unikt identifierar varje objekt i resultatet. Om t.ex. fältet ``name`` inte är unikt garanterar inte sorteringen efter det att objekt med samma namn alltid visas i samma ordning."
+    },
+    "previous_target": {
+      "other": "Om en fråga inte har någon angiven ordning returneras resultaten från databasen i en ospecificerad ordning. En viss ordning garanteras endast när ordningen görs med hjälp av en uppsättning fält som unikt identifierar varje objekt i resultatet. Om t.ex. fältet ``name`` inte är unikt garanterar inte beställningen efter det att objekt med samma namn alltid visas i samma ordning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d9c43c73ad356bee4aec715826d08d75",
+    "source": {
+      "other": "To order by a field in a different model, use the same syntax as when you are querying across model relations. That is, the name of the field, followed by a double underscore (``__``), followed by the name of the field in the new model, and so on for as many models as you want to join. For example::"
+    },
+    "target": {
+      "other": "Om du vill sortera efter ett fält i en annan modell använder du samma syntax som när du ställer frågor över modellrelationer. Det vill säga fältets namn, följt av ett dubbelt understreck (``__``), följt av fältets namn i den nya modellen, och så vidare för så många modeller som du vill koppla samman. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Om du vill beställa efter ett fält i en annan modell använder du samma syntax som när du ställer frågor över modellrelationer. Det vill säga fältets namn, följt av ett dubbelt understreck (``__``), följt av fältets namn i den nya modellen, och så vidare för så många modeller som du vill koppla samman. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3f3515c1878ff29d71a56955d9d6fd09",
+    "source": {
+      "other": "If you try to order by a field that is a relation to another model, Django will use the default ordering on the related model, or order by the related model's primary key if there is no :attr:`Meta.ordering <django.db.models.Options.ordering>` specified. For example, since the ``Blog`` model has no default ordering specified::"
+    },
+    "target": {
+      "other": "Om du försöker sortera efter ett fält som är en relation till en annan modell, kommer Django att använda standardbeställningen på den relaterade modellen, eller sortera efter den relaterade modellens primärnyckel om det inte finns någon :attr:`Meta.ordering <django.db.models.Options.ordering>` angiven. Till exempel:, eftersom modellen ``Blog`` inte har någon standardordning angiven::"
+    },
+    "previous_target": {
+      "other": "Om du försöker beställa efter ett fält som är en relation till en annan modell, kommer Django att använda standardbeställningen på den relaterade modellen, eller beställa efter den relaterade modellens primärnyckel om det inte finns någon :attr:`Meta.ordering <django.db.models.Options.ordering>` angiven. Till exempel:, eftersom modellen ``Blog`` inte har någon standardordning angiven::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:62e0ba20b594ef4b1bf90c5f8b624951",
+    "source": {
+      "other": "Thus, take care when using multi-valued field to order the results. **If** you can be sure that there will only be one ordering piece of data for each of the items you're ordering, this approach should not present problems. If not, make sure the results are what you expect."
+    },
+    "target": {
+      "other": "Var därför försiktig när du använder flervärdesfält för att sortera resultaten. Om du kan vara säker på att det bara finns en sorteringsuppgift för var och en av de poster du sorterar bör tillvägagångssättet fungera. Kontrollera annars att resultaten motsvarar dina förväntningar."
+    },
+    "previous_target": {
+      "other": "Var därför försiktig när du använder flervärdesfält för att ordna resultaten. **Om du kan vara säker på att det bara kommer att finnas en beställningsuppgift för var och en av de artiklar du sorterar, bör det här tillvägagångssättet inte innebära några problem. Om inte, se till att resultaten är vad du förväntar dig."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e6d6cf5a763e31b1e37c6e3b9184337e",
+    "source": {
+      "other": "Keep in mind that :meth:`order_by` uses any default related model ordering that has been defined. You might have to explicitly order by the relation ``_id`` or referenced field to make sure the ``DISTINCT ON`` expressions match those at the beginning of the ``ORDER BY`` clause. For example, if the ``Blog`` model defined an :attr:`~django.db.models.Options.ordering` by ``name``::"
+    },
+    "target": {
+      "other": "Tänk på att :meth:`order_by` använder all standardordning för relaterade modeller som har definierats. Du kan behöva uttryckligen sortera efter relationens ``_id`` eller det refererade fältet för att se till att ``DISTINCT ON`` -uttrycken matchar dem i början av ``ORDER BY`` -klausulen. Till exempel:, om modellen ``Blog`` definierade en :attr:`~django.db.models.Options.ordering` by ``name``::"
+    },
+    "previous_target": {
+      "other": "Tänk på att :meth:`order_by` använder all standardordning för relaterade modeller som har definierats. Du kan behöva uttryckligen beställa efter relationens ``_id`` eller det refererade fältet för att se till att ``DISTINCT ON`` -uttrycken matchar dem i början av ``ORDER BY`` -klausulen. Till exempel:, om modellen ``Blog`` definierade en :attr:`~django.db.models.Options.ordering` by ``name``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:39d281cade046965385bff42e2cb1ea7",
+    "source": {
+      "other": "...wouldn't work because the query would be ordered by ``blog__name`` thus mismatching the ``DISTINCT ON`` expression. You'd have to explicitly order by the relation ``_id`` field (``blog_id`` in this case) or the referenced one (``blog__pk``) to make sure both expressions match."
+    },
+    "target": {
+      "other": "... skulle inte fungera eftersom frågan skulle sorteras efter ``blog__name`` och därmed inte matcha ``DISTINCT ON``-uttrycket. Du måste uttryckligen sortera efter relationens ``_id``-fält (``blog_id`` i det här fallet) eller det refererade fältet (``blog__pk``) för att se till att båda uttrycken matchar."
+    },
+    "previous_target": {
+      "other": "... skulle inte fungera eftersom frågan skulle beställas av ``blog__name`` och därmed inte matcha ``DISTINCT ON``-uttrycket. Du måste uttryckligen sortera efter relationens ``_id``-fält (``blog_id`` i det här fallet) eller den refererade (``blog__pk``) för att se till att båda uttrycken matchar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8e28def14f166b089daa87309176838c",
+    "source": {
+      "other": "Any keyword arguments passed to ``get_or_create()`` — *except* an optional one called ``defaults`` — will be used in a :meth:`get` call. If an object is found, ``get_or_create()`` returns a tuple of that object and ``False``."
+    },
+    "target": {
+      "other": "Alla nyckelordsargument som skickas till ``get_or_create()`` – *utom* ett valfritt argument som heter ``defaults`` – används i ett :meth:`get`-anrop. Om ett objekt hittas returnerar ``get_or_create()`` en tupel med objektet och ``False``."
+    },
+    "previous_target": {
+      "other": "Alla nyckelordsargument som skickas till ``get_or_create()`` – *utom* ett valfritt argument som heter ``defaults`` – används i ett :meth:`get`-anrop. Om ett objekt hittas returnerar ``get_or_create()`` en tuppel med objektet och ``False``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b44c3e3a269c8980cd67403da9e28e7b",
+    "source": {
+      "other": "The setting must be a mapping (typically a dictionary) of directive names to their values. Each key should be a valid CSP directive such as ``default-src`` or ``script-src``. The corresponding value can be a list, tuple, or set of source expressions or URLs to allow for that directive. If a set is used, it will be automatically sorted to ensure consistent output in the generated headers."
+    },
+    "target": {
+      "other": "Inställningen måste vara en mappning (vanligtvis en ordbok) från direktivnamn till deras värden. Varje nyckel ska vara ett giltigt CSP-direktiv som ``default-src`` eller ``script-src``. Motsvarande värde kan vara en lista, tupel eller mängd med källuttryck eller URL:er som ska tillåtas för direktivet. Om en mängd används sorteras den automatiskt för att säkerställa konsekvent utdata i de genererade rubrikerna."
+    },
+    "previous_target": {
+      "other": "Inställningen måste vara en mappning (vanligtvis en ordbok) från direktivnamn till deras värden. Varje nyckel ska vara ett giltigt CSP-direktiv som ``default-src`` eller ``script-src``. Motsvarande värde kan vara en lista, tuppel eller mängd med källuttryck eller URL:er som ska tillåtas för direktivet. Om en mängd används sorteras den automatiskt för att säkerställa konsekvent utdata i de genererade rubrikerna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6bed8353997872a20ad6b51e81b043c6",
+    "source": {
+      "other": "In addition, the GeoDjango test suite is now included when :ref:`running the Django test suite <running-unit-tests>` with ``runtests.py`` and using :ref:`spatial database backends <spatial-backends>`."
+    },
+    "target": {
+      "other": "Dessutom ingår nu testsviten GeoDjango när man :ref:`kör Djangos testsvit <running-unit-tests>` med ``runtests.py`` och använder :ref:`spatial databasers backends <spatial-backends>`."
+    },
+    "previous_target": {
+      "other": "Dessutom ingår nu testsviten GeoDjango när man :ref:`kör Djangos testsvit <running-unit-tests>` med ``runtests.py`` och använder :ref:`spatial databas backends <spatial-backends>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:de57471cdaab7141fc11453bf5e98d00",
+    "source": {
+      "other": "The GeoDjango test suite is now included when :ref:`running the Django test suite <running-unit-tests>` with ``runtests.py`` when using :ref:`spatial database backends <spatial-backends>`."
+    },
+    "target": {
+      "other": "GeoDjango-testsviten ingår nu när man :ref:`kör Django-testsviten <running-unit-tests>` med ``runtests.py`` när man använder :ref:`spatial databasers backends <spatial-backends>`."
+    },
+    "previous_target": {
+      "other": "GeoDjango-testsviten ingår nu när man :ref:`kör Django-testsviten <running-unit-tests>` med ``runtests.py`` när man använder :ref:`spatial databas backends <spatial-backends>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ce51418c64672f5815298aba24c4b53e",
+    "source": {
+      "other": ":meth:`.QuerySet.earliest`, :meth:`.QuerySet.latest`, and :attr:`Meta.get_latest_by <django.db.models.Options.get_latest_by>` now allow ordering by several fields."
+    },
+    "target": {
+      "other": ":meth:`.QuerySet.earliest`, :meth:`.QuerySet.latest`, och :attr:`Meta.get_latest_by <django.db.models.Options.get_latest_by>` tillåter nu sortering av flera fält."
+    },
+    "previous_target": {
+      "other": ":meth:`.QuerySet.earliest`, :meth:`.QuerySet.latest`, och :attr:`Meta.get_latest_by <django.db.models.Options.get_latest_by>` tillåter nu beställning av flera fält."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:072c39c169a3a413b9c9ffae2704d645",
+    "source": {
+      "other": "Third-party database backends should add a ``DatabaseIntrospection.get_sequences()`` method based on the stub in ``BaseDatabaseIntrospection``."
+    },
+    "target": {
+      "other": "Tredjeparts databasers backends bör lägga till en ``DatabaseIntrospection.get_sequences()`` metod baserad på stubben i ``BaseDatabaseIntrospection``."
+    },
+    "previous_target": {
+      "other": "Tredjeparts databas backends bör lägga till en ``DatabaseIntrospection.get_sequences()`` metod baserad på stubben i ``BaseDatabaseIntrospection``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:aae1b1971c23e153b331a73d480c15ec",
+    "source": {
+      "other": "Fixed a ``QuerySet.order_by()`` crash on PostgreSQL when ordering and grouping by :class:`~django.db.models.JSONField` with a custom :attr:`~django.db.models.JSONField.decoder` (:ticket:`31956`). As a consequence, fetching a ``JSONField`` with raw SQL now returns a string instead of preloaded data. You will need to explicitly call ``json.loads()`` in such cases."
+    },
+    "target": {
+      "other": "Fixade en ``QuerySet.order_by()`` krasch på PostgreSQL när du sorterar och grupperar efter :class:`~django.db.models.JSONField` med en anpassad :attr:`~django.db.models.JSONField.decoder` (:ticket:`31956`). Som en följd av detta returnerar hämtning av en ``JSONField`` med rå SQL nu en sträng istället för förinstallerade data. Du måste uttryckligen anropa ``json.loads()`` i sådana fall."
+    },
+    "previous_target": {
+      "other": "Fixade en ``QuerySet.order_by()`` krasch på PostgreSQL när du beställer och grupperar efter :class:`~django.db.models.JSONField` med en anpassad :attr:`~django.db.models.JSONField.decoder` (:ticket:`31956`). Som en följd av detta returnerar hämtning av en ``JSONField`` med rå SQL nu en sträng istället för förinstallerade data. Du måste uttryckligen anropa ``json.loads()`` i sådana fall."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:89b692877ba8bc2daff65075fc970108",
+    "source": {
+      "other": "``DatabaseOperations.field_cast_sql()`` is deprecated in favor of ``DatabaseOperations.lookup_cast()``. Starting with Django 6.0, ``BuiltinLookup.process_lhs()`` will no longer call ``field_cast_sql()``. Third-party database backends should implement ``lookup_cast()`` instead."
+    },
+    "target": {
+      "other": "``DatabaseOperations.field_cast_sql()`` är föråldrad till förmån för ``DatabaseOperations.lookup_cast()``. Från och med Django 6.0 kommer ``BuiltinLookup.process_lhs()`` inte längre att anropa ``field_cast_sql()``. Tredjeparts databasers backends bör implementera ``lookup_cast()`` istället."
+    },
+    "previous_target": {
+      "other": "``DatabaseOperations.field_cast_sql()`` är föråldrad till förmån för ``DatabaseOperations.lookup_cast()``. Från och med Django 6.0 kommer ``BuiltinLookup.process_lhs()`` inte längre att anropa ``field_cast_sql()``. Tredjeparts databas backends bör implementera ``lookup_cast()`` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c1ac73a2f5252d8ed32e3d1e6cb04e61",
+    "source": {
+      "other": "For example, to order a ``QuerySet`` of books by the number of authors that have contributed to the book, you could use the following query:"
+    },
+    "target": {
+      "other": "Om du t.ex. vill sortera ett ``QuerySet`` med böcker efter antalet författare som har bidragit till boken kan du använda följande fråga:"
+    },
+    "previous_target": {
+      "other": "Om du t.ex. vill beställa ett ``QuerySet`` med böcker efter antalet författare som har bidragit till boken kan du använda följande fråga:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:d46010abf394ebad40c08ad72c7fc70c",
+    "source": {
+      "other": "...clearing any ordering in the query. You could also order by, say, ``data`` without any harmful effects, since that is already playing a role in the query."
+    },
+    "target": {
+      "other": "...och rensar bort all ordning i frågan. Du kan också sortera efter, säg, ``data`` utan några skadliga effekter, eftersom det redan spelar en roll i frågan."
+    },
+    "previous_target": {
+      "other": "...och rensar bort all ordning i frågan. Du kan också beställa efter, säg, ``data`` utan några skadliga effekter, eftersom det redan spelar en roll i frågan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:98066a5547b5f3b9ecc2400ffde9dcbc",
+    "source": {
+      "other": "This is what proxy model inheritance is for: creating a *proxy* for the original model. You can create, delete and update instances of the proxy model and all the data will be saved as if you were using the original (non-proxied) model. The difference is that you can change things like the default model ordering or the default manager in the proxy, without having to alter the original."
+    },
+    "target": {
+      "other": "Detta är vad arv av proxymodeller är till för: att skapa en *proxy* för den ursprungliga modellen. Du kan skapa, ta bort och uppdatera instanser av proxymodellen och alla data sparas som om du använde den ursprungliga (icke-proxyiserade) modellen. Skillnaden är att du kan ändra saker som standardmodellens sortering eller standardhanteraren i proxyn utan att behöva ändra originalet."
+    },
+    "previous_target": {
+      "other": "Detta är vad arv av proxymodeller är till för: att skapa en *proxy* för den ursprungliga modellen. Du kan skapa, ta bort och uppdatera instanser av proxymodellen och alla data sparas som om du använde den ursprungliga (icke-proxyiserade) modellen. Skillnaden är att du kan ändra saker som standardmodellens beställning eller standardhanteraren i proxyn utan att behöva ändra originalet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:27171313fe0bece584d654855b06fb2f",
+    "source": {
+      "other": "You could also use a proxy model to define a different default ordering on a model. You might not always want to order the ``Person`` model, but regularly order by the ``last_name`` attribute when you use the proxy::"
+    },
+    "target": {
+      "other": "Du kan också använda en proxymodell för att definiera en annan standardsortering för en modell. Du kanske inte alltid vill sortera modellen ``Person``, men regelbundet sortera efter attributet ``last_name`` när du använder proxymodellen::"
+    },
+    "previous_target": {
+      "other": "Du kan också använda en proxymodell för att definiera en annan standardbeställning på en modell. Du kanske inte alltid vill sortera modellen ``Person``, men regelbundet sortera efter attributet ``last_name`` när du använder proxy::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:c47b7c509031a8cf63d220f91b8d6246",
+    "source": {
+      "other": "``/articles/2003/`` would match the first pattern in the list, not the second one, because the patterns are tested in order, and the first one is the first test to pass. Feel free to exploit the ordering to insert special cases like this. Here, Django would call the function ``views.special_case_2003(request)``"
+    },
+    "target": {
+      "other": "``/articles/2003/`` skulle matcha det första mönstret i listan, inte det andra, eftersom mönstren testas i ordning och det första är det första testet som ska godkännas. Känn dig fri att utnyttja sorteringen för att infoga specialfall som detta. Här skulle Django anropa funktionen ``views.special_case_2003(request)``"
+    },
+    "previous_target": {
+      "other": "``/articles/2003/`` skulle matcha det första mönstret i listan, inte det andra, eftersom mönstren testas i ordning och det första är det första testet som ska godkännas. Känn dig fri att utnyttja beställningen för att infoga specialfall som detta. Här skulle Django anropa funktionen ``views.special_case_2003(request)``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:cb0e51ed4236e3c38e3e4874365b8b6d",
+    "source": {
+      "other": "Subclasses can opt out of natural key serialization by returning an empty tuple (``()``) from ``natural_key()``. This tells the serializer to fall back to the standard primary key."
+    },
+    "target": {
+      "other": "Underklasser kan avstå från serialisering av naturliga nycklar genom att returnera en tom tupel (``()``) från ``natural_key()``. Detta instruerar serialiseraren att falla tillbaka på den vanliga primärnyckeln."
+    },
+    "previous_target": {
+      "other": "Underklasser kan avstå från serialisering av naturliga nycklar genom att returnera en tom tuppel (``()``) från ``natural_key()``. Detta instruerar serialiseraren att falla tillbaka på den vanliga primärnyckeln."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:fabc054d50d128a8329cd9f681004c98",
+    "source": {
+      "other": "Support for opting out of natural key serialization by returning an empty tuple was added."
+    },
+    "target": {
+      "other": "Stöd för att avstå från serialisering av naturliga nycklar genom att returnera en tom tupel lades till."
+    },
+    "previous_target": {
+      "other": "Stöd för att avstå från serialisering av naturliga nycklar genom att returnera en tom tuppel lades till."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:441564d7f6b2ee5cd6ce4b000bcbc935",
+    "source": {
+      "other": "The ``double_dictionary`` Task fails because after the JSON round-trip the tuple ``(1, 2, 3)`` becomes the list ``[1, 2, 3]``, which cannot be used as a dictionary key."
+    },
+    "target": {
+      "other": "Uppgiften ``double_dictionary`` misslyckas eftersom tupeln ``(1, 2, 3)`` efter JSON-omgången blir listan ``[1, 2, 3]``, som inte kan användas som en nyckel i en ordbok."
+    },
+    "previous_target": {
+      "other": "Uppgiften ``double_dictionary`` misslyckas eftersom tuppeln ``(1, 2, 3)`` efter JSON-omgången blir listan ``[1, 2, 3]``, som inte kan användas som en nyckel i en ordbok."
     },
     "readback_verified": true
   }
