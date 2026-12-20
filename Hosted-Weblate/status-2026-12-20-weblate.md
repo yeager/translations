@@ -306,3 +306,7 @@ Desktop: 0/156 → 156/156, 156 nya. Lint, stavning och TBX kontrollerade. Serve
 ## harbour-dashboard
 
 Översättningar: 200/321 → 321/321, 121 nya. Lint, stavning, TBX, pluraler och platshållare kontrollerade. HTML-entiteter normaliserade av Weblate. Server verifierad. Release v0.3.0-1 (2025-07-01).
+
+## sessionic
+
+Main: 1/101 → 101/101, 100 nya. Lint, stavning, TBX och URL-mönster kontrollerade. Server verifierad. Release v1.7.4 (2024-11-21).
