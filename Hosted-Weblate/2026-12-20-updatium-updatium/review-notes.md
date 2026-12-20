@@ -1,0 +1,1 @@
+Updatium. Latest GitHub release Qama-v26.11 (2026-11-09). Reviewed 20 pending entries and corrected one existing translation using insticksmodul. Weblate returned HTTP 403, translation currently locked. Reviewed file retained for later upload.
