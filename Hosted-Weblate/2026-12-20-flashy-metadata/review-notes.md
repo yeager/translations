@@ -1,0 +1,1 @@
+Flashy metadata. Latest GitHub release v3.7 (2026-10-10). All 22 entries reviewed and server targets verified. HTML, URLs and line breaks checked. Product names, usernames, emoji and technical compounds account for spelling warnings.
