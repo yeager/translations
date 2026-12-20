@@ -1,0 +1,25 @@
+# Weblate – status 2026-12-20
+
+Inventering: 1 935 projekt. Många komponenter återstår. Statistik nedan avser respektive kontroll.
+
+| Komponent | Översatta före → efter | Granskade ändringar | Resultat |
+|---|---:|---:|---|
+| openreads-app-strings | 278/311 → 278/311 | 33 | 33 förslag verifierade, direktredigering kräver omröstning |
+| liberaforms-public-form | 0/24 → 24/24 | 24 | Verifierad på servern |
+| syncthing-fork-app | 519/552 → 552/552 | 33 | Verifierad på servern |
+| todont-to-dont | 105/115 → 115/115 | 10 | Verifierad på servern |
+| todont-metadata | 1/20 → 20/20 | 19 | Verifierad på servern |
+| gramophone-fastlane | 2/14 → 14/14 | 12 | Verifierad på servern |
+| warpinator-android-fastlane | 2/3 → 3/3 | 1 | Verifierad på servern |
+| normcap-ui | 60/84 → 83/84 | 24 | En systemlänk tas bort av Weblate, posten markerad för redigering |
+| opencalc-metadata | 3/37 → 37/37 | 34 | Verifierad på servern |
+| php-calendar-messages | 318/351 → 318/351 | 33 | Låst, HTTP 403. Lokal granskning sparad |
+| php-calendar-validators | 12/13 → 12/13 | 1 | Låst, HTTP 403. Lokal granskning sparad |
+| flashy-metadata | 0/22 → 22/22 | 22 | Verifierad på servern |
+| workout-tracker-web-interface | 318/359 → 359/359 | 41 | Verifierad på servern |
+| easy-notes-easy-notes-application | 133/177 → 177/177 | 44 | Verifierad på servern |
+| capy-reader-strings | 345/387 → 345/387 | 42 | Låst, HTTP 403. Lokal granskning sparad |
+
+Kontroller per komponent finns i respektive arkivmapp. l10n-lint, hunspell-sv, svlang, TBX och format-/platshållarkontroller har körts på granskade data. Undantag och servernormalisering redovisas i respektive rapport. Se verify.json för exakt verifieringsresultat.
+
+Återstår att inventera och granska övriga tillgängliga komponenter. Låsta komponenter behöver kontrolleras igen när de öppnas.
