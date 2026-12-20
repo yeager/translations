@@ -1,0 +1,321 @@
+[
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:8a86dfe8b5f7f6ba39eb1589228fb70c:l:sv",
+    "source": {
+      "other": "We should consider extending this in future, e.g. to add modes like \\\"start time + fixed duration\\\", \\\"start time + duration from field\\\", \\\"start and end time via expressions\\\", etc."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Vi bör överväga att utöka detta i framtiden, till exempel med lägen som ”starttid + fast varaktighet”, ”starttid + varaktighet från fält” och ”start- och sluttid via uttryck”."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:9e54ec2b883ca4e7d21f18ff5109b388:l:sv",
+    "source": {
+      "other": "Some known limitations/inefficiencies:"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Några kända begränsningar och ineffektiviteter:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:a6622e375f7725aa4baabc4d7eae2525:l:sv",
+    "source": {
+      "other": "Currently only Date/DateTime fields can be used. This was done to simplify the format handling and avoid the need to worry about string fields with different DateTime formats. In future, we should allow selection of string fields and allow users to enter a custom DateTime format string"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "För närvarande går det bara att använda Date- och DateTime-fält. Det förenklar format­hanteringen och gör att vi slipper hantera strängfält med olika DateTime-format. I framtiden bör vi tillåta val av strängfält och låta användare ange en egen DateTime-formatsträng"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:a37ea0673cf88edba24b967fd42befad:l:sv",
+    "source": {
+      "other": "Unlike the Time Manager plugin approach, the approach taken here is to rely completely on QGIS expressions and feature requests to do the filtering (Time Manager uses layer filter strings and attempts to set a native SQL filter syntax so that filtering is done on the backend). This is intentional because it provides a unified filter approach regardless of the provider used (i.e. we don\\'t need to worry about the different SQL syntaxes used natively by the different providers). The beauty of feature request expression compilation **should** mean that the QGIS expressions are magically turned into native backend queries, BUUUUUUUUUUUT\\... because we lack QGIS expression support for DateTime literals, we currently rely on the \\\"to_datetime\\\" expression function and coerce everything through strings. None of the expression compilers handle this function, so currently \\*all\\* filtering is done on the QGIS side. We need to add functions for optimised DateTime literal creation and then ensure that the different compilers correctly map these literals across to the backend filter syntax to allow all the filtering work to be done on the database side\\..."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Till skillnad från insticksmodulen Time Manager bygger den här metoden helt på QGIS-uttryck och objektförfrågningar för filtrering. Time Manager använder lagerfiltersträngar och försöker ange en inbyggd SQL-filtersyntax så att filtreringen sker på serversidan. Avsikten är att ge en enhetlig filtreringsmetod oavsett leverantör. Då behöver vi inte ta hänsyn till de olika SQL-syntaxer som leverantörerna använder. Kompileringen av uttryck i objektförfrågningar **bör** omvandla QGIS-uttrycken till inbyggda frågor hos leverantören, men eftersom QGIS-uttryck saknar stöd för DateTime-literaler använder vi för närvarande uttrycksfunktionen ”to_datetime” och omvandlar allt via strängar. Ingen av uttryckskompilatorerna hanterar den här funktionen, så *all* filtrering sker för närvarande i QGIS. Vi behöver lägga till funktioner för optimerat skapande av DateTime-literaler och sedan säkerställa…"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:8ce15fdcc7b792af2c4d41099121eece:l:sv",
+    "source": {
+      "other": "So, currently, performance is much worse with large layers compared to Time Manager (and the exposed feature set is smaller, e.g. no interpolation handling) but the advantage is that we can use the native temporal framework and have vector layers animated alongside mesh and raster layers!"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Prestandan för stora lager är alltså mycket sämre än i Time Manager för närvarande, och färre funktioner finns tillgängliga, till exempel saknas interpolering. Fördelen är att vi kan använda det inbyggda tidsramverket och animera vektorlager tillsammans med mesh- och rasterlager!"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:ce90ac035b4e4edb8eb5436ec7cfd744:l:sv",
+    "source": {
+      "other": "Feature: Postgres raster temporal API support"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Funktion: Stöd för tids-API för Postgres-raster"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:b5fb4228f0cf90bcb6008b4b0b2326f9:l:sv",
+    "source": {
+      "other": "Added temporal capabilities integration for Postgres rasters."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Integrerade tidsfunktioner för Postgres-raster."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:fcf7ccb93b4ad3ecdb3807dfce6d63d6:l:sv",
+    "source": {
+      "other": "This feature was funded by ARPA Piemonte"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här funktionen finansierades av ARPA Piemonte"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:ec693deb5a21c4d93481a34da539b44b:l:sv",
+    "source": {
+      "other": "Feature: QGIS Project temporal settings"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Funktion: Tidsinställningar för QGIS-projekt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:cf1820f38fb564a8c82bab7c16665501:l:sv",
+    "source": {
+      "other": "This feature adds project time settings functionality."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här funktionen lägger till tidsinställningar för projekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:4578ee0dc251241ae615a7055a9344e7:l:sv",
+    "source": {
+      "other": "You will be able to set the project temporal range either by using manual input or by calculating it from the current project\\'s temporal layers. The latter can be done by clicking the provided \\\"Calculate from Layers\\\" button."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Du kan ange projektets tidsintervall manuellt eller beräkna det utifrån de tidsberoende lagren i det aktuella projektet. För det senare klickar du på knappen ”Beräkna från lager”."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:380f1c0a744086113ac6113de921a1bf:l:sv",
+    "source": {
+      "other": "This implementation sets the stage for adding an animation feature for temporal layers in QGIS."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här implementationen lägger grunden för en animationsfunktion för tidsberoende lager i QGIS."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:1c59b6655cc3b16e4da232e48bedbfa1:l:sv",
+    "source": {
+      "other": "Here\\'s an example of setting the project temporal range. ![image5](images/entries/74980472-93f2ed00-5441-11ea-8765-f35d1f69b144.gif)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Här är ett exempel på hur projektets tidsintervall anges. ![image5](images/entries/74980472-93f2ed00-5441-11ea-8765-f35d1f69b144.gif)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:546a9b2917ee4b0836d53d077b985925:l:sv",
+    "source": {
+      "other": "Prior discussions about QGIS temporal support can be found [here](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/161) and [here](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/128)."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Tidigare diskussioner om tidsstöd i QGIS finns [här](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/161) och [här](https://github.com/qgis/QGIS-Enhancement-Proposals/issues/128)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:7aa330b2a716faeead9c7c227a7341fa:l:sv",
+    "source": {
+      "other": "Feature: WMS-T layers temporal constraints support"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Funktion: Stöd för tidsbegränsningar i WMS-T-lager"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:120e006743db9f49f2b1dd8dda4ffeea:l:sv",
+    "source": {
+      "other": "This feature adds the ability to constrain WMS Temporal (WMS-T) layers inside QGIS. You will be able to constrain the DateTime range for any temporal layer from WMS-T providers."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här funktionen gör det möjligt att begränsa WMS-lager med tidsstöd (WMS-T) i QGIS. Du kan begränsa datum- och tidsintervallet för alla tidsberoende lager från WMS-T-leverantörer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:0847f426ba8e0cf9bad8ca26e71e3cca:l:sv",
+    "source": {
+      "other": "This implementation lets the user specify the required DateTime range on the layer from the source tab on the layer properties dialog."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Du kan ange det önskade datum- och tidsintervallet för lagret på fliken Källa i dialogrutan med lageregenskaper."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:196c085a869b98ce92c180e32b3ee85d:l:sv",
+    "source": {
+      "other": "Below is an example of the workflow. ![image6](images/entries/74638436-ee0f5c00-517c-11ea-938e-cec23c61ba29.gif)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Nedan visas ett exempel på arbetsflödet. ![image6](images/entries/74638436-ee0f5c00-517c-11ea-938e-cec23c61ba29.gif)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:f93d0ff1dde37d84475dc23806949f24:l:sv",
+    "source": {
+      "other": "**Note:** *For instant point in time requests, specifying a range with equal begin and end DateTime will result into using the specified DateTime instant and not a range.*"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "**Obs!** *Vid förfrågningar om en enskild tidpunkt används den angivna tidpunkten om intervallets start- och sluttid är lika.*"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:b1a62e2f3204a83a90ef2255bc02606d:l:sv",
+    "source": {
+      "other": "Feature: Temporal API"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Funktion: Tids-API"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:a9e32b68777c5559741c31b1e00c9e03:l:sv",
+    "source": {
+      "other": "This feature provides an API implementation for temporal support in QGIS."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här funktionen tillhandahåller ett API för tidsstöd i QGIS."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:2a76e70085f753c8496bf991066f6d93:l:sv",
+    "source": {
+      "other": "You can find the API for Python by searching for \\'Temporal\\' in the python docs ([link](https://qgis.org/pyqgis/master/search.html?q=Temporal&check_keywords=yes&area=default))."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Du hittar Python-API:et genom att söka efter ”Temporal” i Pythondokumentationen ([länk](https://qgis.org/pyqgis/master/search.html?q=Temporal&check_keywords=yes&area=default))."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:387a8f67348c875ff34083e1c2147540:l:sv",
+    "source": {
+      "other": "Feature: Identify Tool Support for QGIS vector tile layers."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Funktion: Identifieringsverktyget stöder QGIS vektorplattelager."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:efcab5ffb9af36a7553209cf28529b66:l:sv",
+    "source": {
+      "other": "The identify map tool is now able to inspect attributes of features in vector tiles."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Kartverktyget Identifiera kan nu undersöka attribut för objekt i vektorplattor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:9529586402627ff82959e5a61a93e6ad:l:sv",
+    "source": {
+      "other": "This feature was funded by [Many funders](https://www.lutraconsulting.co.uk/blog/2020/04/02/vectortiles-donors/)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här funktionen finansierades av [många bidragsgivare](https://www.lutraconsulting.co.uk/blog/2020/04/02/vectortiles-donors/)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:446a1b6578d1b77fb58abf46e5cc8c2d:l:sv",
+    "source": {
+      "other": "This feature was developed by [Lutra Consulting (Martin Dobias)](https://www.lutraconsulting.co.uk/)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här funktionen utvecklades av [Lutra Consulting (Martin Dobias)](https://www.lutraconsulting.co.uk/)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:6aac45592cf07909c24fe659559f442a:l:sv",
+    "source": {
+      "other": "Feature: Show a menu next to scale widget buttons, to allow setting the widget directly to a scale from a print layout map"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Funktion: Visa en meny bredvid skalreglagets knappar så att skalan kan hämtas direkt från en karta i utskriftslayouten"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:7e4f93c4698b39eba39d12e2c8e5918f:l:sv",
+    "source": {
+      "other": "A screencast says a thousand words:"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "En skärminspelning säger mer än tusen ord:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:92ccf041752df484db6c391bb8790e8e:l:sv",
+    "source": {
+      "other": "Feature: Add tool button to \\\"Deselect Features from the Current Active layer\\\""
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Funktion: Lägg till en verktygsknapp för ”Avmarkera objekt i det aktuella aktiva lagret”"
+    },
+    "readback_verified": true
+  }
+]
