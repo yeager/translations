@@ -1,0 +1,1 @@
+Easy Notes application. Latest GitHub release 1.7.1 (2026-01-24). Reviewed and verified 44 entries, including the terms of service. Markdown, line breaks and Android placeholders preserved. Product names and technical compounds are spelling exceptions.
