@@ -69,3 +69,7 @@ Kontroller per komponent finns i respektive arkivmapp. l10n-lint, hunspell-sv, s
 ## Mental Math
 
 Android App: 72/157 → 157/157, 85 nya, 0 rättade. XML, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Release v31 (2026-12-01). Inga blockerare.
+
+## Flathub
+
+Frontend: 981/1016 → 1016/1016, 35 nya, 0 rättade. JSON, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Ingen GitHub-release publicerad enligt API.

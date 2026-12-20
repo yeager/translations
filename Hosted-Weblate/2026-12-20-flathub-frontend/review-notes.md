@@ -1,0 +1,1 @@
+35 strängar. JSON, l10n-lint, hunspell-sv, svlang, TBX och platshållare kontrollerade. Stavningsundantag: Flathub, Metainfoöversättningar, appnamn samt ICU-namn. Server verifierad. Ingen publicerad release via GitHub API; senaste commit 2026-12-20.
