@@ -430,3 +430,7 @@ Container Tab Groups: 175 poster verifierade via API. Lint, struktur, TBX och st
 ## capbattleship
 
 CAP Pirate Battleship: genomgången omfattar direkta stridskommandon och vapenterminologi. Ingen översättning skickad. Original och inventering sparade för dokumentation.
+
+## openstop
+
+OpenStop: 18 appposter, 49 frågeposter, tre butiksposter och en ordlisteterm verifierade via API. Lint, struktur, TBX och stavning kontrollerade.
