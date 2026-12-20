@@ -140,3 +140,7 @@ Web: 545/560 → 560/560, 15 nya. JSON, lint, stavning, TBX och struktur kontrol
 ## Gramps Addons
 
 Addons: 5886/5907 → 5907/5907, 21 nya och 1 befintlig rättad. PO, msgfmt, lint, stavning och TBX kontrollerade. 215 äldre lintvarningar kvarstår. Server verifierad. Inga publicerade releaser för tilläggsarkivet.
+
+## LibreTube
+
+LibreTube: 519/561 → 560/561, 41 nya. En tom källsträng saknar synlig text. XML, lint, stavning, TBX och pluralformer kontrollerade. Server verifierad. Release v32.1 (2026-08-20).
