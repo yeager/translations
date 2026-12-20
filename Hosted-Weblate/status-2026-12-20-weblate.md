@@ -418,3 +418,7 @@ qTox: 69 poster verifierade via API, inklusive pluraler. Lint, struktur och TBX 
 ## tasks
 
 Tasks.org: 5 Android- och 170 multiplattformsposter verifierade via API. Lint, struktur, TBX och stavning kontrollerade.
+
+## novadial
+
+NovaDial: 181 poster verifierade via API. Lint, struktur och TBX kontrollerade. Långa meddelanden, länkar och versionsfält bevarade.
