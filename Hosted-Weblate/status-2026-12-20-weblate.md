@@ -214,3 +214,7 @@ App: 314/353 → 353/353, 38 nya och 1 rättad. Butik: 1/32 → 32/32, 31 nya. J
 ## pvot-messages
 
 App: 343/420 → 420/420, 77 kompletterade. JSON, lint, stavning, TBX, platshållare och pluralformer kontrollerade. Server verifierad. Release v1.0.10 (2026-11-02).
+
+## debian-reference
+
+Glossary: 14/101 → 101/101, 87 nya och 2 rättade. TBX, lint och stavning kontrollerade. Server verifierad. Weblate saknar separat engelsk källfil för ordlistan; källtermer hämtade från API. Ingen verifierbar release för den lokala Weblate-komponenten.
