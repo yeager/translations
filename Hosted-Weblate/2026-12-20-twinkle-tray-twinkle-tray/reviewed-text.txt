@@ -1,0 +1,67 @@
+SDR ersätter huvudreglaget
+Styr SDR-ljusstyrkan med huvudreglaget när HDR är aktivt.
+Identifiering av temabyten
+Identifiering av bildskärmens strömläge
+Kalibreringspunkt
+Typ av reglageindikator
+Reglageikon
+Reglagetext
+Ange ett namn för reglaget
+Varje bildskärm kan få egna kalibreringspunkter för att kompensera för skillnader i ljusstyrkekurvor. Inmatningsvärdet är ljusstyrkan som visas på reglaget, medan utdatavärdet är den faktiska ljusstyrka som tillämpas på bildskärmen.
+Stoppa efter den här ljusstyrkenivån
+Om bildskärmen använder en VCP-kod som avviker från standarden för ljusstyrka (till exempel 0x13 eller 0x6B), eller om du vill koppla om ljusstyrkereglaget till en annan VCP-kod, kan du ange koden nedan.
+Lux
+Ljussensor
+Ljussensor
+Uppdatera ljusstyrkan automatiskt utifrån omgivningsljuset från en ljussensor.
+Aktivera funktionen
+Sensortyp
+Välj vilken typ av ljussensor som ska användas.
+Yocto
+Simulerad
+Windows omgivningsljus
+Avläsningsintervall för sensorn (sekunder)
+Ange hur ofta sensorn ska läsa av ljusdata.
+Det här kopplar varje bildskärms ljusstyrka (0%-100%) till omgivningsljusets nivå i lux. Om du till exempel anger intervallet 5 till 250 innebär det följande:
+När sensorn visar högst 5 lux sätts ljusstyrkan till 0%.
+När sensorn visar minst 250 lux sätts ljusstyrkan till 100%.
+Värden mellan 5 och 250 lux interpoleras linjärt.
+0% vid
+100% vid
+Simulerad sensor
+En simulerad sensor för testning. Ange den simulerade ljusnivån nedan.
+Åsidosatt luxvärde
+Ange den simulerade ljusnivån i lux.
+Simulerad ljusnivå:
+Windows-sensor för omgivningsljus
+Använder Windows inbyggda sensor för omgivningsljus för att justera ljusstyrkan automatiskt.
+Inga Windows-sensorer för omgivningsljus hittades
+Windows-sensor för omgivningsljus hittades
+Tillgängliga sensorer:
+Sensor {{1}}
+Aktuell avläsning:
+Yocto-ljussensor
+Hämtar omgivningsljuset från en Yocto-ljussensor.
+Yocto Virtual Hub hittades inte
+Yocto-ljussensorn hittades inte
+Yocto-ljussensor hittades
+För att kommunicera med sensorn måste du installera ”Yocto Virtual Hub”. Det gör att programmet kan prata med anslutna sensorer på datorn.
+Viktigt:
+Det går att konfigurera automatisk start av den virtuella hubben genom att köra den på kommandoraden med ”-i”
+Se ”-i: Installation som tjänst” här
+VirtualHub-URL:
+Frånkopplad
+Gamma Ramp ersätter huvudreglaget
+Om bildskärmen inte stöder vanlig ljusstyrkestyrning kan du använda detta som alternativ.
+Sänk lägsta ljusstyrka
+Sänk ljusstyrkan under den vanliga miniminivån genom att justera gammakurvan i programvara. Du kan ange hur stor del av reglaget som ska använda programvarubaserad nedtoning i stället för hårdvarubaserad.
+Andel av reglaget som använder programvarubaserad nedtoning
+Windows justerar fortfarande den inbyggda bildskärmen när du trycker på en ljusstyrketangent. Använd inte ett kortkommando för BrightnessUp eller BrightnessDown för att justera den inbyggda bildskärmens ljusstyrka.
+Inte tillgängligt när HDR är på
+Blockera DDC/CI-kommunikation
+Hindra Twinkle Tray från att skicka DDC/CI-kommandon till vissa bildskärmar. Använd detta för bildskärmar som gör att systemet blir långsamt eller låser sig vid avläsning, till exempel sådana som är anslutna via optiska HDMI-kablar för enkelriktad trafik eller adaptrar som inte släpper igenom DDC/CI. Detta gäller alla anslutna bildskärmar av samma modell. Blockerade bildskärmar kan inte styras via DDC/CI.
+Åsidosätt maximal DDC-volym
+Rapporterat värde
+Använd detta om bildskärmen rapporterar en felaktig maxvolym. Lämna tomt för att använda det rapporterade värdet.
+Förskjutning (minuter)
+En bock betyder bara att Twinkle Tray lyssnar efter ljusstyrketangenter. Många bärbara datorer hanterar tangenterna i den fasta programvaran, så att de aldrig når Twinkle Tray. Tryck på tangenten för att kontrollera att kortkommandot fungerar.

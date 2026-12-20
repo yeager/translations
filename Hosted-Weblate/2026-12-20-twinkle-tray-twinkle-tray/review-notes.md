@@ -1,0 +1,1 @@
+Twinkle Tray. Latest GitHub release v1.17.2 (2025-12-25). Reviewed and verified 67 pending entries. Preserved DDC/CI, VCP, hexadecimal codes, percentages and interpolation markers. Technical names and compounds account for spelling warnings.
