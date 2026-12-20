@@ -266,3 +266,7 @@ Android: 173/271 → 271/271 (98 nya). Fastlane: 0/21 → 21/21 (21 nya). Lint, 
 ## feedtv
 
 FeedTV: 20/123 → 123/123, 103 nya. Lint, stavning, TBX och markup kontrollerade. HTML-normalisering verifierad. Server verifierad. Release 4.0.3 (2026-07-29).
+
+## nickvision-cavalier
+
+App: 2/137 → 137/137, 135 kompletterade. Lint, stavning, TBX och platshållare kontrollerade. Server verifierad. Release 2024.1.0 (2024-01-04).
