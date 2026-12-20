@@ -234,3 +234,7 @@ Play services core: 386/422 → 422/422 (36 nya). FIDO: 28/50 → 50/50 (22 nya)
 ## maintainerr
 
 App: 1026/1134 → 1134/1134, 108 kompletterade. Lint, stavning, TBX, ICU och markup kontrollerade. Server verifierad. Release v3.34.0 (2026-12-09).
+
+## fediplan
+
+App: 0/103 → 103/103, 103 nya. JSON, lint, stavning, TBX och mallvariabler kontrollerade. Server verifierad. Release 1.0.2 (2025-05-21).
