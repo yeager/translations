@@ -1,0 +1,1 @@
+Maccy. Latest GitHub release 2.8.0 (2026-10-26). Pending strings reviewed and verified on Weblate. Keyboard symbols, placeholders, line breaks and shell commands preserved. Shell commands and product names are spelling exceptions.
