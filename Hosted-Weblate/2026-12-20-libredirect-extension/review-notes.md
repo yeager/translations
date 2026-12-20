@@ -1,0 +1,1 @@
+LibRedirect extension. Latest GitHub release v3.5.1 (2026-11-04). All 45 entries reviewed and server targets verified. HTML attributes, link and placeholders checked. Product names, technical attributes and compounds are spelling exceptions.
