@@ -298,3 +298,7 @@ App: 264/336 → 336/336 (72 kompletterade). GNOME-tillägg: 36/54 → 54/54 (18
 ## rainmeter
 
 Rainmeter: 191/346, 155 lokalt granskade inklusive 1 fuzzy. Weblate avvisar uppladdning med 403 eftersom ett separat bidragsavtal krävs. Inget avtal godkänt. Lint, stavning, TBX och platshållare kontrollerade. Release v5.0.1.5402 (2026-12-20).
+
+## digiresilience
+
+Desktop: 0/156 → 156/156, 156 nya. Lint, stavning och TBX kontrollerade. Server verifierad. Release v2.2.0 (2026-05-20).
