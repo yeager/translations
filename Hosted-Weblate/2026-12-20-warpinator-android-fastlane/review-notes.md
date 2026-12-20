@@ -1,0 +1,1 @@
+Warpinator for Android fastlane. Latest GitHub release v1.9 (2025-12-27). One untranslated description reviewed and verified on the server. URLs and line breaks checked. Product names and gruppkod are spelling exceptions.
