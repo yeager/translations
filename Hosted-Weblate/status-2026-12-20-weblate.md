@@ -322,3 +322,7 @@ Converse.js: 67 nya eller fuzzy-markerade strängar granskade och verifierade vi
 ## openswitcher
 
 OpenSwitcher: 98 strängar granskade och verifierade via API. PO-format, lint, TBX, struktur och stavning kontrollerade. Tekniska namn och formatfält bevarade. Senaste observerade pyatem-tagg 0.9.1.
+
+## dpo-voyager
+
+DPO Voyager: 73 gränssnittssträngar översatta och verifierade via API. Lint, struktur, TBX och stavning kontrollerade. Senaste release v0.69.0 (2026-12-01).
