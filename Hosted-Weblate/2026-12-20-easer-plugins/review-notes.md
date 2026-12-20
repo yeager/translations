@@ -1,0 +1,1 @@
+44 strängar. XML, lint, stavning, TBX och struktur kontrollerade. Stavningsundantag: WireGuard, Fjärr-IP, Widgettagg, taggavläsning. Server verifierad. Release v0.8.2.3 (2022-04-24); senaste commit 2026-07-21.

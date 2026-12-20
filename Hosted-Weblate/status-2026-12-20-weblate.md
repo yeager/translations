@@ -100,3 +100,7 @@ Translations: 462/539 → 539/539, 73 nya och 4 rättade. XML, lint, stavning, T
 ## Coverflow Alt-Tab
 
 Source: 74/148 översatta, 14 fuzzy. 60 nya och 14 rättade lokalt. PO, msgfmt, lint, stavning och TBX kontrollerade. Uppladdning blockerad av komponentlås (auto_lock_error, HTTP 403). Release v77 (2025-02-07).
+
+## Easer
+
+Plugins: 202/246 → 246/246, 31 nya, 13 rättade. XML, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Release v0.8.2.3 (2022-04-24).
