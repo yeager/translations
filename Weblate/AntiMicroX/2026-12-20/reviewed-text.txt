@@ -1,0 +1,23 @@
+"pktiuk" (sedan augusti 2020) Jag vill se till att det här mycket användbara programmet inte överges. Jag bestämde mig för att fortsätta underhålla projektet och göra det så tillgängligt som möjligt.
+
+"juliagoda" (mars 2018 till 2020) Jag ville bara kunna spela mina gamla favoritspel som saknade stöd för handkontroller. Jag hittade det här projektet, som kopplar tangentbords- och musknappar till anslutna handkontroller i Linux, och tyckte att det var det lämpligaste och mest aktuella. Eftersom utbudet av sådana program på nätet var dåligt och programmet inte gick att kompilera ordentligt bestämde jag mig för att rädda projektet. När jag väl hade gjort tillräckligt för att kunna spela tyckte jag att jag kunde dela koden med andra. Självklart ska all information om tidigare programmerare finnas kvar.
+
+"Ryochan7" (30 december 2012 till 2017) Jag har arbetat med AntiMicro på min fritid. Det som började som en förgrening av QJoyPad och ett sätt att lära mig ordentlig händelsestyrd programmering växte till något mycket större än jag först tänkt mig. Jag har ägnat mycket tid åt att lära mig nya tekniker, sätta mig in i emulering av tangentbord och mus och åt att banka huvudet i tangentbordet på fredagskvällarna. Sammantaget har det varit roligt och lärorikt.
+
+Behovet av programmet uppstod när jag använde liknande program i Windows för att spela spel utan inbyggt stöd för handkontroller. Det fanns några alternativ för Linux, men jag tyckte inte att något hade tillräcklig funktionalitet eller tillräckligt bra styrning i spelen för att jag skulle kunna njuta av dem med tangentbords- och musemulering. QJoyPad var det program jag främst hade använt, men det hade blivit föråldrat och saknade en del grundläggande funktioner som jag ansåg vara nödvändiga. Projektet var nedlagt och hade inte uppdaterats på flera år, så jag bestämde mig för att göra ett eget.
+
+Sedan dess har jag försökt ta reda på vad de andra programmen gör bra och sedan förbättra det. Jag har också upptäckt några fiffiga knep och lärt mig mer om hur vissa spel har implementerat stöd för handkontroller än jag någonsin hade velat veta. Även om det finns områden där programmet kan bli bättre tycker jag att det ger bäst styrning i äldre och en del nyare spel som saknar inbyggt stöd för handkontroller.
+
+Jag prioriterar inte längre utvecklingen av programmet lika högt. Det beror främst på att Steam Controller fungerar ganska bra för att spela datorspel jämfört med en Xbox 360-handkontroll. Det verkar dock fortfarande finnas skäl att behålla programmet ett tag till.
+
+---
+
+Den 24 maj 2016 flyttades projektet till https://github.com/AntiMicro/antimicro. Projektledningen övergick också från Travis (Ryochan7) till organisationen AntiMicro eftersom Travis hade andra intressen och prioriteringar.
+Därefter fortsatte juliagoda utvecklingen 2018 i antimicroX-projektet.
+
+Projektet flyttades senare igen, till https://github.com/AntiMicroX/antimicrox, och underhålls nu av organisationen AntiMicroX som skapades av pktiuk.
+<html><head/><body><p>antimicrox använder <a href="https://wiki.libsdl.org/CategoryGameController"><span style=" text-decoration: underline; color:#0057ae;">API för spelkontroller</span></a> från SDL 2 för att abstrahera olika handkontroller till en enhetlig standard. För att tilldela en knapp markerar du mappningscellen för rätt knapprad nedan. Tryck sedan på en knapp eller flytta en axel på handkontrollen, så uppdateras cellen med den fysiska knapp eller axel som används.</p><p>antimicrox använder den angivna mappningen för att spara en mappningssträng som läses in i SDL.</p></body></html>
+Tilldelningarna för knappen kunde inte rensas eftersom ingen tangentbordsknapp var tilldelad handkontrollen. Tilldela minst en tangentbordsknapp till handkontrollen.
+Den här profilen använder handkontrollernas GUID-nummer. Vill du ändra GUID-numren till UniqueID i filen så att du kan använda identiska handkontroller? En sådan äldre fil kan inte läsas in i antimicrox sedan version 2.25.
+Välj en fil att skriva loggar till
+Starta styrspakarna i en viss uppsättning. Värdet kan vara handkontrollens index, namn eller GUID
