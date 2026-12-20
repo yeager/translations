@@ -1,0 +1,1 @@
+77 strängar. XML, lint, stavning, TBX och platshållare kontrollerade. Stavningsundantag: Husky, liveaviseringar, pushaviseringar, federera och tekniska nycklar hideLiveNotifDesc/enableCrashHanlder. Server verifierad. Release 1.6.1 (2024-12-08); senaste commit 2026-10-29.
