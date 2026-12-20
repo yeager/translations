@@ -1,0 +1,1 @@
+Buffer. Latest repository tag 2026.2 (2026-12-06); no GitLab releases listed. Reviewed and verified 43 strings. Rust format placeholders, keyboard symbols and keyword separators checked. Technical names and units are spelling exceptions.
