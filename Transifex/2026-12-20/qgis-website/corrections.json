@@ -3418,10 +3418,10 @@
       "other": "The vector data obtained from NRCan and SNB was merged together, queried, and clipped for the final map area using the vector tools."
     },
     "target": {
-      "other": "Vektordata från NRCan och SNB sammanfogades, genomsöktes med frågor och klipptes till det slutliga kartområdet med vektorverktygen."
+      "other": "Vektordata från NRCan och SNB sammanfogades, bearbetades med frågor och klipptes till det slutliga kartområdet med vektorverktygen."
     },
     "previous_target": {
-      "other": "Vektordata från NRCan och SNB slogs samman, filtrerades med frågor och klipptes till kartområdet med vektorverktygen."
+      "other": "Vektordata från NRCan och SNB sammanfogades, genomsöktes med frågor och klipptes till det slutliga kartområdet med vektorverktygen."
     },
     "readback_verified": true
   },
@@ -45571,6 +45571,100 @@
     },
     "previous_target": {
       "other": "QGIS, tillsammans med GRASS-insticksprogrammet, erbjöd ett bra stöd och ett gott resultat för myndighetens riskbedömning av skogsbränder. Insticksprogrammet för GRASS erbjuder ett enkelt sätt använda GRASS genom QGIS. Eftersom QGIS enkelt kan öppna GRASS rasterformat så är integrationen sömlös och kartproduktionen enkel."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:0c2e7cca0bbcd751d2d457cac38d81dc",
+    "source": {
+      "other": "A comma-separated file obtained from SNB was imported to QGIS as a point layer using the Add Delimited Text Layer plugin, the Interpolation plugin was used to create an elevation raster that was then used to create a hillshade raster and elevation contour layer with the GDAL raster tools plugin."
+    },
+    "target": {
+      "other": "En kommaseparerad fil från SNB importerades till QGIS som ett punktlager med insticksmodulen Lägg till avgränsat textlager. Med interpoleringsmodulen skapades ett höjdraster som sedan användes för att skapa ett skuggningsraster och ett höjdkurvelager med insticksmodulen för GDAL:s rasterverktyg."
+    },
+    "previous_target": {
+      "other": "En kommaseparerad fil från SNB importerades till QGIS som ett punktlager med insticksmodulen för avgränsad text. Med interpoleringsmodulen skapades ett höjdraster som sedan användes för att skapa ett skuggningsraster och ett höjdkurvelager med insticksmodulen för GDAL-rasterverktyg."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:2c830414b3d907b52d3e44656d66ad0a",
+    "source": {
+      "other": "This article was contributed by Jarrett Totton in January 2013. Jarrett is a GIS Technologist living in Alberta, Canada."
+    },
+    "target": {
+      "other": "Artikeln skrevs av Jarrett Totton i januari 2013. Han är GIS-tekniker och bor i Alberta i Kanada."
+    },
+    "previous_target": {
+      "other": "Artikeln skrevs av Jarrett Totton i januari 2013. Jarrett är en GIS-teknolog från Alberta i Kanada."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:91dd45b68bac0d67f9baa1a0afecc8b8",
+    "source": {
+      "other": "With some trial and error I was able to produce an arcHYDRO like output from QGIS. Beginning with a USGS Hydrosheds DEM which was converted into a Regularized Spline with Tension using the GRASS functions inside QGIS and training by Helena Mitsova. The RST surface was analyzed this surface to find the catchments and flow paths, and resulting vector topologies were cleaned up in QGIS to generate the Hydrologic network and also to build up the attribute tables."
+    },
+    "target": {
+      "other": "Efter en del försök och misstag kunde jag skapa resultat liknande dem från arcHYDRO i QGIS. Jag började med en digital höjdmodell från USGS Hydrosheds som omvandlades till en regulariserad spline med spänning med hjälp av GRASS-funktionerna i QGIS och utbildning av Helena Mitsova. Ytan analyserades för att hitta avrinningsområden och flödesvägar. De resulterande vektortopologierna rensades i QGIS för att skapa det hydrologiska nätverket och bygga upp attributtabellerna."
+    },
+    "previous_target": {},
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:ef7458535730536d00ed580b367752b9",
+    "source": {
+      "other": "This network was ranked by r.stream extension in GRASS to build Hortons and Hacks stream ordering. Then a distance to outlet surface grid was generated and analyzed by zonal statistics to find the farthest point. Next, r.drain in GRASS to trace a time of concentration line. Finally v.net in GRASS was used to build a network of pour points, flow paths, TOC paths, and HMDP for each watershed. In this workflow, the QGIS tool attribute by location was invaluable."
+    },
+    "target": {
+      "other": "Nätverket rangordnades med r.stream-tillägget i GRASS enligt Hortons och Hacks system för vattendragsordning. Sedan skapades ett raster över avståndet till utloppet och analyserades med zonstatistik för att hitta den längst bort belägna punkten. Därefter användes r.drain i GRASS för att spåra en linje för koncentrationstiden. Slutligen användes v.net i GRASS för att bygga ett nätverk av utloppspunkter, flödesvägar, TOC-vägar och HMDP för varje avrinningsområde. I detta arbetsflöde var QGIS-verktyget för attribut efter läge ovärderligt."
+    },
+    "previous_target": {},
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:219d8589156de46edbe95f155469d6c6",
+    "source": {
+      "other": "After the basic hydrologic network was finished I used UN FAO soils database with table joins to classify soils. Then using query functions in QGIS the FAO soils were converted to USDA soils. A previously downloaded USGS ETM7+ grid was classified with the i.cluser and r.maxlik in GRASS into a NLCD grid. By using reclassification tables I converted the landcover to Manning\\'s n-value grid for overland flow. Finally I wrote a lookup table in r.mapcalc and merged the soil and landcover grids into and NRCS TR-55 curve numbers following the arcHYDRO methodology."
+    },
+    "target": {
+      "other": "När det grundläggande hydrologiska nätverket var klart använde jag FN:s och FAO:s jordartsdatabas och tabellsammanfogningar för att klassificera jordarterna. Med frågefunktionerna i QGIS omvandlades sedan FAO:s jordartsklasser till USDA:s. Ett tidigare nedladdat USGS-raster för ETM7+ klassificerades med i.cluster och r.maxlik i GRASS till ett NLCD-raster. Med omklassificeringstabeller omvandlade jag marktäcket till ett raster med Mannings n-värden för ytavrinning. Slutligen skrev jag en uppslagstabell i r.mapcalc och slog samman jordarts- och marktäckesrastren till kurvtal enligt NRCS TR-55 med metoden från arcHYDRO."
+    },
+    "previous_target": {},
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:22a17514ede29c442487669ee8907e6f",
+    "source": {
+      "other": "To create the rainfall grids I performed statistical analysis on GHCN tables to find rainfall depths for design storms of 1,2,5,10,50,100 year returns. Then I downloaded a free sample grid of PRISM for China and assuming a linear relationship, converted average cell values to maximum cell values in order to build maximum rainfall intensity grids."
+    },
+    "target": {
+      "other": "För att skapa regnrastret gjorde jag en statistisk analys av GHCN-tabeller för att bestämma nederbördsdjup för dimensionerande regn med återkomsttider på 1, 2, 5, 10, 50 och 100 år. Sedan laddade jag ned ett kostnadsfritt exempelraster från PRISM för Kina och omvandlade, med antagandet att sambandet var linjärt, cellernas medelvärden till maximivärden för att skapa raster över maximal regnintensitet."
+    },
+    "previous_target": {},
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:3ca26b45eec6e176a664e06a27e20c4c",
+    "source": {
+      "other": "I began using QGIS out of desperation for lack of arcMAP but now I never want to go back. The investment of time in FOSS is worthwhile because you can take it with you to any job. The combination of GRASS QGIS PostGIS gives you the full functionality of expensive GIS systems. The online learning resources provided were as valuable as the actual software. I was able to learn QGIS fast enough to produce a great project in a fast based real world industry environment."
+    },
+    "target": {
+      "other": "Jag började använda QGIS av desperation när jag saknade arcMAP, men nu vill jag aldrig gå tillbaka. Tiden jag lägger på fri programvara med öppen källkod är väl värd det, eftersom jag kan ta med mig kunskaperna till vilket jobb som helst. Kombinationen av GRASS, QGIS och PostGIS ger samma fulla funktionalitet som dyra GIS-system. Utbildningsmaterialet på nätet var lika värdefullt som själva programvaran. Jag lärde mig QGIS tillräckligt snabbt för att genomföra ett utmärkt projekt i en tidspressad branschmiljö."
+    },
+    "previous_target": {},
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:49bfc253239005f31a93f5fba9ecf7f0",
+    "source": {
+      "other": "Success"
+    },
+    "target": {
+      "other": "Resultat"
+    },
+    "previous_target": {
+      "other": "Lyckades"
     },
     "readback_verified": true
   }
