@@ -1,0 +1,1 @@
+99 strängar. XML, lint, stavning, TBX och platshållare kontrollerade. Stavningsundantag: SV, hPa, mph och bitcoinappen. Server verifierad. Senaste publicerade release v4.4 (2017-05-06), senaste commit 2026-12-01.

@@ -84,3 +84,7 @@ Frontend: 981/1016 → 1016/1016, 35 nya, 0 rättade. JSON, lint, stavning, TBX 
 | settings-strings | 1696/1705 → 1705/1705 | 9 | Verifierad |
 
 XML, lint, stavning, TBX och struktur kontrollerade. Release core-1.0.73 (2026-12-18).
+
+## Good Weather
+
+Strings: 30/129 → 129/129, 99 nya, 0 rättade. XML, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Release v4.4 (2017-05-06).
