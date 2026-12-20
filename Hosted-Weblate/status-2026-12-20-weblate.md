@@ -152,3 +152,5 @@ Browser Emulator: 715/747 → 747/747, 32 nya. PO, msgfmt, lint, stavning och TB
 ## PySolFC
 
 UI: 1353/1384 → 1384/1384, 15 nya och 16 rättade. Games: 1867/1868 → 1868/1868, 1 ny. PO, msgfmt, lint, stavning och TBX kontrollerade. Server verifierad. Release 3.7.0 (2026-11-02). UI har 12 befintliga acceleratorfel och 8 varningar utanför ändringsmängden.
+
+PySolFC UI kompletterat med rättning av de 12 befintliga nordiska acceleratorfelen. 0 lintfel återstår, 8 äldre varningar. Server verifierad.
