@@ -250,3 +250,7 @@ Strängar: 635/733 → 733/733, 98 nya. Butik: 0/3 → 3/3, 3 nya. Lint, stavnin
 ## clio-audiobook-player
 
 Strängar: 132/257 → 257/257, 125 nya. Lint, stavning, TBX och formatplatshållare kontrollerade. Server verifierad. Release v1.0.8 (2026-12-03).
+
+## harbour-meteoswiss
+
+Översättningar: 78/207 → 207/207, 129 nya. Lint, stavning, TBX, platshållare och datumformat kontrollerade. Server verifierad. Release v3.0.0-1 (2025-08-08).
