@@ -162,3 +162,7 @@ App: 69 strängar, Androidbutik: 3, iOS-butik: 5, skärmbilder: 4. JSON/butikste
 ## PacoPlay
 
 Main website: 114/183 → 183/183, 68 nya och 1 rättad. JSON, lint, stavning och TBX kontrollerade. Svensk länk verifierad, server verifierad. Ingen GitHub-release publicerad.
+
+## Cheatsheets
+
+En i18n JSON: 0/37 → 37/37, 37 nya. JSON, lint, stavning och TBX kontrollerade. Server verifierad. Release v0.4.0+9 (2026-02-02).
