@@ -202,3 +202,7 @@ KOReader: 4583/4609 → 4609/4609, 26 nya. PO, msgfmt, lint, stavning och TBX ko
 ## Energize
 
 App: 254/302 → 302/302, 47 nya och 1 rättad. Fastlane: 0/33 → 33/33, 33 nya. JSON, lint, stavning och TBX kontrollerade. Server verifierad. Release v0.15.0 (2026-10-17).
+
+## Rust Coreutils
+
+Install: 58/59 → 59/59, 1 ny, verifierad. Join: 30/32, 2 lokalt granskade, uppladdning blockerad av Weblate-lås (403). Release 0.13.0 (2026-11-20). JSON, lint, stavning och TBX kontrollerade.
