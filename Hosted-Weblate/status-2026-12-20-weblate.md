@@ -326,3 +326,7 @@ OpenSwitcher: 98 strängar granskade och verifierade via API. PO-format, lint, T
 ## dpo-voyager
 
 DPO Voyager: 73 gränssnittssträngar översatta och verifierade via API. Lint, struktur, TBX och stavning kontrollerade. Senaste release v0.69.0 (2026-12-01).
+
+## cuppa
+
+Cuppa: 4 macOS-strängar, 36 hjälprader och 32 Android-butikssträngar verifierade via API. Mobilappen var redan komplett. Lint, struktur, TBX och stavning kontrollerade. Senaste release 1.10.1 (2026-03-17).
