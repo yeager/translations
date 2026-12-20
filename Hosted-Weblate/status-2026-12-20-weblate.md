@@ -390,3 +390,7 @@ Blockerat från översättningsuppladdning. Källtexten beskriver döljning av p
 ## inklewriter
 
 Inklewriter: 168 frontendposter och 19 backendposter verifierade via API. Lint, struktur, TBX och stavning kontrollerade.
+
+## openmoneybox
+
+OpenMoneyBox: 2 skrivbordsposter, 69 Android-poster och 39 F-Droid-poster verifierade via API. Lint, struktur, TBX och stavning kontrollerade. Versionsnummer och länkar bevarade.
