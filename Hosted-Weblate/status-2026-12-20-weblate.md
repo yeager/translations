@@ -218,3 +218,7 @@ App: 343/420 → 420/420, 77 kompletterade. JSON, lint, stavning, TBX, platshål
 ## debian-reference
 
 Glossary: 14/101 → 101/101, 87 nya och 2 rättade. TBX, lint och stavning kontrollerade. Server verifierad. Weblate saknar separat engelsk källfil för ordlistan; källtermer hämtade från API. Ingen verifierbar release för den lokala Weblate-komponenten.
+
+## komikku-app
+
+Komikku: 167/216 → 216/216, 49 kompletterade. Anikku: 162/206 → 206/206, 44 kompletterade. JSON, lint, stavning, TBX och platshållare kontrollerade. Server verifierad. Release Komikku v1.14.2 (2026-12-05), Anikku v0.2.0 (2026-09-11).
