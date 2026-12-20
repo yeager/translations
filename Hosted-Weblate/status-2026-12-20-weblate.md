@@ -108,3 +108,7 @@ Plugins: 202/246 → 246/246, 31 nya, 13 rättade. XML, lint, stavning, TBX och 
 ## Escapepod
 
 Android App: 178/209 → 209/209, 29 nya och 2 rättade. Play Store metadata: 1/58 → 58/58, 57 nya. Lint, stavning, TBX och struktur kontrollerade. Server verifierad. Release v1.6.9 (2026-11-15).
+
+## Irregular Expressions
+
+Strings: 13/79 → 79/79, 66 nya, 0 rättade. XML, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Release 2.6.1 (2021-07-31).
