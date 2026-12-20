@@ -1,0 +1,1 @@
+LiberaForms public-form. Latest Codeberg release v4.11.2. All 24 untranslated strings reviewed. Placeholder names and product names account for spelling warnings. Server files and unit targets checked after upload.
