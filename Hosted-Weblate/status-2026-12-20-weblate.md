@@ -314,3 +314,7 @@ Main: 1/101 → 101/101, 100 nya. Lint, stavning, TBX och URL-mönster kontrolle
 ## neo-backup
 
 Neo Backup: 33 nya gränssnittssträngar och 48 historiska ändringsloggar översatta. Båda komponenterna verifierade via API. Lint och strukturkontroller godkända, TBX och stavning granskade. Tekniska namn och versionsnummer bevarade. Senaste GitHub-release 8.4.0-1 (2026-11-27).
+
+## conversejs
+
+Converse.js: 67 nya eller fuzzy-markerade strängar granskade och verifierade via API. Lint, struktur, TBX och stavning kontrollerade. %1$s och %2$d bevarade. Senaste release v14.0.1 (2026-10-17).
