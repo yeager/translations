@@ -362,3 +362,7 @@ Efterkontroll: kvarvarande svenska ordlistetermer verifierade via API med lint, 
 ## neo-backup
 
 Efterkontroll: kvarvarande svenska ordlistetermer verifierade via API med lint, struktur, TBX och stavningskontroll. Se respektive komponentrapport.
+
+## bellepoule
+
+BellePoule: 120 poster verifierade via API. Lint, PO-format, TBX och stavning kontrollerade. Senaste observerade tagg v5.8.0, ingen GitHub-release publicerad.
