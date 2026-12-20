@@ -1,0 +1,1 @@
+RedNotebook desktop. Latest release v2.43 (2026-10-01). Reviewed and verified 57 pending entries. Preserved placeholders, markup, line breaks and accelerators. Changed the Open accelerator to a non-nordic character. Full-file lint has 13 warnings in pre-existing strings, including punctuation and a typo; these need a separate line review. No lint errors remain.
