@@ -120,3 +120,7 @@ Strings: 13/79 → 79/79, 66 nya, 0 rättade. XML, lint, stavning, TBX och struk
 ## Komikku
 
 Main: 603/661 → 661/661, 58 nya. PO, msgfmt, lint, stavning och TBX kontrollerade. Identiska pluralformer för kapitel är korrekta. Server verifierad. Release v51.8.0 (2026-12-20).
+
+## Keycord
+
+Keycord: 1084/1126 → 1126/1126, 42 nya. PO, msgfmt, lint, stavning och TBX kontrollerade. Server verifierad. Release v0.9.14 (2026-10-09).
