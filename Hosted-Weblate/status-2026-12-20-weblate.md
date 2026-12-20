@@ -426,3 +426,7 @@ NovaDial: 181 poster verifierade via API. Lint, struktur och TBX kontrollerade. 
 ## container-tab-groups
 
 Container Tab Groups: 175 poster verifierade via API. Lint, struktur, TBX och stavning kontrollerade. Webbläsarinställningar och platshållare bevarade.
+
+## capbattleship
+
+CAP Pirate Battleship: genomgången omfattar direkta stridskommandon och vapenterminologi. Ingen översättning skickad. Original och inventering sparade för dokumentation.
