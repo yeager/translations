@@ -65,3 +65,7 @@ Kontroller per komponent finns i respektive arkivmapp. l10n-lint, hunspell-sv, s
 | settings-pins | 1/8 → 8/8 | 7 | Verifierad |
 | settings-advanced | 1/10 → 10/10 | 9 | Verifierad |
 | preview-popup | 6/13 → 13/13 | 7 | Verifierad |
+
+## Mental Math
+
+Android App: 72/157 → 157/157, 85 nya, 0 rättade. XML, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Release v31 (2026-12-01). Inga blockerare.
