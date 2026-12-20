@@ -270,3 +270,7 @@ FeedTV: 20/123 → 123/123, 103 nya. Lint, stavning, TBX och markup kontrollerad
 ## nickvision-cavalier
 
 App: 2/137 → 137/137, 135 kompletterade. Lint, stavning, TBX och platshållare kontrollerade. Server verifierad. Release 2024.1.0 (2024-01-04).
+
+## birthday-adapter
+
+Strings: 33/154 → 154/154 (121 nya). Help: 0/15 → 15/15. About: 0/6 → 6/6 (inklusive 5 rättade förslag). Lint, stavning, TBX, pluraler och markup kontrollerade. En sammansättningsvarning och HTML-normalisering dokumenterade. Server verifierad. Release v4.0 (2026-12-09).
