@@ -350,3 +350,7 @@ Tagger: appkomponenten var komplett. 167 dokumentationsposter översatta och ver
 ## yokai
 
 Yokai: 106 poster översatta och verifierade via API. Pluralformen var komplett. Lint, struktur, TBX och stavning kontrollerade.
+
+## yokai
+
+Efterkontroll: kvarvarande svenska ordlistetermer verifierade via API med lint, struktur, TBX och stavningskontroll. Se respektive komponentrapport.
