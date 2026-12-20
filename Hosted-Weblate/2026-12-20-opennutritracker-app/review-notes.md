@@ -1,0 +1,1 @@
+OpenNutriTracker. Latest GitHub release v2.7.0 (2026-11-09). Reviewed and verified 73 strings, including privacy disclosure and ICU plurals. Placeholders and line breaks checked. Product names and ICU syntax are spelling exceptions.
