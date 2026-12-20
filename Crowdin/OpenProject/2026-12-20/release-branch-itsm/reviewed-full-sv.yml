@@ -1,0 +1,150 @@
+---
+sv:
+  activerecord:
+    attributes:
+      itsm/email_message:
+        direction: Riktning
+        from_address: Avsändare
+        journal: Journal
+        message_id: Meddelande-ID
+        status: Status
+        subject: Ämne
+      itsm/email_thread:
+        recipients: Mottagare
+        requester_email: Beställarens e-postadress
+        requester_name: Beställarens namn
+        work_package: Arbetspaket
+      itsm/incoming_mailbox:
+        active: Aktiv
+        aliases: Kända e-postadresser
+        email: E-postadress
+        mail_server: IMAP-server
+        password: Lösenord
+        project: Projekt
+        username: Användarnamn
+      itsm/mail_server:
+        encryption: Kryptering
+        host: Servernamn
+        incoming_mailboxes: Inkommande brevlådor
+        name: Namn
+        outgoing_mailboxes: Utgående brevlådor
+        port: Port
+        protocol: Protokoll
+      itsm/outgoing_mailbox:
+        mail_server: SMTP-server
+        password: Lösenord
+        project: Projekt
+        sender_email: Avsändarens e-postadress
+        sender_name: Avsändarens namn
+        username: Användarnamn
+    errors:
+      models:
+        itsm/email_message:
+          delivery_failed: "E-postmeddelandet kunde inte skickas."
+          delivery_rejected: "SMTP-servern avvisade e-postmeddelandet."
+          not_delivered: "E-postmeddelandet skickades inte eftersom alla mottagare är blockerade eller e-postgränsen har nåtts."
+          unexpected_error: "E-postmeddelandet kunde inte skickas på grund av ett oväntat fel."
+        itsm/email_thread:
+          address_not_allowed: "SMTP-serverns adress är inte tillåten."
+          no_outgoing_mailbox: "Projektet saknar en utgående brevlåda."
+          too_many_confirmations: "För många bekräftelser har nyligen skickats till beställaren."
+          unreachable: "Det gick inte att nå SMTP-servern."
+        itsm/incoming_mailbox:
+          attributes:
+            base:
+              address_not_allowed: "E-postservern motsvarar en blockerad adress. Om den körs i ett internt nätverk kan du tillåta dess IP-adress via miljövariabeln OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST."
+              authentication_failed: "E-postservern nekade inloggningen: %{server_message}"
+              fetch_in_progress: "Brevlådan kontrolleras redan."
+              inactive: "Brevlådan är pausad."
+              processing_failed: "E-postmeddelandena kunde inte bearbetas. De ligger kvar i brevlådan och bearbetas på nytt. Kontrollera OpenProjects arbetstagarloggar för mer information."
+              reply_not_added: "Ett svar kunde inte läggas till i arbetspaketet, till exempel för att servicedeskanvändaren saknar rätt att kommentera det. Meddelandet ligger kvar i brevlådan och behandlas på nytt. Kontrollera OpenProjects arbetstagarloggar för mer information."
+              server_error: "E-postservern returnerade ett fel: %{server_message}"
+              timeout: "E-postservern slutade svara."
+              tls_failed: "Det gick inte att upprätta en säker anslutning till e-postservern. Kontrollera dess certifikat."
+              unreachable: "Det gick inte att nå e-postservern."
+              work_package_not_created: "Det gick inte att skapa något arbetspaket från ett e-postmeddelande, till exempel för att ett obligatoriskt anpassat fält saknar standardvärde. Meddelandet ligger kvar i brevlådan och behandlas på nytt. Kontrollera OpenProjects arbetstagarloggar för mer information."
+    models:
+      itsm/email_message:
+        one: E-postmeddelande
+        other: E-postmeddelanden
+      itsm/email_thread:
+        one: E-posttråd
+        other: E-posttrådar
+      itsm/helpdesk_role:
+        {"one":"Servicedeskroll","other":"Servicedeskroller"}
+      itsm/incoming_mailbox:
+        one: Inkommande brevlåda
+        other: Inkommande brevlådor
+      itsm/mail_server:
+        one: E-postserver
+        other: E-postservrar
+      itsm/outgoing_mailbox:
+        one: Utgående brevlåda
+        other: Utgående brevlådor
+  itsm:
+    admin:
+      description: "Aktiverar möjligheten att skapa arbetspaket från e-post som hämtas via en IMAP-server och besvara dem via en SMTP-server."
+      enable_helpdesk: "Aktivera servicedesk för den här instansen"
+      helpdesk_not_enabled: "Servicedesk kunde inte aktiveras eftersom rollen eller användaren inte kunde skapas: %{reason}"
+      helpdesk_set_by_environment: "Funktionen servicedesk styrs av en miljövariabel och kan inte ändras här."
+      imap_server_configuration_component:
+        description: "Konfigurera IMAP-servern för att omvandla inkommande e-post till arbetspaket."
+        edit: "Redigera IMAP-serverns konfiguration"
+        title: "Konfiguration av IMAP-server"
+      mail_servers: "E-postservrar"
+      port: "Port"
+      server_configuration_form:
+        encryption: "Kryptering"
+        imap:
+          instruction: "Konfigurera IMAP-servern för att omvandla inkommande e-post till arbetspaket. OpenProject har ingen mekanism som stoppar förfalskade avsändaradresser. Se till att e-postservern kontrollerar SPF, DKIM och DMARC och sätter meddelanden som inte klarar kontrollerna i karantän."
+          title: "Konfiguration av IMAP-server"
+        name: "Servernamn"
+        port: "Serverport"
+        smtp:
+          instruction: "Konfigurera SMTP-servern för att besvara e-post direkt från arbetspaketens aktivitet."
+          title: "Konfiguration av SMTP-server"
+      smtp_server_configuration_component:
+        description: "Konfigurera SMTP-servern för att besvara e-post direkt från arbetspaketens aktivitet."
+        edit: "Redigera SMTP-serverns konfiguration"
+        title: "Konfiguration av SMTP-server"
+    helpdesk_mailer:
+      confirmation:
+        greeting: "Hej %{name},"
+        received: "vi har tagit emot din begäran ”%{subject}” och registrerat den som %{id}."
+        reply: "Svara på det här meddelandet om du vill lägga till information i din begäran."
+    inbound_emails:
+      not_attached: "Inte bifogade: %{files}"
+      not_attached_reasons:
+        failed: kunde inte sparas
+        file_too_large: större än %{size}
+        not_allowed: bilagor tillåts inte i det här arbetspaketet
+        not_allowlisted: filtypen är inte tillåten
+    project_settings:
+      forms:
+        incoming_mail_configuration_form_component:
+          email_caption: "Brevlådans e-postadress används i fältet `reply_to` i utgående meddelanden."
+          incoming_email: "Inkommande e-post"
+          incoming_email_description: "Konfigurera en IMAP-brevlåda för inkommande e-post. OpenProject lämnar meddelanden som inte kan bearbetas i inkorgen. Projektadministratörerna ansvarar för att hantera dem."
+        outgoing_mail_configuration_form_component:
+          outgoing_email: "Utgående e-post"
+          outgoing_email_description: "Ange uppgifterna för en SMTP-server för utgående e-post."
+          sender_email_caption: "Brevlådans e-postadress visas som avsändaradress för utgående meddelanden."
+      helpdesk_component:
+        helpdesk_disabled: "Servicedesk är avstängd för hela instansen. Kontakta systemadministratören."
+        mail_server_configuration_missing: "Konfigurationen av IMAP- och SMTP-servrarna är ofullständig eller saknas. Kontakta systemadministratören."
+        mailbox_configuration: "Brevlådekonfiguration"
+      incoming_mail_configuration_component:
+        description: "Konfigurera en IMAP-brevlåda för inkommande e-post."
+        edit: "Redigera konfigurationen för inkommande e-post"
+        title: "Inkommande e-post"
+      outgoing_mail_configuration_component:
+        description: "Konfigurera en SMTP-brevlåda för utgående e-post."
+        edit: "Redigera konfigurationen för utgående e-post"
+        title: "Utgående e-post"
+  label_email_without_subject: "(inget ämne)"
+  label_email_without_text: "(ingen text)"
+  label_helpdesk: Servicedesk
+  label_helpdesk_role: "Servicedesk"
+  label_helpdesk_user: "Servicedeskanvändare"
+  permission_manage_helpdesk: Hantera servicedesk
+  project_module_helpdesk: Servicedesk

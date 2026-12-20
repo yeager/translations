@@ -1,0 +1,56 @@
+1543609 root -> itsm -> admin -> description: Enables the functionality to create work packages by sending emails using an IMAP server and reply to those using an SMTP server.
+1543613 root -> itsm -> admin -> helpdesk_set_by_environment: The help desk feature is set by an environment variable and not changeable here.
+1543615 root -> itsm -> admin -> imap_server_configuration_component -> description: Configure the IMAP server to transform incoming emails to work packages.
+1543617 root -> itsm -> admin -> imap_server_configuration_component -> edit: Edit IMAP server configuration
+1543619 root -> itsm -> admin -> imap_server_configuration_component -> title: IMAP server configuration
+1543621 root -> itsm -> admin -> mail_servers: Mail servers
+1543623 root -> itsm -> admin -> smtp_server_configuration_component -> description: Configure the SMTP server to reply emails directly from the work packages activity.
+1543625 root -> itsm -> admin -> smtp_server_configuration_component -> edit: Edit SMTP server configuration
+1543627 root -> itsm -> admin -> smtp_server_configuration_component -> title: SMTP server configuration
+1551039 root -> itsm -> admin -> enable_helpdesk: Enable help desk in this instance
+1551041 root -> itsm -> admin -> port: Port
+1551043 root -> itsm -> admin -> server_configuration_form -> encryption: Encryption
+1551045 root -> itsm -> admin -> server_configuration_form -> imap -> instruction: Configure the IMAP server to transform incoming emails to work packages. Note that OpenProject has no mechanism to stop email spoofing, please, ensure that the configured mail server performs SPF, DKIM, and DMARC checks, and quarantines emails that fail them.
+1551047 root -> itsm -> admin -> server_configuration_form -> imap -> title: IMAP server configuration
+1551049 root -> itsm -> admin -> server_configuration_form -> name: Server name
+1551051 root -> itsm -> admin -> server_configuration_form -> port: Server port
+1551053 root -> itsm -> admin -> server_configuration_form -> smtp -> instruction: Configure the SMTP server to reply emails directly from the work packages activity.
+1551055 root -> itsm -> admin -> server_configuration_form -> smtp -> title: SMTP server configuration
+1551533 root -> activerecord -> models -> itsm/helpdesk_role: {'one': 'Help desk role', 'other': 'Help desk roles'}
+1551535 root -> itsm -> admin -> helpdesk_not_enabled: The help desk could not be turned on, because its role or user could not be created: %{reason}
+1551537 root -> label_helpdesk_role: Help desk
+1551539 root -> label_helpdesk_user: Help desk
+1551967 root -> activerecord -> errors -> models -> itsm/incoming_mailbox -> attributes -> base -> address_not_allowed: The mail server resolves to a blocked address. If it runs on an internal network, allow its IP via the OPENPROJECT_SSRF__PROTECTION__IP__ALLOWLIST environment variable.
+1551969 root -> activerecord -> errors -> models -> itsm/incoming_mailbox -> attributes -> base -> authentication_failed: The mail server rejected the login: %{server_message}
+1551971 root -> activerecord -> errors -> models -> itsm/incoming_mailbox -> attributes -> base -> fetch_in_progress: The mailbox is already being checked.
+1551973 root -> activerecord -> errors -> models -> itsm/incoming_mailbox -> attributes -> base -> inactive: The mailbox is paused.
+1551975 root -> activerecord -> errors -> models -> itsm/incoming_mailbox -> attributes -> base -> server_error: The mail server returned an error: %{server_message}
+1551977 root -> activerecord -> errors -> models -> itsm/incoming_mailbox -> attributes -> base -> timeout: The mail server stopped responding.
+1551979 root -> activerecord -> errors -> models -> itsm/incoming_mailbox -> attributes -> base -> tls_failed: No secure connection to the mail server could be established. Check its certificate.
+1551981 root -> activerecord -> errors -> models -> itsm/incoming_mailbox -> attributes -> base -> unreachable: The mail server could not be reached.
+1552457 root -> activerecord -> errors -> models -> itsm/email_message -> delivery_failed: The email could not be sent.
+1552459 root -> activerecord -> errors -> models -> itsm/email_message -> delivery_rejected: The SMTP server rejected the email.
+1552461 root -> activerecord -> errors -> models -> itsm/email_message -> not_delivered: The email was not sent because all recipients are blocked or the email limit is reached.
+1552463 root -> activerecord -> errors -> models -> itsm/email_thread -> address_not_allowed: The SMTP server address is not allowed.
+1552465 root -> activerecord -> errors -> models -> itsm/email_thread -> no_outgoing_mailbox: The project has no outgoing mailbox.
+1552467 root -> activerecord -> errors -> models -> itsm/email_thread -> too_many_confirmations: Too many confirmations were sent to the requester recently.
+1552469 root -> activerecord -> errors -> models -> itsm/email_thread -> unreachable: The SMTP server could not be reached.
+1552471 root -> itsm -> helpdesk_mailer -> confirmation -> greeting: Hello %{name},
+1552473 root -> itsm -> helpdesk_mailer -> confirmation -> received: we have received your request "%{subject}" and recorded it as %{id}.
+1552475 root -> itsm -> helpdesk_mailer -> confirmation -> reply: To add information to your request, reply to this email.
+1555471 root -> activerecord -> errors -> models -> itsm/email_message -> unexpected_error: The email could not be sent because of an unexpected error.
+1561321 root -> itsm -> project_settings -> incoming_mail_configuration_component -> description: Configure an IMAP mailbox for incoming emails.
+1561323 root -> itsm -> project_settings -> incoming_mail_configuration_component -> edit: Edit incoming mail configuration
+1561325 root -> itsm -> project_settings -> incoming_mail_configuration_component -> title: Incoming email
+1561329 root -> itsm -> project_settings -> outgoing_mail_configuration_component -> description: Configure an SMTP mailbox for outgoing emails.
+1561331 root -> itsm -> project_settings -> outgoing_mail_configuration_component -> edit: Edit outgoing mail configuration
+1561333 root -> itsm -> project_settings -> outgoing_mail_configuration_component -> title: Outgoing email
+1564679 root -> itsm -> project_settings -> forms -> incoming_mail_configuration_form_component -> email_caption: The email address of this mailbox will be used to set the `reply_to` header of outgoing emails.
+1564681 root -> itsm -> project_settings -> forms -> incoming_mail_configuration_form_component -> incoming_email: Incoming email
+1564683 root -> itsm -> project_settings -> forms -> incoming_mail_configuration_form_component -> incoming_email_description: Configure an IMAP mailbox as incoming email. Please note that OpenProject leaves non-processable emails in the inbox and it is the project administrators responsibility to process left-over emails.
+1564685 root -> itsm -> project_settings -> forms -> outgoing_mail_configuration_form_component -> outgoing_email: Outgoing email
+1564687 root -> itsm -> project_settings -> forms -> outgoing_mail_configuration_form_component -> outgoing_email_description: Configure an SMTP server details as outcoming emails.
+1564689 root -> itsm -> project_settings -> forms -> outgoing_mail_configuration_form_component -> sender_email_caption: The email address of this mailbox will be visible as the sending address for outgoing emails.
+1564691 root -> itsm -> project_settings -> helpdesk_component -> helpdesk_disabled: The help desk functionality is disabled for the whole instance. Please contact your system administrator.
+1564693 root -> itsm -> project_settings -> helpdesk_component -> mail_server_configuration_missing: The configuration of IMAP and SMTP mail servers is incomplete or missing. Please contact your system administrator.
+1564695 root -> itsm -> project_settings -> helpdesk_component -> mailbox_configuration: Mailbox configuration
