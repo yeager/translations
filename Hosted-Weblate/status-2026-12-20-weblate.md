@@ -178,3 +178,7 @@ Web: 72/83 → 83/83, 11 nya. Mobile: 178/210 → 210/210, 32 nya. JSON, lint, s
 ## Club-1
 
 WebDAV Drive: 0/57 → 57/57, 57 nya. JSON, ICU, lint, stavning och TBX kontrollerade. Server verifierad. Ingen GitHub-release publicerad.
+
+## Lexica
+
+Strings: 83/149 → 149/149, 50 nya och 16 rättade. App metadata har ett tomt videofält utan synlig text. XML, lint, stavning och TBX kontrollerade. Server verifierad. Release v3.13.1 (2024-07-23).
