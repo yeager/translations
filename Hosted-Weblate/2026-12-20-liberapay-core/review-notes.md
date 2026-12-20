@@ -1,0 +1,1 @@
+39 strängar. PO, msgfmt, lint, stavning och TBX kontrollerade. 21 äldre lintvarningar kvarstår. Server verifierad. Ingen publicerad GitHub-release, senaste commit 2026-11-07. PO-huvudets metadata saknas i serverfilen.

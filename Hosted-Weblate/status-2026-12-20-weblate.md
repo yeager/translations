@@ -190,3 +190,7 @@ Strings: 300/372 → 372/372, 70 nya och 2 rättade. XML, lint, stavning och TBX
 ## PlayHex
 
 App: 2031/2088 → 2088/2088, 57 nya. JSON, lint, stavning, TBX och platshållare kontrollerade. Server verifierad. Ingen publicerad GitHub-release.
+
+## Liberapay
+
+Core: 1585/1624 → 1624/1624, 39 kompletterade. PO, msgfmt, lint, stavning och TBX kontrollerade. Server verifierad. 21 äldre lintvarningar samt saknade PO-huvudfält dokumenterade. Ingen GitHub-release publicerad.
