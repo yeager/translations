@@ -334,3 +334,7 @@ Cuppa: 4 macOS-strängar, 36 hjälprader och 32 Android-butikssträngar verifier
 ## dnsnet
 
 DNSNet: 53 appsträngar och en ordlisteterm verifierade via API. En tom källsträng för översättarkrediter lämnades orörd. Lint, struktur, TBX och stavning kontrollerade. Ordlistans export gav tidsgräns, den ändrade termen verifierades direkt via API. Senaste release 1.3.17 (2026-10-08).
+
+## parlatype
+
+Parlatype: 127 strängar inklusive sex pluralposter granskade och verifierade via API. Lint, PO-format, TBX och stavning kontrollerade. Senaste release v4.3 (2025-07-01).
