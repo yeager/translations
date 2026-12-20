@@ -206,3 +206,7 @@ App: 254/302 → 302/302, 47 nya och 1 rättad. Fastlane: 0/33 → 33/33, 33 nya
 ## Rust Coreutils
 
 Install: 58/59 → 59/59, 1 ny, verifierad. Join: 30/32, 2 lokalt granskade, uppladdning blockerad av Weblate-lås (403). Release 0.13.0 (2026-11-20). JSON, lint, stavning och TBX kontrollerade.
+
+## urlcheck
+
+App: 314/353 → 353/353, 38 nya och 1 rättad. Butik: 1/32 → 32/32, 31 nya. JSON, lint, stavning och TBX kontrollerade. Två ändringsloggar kortades för gränsen 500 tecken. Server verifierad. Release v3.5 (2026-04-07).

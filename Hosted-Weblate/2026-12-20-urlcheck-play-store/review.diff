@@ -1,0 +1,297 @@
+--- short_description.txt:1
++++ short_description.txt:1 (sv)
+@@ -0,0 +1 @@
++Analysera (eller dela) webbadresser innan du öppnar dem.
+--- full_description.txt:1
++++ full_description.txt:1 (sv)
+@@ -0,0 +1,23 @@
++Den här appen fungerar som ett mellansteg när du öppnar webbadresser. Ett fönster med information om webbadressen visas, där du också kan ändra den.
++Det är särskilt användbart när du behöver öppna en extern länk från ett e-postmeddelande, en app för sociala nätverk eller någon annan app.
++
++URLCheck utvecklas av TrianguloY och var ursprungligen avsedd för personligt bruk. Den har öppen källkod (under licensen CC BY 4.0), är gratis, saknar annonser och spårare, tar liten plats och använder så få behörigheter som möjligt. Endast internetbehörighet behövs för modulernas kontroller, som bara utförs på användarens begäran. Källkoden finns också på GitHub om du vill föreslå ändringar, göra egna ändringar eller föreslå en ny översättning: https://github.com/TrianguloY/URLCheck
++
++Appen är uppbyggd av moduler som du kan aktivera, inaktivera och ordna om individuellt. De omfattar följande.
++
++* Inmatningstext: Visar den aktuella webbadressen, som kan redigeras manuellt. Kan inte inaktiveras.
++* Historik: Visa och återställ ändringar från andra moduler, inklusive användarens egna ändringar (vanlig ångra/gör om-funktion).
++* Logg: Loggar alla kontrollerade webbadresser. Du kan visa, redigera, kopiera och rensa loggen ...
++* Statuskod: När du trycker på knappen hämtas webbadressen via nätverket och statuskoden visas (OK, serverfel, hittades inte ...). Om den innebär en omdirigering kan du trycka på meddelandet för att kontrollera den nya webbadressen. Webbadressen hämtas utan att innehållet körs, så omdirigeringar som bygger på JavaScript upptäcks inte.
++* URL-skanner: Låter dig skanna webbadressen med VirusTotal och kontrollera rapporten. En kostnadsfri personlig API-nyckel från VirusTotal krävs. VirusTotal™ är ett varumärke som tillhör Google, Inc.
++* URL-rensare: Använder ClearURLs-katalogen för att ta bort hänvisningsparametrar och andra onödiga parametrar från webbadressen. Stöder även vanliga omdirigeringar utan nätverksanslutning. Den inbyggda katalogen kommer från https://docs.clearurls.xyz/latest/specs/rules/
++* Länkuppackare: Använder https://unshorten.me/ för att packa upp förkortade webbadresser via en extern tjänst.
++* Borttagning av frågeparametrar: Visar de avkodade enskilda frågeparametrarna i webbadressen, så att du kan ta bort eller kontrollera dem.
++* Mönstermodul: Kontrollerar webbadressen mot reguljära uttryck som varnar, ger förslag eller gör ersättningar. Du kan ändra eller skapa egna mönster och även använda mönster som andra användare har skapat.
++De inbyggda mönstren omfattar följande:
++    - Varning för tecken utanför ASCII, till exempel grekiska bokstäver. Sådana tecken kan användas vid nätfiske: googĺe.com jämfört med google.com
++    - Föreslå att 'http' ersätts med 'https'
++    - Föreslå att Youtube, Reddit eller Twitter ersätts med integritetsvänliga alternativ [inaktiverat som standard]
++* Värddatorkontroll: Märker värddatorer utifrån en manuell lista eller en extern fil med en värddatorlista. Den kan varna för farliga eller särskilda webbplatser. Standardinställningen anger StevenBlacks värddatorlista (reklamprogram/skadlig kod, falska nyheter, hasardspel och vuxeninnehåll) från https://github.com/StevenBlack/hosts
++* Felsökningsmodul: Visar intent-URI:n och vid behov information om tjänsten ctabs (anpassade flikar). Avsedd för utvecklare.
++* Öppningsmodul: Innehåller knappar för att öppna och dela. Om en länk kan öppnas med flera appar visas en pil så att du kan välja. Kan inte inaktiveras.
+--- changelogs/10.txt:1
++++ changelogs/10.txt:1 (sv)
+@@ -0,0 +1,2 @@
++V 2.2
++- Ny modul för att ta bort frågeparametrar från webbadressen. Tack till PabloOQ för idén och den ursprungliga implementationen!
+--- changelogs/11.txt:1
++++ changelogs/11.txt:1 (sv)
+@@ -0,0 +1,6 @@
++V 2.3
++- Tillåt omordning av moduler
++- Modulen för rensning av webbadresser kan ställas in för automatisk tillämpning
++- Modulen för borttagning av frågeparametrar kan ta bort enskilda parametrar
++- Lade till europeisk portugisisk översättning. Tack till Tiago Carmo!
++- Några justeringar och rättningar
+--- changelogs/12.txt:1
++++ changelogs/12.txt:1 (sv)
+@@ -0,0 +1,4 @@
++V 2.4
++- Lade till fransk översättning. Tack till Ilithy!
++- Lade till ukrainsk översättning. Tack till Idris!
++- Automatiskt mörkt eller ljust tema
+--- changelogs/14.txt:1
++++ changelogs/14.txt:1 (sv)
+@@ -0,0 +1,5 @@
++V 2.5
++- Avancerad JSON-redigerare för ClearURLs och mönster
++- ClearURLs-databasen kan nu uppdateras
++- Lade till spansk översättning
++- Förbättringar av utseende och texter
+--- changelogs/15.txt:1
++++ changelogs/15.txt:1 (sv)
+@@ -0,0 +1,8 @@
++V 2.6
++- Färger!
++- Förbättrade modulen för borttagning av frågeparametrar
++- Förbättrade mönsterkontrollmodulen
++- Ny modul: logg
++- Ny turkisk översättning. Tack till Metezd!
++- Ny hebreisk översättning. Tack till Nhman Mazuz!
++- Mindre justeringar och rättningar
+--- changelogs/16.txt:1
++++ changelogs/16.txt:1 (sv)
+@@ -0,0 +1,10 @@
++V 2.7
++- Förbättrade sorteringen av appar i öppningsmodulen
++- Förbättrade uppdateraren för ClearURL-katalogen
++- Lade till CTabs-inställningar
++- Några förbättringar för Android 13
++- Rättade problem med modulsortering
++- Rättade att vissa länkar inte öppnades
++- Rättningar och justeringar av strängar
++- Rättningar och justeringar av utseendet
++- Flera interna förbättringar
+--- changelogs/19.txt:1
++++ changelogs/19.txt:1 (sv)
+@@ -0,0 +1,10 @@
++V 2.8
++- Bytte namn från ”Url Checker” till ”URLCheck”
++- Ny japansk översättning. Tack till 404potato!
++- Nya exempel och förbättringar för mönsterkontrollen
++- Ny inställning för att sortera appar per domän
++- Ny inställning för att stänga efter delning
++- Ny inställning för att dölja källappen (referent)
++- Tillåt att alla moduler inaktiveras
++- Förbättrade informationsvyn
++- Förbättrade interna verktyg
+--- changelogs/20.txt:1
++++ changelogs/20.txt:1 (sv)
+@@ -0,0 +1,8 @@
++V 2.9
++- Ny modul: värdetiketter
++- Dölj modultitlar (kan växlas)
++- Ny inställningsvy
++    - Ange som standardwebbläsare
++    - Byt tema
++    - Byt språk och region
++- Justerade och städade upp utseende och kod
+--- changelogs/21.txt:1
++++ changelogs/21.txt:1 (sv)
+@@ -0,0 +1,3 @@
++V 2.9.1
++- Ny italiensk översättning. Tack till dperruso!
++- Rättade några ovanliga fel när länkar öppnas
+--- changelogs/22.txt:1
++++ changelogs/22.txt:1 (sv)
+@@ -0,0 +1,7 @@
++V 2.10
++- Ny handledningsvy
++- Ny modul: länkuppackare
++- Nya funktioner och förbättringar i statusmodulen
++- Ny genväg och panel för att öppna länkar från Urklipp
++- Ny kinesisk översättning. Stort tack till Seviche CC!
++- Visuella rättningar
+--- changelogs/23.txt:1
++++ changelogs/23.txt:1 (sv)
+@@ -0,0 +1,10 @@
++V 2.11
++- Ny modul: redigera flaggor
++- Ny modul: URI-delar (ersätter frågeparametersborttagaren)
++- Ny inställning: fältet excludeRegex i mönsterkontrollmodulen
++- Ändring: moduler döljs nu när de inte används
++- Rättning: öppnade appar visades inte bland de senaste apparna
++- Rättning: vanliga genvägar var inte tillgängliga
++- Rättning: tangentbordet skymde dialogrutan
++- Rättning: statusmodulen fungerade inte korrekt
++- Översättningar: nya och uppdaterade från symbuzzer och andra på Weblate
+--- changelogs/25.txt:1
++++ changelogs/25.txt:1 (sv)
+@@ -0,0 +1,11 @@
++V 2.12
++- Nytt: öppna Firefox i privat läge
++- Nytt: förbättrade knappar för delning och kopiering
++- Nytt: koda och avkoda mönsterparametrar
++- Förbättring: visa referenten i felsökningsmodulen
++- Förbättring: behåll grupper öppna i URI-delar
++- Förbättring: tryck länge på URI-delar för att kopiera till Urklipp
++- Rättning: null i valfria grupper på Android <=10
++- Rättning: extrahera länkar från delad text
++- Rättning: äldre genvägar bör fungera nu
++- Rättning: mindre krasch i länkuppackningsmodulen
+--- changelogs/28.txt:1
++++ changelogs/28.txt:1 (sv)
+@@ -0,0 +1,6 @@
++V 2.13
++- Ny modul: låda. Dölj moduler under en knapp som kan växlas.
++- Ny modul: ändringslogg. Meddelar när appen uppdateras.
++- Förbättring: begränsa antalet loggposter.
++- Förbättring: lägg till statusen ”dold” för Ctabs och privata knappar där den saknades.
++- Förbättring: försök öppna fler giltiga webbadresser.
+--- changelogs/29.txt:1
++++ changelogs/29.txt:1 (sv)
+@@ -0,0 +1,4 @@
++V 2.13.1
++- Nytt: anpassad logik för att dölja avvisade webbadresser. Dölj referent är nu inaktiverat som standard.
++- Rättning: tredje försöket att åtgärda felet där ”öppna/dela” inte gör något.
++- Rättning: statusmodulen avkodar inte längre omdirigeringsadressen.
+--- changelogs/31.txt:1
++++ changelogs/31.txt:1 (sv)
+@@ -0,0 +1,4 @@
++V 2.14
++- Nytt: vy för säkerhetskopiering och återställning
++- Tog bort stöd för Android 4.3 och äldre
++- Uppdaterade interna versioner
+--- changelogs/32.txt:1
++++ changelogs/32.txt:1 (sv)
+@@ -0,0 +1,6 @@
++V 2.15
++- Nytt: animationer (kan inaktiveras)
++- Rättning: bättre identifiering av avvisade länkar. Går även att inaktivera.
++- Rättning: anpassade flikar bör fungera i fler situationer (länkar som inte öppnas)
++- Rättning: emojier och andra ovanliga tecken i modulen URI-delar
++- Förbättring: tydligare felmeddelande när en modul inte kan aktiveras
+--- changelogs/34.txt:1
++++ changelogs/34.txt:1 (sv)
+@@ -0,0 +1,5 @@
++V 2.16
++- Förbättra: identifiera flera aktiviteter för samma app
++- Förbättra: visa den första appikonen
++- Förbättra: visa tillämpade mönster i ordning
++- Felsökning: inkludera frågeresultat i felsökningsmodulen
+--- changelogs/35.txt:1
++++ changelogs/35.txt:1 (sv)
+@@ -0,0 +1,8 @@
++V 2.17
++- Förbättra: visningen i modulen för textinmatning
++- Förbättra: värdmodulen kontrollerar även underdomäner
++- Rättning: undvik krascher vid avkodning av ogiltig text
++- Rättning: undvik krascher vid felaktiga frågeparametrar
++- Rättning: uppdaterade ogiltigt lastUpdate i ClearUrl-katalogen
++- Rättning: modulernas aktiveringsknappar återställdes ibland när appen lades i bakgrunden
++- Rättning: dubbel avkodning av webbadressdelar
+--- changelogs/37.txt:1
++++ changelogs/37.txt:1 (sv)
+@@ -0,0 +1,5 @@
++V 3.0
++- Nytt: automatisering (röstvinnare)
++- Ändring: redigeringsläget för textinmatning är nu ett popupfönster
++- Rättning: URI-tolkaren bör inte längre avkoda två gånger
++- Förbättra: uppdaterade ikoner på huvudskärmen
+--- changelogs/38.txt:1
++++ changelogs/38.txt:1 (sv)
+@@ -0,0 +1,6 @@
++V 3.1
++- Ny modul: webhook. Tack till anoop-b!
++- Nya automatiseringar: rensa och stäng
++- Förbättra: tillåt flera reguljära uttryck i automatiseringar
++- Förbättra: justerade utseendet på historikmodulen
++- Rättning: inaktivera automatiska uppdateringar efter användning av inmatningsmodulen
+--- changelogs/39.txt:1
++++ changelogs/39.txt:1 (sv)
+@@ -0,0 +1,4 @@
++V 3.2
++- Förbättra: utökad JSON-redigerare (tvåa i omröstningen)
++- Nytt: standardmönster för versaler i domännamn (tack Bakr-Ali!)
++- Rättning: ”avvisade” webbadresser döljer den öppnade appen
+--- changelogs/40.txt:1
++++ changelogs/40.txt:1 (sv)
+@@ -0,0 +1,10 @@
++V 3.3
++- Nytt: ställ in dialogbredden
++- Nytt: automatiseringarna ”referrer” och ”stop”
++- Nytt: öppna och ersätt text med långt klick
++- Nytt: hantera vanliga URL-intent (tack ArtikusHG!)
++- Nytt: exempelmönster för song.link (tack shalva-an!)
++- Förbättrat: flera åtgärder per automatisering
++- Förbättrat: ”regex” är valfritt
++- Rättat: anpassade flikar i vissa appar
++- Borttaget: ”clear” fungerade inte
+--- changelogs/42.txt:1
++++ changelogs/42.txt:1 (sv)
+@@ -0,0 +1,4 @@
++V 3.3.1
++- Nytt: tillåt flera referenter i automatiseringar
++- Rättning: endast den första automatiseringen fungerade
++- Rättning: punkter i exempelmönster saknade escape-tecken
+--- changelogs/45.txt:1
++++ changelogs/45.txt:1 (sv)
+@@ -0,0 +1,10 @@
++V 3.4
++- Förbättrat: VirusTotal använder API v3 och visar fler detaljer (trea i omröstningen)
++- Förbättrat: ange komponent eller paket vid automatisk öppning
++- Förbättrat: listor i ”regex” och ”excludeRegex”
++- Förbättrat: $REFERRER$ i webhookens innehåll
++- Förbättrat: avsluta URL-redigering med Retur
++- Nytt: excludeRegex i automatiseringar
++- Nytt: exempel på Toast-automatisering
++- Rättat: värddatorn visas i fetstil även för rena värdadresser
++- Rättat: klickbara länkar i JSON-redigeraren
+--- changelogs/46.txt:1
++++ changelogs/46.txt:1 (sv)
+@@ -0,0 +1,5 @@
++V 3.4.1
++- Förbättra: uppdaterade översättningar
++- Rättning: rapportera fel i stället för att ta bort extra JSON-element i redigeraren
++- Rättning: undvik vissa fel vid användning av HTTP-tjänster
++- Internt: flera uppdateringar och mindre ändringar
+--- changelogs/47.txt:1
++++ changelogs/47.txt:1 (sv)
+@@ -0,0 +1,5 @@
++V 3.5
++- Förbättra: tillåt token i länkuppackningsmodulen
++- Förbättra: JSON-redigeraren (fast teckenbredd och teckenstorlek)
++- Förbättra: standardmönster (Rickroll, twitter, eddrit, farside)
++- Internt: rättningar och uppdateringar av översättningar
+--- changelogs/5.txt:1
++++ changelogs/5.txt:1 (sv)
+@@ -0,0 +1,7 @@
++V 1.1
++- Ny modul ”Clear Url”: använder Clear Url-ordlistan för att ta bort referensparametrar och andra onödiga parametrar från webbadresser.
++- Ny modul ”History”: återställ ändringar från valfri modul.
++- Ersatte modulen ”Redirect” med ”Status”: hämtar sidans statuskod och tillåter fortfarande omdirigering.
++- Förbättrade modulen ”Pattern”: tryck på ”Fix” för att konvertera http till https
++- Ny modul ”Debug”: för utvecklare (visar intent-URI och ctabs-meddelanden)
++- Städade upp gränssnittet.
+--- changelogs/8.txt:1
++++ changelogs/8.txt:1 (sv)
+@@ -0,0 +1,3 @@
++V 2.0
++- Uppdaterat utseende
++- Uppdaterade Clear Url-katalogen
+--- changelogs/9.txt:1
++++ changelogs/9.txt:1 (sv)
+@@ -0,0 +1,4 @@
++V 2.1
++- Rättade och förbättrade ClearUrl-modulen
++- Förbättrade vissa texter och meddelanden
++- Justerade utseendet för att bli mer kompakt
