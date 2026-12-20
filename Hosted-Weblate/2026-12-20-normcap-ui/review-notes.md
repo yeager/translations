@@ -1,0 +1,1 @@
+NormCap UI. Latest GitHub release v0.6.0 (2025-08-31). Reviewed 24 pending strings. Weblate normalizes HTML entities and attribute quotes in two entries. One macOS settings link uses an x-apple.systempreferences URL which Weblate strips on save. That entry remains marked as needing editing and requires a server configuration fix. All other targets verified.
