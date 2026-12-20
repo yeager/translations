@@ -1,0 +1,1 @@
+Capy Reader strings. Latest GitHub release 2026.12.1219 (2026-12-18). Reviewed 42 entries locally. Weblate returned HTTP 403, translation currently locked. Reviewed XML retained for upload after unlock. QA checks completed.
