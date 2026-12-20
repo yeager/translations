@@ -1,0 +1,1 @@
+Safe Eyes. Latest GitHub release v3.7.0 (2026-12-03). Reviewed and verified 50 pending strings and corrected one unrelated existing translation detected by full-file lint. Technical identifiers and placeholders checked. Final lint passes.
