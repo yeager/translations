@@ -1,0 +1,1 @@
+Desktop-Cube core. Latest GitHub release v35 (2026-10-10). Reviewed and verified 39 entries. Format markers and line breaks checked. Product names, URL and technical compounds are spelling exceptions.
