@@ -148,3 +148,7 @@ LibreTube: 519/561 → 560/561, 41 nya. En tom källsträng saknar synlig text. 
 ## Apple2ts
 
 Browser Emulator: 715/747 → 747/747, 32 nya. PO, msgfmt, lint, stavning och TBX kontrollerade. Server verifierad. Release v3.0 (2025-05-07).
+
+## PySolFC
+
+UI: 1353/1384 → 1384/1384, 15 nya och 16 rättade. Games: 1867/1868 → 1868/1868, 1 ny. PO, msgfmt, lint, stavning och TBX kontrollerade. Server verifierad. Release 3.7.0 (2026-11-02). UI har 12 befintliga acceleratorfel och 8 varningar utanför ändringsmängden.
