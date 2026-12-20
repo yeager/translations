@@ -358,3 +358,7 @@ Efterkontroll: kvarvarande svenska ordlistetermer verifierade via API med lint, 
 ## nickvision-tagger
 
 Efterkontroll: kvarvarande svenska ordlistetermer verifierade via API med lint, struktur, TBX och stavningskontroll. Se respektive komponentrapport.
+
+## neo-backup
+
+Efterkontroll: kvarvarande svenska ordlistetermer verifierade via API med lint, struktur, TBX och stavningskontroll. Se respektive komponentrapport.
