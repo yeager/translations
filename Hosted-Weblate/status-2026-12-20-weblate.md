@@ -51,3 +51,5 @@ Kontroller per komponent finns i respektive arkivmapp. l10n-lint, hunspell-sv, s
 | monerujo-app-app-main | 338/373 → 373/373 | 35 | Verifierad |
 | monerujo-app-app-about | 4/5 → 5/5 | 1 | Verifierad |
 | monerujo-app-app-help | 9/20 → 20/20 | 11 | Verifierad |
+
+| opennutritracker-app | 1073/1146 → 1146/1146 | 73 | Verifierad |
