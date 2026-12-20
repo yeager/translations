@@ -182,3 +182,7 @@ WebDAV Drive: 0/57 → 57/57, 57 nya. JSON, ICU, lint, stavning och TBX kontroll
 ## Lexica
 
 Strings: 83/149 → 149/149, 50 nya och 16 rättade. App metadata har ett tomt videofält utan synlig text. XML, lint, stavning och TBX kontrollerade. Server verifierad. Release v3.13.1 (2024-07-23).
+
+## QUIK
+
+Strings: 300/372 → 372/372, 70 nya och 2 rättade. XML, lint, stavning och TBX kontrollerade. Server verifierad. Release v4.3.7 (2026-09-23).
