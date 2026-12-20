@@ -1,0 +1,1 @@
+PHP-Calendar. Latest GitHub release v2.0.15 (2026-11-20). Reviewed pending strings locally. Direct upload was refused by Weblate with HTTP 403, translation currently locked. Reviewed changes are retained for upload when unlocked. Placeholder checks, spelling, l10n-lint, svlang and TBX checks performed on the reviewed delta.
