@@ -302,3 +302,7 @@ Rainmeter: 191/346, 155 lokalt granskade inklusive 1 fuzzy. Weblate avvisar uppl
 ## digiresilience
 
 Desktop: 0/156 → 156/156, 156 nya. Lint, stavning och TBX kontrollerade. Server verifierad. Release v2.2.0 (2026-05-20).
+
+## harbour-dashboard
+
+Översättningar: 200/321 → 321/321, 121 nya. Lint, stavning, TBX, pluraler och platshållare kontrollerade. HTML-entiteter normaliserade av Weblate. Server verifierad. Release v0.3.0-1 (2025-07-01).
