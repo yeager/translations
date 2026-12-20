@@ -124,3 +124,7 @@ Main: 603/661 → 661/661, 58 nya. PO, msgfmt, lint, stavning och TBX kontroller
 ## Keycord
 
 Keycord: 1084/1126 → 1126/1126, 42 nya. PO, msgfmt, lint, stavning och TBX kontrollerade. Server verifierad. Release v0.9.14 (2026-10-09).
+
+## Pomodoro
+
+Pomodoro: 0/96 → 96/96, 96 nya. PO, msgfmt, lint, stavning och TBX kontrollerade. Server verifierad. GitLab saknar publicerade releaser och taggar. msgfmt varnar för ursprungligt revisionsdatum i PO-huvudet.
