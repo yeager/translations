@@ -1,0 +1,844 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    English source strings. Translations live in values-<locale>/strings.xml and are maintained
+    through Weblate: edit only this file by hand.
+
+    A comment directly above a string is shown to translators as its context. "BPM" (beats per
+    minute) is kept as-is in every language unless a locale has its own established abbreviation.
+-->
+<resources>
+    <string name="app_name" translatable="false">Bematist</string>
+
+    <!-- Shared -->
+    <plurals name="tracks_count">
+        <item quantity="one">%d track</item>
+        <item quantity="other">%d tracks</item>
+    </plurals>
+
+    <!-- How many tracks have no known tempo -->
+    <plurals name="without_bpm_count">
+        <item quantity="one">%d without BPM</item>
+        <item quantity="other">%d without BPM</item>
+    </plurals>
+    <!-- A tempo range, e.g. "120–160 BPM" -->
+    <string name="bpm_range">%1$d–%2$d BPM</string>
+
+    <!-- Main screen: how many tracks in the selected playlists can be matched to a running pace -->
+    <plurals name="matchable_ready">
+        <item quantity="one">%d track ready to match</item>
+        <item quantity="other">%d tracks ready to match</item>
+    </plurals>
+    <!-- %1$s is matchable_ready, %2$s is bpm_range -->
+    <string name="matchable_ready_with_range">%1$s · %2$s</string>
+    <!-- Every selected track has a known tempo, but there are too few of them -->
+    <plurals name="matchable_small_selection">
+        <item quantity="one">Only %d track to match from — pick more playlists or add music.</item>
+        <item quantity="other">Only %d tracks to match from — pick more playlists or add music.</item>
+    </plurals>
+    <!-- %1$d tracks with a known tempo out of %2$d; the plural follows %2$d -->
+    <plurals name="matchable_some_known">
+        <item quantity="one">Only %1$d of %2$d track has a known BPM.</item>
+        <item quantity="other">Only %1$d of %2$d tracks have a known BPM.</item>
+    </plurals>
+    <plurals name="matchable_none_known">
+        <item quantity="one">Your %d track has no known BPM yet.</item>
+        <item quantity="other">None of your %d tracks have a known BPM yet.</item>
+    </plurals>
+    <string name="matchable_empty">No tracks have a known BPM yet.</string>
+
+    <!-- Library sync and scan status, shown on several screens and in the scan notification -->
+    <string name="sync_starting">Starting…</string>
+    <string name="sync_scanning">Reading playlists…</string>
+    <!-- %1$d tracks done out of %2$d -->
+    <string name="sync_fetching">Fetching BPM %1$d/%2$d…</string>
+    <!-- Finding new music similar to the user's taste. %1$d done out of %2$d -->
+    <string name="sync_discovering">Finding music like yours %1$d/%2$d…</string>
+    <plurals name="sync_indexing">
+        <item quantity="one">Looking for music — %d file so far</item>
+        <item quantity="other">Looking for music — %d files so far</item>
+    </plurals>
+    <!-- Reading audio file metadata tags. %1$d done out of %2$d -->
+    <string name="sync_reading_tags">Reading tags %1$d/%2$d…</string>
+    <!-- Analysing audio to measure its tempo. %1$d done out of %2$d -->
+    <string name="sync_analysing">Working out BPM %1$d/%2$d…</string>
+    <!-- %3$s is the name of the track being analysed -->
+    <string name="sync_analysing_track">Working out BPM %1$d/%2$d — %3$s</string>
+    <!-- Writing BPM and intro marks into music files' tags. %1$d done out of %2$d -->
+    <string name="sync_writing_tags">Writing tags %1$d/%2$d…</string>
+    <string name="sync_stopping">Stopping…</string>
+    <!-- Parts of a finished tag write, joined into one line by sync_tags_join and shown after sync_complete's "Done —" -->
+    <plurals name="sync_tags_written">
+        <item quantity="one">wrote %d file</item>
+        <item quantity="other">wrote %d files</item>
+    </plurals>
+    <!-- Of the files written, those that got their BPM but not their intro mark: the file's own intro tag could not be edited safely -->
+    <plurals name="sync_tags_without_intro">
+        <item quantity="one">%d without its intro</item>
+        <item quantity="other">%d without their intros</item>
+    </plurals>
+    <plurals name="sync_tags_up_to_date">
+        <item quantity="one">%d already up to date</item>
+        <item quantity="other">%d already up to date</item>
+    </plurals>
+    <!-- Files whose existing tags the app will not edit, to avoid damaging them -->
+    <plurals name="sync_tags_skipped">
+        <item quantity="one">%d skipped</item>
+        <item quantity="other">%d skipped</item>
+    </plurals>
+    <plurals name="sync_tags_failed">
+        <item quantity="one">%d failed</item>
+        <item quantity="other">%d failed</item>
+    </plurals>
+    <!-- Joins two parts of a tag-write summary -->
+    <string name="sync_tags_join">%1$s, %2$s</string>
+    <string name="sync_tags_nothing">no files to write</string>
+    <!-- %1$s is a track count ("120 tracks"), %2$s is without_bpm_count -->
+    <string name="sync_cache_summary">%1$s, %2$s</string>
+    <!-- A scan the user stopped. %1$s is sync_cache_summary -->
+    <string name="sync_cancelled">Stopped — %1$s</string>
+    <!-- %1$s is sync_cache_summary -->
+    <string name="sync_complete">Done — %1$s</string>
+    <!-- "Pace" means a running cadence range the app picks music for -->
+    <string name="sync_discovered_nothing">Nothing new to add — every pace is covered</string>
+    <plurals name="sync_discovered_none_for_paces">
+        <item quantity="one">Found nothing new for %d of your paces</item>
+        <item quantity="other">Found nothing new for %d of your paces</item>
+    </plurals>
+    <plurals name="sync_discovered_tracks">
+        <item quantity="one">Found %d track</item>
+        <item quantity="other">Found %d tracks</item>
+    </plurals>
+    <plurals name="sync_paces_still_thin">
+        <item quantity="one">%d pace still thin</item>
+        <item quantity="other">%d paces still thin</item>
+    </plurals>
+    <!-- %1$s is sync_discovered_tracks, %2$s is sync_paces_still_thin -->
+    <string name="sync_discovered_tracks_paces_thin">%1$s — %2$s</string>
+    <!-- %1$s is a technical error message, usually in English -->
+    <string name="sync_failed">Failed: %1$s</string>
+
+    <!-- Music sources. "Spotify" is a product name and is never translated -->
+    <string name="source_spotify_label" translatable="false">Spotify</string>
+    <string name="source_spotify_description">Remote-control the Spotify app</string>
+    <string name="source_spotify_choose">Connect Spotify</string>
+    <string name="source_spotify_wipe_warning">All cached tracks will be dropped and everything read again</string>
+    <!-- Confirmation dialog title. Re-sync = download the library again from Spotify -->
+    <string name="source_spotify_wipe_confirm_title">Wipe and re-sync?</string>
+    <string name="source_spotify_wipe_row">Wipe cached tracks &amp; re-sync</string>
+    <string name="source_spotify_sync_now">Sync library</string>
+    <string name="source_spotify_external_skip_note">When a track starts that Bematist didn\'t pick — an earbud or lock-screen skip, or Spotify choosing its own next track — switch to one that matches your pace.</string>
+    <!-- Shown instead of a playlist's track count -->
+    <string name="source_spotify_inaccessible_playlist">Unavailable — not owned by you</string>
+    <string name="source_spotify_triage_intro">Play whatever you like in Spotify. Bematist watches and sorts it as you go:</string>
+
+    <string name="source_local_label">Local files</string>
+    <string name="source_local_description">Music stored on this device</string>
+    <string name="source_local_choose">Use local media library</string>
+    <string name="source_local_setup_row">Music folders</string>
+    <string name="source_local_setup_row_description">Choose which folders to scan, and scan them</string>
+    <string name="source_local_wipe_warning">This source\'s cached tracks will be dropped, with their BPM and intro marks, and the folders scanned again. BPM not read from tags will have to be analysed again.</string>
+    <!-- Confirmation dialog title. Re-scan = analyse the music folders again -->
+    <string name="source_local_wipe_confirm_title">Wipe and re-scan?</string>
+    <string name="source_local_wipe_row">Wipe cached tracks &amp; re-scan</string>
+    <string name="source_local_sync_now">Scan library</string>
+    <!-- Shown instead of a playlist's track count -->
+    <string name="source_local_inaccessible_playlist">Unavailable — folder no longer readable</string>
+    <string name="source_local_triage_intro">Pick a playlist next. Bematist plays through it and sorts it as you go:</string>
+
+
+    <!-- Generic -->
+    <!-- Separates short labels shown on one line, e.g. "Track 128 BPM · discovered" -->
+    <string name="list_separator">" · "</string>
+    <!-- Beats per minute, as a unit label under a number -->
+    <string name="bpm">BPM</string>
+    <string name="dont_show_again">Don\'t show again</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+
+    <!-- Main screen -->
+    <string name="main_drawer_triage">Triage playlist</string>
+    <string name="main_drawer_playlists">Playlists</string>
+    <string name="main_drawer_bpm_distribution">BPM Distribution</string>
+    <string name="main_drawer_history">History</string>
+    <string name="main_drawer_about">About</string>
+    <string name="main_drawer_settings">Settings</string>
+    <!-- Screen title while a run is in progress -->
+    <string name="main_title_running">Running</string>
+    <!-- Screen title in triage mode, where the user sorts tracks into keep/skip/like -->
+    <string name="main_title_triage">Triage</string>
+    <!-- Screen title while the app plays the selected playlists as a plain music player -->
+    <string name="main_title_player">Player</string>
+    <string name="main_menu">Menu</string>
+    <string name="main_stop">Stop</string>
+    <!-- The large start button. Keep it very short: it is drawn in 64sp type inside a circle -->
+    <string name="main_go">GO</string>
+    <string name="main_select_playlists">Select Playlists</string>
+    <!-- %1$s is a music source name such as "Spotify", %2$s its error message -->
+    <string name="main_source_error">%1$s: %2$s</string>
+    <string name="main_error">Error: %1$s</string>
+    <!-- %1$s is a music source name such as "Spotify" -->
+    <string name="main_triage_play_something">Play something in %1$s to triage it</string>
+    <string name="main_status_select_playlists">Select playlists to get started</string>
+    <!-- "GO" must match main_go -->
+    <string name="main_status_tap_go">Tap GO to match music to your pace</string>
+    <!-- "GO" must match main_go. %1$s is what the training pattern adds up to, such as "18 stages · 18 min" -->
+    <string name="main_status_tap_go_training">Tap GO to start training, %1$s</string>
+    <string name="main_status_finding_tracks">Finding tracks…</string>
+    <string name="main_status_no_match">No match at this pace</string>
+    <!-- The runner has stopped moving; the current pace is kept -->
+    <string name="main_status_holding_pace">Stopped — holding your pace</string>
+    <string name="main_status_measuring">Measuring pace…</string>
+    <string name="main_status_good_match">Track matches your pace</string>
+    <string name="main_status_good_match_target">Track matches target pace</string>
+    <string name="main_status_fair_match">Close match</string>
+    <string name="main_status_no_longer_matches">Track no longer matches</string>
+    <string name="main_status_searching">Searching for match…</string>
+    <!-- The current track's tempo -->
+    <string name="main_track_tempo">Track %1$d BPM</string>
+    <!-- The track's tempo is half the runner's cadence, so it is counted twice -->
+    <string name="main_track_half_tempo">half-tempo (×2)</string>
+    <!-- The track's tempo is double the runner's cadence, so it is halved -->
+    <string name="main_track_double_tempo">double-tempo (÷2)</string>
+    <!-- The track is new music the app found, not from the user's playlists -->
+    <string name="main_track_discovered">discovered</string>
+    <!-- The track will change when the current one ends -->
+    <string name="main_track_switching_at_end">switching at end</string>
+    <string name="main_waiting_for_pace">Waiting for pace…</string>
+    <string name="main_nothing_playing">Nothing playing</string>
+    <string name="main_play">Play</string>
+    <string name="main_pause">Pause</string>
+    <!-- Continues the paused player -->
+    <string name="main_resume">Resume</string>
+    <string name="main_next">Next</string>
+
+    <!-- Player mode: icon buttons, read out by screen readers. Next and Tracks reuse main_next and tracks_title -->
+    <string name="main_previous">Previous track</string>
+    <string name="main_shuffle">Shuffle</string>
+    <string name="player_nothing_to_play">Nothing to play in the selected playlists</string>
+
+    <!-- The list of tracks: on the Player screen every track of the selected playlists, in a run the tracks matching the pace -->
+    <string name="tracks_title">Tracks</string>
+    <!-- Player screen title while its track list is open and loaded; %1$d is how many tracks it holds -->
+    <string name="tracks_title_count">Tracks (%1$d)</string>
+    <string name="tracks_empty">No tracks in the selected playlists</string>
+    <!-- Main screen, a run's list of tracks matching the pace, when nothing but the track playing matches -->
+    <string name="tracks_no_matches">No other tracks match this pace</string>
+    <!-- Tempo of the track now playing; ♩ is a musical note symbol -->
+    <string name="main_now_playing_bpm">♩ %1$d BPM</string>
+    <string name="main_manual_range_bpm">♩ %1$d–%2$d BPM</string>
+    <string name="pace_ring_range">%1$d–%2$d</string>
+    <string name="pace_ring_state">%1$d to %2$d BPM, set by hand</string>
+    <string name="pace_ring_action_raise">Raise the range</string>
+    <string name="pace_ring_action_lower">Lower the range</string>
+    <string name="pace_ring_action_widen">Widen the range</string>
+    <string name="pace_ring_action_narrow">Narrow the range</string>
+    <string name="pace_ring_back_to_steps">Follow steps</string>
+    <string name="pace_ring_set_manually">Set BPM manually</string>
+    <!-- The arrows beside the pace ring, each moving the whole range by one BPM -->
+    <string name="pace_ring_step_down">Lower the range by 1 BPM</string>
+    <string name="pace_ring_step_up">Raise the range by 1 BPM</string>
+
+    <!-- Training: interval patterns whose stages each set the pace -->
+    <!-- The arrows beside GO, stepping between plain GO and the training patterns -->
+    <string name="training_previous_pattern">Previous training pattern</string>
+    <string name="training_next_pattern">Next training pattern</string>
+    <plurals name="training_stages">
+        <item quantity="one">%d stage</item>
+        <item quantity="other">%d stages</item>
+    </plurals>
+    <!-- A whole number of minutes -->
+    <string name="training_minutes">%d min</string>
+    <!-- %1$s is a stage count such as "18 stages", %2$s a duration such as "18 min" -->
+    <string name="training_summary">%1$s · %2$s</string>
+    <!-- Read out for the ring of stages round the dial. %1$d is the stage under way, %2$d how many
+         there are, %3$s the time left in the whole pattern, as m:ss -->
+    <string name="training_ring_state">Stage %1$d of %2$d, %3$s left in total</string>
+    <string name="training_patterns_title">Training patterns</string>
+    <string name="training_patterns_empty">No training patterns</string>
+    <string name="training_pattern_actions">Pattern actions</string>
+    <string name="training_duplicate">Duplicate</string>
+    <string name="training_delete">Delete</string>
+    <!-- The name given to a duplicated pattern; %1$s is the original's name -->
+    <string name="training_copy_name">%1$s (copy)</string>
+    <!-- %1$s is the deleted pattern's name -->
+    <string name="training_deleted">Deleted %1$s</string>
+    <string name="training_undo">Undo</string>
+    <string name="training_more_actions">More actions</string>
+    <string name="training_restore_defaults">Restore default patterns</string>
+    <plurals name="training_defaults_restored">
+        <item quantity="one">Restored %d default pattern</item>
+        <item quantity="other">Restored %d default patterns</item>
+    </plurals>
+    <string name="training_defaults_all_exist">All default patterns exist. Delete one to recreate it with its default settings.</string>
+    <string name="settings_training">Training</string>
+    <string name="settings_training_enabled">Training patterns on GO</string>
+    <string name="settings_training_enabled_description">Interval workouts: timed stages, each with its own pace, and the music changes at every stage. Use the arrows beside GO to pick a pattern, then tap GO to start.</string>
+    <string name="settings_training_countdown">Countdown beeps</string>
+    <string name="settings_training_countdown_description">Beep each of the last three seconds before a stage starts</string>
+    <string name="settings_training_patterns_description">Create, edit, turn on or off, duplicate and delete patterns</string>
+    <string name="settings_intros">Intros</string>
+    <string name="settings_skip_intros">Skip intros on runs</string>
+    <!-- "ETCO" is the name of an MP3 tag frame -->
+    <string name="settings_skip_intros_description">Every track starts where the beat comes in: where you marked it by ear, or where an MP3\'s tags mark the end of its intro (ETCO), otherwise a set number of seconds in.</string>
+    <string name="settings_training_skip_intros">Skip intros in short training stages</string>
+    <string name="settings_training_skip_intros_description">In training stages of 2 min or less, tracks start where the beat comes in.</string>
+    <string name="settings_training_intro_marks">Mark intros by ear</string>
+    <string name="settings_training_intro_marks_description">Play each track, mark where the beat comes in, and adjust it by ear</string>
+    <string name="settings_training_intro_fallback">Skip when the intro isn\'t marked</string>
+    <string name="settings_training_intro_fallback_off">Off: tracks without an intro marker start from the top</string>
+    <!-- %d is a number of seconds skipped into a track without an intro marker -->
+    <plurals name="settings_training_intro_fallback_value">
+        <item quantity="one">Tracks without an intro marker start %d second in</item>
+        <item quantity="other">Tracks without an intro marker start %d seconds in</item>
+    </plurals>
+    <!-- Mark intros: the user plays each track and marks where its beat comes in -->
+    <string name="intro_mark_title">Mark intros</string>
+    <!-- Checkbox under the playlist filter: also list tracks whose intro is already known -->
+    <string name="intro_mark_show_all">Also show already marked tracks</string>
+    <!-- How to use the screen; the button names must match intro_mark_mark, intro_mark_no_intro,
+         intro_mark_play_from_mark, intro_mark_next and intro_mark_skip. Keep the &lt;b> markup around every button name -->
+    <string name="intro_mark_instructions">Press &lt;b>Intro ends&lt;/b> when the beat comes in, or &lt;b>No intro&lt;/b> if the track starts on the beat. You can also tap the bar where the beat comes in. Adjust it with the &lt;b>−&lt;/b> and &lt;b>+&lt;/b> buttons, and use &lt;b>From intro end&lt;/b> to check it. &lt;b>Next&lt;/b> saves it; &lt;b>Skip&lt;/b> moves on without saving.</string>
+    <!-- Link under a hint that puts it away -->
+    <string name="got_it">Got it</string>
+    <!-- Description of the top bar's help icon, which shows or hides intro_mark_instructions -->
+    <string name="intro_mark_show_instructions">Instructions</string>
+    <string name="intro_mark_no_playlists">Select playlists to mark their tracks\' intros.</string>
+    <string name="intro_mark_empty">No unmarked tracks in this selection</string>
+    <string name="intro_mark_empty_all">No tracks with a BPM in this selection</string>
+    <string name="intro_mark_end">End of the list</string>
+    <!-- %1$d is the current track's place in the list, %2$d how many tracks the list holds -->
+    <string name="intro_mark_position">%1$d of %2$d</string>
+    <!-- %1$d is a track's tempo -->
+    <string name="intro_mark_bpm">%1$d BPM</string>
+    <!-- %1$s is where the saved intro ends, as m:ss.s -->
+    <string name="intro_mark_saved">Saved intro %1$s</string>
+    <string name="intro_mark_not_saved">No intro saved</string>
+    <!-- Pressed when the track's beat comes in. Shares a half-width button row with intro_mark_no_intro, so keep it short -->
+    <string name="intro_mark_mark">Intro ends</string>
+    <!-- Sets the intro's end to 0:00.0: the track's beat is there from the start -->
+    <string name="intro_mark_no_intro">No intro</string>
+    <!-- Caption over the playing track's current time -->
+    <string name="intro_mark_position_caption">Position</string>
+    <!-- Caption over the time where the intro ends, beside intro_mark_position_caption -->
+    <string name="intro_mark_intro_end_caption">Intro ends at</string>
+    <!-- Plays the track from where the intro ends -->
+    <string name="intro_mark_play_from_mark">From intro end</string>
+    <!-- Plays the track from 0:00 -->
+    <string name="intro_mark_play_from_start">From start</string>
+    <string name="intro_mark_stop">Stop</string>
+    <!-- Buttons that move the intro's end earlier or later by this many seconds -->
+    <string name="intro_mark_shift_back_1">−1</string>
+    <string name="intro_mark_shift_back_fifth">−0.2</string>
+    <string name="intro_mark_shift_on_fifth">+0.2</string>
+    <string name="intro_mark_shift_on_1">+1</string>
+    <string name="intro_mark_shift_on_5">+5</string>
+    <!-- Goes to the previous track -->
+    <string name="intro_mark_previous">Back</string>
+    <!-- Saves the intro's end and goes to the next track -->
+    <string name="intro_mark_next">Next</string>
+    <!-- Goes to the next track without saving -->
+    <string name="intro_mark_skip">Skip</string>
+    <string name="intro_mark_stop_session_first">Stop the run, triage or player before marking intros</string>
+    <string name="intro_mark_play_failed">Couldn\'t play this track</string>
+    <string name="training_edit">Edit</string>
+    <string name="training_new">New pattern</string>
+    <string name="training_new_title">New pattern</string>
+    <string name="training_edit_title">Edit pattern</string>
+    <string name="training_save">Save</string>
+    <string name="training_discard_title">Discard your changes?</string>
+    <string name="training_discard">Discard</string>
+    <string name="training_name">Name</string>
+    <string name="training_unnamed_stage">Unnamed stage</string>
+    <string name="training_move_up">Move up</string>
+    <string name="training_move_down">Move down</string>
+    <string name="training_add_stage">Add stage</string>
+    <string name="training_stage_name">Stage name</string>
+    <string name="training_length">Length</string>
+    <string name="training_target">Pace</string>
+    <!-- The stage follows the runner's own steps, as Bematist does outside training -->
+    <string name="training_target_steps">Follow steps</string>
+    <!-- The stage moves the runner's cadence, as measured when the stage starts, by a set amount -->
+    <string name="training_target_offset">Steps ±</string>
+    <!-- %1$s is a signed amount such as "+10" -->
+    <string name="training_target_offset_value">Steps %1$s</string>
+    <!-- A pace that ignores the runner -->
+    <string name="training_target_fixed">Fixed BPM</string>
+    <string name="training_target_fixed_value">%1$d BPM</string>
+    <!-- Only the stage's first track is chosen for its pace; the rest of the stage follows the steps -->
+    <string name="training_scope_one_track">First track only</string>
+    <string name="training_repeats">Repeat</string>
+    <string name="training_repeats_none">No repeat</string>
+    <!-- %1$d is how many times the block plays in all -->
+    <string name="training_plays_value">× %1$d</string>
+    <!-- Over the stages that repeat together; %1$d is how many times they play in all -->
+    <string name="training_block_header">Repeat × %1$d</string>
+    <!-- The stage joins the repeated block of the stage above it -->
+    <string name="training_repeat_with_previous">Repeat with previous stage</string>
+    <string name="training_delete_stage">Delete stage</string>
+    <string name="training_stage_actions">Stage actions</string>
+    <string name="training_add_stage_after">Add stage after this</string>
+    <string name="training_decrease">Decrease</string>
+    <string name="training_increase">Increase</string>
+
+    <!-- Triage mode: the user sorts tracks with three verdicts -->
+    <!-- Verdict: drop the track -->
+    <string name="triage_skip">Skip</string>
+    <!-- Verdict: keep the track (adds it to a playlist), not "save" -->
+    <string name="triage_keep">Keep</string>
+    <!-- Verdict: keep and mark as a favourite -->
+    <string name="triage_like">Like</string>
+    <!-- %1$s is a gesture (triage_gesture_*), %2$s the verdict it gives -->
+    <string name="triage_gesture_line">%1$s = %2$s</string>
+    <!-- Pressing Next on wireless earbuds -->
+    <string name="triage_gesture_skip">Earbud Next</string>
+    <string name="triage_gesture_keep">Play to the end</string>
+    <!-- Pressing Back/Previous on wireless earbuds -->
+    <string name="triage_gesture_like">Earbud Back</string>
+    <!-- Under the big number of tracks kept so far -->
+    <string name="triage_tally_kept">kept</string>
+    <string name="triage_tally_skipped">skipped</string>
+    <string name="triage_tally_liked">liked</string>
+    <string name="triage_intro_title">How triage works</string>
+    <string name="triage_intro_skip">• Earbud Next, or the on-screen Skip button — drops the track and moves on</string>
+    <string name="triage_intro_keep">• Let a track play to the end, or press the on-screen Keep button — keeps it and moves on</string>
+    <string name="triage_intro_like">• Earbud Back, or the on-screen Like button — likes it, keeps playing</string>
+    <string name="triage_intro_next">The on-screen Next button just moves on without recording anything.</string>
+    <string name="triage_intro_stop">Tap the red Stop button (top right) any time to leave triage mode.</string>
+
+    <string name="loading">Loading…</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <!-- Confirms wiping the track cache -->
+    <string name="settings_wipe_confirm">Wipe</string>
+    <!-- %d is how many recent runs are kept -->
+    <plurals name="settings_trim_history_title">
+        <item quantity="one">Keep only the most recent run?</item>
+        <item quantity="other">Keep only the %d most recent runs?</item>
+    </plurals>
+    <!-- %d is how many older runs are deleted right now -->
+    <plurals name="settings_trim_history_message">
+        <item quantity="one">Deletes %d older run now, along with its samples and events, and deletes later ones as they age out. This cannot be undone.</item>
+        <item quantity="other">Deletes %d older runs now, along with their samples and events, and deletes later ones as they age out. This cannot be undone.</item>
+    </plurals>
+    <string name="settings_trim_history_confirm">Delete</string>
+    <string name="settings_music_source">Music source</string>
+    <string name="settings_stop_to_change_source">Stop the current session to change source</string>
+    <string name="settings_select_playlists_description">Choose which playlists to match BPM from</string>
+    <!-- How far a track's tempo may be from the runner's cadence and still count as a match -->
+    <string name="settings_threshold">BPM Match Threshold</string>
+    <string name="settings_threshold_value">±%1$d BPM</string>
+    <string name="settings_wait_for_track_end">Wait for track to end</string>
+    <string name="settings_wait_for_track_end_description">Finish the current track before switching, instead of cutting it off. The next track still matches your pace at that moment.</string>
+    <string name="settings_correct_external_skips">Correct skips Bematist didn\'t make</string>
+    <string name="settings_auto_switch_delay">Auto-switch Delay</string>
+    <string name="settings_auto_switch_delay_unused">Not used while waiting for track end</string>
+    <!-- %d is a number of seconds the runner's pace must stay out of the track's range -->
+    <plurals name="settings_auto_switch_delay_value">
+        <item quantity="one">%ds outside range triggers switch</item>
+        <item quantity="other">%ds outside range triggers switch</item>
+    </plurals>
+    <string name="settings_match_half_tempo">Match half-tempo tracks (×2)</string>
+    <!-- SPM = steps per minute, a running cadence -->
+    <string name="settings_match_half_tempo_description">An 85 BPM track fits a 170 SPM pace — two steps per beat</string>
+    <string name="settings_match_double_tempo">Match double-tempo tracks (÷2)</string>
+    <string name="settings_match_double_tempo_description">A 340 BPM track fits a 170 SPM pace — one step per two beats.</string>
+    <string name="settings_repeat_tracks">Repeat tracks to keep the tempo</string>
+    <string name="settings_repeat_tracks_description">When few tracks fit your pace, play them again instead of looser matches.</string>
+    <!-- The stored list of tracks with their tempos -->
+    <string name="settings_bpm_cache">Library</string>
+    <string name="settings_bpm_cache_empty">No tracks yet</string>
+    <plurals name="settings_bpm_cache_discovered">
+        <item quantity="one">%d discovered</item>
+        <item quantity="other">%d discovered</item>
+    </plurals>
+    <!-- Age of the oldest discovered track, abbreviated: "oldest 12d" -->
+    <plurals name="settings_bpm_cache_oldest_days">
+        <item quantity="one">oldest %dd</item>
+        <item quantity="other">oldest %dd</item>
+    </plurals>
+    <string name="settings_keep_all_history">Keep all run history</string>
+    <string name="settings_keep_all_history_on">Runs are kept until you delete them.</string>
+    <plurals name="settings_keep_all_history_off">
+        <item quantity="one">Only the most recent run is kept.</item>
+        <item quantity="other">Only the %d most recent runs are kept.</item>
+    </plurals>
+    <!-- Section header: finding new music similar to the user's taste -->
+    <string name="settings_discovery">Discovery</string>
+    <string name="settings_find_new_music">Find new music</string>
+    <!-- Shown to developers building the app themselves; "Last.fm" is a product name -->
+    <string name="settings_find_new_music_no_key">Needs a Last.fm API key in the build — see docs/SETUP.md §3a.</string>
+    <string name="settings_find_new_music_description">Discards what Bematist found before and searches again, using the artists in your selected playlists to find music that sounds like them. Takes a couple of minutes and a lot of requests — best on wifi. Your playlist tracks are untouched.</string>
+    <string name="settings_discovered_tracks">Discovered tracks</string>
+    <string name="settings_discovered_tracks_off">Off — only tracks from your own playlists</string>
+    <string name="settings_discovered_tracks_all">Every track Bematist found that sounds like your playlists, and none of your own</string>
+    <!-- %1$d is a percentage; "%%" is a literal percent sign -->
+    <string name="settings_discovered_tracks_percent">Aims for %1$d%% new music — tracks Bematist found that sound like your playlists</string>
+    <string name="settings_save_discoveries">Save discovery tracks to playlist</string>
+    <!-- %1$s is playlist_discoveries_name -->
+    <string name="settings_save_discoveries_description">Puts every track Bematist has found in a \"%1$s\" playlist, so you can listen to them outside a run. Replaces whatever was in it before.</string>
+    <!-- Section header: saving the app's data to a file and reading it back -->
+    <string name="settings_backup">Backup</string>
+    <string name="settings_export">Export</string>
+    <string name="settings_export_description">Saves the BPM analysis, intro marks and settings to a file, with your training patterns when training is on</string>
+    <plurals name="settings_exported">
+        <item quantity="one">Exported, with the analysis of %d track</item>
+        <item quantity="other">Exported, with the analysis of %d tracks</item>
+    </plurals>
+    <string name="settings_export_failed">Couldn\'t save the file</string>
+    <string name="settings_import">Import</string>
+    <string name="settings_import_description">Fills in missing BPM and intro marks for tracks already scanned on this phone, and restores settings and training patterns, from an exported file</string>
+    <string name="settings_import_busy">Not while a run or a library scan or sync is in progress</string>
+    <string name="settings_import_confirm_title">Import this file?</string>
+    <!-- %1$s is the date the file was exported; a list of what the file holds follows -->
+    <string name="settings_import_from">Exported on %1$s. It contains:</string>
+    <!-- Used instead of settings_import_from when the file doesn't say when it was exported -->
+    <string name="settings_import_contains">It contains:</string>
+    <string name="settings_import_settings">Settings</string>
+    <!-- The first argument is the number of tracks in the file with a BPM, the second how many of them were found on this phone -->
+    <plurals name="settings_import_bpm">
+        <item quantity="one">BPM of %1$d track (%2$d on this phone)</item>
+        <item quantity="other">BPM of %1$d tracks (%2$d on this phone)</item>
+    </plurals>
+    <plurals name="settings_import_bpm_none_found">
+        <item quantity="one">BPM of %d track (not on this phone yet: scan or sync your library first)</item>
+        <item quantity="other">BPM of %d tracks (none on this phone yet: scan or sync your library first)</item>
+    </plurals>
+    <plurals name="settings_import_intros">
+        <item quantity="one">Intro marks of %d track</item>
+        <item quantity="other">Intro marks of %d tracks</item>
+    </plurals>
+    <plurals name="settings_import_patterns">
+        <item quantity="one">%d training pattern</item>
+        <item quantity="other">%d training patterns</item>
+    </plurals>
+    <string name="settings_import_explainer">Missing BPM and intro marks will be filled in; nothing already analysed on this phone will be replaced. Your settings, and training patterns of the same name, will be replaced.</string>
+    <string name="settings_import_confirm">Import</string>
+    <string name="settings_import_done_title">Import completed</string>
+    <string name="settings_import_failed_title">Import failed</string>
+    <plurals name="settings_imported_bpm">
+        <item quantity="one">BPM filled in for %d track</item>
+        <item quantity="other">BPM filled in for %d tracks</item>
+    </plurals>
+    <plurals name="settings_imported_intros">
+        <item quantity="one">%d intro mark</item>
+        <item quantity="other">%d intro marks</item>
+    </plurals>
+    <plurals name="settings_imported_patterns">
+        <item quantity="one">%d training pattern</item>
+        <item quantity="other">%d training patterns</item>
+    </plurals>
+    <string name="settings_imported_settings">settings</string>
+    <plurals name="settings_imported_not_found">
+        <item quantity="one">%d track not on this phone</item>
+        <item quantity="other">%d tracks not on this phone</item>
+    </plurals>
+    <plurals name="settings_imported_skipped">
+        <item quantity="one">%d setting this version can\'t use left as it was</item>
+        <item quantity="other">%d settings this version can\'t use left as they were</item>
+    </plurals>
+    <string name="settings_import_not_a_backup">That file isn\'t a Bematist export</string>
+    <string name="settings_import_newer">That file was exported by a newer Bematist: update the app first</string>
+    <string name="settings_import_unreadable">Couldn\'t read that file</string>
+    <string name="settings_import_scanning">Wait for the library scan or sync to finish, then import again</string>
+
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <!-- %1$s is a date -->
+    <string name="about_built">built %1$s</string>
+    <!-- A link to the developer's donation page -->
+    <string name="about_donate">Buy me a coffee</string>
+    <string name="about_summary">Bematist measures your running cadence from the phone\'s motion sensors and plays tracks whose tempo matches your pace, switching as your pace changes.</string>
+    <string name="about_sources_with_spotify">Music comes from one source at a time, chosen in Settings: Spotify, or audio files stored on this device.</string>
+    <string name="about_sources_local_only">Music comes from audio files stored on this device.</string>
+    <!-- "App Remote", "Spotify Premium" and "ReccoBeats" are product names -->
+    <string name="about_spotify">With Spotify, playback is driven through the Spotify app via App Remote — Bematist does not stream audio itself, and Spotify Premium is required. Track tempo (BPM) is provided by ReccoBeats, a free service — if you\'re using Spotify source, consider supporting it.</string>
+    <string name="about_local_files">With local files, Bematist scans the folders you choose and plays them itself, so no account or network is involved. Playlists come from the folders themselves and from any .m3u files found. Tempo is read from each file\'s tags where they carry one, and measured from the audio where they do not.</string>
+
+    <!-- History of recorded runs -->
+    <string name="history_clear_title">Clear all history?</string>
+    <string name="history_clear_message">Deletes every recorded session. This cannot be undone.</string>
+    <string name="history_clear_confirm">Clear</string>
+    <string name="history_clear">Clear history</string>
+    <string name="history_empty">No sessions recorded yet. Runs are recorded automatically while the running screen is open.</string>
+    <!-- A run's heading: %1$d is its number, %2$s its start date and time -->
+    <string name="session_title">#%1$d %2$s</string>
+    <!-- Average running cadence -->
+    <string name="history_avg_cadence">avg %1$d BPM</string>
+    <!-- Highest running cadence -->
+    <string name="history_max_cadence">max %1$d</string>
+    <!-- A run that has not ended yet -->
+    <string name="history_in_progress">In progress</string>
+    <string name="duration_under_a_minute">under a minute</string>
+    <plurals name="duration_minutes">
+        <item quantity="one">%d min</item>
+        <item quantity="other">%d min</item>
+    </plurals>
+    <!-- Hours and minutes, abbreviated: "1h 25m" -->
+    <string name="duration_hours_minutes">%1$dh %2$dm</string>
+
+
+    <!-- Local files settings: what triage does to music files on disk -->
+    <string name="local_triage_mode">Folder triage mode</string>
+    <string name="local_triage_mode_playlists">Build playlists</string>
+    <!-- "Delete the unwanted files from a folder" -->
+    <string name="local_triage_mode_prune">Prune folder</string>
+    <!-- Keep, Like and Skip are the triage verdicts (triage_keep, triage_like, triage_skip). Keep the &lt;b> markup around them -->
+    <string name="local_triage_mode_playlists_description">&lt;b>Keep&lt;/b> and &lt;b>Like&lt;/b> add the track to a triage playlist. &lt;b>Skip&lt;/b> does nothing to the file. The safe default — nothing on disk changes.</string>
+    <!-- Keep, Like and Skip are the triage verdicts (triage_keep, triage_like, triage_skip). Keep the &lt;b> markup around them -->
+    <string name="local_triage_mode_prune_description">&lt;b>Skip&lt;/b> permanently deletes the file. &lt;b>Keep&lt;/b> leaves it exactly where it is. &lt;b>Like&lt;/b> still adds the track to the triage Liked playlist. Only takes effect while triaging a folder — triaging a playlist (.m3u) is unaffected.</string>
+
+
+    <!-- Errors and refusals -->
+    <string name="refusal_stop_scan_first">Stop the library scan before starting a session</string>
+    <string name="refusal_stop_session_first">Stop the current session before scanning</string>
+    <string name="playback_error_connect">Could not connect</string>
+    <string name="playback_error_play_pause">Could not play/pause</string>
+    <string name="playback_error_skip">Could not skip</string>
+    <string name="triage_nothing_playable">Nothing playable in this playlist</string>
+
+    <!-- Playlist selection -->
+    <plurals name="playlists_unavailable">
+        <item quantity="one">%d previously selected playlist is no longer available.</item>
+        <item quantity="other">%d previously selected playlists are no longer available.</item>
+    </plurals>
+    <!-- Button: %d is how many playlists are ticked -->
+    <plurals name="playlists_sync">
+        <item quantity="one">Sync (%d selected)</item>
+        <item quantity="other">Sync (%d selected)</item>
+    </plurals>
+    <!-- Row that selects every playlist at once -->
+    <string name="playlists_all">All</string>
+    <!-- The arrow beside a folder that shows or hides the folders inside it -->
+    <string name="playlists_expand">Show folders inside</string>
+    <string name="playlists_collapse">Hide folders inside</string>
+
+    <!-- Choosing a playlist to triage (local files) -->
+    <string name="triage_picker_title">Triage which playlist?</string>
+    <string name="triage_picker_empty">No playlists found. Scan a folder first.</string>
+    <string name="triage_picker_unavailable">Unavailable</string>
+    <string name="triage_picker_prune_warning">Warning: skipped files will be permanently deleted.</string>
+    <string name="triage_picker_start">Start</string>
+
+
+    <!-- Music folders (local files) -->
+    <string name="local_folders_grant_failed">Could not keep access to that folder</string>
+    <string name="local_scan_title">Scan your music?</string>
+    <string name="local_scan_message">Scanning a large library can take a while — keep the phone plugged in. It only has to happen once; later scans skip anything unchanged.</string>
+    <!-- "Mp3tag" is the name of a desktop tag editor -->
+    <string name="local_scan_analyse_missing">Also work out BPM for untagged files by analysing them (slow). Skip this if you\'d rather tag them on a PC first, e.g. with Mp3tag, then rescan, or if you\'re going to import their BPM from an exported file with Settings → Import.</string>
+    <string name="local_scan_confirm">Scan</string>
+    <string name="local_folders_title">Music Folders</string>
+    <string name="local_folders_add">Add folder</string>
+    <string name="local_folders_stop_scan">Stop scan</string>
+    <string name="local_folders_stop_writing">Stop writing</string>
+    <string name="local_folders_empty">No folders yet</string>
+    <string name="local_folders_empty_description">Add the folder your music lives in to get started.</string>
+    <string name="local_folders_needs_write_access">Missing write access — tap to choose this folder again.</string>
+    <string name="local_folders_no_access">No access — tap to choose this folder again.</string>
+    <!-- Shown when Bematist holds tracks (from a backup, or a folder whose access was removed) but can read none of their folders -->
+    <string name="local_folders_reconnect_title">Reconnect your music</string>
+    <plurals name="local_folders_reconnect_description">
+        <item quantity="one">Bematist has the BPM analysis of %d track but no access to its folder. Tap the folder below and choose it again.</item>
+        <item quantity="other">Bematist has the BPM analysis of %d tracks but no access to their folder. Tap the folder below and choose it again.</item>
+    </plurals>
+    <!-- After a folder is reconnected and scanned. %1$d tracks found, of %2$d known before -->
+    <plurals name="local_folders_reconnected">
+        <item quantity="one">Reconnected %1$d of %2$d track</item>
+        <item quantity="other">Reconnected %1$d of %2$d tracks</item>
+    </plurals>
+    <!-- "Remove folder" and "Add folder" are the screen's own actions -->
+    <plurals name="local_folders_reconnected_none">
+        <item quantity="one">%d track was not in this folder. Remove it and add the folder it is in.</item>
+        <item quantity="other">None of the %d tracks were in this folder. Remove it and add the folder they are in.</item>
+    </plurals>
+    <string name="local_folders_counting">Counting…</string>
+    <plurals name="local_folders_audio_files">
+        <item quantity="one">%d audio file</item>
+        <item quantity="other">%d audio files</item>
+    </plurals>
+    <!-- Shown after the audio file count: how many folders hold those files directly -->
+    <plurals name="local_folders_audio_folders">
+        <item quantity="one">%d folder</item>
+        <item quantity="other">%d folders</item>
+    </plurals>
+    <string name="local_folders_remove">Remove folder</string>
+    <string name="local_folders_more">More options</string>
+    <!-- Overflow menu item: deletes the stored BPM analysis of tracks whose files are in none of the folders -->
+    <string name="local_folders_forget_missing">Forget missing tracks</string>
+    <string name="local_folders_forget_working">Looking through your folders…</string>
+    <plurals name="local_folders_forget_confirm_title">
+        <item quantity="one">Forget %d track?</item>
+        <item quantity="other">Forget %d tracks?</item>
+    </plurals>
+    <string name="local_folders_forget_confirm_message">Their files are no longer in any of your folders. Their BPM and intro marks will be deleted, and if a file comes back, it is analysed again.</string>
+    <string name="local_folders_forget_confirm">Forget</string>
+    <string name="local_folders_forget_none">Every track is in one of your folders.</string>
+    <string name="local_folders_forget_unavailable">Some folders can\'t be read in full right now, so a missing file can\'t be told apart from one that is only out of reach. Reconnect them first.</string>
+    <plurals name="local_folders_forget_done">
+        <item quantity="one">Forgot %d track.</item>
+        <item quantity="other">Forgot %d tracks.</item>
+    </plurals>
+    <!-- Overflow menu item: writes the analysed BPM and the intro marks into the music files' own tags -->
+    <string name="local_folders_write_tags">Write BPM and intros into files</string>
+    <!-- The count is the most files that may change; ones whose tags are already right are left alone -->
+    <plurals name="local_folders_write_tags_confirm_title">
+        <item quantity="one">Update tags for %d file?</item>
+        <item quantity="other">Update tags for %d files?</item>
+    </plurals>
+    <string name="local_folders_write_tags_confirm_message">Update the BPM and intro mark tags in your music files, so they survive a reinstall and other apps can read the BPM. Only MP3 and FLAC files are changed, and a BPM set by another app is kept.</string>
+    <string name="local_folders_write_tags_confirm">Update</string>
+    <string name="local_folders_write_tags_nothing">No MP3 or FLAC file has a BPM or an intro mark to write.</string>
+
+
+    <!-- One recorded run -->
+    <string name="session_screen_title">Session</string>
+    <string name="session_delete_title">Delete this session?</string>
+    <string name="session_delete_message">Deletes the run along with its samples and events. This cannot be undone.</string>
+    <string name="session_delete">Delete session</string>
+    <string name="session_not_found">Session not found</string>
+    <!-- %1$s is the end time, %2$s the run's length ("42 min") -->
+    <string name="session_until">until %1$s · %2$s</string>
+    <!-- Statistic labels under cadence numbers -->
+    <string name="session_stat_average">Average</string>
+    <string name="session_stat_min">Min</string>
+    <string name="session_stat_max">Max</string>
+    <!-- How many cadence readings were recorded -->
+    <string name="session_stat_samples">Samples</string>
+    <string name="session_hide_data">Hide data</string>
+    <plurals name="session_show_data">
+        <item quantity="one">Show data (%d sample)</item>
+        <item quantity="other">Show data (%d samples)</item>
+    </plurals>
+    <!-- Table column headers. Keep short: four columns share a phone\'s width -->
+    <string name="session_column_time">Time</string>
+    <string name="session_column_cadence">Cadence</string>
+    <!-- The track\'s own tempo -->
+    <string name="session_column_track">Track</string>
+    <!-- The track\'s tempo after halving or doubling to fit the cadence -->
+    <string name="session_column_effective">Effective</string>
+    <string name="session_no_events">No events recorded</string>
+    <string name="session_hide_events">Hide events</string>
+    <string name="session_show_events">Show events (%1$d)</string>
+    <!-- Running cadence; spm = steps per minute -->
+    <string name="cadence_spm">%1$d spm</string>
+
+    <!-- Session event log entries -->
+    <string name="event_started">Started</string>
+    <string name="event_finished">Finished</string>
+    <!-- The run ended without being stopped properly, e.g. the app was killed -->
+    <string name="event_abandoned">Abandoned</string>
+    <string name="event_paused">Paused</string>
+    <string name="event_resumed">Resumed</string>
+    <string name="event_next_track">Next track</string>
+    <string name="event_track_adjusted">Track adjusted</string>
+    <!-- Kept playing a track whose tempo was a close ("fair") rather than good match -->
+    <string name="event_match_held">Held at Fair</string>
+    <string name="event_no_match">No track at this pace</string>
+    <string name="event_match_recovered">Match found</string>
+    <!-- The connection to the music player dropped -->
+    <string name="event_disconnected">Link dropped</string>
+    <string name="event_reconnected">Link restored</string>
+    <string name="event_playback_stalled">Playback didn\'t start</string>
+    <string name="event_pace_mode_changed">Pace source changed</string>
+    <string name="event_stage_started">Stage started</string>
+    <string name="event_training_finished">Training finished</string>
+
+
+    <!-- BPM distribution: a histogram of the library\'s track tempos -->
+    <string name="distribution_no_playlists">Select a playlist to see its BPM distribution.</string>
+    <string name="distribution_your_tracks">Your tracks</string>
+    <string name="distribution_without_bpm">Without BPM</string>
+    <!-- The user's own tracks counted at twice their tempo, as half-tempo matching does -->
+    <string name="distribution_half_tempo">Half-tempo (×2)</string>
+    <!-- The user's own tracks counted at half their tempo, as double-tempo matching does -->
+    <string name="distribution_double_tempo">Double-tempo (÷2)</string>
+    <!-- Tracks the app found, not from the user\'s own playlists -->
+    <string name="distribution_discoveries">Discoveries</string>
+    <string name="distribution_empty_playlist">No BPM data for this playlist. It may be empty, not synced yet, or one this source can\'t read the tracks of.</string>
+    <string name="distribution_empty">No BPM data cached yet. Sync your playlists to populate this chart.</string>
+    <!-- %d tempo ranges, e.g. 120–125 BPM -->
+    <plurals name="distribution_show_data">
+        <item quantity="one">Show data (%d range)</item>
+        <item quantity="other">Show data (%d ranges)</item>
+    </plurals>
+    <string name="distribution_column_tracks">Tracks</string>
+    <string name="distribution_column_half_tempo">×2</string>
+    <string name="distribution_column_double_tempo">÷2</string>
+    <string name="distribution_column_discovered">Discovered</string>
+    <string name="distribution_hide_runs">Hide recent runs</string>
+    <string name="distribution_show_runs">Show recent runs (%1$d)</string>
+    <string name="distribution_column_date">Date</string>
+    <!-- Average, abbreviated as a column header -->
+    <string name="distribution_column_avg">Avg</string>
+    <string name="distribution_all_playlists">All selected playlists</string>
+    <!-- Label of the playlist filter dropdown, on the BPM distribution and Mark intros screens -->
+    <string name="playlist_filter_label">Playlist</string>
+
+    <!-- Charts -->
+    <string name="chart_no_bpm_data">No BPM data yet</string>
+    <string name="chart_recent_runs">Recent runs</string>
+    <string name="chart_not_enough_data">Not enough data to chart</string>
+    <string name="chart_track_bpm">Track BPM</string>
+    <string name="chart_matched">Matched</string>
+    <string name="chart_near_match">Near match</string>
+    <string name="chart_unmatched">Unmatched</string>
+    <string name="chart_no_data">No data</string>
+    <string name="chart_touch_to_inspect">Touch the chart to inspect a moment</string>
+    <string name="chart_readout_cadence">cadence %1$d BPM</string>
+    <string name="chart_readout_track">track %1$d BPM</string>
+    <string name="chart_readout_no_track">no track</string>
+
+    <string name="triage_end_of_playlist">Reached the end of the playlist</string>
+    <!-- %1$s is a track name -->
+    <string name="triage_play_failed">Couldn\'t play %1$s, skipped</string>
+    <string name="triage_play_failed_unknown">Couldn\'t play a track, skipped</string>
+    <!-- %1$s is a technical reason, usually in English -->
+    <string name="triage_collect_failed">Couldn\'t add to the triage playlist: %1$s</string>
+    <string name="triage_collect_failed_no_reason">Couldn\'t add to the triage playlist</string>
+    <plurals name="run_consecutive_play_failures">
+        <item quantity="one">%d track in a row couldn\'t be played</item>
+        <item quantity="other">%d tracks in a row couldn\'t be played</item>
+    </plurals>
+    <!-- Shown briefly while the app starts, before a music source has reported -->
+    <string name="source_not_ready">Source not ready</string>
+
+
+    <!-- Notifications -->
+    <!-- Notification channel names, shown in the system\'s notification settings -->
+    <string name="notification_channel_running">Bematist Running</string>
+    <string name="notification_channel_running_description">Shows current BPM and track while running</string>
+    <string name="notification_channel_scan">Bematist Library Scan</string>
+    <string name="notification_channel_scan_description">Progress while scanning music folders</string>
+    <string name="notification_scan_title">Scanning music folders</string>
+    <string name="notification_tags_title">Writing tags into music files</string>
+    <!-- Notification action button. Keep short -->
+    <string name="notification_stop">Stop</string>
+    <!-- Notification action button. Keep short -->
+    <string name="notification_next_track">Next Track</string>
+    <!-- Notification action button. Keep short -->
+    <string name="notification_stop_run">Stop Run</string>
+    <!-- %1$s is a track name, or main_nothing_playing -->
+    <string name="notification_triage_title">Triage - %1$s</string>
+    <!-- %1$s is a track name, %2$s its artist -->
+    <string name="notification_track_title">%1$s — %2$s</string>
+    <string name="notification_finding_track">Finding a track…</string>
+    <string name="notification_holding_pace">Holding your pace while stopped</string>
+
+    <string name="unknown_track">Unknown track</string>
+
+    <string name="sync_error_scan">Scan failed</string>
+    <string name="sync_error_tag_write">Writing tags failed</string>
+    <string name="sync_error_no_folder_access">No access to your music folders</string>
+    <!-- Playlists Bematist creates for the user, in Spotify or as .m3u8 files beside their music.
+         The name is also how the app finds the playlist again, and for local music it becomes a
+         file name: never use any of  : / \ * ? " < > |  in a name -->
+    <string name="playlist_triage_kept_name">Bematist Triage</string>
+    <string name="playlist_triage_kept_description">Tracks kept in Bematist\'s triage mode.</string>
+    <string name="playlist_triage_liked_name">Bematist Likes</string>
+    <string name="playlist_triage_liked_description">Tracks liked in Bematist\'s triage mode.</string>
+    <string name="playlist_discoveries_name">Bematist Discoveries</string>
+    <string name="playlist_discoveries_description">Tracks Bematist found that sound like your playlists.</string>
+</resources>
