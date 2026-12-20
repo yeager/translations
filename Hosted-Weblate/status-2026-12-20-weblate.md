@@ -290,3 +290,7 @@ App: 509/654 → 654/654, 145 nya. Lint, stavning, TBX och formatplatshållare k
 ## storii
 
 App: 436/573 → 573/573, 137 kompletterade och 5 efterrättade. Lint, stavning, TBX och ICU kontrollerade. Server verifierad trots tillfälliga 503-svar. Release v0.14.3 (2026-12-19).
+
+## focus-timer
+
+App: 264/336 → 336/336 (72 kompletterade). GNOME-tillägg: 36/54 → 54/54 (18 nya). Lint, stavning, TBX, markup och acceleratorer kontrollerade. Server verifierad. GitHub saknar publicerad release via API.
