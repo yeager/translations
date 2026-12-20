@@ -1,0 +1,1 @@
+Gancio web. Latest Framagit release v2.0.0-beta.9 (2026-11-05). Reviewed 37 entries, including plural alternatives, HTML and ActivityPub example values. Placeholders and links preserved. Server targets verified. Technical identifiers and product names are spelling exceptions.
