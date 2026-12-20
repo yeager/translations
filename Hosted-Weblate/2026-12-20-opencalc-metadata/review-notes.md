@@ -1,0 +1,1 @@
+OpenCalc metadata. Latest GitHub release v3.2.1 (2025-09-21). Reviewed 34 entries. App strings have no pending translations. Technical identifiers and mathematical notation are preserved. Spelling exceptions include Android identifiers, product names and Swedish compounds. Server targets verified.
