@@ -414,3 +414,7 @@ Private DNS Quick Setting: 72 huvudsträngar och två startikonstexter verifiera
 ## qtox_enhanced
 
 qTox: 69 poster verifierade via API, inklusive pluraler. Lint, struktur och TBX kontrollerade.
+
+## tasks
+
+Tasks.org: 5 Android- och 170 multiplattformsposter verifierade via API. Lint, struktur, TBX och stavning kontrollerade.
