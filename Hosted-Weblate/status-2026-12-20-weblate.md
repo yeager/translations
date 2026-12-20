@@ -346,3 +346,7 @@ Mercedes-Benz: 104 översatta poster verifierade via API. Fyra tomma källsträn
 ## nickvision-tagger
 
 Tagger: appkomponenten var komplett. 167 dokumentationsposter översatta och verifierade via API. Lint, PO-format, TBX och stavning kontrollerade. Kodvärden, kommandon och filändelser bevarade. Senaste release 2024.6.0-1 (2024-06-04).
+
+## yokai
+
+Yokai: 106 poster översatta och verifierade via API. Pluralformen var komplett. Lint, struktur, TBX och stavning kontrollerade.
