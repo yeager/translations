@@ -4600,5 +4600,44 @@
       "other": "Dessa är logiskt likvärdiga med ``Trunc('time_field', kind)``. De trunkerar alla delar av tiden upp till ``kind`` vilket gör det möjligt att gruppera eller filtrera tider med mindre precision. ``uttryck`` kan ha ett ``utgångsfält`` av antingen ``TimeField`` eller ``DateTimeField``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e37a5f472e97747cec2264c1b3b8fdca",
+    "source": {
+      "other": "If ``backend`` is passed in and it's defined in :setting:`AUTHENTICATION_BACKENDS`, then this method will use it. Otherwise, it will use the ``backend`` in :setting:`AUTHENTICATION_BACKENDS`, if there is only one, or raise an exception."
+    },
+    "target": {
+      "other": "Om ``backend`` skickas in och det är definierat i :setting:`AUTHENTICATION_BACKENDS`, så kommer denna metod att använda det. Annars kommer den att använda ``backend`` i :setting:`AUTHENTICATION_BACKENDS`, om det bara finns en, eller utlösa ett undantag."
+    },
+    "previous_target": {
+      "other": "Om ``backend`` skickas in och det är definierat i :setting:`AUTHENTICATION_BACKENDS`, så kommer denna metod att använda det. Annars kommer den att använda ``backend`` i :setting:`AUTHENTICATION_BACKENDS`, om det bara finns en, eller skapa ett undantag."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a17b67e140444740d52c216b256911a2",
+    "source": {
+      "other": "The default ``__repr__`` method of Django models has been made more robust in the face of bad Unicode data coming from the ``__unicode__`` method; rather than raise an exception in such cases, ``repr()`` will now contain the string \"[Bad Unicode data]\" in place of the invalid Unicode."
+    },
+    "target": {
+      "other": "Standardmetoden ``__repr__`` för Django-modeller har gjorts mer robust inför dåliga Unicode-data som kommer från metoden ``__unicode__``; i stället för att utlösa ett undantag i sådana fall kommer ``repr()`` nu att innehålla strängen \"[Invalid Unicode data]\" i stället för den ogiltiga Unicoden."
+    },
+    "previous_target": {
+      "other": "Standardmetoden ``__repr__`` för Django-modeller har gjorts mer robust inför dåliga Unicode-data som kommer från metoden ``__unicode__``; i stället för att skapa ett undantag i sådana fall kommer ``repr()`` nu att innehålla strängen \"[Dåliga Unicode-data]\" i stället för den ogiltiga Unicoden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:da4f69a747b804eedae0da3c808c9909",
+    "source": {
+      "other": "Be sure to account for Python's behavior if an exception is raised during ``setUpClass()``. If that happens, neither the tests in the class nor ``tearDownClass()`` are run. In the case of :class:`django.test.TestCase`, this will leak the transaction created in ``super()``  which results in various symptoms including a segmentation fault on some platforms (reported on macOS). If you want to intentionally raise an exception such as :exc:`unittest.SkipTest` in ``setUpClass()``, be sure to do it before calling ``super()`` to avoid this."
+    },
+    "target": {
+      "other": "Var noga med att ta hänsyn till Pythons beteende om ett undantag uppstår under ``setUpClass()``. Om det händer kommer varken testerna i klassen eller ``tearDownClass()`` att köras. I fallet med :class:`django.test.TestCase` kommer detta att läcka transaktionen som skapats i ``super()`` vilket resulterar i olika symptom inklusive ett segmenteringsfel på vissa plattformar (rapporterat på macOS). Om du avsiktligt vill utlösa ett undantag som :exc:`unittest.SkipTest` i ``setUpClass()``, se till att göra det innan du anropar ``super()`` för att undvika detta."
+    },
+    "previous_target": {
+      "other": "Var noga med att ta hänsyn till Pythons beteende om ett undantag uppstår under ``setUpClass()``. Om det händer kommer varken testerna i klassen eller ``tearDownClass()`` att köras. I fallet med :class:`django.test.TestCase` kommer detta att läcka transaktionen som skapats i ``super()`` vilket resulterar i olika symptom inklusive ett segmenteringsfel på vissa plattformar (rapporterat på macOS). Om du avsiktligt vill skapa ett undantag som :exc:`unittest.SkipTest` i ``setUpClass()``, se till att göra det innan du anropar ``super()`` för att undvika detta."
+    },
+    "readback_verified": true
   }
 ]
