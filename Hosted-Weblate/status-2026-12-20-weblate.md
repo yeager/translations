@@ -23,3 +23,19 @@ Inventering: 1 935 projekt. Många komponenter återstår. Statistik nedan avser
 Kontroller per komponent finns i respektive arkivmapp. l10n-lint, hunspell-sv, svlang, TBX och format-/platshållarkontroller har körts på granskade data. Undantag och servernormalisering redovisas i respektive rapport. Se verify.json för exakt verifieringsresultat.
 
 Återstår att inventera och granska övriga tillgängliga komponenter. Låsta komponenter behöver kontrolleras igen när de öppnas.
+
+## Fortsatt granskning
+
+| Komponent | Översatta före → efter | Granskade | Resultat |
+|---|---:|---:|---|
+| gancio-web | 410/447 → 447/447 | 37 | Verifierad |
+| updatium-updatium | 518/540 → 518/540 | 23 | Låst, HTTP 403 |
+| rednotebook-desktop-app | 220/277 → 277/277 | 57 | Verifierad |
+| i-hate-money-i-hate-money | 257/294 → 294/294 | 37 | Verifierad |
+| etar-calendar-strings | 320/357 → 357/357 | 37 | Verifierad |
+| libredirect-extension | 0/45 → 45/45 | 45 | Verifierad |
+| kitchenowl-kitchenowl | 324/361 → 361/361 | 37 | Verifierad |
+| desktop-cube-core | 8/47 → 47/47 | 39 | Verifierad |
+| leafpad-leafpad | 189/218 → 189/218 | 29 | Bidragsavtal krävs, HTTP 403 |
+| clapgrep-clapgrep | 0/58 → 58/58 | 58 | Verifierad |
+| safe-eyes-translations | 109/159 → 159/159 | 50 | Verifierad |
