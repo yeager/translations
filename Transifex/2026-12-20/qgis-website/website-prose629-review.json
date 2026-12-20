@@ -1,0 +1,551 @@
+[
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:bb6d8f780fa3971144744ed04040bed6:l:sv",
+    "source": {
+      "other": "These are ALMOST 1:1 ports of the SAGA tools (adapted for optimal performance in QGIS API), with the exception of the \"Multiple Maximum Downslope Gradient Based Flow Direction\" method. The SAGA implementation of this method has a bug resulting in all output cells having either a 1 or 100 value. This is fixed here, making this method now correctly respect the math from the original paper by Qin et al (2011). (This was spotted by asking Gemini to validate the quality port compared to the original SAGA code, and by comparing to the original PDF versions of the paper. I've hand checked this against the original paper and the bug fix IS correct (and results in definitely more correct outputs) -- it's carefully annotated in the QGIS port source.) I've filed this issue with SAGA too so they can correct (See https://sourceforge.net/p/saga-gis/bugs/337/)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Dessa är nästan 1:1-portningar av SAGAs verktyg, anpassade för bästa möjliga prestanda i QGIS API. Undantaget är metoden ”Multiple Maximum Downslope Gradient Based Flow Direction”. SAGAs implementation har ett fel som gör att alla utdatarutor får värdet 1 eller 100. Det är rättat här, så att metoden nu följer matematiken i originalartikeln av Qin med flera (2011). (Felet upptäcktes när Gemini ombads jämföra portningens kvalitet med SAGAs ursprungliga kod och när jämförelsen gjordes med artikelns ursprungliga PDF-versioner. Jag har kontrollerat detta för hand mot originalartikeln och rättningen är korrekt och ger mer korrekta resultat. Det är noggrant kommenterat i QGIS-portningens källkod.) Jag har också rapporterat felet till SAGA så att de kan rätta det (se https://sourceforge.net/p/saga-gis/bugs/337/)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:5ac4960af04c3c4dd45f65cdda4f5bf9:l:sv",
+    "source": {
+      "other": "Native SAGA's thin plate spline interpolation tools"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "SAGAs verktyg för interpolation med tunnplattssplines i QGIS"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:5809ded5bcd8343edec03a3fcbb0580a:l:sv",
+    "source": {
+      "other": "These are a direct port of SAGA's TPS interpolation tool, split into two separate processing algorithms to better match QGIS algorithm behavior.<br />The \"Thin Plate Spline interpolation (global)\" algorithm is a match for the default SAGA tool settings, where a single<br />global thin plate spline passing through all input points simultaneously is used for interpolation. This is suitable<br />only for datasets with lower point counts.<br />The \"Thin Plate Spline interpolation (local)\" algorithm is a match for setting the SAGA tool to use the local mode with a maximum search distance. A TPS is created for each individual raster pixel based on the closest points within this search distance. This version is optimised for use on very large point datasets."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Dessa är en direkt portning av SAGAs TPS-interpoleringsverktyg, uppdelad i två bearbetningsalgoritmer för att bättre motsvara QGIS algoritmbeteende.<br />Algoritmen ”Interpolation med tunnplattssplines (global)” motsvarar SAGAs standardinställningar. En enda global tunnplattsspline genom alla indatapunkter används samtidigt för interpoleringen. Detta passar bara dataset med färre punkter.<br />Algoritmen ”Interpolation med tunnplattssplines (lokal)” motsvarar SAGAs lokala läge med ett maximalt sökavstånd. En TPS skapas för varje rastercell utifrån de närmaste punkterna inom sökavståndet. Denna version är optimerad för mycket stora punktdataset."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:5d27a7084b5ae53870b322654772b066:l:sv",
+    "source": {
+      "other": "This feature was funded by [Hans van der Kwast and a crowdfunding campaign](https://www.qwast-gis.com/l/crowdfunding-native-qgis-tools-for-hydrology/)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här funktionen finansierades av [Hans van der Kwast och en gräsrotsfinansieringskampanj](https://www.qwast-gis.com/l/crowdfunding-native-qgis-tools-for-hydrology/)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:3a189700f3b90f133d88834a8b4c42b2:l:sv",
+    "source": {
+      "other": "Model designer \"autocomplete\""
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Modelldesignerns automatiska komplettering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:b808602de2d5348d8e1c127071dc50a1:l:sv",
+    "source": {
+      "other": "We have extended the drag and drop ability with an \"autocomplete\" feature. When dragging a contextual toolbox appears that lists only the current compatible algorithms and parameters.<br />This makes it faster to create models, easier, and less error prone for users.<br />This is heavily inspired by the same feature in Blender node editor and also works in reverse to automatically select input parameters.<br />**How it works**<br />Start to drag any socket, and instead of connecting to another socket release anywhere on the canvas.<br />You're prompted with a toolbox with only the algorithm or parameter compatible with the socket you were dragging.<br />When adding the algorithm to the canvas it will connect to the first appropriate socket<br />On unlink the popup does not appear."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Vi har utökat dra och släpp med automatisk komplettering. När du drar visas en sammanhangsberoende verktygslåda som bara listar kompatibla algoritmer och parametrar.<br />Det går snabbare och enklare att skapa modeller, och risken för fel minskar.<br />Funktionen är starkt inspirerad av motsvarande funktion i Blenders nodredigerare och fungerar även omvänt för att automatiskt välja indataparametrar.<br />**Så fungerar det**<br />Börja dra från en anslutning och släpp sedan var som helst på kartduken i stället för att ansluta till en annan anslutning.<br />Du får en verktygslåda med bara de algoritmer eller parametrar som är kompatibla med anslutningen du drog från.<br />När algoritmen läggs till på kartduken ansluts den till den första lämpliga anslutningen.<br />När en koppling tas bort visas ingen ruta."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:dc4df8856290763b3a0f8dfa90a8e215:l:sv",
+    "source": {
+      "other": "This feature was funded by [the Switzerland QGIS user group](https://www.qgis.ch/fr/)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här funktionen finansierades av [Schweiziska QGIS-användargruppen](https://www.qgis.ch/fr/)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:6647bfad2b25d244bbba2573abd0ab97:l:sv",
+    "source": {
+      "other": "Add profile selection options to qgis_process"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Lägg till alternativ för profilval i qgis_process"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:a539d9896a04320a610c7ba43f261bea:l:sv",
+    "source": {
+      "other": "You can now run qgis_process with a specific user profile, using the same options as QGIS Desktop. `--profile name` loads an existing named profile, and `--profiles-path path` (or `-S`) points to the folder that holds your `profiles` directory. A scheduled or server-side run can then use the Processing plugins, scripts and settings you set up in QGIS Desktop, without changing the default profile.<br />`qgis_process` always used the default user profile and profiles path, so a Processing script, plugin or setting that lives in another profile cannot be reached (#44783).<br />This adds the `--profile <name>` and `--profiles-path <path>` (`-S`) command-line options that QGIS Desktop already exposes:"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Du kan nu köra qgis_process med en viss användarprofil med samma alternativ som i QGIS Desktop. `--profile name` läser in en befintlig namngiven profil, och `--profiles-path path` (eller `-S`) anger katalogen som innehåller din katalog `profiles`. En schemalagd körning eller serverkörning kan då använda de bearbetningsinsticksmoduler, skript och inställningar som du konfigurerat i QGIS Desktop utan att ändra standardprofilen.<br />`qgis_process` använde alltid standardprofilen och standardsökvägen till profilerna, så ett bearbetningsskript, en insticksmodul eller en inställning i en annan profil kunde inte nås."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:f35127725ae66b9679015fe39907b58c:l:sv",
+    "source": {
+      "other": "`--profile` loads an existing named profile from the profiles folder."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "`--profile` läser in en befintlig namngiven profil från profilkatalogen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:eff1aa2efd60002f582d5c99a2c5eb78:l:sv",
+    "source": {
+      "other": "`--profiles-path` / `-S` sets the folder that contains the `profiles` directory, and takes precedence over `QGIS_CUSTOM_CONFIG_PATH`."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "`--profiles-path` / `-S` anger katalogen som innehåller katalogen `profiles` och har företräde framför `QGIS_CUSTOM_CONFIG_PATH`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:7c21775b3b7b9759e2d344f4f17ba2fd:l:sv",
+    "source": {
+      "other": "With only `--profiles-path`, the default profile recorded in that root's `profiles.ini` is used."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Med enbart `--profiles-path` används standardprofilen som anges i rotkatalogens `profiles.ini`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:954e5de659e0bb28b87197b37c1de907:l:sv",
+    "source": {
+      "other": "With no profile option, the default profile is loaded through the same single `init()` call."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Utan profilalternativ läses standardprofilen in genom samma enda anrop till `init()`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:4d2b48edec9df915e9c1639ff8bb6842:l:sv",
+    "source": {
+      "other": "A named `--profile` that does not exist is rejected (error, exit 1) and must be created and configured in QGIS Desktop first. The default profile is created on demand, so a run with no `--profile` needs no prior setup."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "En namngiven `--profile` som inte finns avvisas (fel, avslutningskod 1) och måste först skapas och konfigureras i QGIS Desktop. Standardprofilen skapas vid behov, så en körning utan `--profile` kräver ingen förberedelse."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:e6b3f03b72dca1ec8a3d0a16700f429f:l:sv",
+    "source": {
+      "other": "This feature was developed by [秀吉](https://github.com/thc1006)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här funktionen utvecklades av [秀吉](https://github.com/thc1006)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:b0488e230300e0a02b38ac5ea1b5fab8:l:sv",
+    "source": {
+      "other": "Expose GEOS Coverage Cleaner functionality and add a processing algorithm for it"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Gör GEOS-funktionen Coverage Cleaner tillgänglig och lägg till en bearbetningsalgoritm för den"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:2ec79092579dfd59bd6db8bd17534600:l:sv",
+    "source": {
+      "other": "Exposes coverage cleaning feature from GEOS in QgsGeometry, and adds a new processing algorithm \"Clean coverage\" which operates on an imperfect coverage (polygon dataset), and cleans it by removing overlapping areas and closing small gaps between polygons to make a topologically correct coverage.<br />Requires a QGIS version built with a GEOS version of at least 3.14.0.<br />Fixes https://github.com/qgis/QGIS/issues/66513."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Gör GEOS funktion för att rensa täckningar tillgänglig i QgsGeometry och lägger till bearbetningsalgoritmen ”Rensa täckning”. Den arbetar med en ofullständig täckning (polygondataset) och tar bort överlappande områden och sluter små luckor mellan polygonerna för att skapa en topologiskt korrekt täckning.<br />Kräver en QGIS-version byggd med GEOS 3.14.0 eller senare.<br />Rättar https://github.com/qgis/QGIS/issues/66513."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:bac8cb4bfaee1b851d801a70c9bf519e:l:sv",
+    "source": {
+      "other": "Handle multi-directories for project templates"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Hantera flera kataloger för projektmallar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:b9db3f090a1ab27be6a28b0ad08d4d29:l:sv",
+    "source": {
+      "other": "This feature was funded by [Agence de l'eau Seine Normandie](https://www.eau-seine-normandie.fr/)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här funktionen finansierades av [Agence de l'eau Seine Normandie](https://www.eau-seine-normandie.fr/)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:1ca4143686fc0d8867889a518efb6299:l:sv",
+    "source": {
+      "other": "\"Fixed scale\" mode for layout elevation profile ranges"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Läget ”Fast skala” för höjdprofilens intervall i layouten"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:112c8c67574562deb69fd44e9ff59a40:l:sv",
+    "source": {
+      "other": "This feature was funded by the QGIS Swiss User Group"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här funktionen finansierades av QGIS schweiziska användargrupp"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:36d5ec1953b09c411e9f0f69947c0df8:l:sv",
+    "source": {
+      "other": "Expose JSON-FG and time to QGIS server OAPIF"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Gör JSON-FG och tid tillgängliga i QGIS Servers OAPIF"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:91a439bbdc30baddac6c81c97960aaef:l:sv",
+    "source": {
+      "other": "QEP 414 - Various enhancements including feature schema"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "QEP 414 – Diverse förbättringar inklusive objektschema"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:33100038e56b3862c6f5bcd545fd2dff:l:sv",
+    "source": {
+      "other": "In support of the QGIS Server OAPIF JSON-FG and FlatGeobuf format implementations from [QEP 414](https://github.com/qgis/QGIS-Enhancement-Proposals/blob/master/qep-414-server-oapif-jsonfg-flatgeobuf.md) new changes to the OGC API include:"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Som stöd för implementationerna av JSON-FG och FlatGeobuf i QGIS Servers OAPIF enligt [QEP 414](https://github.com/qgis/QGIS-Enhancement-Proposals/blob/master/qep-414-server-oapif-jsonfg-flatgeobuf.md) omfattar de nya ändringarna i OGC API:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:0b56c95d8dc28c43070cc4d96be296af:l:sv",
+    "source": {
+      "other": "schema (including `x-ogc-role` , `format` and `type` for main widgets)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "schema (inklusive `x-ogc-role`, `format` och `type` för de viktigaste widgetarna)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:803d8f089204aa6d55efe4635fb0e407:l:sv",
+    "source": {
+      "other": "references (from `RelationReference` and `ValueRelation`)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "referenser (från `RelationReference` och `ValueRelation`)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:58cfea0e2aff16f3f7b5dc0252ba96ba:l:sv",
+    "source": {
+      "other": "profiles (for references)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "profiler (för referenser)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:b045d113f04efaa831c7348651914cba:l:sv",
+    "source": {
+      "other": "full crs support in requests and responses (includes `storageCrs` and `storageCrsCoordinateEpoch` if available)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "fullständigt stöd för referenssystem i begäranden och svar (inklusive `storageCrs` och `storageCrsCoordinateEpoch` om de är tillgängliga)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:1a22b8e4868bce03069a741f5328654e:l:sv",
+    "source": {
+      "other": "extra geometry columns support (Postgres), exposed as WKT (transformed to the requested CRS)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "stöd för ytterligare geometrikolumner (Postgres), exponerade som WKT (transformerade till begärt referenssystem)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:3ecc9297bccb8ce56f86921b3bf46584:l:sv",
+    "source": {
+      "other": "codelist for enums and `ValueMap`"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "kodlista för uppräkningar och `ValueMap`"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:bd83264474b35e3cdf6f9372ca23f7ce:l:sv",
+    "source": {
+      "other": "new conformance classes"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "nya överensstämmelseklasser"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:ab27edabc008e3f8fb65c14065a666b1:l:sv",
+    "source": {
+      "other": "This feature was funded by [Geogirafe user group / OPENGIS.ch](http://opengis.ch/)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här funktionen finansierades av [Geogirafe användargrupp / OPENGIS.ch](http://opengis.ch/)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:3faa1a00edd078ca32c95568393b0189:l:sv",
+    "source": {
+      "other": "Support \"default\" value for Time dimension in WMS GetCapabilities"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Stöd för värdet ”default” för tidsdimensionen i WMS GetCapabilities"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:88b9a483fd5f885c9e8156a8db5c2729:l:sv",
+    "source": {
+      "other": "This feature was funded by Ressources Naturelles Canada"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Den här funktionen finansierades av Ressources Naturelles Canada"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:2dc7ac1d595b5d35d66d198290ad78aa:l:sv",
+    "source": {
+      "other": "Port SAGA 'Raster grid cell index' algorithm to new QgsSortedRasterBlockIndex API"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Portera SAGAs algoritm ”Raster grid cell index” till det nya API:et QgsSortedRasterBlockIndex"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:cd62b9977ae3c1b18ffbbfdcccca0e42:l:sv",
+    "source": {
+      "other": "Creates a flat index over a QgsRasterBlock, sorted by cell values.<br />Based on SAGA'S indexed CSG_Grid, used heavily in SAGA's terrain analysis toolkit.<br />Now includes a port of SAGA's \"Grid Cell Index\" tool as a native \"Raster grid cell index\" algorithm. This algorithm ranks valid non-NoData raster grid cells according to their value, outputting a new grid where each cell contains its 0-based sorted index (rank)."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Skapar ett platt index över ett QgsRasterBlock, sorterat efter cellvärden.<br />Baserat på SAGAs indexerade CSG_Grid, som används flitigt i SAGAs verktyg för terränganalys.<br />Innehåller nu en portning av SAGAs verktyg ”Grid Cell Index” som den inbyggda algoritmen ”Raster grid cell index”. Algoritmen rangordnar giltiga rasterceller som inte är NoData efter deras värde och skapar ett nytt rutnät där varje cell innehåller sitt sorterade index med början på 0 (rang)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:1bb430e428670312e8828de87409f45e:l:sv",
+    "source": {
+      "other": "Remove deprecated Processing WidgetWrapper subclasses"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Ta bort föråldrade underklasser till Processing WidgetWrapper"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:52450d5155a2f562371535c500bd43e0:l:sv",
+    "source": {
+      "other": "Implements Step 2 of https://github.com/qgis/QGIS-Enhancement-Proposals/blob/master/qep-427-remove-deprecated-processing-gui-api.md.<br />Plugins which were still using these deprecated subclasses will need to adapt to the c++ processing gui, as detailed in the QEP."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Implementerar steg 2 i https://github.com/qgis/QGIS-Enhancement-Proposals/blob/master/qep-427-remove-deprecated-processing-gui-api.md.<br />Insticksmoduler som fortfarande använde dessa föråldrade underklasser behöver anpassas till bearbetningsgränssnittet i C++ enligt QEP:en."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:a8a0993313c01056ad9155a883735783:l:sv",
+    "source": {
+      "other": "Bug fixes by Alessandro Pasotti (QCooperative)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Felrättningar av Alessandro Pasotti (QCooperative)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:4ef170aa2c667bf02e635444fc819bae:l:sv",
+    "source": {
+      "other": "Temporary layer icon in layer tree can be missing on Windows"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Ikonen för ett tillfälligt lager kan saknas i lagerträdet på Windows"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:3bfcfdc53923d960c2e122b12cde86c4:l:sv",
+    "source": {
+      "other": "<img src=\"images/entries/50b46aecff18c5c50c048a3dd465af2b65e96aa0.png\" class=\"img-responsive img-rounded\" />"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "<img src=\"images/entries/50b46aecff18c5c50c048a3dd465af2b65e96aa0.png\" class=\"img-responsive img-rounded\" />"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:027e858e3ab8dd03f26c1d348e4b10d5:l:sv",
+    "source": {
+      "other": "The profile is resolved before `QgsApplication::init()` and plugin loading, because the chosen profile decides where settings and plugins are read from. The `--help`/`--version` shortcut and the main parser share the same option handling, so with a valid value an informational query still works when a profile option comes first, while a missing, empty or option-like value is always an error (exit 1). A profile whose folder cannot be created, for example when the profiles path is unwritable or is a regular file, fails with the reason rather than running on a half-created profile.<br />This reuses Desktop's command-line option names and the `QgsUserProfileManager` path semantics. It does not reproduce the rest of Desktop's startup: the global `core/profilesPath` setting, the QGIS 3 to 4 profile migration and the interactive selection policy are unchanged and remain Desktop-only.<br />New executable tests (`test_qgsprocessexecutable_pt3.py`) cover the help output, profile-local script discovery, per-profile plugin enabled-state isolation, profiles-path isolation and precedence over `QGIS_CUSTOM_CONFIG_PATH`, the configured default profile, the short `-S` form, malformed and missing values, the `--` argument boundary, `--version`/`--help` ordering, rejection of an unknown named profile without creating a directory, on-demand creation of the default profile, JSON output and paths with spaces. They were run locally on Linux; the Windows and macOS packaging workflows build with `ENABLE_TESTS=OFF`, so they do not execute this suite.<br />This adds user-visible CLI flags, so it will need a matching documentation update.<br />Fixes [\\#44783](https://github.com/qgis/QGIS/issues/44783)"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Profilen fastställs före `QgsApplication::init()` och inläsningen av insticksmoduler, eftersom den valda profilen avgör varifrån inställningar och insticksmoduler läses. Genenvägen för `--help`/`--version` och huvudtolken hanterar alternativ på samma sätt. En informationsfråga fungerar alltså även efter ett profilalternativ med giltigt värde, medan ett saknat, tomt eller alternativliknande värde alltid ger fel (avslutningskod 1). Om profilkatalogen inte kan skapas, exempelvis om profilsökvägen inte är skrivbar eller är en vanlig fil, anges orsaken och körningen fortsätter inte med en ofullständig profil.<br />Detta återanvänder Desktops kommandoradsnamn och sökvägsreglerna i `QgsUserProfileManager`. Resten av Desktops startförfarande återskapas inte. Den globala inställningen `core/profilesPath`, profilmigreringen från QGIS 3 till 4 och det interaktiva profilvalet är oförändrade och gäller bara Desktop.<br />Nya körbara tester (`test_qgsprocessexecutable_pt3.py`) täcker hjälptext, upptäckt av profilspecifika skript, isolering av insticksmodulers aktiveringsläge per profil, isolering av profilsökvägar och företräde framför `QGIS_CUSTOM_CONFIG_PATH`, konfigurerad standardprofil, kortformen `-S`, felaktiga och saknade värden, argumentgränsen `--`, ordningen för `--version`/`--help`, avvisning av okänd namngiven profil utan att skapa en katalog, skapande av standardprofilen vid behov, JSON-utdata och sökvägar med blanksteg. De kördes lokalt på Linux. Paketeringsflödena för Windows och macOS byggs med `ENABLE_TESTS=OFF` och kör därför inte testerna.<br />Detta lägger till synliga kommandoradsflaggor och kräver en motsvarande dokumentationsuppdatering.<br />Rättar [\\#44783](https://github.com/qgis/QGIS/issues/44783)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:3b2b8958dfcd2596dc3ccdeb42e717fa:l:sv",
+    "source": {
+      "other": "<img src=\"images/entries/cec932b434ad8dfc9bcf1d29c98950cdbcb9a65b.png\" class=\"img-responsive img-rounded\" />"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "<img src=\"images/entries/cec932b434ad8dfc9bcf1d29c98950cdbcb9a65b.png\" class=\"img-responsive img-rounded\" />"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:add6bda8a469cad915be11320fe6ab27:l:sv",
+    "source": {
+      "other": "<img src=\"images/entries/c368d862da4b53996c70ab2744dc52da1879290a.png\" class=\"img-responsive img-rounded\" />"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "<img src=\"images/entries/c368d862da4b53996c70ab2744dc52da1879290a.png\" class=\"img-responsive img-rounded\" />"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:fcbf0431561af480264f6074a7d98fd4:l:sv",
+    "source": {
+      "other": "You can now specify multiple directories for project templates. This allows, for instance, having a team with its set of project templates, plus some templates coming from another centralized directory from an organization.<br />The sub-menu for creating a project from a template is only available if there is at least one project template in one template directory.<br />A toolbar button has been added to be consistent with the menu.<br />A new icon for project templates is proposed: <img src=\"https://github.com/user-attachments/assets/4e371268-1d34-494e-b0b5-c2a340ca76f5\" width=\"33\" height=\"33\" alt=\"image\" /><br />The welcome screen has been adapted to show the directories as sections."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Du kan nu ange flera kataloger för projektmallar. Ett team kan exempelvis ha en egen uppsättning projektmallar och dessutom mallar från en annan central katalog i organisationen.<br />Undermenyn för att skapa ett projekt från en mall är bara tillgänglig om det finns minst en projektmall i någon mallkatalog.<br />En knapp har lagts till i verktygsfältet för att motsvara menyn.<br />En ny ikon för projektmallar föreslås: <img src=\"https://github.com/user-attachments/assets/4e371268-1d34-494e-b0b5-c2a340ca76f5\" width=\"33\" height=\"33\" alt=\"image\" /><br />Välkomstskärmen har anpassats för att visa katalogerna som avsnitt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:f2483418db4dc796b08e7b0125e04f2a:l:sv",
+    "source": {
+      "other": "<img src=\"images/entries/4d462d93f23e7d7db0035cba30ad628ecbf72db2.png\" class=\"img-responsive img-rounded\" />"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "<img src=\"images/entries/4d462d93f23e7d7db0035cba30ad628ecbf72db2.png\" class=\"img-responsive img-rounded\" />"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:dea2b65d339c866ba9641207f08c6fb1:l:sv",
+    "source": {
+      "other": "The previous mode where the user explicitly set the min/max distance and elevation ranges is now labeled as \"Manual Ranges\". When the new \"Fixed Scales\" option is selected, the user can set an explicit scale for the distance and elevation axis separately.<br />The \"minimum elevation\" option is still available in \"Fixed Scales\" mode, so that it's still possible to start the elevation axis at a sensible minimum value and use the fixed scale to determine the maximum elevation for this axis.<br /><img src=\"https://github.com/user-attachments/assets/c7bfc858-9080-4d0c-9d6b-ff86f086fbba\" width=\"367\" height=\"174\" alt=\"image\" />"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Det tidigare läget där användaren uttryckligen angav minsta och största avstånd och höjd heter nu ”Manuella intervall”. Med det nya alternativet ”Fasta skalor” går det att ange separata skalor för avstånds- och höjdaxeln.<br />Alternativet ”Minsta höjd” finns kvar i läget ”Fasta skalor”, så att höjdaxeln kan börja vid ett lämpligt minimivärde och den fasta skalan bestämma den högsta höjden.<br /><img src=\"https://github.com/user-attachments/assets/c7bfc858-9080-4d0c-9d6b-ff86f086fbba\" width=\"367\" height=\"174\" alt=\"image\" />"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:b1411c0094b711e4ab5e52bebcff9950:l:sv",
+    "source": {
+      "other": "Expose JSON-FG and JSON-FG-PLUS (and RFC7946) as profiles for OGCAPI for features.<br />Also expose \"time\" dimension as in the specifications:<br />https://docs.ogc.org/is/21-045r1/21-045r1.html#time<br />https://docs.ogc.org/is/23-058r2/23-058r2.html#\\_primary_temporal_information<br />This work is the result of a collective funding effort from:<br />QGIS Anwendergruppe Deutschland e.V. (QGIS-DE e.V.)<br />Gis3W<br />QTIBIA<br />Oslandia"
+    },
+    "previous_target": {},
+    "target": {
+      "other": "Gör JSON-FG och JSON-FG-PLUS (och RFC7946) tillgängliga som profiler för OGC API för objekt.<br />Gör även dimensionen ”tid” tillgänglig enligt specifikationerna:<br />https://docs.ogc.org/is/21-045r1/21-045r1.html#time<br />https://docs.ogc.org/is/23-058r2/23-058r2.html#\\_primary_temporal_information<br />Arbetet är resultatet av gemensam finansiering från:<br />QGIS Anwendergruppe Deutschland e.V. (QGIS-DE e.V.)<br />Gis3W<br />QTIBIA<br />Oslandia"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:85c00f8393cfdcee68818b327e64a05f:l:sv",
+    "source": {
+      "other": "`default` parameter is part of the Dimension GetCapabilities tag. It serves to indicate default value that will be used if a GetMap request does not specify a value. As with vector layers you can choose the default display to be either the minimum or maximum value, a reference value to be set, or \"all values\" which is the current situation where no default value is written.<br /><img src=\"https://github.com/user-attachments/assets/d91e42a0-a036-4a5d-b28c-f206f7814780\" width=\"626\" height=\"918\" alt=\"default\" /><br />**Implementation detail**<br />We reuse WmsDimensionInfo for group because we can imagine later having other dimension configuration for group and to stay consistent with vector layer. At the moment, it's possible to have only a \"TIME\" dimension for groups."
+    },
+    "previous_target": {},
+    "target": {
+      "other": "`default` är en parameter i taggen Dimension i GetCapabilities. Den anger standardvärdet som används om en GetMap-begäran inte anger något värde. Precis som för vektorlager kan du välja minsta eller största värdet, ange ett referensvärde eller välja ”alla värden”, vilket motsvarar nuläget då inget standardvärde skrivs ut.<br /><img src=\"https://github.com/user-attachments/assets/d91e42a0-a036-4a5d-b28c-f206f7814780\" width=\"626\" height=\"918\" alt=\"default\" /><br />**Implementationsdetalj**<br />Vi återanvänder WmsDimensionInfo för grupper eftersom andra dimensionsinställningar för grupper kan bli aktuella senare och för att följa samma mönster som för vektorlager. För närvarande kan grupper bara ha dimensionen ”TIME”."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:qgis:p:qgis-website:r:qgis-hugo-docs-md:s:db5972d64a09b5fae9d6a902d4443c3c:l:sv",
+    "source": {
+      "other": "[\\#67531](https://github.com/qgis/QGIS/issues/67531)"
+    },
+    "target": {
+      "other": "[\\#67531](https://github.com/qgis/QGIS/issues/67531)"
+    },
+    "readback_verified": true
+  }
+]
