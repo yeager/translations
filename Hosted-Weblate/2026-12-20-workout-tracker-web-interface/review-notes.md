@@ -1,0 +1,1 @@
+Workout Tracker web interface. Latest GitHub release v3.0.1 (2026-12-15). Reviewed and verified 41 entries, including route segments and authentication labels. Format placeholders preserved. LDAP and Swedish compounds are spelling exceptions.

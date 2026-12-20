@@ -1,0 +1,401 @@
+---
+en:
+  admin:
+    auth-source: Authentication
+    auth-source-help: Local accounts use the password below. LDAP, OpenID Connect and reverse-proxy accounts use their own provider; the password field is ignored for them.
+    auth-source-ldap: LDAP
+    auth-source-local: Local
+    auth-source-oidc: OpenID Connect
+    auth-source-proxy: Reverse proxy
+    create-user: Create user
+    external-admin-help: When an external admin group is configured, this is synced on the next login.
+    external-managed: Managed by the external provider. The password field is only used when switching to local.
+    keep-local-admin: Keep at least one local admin, so you can still sign in when the directory is unavailable.
+    ldap-admin-help: When an LDAP admin group is configured, this is synced on the next login.
+    ldap-disabled: LDAP is not enabled in the server configuration; an LDAP user cannot sign in until it is.
+    ldap-managed: Managed by the directory. The password field is only used when switching to local.
+    local-disabled: Local sign-in is disabled in the server configuration; this user cannot sign in with a password until it is enabled.
+    manage: Manage
+    manage-user: Manage user '%s'
+    manage-users: Manage users
+    oidc-disabled: OpenID Connect is not enabled in the server configuration; this user cannot sign in through the provider until it is.
+    password-help: Leave blank to keep the current password. Switching to an external source clears it.
+    password-required-local: Required for local accounts.
+    proxy-disabled: Reverse-proxy authentication is not enabled; this user cannot sign in through the proxy until it is.
+    role: Admin
+  alerts:
+    route-segments-added:
+      one: 'Encountered 1 problem while adding route segment: %{list}'
+      other: 'Encountered %{count} problems while adding route segment: %{list}'
+    something-wrong: 'Something went wrong: %{message}'
+    workouts-added:
+      one: 'Encountered 1 problem while adding workouts: %{list}'
+      other: 'Encountered %{count} problems while adding workouts: %{list}'
+  climb:
+    average-slope: Avg. slope
+    category: Cat.
+    create-route-segment: Create route segment from this segment
+    distance: Distance
+    elevation-gain: Gain
+    elevation-loss: Loss
+    start: Start
+    type-climb: 'Climb #%d'
+    type-descent: 'Descent #%d'
+  common:
+    actions: Actions
+    active: Active
+    all: All
+    are-you-sure: Are you sure?
+    ascending: ascending
+    cancel: Cancel
+    confirm-delete: Are you sure you want to delete this %s?
+    continue: Continue
+    created: Created
+    date: Date
+    delete: delete
+    descending: descending
+    description: Description
+    details: Details
+    download: download
+    edit: edit
+    file: File
+    filter: Filter
+    height: Height
+    last: Last
+    name: Name
+    notes: Notes
+    refresh: refresh
+    reset-changes: Reset changes
+    sort-by: Sort by
+    type: Type
+    update: Update
+    updated: Updated
+    use-a-file: Use a file
+    user: User
+    weight: Weight
+    workout: Workout
+  dashboard:
+    for-user: Dashboard for %s
+    other-users: Other users
+    recent-activity: Recent activity
+    records-for: Records for %s
+  equipment:
+    add: Add equipment
+    default-types: Default workout types
+    notice:
+      deleted: The equipment '%s' has been deleted.
+      updated: The equipment '%s' has been updated.
+    update: Update equipment
+  help:
+    edit-gpx-files: 'You can edit your GPX files before uploading them here:'
+    how-to-use: how to use
+    inspiration: 'You can find inspiration here:'
+    resources: Resources
+    translating: |
+      We'd love your help translating!
+
+      Please help translate [via Weblate](https://hosted.weblate.org/projects/workout-tracker/web-interface/)
+    try-sites: 'Try one of these sites:'
+    weblate: Please help translate via Weblate
+  map:
+    aerial: Aerial
+    climb: Climb
+    descent: Descent
+    end: End
+    fullscreen: Fullscreen
+    lift: Lift
+    markers: Show markers
+    pause: Pause
+    only-visited: Only show where you've been
+    start: Start
+    streets: Streets
+  measurements:
+    latest: Latest measurements
+    none: No measurements found
+    steps: Steps
+    update: Update measurement
+  menu:
+    dashboard: Dashboard
+    equipment: Equipment
+    heatmap: Heatmap
+    measurements: Measurements
+    route-segments: Route segments
+    statistics: Statistics
+    workouts: Workouts
+  misc:
+    convert-format: convert from not-yet-supported file format
+    day: day
+    day-7: 7 days
+    equipment: equipment
+    forever: forever
+    month: month
+    month-1: 1 month
+    month-3: 3 months
+    month-6: 6 months
+    route-segment: route segment
+    split-tracks: split files with multiple tracks
+    trim-workout: remove the beginning or the ending of a workout
+    workout: workout
+    year: year
+    years-1: 1 year
+    years-2: 2 years
+    years-5: 5 years
+    years-10: 10 years
+  notices:
+    route-segments-added:
+      one: 'Added 1 new route segment: %{list} - we search for matches in the background'
+      other: 'Added %{count} new route segments: %{list} - we search for matches in the background'
+    workouts-added:
+      one: 'Added a new workout: %{list}'
+      other: 'Added %{count} new workouts: %{list}'
+  route-segment:
+    add: Add route segment
+    bidirectional: Bidirectional
+    circular: Circular
+    create: Create route segment
+    end: End
+    find-matches: find matches
+    matches: Matches
+    notice:
+      created: The route segment '%s' has been created - we search for matches in the background.
+      deleted: The route segment '%s' has been deleted.
+      refreshed: The route segment '%s' has been refreshed.
+      searching: Start searching in the background for matching workouts for route segment '%s'.
+      updated: The route segment '%s' has been updated.
+    start: Start
+    suggestions:
+      based-on: Based on workout
+      clear-filter: Clear filter
+      empty: No shared stretches found. Upload a few more workouts on the same route and try again.
+      filtered-empty: No suggestions match the current filter.
+      find: Find common segments
+      intro: These stretches are detected offline from your own workouts. Pick one to create a route segment.
+      maximum-distance: Maximum distance
+      minimum-distance: Minimum distance
+      not-circular: Not circular
+      shape: Shape
+      shared-by: Shared by
+      title: Common route segments
+    update: Update route segment
+  settings:
+    application: Application settings
+    configuration-file: the configuration file
+    disable-registration: Disable account registration
+    env-vars: environment variables
+    login-custom-text: Custom login text (Markdown)
+    overridden: This setting is managed by the configuration file or an environment variable.
+    overwritten-by: 'These settings may be overwritten by:'
+    update: Update settings
+    updated: Settings updated
+  sports:
+    alpine-climbing: alpine climbing
+    auto: auto-detect
+    badminton: badminton
+    chin-ups: chin-ups
+    core: core
+    cycling: cycling
+    dancing: dancing
+    e-cycling: e-cycling
+    football: football
+    golfing: golfing
+    hiking: hiking
+    horse-riding: horse riding
+    ice-skating: ice skating
+    indoor-cycling: indoor cycling
+    indoor-running: indoor running
+    inline-skating: inline skating
+    kayaking: kayaking
+    mountain-biking: mountain biking
+    mountaineering: mountaineering
+    other: other
+    planking: planking
+    pull-ups: pull-ups
+    push-ups: push-ups
+    rowing: rowing
+    running: running
+    sailing: sailing
+    sit-ups: sit-ups
+    skiing: skiing
+    snowboarding: snowboarding
+    squats: squats
+    swimming: swimming
+    table-tennis: table tennis
+    tennis: tennis
+    unknown: unknown
+    walking: walking
+    weight-lifting: weight lifting
+  statistics:
+    all-segments: All segments
+    bar: Bar
+    break-detection: Trend break detection
+    chart-type: Chart type
+    distance-vs-pace: Distance vs pace
+    exclude-pause: Without pauses
+    include-pause: With pauses
+    line: Line
+    pause: Pauses
+    per: Per
+    period:
+      all-time: All time
+      last-30-days: Last 30 days
+      last-90-days: Last 90 days
+      last-365-days: Last 365 days
+      this-year: This calendar year
+    personal-trend: Personal trend
+    personal-trend-empty: No route segment matches the selected users and filters. Create a route segment and we will search for matching workouts automatically, or adjust the filters above.
+    progress: Your progress per %s for the past %s
+    reset-zoom: Reset zoom
+    since: Since
+    trend: Trend
+    trend-break: Trend break
+    trend-period: Trend period
+  units:
+    centimeter: centimeter
+    feet: feet
+    inch: inch
+    kilograms: kilograms
+    kilometers: kilometers
+    kilometers-per-hour: kilometers per hour
+    meters: meters
+    miles: miles
+    miles-per-hour: miles per hour
+    pounds: pounds
+  user:
+    auth:
+      activation-needed: Your account has been created, but needs to be activated.
+      create-account: Create a new account
+      ldap-hint: Directory accounts can sign in with their LDAP password.
+      local-login-disabled: Local accounts cannot sign in with a password on this instance.
+      oidc-button: Log in with %s
+      oidc-hint: You will be redirected to the identity provider.
+      oidc-sign-in: Single sign-on
+      proxy-hint: This instance signs you in through a reverse proxy.
+      register: Register
+      sign-in: Sign in
+      username-email: Username (email)
+      welcome: Welcome!
+    logout: Logout
+    not-found: No user found with username %s
+    notice:
+      created: The user '%s' has been created.
+      deleted: The user '%s' has been deleted.
+      updated: The user '%s' has been updated.
+    password: Password
+    profile:
+      api-key-updated: API key updated
+      auto-import: Auto import directory
+      browser-system: Browser / System
+      copy-to-clipboard: Copy to clipboard
+      dark: Dark
+      dashboard-totals: Totals to show on dashboard
+      disable-sharing: Disable social sharing buttons
+      enable-api-access: Enable API access
+      export-all: Export all original files
+      full-date: Show full date by default
+      language: Language
+      light: Light
+      new-api-key: Generate a new API key
+      preferred-units: Preferred units
+      refresh-all: Refresh all your workouts
+      show-hide: show/hide
+      show-tabs: Show workout information in tabs
+      theme: Theme
+      time-zone: Time zone
+      update-profile: Update profile
+      update-units: Update preferred units
+      updated: Profile updated
+      your-settings: Your settings
+    create: Create user
+    update: Update user
+    username: Username
+  workout:
+    accuracy: Accuracy
+    add-a-workout: Add a workout
+    add-workout: Add workout
+    add-workouts: Add workouts
+    attribute-locked: This attribute is locked from automatic updates
+    autodetect: Auto-detect
+    average-per-minute: Average per minute
+    average-speed: Average speed
+    average-speed-no-pause: Average speed (no pause)
+    average-tempo: Average tempo
+    average-tempo-no-pause: Average tempo (no pause)
+    breakdown: Breakdown
+    cadence: Cadence
+    cadence-avg-max: Cadence (avg/max)
+    calories: Calories
+    calories-burned: Calories burned
+    calories-hint: Estimated based on the activity and your last recorded weight
+    climbs: Climbs
+    distance: Distance
+    duration: Duration
+    elevation: Elevation
+    est-calories-burned: Calories burned (est)
+    extra: Extra
+    extra-metrics: Extra metrics
+    filter-workouts: Filter workouts
+    reset-filter: Reset filter
+    general: General
+    heading: Heading
+    heart-rate: Heart rate
+    location: Location
+    lifts: Lifts
+    lock: Lock or unlock the attributes of this workout from automatic updates.
+    locked: The attributes of workout '%s' are now locked
+    manual: Manual
+    matching-segments: Matching route segments
+    max-elevation: Max elevation
+    max-speed: Max speed
+    max-tempo: Max tempo
+    min-elevation: Min elevation
+    moving-duration: Duration without pauses
+    no-equipment: no equipment
+    not-found: Workout not found
+    notice:
+      created: The workout '%s' has been created.
+      deleted: The workout '%s' has been deleted.
+      refresh-all: All workouts will be refreshed in the coming minutes.
+      refresh-soon: The workout '%s' will be refreshed soon…
+      refreshed: The workout '%s' has been refreshed.
+      share-link-created: The workout '%s' now has a shareable link
+      share-link-deleted: The shareable link is deleted for the workout '%s'
+      updated: The workout '%s' has been updated.
+    power: Power
+    power-avg-max: Power (avg/max)
+    private: Private
+    private-explanation: A private workout is only visible to you and to admins.
+    ignore-elevation: Ignore elevation
+    ignore-elevation-explanation: Use 2D distance and ignore elevation gain for this workout.
+    ignore-device-values: Ignore device values
+    ignore-device-values-explanation: Recalculate the distance, elevation and other totals from the track points instead of using the values recorded by your device.
+    refresh-in-progress: refresh in progress
+    repetitions: Repetitions
+    share:
+      copied: Publicly shareable link was copied to clipboard
+      copy: Copy link
+      delete: Delete link
+      link: Publicly shareable link
+      regenerate: "(Re)generate link"
+    slope: Slope
+    social:
+      completed: 'I completed a workout: ''%s''.'
+      summary: It took me %s to go %s. I averaged %s.
+    source: Source
+    speed: Speed
+    strokes: strokes
+    temperature: Temperature
+    tempo: Tempo
+    time: Time
+    time-of-day: Time of day
+    time-paused: Time paused
+    total-distance: Total distance
+    total-down: Total down
+    total-duration: Total duration
+    total-repetitions: Total repetitions
+    total-up: Total up
+    total-weight: Total weight
+    totals: Totals
+    type: Workout type
+    unlocked: The attributes of workout '%s' are now unlocked
+    up: Up
+    update: Update workout
