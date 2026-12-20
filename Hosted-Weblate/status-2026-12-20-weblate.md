@@ -318,3 +318,7 @@ Neo Backup: 33 nya gränssnittssträngar och 48 historiska ändringsloggar över
 ## conversejs
 
 Converse.js: 67 nya eller fuzzy-markerade strängar granskade och verifierade via API. Lint, struktur, TBX och stavning kontrollerade. %1$s och %2$d bevarade. Senaste release v14.0.1 (2026-10-17).
+
+## openswitcher
+
+OpenSwitcher: 98 strängar granskade och verifierade via API. PO-format, lint, TBX, struktur och stavning kontrollerade. Tekniska namn och formatfält bevarade. Senaste observerade pyatem-tagg 0.9.1.
