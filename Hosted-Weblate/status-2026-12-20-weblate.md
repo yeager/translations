@@ -386,3 +386,7 @@ SkyTube: 25 poster verifierade via API. Lint, struktur, TBX och stavning kontrol
 ## resusfs
 
 Blockerat från översättningsuppladdning. Källtexten beskriver döljning av processer, förfalskning av säkerhetsloggar och kärninformation samt omdirigering för att undgå upptäckt. Ingen översättning skickad. Original och inventering finns sparade.
+
+## inklewriter
+
+Inklewriter: 168 frontendposter och 19 backendposter verifierade via API. Lint, struktur, TBX och stavning kontrollerade.
