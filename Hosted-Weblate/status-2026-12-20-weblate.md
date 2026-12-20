@@ -254,3 +254,7 @@ Strängar: 132/257 → 257/257, 125 nya. Lint, stavning, TBX och formatplatshål
 ## harbour-meteoswiss
 
 Översättningar: 78/207 → 207/207, 129 nya. Lint, stavning, TBX, platshållare och datumformat kontrollerade. Server verifierad. Release v3.0.0-1 (2025-08-08).
+
+## no-nonsense-notes
+
+Android: 173/271 → 271/271 (98 nya). Fastlane: 0/21 → 21/21 (21 nya). Lint, stavning, TBX och format kontrollerade. Fem BOM-varningar motsvarar källfilerna. Server verifierad. Release 7.2.7 (2026-10-11).
