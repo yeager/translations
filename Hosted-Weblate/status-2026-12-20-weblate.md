@@ -154,3 +154,7 @@ Browser Emulator: 715/747 → 747/747, 32 nya. PO, msgfmt, lint, stavning och TB
 UI: 1353/1384 → 1384/1384, 15 nya och 16 rättade. Games: 1867/1868 → 1868/1868, 1 ny. PO, msgfmt, lint, stavning och TBX kontrollerade. Server verifierad. Release 3.7.0 (2026-11-02). UI har 12 befintliga acceleratorfel och 8 varningar utanför ändringsmängden.
 
 PySolFC UI kompletterat med rättning av de 12 befintliga nordiska acceleratorfelen. 0 lintfel återstår, 8 äldre varningar. Server verifierad.
+
+## Mona
+
+App: 69 strängar, Androidbutik: 3, iOS-butik: 5, skärmbilder: 4. JSON/butikstext, lint, stavning, TBX och pluraler kontrollerade. Server verifierad. Release v1.28.0 (2026-12-12).
