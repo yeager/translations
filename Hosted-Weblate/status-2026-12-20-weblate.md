@@ -410,3 +410,7 @@ motionEye: 37 JavaScript- och 34 Python-texter verifierade via API. PO-format, l
 ## private-dns-qs
 
 Private DNS Quick Setting: 72 huvudsträngar och två startikonstexter verifierade. Lint, struktur, TBX och stavning kontrollerade. För startikonskomponenten krävdes API-sökning efter enskilda poster eftersom komponentens enhetslista gav tidsgräns.
+
+## qtox_enhanced
+
+qTox: 69 poster verifierade via API, inklusive pluraler. Lint, struktur och TBX kontrollerade.
