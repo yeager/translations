@@ -1,0 +1,3 @@
+# Accrescent – validering 2026-12-20
+
+XML-filerna har parsats. Alla ändrade platshållare jämfördes med källan. Inga pluraler eller acceleratormarkörer förekommer i ändringarna. l10n-lint utan --gtk gav 0 fel och 0 varningar. svlang gav inga skrivregel- eller naturlighetsproblem. Hunspell flaggade Accrescent/Accrescents (projektnamn), Appfilerna (svensk sammansättning), MiB (enhet) och repodata (teknisk term). Dessa är avsiktliga. Projektets TBX innehåller endast en post för unknown och har inga tillämpliga termer i ändringarna. Serverfilen jämfördes med samtliga 38 ändrade värden utan avvikelser.
