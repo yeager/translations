@@ -282,3 +282,7 @@ Extension UI: 4/137, 133 lokalt granskade ändringar. Weblate avvisar uppladdnin
 ## box-box
 
 Översättningar: 61/214 → 214/214, 153 nya. Lint, stavning, TBX och radbrytningar kontrollerade. Server verifierad. Release v0.10.3 (2026-07-04).
+
+## oss-document-scanner
+
+App: 509/654 → 654/654, 145 nya. Lint, stavning, TBX och formatplatshållare kontrollerade. Server verifierad. Android-release 2.00.3/169 (2026-12-08).
