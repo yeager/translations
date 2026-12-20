@@ -198,3 +198,7 @@ Core: 1585/1624 → 1624/1624, 39 kompletterade. PO, msgfmt, lint, stavning och 
 ## KOReader
 
 KOReader: 4583/4609 → 4609/4609, 26 nya. PO, msgfmt, lint, stavning och TBX kontrollerade. Server verifierad. Release v2026.07.1 (2026-08-01). Två äldre lintfel för Lua-format och 70 varningar utanför ändringsmängden dokumenterade.
+
+## Energize
+
+App: 254/302 → 302/302, 47 nya och 1 rättad. Fastlane: 0/33 → 33/33, 33 nya. JSON, lint, stavning och TBX kontrollerade. Server verifierad. Release v0.15.0 (2026-10-17).
