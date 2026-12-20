@@ -1,0 +1,1 @@
+Droidify localization. Latest Codeberg release v0.7.8 (2026-09-12). Reviewed and verified 45 entries. Preserved template variables, URL template, Android format specifiers and technical identifiers. Product names and identifiers are spelling exceptions.
