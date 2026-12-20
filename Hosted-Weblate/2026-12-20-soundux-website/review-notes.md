@@ -1,0 +1,1 @@
+77 strängar. JSON, lint, stavning, TBX och platshållare kontrollerade. Stavningsundantag: produktnamn, tekniska förkortningar och platshållare. Server verifierad. Soundux 0.2.7 (2021-06-04), webbplatsens senaste commit 2026-03-02.

@@ -88,3 +88,7 @@ XML, lint, stavning, TBX och struktur kontrollerade. Release core-1.0.73 (2026-1
 ## Good Weather
 
 Strings: 30/129 → 129/129, 99 nya, 0 rättade. XML, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Release v4.4 (2017-05-06).
+
+## Soundux
+
+Website: 18/95 → 95/95, 77 nya, 0 rättade. JSON, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Release 0.2.7 (2021-06-04).
