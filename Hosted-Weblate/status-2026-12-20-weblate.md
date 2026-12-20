@@ -246,3 +246,7 @@ App: 0/103 → 103/103, 103 nya. JSON, lint, stavning, TBX och mallvariabler kon
 ## your-local-weather
 
 Strängar: 635/733 → 733/733, 98 nya. Butik: 0/3 → 3/3, 3 nya. Lint, stavning, TBX, markup och platshållare kontrollerade. Server verifierad. Release v7.1.0 (2026-12-08). Separat engelsk butiksfil saknas i API; källtexter hämtade från posterna.
+
+## clio-audiobook-player
+
+Strängar: 132/257 → 257/257, 125 nya. Lint, stavning, TBX och formatplatshållare kontrollerade. Server verifierad. Release v1.0.8 (2026-12-03).
