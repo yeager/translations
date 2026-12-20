@@ -2527,10 +2527,10 @@
       "other": "Setting this to the name, or a tuple of names, from the given  model will create models unique only to the given name(s). Geometries from each feature will be added into the collection associated with the unique model. Forces the transaction mode to be ``'autocommit'``."
     },
     "target": {
-      "other": "Om du anger ett namn eller en tupel med namn från den angivna modellen skapas modeller som motsvarar detta."
+      "other": "Om du anger ett namn eller en tupel med namn från den angivna modellen skapas modeller som är unika för de angivna namnen. Geometrier från varje objekt läggs till i samlingen som hör till den unika modellen. Transaktionsläget tvingas till ``'autocommit'``."
     },
     "previous_target": {
-      "other": "Om detta anges till namnet, eller en tuppel med namn, från den angivna modellen skapas modeller som är unika endast för det angivna namnet eller de angivna namnen. Geometrier från varje objekt läggs till i samlingen som är kopplad till den unika modellen. Tvingar transaktionsläget till ``'autocommit'``."
+      "other": "Om du anger ett namn eller en tupel med namn från den angivna modellen skapas modeller som motsvarar detta."
     },
     "readback_verified": true
   },
@@ -2579,10 +2579,10 @@
       "other": "Take no action. If your database backend enforces referential integrity, this will cause an :exc:`~django.db.IntegrityError` unless you manually add an SQL ``ON DELETE`` constraint to the database field."
     },
     "target": {
-      "other": "Vidta inga åtgärder. Om databasens backend upprätthåller referensintegritet orsakar detta ett fel."
+      "other": "Vidta inga åtgärder. Om databasens backend upprätthåller referensintegritet orsakar detta ett :exc:`~django.db.IntegrityError` såvida du inte manuellt lägger till ett SQL-villkor med ``ON DELETE`` för databasfältet."
     },
     "previous_target": {
-      "other": "Vidta inga åtgärder. Om din databas backend tillämpar referentiell integritet kommer detta att orsaka en :exc:`~django.db.IntegrityError` om du inte manuellt lägger till en SQL ``ON DELETE`` begränsning till databasfältet."
+      "other": "Vidta inga åtgärder. Om databasens backend upprätthåller referensintegritet orsakar detta ett fel."
     },
     "readback_verified": true
   },
@@ -2592,10 +2592,101 @@
       "other": "There's no way to specify whether ordering should be case sensitive. With respect to case-sensitivity, Django will order results however your database backend normally orders them."
     },
     "target": {
-      "other": "Det finns inget sätt att ange om sorteringen ska vara skiftlägeskänslig."
+      "other": "Det finns inget sätt att ange om sorteringen ska vara skiftlägeskänslig. När det gäller skiftlägeskänslighet sorterar Django resultaten på det sätt som databasens backend normalt gör."
     },
     "previous_target": {
-      "other": "Det finns inget sätt att ange om beställningen ska vara skiftlägeskänslig. Med avseende på skiftlägeskänslighet kommer Django att ordna resultaten på det sätt som din databas backend normalt ordnar dem."
+      "other": "Det finns inget sätt att ange om sorteringen ska vara skiftlägeskänslig."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0480cd08662baa9662c18e80ae4a4730",
+    "source": {
+      "other": "Ordering is not a free operation. Each field you add to the ordering incurs a cost to your database. Each foreign key you add will implicitly include all of its default orderings as well."
+    },
+    "target": {
+      "other": "Sortering medför en kostnad. Varje fält du lägger till i sorteringen medför en kostnad för databasen. För varje främmande nyckel du lägger till ingår även alla dess standardsorteringar implicit."
+    },
+    "previous_target": {
+      "other": "Beställning är inte en gratis operation. Varje fält som du lägger till i beställningen medför en kostnad för din databas. Varje främmande nyckel som du lägger till kommer implicit att inkludera alla sina standardbeställningar också."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:362664e9c2d343efac8d06ae94ee726e",
+    "source": {
+      "other": "Any fields used in an :meth:`order_by` call are included in the SQL ``SELECT`` columns. This can sometimes lead to unexpected results when used in conjunction with ``distinct()``. If you order by fields from a related model, those fields will be added to the selected columns and they may make otherwise duplicate rows appear to be distinct. Since the extra columns don't appear in the returned results (they are only there to support ordering), it sometimes looks like non-distinct results are being returned."
+    },
+    "target": {
+      "other": "Alla fält som används i ett :meth:`order_by`-anrop ingår i SQL-kolumnerna ``SELECT``. Detta kan ibland ge oväntade resultat när du använder det tillsammans med ``distinct()``. Om du sorterar efter fält från en relaterad modell läggs dessa fält till bland de valda kolumnerna och kan få annars identiska rader att framstå som olika. Eftersom extrakolumnerna inte visas i de returnerade resultaten, de finns där för att stödja sorteringen, kan det ibland se ut som om resultat med dubbletter returneras."
+    },
+    "previous_target": {
+      "other": "Alla fält som används i ett :meth:`order_by`-anrop ingår i SQL-kolumnerna ``SELECT``. Detta kan ibland leda till oväntade resultat när det används tillsammans med ``distinct()``. Om du beställer efter fält från en relaterad modell kommer dessa fält att läggas till i de valda kolumnerna och de kan göra att annars duplicerade rader verkar vara distinkta. Eftersom de extra kolumnerna inte visas i de returnerade resultaten (de finns bara där för att stödja beställningen) ser det ibland ut som om icke-distinkta resultat returneras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ce475488cf054b6f6b93f0b815ef7f14",
+    "source": {
+      "other": "Since ordering is delegated to the database, results on fields that allow null values may be ordered differently if you use different databases. For example, PostgreSQL and MySQL sort null values as if they are higher than non-null values, while SQLite does the opposite."
+    },
+    "target": {
+      "other": "Eftersom sorteringen delegeras till databasen kan resultat för fält som tillåter null-värden sorteras olika i olika databaser. PostgreSQL och MySQL behandlar exempelvis null-värden som högre än andra värden, medan SQLite gör tvärtom."
+    },
+    "previous_target": {
+      "other": "Eftersom beställningen delegeras till databasen kan resultat på fält som tillåter nollvärden beställas på olika sätt om du använder olika databaser. Till exempel: sorterar PostgreSQL och MySQL null-värden som om de är högre än icke-null-värden, medan SQLite gör motsatsen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:aaf018a44e5056e2737fb97cdd5f69f0",
+    "source": {
+      "other": "Fixed a regression in Django 2.2 when ordering a ``QuerySet.union()``, ``intersection()``, or ``difference()`` by a field type present more than once results in the wrong ordering being used (:ticket:`30628`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i Django 2.2 där sortering av en ``QuerySet.union()``, ``intersection()`` eller ``difference()`` efter en fälttyp som förekommer flera gånger gav fel sorteringsordning (:ticket:`30628`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i Django 2.2 när beställning av en ``QuerySet.union()``, ``intersection()`` eller ``difference()`` av en fälttyp som finns mer än en gång resulterar i att fel beställning används (:ticket:`30628`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:topics:s:79d00fe3f66772e99c8f647bf96e4c5e",
+    "source": {
+      "other": "Annotations can be used as a basis for ordering. When you define an ``order_by()`` clause, the aggregates you provide can reference any alias defined as part of an ``annotate()`` clause in the query."
+    },
+    "target": {
+      "other": "Annoteringar kan användas som grund för sortering. När du definierar en ``order_by()``-sats kan aggregaten du anger hänvisa till alla alias som definierats i en ``annotate()``-sats i frågan."
+    },
+    "previous_target": {
+      "other": "Annoteringar kan användas som grund för beställning. När du definierar en ``order_by()``-sats kan de aggregat du tillhandahåller referera till alla alias som definierats som en del av en ``annotate()``-sats i frågan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:misc:s:a5f7316b4f32f14546af68c249a68a8d",
+    "source": {
+      "other": "Use request objects"
+    },
+    "target": {
+      "other": "Använd begärandeobjekt"
+    },
+    "previous_target": {
+      "other": "Använda förfrågningsobjekt"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:misc:s:114a016e8e677563fb1a2e2480db507b",
+    "source": {
+      "other": "Views should have access to a request object -- an object that stores metadata about the current request. The object should be passed directly to a view function, rather than the view function having to access the request data from a global variable. This makes it light, clean and easy to test views by passing in \"fake\" request objects."
+    },
+    "target": {
+      "other": "Vyer bör ha tillgång till ett begärandeobjekt, ett objekt som lagrar metadata om den aktuella begäran. Objektet bör skickas direkt till en vyfunktion, så att funktionen slipper hämta begärans data från en global variabel. Det gör vyerna lätta att testa med simulerade begärandeobjekt."
+    },
+    "previous_target": {
+      "other": "Vyer bör ha tillgång till ett request-objekt - ett objekt som lagrar metadata om den aktuella förfrågan. Objektet bör skickas direkt till en vyfunktion, i stället för att vyfunktionen måste komma åt förfrågningsdata från en global variabel. Detta gör det lätt, rent och enkelt att testa vyer genom att skicka in \"falska\" request-objekt."
     },
     "readback_verified": true
   }
