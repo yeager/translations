@@ -128,3 +128,7 @@ Keycord: 1084/1126 → 1126/1126, 42 nya. PO, msgfmt, lint, stavning och TBX kon
 ## Pomodoro
 
 Pomodoro: 0/96 → 96/96, 96 nya. PO, msgfmt, lint, stavning och TBX kontrollerade. Server verifierad. GitLab saknar publicerade releaser och taggar. msgfmt varnar för ursprungligt revisionsdatum i PO-huvudet.
+
+## Neostumbler
+
+Granskning avbruten före ändringar. Projektet gäller insamling och kartläggning av trådlösa nätverks- och basstationsuppgifter. Ingen uppladdning. Källfiler och aktuell statistik finns lokalt för spårbarhet.
