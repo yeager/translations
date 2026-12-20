@@ -1,0 +1,1 @@
+KitchenOwl app. Latest GitHub release v0.9.1 (2026-11-30). Reviewed and verified 37 strings. ICU plural selectors and named placeholders checked. Product names and ICU syntax are spelling exceptions. Default items had no pending strings.
