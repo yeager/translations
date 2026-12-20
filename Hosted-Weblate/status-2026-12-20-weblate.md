@@ -39,3 +39,15 @@ Kontroller per komponent finns i respektive arkivmapp. l10n-lint, hunspell-sv, s
 | leafpad-leafpad | 189/218 → 189/218 | 29 | Bidragsavtal krävs, HTTP 403 |
 | clapgrep-clapgrep | 0/58 → 58/58 | 58 | Verifierad |
 | safe-eyes-translations | 109/159 → 159/159 | 50 | Verifierad |
+
+## Ytterligare komponenter
+
+| Komponent | Översatta före → efter | Granskade | Resultat |
+|---|---:|---:|---|
+| buffer-buffer | 0/43 → 43/43 | 43 | Verifierad |
+| twinkle-tray-twinkle-tray | 237/304 → 304/304 | 67 | Verifierad |
+| rush-strings | 71/123 → 123/123 | 52 | Verifierad |
+| droidify-localization | 236/281 → 281/281 | 45 | Verifierad |
+| monerujo-app-app-main | 338/373 → 373/373 | 35 | Verifierad |
+| monerujo-app-app-about | 4/5 → 5/5 | 1 | Verifierad |
+| monerujo-app-app-help | 9/20 → 20/20 | 11 | Verifierad |
