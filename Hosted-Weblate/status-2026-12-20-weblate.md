@@ -422,3 +422,7 @@ Tasks.org: 5 Android- och 170 multiplattformsposter verifierade via API. Lint, s
 ## novadial
 
 NovaDial: 181 poster verifierade via API. Lint, struktur och TBX kontrollerade. Långa meddelanden, länkar och versionsfält bevarade.
+
+## container-tab-groups
+
+Container Tab Groups: 175 poster verifierade via API. Lint, struktur, TBX och stavning kontrollerade. Webbläsarinställningar och platshållare bevarade.
