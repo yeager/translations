@@ -132,3 +132,7 @@ Pomodoro: 0/96 → 96/96, 96 nya. PO, msgfmt, lint, stavning och TBX kontrollera
 ## Neostumbler
 
 Granskning avbruten före ändringar. Projektet gäller insamling och kartläggning av trådlösa nätverks- och basstationsuppgifter. Ingen uppladdning. Källfiler och aktuell statistik finns lokalt för spårbarhet.
+
+## Gramps Web
+
+Web: 545/560 → 560/560, 15 nya. JSON, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Release v26.12.1 (2026-12-20).
