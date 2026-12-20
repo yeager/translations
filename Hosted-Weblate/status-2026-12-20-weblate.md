@@ -382,3 +382,7 @@ Boomaga: 201 poster verifierade via API. Qt-formatfält, filfilter och accelerat
 ## skytube
 
 SkyTube: 25 poster verifierade via API. Lint, struktur, TBX och stavning kontrollerade.
+
+## resusfs
+
+Blockerat från översättningsuppladdning. Källtexten beskriver döljning av processer, förfalskning av säkerhetsloggar och kärninformation samt omdirigering för att undgå upptäckt. Ingen översättning skickad. Original och inventering finns sparade.
