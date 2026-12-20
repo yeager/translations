@@ -354,3 +354,7 @@ Yokai: 106 poster översatta och verifierade via API. Pluralformen var komplett.
 ## yokai
 
 Efterkontroll: kvarvarande svenska ordlistetermer verifierade via API med lint, struktur, TBX och stavningskontroll. Se respektive komponentrapport.
+
+## nickvision-tagger
+
+Efterkontroll: kvarvarande svenska ordlistetermer verifierade via API med lint, struktur, TBX och stavningskontroll. Se respektive komponentrapport.
