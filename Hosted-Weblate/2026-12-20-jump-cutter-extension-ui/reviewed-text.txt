@@ -1,0 +1,153 @@
+Hoppar över tystnad i videor så att du kan se dem upp till dubbelt så snabbt
+Aktivera
+Mer
+Volym
+Detta är inte materialets aktuella ljudstyrka utan dess förstärkningsfaktor, som på en tv
+Information om sparad tid
+Under de senaste $duration$
+Hur mycket snabbare videon i genomsnitt spelas upp jämfört med hastigheten under tal
+Hur mycket snabbare videon i genomsnitt spelas upp jämfört med normal hastighet (1×)
+Sparad tid jämfört med uppspelning i hastigheten under tal
+Sparad tid jämfört med uppspelning i normal hastighet (1×)
+Hur lång tid uppspelningen skulle ta i hastigheten under tal UTAN att hoppa över tystnad
+Hur lång tid uppspelningen skulle ta i normal hastighet (1×) UTAN att hoppa över tystnad
+Andel sparad tid
+Det gick inte att hitta ett lämpligt medieelement på sidan
+Försök igen
+Sök även efter $type$-element
+ljud
+video
+Det gick inte att köra innehållsskriptet på den här sidan
+Vill du **$openLocalFile$**?
+öppna en lokal fil
+Läser in
+Använd experimentell algoritm
+➕ 🆕 Fungerar nu på de flesta webbplatser!
+➕ Hoppar helt över tysta delar i stället för att spela dem snabbare.
+➕ Ingen ljudförvrängning eller fördröjning.
+➖ Kan påverka uppspelningsfunktioner på vissa webbplatser.
+➖ Diagrammet visar inte den verkliga ljudstyrkan under tysta delar, utan bara 0.
+Det här mediet stöds **troligen** inte — $consequences$.
+ljudet kan stängas av om vi ansluter till det
+det går inte att hoppa över tystnad ordentligt
+Försök öppna det direkt
+Eller
+Försök ansluta ändå
+Uppdatera sidan om ljudet stängdes av
+Lägsta talvolym
+När den aktuella ljudvolymen ligger under detta värde ökas hastigheten.
+I diagrammet är detta den röda 🟥 vågräta linjen. Den blå 🟦 linjen visar aktuell volym. När den blå linjen ligger under den röda räknas det som tystnad.
+Normal hastighet
+Hastigheten som videon spelas upp med när det INTE är tyst.
+I diagrammet har delarna som spelats upp med denna hastighet grön 🟩 bakgrund.
+Hastighet vid tystnad
+Hastigheten som de tysta delarna spelas upp med.
+I diagrammet har delarna som spelats upp med denna hastighet röd 🟥 bakgrund.$relativeNote$
+⚠️ Om värdet är mycket högt (> ~4) kan även början av meningar hoppas över (som om ”Marginal före” vore mindre).
+
+Observera att värdet anges som en multipel av hastigheten under tal. Om talhastigheten är 1,5 och hastigheten vid tystnad är 2 blir det absoluta värdet 3. Du kan ändra detta beteende på alternativsidan.
+Relativt hastigheten under tal
+Absolut
+Marginal före
+När det först är tyst och sedan kommer en ljudlig del anger detta hur många sekunder tidigare uppspelningen ska sakta ned till hastigheten under tal.
+Detta är främst till för att du tydligt ska höra de första bokstäverna när någon börjar tala.
+
+⚠️ Värden som inte är noll orsakar LJUDFÖRVRÄNGNING vid bytet från tystnad till tal OCH lägger till en konstant LJUDFÖRDRÖJNING motsvarande inställningens värde. Nackdelarna gäller inte med den ”experimentella algoritmen”.
+Marginal efter
+Detta liknar ”Marginal före”. När det först var ljudligt och sedan blev tyst anger detta hur många sekunder vi väntar innan hastigheten ökas till hastigheten vid tystnad.
+Detta bevarar en del av talpauserna så att orden inte flyter ihop och gör att du tydligt hör de sista bokstäverna i en mening.
+Till skillnad från ”Marginal före” orsakar detta ingen ljudförvrängning eller fördröjning. Inställningarna fyller dock olika funktioner.
+Släpp en eller flera filer här
+eller klicka för att välja
+Allmänt
+Tillämpa på
+Inga
+Endast $type$-element
+Både video- och ljudelement
+Metod för att ange hastighet vid tystnad
+ (även kallat relativt normal mediehastighet, 1×)
+Använd separata inställningar för att hoppa över tystnad för olika algoritmer (kopplat till inställningen "$useExperimentalAlgorithmLabel$")
+Kortkommandon
+Kortkommando
+Aktivera kortkommandon
+Modifierartangenter (Ctrl, Skift osv.) stöds.
+Flera åtgärder kan kopplas till en enda tangent. Det kan användas för att skapa ”profiler”.
+Skillnaden mellan "$switch$"- och "="-åtgärder (även kallade ”växla” och ”ställ in”) är att "$switch$" växlar värdet mellan det tidigare värdet och kortkommandots argument, medan ”ställ in” alltid använder argumentets värde.
+Kortkommandon är också aktiva när popupfönstret är öppet.
+Spola tillbaka (sekunder)
+Spola framåt (sekunder)
+Pausa/återuppta
+Stäng av/sätt på ljudet
+Sänk volymen (%)
+Höj volymen (%)
+Åtgärd
+Värde
+Åsidosätt webbplatsens kortkommando
+Ta bort bindning
+Lägg till nytt kortkommando
+Öppna popupfönstret
+Redigera
+Popupfönster
+Diagram
+Längd i sekunder
+Hoppintervall, %. Anges som en andel av diagrammets längd. Ange 0 för jämn rörelse utan hopp.
+Bredd (bildpunkter)
+Höjd (bildpunkter)
+Rörelsehastighet
+Samma som aktuell absolut videohastighet
+Samma som aktuell videohastighet, relativt hastigheten under tal
+Konstant (realtid)
+Egenskaper för intervallreglage
+Webbläsare stöder inte uppspelningshastigheter över en viss gräns.
+När detta skrevs är gränsen 16 för Chromium (Chrome, Edge) och som standard 8 för Gecko (Firefox).
+Min
+Max
+Steg
+Inmatning
+Inaktivera kortkommandon när ett inmatningsfält har fokus
+Ge kryssrutan "$enableCheckboxLabel$" fokus när popupfönstret öppnas
+Visa länken "$openLocalFileLabel$"
+Kortkommandon för popupfönstret
+Metod för medelvärde
+Genomsnitt för hela tiden (ingen avklingning)
+Ta bara hänsyn till de senaste uppgifterna (exponentiell avklingning)
+Ta bara hänsyn till de senaste N sekunderna av uppspelningen
+Vikt för den senaste uppspelningsperioden i medelvärdet
+De resulterande uppgifternas halveringstid: $length$ sekunder
+Tilläggets ikonmärke
+Vilket inställningsvärde som ska visas som standard
+Meta
+Tillämpa inställningar från synkroniseringslagringen
+Ladda upp inställningar till synkroniseringslagringen
+Återställ till standardvärden
+Om
+Sparar …
+Sparat
+Fel hittades
+Visa fel
+Licens
+Hjälp till att översätta
+Ändra sökkriterier …
+Tillämpa inte på medieelement med avstängt ljud
+Donera
+Hjälp andra att kringgå censur genom att installera ett annat tillägg
+Jag vill kunna styra uppspelningshastigheten (hastigheten under tal) via webbplatsens gränssnitt eller andra tillägg också. Detta uppdaterar hastigheten under tal när uppspelningshastigheten ändras.
+Växla tillägget
+växla
+När uppspelningshastigheten ändras av andra skript
+På vissa webbplatser ändras uppspelningshastigheten på ett oväntat sätt. Tillåt inte att de ändrar hastigheten som tillägget anger.
+Inget av ovanstående. Ignorera helt enkelt ändringar av uppspelningshastigheten från andra skript.
+Chatt
+Kontakt
+Hoppa över mindre
+Hoppa över mer
+Avancerade inställningar
+Beräknad återstående tid i realtid:
+Öka
+Minska
+Ställ in
+Växla
+Total sparad tid sedan installationen
+Hur många minuter du sparar per timme
+Jämfört med att spela upp videon i $speed$ gånger normal hastighet under tal utan att hoppa över tystnad
+Jämfört med att spela upp videon i normal hastighet (1×) utan att hoppa över tystnad
