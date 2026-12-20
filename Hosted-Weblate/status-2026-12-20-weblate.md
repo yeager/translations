@@ -242,3 +242,7 @@ App: 0/103 → 103/103, 103 nya. JSON, lint, stavning, TBX och mallvariabler kon
 ## fediplan
 
 Även beskrivningen: 1/3 → 3/3, 2 nya. Lint, stavning och TBX kontrollerade. Server verifierad.
+
+## your-local-weather
+
+Strängar: 635/733 → 733/733, 98 nya. Butik: 0/3 → 3/3, 3 nya. Lint, stavning, TBX, markup och platshållare kontrollerade. Server verifierad. Release v7.1.0 (2026-12-08). Separat engelsk butiksfil saknas i API; källtexter hämtade från posterna.
