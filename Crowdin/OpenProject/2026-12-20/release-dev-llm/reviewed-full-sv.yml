@@ -1,0 +1,473 @@
+---
+sv:
+  activerecord:
+    attributes:
+      inference_provider:
+        api_format: "API-format"
+        api_key: "API-nyckel"
+        base_url: "Värd-URL"
+        custom_headers: "Anpassade huvuden"
+        title: "Visningsnamn"
+      llm_capability_verdict:
+        capability: "Funktion"
+        model_id: "Modell"
+        state: "Tillstånd"
+      llm_connection:
+        # ActiveRecord::Base.human_attribute_name strips the _id suffix, so these
+        # keys deliberately do not carry it (see lib/open_project/patches/active_record_i18n.rb).
+        default_chat_model: "Standardmodell för chatt"
+        default_embedding_model: "Standardmodell för inbäddningar"
+        env_fingerprint: "Tillämpad miljökonfiguration"
+        env_provisioned_at: "Tillämpad från miljön"
+        identifier: "Identifierare"
+        llm_features_enabled: "Aktivera språkmodeller för den här instansen"
+      llm_feature_binding:
+        feature_key: "Funktion"
+        # ActiveRecord::Base.human_attribute_name strips the _id suffix.
+        llm_model: "Modell"
+        semantic_index: "Semantiskt index"
+      llm_model:
+        admin_context_window: "Kontextfönster"
+        capability_custom_dimensions: "Anpassade dimensioner"
+        capability_function_calling: "Verktygsanrop"
+        capability_reasoning: "Resonemang"
+        capability_structured_output: "Strukturerad utdata"
+        capability_vision: "Bildförståelse"
+        display_name: "Visningsnamn"
+        embedding_vector_dimensions: "Dimensioner"
+        manual: "Manuellt tillagd"
+        raw_metadata: "Metadata"
+        # human_attribute_name strips the _id suffix, so the key omits it.
+        external: "Modellnamn"
+      semantic_index:
+        automatic_updates: "Automatiska uppdateringar"
+        batch_size: "Batchstorlek"
+        context_token_length: "Kontextlängd"
+        description: "Beskrivning"
+        embedding_vector_dimensions: "Dimensioner"
+        llm_feature_bindings: "Funktionskonfiguration"
+        # ActiveRecord::Base.human_attribute_name strips the _id suffix.
+        llm_model: "Modell"
+        status: "Status"
+        title: "Visningsnamn"
+    errors:
+      models:
+        inference_provider:
+          attributes:
+            api_format:
+              not_supported: "kräver autentiseringsuppgifter som OpenProject inte kan lagra, exempelvis en separat hemlig nyckel eller region."
+            api_key:
+              invalid_api_key: "avvisades av språkmodellsservern."
+            base:
+              in_use: "Leverantören kan inte tas bort medan dess modeller används. Ta bort eller flytta dessa index och välj andra modeller för resten: %{uses}"
+            base_url:
+              cannot_be_connected_to: "kunde inte nås. Kontrollera att språkmodellsservern körs och kan nås från OpenProject."
+              models_endpoint_missing: "har ingen modellista på den här adressen, så API-nyckeln kunde inte heller verifieras. Kontrollera att URL:en innehåller API-versionen (till exempel https://example.com/v1)."
+              not_openai_compatible: "returnerade ingen giltig modellista. Kontrollera att URL:en pekar på en slutpunkt som är kompatibel med OpenAI:s API och innehåller API-versionen (till exempel https://example.com/v1)."
+              request_timed_out: "svarade inte i tid. Kontrollera att språkmodellsservern kan nås och inte är överbelastad."
+              ssl_error: "kunde inte nås via en säker anslutning. Kontrollera språkmodellsserverns TLS-certifikat eller använd en URL med http:// om servern inte erbjuder TLS."
+              ssrf_filtered: "motsvarar en blockerad adress. Om språkmodellsservern finns i ett internt nätverk kan du tillåta dess IP-adress via miljövariabeln %{env_name}."
+            custom_headers:
+              invalid: "måste koppla huvudnamn till värden i oformaterad text."
+        llm_connection:
+          attributes:
+            default_chat_model_id:
+              cannot_chat: "är enligt språkmodellsservern en inbäddningsmodell och kan inte användas för chatt."
+              not_available: "erbjuds inte av någon inferensleverantör."
+            default_embedding_model_id:
+              cannot_embed: "skapar enligt språkmodellsservern inte inbäddningar."
+              not_available: "erbjuds inte av någon inferensleverantör."
+        llm_feature_binding:
+          attributes:
+            feature_key:
+              not_registered: "tillhör ingen känd AI-funktion."
+            llm_model_id:
+              not_available: "erbjuds inte av någon inferensleverantör."
+            semantic_index:
+              not_for_chat_feature: "gäller endast funktioner som skapar inbäddningar."
+        llm_model:
+          attributes:
+            base:
+              configured_from_env: "Miljövariablerna anger den här modellen som standard, så den kan inte tas bort eller byta namn här."
+              discovered: "Det går bara att ta bort modeller som har lagts till manuellt. LLM-servern hanterar modellerna den rapporterar."
+              in_use: "%{model} kan inte tas bort medan den används: %{uses}."
+            external_id:
+              conflicting_capabilities: "har lagrade funktionsbedömningar som strider mot den här modellens."
+        semantic_index:
+          attributes:
+            base:
+              limit_reached: "Högst %{count} semantiska index kan finnas. Ta bort ett för att skapa ett nytt."
+              locked_while_indexing: "kan inte ändras medan indexeringen pågår."
+            llm_model_id:
+              custom_dimensions_unknown: "stöd för anpassade dimensioner kunde inte kontrolleras. Ange det i modellens inställningar."
+              dimensions_too_large: "har fasta vektorer med %{size} dimensioner, fler än de %{maximum} som kan lagras."
+              dimensions_unknown: "har okända fasta dimensioner. Ange dem i modellens inställningar."
+              locked_while_indexing: "kan inte ändras medan det semantiska indexet indexeras."
+              not_offered: "är inte en inbäddningsmodell som erbjuds av någon inferensleverantör."
+    models:
+      inference_provider:
+        {"one":"Inference provider","other":"Inference providers"}
+  admin:
+    inference_providers:
+      api_key:
+        none: "Ingen"
+        stored: "Lagrat"
+      box:
+        empty_description: "Lägg till en inferensleverantör för att ansluta OpenProject till en språkmodellsserver."
+        empty_title: "Ingen inferensleverantör ännu"
+        new: "Ny leverantör"
+        title: "Inferensleverantörer"
+      destroy:
+        description: "Leverantörens sparade inställningar, inklusive API-nyckeln, och modellista tas bort. Det går inte att ångra."
+        heading: "Ta bort %{title}?"
+        title: "Ta bort inferensleverantör"
+        use: "%{use} (%{model})"
+      edit:
+        description: "Ändra visningsnamnet, API-formatet eller nyckeln. Skapa en ny leverantör för att använda en annan server."
+      form:
+        api_format_caption: "Vilket API servern använder. Välj OpenAI för de flesta gateways och egenhostade servrar."
+        api_format_caption_stored: "Vilket API servern använder. Uppdatera modellistan på fliken Modeller efter ändringen."
+        api_key_caption: "Nyckeln som OpenProject autentiserar sig med. Lämna tomt om servern inte kräver autentisering."
+        api_key_caption_discarded: "Nyckeln du angav sparades inte och visas inte igen. Ange den på nytt för att spara den."
+        api_key_caption_stored: "Om du vill uppdatera den sparade API-nyckeln kan du tömma fältet för att ta bort den eller ange en ny för att ersätta den."
+        base_url_caption: "Serverns bas-URL, till exempel https://example.com/v1."
+        base_url_caption_locked: "Skapa en ny leverantör för att använda en annan server."
+        save_anyway: "Spara ändå"
+        server_description: "Anslut OpenProject till en server som använder %{api_format}-API:t så att AI-funktionerna kan använda det. Värd-URL:en nedan avgör vilken server som används."
+        title_caption: "Lämna tomt för att använda ett standardnamn för servern."
+        unverified_warning: "%{reason} Ingen använder ännu den här leverantören, så du kan spara den ändå. Driftkontrollen visar vad servern svarar."
+        validate_and_save: "Validera och spara"
+      health:
+        caption: "Driftstatus"
+        checking_models: "Kontrollerar modeller …"
+        failures:
+          {"one":"1 fel","other":"%{count} fel"}
+        healthy: "Fungerar"
+        never: "Inte kontrollerad ännu"
+        running_checks: "Kör kontroller …"
+        warnings:
+          {"one":"1 varning","other":"%{count} varningar"}
+      menu:
+        delete: "Ta bort"
+        results: "Resultat"
+        run_health_check: "Kör driftkontroll"
+      new:
+        description: "Lägg till en språkmodellsserver som AI-funktionerna kan använda."
+        title: "Ny inferensleverantör"
+    semantic_indexes:
+      activate:
+        body_html: "Semantisk sökning kommer omedelbart att använda <b>%{title}</b>."
+        body_switch_html: "Semantisk sökning byter omedelbart från <b>%{current}</b> till <b>%{title}</b>. %{current} förblir tillgängligt och kan aktiveras igen."
+        button: "Aktivera"
+        confirm: "Aktivera"
+        success: "”%{title}” är nu det aktiva semantiska indexet."
+        title: "Aktivera ”%{title}”?"
+      active: "Aktivt"
+      automatic_indexing:
+        caption: "Automatisk indexering"
+        disabled: "Avstängd"
+        enabled: "Aktiverad"
+      box:
+        empty_description: "Skapa ett nytt semantiskt index för att hitta arbetspaket efter betydelse."
+        empty_title: "Inget semantiskt index ännu"
+        new: "Semantiskt index"
+        title: "Semantiska index"
+      destroy:
+        description: "Det semantiska indexet och dess inställningar tas bort. Det går inte att ångra."
+        heading: "Ta bort %{title}?"
+        title: "Ta bort semantiskt index"
+      dialog:
+        edit_title: "Redigera ”%{title}”"
+        limit_reached: "Högst %{count} semantiska index kan finnas. Ta bort ett för att skapa ett nytt."
+        new_title: "Nytt semantiskt index"
+      form:
+        automatic_updates_caption: "När detta är aktiverat uppdateras indexet automatiskt i bakgrunden utan att användaren behöver göra något."
+        batch_size_caption: "Antal arbetspaket som skickas till inbäddnings-API:t per begäran."
+        context_token_length_caption: "Högsta antal token som bäddas in per arbetspaket."
+        dimensions_custom_caption: "Den här modellen stöder anpassade dimensioner."
+        dimensions_fixed_caption: "Fastställs av modellen, som inte stöder anpassade dimensioner."
+        dimensions_unknown_caption: "Stöd för anpassade dimensioner kunde inte kontrolleras. Ange det i modellens inställningar."
+        embedding_vector_dimensions_caption: "Måste motsvara den valda modellen."
+        fixed_parameters: "Kontextlängd och dimensioner kan inte ändras efter att indexet skapats. Använd bara en modell som är kompatibel med dessa parametrar."
+        locked_while_indexing: "Modell, kontextlängd och dimensioner kan inte ändras medan det semantiska indexet indexeras."
+        model_caption: "Endast modeller som är kända för att skapa inbäddningar visas."
+        option_too_large: "%{model} (vektorerna är för stora)"
+        option_unqualified: "%{model} (inte längre lämplig)"
+      indexing:
+        failed_work_packages:
+          {"one":"Indexeringen misslyckades för 1 arbetspaket.","other":"Indexeringen misslyckades för %{count} arbetspaket."}
+        not_ready:
+          model_missing: "Modellen %{model} erbjuds inte längre av sin inferensleverantör."
+          no_connection: "Språkmodellfunktionerna är avstängda eller så har ingen inferensleverantör konfigurerats."
+          pgvector_missing: "Tillägget pgvector är inte installerat. Installera det och kör migreringarna igen för att starta indexeringen."
+        progress: "%{percentage}% klart"
+        run_failed: "Indexeringen misslyckades: %{error}"
+      menu:
+        delete: "Ta bort"
+        disable_automatic_indexing: "Stäng av automatisk indexering"
+        enable_automatic_indexing: "Aktivera automatisk indexering"
+        locked_while_indexing: "Kan inte tas bort medan indexeringen pågår."
+      states:
+        failed: "Misslyckades"
+        indexing: "Indexerar"
+        not_indexed: "Inte indexerat"
+        ready: "Redo"
+      toggle_automatic_indexing:
+        disabled: "Automatisk indexering av ”%{title}” stängdes av."
+        enabled: "Automatisk indexering av ”%{title}” aktiverades."
+    llm_connections:
+      disabled_notice: "Språkmodellfunktionerna måste vara aktiverade och anslutna till en inferensleverantör. Konfigurera detta här först."
+      form:
+        env_applied: "Miljövariablerna tillämpades %{time}. De tillämpas igen nästa gång databasen fylls med startdata."
+        env_changed: "Miljövariablerna har ändrats sedan de tillämpades %{time}. De nya värdena börjar gälla nästa gång databasen fylls med startdata."
+        env_pending: "Miljövariablerna konfigurerar en inferensleverantör men har ännu inte tillämpats. De tillämpas nästa gång databasen fylls med startdata."
+        label_connecting: "Kontaktar språkmodellsservern …"
+        llm_features_enabled_caption: "När detta är avstängt slutar alla AI-funktioner som använder språkmodeller att fungera. Inferensleverantörerna behålls."
+        llm_features_enabled_caption_env: "Reglaget förblir låst så länge miljön styr inställningen."
+        server_group: "Server"
+      header_description: "Anslut OpenProject till en LLM-server och granska vilka modeller den erbjuder."
+      tabs:
+        connection: "Inferensleverantörer"
+        models: "Modeller"
+      update:
+        disabled: "Sparat. Språkmodellfunktionerna är avstängda för den här instansen."
+        success: "Sparat. Språkmodellfunktionerna är aktiverade för den här instansen."
+    llm_feature_bindings:
+      dangling: "%{model} erbjuds inte längre av språkmodellsservern. Funktionen körs inte förrän en annan modell har valts."
+      form:
+        temperature:
+          caption: "Högre värden ger mer varierade svar. Varje åtgärd kan åsidosätta värdet."
+          caption_free_text: "Högre värden ger mer varierade svar. Varje åtgärd kan åsidosätta värdet. När du sparar testas det med en kort förfrågan."
+          muted_by_thinking: "Skickas inte när tänkande är aktiverat, eftersom modellens leverantör inte accepterar temperatur tillsammans med en nivå för tänkande."
+          unavailable: "Spara en modell som språkmodellsservern erbjuder för att ange standardtemperaturen."
+          unsupported: "Den valda modellen tillåter inte en anpassad temperatur."
+        thinking:
+          caption: "Balansera svarskvalitet mot hastighet och kostnad."
+          caption_free_text: "Värdet som modellen förväntar sig, till exempel ”low”, eller ”none” för att stänga av. Lämna tomt för att inte skicka något. När du sparar testas det med en kort förfrågan."
+          unavailable: "Spara en modell som språkmodellsservern erbjuder för att ange nivån för tänkande."
+          unsupported: "Den valda modellen tillåter inte en anpassad nivå för tänkande."
+        thinking_levels:
+          high: "Hög"
+          low: "Låg"
+          max: "Maximal"
+          medium: "Medelhög"
+          minimal: "Minimal"
+          model_default: "Modellens standardvärde"
+          "off": "Av"
+          "on": "På"
+          xhigh: "Extra hög"
+      inherit_with_default: "Standardmodell (%{model})"
+      inherit_without_default: "Standardmodell (ingen angiven)"
+      option_unqualified: "%{model} (inte längre lämplig för den här funktionen)"
+      update:
+        success_text_assistant: "Textassistentens inställningar har sparats."
+    llm_health_status:
+      create:
+        success: "Kontrollerna är klara. %{passed} godkända, %{warnings} varningar, %{failures} misslyckade."
+      create_health_status_report:
+        success: "Kontrollerna är klara."
+      show:
+        blankslate_description: "Kör kontrollerna för att se om OpenProject kan nå språkmodellsservern, om den godtar API-nyckeln och om varje AI-funktion har en användbar modell."
+        blankslate_heading: "Den här leverantören har ännu inte kontrollerats"
+        download: "Hämta rapport"
+        last_check: "Senast kontrollerad %{datetime}."
+        provider: "Inferensleverantör: %{title}."
+        run_checks: "Kör kontroller"
+        running: "Kör kontroller …"
+        summary: "%{passed} godkända, %{warnings} varningar, %{failures} misslyckade."
+        title: "Driftstatus"
+    llm_models:
+      configured_from_env: "Miljön anger den här modellen som standard, så den kan inte tas bort eller byta namn här."
+      create:
+        success: "%{model} har lagts till."
+      defaults:
+        chat_caption: "Inbäddningsmodeller visas inte."
+        chat_caption_with_text_assistant: "Inbäddningsmodeller visas inte. Modellen för [textassistenten](text_assistant_url) anges på dess sida."
+        chat_provider: "Leverantör av chattmodell"
+        description: "Används av AI-funktioner som inte själva väljer modell."
+        embedding_caption: "Endast modeller som är kända för att skapa inbäddningar visas. [Läs mer](docs_url) om modelltyper."
+        embedding_none: "Ingen modell är känd för att skapa inbäddningar. Om du vet att en modell gör det kan du öppna den i listan nedan och ange typen Inbäddningsmodell."
+        embedding_option_unqualified: "%{model} (inte känd för att skapa inbäddningar)"
+        embedding_provider: "Leverantör av inbäddningsmodell"
+        heading: "Standardmodeller"
+        success: "Standardmodellerna har sparats."
+      destroy:
+        description: "Modellen kommer inte längre att erbjudas till AI-funktioner."
+        heading: "Ta bort %{model}?"
+        in_use: "%{model} kan inte tas bort medan den används: %{uses}."
+        in_use_heading: "Modellen används"
+        success: "%{model} har tagits bort."
+        title: "Ta bort modell"
+      edit:
+        description: "Redigera hur OpenProject använder den här modellen."
+      form:
+        context_window: "Kontextfönster"
+        context_window_caption: "Hur många token modellen accepterar. Lämna tomt om du inte vet."
+        context_window_known: "Lämna tomt för att använda %{value}, %{source}."
+        custom_dimensions_caption: "Om funktioner kan begära vektorer med anpassade dimensioner."
+        dimensions_caption: "Antal tal i varje vektor. Lämna tomt om du inte vet."
+        dimensions_known: "Lämna tomt för att använda %{value}, som uppmättes när modellens funktioner kontrollerades."
+        display_name_caption: "Ett valfritt, lättläst namn som visas i stället för modellens ID."
+        external_id_caption: "Modellnamnet exakt så som servern förväntar sig det."
+        model_type: "Modelltyp"
+        model_type_caption: "Chattmodeller besvarar förfrågningar. Inbäddningsmodeller omvandlar text till vektorer för sökning. [Läs mer](docs_url)."
+        model_type_chat: "Chattmodell"
+        model_type_embedding: "Inbäddningsmodell"
+        model_type_unspecified: "Inte angivet"
+        state_inherited: "Ärv från servern (%{state})"
+        state_supported: "Stöds"
+        state_unsupported: "Stöds inte"
+      index:
+        add_model: "Modell"
+        blank_description: "Servern rapporterade inga modeller. Uppdatera listan när servern kan nås eller lägg till en modell manuellt."
+        blank_description_unfetched: "Den här leverantören har ännu ingen modellista. Den hämtas i bakgrunden när en leverantör läggs till. Använd ”Uppdatera modeller” om den inte visas."
+        blank_title: "Inga modeller tillgängliga"
+        context_window: "Kontextfönster"
+        dimensions: "Dimensioner"
+        filter_label: "Filtrera modeller"
+        identifier: "Modell"
+        kind: "Typ"
+        provider_label: "Inferensleverantör"
+        refresh: "Uppdatera modeller"
+        source: "Källa"
+        source_discovered: "Server"
+        source_discovered_description: "Rapporterad av servern"
+        source_manual: "Manuell"
+        source_manual_description: "Tillagd manuellt av en administratör"
+        source_withdrawn: "Tillbakadragen"
+        source_withdrawn_description: "Rapporteras inte längre av servern"
+      new:
+        description: "Ange namnet på en modell som servern kan använda men inte annonserar och beskriv vad den kan göra."
+        title: "Lägg till en modell"
+      refresh:
+        failure: "Det gick inte att uppdatera modellistan. Kontrollera att språkmodellsservern fortfarande kan nås."
+        success: "Modellistan har uppdaterats."
+      update:
+        success: "%{model} har uppdaterats."
+      uses:
+        semantic_index: "Semantiskt index ”%{title}”"
+  attributes:
+    hybrid_score: "Relevans"
+    semantic_similarity: "Likhet"
+  ee:
+    features:
+      semantic_search: "Semantisk sökning"
+    upsell:
+      semantic_search:
+        description: "Hitta arbetspaket efter betydelse, inte bara sökord. Beskriv med egna ord vad du letar efter."
+        title: "Semantisk sökning"
+  label_search_by_meaning: "Sök efter betydelse"
+  label_search_hybrid: "Sök efter text och betydelse"
+  llm:
+    api_formats:
+      anthropic: "Anthropic"
+      azure: "Azure OpenAI"
+      bedrock: "AWS Bedrock"
+      deepseek: "DeepSeek"
+      gemini: "Google Gemini"
+      gpustack: "GPUStack"
+      mistral: "Mistral"
+      ollama: "Ollama"
+      openai: "OpenAI"
+      openrouter: "OpenRouter"
+      perplexity: "Perplexity"
+      vertexai: "Google Vertex AI"
+      xai: "xAI"
+    capabilities:
+      custom_dimensions:
+        label: "Anpassade dimensioner"
+      embeddings:
+        label: "Inbäddningar"
+      function_calling:
+        label: "Verktygsanrop"
+      reasoning:
+        label: "Resonemang"
+      structured_output:
+        label: "Strukturerade utdata"
+      vision:
+        label: "Bildtolkning"
+    context_window_sources:
+      registry: "värdet som publicerats för den här modellen"
+      server: "rapporterat av servern"
+    features:
+      description_assistant:
+        caption: "Kör textåtgärderna för arbetspaketens beskrivningar."
+        label: "Textassistent"
+      semantic_search:
+        caption: "Indexerar arbetspaket så att de kan hittas efter betydelse i stället för sökord."
+        label: "Semantisk sökning"
+    health_checks:
+      configuration:
+        api_format_supported: "Slutpunktens format kan användas"
+        base_url_present: "Slutpunkten är konfigurerad"
+        credentials_present: "API-nyckeln är sparad"
+        enabled: "Språkmodellfunktionerna är aktiverade"
+        feature_flag: "AI-funktionerna är aktiverade"
+        header: "Konfiguration"
+      errors:
+        api_key_missing: "Ingen API-nyckel är sparad. Det är bara korrekt om språkmodellsservern inte kräver autentisering."
+        catalogue_never_fetched: "Modellistan har aldrig hämtats från servern."
+        catalogue_stale: "Modellistan hämtades senast %{fetched_at} och motsvarar kanske inte längre vad servern erbjuder."
+        chat_failed: "Servern avvisade en förfrågan för %{model} med status %{status}."
+        connection_disabled: "Leverantören är konfigurerad, men språkmodellfunktionerna är avstängda, så ingen funktion använder den."
+        connection_error: "Det gick inte att nå servern. Kontrollera att den körs och kan nås från OpenProject."
+        default_model_missing: "%{model} erbjuds inte längre av servern."
+        embedding_failed: "Servern avvisade en begäran om inbäddning för %{model} med status %{status}."
+        empty_completion: "%{model} svarade med ett tomt meddelande."
+        feature_flag_off: "Flaggan för språkmodellfunktioner är avstängd, så leverantören används ännu inte."
+        features_incapable: "%{features} kan inte köras eftersom den valda modellen saknar följande funktioner: %{capabilities}."
+        features_model_missing: "%{features} hänvisar till en modell som servern inte längre erbjuder."
+        invalid_api_key: "Servern avvisade den sparade API-nyckeln."
+        model_not_served: "Servern har ingen sökväg för %{model} (404). Kontrollera att modellen fortfarande erbjuds för ditt konto och att värd-URL:en innehåller API-versionen."
+        models_endpoint_missing: "Servern har ingen modellista på den här adressen, så API-nyckeln kunde inte heller verifieras. Kontrollera att URL:en innehåller API-versionen (till exempel https://example.com/v1)."
+        no_model_to_test: "Ingen modell finns att testa med. Lägg först till en modell eller välj en standardmodell."
+        no_models: "Servern publicerar ingen modellista. Antingen erbjuder den ingen lista eller så saknas API-versionen i slutpunktens adress. Modeller kan läggas till manuellt. Det är inferenskontrollen som visar att slutpunkten är rätt."
+        no_models_endpoint: "Servern erbjuder ingen modellista, så API-nyckeln kunde inte verifieras. Kör inferenskontrollen för att verifiera den."
+        not_configured: "Ingen slutpunkt har konfigurerats."
+        not_openai_compatible: "Slutpunkten returnerade ingen giltig modellista. Kontrollera att den pekar på en slutpunkt som är kompatibel med OpenAI:s API och innehåller API-versionen."
+        request_timed_out: "Servern svarade inte i tid."
+        semantic_index_model_missing: "Det aktiva semantiska indexet ”%{title}” skapades med %{model}, som servern inte längre erbjuder. Aktivera ett annat semantiskt index för att fortsätta använda sökning efter betydelse."
+        server_error: "Servern svarade med status %{status}."
+        ssrf_filtered: "Slutpunkten motsvarar en blockerad adress."
+        text_assistant_settings_unfit: "Textassistentens inställningar passar inte %{model}, så förfrågningarna anpassar eller utelämnar dem: %{settings}. Ändra dem på sidan för textassistenten."
+        text_assistant_temperature_unused: "Leverantören av %{model} accepterar inte temperatur tillsammans med en nivå för tänkande, så förfrågningarna utelämnar dessa inställningar: %{settings}. Stäng av tänkande på sidan för textassistenten eller rensa inställningarna."
+        unsupported_api_format: "%{api_format} kräver autentiseringsuppgifter som OpenProject inte kan lagra."
+      features:
+        active_semantic_index_intact: "Det aktiva semantiska indexets modell finns fortfarande kvar"
+        bindings_resolvable: "Varje funktion har en användbar modell"
+        header: "AI-funktioner"
+        text_assistant_settings: "Textassistentens inställningar passar dess modell"
+      inference:
+        chat_round_trip: "Servern besvarar en förfrågan"
+        embedding_round_trip: "Servern besvarar en begäran om inbäddning"
+        header: "Inferens"
+      models:
+        catalogue_fresh: "Modellistan är aktuell"
+        catalogue_present: "Modeller finns tillgängliga"
+        default_chat_model: "Standardmodell för chatt"
+        default_embedding_model: "Standardmodell för inbäddningar"
+        header: "Modeller"
+      server:
+        credentials_accepted: "Servern godtar API-nyckeln"
+        header: "Server"
+        reachable: "Servern kan nås"
+    health_report_kinds:
+      full: "Fullständig kontroll med en inferensförfrågan."
+      without_inference: "Kontrollerad utan inferensförfrågan, som vid den schemalagda kontrollen. Kör kontrollerna för att inkludera en sådan."
+    model_kinds:
+      chat: "Chatt"
+      embedding: "Inbäddning"
+    pgvector:
+      admin_check: "Databastillägget pgvector är aktiverat (valfritt)"
+      unavailable: "Semantisk sökning är inte tillgänglig eftersom tillägget pgvector inte är konfigurerat i databasen. Installera pgvector för PostgreSQL och kör databasmigreringarna igen. [Läs mer](docs_url)"
+    text_assistant_settings:
+      action_temperature: "temperatur för åtgärden %{action}"
+    verdict_states:
+      supported: "stöds"
+      unknown: "inte verifierad"
+      unsupported: "stöds inte"
+  menus:
+    admin:
+      llm_connection: "Inställningar för språkmodeller"
+      semantic_search: "Semantisk sökning"
+  setting_llm_features_enabled: "Aktivera språkmodeller för den här instansen"

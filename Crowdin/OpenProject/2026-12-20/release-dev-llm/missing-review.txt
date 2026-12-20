@@ -1,0 +1,333 @@
+1523547 root -> activerecord -> attributes -> llm_capability_verdict -> capability: Capability
+1523549 root -> activerecord -> attributes -> llm_capability_verdict -> model_id: Model
+1523551 root -> activerecord -> attributes -> llm_capability_verdict -> state: State
+1523559 root -> activerecord -> attributes -> llm_connection -> default_chat_model: Default chat model
+1523561 root -> activerecord -> attributes -> llm_connection -> default_embedding_model: Default embedding model
+1523563 root -> activerecord -> attributes -> llm_connection -> env_fingerprint: Applied environment configuration
+1523565 root -> activerecord -> attributes -> llm_connection -> env_provisioned_at: Applied from the environment
+1523567 root -> activerecord -> attributes -> llm_connection -> llm_features_enabled: Enable LLMs for this instance
+1523571 root -> activerecord -> attributes -> llm_feature_binding -> feature_key: Feature
+1523575 root -> activerecord -> attributes -> llm_model -> admin_context_window: Context window
+1523577 root -> activerecord -> attributes -> llm_model -> display_name: Display name
+1523579 root -> activerecord -> attributes -> llm_model -> external: Model name
+1523601 root -> activerecord -> errors -> models -> llm_connection -> attributes -> default_chat_model_id -> cannot_chat: is an embedding model, according to the LLM server, and cannot be used for chat.
+1523605 root -> activerecord -> errors -> models -> llm_connection -> attributes -> default_embedding_model_id -> cannot_embed: is known not to create embeddings, according to the LLM server.
+1523615 root -> activerecord -> errors -> models -> llm_feature_binding -> attributes -> feature_key -> not_registered: does not belong to a known AI feature.
+1523621 root -> activerecord -> errors -> models -> llm_model -> attributes -> external_id -> conflicting_capabilities: has capability assertions stored under it that conflict with those of this model.
+1523677 root -> admin -> llm_connections -> form -> label_connecting: Contacting the LLM server…
+1523683 root -> admin -> llm_connections -> form -> server_group: Server
+1523693 root -> admin -> llm_connections -> tabs -> models: Models
+1523695 root -> admin -> llm_connections -> update -> disabled: Saved. LLM features are switched off for this instance.
+1523701 root -> admin -> llm_feature_bindings -> dangling: %{model} is no longer offered by the LLM server. This feature will not run until another model is selected.
+1523721 root -> admin -> llm_feature_bindings -> option_unqualified: %{model} (no longer eligible for this feature)
+1523727 root -> admin -> llm_health_status -> create -> success: The checks have run: %{passed} passed, %{warnings} warnings, %{failures} failed.
+1523729 root -> admin -> llm_health_status -> create_health_status_report -> success: The checks have run.
+1523731 root -> admin -> llm_health_status -> show -> blankslate_description: Run the checks to find out whether OpenProject can reach the LLM server, whether it accepts the API key, and whether every AI feature has a usable model.
+1523735 root -> admin -> llm_health_status -> show -> download: Download report
+1523737 root -> admin -> llm_health_status -> show -> last_check: Last checked %{datetime}.
+1523739 root -> admin -> llm_health_status -> show -> run_checks: Run checks
+1523741 root -> admin -> llm_health_status -> show -> running: Running checks...
+1523743 root -> admin -> llm_health_status -> show -> summary: %{passed} passed, %{warnings} warnings, %{failures} failed.
+1523745 root -> admin -> llm_health_status -> show -> title: Health status
+1523747 root -> admin -> llm_models -> configured_from_env: The environment configures this model as a default, so it cannot be removed or renamed here.
+1523749 root -> admin -> llm_models -> create -> success: %{model} has been added.
+1523751 root -> admin -> llm_models -> defaults -> chat_caption: Embedding models are not offered.
+1523753 root -> admin -> llm_models -> defaults -> description: Used by AI features that do not choose a model themselves.
+1523755 root -> admin -> llm_models -> defaults -> embedding_caption: Only models known to create embeddings are offered. [Read more](docs_url) about model types.
+1523757 root -> admin -> llm_models -> defaults -> embedding_none: No model is known to create embeddings. If you know one does, open it in the list below and set its type to Embedding model.
+1523759 root -> admin -> llm_models -> defaults -> embedding_option_unqualified: %{model} (not known to create embeddings)
+1523761 root -> admin -> llm_models -> defaults -> heading: Default models
+1523763 root -> admin -> llm_models -> defaults -> success: The default models have been saved.
+1523765 root -> admin -> llm_models -> destroy -> description: The model will no longer be offered to AI features.
+1523769 root -> admin -> llm_models -> destroy -> heading: Remove %{model}?
+1523771 root -> admin -> llm_models -> destroy -> success: %{model} has been removed.
+1523773 root -> admin -> llm_models -> destroy -> title: Remove model
+1523775 root -> admin -> llm_models -> edit -> description: Edit how OpenProject uses this model.
+1523777 root -> admin -> llm_models -> form -> context_window: Context window
+1523779 root -> admin -> llm_models -> form -> context_window_caption: How many tokens this model accepts. Leave blank if you do not know.
+1523781 root -> admin -> llm_models -> form -> context_window_known: Leave blank to use %{value}, %{source}.
+1523783 root -> admin -> llm_models -> form -> display_name_caption: An optional friendly name shown instead of the model id.
+1523785 root -> admin -> llm_models -> form -> external_id_caption: The model name exactly as the server expects it.
+1523787 root -> admin -> llm_models -> form -> model_type: Model type
+1523789 root -> admin -> llm_models -> form -> model_type_caption: Chat models answer requests. Embedding models turn text into vectors for search. [Read more](docs_url).
+1523791 root -> admin -> llm_models -> form -> model_type_chat: Chat model
+1523793 root -> admin -> llm_models -> form -> model_type_embedding: Embedding model
+1523795 root -> admin -> llm_models -> form -> model_type_unspecified: Not specified
+1523797 root -> admin -> llm_models -> form -> state_inherited: Inherit from server (%{state})
+1523799 root -> admin -> llm_models -> form -> state_supported: Supported
+1523801 root -> admin -> llm_models -> form -> state_unsupported: Not supported
+1523803 root -> admin -> llm_models -> index -> add_model: Model
+1523805 root -> admin -> llm_models -> index -> blank_description: The server reported no models. Refresh the list once the server is reachable, or add one by hand.
+1523807 root -> admin -> llm_models -> index -> blank_title: No models available
+1523809 root -> admin -> llm_models -> index -> context_window: Context window
+1523815 root -> admin -> llm_models -> index -> filter_label: Filter models
+1523817 root -> admin -> llm_models -> index -> identifier: Model
+1523819 root -> admin -> llm_models -> index -> kind: Type
+1523821 root -> admin -> llm_models -> index -> refresh: Refresh models
+1523823 root -> admin -> llm_models -> index -> source: Source
+1523825 root -> admin -> llm_models -> index -> source_discovered: Server
+1523827 root -> admin -> llm_models -> index -> source_discovered_description: Reported by the server
+1523829 root -> admin -> llm_models -> index -> source_manual: Manual
+1523831 root -> admin -> llm_models -> index -> source_manual_description: Added manually by an administrator
+1523833 root -> admin -> llm_models -> index -> source_withdrawn: Withdrawn
+1523835 root -> admin -> llm_models -> index -> source_withdrawn_description: No longer reported by the server
+1523839 root -> admin -> llm_models -> new -> description: Name a model this server can use but does not advertise, and describe what it can do.
+1523841 root -> admin -> llm_models -> new -> title: Add a model
+1523843 root -> admin -> llm_models -> refresh -> failure: The model list could not be refreshed. Please check that the LLM server is still reachable.
+1523845 root -> admin -> llm_models -> refresh -> success: The model list has been refreshed.
+1523847 root -> admin -> llm_models -> update -> success: %{model} has been updated.
+1523849 root -> llm -> api_formats -> anthropic: Anthropic
+1523851 root -> llm -> api_formats -> azure: Azure OpenAI
+1523853 root -> llm -> api_formats -> bedrock: AWS Bedrock
+1523855 root -> llm -> api_formats -> deepseek: DeepSeek
+1523857 root -> llm -> api_formats -> gemini: Google Gemini
+1523859 root -> llm -> api_formats -> gpustack: GPUStack
+1523861 root -> llm -> api_formats -> mistral: Mistral
+1523863 root -> llm -> api_formats -> ollama: Ollama
+1523865 root -> llm -> api_formats -> openai: OpenAI
+1523867 root -> llm -> api_formats -> openrouter: OpenRouter
+1523869 root -> llm -> api_formats -> perplexity: Perplexity
+1523871 root -> llm -> api_formats -> vertexai: Google Vertex AI
+1523873 root -> llm -> api_formats -> xai: xAI
+1523875 root -> llm -> capabilities -> embeddings -> label: Embeddings
+1523877 root -> llm -> capabilities -> function_calling -> label: Tool calling
+1523879 root -> llm -> capabilities -> reasoning -> label: Reasoning
+1523881 root -> llm -> capabilities -> structured_output -> label: Structured output
+1523883 root -> llm -> capabilities -> vision -> label: Vision
+1523885 root -> llm -> context_window_sources -> registry: the figure published for this model
+1523887 root -> llm -> context_window_sources -> server: reported by the server
+1523893 root -> llm -> features -> semantic_search -> caption: Indexes work packages so they can be found by meaning rather than by keyword.
+1523895 root -> llm -> features -> semantic_search -> label: Semantic search
+1523897 root -> llm -> health_checks -> configuration -> api_format_supported: Endpoint format is usable
+1523899 root -> llm -> health_checks -> configuration -> base_url_present: Endpoint is configured
+1523901 root -> llm -> health_checks -> configuration -> credentials_present: API key is stored
+1523905 root -> llm -> health_checks -> configuration -> feature_flag: AI features are switched on
+1523907 root -> llm -> health_checks -> configuration -> header: Configuration
+1523909 root -> llm -> health_checks -> errors -> api_key_missing: No API key is stored. This is only correct if the LLM server requires no authentication.
+1523911 root -> llm -> health_checks -> errors -> catalogue_never_fetched: The model list has never been retrieved from the server.
+1523913 root -> llm -> health_checks -> errors -> catalogue_stale: The model list was last retrieved on %{fetched_at} and may no longer match what the server offers.
+1523917 root -> llm -> health_checks -> errors -> chat_failed: The server refused a request for %{model} with status %{status}.
+1523921 root -> llm -> health_checks -> errors -> connection_error: The server could not be reached. Please ensure it is running and reachable from OpenProject.
+1523923 root -> llm -> health_checks -> errors -> default_model_missing: %{model} is no longer offered by the server.
+1523927 root -> llm -> health_checks -> errors -> empty_completion: %{model} answered with an empty message.
+1523931 root -> llm -> health_checks -> errors -> features_incapable: %{features} cannot run, because the chosen model does not provide: %{capabilities}.
+1523933 root -> llm -> health_checks -> errors -> features_model_missing: %{features} point at a model the server no longer offers.
+1523937 root -> llm -> health_checks -> errors -> invalid_api_key: The server rejected the stored API key.
+1523941 root -> llm -> health_checks -> errors -> model_not_served: The server has no route for %{model} (404). Check that the model is still offered to your account and that the host URL includes the API version segment.
+1523943 root -> llm -> health_checks -> errors -> models_endpoint_missing: The server has no model list at this address, so the API key could not be verified either. Check that the URL includes the API version segment (for example https://example.com/v1).
+1523945 root -> llm -> health_checks -> errors -> no_model_to_test: No model is available to test with. Add a model or choose a default first.
+1523947 root -> llm -> health_checks -> errors -> no_models: The server does not publish a model list. Either it does not offer one, or the endpoint is missing its API version segment. Models can be added manually; the inference check is what proves the endpoint is right.
+1523949 root -> llm -> health_checks -> errors -> no_models_endpoint: The server does not offer a model list, so the API key could not be verified. Run the inference check to verify it.
+1523951 root -> llm -> health_checks -> errors -> not_configured: No endpoint has been configured.
+1523953 root -> llm -> health_checks -> errors -> not_openai_compatible: The endpoint did not return a valid model list. Please ensure it points at an OpenAI-API-compatible endpoint, including the API version segment.
+1523955 root -> llm -> health_checks -> errors -> request_timed_out: The server did not respond in time.
+1523957 root -> llm -> health_checks -> errors -> server_error: The server responded with status %{status}.
+1523959 root -> llm -> health_checks -> errors -> ssrf_filtered: The endpoint resolves to a blocked address.
+1523961 root -> llm -> health_checks -> errors -> unsupported_api_format: %{api_format} needs credentials that OpenProject cannot store.
+1523963 root -> llm -> health_checks -> features -> bindings_resolvable: Every feature has a usable model
+1523965 root -> llm -> health_checks -> features -> header: AI features
+1523969 root -> llm -> health_checks -> inference -> chat_round_trip: The server answers a request
+1523971 root -> llm -> health_checks -> inference -> header: Inference
+1523973 root -> llm -> health_checks -> models -> catalogue_fresh: Model list is up to date
+1523975 root -> llm -> health_checks -> models -> catalogue_present: Models are available
+1523977 root -> llm -> health_checks -> models -> default_chat_model: Default chat model
+1523979 root -> llm -> health_checks -> models -> default_embedding_model: Default embedding model
+1523981 root -> llm -> health_checks -> models -> header: Models
+1523983 root -> llm -> health_checks -> server -> credentials_accepted: The server accepts the API key
+1523985 root -> llm -> health_checks -> server -> header: Server
+1523987 root -> llm -> health_checks -> server -> reachable: The server can be reached
+1523989 root -> llm -> health_report_kinds -> full: Full check, including an inference request.
+1523991 root -> llm -> health_report_kinds -> without_inference: Checked without an inference request, as the scheduled check does. Run the checks to include one.
+1523993 root -> llm -> model_kinds -> chat: Chat
+1523995 root -> llm -> model_kinds -> embedding: Embedding
+1523997 root -> llm -> verdict_states -> supported: supported
+1523999 root -> llm -> verdict_states -> unknown: not verified
+1524001 root -> llm -> verdict_states -> unsupported: not supported
+1524015 root -> menus -> admin -> llm_connection: LLM settings
+1546433 root -> activerecord -> attributes -> llm_feature_binding -> semantic_index: Semantic Index
+1546435 root -> activerecord -> attributes -> semantic_index -> context_token_length: Context length
+1546437 root -> activerecord -> attributes -> semantic_index -> description: Description
+1546439 root -> activerecord -> attributes -> semantic_index -> embedding_vector_dimensions: Dimensions
+1546441 root -> activerecord -> attributes -> semantic_index -> llm_feature_bindings: Feature configuration
+1546447 root -> activerecord -> attributes -> semantic_index -> title: Display name
+1546451 root -> activerecord -> errors -> models -> llm_feature_binding -> attributes -> semantic_index -> not_for_chat_feature: only applies to features that create embeddings.
+1546455 root -> activerecord -> errors -> models -> semantic_index -> attributes -> base -> locked_while_indexing: cannot be changed while it is being indexed.
+1546459 root -> admin -> semantic_indexes -> activate -> body_html: Semantic search will use <b>%{title}</b> immediately.
+1546461 root -> admin -> semantic_indexes -> activate -> body_switch_html: Semantic search switches from <b>%{current}</b> to <b>%{title}</b> immediately. %{current} stays ready and can be reactivated.
+1546463 root -> admin -> semantic_indexes -> activate -> button: Activate
+1546465 root -> admin -> semantic_indexes -> activate -> confirm: Activate
+1546467 root -> admin -> semantic_indexes -> activate -> success: "%{title}" is now the active semantic index.
+1546469 root -> admin -> semantic_indexes -> activate -> title: Activate "%{title}"?
+1546471 root -> admin -> semantic_indexes -> active: Active
+1546473 root -> admin -> semantic_indexes -> box -> empty_description: Create a new semantic index to make work packages findable by meaning.
+1546475 root -> admin -> semantic_indexes -> box -> empty_title: No semantic index yet
+1546477 root -> admin -> semantic_indexes -> box -> new: Semantic index
+1546479 root -> admin -> semantic_indexes -> box -> title: Semantic indexes
+1546481 root -> admin -> semantic_indexes -> destroy -> description: The semantic index and its settings will be removed. This cannot be undone.
+1546483 root -> admin -> semantic_indexes -> destroy -> heading: Delete %{title}?
+1546485 root -> admin -> semantic_indexes -> destroy -> title: Delete semantic index
+1546487 root -> admin -> semantic_indexes -> dialog -> edit_title: Edit "%{title}"
+1546489 root -> admin -> semantic_indexes -> dialog -> new_title: New semantic index
+1546491 root -> admin -> semantic_indexes -> form -> context_token_length_caption: Maximum number of tokens embedded per work package.
+1546493 root -> admin -> semantic_indexes -> form -> embedding_vector_dimensions_caption: Must match the selected model.
+1546497 root -> admin -> semantic_indexes -> form -> model_caption: Only models known to create embeddings are offered.
+1546499 root -> admin -> semantic_indexes -> form -> option_unqualified: %{model} (no longer eligible)
+1546507 root -> admin -> semantic_indexes -> indexing -> not_ready -> pgvector_missing: The pgvector extension is not installed. Install it and run the migrations again to start indexing.
+1546509 root -> admin -> semantic_indexes -> indexing -> progress: %{percentage}% done
+1546515 root -> admin -> semantic_indexes -> menu -> locked_while_indexing: Cannot be deleted while indexing.
+1546527 root -> admin -> semantic_indexes -> states -> failed: Failed
+1546529 root -> admin -> semantic_indexes -> states -> indexing: Indexing
+1546531 root -> admin -> semantic_indexes -> states -> not_indexed: Not indexed
+1546533 root -> admin -> semantic_indexes -> states -> ready: Ready
+1546541 root -> attributes -> semantic_similarity: Similarity
+1546543 root -> label_search_by_meaning: Search by meaning
+1546545 root -> llm -> health_checks -> errors -> semantic_index_model_missing: The active semantic index "%{title}" was built with %{model}, which the server no longer offers. Activate another semantic index to keep search by meaning working.
+1546547 root -> llm -> health_checks -> features -> active_semantic_index_intact: The active semantic index still has its model
+1546549 root -> llm -> pgvector -> admin_check: Database extension pgvector enabled (optional)
+1546551 root -> llm -> pgvector -> unavailable: Semantic search is unavailable because the pgvector extension is not set up in the database. Install pgvector for PostgreSQL and run the database migrations again. [Learn more](docs_url)
+1584875 root -> activerecord -> attributes -> llm_feature_binding -> llm_model: Model
+1584877 root -> activerecord -> attributes -> llm_model -> embedding_vector_dimensions: Dimensions
+1584879 root -> activerecord -> attributes -> semantic_index -> llm_model: Model
+1584883 root -> activerecord -> errors -> models -> llm_model -> attributes -> base -> in_use: %{model} cannot be removed while it is in use: %{uses}.
+1584887 root -> admin -> llm_models -> destroy -> in_use: %{model} cannot be removed while it is in use: %{uses}.
+1584889 root -> admin -> llm_models -> destroy -> in_use_heading: Model in use
+1584891 root -> admin -> llm_models -> form -> dimensions_caption: How many numbers each vector has. Leave blank if you do not know.
+1584893 root -> admin -> llm_models -> form -> dimensions_known: Leave blank to use %{value}, measured when the model's capabilities were checked.
+1584895 root -> admin -> llm_models -> index -> dimensions: Dimensions
+1584897 root -> admin -> llm_models -> uses -> semantic_index: Semantic index "%{title}"
+1585093 root -> activerecord -> attributes -> inference_provider -> api_format: API format
+1585095 root -> activerecord -> attributes -> inference_provider -> api_key: API key
+1585097 root -> activerecord -> attributes -> inference_provider -> base_url: Host URL
+1585099 root -> activerecord -> attributes -> inference_provider -> custom_headers: Custom headers
+1585101 root -> activerecord -> attributes -> inference_provider -> title: Display name
+1585103 root -> activerecord -> attributes -> llm_connection -> identifier: Identifier
+1585105 root -> activerecord -> errors -> models -> inference_provider -> attributes -> api_format -> not_supported: needs credentials that OpenProject cannot store, such as a separate secret key or region.
+1585107 root -> activerecord -> errors -> models -> inference_provider -> attributes -> api_key -> invalid_api_key: was rejected by the LLM server.
+1585109 root -> activerecord -> errors -> models -> inference_provider -> attributes -> base -> in_use: This provider can't be deleted while its models are in use. Delete or move these indexes and choose other models for the rest: %{uses}
+1585111 root -> activerecord -> errors -> models -> inference_provider -> attributes -> base_url -> cannot_be_connected_to: could not be reached. Please ensure the LLM server is running and reachable from OpenProject.
+1585113 root -> activerecord -> errors -> models -> inference_provider -> attributes -> base_url -> models_endpoint_missing: has no model list at this address, so the API key could not be verified either. Please check the URL, in particular that it includes the API version segment (for example https://example.com/v1).
+1585115 root -> activerecord -> errors -> models -> inference_provider -> attributes -> base_url -> not_openai_compatible: did not return a valid model list. Please ensure the URL points at an OpenAI-API-compatible endpoint, including the API version segment (for example https://example.com/v1).
+1585117 root -> activerecord -> errors -> models -> inference_provider -> attributes -> base_url -> request_timed_out: did not respond in time. Please ensure the LLM server is reachable and not overloaded.
+1585119 root -> activerecord -> errors -> models -> inference_provider -> attributes -> base_url -> ssl_error: could not be reached over a secure connection. Please check the LLM server's TLS certificate, or use an http:// URL if the server does not offer TLS.
+1585121 root -> activerecord -> errors -> models -> inference_provider -> attributes -> base_url -> ssrf_filtered: resolves to a blocked address. If the LLM server runs on an internal network, allow its IP via the %{env_name} environment variable.
+1585123 root -> activerecord -> errors -> models -> inference_provider -> attributes -> custom_headers -> invalid: must map header names to plain text values.
+1585125 root -> activerecord -> errors -> models -> llm_connection -> attributes -> default_chat_model_id -> not_available: is not offered by any inference provider.
+1585127 root -> activerecord -> errors -> models -> llm_connection -> attributes -> default_embedding_model_id -> not_available: is not offered by any inference provider.
+1585129 root -> activerecord -> errors -> models -> llm_feature_binding -> attributes -> llm_model_id -> not_available: is not offered by any inference provider.
+1585131 root -> activerecord -> errors -> models -> semantic_index -> attributes -> llm_model_id -> locked_while_indexing: cannot be changed while the semantic index is being indexed.
+1585133 root -> activerecord -> errors -> models -> semantic_index -> attributes -> llm_model_id -> not_offered: is not an embedding model offered by any inference provider.
+1585135 root -> activerecord -> models -> inference_provider: {'one': 'Inference provider', 'other': 'Inference providers'}
+1585139 root -> admin -> inference_providers -> api_key -> stored: Stored
+1585141 root -> admin -> inference_providers -> box -> empty_description: Add an inference provider to connect OpenProject to an LLM server.
+1585143 root -> admin -> inference_providers -> box -> empty_title: No inference provider yet
+1585145 root -> admin -> inference_providers -> box -> new: New provider
+1585147 root -> admin -> inference_providers -> box -> title: Inference providers
+1585159 root -> admin -> inference_providers -> destroy -> description: Its stored settings, including the API key, and its model list will be removed. This cannot be undone.
+1585161 root -> admin -> inference_providers -> destroy -> heading: Delete %{title}?
+1585163 root -> admin -> inference_providers -> destroy -> title: Delete inference provider
+1585165 root -> admin -> inference_providers -> destroy -> use: %{use} (%{model})
+1585171 root -> admin -> inference_providers -> form -> api_format_caption: Which API the server speaks. Choose OpenAI for most gateways and self-hosted servers.
+1585173 root -> admin -> inference_providers -> form -> api_format_caption_stored: Which API the server speaks. After changing it, refresh the model list on the Models tab.
+1585175 root -> admin -> inference_providers -> form -> api_key_caption: The key OpenProject authenticates with. Leave blank if the server requires no authentication.
+1585177 root -> admin -> inference_providers -> form -> api_key_caption_discarded: The key you entered was not saved and is not shown again. Enter it once more to save it.
+1585181 root -> admin -> inference_providers -> form -> base_url_caption: The base URL of the server, for example https://example.com/v1.
+1585183 root -> admin -> inference_providers -> form -> base_url_caption_locked: To use another server, create a new provider.
+1585185 root -> admin -> inference_providers -> form -> server_description: Connect OpenProject to a server that speaks the %{api_format} API, so AI features can use it. The host URL below decides which server that is.
+1585187 root -> admin -> inference_providers -> form -> title_caption: Leave blank to use a default for the server.
+1585189 root -> admin -> inference_providers -> health -> caption: Health
+1585191 root -> admin -> inference_providers -> health -> checking_models: Checking models…
+1585193 root -> admin -> inference_providers -> health -> failures: {'one': '1 failure', 'other': '%{count} failures'}
+1585195 root -> admin -> inference_providers -> health -> healthy: Healthy
+1585197 root -> admin -> inference_providers -> health -> never: Not checked yet
+1585199 root -> admin -> inference_providers -> health -> running_checks: Running checks…
+1585201 root -> admin -> inference_providers -> health -> warnings: {'one': '1 warning', 'other': '%{count} warnings'}
+1585205 root -> admin -> inference_providers -> menu -> results: Results
+1585207 root -> admin -> inference_providers -> menu -> run_health_check: Run health check
+1585209 root -> admin -> semantic_indexes -> form -> fixed_parameters: Context length and dimensions can't be changed after creation. Only use a model compatible with these parameters.
+1585211 root -> admin -> semantic_indexes -> form -> locked_while_indexing: Model, context length and dimensions can't be changed while the semantic index is being indexed.
+1585213 root -> admin -> semantic_indexes -> indexing -> not_ready -> model_missing: The model %{model} is no longer offered by its inference provider.
+1585215 root -> admin -> semantic_indexes -> indexing -> not_ready -> no_connection: LLM features are switched off, or no inference provider is configured.
+1585217 root -> admin -> llm_connections -> disabled_notice: LLM features need to be switched on and connected to an inference provider. Set that up here first.
+1585219 root -> admin -> llm_connections -> form -> env_applied: The environment variables were applied on %{time}. The next database seed applies them again.
+1585221 root -> admin -> llm_connections -> form -> env_changed: The environment variables have changed since they were applied on %{time}. The new values take effect the next time the database is seeded.
+1585223 root -> admin -> llm_connections -> form -> env_pending: Environment variables configure an inference provider but have not been applied yet. The next database seed applies them.
+1585225 root -> admin -> llm_connections -> form -> llm_features_enabled_caption: When turned off, all LLM-backed AI features stop working. The inference providers are kept.
+1585227 root -> admin -> llm_connections -> form -> llm_features_enabled_caption_env: This switch stays locked while the environment sets it.
+1585229 root -> admin -> llm_connections -> tabs -> connection: Inference providers
+1585231 root -> admin -> llm_connections -> update -> success: Saved. LLM features are switched on for this instance.
+1585233 root -> admin -> llm_health_status -> show -> blankslate_heading: This provider has not been checked yet
+1585235 root -> admin -> llm_health_status -> show -> provider: Inference provider: %{title}.
+1585237 root -> admin -> llm_models -> index -> blank_description_unfetched: This provider has no model list yet. It's fetched in the background after a provider is added. If it doesn't appear, use "Refresh models".
+1585239 root -> admin -> llm_models -> index -> provider_label: Inference provider
+1585241 root -> llm -> health_checks -> configuration -> enabled: LLM features are switched on
+1585243 root -> llm -> health_checks -> errors -> connection_disabled: The provider is configured, but LLM features are switched off, so no feature will use it.
+1585245 root -> llm -> health_checks -> errors -> embedding_failed: The server refused an embedding request for %{model} with status %{status}.
+1585247 root -> llm -> health_checks -> errors -> feature_flag_off: The LLM feature flag is switched off, so this provider is not used yet.
+1585249 root -> llm -> health_checks -> inference -> embedding_round_trip: The server answers an embedding request
+1585251 root -> setting_llm_features_enabled: Enable LLMs for this instance
+1585855 root -> activerecord -> attributes -> semantic_index -> batch_size: Batch size
+1585857 root -> admin -> semantic_indexes -> form -> batch_size_caption: Number of work packages sent to the embedding API per request.
+1585861 root -> admin -> llm_models -> defaults -> chat_provider: Chat model provider
+1585863 root -> admin -> llm_models -> defaults -> embedding_provider: Embedding model provider
+1586043 root -> activerecord -> attributes -> llm_model -> capability_custom_dimensions: Custom dimensions
+1586045 root -> activerecord -> attributes -> semantic_index -> automatic_updates: Automatic updates
+1586047 root -> activerecord -> attributes -> semantic_index -> status: Status
+1586049 root -> activerecord -> errors -> models -> semantic_index -> attributes -> base -> limit_reached: At most %{count} semantic indexes can exist. Delete one to create another.
+1586051 root -> activerecord -> errors -> models -> semantic_index -> attributes -> llm_model_id -> custom_dimensions_unknown: could not be checked for custom dimensions support. Set it in the model's settings.
+1586053 root -> activerecord -> errors -> models -> semantic_index -> attributes -> llm_model_id -> dimensions_too_large: has fixed vectors of %{size} dimensions, more than the %{maximum} that can be stored.
+1586055 root -> activerecord -> errors -> models -> semantic_index -> attributes -> llm_model_id -> dimensions_unknown: has fixed dimensions that are unknown. Set them in the model's settings.
+1586057 root -> admin -> semantic_indexes -> automatic_indexing -> caption: Automatic indexing
+1586059 root -> admin -> semantic_indexes -> automatic_indexing -> disabled: Disabled
+1586061 root -> admin -> semantic_indexes -> automatic_indexing -> enabled: Enabled
+1586063 root -> admin -> semantic_indexes -> dialog -> limit_reached: At most %{count} semantic indexes can exist. Delete one to create another.
+1586065 root -> admin -> semantic_indexes -> form -> automatic_updates_caption: When enabled the index will automatically update in the background without requiring user action.
+1586067 root -> admin -> semantic_indexes -> form -> dimensions_custom_caption: This model supports custom dimensions.
+1586069 root -> admin -> semantic_indexes -> form -> dimensions_fixed_caption: Fixed by the model, which does not support custom dimensions.
+1586071 root -> admin -> semantic_indexes -> form -> dimensions_unknown_caption: Custom dimensions support could not be checked. Set it in the model's settings.
+1586073 root -> admin -> semantic_indexes -> form -> option_too_large: %{model} (vectors too large)
+1586075 root -> admin -> semantic_indexes -> indexing -> failed_work_packages: {'one': 'Indexing failed for 1 work package.', 'other': 'Indexing failed for %{count} work packages.'}
+1586077 root -> admin -> semantic_indexes -> indexing -> run_failed: Indexing failed: %{error}
+1586079 root -> admin -> semantic_indexes -> menu -> disable_automatic_indexing: Disable automatic indexing
+1586081 root -> admin -> semantic_indexes -> menu -> enable_automatic_indexing: Enable automatic indexing
+1586083 root -> admin -> semantic_indexes -> toggle_automatic_indexing -> disabled: Automatic indexing of "%{title}" was disabled.
+1586085 root -> admin -> semantic_indexes -> toggle_automatic_indexing -> enabled: Automatic indexing of "%{title}" was enabled.
+1586087 root -> admin -> llm_feature_bindings -> form -> temperature -> caption: Higher values give more varied responses. Each action can override it.
+1586089 root -> admin -> llm_feature_bindings -> form -> temperature -> caption_free_text: Higher values give more varied responses. Each action can override it. Saving tests it with a short request.
+1586091 root -> admin -> llm_feature_bindings -> form -> temperature -> muted_by_thinking: Not sent while thinking is on, as the provider of the model refuses a temperature together with a thinking effort.
+1586093 root -> admin -> llm_feature_bindings -> form -> temperature -> unavailable: Save a model the LLM server offers to set the default temperature.
+1586095 root -> admin -> llm_feature_bindings -> form -> temperature -> unsupported: The selected model does not allow a custom temperature.
+1586097 root -> admin -> llm_feature_bindings -> form -> thinking -> caption: Balance answer quality against speed and cost.
+1586099 root -> admin -> llm_feature_bindings -> form -> thinking -> caption_free_text: The value your model expects, e.g. "low", or "none" for off. Leave empty to send nothing. Saving tests it with a short request.
+1586101 root -> admin -> llm_feature_bindings -> form -> thinking -> unavailable: Save a model the LLM server offers to set the thinking effort.
+1586103 root -> admin -> llm_feature_bindings -> form -> thinking -> unsupported: The selected model does not allow a custom thinking effort.
+1586105 root -> admin -> llm_feature_bindings -> form -> thinking_levels -> high: High
+1586107 root -> admin -> llm_feature_bindings -> form -> thinking_levels -> low: Low
+1586109 root -> admin -> llm_feature_bindings -> form -> thinking_levels -> max: Maximum
+1586111 root -> admin -> llm_feature_bindings -> form -> thinking_levels -> medium: Medium
+1586113 root -> admin -> llm_feature_bindings -> form -> thinking_levels -> minimal: Minimal
+1586115 root -> admin -> llm_feature_bindings -> form -> thinking_levels -> model_default: Model default
+1586121 root -> admin -> llm_feature_bindings -> form -> thinking_levels -> xhigh: Extra high
+1586123 root -> admin -> llm_feature_bindings -> inherit_with_default: Default model (%{model})
+1586125 root -> admin -> llm_feature_bindings -> inherit_without_default: Default model (none set)
+1586127 root -> admin -> llm_feature_bindings -> update -> success_text_assistant: The settings of the text assistant have been saved.
+1586129 root -> admin -> llm_models -> defaults -> chat_caption_with_text_assistant: Embedding models are not offered. The model of the [text assistant](text_assistant_url) is set on its page.
+1586131 root -> admin -> llm_models -> form -> custom_dimensions_caption: Whether features can request vectors with custom dimensions.
+1586139 root -> attributes -> hybrid_score: Relevance
+1586141 root -> ee -> features -> semantic_search: Semantic search
+1586143 root -> ee -> upsell -> semantic_search -> description: Find work packages by meaning, not just keywords. Describe what you're looking for in your own words.
+1586145 root -> ee -> upsell -> semantic_search -> title: Semantic search
+1586147 root -> label_search_hybrid: Search by text and meaning
+1586149 root -> llm -> capabilities -> custom_dimensions -> label: Custom dimensions
+1586151 root -> llm -> features -> description_assistant -> caption: Runs the text actions on work package descriptions.
+1586153 root -> llm -> health_checks -> errors -> text_assistant_settings_unfit: These settings of the text assistant do not fit %{model}, so requests adjust them or leave them out: %{settings}. Change them on the Text assistant page.
+1586155 root -> llm -> health_checks -> errors -> text_assistant_temperature_unused: The provider of %{model} refuses a temperature together with a thinking effort, so requests leave these out: %{settings}. Turn thinking off on the Text assistant page or clear them.
+1586157 root -> llm -> health_checks -> features -> text_assistant_settings: The text assistant settings fit its model
+1586159 root -> llm -> text_assistant_settings -> action_temperature: temperature of the action %{action}
+1586161 root -> menus -> admin -> semantic_search: Semantic search
+1589395 root -> admin -> inference_providers -> edit -> description: Change the display name, API format or key. To use another server, create a new provider.
+1589397 root -> admin -> inference_providers -> form -> api_key_caption_stored: To update the stored API key, clear this field to remove it, or enter a new one to replace it.
+1589399 root -> admin -> inference_providers -> form -> save_anyway: Save anyway
+1589401 root -> admin -> inference_providers -> form -> unverified_warning: %{reason} Nothing uses this provider yet, so you can save it anyway. The health check will show what the server answers.
+1589403 root -> admin -> inference_providers -> form -> validate_and_save: Validate and save
+1589405 root -> admin -> inference_providers -> new -> description: Add another LLM server that AI features can use.
+1589407 root -> admin -> inference_providers -> new -> title: New inference provider
