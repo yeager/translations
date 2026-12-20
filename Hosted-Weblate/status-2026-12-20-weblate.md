@@ -210,3 +210,7 @@ Install: 58/59 → 59/59, 1 ny, verifierad. Join: 30/32, 2 lokalt granskade, upp
 ## urlcheck
 
 App: 314/353 → 353/353, 38 nya och 1 rättad. Butik: 1/32 → 32/32, 31 nya. JSON, lint, stavning och TBX kontrollerade. Två ändringsloggar kortades för gränsen 500 tecken. Server verifierad. Release v3.5 (2026-04-07).
+
+## pvot-messages
+
+App: 343/420 → 420/420, 77 kompletterade. JSON, lint, stavning, TBX, platshållare och pluralformer kontrollerade. Server verifierad. Release v1.0.10 (2026-11-02).
