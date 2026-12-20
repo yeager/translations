@@ -1,0 +1,1 @@
+Etar Calendar strings. Latest GitHub release v1.0.59 (2026-12-11). Reviewed and verified 37 entries, including a stale placeholder in the export success message. Android placeholders checked. Swedish compounds and .ics are spelling exceptions.
