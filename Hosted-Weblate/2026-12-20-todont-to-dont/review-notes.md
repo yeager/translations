@@ -1,0 +1,1 @@
+To Don't application. Latest GitHub release v4.2.0 (2025-12-19). Ten untranslated strings reviewed, including a stale translation of the system theme notification. Format checks and server target verification passed. Sentry and To Don't are product names.

@@ -1,0 +1,1 @@
+To Don't metadata. Latest GitHub release v4.2.0 (2025-12-19). All 19 untranslated entries reviewed. The source short description contains a BOM which Weblate strips on saving. URLs, markup, line breaks and emoji checked. Product names and technical identifiers are spelling exceptions.
