@@ -158,3 +158,7 @@ PySolFC UI kompletterat med rättning av de 12 befintliga nordiska acceleratorfe
 ## Mona
 
 App: 69 strängar, Androidbutik: 3, iOS-butik: 5, skärmbilder: 4. JSON/butikstext, lint, stavning, TBX och pluraler kontrollerade. Server verifierad. Release v1.28.0 (2026-12-12).
+
+## PacoPlay
+
+Main website: 114/183 → 183/183, 68 nya och 1 rättad. JSON, lint, stavning och TBX kontrollerade. Svensk länk verifierad, server verifierad. Ingen GitHub-release publicerad.
