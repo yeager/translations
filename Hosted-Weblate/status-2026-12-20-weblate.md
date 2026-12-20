@@ -258,3 +258,7 @@ Strängar: 132/257 → 257/257, 125 nya. Lint, stavning, TBX och formatplatshål
 ## no-nonsense-notes
 
 Android: 173/271 → 271/271 (98 nya). Fastlane: 0/21 → 21/21 (21 nya). Lint, stavning, TBX och format kontrollerade. Fem BOM-varningar motsvarar källfilerna. Server verifierad. Release 7.2.7 (2026-10-11).
+
+## fwbackups
+
+Översättningar: 358/414 → 414/414, 56 nya. Lint, stavning, TBX, kommandoväxlar och platshållare kontrollerade. Server verifierad. Ingen publicerad GitHub-release hittades.

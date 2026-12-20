@@ -1,0 +1,93 @@
+Säkerhetskopiera eller återställ dina filer
+säkerhetskopiering;arkiv;arkivering;
+Ett funktionsrikt program för säkerhetskopiering
+Använd samma syntax som crontab för inställningarna. Klicka på 'Hjälp' för exempel och mer information om crontab-syntaxen.
+Manuella fält kontrolleras inte för att se om inmatningen är giltig. Kontrollera själv att det inte finns några fel.
+Säkerhetskopieringen körs när <b>alla</b> kriterier nedan matchar systemets tid och datum.
+Värdet '0' gör att en ny säkerhetskopia alltid ersätter en äldre. Alternativet är inte tillgängligt för inkrementella säkerhetskopior.
+Följande token kan användas i kommandona:
+[destination], [set], [date], [backup], [remote_host], [remote_port], [remote_username], [remote_password]
+
+En beskrivning av varje token finns i användarhandboken.
+Kontrollera regelbundet fwbackups-loggen för att upptäcka fel och misslyckade säkerhetskopieringar.
+Säkerhetskopieringsuppsättningar
+Uteslut från säkerhetskopieringen (en per rad):
+Aktivera felsökningsmeddelanden i loggen
+Åsidosätt tillfällig katalog:
+Aktivera aviseringar
+<b>Alternativ</b>
+Obs! fwbackups kopierar först fjärrsäkerhetskopian till disken och packar sedan upp den. Kontrollera att det finns tillräckligt med diskutrymme.
+Tips: om du anger '/' eller väljer 'Filsystem' återställs filerna till sina ursprungliga platser.
+Det gick inte att stoppa processen %s: %s
+<b>Välkommen</b>, %s
+Fel när säkerhetskopieringsschemat sparades i crontab
+Ändringar i säkerhetskopieringsschemat kanske inte sparades korrekt. Om du använder en egen cron-post för en säkerhetskopieringsuppsättning, kontrollera att värdena är giltiga.
+
+
+En säkerhetskopia av crontab kunde inte återställas: {error}
+Ett okänt fel uppstod vid anslutningstestet.
+_Öppna
+_Avbryt
+Åtgärden raderar permanent konfigurationen för säkerhetskopieringsuppsättningen. Befintliga säkerhetskopior eller filer och mappar som hör till uppsättningen raderas inte.
+Säkerhetskopiering påbörjad
+Säkerhetskopiering klar
+Fel vid säkerhetskopiering
+Säkerhetskopiering avbruten
+Återställning påbörjad
+Återställning klar
+Fel vid återställning
+Återställning avbruten
+_Spara
+Korsa inte filsystemsgränser
+Det gick inte att schemalägga säkerhetskopieringar
+Ingen crontjänst hittades i systemet, så fwbackups kan inte schemalägga säkerhetskopieringar.
+Installera en crontjänst via pakethanteraren och försök igen.
+'{path}' är inte en inställningsfil för fwbackups.
+Alternativet att inte korsa filsystemsgränser var aktiverat, men tar i macOS stöder det inte. Inaktivera alternativet i säkerhetskopieringens konfiguration och försök igen.
+Försöker ansluta till SFTP-servern %s ...
+Anslutningen till SFTP-värden {RemoteHost} lyckades.
+Anslutningen lyckades, men SFTP-målsökvägen "%s" är inte en mapp.
+Anslutningen till SFTP-servern {RemoteHost} misslyckades:
+Ansluten till SFTP-servern {RemoteHost}; säkerhetskopierar sökvägar direkt till fjärrvärden.
+Det gick inte att skicka säkerhetskopieringsarkivet till fjärrservern eftersom det tillfälliga målet '{dest}' inte hittades
+Välj ett mål
+Användning: fwbackups-runonce --destination-type=TYPE --engine=ENGINE [OPTIONS] Sökväg(ar) Mål
+Alternativ:
+  -v, --verbose  :  Visa utförligare information (skriv felsökningsmeddelanden)
+  -h, --help  :  Visa detta meddelande och avsluta
+  -r, --recursive  :  Gör en rekursiv säkerhetskopiering
+  -i, --hidden  :  Ta med dolda filer i säkerhetskopian
+  -p, --packages2file  :  Skriv listan över installerade paket till en textfil
+  -d, --diskinfo2file  :  Skriv diskgeometrin till en fil (kräver root)
+  -s, --sparse  :  Hantera glesa filer effektivt
+  -e, --engine=ENGINE  :  Använd angiven säkerhetsmotor.
+              Giltiga motorer är tar, tar.gz, tar.bz2 och rsync.
+  -x, --exclude='PATTERN'  :  Hoppa över filer som matchar PATTERN.
+  -n, --nice=NICE  :  Ange säkerhetskopieringsprocessens nice-värde (-20 till 19)
+  --destination-type=TYPE  :  Måltyp (`local' eller `remote (ssh)')
+  --remote-host=HOSTNAME  :  Anslut till fjärrvärden `HOSTNAME'
+  --remote-username=USERNAME  :  Anslut med angivet användarnamn
+  --remote-password=PASSWORD  :  Anslut med lösenordet `PASSWORD'
+  --remote-port=PORT  :  Anslut på angiven port (standard 22)
+
+Sökväg(ar) är en blankstegsseparerad lista med sökvägar som ska ingå i säkerhetskopian.
+Mål är katalogen där engångskopian ska placeras.
+
+Standard är tar som motor och ett lokalt mål om inget annat anges.
+--remote* har ingen effekt om måltypen inte är
+`remote (ssh)'.
+Användning: fwbackups-run [OPTIONS] Set_Name(s)
+Alternativ:
+  -v, --verbose  :  Visa utförligare information (skriv felsökningsmeddelanden)
+  -h, --help  :  Visa detta meddelande och avsluta
+  -l, --silent  :  Skriv meddelanden endast till loggfilen
+  -f, --force :  Kör säkerhetskopieringen även om uppsättningen är inaktiverad.
+
+Set_Name(s) är en blankstegsseparerad lista över uppsättningar som ska säkerhetskopieras.
+Stewart Adam
+Ett funktionsrikt och lättanvänt säkerhetskopieringsprogram
+Ett funktionsrikt program som säkerhetskopierar dina dokument vid ett enstaka tillfälle eller regelbundet enligt ett schema.
+Huvudfönster
+Säkerhetskopieringsinställningar
+Konfiguration av säkerhetskopieringsschema
+Loggvisare
