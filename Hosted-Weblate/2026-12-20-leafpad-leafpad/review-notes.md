@@ -1,0 +1,1 @@
+Leafpad. Latest GitHub release leafpad_1.26 (2026-12-09). Reviewed 29 entries. Weblate returned HTTP 403 requiring acceptance of a contributor license agreement. No agreement was accepted. Reviewed XML retained. Full-file lint reports one pre-existing repeated word in an Android technical value.
