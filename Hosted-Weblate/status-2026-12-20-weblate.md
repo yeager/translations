@@ -370,3 +370,7 @@ BellePoule: 120 poster verifierade via API. Lint, PO-format, TBX och stavning ko
 ## fitotrack
 
 FitoTrack: 49 poster verifierade via API. Lint, struktur, TBX och stavning kontrollerade. Pluralformer och formatfält bevarade.
+
+## lissen
+
+Lissen: 171 poster inklusive fyra pluralposter verifierade via API. Lint, struktur, TBX och stavning kontrollerade.
