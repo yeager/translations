@@ -230,3 +230,7 @@ Komikku: 167/216 → 216/216, 49 kompletterade. Anikku: 162/206 → 206/206, 44 
 ## microg
 
 Play services core: 386/422 → 422/422 (36 nya). FIDO: 28/50 → 50/50 (22 nya). Location: 45/52 → 52/52 (7 nya). Lint, stavning, TBX och platshållare kontrollerade. Server verifierad. Release v0.3.18.252432 (2026-11-12).
+
+## maintainerr
+
+App: 1026/1134 → 1134/1134, 108 kompletterade. Lint, stavning, TBX, ICU och markup kontrollerade. Server verifierad. Release v3.34.0 (2026-12-09).
