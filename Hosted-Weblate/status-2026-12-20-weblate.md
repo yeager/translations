@@ -406,3 +406,7 @@ OpenStore: 14 API-poster och 99 appposter verifierade via API. Webkomponenten va
 ## motioneye-project
 
 motionEye: 37 JavaScript- och 34 Python-texter verifierade via API. PO-format, lint, struktur och TBX kontrollerade. TLS- och kommandovärden bevarade.
+
+## private-dns-qs
+
+Private DNS Quick Setting: 72 huvudsträngar och två startikonstexter verifierade. Lint, struktur, TBX och stavning kontrollerade. För startikonskomponenten krävdes API-sökning efter enskilda poster eftersom komponentens enhetslista gav tidsgräns.
