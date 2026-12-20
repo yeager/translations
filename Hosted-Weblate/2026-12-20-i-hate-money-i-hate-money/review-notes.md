@@ -1,0 +1,1 @@
+I Hate Money. Latest GitHub release 7.2.1 (2026-08-07). Reviewed and verified 37 entries, correcting mistranslations in settlement and filtering terminology. Removed obsolete entries from the local validation copy because the original had a duplicate obsolete definition. msgfmt and lint pass. Technical placeholder names are spelling exceptions.
