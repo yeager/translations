@@ -1,0 +1,1 @@
+70 strängar lokalt granskade. Fluent-parser, lint, stavning, TBX och referenser kontrollerade. Weblate avvisar både ändringar och förslag med HTTP 403 på grund av separat bidragsavtal. Avtalet har inte godkänts. Release v0.5.0 (2026-11-07).

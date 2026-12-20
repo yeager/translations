@@ -112,3 +112,7 @@ Android App: 178/209 → 209/209, 29 nya och 2 rättade. Play Store metadata: 1/
 ## Irregular Expressions
 
 Strings: 13/79 → 79/79, 66 nya, 0 rättade. XML, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Release 2.6.1 (2021-07-31).
+
+## Ratic
+
+70 strängar lokalt granskade, 70 nya. Fluent, lint, stavning, TBX och referenser kontrollerade. Uppladdning och förslag blockerade av separat bidragsavtal (HTTP 403). Release v0.5.0 (2026-11-07).
