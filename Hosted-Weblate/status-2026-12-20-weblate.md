@@ -222,3 +222,7 @@ Glossary: 14/101 → 101/101, 87 nya och 2 rättade. TBX, lint och stavning kont
 ## komikku-app
 
 Komikku: 167/216 → 216/216, 49 kompletterade. Anikku: 162/206 → 206/206, 44 kompletterade. JSON, lint, stavning, TBX och platshållare kontrollerade. Server verifierad. Release Komikku v1.14.2 (2026-12-05), Anikku v0.2.0 (2026-09-11).
+
+## tinymediamanager
+
+Översättningar: 1746/1831 → 1831/1831, 85 kompletterade. Lint, stavning, TBX, platshållare och radbrytningar kontrollerade. Server verifierad. Release 5.3.6 (2026-12-08).
