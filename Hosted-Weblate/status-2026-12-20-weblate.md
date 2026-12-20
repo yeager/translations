@@ -186,3 +186,7 @@ Strings: 83/149 → 149/149, 50 nya och 16 rättade. App metadata har ett tomt v
 ## QUIK
 
 Strings: 300/372 → 372/372, 70 nya och 2 rättade. XML, lint, stavning och TBX kontrollerade. Server verifierad. Release v4.3.7 (2026-09-23).
+
+## PlayHex
+
+App: 2031/2088 → 2088/2088, 57 nya. JSON, lint, stavning, TBX och platshållare kontrollerade. Server verifierad. Ingen publicerad GitHub-release.
