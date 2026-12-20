@@ -1,0 +1,1 @@
+Monerujo. Latest GitHub release v4.1.7 (2025-06-17). Reviewed and verified pending entries. Preserved Android placeholders and HTML structure, correcting an invalid closing list tag in the help source. The repeated-word warning for Tor is intentional in its expanded name.
