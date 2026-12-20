@@ -136,3 +136,7 @@ Granskning avbruten före ändringar. Projektet gäller insamling och kartläggn
 ## Gramps Web
 
 Web: 545/560 → 560/560, 15 nya. JSON, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Release v26.12.1 (2026-12-20).
+
+## Gramps Addons
+
+Addons: 5886/5907 → 5907/5907, 21 nya och 1 befintlig rättad. PO, msgfmt, lint, stavning och TBX kontrollerade. 215 äldre lintvarningar kvarstår. Server verifierad. Inga publicerade releaser för tilläggsarkivet.

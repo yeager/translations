@@ -1,0 +1,1 @@
+21 strängar kompletterade och ett befintligt menykommando korrigerat. PO, msgfmt, lint, stavning och TBX kontrollerade. 215 befintliga lintvarningar kvarstår i övriga rader. Server verifierad. Ingen release för tilläggsarkivet, senaste commit 2026-12-18.
