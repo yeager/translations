@@ -1,0 +1,249 @@
+Lägger inte till %s eftersom sidantalet är fel (måste vara en multipel av %i).
+Skapar boxgallery för måttet "%s".
+Varning: 
+Fel: 
+Lägg till skannade enkäter i undersökningen.
+Det här kommandot lägger till skannade bilder i undersökningen.
+    Bilddata måste vara en svartvit TIFF-fil med 300 dpi (flera sidor). Du
+    kan välja att inte kopiera data till projektkatalogen. Då används
+    en relativ sökväg till data.
+Tvinga tillägg av bilderna även om sidantalet är fel (använd bara om du vet vad du gör).
+Kopiera filerna till katalogen (standard).
+Kopiera inte filerna till katalogen.
+Ett antal TIFF-bildfiler.
+Bearbetar %s
+Klart
+Annotera enkäten och visa de identifierade positionerna.
+Det här kommandot är främst ett
+    felsökningsverktyg. Det skapar en annoterad version
+    av enkäten med SDAPS information ovanpå.
+Skapa PDF-filer med rutorna sorterade efter identifieringsheuristik.
+SDAPS använder flera heuristiker för att identifiera
+    kryssrutornas tillstånd. För varje heuristik finns en
+    lista med förväntat tillstånd och värdets kvalitet
+    (se defs.py). Med detta kommando skapas en PDF
+    för varje heuristik så att värdena kan justeras.
+Kör om en del av identifieringen och hämtar felsökningsbilder från steget.
+Konvertera en uppsättning bilder till rätt bildformat.
+Gör en 3D-transformering när hörnmarkeringarna har hittats. Om
+        hörnmarkeringarna inte hittas bearbetas bilden som den är.
+Inget namn på utdatafilen har angetts!
+Skapa ett omslag till enkäterna.
+Det här kommandot skapar en omslagssida för enkäter. Alla
+    metadata för undersökningen skrivs ut på sidan.
+Filnamn för lagring av data (standard: cover_%%i.pdf)
+Exportera data till en CSV-fil.
+Filtrera för att bara exportera en del av datamängden.
+Importera data från en CSV-fil.
+Filen som ska importeras.
+Filtrera för att bara visa en del av datamängden.
+Exportera och importera enkät-ID:n.
+Det här kommandot kan importera och exportera enkät- ID:n.
+    Det är bara meningsfullt i projekt där ett sådant ID
+    skrivs ut på enkäten. Observera att du även kan lägga
+    till ID:n med kommandot stamp, som samtidigt ger dig PDF-filen.
+Filnamn för lagring av data (standard: ids_%%i)
+Lägg till ID:n från den angivna filen i den interna listan.
+Visa och ändra projektets metadata.
+Det här kommandot låter dig ändra metadata för SDAPS-
+    projektet. Du kan ändra, lägga till och ta bort valfria nycklar som skrivs ut
+    i rapporten. Den enda nyckel som alltid finns är "title".
+    Om ingen nyckel anges visas en lista över definierade nycklar.
+Nyckeln som ska visas eller ändras.
+Tilldela den angivna nyckeln detta värde.
+Ta bort nyckeln och värdet.
+Befintliga fält:
+
+Kör optisk märkesigenkänning.
+Går igenom alla bilder och kör optisk märkes-
+    igenkänning. Bladen utvärderas på nytt även om "recognize" redan
+    har körts eller manuella ändringar har gjorts.
+Identifiera bara sidornas egenskaper, utan att läsa av kryssrutorna.
+Kör om identifieringen för alla sidor. Som standard hoppas redan identifierade eller verifierade sidor över.
+Ordna om sidorna efter enkät-ID.
+Det här kommandot ordnar om alla sidor efter
+    redan identifierade enkät-ID:n. Lägg till alla filer i
+    projektet och kör sedan en partiell identifiering med
+    "recognize --identify". Därefter kör du detta kommando för
+    att ordna om data inför den fullständiga identifieringen.
+Det här kommandot skapar en PDF-rapport med reportlab som
+    innehåller statistik och, om så valts, fritextfälten.
+Skapa en filtrerad rapport för varje kryssruta.
+Kort format (utan fritextfält).
+Detaljerade utdata. (Standard)
+Ta inte med originalbilder i rapporten. Det är användbart om det finns integritetsproblem.
+Använd inte ersättningar i stället för bilder.
+Pappersstorlek för utdata (standard: beror på språkregion)
+Filnamn för lagring av data (standard: report_%%i.pdf)
+Skapa en PDF-rapport med LaTeX.
+Det här kommandot skapar en PDF-rapport med LaTeX som
+    innehåller statistik och fritextfält.
+Spara de genererade TeX-filerna i stället för den slutliga PDF-filen.
+Ytterligare frågor som inte ingår i enkäten.
+Skapa en ny undersökning med ett LaTeX-dokument.
+Skapa en ny undersökning från ett LaTeX-dokument. Du måste
+    använda SDAPS-klassen. Alla metadata och alternativ för projektet
+    kan anges i LaTeX-dokumentet.
+LaTeX-dokumentet
+Ytterligare filer som LaTeX-dokumentet kräver och som måste kopieras till projektkatalogen.
+Lägg till markeringar för automatisk bearbetning.
+Det här kommandot skapar det utskrivbara dokumentet. Beroende på
+    projektets inställningar måste du ange en källa för enkät-
+    ID:n.
+Om enkät-ID:n används, skapa N enkäter med slumpmässiga ID:n.
+Om enkät-ID:n används, skapa enkäter från ID:n som lästs från den angivna filen.
+Om enkät-ID:n används, skapa enkäter för alla lagrade ID:n.
+Filnamn för lagring av data (standard: stamp_%%i.pdf)
+Kunde inte tillämpa 3D-transformering på bilden '%s', sida %i!
+Undersökningen saknar bilder! Lägg till bilder (och kör recognize) innan du använder gränssnittet.
+Page|Page|Ogiltig
+Sida %i
+Skript för datainsamling med pappersbaserade enkäter
+ av %i
+Identifieringskvalitet: %.2f
+Du har nått undersökningens första sida. Vill du gå till sista sidan?
+Gå till sista sidan
+Du har nått undersökningens sista sida. Vill du gå till första sidan?
+Gå till första sidan
+Stäng utan att spara
+Framåt
+Föregående
+Zooma in
+Zooma ut
+SDAPS
+_Arkiv
+_Visa
+_Hjälp
+Sidan roterad
+Sortera efter kvalitet
+etikett
+<b>Globala egenskaper</b>
+Bladet är giltigt
+Tom
+<b>Enkät-ID: </b>
+Det verkar som att C-tillägget inte har byggts. Kör "./setup.py build" i katalogen på översta nivån.
+%i blad
+En dubbelsidigt utskriven enkät måste ha ett jämnt antal sidor!
+Stilen 'classic' stöder högst sex sidor! Använd stilen 'code128' om du behöver fler sidor.
+ID:n måste vara heltal i stilen "classic"!
+Ogiltigt tecken %s i enkät-ID "%s" i stilen "code128"!
+SDAPS kan inte rita ett enkät-ID med stilen "custom". Du måste ordna det själv!
+%s, %i: Matrisen identifierades inte.
+%s, %i: Rotation hittades inte.
+Varken %s, %i eller %s, %i har en känd rotation!
+%s, %i: Matrisen identifierades inte (igen).
+%s, %i: Det gick inte att läsa sidnumret.
+Varken %s, %i eller %s, %i har ett känt sidnummer!
+Ett enkelsidigt dokument har två intilliggande sidor med kända sidnummer. Det ska inte kunna hända eftersom även enkelsidiga skanningar omvandlas till dubbelsidiga genom att tomma sidor läggs in. Har du skannat enkelsidigt men lagt till det som dubbelsidigt? Sidorna i fråga är %s, %i och %s, %i.
+Bilderna %s, %i och %s, %i har inte sidnummer i följd!
+Sidnummer saknas för sidan %s, %i.
+Sidnumret för sidan %s, %i används redan av en annan bild.
+Sidnummer %i för sidan %s, %i ligger utanför intervallet.
+%s, %i: Det gick inte att läsa enkätundersökningens ID trots att det borde gå.
+Det gick inte att läsa undersökningens ID för vare sig %s, %i eller %s, %i!
+Felaktigt undersöknings-ID (%s, %i)! Det är %s men borde vara %i.
+%s, %i: Det gick inte att läsa enkät-ID trots att det borde gå.
+Olika ID:n hittades på olika sidor för minst ett blad! Använd *INTE* filter med den här undersökningen! Kontrollera de skannade sidorna först.
+Ingen stilhjälpare har lästs in. Det krävs för stilen "custom"!
+Svar: %i
+Medelvärde: %.2f
+Standardavvikelse: %.2f
+Inlämnade enkäter
+sdaps-rapport
+Rubrik %(l0)i saknar titel.
+%(class)s %(l0)i.%(l1)i saknar fråga.
+Fel i frågan "%s"
+%(class)s %(l0)i.%(l1)i saknar rutor.
+%(class)s %(l0)i.%(l1)i har inte exakt två svar.
+%(class)s %(l0)i.%(l1)i har inte exakt en ruta.
+Undersökningskatalogen finns redan.
+Okänd filtyp (%s). additionalqobjects ska vara text/plain.
+En kombination av alternativ och projektegenskaper fungerar inte. Konfigurationen avbröts.
+Du får inte ange antalet blad för den här undersökningen. Alla enkäter blir identiska eftersom undersökningen har konfigurerats utan enkät-ID för varje blad.
+Undersökningen har konfigurerats för enkät-ID:n. Varje enkät blir unik. Använd ett av alternativen för att lägga till nya ID:n eller använd de befintliga.
+Det borde inte behövas någon stämpling av ett SDAPS-projekt som använder
+    LaTeX och saknar olika enkät-ID:n på varje blad. Jag gör det ändå.
+Fel när "%s" kördes för att kompilera LaTeX-filen.
+Ett fel uppstod när rapporten skapades. Tillfälliga filer finns kvar i '%s'.
+Okänd filtyp (%s). questionnaire_tex ska ha typen text/x-tex.
+Fortsätter, men räkna med att det kan misslyckas!
+Ett undantag inträffade när SDAPS-filen tolkades. Aktuellt tillstånd är:
+Ett fel uppstod vid konfigurationen. Undersökningskatalogen finns kvar. Du kan till exempel kontrollera questionnaire.log efter LaTeX-kompileringsfel.
+author|Okänd
+tex language|swedish
+TeX-projektet med rapportdata finns i '%s'.
+Ett fel uppstod när rapporten skapades. Tillfälliga filer finns kvar i '%s'.
+Bilderna innehåller en dubbelsidig skanning av en enkelsidig enkät (standard: enkelsidig skanning).
+Det gick inte att läsa enkät-ID för vare sig %s, %i eller %s, %i!
+Exportera bilder av fritextfält.
+Det går inte att konvertera PDF-filer eftersom poppler saknas eller inte fungerar!
+Konvertera de angivna filerna och lägg till resultatet.
+Alternativet --no-copy är inte kompatibelt med --convert!
+Konverterar indatafilerna till en enda tillfällig fil.
+Sidantalet i den skapade tillfälliga filen passar inte undersökningen.
+Konverteringen misslyckades.
+Copyright © 2007-2014 The SDAPS Authors
+http://sdaps.org
+Filnamn för lagring av data (standard: data_%%i.csv)
+Avgränsare i CSV-filen (standard ',')
+Exportera en bild för varje fråga som innehåller alla rutor.
+Exportera identifieringskvaliteten för varje kryssruta.
+Det här kommandot återställer hela
+    projektet. Alla data kastas och
+    bara det tomma projektet blir kvar.
+Tar bort lagrade data...
+%(class)s %(l0)i.%(l1)i nedre rutan ligger utanför intervallet.
+%(class)s %(l0)i.%(l1)i övre rutan ligger utanför intervallet.
+%(class)s %(l0)i.%(l1)i nedre rutan kommer inte före den övre.
+Importerar inte okänt enkät-ID "%s"
+Det här kommandot kan användas om du har skannat filer i
+    ett annat format än det förväntade svartvita TIFF-formatet. Alla angivna filer
+    läses in, konverteras till svartvitt och lagras i en TIFF-fil med
+    flera sidor och 1 bit per pixel. Du kan även välja "3D-transformering",
+    vilket kan underlätta arbete med foton av enkäter i stället för skanningar.
+Gör en 3D-transformering när hörnmarkeringarna hittats.
+    Om de inte hittas bearbetas bilden som den är.
+Sökvägen till utdatafilen.
+Starta ett grafiskt gränssnitt. Där kan du visa och ändra de identifierade svaren.
+Det här kommandot startar ett grafiskt
+    gränssnitt där du kan korrigera svar.
+    Kör "recognize" innan du använder det.
+SDAPS-enkät
+Teckenkartan för LaTeX saknas! Skapa den med det medföljande verktyget (create-latexmap.py).
+Bladet verifierat
+Sidan verifierad
+Filen finns inte
+Bearbetade %i av %i blad på %f sekunder
+Visa version och avsluta
+Motorn som används för att kompilera LaTeX-dokument.
+<b>Spara projektet innan du stänger?</b>
+
+Om du inte sparar kan du förlora data.
+Identifiera sida
+Kör %s flera gånger för att skapa den stämplade enkäten.
+Kör %s flera gånger för att skapa enkäten.
+Kör %s flera gånger för att skapa enkäten.
+Kör %s flera gånger för att skapa rapporten.
+Exportera data till en CSV-fil. Första raden är en rubrikrad
+    som anger questionnaire_id och global_id samt en kolumn för varje
+    kryssruta och textfält.
+Importera data från en CSV-fil. Första raden är en rubrikrad
+    som anger questionnaire_id och global_id samt en kolumn för varje
+    kryssruta och textfält. Observera att importen för närvarande är mycket begränsad,
+    eftersom du måste ange enkät-ID för att välja det blad
+    som ska uppdateras.
+Skapa en PDF-rapport med reportlab.
+Återställ projektet till ursprungligt skick.
+Exportera data från ett SDAPS-projekt.
+Exportera data från ett SDAPS-projekt. Se
+    dokumentationen för mer information om formaten.
+Importera data till ett SDAPS-projekt.
+Importera data till ett SDAPS-projekt.
+    Detta är bara användbart i sällsynta
+    fall. Se dokumentationen för mer information.
+Skapa en rapport.
+Skapa ett nytt SDAPS-projekt.
+Exportera data till en Feather-fil.
+Filnamn för lagring av data (standard: data_%%i.feather)
+Den genererade strängen för LaTeX innehåller Unicode-tecken. Det är troligen helt i sin ordning!
+Det gick inte att radera filen {}: {}
