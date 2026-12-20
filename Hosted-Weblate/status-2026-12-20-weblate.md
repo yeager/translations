@@ -238,3 +238,7 @@ App: 1026/1134 → 1134/1134, 108 kompletterade. Lint, stavning, TBX, ICU och ma
 ## fediplan
 
 App: 0/103 → 103/103, 103 nya. JSON, lint, stavning, TBX och mallvariabler kontrollerade. Server verifierad. Release 1.0.2 (2025-05-21).
+
+## fediplan
+
+Även beskrivningen: 1/3 → 3/3, 2 nya. Lint, stavning och TBX kontrollerade. Server verifierad.
