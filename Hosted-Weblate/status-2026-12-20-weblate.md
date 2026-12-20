@@ -73,3 +73,14 @@ Android App: 72/157 → 157/157, 85 nya, 0 rättade. XML, lint, stavning, TBX oc
 ## Flathub
 
 Frontend: 981/1016 → 1016/1016, 35 nya, 0 rättade. JSON, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Ingen GitHub-release publicerad enligt API.
+
+## OwnTV
+
+| Komponent | Översatta före → efter | Rättade | Resultat |
+|---|---:|---:|---|
+| app-strings | 136/138 → 138/138 | 2 | Verifierad |
+| features-strings | 478/486 → 486/486 | 8 | Verifierad |
+| content-strings | 350/356 → 356/356 | 6 | Verifierad |
+| settings-strings | 1696/1705 → 1705/1705 | 9 | Verifierad |
+
+XML, lint, stavning, TBX och struktur kontrollerade. Release core-1.0.73 (2026-12-18).
