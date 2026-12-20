@@ -96,3 +96,7 @@ Website: 18/95 → 95/95, 77 nya, 0 rättade. JSON, lint, stavning, TBX och stru
 ## Husky
 
 Translations: 462/539 → 539/539, 73 nya och 4 rättade. XML, lint, stavning, TBX och struktur kontrollerade. Server verifierad. Release 1.6.1 (2024-12-08).
+
+## Coverflow Alt-Tab
+
+Source: 74/148 översatta, 14 fuzzy. 60 nya och 14 rättade lokalt. PO, msgfmt, lint, stavning och TBX kontrollerade. Uppladdning blockerad av komponentlås (auto_lock_error, HTTP 403). Release v77 (2025-02-07).

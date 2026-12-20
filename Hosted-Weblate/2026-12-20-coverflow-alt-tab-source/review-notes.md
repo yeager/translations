@@ -1,0 +1,1 @@
+74 lokalt granskade (60 nya, 14 rättade). PO, msgfmt, lint, stavning och TBX kontrollerade. Weblate svarar 403; komponenten är låst med auto_lock_error. Ingen uppladdning. Release v77 (2025-02-07). Stavningsundantag: produktnamn och tekniska identifierare.
