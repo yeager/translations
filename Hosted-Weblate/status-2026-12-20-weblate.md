@@ -53,3 +53,15 @@ Kontroller per komponent finns i respektive arkivmapp. l10n-lint, hunspell-sv, s
 | monerujo-app-app-help | 9/20 → 20/20 | 11 | Verifierad |
 
 | opennutritracker-app | 1073/1146 → 1146/1146 | 73 | Verifierad |
+
+## Maccy
+
+| Komponent | Översatta före → efter | Granskade | Resultat |
+|---|---:|---:|---|
+| app | 11/25 → 25/25 | 14 | Verifierad |
+| settings-general | 21/22 → 22/22 | 1 | Verifierad |
+| settings-storage | 0/14 → 14/14 | 14 | Verifierad |
+| settings-appearance | 3/38 → 38/38 | 35 | Verifierad |
+| settings-pins | 1/8 → 8/8 | 7 | Verifierad |
+| settings-advanced | 1/10 → 10/10 | 9 | Verifierad |
+| preview-popup | 6/13 → 13/13 | 7 | Verifierad |
