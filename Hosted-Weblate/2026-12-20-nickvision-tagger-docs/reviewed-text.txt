@@ -1,0 +1,167 @@
+Svensk översättning
+Konfiguration 🔧
+Konfiguration
+På den här sidan beskrivs vad du kan ändra i programmets konfiguration.
+Välj ljust eller mörkt tema, eller låt <app>Tagger</app> följa systemets tema.
+Om det tidigare använda musikbiblioteket ska kommas ihåg och öppnas igen nästa gång Tagger startar.
+Om undermappar till en musikmapp ska genomsökas efter musikfiler.
+Egenskapen som används för att sortera och visa musikfiler. Det kan vara något av följande alternativ
+<code>Filnamn</code>
+<code>Filsökväg</code>
+<code>Titel</code>
+<code>Artist</code>
+<code>Album</code>
+<code>År</code>
+<code>Spår</code>
+<code>Genre</code>
+Om filens tidsstämpel för skrivning (senast ändrad) ska lämnas oförändrad när dess taggar sparas.
+Om filnamnens tecken ska begränsas till dem som Windows stöder.
+Det här alternativet är endast tillgängligt på andra system än Windows.
+Om befintliga taggmetadata ska skrivas över med data från MusicBrainz. Om alternativet är avstängt fylls endast tomma taggegenskaper i.
+Om befintliga omslagsbilder ska ersättas med bilder från MusicBrainz.
+Skriv över låttexter med webbtjänst
+Om befintliga låttextdata i en tagg ska skrivas över med data från webben.
+En AcoustId-API-nyckel för användare som används för att skapa fingeravtryck av musikfiler och slå upp låtinformation.
+En nyckel kan hämtas <link href="https://acoustid.org/api-key">här</link>
+Skadade filer 🪲
+Skadade filer
+På den här sidan beskrivs musikfiler med skadade data.
+Om <app>Tagger</app> inte kan läsa en fil ignoreras den och en dialogruta visar skadade filer som du kan hantera och rätta till.
+I dialogrutan kan du låta Tagger köra lämpligt kommando för att försöka reparera den skadade filen.
+Ogiltiga data
+Ett ogiltigt tagghuvud eller skräpdata i en fil kan orsaka problem när filinformation läses och även störa uppspelningen. Vissa webbplatser lägger till extra skräpdata i filer, vilket leder till skadade data.
+FFmpeg kan användas för att rätta till problem med skadade data. Kör följande kommando för att koda om filens tagg och ta bort skräpdata
+ffmpeg -i in.mp3 out.mp3
+där <code>in.mp3</code> är sökvägen till den skadade filen och <code>out.mp3</code> är sökvägen där den omkodade filen ska exporteras.
+Du kan också använda <link href="https://www.freac.org">fre:ac</link> för att koda om filer utan att byta format.
+Ogiltig omslagsbild
+Ett ogiltigt eller skadat format för inbäddade omslagsbilder kan orsaka problem när musikfiler visas i Tagger.
+FFmpeg kan användas för att rätta till problem med omslagsbilder. Kör följande kommando för att ta bort omslagsbildens data från en fil
+ffmpeg -map 0:a -c:a copy -map_metadata -1 -i in.mp3 out.mp3
+Formatsträngar ✍️
+Formatsträngar
+På den här sidan beskrivs hur formatsträngar används vid konvertering från <code>Filnamn till tagg</code> och <code>Tagg till filnamn</code>.
+Strängar i valfritt format med egenskaper omgivna av procenttecken (%).
+Exempel
+Formatsträng: <code>%artist%- %title%</code>
+Filnamn: <code>Artist1 - Song1.mp3</code>
+Vid konvertering från <code>Filnamn till tagg</code> skapar den här formatsträngen och det här filnamnet en tagg med artisten <code>Artist1</code> och titeln <code>Song1</code>.
+Egenskaper som stöds
+<code>title</code>
+<code>artist</code>
+<code>album</code>
+<code>year</code>
+<code>track</code>
+<code>tracktotal</code>
+<code>albumartist</code>
+<code>genre</code>
+<code>comment</code>
+<code>beatsperminute (bpm)</code>
+<code>composer</code>
+<code>description</code>
+<code>discnumber</code>
+<code>disctotal</code>
+<code>publisher</code>
+<code>publishingdate</code>
+När du konverterar kan du även använda egna egenskapsnamn.
+En anpassad egenskap med namnet <code>ENCODER</code> kan till exempel användas som <code>%encoder%</code>.
+Ignorera delar vid konvertering från filnamn till tagg
+Vid konvertering från <code>Filnamn till tagg</code> kan ett tomt <code>%%</code> anges för att ignorera en del av filnamnet när det läses.
+Formatsträng: <code>%%- %track%. %%</code>
+Filnamn: <code>Artist1- 05. Song1.mp3</code>
+Den här formatsträngen och det här filnamnet skapar en tagg med spåret <code>05</code> och ignorerar resten av filnamnet.
+Tagger-hjälp
+Tagger-hjälp
+<_:media-1/> Tagger-hjälp
+Den här dokumentationen hjälper dig att konfigurera <app>Tagger</app> så att du får ut så mycket som möjligt av programmet.
+För support kan du använda <link href="https://github.com/NickvisionApps/Tagger/issues">ärenden</link> eller <link href="https://github.com/NickvisionApps/Tagger/discussions">diskussioner</link> på GitHub, eller <link href="https://bit.ly/3GrfEid">gå med i vår Matrix-kanal</link>.
+Filändelser som stöds
+<code>.mp3</code>
+<code>.m4a</code>
+<code>.m4b</code>
+<code>.ogg</code>
+<code>.opus</code>
+<code>.oga</code>
+<code>.flac</code>
+<code>.wma</code>
+<code>.wav</code>
+<code>.aac</code>
+<code>.aax</code>
+<code>.aa</code>
+<code>.aif</code>
+<code>.aiff</code>
+<code>.aifc</code>
+<code>.dsd</code>
+<code>.dsf</code>
+<code>.ac3</code>
+<code>.gym</code>
+<code>.ape</code>
+<code>.mpv</code>
+<code>.mp+</code>
+<code>.ofr</code>
+<code>.ofs</code>
+<code>.psf</code>
+<code>.psf1</code>
+<code>.psf2</code>
+<code>.minipsf</code>
+<code>.minipsf1</code>
+<code>.minipsf2</code>
+<code>.ssf</code>
+<code>.minissf</code>
+<code>.minidsf</code>
+<code>.gsf</code>
+<code>.minigsf</code>
+<code>.qsf</code>
+<code>.miniqsf</code>
+<code>.spc</code>
+<code>.tak</code>
+<code>.tta</code>
+<code>.vqf</code>
+<code>.bwav</code>
+<code>.bwf</code>
+<code>.vgm</code>
+<code>.vgz</code>
+<code>.wv</code>
+<code>.asf</code>
+Avancerad sökning 🔍
+Avancerad sökning
+På den här sidan beskrivs hur du använder avancerad sökning i <app>Tagger</app>.
+Avancerad sökning i <app>Tagger</app> låter dig söka efter vissa värden i filernas taggar med en taggbaserad syntax
+<code>!prop1="value1";prop2="value2"</code>
+Där <code>prop1</code> och <code>prop2</code> är giltiga taggegenskaper och <code>value1</code> och <code>value2</code> är värdena du söker efter inom citattecken. Varje egenskap avgränsas med semikolon. Observera att den sista egenskapen inte avslutas med semikolon.
+Giltiga egenskaper
+<code>filename</code>
+<code>custom</code>
+Egenskaperna är skiftlägesokänsliga.
+Syntaxkontroll
+Om strängens syntax är giltig blir textrutan grön och listan filtreras efter sökningen. Om syntaxen är ogiltig blir textrutan röd och listan filtreras inte.
+Exempel
+<code>!artist=""</code>
+Den här söksträngen filtrerar listan till musikfiler där artistfältet är tomt.
+<code>!genre="";year="2022"</code>
+Den här söksträngen filtrerar listan till musikfiler där genren är tom och året är 2022 (egenskaperna År och Spår kontrollerar att värdesträngen är ett tal).
+<code>!title="";artist="bob"</code>
+Den här söksträngen filtrerar listan till musikfiler där titeln är tom och artisten är <code>bob</code>.
+<code>!custom="mbrd"</code>
+Den här söksträngen filtrerar listan till musikfiler som innehåller en anpassad egenskap med namnet <code>mbrd</code>.
+Filer som inte stöds 🚫
+Filer som inte stöds
+På den här sidan beskrivs musikfiler som <app>Tagger</app> för närvarande inte stöder.
+Tagger använder <link href="https://github.com/Zeugma440/atldotnet">atldotnet</link> för att läsa och skriva metadata.
+Inga kända problem för tillfället
+<link href="https://github.com/NickvisionApps/Tagger/issues">Rapportera ett problem</link> om du stöter på något.
+Webbtjänster 🌐
+På den här sidan beskrivs webbtjänsterna som finns i Tagger
+Identifierar en musikfil via MusicBrainz och hämtar dess metadata till Tagger.
+Tjänsten använder filens AcoustId-fingeravtryck (skapat med <code>fpcalc</code>) för att fastställa MusicBrainz-ID för inspelningar och utgåvor. Om ID:n hittas hämtas metadata som titel, artist, album och omslagsbild och anges i Tagger.
+Metadata från MusicBrainz är inte helt tillförlitliga och är kanske inte tillgängliga för ovanliga låtar.
+Använder taggens titel- och artistinformation för att söka efter låttexten.
+Tjänsten använder NetEases Music163-tjänst för synkroniserade låttexter.
+Om inga synkroniserade låttexter hittas använder Tagger Letras för att hämta osynkroniserade låttexter.
+Låttexter från dessa tjänster är inte helt tillförlitliga och är kanske inte tillgängliga för ovanliga låtar.
+Skickar data om en musikfil (identifierad via sitt fingeravtryck) till AcoustIds databas. Två slags uppgifter kan skickas om en musikfil
+MusicBrainz-inspelnings-ID
+Du kan skicka ett MusicBrainz-inspelnings-ID till AcoustId. Då hämtas alla data från den tillhörande inspelningen och används för att skicka metadata till AcoustId.
+Användarmetadata
+Du kan skicka dina metadata från Tagger till AcoustId.
+En giltig <code>AcoustId User API Key</code> måste anges i <code>Preferences</code> för att tjänsten ska fungera.

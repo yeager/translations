@@ -342,3 +342,7 @@ Parlatype: 127 strängar inklusive sex pluralposter granskade och verifierade vi
 ## mbapi2020
 
 Mercedes-Benz: 104 översatta poster verifierade via API. Fyra tomma källsträngar lämnades orörda. Lint, struktur, TBX och stavning kontrollerade. Tekniska kommandon och platshållare bevarade.
+
+## nickvision-tagger
+
+Tagger: appkomponenten var komplett. 167 dokumentationsposter översatta och verifierade via API. Lint, PO-format, TBX och stavning kontrollerade. Kodvärden, kommandon och filändelser bevarade. Senaste release 2024.6.0-1 (2024-06-04).
