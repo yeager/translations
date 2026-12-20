@@ -378,3 +378,7 @@ Lissen: 171 poster inklusive fyra pluralposter verifierade via API. Lint, strukt
 ## boomaga
 
 Boomaga: 201 poster verifierade via API. Qt-formatfält, filfilter och acceleratorer kontrollerade med lint, struktur, TBX och stavning.
+
+## skytube
+
+SkyTube: 25 poster verifierade via API. Lint, struktur, TBX och stavning kontrollerade.
