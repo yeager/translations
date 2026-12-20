@@ -194,3 +194,7 @@ App: 2031/2088 → 2088/2088, 57 nya. JSON, lint, stavning, TBX och platshållar
 ## Liberapay
 
 Core: 1585/1624 → 1624/1624, 39 kompletterade. PO, msgfmt, lint, stavning och TBX kontrollerade. Server verifierad. 21 äldre lintvarningar samt saknade PO-huvudfält dokumenterade. Ingen GitHub-release publicerad.
+
+## KOReader
+
+KOReader: 4583/4609 → 4609/4609, 26 nya. PO, msgfmt, lint, stavning och TBX kontrollerade. Server verifierad. Release v2026.07.1 (2026-08-01). Två äldre lintfel för Lua-format och 70 varningar utanför ändringsmängden dokumenterade.
