@@ -394,3 +394,7 @@ Inklewriter: 168 frontendposter och 19 backendposter verifierade via API. Lint, 
 ## openmoneybox
 
 OpenMoneyBox: 2 skrivbordsposter, 69 Android-poster och 39 F-Droid-poster verifierade via API. Lint, struktur, TBX och stavning kontrollerade. Versionsnummer och länkar bevarade.
+
+## collie-im
+
+Collie: dokumenterad begränsning. Källtexten omfattar överföring av återanvändbara Signal-uppgifter med behörighet att hantera konton till en extern reläserver. Ingen översättning laddades upp. Inventering och original sparade.
