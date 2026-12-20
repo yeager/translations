@@ -116,3 +116,7 @@ Strings: 13/79 → 79/79, 66 nya, 0 rättade. XML, lint, stavning, TBX och struk
 ## Ratic
 
 70 strängar lokalt granskade, 70 nya. Fluent, lint, stavning, TBX och referenser kontrollerade. Uppladdning och förslag blockerade av separat bidragsavtal (HTTP 403). Release v0.5.0 (2026-11-07).
+
+## Komikku
+
+Main: 603/661 → 661/661, 58 nya. PO, msgfmt, lint, stavning och TBX kontrollerade. Identiska pluralformer för kapitel är korrekta. Server verifierad. Release v51.8.0 (2026-12-20).

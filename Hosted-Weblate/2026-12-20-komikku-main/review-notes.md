@@ -1,0 +1,1 @@
+58 strängar. PO, msgfmt, lint, stavning och TBX kontrollerade. Lint varnar för identiska svenska pluralformer för kapitel, vilket är korrekt. Japanska målgruppsnamn och OCR bevarade. Server verifierad. Release v51.8.0 (2026-12-20).
