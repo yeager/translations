@@ -1,0 +1,114 @@
+Starta ljus- och/eller ljudsignalering på bilen som anges med ett VIN. Kommandofunktionen SIGPOS_TYPE anger vilka signaleringslägen bilen stöder.
+Skicka ett kommando för sätesförkonditionering till bilen som anges med ett VIN. Säten som lämnas tomma behåller sin aktuella inställning.
+Aktivera om det främre vänstra sätet ska konditioneras. Lämna tomt för att behålla den aktuella inställningen.
+Aktivera om det främre högra sätet ska konditioneras. Lämna tomt för att behålla den aktuella inställningen.
+Aktivera om det bakre vänstra sätet ska konditioneras. Lämna tomt för att behålla den aktuella inställningen.
+Aktivera om det bakre högra sätet ska konditioneras. Lämna tomt för att behålla den aktuella inställningen.
+Ange måltemperaturer för förkonditionering/tillsatsvärme i zonerna i bilen som anges med ett VIN. Endast zoner som bilen stöder kan ställas in.
+MB-användarnamn (e-postadress eller telefonnummer)
+Fönster
+Vänster framruta
+Höger framruta
+Vänster bakruta
+Höger bakruta
+Signaleringsläge
+Signaleringsläge: 0=LIGHT_ONLY, 1=HORN_ONLY, 2=LIGHT_AND_HORN, 3=PANIC_ALARM. Tuterlägen är inte tillgängliga på alla bilmodeller.
+Varaktighet
+Signaleringens varaktighet i sekunder. Mercedes me-appen använder 8. Vissa bilar begränsar värdet. Kontrollera kommandofunktionen SIGPOS_DURATION.
+Upprepning av signalhorn
+(Valfritt) Antal upprepningar av signalhornet (0-30). Härleds från signaleringsläget om det utelämnas.
+Tuta
+Ansluten i båda ändar
+Ansluten endast på bilsidan
+Inte ansluten
+Okänd
+Okänd på grund av fel
+Ansluten i båda ändar
+Ansluten endast på bilsidan
+Inte ansluten
+Okänd
+Okänd på grund av fel
+Låst
+Upplåst
+Okänd
+Låst
+Upplåst
+Okänd
+Konfigurera veckoprofil
+Lägg till, ändra eller ta bort en post i veckans avreseprofil. Bilen ersätter hela sin profil vid varje anrop, så poster som inte anges skickas på nytt oförändrade. Vilka alternativ bilen godtar varierar mellan modeller. Ett anrop som bilen inte stöder avvisas med en förklaring.
+VIN
+Bilens VIN/FIN
+Åtgärd
+Vad som ska göras med posten. Vid tillägg tilldelar bilen en identifierare. Ändring och borttagning kräver en identifierare.
+Post
+Postens identifierare enligt sensorn Aktiv veckoprofil. Krävs för att ändra eller ta bort en post och avvisas när en post läggs till.
+Tid
+Postens avresetid. Krävs när en post läggs till och är valfri när en ändras.
+Veckodagar
+Veckodagar som posten gäller. En post utan veckodagar körs en gång.
+Aktiv
+Om bilen följer den här posten
+Laddning
+Ladda bilen enligt den här posten. Stöds inte av alla bilar.
+Förkonditionering
+Förkonditionera bilen enligt den här posten. Stöds inte av alla bilar.
+Batteriförkonditionering
+Förkonditionera högvoltsbatteriet enligt den här posten. Stöds inte av alla bilar.
+Upprepning
+Om posten upprepas. Härleds från veckodagarna om fältet lämnas tomt. De flesta bilar godtar endast ”Inget val”.
+Måndag
+Tisdag
+Onsdag
+Torsdag
+Fredag
+Lördag
+Söndag
+Inget val
+Varje vecka
+En gång
+En gång, ta sedan bort
+Lägg till en post
+Ändra posten
+Ta bort posten
+Fram mitten
+Måltemperatur för zonen front_center i CELSIUS. (bilar med en enda främre zon)
+Vädra via fönstren
+Vädra bilen genom att öppna fönstren på bilen som anges med ett VIN. PIN-kod måste konfigureras. Se integrationens alternativdialog.
+VIN
+Bilens VIN/FIN
+PIN-kod
+Säkerhetskod, krävs om den inte sparats i inställningarna.
+Vädra via fönstren
+Målladdningsnivå
+Det gick inte att skapa webbadressen till captcha-sidan eftersom Home Assistant inte angav någon webbadress för den här sessionen. Öppna dialogen från Home Assistants gränssnitt och försök igen.
+Verifieringskoden är felaktig eller har gått ut.
+Mercedes-Benz godtog inte kontonamnet. Ange e-postadressen eller mobilnumret för ditt Mercedes me-konto.
+Mercedes-Benz-servern begränsar antalet inloggningar (HTTP 429). Inloggningskvoten återställs kl. 00:00 UTC (08:00 Pekingtid). Att försöka igen innan dess hjälper inte och förlänger bara blockeringen.
+Mercedes ME 2020 – skjutreglage för captcha
+Inloggningar i Kina skyddas av en captcha med skjutreglage. Ett nytt kort öppnar captcha-sidan. Dra reglaget där för att slutföra kontrollen. Resultatet returneras automatiskt och dialogen fortsätter.
+
+Om kortet inte öppnades kan du [öppna captcha-sidan här]({url}).
+Fordonet {name} är inte längre kopplat till kontot
+Ta bort fordonet {name}
+Enheten {name} och dess entiteter tas bort från Home Assistant. Detta kan inte ångras.
+
+Om kontot inte har några fordon kvar ska du även ta bort Mercedes-Benz-posten {account} under **Inställningar** > **Enheter och tjänster**.
+Senaste laddning
+Total laddenergi
+Total laddkostnad
+Fordonet {name} är inte längre kopplat till kontot
+Mercedes-Benz-kontot {account} har inte längre åtkomst till fordonet {name} ({vin}). Det händer när åtkomsten tas bort i Mercedes-appen, till exempel när huvudanvändaren återkallar delad åtkomst, eller när fordonet tas bort från kontot.
+
+Home Assistant får inte längre uppdateringar för fordonet. Dess entiteter behåller sina senaste värden fram till nästa omstart och är därefter otillgängliga.
+
+- **Fordonet ska fungera igen:** ge kontot åtkomst i Mercedes-appen och stäng dialogen. Problemet försvinner vid nästa kontroll eller omstart av Home Assistant.
+- **Du behöver inte längre fordonet:** ta bort enheten.
+- **Du vill behålla enheten och dess entiteter:** ignorera problemet.
+Ta bort enheten och dess entiteter
+Ignorera och behåll enheten
+Problemet ignoreras. Enheten finns kvar i Home Assistant.
+Okänd
+Ansluten
+Återansluten
+Frånkopplad
+Oplanerad frånkoppling

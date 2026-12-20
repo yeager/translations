@@ -338,3 +338,7 @@ DNSNet: 53 appsträngar och en ordlisteterm verifierade via API. En tom källstr
 ## parlatype
 
 Parlatype: 127 strängar inklusive sex pluralposter granskade och verifierade via API. Lint, PO-format, TBX och stavning kontrollerade. Senaste release v4.3 (2025-07-01).
+
+## mbapi2020
+
+Mercedes-Benz: 104 översatta poster verifierade via API. Fyra tomma källsträngar lämnades orörda. Lint, struktur, TBX och stavning kontrollerade. Tekniska kommandon och platshållare bevarade.
