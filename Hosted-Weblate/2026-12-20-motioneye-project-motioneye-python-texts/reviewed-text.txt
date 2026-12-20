@@ -1,0 +1,34 @@
+Aktivera omordning
+när detta är aktiverat kan du flytta kamerorna i livevyn till önskad ordning
+Verifiera certifikat
+kontrollera fjärrserverns TLS-certifikat för motionEye mot systemets betrodda certifikatutfärdare. Stäng endast av detta för en fjärrserver med ett självsignerat certifikat som du litar på. Anslutningen är då fortfarande krypterad, men fjärrservern autentiseras inte
+Använd TLS (FTPS)
+kryptera anslutningen med explicit TLS på den vanliga FTP-porten (oftast 21), som de flesta servrar erbjuder. Implicit TLS på port 990 stöds inte
+kontrollera serverns TLS-certifikat mot systemets betrodda certifikatutfärdare. Stäng endast av detta för en server med ett självsignerat certifikat som du litar på. Anslutningen är då fortfarande krypterad, men servern autentiseras inte
+Knapp för manuell rörelsehändelse
+Om detta är aktiverat läggs en åtgärdsknapp till i kamerabilden så att du kan starta och avsluta en manuell rörelsehändelse. Det kan användas för att manuellt skapa rörelseutlösta inspelningar och testa kedjan för rörelseaviseringar.
+Knapp för att växla rörelsedetektering
+Om detta är aktiverat läggs en åtgärdsknapp till i kamerabilden så att du tillfälligt kan pausa och återaktivera rörelsedetekteringen. Tillståndet återställs när du sparar inställningar, lägger till eller tar bort kameror eller startar om motionEye.
+nyckeln som används för att autentisera mot uppladdningstjänsten, vanligen bara vid konfiguration. För Google används hela adressen till sidan som inte kan läsas in efter att du tillåtit åtkomst
+Webhookens HTTP-metod måste vara GET, POST, POSTf, POSTj, POSTt, PUT, PUTf, PUTj eller PUTt
+Telegram-ämnes-ID:n måste vara positiva heltal
+Krypteringsnyckeln måste vara 32 byte i base64, som den som skapas med "openssl rand 32 | base64"
+Lämna Telegram-ämnes-ID tomt för att skicka till Allmänt
+API-nycklar
+Hantera
+nycklar som låter skript och integrationer, som Home Assistant, använda HTTP-API:t utan att logga in
+Invertera mask
+klicka på knappen för att invertera den aktuella masken. Maskerade områden blir fria och fria områden maskeras
+Fjärrserverns motionEye-gränssnitt
+öppnar gränssnittet för den motionEye-instans som kameran tillhör
+porten för din SMTP-server, vanligen 465 för TLS, 587 för STARTTLS och 25 utan kryptering. Gmail accepterar till exempel 465 med TLS och 587 med STARTTLS
+lösenordet för ditt SMTP-konto. För Gmail använder du ett applösenord från ditt Google-konto eftersom Gmail avvisar själva kontolösenordet
+Kryptering
+ingen
+hur anslutningen till SMTP-servern krypteras. TLS krypterar den från början (vanligen port 465), medan STARTTLS ansluter okrypterat och sedan växlar till kryptering (vanligen port 587). Välj det som leverantören anger
+Ämnes-ID (valfritt)
+Lämna tomt för Allmänt eller för chattar utan ämnen. För ett annat ämne kopierar du länken från ämneslistan och anger det sista numret, till exempel 42 i t.me/c/123456789/42.
+Skicka texten först
+skicka meddelandet så snart rörelse upptäcks och bilderna därefter som svar på det. Annars väntar hela aviseringen på bilderna
+Skicka filmer
+skicka varje film när inspelningen slutar som en video på högst 50 MB, vilket är vad en bot kan skicka. Större filmer skickas inte

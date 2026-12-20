@@ -402,3 +402,7 @@ Collie: dokumenterad begränsning. Källtexten omfattar överföring av återanv
 ## open-store-io
 
 OpenStore: 14 API-poster och 99 appposter verifierade via API. Webkomponenten var komplett. Lint, struktur, TBX och stavning kontrollerade.
+
+## motioneye-project
+
+motionEye: 37 JavaScript- och 34 Python-texter verifierade via API. PO-format, lint, struktur och TBX kontrollerade. TLS- och kommandovärden bevarade.
