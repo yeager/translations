@@ -278,3 +278,7 @@ Strings: 33/154 → 154/154 (121 nya). Help: 0/15 → 15/15. About: 0/6 → 6/6 
 ## jump-cutter
 
 Extension UI: 4/137, 133 lokalt granskade ändringar. Weblate avvisar uppladdning med 403 eftersom ett separat bidragsavtal krävs. Inget avtal godkänt. Lint, stavning, TBX och platshållare kontrollerade. Release v1.32.2 (2026-01-29).
+
+## box-box
+
+Översättningar: 61/214 → 214/214, 153 nya. Lint, stavning, TBX och radbrytningar kontrollerade. Server verifierad. Release v0.10.3 (2026-07-04).
