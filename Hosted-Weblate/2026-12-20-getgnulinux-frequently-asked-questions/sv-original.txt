@@ -1,0 +1,515 @@
+--- 
+description: Frekvent Ställda Frågor om Linux. 
+hide: 
+  - navigation 
+---
+
+# Frekvent ställda frågor
+
+<div class="lead" markdown>
+
+[Our page about GNU/Linux](../index.md) covers the essential information. We
+hope this FAQ list can help if you are more curious.
+
+</div>
+
+## Generella frågor
+
+/// question | Är det någon skillnad mellan "GNU/Linux" och "Linux"?
+
+<div id="naming_conventions"></div>
+
+> Du fortsätter att omväxlande hänvisa till det ena och det andra. Vad handlar
+> det här om?
+
+Originally, **Linux** refers to a core component (called the kernel) that fits
+within the **GNU** system. What users run today are, to be precise,
+"*distributions of the GNU/Linux system*".
+
+In practice, the word "Linux" caught on much better (unsurprisingly), and today
+people refer to the whole system as simply "Linux". This causes a great deal of
+controversy.
+
+Calling the system *GNU/Linux* is much more meaningful, technically (end-users
+use a lot of "GNU" and a little of "Linux") but also philosophically: the
+strength and momentum of the [Free
+Software](https://www.gnu.org/philosophy/free-sw.html) movement started with and
+are still carried by [the GNU project](https://www.gnu.org/).
+
+Calling the system *Linux* is more practical and appealing for computer users
+that often believe Windows is the only thing on earth.
+
+To avoid confusion, we use "GNU/Linux" to refer to operating system
+distributions that include [GNU](https://www.gnu.org/) software and the [Linux
+kernel](https://www.kernel.org/). When we use "Linux" without the GNU part, we
+refer to the kernel.
+
+///
+
+/// question | Och vad har den mjukvaran med GNU att göra?
+
+<div id="gnu"></div>
+
+When Richard Stallman started to design GNU, the main system in use was Unix,
+which is proprietary. Because GNU is similar in function to (and compatible
+with) Unix, but is [free software](https://www.gnu.org/philosophy/free-sw.html),
+he coined the term GNU which stands for **GNU's Not Unix**. It's a [recursive
+acronym](https://en.wikipedia.org/wiki/Recursive_acronym). If you enjoy that
+kind of humour, check out what [GNU
+Hurd](https://www.gnu.org/software/hurd/hurd.html) means.
+
+///
+
+/// question | Är Linux ett registrerat varumärke?
+
+<div id="trademark"></div>
+
+Yes. You cannot sell any random software under the name of Linux®. The trademark
+is held by [the Linux Mark
+Institute](https://www.linuxfoundation.org/the-linux-mark/).
+
+///
+
+/// question | Är GNU/Linux det enda fria operativsystemet som finns
+tillgängligt?
+
+<div id="only_linux"></div>
+
+Nej. GNU/Linux är det överlägset mest använda fria systemet, men det finns även
+ett antal andra system.
+
+These include the UNIX derivatives [FreeBSD](https://www.freebsd.org/),
+[NetBSD](https://netbsd.org/), [OpenBSD](https://www.openbsd.org/), the BeOS
+clone [Haiku OS](https://haiku-os.org/), the Windows NT clone
+[ReactOS](https://reactos.org/), the DOS clone
+[FreeDOS](http://www.freedos.org/), and [Syllable](https://www.syllable.org/),
+just to name a few.
+
+///
+
+/// question | Är macOS en distribution av GNU/Linux?
+
+<div id="mac"></div>
+
+No. There are a few [free software](https://www.gnu.org/philosophy/free-sw.html)
+components in macOS, and it is technically similar to GNU/Linux systems. But
+overall, it is proprietary software: all the [issues about
+Windows](../../windows/index.md) apply to it as well.
+
+///
+
+## Förstå fri mjukvara
+
+/// question | Är 'Öppen källkod' och 'Fri mjukvara' samma sak?
+
+<div id="open_source"></div>
+
+Ja och nej. Tekniskt sett så är den största majoriteten av program med öppen
+källkod fri mjukvara och vise versa.
+
+In terms of philosophy, things are quite different. The term "open source" was
+coined to make "free software" more attractive, its supporters see open source
+software as a better way to make software.
+
+Supporters of the "free software" term value the freedom, not merely the way
+software is made, and thus argue that the term "open source" [misses the
+point](https://www.gnu.org/philosophy/open-source-misses-the-point.html).
+
+Vilket begrepp du använder beror helt enkelt på din syn på mjukvara.
+
+///
+
+/// question | Varför säljs en del GNU/Linux-distributioner istället för att de
+ges bort?
+
+<div id="freedom"></div>
+
+> Some websites actually sell distributions of GNU/Linux. So, why do you write
+> it is "free as speech and available at no charge"?
+
+The concept of [free software](https://www.gnu.org/philosophy/free-sw.html),
+refers to freedom, not price. You have the freedom to copy, study, modify, and
+give free software away.
+
+Most companies developing free software make money by selling **services**
+around their software, rather than the software itself. This is sometimes done
+by selling everything as a package: the customer buys the CD, book, and support
+contract at once. The software can still guarantee your freedoms.
+
+Mer:
+
+* [Hur man missförstår Fri mjukvara](../misunderstanding_free_software/index.md)
+* [Häfte om
+  FLOSS-konceptet](https://en.wikibooks.org/wiki/FLOSS_Concept_Booklet)
+
+///
+
+/// question | Varför är en del GNU/Linux-distributioner inte helt gratis?
+
+<div id="full_freedom"></div>
+
+> En del GNU/Linux-distributioner är tillgängliga utan kostnad, men inkluderar
+> begränsande mjukvara. Varför är det så?
+
+Det finns vanligtvis tre typer av riktlinjer när det gäller användning av
+mjukvara som inte är fri:
+
+* Some GNU/Linux distributors allow non-free software in order to enable
+  hardware functionality. This happens because manufacturers like NVidia do not
+  release the full code for their drivers. Additionally, many Wi-Fi cards and
+  other components require specific proprietary firmware to operate. These are
+  available at no cost (they are freeware) but under restrictive licenses.
+  Distributions such as [Debian](https://www.debian.org/),
+  [Ubuntu](https://ubuntu.com/), and [Fedora](https://getfedora.org/) thus
+  include or help install these components to ensure your computer works
+  smoothly out of the box.
+* On the other hand, some GNU/Linux distributors do not compromise on the
+  freedom of software and ensure their systems contain no proprietary code
+  whatsoever. This is the case for the [distributions endorsed by the Free
+  Software Foundation](https://www.gnu.org/distros/free-distros.html). These
+  systems remove all non-free components, even if it means some hardware might
+  not work.
+* Some GNU/Linux distributors assemble free and restrictive software without
+  distinction. Such distributors would not like users to think of their freedom,
+  and rather advertise only the technical capabilities of their product. Using
+  such distributions isn't much better than [using
+  Windows](../../windows/index.md). We value your freedom and recommend you
+  choose carefully!
+
+///
+
+/// question | Är macOS också ett fritt operativsystem?
+
+<div id="mac_freedom"></div>
+
+> Gäller alla skäl för att undvika Windows även för macOS?
+
+It's quite common for Mac users to believe they are exempt from [restrictions
+associated with Windows](../../windows/index.md). Unfortunately such is not the
+case.
+
+macOS does have some low-level components which are [free
+software](https://www.gnu.org/philosophy/free-sw.html); and Apple puts less
+energy into customer lock-in (with some notable efforts such as BootCamp).
+
+However, the end-user is still fundamentally restricted -- because of the
+proprietary license, he/she cannot use macOS for all purposes, nor copy, study,
+modify, or redistribute it.
+
+Happily, because these freedoms matter a lot, it's possible to run popular
+GNU/Linux distributions (such as [Ubuntu](https://www.ubuntu.com/)) on Mac
+computers.
+
+///
+
+/// question | Är det inte GNU/Linux-användare som gör olagliga hämtningar?
+
+<div id="linux_illegality"></div>
+
+> Är inte GNU/Linux om att hackning, "piratkopiering" och hemsidor för illegala
+> hämtningar?
+
+No. Wherever you read or heard this, you should update your views. GNU/Linux is
+completely distinct from such things. Whether you want to do them, or whether
+you prefer legal downloads from services like Spotify, Netflix, and Steam,
+GNU/Linux will work just as well as Windows. Unfortunately you can't identify
+gangsters by the make of their cars; the same thing goes for their operating
+system.
+
+GNU/Linux was made by people who don't like the thought of all the world's
+computers running just one company's proprietary products. There is certainly
+nothing wrong with that!
+
+Läs mer i artikeln: [Så här missförstår man Fri
+mjukvara](../misunderstanding_free_software/index.md).
+
+///
+
+/// question | Är GNU/Linux en form av kommunism?
+
+<div id="linux_communism"></div>
+
+> "Everything has to be free" and "No one owns anything" sounds somewhat
+> frightening. Are GNU/Linux and its GPL something for anarchists or communists?
+
+GNU/Linux has nothing to do with a political system and anyone -- regardless of
+their political views -- can use it. We have this explained simply in our
+article "[How to Misunderstand Free
+Software](../misunderstanding_free_software/index.md)".
+
+///
+
+## Installera GNU/Linux
+
+/// question | Kommer GNU/Linux förinstallerad i datorer?
+
+<div id="linux_pre-installed"></div>
+
+Yes it does. [LinuxPreloaded.com](https://linuxpreloaded.com/) has built a
+website specially for that purpose, listing vendors that sell GNU/Linux desktops
+and laptops.
+
+Notera att[köpa ny hårdvara är inte nödvändigt](index.md#new_computer) för att
+använda GNU/Linux!
+
+///
+
+/// question | Kan jag få GNU/Linux på mitt eget språk?
+
+<div id="language"></div>
+
+Yes. All main distributions, such as [the ones we
+recommend](../../switch_to_linux/choose_a_distribution/index.md), are all
+available in the main languages around, and have support for many keyboard
+types.
+
+Unlike Windows, all languages are included on each installation CD, so there is
+no need for you to download (or pay for!) another whole version to merely change
+the language on your computer.
+
+///
+
+/// question | Är det lagligt att installera GNU/Linux i min dator?
+
+<div id="linux_legality"></div>
+
+> There is a shiny Windows sticker on it! Am I allowed to erase Windows or use
+> it together with GNU/Linux?
+
+Ja. Det är absolut, helt och hållet lagligt, förutsett att det är din dator!
+
+The sticker on it is purely marketing, it has no legal value. We believe it is
+*one fundamental right* to choose which software to run on our own hardware.
+
+In fact this right is threatened by the rise of things such as [DRM and Trusted
+Computing](http://www.timj.co.uk/digiculture/drm-fallacy). Read our article
+"[Stand for a free society](../../windows/stand_for_a_free_society/index.md)"
+for more information.
+
+///
+
+/// question | Måste jag köpa en ny dator för att köra GNU/Linux?
+
+<div id="new_computer"></div>
+
+Inte alls. Det fungerar utan problem på de allra flesta befintliga datorer.
+
+Hardware compatibility has improved dramatically. The only minor hurdles you
+might face involve using bleeding-edge hardware released very recently, or
+computers with specialized proprietary architecture (such as modern Apple
+Silicon Macs). Otherwise, almost all GNU/Linux distributions run flawlessly on
+standard 64-bit PCs and laptops. Read how you can [try or install GNU/Linux on
+your computer](../../switch_to_linux/try_or_install/index.md).
+
+///
+
+## Använda GNU/Linux
+
+/// question | Stöds min hårdvara i GNU/Linux?
+
+<div id="hardware"></div>
+
+For most users, the answer is **yes, your hardware is likely supported.** The
+days of struggling to get basic sound or internet working on Linux are largely
+in the past.
+
+However, "supported" can range from "works perfectly out of the box" to
+"requires manual tweaking". Here is the step-by-step process to verify your
+specific hardware, ranked from the easiest to the most thorough.
+
+/// define
+
+Ett startbart USB-minne
+
+-   Almost all GNU/Linux distributions (like Debian, Ubuntu, or Fedora) allow
+    you to [boot the operating system from a USB
+    stick](../../switch_to_linux/try_or_install/index.md) **without installing
+    it** or touching your hard drive. Once the desktop loads, you can check
+    things like Wi-Fi, sound, Bluetooth, touchpad, and suspend/sleep.
+
+Sök i databaserna
+
+-   Om du inte har en USB-enhet tillhanda så kan du söka upp din dator i
+    databaser som underhålls av allmänheten.
+
+    * **[Ubuntu Certified Hardware](https://ubuntu.com/certified):** If your
+      laptop model (e.g., "Lenovo ThinkPad X1") is on this list, it is
+      officially guaranteed to work.
+    * **[Linux-Hardware.org](https://linux-hardware.org):** A massive database
+      of user-submitted reports. You can search for your specific laptop model
+      or component to see if others have had success.
+    * **The Arch Wiki:** Even if you aren't using Arch Linux, searching "Arch
+      Wiki [Your Laptop Model]" (e.g., "Arch Wiki Dell XPS 15") often yields the
+      most detailed technical notes on what works and what doesn't.
+
+Identifiera potentiella fallgropar
+
+-   Tre specifika komponenter orsakar historiskt sett mest huvudvärk. Öppna
+    **Enhetshanteraren** och leta specifikt efter dessa kategorier:
+
+    | Komponent        | Vad man ska leta efter | Framtidsutsikterna för Linux                                                                                                                                                                     |
+    | ---------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+    | **Wi-Fi-kort**   | *Nätverkskort*         | **Intel**-kort är utmärkta. **Realtek** och **Broadcom**-kort fungerar *vanligtvis*, men kräver ibland en manuell installation av drivrutin.                                                     |
+    | **Grafik (GPU)** | *Skärmadaptrar*        | **Intel** and **AMD** graphics work out of the box. **NVIDIA** cards work well, but you often must select "Install third-party drivers" during the installation process to get good performance. |
+    | **Biometri**     | *Biometriska enheter*  | **Fingerprint readers** are the most likely component to **not** work. Many manufacturers do not release Linux drivers for these sensors.                                                        |
+
+///
+
+///
+
+/// question | Kommer Microsoft Office att kunna köras i GNU/Linux?
+
+<div id="ms_office"></div>
+
+Det beror på hur du använder den.
+
+/// define
+
+Applikationerna för skrivbordet (Word, Excel, PowerPoint)
+
+-   No. Microsoft does not release a native version of the installed Office
+    suite for GNU/Linux. While there are technical workarounds (like Wine), they
+    are often buggy and unreliable for daily use.
+
+Microsoft 365 (webb-versionen)
+
+-   Yes. You can use the web-based versions of Word, Excel, and PowerPoint
+    inside any modern GNU/Linux web browser (like Firefox, Chrome, or Edge).
+    This is officially supported by Microsoft and works exactly like it does on
+    Windows.
+
+Inbyggda skrivbordsalternativ
+
+-   För en traditionell skrivbordsupplevelse så har du två utmärkta val inom
+    öppen källkod:
+
+    * Most GNU/Linux distributions come pre-installed with
+      **[LibreOffice](https://www.libreoffice.org/)**. It defaults to the
+      **OpenDocument Format (.odt)**, a truly open standard used by governments
+      worldwide. It is feature-rich and powerful, while still fully capable of
+      opening and saving Microsoft Office files (like `.docx`, `.xlsx`,
+      `.pptx`).
+    * If strict visual compatibility is your priority,
+      **[OnlyOffice](https://www.onlyoffice.com/)** is a strong alternative. It
+      handles Microsoft formats natively and uses a familiar "Ribbon" interface,
+      often preserving complex layouts better than LibreOffice when sharing
+      files with Windows users.
+
+///
+
+///
+
+/// question | Kan jag spela mina DVD:er, Blu-Ray och MP3-filer under GNU/Linux?
+
+<div id="dvd_mp3"></div>
+
+Ja.
+
+/// define
+
+Musik och MP3:or
+
+-   This is no longer an issue. The patents for MP3 expired years ago, so modern
+    GNU/Linux distributions play MP3s out of the box without any special setup.
+    Streaming services like Spotify and YouTube also work immediately in your
+    web browser.
+
+DVD:er och Blu-ray:er
+
+-   Detta är något mer komplicerat på grund av restriktioner i samband med
+    kopieringsskydd.
+
+    * **Encrypted DVDs:** Most commercial DVDs use an encryption system called
+      "CSS". To play them, you need a software library called `libdvdcss`. While
+      most distributions make this easy to install (often via a "Restricted
+      Extras" package or a simple terminal command), the act of bypassing this
+      encryption is technically a legal grey area in some countries.
+    * **Blu-rays:** Playing commercial Blu-ray discs is significantly harder.
+      Unlike DVDs, Blu-rays use a more complex encryption system (AACS) that
+      requires updated "keys" to play newer movies. While you can install
+      software to play them (like VLC with `libaacs`), you often have to
+      manually find and update a key database file yourself. Because of this
+      hassle, many GNU/Linux users prefer to "rip" their Blu-rays using software
+      like MakeMKV rather than playing the disc directly.
+    * **Hemvideor:** Skivor utan kryptering (så som hemmagjorda DVD:er) kan
+      spelas upp utan problem direkt med hjälp av endast gratis mjukvara.
+
+///
+
+Mer på webben:
+
+* [Begränsade format för Ubuntu](https://wiki.ubuntu.com/RestrictedFormats)
+* [Förbjudna saker i Fedora](https://fedoraproject.org/wiki/Forbidden_items)
+
+///
+
+/// question | Kan jag spela populära 3D-spel under GNU/Linux?
+
+<div id="games"></div>
+
+Ja, för de flesta av titlarna.
+
+The landscape of Linux gaming has changed dramatically. While native Linux
+versions exist for major titles like **Dota 2**, **Counter-Strike 2**,
+**Baldur's Gate 3**, and the **Tomb Raider** series, you are no longer limited
+to just those games.
+
+Today, most Windows-exclusive games run seamlessly on GNU/Linux thanks to
+Proton, a compatibility tool integrated directly into Steam. For the average
+user, this means playing a Windows game is now as simple as hitting the
+<kbd>Play</kbd> button.
+
+/// define
+
+Steam och Proton
+
+- This is the easiest way to play. You can check the compatibility of your games
+  library using the community database [ProtonDB](https://www.protondb.com/).
+
+Andra spel-butiker
+
+- Du kan enkelt spela spel från GOG.com, Epic och itch.io med hjälp av
+  community-utvecklade startprogram som
+  [Heroic](https://heroicgameslauncher.com/) eller
+  [Lutris](https://lutris.net/).
+
+Undantaget
+
+- The only major hurdle remaining is competitive multiplayer games that use
+  aggressive anti-cheat software (such as Valorant or Fortnite). Many of these
+  titles still do not work on GNU/Linux. If you are a competitive shooter fan,
+  you should check compatibility on [ProtonDB](https://www.protondb.com/) or
+  [Are We Anti-Cheat Yet?](https://areweanticheatyet.com/) before switching.
+
+///
+
+///
+
+/// question | Bör jag installera antivirusprogram i Linux?
+
+<div id="virus"></div>
+
+**Det korta svaret är nej.**
+
+Virus är nästan helt obefintliga i GNU/Linux av två huvudsakliga anledningar:
+
+1.  **Strict permissions:** A virus cannot damage your system because it does
+    not have the "superuser" (administrator) permission required to change core
+    files.
+2.  **Trusted sources:** You generally install software from official, secure
+    repositories (like an App Store) rather than downloading random files from
+    the internet.
+
+För en detaljerad förklaring av varför Linux är så säkert i sin konstruktion,
+läs vår [GNU/Linux-FAQ om virus](virus/index.md).
+
+///
+
+## Fler frågor?
+
+If you have a question that is not covered here, there are many communities to
+help you. Our "[Help](../../help/index.md)" section will help you find the right
+place to ask.
+
+If you can think of a frequent question that we haven't answered yet, do [let us
+know](https://gitlab.com/getgnulinux/getgnulinux/-/issues).

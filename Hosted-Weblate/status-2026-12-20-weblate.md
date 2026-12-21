@@ -650,3 +650,7 @@ Mihon 113, pluraler 6 och TachiyomiJ2K 116 ändringar verifierade på servern. L
 ## fluffychat
 
 66 strängar granskade lokalt. Weblate kräver godkännande av bidragsavtal (403); även förslag nekas. Lint, stavning och TBX kontrollerade. Senaste release v2.11.6 (2026-11-19).
+
+## getgnulinux
+
+what-is-gnulinux och what-about-source-code verifierade på servern. Källtextens påståenden har återgivits som källtext. Lint, stavning och TBX kontrollerade. Övriga åtta dokumentkomponenter återstår.
