@@ -90361,5 +90361,135 @@
       "other": "I tidigare Django-versioner, när en modellinstans som innehåller en :class:`~django.db.models.FileField` raderades, tog :class:`~django.db.models.FileField` på sig att också radera filen från backend-lagringen. Detta öppnade dörren för flera dataförlustscenarier, inklusive rullade transaktioner och fält på olika modeller som refererar till samma fil. I Django 1.3, när en modell raderas, kommer :class:`~django.db.models.FileField` ``delete()`` metod inte att anropas. Om du behöver rensa bort föräldralösa filer måste du hantera det själv (t.ex. med ett anpassat hanteringskommando som kan köras manuellt eller schemaläggas för att köras regelbundet via t.ex. cron)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f92179d510011ef1141bbe905425bb49",
+    "source": {
+      "other": "Clearable default widget for FileField"
+    },
+    "target": {
+      "other": "Standardwidget för att rensa FileField"
+    },
+    "previous_target": {
+      "other": "Rensbar standardwidget för FileField"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:38a7e58ad609e45e1c71243743e68eff",
+    "source": {
+      "other": "Django 1.3 now includes a :class:`~django.forms.ClearableFileInput` form widget in addition to :class:`~django.forms.FileInput`. ``ClearableFileInput`` renders with a checkbox to clear the field's value (if the field has a value and is not required); ``FileInput`` provided no means for clearing an existing file from a ``FileField``."
+    },
+    "target": {
+      "other": "Django 1.3 innehåller nu formulärwidgeten :class:`~django.forms.ClearableFileInput` utöver :class:`~django.forms.FileInput`. ``ClearableFileInput`` visas med en kryssruta för att rensa fältets värde om fältet har ett värde och inte är obligatoriskt. ``FileInput`` gav inget sätt att rensa en befintlig fil från ett ``FileField``."
+    },
+    "previous_target": {
+      "other": "Django 1.3 innehåller nu en :class:`~django.forms.ClearableFileInput`-form widget utöver :class:`~django.forms.FileInput`. ``ClearableFileInput`` renderas med en kryssruta för att rensa fältets värde (om fältet har ett värde och inte är obligatoriskt); ``FileInput`` tillhandahöll inget sätt att rensa en befintlig fil från en ``FileField``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5bcefbf7bb1147e4b825e264d077f7b9",
+    "source": {
+      "other": "``ClearableFileInput`` is now the default widget for a ``FileField``, so existing forms including ``FileField`` without assigning a custom widget will need to account for the possible extra checkbox in the rendered form output."
+    },
+    "target": {
+      "other": "``ClearableFileInput`` är nu standardwidgeten för ett ``FileField``. Befintliga formulär med ``FileField`` som saknar en egen widget behöver därför ta hänsyn till att en extra kryssruta kan visas i det renderade formuläret."
+    },
+    "previous_target": {
+      "other": "``ClearableFileInput`` är nu standardwidgeten för en ``FileField``, så befintliga formulär som innehåller ``FileField`` utan att tilldela en anpassad widget måste ta hänsyn till den eventuella extra kryssrutan i den renderade formulärutmatningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:56ff3bcb8b4308bcb2a434b68df9213c",
+    "source": {
+      "other": "Prior to Django 1.3, the database table used by the database backend for the :doc:`sessions </topics/http/sessions>` app had no index on the ``expire_date`` column. As a result, date-based queries on the session table -- such as the query that is needed to purge old sessions -- would be very slow if there were lots of sessions."
+    },
+    "target": {
+      "other": "Före Django 1.3 saknade databastabellen som användes av databasmodulen för :doc:`sessioner </topics/http/sessions>` ett index på kolumnen ``expire_date``. Datumbaserade frågor mot sessionstabellen, exempelvis för att rensa gamla sessioner, kunde därför bli mycket långsamma om det fanns många sessioner."
+    },
+    "previous_target": {
+      "other": "Före Django 1.3 hade den databastabell som användes av databasbackend för appen :doc:`sessions </topics/http/sessions>` inget index på kolumnen ``expire_date``. Som ett resultat skulle datumbaserade frågor på sessionstabellen - till exempel den fråga som behövs för att rensa gamla sessioner - vara mycket långsam om det fanns många sessioner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:97072cf968ff82b94a97e498a224d28c",
+    "source": {
+      "other": "No more naughty words"
+    },
+    "target": {
+      "other": "Inga fler svordomar"
+    },
+    "previous_target": {
+      "other": "Inga fler fula ord"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:23fd9b24a27c380ffd9715cf9eb5b71c",
+    "source": {
+      "other": "Django has historically provided (and enforced) a list of profanities. The comments app has enforced this list of profanities, preventing people from submitting comments that contained one of those profanities."
+    },
+    "target": {
+      "other": "Django har tidigare tillhandahållit och tillämpat en lista över svordomar. Kommentarsappen använde listan för att hindra användare från att skicka kommentarer som innehöll någon av dem."
+    },
+    "previous_target": {
+      "other": "Django har historiskt tillhandahållit (och genomdrivit) en lista över svordomar. Kommentarsappen har tillämpat denna lista över svordomar och hindrat människor från att skicka in kommentarer som innehåller någon av dessa svordomar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e263c12246c6b5a48a2776e9175197b8",
+    "source": {
+      "other": "Unfortunately, the technique used to implement this profanities list was woefully naive, and prone to the `Scunthorpe problem`_. Improving the built-in filter to fix this problem would require significant effort, and since natural language processing isn't the normal domain of a web framework, we have \"fixed\" the problem by making the list of prohibited words an empty list."
+    },
+    "target": {
+      "other": "Tekniken för att tillämpa listan var dock mycket enkel och drabbades lätt av `Scunthorpe-problemet`_. Att förbättra det inbyggda filtret skulle kräva stora insatser. Eftersom naturlig språkbehandling ligger utanför vad ett webbramverk normalt hanterar har vi ”löst” problemet genom att tömma listan över förbjudna ord."
+    },
+    "previous_target": {
+      "other": "Tyvärr var den teknik som användes för att implementera denna lista över svordomar sorgligt naiv och utsatt för `Scunthorpe-problemet`_. Att förbättra det inbyggda filtret för att åtgärda detta problem skulle kräva betydande insatser, och eftersom bearbetning av naturligt språk inte är den normala domänen för ett webbramverk har vi \"åtgärdat\" problemet genom att göra listan över förbjudna ord till en tom lista."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f89d7027b1771a49b510c0bd231ad1de",
+    "source": {
+      "other": "Localflavor changes"
+    },
+    "target": {
+      "other": "Ändringar i Localflavor"
+    },
+    "previous_target": {
+      "other": "Lokala smakförändringar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d652e2d73dfdf8c01dd444c2867b7a52",
+    "source": {
+      "other": "United States of America (us) -- The list of \"states\" used by ``USStateField`` has expanded to include Armed Forces postal codes. This is backwards-incompatible if you were relying on ``USStateField`` not including them."
+    },
+    "target": {
+      "other": "USA (us) – Listan över ”stater” som ``USStateField`` använder har utökats med postkoder för de väpnade styrkorna. Ändringen är inte bakåtkompatibel om du förlitade dig på att ``USStateField`` inte tog med dem."
+    },
+    "previous_target": {
+      "other": "United States of America (us) -- Listan över \"states\" som används av ``USStateField`` har utökats med postnummer för de väpnade styrkorna. Detta är bakåtkompatibelt om du förlitade dig på att ``USStateField`` inte inkluderade dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3c52c20c75e18abd21518519a55348ed",
+    "source": {
+      "other": "In Django 1.3 ``FormSet`` creation behavior is modified slightly. Historically the class didn't make a distinction between not being passed data and being passed empty dictionary. This was inconsistent with behavior in other parts of the framework. Starting with 1.3 if you pass in empty dictionary the ``FormSet`` will raise a ``ValidationError``."
+    },
+    "target": {
+      "other": "I Django 1.3 ändras beteendet när ett ``FormSet`` skapas något. Tidigare gjorde klassen ingen skillnad mellan att inte få några data och att få en tom ordbok. Det stämde inte med beteendet i andra delar av ramverket. Från och med 1.3 ger ``FormSet`` ett ``ValidationError`` om du skickar en tom ordbok."
+    },
+    "previous_target": {
+      "other": "I Django 1.3 har ``FormSet`` skapande beteende ändrats något. Historiskt sett gjorde klassen ingen skillnad mellan att inte få data och att få en tom ordbok. Detta var inkonsekvent med beteendet i andra delar av ramverket. Från och med 1.3 om du skickar in en tom ordbok kommer ``FormSet`` att skapa ett ``ValidationError``."
+    },
+    "readback_verified": true
   }
 ]
