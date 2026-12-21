@@ -1241,3 +1241,7 @@ Release v1.0.0 (2026-11-26). Application 0/640 → 640/640, 640 new. Fluent synt
 ## TeslaLogger
 
 Release V1.63.24 (2026-11-17). 96/568 → 568/568, 472 new. Joomla INI, placeholders and markup checked, lint 0 errors and 17 warnings, spelling, svlang and TBX run. API values verified.
+
+## WebODM
+
+Release v4.1.1 (2026-12-02). WebODM 82/503 → 503/503, 406 new and 15 fuzzy corrected. React UI 33/901 → 901/901, 828 new and 40 fuzzy corrected. Glossary 8/9 → 9/9. PO compiled with msgfmt; lint, spelling, svlang, TBX and placeholder checks run. API values verified with ellipsis normalization. Upstream PO headers retain default version warnings.
