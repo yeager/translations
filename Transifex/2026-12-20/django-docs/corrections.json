@@ -107066,5 +107066,327 @@
       "other": "Till exempel använder ``reverse()`` nu ``str()`` i stället för ``force_text()`` för att tvinga fram de ``args`` och ``kwargs`` som tas emot innan de placeras i URL:en. För bytestrings skapar detta en sträng med ett oönskat ``b``-prefix samt ytterligare citattecken (``str(b'foo')`` är ``\"b'foo'\"``). För att anpassa dig, anropa ``decode()`` på bytestringen innan du skickar den till ``reverse()``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:faa51538e442d15be1f938045cf1348c",
+    "translation_id": "o:django:p:django-docs:r:releases:s:faa51538e442d15be1f938045cf1348c:l:sv",
+    "source": {
+      "other": "The ``DatabaseOperations.datetime_cast_date_sql()``, ``datetime_cast_time_sql()``, ``datetime_trunc_sql()``, ``datetime_extract_sql()``, and ``date_interval_sql()`` methods now return only the SQL to perform the operation instead of SQL and a list of parameters."
+    },
+    "target": {
+      "other": "Metoderna ``DatabaseOperations.datetime_cast_date_sql()``, ``datetime_cast_time_sql()``, ``datetime_trunc_sql()``, ``datetime_extract_sql()`` och ``date_interval_sql()`` returnerar nu enbart SQL-koden som utför åtgärden, i stället för SQL-kod och en parameterlista."
+    },
+    "previous_target": {
+      "other": "Metoderna ``DatabaseOperations.datetime_cast_date_sql()``, ``datetime_cast_time_sql()``, ``datetime_trunc_sql()``, ``datetime_extract_sql()`` och ``date_interval_sql()`` returnerar nu endast SQL för att utföra åtgärden istället för SQL och en lista med parametrar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6c41ca0423a5ce89d4c71cc9489269ad",
+    "translation_id": "o:django:p:django-docs:r:releases:s:6c41ca0423a5ce89d4c71cc9489269ad:l:sv",
+    "source": {
+      "other": "Third-party database backends should add a ``DatabaseWrapper.display_name`` attribute with the name of the database that your backend works with. Django may use it in various messages, such as in system checks."
+    },
+    "target": {
+      "other": "Tredjepartsdatabasbackendar bör lägga till attributet ``DatabaseWrapper.display_name`` med namnet på databasen som backendprogrammet hanterar. Django kan använda namnet i olika meddelanden, till exempel i systemkontroller."
+    },
+    "previous_target": {
+      "other": "Tredjeparts databasbackends bör lägga till ett ``DatabaseWrapper.display_name``-attribut med namnet på databasen som din backend arbetar med. Django kan använda det i olika meddelanden, till exempel i systemkontroller."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:87c83b1efb529e73029d68c3bfa2d9b5",
+    "translation_id": "o:django:p:django-docs:r:releases:s:87c83b1efb529e73029d68c3bfa2d9b5:l:sv",
+    "source": {
+      "other": "The first argument of ``SchemaEditor._alter_column_type_sql()`` is now ``model`` rather than ``table``."
+    },
+    "target": {
+      "other": "Det första argumentet i ``SchemaEditor._alter_column_type_sql()`` är nu ``model`` i stället för ``table``."
+    },
+    "previous_target": {
+      "other": "Det första argumentet i ``SchemaEditor._alter_column_type_sql()`` är nu ``model`` istället för ``table``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d2964e30fac865ba4600d03d7b956999",
+    "translation_id": "o:django:p:django-docs:r:releases:s:d2964e30fac865ba4600d03d7b956999:l:sv",
+    "source": {
+      "other": "The first argument of ``SchemaEditor._create_index_name()`` is now ``table_name`` rather than ``model``."
+    },
+    "target": {
+      "other": "Det första argumentet i ``SchemaEditor._create_index_name()`` är nu ``table_name`` i stället för ``model``."
+    },
+    "previous_target": {
+      "other": "Det första argumentet i ``SchemaEditor._create_index_name()`` är nu ``table_name`` istället för ``model``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7a4437bdf447af97b80c519c13898c09",
+    "translation_id": "o:django:p:django-docs:r:releases:s:7a4437bdf447af97b80c519c13898c09:l:sv",
+    "source": {
+      "other": "To enable ``FOR UPDATE OF`` support, set ``DatabaseFeatures.has_select_for_update_of = True``. If the database requires that the arguments to ``OF`` be columns rather than tables, set ``DatabaseFeatures.select_for_update_of_column = True``."
+    },
+    "target": {
+      "other": "Aktivera stöd för ``FOR UPDATE OF`` genom att ange ``DatabaseFeatures.has_select_for_update_of = True``. Om databasen kräver att argumenten till ``OF`` är kolumner i stället för tabeller anger du ``DatabaseFeatures.select_for_update_of_column = True``."
+    },
+    "previous_target": {
+      "other": "För att aktivera stöd för ``FOR UPDATE OF`` anges ``DatabaseFeatures.has_select_for_update_of = True``. Om databasen kräver att argumenten till ``OF`` ska vara kolumner i stället för tabeller, anger du ``DatabaseFeatures.select_for_update_of_column = True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:786281ddda34cb22e7971800f634b0b4",
+    "translation_id": "o:django:p:django-docs:r:releases:s:786281ddda34cb22e7971800f634b0b4:l:sv",
+    "source": {
+      "other": "To enable support for :class:`~django.db.models.expressions.Window` expressions, set ``DatabaseFeatures.supports_over_clause`` to ``True``. You may need to customize the ``DatabaseOperations.window_start_rows_start_end()`` and/or ``window_start_range_start_end()`` methods."
+    },
+    "target": {
+      "other": "Aktivera stöd för :class:`~django.db.models.expressions.Window`-uttryck genom att ange ``DatabaseFeatures.supports_over_clause`` som ``True``. Du kan behöva anpassa metoden ``DatabaseOperations.window_start_rows_start_end()`` och/eller ``window_start_range_start_end()``."
+    },
+    "previous_target": {
+      "other": "För att aktivera stöd för :class:`~django.db.models.expressions.Window` uttryck, ställ in ``DatabaseFeatures.supports_over_clause`` till ``True``. Du kan behöva anpassa metoderna ``DatabaseOperations.window_start_rows_start_end()`` och/eller ``window_start_range_start_end()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0f7a5e0daa9e64563a365c83569a5b1a",
+    "translation_id": "o:django:p:django-docs:r:releases:s:0f7a5e0daa9e64563a365c83569a5b1a:l:sv",
+    "source": {
+      "other": "Third-party database backends should add a ``DatabaseOperations.cast_char_field_without_max_length`` attribute with the database data type that will be used in the :class:`~django.db.models.functions.Cast` function for a ``CharField`` if the ``max_length`` argument isn't provided."
+    },
+    "target": {
+      "other": "Tredjepartsdatabasbackendar bör lägga till attributet ``DatabaseOperations.cast_char_field_without_max_length`` med den datatyp som ska användas i funktionen :class:`~django.db.models.functions.Cast` för ``CharField`` när argumentet ``max_length`` saknas."
+    },
+    "previous_target": {
+      "other": "Tredjeparts databasbackends bör lägga till ett ``DatabaseOperations.cast_char_field_without_max_length``-attribut med databasdatatypen som kommer att användas i :class:`~django.db.models.functions.Cast`-funktionen för en ``CharField`` om argumentet ``max_length`` inte tillhandahålls."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b0c52224b68faa361f14947b622d4695",
+    "translation_id": "o:django:p:django-docs:r:releases:s:b0c52224b68faa361f14947b622d4695:l:sv",
+    "source": {
+      "other": "The first argument of ``DatabaseCreation._clone_test_db()`` and ``get_test_db_clone_settings()`` is now ``suffix`` rather than ``number`` (in case you want to rename the signatures in your backend for consistency). ``django.test`` also now passes those values as strings rather than as integers."
+    },
+    "target": {
+      "other": "Det första argumentet i ``DatabaseCreation._clone_test_db()`` och ``get_test_db_clone_settings()`` heter nu ``suffix`` i stället för ``number``. (Du kan byta namn på argumenten i din backend för att hålla signaturerna konsekventa.) ``django.test`` skickar nu också dessa värden som strängar i stället för heltal."
+    },
+    "previous_target": {
+      "other": "Det första argumentet i ``DatabaseCreation._clone_test_db()`` och ``get_test_db_clone_settings()`` är nu ``uffix`` snarare än ``nummer`` (om du vill byta namn på signaturerna i din backend för konsekvens). ``django.test`` skickar nu också dessa värden som strängar snarare än som heltal."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c797c459c768753676d40162ac76a1a0",
+    "translation_id": "o:django:p:django-docs:r:releases:s:c797c459c768753676d40162ac76a1a0:l:sv",
+    "source": {
+      "other": "Dropped support for Oracle 11.2"
+    },
+    "target": {
+      "other": "Stöd för Oracle 11.2 har tagits bort"
+    },
+    "previous_target": {
+      "other": "Upphört stöd för Oracle 11.2"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f66259837e04c6ba71b7dc2ce468b249",
+    "translation_id": "o:django:p:django-docs:r:releases:s:f66259837e04c6ba71b7dc2ce468b249:l:sv",
+    "source": {
+      "other": "The end of upstream support for Oracle 11.2 is Dec. 2020. Django 1.11 will be supported until April 2020 which almost reaches this date. Django 2.0 officially supports Oracle 12.1+."
+    },
+    "target": {
+      "other": "Oracle-projektets stöd för version 11.2 upphör i december 2020. Django 1.11 stöds till april 2020, vilket ligger nära det datumet. Django 2.0 stöder officiellt Oracle 12.1 och senare."
+    },
+    "previous_target": {
+      "other": "Slutet på uppströmsstöd för Oracle 11.2 är december 2020. Django 1.11 kommer att stödjas fram till april 2020 vilket nästan når detta datum. Django 2.0 stöder officiellt Oracle 12.1+."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d3a625b677cd8e802008e65c2479958f",
+    "translation_id": "o:django:p:django-docs:r:releases:s:d3a625b677cd8e802008e65c2479958f:l:sv",
+    "source": {
+      "other": "Default MySQL isolation level is read committed"
+    },
+    "target": {
+      "other": "MySQL använder ``READ COMMITTED`` som standardisoleringsnivå"
+    },
+    "previous_target": {
+      "other": "MySQL:s standardisoleringsnivå är read committed"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ce5ce60a625252fdbff4ad0e763d6e06",
+    "translation_id": "o:django:p:django-docs:r:releases:s:ce5ce60a625252fdbff4ad0e763d6e06:l:sv",
+    "source": {
+      "other": ":attr:`AbstractUser.last_name <django.contrib.auth.models.User.last_name>` ``max_length`` increased to 150"
+    },
+    "target": {
+      "other": ":attr:`AbstractUser.last_name <django.contrib.auth.models.User.last_name>`: ``max_length`` har ökats till 150"
+    },
+    "previous_target": {
+      "other": ":attr:`AbstractUser.last_name <django.contrib.auth.models.User.last_name>`` ``max_length`` ökad till 150"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:63cf2b02dd22ef78dda9f52db0c88af0",
+    "translation_id": "o:django:p:django-docs:r:releases:s:63cf2b02dd22ef78dda9f52db0c88af0:l:sv",
+    "source": {
+      "other": "A migration for :attr:`django.contrib.auth.models.User.last_name` is included. If you have a custom user model inheriting from ``AbstractUser``, you'll need to generate and apply a database migration for your user model."
+    },
+    "target": {
+      "other": "En migrering för :attr:`django.contrib.auth.models.User.last_name` ingår. Om du har en anpassad användarmodell som ärver från ``AbstractUser`` behöver du skapa och tillämpa en databasmigrering för modellen."
+    },
+    "previous_target": {
+      "other": "En migrering för :attr:`django.contrib.auth.models.User.last_name` ingår. Om du har en anpassad användarmodell som ärver från ``AbstractUser`` måste du generera och tillämpa en databasmigrering för din användarmodell."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7bc13ae2c44b6b8666d207fe184ad4e5",
+    "translation_id": "o:django:p:django-docs:r:releases:s:7bc13ae2c44b6b8666d207fe184ad4e5:l:sv",
+    "source": {
+      "other": "If you want to preserve the 30 character limit for last names, use a custom form::"
+    },
+    "target": {
+      "other": "Om du vill behålla gränsen på 30 tecken för efternamn kan du använda ett anpassat formulär::"
+    },
+    "previous_target": {
+      "other": "Om du vill behålla gränsen på 30 tecken för efternamn kan du använda ett anpassat formulär::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cff828ef52336f366d7a862f77ec6baa",
+    "translation_id": "o:django:p:django-docs:r:releases:s:cff828ef52336f366d7a862f77ec6baa:l:sv",
+    "source": {
+      "other": "If you wish to keep this restriction in the admin when editing users, set ``UserAdmin.form`` to use this form::"
+    },
+    "target": {
+      "other": "Om du vill behålla begränsningen i admin när du redigerar användare anger du det här formuläret för ``UserAdmin.form``::"
+    },
+    "previous_target": {
+      "other": "Om du vill behålla denna begränsning i administratören när du redigerar användare, ställ in ``UserAdmin.form`` för att använda detta formulär::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5a5949d22ea5c9a2605d24aea7b510e9",
+    "translation_id": "o:django:p:django-docs:r:releases:s:5a5949d22ea5c9a2605d24aea7b510e9:l:sv",
+    "source": {
+      "other": "``QuerySet.reverse()`` and ``last()`` are prohibited after slicing"
+    },
+    "target": {
+      "other": "``QuerySet.reverse()`` och ``last()`` är inte tillåtna efter att ett utsnitt har skapats"
+    },
+    "previous_target": {
+      "other": "``QuerySet.reverse()`` och ``last()`` är förbjudna efter skärning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0014c6d79c405f727f6308b9a041403b",
+    "translation_id": "o:django:p:django-docs:r:releases:s:0014c6d79c405f727f6308b9a041403b:l:sv",
+    "source": {
+      "other": "Calling ``QuerySet.reverse()`` or ``last()`` on a sliced queryset leads to unexpected results due to the slice being applied after reordering. This is now prohibited, e.g.:"
+    },
+    "target": {
+      "other": "Om du anropar ``QuerySet.reverse()`` eller ``last()`` på ett utsnitt av en frågeuppsättning kan resultatet bli oväntat, eftersom utsnittet tillämpas efter omordningen. Det är nu förbjudet. Exempel::"
+    },
+    "previous_target": {
+      "other": "Att anropa ``QuerySet.reverse()`` eller ``last()`` på en skivad frågeuppsättning leder till oväntade resultat på grund av att skivningen tillämpas efter omordning. Detta är nu förbjudet, t.ex:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:16dcb447860da59886f35e9107e5d853",
+    "translation_id": "o:django:p:django-docs:r:releases:s:16dcb447860da59886f35e9107e5d853:l:sv",
+    "source": {
+      "other": "Form fields no longer accept optional arguments as positional arguments"
+    },
+    "target": {
+      "other": "Formulärfält tar inte längre emot valfria argument som positionsargument"
+    },
+    "previous_target": {
+      "other": "Formulärfält accepterar inte längre valfria argument som positionella argument"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c8a61a59ce1efc0edc5ecf5f8aa1d582",
+    "translation_id": "o:django:p:django-docs:r:releases:s:c8a61a59ce1efc0edc5ecf5f8aa1d582:l:sv",
+    "source": {
+      "other": "To help prevent runtime errors due to incorrect ordering of form field arguments, optional arguments of built-in form fields are no longer accepted as positional arguments. For example::"
+    },
+    "target": {
+      "other": "För att förebygga körningsfel som beror på fel ordning på formulärfältsargument tar inbyggda formulärfält inte längre emot valfria argument som positionsargument. Exempel::"
+    },
+    "previous_target": {
+      "other": "För att förhindra körtidsfel på grund av felaktig ordning på formulärfältsargument accepteras inte längre valfria argument i inbyggda formulärfält som positionsargument. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4cba5f9fa468785defb95b04bbbb8adb",
+    "translation_id": "o:django:p:django-docs:r:releases:s:4cba5f9fa468785defb95b04bbbb8adb:l:sv",
+    "source": {
+      "other": "raises an exception and should be replaced with::"
+    },
+    "target": {
+      "other": "kastar ett undantag och bör ersättas med::"
+    },
+    "previous_target": {
+      "other": "ger upphov till ett undantag och bör ersättas med::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:81ba3340c1ce3f0fca43e4cccc5b5c31",
+    "translation_id": "o:django:p:django-docs:r:releases:s:81ba3340c1ce3f0fca43e4cccc5b5c31:l:sv",
+    "source": {
+      "other": "``call_command()`` validates the options it receives"
+    },
+    "target": {
+      "other": "``call_command()`` validerar alternativen som skickas in"
+    },
+    "previous_target": {
+      "other": "``call_command()`` validerar de alternativ den tar emot"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e2967c95e8e167defd7f17033e6e1ef4",
+    "translation_id": "o:django:p:django-docs:r:releases:s:e2967c95e8e167defd7f17033e6e1ef4:l:sv",
+    "source": {
+      "other": "``call_command()`` now validates that the argument parser of the command being called defines all of the options passed to ``call_command()``."
+    },
+    "target": {
+      "other": "``call_command()`` kontrollerar nu att argumenttolken för det anropade kommandot definierar alla alternativ som skickas till ``call_command()``."
+    },
+    "previous_target": {
+      "other": "``call_command()`` validerar nu att argumentparsern för kommandot som anropas definierar alla alternativ som skickas till ``call_command()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a0d97fe76c25f951061390b9523bca3b",
+    "translation_id": "o:django:p:django-docs:r:releases:s:a0d97fe76c25f951061390b9523bca3b:l:sv",
+    "source": {
+      "other": "For custom management commands that use options not created using ``parser.add_argument()``, add a ``stealth_options`` attribute on the command::"
+    },
+    "target": {
+      "other": "För anpassade administrationskommandon som använder alternativ som inte skapats med ``parser.add_argument()`` lägger du till attributet ``stealth_options`` i kommandot::"
+    },
+    "previous_target": {
+      "other": "För anpassade hanteringskommandon som använder alternativ som inte skapats med ``parser.add_argument()``, lägg till ett ``stealth_options``-attribut på kommandot::"
+    },
+    "readback_verified": true
   }
 ]
