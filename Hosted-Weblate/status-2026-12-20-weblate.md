@@ -930,3 +930,7 @@ Wikidata: 179 granskade förslag verifierade, inväntar godkännande. Release 3.
 ## sonic-pi
 
 Sonic Pi handledning: 62 delgranskade strängar verifierade på servern. Fortsatt arbete återstår.
+
+## sonic-pi
+
+Sonic Pi: 122 strängar verifierade på servern. Fortsatt granskning av handledningen återstår.

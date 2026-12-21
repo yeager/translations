@@ -256,3 +256,255 @@
 +++ 7054377 (sv)
 @@ -0,0 +1 @@
 +Observera att ljudets längd är summan av tiderna för var och en av dessa faser. Följande ljud varar därför 0.5 + 1 + 2 + 0.5 = 4 taktslag:
+--- 7054379
++++ 7054379 (sv)
+@@ -0,0 +1 @@
++Prova nu att lägga till ljudkurvor i dina ljud …
+--- 7054380
++++ 7054380 (sv)
+@@ -0,0 +1 @@
++3 Samplingar
+--- 7054381
++++ 7054381 (sv)
+@@ -0,0 +1 @@
++Samplingar
+--- 7054382
++++ 7054382 (sv)
+@@ -0,0 +1 @@
++Ett annat bra sätt att utveckla din musik är att använda förinspelade ljud. Inom hiphopen kallas sådana ljud traditionellt *samplingar*. Om du tar med dig en mikrofon ut och spelar in det mjuka ljudet av regn mot en duk har du just skapat en sampling.
+--- 7054383
++++ 7054383 (sv)
+@@ -0,0 +1 @@
++Med Sonic Pi kan du göra mycket roligt med samplingar. Programmet levereras med 130 samplingar som är fria att använda, och du kan också spela upp och bearbeta egna inspelningar. Nu sätter vi igång …
+--- 7054384
++++ 7054384 (sv)
+@@ -0,0 +1 @@
++3.1 Spela upp samplingar
+--- 7054385
++++ 7054385 (sv)
+@@ -0,0 +1 @@
++Spela upp samplingar
+--- 7054386
++++ 7054386 (sv)
+@@ -0,0 +1 @@
++Att spela pip är bara början. Det är också riktigt roligt att spela upp förinspelade ljud. Prova detta:
+--- 7054387
++++ 7054387 (sv)
+@@ -0,0 +1 @@
++sample :ambi_lunar_land
+--- 7054388
++++ 7054388 (sv)
+@@ -0,0 +1 @@
++Sonic Pi innehåller många samplingar som du kan leka med. Du kan använda dem precis som kommandot `play`. Om du vill spela flera samplingar och toner skriver du dem efter varandra:
+--- 7054389
++++ 7054389 (sv)
+@@ -0,0 +1,4 @@
++play 36
++play 48
++sample :ambi_lunar_land
++sample :ambi_drone
+--- 7054390
++++ 7054390 (sv)
+@@ -0,0 +1 @@
++Om du vill sprida ut dem i tiden använder du kommandot `sleep`:
+--- 7054391
++++ 7054391 (sv)
+@@ -0,0 +1,8 @@
++sample :ambi_lunar_land
++sleep 1
++play 48
++sleep 0.5
++play 36
++sample :ambi_drone
++sleep 1
++play 36
+--- 7054393
++++ 7054393 (sv)
+@@ -0,0 +1 @@
++Upptäck samplingar
+--- 7054395
++++ 7054395 (sv)
+@@ -0,0 +1 @@
++Du kan också använda *automatisk komplettering*. Skriv början av ett samplingsnamn, till exempel `sample :ambi_`, så visas en rullgardinslista med namn som du kan välja bland. Prova följande kategoriprefix:
+--- 7054396
++++ 7054396 (sv)
+@@ -0,0 +1 @@
++`:ambi_`
+--- 7054397
++++ 7054397 (sv)
+@@ -0,0 +1 @@
++`:bass_`
+--- 7054398
++++ 7054398 (sv)
+@@ -0,0 +1 @@
++`:elec_`
+--- 7054399
++++ 7054399 (sv)
+@@ -0,0 +1 @@
++`:perc_`
+--- 7054400
++++ 7054400 (sv)
+@@ -0,0 +1 @@
++`:guit_`
+--- 7054401
++++ 7054401 (sv)
+@@ -0,0 +1 @@
++`:drum_`
+--- 7054402
++++ 7054402 (sv)
+@@ -0,0 +1 @@
++`:misc_`
+--- 7054403
++++ 7054403 (sv)
+@@ -0,0 +1 @@
++`:bd_`
+--- 7054404
++++ 7054404 (sv)
+@@ -0,0 +1 @@
++Börja nu blanda in samplingar i dina kompositioner!
+--- 7054405
++++ 7054405 (sv)
+@@ -0,0 +1 @@
++3.2 Samplingsparametrar
+--- 7054406
++++ 7054406 (sv)
+@@ -0,0 +1 @@
++Samplingsparametrar – amplitud och panorering
+--- 7054407
++++ 7054407 (sv)
+@@ -0,0 +1 @@
++Som vi såg med syntarna kan vi enkelt styra ljuden med parametrar. Samplingar stöder precis samma mekanism för parametrar. Vi tar en titt på våra gamla bekanta `amp:` och `pan:`.
+--- 7054408
++++ 7054408 (sv)
+@@ -0,0 +1 @@
++Ändra samplingarnas amplitud
+--- 7054409
++++ 7054409 (sv)
+@@ -0,0 +1 @@
++Du kan ändra samplingarnas amplitud på precis samma sätt som för syntarna:
+--- 7054410
++++ 7054410 (sv)
+@@ -0,0 +1 @@
++sample :ambi_lunar_land, amp: 0.5
+--- 7054411
++++ 7054411 (sv)
+@@ -0,0 +1 @@
++Panorera samplingar
+--- 7054412
++++ 7054412 (sv)
+@@ -0,0 +1 @@
++Vi kan också använda parametern `pan:` för samplingar. Så här spelar vi till exempel amen break i vänster öra och sedan en gång till i höger öra när halva ljudet har spelats:
+--- 7054413
++++ 7054413 (sv)
+@@ -0,0 +1,3 @@
++sample :loop_amen, pan: -1
++sleep 0.877
++sample :loop_amen, pan: 1
+--- 7054414
++++ 7054414 (sv)
+@@ -0,0 +1 @@
++Observera att 0.877 är halva längden i sekunder för samplingen `:loop_amen`.
+--- 7054415
++++ 7054415 (sv)
+@@ -0,0 +1 @@
++Observera också att om du anger standardvärden för syntar med `use_synth_defaults` (som vi går igenom senare) ignoreras de av `sample`.
+--- 7054416
++++ 7054416 (sv)
+@@ -0,0 +1 @@
++3.3 Sträck ut samplingar
+--- 7054417
++++ 7054417 (sv)
+@@ -0,0 +1 @@
++Sträcka ut samplingar
+--- 7054418
++++ 7054418 (sv)
+@@ -0,0 +1 @@
++Nu när vi kan spela olika syntar och samplingar för att skapa musik är det dags att lära sig ändra dem för att göra musiken ännu mer särpräglad och intressant. Först utforskar vi hur man kan *sträcka ut* och *trycka ihop* samplingar.
+--- 7054419
++++ 7054419 (sv)
+@@ -0,0 +1 @@
++Hur samplingar lagras
+--- 7054420
++++ 7054420 (sv)
+@@ -0,0 +1 @@
++Samplingar är förinspelade ljud som lagras som tal. Talen anger hur högtalarmembranet ska röra sig för att återskapa ljudet. Membranet kan röra sig inåt och utåt, så talen behöver bara ange hur långt inåt eller utåt det ska vara vid varje tidpunkt. För att troget återge ett inspelat ljud behöver en sampling vanligtvis lagra många tusen tal per sekund! Sonic Pi skickar talen i rätt takt för att få datorns högtalare att röra sig inåt och utåt så att ljudet återskapas. Men det är också roligt att ändra hastigheten som talen skickas med och på så sätt förändra ljudet.
+--- 7054421
++++ 7054421 (sv)
+@@ -0,0 +1 @@
++Ändra uppspelningshastigheten
+--- 7054422
++++ 7054422 (sv)
+@@ -0,0 +1 @@
++Vi provar ett av de omgivande ljuden, `:ambi_choir`. För att spela upp det med standardhastigheten kan du skicka med tillvalet `rate:` till `sample`:
+--- 7054423
++++ 7054423 (sv)
+@@ -0,0 +1 @@
++sample :ambi_choir, rate: 1
+--- 7054424
++++ 7054424 (sv)
+@@ -0,0 +1 @@
++Det spelas upp med normal hastighet (1), så än så länge händer inget särskilt. Men vi kan ändra talet till något annat. Vad sägs om `0.5`?
+--- 7054425
++++ 7054425 (sv)
+@@ -0,0 +1 @@
++sample :ambi_choir, rate: 0.5
+--- 7054426
++++ 7054426 (sv)
+@@ -0,0 +1 @@
++Oj! Vad händer här? Två saker faktiskt. För det första tar samplingen dubbelt så lång tid att spela upp. För det andra är ljudet en oktav lägre. Vi tittar lite närmare på detta.
+--- 7054427
++++ 7054427 (sv)
+@@ -0,0 +1 @@
++Vi sträcker ut
+--- 7054428
++++ 7054428 (sv)
+@@ -0,0 +1 @@
++En sampling som är rolig att sträcka ut och trycka ihop är amen break. Med normal hastighet skulle vi kunna tänka oss den i ett *drum ’n’ bass*-spår:
+--- 7054429
++++ 7054429 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen
+--- 7054430
++++ 7054430 (sv)
+@@ -0,0 +1 @@
++Genom att ändra hastigheten kan vi byta genre. Prova halv hastighet för *old school-hiphop*:
+--- 7054431
++++ 7054431 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, rate: 0.5
+--- 7054432
++++ 7054432 (sv)
+@@ -0,0 +1 @@
++Om vi ökar hastigheten hamnar vi i *jungle*-territorium:
+--- 7054433
++++ 7054433 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, rate: 1.5
+--- 7054434
++++ 7054434 (sv)
+@@ -0,0 +1 @@
++Och nu till vårt sista partytrick – vi ser vad som händer om vi använder en negativ hastighet:
+--- 7054435
++++ 7054435 (sv)
+@@ -0,0 +1 @@
++sample :loop_amen, rate: -1
+--- 7054437
++++ 7054437 (sv)
+@@ -0,0 +1 @@
++En enkel förklaring av uppspelningshastighet
+--- 7054438
++++ 7054438 (sv)
+@@ -0,0 +1 @@
++Ett användbart sätt att tänka på samplingar är att föreställa sig fjädrar. Att ändra uppspelningshastigheten är som att trycka ihop eller sträcka ut fjädern. Spelar du samplingen med hastigheten 2 *trycker du ihop fjädern* till halva dess normala längd. Då tar uppspelningen hälften så lång tid eftersom samplingen är kortare. Spelar du den med halv hastighet *sträcker du ut fjädern* till dubbla längden. Då tar uppspelningen dubbelt så lång tid eftersom samplingen är längre. Ju mer du trycker ihop den (högre hastighet), desto kortare blir den. Ju mer du sträcker ut den (lägre hastighet), desto längre blir den.
+--- 7054439
++++ 7054439 (sv)
+@@ -0,0 +1 @@
++När du trycker ihop en fjäder ökar dess täthet (antalet varv per cm). På liknande sätt får samplingen *högre tonhöjd*. När du sträcker ut fjädern minskar tätheten, ungefär som när ljudet får *lägre tonhöjd*.
+--- 7054440
++++ 7054440 (sv)
+@@ -0,0 +1 @@
++Matematiken bakom uppspelningshastigheten
+--- 7054441
++++ 7054441 (sv)
+@@ -0,0 +1 @@
++(Det här avsnittet är till för den som är intresserad av detaljerna. Hoppa gärna över det …)
