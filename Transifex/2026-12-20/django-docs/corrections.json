@@ -92922,5 +92922,148 @@
       "other": "Problemet har åtgärdats genom att ändra algoritmen för att skapa filnamn när en fil med det uppladdade namnet redan finns. :meth:`Storage.get_available_name <django.core.files.storage.Storage.get_available_name>` lägger nu till ett understreck följt av en slumpmässig alfanumerisk sträng på sju tecken (t.ex. ``\"_x3a1gho\"``), i stället för att iterera över ett understreck följt av ett tal (t.ex. ``\"_1\"``, ``\"_2\"`` osv.)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9a07b132509b5b2d60f5794ee381af2a",
+    "source": {
+      "other": "``RemoteUserMiddleware`` session hijacking"
+    },
+    "target": {
+      "other": "Sessionskapning i ``RemoteUserMiddleware``"
+    },
+    "previous_target": {
+      "other": "``RemoteUserMiddleware`` kapning av session"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:edf4d235422e5071cd280057635d436c",
+    "source": {
+      "other": "When using the :class:`~django.contrib.auth.middleware.RemoteUserMiddleware` and the ``RemoteUserBackend``, a change to the ``REMOTE_USER`` header between requests without an intervening logout could result in the prior user's session being co-opted by the subsequent user. The middleware now logs the user out on a failed login attempt."
+    },
+    "target": {
+      "other": "När :class:`~django.contrib.auth.middleware.RemoteUserMiddleware` och ``RemoteUserBackend`` används kunde en ändring av huvudet ``REMOTE_USER`` mellan begäranden utan mellanliggande utloggning leda till att nästa användare tog över den föregående användarens session. Mellanprogramvaran loggar nu ut användaren vid ett misslyckat inloggningsförsök."
+    },
+    "previous_target": {
+      "other": "När man använder :class:`~django.contrib.auth.middleware.RemoteUserMiddleware` och ``RemoteUserBackend``, kan en ändring av ``REMOTE_USER``-huvudet mellan förfrågningar utan en mellanliggande utloggning resultera i att den tidigare användarens session tas över av den efterföljande användaren. Mellanvaran loggar nu ut användaren vid ett misslyckat inloggningsförsök."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c23ba0f653e9b12283ba545e9f0eb760",
+    "source": {
+      "other": "To address the issue, an exception will now be raised if a ``to_field`` value that isn't a related field to a model that has been registered with the admin is specified."
+    },
+    "target": {
+      "other": "För att rätta problemet utlöses nu ett undantag om ett angivet ``to_field`` inte är ett relaterat fält till en modell som registrerats i administrationsgränssnittet."
+    },
+    "previous_target": {
+      "other": "För att lösa problemet kommer nu ett undantag att uppstå om ett ``to_field``-värde som inte är ett relaterat fält till en modell som har registrerats hos administratören anges."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f60c0028f41a695a6bbe314ef6c67230",
+    "source": {
+      "other": "Django 1.4.15 fixes a regression in the 1.4.14 security release."
+    },
+    "target": {
+      "other": "Django 1.4.15 rättar en regression i säkerhetsversionen 1.4.14."
+    },
+    "previous_target": {
+      "other": "Django 1.4.15 åtgärdar en regression i säkerhetsversionen 1.4.14."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a0e2b7806c957599f66dce8f61a6912d",
+    "source": {
+      "other": "Allowed inherited and m2m fields to be referenced in the admin (:ticket:`22486`)"
+    },
+    "target": {
+      "other": "Tillät referenser till ärvda fält och många-till-många-fält i administrationsgränssnittet (:ticket:`22486`)"
+    },
+    "previous_target": {
+      "other": "Tillåt att ärvda fält och m2m-fält refereras i admin (:ticket:`22486`)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fb69be535671c6d7a0f1e2f9a3a71154",
+    "source": {
+      "other": "Django 1.4.16 fixes a couple regressions in the 1.4.14 security release and a bug preventing the use of some GEOS versions with GeoDjango."
+    },
+    "target": {
+      "other": "Django 1.4.16 rättar ett par regressioner i säkerhetsversionen 1.4.14 och ett fel som hindrade användning av vissa GEOS-versioner med GeoDjango."
+    },
+    "previous_target": {
+      "other": "Django 1.4.16 åtgärdar ett par regressioner i säkerhetsversionen 1.4.14 och en bugg som förhindrar användning av vissa GEOS-versioner med GeoDjango."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:803358a0ddb065d6f76925a54ebd9d47",
+    "source": {
+      "other": "Allowed related many-to-many fields to be referenced in the admin (:ticket:`23604`)."
+    },
+    "target": {
+      "other": "Tillät referenser till relaterade många-till-många-fält i administrationsgränssnittet (:ticket:`23604`)"
+    },
+    "previous_target": {
+      "other": "Tillät att relaterade många-till-man-fält refererades i admin (:ticket:`23604`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f229b7bbc4b1eda901e12f08dd238e90",
+    "source": {
+      "other": "Allowed inline and hidden references to admin fields (:ticket:`23431`)."
+    },
+    "target": {
+      "other": "Tillät inbäddade och dolda referenser till administrationsfält (:ticket:`23431`)"
+    },
+    "previous_target": {
+      "other": "Tillåtna inline- och dolda referenser till adminfält (:ticket:`23431`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:45826bbfb70b8cebe5e844f4e3783bfb",
+    "source": {
+      "other": "Fixed parsing of the GEOS version string (:ticket:`20036`)."
+    },
+    "target": {
+      "other": "Rättade tolkningen av GEOS versionssträng (:ticket:`20036`)"
+    },
+    "previous_target": {
+      "other": "Korrigerad analys av GEOS versionssträng (:ticket:`20036`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c3edcac3cce362e6152593029d76e11a",
+    "source": {
+      "other": "Django 1.4.17 fixes a regression in the 1.4.14 security release."
+    },
+    "target": {
+      "other": "Django 1.4.17 rättar en regression i säkerhetsversionen 1.4.14."
+    },
+    "previous_target": {
+      "other": "Django 1.4.17 åtgärdar en regression i säkerhetsversionen 1.4.14."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f5ab66d099645fd8e5af11ebed97659e",
+    "source": {
+      "other": "Fixed a regression with dynamically generated inlines and allowed field references in the admin (:ticket:`23754`)."
+    },
+    "target": {
+      "other": "Rättade en regression med dynamiskt genererade inbäddade formulär och tillåtna fältreferenser i administrationsgränssnittet (:ticket:`23754`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression med dynamiskt genererade inlines och tillåtna fältreferenser i admin (:ticket:`23754`)."
+    },
+    "readback_verified": true
   }
 ]
