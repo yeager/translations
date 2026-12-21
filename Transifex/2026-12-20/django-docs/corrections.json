@@ -96653,5 +96653,96 @@
       "other": "Tidigare, om modeller organiserades i ett paket (``myapp/models/``) snarare än bara ``myapp/models.py``, skulle Django leta efter inledande SQL-data i ``myapp/models/sql/``. Denna bugg har åtgärdats så att Django söker i ``myapp/sql/`` som dokumenterat. Efter att detta problem åtgärdades lades migreringar till som avregistrerar initial SQL-data. Även om denna ändring fortfarande existerar är avskrivningen irrelevant eftersom hela funktionen kommer att tas bort i Django 1.9."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:10aeedef050a4bdb919e84bd6e38bf7c",
+    "source": {
+      "other": "``django.contrib.sites`` provides reduced functionality when it isn't in :setting:`INSTALLED_APPS`. The app-loading refactor adds some constraints in that situation. As a consequence, two objects were moved, and the old locations are deprecated:"
+    },
+    "target": {
+      "other": "``django.contrib.sites`` har begränsad funktionalitet när det saknas i :setting:`INSTALLED_APPS`. Omstruktureringen av appladdningen inför vissa begränsningar i det läget. Därför har två objekt flyttats och de gamla platserna fasas ut:"
+    },
+    "previous_target": {
+      "other": "``django.contrib.sites`` ger reducerad funktionalitet när den inte finns i :setting:`INSTALLED_APPS`. App-loading refactor lägger till några begränsningar i den situationen. Som en följd av detta flyttades två objekt och de gamla platserna är föråldrade:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:83d47ab90549147b276f7edcc3a61fd2",
+    "source": {
+      "other": "``ModelAdmin.declared_fieldsets`` has been deprecated. Despite being a private API, it will go through a regular deprecation path. This attribute was mostly used by methods that bypassed ``ModelAdmin.get_fieldsets()`` but this was considered a bug and has been addressed."
+    },
+    "target": {
+      "other": "``ModelAdmin.declared_fieldsets`` har fasats ut. Trots att det är ett privat API följer det den vanliga utfasningsprocessen. Attributet användes främst av metoder som kringgick ``ModelAdmin.get_fieldsets()``, vilket betraktades som ett fel och har åtgärdats."
+    },
+    "previous_target": {
+      "other": "``ModelAdmin.declared_fieldsets`` har blivit föråldrat. Trots att det är ett privat API kommer det att gå igenom en vanlig deprecation-väg. Detta attribut användes mest av metoder som kringgick ``ModelAdmin.get_fieldsets()`` men detta ansågs vara en bugg och har åtgärdats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fbd0a6b6413e9628817fa30afcfa844c",
+    "source": {
+      "other": "Since ``django.contrib.contenttypes.generic`` defined both admin and model related objects, an import of this module could trigger unexpected side effects. As a consequence, its contents were split into :mod:`~django.contrib.contenttypes` submodules and the ``django.contrib.contenttypes.generic`` module is deprecated:"
+    },
+    "target": {
+      "other": "Eftersom ``django.contrib.contenttypes.generic`` definierade både administrations- och modellrelaterade objekt kunde en import av modulen få oväntade bieffekter. Innehållet har därför delats upp i undermoduler till :mod:`~django.contrib.contenttypes` och modulen ``django.contrib.contenttypes.generic`` har fasats ut:"
+    },
+    "previous_target": {
+      "other": "Eftersom ``django.contrib.contenttypes.generic`` definierade både admin- och modellrelaterade objekt, kunde en import av denna modul utlösa oväntade sidoeffekter. Som en följd av detta delades dess innehåll upp i :mod:`~django.contrib.contenttypes` undermoduler och modulen ``django.contrib.contenttypes.generic`` är avskriven:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a01894023f503f6506a2546de27b563d",
+    "source": {
+      "other": "The ``syncdb`` command has been deprecated in favor of the new :djadmin:`migrate` command. ``migrate`` takes the same arguments as ``syncdb`` used to plus a few more, so it's safe to just change the name you're calling and nothing else."
+    },
+    "target": {
+      "other": "Kommandot ``syncdb`` har fasats ut till förmån för det nya kommandot :djadmin:`migrate`. ``migrate`` tar samma argument som ``syncdb`` och några till, så det går bra att bara ändra kommandonamnet."
+    },
+    "previous_target": {
+      "other": "Kommandot ``syncdb`` har utgått till förmån för det nya kommandot :djadmin:`migrate``. ``migrate`` tar samma argument som ``syncdb`` brukade göra plus några till, så det är säkert att bara ändra namnet du anropar och inget annat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e875a4866c19a55bbb9682bb27e8dc8a",
+    "source": {
+      "other": "``util`` modules renamed to ``utils``"
+    },
+    "target": {
+      "other": "Modulerna ``util`` har döpts om till ``utils``"
+    },
+    "previous_target": {
+      "other": "modulerna ``util`` byter namn till ``utils``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8130d390d5e7139e7c11f4c7169745ef",
+    "source": {
+      "other": "``ModelAdmin.get_formsets`` has been deprecated in favor of the new :meth:`~django.contrib.admin.ModelAdmin.get_formsets_with_inlines`, in order to better handle the case of selectively showing inlines on a ``ModelAdmin``."
+    },
+    "target": {
+      "other": "``ModelAdmin.get_formsets`` har fasats ut till förmån för den nya metoden :meth:`~django.contrib.admin.ModelAdmin.get_formsets_with_inlines` för att bättre hantera selektiv visning av inbäddade formulär på en ``ModelAdmin``."
+    },
+    "previous_target": {
+      "other": "``ModelAdmin.get_formsets`` har utgått till förmån för den nya :meth:`~django.contrib.admin.ModelAdmin.get_formsets_with_inlines``, för att bättre hantera fallet att selektivt visa inlines på en ``ModelAdmin``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:59945bded1eba920fb14f1c3006fbf51",
+    "source": {
+      "other": "The ``django.db.models.IPAddressField`` and ``django.forms.IPAddressField`` fields have been deprecated in favor of :class:`django.db.models.GenericIPAddressField` and :class:`django.forms.GenericIPAddressField`."
+    },
+    "target": {
+      "other": "Fälten ``django.db.models.IPAddressField`` och ``django.forms.IPAddressField`` har fasats ut till förmån för :class:`django.db.models.GenericIPAddressField` och :class:`django.forms.GenericIPAddressField`."
+    },
+    "previous_target": {
+      "other": "Fälten ``django.db.models.IPAddressField`` och ``django.forms.IPAddressField`` har utgått till förmån för :class:`django.db.models.GenericIPAddressField` och :class:`django.forms.GenericIPAddressField`."
+    },
+    "readback_verified": true
   }
 ]
