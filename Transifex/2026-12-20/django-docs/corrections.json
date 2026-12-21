@@ -65544,5 +65544,109 @@
       "other": "Anta att klienten skickar en ``Accept`` header av ``text/html,application/json;q=0.8``:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f001ea075f4b075795b618983f7671d9",
+    "source": {
+      "other": "If the mime type includes parameters, these are also considered when determining the preferred media type. For example, with an ``Accept`` header of ``text/vcard;version=3.0,text/html;q=0.5``, the return value of ``request.get_preferred_type()`` depends on the available media types:"
+    },
+    "target": {
+      "other": "Om MIME-typen innehåller parametrar beaktas även de när den föredragna medietypen bestäms. Med till exempel ett ``Accept``-huvud med värdet ``text/vcard;version=3.0,text/html;q=0.5`` beror returvärdet från ``request.get_preferred_type()`` på vilka medietyper som finns tillgängliga:"
+    },
+    "previous_target": {
+      "other": "Om mimetypen innehåller parametrar beaktas även dessa när den föredragna mediatypen bestäms. Till exempel:, med en ``Accept`` header av ``text/vcard;version=3.0,text/html;q=0.5``, returvärdet av ``request.get_preferred_type()`` beror på de tillgängliga mediatyperna:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9fdce1c3199a7dbd8e423c4ba2be0edc",
+    "source": {
+      "other": "Most browsers send ``Accept: */*`` by default, meaning they don't have a preference, in which case the first item in ``media_types`` would be returned."
+    },
+    "target": {
+      "other": "De flesta webbläsare skickar som standard ``Accept: */*``, vilket innebär att de saknar preferens. Då returneras det första objektet i ``media_types``."
+    },
+    "previous_target": {
+      "other": "De flesta webbläsare skickar ``Accept: */*`` som standard, vilket innebär att de inte har någon preferens, i vilket fall det första objektet i ``media_types`` skulle returneras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:03fb194c3b1a8f50171e412679c5408a",
+    "source": {
+      "other": "Setting an explicit ``Accept`` header in API requests can be useful for returning a different content type for those consumers only. See :ref:`content-negotiation-example` for an example of returning different content based on the ``Accept`` header."
+    },
+    "target": {
+      "other": "Det kan vara användbart att ange ett uttryckligt ``Accept``-huvud i API-begäranden för att bara returnera en annan innehållstyp till dessa klienter. Se :ref:`content-negotiation-example` för ett exempel på hur olika innehåll returneras utifrån ``Accept``-huvudet."
+    },
+    "previous_target": {
+      "other": "Att ange ett explicit ``Accept``-huvud i API-förfrågningar kan vara användbart för att returnera en annan innehållstyp endast för dessa konsumenter. Se :ref:`content-negotiation-example` för ett exempel på returnering av olika innehåll baserat på ``Accept``-headern."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1e6920348451d81845d9e094dab31806",
+    "source": {
+      "other": "If a response varies depending on the content of the ``Accept`` header and you are using some form of caching like Django's :mod:`cache middleware <django.middleware.cache>`, you should decorate the view with :func:`vary_on_headers('Accept') <django.views.decorators.vary.vary_on_headers>` so that the responses are properly cached."
+    },
+    "target": {
+      "other": "Om ett svar varierar beroende på innehållet i ``Accept``-huvudet och du använder cachning, till exempel Djangos :mod:`cache middleware <django.middleware.cache>`, bör du dekorera vyn med :func:`vary_on_headers('Accept') <django.views.decorators.vary.vary_on_headers>` så att svaren cachas korrekt."
+    },
+    "previous_target": {
+      "other": "Om ett svar varierar beroende på innehållet i rubriken ``Accept`` och du använder någon form av cachning som Djangos :mod:`cache middleware <django.middleware.cache>`, bör du dekorera vyn med :func:`vary_on_headers('Accept') <django.views.decorators.vary.vary_on_headers>` så att svaren cachas korrekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:35021446d2e0d6215bfdd8e1a870bf13",
+    "source": {
+      "other": "Returns ``True`` if the request's ``Accept`` header matches the ``mime_type`` argument:"
+    },
+    "target": {
+      "other": "Returnerar ``True`` om begärans ``Accept``-huvud matchar argumentet ``mime_type``:"
+    },
+    "previous_target": {
+      "other": "Returnerar ``True`` om begäran ``Accept`` header matchar ``mime_type`` argumentet:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8fb01a6d1b5e0b4939372e14fe2e0541",
+    "source": {
+      "other": "Methods implementing a file-like interface for reading from an ``HttpRequest`` instance. This makes it possible to consume an incoming request in a streaming fashion. A common use-case would be to process a big XML payload with an iterative parser without constructing a whole XML tree in memory."
+    },
+    "target": {
+      "other": "Metoder som implementerar ett filliknande gränssnitt för läsning från en ``HttpRequest``-instans. Det gör att en inkommande begäran kan läsas som en ström. Ett vanligt användningsfall är att bearbeta stora XML-data med en iterativ tolk utan att bygga ett helt XML-träd i minnet."
+    },
+    "previous_target": {
+      "other": "Metoder som implementerar ett filliknande gränssnitt för att läsa från en ``HttpRequest``-instans. Detta gör det möjligt att konsumera en inkommande begäran på ett strömmande sätt. Ett vanligt användningsfall skulle vara att bearbeta en stor XML-nyttolast med en iterativ parser utan att konstruera ett helt XML-träd i minnet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e27df28e3cd366416b2ec7daebc8c831",
+    "source": {
+      "other": "Given this standard interface, an ``HttpRequest`` instance can be passed directly to an XML parser such as :class:`~xml.etree.ElementTree.ElementTree`::"
+    },
+    "target": {
+      "other": "Med detta standardgränssnitt kan en ``HttpRequest``-instans skickas direkt till en XML-tolk som :class:`~xml.etree.ElementTree.ElementTree`::"
+    },
+    "previous_target": {
+      "other": "Givet detta standardgränssnitt kan en ``HttpRequest``-instans skickas direkt till en XML-parser som :class:`~xml.etree.ElementTree.ElementTree`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:575a2c04b82c2cd1a67a5eea120229dc",
+    "source": {
+      "other": "In an :class:`HttpRequest` object, the :attr:`~HttpRequest.GET` and :attr:`~HttpRequest.POST` attributes are instances of ``django.http.QueryDict``, a dictionary-like class customized to deal with multiple values for the same key. This is necessary because some HTML form elements, notably ``<select multiple>``, pass multiple values for the same key."
+    },
+    "target": {
+      "other": "I ett :class:`HttpRequest`-objekt är attributen :attr:`~HttpRequest.GET` och :attr:`~HttpRequest.POST` instanser av ``django.http.QueryDict``, en ordboksliknande klass som hanterar flera värden för samma nyckel. Det behövs eftersom vissa HTML-formulärelement, särskilt ``<select multiple>``, skickar flera värden för samma nyckel."
+    },
+    "previous_target": {
+      "other": "I ett :class:`HttpRequest`-objekt är attributen :attr:`~HttpRequest.GET` och :attr:`~HttpRequest.POST` instanser av ``django.http.QueryDict``, en ordboksliknande klass som är anpassad för att hantera flera värden för samma nyckel. Detta är nödvändigt eftersom vissa HTML-formulärelement, särskilt ``<select multiple>``, skickar flera värden för samma nyckel."
+    },
+    "readback_verified": true
   }
 ]
