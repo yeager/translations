@@ -1206,3 +1206,7 @@ Release v1.6.8 (2026-12-20). UI 692/720 → 720/720; shell 383/391 → 391/391; 
 ## Manage My Damn Life
 
 Release v0.10.4 (2026-11-24). Primary strings 34/382 → 382/382, 348 new, 0 fuzzy. JSON, lint, spelling, svlang, TBX and placeholder checks run. Server values verified via API.
+
+## wger Workout Manager
+
+Release 2.7 (2026-09-03). Frontend 469/478 → 478/478, 9 new, 0 fuzzy. JSON, lint, spelling, svlang, TBX and placeholder checks run. API values verified. Web already 686/686. Mobile and Play Store components deferred with Android work.
