@@ -1,0 +1,652 @@
+[
+  {
+    "id": 229853873,
+    "context": "229853873",
+    "source": [
+      "Updating"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Uppdatering"
+    ]
+  },
+  {
+    "id": 229853875,
+    "context": "229853875",
+    "source": [
+      "If you are using an old Galette release, it's time to update."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om du använder en gammal version av Galette är det dags att uppdatera."
+    ]
+  },
+  {
+    "id": 229853878,
+    "context": "229853878",
+    "source": [
+      "A backup of all Galette files is also recommended it would be helpful if you find a bug that prevent you to migrate and have to restore an old version;"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi rekommenderar också att du säkerhetskopierar alla Galette-filer. Det är till hjälp om ett fel hindrar migreringen och du måste återställa en äldre version."
+    ]
+  },
+  {
+    "id": 229853880,
+    "context": "229853880",
+    "source": [
+      "Updating from a 0.6x release is deprecated since Galette 1.3. It is not tested anymore (those releases are more than 15 years old!), and your attempt may fail."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Migrering från en 0.6x-version stöds inte längre sedan Galette 1.3. Den testas inte längre. Versionerna är över 15 år gamla och försöket kan misslyckas."
+    ]
+  },
+  {
+    "id": 229853882,
+    "context": "229853882",
+    "source": [
+      "If this is your case, you should first `migrate to Galette 0.7.8 <https://galette.eu/download/archives/galette-0.7.8.tar.bz2>`_; and do another migration to the latest version."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I så fall bör du först `migrera till Galette 0.7.8 <https://galette.eu/download/archives/galette-0.7.8.tar.bz2>`_ och sedan migrera igen till den senaste versionen."
+    ]
+  },
+  {
+    "id": 229853884,
+    "context": "229853884",
+    "source": [
+      "Updating files"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Uppdatera filerna"
+    ]
+  },
+  {
+    "id": 229853886,
+    "context": "229853886",
+    "source": [
+      "First, logout from your instance, and make sure to use a maintenance mode to prevent other users to reach the instance."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Logga först ut från instansen och se till att använda ett underhållsläge så att andra användare inte kan nå den."
+    ]
+  },
+  {
+    "id": 229853887,
+    "context": "229853887",
+    "source": [
+      "Then, download latest Galette version and uncompress it in a new :ref:`installation directory <installationdir>`. For more information on files installation, refer to the :ref:`prepare installation <preparation>` section."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Hämta sedan den senaste versionen av Galette och packa upp den i en ny :ref:`installationskatalog <installationdir>`. Mer information om installationen av filerna finns under :ref:`förbered installationen <preparation>`."
+    ]
+  },
+  {
+    "id": 229853889,
+    "context": "229853889",
+    "source": [
+      "Put the new installation directory next to the current one - for example ``/var/www/galette-1.3.1`` beside ``/var/www/galette-1.3.0``. Do not copy new files over the old ones: files removed from Galette would stay on your server. Do not forget to set :ref:`file permissions <droitsfichiers>` on the new directory."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Placera den nya installationskatalogen bredvid den nuvarande, exempelvis ``/var/www/galette-1.3.1`` bredvid ``/var/www/galette-1.3.0``. Kopiera inte nya filer över de gamla. Filer som tagits bort från Galette skulle då ligga kvar på servern. Glöm inte att ange :ref:`filbehörigheter <droitsfichiers>`` för den nya katalogen."
+    ]
+  },
+  {
+    "id": 229853891,
+    "context": "229853891",
+    "source": [
+      "Some directories keep data and/or configurations and should be copied back to the new instance:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vissa kataloger innehåller data eller konfigurationer och bör kopieras till den nya instansen:"
+    ]
+  },
+  {
+    "id": 229853893,
+    "context": "229853893",
+    "source": [
+      "``config/config.inc.php``. If the file is present, the update reads everything from it - database password included - and never asks you for a credential again. If it is missing, Galette cannot know it is an update: it would offer a brand new installation instead,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``config/config.inc.php``. Om filen finns läser uppdateringen allt från den, inklusive databaslösenordet, och frågar aldrig efter inloggningsuppgifter igen. Om den saknas kan Galette inte avgöra att det är en uppdatering och erbjuder i stället en ny installation,"
+    ]
+  },
+  {
+    "id": 229853895,
+    "context": "229853895",
+    "source": [
+      "``data/photos`` your members photos and logos,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``data/photos`` innehåller medlemmarnas foton och logotyper,"
+    ]
+  },
+  {
+    "id": 229853899,
+    "context": "229853899",
+    "source": [
+      "``data/files`` contains files from dynamic fields of type file,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``data/files`` innehåller filer från dynamiska fält av typen fil,"
+    ]
+  },
+  {
+    "id": 229853900,
+    "context": "229853900",
+    "source": [
+      "``data/attachments`` contains mailing attached documents."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``data/attachments`` innehåller dokument som bifogats utskick."
+    ]
+  },
+  {
+    "id": 229853902,
+    "context": "229853902",
+    "source": [
+      "``plugins`` your current plugins. It is a good idea to check if new plugins versions are available ;)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``plugins`` innehåller dina nuvarande insticksmoduler. Kontrollera gärna om nya versioner av dem finns tillgängliga ;)"
+    ]
+  },
+  {
+    "id": 229853904,
+    "context": "229853904",
+    "source": [
+      "Finally, change your web server configuration so it points to the ``galette/webroot`` directory of the new installation directory (see :ref:`web server directory exposition <installationsubdir>`), and reload it. Keep the previous installation directory until the update is over: along with your database backup, it is your way back."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ändra slutligen webbserverns konfiguration så att den pekar på katalogen ``galette/webroot`` i den nya installationskatalogen (se :ref:`exponera webbserverns katalog <installationsubdir>``) och läs in konfigurationen på nytt. Behåll den gamla installationskatalogen tills uppdateringen är klar. Tillsammans med säkerhetskopian av databasen ger den dig en väg tillbaka."
+    ]
+  },
+  {
+    "id": 229853905,
+    "context": "229853905",
+    "source": [
+      "Once files are updated, go to your Galette instance. It will ask you if needed to proceed to the update of your database."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När filerna har uppdaterats går du till din Galette-instans. Vid behov frågar den om du vill fortsätta med databasuppdateringen."
+    ]
+  },
+  {
+    "id": 229853907,
+    "context": "229853907",
+    "source": [
+      "If so, :ref:`enable the installer <enableinstaller>` by creating the ``data/ENABLE_INSTALL`` file, then visit the install URL ``/installer.php`` (ex: https://your.domain.name/installer.php). Galette sees your configuration file and runs an update, you have nothing to choose."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Aktivera då :ref:`installationsprogrammet <enableinstaller>`` genom att skapa filen ``data/ENABLE_INSTALL`` och besök sedan installationsadressen ``/installer.php`` (t.ex. https://your.domain.name/installer.php). Galette hittar konfigurationsfilen och kör en uppdatering utan att du behöver välja något."
+    ]
+  },
+  {
+    "id": 229853909,
+    "context": "229853909",
+    "source": [
+      "If it asks you nothing you're just done already ;)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om den inte frågar något är du redan klar ;)"
+    ]
+  },
+  {
+    "id": 229853910,
+    "context": "229853910",
+    "source": [
+      "Updating database"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Uppdatera databasen"
+    ]
+  },
+  {
+    "id": 229853912,
+    "context": "229853912",
+    "source": [
+      "Installing a new Galette release does not strictly means a database update will be required! Sometimes, only updating the files will be enough; even for a major release."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Installation av en ny Galette-version innebär inte nödvändigtvis att databasen måste uppdateras. Ibland räcker det att uppdatera filerna, även för en huvudversion."
+    ]
+  },
+  {
+    "id": 229853914,
+    "context": "229853914",
+    "source": [
+      "Galette will tell you if an update is needed, no need to \"force\" an update."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette meddelar om en uppdatering behövs. Du behöver inte tvinga fram den."
+    ]
+  },
+  {
+    "id": 229853915,
+    "context": "229853915",
+    "source": [
+      "Update process is very similar to :doc:`Galette installation process <galette>`, with some steps that change. All is mostly transparent, information are provided on each step."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Uppdateringen liknar :doc:`installationen av Galette <galette>``, men några steg skiljer sig åt. Det mesta sker automatiskt och varje steg visar information."
+    ]
+  },
+  {
+    "id": 229853917,
+    "context": "229853917",
+    "source": [
+      "Database information"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Databasuppgifter"
+    ]
+  },
+  {
+    "id": 229853919,
+    "context": "229853919",
+    "source": [
+      "Database information are not asked anymore, and neither is the installation type."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du behöver inte längre ange databasuppgifter eller installationstyp."
+    ]
+  },
+  {
+    "id": 229853920,
+    "context": "229853920",
+    "source": [
+      "The update reads the database type, host, port, name, user, password and table prefix from your configuration file, and goes straight to the access and permissions check. The form only comes back if that file cannot be read or is incomplete - fill it in with the very same information as before, the table prefix included."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Uppdateringen läser databastyp, värd, port, namn, användare, lösenord och tabellprefix från konfigurationsfilen och går direkt till kontrollen av åtkomst och behörigheter. Formuläret visas bara om filen inte kan läsas eller är ofullständig. Fyll då i samma uppgifter som tidigare, inklusive tabellprefixet."
+    ]
+  },
+  {
+    "id": 229853922,
+    "context": "229853922",
+    "source": [
+      "Previous version selection"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Välj tidigare version"
+    ]
+  },
+  {
+    "id": 229853924,
+    "context": "229853924",
+    "source": [
+      "When the version can be read from the database, this step is skipped."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om versionen kan läsas från databasen hoppas detta steg över."
+    ]
+  },
+  {
+    "id": 229853925,
+    "context": "229853925",
+    "source": [
+      "Galette reads the version its database holds and updates from there. The step below is only displayed when that reading is not conclusive - which is the case for a pre 0.7 database, since the table holding the version did not exist yet. Select the version you are coming from, the one Galette guessed is displayed as bold text:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette läser databasens version och uppdaterar därifrån. Steget nedan visas bara när versionen inte kan fastställas, vilket gäller databaser före 0.7 eftersom tabellen med versionen ännu inte fanns. Välj versionen du uppdaterar från. Den som Galette gissat visas i fetstil:"
+    ]
+  },
+  {
+    "id": 229853927,
+    "context": "229853927",
+    "source": [
+      "The step is also displayed when your database is already up to date, so you get a chance to stop before running the scripts again:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Steget visas också om databasen redan är uppdaterad, så att du kan avbryta innan skripten körs igen:"
+    ]
+  },
+  {
+    "id": 229853929,
+    "context": "229853929",
+    "source": [
+      "Once update scripts have run, a summary will be displayed."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När uppdateringsskripten har körts visas en sammanfattning."
+    ]
+  },
+  {
+    "id": 229853931,
+    "context": "229853931",
+    "source": [
+      "The ``data/ENABLE_INSTALL`` file is removed once the update has completed."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Filen ``data/ENABLE_INSTALL`` tas bort när uppdateringen är klar."
+    ]
+  },
+  {
+    "id": 231939969,
+    "context": "231939969",
+    "source": [
+      "If the new files are reached through the same path as the old ones (a symbolic link, for example), PHP may keep running the previous version from its cache, and Galette asks for an update that is already done."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om de nya filerna nås via samma sökväg som de gamla, till exempel en symbolisk länk, kan PHP fortsätta köra den tidigare versionen från sin cache. Då ber Galette om en uppdatering som redan är gjord."
+    ]
+  },
+  {
+    "id": 231939970,
+    "context": "231939970",
+    "source": [
+      "Reload PHP (PHP-FPM, or your web server) once the new files are in place."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Läs in PHP på nytt (PHP-FPM eller webbservern) när de nya filerna är på plats."
+    ]
+  },
+  {
+    "id": 233815868,
+    "context": "233815868",
+    "source": [
+      "An update is often not something light, your data may be modified. So, please make sure you made **a backup of your current database**, or you may lose all or a part of your data."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En uppdatering kan vara omfattande och dina data kan ändras. Se därför till att ha **en säkerhetskopia av din nuvarande databas**, annars kan du förlora alla eller delar av dina data."
+    ]
+  },
+  {
+    "id": 233815869,
+    "context": "233815869",
+    "source": [
+      "``data/exports`` contains CSV exports,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``data/exports`` innehåller CSV-exporter,"
+    ]
+  },
+  {
+    "id": 233859089,
+    "context": "233859089",
+    "source": [
+      "``data/documents`` contains the :ref:`documents <documents>` of the association,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``data/documents`` innehåller föreningens :ref:`dokument <documents>``,"
+    ]
+  },
+  {
+    "id": 233859090,
+    "context": "233859090",
+    "source": [
+      "``data/plugins`` remembers which plugins have been disabled,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``data/plugins`` håller reda på vilka insticksmoduler som har inaktiverats,"
+    ]
+  },
+  {
+    "id": 233859091,
+    "context": "233859091",
+    "source": [
+      "``config/behavior.inc.php``, ``config/local_paths.inc.php``, ``config/local_acls.inc.php``, ``config/local_export_fields.inc.php`` and ``config/exports.yaml``, if you created any of them,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``config/behavior.inc.php``, ``config/local_paths.inc.php``, ``config/local_acls.inc.php``, ``config/local_export_fields.inc.php`` och ``config/exports.yaml``, om du har skapat någon av dem,"
+    ]
+  },
+  {
+    "id": 233859092,
+    "context": "233859092",
+    "source": [
+      "``lang/*_local_lang.php``, if you overrode some translations,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``lang/*_local_lang.php``, om du har åsidosatt några översättningar,"
+    ]
+  },
+  {
+    "id": 233859093,
+    "context": "233859093",
+    "source": [
+      "Updating to Galette 1.4"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Uppdatering till Galette 1.4"
+    ]
+  },
+  {
+    "id": 233859094,
+    "context": "233859094",
+    "source": [
+      "Some changes are made on update to Galette 1.4:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vid uppdatering till Galette 1.4 görs några ändringar:"
+    ]
+  },
+  {
+    "id": 233859095,
+    "context": "233859095",
+    "source": [
+      "**Roles**: the rights that were set from the preferences - members creation, and what groups managers can do on members, groups, mailings, exports, contributions and transactions - become :ref:`system roles <roles_upgrade>`, and are removed from the preferences,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Roller**: behörigheterna som angavs i inställningarna, för att skapa medlemmar och för vad gruppansvariga kan göra med medlemmar, grupper, utskick, exporter, bidrag och transaktioner, blir :ref:`systemroller <roles_upgrade>`` och tas bort från inställningarna,"
+    ]
+  },
+  {
+    "id": 233859096,
+    "context": "233859096",
+    "source": [
+      "**Maps**: maps are now part of Galette, and take over the positions the maps plugin stored. That plugin cannot be enabled anymore: do not copy it to the new installation directory. See :ref:`maps <maps>`,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Kartor**: kartor ingår nu i Galette och tar över positionerna som kartinsticksmodulen lagrade. Den insticksmodulen kan inte längre aktiveras. Kopiera den inte till den nya installationskatalogen. Se :ref:`kartor <maps>``,"
+    ]
+  },
+  {
+    "id": 233859097,
+    "context": "233859097",
+    "source": [
+      "**Two-factor authentication**: the *disabled* policy has been removed. Instances where it was selected switch to the *optional* one, see :ref:`two-factor authentication <pref_2fa>`,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Tvåfaktorsautentisering**: policyn *inaktiverad* har tagits bort. Instanser där den valts växlar till *valfri*, se :ref:`tvåfaktorsautentisering <pref_2fa>``,"
+    ]
+  },
+  {
+    "id": 233859098,
+    "context": "233859098",
+    "source": [
+      "**Uploaded files**: documents, mailing attachments and files of dynamic fields are restricted to a list of :ref:`allowed extensions <upload_extensions>`. Check it covers the files your association uses,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Uppladdade filer**: dokument, bilagor till utskick och filer i dynamiska fält begränsas till en lista över :ref:`tillåtna filändelser <upload_extensions>``. Kontrollera att den omfattar föreningens filer,"
+    ]
+  },
+  {
+    "id": 233859099,
+    "context": "233859099",
+    "source": [
+      "**PDF**: PDF files are generated with another library. PDF models from previous versions are kept as they are on update: check your :ref:`PDF models <pdf_models>` render as expected."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**PDF**: PDF-filer genereras med ett annat bibliotek. PDF-mallar från tidigare versioner behålls vid uppdatering. Kontrollera att dina :ref:`PDF-mallar <pdf_models>`` visas som väntat."
+    ]
+  },
+  {
+    "id": 236225133,
+    "context": "236225133",
+    "source": [
+      "``config/encryption.key``, since Galette 1.4: without it, :ref:`stored secrets <stored_secrets>` such as the SMTP password cannot be read anymore,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``config/encryption.key``, sedan Galette 1.4: utan den kan :ref:`lagrade hemligheter <stored_secrets>``, som SMTP-lösenordet, inte längre läsas,"
+    ]
+  },
+  {
+    "id": 236225134,
+    "context": "236225134",
+    "source": [
+      "The SMTP password, the second factors and the signing secrets of webhooks are also encrypted during the update, with a key created in the ``config/encryption.key`` file. From then on, **back up that file along with your database**, see :ref:`stored secrets <stored_secrets>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "SMTP-lösenordet, de andra faktorerna och webhooks signeringshemligheter krypteras också vid uppdateringen med en nyckel som skapas i filen ``config/encryption.key``. **Säkerhetskopiera därefter filen tillsammans med databasen**, se :ref:`lagrade hemligheter <stored_secrets>``."
+    ]
+  },
+  {
+    "id": 236225135,
+    "context": "236225135",
+    "source": [
+      "If the update report tells that the key could not be created, make the ``config`` directory writable, then :ref:`encrypt the secrets from the command line <cli_secrets>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om uppdateringsrapporten säger att nyckeln inte kunde skapas gör du katalogen ``config`` skrivbar och :ref:`krypterar hemligheterna från kommandoraden <cli_secrets>``."
+    ]
+  }
+]

@@ -802,3 +802,7 @@ Granskat och verifierat: dokumentationens index, globala termer, installationsav
 ## galette
 
 Ytterligare verifierade dokumentationsavsnitt omfattar installation, sökning, konto, PDF-mallar, källkod och kommandorad. Lint, TBX och stavningskontroll körda. Övriga komponenter återstår.
+
+## galette
+
+RST-länkarnas avslut korrigerade i installationsuppdatering och kommandorad. 25 rättade strängar verifierade på servern. Dokumentationsarbete återstår.
