@@ -99929,5 +99929,187 @@
       "other": "Fixat queryset pickling när man använder ``prefetch_related()`` efter att ha tagit bort objekt (:ticket:`24831`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2c9ce8879994522d92877512d0c596fb",
+    "source": {
+      "other": "Allowed using ``choices`` longer than 1 day with ``DurationField`` (:ticket:`24897`)."
+    },
+    "target": {
+      "other": "Tillät värden i ``choices`` som är längre än en dag för ``DurationField`` (:ticket:`24897`)."
+    },
+    "previous_target": {
+      "other": "Tillåtet att använda ``choices`` längre än 1 dag med ``DurationField`` (:ticket:`24897`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:555dafb6c211a57d48712cd865335aa3",
+    "source": {
+      "other": "Fixed a crash when loading squashed migrations from two apps with a dependency between them, where the dependent app's replaced migrations are partially applied (:ticket:`24895`)."
+    },
+    "target": {
+      "other": "Åtgärdade en krasch vid inläsning av hopslagna migreringar från två appar med beroenden mellan dem, när den beroende appens ersatta migreringar bara hade tillämpats delvis (:ticket:`24895`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en krasch vid laddning av krossade migreringar från två appar med ett beroende mellan dem, där den beroende appens ersatta migreringar delvis tillämpas (:ticket:`24895`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d73cdc69850d0207dc68ec51ff51bfa7",
+    "source": {
+      "other": "Fixed recording of applied status for squashed (replacement) migrations (:ticket:`24628`)."
+    },
+    "target": {
+      "other": "Åtgärdade registreringen av tillämpningsstatus för hopslagna migreringar som ersätter andra migreringar (:ticket:`24628`)."
+    },
+    "previous_target": {
+      "other": "Korrigerad registrering av tillämpad status för krossade (ersättande) migreringar (:ticket:`24628`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:88b13bb8178dbe1d0735a1bdd5499657",
+    "source": {
+      "other": "Corrected join promotion for multiple ``Case`` expressions. Annotating a query with multiple  ``Case`` expressions could unexpectedly filter out results (:ticket:`24924`)."
+    },
+    "target": {
+      "other": "Åtgärdade främjandet av join-kopplingar för flera ``Case``-uttryck. En fråga med annoteringar från flera ``Case``-uttryck kunde oväntat filtrera bort resultat (:ticket:`24924`)."
+    },
+    "previous_target": {
+      "other": "Korrigerad join-marknadsföring för flera ``Case``-uttryck. Om en fråga kommenterades med flera ``Case``-uttryck kunde resultat oväntat filtreras bort (:ticket:`24924`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2e1ebf1ba4fd9783dd8b430306cac1a9",
+    "source": {
+      "other": "Fixed usage of transforms in subqueries (:ticket:`24744`)."
+    },
+    "target": {
+      "other": "Åtgärdade användning av transformationer i underfrågor (:ticket:`24744`)."
+    },
+    "previous_target": {
+      "other": "Fast användning av transforms i underfrågor (:ticket:`24744`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d86aaefd067f6cf2aa1c09889db06c02",
+    "source": {
+      "other": "Provided better backwards compatibility for the ``verbosity`` argument in ``optparse`` management commands by casting it to an integer (:ticket:`24769`)."
+    },
+    "target": {
+      "other": "Förbättrade bakåtkompatibiliteten för argumentet ``verbosity`` i hanteringskommandon som använder ``optparse`` genom att omvandla argumentet till ett heltal (:ticket:`24769`)."
+    },
+    "previous_target": {
+      "other": "Bättre bakåtkompatibilitet för argumentet ``verbosity`` i hanteringskommandon ``optparse`` genom att omvandla det till ett heltal (:ticket:`24769`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5c5e027e87a8c5e5493d1668117dfea1",
+    "source": {
+      "other": "Fixed crash when uploading images with MIME types that Pillow doesn't detect, such as bitmap, in ``forms.ImageField`` (:ticket:`24948`)."
+    },
+    "target": {
+      "other": "Åtgärdade en krasch vid uppladdning av bilder med MIME-typer som Pillow inte identifierar, exempelvis bitmappar, i ``forms.ImageField`` (:ticket:`24948`)."
+    },
+    "previous_target": {
+      "other": "Fixad krasch vid uppladdning av bilder med MIME-typer som Pillow inte upptäcker, t.ex. bitmap, i ``forms.ImageField`` (:ticket:`24948`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4713ba2a6704e6e01913fc32458ef216",
+    "source": {
+      "other": "Reallowed non-ASCII values for ``ForeignKey.related_name`` on Python 3 by fixing the false positive system check (:ticket:`25016`)."
+    },
+    "target": {
+      "other": "Återställde stöd för värden med andra tecken än ASCII i ``ForeignKey.related_name`` i Python 3 genom att rätta en felaktig positiv systemkontroll (:ticket:`25016`)."
+    },
+    "previous_target": {
+      "other": "Tillåter icke-ASCII-värden för ``ForeignKey.related_name`` på Python 3 genom att åtgärda systemkontrollen för falska positiva (:ticket:`25016`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:56b4eeef07234e8bd3d4a0040eb93dba",
+    "source": {
+      "other": "Fixed inline forms that use a parent object that has a ``UUIDField`` primary key and a child object that has an ``AutoField`` primary key (:ticket:`24958`)."
+    },
+    "target": {
+      "other": "Åtgärdade inlineformulär med ett överordnat objekt som har en ``UUIDField``-primärnyckel och ett underordnat objekt som har en ``AutoField``-primärnyckel (:ticket:`24958`)."
+    },
+    "previous_target": {
+      "other": "Fixade inline-formulär som använder ett överordnat objekt som har en primärnyckel av typen ``UUIDField`` och ett underordnat objekt som har en primärnyckel av typen ``AutoField`` (:ticket:`24958``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c4bbdf19bb015e683dace8bb8996bb6e",
+    "source": {
+      "other": "Fixed a regression in ``URLValidator`` that invalidated Punycode TLDs (:ticket:`25059`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i ``URLValidator`` som underkände toppdomäner i Punycode (:ticket:`25059`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i ``URLValidator`` som ogiltigförklarade Punycode TLD:er (:ticket:`25059`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5cfe76b6a120b97c41e07501eb979dad",
+    "source": {
+      "other": "Improved ``pyinotify`` ``runserver`` polling (:ticket:`23882`)."
+    },
+    "target": {
+      "other": "Förbättrade ``pyinotify``-avläsningen i ``runserver`` (:ticket:`23882`)."
+    },
+    "previous_target": {
+      "other": "Förbättrad pollning av ``runserver`` från ``pyinotify`` (:ticket:`23882`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:358a1c94bb4036b5690451cb211e9f7f",
+    "source": {
+      "other": "Prevented an exception in ``TestCase.setUpTestData()`` from leaking the transaction (:ticket:`25176`)."
+    },
+    "target": {
+      "other": "Förhindrade att ett undantag i ``TestCase.setUpTestData()`` läckte transaktionen (:ticket:`25176`)."
+    },
+    "previous_target": {
+      "other": "Förhindrade ett undantag i ``TestCase.setUpTestData()`` från att läcka transaktionen (:ticket:`25176`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3dc082e692bf608aad014797adad05c7",
+    "source": {
+      "other": "Fixed the recording of squashed migrations when running the ``migrate`` command (:ticket:`25231`)."
+    },
+    "target": {
+      "other": "Åtgärdade registreringen av hopslagna migreringar när kommandot ``migrate`` körs (:ticket:`25231`)."
+    },
+    "previous_target": {
+      "other": "Fixade registreringen av krossade migreringar när kommandot ``migrate`` kördes (:ticket:`25231`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1735ea0459961aa445058b549815ff13",
+    "source": {
+      "other": "Moved the :ref:`unsaved model instance assignment data loss check <unsaved-model-instance-check-18>` to ``Model.save()`` to allow easier usage of in-memory models (:ticket:`25160`)."
+    },
+    "target": {
+      "other": "Flyttade :ref:`kontrollen av dataförlust vid tilldelning av osparade modellinstanser <unsaved-model-instance-check-18>` till ``Model.save()`` för att underlätta användning av modeller i minnet (:ticket:`25160`)."
+    },
+    "previous_target": {
+      "other": "Flyttade :ref:`unsaved model instance assignment data loss check <unsaved-model-instance-check-18>` till ``Model.save()`` för att göra det lättare att använda modeller i minnet (:ticket:`25160`)."
+    },
+    "readback_verified": true
   }
 ]
