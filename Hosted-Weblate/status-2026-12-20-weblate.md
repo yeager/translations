@@ -606,3 +606,7 @@ Ytterligare åtta dokumentationskomponenter verifierade, totalt 88 strängar ink
 ## adj
 
 zsh-komponenten innehåller konkreta exempel på kringgående av begränsningar i kommandoskal. Den har undantagits. Övriga komponenter är låsta enligt inventeringen.
+
+## tomato
+
+Programmet: 160 strängar. Butiksbeskrivningar: 2 strängar. Samtliga verifierade på servern. Struktur, markup, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
