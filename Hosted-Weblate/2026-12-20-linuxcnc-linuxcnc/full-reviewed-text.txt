@@ -19,6 +19,8 @@ P-värdet är inte ett heltal med G10
 P-värdet ligger utanför intervallet (0–9) med G10 L%d
 P-värdet ligger utanför intervallet med G10 L%d
 Mellan G5.2 och G5.3 är endast ytterligare G5.2-koder tillåtna.
+Ordet $ (spindelval) saknar M3, M4, M5, M19, M51, G33, G33.1, G76, G95, G96 eller G97 som använder det
+Ordet E saknar G70, G76, M66, M67 eller M68 som använder det
 H-ord utan G43 eller G76 som använder det
 L-ord utan G10, skärkompensation, fast cykel, digital/analog inmatning, M98 eller NURBS-kod
 P-värdet är inte ett heltal med M19, G2 eller G3
@@ -181,6 +183,8 @@ Fil:%s rad:%d omdefinierar delrutinen o|%s| som redan definierats i fil:%s
 %d: ingen matchande while/do-etikett: '%s' (hittade '%s' på rad %d)
 %d: ingen matchande etikett: '%s' (hittade '%s' på rad %d)
 Namngiven parameter #<%s> är inte definierad
+Kan inte öppna INI-filen ”%s”
+Namngiven INI-parameter #<%s> hittades inte i INI-filen ”%s”: fel=0x%x
 fetch_hal_param: hal_init(%s): %d
 fetch_hal_param: hal_ready(): %d
 Internt fel: kunde inte tilldela #<%s>
@@ -673,6 +677,8 @@ Gränsen nåddes i referensläget j=%d
 okänt tillstånd '%d' under referenskörning j=%d
 FEL CLASSICLADDER-   Initiering av ClassicLadder-användarmodulen misslyckades.
 
+Programmet har stoppats – tryck på körknappen för att fortsätta.
+Programmet har startats – tryck på stoppknappen för att pausa.
 INFO CLASSICLADDER-   Inget stegschemagränssnitt begärt. Realtidskörning fortsätter tills HAL stängs.
 
 Projektet är inläst och körs
@@ -706,8 +712,11 @@ Varning!
 Om ett program som körs återställs
 kan det orsaka oväntat beteende
  Vill du verkligen återställa det?
-_Fil
-_Fil
+Logikdata återställda – körning pågår.
+Logikdata har återställts.
+Om ClassicLadder
+Spara SVG-fil
+Spara PNG-fil
 Fel
 Ja
 Nej
@@ -720,7 +729,9 @@ Vill du verkligen avsluta?
 MODBUS stoppas om du avslutar.
  Vill du verkligen avsluta?
 
+Visning av ClassicLadder-avsnitt
 Etikett för den aktuella markerade stegen
+Kommentar till den markerade stegschemaraden eller sekvenssidan
 Visa symboler
 Statusrad
 Läs in
@@ -739,13 +750,35 @@ Maskinvarufel i konfigurationen!
 MODBUS-kommunikationen misslyckades
 Sektionsvisning av %s
 Uppdateringshastighet för stegschema (millisekunder)
-Blockvis körning av program
-Öppna om nuvarande fil [Control-R]
+Antal stegschemarader (%d%c används)
+Antal bitar
+Antal ord
+Antal räknare
+Antal IEC-timers
+Antal BIT-ingångsstift i HAL
+Antal BIT-utgångsstift i HAL
+Antal S32-ingångsstift i HAL
+Antal S32-utgångsstift i HAL
+Antal aritmetiska uttryck
+Antal avsnitt (%d%c används)
+Antal symboler
+Antal timers
+Antal monostabila kretsar
+Antal felbitar
+Antal flyttalsingångar i HAL
+Antal flyttalsutgångar i HAL
+Aktuell sökväg/filnamn:
+Första %I kopplad
+Första %Q kopplad
 Inverterad
+Fel i I/O-Modbus-konfigurationen: överflöde i mappningen av I, Q, B, IQ eller WQ upptäckt ... BEGÄRT=%i, MAX=%i
+
+Överflöde upptäckt i mappningen av I, Q, B, IQ, WQ eller W ...
 Serieport (tom = IP-läge)
 Seriell överföringshastighet
-Pausa program
-Pausa program
+Seriella databitar
+Seriell paritet
+Seriella stoppbitar
 Paus efter sändning - millisekunder
 Paus efter mottagning - millisekunder
 Tidsgräns för begäran - millisekunder
@@ -753,11 +786,17 @@ Använd RTS för sändning
 Modbus-elementförskjutning
 Felsökningsnivå
 TYST
+NIVÅ
+UTFÖRLIG
+Mappa läsingångar till
 Mål för lästa spolar/ingångar
 Källa för skrivna spolar
+Mappa läsning av ingångsregister till
 Mål för lästa register/hållregister
+Skrivning av hållregister mappas från
 Period-/objektinformation
 Inställning av Modbus-kommunikation
+Inställning av Modbus I/O-register
 Variabel
 HoppaTillEtikett
 Underrutin
@@ -780,10 +819,14 @@ Inkompatibel variabeltyp (måste vara ett heltal!)
 Nytt uttryck=%s
 
 Uttrycket är för långt
+Variabeltypen passar inte för index (måste vara ett heltal!)
+Parserfel för indexerad variabel!
 Du måste välja en boolesk variabel!
+Du måste välja en läs-/skrivvariabel för en spole!
 Okänd variabel…
 !!!Onormal aktuell typ=%d i stegschemat...(fil %s, rad %d)
 
+Det finns inga fler lediga funktionsblock av den här typen ...
 Stegen redigeras…
 Redigeringsläge…
 Ta bort
@@ -952,6 +995,12 @@ Läser från serieporten…
 
 Töm serieportens buffert!
 
+ERROR CLASSICLADDER – kunde inte skapa I/O-tråd för Modbus-master ...
+
+INFO CLASSICLADDER – I/O-Modbus-master: databitar %i, stoppbitar %i, paritet %i
+
+INFO CLASSICLADDER – I/O-Modbus-master (%s) har initierats!
+
 Seriell
 Ethernet
 Initierar socket för I/O-modulen (%d)…
@@ -959,6 +1008,8 @@ Initierar socket för I/O-modulen (%d)…
 Kunde inte öppna I/O-socketmaster…
 
 Ansluter I/O-modulen…
+
+Det går inte att hämta IP-adressen från Modbus-tabellen, va?!!!
 
 Kunde inte ansluta till I/O-modulen
 
@@ -969,6 +1020,8 @@ INFO CLASSICLADDER-   Skickar ram till I/O-modulen…
 FEL CLASSICLADDER-  KUNDE INTE SKICKA VIA SOCKET !!!(LgtSend=%d)
 
 INFO CLASSICLADDER-   väntar på svar från slaven…
+
+INFO CLASSICLADDER – I/O-Modbus-master stängd!
 
 INFO CLASSICLADDER- fördröjning efter sändning…%i millisekunder
 
@@ -1137,7 +1190,8 @@ Läs in bevakningen igen
 Bevakningslistan har tömts
 Lägg till i bevakningen
 har lagts till
-Program_filer %r misslyckades
+Fullständig sökväg (reguljärt uttryck)
+Filtrera träd
 HAL-kommando:
 Uppdateringsintervall (ms)
 Kolumnbredd för värdet på bevakningsfliken
@@ -1151,11 +1205,12 @@ Inställningarna sparas i:
 finns redan i listan
 Ange värde…
 Koppla loss stift
-Visa _program
+Visa i träd
 Ta bort
 Lägg till som stift
 Lägg till som signaler
 Lägg till som parametrar
+Lägg till alla underobjekt i bevakningen
 Ställ in
 Användarinmatning
 Uppdateringsintervall för den här sessionen (ms)
@@ -1163,10 +1218,12 @@ Värde utanför intervallet
 har tagits bort från listan
 Läs in en bevakningslista
 inläst
+säkerhetskopia av den gamla bevakningslistan sparad i
 Spara aktuell bevakningslista
 Kommandon kan testas här men de sparas INTE
 Heltal (inaktiverat av argumentet ”--iformat”)
 Flyttal (inaktiverat av argumentet ”--fformat”)
+Alternativet ”--noprefs” är aktiverat. Inställningarna sparas inte!
 Paketet bwidget 1.7 hittades inte. Det finns ett Debian-paket för bwidget. 
 Installera det med sudo apt-get install bwidget.
 LinuxCNC:s konfigurationsväljare
@@ -1514,11 +1571,14 @@ LinuxCNC-version
 Obs: ignorerar duplicerat kolumnnamn: %s
 Okänd kolumn: %s
 NY
-Ignorera Ändlägen
+Problem
+Ogiltig inmatning
+(måste vara ett tal)
 filnamn: <%s> kan inte läsas
 filnamn: <%s> är inte skrivbart
 katalog: <%s> är inte skrivbar
-Öppna om nuvarande fil [Control-R]
+Aktuell fil:
+Verktygsredigeraren körs redan
 Hoppar över radnummer %d för taggen %s, värdet <%s> är inte ett tal
 Hoppar över radnummer %d för taggen %s, förväntade ett heltal, inte <%s>
 På radnummer %d, okänd tagg <%s>
@@ -1569,6 +1629,10 @@ Skapad av %s
 Geometrin sparad (uppdateras när programmet avslutas)
 %s: Axis ini-fil anger flera ini-filsposter för: [EMCIO]TOOL_TABLE
 %s: Använder: %s
+%s
+skiljer sig från filen som anges i INI-filen:
+%s
+Axeln kör
 Maskinen måste vara på och inaktiv för att läsa in verktygstabellen på nytt
 Användning
 filnamn
@@ -1624,6 +1688,7 @@ Zooma vyn
 Mushjulsknapp
 Rotera vyn
 Vrid på mushjulet
+Ctrl+vänster musknapp
 Manuell styrning
 Kodinskanning (MDI)
 Ctrl-M
@@ -1668,6 +1733,7 @@ Okänt verktyg %d
 Inget verktyg
 Verktyg %(tool)d, förskjutning %(zo)g, diameter %(dia)g
 Verktyg %(tool)d, zo %(zo)g, xo %(xo)g, dia %(dia)g
+Tidsgränsen för inläsning av G-kodsförhandsvisningen överskreds
 Filtrerar…
 Filtreringen misslyckades
 Programmet %(program)r avslutades med kod %(code)d. Eventuella felmeddelanden visas nedan:
@@ -1690,6 +1756,7 @@ Snabbtransportsträcka:
 Matningssträcka:
 Total sträcka:
 Körtid:
+Verktygsbyteslista:
 X-gränser:
 Y-gränser:
 Z-gränser:
@@ -1702,6 +1769,8 @@ Programmet överskrider maskinens gränser
 Kör ändå
 Ingen fil inläst
 genererad från %s
+%(size)s byte
+%(lines)s G-kodrader
 %.1f minuter
 %d sekunder
 %(a)f till %(b)f = %(diff)f %(units)s
@@ -1762,6 +1831,7 @@ Referenskör %(name)s _%(id)s
 Upphäv referenskörning för %(name)s _%(id)s
 Kör härifrån
 växla synlighet för PYVCP-panelen
+Visa PyVCP-panel
 Fel i ~/.axisrc
 LinuxCNC-status
 Kopiera alla
@@ -1771,7 +1841,8 @@ Fortsätt
 Sätt i verktyg %d och klicka på fortsätt när du är klar
 Manuell verktygsväxlare för AXIS
 Det här fönstret ingår i AXIS manuella verktygsväxlare. Du kan stänga eller minimera fönstret. Det stängs automatiskt efter några sekunder.
-Aktiva G-Koder
+%s: Bild till G-kod
+Bild till G-kod
 Bildstorlek: %(w)d x %(h)d bildpunkter
 Minsta bildpunktsvärde: %(min)d
 Största bildpunktsvärde: %(max)d
@@ -1833,7 +1904,7 @@ _Öppna…
 Senaste _filer
 _Redigera…
 _Läs in på nytt
-Aktiva G-Koder
+_Spara G-kod som…
 G-Kod fel i %s
 Redigera verktygs_data…
 Läs in verktygs_data på nytt
@@ -1907,7 +1978,7 @@ _Visa
 Växla nödstopp [F1]
 Växla maskinens ström [F2]
 Öppna G-kodsfil [O]
-Öppna om nuvarande fil [Control-R]
+Öppna aktuell fil igen [Ctrl-R]
 Börja köra aktuell fil [R]
 Kör nästa rad [T]
 Pausa [P] / återuppta [S] körning
@@ -1975,7 +2046,7 @@ Slå på eller av flödeskylningen [F8]
 Slå på eller av dimkylningen [F7]
 Referenskör aktiv axel [Home]
 Ange G54-förskjutning för aktiv axel [End]
-Använd nuvarande läge som G54 förskutning för vald axel
+Ställ in verktygsförskjutning för det inlästa verktyget [Ctrl-End]
 Aktivera axel [X]
 Aktivera axel [Y]
 Aktivera axel [Z]
@@ -2364,6 +2435,7 @@ Steg / tum
 # lägg till halui MDI-kommandon här (högst 64) 
 # **** Inställningar för externt nödstopp i stegschemat -BÖRJAN ****
 # **** Inställningar för externt nödstopp i stegschemat -SLUT ****
+# Läs in Classicladder med Modbus-master (gränssnittet måste köras för Modbus)
 # Läs in ClassicLadder utan gränssnitt (stegschemats gränssnitt kan läsas in på nytt i AXIS
 Infoga din PyVCP-panel här.
 
@@ -2411,6 +2483,9 @@ Acceleration:
 Stepconf - konfigurationsguide för stegmotorer
 etikett
 Tillbaka
+Det här programmet skapar konfigurationsfiler (INI och HAL) för fräsar och svarvar med steg- och riktningsstyrning, anslutna till datorns parallellport.
+
+Stepconf kräver minst 800 × 600 bildpunkters skärmupplösning.
 Sida 1
 XYZ
 XYZA
@@ -2459,6 +2534,7 @@ TB6560, 4 axlar
 _Stift 14:
 Stif_t 16:
 Stif_t 17:
+Parallellportens _basadress:
 Hal _configuration
 Axel:
 Scrollhjulsknapp
@@ -2473,11 +2549,14 @@ Dölj pausknappen:
 Dölj stoppknappen:
 Kör program
 Matnings överjusterning (%): #guessing again
+Inkludera stöd för Modbus-master
 Pausa program
 Avbryt program
-Pausa program
+Program för seriell Modbus
 Hal _configuration
 Flytta ned
+2 (W1 ned)
+2 (W1 upp)
 MDI-Kommando:
 Position:
  
@@ -2504,11 +2583,30 @@ LinuxCNC-version:  %s
 
 PnCconf förbereder
 PnCconf-inställning
+Vissa äldre kort kräver firmware.
+Ingen hostmot2-firmware har hämtats till mappen:
+%s
+PNCconf använder inbyggda exempel på firmwaredata så att du kan fortsätta.
+Du kan också prova identifieringsalternativet om kortet är anslutet och inte kräver att firmware läses in under körning.
+Identifieringsalternativet kräver att avancerade alternativ är aktiverade på den här sidan.
+Det verkar som att data i den här filen kommer från en för gammal version av PNCconf för att fortsätta.
+PIN-filen är tom:
+
+Om du vill använda identifieringsläget med PIN-fil måste innehållet i
+kortets PIN-fil klistras in på fliken Indata
+i hjälpfönstret innan du klickar på Identifiera kort
+Adress måste anges för Ethernet-kortet
+Kortet %s hittades inte
+Är adressen korrekt?
+%s är en enhet som inte stöds
+Ospecificerat fel med identifieringsalternativet
 Ett fel uppstod vid identifieringen.
 
 Är mesaflash installerat?
 
 %s
+Den inklistrade PIN-filen kan ha ett ogiltigt format
+Data som identifieringen returnerade är ogiltiga
 Vill du ersätta den befintliga anpassade PyVCP-panelen?
 Den befintliga filen pyvcp-panel.xml döps om och flyttas till mappen ”backups”.
 Klicka på ”Befintligt anpassat program” om du vill slippa den här varningen. 
@@ -2686,7 +2784,8 @@ GPIO-ingång
 GPIO-utgång
 GPIO öppen dränering
 SSR-utgång
-Spindel:
+OUTM-utgång
+INM-ingång
 Kvadraturgivare-A
 Kvadraturgivare-B
 Kvadraturgivare-I
@@ -2704,10 +2803,10 @@ Resolver 4-givare
 Resolver 5-givare
 Steggenerator-A
 Riktningsgenerator-B
-Blockvis körning av program
-Blockvis körning av program
-Blockvis körning av program
-Blockvis körning av program
+StegGen-fas C
+StegGen-fas D
+StegGen-fas E
+StegGen-fas F
 PWM-generator-P
 PWM-generator-D
 PWM-generator-E
@@ -3097,10 +3196,14 @@ Om den inte ger ett uppenbart fel kan du ändå vilja spara den med ett annat na
 Om du har en MYCKET stor konfiguration som du vill konvertera till den nyare versionen av PNConf kan du fråga på LinuxCNC-forumet. Det kan vara möjligt..
 Filen %r ändrades efter att PNCconf skrev den
 Om du sparar den här konfigurationsfilen försvinner konfigurationsändringar som gjorts utanför PNCconf.
+Fortsätta? (y/n)
 Skrivbordsstartare för LinuxCNC-konfiguration skapad med PNCconf
 PNCconf - konfigurationsguide för Mesa-kort
 Spara
 data
+Det här programmet skapar konfigurationsfiler (INI och HAL) för fräsar och svarvar som är anslutna till ett Mesa-kort.
+
+Vi rekommenderar att du börjar med mycket enkla axelalternativ och får dem att fungera. Lägg sedan till andra alternativ, till exempel spindelstyrning med frekvensomriktare eller avancerad styrning av gräns- och referensbrytare.
 sida 1
 				PNCconf - Point aNd Click CONFigurator
 PNCconf är ett konfigurationsprogram för LinuxCNC.
@@ -3146,6 +3249,27 @@ Betaversion 1
 
   Detta är ett exempel. Många andra kombinationer är 
   möjliga
+Exempel med separata referens- och gränslägesbrytare
+
+    Positiv och negativ riktning utgår från verktygets rörelse, som kan skilja sig från
+    maskinens faktiska rörelse. På en fräs rör sig till exempel ofta bordet i stället för verktyget.
+
+    Mjukvarugränserna ligger innanför gränslägesbrytarnas område.
+
+    (Vid referenskörning med brytare används gränslägesbrytarna även som referensbrytare (delad referens-/gränslägesbrytare)
+    eller så ligger referensbrytaren innanför gränslägesbrytarnas område när en separat referensbrytare används.
+
+    G53-maskinens origo ligger vanligtvis innanför mjukvarugränserna, men inte alltid.
+
+    Om en separat referensbrytare används kan referenskörningen starta på fel sida om brytaren,
+    vilket i kombination med HOME_IGNORE_LIMITS kan orsaka en kollision.
+    Det kan undvikas genom att referensbrytaren växlar läge när kammen passerar på ena sidan och behåller det läget tills kammen passerar tillbaka över utlösningspunkten.
+    Med andra ord ska referensbrytarens läge motsvara kampositionen i förhållande till brytaren (före eller efter brytaren),
+    och ligga kvar även om kammen glider förbi brytaren i samma riktning.
+
+    Avståndet mellan gränslägesbrytarna och mjukvarugränserna (-L<->A och D<-+L) visas förstorat i exemplet.
+    Observera att det finns ett avstånd mellan gränslägesbrytarna och det fysiska stoppet, så maskinen kan rulla vidare efter att förstärkaren har stängts av.
+
 Hjälpsida
 Fräs
   Total rörelse = 4 + 6 = 10
@@ -3278,6 +3402,8 @@ Smart serie 2
 Smart serie 3
 Smart serie 4
 Smart serie 5
+Smart Serial 6
+Smart Serial 7
 Visa avancerade alternativsidor
 9600
 19200
@@ -3292,6 +3418,9 @@ Visa avancerade alternativsidor
 <b>Justering av maxhastighet</b>
 <b>Spindeljustering</b>
 <b>USB-joggning</b>
+Använd kryssrutorna för att aktivera alternativen.
+Tryck på motsvarande informationsknapp för att
+visa eller justera parametrarna.
 Lägg till enhetsregel
 Testa enhet
 Sök efter enhetsregler
@@ -3788,6 +3917,8 @@ Verktyg %(t)s     %(l)s
 %(n)s   Vy -%(v)s               %(t)s
  mm 
 S 1000
+FRAMÅT
+BAKÅT
 Datainmatning
 <b>Inmatning i kalkylatorn</b>
 Test
@@ -3796,6 +3927,10 @@ Programomstart
 Markera startraden med uppåt-/nedåtknapparna
 eller ange radnumret
 direkt.
+Rad
+upp
+Rad
+ner
 0000.0000
 REL
 ABS
@@ -3806,14 +3941,20 @@ V
 G-kod
 Aktiva G-Koder
 MV:100 %
-Kylvätska:
-Matnings överjusterning (%): #guessing again
+Flödeskylning 
+Uppnått varvtal 
+Joggning
 10 DPM
 10 Ipm
 <b>Status</b>
-Position:
-Position:
-Position:
+Sök
+text:
+Ersätt
+text:
+Ersätt
+alla
+Ignorera
+skiftläge
 <b>Läge</b>
 Huvudnivå
 Teman
@@ -3823,55 +3964,113 @@ Varningsljud
 Larmljud
 Rutnätsstorlek
 Startvarvtal
-Använd _tum
-Visa EM_C Status
+Metrisk
+Visa
+extraskärm
+Diameter-
+läge
+Visa
+förskjutningar
 Visa
 DTG
+Gscreen
+helskärm
+Använd
+extrakylning vid M7
+Använd
+extrakylning vid M8
 Dölj pekare
+Skrivbords-
+avisering
 Felsökning
 Larmhistorik
+Starta
+Halshow
 Kalibrering
 Halmeter
-Visa EM_C Status
+LinuxCNC-
+status
 Halscope
 Verktygsredigerare
-Försjutning
-Hemmaläge
-Hemmaläge
+Förskjutnings-
+sida
+Ta bort referenskörning för 
+alla
+Ta bort referenskörning för
+axeln
 Växla
 avläsning
-Inget verktyg
+Joggning
+släge
+Koordinat-
+system
+Indexera
+verktyg
 Spindel
 reglage
 
 
 Öppna
-Position:
-V_y
-Matnings överjusterning (%): #guessing again
+Hoppa över
+block
+Valfritt
+stopp
+Hela
+vyn
+Nästa
+flik
+Matnings-
+justering
 Spindel
 justering
-Matnings överjusterning (%): #guessing again
+Snabbmatnings-
+justering
+Jogg-
+hastighet
+Jogg-
+steg
 Justera
 rotationsaxel
 Byt
   vy
-Position:
-Position:
-Position:
+Panorera
+vertikalt
+Panorera
+horisontellt
+Rotera
+horisontellt
+Rotera
+vertikalt
+Sök
+bakåt
+Sök
+framåt
 Ångra
 Gör om
-Kör program
-Position:
+Läs in
+program igen
+Ersätt
+text
+Rensa
+status
 G54
 Kalkylator
 Nollställ origo
 Verktygsinställning
+Kör från
+rad
+Byt
+vy
+Referenskörning
 Ignorera
 gränslägen
-Matnings överjusterning (%): #guessing again
+Ange
+justering
+Grafik
 Meny
 nivå
+Starta
+tangentbord
 <b>Välj knappar</b>
 Skärm 2
 Gå till din hemkatalog
@@ -3891,6 +4090,7 @@ Fel i offsetpage-komponenten: det går inte att välja koordinatsystem
 Fel i tooledit-komponenten: det går inte att välja verktygsnummer
 Verktygsfilen finns inte
 Heltalsfel i tooledit-komponenten
+Flyttalsfel i tooledit-komponenten
 Det gick inte att läsa in verktygstabellen i LinuxCNC igen
 Verktygsfilen har ändrats sedan den senast lästes in
 Alternativknapp
