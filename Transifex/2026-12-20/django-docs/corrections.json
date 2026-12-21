@@ -91245,5 +91245,148 @@
       "other": "Django 1.4 innehåller en :meth:`QuerySet.select_for_update() <django.db.models.query.QuerySet.select_for_update>`-metod, som genererar en SQL-fråga ``SELECT ... FOR UPDATE``. Detta låser raderna till slutet av transaktionen, vilket innebär att andra transaktioner inte kan ändra eller ta bort rader som matchas av en ``FOR UPDATE``-fråga."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6b51de400e68fe4eb760ff3304d09d49",
+    "source": {
+      "other": "Django makes use of this internally, meaning some operations (such as database setup for test suites) have seen a performance benefit as a result."
+    },
+    "target": {
+      "other": "Django använder metoden internt, vilket har förbättrat prestandan för vissa operationer, till exempel när databasen för testsviter skapas."
+    },
+    "previous_target": {
+      "other": "Django använder sig av detta internt, vilket innebär att vissa operationer (t.ex. databasuppsättning för testsviter) har sett en prestandafördel som ett resultat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ed61de13bf70a46c4c0fa76ab28a0340",
+    "source": {
+      "other": "Similar to :meth:`~django.db.models.query.QuerySet.select_related` but with a different strategy and broader scope, :meth:`~django.db.models.query.QuerySet.prefetch_related` has been added to :class:`~django.db.models.query.QuerySet`. This method returns a new ``QuerySet`` that will prefetch each of the specified related lookups in a single batch as soon as the query begins to be evaluated. Unlike ``select_related``, it does the joins in Python, not in the database, and supports many-to-many relationships, ``GenericForeignKey`` and more. This allows you to fix a very common performance problem in which your code ends up doing O(n) database queries (or worse) if objects on your primary ``QuerySet`` each have many related objects that you also need to fetch."
+    },
+    "target": {
+      "other": "Precis som :meth:`~django.db.models.query.QuerySet.select_related` hämtar :meth:`~django.db.models.query.QuerySet.prefetch_related` relaterade objekt, men med en annan strategi och bredare stöd. Metoden har lagts till i :class:`~django.db.models.query.QuerySet` och returnerar ett nytt ``QuerySet`` som hämtar de angivna relationerna i en omgång så snart frågan börjar utvärderas. Till skillnad från ``select_related`` gör den sammanfogningarna i Python och stöder bland annat många-till-många-relationer och ``GenericForeignKey``. Det kan lösa ett vanligt prestandaproblem där koden gör O(n) databasfrågor eller fler om varje objekt i det primära ``QuerySet`` har många relaterade objekt som också behöver hämtas."
+    },
+    "previous_target": {
+      "other": "I likhet med :meth:`~django.db.models.query.QuerySet.select_related` men med en annan strategi och bredare omfattning, har :meth:`~django.db.models.query.QuerySet.prefetch_related` lagts till i :class:`~django.db.models.query.QuerySet`. Den här metoden returnerar en ny ``QuerySet`` som kommer att hämta var och en av de angivna relaterade uppslagningarna i en enda batch så snart frågan börjar utvärderas. Till skillnad från ``select_related`` gör den sammanfogningarna i Python, inte i databasen, och stöder många-till-många-relationer, ``GenericForeignKey`` med mera. Detta gör att du kan åtgärda ett mycket vanligt prestandaproblem där din kod slutar göra O(n) databasförfrågningar (eller värre) om objekt på din primära ``QuerySet`` var och en har många relaterade objekt som du också behöver hämta."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b5c14e0f0347166d2d96a5db4ef7f4d3",
+    "source": {
+      "other": "HTML5 doctype"
+    },
+    "target": {
+      "other": "HTML5-dokumenttyp"
+    },
+    "previous_target": {
+      "other": "HTML5 doktyp"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c66d1c9c36e64017854f646a04b7b4bb",
+    "source": {
+      "other": "List filters in admin interface"
+    },
+    "target": {
+      "other": "Listfilter i administrationsgränssnittet"
+    },
+    "previous_target": {
+      "other": "Lista filter i administratörsgränssnittet"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8847158f2e5acf7709730913ceb33909",
+    "source": {
+      "other": "Prior to Django 1.4, the :mod:`~django.contrib.admin` app let you specify change list filters by specifying a field lookup, but it didn't allow you to create custom filters. This has been rectified with a simple API (previously used internally and known as \"FilterSpec\"). For more details, see the documentation for :attr:`~django.contrib.admin.ModelAdmin.list_filter`."
+    },
+    "target": {
+      "other": "Före Django 1.4 kunde appen :mod:`~django.contrib.admin` ange filter för ändringslistor genom fältuppslagningar, men egna filter gick inte att skapa. Det går nu med ett enkelt API som tidigare användes internt under namnet ”FilterSpec”. Se dokumentationen för :attr:`~django.contrib.admin.ModelAdmin.list_filter` för mer information."
+    },
+    "previous_target": {
+      "other": "Före Django 1.4 lät :mod:`~django.contrib.admin`-appen dig ange filter för ändringslistor genom att ange en fältuppslagning, men det tillät dig inte att skapa anpassade filter. Detta har korrigerats med ett enkelt API (tidigare använt internt och känt som \"FilterSpec\"). För mer information, se dokumentationen för :attr:`~django.contrib.admin.ModelAdmin.list_filter`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ed857a18fcbe115af6da16d737c985d3",
+    "source": {
+      "other": "Multiple sort in admin interface"
+    },
+    "target": {
+      "other": "Sortering på flera kolumner i administrationsgränssnittet"
+    },
+    "previous_target": {
+      "other": "Flera sorteringar i admin-gränssnittet"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a682ba6ef2daa24e842db39da34518f9",
+    "source": {
+      "other": "The admin change list now supports sorting on multiple columns. It respects all elements of the :attr:`~django.contrib.admin.ModelAdmin.ordering` attribute, and sorting on multiple columns by clicking on headers is designed to mimic the behavior of desktop GUIs. We also added a :meth:`~django.contrib.admin.ModelAdmin.get_ordering` method for specifying the ordering dynamically (i.e., depending on the request)."
+    },
+    "target": {
+      "other": "Administrationsgränssnittets ändringslista stöder nu sortering på flera kolumner. Den tar hänsyn till alla element i attributet :attr:`~django.contrib.admin.ModelAdmin.ordering`. När du klickar på kolumnrubriker för att sortera på flera kolumner efterliknar gränssnittet beteendet hos grafiska skrivbordsgränssnitt. Vi har också lagt till metoden :meth:`~django.contrib.admin.ModelAdmin.get_ordering` för att ange sorteringen dynamiskt, till exempel utifrån begäran."
+    },
+    "previous_target": {
+      "other": "Administratörens ändringslista stöder nu sortering på flera kolumner. Det respekterar alla element i attributet :attr:`~django.contrib.admin.ModelAdmin.ordering`, och sortering på flera kolumner genom att klicka på rubriker är utformad för att efterlikna beteendet hos skrivbords-GUI. Vi har också lagt till en :meth:`~django.contrib.admin.ModelAdmin.get_ordering`-metod för att ange sorteringen dynamiskt (dvs. beroende på begäran)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a913ab47e868096a56c9d22ebb03a70e",
+    "source": {
+      "other": "Two other new :class:`~django.contrib.admin.ModelAdmin` methods, :meth:`~django.contrib.admin.ModelAdmin.get_list_display` and :meth:`~django.contrib.admin.ModelAdmin.get_list_display_links` enable dynamic customization of fields and links displayed on the admin change list."
+    },
+    "target": {
+      "other": "Två andra nya :class:`~django.contrib.admin.ModelAdmin`-metoder, :meth:`~django.contrib.admin.ModelAdmin.get_list_display` och :meth:`~django.contrib.admin.ModelAdmin.get_list_display_links`, gör det möjligt att dynamiskt anpassa vilka fält och länkar som visas i administrationsgränssnittets ändringslista."
+    },
+    "previous_target": {
+      "other": "Två andra nya :class:`~django.contrib.admin.ModelAdmin`-metoder, :meth:`~django.contrib.admin.ModelAdmin.get_list_display` och :meth:`~django.contrib.admin.ModelAdmin.get_list_display_links` möjliggör dynamisk anpassning av fält och länkar som visas på adminändringslistan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:197e5edaef8580d5f26c4e763b969e56",
+    "source": {
+      "other": "Admin inlines respect user permissions"
+    },
+    "target": {
+      "other": "Inbäddade formulär i administrationsgränssnittet följer användarnas behörigheter"
+    },
+    "previous_target": {
+      "other": "Admin inlines respekterar användarnas behörigheter"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3488989211429dcf30c7c9f1b725c478",
+    "source": {
+      "other": "Admin inlines now only allow those actions for which the user has permission. For ``ManyToMany`` relationships with an auto-created intermediate model (which does not have its own permissions), the change permission for the related model determines if the user has the permission to add, change or delete relationships."
+    },
+    "target": {
+      "other": "Inbäddade formulär i administrationsgränssnittet tillåter nu bara de åtgärder som användaren har behörighet till. För ``ManyToMany``-relationer med en automatiskt skapad mellanmodell utan egna behörigheter avgör ändringsbehörigheten för den relaterade modellen om användaren får lägga till, ändra eller ta bort relationer."
+    },
+    "previous_target": {
+      "other": "Admin inlines tillåter nu endast de åtgärder som användaren har behörighet till. För ``ManyToMany``-relationer med en automatiskt skapad mellanliggande modell (som inte har sina egna behörigheter) avgör ändringsbehörigheten för den relaterade modellen om användaren har behörighet att lägga till, ändra eller ta bort relationer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4303fe59365692cd87852f0197bf1818",
+    "source": {
+      "other": "See the :doc:`cryptographic signing </topics/signing>` docs for more information."
+    },
+    "target": {
+      "other": "Mer information finns i dokumentationen om :doc:`kryptografisk signering </topics/signing>`."
+    },
+    "previous_target": {
+      "other": "Mer information finns i dokumenten :doc:`cryptographic signing </topics/signing>`."
+    },
+    "readback_verified": true
   }
 ]
