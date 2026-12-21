@@ -56587,5 +56587,96 @@
       "other": "Undvik att använda :attr:`~Field.null` på strängbaserade fält som :class:`CharField` och :class:`TextField`. Django-konventionen är att använda en tom sträng, inte ``NULL``, som \"inga data\"-tillstånd för strängbaserade fält. Om ett strängbaserat fält har ``null=False`` kan tomma strängar fortfarande sparas för \"inga data\". Om ett strängbaserat fält har ``null=True``, betyder det att det har två möjliga värden för \"no data\": ``NULL`` och den tomma strängen. I de flesta fall är det överflödigt att ha två möjliga värden för \"no data\". Ett undantag är när en :class:`CharField` har både ``unique=True`` och ``blank=True`` inställda. I den här situationen krävs ``null=True`` för att undvika brott mot unika begränsningar när flera objekt med tomma värden sparas."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8c5fa8ddfb290d4729576ead9f764cd7",
+    "source": {
+      "other": "Supplying missing values"
+    },
+    "target": {
+      "other": "Ange värden som saknas"
+    },
+    "previous_target": {
+      "other": "Tillhandahållande av saknade värden"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8a5d3022de0b9de3a77c237d06e98115",
+    "source": {
+      "other": "``blank=True`` can be used with fields having ``null=False``, but this will require implementing :meth:`~django.db.models.Model.clean` on the model in order to programmatically supply any missing values."
+    },
+    "target": {
+      "other": "``blank=True`` kan användas med fält som har ``null=False``, men då måste du implementera :meth:`~django.db.models.Model.clean` på modellen för att programmässigt ange värden som saknas."
+    },
+    "previous_target": {
+      "other": "``blank=True`` kan användas med fält som har ``null=False``, men detta kommer att kräva implementering av :meth:`~django.db.models.Model.clean` på modellen för att programmatiskt tillhandahålla eventuella saknade värden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1fe5e43c78ba5704891cb4515794cbfb",
+    "source": {
+      "other": "A mapping or iterable in the format described below to use as choices for this field. If choices are given, they're enforced by :ref:`model validation <validating-objects>` and the default form widget will be a select box with these choices instead of the standard text field."
+    },
+    "target": {
+      "other": "En mappning eller iterabel i formatet som beskrivs nedan, med val för det här fältet. Om val anges kontrolleras de vid :ref:`modellvalidering <validating-objects>` och standardwidgeten i formuläret blir en listruta med dessa val i stället för det vanliga textfältet."
+    },
+    "previous_target": {
+      "other": "En mappning eller iterabel i det format som beskrivs nedan för att användas som val för detta fält. Om val anges, verkställs de av :ref:`modellvalidering <validating-objects>` och standardformulärwidgeten kommer att vara en valbox med dessa val istället för standardtextfältet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a9d0aa33544f69445236fe1c89e6e27f",
+    "source": {
+      "other": "If a mapping is given, the key element is the actual value to be set on the model, and the second element is the human readable name. For example::"
+    },
+    "target": {
+      "other": "Om en mappning anges är nyckeln det faktiska värde som ska anges i modellen och det andra elementet är namnet som visas för användaren. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Om en mappning anges är nyckelelementet det faktiska värde som ska anges i modellen och det andra elementet är det lättlästa namnet. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dfb70d2eb0fec419f02c78318c0105a8",
+    "source": {
+      "other": "You can also pass a :term:`sequence` consisting itself of iterables of exactly two items (e.g. ``[(A1, B1), (A2, B2), …]``). The first element in each tuple is the actual value to be set on the model, and the second element is the human-readable name. For example::"
+    },
+    "target": {
+      "other": "Du kan också skicka en :term:`sequence` som består av iterabler med exakt två element (t.ex. ``[(A1, B1), (A2, B2), …]``). Det första elementet i varje tupel är det faktiska värde som ska anges i modellen och det andra är namnet som visas för användaren. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Du kan också skicka en :term:`sequence` som i sig består av iterabler med exakt två element (t.ex. ``[(A1, B1), (A2, B2), ...]``). Det första elementet i varje tupel är det faktiska värde som ska anges i modellen, och det andra elementet är det mänskligt läsbara namnet. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5310d373334f7e10a95be060a568ba2c",
+    "source": {
+      "other": "``choices`` can also be defined as a callable that expects no arguments and returns any of the formats described above. For example::"
+    },
+    "target": {
+      "other": "``choices`` kan också definieras som ett anropsbart objekt som inte tar några argument och returnerar något av formaten ovan. Till exempel::"
+    },
+    "previous_target": {
+      "other": "``choices`` kan också definieras som en callable som inte förväntar sig några argument och som returnerar något av de format som beskrivs ovan. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bb8b5796b96b920093cbe2632e06487d",
+    "source": {
+      "other": "Passing a callable for ``choices`` can be particularly handy when, for example, the choices are:"
+    },
+    "target": {
+      "other": "Att skicka ett anropsbart objekt för ``choices`` kan vara särskilt praktiskt när valen exempelvis är:"
+    },
+    "previous_target": {
+      "other": "Att skicka en callable för ``choices`` kan vara särskilt praktiskt när, till exempel, alternativen är:"
+    },
+    "readback_verified": true
   }
 ]
