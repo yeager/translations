@@ -94807,5 +94807,148 @@
       "other": "Om det behövs kan du tillfälligt inaktivera auto-escaping med :func:`~django.utils.safestring.mark_safe` eller :ttag:`{% autoescape off %} <autoescape>`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1921876a5d3b0c289d44477a5209377f",
+    "source": {
+      "other": "``CacheMiddleware`` and ``UpdateCacheMiddleware`` used to provide a way to cache requests only if they weren't made by a logged-in user. This mechanism was largely ineffective because the middleware correctly takes into account the ``Vary: Cookie`` HTTP header, and this header is being set on a variety of occasions, such as:"
+    },
+    "target": {
+      "other": "``CacheMiddleware`` och ``UpdateCacheMiddleware`` kunde tidigare mellanlagra begäranden enbart om de inte gjordes av en inloggad användare. Mekanismen var till stor del ineffektiv eftersom mellanprogrammet korrekt tar hänsyn till HTTP-huvudet ``Vary: Cookie``, som sätts i flera situationer, exempelvis när man"
+    },
+    "previous_target": {
+      "other": "``CacheMiddleware`` och ``UpdateCacheMiddleware`` brukade tillhandahålla ett sätt att cacha förfrågningar endast om de inte gjordes av en inloggad användare. Denna mekanism var i stort sett ineffektiv eftersom mellanvaran korrekt tar hänsyn till ``Vary: Cookie`` HTTP header, och denna header ställs in vid en mängd olika tillfällen, t.ex:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0b99c10dd7bcfb454ea572d8a13e4af3",
+    "source": {
+      "other": "accessing the session, or"
+    },
+    "target": {
+      "other": "kommer åt sessionen eller"
+    },
+    "previous_target": {
+      "other": "komma åt sessionen, eller"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3ac82b65c668c46379414a33d6580305",
+    "source": {
+      "other": "using CSRF protection, which is turned on by default, or"
+    },
+    "target": {
+      "other": "använder CSRF-skydd, som är aktiverat som standard, eller"
+    },
+    "previous_target": {
+      "other": "med hjälp av CSRF-skydd, som är aktiverat som standard, eller"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:03a25dd6d3648184e3e6ebf386a50433",
+    "source": {
+      "other": "using a client-side library which sets cookies, like `Google Analytics`__."
+    },
+    "target": {
+      "other": "använder ett bibliotek på klientsidan som sätter kakor, exempelvis `Google Analytics`__."
+    },
+    "previous_target": {
+      "other": "använder ett bibliotek på klientsidan som ställer in cookies, som `Google Analytics`__."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ba9f1586f33b88516ce46cdaf10e5a38",
+    "source": {
+      "other": "Because of intractable ordering problems between :class:`~django.middleware.common.CommonMiddleware` and :class:`~django.middleware.locale.LocaleMiddleware`, this feature was split out into a new middleware: :class:`~django.middleware.common.BrokenLinkEmailsMiddleware`."
+    },
+    "target": {
+      "other": "På grund av svårlösta problem med ordningen mellan :class:`~django.middleware.common.CommonMiddleware` och :class:`~django.middleware.locale.LocaleMiddleware` flyttades funktionen till ett nytt mellanprogram, :class:`~django.middleware.common.BrokenLinkEmailsMiddleware`."
+    },
+    "previous_target": {
+      "other": "På grund av svårlösta ordningsproblem mellan :class:`~django.middleware.common.CommonMiddleware` och :class:`~django.middleware.locale.LocaleMiddleware`, delades denna funktion upp i en ny middleware: :class:`~django.middleware.common.BrokenLinkEmailsMiddleware`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d104822543d6c56aa3ed835d8de2f8db",
+    "source": {
+      "other": "``Model._meta.module_name`` was renamed to ``model_name``. Despite being a private API, it will go through a regular deprecation path."
+    },
+    "target": {
+      "other": "``Model._meta.module_name`` döptes om till ``model_name``. Trots att det är ett privat API följer det den vanliga utfasningsprocessen."
+    },
+    "previous_target": {
+      "other": "``Model._meta.module_name`` döptes om till ``model_name``. Trots att det är ett privat API kommer det att gå igenom en vanlig deprecation-väg."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2225dc8976fa46b2e9fe713893c10997",
+    "source": {
+      "other": "``get_(add|change|delete)_permission`` model _meta methods"
+    },
+    "target": {
+      "other": "Modellmetoderna _meta för ``get_(add|change|delete)_permission``"
+    },
+    "previous_target": {
+      "other": "``get_(add|change|delete)_permission`` modell _meta metoder"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0bfe24eae76ab532426bee5c227edb26",
+    "source": {
+      "other": "``Model._meta.get_(add|change|delete)_permission`` methods were deprecated. Even if they were not part of the public API they'll also go through a regular deprecation path. You can replace them with ``django.contrib.auth.get_permission_codename('action', Model._meta)`` where ``'action'`` is ``'add'``, ``'change'``, or ``'delete'``."
+    },
+    "target": {
+      "other": "Metoderna ``Model._meta.get_(add|change|delete)_permission`` har fasats ut. Även om de inte ingick i det offentliga API:et följer de den vanliga utfasningsprocessen. Du kan ersätta dem med ``django.contrib.auth.get_permission_codename('action', Model._meta)``, där ``'action'`` är ``'add'``, ``'change'`` eller ``'delete'``."
+    },
+    "previous_target": {
+      "other": "metoderna ``Model._meta.get_(add|change|delete)_permission`` utrangerades. Även om de inte var en del av det offentliga API:et kommer de också att gå igenom en vanlig deprecation-väg. Du kan ersätta dem med ``django.contrib.auth.get_permission_codename('action', Model._meta)`` där ``'action'`` är ``'add'``, ``'change'`` eller ``'delete'``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d1db04c397741464ab26904de95c0a9d",
+    "source": {
+      "other": "``get_query_set`` and similar methods renamed to ``get_queryset``"
+    },
+    "target": {
+      "other": "``get_query_set`` och liknande metoder har döpts om till ``get_queryset``"
+    },
+    "previous_target": {
+      "other": "``get_query_set`` och liknande metoder byter namn till ``get_queryset``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a70ff414b86f4722ef3be21545a9ad59",
+    "source": {
+      "other": "In the general case of a custom manager that both implements its own ``get_queryset`` method and calls that method, and needs to work with older Django versions, and libraries that have not been updated yet, it is useful to define a ``get_queryset_compat`` method as below and use it internally to your manager::"
+    },
+    "target": {
+      "other": "För en anpassad hanterare som både implementerar och anropar sin egen ``get_queryset`` och behöver fungera med äldre Django-versioner och bibliotek som ännu inte uppdaterats är det praktiskt att definiera en metod ``get_queryset_compat`` enligt nedan och använda den internt i hanteraren::"
+    },
+    "previous_target": {
+      "other": "I det allmänna fallet med en anpassad manager som både implementerar sin egen metod ``get_queryset`` och anropar den metoden, och behöver arbeta med äldre Django-versioner och bibliotek som inte har uppdaterats ännu, är det användbart att definiera en ``get_queryset_compat``-metod enligt nedan och använda den internt i din manager::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:afc62a3d96dbc7c091e2ce9a7683e85b",
+    "source": {
+      "other": "The URLconf ``django.conf.urls.shortcut`` was also deprecated. If you're including it in an URLconf, simply replace::"
+    },
+    "target": {
+      "other": "URLconf ``django.conf.urls.shortcut`` fasades också ut. Om du inkluderar den i en URLconf ersätter du helt enkelt::"
+    },
+    "previous_target": {
+      "other": "URLconf ``django.conf.urls.shortcut`` var också föråldrad. Om du inkluderar den i en URLconf, ersätt helt enkelt::"
+    },
+    "readback_verified": true
   }
 ]
