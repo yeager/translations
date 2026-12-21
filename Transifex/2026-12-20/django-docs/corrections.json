@@ -62905,5 +62905,109 @@
       "other": "Genom att använda ``update()`` förhindras också ett tävlingsförhållande där något kan ändras i din databas under den korta tidsperioden mellan laddning av objektet och anrop av ``save()``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8887622ed76d6757ec0afd1786d0512a",
+    "source": {
+      "other": "MySQL does not support self-select updates"
+    },
+    "target": {
+      "other": "MySQL stöder inte uppdateringar som väljer från samma tabell"
+    },
+    "previous_target": {
+      "other": "MySQL stöder inte självvalda uppdateringar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cf5e88bbdcbf38844f46b44d851f9ce8",
+    "source": {
+      "other": "On MySQL, ``QuerySet.update()`` may execute a ``SELECT`` followed by an ``UPDATE`` instead of a single ``UPDATE`` when filtering on related tables, which can introduce a race condition if concurrent changes occur between the queries. To ensure atomicity, consider using transactions or avoiding such filter conditions on MySQL."
+    },
+    "target": {
+      "other": "I MySQL kan ``QuerySet.update()`` köra en ``SELECT`` följd av en ``UPDATE`` i stället för en enda ``UPDATE`` när du filtrerar på relaterade tabeller. Det kan leda till ett kapplöpningstillstånd om samtidiga ändringar sker mellan frågorna. För att säkerställa atomicitet bör du överväga att använda transaktioner eller undvika sådana filtervillkor i MySQL."
+    },
+    "previous_target": {
+      "other": "På MySQL kan ``QuerySet.update()`` exekvera en ``SELECT`` följt av en ``UPDATE`` istället för en enda ``UPDATE`` vid filtrering på relaterade tabeller, vilket kan införa ett tävlingsvillkor om samtidiga ändringar sker mellan frågorna. För att säkerställa atomicitet bör du överväga att använda transaktioner eller undvika sådana filtervillkor på MySQL."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:463cfa74d1816754bc0dd19e775454b6",
+    "source": {
+      "other": "Finally, realize that ``update()`` does an update at the SQL level and, thus, method :ref:`does not call<methods-not-called-on-bulk-operations>` any ``save()`` methods on your models, nor does it emit the :attr:`~django.db.models.signals.pre_save` or :attr:`~django.db.models.signals.post_save` signals (which are a consequence of calling :meth:`Model.save() <django.db.models.Model.save>`). If you want to update a bunch of records for a model that has a custom :meth:`~django.db.models.Model.save` method, loop over them and call :meth:`~django.db.models.Model.save`, like this::"
+    },
+    "target": {
+      "other": "Tänk slutligen på att ``update()`` uppdaterar på SQL-nivå och därför :ref:`inte anropar <methods-not-called-on-bulk-operations>` några ``save()``-metoder på modellerna. Den skickar inte heller signalerna :attr:`~django.db.models.signals.pre_save` eller :attr:`~django.db.models.signals.post_save`, som annars följer av ett anrop till :meth:`Model.save() <django.db.models.Model.save>`. Om du vill uppdatera en grupp poster för en modell med en egen :meth:`~django.db.models.Model.save`-metod itererar du över dem och anropar :meth:`~django.db.models.Model.save` så här::"
+    },
+    "previous_target": {
+      "other": "Tänk slutligen på att ``update()`` gör en uppdatering på SQL-nivå och därför :ref:`inte anropar<methods-not-called-on-bulk-operations>` några metoder ``save()`` på dina modeller och inte heller skickar signalerna :attr:`~django.db.models.signals.pre_save` eller :attr:`~django.db.models.signals.post_save` (som är en följd av att anropa :meth:`Model.save() <django.db.models.Model.save>`). Om du vill uppdatera en grupp poster för en modell som har en anpassad metod :meth:`~django.db.models.Model.save` ska du iterera över dem och anropa :meth:`~django.db.models.Model.save`, så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:304df1b41e0e075b6740010948759633",
+    "source": {
+      "other": "Ordered queryset"
+    },
+    "target": {
+      "other": "Sorterad frågemängd"
+    },
+    "previous_target": {
+      "other": "Beställd queryset"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:be8ba67b437b7e4d12da513a47aff44f",
+    "source": {
+      "other": "Chaining ``order_by()`` with ``update()`` is supported only on MariaDB and MySQL, and is ignored for different databases. This is useful for updating a unique field in the order that is specified without conflicts. For example::"
+    },
+    "target": {
+      "other": "Att kedja ``order_by()`` med ``update()`` stöds bara i MariaDB och MySQL och ignoreras i andra databaser. Det är användbart när du vill uppdatera ett unikt fält i angiven ordning utan konflikter. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Att kedja ``order_by()`` med ``update()`` stöds endast av MariaDB och MySQL, och ignoreras för andra databaser. Detta är användbart för att uppdatera ett unikt fält i den ordning som anges utan konflikter. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b1f24648997fde9bd3f656097bbc0297",
+    "source": {
+      "other": "The ``delete()`` is applied instantly. You cannot call ``delete()`` on a :class:`.QuerySet` that has had a slice taken or can otherwise no longer be filtered."
+    },
+    "target": {
+      "other": "``delete()`` tillämpas omedelbart. Du kan inte anropa ``delete()`` på en :class:`.QuerySet` som har indexerats med en skiva eller av annat skäl inte längre kan filtreras."
+    },
+    "previous_target": {
+      "other": "``Delete()`` tillämpas omedelbart. Du kan inte anropa ``delete()`` på en :class:`.QuerySet` som har fått en slice tagen eller på annat sätt inte längre kan filtreras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c3d6bf74ba6463dacee72a756e48c480",
+    "source": {
+      "other": "By default, Django's :class:`~django.db.models.ForeignKey` emulates the SQL constraint ``ON DELETE CASCADE`` — in other words, any objects with foreign keys pointing at the objects to be deleted will be deleted along with them. For example:"
+    },
+    "target": {
+      "other": "Som standard emulerar Djangos :class:`~django.db.models.ForeignKey` SQL-begränsningen ``ON DELETE CASCADE``. Alla objekt med främmande nycklar som pekar på de objekt som ska tas bort tas alltså bort tillsammans med dem. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Som standard emulerar Djangos :class:`~django.db.models.ForeignKey` SQL-begränsningen ``ON DELETE CASCADE`` - med andra ord kommer alla objekt med utländska nycklar som pekar på de objekt som ska raderas att raderas tillsammans med dem. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:27deee07e8e4773cf44bec07d5e31d42",
+    "source": {
+      "other": "The ``delete()`` method does a bulk delete and :ref:`does not call <methods-not-called-on-bulk-operations>` any ``delete()`` methods on your models. It does, however, emit the :data:`~django.db.models.signals.pre_delete` and :data:`~django.db.models.signals.post_delete` signals for all deleted objects (including cascaded deletions). Signals won't be sent when ``DB_CASCADE`` is used. Also, ``delete()`` doesn't return information about objects deleted from database variants (``DB_*``) of the :attr:`~django.db.models.ForeignKey.on_delete` argument, e.g. ``DB_CASCADE``."
+    },
+    "target": {
+      "other": "Metoden ``delete()`` tar bort objekt i bulk och :ref:`anropar inte <methods-not-called-on-bulk-operations>` några ``delete()``-metoder på dina modeller. Den skickar däremot signalerna :data:`~django.db.models.signals.pre_delete` och :data:`~django.db.models.signals.post_delete` för alla borttagna objekt, även de som tas bort genom kaskadradering. När ``DB_CASCADE`` används skickas inga signaler. Dessutom returnerar ``delete()`` ingen information om objekt som tagits bort genom databasvarianter (``DB_*``) av argumentet :attr:`~django.db.models.ForeignKey.on_delete`, till exempel ``DB_CASCADE``."
+    },
+    "previous_target": {
+      "other": "Metoden ``delete()`` utför en bulkradering och :ref:`anropar inte <methods-not-called-on-bulk-operations>` några ``delete()``-metoder för dina modeller. Den skickar dock signalerna :data:`~django.db.models.signals.pre_delete` och :data:`~django.db.models.signals.post_delete` för alla borttagna objekt (inklusive kaskadborttagningar). Signaler skickas inte när ``DB_CASCADE`` används. Dessutom returnerar ``delete()`` inte information om objekt som tagits bort av databasvarianter (``DB_*``) för argumentet :attr:`~django.db.models.ForeignKey.on_delete`, t.ex. ``DB_CASCADE``."
+    },
+    "readback_verified": true
   }
 ]
