@@ -1,0 +1,778 @@
+1:
+  1:
+    name: '{print}'
+    explanation: Skriv ut någonting med `{print}`.
+    demo_code: '{print} Hej och välkommen till Hedy!'
+  2:
+    name: '{ask}'
+    explanation: Fråga något med `{ask}`.
+    demo_code: '{ask} Vilken är din favoritfärg?'
+  3:
+    name: '{answer}'
+    explanation: Repetera något med `{answer}`.
+    demo_code: '{ask} Vilken sport tycker du bäst om?
+
+      {print} so your favorite sport is {answer}'
+  4:
+    name: '{play}'
+    explanation: Spela en musikalisk not med `{play}` .
+    demo_code: '{play} C5'
+  5:
+    name: '{forward}'
+    explanation: Rita en linje med `{forward}`.
+    demo_code: '{forward} 100'
+  6:
+    name: '{turn}'
+    explanation: Sväng ritsköldpaddan med `{turn}`.
+    demo_code: '{forward} 25
+
+      {turn} {left}
+
+      {forward} 25
+
+      {turn} {right}'
+2:
+  1:
+    name: '{is}'
+    explanation: För att använda ett ord i programmet kan du namnge det med `{is}`. Du kan välja namnet själv.
+    demo_code: 'name {is} Hedy
+
+      {print} welcome name'
+  2:
+    name: '{ask}'
+    explanation: Fråga något med `{ask}`. Se upp! Du måste använda en variabel med `{is}`.
+    demo_code: 'sport {is} {ask} Vilken sport tycker du bäst om?
+
+      {print} sport is your favorite!'
+  3:
+    name: '{sleep}'
+    explanation: Med `{sleep}`,kan du låta Hedy pausa i en (par) sekund.
+    demo_code: '{sleep} 3'
+  4:
+    name: '{turn} 90'
+    explanation: Istället för bara `{right}` och `{left}` kan du nu göra alla grader möjliga.
+    demo_code: '{forward} 100
+
+      {turn} 90
+
+      {forward} 100
+
+      {turn} -90'
+  5:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: '`{print}`, `{play}`, `{forward}`'
+    demo_code: '# skriv ut
+
+      {print} hej världen 🌍
+
+      # spela
+
+      {play} C5
+
+      # framåt
+
+      {forward} 100'
+3:
+  1:
+    name: Gör en lista med {is}
+    explanation: Gör en lista med `{is}` .
+    demo_code: animals {is} duck, dog, rhino
+  2:
+    name: Välj slumpmässig
+    explanation: Välj ett slumpmässigt ord från en grupp med `{at}` och `{random}`.
+    demo_code: 'animals {is} duck, dog, rhino
+
+      {print} animals {at} {random}'
+  3:
+    name: '{add}'
+    explanation: '`{add}` lägg till en sak `{to_list}` en lista.'
+    demo_code: 'animals {is} duck, dog, rhino
+
+      {add} cat {to_list} animals'
+  4:
+    name: '{remove}'
+    explanation: '`{remove}` en sak `{from}` en lista.'
+    demo_code: 'animals {is} duck, dog, rhino
+
+      {remove} dog {from} animals'
+  5:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: '`{print}`, `{is}`, `{ask}`, `{play}`, `{turn}`, `{forward}`, `{sleep}`'
+    demo_code: '# skriv ut
+
+      {print} hej världen 🌍
+
+      # är
+
+      name {is} Hedy
+
+      # fråga
+
+      sport {is} {ask} Vilken sport tycker du bäst om?
+
+
+      # spela
+
+      {play} C5
+
+      # sväng
+
+      {turn} 90
+
+      # framåt
+
+      {forward} 100
+
+      # sov
+
+      {sleep} 3'
+4:
+  1:
+    name: '{print}'
+    explanation: Skriv exakt med hjälp av citationstecken.
+    demo_code: '{print} ''Hej och välkommen till Hedy.'''
+  2:
+    name: '{is}'
+    explanation: Namnge en text och `{print}` utan citationstecken.
+    demo_code: 'name {is} Hedy
+
+      {print} ''my name is '' name'
+  3:
+    name: '{ask}'
+    explanation: Fråga något med `{ask}`.
+    demo_code: 'sport {is} {ask} ''Vilken sport tycker du bäst om?''
+
+      {print} ''Jag gillar '' sport '' också!'''
+  4:
+    name: '{print} med dubbla citattecken'
+    explanation: Ibland behöver du använda en apostrophe i texten som du vill skriva ut. Då kan du använda dubbla citattecken.
+    demo_code: '{print} "Hi! I''m Hedy!"'
+  5:
+    name: '{clear}'
+    explanation: Rensa skärmen med `{clear}` .
+    demo_code: '{clear}'
+  6:
+    name: '{color} röd'
+    explanation: Använd `{color}` för att göra sköldpaddan dra i en annan färg.
+    demo_code: '{color} red
+
+      {forward} 100'
+  7:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: '`{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+    demo_code: '# lista
+
+      animals {is} duck, dog, rhino
+
+      # på måfå
+
+      {print} animals {at} {random}
+
+      # lägg till i listan
+
+      {add} cat {to_list} animals
+
+      # remove from list
+
+      {remove} dog {from} animals
+
+
+      # spela
+
+      {play} C5
+
+      # sväng
+
+      {turn} 90
+
+      # framåt
+
+      {forward} 100
+
+      # sov
+
+      {sleep} 3'
+5:
+  1:
+    name: '{if}'
+    explanation: Gör ett val med `{if}` .
+    demo_code: 'favorite_color {is} orange
+
+      {if} favorite_color {is} green {print} ''fint!'''
+  2:
+    name: '{else}'
+    explanation: Använd `{else}` med `{if}` .
+    demo_code: 'favorite_color {is} orange
+
+      {if} favorite_color {is} green {print} ''fint!''
+
+      {else} {print} ''meh'''
+  3:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: '`{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+    demo_code: '# är
+
+      name {is} Hedy
+
+      # skriv ut
+
+      {print} ''jag heter '' name
+
+      # fråga
+
+      sport {is} {ask} ''Vilken sport tycker du bäst om?''
+
+
+
+      # lista
+
+      animals {is} duck, dog, rhino
+
+      # på måfå
+
+      {print} animals {at} {random}
+
+      # lägg till i listan
+
+      {add} cat {to_list} animals
+
+      # remove from list
+
+      {remove} dog {from} animals
+
+
+      # spela
+
+      {play} C5
+
+      # sväng
+
+      {turn} 90
+
+      # framåt
+
+      {forward} 100
+
+      # färg
+
+      {color} red
+
+      # sov
+
+      {sleep} 3
+
+      # clear
+
+      {clear}'
+6:
+  1:
+    name: '{elif}'
+    explanation: Lägg till ett tredje alternativ till `{if}` och `{else}` med `{elif}` .
+    demo_code: 'favorite_color {is} orange
+
+      {if} favorite_color {is} green
+
+      {print} ''fint!''
+
+      {elif} favorite_color {is} pink
+
+      {print} ''inte illa!''
+
+      {else}
+
+      {print} ''meh'''
+  2:
+    name: '{in}'
+    explanation: Kontrollera om elementen finns i en lista.
+    demo_code: 'pretty_colors {is} green, yellow
+
+      favorite_color {is} orange
+
+      {if} favorite_color {in} pretty_colors
+
+      {print} ''fint!''
+
+      {else}
+
+      {print} ''meh'''
+  3:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: '`{if}`, `{else}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+    demo_code: '# om
+
+      favorite_color {is} orange
+
+      {if} favorite_color {is} green
+
+      {print} ''fint!''
+
+      # annars
+
+      {else}
+
+      {print} ''meh''
+
+
+      # är
+
+      name {is} Hedy
+
+      # skriv ut
+
+      {print} ''jag heter '' name
+
+      # fråga
+
+      sport {is} {ask} ''Vilken sport tycker du bäst om?''
+
+
+      # lista
+
+      animals {is} duck, dog, rhino
+
+      # på måfå
+
+      {print} animals {at} {random}
+
+      # lägg till i listan
+
+      {add} cat {to_list} animals
+
+      # remove from list
+
+      {remove} dog {from} animals
+
+
+      # spela
+
+      {play} C5
+
+      # sväng
+
+      {turn} 90
+
+      # framåt
+
+      {forward} 100
+
+      # färg
+
+      {color} red
+
+      # sov
+
+      {sleep} 3
+
+      # clear
+
+      {clear}'
+7:
+  1:
+    name: Matematik
+    explanation: Du kan använda dessa matematiska symboler för att beräkna i Hedy
+    demo_code: '{print} ''5 plus 5 is '' 5 + 5
+
+      {print} ''5 minus 5 is '' 5 - 5
+
+      {print} ''5 times 5 is '' 5 * 5
+
+      {print} ''5 divided by 5 is '' 5 / 5'
+  2:
+    name: = symbol
+    explanation: 'Istället för {is} kan du använda = symbolen, när du ställer in en variabel eller gör en lista. Observera: Vi använder inte =-symbolen i om-utgåvor.'
+    demo_code: 'color = orange
+
+      {if} color {is} green
+
+      {print} ''fint!'''
+  3:
+    name: Decimala tal
+    explanation: Använd en punkt i decimaltalen
+    demo_code: '{print} 2.5 + 2.5'
+  4:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: '`{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+    demo_code: 'pretty_colors = green, yellow
+
+      favorite_color = orange
+
+      # om och i
+
+      {if} favorite_color {in} pretty_colors
+
+      {print} ''fint!''
+
+      # elif
+
+      {elif} favorite_color {is} pink
+
+      {print} ''inte illa!''
+
+      # annars
+
+      {else}
+
+      {print} ''meh''
+
+
+      # är
+
+      name = Hedy
+
+      # skriv ut
+
+      {print} ''jag heter '' name
+
+      # fråga
+
+      sport = {ask} ''Vilken sport tycker du bäst om?''
+
+
+      # lista
+
+      animals = duck, dog, rhino
+
+      # på måfå
+
+      {print} animals {at} {random}
+
+      # lägg till i listan
+
+      {add} cat {to_list} animals
+
+      # remove from list
+
+      {remove} dog {from} animals
+
+
+      # spela
+
+      {play} C5
+
+      # sväng
+
+      {turn} 90
+
+      # framåt
+
+      {forward} 100
+
+      # färg
+
+      {color} red
+
+      # sov
+
+      {sleep} 3
+
+      # clear
+
+      {clear}'
+8:
+  1:
+    name: '{repeat} 3 {times}'
+    explanation: Upprepa en rad kod flera gånger
+    demo_code: '{repeat} 3 {times} {print} ''Hej!'''
+  2:
+    name: '{repeat} med variabel'
+    explanation: Du kan använda en variabel med en {repeat} .
+    demo_code: 'people = 3
+
+      {repeat} people {times} sport = {ask} ''Vilken sport tycker du bäst om?'''
+  3:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: '`{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+    demo_code: '# är
+
+      pretty_colors = green, yellow
+
+      favorite_color = orange
+
+      # if in
+
+      {if} favorite_color {in} pretty_colors
+
+      {print} ''fint!''
+
+      # elif
+
+      {elif} favorite_color {is} pink
+
+      {print} ''inte illa!''
+
+      # annars
+
+      {else}
+
+      {print} ''meh''
+
+
+      # är
+
+      name = Hedy
+
+      # skriv ut
+
+      {print} ''jag heter '' name
+
+      # fråga
+
+      sport = {ask} ''Vilken sport tycker du bäst om?''
+
+
+      # lista
+
+      animals = duck, dog, rhino
+
+      # på måfå
+
+      {print} animals {at} {random}
+
+      # lägg till i listan
+
+      {add} cat {to_list} animals
+
+      # remove from list
+
+      {remove} dog {from} animals
+
+
+      # spela
+
+      {play} C5
+
+      # sväng
+
+      {turn} 90
+
+      # framåt
+
+      {forward} 100
+
+      # färg
+
+      {color} red
+
+      # sov
+
+      {sleep} 3
+
+      # clear
+
+      {clear}
+
+
+      # math
+
+      {print} ''5 plus 5 is '' 5 + 5
+
+      {print} ''5 minus 5 is '' 5 - 5
+
+      {print} ''5 times 5 is '' 5 * 5
+
+      {print} ''5 divided by 5 is '' 5 / 5'
+9:
+  1:
+    name: '{if} med flera rader'
+    explanation: Fråga efter svaret på en addition med `{ask}` och se om det är korrekt. Nu skriver vi ut två rader.
+    demo_code: "answer = {ask} 'What is 10 plus 10?'\n{if} answer {is} 20\n    {print} 'Well done!!'\n    {print} 'The answer is indeed' answer\n{else}\n    {print} 'Wrong'\n    {print} 'The answer is 20'"
+  2:
+    name: '{repeat} med flera rader'
+    explanation: Upprepa flera rader.
+    demo_code: "{repeat} 3 {times}\n    {print} 'Hej!'"
+  3:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: '`{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+    demo_code: "# är\npretty_colors = green, yellow\nfavorite_color = orange\n# if in\n{if} favorite_color {in} pretty_colors\n    {print} 'fint!'\n# elif\n{elif} favorite_color {is} pink\n    {print} 'inte illa!'\n# annars\n{else}\n    {print} 'meh'\n\n# är\nname = Hedy\n# skriv ut\n{print} 'jag heter ' name\n# fråga\nsport = {ask} 'Vilken sport tycker du bäst om?'\n\n# lista\nanimals = duck, dog, rhino\n# på måfå\n{print} animals {at} {random}\n# lägg till i listan\n{add} cat {to_list} animals\n# remove from list\n{remove} dog {from} animals\n\n# spela\n{play} C5\n# sväng\n{turn} 90\n# framåt\n{forward} 100\n# färg\n{color} red\n# sov\n{sleep} 3\n# clear\n{clear}\n\n# math\n{print} '5 plus 5 is ' 5 + 5\n{print} '5 minus 5 is ' 5 - 5\n{print} '5 times 5 is ' 5 * 5\n{print} '5 divided by 5 is ' 5 / 5"
+10:
+  1:
+    name: Boning omräkning
+    explanation: Att sätta en `{if}` inuti en annan `{if}`, kallas häckning. Tänk på indenteringen!
+    demo_code: "continue = {ask} 'Do you want to continue?'\n{if} continue {is} yes\n    sure = {ask} 'Are you sure?'\n    {if} sure {is} yes\n        {print} 'We will continue'\n    {else}\n        {print} 'You are not sure'\n{else}\n    {print} 'You do not want to continue'"
+  2:
+    name: Uppehållsrepetition
+    explanation: Du kan också bo upprepar, eller kombinera om och upprepar. Tänk på indenteringen!
+    demo_code: "{repeat} 3 {times}\n    order = {ask} 'What would you like to order?'\n    {if} order {is} pizza\n        {print} 'Yammie'\n    {else}\n        {print} 'pizza is better!'"
+  3:
+    name: '{and}'
+    explanation: Använd `{and}` för att kontrollera om två påståenden är sanna.
+    demo_code: "favorite_color = orange\nfavorite_number = 7\n{if} favorite_color {is} green {and} favorite_number {is} 7\n    {print} 'That is the best combination!'"
+  4:
+    name: '{or}'
+    explanation: Använd `{or}` för att kontrollera om minst ett av angivelserna är sant.
+    demo_code: "{print} 'To enter this haunted house you need to be older than 14 years old, or have a supervising adult with you.'\nage = {ask} 'Are you 14 years old or older?'\nadult = {ask} 'Is there a supervising adult with you?'\n{if} age {is} yes {or} adult {is} yes\n    {print} 'Have fun in this haunted house!'\n{else}\n    {print} 'Sorry, this haunted house is not suited for you.'"
+  5:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: '`{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+    demo_code: "# är\npretty_colors = green, yellow\nfavorite_color = orange\n# if in\n{if} favorite_color {in} pretty_colors\n    {print} 'fint!'\n# elif\n{elif} favorite_color {is} pink\n    {print} 'inte illa!'\n# annars\n{else}\n    {print} 'meh'\n\n# är\nname = Hedy\n# skriv ut\n{print} 'jag heter ' name\n# fråga\nsport = {ask} 'Vilken sport tycker du bäst om?'\n\n# lista\nanimals = duck, dog, rhino\n# på måfå\n{print} animals {at} {random}\n# lägg till i listan\n{add} cat {to_list} animals\n# remove from list\n{remove} dog {from} animals\n\n# spela\n{play} C5\n# sväng\n{turn} 90\n# framåt\n{forward} 100\n# färg\n{color} red\n# sov\n{sleep} 3\n# clear\n{clear}\n\n# math\n{print} '5 plus 5 is ' 5 + 5\n{print} '5 minus 5 is ' 5 - 5\n{print} '5 times 5 is ' 5 * 5\n{print} '5 divided by 5 is ' 5 / 5"
+11:
+  1:
+    name: '{for} med en lista'
+    explanation: Skriv ut allt i en lista.
+    demo_code: "animals = duck, dog, rhino\n{for} animal {in} animals\n  {print} 'I love ' animal"
+  2:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: '`{repeat}`, `{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+    demo_code: "# upprepa\n{repeat} 3 {times}\n    {print} 'Hej!'\n\n# är\npretty_colors = green, yellow\nfavorite_color = orange\n# if in\n{if} favorite_color {in} pretty_colors\n    {print} 'fint!'\n# elif\n{elif} favorite_color {is} pink\n    {print} 'inte illa!'\n# annars\n{else}\n    {print} 'meh'\n\n# är\nname = Hedy\n# skriv ut\n{print} 'jag heter ' name\n# fråga\nsport = {ask} 'Vilken sport tycker du bäst om?'\n\n# lista\nanimals = duck, dog, rhino\n# på måfå\n{print} animals {at} {random}\n# lägg till i listan\n{add} cat {to_list} animals\n# remove from list\n{remove} dog {from} animals\n\n# spela\n{play} C5\n# sväng\n{turn} 90\n# framåt\n{forward} 100\n# färg\n{color} red\n# sov\n{sleep} 3\n# clear\n{clear}\n\n# math\n{print} '5 plus 5 is ' 5 + 5\n{print} '5 minus 5 is ' 5 - 5\n{print} '5 times 5 is ' 5 * 5\n{print} '5 divided by 5 is ' 5 / 5"
+12:
+  1:
+    name: Skapa en funktion
+    explanation: För att skapa en funktion, använd `{define}` och ge funktionen ett namn. Lägg sedan alla rader du vill ha i ett indenterat block under definieringsraden.
+    demo_code: "{define} greet_the_customer\n    {print} 'Hej!'"
+  2:
+    name: Kallande av en funktion
+    explanation: Använd bara `{call}` med funktionens namn för att ringa upp det!
+    demo_code: "{define} greet_the_customer\n    {print} 'Hej!'\n\n{call} greet_the_customer"
+  3:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: '`{for}`, `{repeat}`, `{if}`, `{elif}`, `{else}`, `{in}`, `{print}`, `{is}`, `{ask}`, `{at} {random}`, `{add} {to_list}`, `{remove} {from}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+    demo_code: "# lista\nanimals = duck, dog, rhino\n# för\n{for} animal {in} animals\n    {print} 'I love ' animal\n\n# upprepa\n{repeat} 3 {times}\n    {print} 'Hej!'\n\n# är\npretty_colors = green, yellow\nfavorite_color = 'orange'\n# if in\n{if} favorite_color {in} pretty_colors\n    {print} 'fint!'\n# elif\n{elif} favorite_color {is} pink\n    {print} 'inte illa!'\n# annars\n{else}\n    {print} 'meh'\n\n# är\nname = 'Hedy'\n# skriv ut\n{print} 'jag heter ' name\n# fråga\nsport = {ask} 'Vilken sport tycker du bäst om?'\n\n# på måfå\n{print} animals {at} {random}\n# lägg till i listan\n{add} cat {to_list} animals\n# remove from list\n{remove} dog {from} animals\n\n# spela\n{play} C5\n# sväng\n{turn} 90\n# framåt\n{forward} 100\n# färg\n{color} red\n# sov\n{sleep} 3\n# clear\n{clear}\n\n# math\n{print} '5 plus 5 is ' 5 + 5\n{print} '5 minus 5 is ' 5 - 5\n{print} '5 times 5 is ' 5 * 5\n{print} '5 divided by 5 is ' 5 / 5"
+13:
+  1:
+    name: '{print}'
+    explanation: Efter `{print}` behöver du ha parenteser.
+    demo_code: '{print}(''hej!'')'
+  2:
+    name: '{print} med var'
+    explanation: Med `{print}` behöver du använda parenteser och kommatecken om du skriver ut fler saker.
+    demo_code: 'name = ''Hedy''
+
+      {print}(''my name is '', name)'
+  3:
+    name: fråga något med {input}
+    explanation: Använd `{input}` i stället för `{ask}`  att fråga något.
+    demo_code: 'name = {input}(''What is your name?'')
+
+      {print}(''So your name is '', name)'
+  4:
+    name: '{if} {elif} {else}'
+    explanation: Nyckelorden {if} {elif} och {else} förblir desamma, men tänk på kolon och de nya symbolerna i om-uttalandet.
+    demo_code: "name = {input}(\"What's your name?\")\n{if} name == 'Hedy':\n    {print} ('Hi Hedy!')\n{elif} name == 'Jack':\n    {print} ('Hit the road, Jack!')\n{else}:\n    {print} ('Nice to meet you!')"
+  5:
+    name: Mindre än
+    explanation: Vi använder `<` för att kolla om det första talet är mindre än det andra.
+    demo_code: "age = {input}('How old are you?')\n{if} age < 13:\n    {print}('You are younger than me!')"
+  6:
+    name: Större än
+    explanation: Vi använder `>` för att kolla om det första talet är större än det andra talet.
+    demo_code: "age = {input}('How old are you?')\n{if} age > 13:\n    {print}('You are older than me!')"
+  7:
+    name: Lika med
+    explanation: Vi använder `==` för att kolla om två saker är lika.
+    demo_code: "answer = {input}('What is 5 * 5?')\n{if} answer == 25:\n    {print}('That is correct!')"
+  8:
+    name: Olika
+    explanation: Vi använder `!=` för att kolla om två saker är olika.
+    demo_code: "answer = {input}('What is 5 * 5?')\n{if} answer != 25:\n    {print}('That is not correct!')"
+  9:
+    name: Mindre än eller lika med
+    explanation: Vi använder `<=` för att kolla om det första talet är mindre än eller lika med det andra talet.
+    demo_code: "age = {input}('How old are you?')\n{if} age <= 12:\n    {print}('You are younger than me!')"
+  10:
+    name: Större än eller lika med
+    explanation: Vi använder `>=` för att kolla om det första talet är större än eller lika med det andra talet.
+    demo_code: "age = {input}('How old are you?')\n{if} age >= 14:\n    {print}('You are older than me!')"
+  11:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: Varning! Från den här nivån på syntaxen liknar Python syntax. Det betyder att nyckelorden du har lärt dig i de tidigare nivåerna kanske inte fungerar! Kolla in de kommande nivåerna för att lära sig hur man gör dem på Python sätt!
+    demo_code: '# spela
+
+      {play} C5
+
+      # sväng
+
+      {turn} 90
+
+      # framåt
+
+      {forward} 100
+
+      # färg
+
+      {color} ''red''
+
+      # sov
+
+      {sleep} 3
+
+      # clear
+
+      {clear}
+
+
+      # math
+
+      {print}(5 + 5)
+
+      {print}(5 - 5)
+
+      {print}(5 * 5)
+
+      {print}(5 / 5)'
+14:
+  1:
+    name: creating a list
+    explanation: Listor med hakparenteser.
+    demo_code: frukt = ['äpple', 'banan', 'körsbär']
+  2:
+    name: '{for} med en lista'
+    explanation: Skriv ut allt i en lista.
+    demo_code: "fruits = ['apple', 'banana', 'cherry']\n{for} fruit {in} fruits:\n  {print}('I love ', fruit)"
+  3:
+    name: '{if} med en lista'
+    explanation: Kontrollera om elementen finns i en lista.
+    demo_code: "fruits = ['apple', 'banana', 'cherry']\nfruit = 'kiwi'\n{if} fruit {in} fruits:\n  {print}('I love ', fruit, ' också!')"
+  4:
+    name: välja ett specifikt objekt i en lista
+    explanation: För att få ett objekt från en lista använder vi [nummer] så frukt[1] betyder, få den första frukten från listan!
+    demo_code: 'fruits = [''apple'', ''banana'', ''cherry'']
+
+      {print}(fruits[1], '' is the first thing on my list'')'
+  5:
+    name: välja ett slumpmässigt objekt i en lista
+    explanation: Välj ett slumpmässigt objekt i en lista.
+    demo_code: 'fruits = [''apple'', ''banana'', ''cherry'']
+
+      {print}(fruits[{random}], '' is my favorite'')'
+  6:
+    name: '{range}'
+    explanation: Efter `{range}` behöver du ha parenteser.
+    demo_code: "{for} i {in} {range}(1,10):\n    {print}('Hej, times ', i)"
+  7:
+    name: med hjälp av variabeln i
+    explanation: Du kan använda variabel i med en lista också.
+    demo_code: "fruits = ['apple', 'banana', 'cherry']\n{for} i {in} {range} (1,3):\n    {print}(fruits[i], ' is item number ', i, ' on the list.')"
+  8:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: Varning! Från den här nivån på syntax liknar Python syntax. Det innebär att nyckelorden du har lärt dig i de tidigare nivåerna kanske inte fungerar! Kolla in de kommande nivåerna för att lära sig hur man gör dem Python sätt! `{if}`, `{elif}`, `{else}`, `{print}`, `{input}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`
+    demo_code: "pretty_colors = ['green', 'yellow']\nfavorite_color = 'orange'\n# om och i\n{if} favorite_color {in} pretty_colors:\n    {print}('fint!')\n# elif\n{elif} favorite_color == 'pink':\n    {print}('inte illa!')\n# annars\n{else}:\n    {print}('meh')\n\n# =, input, print\nage = {input}('How old are you?')\n{print}(\"So you're \", age, ' years old')\n\n# smaller than\n{if} age < 12:\n    {print}('You are younger than 12')\n# bigger than\n{if} age > 12:\n    {print}('You are older than 12')\n# equal to ==\n{if} age == 12:\n    {print}('You are 12')\n# not equal to\n{if} age != 12:\n    {print}('You are not 12')\n# smaller or equal to\n{if} age <= 12:\n    {print}('You are 12 or younger')\n# bigger or equal to\n{if} age >= 12:\n    {print}('You are 12 or older')\n\n\n# spela\n{play} C5\n# sväng\n{turn} 90\n# framåt\n{forward} 100\n# färg\n{color} 'red'\n# sov\n{sleep} 3\n# clear\n{clear}\n\n# math\n{print}(5 + 5)\n{print}(5 - 5)\n{print}(5 * 5)\n{print}(5 / 5)"
+15:
+  1:
+    name: användning av en funktion
+    explanation: Du kan använda en funktion som denna. Ta en noggrann titt på rätt syntax.
+    demo_code: "{def} greet_the_customer():\n    {print}('Hej!')\n\ngreet_the_customer()"
+  2:
+    name: använda en funktion med argument
+    explanation: Placera argumenten du vill använda i din funktion mellan parenteserna.
+    demo_code: "{def} greet_the_customer(name):\n    {print}('Hello ', name, '!')\n\ncustomer = 'Hedy'\ngreet_the_customer(customer)"
+  3:
+    name: använda en funktion med ett returvärde
+    explanation: Använd `{return}` för att använda returvärdet utanför funktionen.
+    demo_code: "{def} get_a_room(number):\n    room_number = 1000 + number\n    {return} room_number\n\nfavorite_number = 7\nroom_number = get_a_room(favorite_number)\n{print}('Your room number is ', room_number)"
+  4:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: '`{for}`, `{in}`, `{range}`, `{if}`, `{elif}`, `{else}`, `{print}`, `{input}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+    demo_code: "# lista\nfruits = ['apple', 'banana', 'cherry']\n# för i\n{for} fruit {in} fruits:\n    {print}('I love ', fruit)\n# for i in range\n{for} i {in} {range} (1,3):\n    {print}(fruits[i], ' is item number ', i, ' on the list.')\n\npretty_colors = ['green', 'yellow']\nfavorite_color = 'orange'\n# om och i\n{if} favorite_color {in} pretty_colors:\n    {print}('fint!')\n# elif\n{elif} favorite_color == 'pink':\n    {print}('inte illa!')\n# annars\n{else}:\n    {print}('meh')\n\n# =, input, print\nage = {input}('How old are you?')\n{print}(\"So you're \", age, ' years old')\n\n# smaller than\n{if} age < 12:\n    {print}('You are younger than 12')\n# bigger than\n{if} age > 12:\n    {print}('You are older than 12')\n# equal to ==\n{if} age == 12:\n    {print}('You are 12')\n# not equal to\n{if} age != 12:\n    {print}('You are not 12')\n# smaller or equal to\n{if} age <= 12:\n    {print}('You are 12 or younger')\n# bigger or equal to\n{if} age >= 12:\n    {print}('You are 12 or older')\n\n\n# spela\n{play} C5\n# sväng\n{turn} 90\n# framåt\n{forward} 100\n# färg\n{color} 'red'\n# sov\n{sleep} 3\n# clear\n{clear}\n\n# math\n{print}(5 + 5)\n{print}(5 - 5)\n{print}(5 * 5)\n{print}(5 / 5)"
+16:
+  1:
+    name: '{while}'
+    explanation: Vi kan använda `{while}` med skilt från.
+    demo_code: "answer = 0\n{while} answer != 25:\n    answer = {input}('What is 5 times 5?')\n{print}('A correct answer has been given')"
+  2:
+    name: '{while} with > and <'
+    explanation: Vi kan också använda `{while}` med `<` och `>`.
+    demo_code: "count = 1\n{while} count < 3:\n    {print}('We do this ', 3 - count, ' more times')\n    count = count + 1\n{print}('We are done')"
+  3:
+    name: Nyckelord du har lärt dig innan denna nivå
+    explanation: '`{def}`, `{for}`, `{in}`, `{range}`, `{if}`, `{elif}`, `{else}`, `{print}`, `{input}`, `{play}`, `{turn}`, `{forward}`, `{color}`, `{sleep}`, `{clear}`'
+    demo_code: "# definiera\n{def} get_a_room(number):\n    room_number = 1000 + number\n    {return} room_number\n\nfavorite_number = 7\nroom_number = get_a_room(favorite_number)\n\n# lista\nfruits = ['apple', 'banana', 'cherry']\n# för i\n{for} fruit {in} fruits:\n    {print}('I love ', fruit)\n# for i in range\n{for} i {in} {range} (1,3):\n    {print}(fruits[i], ' is item number ', i, ' on the list.')\n\npretty_colors = ['green', 'yellow']\nfavorite_color = 'orange'\n# om och i\n{if} favorite_color {in} pretty_colors:\n    {print}('fint!')\n# elif\n{elif} favorite_color == 'pink':\n    {print}('inte illa!')\n# annars\n{else}:\n    {print}('meh')\n\n# =, input, print\nage = {input}('How old are you?')\n{print}(\"So you're \", age, ' years old')\n\n# smaller than\n{if} age < 12:\n    {print}('You are younger than 12')\n# bigger than\n{if} age > 12:\n    {print}('You are older than 12')\n# equal to ==\n{if} age == 12:\n    {print}('You are 12')\n# not equal to\n{if} age != 12:\n    {print}('You are not 12')\n# smaller or equal to\n{if} age <= 12:\n    {print}('You are 12 or younger')\n# bigger or equal to\n{if} age >= 12:\n    {print}('You are 12 or older')\n\n\n# spela\n{play} C5\n# sväng\n{turn} 90\n# framåt\n{forward} 100\n# färg\n{color} 'red'\n# sov\n{sleep} 3\n# clear\n{clear}\n\n# math\n{print}(5 + 5)\n{print}(5 - 5)\n{print}(5 * 5)\n{print}(5 / 5)"
