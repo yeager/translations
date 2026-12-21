@@ -33616,5 +33616,161 @@
       "other": "Avancerade handlingstekniker"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:95d09000d776a3b7f98c688e901e1e45",
+    "source": {
+      "other": "There's a couple of extra options and possibilities you can exploit for more advanced options."
+    },
+    "target": {
+      "other": "Det finns några ytterligare alternativ för mer avancerad användning."
+    },
+    "previous_target": {
+      "other": "Det finns ett par extra alternativ och möjligheter som du kan utnyttja för mer avancerade alternativ."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f8253a515904d4e220a882ebbc330aef",
+    "source": {
+      "other": "The example above shows the ``make_published`` action defined as a function. That's perfectly fine, but it's not perfect from a code design point of view: since the action is tightly coupled to the ``Article`` object, it makes sense to hook the action to the ``ArticleAdmin`` object itself."
+    },
+    "target": {
+      "other": "I exemplet ovan definieras åtgärden ``make_published`` som en funktion. Det fungerar bra, men ur koddesignsynpunkt finns det skäl att knyta åtgärden till objektet ``ArticleAdmin``, eftersom den är nära kopplad till objektet ``Article``."
+    },
+    "previous_target": {
+      "other": "I exemplet ovan är åtgärden ``make_published`` definierad som en funktion. Det är helt okej, men det är inte perfekt ur en koddesignsynpunkt: eftersom åtgärden är tätt kopplad till objektet ``Article`` är det vettigt att koppla åtgärden till själva objektet ``ArticleAdmin``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:73e986857aa3c11f7f9cf6a5372c18f5",
+    "source": {
+      "other": "Notice first that we've moved ``make_published`` into a method and renamed the ``modeladmin`` parameter to ``self``, and second that we've now put the string ``'make_published'`` in ``actions`` instead of a direct function reference. This tells the :class:`ModelAdmin` to look up the action as a method."
+    },
+    "target": {
+      "other": "Lägg först märke till att vi har flyttat ``make_published`` till en metod och bytt namn på parametern ``modeladmin`` till ``self``. Vi har också lagt strängen ``'make_published'`` i ``actions`` i stället för en direkt funktionsreferens. Det får :class:`ModelAdmin` att slå upp åtgärden som en metod."
+    },
+    "previous_target": {
+      "other": "Lägg först märke till att vi har flyttat ``make_published`` till en metod och bytt namn på parametern ``modeladmin`` till ``self``, och sedan att vi nu har lagt strängen ``'make_published`` i ``actions`` istället för en direkt funktionsreferens. Detta säger till :class:`ModelAdmin` att leta upp åtgärden som en metod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:854bec47eea7aa07b2e5b8cba8a994d6",
+    "source": {
+      "other": "Defining actions as methods gives the action more idiomatic access to the :class:`ModelAdmin` itself, allowing the action to call any of the methods provided by the admin."
+    },
+    "target": {
+      "other": "När åtgärder definieras som metoder får de direkt tillgång till :class:`ModelAdmin` och kan anropa dess metoder."
+    },
+    "previous_target": {
+      "other": "Genom att definiera åtgärder som metoder får åtgärden en mer idiomatisk tillgång till själva :class:`ModelAdmin`, vilket gör att åtgärden kan anropa vilken som helst av de metoder som tillhandahålls av administratören."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9af40fd237f1c8267a177b0d5c672b52",
+    "source": {
+      "other": "For example, we can use ``self`` to flash a message to the user informing them that the action was successful::"
+    },
+    "target": {
+      "other": "Vi kan till exempel använda ``self`` för att visa ett meddelande om att åtgärden lyckades::"
+    },
+    "previous_target": {
+      "other": "Vi kan t.ex. använda ``self`` för att skicka ett meddelande till användaren om att åtgärden var lyckad::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:24847aacaf401f5a8ff328b6b4d12ef7",
+    "source": {
+      "other": "Actions that provide intermediate pages"
+    },
+    "target": {
+      "other": "Åtgärder som visar mellanliggande sidor"
+    },
+    "previous_target": {
+      "other": "Åtgärder som ger mellanliggande sidor"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:de02824183f78cd21c451b2384b6a160",
+    "source": {
+      "other": "By default, after an action is performed the user is redirected back to the original change list page. However, some actions, especially more complex ones, will need to return intermediate pages. For example, the built-in delete action asks for confirmation before deleting the selected objects."
+    },
+    "target": {
+      "other": "Som standard omdirigeras användaren tillbaka till den ursprungliga ändringslistan när en åtgärd har utförts. Vissa åtgärder, särskilt mer komplexa sådana, behöver dock visa mellanliggande sidor. Den inbyggda borttagningsåtgärden ber till exempel om bekräftelse innan de valda objekten raderas."
+    },
+    "previous_target": {
+      "other": "Som standard omdirigeras användaren tillbaka till den ursprungliga sidan i ändringslistan efter att en åtgärd har utförts. Vissa åtgärder, särskilt mer komplexa sådana, måste dock returnera mellanliggande sidor. Till exempel: ber den inbyggda åtgärden delete om bekräftelse innan de valda objekten raderas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e42362f14a91bf8a5f8add9a0dff71ce",
+    "source": {
+      "other": "To provide an intermediary page, return an :class:`~django.http.HttpResponse` (or subclass) from your action. For example, you might write an export function that uses Django's :doc:`serialization functions </topics/serialization>` to dump some selected objects as JSON::"
+    },
+    "target": {
+      "other": "För att visa en mellanliggande sida returnerar du en :class:`~django.http.HttpResponse` (eller en underklass) från åtgärden. Du kan till exempel skriva en exportfunktion som använder Djangos :doc:`serialiseringsfunktioner </topics/serialization>` för att skriva ut valda objekt som JSON::"
+    },
+    "previous_target": {
+      "other": "För att tillhandahålla en mellanliggande sida, returnera en :class:`~django.http.HttpResponse` (eller underklass) från din åtgärd. Du kan till exempel skriva en exportfunktion som använder Djangos :doc:`serialiseringsfunktioner </topics/serialization>` för att dumpa några utvalda objekt som JSON::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6fba901f9c8012236dc83455116528f8",
+    "source": {
+      "other": "As you can see, the action is rather short; all the complex logic would belong in your export view. This would need to deal with objects of any type, hence the business with the ``ContentType``."
+    },
+    "target": {
+      "other": "Som du ser är åtgärden ganska kort. All komplex logik skulle finnas i exportvyn. Den skulle behöva hantera objekt av alla typer, vilket förklarar användningen av ``ContentType``."
+    },
+    "previous_target": {
+      "other": "Som du kan se är åtgärden ganska kort; all komplex logik hör hemma i din exportvy. Denna skulle behöva hantera objekt av alla typer, därav verksamheten med ``ContentType``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:eb9ac975ef03c9190e0ce6b5c808e8aa",
+    "source": {
+      "other": "Writing this view is left as an exercise to the reader."
+    },
+    "target": {
+      "other": "Att skriva den här vyn lämnas som en övning åt läsaren."
+    },
+    "previous_target": {
+      "other": "Att skriva denna vy lämnas som en övning till läsaren."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:478e4898cf27e6f49a3e117a94f5453e",
+    "source": {
+      "other": "Some actions are best if they're made available to *any* object in the admin site -- the export action defined above would be a good candidate. You can make an action globally available using :meth:`AdminSite.add_action`. For example::"
+    },
+    "target": {
+      "other": "Vissa åtgärder passar bäst om de är tillgängliga för *alla* objekt på administrationswebbplatsen. Exportåtgärden ovan är ett bra exempel. Du kan göra en åtgärd globalt tillgänglig med :meth:`AdminSite.add_action`. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Vissa åtgärder är bäst när de är tillgängliga för *alla* objekt på adminwebbplatsen – exportåtgärden som definieras ovan är en bra kandidat. Du kan göra en åtgärd globalt tillgänglig med :meth:`AdminSite.add_action`. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:87ae4a0902c2e8785cc253f0d7d77df1",
+    "source": {
+      "other": "Sometimes you need to disable certain actions -- especially those :ref:`registered site-wide <adminsite-actions>` -- for particular objects. There's a few ways you can disable actions:"
+    },
+    "target": {
+      "other": "Ibland behöver du inaktivera vissa åtgärder för särskilda objekt, framför allt sådana som :ref:`registrerats för hela webbplatsen <adminsite-actions>`. Det finns flera sätt att inaktivera åtgärder:"
+    },
+    "previous_target": {
+      "other": "Ibland behöver du inaktivera vissa åtgärder - särskilt de som :ref:`registered site-wide <adminsite-actions>` - för vissa objekt. Det finns några olika sätt att inaktivera åtgärder:"
+    },
+    "readback_verified": true
   }
 ]
