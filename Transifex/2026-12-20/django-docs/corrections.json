@@ -96497,5 +96497,57 @@
       "other": "Refaktorn :ref:`app-loading refactor <app-loading-refactor-17-release-note>` avförde användning av modeller från appar som inte är en del av inställningen :setting:`INSTALLED_APPS`. Detta exponerade en inkompatibilitet mellan standardinställningen :setting:`INSTALLED_APPS` och ``MIDDLEWARE_CLASSES`` i de globala standardinställningarna (``django.conf.global_settings``). För att synkronisera dessa inställningar och förhindra deprecation-varningar när man gör saker som att testa återanvändbara appar med minimala inställningar, togs :class:`~django.contrib.sessions.middleware.SessionMiddleware`, :class:`~django.contrib.auth.middleware.AuthenticationMiddleware` och :class:`~django.contrib.messages.middleware.MessageMiddleware` bort från standardinställningarna. Dessa klasser kommer fortfarande att ingå i de standardinställningar som genereras av :djadmin:`startproject`. De flesta projekt kommer inte att påverkas av denna ändring, men om du inte tidigare har deklarerat ``MIDDLEWARE_CLASSES`` i dina projektinställningar och förlitat dig på den globala standardinställningen bör du se till att de nya standardinställningarna överensstämmer med ditt projekts behov. Du bör också kontrollera om det finns någon kod som har direkt åtkomst till ``django.conf.global_settings.MIDDLEWARE_CLASSES``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0d1b7476f08d8118c455cffe3516fafe",
+    "source": {
+      "other": "Cache keys are now generated from the request's absolute URL"
+    },
+    "target": {
+      "other": "Cachenycklar skapas nu från begärans absoluta URL"
+    },
+    "previous_target": {
+      "other": "Cache-nycklar genereras nu från förfrågningens absoluta URL"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d9ef2fe692969e3e6b7993128489ee25",
+    "source": {
+      "other": "The default ordering of ``Form`` fields in case of inheritance has changed to follow normal Python MRO. Fields are now discovered by iterating through the MRO in reverse with the topmost class coming last. This only affects you if you relied on the default field ordering while having fields defined on both the current class *and* on a parent ``Form``."
+    },
+    "target": {
+      "other": "Standardordningen för ``Form``-fält vid arv har ändrats för att följa Pythons normala MRO. Fälten upptäcks nu genom att MRO gås igenom i omvänd ordning, med den översta klassen sist. Detta påverkar dig bara om du förlitade dig på standardordningen och hade fält definierade i både den aktuella klassen *och* en överordnad ``Form``."
+    },
+    "previous_target": {
+      "other": "Standardordningen för ``Form``-fält i händelse av arv har ändrats för att följa normal Python MRO. Fält upptäcks nu genom att iterera genom MRO i omvänd ordning, där den översta klassen kommer sist. Detta påverkar dig bara om du förlitade dig på standardfältordningen medan du hade fält definierade på både den aktuella klassen *och* på en överordnad ``Form``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:211a287a8229c53711578c2b4c1be407",
+    "source": {
+      "other": "``django.utils.translation.parse_accept_lang_header()`` now returns lowercase locales, instead of the case as it was provided. As locales should be treated case-insensitive this allows us to speed up locale detection."
+    },
+    "target": {
+      "other": "``django.utils.translation.parse_accept_lang_header()`` returnerar nu lokalnamn med små bokstäver, oavsett hur de angavs. Eftersom skiftläget inte ska spela någon roll för lokalnamn gör detta att de kan identifieras snabbare."
+    },
+    "previous_target": {
+      "other": "``django.utils.translation.parse_accept_lang_header()`` returnerar nu lokala med små bokstäver, istället för det fall som det tillhandahölls. Eftersom lokalspråk bör behandlas skiftlägesokänsligt gör detta att vi kan påskynda lokalspårningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:adaa2a87f3175b3473cbb579eac2e669",
+    "source": {
+      "other": "``django.utils.translation.get_language_from_path()`` and ``django.utils.translation.trans_real.get_supported_language_variant()`` now no longer have a ``supported`` argument."
+    },
+    "target": {
+      "other": "``django.utils.translation.get_language_from_path()`` och ``django.utils.translation.trans_real.get_supported_language_variant()`` har inte längre något ``supported``-argument."
+    },
+    "previous_target": {
+      "other": "``django.utils.translation.get_language_from_path()`` och ``django.utils.translation.trans_real.get_supported_language_variant()`` har nu inte längre ett ``stödd`` argument."
+    },
+    "readback_verified": true
   }
 ]
