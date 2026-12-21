@@ -466,3 +466,7 @@ Samtliga åtta svenska komponenter verifierade efter uppladdning. 192 strängar.
 ## budslink
 
 162 svenska strängar verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Stavningsavvikelser omfattar tekniska namn och sammansättningar. Senaste GitHub-release v0.2.2 (2026-10-27).
+
+## indie-wiki-buddy
+
+187 svenska strängar verifierade på Weblate. L10n-lint, svlang, TBX och strukturkontroll genomförda. Stavningsavvikelser omfattar främst produktnamn och tekniska sammansättningar. Senaste GitHub-release v4.0.1 (2026-09-25).
