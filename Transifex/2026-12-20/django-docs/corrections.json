@@ -122729,5 +122729,200 @@
       "other": "De nya metoderna ``Signer.sign_object()`` och ``Signer.unsign_object()`` gör det möjligt att signera komplexa datastrukturer. Se :ref:`signing-complex-data` för mer information."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5dd5b802e5769d2fc54967e576b27b2e:l:sv",
+    "source": {
+      "other": "Also, :func:`signing.dumps() <django.core.signing.dumps>` and :func:`~django.core.signing.loads` become shortcuts for :meth:`.TimestampSigner.sign_object` and :meth:`~.TimestampSigner.unsign_object`."
+    },
+    "target": {
+      "other": "Dessutom blir :func:`signing.dumps() <django.core.signing.dumps>` och :func:`~django.core.signing.loads` genvägar till :meth:`.TimestampSigner.sign_object` och :meth:`~.TimestampSigner.unsign_object`."
+    },
+    "previous_target": {
+      "other": "Dessutom blir :func:`signing.dumps() <django.core.signing.dumps>` och :func:`~django.core.signing.loads` genvägar för :meth:`.TimestampSigner.sign_object` och :meth:`~.TimestampSigner.unsign_object`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8db1f21ff6ba3d02f7d83c1201c9d6bb:l:sv",
+    "source": {
+      "other": "The new :ref:`JSONL <serialization-formats-jsonl>` serializer allows using the JSON Lines format with :djadmin:`dumpdata` and :djadmin:`loaddata`. This can be useful for populating large databases because data is loaded line by line into memory, rather than being loaded all at once."
+    },
+    "target": {
+      "other": "Den nya serialiseraren :ref:`JSONL <serialization-formats-jsonl>` gör det möjligt att använda JSON Lines-formatet med :djadmin:`dumpdata` och :djadmin:`loaddata`. Det kan vara användbart när stora databaser fylls, eftersom data läses in rad för rad i minnet i stället för allt på en gång."
+    },
+    "previous_target": {
+      "other": "Den nya serialiseraren :ref:`JSONL <serialization-formats-jsonl>` gör det möjligt att använda formatet JSON Lines med :djadmin:`dumpdata` och :djadmin:`loaddata`. Detta kan vara användbart för att fylla stora databaser eftersom data laddas rad för rad i minnet, i stället för att laddas på en gång."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bea5a143aeefee18f3b57693c31330ab:l:sv",
+    "source": {
+      "other": ":meth:`Signal.send_robust() <django.dispatch.Signal.send_robust>` now logs exceptions."
+    },
+    "target": {
+      "other": ":meth:`Signal.send_robust() <django.dispatch.Signal.send_robust>` loggar nu undantag."
+    },
+    "previous_target": {
+      "other": ":meth:`Signal.send_robust() <django.dispatch.Signal.send_robust>` loggar nu undantag."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:08311d4f47cb7805767fb48050949a43:l:sv",
+    "source": {
+      "other": ":tfilter:`floatformat` template filter now allows using the ``g`` suffix to force grouping by the :setting:`THOUSAND_SEPARATOR` for the active locale."
+    },
+    "target": {
+      "other": "Mallfiltret :tfilter:`floatformat` godtar nu suffixet ``g`` för att tvinga fram gruppering enligt :setting:`THOUSAND_SEPARATOR` för det aktiva språket."
+    },
+    "previous_target": {
+      "other": ":tfilter:`floatformat` mallfilter tillåter nu användning av suffixet ``g`` för att tvinga fram gruppering med :setting:`THOUSAND_SEPARATOR` för den aktiva locale."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a8a4c13b0f35b15982f2a20c92f758c8:l:sv",
+    "source": {
+      "other": "Templates cached with :ref:`Cached template loaders<template-loaders>` are now correctly reloaded in development."
+    },
+    "target": {
+      "other": "Mallar som cachelagras med :ref:`cachade malläsare <template-loaders>` läses nu in på nytt korrekt under utveckling."
+    },
+    "previous_target": {
+      "other": "Mallar som cachats med :ref:`Cached template loaders<template-loaders>` laddas nu om korrekt under utveckling."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:534739bd72956484ac4292d74780f070:l:sv",
+    "source": {
+      "other": "Objects assigned to class attributes in :meth:`.TestCase.setUpTestData` are now isolated for each test method. Such objects are now required to support creating deep copies with :func:`copy.deepcopy`. Assigning objects which don't support ``deepcopy()`` is deprecated and will be removed in Django 4.1."
+    },
+    "target": {
+      "other": "Objekt som tilldelas klassattribut i :meth:`.TestCase.setUpTestData` hålls nu åtskilda för varje testmetod. Sådana objekt måste kunna djupkopieras med :func:`copy.deepcopy`. Det fasas ut att tilldela objekt som inte stöder ``deepcopy()``. Stödet tas bort i Django 4.1."
+    },
+    "previous_target": {
+      "other": "Objekt som tilldelas klassattribut i :meth:`.TestCase.setUpTestData` isoleras nu för varje testmetod. Sådana objekt måste nu kunna skapa djupa kopior med :func:`copy.deepcopy`. Att tilldela objekt som inte stöder ``deepcopy()`` är föråldrat och tas bort i Django 4.1."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:613bd120ab10219c0d64388a0fe7edbb:l:sv",
+    "source": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` now enables :mod:`faulthandler` by default. This can be disabled by using the :option:`test --no-faulthandler` option."
+    },
+    "target": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` aktiverar nu :mod:`faulthandler` som standard. Funktionen kan inaktiveras med alternativet :option:`test --no-faulthandler`."
+    },
+    "previous_target": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` aktiverar nu :mod:`faulthandler` som standard. Det kan inaktiveras med alternativet :option:`test --no-faulthandler`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cebdde61ff738c1da0a057fe92312c3d:l:sv",
+    "source": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` and the :djadmin:`test` management command can now track timings, including database setup and total run time. This can be enabled by using the :option:`test --timing` option."
+    },
+    "target": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` och administrationskommandot :djadmin:`test` kan nu mäta tidsåtgång, inklusive databasens initiering och den totala körtiden. Mätningen aktiveras med alternativet :option:`test --timing`."
+    },
+    "previous_target": {
+      "other": ":class:`~django.test.runner.DiscoverRunner` och hanteringskommandot :djadmin:`test` kan nu spåra tidpunkter, inklusive databasinstallation och total körtid. Detta kan aktiveras genom att använda alternativet :option:`test --timing`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9de3bc3a62ba546ae444a06d0c8014d7:l:sv",
+    "source": {
+      "other": ":class:`~django.test.Client` now preserves the request query string when following 307 and 308 redirects."
+    },
+    "target": {
+      "other": ":class:`~django.test.Client` bevarar nu frågesträngen i begäran när den följer omdirigeringar av typ 307 och 308."
+    },
+    "previous_target": {
+      "other": ":class:`~django.test.Client` bevarar nu frågesträngen för begäran när 307- och 308-omdirigeringar följs."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2ffd36bbc5bd5520433d3aa659795fcc:l:sv",
+    "source": {
+      "other": "The new :meth:`.TestCase.captureOnCommitCallbacks` method captures callback functions passed to :func:`transaction.on_commit() <django.db.transaction.on_commit>` in a list. This allows you to test such callbacks without using the slower :class:`.TransactionTestCase`."
+    },
+    "target": {
+      "other": "Den nya metoden :meth:`.TestCase.captureOnCommitCallbacks` samlar återanropsfunktioner som skickas till :func:`transaction.on_commit() <django.db.transaction.on_commit>` i en lista. Då kan du testa återanropsfunktionerna utan den långsammare :class:`.TransactionTestCase`."
+    },
+    "previous_target": {
+      "other": "Den nya metoden :meth:`.TestCase.captureOnCommitCallbacks` fångar upp callback-funktioner som skickas till :func:`transaction.on_commit() <django.db.transaction.on_commit>` i en lista. Detta gör att du kan testa sådana callbacks utan att använda den långsammare :class:`.TransactionTestCase`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0860d19f217be5ba1e1d2a918080cec6:l:sv",
+    "source": {
+      "other": ":meth:`TransactionTestCase.assertQuerysetEqual() <django.test.TransactionTestCase.assertQuerySetEqual>` now supports direct comparison against another queryset rather than being restricted to comparison against a list of string representations of objects when using the default value for the ``transform`` argument."
+    },
+    "target": {
+      "other": ":meth:`TransactionTestCase.assertQuerysetEqual() <django.test.TransactionTestCase.assertQuerySetEqual>` stöder nu direkt jämförelse med en annan QuerySet. När standardvärdet för argumentet ``transform`` används begränsas jämförelsen inte längre till en lista med strängrepresentationer av objekt."
+    },
+    "previous_target": {
+      "other": ":meth:`TransactionTestCase.assertQuerysetEqual() <django.test.TransactionTestCase.assertQuerySetEqual>` stöder nu direkt jämförelse mot en annan queryset i stället för att begränsas till jämförelse mot en lista med strängrepresentationer av objekt när standardvärdet för argumentet ``transform`` används."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:86e52a3305103f56eea5de7512f90670:l:sv",
+    "source": {
+      "other": "The new ``depth`` parameter of ``django.utils.timesince.timesince()`` and ``django.utils.timesince.timeuntil()`` functions allows specifying the number of adjacent time units to return."
+    },
+    "target": {
+      "other": "Den nya parametern ``depth`` för funktionerna ``django.utils.timesince.timesince()`` och ``django.utils.timesince.timeuntil()`` gör det möjligt att ange hur många intilliggande tidsenheter som ska returneras."
+    },
+    "previous_target": {
+      "other": "Den nya parametern ``depth`` i funktionerna ``django.utils.timesince.timesince()`` och ``django.utils.timesince.timeuntil()`` gör det möjligt att ange antalet intilliggande tidsenheter som ska returneras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9b63093e4b977cb0fcbf279253c5ea8e:l:sv",
+    "source": {
+      "other": "Built-in validators now include the provided value in the ``params`` argument of a raised :exc:`~django.core.exceptions.ValidationError`. This allows custom error messages to use the ``%(value)s`` placeholder."
+    },
+    "target": {
+      "other": "Inbyggda validatorer inkluderar nu det angivna värdet i argumentet ``params`` för ett kastat undantag av typen :exc:`~django.core.exceptions.ValidationError`. Därmed kan anpassade felmeddelanden använda platshållaren ``%(value)s``."
+    },
+    "previous_target": {
+      "other": "Inbyggda validerare inkluderar nu det angivna värdet i argumentet ``params`` i ett uppkommet :exc:`~django.core.exceptions.ValidationError`. Detta gör att anpassade felmeddelanden kan använda platshållaren ``%(value)s``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f6ba93c2775ad8e762636a2d892e91bf:l:sv",
+    "source": {
+      "other": "The :class:`.ValidationError` equality operator now ignores ``messages`` and ``params`` ordering."
+    },
+    "target": {
+      "other": "Likhetsoperatorn för :class:`.ValidationError` ignorerar nu ordningen på ``messages`` och ``params``."
+    },
+    "previous_target": {
+      "other": "Jämlikhetsoperatorn :class:`.ValidationError` ignorerar nu ordningsföljden för ``messages`` och ``params``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3a975f4610c947507b38d10cc7d6f184:l:sv",
+    "source": {
+      "other": "The new ``DatabaseFeatures.introspected_field_types`` property replaces these features:"
+    },
+    "target": {
+      "other": "Den nya egenskapen ``DatabaseFeatures.introspected_field_types`` ersätter följande egenskaper:"
+    },
+    "previous_target": {
+      "other": "Den nya egenskapen ``DatabaseFeatures.introspected_field_types`` ersätter dessa funktioner:"
+    },
+    "readback_verified": true
   }
 ]
