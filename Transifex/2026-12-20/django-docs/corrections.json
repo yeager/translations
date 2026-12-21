@@ -12465,5 +12465,161 @@
       "other": "Du kan också ange ledtrådar som skickas till metoden :meth:`allow_migrate` för databasroutrar som ``**hints``:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:af8484238b6baefd75f62d86244ae13d",
+    "source": {
+      "other": "If your ``RunPython`` or ``RunSQL`` operation only affects one model, it's good practice to pass ``model_name`` as a hint to make it as transparent as possible to the router. This is especially important for reusable and third-party apps."
+    },
+    "target": {
+      "other": "Om en ``RunPython``- eller ``RunSQL``-operation bara påverkar en modell bör du skicka ``model_name`` som ledtråd så att routern får så tydlig information som möjligt. Det är särskilt viktigt för återanvändbara appar och tredjepartsappar."
+    },
+    "previous_target": {
+      "other": "Om din ``RunPython`` eller ``RunSQL`` operation bara påverkar en modell är det god praxis att skicka ``model_name`` som en ledtråd för att göra det så transparent som möjligt för routern. Detta är särskilt viktigt för återanvändbara appar och tredjepartsappar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f66d2cbaa5130ca5300d35b990330bd8",
+    "source": {
+      "other": "Applying a \"plain\" migration that adds a unique non-nullable field to a table with existing rows will raise an error because the value used to populate existing rows is generated only once, thus breaking the unique constraint."
+    },
+    "target": {
+      "other": "En vanlig migrering som lägger till ett unikt fält som inte får vara null i en tabell med befintliga rader ger ett fel. Värdet för de befintliga raderna genereras bara en gång och bryter därför mot unikhetsvillkoret."
+    },
+    "previous_target": {
+      "other": "Om du använder en \"vanlig\" migrering som lägger till ett unikt icke-nullbart fält i en tabell med befintliga rader kommer det att uppstå ett fel eftersom det värde som används för att fylla i befintliga rader genereras endast en gång, vilket bryter den unika begränsningen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:2426d1c441444058119f5982934598fe",
+    "source": {
+      "other": "Therefore, the following steps should be taken. In this example, we'll add a non-nullable :class:`~django.db.models.UUIDField` with a default value. Modify the respective field according to your needs."
+    },
+    "target": {
+      "other": "Följ därför stegen nedan. I exemplet lägger vi till ett :class:`~django.db.models.UUIDField` som inte får vara null och som har ett standardvärde. Anpassa fältet efter dina behov."
+    },
+    "previous_target": {
+      "other": "Därför bör följande steg vidtas. I det här exemplet lägger vi till ett icke-nullbart :class:`~django.db.models.UUIDField` med ett standardvärde. Modifiera respektive fält efter dina behov."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:aaa4eed2d7a8fcf7ba4628eb99463c1e",
+    "source": {
+      "other": "Run the :djadmin:`makemigrations` command. This should generate a migration with an ``AddField`` operation."
+    },
+    "target": {
+      "other": "Kör kommandot :djadmin:`makemigrations`. Det bör skapa en migrering med en ``AddField``-operation."
+    },
+    "previous_target": {
+      "other": "Kör kommandot :djadmin:`makemigrations`. Detta bör generera en migrering med en ``AddField`` operation."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ec1753269c68efbcd2215aca84ae7ec9",
+    "source": {
+      "other": "Generate two empty migration files for the same app by running ``makemigrations myapp --empty`` twice. We've renamed the migration files to give them meaningful names in the examples below."
+    },
+    "target": {
+      "other": "Skapa två tomma migreringsfiler för samma app genom att köra ``makemigrations myapp --empty`` två gånger. Vi har döpt om filerna för att ge dem beskrivande namn i exemplen nedan."
+    },
+    "previous_target": {
+      "other": "Generera två tomma migreringsfiler för samma app genom att köra ``makemigrations myapp --empty`` två gånger. Vi har döpt om migreringsfilerna så att de får meningsfulla namn i exemplen nedan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:77119d80460fd03a44e859721c3cd854",
+    "source": {
+      "other": "Copy the ``AddField`` operation from the auto-generated migration (the first of the three new files) to the last migration, change ``AddField`` to ``AlterField``, and add imports of ``uuid`` and ``models``. For example:"
+    },
+    "target": {
+      "other": "Kopiera ``AddField``-operationen från den automatiskt skapade migreringen (den första av de tre nya filerna) till den sista migreringen. Ändra ``AddField`` till ``AlterField`` och lägg till importer av ``uuid`` och ``models``. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Kopiera åtgärden ``AddField`` från den autogenererade migreringen (den första av de tre nya filerna) till den sista migreringen, ändra ``AddField`` till ``AlterField`` och lägg till import av ``uuid`` och ``models``. Ett exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fdcc07a064ca576b2e77cdf71dbc1253",
+    "source": {
+      "other": "In the first empty migration file, add a :class:`~django.db.migrations.operations.RunPython` or :class:`~django.db.migrations.operations.RunSQL` operation to generate a unique value (UUID in the example) for each existing row. Also add an import of ``uuid``. For example:"
+    },
+    "target": {
+      "other": "Lägg till en :class:`~django.db.migrations.operations.RunPython`- eller :class:`~django.db.migrations.operations.RunSQL`-operation i den första tomma migreringsfilen för att generera ett unikt värde för varje befintlig rad, i exemplet ett UUID. Lägg också till en import av ``uuid``. Till exempel:"
+    },
+    "previous_target": {
+      "other": "I den första tomma migreringsfilen lägger du till en :class:`~django.db.migrations.operations.RunPython` eller :class:`~django.db.migrations.operations.RunSQL` operation för att generera ett unikt värde (UUID i exemplet) för varje befintlig rad. Lägg också till en import av ``uuid``. För att ta ett exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:2652150f16785b96d0adeaeb3167bb8c",
+    "source": {
+      "other": "Note there is a race condition if you allow objects to be created while this migration is running. Objects created after the ``AddField`` and before ``RunPython`` will have their original ``uuid``’s overwritten."
+    },
+    "target": {
+      "other": "Observera att en kapplöpningssituation uppstår om objekt får skapas medan migreringen körs. För objekt som skapas efter ``AddField`` och före ``RunPython`` skrivs de ursprungliga värdena för ``uuid`` över."
+    },
+    "previous_target": {
+      "other": "Observera att det finns ett tävlingsförhållande om du tillåter att objekt skapas medan denna migrering körs. Objekt som skapas efter ``AddField`` och före ``RunPython`` kommer att få sina ursprungliga ``uuid`` överskrivna."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:04a6994896f9d74d24d9176cf3b4bd65",
+    "source": {
+      "other": "On databases that support DDL transactions (SQLite and PostgreSQL), migrations will run inside a transaction by default. For use cases such as performing data migrations on large tables, you may want to prevent a migration from running in a transaction by setting the ``atomic`` attribute to ``False``::"
+    },
+    "target": {
+      "other": "I databaser som stöder DDL-transaktioner (SQLite och PostgreSQL) körs migreringar som standard i en transaktion. Vid till exempel datamigrering av stora tabeller kan du förhindra att migreringen körs i en transaktion genom att sätta attributet ``atomic`` till ``False``::"
+    },
+    "previous_target": {
+      "other": "På databaser som stöder DDL-transaktioner (SQLite och PostgreSQL) kommer migreringar att köras i en transaktion som standard. För användningsfall som att utföra datamigreringar på stora tabeller kanske du vill förhindra att en migrering körs i en transaktion genom att ställa in attributet ``atomic`` till ``False``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f47d665ddbb8c2cbee876dc368e023a3",
+    "source": {
+      "other": "Within such a migration, all operations are run without a transaction. It's possible to execute parts of the migration inside a transaction using :func:`~django.db.transaction.atomic` or by passing ``atomic=True`` to ``RunPython``."
+    },
+    "target": {
+      "other": "I en sådan migrering körs alla operationer utan en transaktion. Du kan köra delar av migreringen i en transaktion med :func:`~django.db.transaction.atomic` eller genom att skicka ``atomic=True`` till ``RunPython``."
+    },
+    "previous_target": {
+      "other": "I en sådan migrering körs alla åtgärder utan en transaktion. Det går att köra delar av migreringen inuti en transaktion med :func:`~django.db.transaction.atomic` eller genom att skicka ``atomic=True`` till ``RunPython``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:33f6073a15ae54d700831447d9d2e711",
+    "source": {
+      "other": "The ``atomic`` attribute doesn't have an effect on databases that don't support DDL transactions (e.g. MySQL, Oracle). (MySQL's `atomic DDL statement support <https://dev.mysql.com/doc/refman/en/atomic-ddl.html>`_ refers to individual statements rather than multiple statements wrapped in a transaction that can be rolled back.)"
+    },
+    "target": {
+      "other": "Attributet ``atomic`` påverkar inte databaser som saknar stöd för DDL-transaktioner, till exempel MySQL och Oracle. MySQL:s `stöd för atomiska DDL-satser <https://dev.mysql.com/doc/refman/en/atomic-ddl.html>`_ gäller enskilda satser, inte flera satser i en transaktion som kan återställas."
+    },
+    "previous_target": {
+      "other": "Attributet ``atomic`` har ingen effekt på databaser som inte stöder DDL-transaktioner (t.ex. MySQL, Oracle). (MySQL:s `atomic DDL statement support <https://dev.mysql.com/doc/refman/en/atomic-ddl.html>`_ hänvisar till enskilda uttalanden snarare än flera uttalanden som är insvepta i en transaktion som kan rullas tillbaka)"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:51c2ad4a907bfcbba33b8ae8fe3a3435",
+    "source": {
+      "other": "Controlling the order of migrations"
+    },
+    "target": {
+      "other": "Styra migreringarnas ordning"
+    },
+    "previous_target": {
+      "other": "Kontroll av migrationsordningen"
+    },
+    "readback_verified": true
   }
 ]
