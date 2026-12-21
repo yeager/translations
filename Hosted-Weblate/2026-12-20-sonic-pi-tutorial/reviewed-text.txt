@@ -1190,3 +1190,83 @@ Eller använder ett slumpmässigt värde för gränsfrekvensen?
 Lägg till trummor till sist:
 Nu börjar det hända saker!
 Men innan du sätter igång med liveprogrammering med funktioner och trådar ska du läsa nästa avsnitt om `live_loop`, som kommer att förändra hur du kodar i Sonic Pi för alltid …
+9.2 Liveloopar
+Liveloopar
+Det här är handledningens verkliga guldkorn. Om du bara läser ett avsnitt ska det vara det här. Om du läste förra avsnittet om grunderna i liveprogrammering är `live_loop` ett enkelt sätt att göra just det, med betydligt mindre kod.
+Om du inte läste förra avsnittet är `live_loop` det bästa sättet att spela med Sonic Pi.
+Vi provar. Skriv följande i en ny buffert:
+live_loop :foo do
+  play 60
+  sleep 1
+end
+Tryck nu på Kör. Du hör ett enkelt pip vid varje taktslag. Inte särskilt roligt. Tryck ändå inte på Stopp än. Ändra `60` till `65` och tryck på Kör igen.
+Oj! Det ändrades *automatiskt* utan att missa ett enda taktslag. Det är liveprogrammering.
+Varför inte göra det mer baslikt? Uppdatera bara koden medan den körs:
+live_loop :foo do
+  use_synth :prophet
+  play :e1, release: 8
+  sleep 8
+end
+Tryck sedan på Kör.
+Vi låter gränsfrekvensen variera:
+live_loop :foo do
+  use_synth :prophet
+  play :e1, release: 8, cutoff: rrand(70, 130)
+  sleep 8
+end
+Tryck på Kör igen.
+Lägg till lite trummor:
+live_loop :foo do
+  sample :loop_garzul
+  use_synth :prophet
+  play :e1, release: 8, cutoff: rrand(70, 130)
+  sleep 8
+end
+Ändra tonen från `e1` till `c1`:
+live_loop :foo do
+  sample :loop_garzul
+  use_synth :prophet
+  play :c1, release: 8, cutoff: rrand(70, 130)
+  sleep 8
+end
+Nu får du prova själv! Ha så kul!
+9.3 Flera liveloopar
+Flera liveloopar
+Titta på följande liveloop:
+live_loop :foo do
+  play 50
+  sleep 1
+end
+Du kanske undrar varför den behöver namnet `:foo`. Namnet är viktigt eftersom det skiljer den här liveloopen från alla andra.
+*Två liveloopar med samma namn kan aldrig köras samtidigt*.
+Om vi vill köra flera liveloopar samtidigt behöver vi alltså bara ge dem olika namn:
+live_loop :foo do
+  use_synth :prophet
+  play :c1, release: 8, cutoff: rrand(70, 130)
+  sleep 8
+end
+live_loop :bar do
+  sample :bd_haus
+  sleep 0.5
+end
+Nu kan du uppdatera och ändra varje liveloop för sig, och allt fungerar som det ska.
+Synkronisera liveloopar
+Du kanske redan har märkt att liveloopar automatiskt fungerar med trådarnas signalmekanism som vi såg tidigare. Varje gång liveloopen upprepas skapar den en ny `cue`-händelse med liveloopens namn. Vi kan därför använda `sync` på de här signalerna för att hålla looparna i takt utan att stoppa något.
+Titta på den här dåligt synkroniserade koden:
+live_loop :foo do
+  play :e4, release: 0.5
+  sleep 0.4
+end
+live_loop :bar do
+  sample :bd_haus
+  sleep 1
+end
+Vi ser om vi kan rätta till tajmningen och synkronisera utan att stoppa något. Först ändrar vi väntetiden i `:foo`-loopen till en faktor av 1, till exempel `0.5`:
+live_loop :foo do
+  play :e4, release: 0.5
+  sleep 0.5
+end
+live_loop :bar do
+  sample :bd_haus
+  sleep 1
+end

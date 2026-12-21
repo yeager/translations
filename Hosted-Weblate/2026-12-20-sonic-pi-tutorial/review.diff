@@ -3395,3 +3395,185 @@
 +++ 7055081 (sv)
 @@ -0,0 +1 @@
 +Men innan du sätter igång med liveprogrammering med funktioner och trådar ska du läsa nästa avsnitt om `live_loop`, som kommer att förändra hur du kodar i Sonic Pi för alltid …
+--- 7055082
++++ 7055082 (sv)
+@@ -0,0 +1 @@
++9.2 Liveloopar
+--- 7055083
++++ 7055083 (sv)
+@@ -0,0 +1 @@
++Liveloopar
+--- 7055084
++++ 7055084 (sv)
+@@ -0,0 +1 @@
++Det här är handledningens verkliga guldkorn. Om du bara läser ett avsnitt ska det vara det här. Om du läste förra avsnittet om grunderna i liveprogrammering är `live_loop` ett enkelt sätt att göra just det, med betydligt mindre kod.
+--- 7055085
++++ 7055085 (sv)
+@@ -0,0 +1 @@
++Om du inte läste förra avsnittet är `live_loop` det bästa sättet att spela med Sonic Pi.
+--- 7055086
++++ 7055086 (sv)
+@@ -0,0 +1 @@
++Vi provar. Skriv följande i en ny buffert:
+--- 7055087
++++ 7055087 (sv)
+@@ -0,0 +1,4 @@
++live_loop :foo do
++  play 60
++  sleep 1
++end
+--- 7055088
++++ 7055088 (sv)
+@@ -0,0 +1 @@
++Tryck nu på Kör. Du hör ett enkelt pip vid varje taktslag. Inte särskilt roligt. Tryck ändå inte på Stopp än. Ändra `60` till `65` och tryck på Kör igen.
+--- 7055089
++++ 7055089 (sv)
+@@ -0,0 +1 @@
++Oj! Det ändrades *automatiskt* utan att missa ett enda taktslag. Det är liveprogrammering.
+--- 7055090
++++ 7055090 (sv)
+@@ -0,0 +1 @@
++Varför inte göra det mer baslikt? Uppdatera bara koden medan den körs:
+--- 7055091
++++ 7055091 (sv)
+@@ -0,0 +1,5 @@
++live_loop :foo do
++  use_synth :prophet
++  play :e1, release: 8
++  sleep 8
++end
+--- 7055092
++++ 7055092 (sv)
+@@ -0,0 +1 @@
++Tryck sedan på Kör.
+--- 7055093
++++ 7055093 (sv)
+@@ -0,0 +1 @@
++Vi låter gränsfrekvensen variera:
+--- 7055094
++++ 7055094 (sv)
+@@ -0,0 +1,5 @@
++live_loop :foo do
++  use_synth :prophet
++  play :e1, release: 8, cutoff: rrand(70, 130)
++  sleep 8
++end
+--- 7055095
++++ 7055095 (sv)
+@@ -0,0 +1 @@
++Tryck på Kör igen.
+--- 7055096
++++ 7055096 (sv)
+@@ -0,0 +1 @@
++Lägg till lite trummor:
+--- 7055097
++++ 7055097 (sv)
+@@ -0,0 +1,6 @@
++live_loop :foo do
++  sample :loop_garzul
++  use_synth :prophet
++  play :e1, release: 8, cutoff: rrand(70, 130)
++  sleep 8
++end
+--- 7055098
++++ 7055098 (sv)
+@@ -0,0 +1 @@
++Ändra tonen från `e1` till `c1`:
+--- 7055099
++++ 7055099 (sv)
+@@ -0,0 +1,6 @@
++live_loop :foo do
++  sample :loop_garzul
++  use_synth :prophet
++  play :c1, release: 8, cutoff: rrand(70, 130)
++  sleep 8
++end
+--- 7055100
++++ 7055100 (sv)
+@@ -0,0 +1 @@
++Nu får du prova själv! Ha så kul!
+--- 7055101
++++ 7055101 (sv)
+@@ -0,0 +1 @@
++9.3 Flera liveloopar
+--- 7055102
++++ 7055102 (sv)
+@@ -0,0 +1 @@
++Flera liveloopar
+--- 7055103
++++ 7055103 (sv)
+@@ -0,0 +1 @@
++Titta på följande liveloop:
+--- 7055104
++++ 7055104 (sv)
+@@ -0,0 +1,4 @@
++live_loop :foo do
++  play 50
++  sleep 1
++end
+--- 7055105
++++ 7055105 (sv)
+@@ -0,0 +1 @@
++Du kanske undrar varför den behöver namnet `:foo`. Namnet är viktigt eftersom det skiljer den här liveloopen från alla andra.
+--- 7055106
++++ 7055106 (sv)
+@@ -0,0 +1 @@
++*Två liveloopar med samma namn kan aldrig köras samtidigt*.
+--- 7055107
++++ 7055107 (sv)
+@@ -0,0 +1 @@
++Om vi vill köra flera liveloopar samtidigt behöver vi alltså bara ge dem olika namn:
+--- 7055108
++++ 7055108 (sv)
+@@ -0,0 +1,9 @@
++live_loop :foo do
++  use_synth :prophet
++  play :c1, release: 8, cutoff: rrand(70, 130)
++  sleep 8
++end
++live_loop :bar do
++  sample :bd_haus
++  sleep 0.5
++end
+--- 7055109
++++ 7055109 (sv)
+@@ -0,0 +1 @@
++Nu kan du uppdatera och ändra varje liveloop för sig, och allt fungerar som det ska.
+--- 7055110
++++ 7055110 (sv)
+@@ -0,0 +1 @@
++Synkronisera liveloopar
+--- 7055111
++++ 7055111 (sv)
+@@ -0,0 +1 @@
++Du kanske redan har märkt att liveloopar automatiskt fungerar med trådarnas signalmekanism som vi såg tidigare. Varje gång liveloopen upprepas skapar den en ny `cue`-händelse med liveloopens namn. Vi kan därför använda `sync` på de här signalerna för att hålla looparna i takt utan att stoppa något.
+--- 7055112
++++ 7055112 (sv)
+@@ -0,0 +1 @@
++Titta på den här dåligt synkroniserade koden:
+--- 7055113
++++ 7055113 (sv)
+@@ -0,0 +1,8 @@
++live_loop :foo do
++  play :e4, release: 0.5
++  sleep 0.4
++end
++live_loop :bar do
++  sample :bd_haus
++  sleep 1
++end
+--- 7055114
++++ 7055114 (sv)
+@@ -0,0 +1 @@
++Vi ser om vi kan rätta till tajmningen och synkronisera utan att stoppa något. Först ändrar vi väntetiden i `:foo`-loopen till en faktor av 1, till exempel `0.5`:
+--- 7055115
++++ 7055115 (sv)
+@@ -0,0 +1,8 @@
++live_loop :foo do
++  play :e4, release: 0.5
++  sleep 0.5
++end
++live_loop :bar do
++  sample :bd_haus
++  sleep 1
++end

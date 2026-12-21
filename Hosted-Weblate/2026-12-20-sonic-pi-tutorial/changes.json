@@ -9553,5 +9553,447 @@
     "new": [
       "Men innan du sätter igång med liveprogrammering med funktioner och trådar ska du läsa nästa avsnitt om `live_loop`, som kommer att förändra hur du kodar i Sonic Pi för alltid …"
     ]
+  },
+  {
+    "id": 7055082,
+    "context": "7055082",
+    "source": [
+      "9.2 Live Loops"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "9.2 Liveloopar"
+    ]
+  },
+  {
+    "id": 7055083,
+    "context": "7055083",
+    "source": [
+      "Live Loops"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Liveloopar"
+    ]
+  },
+  {
+    "id": 7055084,
+    "context": "7055084",
+    "source": [
+      "Ok, so this section of the tutorial is the real gem. If you only read one section, it should be this one. If you read the previous section on Live Coding Fundamentals, `live_loop` is a simple way of doing exactly that but without having to write so much."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här är handledningens verkliga guldkorn. Om du bara läser ett avsnitt ska det vara det här. Om du läste förra avsnittet om grunderna i liveprogrammering är `live_loop` ett enkelt sätt att göra just det, med betydligt mindre kod."
+    ]
+  },
+  {
+    "id": 7055085,
+    "context": "7055085",
+    "source": [
+      "If you didn't read the previous section, `live_loop` is the best way to jam with Sonic Pi."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om du inte läste förra avsnittet är `live_loop` det bästa sättet att spela med Sonic Pi."
+    ]
+  },
+  {
+    "id": 7055086,
+    "context": "7055086",
+    "source": [
+      "Let's play. Write the following in a new buffer:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi provar. Skriv följande i en ny buffert:"
+    ]
+  },
+  {
+    "id": 7055087,
+    "context": "7055087",
+    "source": [
+      "live_loop :foo do\n  play 60\n  sleep 1\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :foo do\n  play 60\n  sleep 1\nend"
+    ]
+  },
+  {
+    "id": 7055088,
+    "context": "7055088",
+    "source": [
+      "Now press the Run button. You hear a basic beep every beat. Nothing fun there. However, don't press Stop just yet. Change the `60` to `65` and press Run again."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tryck nu på Kör. Du hör ett enkelt pip vid varje taktslag. Inte särskilt roligt. Tryck ändå inte på Stopp än. Ändra `60` till `65` och tryck på Kör igen."
+    ]
+  },
+  {
+    "id": 7055089,
+    "context": "7055089",
+    "source": [
+      "Woah! It changed *automatically* without missing a beat. This is live coding."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Oj! Det ändrades *automatiskt* utan att missa ett enda taktslag. Det är liveprogrammering."
+    ]
+  },
+  {
+    "id": 7055090,
+    "context": "7055090",
+    "source": [
+      "Why not change it to be more bass like? Just update your code whilst it's playing:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Varför inte göra det mer baslikt? Uppdatera bara koden medan den körs:"
+    ]
+  },
+  {
+    "id": 7055091,
+    "context": "7055091",
+    "source": [
+      "live_loop :foo do\n  use_synth :prophet\n  play :e1, release: 8\n  sleep 8\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :foo do\n  use_synth :prophet\n  play :e1, release: 8\n  sleep 8\nend"
+    ]
+  },
+  {
+    "id": 7055092,
+    "context": "7055092",
+    "source": [
+      "Then hit Run."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tryck sedan på Kör."
+    ]
+  },
+  {
+    "id": 7055093,
+    "context": "7055093",
+    "source": [
+      "Let's make the cutoff move around:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi låter gränsfrekvensen variera:"
+    ]
+  },
+  {
+    "id": 7055094,
+    "context": "7055094",
+    "source": [
+      "live_loop :foo do\n  use_synth :prophet\n  play :e1, release: 8, cutoff: rrand(70, 130)\n  sleep 8\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :foo do\n  use_synth :prophet\n  play :e1, release: 8, cutoff: rrand(70, 130)\n  sleep 8\nend"
+    ]
+  },
+  {
+    "id": 7055095,
+    "context": "7055095",
+    "source": [
+      "Hit Run again."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tryck på Kör igen."
+    ]
+  },
+  {
+    "id": 7055096,
+    "context": "7055096",
+    "source": [
+      "Add some drums:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägg till lite trummor:"
+    ]
+  },
+  {
+    "id": 7055097,
+    "context": "7055097",
+    "source": [
+      "live_loop :foo do\n  sample :loop_garzul\n  use_synth :prophet\n  play :e1, release: 8, cutoff: rrand(70, 130)\n  sleep 8\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :foo do\n  sample :loop_garzul\n  use_synth :prophet\n  play :e1, release: 8, cutoff: rrand(70, 130)\n  sleep 8\nend"
+    ]
+  },
+  {
+    "id": 7055098,
+    "context": "7055098",
+    "source": [
+      "Change the note from `e1` to `c1`:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ändra tonen från `e1` till `c1`:"
+    ]
+  },
+  {
+    "id": 7055099,
+    "context": "7055099",
+    "source": [
+      "live_loop :foo do\n  sample :loop_garzul\n  use_synth :prophet\n  play :c1, release: 8, cutoff: rrand(70, 130)\n  sleep 8\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :foo do\n  sample :loop_garzul\n  use_synth :prophet\n  play :c1, release: 8, cutoff: rrand(70, 130)\n  sleep 8\nend"
+    ]
+  },
+  {
+    "id": 7055100,
+    "context": "7055100",
+    "source": [
+      "Now stop listening to me and play around yourself! Have fun!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu får du prova själv! Ha så kul!"
+    ]
+  },
+  {
+    "id": 7055101,
+    "context": "7055101",
+    "source": [
+      "9.3 Multiple Live Loops"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "9.3 Flera liveloopar"
+    ]
+  },
+  {
+    "id": 7055102,
+    "context": "7055102",
+    "source": [
+      "Multiple Live Loops"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Flera liveloopar"
+    ]
+  },
+  {
+    "id": 7055103,
+    "context": "7055103",
+    "source": [
+      "Consider the following live loop:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Titta på följande liveloop:"
+    ]
+  },
+  {
+    "id": 7055104,
+    "context": "7055104",
+    "source": [
+      "live_loop :foo do\n  play 50\n  sleep 1\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :foo do\n  play 50\n  sleep 1\nend"
+    ]
+  },
+  {
+    "id": 7055105,
+    "context": "7055105",
+    "source": [
+      "You may have wondered why it needs the name `:foo`. This name is important because it signifies that this live loop is different from all other live loops."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kanske undrar varför den behöver namnet `:foo`. Namnet är viktigt eftersom det skiljer den här liveloopen från alla andra."
+    ]
+  },
+  {
+    "id": 7055106,
+    "context": "7055106",
+    "source": [
+      "*There can never be two live loops running with the same name*."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "*Två liveloopar med samma namn kan aldrig köras samtidigt*."
+    ]
+  },
+  {
+    "id": 7055107,
+    "context": "7055107",
+    "source": [
+      "This means that if we want multiple concurrently running live loops, we just need to give them different names:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om vi vill köra flera liveloopar samtidigt behöver vi alltså bara ge dem olika namn:"
+    ]
+  },
+  {
+    "id": 7055108,
+    "context": "7055108",
+    "source": [
+      "live_loop :foo do\n  use_synth :prophet\n  play :c1, release: 8, cutoff: rrand(70, 130)\n  sleep 8\nend\nlive_loop :bar do\n  sample :bd_haus\n  sleep 0.5\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :foo do\n  use_synth :prophet\n  play :c1, release: 8, cutoff: rrand(70, 130)\n  sleep 8\nend\nlive_loop :bar do\n  sample :bd_haus\n  sleep 0.5\nend"
+    ]
+  },
+  {
+    "id": 7055109,
+    "context": "7055109",
+    "source": [
+      "You can now update and change each live loop independently and it all just works."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu kan du uppdatera och ändra varje liveloop för sig, och allt fungerar som det ska."
+    ]
+  },
+  {
+    "id": 7055110,
+    "context": "7055110",
+    "source": [
+      "Syncing Live Loops"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Synkronisera liveloopar"
+    ]
+  },
+  {
+    "id": 7055111,
+    "context": "7055111",
+    "source": [
+      "One thing you might have already noticed is that live loops work automatically with the thread cue mechanism we explored previously. Every time the live loop loops, it generates a new `cue` event with the name of the live loop. We can therefore `sync` on these cues to ensure our loops are in sync without having to stop anything."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kanske redan har märkt att liveloopar automatiskt fungerar med trådarnas signalmekanism som vi såg tidigare. Varje gång liveloopen upprepas skapar den en ny `cue`-händelse med liveloopens namn. Vi kan därför använda `sync` på de här signalerna för att hålla looparna i takt utan att stoppa något."
+    ]
+  },
+  {
+    "id": 7055112,
+    "context": "7055112",
+    "source": [
+      "Consider this badly synced code:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Titta på den här dåligt synkroniserade koden:"
+    ]
+  },
+  {
+    "id": 7055113,
+    "context": "7055113",
+    "source": [
+      "live_loop :foo do\n  play :e4, release: 0.5\n  sleep 0.4\nend\nlive_loop :bar do\n  sample :bd_haus\n  sleep 1\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :foo do\n  play :e4, release: 0.5\n  sleep 0.4\nend\nlive_loop :bar do\n  sample :bd_haus\n  sleep 1\nend"
+    ]
+  },
+  {
+    "id": 7055114,
+    "context": "7055114",
+    "source": [
+      "Let's see if we can fix the timing and sync without stopping it. First, let's fix the `:foo` loop to make the sleep a factor of 1 - something like `0.5` will do:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi ser om vi kan rätta till tajmningen och synkronisera utan att stoppa något. Först ändrar vi väntetiden i `:foo`-loopen till en faktor av 1, till exempel `0.5`:"
+    ]
+  },
+  {
+    "id": 7055115,
+    "context": "7055115",
+    "source": [
+      "live_loop :foo do\n  play :e4, release: 0.5\n  sleep 0.5\nend\nlive_loop :bar do\n  sample :bd_haus\n  sleep 1\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :foo do\n  play :e4, release: 0.5\n  sleep 0.5\nend\nlive_loop :bar do\n  sample :bd_haus\n  sleep 1\nend"
+    ]
   }
 ]
