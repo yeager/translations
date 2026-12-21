@@ -95210,5 +95210,122 @@
       "other": "Fixed ``AttributeError`` when using :meth:`~django.db.models.query.QuerySet.bulk_create` with ``ForeignObject`` (:ticket:`21566`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:403f7c6bb3ec9116e695bb5d813aaceb",
+    "source": {
+      "other": "Avoided shadowing deadlock exceptions on MySQL (:ticket:`22291`)."
+    },
+    "target": {
+      "other": "Undvek att dölja undantag vid dödläge i MySQL (:ticket:`22291`)."
+    },
+    "previous_target": {
+      "other": "Undvek skuggande deadlock-undantag på MySQL (:ticket:`22291`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41cd492e34264cb34e4f11c023c7508f",
+    "source": {
+      "other": "Wrapped database exceptions in ``_set_autocommit`` (:ticket:`22321`)."
+    },
+    "target": {
+      "other": "Kapslade in databasundantag i ``_set_autocommit`` (:ticket:`22321`)."
+    },
+    "previous_target": {
+      "other": "Inslagna databasundantag i ``_set_autocommit`` (:ticket:`22321`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ada8028d8976b11e25fe494ec9b1ae27",
+    "source": {
+      "other": "Fixed regression in ``prefetch_related`` that caused the related objects query to include an unnecessary join (:ticket:`21760`)."
+    },
+    "target": {
+      "other": "Åtgärdade en regression i ``prefetch_related`` som gjorde att frågan efter relaterade objekt innehöll en onödig join-koppling (:ticket:`21760`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdad regression i ``prefetch_related`` som orsakade att frågan om relaterade objekt inkluderade en onödig join (:ticket:`21760`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e44b9622ff8c9e8ef0bdcddb4ab4cf16",
+    "source": {
+      "other": "Additionally, Django's vendored version of six, ``django.utils.six`` has been upgraded to the latest release (1.6.1)."
+    },
+    "target": {
+      "other": "Dessutom har Djangos medföljande version av six, ``django.utils.six``, uppgraderats till den senaste utgåvan (1.6.1)."
+    },
+    "previous_target": {
+      "other": "Dessutom har Djangos version av Six, ``django.utils.six``, uppgraderats till den senaste versionen (1.6.1)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fbe7ac41a95c721cb68a695d73bc73cb",
+    "source": {
+      "other": "Added backwards compatibility support for the :mod:`django.contrib.messages` cookie format of Django 1.4 and earlier to facilitate upgrading to 1.6 from 1.4 (:ticket:`22426`)."
+    },
+    "target": {
+      "other": "Stöd för kakformatet i :mod:`django.contrib.messages` från Django 1.4 och tidigare har lagts till för att underlätta uppgradering från 1.4 till 1.6 (:ticket:`22426`)."
+    },
+    "previous_target": {
+      "other": "Lagt till stöd för bakåtkompatibilitet för cookie-formatet :mod:`django.contrib.messages` i Django 1.4 och tidigare för att underlätta uppgradering till 1.6 från 1.4 (:ticket:`22426`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3aae85a82270a9667a29ff2427a338aa",
+    "source": {
+      "other": "Made the ``year_lookup_bounds_for_datetime_field`` Oracle backend method Python 3 compatible (:ticket:`22551`)."
+    },
+    "target": {
+      "other": "Gjorde Oracle-bakändens metod ``year_lookup_bounds_for_datetime_field`` kompatibel med Python 3 (:ticket:`22551`)."
+    },
+    "previous_target": {
+      "other": "Gjorde ``year_lookup_bounds_for_datetime_field`` Oracle backend-metoden Python 3-kompatibel (:ticket:`22551`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:183c6b4bafce7d336e49592a8f7a7bbe",
+    "source": {
+      "other": "Fixed ``pgettext_lazy`` crash when receiving bytestring content on Python 2 (:ticket:`22565`)."
+    },
+    "target": {
+      "other": "Åtgärdade en krasch i ``pgettext_lazy`` när funktionen tog emot en bytesträng i Python 2 (:ticket:`22565`)."
+    },
+    "previous_target": {
+      "other": "Korrigerad ``pgettext_lazy``-krasch vid mottagning av bytestring-innehåll på Python 2 (:ticket:`22565`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:47857091b137692449968419c45c0a90",
+    "source": {
+      "other": "We've remedied the issue by changing the algorithm for generating file names if a file with the uploaded name already exists. :meth:`Storage.get_available_name() <django.core.files.storage.Storage.get_available_name>` now appends an underscore plus a random 7 character alphanumeric string (e.g. ``\"_x3a1gho\"``), rather than iterating through an underscore followed by a number (e.g. ``\"_1\"``, ``\"_2\"``, etc.)."
+    },
+    "target": {
+      "other": "Vi har åtgärdat problemet genom att ändra algoritmen som skapar filnamn när en fil med det uppladdade namnet redan finns. :meth:`Storage.get_available_name() <django.core.files.storage.Storage.get_available_name>` lägger nu till ett understreck och en slumpmässig alfanumerisk sträng med 7 tecken (t.ex. ``\"_x3a1gho\"``) i stället för att lägga till ett understreck följt av ett nummer (t.ex. ``\"_1\"``, ``\"_2\"`` osv.)."
+    },
+    "previous_target": {
+      "other": "Vi har åtgärdat problemet genom att ändra algoritmen för att generera filnamn om en fil med det uppladdade namnet redan finns. :meth:`Storage.get_available_name() <django.core.files.storage.Storage.get_available_name>` lägger nu till ett understreck plus en slumpmässig alfanumerisk sträng med 7 tecken (t.ex. ``\"_x3a1gho\"``), i stället för att iterera genom ett understreck följt av ett nummer (t.ex. ``\"_1\"``, ``\"_2\"``, etc.)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1d560610d62bae05b9447fd4df159dcf",
+    "source": {
+      "other": "Prevented indexes on PostgreSQL virtual fields (:ticket:`22514`)."
+    },
+    "target": {
+      "other": "Förhindrade index på virtuella fält i PostgreSQL (:ticket:`22514`)."
+    },
+    "previous_target": {
+      "other": "Förhindrade index på PostgreSQL virtuella fält (:ticket:`22514`)."
+    },
+    "readback_verified": true
   }
 ]
