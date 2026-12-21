@@ -8721,5 +8721,109 @@
       "other": "Se till att den nyckel som används i produktionen inte används någon annanstans och undvik att lägga den i källkontrollen. Detta minskar antalet vektorer från vilka en angripare kan få tag på nyckeln."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:e0295dae61ddb916758be8b31c6c78ff",
+    "source": {
+      "other": "**You must never enable debug in production.**"
+    },
+    "target": {
+      "other": "**Du får aldrig aktivera felsökningsläget i produktion.**"
+    },
+    "previous_target": {
+      "other": "**Du får aldrig aktivera debug i produktion"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:086822f0783ccbdd4865065b9a4e2fe8",
+    "source": {
+      "other": "You're certainly developing your project with :setting:`DEBUG = True <DEBUG>`, since this enables handy features like full tracebacks in your browser."
+    },
+    "target": {
+      "other": "När du utvecklar ditt projekt använder du antagligen :setting:`DEBUG = True <DEBUG>`, eftersom det ger praktiska funktioner som fullständiga stackspårningar i webbläsaren."
+    },
+    "previous_target": {
+      "other": "Du utvecklar säkert ditt projekt med :setting:`DEBUG = True <DEBUG>`, eftersom detta möjliggör praktiska funktioner som fullständiga spårningar i din webbläsare."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:71f2a184c001c19f3897287fcfea54e9",
+    "source": {
+      "other": "For a production environment, though, this is a really bad idea, because it leaks lots of information about your project: excerpts of your source code, local variables, settings, libraries used, etc."
+    },
+    "target": {
+      "other": "I en produktionsmiljö är det dock en dålig idé, eftersom det läcker mycket information om projektet, till exempel utdrag ur källkoden, lokala variabler, inställningar och vilka bibliotek som används."
+    },
+    "previous_target": {
+      "other": "För en produktionsmiljö är detta dock en riktigt dålig idé, eftersom det läcker ut massor av information om ditt projekt: utdrag ur källkoden, lokala variabler, inställningar, bibliotek som används osv."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:497c0a1908d4cb916b002a326eef011f",
+    "source": {
+      "other": "When :setting:`DEBUG = False <DEBUG>`, Django doesn't work at all without a suitable value for :setting:`ALLOWED_HOSTS`."
+    },
+    "target": {
+      "other": "När :setting:`DEBUG = False <DEBUG>` fungerar Django inte alls utan ett lämpligt värde för :setting:`ALLOWED_HOSTS`."
+    },
+    "previous_target": {
+      "other": "När :setting:`DEBUG = False <DEBUG>`, fungerar inte Django alls utan ett lämpligt värde för :setting:`ALLOWED_HOSTS`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:8a4c692b8990b5fd273db21f14b572af",
+    "source": {
+      "other": "You should also configure the web server that sits in front of Django to validate the host. It should respond with a static error page or ignore requests for incorrect hosts instead of forwarding the request to Django. This way you'll avoid spurious errors in your Django logs (or emails if you have error reporting configured that way). For example, on nginx you might set up a default server to return \"444 No Response\" on an unrecognized host:"
+    },
+    "target": {
+      "other": "Konfigurera också webbservern framför Django så att den validerar värdnamnet. Vid felaktiga värdnamn bör den svara med en statisk felsida eller ignorera begäran i stället för att vidarebefordra den till Django. Då slipper du missvisande fel i Djangos loggar eller e-postmeddelanden om du har konfigurerat felrapportering så. I nginx kan du till exempel ställa in en standardserver som returnerar ”444 No Response” för ett okänt värdnamn:"
+    },
+    "previous_target": {
+      "other": "Du bör också konfigurera webbservern som sitter framför Django för att validera värden. Den bör svara med en statisk felsida eller ignorera förfrågningar om felaktiga värdar istället för att vidarebefordra förfrågan till Django. På så sätt undviker du falska fel i dina Django-loggar (eller e-postmeddelanden om du har felrapportering konfigurerad på det sättet). På nginx kan du till exempel ställa in en standardserver för att returnera \"444 No Response\" på en okänd värd:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:dcf45ccb70707194e70a215fa148afb4",
+    "source": {
+      "other": "Database connection parameters are probably different in development and in production."
+    },
+    "target": {
+      "other": "Parametrarna för databasanslutningen skiljer sig förmodligen åt mellan utveckling och produktion."
+    },
+    "previous_target": {
+      "other": "Parametrarna för databasanslutningen är förmodligen olika i utvecklings- och produktionsfasen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:bf59ad5a19434dde102cbc6b02385eca",
+    "source": {
+      "other": "If your site sends emails, these values need to be set correctly."
+    },
+    "target": {
+      "other": "Om webbplatsen skickar e-post måste dessa värden vara rätt inställda."
+    },
+    "previous_target": {
+      "other": "Om din webbplats skickar e-post måste dessa värden vara korrekt inställda."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:efb120c43b1fc2cedfb81b925c56b62e",
+    "source": {
+      "other": "In development, email is often configured to be printed to the console or stored in a local file. For production, you probably want to send real email messages. :ref:`topic-email-configuration` has more information about setting :setting:`MAILERS` to use production email servers."
+    },
+    "target": {
+      "other": "Under utveckling konfigureras e-post ofta så att den skrivs ut i konsolen eller sparas i en lokal fil. I produktion vill du sannolikt skicka riktiga e-postmeddelanden. :ref:`topic-email-configuration` beskriver hur du ställer in :setting:`MAILERS` för e-postservrar i produktion."
+    },
+    "previous_target": {
+      "other": "Under utveckling konfigureras e-post ofta för att skrivas ut i konsolen eller sparas i en lokal fil. I produktion vill du sannolikt skicka riktiga e-postmeddelanden. :ref:`topic-email-configuration` innehåller mer information om hur :setting:`MAILERS` ställs in för att använda e-postservrar i produktion."
+    },
+    "readback_verified": true
   }
 ]
