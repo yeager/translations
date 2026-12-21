@@ -93520,5 +93520,109 @@
       "other": "Det är inte längre nödvändigt att ha mallarna ``404.html`` och ``500.html`` i rotkatalogen för mallar. Django kommer att mata ut några grundläggande felmeddelanden för båda situationerna när dessa mallar inte hittas. Det är fortfarande rekommenderat som god praxis att tillhandahålla dessa mallar för att presentera vackra felsidor för användaren."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:02e30a1a49a16a87dc606e9b13065536",
+    "source": {
+      "other": "In addition to the changes outlined in this section, be sure to review the :ref:`deprecation plan <deprecation-removed-in-1.5>` for any features that have been removed. If you haven't updated your code within the deprecation timeline for a given feature, its removal may appear as a backwards incompatible change."
+    },
+    "target": {
+      "other": "Utöver ändringarna i det här avsnittet bör du granska :ref:`utfasningsplanen <deprecation-removed-in-1.5>` för funktioner som har tagits bort. Om du inte har uppdaterat koden enligt tidsplanen för utfasning av en viss funktion kan borttagningen innebära en bakåtinkompatibel ändring."
+    },
+    "previous_target": {
+      "other": "Utöver de ändringar som beskrivs i det här avsnittet bör du granska :ref:`deprecation plan <deprecation-removed-in-1.5>` för alla funktioner som har tagits bort. Om du inte har uppdaterat din kod inom utfasningstiden för en viss funktion kan borttagningen av den framstå som en bakåtkompatibel ändring."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1c5b4537f241ce02d2a6aaf6d83c9b20",
+    "source": {
+      "other": "Managers on abstract models"
+    },
+    "target": {
+      "other": "Hanterare för abstrakta modeller"
+    },
+    "previous_target": {
+      "other": "Chefer på abstrakta modeller"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6b74df87e12537d578574351127202fe",
+    "source": {
+      "other": "Abstract models are able to define a custom manager, and that manager :ref:`will be inherited by any concrete models extending the abstract model <custom-managers-and-inheritance>`. However, if you try to use the abstract model to call a method on the manager, an exception will now be raised. Previously, the call would have been permitted, but would have failed as soon as any database operation was attempted (usually with a \"table does not exist\" error from the database)."
+    },
+    "target": {
+      "other": "Abstrakta modeller kan definiera en egen hanterare, som :ref:`ärvs av alla konkreta modeller som utökar den abstrakta modellen <custom-managers-and-inheritance>`. Om du försöker anropa en metod på hanteraren via den abstrakta modellen utlöses nu ett undantag. Tidigare tilläts anropet, men det skulle misslyckas så snart en databasoperation försökte utföras (vanligtvis med felet att tabellen inte finns)."
+    },
+    "previous_target": {
+      "other": "Abstrakta modeller kan definiera en egen manager, och den managern :ref:` kommer att ärvas av alla konkreta modeller som utökar den abstrakta modellen <custom-managers-and-inheritance>`. Men om du försöker använda den abstrakta modellen för att anropa en metod på hanteraren, kommer ett undantag nu att uppstå. Tidigare skulle anropet ha tillåtits, men skulle ha misslyckats så snart som någon databasoperation försökte (vanligtvis med ett \"tabellen finns inte\"-fel från databasen)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:390c772957cc7a4d8040aa7425070091",
+    "source": {
+      "other": "Context in year and month archive class-based views"
+    },
+    "target": {
+      "other": "Kontext i klassbaserade års- och månadsarkivvyer"
+    },
+    "previous_target": {
+      "other": "Kontext i år och månad arkiv klassbaserade vyer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:70130fb290c27855562ab8c4328b77f7",
+    "source": {
+      "other": "This signal is now sent after the content is fully consumed by the WSGI gateway. This might be backwards incompatible if you rely on the signal being fired before sending the response content to the client. If you do, you should consider using :doc:`middleware </topics/http/middleware>` instead."
+    },
+    "target": {
+      "other": "Signalen skickas nu efter att WSGI-gatewayen har läst hela innehållet. Detta kan vara en bakåtinkompatibel ändring om du förlitar dig på att signalen skickas innan svarsinnehållet skickas till klienten. Överväg i så fall att använda :doc:`mellanprogram <topics/http/middleware>` i stället."
+    },
+    "previous_target": {
+      "other": "Denna signal skickas nu efter att innehållet är helt konsumerat av WSGI-gatewayen. Detta kan vara bakåtkompatibelt om du förlitar dig på att signalen avfyras innan du skickar svarsinnehållet till klienten. Om du gör det, bör du överväga att använda :doc:`middleware </topics/http/middleware>` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9eb9a773dab713fba4b5bb0556b629cf",
+    "source": {
+      "other": "Unlike GET and POST, these HTTP methods aren't implemented by web browsers. Rather, they're used in APIs, which transfer data in various formats such as JSON or XML. Since such requests may contain arbitrary data, Django doesn't attempt to decode their body."
+    },
+    "target": {
+      "other": "Till skillnad från GET och POST implementeras dessa HTTP-metoder inte av webbläsare. I stället används de i API:er som överför data i olika format, exempelvis JSON eller XML. Eftersom sådana begäranden kan innehålla godtyckliga data försöker Django inte avkoda deras innehåll."
+    },
+    "previous_target": {
+      "other": "Till skillnad från GET och POST implementeras dessa HTTP-metoder inte av webbläsare. Istället används de i API:er som överför data i olika format som JSON eller XML. Eftersom sådana förfrågningar kan innehålla godtyckliga data försöker Django inte avkoda deras kropp."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d2ab75eaf3f862fe87471cf931134808",
+    "source": {
+      "other": "However, the test client used to build a query string for OPTIONS and DELETE requests like for GET, and a request body for PUT requests like for POST. This encoding was arbitrary and inconsistent with Django's behavior when it receives the requests, so it was removed in Django 1.5."
+    },
+    "target": {
+      "other": "Testklienten brukade dock bygga en frågesträng för OPTIONS- och DELETE-begäranden som för GET och ett begärandeinnehåll för PUT som för POST. Kodningen var godtycklig och stämde inte med Djangos beteende när begärandena togs emot. Därför togs den bort i Django 1.5."
+    },
+    "previous_target": {
+      "other": "Testklienten använde dock att bygga en frågesträng för OPTIONS och DELETE-förfrågningar som för GET, och en begärandekropp för PUT-förfrågningar som för POST. Denna kodning var godtycklig och inkonsekvent med Djangos beteende när den tar emot förfrågningarna, så den togs bort i Django 1.5."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7d4cc52d92a0d54992fa563632d666fd",
+    "source": {
+      "other": ":ref:`As explained below <simplejson-deprecation>`, Django 1.5 deprecates ``django.utils.simplejson`` in favor of Python 2.6's built-in :mod:`json` module. In theory, this change is harmless. Unfortunately, because of incompatibilities between versions of ``simplejson``, it may trigger errors in some circumstances."
+    },
+    "target": {
+      "other": ":ref:`Som förklaras nedan <simplejson-deprecation>` fasar Django 1.5 ut ``django.utils.simplejson`` till förmån för den inbyggda :mod:`json`-modulen i Python 2.6. I teorin är ändringen ofarlig. Tyvärr kan inkompatibiliteter mellan versioner av ``simplejson`` orsaka fel under vissa omständigheter."
+    },
+    "previous_target": {
+      "other": ":ref:`Som förklaras nedan <simplejson-deprecation>`, Django 1.5 avskaffar ``django.utils.simplejson`` till förmån för Python 2.6:s inbyggda :mod:`json`-modul. I teorin är denna förändring harmlös. Tyvärr, på grund av inkompatibilitet mellan versioner av ``simplejson``, kan det utlösa fel under vissa omständigheter."
+    },
+    "readback_verified": true
   }
 ]
