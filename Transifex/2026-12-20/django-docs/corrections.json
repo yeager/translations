@@ -124380,5 +124380,278 @@
       "other": "Django 3.2.21 åtgärdar ett säkerhetsproblem med allvarlighetsgrad \"måttlig\" i 3.2.20."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f37712973df951fb05a8554851313c87:l:sv",
+    "source": {
+      "other": "CVE-2023-41164: Potential denial of service vulnerability in ``django.utils.encoding.uri_to_iri()``"
+    },
+    "target": {
+      "other": "CVE-2023-41164: Risk för överbelastningsattack i ``django.utils.encoding.uri_to_iri()``"
+    },
+    "previous_target": {
+      "other": "CVE-2023-41164: Potentiell sårbarhet för förnekande av tjänst i ``django.utils.encoding.uri_to_iri()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0c063e0047421635cf15d3c1afba0d66:l:sv",
+    "source": {
+      "other": "``django.utils.encoding.uri_to_iri()`` was subject to potential denial of service attack via certain inputs with a very large number of Unicode characters."
+    },
+    "target": {
+      "other": "``django.utils.encoding.uri_to_iri()`` var sårbar för överbelastningsattacker med vissa indata som innehöll ett mycket stort antal Unicode-tecken."
+    },
+    "previous_target": {
+      "other": "``django.utils.encoding.uri_to_iri()`` var föremål för en potentiell överbelastningsattack via vissa indata med ett mycket stort antal Unicode-tecken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9b4c9ffcacde211ae3bfd2340ec16145:l:sv",
+    "source": {
+      "other": "Django 3.2.22 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 3.2.22"
+    },
+    "previous_target": {
+      "other": "Django 3.2.22 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2742c38a40034691319bbdcf70b7ca36:l:sv",
+    "source": {
+      "other": "Django 3.2.22 fixes a security issue with severity \"moderate\" in 3.2.21."
+    },
+    "target": {
+      "other": "Django 3.2.22 åtgärdar ett säkerhetsproblem med allvarlighetsgraden ”måttlig” i 3.2.21."
+    },
+    "previous_target": {
+      "other": "Django 3.2.22 åtgärdar ett säkerhetsproblem med allvarlighetsgrad \"måttlig\" i 3.2.21."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b604aeea587366086ca7464d00347ca6:l:sv",
+    "source": {
+      "other": "CVE-2023-43665: Denial-of-service possibility in ``django.utils.text.Truncator``"
+    },
+    "target": {
+      "other": "CVE-2023-43665: Risk för överbelastningsattack i ``django.utils.text.Truncator``"
+    },
+    "previous_target": {
+      "other": "CVE-2023-43665: Denial-of-service-möjlighet i ``django.utils.text.Truncator``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:549abcaafa0a80cc193d0d652a6219cd:l:sv",
+    "source": {
+      "other": "Following the fix for :cve:`2019-14232`, the regular expressions used in the implementation of ``django.utils.text.Truncator``'s ``chars()`` and ``words()`` methods (with ``html=True``) were revised and improved. However, these regular expressions still exhibited linear backtracking complexity, so when given a very long, potentially malformed HTML input, the evaluation would still be slow, leading to a potential denial of service vulnerability."
+    },
+    "target": {
+      "other": "Efter korrigeringen för :cve:`2019-14232` sågs de reguljära uttrycken i metoderna ``chars()`` och ``words()`` för ``django.utils.text.Truncator`` över och förbättrades när ``html=True`` användes. Uttrycken hade dock fortfarande linjär komplexitet för bakåtspårning. Vid mycket lång och potentiellt felaktig HTML-indata gick bearbetningen därför fortfarande långsamt, vilket innebar en risk för överbelastningsattack."
+    },
+    "previous_target": {
+      "other": "Efter korrigeringen för :cve:`2019-14232` reviderades och förbättrades de reguljära uttryck som används i implementeringen av ``django.utils.text.Truncator``'s ``chars()`` och ``words()`` metoder (med ``html=True``). Dessa reguljära uttryck uppvisade dock fortfarande linjär backtracking-komplexitet, så när de fick en mycket lång, potentiellt missbildad HTML-ingång, skulle utvärderingen fortfarande vara långsam, vilket ledde till en potentiell sårbarhet för övergrepp i tjänsten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e3934aedf21031b3d73f5c92311d4f77:l:sv",
+    "source": {
+      "other": "The ``chars()`` and ``words()`` methods are used to implement the :tfilter:`truncatechars_html` and :tfilter:`truncatewords_html` template filters, which were thus also vulnerable."
+    },
+    "target": {
+      "other": "Metoderna ``chars()`` och ``words()`` används av mallfiltren :tfilter:`truncatechars_html` och :tfilter:`truncatewords_html`, som därför också var sårbara."
+    },
+    "previous_target": {
+      "other": "Metoderna ``chars()`` och ``words()`` används för att implementera mallfiltren :tfilter:`truncatechars_html` och :tfilter:`truncatewords_html`, som därmed också var sårbara."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:408ff77d78ec041f3313787de82e67d7:l:sv",
+    "source": {
+      "other": "The input processed by ``Truncator``, when operating in HTML mode, has been limited to the first five million characters in order to avoid potential performance and memory issues."
+    },
+    "target": {
+      "other": "För att undvika prestanda- och minnesproblem begränsas ``Truncator`` nu till att behandla de första fem miljoner tecknen i HTML-läge."
+    },
+    "previous_target": {
+      "other": "Den indata som behandlas av ``Truncator``, när den arbetar i HTML-läge, har begränsats till de första fem miljoner tecknen för att undvika potentiella prestanda- och minnesproblem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9957e51f012d4cbc17fef822929b0659:l:sv",
+    "source": {
+      "other": "Django 3.2.23 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 3.2.23"
+    },
+    "previous_target": {
+      "other": "Django 3.2.23 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d80e5853b4675d74552c901d25342efd:l:sv",
+    "source": {
+      "other": "Django 3.2.23 fixes a security issue with severity \"moderate\" in 3.2.22."
+    },
+    "target": {
+      "other": "Django 3.2.23 åtgärdar ett säkerhetsproblem med allvarlighetsgraden ”måttlig” i 3.2.22."
+    },
+    "previous_target": {
+      "other": "Django 3.2.23 åtgärdar ett säkerhetsproblem med allvarlighetsgrad \"måttlig\" i 3.2.22."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b4d1a9820c9c79ce1fe2a88fdad5ed13:l:sv",
+    "source": {
+      "other": "CVE-2023-46695: Potential denial of service vulnerability in ``UsernameField`` on Windows"
+    },
+    "target": {
+      "other": "CVE-2023-46695: Risk för överbelastningsattack i ``UsernameField`` i Windows"
+    },
+    "previous_target": {
+      "other": "CVE-2023-46695: Potentiell sårbarhet för förnekande av tjänst i ``UsernameField`` på Windows"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cc3f7d1c55b5d7219a7c594c838895f1:l:sv",
+    "source": {
+      "other": "The :func:`NFKC normalization <python:unicodedata.normalize>` is slow on Windows. As a consequence, ``django.contrib.auth.forms.UsernameField`` was subject to a potential denial of service attack via certain inputs with a very large number of Unicode characters."
+    },
+    "target": {
+      "other": ":func:`NFKC-normaliseringen <python:unicodedata.normalize>` är långsam i Windows. Därför var ``django.contrib.auth.forms.UsernameField`` sårbart för överbelastningsattacker med vissa indata som innehöll ett mycket stort antal Unicode-tecken."
+    },
+    "previous_target": {
+      "other": ":func:`NFKC-normaliseringen <python:unicodedata.normalize>` är långsam i Windows. Som en konsekvens av detta var ``django.contrib.auth.forms.UsernameField`` föremål för en potentiell denial of service-attack via vissa indata med ett mycket stort antal Unicode-tecken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:198d0de2402e38a16fb618244f467817:l:sv",
+    "source": {
+      "other": "In order to avoid the vulnerability, invalid values longer than ``UsernameField.max_length`` are no longer normalized, since they cannot pass validation anyway."
+    },
+    "target": {
+      "other": "För att undvika sårbarheten normaliseras ogiltiga värden som överskrider ``UsernameField.max_length`` inte längre, eftersom de ändå inte kan godkännas vid valideringen."
+    },
+    "previous_target": {
+      "other": "För att undvika sårbarheten normaliseras inte längre ogiltiga värden som är längre än ``UsernameField.max_length``, eftersom de ändå inte kan passera validering."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41593d5365a0ff6f61ab0402afb834b8:l:sv",
+    "source": {
+      "other": "Django 3.2.24 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 3.2.24"
+    },
+    "previous_target": {
+      "other": "Django 3.2.24 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d537961bef2d2db8f8244b2b454fa236:l:sv",
+    "source": {
+      "other": "Django 3.2.24 fixes a security issue with severity \"moderate\" in 3.2.23."
+    },
+    "target": {
+      "other": "Django 3.2.24 åtgärdar ett säkerhetsproblem med allvarlighetsgraden ”måttlig” i 3.2.23."
+    },
+    "previous_target": {
+      "other": "Django 3.2.24 åtgärdar ett säkerhetsproblem med allvarlighetsgraden \"måttlig\" i 3.2.23."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:627c7b6a7f96fca32744959582778a51:l:sv",
+    "source": {
+      "other": "CVE-2024-24680: Potential denial-of-service in ``intcomma`` template filter"
+    },
+    "target": {
+      "other": "CVE-2024-24680: Risk för överbelastningsattack i mallfiltret ``intcomma``"
+    },
+    "previous_target": {
+      "other": "CVE-2024-24680: Potentiellt förnekande av tjänst i mallfiltret ``intcomma``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ea9223a49cf5de427c9356880aab36c1:l:sv",
+    "source": {
+      "other": "The ``intcomma`` template filter was subject to a potential denial-of-service attack when used with very long strings."
+    },
+    "target": {
+      "other": "Mallfiltret ``intcomma`` var sårbart för överbelastningsattacker när det användes med mycket långa strängar."
+    },
+    "previous_target": {
+      "other": "Mallfiltret ``intcomma`` var föremål för en potentiell överbelastningsattack när det användes med mycket långa strängar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:faad3bf71b9b55055da36782985f8cc8:l:sv",
+    "source": {
+      "other": "Django 3.2.25 release notes"
+    },
+    "target": {
+      "other": "Versionsinformation för Django 3.2.25"
+    },
+    "previous_target": {
+      "other": "Django 3.2.25 versionsinformation"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:259bb32ef5b7eb8d26900f5501ca6e84:l:sv",
+    "source": {
+      "other": "Django 3.2.25 fixes a security issue with severity \"moderate\" and a regression in 3.2.24."
+    },
+    "target": {
+      "other": "Django 3.2.25 åtgärdar ett säkerhetsproblem med allvarlighetsgraden ”måttlig” och en regression i 3.2.24."
+    },
+    "previous_target": {
+      "other": "Django 3.2.25 åtgärdar ett säkerhetsproblem med allvarlighetsgrad \"måttlig\" och en regression i 3.2.24."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6615a66be7eb13bebba50fb9d3352216:l:sv",
+    "source": {
+      "other": "CVE-2024-27351: Potential regular expression denial-of-service in ``django.utils.text.Truncator.words()``"
+    },
+    "target": {
+      "other": "CVE-2024-27351: Risk för överbelastningsattack genom reguljära uttryck i ``django.utils.text.Truncator.words()``"
+    },
+    "previous_target": {
+      "other": "CVE-2024-27351: Potentiell förnekande av tjänst med reguljära uttryck i ``django.utils.text.Truncator.words()``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:da512698a2ebdad6de525b3b4d273071:l:sv",
+    "source": {
+      "other": "``django.utils.text.Truncator.words()`` method (with ``html=True``) and :tfilter:`truncatewords_html` template filter were subject to a potential regular expression denial-of-service attack using a suitably crafted string (follow up to :cve:`2019-14232` and :cve:`2023-43665`)."
+    },
+    "target": {
+      "other": "Metoden ``django.utils.text.Truncator.words()`` med ``html=True`` och mallfiltret :tfilter:`truncatewords_html` var sårbara för överbelastningsattacker genom reguljära uttryck med en särskilt utformad sträng (uppföljning av :cve:`2019-14232` och :cve:`2023-43665`)."
+    },
+    "previous_target": {
+      "other": "``django.utils.text.Truncator.words()``-metoden (med ``html=True``) och :tfilter:`truncatewords_html`-mallfiltret var föremål för en potentiell överbelastningsattack med reguljära uttryck med hjälp av en lämpligt utformad sträng (uppföljning av :cve:`2019-14232` och :cve:`2023-43665`)."
+    },
+    "readback_verified": true
   }
 ]
