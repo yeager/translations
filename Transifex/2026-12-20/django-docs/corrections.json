@@ -60747,5 +60747,109 @@
       "other": "Använder SQL:s operator ``INTERSECT`` för att returnera de delade elementen i två eller flera ``QuerySet``. Till exempel:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:07cb6674f2a2600eb7cf43c92d62210d",
+    "source": {
+      "other": "Returns a ``QuerySet`` that will join in the named foreign-key relationships, selecting additional related objects when it executes its query. This method can be a performance booster, fetching data ahead of time rather than triggering on-demand loading through the model instances' :doc:`fetch mode </topics/db/fetch-modes>`, at the cost of a more complex initial query."
+    },
+    "target": {
+      "other": "Returnerar en ``QuerySet`` som sammanfogar de angivna relationerna för främmande nycklar och väljer ytterligare relaterade objekt när frågan körs. Metoden kan förbättra prestandan genom att hämta data i förväg i stället för att läsa in dem vid behov via modellinstansernas :doc:`hämtningsläge </topics/db/fetch-modes>`. Den första frågan blir dock mer komplex."
+    },
+    "previous_target": {
+      "other": "Returnerar en ``QuerySet`` som kopplar samman de namngivna främmande nyckel-relationerna och väljer ytterligare relaterade objekt när den utför sin fråga. Den här metoden kan öka prestandan genom att hämta data i förväg i stället för att utlösa inläsning vid behov genom modellinstansernas :doc:`hämtningsläge </topics/db/fetch-modes>`, men till priset av en mer komplex första fråga."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8810a059d4bed7aa521fb3fa58ec7e1a",
+    "source": {
+      "other": "The following examples illustrate the difference between plain lookups and ``select_related()`` lookups. Here's standard lookup::"
+    },
+    "target": {
+      "other": "Följande exempel visar skillnaden mellan vanliga uppslagningar och uppslagningar med ``select_related()``. Här är en vanlig uppslagning::"
+    },
+    "previous_target": {
+      "other": "Följande exempel illustrerar skillnaden mellan vanliga uppslagningar och ``select_related()`` uppslagningar. Här är en standarduppslagning::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c19c3a643262a8a689524857cbea5daf",
+    "source": {
+      "other": "And here's ``select_related`` lookup::"
+    },
+    "target": {
+      "other": "Och här är en uppslagning med ``select_related``::"
+    },
+    "previous_target": {
+      "other": "Och här är ``select_related`` lookup::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:90279402f3194376cef462200f9c75d1",
+    "source": {
+      "other": "You can use ``select_related()`` with any queryset. The order of chaining with other methods isn't important. For example, these querysets are equivalent::"
+    },
+    "target": {
+      "other": "Du kan använda ``select_related()`` med vilken frågemängd som helst. Ordningen på de kedjade metoderna spelar ingen roll. Följande frågemängder är till exempel likvärdiga::"
+    },
+    "previous_target": {
+      "other": "Du kan använda ``select_related()`` med vilken frågeuppsättning som helst. Ordningen i kedjning med andra metoder är inte viktig. Följande frågeuppsättningar är till exempel likvärdiga::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c866c38c03005f20644300fca0eb8a77",
+    "source": {
+      "other": "You can follow foreign keys in a similar way to querying them. If you have the following models::"
+    },
+    "target": {
+      "other": "Du kan följa främmande nycklar på ungefär samma sätt som när du gör frågor över dem. Om du har följande modeller::"
+    },
+    "previous_target": {
+      "other": "Du kan följa utländska nycklar på liknande sätt som du frågar dem. Om du har följande modeller::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:45b255e85202538b448a299419612a28",
+    "source": {
+      "other": "You can also refer to the reverse direction of a :class:`~django.db.models.OneToOneField` in the list of fields passed to ``select_related`` — that is, you can traverse a :class:`~django.db.models.OneToOneField` back to the object on which the field is defined. Instead of specifying the field name, use the :attr:`related_name <django.db.models.ForeignKey.related_name>` for the field on the related object."
+    },
+    "target": {
+      "other": "Du kan också ange den omvända riktningen för en :class:`~django.db.models.OneToOneField` i listan som skickas till ``select_related``. Då kan du följa en :class:`~django.db.models.OneToOneField` tillbaka till objektet där fältet är definierat. Ange :attr:`related_name <django.db.models.ForeignKey.related_name>` för fältet på det relaterade objektet i stället för fältnamnet."
+    },
+    "previous_target": {
+      "other": "Du kan också hänvisa till den omvända riktningen för en :class:`~django.db.models.OneToOneField` i listan över fält som skickas till ``select_related`` - det vill säga, du kan traversera en :class:`~django.db.models.OneToOneField` tillbaka till det objekt som fältet är definierat på. Istället för att ange fältnamnet, använd :attr:`related_name <django.db.models.ForeignKey.related_name>` för fältet på det relaterade objektet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e9dcbd7611f65217aee212cd4fa1e4b9",
+    "source": {
+      "other": "If you need to clear the list of related fields added by past calls of ``select_related`` on a ``QuerySet``, you can pass ``None`` as a parameter:"
+    },
+    "target": {
+      "other": "Om du behöver rensa listan över relaterade fält som lagts till genom tidigare anrop till ``select_related`` på en ``QuerySet`` kan du ange ``None`` som parameter:"
+    },
+    "previous_target": {
+      "other": "Om du behöver rensa listan över relaterade fält som lagts till genom tidigare anrop av ``select_related`` på en ``QuerySet``, kan du ange ``None`` som parameter:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:08c4e0749f363367920e46f760e9dadf",
+    "source": {
+      "other": "Chaining ``select_related`` calls works in a similar way to other methods - that is that ``select_related('foo', 'bar')`` is equivalent to ``select_related('foo').select_related('bar')``."
+    },
+    "target": {
+      "other": "Att kedja ``select_related``-anrop fungerar som för andra metoder. ``select_related('foo', 'bar')`` är alltså likvärdigt med ``select_related('foo').select_related('bar')``."
+    },
+    "previous_target": {
+      "other": "Att kedja ``select_related``-anrop fungerar på samma sätt som andra metoder - det vill säga att ``select_related('foo', 'bar')`` är likvärdigt med ``select_related('foo').select_related('bar')``."
+    },
+    "readback_verified": true
   }
 ]
