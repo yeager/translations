@@ -94612,5 +94612,109 @@
       "other": "Om du vill behålla det nuvarande beteendet att rendera ``label_tag`` utan ``label_suffix``, instansiera formuläret ``label_suffix=''``. Du kan också anpassa ``label_suffix`` per fält med hjälp av den nya parametern ``label_suffix`` på :meth:`~django.forms.BoundField.label_tag`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:be0f15811259b78ed2ec37ac09210faf",
+    "source": {
+      "other": "Default session serialization switched to JSON"
+    },
+    "target": {
+      "other": "Standardformatet för sessionsserialisering har ändrats till JSON"
+    },
+    "previous_target": {
+      "other": "Standard serialisering av sessioner ändras till JSON"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:aa5a90b5eb17b8bab40136e44acb435a",
+    "source": {
+      "other": "Historically, :mod:`django.contrib.sessions` used :mod:`pickle` to serialize session data before storing it in the backend. If you're using the :ref:`signed cookie session backend<cookie-session-backend>` and :setting:`SECRET_KEY` is known by an attacker (there isn't an inherent vulnerability in Django that would cause it to leak), the attacker could insert a string into their session which, when unpickled, executes arbitrary code on the server. The technique for doing so is simple and easily available on the internet. Although the cookie session storage signs the cookie-stored data to prevent tampering, a :setting:`SECRET_KEY` leak immediately escalates to a remote code execution vulnerability."
+    },
+    "target": {
+      "other": "Tidigare använde :mod:`django.contrib.sessions` :mod:`pickle` för att serialisera sessionsdata innan de lagrades i sessionsmotorn. Om du använder :ref:`signed cookie session backend<cookie-session-backend>` och en angripare känner till :setting:`SECRET_KEY` (Django har ingen inneboende sårbarhet som skulle få den att läcka) kan angriparen lägga in en sträng i sin session som kör godtycklig kod på servern när den deserialiseras. Tekniken är enkel och finns lätt tillgänglig på internet. Lagringen för kakbaserade sessioner signerar visserligen data i kakorna för att förhindra manipulering, men om :setting:`SECRET_KEY` läcker uppstår omedelbart en sårbarhet för fjärrkörning av kod."
+    },
+    "previous_target": {
+      "other": "Historiskt sett har :mod:`django.contrib.sessions` använt :mod:`pickle` för att serialisera sessionsdata innan de lagras i backend. Om du använder :ref:`signed cookie session backend<cookie-session-backend>` och :setting:`SECRET_KEY` är känd av en angripare (det finns inte en inneboende sårbarhet i Django som skulle göra att den läcker), kan angriparen infoga en sträng i sessionen som, när den avplockas, exekverar godtycklig kod på servern. Tekniken för att göra detta är enkel och lätt tillgänglig på internet. Även om cookie-sessionslagringen signerar de cookie-lagrade data för att förhindra manipulering, eskalerar en :setting:`SECRET_KEY`-läcka omedelbart till en sårbarhet för fjärrkörning av kod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c48dd7e1400148fad63bfada4ebfed16",
+    "source": {
+      "other": "Object Relational Mapper changes"
+    },
+    "target": {
+      "other": "Ändringar i objektrelationsmappningen"
+    },
+    "previous_target": {
+      "other": "Ändringar i Object Relational Mapper"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8c6abdffd2214fe0102359c1a079dc99",
+    "source": {
+      "other": "Preparation for new features. For example the ORM is now internally ready for multicolumn foreign keys."
+    },
+    "target": {
+      "other": "Förberedelser för nya funktioner. ORM är exempelvis nu internt redo för främmande nycklar som omfattar flera kolumner."
+    },
+    "previous_target": {
+      "other": "Förberedelse för nya funktioner. Till exempel är ORM nu internt redo för utländska nycklar i flera kolumner."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:91cf0a107ebda2335a73c34731f23a98",
+    "source": {
+      "other": "General cleanup."
+    },
+    "target": {
+      "other": "Allmän uppstädning"
+    },
+    "previous_target": {
+      "other": "Allmän uppstädning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bfe66dd2cf785d37b1df698258ddc2cb",
+    "source": {
+      "other": "The ``django.db.models.query.EmptyQuerySet`` can't be instantiated any more - it is only usable as a marker class for checking if :meth:`~django.db.models.query.QuerySet.none` has been called: ``isinstance(qs.none(), EmptyQuerySet)``"
+    },
+    "target": {
+      "other": "``django.db.models.query.EmptyQuerySet`` kan inte längre instansieras. Den kan bara användas som markörklass för att kontrollera om :meth:`~django.db.models.query.QuerySet.none` har anropats, exempelvis ``isinstance(qs.none(), EmptyQuerySet)``."
+    },
+    "previous_target": {
+      "other": "``django.db.models.query.EmptyQuerySet`` kan inte instansieras längre - den är endast användbar som en markörklass för att kontrollera om :meth:`~django.db.models.query.QuerySet.none` har anropats: ``isinstance(qs.none(), EmptyQuerySet)``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2a5ddbbf990555cf54a94057c0a0349a",
+    "source": {
+      "other": "If a ``NoReverseMatch`` exception is raised from a method when rendering a template, it is not silenced. For example, ``{{ obj.view_href }}`` will cause template rendering to fail if ``view_href()`` raises ``NoReverseMatch``. There is no change to the :ttag:`{% url %}<url>` tag, it causes template rendering to fail like always when ``NoReverseMatch`` is raised."
+    },
+    "target": {
+      "other": "Om ett undantag av typen ``NoReverseMatch`` utlöses av en metod när en mall återges undertrycks det inte. Exempelvis misslyckas mallåtergivningen för ``{{ obj.view_href }}`` om ``view_href()`` utlöser ``NoReverseMatch``. Ingenting ändras för taggen :ttag:`{% url %}<url>` som liksom tidigare gör att mallåtergivningen misslyckas när ``NoReverseMatch`` utlöses."
+    },
+    "previous_target": {
+      "other": "Om ett ``NoReverseMatch``-undantag uppstår från en metod vid rendering av en mall, tystas det inte. Till exempel kommer ``{{ obj.view_href }}`` att orsaka att mallrenderingen misslyckas om ``view_href()`` ger upphov till ``NoReverseMatch``. Det finns ingen förändring av :ttag:`{% url %}<url>` taggen, den orsakar mallrendering att misslyckas som alltid när ``NoReverseMatch`` är upphöjd."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a1044cd7c0fc447e3af14a34f2d37218",
+    "source": {
+      "other": ":class:`~django.views.generic.base.RedirectView` now has a ``pattern_name`` attribute which allows it to choose the target by reversing the URL."
+    },
+    "target": {
+      "other": ":class:`~django.views.generic.base.RedirectView` har nu ett ``pattern_name``-attribut som gör att målet kan väljas genom omvänd URL-uppslagning."
+    },
+    "previous_target": {
+      "other": ":class:`~django.views.generic.base.RedirectView` har nu ett ``pattern_name``-attribut som gör det möjligt att välja mål genom att vända på URL:en."
+    },
+    "readback_verified": true
   }
 ]
