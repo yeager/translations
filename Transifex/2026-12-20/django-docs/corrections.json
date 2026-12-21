@@ -99656,5 +99656,122 @@
       "other": "Osäker användning av JavaScript's ``Element.innerHTML`` kan resultera i XSS i admins popup-meny för att lägga till/ändra relaterad information. ``Element.textContent`` används nu för att förhindra exekvering av data."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:32cdbde1e1f6619c2a4bf7cc968cf33a",
+    "source": {
+      "other": "The debug view also used ``innerHTML``. Although a security issue wasn't identified there, out of an abundance of caution it's also updated to use ``textContent``."
+    },
+    "target": {
+      "other": "Även felsökningsvyn använde ``innerHTML``. Inget säkerhetsproblem hade identifierats där, men av försiktighetsskäl har den också ändrats till att använda ``textContent``."
+    },
+    "previous_target": {
+      "other": "Felsökningsvyn använde också ``innerHTML``. Även om ett säkerhetsproblem inte identifierades där, uppdateras det av försiktighetsskäl också till att använda ``textContent``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:36d9cc47ddc8029298f9c72dc81deef0",
+    "source": {
+      "other": "Fixed missing ``varchar/text_pattern_ops`` index on ``CharField`` and ``TextField`` respectively when using ``AddField`` on PostgreSQL (:ticket:`26889`)."
+    },
+    "target": {
+      "other": "Åtgärdade saknade ``varchar/text_pattern_ops``-index för ``CharField`` respektive ``TextField`` när ``AddField`` används i PostgreSQL (:ticket:`26889`)."
+    },
+    "previous_target": {
+      "other": "Fixat saknat ``varchar/text_pattern_ops`` index på ``CharField`` respektive ``TextField`` när du använder ``AddField`` på PostgreSQL (:ticket:`26889``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:687a7a48e98e7eb7e3d9ca2efc743dc3",
+    "source": {
+      "other": "An interaction between Google Analytics and Django's cookie parsing could allow an attacker to set arbitrary cookies leading to a bypass of CSRF protection."
+    },
+    "target": {
+      "other": "Samverkan mellan Google Analytics och Djangos tolkning av kakor kunde göra det möjligt för en angripare att ange godtyckliga kakor och därmed kringgå CSRF-skyddet."
+    },
+    "previous_target": {
+      "other": "En interaktion mellan Google Analytics och Djangos cookie-parsning kan göra det möjligt för en angripare att ställa in godtyckliga cookies, vilket leder till en förbikoppling av CSRF-skydd."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f5567bef4a6f56c63c3dd1145745fe30",
+    "source": {
+      "other": "The parser for ``request.COOKIES`` is simplified to better match the behavior of browsers and to mitigate this attack. ``request.COOKIES`` may now contain cookies that are invalid according to :rfc:`6265` but are possible to set via ``document.cookie``."
+    },
+    "target": {
+      "other": "Parsern för ``request.COOKIES`` har förenklats för att bättre motsvara webbläsarnas beteende och motverka attacken. ``request.COOKIES`` kan nu innehålla kakor som inte är giltiga enligt :rfc:`6265` men som går att ange via ``document.cookie``."
+    },
+    "previous_target": {
+      "other": "Parsern för ``request.COOKIES`` har förenklats för att bättre matcha webbläsarnas beteende och för att mildra denna attack. ``request.COOKIES`` kan nu innehålla cookies som är ogiltiga enligt :rfc:`6265`` men som är möjliga att ställa in via ``document.cookie``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:db63ef857c15513011ba7ff6fdcf114f",
+    "source": {
+      "other": "Older versions of Django don't validate the ``Host`` header against ``settings.ALLOWED_HOSTS`` when ``settings.DEBUG=True``. This makes them vulnerable to a `DNS rebinding attack <https://benmmurphy.github.io/blog/2016/07/11/rails-webconsole-dns-rebinding/>`_."
+    },
+    "target": {
+      "other": "Äldre versioner av Django validerar inte ``Host``-huvudet mot ``settings.ALLOWED_HOSTS`` när ``settings.DEBUG=True``. Därför är de sårbara för en `DNS-omdirigeringsattack <https://benmmurphy.github.io/blog/2016/07/11/rails-webconsole-dns-rebinding/>`_."
+    },
+    "previous_target": {
+      "other": "Äldre versioner av Django validerar inte ``Host``-headern mot ``settings.ALLOWED_HOSTS`` när ``settings.DEBUG=True``. Detta gör dem sårbara för en `DNS rebinding attack <https://benmmurphy.github.io/blog/2016/07/11/rails-webconsole-dns-rebinding/>`_."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:42fdfa5551ecd0f8626f11d8ba8090c8",
+    "source": {
+      "other": "Django 1.8.19 fixes two security issues in 1.18.18."
+    },
+    "target": {
+      "other": "Django 1.8.19 åtgärdar två säkerhetsproblem i 1.8.18."
+    },
+    "previous_target": {
+      "other": "Django 1.8.19 åtgärdar två säkerhetsproblem i 1.18.18."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6ed3513b2ba648b191d3a7e359ab7650",
+    "source": {
+      "other": "The problematic regular expression is replaced with parsing logic that behaves similarly."
+    },
+    "target": {
+      "other": "Det problematiska reguljära uttrycket har ersatts med tolkningslogik som fungerar på liknande sätt."
+    },
+    "previous_target": {
+      "other": "Det problematiska reguljära uttrycket ersätts med parsinglogik som beter sig på liknande sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bb28d5ccfc977a9d5f0c66a3f1a91cdf",
+    "source": {
+      "other": "Fixed session flushing in the ``cached_db`` backend"
+    },
+    "target": {
+      "other": "Åtgärdad tömning av sessioner i bakänden ``cached_db``"
+    },
+    "previous_target": {
+      "other": "Fixad sessionsspolning i backend ``cached_db``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d727b383e15d5fcc39e381dee54c505f",
+    "source": {
+      "other": "Fixed check for template engine alias uniqueness (:ticket:`24685`)."
+    },
+    "target": {
+      "other": "Åtgärdade kontrollen av att alias för mallmotorer är unika (:ticket:`24685`)."
+    },
+    "previous_target": {
+      "other": "Fixad kontroll för unika alias i mallmotorer (:ticket:`24685`)."
+    },
+    "readback_verified": true
   }
 ]
