@@ -72161,5 +72161,96 @@
       "other": "Som ovan: modellklassen som just har fått en instans skapad."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6ab869db2331675f915636ce9001b398",
+    "source": {
+      "other": ":attr:`instance._state <django.db.models.Model._state>` isn't set before sending the ``post_init`` signal, so ``_state`` attributes always have their default values. For example, ``_state.db`` is ``None``."
+    },
+    "target": {
+      "other": ":attr:`instance._state <django.db.models.Model._state>` sätts inte innan signalen ``post_init`` skickas, så attributen i ``_state`` har alltid sina standardvärden. Till exempel är ``_state.db`` ``None``."
+    },
+    "previous_target": {
+      "other": ":attr:`instance._state <django.db.models.Model._state>` ställs inte in innan signalen ``post_init`` skickas, så attributen ``_state`` har alltid sina standardvärden. Till exempel: är ``_state.db`` ``None``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:54f1df86a4e94cfa5daf264671ec7589",
+    "source": {
+      "other": "For performance reasons, you shouldn't perform queries in receivers of ``pre_init`` or ``post_init`` signals because they would be executed for each instance returned during queryset iteration."
+    },
+    "target": {
+      "other": "Av prestandaskäl bör du undvika databasfrågor i mottagare av signalerna ``pre_init`` och ``post_init``, eftersom frågorna då körs för varje instans som returneras när en frågeuppsättning itereras."
+    },
+    "previous_target": {
+      "other": "Av prestandaskäl bör du inte utföra frågor i mottagare av signalerna ``pre_init`` eller ``post_init`` eftersom de skulle utföras för varje instans som returneras under iterationen av queryset."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:adaed9d719e1e83eb1818e4aa9c0ee86",
+    "source": {
+      "other": "The actual instance being saved."
+    },
+    "target": {
+      "other": "Den instans som sparas."
+    },
+    "previous_target": {
+      "other": "Den faktiska instans som sparas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ec1298ad761c93f6632e8adc9c08832b",
+    "source": {
+      "other": "A boolean; ``True`` if the model is saved exactly as presented (i.e. when loading a :ref:`fixture <fixtures-explanation>`). One should not query/modify other records in the database as the database might not be in a consistent state yet."
+    },
+    "target": {
+      "other": "Ett booleskt värde, ``True`` om modellen sparas exakt som den anges, till exempel när en :ref:`fixtur <fixtures-explanation>` läses in. Undvik att fråga efter eller ändra andra poster i databasen eftersom den ännu kan vara i ett inkonsekvent tillstånd."
+    },
+    "previous_target": {
+      "other": "En boolean; ``True`` om modellen sparas exakt som den presenteras (t.ex. vid laddning av en :ref:`fixture <fixtures-explanation>`). Man bör inte fråga/ändra andra poster i databasen eftersom databasen kanske inte är i ett konsekvent tillstånd ännu."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bbbf05c125e8f903e2030a21e366dc75",
+    "source": {
+      "other": "Sent at the beginning of a model's :meth:`~django.db.models.Model.delete` method and a queryset's :meth:`~django.db.models.query.QuerySet.delete` method."
+    },
+    "target": {
+      "other": "Skickas i början av en modells :meth:`~django.db.models.Model.delete`-metod och en frågeuppsättnings :meth:`~django.db.models.query.QuerySet.delete`-metod."
+    },
+    "previous_target": {
+      "other": "Skickas i början av en models :meth:`~django.db.models.Model.delete`-metod och en querysets :meth:`~django.db.models.query.QuerySet.delete`-metod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f55def031f3089e3c693e37765e24730",
+    "source": {
+      "other": "The actual instance being deleted."
+    },
+    "target": {
+      "other": "Den instans som raderas."
+    },
+    "previous_target": {
+      "other": "Den faktiska instans som raderas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cbf56453851d3023473e21989acaeb1e",
+    "source": {
+      "other": "Like :data:`pre_delete`, but sent at the end of a model's :meth:`~django.db.models.Model.delete` method and a queryset's :meth:`~django.db.models.query.QuerySet.delete` method."
+    },
+    "target": {
+      "other": "Som :data:`pre_delete`, men skickas i slutet av en modells :meth:`~django.db.models.Model.delete`-metod och en frågeuppsättnings :meth:`~django.db.models.query.QuerySet.delete`-metod."
+    },
+    "previous_target": {
+      "other": "Som :data:`pre_delete`, men skickas i slutet av en models :meth:`~django.db.models.Model.delete`-metod och en querysets :meth:`~django.db.models.query.QuerySet.delete`-metod."
+    },
+    "readback_verified": true
   }
 ]
