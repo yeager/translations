@@ -122924,5 +122924,330 @@
       "other": "Den nya egenskapen ``DatabaseFeatures.introspected_field_types`` ersätter dessa funktioner:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d53cc685dbc6e6bbe9c3152073a70f2c:l:sv",
+    "source": {
+      "other": "``introspected_big_auto_field_type``"
+    },
+    "target": {
+      "other": "``introspected_big_auto_field_type``"
+    },
+    "previous_target": {
+      "other": "``introspected_big_auto_field_type``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:233004645901a07ef1e3d6512c92bfb9:l:sv",
+    "source": {
+      "other": "``introspected_small_auto_field_type``"
+    },
+    "target": {
+      "other": "``introspected_small_auto_field_type``"
+    },
+    "previous_target": {
+      "other": "``introspected_small_auto_field_type``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0ae4b2830d0e88a3066ba40ad713d0f0:l:sv",
+    "source": {
+      "other": "``introspected_boolean_field_type``"
+    },
+    "target": {
+      "other": "``introspected_boolean_field_type``"
+    },
+    "previous_target": {
+      "other": "``introspected_boolean_field_type``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a983c57761ee5abea982bedd2e08969e:l:sv",
+    "source": {
+      "other": "To enable support for covering indexes (:attr:`.Index.include`) and covering unique constraints (:attr:`.UniqueConstraint.include`), set ``DatabaseFeatures.supports_covering_indexes`` to ``True``."
+    },
+    "target": {
+      "other": "Aktivera stöd för täckande index (:attr:`.Index.include`) och täckande unikhetsvillkor (:attr:`.UniqueConstraint.include`) genom att ange ``True`` för ``DatabaseFeatures.supports_covering_indexes``."
+    },
+    "previous_target": {
+      "other": "Om du vill aktivera stöd för täckande index (:attr:`.Index.include`) och täckande unika begränsningar (:attr:`.UniqueConstraint.include`) anger du ``DatabaseFeatures.supports_covering_indexes`` till ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:05aedc64cde246dca2e54b1e532d5b5c:l:sv",
+    "source": {
+      "other": "Third-party database backends must implement support for column database collations on ``CharField``\\s and ``TextField``\\s or set ``DatabaseFeatures.supports_collation_on_charfield`` and ``DatabaseFeatures.supports_collation_on_textfield`` to ``False``. If non-deterministic collations are not supported, set ``supports_non_deterministic_collations`` to ``False``."
+    },
+    "target": {
+      "other": "Databasmotorer från tredje part måste implementera stöd för kolumnspecifika sorteringsregler i databasen för ``CharField`` och ``TextField`` eller ange ``False`` för ``DatabaseFeatures.supports_collation_on_charfield`` och ``DatabaseFeatures.supports_collation_on_textfield``. Om icke-deterministiska sorteringsregler inte stöds ska ``supports_non_deterministic_collations`` anges som ``False``."
+    },
+    "previous_target": {
+      "other": "Tredjeparts databasbackends måste implementera stöd för kolumndatabaskollationer på ``CharField`` och ``TextField`` eller sätta ``DatabaseFeatures.supports_collation_on_charfield`` och ``DatabaseFeatures.supports_collation_on_textfield`` till ``False``. Om icke-deterministiska kollationer inte stöds, sätt ``upports_non_deterministic_collations`` till ``False``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0d0ea83a8867789132e9b3cc89e74694:l:sv",
+    "source": {
+      "other": "``DatabaseOperations.random_function_sql()`` is removed in favor of the new :class:`~django.db.models.functions.Random` database function."
+    },
+    "target": {
+      "other": "``DatabaseOperations.random_function_sql()`` tas bort till förmån för den nya databasfunktionen :class:`~django.db.models.functions.Random`."
+    },
+    "previous_target": {
+      "other": "``DatabaseOperations.random_function_sql()`` tas bort till förmån för den nya :class:`~django.db.models.functions.Random` databasfunktionen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cc7bb7db50592b72d92562694a03a9d9:l:sv",
+    "source": {
+      "other": "``DatabaseOperations.date_trunc_sql()`` and ``DatabaseOperations.time_trunc_sql()`` now take the optional ``tzname`` argument in order to truncate in a specific timezone."
+    },
+    "target": {
+      "other": "``DatabaseOperations.date_trunc_sql()`` och ``DatabaseOperations.time_trunc_sql()`` tar nu det valfria argumentet ``tzname`` för att avkorta datum och tider i en viss tidszon."
+    },
+    "previous_target": {
+      "other": "``DatabaseOperations.date_trunc_sql()`` och ``DatabaseOperations.time_trunc_sql()`` tar nu det valfria argumentet ``tzname`` för att trunkera i en specifik tidszon."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:27a8f5eb87962b66f6696602489581b6:l:sv",
+    "source": {
+      "other": "``DatabaseClient.runshell()`` now gets arguments and an optional dictionary with environment variables to the underlying command-line client from ``DatabaseClient.settings_to_cmd_args_env()`` method. Third-party database backends must implement ``DatabaseClient.settings_to_cmd_args_env()`` or override ``DatabaseClient.runshell()``."
+    },
+    "target": {
+      "other": "``DatabaseClient.runshell()`` hämtar nu argument och en valfri dictionary med miljövariabler för kommandoradsklienten från metoden ``DatabaseClient.settings_to_cmd_args_env()``. Databasmotorer från tredje part måste implementera ``DatabaseClient.settings_to_cmd_args_env()`` eller åsidosätta ``DatabaseClient.runshell()``."
+    },
+    "previous_target": {
+      "other": "``DatabaseClient.runshell()`` hämtar nu argument och en valfri ordbok med miljövariabler till den underliggande kommandoradsklienten från ``DatabaseClient.settings_to_cmd_args_env()``-metoden. Tredjeparts databasbackends måste implementera ``DatabaseClient.settings_to_cmd_args_env()`` eller åsidosätta ``DatabaseClient.runshell()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c70616423289e2bfa022c3d449610c37:l:sv",
+    "source": {
+      "other": "Third-party database backends must implement support for functional indexes (:attr:`.Index.expressions`) or set ``DatabaseFeatures.supports_expression_indexes`` to ``False``. If ``COLLATE`` is not a part of the ``CREATE INDEX`` statement, set ``DatabaseFeatures.collate_as_index_expression`` to ``True``."
+    },
+    "target": {
+      "other": "Databasmotorer från tredje part måste implementera stöd för funktionsbaserade index (:attr:`.Index.expressions`) eller ange ``False`` för ``DatabaseFeatures.supports_expression_indexes``. Om ``COLLATE`` inte ingår i satsen ``CREATE INDEX`` ska ``DatabaseFeatures.collate_as_index_expression`` anges som ``True``."
+    },
+    "previous_target": {
+      "other": "Tredjeparts databasbackends måste implementera stöd för funktionella index (:attr:`.Index.expressions`) eller ange ``DatabaseFeatures.supports_expression_indexes`` till ``False``. Om ``COLLATE`` inte är en del av ``CREATE INDEX``-satsen, sätt ``DatabaseFeatures.collate_as_index_expression`` till ``True``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6df16b6621af0284378b39f33b84c4c0:l:sv",
+    "source": {
+      "other": "Pagination links in the admin are now 1-indexed instead of 0-indexed, i.e. the query string for the first page is ``?p=1`` instead of ``?p=0``."
+    },
+    "target": {
+      "other": "Sidnumreringslänkarna i administrationsgränssnittet är nu indexerade från 1 i stället för 0. Frågesträngen för den första sidan är alltså ``?p=1`` i stället för ``?p=0``."
+    },
+    "previous_target": {
+      "other": "Pagineringslänkar i admin är nu 1-indexerade istället för 0-indexerade, dvs. frågesträngen för den första sidan är ``?p=1`` istället för ``?p=0``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:31ec5def9200c09f6a4123db63c6f019:l:sv",
+    "source": {
+      "other": "The new admin catch-all view will break URL patterns routed after the admin URLs and matching the admin URL prefix. You can either adjust your URL ordering or, if necessary, set :attr:`AdminSite.final_catch_all_view <django.contrib.admin.AdminSite.final_catch_all_view>` to ``False``, disabling the catch-all view. See :ref:`whats-new-3.2` for more details."
+    },
+    "target": {
+      "other": "Den nya reservvyn i administrationsgränssnittet hindrar URL-mönster som definierats efter administrations-URL:erna och matchar deras prefix. Du kan ändra ordningen på URL:erna eller vid behov ange ``False`` för :attr:`AdminSite.final_catch_all_view <django.contrib.admin.AdminSite.final_catch_all_view>` för att inaktivera reservvyn. Mer information finns i :ref:`whats-new-3.2`."
+    },
+    "previous_target": {
+      "other": "Den nya admin catch-all-vyn kommer att bryta URL-mönster som dirigeras efter admin-URL:erna och som matchar admin-URL-prefixet. Du kan antingen justera din URL-ordning eller, om nödvändigt, ställa in :attr:`AdminSite.final_catch_all_view <django.contrib.admin.AdminSite.final_catch_all_view>` till ``False``, vilket inaktiverar catch-all-vyn. Se :ref:`whats-new-3.2` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3b309710c7f82f69d415acf5c0e5f635:l:sv",
+    "source": {
+      "other": "Minified JavaScript files are no longer included with the admin. If you require these files to be minified, consider using a third party app or external build tool. The minified vendored JavaScript files packaged with the admin (e.g. :ref:`jquery.min.js <contrib-admin-jquery>`) are still included."
+    },
+    "target": {
+      "other": "Administrationsgränssnittet innehåller inte längre minifierade JavaScript-filer. Om du behöver minifiera filerna kan du använda en app från tredje part eller ett externt byggverktyg. De minifierade kopior av JavaScript-filer från tredjepartsbibliotek som följer med administrationsgränssnittet (t.ex. :ref:`jquery.min.js <contrib-admin-jquery>`) ingår fortfarande."
+    },
+    "previous_target": {
+      "other": "Minifierade JavaScript-filer ingår inte längre i admin. Om du vill att dessa filer ska minifieras bör du överväga att använda en tredjepartsapp eller ett externt byggverktyg. De minifierade JavaScript-filerna från vendored som paketeras med administratören (t.ex. :ref:`jquery.min.js <contrib-admin-jquery>`) ingår fortfarande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e4e0638e020f89cff5bdf5271a845f02:l:sv",
+    "source": {
+      "other": ":attr:`.ModelAdmin.prepopulated_fields` no longer strips English stop words, such as ``'a'`` or ``'an'``."
+    },
+    "target": {
+      "other": ":attr:`.ModelAdmin.prepopulated_fields` tar inte längre bort engelska stoppord som ``'a'`` och ``'an'``."
+    },
+    "previous_target": {
+      "other": ":attr:`.ModelAdmin.prepopulated_fields` tar inte längre bort engelska stoppord, som ``'a'`` eller ``'an'``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:875dd0285192487cb90a004bc61023f5:l:sv",
+    "source": {
+      "other": "Support for PostGIS 2.2 is removed."
+    },
+    "target": {
+      "other": "Stödet för PostGIS 2.2 har tagits bort."
+    },
+    "previous_target": {
+      "other": "Stöd för PostGIS 2.2 har tagits bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4fda95972fb09dfa266a154f231d9f55:l:sv",
+    "source": {
+      "other": "The Oracle backend now clones polygons (and geometry collections containing polygons) before reorienting them and saving them to the database. They are no longer mutated in place. You might notice this if you use the polygons after a model is saved."
+    },
+    "target": {
+      "other": "Oracle-databasmotorn skapar nu kopior av polygoner (och geometrisamlingar som innehåller polygoner) innan de orienteras om och sparas i databasen. Originalen ändras inte längre direkt. Det kan märkas om polygonerna används efter att en modell har sparats."
+    },
+    "previous_target": {
+      "other": "Oracle-backend klonar nu polygoner (och geometrisamlingar som innehåller polygoner) innan de orienteras om och sparas i databasen. De muteras inte längre på plats. Du kanske märker detta om du använder polygonerna efter att en modell har sparats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2e64e324c5b0058a6822fd17cbe9340f:l:sv",
+    "source": {
+      "other": "Dropped support for PostgreSQL 9.5"
+    },
+    "target": {
+      "other": "Stödet för PostgreSQL 9.5 har tagits bort"
+    },
+    "previous_target": {
+      "other": "Tappat stöd för PostgreSQL 9.5"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dbe17638b62bca161939dc0ce5841fe2:l:sv",
+    "source": {
+      "other": "Upstream support for PostgreSQL 9.5 ends in February 2021. Django 3.2 supports PostgreSQL 9.6 and higher."
+    },
+    "target": {
+      "other": "Det officiella stödet för PostgreSQL 9.5 upphör i februari 2021. Django 3.2 stöder PostgreSQL 9.6 och senare."
+    },
+    "previous_target": {
+      "other": "Uppströmsstöd för PostgreSQL 9.5 slutar i februari 2021. Django 3.2 stöder PostgreSQL 9.6 och högre."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:44ba92d3cb501af65baba987d7c94869:l:sv",
+    "source": {
+      "other": "Dropped support for MySQL 5.6"
+    },
+    "target": {
+      "other": "Stödet för MySQL 5.6 har tagits bort"
+    },
+    "previous_target": {
+      "other": "Borttaget stöd för MySQL 5.6"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a526351cf1aa1b5ae6d94fa7055743d5:l:sv",
+    "source": {
+      "other": "The end of upstream support for MySQL 5.6 is April 2021. Django 3.2 supports MySQL 5.7 and higher."
+    },
+    "target": {
+      "other": "Det officiella stödet för MySQL 5.6 upphör i april 2021. Django 3.2 stöder MySQL 5.7 och senare."
+    },
+    "previous_target": {
+      "other": "Slutet på uppströmsstöd för MySQL 5.6 är april 2021. Django 3.2 stöder MySQL 5.7 och högre."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e901a7e0e4925d9709a89ca80a1f9db6:l:sv",
+    "source": {
+      "other": "Django now supports non-``pytz`` time zones, such as Python 3.9+'s :mod:`zoneinfo` module and its backport."
+    },
+    "target": {
+      "other": "Django stöder nu tidszoner som inte bygger på ``pytz``, till exempel modulen :mod:`zoneinfo` i Python 3.9 och senare samt dess bakåtportering."
+    },
+    "previous_target": {
+      "other": "Django stöder nu tidszoner som inte är \"pytz\", till exempel Python 3.9+:s modul :mod:`zoneinfo` och dess bakport."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4a36fd35aa1b015100ccb6a1f8baf02e:l:sv",
+    "source": {
+      "other": "The undocumented ``SpatiaLiteOperations.proj4_version()`` method is renamed to ``proj_version()``."
+    },
+    "target": {
+      "other": "Den odokumenterade metoden ``SpatiaLiteOperations.proj4_version()`` byter namn till ``proj_version()``."
+    },
+    "previous_target": {
+      "other": "Den odokumenterade metoden ``SpatiaLiteOperations.proj4_version()`` har bytt namn till ``proj_version()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:98aab9d9c8e65c41211c351a1f282d56:l:sv",
+    "source": {
+      "other": ":func:`~django.utils.text.slugify` now removes leading and trailing dashes and underscores."
+    },
+    "target": {
+      "other": ":func:`~django.utils.text.slugify` tar nu bort inledande och avslutande bindestreck och understreck."
+    },
+    "previous_target": {
+      "other": ":func:`~django.utils.text.slugify` tar nu bort ledande och efterföljande bindestreck och understreck."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:94df648939f3d75c0b6129427c73a7fd:l:sv",
+    "source": {
+      "other": "The :tfilter:`intcomma` and :tfilter:`intword` template filters no longer depend on the ``USE_L10N`` setting."
+    },
+    "target": {
+      "other": "Mallfiltren :tfilter:`intcomma` och :tfilter:`intword` är inte längre beroende av inställningen ``USE_L10N``."
+    },
+    "previous_target": {
+      "other": "Mallfiltren :tfilter:`intcomma` och :tfilter:`intword` är inte längre beroende av inställningen ``USE_L10N``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:362734e5805956fe784e0fe77625d7a1:l:sv",
+    "source": {
+      "other": "Support for ``argon2-cffi`` < 19.1.0 is removed."
+    },
+    "target": {
+      "other": "Stödet för ``argon2-cffi`` före version 19.1.0 har tagits bort."
+    },
+    "previous_target": {
+      "other": "Stöd för ``argon2-cffi`` < 19.1.0 har tagits bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d3211d21aeebfbaa444e099caf97ae97:l:sv",
+    "source": {
+      "other": "The cache keys no longer includes the language when internationalization is disabled (``USE_I18N = False``) and localization is enabled (``USE_L10N = True``). After upgrading to Django 3.2 in such configurations, the first request to any previously cached value will be a cache miss."
+    },
+    "target": {
+      "other": "Cache-nycklar innehåller inte längre språket när internationalisering är inaktiverad (``USE_I18N = False``) och lokalisering är aktiverad (``USE_L10N = True``). Efter en uppgradering till Django 3.2 i en sådan konfiguration blir den första begäran om ett tidigare cachelagrat värde en cachemiss."
+    },
+    "previous_target": {
+      "other": "Cache-nycklarna innehåller inte längre språket när internationalisering är inaktiverad (``USE_I18N = False``) och lokalisering är aktiverad (``USE_L10N = True``). Efter uppgradering till Django 3.2 i sådana konfigurationer kommer den första begäran till ett tidigare cachat värde att vara en cachemiss."
+    },
+    "readback_verified": true
   }
 ]
