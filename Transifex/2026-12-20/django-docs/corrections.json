@@ -84979,5 +84979,213 @@
       "other": "Buggrättningar"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a7c13c61f8a9dd3fd8788f49de927b58",
+    "source": {
+      "other": "Fixed a crash in MySQL connections where ``SELECT @@SQL_AUTO_IS_NULL`` doesn't return a result (:ticket:`26991`)."
+    },
+    "target": {
+      "other": "Rättade en krasch i MySQL-anslutningar där ``SELECT @@SQL_AUTO_IS_NULL`` inte returnerar något resultat (:ticket:`26991`)."
+    },
+    "previous_target": {
+      "other": "Fixade en krasch i MySQL-anslutningar där ``SELECT @@SQL_AUTO_IS_NULL`` inte returnerar ett resultat (:ticket:`26991`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:358fafcdb826833e373bad94a95facdc",
+    "source": {
+      "other": "Allowed ``User.is_authenticated`` and ``User.is_anonymous`` properties to be compared using ``==``, ``!=``, and ``|`` (:ticket:`26988`, :ticket:`27154`)."
+    },
+    "target": {
+      "other": "Tillät jämförelse av egenskaperna ``User.is_authenticated`` och ``User.is_anonymous`` med ``==``, ``!=`` och ``|`` (:ticket:`26988`, :ticket:`27154`)."
+    },
+    "previous_target": {
+      "other": "Tillät att egenskaperna ``User.is_authenticated`` och ``User.is_anonymous`` jämfördes med hjälp av ``==``, ``!=`` och ``|`` (:ticket:`26988`, :ticket:`27154`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e1226beb3820289b9c12d5d167b55fa1",
+    "source": {
+      "other": "Removed the broken ``BaseCommand.usage()`` method which was for ``optparse`` support (:ticket:`27000`)."
+    },
+    "target": {
+      "other": "Tog bort den felaktiga metoden ``BaseCommand.usage()``, som användes för stöd för ``optparse`` (:ticket:`27000`)."
+    },
+    "previous_target": {
+      "other": "Tog bort den trasiga ``BaseCommand.usage()`` metoden som var för ``optparse`` stöd (:ticket:`27000`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:cc8ac9016557f5727aaa5f5626e380d9",
+    "source": {
+      "other": "Fixed a checks framework crash with an empty ``Meta.default_permissions`` (:ticket:`26997`)."
+    },
+    "target": {
+      "other": "Rättade en krasch i kontrollramverket när ``Meta.default_permissions`` är tomt (:ticket:`26997`)."
+    },
+    "previous_target": {
+      "other": "Fixade en krasch i kontrollramverket med en tom ``Meta.default_permissions`` (:ticket:`26997`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7e136f5c3e6046c7fb7515543577f9a7",
+    "source": {
+      "other": "Fixed a regression in the number of queries when using ``RadioSelect`` with a ``ModelChoiceField`` form field (:ticket:`27001`)."
+    },
+    "target": {
+      "other": "Rättade en regression i antalet frågor när ``RadioSelect`` används med ett ``ModelChoiceField``-formulärfält (:ticket:`27001`)."
+    },
+    "previous_target": {
+      "other": "Åtgärdade en regression i antalet frågor när ``RadioSelect`` används med ett ``ModelChoiceField``-formulärfält (:ticket:`27001`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bf62a01cdc81a3256de86e815d9f3d4e",
+    "source": {
+      "other": "Fixed a crash if ``request.META['CONTENT_LENGTH']`` is an empty string (:ticket:`27005`)."
+    },
+    "target": {
+      "other": "Rättade en krasch när ``request.META['CONTENT_LENGTH']`` är en tom sträng (:ticket:`27005`)."
+    },
+    "previous_target": {
+      "other": "Fixade en krasch om ``request.META['CONTENT_LENGTH']`` är en tom sträng (:ticket:`27005`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e1d57bd43d6dddfa37b5535abd529a3b",
+    "source": {
+      "other": "Fixed the ``isnull`` lookup on a ``ForeignKey`` with its ``to_field`` pointing to a ``CharField`` or pointing to a ``CharField`` defined with ``primary_key=True`` (:ticket:`26983`)."
+    },
+    "target": {
+      "other": "Rättade uppslagningen ``isnull`` på en ``ForeignKey`` vars ``to_field`` pekar på ett ``CharField``, inklusive ett som definierats med ``primary_key=True`` (:ticket:`26983`)."
+    },
+    "previous_target": {
+      "other": "Fixade ``isnull``-uppslagningen på en ``ForeignKey`` med dess ``to_field`` som pekar på en ``CharField`` eller pekar på en ``CharField`` definierad med ``primary_key=True`` (:ticket:`26983`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:02ee36ad9db1ed70329c7567a357e79b",
+    "source": {
+      "other": "Prevented the ``migrate`` command from raising ``InconsistentMigrationHistory`` in the presence of unapplied squashed migrations (:ticket:`27004`)."
+    },
+    "target": {
+      "other": "Hindrade kommandot ``migrate`` från att utlösa ``InconsistentMigrationHistory`` när det finns sammanslagna migreringar som ännu inte tillämpats (:ticket:`27004`)."
+    },
+    "previous_target": {
+      "other": "Förhindrade kommandot ``migrate`` från att ge upphov till ``InconsistentMigrationHistory`` i närvaro av oanvända krossade migreringar (:ticket:`27004`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6a5248b5f15b4495ef8176c78b76bd51",
+    "source": {
+      "other": "Made ``QuerySet.bulk_create()`` properly initialize model instances on backends, such as PostgreSQL, that support returning the IDs of the created records so that many-to-many relationships can be used on the new objects (:ticket:`27026`)."
+    },
+    "target": {
+      "other": "Rättade ``QuerySet.bulk_create()`` så att modellinstanser initieras korrekt i databassystem som PostgreSQL, som kan returnera ID:n för skapade poster. Därmed kan många-till-många-relationer användas på de nya objekten (:ticket:`27026`)."
+    },
+    "previous_target": {
+      "other": "Gjorde ``QuerySet.bulk_create() `` korrekt initiera modellinstanser på backends, till exempel PostgreSQL, som stöder retur av ID: erna för de skapade posterna så att många-till-många-relationer kan användas på de nya objekten (:ticket:`27026`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8019dad5136fd1a1e628f0d5764326c8",
+    "source": {
+      "other": "Reallowed the ``{% for %}`` tag to unpack any iterable (:ticket:`27058`)."
+    },
+    "target": {
+      "other": "Tillät åter malltaggen ``{% for %}`` att packa upp alla itererbara objekt (:ticket:`27058`)."
+    },
+    "previous_target": {
+      "other": "Tillåter ``{% for %}`` taggen för att packa upp en iterabel (:ticket:`27058`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6471b0460ce58b9d6b4c7ffd29656494",
+    "source": {
+      "other": "Made ``makemigrations`` skip inconsistent history checks on non-default databases if database routers aren't in use or if no apps can be migrated to the database (:ticket:`27054`, :ticket:`27110`, :ticket:`27142`)."
+    },
+    "target": {
+      "other": "Lät ``makemigrations`` hoppa över kontroller av inkonsekvent historik för andra databaser än standarddatabasen om databasroutrar inte används eller om inga appar kan migreras till databasen (:ticket:`27054`, :ticket:`27110`, :ticket:`27142`)."
+    },
+    "previous_target": {
+      "other": "Gjorde så att ``makemigrations`` hoppade över inkonsekventa historikkontroller på icke-standarddatabaser om databasroutrar inte används eller om inga appar kan migreras till databasen (:ticket:`27054`, :ticket:`27110`, :ticket:`27142`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8470105421bbe8f7986a212c90c95d35",
+    "source": {
+      "other": "Removed duplicated managers in ``Model._meta.managers`` (:ticket:`27073`)."
+    },
+    "target": {
+      "other": "Tog bort dubblerade hanterare i ``Model._meta.managers`` (:ticket:`27073`)."
+    },
+    "previous_target": {
+      "other": "Tog bort duplicerade managers i ``Model._meta.managers`` (:ticket:`27073`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ce5645a042192cb0acc790433b95356d",
+    "source": {
+      "other": "Fixed ``contrib.admindocs`` crash when a view is in a class, such as some of the admin views (:ticket:`27018`)."
+    },
+    "target": {
+      "other": "Rättade en krasch i ``contrib.admindocs`` när en vy finns i en klass, som vissa administrationsvyer (:ticket:`27018`)."
+    },
+    "previous_target": {
+      "other": "Fixad ``contrib.admindocs``-krasch när en vy är i en klass, till exempel några av admin-vyerna (:ticket:`27018`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ded14212b9196f1d45363d4e9c9996cb",
+    "source": {
+      "other": "Reverted a few admin checks that checked ``field.many_to_many`` back to ``isinstance(field, models.ManyToManyField)`` since it turned out the checks weren't suitable to be generalized like that (:ticket:`26998`)."
+    },
+    "target": {
+      "other": "Återställde några administrationskontroller till ``isinstance(field, models.ManyToManyField)`` i stället för ``field.many_to_many``, eftersom kontrollerna visade sig vara olämpliga att generalisera på det sättet (:ticket:`26998`)."
+    },
+    "previous_target": {
+      "other": "Återställde några adminkontroller som kontrollerade ``field.many_to_many`` tillbaka till ``isinstance(field, models.ManyToManyField)`` eftersom det visade sig att kontrollerna inte var lämpliga att generaliseras på det sättet (:ticket:`26998``)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b146427c7fd237781de8dace3c6ba1d5",
+    "source": {
+      "other": "Included the already applied migration state changes in the ``Apps`` instance provided to the ``pre_migrate`` signal receivers to allow ``ContentType`` renaming to be performed on model rename (:ticket:`27100`)."
+    },
+    "target": {
+      "other": "Tog med redan tillämpade ändringar av migreringstillståndet i den ``Apps``-instans som ges till mottagarna av signalen ``pre_migrate``, så att ``ContentType`` kan byta namn när modellen byter namn (:ticket:`27100`)."
+    },
+    "previous_target": {
+      "other": "Inkluderade de redan tillämpade ändringarna av migrationsstatus i ``Apps``-instansen som tillhandahölls till ``pre_migrate``-signalmottagarna för att tillåta att ``ContentType``-omdöpning utförs vid modellomdöpning (:ticket:`27100`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f489ea04b95fad7ecf74ae0e03c5d1b5",
+    "source": {
+      "other": "Reallowed subclassing ``UserCreationForm`` without ``USERNAME_FIELD`` in ``Meta.fields`` (:ticket:`27111`)."
+    },
+    "target": {
+      "other": "Tillät åter underklassning av ``UserCreationForm`` utan ``USERNAME_FIELD`` i ``Meta.fields`` (:ticket:`27111`)."
+    },
+    "previous_target": {
+      "other": "Tillåter subklassning av ``UserCreationForm`` utan ``USERNAME_FIELD`` i ``Meta.fields`` (:ticket:`27111`)."
+    },
+    "readback_verified": true
   }
 ]
