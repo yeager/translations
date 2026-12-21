@@ -94053,5 +94053,83 @@
       "other": "Malcolm var en långvarig bidragsgivare till Django, en föredömlig medlem av gemenskapen, ett briljant sinne och en vän. Hans bidrag till Django - och till många andra projekt med öppen källkod - är nästan omöjliga att räkna upp. Många i Djangos kärnteam fick sina första patchar granskade av honom; hans mentorskap berikade oss. Hans omtanke, tålamod och hängivenhet kommer alltid att vara en inspiration för oss."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5392cb68dd41324d9ce58fadb454f49b",
+    "source": {
+      "other": "Django 1.6 ships with a new test runner that allows more flexibility in the location of tests. The previous runner (``django.test.simple.DjangoTestSuiteRunner``) found tests only in the ``models.py`` and ``tests.py`` modules of a Python package in :setting:`INSTALLED_APPS`."
+    },
+    "target": {
+      "other": "Django 1.6 levereras med en ny testkörare som ger större flexibilitet i fråga om var tester placeras. Den tidigare testköraren (``django.test.simple.DjangoTestSuiteRunner``) hittade bara tester i modulerna ``models.py`` och ``tests.py`` i ett Python-paket i :setting:`INSTALLED_APPS`."
+    },
+    "previous_target": {
+      "other": "Django 1.6 levereras med en ny testlöpare som tillåter mer flexibilitet i placeringen av tester. Den tidigare löparen (``django.test.simple.DjangoTestSuiteRunner``) hittade bara tester i modulerna ``models.py`` och ``tests.py`` i ett Python-paket i :setting:`INSTALLED_APPS`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ce9d14aa5f05d5762c208eee696d6023",
+    "source": {
+      "other": "The new runner (``django.test.runner.DiscoverRunner``) uses the test discovery features built into ``unittest2`` (the version of ``unittest`` in the Python 2.7+ standard library, and bundled with Django). With test discovery, tests can be located in any module whose name matches the pattern ``test*.py``."
+    },
+    "target": {
+      "other": "Den nya testköraren (``django.test.runner.DiscoverRunner``) använder funktionerna för att hitta tester i ``unittest2`` (versionen av ``unittest`` i standardbiblioteket för Python 2.7 och senare, som även följer med Django). Tester kan då finnas i valfri modul vars namn matchar mönstret ``test*.py``."
+    },
+    "previous_target": {
+      "other": "Den nya löparen (``django.test.runner.DiscoverRunner``) använder de testupptäcktsfunktioner som är inbyggda i ``unittest2`` (versionen av ``unittest`` i Python 2.7+ standardbiblioteket och levereras med Django). Med testupptäckt kan tester placeras i vilken modul som helst vars namn matchar mönstret ``test*.py``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1c6d843f4c686ca1a83576a4793c4ce6",
+    "source": {
+      "other": "In addition, the test labels provided to ``./manage.py test`` to nominate specific tests to run must now be full Python dotted paths (or directory paths), rather than ``applabel.TestCase.test_method_name`` pseudo-paths. This allows running tests located anywhere in your codebase, rather than only in :setting:`INSTALLED_APPS`. For more details, see :doc:`/topics/testing/index`."
+    },
+    "target": {
+      "other": "Dessutom måste testetiketterna som anges för ``./manage.py test`` för att välja vilka tester som ska köras nu vara fullständiga punktseparerade Python-sökvägar eller katalogsökvägar, i stället för pseudosökvägar av typen ``applabel.TestCase.test_method_name``. Det går därmed att köra tester var som helst i kodbasen, även utanför :setting:`INSTALLED_APPS`. Mer information finns i :doc:`/topics/testing/index`."
+    },
+    "previous_target": {
+      "other": "Dessutom måste de testetiketter som tillhandahålls till ``./manage.py test`` för att nominera specifika tester att köra nu vara fullständiga Python-punktade sökvägar (eller katalogsökvägar), snarare än ``applabel.TestCase.test_method_name`` pseudosökvägar. Detta gör det möjligt att köra tester var som helst i din kodbas, snarare än bara i :setting:`INSTALLED_APPS`. För mer information, se :doc:`/topics/testing/index`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0308e1d92457f1a987a7657ef07973e9",
+    "source": {
+      "other": "This change is backwards-incompatible; see the :ref:`backwards-incompatibility notes<new-test-runner>`."
+    },
+    "target": {
+      "other": "Denna ändring är bakåtinkompatibel. Se :ref:`backwards-incompatibility notes<new-test-runner>`."
+    },
+    "previous_target": {
+      "other": "Denna ändring är bakåtkompatibel; se :ref:`backwards-incompatibility notes<new-test-runner>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c5f53b4fc62c1cf2588cfed7f2d761c5",
+    "source": {
+      "other": "The support for :doc:`time zones </topics/i18n/timezones>` introduced in Django 1.4 didn't work well with :meth:`QuerySet.dates() <django.db.models.query.QuerySet.dates>`: aggregation was always performed in UTC. This limitation was lifted in Django 1.6. Use :meth:`QuerySet.datetimes() <django.db.models.query.QuerySet.datetimes>` to perform time zone aware aggregation on a :class:`~django.db.models.DateTimeField`."
+    },
+    "target": {
+      "other": "Stödet för :doc:`tidszoner </topics/i18n/timezones>` som infördes i Django 1.4 fungerade dåligt med :meth:`QuerySet.dates() <django.db.models.query.QuerySet.dates>` eftersom aggregeringen alltid gjordes i UTC. Begränsningen togs bort i Django 1.6. Använd :meth:`QuerySet.datetimes() <django.db.models.query.QuerySet.datetimes>` för att aggregera ett :class:`~django.db.models.DateTimeField` med hänsyn till tidszoner."
+    },
+    "previous_target": {
+      "other": "Stödet för :doc:`tidszoner </topics/i18n/timezones>` som infördes i Django 1.4 fungerade inte bra med :meth:`QuerySet.dates() <django.db.models.query.QuerySet.dates>`: aggregering utfördes alltid i UTC. Denna begränsning upphävdes i Django 1.6. Använd :meth:`QuerySet.datetimes() <django.db.models.query.QuerySet.datetimes>` för att utföra tidszonmedveten aggregering på en :class:`~django.db.models.DateTimeField`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:12a5be631abc9b31ac09a9250b1b9ec0",
+    "source": {
+      "other": "A new :class:`django.db.models.BinaryField` model field allows storage of raw binary data in the database."
+    },
+    "target": {
+      "other": "Ett nytt modellfält, :class:`django.db.models.BinaryField`, gör det möjligt att lagra råa binärdata i databasen."
+    },
+    "previous_target": {
+      "other": "Ett nytt :class:`django.db.models.BinaryField` modellfält tillåter lagring av rå binär data i databasen."
+    },
+    "readback_verified": true
   }
 ]
