@@ -37997,5 +37997,187 @@
       "other": "``True`` eller ``False``. Bestämmer om ett användarobjekt skapas eller inte om det inte redan finns i databasen Standardvärdet är ``True``."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b7e6bfdab480ff8fc3dfb4c71cd11850",
+    "source": {
+      "other": "Performs any cleaning on the ``username`` (e.g. stripping LDAP DN information) prior to using it to get or create a user object. Returns the cleaned username."
+    },
+    "target": {
+      "other": "Rensar vid behov ``username`` (till exempel genom att ta bort LDAP DN-information) innan det används för att hämta eller skapa ett användarobjekt. Returnerar det rensade användarnamnet."
+    },
+    "previous_target": {
+      "other": "Utför eventuell rensning av ``username`` (t.ex. borttagning av LDAP DN-information) innan det används för att hämta eller skapa ett användarobjekt. Returnerar det rensade användarnamnet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:263664adde5752501518c2f1463dba22",
+    "source": {
+      "other": "Configures the user on each authentication attempt. This method is called immediately after fetching or creating the user being authenticated, and can be used to perform custom setup actions, such as setting the user's groups based on attributes in an LDAP directory. Returns the user object. When fetching or creating an user is called from a synchronous context, ``configure_user`` is called, ``aconfigure_user`` is called from async contexts."
+    },
+    "target": {
+      "other": "Konfigurerar användaren vid varje autentiseringsförsök. Metoden anropas direkt efter att användaren som autentiseras har hämtats eller skapats och kan utföra anpassade åtgärder, till exempel ange användarens grupper utifrån attribut i en LDAP-katalog. Returnerar användarobjektet. Vid hämtning eller skapande av en användare från en synkron kontext anropas ``configure_user``. Från asynkrona kontexter anropas ``aconfigure_user``."
+    },
+    "previous_target": {
+      "other": "Konfigurerar användaren vid varje autentiseringsförsök. Den här metoden anropas omedelbart efter att användaren som autentiseras har hämtats eller skapats och kan användas för att utföra anpassade konfigurationsåtgärder, t.ex. att ange användarens grupper baserat på attribut i en LDAP-katalog. Returnerar användarobjektet. När hämtning eller skapande av en användare anropas från en synkron kontext anropas ``configure_user``, ``aconfigure_user`` anropas från asynkrona kontexter."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0acbcb6541d4f5cdcbdd746e98b457e0",
+    "source": {
+      "other": "Returns the user model instance associated with the given ``request``’s session."
+    },
+    "target": {
+      "other": "Returnerar den användarmodellinstans som är kopplad till sessionen för den angivna ``request``."
+    },
+    "previous_target": {
+      "other": "Returnerar den användarmodellinstans som är associerad med den givna ``request``-sessionen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:68a79444c9d023c545919e4219269450",
+    "source": {
+      "other": "It checks if the authentication backend stored in the session is present in :setting:`AUTHENTICATION_BACKENDS`. If so, it uses the backend's ``get_user()`` method to retrieve the user model instance and then verifies the session by calling the user model's :meth:`~django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash` method. If the verification fails and :setting:`SECRET_KEY_FALLBACKS` are provided, it verifies the session against each fallback key using :meth:`~django.contrib.auth.models.AbstractBaseUser. get_session_auth_fallback_hash`."
+    },
+    "target": {
+      "other": "Kontrollerar om autentiseringsbakänden som lagrats i sessionen finns i :setting:`AUTHENTICATION_BACKENDS`. I så fall hämtar den användarmodellinstansen med bakändens metod ``get_user()`` och verifierar sedan sessionen genom att anropa användarmodellens metod :meth:`~django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash`. Om verifieringen misslyckas och :setting:`SECRET_KEY_FALLBACKS` har angetts verifieras sessionen mot varje reservnyckel med :meth:`~django.contrib.auth.models.AbstractBaseUser.get_session_auth_fallback_hash`."
+    },
+    "previous_target": {
+      "other": "Kontrollerar om autentiseringsbackend som lagrats i sessionen finns i :setting:`AUTHENTICATION_BACKENDS`. I så fall hämtar den användarmodellens instans med backendens metod ``get_user()`` och verifierar sedan sessionen genom att anropa användarmodellens metod :meth:`~django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash`. Om verifieringen misslyckas och :setting:`SECRET_KEY_FALLBACKS` har angetts verifieras sessionen mot varje reservnyckel med :meth:`~django.contrib.auth.models.AbstractBaseUser. get_session_auth_fallback_hash`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:065b3a5dbb699f1f5632a0cbf6fdfa6e",
+    "source": {
+      "other": "Returns an instance of :class:`~django.contrib.auth.models.AnonymousUser` if the authentication backend stored in the session is no longer in :setting:`AUTHENTICATION_BACKENDS`, if a user isn't returned by the backend's ``get_user()`` method, or if the session auth hash doesn't validate."
+    },
+    "target": {
+      "other": "Returnerar en instans av :class:`~django.contrib.auth.models.AnonymousUser` om autentiseringsbakänden som lagrats i sessionen inte längre finns i :setting:`AUTHENTICATION_BACKENDS`, om bakändens metod ``get_user()`` inte returnerar någon användare eller om sessionens autentiseringshash inte kan verifieras."
+    },
+    "previous_target": {
+      "other": "Returnerar en instans av :class:`~django.contrib.auth.models.AnonymousUser` om den autentiseringsbackend som lagras i sessionen inte längre finns i :setting:`AUTHENTICATION_BACKENDS`, om en användare inte returneras av backendets ``get_user()``-metod, eller om sessionens autentiseringshash inte valideras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:73f0d0f8202b1ff3bb2201239c87922c",
+    "source": {
+      "other": "Instances of :class:`~django.contrib.contenttypes.models.ContentType` have methods for returning the model classes they represent and for querying objects from those models. :class:`~django.contrib.contenttypes.models.ContentType` also has a :ref:`custom manager <custom-managers>` that adds methods for working with :class:`~django.contrib.contenttypes.models.ContentType` and for obtaining instances of :class:`~django.contrib.contenttypes.models.ContentType` for a particular model."
+    },
+    "target": {
+      "other": "Instanser av :class:`~django.contrib.contenttypes.models.ContentType` har metoder för att returnera de modellklasser de representerar och för att göra frågor efter objekt från dessa modeller. :class:`~django.contrib.contenttypes.models.ContentType` har också en :ref:`anpassad hanterare <custom-managers>` som lägger till metoder för att arbeta med :class:`~django.contrib.contenttypes.models.ContentType` och för att hämta instanser av :class:`~django.contrib.contenttypes.models.ContentType` för en viss modell."
+    },
+    "previous_target": {
+      "other": "Instanser av :class:`~django.contrib.contenttypes.models.ContentType` har metoder för att returnera de modellklasser de representerar och för att fråga objekt från dessa modeller. :class:`~django.contrib.contenttypes.models.ContentType` har också en :ref:`custom manager <custom-managers>` som lägger till metoder för att arbeta med :class:`~django.contrib.contenttypes.models.ContentType` och för att erhålla instanser av :class:`~django.contrib.contenttypes.models.ContentType` för en viss modell."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9a305556eadf3e5d58f208ea162e393f",
+    "source": {
+      "other": "Installing the contenttypes framework"
+    },
+    "target": {
+      "other": "Installera ramverket för innehållstyper"
+    },
+    "previous_target": {
+      "other": "Installera ramverket för contenttypes"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3e5efd8bb3baeff57fa8aee8a6cf8513",
+    "source": {
+      "other": "The contenttypes framework is included in the default :setting:`INSTALLED_APPS` list created by ``django-admin startproject``, but if you've removed it or if you manually set up your :setting:`INSTALLED_APPS` list, you can enable it by adding ``'django.contrib.contenttypes'`` to your :setting:`INSTALLED_APPS` setting."
+    },
+    "target": {
+      "other": "Ramverket för innehållstyper ingår i standardlistan :setting:`INSTALLED_APPS` som skapas av ``django-admin startproject``. Om du har tagit bort det eller ställt in listan :setting:`INSTALLED_APPS` manuellt kan du aktivera det genom att lägga till ``'django.contrib.contenttypes'`` i inställningen :setting:`INSTALLED_APPS`."
+    },
+    "previous_target": {
+      "other": "Contenttypes-ramverket ingår i standard :setting:`INSTALLED_APPS`-listan som skapats av ``django-admin startproject``, men om du har tagit bort det eller om du manuellt ställer in din :setting:`INSTALLED_APPS`-lista kan du aktivera det genom att lägga till ``'django.contrib.contenttypes'`` till din :setting:`INSTALLED_APPS`-inställning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a7bb7ef2e050af5b1381fe48b95a94f2",
+    "source": {
+      "other": "Django's :mod:`authentication framework <django.contrib.auth>` uses it to tie user permissions to specific models."
+    },
+    "target": {
+      "other": "Djangos :mod:`autentiseringsramverk <django.contrib.auth>` använder det för att knyta användarbehörigheter till specifika modeller."
+    },
+    "previous_target": {
+      "other": "Djangos :mod:`autentiseringsramverk <django.contrib.auth>` använder det för att knyta användarrättigheter till specifika modeller."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e9617ec5755be82bdd9e8d091728ce21",
+    "source": {
+      "other": "Additionally, the following property is available:"
+    },
+    "target": {
+      "other": "Dessutom finns följande egenskap:"
+    },
+    "previous_target": {
+      "other": "Dessutom är följande egendom tillgänglig:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9bba0136e7237c7a59d179c4cd8fa0f7",
+    "source": {
+      "other": "The human-readable name of the content type. This is taken from the :attr:`verbose_name <django.db.models.Field.verbose_name>` attribute of the model."
+    },
+    "target": {
+      "other": "Innehållstypens namn i läsbar form. Det hämtas från modellens attribut :attr:`verbose_name <django.db.models.Field.verbose_name>`."
+    },
+    "previous_target": {
+      "other": "Det mänskliga läsbara namnet på innehållstypen. Detta hämtas från attributet :attr:`verbose_name <django.db.models.Field.verbose_name>` i modellen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:913e46063dd9beef78236222938d25fb",
+    "source": {
+      "other": "Each :class:`~django.contrib.contenttypes.models.ContentType` instance has methods that allow you to get from a :class:`~django.contrib.contenttypes.models.ContentType` instance to the model it represents, or to retrieve objects from that model:"
+    },
+    "target": {
+      "other": "Varje :class:`~django.contrib.contenttypes.models.ContentType`-instans har metoder som ger åtkomst till modellen som instansen representerar eller hämtar objekt från den modellen:"
+    },
+    "previous_target": {
+      "other": "Varje :class:`~django.contrib.contenttypes.models.ContentType`-instans har metoder som gör att du kan komma från en :class:`~django.contrib.contenttypes.models.ContentType`-instans till den modell den representerar, eller för att hämta objekt från den modellen:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:79ee5510bd4ff07fc74a53e6c3eea5ba",
+    "source": {
+      "other": "Using these methods, you can write high-level generic code that performs queries on any installed model -- instead of importing and using a single specific model class, you can pass an ``app_label`` and ``model`` into a :class:`~django.contrib.contenttypes.models.ContentType` lookup at runtime, and then work with the model class or retrieve objects from it."
+    },
+    "target": {
+      "other": "Med dessa metoder kan du skriva generisk kod på hög nivå som gör frågor mot valfri installerad modell. Du kan skicka en ``app_label`` och en ``model`` till ett uppslag med :class:`~django.contrib.contenttypes.models.ContentType` vid körning och sedan arbeta med modellklassen eller hämta objekt från den."
+    },
+    "previous_target": {
+      "other": "Med hjälp av dessa metoder kan du skriva generisk kod på hög nivå som utför frågor på alla installerade modeller - istället för att importera och använda en enda specifik modellklass kan du skicka en ``app_label`` och ``model`` till en :class:`~django.contrib.contenttypes.models.ContentType`-uppslagning vid körning och sedan arbeta med modellklassen eller hämta objekt från den."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:35378e6e54c85878e8b5ff9eb0047de4",
+    "source": {
+      "other": "You can relate another model to :class:`~django.contrib.contenttypes.models.ContentType` as a way of tying instances of it to particular model classes, and use these methods to get access to those model classes."
+    },
+    "target": {
+      "other": "Du kan relatera en annan modell till :class:`~django.contrib.contenttypes.models.ContentType` för att knyta dess instanser till särskilda modellklasser och använda dessa metoder för att få åtkomst till modellklasserna."
+    },
+    "previous_target": {
+      "other": "Du kan relatera en annan modell till :class:`~django.contrib.contenttypes.models.ContentType` som ett sätt att binda instanser av den till särskilda modellklasser, och använda dessa metoder för att få åtkomst till dessa modellklasser."
+    },
+    "readback_verified": true
   }
 ]
