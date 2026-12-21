@@ -40922,5 +40922,135 @@
       "other": "Följande exempel visar hur raster kan skapas från olika ingångskällor (med hjälp av exempeldata från GeoDjango-testerna; se även avsnittet :ref:`gdal_sample_data`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6d5fe9854d3d19f31a4a713c870ee33b",
+    "source": {
+      "other": "The name of the GDAL driver used to handle the input file. For ``GDALRaster``\\s created from a file, the driver type is detected automatically. The creation of rasters from scratch is an in-memory raster by default (``'MEM'``), but can be altered as needed. For instance, use ``GTiff`` for a ``GeoTiff`` file. For a list of file types, see also the `GDAL Raster Formats`__ list."
+    },
+    "target": {
+      "other": "Namnet på GDAL-drivrutinen som används för att hantera indatafilen. För ``GDALRaster``-objekt som skapas från en fil identifieras drivrutinstypen automatiskt. Raster som skapas från grunden lagras som standard i minnet (``'MEM'``), men detta kan ändras vid behov. Använd till exempel ``GTiff`` för en ``GeoTiff``-fil. En lista över filtyper finns i `GDAL Raster Formats`__."
+    },
+    "previous_target": {
+      "other": "Namnet på den GDAL-drivrutin som används för att hantera indatafilen. För ``GDALRaster`` som skapas från en fil identifieras drivrutinstypen automatiskt. När raster skapas från grunden är standardinställningen ett raster i minnet (``'MEM``), men det kan ändras efter behov. Använd t.ex. ``GTiff`` för en ``GeoTiff``-fil. För en lista över filtyper, se även listan `GDAL Raster Formats`__."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:acdc1c837160e0519c84cf4c5aaf2acf",
+    "source": {
+      "other": "The spatial reference system of the raster, as a :class:`SpatialReference` instance. The SRS can be changed by setting it to an other :class:`SpatialReference` or providing any input that is accepted by the :class:`SpatialReference` constructor."
+    },
+    "target": {
+      "other": "Rastrets rumsliga referenssystem som en :class:`SpatialReference`-instans. SRS kan ändras genom att ange en annan :class:`SpatialReference` eller genom att tillhandahålla indata som konstruktorn för :class:`SpatialReference` godtar."
+    },
+    "previous_target": {
+      "other": "Rastrets rumsliga referenssystem, som en :class:`SpatialReference`-instans. SRS kan ändras genom att ställa in det till en annan :class:`SpatialReference` eller genom att tillhandahålla någon indata som accepteras av :class:`SpatialReference` konstruktören."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5993064abc76f7d252ae3319540b466f",
+    "source": {
+      "other": "The affine transformation matrix used to georeference the source, as a tuple of six coefficients which map pixel/line coordinates into georeferenced space using the following relationship::"
+    },
+    "target": {
+      "other": "Den affina transformationsmatris som används för att georeferera källan, som en tupel med sex koefficienter som mappar pixel- och radkoordinater till georefererade koordinater enligt följande samband::"
+    },
+    "previous_target": {
+      "other": "Den affina transformationsmatris som används för att georeferera källan, som en tupel av sex koefficienter som mappar pixel-/linjekoordinater till georefererat utrymme med hjälp av följande relation::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2eb8a50ef23c3ecb891c36e079fd1fbc",
+    "source": {
+      "other": "The default is ``[0.0, 1.0, 0.0, 0.0, 0.0, -1.0]``."
+    },
+    "target": {
+      "other": "Standardvärdet är ``[0.0, 1.0, 0.0, 0.0, 0.0, -1.0]``."
+    },
+    "previous_target": {
+      "other": "Standardvärdet är ``[0,0, 1,0, 0,0, 0,0, 0,0, -1,0]``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8992c0866aa620d325a4b145f65fb18c",
+    "source": {
+      "other": "Skew coefficients used to georeference the raster, as a point object with ``x`` and ``y``  members. In case of north up images, these coefficients are both ``0``."
+    },
+    "target": {
+      "other": "Skevhetskoefficienter som används för att georeferera rastret, som ett punktobjekt med medlemmarna ``x`` och ``y``. För bilder med norr uppåt är båda koefficienterna ``0``."
+    },
+    "previous_target": {
+      "other": "Skevhetskoefficienter som används för att georeferera rastret, som ett punktobjekt med ``x`` och ``y`` medlemmar. När det gäller bilder från norr är båda dessa koefficienter ``0``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:093599153cd473c6cf281c4ffbf3b68e",
+    "source": {
+      "other": "Returns a warped version of this raster."
+    },
+    "target": {
+      "other": "Returnerar en omprojicerad version av detta raster."
+    },
+    "previous_target": {
+      "other": "Returnerar en förvrängd version av detta raster."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9e574a4c793d837e52befbc625d9f3da",
+    "source": {
+      "other": "The warping parameters can be specified through the ``ds_input`` argument. The use of ``ds_input`` is analogous to the corresponding argument of the class constructor. It is a dictionary with the characteristics of the target raster. Allowed dictionary key values are width, height, SRID, origin, scale, skew, datatype, driver, and name (filename)."
+    },
+    "target": {
+      "other": "Parametrarna för omprojiceringen kan anges med argumentet ``ds_input``. Det används på samma sätt som motsvarande argument till klassens konstruktor. Det är en ordbok med målrastrets egenskaper. Tillåtna nycklar är width, height, SRID, origin, scale, skew, datatype, driver och name (filnamn)."
+    },
+    "previous_target": {
+      "other": "Warpingparametrarna kan specificeras genom argumentet ``ds_input``. Användningen av ``ds_input`` är analog med motsvarande argument i klasskonstruktorn. Det är en ordbok med egenskaperna hos målrastret. Tillåtna nyckelvärden i ordboken är bredd, höjd, SRID, ursprung, skala, skevhet, datatyp, drivrutin och namn (filnamn)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7720c19ad1848fc1edbdee8a7eae350a",
+    "source": {
+      "other": "By default, the warp functions keeps most parameters equal to the values of the original source raster, so only parameters that should be changed need to be specified. Note that this includes the driver, so for file-based rasters the warp function will create a new raster on disk."
+    },
+    "target": {
+      "other": "Som standard behåller omprojiceringsfunktionen de flesta parametrarnas värden från källrastret, så endast de parametrar som ska ändras behöver anges. Detta gäller även drivrutinen, så för filbaserade raster skapar funktionen ett nytt raster på disken."
+    },
+    "previous_target": {
+      "other": "Som standard behåller warp-funktionen de flesta parametrar till samma värden som i det ursprungliga källrastret, så endast parametrar som ska ändras behöver anges. Observera att detta inkluderar drivrutinen, så för filbaserade raster skapar warp-funktionen ett nytt raster på disken."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fc5db0a03352f67690e3c3da68db0701",
+    "source": {
+      "other": "The resampling algorithm used for warping can be specified with the ``resampling`` argument. The default is ``NearestNeighbor``, and the other allowed values are ``Bilinear``, ``Cubic``, ``CubicSpline``, ``Lanczos``, ``Average``, and ``Mode``."
+    },
+    "target": {
+      "other": "Omsamplingsalgoritmen för omprojicering kan anges med argumentet ``resampling``. Standardvärdet är ``NearestNeighbor`` och övriga tillåtna värden är ``Bilinear``, ``Cubic``, ``CubicSpline``, ``Lanczos``, ``Average`` och ``Mode``."
+    },
+    "previous_target": {
+      "other": "Den resamplingsalgoritm som används för warping kan specificeras med argumentet ``resampling``. Standardvärdet är ``NearestNeighbor`` och de andra tillåtna värdena är ``Bilinear``, ``Cubic``, ``CubicSpline``, ``Lanczos``, ``Average`` och ``Mode``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bd52f95829a7e4ace2c89f500ddf86e3",
+    "source": {
+      "other": "For example, the warp function can be used for aggregating a raster to the double of its original pixel scale:"
+    },
+    "target": {
+      "other": "Omprojiceringsfunktionen kan till exempel användas för att aggregera ett raster till dubbla den ursprungliga pixelskalan:"
+    },
+    "previous_target": {
+      "other": "Warp-funktionen kan t.ex. användas för att aggregera ett raster till det dubbla av den ursprungliga pixelskalan:"
+    },
+    "readback_verified": true
   }
 ]
