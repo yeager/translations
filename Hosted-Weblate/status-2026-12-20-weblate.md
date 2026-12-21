@@ -1225,3 +1225,7 @@ TagStudio glossary 0/7 → 7/7. Terminology checked and API values verified.
 ## MPC-QT
 
 Release v26.07 (2026-07-09). 239/1 083 → 1 083/1 083, 836 new and 8 fuzzy corrected. Qt TS compiled with lrelease6. Lint 0 errors, 127 warnings (primarily accelerator and punctuation checks); spelling, svlang, TBX and placeholder checks run. API values verified.
+
+## Wizarr
+
+Release v2026.12.2 (2026-12-21). 96/1 175 → 1 175/1 175, 941 new and 138 fuzzy corrected. PO compiled with msgfmt, lint (0 errors, 36 warnings), spelling, svlang, TBX and placeholder checks run. API values verified with ellipsis normalization.
