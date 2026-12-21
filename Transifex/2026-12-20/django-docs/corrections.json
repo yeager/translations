@@ -62047,5 +62047,70 @@
       "other": "Parametern :ref:`force_insert <ref-models-force-insert>` finns dokumenterad på annat håll, men allt den innebär är att ett nytt objekt alltid kommer att skapas. Normalt behöver du inte oroa dig för detta. Men om din modell innehåller ett manuellt primärnyckelvärde som du ställer in och om det värdet redan finns i databasen, kommer ett anrop till ``create()`` att misslyckas med en :exc:`~django.db.IntegrityError` eftersom primärnycklar måste vara unika. Var beredd på att hantera undantaget om du använder manuella primärnycklar."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b786cd7f3d0d3be9be74069007b9ecd4",
+    "source": {
+      "other": "A convenience method for looking up an object with the given ``kwargs`` (may be empty if your model has defaults for all fields), creating one if necessary."
+    },
+    "target": {
+      "other": "En metod som förenklar uppslagning av ett objekt med angivna ``kwargs`` och skapar ett vid behov. ``kwargs`` kan vara tomt om modellen har standardvärden för alla fält."
+    },
+    "previous_target": {
+      "other": "En bekväm metod för att leta upp ett objekt med de angivna ``kwargs`` (kan vara tomt om din modell har standardvärden för alla fält), och skapa ett om det behövs."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4e1f4f656681c80df198d5ac3cb110db",
+    "source": {
+      "other": "This is meant to prevent duplicate objects from being created when requests are made in parallel, and as a shortcut to boilerplatish code. For example::"
+    },
+    "target": {
+      "other": "Detta ska förhindra att dubbletter skapas när begäranden görs parallellt och minska behovet av repetitiv kod. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Detta är tänkt att förhindra att duplicerade objekt skapas när förfrågningar görs parallellt, och som en genväg till boilerplatish-kod. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:83ce8bd1ef4c8639390f3be39ef8df20",
+    "source": {
+      "other": "Here, with concurrent requests, multiple attempts to save a ``Person`` with the same parameters may be made. To avoid this race condition, the above example can be rewritten using ``get_or_create()`` like so::"
+    },
+    "target": {
+      "other": "Här kan samtidiga begäranden leda till flera försök att spara en ``Person`` med samma parametrar. För att undvika detta kapplöpningstillstånd kan exemplet ovan skrivas om med ``get_or_create()`` så här::"
+    },
+    "previous_target": {
+      "other": "Här, med samtidiga förfrågningar, kan flera försök att spara en ``Person`` med samma parametrar göras. För att undvika detta race condition kan exemplet ovan skrivas om med hjälp av ``get_or_create()`` på följande sätt::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7ff5f16c235410e7269ef5cd65acdace",
+    "source": {
+      "other": "If multiple objects are found, ``get_or_create()`` raises :exc:`~django.core.exceptions.MultipleObjectsReturned`. If an object is *not* found, ``get_or_create()`` will instantiate and save a new object, returning a tuple of the new object and ``True``. The new object will be created roughly according to this algorithm::"
+    },
+    "target": {
+      "other": "Om flera objekt hittas utlöser ``get_or_create()`` :exc:`~django.core.exceptions.MultipleObjectsReturned`. Om inget objekt hittas skapar och sparar ``get_or_create()`` ett nytt objekt och returnerar en tupel med det nya objektet och ``True``. Objektet skapas ungefär enligt denna algoritm::"
+    },
+    "previous_target": {
+      "other": "Om flera objekt hittas, ger ``get_or_create()`` upphov till :exc:`~django.core.exceptions.MultipleObjectsReturned`. Om ett objekt *inte* hittas kommer ``get_or_create()`` att instansiera och spara ett nytt objekt och returnera en tupel av det nya objektet och ``True``. Det nya objektet kommer att skapas ungefär enligt denna algoritm::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:609a17b703c7b621125cb9a1c4a904d6",
+    "source": {
+      "other": "In English, that means start with any non-``'defaults'`` keyword argument that doesn't contain a double underscore (which would indicate a non-exact lookup). Then add the contents of ``defaults``, overriding any keys if necessary, and use the result as the keyword arguments to the model class. If there are any callables in ``defaults``, evaluate them. As hinted at above, this is a simplification of the algorithm that is used, but it contains all the pertinent details. The internal implementation has some more error-checking than this and handles some extra edge-conditions; if you're interested, read the code."
+    },
+    "target": {
+      "other": "Det innebär att du börjar med alla nyckelordsargument utom ``'defaults'`` som inte innehåller ett dubbelt understreck, vilket skulle ange ett icke-exakt uppslag. Lägg sedan till innehållet i ``defaults``, åsidosätt vid behov befintliga nycklar och använd resultatet som nyckelordsargument till modellklassen. Om ``defaults`` innehåller anropbara objekt utvärderar du dem. Detta är som nämnts en förenkling av algoritmen, men alla väsentliga detaljer finns med. Den interna implementationen har mer felkontroll och hanterar ytterligare några gränsfall. Läs koden om du är intresserad."
+    },
+    "previous_target": {
+      "other": "På engelska betyder det att du börjar med alla nyckelordsargument som inte är ``defaults`` och som inte innehåller ett dubbelt understreck (vilket skulle indikera en icke-exakt uppslagning). Lägg sedan till innehållet i ``defaults``, åsidosätt eventuella nycklar om det behövs, och använd resultatet som nyckelordsargument till modellklassen. Om det finns några callables i ``defaults``, utvärdera dem. Som antyddes ovan är detta en förenkling av den algoritm som används, men den innehåller alla relevanta detaljer. Den interna implementationen har lite mer felkontroll än detta och hanterar några extra kantvillkor; om du är intresserad, läs koden."
+    },
+    "readback_verified": true
   }
 ]
