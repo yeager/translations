@@ -61189,5 +61189,96 @@
       "other": "Det rekommenderas att använda ``to_attr`` när man filtrerar ner prefetch-resultatet eftersom det är mindre tvetydigt än att lagra ett filtrerat resultat i den relaterade hanterarens cache:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:789cffea2a7b36c9faa8b7d54c26a728",
+    "source": {
+      "other": "Custom prefetching also works with single related relations like forward ``ForeignKey`` or ``OneToOneField``. Generally you'll want to use :meth:`select_related` for these relations, but there are a number of cases where prefetching with a custom ``QuerySet`` is useful:"
+    },
+    "target": {
+      "other": "Anpassad förhandsinläsning fungerar också för relationer till ett enda objekt, som en framåtriktad ``ForeignKey`` eller ``OneToOneField``. Vanligtvis vill du använda :meth:`select_related` för dessa relationer, men i vissa fall är förhandsinläsning med en anpassad ``QuerySet`` användbar:"
+    },
+    "previous_target": {
+      "other": "Anpassad förinläsning fungerar också med enskilda relaterade relationer som framåtriktade ``ForeignKey`` eller ``OneToOneField``. I allmänhet vill du använda :meth:`select_related` för dessa relationer, men det finns ett antal fall där förinläsning med en anpassad ``QuerySet`` är användbar:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:aae0c9d1fd1d1a4c06b28b7a89b54732",
+    "source": {
+      "other": "You want to use a ``QuerySet`` that performs further prefetching on related models."
+    },
+    "target": {
+      "other": "Du vill använda en ``QuerySet`` som gör ytterligare förhandsinläsning av relaterade modeller."
+    },
+    "previous_target": {
+      "other": "Du vill använda en ``QuerySet`` som utför ytterligare prefetching på relaterade modeller."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7906b48e96cb9cc0cfaea1581e2af499",
+    "source": {
+      "other": "When using multiple databases, ``Prefetch`` will respect your choice of database. If the inner query does not specify a database, it will use the database selected by the outer query. All of the following are valid:"
+    },
+    "target": {
+      "other": "När du använder flera databaser tar ``Prefetch`` hänsyn till ditt databasval. Om den inre frågan inte anger någon databas används den databas som den yttre frågan har valt. Alla följande är giltiga:"
+    },
+    "previous_target": {
+      "other": "Vid användning av flera databaser kommer ``Prefetch`` att respektera ditt val av databas. Om den inre frågan inte anger någon databas kommer den att använda den databas som valts av den yttre frågan. Alla följande är giltiga:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:211ad5421a16dde0cb2b703c9477d1bf",
+    "source": {
+      "other": "This works even though it's unordered because ``'pizzas__toppings'`` already contains all the needed information, therefore the second argument ``'pizzas'`` is actually redundant."
+    },
+    "target": {
+      "other": "Detta fungerar trots att uppslagen är i oordning eftersom ``'pizzas__toppings'`` redan innehåller all information som behövs. Det andra argumentet ``'pizzas'`` är därför överflödigt."
+    },
+    "previous_target": {
+      "other": "Detta fungerar även om det inte är ordnat eftersom ``'pizzas__toppings'`` redan innehåller all nödvändig information, och därför är det andra argumentet ``'pizzas'`` faktiskt överflödigt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:447fdf19039c3b4e7458ce0d24d856ee",
+    "source": {
+      "other": "This will raise a ``ValueError`` because of the attempt to redefine the queryset of a previously seen lookup. Note that an implicit queryset was created to traverse ``'pizzas'`` as part of the ``'pizzas__toppings'`` lookup."
+    },
+    "target": {
+      "other": "Detta ger ett ``ValueError`` eftersom ett tidigare uppslag försöker få sin frågemängd omdefinierad. Observera att en implicit frågemängd skapades för att följa ``'pizzas'`` som en del av uppslaget ``'pizzas__toppings'``."
+    },
+    "previous_target": {
+      "other": "Detta kommer att ge upphov till ett ``ValueError`` på grund av försöket att omdefiniera queryset för en tidigare sedd uppslagning. Notera att en implicit queryset skapades för att traversera ``'pizzas`` som en del av ``'pizzas__toppings`` lookup."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:22581efb10bed43a1d2277563fa362e1",
+    "source": {
+      "other": "This will trigger an ``AttributeError`` because ``'pizza_list'`` doesn't exist yet when ``'pizza_list__toppings'`` is being processed."
+    },
+    "target": {
+      "other": "Detta utlöser ett ``AttributeError`` eftersom ``'pizza_list'`` ännu inte finns när ``'pizza_list__toppings'`` behandlas."
+    },
+    "previous_target": {
+      "other": "Detta kommer att utlösa ett ``AttributeError`` eftersom ``'pizza_list'`` inte existerar ännu när ``'pizza_list__toppings'`` bearbetas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:174b65758cedde16b7e9f0802a82309f",
+    "source": {
+      "other": "This consideration is not limited to the use of ``Prefetch`` objects. Some advanced techniques may require that the lookups be performed in a specific order to avoid creating extra queries; therefore it's recommended to always carefully order ``prefetch_related`` arguments."
+    },
+    "target": {
+      "other": "Detta gäller även utanför användningen av ``Prefetch``-objekt. Vissa avancerade tekniker kan kräva att uppslagen görs i en viss ordning för att undvika extra frågor. Ordna därför alltid argumenten till ``prefetch_related`` noggrant."
+    },
+    "previous_target": {
+      "other": "Detta övervägande är inte begränsat till användningen av ``Prefetch``-objekt. Vissa avancerade tekniker kan kräva att uppslagningarna utförs i en viss ordning för att undvika att skapa extra frågor; därför rekommenderas det att alltid noggrant ordna ``prefetch_related`` argument."
+    },
+    "readback_verified": true
   }
 ]
