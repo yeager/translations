@@ -36112,5 +36112,96 @@
       "other": "Metoden ``lookup_allowed()`` får en sökväg från frågesträngen (t.ex. ``'user__email'``), motsvarande värde (t.ex. ``'user@example.com'``) och begäran, och returnerar en boolean som anger om filtrering av changelistans ``QuerySet`` med parametrarna är tillåten. Om ``lookup_allowed()`` returnerar ``False``, aktiveras ``DisallowedModelAdminLookup`` (underklass till :exc:`~django.core.exceptions.SuspiciousOperation`)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:50b5c1906b447e3433febab206adc562",
+    "source": {
+      "other": "Should return ``True`` if editing ``obj`` is permitted, ``False`` otherwise. If ``obj`` is ``None``, should return ``True`` or ``False`` to indicate whether editing of objects of this type is permitted in general (e.g., ``False`` will be interpreted as meaning that the current user is not permitted to edit any object of this type)."
+    },
+    "target": {
+      "other": "Returnera ``True`` om det är tillåtet att redigera ``obj``, annars ``False``. Om ``obj`` är ``None`` ska värdet ange om objekt av denna typ får redigeras generellt. ``False`` betyder att användaren inte får redigera något objekt av typen."
+    },
+    "previous_target": {
+      "other": "Bör returnera ``True`` om det är tillåtet att redigera ``obj``, annars ``False``. Om ``obj`` är ``None``, bör returnera ``True`` eller ``False`` för att ange om redigering av objekt av denna typ är tillåten i allmänhet (t.ex. kommer ``False`` att tolkas som att den aktuella användaren inte får redigera något objekt av denna typ)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7df0dac3f330e898491dc3a4d00e98cc",
+    "source": {
+      "other": "Should return ``True`` if deleting ``obj`` is permitted, ``False`` otherwise. If ``obj`` is ``None``, should return ``True`` or ``False`` to indicate whether deleting objects of this type is permitted in general (e.g., ``False`` will be interpreted as meaning that the current user is not permitted to delete any object of this type)."
+    },
+    "target": {
+      "other": "Returnera ``True`` om det är tillåtet att radera ``obj``, annars ``False``. Om ``obj`` är ``None`` ska värdet ange om objekt av denna typ får raderas generellt. ``False`` betyder att användaren inte får radera något objekt av typen."
+    },
+    "previous_target": {
+      "other": "Bör returnera ``True`` om det är tillåtet att radera ``obj``, annars ``False``. Om ``obj`` är ``None``, bör returnera ``True`` eller ``False`` för att ange om det är tillåtet att radera objekt av denna typ i allmänhet (t.ex. kommer ``False`` att tolkas som att den aktuella användaren inte får radera något objekt av denna typ)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:18eff201a3861ce83ee7a161ce5ff1a2",
+    "source": {
+      "other": "Should return ``True`` if displaying the module on the admin index page and accessing the module's index page is permitted, ``False`` otherwise. Uses :meth:`User.has_module_perms() <django.contrib.auth.models.User.has_module_perms>` by default. Overriding it does not restrict access to the view, add, change, or delete views, :meth:`~ModelAdmin.has_view_permission`, :meth:`~ModelAdmin.has_add_permission`, :meth:`~ModelAdmin.has_change_permission`, and :meth:`~ModelAdmin.has_delete_permission` should be used for that."
+    },
+    "target": {
+      "other": "Returnera ``True`` om modulen får visas på administrationens indexsida och dess egen indexsida får öppnas, annars ``False``. Som standard används :meth:`User.has_module_perms() <django.contrib.auth.models.User.has_module_perms>`. För att begränsa åtkomst till vyerna för visning, tillägg, ändring och borttagning använder du :meth:`~ModelAdmin.has_view_permission`, :meth:`~ModelAdmin.has_add_permission`, :meth:`~ModelAdmin.has_change_permission` och :meth:`~ModelAdmin.has_delete_permission`."
+    },
+    "previous_target": {
+      "other": "Bör returnera ``True`` om det är tillåtet att visa modulen på adminindexsidan och komma åt modulens indexsida, annars ``False``. Använder :meth:`User.has_module_perms() <django.contrib.auth.models.User.has_module_perms>` som standard. Att åsidosätta det begränsar inte åtkomsten till vyn, lägg till, ändra eller ta bort vyer, :meth:`~ModelAdmin.has_view_permission`, :meth:`~ModelAdmin.has_add_permission`, :meth:`~ModelAdmin.has_change_permission` och :meth:`~ModelAdmin.has_delete_permission` bör användas för det."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:87e78261a82a0fedf8355b4b6432832c",
+    "source": {
+      "other": "Keyword arguments allow you to change the message level, add extra CSS tags, or fail silently if the ``contrib.messages`` framework is not installed. These keyword arguments match those for :func:`django.contrib.messages.add_message`, see that function's documentation for more details. One difference is that the level may be passed as a string label in addition to integer/constant."
+    },
+    "target": {
+      "other": "Med nyckelordsargument kan du ändra meddelandenivån, lägga till CSS-taggar eller låta anropet misslyckas utan fel om ramverket ``contrib.messages`` saknas. Argumenten motsvarar dem för :func:`django.contrib.messages.add_message`. Till skillnad från den funktionen kan nivån även anges med en strängetikett utöver heltal eller konstant."
+    },
+    "previous_target": {
+      "other": "Med nyckelordsargument kan du ändra meddelandenivån, lägga till extra CSS-taggar eller misslyckas tyst om ramverket ``contrib.messages`` inte är installerat. Dessa nyckelordsargument matchar dem för :func:`django.contrib.messages.add_message`, se den funktionens dokumentation för mer information. En skillnad är att nivån kan skickas som en strängetikett utöver heltal/konstant."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4f83520137943a4ce95595d27f52037a",
+    "source": {
+      "other": "A hook for customizing the keyword arguments passed to the constructor of a formset. For example, to pass ``request`` to formset forms::"
+    },
+    "target": {
+      "other": "En anpassningskrok för nyckelordsargumenten som skickas till konstruktören för en formuläruppsättning. Så här skickar du till exempel ``request`` till formulären::"
+    },
+    "previous_target": {
+      "other": "En hook för att anpassa de nyckelordsargument som skickas till konstruktören för ett formulär. Till exempel:, för att skicka ``request`` till formuläret forms::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e72f11d9dbb77e4d9be20d6a87bf7e40",
+    "source": {
+      "other": "A hook for the initial data on admin change forms. By default, fields are given initial values from ``GET`` parameters. For instance, ``?name=initial_value`` will set the ``name`` field's initial value to be ``initial_value``."
+    },
+    "target": {
+      "other": "En anpassningskrok för inledande data i administrationens ändringsformulär. Som standard hämtas fältens inledande värden från ``GET``-parametrar. Till exempel sätter ``?name=initial_value`` det inledande värdet för fältet ``name`` till ``initial_value``."
+    },
+    "previous_target": {
+      "other": "En hook för initialdata i formulär för adminändringar. Som standard ges fält initiala värden från ``GET``-parametrar. Till exempel: kommer ``?name=initial_value`` att ställa in fältet ``name`` initiala värde till att vara ``initial_value``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:43a385767216294c9429198037e16172",
+    "source": {
+      "other": "A hook for customizing the deletion process of the :meth:`delete_view` and the \"delete selected\" :doc:`action </ref/contrib/admin/actions>`."
+    },
+    "target": {
+      "other": "En anpassningskrok för borttagningsprocessen i :meth:`delete_view` och :doc:`åtgärden </ref/contrib/admin/actions>` ”ta bort valda objekt”."
+    },
+    "previous_target": {
+      "other": "En hook för att anpassa borttagningsprocessen i :meth:`delete_view` och :doc:`åtgärden </ref/contrib/admin/actions>` \"ta bort markerade objekt\"."
+    },
+    "readback_verified": true
   }
 ]
