@@ -1289,3 +1289,4 @@ LinuxCNC batch 1610: 160 entries verified. Full-file checks repeated. One source
 LinuxCNC batch 1610: 160 further entries reviewed and API-verified. Full-file checks repeated.
 LinuxCNC batch 1930: 160 entries reviewed and API-verified. Full-file checks repeated.
 LinuxCNC batch 2250: 160 entries reviewed, including hardware configuration labels, and API-verified. Full-file checks repeated.
+LinuxCNC batch 2410: 160 entries reviewed and API-verified. Full-file checks repeated.

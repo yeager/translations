@@ -1,169 +1,160 @@
-Du måste ange en parallellport och/eller en Mesa-I/O-enhet innan du fortsätter.
-PCI-söksidan är inte tillgänglig.
-
-tum / min
-mm / min
-Du måste konfigurera mesa0-sidan.
- Välj korttyp, fast programvara och antal komponenter och klicka på 'Godkänn komponentändringar'.
-Det valda Mesa0-kortet skiljer sig från det som visas.
-Klicka på 'Godkänn komponentändringar'.
-Du måste konfigurera mesa1-sidan.
- Välj korttyp, fast programvara och antal komponenter och klicka på 'Godkänn komponentändringar'.
-Det valda Mesa1-kortet skiljer sig från det som visas.
-Klicka på 'Godkänn komponentändringar'.
-Du måste ange ett ingångsstift för nödstopp för det här stegschemat.
-Du måste ange ett ingångsstift för mätproben för det här stegschemat.
-Ersätta det befintliga anpassade stegschemat?
-Det befintliga Custom.clp döps om till custom_backup.clp.
-En eventuell befintlig fil med namnet -custom_backup.clp- går förlorad. Om du väljer 'existing ladder program' undviker du varningen
-# Skapad av PNCconf vid %s
-# Använder LinuxCNC-version:  %s
-# skrivs över nästa gång du kör PNCconf
-# anslut övriga signaler
-#  ---HALUI-signaler---
-#  ---laddpumpssignaler---
-#  ---kylmedelssignaler---
-#  ---mätsignal---
-# ---joggknappssignaler---
-# ---joggknappssignaler för USB-enheter---
-#  ---MPG-signaler---
-#  ---rörelsestyrsignaler---
-#  ---digitala in- / utsignaler---
-#  ---nödstopp-signaler---
-#  ---signaler för manuellt verktygsbyte---
-#  ---verktygsbytessignaler för anpassad verktygsväxlare---
-#  --- ClassicLadder-signaler för automatisk nollpunktsinställning av Z-axeln---
-# Dessa filer läses in efter gladeVCP, i den ordning de visas
-# _INKLUDERA INTE_ dina HAL-kommandon här.
-# Lägg anpassade HAL-kommandon i custom_gvcp.hal
-# **** Ställ in visning av spindelvarvtal med gladeVCP ****
-# **** Ställ in GLADE MDI-knappar ****
-# **** Knapp för nollpunktsinställning av Z-axeln - kräver ClassicLadder-programmet för nollpunktsinställning ****
-# Lägg anpassade HAL-kommandon i custom_postgui.hal
-# Kommandona i den här filen körs efter att gränssnittet lästs in
-# **** Ställ in visning av spindelvarvtal med pyvcp -SLUT ****
-# Den här filen skrivs inte över när du kör PNCconf igen
-# Dessa kommandon krävs för Touchy-gränssnittet
-Skapad av PNCconf vid %s
-konfigurerar LinuxCNC som:
-
-typ CNC
-
-används som främre visning
- anslutning
-invrt
-%(name)s parallellport
--> inverterad
-stift nr %(pinnum)d är anslutet till ingångssignalen:'%(data)s' %(mesag)s
-stift nr %(pinnum)d är anslutet till utgångssignalen:'%(data)s' %(mesag)s
-#  Använd FAKTISKT spindelvarvtal från spindelgivaren
-#  spindelvarvtalet varierar så vi filtrerar det med ett lågpassfilter
-#  spindelvarvtalet har tecken så vi tar absolutbeloppet för att ta bort tecknet
-# FAKTISKT varvtal anges i varv/s, inte varv/min, så vi skalar om det.
-PNCconf
-Skärm
-VCP
-Externa reglage
-Mesa-kort 0
-Mesa-kort 1
-Parallellport
-Mesa THCAD
-X-motor
-X-axel
-Y-motor
-Y-axel
-Z-motor
-Z-axel
-A-motor
-A-axel
-Spindelmotor
-Realtid
-Används inte
-Attrapp
-8i20-servodrivning
-POT-utgång
-POT-aktivering
-POT-riktning
-GPIO-ingång
-GPIO-utgång
-GPIO öppen dränering
-SSR-utgång
-Kvadraturgivare-A
-Kvadraturgivare-B
-Kvadraturgivare-I
-Kvadraturgivare-M
-Multiplexerad givare 0
-Multiplexerad givare 1
-Multiplexerad givare I
-Multiplexerad givare M
-Multiplexerväljare
-Resolver 0-givare
-Resolver 1-givare
-Resolver 2-givare
-Resolver 3-givare
-Resolver 4-givare
-Resolver 5-givare
-Steggenerator-A
-Riktningsgenerator-B
-PWM-generator-P
-PWM-generator-D
-PWM-generator-E
-PDM-generator-P
-PDM-generator-D
-PDM-generator-E
-UDM upp
-UDM ned
-UDM-E
-Motorfas A
-Motorfas B
-Motorfas C
-Motorfas A inverterad
-Motorfas B inverterad
-Motorfas C inverterad
-Motoraktivering
-Motorfel
-SSERIAL-P0-TX
-SSERIAL-P0-RX
-SSERIAL-P0-EN
-SSERIAL-P1-TX
-SSERIAL-P1-RX
-SSERIAL-P1-EN
-SSERIAL-P2-TX
-SSERIAL-P2-RX
-SSERIAL-P2-EN
-SSERIAL-P3-TX
-SSERIAL-P3-RX
-SSERIAL-P3-EN
-SSERIAL-P4-TX
-SSERIAL-P4-RX
-SSERIAL-P4-EN
-SSERIAL-P5-TX
-SSERIAL-P5-RX
-SSERIAL-P5-EN
-SSERIAL-P6-TX
-SSERIAL-P6-RX
-SSERIAL-P6-EN
-SSERIAL-P7-TX
-SSERIAL-P7-RX
-SSERIAL-P7-EN
-7i76 I/O (SS0)
-7i76 I/O (SS2)
-7i76 I/O (SS3)
-7i77 I/O-SS0
-7i77 Analog-SS1
-7i77 I/O-SS3
-7i77 Analog-SS4
-Analog ingång
-X referens
-Y referens
-Z referens
-A referens
-All referens
-X2 tandemreferens
-Y2 tandemreferens
-Z2 tandemreferens
-A2 tandemreferens
-X Minimum Limit + referens
-Y Minimum Limit + referens
-Z Minimum Limit + referens
-A Minimum Limit + referens
+Övre gräns + referens X
+Övre gräns + referens Y
+Övre gräns + referens Z
+Övre gräns + referens A
+Båda gränserna + referens X
+Båda gränserna + referens Y
+Båda gränserna + referens Z
+Båda gränserna + referens A
+Alla gränslägen + referens
+Nedre gräns + referens X2
+Nedre gräns + referens Y2
+Nedre gräns + referens Z2
+Nedre gräns + referens A2
+Övre gräns + referens X2
+Övre gräns + referens Y2
+Övre gräns + referens Z2
+Övre gräns + referens A2
+Båda gränserna + referens X2
+Båda gränserna + referens Y2
+Båda gränserna + referens Z2
+Båda gränserna + referens A2
+Ledval A
+Ledval B
+Ledval C
+Ledval D
+Joggsteg A
+Joggsteg B
+Joggsteg C
+Joggsteg D
+Steg för matningsjustering A
+Steg för matningsjustering B
+Steg för matningsjustering C
+Steg för matningsjustering D
+Steg för spindeljustering A
+Steg för spindeljustering B
+Steg för spindeljustering C
+Steg för spindeljustering D
+Steg för justering av maxhastighet A
+Steg för justering av maxhastighet B
+Steg för justering av maxhastighet C
+Steg för justering av maxhastighet D
+Aktivera matningsjustering
+Aktivera spindeljustering
+Aktivera justering av maxhastighet
+Manuell spindel medurs
+Manuell spindel moturs
+Stoppa spindeln manuellt
+Spindel vid inställt varvtal
+Växelval A
+Cykelstart
+Avbryt
+Enstegskörning
+Jogg X +
+Jogg X -
+Jogg Y +
+Jogg Y -
+Jogg Z +
+Jogg Z -
+Jogg A +
+Jogg A -
+Markerad joggknapp +
+Markerad joggknapp -
+X HALL 1
+X HALL 2
+X HALL 3
+X Gray C1
+X Gray C2
+X Gray C4
+X Gray C8
+Y HALL 1
+Y HALL 2
+Y HALL 3
+Y Gray C1
+Y Gray C2
+Y Gray C4
+Y Gray C8
+Z HALL 1
+Z HALL 2
+Z HALL 3
+Z Gray C1
+Z Gray C2
+Z Gray C4
+Z Gray C8
+A HALL 1
+A HALL 2
+A HALL 3
+A Gray C1
+A Gray C2
+A Gray C4
+A Gray C8
+S HALL 1
+S HALL 2
+S HALL 3
+S Gray C1
+S Gray C2
+S Gray C4
+S Gray C8
+Nedre gräns X
+Nedre gräns Y
+Nedre gräns Z
+Nedre gräns A
+Övre gräns X
+Övre gräns Y
+Övre gräns Z
+Övre gräns A
+Båda gränserna X
+Båda gränserna Y
+Båda gränserna Z
+Båda gränserna A
+Alla gränslägen
+Nedre gräns X2
+Nedre gräns Y2
+Nedre gräns Z2
+Nedre gräns A2
+Övre gräns X2
+Övre gräns Y2
+Övre gräns Z2
+Övre gräns A2
+Båda gränserna X2
+Båda gränserna Y2
+Båda gränserna Z2
+Båda gränserna A2
+Huvudaxel
+Tandemaxel
+Båge OK
+Flytbrytare
+Utlösning
+Oanvänd ingång
+Gränslägen
+Digitalt
+Axelval
+Justeringar
+Drift
+Extern styrning
+Axelns snabbtransport
+BLDC-styrning för X
+BLDC-styrning för Y
+BLDC-styrning för Z
+BLDC-styrning för A
+BLDC-styrning för S
+Plasma
+Anpassade signaler
+Tandem-X2 PWM
+Tandem-Y2 PWM
+Tandem-Z2 PWM
+Tandem-A2 PWM
+PWM för X-axeln
+PWM för Y-axeln
+PWM för Z-axeln
+PWM för A-axeln
+Oanvänd PWM-generator
+Axel-PWM
+Steggenerator för X-axeln
+Steggenerator för Y-axeln
+Steggenerator för Z-axeln
+Steggenerator för A-axeln
+Steggenerator för tandem-X2
+Steggenerator för tandem-Y2
+Steggenerator för tandem-Z2
+Oanvänd steggenerator
