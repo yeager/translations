@@ -52713,5 +52713,161 @@
       "other": "Argumentet ``include_html`` i ``AdminEmailHandler`` används för att kontrollera om spårningsmailet innehåller en HTML-bilaga som innehåller hela innehållet på debug-webbsidan som skulle ha producerats om :setting:`DEBUG` var ``True``. För att ställa in detta värde i din konfiguration, inkludera det i hanterardefinitionen för ``django.utils.log.AdminEmailHandler``, så här::"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:13c5ac5ac9e60ac4fb38d7a17993bf82",
+    "source": {
+      "other": "The ``reporter_class`` argument of ``AdminEmailHandler`` allows providing an ``django.views.debug.ExceptionReporter`` subclass to customize the traceback text sent in the email body. You provide a string import path to the class you wish to use, like this::"
+    },
+    "target": {
+      "other": "Argumentet ``reporter_class`` i ``AdminEmailHandler`` gör det möjligt att ange en underklass till ``django.views.debug.ExceptionReporter`` för att anpassa stackspårningstexten i e-postmeddelandets brödtext. Ange sökvägen till klassen som en sträng, så här::"
+    },
+    "previous_target": {
+      "other": "Argumentet ``reporter_class`` i ``AdminEmailHandler`` gör det möjligt att tillhandahålla en ``django.views.debug.ExceptionReporter`` underklass för att anpassa spårningstexten som skickas i e-postens kropp. Du anger en strängimportväg till den klass du vill använda, så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:089ef3c543e621fe2e47416cb18e648f",
+    "source": {
+      "other": "Sends emails to admin users. To customize this behavior, you can subclass the :class:`~django.utils.log.AdminEmailHandler` class and override this method."
+    },
+    "target": {
+      "other": "Skickar e-postmeddelanden till administratörsanvändare. För att anpassa beteendet kan du skapa en underklass till :class:`~django.utils.log.AdminEmailHandler` och åsidosätta den här metoden."
+    },
+    "previous_target": {
+      "other": "Skickar e-postmeddelanden till adminanvändare. För att anpassa detta beteende kan du underordna klassen :class:`~django.utils.log.AdminEmailHandler` och åsidosätta denna metod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e3415d4d9f0fe1afc1bf4c585942addf",
+    "source": {
+      "other": "This filter accepts a callback function (which should accept a single argument, the record to be logged), and calls it for each record that passes through the filter. Handling of that record will not proceed if the callback returns False."
+    },
+    "target": {
+      "other": "Filtret tar emot en återanropsfunktion (som ska ta ett enda argument, posten som ska loggas) och anropar den för varje post som passerar filtret. Om funktionen returnerar False avbryts hanteringen av posten."
+    },
+    "previous_target": {
+      "other": "Detta filter accepterar en callback-funktion (som bör acceptera ett enda argument, den post som ska loggas) och anropar den för varje post som passerar genom filtret. Hanteringen av den posten kommer inte att fortsätta om återkallandet returnerar False."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f9358c748b559b20a6e41f1f0a4339ac",
+    "source": {
+      "other": "Available middleware"
+    },
+    "target": {
+      "other": "Tillgängliga mellanprogram"
+    },
+    "previous_target": {
+      "other": "Tillgänglig middleware"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2525f586d426917023d841f27ed91bfa",
+    "source": {
+      "other": "Cache middleware"
+    },
+    "target": {
+      "other": "Mellanprogram för cacheminne"
+    },
+    "previous_target": {
+      "other": "Middleware för cacheminne"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:962e7c96efb9d37f86102f157eef323a",
+    "source": {
+      "other": "Enable the site-wide cache. If these are enabled, each Django-powered page will be cached for as long as the :setting:`CACHE_MIDDLEWARE_SECONDS` setting defines. See the :doc:`cache documentation </topics/cache>`."
+    },
+    "target": {
+      "other": "Aktivera cacheminnet för hela webbplatsen. Om dessa är aktiverade lagras varje Django-sida i cacheminnet så länge som anges i inställningen :setting:`CACHE_MIDDLEWARE_SECONDS`. Se :doc:`cache documentation </topics/cache>`."
+    },
+    "previous_target": {
+      "other": "Aktivera den webbplatsomfattande cacheminnet. Om dessa är aktiverade kommer varje Django-driven sida att cachas så länge som inställningen :setting:`CACHE_MIDDLEWARE_SECONDS` definierar. Se :doc:`cache-dokumentation </topics/cache>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e606baa1111d34b38fbce4b183edb01a",
+    "source": {
+      "other": "Defaults to :class:`~django.http.HttpResponsePermanentRedirect`. Subclass ``CommonMiddleware`` and override the attribute to customize the redirects issued by the middleware."
+    },
+    "target": {
+      "other": "Standardvärdet är :class:`~django.http.HttpResponsePermanentRedirect`. Skapa en underklass till ``CommonMiddleware`` och åsidosätt attributet för att anpassa mellanprogrammets omdirigeringar."
+    },
+    "previous_target": {
+      "other": "Standardvärde för :class:`~django.http.HttpResponsePermanentRedirect`. Underklass ``CommonMiddleware`` och åsidosätt attributet för att anpassa de omdirigeringar som utfärdas av mellanvaran."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5655cc19b73d6d0a36958d359a67c5ce",
+    "source": {
+      "other": "If :setting:`APPEND_SLASH` is ``True`` and the initial URL doesn't end with a slash, and it is not found in the URLconf, then a new URL is formed by appending a slash at the end. If this new URL is found in the URLconf, then Django redirects the request to this new URL. Otherwise, the initial URL is processed as usual."
+    },
+    "target": {
+      "other": "Om :setting:`APPEND_SLASH` är ``True``, den ursprungliga URL:en inte slutar med ett snedstreck och den saknas i URLconf, skapas en ny URL genom att ett snedstreck läggs till i slutet. Om den nya URL:en finns i URLconf omdirigerar Django begäran dit. Annars behandlas den ursprungliga URL:en som vanligt."
+    },
+    "previous_target": {
+      "other": "Om :setting:`APPEND_SLASH` är ``True`` och den ursprungliga URL:en inte slutar med ett snedstreck, och den inte finns i URLconf, så bildas en ny URL genom att lägga till ett snedstreck i slutet. Om denna nya URL finns i URLconf, omdirigerar Django begäran till denna nya URL. I annat fall behandlas den ursprungliga URL:en som vanligt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b3c2d523aa4b2f562ee6a94d5dfca6e7",
+    "source": {
+      "other": "For example, ``foo.com/bar`` will be redirected to ``foo.com/bar/`` if you don't have a valid URL pattern for ``foo.com/bar`` but *do* have a valid pattern for ``foo.com/bar/``."
+    },
+    "target": {
+      "other": "Till exempel omdirigeras ``foo.com/bar`` till ``foo.com/bar/`` om du saknar ett giltigt URL-mönster för ``foo.com/bar`` men *har* ett giltigt mönster för ``foo.com/bar/``."
+    },
+    "previous_target": {
+      "other": "Till exempel: kommer ``foo.com/bar`` att omdirigeras till ``foo.com/bar/`` om du inte har ett giltigt URL-mönster för ``foo.com/bar`` men *har* ett giltigt mönster för ``foo.com/bar/``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:45b98eafa78e68fcef311a86993228f2",
+    "source": {
+      "other": "Both of these options are meant to normalize URLs. The philosophy is that each URL should exist in one, and only one, place. Technically a URL ``foo.com/bar`` is distinct from ``foo.com/bar/`` -- a search-engine indexer would treat them as separate URLs -- so it's best practice to normalize URLs."
+    },
+    "target": {
+      "other": "Båda dessa alternativ är avsedda att normalisera webbadresser. Grundtanken är att varje URL ska finnas på ett enda ställe. Tekniskt sett skiljer sig ``foo.com/bar`` från ``foo.com/bar/`` och en sökmotors indexerare skulle behandla dem som separata URL:er. Därför är det lämpligt att normalisera URL:er."
+    },
+    "previous_target": {
+      "other": "Båda dessa alternativ är avsedda att normalisera webbadresser. Filosofin är att varje URL ska finnas på en och endast en plats. Tekniskt sett skiljer sig en URL ``foo.com/bar`` från ``foo.com/bar/`` - en sökmotors indexerare skulle behandla dem som separata URL:er - så det är bästa praxis att normalisera URL:er."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:559aa90c7160423263e937df01ea3490",
+    "source": {
+      "other": "If necessary, individual views may be excluded from the ``APPEND_SLASH`` behavior using the :func:`~django.views.decorators.common.no_append_slash` decorator::"
+    },
+    "target": {
+      "other": "Om det behövs kan enskilda vyer undantas från beteendet för ``APPEND_SLASH`` med dekoratorn :func:`~django.views.decorators.common.no_append_slash`::"
+    },
+    "previous_target": {
+      "other": "Om det behövs kan enskilda vyer uteslutas från ``APPEND_SLASH``-beteendet med hjälp av :func:`~django.views.decorators.common.no_append_slash` decorator::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2c02dc91b26ad54ae7aebeb61880512a",
+    "source": {
+      "other": "GZip middleware"
+    },
+    "target": {
+      "other": "GZip-mellanprogram"
+    },
+    "previous_target": {
+      "other": "GZip mellanprogram"
+    },
+    "readback_verified": true
   }
 ]
