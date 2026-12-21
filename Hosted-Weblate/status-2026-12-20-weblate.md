@@ -1265,3 +1265,7 @@ Release v0.16.0 (2026-12-02). UI 83/828 → 828/828, 743 new and 2 fuzzy correct
 ## Pods
 
 Release v3.3.0 (2026-10-11). Main 198/706 → 706/706, 426 new and 82 fuzzy corrected. Glossary 2/3 → 3/3. PO compiled with msgfmt; lint 0 errors, 20 warnings, spelling, svlang, TBX and placeholder checks run. API values verified.
+
+## Eventyay
+
+Repository active (last push 2026-12-21), no GitHub release or tags found. Check-in 140/359 → 359/359, 219 new. Webapps 78/1 377 → 1 377/1 377, 1 299 new. Main component already 7 442/7 442. JSON, placeholders, lint, spelling, svlang and TBX checked; API values verified.
