@@ -45394,5 +45394,83 @@
       "other": "PostgreSQL normaliserar ett intervall utan poäng till det tomma intervallet"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d11b1e182edd4f7796b8683c9f4d423d",
+    "source": {
+      "other": "A range with equal values specified for an included lower bound and an excluded upper bound, such as ``Range(datetime.date(2005, 6, 21), datetime.date(2005, 6, 21))`` or ``[4, 4)``, has no points. PostgreSQL will normalize the value to empty when saving to the database, and the original bound values will be lost. See the `PostgreSQL documentation for details <https://www.postgresql.org/docs/current/rangetypes.html#RANGETYPES-IO>`_."
+    },
+    "target": {
+      "other": "Ett intervall med samma värde för en inkluderad nedre gräns och en exkluderad övre gräns, till exempel ``Range(datetime.date(2005, 6, 21), datetime.date(2005, 6, 21))`` eller ``[4, 4)``, innehåller inga punkter. PostgreSQL normaliserar värdet till ett tomt intervall när det sparas i databasen och de ursprungliga gränsvärdena går förlorade. Se `PostgreSQL-dokumentationen för mer information <https://www.postgresql.org/docs/current/rangetypes.html#RANGETYPES-IO>`_."
+    },
+    "previous_target": {
+      "other": "Ett intervall med lika värden som anges för en inkluderad nedre gräns och en utesluten övre gräns, till exempel ``Range(datetime.date(2005, 6, 21), datetime.date(2005, 6, 21))`` eller ``[4, 4)``, har inga poäng. PostgreSQL normaliserar värdet till tomt när det sparas i databasen och de ursprungliga bundna värdena kommer att gå förlorade. Se `PostgreSQL-dokumentationen för detaljer <https://www.postgresql.org/docs/current/rangetypes.html#RANGETYPES-IO>`_."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8c1ad3d33628cda6f759aa4ef0990a03",
+    "source": {
+      "other": "Stores a range of floating point values. Based on a :class:`~django.db.models.DecimalField`. Represented by a ``numrange`` in the database and a ``django.db.backends.postgresql.psycopg_any.NumericRange`` in Python."
+    },
+    "target": {
+      "other": "Lagrar ett intervall av decimaltal. Baserat på en :class:`~django.db.models.DecimalField`. Representeras av en ``numrange`` i databasen och en ``django.db.backends.postgresql.psycopg_any.NumericRange`` i Python."
+    },
+    "previous_target": {
+      "other": "Lagrar ett intervall av värden med flytande kommatecken. Baserat på en :class:`~django.db.models.DecimalField`. Representeras av en ``numrange`` i databasen och en ``django.db.backends.postgresql.psycopg_any.NumericRange`` i Python."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a3c10869ac740ecaedc12d936fb09591",
+    "source": {
+      "other": "``DateTimeRangeField``"
+    },
+    "target": {
+      "other": "``DateTimeRangeField``"
+    },
+    "previous_target": {
+      "other": "``DatumTimeRangeField``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2111e4fba6010b52e8df67c76be9d2d2",
+    "source": {
+      "other": "``DateRangeField``"
+    },
+    "target": {
+      "other": "``DateRangeField``"
+    },
+    "previous_target": {
+      "other": "``Datumintervallfält``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d1c07338b7472e2f8f789b83dae524c6",
+    "source": {
+      "other": "As with other PostgreSQL fields, there are three standard containment operators: ``contains``, ``contained_by`` and ``overlap``, using the SQL operators ``@>``, ``<@``, and ``&&`` respectively."
+    },
+    "target": {
+      "other": "Som för andra PostgreSQL-fält finns tre standardoperatorer för inneslutning, ``contains``, ``contained_by`` och ``overlap``, som använder SQL-operatorerna ``@>``, ``<@`` respektive ``&&``."
+    },
+    "previous_target": {
+      "other": "Som med andra PostgreSQL-fält finns det tre standardinhållningsoperatörer: ``contains``, ``contained_by`` och ``overlap``, med hjälp av SQL-operatörerna ``@>``, ``<@`` och ``&&`` respektive."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f4ac4a4d7708adea7704976c2f4746d0",
+    "source": {
+      "other": "The ``contained_by`` lookup is also available on the non-range field types: :class:`~django.db.models.SmallAutoField`, :class:`~django.db.models.AutoField`, :class:`~django.db.models.BigAutoField`, :class:`~django.db.models.SmallIntegerField`, :class:`~django.db.models.IntegerField`, :class:`~django.db.models.BigIntegerField`, :class:`~django.db.models.DecimalField`, :class:`~django.db.models.FloatField`, :class:`~django.db.models.DateField`, and :class:`~django.db.models.DateTimeField`. For example:"
+    },
+    "target": {
+      "other": "Uppslaget ``contained_by`` finns också för fälttyper som inte är intervallfält: :class:`~django.db.models.SmallAutoField`, :class:`~django.db.models.AutoField`, :class:`~django.db.models.BigAutoField`, :class:`~django.db.models.SmallIntegerField`, :class:`~django.db.models.IntegerField`, :class:`~django.db.models.BigIntegerField`, :class:`~django.db.models.DecimalField`, :class:`~django.db.models.FloatField`, :class:`~django.db.models.DateField` och :class:`~django.db.models.DateTimeField`. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Uppslagningen ``contained_by`` är också tillgänglig för fälttyper som inte är intervall: :class:`~django.db.models.SmallAutoField`, :class:`~django.db.models.AutoField`, :class:`~django.db.models.BigAutoField`, :class:`~django.db.models.SmallIntegerField`, :class:`~django.db.models.IntegerField`, :class:`~django.db.models.BigIntegerField`.db.models.IntegerField`, :class:`~django.db.models.BigIntegerField`, :class:`~django.db.models.DecimalField`, :class:`~django.db.models.FloatField`, :class:`~django.db.models.DateField`, och :class:`~django.db.models.DateTimeField`. Till exempel:"
+    },
+    "readback_verified": true
   }
 ]
