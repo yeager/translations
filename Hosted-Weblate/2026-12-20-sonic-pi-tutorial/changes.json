@@ -5913,5 +5913,395 @@
     "new": [
       "Nu kan vi använda `sd` överallt där vi behöver längden på samplingen `:loop_amen`."
     ]
+  },
+  {
+    "id": 7054786,
+    "context": "7054786",
+    "source": [
+      "Perhaps more importantly, a variable allows us to capture the result of a call to `play` or `sample`:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ännu viktigare är kanske att vi med en variabel kan spara resultatet av ett anrop till `play` eller `sample`:"
+    ]
+  },
+  {
+    "id": 7054787,
+    "context": "7054787",
+    "source": [
+      "s = play 50, release: 8"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "s = play 50, release: 8"
+    ]
+  },
+  {
+    "id": 7054788,
+    "context": "7054788",
+    "source": [
+      "Now we have caught and remembered `s` as a variable, which allows us to control the synth as it is running:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu har vi sparat `s` i en variabel och kan styra synten medan den spelar:"
+    ]
+  },
+  {
+    "id": 7054789,
+    "context": "7054789",
+    "source": [
+      "s = play 50, release: 8\nsleep 2\ncontrol s, note: 62"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "s = play 50, release: 8\nsleep 2\ncontrol s, note: 62"
+    ]
+  },
+  {
+    "id": 7054790,
+    "context": "7054790",
+    "source": [
+      "We'll look into controlling synths in more detail in a later section."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi går närmare in på hur man styr syntar i ett senare avsnitt."
+    ]
+  },
+  {
+    "id": 7054791,
+    "context": "7054791",
+    "source": [
+      "Warning: Variables and Threads"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Varning för variabler och trådar"
+    ]
+  },
+  {
+    "id": 7054792,
+    "context": "7054792",
+    "source": [
+      "Whilst variables are great for giving things names and capturing the results of things, it is important to know that they should typically only be used locally within a thread. For example, *don't do this*:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Variabler är utmärkta för att ge saker namn och spara resultat, men tänk på att de i regel bara bör användas lokalt i en tråd. Gör till exempel *inte så här*:"
+    ]
+  },
+  {
+    "id": 7054794,
+    "context": "7054794",
+    "source": [
+      "In the above example we assign a ring of numbers to a variable `a` and then used it within two separate `live_loop`s. In the first live loop every `0.5`s we sort the ring (to `(ring 1, 2, 3, 4, 5, 6)`) and then print it out to the log. If you run the code, you'll find that the printed list *is not always sorted!*. This may surprise you - especially that sometimes the list is printed as sorted, and sometimes it is not. This is called non-deterministic behaviour and is the result of a rather nasty problem called a race-condition. The problem is due to the fact that the second live loop is also manipulating the list (in this case shuffling it) and by the time the list is printed, sometimes it has just been sorted and sometimes it has just been shuffled. Both live loops are racing to do something different to the same variable and every time round a different loop 'wins'."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "I exemplet ovan tilldelar vi variabeln `a` en ring med tal och använder den sedan i två separata `live_loop`-loopar. I den första sorterar vi ringen var `0.5`:e sekund (till `(ring 1, 2, 3, 4, 5, 6)`) och skriver den till loggen. Om du kör koden märker du att den utskrivna listan *inte alltid är sorterad!* Det kan vara förvånande att listan ibland är sorterad och ibland inte. Det kallas icke-deterministiskt beteende och beror på ett besvärligt problem som kallas kapplöpning. Den andra loopen ändrar också listan genom att blanda om den. När listan skrivs ut har den ibland just sorterats och ibland just blandats om. Båda looparna tävlar om att göra olika saker med samma variabel, och vid varje varv vinner en av dem."
+    ]
+  },
+  {
+    "id": 7054795,
+    "context": "7054795",
+    "source": [
+      "There are two solutions to this. Firstly, *don't use the same variable in multiple live loops or threads*. For example, the following code will always print a sorted list as each live loop has its own separate variable:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det finns två lösningar. För det första, *använd inte samma variabel i flera live-loopar eller trådar*. Följande kod skriver till exempel alltid ut en sorterad lista eftersom varje live-loop har en egen variabel:"
+    ]
+  },
+  {
+    "id": 7054796,
+    "context": "7054796",
+    "source": [
+      "live_loop :shuffled do\n  a = (ring 6, 5, 4, 3, 2, 1)\n  a = a.shuffle\n  sleep 0.5\nend\nlive_loop :sorted do\n  a = (ring 6, 5, 4, 3, 2, 1)\n  a = a.sort\n  sleep 0.5\n  puts \"sorted: \", a\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "live_loop :shuffled do\n  a = (ring 6, 5, 4, 3, 2, 1)\n  a = a.shuffle\n  sleep 0.5\nend\nlive_loop :sorted do\n  a = (ring 6, 5, 4, 3, 2, 1)\n  a = a.sort\n  sleep 0.5\n  puts \"sorted: \", a\nend"
+    ]
+  },
+  {
+    "id": 7054797,
+    "context": "7054797",
+    "source": [
+      "However, sometimes we do want to share things across threads. For example, the current key, BPM, synth etc. In these cases, the solution is to use Sonic Pi's special thread-safe state system via the fns `get` and `set`. This is discussed later on in section 10."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ibland vill vi dock dela saker mellan trådar, till exempel aktuell tonart, BPM eller synt. Då kan vi använda Sonic Pis särskilda trådsäkra system för tillstånd med funktionerna `get` och `set`. Det beskriver vi senare i avsnitt 10."
+    ]
+  },
+  {
+    "id": 7054798,
+    "context": "7054798",
+    "source": [
+      "5.7 Thread Synchronisation"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "5.7 Synkronisering av trådar"
+    ]
+  },
+  {
+    "id": 7054799,
+    "context": "7054799",
+    "source": [
+      "Thread Synchronisation"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Synkronisering av trådar"
+    ]
+  },
+  {
+    "id": 7054800,
+    "context": "7054800",
+    "source": [
+      "Once you have become sufficiently advanced live coding with a number of functions and threads simultaneously, you've probably noticed that it's pretty easy to make a mistake in one of the threads which kills it. That's no big deal, because you can easily restart the thread by hitting Run. However, when you restart the thread it is now *out of time* with the original threads."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du har kommit så långt med liveprogrammering att du använder flera funktioner och trådar samtidigt har du nog märkt hur lätt det är att göra ett misstag som får en tråd att stanna. Det är ingen fara, du kan enkelt starta om den genom att trycka på Kör. Men när du startar om tråden hamnar den *ur takt* med de ursprungliga trådarna."
+    ]
+  },
+  {
+    "id": 7054801,
+    "context": "7054801",
+    "source": [
+      "Inherited Time"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ärvd tid"
+    ]
+  },
+  {
+    "id": 7054802,
+    "context": "7054802",
+    "source": [
+      "As we discussed earlier, new threads created with `in_thread` inherit all of the settings from the parent thread. This includes the current time. This means that threads are always in time with each other when started simultaneously."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Som vi såg tidigare ärver nya trådar som skapas med `in_thread` alla inställningar från föräldra­tråden. Det gäller även den aktuella tiden. Därför håller trådarna takten med varandra när de startas samtidigt."
+    ]
+  },
+  {
+    "id": 7054803,
+    "context": "7054803",
+    "source": [
+      "However, when you start a thread on its own it starts with its own time which is unlikely to be in sync with any of the other currently running threads."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du däremot startar en tråd för sig börjar den med sin egen tid, som knappast är synkroniserad med de andra trådar som körs."
+    ]
+  },
+  {
+    "id": 7054804,
+    "context": "7054804",
+    "source": [
+      "Cue and Sync"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Cue och sync"
+    ]
+  },
+  {
+    "id": 7054805,
+    "context": "7054805",
+    "source": [
+      "Sonic Pi provides a solution to this problem with the functions `cue` and `sync`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sonic Pi löser problemet med funktionerna `cue` och `sync`."
+    ]
+  },
+  {
+    "id": 7054806,
+    "context": "7054806",
+    "source": [
+      "`cue` allows us to send out heartbeat messages to all other threads. By default the other threads aren't interested and ignore these heartbeat messages. However, you can easily register interest with the `sync` function."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Med `cue` kan vi skicka pulssignaler till alla andra trådar. Som standard bryr sig de andra trådarna inte om signalerna och ignorerar dem. Du kan dock enkelt anmäla intresse med funktionen `sync`."
+    ]
+  },
+  {
+    "id": 7054807,
+    "context": "7054807",
+    "source": [
+      "The important thing to be aware of is that `sync` is similar to `sleep` in that it stops the current thread from doing anything for a period of time. However, with `sleep` you specify how long you want to wait while with `sync` you don't know how long you will wait - as `sync` waits for the next `cue` from another thread which may be soon or a long time away."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det viktiga är att `sync` liknar `sleep` genom att den hindrar den aktuella tråden från att göra något en tid. Med `sleep` anger du hur länge du vill vänta. Med `sync` vet du inte hur lång väntan blir, eftersom `sync` väntar på nästa `cue` från en annan tråd. Det kan ske snart eller dröja länge."
+    ]
+  },
+  {
+    "id": 7054808,
+    "context": "7054808",
+    "source": [
+      "Let's explore this in a little more detail:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi tittar närmare på detta:"
+    ]
+  },
+  {
+    "id": 7054809,
+    "context": "7054809",
+    "source": [
+      "in_thread do\n  loop do\n    cue :tick\n    sleep 1\n  end\nend\nin_thread do\n  loop do\n    sync :tick\n    sample :drum_heavy_kick\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "in_thread do\n  loop do\n    cue :tick\n    sleep 1\n  end\nend\nin_thread do\n  loop do\n    sync :tick\n    sample :drum_heavy_kick\n  end\nend"
+    ]
+  },
+  {
+    "id": 7054810,
+    "context": "7054810",
+    "source": [
+      "Here we have two threads - one acting like a metronome, not playing any sounds but sending out `:tick` heartbeat messages every beat. The second thread is synchronising on `tick` messages and when it receives one it inherits the time of the `cue` thread and continues running."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här har vi två trådar. Den ena fungerar som en metronom och spelar inga ljud, men skickar pulssignalen `:tick` vid varje taktslag. Den andra väntar på `tick`-meddelanden och ärver tiden från tråden som skickar `cue` när den får ett meddelande. Sedan fortsätter den att köra."
+    ]
+  },
+  {
+    "id": 7054811,
+    "context": "7054811",
+    "source": [
+      "As a result, we will hear the `:drum_heavy_kick` sample exactly when the other thread sends the `:tick` message, even if the two threads didn't start their execution at the same time:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Därför hör vi samplingen `:drum_heavy_kick` precis när den andra tråden skickar meddelandet `:tick`, även om trådarna inte började köra samtidigt:"
+    ]
+  },
+  {
+    "id": 7054812,
+    "context": "7054812",
+    "source": [
+      "in_thread do\n  loop do\n    cue :tick\n    sleep 1\n  end\nend\nsleep(0.3)\nin_thread do\n  loop do\n    sync :tick\n    sample :drum_heavy_kick\n  end\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "in_thread do\n  loop do\n    cue :tick\n    sleep 1\n  end\nend\nsleep(0.3)\nin_thread do\n  loop do\n    sync :tick\n    sample :drum_heavy_kick\n  end\nend"
+    ]
+  },
+  {
+    "id": 7054813,
+    "context": "7054813",
+    "source": [
+      "That naughty `sleep` call would typically make the second thread out of phase with the first. However, as we're using `cue` and `sync`, we automatically sync the threads bypassing any accidental timing offsets."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det där busiga anropet till `sleep` skulle vanligtvis få den andra tråden ur fas med den första. Men eftersom vi använder `cue` och `sync` synkroniseras trådarna automatiskt trots de oavsiktliga tidsförskjutningarna."
+    ]
+  },
+  {
+    "id": 7054814,
+    "context": "7054814",
+    "source": [
+      "Cue Names"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Namn på cue-signaler"
+    ]
+  },
+  {
+    "id": 7054815,
+    "context": "7054815",
+    "source": [
+      "You are free to use whatever name you'd like for your `cue` messages - not just `:tick`. You just need to ensure that any other threads are `sync`ing on the correct name - otherwise they'll be waiting for ever (or at least until you press the Stop button)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du får välja vilket namn du vill på dina `cue`-meddelanden, inte bara `:tick`. Se bara till att de andra trådarna använder `sync` med rätt namn. Annars väntar de för evigt, eller åtminstone tills du trycker på Stopp."
+    ]
+  },
+  {
+    "id": 7054816,
+    "context": "7054816",
+    "source": [
+      "Let's play with a few `cue` names:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi provar några olika namn för `cue`:"
+    ]
   }
 ]

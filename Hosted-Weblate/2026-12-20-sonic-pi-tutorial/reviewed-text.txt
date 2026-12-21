@@ -736,3 +736,68 @@ Spara resultat
 Ett bra skäl att använda variabler är att spara resultat. Du kanske vill göra något med längden på en sampling:
 sd = sample_duration(:loop_amen)
 Nu kan vi använda `sd` överallt där vi behöver längden på samplingen `:loop_amen`.
+Ännu viktigare är kanske att vi med en variabel kan spara resultatet av ett anrop till `play` eller `sample`:
+s = play 50, release: 8
+Nu har vi sparat `s` i en variabel och kan styra synten medan den spelar:
+s = play 50, release: 8
+sleep 2
+control s, note: 62
+Vi går närmare in på hur man styr syntar i ett senare avsnitt.
+Varning för variabler och trådar
+Variabler är utmärkta för att ge saker namn och spara resultat, men tänk på att de i regel bara bör användas lokalt i en tråd. Gör till exempel *inte så här*:
+I exemplet ovan tilldelar vi variabeln `a` en ring med tal och använder den sedan i två separata `live_loop`-loopar. I den första sorterar vi ringen var `0.5`:e sekund (till `(ring 1, 2, 3, 4, 5, 6)`) och skriver den till loggen. Om du kör koden märker du att den utskrivna listan *inte alltid är sorterad!* Det kan vara förvånande att listan ibland är sorterad och ibland inte. Det kallas icke-deterministiskt beteende och beror på ett besvärligt problem som kallas kapplöpning. Den andra loopen ändrar också listan genom att blanda om den. När listan skrivs ut har den ibland just sorterats och ibland just blandats om. Båda looparna tävlar om att göra olika saker med samma variabel, och vid varje varv vinner en av dem.
+Det finns två lösningar. För det första, *använd inte samma variabel i flera live-loopar eller trådar*. Följande kod skriver till exempel alltid ut en sorterad lista eftersom varje live-loop har en egen variabel:
+live_loop :shuffled do
+  a = (ring 6, 5, 4, 3, 2, 1)
+  a = a.shuffle
+  sleep 0.5
+end
+live_loop :sorted do
+  a = (ring 6, 5, 4, 3, 2, 1)
+  a = a.sort
+  sleep 0.5
+  puts "sorted: ", a
+end
+Ibland vill vi dock dela saker mellan trådar, till exempel aktuell tonart, BPM eller synt. Då kan vi använda Sonic Pis särskilda trådsäkra system för tillstånd med funktionerna `get` och `set`. Det beskriver vi senare i avsnitt 10.
+5.7 Synkronisering av trådar
+Synkronisering av trådar
+När du har kommit så långt med liveprogrammering att du använder flera funktioner och trådar samtidigt har du nog märkt hur lätt det är att göra ett misstag som får en tråd att stanna. Det är ingen fara, du kan enkelt starta om den genom att trycka på Kör. Men när du startar om tråden hamnar den *ur takt* med de ursprungliga trådarna.
+Ärvd tid
+Som vi såg tidigare ärver nya trådar som skapas med `in_thread` alla inställningar från föräldra­tråden. Det gäller även den aktuella tiden. Därför håller trådarna takten med varandra när de startas samtidigt.
+När du däremot startar en tråd för sig börjar den med sin egen tid, som knappast är synkroniserad med de andra trådar som körs.
+Cue och sync
+Sonic Pi löser problemet med funktionerna `cue` och `sync`.
+Med `cue` kan vi skicka pulssignaler till alla andra trådar. Som standard bryr sig de andra trådarna inte om signalerna och ignorerar dem. Du kan dock enkelt anmäla intresse med funktionen `sync`.
+Det viktiga är att `sync` liknar `sleep` genom att den hindrar den aktuella tråden från att göra något en tid. Med `sleep` anger du hur länge du vill vänta. Med `sync` vet du inte hur lång väntan blir, eftersom `sync` väntar på nästa `cue` från en annan tråd. Det kan ske snart eller dröja länge.
+Vi tittar närmare på detta:
+in_thread do
+  loop do
+    cue :tick
+    sleep 1
+  end
+end
+in_thread do
+  loop do
+    sync :tick
+    sample :drum_heavy_kick
+  end
+end
+Här har vi två trådar. Den ena fungerar som en metronom och spelar inga ljud, men skickar pulssignalen `:tick` vid varje taktslag. Den andra väntar på `tick`-meddelanden och ärver tiden från tråden som skickar `cue` när den får ett meddelande. Sedan fortsätter den att köra.
+Därför hör vi samplingen `:drum_heavy_kick` precis när den andra tråden skickar meddelandet `:tick`, även om trådarna inte började köra samtidigt:
+in_thread do
+  loop do
+    cue :tick
+    sleep 1
+  end
+end
+sleep(0.3)
+in_thread do
+  loop do
+    sync :tick
+    sample :drum_heavy_kick
+  end
+end
+Det där busiga anropet till `sleep` skulle vanligtvis få den andra tråden ur fas med den första. Men eftersom vi använder `cue` och `sync` synkroniseras trådarna automatiskt trots de oavsiktliga tidsförskjutningarna.
+Namn på cue-signaler
+Du får välja vilket namn du vill på dina `cue`-meddelanden, inte bara `:tick`. Se bara till att de andra trådarna använder `sync` med rätt namn. Annars väntar de för evigt, eller åtminstone tills du trycker på Stopp.
+Vi provar några olika namn för `cue`:

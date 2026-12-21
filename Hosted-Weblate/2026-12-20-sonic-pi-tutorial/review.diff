@@ -2101,3 +2101,158 @@
 +++ 7054785 (sv)
 @@ -0,0 +1 @@
 +Nu kan vi använda `sd` överallt där vi behöver längden på samplingen `:loop_amen`.
+--- 7054786
++++ 7054786 (sv)
+@@ -0,0 +1 @@
++Ännu viktigare är kanske att vi med en variabel kan spara resultatet av ett anrop till `play` eller `sample`:
+--- 7054787
++++ 7054787 (sv)
+@@ -0,0 +1 @@
++s = play 50, release: 8
+--- 7054788
++++ 7054788 (sv)
+@@ -0,0 +1 @@
++Nu har vi sparat `s` i en variabel och kan styra synten medan den spelar:
+--- 7054789
++++ 7054789 (sv)
+@@ -0,0 +1,3 @@
++s = play 50, release: 8
++sleep 2
++control s, note: 62
+--- 7054790
++++ 7054790 (sv)
+@@ -0,0 +1 @@
++Vi går närmare in på hur man styr syntar i ett senare avsnitt.
+--- 7054791
++++ 7054791 (sv)
+@@ -0,0 +1 @@
++Varning för variabler och trådar
+--- 7054792
++++ 7054792 (sv)
+@@ -0,0 +1 @@
++Variabler är utmärkta för att ge saker namn och spara resultat, men tänk på att de i regel bara bör användas lokalt i en tråd. Gör till exempel *inte så här*:
+--- 7054794
++++ 7054794 (sv)
+@@ -0,0 +1 @@
++I exemplet ovan tilldelar vi variabeln `a` en ring med tal och använder den sedan i två separata `live_loop`-loopar. I den första sorterar vi ringen var `0.5`:e sekund (till `(ring 1, 2, 3, 4, 5, 6)`) och skriver den till loggen. Om du kör koden märker du att den utskrivna listan *inte alltid är sorterad!* Det kan vara förvånande att listan ibland är sorterad och ibland inte. Det kallas icke-deterministiskt beteende och beror på ett besvärligt problem som kallas kapplöpning. Den andra loopen ändrar också listan genom att blanda om den. När listan skrivs ut har den ibland just sorterats och ibland just blandats om. Båda looparna tävlar om att göra olika saker med samma variabel, och vid varje varv vinner en av dem.
+--- 7054795
++++ 7054795 (sv)
+@@ -0,0 +1 @@
++Det finns två lösningar. För det första, *använd inte samma variabel i flera live-loopar eller trådar*. Följande kod skriver till exempel alltid ut en sorterad lista eftersom varje live-loop har en egen variabel:
+--- 7054796
++++ 7054796 (sv)
+@@ -0,0 +1,11 @@
++live_loop :shuffled do
++  a = (ring 6, 5, 4, 3, 2, 1)
++  a = a.shuffle
++  sleep 0.5
++end
++live_loop :sorted do
++  a = (ring 6, 5, 4, 3, 2, 1)
++  a = a.sort
++  sleep 0.5
++  puts "sorted: ", a
++end
+--- 7054797
++++ 7054797 (sv)
+@@ -0,0 +1 @@
++Ibland vill vi dock dela saker mellan trådar, till exempel aktuell tonart, BPM eller synt. Då kan vi använda Sonic Pis särskilda trådsäkra system för tillstånd med funktionerna `get` och `set`. Det beskriver vi senare i avsnitt 10.
+--- 7054798
++++ 7054798 (sv)
+@@ -0,0 +1 @@
++5.7 Synkronisering av trådar
+--- 7054799
++++ 7054799 (sv)
+@@ -0,0 +1 @@
++Synkronisering av trådar
+--- 7054800
++++ 7054800 (sv)
+@@ -0,0 +1 @@
++När du har kommit så långt med liveprogrammering att du använder flera funktioner och trådar samtidigt har du nog märkt hur lätt det är att göra ett misstag som får en tråd att stanna. Det är ingen fara, du kan enkelt starta om den genom att trycka på Kör. Men när du startar om tråden hamnar den *ur takt* med de ursprungliga trådarna.
+--- 7054801
++++ 7054801 (sv)
+@@ -0,0 +1 @@
++Ärvd tid
+--- 7054802
++++ 7054802 (sv)
+@@ -0,0 +1 @@
++Som vi såg tidigare ärver nya trådar som skapas med `in_thread` alla inställningar från föräldra­tråden. Det gäller även den aktuella tiden. Därför håller trådarna takten med varandra när de startas samtidigt.
+--- 7054803
++++ 7054803 (sv)
+@@ -0,0 +1 @@
++När du däremot startar en tråd för sig börjar den med sin egen tid, som knappast är synkroniserad med de andra trådar som körs.
+--- 7054804
++++ 7054804 (sv)
+@@ -0,0 +1 @@
++Cue och sync
+--- 7054805
++++ 7054805 (sv)
+@@ -0,0 +1 @@
++Sonic Pi löser problemet med funktionerna `cue` och `sync`.
+--- 7054806
++++ 7054806 (sv)
+@@ -0,0 +1 @@
++Med `cue` kan vi skicka pulssignaler till alla andra trådar. Som standard bryr sig de andra trådarna inte om signalerna och ignorerar dem. Du kan dock enkelt anmäla intresse med funktionen `sync`.
+--- 7054807
++++ 7054807 (sv)
+@@ -0,0 +1 @@
++Det viktiga är att `sync` liknar `sleep` genom att den hindrar den aktuella tråden från att göra något en tid. Med `sleep` anger du hur länge du vill vänta. Med `sync` vet du inte hur lång väntan blir, eftersom `sync` väntar på nästa `cue` från en annan tråd. Det kan ske snart eller dröja länge.
+--- 7054808
++++ 7054808 (sv)
+@@ -0,0 +1 @@
++Vi tittar närmare på detta:
+--- 7054809
++++ 7054809 (sv)
+@@ -0,0 +1,12 @@
++in_thread do
++  loop do
++    cue :tick
++    sleep 1
++  end
++end
++in_thread do
++  loop do
++    sync :tick
++    sample :drum_heavy_kick
++  end
++end
+--- 7054810
++++ 7054810 (sv)
+@@ -0,0 +1 @@
++Här har vi två trådar. Den ena fungerar som en metronom och spelar inga ljud, men skickar pulssignalen `:tick` vid varje taktslag. Den andra väntar på `tick`-meddelanden och ärver tiden från tråden som skickar `cue` när den får ett meddelande. Sedan fortsätter den att köra.
+--- 7054811
++++ 7054811 (sv)
+@@ -0,0 +1 @@
++Därför hör vi samplingen `:drum_heavy_kick` precis när den andra tråden skickar meddelandet `:tick`, även om trådarna inte började köra samtidigt:
+--- 7054812
++++ 7054812 (sv)
+@@ -0,0 +1,13 @@
++in_thread do
++  loop do
++    cue :tick
++    sleep 1
++  end
++end
++sleep(0.3)
++in_thread do
++  loop do
++    sync :tick
++    sample :drum_heavy_kick
++  end
++end
+--- 7054813
++++ 7054813 (sv)
+@@ -0,0 +1 @@
++Det där busiga anropet till `sleep` skulle vanligtvis få den andra tråden ur fas med den första. Men eftersom vi använder `cue` och `sync` synkroniseras trådarna automatiskt trots de oavsiktliga tidsförskjutningarna.
+--- 7054814
++++ 7054814 (sv)
+@@ -0,0 +1 @@
++Namn på cue-signaler
+--- 7054815
++++ 7054815 (sv)
+@@ -0,0 +1 @@
++Du får välja vilket namn du vill på dina `cue`-meddelanden, inte bara `:tick`. Se bara till att de andra trådarna använder `sync` med rätt namn. Annars väntar de för evigt, eller åtminstone tills du trycker på Stopp.
+--- 7054816
++++ 7054816 (sv)
+@@ -0,0 +1 @@
++Vi provar några olika namn för `cue`:
