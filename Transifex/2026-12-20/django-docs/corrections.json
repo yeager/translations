@@ -56522,5 +56522,70 @@
       "other": "Lägga till stöd för databasbackends från tredje part"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bc29f65600f6b6f2214504380ae578f7",
+    "source": {
+      "other": "Let's say we're writing a backend for Microsoft's SQL Server which uses the SQL ``LEN`` instead of ``LENGTH`` for the :class:`~functions.Length` function. We'll monkey patch a new method called ``as_sqlserver()`` onto the ``Length`` class::"
+    },
+    "target": {
+      "other": "Anta att vi skriver en bakände för Microsofts SQL Server som använder SQL ``LEN`` i stället för ``LENGTH`` för funktionen :class:`~functions.Length`. Vi lägger dynamiskt till en ny metod med namnet ``as_sqlserver()`` i klassen ``Length``::"
+    },
+    "previous_target": {
+      "other": "Låt oss säga att vi skriver en backend för Microsofts SQL Server som använder SQL ``LEN`` istället för ``LENGTH`` för funktionen :class:`~functions.Length`. Vi kommer att apa patch en ny metod som heter ``as_sqlserver()`` på klassen ``Length``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d5f9ddae2fcc29acabb248ca7f0b1951",
+    "source": {
+      "other": "We use ``as_sqlserver()`` because ``django.db.connection.vendor`` returns ``sqlserver`` for the backend."
+    },
+    "target": {
+      "other": "Vi använder ``as_sqlserver()`` eftersom ``django.db.connection.vendor`` returnerar ``sqlserver`` för bakänden."
+    },
+    "previous_target": {
+      "other": "Vi använder ``as_sqlserver()`` eftersom ``django.db.connection.vendor`` returnerar ``sqlserver`` för backend."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:78e7dfb9672274c47d390f7b42e9d14c",
+    "source": {
+      "other": "Third-party backends can register their functions in the top level ``__init__.py`` file of the backend package or in a top level ``expressions.py`` file (or package) that is imported from the top level ``__init__.py``."
+    },
+    "target": {
+      "other": "Bakändar från tredje part kan registrera sina funktioner i filen ``__init__.py`` på översta nivån i bakändespaketet eller i en fil eller ett paket med namnet ``expressions.py`` på översta nivån som importeras från ``__init__.py``."
+    },
+    "previous_target": {
+      "other": "Tredjeparts backends kan registrera sina funktioner i toppnivån ``__init__.py``-filen i backend-paketet eller i en toppnivå ``expressions.py``-fil (eller paket) som importeras från toppnivån ``__init__.py``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:fc62273d5d74ddbdb13804b0b034e6c6",
+    "source": {
+      "other": "Fields are defined in :mod:`django.db.models.fields`, but for convenience they're imported into :mod:`django.db.models`. The standard convention is to use ``from django.db import models`` and refer to fields as ``models.<Foo>Field``."
+    },
+    "target": {
+      "other": "Fält definieras i :mod:`django.db.models.fields`, men importeras för enkelhetens skull till :mod:`django.db.models`. Standardkonventionen är att använda ``from django.db import models`` och hänvisa till fält som ``models.<Foo>Field``."
+    },
+    "previous_target": {
+      "other": "Fält definieras i :mod:`django.db.models.fields`, men för enkelhetens skull importeras de till :mod:`django.db.models`. Standardkonventionen är att använda ``from django.db import models`` och referera till fält som ``models.<Foo>Field``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6ad4d4ccf91b2ef77ddec63a34e66b24",
+    "source": {
+      "other": "Avoid using :attr:`~Field.null` on string-based fields such as :class:`CharField` and :class:`TextField`. The Django convention is to use an empty string, not ``NULL``, as the \"no data\" state for string-based fields. If a string-based field has ``null=False``, empty strings can still be saved for \"no data\". If a string-based field has ``null=True``, that means it has two possible values for \"no data\": ``NULL``, and the empty string. In most cases, it's redundant to have two possible values for \"no data\". One exception is when a :class:`CharField` has both ``unique=True`` and ``blank=True`` set. In this situation, ``null=True`` is required to avoid unique constraint violations when saving multiple objects with blank values."
+    },
+    "target": {
+      "other": "Undvik att använda :attr:`~Field.null` på strängbaserade fält som :class:`CharField` och :class:`TextField`. Djangos konvention är att använda en tom sträng, inte ``NULL``, när strängbaserade fält saknar data. Om ett strängbaserat fält har ``null=False`` kan en tom sträng fortfarande sparas för att ange att data saknas. Om fältet har ``null=True`` finns två möjliga värden för att ange att data saknas, ``NULL`` och den tomma strängen. I de flesta fall är det överflödigt. Ett undantag är när en :class:`CharField` har både ``unique=True`` och ``blank=True``. Då krävs ``null=True`` för att undvika brott mot unikhetsbegränsningen när flera objekt med tomma värden sparas."
+    },
+    "previous_target": {
+      "other": "Undvik att använda :attr:`~Field.null` på strängbaserade fält som :class:`CharField` och :class:`TextField`. Django-konventionen är att använda en tom sträng, inte ``NULL``, som \"inga data\"-tillstånd för strängbaserade fält. Om ett strängbaserat fält har ``null=False`` kan tomma strängar fortfarande sparas för \"inga data\". Om ett strängbaserat fält har ``null=True``, betyder det att det har två möjliga värden för \"no data\": ``NULL`` och den tomma strängen. I de flesta fall är det överflödigt att ha två möjliga värden för \"no data\". Ett undantag är när en :class:`CharField` har både ``unique=True`` och ``blank=True`` inställda. I den här situationen krävs ``null=True`` för att undvika brott mot unika begränsningar när flera objekt med tomma värden sparas."
+    },
+    "readback_verified": true
   }
 ]
