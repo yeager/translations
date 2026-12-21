@@ -79649,5 +79649,148 @@
       "other": "Med hjälp av den här dekoratorn kan du skriva din funktion och anta att indata är en korrekt sträng, och sedan lägga till stöd för lata översättningsobjekt i slutet."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8b8c16c8e9199678dc692cd9146b3e16",
+    "source": {
+      "other": "Usually you should build up HTML using Django's templates to make use of its autoescape mechanism, using the utilities in :mod:`django.utils.safestring` where appropriate. This module provides some additional low level utilities for escaping HTML."
+    },
+    "target": {
+      "other": "Vanligtvis bör du bygga HTML med Djangos mallar för att använda deras automatiska escapning, och vid behov verktygen i :mod:`django.utils.safestring`. Modulen innehåller några ytterligare lågnivåfunktioner för HTML-escapning."
+    },
+    "previous_target": {
+      "other": "Vanligtvis bör du bygga upp HTML med hjälp av Djangos mallar för att använda dess autoescape-mekanism, med hjälp av verktygen i :mod:`django.utils.safestring` där det är lämpligt. Denna modul tillhandahåller några ytterligare verktyg på låg nivå för att escapa HTML."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a475162ef56375aeee4f0a4e6ffb8519",
+    "source": {
+      "other": "Returns the given text with ampersands, quotes and angle brackets encoded for use in HTML. The input is first coerced to a string and the output has :func:`~django.utils.safestring.mark_safe` applied."
+    },
+    "target": {
+      "other": "Returnerar texten med et-tecken, citattecken och vinkelparenteser kodade för HTML. Indata konverteras först till en sträng och sedan tillämpas :func:`~django.utils.safestring.mark_safe` på resultatet."
+    },
+    "previous_target": {
+      "other": "Returnerar den angivna texten med ampersand, citattecken och vinkelparenteser kodade för användning i HTML. Inmatningen är först tvingad till en sträng och utmatningen har :func:`~django.utils.safestring.mark_safe` tillämpad."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b3d024acfa65d23ad9c8ff38379cd22a",
+    "source": {
+      "other": "Similar to ``escape()``, except that it doesn't operate on pre-escaped strings, so it will not double escape."
+    },
+    "target": {
+      "other": "Liknar :func:`escape()`, men bearbetar inte redan escapade strängar och undviker därför dubbel escapning."
+    },
+    "previous_target": {
+      "other": "Liknar :func:`escape()`, men fungerar inte på redan escape-kodade strängar och dubbelkodas därför inte."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b63a2e71d238256b53ff32157bdc7fee",
+    "source": {
+      "other": "This is similar to :meth:`str.format`, except that it is appropriate for building up HTML fragments. The first argument ``format_string`` is not escaped but all other args and kwargs are passed through :func:`conditional_escape` before being passed to ``str.format()``. Finally, the output has :func:`~django.utils.safestring.mark_safe` applied."
+    },
+    "target": {
+      "other": "Detta liknar :meth:`str.format` och passar för att bygga HTML-fragment. Det första argumentet ``format_string`` escapas inte. Alla övriga positions- och nyckelordsargument passerar genom :func:`conditional_escape` innan de skickas till ``str.format()``. Slutligen tillämpas :func:`~django.utils.safestring.mark_safe` på resultatet."
+    },
+    "previous_target": {
+      "other": "Detta liknar :meth:`str.format`, förutom att det är lämpligt för att bygga upp HTML-fragment. Det första argumentet ``format_string`` escapas inte men alla andra args och kwargs passerar genom :func:`conditional_escape` innan de skickas till ``str.format()``. Slutligen har utdata :func:`~django.utils.safestring.mark_safe` tillämpats."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:375600477b083a1c368c4cd1efd70b49",
+    "source": {
+      "other": "For the case of building up small HTML fragments, this function is to be preferred over string interpolation using ``%`` or ``str.format()`` directly, because it applies escaping to all arguments - just like the template system applies escaping by default."
+    },
+    "target": {
+      "other": "För små HTML-fragment är den här funktionen att föredra framför direkt stränginterpolering med ``%`` eller ``str.format()``. Den escaper alla argument, precis som mallsystemet gör som standard."
+    },
+    "previous_target": {
+      "other": "När det gäller att bygga upp små HTML-fragment är den här funktionen att föredra framför stränginterpolering med hjälp av ``%`` eller ``str.format()`` direkt, eftersom den tillämpar escaping på alla argument - precis som mallsystemet tillämpar escaping som standard."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b92f5eb0493657dd12b32bc1b55ef0df",
+    "source": {
+      "other": "This has the advantage that you don't need to apply :func:`escape` to each argument and risk a bug and an XSS vulnerability if you forget one."
+    },
+    "target": {
+      "other": "Fördelen är att du slipper tillämpa :func:`escape` på varje argument och riskera ett fel eller en XSS-sårbarhet om du glömmer ett argument."
+    },
+    "previous_target": {
+      "other": "Detta har fördelen att du inte behöver tillämpa :func:`escape` på varje argument och riskera en bugg och en XSS-sårbarhet om du glömmer bort ett."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:378bc96bd2cc8e496de96ba7bea5d83e",
+    "source": {
+      "other": "A wrapper of :func:`format_html`, for the common case of a group of arguments that need to be formatted using the same format string, and then joined using ``sep``. ``sep`` is also passed through :func:`conditional_escape`."
+    },
+    "target": {
+      "other": "En omslagsfunktion för :func:`format_html` när flera argument ska formateras med samma formatsträng och sedan sammanfogas med ``sep``. Även ``sep`` passerar genom :func:`conditional_escape`."
+    },
+    "previous_target": {
+      "other": "En omslutning av :func:`format_html`, för det vanliga fallet med en grupp argument som behöver formateras med samma formatsträng och sedan sammanfogas med ``sep``. ``sep`` skickas också genom :func:`conditional_escape`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:509aae10941f23be9267c7d9fdb58d2c",
+    "source": {
+      "other": "``args_generator`` should be an iterator that yields arguments to pass to :func:`format_html`, either sequences of positional arguments or mappings of keyword arguments."
+    },
+    "target": {
+      "other": "``args_generator`` bör vara en iterator som ger argument till :func:`format_html`, antingen sekvenser av positionsargument eller avbildningar av nyckelordsargument."
+    },
+    "previous_target": {
+      "other": "``args_generator`` bör vara en iterator som ger argument att skicka till :func:`format_html`, antingen sekvenser av positionella argument eller mappningar av nyckelordsargument."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c24fcef10b65d5f69e06922d3f46fa28",
+    "source": {
+      "other": "Escapes all HTML/XML special characters with their Unicode escapes, so value is safe for use with JavaScript. Also wraps the escaped JSON in a ``<script>`` tag. If the ``element_id`` parameter is not ``None``, the ``<script>`` tag is given the passed id. For example:"
+    },
+    "target": {
+      "other": "Escaper alla HTML- och XML-specialtecken med Unicode-escapesekvenser så att värdet kan användas säkert med JavaScript. Omsluter även JSON-resultatet i en tagg ``<script>``. Om ``element_id`` inte är ``None`` får taggen det angivna id:t. Till exempel:"
+    },
+    "previous_target": {
+      "other": "Escapar alla HTML/XML-specialtecken med deras Unicode-escape, så att värdet är säkert för användning med JavaScript. Omsluter också den undangömda JSON i en ``<script>`` tagg. Om parametern ``element_id`` inte är ``None`` får taggen ``<script>`` det angivna id:t. Till exempel:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3617d74223cb20ae8cd45d5e9cbb21ce",
+    "source": {
+      "other": "If ``value`` is ``\"<b>Joel</b> <button>is</button> a <span>slug</span>\"`` the return value will be ``\"Joel is a slug\"``."
+    },
+    "target": {
+      "other": "Om ``value`` är ``\"<b>Joel</b> <button>is</button> a <span>slug</span>\"`` blir returvärdet ``\"Joel is a slug\"``."
+    },
+    "previous_target": {
+      "other": "Om ``value`` är ``<b>\"Joel</b> <button>is</button> a <span>slug</span>\"`` kommer returvärdet att vara ``\"Joel is a slug\"``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7330d040d3ac6fb64a330dd1cf253305",
+    "source": {
+      "other": "The ``__html__()`` method on a class helps non-Django templates detect classes whose output doesn't require HTML escaping."
+    },
+    "target": {
+      "other": "Metoden ``__html__()`` i en klass hjälper andra mallsystem än Django att identifiera klasser vars utdata inte behöver HTML-escapas."
+    },
+    "previous_target": {
+      "other": "Metoden ``__html__()`` på en klass hjälper icke-Django-mallar att upptäcka klasser vars utdata inte kräver HTML-escaping."
+    },
+    "readback_verified": true
   }
 ]
