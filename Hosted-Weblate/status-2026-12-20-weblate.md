@@ -602,3 +602,7 @@ Features 3 och config_reference 11 verifierade. Markdown-länkar, kod, struktur,
 ## klipper
 
 Ytterligare åtta dokumentationskomponenter verifierade, totalt 88 strängar inklusive tidigare granskade. Markdown-länkar och kod kontrollerade. En saknad länk återställdes efter strukturgranskning. l10n-lint, hunspell-sv, svlang och TBX genomförda.
+
+## adj
+
+zsh-komponenten innehåller konkreta exempel på kringgående av begränsningar i kommandoskal. Den har undantagits. Övriga komponenter är låsta enligt inventeringen.
