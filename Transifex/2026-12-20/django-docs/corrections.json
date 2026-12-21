@@ -6173,5 +6173,174 @@
       "other": "Tänk på detta när du skapar dina egna anpassade fält. Den Django ``Field`` subklass du skriver tillhandahåller maskineriet för att konvertera mellan dina Python-instanser och databas/serializer-värden på olika sätt (det finns skillnader mellan att lagra ett värde och använda ett värde för uppslagningar, till exempel). Om det här låter lite knepigt, oroa dig inte - det kommer att bli tydligare i exemplen nedan. Kom bara ihåg att du ofta kommer att skapa två klasser när du vill ha ett anpassat fält:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:0e556df32e4768dc9e7fcfed5178d0bc",
+    "source": {
+      "other": "In addition, try to avoid returning values as positional arguments; where possible, return values as keyword arguments for maximum future compatibility. If you change the names of things more often than their position in the constructor's argument list, you might prefer positional, but bear in mind that people will be reconstructing your field from the serialized version for quite a while (possibly years), depending how long your migrations live for."
+    },
+    "target": {
+      "other": "Försök också undvika att returnera värden som positionella argument. Använd nyckelordsargument där det går för att underlätta framtida kompatibilitet. Om du ändrar namn oftare än du ändrar position i konstruktörens argumentlista kan du föredra positionella argument. Tänk då på att andra kan behöva återskapa fältet från den serialiserade versionen under lång tid, kanske i flera år, beroende på hur länge migreringarna används."
+    },
+    "previous_target": {
+      "other": "Dessutom bör du försöka undvika att returnera värden som positionella argument; när det är möjligt, returnera värden som nyckelordsargument för maximal framtida kompatibilitet. Om du ändrar namn på saker oftare än deras position i konstruktörens argumentlista kanske du föredrar positionella, men kom ihåg att människor kommer att rekonstruera ditt fält från den serialiserade versionen under ett bra tag (kanske år), beroende på hur länge dina migreringar pågår."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:05ceaa846cdfe669b0e3ea3990add07b",
+    "source": {
+      "other": "Field attributes not affecting database column definition"
+    },
+    "target": {
+      "other": "Fältattribut som inte påverkar databaskolumnens definition"
+    },
+    "previous_target": {
+      "other": "Fältattribut påverkar inte databasens kolumndefinition"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:6ea986eb20630ab05e3631f0fdadc636",
+    "source": {
+      "other": "You can override ``Field.non_db_attrs`` to customize attributes of a field that don't affect a column definition. It's used during model migrations to detect no-op ``AlterField`` operations."
+    },
+    "target": {
+      "other": "Du kan åsidosätta ``Field.non_db_attrs`` för att ange vilka attribut i ett fält som inte påverkar kolumnens definition. Vid modellmigreringar används det för att upptäcka ``AlterField``-operationer som inte gör något."
+    },
+    "previous_target": {
+      "other": "Du kan åsidosätta ``Field.non_db_attrs`` för att anpassa attribut för ett fält som inte påverkar en kolumndefinition. Det används under modellmigreringar för att upptäcka no-op ``AlterField``-operationer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c96251346c2a37ec9b22f07441c358b5",
+    "source": {
+      "other": "Instead, you must create a new custom field class and update your models to reference it::"
+    },
+    "target": {
+      "other": "I stället måste du skapa en ny klass för det anpassade fältet och uppdatera dina modeller så att de refererar till den::"
+    },
+    "previous_target": {
+      "other": "Istället måste du skapa en ny klass för anpassade fält och uppdatera dina modeller så att de refererar till den:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:b7c04fe04b25af414645a4bb2d2346f1",
+    "source": {
+      "other": "In the :mod:`django.contrib.admindocs` display, the field description is interpolated with ``field.__dict__`` which allows the description to incorporate arguments of the field. For example, the description for :class:`~django.db.models.CharField` is::"
+    },
+    "target": {
+      "other": "I visningen för :mod:`django.contrib.admindocs` interpoleras fältbeskrivningen med ``field.__dict__``, så att den kan innehålla fältets argument. Beskrivningen för :class:`~django.db.models.CharField` är till exempel::"
+    },
+    "previous_target": {
+      "other": "I visningen :mod:`django.contrib.admindocs` interpoleras fältbeskrivningen med ``field.__dict__`` vilket gör att beskrivningen kan innehålla fältets argument. Till exempel är beskrivningen för :class:`~django.db.models.CharField`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:10d4cb0eaef36bc0adc30a87bdc4b37e",
+    "source": {
+      "other": "Say you've created a PostgreSQL custom type called ``mytype``. You can subclass ``Field`` and implement the :meth:`~Field.db_type` method, like so::"
+    },
+    "target": {
+      "other": "Anta att du har skapat en egen PostgreSQL-typ som heter ``mytype``. Du kan skapa en underklass till ``Field`` och implementera metoden :meth:`~Field.db_type` så här::"
+    },
+    "previous_target": {
+      "other": "Säg att du har skapat en PostgreSQL anpassad typ som heter ``mytype``. Du kan underklassa ``Field`` och implementera :meth:`~Field.db_type` -metoden, så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:41459451cb7a600280770af2e4c625de",
+    "source": {
+      "other": "Once you have ``MytypeField``, you can use it in any model, just like any other ``Field`` type::"
+    },
+    "target": {
+      "other": "När du har ``MytypeField`` kan du använda det i vilken modell som helst, precis som vilken annan ``Field``-typ som helst::"
+    },
+    "previous_target": {
+      "other": "När du har ``MytypeField`` kan du använda den i vilken modell som helst, precis som vilken annan ``Field``-typ som helst:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:638443da62f86228ee2fa41617e1f832",
+    "source": {
+      "other": "Some database column types accept parameters, such as ``CHAR(25)``, where the parameter ``25`` represents the maximum column length. In cases like these, it's more flexible if the parameter is specified in the model rather than being hardcoded in the ``db_type()`` method. For example, it wouldn't make much sense to have a ``CharMaxlength25Field``, shown here::"
+    },
+    "target": {
+      "other": "Vissa databaskolumntyper accepterar parametrar, till exempel ``CHAR(25)``, där parametern ``25`` anger kolumnens maximala längd. Då är det mer flexibelt att ange parametern i modellen än att hårdkoda den i metoden ``db_type()``. Det vore till exempel inte särskilt meningsfullt att ha ett ``CharMaxlength25Field``, som här::"
+    },
+    "previous_target": {
+      "other": "Vissa databaskolumntyper accepterar parametrar, till exempel ``CHAR(25)``, där parametern ``25`` representerar den maximala kolumnlängden. I sådana fall är det mer flexibelt om parametern anges i modellen istället för att vara hårdkodad i metoden ``db_type()``. Det skulle till exempel inte vara särskilt meningsfullt att ha ett ``CharMaxlength25Field``, som visas här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:34bfc959a3833079bc9b55b0c39e682f",
+    "source": {
+      "other": "The better way of doing this would be to make the parameter specifiable at run time -- i.e., when the class is instantiated. To do that, implement ``Field.__init__()``, like so::"
+    },
+    "target": {
+      "other": "Ett bättre sätt är att låta parametern anges vid körning, alltså när klassen instansieras. Implementera då ``Field.__init__()`` så här::"
+    },
+    "previous_target": {
+      "other": "Ett bättre sätt att göra detta vore att göra parametern specificerbar vid körning, dvs. när klassen instansieras. För att göra det, implementera ``Field.__init__()``, så här::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5810da0adff7eabe09cb66436f0f2a25",
+    "source": {
+      "other": "Finally, if your column requires truly complex SQL setup, return ``None`` from :meth:`.db_type`. This will cause Django's SQL creation code to skip over this field. You are then responsible for creating the column in the right table in some other way, but this gives you a way to tell Django to get out of the way."
+    },
+    "target": {
+      "other": "Om kolumnen kräver en mycket komplex SQL-konfiguration kan du slutligen returnera ``None`` från :meth:`.db_type`. Då hoppar Djangos kod för att skapa SQL över fältet. Du ansvarar då själv för att skapa kolumnen i rätt tabell på annat sätt."
+    },
+    "previous_target": {
+      "other": "Slutligen, om din kolumn kräver en verkligt komplex SQL-konfiguration, returnera ``None`` från :meth:`.db_type`. Detta kommer att leda till att Djangos SQL-skapande kod hoppar över detta fält. Du är sedan ansvarig för att skapa kolumnen i rätt tabell på något annat sätt, men det här ger dig ett sätt att berätta för Django att komma ur vägen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:5751aa0de2c5c73be9c03f416e8bd157",
+    "source": {
+      "other": "As a general rule, ``to_python()`` should deal gracefully with any of the following arguments:"
+    },
+    "target": {
+      "other": "Som regel bör ``to_python()`` kunna hantera följande argument:"
+    },
+    "previous_target": {
+      "other": "Som en allmän regel bör ``to_python()`` hantera något av följande argument på ett elegant sätt:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:c28f6c55c5d0c4a511ab39f1f0a1ec10",
+    "source": {
+      "other": "An instance of the correct type (e.g., ``Hand`` in our ongoing example)."
+    },
+    "target": {
+      "other": "En instans av rätt typ (t.ex. ``Hand`` i vårt exempel)."
+    },
+    "previous_target": {
+      "other": "En instans av rätt typ (t.ex. ``Hand`` i vårt pågående exempel)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:083f256541716c78375c1f95b04050fe",
+    "source": {
+      "other": "For ``to_python()``, if anything goes wrong during value conversion, you should raise a :exc:`~django.core.exceptions.ValidationError` exception."
+    },
+    "target": {
+      "other": "Om något går fel när ``to_python()`` konverterar ett värde bör du kasta undantaget :exc:`~django.core.exceptions.ValidationError`."
+    },
+    "previous_target": {
+      "other": "För ``to_python()``, om något går fel under värdekonvertering, bör du höja ett :exc:`~django.core.exceptions.ValidationError` undantag."
+    },
+    "readback_verified": true
   }
 ]
