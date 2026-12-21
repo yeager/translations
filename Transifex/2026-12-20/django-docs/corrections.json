@@ -29066,5 +29066,109 @@
       "other": "Med andra ord bör dina programs rotpaket och de moduler som definierar dina programkonfigurationsklasser inte importera några modeller, inte ens indirekt."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c47a8db35235203f04f73777ca525a55",
+    "source": {
+      "other": "``ImportError: cannot import name ...`` This happens if the import sequence ends up in a loop."
+    },
+    "target": {
+      "other": "``ImportError: cannot import name ...`` Detta inträffar om importsekvensen hamnar i en slinga."
+    },
+    "previous_target": {
+      "other": "``ImportError: cannot import name ...`` Detta händer om importsekvensen hamnar i en slinga."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cb76bbf3006aa4c22b45045beb5e4ffd",
+    "source": {
+      "other": "To eliminate such problems, you should minimize dependencies between your models modules and do as little work as possible at import time. To avoid executing code at import time, you can move it into a function and cache its results. The code will be executed when you first need its results. This concept is known as \"lazy evaluation\"."
+    },
+    "target": {
+      "other": "För att undvika sådana problem bör du minimera beroendena mellan modellmodulerna och göra så lite arbete som möjligt vid importen. För att undvika att köra kod vid importen kan du flytta den till en funktion och lagra dess resultat i en cache. Koden körs första gången du behöver resultatet. Detta kallas ”lazy evaluation”."
+    },
+    "previous_target": {
+      "other": "För att eliminera sådana problem bör du minimera beroendet mellan dina modellmoduler och göra så lite arbete som möjligt vid importtillfället. För att undvika att exekvera kod vid importtillfället kan du flytta den till en funktion och cacha dess resultat. Koden kommer att exekveras när du först behöver dess resultat. Det här konceptet kallas \"lazy evaluation\"."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:8371c83a90d6af8efca476d78e2efe93",
+    "source": {
+      "other": "``RuntimeWarning: Accessing the database during app initialization is discouraged.`` This warning is triggered for database queries executed before apps are ready, such as during module imports or in the :meth:`AppConfig.ready` method. Such premature database queries are discouraged because they will run during the startup of every management command, which will slow down your project startup, potentially cache stale data, and can even fail if migrations are pending."
+    },
+    "target": {
+      "other": "``RuntimeWarning: Accessing the database during app initialization is discouraged.`` Den här varningen utlöses av databasfrågor som körs innan apparna är klara, till exempel vid modulimport eller i metoden :meth:`AppConfig.ready`. Sådana frågor bör undvikas eftersom de körs när varje hanteringskommando startas. Det gör att projektet startar långsammare, kan leda till att inaktuella data lagras i cachen och kan till och med misslyckas om migreringar väntar."
+    },
+    "previous_target": {
+      "other": "``RuntimeWarning: Accessing the database during app initialization is discouraged.`` Denna varning utlöses för databasfrågor som körs innan appar är klara, t.ex. under modulimport eller i metoden :meth:`AppConfig.ready`. Sådana för tidiga databasfrågor avråds eftersom de kommer att köras under uppstarten av varje hanteringskommando, vilket kommer att sakta ner projektstarten, potentiellt cacha inaktuella data och kan till och med misslyckas om migreringar väntar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5a93097d5b21c1a6e3846152c9ad50ba",
+    "source": {
+      "other": "For example, a common mistake is making a database query to populate form field choices::"
+    },
+    "target": {
+      "other": "Ett vanligt misstag är till exempel att göra en databasfråga för att fylla i ett formulärfälts valalternativ::"
+    },
+    "previous_target": {
+      "other": "Ett vanligt misstag är t.ex. att göra en databasfråga för att fylla i formulärfältens val::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ee32ffa3184bfb5262f0d6a552aa6a14",
+    "source": {
+      "other": "In the example above, the query from ``Country.objects.all()`` is executed during module import, because the ``QuerySet`` is iterated over. To avoid the warning, the form could use a :class:`~django.forms.ModelChoiceField` instead::"
+    },
+    "target": {
+      "other": "I exemplet ovan körs frågan från ``Country.objects.all()`` under modulimporten eftersom koden itererar över ``QuerySet``. För att undvika varningen kan formuläret i stället använda :class:`~django.forms.ModelChoiceField`::"
+    },
+    "previous_target": {
+      "other": "I exemplet ovan körs frågan från ``Country.objects.all()`` under modulimporten, eftersom ``QuerySet`` itereras över. För att undvika varningen kan formuläret använda en :class:`~django.forms.ModelChoiceField` istället::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6948cb94a4fe237ddcb36078f783a590",
+    "source": {
+      "other": "To make it easier to find the code that triggered this warning, you can make Python :ref:`treat warnings as errors <python:warning-filter>` to reveal the stack trace, for example with ``python -Werror manage.py shell``."
+    },
+    "target": {
+      "other": "För att lättare hitta koden som utlöste varningen kan du få Python att :ref:`behandla varningar som fel <python:warning-filter>` och visa anropsspåret, till exempel med ``python -Werror manage.py shell``."
+    },
+    "previous_target": {
+      "other": "För att göra det lättare att hitta koden som utlöste varningen kan du få Python :ref:`behandla varningar som fel <python:warning-filter>` att visa stackspårningen, till exempel med ``python -Werror manage.py shell``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:91079e26ed8ea51882f6b3f2764d2fd8",
+    "source": {
+      "other": "The system check framework is a set of static checks for validating Django projects. It detects common problems and provides hints for how to fix them. The framework is extensible so you can easily add your own checks."
+    },
+    "target": {
+      "other": "Ramverket för systemkontroller innehåller statiska kontroller som validerar Django-projekt. Det upptäcker vanliga problem och ger tips om hur de kan åtgärdas. Ramverket kan byggas ut med egna kontroller."
+    },
+    "previous_target": {
+      "other": "Ramverket System Check är en uppsättning statiska kontroller för validering av Django-projekt. Det upptäcker vanliga problem och ger tips om hur man åtgärdar dem. Ramverket är utbyggbart så att du enkelt kan lägga till dina egna kontroller."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:38e80106d9d7de54c43cce2a9ea04fe1",
+    "source": {
+      "other": "For details on how to add your own checks and integrate them with Django's system checks, see the :doc:`System check topic guide </topics/checks>`."
+    },
+    "target": {
+      "other": "Information om hur du lägger till egna kontroller och integrerar dem med Djangos systemkontroller finns i :doc:`guiden om systemkontroller </topics/checks>`."
+    },
+    "previous_target": {
+      "other": "För detaljer om hur du lägger till dina egna kontroller och integrerar dem med Djangos systemkontroller, se :doc:`Systemcheck topic guide </topics/checks>`."
+    },
+    "readback_verified": true
   }
 ]
