@@ -438,3 +438,7 @@ OpenStop: 18 appposter, 49 frågeposter, tre butiksposter och en ordlisteterm ve
 ## davx5
 
 Lokalt granskade 92 OSE- och 7 Google Play-strängar. L10n-lint och strukturkontroll utan fel, svlang utan träffar. Stavningsavvikelser omfattar produktnamn, protokoll och tekniska fragment. TBX jämförd manuellt. Uppladdning blockerad av Weblates separata CLA för bitfire (HTTP 403). Inga ändringar skickade.
+
+## sozi
+
+166 svenska strängar uppladdade och verifierade. L10n-lint, svlang, TBX och strukturkontroll genomförda. Stavningsavvikelser gäller främst filformat, tekniska förkortningar och sammansättningar. Senaste GitHub-release v23.07 (2023-07-25).
