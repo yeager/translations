@@ -1249,3 +1249,7 @@ Release v4.1.1 (2026-12-02). WebODM 82/503 → 503/503, 406 new and 15 fuzzy cor
 ## GOnnect
 
 Release v2.5.1 (2026-12-03). 214/1 321 → 1 321/1 321, 1 107 strings completed. Qt TS compiled with lrelease6; 16 source entries excluded by compiler. Lint 0 errors, 38 warnings; spelling, svlang, TBX and placeholder checks run. API values verified.
+
+## Wrye Bash
+
+Release v315 (2026-09-14). Main 15/3 669 → 3 669/3 669, 3 654 new. Glossary 21/67 → 67/67, 46 terms. PO compiled with msgfmt; lint 0 errors and 189 warnings, spelling, svlang, TBX and placeholder checks run. API values verified.
