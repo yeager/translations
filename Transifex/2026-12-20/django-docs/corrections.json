@@ -83744,5 +83744,135 @@
       "other": ":attr:`AbstractUser.username <django.contrib.auth.models.User.username>` ``max_length`` ökad till 150"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b46039551830d5d5f4eabfee397112df",
+    "source": {
+      "other": "If you wish to keep this restriction in the admin, set ``UserAdmin.add_form`` to use this form::"
+    },
+    "target": {
+      "other": "Om du vill behålla denna begränsning i administrationsgränssnittet ska du ställa in ``UserAdmin.add_form`` så att det använder detta formulär::"
+    },
+    "previous_target": {
+      "other": "Om du vill behålla denna begränsning i administratören, ställ in ``UserAdmin.add_form`` för att använda detta formulär::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:99dab606c79e385612b632d6c6230c8b",
+    "source": {
+      "other": "Upstream support for PostgreSQL 9.1 ends in September 2016. As a consequence, Django 1.10 sets PostgreSQL 9.2 as the minimum version it officially supports."
+    },
+    "target": {
+      "other": "Det officiella stödet för PostgreSQL 9.1 upphör i september 2016. Därför är PostgreSQL 9.2 den lägsta version som Django 1.10 officiellt stöder."
+    },
+    "previous_target": {
+      "other": "Uppströmsstöd för PostgreSQL 9.1 slutar i september 2016. Som en följd av detta ställer Django 1.10 PostgreSQL 9.2 som den minsta version som den officiellt stöder."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fde728dbf888840ae8df561ea00e8256",
+    "source": {
+      "other": "``runserver`` output goes through logging"
+    },
+    "target": {
+      "other": "Utdata från ``runserver`` går via loggningen"
+    },
+    "previous_target": {
+      "other": "``runserver`` utdata går genom loggning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4e7561d068f0921b10286c24a69d4717",
+    "source": {
+      "other": "Request and response handling of the ``runserver`` command is sent to the :ref:`django-server-logger` logger instead of to ``sys.stderr``. If you disable Django's logging configuration or override it with your own, you'll need to add the appropriate logging configuration if you want to see that output::"
+    },
+    "target": {
+      "other": "Hanteringen av begäranden och svar i kommandot ``runserver`` skickas till loggaren :ref:`django-server-logger` i stället för till ``sys.stderr``. Om du inaktiverar Djangos loggningskonfiguration eller åsidosätter den med din egen behöver du lägga till lämplig loggningskonfiguration för att se dessa utdata::"
+    },
+    "previous_target": {
+      "other": "Hantering av begäran och svar för kommandot ``runserver`` skickas till loggern :ref:`django-server-logger`` istället för till ``sys.stderr``. Om du inaktiverar Djangos loggningskonfiguration eller åsidosätter den med din egen, måste du lägga till lämplig loggningskonfiguration om du vill se den utdata::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:71fc774ef8a46b4fcb11546163a65e1d",
+    "source": {
+      "other": "``auth.CustomUser`` and ``auth.ExtensionUser`` test models were removed"
+    },
+    "target": {
+      "other": "Testmodellerna ``auth.CustomUser`` och ``auth.ExtensionUser`` har tagits bort"
+    },
+    "previous_target": {
+      "other": "testmodellerna ``auth.CustomUser`` och ``auth.ExtensionUser`` har tagits bort"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9ca777c541100a1493d4b24d0960f53d",
+    "source": {
+      "other": "Since the introduction of migrations for the contrib apps in Django 1.8, the tables of these custom user test models were not created anymore making them unusable in a testing context."
+    },
+    "target": {
+      "other": "Sedan migreringar infördes för contrib-apparna i Django 1.8 skapades inte längre tabellerna för dessa anpassade användartestmodeller, vilket gjorde dem oanvändbara vid testning."
+    },
+    "previous_target": {
+      "other": "Sedan införandet av migreringar för Contrib-apparna i Django 1.8 skapades inte tabellerna för dessa anpassade användartestmodeller längre, vilket gör dem oanvändbara i ett testsammanhang."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3d11e65bd7271ef0f723ba62e233d9e4",
+    "source": {
+      "other": "Apps registry is no longer auto-populated when unpickling models outside of Django"
+    },
+    "target": {
+      "other": "Appregistret fylls inte längre automatiskt när modeller deserialiseras utanför Django"
+    },
+    "previous_target": {
+      "other": "Apps-registret fylls inte längre i automatiskt när man plockar upp modeller utanför Django"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:976d8f6cfeaa3ca99f8b35a36b21802f",
+    "source": {
+      "other": "The apps registry is no longer auto-populated when unpickling models. This was added in Django 1.7.2 as an attempt to allow unpickling models outside of Django, such as in an RQ worker, without calling ``django.setup()``, but it creates the possibility of a deadlock. To adapt your code in the case of RQ, you can `provide your own worker script <https://python-rq.org/docs/workers/>`_ that calls ``django.setup()``."
+    },
+    "target": {
+      "other": "Appregistret fylls inte längre automatiskt när modeller deserialiseras. Funktionen lades till i Django 1.7.2 för att möjliggöra deserialisering av modeller utanför Django, till exempel i en RQ-arbetare, utan att anropa ``django.setup()``. Den kan dock orsaka dödläge. För att anpassa koden för RQ kan du `tillhandahålla ett eget arbetsskript <https://python-rq.org/docs/workers/>`_ som anropar ``django.setup()``."
+    },
+    "previous_target": {
+      "other": "Appregistret fylls inte längre i automatiskt när man plockar bort modeller. Detta lades till i Django 1.7.2 som ett försök att tillåta uppplockning av modeller utanför Django, till exempel i en RQ-arbetare, utan att anropa ``django.setup()``, men det skapar en möjlighet till ett dödläge. För att anpassa din kod i fallet med RQ kan du \"tillhandahålla ditt eget arbetsskript <https://python-rq.org/docs/workers/>`_ som anropar ``django.setup()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c880d2fc8e7d714ffb2223bd47ac1dda",
+    "source": {
+      "other": "Removed null assignment check for non-null foreign key fields"
+    },
+    "target": {
+      "other": "Kontrollen av null-tilldelning för främmande nyckelfält som inte tillåter null har tagits bort"
+    },
+    "previous_target": {
+      "other": "Borttagen kontroll av null-tilldelning för icke-null-fält i främmande nycklar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:673020c48f3c2baf8d6798ebe4a88c34",
+    "source": {
+      "other": "In older versions, assigning ``None`` to a non-nullable ``ForeignKey`` or ``OneToOneField`` raised ``ValueError('Cannot assign None: \"model.field\" does not allow null values.')``. For consistency with other model fields which don't have a similar check, this check is removed."
+    },
+    "target": {
+      "other": "I äldre versioner gav tilldelning av ``None`` till en ``ForeignKey`` eller ``OneToOneField`` som inte tillåter null upphov till ``ValueError('Cannot assign None: \"model.field\" does not allow null values.')``. För att vara konsekvent med andra modellfält, som saknar en liknande kontroll, har denna kontroll tagits bort."
+    },
+    "previous_target": {
+      "other": "I äldre versioner gav tilldelning av ``None`` till en icke-nullbar ``ForeignKey`` eller ``OneToOneField`` upphov till ``ValueError('Cannot assign None: \"model.field\" does not allow null values.')``. För att vara konsekvent med andra modellfält som inte har en liknande kontroll tas denna kontroll bort."
+    },
+    "readback_verified": true
   }
 ]
