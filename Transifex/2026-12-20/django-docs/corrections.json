@@ -62112,5 +62112,83 @@
       "other": "På engelska betyder det att du börjar med alla nyckelordsargument som inte är ``defaults`` och som inte innehåller ett dubbelt understreck (vilket skulle indikera en icke-exakt uppslagning). Lägg sedan till innehållet i ``defaults``, åsidosätt eventuella nycklar om det behövs, och använd resultatet som nyckelordsargument till modellklassen. Om det finns några callables i ``defaults``, utvärdera dem. Som antyddes ovan är detta en förenkling av den algoritm som används, men den innehåller alla relevanta detaljer. Den interna implementationen har lite mer felkontroll än detta och hanterar några extra kantvillkor; om du är intresserad, läs koden."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:44b936502d76c2ad6c5acd284a078373",
+    "source": {
+      "other": "Finally, a word on using ``get_or_create()`` in Django views. Please make sure to use it only in ``POST`` requests unless you have a good reason not to. ``GET`` requests shouldn't have any effect on data. Instead, use ``POST`` whenever a request to a page has a side effect on your data. For more, see :rfc:`Safe methods <9110#section-9.2.1>` in the HTTP spec."
+    },
+    "target": {
+      "other": "Till sist ett råd om ``get_or_create()`` i Django-vyer. Använd metoden endast i ``POST``-begäranden om du inte har goda skäl att göra något annat. ``GET``-begäranden ska inte påverka data. Använd ``POST`` när en begäran till en sida har en sidoeffekt på dina data. Mer information finns i :rfc:`Säkra metoder <9110#section-9.2.1>` i HTTP-specifikationen."
+    },
+    "previous_target": {
+      "other": "Slutligen, ett ord om att använda ``get_or_create()`` i Django-vyer. Se till att endast använda den i ``POST``-förfrågningar om du inte har en bra anledning att inte göra det. ``GET``-förfrågningar bör inte ha någon effekt på data. Använd istället ``POST`` när en begäran till en sida har en sidoeffekt på dina data. För mer information, se :rfc:`Säkra metoder <9110#section-9.2.1>` i HTTP-specifikationen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:6e31e2ceb8bc35436be3479ee6cd92e2",
+    "source": {
+      "other": "You can use ``get_or_create()`` through :class:`~django.db.models.ManyToManyField` attributes and reverse relations. In that case you will restrict the queries inside the context of that relation. That could lead you to some integrity problems if you don't use it consistently."
+    },
+    "target": {
+      "other": "Du kan använda ``get_or_create()`` via :class:`~django.db.models.ManyToManyField`-attribut och omvända relationer. Då begränsas frågorna till den aktuella relationen. Om du inte använder metoden konsekvent kan det leda till problem med dataintegriteten."
+    },
+    "previous_target": {
+      "other": "Du kan använda ``get_or_create()`` genom :class:`~django.db.models.ManyToManyField`-attribut och omvända relationer. I det fallet kommer du att begränsa frågorna inom ramen för den relationen. Det kan leda till vissa integritetsproblem om du inte använder det konsekvent."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:438e4e85ac4e0376b120968e7af98ffc",
+    "source": {
+      "other": "You can use ``get_or_create()`` through Book's chapters field, but it only fetches inside the context of that book:"
+    },
+    "target": {
+      "other": "Du kan använda ``get_or_create()`` via fältet chapters i Book, men metoden hämtar bara objekt som hör till den boken:"
+    },
+    "previous_target": {
+      "other": "Du kan använda ``get_or_create()`` genom Book's chapters-fält, men det hämtar bara inom kontexten för den boken:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c92a7e4791915369e2dbfda22f3a565c",
+    "source": {
+      "other": "This is happening because it's trying to get or create \"Chapter 1\" through the book \"Ulysses\", but it can't do either: the relation can't fetch that chapter because it isn't related to that book, but it can't create it either because ``title`` field should be unique."
+    },
+    "target": {
+      "other": "Detta händer eftersom metoden försöker hämta eller skapa ”Chapter 1” via boken ”Ulysses”. Ingetdera går. Relationen kan inte hämta kapitlet eftersom det inte hör till boken, och den kan inte skapa det eftersom fältet ``title`` ska vara unikt."
+    },
+    "previous_target": {
+      "other": "Detta händer eftersom det försöker hämta eller skapa \"Kapitel 1\" genom boken \"Ulysses\", men det kan inte göra någotdera: relationen kan inte hämta det kapitlet eftersom det inte är relaterat till den boken, men det kan inte heller skapa det eftersom fältet ``title`` måste vara unikt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:c1724a08bb816e456b85983024d7662a",
+    "source": {
+      "other": "A convenience method for updating an object with the given ``kwargs``, creating a new one if necessary. Both ``create_defaults`` and ``defaults`` are dictionaries of (field, value) pairs. The values in both ``create_defaults`` and ``defaults`` can be callables. ``defaults`` is used to update the object while ``create_defaults`` are used for the create operation. If ``create_defaults`` is not supplied, ``defaults`` will be used for the create operation."
+    },
+    "target": {
+      "other": "En metod som förenklar uppdatering av ett objekt med angivna ``kwargs`` och skapar ett nytt vid behov. Både ``create_defaults`` och ``defaults`` är ordböcker med par av fält och värden. Värdena i båda kan vara anropbara objekt. ``defaults`` används för att uppdatera objektet och ``create_defaults`` för att skapa det. Om ``create_defaults`` inte anges används ``defaults`` för att skapa objektet."
+    },
+    "previous_target": {
+      "other": "En bekvämlighetsmetod för att uppdatera ett objekt med de givna ``kwargs``, och skapa ett nytt om det behövs. Både ``create_defaults`` och ``defaults`` är dictionaries av (fält, värde) par. Värdena i både ``create_defaults`` och ``defaults`` kan vara callables. ``defaults`` används för att uppdatera objektet medan ``create_defaults`` används för create-operationen. Om ``create_defaults`` inte anges kommer ``defaults`` att användas för att skapa objektet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d981176e2dbc11bca65ad0e5be62a77a",
+    "source": {
+      "other": "The ``update_or_create`` method tries to fetch an object from database based on the given ``kwargs``. If a match is found, it updates the fields passed in the ``defaults`` dictionary."
+    },
+    "target": {
+      "other": "Metoden ``update_or_create`` försöker hämta ett objekt från databasen utifrån angivna ``kwargs``. Om den hittar en matchning uppdaterar den fälten som anges i ordboken ``defaults``."
+    },
+    "previous_target": {
+      "other": "Metoden ``update_or_create`` försöker hämta ett objekt från databasen baserat på de givna ``kwargs``. Om en matchning hittas, uppdateras fälten som skickas i ``defaults`` dictionary."
+    },
+    "readback_verified": true
   }
 ]
