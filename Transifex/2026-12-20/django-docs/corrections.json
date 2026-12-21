@@ -56457,5 +56457,70 @@
       "other": "Du kan skriva dina egna query expression-klasser som använder och kan integreras med andra query expressions. Låt oss gå igenom ett exempel genom att skriva en implementation av SQL-funktionen ``COALESCE``, utan att använda de inbyggda :ref:`Func()-uttrycken <func-expressions>`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:950d2815f1f345c5913d3bcd644d55b2",
+    "source": {
+      "other": "``as_sql()`` methods can support custom keyword arguments, allowing ``as_vendorname()`` methods to override data used to generate the SQL string. Using ``as_sql()`` keyword arguments for customization is preferable to mutating ``self`` within ``as_vendorname()`` methods as the latter can lead to errors when running on different database backends. If your class relies on class attributes to define data, consider allowing overrides in your ``as_sql()`` method."
+    },
+    "target": {
+      "other": "Metoderna ``as_sql()`` kan stödja anpassade nyckelordsargument, så att metoderna ``as_vendorname()`` kan åsidosätta data som används för att generera SQL-strängen. För anpassningar är nyckelordsargument till ``as_sql()`` att föredra framför att ändra ``self`` i metoderna ``as_vendorname()``, eftersom det senare kan orsaka fel med olika databasbakändar. Om klassen använder klassattribut för att definiera data kan du överväga att tillåta åsidosättningar i metoden ``as_sql()``."
+    },
+    "previous_target": {
+      "other": "metoderna ``as_sql()`` kan stödja anpassade nyckelordsargument, vilket gör att metoderna ``as_vendorname()`` kan åsidosätta data som används för att generera SQL-strängen. Att använda ``as_sql()`` nyckelordsargument för anpassning är att föredra framför att mutera ``self`` inom ``as_vendorname()``-metoder eftersom det senare kan leda till fel när det körs på olika databasbackends. Om din klass förlitar sig på klassattribut för att definiera data, överväg att tillåta åsidosättningar i din ``as_sql()``-metod."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dba52221a0223ad9d821c1b0e54ff673",
+    "source": {
+      "other": "We generate the SQL for each of the ``expressions`` by using the ``compiler.compile()`` method, and join the result together with commas. Then the template is filled out with our data and the SQL and parameters are returned."
+    },
+    "target": {
+      "other": "Vi genererar SQL för vart och ett av ``expressions`` med metoden ``compiler.compile()`` och sammanfogar resultaten med kommatecken. Sedan fylls mallen i med våra data och SQL-koden och parametrarna returneras."
+    },
+    "previous_target": {
+      "other": "Vi genererar SQL för vart och ett av ``uttrycken`` med hjälp av metoden ``compiler.compile()`` och sammanfogar resultatet med kommatecken. Sedan fylls mallen i med våra data och SQL och parametrar returneras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:88b8a17acb072e7edbc1edd3948ed192",
+    "source": {
+      "other": "We've also defined a custom implementation that is specific to the Oracle backend. The ``as_oracle()`` function will be called instead of ``as_sql()`` if the Oracle backend is in use."
+    },
+    "target": {
+      "other": "Vi har också definierat en anpassad implementering för Oracle-bakänden. Funktionen ``as_oracle()`` anropas i stället för ``as_sql()`` om Oracle-bakänden används."
+    },
+    "previous_target": {
+      "other": "Vi har också definierat en anpassad implementering som är specifik för Oracle-backend. Funktionen ``as_oracle()`` kommer att anropas istället för ``as_sql()`` om Oracle-backend används."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:34256310054366b384562a035ccbd234",
+    "source": {
+      "other": "With ``substring`` instead passed as a positional argument, it'll be passed as a parameter in the database query."
+    },
+    "target": {
+      "other": "Om ``substring`` i stället skickas som ett positionsargument skickas det som en parameter i databasfrågan."
+    },
+    "previous_target": {
+      "other": "Om ``substring`` istället skickas som ett positionellt argument kommer det att skickas som en parameter i databasfrågan."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:38f9ba448a7ce6615f44e2e38cff7a78",
+    "source": {
+      "other": "Adding support in third-party database backends"
+    },
+    "target": {
+      "other": "Lägga till stöd för databasbakändar från tredje part"
+    },
+    "previous_target": {
+      "other": "Lägga till stöd för databasbackends från tredje part"
+    },
+    "readback_verified": true
   }
 ]
