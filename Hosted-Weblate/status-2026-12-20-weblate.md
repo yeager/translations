@@ -586,3 +586,7 @@ Minetest/Luanti: 18 programsträngar och 89 webbsträngar verifierade på server
 ## kiss
 
 KISS: 135 programsträngar och 34 Fastlane-strängar överförda. Två Fastlane-rubriker har kvar Weblates behov av redigering trots verifierad måltext. Längdgränser på 500 tecken hanterades med kortare formuleringar. Struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
+
+## fucks-given
+
+Program 72, metadata 14 och Wear OS 1 verifierade. En metadatasträng kortades för Weblates gräns på 500 tecken. Struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
