@@ -92428,5 +92428,122 @@
       "other": "Databrowse har inte utvecklats aktivt under en längre tid och det finns inga tecken på att detta kommer att förändras. Det har funnits ett förslag om ett `GSOC-projekt`_ för att integrera funktionaliteten i databrowse i admin, men inga framsteg gjordes. Databrowse har utgått, men en förbättring av ``django.contrib.admin`` som ger en liknande funktionsuppsättning är fortfarande möjlig."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7ce9430b1c9a48e5821ff1a056f76537",
+    "source": {
+      "other": "This function temporarily modified ``sys.path`` in order to make the parent \"project\" directory importable under the old flat :djadmin:`startproject` layout. This function is now deprecated, as its path workarounds are no longer needed with the new ``manage.py`` and default project layout."
+    },
+    "target": {
+      "other": "Funktionen ändrade tillfälligt ``sys.path`` så att den överordnade ”projektkatalogen” gick att importera med den gamla platta :djadmin:`startproject`-strukturen. Funktionen har nu fasats ut eftersom lösningarna för importsökvägar inte längre behövs med den nya ``manage.py`` och standardstrukturen för projekt."
+    },
+    "previous_target": {
+      "other": "Denna funktion modifierade temporärt ``sys.path`` för att göra den överordnade \"projekt\"-katalogen importerbar under den gamla platta :djadmin:`startproject`-layouten. Den här funktionen är nu utdaterad, eftersom dess sökvägslösningar inte längre behövs med den nya ``manage.py`` och standardprojektlayouten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:88b3af3396e945c283d63f4ae810fe74",
+    "source": {
+      "other": "This function was never documented or part of the public API, but it was widely recommended for use in setting up a \"Django environment\" for a user script. These uses should be replaced by setting the :envvar:`DJANGO_SETTINGS_MODULE` environment variable or using :func:`django.conf.settings.configure`."
+    },
+    "target": {
+      "other": "Funktionen var aldrig dokumenterad eller del av det offentliga API:et, men rekommenderades ofta för att ställa in en ”Django-miljö” för ett användarskript. Ställ i stället in miljövariabeln :envvar:`DJANGO_SETTINGS_MODULE` eller använd :func:`django.conf.settings.configure`."
+    },
+    "previous_target": {
+      "other": "Denna funktion var aldrig dokumenterad eller en del av det offentliga API:et, men den rekommenderades allmänt för användning för att ställa in en \"Django-miljö\" för ett användarskript. Dessa användningar bör ersättas med att ställa in miljövariabeln :envvar:`DJANGO_SETTINGS_MODULE` eller använda :func:`django.conf.settings.configure`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1a3445b9a50aa4d9294471b453936b70",
+    "source": {
+      "other": "This function was previously used by ``manage.py`` to execute a management command. It is identical to ``django.core.management.execute_from_command_line``, except that it first calls ``setup_environ``, which is now deprecated. As such, ``execute_manager`` is also deprecated; ``execute_from_command_line`` can be used instead. Neither of these functions is documented as part of the public API, but a deprecation path is needed due to use in existing ``manage.py`` files."
+    },
+    "target": {
+      "other": "Funktionen användes tidigare av ``manage.py`` för att köra hanteringskommandon. Den är identisk med ``django.core.management.execute_from_command_line``, förutom att den först anropar ``setup_environ``, som nu har fasats ut. Därför fasas även ``execute_manager`` ut. Använd ``execute_from_command_line`` i stället. Ingen av funktionerna är dokumenterad som del av det offentliga API:et, men eftersom befintliga ``manage.py``-filer använder dem behövs en utfasningsperiod."
+    },
+    "previous_target": {
+      "other": "Denna funktion användes tidigare av ``manage.py`` för att utföra ett managementkommando. Den är identisk med ``django.core.management.execute_from_command_line``, förutom att den först anropar ``setup_environ``, som nu är föråldrad. Som sådan är ``execute_manager`` också föråldrad; ``execute_from_command_line`` kan användas istället. Ingen av dessa funktioner är dokumenterade som en del av det publika API:et, men en utfasningsväg behövs på grund av användning i befintliga ``manage.py``-filer."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:92bea702f20aa57588a8229238f5e5c1",
+    "source": {
+      "other": "Two flags, ``is_safe`` and ``needs_autoescape``, define how each template filter interacts with Django's auto-escaping behavior. They used to be attributes of the filter function::"
+    },
+    "target": {
+      "other": "Två flaggor, ``is_safe`` och ``needs_autoescape``, anger hur varje mallfilter samverkar med Djangos automatiska escapning. Tidigare var de attribut för filterfunktionen::"
+    },
+    "previous_target": {
+      "other": "Två flaggor, ``is_safe`` och ``needs_autoescape``, definierar hur varje mallfilter interagerar med Djangos auto-escaping-beteende. De brukade vara attribut för filterfunktionen::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0adf42e6e4b293a3ff107b649c310f7c",
+    "source": {
+      "other": "See :ref:`filters and auto-escaping <filters-auto-escaping>` for more information."
+    },
+    "target": {
+      "other": "Se :ref:`filter och automatisk escapning <filters-auto-escaping>` för mer information."
+    },
+    "previous_target": {
+      "other": "Se :ref:`filter och automatisk särskrivning <filters-auto-escaping>` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:bf686b5e97c01c9aaeb41d681925f247",
+    "source": {
+      "other": "Until Django 1.3, :setting:`INSTALLED_APPS` accepted wildcards in application names, like ``django.contrib.*``. The expansion was performed by a filesystem-based implementation of ``from <package> import *``. Unfortunately, this can't be done reliably."
+    },
+    "target": {
+      "other": "Fram till Django 1.3 godtog :setting:`INSTALLED_APPS` jokertecken i appnamn, exempelvis ``django.contrib.*``. De expanderades med en filsystembaserad implementation av ``from <package> import *``. Det går tyvärr inte att göra tillförlitligt."
+    },
+    "previous_target": {
+      "other": "Fram till Django 1.3 accepterade :setting:`INSTALLED_APPS` jokertecken i programnamn, som ``django.contrib.*``. Utvidgningen utfördes av en filsystembaserad implementering av ``from <package> import *``. Tyvärr kan detta inte göras på ett tillförlitligt sätt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:9013f472ac65f328850e28daf0050dd3",
+    "source": {
+      "other": "This attribute was confusingly named ``HttpRequest.raw_post_data``, but it actually provided the body of the HTTP request. It's been renamed to ``HttpRequest.body``, and ``HttpRequest.raw_post_data`` has been deprecated."
+    },
+    "target": {
+      "other": "Attributet hade det förvirrande namnet ``HttpRequest.raw_post_data``, men gav egentligen HTTP-begärans innehåll. Det har bytt namn till ``HttpRequest.body`` och ``HttpRequest.raw_post_data`` har fasats ut."
+    },
+    "previous_target": {
+      "other": "Detta attribut hade det förvirrande namnet ``HttpRequest.raw_post_data``, men det innehöll faktiskt HTTP-begärans innehåll. Det har bytt namn till ``HttpRequest.body`` och ``HttpRequest.raw_post_data`` har utgått."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:461a534fe3d5b472f7e5e6739ba98a6a",
+    "source": {
+      "other": "In previous versions, ``Paginator`` objects used in sitemap classes were cached, which could result in stale site maps. We've removed the caching, so each request to a site map now creates a new Paginator object and calls the :attr:`~django.contrib.sitemaps.Sitemap.items` method of the :class:`~django.contrib.sitemaps.Sitemap` subclass. Depending on what your ``items()`` method is doing, this may have a negative performance impact. To mitigate the performance impact, consider using the :doc:`caching framework </topics/cache>` within your ``Sitemap`` subclass."
+    },
+    "target": {
+      "other": "I tidigare versioner cachades ``Paginator``-objekt i webbplatskartsklasser, vilket kunde ge inaktuella kartor. Vi har tagit bort cachningen. Varje begäran om en webbplatskarta skapar nu ett nytt Paginator-objekt och anropar metoden :attr:`~django.contrib.sitemaps.Sitemap.items` i underklassen :class:`~django.contrib.sitemaps.Sitemap`. Beroende på vad ``items()`` gör kan det påverka prestandan negativt. Överväg att använda :doc:`cacheramverket </topics/cache>` i underklassen ``Sitemap`` för att mildra effekten."
+    },
+    "previous_target": {
+      "other": "I tidigare versioner cachelagrades ``Paginator``-objekt som användes i webbplatskartsklasser, vilket kunde leda till inaktuella webbplatskartor. Cachningen har tagits bort, så varje begäran om en webbplatskarta skapar nu ett nytt Paginator-objekt och anropar metoden :attr:`~django.contrib.sitemaps.Sitemap.items` i underklassen :class:`~django.contrib.sitemaps.Sitemap`. Beroende på vad metoden ``items()`` gör kan detta påverka prestandan negativt. För att mildra prestandapåverkan bör du överväga att använda :doc:`cache-ramverket </topics/cache>` i underklassen ``Sitemap``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:371020f380baa0bea9b4c21955f41520",
+    "source": {
+      "other": "Versions of Python-Markdown earlier than 2.1 do not support the option to disable attributes. As a security issue, earlier versions of this library will not be supported by the markup contrib app in 1.5 under an accelerated deprecation timeline."
+    },
+    "target": {
+      "other": "Versioner av Python-Markdown före 2.1 stöder inte möjligheten att inaktivera attribut. Eftersom detta är ett säkerhetsproblem fasas stödet för dessa versioner ut snabbare och tas bort ur markup-appen i 1.5."
+    },
+    "previous_target": {
+      "other": "Versioner av Python-Markdown tidigare än 2.1 stöder inte alternativet att inaktivera attribut. Som en säkerhetsfråga kommer tidigare versioner av detta bibliotek inte att stödjas av markup contrib-appen i 1.5 under en påskyndad avvecklingstidslinje."
+    },
+    "readback_verified": true
   }
 ]
