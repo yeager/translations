@@ -1,0 +1,1897 @@
+adventures:
+    story:
+        name: Berättelse
+        default_save_name: Berättelse
+        description: Berättelse
+        levels:
+            1:
+                story_text: |
+                    På nivå 1 kan du göra en berättelse där du får ange namnet på huvudkaraktären själv.
+
+                    På första raden, använd `{ask}` för att fråga vem huvudkaraktären i din saga ska vara.
+                example_code: |
+                    ```
+                    {ask} Huvudkaraktären i den här berättelsen är
+                    {print} {answer} kommer nu att ta en promenad i skogen
+                    {print} De är lite rädda, {answer}
+                    {print} De hör galna ljud överallt
+                    {print} {answer} är rädda för att detta är en hemsökt skog
+                    ```
+                story_text_2: |
+                    ### Övning
+                    Gör nu en egen berättelse med minst sex kodrader.
+                    Berättelsen får inte vara samma som exempelkoden.
+                    Använd minst ett `{ask}` och ett `{answer}`.
+                    Du kan göra den om vilket ämne som helst.
+                    Om du inte kan komma på något ämne kan du använda ett av våra val: ett biobesök, en sportmatch eller en dag i djurparken.
+            2:
+                story_text: |
+                    På nivå 2 kan du göra din berättelse roligare. Huvudpersonens namn kan nu stå var som helst i meningen.
+
+                    Men du får programmera lite extra för det. Du måste nu namnge din huvudperson först.
+
+                    Du kan sedan sätta det namnet var som helst i meningen.
+                example_code: |-
+                    ```
+                    namn {is} {ask} Vad heter huvudkaraktären?
+                    {print} namn ska nu gå en promenad i skogen
+                    {print} namn är lite rädd
+                    {print} Plötsligt hör han ett galet ljud...
+                    {sleep}
+                    {print} namn är rädd att detta är en hemsökt skog
+                    ```
+            3:
+                story_text: |
+                    I nivå 3 kan du göra din berättelse lite roligare. Du kan använda slumpen för monster, djur, eller annat hinder, så här:
+                example_code: |
+                    ```
+                    djur {is} 🦔, 🐿, 🦉, 🦇
+                    {print} Han hör nu ljudet av en djur {at} {random}
+                    ```
+                story_text_2: |
+                    Kommandot `{add}` kan också vara användbar för din berättelse.
+                example_code_2: |
+                    ```
+                    {print} Han hör ett ljud
+                    djur {is} 🐿, 🦔, 🦇, 🦉
+                    djuret {is} {ask} Vad tror du det är?
+                    {add} djuret {to_list} djur
+                    {print} det var ett djur {at} {random}
+                    ```
+                story_text_3: |
+                    Detta är ett exempel på kommandot `{remove}` i din berättelse
+
+                    ### Övning
+                    Kopiera din berättelse från de tidigare nivåerna till den här nivån.
+                    På den här nivån har du lärt dig tre nya kommandon: `{at} {random}`, `{add} {to_list}` och `{remove} {from}`.
+                    Lägg till nya kodrader i din berättelse så att alla de nya kommandona finns med minst en gång i din berättelse.
+                example_code_3: |
+                    ```
+                    {print} Hans ryggsäck blev alldeles för tung.
+                    {print} Inuti var en vattenflaska, en ficklampa, och en tegelsten.
+                    säck {is} vatten, ficklampa, tegelsten
+                    kasta {is} {ask} Vad ska han kasta bort?
+                    {remove} kasta {from} säck
+                    ```
+            5:
+                story_text: |
+                    På den här nivån kan du programmera olika slut, vilket gör din berättelse ännu roligare.
+                    I exempelkoden kan du se hur du skapar två olika slut.
+
+                    ### Övning 1
+                    Skriv en ny berättelse på minst sex kodrader om ett ämne som du själv väljer.
+                    Ingen inspiration? Välj ett av dessa ämnen: en superhjälte, en tråkig skoldag, strandad på en öde ö.
+
+                    Ge nu spelaren möjlighet att välja ett lyckligt eller dåligt slut, precis som i exempelkoden.
+                    Programmera båda sluten.
+
+                    ### Övning 2
+                    Kopiera den berättelse som du har skapat i ditt eget berättelseäventyr i de tidigare nivåerna.
+                    Hitta ett sätt att lägga till minst två kommandon `{if}` och `{else}` i din berättelse.
+                    Detta kan vara med ett lyckligt eller dåligt slut, men du kan också försöka hitta andra sätt att få med kommandona.
+                example_code: |
+                    ```
+                    namn {is} {ask} 'Vem går genom skogen?'
+                    {print} namn ' går genom skogen'
+                    {print} namn ' stöter på ett monster'
+                    slutet {is} {ask} 'Vill du ha ett lyckligt eller olyckligt slut?'
+                    {if} slutet {is} lyckligt {print} namn ' tar sitt svärd och monstret springer bort'
+                    {else} {print} 'Monstret äter upp ' namn
+                    ```
+            8:
+                example_code: |
+                    ```
+                    {print} 'Prinsen fortsatte ropa på hjälp'
+                    {repeat} 5 {times} {print} 'Hjälp!'
+                    {print} 'Varför hjälper ingen mig?'
+                    ```
+            9:
+                story_text: |
+                    På den här nivån kan du använda flera rader i dina `{if}` -kommandon; på så sätt kan du uppgradera ditt glada eller sorgliga slut!
+
+                    ### Övning 1
+                    Exempelkoden visar två olika slut; ett där karaktärerna hoppar i en tidsmaskin och ett där de inte gör det.
+                    Fyll i tomrummen med minst en mening per slut.
+                    **Extra** Gör berättelsen längre. Vad händer i berättelsen? Du kan också lägga till ett andra `{ask}`-kommando med olika alternativ.
+
+                    ### Övning 2
+                    Gå tillbaka till dina sparade program och välj ditt berättelseprogram från nivå 5. Skriv nu ett bra och ett dåligt slut på minst tre rader vardera!
+                example_code: |
+                    ```
+                    {print} 'ÅH NEJ! T-rex närmar sig!"
+                    end = {ask} 'Vill du ha ett lyckligt eller sorgligt slut?'
+                    {if} slut {is} lyckligt
+                        {print} 'I sista ögonblicket hoppar Richard tillbaka in i tidsmaskinen!'
+                        {print} _
+                    {else}
+                        {print} 'Åh nej! Richard är för långsam ..."
+                        {print} _
+                    ```
+            10:
+                story_text: |
+                    På den här nivån kan du använda kommandona `{if}` och `{repeat}` inuti andra `{if}`- och `{repeat}`-kommandon.
+                    Detta ger dig många möjligheter och hjälper dig verkligen att göra din berättelse interaktiv.
+
+                    ### Övning 1
+                    Gör klart koden så att `{if}` fungerar korrekt.
+
+                    ### Övning 2
+                    Lägg till en `{if}` och `{else}` för den del av berättelsen där Robin också åker hem.
+
+                    ### Övning 3
+                    Gå tillbaka till din berättelse på nivå 8 och använd minst två `{if}` inom ett annat `{if}`.
+                example_code: |
+                    ```
+                    {print} 'Robyn promenerar i stan'
+                    plats = {ask} 'Går Robyn till en affär eller går hon hem?'
+                    {if} plats {is} affär
+                        {print} 'Hon går in i affären'
+                        {print} 'Robyn ser en bok som ser spännande ut'
+                        bok = {ask} 'Köper Robyn boken?'
+                        {if} bok {is} ja
+                            {print} 'Robyn köper boken och går hem'
+                        {else}
+                            {print} 'Robyn lämnar affären och går hem'
+                    {else}
+                        {print} 'Robyn går hem'
+                    ```
+            11:
+                story_text: |
+                    På den här nivån kan du använda kommandot {for} i din berättelse. På detta sätt kan du enkelt programmera barnboken  'Brown bear, Brown bear, what do you see'.
+
+                    ### Övning
+
+                    Titta på <a href="https://www.yonkerspublicschools.org/cms/lib/NY01814060/Centricity/Domain/1621/Brown%20Bear%20Book.pdf"> berättelsen</a> om du inte känner till den, och se till att den skrivs ut som i boken.
+                example_code: "```\ndjur = _ , _ , _ , _ \n{print} 'Brunbjörn, brunbjörn'\n {print} 'Vad ser du?'\n```\n"
+            13:
+                example_code: |
+                    ```
+                    namn = _
+                    {print}('Välkommen till den här berättelsen!')
+                    ```
+            16:
+                story_text: |
+                    Med `{while}`-loopen kan du göra dina berättelser mer intressanta. Du kan t.ex. använda `{while} game == 'on'` så att du kan spela tills spelet är slut.
+                    Eller så kan du använda `{while} sword == 'lost'` så att spelaren inte kan fortsätta spelet förrän den har hittat något.
+
+                    ### Exercise
+                    The example code shows you how to use the `{while}` loop in a story. Now **think of your own scenario** in which the player has to find something before they can continue.
+    add_remove_command:
+        name: '{add} {to} & {remove} {from}'
+        default_save_name: kommandot_lägg_till_ta_bort
+        description: introduktion till lägg till och ta bort
+        levels:
+            3:
+                story_text: |
+                    ## Lägg till
+                    Du kan lägga till element i listan med kommandot `{add} {to_list}`. För att lägga till ett element i en lista kan du helt enkelt skriva `{add} penguin {to} animals` eller så kan du använda kommandot `{ask}` som i exempelkoden.
+                example_code: |
+                    ```
+                    djur {is} hund, katt, känguru
+                    gillar {is} {ask} Vilket är ditt favoritdjur?
+                    {add} gillar {to_list} djur
+                    {print} Jag väljer djur {at} {random}
+                    ```
+                story_text_2: |
+                    ## Ta bort
+                    Om du kan lägga till element i en lista kan du naturligtvis också ta bort dem. Detta görs med kommandot `{remove} {from}`.
+                example_code_2: |
+                    ```
+                    djur {is} hund, katt, känguru
+                    ogillar {is} {ask} Vilket djur gillar du inte?
+                    {remove} ogillar {from} djur
+                    {print} Jag väljer djur {at} {random}
+                    ```
+                story_text_3: |
+                    ### Övning
+                    Prova de nya kommandona i denna virtuella restaurang. Lägg till den smak som spelaren hoppas på i listan och ta bort de smaker som den är allergisk mot.
+                example_code_3: |
+                    ```
+                    {print} Hemlig milkshake
+                    smaker {is} jordgubb, choklad, vanilj
+                    hoppas {is} {ask} Vilken smak hoppas du på?
+                    _
+                    allergier {is} {ask} Är du allergisk mot några smaker?
+                    _
+                    {print} Du får en milkshake med smaker {at} {random}
+                    ```
+    and_or_command:
+        levels: {}
+    ask_command:
+        default_save_name: kommandot_fråga
+        description: Introduktion till kommandot fråga
+        levels:
+            1:
+                story_text: |
+                    ## Kommandot fråga
+                    Nu när du kan använda kommandot `{print}` är du redo att lära dig nästa kommando: `{ask}`. Med kommandot `{ask}` kan du ställa en fråga. Kolla in det här:
+                example_code: |
+                    ```
+                    {print} Hej!
+                    {ask} Vad heter du?
+                    ```
+            2:
+                example_code: |
+                    ```
+                    namn {is} {ask} Vad heter du?
+                    {print} Hej namn
+                    ålder {is} {ask} Hur gammal är du?
+                    {print} namn är ålder år gammal.
+                    ```
+            13:
+                story_text: |
+                    Den sista ändringen vi behöver göra för att få Python-kod är att ändra `{ask}` till `{input}`.
+                example_code: |
+                    ```
+                    {print}('Jag heter Hedy!')
+                    namn = {input}('Vad heter du?')
+                    {print}('Du heter alltså ', namn)
+                    ```
+    calculator:
+        name: Kalkylator
+        default_save_name: Kalkylator
+        description: Gör en kalkylator
+        levels:
+            7:
+                story_text: |
+                    Nu när du kan räkna kan du göra en miniräknare själv!
+                example_code: |
+                    ```
+                    tal_1 {is} {ask} 'Mata in första talet:'
+                    tal_2 {is} {ask} 'Mata in andra talet:'
+                    rätt_svar = tal_1 * tal_2
+                    {print} tal_1 ' gånger ' tal_2 ' är ' rätt_svar
+                    ```
+                story_text_2: |
+                    ### Övning
+                    Kalkylatorn här ovanför räknar ut svaret åt dig, men du kan också göra ett program för att testa dina egna matteskills, så här:
+                    Fyll i luckorna för att göra det klart!
+                example_code_2: |
+                    ```
+                    rätt_svar = 11 * 27
+                    answer = {ask} 'Hur mycket är 11 gånger 27?'
+                    {if} svar {is} _ {print} 'Bra jobbat!'
+                    {else} {print} 'Fel! Det var ' _
+                    ```
+                story_text_3: |
+                    **Extrauppgift** Du kan också låta datorn göra slumpmässiga summor på egen hand med random.
+                example_code_3: |-
+                    numbers = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+                    number_1 = _
+                    number_2 = _
+                    correct_answer = number_1 * number_2
+                    given_answer = 'What is ' number_1 ' times ' number_2 '?'
+                    {if} _
+                    {else} _
+            10:
+                story_text: |
+                    På nivå 6 gjorde du en miniräknare och på den här nivån kan du utöka den koden så att den ställer flera frågor.
+
+                    ### Övning 1
+                    Kan du avsluta rad 10 så programmet fungerar?
+
+                    ### Övning 2
+                    Ge spelaren feedback när den matar in rätt eller fel svar. För att göra det behöver du lägga till ett `{else}`.
+                example_code: |
+                    ```
+                    poäng = 0
+                    {repeat} 10 {times}
+                        tal = 1, 2, 3, 4, 5, 6, 7, 8, 9, 10
+                        tal1 = tal {at} {random}
+                        tal2 = tal {at} {random}
+                        korrekt_svar = tal1 * tal 2
+                        {print} 'Vad är ' tal1 ' gånger ' tal2 '?'
+                        svar = {ask} 'Skriv ditt svar här ...'
+                        {print} 'Du svarade' svar
+                        {if} _ {is} _
+                            poäng = poäng + 1
+                    {print} 'Bra jobbat! Du har ... ' poäng ' av 10 poäng!'
+                    ```
+            15:
+                example_code: |
+                    ```
+                    {define} calculate_mean_grade
+                        total = 0
+                        {for} i {in} {range} 1 {to} 4
+                            grade = {ask} _
+                            total = total + _
+                            return _ / 4
+
+                    mean_grade = {call} _
+                    {print} 'Your mean grade is ' mean_grade
+                    ```
+
+                            total = total + _
+                            return _ / 4
+
+                    mean_grade = {call} _
+                    {print} 'Your mean grade is ' mean_grade
+            16:
+                story_text: |
+                    Du kan lägga till `{while}` -slingan i räknespelet som du lärder dig göra på en tidigare nivå.
+                    Det gör att spelaren inte kan fortsätta till nästa fråga om den svarar fel.
+
+                    ### Exercise
+                    Add the `{while}` loop in the function, ask the player what number_1 times number_2 is and print their answer.
+                    Then `{call}` the function.
+    calculator_2:
+        levels: {}
+    clear_command:
+        default_save_name: kommandot_sudda
+        description: kommandot sudda
+        levels:
+            4:
+                story_text: |
+                    Dags för ett nytt kommando! Med `{clear}` kan du sudda all text från utdataskärmen. På så sätt kan du hindra att skärmen blir för full med text.
+                    Se upp! Om du använder ett `{clear}`-kommando, så kom ihåg att använda ett `{sleep}` ovanför det. Annars kommer Hedy att sudda skärmen utan att ge dig tid att läsa!
+    congratulations:
+        levels: {}
+    debugging:
+        levels: {}
+    dice:
+        name: Tärning
+        default_save_name: Tärning
+        description: Gör din egen tärning
+        levels:
+            5:
+                story_text: |
+                    Vi ska lägga till kommandona `{if}` och `{else}` till vår tärning!
+
+                    ### Övning
+                    Komplettera exempelkoden så att koden säger "Du kan sluta kasta" när du har kastat en daggmask. Den ska säga "Du måste kasta igen" om du har kastat något annat.
+                    **Extra** Kanske vill du återskapa en tärning från ett helt annat spel. Det går också bra! Hitta då på en egen reaktion, t.ex. 'ja' för 6 och 'synd' för något annat.
+                example_code: |
+                    ```
+                    valmöjligheter {is} 1, 2, 3, 4, 5, daggmask
+                    kast {is} val {at} {random}
+                    {print} 'du har kastat' kast
+                    _ throw {is} daggmask {print} 'Du kan sluta kasta.'
+                    _ {print} 'Du måste kasta igen!'
+                    ```
+            7:
+                story_text: |
+                    Du kan också låta en daggmask dö igen, men nu kan du också beräkna hur många poäng som har kastats.
+                    Du kanske vet att masken räknar fem poäng för daggmaskar. Nu kan du efter ett kast direkt räkna ut hur många poäng du har kastat.
+                    Detta är koden för att beräkna poäng för en tärning:
+
+                    ### Övning
+                    Kan du göra koden så att du får fram den totala poängen för åtta tärningar? För att göra det måste du klippa och klistra in några rader i koden.
+                example_code: |
+                    ```
+                    val = 1, 2, 3, 4, 5, 🪱
+                    poäng = 0
+                    kast = val {at} {random}
+                    {print} 'du kastade ' kast
+                    {if} kast {is} 🪱
+                    poäng = poäng + 5
+                    {else}
+                    poäng = poäng + kast
+                    {print} 'det är ' poäng ' poäng'
+                    ```
+                example_code_2: |
+                    Lyckades du räkna ut poängen för åtta tärningar? Det behövdes en hel del klippande och klistrande, eller hur? Vi kommer att göra det enklare på nivå 7!
+            8:
+                story_text: |
+                    Du kan också göra en tärning igen på den här nivån. Med `{repeat}` -koden kan du enkelt kasta en handfull tärningar.
+
+                    ### Övning
+                    Försök att avsluta exempelkoden!  **Extrauppgift** Tänk på ett spel du känner till som använder en tärning och programmera det med hjälp av `{repeat}`.
+                example_code: |
+                    ```
+                    val = 1, 2, 3, 4, 5, 6
+                    _ _ _ _ _ _ _
+                    ```
+            11:
+                story_text: |
+                    ### Övning
+                    Är alla för långsamma på att kasta tärning? På den här nivån kan du låta Hedy kasta allas tärningar på en gång!
+                    Byt ut namnen mot namnen på dina vänner eller familj och avsluta koden så att alla kastar.
+                example_code: |
+                    ```
+                    spelare = Ann, John, Jesse
+                    val = 1, 2, 3, 4, 5, 6
+                    _ _ _ _
+                        {print} 'spelare ' kastar ' val {at} {random}
+                       {sleep}
+                    ```
+    dishes:
+        name: Disk?
+        default_save_name: Disk
+        description: Använd datorn för att se vem som diskar
+        levels:
+            3:
+                story_text: |
+                    Är ni alltid oense hemma om vem som ska diska eller göra vid kattlådan idag?
+                    Då kan du låta datorn välja mycket rättvist. Det kan du programmera på den här nivån!
+                example_code: |
+                    ```
+                    personer {is} mamma, pappa, Emma, Sophie
+                    {print} personer {at} {random} får diska
+                    ```
+                story_text_2: |
+                    ### Övning
+                    Gör en egen version av programmet för diskmaskinen. Gör först en lista över dina familjemedlemmar.
+                    Tänk sedan ut en uppgift som måste göras och låt datorn bestämma vem som ska göra uppgiften med kommandot `{at} {random}`.
+
+                    **Extra** Känner du inte för att diska själv? Hacka programmet genom att ta bort ditt namn från listan med kommandot `{remove}` `{from}`.
+            7:
+                story_text: |
+                    Hur ofta ska var och en diska? Är det rättvist? Du kan räkna ut det på den här nivån.
+                story_text_2: |
+                    Om du har extrem otur kan det tidigare programmet bestämma att du ska diska hela veckan! Det är inte rättvist!
+                    För att skapa ett mer rättvist system kan du använda kommandot `{remove}` för att ta bort den valda personen från listan. På så sätt behöver du inte diska igen förrän alla andra har gjort det.
+
+                    Måndag och tisdag är redan klara för dig! Kan du lägga till resten av veckan?
+                    Och … kan du komma på en lösning för när din lista är tom?
+                example_code_2: |
+                    ```
+                    personer = mamma, pappa, Emma, Sophie
+                    diskare = personer {at} {random}
+                    {print} 'Måndagsdisken sköts av: ' diskare
+                    {remove} diskare {from} personer
+                    diskare = personer {at} {random}
+                    {print} 'Tisdagsdisken sköts av: ' diskare
+                    {remove} diskare {from} personer
+                    ```
+            8:
+                story_text: |
+                    Med `{repeat}` kan du upprepa delar av koden. Du kan använda detta för att beräkna vem som kommer att diska under flera dagar!
+                    ### Övning
+                    Använd kommandot `{repeat}` för att bestämma vem som ska diska under en hel vecka. Varje tomrum måste fyllas med ett kommando eller ett tal!
+                    **Extrauppgift** Kan du komma på andra uppgifter i huset? Anpassa koden så att den beslutar om tre hushållssysslor. Glöm inte att skriva ut vilka uppgifter det handlar om!
+                example_code: |
+                    ```
+                    personer = mamma, pappa, Emma, Sophie
+                    {repeat} _ _ {print} 'Disken kommer att skötas av ' _ _ _
+                    ```
+    elif_command:
+        default_save_name: annarsom
+        description: annarsom
+        levels: {}
+    for_command:
+        default_save_name: för
+        description: kommandot för
+        levels:
+            11:
+                story_text: |-
+                    ## För
+                    På den här nivån lär vi oss ett nytt kommando som heter `{for}`. Med `{for}` kan du skapa en lista och gå igenom alla element.
+                    `{for}` skapar ett block, som `{repeat}` och `{if}` så alla rader i blocket måste börja med fyra mellanslag.
+                example_code: |
+                    ```
+                    djur = hund, katt, marulk
+                    {for} djuret {in} djur
+                        {print} 'Jag älskar ' djuret
+                    ```
+    fortune:
+        name: Spådam
+        default_save_name: Spådam
+        description: Låt Hedy förutspå framtiden
+        levels:
+            1:
+                story_text: |
+                    Har du någonsin varit på marknad och fått din framtid förutspådd av en spådam? Eller har du någonsin spelat med en magisk åttaboll?
+                    Då vet du säkert att de inte riktigt kan förutse din framtid, men det är ändå kul att spela!
+
+                    På de kommande nivåerna kan du lära dig hur du skapar din egen spåmaskin!
+                    På nivå 1 kan du börja enkelt genom att låta Hedy presentera sig som en spådam och låta henne `{answer}` spelarnas svar.
+                    Så här:
+                example_code: |
+                    ```
+                    _ Hej, jag är spådamen Hedy!
+                    _ Vem är du?
+                    _ Låt mig ta en titt i min kristallkula.
+                    _ Jag ser ... Jag ser ...
+                    _ Ditt namn är _
+                    ```
+                story_text_2: |
+                    ### Övning
+                    Kopiera exempelkoden till din inmatningsskärm och fyll i de tomma rutorna så att koden fungerar.
+                    **Extra** Ändra koden och låt spådamen inte bara förutsäga ditt namn utan även din ålder, ditt favoritsportlag eller något annat om dig själv.
+            3:
+                story_text: |
+                    På de tidigare nivåerna har du skapat din första spåmaskin, men Hedy kunde inte förutsäga någonting.
+                    På den här nivån kan du använda en variabel och kommandot `{at} {random}` för att verkligen låta Hedy välja ett svar åt dig. Titta till exempel på den här koden:
+                example_code: |
+                    ```
+                    {print} Jag är spådamen Hedy!
+                    fråga {is} {ask} Vad vill du veta?
+                    {print} Det här är vad du vill veta: fråga
+                    svar {is} ja, nej, kanske
+                    {print} Min kristallkula säger …
+                    {sleep} 2
+                    {print} svar {at} {random}
+                    ```
+                story_text_2: |
+                    ### Övning
+                    Just nu kan Hedy bara svara ja, nej eller kanske. Kan du ge Hedy fler svarsalternativ, till exempel 'definitivt' eller 'fråga igen'.
+            4:
+                story_text: |
+                    ### Övning
+                    Vi har tagit bort alla citattecken från den här exempelkoden – kan du lägga till dem på alla ställen där det behövs?
+
+                    ### Övning 2
+                    Gå tillbaka till den föregående nivån och kopiera din spådomskod. Få koden att fungera på den här nivån genom att lägga till citattecken på rätt ställen.
+                example_code: |
+                    ```
+                    _ Lägg till citattecken i denna kod _
+                    {print} Jag är spådamen Hedy!
+                    fråga {is} {ask} Vad vill du veta?
+                    {print} Detta är din fråga: fråga
+                    svar {is} ja, nej, kanske
+                    {print} Min kristallkula säger ...
+                    {sleep} 2
+                    {print} svar {at} {random}
+                    ```
+            6:
+                story_text: |
+                    ### Övning
+                    I exempelkoden ser du hur man gör ett spåprogram som låter dig vända oddsen till din fördel. Detta fuskprogram säger alltid att du kommer att vinna på lotteriet, men dina vänner kommer aldrig att vinna.
+
+                    Använd detta för att göra ditt eget program – var kreativ! Du kan till exempel skriva kod som förutspår att:
+                    * ditt favoritsportlag kommer att slå alla konkurrenter!
+                    * din favoritfilm kommer att väljas till filmkvällen!
+                    * du vinner biljetter till din favoritshow!
+                    * du är den vackraste av dem alla, som Snövits magiska spegel.
+                    Släpp loss din fantasi!
+
+                    Ditt program måste bestå av minst 10 rader kod och måste ha minst ett `{if}`- och `{else}`-kommando.
+                example_code: |
+                    ```
+                    vänner {is} Jordan, Lucy, Dave
+                    {print} 'Jag kan förutse om du kommer att vinna på lotteriet imorgon!'
+                    person {is} {ask} 'Vem är du?'
+                    bra_svar {is} Hurra! Du vinner!, Du kommer definitivt att vinna!, Vi har en vinnare!
+                    dåligt_svar {is} Otur! Försök igen!, En annan person kommer att vinna, Du förlorar!
+                    {if} person {in} vänner 
+                    {print} bra_svar {at} {random}
+                    {else} 
+                    {print} dåligt_svar {at} {random}
+                    ```
+            7:
+                story_text: |
+                    På den här nivån kan du använda matematik i dina förutsägelser som spåkvinna. Detta gör att du kan hitta på (fåniga) formler för att beräkna framtiden.
+                    Du kan till exempel beräkna hur rik du kommer att bli eller hur många barn du kommer att få när du blir vuxen.
+
+
+
+                    ### Övning
+                    Kan du hitta på en egen (fånig) spåmaskin?
+                example_code: |
+                    ```
+                    {print} 'Jag är spådamen Hedy!'
+                    {print} 'Jag kan förutsäga hur många barn du kommer att få när du blir stor!'
+                    ålder = {ask} 'Hur gammal är du?'
+                    syskon = {ask} 'Hur många syskon har du?'
+                    längd = {ask} 'Hur lång är du i centimeter?'
+                    barn = längd / ålder
+                    barn = barn - syskon
+                    {print} 'Du kommer att få …'
+                    {sleep}
+                    {print} barn ' barn!'
+                    ```
+            8:
+                story_text: |
+                    ### Övning
+                    Avsluta det här programmet som talar om för dig om din crush älskar dig tillbaka eller inte.
+                example_code: |
+                    ```
+                    {print} 'Jag har en blomma med magiska kronblad'
+                    {print} 'Om du plockar kronbladen kommer blomman att berätta för dig om din crush älskar dig tillbaka'
+                    antal = {ask} 'Hur många kronblad vill du välja?'
+                    alternativ = de älskar dig, de älskar dig inte
+                    _ _ _ _ alternativ {at} {random}
+                    ```
+            9:
+                story_text: |
+                    I nästa exempel kan du låta din spådam ställa flera frågor och även skriva ut dem!
+
+                    ### Övning
+                    Kan du fylla i rätt kommando på de tomma platserna?
+                example_code: |
+                    ```
+                    {print} 'Jag är spådamen Hedy!'
+                    {print} 'Du kan ställa tre frågor till mig.'
+                    svar = ja, nej, kanske
+                    _ _ _
+                       fråga = {ask} 'Vad vill du veta?'
+                       {print} fråga
+                       {sleep}
+                       {print} 'Min kristallkula säger ...' svar {at} {random}
+                    ```
+            11:
+                story_text: |
+                    På den här nivån lär du dig att programmera spelet MASH (M=herrgård, A=lägenhet, S=stuga, H=hus). I det här spelet kan du förutsäga för alla spelare samtidigt hur deras framtid kommer att se ut.
+
+                    ### Övning
+                    Fyll i tomrummen genom att använda de nya kommandon du lärt dig på den här nivån.
+                example_code: |
+                    ```
+                    bostäder = en herrgård, en lägenhet, ett skjul, ett hus
+                    kärlekar = ingen, en kunglighet, sin granne, sin sanna kärlek
+                    husdjur = hund, katt, elefant
+                    namn = Jenna, Ryan, Jim
+                    _
+                        {print} namn ' bor i ' bostäder {at} {random}
+                        {print} namn ' kommer att gifta sig med ' älskar {at} {random}
+                        {print} namn ' kommer att få en ' husdjur {at} {random} ' som husdjur.
+                       {sleep}
+                    ```
+    functions:
+        levels: {}
+    guess_my_number:
+        levels: {}
+    harry_potter:
+        description: Harry Potter-äventyr
+        levels:
+            11:
+                story_text: |
+                    ### Övning
+                    Vi kan också skapa en spådam med Harry Potter-tema. Fyll i tomrummen så att nio rader skrivs ut.
+                    **Extrauppgift** Ändra temat för spådamen till något annat, till exempel din favoritbok, film eller tv-program.
+                example_code: |
+                    ```
+                    hus = Gryffindor, Slytherin, Hufflepuff, Ravenclaw
+                    ämnen = drycker, försvar mot svartkonst, förtrollningar, förvandling
+                    rädslor = Voldemort, spindlar, att misslyckas med sitt OWL-test
+                    namn = Harry, Ron, Hermione
+                    _
+                    _ {print} namn ' är placerad i ' hus {at} {random}
+                    _ {print} namn ' är bra på ' ämnen {at} {random}
+                    _ {print} namn 's största rädsla är ' rädslor {at} {random}
+                    ```
+    haunted:
+        name: Spökhuset
+        default_save_name: Spökhuset
+        description: Flykten från spökhuset
+        levels:
+            1:
+                story_text: "I det här äventyret jobbar du med att skapa ett spel där du måste fly från ett hemsökt hus genom att välja rätt dörr.\nOm du väljer rätt dörr kommer du att överleva, men om du inte gör det kan ett hemskt monster...\n \nPå nivå 1 börjar vi vårt spökhusspel med att hitta på en skrämmande historia och frågar spelaren vilket monster de kommer att se i spökhuset.\n"
+                example_code: |
+                    ```
+                    {print} Hur kom jag hit?
+                    {print} Jag minns att min vän sa åt mig att gå in i den gamla herrgården …
+                    {print} och plötsligt blev allt svart.
+                    {print} Men hur hamnade jag på golvet …?
+                    {print} Mitt huvud gör ont som om jag blivit slagen av ett baseballträ!
+                    {print} Vad är det för ljud?
+                    {print} Åh nej! Det känns som om jag inte är ensam i det här huset!
+                    {print} Jag måste ta mig ut härifrån!
+                    {print} Det finns tre dörrar framför mig …
+                    {ask} Vilken dörr ska jag välja?
+                    {print} Jag väljer dörr {answer}
+                    {print} …?
+                    ```
+                story_text_2: |
+                    ### Övning
+                    Kopiera exempelkoden till din inmatningsskärm genom att klicka på den gula knappen.
+                    Avsluta nu berättelsen genom att lägga till minst fem rader kod.
+                    Kom ihåg att börja varje kodrad med ett `{print}`-kommando.
+            2:
+                story_text: |
+                    I detta spökhus kan du välja dina monster med emoji. Naturligtvis kan du också använda ord.
+                example_code: |
+                    ```
+                    monster_1 {is} 👻
+                    monster_2 {is} 🤡
+                    monster_3 {is} 👶
+                    {print} Du går in i spökhuset.
+                    {print} Plötsligt ser du ett monster_1
+                    {print} Du springer in i det andra rummet …
+                    {print} Men där väntar ett monster_2 på dig!
+                    {print} Åh, nej! Gå snabbt till köket.
+                    {print} Men när du går in anfaller monster_3 dig!
+                    ```
+                story_text_2: |
+                    ### Övning
+                    I exemplet ovan är monstren förutbestämda. Så varje gång du kör din kod blir resultatet detsamma.
+                    Kan du lägga till `{ask}` -kommandon för att göra spökhuset interaktivt och låta spelarna välja vilka monster de stöter på?
+                example_code_2: |
+                    ```
+                    monster_1 {is} _
+                    monster_2 {is} _
+                    monster_3 {is} _
+                    {print} Du går in i spökhuset.
+                    {print} Plötsligt ser du ett monster_1
+                    {print} Du springer in i det andra rummet …
+                    {print} Men där väntar ett monster_2 på dig!
+                    {print} Åh, nej! Gå snabbt till köket.
+                    {print} Men när du går in anfaller monster_3 dig!
+                    ```
+            3:
+                story_text: |
+                    På de tidigare nivåerna har du gjort en början till ditt spökhusspel, men som du kanske har märkt har berättelsen alltid haft ett hemskt slut.
+                    På den här nivån kan du göra din berättelse mer interaktiv genom att ändra utgången av spelet; ibland blir du uppäten, ibland flyr du!
+                    Låt Hedy bestämma slumpmässigt!
+
+                    ### Övning
+                    Kopiera exempelkoden och fyll i luckorna för att få det att fungera!
+
+                    **Extrauppgift** Den här berättelsen är ganska enkel, så du kanske kan lägga till en mer spännande berättelse.
+                    Du har också mycket begränsade resultat just nu – det finns bara tre alternativ för vad som finns bakom dörrarna. Kanske kan du komma på fler monster att lägga till i listan!
+                example_code: |
+                    ```
+                    _ Fly från spökhuset!
+                    _ Det finns 3 dörrar framför dig …
+                    _ _ _ Vilken dörr väljer du?
+                    _ Du valde dörr … val
+                    monster _ en zombie, en vampyr, INGENTING DU KOM UNDAN
+                    _ Du ser …
+                    {sleep}
+                    _ _ _ _
+                    ```
+            4:
+                story_text: |
+                    På den här nivån lär du dig att använda citattecken i dina spel.
+
+                    ### Övning
+                    Kan du göra ditt spökhus så att det fungerar på nivå 4?
+
+                    ### Övning 2
+                    Gå tillbaka till föregående nivå och kopiera koden för ditt spökhus. Få koden att fungera i den här nivån genom att lägga till citattecken på rätt ställen.
+                example_code: |
+                    ```
+                    _ Lägg till citattecken till denna kod _
+                    {print} Fly från spökhuset!
+                    {print} Det finns tre dörrar framför dig ...
+                    val {is} {ask} Vilken dörr väljer du?
+                    {print} Du valde dörr ... val
+                    monster {is} en zombie, en vampyr, INGENTING DU KLARADE DIG
+                    {print} Du ser ...
+                    {sleep}
+                    {print} monster {at} {random}
+                     ```
+            5:
+                story_text: |
+                    Fram till den här nivån har Spökhusspelet alltid bett spelaren att välja en dörr, men som du kanske har märkt behöver spelaren inte svara rätt.
+                    Om spelaren fyllde i ett helt slumpmässigt svar fungerade spelet fortfarande och spelaren kunde till och med vinna (trots att hen inte valde en dörr).
+                    I den här nivån kan du bara vinna spelet genom att välja samma dörr som Hedy valde slumpmässigt.
+
+                    ### Övning
+                    Kan du hitta de fyra ord som saknas för att göra koden färdig?
+                example_code: |
+                    ```
+                    {print} 'Fly från spökhuset!'
+                    {print} 'Det finns tre dörrar framför dig ...'
+                    dörrar {is} 1, 2, 3
+                    monster {is} varulv, mumie, vampyr, zombie
+                    vald_dörr {is} {ask} 'Vilken dörr väljer du?'
+                    {print} 'Du valde dörr ...' vald_dörr
+                    {sleep}
+                    korrekt_dörr {is} dörrar {at} {random}
+                    _ _ _ _ {print} 'Bra! Du har rymt!'
+                    {else} {print} 'Åh nej! Du blir uppäten av en ...' monster {at} {random}
+                    ```
+            10:
+                story_text: "På den här nivån kan du använda dig av nästlade satser, vilket gör spökhuset ännu mer interaktivt!\n\n### Övning\nNu är det väldigt svårt att vinna det här spelet; kan du göra det lättare att vinna?\nÄndra din kod så att den bara har en felaktig dörr och två korrekta dörrar istället för en korrekt dörr och två felaktiga? \nTips: Detta innebär att du ändrar variabeln korrekt_dörr till fel_dörr och byter ut koden `{if}` och `{else}`.\n Och naturligtvis kan du också ändra berättelsen och göra den mer personlig. Ändra monstren eller gör det till en glad spelshow där du får en gåva!\n"
+                example_code: |
+                    ```
+                    {print} 'Fly från spökhuset!'
+                    spelare = lever
+                    dörrar = 1, 2, 3
+                    monster = zombie, vampyr, jättespindel
+                    {repeat} 3 {times}
+                        {if} spelare {is} lever
+                            rätt_dörr {is} dörrar {at} {random}
+                            {print} 'Det finns tre dörrar framför dig …'
+                            vald_dörr = {ask} 'Vilken dörr väljer du?'
+                            {if} vald_dörr {is} rätt_dörr
+                                {print} 'Inga monster här!'
+                            {else}
+                                {print} 'Du blir uppäten av en ' monster {at} {random}
+                                spelare = död
+                        {else}
+                            {print} 'GAME OVER'
+                    {if} spelare {is} lever
+                        {print} 'Bra! Du överlevde!'
+                    ```
+    hospital:
+        levels: {}
+    hotel:
+        levels: {}
+    if_command:
+        default_save_name: kommandot_if
+        description: Introduktion till kommandot if
+        levels:
+            5:
+                story_text: |
+                    ## Om … annars …
+                    På nivå 5 finns det något nytt, `{if}`! Med `{if}` kan du välja mellan två olika alternativ.
+                    Den här koden skrivs ut fint om du anger Hedy som namn, och bu! om du anger något annat.
+                    `{ask}` och `{print}` fungerar fortfarande som på nivå 4.
+                example_code: |
+                    ```
+                    namn {is} {ask} 'vad heter du?'
+                    {if} namn {is} Hedy {print} 'nice' {else} {print} 'bu!'
+                    ```
+                story_text_2: |
+                    Ibland blir koden med `{if}` riktigt lång och får inte plats på raden. <br> Du kan också dela koden över två rader så att den andra raden börjar med `{else}` så här:
+                example_code_2: |
+                    ```
+                    namn {is} {ask} 'vad heter du?'
+                    {if} namn {is} Hedy {print} 'nice'
+                    {else} {print} 'bu!'
+                    ```
+                story_text_3: |
+                    ### Övning
+                    Försök att skriva din egen kod med `{if}` och `{else}`. Du kan använda exempelkoden om du vill.
+                example_code_3: |
+                    ```
+                    svara {is} {ask} '2 + 2 = ?'
+                    _ _ _ 4 _ 'Bra jobbat!'
+                    _ _ 'Nej, 2 + 2 = 4'
+                    ```
+            9:
+                story_text: |
+                    ## Om … Annars …
+                    Du har lärt dig att upprepa ett block med kodrader efter ett `{repeat}`-kommando.
+                    Nu kan du också använda indrag för att skapa block efter ett {if}- eller {else}-kommando.
+                    Kolla in exempelkoden.
+
+                    ### Övning
+                    Lägg till ett {else}-kommando till exempelkoden. Gör ett kodblock med indrag. Det gör du genom att börja varje rad med fyra mellanslag.
+                example_code: |
+                    ```
+                    namn = {ask} 'Vad heter du?'
+                    {if} namn {is} Hedy
+                        {print} 'Välkommen Hedy'
+                        {print} 'Du kan spela på din dator!'
+                    ```
+            10:
+                story_text: |
+                    In this level you can also put an {if} command inside another {if} command.
+    in_command:
+        default_save_name: kommandot_i
+        description: Introduktion till kommandot i
+        levels:
+            6:
+                story_text: |
+                    ## Listor
+                    När vi vill kontrollera om något finns i en lista kan vi nu använda kommandot `{in}`.
+                    Den här koden skriver ut snyggt! om du väljer grönt eller gult, annars meh.
+                example_code: |
+                    ```
+                    snygga_färger {is} grönt, gult
+                    favoritfärg {is} {ask} 'Vilken är din favoritfärg?'
+                    {if} favoritfärg {in} snygga_färger 
+                    {print} 'snyggt!'
+                    {else} 
+                    {print} 'meh'
+                    ```
+                story_text_2: |
+                    ### Övning
+                    Gör klar exempelkoden genom att fylla i luckorna med kommandon som du har lärt dig.
+                    När du är klar med koden, försök att lägga till egen kod och använd en fråga som du själv har kommit på.
+                example_code_2: |
+                    ```
+                    djur är hund, ko, får
+                    svaret är fråga 'Vilket är ditt favoritdjur?'
+                    _ svar _ djur 
+                    _ 'Mitt också!'
+                    _ 
+                    _ 'Mina favoritdjur är hundar, kor och får'
+                    ```
+    is_command:
+        default_save_name: kommandot_är
+        description: introduktion till kommandot är
+        levels:
+            2:
+                example_code: |
+                    ```
+                    namn {is} Hedy
+                    ålder {is} 15
+                    {print} namn är ålder år gammal
+                    ```
+    language:
+        name: Språk
+        default_save_name: Språk
+        description: Öva glosor på ett främmande språk
+        levels:
+            5:
+                story_text: |
+                    Gör ditt eget program för att öva glosor på ett nytt språk.
+
+                    ### Övning
+                    Gör koden längre genom att lägga till minst tre ytterligare glosor som spelaren ska lära sig.
+                    **Extra** Du kan naturligtvis välja att använda ett annat språk än franska. Du kan ändra koden till vilket språk som helst som du vill lära dig.
+                example_code: |
+                    ```
+                    {print} 'Lär dig franska!'
+                    katt {is} {ask} '🐱'
+                    {if} katt {is} chat {print} 'Fantastiskt!'
+                    {else} {print} 'Nej, katt heter chat'
+                    groda {is} {ask} '🐸'
+                    {if} groda {is} grenouille {print} 'Superbt!'
+                    {else} {print} 'Nej, groda heter grenouille'
+                    ```
+            14:
+                example_code: |
+                    ```
+                    franska_ord = ['bonjour', 'ordinateur', 'pomme de terre']
+                    översättning = ['hej', 'dator', 'potatis']
+                    poäng = 0
+                    {for} i {in} {range}(1, 3)
+                        svar = {input}('Vad betyder ', franska_ord[i], '?')
+                        rätt = översättning[i]
+                        {if} svar == rätt:
+                            {print}('Rätt!')
+                            poäng = poäng + 1
+                        {else}:
+                            {print}('Fel, ', franska_ord[i], ' betyder ', översättning[i])
+                    {print}('Du gav ', poäng, ' rätta svar.')
+                    ```
+    maths:
+        name: matte
+        default_save_name: matte
+        description: Introduktion till matte
+        levels: {}
+    music:
+        levels:
+            7:
+                story_text: "Instead of playing notes, you can also play numbers now. Simply type `{play} 1` for the lowest note, `{play} 70` for the highest note, or anything in between.\n\n### Exercise\n This calls for musical maths! Try out the example code a couple of times with different starting numbers. \nThen, see if you can compose a song using the numbers.\n"
+    parrot:
+        name: Papegoja
+        default_save_name: Papegoja
+        description: Skapa din egen papegoja som härmar dig!
+        levels:
+            1:
+                story_text: |
+                    Skapa din egen papegoja som härmar dig!
+                example_code: |
+                    ```
+                    {print} Jag heter papegojan Hedy
+                    {ask} vad heter du?
+                    {print} {answer}
+                    {print} {answer}
+                    ```
+            2:
+                story_text: |
+                    På förra nivån skapade du en papegoja som härmar dig. På den här nivån kommer vi att göra papegojan interaktiv med en variabel och `{ask}`-kommandot.
+                    Vi kommer också att göra papegojan mer verklighetstrogen genom att lägga till `{sleep}`-kommandon efter att något har sagts.
+                example_code: |
+                    ```
+                    {print} Jag är papegojan Hedy
+                    namn _ _ vad heter du?
+                    {print} namn
+                    _
+                    {print} skri
+                    _
+                    {print} namn
+                    ```
+                story_text_2: |
+                    ### Övning
+                    Avsluta först rad 2 med ett `{is}`- och ett `{ask}`-kommando.
+                    Fyll sedan i ett `{sleep}`-kommando på rad 4 och 6 för att låta papegojan vara tyst en liten stund.
+
+                    **Extrauppgift** Kan du få papegojan att fråga efter mer än bara ditt namn genom att lägga till fler rader kod?
+            3:
+                story_text: |
+                    Lär din papegoja ett nytt ord med `{add}`.
+                    ### Övning
+                    Kan du lägga till kommandot `{add} {to_list}` för att få koden att fungera?
+                example_code: |
+                    ```
+                    ord {is} skri, Hedy
+                    {print} Träna din papegoja!
+                    nytt_ord {is} {ask} Vilket ord vill du lära den?
+                    _ nytt_ord _ ord
+                    {print} 🧒 Säg nytt_ord, Hedy!
+                    {print} 🦜 ord {at} {random}
+                    ```
+            4:
+                story_text: |
+                    På den här nivån måste vi använda citattecken i kommandona `{ask}` och `{print}`.
+                    ### Övning
+                    Komplettera koden genom att fylla i citattecken på de tomma platserna.
+                example_code: |
+                    ```
+                    ord {is} skri, Hedy
+                    {print} _ Träna din papegoja! _
+                    nytt_ord {is} {ask} _ Vilket ord vill du lära den? _
+                    {add} nytt_ord {to_list} ord
+                    {print} _ 🧒 Säg _nytt_ord _, hedy!_
+                    {print} _ 🦜 _ ord {at} {random}
+                    ```
+            5:
+                story_text: |
+                    Belöna din papegoja om den säger rätt ord!
+
+                    ### Övning
+                    Avsluta koden genom att fylla i de fyra saknade kommandona.
+                example_code: |
+                    ```
+                    ord {is} skri, Hedy
+                    {print} 'Träna din papegoja!'
+                    nytt_ord {is} {ask} 'Vilket ord vill du lära den?'
+                    {add} nytt_ord {to_list} ord
+                    sagt_ord {is} ord {at} {random}
+                    {print} '🧒 Säg ' nytt_ord', Hedy!'
+                    {print} '🦜' sagt_ord
+                    _ sagt_ord {is} nytt_ord _ '🧒 Bra jobbat, Hedy! 🍪'
+                    _ _ '🧒 Nej, Hedy! Säg ' nytt_ord
+                    ```
+    piggybank:
+        name: Spargris
+        default_save_name: Spargris
+        description: Räkna dina fickpengar!
+        levels:
+            7:
+                story_text: |
+                    I det här äventyret får du lära dig att göra en digital spargris.
+
+                    ### Övning
+                    Gör klart koden för att beräkna hur mycket pengar du har och hur lång tid du behöver spara för att köpa det du vill ha!
+                    **Extrauppgift** Kanske har du redan sparat lite pengar? Dra av det från det belopp som du kommer att behöva spara ihop.
+                example_code: |
+                    ```
+                    {print} 'Den digitala spargrisen'
+                    önskan = {ask} 'Vad skulle du vilja köpa?'
+                    pris = {ask} 'Vad kostar det?'
+                    sparat = {ask} 'Hur mycket pengar har du redan sparat?'
+                    fickpeng = {ask} 'Hur mycket fickpengar får du per vecka?'
+                    att_spara = pris - sparat
+                    veckor = att_spara / fickpeng
+                    {print} 'Du kan köpa en ' _ ' om ' _ ' veckor.'
+                    ```
+    print_command:
+        default_save_name: skriv
+        description: Introduktion till kommandot print
+        levels:
+            1:
+                story_text: |
+                    ## Kommandot skriv
+                    Du kan skriva ut text på skärmen med kommandot `{print}`.
+                example_code: |
+                    ```
+                    {print} Hej, programmerare!
+                    {print} Välkommen till Hedy!
+                    ```
+                story_text_2: |
+                    ### Övning
+                    I Hedy hittar du övningar i varje äventyr. En övning ger dig möjlighet att öva på de nya kommandona och begreppen och låter dig gör exempelkoden mer personlig.
+                    I den här övningen ser du ett rosa tomt utrymme. Du måste fylla i det tomma utrymmet innan koden kan köras.
+
+                    Fyll i kommandot `{print}` i det tomma utrymmet och lägg sedan till ytterligare fem rader kod. Varje rad måste börja med ett `{print}`-kommando.
+                    Ha så kul!
+                example_code_2: |
+                    ```
+                    _ Hej!
+                    ```
+            13:
+                story_text: |-
+                    Vi har kommit fram till riktig Python-kod! Det betyder att vi måste använda parenteser med `{print}` och `{range}` från och med nu.
+                    Det betyder också att du kan använda Hedy-kod från den här nivån i vilken Python-miljö som helst så länge du använder de engelska nyckelorden. Om du inte har gjort det hittils kan du ställa om det i kommandomenyn.
+                example_code: |
+                    ```
+                    {print}('Hej!')
+                    {for} i {in} {range}(1, 10):
+                       {print}('Detta är rad ', i)
+                    ```
+                story_text_2: Om du vill skriva ut mer än en sak måste du ha kommatecken mellan.
+                example_code_2: |
+                    ```
+                    temperatur = 25
+                    {print}('Det är ', temperatur, ' grader ute')
+                    ```
+
+                    {print}('Jag heter ', namn)
+    quizmaster:
+        name: Quizmästare
+        default_save_name: Quizmästare
+        description: Gör ditt eget quiz!
+        levels: {}
+    quotation_marks:
+        name: '''citattecken'''
+        default_save_name: citattecken
+        description: Introduktion till citattecken
+        levels:
+            4:
+                story_text: |
+                    ## 'Citattecken'
+                    På nivå 4 har `{ask}` och `{print}` ändrats.
+                    Du måste sätta texten du vill skriva ut mellan citattecken.
+                    Detta är bra, för nu kan du skriva ut alla ord du vill ha. Även orden du använde för att spara något med `{is}`.
+                    De flesta programspråk använder citattecken vid utskrift, så vi kommer också ett steg närmare riktig programmering!
+                example_code: |
+                    ```
+                    {print} 'Du måste använda citattecken från och med nu!'
+                    svar {is} {ask} 'Vad behöver vi använda från och med nu?'
+                    {print} 'Vi måste använda ' svar
+                    ```
+                story_text_2: |
+                    ##  Sammandragningar i engelsk text
+                    Obs! Tänk på att nu när vi använder citattecken kommer Hedy att bli förvirrad när du använder apostrof för sammandragningar som I'm eller What's.
+                    Se till att ta bort dessa apostrofer och ändra stavningen till Im eller Whats om du skriver på engelska.
+                    Kolla in exempelkoden för att se fel sätt att använda apostrof.
+                example_code_2: |
+                    ```
+                    _ Detta är fel sätt att använda apostrof t.ex. i engelsk text_
+                    {print} 'I'm babysitting my sister's kids'
+                    {print} 'What's more fun than that?'
+                    ```
+    random_command:
+        name: random
+        default_save_name: kommandot_random
+        description: introduktion av kommandot random
+        levels:
+            3:
+                story_text: |
+                    ## På slump
+                    På den här nivån kan du göra en lista med kommandot `{is}`. Du kan låta datorn välja ett slumpmässigt element från den listan. Det gör du med `{at} {random}`.
+                example_code: |
+                    ```
+                    djur {is} hundar, katter, kängurur
+                    {print} djur {at} {random}
+                    ```
+                story_text_2: |
+                    Du kan använda kommandot `{at} {random}` i en mening också.
+                example_code_2: |
+                    ```
+                    mat {is} smörgås, pizzaslice, sallad, burrito
+                    {print} Jag ska ha mat {at} {random} till lunch.
+                    ```
+                story_text_3: |
+                    ### Övning
+                    Prova kommandot `{at} {random}` genom att göra din egen spelshow (som de på tv) där du väljer en dörr eller resväska och den innehåller ett stort pris!
+                    Kan du göra det? Vi har redan lagt in de första raderna i exempelkoden.
+                example_code_3: |
+                    ```
+                    {print} Den stora spelshowen!
+                    {print} Det står tre resväskor framför dig …
+                    valt {is} {ask} Vilken resväska väljer du?
+                    priser {is} _
+                    _
+                    ```
+    repeat_command:
+        name: Upprepa
+        default_save_name: kommandot_upprepa
+        description: kommandot upprepa
+        levels:
+            8:
+                story_text: |
+                    Nivå 7 lägger till kommandot `{repeat}`. `{repeat}` kan användas för att köra en kodrad flera gånger. Så här:
+
+                    ### Övning
+                    Lek litet med kommandot upprepa. Kan du göra happy birthday på bara tre rader kod istället för fyra nu?
+                example_code: |
+                    ```
+                    {repeat} 3 {times} {print} 'Hedy är kul!'
+                    ```
+            9:
+                story_text: |
+                    På den här nivån kan du upprepa flera rader kod med bara ett upprepa-kommando.
+                    Det gör du genom att ha ett block med rader som du vill upprepa.
+                    Raderna i det blocket kommer att behöva **indrag** .
+                    Det betyder att man sätter fyra mellanslag i början av varje rad. Du måste också göra indrag även om ditt kodblock bara har en kodrad.
+                example_code: |
+                    ```
+                    {repeat} 5 {times}
+                        {print} 'Hej allihop'
+                        {print} 'Allt detta upprepas fem gånger'
+                    ```
+            10:
+                story_text: |
+                    På den här nivån kan du inte bara använda flera rader med `{if}` och `{repeat}`, utan du kan också sätta ihop dem!
+                    I exemplet ser du ett `{if}`-kommando inuti ett `{repeat}`-kommando. Det är också tillåtet tvärtom, och en `{if}` är också tillåten i en `{if}` och en `{repeat}` i en `{repeat}`.
+                    Testa det!
+                example_code: |
+                    ```
+                    {repeat} 3 {times}
+                        mat = {ask} 'Vad vill du äta?'
+                        {if} mat {is} pizza
+                            {print} 'najs!'
+                        {else}
+                            {print} 'pizza är bättre'
+                    ```
+    repeat_command_2:
+        default_save_name: kommandot_upprepa_2
+        description: kommandot upprepa 2
+        levels:
+            8:
+                story_text: |
+                    ## Upprepa med andra kommandon och med variabler
+                    Du har övat på kommandot `{repeat}` i kombination med kommandot `{print}` nu, men visste du att du också kan använda andra kommandon med `{repeat}`?
+                    I exempelkoden kan du se att `{repeat}` även kan användas med ett `{ask}`-, `{if}`- eller `{else}`-kommando.
+                story_text_2: |
+                    En annan intressant sak du kan göra med kommandot `{repeat}` är att använda variabler för att ställa in hur många gånger något ska upprepas. I exempelkoden kan du se att vi först frågar personen hur gammal den är.
+                    Sedan, på rad 3, upprepas frågan 'ålder' gånger. Så vi använder variabeln 'ålder' med kommandot `{repeat}`.
+                example_code_2: |
+                    ```
+                    {print} 'Hurra! Det är din födelsedag!'
+                    ålder = {ask} 'Hur gammal är du nu?'
+                    {repeat} ålder {times} {print} 'Hipp hipp hurra!'
+                    ```
+            9:
+                story_text: |
+                    ### Inuti blocket eller inte?
+                    På den här nivån måste du tänka noga vilka rader kod som ska vara i blocket och vilka som inte ska vara det.
+                    Till exempel: Du vill sjunga låten *the muffin man*. Då vill du att bara raden med 'the muffin man' ska upprepas två gånger.
+                    Det betyder att den sista raden inte ska börja med indrag eftersom den inte hör till blocket.
+                    Om du börjar den sista raden med indrag kommer låten att bli fel.
+
+                    ## Övning
+                    Varje rad i exempelkoden börjar med ett mellanrum. Ta bort mellanrummen och försök ta reda på vilken rad som behöver dras in och vilken som inte ska dras in för att sjunga sången.
+                example_code: |
+                    ```
+                    _ {print} 'Do you know the muffin man?'
+                    _ {repeat} 2 {times}
+                    _ {print} 'The muffin man'
+                    _ {print} 'Do you know the muffin man, who lives on Drury Lane?'
+                    ```
+
+                        {print} 'Den här raden kommer att upprepas …'
+                        {print} 'Den här också …'
+                    {print} 'men inte denna!'
+    restaurant:
+        name: Restaurang
+        default_save_name: Restaurang
+        description: Skapa din egen virtuella restaurang
+        levels:
+            1:
+                story_text: |
+                    På nivå 1 kan du göra din egen virtuella restaurang och ta emot dina gästers beställningar.
+                story_text_2: |
+                    ### Övning
+                    Kopiera exempelkoden till din inmatningsskärm genom att klicka på den gula knappen.
+                    Fyll först i rätt kommando på de tomma platserna för att koden ska fungera korrekt.
+                    Lägg sedan till minst fyra rader kod till restaurangprogrammet.
+                    Fråga kunden vad han eller hon vill dricka och fråga om han eller hon vill betala med kontanter eller kort.
+                    Fundera till sist ut ett trevligt sätt att säga hejdå till din kund.
+                example_code_2: |
+                    ```
+                    {print} Välkommen till Hedys restaurang 🍟
+                    _ Vad vill du beställa?
+                    {print} Så du vill beställa {answer}
+                    {print} Tack för din beställning!
+                    {print} Den är på väg!
+                    ```
+            2:
+                story_text: |
+                    På nivå 2 kan du utöka din restaurang genom att använda variabler. På nivå 1 kunde Hedy bara komma ihåg det sista som beställdes.
+                    Nu kan du använda variabler och Hedy kan komma ihåg både maten och påläggen!
+                example_code: |
+                    ```
+                    {print} Välkommen till Hedys restaurang!
+                    {print} Idag serverar vi pizza eller lasagne.
+                    mat {is} {ask} Vad vill du äta?
+                    {print} Bra val! Det är min älsklingsrätt!
+                    topping {is} {ask} Vill du ha kött eller grönsaker till?
+                    {print} mat med topping är på väg!
+                    ```
+            3:
+                story_text: |
+                    Har du svårt att bestämma vad du vill äta till middag? Du kan låta Hedy välja åt dig!
+                    Lägg helt enkelt till listor över dina favoriträtter (eller minst favoriträtter) så kan Hedy slumpmässigt välja din middag.
+                    Du kan också ha lite kul genom att låta Hedy välja priset för din middag också! Vad kommer du att få?
+                example_code: |
+                    ```
+                    rätter {is} spagetti, brysselkål, hamburgare
+                    {print} Du kommer att få rätter {at} {random} ikväll!
+                    priser {is} 1 euro, 10 euro, 100 euro
+                    {print} Det kostar priser {at} {random} tack.
+                    ```
+                story_text_2: |
+                    ### Övning
+                    Gör nu din egen version av den slumpmässiga restaurangen.
+                    Gör själv en lista över förrätter, huvudrätter, efterrätter, drycker och priser.
+                    Använd sedan kommandona `{print}` och `{at} {random}` för att tala om för kunden vad som kommer att finnas menyn ikväll.
+                example_code_2: |
+                    ```
+                    {print} Välkommen till din egen slumpmässiga restaurang!
+                    förrätter {is} _
+                    huvudrätter {is} _
+                    efterrätter {is} _
+                    drycker {is} _
+                    priser {is} _
+                    _
+                    ```
+            4:
+                story_text: |
+                    ### Övning
+                    Lägg till citattecken till den här koden för att få det att fungera! Var försiktig: variabler ska inte vara inom citattecken.
+                    Använd sedan kommandot `{clear}` för att bara visa en rad i taget på utdataskärmen.
+
+                    ### Övning 2
+                    Gå tillbaka till föregående nivå och kopiera din restaurangkod. Få koden att fungera på den här nivån genom att lägga till citattecken på rätt ställen och lägga till några `{clear}`-kommandon.
+                example_code: |
+                    ```
+                    _ Lägg till citattecken i den här koden _
+                    {print} Välkommen till Restaurang Chez Hedy!
+                    {print} Idag serverar vi pizza eller lasagne.
+                    mat {is} {ask} Vad vill du äta?
+                    {print} Bra val! Det är min älsklingsrätt!
+                    topping {is} {ask} Vill du ha kött eller grönsaker till det?
+                    {print} mat med topping är på väg!
+                    dryck {is} {ask} Vad vill du dricka till?
+                    {print} Tack för din beställning.
+                    {print} Din mat och dryck kommer strax!
+                    ```
+            6:
+                story_text: |
+                    ### Övning
+                    Exempelkoden visar hur du kan programmera att du har slut på ett menyalternativ i din restaurang.
+                    Kopiera din egen restaurangkod från de tidigare nivåerna. Skapa ett problem i din restaurang och koda det, som i exempelkoden.
+                    Du kan till exempel också få slut på ett menyalternativ, eller så tar du inte kreditkort eller så är glassmaskinen trasig.
+
+                    **Extrauppgift** Har du programmerat problemet och lämpliga svar? Försök sedan att lägga till fler `{if}`- och `{else}`-kommandon i din kod.
+                    Försök att lägga till en `{if}` efter varje `{ask}`-kommando i din kod för att göra den så interaktiv som möjligt!
+                example_code: |
+                    ```
+                    drycker_i_lager {is} vatten, läsk, cola, apelsinjuice
+                    dryck {is} {ask} 'Vad vill du dricka?'
+                    {if} dryck {in} drycker_i_lager 
+                    {print} 'En' dryck 'på väg!'
+                    {else} 
+                    {print} 'Tyvärr, vi har inte det'
+                    ```
+            7:
+                story_text: |
+                    På den här nivån kan du använda matematik för att beräkna det totala priset på din kunds beställning, vilket kan göra din virtuella restaurang mer realistisk.
+                    Men du kan också lägga till många fler saker till din virtuella restaurang, till exempel fler rätter.
+
+                    ### Övning
+                    Du kan lägga till många fler saker till din virtuella restaurang. Kan du till exempel …
+                    - fråga hur många som kommer och multiplicera priset med det beloppet?
+                    - lägga till en ny rätt?
+                    - ge folk rabatt när de anger en (hemlig) kupongkod?
+                    - lägga till en barnmeny?
+                    - komma på andra roliga saker att lägga till?
+            8:
+                story_text: |
+                    På den här nivån har du lärt dig hur du använder kommandot `{repeat}` för att upprepa en kodrad ett visst antal gånger.
+                    Du kan använda det i din restaurang för att `{ask}` flera personer vad de vill äta.
+
+                    ### Övning
+                    Kan du komplettera koden? Hedy måste upprepa den här frågan lika många gånger som det finns människor. Så om det finns fem personer måste frågan ställas fem gånger.
+                    **Extrauppgift** Utöka din kod med fler frågor, till exempel om drycker eller sås.
+                example_code: |
+                    ```
+                    {print} 'Välkommen till restaurang Chez Hedy'
+                    people = {ask} 'Hur många personer är det i sällskapet?'
+                    ```
+            10:
+                story_text: "På den här nivån kan du använda dig av nästlad kod för att göra din restaurang mer realistisk och roligare!\n\n### Övning\nIndragen (mellanslagen) togs bort i exempelkoden. \nKan du räkna ut hur mycket indrag varje rad behöver för att koden ska fungera korrekt?\nOm kunden beställer pizza ska Hedy inte fråga vilken sås kunden vill ha.\n\n**Extrauppgift** En restaurang har inte alla såser i lager. Gör en lista över tillgängliga såser och ge ett svar vid varje beställning om ni säljer den. <br>\n**Extrauppgift** Pizzor har en fyllning. Fråga kunderna vad de vill ha.<br>\n**Extrauppgift** Vill kunderna ha något att dricka? Fråga dem också! <br>\n"
+                example_code: |
+                    ```
+                    {print} 'Välkommen till restaurang Chez Hedy!'
+                    people = {ask} 'Hur många personer är det i sällskapet?'
+                    {print} 'Bra!'
+                    pris = 0
+                    {repeat} personer {times}
+                    _ mat = {ask} 'Vad önskas?'
+                    _ {print} mat
+                    _ {if} mat {is} pommes frites
+                    _ pris = pris + 3
+                    _ sås = {ask} 'Vilken typ av sås vill du ha till dina pommes frites?'
+                    _ {if} sås {is} nej
+                    _ {print} 'ingen sås'
+                    _ {else}
+                    _ pris = pris + 1
+                    _ {print} 'med ' sås
+                    _ {if} mat {is} pizza
+                    _ pris = pris + 4
+                    {print} 'Det blir ' pris ' dollar'
+                    {print} 'Smaklig måltid!'
+                    ```
+            11:
+                story_text: |
+                    På den här nivån lär du dig hur du enkelt tar upp beställningar för olika maträtter.
+
+                    ### Övning 1
+                    Gör klart koden med en `{ask}` där det är tomt så att kunden får en fråga vad de vill äta för varje rätt.
+                example_code: |
+                    ```
+                    rätter = förrätt, varmrätt, efterrätt
+                    {for} rätt {in} rätter
+                        {print} 'Vad önskas till ' rätt '?'
+                        _
+                        _
+                    ```
+                story_text_2: |
+                    ### Övning
+                    Naturligtvis kan du också beställa för flera personer!
+                    Kan du lägga till rätt mängd indrag före varje rad så att koden fungerar korrekt?
+                    Tips: Vissa rader behöver inte ha någon indragning alls.
+                example_code_2: |
+                    ```
+                    _ rätter = förrätt, varmrätt, efterrätt
+                    _ namn = Timon, Onno
+                    _ {for} namnet {in} namn
+                    _ {for} rätt {in} rätter
+                    _ mat = {ask} namnet ', vad vill du ha till ' rätt '?'
+                    _ {print} namnet ' beställer ' mat ' till ' rätt
+                    ```
+            16:
+                story_text: |
+                    Med `{while}` kan du göra så att dina kunder kan fortsätta att lägga till beställningar tills de är klara.
+                    ### Exercise
+                    Correctly add the `{while}` command to this code.
+                example_code: |
+                    ```
+                    {print}('Välkommen till McHedy')
+                    mer = 'ja'
+                    _
+                        order = {input}('Vad vill du beställa?')
+                        {print}(order)
+                        mer = {input}('Vill du beställa något mer?')
+                    {print}('Tack!')
+                    ```
+    rock:
+        name: Sten, sax, påse
+        default_save_name: Sten_2
+        description: Gör ditt eget sten, sax, påse-spel
+        levels:
+            1:
+                story_text: |
+                    I nivå 1 kan du börja med ett sten, sax, påse-spel.
+
+                    Med `{ask}` kan du göra ett val, och med `{answer}` kan du upprepa det valet.
+                example_code: |
+                    ```
+                    {print} Vad väljer du?
+                    {ask} Välj mellan sten, sax eller påse.
+                    {print} Så ditt val var: {answer}
+                    ```
+                story_text_2: |
+                    ### Övning
+                    Istället för att använda ord skulle man kunna använda emojier: ✊✋✌
+                    Kan du skriva en kod med emojier?
+                example_code_2: |
+                    ```
+                    {print} vad väljer du?
+                    {ask} välj bland _
+                    {print} så ditt val var: {answer}
+                    ```
+            3:
+                story_text: |
+                    Du kan använda kommandot `{at} {random}` för att låta datorn välja sten, sax eller påse!
+
+                    ### Övning
+                    Avsluta koden genom att använda kommandot `{at} {random}`.
+                example_code: |
+                    ```
+                    val {is} sten, sax, påse
+                    {print} val _
+                    ```
+                story_text_2: |
+                    **Extra** Gör ett spel för två spelare. Be först de två spelarna att mata in sina namn. Låt sedan datorn slumpmässigt välja åt dem.
+                example_code_2: |
+                    ```
+                    val {is} sten, sax, påse
+                    spelare_1 {is} {ask} Namn på spelare 1:
+                    _
+                    ```
+            5:
+                story_text: |
+                    På den här nivån kan vi avgöra om det är oavgjort eller inte. För det behöver du det nya nyckelordet `{if}`.
+
+                    ### Övning
+                    Avsluta koden genom att fylla i luckorna:
+                    * Låt datorn välja ett slumpmässigt alternativ
+                    * Fråga spelaren vad han eller hon vill välja
+                    * Fyll i de korrekta variablerna på rad 4 och 5.
+                    * Gör klart rad 6 så att Hedy kan kolla om det är oavgjort eller inte.
+                example_code: |
+                    ```
+                    alternativ {is} sten, sax, påse
+                    datorns_val {is} _
+                    val {is} _
+                    {print} 'du valde ' _
+                    {print} 'datorn valde ' _
+                    {if} _ {is} _ {print} 'oavgjort!' {else} {print} 'inte oavgjort'
+                    ```
+
+                    Fyll i rätt kod i tomrummen för att se om det är oavgjort.
+            11:
+                story_text: |
+                    ### Övning
+                    På de tidigare nivåerna har du ofta gjort ditt eget sten-sax-påse-spel. Kan du skriva klart koden och använda kommandot {for} rätt så spelet fungerar?
+                example_code: |
+                    ```
+                    val = _
+                    spelare = _
+                    {for} _
+                    ```
+            16:
+                story_text: |
+                    ### Övning
+                    Spela tills du slår datorn! Men först måste du göra klart exempelkoden …
+                example_code: |
+                    ```
+                    vunnit = 'nej'
+                    alternativ = 'sten', 'sax', 'påse'
+                    {while} vunnit == 'nej'
+                        ditt_val = {ask} 'Vad väljer du?'
+                        datorval = alternativ {at} {random}
+                        {print} 'du valde ' ditt_val
+                        {print} 'datorn valde ' datorval
+                        {if} datorval == ditt_val
+                            {print} 'Oavgjort!'
+                        {if} computer_choice == 'sten' {and} your_choice == 'sax'
+                            {print} 'Du förlorade!'
+                        {if} computer_choice == 'sten' {and} your_choice == 'påse'
+                            {print} 'Du vann!'
+                            vunnit = 'ja'
+                    _
+                    ```
+            2:
+                story_text: |
+                    Nu när du har lärt dig använda kommandot `{ask} kan du göra din sten, sax, påse-kod interaktiv också!
+
+                    ### Övning
+                    Gör sten, sax, påse-koden interaktiv genom att lägga till kommandot `{ask}` och en fråga.
+    secret:
+        name: SuperSpion
+        default_save_name: SuperSpion
+        description: Skapa din egen spionkod
+        levels:
+            10:
+                story_text: |
+                    Vi kan förenkla superspionkoden med `{and}`, så att vi bara behöver en `{if}`.
+
+                    ### Övning 1
+                    Komplettera koden genom att fylla i det rätta kommandot på den tomma platsen. Tips: Superspionen måste besvara BÅDA frågorna korrekt innan hen får den hemliga informationen!
+
+                    ### Övning 2
+                    Vi vill förvirra fienden ännu mer! Skapa en lista med falska svar och välj ett slumpmässigt när ett felaktigt svar ges.
+                example_code: |
+                    ```
+                    name = {ask} 'Vad heter du?'
+                    lösenord = {ask} 'Vad är ditt lösenord?'
+                    {if} namn {is} 'Agent007' _ lösenord {is} 'TOPSECRET'
+                        {print} 'Åk till flygplatsen kl. 02.00'
+                    {else}
+                        {print} 'Åk till tågstationen kl. 10.00'.
+                     ```
+    sleep_command:
+        default_save_name: kommandot_sov
+        description: introduktion till kommandot sov
+        levels:
+            2:
+                story_text: |
+                    Ett annat nytt kommando på denna nivå är `{sleep}`, som pausar ditt program i en sekund. Om du skriver ett tal efter kommandot {sleep}, pausas programmet i det antalet sekunder.
+
+                    ### Övning
+                    Öva på det nya kommandot genom att göra egen kod där du använder kommandot {sleep} minst 3 gånger. För varje {sleep}-kommando ska paustiden variera.
+                example_code: |
+                    ```
+                    {print} Min favoritfärg är …
+                    {sleep} 2
+                    {print} grön!
+                    ```
+    songs:
+        name: Sjung en sång!
+        default_save_name: Sång
+        description: Skriv ut en sång
+        levels:
+            7:
+                story_text: |
+                    Sånger innehåller ofta många upprepningar. Ibland bygger upprepningarna också på räkning.
+                    Till exempel i den välkända sången 'Bottles of beer'. Du kan programmera den låten med lite matematik.
+
+                    Tips: Använd funktionen för högläsning för att låta Hedy sjunga sången för dig!
+
+                    ### Övning
+                    Du kan nu upprepa raderna 2 till 7 hur många gånger som helst genom att kopiera raderna.
+                example_code: |
+                    ```
+                    vers = 99
+                    {print} vers ' ölflaskor på väggen'
+                    {print} vers ' ölflaskor'
+                    {print} 'Ta en ner, skicka runt den'
+                    vers = vers - 1
+                    {print} vers ' ölflaskor på väggen'
+                    {sleep}
+                    ```
+            8:
+                story_text: |
+                    Sånger innehåller ofta många upprepningar. Till exempel ... Baby Shark! Om du sjunger den sjunger du samma sak hela tiden:
+
+                    Baby Shark tututududutudu <br>
+                    Baby Shark tututududutudu <br>
+                    Baby Shark tututudutudu <br>
+                    Baby Shark
+
+                    ### Övning
+                    Kan du skriva ut låten Baby Shark med `{repeat}`? Avsluta koden genom att ersätta tomrummen i koden?
+                    **Extra** Efter Baby Shark kan du naturligtvis också programmera andra låtar. Det finns många låtar med upprepning!
+                    Kan du komma på en sång  tilloch skriva ut den?
+            9:
+                story_text: |
+                    I en tidigare nivå har du programmerat låten 'Bottles of beer'. Men utan kommandot `{repeat}` var du tvungen att kopiera verserna många gånger.
+                    I den här nivån kan du upprepa sången 99 gånger, bara genom att lägga till en endarad!
+
+                    ### Övning
+                    Lägg till rätt kommando på de tomma platserna och indentera koden på rätt sätt.
+            11:
+                story_text: |
+                    Med `{for}` kan du skriva ut hela sången om baby shark (inklusive alla andra hajar i familjen) på bara 6 rader!
+
+                    ### Övning 1
+                    Kan du göra baby shark-koden ännu kortare genom att använda kommandot `{for}`? Gör klart exempelkoden.
+                story_text_2: |
+                    ### Övning 2
+                    Skriv ut låten Fem små apor hoppade på sängen. Slå upp texten om du inte kommer ihåg.
+
+                    **Extrauppgift** Skriv ut låten Old MacDonald had a farm och se till att alla djur gör olika ljud med hjälp av ett `{if}`.
+                example_code_2: |
+                    ```
+                    apor = 5, 4, 3, 2, 1
+                    ```
+    songs_2:
+        levels:
+            12:
+                example_code: |
+                    ```
+                    {define} twinkle
+                        {print} 'Twinkle'
+                        {print} '...'
+
+                    {call} twinkle
+                    {print} 'Up above the world so high'
+                    {print} 'Like a diamond in the sky'
+                    {call} _
+                    ```
+    turtle:
+        name: Sköldpadda
+        default_save_name: Sköldpadda
+        description: Gör din egen ritning
+        levels:
+            1:
+                story_text: |
+                    Du kan också rita med Hedy. Genom att kombinera svängar och linjer kan du göra en fyrkant eller trappa!
+
+                    Med `{forward}` ritar du en linje framåt. Talet efter avgör hur långt sköldpaddan kommer att gå. `{turn} {right}` vrider ett kvarts varv medurs, `{turn} {left}` vrider moturs.
+
+                    Om du vill gå bakåt använder du kommandot `{forward}` men med ett negativt tal. Till exempel `{forward} -100`
+                story_text_2: |
+                    ### Övning
+                    Det här är början på en liten trappa. Kan du göra så den får fem steg?
+            2:
+                story_text: |
+                    På den här nivån kan du använda variabler för att göra sköldpaddan interaktiv. Du kan t.ex. fråga spelaren hur många steg sköldpaddan ska ta.
+                example_code: |
+                    ```
+                    svar {is} {ask} Hur många steg ska sköldpaddan ta?
+                    {forward} svar
+                    ```
+                story_text_2: |
+                    På nivå 1 kunde sköldpaddan dessutom bara svänga till vänster eller höger. Det är lite tråkigt!
+                    På nivå 2 kan den peka med näsan åt alla håll.
+
+                    Använd 90 för att vrida en kvarts varv. Vi kallar detta för grader. Ett helt varv är 360 grader.
+
+                    ### Övning
+                    Kan du göra en figur med den här koden? Kanske en triangel eller en cirkel?
+                example_code_2: |
+                    ```
+                    {print} Rita figurer
+                    vinkel {is} 90
+                    {turn} vinkel
+                    {forward} 25
+                    {turn} vinkel
+                    {forward} 25
+                    ```
+            3:
+                story_text: |
+                    På den här nivån kan du använda `{at} {random}` med sköldpaddan. Ett slumpmässigt val gör att sköldpaddan går en annan väg varje gång.
+                    Använd `{at} {random}` för att välja ett värde från en lista.
+                    ### Övning
+                    Kan du kopiera och klistra in rad 2 och 3 för att skapa en längre slumpmässig väg?
+                example_code: |
+                    ```
+                    vinklar {is} 10, 50, 90, 150, 250
+                    {turn} vinklar {at} {random}
+                    {forward} 25
+                    ```
+            4:
+                story_text: |
+                    På nivå 4 måste du använda citattecken med `{print}` och `{ask}`. Även när du ritar!
+                example_code: |
+                    ```
+                    {print} _ Rita figurer _
+                    vinkel {is} 90
+                    {turn} vinkel
+                    {forward} 25
+                    {turn} vinkel
+                    {forward} 25
+                    ```
+                story_text_2: |
+                    Du kan också ändra färgen på linjerna med kommandot `{color}`. Kolla in exemplet.
+                    Du kan också använda kommandot `{color} {white}` för att skapa 'osynliga' linjer. Du kan använda dessa vita linjer för att flytta sköldpaddan var som helst på skärmen innan du börjar rita.
+            5:
+                story_text: |
+                    På nivå 5 kan du göra ett val med `{if}`, till exempel mellan olika typer av figurer.
+                example_code: |
+                    ```
+                    {print} 'Rita figurer'
+                    figur {is} {ask} 'Vill du ha en kvadrat eller en triangel?'
+                    {if} figur {is} triangel vinkel {is} 120
+                    {else} vinkel {is} 90
+                    {turn} vinkel
+                    {forward} 25
+                    {turn} vinkel
+                    {forward} 25
+                    {turn} vinkel
+                    {forward} 25
+                    {turn} vinkel
+                    {forward} 25
+                    ```
+                story_text_2: |
+                    ### Övning
+                    Fyll i rätt tal i den här koden för att få det att fungera.
+                    När du har gjort det kan du försöka lägga till alternativet baklänges.
+
+                    **Extra** Istället för att använda 'vänster' och 'höger', gör om programmet med nord, ost, syd och väst.
+                    På så sätt kan du lägga till ännu fler vägbeskrivningar som nordost och sydväst etc.
+                example_code_2: |
+                    ```
+                    riktning {is} {ask} "Vill du gå åt vänster, höger eller rakt fram?
+                    {if} riktning {is} vänster {turn} _
+                    {if} riktning {is} höger {turn} _
+                    {forward} 100
+                    ```
+            7:
+                story_text: |
+                    På den här nivån kan du använda beräkningar för att rita olika figurer.
+                    Du kanske har lärt dig i skolan att det är 360 grader på ett helt varv. Om inte så vet du det nu!
+                    Därför använder du 90 grader för en kvadrat. 360 dividerat med 4 är 90.
+                    Nu när vi kan matte med Hedy kan vi rita alla figurer vi vill ha!
+                example_code: |
+                    ```
+                    vinklar = {ask} 'Hur många vinklar vill du ha?'
+                    vinkel = 360 / vinklar
+                    {forward} 50
+                    {turn} vinkel
+                    {forward} 50
+                    {turn} vinkel
+                    {forward} 50
+                    {turn} vinkel
+                    {forward} 50
+                    {turn} vinkel
+                    {forward} 50
+                    {turn} vinkel
+                    {forward} 50
+                    {turn} vinkel
+                    ```
+            9:
+                story_text: "Nu när vi kan upprepa flera rader kan vi lättare skapa figurer.\n Vi behöver bara ställa in vinkeln en gång och sedan använda den variabeln i `{repeat}`.\n\n### Övning 1\nExempelkoden skapar en kvadrat. Ändra koden så att den skapar en annan figur, till exempel en triangel eller en sexhörning. \nDetta kräver en ändring av två kodrader.\nTips: En hel cirkel är 360 grader.\n \n### Övning 2\nSkapa nu en ritning som består av minst två polygoner.\n"
+                example_code: |
+                    ```
+                    vinkel = 90
+                    {repeat} 4 {times}
+                        {turn} vinkel
+                        {forward} 50
+                    ```
+                story_text_2: |
+                    **Extrauppgift** Vi kan nu förbättra programmet för att rita olika figurer. Gör klart koden så kan du vilken polygon som helst!
+                example_code_2: |
+                    ```
+                    figur = {ask} 'Hur många hörn ska jag rita?'
+                    vinkel = 360 / figur
+                    {repeat} figur {times}
+                        {turn} _
+                        {forward} _
+                    ```
+            10:
+                story_text: |
+                    Nu när vi kan använda en `{repeat}` inuti en `{repeat}`, kan vi skapa mer komplexa figurer.
+
+                    ### Övning 1
+                    Den här koden skapar tre svarta trianglar – ändra det till fem rosa kvadrater.
+
+                     **Extrauppgift** Skapa en figur som du själv väljer som består av minst två olika former.
+            11:
+                story_text: |
+                    In this level you can make the turtle draw a figure.
+                    The turtle will travel the distances in the list, one by one, making bigger and bigger steps.
+                    ### Exercise 1
+                    Add a 90 degree turn in the loop, so that a spiral is drawn.
+                    Add at least 5 numbers to the list, so the spiral grows larger.
+                     **(extra)** can you change the spiral into another shape? Experiment with numbers for the turn!
+                    ### Exercise 2
+                    The spiral is drawn outwards, make it go inwards?
+    turtle_draw_it:
+        levels:
+            10:
+                example_code: |
+                    Hint for the nested squares:
+                    ```
+                    colors = red, blue, orange, yellow, pink, purple, green, brown, black
+                    distance = 120
+                    {repeat} 5 times
+                    _
+                    ```
+                    Hint for the flags:
+                    ```
+                    country = {ask} 'which country would you like to see the flag of?'
+                    {if} country is 'the Netherlands'
+                        color_1 = red
+                        color_2 = white
+                        color_3 = blue
+                    ```
+            11:
+                example_code: |
+                    Hint Nested Hexagon:
+                    ```
+                    distances = 100, 80, 60, 40, 20
+                    {for} distance {in} distances
+                    _
+                    ```
+
+                    Hint Traffic Lights:
+                    ```
+                    colors = red, yellow, green
+                    {for} chosen_color {in} colors
+                        {color} _
+                        {repeat} _
+                    ```
+            12:
+                story_text: |
+                    ### Exercise
+                    Recreate the drawings with the turtle!
+                    Hint: Bracelet designing program. Firstly, define a function **for each shape** you want to use on the bacelet. Then, add the shapes to the bacelet like this:
+                    </div>
+                    Bracelet Designing program <img src="https://github.com/hedyorg/hedy/assets/80678586/549d7f3a-c492-4b4a-b173-746eb3400951" width="500">
+                example_code: |
+                    ```
+                    {define} draw_a_square
+                    _
+
+                    {color} white
+                    {turn} -90
+                    {forward} 300
+                    {turn} 180
+
+                    {repeat} 5 {times}
+                        {color} gray
+                        {forward} 100
+                        shape = {ask} 'What kind of shape would you like next on the bracelet?'
+                        chosen_color = {ask} 'In which color?'
+                        {color} chosen_color
+                        {if} shape = 'square'
+                            {call} draw_a_square
+                    ```
+    while_command:
+        default_save_name: kommandot_så_länge
+        description: så länge
+        levels:
+            16:
+                story_text: |-
+                    Vi ska lära oss en ny slinga, `{while}`-slingan! Vi fortsätter slingan så länge påståendet är sant.
+                    Så glöm inte att uppdatera värdet inuti slingan.
+
+                    I exempelkoden fortsätter vi tills ett korrekt svar har getts.
+                    Om det rätta svaret aldrig ges slutar slingan aldrig!
+                example_code: |
+                    ``
+                    svar = 0
+                    {while} svar != 25:
+                        svar = {input}('Vad är 5 gånger 5?')
+                    {print}('Ett korrekt svar har getts')
+                    ```
+    years:
+        name: Nyårsdagen
+        default_save_name: Nedräkning till nyår
+        description: Nedräkning till det nya året!
+        levels: {}
