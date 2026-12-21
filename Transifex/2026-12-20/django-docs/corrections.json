@@ -86318,5 +86318,174 @@
       "other": "För att förhindra att typfel passerar tyst kontrollerar :meth:`~django.db.models.query.QuerySet.get_or_create` och :meth:`~django.db.models.query.QuerySet.update_or_create` att deras argument är modellfält. Detta bör vara bakåtkompatibelt endast i det faktum att det kan avslöja en bugg i ditt projekt."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:632c3a09ef904aec9c1082dd57016285",
+    "source": {
+      "other": "This works similar to ``settings.TIME_ZONE = None`` except that it also sets ``os.environ['TZ']``. `Let us know <https://groups.google.com/g/django-developers/c/OAV3FChfuPM/discussion>`__ if there's a use case where you find you can't adapt your code to set a ``TIME_ZONE``."
+    },
+    "target": {
+      "other": "Detta fungerar ungefär som ``settings.TIME_ZONE = None``, men ställer också in ``os.environ['TZ']``. `Meddela oss <https://groups.google.com/g/django-developers/c/OAV3FChfuPM/discussion>`__ om du har ett användningsfall där du inte kan anpassa koden till att ange ``TIME_ZONE``."
+    },
+    "previous_target": {
+      "other": "Detta fungerar på liknande sätt som ``settings.TIME_ZONE = None`` förutom att det också ställer in ``os.environ['TZ']``. låt oss veta <https://groups.google.com/g/django-developers/c/OAV3FChfuPM/discussion>`__ om det finns ett användningsfall där du upptäcker att du inte kan anpassa din kod för att ställa in en ``TIME_ZONE``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f93fac3c41afd4164d0023ef79f7be0c",
+    "source": {
+      "other": "HTML changes in admin templates"
+    },
+    "target": {
+      "other": "HTML-ändringar i administrationsmallar"
+    },
+    "previous_target": {
+      "other": "HTML-ändringar i admin-mallar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f62a2d5571f6c7891a587b90eafd8adf",
+    "source": {
+      "other": "``<p class=\"help\">`` is replaced with a ``<div>`` tag to allow including lists inside help text."
+    },
+    "target": {
+      "other": "``<p class=\"help\">`` ersätts med en ``<div>``-tagg för att tillåta listor i hjälptexten."
+    },
+    "previous_target": {
+      "other": "``<p class=\"help\">`` ersätts med en ``<div>`` tagg för att göra det möjligt att inkludera listor i hjälptexten."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:021952e47dd74e6ded77737e9f44e0d3",
+    "source": {
+      "other": "Read-only fields are wrapped in ``<div class=\"readonly\">...</div>`` instead of ``<p>...</p>`` to allow any kind of HTML as the field's content."
+    },
+    "target": {
+      "other": "Skrivskyddade fält omsluts av ``<div class=\"readonly\">...</div>`` i stället för ``<p>...</p>`` för att fältets innehåll ska kunna vara av valfri HTML-typ."
+    },
+    "previous_target": {
+      "other": "Skrivskyddade fält omsluts av ``.<div class=\"readonly\">.</div>.`` istället för ``.<p>.</p>.`` för att tillåta alla typer av HTML som innehåll i fältet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ac038b33bd962ac80c8f4c534223355f",
+    "source": {
+      "other": "Changes due to the introduction of template-based widget rendering"
+    },
+    "target": {
+      "other": "Ändringar till följd av mallbaserad rendering av widgetar"
+    },
+    "previous_target": {
+      "other": "Ändringar till följd av införandet av mallbaserad widgetrendering"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:4a8046e131fb1afb55eb33b72b949477",
+    "source": {
+      "other": "The ``Widget.format_output()`` method is removed. Use a custom widget template instead."
+    },
+    "target": {
+      "other": "Metoden ``Widget.format_output()`` har tagits bort. Använd en egen widgetmall i stället."
+    },
+    "previous_target": {
+      "other": "Metoden ``Widget.format_output()`` har tagits bort. Använd en anpassad widgetmall istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b9ea52b4deebc9ee57975096b780f2d9",
+    "source": {
+      "other": "``django.template.backends.django.Template.render()`` prohibits non-dict context"
+    },
+    "target": {
+      "other": "``django.template.backends.django.Template.render()`` tillåter endast kontext i form av en ordbok"
+    },
+    "previous_target": {
+      "other": "``django.template.backends.django.Template.render()`` förbjuder icke-dict sammanhang"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:188eae989133792c3638ea1cb1f16ff0",
+    "source": {
+      "other": "For compatibility with multiple template engines, ``django.template.backends.django.Template.render()`` (returned from high-level template loader APIs such as ``loader.get_template()``) must receive a dictionary of context rather than ``Context`` or ``RequestContext``. If you were passing either of the two classes, pass a dictionary instead -- doing so is backwards-compatible with older versions of Django."
+    },
+    "target": {
+      "other": "För att vara kompatibel med flera mallmotorer måste ``django.template.backends.django.Template.render()`` (som returneras av malladdnings-API:er på hög nivå, till exempel ``loader.get_template()``) ta emot en ordbok med kontext i stället för ``Context`` eller ``RequestContext``. Om du har skickat någon av de två klasserna ska du skicka en ordbok i stället. Det fungerar även med äldre versioner av Django."
+    },
+    "previous_target": {
+      "other": "För kompatibilitet med flera mallmotorer måste ``django.template.backends.django.Template.render()`` (returneras från högnivå API:er för mallladdare som ``loader.get_template()``) ta emot en ordbok av kontext snarare än ``Context`` eller ``RequestContext``. Om du skulle skicka någon av de två klasserna, skicka en ordbok istället - att göra det är bakåtkompatibelt med äldre versioner av Django."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41f0a63827f179b594d68e4354403523",
+    "source": {
+      "other": "Model state changes in migration operations"
+    },
+    "target": {
+      "other": "Ändringar av modelltillstånd i migreringsoperationer"
+    },
+    "previous_target": {
+      "other": "Modellera tillståndsändringar i migreringsoperationer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:146abcf16b14bb289eb20d84b5872aaf",
+    "source": {
+      "other": "The change to make :meth:`.QuerySet.iterator` use server-side cursors on PostgreSQL prevents running Django with PgBouncer in transaction pooling mode. To reallow that, use the :setting:`DISABLE_SERVER_SIDE_CURSORS <DATABASE-DISABLE_SERVER_SIDE_CURSORS>` setting (added in Django 1.11.1) in :setting:`DATABASES`."
+    },
+    "target": {
+      "other": "Ändringen som gör att :meth:`.QuerySet.iterator` använder markörer på serversidan i PostgreSQL hindrar Django från att köras med PgBouncer i transaktionspoolningsläge. För att tillåta detta igen använder du inställningen :setting:`DISABLE_SERVER_SIDE_CURSORS <DATABASE-DISABLE_SERVER_SIDE_CURSORS>` (som lades till i Django 1.11.1) i :setting:`DATABASES`."
+    },
+    "previous_target": {
+      "other": "Ändringen som gör att :meth:`.QuerySet.iterator` använder markörkurser på serversidan på PostgreSQL förhindrar att Django körs med PgBouncer i transaktionspoolningsläge. Använd inställningen :setting:`DISABLE_SERVER_SIDE_CURSORS <DATABASE-DISABLE_SERVER_SIDE_CURSORS>` (tillagd i Django 1.11.1) i :setting:`DATABASES` för att åter tillåta detta."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3215af08a22ce0ed19b90d1a6e0dafb5",
+    "source": {
+      "other": "If no items in the feed have a ``pubdate`` or ``updateddate`` attribute, :meth:`SyndicationFeed.latest_post_date() <django.utils.feedgenerator.SyndicationFeed.latest_post_date>` now returns the current UTC date/time, instead of a datetime without any timezone information."
+    },
+    "target": {
+      "other": "Om inga poster i flödet har attributet ``pubdate`` eller ``updateddate`` returnerar :meth:`SyndicationFeed.latest_post_date() <django.utils.feedgenerator.SyndicationFeed.latest_post_date>` nu aktuellt datum och klockslag i UTC i stället för ett datum och klockslag utan tidszonsinformation."
+    },
+    "previous_target": {
+      "other": "Om inga objekt i flödet har attributen ``pubdate`` eller ``updateddate`` returnerar :meth:`SyndicationFeed.latest_post_date() <django.utils.feedgenerator.SyndicationFeed.latest_post_date>` nu aktuellt UTC-datum/tid istället för en datetime utan information om tidszon."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:6c137f4e38c91a816775cc0abaafc7e4",
+    "source": {
+      "other": "CSRF failures are logged to the ``django.security.csrf`` logger instead of ``django.request``."
+    },
+    "target": {
+      "other": "CSRF-fel loggas i loggaren ``django.security.csrf`` i stället för ``django.request``."
+    },
+    "previous_target": {
+      "other": "CSRF-misslyckanden loggas i ``django.security.csrf``-loggern istället för ``django.request``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:aaf4e18a1ee7333bdb20ca51fe515ea2",
+    "source": {
+      "other": ":setting:`ALLOWED_HOSTS` validation is no longer disabled when running tests. If your application includes tests with custom host names, you must include those host names in :setting:`ALLOWED_HOSTS`. See :ref:`topics-testing-advanced-multiple-hosts`."
+    },
+    "target": {
+      "other": "Valideringen av :setting:`ALLOWED_HOSTS` är inte längre avstängd när tester körs. Om ditt program innehåller tester med egna värdnamn måste du ta med dem i :setting:`ALLOWED_HOSTS`. Se :ref:`topics-testing-advanced-multiple-hosts`."
+    },
+    "previous_target": {
+      "other": "valideringen av :setting:`ALLOWED_HOSTS` är inte längre inaktiverad när tester körs. Om ditt program innehåller tester med anpassade värdnamn måste du inkludera dessa värdnamn i :setting:`ALLOWED_HOSTS`. Se :ref:`topics-testing-advanced-multiple-hosts`."
+    },
+    "readback_verified": true
   }
 ]
