@@ -60435,5 +60435,83 @@
       "other": "Ett aggregat inom en ``values()``-sats tillämpas före andra argument inom samma ``values()``-sats. Om du behöver gruppera efter ett annat värde lägger du till det i en tidigare ``values()``-sats istället. Ett exempel:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d5f58fec43dd9e86655b4b593bc1c1f8",
+    "source": {
+      "other": "If you use a ``values()`` clause after an :meth:`extra` call, any fields defined by a ``select`` argument in the :meth:`extra` must be explicitly included in the ``values()`` call. Any :meth:`extra` call made after a ``values()`` call will have its extra selected fields ignored."
+    },
+    "target": {
+      "other": "Om du använder en ``values()``-sats efter ett :meth:`extra`-anrop måste alla fält som definieras av ett ``select``-argument i :meth:`extra` uttryckligen tas med i ``values()``-anropet. Vid alla :meth:`extra`-anrop efter ett ``values()``-anrop ignoreras de extra valda fälten."
+    },
+    "previous_target": {
+      "other": "Om du använder en ``values()``-sats efter ett :meth:`extra`-anrop måste alla fält som definieras av ett ``select``-argument i :meth:`extra` uttryckligen tas med i ``values()``-anropet. Alla :meth:`extra`-anrop som görs efter ett ``values()``-anrop får sina extra valda fält ignorerade."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1858d61e6eafada650fb121d77bd007e",
+    "source": {
+      "other": "It is useful when you know you're only going to need values from a small number of the available fields and you won't need the functionality of a model instance object. It's more efficient to select only the fields you need to use."
+    },
+    "target": {
+      "other": "Det är användbart när du vet att du bara behöver värden från ett litet antal av de tillgängliga fälten och inte behöver funktionerna hos en modellinstans. Det är effektivare att bara välja de fält du behöver."
+    },
+    "previous_target": {
+      "other": "Det är användbart när du vet att du bara kommer att behöva värden från ett litet antal av de tillgängliga fälten och du inte behöver funktionaliteten hos ett modellinstansobjekt. Det är mer effektivt att bara välja de fält som du behöver använda."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4c66a1d4855252f85a6a8a9b6201fdee",
+    "source": {
+      "other": "Finally, note that you can call ``filter()``, ``order_by()``, etc. after the ``values()`` call, that means that these two calls are identical::"
+    },
+    "target": {
+      "other": "Observera slutligen att du kan anropa ``filter()``, ``order_by()`` osv. efter ``values()``-anropet, vilket innebär att dessa två anrop är identiska::"
+    },
+    "previous_target": {
+      "other": "Slutligen, notera att du kan anropa ``filter()``, ``order_by()``, etc. efter ``values()``-anropet, vilket innebär att dessa två anrop är identiska::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:63a669d956e218b796a9cac739349092",
+    "source": {
+      "other": "The people who made Django prefer to put all the SQL-affecting methods first, followed (optionally) by any output-affecting methods (such as ``values()``), but it doesn't really matter. This is your chance to really flaunt your individualism."
+    },
+    "target": {
+      "other": "De som skapade Django föredrar att placera alla metoder som påverkar SQL först, följda (valfritt) av metoder som påverkar utdata (som ``values()``), men det spelar egentligen ingen roll. Här har du verkligen chansen att visa din individualism."
+    },
+    "previous_target": {
+      "other": "De som skapade Django föredrar att lägga alla SQL-påverkande metoder först, följt (eventuellt) av alla output-påverkande metoder (som ``values()``), men det spelar egentligen ingen roll. Det här är din chans att verkligen visa upp din individualism."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0a7f6dd8bc8dd859d363224b8c7de71d",
+    "source": {
+      "other": "Because :class:`~django.db.models.ManyToManyField` attributes and reverse relations can have multiple related rows, including these can have a multiplier effect on the size of your result set. This will be especially pronounced if you include multiple such fields in your ``values()`` query, in which case all possible combinations will be returned."
+    },
+    "target": {
+      "other": "Eftersom :class:`~django.db.models.ManyToManyField`-attribut och omvända relationer kan ha flera relaterade rader kan det leda till en mångdubbling av resultatmängdens storlek om de tas med. Detta märks särskilt om du tar med flera sådana fält i din ``values()``-fråga, då alla möjliga kombinationer returneras."
+    },
+    "previous_target": {
+      "other": "Eftersom :class:`~django.db.models.ManyToManyField`-attribut och omvända relationer kan ha flera relaterade rader, kan inkludering av dessa ha en multiplikatoreffekt på storleken på din resultatuppsättning. Detta kommer att vara särskilt uttalat om du inkluderar flera sådana fält i din ``values()``-fråga, i vilket fall alla möjliga kombinationer kommer att returneras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3d9f567007774f6579de1c4ea216905f",
+    "source": {
+      "other": "Due to the way the ``JSON_EXTRACT`` and ``JSON_TYPE`` SQL functions are implemented on SQLite, and lack of the ``BOOLEAN`` data type, ``values()`` will return ``True``, ``False``, and ``None`` instead of ``\"true\"``, ``\"false\"``, and ``\"null\"`` strings for :class:`~django.db.models.JSONField` key transforms."
+    },
+    "target": {
+      "other": "På grund av hur SQL-funktionerna ``JSON_EXTRACT`` och ``JSON_TYPE`` är implementerade i SQLite, och eftersom datatypen ``BOOLEAN`` saknas, returnerar ``values()`` ``True``, ``False`` och ``None`` i stället för strängarna ``\"true\"``, ``\"false\"`` och ``\"null\"`` vid nyckeltransformationer av :class:`~django.db.models.JSONField`."
+    },
+    "previous_target": {
+      "other": "På grund av hur SQL-funktionerna ``JSON_EXTRACT`` och ``JSON_TYPE`` implementeras i SQLite, och avsaknaden av datatypen ``BOOLEAN``, kommer ``values()`` att returnera ``True``, ``False`` och ``None`` istället för ``\"true\"``, ``\"false\"`` och ``\"null\"`` strängar för :class:`~django.db.models.JSONField` nyckelomvandlingar."
+    },
+    "readback_verified": true
   }
 ]
