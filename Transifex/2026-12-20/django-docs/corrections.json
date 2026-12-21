@@ -57692,5 +57692,57 @@
       "other": "Ett databasindex skapas automatiskt för ``ForeignKey``. Du kan inaktivera detta genom att sätta :attr:`~Field.db_index` till ``False``. Du kanske vill undvika kostnaden för ett index om du skapar en främmande nyckel för konsekvens i stället för sammanfogningar, eller om du skapar ett alternativt index, till exempel ett delindex eller ett index med flera kolumner."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4433ec5bab4eab4cbd3fdfd732a74314",
+    "source": {
+      "other": "Cascade deletes. Django emulates the behavior of the SQL constraint ``ON DELETE CASCADE`` and also deletes the object containing the :class:`ForeignKey`."
+    },
+    "target": {
+      "other": "Utför kaskadborttagning. Django efterliknar beteendet hos SQL-begränsningen ``ON DELETE CASCADE`` och tar även bort objektet som innehåller :class:`ForeignKey`."
+    },
+    "previous_target": {
+      "other": "Cascade raderar. Django emulerar beteendet hos SQL-begränsningen ``ON DELETE CASCADE`` och raderar även objektet som innehåller :class:`ForeignKey`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9ffa6af63d37ca369da310700e261243",
+    "source": {
+      "other": "Prevent deletion of the referenced object by raising :exc:`~django.db.models.ProtectedError`, a subclass of :exc:`django.db.IntegrityError`."
+    },
+    "target": {
+      "other": "Förhindra att det refererade objektet tas bort genom att utlösa :exc:`~django.db.models.ProtectedError`, en underklass till :exc:`django.db.IntegrityError`."
+    },
+    "previous_target": {
+      "other": "Förhindra radering av det refererade objektet genom att skapa :exc:`~django.db.models.ProtectedError`, en underklass av :exc:`django.db.IntegrityError`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:039ddce9b5e8b3e2cb4089a8650856f2",
+    "source": {
+      "other": "Prevent deletion of the referenced object by raising :exc:`~django.db.models.RestrictedError` (a subclass of :exc:`django.db.IntegrityError`). Unlike :attr:`PROTECT`, deletion of the referenced object is allowed if it also references a different object that is being deleted in the same operation, but via a :attr:`CASCADE` relationship."
+    },
+    "target": {
+      "other": "Förhindra att det refererade objektet tas bort genom att utlösa :exc:`~django.db.models.RestrictedError` (en underklass till :exc:`django.db.IntegrityError`). Till skillnad från :attr:`PROTECT` tillåts borttagning om det refererade objektet också refererar till ett annat objekt som tas bort i samma operation, men via en :attr:`CASCADE`-relation."
+    },
+    "previous_target": {
+      "other": "Förhindra radering av det refererade objektet genom att skapa :exc:`~django.db.models.RestrictedError` (en underklass av :exc:`django.db.IntegrityError`). Till skillnad från :attr:`PROTECT` är radering av det refererade objektet tillåtet om det också refererar till ett annat objekt som raderas i samma operation, men via en :attr:`CASCADE`-relation."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a0672a7c44a335646c6e157c73b48dad",
+    "source": {
+      "other": "``Artist`` can be deleted even if that implies deleting an ``Album`` which is referenced by a ``Song``, because ``Song`` also references ``Artist`` itself through a cascading relationship. For example:"
+    },
+    "target": {
+      "other": "``Artist`` kan tas bort även om det innebär att ett ``Album`` som en ``Song`` refererar till tas bort, eftersom ``Song`` också refererar till själva ``Artist`` genom en kaskadrelation. Till exempel:"
+    },
+    "previous_target": {
+      "other": "``Artist`` kan tas bort även om det innebär att ett ``Album`` som refereras av en ``Song`` måste tas bort, eftersom ``Song`` också refererar till ``Artist`` själv genom en kaskadrelation. Ett exempel:"
+    },
+    "readback_verified": true
   }
 ]
