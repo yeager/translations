@@ -67663,5 +67663,44 @@
       "other": "Den domän som ska användas när CSRF-kakan sätts. Detta kan vara användbart för att enkelt tillåta begäranden över underdomängränser som annars skulle uteslutas av det normala skyddet mot förfalskade begäranden mellan webbplatser. Värdet bör sättas till en sträng som ``\".example.com\"`` för att en POST-begäran från ett formulär på en underdomän ska accepteras av en vy från en annan underdomän."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:3262e2924afeb24cfbb809bb439ed74b",
+    "source": {
+      "other": "Please note that the presence of this setting does not imply that Django's CSRF protection is safe from cross-subdomain attacks by default - please see the :ref:`CSRF limitations <csrf-limitations>` section."
+    },
+    "target": {
+      "other": "Observera att inställningen inte i sig innebär att Djangos CSRF-skydd som standard är skyddat mot attacker mellan underdomäner. Se avsnittet :ref:`CSRF-begränsningar <csrf-limitations>`."
+    },
+    "previous_target": {
+      "other": "Observera att närvaron av denna inställning inte innebär att Djangos CSRF-skydd är säkert från attacker över subdomäner som standard - se avsnittet :ref:`CSRF-begränsningar <csrf-limitations>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:95a80bd8bd69a242ce6ff49417be0871",
+    "source": {
+      "other": "Whether to use ``HttpOnly`` flag on the CSRF cookie. If this is set to ``True``, client-side JavaScript will not be able to access the CSRF cookie."
+    },
+    "target": {
+      "other": "Anger om CSRF-cookien ska ha flaggan ``HttpOnly``. Om värdet är ``True`` kan JavaScript på klientsidan inte komma åt cookien."
+    },
+    "previous_target": {
+      "other": "Om flaggan ``HttpOnly`` ska användas för CSRF-cookien. Om denna är inställd på ``True`` kommer JavaScript på klientsidan inte att kunna komma åt CSRF-cookien."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:71e1fe3048e292e0ac7b91bbd11fe6ca",
+    "source": {
+      "other": "Designating the CSRF cookie as ``HttpOnly`` doesn't offer any practical protection because CSRF is only to protect against cross-domain attacks. If an attacker can read the cookie via JavaScript, they're already on the same domain as far as the browser knows, so they can do anything they like anyway. (XSS is a much bigger hole than CSRF.)"
+    },
+    "target": {
+      "other": "Att ange ``HttpOnly`` för CSRF-cookien ger inget praktiskt skydd, eftersom CSRF-skyddet bara ska skydda mot attacker över domängränser. Om en angripare kan läsa cookien via JavaScript befinner sig angriparen redan på samma domän enligt webbläsaren och kan ändå göra vad den vill. (XSS är en mycket större säkerhetsbrist än CSRF.)"
+    },
+    "previous_target": {
+      "other": "Att beteckna CSRF-cookien som ``HttpOnly`` ger inget praktiskt skydd eftersom CSRF endast är till för att skydda mot attacker över domängränser. Om en angripare kan läsa cookien via JavaScript är de redan på samma domän så vitt webbläsaren vet, så de kan göra vad de vill ändå. (XSS är ett mycket större hål än CSRF.)"
+    },
+    "readback_verified": true
   }
 ]
