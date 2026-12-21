@@ -491,3 +491,106 @@ Frågan som ska ställas
 Den första kodbiten att köra (om svaret på frågan är ja)
 Den andra kodbiten att köra (om svaret på frågan är nej)
 I programspråk representeras ja vanligtvis av `true` och nej av `false`. Vi behöver alltså hitta en fråga som ger svaret `true` eller `false`, och det är precis vad `one_in` gör.
+Lägg märke till att det första alternativet står mellan `if` och `else` och det andra mellan `else` och `end`. Precis som i block med do/end kan du ha flera kodrader på båda ställena. Till exempel:
+loop do
+  if one_in(2)
+    sample :drum_heavy_kick
+    sleep 0.5
+  else
+    sample :drum_cymbal_closed
+    sleep 0.25
+  end
+  
+end
+Nu väntar vi olika länge beroende på vilket alternativ som väljs.
+Enkel if-sats
+Ibland vill du bara köra en enda kodrad om ett visst villkor är uppfyllt. Det går genom att sätta `if` och sedan villkoret sist på raden. Till exempel:
+use_synth :dsaw
+loop do
+  play 50, amp: 0.3, release: 2
+  play 53, amp: 0.3, release: 2 if one_in(2)
+  play 57, amp: 0.3, release: 2 if one_in(3)
+  play 60, amp: 0.3, release: 2 if one_in(4)
+  sleep 1.5
+end
+Det här spelar ackord med olika antal toner. Varje ton har en egen sannolikhet att spelas.
+5.4 Trådar
+Trådar
+Du har gjort en grym basgång och ett fett beat. Hur spelar du dem samtidigt? En lösning är att väva ihop dem för hand. Spela lite bas, sedan lite trummor och sedan mer bas … Men snart blir tajmningen svår att hålla reda på, särskilt när du lägger till fler delar.
+Tänk om Sonic Pi kunde väva ihop dem åt dig automatiskt? Det kan det, med hjälp av något som kallas en *tråd*.
+Oändliga loopar
+För att hålla exemplet enkelt får du föreställa dig att det här är ett fett beat och en grym basgång:
+loop do
+  sample :drum_heavy_kick
+  sleep 1
+end
+loop do
+  use_synth :fm
+  play 40, release: 0.2
+  sleep 0.5
+end
+Som vi redan har sett är loopar som *svarta hål* för programmet. När det väl går in i en loop kommer det aldrig ut förrän du trycker på stopp. Hur spelar vi båda looparna samtidigt? Vi måste tala om för Sonic Pi att vi vill starta något samtidigt som resten av koden körs. Det är här trådar kommer till undsättning.
+Trådar till undsättning
+in_thread do
+  loop do
+    sample :drum_heavy_kick
+    sleep 1
+  end
+end
+loop do
+  use_synth :fm
+  play 40, release: 0.2
+  sleep 0.5
+end
+Genom att lägga den första loopen i ett do/end-block med `in_thread` säger vi åt Sonic Pi att köra blockets innehåll *precis samtidigt* som nästa sats efter blocket, som här är den andra loopen. Prova så hör du hur trummorna och basgången vävs ihop!
+Men tänk om vi vill lägga till en synt ovanpå? Något i stil med:
+in_thread do
+  loop do
+    sample :drum_heavy_kick
+    sleep 1
+  end
+end
+loop do
+  use_synth :fm
+  play 40, release: 0.2
+  sleep 0.5
+end
+loop do
+  use_synth :zawa
+  play 52, release: 2.5, phase: 2, amp: 0.5
+  sleep 2
+end
+Nu har vi samma problem som förut. Den första loopen spelas samtidigt som den andra tack vare `in_thread`. Men *den tredje loopen nås aldrig*. Vi behöver alltså en tråd till:
+in_thread do
+  loop do
+    sample :drum_heavy_kick
+    sleep 1
+  end
+end
+in_thread do
+  loop do
+    use_synth :fm
+    play 40, release: 0.2
+    sleep 0.5
+  end
+end
+loop do
+  use_synth :zawa
+  play 52, release: 2.5, phase: 2, amp: 0.5
+  sleep 2
+end
+Körningar som trådar
+Det kanske överraskar dig att du faktiskt skapar en ny tråd för koden varje gång du trycker på knappen Kör. Därför läggs ljuden ovanpå varandra om du trycker flera gånger. Eftersom körningarna själva är trådar väver de automatiskt ihop ljuden åt dig.
+Räckvidd
+När du lär dig behärska Sonic Pi märker du att trådar är de viktigaste byggstenarna för din musik. En viktig uppgift för dem är att hålla *aktuella inställningar* åtskilda mellan trådarna. Vad betyder det? När du byter synt med `use_synth` byter du bara synt i den *aktuella tråden*. Ingen annan tråd får sin synt utbytt. Vi ser hur det fungerar:
+play 50
+sleep 1
+in_thread do
+  use_synth :tb303
+  play 50
+end
+sleep 1
+play 50
+Märkte du att det mittersta ljudet skilde sig från de andra? Satsen `use_synth` påverkade bara tråden den fanns i och inte den yttre huvudtråden.
+Arv
+När du skapar en ny tråd med `in_thread` ärver den automatiskt alla aktuella inställningar från den befintliga tråden. Vi tittar på det:

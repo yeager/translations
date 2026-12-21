@@ -1556,3 +1556,196 @@
 +++ 7054684 (sv)
 @@ -0,0 +1 @@
 +I programspråk representeras ja vanligtvis av `true` och nej av `false`. Vi behöver alltså hitta en fråga som ger svaret `true` eller `false`, och det är precis vad `one_in` gör.
+--- 7054685
++++ 7054685 (sv)
+@@ -0,0 +1 @@
++Lägg märke till att det första alternativet står mellan `if` och `else` och det andra mellan `else` och `end`. Precis som i block med do/end kan du ha flera kodrader på båda ställena. Till exempel:
+--- 7054686
++++ 7054686 (sv)
+@@ -0,0 +1,10 @@
++loop do
++  if one_in(2)
++    sample :drum_heavy_kick
++    sleep 0.5
++  else
++    sample :drum_cymbal_closed
++    sleep 0.25
++  end
++  
++end
+--- 7054687
++++ 7054687 (sv)
+@@ -0,0 +1 @@
++Nu väntar vi olika länge beroende på vilket alternativ som väljs.
+--- 7054688
++++ 7054688 (sv)
+@@ -0,0 +1 @@
++Enkel if-sats
+--- 7054689
++++ 7054689 (sv)
+@@ -0,0 +1 @@
++Ibland vill du bara köra en enda kodrad om ett visst villkor är uppfyllt. Det går genom att sätta `if` och sedan villkoret sist på raden. Till exempel:
+--- 7054690
++++ 7054690 (sv)
+@@ -0,0 +1,8 @@
++use_synth :dsaw
++loop do
++  play 50, amp: 0.3, release: 2
++  play 53, amp: 0.3, release: 2 if one_in(2)
++  play 57, amp: 0.3, release: 2 if one_in(3)
++  play 60, amp: 0.3, release: 2 if one_in(4)
++  sleep 1.5
++end
+--- 7054691
++++ 7054691 (sv)
+@@ -0,0 +1 @@
++Det här spelar ackord med olika antal toner. Varje ton har en egen sannolikhet att spelas.
+--- 7054692
++++ 7054692 (sv)
+@@ -0,0 +1 @@
++5.4 Trådar
+--- 7054693
++++ 7054693 (sv)
+@@ -0,0 +1 @@
++Trådar
+--- 7054694
++++ 7054694 (sv)
+@@ -0,0 +1 @@
++Du har gjort en grym basgång och ett fett beat. Hur spelar du dem samtidigt? En lösning är att väva ihop dem för hand. Spela lite bas, sedan lite trummor och sedan mer bas … Men snart blir tajmningen svår att hålla reda på, särskilt när du lägger till fler delar.
+--- 7054695
++++ 7054695 (sv)
+@@ -0,0 +1 @@
++Tänk om Sonic Pi kunde väva ihop dem åt dig automatiskt? Det kan det, med hjälp av något som kallas en *tråd*.
+--- 7054696
++++ 7054696 (sv)
+@@ -0,0 +1 @@
++Oändliga loopar
+--- 7054697
++++ 7054697 (sv)
+@@ -0,0 +1 @@
++För att hålla exemplet enkelt får du föreställa dig att det här är ett fett beat och en grym basgång:
+--- 7054698
++++ 7054698 (sv)
+@@ -0,0 +1,9 @@
++loop do
++  sample :drum_heavy_kick
++  sleep 1
++end
++loop do
++  use_synth :fm
++  play 40, release: 0.2
++  sleep 0.5
++end
+--- 7054699
++++ 7054699 (sv)
+@@ -0,0 +1 @@
++Som vi redan har sett är loopar som *svarta hål* för programmet. När det väl går in i en loop kommer det aldrig ut förrän du trycker på stopp. Hur spelar vi båda looparna samtidigt? Vi måste tala om för Sonic Pi att vi vill starta något samtidigt som resten av koden körs. Det är här trådar kommer till undsättning.
+--- 7054700
++++ 7054700 (sv)
+@@ -0,0 +1 @@
++Trådar till undsättning
+--- 7054701
++++ 7054701 (sv)
+@@ -0,0 +1,11 @@
++in_thread do
++  loop do
++    sample :drum_heavy_kick
++    sleep 1
++  end
++end
++loop do
++  use_synth :fm
++  play 40, release: 0.2
++  sleep 0.5
++end
+--- 7054702
++++ 7054702 (sv)
+@@ -0,0 +1 @@
++Genom att lägga den första loopen i ett do/end-block med `in_thread` säger vi åt Sonic Pi att köra blockets innehåll *precis samtidigt* som nästa sats efter blocket, som här är den andra loopen. Prova så hör du hur trummorna och basgången vävs ihop!
+--- 7054703
++++ 7054703 (sv)
+@@ -0,0 +1 @@
++Men tänk om vi vill lägga till en synt ovanpå? Något i stil med:
+--- 7054704
++++ 7054704 (sv)
+@@ -0,0 +1,16 @@
++in_thread do
++  loop do
++    sample :drum_heavy_kick
++    sleep 1
++  end
++end
++loop do
++  use_synth :fm
++  play 40, release: 0.2
++  sleep 0.5
++end
++loop do
++  use_synth :zawa
++  play 52, release: 2.5, phase: 2, amp: 0.5
++  sleep 2
++end
+--- 7054705
++++ 7054705 (sv)
+@@ -0,0 +1 @@
++Nu har vi samma problem som förut. Den första loopen spelas samtidigt som den andra tack vare `in_thread`. Men *den tredje loopen nås aldrig*. Vi behöver alltså en tråd till:
+--- 7054706
++++ 7054706 (sv)
+@@ -0,0 +1,18 @@
++in_thread do
++  loop do
++    sample :drum_heavy_kick
++    sleep 1
++  end
++end
++in_thread do
++  loop do
++    use_synth :fm
++    play 40, release: 0.2
++    sleep 0.5
++  end
++end
++loop do
++  use_synth :zawa
++  play 52, release: 2.5, phase: 2, amp: 0.5
++  sleep 2
++end
+--- 7054707
++++ 7054707 (sv)
+@@ -0,0 +1 @@
++Körningar som trådar
+--- 7054708
++++ 7054708 (sv)
+@@ -0,0 +1 @@
++Det kanske överraskar dig att du faktiskt skapar en ny tråd för koden varje gång du trycker på knappen Kör. Därför läggs ljuden ovanpå varandra om du trycker flera gånger. Eftersom körningarna själva är trådar väver de automatiskt ihop ljuden åt dig.
+--- 7054709
++++ 7054709 (sv)
+@@ -0,0 +1 @@
++Räckvidd
+--- 7054710
++++ 7054710 (sv)
+@@ -0,0 +1 @@
++När du lär dig behärska Sonic Pi märker du att trådar är de viktigaste byggstenarna för din musik. En viktig uppgift för dem är att hålla *aktuella inställningar* åtskilda mellan trådarna. Vad betyder det? När du byter synt med `use_synth` byter du bara synt i den *aktuella tråden*. Ingen annan tråd får sin synt utbytt. Vi ser hur det fungerar:
+--- 7054711
++++ 7054711 (sv)
+@@ -0,0 +1,8 @@
++play 50
++sleep 1
++in_thread do
++  use_synth :tb303
++  play 50
++end
++sleep 1
++play 50
+--- 7054712
++++ 7054712 (sv)
+@@ -0,0 +1 @@
++Märkte du att det mittersta ljudet skilde sig från de andra? Satsen `use_synth` påverkade bara tråden den fanns i och inte den yttre huvudtråden.
+--- 7054713
++++ 7054713 (sv)
+@@ -0,0 +1 @@
++Arv
+--- 7054714
++++ 7054714 (sv)
+@@ -0,0 +1 @@
++När du skapar en ny tråd med `in_thread` ärver den automatiskt alla aktuella inställningar från den befintliga tråden. Vi tittar på det:

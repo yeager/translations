@@ -4613,5 +4613,395 @@
     "new": [
       "I programspråk representeras ja vanligtvis av `true` och nej av `false`. Vi behöver alltså hitta en fråga som ger svaret `true` eller `false`, och det är precis vad `one_in` gör."
     ]
+  },
+  {
+    "id": 7054685,
+    "context": "7054685",
+    "source": [
+      "Notice how the first choice is wrapped between the `if` and the `else` and the second choice is wrapped between the `else` and the `end`. Just like do/end blocks you can put multiple lines of code in either place. For example:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägg märke till att det första alternativet står mellan `if` och `else` och det andra mellan `else` och `end`. Precis som i block med do/end kan du ha flera kodrader på båda ställena. Till exempel:"
+    ]
+  },
+  {
+    "id": 7054686,
+    "context": "7054686",
+    "source": [
+      "loop do\n  if one_in(2)\n    sample :drum_heavy_kick\n    sleep 0.5\n  else\n    sample :drum_cymbal_closed\n    sleep 0.25\n  end\n  \nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "loop do\n  if one_in(2)\n    sample :drum_heavy_kick\n    sleep 0.5\n  else\n    sample :drum_cymbal_closed\n    sleep 0.25\n  end\n  \nend"
+    ]
+  },
+  {
+    "id": 7054687,
+    "context": "7054687",
+    "source": [
+      "This time we're sleeping for a different amount of time depending on which choice we make."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu väntar vi olika länge beroende på vilket alternativ som väljs."
+    ]
+  },
+  {
+    "id": 7054688,
+    "context": "7054688",
+    "source": [
+      "Simple if"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Enkel if-sats"
+    ]
+  },
+  {
+    "id": 7054689,
+    "context": "7054689",
+    "source": [
+      "Sometimes you want to optionally execute just one line of code. This is possible by placing `if` and then the question at the end. For example:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ibland vill du bara köra en enda kodrad om ett visst villkor är uppfyllt. Det går genom att sätta `if` och sedan villkoret sist på raden. Till exempel:"
+    ]
+  },
+  {
+    "id": 7054690,
+    "context": "7054690",
+    "source": [
+      "use_synth :dsaw\nloop do\n  play 50, amp: 0.3, release: 2\n  play 53, amp: 0.3, release: 2 if one_in(2)\n  play 57, amp: 0.3, release: 2 if one_in(3)\n  play 60, amp: 0.3, release: 2 if one_in(4)\n  sleep 1.5\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "use_synth :dsaw\nloop do\n  play 50, amp: 0.3, release: 2\n  play 53, amp: 0.3, release: 2 if one_in(2)\n  play 57, amp: 0.3, release: 2 if one_in(3)\n  play 60, amp: 0.3, release: 2 if one_in(4)\n  sleep 1.5\nend"
+    ]
+  },
+  {
+    "id": 7054691,
+    "context": "7054691",
+    "source": [
+      "This will play chords of different numbers with the chance of each note playing having a different probability."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här spelar ackord med olika antal toner. Varje ton har en egen sannolikhet att spelas."
+    ]
+  },
+  {
+    "id": 7054692,
+    "context": "7054692",
+    "source": [
+      "5.4 Threads"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "5.4 Trådar"
+    ]
+  },
+  {
+    "id": 7054693,
+    "context": "7054693",
+    "source": [
+      "Threads"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Trådar"
+    ]
+  },
+  {
+    "id": 7054694,
+    "context": "7054694",
+    "source": [
+      "So you've made your killer bassline and a phat beat. How do you play them at the same time? One solution is to weave them together manually - play some bass, then a bit of drums, then more bass... However, the timing soon gets hard to think about, especially when you start weaving in more elements."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du har gjort en grym basgång och ett fett beat. Hur spelar du dem samtidigt? En lösning är att väva ihop dem för hand. Spela lite bas, sedan lite trummor och sedan mer bas … Men snart blir tajmningen svår att hålla reda på, särskilt när du lägger till fler delar."
+    ]
+  },
+  {
+    "id": 7054695,
+    "context": "7054695",
+    "source": [
+      "What if Sonic Pi could weave things for you automatically? Well, it can, and you do it with a special thing called a *thread*."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tänk om Sonic Pi kunde väva ihop dem åt dig automatiskt? Det kan det, med hjälp av något som kallas en *tråd*."
+    ]
+  },
+  {
+    "id": 7054696,
+    "context": "7054696",
+    "source": [
+      "Infinite Loops"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Oändliga loopar"
+    ]
+  },
+  {
+    "id": 7054697,
+    "context": "7054697",
+    "source": [
+      "To keep this example simple, you'll have to imagine that this is a phat beat and a killer bassline:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För att hålla exemplet enkelt får du föreställa dig att det här är ett fett beat och en grym basgång:"
+    ]
+  },
+  {
+    "id": 7054698,
+    "context": "7054698",
+    "source": [
+      "loop do\n  sample :drum_heavy_kick\n  sleep 1\nend\nloop do\n  use_synth :fm\n  play 40, release: 0.2\n  sleep 0.5\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "loop do\n  sample :drum_heavy_kick\n  sleep 1\nend\nloop do\n  use_synth :fm\n  play 40, release: 0.2\n  sleep 0.5\nend"
+    ]
+  },
+  {
+    "id": 7054699,
+    "context": "7054699",
+    "source": [
+      "As we've discussed previously, loops are like *black holes* for the program. Once you enter a loop you can never exit from it until you hit stop. How do we play both loops at the same time? We have to tell Sonic Pi that we want to start something at the same time as the rest of the code. This is where threads come to the rescue."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Som vi redan har sett är loopar som *svarta hål* för programmet. När det väl går in i en loop kommer det aldrig ut förrän du trycker på stopp. Hur spelar vi båda looparna samtidigt? Vi måste tala om för Sonic Pi att vi vill starta något samtidigt som resten av koden körs. Det är här trådar kommer till undsättning."
+    ]
+  },
+  {
+    "id": 7054700,
+    "context": "7054700",
+    "source": [
+      "Threads to the Rescue"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Trådar till undsättning"
+    ]
+  },
+  {
+    "id": 7054701,
+    "context": "7054701",
+    "source": [
+      "in_thread do\n  loop do\n    sample :drum_heavy_kick\n    sleep 1\n  end\nend\nloop do\n  use_synth :fm\n  play 40, release: 0.2\n  sleep 0.5\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "in_thread do\n  loop do\n    sample :drum_heavy_kick\n    sleep 1\n  end\nend\nloop do\n  use_synth :fm\n  play 40, release: 0.2\n  sleep 0.5\nend"
+    ]
+  },
+  {
+    "id": 7054702,
+    "context": "7054702",
+    "source": [
+      "By wrapping the first loop in an `in_thread` do/end block we tell Sonic Pi to run the contents of the do/end block at *exactly* the same time as the next statement after the do/end block (which happens to be the second loop). Try it and you'll hear both the drums and the bassline weaved together!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Genom att lägga den första loopen i ett do/end-block med `in_thread` säger vi åt Sonic Pi att köra blockets innehåll *precis samtidigt* som nästa sats efter blocket, som här är den andra loopen. Prova så hör du hur trummorna och basgången vävs ihop!"
+    ]
+  },
+  {
+    "id": 7054703,
+    "context": "7054703",
+    "source": [
+      "Now, what if we wanted to add a synth on top. Something like:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Men tänk om vi vill lägga till en synt ovanpå? Något i stil med:"
+    ]
+  },
+  {
+    "id": 7054704,
+    "context": "7054704",
+    "source": [
+      "in_thread do\n  loop do\n    sample :drum_heavy_kick\n    sleep 1\n  end\nend\nloop do\n  use_synth :fm\n  play 40, release: 0.2\n  sleep 0.5\nend\nloop do\n  use_synth :zawa\n  play 52, release: 2.5, phase: 2, amp: 0.5\n  sleep 2\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "in_thread do\n  loop do\n    sample :drum_heavy_kick\n    sleep 1\n  end\nend\nloop do\n  use_synth :fm\n  play 40, release: 0.2\n  sleep 0.5\nend\nloop do\n  use_synth :zawa\n  play 52, release: 2.5, phase: 2, amp: 0.5\n  sleep 2\nend"
+    ]
+  },
+  {
+    "id": 7054705,
+    "context": "7054705",
+    "source": [
+      "Now we have the same problem as before. The first loop is played at the same time as the second loop due to the `in_thread`. However, *the third loop is never reached*. We therefore need another thread:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Nu har vi samma problem som förut. Den första loopen spelas samtidigt som den andra tack vare `in_thread`. Men *den tredje loopen nås aldrig*. Vi behöver alltså en tråd till:"
+    ]
+  },
+  {
+    "id": 7054706,
+    "context": "7054706",
+    "source": [
+      "in_thread do\n  loop do\n    sample :drum_heavy_kick\n    sleep 1\n  end\nend\nin_thread do\n  loop do\n    use_synth :fm\n    play 40, release: 0.2\n    sleep 0.5\n  end\nend\nloop do\n  use_synth :zawa\n  play 52, release: 2.5, phase: 2, amp: 0.5\n  sleep 2\nend"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "in_thread do\n  loop do\n    sample :drum_heavy_kick\n    sleep 1\n  end\nend\nin_thread do\n  loop do\n    use_synth :fm\n    play 40, release: 0.2\n    sleep 0.5\n  end\nend\nloop do\n  use_synth :zawa\n  play 52, release: 2.5, phase: 2, amp: 0.5\n  sleep 2\nend"
+    ]
+  },
+  {
+    "id": 7054707,
+    "context": "7054707",
+    "source": [
+      "Runs as threads"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Körningar som trådar"
+    ]
+  },
+  {
+    "id": 7054708,
+    "context": "7054708",
+    "source": [
+      "What may surprise you is that when you press the Run button, you're actually creating a new thread for the code to run. This is why pressing it multiple times will layer sounds over each other. As the runs themselves are threads, they will automatically weave the sounds together for you."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det kanske överraskar dig att du faktiskt skapar en ny tråd för koden varje gång du trycker på knappen Kör. Därför läggs ljuden ovanpå varandra om du trycker flera gånger. Eftersom körningarna själva är trådar väver de automatiskt ihop ljuden åt dig."
+    ]
+  },
+  {
+    "id": 7054709,
+    "context": "7054709",
+    "source": [
+      "Scope"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Räckvidd"
+    ]
+  },
+  {
+    "id": 7054710,
+    "context": "7054710",
+    "source": [
+      "As you learn how to master Sonic Pi, you'll learn that threads are the most important building blocks for your music. One of the important jobs they have is to isolate the notion of *current settings* from other threads. What does this mean? Well, when you switch synths using `use_synth` you're actually just switching the synth in the *current thread* - no other thread will have their synth switched. Let's see this in action:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du lär dig behärska Sonic Pi märker du att trådar är de viktigaste byggstenarna för din musik. En viktig uppgift för dem är att hålla *aktuella inställningar* åtskilda mellan trådarna. Vad betyder det? När du byter synt med `use_synth` byter du bara synt i den *aktuella tråden*. Ingen annan tråd får sin synt utbytt. Vi ser hur det fungerar:"
+    ]
+  },
+  {
+    "id": 7054711,
+    "context": "7054711",
+    "source": [
+      "play 50\nsleep 1\nin_thread do\n  use_synth :tb303\n  play 50\nend\nsleep 1\nplay 50"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "play 50\nsleep 1\nin_thread do\n  use_synth :tb303\n  play 50\nend\nsleep 1\nplay 50"
+    ]
+  },
+  {
+    "id": 7054712,
+    "context": "7054712",
+    "source": [
+      "Notice how the middle sound was different to the others? The `use_synth` statement only affected the thread it was in and not the outer main run thread."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Märkte du att det mittersta ljudet skilde sig från de andra? Satsen `use_synth` påverkade bara tråden den fanns i och inte den yttre huvudtråden."
+    ]
+  },
+  {
+    "id": 7054713,
+    "context": "7054713",
+    "source": [
+      "Inheritance"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Arv"
+    ]
+  },
+  {
+    "id": 7054714,
+    "context": "7054714",
+    "source": [
+      "When you create a new thread with `in_thread`, the new thread will automatically inherit all of the current settings from the current thread. Let's see that:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du skapar en ny tråd med `in_thread` ärver den automatiskt alla aktuella inställningar från den befintliga tråden. Vi tittar på det:"
+    ]
   }
 ]
