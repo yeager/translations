@@ -11217,5 +11217,135 @@
       "other": "Django innehåller två funktioner som rapporterar fel via e-post: :class:`.AdminEmailHandler` och :class:`.BrokenLinkEmailsMiddleware`. I tidigare versioner använde dessa funktioner det föråldrade argumentet :ref:`fail_silently <migrating-to-mailers-fail-silently>`. Från och med Django 2028 – eller så snart inställningen :setting:`MAILERS` har definierats – använder funktionerna inte längre ``fail_silently`` och ignorerar därför inte längre vissa fel som är specifika för e-postbackendar."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f985a41692644a69acabd72ccdaefea9",
+    "source": {
+      "other": "How to create CSV output"
+    },
+    "target": {
+      "other": "Så skapar du CSV-utdata"
+    },
+    "previous_target": {
+      "other": "Hur man skapar CSV-utdata"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4596d3bfa818954ffa8b2be456454686",
+    "source": {
+      "other": "This document explains how to output CSV (Comma Separated Values) dynamically using Django views. To do this, you can either use the Python CSV library or the Django template system."
+    },
+    "target": {
+      "other": "Det här dokumentet förklarar hur du genererar CSV (kommaseparerade värden) dynamiskt med Django-vyer. Du kan använda antingen Pythons CSV-bibliotek eller Djangos mallsystem."
+    },
+    "previous_target": {
+      "other": "Detta dokument förklarar hur man dynamiskt skriver ut CSV (Comma Separated Values) med hjälp av Django-vyer. För att göra detta kan du antingen använda Pythons CSV-bibliotek eller Djangos mallsystem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:049e1a7d30dc5e82d0bd6f24674ba396",
+    "source": {
+      "other": "Python comes with a CSV library, :mod:`csv`. The key to using it with Django is that the :mod:`csv` module's CSV-creation capability acts on file-like objects, and Django's :class:`~django.http.HttpResponse` objects are file-like objects."
+    },
+    "target": {
+      "other": "Python har ett CSV-bibliotek, :mod:`csv`. Det kan användas med Django eftersom :mod:`csv` kan skapa CSV genom att skriva till fil­liknande objekt och Djangos :class:`~django.http.HttpResponse` är ett sådant objekt."
+    },
+    "previous_target": {
+      "other": "Python levereras med ett CSV-bibliotek, :mod:`csv`. Nyckeln till att använda det med Django är att :mod:`csv`-modulens CSV-skapande kapacitet fungerar på filliknande objekt, och Djangos :class:`~django.http.HttpResponse`-objekt är filliknande objekt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:734a329800f0d1dd8d929936a9664b41",
+    "source": {
+      "other": "The response gets a special MIME type, :mimetype:`text/csv`. This tells browsers that the document is a CSV file, rather than an HTML file. If you leave this off, browsers will probably interpret the output as HTML, which will result in ugly, scary gobbledygook in the browser window."
+    },
+    "target": {
+      "other": "Svaret får en särskild MIME-typ, :mimetype:`text/csv`. Det talar om för webbläsarna att dokumentet är en CSV-fil och inte en HTML-fil. Utan den uppgiften tolkar webbläsarna troligen utdata som HTML, vilket kan ge obegriplig text i webbläsarfönstret."
+    },
+    "previous_target": {
+      "other": "Svaret får en speciell MIME-typ, :mimetype:`text/csv`. Detta talar om för webbläsarna att dokumentet är en CSV-fil, snarare än en HTML-fil. Om du utelämnar detta kommer webbläsarna förmodligen att tolka utdata som HTML, vilket resulterar i ful, skrämmande gobbledygook i webbläsarfönstret."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:734e9e536579885f91f805224fcd2448",
+    "source": {
+      "other": "The response gets an additional ``Content-Disposition`` header, which contains the name of the CSV file. This filename is arbitrary; call it whatever you want. It'll be used by browsers in the \"Save as...\" dialog, etc."
+    },
+    "target": {
+      "other": "Svaret får ett extra huvud, ``Content-Disposition``, som innehåller CSV-filens namn. Du väljer själv filnamnet. Webbläsarna använder det bland annat i dialogrutan ”Spara som”."
+    },
+    "previous_target": {
+      "other": "Svaret får ytterligare en ``Content-Disposition`` header, som innehåller namnet på CSV-filen. Detta filnamn är godtyckligt; kalla det vad du vill. Det kommer att användas av webbläsare i dialogrutan \"Spara som...\" etc."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:6fa7689869ee8a8e53a6b98dc7b55b54",
+    "source": {
+      "other": "You can hook into the CSV-generation API by passing ``response`` as the first argument to ``csv.writer``. The ``csv.writer`` function expects a file-like object, and :class:`~django.http.HttpResponse` objects fit the bill."
+    },
+    "target": {
+      "other": "Du kan använda gränssnittet för CSV-generering genom att skicka ``response`` som första argument till ``csv.writer``. Funktionen förväntar sig ett filliknande objekt, vilket :class:`~django.http.HttpResponse` är."
+    },
+    "previous_target": {
+      "other": "Du kan koppla in dig på CSV-generering API genom att skicka ``response`` som det första argumentet till ``csv.writer``. Funktionen ``csv.writer`` förväntar sig ett filliknande objekt, och :class:`~django.http.HttpResponse`-objekt passar bra."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:188c7348f63e90b30b8b6f782917130a",
+    "source": {
+      "other": "Streaming large CSV files"
+    },
+    "target": {
+      "other": "Strömma stora CSV-filer"
+    },
+    "previous_target": {
+      "other": "Streaming av stora CSV-filer"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:27411f981a0ab19d3f6bf4fcc2e34acf",
+    "source": {
+      "other": "In this example, we make full use of Python generators to efficiently handle the assembly and transmission of a large CSV file. Rows are batched together to reduce HTTP overhead and improve compression efficiency when used with :class:`~django.middleware.gzip.GZipMiddleware`::"
+    },
+    "target": {
+      "other": "I det här exemplet använder vi Python-generatorer för att effektivt sammanställa och överföra en stor CSV-fil. Raderna grupperas för att minska HTTP-påslaget och förbättra komprimeringen vid användning med :class:`~django.middleware.gzip.GZipMiddleware`::"
+    },
+    "previous_target": {
+      "other": "I detta exempel använder vi Python-generatorer fullt ut för att effektivt hantera sammansättning och överföring av en stor CSV-fil. Rader grupperas för att minska HTTP-overhead och förbättra komprimeringseffektiviteten när :class:`~django.middleware.gzip.GZipMiddleware` används::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f67eba1a6e9fb979ceb3658567c13e3e",
+    "source": {
+      "other": "Alternatively, you can use the :doc:`Django template system </topics/templates>` to generate CSV. This is lower-level than using the convenient Python :mod:`csv` module, but the solution is presented here for completeness."
+    },
+    "target": {
+      "other": "Du kan också generera CSV med :doc:`Djangos mallsystem </topics/templates>`. Det ger mindre direkt kontroll än Pythons smidiga :mod:`csv`-modul, men lösningen finns med för fullständighetens skull."
+    },
+    "previous_target": {
+      "other": "Alternativt kan du använda :doc:`Django mallsystem </topics/templates>` för att generera CSV. Detta är på en lägre nivå än att använda den praktiska Python :mod:`csv`-modulen, men lösningen presenteras här för fullständighetens skull."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:6c5917c272b7e4d725f2a9237af01278",
+    "source": {
+      "other": "The only difference between this example and the previous example is that this one uses template loading instead of the CSV module. The rest of the code -- such as the ``content_type='text/csv'`` -- is the same."
+    },
+    "target": {
+      "other": "Den enda skillnaden mot det föregående exemplet är att det här använder inläsning av mallar i stället för CSV-modulen. Resten av koden, till exempel ``content_type='text/csv'``, är densamma."
+    },
+    "previous_target": {
+      "other": "Den enda skillnaden mellan det här exemplet och det föregående är att det här exemplet använder template loading i stället för CSV-modulen. Resten av koden - till exempel ``content_type='text/csv'`` - är densamma."
+    },
+    "readback_verified": true
   }
 ]
