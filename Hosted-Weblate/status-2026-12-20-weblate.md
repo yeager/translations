@@ -594,3 +594,7 @@ Program 72, metadata 14 och Wear OS 1 verifierade. En metadatasträng kortades f
 ## pacstall
 
 222 svenska strängar verifierade på servern. Struktur och printf-parametrar kontrollerade tillsammans med l10n-lint, hunspell-sv, svlang och TBX.
+
+## klipper
+
+Features 3 och config_reference 11 verifierade. Markdown-länkar, kod, struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
