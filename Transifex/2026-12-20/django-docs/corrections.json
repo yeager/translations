@@ -61618,5 +61618,135 @@
       "other": "På samma sätt är det inte meningsfullt att anropa ``defer()`` (eller motsvarigheten :meth:`only`) med ett argument från en aggregering (t.ex. med resultatet av :meth:`annotate`): om du gör det utlöses ett undantag. De aggregerade värdena hämtas alltid till den resulterande frågeuppsättningen."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:036ea6e62e9fb4d309d6c7c0c1dbca1c",
+    "source": {
+      "other": "The ``defer()`` method (and its cousin, :meth:`only`, below) are only for advanced use-cases. They provide an optimization for when you have analyzed your queries closely and understand *exactly* what information you need and have measured that the difference between returning the fields you need and the full set of fields for the model will be significant."
+    },
+    "target": {
+      "other": "Metoden ``defer()`` och dess motsvarighet :meth:`only` nedan är bara avsedda för avancerade användningsfall. De kan optimera prestandan när du har analyserat frågorna noga, vet *exakt* vilken information du behöver och har mätt att det är stor skillnad mellan att returnera de fält du behöver och att returnera modellens samtliga fält."
+    },
+    "previous_target": {
+      "other": "Metoden ``defer()`` (och dess motsvarighet :meth:`only` nedan) är bara avsedd för avancerade användningsfall. De erbjuder en optimering när du har analyserat dina frågor noggrant, förstår *exakt* vilken information du behöver och har mätt att skillnaden mellan att returnera fälten du behöver och modellens fullständiga uppsättning fält är betydande."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b6e308ecd1a13bb4eaf98a5c6865efb0",
+    "source": {
+      "other": "Even if you think you are in the advanced use-case situation, **only use** ``defer()`` **when you cannot, at queryset load time, determine if you will need the extra fields or not**. If you are frequently loading and using a particular subset of your data, the best choice you can make is to normalize your models and put the non-loaded data into a separate model (and database table). If the columns *must* stay in the one table for some reason, create a model with ``Meta.managed = False`` (see the :attr:`~django.db.models.Options.managed` documentation) containing just the fields you normally need to load and use that where you might otherwise call ``defer()``. This makes your code more explicit to the reader, is slightly faster and consumes a little less memory in the Python process."
+    },
+    "target": {
+      "other": "Även om du tror att du har ett avancerat användningsfall ska du **bara använda** ``defer()`` **när du vid inläsningen av frågemängden inte kan avgöra om du kommer att behöva de extra fälten**. Om du ofta läser in och använder en viss delmängd av dina data är det bäst att normalisera modellerna och lägga de data som inte läses in i en separat modell och databastabell. Om kolumnerna av något skäl *måste* finnas kvar i samma tabell skapar du en modell med ``Meta.managed = False`` (se dokumentationen för :attr:`~django.db.models.Options.managed`) som bara innehåller de fält du normalt behöver läsa in. Använd den där du annars skulle anropa ``defer()``. Då blir koden tydligare för läsaren, körs något snabbare och använder lite mindre minne i Python-processen."
+    },
+    "previous_target": {
+      "other": "Även om du anser att du befinner dig i den avancerade användningssituationen, använd **endast** ``defer()`` **när du inte vid inläsning av frågeuppsättningen kan avgöra om du behöver extrafälten eller inte**. Om du ofta läser in och använder en viss delmängd av dina data är det bästa valet att normalisera modellerna och lägga data som inte läses in i en separat modell (och databastabell). Om kolumnerna av något skäl *måste* stanna i en och samma tabell ska du skapa en modell med ``Meta.managed = False`` (se dokumentationen för :attr:`~django.db.models.Options.managed`) som bara innehåller fälten du normalt behöver läsa in och använda den där du annars skulle anropa ``defer()``. Detta gör koden mer explicit för läsaren, går något snabbare och förbrukar något mindre minne i Python-processen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:cfe45849a1119ad18aeceef06f814f3c",
+    "source": {
+      "other": "If many fields need to be duplicated in the unmanaged model, it may be best to create an abstract model with the shared fields and then have the unmanaged and managed models inherit from the abstract model."
+    },
+    "target": {
+      "other": "Om många fält behöver dupliceras i den ohanterade modellen kan det vara bäst att skapa en abstrakt modell med de gemensamma fälten och låta den ohanterade och den hanterade modellen ärva från den."
+    },
+    "previous_target": {
+      "other": "Om många fält behöver dupliceras i den ohanterade modellen kan det vara bäst att skapa en abstrakt modell med de delade fälten och sedan låta den ohanterade och den hanterade modellen ärva från den abstrakta modellen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e4e4f3a7b72c75490ed73777119bfe51",
+    "source": {
+      "other": "All of the cautions in the note for the :meth:`defer` documentation apply to ``only()`` as well. Use it cautiously and only after exhausting your other options."
+    },
+    "target": {
+      "other": "Alla försiktighetsråd i anmärkningen i dokumentationen för :meth:`defer` gäller även för ``only()``. Använd den försiktigt och först när du har uttömt övriga möjligheter."
+    },
+    "previous_target": {
+      "other": "Alla varningar i anmärkningen för :meth:`defer`-dokumentationen gäller även för ``only()``. Använd den försiktigt och endast efter att ha uttömt dina andra alternativ."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7e74cc1dbd4577801781fb100a53dfa5",
+    "source": {
+      "other": "Using ``only()`` and omitting a field requested using :meth:`select_related` is an error as well. On the other hand, invoking ``only()`` without any arguments, will return every field (including annotations) fetched by the queryset."
+    },
+    "target": {
+      "other": "Det är också fel att använda ``only()`` och utelämna ett fält som begärts med :meth:`select_related`. Om du däremot anropar ``only()`` utan argument returneras alla fält som frågemängden hämtar, inklusive annoteringar."
+    },
+    "previous_target": {
+      "other": "Att använda ``only()`` och utelämna ett fält som begärts med :meth:`select_related` är också ett fel. Å andra sidan kommer anrop av ``only()`` utan några argument att returnera alla fält (inklusive annoteringar) som hämtats av queryset."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7144a0a947afa2d971f9886250ad71c4",
+    "source": {
+      "other": "As with ``defer()``, you cannot access the non-loaded fields from asynchronous code and expect them to load. Instead, you will get a ``SynchronousOnlyOperation`` exception. Ensure that all fields you might access are in your ``only()`` call."
+    },
+    "target": {
+      "other": "Precis som med ``defer()`` kan du inte komma åt de fält som inte har lästs in från asynkron kod och förvänta dig att de ska läsas in. I stället får du ett ``SynchronousOnlyOperation``-undantag. Se till att alla fält du kan behöva komma åt finns med i ditt ``only()``-anrop."
+    },
+    "previous_target": {
+      "other": "Precis som med ``defer()`` kan du inte komma åt de icke-laddade fälten från asynkron kod och förvänta dig att de laddas. Istället kommer du att få ett ``SynchronousOnlyOperation`` undantag. Se till att alla fält som du kan komma åt finns i ditt ``only()``-anrop."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a49faeedf1a6814c5d3f04a1f7dbeaa6",
+    "source": {
+      "other": "When using :meth:`defer` after ``only()`` the fields in :meth:`defer` will override ``only()`` for fields that are listed in both."
+    },
+    "target": {
+      "other": "När du använder :meth:`defer` efter ``only()`` åsidosätter fälten i :meth:`defer` dem i ``only()`` om de anges i båda."
+    },
+    "previous_target": {
+      "other": "När du använder :meth:`defer` efter ``only()`` kommer fälten i :meth:`defer` att åsidosätta ``only()`` för fält som listas i båda."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:7b8d195bc098fbbe69632c7217e35c79",
+    "source": {
+      "other": "Returns a queryset that will lock rows until the end of the transaction, generating a ``SELECT ... FOR UPDATE`` SQL statement on supported databases."
+    },
+    "target": {
+      "other": "Returnerar en frågemängd som låser rader till transaktionens slut genom att generera en SQL-sats med ``SELECT ... FOR UPDATE`` på databaser som stöder det."
+    },
+    "previous_target": {
+      "other": "Returnerar en queryset som låser rader till slutet av transaktionen, vilket genererar en SQL-sats ``SELECT ... FOR UPDATE`` på databaser som stöds."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1b6f4fb9b9ba04e7ef13c6c88a9b1126",
+    "source": {
+      "other": "When the queryset is evaluated (``for entry in entries`` in this case), all matched entries will be locked until the end of the transaction block, meaning that other transactions will be prevented from changing or acquiring locks on them."
+    },
+    "target": {
+      "other": "När frågemängden utvärderas (här med ``for entry in entries``) låses alla matchande poster till slutet av transaktionsblocket. Andra transaktioner kan då varken ändra dem eller låsa dem."
+    },
+    "previous_target": {
+      "other": "När queryset utvärderas (i det här fallet ``for entry in entries``) kommer alla matchade poster att låsas fram till slutet av transaktionsblocket, vilket innebär att andra transaktioner inte kan ändra eller förvärva lås på dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0d471dafb14d8491be40f113d92fd1a6",
+    "source": {
+      "other": "Usually, if another transaction has already acquired a lock on one of the selected rows, the query will block until the lock is released. If this is not the behavior you want, call ``select_for_update(nowait=True)``. This will make the call non-blocking. If a conflicting lock is already acquired by another transaction, :exc:`~django.db.DatabaseError` will be raised when the queryset is evaluated. You can also ignore locked rows by using ``select_for_update(skip_locked=True)`` instead. The ``nowait`` and ``skip_locked`` are mutually exclusive and attempts to call ``select_for_update()`` with both options enabled will result in a :exc:`ValueError`."
+    },
+    "target": {
+      "other": "Om en annan transaktion redan har låst en av de valda raderna väntar frågan normalt tills låset släpps. Om du inte vill ha det beteendet anropar du ``select_for_update(nowait=True)``. Då blockeras inte anropet. Om en annan transaktion redan har ett motstridigt lås utlöses :exc:`~django.db.DatabaseError` när frågemängden utvärderas. Du kan också hoppa över låsta rader med ``select_for_update(skip_locked=True)``. Alternativen ``nowait`` och ``skip_locked`` utesluter varandra. Om du aktiverar båda vid ett anrop till ``select_for_update()`` utlöses :exc:`ValueError`."
+    },
+    "previous_target": {
+      "other": "Om en annan transaktion redan har skaffat ett lås på en av de valda raderna blockeras vanligtvis frågan tills låset frigörs. Om detta inte är det beteende du vill ha kan du anropa ``select_for_update(nowait=True)``. Detta gör anropet icke-blockerande. Om ett motstridigt lås redan har förvärvats av en annan transaktion, kommer :exc:`~django.db.DatabaseError` att tas upp när queryset utvärderas. Du kan också ignorera låsta rader genom att använda ``select_for_update(skip_locked=True)`` istället. Alternativen ``nowait`` och ``skip_locked`` är ömsesidigt uteslutande och försök att anropa ``select_for_update()`` med båda alternativen aktiverade kommer att resultera i ett :exc:`ValueError`."
+    },
+    "readback_verified": true
   }
 ]
