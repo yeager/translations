@@ -98304,5 +98304,304 @@
       "other": "Standard autoescaping av funktioner i ``django.template.defaultfilters``"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b88d3aa8cef8d335c12ba9282cb9a2e2",
+    "source": {
+      "other": "You can revert to the old behavior by specifying ``autoescape=False`` if you are passing trusted content. This change doesn't have any effect when using the corresponding filters in templates."
+    },
+    "target": {
+      "other": "Du kan återgå till det gamla beteendet genom att ange ``autoescape=False`` när du skickar innehåll som du litar på. Ändringen påverkar inte användningen av motsvarande filter i mallar."
+    },
+    "previous_target": {
+      "other": "Du kan återgå till det gamla beteendet genom att ange ``autoescape=False`` om du skickar betrott innehåll. Den här ändringen har ingen effekt när du använder motsvarande filter i mallar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:918c085a1a59a05d9084c383ae41ccce",
+    "source": {
+      "other": ":class:`~django.middleware.gzip.GZipMiddleware` used to disable compression for some content types when the request is from Internet Explorer, in order to work around a bug in IE6 and earlier. This behavior could affect performance on IE7 and later. It was removed."
+    },
+    "target": {
+      "other": ":class:`~django.middleware.gzip.GZipMiddleware` inaktiverade tidigare komprimering för vissa innehållstyper när begäran kom från Internet Explorer, för att kringgå ett fel i IE6 och äldre versioner. Det kunde påverka prestandan i IE7 och senare. Beteendet har tagits bort."
+    },
+    "previous_target": {
+      "other": ":class:`~django.middleware.gzip.GZipMiddleware` används för att inaktivera komprimering för vissa innehållstyper när begäran kommer från Internet Explorer, för att komma runt en bugg i IE6 och tidigare. Detta beteende kunde påverka prestandan i IE7 och senare. Den har tagits bort."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:5177a014fdb5d932023f2692f5b617d3",
+    "source": {
+      "other": "``ForeignKey.default_error_message['invalid']`` has been changed from ``'%(model)s instance with pk %(pk)r does not exist.'`` to ``'%(model)s instance with %(field)s %(value)r does not exist.'`` If you are using this message in your own code, please update the list of interpolated parameters. Internally, Django will continue to provide the ``pk`` parameter in ``params`` for backwards compatibility."
+    },
+    "target": {
+      "other": "``ForeignKey.default_error_message['invalid']`` har ändrats från ``'%(model)s instance with pk %(pk)r does not exist.'`` till ``'%(model)s instance with %(field)s %(value)r does not exist.'``. Om du använder meddelandet i egen kod ska du uppdatera listan med interpoleringsparametrar. För bakåtkompatibilitet fortsätter Django internt att ange parametern ``pk`` i ``params``."
+    },
+    "previous_target": {
+      "other": "``ForeignKey.default_error_message['invalid']`` har ändrats från ``'%(model)s instance with pk %(pk)r does not exist.'`` till ``'%(model)s instance with %(field)s %(value)r does not exist.'`` Om du använder detta meddelande i din egen kod, uppdatera listan över interpolerade parametrar. Internt kommer Django att fortsätta att tillhandahålla parametern ``pk`` i ``params`` för bakåtkompatibilitet."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:e335791ae17f3744ba077ea66402bd31",
+    "source": {
+      "other": "The block ``usertools`` in the ``base.html`` template of :mod:`django.contrib.admin` now requires the ``has_permission`` context variable to be set. If you have any custom admin views that use this template, update them to pass :meth:`AdminSite.has_permission() <django.contrib.admin.AdminSite.has_permission>` as this new variable's value or simply include :meth:`AdminSite.each_context(request) <django.contrib.admin.AdminSite.each_context>` in the context."
+    },
+    "target": {
+      "other": "Blocket ``usertools`` i mallen ``base.html`` för :mod:`django.contrib.admin` kräver nu att kontextvariabeln ``has_permission`` anges. Om du har egna administrationsvyer som använder mallen ska du skicka :meth:`AdminSite.has_permission() <django.contrib.admin.AdminSite.has_permission>` som värde för den nya variabeln eller helt enkelt inkludera :meth:`AdminSite.each_context(request) <django.contrib.admin.AdminSite.each_context>` i kontexten."
+    },
+    "previous_target": {
+      "other": "Blocket ``usertools`` i mallen ``base.html`` i :mod:`django.contrib.admin` kräver nu att kontextvariabeln ``has_permission`` är inställd. Om du har några anpassade adminvyer som använder den här mallen, uppdatera dem för att skicka :meth:`AdminSite.has_permission() <django.contrib.admin.AdminSite.has_permission>` som den här nya variabelns värde eller helt enkelt inkludera :meth:`AdminSite.each_context(request) <django.contrib.admin.AdminSite.each_context>` i sammanhanget."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:73aee2d10affc9c5fdea82930f69e247",
+    "source": {
+      "other": "Seconds have been removed from any locales that had them in ``TIME_FORMAT``, ``DATETIME_FORMAT``, or ``SHORT_DATETIME_FORMAT``."
+    },
+    "target": {
+      "other": "Sekunder har tagits bort från alla lokaler som hade dem i ``TIME_FORMAT``, ``DATETIME_FORMAT`` eller ``SHORT_DATETIME_FORMAT``."
+    },
+    "previous_target": {
+      "other": "Sekunder har tagits bort från alla lokala som hade dem i ``TIME_FORMAT``, ``DATETIME_FORMAT`` eller ``SHORT_DATETIME_FORMAT``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:07ffab811e772daebe88a7459c14658a",
+    "source": {
+      "other": "``reverse()`` and ``reverse_lazy()`` now return Unicode strings instead of bytestrings."
+    },
+    "target": {
+      "other": "``reverse()`` och ``reverse_lazy()`` returnerar nu Unicode-strängar i stället för byte-strängar."
+    },
+    "previous_target": {
+      "other": "``reverse()`` och ``reverse_lazy()`` returnerar nu Unicode-strängar istället för bytestrings."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3d23702ad469d45af109203afa7c454e",
+    "source": {
+      "other": "The ``CacheClass`` shim has been removed from all cache backends. These aliases were provided for backwards compatibility with Django 1.3. If you are still using them, please update your project to use the real class name found in the :setting:`BACKEND <CACHES-BACKEND>` key of the :setting:`CACHES` setting."
+    },
+    "target": {
+      "other": "Shimklassen ``CacheClass`` har tagits bort från alla cachebakändar. Dessa alias fanns för bakåtkompatibilitet med Django 1.3. Om du fortfarande använder dem bör du uppdatera projektet så att det använder det riktiga klassnamnet som finns i nyckeln :setting:`BACKEND <CACHES-BACKEND>` i inställningen :setting:`CACHES`."
+    },
+    "previous_target": {
+      "other": "``CacheClass`` shim har tagits bort från alla cache backends. Dessa alias tillhandahölls för bakåtkompatibilitet med Django 1.3. Om du fortfarande använder dem, uppdatera ditt projekt så att du använder det riktiga klassnamnet som finns i :setting:`BACKEND <CACHES-BACKEND>` nyckeln i :setting:`CACHES` inställning."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d6e3685a21aa1d997a63c8ef63cca57d",
+    "source": {
+      "other": "When iterating over lines, :class:`~django.core.files.File` now uses :pep:`universal newlines <278>`. The following are recognized as ending a line: the Unix end-of-line convention ``'\\n'``, the Windows convention ``'\\r\\n'``, and the old Macintosh convention ``'\\r'``."
+    },
+    "target": {
+      "other": "När :class:`~django.core.files.File` itererar över rader använder den nu :pep:`universella radslut <278>`. Följande känns igen som radslut: Unix-konventionen ``'\\\\n'``, Windows-konventionen ``'\\\\r\\\\n'`` och den äldre Macintosh-konventionen ``'\\\\r'``."
+    },
+    "previous_target": {
+      "other": "Vid iteration över rader använder :class:`~django.core.files.File` nu :pep:`universal newlines <278>`. Följande anses avsluta en rad: Unix-konventionen för radavslut ``'\\n'``, Windows-konventionen ``'\\r\\n'`` och den gamla Macintosh-konventionen ``'\\r'``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fecf41dbc8cb512b1ff59baded872450",
+    "source": {
+      "other": "The Memcached cache backends ``MemcachedCache`` and ``PyLibMCCache`` will delete a key if ``set()`` fails. This is necessary to ensure the ``cache_db`` session store always fetches the most current session data."
+    },
+    "target": {
+      "other": "Cachebakändarna ``MemcachedCache`` och ``PyLibMCCache`` tar nu bort en nyckel om ``set()`` misslyckas. Det behövs för att säkerställa att sessionslagret ``cache_db`` alltid hämtar de senaste sessionsdata."
+    },
+    "previous_target": {
+      "other": "Memcached-cache-backends ``MemcachedCache`` och ``PyLibMCCache`` kommer att radera en nyckel om ``set()`` misslyckas. Detta är nödvändigt för att säkerställa att sessionslagret ``cache_db`` alltid hämtar de mest aktuella sessionsdata."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f7b11dc3c599364058b55c827d3a5e9f",
+    "source": {
+      "other": "When following redirects, the test client now raises :exc:`~django.test.client.RedirectCycleError` if it detects a loop or hits a maximum redirect limit (rather than passing silently)."
+    },
+    "target": {
+      "other": "När testklienten följer omdirigeringar utlöser den nu :exc:`~django.test.client.RedirectCycleError` om den upptäcker en loop eller når den högsta tillåtna gränsen för omdirigeringar. Tidigare passerades sådana fall utan fel."
+    },
+    "previous_target": {
+      "other": "När testklienten följer omdirigeringar ger den nu upphov till :exc:`~django.test.client.RedirectCycleError` om den upptäcker en loop eller når en maximal gräns för omdirigering (i stället för att passera tyst)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:06ba79fbeef4b7ac884a2fc348236252",
+    "source": {
+      "other": "Translatable strings set as the ``default`` parameter of the field are cast to concrete strings later, so the return type of ``Field.get_default()`` is different in some cases. There is no change to default values which are the result of a callable."
+    },
+    "target": {
+      "other": "Översättningsbara strängar som anges som fältets parameter ``default`` omvandlas senare till konkreta strängar. Därför skiljer sig returtypen från ``Field.get_default()`` i vissa fall. Standardvärden som är resultatet av ett anropbart objekt påverkas inte."
+    },
+    "previous_target": {
+      "other": "Översättbara strängar som anges som fältets ``default``-parameter omvandlas senare till konkreta strängar, så returtypen för ``Field.get_default()`` är annorlunda i vissa fall. Det sker ingen ändring av standardvärden som är resultatet av en callable."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:746768a8b7cda7e762625eab9f2a5686",
+    "source": {
+      "other": "When the ``BaseCommand.leave_locale_alone`` attribute is ``False``, translations are now deactivated instead of forcing the \"en-us\" locale. In the case your models contained non-English strings and you counted on English translations to be activated in management commands, this will not happen any longer. It might be that new database migrations are generated (once) after migrating to 1.8."
+    },
+    "target": {
+      "other": "När attributet ``BaseCommand.leave_locale_alone`` är ``False`` inaktiveras översättningar i stället för att språket tvingas till ``en-us``. Om dina modeller innehåller strängar på andra språk och du har räknat med att engelska översättningar aktiveras i hanteringskommandon sker det inte längre. Efter uppgradering till 1.8 kan en ny databasmigrering behöva skapas en gång."
+    },
+    "previous_target": {
+      "other": "När attributet ``BaseCommand.leave_locale_alone`` är ``False`` avaktiveras nu översättningar istället för att tvinga fram \"en-us\" locale. Om dina modeller innehöll icke-engelska strängar och du räknade med att engelska översättningar skulle aktiveras i hanteringskommandon, kommer detta inte att hända längre. Det kan vara så att nya databasmigreringar genereras (en gång) efter migrering till 1.8."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:431204c87b7a12f4e58dfeac1f004a75",
+    "source": {
+      "other": "When a translation doesn't exist for a specific literal, the fallback is now taken from the :setting:`LANGUAGE_CODE` language (instead of from the untranslated ``msgid`` message)."
+    },
+    "target": {
+      "other": "När en viss literal saknar översättning hämtas reservtexten nu från språket i :setting:`LANGUAGE_CODE` i stället för från det oöversatta meddelandet ``msgid``."
+    },
+    "previous_target": {
+      "other": "När det inte finns någon översättning för en viss bokstav hämtas nu reservalternativet från :setting:`LANGUAGE_CODE`-språket (i stället för från det oöversatta ``msgid``-meddelandet)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:c7825c6f6fc12975fd63cef4b3497a3e",
+    "source": {
+      "other": "Be careful if you upgrade to Django 1.8 and skip Django 1.7. If you run ``manage.py migrate --fake``, this migration will be skipped and you'll see a ``RuntimeError: Error creating new content types.`` exception because the ``name`` column won't be dropped from the database. Use ``manage.py migrate --fake-initial`` to fake only the initial migration instead."
+    },
+    "target": {
+      "other": "Var försiktig när du uppgraderar till Django 1.8 och hoppar över Django 1.7. Om du kör ``manage.py migrate --fake`` hoppas den här migreringen över, och du får undantaget ``RuntimeError: Error creating new content types.`` eftersom kolumnen ``name`` inte tas bort från databasen. Använd i stället ``manage.py migrate --fake-initial`` för att bara simulera den första migreringen."
+    },
+    "previous_target": {
+      "other": "Var försiktig om du uppgraderar till Django 1.8 och hoppar över Django 1.7. Om du kör ``manage.py migrate --fake`` kommer den här migreringen att hoppas över och du kommer att se ett ``RuntimeError: Error creating new content types.`` undantag eftersom kolumnen ``name`` inte kommer att tas bort från databasen. Använd ``manage.py migrate --fake-initial`` för att fejka endast den första migreringen istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:27099f6261cd275a8fbb2abd414c7932",
+    "source": {
+      "other": "The new :option:`migrate --fake-initial` option allows faking initial migrations. In 1.7, initial migrations were always automatically faked if all tables created in an initial migration already existed."
+    },
+    "target": {
+      "other": "Det nya alternativet :option:`migrate --fake-initial` gör det möjligt att simulera inledande migreringar. I 1.7 simulerades inledande migreringar alltid automatiskt om alla tabeller som skapades i en sådan migrering redan fanns."
+    },
+    "previous_target": {
+      "other": "Det nya alternativet :option:`migrate --fake-initial` gör det möjligt att fejka initiala migreringar. I 1.7 fejkades initiala migreringar alltid automatiskt om alla tabeller som skapades i en initial migrering redan existerade."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b766f32392af9a1ab74139ac22917033",
+    "source": {
+      "other": "An app *without* migrations with a ``ForeignKey`` to an app *with* migrations may now result in a foreign key constraint error when migrating the database or running tests. In Django 1.7, this could fail silently and result in a missing constraint. To resolve the error, add migrations to the app without them."
+    },
+    "target": {
+      "other": "En app *utan* migreringar som har en ``ForeignKey`` till en app *med* migreringar kan nu orsaka ett fel om en främmande nyckelbegränsning när databasen migreras eller tester körs. I Django 1.7 kunde detta misslyckas utan felmeddelande och leda till att begränsningen saknades. Lös problemet genom att lägga till migreringar i appen som saknar dem."
+    },
+    "previous_target": {
+      "other": "En app *utan* migreringar med en ``ForeignKey`` till en app *med* migreringar kan nu resultera i ett foreign key constraint error när databasen migreras eller tester körs. I Django 1.7 kunde detta misslyckas tyst och resultera i en saknad begränsning. För att lösa felet, lägg till migreringar i appen utan dem."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ceac6d0d4993260526c98d1c672eb7bb",
+    "source": {
+      "other": "Features deprecated in 1.8"
+    },
+    "target": {
+      "other": "Funktioner som fasades ut i 1.8"
+    },
+    "previous_target": {
+      "other": "Funktioner som inte längre är aktuella i 1.8"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f3b7eef1faeecba4a26dec83ef3faa82",
+    "source": {
+      "other": "As part of the formalization of the ``Model._meta`` API (from the :class:`django.db.models.options.Options` class), a number of methods have been deprecated and will be removed in Django 1.10:"
+    },
+    "target": {
+      "other": "Som en del av formaliseringen av API:t ``Model._meta`` från klassen :class:`django.db.models.options.Options` har flera metoder fasats ut. De tas bort i Django 1.10:"
+    },
+    "previous_target": {
+      "other": "Som en del av formaliseringen av API:et ``Model._meta`` (från klassen :class:`django.db.models.options.Options`), har ett antal metoder blivit föråldrade och kommer att tas bort i Django 1.10:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:7c8c4df18019dcafae532c92363de6e2",
+    "source": {
+      "other": "and Django would magically import ``myapp.views.myview`` internally and turn the string into a real function reference. In order to reduce repetition when referencing many views from the same module, the ``patterns()`` function takes a required initial ``prefix`` argument which is prepended to all views-as-strings in that set of ``urlpatterns``::"
+    },
+    "target": {
+      "other": "Django importerade då ``myapp.views.myview`` automatiskt och omvandlade strängen till en riktig funktionsreferens. För att minska upprepningar när flera vyer från samma modul refereras till tar funktionen ``patterns()`` ett obligatoriskt inledande argument ``prefix``, som läggs till före alla vyer angivna som strängar i den aktuella uppsättningen ``urlpatterns``::"
+    },
+    "previous_target": {
+      "other": "och Django skulle magiskt importera ``myapp.views.myview`` internt och förvandla strängen till en riktig funktionsreferens. För att minska upprepning när man refererar till många vyer från samma modul, tar funktionen ``patterns()`` ett obligatoriskt initialt ``prefix`` argument som är prepended till alla views-as-strängar i den uppsättningen av ``urlpatterns``::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:3f632a321d40a8bf7aa3463332da93ce",
+    "source": {
+      "other": "In the modern era, we have updated the tutorial to instead recommend importing your views module and referencing your view functions (or classes) directly. This has a number of advantages, all deriving from the fact that we are using normal Python in place of \"Django String Magic\": the errors when you mistype a view name are less obscure, IDEs can help with autocompletion of view names, etc."
+    },
+    "target": {
+      "other": "I den uppdaterade handledningen rekommenderar vi i stället att du importerar vymodulen och refererar direkt till vyfunktionerna eller klasserna. Det har flera fördelar eftersom vanlig Python används i stället för ”Djangos strängmagi”. Fel vid stavning av vynamn blir tydligare och utvecklingsmiljöer kan hjälpa till med automatisk komplettering av vynamn."
+    },
+    "previous_target": {
+      "other": "I den moderna eran har vi uppdaterat handledningen för att istället rekommendera att du importerar din views-modul och refererar till dina view-funktioner (eller klasser) direkt. Detta har ett antal fördelar, som alla härrör från det faktum att vi använder vanliga Python i stället för \"Django String Magic\": felen när du skriver fel på ett vy-namn är mindre otydliga, IDE kan hjälpa till med autokomplettering av vy-namn, etc."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:39c0d9e35b9026d115627425bd0e88e3",
+    "source": {
+      "other": "So these days, the above use of the ``prefix`` arg is much more likely to be written (and is better written) as::"
+    },
+    "target": {
+      "other": "Därför skrivs den tidigare användningen av argumentet ``prefix`` numera oftare och bättre så här::"
+    },
+    "previous_target": {
+      "other": "Så nuförtiden är det mycket mer sannolikt att ovanstående användning av ``prefix`` arg skrivs (och skrivs bättre) som::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:788fc6dfec17a5f6f70d9d84d8394fbc",
+    "source": {
+      "other": "Thus ``patterns()`` serves little purpose and is a burden when teaching new users (answering the newbie's question \"why do I need this empty string as the first argument to ``patterns()``?\"). For these reasons, we are deprecating it. Updating your code is as simple as ensuring that ``urlpatterns`` is a list of ``django.conf.urls.url()`` instances. For example::"
+    },
+    "target": {
+      "other": "Därför fyller ``patterns()`` inte längre någon större funktion, och den blir ett hinder när nya användare ska lära sig Django eftersom de undrar varför en tom sträng måste anges som första argument. Av dessa skäl fasar vi ut funktionen. Uppdateringen av koden är enkel. Se till att ``urlpatterns`` är en lista med instanser av ``django.conf.urls.url()``. Exempel::"
+    },
+    "previous_target": {
+      "other": "Därför har ``patterns()`` inget större syfte och är en börda när man lär upp nya användare (genom att svara på nybörjarens fråga \"varför behöver jag den här tomma strängen som första argument till ``patterns()``?\"). Av dessa anledningar avregistrerar vi den. Att uppdatera din kod är så enkelt som att se till att ``urlpatterns`` är en lista över ``django.conf.urls.url()`` instanser. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:efd1307b8faaa77211594d5bb1b5dfb9",
+    "source": {
+      "other": "Related to the previous item, referencing views as strings in the ``url()`` function is deprecated. Pass the callable view as described in the previous section instead."
+    },
+    "target": {
+      "other": "I anslutning till föregående punkt fasas även hänvisningar till vyer som strängar i funktionen ``url()`` ut. Skicka i stället den anropsbara vyn enligt beskrivningen i föregående avsnitt."
+    },
+    "previous_target": {
+      "other": "Relaterat till föregående punkt, att referera till vyer som strängar i funktionen ``url()`` är föråldrat. Skicka istället den anropsbara vyn enligt beskrivningen i föregående avsnitt."
+    },
+    "readback_verified": true
   }
 ]
