@@ -6342,5 +6342,148 @@
       "other": "För ``to_python()``, om något går fel under värdekonvertering, bör du höja ett :exc:`~django.core.exceptions.ValidationError` undantag."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f0a24b7f4f6295a61c4c1a77561fad4d",
+    "source": {
+      "other": "Some data types (for example, dates) need to be in a specific format before they can be used by a database backend. :meth:`~Field.get_db_prep_value` is the method where those conversions should be made. The specific connection that will be used for the query is passed as the ``connection`` parameter. This allows you to use backend-specific conversion logic if it is required."
+    },
+    "target": {
+      "other": "Vissa datatyper (t.ex. datum) måste ha ett visst format innan de kan användas av en databasbakände. Omvandlingarna ska göras i :meth:`~Field.get_db_prep_value`. Den anslutning som ska användas för frågan skickas som parametern ``connection``. Det gör att du vid behov kan använda omvandlingslogik för den aktuella bakänden."
+    },
+    "previous_target": {
+      "other": "Vissa datatyper (t.ex. datum) måste vara i ett visst format innan de kan användas av en databas. :meth:`~Field.get_db_prep_value` är den metod där dessa konverteringar ska göras. Den specifika anslutning som kommer att användas för frågan skickas som parametern ``connection``. Detta gör att du kan använda backend-specifik konverteringslogik om det krävs."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:b4114ec6a94b7ca564d897d5b7f8ffc3",
+    "source": {
+      "other": "The form field class can be specified via the ``form_class`` and ``choices_form_class`` arguments; the latter is used if the field has choices specified, the former otherwise. If these arguments are not provided, :class:`~django.forms.CharField` or :class:`~django.forms.TypedChoiceField` will be used."
+    },
+    "target": {
+      "other": "Klassen för formulärfältet kan anges med argumenten ``form_class`` och ``choices_form_class``. Det senare används om fältet har angivna val, annars används det förra. Om argumenten utelämnas används :class:`~django.forms.CharField` eller :class:`~django.forms.TypedChoiceField`."
+    },
+    "previous_target": {
+      "other": "Klassen för formulärfältet kan specificeras via argumenten ``form_class`` och ``choices_form_class``; det senare används om fältet har specificerade val, det förra annars. Om dessa argument inte anges kommer :class:`~django.forms.CharField` eller :class:`~django.forms.TypedChoiceField` att användas."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:d99541b064be2a328557497e759589f1",
+    "source": {
+      "other": "All of the ``kwargs`` dictionary is passed directly to the form field's ``__init__()`` method. Normally, all you need to do is set up a good default for the ``form_class`` (and maybe ``choices_form_class``) argument and then delegate further handling to the parent class. This might require you to write a custom form field (and even a form widget). See the :doc:`forms documentation </topics/forms/index>` for information about this."
+    },
+    "target": {
+      "other": "Hela ordboken ``kwargs`` skickas direkt till formulärfältets metod ``__init__()``. Normalt räcker det att ange ett lämpligt standardvärde för argumentet ``form_class`` (och eventuellt ``choices_form_class``) och sedan låta basklassen sköta resten. Du kan behöva skriva ett eget formulärfält och kanske även en formulärwidget. Se :doc:`formulärdokumentationen </topics/forms/index>`."
+    },
+    "previous_target": {
+      "other": "Hela ``kwargs``-ordlistan skickas direkt till formulärfältets ``__init__()``-metod. Normalt behöver du bara skapa en bra standard för argumentet ``form_class`` (och kanske ``choices_form_class``) och sedan delegera vidare hantering till överordnad klass. Detta kan kräva att du skriver ett anpassat formulärfält (och till och med en formulärwidget). Se :doc:`formulärdokumentation </topics/forms/index>` för information om detta."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:1f5fc832c3cdbd5e346fdb6e45a3b9fa",
+    "source": {
+      "other": "Continuing our ongoing example, we can write the :meth:`~Field.formfield` method as::"
+    },
+    "target": {
+      "other": "Om vi fortsätter med exemplet kan vi skriva metoden :meth:`~Field.formfield` så här::"
+    },
+    "previous_target": {
+      "other": "Fortsätter vi med vårt pågående exempel kan vi skriva :meth:`~Field.formfield`-metoden som::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:dc23ff65760a0252b24045c8479f5610",
+    "source": {
+      "other": "This assumes we've imported a ``MyFormField`` field class (which has its own default widget). This document doesn't cover the details of writing custom form fields."
+    },
+    "target": {
+      "other": "Detta förutsätter att vi har importerat fältklassen ``MyFormField`` (som har en egen standardwidget). Här beskrivs inte närmare hur man skriver egna formulärfält."
+    },
+    "previous_target": {
+      "other": "Detta förutsätter att vi har importerat fältklassen ``MyFormField`` (som har sin egen standardwidget). Detta dokument täcker inte detaljerna i att skriva anpassade formulärfält."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ad2e15644d1a1a5a5b64d160561e97c2",
+    "source": {
+      "other": "If you have created a :meth:`.db_type` method, you don't need to worry about :meth:`.get_internal_type` -- it won't be used much. Sometimes, though, your database storage is similar in type to some other field, so you can use that other field's logic to create the right column."
+    },
+    "target": {
+      "other": "Om du har skapat metoden :meth:`.db_type` behöver du inte bekymra dig om :meth:`.get_internal_type`. Den kommer inte att användas särskilt mycket. Ibland liknar dock typen för databaslagringen typen för ett annat fält. Då kan du använda det andra fältets logik för att skapa rätt kolumn."
+    },
+    "previous_target": {
+      "other": "Om du har skapat en :meth:`.db_type`-metod behöver du inte oroa dig för :meth:`.get_internal_type` - den kommer inte att användas särskilt mycket. Ibland är dock databaslagringen av samma typ som något annat fält, och då kan du använda det andra fältets logik för att skapa rätt kolumn."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:8cc315ae05dd318d4c6e47e9bc4d52ce",
+    "source": {
+      "other": "To customize how the values are serialized by a serializer, you can override :meth:`~Field.value_to_string`. Using :meth:`~Field.value_from_object` is the best way to get the field's value prior to serialization. For example, since ``HandField`` uses strings for its data storage anyway, we can reuse some existing conversion code::"
+    },
+    "target": {
+      "other": "För att anpassa hur en serialiserare serialiserar värdena kan du åsidosätta :meth:`~Field.value_to_string`. Det bästa sättet att hämta fältets värde före serialisering är att använda :meth:`~Field.value_from_object`. Eftersom ``HandField`` ändå använder strängar för lagringen kan vi till exempel återanvända en del befintlig konverteringskod::"
+    },
+    "previous_target": {
+      "other": "Om du vill anpassa hur värdena serialiseras av en serializer kan du åsidosätta :meth:`~Field.value_to_string`. Att använda :meth:`~Field.value_from_object` är det bästa sättet att få fältets värde före serialisering. Till exempel, eftersom ``HandField`` ändå använder strängar för sin datalagring, kan vi återanvända en del befintlig konverteringskod::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:aacaa5fd9e9888e1d96fa94e22e598fd",
+    "source": {
+      "other": "Put a ``__str__()`` method on the class you're wrapping up as a field. There are a lot of places where the default behavior of the field code is to call ``str()`` on the value. (In our examples in this document, ``value`` would be a ``Hand`` instance, not a ``HandField``). So if your ``__str__()`` method automatically converts to the string form of your Python object, you can save yourself a lot of work."
+    },
+    "target": {
+      "other": "Lägg till en metod ``__str__()`` i klassen som du kapslar in i ett fält. På många ställen anropar fältkoden som standard ``str()`` på värdet. (I exemplen här skulle ``value`` vara en instans av ``Hand``, inte av ``HandField``.) Om metoden ``__str__()`` automatiskt omvandlar Python-objektet till en sträng kan du spara mycket arbete."
+    },
+    "previous_target": {
+      "other": "Lägg till en ``__str__()``-metod på den klass som du paketerar som ett fält. Det finns många ställen där standardbeteendet för fältkoden är att anropa ``str()`` på värdet. (I våra exempel i detta dokument skulle ``värde`` vara en ``Hand``-instans, inte en ``HandField``). Så om din ``__str__()``-metod automatiskt konverterar till strängformen av ditt Python-objekt kan du spara dig mycket arbete."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:2a774275f480e46e9ed03d356910fc44",
+    "source": {
+      "other": "Django provides a ``File`` class, which is used as a proxy to the file's contents and operations. This can be subclassed to customize how the file is accessed, and what methods are available. It lives at ``django.db.models.fields.files``, and its default behavior is explained in the :doc:`file documentation </ref/files/file>`."
+    },
+    "target": {
+      "other": "Django tillhandahåller en klass, ``File``, som fungerar som ombud för filens innehåll och operationer. Du kan skapa en underklass för att anpassa hur filen nås och vilka metoder som finns. Klassen finns i ``django.db.models.fields.files`` och dess standardbeteende beskrivs i :doc:`fildokumentationen </ref/files/file>`."
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller en ``File``-klass, som används som en proxy för filens innehåll och operationer. Detta kan underklassificeras för att anpassa hur filen nås och vilka metoder som är tillgängliga. Den lever på ``django.db.models.fields.files``, och dess standardbeteende förklaras i :doc:`fil dokumentation </ref/files/file>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:91781f8500bae07af8f60c192b7480e0",
+    "source": {
+      "other": "Once a subclass of ``File`` is created, the new ``FileField`` subclass must be told to use it. To do so, assign the new ``File`` subclass to the special ``attr_class`` attribute of the ``FileField`` subclass."
+    },
+    "target": {
+      "other": "När du har skapat en underklass till ``File`` måste du ange att den nya underklassen till ``FileField`` ska använda den. Tilldela den nya ``File``-underklassen till specialattributet ``attr_class`` i ``FileField``-underklassen."
+    },
+    "previous_target": {
+      "other": "När en subklass av ``File`` har skapats måste den nya subklassen ``FileField`` få veta att den ska använda den. Detta görs genom att tilldela den nya subklassen ``File`` det speciella attributet ``attr_class`` för subklassen ``FileField``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:fc6ec06986365ef733c557af0e7c85c1",
+    "source": {
+      "other": "The source for Django's own ``ImageField`` (in :source:`django/db/models/fields/files.py`) is a great example of how to subclass ``FileField`` to support a particular type of file, as it incorporates all of the techniques described above."
+    },
+    "target": {
+      "other": "Källkoden för Djangos egen ``ImageField`` (i :source:`django/db/models/fields/files.py`) är ett bra exempel på hur man skapar en underklass till ``FileField`` för en viss filtyp. Den använder alla tekniker som beskrivs ovan."
+    },
+    "previous_target": {
+      "other": "Källan till Djangos egen ``ImageField`` (i :source:`django/db/models/fields/files.py`) är ett bra exempel på hur man kan underklassa ``FileField`` för att stödja en viss typ av fil, eftersom den innehåller alla de tekniker som beskrivs ovan."
+    },
+    "readback_verified": true
   }
 ]
