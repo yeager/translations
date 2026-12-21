@@ -52583,5 +52583,135 @@
       "other": "``alias``: Aliaset för den databas som används i SQL-anropet."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b43becbafe68fcbab16d114ef6fe2aee",
+    "source": {
+      "other": "This logging does not include framework-level initialization (e.g. ``SET TIMEZONE``). Turn on query logging in your database if you wish to view all database queries."
+    },
+    "target": {
+      "other": "Den här loggningen omfattar inte initialisering på ramverksnivå (t.ex. ``SET TIMEZONE``). Aktivera frågeloggning i databasen om du vill se alla databasfrågor."
+    },
+    "previous_target": {
+      "other": "Denna loggning omfattar inte initialisering på ramnivå (t.ex. ``SET TIMEZONE``). Slå på frågeloggning i din databas om du vill visa alla databasfrågor."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ac42a51af1c9d0672f83f8a53417fb93",
+    "source": {
+      "other": "Log messages related to :doc:`/ref/contrib/gis/index` at various points: during the loading of external GeoSpatial libraries (GEOS, GDAL, etc.) and when reporting errors. Each ``ERROR`` log record includes the caught exception and relevant contextual data."
+    },
+    "target": {
+      "other": "Loggar meddelanden som rör :doc:`/ref/contrib/gis/index` vid olika tillfällen, när externa geospatiala bibliotek (GEOS, GDAL osv.) läses in och när fel rapporteras. Varje ``ERROR``-loggpost innehåller det fångade undantaget och relevanta kontextdata."
+    },
+    "previous_target": {
+      "other": "Loggar meddelanden relaterade till :doc:`/ref/contrib/gis/index` vid olika tillfällen: under inläsningen av externa GeoSpatial-bibliotek (GEOS, GDAL osv.) och vid felrapportering. Varje ``ERROR``-loggpost innehåller det fångade undantaget och relevanta kontextdata."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:4b205dc06ef6b2bc0a963300500f0835",
+    "source": {
+      "other": "``receiver``: The name of the receiver."
+    },
+    "target": {
+      "other": "``receiver``: Mottagarens namn."
+    },
+    "previous_target": {
+      "other": "``mottagare``: Namnet på mottagaren."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:49ffb8e7290c7be75146144353ae8c22",
+    "source": {
+      "other": "The security loggers will receive messages on any occurrence of :exc:`~django.core.exceptions.SuspiciousOperation` and other security-related errors. There is a sub-logger for each subtype of security error, including all ``SuspiciousOperation``\\s. The level of the log event depends on where the exception is handled. Most occurrences are logged as a warning, while any ``SuspiciousOperation`` that reaches the WSGI handler will be logged as an error. For example, when an HTTP ``Host`` header is included in a request from a client that does not match :setting:`ALLOWED_HOSTS`, Django will return a 400 response, and an error message will be logged to the ``django.security.DisallowedHost`` logger."
+    },
+    "target": {
+      "other": "Säkerhetsloggrarna tar emot meddelanden vid varje förekomst av :exc:`~django.core.exceptions.SuspiciousOperation` och andra säkerhetsrelaterade fel. Det finns en underloggare för varje underkategori av säkerhetsfel, inklusive alla ``SuspiciousOperation``\\s. Logghändelsens nivå beror på var undantaget hanteras. De flesta händelser loggas som varningar, medan en ``SuspiciousOperation`` som når WSGI-hanteraren loggas som fel. Om en HTTP-rubrik ``Host`` i en klientbegäran exempelvis inte matchar :setting:`ALLOWED_HOSTS` returnerar Django ett 400-svar och ett felmeddelande loggas till ``django.security.DisallowedHost``."
+    },
+    "previous_target": {
+      "other": "Säkerhetsloggarna tar emot meddelanden vid varje förekomst av :exc:`~django.core.exceptions.SuspiciousOperation` och andra säkerhetsrelaterade fel. Det finns en underloggare för varje underkategori av säkerhetsfel, inklusive alla ``SuspiciousOperation``\\s. Logghändelsens nivå beror på var undantaget hanteras. De flesta händelser loggas som varningar, medan en ``SuspiciousOperation`` som når WSGI-hanteraren loggas som fel. Om en HTTP-rubrik ``Host`` i en klientbegäran exempelvis inte matchar :setting:`ALLOWED_HOSTS` returnerar Django ett 400-svar och ett felmeddelande loggas till ``django.security.DisallowedHost``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bdfea174d6b1af689d95141b1be59204",
+    "source": {
+      "other": "These log events will reach the ``django`` logger by default, which mails error events to admins when ``DEBUG=False``. Requests resulting in a 400 response due to a ``SuspiciousOperation`` will not be logged to the ``django.request`` logger, but only to the ``django.security`` logger."
+    },
+    "target": {
+      "other": "Dessa logghändelser når som standard loggern ``django``, som skickar felhändelser till administratörer när ``DEBUG=False``. Begäranden som resulterar i ett 400-svar på grund av en ``SuspiciousOperation`` loggas endast till loggern ``django.security``."
+    },
+    "previous_target": {
+      "other": "Dessa logghändelser kommer att nå ``django`` logger som standard, som skickar felhändelser till administratörer när ``DEBUG=False``. Förfrågningar som resulterar i ett 400-svar på grund av en ``SuspiciousOperation`` kommer inte att loggas till ``django.request``-loggern, utan endast till ``django.security``-loggern."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:5cb618ce8b2dc961f5e1821f83bc597f",
+    "source": {
+      "other": "Logs the SQL queries that are executed during schema changes to the database by the :doc:`migrations framework </topics/migrations>`. Note that it won't log the queries executed by :class:`~django.db.migrations.operations.RunPython`. Messages to this logger have ``params`` and ``sql`` in their extra context (but unlike ``django.db.backends``, not duration). The values have the same meaning as explained in :ref:`django-db-logger`."
+    },
+    "target": {
+      "other": "Loggar de SQL-frågor som körs vid schemaändringar i databasen av :doc:`migrations framework </topics/migrations>`. Observera att frågor som körs av :class:`~django.db.migrations.operations.RunPython` inte loggas. Meddelanden till den här loggern har ``params`` och ``sql`` i sin extra kontext (men till skillnad från ``django.db.backends`` ingen varaktighet). Värdena har samma betydelse som i :ref:`django-db-logger`."
+    },
+    "previous_target": {
+      "other": "Loggar de SQL-frågor som körs under schemaändringar i databasen av :doc:`migrations framework </topics/migrations>`. Observera att den inte kommer att logga de frågor som körs av :class:`~django.db.migrations.operations.RunPython`. Meddelanden till den här loggern har ``params`` och ``sql`` i sitt extra sammanhang (men till skillnad från ``django.db.backends``, inte varaktighet). Värdena har samma betydelse som förklaras i :ref:`django-db-logger`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9242741dfd00578cbf581b5f7772cf81",
+    "source": {
+      "other": "Handlers"
+    },
+    "target": {
+      "other": "Hanterare"
+    },
+    "previous_target": {
+      "other": "Handläggare"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1c28bc469c3db3694ec04b0bfbf7e674",
+    "source": {
+      "other": "Django provides one log handler in addition to :mod:`those provided by the Python logging module <python:logging.handlers>`."
+    },
+    "target": {
+      "other": "Django tillhandahåller en logghanterare utöver :mod:`those provided by the Python logging module <python:logging.handlers>`."
+    },
+    "previous_target": {
+      "other": "Django tillhandahåller en logghantering utöver :mod:`de som tillhandahålls av Pythons loggmodul <python:logging.handlers>`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:dad724c19ffeb7a8665590b7c2d1f9da",
+    "source": {
+      "other": "This handler sends an email to the site :setting:`ADMINS` for each log message it receives."
+    },
+    "target": {
+      "other": "Den här hanteraren skickar ett e-postmeddelande till webbplatsens :setting:`ADMINS` för varje loggmeddelande den tar emot."
+    },
+    "previous_target": {
+      "other": "Denna hanterare skickar ett e-postmeddelande till webbplatsen :setting:`ADMINS` för varje loggmeddelande den tar emot."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:67fcc18627c7119ea0c65873a225228b",
+    "source": {
+      "other": "The ``include_html`` argument of ``AdminEmailHandler`` is used to control whether the traceback email includes an HTML attachment containing the full content of the debug web page that would have been produced if :setting:`DEBUG` were ``True``. To set this value in your configuration, include it in the handler definition for ``django.utils.log.AdminEmailHandler``, like this::"
+    },
+    "target": {
+      "other": "Argumentet ``include_html`` i ``AdminEmailHandler`` styr om e-postmeddelandet med stackspårningen ska innehålla en HTML-bilaga med hela innehållet på felsökningssidan som skulle ha skapats om :setting:`DEBUG` var ``True``. Ange värdet i konfigurationen genom att inkludera det i hanterardefinitionen för ``django.utils.log.AdminEmailHandler``, så här::"
+    },
+    "previous_target": {
+      "other": "Argumentet ``include_html`` i ``AdminEmailHandler`` används för att kontrollera om spårningsmailet innehåller en HTML-bilaga som innehåller hela innehållet på debug-webbsidan som skulle ha producerats om :setting:`DEBUG` var ``True``. För att ställa in detta värde i din konfiguration, inkludera det i hanterardefinitionen för ``django.utils.log.AdminEmailHandler``, så här::"
+    },
+    "readback_verified": true
   }
 ]
