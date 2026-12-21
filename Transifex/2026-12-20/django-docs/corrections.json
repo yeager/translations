@@ -7941,5 +7941,200 @@
       "other": "``render()`` bör i allmänhet misslyckas tyst, särskilt i en produktionsmiljö. I vissa fall dock, särskilt om ``context.template.engine.debug`` är ``True``, kan denna metod ge upphov till ett undantag för att göra felsökningen enklare. Till exempel ger flera kärntaggar upphov till ``django.template.TemplateSyntaxError`` om de får fel antal eller typ av argument."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:27608dc867ecb4a9444606553ef58915",
+    "source": {
+      "other": "Ultimately, this decoupling of compilation and rendering results in an efficient template system, because a template can render multiple contexts without having to be parsed multiple times."
+    },
+    "target": {
+      "other": "Den här uppdelningen mellan kompilering och rendering ger ett effektivt mallsystem, eftersom en mall kan rendera flera kontexter utan att behöva parsas flera gånger."
+    },
+    "previous_target": {
+      "other": "I slutändan resulterar denna frikoppling av kompilering och återgivning i ett effektivt mallsystem, eftersom en mall kan återge flera kontexter utan att behöva analyseras flera gånger."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:74592e5dd1e8c88c08951acb4393b649",
+    "source": {
+      "other": "Auto-escaping considerations"
+    },
+    "target": {
+      "other": "Att tänka på vid automatisk escapning"
+    },
+    "previous_target": {
+      "other": "Överväganden om automatisk eskapning"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:d519feaef3ef2a28b07280ae478141fc",
+    "source": {
+      "other": "If the ``render()`` method of your template tag stores the result in a context variable (rather than returning the result in a string), it should take care to call ``mark_safe()`` if appropriate. When the variable is ultimately rendered, it will be affected by the auto-escape setting in effect at the time, so content that should be safe from further escaping needs to be marked as such."
+    },
+    "target": {
+      "other": "Om metoden ``render()`` i din malltagg lagrar resultatet i en kontextvariabel i stället för att returnera det som en sträng bör den anropa ``mark_safe()`` när det är lämpligt. När variabeln sedan renderas gäller den inställning för automatisk escapning som då är aktiv. Innehåll som ska vara säkert från ytterligare escapning måste därför markeras som sådant."
+    },
+    "previous_target": {
+      "other": "Om ``render()``-metoden i din malltagg lagrar resultatet i en kontextvariabel (i stället för att returnera resultatet i en sträng), bör den se till att anropa ``mark_safe()`` om så är lämpligt. När variabeln slutligen renderas kommer den att påverkas av den auto-escape-inställning som gäller vid den tidpunkten, så innehåll som bör vara säkert från ytterligare escaping måste markeras som sådant."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:02d570c86808182d4d537e34a007decd",
+    "source": {
+      "other": "Also, if your template tag creates a new context for performing some sub-rendering, set the auto-escape attribute to the current context's value. The ``__init__`` method for the ``Context`` class takes a parameter called ``autoescape`` that you can use for this purpose. For example::"
+    },
+    "target": {
+      "other": "Om din malltagg skapar en ny kontext för en underrendering bör du också sätta attributet för automatisk escapning till värdet i den aktuella kontexten. Metoden ``__init__`` i klassen ``Context`` tar parametern ``autoescape`` för detta ändamål. Till exempel::"
+    },
+    "previous_target": {
+      "other": "Om din malltagg skapar en ny kontext för att utföra en underrendering, ska du också ställa in auto-escape-attributet till den aktuella kontextens värde. Metoden ``__init__`` för klassen ``Context`` tar en parameter som heter ``autoescape`` som du kan använda för detta ändamål. Till exempel::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:95ea615fc2b4bf93c4096df1ed9de4e3",
+    "source": {
+      "other": "If we had neglected to pass in the current ``context.autoescape`` value to our new ``Context`` in this example, the results would have *always* been automatically escaped, which may not be the desired behavior if the template tag is used inside a :ttag:`{% autoescape off %}<autoescape>` block."
+    },
+    "target": {
+      "other": "Om vi inte hade skickat det aktuella värdet för ``context.autoescape`` till vår nya ``Context`` skulle resultaten *alltid* ha escapats automatiskt. Det kanske inte är önskvärt om malltaggen används i ett block med :ttag:`{% autoescape off %}<autoescape>`."
+    },
+    "previous_target": {
+      "other": "Om vi hade försummat att skicka in det aktuella värdet för ``context.autoescape`` till vår nya ``Context`` i det här exemplet skulle resultaten *alltid* ha escapats automatiskt, vilket kanske inte är det önskade beteendet om malltaggen används i ett :ttag:`{% autoescape off %}<autoescape>`-block."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:32a62b5b93040a3c6fd0f6419d58b61c",
+    "source": {
+      "other": "Thread-safety considerations"
+    },
+    "target": {
+      "other": "Att tänka på för trådsäkerhet"
+    },
+    "previous_target": {
+      "other": "Säkerhetsöverväganden för trådar"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:25ff721a51427be6a366df8f91db8634",
+    "source": {
+      "other": "To make sure your template tags are thread safe, you should never store state information on the node itself. For example, Django provides a builtin :ttag:`cycle` template tag that cycles among a list of given strings each time it's rendered:"
+    },
+    "target": {
+      "other": "För att göra malltaggarna trådsäkra bör du aldrig lagra tillståndsinformation på själva noden. Django tillhandahåller till exempel den inbyggda malltaggen :ttag:`cycle`, som växlar mellan angivna strängar i en lista varje gång den renderas:"
+    },
+    "previous_target": {
+      "other": "För att se till att dina malltaggar är trådsäkra bör du aldrig lagra tillståndsinformation på själva noden. Django tillhandahåller till exempel en inbyggd :ttag:`cycle` malltagg som cyklar mellan en lista med givna strängar varje gång den återges:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:24dc7c4a7bc3a35d8891290d074a73a4",
+    "source": {
+      "other": "Thread 1 performs its first loop iteration, ``CycleNode.render()`` returns 'row1'"
+    },
+    "target": {
+      "other": "Tråd 1 gör sitt första varv i loopen, ``CycleNode.render()`` returnerar 'row1'"
+    },
+    "previous_target": {
+      "other": "Tråd 1 utför sin första loopiteration, ``CycleNode.render()`` returnerar 'row1'"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:4a5868fde3ba61ceae1db3bddb8b3b95",
+    "source": {
+      "other": "Thread 2 performs its first loop iteration, ``CycleNode.render()`` returns 'row2'"
+    },
+    "target": {
+      "other": "Tråd 2 gör sitt första varv i loopen, ``CycleNode.render()`` returnerar 'row2'"
+    },
+    "previous_target": {
+      "other": "Tråd 2 utför sin första loopiteration, ``CycleNode.render()`` returnerar 'row2'"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:31596539c070003a1e518aa8bf4e2d68",
+    "source": {
+      "other": "Thread 1 performs its second loop iteration, ``CycleNode.render()`` returns 'row1'"
+    },
+    "target": {
+      "other": "Tråd 1 gör sitt andra varv i loopen, ``CycleNode.render()`` returnerar 'row1'"
+    },
+    "previous_target": {
+      "other": "Tråd 1 utför sin andra loopiteration, ``CycleNode.render()`` returnerar 'row1'"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:017b6694f3f3a8d3bbb86131d947f5fb",
+    "source": {
+      "other": "Thread 2 performs its second loop iteration, ``CycleNode.render()`` returns 'row2'"
+    },
+    "target": {
+      "other": "Tråd 2 gör sitt andra varv i loopen, ``CycleNode.render()`` returnerar 'row2'"
+    },
+    "previous_target": {
+      "other": "Tråd 2 utför sin andra loopiteration, ``CycleNode.render()`` returnerar 'row2'"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:44d78e54465a6e337e2320b47f78ed1e",
+    "source": {
+      "other": "To address this problem, Django provides a ``render_context`` that's associated with the ``context`` of the template that is currently being rendered. The ``render_context`` behaves like a Python dictionary, and should be used to store ``Node`` state between invocations of the ``render`` method."
+    },
+    "target": {
+      "other": "För att lösa problemet tillhandahåller Django en ``render_context`` som hör till ``context`` för mallen som renderas. ``render_context`` fungerar som en Python-ordbok och bör användas för att lagra tillstånd för en ``Node`` mellan anrop av metoden ``render``."
+    },
+    "previous_target": {
+      "other": "För att lösa detta problem tillhandahåller Django en ``render_context`` som är associerad med ``contexten`` för den mall som för närvarande renderas. ``render_context`` beter sig som en Python-dictionary och bör användas för att lagra ``Node``-tillstånd mellan anrop av ``render``-metoden."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:481906c313edf923bc9d33e4e037df4a",
+    "source": {
+      "other": "Note that it's perfectly safe to store global information that will not change throughout the life of the ``Node`` as an attribute. In the case of ``CycleNode``, the ``cyclevars`` argument doesn't change after the ``Node`` is instantiated, so we don't need to put it in the ``render_context``. But state information that is specific to the template that is currently being rendered, like the current iteration of the ``CycleNode``, should be stored in the ``render_context``."
+    },
+    "target": {
+      "other": "Det går bra att lagra global information som förblir oförändrad under hela livslängden för en ``Node`` som ett attribut. För ``CycleNode`` ändras inte argumentet ``cyclevars`` när noden har instansierats, så vi behöver inte lagra det i ``render_context``. Tillståndsinformation som hör till mallen som renderas, till exempel aktuell iteration i ``CycleNode``, bör däremot lagras i ``render_context``."
+    },
+    "previous_target": {
+      "other": "Observera att det är helt säkert att lagra global information som inte kommer att ändras under hela ``Node`` liv som ett attribut. I fallet med ``CycleNode``, ``cyclevars`` argumentet ändras inte efter ``Node`` är instantiated, så vi behöver inte sätta det i ``render_context``. Men tillståndsinformation som är specifik för den mall som för närvarande återges, som den aktuella iterationen av ``CycleNode``, bör lagras i ``render_context``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3b9208fa363933a0ada5413f5afc7b5f",
+    "source": {
+      "other": "Notice how we used ``self`` to scope the ``CycleNode`` specific information within the ``render_context``. There may be multiple ``CycleNodes`` in a given template, so we need to be careful not to clobber another node's state information. The easiest way to do this is to always use ``self`` as the key into ``render_context``. If you're keeping track of several state variables, make ``render_context[self]`` a dictionary."
+    },
+    "target": {
+      "other": "Observera hur vi använde ``self`` för att avgränsa informationen för den aktuella ``CycleNode`` i ``render_context``. En mall kan innehålla flera ``CycleNodes``, så vi måste undvika att skriva över en annan nods tillståndsinformation. Enklast är att alltid använda ``self`` som nyckel i ``render_context``. Om du behöver hålla reda på flera tillståndsvariabler kan du låta ``render_context[self]`` vara en ordbok."
+    },
+    "previous_target": {
+      "other": "Observera hur vi använde ``self`` för att omfatta den ``CycleNode`` specifika informationen inom ``render_context``. Det kan finnas flera ``CycleNodes`` i en given mall, så vi måste vara försiktiga så att vi inte stjäl en annan nods tillståndsinformation. Det enklaste sättet att göra detta är att alltid använda ``self`` som nyckel till ``render_context``. Om du håller reda på flera tillståndsvariabler kan du göra ``render_context[self]`` till en ordbok."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:66530674256e320432e7b35619e8913d",
+    "source": {
+      "other": "Finally, register the tag with your module's ``Library`` instance, as explained in :ref:`writing custom template tags<howto-writing-custom-template-tags>` above. Example::"
+    },
+    "target": {
+      "other": "Registrera slutligen taggen i modulens ``Library``-instans, som beskrivs i :ref:`skriva anpassade malltaggar <howto-writing-custom-template-tags>` ovan. Exempel::"
+    },
+    "previous_target": {
+      "other": "Slutligen, registrera taggen med din moduls ``Library`` instans, som förklaras i :ref:`skriva egna malltaggar<howto-writing-custom-template-tags>` ovan. Exempel::"
+    },
+    "readback_verified": true
   }
 ]
