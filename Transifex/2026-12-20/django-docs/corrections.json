@@ -28819,5 +28819,70 @@
       "other": "Sätt detta attribut till ``True`` för att säga till Django att välja en konfigurationsklass automatiskt. Detta är användbart när ``apps.py`` definierar mer än en :class:`AppConfig`-underklass och du vill att Django ska använda en av dem som standard."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:9bfd3c6c13f3b47fa78b2c8095bababf",
+    "source": {
+      "other": "Requires the app registry to be fully populated."
+    },
+    "target": {
+      "other": "Kräver att appregistret har fyllts helt."
+    },
+    "previous_target": {
+      "other": "Kräver att appregistret är helt fyllt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:d6ada80ae103469b90fb55a85fa68473",
+    "source": {
+      "other": "Subclasses can override this method to perform initialization tasks such as registering signals. It is called as soon as the registry is fully populated."
+    },
+    "target": {
+      "other": "Underklasser kan åsidosätta den här metoden för att utföra initieringsuppgifter, till exempel registrera signaler. Den anropas så snart registret har fyllts helt."
+    },
+    "previous_target": {
+      "other": "Underklasser kan åsidosätta denna metod för att utföra initialiseringsuppgifter som t.ex. registrering av signaler. Den anropas så snart registret är helt fyllt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1751170103b4ce32012d920606e9a555",
+    "source": {
+      "other": "Although you can't import models at the module-level where :class:`~django.apps.AppConfig` classes are defined, you can import them in ``ready()``, using either an ``import`` statement or :meth:`~AppConfig.get_model`."
+    },
+    "target": {
+      "other": "Även om du inte kan importera modeller på modulnivån där :class:`~django.apps.AppConfig`-klasser definieras kan du importera dem i ``ready()``, antingen med en ``import``-sats eller med :meth:`~AppConfig.get_model`."
+    },
+    "previous_target": {
+      "other": "Även om du inte kan importera modeller på modulnivå där :class:`~django.apps.AppConfig`-klasserna definieras, kan du importera dem i ``ready()``, antingen med hjälp av en ``import``-sats eller :meth:`~AppConfig.get_model`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:77d71db978e07ff32de2e4f6dde494d1",
+    "source": {
+      "other": "If you're registering :mod:`model signals <django.db.models.signals>`, you can refer to the sender by its string label instead of using the model class itself."
+    },
+    "target": {
+      "other": "Om du registrerar :mod:`modellsignaler <django.db.models.signals>` kan du hänvisa till avsändaren med dess strängetikett i stället för att använda själva modellklassen."
+    },
+    "previous_target": {
+      "other": "Om du registrerar :mod:`modellsignaler <django.db.models.signals>` kan du hänvisa till avsändaren med dess strängetikett istället för att använda själva modellklassen."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:0a18f922f6ef35ecda3fd392be391093",
+    "source": {
+      "other": "Although you can access model classes as described above, avoid interacting with the database in your :meth:`ready` implementation. This includes model methods that execute queries (:meth:`~django.db.models.Model.save`, :meth:`~django.db.models.Model.delete`, manager methods etc.), and also raw SQL queries via ``django.db.connection``. Your :meth:`ready` method will run during startup of every management command. For example, even though the test database configuration is separate from the production settings, ``manage.py test`` would still execute some queries against your **production** database!"
+    },
+    "target": {
+      "other": "Även om du kan komma åt modellklasser enligt beskrivningen ovan bör du undvika att interagera med databasen i din :meth:`ready`-implementation. Det gäller modellmetoder som kör frågor (:meth:`~django.db.models.Model.save`, :meth:`~django.db.models.Model.delete`, hanterarmetoder med mera) och råa SQL-frågor via ``django.db.connection``. Metoden :meth:`ready` körs när varje hanteringskommando startas. Även om testdatabasens konfiguration är skild från produktionsinställningarna skulle till exempel ``manage.py test`` ändå köra vissa frågor mot din **produktionsdatabas**!"
+    },
+    "previous_target": {
+      "other": "Även om du kan komma åt modellklasser enligt beskrivningen ovan bör du undvika att interagera med databasen i din :meth:`ready`-implementation. Detta omfattar modellmetoder som kör frågor (:meth:`~django.db.models.Model.save`, :meth:`~django.db.models.Model.delete`, manager-metoder med mera) och råa SQL-frågor via ``django.db.connection``. Metoden :meth:`ready` körs när varje hanteringskommando startas. Även om testdatabasens konfiguration är separat från produktionsinställningarna skulle till exempel ``manage.py test`` ändå köra vissa frågor mot **produktionsdatabasen**!"
+    },
+    "readback_verified": true
   }
 ]
