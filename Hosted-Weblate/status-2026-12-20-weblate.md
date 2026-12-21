@@ -1291,3 +1291,5 @@ LinuxCNC batch 1930: 160 entries reviewed and API-verified. Full-file checks rep
 LinuxCNC batch 2250: 160 entries reviewed, including hardware configuration labels, and API-verified. Full-file checks repeated.
 LinuxCNC batch 2410: 160 entries reviewed and API-verified. Full-file checks repeated.
 LinuxCNC batch 2570: 160 entries reviewed, uploaded and API-verified. Full-file checks repeated.
+
+LinuxCNC batch 2730: 160 entries reviewed; 138 new and 22 fuzzy translations corrected. API upload and all 160 server values verified. Stats 2,575/3,877 → 2,734/3,877 translated; fuzzy 206 → 185. PO compiles with msgfmt; batch l10n-lint, hunspell-sv, svlang and TBX checks run. Full-file format, lint, spelling, svlang, TBX, markup and accelerator checks repeated. Spelling exceptions recorded in the batch report.
