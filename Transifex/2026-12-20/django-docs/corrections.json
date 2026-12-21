@@ -97225,5 +97225,109 @@
       "other": "Fixat indexskapande av migreringsinfrastrukturen, särskilt när man hanterar PostgreSQL-specifika ``{text|varchar} _pattern_ops`` index (:ticket:`23954``)."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:44b79c0f7c79e6a8fe04b1ebda140b33",
+    "source": {
+      "other": "Enlarged the sizes of tablespaces which are created by default for testing on Oracle (the main tablespace was increased from 200M to 300M and the temporary tablespace from 100M to 150M). This was required to accommodate growth in Django's own test suite (:ticket:`23969`)."
+    },
+    "target": {
+      "other": "Ökade storleken på de tabellutrymmen som skapas som standard för testning i Oracle. Huvudutrymmet ökades från 200 M till 300 M och det tillfälliga från 100 M till 150 M. Det behövdes för att rymma tillväxten i Djangos egen testsvit (:ticket:`23969`)."
+    },
+    "previous_target": {
+      "other": "Utökade storleken på de tablespaces som skapas som standard för testning på Oracle (huvud tablespace ökades från 200M till 300M och det temporära tablespace från 100M till 150M). Detta krävdes för att tillgodose tillväxten i Djangos egen testsvit (:ticket:`23969`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:a8f5ba252bff26b030d0670464c4303e",
+    "source": {
+      "other": "Made admin system checks run for custom ``AdminSite``\\s (:ticket:`23497`)."
+    },
+    "target": {
+      "other": "Såg till att administrationskontrollerna körs för anpassade ``AdminSite`` (:ticket:`23497`)."
+    },
+    "previous_target": {
+      "other": "Gjorde att kontroller av adminsystemet kördes för anpassade ``AdminSite`` (:ticket:`23497`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:021df950e939524a65322ccbd730fb54",
+    "source": {
+      "other": "Ensured the app registry is fully populated when unpickling models. When an external script (like a queueing infrastructure) reloads pickled models, it could crash with an ``AppRegistryNotReady`` exception (:ticket:`24007`)."
+    },
+    "target": {
+      "other": "Säkerställde att appregistret är fullständigt ifyllt när modeller deserialiseras. När ett externt skript, exempelvis i ett kösystem, laddar om serialiserade modeller kunde det krascha med undantaget ``AppRegistryNotReady`` (:ticket:`24007`)."
+    },
+    "previous_target": {
+      "other": "Säkerställde att appregistret är helt fyllt när modellerna plockas upp. När ett externt skript (t.ex. en köinfrastruktur) laddar om inlagda modeller kan det krascha med undantaget ``AppRegistryNotReady`` (:ticket:`24007`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:067b93ae278f43537eea809e6a0bc893",
+    "source": {
+      "other": "Added ``datetime.time`` support to migrations questioner (:ticket:`23998`)."
+    },
+    "target": {
+      "other": "Lade till stöd för ``datetime.time`` i migreringarnas frågeverktyg (:ticket:`23998`)."
+    },
+    "previous_target": {
+      "other": "Lagt till ``datetime.time`` stöd för migrationsfrågor (:ticket:`23998`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:19c1d395184ab07fc8dbd3134fb34f0e",
+    "source": {
+      "other": "Changed migrations autodetector to generate an ``AlterModelOptions`` operation instead of ``DeleteModel`` and ``CreateModel`` operations when changing ``Meta.managed``. This prevents data loss when changing ``managed`` from ``False`` to ``True`` and vice versa (:ticket:`24037`)."
+    },
+    "target": {
+      "other": "Ändrade migreringarnas automatiska identifiering så att den skapar en åtgärd ``AlterModelOptions`` i stället för ``DeleteModel`` och ``CreateModel`` när ``Meta.managed`` ändras. Det förhindrar dataförlust när ``managed`` ändras från ``False`` till ``True`` och tvärtom (:ticket:`24037`)."
+    },
+    "previous_target": {
+      "other": "Ändrad autodetektor för migreringar för att generera en ``AlterModelOptions`` operation istället för ``DeleteModel`` och ``CreateModel`` operationer när ``Meta.managed`` ändras. Detta förhindrar dataförlust när man ändrar ``managed`` från ``False`` till ``True`` och vice versa (:ticket:`24037`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:ea12c55560efb9414cf92420f6d9da14",
+    "source": {
+      "other": "Added tablespace SQL to apps with migrations (:ticket:`24051`)."
+    },
+    "target": {
+      "other": "Lade till SQL för tabellutrymmen i appar med migreringar (:ticket:`24051`)."
+    },
+    "previous_target": {
+      "other": "Lagt till tablespace SQL för appar med migreringar (:ticket:`24051`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:0783ff8a731f93c16e62eef3c95c30b2",
+    "source": {
+      "other": "Restored the ability to use more than five levels of subqueries (:ticket:`23758`)."
+    },
+    "target": {
+      "other": "Återställde möjligheten att använda fler än fem nivåer av underfrågor (:ticket:`23758`)."
+    },
+    "previous_target": {
+      "other": "Återställde möjligheten att använda fler än fem nivåer av subqueries (:ticket:`23758`)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1dfe6df89d1c168ad034e067e0767e9d",
+    "source": {
+      "other": "Fixed crash when ``ValidationError`` is initialized with a ``ValidationError`` that is initialized with a dictionary (:ticket:`24008`)."
+    },
+    "target": {
+      "other": "Åtgärdade en krasch när ``ValidationError`` initieras med en ``ValidationError`` som initierats med en ordbok (:ticket:`24008`)."
+    },
+    "previous_target": {
+      "other": "Fixad krasch när ``ValidationError`` initieras med ett ``ValidationError`` som initieras med en ordbok (:ticket:`24008`)."
+    },
+    "readback_verified": true
   }
 ]
