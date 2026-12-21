@@ -8279,5 +8279,122 @@
       "other": "Men det finns ett problem med ``CurrentTimeNode2``: variabelnamnet ``current_time`` är hårdkodat. Det innebär att du måste säkerställa att mallen inte använder ``{{ current_time }}`` någon annanstans, eftersom ``{% current_time %}`` blint skriver över variabelns värde. En renare lösning är att låta malltaggen ange namnet på utdatavariabeln, så här:"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:b29425d4d9d8a01947068cfaa5b07046",
+    "source": {
+      "other": "Parsing until another block tag"
+    },
+    "target": {
+      "other": "Parsa fram till en annan blocktagg"
+    },
+    "previous_target": {
+      "other": "Parsning tills en annan blocktagg"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:196603ea46ef633c99933216f50c9214",
+    "source": {
+      "other": "Here's how a simplified ``{% comment %}`` tag might be implemented::"
+    },
+    "target": {
+      "other": "Så här kan en förenklad tagg för ``{% comment %}`` implementeras::"
+    },
+    "previous_target": {
+      "other": "Så här kan en förenklad ``{% comment %}`` tagg implementeras::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:18682ab9d85beb6185f6b4322edb9723",
+    "source": {
+      "other": "The actual implementation of :ttag:`{% comment %}<comment>` is slightly different in that it allows broken template tags to appear between ``{% comment %}`` and ``{% endcomment %}``. It does so by calling ``parser.skip_past('endcomment')`` instead of ``parser.parse(('endcomment',))`` followed by ``parser.delete_first_token()``, thus avoiding the generation of a node list."
+    },
+    "target": {
+      "other": "Den faktiska implementationen av :ttag:`{% comment %}<comment>` skiljer sig något genom att den tillåter felaktiga malltaggar mellan ``{% comment %}`` och ``{% endcomment %}``. Den anropar ``parser.skip_past('endcomment')`` i stället för ``parser.parse(('endcomment',))`` följt av ``parser.delete_first_token()``. På så sätt skapas ingen nodlista."
+    },
+    "previous_target": {
+      "other": "Den faktiska implementeringen av :ttag:`{% comment %}<comment>` är något annorlunda i det att den tillåter brutna malltaggar att visas mellan ``{% comment %}`` och ``{% endcomment %}``. Detta görs genom att anropa ``parser.skip_past('endcomment')`` istället för ``parser.parse(('endcomment',)))`` följt av ``parser.delete_first_token()``, vilket gör att en nodlista inte genereras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:374ecc1177d150d9032182902636a8d3",
+    "source": {
+      "other": "``parser.parse()`` takes a tuple of names of block tags *to parse until*. It returns an instance of ``django.template.NodeList``, which is a list of all ``Node`` objects that the parser encountered *before* it encountered any of the tags named in the tuple."
+    },
+    "target": {
+      "other": "Metoden ``parser.parse()`` tar en tupel med namn på blocktaggar som den ska parsa fram till. Den returnerar en instans av ``django.template.NodeList``, en lista över alla ``Node``-objekt som parsern påträffade *innan* den nådde någon av taggarna i tupeln."
+    },
+    "previous_target": {
+      "other": "``parser.parse()`` tar en tupel med namn på blocktaggar *att parsa fram till*. Den returnerar en instans av ``django.template.NodeList``, som är en lista över alla ``Node``-objekt som parsern påträffade *innan* den påträffade någon av taggarna vars namn finns i tupeln."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:60402f2374d74c6373dc67a2af840ed7",
+    "source": {
+      "other": "After ``parser.parse()`` is called, the parser hasn't yet \"consumed\" the ``{% endcomment %}`` tag, so the code needs to explicitly call ``parser.delete_first_token()``."
+    },
+    "target": {
+      "other": "När ``parser.parse()`` har anropats har parsern ännu inte behandlat taggen ``{% endcomment %}``. Koden måste därför uttryckligen anropa ``parser.delete_first_token()``."
+    },
+    "previous_target": {
+      "other": "När ``parser.parse()`` har anropats har parsern ännu inte \"konsumerat\" taggen ``{% endcomment %}``, så koden måste uttryckligen anropa ``parser.delete_first_token()``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:132de2ae392e38da06969aa7c65e526d",
+    "source": {
+      "other": "Parsing until another block tag, and saving contents"
+    },
+    "target": {
+      "other": "Parsa fram till en annan blocktagg och spara innehållet"
+    },
+    "previous_target": {
+      "other": "Parsning till en annan blocktagg och lagring av innehåll"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:ebaec2cb6bc4e930403f003e86ed0baf",
+    "source": {
+      "other": "In the previous example, ``do_comment()`` discarded everything between ``{% comment %}`` and ``{% endcomment %}``. Instead of doing that, it's possible to do something with the code between block tags."
+    },
+    "target": {
+      "other": "I det föregående exemplet kastade ``do_comment()`` bort allt mellan ``{% comment %}`` och ``{% endcomment %}``. Du kan också bearbeta koden mellan blocktaggarna."
+    },
+    "previous_target": {
+      "other": "I det föregående exemplet kastade ``do_comment()`` bort allt mellan ``{% comment %}`` och ``{% endcomment %}``. Istället för att göra det är det möjligt att göra något med koden mellan blocktaggar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:59879e5c83f4dd97828ed54c127a8d99",
+    "source": {
+      "other": "For example, here's a custom template tag, ``{% upper %}``, that capitalizes everything between itself and ``{% endupper %}``."
+    },
+    "target": {
+      "other": "Här är till exempel en anpassad malltagg, ``{% upper %}``, som gör all text mellan sig och ``{% endupper %}`` till versaler."
+    },
+    "previous_target": {
+      "other": "Här är till exempel en anpassad malltagg, ``{% upper %}``, som skriver allt mellan sig själv och ``{% endupper %}`` med stor bokstav."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:f576a84e984ccd67a275c32ea535e16b",
+    "source": {
+      "other": "As in the previous example, we'll use ``parser.parse()``. But this time, we pass the resulting ``nodelist`` to the ``Node``::"
+    },
+    "target": {
+      "other": "Precis som i det föregående exemplet använder vi ``parser.parse()``. Den här gången skickar vi den resulterande ``nodelist`` till ``Node``::"
+    },
+    "previous_target": {
+      "other": "Precis som i det föregående exemplet använder vi ``parser.parse()``. Men den här gången skickar vi den resulterande ``nodelist`` till ``Node``::"
+    },
+    "readback_verified": true
   }
 ]
