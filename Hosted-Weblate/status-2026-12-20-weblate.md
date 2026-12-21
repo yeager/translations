@@ -598,3 +598,7 @@ Program 72, metadata 14 och Wear OS 1 verifierade. En metadatasträng kortades f
 ## klipper
 
 Features 3 och config_reference 11 verifierade. Markdown-länkar, kod, struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
+
+## klipper
+
+Ytterligare åtta dokumentationskomponenter verifierade, totalt 88 strängar inklusive tidigare granskade. Markdown-länkar och kod kontrollerade. En saknad länk återställdes efter strukturgranskning. l10n-lint, hunspell-sv, svlang och TBX genomförda.

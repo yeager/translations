@@ -1,0 +1,116 @@
+--- 217857651
++++ 217857651 (sv)
+@@ -0,0 +1 @@
++otillräckligt lyft (A mot B) – för litet Z-intervall togs emot av koden
+--- 217857652
++++ 217857652 (sv)
+@@ -0,0 +1 @@
++LIFT_SPEED/printer.max_z_velocity är för låg – måste vara minst 2.5. Rekommenderat >0.5 RPS av hänsyn till motorns kuggning.
+--- 217857653
++++ 217857653 (sv)
+@@ -0,0 +1 @@
++printer.max_z_accel är för låg – måste vara större än 35 mm/s^2. Rekommenderat 300 mm/s^2.
+--- 217857654
++++ 217857654 (sv)
+@@ -0,0 +1 @@
++SAMPLE_RETRACT_DIST är för låg. Rekommenderat >2 mm.
+--- 217857655
++++ 217857655 (sv)
+@@ -0,0 +1 @@
++ingen kontakt hittades vid z=Z (lutningsskillnad A mot B) – indragningsanalysen ger oväntade data. Verktygshuvudet har ofta stannat i luften på grund av mätbrus.
+--- 217857656
++++ 217857656 (sv)
+@@ -0,0 +1 @@
++För hög printer.max_z_accel – Z-resonanser, överväg en Z-formare för ingångssignalen
+--- 217857657
++++ 217857657 (sv)
+@@ -0,0 +1 @@
++Mekaniska vibrationer – t.ex. verktygshuvudets fläkt
+--- 217857658
++++ 217857658 (sv)
+@@ -0,0 +1 @@
++Sensorbrus (förhöjd kammar-/bäddtemperatur)
+--- 217857659
++++ 217857659 (sv)
+@@ -0,0 +1 @@
++En höjning av tap_threshold brukar lindra symptomen
+--- 217857660
++++ 217857660 (sv)
+@@ -0,0 +1 @@
++ogiltigt nedtryckningsavstånd (Z mot A:B)
+--- 217857661
++++ 217857661 (sv)
+@@ -0,0 +1 @@
++om Z < A
+--- 217857662
++++ 217857662 (sv)
+@@ -0,0 +1 @@
++tap_threshold är för låg
+--- 217857663
++++ 217857663 (sv)
+@@ -0,0 +1 @@
++PROBE_SPEED är för låg
+--- 217857664
++++ 217857664 (sv)
+@@ -0,0 +1 @@
++printer.max_z_accel är för låg
+--- 217857665
++++ 217857665 (sv)
+@@ -0,0 +1 @@
++om Z > B
+--- 217857666
++++ 217857666 (sv)
+@@ -0,0 +1 @@
++Stor lutning på verktygshuvudet (mekaniskt problem eller installationsproblem)
+--- 217857667
++++ 217857667 (sv)
+@@ -0,0 +1 @@
++PROBE_SPEED är för hög
+--- 217857668
++++ 217857668 (sv)
+@@ -0,0 +1 @@
++tap_threshold är för hög
+--- 233749265
++++ 233749265 (sv)
+@@ -0,0 +1 @@
++Använd tap för kalibrering av Z-höjd
+--- 233749266
++++ 233749266 (sv)
+@@ -0,0 +1 @@
++När ”tap”-avkänningen har kalibrerats går det att utföra [kalibrering av Z-höjd](#calibrating-z-heights) utan ”papperstestet” genom att köra `PROBE_EDDY_CURRENT_CALIBRATE CHIP=my_eddy_probe MANUAL_METHOD=tap`. Verktyget använder då kontaktpunkten för munstycket som hittades med ”tap” som positionen Z=0.
+--- 233749267
++++ 233749267 (sv)
+@@ -0,0 +1 @@
++Observera att man normalt utför ”papperstestet” vid rumstemperatur i förhoppningen att [varmändens värmeutvidgning](Bed_Level.md#the-paper-test) är ungefär lika stor som papperets tjocklek.
+--- 233749268
++++ 233749268 (sv)
+@@ -0,0 +1 @@
++Om du i stället kalibrerar Z-höjderna med ”tap” utförs kalibreringen normalt vid eller nära utskriftstemperaturerna, så att mätningarna görs efter värmeutvidgningen.
+--- 233749269
++++ 233749269 (sv)
+@@ -0,0 +1 @@
++I båda fallen rekommenderas liknande skrivartemperaturer vid kalibrering av Z-höjd och vid efterföljande avkänning i standardläge, ”scan” och ”rapid_scan”.
+--- 233749270
++++ 233749270 (sv)
+@@ -0,0 +1 @@
++Kalibrering av temperaturdrift
+--- 233749271
++++ 233749271 (sv)
+@@ -0,0 +1 @@
++Automatisera kalibrering av temperaturdrift med tap
+--- 233749272
++++ 233749272 (sv)
+@@ -0,0 +1 @@
++Om ”tap”-avkänning har konfigurerats (se [tap-kalibrering](#tap-calibration)) kan de manuella mätningarna automatiseras genom att lägga till `MANUAL_METHOD=tap` till kommandot `TEMPERATURE_PROBE_CALIBRATE` (till exempel `TEMPERATURE_PROBE_CALIBRATE PROBE=my_probe TARGET=80 MANUAL_METHOD=tap`). Varje prov börjar då med en ”tap”-avkänning vid kalibreringspositionen i stället för ett ”papperstest”. Följande prov tas utan användarens medverkan när spolens temperatur stiger. Munstycket måste vara rent och sensorspolen måste också vara ovanför bädden vid kalibreringspositionen eftersom ”tap” detekteras med sensorspolen.
+--- 233749273
++++ 233749273 (sv)
+@@ -0,0 +1 @@
++Möjliga homningsfel
+--- 233749274
++++ 233749274 (sv)
+@@ -0,0 +1 @@
++Möjliga sensorfel
+--- 233749275
++++ 233749275 (sv)
+@@ -0,0 +1 @@
++Möjliga tap-fel

@@ -1,0 +1,21 @@
+Klipper 0.14.0
+Tillgänglig 20261120. Viktiga ändringar i den här utgåvan
+Den interna koden för kinematik och steggenerering har förbättrats. Det omfattar följande
+Förbättrad respons i rörelseplaneraren. Den försöker nu ligga 1 sekund före skrivarens maskinvara (tidigare 2 sekunder).
+Vanliga `G1`-kommandon kan nu flytta fler än 4 axlar samtidigt. Extra axlar kan definieras under körning genom att koppla manual_stepper-objekt till G-kods-id:n.
+En ny kinematikmodul, general_cartesian, stöder många olika skrivarkonstruktioner via rörelseformler som användaren anger.
+Den interna steggenereringen har förbättrats för att utnyttja flera processorkärnor på värddatorn bättre. Det omfattar en tråd per stegmotor, förbättrad finkornig låsning, trådnamn som visas i operativsystemet och bakgrundstrådar för filläsning.
+Bättre respons vid homning med manual_stepper (den väntar inte längre på hela rörelsens varaktighet innan kommande rörelser bearbetas).
+Den interna koden för bäddavkänning har förbättrats. Bland nyheterna finns
+Nytt stöd för ”tap”-avkänning av munstycke och bädd med både virvelströmssensorer och lastcellssensorer.
+Homning av Z-axeln med en bäddsensor använder nu internt avkänningskoden (i stället för ”endstop”-koden).
+STM32H7-kretsarna har optimerats. STM32H723 körs nu vid 520 MHz och STM32H750 vid 480 MHz. Den interna GPIO-hanteringen har optimerats för högre utmatningshastighet. Stegkoden har också optimerats för ”steg på båda flankerna” vid högre hastigheter.
+Mikrostyrenheterna LPC176x stöder nu CAN-buss.
+Mikrostyrenheter med små flashminnen stöder nu fler alternativ för kodstorlek i ”make menuconfig”.
+Förbättrad precision för maskinvaru-PWM på mikrostyrenheterna STM32 och RP2xxx.
+Ett I2C-fel som upptäcks av mikrostyrenheten orsakar inte längre direkt en ”shutdown”-händelse. Felen skickas nu vidare till värdkoden för bättre felhantering.
+Nytt stöd för mikrostyrenheterna RP2350B och LGT8F328P.
+Nya moduler
+Nya ADC-sensorer för lastceller: ads131m0x, cs1237
+Nya accelerometrar: bmi160
+Övriga moduler: tmc5262, static_pwm_clock

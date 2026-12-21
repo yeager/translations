@@ -1,0 +1,28 @@
+--- 217856722
++++ 217856722 (sv)
+@@ -0,0 +1 @@
++Tvinga relativa avstånd för extrudering: `M83`, `M82`
+--- 217856723
++++ 217856723 (sv)
+@@ -0,0 +1 @@
++Obs! `M83` tvingar extruderingar att använda relativa koordinater även om det absoluta läget `G90` är valt. `M82` inaktiverar det tvingade läget (det tvingar inte extrudern att använda absoluta koordinater).
+--- 217856724
++++ 217856724 (sv)
+@@ -0,0 +1 @@
++`AXIS_TWIST_COMPENSATION_CALIBRATE [AXIS=<X|Y>] [SAMPLE_COUNT=<value>] [MANUAL_METHOD=manual]`
+--- 217856725
++++ 217856725 (sv)
+@@ -0,0 +1 @@
++`SAVE_GCODE_STATE [NAME=<state_name>]`: Spara det aktuella tillståndet för G-kodens koordinattolkning. Det är användbart att spara och återställa G-kodstillståndet i skript och makron. Kommandot sparar aktuellt absolut koordinatläge (G90/G91), tvingat relativt extruderingsläge (M83/M82), origo (G92), förskjutning (SET_GCODE_OFFSET), hastighetsåsidosättning (M220), extruderasidosättning (M221), rörelsehastighet, aktuell XYZ-position och relativ ”E”-position för extrudern. Om NAME anges får det sparade tillståndet det angivna namnet. Annars används ”default”.
+--- 233748749
++++ 233748749 (sv)
+@@ -0,0 +1 @@
++`PROBE_ACCURACY [PROBE_SPEED=<mm/s>] [SAMPLES=<count>] [SAMPLE_RETRACT_DIST=<mm>]`: Beräkna maximum, minimum, medelvärde, median och standardavvikelse för flera mätprov. Som standard tas 10 SAMPLES. I övrigt är standardvärdena för de valfria parametrarna de motsvarande inställningarna i sensorns konfigurationsavsnitt. Resultaten finns även i [status för probe_accuracy](Status_Reference.md#probe_accuracy).
+--- 233748750
++++ 233748750 (sv)
+@@ -0,0 +1 @@
++`PROBE_EDDY_CURRENT_CALIBRATE CHIP=<config_name> [MANUAL_METHOD=manual]`: Startar ett verktyg som kalibrerar sensorns resonansfrekvenser mot motsvarande Z-höjder. Verktyget tar ett par minuter att slutföra. Använd sedan kommandot SAVE_CONFIG för att lagra resultaten i printer.cfg. Om `MANUAL_METHOD=tap` anges används en ”tap”-sensor för att bestämma munstyckets position i stället för ett manuellt ”papperstest”.
+--- 233748751
++++ 233748751 (sv)
+@@ -0,0 +1 @@
++`TEMPERATURE_PROBE_CALIBRATE [PROBE=<probe name>] [TARGET=<value>] [STEP=<value>] [MANUAL_METHOD=<method>]`: Startar kalibrering av sensordrift för virvelströmssensorer. `TARGET` är måltemperaturen för det sista provet. När temperaturen vid ett prov överstiger `TARGET` slutförs kalibreringen. Parametern `STEP` anger temperaturskillnaden (i C) mellan proven. Efter ett prov används skillnaden för att schemalägga ett anrop till `TEMPERATURE_PROBE_NEXT`. Standardvärdet för `STEP` är 2. `MANUAL_METHOD` stöder bara alternativet `tap`. Om det anges automatiseras avkänningen.

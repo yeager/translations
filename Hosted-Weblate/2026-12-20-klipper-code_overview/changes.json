@@ -1,0 +1,28 @@
+[
+  {
+    "id": 233749514,
+    "context": "233749514",
+    "source": [
+      "Klipper uses an [iterative solver](https://en.wikipedia.org/wiki/Root-finding_algorithm) to generate the step times for each stepper. The step times are generated from the background thread (klippy/chelper/steppersync.c): `se_background_thread() -> se_generate_steps() -> itersolve_generate_steps() -> itersolve_gen_steps_range()` (in klippy/chelper/itersolve.c). The goal of the iterative solver is to find step times given a function that calculates a stepper position from a time. This is done by repeatedly \"guessing\" various times until the stepper position formula returns the desired position of the next step on the stepper. The feedback produced from each guess is used to improve future guesses so that the process rapidly converges to the desired time. The kinematic stepper position formulas are located in the klippy/chelper/ directory (eg, kin_cartesian.c, kin_delta.c, kin_extruder.c)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Klipper använder en [iterativ lösare](https://en.wikipedia.org/wiki/Root-finding_algorithm) för att generera stegtiderna för varje stegmotor. Stegtiderna genereras från bakgrundstråden (klippy/chelper/steppersync.c): `se_background_thread() -> se_generate_steps() -> itersolve_generate_steps() -> itersolve_gen_steps_range()` (i klippy/chelper/itersolve.c). Den iterativa lösarens mål är att hitta stegtider utifrån en funktion som beräknar stegmotorns position vid en viss tidpunkt. Detta görs genom att upprepade gånger ”gissa” olika tidpunkter tills formeln för stegmotorns position ger den önskade positionen för nästa steg. Återkopplingen från varje gissning används för att förbättra kommande gissningar så att processen snabbt närmar sig den önskade tidpunkten. Formlerna för stegmotorernas kinematiska position finns i katalogen klippy/chelper/ (t.ex. kin_cartesian.c, kin_delta.c, kin_extruder.c)."
+    ]
+  },
+  {
+    "id": 233749515,
+    "context": "233749515",
+    "source": [
+      "Implement the C stepper kinematic position functions for each stepper if they are not already available (see kin_cartesian.c and kin_delta.c in klippy/chelper/). The function should call `move_get_coord()` to convert a given move time (in seconds) to a cartesian coordinate (in millimeters), and then calculate the desired stepper position (in millimeters) from that cartesian coordinate."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Implementera C-funktionerna för varje stegmotors kinematiska position om de inte redan finns (se kin_cartesian.c och kin_delta.c i klippy/chelper/). Funktionen ska anropa `move_get_coord()` för att omvandla en given rörelsetid (i sekunder) till en kartesisk koordinat (i millimeter) och sedan beräkna stegmotorns önskade position (i millimeter) från koordinaten."
+    ]
+  }
+]

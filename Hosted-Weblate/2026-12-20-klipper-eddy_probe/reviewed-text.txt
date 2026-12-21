@@ -1,0 +1,29 @@
+otillräckligt lyft (A mot B) – för litet Z-intervall togs emot av koden
+LIFT_SPEED/printer.max_z_velocity är för låg – måste vara minst 2.5. Rekommenderat >0.5 RPS av hänsyn till motorns kuggning.
+printer.max_z_accel är för låg – måste vara större än 35 mm/s^2. Rekommenderat 300 mm/s^2.
+SAMPLE_RETRACT_DIST är för låg. Rekommenderat >2 mm.
+ingen kontakt hittades vid z=Z (lutningsskillnad A mot B) – indragningsanalysen ger oväntade data. Verktygshuvudet har ofta stannat i luften på grund av mätbrus.
+För hög printer.max_z_accel – Z-resonanser, överväg en Z-formare för ingångssignalen
+Mekaniska vibrationer – t.ex. verktygshuvudets fläkt
+Sensorbrus (förhöjd kammar-/bäddtemperatur)
+En höjning av tap_threshold brukar lindra symptomen
+ogiltigt nedtryckningsavstånd (Z mot A:B)
+om Z < A
+tap_threshold är för låg
+PROBE_SPEED är för låg
+printer.max_z_accel är för låg
+om Z > B
+Stor lutning på verktygshuvudet (mekaniskt problem eller installationsproblem)
+PROBE_SPEED är för hög
+tap_threshold är för hög
+Använd tap för kalibrering av Z-höjd
+När ”tap”-avkänningen har kalibrerats går det att utföra [kalibrering av Z-höjd](#calibrating-z-heights) utan ”papperstestet” genom att köra `PROBE_EDDY_CURRENT_CALIBRATE CHIP=my_eddy_probe MANUAL_METHOD=tap`. Verktyget använder då kontaktpunkten för munstycket som hittades med ”tap” som positionen Z=0.
+Observera att man normalt utför ”papperstestet” vid rumstemperatur i förhoppningen att [varmändens värmeutvidgning](Bed_Level.md#the-paper-test) är ungefär lika stor som papperets tjocklek.
+Om du i stället kalibrerar Z-höjderna med ”tap” utförs kalibreringen normalt vid eller nära utskriftstemperaturerna, så att mätningarna görs efter värmeutvidgningen.
+I båda fallen rekommenderas liknande skrivartemperaturer vid kalibrering av Z-höjd och vid efterföljande avkänning i standardläge, ”scan” och ”rapid_scan”.
+Kalibrering av temperaturdrift
+Automatisera kalibrering av temperaturdrift med tap
+Om ”tap”-avkänning har konfigurerats (se [tap-kalibrering](#tap-calibration)) kan de manuella mätningarna automatiseras genom att lägga till `MANUAL_METHOD=tap` till kommandot `TEMPERATURE_PROBE_CALIBRATE` (till exempel `TEMPERATURE_PROBE_CALIBRATE PROBE=my_probe TARGET=80 MANUAL_METHOD=tap`). Varje prov börjar då med en ”tap”-avkänning vid kalibreringspositionen i stället för ett ”papperstest”. Följande prov tas utan användarens medverkan när spolens temperatur stiger. Munstycket måste vara rent och sensorspolen måste också vara ovanför bädden vid kalibreringspositionen eftersom ”tap” detekteras med sensorspolen.
+Möjliga homningsfel
+Möjliga sensorfel
+Möjliga tap-fel
