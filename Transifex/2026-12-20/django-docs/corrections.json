@@ -62775,5 +62775,70 @@
       "other": ":meth:`~.QuerySet.exists` är användbart för sökningar som gäller förekomsten av objekt i en :class:`.QuerySet`, särskilt i samband med en stor :class:`.QuerySet`."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:ff4186f2dfabd00ac29df85effa687e3",
+    "source": {
+      "other": "... but not by a large degree (hence needing a large queryset for efficiency gains)."
+    },
+    "target": {
+      "other": "... men skillnaden är liten, så frågemängden behöver vara stor för att ge en prestandavinst."
+    },
+    "previous_target": {
+      "other": "... men inte i någon större utsträckning (vilket innebär att det krävs en stor frågeuppsättning för effektivitetsvinster)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:1722ccf7aa40c797f4814907b0df7ddd",
+    "source": {
+      "other": "Additionally, if a ``some_queryset`` has not yet been evaluated, but you know that it will be at some point, then using ``some_queryset.exists()`` will do more overall work (one query for the existence check plus an extra one to later retrieve the results) than using ``bool(some_queryset)``, which retrieves the results and then checks if any were returned."
+    },
+    "target": {
+      "other": "Om ``some_queryset`` ännu inte har utvärderats men du vet att den kommer att göra det senare innebär ``some_queryset.exists()`` mer arbete totalt. Det krävs en fråga för att kontrollera om resultat finns och en till för att senare hämta dem. ``bool(some_queryset)`` hämtar resultaten och kontrollerar sedan om några returnerades."
+    },
+    "previous_target": {
+      "other": "Dessutom, om en ``some_queryset`` ännu inte har utvärderats, men du vet att den kommer att göra det någon gång, kommer det att göra mer totalt arbete att använda ``some_queryset.exists()`` (en fråga för existenskontrollen plus en extra för att senare hämta resultaten) än att använda ``bool(some_queryset)``, som hämtar resultaten och sedan kontrollerar om några returnerades."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:603369121d7659370a2b93342fe8aa2c",
+    "source": {
+      "other": "Returns ``True`` if the :class:`.QuerySet` contains ``obj``, and ``False`` if not. This tries to perform the query in the simplest and fastest way possible."
+    },
+    "target": {
+      "other": "Returnerar ``True`` om :class:`.QuerySet` innehåller ``obj``, annars ``False``. Metoden försöker köra frågan så enkelt och snabbt som möjligt."
+    },
+    "previous_target": {
+      "other": "Returnerar ``True`` om :class:`.QuerySet` innehåller ``obj``, och ``False`` om inte. Detta försöker utföra frågan på det enklaste och snabbaste sättet som möjligt."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:b2ec8927e601588bba28c653f0ee7961",
+    "source": {
+      "other": ":meth:`contains` is useful for checking an object membership in a :class:`.QuerySet`, particularly in the context of a large :class:`.QuerySet`."
+    },
+    "target": {
+      "other": ":meth:`contains` är användbar för att kontrollera om ett objekt ingår i en :class:`.QuerySet`, särskilt om den är stor."
+    },
+    "previous_target": {
+      "other": ":meth:`contains` är användbart för att kontrollera ett objekts medlemskap i en :class:`.QuerySet`, särskilt i samband med en stor :class:`.QuerySet`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a394b1ce18c52b5e1e62fc3ce88186d3",
+    "source": {
+      "other": "Like :meth:`exists`, if ``some_queryset`` has not yet been evaluated, but you know that it will be at some point, then using ``some_queryset.contains(obj)`` will make an additional database query, generally resulting in slower overall performance."
+    },
+    "target": {
+      "other": "Precis som med :meth:`exists` innebär ``some_queryset.contains(obj)`` en extra databasfråga om ``some_queryset`` ännu inte har utvärderats men du vet att den kommer att göra det senare. Det ger vanligtvis sämre total prestanda."
+    },
+    "previous_target": {
+      "other": "Precis som :meth:`exists`, om ``some_queryset`` ännu inte har utvärderats, men du vet att det kommer att utvärderas någon gång, kommer användningen av ``some_queryset.contains(obj)`` att göra en ytterligare databasförfrågan, vilket i allmänhet resulterar i långsammare prestanda."
+    },
+    "readback_verified": true
   }
 ]
