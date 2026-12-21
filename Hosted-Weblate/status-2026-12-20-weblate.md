@@ -1150,3 +1150,7 @@ Sonic Pi: 1839 strängar verifierade på servern. Kontroll av återstående stat
 ## sonic-pi
 
 Sonic Pi-handledningen: 1882 granskade strängar verifierade. 2034/2034 översatta, 0 fuzzy. 419 automatiska kontrollfel återstår att bedöma.
+
+## sonic-pi
+
+Sonic Pi: handledningen är 100 % översatt. Kodmarkering rättad och verifierad. Automatiska kontrollfel dokumenterade.
