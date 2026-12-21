@@ -96549,5 +96549,109 @@
       "other": "``django.utils.translation.get_language_from_path()`` och ``django.utils.translation.trans_real.get_supported_language_variant()`` har nu inte längre ett ``stödd`` argument."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1170024cc4e8dc2da1f0595aa4035866",
+    "source": {
+      "other": "As part of the :doc:`System check framework </ref/checks>`, :ref:`fields, models, and model managers <field-checking>` all implement a ``check()`` method that is registered with the check framework. If you have an existing method called ``check()`` on one of these objects, you will need to rename it."
+    },
+    "target": {
+      "other": "Som en del av :doc:`ramverket för systemkontroller </ref/checks>` implementerar :ref:`fält, modeller och modellhanterare <field-checking>` en metod ``check()`` som registreras i ramverket. Om du redan har en metod med namnet ``check()`` på något av dessa objekt måste du byta namn på den."
+    },
+    "previous_target": {
+      "other": "Som en del av :doc:`System check framework </ref/checks>`, :ref:`fields, models, and model managers <field-checking>` implementerar alla en ``check()`` metod som är registrerad med check framework. Om du har en befintlig metod som heter ``check()`` på ett av dessa objekt, måste du byta namn på den."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:1989f2b1f95805df93d8efb593a44ba2",
+    "source": {
+      "other": "The addition of the ``schemes`` argument to ``URLValidator`` will appear as a backwards-incompatible change if you were previously using a custom regular expression to validate schemes. Any scheme not listed in ``schemes`` will fail validation, even if the regular expression matches the given URL."
+    },
+    "target": {
+      "other": "Det nya argumentet ``schemes`` i ``URLValidator`` innebär en bakåtinkompatibel ändring om du tidigare använde ett eget reguljärt uttryck för att validera scheman. Alla scheman som saknas i ``schemes`` underkänns även om det reguljära uttrycket matchar den angivna URL:en."
+    },
+    "previous_target": {
+      "other": "Tillägget av argumentet ``schemes`` till ``URLValidator`` kommer att framstå som en bakåtkompatibel förändring om du tidigare använde ett anpassat reguljärt uttryck för att validera scheman. Alla scheman som inte listas i ``schemes`` kommer att misslyckas med valideringen, även om det reguljära uttrycket matchar den angivna URL:en."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:eac24a9082065b210594d654f9e89cda",
+    "source": {
+      "other": "Features deprecated in 1.7"
+    },
+    "target": {
+      "other": "Funktioner som fasats ut i 1.7"
+    },
+    "previous_target": {
+      "other": "Funktioner som inte längre är aktuella i 1.7"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:41ebdb2aa1e085bff7368a0d45961dd8",
+    "source": {
+      "other": "``django.utils.dictconfig``/``django.utils.importlib``"
+    },
+    "target": {
+      "other": "``django.utils.dictconfig``/``django.utils.importlib``"
+    },
+    "previous_target": {
+      "other": "``django.utils.dictconfig``/`django.utils.importlib``"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:da3f67ec433a4496bbaad988ab06d429",
+    "source": {
+      "other": "The current ``django.utils.module_loading.import_by_path`` function catches ``AttributeError``, ``ImportError``, and ``ValueError`` exceptions, and re-raises :exc:`~django.core.exceptions.ImproperlyConfigured`. Such exception masking makes it needlessly hard to diagnose circular import problems, because it makes it look like the problem comes from inside Django. It has been deprecated in favor of :meth:`~django.utils.module_loading.import_string`."
+    },
+    "target": {
+      "other": "Den nuvarande funktionen ``django.utils.module_loading.import_by_path`` fångar undantagen ``AttributeError``, ``ImportError`` och ``ValueError`` och utlöser i stället :exc:`~django.core.exceptions.ImproperlyConfigured`. Det gör problem med cirkulär import onödigt svåra att diagnostisera eftersom felet ser ut att komma inifrån Django. Funktionen har fasats ut till förmån för :meth:`~django.utils.module_loading.import_string`."
+    },
+    "previous_target": {
+      "other": "Den nuvarande funktionen ``django.utils.module_loading.import_by_path`` fångar upp ``AttributeError``, ``ImportError`` och ``ValueError`` undantag och återställer :exc:`~django.core.exceptions.ImproperlyConfigured`. Sådan undantagsmaskering gör det onödigt svårt att diagnostisera problem med cirkulär import, eftersom det får det att se ut som om problemet kommer inifrån Django. Det har utgått till förmån för :meth:`~django.utils.module_loading.import_string`."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:d8eb59e3858fbacf9563db5241cd1aff",
+    "source": {
+      "other": "``django.utils.unittest`` provided uniform access to the ``unittest2`` library on all Python versions. Since ``unittest2`` became the standard library's :mod:`unittest` module in Python 2.7, and Django 1.7 drops support for older Python versions, this module isn't useful anymore. It has been deprecated. Use :mod:`unittest` instead."
+    },
+    "target": {
+      "other": "``django.utils.unittest`` gav enhetlig åtkomst till biblioteket ``unittest2`` i alla Python-versioner. Eftersom ``unittest2`` blev standardbibliotekets :mod:`unittest`-modul i Python 2.7 och Django 1.7 slutar stödja äldre Python-versioner behövs modulen inte längre. Den har fasats ut. Använd :mod:`unittest` i stället."
+    },
+    "previous_target": {
+      "other": "``django.utils.unittest`` gav enhetlig tillgång till ``unittest2``-biblioteket på alla Python-versioner. Eftersom ``unittest2`` blev standardbibliotekets :mod:`unittest`-modul i Python 2.7, och Django 1.7 tappar stöd för äldre Python-versioner, är denna modul inte användbar längre. Den har blivit avskriven. Använd :mod:`unittest` istället."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:8d27b5685d48227b7322ed6847927f32",
+    "source": {
+      "other": "As :class:`~collections.OrderedDict` was added to the standard library in Python 2.7, ``SortedDict`` is no longer needed and has been deprecated."
+    },
+    "target": {
+      "other": "Eftersom :class:`~collections.OrderedDict` lades till i standardbiblioteket i Python 2.7 behövs ``SortedDict`` inte längre och har fasats ut."
+    },
+    "previous_target": {
+      "other": "Eftersom :class:`~collections.OrderedDict` lades till i standardbiblioteket i Python 2.7, behövs inte längre ``SortedDict`` och har utgått."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:244551f877ee99c317d2b604c2ad0882",
+    "source": {
+      "other": "Previously, if models were organized in a package (``myapp/models/``) rather than simply ``myapp/models.py``, Django would look for initial SQL data in ``myapp/models/sql/``. This bug has been fixed so that Django will search ``myapp/sql/`` as documented. After this issue was fixed, migrations were added which deprecates initial SQL data. Thus, while this change still exists, the deprecation is irrelevant as the entire feature will be removed in Django 1.9."
+    },
+    "target": {
+      "other": "Tidigare sökte Django efter inledande SQL-data i ``myapp/models/sql/`` om modellerna låg i ett paket (``myapp/models/``) i stället för i ``myapp/models.py``. Felet har åtgärdats så att Django söker i ``myapp/sql/`` enligt dokumentationen. Efter rättningen infördes migreringar som fasar ut inledande SQL-data. Ändringen finns kvar, men utfasningen gör den irrelevant eftersom hela funktionen tas bort i Django 1.9."
+    },
+    "previous_target": {
+      "other": "Tidigare, om modeller organiserades i ett paket (``myapp/models/``) snarare än bara ``myapp/models.py``, skulle Django leta efter inledande SQL-data i ``myapp/models/sql/``. Denna bugg har åtgärdats så att Django söker i ``myapp/sql/`` som dokumenterat. Efter att detta problem åtgärdades lades migreringar till som avregistrerar initial SQL-data. Även om denna ändring fortfarande existerar är avskrivningen irrelevant eftersom hela funktionen kommer att tas bort i Django 1.9."
+    },
+    "readback_verified": true
   }
 ]
