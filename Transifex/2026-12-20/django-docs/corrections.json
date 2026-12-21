@@ -80676,5 +80676,122 @@
       "other": "Django version 0.96 versionsinformation"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:f6ce5e71897d15581d597113fa467864",
+    "source": {
+      "other": "``MySQLdb`` version requirement"
+    },
+    "target": {
+      "other": "Versionskrav för ``MySQLdb``"
+    },
+    "previous_target": {
+      "other": "``MySQLdb`` versionskrav"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:97acec7de2579c05f9e57a2435798685",
+    "source": {
+      "other": "Due to a bug in older versions of the ``MySQLdb`` Python module (which Django uses to connect to MySQL databases), Django's MySQL backend now requires version 1.2.1p2 or higher of ``MySQLdb``, and will raise exceptions if you attempt to use an older version."
+    },
+    "target": {
+      "other": "På grund av ett fel i äldre versioner av Python-modulen ``MySQLdb``, som Django använder för att ansluta till MySQL-databaser, kräver Djangos MySQL-bakände nu version 1.2.1p2 eller senare. Ett undantag utlöses om du försöker använda en äldre version."
+    },
+    "previous_target": {
+      "other": "På grund av en bugg i äldre versioner av Python-modulen ``MySQLdb`` (som Django använder för att ansluta till MySQL-databaser) kräver Djangos MySQL-backend nu version 1.2.1p2 eller högre av ``MySQLdb``, och kommer att ge upphov till undantag om du försöker använda en äldre version."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:686eacdda024eb4096bcf0b2ad4465a7",
+    "source": {
+      "other": "If you're currently unable to upgrade your copy of ``MySQLdb`` to meet this requirement, a separate, backwards-compatible backend, called \"mysql_old\", has been added to Django. To use this backend, change the ``DATABASE_ENGINE`` setting in your Django settings file from this::"
+    },
+    "target": {
+      "other": "Om du inte kan uppgradera ``MySQLdb`` till den version som krävs finns en separat bakåtkompatibel bakände, ”mysql_old”, i Django. För att använda den ändrar du inställningen ``DATABASE_ENGINE`` i Djangos inställningsfil från detta::"
+    },
+    "previous_target": {
+      "other": "Om du för närvarande inte kan uppgradera din kopia av ``MySQLdb`` för att uppfylla detta krav, har en separat, bakåtkompatibel backend, kallad \"mysql_old\", lagts till i Django. För att använda denna backend, ändra inställningen ``DATABASE_ENGINE`` i din Django-inställningsfil från detta::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2d5e196fe15acef72b92b065ada88b85",
+    "source": {
+      "other": "However, we strongly encourage MySQL users to upgrade to a more recent version of ``MySQLdb`` as soon as possible, The \"mysql_old\" backend is provided only to ease this transition, and is considered deprecated; aside from any necessary security fixes, it will not be actively maintained, and it will be removed in a future release of Django."
+    },
+    "target": {
+      "other": "Vi rekommenderar starkt att MySQL-användare snarast uppgraderar till en nyare version av ``MySQLdb``. Bakänden ”mysql_old” finns bara för att underlätta övergången och betraktas som föråldrad. Utöver nödvändiga säkerhetsrättelser underhålls den inte aktivt och den kommer att tas bort i en framtida Django-utgåva."
+    },
+    "previous_target": {
+      "other": "Vi uppmuntrar dock starkt MySQL-användare att uppgradera till en nyare version av ``MySQLdb`` så snart som möjligt, \"mysql_old\" backend tillhandahålls endast för att underlätta denna övergång och anses vara föråldrad; bortsett från eventuella nödvändiga säkerhetsfixar kommer den inte att underhållas aktivt och den kommer att tas bort i en framtida version av Django."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:09a09416ae8b38febba0fc0c6251370c",
+    "source": {
+      "other": "Database constraint names changed"
+    },
+    "target": {
+      "other": "Namnen på databasvillkor har ändrats"
+    },
+    "previous_target": {
+      "other": "Namn på databasbegränsningar ändrade"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:59d82a713b38ca40bea59ffcb0facfaa",
+    "source": {
+      "other": "The format of the constraint names Django generates for foreign key references have changed slightly. These names are generally only used when it is not possible to put the reference directly on the affected column, so they are not always visible."
+    },
+    "target": {
+      "other": "Formatet på namnen som Django skapar för främmande nyckelvillkor har ändrats något. Namnen används vanligen bara när referensen inte kan anges direkt på den berörda kolumnen, så de är inte alltid synliga."
+    },
+    "previous_target": {
+      "other": "Formatet på de begränsningsnamn som Django genererar för referenser till främmande nycklar har ändrats något. Dessa namn används i allmänhet endast när det inte är möjligt att placera referensen direkt på den berörda kolumnen, så de är inte alltid synliga."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:30e7d570faad8f62f86a86caf7c52a29",
+    "source": {
+      "other": "The effect of this change is that running ``manage.py reset`` and similar commands against an existing database may generate SQL with the new form of constraint name, while the database itself contains constraints named in the old form; this will cause the database server to raise an error message about modifying nonexistent constraints."
+    },
+    "target": {
+      "other": "Om du kör ``manage.py reset`` eller liknande kommandon mot en befintlig databas kan SQL-koden få villkorsnamn i det nya formatet, medan databasen har namn i det gamla formatet. Då kan databasservern rapportera ett fel när kommandot försöker ändra villkor som inte finns."
+    },
+    "previous_target": {
+      "other": "Effekten av denna ändring är att om du kör ``manage.py reset`` och liknande kommandon mot en befintlig databas kan SQL genereras med den nya formen av begränsningsnamn, medan databasen i sig innehåller begränsningar med den gamla formen; detta kommer att leda till att databasservern ger ett felmeddelande om att ändra icke-existerande begränsningar."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:95c19c76ed77abe230dc3b0913c8c641",
+    "source": {
+      "other": "There are new ``dumpdata`` and ``loaddata`` commands which, as you might expect, will dump and load data to/from the database. These commands can operate against any of Django's supported serialization formats."
+    },
+    "target": {
+      "other": "De nya kommandona ``dumpdata`` och ``loaddata`` exporterar respektive läser in data till och från databasen. Kommandona fungerar med alla serialiseringsformat som Django stöder."
+    },
+    "previous_target": {
+      "other": "Det finns nya kommandon ``dumpdata`` och ``loaddata`` som, som du kanske förväntar dig, kommer att dumpa och ladda data till / från databasen. Dessa kommandon kan fungera mot något av Djangos stödda serialiseringsformat."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:10f33c905e4b890754253104c02d4780",
+    "source": {
+      "other": "The ``sqlinitialdata`` command has been renamed to ``sqlcustom`` to emphasize that ``loaddata`` should be used for data (and ``sqlcustom`` for other custom SQL -- views, stored procedures, etc.)."
+    },
+    "target": {
+      "other": "Kommandot ``sqlinitialdata`` har bytt namn till ``sqlcustom`` för att tydliggöra att ``loaddata`` ska användas för data och ``sqlcustom`` för annan anpassad SQL, till exempel vyer och lagrade procedurer."
+    },
+    "previous_target": {
+      "other": "Kommandot ``sqlinitialdata`` har bytt namn till ``qlcustom`` för att betona att ``loaddata`` ska användas för data (och ``qlcustom`` för annan anpassad SQL - vyer, lagrade procedurer etc.)"
+    },
+    "readback_verified": true
   }
 ]
