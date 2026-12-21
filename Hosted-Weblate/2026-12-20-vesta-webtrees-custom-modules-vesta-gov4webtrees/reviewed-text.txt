@@ -1,0 +1,122 @@
+Rättslig
+Övrigt
+Okänd GOV-typ (nyligen införd?)
+GOV-ID för platstyp
+GOV-servern verkar vara tillfälligt otillgänglig.
+GOV:s platshierarki för %1$s har lästs in på nytt från GOV-servern.
+GOV:s platshierarki har lästs in på nytt från GOV-servern.
+läs in GOV:s platshierarki på nytt
+Ange GOV-ID (utanför GEDCOM)
+Återställ GOV-ID (utanför GEDCOM) och läs in GOV:s platshierarki på nytt
+GOV-hierarkier
+i dag
+En modul som integrerar data från GOV (historisk ortnamnsförteckning).
+här
+En modul som integrerar data från GOV (historisk ortnamnsförteckning). Berikar platser med GOV-data via den utökade fliken ”Uppgifter och händelser”.
+Platshierarkier visas historiskt, det vill säga enligt datumet för respektive händelse.
+Alla uppgifter hämtas från GOV-servern och mellanlagras internt, utom kopplingarna mellan platser och GOV-ID som måste göras manuellt.
+Uppgifter om platshierarkin kan därför bara ändras indirekt via GOV:s webbplats.
+GOV-ID lagras som standard utanför GEDCOM-data, men även ID som lagras i _GOV-taggar stöds.
+Du kan bland annat använda den anpassade modulen Shared Places för att hantera GOV-ID i GEDCOM-data.
+Du kan ändra alla uppgifter som hämtats från GOV-servern %1$s.
+Uppenbara fel bör rättas på GOV-servern, men ibland kan det vara svårt.
+Du kan till exempel vilja återställa vissa omstridda ändringar från GOV-servern lokalt, som objekttypen för det heliga romerska riket.
+Dölj i allmänhet ett objekt och bevara hela platshierarkin genom att flytta objektet till en dold typgrupp (se inställningarna).
+Dölj ett objekt och stoppa platshierarkin där genom att flytta det till en irrelevant typgrupp.
+Lokala GOV-data
+återställ alla mellanlagrade data en gång
+Därefter hämtas alla uppgifter på nytt från GOV-servern.
+Behövs vanligen bara vid större ändringar av GOV-data.
+Kopplingar mellan platser och GOV-ID påverkas inte.
+Lokala ändringar bevaras.
+Var GOV-ID ska redigeras och lagras
+I GEDCOM-data (via andra anpassade moduler).
+Särskilt användbart för att hantera GOV-ID via modulen Shared Places. ID lagras och kan exporteras via GEDCOM-taggar.
+Om det här alternativet är markerat vill du vanligtvis inaktivera nästa alternativ.
+Utanför GEDCOM-data
+Då lagras GOV-ID i en separat databastabell som måste hanteras manuellt när släktträdet flyttas till en annan webtrees-installation.
+När alternativet är inaktiverat visas ett annat redigeringsreglage som fortfarande gör det möjligt att läsa in platshierarkier på nytt från GOV-servern.
+Utanför GEDCOM-data – kan redigeras av alla, även besökare
+Alternativet finns främst för demonstrationsservrar och rekommenderas inte i övrigt. Det har företräde framför föregående alternativ.
+Visa GOV-hierarki för
+händelsens datum
+nutid
+båda
+För händelser utan datum används nutidens hierarki oavsett den här inställningen.
+Visa ytterligare information
+Visa ett verktygstips som anger källan till GOV-ID. Detta är främst avsett för felsökning.
+Platshierarki
+Visa objekt i typgruppen ”%1$s” i hierarkin
+Objekt av den här typen hör egentligen inte till den administrativa hierarkin eftersom de inte är territoriella enheter (Gebietskörperschaften).
+Markera alternativet om du ändå vill visa organisationer i hierarkier, till exempel FN som ett objekt på en högre nivå än suveräna enheter.
+De används under alla omständigheter som reserv för att fastställa ytterligare överordnade objekt.
+Enligt den nuvarande GOV-specifikationen ska orter inte vara överordnade andra orter.
+Den principen har dock inte följts strikt. Markera alternativet om du ändå vill visa orter i hierarkier.
+Observera att det i längden troligen är bättre att rätta själva GOV-data.
+Administrativ
+GOV-objekt tillhör olika typgrupper. GOV:s platshierarki bygger på objekt i typgruppen ”%1$s”.
+Flera objekttyper som ingår i den här typgruppen i ursprungsmodellen kan vara problematiska i sammanhanget och har flyttats till en anpassad typgrupp, ”%1$s”.
+För mer detaljerade justeringar och för att visa listan över typer och typgrupper kan du redigera GOV-data lokalt.
+Se även %1$s för ursprungslistan över typer och typbeskrivningar.
+Kompakt visning (administrativa nivåer visas bara som verktygstips)
+Använd mediandatumet för händelser med ett datumintervall
+Annars används startdatumet, vilket stämmer bättre överens med andra datumbaserade beräkningar i webtrees.
+Platstext och länkar
+Använd platsnamn och länkar från GOV
+”Klassiskt” läge.
+Använd platsnamn och länkar från GOV och länka dessutom till befintliga platser i webtrees via ikoner
+”Klassiskt” läge med länkar till platser i GEDCOM-data när det går.
+Använd platsnamn och länka till befintliga platser i webtrees samt till GOV via ikoner
+Om alternativet är markerat används platsnamn från GEDCOM-data i den visade GOV-hierarkin när det går.
+Platsnamn från GOV
+använd tyska platsnamn i sista hand
+Om inget annat namn finns avgör den här kryssrutan vilket platsnamn som används:
+Om den är markerad försöker modulen använda det tyska platsnamnet. 
+Om den är avmarkerad föredras alla språk utom tyska, 
+eftersom platsnamn på det lokala språket i allmänhet antas vara mer användbara. 
+(Varför har just tyska en särställning? GOV:s ortnamnsförteckning är för närvarande starkt inriktad på tyska och många platser har därför tyska namn.)
+GOV-servern tillhandahåller platsnamn på olika språk. Det finns dock inget begrepp för ett ”officiellt språk” för en plats.
+För en viss plats visar modulen ett eller flera namn genom att jämföra tillgängliga namn med en lista över språk enligt följande strategi:
+Användarens aktuella språk har alltid högst prioritet.
+Modulen kontrollerar dessutom om respektive GOV-ID eller något överordnat ID i hierarkin har språk angivna i CSV-filen ”%1$s”.
+Språken används sedan i angiven ordning, antingen som reservspråk eller, om de skrivs med versaler, som ytterligare språk (alltså ”officiella språk” för platshierarkin).
+Du kan skapa och ändra CSV-filen efter eget önskemål. Se ”%1$s” för ett exempel.
+Den skrivs inte över av senare uppdateringar.
+Hantering av GOV-ID
+Vi rekommenderar att du bara använder ett av följande alternativ. Du kan också tillfälligt stänga av all redigering genom att avmarkera dem alla.
+GOV-data för %1$s
+GOV-data
+GOV-objekttyp
+GOV-namn
+Överordnat GOV-objekt
+Redigera %1$s för %2$s
+med lokala ändringar
+Administrativa nivåer
+platsen finns inte vid den här tidpunkten
+Vesta Gov4Webtrees: GOV-hierarkin länkar nu även till platser i webtrees när det går. Du kan återgå till den klassiska visningen eller välja andra alternativ i modulinställningarna.
+Från
+Till
+Data hämtade från GOV-servern. Redigerade data lagras som lokala ändringar utanför GEDCOM, precis som originaldata. Ändrade data har alltid företräde. De raderas inte när hierarkier läses in på nytt, men kan raderas här. Inga data skickas till GOV-servern.
+Dölj data utan lokala ändringar
+GOV-data för
+Ta bort det här GOV-namnet?
+Ta bort den här GOV-objekttypen?
+Ta bort det här överordnade GOV-objektet?
+GOV-ID
+Sök efter ett matchande GOV-ID på GOV-servern
+Observera att kopplingen mellan plats och GOV-ID lagras utanför GEDCOM-data.
+Spara aktuellt ID för att läsa in platshierarkin på nytt från GOV-servern.
+Du kan också spara ett tomt ID för att ta bort kopplingen.
+Ange minst 10 tecken.
+Civil
+GOV-hierarki
+Curl
+Felsökning av GOV
+När sidan läses in igen skickas testförfrågan på nytt.
+Förfrågans URL
+Svarsinnehåll från servern
+Serverns svarskod
+Svarshuvuden från servern
+Testa anslutningen till GOV-servern.
+GOV-servern kan blockera API-förfrågningar, till exempel från vissa IP-intervall.
+Den här testförfrågan körs från din webtrees-server och kan användas för att analysera problemen.
