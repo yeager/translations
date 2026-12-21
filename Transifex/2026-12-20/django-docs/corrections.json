@@ -79558,5 +79558,96 @@
       "other": "Representerar en RSS-kapsling"
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:2d5571aaa0c7f898788a46672fb96224",
+    "source": {
+      "other": "The ``@cached_property`` decorator caches the result of a method with a single ``self`` argument as a property. The cached result will persist as long as the instance does, so if the instance is passed around and the function subsequently invoked, the cached result will be returned."
+    },
+    "target": {
+      "other": "Dekoratorn ``@cached_property`` cachar resultatet av en metod med ett enda ``self``-argument som en egenskap. Resultatet finns kvar så länge instansen finns kvar. Om instansen skickas vidare och metoden anropas igen returneras det cachade resultatet."
+    },
+    "previous_target": {
+      "other": "Dekoratorn ``@cached_property`` cachar resultatet av en metod med ett enda ``self``-argument som en egenskap. Det cachade resultatet kommer att finnas kvar så länge som instansen gör det, så om instansen skickas runt och funktionen därefter anropas kommer det cachade resultatet att returneras."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:a61f3081a9faaa0bc3d4b6bae1c1595f",
+    "source": {
+      "other": "Here, ``friends()`` will be called twice. Since the instance ``person`` in the view and the template are the same, decorating the ``friends()`` method with ``@cached_property`` can avoid that::"
+    },
+    "target": {
+      "other": "Här anropas ``friends()`` två gånger. Eftersom ``person`` är samma instans i vyn och mallen kan du undvika det genom att dekorera metoden ``friends()`` med ``@cached_property``::"
+    },
+    "previous_target": {
+      "other": "Här kommer ``friends()`` att anropas två gånger. Eftersom instansen ``person`` i vyn och mallen är densamma kan man undvika detta genom att dekorera ``friends()``-metoden med ``@cached_property``:"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:948869ae3c4d8cefcb07376e97eb9ff4",
+    "source": {
+      "other": "Because of the way the :ref:`descriptor protocol <descriptor-invocation>` works, using ``del`` (or ``delattr``) on a ``cached_property`` that hasn't been accessed raises ``AttributeError``."
+    },
+    "target": {
+      "other": "På grund av hur :ref:`deskriptorprotokollet <descriptor-invocation>` fungerar utlöser ``del`` (eller ``delattr``) ett ``AttributeError`` om egenskapen ``cached_property`` inte har lästs ännu."
+    },
+    "previous_target": {
+      "other": "På grund av hur :ref:`deskriptorprotokollet <descriptor-invocation>` fungerar leder användning av ``del`` (eller ``delattr``) på en ``cached_property`` som inte har använts till ``AttributeError``."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:64490343e7fe6d458b427973cd182f42",
+    "source": {
+      "other": "You can make cached properties of methods. For example, if you had an expensive ``get_friends()`` method and wanted to allow calling it without retrieving the cached value, you could write::"
+    },
+    "target": {
+      "other": "Du kan skapa cachade egenskaper för metoder. Om du till exempel har en resurskrävande metod ``get_friends()`` och vill kunna anropa den utan att hämta det cachade värdet kan du skriva så här::"
+    },
+    "previous_target": {
+      "other": "Du kan skapa cachade egenskaper för metoder. Om du till exempel har en dyr metod ``get_friends()`` och vill tillåta att den anropas utan att hämta det cachade värdet, kan du skriva::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:bb09c6b8ce09305a5cbb1a816078d7f2",
+    "source": {
+      "other": "If you write your own similar functions and deal with translations, you'll face the problem of what to do when the first argument is a lazy translation object. You don't want to convert it to a string immediately, because you might be using this function outside of a view (and hence the current thread's locale setting will not be correct)."
+    },
+    "target": {
+      "other": "Om du skriver liknande funktioner som hanterar översättningar behöver du ta hänsyn till att det första argumentet kan vara ett objekt för uppskjuten översättning. Konvertera det inte genast till en sträng. Funktionen kan användas utanför en vy, och då kan den aktuella trådens språkområde vara fel."
+    },
+    "previous_target": {
+      "other": "Om du skriver dina egna liknande funktioner och hanterar översättningar kommer du att ställas inför problemet med vad du ska göra när det första argumentet är ett lazy translation-objekt. Du vill inte konvertera det till en sträng omedelbart, eftersom du kanske använder den här funktionen utanför en vy (och därmed kommer den aktuella trådens locale-inställning inte att vara korrekt)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:f142ff0688332fe168ab1b0a0958ff1d",
+    "source": {
+      "other": "For cases like this, use the ``django.utils.functional.keep_lazy()`` decorator. It modifies the function so that *if* it's called with a lazy translation as one of its arguments, the function evaluation is delayed until it needs to be converted to a string."
+    },
+    "target": {
+      "other": "Använd då dekoratorn ``django.utils.functional.keep_lazy()``. Om funktionen anropas med en uppskjuten översättning som ett av argumenten skjuts utvärderingen upp tills resultatet behöver konverteras till en sträng."
+    },
+    "previous_target": {
+      "other": "För fall som detta kan du använda dekoratorn ``django.utils.functional.keep_lazy()``. Den modifierar funktionen så att *om* den anropas med en lat översättning som ett av sina argument, fördröjs funktionsutvärderingen tills den behöver konverteras till en sträng."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:reference:s:e251101d60d245f2741ebc44f5514bb3",
+    "source": {
+      "other": "Using this decorator means you can write your function and assume that the input is a proper string, then add support for lazy translation objects at the end."
+    },
+    "target": {
+      "other": "Med dekoratorn kan du skriva funktionen med antagandet att indata är en vanlig sträng och sedan lägga till stöd för objekt för uppskjuten översättning."
+    },
+    "previous_target": {
+      "other": "Med hjälp av den här dekoratorn kan du skriva din funktion och anta att indata är en korrekt sträng, och sedan lägga till stöd för lata översättningsobjekt i slutet."
+    },
+    "readback_verified": true
   }
 ]
