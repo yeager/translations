@@ -6900,3 +6900,123 @@
 +++ 7055883 (sv)
 @@ -0,0 +1 @@
 +synth :tb303, note: :e2 - 4, release: 12, cutoff: 90
+--- 7055884
++++ 7055884 (sv)
+@@ -0,0 +1 @@
++Tryck nu på `Run` igen så hör du båda ljuden samtidigt. Knappen `Run` i Sonic Pi väntar nämligen inte på att tidigare kod ska bli klar, utan startar koden parallellt. Du kan alltså enkelt lägga många ljud ovanpå varandra för hand och göra små eller stora ändringar mellan starterna. Prova till exempel att ändra både `note:` och `cutoff:` och starta igen.
+--- 7055885
++++ 7055885 (sv)
+@@ -0,0 +1 @@
++Du kan också prova tekniken med långa abstrakta samplingar. Till exempel:
+--- 7055886
++++ 7055886 (sv)
+@@ -0,0 +1 @@
++sample :ambi_lunar_land, rate: 1
+--- 7055887
++++ 7055887 (sv)
+@@ -0,0 +1 @@
++Starta samplingen och halvera sedan tillvalet `rate:` mellan varje tryck på `Run`, från `1` till `0.5`, `0.25` och `0.125`. Prova även negativa värden som `-0.5`. Lägg ljuden ovanpå varandra och se vart det leder. Lägg till några effekter till sist.
+--- 7055888
++++ 7055888 (sv)
+@@ -0,0 +1 @@
++När du uppträder med enkla kodrader på det här sättet har en publik som är ny på Sonic Pi goda möjligheter att följa vad du gör och koppla koden de läser till ljuden de hör.
+--- 7055889
++++ 7055889 (sv)
+@@ -0,0 +1 @@
++3. Bemästra livelooparna
+--- 7055890
++++ 7055890 (sv)
+@@ -0,0 +1 @@
++Med mer rytmisk musik kan det vara svårt att starta allt för hand och hålla takten. Då är det ofta bättre att använda en `live_loop`. Den upprepar koden och låter dig samtidigt ändra den inför nästa varv. Den körs också parallellt med andra `live_loop`, så du kan lägga dem ovanpå varandra och kombinera dem med manuella kodstarter. Se avsnitt 9.2 i den inbyggda handledningen för mer om liveloopar.
+--- 7055891
++++ 7055891 (sv)
+@@ -0,0 +1 @@
++När du uppträder kan du använda tillvalet `sync:` för `live_loop` för att snabbt återhämta dig från körfel som stoppar loopen. Om `sync:` redan pekar på en annan fungerande `live_loop` kan du rätta felet och köra koden igen utan att tappa takten.
+--- 7055894
++++ 7055894 (sv)
+@@ -0,0 +1 @@
++` set_mixer_control! lpf: 50 `
+--- 7055895
++++ 7055895 (sv)
+@@ -0,0 +1 @@
++När du har kört koden får alla befintliga och nya ljud ett lågpassfilter och låter därför dovare. De nya mixervärdena ligger kvar tills de ändras igen. Du kan när som helst återställa mixern till standardläget med `reset_mixer!`. Några av tillvalen som stöds är `pre_amp:`, `lpf:` `hpf:` och `amp:`. Hela listan finns i den inbyggda dokumentationen för `set_mixer_control!`.
+--- 7055896
++++ 7055896 (sv)
+@@ -0,0 +1 @@
++Använd mixerns `*_slide`-tillval för att ändra ett eller flera värden över tid. För att till exempel långsamt sänka lågpassfiltrets värde från det aktuella värdet till 30 använder du följande:
+--- 7055897
++++ 7055897 (sv)
+@@ -0,0 +1 @@
++set_mixer_control! lpf_slide: 16, lpf: 30
+--- 7055898
++++ 7055898 (sv)
+@@ -0,0 +1 @@
++Sedan kan du snabbt glida tillbaka till ett högt värde med:
+--- 7055899
++++ 7055899 (sv)
+@@ -0,0 +1 @@
++set_mixer_control! lpf_slide: 1, lpf: 130
+--- 7055900
++++ 7055900 (sv)
+@@ -0,0 +1 @@
++När du uppträder är det ofta praktiskt att ha en buffert ledig för att arbeta med mixern på det här sättet.
+--- 7055901
++++ 7055901 (sv)
+@@ -0,0 +1 @@
++5. Öva
+--- 7055902
++++ 7055902 (sv)
+@@ -0,0 +1 @@
++Den viktigaste tekniken för livekodning är att öva. Professionella musiker av alla slag har en sak gemensamt. De övar på sina instrument, ofta många timmar om dagen. Övning är lika viktig för en livekodare som för en gitarrist. Genom att öva lär sig fingrarna vissa mönster och vanliga ändringar, så att du kan skriva och arbeta smidigare. Du får också tillfälle att utforska nya ljud och kodkonstruktioner.
+--- 7055903
++++ 7055903 (sv)
+@@ -0,0 +1 @@
++När du uppträder märker du att ju mer du har övat, desto lättare är det att slappna av under spelningen. Övningen ger dig också många erfarenheter att bygga vidare på. Den hjälper dig att avgöra vilka ändringar som är intressanta och fungerar bra med ljuden som spelas.
+--- 7055905
++++ 7055905 (sv)
+@@ -0,0 +1 @@
++A.16 Så övar du livekodning
+--- 7055906
++++ 7055906 (sv)
+@@ -0,0 +1 @@
++8 tips för att öva livekodning
+--- 7055907
++++ 7055907 (sv)
+@@ -0,0 +1 @@
++Förra månaden tittade vi på fem viktiga tekniker för att bemästra livekodning. Vi utforskade hur vi med Sonic Pi kan närma oss kod på samma sätt som ett musikinstrument. En viktig sak vi tog upp var övning. Den här månaden ska vi undersöka närmare varför det är viktigt att öva livekodning och hur du kan komma i gång.
+--- 7055908
++++ 7055908 (sv)
+@@ -0,0 +1 @@
++Öva regelbundet
+--- 7055909
++++ 7055909 (sv)
+@@ -0,0 +1 @@
++Det viktigaste rådet är att öva regelbundet. Jag brukar öva 1–2 timmar om dagen, men 20 minuter går alldeles utmärkt i början. Sikta på korta, täta pass. Om du bara hinner 10 minuter är det en bra start.
+--- 7055910
++++ 7055910 (sv)
+@@ -0,0 +1 @@
++Övningstips 1 – börja bygga upp en rutin. Hitta en tid på dagen som passar dig och försök öva då så många dagar i veckan som möjligt. Snart ser du fram emot dina regelbundna pass.
+--- 7055911
++++ 7055911 (sv)
+@@ -0,0 +1 @@
++Lär dig skriva utan att titta
+--- 7055912
++++ 7055912 (sv)
+@@ -0,0 +1 @@
++Om du ser en professionell musiker på scen märker du nog några saker. För det första tittar de inte på instrumentet när de spelar. Fingrarna, armarna och kroppen vet vilka tangenter som ska tryckas ner, vilka strängar som ska knäppas och vilka trummor som ska slås an, utan att musikern behöver tänka så mycket på det. Det kallas ”muskelminne”. Det låter kanske som något bara proffs klarar, men det fungerar precis som när du lärde dig gå eller cykla, genom upprepad övning. Livekodare använder muskelminnet för att slippa tänka på var fingrarna ska vara och kunna koncentrera sig på musiken. Det kallas touch typing – att skriva utan att titta på tangentbordet.
+--- 7055913
++++ 7055913 (sv)
+@@ -0,0 +1 @@
++Övningstips 2 – lär dig skriva utan att titta på tangentbordet. Det finns många appar, webbplatser och till och med spel som kan hjälpa dig. Hitta något du gillar och håll i tills du kan koda utan att titta ner.
+--- 7055914
++++ 7055914 (sv)
+@@ -0,0 +1 @@
++Koda stående
+--- 7055915
++++ 7055915 (sv)
+@@ -0,0 +1 @@
++En musikers kropp tränas för att spela instrumentet. En trumpetare behöver till exempel kunna blåsa kraftigt, en gitarrist behöver kunna hålla ett stadigt grepp om greppbrädan och en trummis behöver kunna slå på trummorna länge. Vad är då fysiskt med livekodning? Precis som DJ:ar uppträder livekodare ofta stående och en del dansar till och med medan de kodar! Om du övar sittande vid ett skrivbord och sedan måste stå under en spelning kan skillnaden kännas svår och frustrerande.
+--- 7055916
++++ 7055916 (sv)
+@@ -0,0 +1 @@
++Övningstips 3 – stå när du övar. Enklast är ett ståbord. Om du som jag saknar ett hemma finns några enkla alternativ. Jag brukar använda en strykbräda, som fungerar förvånansvärt bra. Du kan också stapla lådor eller stora böcker på ett vanligt bord och lägga tangentbordet ovanpå. Kom också ihåg att sträcka på dig före passet och prova att dansa lite under tiden. Ingen tittar på, så ha kul och du kommer att känna dig mer naturlig på scen.

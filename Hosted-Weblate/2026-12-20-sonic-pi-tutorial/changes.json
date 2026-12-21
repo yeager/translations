@@ -18900,5 +18900,395 @@
     "new": [
       "synth :tb303, note: :e2 - 4, release: 12, cutoff: 90"
     ]
+  },
+  {
+    "id": 7055884,
+    "context": "7055884",
+    "source": [
+      "Now, hit `Run` again, to hear both sounds playing at the same time. This is because Sonic Pi's `Run` button doesn't wait for any previous code to finish, but instead starts the code running at the same time. This means you can easily layer lots of sounds manually with minor or major modifications between each trigger. For example, try changing both the `note:` and the `cutoff:` opts and then re-trigger."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tryck nu på `Run` igen så hör du båda ljuden samtidigt. Knappen `Run` i Sonic Pi väntar nämligen inte på att tidigare kod ska bli klar, utan startar koden parallellt. Du kan alltså enkelt lägga många ljud ovanpå varandra för hand och göra små eller stora ändringar mellan starterna. Prova till exempel att ändra både `note:` och `cutoff:` och starta igen."
+    ]
+  },
+  {
+    "id": 7055885,
+    "context": "7055885",
+    "source": [
+      "You can also try this technique with long abstract samples. For example:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kan också prova tekniken med långa abstrakta samplingar. Till exempel:"
+    ]
+  },
+  {
+    "id": 7055886,
+    "context": "7055886",
+    "source": [
+      "sample :ambi_lunar_land, rate: 1"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "sample :ambi_lunar_land, rate: 1"
+    ]
+  },
+  {
+    "id": 7055887,
+    "context": "7055887",
+    "source": [
+      "Try starting the sample off, and then progressively halving the `rate:` opt between hitting `Run` from `1` to `0.5` to `0.25` to `0.125` and then even try some negative values such as `-0.5`. Layer the sounds together and see where you can take it. Finally, try adding some FX."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Starta samplingen och halvera sedan tillvalet `rate:` mellan varje tryck på `Run`, från `1` till `0.5`, `0.25` och `0.125`. Prova även negativa värden som `-0.5`. Lägg ljuden ovanpå varandra och se vart det leder. Lägg till några effekter till sist."
+    ]
+  },
+  {
+    "id": 7055888,
+    "context": "7055888",
+    "source": [
+      "When performing, working with simple lines of code in this way means that an audience new to Sonic Pi has a good chance to follow what you're doing and relate the code that they can read to the sounds they are hearing."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du uppträder med enkla kodrader på det här sättet har en publik som är ny på Sonic Pi goda möjligheter att följa vad du gör och koppla koden de läser till ljuden de hör."
+    ]
+  },
+  {
+    "id": 7055889,
+    "context": "7055889",
+    "source": [
+      "3. Master Live Loops"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "3. Bemästra livelooparna"
+    ]
+  },
+  {
+    "id": 7055890,
+    "context": "7055890",
+    "source": [
+      "When working with more rhythmic music, it can often be hard to manually trigger everything and keep good time. Instead, it is often better to use a `live_loop`. This provides repetition for your code whilst also giving the ability to edit the code for the next time round the loop. They also will run at the same time as other `live_loop`s which means you can layer them together both with each other and manual code triggers. Take a look at section 9.2 of the built-in tutorial for more information about working with live loops."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Med mer rytmisk musik kan det vara svårt att starta allt för hand och hålla takten. Då är det ofta bättre att använda en `live_loop`. Den upprepar koden och låter dig samtidigt ändra den inför nästa varv. Den körs också parallellt med andra `live_loop`, så du kan lägga dem ovanpå varandra och kombinera dem med manuella kodstarter. Se avsnitt 9.2 i den inbyggda handledningen för mer om liveloopar."
+    ]
+  },
+  {
+    "id": 7055891,
+    "context": "7055891",
+    "source": [
+      "When performing, remember to make use of `live_loop`'s `sync:` opt to allow you to recover from accidental runtime mistakes which stop the live loop running due to an error. If you already have the `sync:` opt pointing to another valid `live_loop`, then you can quickly fix the error and re-run the code to re-start things without missing a beat."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du uppträder kan du använda tillvalet `sync:` för `live_loop` för att snabbt återhämta dig från körfel som stoppar loopen. Om `sync:` redan pekar på en annan fungerande `live_loop` kan du rätta felet och köra koden igen utan att tappa takten."
+    ]
+  },
+  {
+    "id": 7055894,
+    "context": "7055894",
+    "source": [
+      "` set_mixer_control! lpf: 50 `"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "` set_mixer_control! lpf: 50 `"
+    ]
+  },
+  {
+    "id": 7055895,
+    "context": "7055895",
+    "source": [
+      "After you run this code, all existing and new sounds will have a low pass filter applied to them and will therefore sound more muffled. Note that this means that the new mixer values stick until they are changed again. However, if you want, you can always reset the mixer back to its default state with `reset_mixer!`. Some of the currently supported opts are: `pre_amp:`, `lpf:` `hpf:`, and `amp:`. For the full list, see the built-in docs for `set_mixer_control!`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du har kört koden får alla befintliga och nya ljud ett lågpassfilter och låter därför dovare. De nya mixervärdena ligger kvar tills de ändras igen. Du kan när som helst återställa mixern till standardläget med `reset_mixer!`. Några av tillvalen som stöds är `pre_amp:`, `lpf:` `hpf:` och `amp:`. Hela listan finns i den inbyggda dokumentationen för `set_mixer_control!`."
+    ]
+  },
+  {
+    "id": 7055896,
+    "context": "7055896",
+    "source": [
+      "Use the mixer's `*_slide` opts to slide one or many opts values over time. For example, to slowly slide the mixer's low pass filter down from the current value to 30, use the following:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Använd mixerns `*_slide`-tillval för att ändra ett eller flera värden över tid. För att till exempel långsamt sänka lågpassfiltrets värde från det aktuella värdet till 30 använder du följande:"
+    ]
+  },
+  {
+    "id": 7055897,
+    "context": "7055897",
+    "source": [
+      "set_mixer_control! lpf_slide: 16, lpf: 30"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "set_mixer_control! lpf_slide: 16, lpf: 30"
+    ]
+  },
+  {
+    "id": 7055898,
+    "context": "7055898",
+    "source": [
+      "You can then slide quickly back to a high value with:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sedan kan du snabbt glida tillbaka till ett högt värde med:"
+    ]
+  },
+  {
+    "id": 7055899,
+    "context": "7055899",
+    "source": [
+      "set_mixer_control! lpf_slide: 1, lpf: 130"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "set_mixer_control! lpf_slide: 1, lpf: 130"
+    ]
+  },
+  {
+    "id": 7055900,
+    "context": "7055900",
+    "source": [
+      "When performing, it's often useful to keep a buffer free for working with the mixer like this."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du uppträder är det ofta praktiskt att ha en buffert ledig för att arbeta med mixern på det här sättet."
+    ]
+  },
+  {
+    "id": 7055901,
+    "context": "7055901",
+    "source": [
+      "5. Practice"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "5. Öva"
+    ]
+  },
+  {
+    "id": 7055902,
+    "context": "7055902",
+    "source": [
+      "The most important technique for live coding is practice. The most common attribute across professional musicians of all kinds is that they practice playing with their instruments - often for many hours a day. Practice is just as important for a live coder as a guitarist. Practice allows your fingers to memorise certain patterns and common edits so you can type and work with them more fluently. Practice also gives you opportunities to explore new sounds and code constructs."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Den viktigaste tekniken för livekodning är att öva. Professionella musiker av alla slag har en sak gemensamt. De övar på sina instrument, ofta många timmar om dagen. Övning är lika viktig för en livekodare som för en gitarrist. Genom att öva lär sig fingrarna vissa mönster och vanliga ändringar, så att du kan skriva och arbeta smidigare. Du får också tillfälle att utforska nya ljud och kodkonstruktioner."
+    ]
+  },
+  {
+    "id": 7055903,
+    "context": "7055903",
+    "source": [
+      "When performing, you'll find the more practice you do, the easier it will be for you to relax into the gig. Practice will also give you a wealth of experience to draw from. This can help you understand which kinds of modifications will be interesting and also work well with the current sounds."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När du uppträder märker du att ju mer du har övat, desto lättare är det att slappna av under spelningen. Övningen ger dig också många erfarenheter att bygga vidare på. Den hjälper dig att avgöra vilka ändringar som är intressanta och fungerar bra med ljuden som spelas."
+    ]
+  },
+  {
+    "id": 7055905,
+    "context": "7055905",
+    "source": [
+      "A.16 How to Practice Live Coding"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "A.16 Så övar du livekodning"
+    ]
+  },
+  {
+    "id": 7055906,
+    "context": "7055906",
+    "source": [
+      "8 Tips for Live Coding Practice"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "8 tips för att öva livekodning"
+    ]
+  },
+  {
+    "id": 7055907,
+    "context": "7055907",
+    "source": [
+      "Last month we took a look at five important techniques for mastering live coding - in other words, we explored how we could use Sonic Pi to approach code in the same way we would approach a musical instrument. One of the important concepts that we discussed was practice. This month we're going to take a deeper dive into understanding why live coding practice is important and how you might start."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Förra månaden tittade vi på fem viktiga tekniker för att bemästra livekodning. Vi utforskade hur vi med Sonic Pi kan närma oss kod på samma sätt som ett musikinstrument. En viktig sak vi tog upp var övning. Den här månaden ska vi undersöka närmare varför det är viktigt att öva livekodning och hur du kan komma i gång."
+    ]
+  },
+  {
+    "id": 7055908,
+    "context": "7055908",
+    "source": [
+      "Practice regularly"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Öva regelbundet"
+    ]
+  },
+  {
+    "id": 7055909,
+    "context": "7055909",
+    "source": [
+      "The most important piece of advice is to make sure you practice regularly. As a rule I typically practice for 1-2 hours a day, but 20 mins is just fine when you're starting out. Little but often is what you're aiming for - so if you can only manage 10 minutes, that's a great start."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det viktigaste rådet är att öva regelbundet. Jag brukar öva 1–2 timmar om dagen, men 20 minuter går alldeles utmärkt i början. Sikta på korta, täta pass. Om du bara hinner 10 minuter är det en bra start."
+    ]
+  },
+  {
+    "id": 7055910,
+    "context": "7055910",
+    "source": [
+      "Practice tip #1 - start to develop a practice routine. Find a nice time in the day that works for you and try and practice at that time as many days of the week as you can. Before long you'll be looking forward to your regular session."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Övningstips 1 – börja bygga upp en rutin. Hitta en tid på dagen som passar dig och försök öva då så många dagar i veckan som möjligt. Snart ser du fram emot dina regelbundna pass."
+    ]
+  },
+  {
+    "id": 7055911,
+    "context": "7055911",
+    "source": [
+      "Learn to Touch Type"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lär dig skriva utan att titta"
+    ]
+  },
+  {
+    "id": 7055912,
+    "context": "7055912",
+    "source": [
+      "If you watch a professional musician performing on stage you'll likely notice a few things. Firstly, when they play they don't stare at their instrument. Their fingers, arms and bodies know which keys to press, strings to pluck or drums to hit without them having to think about it too much. This is known as \"muscle memory\" and although it might sound like something only professionals can do - it's just the same as when you first learned to walk or ride a bike - practicing through repetition. Live coders use muscle memory to free their minds from having to think about where to move their fingers so they can focus on the music. This is called touch-typing - typing without having to look at the keyboard."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om du ser en professionell musiker på scen märker du nog några saker. För det första tittar de inte på instrumentet när de spelar. Fingrarna, armarna och kroppen vet vilka tangenter som ska tryckas ner, vilka strängar som ska knäppas och vilka trummor som ska slås an, utan att musikern behöver tänka så mycket på det. Det kallas ”muskelminne”. Det låter kanske som något bara proffs klarar, men det fungerar precis som när du lärde dig gå eller cykla, genom upprepad övning. Livekodare använder muskelminnet för att slippa tänka på var fingrarna ska vara och kunna koncentrera sig på musiken. Det kallas touch typing – att skriva utan att titta på tangentbordet."
+    ]
+  },
+  {
+    "id": 7055913,
+    "context": "7055913",
+    "source": [
+      "Practice tip #2 - learn how to touch type. There are many apps, websites and even games which can help you achieve this. Find one you like the look of and stick at it until you can code without looking down."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Övningstips 2 – lär dig skriva utan att titta på tangentbordet. Det finns många appar, webbplatser och till och med spel som kan hjälpa dig. Hitta något du gillar och håll i tills du kan koda utan att titta ner."
+    ]
+  },
+  {
+    "id": 7055914,
+    "context": "7055914",
+    "source": [
+      "Code whilst standing"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Koda stående"
+    ]
+  },
+  {
+    "id": 7055915,
+    "context": "7055915",
+    "source": [
+      "The body of a musician is conditioned for playing their instrument. For example, a trumpet player needs to be able to blow hard, a guitar player needs to be able to grip the fretboard with strength and a drummer needs to be able to continually hit the drums for long periods of time. So, what's physical about live coding? Just like DJs, live coders typically perform whilst standing up and some even dance whilst they code! If you practice live coding whilst sitting at a desk and then have to get up and stand at a gig, you'll likely find the difference very difficult and frustrating."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En musikers kropp tränas för att spela instrumentet. En trumpetare behöver till exempel kunna blåsa kraftigt, en gitarrist behöver kunna hålla ett stadigt grepp om greppbrädan och en trummis behöver kunna slå på trummorna länge. Vad är då fysiskt med livekodning? Precis som DJ:ar uppträder livekodare ofta stående och en del dansar till och med medan de kodar! Om du övar sittande vid ett skrivbord och sedan måste stå under en spelning kan skillnaden kännas svår och frustrerande."
+    ]
+  },
+  {
+    "id": 7055916,
+    "context": "7055916",
+    "source": [
+      "Practice tip #3 - stand whilst you practice. The easiest way to do this is to use a standing height desk. However, if like me you don't have one at home, there's a couple of low-fi options. The approach I take is to use an ironing board which happens to work rather well. Another is to stack some boxes or large books on a normal desk and place your keyboard on top of that. Also, make sure you stretch before you start practicing and try and dance a little during the session. Remember, nobody is watching you, so have fun and you'll feel much more natural on stage."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Övningstips 3 – stå när du övar. Enklast är ett ståbord. Om du som jag saknar ett hemma finns några enkla alternativ. Jag brukar använda en strykbräda, som fungerar förvånansvärt bra. Du kan också stapla lådor eller stora böcker på ett vanligt bord och lägga tangentbordet ovanpå. Kom också ihåg att sträcka på dig före passet och prova att dansa lite under tiden. Ingen tittar på, så ha kul och du kommer att känna dig mer naturlig på scen."
+    ]
   }
 ]
