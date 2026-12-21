@@ -97875,5 +97875,96 @@
       "other": "Med attributet :attr:`CommonMiddleware.response_redirect_class <django.middleware.common.CommonMiddleware.response_redirect_class>` kan du anpassa de omdirigeringar som utfärdas av mellanvaran."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:2205a66c097188f93a9a3febbdbcd329",
+    "source": {
+      "other": "A debug message will be logged to the ``django.request`` logger when a middleware raises a :exc:`~django.core.exceptions.MiddlewareNotUsed` exception in :setting:`DEBUG` mode."
+    },
+    "target": {
+      "other": "Ett felsökningsmeddelande loggas till ``django.request`` när ett mellanprogram utlöser undantaget :exc:`~django.core.exceptions.MiddlewareNotUsed` i :setting:`DEBUG`-läge."
+    },
+    "previous_target": {
+      "other": "Ett felsökningsmeddelande kommer att loggas till ``django.request`` logger när en middleware ger upphov till ett :exc:`~django.core.exceptions.MiddlewareNotUsed` undantag i :setting:`DEBUG`-läge."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:b35d2d728ce379493240837f904dab3e",
+    "source": {
+      "other": "A :ref:`generic mechanism to handle the deprecation of model fields <migrations-removing-model-fields>` was added."
+    },
+    "target": {
+      "other": "En generell mekanism för att hantera utfasning av modellfält lades till: :ref:`migrations-removing-model-fields`."
+    },
+    "previous_target": {
+      "other": "En :ref:`generisk mekanism för att hantera borttagandet av modellfält <migrations-removing-model-fields>` lades till."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:569dcdbe2aeded616149f1487d9bf5c0",
+    "source": {
+      "other": "The migration operations :class:`~django.db.migrations.operations.RunPython` and :class:`~django.db.migrations.operations.RunSQL` now call the :meth:`allow_migrate` method of database routers. The router can use the newly introduced ``app_label`` and ``hints`` arguments to make a routing decision. To take advantage of this feature you need to update the router to the new ``allow_migrate`` signature, see the :ref:`deprecation section <deprecated-signature-of-allow-migrate>` for more details."
+    },
+    "target": {
+      "other": "Migreringsåtgärderna :class:`~django.db.migrations.operations.RunPython` och :class:`~django.db.migrations.operations.RunSQL` anropar nu databasroutrarnas metod :meth:`allow_migrate`. Routern kan använda de nya argumenten ``app_label`` och ``hints`` för att välja databas. För att använda funktionen behöver du uppdatera routern till den nya signaturen för ``allow_migrate``. Se :ref:`avsnittet om utfasning <deprecated-signature-of-allow-migrate>` för mer information."
+    },
+    "previous_target": {
+      "other": "Migreringsoperationerna :class:`~django.db.migrations.operations.RunPython` och :class:`~django.db.migrations.operations.RunSQL` anropar nu metoden :meth:`allow_migrate` för databasroutrar. Routern kan använda de nyligen introducerade argumenten ``app_label`` och ``hints`` för att fatta ett routningsbeslut. För att dra nytta av den här funktionen måste du uppdatera routern till den nya ``allow_migrate``-signaturen, se :ref:`deprecation section <deprecated-signature-of-allow-migrate>` för mer information."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:fbd74899c646f34fd1f5e6cdbe091b5a",
+    "source": {
+      "other": "There is now a model ``Meta`` option to define a :attr:`default related name <django.db.models.Options.default_related_name>` for all relational fields of a model."
+    },
+    "target": {
+      "other": "Det finns nu ett modellalternativ i ``Meta`` för att ange ett :attr:`standardnamn för omvända relationer <django.db.models.Options.default_related_name>` för alla relationsfält i en modell."
+    },
+    "previous_target": {
+      "other": "Det finns nu ett alternativ för modellen ``Meta`` för att definiera en :attr:`standardrelaterat namn <django.db.models.Options.default_related_name>` för alla relationsfält i en modell."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:871e8a95a90d5b307c383b1e21849ac9",
+    "source": {
+      "other": "Pickling models and querysets across different versions of Django isn't officially supported (it may work, but there's no guarantee). An extra variable that specifies the current Django version is now added to the pickled state of models and querysets, and Django raises a ``RuntimeWarning`` when these objects are unpickled in a different version than the one in which they were pickled."
+    },
+    "target": {
+      "other": "Att serialisera modeller och QuerySet med pickle mellan olika Django-versioner stöds inte officiellt. Det kan fungera, men det finns ingen garanti. Det serialiserade tillståndet innehåller nu en extra variabel med aktuell Django-version. Django utlöser en ``RuntimeWarning`` när objekten deserialiseras i en annan version än den som användes vid serialiseringen."
+    },
+    "previous_target": {
+      "other": "Pickling av modeller och querysets över olika versioner av Django stöds inte officiellt (det kan fungera, men det finns ingen garanti). En extra variabel som anger den aktuella Django-versionen läggs nu till i det inlagda tillståndet för modeller och querysets, och Django ger upphov till en ``RuntimeWarning`` när dessa objekt avplockas i en annan version än den där de inplockades."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:dce88d1003b1464be6731638b2e9a4df",
+    "source": {
+      "other": ":doc:`Custom Lookups</howto/custom-lookups>` can now be registered using a decorator pattern."
+    },
+    "target": {
+      "other": ":doc:`Anpassade uppslagningar</howto/custom-lookups>` kan nu registreras med ett dekoratormönster."
+    },
+    "previous_target": {
+      "other": ":doc:`Custom Lookups</howto/custom-lookups>` kan nu registreras med hjälp av ett dekoratormönster."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:releases:s:daa94c8cb083e0533fd0e7526eca47ea",
+    "source": {
+      "other": "Exceptions from the ``(receiver, exception)`` tuples returned by :meth:`Signal.send_robust() <django.dispatch.Signal.send_robust>` now have their traceback attached as a ``__traceback__`` attribute."
+    },
+    "target": {
+      "other": "Undantag i tuplerna ``(receiver, exception)`` som :meth:`Signal.send_robust() <django.dispatch.Signal.send_robust>` returnerar har nu sin anropsspårning bifogad som attributet ``__traceback__``."
+    },
+    "previous_target": {
+      "other": "Undantag från ``(mottagare, undantag)``-tuplerna som returneras av :meth:`Signal.send_robust() <django.dispatch.Signal.send_robust>` har nu sin traceback bifogad som ett ``__traceback__``-attribut."
+    },
+    "readback_verified": true
   }
 ]
