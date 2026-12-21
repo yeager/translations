@@ -742,3 +742,7 @@ App: 281 ändringar verifierade, 100 %. Lint, stavning och TBX kontrollerade. St
 ## klipperscreen
 
 145 fuzzy-markerade strängar granskade och verifierade på servern. Lint, stavning och TBX kontrollerade. Rättade bland annat munstycksdiameter och tryckkompensering. GitHub latest-release gav 404; releasekontroll behöver göras via taggar.
+
+## majority-judgment-web-app
+
+257 gränssnittssträngar och 14 e-poststrängar verifierade på servern. Lint, stavning och TBX kontrollerade. Senaste tagg v1.1.
