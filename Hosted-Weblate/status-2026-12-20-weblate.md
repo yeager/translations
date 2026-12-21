@@ -562,3 +562,7 @@ App 43, Compose Kit 1 och Fastlane 85 nya strängar verifierade på servern. Upp
 ## gtk4-desktop-icons-ng
 
 GTK4 maintenance: 4.4-branchens 82 nya eller fuzzy-markerade strängar verifierade på servern. Struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade. Senaste GitLab-release Gtk4-100.34, 2026-12-18.
+
+## super-tux-party
+
+Huvudkomponenten och tolv minispelskomponenter granskade. 99 nya strängar verifierade på servern. Struktur, l10n-lint, hunspell-sv, svlang och TBX kontrollerade.
