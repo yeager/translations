@@ -1,0 +1,692 @@
+--- 229853284
++++ 229853284 (sv)
+@@ -0,0 +1 @@
++Erfarna användare
+--- 229853286
++++ 229853286 (sv)
+@@ -0,0 +1 @@
++Följ bara anvisningarna nedan om du vet vad du gör ... ”Ledningen ansvarar inte för eventuella [...]” :D
+--- 229853289
++++ 229853289 (sv)
+@@ -0,0 +1 @@
++Anpassa färgschemat
+--- 229853291
++++ 229853291 (sv)
+@@ -0,0 +1 @@
++Om du är bekväm med CSS kan du anpassa Galettes CSS till dina egna färger. Ändra helst inte Galettes CSS-filer, utan använd den särskilda mekanismen för detta. Skapa en fil med namnet ``galette_local.css`` i katalogen ``webroot/themes/default`` och lägg dina stilar där. Filen inkluderas automatiskt.
+--- 229853295
++++ 229853295 (sv)
+@@ -0,0 +1 @@
++Det räcker för att visa föreningens namn i rött. Observera att Galette-teamet inte hanterar den lokala CSS-filen eller problem som den orsakar. Ingen support ges för den.
+--- 229853297
++++ 229853297 (sv)
+@@ -0,0 +1 @@
++Du kan också åsidosätta stilmallen för utskrift genom att skapa en fil med namnet ``galette_print_local.css``.
+--- 229853299
++++ 229853299 (sv)
+@@ -0,0 +1 @@
++Lägg till och ändra strängar
+--- 229853304
++++ 229853304 (sv)
+@@ -0,0 +1 @@
++Vi vill till exempel ändra strängen `Password:` på inloggningssidan i den franska översättningen från `Mot de passe :` till `Secret :`. Originalsträngen finns i ``galette/templates/default/pages/index.html.twig``. Vi skapar då ``galette_fr_FR.utf8_local_lang.php`` med följande innehåll:
+--- 229853306
++++ 229853306 (sv)
+@@ -0,0 +1 @@
++Eftersom Galette använder en cache för översättningar syns ändringarna kanske inte genast. Du kan behöva starta om PHP eller tömma cachen. Återge originalsträngen exakt, inklusive skiljetecken, och använd omvänt snedstreck för att skydda enkla citattecken i alla strängar.
+--- 229853308
++++ 229853308 (sv)
+@@ -0,0 +1 @@
++Du kan åsidosätta språk för insticksmoduler på samma sätt. Lägg filen i insticksmodulens språkkatalog och kalla den ``{plugin}_{mylang}_local_lang.php``, där `{plugin}` är det routningsnamn som anges i filen ``_define.php``.
+--- 229853311
++++ 229853311 (sv)
+@@ -0,0 +1 @@
++Det här fungerar bara om du använder Galettes översättningsfunktioner och inte inbyggd gettext.
+--- 229853313
++++ 229853313 (sv)
+@@ -0,0 +1 @@
++Ändra sessionens livslängd
+--- 229853315
++++ 229853315 (sv)
+@@ -0,0 +1 @@
++Sessionens livslängd är en inställning som lagras i databasen, ``pref_session_timeout``, och nås från sidan för :ref:`avancerad konfiguration <advanced_config>`. Konstanten ``GALETTE_TIMEOUT`` fungerar fortfarande och har företräde.
+--- 229853318
++++ 229853318 (sv)
+@@ -0,0 +1 @@
++Som standard skapar Galette en session med webbläsarens förvalda livslängd, och webbläsare verkar bete sig olika i det här fallet. Ändra ``pref_session_timeout`` på sidan för :ref:`avancerad konfiguration <advanced_config>``. Värdet anges i sekunder och ``0`` betyder tills webbläsaren stängs.
+--- 229853320
++++ 229853320 (sv)
+@@ -0,0 +1 @@
++Om konstanten ``GALETTE_TIMEOUT`` fortfarande anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*. Ta bort den ur filen för att hantera livslängden från sidan.
+--- 229853322
++++ 229853322 (sv)
+@@ -0,0 +1 @@
++Ändra största uppladdningsstorlek
+--- 229853324
++++ 229853324 (sv)
+@@ -0,0 +1 @@
++Varje typ av uppladdning har en egen storleksgräns som lagras i databasen. Tidigare fanns ett enda värde för alla typer, och det kunde bara ändras genom att redigera en av Galettes källfiler.
+--- 229853326
++++ 229853326 (sv)
+@@ -0,0 +1 @@
++Varje filtyp som Galette godtar har en storleksgräns. Varje typ av uppladdning har en egen inställning på sidan för :ref:`avancerad konfiguration <advanced_config>`. Värdena anges i kilobyte.
+--- 229853328
++++ 229853328 (sv)
+@@ -0,0 +1 @@
++``pref_upload_size_images``: medlemsbilder, föreningens logotyp och kortets logotyp samt bilder i insticksmoduler som använder samma mekanism. Standardvärdet är ``2048``,
+--- 229853330
++++ 229853330 (sv)
+@@ -0,0 +1 @@
++``pref_upload_size_attachments``: filer bifogade till ett :ref:`utskick <emailing>`. Standardvärdet är ``2048``,
+--- 229853333
++++ 229853333 (sv)
+@@ -0,0 +1 @@
++``pref_upload_size_documents``: föreningens dokument. Standardvärdet är ``2048``,
+--- 229853335
++++ 229853335 (sv)
+@@ -0,0 +1 @@
++``pref_upload_size_imports``: CSV-filer som används vid medlemsimport. Standardvärdet är ``2048``,
+--- 229853337
++++ 229853337 (sv)
+@@ -0,0 +1 @@
++``pref_upload_size_dynamic_files``: filer som lagras i ett :ref:`dynamiskt fält <dynamic_fields>` utan egen storleksgräns. Om fältet har en egen gräns används den. Standardvärdet är ``1024``.
+--- 229853339
++++ 229853339 (sv)
+@@ -0,0 +1 @@
++Gränserna anges i kilobyte och visas i lämplig enhet. Värdet ``2048`` ovan visas därför som *2 Mo*.
+--- 229853341
++++ 229853341 (sv)
+@@ -0,0 +1 @@
++PHP har sista ordet. En fil som är större än ``upload_max_filesize`` eller ett formulär som är större än ``post_max_size`` når aldrig Galette, oavsett dessa inställningar. I de flesta PHP-installationer är båda gränserna bara ett par megabyte. Höj dem först i ``php.ini``, annars får du bara ett fel som Galette aldrig ser.
+--- 229853344
++++ 229853344 (sv)
+@@ -0,0 +1 @@
++Tänk igenom bilagornas storlek innan du höjer gränsen. En stor fil skickas till **varje** mottagare av utskicket, belastar din egen e-postserver lika mycket som mottagarnas och ökar risken att meddelandet klassas som skräppost. En länk till filen är ofta ett bättre val.
+--- 229853346
++++ 229853346 (sv)
+@@ -0,0 +1 @@
++Ändra tillåtna filändelser
+--- 229853348
++++ 229853348 (sv)
+@@ -0,0 +1 @@
++Dokument, filer bifogade till ett :ref:`utskick <emailing>` och filer i ett :ref:`dynamiskt fält <dynamic_fields>` godtas bara om filändelsen finns i listan som anges av ``pref_upload_extensions`` på sidan för :ref:`avancerad konfiguration <advanced_config>`.
+--- 229853351
++++ 229853351 (sv)
+@@ -0,0 +1 @@
++Filändelserna skiljs åt med blanksteg och anges utan punkt. Standardlistan innehåller kontorsdokument, bilder, text och zip-arkiv:
+--- 229853353
++++ 229853353 (sv)
+@@ -0,0 +1 @@
++Lägg till de filändelser föreningen behöver eller ta bort dem ni inte vill ta emot. En tom lista tillåter alla filändelser.
+--- 229853355
++++ 229853355 (sv)
+@@ -0,0 +1 @@
++Medlemsbilder, logotyper och CSV-importer berörs inte. De behåller sina fasta listor över format som stöds.
+--- 229853357
++++ 229853357 (sv)
+@@ -0,0 +1 @@
++Filer som en webbserver kan köra, till exempel filer med ändelsen ``.php``, avvisas alltid, oavsett vad listan säger. Det går inte heller att lägga till sådana filändelser i listan.
+--- 229853359
++++ 229853359 (sv)
+@@ -0,0 +1 @@
++Logga IP-adresser bakom en proxy
+--- 229853361
++++ 229853361 (sv)
+@@ -0,0 +1 @@
++Om din Galette-instans finns bakom en proxy blir IP-adressen som lagras i historiken proxyns adress i stället för användarens :(
+--- 229853363
++++ 229853363 (sv)
+@@ -0,0 +1 @@
++Proxydjupet är en inställning som lagras i databasen, ``pref_x_forwarded_for_index``, och nås från sidan för :ref:`avancerad konfiguration <advanced_config>`. Konstanten ``GALETTE_X_FORWARDED_FOR_INDEX`` fungerar fortfarande och har företräde.
+--- 229853365
++++ 229853365 (sv)
+@@ -0,0 +1 @@
++Åtgärda detta genom att ange ``pref_x_forwarded_for_index`` på sidan för :ref:`avancerad konfiguration <advanced_config>`. Varje proxyserver lägger till sin egen adress i huvudet. Värdet anger vilken position som ska läsas från **slutet** av listan, med början på ``1``. Bakom en enda omvänd proxy ska värdet alltså vara ``1``. Värdet ``0``, som är standard, stänger av uppslagningen helt.
+--- 229853367
++++ 229853367 (sv)
+@@ -0,0 +1 @@
++Av säkerhetsskäl bör värdet vara ``0`` om instansen inte finns bakom en proxy! Annars kan vem som helst skicka ett eget ``X-Forwarded-For``-huvud och få det loggat i stället för sin adress.
+--- 229853370
++++ 229853370 (sv)
+@@ -0,0 +1 @@
++Om konstanten ``GALETTE_X_FORWARDED_FOR_INDEX`` fortfarande anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*.
+--- 229853372
++++ 229853372 (sv)
+@@ -0,0 +1 @@
++Visa Galette på en annan webbplats
+--- 229853374
++++ 229853374 (sv)
+@@ -0,0 +1 @@
++Som standard vägrar webbläsare att visa Galette i en ram (en ``<iframe>``) på en annan webbplats. Det skyddar användarna mot *klickkapning*, där en fientlig sida döljer Galette under sina egna knappar så att användarna klickar utan att veta om det.
+--- 229853376
++++ 229853376 (sv)
+@@ -0,0 +1 @@
++För att bädda in Galettes sidor på föreningens webbplats, till exempel den offentliga medlemslistan eller registreringsformuläret, anger du ``pref_csp_frame_ancestors`` på sidan för :ref:`avancerad konfiguration <advanced_config>`. Värdet är en lista över webbplatser som får visa Galette, åtskilda med blanksteg.
+--- 229853378
++++ 229853378 (sv)
+@@ -0,0 +1 @@
++``'self'``: Galette självt. Detta är standardvärdet och ska vara kvar i listan,
+--- 229853380
++++ 229853380 (sv)
+@@ -0,0 +1 @@
++``https://www.example.org``: en webbplats med sitt schema. En port kan läggas till: ``https://www.example.org:8443``,
+--- 229853382
++++ 229853382 (sv)
+@@ -0,0 +1 @@
++``https://*.example.org``: alla underdomäner till en webbplats,
+--- 229853384
++++ 229853384 (sv)
+@@ -0,0 +1 @@
++``'none'``: ingen webbplats, inte ens Galette. Måste användas ensamt.
+--- 229853386
++++ 229853386 (sv)
+@@ -0,0 +1 @@
++Till exempel låter ``'self' https://www.my-association.org`` föreningens webbplats bädda in Galette. Citattecknen runt ``'self'`` och ``'none'`` krävs.
+--- 229853388
++++ 229853388 (sv)
+@@ -0,0 +1 @@
++Ta bara med webbplatser du litar på. En webbplats som tillåts här kan visa Galettes sidor för inloggade användare.
+--- 229853390
++++ 229853390 (sv)
+@@ -0,0 +1 @@
++Om konstanten ``GALETTE_CSP_FRAME_ANCESTORS`` anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*.
+--- 229853392
++++ 229853392 (sv)
+@@ -0,0 +1 @@
++Skriptbaserat skydd
+--- 229853394
++++ 229853394 (sv)
+@@ -0,0 +1 @@
++Galette anger vilka skript webbläsaren får köra på dess sidor och vilka webbplatser sidorna får läsa in innehåll från eller skicka data till. Detta är dess *innehållssäkerhetspolicy*. Ett skript som en angripare injicerar på en sida finns inte med i listan. Webbläsaren vägrar köra det och det kan inte skicka medlemmarnas data vidare.
+--- 229853396
++++ 229853396 (sv)
+@@ -0,0 +1 @@
++Inställningen ``pref_csp_enforce`` på sidan för :ref:`avancerad konfiguration <advanced_config>` avgör hur strikta webbläsarna ska vara.
+--- 229853398
++++ 229853398 (sv)
+@@ -0,0 +1 @@
++På, standardvärdet, blockerar skript och webbplatser som inte är tillåtna,
+--- 229853400
++++ 229853400 (sv)
+@@ -0,0 +1 @@
++Av blockerar dem inte, utan webbläsaren rapporterar dem bara. Skyddet mot inramning av andra webbplatser som beskrivs ovan gäller fortfarande.
+--- 229853402
++++ 229853402 (sv)
+@@ -0,0 +1 @@
++Oavsett läge loggas varje problem som webbläsaren stöter på som en varning i Galettes loggar. Den börjar med ``CSP violation``, eller ``CSP violation (report only)`` när inställningen är avstängd.
+--- 229853404
++++ 229853404 (sv)
+@@ -0,0 +1 @@
++Om en sida slutar fungera, till exempel efter en uppgradering till 1.4.0, leta efter följande varningar i loggarna:
+--- 229853406
++++ 229853406 (sv)
+@@ -0,0 +1 @@
++en webbplats som används av filen ``tracking.js`` måste vara :ref:`angiven <external_stats>`,
+--- 229853409
++++ 229853409 (sv)
+@@ -0,0 +1 @@
++en insticksmodul kanske inte är redo ännu. Uppdatera den eller berätta för utvecklarna vilken sida som inte fungerar och vilken varning du fick.
+--- 229853411
++++ 229853411 (sv)
+@@ -0,0 +1 @@
++När inställningen stängs av förlorar alla användare ett skydd. Gör det bara för att hålla Galette igång medan du åtgärdar orsaken och slå på den igen så snart som möjligt.
+--- 229853413
++++ 229853413 (sv)
+@@ -0,0 +1 @@
++Så länge inställningen är avstängd påminns superadministratören om det på kontrollpanelen.
+--- 229853415
++++ 229853415 (sv)
+@@ -0,0 +1 @@
++Även administratörer får en påminnelse, trots att bara superadministratören kan slå på inställningen igen.
+--- 229853417
++++ 229853417 (sv)
+@@ -0,0 +1 @@
++Om konstanten ``GALETTE_CSP_ENFORCE`` anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*.
+--- 229853419
++++ 229853419 (sv)
+@@ -0,0 +1 @@
++Extern statistik
+--- 229853422
++++ 229853422 (sv)
+@@ -0,0 +1 @@
++Många statistikplattformar använder ett extra JavaScript-block. Du kan skapa filen ``tracking.js`` i katalogen ``webroot/themes/default`` så inkluderas den automatiskt.
+--- 229853424
++++ 229853424 (sv)
+@@ -0,0 +1 @@
++Galette använder JavaScript för att fungera. Om koden du lägger i filen ``tracking.js`` är felaktig kan Galette sluta fungera!
+--- 229853426
++++ 229853426 (sv)
+@@ -0,0 +1 @@
++Galette begränsar vilka webbplatser dess sidor får läsa in skript från eller skicka data till, så att ett skadligt injicerat skript varken kan köras eller skicka data vidare. Därför måste statistikplattformen som filen ``tracking.js`` kommunicerar med anges. Ställ in ``pref_csp_external_sources`` på sidan för :ref:`avancerad konfiguration <advanced_config>` med plattformens adress, till exempel ``https://stats.my-association.org``. Flera adresser kan anges med blanksteg emellan. ``https://*.example.org`` står för alla underdomäner till en webbplats.
+--- 229853428
++++ 229853428 (sv)
+@@ -0,0 +1 @@
++Ange bara tjänster du litar på. Koden de tillhandahåller körs på Galettes sidor med den inloggade användarens behörigheter.
+--- 229853430
++++ 229853430 (sv)
+@@ -0,0 +1 @@
++Om konstanten ``GALETTE_CSP_EXTERNAL_SOURCES`` anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*.
+--- 229853435
++++ 229853435 (sv)
+@@ -0,0 +1 @@
++Du kan konfigurera parameterstyrda exporter med en `YAML <https://yaml.org/>`_-fil i stället för en XML-fil.
+--- 229853437
++++ 229853437 (sv)
+@@ -0,0 +1 @@
++Galette har ett system för parameterstyrda CSV-exporter. En sådan export medföljer, men du kan lägga till egna i filen ``config/exports.yaml``.
+--- 229853439
++++ 229853439 (sv)
+@@ -0,0 +1 @@
++Den äldre XML-konfigurationen stöds fortfarande. Om en identifierare förekommer flera gånger har YAML-filen företräde.
+--- 229853441
++++ 229853441 (sv)
+@@ -0,0 +1 @@
++Vi tittar på den befintliga parameterstyrda exporten ”cotisations”:
+--- 229853443
++++ 229853443 (sv)
+@@ -0,0 +1 @@
++varje post i matrisen är en unik identifierare med gemener och utan blanksteg eller specialtecken
+--- 229853445
++++ 229853445 (sv)
+@@ -0,0 +1 @@
++`name` och `description` krävs för att visa varje parameterstyrd export i gränssnittet
+--- 229853448
++++ 229853448 (sv)
+@@ -0,0 +1 @@
++`filename` anger utdatafilens namn
+--- 229853452
++++ 229853452 (sv)
+@@ -0,0 +1 @@
++`headers` styr kolumnrubrikerna:
+--- 229853454
++++ 229853454 (sv)
+@@ -0,0 +1 @@
++som i exemplet ovan, en matris med egna kolumnrubriker
+--- 229853457
++++ 229853457 (sv)
+@@ -0,0 +1 @@
++om värdet saknas exporteras Galettes fältnamn. Du kan namnge kolumner i SQL-frågan (``SELECT nom_adh AS "Column title" FROM ...``)
+--- 229853459
++++ 229853459 (sv)
+@@ -0,0 +1 @@
++ange false (``headers: false``) för att utelämna kolumnrubriker
+--- 229853461
++++ 229853461 (sv)
+@@ -0,0 +1 @@
++`separator` anger vilken avgränsare som används i CSV-filen. Möjliga värden är
+--- 229853464
++++ 229853464 (sv)
+@@ -0,0 +1 @@
++semikolon (``;``), standardvärdet
+--- 229853466
++++ 229853466 (sv)
+@@ -0,0 +1 @@
++kommatecken (``,``)
+--- 229853469
++++ 229853469 (sv)
+@@ -0,0 +1 @@
++tabbtecken (``\t``)
+--- 229853472
++++ 229853472 (sv)
+@@ -0,0 +1 @@
++`quote` anger antingen dubbla citattecken, som är standard, eller enkla citattecken
+--- 229853474
++++ 229853474 (sv)
+@@ -0,0 +1 @@
++för att inaktivera en export kan du lägga till ``inactive: true``
+--- 229853477
++++ 229853477 (sv)
+@@ -0,0 +1 @@
++Administrationsverktyg
+--- 229853480
++++ 229853480 (sv)
+@@ -0,0 +1 @@
++Alla åtgärder i administrationsverktygen är destruktiva. Använd dem försiktigt och **se till att säkerhetskopiera databasen** först!
+--- 229853482
++++ 229853482 (sv)
+@@ -0,0 +1 @@
++Galette har några verktyg för administratörer som kan användas för att
+--- 229853485
++++ 229853485 (sv)
+@@ -0,0 +1 @@
++**återställa innehållet i utskick** till standardvärdena för alla e-postmeddelanden,
+--- 229853487
++++ 229853487 (sv)
+@@ -0,0 +1 @@
++**återställa fältkonfigurationen** för alla medlemmars grundfält till standardvärdena. Dynamiska fält berörs inte,
+--- 229853490
++++ 229853490 (sv)
+@@ -0,0 +1 @@
++**återställa PDF-mallar** till standardvärdena för alla PDF-mallar,
+--- 229853492
++++ 229853492 (sv)
+@@ -0,0 +1 @@
++**generera inloggningsnamn och lösenord för tomma fält**. Uppgifterna behövs för säkerheten men kan saknas, till exempel efter en CSV-import. Funktionen fyller tomma inloggningsnamns- och lösenordsfält i databasen med slumpmässiga värden.
+--- 229853494
++++ 229853494 (sv)
+@@ -0,0 +1 @@
++**Rätta datumformatet för dynamiska fält** genom att konvertera alla datum i dessa fält till det nya formatet (se :ref:`dynamiska fält <dynamic_fields>`).
+--- 229853496
++++ 229853496 (sv)
+@@ -0,0 +1 @@
++Töm e-postkön
+--- 229853499
++++ 229853499 (sv)
+@@ -0,0 +1 @@
++Använd **en** köhanterare åt gången!
+--- 229853501
++++ 229853501 (sv)
+@@ -0,0 +1 @@
++Ingenting hindrar två köhanterare från att välja samma väntande mottagare samtidigt. Då skickas meddelandet två gånger, vilket även kan orsaka andra fel.
+--- 229853503
++++ 229853503 (sv)
+@@ -0,0 +1 @@
++Så snart en :ref:`sändningsgräns <mail_throttling>` per timme eller dag anges slutar Galette skicka massutskick och påminnelser under en enda sidinläsning. En post per mottagare läggs i databasen och kön töms stegvis.
+--- 229853505
++++ 229853505 (sv)
+@@ -0,0 +1 @@
++Förloppssidan gör detta i webbläsaren, vilket oftast räcker, men sidan måste vara öppen. Det finns två andra köhanterare och ingen av dem kräver att någon är inloggad.
+--- 229853507
++++ 229853507 (sv)
+@@ -0,0 +1 @@
++Ett cron-skript, bredvid skriptet för påminnelser:
+--- 229853509
++++ 229853509 (sv)
+@@ -0,0 +1 @@
++Och ett konsolkommando, :doc:`från kommandoraden </command-line>`:
+--- 229853511
++++ 229853511 (sv)
+@@ -0,0 +1 @@
++Kommandot ber om bekräftelse innan något skickas eftersom funktionen fortfarande är i alfastadiet. Lägg till ``--force`` för att hoppa över frågan, vilket behövs när kommandot körs från cron.
+--- 229853513
++++ 229853513 (sv)
+@@ -0,0 +1 @@
++Båda skickar omgång efter omgång och väntar den inställda tiden mellan meddelandena tills kön är tom eller kvoten är nådd. De stannar när kvoten nås och skickar resten nästa gång de körs. Därför behöver de köras regelbundet.
+--- 229853515
++++ 229853515 (sv)
+@@ -0,0 +1 @@
++Precis som påminnelseskriptet behöver ``cron/mailing_queue.php`` adressen till instansen, eftersom det inte finns någon inkommande begäran att hämta den från. Ange ``pref_galette_url`` på sidan för :ref:`avancerad konfiguration <advanced_config>` eller behåll konstanten ``GALETTE_URI``.
+--- 229853518
++++ 229853518 (sv)
+@@ -0,0 +1 @@
++Avancerad konfiguration
+--- 229853521
++++ 229853521 (sv)
+@@ -0,0 +1 @@
++Inställningsformuläret visar bara ett urval av inställningarna. **Konfiguration > Avancerad konfiguration** listar dem **alla**, en rad per inställning, även dem som saknar plats i formuläret och dem som tidigare bara kunde nås genom att redigera en PHP-fil.
+--- 229853524
++++ 229853524 (sv)
+@@ -0,0 +1 @@
++Den här sidan kan få installationen att sluta fungera, så var försiktig. Värdena kontrolleras, men en inställning som är helt giltig kan ändå vara fel för din instans, och inget ber om bekräftelse innan den sparas.
+--- 229853527
++++ 229853527 (sv)
+@@ -0,0 +1 @@
++Avancerad konfiguration i Galette
+--- 229853530
++++ 229853530 (sv)
+@@ -0,0 +1 @@
++Bara superadministratören har tillgång till sidan och måste ange lösenordet igen innan den öppnas. Bekräftelsen gäller i femton minuter. Därefter, eller efter en ny inloggning, måste lösenordet anges igen.
+--- 229853533
++++ 229853533 (sv)
+@@ -0,0 +1 @@
++Lösenordet efterfrågas innan sidan för avancerad konfiguration öppnas
+--- 229853535
++++ 229853535 (sv)
+@@ -0,0 +1 @@
++Inställningarna sparas **en i taget**. Varje rad har en egen knapp **Spara**, och knappen **Återställ till standardvärdet** visas så snart värdet skiljer sig från Galettes standardvärde. Hela sidan skickas aldrig in på en gång, så ett fel på en rad påverkar inte de andra.
+--- 229853537
++++ 229853537 (sv)
+@@ -0,0 +1 @@
++Ett värde genomgår samma kontroller som i inställningsformuläret och avvisas med samma meddelanden. Det gäller till exempel tal utanför tillåtna gränser och felaktiga e-postadresser, men också ändringar som bryter mot en regel *mellan* inställningar, till exempel att samtidigt ange en förlängning av medlemskapet och en fast starttid för det.
+--- 229853542
++++ 229853542 (sv)
+@@ -0,0 +1 @@
++Varje rad har en status som också förklaras i sidans teckenförklaring
+--- 229853545
++++ 229853545 (sv)
+@@ -0,0 +1 @@
++**standard**: värdet har aldrig ändrats och är det som följer med Galette,
+--- 229853548
++++ 229853548 (sv)
+@@ -0,0 +1 @@
++**ändrad**: värdet har ändrats från standardvärdet här eller i inställningsformuläret. Det kan återställas,
+--- 229853551
++++ 229853551 (sv)
+@@ -0,0 +1 @@
++**skrivskyddad**: Galette underhåller själv värdet, till exempel en genererad identifierare eller ett registrerat datum. Det visas bara som information,
+--- 229853555
++++ 229853555 (sv)
+@@ -0,0 +1 @@
++**hemlig**: ett lösenord eller en token. Värdet visas aldrig, bara om ett värde har angetts. Det ändras i inställningsformuläret,
+--- 229853558
++++ 229853558 (sv)
+@@ -0,0 +1 @@
++**låst**: en konstant som anges i :ref:`behavior.inc.php <behavior>` har företräde framför det lagrade värdet. Ta bort den ur filen för att hantera inställningen här,
+--- 229853562
++++ 229853562 (sv)
+@@ -0,0 +1 @@
++**okänd**: en rad i databasen som Galette saknar beskrivning för. Den kan komma från en äldre version eller en insticksmodul. Den visas men kan aldrig redigeras.
+--- 229853568
++++ 229853568 (sv)
+@@ -0,0 +1 @@
++Statusvärden för en inställning
+--- 229853571
++++ 229853571 (sv)
+@@ -0,0 +1 @@
++Ett inmatningsfält visas bara när inställningen kan redigeras här. I exemplet nedan är ``pref_x_forwarded_for_index`` låst av en konstant och visar bara det gällande värdet. Nästa inställning, ``pref_session_timeout``, kan redigeras:
+--- 229853574
++++ 229853574 (sv)
+@@ -0,0 +1 @@
++En låst inställning och en redigerbar
+--- 229853580
++++ 229853580 (sv)
+@@ -0,0 +1 @@
++Konstanter som behavior.inc.php känner till
+--- 229853584
++++ 229853584 (sv)
+@@ -0,0 +1 @@
++Galette lagrar filer i sin cache som kan skapas på nytt vid behov, till exempel kompilerade sidor, nyhetsflödet och listan över tillgängliga versioner. Börja med att tömma cachen när en ändring inte syns, till exempel efter en uppdatering.
+--- 229853586
++++ 229853586 (sv)
+@@ -0,0 +1 @@
++Fliken **Cache** på sidan för avancerad konfiguration visar en översikt i kort, vart och ett med en egen knapp
+--- 229853589
++++ 229853589 (sv)
+@@ -0,0 +1 @@
++**Galettes cache**: det som den aktuella versionen lagrar. **Töm cache** tar bort det. Inga data går förlorade, men nästa sidor visas långsammare,
+--- 229853591
++++ 229853591 (sv)
+@@ -0,0 +1 @@
++**Tidigare versioner**: cache som blivit kvar efter uppdateringar och inte längre används. **Ta bort tidigare versioner** raderar den,
+--- 229853593
++++ 229853593 (sv)
+@@ -0,0 +1 @@
++**Använt OPcache**: minnet som PHP använder för att lagra kompilerade skript. **Återställ OPcache** tömmer det.
+--- 229853596
++++ 229853596 (sv)
+@@ -0,0 +1 @@
++Fliken för cache i den avancerade konfigurationen
+--- 229853598
++++ 229853598 (sv)
+@@ -0,0 +1 @@
++Filerna tas bort av webbservern själv, så inga filer blir kvar med fel ägare, vilket kan hända när de tas bort manuellt från ett annat konto.
+--- 229853600
++++ 229853600 (sv)
+@@ -0,0 +1 @@
++Kortet **Tidigare versioner** visas bara när cachen finns i standardkatalogen ``galette/data/cache``. Kortet **Använt OPcache** visas bara när OPcache är aktiverat och funktionerna inte begränsas till andra skript av ``opcache.restrict_api``.
+--- 229853603
++++ 229853603 (sv)
+@@ -0,0 +1 @@
++OPcache-minnet delas av alla program i samma PHP-pool. En återställning påverkar alla dessa program, inklusive Galette.
+--- 229853607
++++ 229853607 (sv)
+@@ -0,0 +1 @@
++Galettes driftlägen
+--- 229853609
++++ 229853609 (sv)
+@@ -0,0 +1 @@
++Galette har flera driftlägen som du kan konfigurera med konstanten ``GALETTE_MODE`` (:ref:`se Galettes beteendekonfiguration <behavior>`). Direktivet kan ha följande värden:
+--- 229853612
++++ 229853612 (sv)
+@@ -0,0 +1 @@
++``PROD``: produktionsläge (en instans som inte används i produktion bör ha ett annat läge). Det är standardläget för utgåvor, men kan ändras i utvecklingsgrenen.
+--- 229853614
++++ 229853614 (sv)
+@@ -0,0 +1 @@
++``DEMO``: demoläge, som ``PROD`` men med vissa funktioner avstängda, till exempel att skicka e-post eller ändra superadministratörens data.
+--- 229853616
++++ 229853616 (sv)
+@@ -0,0 +1 @@
++``TEST``: reserverat för enhetstester.
+--- 229853618
++++ 229853618 (sv)
+@@ -0,0 +1 @@
++``MAINT``: underhållsläge. Bara superadministratören kan logga in.
+--- 229853620
++++ 229853620 (sv)
+@@ -0,0 +1 @@
++Felsökning i Galette
+--- 229853622
++++ 229853622 (sv)
+@@ -0,0 +1 @@
++Den särskilda konstanten ``GALETTE_DEBUG`` kan användas för att aktivera felsökningsläget. När det är aktiverat gäller följande:
+--- 229853626
++++ 229853626 (sv)
+@@ -0,0 +1 @@
++vissa data lagras inte i sessionen,
+--- 229853632
++++ 229853632 (sv)
+@@ -0,0 +1 @@
++databasversionen kontrolleras inte.
+--- 229853634
++++ 229853634 (sv)
+@@ -0,0 +1 @@
++Beteendekonfiguration
+--- 229853636
++++ 229853636 (sv)
+@@ -0,0 +1 @@
++Vissa beteenden i Galette ställs in genom att deklarera konstanter i filen ``galette/config/behavior.inc.php``. Ett kommenterat exempel med alla konstanter medföljer som ``behavior.inc.php.dist`` bredvid filen.
+--- 229853638
++++ 229853638 (sv)
+@@ -0,0 +1 @@
++Till exempel:
+--- 229853640
++++ 229853640 (sv)
+@@ -0,0 +1 @@
++Här anges bara de inställningar som Galette behöver **innan databasen kan nås**. De andra har blivit vanliga inställningar som kan redigeras på sidan för :ref:`avancerad konfiguration <advanced_config>`.
+--- 229853642
++++ 229853642 (sv)
+@@ -0,0 +1 @@
++Följande inställningar kan anges:
+--- 229853645
++++ 229853645 (sv)
+@@ -0,0 +1 @@
++``GALETTE_DEBUG``: aktivera felsökningsläget, :ref:`se felsökning i Galette <debug>`,
+--- 229853647
++++ 229853647 (sv)
+@@ -0,0 +1 @@
++``GALETTE_MODE``: instansens driftläge, :ref:`se Galettes driftlägen <galettemodes>`,
+--- 229853649
++++ 229853649 (sv)
+@@ -0,0 +1 @@
++``GALETTE_LOG_LVL``: loggarnas detaljnivå som en `Analog <https://github.com/jbroadway/analog>`_ -nivå. Standardvärdet är ``WARNING``, eller ``DEBUG`` i felsökningsläge,
+--- 229853651
++++ 229853651 (sv)
+@@ -0,0 +1 @@
++``GALETTE_SQL_DEBUG``: skriv varje SQL-fråga till ``data/logs/galette_sql.log``,
+--- 229853654
++++ 229853654 (sv)
+@@ -0,0 +1 @@
++Inställningar som har flyttats
+--- 229853655
++++ 229853655 (sv)
+@@ -0,0 +1 @@
++Tre inställningar som tidigare angavs här lagras nu i databasen och redigeras på sidan för :ref:`avancerad konfiguration <advanced_config>`:
+--- 229853657
++++ 229853657 (sv)
+@@ -0,0 +1 @@
++``GALETTE_URI`` blev ``pref_galette_url``,
+--- 229853659
++++ 229853659 (sv)
+@@ -0,0 +1 @@
++``GALETTE_X_FORWARDED_FOR_INDEX`` blev ``pref_x_forwarded_for_index``, :ref:`se loggning av IP-adresser bakom en proxy <proxy_ip>`,
+--- 229853660
++++ 229853660 (sv)
+@@ -0,0 +1 @@
++``GALETTE_TIMEOUT`` blev ``pref_session_timeout``.
+--- 229853662
++++ 229853662 (sv)
+@@ -0,0 +1 @@
++Det går fortfarande att deklarera dem och de **har fortfarande företräde framför det lagrade värdet**. Uppgraderingen förstör inget. Galette skriver då en varning i loggen och sidan för avancerad konfiguration visar inställningen som *låst* med namnet på konstanten. Ta bort den ur ``behavior.inc.php`` för att hantera inställningen från sidan.
+--- 229853664
++++ 229853664 (sv)
+@@ -0,0 +1 @@
++``pref_galette_url`` är den enda inställning som :ref:`cron-skriptet för påminnelser <reminders>` inte klarar sig utan. Det körs utan inkommande begäran och kan därför inte avgöra instansens adress. Ange den eller behåll konstanten om du automatiserar påminnelser.
+--- 233804420
++++ 233804420 (sv)
+@@ -0,0 +1 @@
++En inställning kan också ha märkningen **alfa** utöver sin status. Den styr en funktion som ännu inte har ingått i en utgåva. Funktionen fungerar men har använts lite. Prova den på en testinstans före produktionsinstansen och `rapportera dina iakttagelser <https://github.com/galette/galette/issues/new/choose>`_.
+--- 233817163
++++ 233817163 (sv)
+@@ -0,0 +1 @@
++Vid behov kan du anpassa översatta strängar i Galette utan att redigera källfilerna. Skapa bara filen ``galette_{mylang}_local_lang.php`` i katalogen ``lang``. Ersätt `{mylang}` med språket, till exempel `fr_FR.utf8` eller `en_US`. Filen måste innehålla en enkel PHP-array med originalsträngen från Galettes källkod som index.
+--- 233817164
++++ 233817164 (sv)
+@@ -0,0 +1 @@
++`query` är frågan som ska köras och måste anges. Utöver SQL-motorns begränsningar finns bara en begränsning till, nämligen att inga parametrar kan skickas till den.
+--- 233857680
++++ 233857680 (sv)
+@@ -0,0 +1 @@
++Försök hålla det så enkelt som möjligt. Om du till exempel vill ändra färgen på föreningens namn, som visas under logotypen, i menyn och överst på offentliga sidor, finns CSS-regeln `.ui.block.brand.header` i Galette och den definierar flera parametrar. I din stilmall behöver du då bara följande:
+--- 233857681
++++ 233857681 (sv)
+@@ -0,0 +1 @@
++Ett sökfält ovanför tabellen filtrerar raderna efter inställningens namn.
+--- 233857682
++++ 233857682 (sv)
+@@ -0,0 +1 @@
++ett namn på en insticksmodul: inställningen deklareras av insticksmodulen i stället för av Galette. När modulen inaktiveras blir inställningen åter **okänd** och behåller sitt värde tills modulen aktiveras igen.
+--- 233857683
++++ 233857683 (sv)
+@@ -0,0 +1 @@
++Fliken **Konstanter** listar de konstanter som ``behavior.inc.php`` känner till, om de är deklarerade och vilka värden de har. Där kan du se hur instansen är konfigurerad utan att öppna filen. En konstant som numera ersätts av en inställning visas bara i tabellen så länge den är deklarerad, tillsammans med en länk till inställningen som den åsidosätter.
+--- 233857685
++++ 233857685 (sv)
+@@ -0,0 +1 @@
++Vissa funktioner är färdiga men så nya att de förblir avstängda tills du väljer att prova dem. Fliken **Experimentella funktioner** listar dem och vad var och en kräver. **Aktivera** slår på en funktion för hela instansen och **Inaktivera** stänger av den igen. Fliken visas bara när Galette har sådana funktioner. För närvarande finns bara ``two-factor-required``, som erbjuder :ref:`policyer för obligatorisk tvåfaktorsautentisering <pref_2fa>`.
+--- 233857686
++++ 233857686 (sv)
+@@ -0,0 +1 @@
++En funktion som anges i konstanten ``GALETTE_FEATURE_FLAGS`` (se :ref:`beteendekonfigurationen <behavior>`) visas som *låst* och kan bara ändras där. Kommandona ``galette:feature:enable``, ``galette:feature:disable`` och ``galette:feature:status`` gör samma sak från kommandoraden.
+--- 233857687
++++ 233857687 (sv)
+@@ -0,0 +1 @@
++Vissa cacher töms inte tillsammans med de andra eftersom det kostar resurser att tömma dem. Det gäller orterna som sökts fram för :ref:`kartorna <maps>`, datumet då telemetridata senast skickades och begärandena som felsökningsfältet registrerat. De kan bara tömmas en i taget med :ref:`kommandot galette:cache:clear <cli_cache_clear>`, som också listar innehållet i varje cache.
+--- 233857688
++++ 233857688 (sv)
+@@ -0,0 +1 @@
++loggningsnivån sätts till ``DEBUG`` och SQL-frågor loggas,
+--- 233857689
++++ 233857689 (sv)
+@@ -0,0 +1 @@
++inget cachas (nyheter, referensdata, ...),
+--- 233857690
++++ 233857690 (sv)
+@@ -0,0 +1 @@
++felsidorna visar felets detaljer,
+--- 233857691
++++ 233857691 (sv)
+@@ -0,0 +1 @@
++mallarna avvisar odefinierade variabler i stället för att visa ingenting,
+--- 233857692
++++ 233857692 (sv)
+@@ -0,0 +1 @@
++När utvecklingsberoendena är installerade kan superadministratören också aktivera ett felsökningsfält från sin användarmeny (**Aktivera felsökningsfält**). Det visar begäranden, frågor, loggar och tidsåtgång för varje sida.
+--- 233857693
++++ 233857693 (sv)
+@@ -0,0 +1 @@
++``GALETTE_FEATURE_FLAGS``: :ref:`experimentella funktioner <experimental_features>` som ska aktiveras, angivna som en array. Om konstanten deklareras har den företräde framför värden från den avancerade konfigurationen eller kommandoraden.
+--- 233857694
++++ 233857694 (sv)
+@@ -0,0 +1 @@
++``GALETTE_DEMO_ACCOUNTS``: bara i läget ``DEMO`` (:ref:`driftläge <galettemodes>`). Konton som erbjuds på inloggningssidan, vart och ett med inloggningsnamn, lösenord och en valfri etikett. Varje konto får en knapp som loggar in med det.

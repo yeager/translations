@@ -822,3 +822,7 @@ Dokumentationsavsnitt och webbtexter för flera insticksmoduler granskade. Verif
 ## galette
 
 Insticksmodulernas webbtexter och flera tillhörande dokumentationer har granskats. Serververifiering och eventuella förslag redovisas per komponent. Kärnan återstår.
+
+## galette
+
+Granskade och skickade Galettes dokumentation och insticksmoduler via API. Huvudkomponenten återstår. Samtidiga rimliga ändringar bevarades.

@@ -1,0 +1,173 @@
+Erfarna användare
+Följ bara anvisningarna nedan om du vet vad du gör ... ”Ledningen ansvarar inte för eventuella [...]” :D
+Anpassa färgschemat
+Om du är bekväm med CSS kan du anpassa Galettes CSS till dina egna färger. Ändra helst inte Galettes CSS-filer, utan använd den särskilda mekanismen för detta. Skapa en fil med namnet ``galette_local.css`` i katalogen ``webroot/themes/default`` och lägg dina stilar där. Filen inkluderas automatiskt.
+Det räcker för att visa föreningens namn i rött. Observera att Galette-teamet inte hanterar den lokala CSS-filen eller problem som den orsakar. Ingen support ges för den.
+Du kan också åsidosätta stilmallen för utskrift genom att skapa en fil med namnet ``galette_print_local.css``.
+Lägg till och ändra strängar
+Vi vill till exempel ändra strängen `Password:` på inloggningssidan i den franska översättningen från `Mot de passe :` till `Secret :`. Originalsträngen finns i ``galette/templates/default/pages/index.html.twig``. Vi skapar då ``galette_fr_FR.utf8_local_lang.php`` med följande innehåll:
+Eftersom Galette använder en cache för översättningar syns ändringarna kanske inte genast. Du kan behöva starta om PHP eller tömma cachen. Återge originalsträngen exakt, inklusive skiljetecken, och använd omvänt snedstreck för att skydda enkla citattecken i alla strängar.
+Du kan åsidosätta språk för insticksmoduler på samma sätt. Lägg filen i insticksmodulens språkkatalog och kalla den ``{plugin}_{mylang}_local_lang.php``, där `{plugin}` är det routningsnamn som anges i filen ``_define.php``.
+Det här fungerar bara om du använder Galettes översättningsfunktioner och inte inbyggd gettext.
+Ändra sessionens livslängd
+Sessionens livslängd är en inställning som lagras i databasen, ``pref_session_timeout``, och nås från sidan för :ref:`avancerad konfiguration <advanced_config>`. Konstanten ``GALETTE_TIMEOUT`` fungerar fortfarande och har företräde.
+Som standard skapar Galette en session med webbläsarens förvalda livslängd, och webbläsare verkar bete sig olika i det här fallet. Ändra ``pref_session_timeout`` på sidan för :ref:`avancerad konfiguration <advanced_config>``. Värdet anges i sekunder och ``0`` betyder tills webbläsaren stängs.
+Om konstanten ``GALETTE_TIMEOUT`` fortfarande anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*. Ta bort den ur filen för att hantera livslängden från sidan.
+Ändra största uppladdningsstorlek
+Varje typ av uppladdning har en egen storleksgräns som lagras i databasen. Tidigare fanns ett enda värde för alla typer, och det kunde bara ändras genom att redigera en av Galettes källfiler.
+Varje filtyp som Galette godtar har en storleksgräns. Varje typ av uppladdning har en egen inställning på sidan för :ref:`avancerad konfiguration <advanced_config>`. Värdena anges i kilobyte.
+``pref_upload_size_images``: medlemsbilder, föreningens logotyp och kortets logotyp samt bilder i insticksmoduler som använder samma mekanism. Standardvärdet är ``2048``,
+``pref_upload_size_attachments``: filer bifogade till ett :ref:`utskick <emailing>`. Standardvärdet är ``2048``,
+``pref_upload_size_documents``: föreningens dokument. Standardvärdet är ``2048``,
+``pref_upload_size_imports``: CSV-filer som används vid medlemsimport. Standardvärdet är ``2048``,
+``pref_upload_size_dynamic_files``: filer som lagras i ett :ref:`dynamiskt fält <dynamic_fields>` utan egen storleksgräns. Om fältet har en egen gräns används den. Standardvärdet är ``1024``.
+Gränserna anges i kilobyte och visas i lämplig enhet. Värdet ``2048`` ovan visas därför som *2 Mo*.
+PHP har sista ordet. En fil som är större än ``upload_max_filesize`` eller ett formulär som är större än ``post_max_size`` når aldrig Galette, oavsett dessa inställningar. I de flesta PHP-installationer är båda gränserna bara ett par megabyte. Höj dem först i ``php.ini``, annars får du bara ett fel som Galette aldrig ser.
+Tänk igenom bilagornas storlek innan du höjer gränsen. En stor fil skickas till **varje** mottagare av utskicket, belastar din egen e-postserver lika mycket som mottagarnas och ökar risken att meddelandet klassas som skräppost. En länk till filen är ofta ett bättre val.
+Ändra tillåtna filändelser
+Dokument, filer bifogade till ett :ref:`utskick <emailing>` och filer i ett :ref:`dynamiskt fält <dynamic_fields>` godtas bara om filändelsen finns i listan som anges av ``pref_upload_extensions`` på sidan för :ref:`avancerad konfiguration <advanced_config>`.
+Filändelserna skiljs åt med blanksteg och anges utan punkt. Standardlistan innehåller kontorsdokument, bilder, text och zip-arkiv:
+Lägg till de filändelser föreningen behöver eller ta bort dem ni inte vill ta emot. En tom lista tillåter alla filändelser.
+Medlemsbilder, logotyper och CSV-importer berörs inte. De behåller sina fasta listor över format som stöds.
+Filer som en webbserver kan köra, till exempel filer med ändelsen ``.php``, avvisas alltid, oavsett vad listan säger. Det går inte heller att lägga till sådana filändelser i listan.
+Logga IP-adresser bakom en proxy
+Om din Galette-instans finns bakom en proxy blir IP-adressen som lagras i historiken proxyns adress i stället för användarens :(
+Proxydjupet är en inställning som lagras i databasen, ``pref_x_forwarded_for_index``, och nås från sidan för :ref:`avancerad konfiguration <advanced_config>`. Konstanten ``GALETTE_X_FORWARDED_FOR_INDEX`` fungerar fortfarande och har företräde.
+Åtgärda detta genom att ange ``pref_x_forwarded_for_index`` på sidan för :ref:`avancerad konfiguration <advanced_config>`. Varje proxyserver lägger till sin egen adress i huvudet. Värdet anger vilken position som ska läsas från **slutet** av listan, med början på ``1``. Bakom en enda omvänd proxy ska värdet alltså vara ``1``. Värdet ``0``, som är standard, stänger av uppslagningen helt.
+Av säkerhetsskäl bör värdet vara ``0`` om instansen inte finns bakom en proxy! Annars kan vem som helst skicka ett eget ``X-Forwarded-For``-huvud och få det loggat i stället för sin adress.
+Om konstanten ``GALETTE_X_FORWARDED_FOR_INDEX`` fortfarande anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*.
+Visa Galette på en annan webbplats
+Som standard vägrar webbläsare att visa Galette i en ram (en ``<iframe>``) på en annan webbplats. Det skyddar användarna mot *klickkapning*, där en fientlig sida döljer Galette under sina egna knappar så att användarna klickar utan att veta om det.
+För att bädda in Galettes sidor på föreningens webbplats, till exempel den offentliga medlemslistan eller registreringsformuläret, anger du ``pref_csp_frame_ancestors`` på sidan för :ref:`avancerad konfiguration <advanced_config>`. Värdet är en lista över webbplatser som får visa Galette, åtskilda med blanksteg.
+``'self'``: Galette självt. Detta är standardvärdet och ska vara kvar i listan,
+``https://www.example.org``: en webbplats med sitt schema. En port kan läggas till: ``https://www.example.org:8443``,
+``https://*.example.org``: alla underdomäner till en webbplats,
+``'none'``: ingen webbplats, inte ens Galette. Måste användas ensamt.
+Till exempel låter ``'self' https://www.my-association.org`` föreningens webbplats bädda in Galette. Citattecknen runt ``'self'`` och ``'none'`` krävs.
+Ta bara med webbplatser du litar på. En webbplats som tillåts här kan visa Galettes sidor för inloggade användare.
+Om konstanten ``GALETTE_CSP_FRAME_ANCESTORS`` anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*.
+Skriptbaserat skydd
+Galette anger vilka skript webbläsaren får köra på dess sidor och vilka webbplatser sidorna får läsa in innehåll från eller skicka data till. Detta är dess *innehållssäkerhetspolicy*. Ett skript som en angripare injicerar på en sida finns inte med i listan. Webbläsaren vägrar köra det och det kan inte skicka medlemmarnas data vidare.
+Inställningen ``pref_csp_enforce`` på sidan för :ref:`avancerad konfiguration <advanced_config>` avgör hur strikta webbläsarna ska vara.
+På, standardvärdet, blockerar skript och webbplatser som inte är tillåtna,
+Av blockerar dem inte, utan webbläsaren rapporterar dem bara. Skyddet mot inramning av andra webbplatser som beskrivs ovan gäller fortfarande.
+Oavsett läge loggas varje problem som webbläsaren stöter på som en varning i Galettes loggar. Den börjar med ``CSP violation``, eller ``CSP violation (report only)`` när inställningen är avstängd.
+Om en sida slutar fungera, till exempel efter en uppgradering till 1.4.0, leta efter följande varningar i loggarna:
+en webbplats som används av filen ``tracking.js`` måste vara :ref:`angiven <external_stats>`,
+en insticksmodul kanske inte är redo ännu. Uppdatera den eller berätta för utvecklarna vilken sida som inte fungerar och vilken varning du fick.
+När inställningen stängs av förlorar alla användare ett skydd. Gör det bara för att hålla Galette igång medan du åtgärdar orsaken och slå på den igen så snart som möjligt.
+Så länge inställningen är avstängd påminns superadministratören om det på kontrollpanelen.
+Även administratörer får en påminnelse, trots att bara superadministratören kan slå på inställningen igen.
+Om konstanten ``GALETTE_CSP_ENFORCE`` anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*.
+Extern statistik
+Många statistikplattformar använder ett extra JavaScript-block. Du kan skapa filen ``tracking.js`` i katalogen ``webroot/themes/default`` så inkluderas den automatiskt.
+Galette använder JavaScript för att fungera. Om koden du lägger i filen ``tracking.js`` är felaktig kan Galette sluta fungera!
+Galette begränsar vilka webbplatser dess sidor får läsa in skript från eller skicka data till, så att ett skadligt injicerat skript varken kan köras eller skicka data vidare. Därför måste statistikplattformen som filen ``tracking.js`` kommunicerar med anges. Ställ in ``pref_csp_external_sources`` på sidan för :ref:`avancerad konfiguration <advanced_config>` med plattformens adress, till exempel ``https://stats.my-association.org``. Flera adresser kan anges med blanksteg emellan. ``https://*.example.org`` står för alla underdomäner till en webbplats.
+Ange bara tjänster du litar på. Koden de tillhandahåller körs på Galettes sidor med den inloggade användarens behörigheter.
+Om konstanten ``GALETTE_CSP_EXTERNAL_SOURCES`` anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*.
+Du kan konfigurera parameterstyrda exporter med en `YAML <https://yaml.org/>`_-fil i stället för en XML-fil.
+Galette har ett system för parameterstyrda CSV-exporter. En sådan export medföljer, men du kan lägga till egna i filen ``config/exports.yaml``.
+Den äldre XML-konfigurationen stöds fortfarande. Om en identifierare förekommer flera gånger har YAML-filen företräde.
+Vi tittar på den befintliga parameterstyrda exporten ”cotisations”:
+varje post i matrisen är en unik identifierare med gemener och utan blanksteg eller specialtecken
+`name` och `description` krävs för att visa varje parameterstyrd export i gränssnittet
+`filename` anger utdatafilens namn
+`headers` styr kolumnrubrikerna:
+som i exemplet ovan, en matris med egna kolumnrubriker
+om värdet saknas exporteras Galettes fältnamn. Du kan namnge kolumner i SQL-frågan (``SELECT nom_adh AS "Column title" FROM ...``)
+ange false (``headers: false``) för att utelämna kolumnrubriker
+`separator` anger vilken avgränsare som används i CSV-filen. Möjliga värden är
+semikolon (``;``), standardvärdet
+kommatecken (``,``)
+tabbtecken (``\t``)
+`quote` anger antingen dubbla citattecken, som är standard, eller enkla citattecken
+för att inaktivera en export kan du lägga till ``inactive: true``
+Administrationsverktyg
+Alla åtgärder i administrationsverktygen är destruktiva. Använd dem försiktigt och **se till att säkerhetskopiera databasen** först!
+Galette har några verktyg för administratörer som kan användas för att
+**återställa innehållet i utskick** till standardvärdena för alla e-postmeddelanden,
+**återställa fältkonfigurationen** för alla medlemmars grundfält till standardvärdena. Dynamiska fält berörs inte,
+**återställa PDF-mallar** till standardvärdena för alla PDF-mallar,
+**generera inloggningsnamn och lösenord för tomma fält**. Uppgifterna behövs för säkerheten men kan saknas, till exempel efter en CSV-import. Funktionen fyller tomma inloggningsnamns- och lösenordsfält i databasen med slumpmässiga värden.
+**Rätta datumformatet för dynamiska fält** genom att konvertera alla datum i dessa fält till det nya formatet (se :ref:`dynamiska fält <dynamic_fields>`).
+Töm e-postkön
+Använd **en** köhanterare åt gången!
+Ingenting hindrar två köhanterare från att välja samma väntande mottagare samtidigt. Då skickas meddelandet två gånger, vilket även kan orsaka andra fel.
+Så snart en :ref:`sändningsgräns <mail_throttling>` per timme eller dag anges slutar Galette skicka massutskick och påminnelser under en enda sidinläsning. En post per mottagare läggs i databasen och kön töms stegvis.
+Förloppssidan gör detta i webbläsaren, vilket oftast räcker, men sidan måste vara öppen. Det finns två andra köhanterare och ingen av dem kräver att någon är inloggad.
+Ett cron-skript, bredvid skriptet för påminnelser:
+Och ett konsolkommando, :doc:`från kommandoraden </command-line>`:
+Kommandot ber om bekräftelse innan något skickas eftersom funktionen fortfarande är i alfastadiet. Lägg till ``--force`` för att hoppa över frågan, vilket behövs när kommandot körs från cron.
+Båda skickar omgång efter omgång och väntar den inställda tiden mellan meddelandena tills kön är tom eller kvoten är nådd. De stannar när kvoten nås och skickar resten nästa gång de körs. Därför behöver de köras regelbundet.
+Precis som påminnelseskriptet behöver ``cron/mailing_queue.php`` adressen till instansen, eftersom det inte finns någon inkommande begäran att hämta den från. Ange ``pref_galette_url`` på sidan för :ref:`avancerad konfiguration <advanced_config>` eller behåll konstanten ``GALETTE_URI``.
+Avancerad konfiguration
+Inställningsformuläret visar bara ett urval av inställningarna. **Konfiguration > Avancerad konfiguration** listar dem **alla**, en rad per inställning, även dem som saknar plats i formuläret och dem som tidigare bara kunde nås genom att redigera en PHP-fil.
+Den här sidan kan få installationen att sluta fungera, så var försiktig. Värdena kontrolleras, men en inställning som är helt giltig kan ändå vara fel för din instans, och inget ber om bekräftelse innan den sparas.
+Avancerad konfiguration i Galette
+Bara superadministratören har tillgång till sidan och måste ange lösenordet igen innan den öppnas. Bekräftelsen gäller i femton minuter. Därefter, eller efter en ny inloggning, måste lösenordet anges igen.
+Lösenordet efterfrågas innan sidan för avancerad konfiguration öppnas
+Inställningarna sparas **en i taget**. Varje rad har en egen knapp **Spara**, och knappen **Återställ till standardvärdet** visas så snart värdet skiljer sig från Galettes standardvärde. Hela sidan skickas aldrig in på en gång, så ett fel på en rad påverkar inte de andra.
+Ett värde genomgår samma kontroller som i inställningsformuläret och avvisas med samma meddelanden. Det gäller till exempel tal utanför tillåtna gränser och felaktiga e-postadresser, men också ändringar som bryter mot en regel *mellan* inställningar, till exempel att samtidigt ange en förlängning av medlemskapet och en fast starttid för det.
+Varje rad har en status som också förklaras i sidans teckenförklaring
+**standard**: värdet har aldrig ändrats och är det som följer med Galette,
+**ändrad**: värdet har ändrats från standardvärdet här eller i inställningsformuläret. Det kan återställas,
+**skrivskyddad**: Galette underhåller själv värdet, till exempel en genererad identifierare eller ett registrerat datum. Det visas bara som information,
+**hemlig**: ett lösenord eller en token. Värdet visas aldrig, bara om ett värde har angetts. Det ändras i inställningsformuläret,
+**låst**: en konstant som anges i :ref:`behavior.inc.php <behavior>` har företräde framför det lagrade värdet. Ta bort den ur filen för att hantera inställningen här,
+**okänd**: en rad i databasen som Galette saknar beskrivning för. Den kan komma från en äldre version eller en insticksmodul. Den visas men kan aldrig redigeras.
+Statusvärden för en inställning
+Ett inmatningsfält visas bara när inställningen kan redigeras här. I exemplet nedan är ``pref_x_forwarded_for_index`` låst av en konstant och visar bara det gällande värdet. Nästa inställning, ``pref_session_timeout``, kan redigeras:
+En låst inställning och en redigerbar
+Konstanter som behavior.inc.php känner till
+Galette lagrar filer i sin cache som kan skapas på nytt vid behov, till exempel kompilerade sidor, nyhetsflödet och listan över tillgängliga versioner. Börja med att tömma cachen när en ändring inte syns, till exempel efter en uppdatering.
+Fliken **Cache** på sidan för avancerad konfiguration visar en översikt i kort, vart och ett med en egen knapp
+**Galettes cache**: det som den aktuella versionen lagrar. **Töm cache** tar bort det. Inga data går förlorade, men nästa sidor visas långsammare,
+**Tidigare versioner**: cache som blivit kvar efter uppdateringar och inte längre används. **Ta bort tidigare versioner** raderar den,
+**Använt OPcache**: minnet som PHP använder för att lagra kompilerade skript. **Återställ OPcache** tömmer det.
+Fliken för cache i den avancerade konfigurationen
+Filerna tas bort av webbservern själv, så inga filer blir kvar med fel ägare, vilket kan hända när de tas bort manuellt från ett annat konto.
+Kortet **Tidigare versioner** visas bara när cachen finns i standardkatalogen ``galette/data/cache``. Kortet **Använt OPcache** visas bara när OPcache är aktiverat och funktionerna inte begränsas till andra skript av ``opcache.restrict_api``.
+OPcache-minnet delas av alla program i samma PHP-pool. En återställning påverkar alla dessa program, inklusive Galette.
+Galettes driftlägen
+Galette har flera driftlägen som du kan konfigurera med konstanten ``GALETTE_MODE`` (:ref:`se Galettes beteendekonfiguration <behavior>`). Direktivet kan ha följande värden:
+``PROD``: produktionsläge (en instans som inte används i produktion bör ha ett annat läge). Det är standardläget för utgåvor, men kan ändras i utvecklingsgrenen.
+``DEMO``: demoläge, som ``PROD`` men med vissa funktioner avstängda, till exempel att skicka e-post eller ändra superadministratörens data.
+``TEST``: reserverat för enhetstester.
+``MAINT``: underhållsläge. Bara superadministratören kan logga in.
+Felsökning i Galette
+Den särskilda konstanten ``GALETTE_DEBUG`` kan användas för att aktivera felsökningsläget. När det är aktiverat gäller följande:
+vissa data lagras inte i sessionen,
+databasversionen kontrolleras inte.
+Beteendekonfiguration
+Vissa beteenden i Galette ställs in genom att deklarera konstanter i filen ``galette/config/behavior.inc.php``. Ett kommenterat exempel med alla konstanter medföljer som ``behavior.inc.php.dist`` bredvid filen.
+Till exempel:
+Här anges bara de inställningar som Galette behöver **innan databasen kan nås**. De andra har blivit vanliga inställningar som kan redigeras på sidan för :ref:`avancerad konfiguration <advanced_config>`.
+Följande inställningar kan anges:
+``GALETTE_DEBUG``: aktivera felsökningsläget, :ref:`se felsökning i Galette <debug>`,
+``GALETTE_MODE``: instansens driftläge, :ref:`se Galettes driftlägen <galettemodes>`,
+``GALETTE_LOG_LVL``: loggarnas detaljnivå som en `Analog <https://github.com/jbroadway/analog>`_ -nivå. Standardvärdet är ``WARNING``, eller ``DEBUG`` i felsökningsläge,
+``GALETTE_SQL_DEBUG``: skriv varje SQL-fråga till ``data/logs/galette_sql.log``,
+Inställningar som har flyttats
+Tre inställningar som tidigare angavs här lagras nu i databasen och redigeras på sidan för :ref:`avancerad konfiguration <advanced_config>`:
+``GALETTE_URI`` blev ``pref_galette_url``,
+``GALETTE_X_FORWARDED_FOR_INDEX`` blev ``pref_x_forwarded_for_index``, :ref:`se loggning av IP-adresser bakom en proxy <proxy_ip>`,
+``GALETTE_TIMEOUT`` blev ``pref_session_timeout``.
+Det går fortfarande att deklarera dem och de **har fortfarande företräde framför det lagrade värdet**. Uppgraderingen förstör inget. Galette skriver då en varning i loggen och sidan för avancerad konfiguration visar inställningen som *låst* med namnet på konstanten. Ta bort den ur ``behavior.inc.php`` för att hantera inställningen från sidan.
+``pref_galette_url`` är den enda inställning som :ref:`cron-skriptet för påminnelser <reminders>` inte klarar sig utan. Det körs utan inkommande begäran och kan därför inte avgöra instansens adress. Ange den eller behåll konstanten om du automatiserar påminnelser.
+En inställning kan också ha märkningen **alfa** utöver sin status. Den styr en funktion som ännu inte har ingått i en utgåva. Funktionen fungerar men har använts lite. Prova den på en testinstans före produktionsinstansen och `rapportera dina iakttagelser <https://github.com/galette/galette/issues/new/choose>`_.
+Vid behov kan du anpassa översatta strängar i Galette utan att redigera källfilerna. Skapa bara filen ``galette_{mylang}_local_lang.php`` i katalogen ``lang``. Ersätt `{mylang}` med språket, till exempel `fr_FR.utf8` eller `en_US`. Filen måste innehålla en enkel PHP-array med originalsträngen från Galettes källkod som index.
+`query` är frågan som ska köras och måste anges. Utöver SQL-motorns begränsningar finns bara en begränsning till, nämligen att inga parametrar kan skickas till den.
+Försök hålla det så enkelt som möjligt. Om du till exempel vill ändra färgen på föreningens namn, som visas under logotypen, i menyn och överst på offentliga sidor, finns CSS-regeln `.ui.block.brand.header` i Galette och den definierar flera parametrar. I din stilmall behöver du då bara följande:
+Ett sökfält ovanför tabellen filtrerar raderna efter inställningens namn.
+ett namn på en insticksmodul: inställningen deklareras av insticksmodulen i stället för av Galette. När modulen inaktiveras blir inställningen åter **okänd** och behåller sitt värde tills modulen aktiveras igen.
+Fliken **Konstanter** listar de konstanter som ``behavior.inc.php`` känner till, om de är deklarerade och vilka värden de har. Där kan du se hur instansen är konfigurerad utan att öppna filen. En konstant som numera ersätts av en inställning visas bara i tabellen så länge den är deklarerad, tillsammans med en länk till inställningen som den åsidosätter.
+Vissa funktioner är färdiga men så nya att de förblir avstängda tills du väljer att prova dem. Fliken **Experimentella funktioner** listar dem och vad var och en kräver. **Aktivera** slår på en funktion för hela instansen och **Inaktivera** stänger av den igen. Fliken visas bara när Galette har sådana funktioner. För närvarande finns bara ``two-factor-required``, som erbjuder :ref:`policyer för obligatorisk tvåfaktorsautentisering <pref_2fa>`.
+En funktion som anges i konstanten ``GALETTE_FEATURE_FLAGS`` (se :ref:`beteendekonfigurationen <behavior>`) visas som *låst* och kan bara ändras där. Kommandona ``galette:feature:enable``, ``galette:feature:disable`` och ``galette:feature:status`` gör samma sak från kommandoraden.
+Vissa cacher töms inte tillsammans med de andra eftersom det kostar resurser att tömma dem. Det gäller orterna som sökts fram för :ref:`kartorna <maps>`, datumet då telemetridata senast skickades och begärandena som felsökningsfältet registrerat. De kan bara tömmas en i taget med :ref:`kommandot galette:cache:clear <cli_cache_clear>`, som också listar innehållet i varje cache.
+loggningsnivån sätts till ``DEBUG`` och SQL-frågor loggas,
+inget cachas (nyheter, referensdata, ...),
+felsidorna visar felets detaljer,
+mallarna avvisar odefinierade variabler i stället för att visa ingenting,
+När utvecklingsberoendena är installerade kan superadministratören också aktivera ett felsökningsfält från sin användarmeny (**Aktivera felsökningsfält**). Det visar begäranden, frågor, loggar och tidsåtgång för varje sida.
+``GALETTE_FEATURE_FLAGS``: :ref:`experimentella funktioner <experimental_features>` som ska aktiveras, angivna som en array. Om konstanten deklareras har den företräde framför värden från den avancerade konfigurationen eller kommandoraden.
+``GALETTE_DEMO_ACCOUNTS``: bara i läget ``DEMO`` (:ref:`driftläge <galettemodes>`). Konton som erbjuds på inloggningssidan, vart och ett med inloggningsnamn, lösenord och en valfri etikett. Varje konto får en knapp som loggar in med det.

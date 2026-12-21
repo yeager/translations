@@ -1,0 +1,2251 @@
+[
+  {
+    "id": 229853284,
+    "context": "229853284",
+    "source": [
+      "Experienced users"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Erfarna användare"
+    ]
+  },
+  {
+    "id": 229853286,
+    "context": "229853286",
+    "source": [
+      "Use only following instructions if you know what you are doing... \"The management is not responsible for any case of [...]\" :D"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Följ bara anvisningarna nedan om du vet vad du gör ... ”Ledningen ansvarar inte för eventuella [...]” :D"
+    ]
+  },
+  {
+    "id": 229853289,
+    "context": "229853289",
+    "source": [
+      "Adapt to your graphical chart"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Anpassa färgschemat"
+    ]
+  },
+  {
+    "id": 229853291,
+    "context": "229853291",
+    "source": [
+      "If you are comfortable with CSS stylesheets, you can adapt Galette CSS to fit your own colors. To achieve that, it is strongly discouraged to edit Galette CSS files, but rather the specific mechanism designed for that. Create a ``galette_local.css`` file in your ``webroot/themes/default`` directory with your styles, it will be automatically included."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om du är bekväm med CSS kan du anpassa Galettes CSS till dina egna färger. Ändra helst inte Galettes CSS-filer, utan använd den särskilda mekanismen för detta. Skapa en fil med namnet ``galette_local.css`` i katalogen ``webroot/themes/default`` och lägg dina stilar där. Filen inkluderas automatiskt."
+    ]
+  },
+  {
+    "id": 229853295,
+    "context": "229853295",
+    "source": [
+      "This will be enough to display your association name in red. Note that local CSS file and all issues it may cause will not be taken into account by the Galette team, no support will be provided."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det räcker för att visa föreningens namn i rött. Observera att Galette-teamet inte hanterar den lokala CSS-filen eller problem som den orsakar. Ingen support ges för den."
+    ]
+  },
+  {
+    "id": 229853297,
+    "context": "229853297",
+    "source": [
+      "You also can override the print stylesheet, just create a ``galette_print_local.css`` file."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kan också åsidosätta stilmallen för utskrift genom att skapa en fil med namnet ``galette_print_local.css``."
+    ]
+  },
+  {
+    "id": 229853299,
+    "context": "229853299",
+    "source": [
+      "Add and change strings"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägg till och ändra strängar"
+    ]
+  },
+  {
+    "id": 229853304,
+    "context": "229853304",
+    "source": [
+      "As example,  we want to change the \"Password\" string on the login page in french, translated as `Mot de passe :`. The original string is `Password:` (see ``galette/templates/default/pages/index.html.twig``), its french translation is `Mot de passe :` and we want to replace it with `Secret :`; so we will create the ``galette_fr_FR.utf8_local_lang.php`` with the following contents:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi vill till exempel ändra strängen `Password:` på inloggningssidan i den franska översättningen från `Mot de passe :` till `Secret :`. Originalsträngen finns i ``galette/templates/default/pages/index.html.twig``. Vi skapar då ``galette_fr_FR.utf8_local_lang.php`` med följande innehåll:"
+    ]
+  },
+  {
+    "id": 229853306,
+    "context": "229853306",
+    "source": [
+      "Since Galette uses a cache system for translations, changes may not be visible immediately; you may have to restart PHP (or to clear cache). It is important to take the original string verbatim, punctuation included; and take care to escape single quotes (with a backslash) in all the strings."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Eftersom Galette använder en cache för översättningar syns ändringarna kanske inte genast. Du kan behöva starta om PHP eller tömma cachen. Återge originalsträngen exakt, inklusive skiljetecken, och använd omvänt snedstreck för att skydda enkla citattecken i alla strängar."
+    ]
+  },
+  {
+    "id": 229853308,
+    "context": "229853308",
+    "source": [
+      "You also can override langs for plugins using the same method, just place the file in plugins lang directory and name it ``{plugin}_{mylang}_local_lang.php`` where `{plugin}` is the routing name you can find in the ``_define.php`` file."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kan åsidosätta språk för insticksmoduler på samma sätt. Lägg filen i insticksmodulens språkkatalog och kalla den ``{plugin}_{mylang}_local_lang.php``, där `{plugin}` är det routningsnamn som anges i filen ``_define.php``."
+    ]
+  },
+  {
+    "id": 229853311,
+    "context": "229853311",
+    "source": [
+      "This will work only if you use Galette translation features, and not with native gettext."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det här fungerar bara om du använder Galettes översättningsfunktioner och inte inbyggd gettext."
+    ]
+  },
+  {
+    "id": 229853313,
+    "context": "229853313",
+    "source": [
+      "Change session lifetime"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ändra sessionens livslängd"
+    ]
+  },
+  {
+    "id": 229853315,
+    "context": "229853315",
+    "source": [
+      "The session lifetime is a setting stored in database, ``pref_session_timeout``, reachable from the :ref:`advanced configuration <advanced_config>` page. The ``GALETTE_TIMEOUT`` constant still works and still wins over it."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Sessionens livslängd är en inställning som lagras i databasen, ``pref_session_timeout``, och nås från sidan för :ref:`avancerad konfiguration <advanced_config>`. Konstanten ``GALETTE_TIMEOUT`` fungerar fortfarande och har företräde."
+    ]
+  },
+  {
+    "id": 229853318,
+    "context": "229853318",
+    "source": [
+      "Per default, Galette will create session with default lifetime duration (and it seems browsers act differently in this case). Set ``pref_session_timeout`` from the :ref:`advanced configuration <advanced_config>` page to change it; the value is a number of seconds, and ``0`` means until the browser is closed."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Som standard skapar Galette en session med webbläsarens förvalda livslängd, och webbläsare verkar bete sig olika i det här fallet. Ändra ``pref_session_timeout`` på sidan för :ref:`avancerad konfiguration <advanced_config>``. Värdet anges i sekunder och ``0`` betyder tills webbläsaren stängs."
+    ]
+  },
+  {
+    "id": 229853320,
+    "context": "229853320",
+    "source": [
+      "If the ``GALETTE_TIMEOUT`` constant is still declared in :ref:`behavior configuration <behavior>`, it takes precedence and the setting shows as *locked*. Remove it from that file to manage the lifetime from the page."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om konstanten ``GALETTE_TIMEOUT`` fortfarande anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*. Ta bort den ur filen för att hantera livslängden från sidan."
+    ]
+  },
+  {
+    "id": 229853322,
+    "context": "229853322",
+    "source": [
+      "Change maximum upload size"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ändra största uppladdningsstorlek"
+    ]
+  },
+  {
+    "id": 229853324,
+    "context": "229853324",
+    "source": [
+      "Each kind of upload has a maximum size of its own, stored in database. It used to be a single value, the same for every one of them, that could only be changed by editing a Galette source file."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Varje typ av uppladdning har en egen storleksgräns som lagras i databasen. Tidigare fanns ett enda värde för alla typer, och det kunde bara ändras genom att redigera en av Galettes källfiler."
+    ]
+  },
+  {
+    "id": 229853326,
+    "context": "229853326",
+    "source": [
+      "Every file Galette accepts has a maximum size, and each kind of upload carries its own setting, reachable from the :ref:`advanced configuration <advanced_config>` page. Values are a number of kilobytes:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Varje filtyp som Galette godtar har en storleksgräns. Varje typ av uppladdning har en egen inställning på sidan för :ref:`avancerad konfiguration <advanced_config>`. Värdena anges i kilobyte."
+    ]
+  },
+  {
+    "id": 229853328,
+    "context": "229853328",
+    "source": [
+      "``pref_upload_size_images``: member pictures, association logo and card logo - and the pictures of the plugins that rely on the same mechanism. Defaults to ``2048``,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``pref_upload_size_images``: medlemsbilder, föreningens logotyp och kortets logotyp samt bilder i insticksmoduler som använder samma mekanism. Standardvärdet är ``2048``,"
+    ]
+  },
+  {
+    "id": 229853330,
+    "context": "229853330",
+    "source": [
+      "``pref_upload_size_attachments``: files attached to an :ref:`e-mailing <emailing>`. Defaults to ``2048``,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``pref_upload_size_attachments``: filer bifogade till ett :ref:`utskick <emailing>`. Standardvärdet är ``2048``,"
+    ]
+  },
+  {
+    "id": 229853333,
+    "context": "229853333",
+    "source": [
+      "``pref_upload_size_documents``: the documents of the association. Defaults to ``2048``,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``pref_upload_size_documents``: föreningens dokument. Standardvärdet är ``2048``,"
+    ]
+  },
+  {
+    "id": 229853335,
+    "context": "229853335",
+    "source": [
+      "``pref_upload_size_imports``: the CSV files handed to the members import. Defaults to ``2048``,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``pref_upload_size_imports``: CSV-filer som används vid medlemsimport. Standardvärdet är ``2048``,"
+    ]
+  },
+  {
+    "id": 229853337,
+    "context": "229853337",
+    "source": [
+      "``pref_upload_size_dynamic_files``: the files stored in a :ref:`dynamic field <dynamic_fields>` that declares no size of its own. A field that declares one uses it instead. Defaults to ``1024``."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``pref_upload_size_dynamic_files``: filer som lagras i ett :ref:`dynamiskt fält <dynamic_fields>` utan egen storleksgräns. Om fältet har en egen gräns används den. Standardvärdet är ``1024``."
+    ]
+  },
+  {
+    "id": 229853339,
+    "context": "229853339",
+    "source": [
+      "Limits are in kilobytes; and displayed in the unit that fits, so the ``2048`` above reads as *2 Mo*."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Gränserna anges i kilobyte och visas i lämplig enhet. Värdet ``2048`` ovan visas därför som *2 Mo*."
+    ]
+  },
+  {
+    "id": 229853341,
+    "context": "229853341",
+    "source": [
+      "PHP has the last word. A file bigger than ``upload_max_filesize``, or a form bigger than ``post_max_size``, never reaches Galette whatever these settings say, and both are counted in a couple of megabytes in most PHP installations. Raise them in your ``php.ini`` first, otherwise the only thing you get is an error Galette never sees."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "PHP har sista ordet. En fil som är större än ``upload_max_filesize`` eller ett formulär som är större än ``post_max_size`` når aldrig Galette, oavsett dessa inställningar. I de flesta PHP-installationer är båda gränserna bara ett par megabyte. Höj dem först i ``php.ini``, annars får du bara ett fel som Galette aldrig ser."
+    ]
+  },
+  {
+    "id": 229853344,
+    "context": "229853344",
+    "source": [
+      "Attachments deserve a thought of their own before you raise them: a heavy file is sent to **every** recipient of the mailing, it weighs on your own mail server as much as on theirs, and it makes the message more likely to be taken for spam. A link to the file is often a better idea than the file itself."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tänk igenom bilagornas storlek innan du höjer gränsen. En stor fil skickas till **varje** mottagare av utskicket, belastar din egen e-postserver lika mycket som mottagarnas och ökar risken att meddelandet klassas som skräppost. En länk till filen är ofta ett bättre val."
+    ]
+  },
+  {
+    "id": 229853346,
+    "context": "229853346",
+    "source": [
+      "Change allowed file extensions"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ändra tillåtna filändelser"
+    ]
+  },
+  {
+    "id": 229853348,
+    "context": "229853348",
+    "source": [
+      "Documents, files attached to an :ref:`e-mailing <emailing>` and files stored in a :ref:`dynamic field <dynamic_fields>` are only accepted when their extension is in the list set by ``pref_upload_extensions``, reachable from the :ref:`advanced configuration <advanced_config>` page."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Dokument, filer bifogade till ett :ref:`utskick <emailing>` och filer i ett :ref:`dynamiskt fält <dynamic_fields>` godtas bara om filändelsen finns i listan som anges av ``pref_upload_extensions`` på sidan för :ref:`avancerad konfiguration <advanced_config>`."
+    ]
+  },
+  {
+    "id": 229853351,
+    "context": "229853351",
+    "source": [
+      "Extensions are separated by spaces, without their dot. The default list holds office documents, pictures, text and zip archives:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Filändelserna skiljs åt med blanksteg och anges utan punkt. Standardlistan innehåller kontorsdokument, bilder, text och zip-arkiv:"
+    ]
+  },
+  {
+    "id": 229853353,
+    "context": "229853353",
+    "source": [
+      "Add the extensions your association needs, or remove those it does not want to receive. An empty list lets any extension in."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lägg till de filändelser föreningen behöver eller ta bort dem ni inte vill ta emot. En tom lista tillåter alla filändelser."
+    ]
+  },
+  {
+    "id": 229853355,
+    "context": "229853355",
+    "source": [
+      "Member pictures, logos and CSV imports are not concerned: they keep the fixed list of formats they can work with."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Medlemsbilder, logotyper och CSV-importer berörs inte. De behåller sina fasta listor över format som stöds."
+    ]
+  },
+  {
+    "id": 229853357,
+    "context": "229853357",
+    "source": [
+      "Files a web server could run, such as ``.php`` ones, are always refused, whatever the list says. Adding such an extension to the list is refused as well."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Filer som en webbserver kan köra, till exempel filer med ändelsen ``.php``, avvisas alltid, oavsett vad listan säger. Det går inte heller att lägga till sådana filändelser i listan."
+    ]
+  },
+  {
+    "id": 229853359,
+    "context": "229853359",
+    "source": [
+      "Log IP addresses behind a proxy"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Logga IP-adresser bakom en proxy"
+    ]
+  },
+  {
+    "id": 229853361,
+    "context": "229853361",
+    "source": [
+      "If your Galette instance is behind a proxy, IP address stored in history will be the proxy one, and not the user one :("
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om din Galette-instans finns bakom en proxy blir IP-adressen som lagras i historiken proxyns adress i stället för användarens :("
+    ]
+  },
+  {
+    "id": 229853363,
+    "context": "229853363",
+    "source": [
+      "The proxy depth is a setting stored in database, ``pref_x_forwarded_for_index``, reachable from the :ref:`advanced configuration <advanced_config>` page. The ``GALETTE_X_FORWARDED_FOR_INDEX`` constant still works and still wins over it."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Proxydjupet är en inställning som lagras i databasen, ``pref_x_forwarded_for_index``, och nås från sidan för :ref:`avancerad konfiguration <advanced_config>`. Konstanten ``GALETTE_X_FORWARDED_FOR_INDEX`` fungerar fortfarande och har företräde."
+    ]
+  },
+  {
+    "id": 229853365,
+    "context": "229853365",
+    "source": [
+      "To fix that, set ``pref_x_forwarded_for_index`` from the :ref:`advanced configuration <advanced_config>` page. Each proxy server appends its own address to the header, and the value is the position to read from the **end** of the list, starting at ``1``. So ``1`` is what you want behind a single reverse proxy, and ``0`` - the default - disables the lookup entirely."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Åtgärda detta genom att ange ``pref_x_forwarded_for_index`` på sidan för :ref:`avancerad konfiguration <advanced_config>`. Varje proxyserver lägger till sin egen adress i huvudet. Värdet anger vilken position som ska läsas från **slutet** av listan, med början på ``1``. Bakom en enda omvänd proxy ska värdet alltså vara ``1``. Värdet ``0``, som är standard, stänger av uppslagningen helt."
+    ]
+  },
+  {
+    "id": 229853367,
+    "context": "229853367",
+    "source": [
+      "For security reasons, leave it to ``0`` if your instance is not behind a proxy! Anyone could otherwise send an ``X-Forwarded-For`` header of their own and have it logged in place of their address."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Av säkerhetsskäl bör värdet vara ``0`` om instansen inte finns bakom en proxy! Annars kan vem som helst skicka ett eget ``X-Forwarded-For``-huvud och få det loggat i stället för sin adress."
+    ]
+  },
+  {
+    "id": 229853370,
+    "context": "229853370",
+    "source": [
+      "If the ``GALETTE_X_FORWARDED_FOR_INDEX`` constant is still declared in :ref:`behavior configuration <behavior>`, it takes precedence and the setting shows as *locked*."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om konstanten ``GALETTE_X_FORWARDED_FOR_INDEX`` fortfarande anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*."
+    ]
+  },
+  {
+    "id": 229853372,
+    "context": "229853372",
+    "source": [
+      "Display Galette in another site"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Visa Galette på en annan webbplats"
+    ]
+  },
+  {
+    "id": 229853374,
+    "context": "229853374",
+    "source": [
+      "By default, browsers refuse to display Galette inside a frame (an ``<iframe>``) of another website. This protects your users from *clickjacking*, where a hostile page hides Galette under its own buttons to make them click without knowing it."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Som standard vägrar webbläsare att visa Galette i en ram (en ``<iframe>``) på en annan webbplats. Det skyddar användarna mot *klickkapning*, där en fientlig sida döljer Galette under sina egna knappar så att användarna klickar utan att veta om det."
+    ]
+  },
+  {
+    "id": 229853376,
+    "context": "229853376",
+    "source": [
+      "To embed Galette pages in the website of your association - the public members list, or the subscription form - set ``pref_csp_frame_ancestors`` from the :ref:`advanced configuration <advanced_config>` page. The value lists the sites allowed to display Galette, separated by spaces:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "För att bädda in Galettes sidor på föreningens webbplats, till exempel den offentliga medlemslistan eller registreringsformuläret, anger du ``pref_csp_frame_ancestors`` på sidan för :ref:`avancerad konfiguration <advanced_config>`. Värdet är en lista över webbplatser som får visa Galette, åtskilda med blanksteg."
+    ]
+  },
+  {
+    "id": 229853378,
+    "context": "229853378",
+    "source": [
+      "``'self'``: Galette itself. This is the default, keep it in the list,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``'self'``: Galette självt. Detta är standardvärdet och ska vara kvar i listan,"
+    ]
+  },
+  {
+    "id": 229853380,
+    "context": "229853380",
+    "source": [
+      "``https://www.example.org``: a website, with its scheme. A port can be added: ``https://www.example.org:8443``,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``https://www.example.org``: en webbplats med sitt schema. En port kan läggas till: ``https://www.example.org:8443``,"
+    ]
+  },
+  {
+    "id": 229853382,
+    "context": "229853382",
+    "source": [
+      "``https://*.example.org``: every sub-domain of a website,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``https://*.example.org``: alla underdomäner till en webbplats,"
+    ]
+  },
+  {
+    "id": 229853384,
+    "context": "229853384",
+    "source": [
+      "``'none'``: no website at all, not even Galette. It must be used alone."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``'none'``: ingen webbplats, inte ens Galette. Måste användas ensamt."
+    ]
+  },
+  {
+    "id": 229853386,
+    "context": "229853386",
+    "source": [
+      "For instance, ``'self' https://www.my-association.org`` lets the website of your association embed Galette. The quotes around ``'self'`` and ``'none'`` are required."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Till exempel låter ``'self' https://www.my-association.org`` föreningens webbplats bädda in Galette. Citattecknen runt ``'self'`` och ``'none'`` krävs."
+    ]
+  },
+  {
+    "id": 229853388,
+    "context": "229853388",
+    "source": [
+      "Only list websites you trust: a website allowed here can display Galette pages to your logged in users."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ta bara med webbplatser du litar på. En webbplats som tillåts här kan visa Galettes sidor för inloggade användare."
+    ]
+  },
+  {
+    "id": 229853390,
+    "context": "229853390",
+    "source": [
+      "If the ``GALETTE_CSP_FRAME_ANCESTORS`` constant is declared in :ref:`behavior configuration <behavior>`, it takes precedence and the setting shows as *locked*."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om konstanten ``GALETTE_CSP_FRAME_ANCESTORS`` anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*."
+    ]
+  },
+  {
+    "id": 229853392,
+    "context": "229853392",
+    "source": [
+      "Script protection"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Skriptbaserat skydd"
+    ]
+  },
+  {
+    "id": 229853394,
+    "context": "229853394",
+    "source": [
+      "Galette tells browsers which scripts its pages are allowed to run, and which sites they may load contents from or send data to: this is its *Content Security Policy*. A script injected in a page by an attacker is not part of that list; the browser refuses to run it, and it cannot send your members data elsewhere."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette anger vilka skript webbläsaren får köra på dess sidor och vilka webbplatser sidorna får läsa in innehåll från eller skicka data till. Detta är dess *innehållssäkerhetspolicy*. Ett skript som en angripare injicerar på en sida finns inte med i listan. Webbläsaren vägrar köra det och det kan inte skicka medlemmarnas data vidare."
+    ]
+  },
+  {
+    "id": 229853396,
+    "context": "229853396",
+    "source": [
+      "The ``pref_csp_enforce`` setting, on the :ref:`advanced configuration <advanced_config>` page, sets how strict browsers are:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Inställningen ``pref_csp_enforce`` på sidan för :ref:`avancerad konfiguration <advanced_config>` avgör hur strikta webbläsarna ska vara."
+    ]
+  },
+  {
+    "id": 229853398,
+    "context": "229853398",
+    "source": [
+      "on, the default: scripts and sites that are not allowed are blocked,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "På, standardvärdet, blockerar skript och webbplatser som inte är tillåtna,"
+    ]
+  },
+  {
+    "id": 229853400,
+    "context": "229853400",
+    "source": [
+      "off: they are not blocked, browsers only report them. Protection against framing by other websites, described above, still applies."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Av blockerar dem inte, utan webbläsaren rapporterar dem bara. Skyddet mot inramning av andra webbplatser som beskrivs ovan gäller fortfarande."
+    ]
+  },
+  {
+    "id": 229853402,
+    "context": "229853402",
+    "source": [
+      "Whatever the mode, each problem met by a browser is written to Galette logs, as a warning starting with ``CSP violation`` - or ``CSP violation (report only)`` when the setting is off."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Oavsett läge loggas varje problem som webbläsaren stöter på som en varning i Galettes loggar. Den börjar med ``CSP violation``, eller ``CSP violation (report only)`` när inställningen är avstängd."
+    ]
+  },
+  {
+    "id": 229853404,
+    "context": "229853404",
+    "source": [
+      "If a page stops working, for instance after an upgrade to 1.4.0, look for these warnings in the logs:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om en sida slutar fungera, till exempel efter en uppgradering till 1.4.0, leta efter följande varningar i loggarna:"
+    ]
+  },
+  {
+    "id": 229853406,
+    "context": "229853406",
+    "source": [
+      "a site used by your ``tracking.js`` file must be :ref:`declared <external_stats>`,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "en webbplats som används av filen ``tracking.js`` måste vara :ref:`angiven <external_stats>`,"
+    ]
+  },
+  {
+    "id": 229853409,
+    "context": "229853409",
+    "source": [
+      "a plugin may not be ready yet: update it, or tell its authors which page fails and the warning you got."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "en insticksmodul kanske inte är redo ännu. Uppdatera den eller berätta för utvecklarna vilken sida som inte fungerar och vilken varning du fick."
+    ]
+  },
+  {
+    "id": 229853411,
+    "context": "229853411",
+    "source": [
+      "Turning the setting off removes a protection for all your users. Only do it to keep Galette working while you fix the cause, and turn it back on as soon as possible."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När inställningen stängs av förlorar alla användare ett skydd. Gör det bara för att hålla Galette igång medan du åtgärdar orsaken och slå på den igen så snart som möjligt."
+    ]
+  },
+  {
+    "id": 229853413,
+    "context": "229853413",
+    "source": [
+      "While the setting is off, the super administrator is reminded of it on the dashboard."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Så länge inställningen är avstängd påminns superadministratören om det på kontrollpanelen."
+    ]
+  },
+  {
+    "id": 229853415,
+    "context": "229853415",
+    "source": [
+      "Administrators are reminded of it as well, even though only the super administrator can turn the setting back on."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Även administratörer får en påminnelse, trots att bara superadministratören kan slå på inställningen igen."
+    ]
+  },
+  {
+    "id": 229853417,
+    "context": "229853417",
+    "source": [
+      "If the ``GALETTE_CSP_ENFORCE`` constant is declared in :ref:`behavior configuration <behavior>`, it takes precedence and the setting shows as *locked*."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om konstanten ``GALETTE_CSP_ENFORCE`` anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*."
+    ]
+  },
+  {
+    "id": 229853419,
+    "context": "229853419",
+    "source": [
+      "External stats"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Extern statistik"
+    ]
+  },
+  {
+    "id": 229853422,
+    "context": "229853422",
+    "source": [
+      "Many statistics platforms rely on an extra  Javascript block to work. You can create a ``tracking.js`` file under ``webroot/themes/default`` directory, it will be automatically included."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Många statistikplattformar använder ett extra JavaScript-block. Du kan skapa filen ``tracking.js`` i katalogen ``webroot/themes/default`` så inkluderas den automatiskt."
+    ]
+  },
+  {
+    "id": 229853424,
+    "context": "229853424",
+    "source": [
+      "Galette uses Javascript to work. If the code you add in the ``tracking.js`` file is incorrect, this may break Galette!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette använder JavaScript för att fungera. Om koden du lägger i filen ``tracking.js`` är felaktig kan Galette sluta fungera!"
+    ]
+  },
+  {
+    "id": 229853426,
+    "context": "229853426",
+    "source": [
+      "Galette restricts the sites its pages can load scripts from or send data to, so that a malicious script injected in a page can neither run nor send data elsewhere. The statistics platform your ``tracking.js`` file talks to must therefore be declared: set ``pref_csp_external_sources`` from the :ref:`advanced configuration <advanced_config>` page, with the address of the platform, such as ``https://stats.my-association.org``. Several addresses can be set, separated by spaces; ``https://*.example.org`` stands for every sub-domain of a website."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette begränsar vilka webbplatser dess sidor får läsa in skript från eller skicka data till, så att ett skadligt injicerat skript varken kan köras eller skicka data vidare. Därför måste statistikplattformen som filen ``tracking.js`` kommunicerar med anges. Ställ in ``pref_csp_external_sources`` på sidan för :ref:`avancerad konfiguration <advanced_config>` med plattformens adress, till exempel ``https://stats.my-association.org``. Flera adresser kan anges med blanksteg emellan. ``https://*.example.org`` står för alla underdomäner till en webbplats."
+    ]
+  },
+  {
+    "id": 229853428,
+    "context": "229853428",
+    "source": [
+      "Only list services you trust: the code they serve runs in Galette pages, with the rights of the logged in user."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ange bara tjänster du litar på. Koden de tillhandahåller körs på Galettes sidor med den inloggade användarens behörigheter."
+    ]
+  },
+  {
+    "id": 229853430,
+    "context": "229853430",
+    "source": [
+      "If the ``GALETTE_CSP_EXTERNAL_SOURCES`` constant is declared in :ref:`behavior configuration <behavior>`, it takes precedence and the setting shows as *locked*."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Om konstanten ``GALETTE_CSP_EXTERNAL_SOURCES`` anges i :ref:`beteendekonfigurationen <behavior>` har den företräde och inställningen visas som *låst*."
+    ]
+  },
+  {
+    "id": 229853435,
+    "context": "229853435",
+    "source": [
+      "You can setup parameted exports with a `YAML <https://yaml.org/>`_ file instead of an XML one."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Du kan konfigurera parameterstyrda exporter med en `YAML <https://yaml.org/>`_-fil i stället för en XML-fil."
+    ]
+  },
+  {
+    "id": 229853437,
+    "context": "229853437",
+    "source": [
+      "Galette provides a parameted CSV exports system. Only one parameted export is provided, but you can add your own to the ``config/exports.yaml`` file."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette har ett system för parameterstyrda CSV-exporter. En sådan export medföljer, men du kan lägga till egna i filen ``config/exports.yaml``."
+    ]
+  },
+  {
+    "id": 229853439,
+    "context": "229853439",
+    "source": [
+      "Legacy XML configuration file is still supported; if a duplicate identifier is found, YAML file takes precedence."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Den äldre XML-konfigurationen stöds fortfarande. Om en identifierare förekommer flera gånger har YAML-filen företräde."
+    ]
+  },
+  {
+    "id": 229853441,
+    "context": "229853441",
+    "source": [
+      "Let's examine existing \"cotisations\" parameted export:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vi tittar på den befintliga parameterstyrda exporten ”cotisations”:"
+    ]
+  },
+  {
+    "id": 229853443,
+    "context": "229853443",
+    "source": [
+      "each array entry is a unique identifier, lowercase without spaces or special character"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "varje post i matrisen är en unik identifierare med gemener och utan blanksteg eller specialtecken"
+    ]
+  },
+  {
+    "id": 229853445,
+    "context": "229853445",
+    "source": [
+      "`name` and `description` are mandatory as used to display each parameted export in the user interface"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`name` och `description` krävs för att visa varje parameterstyrd export i gränssnittet"
+    ]
+  },
+  {
+    "id": 229853448,
+    "context": "229853448",
+    "source": [
+      "`filename` sets the filename for output file"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`filename` anger utdatafilens namn"
+    ]
+  },
+  {
+    "id": 229853452,
+    "context": "229853452",
+    "source": [
+      "`headers` manages columns titles:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`headers` styr kolumnrubrikerna:"
+    ]
+  },
+  {
+    "id": 229853454,
+    "context": "229853454",
+    "source": [
+      "like in the above example, an array of columns titles of your own"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "som i exemplet ovan, en matris med egna kolumnrubriker"
+    ]
+  },
+  {
+    "id": 229853457,
+    "context": "229853457",
+    "source": [
+      "if not present, Galette fields names will be exported. You can use named columns in your SQL query (``SELECT nom_adh AS \"Column title\" FROM ...``)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "om värdet saknas exporteras Galettes fältnamn. Du kan namnge kolumner i SQL-frågan (``SELECT nom_adh AS \"Column title\" FROM ...``)"
+    ]
+  },
+  {
+    "id": 229853459,
+    "context": "229853459",
+    "source": [
+      "set to false (``headers: false``) to disable column headers output"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "ange false (``headers: false``) för att utelämna kolumnrubriker"
+    ]
+  },
+  {
+    "id": 229853461,
+    "context": "229853461",
+    "source": [
+      "`separator` is the CSV separator that will be used. Possible values are:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`separator` anger vilken avgränsare som används i CSV-filen. Möjliga värden är"
+    ]
+  },
+  {
+    "id": 229853464,
+    "context": "229853464",
+    "source": [
+      "semicolon (``;``) - default"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "semikolon (``;``), standardvärdet"
+    ]
+  },
+  {
+    "id": 229853466,
+    "context": "229853466",
+    "source": [
+      "comma (``,``)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "kommatecken (``,``)"
+    ]
+  },
+  {
+    "id": 229853469,
+    "context": "229853469",
+    "source": [
+      "tabulation character (``\\t``)"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "tabbtecken (``\\t``)"
+    ]
+  },
+  {
+    "id": 229853472,
+    "context": "229853472",
+    "source": [
+      "`quote` either double quote - default - or simple quote character"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`quote` anger antingen dubbla citattecken, som är standard, eller enkla citattecken"
+    ]
+  },
+  {
+    "id": 229853474,
+    "context": "229853474",
+    "source": [
+      "to disable an export, you can add ``inactive: true``"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "för att inaktivera en export kan du lägga till ``inactive: true``"
+    ]
+  },
+  {
+    "id": 229853477,
+    "context": "229853477",
+    "source": [
+      "Administration tools"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Administrationsverktyg"
+    ]
+  },
+  {
+    "id": 229853480,
+    "context": "229853480",
+    "source": [
+      "All the admin tools operations are destructive, use them with caution, and **make sure you did a database backup** before!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Alla åtgärder i administrationsverktygen är destruktiva. Använd dem försiktigt och **se till att säkerhetskopiera databasen** först!"
+    ]
+  },
+  {
+    "id": 229853482,
+    "context": "229853482",
+    "source": [
+      "There are a few tools provided for Galette admin that permits to:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette har några verktyg för administratörer som kan användas för att"
+    ]
+  },
+  {
+    "id": 229853485,
+    "context": "229853485",
+    "source": [
+      "**reinitialize mailings contents** will reset all emails contents to default values,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**återställa innehållet i utskick** till standardvärdena för alla e-postmeddelanden,"
+    ]
+  },
+  {
+    "id": 229853487,
+    "context": "229853487",
+    "source": [
+      "**reinitialize fields configuration** will reset all members core fields to their default value. This does not imply dynamic fields,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**återställa fältkonfigurationen** för alla medlemmars grundfält till standardvärdena. Dynamiska fält berörs inte,"
+    ]
+  },
+  {
+    "id": 229853490,
+    "context": "229853490",
+    "source": [
+      "**reinitialize PDF models** will reset all PDF models to default values,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**återställa PDF-mallar** till standardvärdena för alla PDF-mallar,"
+    ]
+  },
+  {
+    "id": 229853492,
+    "context": "229853492",
+    "source": [
+      "**generate empty logins and passwords** those information are required to improve security, but sometimes missing (if you import a CSV for example). This feature will set random values as login and password fields that would be empty in database."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**generera inloggningsnamn och lösenord för tomma fält**. Uppgifterna behövs för säkerheten men kan saknas, till exempel efter en CSV-import. Funktionen fyller tomma inloggningsnamns- och lösenordsfält i databasen med slumpmässiga värden."
+    ]
+  },
+  {
+    "id": 229853494,
+    "context": "229853494",
+    "source": [
+      "**Fix dynamic fields dates format** will convert all dynamic fields dates to the new format (see :ref:`dynamic fields <dynamic_fields>`)."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Rätta datumformatet för dynamiska fält** genom att konvertera alla datum i dessa fält till det nya formatet (se :ref:`dynamiska fält <dynamic_fields>`)."
+    ]
+  },
+  {
+    "id": 229853496,
+    "context": "229853496",
+    "source": [
+      "Draining the mail queue"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Töm e-postkön"
+    ]
+  },
+  {
+    "id": 229853499,
+    "context": "229853499",
+    "source": [
+      "Use **one** drainer at a time!"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Använd **en** köhanterare åt gången!"
+    ]
+  },
+  {
+    "id": 229853501,
+    "context": "229853501",
+    "source": [
+      "Nothing prevents two of them from picking the same pending recipients at the same moment, message would be sent twice - and that could cause other errors anyway."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ingenting hindrar två köhanterare från att välja samma väntande mottagare samtidigt. Då skickas meddelandet två gånger, vilket även kan orsaka andra fel."
+    ]
+  },
+  {
+    "id": 229853503,
+    "context": "229853503",
+    "source": [
+      "As soon as an hourly or daily :ref:`sending limit <mail_throttling>` is set, Galette stops sending mass mailings and reminders in a single page load. It queues one entry per recipient in database, and drains that queue progressively."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Så snart en :ref:`sändningsgräns <mail_throttling>` per timme eller dag anges slutar Galette skicka massutskick och påminnelser under en enda sidinläsning. En post per mottagare läggs i databasen och kön töms stegvis."
+    ]
+  },
+  {
+    "id": 229853505,
+    "context": "229853505",
+    "source": [
+      "The progress page does it from your browser, which is enough most of the time, but it requires that page to stay open. Two other drainers are provided, and neither needs anybody to be logged in."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Förloppssidan gör detta i webbläsaren, vilket oftast räcker, men sidan måste vara öppen. Det finns två andra köhanterare och ingen av dem kräver att någon är inloggad."
+    ]
+  },
+  {
+    "id": 229853507,
+    "context": "229853507",
+    "source": [
+      "A cron script, next to the reminders one:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett cron-skript, bredvid skriptet för påminnelser:"
+    ]
+  },
+  {
+    "id": 229853509,
+    "context": "229853509",
+    "source": [
+      "And a console command, :doc:`from the command line </command-line>`:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Och ett konsolkommando, :doc:`från kommandoraden </command-line>`:"
+    ]
+  },
+  {
+    "id": 229853511,
+    "context": "229853511",
+    "source": [
+      "The command asks for confirmation before sending anything, since the feature is still in alpha. Add ``--force`` to skip the question, which is what a cron entry calling the command would need."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kommandot ber om bekräftelse innan något skickas eftersom funktionen fortfarande är i alfastadiet. Lägg till ``--force`` för att hoppa över frågan, vilket behövs när kommandot körs från cron."
+    ]
+  },
+  {
+    "id": 229853513,
+    "context": "229853513",
+    "source": [
+      "Both send batch after batch, waiting the configured delay between two messages, until the queue is empty or the quota is reached. They stop rather than wait for the quota window to open again, so what is left goes out on the next run: calling them regularly is the whole point."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Båda skickar omgång efter omgång och väntar den inställda tiden mellan meddelandena tills kön är tom eller kvoten är nådd. De stannar när kvoten nås och skickar resten nästa gång de körs. Därför behöver de köras regelbundet."
+    ]
+  },
+  {
+    "id": 229853515,
+    "context": "229853515",
+    "source": [
+      "Like the reminders script, ``cron/mailing_queue.php`` needs the address of your instance, since it runs with no incoming request to guess it from. Set ``pref_galette_url`` from the :ref:`advanced configuration <advanced_config>`, or keep the ``GALETTE_URI`` constant."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Precis som påminnelseskriptet behöver ``cron/mailing_queue.php`` adressen till instansen, eftersom det inte finns någon inkommande begäran att hämta den från. Ange ``pref_galette_url`` på sidan för :ref:`avancerad konfiguration <advanced_config>` eller behåll konstanten ``GALETTE_URI``."
+    ]
+  },
+  {
+    "id": 229853518,
+    "context": "229853518",
+    "source": [
+      "Advanced configuration"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Avancerad konfiguration"
+    ]
+  },
+  {
+    "id": 229853521,
+    "context": "229853521",
+    "source": [
+      "The settings form only shows a curated set of settings. The **Configuration > Advanced configuration** entry lists them **all**, one row per setting, including those that have no place on the form and those that used to be reachable only by editing a PHP file."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Inställningsformuläret visar bara ett urval av inställningarna. **Konfiguration > Avancerad konfiguration** listar dem **alla**, en rad per inställning, även dem som saknar plats i formuläret och dem som tidigare bara kunde nås genom att redigera en PHP-fil."
+    ]
+  },
+  {
+    "id": 229853524,
+    "context": "229853524",
+    "source": [
+      "This page can break your installation, be very careful. Values are checked, but a setting that is perfectly valid can still be wrong for your instance, and nothing asks you to confirm before storing it."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Den här sidan kan få installationen att sluta fungera, så var försiktig. Värdena kontrolleras, men en inställning som är helt giltig kan ändå vara fel för din instans, och inget ber om bekräftelse innan den sparas."
+    ]
+  },
+  {
+    "id": 229853527,
+    "context": "229853527",
+    "source": [
+      "Galette advanced configuration"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Avancerad konfiguration i Galette"
+    ]
+  },
+  {
+    "id": 229853530,
+    "context": "229853530",
+    "source": [
+      "Only the super administrator can reach the page, and the password is asked again before it opens. The confirmation is remembered for fifteen minutes; after that, or after a new login, it is asked again."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Bara superadministratören har tillgång till sidan och måste ange lösenordet igen innan den öppnas. Bekräftelsen gäller i femton minuter. Därefter, eller efter en ny inloggning, måste lösenordet anges igen."
+    ]
+  },
+  {
+    "id": 229853533,
+    "context": "229853533",
+    "source": [
+      "Password asked before the advanced configuration page opens"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Lösenordet efterfrågas innan sidan för avancerad konfiguration öppnas"
+    ]
+  },
+  {
+    "id": 229853535,
+    "context": "229853535",
+    "source": [
+      "Settings are saved **one at a time**: each row has its own **Save** button, and a **Reset to default** button appears as soon as the value differs from the one Galette ships with. Nothing is submitted for the whole page, so a mistake on one row cannot take the others with it."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Inställningarna sparas **en i taget**. Varje rad har en egen knapp **Spara**, och knappen **Återställ till standardvärdet** visas så snart värdet skiljer sig från Galettes standardvärde. Hela sidan skickas aldrig in på en gång, så ett fel på en rad påverkar inte de andra."
+    ]
+  },
+  {
+    "id": 229853537,
+    "context": "229853537",
+    "source": [
+      "A value goes through the very same checks as the settings form, and is refused with the same messages: a number outside its bounds, a malformed email address, but also a change that would break a rule *between* settings, such as setting both a membership extension and a fixed beginning of membership."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett värde genomgår samma kontroller som i inställningsformuläret och avvisas med samma meddelanden. Det gäller till exempel tal utanför tillåtna gränser och felaktiga e-postadresser, men också ändringar som bryter mot en regel *mellan* inställningar, till exempel att samtidigt ange en förlängning av medlemskapet och en fast starttid för det."
+    ]
+  },
+  {
+    "id": 229853542,
+    "context": "229853542",
+    "source": [
+      "Each row carries a status, also recalled in the page legend:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Varje rad har en status som också förklaras i sidans teckenförklaring"
+    ]
+  },
+  {
+    "id": 229853545,
+    "context": "229853545",
+    "source": [
+      "**default**: never changed, the value Galette ships with,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**standard**: värdet har aldrig ändrats och är det som följer med Galette,"
+    ]
+  },
+  {
+    "id": 229853548,
+    "context": "229853548",
+    "source": [
+      "**modified**: changed from the default, here or from the settings form. It can be reset,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**ändrad**: värdet har ändrats från standardvärdet här eller i inställningsformuläret. Det kan återställas,"
+    ]
+  },
+  {
+    "id": 229853551,
+    "context": "229853551",
+    "source": [
+      "**read-only**: Galette maintains this value itself, such as a generated identifier or a date it records. It is shown for information only,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**skrivskyddad**: Galette underhåller själv värdet, till exempel en genererad identifierare eller ett registrerat datum. Det visas bara som information,"
+    ]
+  },
+  {
+    "id": 229853555,
+    "context": "229853555",
+    "source": [
+      "**secret**: a password or a token. Its value is never displayed, only whether one is set, and it is changed from the settings form,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**hemlig**: ett lösenord eller en token. Värdet visas aldrig, bara om ett värde har angetts. Det ändras i inställningsformuläret,"
+    ]
+  },
+  {
+    "id": 229853558,
+    "context": "229853558",
+    "source": [
+      "**locked**: a constant declared in :ref:`behavior.inc.php <behavior>` takes precedence over the stored value. Remove it from that file to manage the setting from here,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**låst**: en konstant som anges i :ref:`behavior.inc.php <behavior>` har företräde framför det lagrade värdet. Ta bort den ur filen för att hantera inställningen här,"
+    ]
+  },
+  {
+    "id": 229853562,
+    "context": "229853562",
+    "source": [
+      "**unknown**: a row found in database that Galette does not describe. It may come from an older version or from a plugin. It is displayed, never edited."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**okänd**: en rad i databasen som Galette saknar beskrivning för. Den kan komma från en äldre version eller en insticksmodul. Den visas men kan aldrig redigeras."
+    ]
+  },
+  {
+    "id": 229853568,
+    "context": "229853568",
+    "source": [
+      "The statuses a setting can carry"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Statusvärden för en inställning"
+    ]
+  },
+  {
+    "id": 229853571,
+    "context": "229853571",
+    "source": [
+      "A setting only shows an input when it can be edited from there. In the example below, ``pref_x_forwarded_for_index`` is locked by a constant and only displays what applies, while ``pref_session_timeout``, right after it, is editable:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett inmatningsfält visas bara när inställningen kan redigeras här. I exemplet nedan är ``pref_x_forwarded_for_index`` låst av en konstant och visar bara det gällande värdet. Nästa inställning, ``pref_session_timeout``, kan redigeras:"
+    ]
+  },
+  {
+    "id": 229853574,
+    "context": "229853574",
+    "source": [
+      "A locked setting, and an editable one"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En låst inställning och en redigerbar"
+    ]
+  },
+  {
+    "id": 229853580,
+    "context": "229853580",
+    "source": [
+      "Constants behavior.inc.php understands"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Konstanter som behavior.inc.php känner till"
+    ]
+  },
+  {
+    "id": 229853584,
+    "context": "229853584",
+    "source": [
+      "Galette keeps in its cache files it can build again whenever it needs them: compiled pages, the news feed, the list of available releases, and a few others. Clearing it is the first thing to try when a change does not show, after an update for example."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette lagrar filer i sin cache som kan skapas på nytt vid behov, till exempel kompilerade sidor, nyhetsflödet och listan över tillgängliga versioner. Börja med att tömma cachen när en ändring inte syns, till exempel efter en uppdatering."
+    ]
+  },
+  {
+    "id": 229853586,
+    "context": "229853586",
+    "source": [
+      "The **Cache** tab of the advanced configuration page sums the cache up in cards, each with its own button:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Fliken **Cache** på sidan för avancerad konfiguration visar en översikt i kort, vart och ett med en egen knapp"
+    ]
+  },
+  {
+    "id": 229853589,
+    "context": "229853589",
+    "source": [
+      "**Galette cache**: what the running version keeps. **Clear cache** removes it. No data is lost, the next pages are only slower to display,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Galettes cache**: det som den aktuella versionen lagrar. **Töm cache** tar bort det. Inga data går förlorade, men nästa sidor visas långsammare,"
+    ]
+  },
+  {
+    "id": 229853591,
+    "context": "229853591",
+    "source": [
+      "**Previous versions**: caches left behind by updates, no longer used. **Delete previous versions** removes them,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Tidigare versioner**: cache som blivit kvar efter uppdateringar och inte längre används. **Ta bort tidigare versioner** raderar den,"
+    ]
+  },
+  {
+    "id": 229853593,
+    "context": "229853593",
+    "source": [
+      "**OPcache used**: the memory PHP uses to keep its scripts compiled. **Reset OPcache** empties it."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "**Använt OPcache**: minnet som PHP använder för att lagra kompilerade skript. **Återställ OPcache** tömmer det."
+    ]
+  },
+  {
+    "id": 229853596,
+    "context": "229853596",
+    "source": [
+      "The cache tab of the advanced configuration"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Fliken för cache i den avancerade konfigurationen"
+    ]
+  },
+  {
+    "id": 229853598,
+    "context": "229853598",
+    "source": [
+      "Files are removed by the web server itself, so none of them is left behind with the wrong owner, as happens when they are removed by hand from another account."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Filerna tas bort av webbservern själv, så inga filer blir kvar med fel ägare, vilket kan hända när de tas bort manuellt från ett annat konto."
+    ]
+  },
+  {
+    "id": 229853600,
+    "context": "229853600",
+    "source": [
+      "The **Previous versions** card only shows when the cache sits in its default directory, ``galette/data/cache``. The **OPcache used** card only shows when OPcache is enabled, and when its functions are not restricted to other scripts by ``opcache.restrict_api``."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Kortet **Tidigare versioner** visas bara när cachen finns i standardkatalogen ``galette/data/cache``. Kortet **Använt OPcache** visas bara när OPcache är aktiverat och funktionerna inte begränsas till andra skript av ``opcache.restrict_api``."
+    ]
+  },
+  {
+    "id": 229853603,
+    "context": "229853603",
+    "source": [
+      "OPcache memory is shared by every application of the same PHP pool: resetting it applies to all of them, not only to Galette."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "OPcache-minnet delas av alla program i samma PHP-pool. En återställning påverkar alla dessa program, inklusive Galette."
+    ]
+  },
+  {
+    "id": 229853607,
+    "context": "229853607",
+    "source": [
+      "Galette modes"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galettes driftlägen"
+    ]
+  },
+  {
+    "id": 229853609,
+    "context": "229853609",
+    "source": [
+      "Several modes are provided in Galette you can configure with ``GALETTE_MODE`` constant (:ref:`see Galette behavior configuration <behavior>`). This directive can take the following values:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Galette har flera driftlägen som du kan konfigurera med konstanten ``GALETTE_MODE`` (:ref:`se Galettes beteendekonfiguration <behavior>`). Direktivet kan ha följande värden:"
+    ]
+  },
+  {
+    "id": 229853612,
+    "context": "229853612",
+    "source": [
+      "``PROD``: production mode (non production instance should be on another mode). This is the default mode for releases, but it may change in development branch."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``PROD``: produktionsläge (en instans som inte används i produktion bör ha ett annat läge). Det är standardläget för utgåvor, men kan ändras i utvecklingsgrenen."
+    ]
+  },
+  {
+    "id": 229853614,
+    "context": "229853614",
+    "source": [
+      "``DEMO``: demonstration mode, the same as ``PROD`` but with some features disabled like sending emails, modifying superadmin data, ..."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``DEMO``: demoläge, som ``PROD`` men med vissa funktioner avstängda, till exempel att skicka e-post eller ändra superadministratörens data."
+    ]
+  },
+  {
+    "id": 229853616,
+    "context": "229853616",
+    "source": [
+      "``TEST``: reserved for unit tests."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``TEST``: reserverat för enhetstester."
+    ]
+  },
+  {
+    "id": 229853618,
+    "context": "229853618",
+    "source": [
+      "``MAINT``: maintenance mode. Only super admin will be able to login."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``MAINT``: underhållsläge. Bara superadministratören kan logga in."
+    ]
+  },
+  {
+    "id": 229853620,
+    "context": "229853620",
+    "source": [
+      "Galette Debug"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Felsökning i Galette"
+    ]
+  },
+  {
+    "id": 229853622,
+    "context": "229853622",
+    "source": [
+      "A dedicated constant name ``GALETTE_DEBUG`` can be used to enable debug mode. With this mode on:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Den särskilda konstanten ``GALETTE_DEBUG`` kan användas för att aktivera felsökningsläget. När det är aktiverat gäller följande:"
+    ]
+  },
+  {
+    "id": 229853626,
+    "context": "229853626",
+    "source": [
+      "some data will not be stored in session,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "vissa data lagras inte i sessionen,"
+    ]
+  },
+  {
+    "id": 229853632,
+    "context": "229853632",
+    "source": [
+      "database version check will not be done."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "databasversionen kontrolleras inte."
+    ]
+  },
+  {
+    "id": 229853634,
+    "context": "229853634",
+    "source": [
+      "Behavior configuration"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Beteendekonfiguration"
+    ]
+  },
+  {
+    "id": 229853636,
+    "context": "229853636",
+    "source": [
+      "Some of Galette behaviors are set by declaring constants in the ``galette/config/behavior.inc.php`` file. A commented example of every one of them ships as ``behavior.inc.php.dist``, next to it."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vissa beteenden i Galette ställs in genom att deklarera konstanter i filen ``galette/config/behavior.inc.php``. Ett kommenterat exempel med alla konstanter medföljer som ``behavior.inc.php.dist`` bredvid filen."
+    ]
+  },
+  {
+    "id": 229853638,
+    "context": "229853638",
+    "source": [
+      "For example:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Till exempel:"
+    ]
+  },
+  {
+    "id": 229853640,
+    "context": "229853640",
+    "source": [
+      "Only the settings Galette needs **before it can reach database** are still declared here. The others became regular settings, editable from the :ref:`advanced configuration <advanced_config>` page."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Här anges bara de inställningar som Galette behöver **innan databasen kan nås**. De andra har blivit vanliga inställningar som kan redigeras på sidan för :ref:`avancerad konfiguration <advanced_config>`."
+    ]
+  },
+  {
+    "id": 229853642,
+    "context": "229853642",
+    "source": [
+      "The following settings can be set:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Följande inställningar kan anges:"
+    ]
+  },
+  {
+    "id": 229853645,
+    "context": "229853645",
+    "source": [
+      "``GALETTE_DEBUG``: enable debug mode, :ref:`see Galette debug <debug>`,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``GALETTE_DEBUG``: aktivera felsökningsläget, :ref:`se felsökning i Galette <debug>`,"
+    ]
+  },
+  {
+    "id": 229853647,
+    "context": "229853647",
+    "source": [
+      "``GALETTE_MODE``: instance mode, :ref:`see Galette modes <galettemodes>`,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``GALETTE_MODE``: instansens driftläge, :ref:`se Galettes driftlägen <galettemodes>`,"
+    ]
+  },
+  {
+    "id": 229853649,
+    "context": "229853649",
+    "source": [
+      "``GALETTE_LOG_LVL``: verbosity of the logs, as an `Analog <https://github.com/jbroadway/analog>`_ level. Defaults to ``WARNING``, or ``DEBUG`` in debug mode,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``GALETTE_LOG_LVL``: loggarnas detaljnivå som en `Analog <https://github.com/jbroadway/analog>`_ -nivå. Standardvärdet är ``WARNING``, eller ``DEBUG`` i felsökningsläge,"
+    ]
+  },
+  {
+    "id": 229853651,
+    "context": "229853651",
+    "source": [
+      "``GALETTE_SQL_DEBUG``: dump every SQL query to ``data/logs/galette_sql.log``,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``GALETTE_SQL_DEBUG``: skriv varje SQL-fråga till ``data/logs/galette_sql.log``,"
+    ]
+  },
+  {
+    "id": 229853654,
+    "context": "229853654",
+    "source": [
+      "Settings that moved"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Inställningar som har flyttats"
+    ]
+  },
+  {
+    "id": 229853655,
+    "context": "229853655",
+    "source": [
+      "Three settings that used to be declared here are now stored in database, and edited from the :ref:`advanced configuration <advanced_config>` page:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Tre inställningar som tidigare angavs här lagras nu i databasen och redigeras på sidan för :ref:`avancerad konfiguration <advanced_config>`:"
+    ]
+  },
+  {
+    "id": 229853657,
+    "context": "229853657",
+    "source": [
+      "``GALETTE_URI`` became ``pref_galette_url``,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``GALETTE_URI`` blev ``pref_galette_url``,"
+    ]
+  },
+  {
+    "id": 229853659,
+    "context": "229853659",
+    "source": [
+      "``GALETTE_X_FORWARDED_FOR_INDEX`` became ``pref_x_forwarded_for_index``, :ref:`see logging IP addresses behind a proxy <proxy_ip>`,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``GALETTE_X_FORWARDED_FOR_INDEX`` blev ``pref_x_forwarded_for_index``, :ref:`se loggning av IP-adresser bakom en proxy <proxy_ip>`,"
+    ]
+  },
+  {
+    "id": 229853660,
+    "context": "229853660",
+    "source": [
+      "``GALETTE_TIMEOUT`` became ``pref_session_timeout``."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``GALETTE_TIMEOUT`` blev ``pref_session_timeout``."
+    ]
+  },
+  {
+    "id": 229853662,
+    "context": "229853662",
+    "source": [
+      "Declaring one of them still works, and **still takes precedence over the stored value**: nothing breaks on upgrade. Galette then writes a warning in its logs, and the advanced configuration page shows the setting as *locked*, naming the constant responsible. Remove it from ``behavior.inc.php`` to manage the setting from the page."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Det går fortfarande att deklarera dem och de **har fortfarande företräde framför det lagrade värdet**. Uppgraderingen förstör inget. Galette skriver då en varning i loggen och sidan för avancerad konfiguration visar inställningen som *låst* med namnet på konstanten. Ta bort den ur ``behavior.inc.php`` för att hantera inställningen från sidan."
+    ]
+  },
+  {
+    "id": 229853664,
+    "context": "229853664",
+    "source": [
+      "``pref_galette_url`` is the one setting the :ref:`reminders cron script <reminders>` cannot do without: it runs with no incoming request, so it has no way of guessing the address of your instance. Set it - or keep the constant - if you automate reminders."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``pref_galette_url`` är den enda inställning som :ref:`cron-skriptet för påminnelser <reminders>` inte klarar sig utan. Det körs utan inkommande begäran och kan därför inte avgöra instansens adress. Ange den eller behåll konstanten om du automatiserar påminnelser."
+    ]
+  },
+  {
+    "id": 233804420,
+    "context": "233804420",
+    "source": [
+      "A setting can also carry an **alpha** label, on top of its status. It drives a feature that has not been through a release yet: it works, but it has seen little use. Try it on a test instance before your production one, and `report what you find <https://github.com/galette/galette/issues/new/choose>`_."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En inställning kan också ha märkningen **alfa** utöver sin status. Den styr en funktion som ännu inte har ingått i en utgåva. Funktionen fungerar men har använts lite. Prova den på en testinstans före produktionsinstansen och `rapportera dina iakttagelser <https://github.com/galette/galette/issues/new/choose>`_."
+    ]
+  },
+  {
+    "id": 233817163,
+    "context": "233817163",
+    "source": [
+      "It is possible if needed to customize translated strings in Galette - without editing any Galette source file. Just create a ``galette_{mylang}_local_lang.php`` file (where `{mylang}` must be replaced with the language, like `fr_FR.utf8` or `en_US`) in the ``lang`` directory. This file must contain a simple PHP array with the original string (the one in Galette source code) as index."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vid behov kan du anpassa översatta strängar i Galette utan att redigera källfilerna. Skapa bara filen ``galette_{mylang}_local_lang.php`` i katalogen ``lang``. Ersätt `{mylang}` med språket, till exempel `fr_FR.utf8` eller `en_US`. Filen måste innehålla en enkel PHP-array med originalsträngen från Galettes källkod som index."
+    ]
+  },
+  {
+    "id": 233817164,
+    "context": "233817164",
+    "source": [
+      "`query` is the query to execute, it's mandatory. There is no other limitation than the SQL engine ones, except you cannot send them any parameters"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "`query` är frågan som ska köras och måste anges. Utöver SQL-motorns begränsningar finns bara en begränsning till, nämligen att inga parametrar kan skickas till den."
+    ]
+  },
+  {
+    "id": 233857680,
+    "context": "233857680",
+    "source": [
+      "Try to keep things as simple as possible. For example, if you want to change association name color (displayed under its logo, in the menu and on top of public pages), you will find in Galette the CSS rule `.ui.block.brand.header` that defines several parameters. Then, in your stylesheet, you will just need the following:"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Försök hålla det så enkelt som möjligt. Om du till exempel vill ändra färgen på föreningens namn, som visas under logotypen, i menyn och överst på offentliga sidor, finns CSS-regeln `.ui.block.brand.header` i Galette och den definierar flera parametrar. I din stilmall behöver du då bara följande:"
+    ]
+  },
+  {
+    "id": 233857681,
+    "context": "233857681",
+    "source": [
+      "A search field above the table filters the rows on the setting name."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Ett sökfält ovanför tabellen filtrerar raderna efter inställningens namn."
+    ]
+  },
+  {
+    "id": 233857682,
+    "context": "233857682",
+    "source": [
+      "a plugin name: the setting is declared by that plugin rather than by Galette. Once the plugin is deactivated, the setting becomes **unknown** again, and keeps its value until the plugin comes back."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "ett namn på en insticksmodul: inställningen deklareras av insticksmodulen i stället för av Galette. När modulen inaktiveras blir inställningen åter **okänd** och behåller sitt värde tills modulen aktiveras igen."
+    ]
+  },
+  {
+    "id": 233857683,
+    "context": "233857683",
+    "source": [
+      "The **Constants** tab lists the constants ``behavior.inc.php`` understands, whether each one is currently declared, and what it is set to. It is there so you can see how the instance is configured without opening the file. A constant a setting now replaces only appears in that table while it is declared, along with a link to the setting it overrides."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Fliken **Konstanter** listar de konstanter som ``behavior.inc.php`` känner till, om de är deklarerade och vilka värden de har. Där kan du se hur instansen är konfigurerad utan att öppna filen. En konstant som numera ersätts av en inställning visas bara i tabellen så länge den är deklarerad, tillsammans med en länk till inställningen som den åsidosätter."
+    ]
+  },
+  {
+    "id": 233857685,
+    "context": "233857685",
+    "source": [
+      "Some features are complete, but new enough to stay off until you decide to try them. The **Experimental features** tab lists them, with what each one requires: **Enable** turns one on for the whole instance, **Disable** turns it off again. The tab is only displayed when Galette offers such features; the only one for now is ``two-factor-required``, which offers the :ref:`compulsory two-factor authentication policies <pref_2fa>`."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vissa funktioner är färdiga men så nya att de förblir avstängda tills du väljer att prova dem. Fliken **Experimentella funktioner** listar dem och vad var och en kräver. **Aktivera** slår på en funktion för hela instansen och **Inaktivera** stänger av den igen. Fliken visas bara när Galette har sådana funktioner. För närvarande finns bara ``two-factor-required``, som erbjuder :ref:`policyer för obligatorisk tvåfaktorsautentisering <pref_2fa>`."
+    ]
+  },
+  {
+    "id": 233857686,
+    "context": "233857686",
+    "source": [
+      "A feature declared in the ``GALETTE_FEATURE_FLAGS`` constant (see :ref:`behavior configuration <behavior>`) is shown as *locked*, and can only be changed there. The ``galette:feature:enable``, ``galette:feature:disable`` and ``galette:feature:status`` commands do the same from the command line."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "En funktion som anges i konstanten ``GALETTE_FEATURE_FLAGS`` (se :ref:`beteendekonfigurationen <behavior>`) visas som *låst* och kan bara ändras där. Kommandona ``galette:feature:enable``, ``galette:feature:disable`` och ``galette:feature:status`` gör samma sak från kommandoraden."
+    ]
+  },
+  {
+    "id": 233857687,
+    "context": "233857687",
+    "source": [
+      "Some caches are not cleared along with the others, since clearing them is not free: the towns located for the :ref:`maps <maps>`, the date telemetry data were last sent, and the requests recorded by the debug bar. They can only be cleared one by one, with the :ref:`galette:cache:clear command <cli_cache_clear>`, which also lists what each cache holds."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "Vissa cacher töms inte tillsammans med de andra eftersom det kostar resurser att tömma dem. Det gäller orterna som sökts fram för :ref:`kartorna <maps>`, datumet då telemetridata senast skickades och begärandena som felsökningsfältet registrerat. De kan bara tömmas en i taget med :ref:`kommandot galette:cache:clear <cli_cache_clear>`, som också listar innehållet i varje cache."
+    ]
+  },
+  {
+    "id": 233857688,
+    "context": "233857688",
+    "source": [
+      "default log level is set to ``DEBUG``, and SQL queries are logged,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "loggningsnivån sätts till ``DEBUG`` och SQL-frågor loggas,"
+    ]
+  },
+  {
+    "id": 233857689,
+    "context": "233857689",
+    "source": [
+      "nothing is cached (news, reference data, ...),"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "inget cachas (nyheter, referensdata, ...),"
+    ]
+  },
+  {
+    "id": 233857690,
+    "context": "233857690",
+    "source": [
+      "error pages show the details of the error,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "felsidorna visar felets detaljer,"
+    ]
+  },
+  {
+    "id": 233857691,
+    "context": "233857691",
+    "source": [
+      "templates refuse undefined variables, instead of displaying nothing,"
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "mallarna avvisar odefinierade variabler i stället för att visa ingenting,"
+    ]
+  },
+  {
+    "id": 233857692,
+    "context": "233857692",
+    "source": [
+      "When development dependencies are installed, the super administrator can also turn on a debug bar from their user menu (**Enable debug bar**), which shows the requests, queries, logs and timings of each page."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "När utvecklingsberoendena är installerade kan superadministratören också aktivera ett felsökningsfält från sin användarmeny (**Aktivera felsökningsfält**). Det visar begäranden, frågor, loggar och tidsåtgång för varje sida."
+    ]
+  },
+  {
+    "id": 233857693,
+    "context": "233857693",
+    "source": [
+      "``GALETTE_FEATURE_FLAGS``: :ref:`experimental features <experimental_features>` to enable, as an array. Declaring it takes precedence over what is set from the advanced configuration or the command line."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``GALETTE_FEATURE_FLAGS``: :ref:`experimentella funktioner <experimental_features>` som ska aktiveras, angivna som en array. Om konstanten deklareras har den företräde framför värden från den avancerade konfigurationen eller kommandoraden."
+    ]
+  },
+  {
+    "id": 233857694,
+    "context": "233857694",
+    "source": [
+      "``GALETTE_DEMO_ACCOUNTS``: in ``DEMO`` :ref:`mode <galettemodes>` only, accounts offered on the login page, each with its login, its password and an optional label; each one gets a button logging in with it."
+    ],
+    "old": [
+      ""
+    ],
+    "new": [
+      "``GALETTE_DEMO_ACCOUNTS``: bara i läget ``DEMO`` (:ref:`driftläge <galettemodes>`). Konton som erbjuds på inloggningssidan, vart och ett med inloggningsnamn, lösenord och en valfri etikett. Varje konto får en knapp som loggar in med det."
+    ]
+  }
+]
