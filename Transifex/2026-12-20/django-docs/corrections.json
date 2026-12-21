@@ -6095,5 +6095,57 @@
       "other": "När du planerar din :class:`~django.db.models.Field`-underklass, tänk först på vilken befintlig :class:`~django.db.models.Field`-klass ditt nya fält är mest lik. Kan du subklassa ett befintligt Django-fält och spara dig lite arbete? Om inte, bör du subklassa :class:`~django.db.models.Field`-klassen, från vilken allt härstammar."
     },
     "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:cef2737be7ad303e15efd2ae38216994",
+    "source": {
+      "other": "Initializing your new field is a matter of separating out any arguments that are specific to your case from the common arguments and passing the latter to the ``__init__()`` method of :class:`~django.db.models.Field` (or your parent class)."
+    },
+    "target": {
+      "other": "När du initierar det nya fältet skiljer du de argument som är specifika för ditt fall från de gemensamma argumenten och skickar de senare till metoden ``__init__()`` i :class:`~django.db.models.Field` eller i din basklass."
+    },
+    "previous_target": {
+      "other": "Initialisering av ditt nya fält är en fråga om att separera alla argument som är specifika för ditt fall från de vanliga argumenten och skicka de senare till metoden ``__init__()`` i :class:`~django.db.models.Field` (eller din överordnade klass)."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:9823f46ef12ce5ac263f66a607db9e58",
+    "source": {
+      "other": "In our example, we'll call our field ``HandField``. (It's a good idea to call your :class:`~django.db.models.Field` subclass ``<Something>Field``, so it's easily identifiable as a :class:`~django.db.models.Field` subclass.) It doesn't behave like any existing field, so we'll subclass directly from :class:`~django.db.models.Field`::"
+    },
+    "target": {
+      "other": "I vårt exempel kallar vi fältet ``HandField``. Det är bra att kalla en underklass till :class:`~django.db.models.Field` för ``<Something>Field`` så att den är lätt att känna igen. Fältet fungerar inte som något befintligt fält, så vi skapar en underklass direkt till :class:`~django.db.models.Field`::"
+    },
+    "previous_target": {
+      "other": "I vårt exempel kommer vi att kalla vårt fält ``HandField``. (Det är en bra idé att kalla din :class:`~django.db.models.Field` subklass för ``<Something>Field``, så att den lätt kan identifieras som en :class:`~django.db.models.Field` subklass) Det beter sig inte som något befintligt fält, så vi kommer att subklassa direkt från :class:`~django.db.models.Field`::"
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:60b2993a27309f1ce60861d874b861bc",
+    "source": {
+      "other": "Many of Django's model fields accept options that they don't do anything with. For example, you can pass both :attr:`~django.db.models.Field.editable` and :attr:`~django.db.models.DateField.auto_now` to a :class:`django.db.models.DateField` and it will ignore the :attr:`~django.db.models.Field.editable` parameter (:attr:`~django.db.models.DateField.auto_now` being set implies ``editable=False``). No error is raised in this case."
+    },
+    "target": {
+      "other": "Många av Djangos modellfält accepterar alternativ som de inte använder. Du kan till exempel skicka både :attr:`~django.db.models.Field.editable` och :attr:`~django.db.models.DateField.auto_now` till en :class:`django.db.models.DateField`. Då ignoreras parametern :attr:`~django.db.models.Field.editable` eftersom ett angivet värde för :attr:`~django.db.models.DateField.auto_now` innebär ``editable=False``. Inget fel uppstår."
+    },
+    "previous_target": {
+      "other": "Många av Djangos modellfält accepterar alternativ som de inte gör något med. Till exempel kan du skicka både :attr:`~django.db.models.Field.editable` och :attr:`~django.db.models.DateField.auto_now` till en :class:`django.db.models.DateField` och den kommer att ignorera parametern :attr:`~django.db.models.Field.editable` (:attr:`~django.db.models.DateField.auto_now` som ställs in innebär ``editable=False``). Inget fel uppstår i detta fall."
+    },
+    "readback_verified": true
+  },
+  {
+    "id": "o:django:p:django-docs:r:howto:s:3598b13c3aceecdb66a3897a50ccbacf",
+    "source": {
+      "other": "This behavior simplifies the field classes, because they don't need to check for options that aren't necessary. They pass all the options to the parent class and then don't use them later on. It's up to you whether you want your fields to be more strict about the options they select, or to use the more permissive behavior of the current fields."
+    },
+    "target": {
+      "other": "Detta förenklar fältklasserna eftersom de inte behöver kontrollera vilka alternativ som är onödiga. De skickar alla alternativ till basklassen och använder dem sedan inte. Du avgör själv om dina fält ska vara striktare med vilka alternativ de accepterar eller följa de befintliga fältens mer tillåtande beteende."
+    },
+    "previous_target": {
+      "other": "Detta beteende förenklar fältklasserna, eftersom de inte behöver kontrollera om det finns alternativ som inte är nödvändiga. De skickar alla alternativ till överordnad klass och använder dem inte senare. Det är upp till dig om du vill att dina fält ska vara mer strikta när det gäller de alternativ de väljer, eller om du vill använda det mer tillåtande beteendet hos de aktuella fälten."
+    },
+    "readback_verified": true
   }
 ]
