@@ -698,3 +698,7 @@ gnulinux-is-not-windows: 78 ändringar verifierade på servern. Lint, stavning o
 ## kover
 
 265 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade. ICU-plural och variabler bevarade. Senaste release 0.19.0 (2026-12-04).
+
+## fagramdesktop
+
+192 ändringar verifierade på servern. Lint, stavning och TBX kontrollerade. Senaste release kunde inte hämtas från angivet GitHub-repo (404).
